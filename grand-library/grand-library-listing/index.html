@@ -149,6 +149,17 @@
   .sat-btn:hover{box-shadow:0 0 14px rgba(212,175,55,.35);color:#fff2c0}
   .sat-btn.pre{opacity:0;transform:translateY(14px) scale(.7)}
   .share-status{text-align:center;color:#f6d47c;min-height:1.2em;margin-top:.7rem;font-size:.85rem;word-break:break-all}
+  .doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem}
+  .doc-card{border:1px solid var(--line);border-radius:12px;padding:1rem;background:rgba(246,212,124,.05);text-align:left}
+  .doc-card h4{margin:.1rem 0 .35rem;color:#f6d47c;font-size:1rem}
+  .doc-card p{margin:0 0 .6rem;font-size:.85rem;color:#d9c9a3}
+  .doc-badge{display:inline-block;font-size:.68rem;letter-spacing:.06em;padding:.18rem .5rem;border-radius:999px;border:1px solid #f6d47c;color:#f6d47c;margin-bottom:.55rem}
+  .doc-badge.draft{border-color:#e0a458;color:#e0a458}
+  .reader{margin-top:1.1rem;border:1px solid var(--gold);border-radius:12px;padding:1.1rem;background:rgba(10,8,4,.65);text-align:left}
+  .reader h4{margin:.1rem 0 .4rem;color:#f6d47c}
+  .reader .plain{border-left:3px solid var(--gold);padding:.5rem .8rem;background:rgba(246,212,124,.07);margin:.6rem 0;font-size:.92rem}
+  .reader pre{white-space:pre-wrap;word-break:break-word;max-height:46vh;overflow:auto;font-size:.82rem;line-height:1.5;color:#e6d9bd;border:1px solid var(--line);border-radius:8px;padding:.9rem;background:rgba(0,0,0,.35)}
+  .reader-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0}
 </style>
 </head>
 <body>
@@ -340,6 +351,26 @@
     <p class="honest" id="trust-state" style="text-align:center;margin-top:1rem"></p>
   </div>
 
+  <!-- THE CHAMBER OF COVENANT — our promises, unrolled in the open (reusable; PCN-20261129-0016) -->
+  <div class="gate" id="chamber-of-covenant">
+    <h3>The Chamber of Covenant</h3>
+    <p class="guide-line" id="covenant-guide"></p>
+    <div class="doc-grid" id="covenant-docs"></div>
+    <div class="reader" id="covenant-reader" hidden>
+      <span class="doc-badge" id="reader-badge"></span>
+      <h4 id="reader-title"></h4>
+      <div class="plain" id="reader-plain"></div>
+      <div class="reader-actions">
+        <button class="btn" id="reader-download" type="button">Download this document</button>
+        <button class="btn" id="reader-print" type="button">Print this document</button>
+        <button class="btn" id="reader-close" type="button">Close the scroll</button>
+      </div>
+      <p class="share-status" id="reader-status" aria-live="polite"></p>
+      <pre id="reader-body"></pre>
+    </div>
+    <p class="honest" id="covenant-state" style="text-align:center;margin-top:1rem"></p>
+  </div>
+
   <p style="text-align:center;margin-top:2rem">
     <button class="btn" data-go="2">Choose another parchment</button>
   </p>
@@ -376,6 +407,7 @@
 </nav>
 
 <script src="listing-data.js"></script>
+<script src="covenant-data.js"></script>
 <script src="../shared-intelligence/provadia_providers.js"></script>
 <script src="../shared-intelligence/provadia_shim.js"></script>
 <script src="../shared-intelligence/provadia_gateway.js"></script>
@@ -504,6 +536,7 @@
     buildGate(d);
     buildConstellation(d);
     buildTrust(d);
+    buildCovenant(d);
     var tr = document.getElementById("gp-truths");
     if(d.price_truths && d.price.indexOf("HELD")!==0){
       tr.style.display = "flex";
@@ -755,6 +788,81 @@
       "Honest state: no reviews exist for this product yet — nothing has been sold, and this chamber will never display an invented rating. " +
       "The doors activate when PROVADIA's own verified review accounts are connected; the sister house's reviews are never mixed with ours.";
   }
+
+  /* ---- The Chamber of Covenant (Founder order, PCN-20261129-0016) ----
+     Reusable: nine documents per product, data-driven from covenant-data.js.
+     Real texts come from the product's own package; policy documents that
+     have no founder-approved final text carry their DRAFT status inside
+     their own bodies and on their badges. Every document is readable here,
+     printable, and downloadable. Nothing is hidden behind small print. */
+  var covenantCurrent = null;
+  function buildCovenant(d){
+    var grid = document.getElementById("covenant-docs");
+    if(!grid) return;
+    grid.innerHTML = "";
+    var reader = document.getElementById("covenant-reader");
+    reader.hidden = true; covenantCurrent = null;
+    var docs = (window.COVENANT_DATA || {})[d.id] || [];
+    docs.forEach(function(doc){
+      var card = document.createElement("div"); card.className = "doc-card";
+      var badge = document.createElement("span");
+      badge.className = "doc-badge" + (doc.status.indexOf("DRAFT") === 0 ? " draft" : "");
+      badge.textContent = doc.status;
+      var h = document.createElement("h4"); h.textContent = doc.title;
+      var p = document.createElement("p"); p.textContent = doc.purpose;
+      var b = document.createElement("button");
+      b.className = "sat-btn"; b.type = "button"; b.textContent = "Unroll and read";
+      b.addEventListener("click", function(){ openCovenantDoc(doc, d); });
+      card.appendChild(badge); card.appendChild(h); card.appendChild(p); card.appendChild(b);
+      grid.appendChild(card);
+    });
+    document.getElementById("covenant-guide").textContent =
+      "Solnik: Most houses hide their promises in small print at the bottom of the page. We unroll ours in gold, in the open — every document readable here, printable, and yours to download. Read every word; they were written for you.";
+    document.getElementById("covenant-state").textContent =
+      "Honest state: documents marked CURRENT are the product's real texts, exactly as they ship in its package. Documents marked DRAFT are published openly before they bind — the founder approves the final legal wording, with proper review, before purchasing opens.";
+  }
+  function openCovenantDoc(doc, d){
+    covenantCurrent = { doc: doc, product: d };
+    var reader = document.getElementById("covenant-reader");
+    var badge = document.getElementById("reader-badge");
+    badge.className = "doc-badge" + (doc.status.indexOf("DRAFT") === 0 ? " draft" : "");
+    badge.textContent = doc.status;
+    document.getElementById("reader-title").textContent = doc.title + " — " + d.name;
+    document.getElementById("reader-plain").textContent = "In plain words: " + doc.plain;
+    document.getElementById("reader-body").textContent = doc.body;
+    document.getElementById("reader-status").textContent = "";
+    reader.hidden = false;
+    reader.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  document.getElementById("reader-close").addEventListener("click", function(){
+    document.getElementById("covenant-reader").hidden = true; covenantCurrent = null;
+  });
+  document.getElementById("reader-download").addEventListener("click", function(){
+    if(!covenantCurrent) return;
+    var doc = covenantCurrent.doc;
+    var text = doc.title + " — " + covenantCurrent.product.name + "\n" + doc.status + "\n\nIN PLAIN WORDS\n" + doc.plain + "\n\n" + doc.body + "\n";
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "PROVADIA-" + covenantCurrent.product.id + "-" + doc.id + ".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    document.getElementById("reader-status").textContent = "Downloading " + a.download + " — the document is yours to keep.";
+  });
+  document.getElementById("reader-print").addEventListener("click", function(){
+    if(!covenantCurrent) return;
+    var doc = covenantCurrent.doc;
+    var status = document.getElementById("reader-status");
+    try{
+      var fr = document.getElementById("covenant-print-frame");
+      if(!fr){ fr = document.createElement("iframe"); fr.id = "covenant-print-frame"; fr.style.display = "none"; document.body.appendChild(fr); }
+      var esc = function(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
+      fr.srcdoc = "<html><head><title>" + esc(doc.title) + "</title></head><body style='font-family:Georgia,serif;max-width:700px;margin:2rem auto;line-height:1.55'>" +
+        "<h1 style='font-size:1.3rem'>" + esc(doc.title) + " — " + esc(covenantCurrent.product.name) + "</h1>" +
+        "<p><em>" + esc(doc.status) + "</em></p><p><strong>In plain words:</strong> " + esc(doc.plain) + "</p><hr><pre style='white-space:pre-wrap;font-family:inherit'>" + esc(doc.body) + "</pre></body></html>";
+      setTimeout(function(){ try{ fr.contentWindow.focus(); fr.contentWindow.print(); status.textContent = "Print dialog opened for " + doc.title + "."; }catch(e){ status.textContent = "Printing was blocked by the browser — the Download button gives you the same document."; } }, 350);
+    }catch(e){ status.textContent = "Printing was blocked by the browser — the Download button gives you the same document."; }
+  });
 
   /* ---- The Surfer ---- */
   var SAT_POS = [[10,16],[32,5],[56,3],[80,7],[93,32],[94,64]];
