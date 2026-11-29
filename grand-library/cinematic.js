@@ -72,7 +72,9 @@
     btnSkip.setAttribute("aria-label", "Skip to the end of the current scene");
     btnPause.addEventListener("click", function(){
       if (!current) return;
-      if (current.paused) { tryPlay(current, true); }
+      /* The bar's Play is the visitor's own deliberate act: it is the one
+         path allowed to start a scene under reduced motion (PCN-0020). */
+      if (current.paused) { tryPlay(current, true, true); }
       else { try { current.pause(); } catch(e){} }
       syncBar();
     });
@@ -100,9 +102,13 @@
     if (btnSound) btnSound.textContent = mutedPref() ? "🔇 Sound" : "🔊 Sound";
   }
 
-  function tryPlay(v, allowSound){
+  function tryPlay(v, allowSound, force){
     var scene = null;
     scenes.forEach(function(s){ if (s.video === v) scene = s; });
+    /* Reduced motion (PCN-2020 correction): no scene starts automatically —
+       not even a manually opened one. The scene waits; the bar's Play,
+       the visitor's own deliberate act (force), is the only starter. */
+    if (reduced() && !force) { current = v; ensureBar(); syncBar(); return; }
     var wantSound = allowSound && scene && scene.opts.sound !== false && !mutedPref();
     v.muted = !wantSound;
     var p = v.play();
@@ -122,7 +128,14 @@
     if (opts.loop) video.loop = true;
     var scene = { video: video, opts: opts };
     scenes.push(scene);
-    video.addEventListener("play", function(){ current = video; ensureBar(); syncBar(); });
+    video._pvScene = scene;
+    video.addEventListener("play", function(){
+      /* Foreground rule (PCN-0020 correction): a background scene (an
+         ambience loop playing beside a main scene) never steals the
+         control bar from the foreground scene that is playing. */
+      if (scene.opts.background && current && current !== video && !current.paused) { syncBar(); return; }
+      current = video; ensureBar(); syncBar();
+    });
     video.addEventListener("pause", syncBar);
     video.addEventListener("ended", syncBar);
     video.addEventListener("error", function(){
@@ -152,6 +165,6 @@
     playScene: playScene,
     pauseAll: pauseAll,
     scenes: scenes,
-    version: "1.0 — PCN-20261129-0018"
+    version: "1.1 — PCN-20261129-0018 + PCN-20261129-0020 corrections"
   };
 })();
