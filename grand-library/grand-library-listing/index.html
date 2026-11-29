@@ -129,6 +129,26 @@
   .gp-sat-1.gp-return{transform:translate(-150px,52px) scale(.2);opacity:0;animation:none}
   .gp-sat-2.gp-return{transform:translate(-50%,-52px) scale(.2);opacity:0;animation:none}
   @keyframes gpFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+  /* Price truths + Merchant's Gate + Social Constellation (Founder order, PCN-20261129-0014) */
+  .gp-truths{display:none;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:.2rem}
+  .gp-truths span{border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:.22rem .65rem;color:#e9d9a6;font-size:.8rem;background:rgba(20,16,6,.55)}
+  .gate{max-width:860px;margin:2.2rem auto 0;padding:1.4rem 1.2rem;border:1px solid var(--line);border-radius:16px;background:rgba(23,18,10,.55)}
+  .gate h3{text-align:center;color:var(--gold-bright);font-family:Georgia,'Times New Roman',serif;letter-spacing:.04em;margin:0}
+  .guide-line{text-align:center;color:#cdbd97;font-style:italic;margin:.5rem auto .95rem;max-width:580px}
+  .gate-portals{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+  .portal{min-width:160px;flex:1 1 160px;max-width:250px;text-align:center;padding:1rem .8rem;border-radius:14px;
+    border:1px solid rgba(212,175,55,.5);background:radial-gradient(120% 140% at 50% 0%,rgba(212,175,55,.14),rgba(20,16,6,.65));
+    box-shadow:0 0 22px rgba(212,175,55,.12) inset,0 0 14px rgba(212,175,55,.08)}
+  .portal .p-name{font-family:Georgia,'Times New Roman',serif;color:#f6d47c;font-size:1.05rem}
+  .portal .p-sub{color:#cdbd97;font-size:.8rem;margin-top:.25rem}
+  .portal .p-state{display:inline-block;margin-top:.55rem;padding:.14rem .6rem;border-radius:999px;border:1px dashed rgba(212,175,55,.6);color:#e9d9a6;font-size:.72rem;letter-spacing:.08em}
+  .constellation{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+  .sat-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .8rem;border-radius:999px;cursor:pointer;font-family:inherit;
+    border:1px solid rgba(212,175,55,.5);background:rgba(20,16,6,.6);color:#e9d9a6;font-size:.82rem;text-decoration:none;
+    transition:transform .5s cubic-bezier(.22,.8,.3,1),opacity .5s ease,box-shadow .3s ease}
+  .sat-btn:hover{box-shadow:0 0 14px rgba(212,175,55,.35);color:#fff2c0}
+  .sat-btn.pre{opacity:0;transform:translateY(14px) scale(.7)}
+  .share-status{text-align:center;color:#f6d47c;min-height:1.2em;margin-top:.7rem;font-size:.85rem;word-break:break-all}
 </style>
 </head>
 <body>
@@ -221,6 +241,7 @@
     <p class="sub" id="cp-line" style="margin-bottom:.6rem"></p>
     <p><span class="chip" id="cp-state"></span></p>
     <div id="golden-price" aria-label="The Golden Price Reveal"></div>
+    <div class="gp-truths" id="gp-truths" aria-label="The price, in plain truth"></div>
   </div>
 
   <div class="stations" role="group" aria-label="The six elements">
@@ -293,6 +314,30 @@
     <p class="honest">Your API key is stored in your browser when you save a connection and is sent to your chosen provider to authenticate authorized requests. You can disconnect and forget the saved key. Zero-Cost Lock is enabled by default and blocks remote requests when free pricing cannot be verified.</p>
     <p id="awakening-state" class="spec"></p>
     <p><a class="btn" href="../grand-library-awakening/" style="text-decoration:none;display:inline-block">Enter the Awakening chamber</a></p>
+  </div>
+
+  <!-- THE MERCHANT'S GATE — payment portals, staged and honest (reusable) -->
+  <div class="gate" id="merchants-gate">
+    <h3>The Merchant's Gate</h3>
+    <p class="guide-line" id="gate-guide"></p>
+    <div class="gate-portals" id="gate-portals"></div>
+    <p class="honest" id="gate-state" style="text-align:center;margin-top:1rem"></p>
+  </div>
+
+  <!-- THE SOCIAL CONSTELLATION — sharing satellites, genuine routes only (reusable) -->
+  <div class="gate" id="social-constellation">
+    <h3>The Social Constellation</h3>
+    <p class="guide-line" id="share-guide"></p>
+    <div class="constellation" id="constellation"></div>
+    <p class="share-status" id="share-status" aria-live="polite"></p>
+  </div>
+
+  <!-- THE CHAMBER OF TRUST — genuine reviews only (reusable; PCN-20261129-0015) -->
+  <div class="gate" id="chamber-of-trust">
+    <h3>The Chamber of Trust</h3>
+    <p class="guide-line" id="trust-guide"></p>
+    <div class="gate-portals" id="trust-portals"></div>
+    <p class="honest" id="trust-state" style="text-align:center;margin-top:1rem"></p>
   </div>
 
   <p style="text-align:center;margin-top:2rem">
@@ -456,6 +501,14 @@
     $$(".panel").forEach(function(p){ p.classList.remove("open"); });
     $$(".station").forEach(function(s){ s.setAttribute("aria-pressed","false"); });
     goldenPriceReveal(d);
+    buildGate(d);
+    buildConstellation(d);
+    buildTrust(d);
+    var tr = document.getElementById("gp-truths");
+    if(d.price_truths && d.price.indexOf("HELD")!==0){
+      tr.style.display = "flex";
+      tr.innerHTML = d.price_truths.map(function(t){ return "<span>"+t+"</span>"; }).join("");
+    } else { tr.style.display = "none"; tr.innerHTML = ""; }
   }
 
   /* ---- The Golden Price Reveal (PCN-20261129-0013) ----
@@ -539,6 +592,168 @@
       }
     }
     requestAnimationFrame(frame);
+  }
+
+  /* ---- The Merchant's Gate (Founder order, PCN-20261129-0014) ----
+     Reusable: the portals are presentation, staged until the founder opens
+     purchasing. The state line is generated from the product's own purchase
+     state — it cannot claim more than the data says. */
+  var GATE_PORTALS = [
+    { name: "Stripe", sub: "Credit & debit cards" },
+    { name: "PayPal", sub: "PayPal balance & linked accounts" },
+    { name: "Cryptocurrency", sub: "Major cryptocurrencies" }
+  ];
+  function buildGate(d){
+    var wrap = document.getElementById("gate-portals");
+    if(!wrap) return;
+    wrap.innerHTML = "";
+    GATE_PORTALS.forEach(function(p){
+      var div = document.createElement("div"); div.className = "portal";
+      var nm = document.createElement("div"); nm.className = "p-name"; nm.textContent = p.name;
+      var sb = document.createElement("div"); sb.className = "p-sub"; sb.textContent = p.sub;
+      var st = document.createElement("span"); st.className = "p-state"; st.textContent = "STAGED";
+      div.appendChild(nm); div.appendChild(sb); div.appendChild(st);
+      wrap.appendChild(div);
+    });
+    document.getElementById("gate-guide").textContent =
+      "Solnik: Three portals stand ready at the Merchant's Gate — built, lit, and waiting. The Gate itself opens only on the founder's word.";
+    document.getElementById("gate-state").textContent =
+      "Honest state: purchasing is " + d.purchase + ". These portals are staged presentation only — no charge can be made here today, and nothing pretends otherwise.";
+  }
+
+  /* ---- The Social Constellation (Founder order, PCN-20261129-0014) ----
+     Reusable: genuine share intents where the platform offers one; where no
+     direct web sharing exists (YouTube, TikTok, Instagram, Snapchat,
+     Trustpilot, Messenger), the satellite honestly copies the link for
+     pasting into that app — it never pretends an integration exists.
+     "Copy for ChatGPT" copies a clean summary + link; there is no official
+     direct ChatGPT share button, and this section does not fake one. */
+  function shareSummary(d){
+    return "#" + d.id + " · " + d.name + " — " + d.one_line +
+      (d.price.indexOf("HELD")===0 ? "" :
+        " Price: " + d.price + " — pay once, yours to keep. No mandatory subscription; works fully offline; optional AI with your own key.") +
+      " See it in the Grand Library of PROVADIA: " + d.share_url;
+  }
+  function shareStatus(msg){ document.getElementById("share-status").textContent = msg; }
+  function copyText(txt, okMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta);
+      shareStatus(ok ? okMsg : "Copy this link: " + txt);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ shareStatus(okMsg); }, fallback);
+    } else fallback();
+  }
+  var SHARE_DIRECT = [
+    { name: "X", make: function(u, t){ return "https://twitter.com/intent/tweet?url=" + u + "&text=" + t; } },
+    { name: "Facebook", make: function(u, t){ return "https://www.facebook.com/sharer/sharer.php?u=" + u; } },
+    { name: "Pinterest", make: function(u, t){ return "https://pinterest.com/pin/create/button/?url=" + u + "&description=" + t; } },
+    { name: "Reddit", make: function(u, t){ return "https://www.reddit.com/submit?url=" + u + "&title=" + t; } },
+    { name: "WhatsApp", make: function(u, t){ return "https://wa.me/?text=" + t + "%20" + u; } },
+    { name: "Telegram", make: function(u, t){ return "https://t.me/share/url?url=" + u + "&text=" + t; } },
+    { name: "LinkedIn", make: function(u, t){ return "https://www.linkedin.com/sharing/share-offsite/?url=" + u; } },
+    { name: "Threads", make: function(u, t){ return "https://www.threads.net/intent/post?text=" + t + "%20" + u; } }
+  ];
+  var SHARE_COPY = ["YouTube", "TikTok", "Instagram", "Snapchat", "Trustpilot", "Messenger"];
+  function buildConstellation(d){
+    var wrap = document.getElementById("constellation");
+    if(!wrap) return;
+    wrap.innerHTML = "";
+    document.getElementById("share-guide").textContent =
+      "Solnik: Word of a good instrument should travel. Choose a star, and the constellation carries this product's name to it — by a true road where one exists, and by an honest copied link where it does not.";
+    shareStatus("");
+    var u = encodeURIComponent(d.share_url), t = encodeURIComponent(shareSummary(d));
+    var reduced = document.body.classList.contains("reduced") ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var nodes = [];
+    SHARE_DIRECT.forEach(function(p){
+      var a = document.createElement("a");
+      a.className = "sat-btn"; a.target = "_blank"; a.rel = "noopener";
+      a.href = p.make(u, t); a.textContent = p.name;
+      wrap.appendChild(a); nodes.push(a);
+    });
+    SHARE_COPY.forEach(function(name){
+      var b = document.createElement("button");
+      b.className = "sat-btn"; b.type = "button"; b.textContent = name;
+      b.addEventListener("click", function(){
+        copyText(d.share_url, name + " offers no direct web sharing — the product link is copied, ready to paste into " + name + ".");
+      });
+      wrap.appendChild(b); nodes.push(b);
+    });
+    var gpt = document.createElement("button");
+    gpt.className = "sat-btn"; gpt.type = "button"; gpt.textContent = "Copy for ChatGPT";
+    gpt.addEventListener("click", function(){
+      copyText(shareSummary(d), "Copied for ChatGPT — a clean summary and the link. Paste it into any ChatGPT conversation. (There is no official direct share button; this is the honest road.)");
+    });
+    wrap.appendChild(gpt); nodes.push(gpt);
+    var cp = document.createElement("button");
+    cp.className = "sat-btn"; cp.type = "button"; cp.textContent = "Copy Link";
+    cp.addEventListener("click", function(){ copyText(d.share_url, "Link copied."); });
+    wrap.appendChild(cp); nodes.push(cp);
+    var gs = document.createElement("button");
+    gs.className = "sat-btn"; gs.type = "button"; gs.textContent = "Share…";
+    gs.addEventListener("click", function(){
+      if(navigator.share){
+        navigator.share({ title: d.name, text: shareSummary(d), url: d.share_url })
+          .catch(function(){ /* the visitor closed the share sheet — nothing to report */ });
+      } else copyText(d.share_url, "This browser has no share sheet — the link is copied instead.");
+    });
+    wrap.appendChild(gs); nodes.push(gs);
+    if(!reduced && "IntersectionObserver" in window){
+      nodes.forEach(function(n){ n.classList.add("pre"); });
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            nodes.forEach(function(n, i){ setTimeout(function(){ n.classList.remove("pre"); }, 60 * i); });
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.15 });
+      io.observe(wrap);
+    }
+  }
+
+  /* ---- The Chamber of Trust (Founder order, PCN-20261129-0015) ----
+     Reusable: two doors — Judge.me (this product's reviews) and Trustpilot
+     (the company's reviews). A door is a live link ONLY when the product's
+     data carries a verified URL; until then it stands STAGED. No rating,
+     star or review count is ever rendered from anywhere but a verified
+     account, and the sister house's reviews are never shown here. */
+  function buildTrust(d){
+    var wrap = document.getElementById("trust-portals");
+    if(!wrap) return;
+    wrap.innerHTML = "";
+    var trust = d.trust || {};
+    var doors = [
+      { name: "Judge.me", sub: "Read product reviews · Write a review", url: trust.judgeme_url },
+      { name: "Trustpilot", sub: "Read and review our company", url: trust.trustpilot_url }
+    ];
+    doors.forEach(function(door){
+      var div = document.createElement("div"); div.className = "portal";
+      var nm = document.createElement("div"); nm.className = "p-name"; nm.textContent = door.name;
+      var sb = document.createElement("div"); sb.className = "p-sub"; sb.textContent = door.sub;
+      div.appendChild(nm); div.appendChild(sb);
+      if(door.url){
+        var a = document.createElement("a");
+        a.className = "sat-btn"; a.href = door.url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Open the door ↗"; a.style.marginTop = ".6rem";
+        div.appendChild(a);
+      } else {
+        var st = document.createElement("span"); st.className = "p-state"; st.textContent = "STAGED";
+        div.appendChild(st);
+      }
+      wrap.appendChild(div);
+    });
+    document.getElementById("trust-guide").textContent =
+      "Solnik: In this chamber, only true words hang on the wall — the words of customers, in their own voices. I keep no other kind here.";
+    document.getElementById("trust-state").textContent =
+      "Honest state: no reviews exist for this product yet — nothing has been sold, and this chamber will never display an invented rating. " +
+      "The doors activate when PROVADIA's own verified review accounts are connected; the sister house's reviews are never mixed with ours.";
   }
 
   /* ---- The Surfer ---- */
