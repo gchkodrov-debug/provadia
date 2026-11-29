@@ -26,7 +26,7 @@ window.LISTING_DATA={
   "price": "$99.00",
   "purchase": "CLOSED",
   "price_satellites": ["Pay once.", "No mandatory subscription.", "Yours to keep."],
-  "price_truths": ["One-time purchase", "Own it forever", "No subscription", "Works offline", "Optional AI with your own key"],
+  "price_truths": ["One-time purchase", "Yours to keep — the purchased version", "No subscription", "Works offline", "Optional AI with your own key"],
   "share_url": "https://provadiacoin.com/grand-library/grand-library-listing/",
   "trust": { "judgeme_url": null, "trustpilot_url": null },
   "test": {
