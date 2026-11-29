@@ -22,8 +22,8 @@ window.LISTING_DATA={
   ],
   "contents": "Buyer receives ResellerBusinessOS-1.0.zip containing: 'Reseller Business OS.html' (the whole app, one file), README.md, INSTALL-GUIDE.md, LICENSE.txt, THIRD-PARTY-LICENSES.txt, VERSION.txt, CHANGELOG.md, MANIFEST.sha256, and a screenshots/ folder (calculator phone + desktop, item-log desktop). Source: package folder software-factory/specimen-501/package/ResellerBusinessOS-1.0/ as listed on disk.",
   "requirements": "Any modern web browser (Chrome, Edge, Firefox, Safari) on a computer, tablet or phone. Nothing to install. No internet connection needed \u2014 the app runs from the local file and works offline. Source: software-factory/specimen-501/package/ResellerBusinessOS-1.0/README.md ('What you need') and INSTALL-GUIDE.md.",
-  "licensing": "Presentation specimen \u2014 not yet licensed for sale. (A buyer licence, LICENSE.txt, exists inside the package \u2014 buy once, perpetual, one business, no redistribution \u2014 but publication and sale are held pending the founder's decision, so no licence is currently offered.)",
-  "price": "HELD \u2014 founder decision pending",
+  "licensing": "Founder-approved terms (ruled 2026-11-29): $99.00 \u2014 pay once, yours to keep; the customer retains the purchased version. No mandatory subscription. Fully functional offline. Optional AI connectivity \u2014 connect a provider you choose; the providers set their own model pricing and availability. (A buyer licence, LICENSE.txt, exists inside the package \u2014 buy once, perpetual, one business, no redistribution. Purchasing is CLOSED until the founder's separate authorization, so no licence is offered for sale yet.)",
+  "price": "$99.00",
   "purchase": "CLOSED",
   "test": {
    "passed": 33,
