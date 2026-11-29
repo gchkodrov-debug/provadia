@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROVADIA — Grand Library · Product Inspection Prototype</title>
+<style>
+  :root{
+    --ink:#141210; --panel:#1d1712; --panel2:#241c15; --line:#3a2d1e;
+    --parchment:#e9ddc6; --muted:#b8a888; --gold:#c9a227; --gold2:#e9c766;
+    --seal:#7a1f1f; --ok:#7fae5a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--ink);color:var(--parchment);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.5;
+    -webkit-text-size-adjust:100%}
+  a{color:var(--gold2)}
+  :focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+  .proto-banner{background:var(--seal);color:#fff;text-align:center;
+    font-family:Verdana,sans-serif;font-size:.78rem;letter-spacing:.08em;
+    padding:.45rem .6rem;text-transform:uppercase}
+
+  header.site{padding:1.1rem 1rem .4rem;text-align:center}
+  header.site h1{margin:.1rem 0;font-size:1.7rem;letter-spacing:.14em;color:var(--gold2)}
+  header.site p{margin:.15rem 0;color:var(--muted);font-style:italic;font-size:.95rem}
+
+  main{max-width:1080px;margin:0 auto;padding:0 1rem 3rem}
+
+  /* ---------- catalogue chrome ---------- */
+  .chrome{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:1rem;margin-top:1rem}
+  .chrome h2{margin:.1rem 0 .6rem;font-size:1.05rem;letter-spacing:.06em;color:var(--gold2)}
+  .searchrow{display:flex;gap:.5rem;flex-wrap:wrap}
+  .searchrow label{position:absolute;left:-9999px}
+  #search{flex:1 1 220px;background:var(--ink);color:var(--parchment);
+    border:1px solid var(--line);border-radius:6px;padding:.6rem .7rem;font-size:1rem;
+    font-family:inherit}
+  .chips{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}
+  .chip{background:var(--panel2);color:var(--parchment);border:1px solid var(--line);
+    border-radius:999px;padding:.38rem .85rem;font-size:.88rem;cursor:pointer;font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:bold}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin-top:.9rem}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+    padding:.75rem;cursor:pointer;text-align:left;color:var(--parchment);font-family:inherit;width:100%}
+  .card:hover,.card[aria-current="true"]{border-color:var(--gold)}
+  .card .t{font-size:1rem;color:var(--gold2);display:block}
+  .card .c{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+  .card .p{font-size:.85rem;margin-top:.3rem;display:block}
+  .noresults{color:var(--muted);font-style:italic;padding:.6rem 0}
+  .placeholder-tag{display:inline-block;background:#4a3a12;color:#ffd968;
+    font-family:Verdana,sans-serif;font-size:.62rem;letter-spacing:.08em;
+    padding:.1rem .4rem;border-radius:3px;text-transform:uppercase;vertical-align:middle}
+
+  /* ---------- inspection experience ---------- */
+  .inspect{margin-top:1.4rem;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;overflow:hidden}
+  .inspect-head{padding:1.1rem 1.1rem .4rem}
+  .inspect-head h2{margin:.1rem 0;font-size:1.55rem;color:var(--gold2)}
+  .inspect-head .cls{color:var(--muted);font-style:italic}
+  .price-row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:.5rem}
+  .price{font-size:1.3rem;color:var(--parchment)}
+  .closed{background:var(--seal);color:#fff;font-family:Verdana,sans-serif;
+    font-size:.72rem;letter-spacing:.09em;padding:.3rem .6rem;border-radius:4px;text-transform:uppercase}
+
+  /* media stage */
+  .stage{position:relative;background:#000;margin:1rem;border:1px solid var(--line);border-radius:8px}
+  .stage video{display:block;width:100%;height:auto;border-radius:8px;background:#000}
+  .stage .stage-note{padding:.5rem .8rem;color:var(--muted);font-size:.85rem;font-style:italic}
+
+  /* surfer staged reveal */
+  .surfer{margin:0 1rem 1rem;border:1px dashed var(--gold);border-radius:8px;padding:1rem;background:var(--panel2)}
+  .surfer h3{margin:.1rem 0 .4rem;color:var(--gold2);letter-spacing:.05em}
+  .surfer .steps{display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0}
+  .surfer .step-btn{background:var(--ink);color:var(--parchment);border:1px solid var(--line);
+    border-radius:6px;padding:.45rem .8rem;cursor:pointer;font-family:inherit;font-size:.9rem}
+  .surfer .step-btn[aria-pressed="true"]{background:var(--gold);color:#1a1408;font-weight:bold}
+  .centre-stage{text-align:center;padding:1rem .5rem;border:1px solid var(--line);
+    border-radius:8px;background:radial-gradient(ellipse at center,#2c2115 0%,#141210 75%)}
+  .centre-stage .coin{font-size:3.2rem;line-height:1}
+  .centre-stage .prod-name{font-size:1.25rem;color:var(--gold2);margin-top:.3rem}
+  .callouts{list-style:none;margin:.9rem 0 0;padding:0;text-align:left}
+  .callouts li{border-left:3px solid var(--gold);padding:.35rem .7rem;margin:.45rem 0;
+    background:rgba(201,162,39,.07);display:none}
+  .callouts li.on{display:block}
+  .callouts li b{color:var(--gold2)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 1rem 1rem}
+  .box{border:1px solid var(--line);border-radius:8px;padding:.9rem;background:var(--panel2)}
+  .box h3{margin:.1rem 0 .5rem;color:var(--gold2);font-size:1rem;letter-spacing:.05em}
+  .box ul{margin:.2rem 0;padding-left:1.15rem}
+  .box li{margin:.25rem 0}
+  .preview-note{color:var(--muted);font-style:italic;font-size:.9rem}
+
+  footer.site{max-width:1080px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font-size:.85rem}
+
+  /* ---------- mobile: 390px construction ---------- */
+  @media (max-width:480px){
+    header.site h1{font-size:1.3rem}
+    .grid{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+    .inspect-head h2{font-size:1.25rem}
+    .stage,.surfer,.cols{margin-left:.6rem;margin-right:.6rem}
+    .centre-stage .coin{font-size:2.4rem}
+    .chip{padding:.5rem .9rem}           /* thumb-sized targets */
+    .surfer .step-btn{padding:.6rem .9rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">Isolated prototype — not deployed · not the live site</div>
+
+<header class="site">
+  <h1>THE GRAND LIBRARY</h1>
+  <p>PROVADIA's electronic catalogue — every product, inspected in its own world.</p>
+</header>
+
+<main>
+  <!-- ================= CATALOGUE CHROME ================= -->
+  <section class="chrome" aria-label="Catalogue">
+    <h2>Catalogue <span class="placeholder-tag">Sample data — placeholder</span></h2>
+    <div class="searchrow">
+      <label for="search">Search the catalogue</label>
+      <input id="search" type="search" placeholder="Search products…" autocomplete="off">
+    </div>
+    <div class="chips" role="group" aria-label="Categories" id="chips">
+      <button class="chip" data-cat="all" aria-pressed="true">All</button>
+      <button class="chip" data-cat="instruments" aria-pressed="false">Instruments</button>
+      <button class="chip" data-cat="places" aria-pressed="false">Places</button>
+      <button class="chip" data-cat="seals" aria-pressed="false">Seals &amp; Bricks</button>
+      <button class="chip" data-cat="companions" aria-pressed="false">Companions</button>
+    </div>
+    <div class="grid" id="grid" role="list"></div>
+    <p class="noresults" id="noresults" hidden>No products match that search in this sample catalogue.</p>
+  </section>
+
+  <!-- ================= INSPECTION EXPERIENCE ================= -->
+  <article class="inspect" aria-label="Product inspection">
+    <div class="inspect-head">
+      <p class="cls" id="p-class">Software Instrument · Grand Library, Premium Wing</p>
+      <h2 id="p-name">The Living Mint</h2>
+      <div class="price-row">
+        <span class="price" id="p-price">$245</span>
+        <span class="closed" id="p-status">Purchasing closed</span>
+      </div>
+    </div>
+
+    <!-- media stage: references the landed film in the living-universe asset store by relative path -->
+    <figure class="stage">
+      <video id="p-video" controls preload="metadata" playsinline
+             src="../living-universe/assets/mint-living-machinery_take1.mp4"></video>
+      <figcaption class="stage-note" id="p-film-note">
+        Film: the Mint's living machinery, one full cycle — landed asset
+        <i>mint-living-machinery_take1.mp4</i> (Master Register MCR-0018, Sound Gate passed).
+      </figcaption>
+    </figure>
+
+    <!-- Surfer-style staged reveal, static HTML/CSS form -->
+    <section class="surfer" aria-label="Guided presentation">
+      <h3>The Presentation — layer by layer</h3>
+      <p class="preview-note">The product never leaves centre stage. Each step lifts one layer
+      into view with its callout — the AI Surfer mechanism, in static form.</p>
+      <div class="steps" role="group" aria-label="Presentation steps" id="steps">
+        <button class="step-btn" data-step="1" aria-pressed="true">1 · The Whole</button>
+        <button class="step-btn" data-step="2" aria-pressed="false">2 · The Press</button>
+        <button class="step-btn" data-step="3" aria-pressed="false">3 · The Seal</button>
+        <button class="step-btn" data-step="4" aria-pressed="false">4 · The Record</button>
+      </div>
+      <div class="centre-stage">
+        <div class="coin" aria-hidden="true">◉</div>
+        <div class="prod-name" id="cs-name">The Living Mint</div>
+        <ul class="callouts" id="callouts">
+          <li data-step="1" class="on"><b>The Whole —</b> a living mint that works in the open:
+            machinery, seal and record hall in one continuous world.</li>
+          <li data-step="2"><b>The Press —</b> the striking machinery layer: one full cycle,
+            timed to the master Engine clock. <span class="placeholder-tag">Callout copy — placeholder</span></li>
+          <li data-step="3"><b>The Seal —</b> every strike is witnessed and sealed before it counts.
+            <span class="placeholder-tag">Callout copy — placeholder</span></li>
+          <li data-step="4"><b>The Record —</b> the hall where every sealed strike is kept and can be re-read.
+            <span class="placeholder-tag">Callout copy — placeholder</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="box" aria-label="Contents">
+        <h3>What is inside</h3>
+        <ul id="p-contents">
+          <li>The Mint experience — scenery master, living machinery, record hall</li>
+          <li>Solnik, Keeper of the Wall, in residence</li>
+          <li>The Genesis Seal ceremony surface</li>
+          <li>Purchasing CLOSED — inspection only, by founder ruling</li>
+        </ul>
+        <p class="preview-note">Contents list: <span class="placeholder-tag">Placeholder wording</span> —
+        the specimen's verified contents replace this at production.</p>
+      </section>
+      <section class="box" aria-label="Preview">
+        <h3>Preview</h3>
+        <p class="preview-note" id="p-preview">Watch the film above: it is the product's own
+        machinery, not a rendering of it. In production, this area carries the specimen's
+        verified preview pages and the founder-approved description, word for word.</p>
+        <p class="preview-note">Preview text: <span class="placeholder-tag">Placeholder</span></p>
+      </section>
+    </div>
+  </article>
+</main>
+
+<footer class="site">
+  Grand Library inspection prototype · built in isolation for founder examination ·
+  no deployment, no network calls, no purchases. Sample catalogue entries are
+  <b>PLACEHOLDER</b> data drawn from Master Register subjects; the Mint specimen
+  (price $245, purchasing CLOSED) is the one real product wired end to end.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Sample catalogue — PLACEHOLDER data. Subjects are real Master Register rows;
+     prices/classes for all but the Mint are illustrative placeholders. */
+  var CATALOGUE = [
+    {id:"mint",     name:"The Living Mint",    cat:"instruments", catLabel:"Instruments",
+     price:"$245", film:"../living-universe/assets/mint-living-machinery_take1.mp4",
+     filmNote:"Film: the Mint's living machinery, one full cycle — landed asset mint-living-machinery_take1.mp4 (Master Register MCR-0018, Sound Gate passed).",
+     real:true},
+    {id:"keeper",   name:"The Keeper",         cat:"instruments", catLabel:"Instruments",
+     price:"PLACEHOLDER", film:"../living-universe/assets/keeper-vault-door_take1.mp4",
+     filmNote:"Film: the Keeper's vault door — landed asset keeper-vault-door_take1.mp4.", real:false},
+    {id:"verifier", name:"The Verifier",       cat:"instruments", catLabel:"Instruments",
+     price:"PLACEHOLDER", film:"../living-universe/assets/mcr0082-verifier.mp4",
+     filmNote:"Film: the Verifier's plaza instrument — landed asset mcr0082-verifier.mp4 (MCR-0082).", real:false},
+    {id:"umbrella", name:"The Umbrella",       cat:"places",      catLabel:"Places",
+     price:"PLACEHOLDER", film:"../living-universe/assets/mcr0016-the-umbrella.mp4",
+     filmNote:"Film: the Umbrella — landed asset mcr0016-the-umbrella.mp4 (MCR-0016, Masterpiece tier).", real:false},
+    {id:"garden",   name:"The Genesis Garden", cat:"places",      catLabel:"Places",
+     price:"PLACEHOLDER", film:"../living-universe/assets/mcr0010-genesis-garden.mp4",
+     filmNote:"Film: the Genesis Garden — landed asset mcr0010-genesis-garden.mp4 (MCR-0010).", real:false},
+    {id:"seal",     name:"The Genesis Seal",   cat:"seals",       catLabel:"Seals & Bricks",
+     price:"PLACEHOLDER", film:"../living-universe/assets/mcr0079-genesis-seal.mp4",
+     filmNote:"Film: the Genesis Seal — landed asset mcr0079-genesis-seal.mp4 (MCR-0079, Masterpiece tier).", real:false},
+    {id:"brick",    name:"The Night Brick",    cat:"seals",       catLabel:"Seals & Bricks",
+     price:"PLACEHOLDER", film:"../living-universe/assets/mcr0076-night-brick.mp4",
+     filmNote:"Film: the Night Brick settling into the Wall — landed asset mcr0076-night-brick.mp4 (MCR-0076).", real:false},
+    {id:"solnik",   name:"Solnik, the Guide",  cat:"companions",  catLabel:"Companions",
+     price:"PLACEHOLDER", film:"",
+     filmNote:"No dedicated film wired in this prototype — PLACEHOLDER.", real:false}
+  ];
+
+  var grid = document.getElementById("grid"),
+      search = document.getElementById("search"),
+      noresults = document.getElementById("noresults"),
+      activeCat = "all", activeId = "mint";
+
+  function render(){
+    var q = search.value.trim().toLowerCase();
+    grid.innerHTML = ""; var shown = 0;
+    CATALOGUE.forEach(function(p){
+      if(activeCat !== "all" && p.cat !== activeCat) return;
+      if(q && p.name.toLowerCase().indexOf(q) === -1) return;
+      shown++;
+      var b = document.createElement("button");
+      b.className = "card"; b.setAttribute("role","listitem");
+      b.setAttribute("aria-current", p.id === activeId ? "true" : "false");
+      b.innerHTML = '<span class="c"></span><span class="t"></span><span class="p"></span>';
+      b.querySelector(".c").textContent = p.catLabel;
+      b.querySelector(".t").textContent = p.name;
+      b.querySelector(".p").textContent = p.real ? p.price + " · purchasing closed"
+                                                 : p.price + " price class";
+      b.addEventListener("click", function(){ inspect(p); });
+      grid.appendChild(b);
+    });
+    noresults.hidden = shown !== 0;
+  }
+
+  function inspect(p){
+    activeId = p.id;
+    document.getElementById("p-name").textContent = p.name;
+    document.getElementById("cs-name").textContent = p.name;
+    document.getElementById("p-class").textContent =
+      p.real ? "Software Instrument · Grand Library, Premium Wing"
+             : p.catLabel + " · Grand Library — PLACEHOLDER class line";
+    document.getElementById("p-price").textContent = p.price;
+    document.getElementById("p-status").textContent =
+      p.real ? "Purchasing closed" : "PLACEHOLDER — not a product yet";
+    var v = document.getElementById("p-video");
+    if(p.film){ v.src = p.film; v.style.display = ""; }
+    else { v.removeAttribute("src"); v.load(); v.style.display = "none"; }
+    document.getElementById("p-film-note").textContent = p.filmNote;
+    if(!p.real){
+      document.getElementById("p-contents").innerHTML =
+        "<li>PLACEHOLDER contents — this catalogue entry demonstrates the reusable " +
+        "inspection frame only. The Mint (above, first card) is the one product wired " +
+        "with its real specimen data.</li>";
+    }
+    render();
+    document.querySelector(".inspect").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  document.getElementById("chips").addEventListener("click", function(e){
+    var btn = e.target.closest(".chip"); if(!btn) return;
+    activeCat = btn.getAttribute("data-cat");
+    this.querySelectorAll(".chip").forEach(function(c){
+      c.setAttribute("aria-pressed", c === btn ? "true" : "false");
+    });
+    render();
+  });
+  search.addEventListener("input", render);
+
+  /* Surfer staged reveal: one layer at a time, product stays centre stage */
+  document.getElementById("steps").addEventListener("click", function(e){
+    var btn = e.target.closest(".step-btn"); if(!btn) return;
+    var step = btn.getAttribute("data-step");
+    this.querySelectorAll(".step-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    document.querySelectorAll("#callouts li").forEach(function(li){
+      li.classList.toggle("on", +li.getAttribute("data-step") <= +step);
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
