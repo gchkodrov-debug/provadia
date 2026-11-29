@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Living Listing — Grand Library of PROVADIA</title>
+<style>
+  :root{
+    --gold:#d8a94e; --gold-bright:#f3cd8a; --parchment:#e9d9b8; --ink:#171208;
+    --night:#0b0906; --panel:rgba(23,18,10,.92); --line:rgba(216,169,78,.45);
+    --blue:#5db4ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--night);color:var(--parchment);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+  .stage{display:none;min-height:100vh;padding:5vh 5vw;position:relative}
+  .stage.active{display:block}
+  .kicker{letter-spacing:.35em;text-transform:uppercase;color:var(--gold);
+    font-size:.72rem;text-align:center;margin:0 0 .6rem}
+  h1,h2{text-align:center;color:var(--gold-bright);font-weight:normal;margin:.2rem 0 1rem}
+  h1{font-size:clamp(1.9rem,5vw,3.2rem)} h2{font-size:clamp(1.5rem,3.6vw,2.3rem)}
+  .sub{text-align:center;max-width:44rem;margin:0 auto 2rem;color:#cdbd97}
+  .center{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+  .btn{background:linear-gradient(180deg,#3a2c12,#241a08);color:var(--gold-bright);
+    border:1px solid var(--gold);border-radius:999px;padding:.8rem 2rem;font-size:1.05rem;
+    letter-spacing:.06em;transition:transform .25s,box-shadow .25s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(216,169,78,.35)}
+  .btn[disabled]{opacity:.45;cursor:default;transform:none;box-shadow:none}
+  video.film{width:min(880px,92vw);border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 18px 60px rgba(0,0,0,.65);background:#000}
+  /* Stage 0 — threshold */
+  #stage0{background:linear-gradient(rgba(5,4,2,.55),rgba(5,4,2,.78)),
+    url('media/library-hall.jpg') center/cover no-repeat}
+  #stage0 .veil{position:absolute;inset:0;overflow:hidden;z-index:0}
+  #stage0 .veil video{width:100%;height:100%;object-fit:cover;opacity:.5}
+  #stage0 .inner{position:relative;z-index:1;padding-top:9vh;text-align:center}
+  .solnik-guide{width:120px;height:120px;object-fit:cover;border-radius:50%;
+    border:2px solid var(--gold);box-shadow:0 0 34px rgba(216,169,78,.55)}
+  /* Stage 2 — the choice */
+  .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.4rem;max-width:1100px;margin:0 auto}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:1rem;text-align:center;transition:transform .25s,border-color .25s}
+  .card:hover{transform:translateY(-4px);border-color:var(--gold-bright)}
+  .card img{width:100%;height:190px;object-fit:cover;border-radius:8px}
+  .card h3{color:var(--gold-bright);margin:.7rem 0 .3rem;font-weight:normal}
+  .card p{color:#cdbd97;font-size:.92rem;min-height:3.4em}
+  .chip{display:inline-block;border:1px solid var(--gold);color:var(--gold-bright);
+    border-radius:999px;padding:.15rem .8rem;font-size:.78rem;letter-spacing:.08em}
+  .chip.blue{border-color:var(--blue);color:var(--blue)}
+  /* Stage 3 — parchment */
+  .parchment-wrap{max-width:880px;margin:0 auto;text-align:center}
+  .rise{position:relative;margin-top:1.4rem;min-height:340px;border-radius:12px;
+    background:url('media/scroll-unfurling.jpg') center/cover no-repeat;
+    border:1px solid var(--line);display:none;align-items:center;justify-content:center;overflow:hidden}
+  .rise.show{display:flex}
+  .rise img{width:min(430px,70vw);border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.8);
+    animation:rise 2.6s ease-out}
+  @keyframes rise{from{transform:translateY(46%) scale(.82);opacity:0}
+    to{transform:translateY(0) scale(1);opacity:1}}
+  /* Stage 4 — the listing */
+  .centerpiece{text-align:center;margin-bottom:1.6rem}
+  .centerpiece img{width:min(560px,86vw);border-radius:12px;
+    box-shadow:0 0 0 1px var(--line),0 30px 90px rgba(0,0,0,.75),0 0 90px rgba(216,169,78,.28)}
+  .centerpiece.blue img{box-shadow:0 0 0 1px rgba(93,180,255,.5),0 30px 90px rgba(0,0,0,.75),0 0 90px rgba(93,180,255,.30)}
+  .stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:.8rem;max-width:1100px;margin:0 auto 1.4rem}
+  .station{background:var(--panel);border:1px solid var(--line);color:var(--parchment);
+    border-radius:10px;padding:.9rem .6rem;font-size:.98rem}
+  .station[aria-pressed="true"]{border-color:var(--gold-bright);color:var(--gold-bright);
+    box-shadow:0 0 18px rgba(216,169,78,.35)}
+  .station small{display:block;color:#b7a67e;font-size:.72rem;letter-spacing:.14em;margin-top:.25rem}
+  .panel{display:none;max-width:980px;margin:0 auto;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.6rem}
+  .panel.open{display:block}
+  .panel h3{color:var(--gold-bright);margin-top:0;font-weight:normal}
+  .panel video{width:100%;border-radius:8px;background:#000}
+  .panel iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .panel ul{padding-left:1.2rem} .panel li{margin:.35rem 0}
+  .spec{color:#cdbd97;font-size:.94rem}
+  .honest{border-left:3px solid var(--gold);padding:.4rem .9rem;background:rgba(216,169,78,.08)}
+  /* Surfer */
+  .surfer-stage{position:relative;max-width:760px;margin:0 auto}
+  .surfer-stage img.core{width:100%;border-radius:10px}
+  .sat{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#ffe9b0,var(--gold));border:1px solid #7a5c1e;
+    color:var(--ink);font-weight:bold;box-shadow:0 0 16px rgba(216,169,78,.7)}
+  .sat[aria-pressed="true"]{background:radial-gradient(circle at 35% 35%,#fff,#ffe9b0)}
+  #surfer-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .callout{max-width:760px;margin:1rem auto 0;background:rgba(216,169,78,.10);
+    border:1px solid var(--gold);border-radius:10px;padding:1rem 1.2rem;display:none}
+  .callout.open{display:block}
+  /* Solnik companion */
+  #solnik-companion{position:fixed;right:14px;bottom:14px;z-index:40;display:none;
+    align-items:flex-end;gap:.6rem;max-width:min(330px,86vw)}
+  #solnik-companion.show{display:flex}
+  #solnik-companion img{width:64px;height:64px;border-radius:50%;object-fit:cover;
+    border:2px solid var(--gold);box-shadow:0 0 22px rgba(216,169,78,.6)}
+  #solnik-companion .bubble{background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:.6rem .8rem;font-size:.88rem;color:var(--parchment)}
+  .rail{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;gap:.4rem;flex-wrap:wrap}
+  .rail button{background:rgba(23,18,10,.85);color:#cdbd97;border:1px solid var(--line);
+    border-radius:999px;padding:.35rem .8rem;font-size:.8rem}
+  .rail button[aria-current="true"]{color:var(--gold-bright);border-color:var(--gold-bright)}
+  .motion-toggle{position:fixed;top:12px;right:12px;z-index:40;background:rgba(23,18,10,.85);
+    color:#cdbd97;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.8rem}
+  body.reduced *{animation:none!important;transition:none!important}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<button class="motion-toggle" id="motionToggle" aria-pressed="false">Reduce motion</button>
+
+<!-- STAGE 0 · THE THRESHOLD -->
+<section class="stage active" id="stage0" aria-label="The threshold">
+  <div class="veil"><video src="media/scrolls-arrival.mp4" autoplay muted loop playsinline></video></div>
+  <div class="inner">
+    <p class="kicker">Provadia · The Grand Library</p>
+    <h1>The Living Listing</h1>
+    <p class="sub">No ordinary shelves live here. Every product in this library sleeps inside an
+      ancient parchment — until you choose it, and Solnik wakes it for you.</p>
+    <div class="center">
+      <img class="solnik-guide" src="../solnik/mcr0150-guide-form.jpg" alt="Solnik, keeper and guide of the library, in his luminous guide form">
+      <button class="btn" data-go="1">Enter the Library</button>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 1 · THE WELCOME -->
+<section class="stage" id="stage1" aria-label="Solnik welcomes you">
+  <p class="kicker">The Welcome</p>
+  <h2>Solnik is expecting you</h2>
+  <div class="center">
+    <video class="film" src="../solnik/mcr0150-scrolls-solnik-welcoming.mp4" controls
+      poster="../solnik/mcr0150-guide-form.jpg"></video>
+    <p class="sub">“Welcome. Tell me what you need, and I will bring its parchment myself.
+      Nothing here is a picture of a product — everything here <em>is</em> the product, alive.”</p>
+    <button class="btn" data-go="2">Show me the shelves</button>
+  </div>
+</section>
+
+<!-- STAGE 2 · THE CHOICE -->
+<section class="stage" id="stage2" aria-label="Choose a product">
+  <p class="kicker">The Shelves</p>
+  <h2>Choose, and Solnik will fetch the parchment</h2>
+  <div class="shelf">
+    <article class="card">
+      <img src="../product-501/LISTING_PLATE_501_RESELLER_FRONT_2026-11-28.jpg" alt="Reseller Business OS — its canonical golden form">
+      <h3>#501 · Reseller Business OS</h3>
+      <p>One honest profit number for every flip — on every platform you sell on.</p>
+      <span class="chip">Software · Grand Library</span>
+      <p style="min-height:0;margin-top:.8rem"><button class="btn" data-choose="501">Bring me this parchment</button></p>
+    </article>
+    <article class="card">
+      <img src="../product-502/LISTING_PLATE_502_CONTRACTOR_FRONT_2026-11-28.jpg" alt="Contractor Field Estimator — its canonical electric-blue form">
+      <h3>#502 · Contractor Field Estimator</h3>
+      <p>Price a job from its real costs — labour, burden, materials, subs — in plain numbers.</p>
+      <span class="chip blue">Software · Grand Library</span>
+      <p style="min-height:0;margin-top:.8rem"><button class="btn" data-choose="502">Bring me this parchment</button></p>
+    </article>
+    <article class="card">
+      <img src="media/scroll-unfurling.jpg" alt="An ancient scroll unfurling — the way of the sister library">
+      <h3>The Sister Library</h3>
+      <p>OneJobKits — the Library of Living Scrolls. Near four hundred PDF products, each on its own parchment.</p>
+      <span class="chip">PDF Library · Sister House</span>
+      <p style="min-height:0;margin-top:.8rem"><button class="btn" data-go="5">Visit the sister door</button></p>
+    </article>
+  </div>
+</section>
+
+<!-- STAGE 3 · THE PARCHMENT -->
+<section class="stage" id="stage3" aria-label="The parchment">
+  <p class="kicker">The Parchment</p>
+  <h2 id="parchment-title">Solnik brings the scroll</h2>
+  <div class="parchment-wrap">
+    <video class="film" id="film-appearing" src="media/scroll-appearing.mp4" controls
+      poster="media/scroll-unfurling.jpg"></video>
+    <video class="film" id="film-untying" src="media/cord-untying.mp4" controls style="display:none"></video>
+    <p style="margin-top:1rem">
+      <button class="btn" id="untieBtn">Untie the cord</button>
+    </p>
+    <div class="rise" id="rise">
+      <img id="rise-img" src="../product-501/LISTING_PLATE_501_RESELLER_FRONT_2026-11-28.jpg" alt="The chosen product rising from the living parchment">
+    </div>
+    <p style="margin-top:1.2rem">
+      <button class="btn" id="beholdBtn" disabled>Behold the living listing</button>
+    </p>
+  </div>
+</section>
+
+<!-- STAGE 4 · THE LIVING LISTING -->
+<section class="stage" id="stage4" aria-label="The living listing">
+  <p class="kicker">The Living Listing</p>
+  <div class="centerpiece" id="centerpiece">
+    <img id="cp-img" src="../product-501/LISTING_PLATE_501_RESELLER_FRONT_2026-11-28.jpg" alt="The product, enormous and alive at the centre of its own world">
+    <h2 id="cp-name" style="margin-top:1.1rem">Reseller Business OS</h2>
+    <p class="sub" id="cp-line" style="margin-bottom:.6rem"></p>
+    <p><span class="chip" id="cp-state"></span></p>
+  </div>
+
+  <div class="stations" role="group" aria-label="The six elements">
+    <button class="station" data-panel="word" aria-pressed="false">I · The Word<small>THE WRITTEN TRUTH</small></button>
+    <button class="station" data-panel="cinema" aria-pressed="false">II · The Cinema<small>THE PRODUCT IN FILM</small></button>
+    <button class="station" data-panel="demo" aria-pressed="false">III · The Demonstration<small>THE PRODUCT, WORKING</small></button>
+    <button class="station" data-panel="surfer" aria-pressed="false">IV · The Surfer<small>LAYERS &amp; SATELLITES</small></button>
+    <button class="station" data-panel="solnik" aria-pressed="false">V · Solnik<small>YOUR GUIDE SPEAKS</small></button>
+    <button class="station" data-panel="awakening" aria-pressed="false">VI · The Awakening<small>AI CONNECTION</small></button>
+  </div>
+
+  <div class="panel" id="panel-word">
+    <h3>I · The Word</h3>
+    <p id="word-desc"></p>
+    <h4 style="color:var(--gold-bright)">What it truly does — every capability verified</h4>
+    <ul id="word-caps"></ul>
+    <p class="spec"><strong style="color:var(--gold-bright)">What you receive:</strong> <span id="word-contents"></span></p>
+    <p class="spec"><strong style="color:var(--gold-bright)">What you need:</strong> <span id="word-req"></span></p>
+    <p class="spec"><strong style="color:var(--gold-bright)">Licence:</strong> <span id="word-lic"></span></p>
+    <p class="spec"><strong style="color:var(--gold-bright)">Proven by execution:</strong> <span id="word-test"></span></p>
+    <p class="honest" id="word-price"></p>
+  </div>
+
+  <div class="panel" id="panel-cinema">
+    <h3>II · The Cinema</h3>
+    <video id="cinema-film" controls poster="media/library-hall.jpg"></video>
+    <p class="spec" style="margin-top:1rem">And the parchment itself, alive — the living paper this product rose from:</p>
+    <video src="media/living-parchment.mp4" controls></video>
+  </div>
+
+  <div class="panel" id="panel-demo">
+    <h3>III · The Demonstration — the actual product, working</h3>
+    <p class="spec">This is not a recording. The working software preview runs below —
+      core tools work offline, no account or server required. Optional AI connectivity is separate. Type an item and watch it work.</p>
+    <iframe id="demo-frame" title="The actual product, running" loading="lazy"></iframe>
+    <p style="margin-top:.8rem"><a id="demo-open" href="#" target="_blank" rel="noopener" style="color:var(--gold-bright)">Open the product full-screen ↗</a></p>
+  </div>
+
+  <div class="panel" id="panel-surfer">
+    <h3>IV · The Surfer — the product, taken apart</h3>
+    <p class="spec">The product separates into its layers. Touch a golden satellite to hear what that part is and what it does. Then watch it come home together.</p>
+    <div class="surfer-stage">
+      <svg id="surfer-lines" aria-hidden="true"></svg>
+      <img class="core" id="surfer-img" alt="The product separated into its layers">
+      <div id="satellites"></div>
+    </div>
+    <div class="callout" id="surfer-callout"></div>
+    <p style="text-align:center;margin-top:1rem">
+      <button class="btn" id="reassembleBtn">Reassemble the product</button>
+    </p>
+  </div>
+
+  <div class="panel" id="panel-solnik">
+    <h3>V · Solnik presents</h3>
+    <div style="display:flex;gap:1.2rem;flex-wrap:wrap;align-items:flex-start">
+      <img src="../solnik/mcr0150-guide-form.jpg" alt="Solnik in his luminous guide form" style="width:150px;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--gold)">
+      <div style="flex:1;min-width:240px">
+        <p id="solnik-speech"></p>
+        <video src="../solnik/mcr0150-scrolls-solnik-welcoming.mp4" controls style="width:100%;border-radius:8px"></video>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-awakening">
+    <h3>VI · The Awakening of Intelligence</h3>
+    <video src="../grand-library-awakening/media/AWAKENING_OF_INTELLIGENCE_4K_2026-11-29.mp4" controls
+      poster="../solnik/mcr0150-guide-form.jpg"></video>
+    <p style="margin-top:1rem">This software is complete without any AI — every tool works offline, on your own machine.
+      If you wish, you may enter the shared AI connection chamber. #501 supports optional AI through the shared engine; live provider verification remains pending. #502 is an offline specimen pending its own AI integration.</p>
+    <p class="honest">Your API key is stored in your browser when you save a connection and is sent to your chosen provider to authenticate authorized requests. You can disconnect and forget the saved key. Zero-Cost Lock is enabled by default and blocks remote requests when free pricing cannot be verified.</p>
+    <p id="awakening-state" class="spec"></p>
+    <p><a class="btn" href="../grand-library-awakening/" style="text-decoration:none;display:inline-block">Enter the Awakening chamber</a></p>
+  </div>
+
+  <p style="text-align:center;margin-top:2rem">
+    <button class="btn" data-go="2">Choose another parchment</button>
+  </p>
+</section>
+
+<!-- STAGE 5 · THE SISTER LIBRARY -->
+<section class="stage" id="stage5" aria-label="The sister library">
+  <p class="kicker">The Sister House</p>
+  <h2>OneJobKits — the Library of Living Scrolls</h2>
+  <div class="center">
+    <video class="film" src="media/sister-town-door.mp4" controls poster="media/scroll-unfurling.jpg"></video>
+    <p class="sub">Two businesses. Two libraries. One interconnected civilization.
+      The sister library keeps its own way: every PDF product on its own living parchment,
+      and its purchase completes at the sister house's own store — exactly as it always has.</p>
+    <p>
+      <a class="btn" href="https://onejobkits.com" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Visit onejobkits.com ↗</a>
+      <button class="btn" data-go="2">Back to the shelves</button>
+    </p>
+  </div>
+</section>
+
+<!-- Solnik companion + stage rail -->
+<div id="solnik-companion" aria-live="polite">
+  <div class="bubble" id="solnik-line">Welcome to the Grand Library.</div>
+  <img src="../solnik/mcr0150-guide-form.jpg" alt="Solnik, your guide">
+</div>
+<nav class="rail" aria-label="Journey stages">
+  <button data-go="0">Threshold</button>
+  <button data-go="1">Welcome</button>
+  <button data-go="2">Shelves</button>
+  <button data-go="3">Parchment</button>
+  <button data-go="4">The Listing</button>
+  <button data-go="5">Sister Door</button>
+</nav>
+
+<script src="listing-data.js"></script>
+<script src="../shared-intelligence/provadia_providers.js"></script>
+<script src="../shared-intelligence/provadia_shim.js"></script>
+<script src="../shared-intelligence/provadia_gateway.js"></script>
+<script src="../shared-intelligence/provadia_shared_boot.js"></script>
+<script>
+(function(){
+  "use strict";
+  var PATHS = {
+    "501": { front:"../product-501/LISTING_PLATE_501_RESELLER_FRONT_2026-11-28.jpg",
+             separated:"../product-501/LISTING_PLATE_501_RESELLER_SEPARATED_2026-11-28.jpg",
+             film:"../library-501-journey/FILM_501_DESCRIPTION_2026-11-28.mp4",
+             demo:"../product-501-cinematic/provadia_501_reseller_living_software.html", blue:false },
+    "502": { front:"../product-502/LISTING_PLATE_502_CONTRACTOR_FRONT_2026-11-28.jpg",
+             separated:"../product-502/LISTING_PLATE_502_CONTRACTOR_SEPARATED_2026-11-28.jpg",
+             film:"media/film-502.mp4",
+             demo:"../product-502/LIVING_502.html", blue:true }
+  };
+  var current = "501";
+  var LINES = {
+    0:"Welcome to the Grand Library.",
+    1:"I have been expecting you.",
+    2:"Choose, and I will fetch the parchment myself.",
+    3:"Careful… the cord is older than the town.",
+    5:"The sister house keeps its own door, as it should."
+  };
+  function $(s){ return document.querySelector(s); }
+  function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+
+  function go(n){
+    $$(".stage").forEach(function(st){ st.classList.remove("active"); });
+    var el = $("#stage"+n); if(el) el.classList.add("active");
+    $$(".stage video").forEach(function(v){ if(!el.contains(v)){ try{v.pause();}catch(e){} } });
+    $$(".rail button").forEach(function(b){
+      b.setAttribute("aria-current", b.getAttribute("data-go")===String(n) ? "true" : "false");
+    });
+    $("#solnik-companion").classList.toggle("show", n!==0);
+    var line = (n===4) ? ("Behold — "+window.LISTING_DATA[current].name+", alive. Walk its six elements with me.") : LINES[n];
+    if(line) $("#solnik-line").textContent = line;
+    window.scrollTo(0,0);
+  }
+  $$("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){ go(parseInt(b.getAttribute("data-go"),10)); });
+  });
+
+  /* ---- Stage 3: the parchment ---- */
+  function resetParchment(){
+    var a=$("#film-appearing"), u=$("#film-untying");
+    a.style.display=""; u.style.display="none";
+    try{ u.pause(); u.currentTime=0; }catch(e){}
+    $("#rise").classList.remove("show");
+    $("#beholdBtn").disabled = true;
+    $("#untieBtn").disabled = false;
+  }
+  $("#untieBtn").addEventListener("click", function(){
+    var a=$("#film-appearing"), u=$("#film-untying");
+    a.style.display="none"; try{a.pause();}catch(e){}
+    u.style.display=""; 
+    $("#untieBtn").disabled = true;
+    var done=false;
+    function reveal(){ if(done) return; done=true;
+      $("#rise").classList.add("show"); $("#beholdBtn").disabled=false; }
+    u.addEventListener("ended", reveal);
+    setTimeout(reveal, 9000);
+    var p=u.play(); if(p&&p.catch) p.catch(function(){ reveal(); });
+  });
+  $("#beholdBtn").addEventListener("click", function(){ render(current); go(4); });
+
+  /* ---- Choosing ---- */
+  $$("[data-choose]").forEach(function(b){
+    b.addEventListener("click", function(){
+      current = b.getAttribute("data-choose");
+      var d = window.LISTING_DATA[current];
+      $("#parchment-title").textContent = "Solnik brings the scroll of "+d.name;
+      $("#rise-img").src = PATHS[current].front;
+      resetParchment(); go(3);
+      var a=$("#film-appearing"); var p=a.play(); if(p&&p.catch) p.catch(function(){});
+    });
+  });
+
+  /* ---- Stage 4: render the listing from real data ---- */
+  function render(id){
+    var d = window.LISTING_DATA[id], P = PATHS[id];
+    $("#cp-img").src = P.front;
+    $("#centerpiece").classList.toggle("blue", !!P.blue);
+    $("#cp-name").textContent = "#"+d.id+" · "+d.name;
+    $("#cp-line").textContent = d.one_line;
+    $("#cp-state").textContent = "Price: "+d.price+" · Purchase: "+d.purchase;
+    /* The Word */
+    $("#word-desc").textContent = d.description;
+    $("#word-caps").innerHTML = d.capabilities.map(function(c){ return "<li>"+c+"</li>"; }).join("");
+    $("#word-contents").textContent = d.contents;
+    $("#word-req").textContent = d.requirements;
+    $("#word-lic").textContent = d.licensing;
+    $("#word-test").textContent = d.test.passed+" of "+d.test.total+" checks passed by execution.";
+    $("#word-price").textContent = "The honest state of this shelf: the price is "+d.price.toLowerCase()+
+      " and purchasing is "+d.purchase+". Nothing here pretends otherwise — when the founder opens the till, this panel will carry the true price.";
+    /* The Cinema */
+    $("#cinema-film").src = P.film;
+    /* The Demonstration */
+    $("#demo-frame").src = P.demo;
+    $("#demo-open").href = P.demo;
+    /* Solnik speaks */
+    $("#solnik-speech").textContent =
+      "This is "+d.name+". "+d.one_line+" I have watched it work with my own eyes — "+
+      d.test.passed+" of "+d.test.total+" examinations passed, every one by running it, not by trusting it. "+
+      "Walk the six stations around it: read its Word, watch its Cinema, put your own hands on the Demonstration, "+
+      "let the Surfer take it apart for you — and if your heart wishes it, I will show you how to awaken it. "+
+      "Its price is held by the founder's own ruling, and I will never invent one. That is the law of this library.";
+    /* The Surfer */
+    buildSurfer(id);
+    /* The Awakening state */
+    try{
+      var saved = window.ProvadiaShared ? window.ProvadiaShared.load() : null;
+      $("#awakening-state").textContent = saved && saved.provider
+        ? "This browser already holds a saved connection ("+saved.provider+(saved.model ? " · "+saved.model : "")+"). It wakes in the chamber, under your consent."
+        : "No connection is saved in this browser yet. The chamber will walk you through it, one honest step at a time.";
+    }catch(e){ $("#awakening-state").textContent=""; }
+    $$(".panel").forEach(function(p){ p.classList.remove("open"); });
+    $$(".station").forEach(function(s){ s.setAttribute("aria-pressed","false"); });
+  }
+
+  /* ---- The Surfer ---- */
+  var SAT_POS = [[10,16],[32,5],[56,3],[80,7],[93,32],[94,64]];
+  function buildSurfer(id){
+    var d = window.LISTING_DATA[id], P = PATHS[id];
+    var img = $("#surfer-img"); img.src = P.separated; img.dataset.mode="separated";
+    var box = $("#satellites"); box.innerHTML=""; box.style.display="";
+    $("#reassembleBtn").textContent="Reassemble the product";
+    $("#surfer-callout").classList.remove("open");
+    d.capabilities.slice(0,6).forEach(function(cap, i){
+      var b=document.createElement("button");
+      b.className="sat"; b.textContent=String(i+1);
+      b.style.left=SAT_POS[i][0]+"%"; b.style.top=SAT_POS[i][1]+"%";
+      b.setAttribute("aria-pressed","false");
+      b.setAttribute("aria-label","Satellite "+(i+1)+": "+cap);
+      b.addEventListener("click", function(){
+        $$(".sat").forEach(function(s){ s.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        var c=$("#surfer-callout");
+        c.innerHTML="<strong style='color:var(--gold-bright)'>Layer "+(i+1)+" — </strong>"+cap;
+        c.classList.add("open"); drawLines();
+      });
+      box.appendChild(b);
+    });
+    setTimeout(drawLines, 60);
+  }
+  function drawLines(){
+    var stage=$(".surfer-stage"), svg=$("#surfer-lines");
+    if(!stage || !svg) return;
+    var w=stage.clientWidth, h=stage.clientHeight;
+    svg.setAttribute("viewBox","0 0 "+w+" "+h);
+    var cx=w/2, cy=h/2, s="";
+    $$(".sat").forEach(function(b){
+      var x=b.offsetLeft, y=b.offsetTop;
+      s+="<line x1='"+cx+"' y1='"+cy+"' x2='"+x+"' y2='"+y+"' stroke='rgba(216,169,78,.55)' stroke-width='1.2'/>";
+    });
+    svg.innerHTML=s;
+  }
+  window.addEventListener("resize", drawLines);
+  $("#reassembleBtn").addEventListener("click", function(){
+    var img=$("#surfer-img"), P=PATHS[current];
+    if(img.dataset.mode==="separated"){
+      img.src=P.front; img.dataset.mode="whole";
+      $("#satellites").style.display="none"; $("#surfer-lines").innerHTML="";
+      $("#surfer-callout").classList.remove("open");
+      this.textContent="Separate it again";
+    }else{
+      img.src=P.separated; img.dataset.mode="separated";
+      $("#satellites").style.display=""; buildSurfer(current);
+      this.textContent="Reassemble the product";
+    }
+  });
+
+  /* ---- Stations ---- */
+  $$(".station").forEach(function(s){
+    s.addEventListener("click", function(){
+      var key=s.getAttribute("data-panel");
+      var panel=$("#panel-"+key);
+      var was=panel.classList.contains("open");
+      $$(".panel").forEach(function(p){ p.classList.remove("open"); });
+      $$(".station").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      if(!was){ panel.classList.add("open"); s.setAttribute("aria-pressed","true");
+        if(key==="surfer") setTimeout(drawLines,60);
+        panel.scrollIntoView({behavior:"smooth",block:"start"}); }
+    });
+  });
+
+  /* ---- Motion toggle ---- */
+  $("#motionToggle").addEventListener("click", function(){
+    var on=document.body.classList.toggle("reduced");
+    this.setAttribute("aria-pressed", on?"true":"false");
+    this.textContent = on ? "Restore motion" : "Reduce motion";
+  });
+
+  render("501");
+})();
+</script>
+</body>
+</html>
