@@ -462,7 +462,11 @@
   });
 
   /* ---- Stage 3: the parchment ---- */
+  var parchmentRev = 0;   /* journey revision: stale timers/listeners from an
+                             earlier parchment can never fire into a new one
+                             (PCN-20261129-0020, second finding) */
   function resetParchment(){
+    parchmentRev++;
     var a=$("#film-appearing"), u=$("#film-untying");
     a.style.display=""; u.style.display="none";
     try{ u.pause(); u.currentTime=0; }catch(e){}
@@ -475,9 +479,10 @@
     a.style.display="none"; try{a.pause();}catch(e){}
     u.style.display=""; 
     $("#untieBtn").disabled = true;
+    var rev = ++parchmentRev;
     var done=false;
     var watchdog=null;
-    function reveal(){ if(done) return; done=true;
+    function reveal(){ if(done || rev !== parchmentRev) return; done=true;
       if(watchdog){ clearInterval(watchdog); watchdog=null; }
       $("#rise").classList.add("show"); $("#beholdBtn").disabled=false;
       /* The world flows on its own: once the product has risen, the living
@@ -500,7 +505,7 @@
        it never advances under their pause. */
     var stallSeconds=0;
     watchdog=setInterval(function(){
-      if(done){ clearInterval(watchdog); return; }
+      if(done || rev !== parchmentRev){ clearInterval(watchdog); return; }
       if(u.ended){ reveal(); return; }
       if(!u.paused){ stallSeconds++; if(stallSeconds>14) reveal(); }
     }, 1000);
