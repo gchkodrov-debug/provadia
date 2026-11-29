@@ -18,7 +18,7 @@ window.LISTING_DATA={
    "Saved Scenarios \u2014 save, name and compare priced flips, persisted in IndexedDB",
    "Import / export everything \u2014 JSON + CSV export of items, sourcing entries and scenarios; CSV/JSON import with plain-English row-level errors",
    "Gen 1 bridge \u2014 import the Reseller Profit Tracker spreadsheet kit's Item Log CSV; fees recomputed at the corrected rates and both sets of numbers shown side by side",
-   "Fully offline operation \u2014 every feature works with the network disconnected and from file://; data never leaves the user's machine"
+   "Fully offline core \u2014 every built-in feature works with the network disconnected and from file://, and your records stay on your machine; the optional AI mode sends only what you ask it to, to the provider you choose"
   ],
   "contents": "Buyer receives ResellerBusinessOS-1.0.zip containing: 'Reseller Business OS.html' (the whole app, one file), README.md, INSTALL-GUIDE.md, LICENSE.txt, THIRD-PARTY-LICENSES.txt, VERSION.txt, CHANGELOG.md, MANIFEST.sha256, and a screenshots/ folder (calculator phone + desktop, item-log desktop). Source: package folder software-factory/specimen-501/package/ResellerBusinessOS-1.0/ as listed on disk.",
   "requirements": "Any modern web browser (Chrome, Edge, Firefox, Safari) on a computer, tablet or phone. Nothing to install. No internet connection needed \u2014 the app runs from the local file and works offline. Source: software-factory/specimen-501/package/ResellerBusinessOS-1.0/README.md ('What you need') and INSTALL-GUIDE.md.",
