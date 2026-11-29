@@ -26,6 +26,9 @@ window.LISTING_DATA={
   "price": "$99.00",
   "purchase": "CLOSED",
   "price_satellites": ["Pay once.", "No mandatory subscription.", "Yours to keep."],
+  "price_truths": ["One-time purchase", "Own it forever", "No subscription", "Works offline", "Optional AI with your own key"],
+  "share_url": "https://provadiacoin.com/grand-library/grand-library-listing/",
+  "trust": { "judgeme_url": null, "trustpilot_url": null },
   "test": {
    "passed": 33,
    "total": 33
@@ -54,6 +57,8 @@ window.LISTING_DATA={
   "licensing": "Presentation specimen \u2014 not yet licensed for sale. (A buyer licence, LICENSE.txt, exists inside the package \u2014 non-exclusive, perpetual, own business/personal use, no redistribution \u2014 but publication and sale are held pending the founder's decision, so no licence is currently offered.)",
   "price": "HELD \u2014 founder decision pending",
   "purchase": "CLOSED",
+  "share_url": "https://provadiacoin.com/grand-library/grand-library-listing/",
+  "trust": { "judgeme_url": null, "trustpilot_url": null },
   "test": {
    "passed": 44,
    "total": 44
