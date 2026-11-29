@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VI · The Awakening of Intelligence — Grand Library of PROVADIA</title>
+<style>
+  :root{
+    --ink:#f3e9d2; --gold:#d9a441; --gold2:#f0c569; --dim:#b8a888;
+    --panel:rgba(24,18,10,.88); --line:rgba(217,164,65,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#0a0705;color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;}
+  body{background:radial-gradient(1200px 700px at 50% -10%, #2a1e0e 0%, #0a0705 60%);}
+  .wrap{max-width:1060px;margin:0 auto;padding:28px 18px 60px}
+  .kicker{letter-spacing:.35em;text-transform:uppercase;color:var(--gold);
+    font-size:12px;text-align:center}
+  h1{font-size:clamp(28px,4.5vw,44px);text-align:center;margin:.25em 0 .1em;
+    color:var(--gold2);font-weight:normal}
+  .word{max-width:760px;margin:10px auto 26px;text-align:center;
+    font-size:17px;line-height:1.65;color:var(--ink)}
+  .word em{color:var(--gold2)}
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .filmwrap{position:relative;border-radius:10px;overflow:hidden;background:#000}
+  video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+  .filmctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  button,.btn{font-family:inherit;cursor:pointer;border-radius:999px;
+    border:1px solid var(--gold);background:linear-gradient(180deg,#3a2a12,#241a0a);
+    color:var(--gold2);padding:11px 22px;font-size:15px;text-decoration:none;display:inline-block}
+  button:hover,.btn:hover{background:linear-gradient(180deg,#4a3517,#2e2008)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .ghost{background:transparent;color:var(--dim);border-color:rgba(184,168,136,.4)}
+  .hidden{display:none !important}
+  h2{color:var(--gold2);font-weight:normal;font-size:26px;margin:.2em 0 .4em}
+  .solnik-line{font-size:17px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0}
+  .prov{border:1px solid var(--line);border-radius:10px;padding:13px 14px;cursor:pointer;
+    background:rgba(255,255,255,.02)}
+  .prov:hover{border-color:var(--gold)}
+  .prov.active{border-color:var(--gold2);background:rgba(217,164,65,.12);
+    box-shadow:0 0 0 1px var(--gold2) inset}
+  .prov b{color:var(--gold2);font-weight:normal;font-size:17px;display:block}
+  .prov span{color:var(--dim);font-size:13.5px;line-height:1.45;display:block;margin-top:4px}
+  label{display:block;margin:14px 0 6px;color:var(--gold2);font-size:15px}
+  input[type=text],input[type=password]{width:100%;padding:12px 14px;border-radius:8px;
+    border:1px solid var(--line);background:#120d06;color:var(--ink);font-size:16px;font-family:inherit}
+  .hint{color:var(--dim);font-size:13.5px;margin-top:5px;line-height:1.5}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:15px;line-height:1.55}
+  .check input{margin-top:4px;transform:scale(1.25)}
+  .warn{border:1px solid #a33;border-radius:8px;padding:10px 14px;color:#f0b9b9;
+    background:rgba(120,20,20,.18);font-size:14.5px;line-height:1.55}
+  .status{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:16px;
+    font-size:15px;line-height:1.6;background:rgba(255,255,255,.03);white-space:pre-wrap}
+  .status.ok{border-color:#7a9a4d;background:rgba(90,120,40,.15)}
+  .status.err{border-color:#a33;background:rgba(120,20,20,.15)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .divider{text-align:center;color:var(--dim);letter-spacing:.25em;margin:30px 0 6px;font-size:12px}
+  .offline{border:1px dashed var(--line);border-radius:10px;padding:16px;margin-top:8px}
+  footer{margin-top:34px;text-align:center;color:var(--dim);font-size:14px;line-height:2}
+  footer a{color:var(--gold)}
+  .askrow{display:flex;gap:10px;flex-wrap:wrap}
+  .askrow input{flex:1 1 320px}
+  #askReply{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Grand Library of Provadia · Living Software · Element VI</p>
+  <h1>The Awakening of Intelligence</h1>
+  <p class="word">The instrument is built. Its mechanisms are real, and they work
+  <em>completely offline, forever</em>. What you are about to see is the moment it may —
+  only if <em>you</em> choose — open its five golden portals to a living mind.
+  The choice is yours, the key is yours, and the key never leaves your device
+  except to the one provider you choose.</p>
+
+  <!-- ============ STAGE 1 · THE FILM ============ -->
+  <section class="stage" id="stageFilm">
+    <div class="filmwrap">
+      <video id="film" src="media/AWAKENING_OF_INTELLIGENCE_4K_2026-11-29.mp4"
+             poster="media/poster-awakening.jpg" playsinline preload="metadata"></video>
+    </div>
+    <div class="filmctl">
+      <button id="beginBtn" type="button">Begin the Awakening</button>
+      <button id="skipBtn" type="button" class="ghost">Skip the film</button>
+      <button id="reducedBtn" type="button" class="ghost hidden">Continue without motion</button>
+    </div>
+    <p class="hint" style="text-align:center">The Awakening of Intelligence · 4K master ·
+    Solnik joins his heart to the instrument, and five portals open.
+    When the film ends, the portals become real.</p>
+  </section>
+
+  <!-- ============ STAGE 2 · THE REAL CONNECTION INTERFACE ============ -->
+  <section class="stage hidden" id="stageConnect" aria-live="polite">
+    <h2>Choose how the instrument thinks</h2>
+    <p class="solnik-line">Solnik: <em>“I am already whole without any connection —
+    every tool in this instrument works offline. But if you wish, lend me a mind
+    of your choosing. Bring your own key from any of these houses, and I will
+    speak through it. Or keep me offline. Both are honourable.”</em></p>
+
+    <div class="grid" id="provGrid" role="listbox" aria-label="Intelligence providers"></div>
+
+    <label for="modelInput">Model</label>
+    <input type="text" id="modelInput" autocomplete="off" placeholder="Type the model name">
+    <p class="hint" id="modelHint"></p>
+
+    <div id="baseRow" class="hidden">
+      <label for="baseInput">Endpoint (base URL)</label>
+      <input type="text" id="baseInput" autocomplete="off" placeholder="https://…">
+      <p class="hint">Required for a local or custom endpoint. For the named houses above, leave empty to use the official endpoint.</p>
+    </div>
+
+    <label for="keyInput">Your API key</label>
+    <input type="password" id="keyInput" autocomplete="off" placeholder="Paste your own key — it stays on this device">
+    <p class="hint" id="keyHint">Stored only in this browser on this device. Never written into the software, never sent anywhere except the provider you chose.</p>
+
+    <div class="check">
+      <input type="checkbox" id="lockChk" checked>
+      <label for="lockChk" style="margin:0;color:var(--ink)"><b style="color:var(--gold2)">Zero-Cost Lock — ON.</b>
+      Only models verified as free may answer. A paid model is refused <i>before</i> anything is sent, so this instrument can never quietly spend your money.</label>
+    </div>
+    <p class="warn hidden" id="lockWarn">You have opened the Zero-Cost Lock. Paid models become
+    allowed, and any charges are billed by your provider to <b>your own account</b>.
+    PROVADIA never sees, holds or marks up your key or your usage.</p>
+
+    <div class="check">
+      <input type="checkbox" id="consentChk">
+      <label for="consentChk" style="margin:0;color:var(--ink)">I consent to connect with my own key.
+      I understand my key stays on this device, and my questions travel only to the provider I chose above.</label>
+    </div>
+
+    <div class="row">
+      <button id="testBtn" type="button">Test the connection</button>
+      <button id="activateBtn" type="button">Save &amp; awaken</button>
+      <button id="disconnectBtn" type="button" class="ghost">Disconnect &amp; forget my key</button>
+    </div>
+    <div class="status hidden" id="statusBox"></div>
+
+    <div id="askZone" class="hidden">
+      <label for="askInput">Ask the awakened instrument one question</label>
+      <div class="askrow">
+        <input type="text" id="askInput" placeholder="e.g. What does this instrument do for a reseller?">
+        <button id="askBtn" type="button">Ask Solnik</button>
+      </div>
+      <div class="status hidden" id="askReply"></div>
+    </div>
+
+    <p class="divider">— OR —</p>
+    <div class="offline">
+      <h2 style="font-size:21px">Remain completely offline</h2>
+      <p class="solnik-line">No key. No account. No connection. The instrument keeps
+      every one of its tools — calculators, planners, records — working entirely
+      on your machine, exactly as it does today.</p>
+      <div class="row">
+        <button id="offlineBtn" type="button">Stay offline</button>
+        <a class="btn" href="../product-501-cinematic/provadia_501_reseller_living_software.html">Enter the Reseller Business OS →</a>
+      </div>
+      <div class="status hidden" id="offlineBox"></div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../grand-library-discovery/index.html">← Back to Discovery — Ask Solnik</a> ·
+    <a href="../library-501-journey/grand_library_501_journey.html">The Journey Chamber</a> ·
+    <a href="../library.html">The Grand Library</a><br>
+    Purchasing is CLOSED · Prices are HELD · The instrument is demonstrated, not sold, in this room.
+  </footer>
+</div>
+
+<script src="../shared-intelligence/provadia_providers.js"></script>
+<script src="../shared-intelligence/provadia_shim.js"></script>
+<script src="../shared-intelligence/provadia_gateway.js"></script>
+<script src="../shared-intelligence/provadia_shared_boot.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var Shared = window.ProvadiaShared || { engine:null, load:function(){return null;}, apply:function(){}, clear:function(){} };
+  var engine = Shared.engine;
+
+  /* ---------- Stage 1: film → interface ---------- */
+  var film = $("film");
+  function reveal(){
+    $("stageFilm").classList.add("hidden");
+    $("stageConnect").classList.remove("hidden");
+    $("stageConnect").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+  }
+  if (reduced) $("reducedBtn").classList.remove("hidden");
+  $("beginBtn").addEventListener("click", function(){
+    if (reduced){ reveal(); return; }
+    film.play().catch(function(){ reveal(); });
+  });
+  $("skipBtn").addEventListener("click", reveal);
+  $("reducedBtn").addEventListener("click", reveal);
+  film.addEventListener("ended", reveal);
+
+  /* ---------- Providers (canonical PCN-0141 ids) ---------- */
+  var PROVIDERS = [
+    { id:"openrouter",   name:"OpenRouter",     blurb:"Many houses, one door. Verified free models work under the Zero-Cost Lock.", model:"openrouter/free", hint:"Free today: openrouter/free · google/gemma-4-31b-it:free · google/gemma-4-26b-a4b-it:free", key:true },
+    { id:"gemini",       name:"Google Gemini",  blurb:"Google's own mind, through your AI Studio key.", model:"", hint:"Type your Gemini model name, e.g. gemini-2.5-flash", key:true },
+    { id:"deepseek",     name:"DeepSeek",       blurb:"DeepSeek's reasoning models, through your own key.", model:"deepseek-chat", hint:"e.g. deepseek-chat", key:true },
+    { id:"openai",       name:"OpenAI",         blurb:"OpenAI's models, through your own key.", model:"", hint:"Type your OpenAI model name", key:true },
+    { id:"grok",         name:"Grok (xAI)",     blurb:"xAI's Grok, through your own key.", model:"", hint:"Type your Grok model name", key:true },
+    { id:"ollama-cloud", name:"Ollama Cloud",   blurb:"The hosted Ollama bench — many open models under one key.", model:"gemma4:31b", hint:"e.g. gemma4:31b", key:true },
+    { id:"ollama-local", name:"Ollama Local",   blurb:"A mind running on your own machine. No key, nothing leaves the house.", model:"", hint:"Type the local model name you installed", key:false, base:"http://localhost:11434" },
+    { id:"generic",      name:"Another provider", blurb:"Any OpenAI-compatible endpoint you trust. The endpoint is required.", model:"", hint:"Type the model name your endpoint serves", key:true, base:"" }
+  ];
+  var selected = null;
+  var grid = $("provGrid");
+  PROVIDERS.forEach(function(p){
+    var d = document.createElement("div");
+    d.className = "prov"; d.setAttribute("role","option"); d.tabIndex = 0;
+    d.innerHTML = "<b></b><span></span>";
+    d.querySelector("b").textContent = p.name;
+    d.querySelector("span").textContent = p.blurb;
+    d.addEventListener("click", function(){ select(p, d); });
+    d.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); select(p, d); } });
+    grid.appendChild(d);
+  });
+  function select(p, el){
+    if (selected && selected.id !== p.id) { invalidateOperations(); $("keyInput").value = ""; $("consentChk").checked = false; applyConsentState(); }
+    selected = p;
+    Array.prototype.forEach.call(grid.children, function(c){ c.classList.remove("active"); });
+    el.classList.add("active");
+    $("modelInput").value = p.model || "";
+    $("modelInput").placeholder = p.hint || "Type the model name";
+    $("modelHint").textContent = p.hint || "";
+    var needsBase = (p.id === "generic" || p.id === "ollama-local");
+    $("baseRow").classList.toggle("hidden", !needsBase);
+    if (needsBase) $("baseInput").value = p.base || "";
+    $("keyInput").disabled = !p.key;
+    $("keyHint").textContent = p.key
+      ? "Stored only in this browser on this device. Never written into the software, never sent anywhere except the provider you chose."
+      : "This house needs no key — the mind runs on your own machine.";
+  }
+
+  /* ---------- Status ---------- */
+  function status(box, text, kind){
+    box.classList.remove("hidden","ok","err");
+    if (kind) box.classList.add(kind);
+    box.textContent = text;
+  }
+  function errText(r){
+    if (!r) return "No answer.";
+    var code = r.code || (r.error && r.error.code) || "ERROR";
+    var msg = r.message || (r.error && r.error.message) || String(r.error || "");
+    return code + (msg ? " — " + msg : "");
+  }
+
+  /* ---------- Config ---------- */
+  function currentCfg(){
+    if (!selected) return null;
+    var cfg = {
+      provider: selected.id,
+      model: $("modelInput").value.trim(),
+      apiKey: selected.key ? $("keyInput").value.trim() : "",
+      freeOnly: $("lockChk").checked
+    };
+    var base = $("baseInput").value.trim();
+    if (base && (selected.id === "generic" || selected.id === "ollama-local")) cfg.baseUrl = base;
+    return cfg;
+  }
+  function consentGate(){
+    if (!selected){ status($("statusBox"), "Choose a provider first — or remain completely offline below.", "err"); return false; }
+    if (!$("consentChk").checked){ status($("statusBox"), "Your consent comes first: tick the consent box, and only then will anything be sent.", "err"); return false; }
+    if (!engine){ status($("statusBox"), "The shared intelligence engine is not loaded in this copy. Nothing was sent.", "err"); return false; }
+    return true;
+  }
+
+  $("lockChk").addEventListener("change", function(){
+    $("lockWarn").classList.toggle("hidden", $("lockChk").checked);
+  });
+
+  /* ---------- Consent is a live gate (Guardian correction, 2026-11-29) ----------
+     Withdrawing consent immediately disables every control that can send an
+     external request, and every handler re-checks consent before sending.
+     sessionEpoch invalidates any response still in flight when the connection
+     state changes (consent withdrawn, disconnect, or stay-offline). */
+  var sessionEpoch = 0;
+  var sessionController = new AbortController();
+  var externalStopped = true;
+  var active = false;
+  function invalidateOperations(){
+    sessionEpoch++;
+    sessionController.abort();
+    sessionController = new AbortController();
+    externalStopped = true;
+    active = false;
+    $("askZone").classList.add("hidden");
+    $("askReply").classList.add("hidden");
+  }
+  function operation(cfg){
+    var epoch = sessionEpoch, signal = sessionController.signal;
+    function valid(){ return epoch === sessionEpoch && !signal.aborted && $("consentChk").checked && !externalStopped; }
+    return {engine:Shared.createOperation(cfg, valid, signal), valid:valid};
+  }
+  ["modelInput", "baseInput", "keyInput", "lockChk"].forEach(function(id){
+    $(id).addEventListener("input", function(){ invalidateOperations(); $("consentChk").checked = false; applyConsentState(); });
+    $(id).addEventListener("change", function(){ invalidateOperations(); $("consentChk").checked = false; applyConsentState(); });
+  });
+  var REQUEST_BUTTONS = ["testBtn", "activateBtn", "askBtn"];
+  function applyConsentState(){
+    var on = $("consentChk").checked;
+    REQUEST_BUTTONS.forEach(function(id){ $(id).disabled = !on || (id === "askBtn" && !active); });
+  }
+  $("consentChk").addEventListener("change", function(){
+    applyConsentState();
+    if (!$("consentChk").checked){
+      invalidateOperations();
+      applyConsentState();
+      status($("statusBox"), "Consent withdrawn. Every external request is now blocked — testing, awakening and questions stay closed until you consent again.", "err");
+    }
+  });
+  applyConsentState();
+
+  $("testBtn").addEventListener("click", async function(){
+    if (!consentGate()) return;
+    externalStopped = false; /* a deliberate Test with consent given is fresh authorization */
+    var cfg = currentCfg();
+    var box = $("statusBox");
+    var epoch = sessionEpoch;
+    status(box, "Testing the connection to " + selected.name + "…");
+    try {
+      var op = operation(cfg);
+      var r = await op.engine.testConnection();
+      if (!op.valid()) return;
+      if (epoch !== sessionEpoch) return;
+      if (r && r.ok) status(box, "Connection proven. " + selected.name + " answered" + (r.model ? " as " + r.model : "") + (r.latencyMs ? " in " + Math.round(r.latencyMs) + " ms" : "") + ". Nothing else was sent.", "ok");
+      else status(box, "The connection did not open: " + errText(r), "err");
+    } catch (e) { if (epoch !== sessionEpoch) return; status(box, "The connection did not open: " + errText(e), "err"); }
+  });
+
+  $("activateBtn").addEventListener("click", async function(){
+    if (!consentGate()) return;
+    externalStopped = false; /* a deliberate Save & awaken with consent given is fresh authorization */
+    var cfg = currentCfg();
+    var box = $("statusBox");
+    var epoch = sessionEpoch;
+    status(box, "Awakening the instrument through " + selected.name + "…");
+    try {
+      var op = operation(cfg);
+      var r = await op.engine.testConnection();
+      if (!op.valid()) return;
+      if (epoch !== sessionEpoch) return;
+      if (r && r.ok){
+        Shared.apply(cfg);
+        externalStopped = false;
+        active = true;
+        applyConsentState();
+        status(box, "Awake. The instrument now thinks through " + selected.name + " (" + (r.model || cfg.model) + "), under " + (cfg.freeOnly ? "the Zero-Cost Lock" : "your unlocked choice") + ". Your key is saved on this device only, and the same awakening travels with you into the software.", "ok");
+        $("askZone").classList.remove("hidden");
+      } else {
+        status(box, "Connection not activated; the test answered: " + errText(r) + " — check the key and model, then test again.", "err");
+      }
+    } catch (e) { if (epoch !== sessionEpoch) return; status(box, "The awakening paused: " + errText(e), "err"); }
+  });
+
+  $("disconnectBtn").addEventListener("click", function(){
+    invalidateOperations();
+    $("consentChk").checked = false;
+    applyConsentState();
+    Shared.clear();
+    $("keyInput").value = "";
+    $("askZone").classList.add("hidden");
+    $("askReply").classList.add("hidden");
+    status($("statusBox"), "Disconnected. Your saved key and settings are forgotten on this device. The instrument remains complete offline.", "ok");
+  });
+
+  $("askBtn").addEventListener("click", async function(){
+    var q = $("askInput").value.trim();
+    var box = $("askReply");
+    if (!q){ status(box, "Ask a question first.", "err"); return; }
+    if (!$("consentChk").checked){ status(box, "Consent is withdrawn — nothing can be sent. Tick the consent box to ask again.", "err"); return; }
+    if (!engine){ status(box, "The shared intelligence engine is not loaded in this copy.", "err"); return; }
+    if (!active || externalStopped){ status(box, "Activate the connection with fresh consent first.", "err"); return; }
+    var epoch = sessionEpoch;
+    status(box, "Solnik is thinking…");
+    try {
+      var cfgNow = currentCfg();
+      var op = operation(cfgNow);
+      var r = await op.engine.chat([
+        { role:"system", content:"You are Solnik, keeper of the Grand Library of PROVADIA, speaking from inside the Reseller Business OS. Answer briefly and truly. The instrument works completely offline; purchasing is closed and prices are held — never invent a price or a promise." },
+        { role:"user", content:q }
+      ], { freeOnly: $("lockChk").checked });
+      if (!op.valid() || epoch !== sessionEpoch) return;
+      status(box, (r && r.text) ? r.text : "No words came back: " + errText(r), (r && r.text) ? "ok" : "err");
+    } catch (e) {
+      if (epoch !== sessionEpoch) return;
+      var t = errText(e);
+      if (t.indexOf("PAID_MODEL_REFUSED") === 0)
+        status(box, "The Zero-Cost Lock refused: this model is not verified free, so nothing was sent and nothing was spent. Choose a verified free model, or open the lock deliberately above.", "err");
+      else status(box, "Solnik could not answer: " + t, "err");
+    }
+  });
+
+  $("offlineBtn").addEventListener("click", function(){
+    invalidateOperations();
+    $("consentChk").checked = false;
+    applyConsentState();
+    Shared.clear();
+    $("keyInput").value = "";
+    $("askZone").classList.add("hidden");
+    $("askReply").classList.add("hidden");
+    $("askInput").value = "";
+    status($("statusBox"), "Connection deactivated. The instrument is offline and your key is cleared from this room.", "ok");
+    status($("offlineBox"), "Offline it is. Your key is cleared, the connection is deactivated, your consent is reset, no question can be sent, and any answer still on its way has been set aside. Every tool in the instrument keeps working on your machine alone. You can awaken it later, any time, from this room — with fresh consent.", "ok");
+  });
+
+  /* ---------- Restore a saved awakening ---------- */
+  var saved = Shared.load && Shared.load();
+  if (saved && saved.provider){
+    var match = PROVIDERS.filter(function(p){ return p.id === saved.provider; })[0];
+    if (match){
+      var idx = PROVIDERS.indexOf(match);
+      select(match, grid.children[idx]);
+      if (saved.model) $("modelInput").value = saved.model;
+      if (saved.freeOnly === false){ $("lockChk").checked = false; $("lockWarn").classList.remove("hidden"); }
+      $("keyHint").textContent = "A key is already saved on this device for " + match.name + " — type only to replace it.";
+      status($("statusBox"), "This device already holds an awakening through " + match.name + ". Test it, change it, or disconnect to forget it.", "ok");
+    }
+  }
+  if (!engine){
+    status($("statusBox"), "The shared intelligence engine could not be loaded in this copy, so no connection can be made from this room. The offline path below remains complete.", "err");
+  }
+})();
+</script>
+</body>
+</html>
