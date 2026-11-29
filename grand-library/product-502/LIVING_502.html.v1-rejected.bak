@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-reduced-motion="auto">
+<head>
+<meta charset="UTF-8">
+<title>LIVING‑502 – Contractor Field Estimator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* ==== GLOBAL ==== */
+html,body{margin:0;height:100%;font-family:system-ui,sans-serif;background:#111;color:#ddd;}
+:focus{outline:2px solid #0ff;outline-offset:2px;}
+/* ==== ELECTRIC‑BLUE IDENTITY ==== */
+:root{
+    --blue:#00e5ff;
+    --blue‑dim:#007fa3;
+}
+/* ==== INTRO (AWAKENING) ==== */
+#intro{
+    position:fixed; inset:0; background:#000 url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEyOCIgZmlsbD0iIzAwZTUzZiIgZmlsbC1vcGFjaXR5PSIwLjM1IiBoZWlnaHQ9IjEyOCIgcng9IjM2Ii8+PHJlY3Qgd2lkdGg9IjEyOCIgZmlsbD0iIzAwZTUzZiIgZmlsbC1vcGFjaXR5PSIwLjY1IiBoZWlnaHQ9IjEyOCIgcng9IjI0Ii8+PC9zdmc+') center/cover no-repeat;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0ff;
+    animation:fadeIn 2s forwards;
+    z-index:1000;
+}
+#intro h1{font-size:2.5rem;margin:0 0 .5rem;}
+#intro p{margin:0 0 1.5rem;}
+#skipIntro{
+    background:transparent;border:2px solid var(--blue);color:var(--blue);
+    padding:.5rem 1rem;border-radius:4px;cursor:pointer;font-size:1rem;
+}
+#skipIntro:hover{background:var(--blue‑dim);color:#111;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{
+    0%,100%{box-shadow:0 0 15px 0 var(--blue);}
+    50%{box-shadow:0 0 30px 10px var(--blue);}
+}
+
+/* ==== MAIN LAYOUT ==== */
+#app{display:none;flex-direction:column;height:100%;position:relative;z-index:1;}
+#instrument{
+    position:absolute;top:0;right:0;bottom:0;left:0;
+    pointer-events:none;
+    border:4px solid var(--blue);
+    border-radius:12px;
+    transition:box-shadow .3s;
+}
+#instrument.pulse{animation:pulse .6s ease-out;}
+#sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:260px;background:#222;
+    overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem;
+}
+#sidebar button{
+    background:#333;color:#0ff;border:none;padding:.5rem 1rem;
+    text-align:left;border-radius:4px;cursor:pointer;position:relative;
+}
+#sidebar button:hover{background:#444;}
+.leader{
+    position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+    width:20px;height:2px;background:var(--blue);
+}
+#main{
+    margin-left:260px;height:100%;display:flex;flex-direction:column;
+}
+#workspace{flex:1;border:none;width:100%;}
+#footer{
+    background:#111;padding:.5rem 1rem;display:flex;gap:1rem;align-items:center;
+    font-size:.9rem;
+}
+.toggle{
+    background:#333;color:#0ff;border:none;padding:.3rem .6rem;border-radius:4px;
+    cursor:pointer;
+}
+.toggle.active{background:var(--blue‑dim);color:#111;}
+/* ==== SOLNIK PANEL ==== */
+#solnik{
+    position:fixed;bottom:0;right:0;width:320px;background:#222;
+    border-top-left-radius:12px;border:2px solid var(--blue);
+    max-height:40%;display:flex;flex-direction:column;
+}
+#solnik header{
+    background:#111;padding:.5rem;color:#0ff;cursor:pointer;
+}
+#solnik textarea{
+    flex:1;background:#111;color:#0ff;border:none;padding:.5rem;
+    resize:none;font-family:monospace;
+}
+#solnik button{
+    background:#333;color:#0ff;border:none;padding:.3rem .6rem;margin:.5rem;
+    border-radius:4px;cursor:pointer;
+}
+#solnik .hidden{display:none;}
+/* ==== REDUCED MOTION ==== */
+@media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ==== AWAKENING SEQUENCE ==== -->
+<div id="intro" aria-live="polite">
+    <h1>⚡ LIVING‑502 Awakening</h1>
+    <p>Electric‑blue energy charging…</p>
+    <button id="skipIntro" aria-label="Skip Awakening">Skip Intro</button>
+</div>
+
+<!-- ==== INSTRUMENT HOME ==== -->
+<div id="app">
+    <div id="instrument" aria-hidden="true"></div>
+
+    <aside id="sidebar" aria-label="Component list">
+        <!-- Component buttons will be injected by script -->
+    </aside>
+
+    <main id="main">
+        <iframe id="workspace" title="Contractor Field Estimator Workspace" sandbox="allow-scripts allow-same-origin"></iframe>
+    </main>
+
+    <footer id="footer">
+        <button id="toggleProf" class="toggle" aria-pressed="false">Professional Mode</button>
+        <button id="toggleSound" class="toggle" aria-pressed="false">Sound Off</button>
+        <button id="toggleMotion" class="toggle" aria-pressed="false">Reduce Motion</button>
+    </footer>
+</div>
+
+<!-- ==== SOLNIK GUIDE PANEL ==== -->
+<div id="solnik" aria-label="Solnik Knowledge Assistant">
+    <header tabindex="0" id="solnikHeader">🧠 Solnik – Ask Me</header>
+    <textarea id="solnikInput" placeholder="Type a question…" rows="2"></textarea>
+    <button id="solnikAsk">Ask</button>
+    <div id="solnikAnswer" class="hidden" aria-live="polite"></div>
+</div>
+
+<!-- ==== PRODUCT DATA (READ‑ONLY) ==== -->
+<script id="productData" type="application/json">
+{
+    "estimateBuilder": "Creates a full cost estimate based on items, quantities and unit prices.",
+    "labourOvertimeEngine": "Calculates labour cost including overtime rates and shift differentials.",
+    "burdenEngine": "Applies labor burden percentages (insurance, taxes, benefits).",
+    "markupMarginSolver": "Derives markup or margin needed to reach a target profit.",
+    "taxEngine": {
+        "mode3": "Three‑mode tax calculator – Standard, Reduced, Exempt."
+    },
+    "printCleanClientQuote": "Generates a printer‑ready PDF client quote with branding.",
+    "savedEstimates": "Stores and retrieves previous estimates for revision or reuse.",
+    "gen1JobsBridgeImport": "Imports legacy Gen‑1 JOBS data files into the current estimator.",
+    "importExport": "Supports CSV/JSON import and export of estimate data."
+}
+</script>
+
+<script>
+/* ==== UTILITIES ==== */
+const reduceMotion = () => {
+    document.documentElement.dataset.reducedMotion = 'user';
+    document.querySelectorAll('*').forEach(el=> el.style.animationDuration='0s');
+};
+const restoreMotion = () => {
+    document.documentElement.dataset.reducedMotion = 'auto';
+    location.reload(); // simplest way to restore original CSS
+};
+const playClick = () => {
+    if (soundEnabled) {
+        const ctx = new (window.AudioContext||window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = 440;
+        osc.connect(gain); gain.connect(ctx.destination);
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.05);
+    }
+};
+
+/* ==== STATE ==== */
+let soundEnabled = false;
+let professionalMode = false;
+
+/* ==== COMPONENT DEFINITIONS ==== */
+const components = [
+    {id:'estimateBuilder', label:'Estimate Builder', view:'#estimate-builder'},
+    {id:'labourOvertimeEngine', label:'Labour + Overtime', view:'#labour-overtime'},
+    {id:'burdenEngine', label:'Burden Engine', view:'#burden'},
+    {id:'markupMarginSolver', label:'Markup / Margin', view:'#markup-margin'},
+    {id:'taxEngine', label:'3‑Mode Tax', view:'#tax'},
+    {id:'printCleanClientQuote', label:'Print‑Clean Quote', view:'#print-quote'},
+    {id:'savedEstimates', label:'Saved Estimates', view:'#saved'},
+    {id:'gen1JobsBridgeImport', label:'Gen‑1 JOBS Import', view:'#jobs-bridge'},
+    {id:'importExport', label:'Import / Export', view:'#import-export'},
+    {id:'solver', label:'Reverse Solver', view:'#reverse-solver'} // placeholder if not explicit
+];
+
+/* ==== BUILD SIDEBAR ==== */
+const sidebar = document.getElementById('sidebar');
+components.forEach(comp => {
+    const btn = document.createElement('button');
+    btn.id = `comp-${comp.id}`;
+    btn.textContent = comp.label;
+    btn.setAttribute('role','menuitem');
+    btn.setAttribute('tabindex','0');
+    btn.dataset.view = comp.view;
+    // leader line (simple visual)
+    const leader = document.createElement('span');
+    leader.className='leader';
+    btn.appendChild(leader);
+    btn.addEventListener('click',()=>openWorkspace(comp));
+    btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ') {e.preventDefault(); openWorkspace(comp);} });
+    sidebar.appendChild(btn);
+});
+
+/* ==== OPEN WORKSPACE ==== */
+function openWorkspace(comp){
+    playClick();
+    const src = location.origin + '/workspace/newwave/next-build/software-factory/specimen-502/project/dist-single/index.html' + comp.view;
+    const ws = document.getElementById('workspace');
+    ws.src = src;
+    // focus for keyboard users
+    ws.focus();
+    // show instrument if hidden
+    document.getElementById('instrument').classList.remove('pulse');
+}
+
+/* ==== INTRO SKIP ==== */
+document.getElementById('skipIntro').addEventListener('click',()=>{
+    document.getElementById('intro').style.display='none';
+    document.getElementById('app').style.display='flex';
+});
+document.addEventListener('keydown', e=>{
+    if(e.key==='Escape' && document.getElementById('intro').style.display!=='none'){
+        document.getElementById('skipIntro').click();
+    }
+});
+
+/* ==== PROFESSIONAL MODE TOGGLE ==== */
+document.getElementById('toggleProf').addEventListener('click',()=>{
+    professionalMode = !professionalMode;
+    const btn = document.getElementById('toggleProf');
+    btn.classList.toggle('active', professionalMode);
+    btn.setAttribute('aria-pressed', professionalMode);
+    btn.textContent = professionalMode ? 'Standard Mode' : 'Professional Mode';
+    // In professional mode we hide UI chrome but keep blue accents
+    document.getElementById('sidebar').style.display = professionalMode ? 'none' : 'flex';
+    document.getElementById('footer').style.display = professionalMode ? 'none' : 'flex';
+    document.getElementById('solnik').style.display = professionalMode ? 'none' : 'flex';
+});
+
+/* ==== SOUND CONTROL ==== */
+document.getElementById('toggleSound').addEventListener('click',()=>{
+    soundEnabled = !soundEnabled;
+    const btn=document.getElementById('toggleSound');
+    btn.classList.toggle('active', soundEnabled);
+    btn.setAttribute('aria-pressed', soundEnabled);
+    btn.textContent = soundEnabled ? 'Sound On' : 'Sound Off';
+});
+
+/* ==== MOTION CONTROL ==== */
+document.getElementById('toggleMotion').addEventListener('click',()=>{
+    const reduced = document.documentElement.dataset.reducedMotion!=='user';
+    if (reduced) {reduceMotion();} else {restoreMotion();}
+    const btn=document.getElementById('toggleMotion');
+    btn.classList.toggle('active', reduced);
+    btn.setAttribute('aria-pressed', reduced);
+    btn.textContent = reduced ? 'Motion Normal' : 'Reduce Motion';
+});
+
+/* ==== SOLNIK GUIDE ==== */
+const data = JSON.parse(document.getElementById('productData').textContent);
+const solnikHeader = document.getElementById('solnikHeader');
+const solnikInput = document.getElementById('solnikInput');
+const solnikAsk = document.getElementById('solnikAsk');
+const solnikAnswer = document.getElementById('solnikAnswer');
+
+solnikHeader.addEventListener('click',()=>{solnikInput.focus();});
+solnikAsk.addEventListener('click',answerQuestion);
+solnikInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();answerQuestion();}});
+function answerQuestion(){
+    const q = solnikInput.value.trim().toLowerCase();
+    if(!q){return;}
+    // Very naive keyword match
+    const matches = Object.entries(data).filter(([k,v])=> q.includes(k.toLowerCase()));
+    if(matches.length===0){
+        solnikAnswer.textContent = "I’m sorry – I can only answer about the listed capabilities.";
+        solnikAnswer.classList.remove('hidden');
+        return;
+    }
+    const [key, val] = matches[0];
+    solnikAnswer.textContent = typeof val === 'object' ? JSON.stringify(val, null,2) : val;
+    solnikAnswer.classList.remove('hidden');
+    playClick();
+}
+
+/* ==== REACTION TO CALCULATION EVENTS ==== */
+/* We cannot edit the source app, so we watch the iframe for DOM changes that look like result updates.
+   The source app tags result cells with class “calc-result”. Change detection triggers a pulse. */
+const workspace = document.getElementById('workspace');
+workspace.addEventListener('load',()=> {
+    try {
+        const iframeDoc = workspace.contentDocument || workspace.contentWindow.document;
+        const observer = new MutationObserver(muts=>{
+            for(const mut of muts){
+                if(mut.type==='childList' && mut.addedNodes.length){
+                    const el = Array.from(mut.addedNodes).find(node=>node.nodeType===1 && node.classList.contains('calc-result'));
+                    if(el){
+                        triggerPulse();
+                    }
+                }
+                if(mut.type==='attributes' && mut.target.classList.contains('calc-result')){
+                    triggerPulse();
+                }
+            }
+        });
+        observer.observe(iframeDoc.body,{childList:true, subtree:true, attributes:true});
+    } catch(e){
+        // Cross‑origin safety – source app is same‑origin in this build, so this should not happen.
+        console.warn('Unable to attach mutation observer:',e);
+    }
+});
+function triggerPulse(){
+    const instr = document.getElementById('instrument');
+    instr.classList.add('pulse');
+    setTimeout(()=>instr.classList.remove('pulse'),600);
+}
+
+/* ==== ACCESSIBILITY ==== */
+document.querySelectorAll('button, textarea, [tabindex]').forEach(el=>el.setAttribute('tabindex','0'));
+
+/* ==== INITIAL DISPLAY ==== */
+document.getElementById('intro').style.display='flex';
+document.getElementById('app').style.display='none';
+</script>
+</body>
+</html>
