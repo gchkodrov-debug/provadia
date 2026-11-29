@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magical Solnik — Guide Form · Interactive Demo (Isolated Prototype)</title>
+<style>
+  :root{
+    --gold-bright:#E4C65B;
+    --gold-antique:#C9A227;
+    --bone:#E9DDC6;
+    --stone:#14100a;
+    --stone-2:#1d1710;
+    --stone-3:#2a2115;
+    --ink:#0d0a06;
+    /* Living-Heart link: 0 = ember rest, 1 = full flourishing radiance.
+       Set by JS from the TEST stub state. */
+    --glow-level:0.12;
+    --core-pulse-duration:2.6s;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--stone);
+    color:var(--bone);
+    font-family:Georgia,'Times New Roman',serif;
+    line-height:1.5;
+    padding:20px 14px 40px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;}
+  header.top{
+    border:1px solid var(--gold-antique);
+    background:var(--stone-2);
+    padding:14px 18px;
+    margin-bottom:18px;
+  }
+  header.top h1{
+    margin:0 0 4px;font-size:1.45rem;letter-spacing:.04em;color:var(--gold-bright);
+    font-weight:normal;
+  }
+  header.top p{margin:2px 0;font-size:.9rem;opacity:.85;}
+  .badge{
+    display:inline-block;border:1px solid var(--gold-antique);color:var(--gold-bright);
+    padding:1px 8px;font-size:.75rem;letter-spacing:.08em;margin-right:6px;vertical-align:middle;
+  }
+
+  .stage{
+    display:grid;
+    grid-template-columns:minmax(260px,400px) 1fr;
+    gap:20px;
+    align-items:start;
+  }
+  @media (max-width:760px){
+    .stage{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Solnik figure panel ---------- */
+  .figure-panel{
+    background:var(--stone-2);
+    border:1px solid var(--stone-3);
+    padding:10px;
+  }
+  .figure-frame{ /* padding-free wrapper exactly matching the image box */
+    position:relative;
+    width:100%;
+    line-height:0;
+    overflow:hidden;
+    background:var(--ink);
+  }
+  .figure-frame img,.figure-frame video{
+    width:100%;height:auto;display:block;
+    /* his ambient radiance follows the Heart stub via --glow-level */
+    filter:brightness(calc(0.92 + var(--glow-level)*0.28)) saturate(calc(1 + var(--glow-level)*0.15));
+  }
+  canvas#particles{
+    position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;
+  }
+  /* Crystal-heart core glow — centred on the grounded heart position
+     (51.5% / 55.7% of the MCR-0150 frame). This is his own core
+     brightening, not an overlay hiding him: blend screen, soft radial. */
+  .core-glow{
+    position:absolute;
+    left:51.5%;top:55.7%;
+    width:34%;aspect-ratio:1/1;
+    transform:translate(-50%,-50%) scale(calc(0.75 + var(--glow-level)*0.55));
+    background:radial-gradient(circle, rgba(255,214,110,.85) 0%, rgba(228,198,91,.38) 34%, rgba(228,198,91,0) 68%);
+    mix-blend-mode:screen;
+    pointer-events:none;
+    opacity:calc(0.35 + var(--glow-level)*0.65);
+  }
+  .core-glow.beating{animation:corepulse var(--core-pulse-duration) ease-in-out infinite;}
+  @keyframes corepulse{
+    0%,100%{opacity:calc(0.30 + var(--glow-level)*0.55);}
+    12%{opacity:calc(0.55 + var(--glow-level)*0.45);}
+    26%{opacity:calc(0.34 + var(--glow-level)*0.55);}
+    40%{opacity:calc(0.48 + var(--glow-level)*0.45);}
+  }
+  /* Face warmth — a soft halo BEHIND the brightness of his own face in
+     WELCOME state. Low opacity, screen blend: it adds light, never covers. */
+  .face-glow{
+    position:absolute;
+    left:50%;top:50.5%;
+    width:30%;aspect-ratio:1/1;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,222,130,.55) 0%, rgba(255,222,130,0) 65%);
+    mix-blend-mode:screen;
+    pointer-events:none;
+    opacity:0;transition:opacity .8s ease;
+  }
+  .figure-frame[data-solnik-state="welcome"] .face-glow{opacity:.8;}
+  .figure-caption{font-size:.82rem;opacity:.8;padding:8px 2px 0;line-height:1.45;}
+  .signatures{font-size:.8rem;padding:6px 2px 0;color:var(--gold-bright);opacity:.9;line-height:1.5;}
+
+  /* ---------- Side panels ---------- */
+  .panel{
+    background:var(--stone-2);
+    border:1px solid var(--stone-3);
+    padding:16px 18px;
+    margin-bottom:18px;
+    min-width:0;
+  }
+  .panel h2{
+    margin:0 0 8px;font-size:1.05rem;font-weight:normal;letter-spacing:.05em;
+    color:var(--gold-bright);
+  }
+  .speech{
+    border-left:3px solid var(--gold-antique);
+    padding:8px 12px;
+    background:rgba(228,198,91,.06);
+    font-size:1.05rem;
+    min-height:3.2em;
+  }
+  .speech-label{font-size:.75rem;letter-spacing:.08em;opacity:.7;margin-bottom:6px;}
+  .state-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+  button{
+    font-family:inherit;font-size:.95rem;cursor:pointer;
+    background:var(--stone-3);color:var(--bone);
+    border:1px solid var(--gold-antique);
+    padding:9px 16px;letter-spacing:.03em;
+  }
+  button:hover{border-color:var(--gold-bright);color:var(--gold-bright);}
+  button[aria-pressed="true"]{
+    background:var(--gold-antique);color:var(--ink);border-color:var(--gold-bright);
+  }
+  button:focus-visible, input:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px;}
+
+  /* Sample door — the object Solnik guides to. He never covers it;
+     the highlight is a border shimmer + tag, applied to the door itself. */
+  .door{
+    border:2px solid var(--stone-3);
+    background:linear-gradient(180deg,#241a0e,#171008);
+    padding:18px;text-align:center;position:relative;
+    transition:border-color .5s ease, box-shadow .5s ease;
+  }
+  .door .door-name{font-size:1.15rem;color:var(--bone);letter-spacing:.06em;}
+  .door .door-sub{font-size:.85rem;opacity:.75;margin-top:4px;}
+  .door .guide-tag{
+    display:none;position:absolute;top:-11px;right:12px;
+    background:var(--gold-antique);color:var(--ink);
+    font-size:.72rem;letter-spacing:.08em;padding:2px 8px;
+  }
+  .door.guided{
+    border-color:var(--gold-bright);
+    box-shadow:0 0 0 1px var(--gold-bright), 0 0 26px rgba(228,198,91,.45);
+  }
+  .door.guided .guide-tag{display:inline-block;}
+  .door.guided .door-name{color:var(--gold-bright);}
+
+  /* ---------- Living Heart TEST stub panel ---------- */
+  .heart-panel{border-color:var(--gold-antique);}
+  .test-banner{
+    border:1px dashed var(--gold-antique);color:var(--gold-bright);
+    padding:6px 10px;font-size:.82rem;letter-spacing:.05em;margin-bottom:12px;
+  }
+  .heart-readout{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0;}
+  .heart-readout .cell{min-width:110px;}
+  .heart-readout .k{font-size:.72rem;letter-spacing:.1em;opacity:.7;}
+  .heart-readout .v{font-size:1.35rem;color:var(--gold-bright);}
+  .heart-state-QUIET .v-state{color:#b8a888;}
+  .heart-state-ACTIVE .v-state{color:var(--gold-bright);}
+  .heart-state-FLOURISHING .v-state{color:#ffe98a;text-shadow:0 0 12px rgba(228,198,91,.8);}
+  .stub-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-top:8px;}
+  .stub-controls label{font-size:.85rem;display:block;}
+  .stub-controls input[type="range"]{width:170px;max-width:60vw;}
+  .stub-controls input[type="number"]{
+    width:64px;background:var(--ink);color:var(--bone);
+    border:1px solid var(--gold-antique);padding:6px;font-family:inherit;
+  }
+  .thresholds{font-size:.8rem;opacity:.75;margin-top:10px;}
+  footer.note{
+    margin-top:20px;font-size:.82rem;opacity:.75;border-top:1px solid var(--stone-3);padding-top:12px;
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.001s !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001s !important;
+    }
+    .core-glow.beating{animation:none;}
+  }
+  @media (max-width:400px){
+    body{padding:12px 8px 28px;}
+    header.top h1{font-size:1.2rem;}
+    .panel{padding:13px 12px;}
+    .speech{font-size:1rem;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1><span class="badge">ISOLATED PROTOTYPE</span>Magical Solnik — the Luminous Guide</h1>
+    <p>An interactive design proof of Solnik's guide form (FVR-36 · Canon Spec v0.2). Not deployed. $0. Nothing here is wired to any production surface.</p>
+    <p>Living presence: <strong>MCR-0150</strong> — Solnik is here as the film itself, the first canonical moving-image reference of the faced, handed luminous guide form (founder-approved 2026-11-27), playing muted on loop. Its own frame is the poster — and the fallback if the film cannot play.</p>
+  </header>
+
+  <div class="stage">
+
+    <!-- ===== Solnik ===== -->
+    <section class="figure-panel" aria-label="Solnik, guide form">
+      <div class="figure-frame" id="figureFrame" data-solnik-state="idle">
+        <video id="solnikVideo" src="mcr0150-scrolls-solnik-welcoming.mp4" poster="mcr0150-guide-form.jpg" width="720" height="1280" muted loop playsinline autoplay preload="auto" aria-label="Solnik's luminous guide form in motion — the MCR-0150 film: a figure of salt-gold particles with a kind face, warm amber-gold eyes, a glowing crystal heart, and formed luminous hands, welcoming visitors at the great stone doorway">
+          <img src="mcr0150-guide-form.jpg" alt="Solnik's luminous guide form — a figure of salt-gold particles with a kind face, warm amber-gold eyes, a glowing crystal heart, and formed luminous hands — standing in the great stone doorway" width="720" height="1280">
+        </video>
+        <canvas id="particles" aria-hidden="true"></canvas>
+        <div class="face-glow" aria-hidden="true"></div>
+        <div class="core-glow" id="coreGlow" aria-hidden="true"></div>
+      </div>
+      <p class="figure-caption">Solnik in guide mode — the MCR-0150 film itself, not a still: salt-gold particles, an original face formed by the light itself, translucent arms ending in formed luminous hands. The drifting motes around him are held off his face, his eyes, his crystal heart and his hands by their whole disc of light — no mote's glow so much as touches them.</p>
+      <p class="signatures">One Solnik, two modes — the four binding signatures: the same gold spectrum · the same crystal-heart core · the same voice · amber eye cores &amp; wrist light-ribbons.</p>
+    </section>
+
+    <!-- ===== Interaction column ===== -->
+    <div>
+      <section class="panel" aria-label="Solnik speaks">
+        <div class="speech-label">SOLNIK — TEXT LINES ONLY · HIS VOICES ARE LOCKED AND UNTOUCHED · NO AUDIO IN THIS DEMO</div>
+        <div class="speech" id="speech" role="status" aria-live="polite">I am here, at the threshold. Choose how you would have me help.</div>
+        <div class="state-buttons" role="group" aria-label="Solnik's interactive states">
+          <button type="button" id="btnWelcome" aria-pressed="false">Welcome</button>
+          <button type="button" id="btnGuide" aria-pressed="false">Guide me</button>
+          <button type="button" id="btnHeart" aria-pressed="false">The Living Heart</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="A door of the town">
+        <h2>A door of the town (sample element)</h2>
+        <div class="door" id="sampleDoor">
+          <span class="guide-tag">✦ SOLNIK GUIDES YOU HERE</span>
+          <div class="door-name">THE DOOR OF THE SCROLLS</div>
+          <div class="door-sub">Grand Library threshold · sample element for the GUIDE state · purchasing is CLOSED</div>
+        </div>
+        <p style="font-size:.85rem;opacity:.8;margin:10px 0 0;">Solnik enhances, never obstructs: he stands in his own panel, and when he guides, the highlight travels to the door itself — he never covers text, prices, buttons or navigation.</p>
+      </section>
+
+      <section class="panel heart-panel heart-state-QUIET" id="heartPanel" aria-label="Living Heart link — test stub">
+        <h2>The Living Heart — his light keeps its time</h2>
+        <div class="test-banner">TEST DATA STUB — values on this panel are TEST values set by hand. The real Living Heart prototype lives separately (living-heart-prototype/) and is NOT wired to this page. This panel proves the integration <em>shape</em> only.</div>
+        <div class="heart-readout">
+          <div class="cell"><div class="k">HEART STATE (TEST)</div><div class="v v-state" id="heartStateName">QUIET</div></div>
+          <div class="cell"><div class="k">S VALUE (TEST)</div><div class="v" id="heartS">0.0</div></div>
+          <div class="cell"><div class="k">DISTINCT SOURCES (TEST)</div><div class="v" id="heartSources">1</div></div>
+          <div class="cell"><div class="k">PULSE (TEST)</div><div class="v" id="heartBpm">— at rest</div></div>
+        </div>
+        <div class="stub-controls">
+          <div>
+            <label for="stubS">TEST stub — S value (0–60)</label>
+            <input type="range" id="stubS" min="0" max="60" step="0.5" value="0">
+          </div>
+          <div>
+            <label for="stubSources">TEST stub — distinct sources</label>
+            <input type="number" id="stubSources" min="1" max="5" step="1" value="1">
+          </div>
+          <button type="button" id="btnJoin">TEST: a citizen joins (+20 S)</button>
+          <button type="button" id="btnQuiet">TEST: return to quiet (S = 0)</button>
+        </div>
+        <p class="thresholds">State law, from the Living Heart spec §3.2: <strong>QUIET</strong> S &lt; 1.0 (no pulse — bpm is null; the resting glow is not a beat) · <strong>ACTIVE</strong> S ≥ 1.0 · <strong>FLOURISHING</strong> S ≥ 45.0 across ≥ 3 distinct source IDs. Watch his chest core and his radiance follow the state — an empty town is honestly QUIET. It never pretends.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="note">
+    Magical Solnik interactive demo · FVR-36 · built from SOLNIK_CANON_REDESIGN_SPEC_v0.2_2026-11-27 and the MCR-0150 reference frame · isolated prototype, not deployed, no production wiring · Solnik's film voice, live voice and held herald voice are untouched — this demo speaks in text only.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ============ Living Heart state law (Living Heart Spec v0.2, §3.2) ============
+     Pure functions — the same thresholds as the real prototype's reducer. */
+  function heartState(S, sources){
+    if (S >= 45.0 && sources >= 3) return "FLOURISHING";
+    if (S >= 1.0) return "ACTIVE";
+    return "QUIET";
+  }
+  function stubBpm(S, sources){
+    /* TEST-stub display value only. In QUIET the real Heart's bpm is null —
+       no floor, no invented pulse. */
+    if (heartState(S, sources) === "QUIET") return null;
+    return Math.min(128, 58 + Math.round(S * 0.9));
+  }
+  function glowLevel(S, sources){
+    var st = heartState(S, sources);
+    if (st === "QUIET") return 0.12;
+    if (st === "FLOURISHING") return 1.0;
+    return 0.35 + Math.min(0.4, S / 100); /* ACTIVE: 0.35 → 0.75 */
+  }
+
+  /* ============ Elements ============ */
+  var frame = document.getElementById("figureFrame");
+  var video = document.getElementById("solnikVideo");
+  var coreGlow = document.getElementById("coreGlow");
+  var speech = document.getElementById("speech");
+  var door = document.getElementById("sampleDoor");
+  var heartPanel = document.getElementById("heartPanel");
+  var elState = document.getElementById("heartStateName");
+  var elS = document.getElementById("heartS");
+  var elSources = document.getElementById("heartSources");
+  var elBpm = document.getElementById("heartBpm");
+  var inS = document.getElementById("stubS");
+  var inSources = document.getElementById("stubSources");
+  var btns = {
+    welcome: document.getElementById("btnWelcome"),
+    guide: document.getElementById("btnGuide"),
+    heart: document.getElementById("btnHeart")
+  };
+
+  var LINES = {
+    idle:    "I am here, at the threshold. Choose how you would have me help.",
+    welcome: "Welcome, traveler. I am Solnik, Keeper of the Wall — and the town is glad you came.",
+    guide:   "This way. The Door of the Scrolls is lit for you — I will go first, and wait for you at the threshold.",
+    heart:   "Listen with your eyes. When a true citizen arrives, the Heart of the town beats — and my light keeps its time. It never pretends."
+  };
+
+  /* ============ His living presence: the MCR-0150 film itself ============
+     The film plays MUTED — no audio track ever plays; his voices stay locked
+     and untouched. If the film cannot play, its poster (the canonical frame)
+     is what the visitor sees. Under reduced motion the film rests paused on
+     its poster frame. */
+  if (video){
+    if (REDUCED){
+      video.removeAttribute("autoplay");
+      video.pause();
+      try { video.currentTime = 0; } catch (e) {}
+    } else {
+      var p = video.play();
+      if (p && p.catch) p.catch(function(){ /* film cannot play: the poster remains */ });
+    }
+  }
+
+  /* ============ Heart stub → Solnik's glow ============ */
+  function applyHeart(){
+    var S = parseFloat(inS.value) || 0;
+    var sources = Math.max(1, parseInt(inSources.value, 10) || 1);
+    var st = heartState(S, sources);
+    var bpm = stubBpm(S, sources);
+    elState.textContent = st;
+    elS.textContent = S.toFixed(1);
+    elSources.textContent = String(sources);
+    heartPanel.classList.remove("heart-state-QUIET","heart-state-ACTIVE","heart-state-FLOURISHING");
+    heartPanel.classList.add("heart-state-" + st);
+    document.documentElement.style.setProperty("--glow-level", glowLevel(S, sources).toFixed(3));
+    if (bpm === null){
+      elBpm.textContent = "— at rest";
+      coreGlow.classList.remove("beating");
+    } else {
+      elBpm.textContent = bpm + " bpm";
+      document.documentElement.style.setProperty("--core-pulse-duration", (60 / bpm * 2).toFixed(2) + "s");
+      if (!REDUCED) coreGlow.classList.add("beating");
+    }
+  }
+  inS.addEventListener("input", applyHeart);
+  inSources.addEventListener("input", applyHeart);
+  document.getElementById("btnJoin").addEventListener("click", function(){
+    inS.value = Math.min(60, (parseFloat(inS.value) || 0) + 20);
+    applyHeart();
+  });
+  document.getElementById("btnQuiet").addEventListener("click", function(){
+    inS.value = 0;
+    applyHeart();
+  });
+
+  /* ============ Solnik's three interactive states ============ */
+  var current = "idle";
+  function setState(name){
+    current = (current === name) ? "idle" : name;
+    frame.setAttribute("data-solnik-state", current);
+    speech.textContent = LINES[current];
+    door.classList.toggle("guided", current === "guide");
+    Object.keys(btns).forEach(function(k){
+      btns[k].setAttribute("aria-pressed", k === current ? "true" : "false");
+    });
+    if (current === "heart" && !REDUCED){
+      heartPanel.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
+  }
+  btns.welcome.addEventListener("click", function(){ setState("welcome"); });
+  btns.guide.addEventListener("click", function(){ setState("guide"); });
+  btns.heart.addEventListener("click", function(){ setState("heart"); });
+
+  /* Deep links for verification + sharing a state: #welcome / #guide / #heart, &s=50&src=3 */
+  (function initFromHash(){
+    var h = window.location.hash || "";
+    var mS = h.match(/s=([0-9.]+)/), mSrc = h.match(/src=([0-9]+)/);
+    if (mS) inS.value = Math.min(60, parseFloat(mS[1]) || 0);
+    if (mSrc) inSources.value = Math.min(5, Math.max(1, parseInt(mSrc[1], 10) || 1));
+    applyHeart();
+    ["welcome","guide","heart"].forEach(function(k){
+      if (h.indexOf(k) !== -1) setState(k);
+    });
+  })();
+
+  /* ============ Salt-gold particles — never over face, eyes, heart, hands ============
+     Protected zones measured on the MCR-0150 frame (fractions of the image box,
+     with margin): face/head, crystal heart, his right hand (image left), his
+     left hand (image right).
+     RADIUS-TRUE RULE (v2, on the Guardian's examination): a mote is excluded
+     whenever its whole visible DISC — centre plus radius — intersects a
+     protected zone; the zone is expanded by the mote's radius before the
+     centre is tested. Testing the centre alone (v1) let a mote's edge of
+     light cross the line. (His own core glow is not a mote: it is his heart
+     brightening, centred on the crystal heart by design.) */
+  var PROTECTED = [
+    {x0:0.430, x1:0.590, y0:0.440, y1:0.570},  /* face + eyes */
+    {x0:0.465, x1:0.565, y0:0.515, y1:0.600},  /* crystal heart */
+    {x0:0.345, x1:0.435, y0:0.585, y1:0.680},  /* right hand (image left) */
+    {x0:0.580, x1:0.670, y0:0.585, y1:0.680}   /* left hand (image right) */
+  ];
+  function discHitsProtected(fx, fy, rFx, rFy){
+    rFx = rFx || 0; rFy = rFy || 0;
+    for (var i = 0; i < PROTECTED.length; i++){
+      var z = PROTECTED[i];
+      if (fx >= z.x0 - rFx && fx <= z.x1 + rFx && fy >= z.y0 - rFy && fy <= z.y1 + rFy) return true;
+    }
+    return false;
+  }
+  function inProtected(fx, fy){
+    return discHitsProtected(fx, fy, 0, 0);
+  }
+  function moteRadiusFractions(m){
+    /* drawMotes renders a mote's disc with pixel radius m.r * (canvas.width / 400);
+       express that same disc in image-box fractions, per axis, so the exclusion
+       test covers the whole visible disc and not just its centre. */
+    var W = canvas.width || 400;
+    var H = canvas.height || Math.round(W * 1280 / 720);
+    var rPx = m.r * (W / 400);
+    return { rx: rPx / W, ry: rPx / H };
+  }
+
+  var canvas = document.getElementById("particles");
+  var ctx = canvas.getContext("2d");
+  var motes = [];
+  function sizeCanvas(){
+    var r = frame.getBoundingClientRect();
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.round(r.width * dpr));
+    canvas.height = Math.max(1, Math.round(r.height * dpr));
+  }
+  function spawn(anywhere){
+    var r = 0.6 + Math.random() * 1.7;
+    var rf = moteRadiusFractions({r: r});
+    var fx, fy, tries = 0;
+    do {
+      fx = Math.random();
+      fy = anywhere ? Math.random() : 0.55 + Math.random() * 0.45;
+      tries++;
+    } while (discHitsProtected(fx, fy, rf.rx, rf.ry) && tries < 12);
+    if (discHitsProtected(fx, fy, rf.rx, rf.ry)) return null;
+    return {
+      fx: fx, fy: fy,
+      r: r,
+      vy: -(0.008 + Math.random() * 0.02),      /* slow upward drift, per second-ish */
+      vx: (Math.random() - 0.5) * 0.006,
+      tw: Math.random() * Math.PI * 2,
+      bright: Math.random() < 0.3
+    };
+  }
+  function drawMotes(){
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    var glow = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--glow-level")) || 0.12;
+    for (var i = 0; i < motes.length; i++){
+      var m = motes[i];
+      var rf = moteRadiusFractions(m);
+      if (discHitsProtected(m.fx, m.fy, rf.rx, rf.ry)) continue;   /* the hard rule: no mote's whole disc over face/eyes/heart/hands */
+      var a = (0.25 + 0.55 * glow) * (0.55 + 0.45 * Math.sin(m.tw));
+      ctx.beginPath();
+      ctx.fillStyle = m.bright ? "rgba(228,198,91," + a.toFixed(3) + ")" : "rgba(201,162,39," + (a * 0.8).toFixed(3) + ")";
+      ctx.arc(m.fx * W, m.fy * H, m.r * (W / 400), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  function tick(){
+    for (var i = 0; i < motes.length; i++){
+      var m = motes[i];
+      m.fy += m.vy * 0.016; m.fx += m.vx * 0.016; m.tw += 0.03;
+      if (m.fy < -0.02 || m.fx < -0.02 || m.fx > 1.02){
+        var n = spawn(false); if (n) motes[i] = n;
+      }
+    }
+    drawMotes();
+    requestAnimationFrame(tick);
+  }
+  function initParticles(){
+    sizeCanvas();
+    motes = [];
+    for (var i = 0; i < 70; i++){ var m = spawn(true); if (m) motes.push(m); }
+    if (REDUCED){
+      drawMotes();   /* one static, sparse field — no motion */
+    } else {
+      requestAnimationFrame(tick);
+    }
+  }
+  if (document.readyState === "complete") initParticles();
+  else window.addEventListener("load", initParticles);
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){ sizeCanvas(); if (REDUCED) drawMotes(); }, 150);
+  });
+})();
+</script>
+</body>
+</html>
