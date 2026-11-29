@@ -160,6 +160,8 @@
   .reader .plain{border-left:3px solid var(--gold);padding:.5rem .8rem;background:rgba(246,212,124,.07);margin:.6rem 0;font-size:.92rem}
   .reader pre{white-space:pre-wrap;word-break:break-word;max-height:46vh;overflow:auto;font-size:.82rem;line-height:1.5;color:#e6d9bd;border:1px solid var(--line);border-radius:8px;padding:.9rem;background:rgba(0,0,0,.35)}
   .reader-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0}
+  /* The cinematic bar rides above this page's stage rail, never over it. */
+  body #provadia-cinema-bar{bottom:70px}
 </style>
 </head>
 <body>
@@ -186,7 +188,7 @@
   <p class="kicker">The Welcome</p>
   <h2>Solnik is expecting you</h2>
   <div class="center">
-    <video class="film" src="../solnik/mcr0150-scrolls-solnik-welcoming.mp4" controls
+    <video class="film" id="welcome-film" src="../solnik/mcr0150-scrolls-solnik-welcoming.mp4" playsinline preload="auto"
       poster="../solnik/mcr0150-guide-form.jpg"></video>
     <p class="sub">“Welcome. Tell me what you need, and I will bring its parchment myself.
       Nothing here is a picture of a product — everything here <em>is</em> the product, alive.”</p>
@@ -228,9 +230,9 @@
   <p class="kicker">The Parchment</p>
   <h2 id="parchment-title">Solnik brings the scroll</h2>
   <div class="parchment-wrap">
-    <video class="film" id="film-appearing" src="media/scroll-appearing.mp4" controls
+    <video class="film" id="film-appearing" src="media/scroll-appearing.mp4" playsinline preload="auto"
       poster="media/scroll-unfurling.jpg"></video>
-    <video class="film" id="film-untying" src="media/cord-untying.mp4" controls style="display:none"></video>
+    <video class="film" id="film-untying" src="media/cord-untying.mp4" playsinline preload="auto" style="display:none"></video>
     <p style="margin-top:1rem">
       <button class="btn" id="untieBtn">Untie the cord</button>
     </p>
@@ -278,9 +280,9 @@
 
   <div class="panel" id="panel-cinema">
     <h3>II · The Cinema</h3>
-    <video id="cinema-film" controls poster="media/library-hall.jpg"></video>
+    <video id="cinema-film" playsinline preload="auto" poster="media/library-hall.jpg"></video>
     <p class="spec" style="margin-top:1rem">And the parchment itself, alive — the living paper this product rose from:</p>
-    <video src="media/living-parchment.mp4" controls></video>
+    <video id="parchment-film" src="media/living-parchment.mp4" playsinline preload="auto"></video>
   </div>
 
   <div class="panel" id="panel-demo">
@@ -311,14 +313,14 @@
       <img src="../solnik/mcr0150-guide-form.jpg" alt="Solnik in his luminous guide form" style="width:150px;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--gold)">
       <div style="flex:1;min-width:240px">
         <p id="solnik-speech"></p>
-        <video src="../solnik/mcr0150-scrolls-solnik-welcoming.mp4" controls style="width:100%;border-radius:8px"></video>
+        <video id="solnik-film" src="../solnik/mcr0150-scrolls-solnik-welcoming.mp4" playsinline preload="auto" style="width:100%;border-radius:8px"></video>
       </div>
     </div>
   </div>
 
   <div class="panel" id="panel-awakening">
     <h3>VI · The Awakening of Intelligence</h3>
-    <video src="../grand-library-awakening/media/AWAKENING_OF_INTELLIGENCE_4K_2026-11-29.mp4" controls
+    <video id="awakening-film" src="../grand-library-awakening/media/AWAKENING_OF_INTELLIGENCE_4K_2026-11-29.mp4" playsinline preload="auto"
       poster="../solnik/mcr0150-guide-form.jpg"></video>
     <p style="margin-top:1rem">This software is complete without any AI — every tool works offline, on your own machine.
       If you wish, you may enter the shared AI connection chamber. #501 supports optional AI through the shared engine; live provider verification remains pending. #502 is an offline specimen pending its own AI integration.</p>
@@ -381,7 +383,7 @@
   <p class="kicker">The Sister House</p>
   <h2>OneJobKits — the Library of Living Scrolls</h2>
   <div class="center">
-    <video class="film" src="media/sister-town-door.mp4" controls poster="media/scroll-unfurling.jpg"></video>
+    <video class="film" id="sister-film" src="media/sister-town-door.mp4" playsinline preload="auto" poster="media/scroll-unfurling.jpg"></video>
     <p class="sub">Two businesses. Two libraries. One interconnected civilization.
       The sister library keeps its own way: every PDF product on its own living parchment,
       and its purchase completes at the sister house's own store — exactly as it always has.</p>
@@ -408,6 +410,7 @@
 
 <script src="listing-data.js"></script>
 <script src="covenant-data.js"></script>
+<script src="../cinematic.js"></script>
 <script src="../shared-intelligence/provadia_providers.js"></script>
 <script src="../shared-intelligence/provadia_shim.js"></script>
 <script src="../shared-intelligence/provadia_gateway.js"></script>
@@ -447,6 +450,7 @@
     var line = (n===4) ? ("Behold — "+window.LISTING_DATA[current].name+", alive. Walk its six elements with me.") : LINES[n];
     if(line) $("#solnik-line").textContent = line;
     window.scrollTo(0,0);
+    if(window.__cinemaStage) window.__cinemaStage(n);
   }
   $$("[data-go]").forEach(function(b){
     b.addEventListener("click", function(){ go(parseInt(b.getAttribute("data-go"),10)); });
@@ -468,10 +472,21 @@
     $("#untieBtn").disabled = true;
     var done=false;
     function reveal(){ if(done) return; done=true;
-      $("#rise").classList.add("show"); $("#beholdBtn").disabled=false; }
+      $("#rise").classList.add("show"); $("#beholdBtn").disabled=false;
+      /* The world flows on its own: once the product has risen, the living
+         listing opens by itself after a short beat. The Behold button
+         remains for the visitor who wants to step forward sooner. */
+      setTimeout(function(){
+        if($("#stage3").classList.contains("active") && !$("#beholdBtn").disabled) $("#beholdBtn").click();
+      }, 1600); }
     u.addEventListener("ended", reveal);
+    u.addEventListener("error", reveal);
     setTimeout(reveal, 9000);
-    var p=u.play(); if(p&&p.catch) p.catch(function(){ reveal(); });
+    /* Play through the cinematic engine: if the browser refuses sound, the
+       scene falls back to muted playback instead of never playing. The
+       native path remains only for a page where the engine failed to load. */
+    if(window.ProvadiaCinema){ window.ProvadiaCinema.playScene(u); }
+    else { var p=u.play(); if(p&&p.catch) p.catch(function(){ reveal(); }); }
   });
   $("#beholdBtn").addEventListener("click", function(){ render(current); go(4); });
 
@@ -926,7 +941,9 @@
       $$(".station").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
       if(!was){ panel.classList.add("open"); s.setAttribute("aria-pressed","true");
         if(key==="surfer") setTimeout(drawLines,60);
+        cinemaPanel(key);
         panel.scrollIntoView({behavior:"smooth",block:"start"}); }
+      else { cinemaPanel(null); }
     });
   });
 
@@ -936,6 +953,38 @@
     this.setAttribute("aria-pressed", on?"true":"false");
     this.textContent = on ? "Restore motion" : "Reduce motion";
   });
+
+  /* ---- The Continuous Cinema (Founder order, PCN-20261129-0018) ----
+     Every film in this listing is a scene of one continuous world: no
+     native players, no Play buttons between the visitor and the product.
+     Scenes start when their stage or panel opens; the parchment flows
+     into the listing on its own; the engine's discreet bar (pause ·
+     sound · skip) governs whichever scene is playing. The world waits
+     only at decisions: choosing a product, untying the cord, opening
+     a station. */
+  var C = window.ProvadiaCinema;
+  if(C){
+    C.attach($("#welcome-film"), { sound:true });
+    C.attach($("#film-appearing"), { sound:true });
+    C.attach($("#film-untying"), { sound:true, manual:true });
+    C.attach($("#cinema-film"), { sound:true, manual:true });
+    C.attach($("#parchment-film"), { sound:false, loop:true, manual:true });
+    C.attach($("#solnik-film"), { sound:true, manual:true });
+    C.attach($("#awakening-film"), { sound:true, manual:true });
+    C.attach($("#sister-film"), { sound:false, loop:true });
+  }
+  function cinemaPanel(key){
+    if(!C) return;
+    var map = { cinema:["#cinema-film","#parchment-film"], solnik:["#solnik-film"], awakening:["#awakening-film"] };
+    var list = (key && map[key]) || [];
+    C.pauseAll();
+    list.forEach(function(sel){ C.playScene($(sel)); });
+  }
+  window.__cinemaStage = function(n){
+    if(!C) return;
+    if(n===1){ C.playScene($("#welcome-film")); }
+    if(n===3){ var u=$("#film-untying"); if(u && u.style.display==="none") C.playScene($("#film-appearing")); }
+  };
 
   render("501");
 })();
