@@ -404,8 +404,11 @@
     $("#word-req").textContent = d.requirements;
     $("#word-lic").textContent = d.licensing;
     $("#word-test").textContent = d.test.passed+" of "+d.test.total+" checks passed by execution.";
+    var held = (d.price.indexOf("HELD")===0);
     $("#word-price").textContent = "The honest state of this shelf: the price is "+d.price.toLowerCase()+
-      " and purchasing is "+d.purchase+". Nothing here pretends otherwise — when the founder opens the till, this panel will carry the true price.";
+      " and purchasing is "+d.purchase+"." + (held
+      ? " Nothing here pretends otherwise — when the founder opens the till, this panel will carry the true price."
+      : " This price was set by the founder's own ruling. Purchasing opens only on his separate word — until then nothing here can be bought, and nothing pretends otherwise.");
     /* The Cinema */
     $("#cinema-film").src = P.film;
     /* The Demonstration */
@@ -417,7 +420,9 @@
       d.test.passed+" of "+d.test.total+" examinations passed, every one by running it, not by trusting it. "+
       "Walk the six stations around it: read its Word, watch its Cinema, put your own hands on the Demonstration, "+
       "let the Surfer take it apart for you — and if your heart wishes it, I will show you how to awaken it. "+
-      "Its price is held by the founder's own ruling, and I will never invent one. That is the law of this library.";
+      (held
+      ? "Its price is held by the founder's own ruling, and I will never invent one. That is the law of this library."
+      : "Its price is "+d.price+", set by the founder's own ruling — pay once, and the version you bought is yours to keep. I would never invent a price; this one is his.");
     /* The Surfer */
     buildSurfer(id);
     /* The Awakening state */
