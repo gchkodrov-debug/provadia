@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROVADIA — The Gate</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0d0b08; color:#e9e2d0; font-family:Georgia,'Times New Roman',serif; min-height:100vh; }
+  .wrap { max-width:1080px; margin:0 auto; padding:48px 20px 64px; }
+  header { text-align:center; padding:32px 0 8px; }
+  .rule { width:120px; height:2px; background:linear-gradient(90deg,transparent,#c9a227,transparent); margin:18px auto; }
+  h1 { font-size:clamp(44px,9vw,84px); letter-spacing:.14em; color:#e8c766; font-weight:400; text-shadow:0 0 34px rgba(201,162,39,.35); }
+  .sub { font-style:italic; color:#b8ab8a; font-size:clamp(15px,2.6vw,19px); margin-top:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; margin-top:42px; }
+  a.card { display:block; text-decoration:none; color:inherit; background:#171310; border:1px solid #3a2f1c; border-radius:10px; overflow:hidden; transition:border-color .2s, transform .2s; }
+  a.card:hover { border-color:#c9a227; transform:translateY(-3px); }
+  .card img { width:100%; height:190px; object-fit:cover; display:block; background:#0d0b08; }
+  .card .body { padding:18px 20px 22px; }
+  .card h2 { color:#e8c766; font-size:23px; font-weight:400; letter-spacing:.04em; margin-bottom:6px; }
+  .card p { color:#b8ab8a; font-size:15px; line-height:1.5; font-family:Verdana,Geneva,sans-serif; }
+  .card .go { display:inline-block; margin-top:12px; color:#c9a227; font-size:14px; letter-spacing:.08em; }
+  .glyph { height:190px; display:flex; align-items:center; justify-content:center; font-size:74px; color:#c9a227; background:radial-gradient(circle at 50% 42%, #241c10 0%, #0d0b08 72%); text-shadow:0 0 26px rgba(201,162,39,.5); }
+  footer { text-align:center; margin-top:48px; color:#7d7260; font-size:14px; font-family:Verdana,Geneva,sans-serif; line-height:1.7; }
+  footer .closed { color:#c9a227; letter-spacing:.06em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="rule"></div>
+    <h1>PROVADIA</h1>
+    <p class="sub">A town you can walk through. Every door below opens.</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="library.html">
+      <div class="glyph">&#9876;</div>
+      <div class="body">
+        <h2>The Grand Library</h2>
+        <p>The hall of living products. Walk in and inspect what the town makes.</p>
+        <span class="go">ENTER &rarr;</span>
+      </div>
+    </a>
+
+    <a class="card" href="product-501.html">
+      <img src="assets/LISTING_PLATE_501_RESELLER_FRONT_2026-11-28.jpg" alt="Reseller Business OS — golden instrument">
+      <div class="body">
+        <h2>Product #501 — Reseller Business OS</h2>
+        <p>The golden instrument. Fees, profit and margin machinery for resellers — alive and working.</p>
+        <span class="go">ENTER &rarr;</span>
+      </div>
+    </a>
+
+    <a class="card" href="product-502.html">
+      <img src="assets/LISTING_PLATE_502_CONTRACTOR_FRONT_2026-11-28.jpg" alt="Contractor Field Estimator — blue instrument">
+      <div class="body">
+        <h2>Product #502 — Contractor Field Estimator</h2>
+        <p>The blue instrument. Estimating machinery for contractors in the field — alive and working.</p>
+        <span class="go">ENTER &rarr;</span>
+      </div>
+    </a>
+
+    <a class="card" href="heart.html">
+      <div class="glyph">&#10084;</div>
+      <div class="body">
+        <h2>The Living Heart</h2>
+        <p>The instrument at the centre of the town — the pulse everything else answers to.</p>
+        <span class="go">ENTER &rarr;</span>
+      </div>
+    </a>
+
+    <a class="card" href="solnik.html">
+      <img src="solnik/mcr0150-guide-form.jpg" alt="Solnik — Keeper of the Wall">
+      <div class="body">
+        <h2>Solnik</h2>
+        <p>The Keeper of the Wall, in his guide form. He welcomes you and shows you around.</p>
+        <span class="go">MEET HIM &rarr;</span>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    <p class="closed">VISITING IS OPEN &middot; PURCHASING IS CLOSED</p>
+    <p>PROVADIA — the foundation. One gate, five doors, every path walks both ways.</p>
+  </footer>
+</div>
+</body>
+</html>
