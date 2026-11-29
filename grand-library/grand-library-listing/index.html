@@ -474,46 +474,65 @@
     $("#beholdBtn").disabled = true;
     $("#untieBtn").disabled = false;
   }
+  /* One persistent untie state (PCN-20261129-0023 correction): the film's
+     ended / error / play-failed listeners are attached ONCE and read this
+     state — repeated unties never stack listeners on the film. */
+  var untieState = { rev: 0, done: true, watchdog: null };
+  function untieReveal(){
+    if(untieState.done || untieState.rev !== parchmentRev) return;
+    untieState.done = true;
+    if(untieState.watchdog){ clearInterval(untieState.watchdog); untieState.watchdog = null; }
+    var rev = untieState.rev;
+    $("#rise").classList.add("show"); $("#beholdBtn").disabled = false;
+    /* The world flows on its own: once the product has risen, the living
+       listing opens by itself after a short beat. The Behold button
+       remains for the visitor who wants to step forward sooner. The
+       delayed step carries the journey revision (PCN-0023): a product
+       switch inside the beat makes it inert. */
+    setTimeout(function(){
+      if(rev !== parchmentRev) return;
+      if($("#stage3").classList.contains("active") && !$("#beholdBtn").disabled) $("#beholdBtn").click();
+    }, 1600);
+  }
+  var untieFilmEl = $("#film-untying");
+  untieFilmEl.addEventListener("ended", untieReveal);
+  untieFilmEl.addEventListener("error", untieReveal);
+  untieFilmEl.addEventListener("provadia-play-failed", untieReveal);
   $("#untieBtn").addEventListener("click", function(){
     var a=$("#film-appearing"), u=$("#film-untying");
     a.style.display="none"; try{a.pause();}catch(e){}
-    u.style.display=""; 
+    u.style.display="";
     $("#untieBtn").disabled = true;
-    var rev = ++parchmentRev;
-    var done=false;
-    var watchdog=null;
-    function reveal(){ if(done || rev !== parchmentRev) return; done=true;
-      if(watchdog){ clearInterval(watchdog); watchdog=null; }
-      $("#rise").classList.add("show"); $("#beholdBtn").disabled=false;
-      /* The world flows on its own: once the product has risen, the living
-         listing opens by itself after a short beat. The Behold button
-         remains for the visitor who wants to step forward sooner. */
-      setTimeout(function(){
-        if($("#stage3").classList.contains("active") && !$("#beholdBtn").disabled) $("#beholdBtn").click();
-      }, 1600); }
+    untieState.rev = ++parchmentRev;
+    untieState.done = false;
+    if(untieState.watchdog){ clearInterval(untieState.watchdog); untieState.watchdog = null; }
     /* Reduced motion (PCN-20261129-0020 correction): the film does not
        play; the parchment opens by the still path and the product rises. */
     var reduceNow = document.body.classList.contains("reduced") ||
       (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    if(reduceNow){ setTimeout(reveal, 400); return; }
-    u.addEventListener("ended", reveal);
-    u.addEventListener("error", reveal);
-    /* Watchdog (PCN-0020 correction — replaces the old fixed 9-second
-       advance): the parchment advances when the film ends, or if the
-       film is PLAYING but stalls without ever ending. If the visitor
-       has deliberately PAUSED the scene, the world waits for them —
-       it never advances under their pause. */
-    var stallSeconds=0;
-    watchdog=setInterval(function(){
-      if(done || rev !== parchmentRev){ clearInterval(watchdog); return; }
-      if(u.ended){ reveal(); return; }
-      if(!u.paused){ stallSeconds++; if(stallSeconds>14) reveal(); }
+    if(reduceNow){ setTimeout(untieReveal, 400); return; }
+    /* Watchdog — TRUE stall detection (PCN-20261129-0023, replacing the
+       PCN-0020 playing-seconds count, which was a running timeout in
+       disguise): the parchment advances when the film ends, or when
+       playback is genuinely stalled — its clock not advancing while it
+       is not paused. A film that is progressing, however slowly or
+       however long, is never cut. A deliberate pause waits forever. */
+    var lastTime = -1, stallTicks = 0;
+    untieState.watchdog = setInterval(function(){
+      if(untieState.done || untieState.rev !== parchmentRev){ clearInterval(untieState.watchdog); untieState.watchdog = null; return; }
+      if(u.ended){ untieReveal(); return; }
+      if(u.paused){ lastTime = -1; stallTicks = 0; return; }
+      if(lastTime >= 0 && Math.abs(u.currentTime - lastTime) < 0.05){ stallTicks++; if(stallTicks >= 3) untieReveal(); }
+      else stallTicks = 0;
+      lastTime = u.currentTime;
     }, 1000);
     /* Play through the cinematic engine: if the browser refuses sound, the
-       scene falls back to muted playback instead of never playing. The
-       native path remains only for a page where the engine failed to load. */
+       scene falls back to muted playback instead of never playing; if both
+       attempts are refused, the engine's provadia-play-failed event
+       continues the journey through untieReveal. The native path remains
+       only for a page where the engine failed to load. */
     if(window.ProvadiaCinema){ window.ProvadiaCinema.playScene(u); }
-    else { var p=u.play(); if(p&&p.catch) p.catch(function(){ reveal(); }); }
+    else { var p=u.play(); if(p&&p.catch) p.catch(function(){ untieReveal(); }); }
   });
   $("#beholdBtn").addEventListener("click", function(){ render(current); go(4); });
 
@@ -525,7 +544,11 @@
       $("#parchment-title").textContent = "Solnik brings the scroll of "+d.name;
       $("#rise-img").src = PATHS[current].front;
       resetParchment(); go(3);
-      var a=$("#film-appearing"); var p=a.play(); if(p&&p.catch) p.catch(function(){});
+      /* Through the engine (PCN-20261129-0023 correction): a direct
+         play() here bypassed reduced motion entirely. */
+      var a=$("#film-appearing");
+      if(window.ProvadiaCinema){ window.ProvadiaCinema.playScene(a); }
+      else { var p=a.play(); if(p&&p.catch) p.catch(function(){}); }
     });
   });
 
@@ -982,6 +1005,9 @@
     var on=document.body.classList.toggle("reduced");
     this.setAttribute("aria-pressed", on?"true":"false");
     this.textContent = on ? "Restore motion" : "Reduce motion";
+    /* Reducing motion stills the scene already playing, not only future
+       scenes (PCN-20261129-0023 correction). */
+    if(on && window.ProvadiaCinema){ window.ProvadiaCinema.pauseCurrent(); }
   });
 
   /* ---- The Continuous Cinema (Founder order, PCN-20261129-0018) ----
