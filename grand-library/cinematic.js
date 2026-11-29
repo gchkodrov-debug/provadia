@@ -26,6 +26,9 @@
 
   var scenes = [];
   var current = null;
+  var lastForeground = null;   /* the last non-background scene to play —
+     a background (ambience) scene never takes the control bar away from
+     it, playing or paused (PCN-20261129-0023 correction) */
   var bar = null, btnPause = null, btnSound = null, btnSkip = null;
 
   function mutedPref(){
@@ -102,20 +105,47 @@
     if (btnSound) btnSound.textContent = mutedPref() ? "🔇 Sound" : "🔊 Sound";
   }
 
+  function sceneOf(v){
+    var found = null;
+    scenes.forEach(function(s){ if (s.video === v) found = s; });
+    return found;
+  }
+
+  function playFailed(v, scene){
+    /* Both play attempts refused (PCN-20261129-0023 correction): the scene
+       must not hang paused forever with no continuation. It yields to its
+       poster through the room's error path, and the room hears about it
+       through a named event so its own flow (a reveal, an advance) can
+       continue without the film. */
+    if (scene && scene.opts.onError) { try { scene.opts.onError(); } catch(e){} }
+    try { v.dispatchEvent(new CustomEvent("provadia-play-failed")); } catch(e){}
+    syncBar();
+  }
+
   function tryPlay(v, allowSound, force){
-    var scene = null;
-    scenes.forEach(function(s){ if (s.video === v) scene = s; });
+    var scene = sceneOf(v);
     /* Reduced motion (PCN-2020 correction): no scene starts automatically —
        not even a manually opened one. The scene waits; the bar's Play,
-       the visitor's own deliberate act (force), is the only starter. */
-    if (reduced() && !force) { current = v; ensureBar(); syncBar(); return; }
+       the visitor's own deliberate act (force), is the only starter.
+       PCN-0023: a background scene waiting under reduced motion never
+       takes the bar from the foreground scene. */
+    if (reduced() && !force) {
+      if (!(scene && scene.opts.background && lastForeground && lastForeground !== v)) current = v;
+      ensureBar(); syncBar(); return;
+    }
     var wantSound = allowSound && scene && scene.opts.sound !== false && !mutedPref();
     v.muted = !wantSound;
     var p = v.play();
     if (p && p.catch) p.catch(function(){
       /* Sound refused by the browser: fall back to muted playback rather
-         than a frozen scene. The bar's Sound button restores it. */
-      if (!v.muted) { v.muted = true; var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){}); }
+         than a frozen scene. The bar's Sound button restores it. If even
+         the muted attempt is refused, the scene yields with a
+         continuation instead of hanging (PCN-0023). */
+      if (!v.muted) {
+        v.muted = true;
+        var p2 = v.play();
+        if (p2 && p2.catch) p2.catch(function(){ playFailed(v, scene); });
+      } else { playFailed(v, scene); }
     });
   }
 
@@ -130,10 +160,14 @@
     scenes.push(scene);
     video._pvScene = scene;
     video.addEventListener("play", function(){
-      /* Foreground rule (PCN-0020 correction): a background scene (an
-         ambience loop playing beside a main scene) never steals the
-         control bar from the foreground scene that is playing. */
-      if (scene.opts.background && current && current !== video && !current.paused) { syncBar(); return; }
+      /* Foreground rule (PCN-0020, strengthened PCN-0023): a background
+         scene (an ambience loop playing beside a main scene) NEVER takes
+         the control bar from the foreground scene — not while it plays,
+         and not when it starts late while the foreground sits paused at
+         the visitor's hand. */
+      if (scene.opts.background) {
+        if (lastForeground && lastForeground !== video) { syncBar(); return; }
+      } else { lastForeground = video; }
       current = video; ensureBar(); syncBar();
     });
     video.addEventListener("pause", syncBar);
@@ -159,12 +193,19 @@
   function pauseAll(except){
     scenes.forEach(function(s){ if (s.video !== except) { try { s.video.pause(); } catch(e){} } });
   }
+  function pauseCurrent(){
+    /* The room's motion toggle uses this (PCN-0023): reducing motion
+       stills the scene that is already playing, not only future ones. */
+    scenes.forEach(function(s){ try { s.video.pause(); } catch(e){} });
+    syncBar();
+  }
 
   window.ProvadiaCinema = {
     attach: attach,
     playScene: playScene,
     pauseAll: pauseAll,
+    pauseCurrent: pauseCurrent,
     scenes: scenes,
-    version: "1.1 — PCN-20261129-0018 + PCN-20261129-0020 corrections"
+    version: "1.2 — PCN-20261129-0018 + PCN-20261129-0020 + PCN-20261129-0023 corrections"
   };
 })();
