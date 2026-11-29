@@ -25,6 +25,7 @@ window.LISTING_DATA={
   "licensing": "Founder-approved terms (ruled 2026-11-29): $99.00 \u2014 pay once, yours to keep; the customer retains the purchased version. No mandatory subscription. Fully functional offline. Optional AI connectivity \u2014 connect a provider you choose; the providers set their own model pricing and availability. (A buyer licence, LICENSE.txt, exists inside the package \u2014 buy once, perpetual, one business, no redistribution. Purchasing is CLOSED until the founder's separate authorization, so no licence is offered for sale yet.)",
   "price": "$99.00",
   "purchase": "CLOSED",
+  "price_satellites": ["Pay once.", "No mandatory subscription.", "Yours to keep."],
   "test": {
    "passed": 33,
    "total": 33
