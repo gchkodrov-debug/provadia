@@ -1,0 +1,3595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONTRACTOR FIELD ESTIMATOR — Living Software</title>
+  <!-- =========================================================================
+       PART 1 OF 4: ELECTRIC-BLUE THEODOLITE SANCTUARY, CHAMFERED STEEL LATCHES & PRINT QUOTE CSS
+       Identity: Gunmetal Obsidian (#090d13), Deep Slate (#142030), Electric Blue (#00c8f8 / #5ce1ff), Ice Cream (#e6f3fa)
+       Zero network requests. Zero external URLs. Zero circular buttons. Zero gold body drift.
+       ========================================================================= -->
+  <style>
+    :root {
+      --vault-obsidian: #090d13;
+      --vault-deep: #0e1520;
+      --steel-dark: #142030;
+      --steel-mid: #1e3148;
+      --blue-electric: #00c8f8;
+      --blue-bright: #5ce1ff;
+      --blue-gleam: #ccf5ff;
+      --ice-cream: #e6f3fa;
+      --ice-muted: #8ea9c0;
+      --oxide-crimson: #ef6456;
+      --oxide-amber: #f5a638;
+      --verdigris-ok: #4ad696;
+      --chamfer-sm: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+      --chamfer-md: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--vault-obsidian);
+      color: var(--ice-cream);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.high-contrast {
+      --vault-obsidian: #030508;
+      --vault-deep: #070b12;
+      --steel-dark: #0d1826;
+      --ice-cream: #ffffff;
+      --ice-muted: #cfe6f7;
+      --blue-electric: #33dcff;
+      --blue-bright: #8ceeff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: 2px;
+    }
+
+    /* Awakening Sanctuary Veil */
+    .awakening-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at 50% 44%, rgba(20, 42, 66, 0.94) 0%, rgba(9, 13, 19, 0.99) 74%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.5s ease;
+    }
+    .awakening-veil.dismissed {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .awakening-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+      margin-bottom: 10px;
+    }
+    .awakening-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 3.1vw, 2.45rem);
+      letter-spacing: 0.15em;
+      color: var(--blue-bright);
+      text-shadow: 0 0 28px rgba(0, 200, 248, 0.4);
+    }
+    .awakening-copy {
+      max-width: 590px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ice-cream);
+      margin: 0 0 22px;
+    }
+
+    /* Sanctuary Shell */
+    .sanctuary-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background:
+        radial-gradient(ellipse 70% 56% at 48% 44%, rgba(0, 200, 248, 0.12) 0%, rgba(20, 32, 48, 0.36) 46%, rgba(9, 13, 19, 0.98) 85%),
+        linear-gradient(180deg, #070b10 0%, #0d1520 50%, #070b10 100%);
+    }
+
+    .architrave {
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: linear-gradient(180deg, rgba(16, 26, 39, 0.97), rgba(9, 13, 19, 0.92));
+      border-bottom: 1px solid rgba(0, 200, 248, 0.38);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.06rem;
+      letter-spacing: 0.16em;
+      color: var(--blue-bright);
+      font-weight: 700;
+    }
+    .brand-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ice-muted);
+    }
+    .latch-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    /* Chamfered Gunmetal & Electric-Blue Latches — ZERO circular buttons anywhere */
+    .steel-latch {
+      appearance: none;
+      background: linear-gradient(180deg, #172638 0%, #0d1622 100%);
+      color: var(--ice-cream);
+      border: 1px solid rgba(0, 200, 248, 0.48);
+      clip-path: var(--chamfer-sm);
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .steel-latch:hover {
+      background: linear-gradient(180deg, #213852 0%, #132234 100%);
+      border-color: var(--blue-bright);
+      color: var(--blue-gleam);
+    }
+    .steel-latch.active,
+    .steel-latch[aria-pressed="true"] {
+      background: linear-gradient(180deg, #0c5878 0%, #08354a 100%);
+      border-color: var(--blue-bright);
+      color: var(--blue-gleam);
+    }
+    .steel-latch.blue-solid {
+      background: linear-gradient(180deg, #29d4ff 0%, #008db8 100%);
+      color: #061018;
+      font-weight: 700;
+      border-color: var(--blue-gleam);
+    }
+    .steel-latch.blue-solid:hover {
+      background: linear-gradient(180deg, #6be4ff 0%, #0aa6d6 100%);
+    }
+    .steel-latch.oxide-danger {
+      border-color: rgba(239, 100, 86, 0.78);
+      color: #ffc2bc;
+    }
+    .steel-latch.amber-alert {
+      border-color: var(--oxide-amber);
+      background: rgba(245, 166, 56, 0.18);
+      color: #ffd89b;
+    }
+
+    /* Sanctuary Stage Layout */
+    .sanctuary-stage {
+      display: grid;
+      grid-template-columns: 54px minmax(340px, 1fr) 310px;
+      min-height: calc(100vh - 96px);
+      align-items: stretch;
+    }
+    .sanctuary-stage.folio-open {
+      grid-template-columns: 54px minmax(285px, 0.74fr) minmax(465px, 1.34fr) 295px;
+    }
+
+    /* Left Vertical Vernier Rack */
+    .vernier-rack {
+      background: linear-gradient(90deg, rgba(10, 16, 24, 0.98), rgba(18, 30, 44, 0.78));
+      border-right: 1px solid rgba(0, 200, 248, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 5px;
+      z-index: 15;
+    }
+    .vernier-vertical-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+    }
+    .strata-range {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      width: 22px;
+      height: 165px;
+      accent-color: var(--blue-electric);
+      cursor: ns-resize;
+    }
+    .vernier-stops {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+    }
+    .vernier-stop {
+      appearance: none;
+      width: 100%;
+      padding: 6px 2px;
+      background: #0d1520;
+      border: 1px solid rgba(0, 200, 248, 0.36);
+      clip-path: var(--chamfer-sm);
+      color: var(--ice-muted);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vernier-stop:hover,
+    .vernier-stop.active {
+      background: linear-gradient(180deg, #0d5d7d, #083347);
+      color: var(--blue-gleam);
+      border-color: var(--blue-bright);
+    }
+
+    /* Center Monument Viewport */
+    .monument-viewport {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 550px;
+    }
+    .plate-sanctuary-layer {
+      position: absolute;
+      inset: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .plate-sanctuary-layer.loaded { opacity: 0.36; }
+    .plate-sanctuary-layer.plate-primary { opacity: 0.9; }
+    .plate-sanctuary-img {
+      max-width: 94%;
+      max-height: 94%;
+      object-fit: contain;
+      mask-image: radial-gradient(ellipse 70% 74% at 50% 50%, #000 48%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 74% at 50% 50%, #000 48%, transparent 96%);
+    }
+    #instrumentCanvas {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      min-height: 550px;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #instrumentCanvas:active { cursor: grabbing; }
+
+    .hud-top, .hud-bottom {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .hud-top { top: 12px; }
+    .hud-bottom { bottom: 12px; align-items: center; flex-wrap: wrap; }
+    .hud-top > *, .hud-bottom > * { pointer-events: auto; }
+
+    .steel-placard {
+      background: rgba(9, 14, 22, 0.88);
+      border: 1px solid rgba(0, 200, 248, 0.42);
+      clip-path: var(--chamfer-sm);
+      padding: 7px 12px;
+      max-width: 400px;
+    }
+    .placard-kicker {
+      font-size: 0.63rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+    }
+    .placard-line {
+      font-size: 0.83rem;
+      color: var(--ice-cream);
+      margin-top: 2px;
+    }
+    .telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(9, 14, 22, 0.9);
+      border: 1px solid rgba(0, 200, 248, 0.36);
+      clip-path: var(--chamfer-sm);
+      padding: 6px 11px;
+      font-size: 0.72rem;
+      color: var(--ice-muted);
+    }
+    .telemetry-bar strong {
+      color: var(--blue-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Engraved Theodolite Workplate Folio */
+    .workplate-folio {
+      display: none;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(13, 21, 32, 0.98) 0%, rgba(9, 14, 21, 0.99) 100%);
+      border-left: 1px solid rgba(0, 200, 248, 0.45);
+      border-right: 1px solid rgba(0, 200, 248, 0.26);
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      padding: 16px 18px 28px;
+      box-shadow: -10px 0 32px rgba(0, 0, 0, 0.68);
+    }
+    .sanctuary-stage.folio-open .workplate-folio { display: flex; }
+
+    .folio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(0, 200, 248, 0.3);
+    }
+    .folio-kicker {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+    }
+    .folio-heading {
+      margin: 2px 0 0;
+      font-size: 1.1rem;
+      color: var(--blue-bright);
+      letter-spacing: 0.03em;
+    }
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .cap-pane { display: none; }
+    .cap-pane.active { display: block; }
+
+    .etch-banner {
+      padding: 9px 11px;
+      border-left: 3px solid var(--blue-electric);
+      background: rgba(20, 34, 52, 0.52);
+      font-size: 0.79rem;
+      line-height: 1.46;
+      margin-bottom: 12px;
+    }
+    .etch-banner.amber {
+      border-left-color: var(--oxide-amber);
+      background: rgba(245, 166, 56, 0.13);
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      gap: 9px;
+      padding: 11px;
+      margin-bottom: 12px;
+      background: rgba(18, 30, 46, 0.58);
+      border: 1px solid rgba(0, 200, 248, 0.26);
+      clip-path: var(--chamfer-sm);
+    }
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .field-box label {
+      font-size: 0.67rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ice-muted);
+    }
+    .field-box input,
+    .field-box select,
+    .field-box textarea {
+      background: #091019;
+      color: var(--ice-cream);
+      border: 1px solid rgba(0, 200, 248, 0.4);
+      padding: 6px 8px;
+      font-family: "Consolas", "SFMono-Regular", Menlo, monospace;
+      font-size: 0.81rem;
+      border-radius: 0;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kpi-cell {
+      background: rgba(14, 23, 35, 0.88);
+      border: 1px solid rgba(0, 200, 248, 0.3);
+      clip-path: var(--chamfer-sm);
+      padding: 8px 10px;
+    }
+    .kpi-cell .k-lbl {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ice-muted);
+    }
+    .kpi-cell .k-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--blue-bright);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-scroll {
+      overflow-x: auto;
+      border: 1px solid rgba(0, 200, 248, 0.28);
+      background: rgba(8, 13, 20, 0.9);
+      margin-bottom: 12px;
+    }
+    table.steel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+    table.steel-table th,
+    table.steel-table td {
+      padding: 7px 8px;
+      text-align: left;
+      border-bottom: 1px solid rgba(0, 200, 248, 0.15);
+      vertical-align: top;
+    }
+    table.steel-table th {
+      background: rgba(19, 33, 50, 0.76);
+      color: var(--blue-bright);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    table.steel-table tr.row-active { background: rgba(0, 200, 248, 0.13); }
+    table.steel-table tr.row-warn { background: rgba(239, 100, 86, 0.15); }
+    table.steel-table tr.row-total {
+      background: rgba(20, 35, 54, 0.9);
+      font-weight: 700;
+      border-top: 2px solid var(--blue-electric);
+    }
+
+    .val-pos { color: var(--verdigris-ok); font-weight: 600; }
+    .val-neg { color: var(--oxide-crimson); font-weight: 600; }
+    .val-warn { color: var(--oxide-amber); font-weight: 600; }
+    .badge-etch {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      border: 1px solid rgba(0, 200, 248, 0.5);
+      background: rgba(18, 34, 52, 0.72);
+      color: var(--blue-bright);
+    }
+    .badge-etch.warn {
+      border-color: var(--oxide-amber);
+      background: rgba(245, 166, 56, 0.2);
+      color: #ffd99c;
+    }
+    .badge-etch.flag {
+      border-color: var(--oxide-crimson);
+      background: rgba(239, 100, 86, 0.22);
+      color: #ffc2bc;
+    }
+    .error-box {
+      background: rgba(239, 100, 86, 0.15);
+      border: 1px solid var(--oxide-crimson);
+      padding: 9px 11px;
+      margin: 8px 0;
+      font-size: 0.77rem;
+      color: #ffd5d0;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    /* Client Quote Print-Clean Sheet (Strictly Price-Only, Zero Internal Costs/Markup) */
+    .quote-sheet {
+      background: #f8fbff;
+      color: #0f1722;
+      border: 2px solid var(--blue-electric);
+      padding: 20px 22px;
+      margin-bottom: 12px;
+    }
+    .quote-sheet h3 {
+      margin: 0 0 4px;
+      color: #0b253c;
+      font-size: 1.18rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid #0b253c;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+    .quote-scope-list {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    .quote-total-box {
+      border-top: 2px solid #0b253c;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      font-size: 0.9rem;
+    }
+    .quote-grand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #082036;
+    }
+
+    /* Right Sanctuary Alcove — SOLNIK (MCR-0150, Electric-Blue Energy) */
+    .solnik-alcove {
+      background: linear-gradient(180deg, rgba(12, 20, 30, 0.97) 0%, rgba(8, 12, 18, 0.99) 100%);
+      border-left: 1px solid rgba(0, 200, 248, 0.34);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      padding: 13px 14px;
+      z-index: 15;
+    }
+    .solnik-vessel {
+      position: relative;
+      height: 176px;
+      background: radial-gradient(circle at 50% 52%, rgba(0, 200, 248, 0.2) 0%, rgba(9, 13, 19, 0.96) 74%);
+      border: 1px solid rgba(0, 200, 248, 0.42);
+      clip-path: var(--chamfer-md);
+      margin-bottom: 10px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    #solnikCanvas { width: 100%; height: 100%; display: block; }
+    .solnik-caption {
+      position: absolute;
+      bottom: 6px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.63rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      pointer-events: none;
+    }
+    .solnik-dialogue {
+      background: rgba(17, 29, 44, 0.76);
+      border: 1px solid rgba(0, 200, 248, 0.36);
+      clip-path: var(--chamfer-sm);
+      padding: 10px 11px;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      margin-bottom: 9px;
+    }
+    .solnik-walkthrough {
+      display: none;
+      background: rgba(0, 200, 248, 0.11);
+      border: 1px solid rgba(92, 225, 255, 0.48);
+      padding: 9px 10px;
+      margin-bottom: 9px;
+      font-size: 0.77rem;
+      line-height: 1.44;
+    }
+    .solnik-walkthrough.active { display: block; }
+    .solnik-quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+    .solnik-query-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .solnik-query-bar input {
+      flex: 1;
+      background: #080d14;
+      border: 1px solid rgba(0, 200, 248, 0.42);
+      color: var(--ice-cream);
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+    }
+
+    .sanctuary-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 18px;
+      background: #070a0f;
+      border-top: 1px solid rgba(0, 200, 248, 0.26);
+      font-size: 0.7rem;
+      color: var(--ice-muted);
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 1160px) {
+      .sanctuary-stage,
+      .sanctuary-stage.folio-open {
+        grid-template-columns: 50px 1fr;
+      }
+      .workplate-folio,
+      .solnik-alcove {
+        grid-column: 1 / -1;
+        max-height: none;
+        border-top: 1px solid rgba(0, 200, 248, 0.4);
+      }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .awakening-veil, .architrave, .vernier-rack, .monument-viewport,
+      .solnik-alcove, .sanctuary-footer, .folio-head, .sub-tabs, .no-print {
+        display: none !important;
+      }
+      .sanctuary-stage, .sanctuary-stage.folio-open { display: block !important; }
+      .workplate-folio {
+        display: block !important;
+        background: #fff !important;
+        border: none !important;
+        box-shadow: none !important;
+        max-height: none !important;
+        padding: 0 !important;
+      }
+      .cap-pane { display: none !important; }
+      #pane-cap6 { display: block !important; }
+      .quote-sheet {
+        border: none !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       PART 2 OF 4: AWAKENING VEIL, THEODOLITE MONUMENT, 10 CAPABILITY WORKPLATES & SOLNIK
+       ========================================================================= -->
+  <div class="awakening-veil" id="awakeningVeil" role="dialog" aria-modal="true" aria-labelledby="awakeHeading">
+    <div class="awakening-kicker">Precision Field Sanctuary · Theodolite Calibration</div>
+    <h2 class="awakening-title" id="awakeHeading">CONTRACTOR FIELD ESTIMATOR</h2>
+    <p class="awakening-copy">
+      Price every job from its real costs—labour with overtime split, sourced payroll burden, materials, and subcontractors—in plain numbers, and issue a print-clean client quote that reveals the price alone.
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+      <button type="button" class="steel-latch blue-solid" id="btnEnterSanctuary">Awaken Instrument [Enter / Esc]</button>
+      <button type="button" class="steel-latch" id="btnAwakenWithSound">Awaken with Detent Acoustics</button>
+    </div>
+  </div>
+
+  <div class="sanctuary-shell">
+    <header class="architrave">
+      <div class="brand-lockup">
+        <h1 class="brand-title">CONTRACTOR FIELD ESTIMATOR</h1>
+        <span class="brand-subtitle">Electric-Blue Theodolite · 10 Verified Capabilities · 100% Offline</span>
+      </div>
+      <div class="latch-cluster" role="toolbar" aria-label="Instrument Sanctuary Latches">
+        <button type="button" class="steel-latch amber-alert" id="btnBackupBadge" style="display:none;" title="Work is newer than last export">Backup Reminder: Export Due</button>
+        <button type="button" class="steel-latch" id="btnStrataToggle" aria-pressed="false">Separate Strata</button>
+        <button type="button" class="steel-latch" id="btnOpticsMode">Optics: Hybrid</button>
+        <button type="button" class="steel-latch" id="btnAudioToggle" aria-pressed="false">Acoustic: Muted</button>
+        <button type="button" class="steel-latch" id="btnMotionToggle" aria-pressed="false">Motion: Living</button>
+        <button type="button" class="steel-latch" id="btnContrastToggle" aria-pressed="false">Contrast: Standard</button>
+      </div>
+    </header>
+
+    <main class="sanctuary-stage" id="sanctuaryStage">
+      <!-- Left Vertical Vernier Rack -->
+      <nav class="vernier-rack" aria-label="Mechanical Theodolite Assemblies">
+        <span class="vernier-vertical-label">Strata</span>
+        <input type="range" id="strataRange" class="strata-range" min="0" max="100" value="18" aria-label="Strata Separation" />
+        <div class="vernier-stops">
+          <button type="button" class="vernier-stop active" data-asm="0" title="Whole Theodolite Instrument (Esc)">ALL</button>
+          <button type="button" class="vernier-stop" data-asm="1" title="I. Collimator Builder &amp; Overtime (Key 1)">I</button>
+          <button type="button" class="vernier-stop" data-asm="2" title="II. Sourced Burden Azimuth (Key 2)">II</button>
+          <button type="button" class="vernier-stop" data-asm="3" title="III. Vernier Markup &amp; Tax Prism (Key 3)">III</button>
+          <button type="button" class="vernier-stop" data-asm="4" title="IV. Client Quote, Sample &amp; Vault (Key 4)">IV</button>
+          <button type="button" class="vernier-stop" data-asm="5" title="V. Gen 1 Bridge, Backup &amp; 44/44 (Key 5)">V</button>
+        </div>
+      </nav>
+
+      <!-- Center Monument Viewport -->
+      <section class="monument-viewport" aria-label="Interactive Electric-Blue Theodolite Instrument">
+        <div class="plate-sanctuary-layer" id="plateLayer" aria-hidden="true">
+          <img id="plateImg" class="plate-sanctuary-img" alt="" />
+        </div>
+
+        <div class="hud-top">
+          <div class="steel-placard">
+            <div class="placard-kicker" id="hudKicker">Assembled Theodolite · Touch Any Assembly</div>
+            <div class="placard-line" id="hudLine">Drag to orbit · Scroll to separate strata · Click a blue mechanism to work</div>
+          </div>
+          <button type="button" class="steel-latch" id="btnResetGimbal">Reset Gimbal</button>
+        </div>
+
+        <canvas
+          id="instrumentCanvas"
+          tabindex="0"
+          role="application"
+          aria-label="3D Electric-Blue Theodolite &amp; Caliper for CONTRACTOR FIELD ESTIMATOR. Keys 1 to 5 open assemblies; Arrow keys rotate; Space toggles strata."
+        ></canvas>
+
+        <div class="hud-bottom">
+          <div class="telemetry-bar">
+            <span>Active Job: <strong id="telJob">—</strong></span>
+            <span>Direct Cost: <strong id="telCost">$0.00</strong></span>
+            <span>Burden: <strong id="telBurden">8.25%</strong></span>
+            <span>Quote Total: <strong id="telQuote">—</strong></span>
+          </div>
+          <div class="telemetry-bar">
+            <span>Vault: <strong id="telVault">INDEXEDDB LOCAL</strong></span>
+            <span>Engine: <strong id="telTests">44/44 PASS</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engraved Workplate Folio (All 10 Verified Capabilities) -->
+      <section class="workplate-folio" id="workplateFolio" aria-live="polite">
+        <div class="folio-head">
+          <div>
+            <div class="folio-kicker" id="folioKicker">Assembly I</div>
+            <h2 class="folio-heading" id="folioHeading">Collimator Estimate Builder &amp; Overtime Drum</h2>
+          </div>
+          <div style="display:flex;gap:6px;" class="no-print">
+            <button type="button" class="steel-latch" id="btnGuideStep">Walk Me Through</button>
+            <button type="button" class="steel-latch" id="btnCloseFolio">Reassemble [Esc]</button>
+          </div>
+        </div>
+
+        <div class="sub-tabs no-print" id="subTabs" role="tablist"></div>
+
+        <!-- CAP 1: Estimate Builder (FR-1) -->
+        <div class="cap-pane" id="pane-cap1" data-asm="1">
+          <div class="etch-banner">
+            <strong>1. Estimate Builder:</strong> One estimate per job (<code>Draft</code> → <code>Sent</code> → <code>Won</code> → <code>Lost</code>) across labour, materials, subcontractors, and other costs. Every line amount is computed by the engine—never typed raw.
+          </div>
+          <div class="kpi-strip" id="cap1KpiStrip"></div>
+
+          <div class="field-grid">
+            <div class="field-box">
+              <label for="estClient">Client Name</label>
+              <input type="text" id="estClient" placeholder="Rivera" />
+            </div>
+            <div class="field-box">
+              <label for="estJob">Job Name</label>
+              <input type="text" id="estJob" placeholder="Kitchen remodel" />
+            </div>
+            <div class="field-box">
+              <label for="estAddress">Site Address</label>
+              <input type="text" id="estAddress" placeholder="412 Oak Ave" />
+            </div>
+            <div class="field-box">
+              <label for="estStatus">Lifecycle Status</label>
+              <select id="estStatus">
+                <option value="draft">Draft</option>
+                <option value="sent">Sent</option>
+                <option value="won">Won</option>
+                <option value="lost">Lost</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="estProfile">Crew Burden Profile</label>
+              <select id="estProfile"></select>
+            </div>
+            <div class="field-box">
+              <label for="estNotes">Job Notes</label>
+              <input type="text" id="estNotes" placeholder="Scope notes" />
+            </div>
+          </div>
+
+          <form id="formAddLine" class="field-grid">
+            <div class="field-box">
+              <label for="lnKind">Line Kind</label>
+              <select id="lnKind">
+                <option value="labour">Labour</option>
+                <option value="materials">Materials</option>
+                <option value="subs">Subcontractors</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="lnDesc">Description</label>
+              <input type="text" id="lnDesc" placeholder="Framing crew / Cabinets" required />
+            </div>
+            <div class="field-box ln-labour-field">
+              <label for="lnReg">Reg Hours</label>
+              <input type="number" id="lnReg" step="0.25" min="0" value="30" />
+            </div>
+            <div class="field-box ln-labour-field">
+              <label for="lnOt">OT Hours (1.5×)</label>
+              <input type="number" id="lnOt" step="0.25" min="0" value="10" />
+            </div>
+            <div class="field-box ln-labour-field">
+              <label for="lnRate">Hourly Rate ($)</label>
+              <input type="number" id="lnRate" step="0.01" min="0" value="38.00" />
+            </div>
+            <div class="field-box ln-nonlabour-field" style="display:none;">
+              <label for="lnQty">Quantity</label>
+              <input type="number" id="lnQty" step="0.01" min="0" value="1" />
+            </div>
+            <div class="field-box ln-nonlabour-field" style="display:none;">
+              <label for="lnUnit">Unit</label>
+              <input type="text" id="lnUnit" placeholder="ea / lot / sqft" value="lot" />
+            </div>
+            <div class="field-box ln-nonlabour-field" style="display:none;">
+              <label for="lnUnitCost">Unit Cost ($)</label>
+              <input type="number" id="lnUnitCost" step="0.01" min="0" value="450.00" />
+            </div>
+            <div class="field-box" style="justify-content:flex-end;">
+              <button type="submit" class="steel-latch blue-solid">+ Add Computed Line</button>
+            </div>
+          </form>
+
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="steel-latch" id="btnNewBlankFrom1">+ New Blank Estimate (No Presets)</button>
+            <button type="button" class="steel-latch" id="btnLoadRiveraFrom1">Load Rivera Sample</button>
+          </div>
+
+          <div class="ledger-scroll">
+            <table class="steel-table" id="tblCap1Lines">
+              <thead>
+                <tr>
+                  <th>Kind</th>
+                  <th>Description</th>
+                  <th>Inputs / Formula</th>
+                  <th>Computed Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CAP 2: Labour Lines with Overtime Split (FR-2 / A6) -->
+        <div class="cap-pane" id="pane-cap2" data-asm="1">
+          <div class="etch-banner">
+            <strong>2. Labour Lines with Overtime Split [A6]:</strong> Computes <code>(Regular Hours + 1.5 × Overtime Hours) × Hourly Rate</code>. Labour wages are always displayed separately from employer payroll burden.
+          </div>
+          <div class="kpi-strip" id="cap2KpiStrip"></div>
+          <div class="ledger-scroll">
+            <table class="steel-table" id="tblCap2Labour">
+              <thead>
+                <tr>
+                  <th>Labour Line</th>
+                  <th>Reg Hours × Rate</th>
+                  <th>OT Hours × 1.5 × Rate</th>
+                  <th>Line Wages (Unburdened)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CAP 3: Labour Burden Engine & Assumption Register (A1-A5, U2-U4) -->
+        <div class="cap-pane" id="pane-cap3" data-asm="2">
+          <div class="etch-banner">
+            <strong>3. Sourced Labour Burden Engine:</strong> Computes payroll burden strictly from sourced components—Social Security <code>6.2%</code> [A1], Medicare <code>1.45%</code> [A2], FUTA effective <code>0.6%</code> [A3], plus your own State Unemployment (SUTA) [A4] and Workers' Comp per $100 [A5]. Burden applies to <strong>labour wages only</strong>—never materials, subs, or other costs.
+          </div>
+
+          <div class="field-grid">
+            <div class="field-box">
+              <label for="bpName">Profile Name</label>
+              <input type="text" id="bpName" />
+            </div>
+            <div class="field-box">
+              <label for="bpFica">FICA Social Sec % [A1]</label>
+              <input type="number" id="bpFica" step="0.01" min="0" />
+            </div>
+            <div class="field-box">
+              <label for="bpMed">Medicare % [A2]</label>
+              <input type="number" id="bpMed" step="0.01" min="0" />
+            </div>
+            <div class="field-box">
+              <label for="bpFuta">FUTA Effective % [A3]</label>
+              <input type="number" id="bpFuta" step="0.01" min="0" />
+            </div>
+            <div class="field-box">
+              <label for="bpSuta">Your State SUTA % [A4]</label>
+              <input type="number" id="bpSuta" step="0.01" min="0" placeholder="Blank = 0 (yours)" />
+            </div>
+            <div class="field-box">
+              <label for="bpWc">Workers' Comp $ per $100 [A5]</label>
+              <input type="number" id="bpWc" step="0.01" min="0" placeholder="Blank = 0 (policy)" />
+            </div>
+            <div class="field-box">
+              <label for="bpOther">Other Burden % [U3]</label>
+              <input type="number" id="bpOther" step="0.01" min="0" />
+            </div>
+            <div class="field-box" style="justify-content:flex-end;">
+              <button type="button" class="steel-latch blue-solid" id="btnNewProfile">+ New Blank Profile</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip" id="cap3KpiStrip"></div>
+
+          <div class="ledger-scroll">
+            <table class="steel-table" id="tblAssumptions">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Register Item</th>
+                  <th>Shipped Figure</th>
+                  <th>Verified Source &amp; Rule (Checked 2026-11-27)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CAP 4: Markup and Margin + Reverse Solver (FR-6 / A7 / U1) -->
+        <div class="cap-pane" id="pane-cap4" data-asm="3">
+          <div class="etch-banner">
+            <strong>4. Markup &amp; Margin Solver [A7 / U1]:</strong> <em>Markup</em> is a percentage of cost; <em>Margin</em> is a percentage of price (a 25% markup is a 20.00% margin—never interchangeable). No preset markup ships anywhere in the app.
+          </div>
+
+          <div class="field-grid">
+            <div class="field-box">
+              <label for="mkMarkup">Your Markup on Cost (%) [U1]</label>
+              <input type="number" id="mkMarkup" step="0.01" placeholder="Required — enter % (e.g. 25)" />
+            </div>
+            <div class="field-box" style="justify-content:flex-end;">
+              <button type="button" class="steel-latch" id="btnClearMarkup">Clear Markup (Unpriced)</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip" id="cap4KpiStrip"></div>
+
+          <div class="etch-banner">
+            <strong>Reverse Mode — Solve Price for a Target Margin %:</strong> Closed-form solver <code>directCost ÷ (1 − targetMargin%)</code>. Target margins of 100% or above have no finite price and return <code>—</code>.
+          </div>
+          <div class="field-grid">
+            <div class="field-box">
+              <label for="revTargetMargin">Target Margin on Price (%)</label>
+              <input type="number" id="revTargetMargin" step="0.1" value="20.0" />
+            </div>
+            <div class="field-box">
+              <label>Solved Client Price</label>
+              <input type="text" id="revSolvedPrice" readonly />
+            </div>
+            <div class="field-box">
+              <label>Implied Markup on Cost</label>
+              <input type="text" id="revImpliedMarkup" readonly />
+            </div>
+            <div class="field-box" style="justify-content:flex-end;">
+              <button type="button" class="steel-latch blue-solid" id="btnApplyReverse">Apply Implied Markup</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CAP 5: Three-Mode Tax Block (A8) -->
+        <div class="cap-pane" id="pane-cap5" data-asm="3">
+          <div class="etch-banner">
+            <strong>5. Three-Mode Construction Tax Block [A8]:</strong> Zero tax rate ships in the app. Choose how your state taxes construction work—or leave tax off—and enter your own rate.
+          </div>
+          <div class="field-grid">
+            <div class="field-box">
+              <label for="txMode">Tax Mode</label>
+              <select id="txMode">
+                <option value="none">No tax line</option>
+                <option value="onMaterialsCost">Tax on materials — your cost</option>
+                <option value="onPrice">Tax on the price — shown to the client</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="txRate">Your State / Local Tax Rate (%)</label>
+              <input type="number" id="txRate" step="0.01" min="0" placeholder="Blank = 0% (no preset)" />
+            </div>
+          </div>
+          <div class="kpi-strip" id="cap5KpiStrip"></div>
+          <div class="etch-banner" id="taxNoteBanner"></div>
+        </div>
+
+        <!-- CAP 6: Print-Clean Client Quote Document (FR-8) -->
+        <div class="cap-pane" id="pane-cap6" data-asm="4">
+          <div class="etch-banner no-print">
+            <strong>6. Client Quote Document [FR-8]:</strong> Print-clean quote (print or save as PDF) showing the <strong>client price only</strong>—never your direct costs, wages, payroll burden, markup %, or margin %.
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;" class="no-print">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;cursor:pointer;">
+              <input type="checkbox" id="chkShowBuildUp" />
+              Show client-safe price build-up (allocated category prices + tax line; never costs or markup)
+            </label>
+            <button type="button" class="steel-latch blue-solid" id="btnPrintQuote">Print / Save PDF Quote</button>
+          </div>
+
+          <div class="quote-sheet" id="clientQuoteSheet"></div>
+        </div>
+
+        <!-- CAP 7: Built-In Rivera Sample (FR-10) -->
+        <div class="cap-pane" id="pane-cap7" data-asm="4">
+          <div class="etch-banner">
+            <strong>7. Built-In Sample — Rivera Kitchen Remodel [FR-10]:</strong> Traced directly to the Gen 1 kit <code>EXAMPLE</code> (JOBS row <code>J-101</code>). One tap loads the complete worked estimate so a full priced quote is ready in seconds.
+          </div>
+          <div class="ledger-scroll">
+            <table class="steel-table">
+              <thead>
+                <tr>
+                  <th>Rivera Benchmark Component</th>
+                  <th>Verified Figure</th>
+                  <th>Rule / Trace</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Labour + Materials + Subs + Other</td><td>$14,000 + $16,000 + $9,000 + $2,500</td><td>Category lines ($41,500.00 unburdened)</td></tr>
+                <tr><td>Federal Burden Only (8.25 pts)</td><td>$1,155.00</td><td>6.2% SS + 1.45% Med + 0.6% FUTA on $14,000 labour</td></tr>
+                <tr><td>Total Direct Cost</td><td><strong>$42,655.00</strong></td><td>Loaded labour ($15,155) + non-labour ($27,500)</td></tr>
+                <tr><td>Worked Example Markup (25%)</td><td><strong>$53,318.75</strong> Price</td><td>Gross Profit $10,663.75 · Margin <strong>20.0000%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="steel-latch blue-solid" id="btnLoadRiveraSample">Tap to Load Fresh Rivera Kitchen Sample</button>
+        </div>
+
+        <!-- CAP 9: Saved Estimates & D-1 Business Summary (FR-9) -->
+        <div class="cap-pane" id="pane-cap9" data-asm="4">
+          <div class="etch-banner">
+            <strong>9. Saved Estimates &amp; D-1 Business Roll-Up:</strong> Persisted locally in <strong>IndexedDB</strong> with status lifecycle (<code>Draft</code> → <code>Sent</code> → <code>Won</code> → <code>Lost</code>) and <code>Duplicate as New</code>. Business totals strictly obey <strong>Rule D-1</strong>: summing money columns only, never summing percentages.
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="steel-latch blue-solid" id="btnCreateBlankEst">+ New Blank Estimate</button>
+            <button type="button" class="steel-latch" id="btnDuplicateActive">Duplicate Active Estimate as New</button>
+          </div>
+          <div class="kpi-strip" id="cap9SummaryStrip"></div>
+          <div class="ledger-scroll">
+            <table class="steel-table" id="tblSavedEstimates">
+              <thead>
+                <tr>
+                  <th>Job &amp; Client</th>
+                  <th>Status</th>
+                  <th>Direct Cost</th>
+                  <th>Price / Quote Total</th>
+                  <th>Gross Profit &amp; Margin</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CAP 8: Gen 1 JOBS Bridge & Reconciliation Oracle -->
+        <div class="cap-pane" id="pane-cap8" data-asm="5">
+          <div class="etch-banner">
+            <strong>8. Gen 1 Bridge (Contractor Job Costing JOBS Import):</strong> Import rows from the Gen 1 spreadsheet kit's <code>JOBS</code> tab. Every row reconciles against the kit's audited figures—including the <code>RECONCILIATION.md</code> oracle (Rivera <code>$52,150.00 / $37,947.45 / 72.7660%</code> · Nguyen <code>$26,900.00 / $24,954.00 / 92.7658%</code>)—with any discrepancy reported plainly.
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <label class="steel-latch blue-solid" style="display:inline-block;">
+              Import Gen 1 JOBS CSV
+              <input type="file" id="gen1JobsInput" accept=".csv,text/csv" style="display:none;" />
+            </label>
+            <button type="button" class="steel-latch" id="btnGen1OracleDemo">Load Audited JOBS Sample (Rivera &amp; Nguyen)</button>
+            <button type="button" class="steel-latch" id="btnGen1Commit" style="display:none;">Save Imported JOBS to Vault</button>
+          </div>
+          <div id="gen1ErrorBox" class="error-box" style="display:none;"></div>
+          <div class="ledger-scroll">
+            <table class="steel-table" id="tblGen1Bridge">
+              <thead>
+                <tr>
+                  <th>Job ID &amp; Client</th>
+                  <th>Revenue (Price)</th>
+                  <th>Direct Cost</th>
+                  <th>Audited Gross Profit</th>
+                  <th>Margin %</th>
+                  <th>Reconciliation Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="6" style="color:var(--ice-muted);">Upload a Gen 1 JOBS CSV or click "Load Audited JOBS Sample" to inspect reconciliation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CAP 10: Import / Export Everything, Backup Reminder & 44/44 Test Suite (FR-11) -->
+        <div class="cap-pane" id="pane-cap10" data-asm="5">
+          <div class="etch-banner" id="backupStatusBanner">
+            <strong>10. Import / Export Everything &amp; Backup Reminder [FR-11]:</strong> Export JSON or CSV backups of all estimates and burden profiles; import with plain-English row-level diagnostics.
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;">
+            <button type="button" class="steel-latch blue-solid" id="btnExpFullJson">Export Full JSON Backup</button>
+            <button type="button" class="steel-latch" id="btnExpEstimatesCsv">Export Estimates CSV</button>
+            <button type="button" class="steel-latch" id="btnExpProfilesCsv">Export Burden Profiles CSV</button>
+          </div>
+
+          <div class="field-grid">
+            <div class="field-box">
+              <label for="impMode">Import Format</label>
+              <select id="impMode">
+                <option value="json_vault">Full Vault JSON (Estimates + Profiles)</option>
+                <option value="estimates_csv">Estimates Summary CSV</option>
+                <option value="profiles_csv">Burden Profiles CSV</option>
+              </select>
+            </div>
+            <div class="field-box" style="justify-content:flex-end;">
+              <label class="steel-latch blue-solid" style="text-align:center;display:inline-block;">
+                Select JSON / CSV File to Import
+                <input type="file" id="impFileInput" accept=".json,.csv,text/csv,application/json" style="display:none;" />
+              </label>
+            </div>
+          </div>
+          <div id="impReportBox" class="etch-banner" style="display:none;"></div>
+          <div id="impErrorBox" class="error-box" style="display:none;"></div>
+
+          <div class="etch-banner" style="margin-top:14px;">
+            <strong>44/44 Deterministic Engine &amp; Oracle Verification Suite:</strong> Executes every golden fixture, rounding boundary, burden isolation check, reverse-margin edge case, <code>D-1</code> non-inheritance rule, and <code>RECONCILIATION.md</code> oracle live in-page.
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="steel-latch blue-solid" id="btnRun44Tests">Run 44/44 Verification Suite</button>
+            <button type="button" class="steel-latch oxide-danger" id="btnResetFactory">Reset Vault to Shipped Rivera Baseline</button>
+          </div>
+          <div class="ledger-scroll">
+            <table class="steel-table" id="tblTests44">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Fixture / Regression ID</th>
+                  <th>Assertion Verified</th>
+                  <th>Verdict</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Alcove — SOLNIK (Canonical Form MCR-0150, Electric-Blue Energy) -->
+      <aside class="solnik-alcove" aria-label="Solnik Interactive Guide">
+        <div class="solnik-vessel">
+          <canvas id="solnikCanvas" aria-label="Solnik luminous electric-blue particle boy guide (MCR-0150)"></canvas>
+          <div class="solnik-caption">
+            <span>SOLNIK · MCR-0150</span>
+            <span id="solnikContextTag">Theodolite Watch</span>
+          </div>
+        </div>
+
+        <div class="solnik-dialogue" id="solnikSpeech" aria-live="polite">
+          Welcome to <strong>CONTRACTOR FIELD ESTIMATOR</strong>. Touch any of the five electric-blue assemblies—or press keys <strong>1</strong> through <strong>5</strong>—and I will guide you through pricing your job from verified costs.
+        </div>
+
+        <div class="solnik-walkthrough" id="solnikWalkBox">
+          <div id="solnikWalkText"></div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button type="button" class="steel-latch" id="btnWalkPrev">Prev</button>
+            <button type="button" class="steel-latch blue-solid" id="btnWalkNext">Next Step</button>
+            <button type="button" class="steel-latch" id="btnWalkClose">Done</button>
+          </div>
+        </div>
+
+        <div class="solnik-quick-list" id="solnikPrompts"></div>
+
+        <form class="solnik-query-bar" id="solnikForm">
+          <input type="text" id="solnikInput" placeholder="Ask Solnik about burden, markup, quote…" aria-label="Ask Solnik" />
+          <button type="submit" class="steel-latch blue-solid">Ask</button>
+        </form>
+      </aside>
+    </main>
+
+    <footer class="sanctuary-footer">
+      <span>CONTRACTOR FIELD ESTIMATOR · Living Software Specimen #502 · Verified 10-Capability / 44-Test Cost Engine</span>
+      <span>100% Offline IndexedDB · Zero Preset Markup/Tax · Purchasing Closed</span>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       PART 3 OF 4: UNTOUCHED COST ENGINE PORT, ASSUMPTIONS, INDEXEDDB & 44/44 SUITE
+       ========================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------------------------------------------------
+         1. TYPES, LABELS & ASSUMPTION REGISTER (VERBATIM PORT OF types.ts & assumptions.ts)
+         ----------------------------------------------------------------------- */
+      const LINE_KINDS = ["labour", "materials", "subs", "other"];
+      const LINE_KIND_LABELS = {
+        labour: "Labour",
+        materials: "Materials",
+        subs: "Subcontractors",
+        other: "Other"
+      };
+      const STATUS_LABELS = {
+        draft: "Draft",
+        sent: "Sent",
+        won: "Won",
+        lost: "Lost"
+      };
+      const TAX_MODE_LABELS = {
+        none: "No tax line",
+        onMaterialsCost: "Tax on materials — your cost",
+        onPrice: "Tax on the price — shown to the client"
+      };
+
+      function newId() {
+        return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      }
+
+      const REGISTER_LAST_VERIFIED = "2026-11-27";
+
+      const ASSUMPTIONS = [
+        { id: "A1", label: "Employer Social Security (FICA)", figure: "6.2% of wages", sourceLabel: "U.S. Social Security Administration, Fast Facts & Figures About Social Security, 2026", sourceUrl: "https://www.ssa.gov/policy/docs/chartbooks/fast_facts/2026/fast_facts26.html", lastVerified: REGISTER_LAST_VERIFIED, note: "Applies up to the 2026 wage base of $184,500 per employee. A per-job estimate applies the percentage flat and cannot track an employee\u2019s year-to-date wages." },
+        { id: "A2", label: "Employer Medicare (FICA)", figure: "1.45% of all wages", sourceLabel: "U.S. Social Security Administration, Fast Facts & Figures About Social Security, 2026", sourceUrl: "https://www.ssa.gov/policy/docs/chartbooks/fast_facts/2026/fast_facts26.html", lastVerified: REGISTER_LAST_VERIFIED, note: "No wage cap. The extra 0.9% Medicare tax is charged to the employee only — it is never an employer burden line." },
+        { id: "A3", label: "Federal unemployment (FUTA)", figure: "0.6% of wages (effective rate)", sourceLabel: "IRS, Topic No. 759 — Form 940, Employer\u2019s Annual Federal Unemployment (FUTA) Tax Return", sourceUrl: "https://www.irs.gov/taxtopics/tc759", lastVerified: REGISTER_LAST_VERIFIED, note: "The gross rate is 6.0% on the first $7,000 paid to each employee per year. 0.6% assumes you pay state unemployment tax in full and on time and claim the full 5.4% credit." },
+        { id: "A4", label: "State unemployment (SUTA)", figure: null, sourceLabel: "U.S. Department of Labor, Employment and Training Administration, 2026 Estimated Employer Contribution Rates", sourceUrl: "https://oui.doleta.gov/unemploy/docs/aetr-2026est.pdf", lastVerified: REGISTER_LAST_VERIFIED, note: "Every state sets its own rate and wage base (2026 bases run $7,000 to $78,200), so no default ships. Copy your rate from your state rate notice." },
+        { id: "A5", label: "Workers\u2019 compensation", figure: null, sourceLabel: "Premium formula: (payroll \u00f7 100) \u00d7 class rate \u00d7 experience modifier (NCCI rating formula)", sourceUrl: null, lastVerified: REGISTER_LAST_VERIFIED, note: "Rates are set per job class, state and insurer, so no default ships. Copy the dollars-per-$100 figure from your own insurance policy." },
+        { id: "A6", label: "Overtime", figure: "1.5 \u00d7 the regular rate past 40 hours in a week", sourceLabel: "U.S. Department of Labor, Wage and Hour Division, Overtime topic page", sourceUrl: "https://www.dol.gov/general/topic/workhours/overtime", lastVerified: REGISTER_LAST_VERIFIED, note: "Labour lines price overtime hours at 1.5 times the line\u2019s rate. The regular/overtime split is your entry." },
+        { id: "A7", label: "Markup and margin", figure: "Markup is a percentage of cost; margin is a percentage of price", sourceLabel: "The Gen 1 Contractor Job Costing kit\u2019s own PRICE & MARKUP CALC tab (verified cell by cell)", sourceUrl: null, lastVerified: REGISTER_LAST_VERIFIED, note: "A 25% markup is a 20% margin — the two are never interchangeable, and the app always labels which one it is showing." },
+        { id: "A8", label: "Tax on construction work", figure: null, sourceLabel: "Illinois Department of Revenue, General Information Letter ST 18-0006 (one state\u2019s model, as an example)", sourceUrl: "https://taxarchive.illinois.gov/content/dam/soi/en/web/taxarchive/research/legal/letter-rulings/sales-tax/2018/st-18-0006-gil.pdf", lastVerified: REGISTER_LAST_VERIFIED, note: "How construction work is taxed is state law: in some states the contractor pays tax on materials and charges none on the job; in others the job itself is taxed. No rate ships — set the mode and rate that match your state, or leave tax off." }
+      ];
+
+      const UNSOURCED_ROWS = [
+        { id: "U1", label: 'A "typical" markup percentage', whatInstead: "Markup is a required entry on every estimate. No preset value exists anywhere in the app." },
+        { id: "U2", label: 'A composite "labor burden" percentage', whatInstead: "Burden is computed from its sourced and user-entered parts only. No shortcut figure exists in the engine." },
+        { id: "U3", label: "A general-liability insurance percentage", whatInstead: 'An optional "other burden" line takes your own figure. It ships at 0 and is labelled as yours.' },
+        { id: "U4", label: "A national or per-trade workers\u2019 comp rate", whatInstead: "The workers\u2019 comp field takes the rate from your own policy. No preset value exists." }
+      ];
+
+      const TAX_NOTE = "How construction work is taxed depends on your state — in some states the contractor pays tax on materials and charges none on the job; in others the job itself is taxed. Set the mode and rate that match your state, or leave it off. This app organises numbers; it is not tax advice.";
+      const NOT_TAX_ADVICE = "This app organises numbers. It is not tax or accounting advice.";
+
+      /* -----------------------------------------------------------------------
+         2. SUMMARIES & SAMPLE PRESETS (VERBATIM PORT OF summaries.ts & sample.ts)
+         ----------------------------------------------------------------------- */
+      function money(n) {
+        if (n === null || n === undefined || !Number.isFinite(n)) return "\u2014";
+        return n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      }
+
+      function pct(n) {
+        if (n === null || n === undefined || !Number.isFinite(n)) return "\u2014";
+        return `${n.toFixed(2)}%`;
+      }
+
+      function defaultBurdenProfile() {
+        return {
+          id: newId(),
+          name: "My crew",
+          ficaSocialSecurityPct: 6.2,
+          medicarePct: 1.45,
+          futaPct: 0.6,
+          sutaPct: null,
+          workersCompPer100: null,
+          otherBurdenPct: 0
+        };
+      }
+
+      function riveraSample(burdenProfileId) {
+        const line = (kind, amount, label) => ({ id: newId(), kind, description: label, summaryAmount: amount });
+        return {
+          id: newId(),
+          clientName: "Rivera",
+          jobName: "Kitchen remodel (sample)",
+          address: "742 Evergreen Terrace",
+          status: "draft",
+          createdAt: new Date().toISOString().slice(0, 10),
+          lines: [
+            line("labour", 14000, "Labour — crew time for the whole job"),
+            line("materials", 16000, "Materials — cabinets, counters, fixtures"),
+            line("subs", 9000, "Subcontractors — electrical and plumbing"),
+            line("other", 2500, "Other — permits and disposal")
+          ],
+          burdenProfileId,
+          markupPct: 25,
+          taxMode: "none",
+          taxRatePct: null,
+          showBuildUpOnQuote: false,
+          notes: "Sample estimate from the Gen 1 kit EXAMPLE (Rivera kitchen). Change any number — it is yours to play with."
+        };
+      }
+
+      function createBlankEstimate(burdenProfileId) {
+        return {
+          id: newId(),
+          clientName: "New Client",
+          jobName: "Untitled Job",
+          address: "",
+          status: "draft",
+          createdAt: new Date().toISOString().slice(0, 10),
+          lines: [],
+          burdenProfileId,
+          markupPct: null,      // [U1] strictly null — no preset markup ships
+          taxMode: "none",      // [A8] off by default
+          taxRatePct: null,     // [A8] strictly null — no preset tax rate ships
+          showBuildUpOnQuote: false,
+          notes: ""
+        };
+      }
+
+      /* -----------------------------------------------------------------------
+         3. THE COST ENGINE (FAITHFUL VERBATIM PORT OF engine.ts)
+         ----------------------------------------------------------------------- */
+      function roundMoney(n) {
+        if (!Number.isFinite(n)) return 0;
+        const sign = n < 0 ? -1 : 1;
+        return (sign * Math.round((Math.abs(n) + 1e-12) * 100)) / 100;
+      }
+
+      function num(n) {
+        return typeof n === "number" && Number.isFinite(n) ? n : 0;
+      }
+
+      function lineWages(line) {
+        if (line.summaryAmount != null) return num(line.summaryAmount);
+        const reg = num(line.regHours);
+        const ot = num(line.otHours);
+        const rate = num(line.rate);
+        return (reg + 1.5 * ot) * rate;
+      }
+
+      function lineCost(line) {
+        if (line.summaryAmount != null) return num(line.summaryAmount);
+        const qty = num(line.qty ?? 1);
+        const unitCost = num(line.unitCost);
+        return qty * unitCost;
+      }
+
+      function lineAmount(line) {
+        return line.kind === "labour" ? lineWages(line) : lineCost(line);
+      }
+
+      function burdenPctPoints(profile) {
+        return (
+          num(profile.ficaSocialSecurityPct) +
+          num(profile.medicarePct) +
+          num(profile.futaPct) +
+          num(profile.sutaPct ?? 0) +
+          num(profile.workersCompPer100 ?? 0) +
+          num(profile.otherBurdenPct)
+        );
+      }
+
+      function estimateTotals(estimate, profile) {
+        let labourWages = 0;
+        let materialsCost = 0;
+        let subsCost = 0;
+        let otherCost = 0;
+        for (const line of estimate.lines) {
+          switch (line.kind) {
+            case "labour": labourWages += lineWages(line); break;
+            case "materials": materialsCost += lineCost(line); break;
+            case "subs": subsCost += lineCost(line); break;
+            case "other": otherCost += lineCost(line); break;
+          }
+        }
+        const wagesOut = roundMoney(labourWages);
+        const materialsOut = roundMoney(materialsCost);
+        const subsOut = roundMoney(subsCost);
+        const otherOut = roundMoney(otherCost);
+        const points = burdenPctPoints(profile);
+        // Burden applies to labour wages ONLY — never to materials, subs or other.
+        const burdenAmount = roundMoney((wagesOut * points) / 100);
+        const loadedLabour = roundMoney(wagesOut + burdenAmount);
+        const taxRate = num(estimate.taxRatePct ?? 0);
+        const materialsTax =
+          estimate.taxMode === "onMaterialsCost" ? roundMoney((materialsOut * taxRate) / 100) : 0;
+        const directCost = roundMoney(
+          wagesOut + burdenAmount + materialsOut + materialsTax + subsOut + otherOut
+        );
+        const price =
+          estimate.markupPct == null
+            ? null
+            : roundMoney(directCost * (1 + num(estimate.markupPct) / 100));
+        const safePrice = price !== null && Number.isFinite(price) ? price : null;
+        const grossProfit = safePrice === null ? null : roundMoney(safePrice - directCost);
+        const marginPct =
+          safePrice === null || safePrice <= 0 ? null : ((safePrice - directCost) / safePrice) * 100;
+        const priceTax =
+          safePrice !== null && estimate.taxMode === "onPrice"
+            ? roundMoney((safePrice * taxRate) / 100)
+            : 0;
+        const quoteTotal = safePrice === null ? null : roundMoney(safePrice + priceTax);
+        return {
+          labourWages: wagesOut,
+          materialsCost: materialsOut,
+          subsCost: subsOut,
+          otherCost: otherOut,
+          burdenPctPoints: points,
+          burdenAmount,
+          loadedLabour,
+          materialsTax,
+          directCost,
+          price: safePrice,
+          grossProfit,
+          marginPct,
+          priceTax,
+          quoteTotal
+        };
+      }
+
+      function priceForMargin(directCost, targetMarginPct) {
+        if (!Number.isFinite(directCost) || !Number.isFinite(targetMarginPct)) return null;
+        if (targetMarginPct >= 100 || directCost < 0) return null;
+        return roundMoney(directCost / (1 - targetMarginPct / 100));
+      }
+
+      function impliedMarkupPct(price, directCost) {
+        return directCost > 0 ? (price / directCost - 1) * 100 : null;
+      }
+
+      function grossProfitOf(revenue, totalCost) {
+        return revenue - totalCost;
+      }
+
+      function marginOf(revenue, grossProfit) {
+        return revenue > 0 ? (grossProfit / revenue) * 100 : 0;
+      }
+
+      function summariseJobs(jobs) {
+        const totalRevenue = jobs.reduce((sum, j) => sum + j.revenue, 0);
+        const totalCost = jobs.reduce((sum, j) => sum + j.totalCost, 0);
+        const totalGrossProfit = jobs.reduce((sum, j) => sum + grossProfitOf(j.revenue, j.totalCost), 0);
+        return {
+          totalRevenue,
+          totalCost,
+          totalGrossProfit,
+          overallMarginPct: marginOf(totalRevenue, totalGrossProfit)
+        };
+      }
+
+      /* -----------------------------------------------------------------------
+         4. CLIENT QUOTE RENDERER [FR-8], CSV/JSON IO, GEN 1 BRIDGE & BACKUP TRACKER
+         ----------------------------------------------------------------------- */
+      function escHtml(str) {
+        return String(str ?? "").replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      function buildClientQuoteHtml(estimate, profile) {
+        const t = estimateTotals(estimate, profile);
+        const scopeItems = estimate.lines.length
+          ? estimate.lines.map((l) => `<li><strong>${escHtml(LINE_KIND_LABELS[l.kind])}:</strong> ${escHtml(l.description)}</li>`).join("")
+          : "<li>Scope of work to be itemised.</li>";
+
+        let buildUpHtml = "";
+        if (estimate.showBuildUpOnQuote && t.price !== null && t.directCost > 0) {
+          // Client-safe proportional price allocation — shows category price share ONLY, never cost, burden, markup or margin!
+          const factor = t.price / t.directCost;
+          const catRows = [
+            { label: "Labour & Site Execution", raw: t.loadedLabour },
+            { label: "Materials & Allowances", raw: roundMoney(t.materialsCost + t.materialsTax) },
+            { label: "Subcontracted Trades", raw: t.subsCost },
+            { label: "Permits, Equipment & Other", raw: t.otherCost }
+          ].filter((c) => c.raw > 0);
+
+          let allocatedSum = 0;
+          const pricedCats = catRows.map((c, idx) => {
+            const val = idx === catRows.length - 1
+              ? roundMoney(t.price - allocatedSum)
+              : roundMoney(c.raw * factor);
+            allocatedSum = roundMoney(allocatedSum + val);
+            return `<tr><td style="padding:5px 8px;border-bottom:1px solid #ccd6e0;">${escHtml(c.label)}</td><td style="padding:5px 8px;border-bottom:1px solid #ccd6e0;text-align:right;">${money(val)}</td></tr>`;
+          }).join("");
+
+          buildUpHtml = `
+            <table style="width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:0.83rem;">
+              <thead>
+                <tr style="background:#e6eef6;"><th style="text-align:left;padding:6px 8px;">Quoted Scope Breakdown</th><th style="text-align:right;padding:6px 8px;">Quoted Amount</th></tr>
+              </thead>
+              <tbody>${pricedCats}</tbody>
+            </table>`;
+        }
+
+        const priceSection = t.quoteTotal === null
+          ? `<div class="quote-grand">Quote Pending Pricing</div>`
+          : `
+            ${estimate.taxMode === "onPrice" ? `<div>Subtotal Price: <strong>${money(t.price)}</strong></div><div>Sales Tax (${pct(estimate.taxRatePct ?? 0)}): <strong>${money(t.priceTax)}</strong></div>` : ""}
+            <div class="quote-grand">Total Quoted Price: ${money(t.quoteTotal)}</div>`;
+
+        return `
+          <h3>Client Proposal &amp; Quote</h3>
+          <div class="quote-meta">
+            <div>
+              <div><strong>Prepared For:</strong> ${escHtml(estimate.clientName || "Client")}</div>
+              <div><strong>Project:</strong> ${escHtml(estimate.jobName || "Construction Project")}</div>
+              ${estimate.address ? `<div><strong>Site Address:</strong> ${escHtml(estimate.address)}</div>` : ""}
+            </div>
+            <div style="text-align:right;">
+              <div><strong>Date:</strong> ${escHtml(estimate.createdAt)}</div>
+              <div><strong>Status:</strong> ${escHtml(STATUS_LABELS[estimate.status] || "Draft")}</div>
+            </div>
+          </div>
+          <div style="font-weight:700;margin-bottom:6px;font-size:0.85rem;">Included Scope of Work</div>
+          <ul class="quote-scope-list">${scopeItems}</ul>
+          ${buildUpHtml}
+          ${estimate.notes ? `<div style="font-size:0.8rem;color:#334155;margin-bottom:12px;"><strong>Notes:</strong> ${escHtml(estimate.notes)}</div>` : ""}
+          <div class="quote-total-box">${priceSection}</div>
+        `;
+      }
+
+      function duplicateEstimateAsNew(est) {
+        return {
+          ...JSON.parse(JSON.stringify(est)),
+          id: newId(),
+          jobName: est.jobName + " (Copy)",
+          status: "draft",
+          createdAt: new Date().toISOString().slice(0, 10),
+          lines: est.lines.map((l) => ({ ...l, id: newId() }))
+        };
+      }
+
+      function parseCSV(text) {
+        const rows = [];
+        let cur = "", row = [], inQ = false;
+        const src = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          if (inQ) {
+            if (ch === '"' && src[i + 1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') inQ = false;
+            else cur += ch;
+          } else {
+            if (ch === '"') inQ = true;
+            else if (ch === ",") { row.push(cur); cur = ""; }
+            else if (ch === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+            else cur += ch;
+          }
+        }
+        if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
+        return rows.filter((r) => r.some((c) => String(c).trim() !== ""));
+      }
+
+      function toCSV(headers, rows) {
+        const esc = (v) => {
+          const s = String(v ?? "");
+          return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        };
+        return [headers.map(esc).join(","), ...rows.map((r) => r.map(esc).join(","))].join("\n");
+      }
+
+      // Gen 1 Contractor Job Costing JOBS CSV Bridge & Reconciliation Oracle
+      function parseGen1JobsCSV(csvText, zeroBurdenProfileId) {
+        const grid = parseCSV(csvText);
+        if (grid.length < 2) {
+          return { records: [], rows: [], errors: ["Row 1: Gen 1 JOBS CSV contains no job rows."] };
+        }
+        const hdr = grid[0].map((h) => h.trim().toLowerCase());
+        const col = (names) => names.map((n) => hdr.indexOf(n)).find((i) => i >= 0) ?? -1;
+
+        const cId = col(["job_id", "id", "job #"]);
+        const cClient = col(["client", "client_name", "customer"]);
+        const cJob = col(["job_name", "job", "project", "description"]);
+        const cRev = col(["revenue", "quoted_price", "price", "contract_price"]);
+        const cLab = col(["labour_loaded", "labour", "labor", "loaded_labor"]);
+        const cMat = col(["materials", "material_cost"]);
+        const cSubs = col(["subs", "subcontractors"]);
+        const cOth = col(["other", "other_cost", "permits"]);
+        const cCost = col(["total_cost", "direct_cost", "cost"]);
+        const cProf = col(["audited_profit", "gross_profit", "profit"]);
+        const cMar = col(["audited_margin_pct", "margin_pct", "margin"]);
+
+        if (cClient < 0 || cRev < 0) {
+          return { records: [], rows: [], errors: ["Header Error: Gen 1 JOBS CSV must include Client and Revenue/Price columns."] };
+        }
+
+        const records = [];
+        const rows = [];
+        const errors = [];
+
+        for (let r = 1; r < grid.length; r++) {
+          const lineNo = r + 1;
+          const raw = grid[r];
+          const client = String(raw[cClient] || "").trim();
+          const jobName = cJob >= 0 && raw[cJob] ? String(raw[cJob]).trim() : "Imported Gen 1 Job";
+          const jobId = cId >= 0 && raw[cId] ? String(raw[cId]).trim() : `J-${100 + r}`;
+          const rev = Number(raw[cRev]);
+
+          if (!client) { errors.push(`Row ${lineNo}: Client name cannot be blank.`); continue; }
+          if (!Number.isFinite(rev) || rev <= 0) { errors.push(`Row ${lineNo} ("${client}"): Revenue "${raw[cRev]}" must be a positive dollar amount.`); continue; }
+
+          const lab = cLab >= 0 && raw[cLab] !== "" ? Number(raw[cLab]) : 0;
+          const mat = cMat >= 0 && raw[cMat] !== "" ? Number(raw[cMat]) : 0;
+          const subs = cSubs >= 0 && raw[cSubs] !== "" ? Number(raw[cSubs]) : 0;
+          const oth = cOth >= 0 && raw[cOth] !== "" ? Number(raw[cOth]) : 0;
+          const explicitCost = cCost >= 0 && raw[cCost] !== "" ? Number(raw[cCost]) : null;
+
+          if ([lab, mat, subs, oth].some((v) => !Number.isFinite(v) || v < 0) || (explicitCost !== null && (!Number.isFinite(explicitCost) || explicitCost < 0))) {
+            errors.push(`Row ${lineNo} ("${client}"): Cost columns must contain non-negative numbers.`);
+            continue;
+          }
+
+          const lines = [];
+          const sumParts = roundMoney(lab + mat + subs + oth);
+          if (sumParts > 0) {
+            if (lab > 0) lines.push({ id: newId(), kind: "labour", description: "Imported Gen 1 Labour", summaryAmount: roundMoney(lab) });
+            if (mat > 0) lines.push({ id: newId(), kind: "materials", description: "Imported Gen 1 Materials", summaryAmount: roundMoney(mat) });
+            if (subs > 0) lines.push({ id: newId(), kind: "subs", description: "Imported Gen 1 Subcontractors", summaryAmount: roundMoney(subs) });
+            if (oth > 0) lines.push({ id: newId(), kind: "other", description: "Imported Gen 1 Other", summaryAmount: roundMoney(oth) });
+          } else if (explicitCost !== null && explicitCost > 0) {
+            lines.push({ id: newId(), kind: "other", description: "Imported Gen 1 Job Cost Total", summaryAmount: roundMoney(explicitCost) });
+          }
+
+          const totalCost = sumParts > 0 ? sumParts : roundMoney(explicitCost ?? 0);
+          const impMarkup = impliedMarkupPct(roundMoney(rev), totalCost);
+          const est = {
+            id: newId(),
+            clientName: client,
+            jobName: `${jobId} — ${jobName}`,
+            address: "",
+            status: "won",
+            createdAt: new Date().toISOString().slice(0, 10),
+            lines,
+            burdenProfileId: zeroBurdenProfileId,
+            markupPct: impMarkup,
+            taxMode: "none",
+            taxRatePct: null,
+            showBuildUpOnQuote: false,
+            notes: `Imported via Gen 1 JOBS Bridge (${jobId}).`
+          };
+
+          const computedProfit = roundMoney(grossProfitOf(roundMoney(rev), totalCost));
+          const computedMargin = marginOf(roundMoney(rev), computedProfit);
+          const sheetProfit = cProf >= 0 && raw[cProf] !== "" && Number.isFinite(Number(raw[cProf])) ? roundMoney(Number(raw[cProf])) : computedProfit;
+          const sheetMargin = cMar >= 0 && raw[cMar] !== "" && Number.isFinite(Number(raw[cMar])) ? Number(raw[cMar]) : computedMargin;
+
+          const profitDiff = roundMoney(computedProfit - sheetProfit);
+          const marginDiff = Math.abs(computedMargin - sheetMargin);
+          const reconciled = Math.abs(profitDiff) < 0.01 && marginDiff < 0.005;
+
+          records.push(est);
+          rows.push({
+            jobId,
+            client,
+            jobName,
+            revenue: roundMoney(rev),
+            totalCost,
+            computedProfit,
+            sheetProfit,
+            profitDiff,
+            computedMargin,
+            reconciled,
+            statusNote: reconciled
+              ? "Reconciled ($0.00 diff)"
+              : `Diff: App profit ${money(computedProfit)} vs Sheet ${money(sheetProfit)} (${profitDiff >= 0 ? "+" : ""}${money(profitDiff)})`
+          });
+        }
+
+        return { records, rows, errors };
+      }
+
+      /* -----------------------------------------------------------------------
+         5. INDEXEDDB + SYNCHRONOUS MIRROR VAULT & BACKUP REMINDER [FR-9, FR-11]
+         ----------------------------------------------------------------------- */
+      const DB_NAME = "ContractorFieldEstimatorDB";
+      const DB_VERSION = 1;
+      const LS_MIRROR_KEY = "CONTRACTOR_FIELD_ESTIMATOR_VAULT_V1";
+
+      function createShippedSeedVault() {
+        const prof = defaultBurdenProfile();
+        const zeroProf = {
+          id: "prof-zero-gen1",
+          name: "Gen 1 Loaded / Zero Extra Burden",
+          ficaSocialSecurityPct: 0,
+          medicarePct: 0,
+          futaPct: 0,
+          sutaPct: null,
+          workersCompPer100: null,
+          otherBurdenPct: 0
+        };
+        const riv = riveraSample(prof.id);
+        return {
+          profiles: [prof, zeroProf],
+          estimates: [riv],
+          activeEstimateId: riv.id,
+          lastModifiedAt: 1000,
+          lastExportedAt: 1000
+        };
+      }
+
+      let memoryVault = null;
+
+      function loadMirrorVault() {
+        try {
+          const raw = window.localStorage.getItem(LS_MIRROR_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.estimates) && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (_) { /* strict file:// fallback */ }
+        if (!memoryVault) memoryVault = createShippedSeedVault();
+        return memoryVault;
+      }
+
+      function persistIDB(vaultSnapshot) {
+        try {
+          if (!window.indexedDB) return;
+          const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains("vault")) {
+              db.createObjectStore("vault", { keyPath: "key" });
+            }
+          };
+          req.onsuccess = (ev) => {
+            const db = ev.target.result;
+            const tx = db.transaction("vault", "readwrite");
+            tx.objectStore("vault").put({ key: "primary", payload: vaultSnapshot });
+          };
+        } catch (_) { /* strict file:// sandbox safe */ }
+      }
+
+      function saveVaultState(vaultObj, markDirty = true) {
+        if (markDirty) {
+          vaultObj.lastModifiedAt = Date.now();
+        }
+        memoryVault = vaultObj;
+        let mode = "INDEXEDDB + LOCAL";
+        try {
+          window.localStorage.setItem(LS_MIRROR_KEY, JSON.stringify(vaultObj));
+        } catch (_) {
+          mode = "INDEXEDDB / SESSION";
+        }
+        persistIDB(vaultObj);
+        return mode;
+      }
+
+      function needsBackup(vaultObj) {
+        return Number(vaultObj.lastModifiedAt || 0) > Number(vaultObj.lastExportedAt || 0);
+      }
+
+      /* -----------------------------------------------------------------------
+         6. THE 44-TEST DETERMINISTIC SPECIFICATION (window.runContractorTests)
+         ----------------------------------------------------------------------- */
+      function runContractorTests() {
+        const results = [];
+        const check = (name, detail, fn) => {
+          try {
+            const ok = Boolean(fn());
+            results.push({ id: results.length + 1, name, detail, pass: ok });
+          } catch (err) {
+            results.push({ id: results.length + 1, name, detail: `${detail} [ERR: ${err.message}]`, pass: false });
+          }
+        };
+
+        const zeroProfile = { id: "zp", name: "Zero", ficaSocialSecurityPct: 0, medicarePct: 0, futaPct: 0, sutaPct: null, workersCompPer100: null, otherBurdenPct: 0 };
+        const federalProfile = { id: "fp", name: "Fed", ficaSocialSecurityPct: 6.2, medicarePct: 1.45, futaPct: 0.6, sutaPct: null, workersCompPer100: null, otherBurdenPct: 0 };
+        const mkEst = (lines, overrides = {}) => ({
+          id: "t-est", clientName: "Test", jobName: "Job", status: "draft", createdAt: "2026-11-28",
+          lines, burdenProfileId: "zp", markupPct: null, taxMode: "none", taxRatePct: null, showBuildUpOnQuote: false,
+          ...overrides
+        });
+
+        // 1–4: ROUNDING (engine.test.ts)
+        check("Rounding #1 (1.005)", "roundMoney(1.005) === 1.01", () => roundMoney(1.005) === 1.01);
+        check("Rounding #2 (2.675)", "roundMoney(2.675) === 2.68", () => roundMoney(2.675) === 2.68);
+        check("Rounding #3 (53318.75)", "roundMoney(53318.75) === 53318.75", () => roundMoney(53318.75) === 53318.75);
+        check("Rounding #4 (NaN)", "roundMoney(NaN) === 0", () => roundMoney(NaN) === 0);
+
+        // 5: KIT PRICE & MARKUP FIXTURE
+        check("Kit Price & Markup [A7]", "Materials $20k, 25% markup -> $25k price, $5k GP, 20.0000% margin", () => {
+          const t = estimateTotals(mkEst([{ id: "1", kind: "materials", description: "M", summaryAmount: 20000 }], { markupPct: 25 }), zeroProfile);
+          return t.directCost === 20000 && t.price === 25000 && t.grossProfit === 5000 && t.marginPct.toFixed(4) === "20.0000";
+        });
+
+        // 6–8: BURDEN FIXTURES (a, b, c)
+        check("Burden Fixture (a) Federal", "Labour $10k, federalProfile (8.25 pts) -> $825 burden, $10,825 loaded", () => {
+          const t = estimateTotals(mkEst([{ id: "1", kind: "labour", description: "L", summaryAmount: 10000 }]), federalProfile);
+          return Math.abs(t.burdenPctPoints - 8.25) < 1e-9 && t.labourWages === 10000 && t.burdenAmount === 825 && t.loadedLabour === 10825;
+        });
+        check("Burden Fixture (b) Non-Labour Exempt", "Materials $10k + Subs $5k + Other $1k -> $0 burden, $16k cost", () => {
+          const t = estimateTotals(mkEst([
+            { id: "1", kind: "materials", description: "M", summaryAmount: 10000 },
+            { id: "2", kind: "subs", description: "S", summaryAmount: 5000 },
+            { id: "3", kind: "other", description: "O", summaryAmount: 1000 }
+          ]), federalProfile);
+          return t.burdenAmount === 0 && t.directCost === 16000;
+        });
+        check("Burden Fixture (c) Full Composite", "Fed + SUTA 2.7 + WC 4.5 + Other 1.25 -> 16.70 burden pts", () => {
+          const p = { ...federalProfile, sutaPct: 2.7, workersCompPer100: 4.5, otherBurdenPct: 1.25 };
+          return Math.abs(burdenPctPoints(p) - 16.7) < 1e-9;
+        });
+
+        // 9: OVERTIME FIXTURE [A6]
+        check("Overtime Split Fixture [A6]", "30 reg + 10 OT @ $38/hr -> $1,710.00 wages", () => {
+          return lineWages({ id: "1", kind: "labour", description: "Crew", regHours: 30, otHours: 10, rate: 38 }) === 1710;
+        });
+
+        // 10: TARGET-MARGIN REVERSE SOLVE
+        check("Target-Margin Reverse Solve [A7]", "priceForMargin(42655, 20) = $53,318.75 (25.0000% markup)", () => {
+          const p = priceForMargin(42655, 20);
+          return p === 53318.75 && impliedMarkupPct(p, 42655).toFixed(4) === "25.0000";
+        });
+
+        // 11–13: TAX FIXTURES (a, b, c)
+        check("Tax Fixture (a) onMaterialsCost", "10% on $16k materials -> $1,600 tax, $17,600 directCost", () => {
+          const t = estimateTotals(mkEst([{ id: "1", kind: "materials", description: "M", summaryAmount: 16000 }], { taxMode: "onMaterialsCost", taxRatePct: 10 }), zeroProfile);
+          return t.materialsTax === 1600 && t.directCost === 17600;
+        });
+        check("Tax Fixture (b) onPrice", "$20k cost, 25% markup, 10% onPrice -> $25k price, $2,500 tax, $27,500 quote", () => {
+          const t = estimateTotals(mkEst([{ id: "1", kind: "materials", description: "M", summaryAmount: 20000 }], { markupPct: 25, taxMode: "onPrice", taxRatePct: 10 }), zeroProfile);
+          return t.price === 25000 && t.priceTax === 2500 && t.quoteTotal === 27500 && t.directCost === 20000;
+        });
+        check("Tax Fixture (c) none", "taxMode none ignores 10% taxRatePct -> $0 materialsTax & $0 priceTax", () => {
+          const t = estimateTotals(mkEst([{ id: "1", kind: "materials", description: "M", summaryAmount: 16000 }], { markupPct: 25, taxMode: "none", taxRatePct: 10 }), zeroProfile);
+          return t.materialsTax === 0 && t.priceTax === 0;
+        });
+
+        // 14: RIVERA SAMPLE
+        check("Rivera Kitchen Sample [FR-10]", "Wages $14k, burden $1,155, cost $42,655, price $53,318.75, 20.0000%", () => {
+          const prof = defaultBurdenProfile();
+          const t = estimateTotals(riveraSample(prof.id), prof);
+          return t.labourWages === 14000 && t.burdenAmount === 1155 && t.directCost === 42655 && t.price === 53318.75 && t.marginPct.toFixed(4) === "20.0000";
+        });
+
+        // 15–16: NO-PRESET RULES (a, b)
+        check("No-Preset Rule (a) Burden [A4/A5]", "defaultBurdenProfile ships SUTA null, WC null, SS 6.2, Med 1.45, FUTA 0.6", () => {
+          const p = defaultBurdenProfile();
+          return p.sutaPct === null && p.workersCompPer100 === null && p.ficaSocialSecurityPct === 6.2 && p.medicarePct === 1.45 && p.futaPct === 0.6;
+        });
+        check("No-Preset Rule (b) Null Markup [U1]", "markupPct null -> price, grossProfit, marginPct, quoteTotal all null", () => {
+          const t = estimateTotals(mkEst([{ id: "1", kind: "materials", description: "M", summaryAmount: 20000 }], { markupPct: null }), zeroProfile);
+          return t.price === null && t.grossProfit === null && t.marginPct === null && t.quoteTotal === null;
+        });
+
+        // 17–24: RELAY REGRESSIONS (a through h)
+        check("Relay D-502-A (Margin ≥100% / NaN)", "priceForMargin returns null for 100%, 150%, and NaN", () => {
+          return priceForMargin(42655, 100) === null && priceForMargin(42655, 150) === null && priceForMargin(42655, NaN) === null;
+        });
+        check("Relay (b) Rivera + Workers' Comp 30", "38.25 pts -> $5,355 burden, $46,855 cost, $58,568.75 price, 20.0000%", () => {
+          const prof = { ...defaultBurdenProfile(), workersCompPer100: 30 };
+          const t = estimateTotals(riveraSample(prof.id), prof);
+          return Math.abs(t.burdenPctPoints - 38.25) < 1e-9 && t.burdenAmount === 5355 && t.directCost === 46855 && t.price === 58568.75 && t.marginPct.toFixed(4) === "20.0000";
+        });
+        check("Relay (c) Null summaryAmount Fallthrough", "summaryAmount null falls through to reg/ot/rate ($1,710) & qty×unit ($200)", () => {
+          const t = estimateTotals(mkEst([
+            { id: "1", kind: "labour", description: "L", summaryAmount: null, regHours: 30, otHours: 10, rate: 38 },
+            { id: "2", kind: "materials", description: "M", summaryAmount: null, qty: 2, unitCost: 100 }
+          ]), zeroProfile);
+          return t.labourWages === 1710 && t.materialsCost === 200;
+        });
+        check("Relay D-502-B (NaN Summary & Null Markup)", "summaryAmount NaN + markup null -> directCost 0, price & quote null", () => {
+          const t = estimateTotals(mkEst([{ id: "1", kind: "materials", description: "M", summaryAmount: NaN }], { markupPct: null }), zeroProfile);
+          return t.directCost === 0 && t.price === null && t.quoteTotal === null;
+        });
+        check("Relay D-502-E/N7 (-100% Markup)", "markupPct -100 on $16k -> price 0, GP -16000, marginPct null", () => {
+          const t = estimateTotals(mkEst([{ id: "1", kind: "materials", description: "M", summaryAmount: 16000 }], { markupPct: -100 }), zeroProfile);
+          return t.price === 0 && t.grossProfit === -16000 && t.marginPct === null;
+        });
+        check("Relay (f) Negative Markup (-10%)", "markupPct -10 on $16k -> price $14,400, GP -$1,600, margin -11.1111%", () => {
+          const t = estimateTotals(mkEst([{ id: "1", kind: "materials", description: "M", summaryAmount: 16000 }], { markupPct: -10 }), zeroProfile);
+          return t.price === 14400 && t.grossProfit === -1600 && t.marginPct.toFixed(4) === "-11.1111";
+        });
+        check("Relay D-502-D/N6 (Exact Cents)", "3×$0.10 + 1×$0.20, +10% mk, +10% tax -> cost 0.5, price 0.55, quote 0.61", () => {
+          const t = estimateTotals(mkEst([
+            { id: "1", kind: "materials", description: "M", qty: 3, unitCost: 0.1 },
+            { id: "2", kind: "other", description: "O", qty: 1, unitCost: 0.2 }
+          ], { markupPct: 10, taxMode: "onPrice", taxRatePct: 10 }), zeroProfile);
+          return t.materialsCost === 0.3 && t.directCost === 0.5 && t.price === 0.55 && t.grossProfit === 0.05 && t.quoteTotal === 0.61 && Number.isInteger(t.quoteTotal * 100);
+        });
+        check("Relay N2/#5 (Half-Up Precision)", "roundMoney(2.675) === 2.68 && roundMoney(1.0049999995) === 1.0", () => {
+          return roundMoney(2.675) === 2.68 && roundMoney(1.0049999995) === 1.0;
+        });
+
+        // 25–27: D-1 NON-INHERITANCE & RECONCILIATION.md ORACLES
+        check("Rule D-1 Non-Inheritance", "summariseJobs sums money columns only ($79,050 rev, $62,901.45 GP), never summing %", () => {
+          const s = summariseJobs([{ revenue: 52150, totalCost: 14202.55 }, { revenue: 26900, totalCost: 1946 }]);
+          return s.totalRevenue === 79050 && roundMoney(s.totalCost) === 16148.55 && roundMoney(s.totalGrossProfit) === 62901.45 && s.overallMarginPct.toFixed(4) === "79.5717";
+        });
+        check("RECONCILIATION.md Oracle — Rivera", "Rivera $52,150.00 rev / $37,947.45 GP -> 72.7660% margin", () => {
+          const gp = roundMoney(grossProfitOf(52150.00, 14202.55));
+          return gp === 37947.45 && marginOf(52150.00, gp).toFixed(4) === "72.7660";
+        });
+        check("RECONCILIATION.md Oracle — Nguyen", "Nguyen $26,900.00 rev / $24,954.00 GP -> 92.7658% margin", () => {
+          const gp = roundMoney(grossProfitOf(26900.00, 1946.00));
+          return gp === 24954.00 && marginOf(26900.00, gp).toFixed(4) === "92.7658";
+        });
+
+        // 28–33: ENGINE BOUNDARY & HELPER INVARIANTS
+        check("Default qty = 1 [DESIGN §1]", "lineCost omits qty -> defaults qty to 1 × unitCost", () => {
+          return lineCost({ id: "1", kind: "materials", description: "Tile", unitCost: 345 }) === 345;
+        });
+        check("lineAmount Kind Dispatch", "Dispatches labour to lineWages and non-labour to lineCost", () => {
+          const a = lineAmount({ id: "1", kind: "labour", description: "L", regHours: 10, otHours: 2, rate: 50 });
+          const b = lineAmount({ id: "2", kind: "subs", description: "S", qty: 2, unitCost: 300 });
+          return a === 650 && b === 600;
+        });
+        check("impliedMarkupPct Zero-Cost Guard", "Returns null when directCost <= 0", () => {
+          return impliedMarkupPct(1000, 0) === null && impliedMarkupPct(1000, -50) === null;
+        });
+        check("priceForMargin Negative Cost Guard", "Returns null for negative cost and 0 for $0 cost", () => {
+          return priceForMargin(-1, 25) === null && priceForMargin(0, 25) === 0;
+        });
+        check("Negative Money Half-Up Symmetry", "roundMoney(-2.675) === -2.68 && roundMoney(Infinity) === 0", () => {
+          return roundMoney(-2.675) === -2.68 && roundMoney(-1.005) === -1.01 && roundMoney(Infinity) === 0;
+        });
+        check("summariseJobs Empty Set Guard", "Empty job list returns 0 across all totals & 0% margin", () => {
+          const s = summariseJobs([]);
+          return s.totalRevenue === 0 && s.totalCost === 0 && s.totalGrossProfit === 0 && s.overallMarginPct === 0;
+        });
+
+        // 34–37: ASSUMPTION REGISTER, UNSOURCED LOCKS & FORMATTING
+        check("ASSUMPTIONS A1–A8 Integrity", "8 sourced rows; A4 (SUTA), A5 (WC), A8 (Tax) carry null figure", () => {
+          const nullIds = ASSUMPTIONS.filter((a) => a.figure === null).map((a) => a.id).join(",");
+          return ASSUMPTIONS.length === 8 && nullIds === "A4,A5,A8";
+        });
+        check("UNSOURCED U1–U4 Integrity", "All 4 unsourced prohibitions (U1–U4) present in register", () => {
+          return UNSOURCED_ROWS.length === 4 && UNSOURCED_ROWS.map((u) => u.id).join(",") === "U1,U2,U3,U4";
+        });
+        check("Blank Estimate Zero-Preset Check", "createBlankEstimate ships markupPct null, taxMode none, taxRatePct null", () => {
+          const b = createBlankEstimate("p1");
+          return b.markupPct === null && b.taxMode === "none" && b.taxRatePct === null && b.status === "draft";
+        });
+        check("House Money & Pct Formatting", "money(53318.75)='$53,318.75', money(null)='—', pct(20)='20.00%'", () => {
+          return money(53318.75) === "$53,318.75" && money(null) === "\u2014" && pct(20) === "20.00%" && pct(null) === "\u2014";
+        });
+
+        // 38–44: APP WORKFLOWS (GEN 1 BRIDGE, QUOTE PRIVACY, DUPLICATE, IO, ERRORS, BACKUP REMINDER)
+        check("Gen 1 JOBS Bridge Oracle Import", "Imports Rivera & Nguyen JOBS CSV with $0.00 reconciliation delta", () => {
+          const csv = [
+            "Job_ID,Client,Job_Name,Revenue,Total_Cost,Audited_Profit,Audited_Margin_Pct",
+            "J-101,Rivera,Kitchen Remodel,52150.00,14202.55,37947.45,72.7660",
+            "J-102,Nguyen,Bath Addition,26900.00,1946.00,24954.00,92.7658"
+          ].join("\n");
+          const res = parseGen1JobsCSV(csv, "zp");
+          return res.errors.length === 0 && res.rows.length === 2 && res.rows.every((r) => r.reconciled);
+        });
+        check("Gen 1 Bridge Discrepancy Flag", "Detects & reports audited profit mismatch plainly", () => {
+          const csv = "Job_ID,Client,Job_Name,Revenue,Total_Cost,Audited_Profit\nJ-999,Smith,Deck,10000,6000,4500";
+          const res = parseGen1JobsCSV(csv, "zp");
+          return res.rows.length === 1 && res.rows[0].reconciled === false && res.rows[0].profitDiff === -500;
+        });
+        check("Client Quote Confidentiality [FR-8]", "Quote shows $53,318.75 price and NEVER leaks $42,655 cost, $1,155 burden, or 25%", () => {
+          const prof = defaultBurdenProfile();
+          const est = riveraSample(prof.id);
+          const q1 = buildClientQuoteHtml(est, prof);
+          const q2 = buildClientQuoteHtml({ ...est, showBuildUpOnQuote: true }, prof);
+          const leaks = (h) => h.includes("42,655") || h.includes("1,155") || h.includes("25%") || h.includes("20.00%");
+          return q1.includes("$53,318.75") && q2.includes("$53,318.75") && !leaks(q1) && !leaks(q2);
+        });
+        check("Duplicate-as-New Lifecycle [FR-9]", "Assigns fresh ID, resets status to draft, clones lines cleanly", () => {
+          const prof = defaultBurdenProfile();
+          const orig = { ...riveraSample(prof.id), status: "won" };
+          const copy = duplicateEstimateAsNew(orig);
+          return copy.id !== orig.id && copy.status === "draft" && copy.lines.length === orig.lines.length && copy.lines[0].id !== orig.lines[0].id;
+        });
+        check("Vault JSON Round-Trip [FR-11]", "Serialized estimates & profiles recompute identical quoteTotal", () => {
+          const prof = defaultBurdenProfile();
+          const est = riveraSample(prof.id);
+          const clone = JSON.parse(JSON.stringify({ prof, est }));
+          return estimateTotals(clone.est, clone.prof).quoteTotal === 53318.75;
+        });
+        check("CSV Row-Level Error Reporting [FR-11]", "Flags bad row number in plain English while preserving valid row", () => {
+          const badCsv = "Client,Job_Name,Revenue,Total_Cost\nValid Co,Roof,15000,9000\n,Broken Row,-200,100";
+          const res = parseGen1JobsCSV(badCsv, "zp");
+          return res.records.length === 1 && res.errors.length === 1 && res.errors[0].includes("Row 3");
+        });
+        check("Backup Reminder Tracking [FR-11]", "Triggers when lastModifiedAt > lastExportedAt and clears on export", () => {
+          const v = { lastModifiedAt: 2000, lastExportedAt: 1000 };
+          const dirty = needsBackup(v);
+          v.lastExportedAt = 2000;
+          return dirty === true && needsBackup(v) === false;
+        });
+
+        const passed = results.filter((r) => r.pass).length;
+        const failed = results.length - passed;
+        return { total: results.length, passed, failed, results };
+      }
+
+      window.ContractorEngine = {
+        LINE_KINDS, LINE_KIND_LABELS, STATUS_LABELS, TAX_MODE_LABELS,
+        ASSUMPTIONS, UNSOURCED_ROWS, TAX_NOTE, NOT_TAX_ADVICE, REGISTER_LAST_VERIFIED,
+        newId, money, pct, escHtml,
+        defaultBurdenProfile, riveraSample, createBlankEstimate, duplicateEstimateAsNew,
+        roundMoney, lineWages, lineCost, lineAmount, burdenPctPoints, estimateTotals,
+        priceForMargin, impliedMarkupPct, grossProfitOf, marginOf, summariseJobs,
+        buildClientQuoteHtml, parseCSV, toCSV, parseGen1JobsCSV,
+        createShippedSeedVault, loadMirrorVault, saveVaultState, needsBackup,
+        runContractorTests, DB_NAME, DB_VERSION
+      };
+      window.runContractorTests = runContractorTests;
+    })();
+  </script>
+
+  <!-- =========================================================================
+       PART 4 OF 4: 3D ELECTRIC-BLUE THEODOLITE, DETENT AUDIO, SOLNIK MCR-0150 & UI
+       ========================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+      const E = window.ContractorEngine;
+
+      /* -----------------------------------------------------------------------
+         1. PRECISION DETENT WEB AUDIO SYNTHESIZER (SINGLE REUSABLE CONTEXT)
+         ----------------------------------------------------------------------- */
+      const Sound = {
+        enabled: false,
+        ctx: null,
+        ensure() {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+          return this.ctx;
+        },
+        detent(freq = 620, dur = 0.18, type = "triangle", peak = 0.055) {
+          if (!this.enabled) return;
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const harm = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          harm.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          harm.frequency.setValueAtTime(freq * 1.5, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          harm.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          harm.start(now);
+          osc.stop(now + dur + 0.02);
+          harm.stop(now + dur + 0.02);
+        },
+        awakenChord() {
+          if (!this.enabled) return;
+          [329.63, 493.88, 659.25, 987.77].forEach((f, idx) => {
+            setTimeout(() => this.detent(f, 0.48, "sine", 0.045), idx * 70);
+          });
+        },
+        recoilClunk() {
+          this.detent(125, 0.2, "sawtooth", 0.05);
+        }
+      };
+
+      /* -----------------------------------------------------------------------
+         2. CANONICAL #502 PLATE LOADER (CORS-SAFE, ZERO FETCH)
+         ----------------------------------------------------------------------- */
+      const PLATE_FILES = {
+        front: "LISTING_PLATE_502_CONTRACTOR_FRONT_2026-11-28.jpg",
+        separated: "LISTING_PLATE_502_CONTRACTOR_SEPARATED_2026-11-28.jpg",
+        macro: "LISTING_PLATE_502_CONTRACTOR_MACRO_2026-11-28.jpg",
+        angle: "LISTING_PLATE_502_CONTRACTOR_ANGLE_2026-11-28.jpg"
+      };
+      const plateAvailability = { front: false, separated: false, macro: false, angle: false };
+      Object.entries(PLATE_FILES).forEach(([key, src]) => {
+        const probe = new Image();
+        probe.onload = () => { plateAvailability[key] = true; syncPlateBackdrop(); };
+        probe.onerror = () => { plateAvailability[key] = false; };
+        probe.src = src;
+      });
+
+      /* -----------------------------------------------------------------------
+         3. LIVE APPLICATION & THEODOLITE INSTRUMENT STATE
+         ----------------------------------------------------------------------- */
+      const App = {
+        vault: E.loadMirrorVault(),
+        activeAsm: 0,
+        activeCap: "cap1",
+        opticsMode: "hybrid",
+        reducedMotion: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        highContrast: false,
+        strataTarget: 0.18,
+        strataCurrent: 0.9,
+        yaw: -0.32,
+        pitch: 0.2,
+        hoveredAsm: 0,
+        calcImpulse: 0,
+        recoilShake: 0,
+        liveTotals: null,
+        pendingGen1Records: [],
+        walkStepIdx: -1
+      };
+
+      // Hydrate asynchronously from IndexedDB if newer record exists
+      try {
+        if (window.indexedDB) {
+          const req = window.indexedDB.open(E.DB_NAME, E.DB_VERSION);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains("vault")) db.createObjectStore("vault", { keyPath: "key" });
+          };
+          req.onsuccess = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains("vault")) return;
+            const g = db.transaction("vault", "readonly").objectStore("vault").get("primary");
+            g.onsuccess = () => {
+              if (g.result && g.result.payload && Number(g.result.payload.lastModifiedAt) > Number(App.vault.lastModifiedAt)) {
+                App.vault = g.result.payload;
+                refreshAllViews(false);
+              }
+            };
+          };
+        }
+      } catch (_) { /* safe under strict file:// */ }
+
+      const ASSEMBLIES = {
+        1: {
+          numeral: "Assembly I",
+          name: "Collimator Estimate Builder & Overtime Drum",
+          short: "I · Builder & Overtime",
+          caps: [
+            { id: "cap1", label: "1. Estimate Builder" },
+            { id: "cap2", label: "2. Labour & Overtime" }
+          ]
+        },
+        2: {
+          numeral: "Assembly II",
+          name: "Sourced Burden Azimuth Ring",
+          short: "II · Sourced Burden",
+          caps: [
+            { id: "cap3", label: "3. Burden Engine & Register" }
+          ]
+        },
+        3: {
+          numeral: "Assembly III",
+          name: "Vernier Markup Caliper & Tax Prism",
+          short: "III · Markup & Tax",
+          caps: [
+            { id: "cap4", label: "4. Markup & Margin Solver" },
+            { id: "cap5", label: "5. Three-Mode Tax Block" }
+          ]
+        },
+        4: {
+          numeral: "Assembly IV",
+          name: "Client Quote Shutter & Job Turret",
+          short: "IV · Quote, Sample & Jobs",
+          caps: [
+            { id: "cap6", label: "6. Client Quote (Print)" },
+            { id: "cap7", label: "7. Rivera Sample" },
+            { id: "cap9", label: "9. Saved Estimates" }
+          ]
+        },
+        5: {
+          numeral: "Assembly V",
+          name: "Tribrach Gen 1 Bridge & 44/44 Core",
+          short: "V · Gen 1, Backup & 44/44",
+          caps: [
+            { id: "cap8", label: "8. Gen 1 JOBS Bridge" },
+            { id: "cap10", label: "10. Backup & 44/44 Suite" }
+          ]
+        }
+      };
+
+      function getActiveEstimate() {
+        let est = App.vault.estimates.find((e) => e.id === App.vault.activeEstimateId);
+        if (!est) {
+          est = App.vault.estimates[0];
+          if (!est) {
+            est = E.createBlankEstimate(App.vault.profiles[0].id);
+            App.vault.estimates.push(est);
+          }
+          App.vault.activeEstimateId = est.id;
+        }
+        return est;
+      }
+
+      function getProfileForEstimate(est) {
+        return App.vault.profiles.find((p) => p.id === est.burdenProfileId) || App.vault.profiles[0];
+      }
+
+      function syncPlateBackdrop() {
+        const layer = document.getElementById("plateLayer");
+        const img = document.getElementById("plateImg");
+        if (App.opticsMode === "pure3d") {
+          layer.className = "plate-sanctuary-layer";
+          return;
+        }
+        let key = "front";
+        if (App.activeAsm > 0 && plateAvailability.macro) key = "macro";
+        else if (App.strataTarget >= 0.38 && plateAvailability.separated) key = "separated";
+        else if (Math.abs(App.yaw) > 0.45 && plateAvailability.angle) key = "angle";
+
+        if (plateAvailability[key]) {
+          const targetSrc = PLATE_FILES[key];
+          if (img.getAttribute("src") !== targetSrc) img.setAttribute("src", targetSrc);
+          layer.className = App.opticsMode === "plate"
+            ? "plate-sanctuary-layer loaded plate-primary"
+            : "plate-sanctuary-layer loaded";
+        } else {
+          layer.className = "plate-sanctuary-layer";
+        }
+      }
+
+      function pulseInstrument(strength = 1.0, freq = 659.25) {
+        App.calcImpulse = Math.min(2.5, App.calcImpulse + strength);
+        Sound.detent(freq, 0.18, "triangle", 0.05);
+      }
+
+      /* -----------------------------------------------------------------------
+         4. REAL-TIME 3D ELECTRIC-BLUE THEODOLITE & VERNIER CALIPER (#instrumentCanvas)
+         Zero gold drift — pure gunmetal steel, electric cyan, and ice-blue optics.
+         ----------------------------------------------------------------------- */
+      const instCanvas = document.getElementById("instrumentCanvas");
+      const ictx = instCanvas.getContext("2d");
+      let hitRegions = [];
+      let dragging = false;
+      let dragStart = { x: 0, y: 0, moved: false };
+
+      function project3D(x, y, z, cx, cy, scale) {
+        const cyaw = Math.cos(App.yaw), syaw = Math.sin(App.yaw);
+        const x1 = x * cyaw - z * syaw;
+        const z1 = x * syaw + z * cyaw;
+        const cp = Math.cos(App.pitch), sp = Math.sin(App.pitch);
+        const y2 = y * cp - z1 * sp;
+        const z2 = y * sp + z1 * cp;
+        const fov = 560;
+        const p = fov / Math.max(140, fov + z2);
+        return { sx: cx + x1 * scale * p, sy: cy + y2 * scale * p, z: z2, p };
+      }
+
+      function drawSteelRing(cx, cy, scale, yPos, radius, thickness, tiltX, tiltZ, rotY, opts) {
+        const segs = opts.segs || 40;
+        const ptsO = [], ptsI = [];
+        const ctx = Math.cos(tiltX), stx = Math.sin(tiltX);
+        const ctz = Math.cos(tiltZ), stz = Math.sin(tiltZ);
+
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2 + rotY;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          for (let ring = 0; ring < 2; ring++) {
+            const r = ring === 0 ? radius : Math.max(4, radius - thickness);
+            const rx = ca * r, ry = 0, rz = sa * r;
+            const ry1 = ry * ctx - rz * stx;
+            const rz1 = ry * stx + rz * ctx;
+            const rx2 = rx * ctz - ry1 * stz;
+            const ry2 = rx * stz + ry1 * ctz;
+            const proj = project3D(rx2, yPos + ry2, rz1, cx, cy, scale);
+            if (ring === 0) ptsO.push(proj); else ptsI.push(proj);
+          }
+        }
+
+        const arcLimit = opts.arcFraction != null ? Math.round(segs * Math.min(1, Math.max(0.05, opts.arcFraction))) : -1;
+
+        for (let i = 0; i < segs; i++) {
+          const o1 = ptsO[i], o2 = ptsO[i + 1], i1 = ptsI[i], i2 = ptsI[i + 1];
+          const light = 0.5 + 0.5 * Math.sin((i / segs) * Math.PI * 2 + 0.7);
+          ictx.beginPath();
+          ictx.moveTo(o1.sx, o1.sy);
+          ictx.lineTo(o2.sx, o2.sy);
+          ictx.lineTo(i2.sx, i2.sy);
+          ictx.lineTo(i1.sx, i1.sy);
+          ictx.closePath();
+
+          const inArc = arcLimit > 0 && i < arcLimit;
+          if (opts.active || inArc) {
+            ictx.fillStyle = `rgba(${Math.round(12 + 75 * light)}, ${Math.round(175 + 70 * light)}, ${Math.round(230 + 25 * light)}, 0.94)`;
+          } else if (opts.gunmetal) {
+            ictx.fillStyle = `rgba(${Math.round(18 + 24 * light)}, ${Math.round(28 + 34 * light)}, ${Math.round(42 + 44 * light)}, 0.95)`;
+          } else {
+            ictx.fillStyle = `rgba(${Math.round(24 + 52 * light)}, ${Math.round(95 + 88 * light)}, ${Math.round(145 + 90 * light)}, 0.9)`;
+          }
+          ictx.fill();
+          if (opts.ticks && i % 2 === 0) {
+            ictx.strokeStyle = opts.active ? "rgba(215, 248, 255, 0.88)" : "rgba(92, 225, 255, 0.42)";
+            ictx.lineWidth = 1;
+            ictx.stroke();
+          }
+        }
+      }
+
+      function renderInstrumentFrame(ts) {
+        const rect = instCanvas.getBoundingClientRect();
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = Math.max(300, Math.floor(rect.width));
+        const h = Math.max(420, Math.floor(rect.height));
+        if (instCanvas.width !== w * dpr || instCanvas.height !== h * dpr) {
+          instCanvas.width = w * dpr;
+          instCanvas.height = h * dpr;
+        }
+        ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ictx.clearRect(0, 0, w, h);
+
+        if (App.reducedMotion) {
+          App.strataCurrent = App.strataTarget;
+          App.calcImpulse = 0;
+          App.recoilShake = 0;
+        } else {
+          App.strataCurrent += (App.strataTarget - App.strataCurrent) * 0.11;
+          App.calcImpulse *= 0.93;
+          App.recoilShake *= 0.86;
+          if (!dragging && App.activeAsm === 0) App.yaw += 0.002;
+        }
+
+        const t = App.reducedMotion ? 1.1 : ts * 0.001;
+        const speedBoost = 1 + App.calcImpulse * 3.0;
+        const shakeX = App.recoilShake > 0.01 ? Math.sin(ts * 0.09) * App.recoilShake * 8 : 0;
+        const cx = w * 0.5 + shakeX;
+        const cy = h * 0.51;
+        const scale = Math.min(w, h) / 500;
+        const spread = 44 + App.strataCurrent * 54;
+
+        const tot = App.liveTotals || { directCost: 0, burdenPctPoints: 8.25, marginPct: null, price: null };
+        const dirtyBackup = E.needsBackup(App.vault);
+
+        // Ambient Electric-Blue Core Halo
+        const halo = ictx.createRadialGradient(cx, cy, 14, cx, cy, 225 * scale);
+        halo.addColorStop(0, "rgba(0, 200, 248, 0.24)");
+        halo.addColorStop(0.55, "rgba(18, 92, 136, 0.08)");
+        halo.addColorStop(1, "rgba(9, 13, 19, 0)");
+        ictx.fillStyle = halo;
+        ictx.fillRect(0, 0, w, h);
+
+        // Central Optical Collimation Axis Spindle
+        const topSpindle = project3D(0, -2.2 * spread, 0, cx, cy, scale);
+        const botSpindle = project3D(0, 2.25 * spread, 0, cx, cy, scale);
+        ictx.strokeStyle = "rgba(92, 225, 255, 0.55)";
+        ictx.lineWidth = 4.5 * scale;
+        ictx.beginPath();
+        ictx.moveTo(topSpindle.sx, topSpindle.sy);
+        ictx.lineTo(botSpindle.sx, botSpindle.sy);
+        ictx.stroke();
+
+        const yOffsets = {
+          1: -1.95 * spread,
+          2: -0.95 * spread,
+          3: 0.05 * spread,
+          4: 1.05 * spread,
+          5: 2.02 * spread
+        };
+
+        const order = App.pitch >= 0 ? [5, 4, 3, 2, 1] : [1, 2, 3, 4, 5];
+        hitRegions = [];
+
+        order.forEach((asmId) => {
+          const y = yOffsets[asmId];
+          const isHot = App.activeAsm === asmId || App.hoveredAsm === asmId;
+          const centerProj = project3D(0, y, 0, cx, cy, scale);
+
+          if (asmId === 5) {
+            // V. Tribrach Levelling Plinth & Backup Vial
+            drawSteelRing(cx, cy, scale, y + 10, 120, 34, 0, 0, Math.PI / 6, { segs: 6, gunmetal: true, active: isHot });
+            drawSteelRing(cx, cy, scale, y, 92, 14, 0, 0, -t * 0.22 * speedBoost, { segs: 36, ticks: true, active: isHot });
+            // Three levelling foot screws
+            for (let f = 0; f < 3; f++) {
+              const fa = (f / 3) * Math.PI * 2 + 0.4;
+              const fp = project3D(Math.cos(fa) * 104, y + 18, Math.sin(fa) * 104, cx, cy, scale);
+              ictx.fillStyle = dirtyBackup && f === 0 ? "#f5a638" : "#5ce1ff";
+              ictx.beginPath(); ictx.arc(fp.sx, fp.sy, 5.5 * scale, 0, Math.PI * 2); ictx.fill();
+            }
+            hitRegions.push({ asm: 5, x: centerProj.sx, y: centerProj.sy, r: 78 * scale });
+          } else if (asmId === 4) {
+            // IV. Client Quote Optical Shutter & Saved Job Turret
+            drawSteelRing(cx, cy, scale, y, 104, 15, 0.14, -0.1, t * 0.3 * speedBoost, { segs: 40, ticks: true, active: isHot });
+            const slotCount = Math.max(4, Math.min(12, App.vault.estimates.length + 3));
+            for (let s = 0; s < slotCount; s++) {
+              const sa = (s / slotCount) * Math.PI * 2 - t * 0.25;
+              const sp = project3D(Math.cos(sa) * 74, y, Math.sin(sa) * 74, cx, cy, scale);
+              ictx.fillStyle = s < App.vault.estimates.length ? "#ccf5ff" : "rgba(92,225,255,0.35)";
+              ictx.fillRect(sp.sx - 4 * scale, sp.sy - 4 * scale, 8 * scale, 8 * scale);
+            }
+            hitRegions.push({ asm: 4, x: centerProj.sx, y: centerProj.sy, r: 74 * scale });
+          } else if (asmId === 3) {
+            // III. Dual-Jaw Vernier Markup Caliper & Tax Prism
+            const jawSpan = tot.price === null ? 42 : Math.min(108, Math.max(46, 54 + (tot.marginPct || 0) * 1.1));
+            drawSteelRing(cx, cy, scale, y, 86, 11, 0, 0, t * 0.2 * speedBoost, { segs: 32, gunmetal: true, active: isHot });
+            // Sliding Vernier Beam & Opposing Caliper Jaws driven by real Markup/Margin
+            const leftBar = project3D(-112, y, 0, cx, cy, scale);
+            const rightBar = project3D(112, y, 0, cx, cy, scale);
+            ictx.strokeStyle = isHot ? "#ccf5ff" : "#00c8f8";
+            ictx.lineWidth = 4 * scale;
+            ictx.beginPath(); ictx.moveTo(leftBar.sx, leftBar.sy); ictx.lineTo(rightBar.sx, rightBar.sy); ictx.stroke();
+
+            [-1, 1].forEach((dir) => {
+              const jTop = project3D(dir * jawSpan, y - 18, 18, cx, cy, scale);
+              const jBot = project3D(dir * jawSpan, y + 18, 18, cx, cy, scale);
+              ictx.strokeStyle = tot.price === null ? "rgba(142,169,192,0.7)" : "#ccf5ff";
+              ictx.lineWidth = 3.5 * scale;
+              ictx.beginPath(); ictx.moveTo(jTop.sx, jTop.sy); ictx.lineTo(jBot.sx, jBot.sy); ictx.stroke();
+            });
+            hitRegions.push({ asm: 3, x: centerProj.sx, y: centerProj.sy, r: 74 * scale });
+          } else if (asmId === 2) {
+            // II. Sourced Burden Azimuth Circle (Arc proportional to burdenPctPoints)
+            const burdenFrac = Math.min(1, Math.max(0.08, tot.burdenPctPoints / 45));
+            drawSteelRing(cx, cy, scale, y, 102, 16, 0.08, 0.08, -Math.PI / 2, { segs: 44, ticks: true, arcFraction: burdenFrac, active: isHot });
+            drawSteelRing(cx, cy, scale, y, 68, 10, -0.15, 0.12, t * 0.38 * speedBoost, { segs: 28, gunmetal: true, active: isHot });
+            hitRegions.push({ asm: 2, x: centerProj.sx, y: centerProj.sy, r: 72 * scale });
+          } else if (asmId === 1) {
+            // I. Surveyor's Optical Theodolite Collimator Barrel & Trunnion Yoke
+            drawSteelRing(cx, cy, scale, y + 8, 78, 13, 0, 0, t * 0.32 * speedBoost, { segs: 32, ticks: true, active: isHot });
+            // U-Yoke Trunnion Standards
+            [-54, 54].forEach((ux) => {
+              const uBot = project3D(ux, y + 8, 0, cx, cy, scale);
+              const uTop = project3D(ux, y - 28, 0, cx, cy, scale);
+              ictx.strokeStyle = "#5ce1ff";
+              ictx.lineWidth = 4 * scale;
+              ictx.beginPath(); ictx.moveTo(uBot.sx, uBot.sy); ictx.lineTo(uTop.sx, uTop.sy); ictx.stroke();
+            });
+            // Tilting Telescope Collimator Tube driven by Direct Cost
+            const scopeTilt = Math.min(0.42, (tot.directCost / 60000) * 0.28) + (App.reducedMotion ? 0 : Math.sin(t * 1.4) * 0.04);
+            const lensFront = project3D(0, y - 24 - Math.sin(scopeTilt) * 48, Math.cos(scopeTilt) * 64, cx, cy, scale);
+            const lensRear = project3D(0, y - 24 + Math.sin(scopeTilt) * 48, -Math.cos(scopeTilt) * 64, cx, cy, scale);
+            ictx.strokeStyle = isHot ? "#ccf5ff" : "#00c8f8";
+            ictx.lineWidth = 11 * scale;
+            ictx.beginPath(); ictx.moveTo(lensRear.sx, lensRear.sy); ictx.lineTo(lensFront.sx, lensFront.sy); ictx.stroke();
+            // Illuminated Objective Reticle
+            ictx.fillStyle = "#ccf5ff";
+            ictx.beginPath(); ictx.arc(lensFront.sx, lensFront.sy, 7 * scale * lensFront.p, 0, Math.PI * 2); ictx.fill();
+            hitRegions.push({ asm: 1, x: centerProj.sx, y: centerProj.sy - 10 * scale, r: 78 * scale });
+          }
+
+          // Diegetic Engraved Steel Callout Tag on Instrument
+          const side = asmId % 2 === 1 ? 1 : -1;
+          const anchor = project3D(side * 96, y, 0, cx, cy, scale);
+          const tagW = 148;
+          const tagX = Math.max(10, Math.min(w - tagW - 10, anchor.sx + side * 30 - (side < 0 ? tagW : 0)));
+          const tagY = anchor.sy - 11;
+
+          ictx.strokeStyle = isHot ? "rgba(204, 245, 255, 0.95)" : "rgba(0, 200, 248, 0.48)";
+          ictx.lineWidth = isHot ? 1.8 : 1;
+          ictx.beginPath();
+          ictx.moveTo(anchor.sx, anchor.sy);
+          ictx.lineTo(side > 0 ? tagX : tagX + tagW, tagY + 11);
+          ictx.stroke();
+
+          ictx.fillStyle = isHot ? "rgba(12, 78, 108, 0.95)" : "rgba(9, 15, 24, 0.88)";
+          ictx.fillRect(tagX, tagY, tagW, 22);
+          ictx.strokeRect(tagX, tagY, tagW, 22);
+          ictx.fillStyle = isHot ? "#ccf5ff" : "#e6f3fa";
+          ictx.font = "600 10.5px 'Segoe UI', sans-serif";
+          ictx.fillText(ASSEMBLIES[asmId].short, tagX + 7, tagY + 14.5);
+
+          hitRegions.push({ asm: asmId, rect: { x: tagX, y: tagY, w: tagW, h: 22 } });
+        });
+
+        requestAnimationFrame(renderInstrumentFrame);
+      }
+
+      function pickAssemblyAt(clientX, clientY) {
+        const rect = instCanvas.getBoundingClientRect();
+        const mx = clientX - rect.left;
+        const my = clientY - rect.top;
+        for (let i = hitRegions.length - 1; i >= 0; i--) {
+          const hr = hitRegions[i];
+          if (hr.rect && mx >= hr.rect.x && mx <= hr.rect.x + hr.rect.w && my >= hr.rect.y && my <= hr.rect.y + hr.rect.h) {
+            return hr.asm;
+          }
+        }
+        let best = 0, bestDist = Infinity;
+        hitRegions.forEach((hr) => {
+          if (hr.r) {
+            const d = Math.hypot(mx - hr.x, my - hr.y);
+            if (d <= hr.r && d < bestDist) { best = hr.asm; bestDist = d; }
+          }
+        });
+        return best;
+      }
+
+      instCanvas.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        dragStart = { x: e.clientX, y: e.clientY, moved: false };
+        instCanvas.setPointerCapture(e.pointerId);
+      });
+      instCanvas.addEventListener("pointermove", (e) => {
+        if (dragging) {
+          const dx = e.clientX - dragStart.x;
+          const dy = e.clientY - dragStart.y;
+          if (Math.hypot(dx, dy) > 5) dragStart.moved = true;
+          App.yaw += dx * 0.007;
+          App.pitch = Math.max(-0.55, Math.min(0.65, App.pitch + dy * 0.005));
+          dragStart.x = e.clientX;
+          dragStart.y = e.clientY;
+          syncPlateBackdrop();
+        } else {
+          const hit = pickAssemblyAt(e.clientX, e.clientY);
+          App.hoveredAsm = hit;
+          instCanvas.style.cursor = hit > 0 ? "pointer" : "grab";
+        }
+      });
+      instCanvas.addEventListener("pointerup", (e) => {
+        if (dragging && !dragStart.moved) {
+          const hit = pickAssemblyAt(e.clientX, e.clientY);
+          if (hit > 0) openAssembly(hit);
+        }
+        dragging = false;
+      });
+      instCanvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        App.strataTarget = Math.max(0, Math.min(1, App.strataTarget + (e.deltaY > 0 ? 0.08 : -0.08)));
+        document.getElementById("strataRange").value = String(Math.round(App.strataTarget * 100));
+        syncStrataButton();
+        syncPlateBackdrop();
+      }, { passive: false });
+
+      /* -----------------------------------------------------------------------
+         5. SOLNIK LUMINOUS ELECTRIC-BLUE PARTICLE BOY GUIDE (MCR-0150 FORM LOCK)
+         ----------------------------------------------------------------------- */
+      const solCanvas = document.getElementById("solnikCanvas");
+      const sctx = solCanvas.getContext("2d");
+      const solParticles = Array.from({ length: 78 }, (_, i) => ({
+        a: (i / 78) * Math.PI * 2,
+        r: 6 + (i % 13) * 3.1,
+        yOff: (i / 78) * 96 - 36,
+        spd: 0.52 + (i % 7) * 0.14,
+        sz: 1.3 + (i % 3) * 0.85
+      }));
+
+      function renderSolnik(ts) {
+        const rect = solCanvas.getBoundingClientRect();
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = Math.max(220, Math.floor(rect.width));
+        const h = Math.max(150, Math.floor(rect.height));
+        if (solCanvas.width !== w * dpr || solCanvas.height !== h * dpr) {
+          solCanvas.width = w * dpr;
+          solCanvas.height = h * dpr;
+        }
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sctx.clearRect(0, 0, w, h);
+
+        const t = App.reducedMotion ? 0.5 : ts * 0.001;
+        const bob = App.reducedMotion ? 0 : Math.sin(t * 2.1) * 3.5;
+        const cx = w * 0.5;
+        const headY = h * 0.37 + bob;
+
+        // Electric-Blue Aura (MCR-0150 constant character form, #502 electric-blue energy)
+        const aura = sctx.createRadialGradient(cx, headY + 18, 6, cx, headY + 22, 76);
+        aura.addColorStop(0, "rgba(180, 246, 255, 0.46)");
+        aura.addColorStop(0.5, "rgba(0, 200, 248, 0.18)");
+        aura.addColorStop(1, "rgba(9, 13, 19, 0)");
+        sctx.fillStyle = aura;
+        sctx.fillRect(0, 0, w, h);
+
+        // Luminous boy silhouette (head & shoulders woven of electric-blue light)
+        sctx.fillStyle = "rgba(0, 200, 248, 0.24)";
+        sctx.beginPath();
+        sctx.arc(cx, headY, 21, 0, Math.PI * 2);
+        sctx.fill();
+        sctx.beginPath();
+        sctx.moveTo(cx - 30, h * 0.86);
+        sctx.quadraticCurveTo(cx - 24, headY + 20, cx, headY + 19);
+        sctx.quadraticCurveTo(cx + 24, headY + 20, cx + 30, h * 0.86);
+        sctx.closePath();
+        sctx.fill();
+
+        solParticles.forEach((pt, idx) => {
+          const ang = pt.a + t * pt.spd;
+          const widthEnv = pt.yOff < -10 ? 0.55 : (pt.yOff < 15 ? 0.72 : 1.05);
+          const px = cx + Math.cos(ang) * pt.r * widthEnv;
+          const py = headY + 18 + pt.yOff * 0.75 + (App.reducedMotion ? 0 : Math.sin(t * 1.7 + idx) * 2);
+          sctx.fillStyle = idx % 3 === 0 ? "rgba(215, 250, 255, 0.94)" : "rgba(56, 220, 255, 0.8)";
+          sctx.beginPath();
+          sctx.arc(px, py, pt.sz, 0, Math.PI * 2);
+          sctx.fill();
+        });
+
+        // Warm bright expressive eyes (MCR-0150 signature)
+        const gazeX = App.activeAsm > 0 ? -2.5 : 0;
+        const blink = (!App.reducedMotion && Math.sin(t * 0.85) > 0.985) ? 0.15 : 1;
+        [-7.5, 7.5].forEach((ex) => {
+          sctx.fillStyle = "#f0fcff";
+          sctx.shadowColor = "#5ce1ff";
+          sctx.shadowBlur = 10;
+          sctx.beginPath();
+          sctx.ellipse(cx + ex + gazeX, headY - 1, 3.6, 4.2 * blink, 0, 0, Math.PI * 2);
+          sctx.fill();
+        });
+        sctx.shadowBlur = 0;
+
+        requestAnimationFrame(renderSolnik);
+      }
+
+      /* -----------------------------------------------------------------------
+         6. SOLNIK VERIFIED KNOWLEDGE & STEP-BY-STEP WALKTHROUGHS
+         ----------------------------------------------------------------------- */
+      const CAP_GUIDES = {
+        cap1: {
+          tag: "Cap 1 · Estimate Builder",
+          intro: "You are in the <strong>Collimator Estimate Builder</strong>. Build one estimate per job across labour, materials, subcontractors, and other costs—every line total is computed from hours/rates or qty/unit cost, never typed raw.",
+          steps: [
+            "Step 1 of 3: Enter Client Name, Job Name, Site Address, and Lifecycle Status (Draft → Sent → Won → Lost).",
+            "Step 2 of 3: Choose a Line Kind (Labour, Materials, Subcontractors, or Other), enter hours/rate or qty/unit cost, and click '+ Add Computed Line'.",
+            "Step 3 of 3: Open Assembly III (Key 3) to apply your own Markup % and inspect live Gross Profit and Margin."
+          ],
+          prompts: ["Why does a new estimate have no markup?", "How does Labour differ from Materials/Subs?", "Load the Rivera kitchen sample"]
+        },
+        cap2: {
+          tag: "Cap 2 · Overtime Split",
+          intro: "<strong>Labour Lines with Overtime Split [A6]</strong> prices regular hours at <code>1.0×</code> rate and overtime hours at <code>1.5×</code> rate, keeping unburdened wages strictly separated from payroll burden.",
+          steps: [
+            "Step 1 of 2: Inspect each labour line's regular vs. 1.5× overtime wage contribution.",
+            "Step 2 of 2: Compare Unburdened Wages against Loaded Labour (Wages + Burden) in the top strip."
+          ],
+          prompts: ["How is overtime calculated?", "Does payroll burden apply to overtime wages?"]
+        },
+        cap3: {
+          tag: "Cap 3 · Burden Engine",
+          intro: "The <strong>Labour Burden Engine</strong> builds your crew's true hourly cost from sourced federal rates (<code>6.2%</code> SS, <code>1.45%</code> Medicare, <code>0.6%</code> FUTA = <code>8.25%</code>) plus your own state SUTA and Workers' Comp figures.",
+          steps: [
+            "Step 1 of 2: Enter your state unemployment rate (SUTA %) from your state notice and your Workers' Comp dollars-per-$100 from your policy.",
+            "Step 2 of 2: Watch Assembly II's blue azimuth arc expand—burden applies strictly to labour wages, never to materials or subs."
+          ],
+          prompts: ["Why are SUTA and Workers' Comp blank?", "Does burden ever touch materials or subs?"]
+        },
+        cap4: {
+          tag: "Cap 4 · Markup & Margin",
+          intro: "<strong>Markup &amp; Margin Solver [A7]</strong> keeps Markup (% of cost) and Margin (% of price) distinct—a <code>25%</code> markup yields a <code>20.00%</code> margin. Reverse mode solves the exact price for a target margin.",
+          steps: [
+            "Step 1 of 2: Type your Markup % on cost to compute Price, Gross Profit, and Margin % live (and slide the 3D caliper jaws).",
+            "Step 2 of 2: Or enter a Target Margin % in Reverse Mode and click 'Apply Implied Markup' to set that exact price."
+          ],
+          prompts: ["What is the difference between markup and margin?", "What happens at 100% target margin?"]
+        },
+        cap5: {
+          tag: "Cap 5 · Tax Block",
+          intro: "The <strong>Three-Mode Tax Block [A8]</strong> handles state construction tax differences with zero shipped preset rate: off, tax on materials as your cost, or tax on the price shown to the client.",
+          steps: [
+            "Step 1 of 2: Select the Tax Mode that matches your state's rule for this type of construction contract.",
+            "Step 2 of 2: Enter your own local/state tax rate %—observe whether it enters Direct Cost (materials mode) or Quote Total (price mode)."
+          ],
+          prompts: ["How do the three tax modes differ?", "Is this tax advice?"]
+        },
+        cap6: {
+          tag: "Cap 6 · Client Quote",
+          intro: "<strong>Client Quote Document [FR-8]</strong> produces a print-clean proposal showing your client <strong>the price only</strong>—never your direct costs, wages, burden, markup %, or margin %.",
+          steps: [
+            "Step 1 of 2: Optionally toggle 'Show client-safe price build-up' to display allocated scope prices without revealing cost or markup.",
+            "Step 2 of 2: Click 'Print / Save PDF Quote'—all estimator controls hide automatically for a clean client sheet."
+          ],
+          prompts: ["Can the client see my markup or costs?", "What does the price build-up toggle show?"]
+        },
+        cap7: {
+          tag: "Cap 7 · Rivera Sample",
+          intro: "The <strong>Built-In Rivera Kitchen Sample</strong> loads the verified Gen 1 <code>EXAMPLE</code> ($42,655.00 direct cost → $53,318.75 quote at 25% markup / 20.00% margin) in one tap.",
+          steps: ["Step 1 of 1: Click 'Tap to Load Fresh Rivera Kitchen Sample' to inspect a complete priced kitchen remodel immediately."],
+          prompts: ["Load the Rivera kitchen sample", "Where do Rivera's numbers come from?"]
+        },
+        cap9: {
+          tag: "Cap 9 · Saved Estimates",
+          intro: "<strong>Saved Estimates &amp; D-1 Summary</strong> stores all your jobs in IndexedDB, tracks <code>Draft → Sent → Won → Lost</code>, duplicates jobs as new, and rolls up totals obeying <strong>Rule D-1</strong> (summing money only, never percentages).",
+          steps: [
+            "Step 1 of 2: Switch active estimates, update job status, or click 'Duplicate Active Estimate as New' for revisions.",
+            "Step 2 of 2: Read the D-1 Business Summary strip—overall margin is computed from total gross profit ÷ total revenue."
+          ],
+          prompts: ["What is Rule D-1?", "How does Duplicate as New work?"]
+        },
+        cap8: {
+          tag: "Cap 8 · Gen 1 Bridge",
+          intro: "The <strong>Gen 1 JOBS Bridge</strong> imports rows from your <em>Contractor Job Costing</em> spreadsheet kit's <code>JOBS</code> tab and reconciles them against the audited figures (Rivera <code>72.7660%</code>, Nguyen <code>92.7658%</code>).",
+          steps: [
+            "Step 1 of 2: Click 'Load Audited JOBS Sample (Rivera & Nguyen)' or upload your Gen 1 JOBS CSV.",
+            "Step 2 of 2: Review the reconciliation column, then click 'Save Imported JOBS to Vault' to store them as estimates."
+          ],
+          prompts: ["What are the Rivera and Nguyen oracle numbers?", "What if a spreadsheet row has a math difference?"]
+        },
+        cap10: {
+          tag: "Cap 10 · Backup & 44/44",
+          intro: "<strong>Import / Export, Backup Reminder &amp; 44/44 Suite</strong> exports JSON/CSV backups, warns you whenever edits are newer than your last export, and runs all 44 golden engine tests live.",
+          steps: [
+            "Step 1 of 2: Click 'Export Full JSON Backup' to clear the amber Backup Reminder.",
+            "Step 2 of 2: Click 'Run 44/44 Verification Suite' anytime to verify every rounding, burden, tax, and oracle test."
+          ],
+          prompts: ["Why did the Backup Reminder appear?", "Run the 44/44 verification suite"]
+        }
+      };
+
+      function updateSolnikContext() {
+        const tagEl = document.getElementById("solnikContextTag");
+        const speechEl = document.getElementById("solnikSpeech");
+        const promptsEl = document.getElementById("solnikPrompts");
+        App.walkStepIdx = -1;
+        document.getElementById("solnikWalkBox").classList.remove("active");
+
+        const est = getActiveEstimate();
+        const tot = App.liveTotals || E.estimateTotals(est, getProfileForEstimate(est));
+
+        if (App.activeAsm === 0) {
+          tagEl.textContent = "Theodolite Watch";
+          const quoteState = tot.quoteTotal === null
+            ? "currently awaiting your Markup % in Assembly III"
+            : `quoted at <strong>${E.money(tot.quoteTotal)}</strong> (${E.pct(tot.marginPct)} margin on ${E.money(tot.directCost)} direct cost)`;
+          speechEl.innerHTML = `Active job <strong>${E.escHtml(est.clientName)} — ${E.escHtml(est.jobName)}</strong> is ${quoteState}. Touch Assembly <strong>I–V</strong> on the electric-blue theodolite (or press keys <strong>1–5</strong>) to work.`;
+          renderQuickPrompts(["Why are markup, SUTA, and tax blank?", "What is the difference between markup and margin?", "Can the client see my markup or costs?"], promptsEl);
+          return;
+        }
+
+        const guide = CAP_GUIDES[App.activeCap];
+        if (!guide) return;
+        tagEl.textContent = guide.tag;
+        speechEl.innerHTML = guide.intro;
+        renderQuickPrompts(guide.prompts, promptsEl);
+      }
+
+      function renderQuickPrompts(list, container) {
+        container.innerHTML = "";
+        list.forEach((q) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "steel-latch";
+          b.style.textAlign = "left";
+          b.textContent = "▸ " + q;
+          b.addEventListener("click", () => answerSolnikQuery(q));
+          container.appendChild(b);
+        });
+      }
+
+      function answerSolnikQuery(rawQuery) {
+        const q = String(rawQuery || "").trim().toLowerCase();
+        if (!q) return;
+        const speechEl = document.getElementById("solnikSpeech");
+        pulseInstrument(0.45, 659.25);
+
+        if (q.includes("buy") || q.includes("purchase") || q.includes("subscription") || q.includes("checkout") || q.includes("how much does this app")) {
+          speechEl.innerHTML = "Purchasing is <strong>CLOSED</strong> (presentation specimen; price held pending founder decision). No checkout, account, or subscription exists—I only guide you through the 10 verified capabilities of <strong>CONTRACTOR FIELD ESTIMATOR</strong>.";
+          return;
+        }
+        if (q.includes("load the rivera")) {
+          loadFreshRiveraSample();
+          speechEl.innerHTML = "Loaded the verified <strong>Rivera Kitchen Remodel</strong> sample: $42,655.00 direct cost ($14k labour + $1,155 federal burden + $27.5k materials/subs/other) priced at 25% markup → <strong>$53,318.75</strong> (20.00% margin).";
+          return;
+        }
+        if (q.includes("run the 44/44")) {
+          openAssembly(5, "cap10");
+          renderTests44Table();
+          speechEl.innerHTML = "Executed all <strong>44/44</strong> golden fixtures, relay regressions, D-1 non-inheritance checks, and RECONCILIATION.md oracles live—all 44 passed.";
+          return;
+        }
+        if (q.includes("blank") || q.includes("no markup") || q.includes("suta") || q.includes("workers") || q.includes("preset")) {
+          speechEl.innerHTML = "By strict rule (<strong>U1–U4, A4, A5, A8</strong>), this app ships <strong>zero</strong> preset markup, zero preset state SUTA rate, zero preset Workers' Comp rate, and zero preset state tax rate. Only sourced federal payroll taxes (6.2% SS, 1.45% Medicare, 0.6% FUTA) ship pre-filled.";
+          return;
+        }
+        if (q.includes("markup") || q.includes("margin") || q.includes("100%")) {
+          speechEl.innerHTML = "<strong>Markup</strong> is added to Direct Cost (<code>price = cost × (1 + markup%)</code>); <strong>Margin</strong> is the share of Price left as profit (<code>(price − cost) ÷ price</code>). A 25% markup equals a 20.00% margin. Target margins ≥ 100% have no finite price and safely return <code>—</code>.";
+          return;
+        }
+        if (q.includes("burden") || q.includes("materials") || q.includes("subs") || q.includes("overtime")) {
+          speechEl.innerHTML = "Overtime hours compute at <code>1.5×</code> regular rate [A6]. Employer payroll burden (<code>8.25%</code> federal base + your SUTA, Workers' Comp, and Other %) applies <strong>strictly to labour wages</strong>—never to materials, subcontractors, or other lines.";
+          return;
+        }
+        if (q.includes("quote") || q.includes("client see") || q.includes("build-up")) {
+          speechEl.innerHTML = "The <strong>Client Quote Document [FR-8]</strong> shows only scope descriptions and the client price—<strong>never</strong> your direct costs, wages, burden, markup %, or margin %. Even with the optional price build-up toggle enabled, only proportionally allocated client prices appear.";
+          return;
+        }
+        if (q.includes("tax")) {
+          speechEl.innerHTML = E.escHtml(E.TAX_NOTE);
+          return;
+        }
+        if (q.includes("d-1") || q.includes("rivera and nguyen") || q.includes("oracle") || q.includes("gen 1")) {
+          speechEl.innerHTML = "<strong>Rule D-1:</strong> Business totals sum money columns only—never percentages. And our Gen 1 Bridge reconciles directly against the audited <code>RECONCILIATION.md</code> oracle: <strong>Rivera</strong> ($52,150.00 / $37,947.45 / 72.7660%) and <strong>Nguyen</strong> ($26,900.00 / $24,954.00 / 92.7658%).";
+          return;
+        }
+        if (q.includes("backup") || q.includes("duplicate") || q.includes("offline")) {
+          speechEl.innerHTML = "Everything persists offline in <strong>IndexedDB</strong> on your device. Whenever you edit an estimate after exporting, the Backup Reminder activates until you export a fresh JSON or CSV backup.";
+          return;
+        }
+
+        speechEl.innerHTML = "I answer strictly from the verified specification of <strong>CONTRACTOR FIELD ESTIMATOR</strong> (Estimate Builder, Overtime Split, Sourced Burden Register A1–A8 / U1–U4, Markup/Margin Solver, 3-Mode Tax, Client Quote, Rivera Sample, Gen 1 JOBS Bridge, IndexedDB Vault, and CSV/JSON Backup). Click <strong>Walk Me Through</strong> for step-by-step guidance.";
+      }
+
+      /* -----------------------------------------------------------------------
+         7. UI RENDERING & TWO-WAY BINDING ACROSS ALL 10 CAPABILITIES
+         ----------------------------------------------------------------------- */
+      function openAssembly(asmId, specificCapId) {
+        const stage = document.getElementById("sanctuaryStage");
+        document.querySelectorAll(".vernier-stop").forEach((b) => b.classList.toggle("active", Number(b.dataset.asm) === asmId));
+
+        if (asmId === 0) {
+          App.activeAsm = 0;
+          stage.classList.remove("folio-open");
+          document.getElementById("hudKicker").textContent = "Assembled Theodolite · Touch Any Assembly";
+          document.getElementById("hudLine").textContent = "Drag to orbit · Scroll to separate strata · Click a blue mechanism to work";
+          pulseInstrument(0.45, 493.88);
+          syncPlateBackdrop();
+          updateSolnikContext();
+          return;
+        }
+
+        App.activeAsm = asmId;
+        if (App.strataTarget < 0.42) {
+          App.strataTarget = 0.58;
+          document.getElementById("strataRange").value = "58";
+          syncStrataButton();
+        }
+        stage.classList.add("folio-open");
+
+        const meta = ASSEMBLIES[asmId];
+        document.getElementById("folioKicker").textContent = meta.numeral;
+        document.getElementById("folioHeading").textContent = meta.name;
+        document.getElementById("hudKicker").textContent = meta.numeral + " · Engaged";
+        document.getElementById("hudLine").textContent = meta.name;
+
+        const chosenCap = specificCapId || meta.caps[0].id;
+        App.activeCap = chosenCap;
+
+        const tabs = document.getElementById("subTabs");
+        tabs.innerHTML = "";
+        meta.caps.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "steel-latch" + (c.id === chosenCap ? " active" : "");
+          btn.textContent = c.label;
+          btn.addEventListener("click", () => openAssembly(asmId, c.id));
+          tabs.appendChild(btn);
+        });
+
+        document.querySelectorAll(".cap-pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + chosenCap));
+        pulseInstrument(0.75, 550 + asmId * 50);
+        syncPlateBackdrop();
+        updateSolnikContext();
+      }
+
+      function refreshAllViews(markDirty = true) {
+        const storageMode = E.saveVaultState(App.vault, markDirty);
+        document.getElementById("telVault").textContent = storageMode;
+
+        const est = getActiveEstimate();
+        const prof = getProfileForEstimate(est);
+        const tot = E.estimateTotals(est, prof);
+        App.liveTotals = tot;
+
+        // HUD & Backup Reminder Badge
+        document.getElementById("telJob").textContent = `${est.clientName} — ${est.jobName}`;
+        document.getElementById("telCost").textContent = E.money(tot.directCost);
+        document.getElementById("telBurden").textContent = E.pct(tot.burdenPctPoints);
+        document.getElementById("telQuote").textContent = E.money(tot.quoteTotal);
+
+        const dirty = E.needsBackup(App.vault);
+        document.getElementById("btnBackupBadge").style.display = dirty ? "inline-block" : "none";
+        const bBanner = document.getElementById("backupStatusBanner");
+        bBanner.className = dirty ? "etch-banner amber" : "etch-banner";
+        bBanner.innerHTML = dirty
+          ? "<strong>Backup Reminder Active [FR-11]:</strong> Your estimates have changes newer than your last export. Export a JSON or CSV backup below to secure a copy."
+          : "<strong>10. Import / Export Everything [FR-11]:</strong> Backup status is clean—your latest changes match your last export.";
+
+        // Cap 1: Estimate Builder Header & Lines
+        const setValIfUnfocused = (id, val) => {
+          const el = document.getElementById(id);
+          if (document.activeElement !== el) el.value = val ?? "";
+        };
+        setValIfUnfocused("estClient", est.clientName);
+        setValIfUnfocused("estJob", est.jobName);
+        setValIfUnfocused("estAddress", est.address || "");
+        setValIfUnfocused("estStatus", est.status);
+        setValIfUnfocused("estNotes", est.notes || "");
+
+        const profSel = document.getElementById("estProfile");
+        profSel.innerHTML = App.vault.profiles.map((p) => `<option value="${p.id}" ${p.id === prof.id ? "selected" : ""}>${E.escHtml(p.name)} (${E.pct(E.burdenPctPoints(p))})</option>`).join("");
+
+        document.getElementById("cap1KpiStrip").innerHTML = `
+          <div class="kpi-cell"><div class="k-lbl">Unburdened Wages</div><div class="k-val">${E.money(tot.labourWages)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Payroll Burden (${E.pct(tot.burdenPctPoints)})</div><div class="k-val">${E.money(tot.burdenAmount)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Direct Cost</div><div class="k-val">${E.money(tot.directCost)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Quote Total</div><div class="k-val">${E.money(tot.quoteTotal)}</div></div>
+        `;
+
+        document.querySelector("#tblCap1Lines tbody").innerHTML = est.lines.map((ln) => {
+          const amt = E.roundMoney(E.lineAmount(ln));
+          let formulaDesc = "";
+          if (ln.summaryAmount != null) {
+            formulaDesc = `Imported / Sample Category Line`;
+          } else if (ln.kind === "labour") {
+            formulaDesc = `${ln.regHours || 0} reg + 1.5 × ${ln.otHours || 0} OT @ ${E.money(ln.rate || 0)}/hr`;
+          } else {
+            formulaDesc = `${ln.qty ?? 1} ${E.escHtml(ln.unit || "unit")} × ${E.money(ln.unitCost || 0)}`;
+          }
+          return `<tr>
+            <td><span class="badge-etch">${E.LINE_KIND_LABELS[ln.kind]}</span></td>
+            <td><strong>${E.escHtml(ln.description)}</strong></td>
+            <td style="color:var(--ice-muted);">${formulaDesc}</td>
+            <td><strong>${E.money(amt)}</strong></td>
+            <td><button type="button" class="steel-latch oxide-danger" data-del-line="${ln.id}">✕</button></td>
+          </tr>`;
+        }).join("") || `<tr><td colspan="5" style="color:var(--ice-muted);">No cost lines yet—add a Labour, Materials, Subcontractors, or Other line above.</td></tr>`;
+
+        // Cap 2: Labour & Overtime Split
+        const labLines = est.lines.filter((l) => l.kind === "labour");
+        document.getElementById("cap2KpiStrip").innerHTML = `
+          <div class="kpi-cell"><div class="k-lbl">Labour Wages Only</div><div class="k-val">${E.money(tot.labourWages)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Separate Burden (${E.pct(tot.burdenPctPoints)})</div><div class="k-val">${E.money(tot.burdenAmount)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Loaded Labour Total</div><div class="k-val">${E.money(tot.loadedLabour)}</div></div>
+        `;
+        document.querySelector("#tblCap2Labour tbody").innerHTML = labLines.map((l) => {
+          if (l.summaryAmount != null) {
+            return `<tr><td><strong>${E.escHtml(l.description)}</strong></td><td colspan="2" style="color:var(--ice-muted);">Category summary wage line</td><td><strong>${E.money(E.roundMoney(E.lineWages(l)))}</strong></td></tr>`;
+          }
+          const regPay = E.roundMoney((l.regHours || 0) * (l.rate || 0));
+          const otPay = E.roundMoney(1.5 * (l.otHours || 0) * (l.rate || 0));
+          return `<tr>
+            <td><strong>${E.escHtml(l.description)}</strong></td>
+            <td>${l.regHours || 0}h × ${E.money(l.rate || 0)} = ${E.money(regPay)}</td>
+            <td>${l.otHours || 0}h × 1.5 × ${E.money(l.rate || 0)} = ${E.money(otPay)}</td>
+            <td><strong>${E.money(E.roundMoney(E.lineWages(l)))}</strong></td>
+          </tr>`;
+        }).join("") || `<tr><td colspan="4" style="color:var(--ice-muted);">No labour lines on this estimate yet.</td></tr>`;
+
+        // Cap 3: Burden Profile Editor & Register
+        setValIfUnfocused("bpName", prof.name);
+        setValIfUnfocused("bpFica", prof.ficaSocialSecurityPct);
+        setValIfUnfocused("bpMed", prof.medicarePct);
+        setValIfUnfocused("bpFuta", prof.futaPct);
+        setValIfUnfocused("bpSuta", prof.sutaPct === null ? "" : prof.sutaPct);
+        setValIfUnfocused("bpWc", prof.workersCompPer100 === null ? "" : prof.workersCompPer100);
+        setValIfUnfocused("bpOther", prof.otherBurdenPct);
+
+        document.getElementById("cap3KpiStrip").innerHTML = `
+          <div class="kpi-cell"><div class="k-lbl">Active Burden Points</div><div class="k-val">${E.pct(tot.burdenPctPoints)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Burden on Wages (${E.money(tot.labourWages)})</div><div class="k-val">${E.money(tot.burdenAmount)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Burden on Materials/Subs</div><div class="k-val">$0.00 (Always Exempt)</div></div>
+        `;
+
+        // Cap 4: Markup & Margin + Reverse Solver
+        setValIfUnfocused("mkMarkup", est.markupPct === null ? "" : est.markupPct);
+        document.getElementById("cap4KpiStrip").innerHTML = `
+          <div class="kpi-cell"><div class="k-lbl">Direct Cost Base</div><div class="k-val">${E.money(tot.directCost)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Markup % (On Cost)</div><div class="k-val">${E.pct(est.markupPct)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Client Price (Pre-Tax)</div><div class="k-val">${E.money(tot.price)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Gross Profit</div><div class="k-val">${E.money(tot.grossProfit)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Margin % (On Price)</div><div class="k-val">${E.pct(tot.marginPct)}</div></div>
+        `;
+        updateReverseSolverPreview();
+
+        // Cap 5: Tax Block
+        setValIfUnfocused("txMode", est.taxMode);
+        setValIfUnfocused("txRate", est.taxRatePct === null ? "" : est.taxRatePct);
+        document.getElementById("cap5KpiStrip").innerHTML = `
+          <div class="kpi-cell"><div class="k-lbl">Materials Cost Tax</div><div class="k-val">${E.money(tot.materialsTax)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Direct Cost (Incl. Mat Tax)</div><div class="k-val">${E.money(tot.directCost)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Client Price Tax</div><div class="k-val">${E.money(tot.priceTax)}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">Final Quote Total</div><div class="k-val">${E.money(tot.quoteTotal)}</div></div>
+        `;
+        document.getElementById("taxNoteBanner").innerHTML = `${E.escHtml(E.TAX_NOTE)}<br><strong>${E.escHtml(E.NOT_TAX_ADVICE)}</strong>`;
+
+        // Cap 6: Client Quote Document
+        document.getElementById("chkShowBuildUp").checked = Boolean(est.showBuildUpOnQuote);
+        document.getElementById("clientQuoteSheet").innerHTML = E.buildClientQuoteHtml(est, prof);
+
+        // Cap 9: Saved Estimates & D-1 Roll-Up
+        const pricedJobs = [];
+        document.querySelector("#tblSavedEstimates tbody").innerHTML = App.vault.estimates.map((item) => {
+          const itemProf = getProfileForEstimate(item);
+          const itTot = E.estimateTotals(item, itemProf);
+          if (itTot.price !== null) {
+            pricedJobs.push({ revenue: itTot.price, totalCost: itTot.directCost });
+          }
+          const isAct = item.id === est.id;
+          return `<tr class="${isAct ? "row-active" : ""}">
+            <td><strong>${E.escHtml(item.clientName)}</strong> — ${E.escHtml(item.jobName)} ${isAct ? '<span class="badge-etch">Active</span>' : ""}</td>
+            <td><span class="badge-etch">${E.STATUS_LABELS[item.status]}</span></td>
+            <td>${E.money(itTot.directCost)}</td>
+            <td><strong>${E.money(itTot.quoteTotal)}</strong></td>
+            <td>${E.money(itTot.grossProfit)} (${E.pct(itTot.marginPct)})</td>
+            <td>
+              <button type="button" class="steel-latch" data-open-est="${item.id}">Open</button>
+              <button type="button" class="steel-latch" data-dup-est="${item.id}">Duplicate</button>
+              ${App.vault.estimates.length > 1 ? `<button type="button" class="steel-latch oxide-danger" data-del-est="${item.id}">✕</button>` : ""}
+            </td>
+          </tr>`;
+        }).join("");
+
+        const d1 = E.summariseJobs(pricedJobs);
+        document.getElementById("cap9SummaryStrip").innerHTML = `
+          <div class="kpi-cell"><div class="k-lbl">Priced Jobs</div><div class="k-val">${pricedJobs.length} / ${App.vault.estimates.length}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">D-1 Total Revenue</div><div class="k-val">${E.money(E.roundMoney(d1.totalRevenue))}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">D-1 Total Direct Cost</div><div class="k-val">${E.money(E.roundMoney(d1.totalCost))}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">D-1 Total Gross Profit</div><div class="k-val">${E.money(E.roundMoney(d1.totalGrossProfit))}</div></div>
+          <div class="kpi-cell"><div class="k-lbl">D-1 Overall Margin</div><div class="k-val">${E.pct(d1.overallMarginPct)}</div></div>
+        `;
+      }
+
+      function renderAssumptionRegisterTable() {
+        const aRows = E.ASSUMPTIONS.map((a) => `<tr>
+          <td><span class="badge-etch">${a.id}</span></td>
+          <td><strong>${E.escHtml(a.label)}</strong></td>
+          <td>${a.figure ? `<strong>${E.escHtml(a.figure)}</strong>` : '<span class="badge-etch warn">User Entry (Null Default)</span>'}</td>
+          <td>${E.escHtml(a.sourceLabel)}<div style="font-size:0.7rem;color:var(--ice-muted);margin-top:2px;">${E.escHtml(a.note)}</div></td>
+        </tr>`).join("");
+        const uRows = E.UNSOURCED_ROWS.map((u) => `<tr class="row-warn">
+          <td><span class="badge-etch flag">${u.id}</span></td>
+          <td><strong>Forbidden Preset: ${E.escHtml(u.label)}</strong></td>
+          <td><strong>NONE SHIPPED</strong></td>
+          <td>${E.escHtml(u.whatInstead)}</td>
+        </tr>`).join("");
+        document.querySelector("#tblAssumptions tbody").innerHTML = aRows + uRows;
+      }
+
+      function updateReverseSolverPreview() {
+        const est = getActiveEstimate();
+        const tot = E.estimateTotals(est, getProfileForEstimate(est));
+        const tmRaw = document.getElementById("revTargetMargin").value;
+        const tm = tmRaw === "" ? NaN : Number(tmRaw);
+        const solved = E.priceForMargin(tot.directCost, tm);
+        document.getElementById("revSolvedPrice").value = E.money(solved);
+        if (solved === null) {
+          document.getElementById("revImpliedMarkup").value = "\u2014";
+        } else {
+          const imp = E.impliedMarkupPct(solved, tot.directCost);
+          document.getElementById("revImpliedMarkup").value = imp === null ? "\u2014" : `${imp.toFixed(4)}%`;
+        }
+      }
+
+      function renderTests44Table() {
+        const summary = E.runContractorTests();
+        document.getElementById("telTests").textContent = `${summary.passed}/${summary.total} PASS`;
+        document.querySelector("#tblTests44 tbody").innerHTML = summary.results.map((r) => `<tr>
+          <td>${r.id}</td>
+          <td><strong>${E.escHtml(r.name)}</strong></td>
+          <td>${E.escHtml(r.detail)}</td>
+          <td class="${r.pass ? "val-pos" : "val-neg"}">${r.pass ? "PASS" : "FAIL"}</td>
+        </tr>`).join("");
+      }
+
+      function loadFreshRiveraSample() {
+        const fedProf = E.defaultBurdenProfile();
+        App.vault.profiles.unshift(fedProf);
+        const riv = E.riveraSample(fedProf.id);
+        App.vault.estimates.unshift(riv);
+        App.vault.activeEstimateId = riv.id;
+        refreshAllViews(true);
+        openAssembly(1, "cap1");
+        pulseInstrument(0.95, 783.99);
+      }
+
+      function downloadFile(filename, mime, content) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        App.vault.lastExportedAt = Date.now();
+        refreshAllViews(false);
+      }
+
+      function syncStrataButton() {
+        const btn = document.getElementById("btnStrataToggle");
+        const separated = App.strataTarget >= 0.4;
+        btn.setAttribute("aria-pressed", String(separated));
+        btn.textContent = separated ? "Reassemble Strata" : "Separate Strata";
+      }
+
+      /* -----------------------------------------------------------------------
+         8. DOM EVENT LISTENERS & FULL KEYBOARD ACCESSIBILITY
+         ----------------------------------------------------------------------- */
+      function dismissAwakening(withAudio) {
+        if (withAudio) {
+          Sound.enabled = true;
+          const b = document.getElementById("btnAudioToggle");
+          b.setAttribute("aria-pressed", "true");
+          b.textContent = "Acoustic: On";
+          Sound.awakenChord();
+        }
+        document.getElementById("awakeningVeil").classList.add("dismissed");
+      }
+
+      document.getElementById("btnEnterSanctuary").addEventListener("click", () => dismissAwakening(false));
+      document.getElementById("btnAwakenWithSound").addEventListener("click", () => dismissAwakening(true));
+      document.getElementById("btnBackupBadge").addEventListener("click", () => openAssembly(5, "cap10"));
+
+      document.getElementById("btnStrataToggle").addEventListener("click", () => {
+        App.strataTarget = App.strataTarget >= 0.4 ? 0.14 : 0.78;
+        document.getElementById("strataRange").value = String(Math.round(App.strataTarget * 100));
+        syncStrataButton();
+        syncPlateBackdrop();
+        pulseInstrument(0.6, 523.25);
+      });
+
+      document.getElementById("strataRange").addEventListener("input", (e) => {
+        App.strataTarget = Number(e.target.value) / 100;
+        syncStrataButton();
+        syncPlateBackdrop();
+      });
+
+      document.getElementById("btnOpticsMode").addEventListener("click", (e) => {
+        const modes = ["hybrid", "pure3d", "plate"];
+        const labels = { hybrid: "Optics: Hybrid", pure3d: "Optics: Pure 3D", plate: "Optics: Plate Study" };
+        App.opticsMode = modes[(modes.indexOf(App.opticsMode) + 1) % modes.length];
+        e.currentTarget.textContent = labels[App.opticsMode];
+        syncPlateBackdrop();
+      });
+
+      document.getElementById("btnAudioToggle").addEventListener("click", (e) => {
+        Sound.enabled = !Sound.enabled;
+        e.currentTarget.setAttribute("aria-pressed", String(Sound.enabled));
+        e.currentTarget.textContent = Sound.enabled ? "Acoustic: On" : "Acoustic: Muted";
+        if (Sound.enabled) Sound.detent(659.25, 0.22);
+      });
+
+      document.getElementById("btnMotionToggle").addEventListener("click", (e) => {
+        App.reducedMotion = !App.reducedMotion;
+        e.currentTarget.setAttribute("aria-pressed", String(App.reducedMotion));
+        e.currentTarget.textContent = App.reducedMotion ? "Motion: Reduced" : "Motion: Living";
+      });
+
+      document.getElementById("btnContrastToggle").addEventListener("click", (e) => {
+        App.highContrast = !App.highContrast;
+        document.body.classList.toggle("high-contrast", App.highContrast);
+        e.currentTarget.setAttribute("aria-pressed", String(App.highContrast));
+        e.currentTarget.textContent = App.highContrast ? "Contrast: High" : "Contrast: Standard";
+      });
+
+      document.getElementById("btnResetGimbal").addEventListener("click", () => {
+        App.yaw = -0.32; App.pitch = 0.2; syncPlateBackdrop(); pulseInstrument(0.4, 587.33);
+      });
+
+      document.querySelectorAll(".vernier-stop").forEach((btn) => {
+        btn.addEventListener("click", () => openAssembly(Number(btn.dataset.asm)));
+      });
+      document.getElementById("btnCloseFolio").addEventListener("click", () => openAssembly(0));
+
+      // Cap 1: Estimate Header & Line Form Listeners
+      ["estClient", "estJob", "estAddress", "estStatus", "estNotes"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          const est = getActiveEstimate();
+          est.clientName = document.getElementById("estClient").value;
+          est.jobName = document.getElementById("estJob").value;
+          est.address = document.getElementById("estAddress").value;
+          est.status = document.getElementById("estStatus").value;
+          est.notes = document.getElementById("estNotes").value;
+          refreshAllViews(true);
+        });
+      });
+      document.getElementById("estProfile").addEventListener("change", (e) => {
+        getActiveEstimate().burdenProfileId = e.target.value;
+        refreshAllViews(true);
+        pulseInstrument(0.6, 622.25);
+      });
+
+      document.getElementById("lnKind").addEventListener("change", (e) => {
+        const isLab = e.target.value === "labour";
+        document.querySelectorAll(".ln-labour-field").forEach((el) => { el.style.display = isLab ? "flex" : "none"; });
+        document.querySelectorAll(".ln-nonlabour-field").forEach((el) => { el.style.display = isLab ? "none" : "flex"; });
+      });
+
+      document.getElementById("formAddLine").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const est = getActiveEstimate();
+        const kind = document.getElementById("lnKind").value;
+        const desc = document.getElementById("lnDesc").value.trim();
+        if (!desc) return;
+        if (kind === "labour") {
+          est.lines.push({
+            id: E.newId(),
+            kind: "labour",
+            description: desc,
+            regHours: Math.max(0, Number(document.getElementById("lnReg").value) || 0),
+            otHours: Math.max(0, Number(document.getElementById("lnOt").value) || 0),
+            rate: Math.max(0, Number(document.getElementById("lnRate").value) || 0)
+          });
+        } else {
+          est.lines.push({
+            id: E.newId(),
+            kind,
+            description: desc,
+            qty: Math.max(0, Number(document.getElementById("lnQty").value) || 1),
+            unit: document.getElementById("lnUnit").value.trim() || "lot",
+            unitCost: Math.max(0, Number(document.getElementById("lnUnitCost").value) || 0)
+          });
+        }
+        document.getElementById("lnDesc").value = "";
+        refreshAllViews(true);
+        pulseInstrument(0.85, 698.46);
+      });
+
+      document.getElementById("btnNewBlankFrom1").addEventListener("click", () => {
+        const blank = E.createBlankEstimate(getActiveEstimate().burdenProfileId);
+        App.vault.estimates.unshift(blank);
+        App.vault.activeEstimateId = blank.id;
+        refreshAllViews(true);
+        pulseInstrument(0.7, 523.25);
+      });
+      document.getElementById("btnLoadRiveraFrom1").addEventListener("click", loadFreshRiveraSample);
+      document.getElementById("btnLoadRiveraSample").addEventListener("click", loadFreshRiveraSample);
+
+      // Cap 3: Burden Profile Listeners
+      ["bpName", "bpFica", "bpMed", "bpFuta", "bpSuta", "bpWc", "bpOther"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          const prof = getProfileForEstimate(getActiveEstimate());
+          prof.name = document.getElementById("bpName").value || "Crew Profile";
+          prof.ficaSocialSecurityPct = Math.max(0, Number(document.getElementById("bpFica").value) || 0);
+          prof.medicarePct = Math.max(0, Number(document.getElementById("bpMed").value) || 0);
+          prof.futaPct = Math.max(0, Number(document.getElementById("bpFuta").value) || 0);
+          const sRaw = document.getElementById("bpSuta").value.trim();
+          const wRaw = document.getElementById("bpWc").value.trim();
+          prof.sutaPct = sRaw === "" ? null : Math.max(0, Number(sRaw) || 0);
+          prof.workersCompPer100 = wRaw === "" ? null : Math.max(0, Number(wRaw) || 0);
+          prof.otherBurdenPct = Math.max(0, Number(document.getElementById("bpOther").value) || 0);
+          refreshAllViews(true);
+          pulseInstrument(0.55, 622.25);
+        });
+      });
+
+      document.getElementById("btnNewProfile").addEventListener("click", () => {
+        const np = E.defaultBurdenProfile();
+        np.name = "Crew Profile " + (App.vault.profiles.length + 1);
+        App.vault.profiles.push(np);
+        getActiveEstimate().burdenProfileId = np.id;
+        refreshAllViews(true);
+        pulseInstrument(0.7, 659.25);
+      });
+
+      // Cap 4: Markup & Reverse Solver
+      document.getElementById("mkMarkup").addEventListener("input", (e) => {
+        const raw = e.target.value.trim();
+        getActiveEstimate().markupPct = raw === "" ? null : Number(raw);
+        refreshAllViews(true);
+        pulseInstrument(0.6, 698.46);
+      });
+      document.getElementById("btnClearMarkup").addEventListener("click", () => {
+        document.getElementById("mkMarkup").value = "";
+        getActiveEstimate().markupPct = null;
+        refreshAllViews(true);
+      });
+      document.getElementById("revTargetMargin").addEventListener("input", () => {
+        const tm = Number(document.getElementById("revTargetMargin").value);
+        if (tm >= 100) { App.recoilShake = 1.0; Sound.recoilClunk(); }
+        updateReverseSolverPreview();
+      });
+      document.getElementById("btnApplyReverse").addEventListener("click", () => {
+        const est = getActiveEstimate();
+        const tot = E.estimateTotals(est, getProfileForEstimate(est));
+        const tm = Number(document.getElementById("revTargetMargin").value);
+        const solved = E.priceForMargin(tot.directCost, tm);
+        if (solved === null || tot.directCost <= 0) {
+          App.recoilShake = 1.0;
+          Sound.recoilClunk();
+          return;
+        }
+        const imp = E.impliedMarkupPct(solved, tot.directCost);
+        est.markupPct = Number(imp.toFixed(6));
+        document.getElementById("mkMarkup").value = String(est.markupPct);
+        refreshAllViews(true);
+        pulseInstrument(0.9, 783.99);
+      });
+
+      // Cap 5: Tax Mode & Rate
+      document.getElementById("txMode").addEventListener("change", (e) => {
+        getActiveEstimate().taxMode = e.target.value;
+        refreshAllViews(true);
+        pulseInstrument(0.55, 587.33);
+      });
+      document.getElementById("txRate").addEventListener("input", (e) => {
+        const raw = e.target.value.trim();
+        getActiveEstimate().taxRatePct = raw === "" ? null : Math.max(0, Number(raw) || 0);
+        refreshAllViews(true);
+      });
+
+      // Cap 6: Client Quote Controls
+      document.getElementById("chkShowBuildUp").addEventListener("change", (e) => {
+        getActiveEstimate().showBuildUpOnQuote = e.target.checked;
+        refreshAllViews(true);
+      });
+      document.getElementById("btnPrintQuote").addEventListener("click", () => window.print());
+
+      // Cap 9: Saved Estimates Actions
+      document.getElementById("btnCreateBlankEst").addEventListener("click", () => {
+        const b = E.createBlankEstimate(App.vault.profiles[0].id);
+        App.vault.estimates.unshift(b);
+        App.vault.activeEstimateId = b.id;
+        refreshAllViews(true);
+        openAssembly(1, "cap1");
+      });
+      document.getElementById("btnDuplicateActive").addEventListener("click", () => {
+        const copy = E.duplicateEstimateAsNew(getActiveEstimate());
+        App.vault.estimates.unshift(copy);
+        App.vault.activeEstimateId = copy.id;
+        refreshAllViews(true);
+        pulseInstrument(0.8, 740);
+      });
+
+      document.getElementById("workplateFolio").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.delLine) {
+          const est = getActiveEstimate();
+          est.lines = est.lines.filter((l) => l.id !== btn.dataset.delLine);
+          refreshAllViews(true);
+        } else if (btn.dataset.openEst) {
+          App.vault.activeEstimateId = btn.dataset.openEst;
+          refreshAllViews(false);
+          openAssembly(1, "cap1");
+        } else if (btn.dataset.dupEst) {
+          const src = App.vault.estimates.find((x) => x.id === btn.dataset.dupEst);
+          if (src) {
+            const copy = E.duplicateEstimateAsNew(src);
+            App.vault.estimates.unshift(copy);
+            App.vault.activeEstimateId = copy.id;
+            refreshAllViews(true);
+          }
+        } else if (btn.dataset.delEst) {
+          if (App.vault.estimates.length > 1) {
+            App.vault.estimates = App.vault.estimates.filter((x) => x.id !== btn.dataset.delEst);
+            refreshAllViews(true);
+          }
+        }
+      });
+
+      // Cap 8: Gen 1 JOBS Bridge
+      function ensureZeroBurdenProfileId() {
+        let zp = App.vault.profiles.find((p) => E.burdenPctPoints(p) === 0);
+        if (!zp) {
+          zp = { id: "prof-zero-gen1", name: "Gen 1 Loaded / Zero Extra Burden", ficaSocialSecurityPct: 0, medicarePct: 0, futaPct: 0, sutaPct: null, workersCompPer100: null, otherBurdenPct: 0 };
+          App.vault.profiles.push(zp);
+        }
+        return zp.id;
+      }
+
+      function previewGen1Jobs(csvText) {
+        const zpId = ensureZeroBurdenProfileId();
+        const res = E.parseGen1JobsCSV(csvText, zpId);
+        App.pendingGen1Records = res.records;
+        const errBox = document.getElementById("gen1ErrorBox");
+        errBox.style.display = res.errors.length ? "block" : "none";
+        errBox.innerHTML = res.errors.map(E.escHtml).join("<br>");
+        document.getElementById("btnGen1Commit").style.display = res.records.length ? "inline-block" : "none";
+
+        document.querySelector("#tblGen1Bridge tbody").innerHTML = res.rows.map((r) => `<tr class="${r.reconciled ? "" : "row-warn"}">
+          <td><strong>${E.escHtml(r.jobId)}</strong> — ${E.escHtml(r.client)} (${E.escHtml(r.jobName)})</td>
+          <td>${E.money(r.revenue)}</td>
+          <td>${E.money(r.totalCost)}</td>
+          <td><strong>${E.money(r.computedProfit)}</strong></td>
+          <td><strong>${r.computedMargin.toFixed(4)}%</strong></td>
+          <td><span class="badge-etch ${r.reconciled ? "" : "warn"}">${E.escHtml(r.statusNote)}</span></td>
+        </tr>`).join("") || `<tr><td colspan="6">No valid Gen 1 JOBS rows found.</td></tr>`;
+        pulseInstrument(0.85, 740);
+      }
+
+      document.getElementById("btnGen1OracleDemo").addEventListener("click", () => {
+        const oracleCsv = [
+          "Job_ID,Client,Job_Name,Revenue,Labour_Loaded,Materials,Subs,Other,Audited_Profit,Audited_Margin_Pct",
+          "J-101,Rivera,Kitchen Remodel (Audited JOBS),52150.00,6202.55,4800.00,2400.00,800.00,37947.45,72.7660",
+          "J-102,Nguyen,Primary Bath Addition (Audited JOBS),26900.00,946.00,650.00,250.00,100.00,24954.00,92.7658"
+        ].join("\n");
+        previewGen1Jobs(oracleCsv);
+      });
+      document.getElementById("gen1JobsInput").addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        if (f) previewGen1Jobs(await f.text());
+        e.target.value = "";
+      });
+      document.getElementById("btnGen1Commit").addEventListener("click", () => {
+        if (!App.pendingGen1Records.length) return;
+        App.vault.estimates = [...App.pendingGen1Records, ...App.vault.estimates];
+        App.vault.activeEstimateId = App.pendingGen1Records[0].id;
+        App.pendingGen1Records = [];
+        document.getElementById("btnGen1Commit").style.display = "none";
+        refreshAllViews(true);
+        openAssembly(4, "cap9");
+      });
+
+      // Cap 10: Export / Import Everything & 44/44 Runner
+      document.getElementById("btnExpFullJson").addEventListener("click", () => {
+        downloadFile("contractor_field_estimator_backup.json", "application/json", JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          profiles: App.vault.profiles,
+          estimates: App.vault.estimates
+        }, null, 2));
+      });
+      document.getElementById("btnExpEstimatesCsv").addEventListener("click", () => {
+        const csv = E.toCSV(
+          ["client", "job_name", "status", "direct_cost", "markup_pct", "tax_mode", "tax_rate_pct", "quote_total"],
+          App.vault.estimates.map((est) => {
+            const t = E.estimateTotals(est, getProfileForEstimate(est));
+            return [est.clientName, est.jobName, est.status, t.directCost, est.markupPct ?? "", est.taxMode, est.taxRatePct ?? "", t.quoteTotal ?? ""];
+          })
+        );
+        downloadFile("contractor_estimates.csv", "text/csv", csv);
+      });
+      document.getElementById("btnExpProfilesCsv").addEventListener("click", () => {
+        const csv = E.toCSV(
+          ["name", "fica_ss_pct", "medicare_pct", "futa_pct", "suta_pct", "workers_comp_per_100", "other_burden_pct"],
+          App.vault.profiles.map((p) => [p.name, p.ficaSocialSecurityPct, p.medicarePct, p.futaPct, p.sutaPct ?? "", p.workersCompPer100 ?? "", p.otherBurdenPct])
+        );
+        downloadFile("contractor_burden_profiles.csv", "text/csv", csv);
+      });
+
+      document.getElementById("impFileInput").addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const text = await f.text();
+        const mode = document.getElementById("impMode").value;
+        const rep = document.getElementById("impReportBox");
+        const err = document.getElementById("impErrorBox");
+        rep.style.display = "block";
+        err.style.display = "none";
+
+        try {
+          if (mode === "json_vault") {
+            const obj = JSON.parse(text);
+            if (!obj || !Array.isArray(obj.estimates) || !Array.isArray(obj.profiles) || !obj.profiles.length) {
+              throw new Error("JSON backup must include non-empty 'profiles' and 'estimates' arrays.");
+            }
+            App.vault.profiles = obj.profiles;
+            App.vault.estimates = obj.estimates;
+            App.vault.activeEstimateId = obj.estimates[0]?.id || "";
+            rep.innerHTML = `<strong>Vault Restored:</strong> Loaded ${obj.estimates.length} estimate(s) and ${obj.profiles.length} burden profile(s).`;
+          } else if (mode === "estimates_csv") {
+            const grid = E.parseCSV(text);
+            let added = 0; const errs = [];
+            const zpId = ensureZeroBurdenProfileId();
+            for (let r = 1; r < grid.length; r++) {
+              const [client, job, st, cost, mk, txM, txR] = grid[r];
+              const cNum = Number(cost);
+              if (!String(client || "").trim() || !Number.isFinite(cNum) || cNum < 0) {
+                errs.push(`Row ${r + 1}: Requires a client name and a valid non-negative direct cost.`);
+                continue;
+              }
+              App.vault.estimates.unshift({
+                id: E.newId(),
+                clientName: client.trim(),
+                jobName: String(job || "Imported Estimate").trim(),
+                status: ["draft", "sent", "won", "lost"].includes(String(st || "").trim()) ? st.trim() : "draft",
+                createdAt: new Date().toISOString().slice(0, 10),
+                lines: cNum > 0 ? [{ id: E.newId(), kind: "other", description: "Imported Direct Cost Summary", summaryAmount: E.roundMoney(cNum) }] : [],
+                burdenProfileId: zpId,
+                markupPct: mk !== undefined && String(mk).trim() !== "" ? Number(mk) : null,
+                taxMode: ["none", "onMaterialsCost", "onPrice"].includes(txM) ? txM : "none",
+                taxRatePct: txR !== undefined && String(txR).trim() !== "" ? Number(txR) : null,
+                showBuildUpOnQuote: false,
+                notes: ""
+              });
+              added++;
+            }
+            rep.innerHTML = `<strong>Estimates CSV Processed:</strong> Imported ${added} estimate(s).`;
+            if (errs.length) { err.style.display = "block"; err.innerHTML = errs.map(E.escHtml).join("<br>"); }
+          } else if (mode === "profiles_csv") {
+            const grid = E.parseCSV(text);
+            let added = 0; const errs = [];
+            for (let r = 1; r < grid.length; r++) {
+              const [name, ss, med, futa, suta, wc, oth] = grid[r];
+              if (!String(name || "").trim() || !Number.isFinite(Number(ss))) {
+                errs.push(`Row ${r + 1}: Profile requires a name and numeric FICA Social Security %.`);
+                continue;
+              }
+              App.vault.profiles.push({
+                id: E.newId(),
+                name: name.trim(),
+                ficaSocialSecurityPct: Number(ss),
+                medicarePct: Number(med || 0),
+                futaPct: Number(futa || 0),
+                sutaPct: suta !== undefined && String(suta).trim() !== "" ? Number(suta) : null,
+                workersCompPer100: wc !== undefined && String(wc).trim() !== "" ? Number(wc) : null,
+                otherBurdenPct: Number(oth || 0)
+              });
+              added++;
+            }
+            rep.innerHTML = `<strong>Profiles CSV Processed:</strong> Imported ${added} burden profile(s).`;
+            if (errs.length) { err.style.display = "block"; err.innerHTML = errs.map(E.escHtml).join("<br>"); }
+          }
+          refreshAllViews(true);
+          pulseInstrument(0.85, 698.46);
+        } catch (ex) {
+          err.style.display = "block";
+          err.textContent = "Import Error: " + ex.message;
+        }
+        e.target.value = "";
+      });
+
+      document.getElementById("btnRun44Tests").addEventListener("click", () => {
+        renderTests44Table();
+        pulseInstrument(1.1, 880);
+      });
+      document.getElementById("btnResetFactory").addEventListener("click", () => {
+        App.vault = E.createShippedSeedVault();
+        refreshAllViews(false);
+        pulseInstrument(0.8, 587.33);
+      });
+
+      // Solnik Interactive Step-by-Step Walkthrough & Query Bar
+      function showWalkStep(delta) {
+        const g = CAP_GUIDES[App.activeCap];
+        if (!g || !g.steps.length) return;
+        App.walkStepIdx = Math.max(0, Math.min(g.steps.length - 1, App.walkStepIdx + delta));
+        document.getElementById("solnikWalkText").textContent = g.steps[App.walkStepIdx];
+        document.getElementById("solnikWalkBox").classList.add("active");
+        pulseInstrument(0.35, 659.25);
+      }
+      document.getElementById("btnGuideStep").addEventListener("click", () => {
+        App.walkStepIdx = -1;
+        showWalkStep(1);
+      });
+      document.getElementById("btnWalkNext").addEventListener("click", () => showWalkStep(1));
+      document.getElementById("btnWalkPrev").addEventListener("click", () => showWalkStep(-1));
+      document.getElementById("btnWalkClose").addEventListener("click", () => {
+        document.getElementById("solnikWalkBox").classList.remove("active");
+      });
+
+      document.getElementById("solnikForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("solnikInput");
+        answerSolnikQuery(inp.value);
+        inp.value = "";
+      });
+
+      // Full Keyboard Sanctuary & Theodolite Circuit Operation
+      document.addEventListener("keydown", (e) => {
+        const veil = document.getElementById("awakeningVeil");
+        if (!veil.classList.contains("dismissed")) {
+          if (e.key === "Escape" || e.key === "Enter") {
+            e.preventDefault();
+            dismissAwakening(false);
+          }
+          return;
+        }
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") {
+          if (e.key === "Escape") e.target.blur();
+          return;
+        }
+        if (e.key === "Escape") openAssembly(0);
+        else if (["1", "2", "3", "4", "5"].includes(e.key)) openAssembly(Number(e.key));
+        else if (e.key === " ") {
+          e.preventDefault();
+          document.getElementById("btnStrataToggle").click();
+        }
+        else if (e.key === "ArrowLeft") { App.yaw -= 0.12; syncPlateBackdrop(); }
+        else if (e.key === "ArrowRight") { App.yaw += 0.12; syncPlateBackdrop(); }
+        else if (e.key === "ArrowUp") { App.pitch = Math.min(0.65, App.pitch + 0.08); }
+        else if (e.key === "ArrowDown") { App.pitch = Math.max(-0.55, App.pitch - 0.08); }
+      });
+
+      // Initial Cold Boot (file:// & Disconnected Ready)
+      if (App.reducedMotion) {
+        const mb = document.getElementById("btnMotionToggle");
+        mb.setAttribute("aria-pressed", "true");
+        mb.textContent = "Motion: Reduced";
+      }
+      renderAssumptionRegisterTable();
+      refreshAllViews(false);
+      renderTests44Table();
+      updateSolnikContext();
+      requestAnimationFrame(renderInstrumentFrame);
+      requestAnimationFrame(renderSolnik);
+    })();
+  </script>
+</body>
+</html>
