@@ -19,5 +19,67 @@ a{color:#d4af37;text-decoration:none}a:hover{text-decoration:underline}
 <p style="text-align:center;max-width:640px;margin:14px auto">The room where new futures are first imagined and weighed.</p>
 <p style="text-align:center" class="state shelf">● Shelf built — this world is under construction</p>
 <div style="max-width:640px;margin:20px auto"><p>Its shelf stands so the work is never forgotten: when this world's rooms are built, they will hang here, behind this door. Until then, the rest of the civilization is open to you.</p></div>
+  <!-- ================= WORLD 08 — CHAMBER OF POSSIBILITIES (assembly 2026-11-30: this world's six banked master films, placed per the W01–W08 placement map) ================= -->
+  <section aria-label="World 08 — Chamber of Possibilities" style="max-width:1100px;margin:0 auto;padding:56px 24px 8px;text-align:center">
+    <p style="letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:#aebdd1;margin:0 0 10px">World 08 · Chamber of Possibilities</p>
+    <h2 style="font-size:34px;margin:0 0 12px;color:#e9ddc6">The Chamber of Possibilities</h2>
+    <p style="max-width:640px;margin:0 auto 26px;line-height:1.65;color:#d8d2c0">The eighth world of the town, shown in the six films made for it — the door, the chamber of the astrolabe, the Book of Wants, a wish takes shape, Solnik in the chamber in silver, and the chamber at rest.</p>
+    <figure style="margin:0 auto 30px;max-width:960px">
+      <video class="chamber-film" controls muted loop playsinline preload="none" poster="/worlds/chamber-of-possibilities/assets/chamber-door-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #aebdd1;border-radius:14px" aria-label="The Door — the Chamber of Possibilities entrance">
+        <source src="/worlds/chamber-of-possibilities/assets/WORLD08_CHAMBER_OF_POSSIBILITIES_ENTRANCE_2026-11-30.mp4" type="video/mp4">
+      </video>
+      <figcaption style="margin-top:10px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Door</figcaption>
+    </figure>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px">
+      <figure style="margin:0">
+        <video class="chamber-film" controls muted loop playsinline preload="none" poster="/worlds/chamber-of-possibilities/assets/chamber-astrolabe-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #77879e;border-radius:12px" aria-label="The Chamber of the Astrolabe">
+          <source src="/worlds/chamber-of-possibilities/assets/WORLD08_CHAMBER_SCENE2_ASTROLABE_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Chamber of the Astrolabe</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="chamber-film" controls muted loop playsinline preload="none" poster="/worlds/chamber-of-possibilities/assets/chamber-book-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #77879e;border-radius:12px" aria-label="The Book of Wants">
+          <source src="/worlds/chamber-of-possibilities/assets/WORLD08_CHAMBER_SCENE3_BOOK_OF_WANTS_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Book of Wants</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="chamber-film" controls muted loop playsinline preload="none" poster="/worlds/chamber-of-possibilities/assets/chamber-wish-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #77879e;border-radius:12px" aria-label="A Wish Takes Shape">
+          <source src="/worlds/chamber-of-possibilities/assets/WORLD08_CHAMBER_SCENE4_WISH_TAKES_SHAPE_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">A Wish Takes Shape</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="chamber-film" controls muted loop playsinline preload="none" poster="/worlds/chamber-of-possibilities/assets/chamber-solnik-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #77879e;border-radius:12px" aria-label="Solnik in the Chamber">
+          <source src="/worlds/chamber-of-possibilities/assets/WORLD08_CHAMBER_SCENE5_SOLNIK_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">Solnik in the Chamber</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="chamber-film" controls muted loop playsinline preload="none" poster="/worlds/chamber-of-possibilities/assets/chamber-rest-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #77879e;border-radius:12px" aria-label="The Chamber at Rest">
+          <source src="/worlds/chamber-of-possibilities/assets/WORLD08_CHAMBER_SCENE6_AT_REST_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Chamber at Rest</figcaption>
+      </figure>
+    </div>
+  </section>
+  <script>
+  (function(){
+    try{
+      var root=document.documentElement;
+      if(root.classList.contains('static')) return;
+      if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if(navigator.connection&&navigator.connection.saveData) return;
+      var films=document.querySelectorAll('video.chamber-film');
+      if(!films.length||!('IntersectionObserver' in window)) return;
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+        var v=e.target;
+        if(e.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+        else if(!v.paused){ v.pause(); }
+      }); },{rootMargin:'160px 0px'});
+      films.forEach(function(v){ io.observe(v); });
+    }catch(err){}
+  })();
+  </script>
 <p class="foot"><a href="/worlds/">← The Twenty-Five Worlds</a> · <a href="/">The Kingdom Entrance</a></p>
 </div></body></html>
