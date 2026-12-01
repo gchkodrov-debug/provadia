@@ -58,6 +58,68 @@
     </div>
     <p class="coin-wallet-note" data-wallet-note>Connecting a wallet shows this page your wallet's address — nothing more. This page never asks you to sign anything, and it cannot move a single token. Trading happens in your own wallet, on pump.fun.</p>
   </section>
+  <!-- ================= WORLD 04 — COIN CIVILIZATION (assembly 2026-11-30: this world's six banked master films, placed per the W01–W08 placement map) ================= -->
+  <section aria-label="World 04 — Coin Civilization" style="max-width:1100px;margin:0 auto;padding:56px 24px 8px;text-align:center">
+    <p style="letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:#c9a227;margin:0 0 10px">World 04 · Coin Civilization</p>
+    <h2 style="font-size:34px;margin:0 0 12px;color:#e9ddc6">The Coin Civilization</h2>
+    <p style="max-width:640px;margin:0 auto 26px;line-height:1.65;color:#d8d2c0">The fourth world of the town, shown in the six films made for it — the door, the city vista, the great market, the heart of the city, Solnik in the Coin City, and the city at night.</p>
+    <figure style="margin:0 auto 30px;max-width:960px">
+      <video class="coinciv-film" controls muted loop playsinline preload="none" poster="/coin/assets/coinciv-door-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #c9a227;border-radius:14px" aria-label="The Door — the Coin Civilization entrance">
+        <source src="/coin/assets/WORLD04_COIN_CIVILIZATION_ENTRANCE_2026-11-30.mp4" type="video/mp4">
+      </video>
+      <figcaption style="margin-top:10px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Door</figcaption>
+    </figure>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px">
+      <figure style="margin:0">
+        <video class="coinciv-film" controls muted loop playsinline preload="none" poster="/coin/assets/coinciv-vista-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #8a742a;border-radius:12px" aria-label="The City Vista">
+          <source src="/coin/assets/WORLD04_COINCIV_SCENE2_CITY_VISTA_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The City Vista</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="coinciv-film" controls muted loop playsinline preload="none" poster="/coin/assets/coinciv-market-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #8a742a;border-radius:12px" aria-label="The Great Market">
+          <source src="/coin/assets/WORLD04_COINCIV_SCENE3_GREAT_MARKET_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Great Market</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="coinciv-film" controls muted loop playsinline preload="none" poster="/coin/assets/coinciv-heart-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #8a742a;border-radius:12px" aria-label="The Heart of the City">
+          <source src="/coin/assets/WORLD04_COINCIV_SCENE4_HEART_OF_THE_CITY_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Heart of the City</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="coinciv-film" controls muted loop playsinline preload="none" poster="/coin/assets/coinciv-solnik-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #8a742a;border-radius:12px" aria-label="Solnik in the Coin City">
+          <source src="/coin/assets/WORLD04_COINCIV_SCENE5_SOLNIK_IN_THE_COIN_CITY_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">Solnik in the Coin City</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="coinciv-film" controls muted loop playsinline preload="none" poster="/coin/assets/coinciv-night-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #8a742a;border-radius:12px" aria-label="The City at Night">
+          <source src="/coin/assets/WORLD04_COINCIV_SCENE6_CITY_AT_NIGHT_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The City at Night</figcaption>
+      </figure>
+    </div>
+  </section>
+  <script>
+  (function(){
+    try{
+      var root=document.documentElement;
+      if(root.classList.contains('static')) return;
+      if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if(navigator.connection&&navigator.connection.saveData) return;
+      var films=document.querySelectorAll('video.coinciv-film');
+      if(!films.length||!('IntersectionObserver' in window)) return;
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+        var v=e.target;
+        if(e.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+        else if(!v.paused){ v.pause(); }
+      }); },{rootMargin:'160px 0px'});
+      films.forEach(function(v){ io.observe(v); });
+    }catch(err){}
+  })();
+  </script>
   <section class="coin-section wrap" aria-labelledby="coin-numbers">
     <p class="eyebrow">The Coin · The Numbers</p>
     <h2 id="coin-numbers" data-solnik-anchor="coin-numbers" data-solnik-x="0.5">The Numbers, Read Live</h2>
