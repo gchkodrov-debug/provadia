@@ -620,6 +620,68 @@
   </section>
 
   <div class="foundation-stone"><p class="stone-eyebrow">The foundation stone of this page</p><p>PROVADIA is a place, not an investment. Holding it names you a Bricklayer in the town registry and gives you a vote on the Wall’s fate — and nothing else: no redemption, no yield, no rights, no expected return.</p></div>
+  <!-- ================= WORLD 06 — ETERNAL ARCHIVE (assembly 2026-11-30: this world's six banked master films, placed per the W01–W08 placement map) ================= -->
+  <section aria-label="World 06 — Eternal Archive" style="max-width:1100px;margin:0 auto;padding:56px 24px 8px;text-align:center">
+    <p style="letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:#c9a227;margin:0 0 10px">World 06 · Eternal Archive</p>
+    <h2 style="font-size:34px;margin:0 0 12px;color:#e9ddc6">The Eternal Archive</h2>
+    <p style="max-width:640px;margin:0 auto 26px;line-height:1.65;color:#d8d2c0">The sixth world of the town, shown in the six films made for it — the door, the endless halls, the record is written, the deep vaults, Solnik in the archive, and the archive at rest.</p>
+    <figure style="margin:0 auto 30px;max-width:960px">
+      <video class="archive-film" controls muted loop playsinline preload="none" poster="/record/assets/archive-door-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #c9a227;border-radius:14px" aria-label="The Door — the Eternal Archive entrance">
+        <source src="/record/assets/WORLD06_ETERNAL_ARCHIVE_ENTRANCE_2026-11-30.mp4" type="video/mp4">
+      </video>
+      <figcaption style="margin-top:10px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Door</figcaption>
+    </figure>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px">
+      <figure style="margin:0">
+        <video class="archive-film" controls muted loop playsinline preload="none" poster="/record/assets/archive-halls-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #8a742a;border-radius:12px" aria-label="The Endless Halls">
+          <source src="/record/assets/WORLD06_ARCHIVE_SCENE2_ENDLESS_HALLS_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Endless Halls</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="archive-film" controls muted loop playsinline preload="none" poster="/record/assets/archive-written-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #8a742a;border-radius:12px" aria-label="The Record Is Written">
+          <source src="/record/assets/WORLD06_ARCHIVE_SCENE3_RECORD_IS_WRITTEN_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Record Is Written</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="archive-film" controls muted loop playsinline preload="none" poster="/record/assets/archive-vaults-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #8a742a;border-radius:12px" aria-label="The Deep Vaults">
+          <source src="/record/assets/WORLD06_ARCHIVE_SCENE4_DEEP_VAULTS_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Deep Vaults</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="archive-film" controls muted loop playsinline preload="none" poster="/record/assets/archive-solnik-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #8a742a;border-radius:12px" aria-label="Solnik in the Archive">
+          <source src="/record/assets/WORLD06_ARCHIVE_SCENE5_SOLNIK_IN_THE_ARCHIVE_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">Solnik in the Archive</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <video class="archive-film" controls muted loop playsinline preload="none" poster="/record/assets/archive-rest-poster.webp" style="width:100%;height:auto;display:block;border:1px solid #8a742a;border-radius:12px" aria-label="The Archive at Rest">
+          <source src="/record/assets/WORLD06_ARCHIVE_SCENE6_AT_REST_2026-11-30.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:8px;font-size:14px;color:#cbbf9f;letter-spacing:.04em">The Archive at Rest</figcaption>
+      </figure>
+    </div>
+  </section>
+  <script>
+  (function(){
+    try{
+      var root=document.documentElement;
+      if(root.classList.contains('static')) return;
+      if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if(navigator.connection&&navigator.connection.saveData) return;
+      var films=document.querySelectorAll('video.archive-film');
+      if(!films.length||!('IntersectionObserver' in window)) return;
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+        var v=e.target;
+        if(e.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+        else if(!v.paused){ v.pause(); }
+      }); },{rootMargin:'160px 0px'});
+      films.forEach(function(v){ io.observe(v); });
+    }catch(err){}
+  })();
+  </script>
   <footer class="room-foot"><p class="footer-contract">9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</p><p class="sign-off">Salt pays.</p><p class="house-line" style="margin-top:16px;font-size:11px">Also from our house — <a href="https://onejobkits.com" style="color:#C9A227">OneJobKits: practical kits for every job →</a></p></footer>
 <script type="application/json" id="nexus-share-manifest">{"title": "PROVADIA \u2014 The Record", "text": "The Record of PROVADIA \u2014 the Day-Book, the Golden Wall at 0 of 47 bricks, and everything that needs to be known, verified in the open.", "url": "https://provadiacoin.com/record/", "media": "https://provadiacoin.com/marks/front-published.webp"}</script>
 </main>
