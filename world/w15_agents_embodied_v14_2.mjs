@@ -680,7 +680,7 @@ function paintChatBubbleCanvas(canvas, exchange) {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#f8da88';
   const headerLine = `${fromTag} ${fromName} [${fromWorld}]  ⇄  ${toTag} ${toName} [${toWorld}]`;
-  ctx.fillText(headerLine, pad + 38, pad + 46, bw - 260);
+  ctx.fillText(headerLine, pad + 38, pad + 46, bw - 380);
 
   // Live Road badge on top-right
   ctx.textAlign = 'right';
@@ -1453,12 +1453,25 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     entry.sprite.userData.name = ag.name;
     entry.sprite.userData.worldCode = ag.worldCode;
     if (hasDom && entry.canvas && entry.tex) {
+      let resized = false;
       if (entry.mode === 'talking' && entry.canvas.width < 512) {
         entry.canvas.width = 512;
         entry.canvas.height = 120;
+        resized = true;
       }
       paintNameplateCanvas(entry.canvas, ag, entry.mode);
-      entry.tex.needsUpdate = true;
+      if (resized) {
+        const oldTex = entry.tex;
+        const nextTex = new THREE.CanvasTexture(entry.canvas);
+        if ('colorSpace' in nextTex && THREE.SRGBColorSpace) nextTex.colorSpace = THREE.SRGBColorSpace;
+        nextTex.needsUpdate = true;
+        entry.tex = nextTex;
+        entry.mat.map = nextTex;
+        entry.mat.needsUpdate = true;
+        if (oldTex && typeof oldTex.dispose === 'function') oldTex.dispose();
+      } else {
+        entry.tex.needsUpdate = true;
+      }
     }
   }
 
@@ -1772,8 +1785,9 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
         st.agent.role = String(rec.role);
         labelChanged = true;
       }
-      if (rec.worldCode && String(rec.worldCode) !== st.agent.worldCode) {
-        st.agent.worldCode = String(rec.worldCode);
+      const srvWorld = rec.worldCode || rec.homeIsland;
+      if (srvWorld && String(srvWorld) !== st.agent.worldCode) {
+        st.agent.worldCode = String(srvWorld);
         labelChanged = true;
       }
       if (rec.activityState) st.agent.activityState = String(rec.activityState).toUpperCase();
