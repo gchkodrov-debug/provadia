@@ -7,7 +7,13 @@
 <script src="/provadia_invest_door.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>PROVADIA — Atlantis Waterfront &amp; Many Cities (11.1.0-rc1)</title>
+<meta name="theme-color" content="#06111c" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<title>PROVADIA — Living Digital Civilization (12.0.0-rc1)</title>
+<script>if ('serviceWorker' in navigator && window.location.protocol === 'https:') { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {})); }</script>
 <style>
   :root { --bg: #07131e; --gold: #f0c975; --cyan: #54ecff; --mint: #5ceab8; --ink: #f3f8ff; --muted: rgba(214,232,248,0.82); --glass: rgba(7,16,26,0.90); --border: rgba(240,201,117,0.40); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -105,6 +111,7 @@
 
 <header class="topbar">
   <div class="pill">
+    <img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Logo" width="24" height="24" style="border-radius:50%;border:1px solid rgba(240,201,117,0.75);object-fit:cover;flex-shrink:0;" />
     <span class="heart-dot" id="heart-dot"></span>
     <div>
       <div class="title" id="hdr-title">PROVADIA · 01 ATLANTIS WATERFRONT (11.1.0-rc1)</div>
