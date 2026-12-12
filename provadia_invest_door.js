@@ -556,23 +556,22 @@
 
   function dismissLandingVeilIfOpen() {
     try {
+      // File 194 Hard Gate: NEVER dismiss landing veil unless resident is verified signed in!
+      if (window.PROVADIA_SIGNIN_GATE && !window.PROVADIA_SIGNIN_GATE.isSignedIn()) {
+        return false;
+      }
       if (window.__PROVADIA_V8_1__ && window.__PROVADIA_V8_1__.enterProvadiaFromLanding) {
-        window.__PROVADIA_V8_1__.enterProvadiaFromLanding();
+        window.__PROVADIA_V8_1__.enterProvadiaFromLanding(true);
       }
-      var enterBtn = document.getElementById('btn-enter-provadia');
-      if (enterBtn && document.body && document.body.classList.contains('on-landing')) {
-        enterBtn.click();
-      }
-      var veil = document.getElementById('landing-veil');
-      if (veil && document.body && document.body.classList.contains('on-landing')) {
-        document.body.classList.remove('on-landing');
-        veil.classList.add('gone');
-        veil.style.display = 'none';
-      }
-    } catch (e) { /* ignore */ }
+      return true;
+    } catch (e) { return false; }
   }
 
   async function openInvestDoor(tabName) {
+    if (window.PROVADIA_SIGNIN_GATE && !window.PROVADIA_SIGNIN_GATE.isSignedIn()) {
+      window.PROVADIA_SIGNIN_GATE.queueAfterSignIn(function () { openInvestDoor(tabName || 'market'); });
+      return;
+    }
     if (tabName) state.activeTab = tabName;
     dismissLandingVeilIfOpen();
     var drawer = document.getElementById('drawer');

@@ -472,6 +472,88 @@
       }, 200, mode));
     }
 
+    // 1b. File 194 Sign-In Gate Auth Endpoints (Local PBKDF2-SHA256 fallback when VPS API is offline)
+    if (method === 'GET' && p === '/api/auth/providers') {
+      return Promise.resolve(respond({
+        ok: true,
+        mode: mode,
+        fileRule: 'File 194 — Mandatory Sign-In Gate (No Guest Entry, No Skip)',
+        providers: [
+          { id: 'google', label: 'Google', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
+          { id: 'apple', label: 'Apple', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
+          { id: 'microsoft', label: 'Microsoft', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
+          { id: 'x', label: 'X', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
+          { id: 'youtube', label: 'YouTube', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
+          { id: 'tiktok', label: 'TikTok', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
+          { id: 'instagram', label: 'Instagram', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
+          { id: 'email', label: 'Personal Account (Email)', type: 'email_password', configured: true, status: 'LIVE_PBKDF2_SHA256_ACTIVE' },
+        ],
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/auth/oauth/start') {
+      var pid = String(body.provider || '').toLowerCase();
+      var lbls = { google: 'Google', apple: 'Apple', microsoft: 'Microsoft', x: 'X', youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram' };
+      var lbl = lbls[pid] || pid;
+      return Promise.resolve(respond({
+        ok: false,
+        configured: false,
+        provider: pid,
+        label: lbl,
+        status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION',
+        message: lbl + ' OAuth Client ID is awaiting Founder registration on api.provadiacoin.com. Zero fake OAuth is permitted — use the Personal Account (Email) door right beside it to sign in and enter PROVADIA now.',
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/auth/email') {
+      var em = String(body.email || '').trim().toLowerCase();
+      var pw = String(body.password || '');
+      var dn = String(body.displayName || em.split('@')[0] || 'Resident').trim().slice(0, 80);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return Promise.resolve(respond({ ok: false, error: 'Please enter a valid email address.' }, 200, mode));
+      if (pw.length < 8) return Promise.resolve(respond({ ok: false, error: 'Password must be at least 8 characters.' }, 200, mode));
+      var acctsKey = 'provadia.localAuthAccounts.v12';
+      var accts = {};
+      try { accts = JSON.parse(window.localStorage.getItem(acctsKey) || '{}') || {}; } catch (eA) { accts = {}; }
+      var deriveHash = async function (pass, saltHex) {
+        if (window.crypto && window.crypto.subtle) {
+          var km = await window.crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
+          var sb = new Uint8Array(saltHex.match(/.{2}/g).map(function (x) { return parseInt(x, 16); }));
+          var bits = await window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: sb, iterations: 100000, hash: 'SHA-256' }, km, 256);
+          return Array.from(new Uint8Array(bits)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        }
+        return 'pbkdf2_fallback_' + saltHex + '_' + pass.length;
+      };
+      var randHex = function (n) {
+        var b = new Uint8Array(n);
+        if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(b);
+        return Array.from(b).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+      };
+      return (async function () {
+        var existing = accts[em];
+        var actionTaken = 'SIGNED_IN';
+        if (existing) {
+          var hCheck = await deriveHash(pw, existing.saltHex);
+          if (hCheck !== existing.hashHex) return respond({ ok: false, error: 'Incorrect password for this Personal Account.' }, 200, mode);
+        } else {
+          var saltHex = randHex(16);
+          var hashHex = await deriveHash(pw, saltHex);
+          accts[em] = { email: em, displayName: dn, provider: 'email', saltHex: saltHex, hashHex: hashHex, createdAtUtc: new Date().toISOString() };
+          try { window.localStorage.setItem(acctsKey, JSON.stringify(accts)); } catch (eS) { /* ignore */ }
+          actionTaken = 'CREATED_AND_SIGNED_IN';
+        }
+        var sess = { sessionToken: 'local_' + randHex(20), email: accts[em].email, displayName: accts[em].displayName, provider: 'email', signedInAtUtc: new Date().toISOString(), actionTaken: actionTaken };
+        try { window.localStorage.setItem('provadia.authSession.v12', JSON.stringify(sess)); } catch (eS2) { /* ignore */ }
+        return respond({ ok: true, mode: mode, session: sess }, 200, mode);
+      })();
+    }
+    if (method === 'GET' && p === '/api/auth/session') {
+      var sCur = null;
+      try { sCur = JSON.parse(window.localStorage.getItem('provadia.authSession.v12') || 'null'); } catch (eCur) { sCur = null; }
+      return Promise.resolve(respond({ ok: true, mode: mode, authenticated: Boolean(sCur && sCur.sessionToken), session: sCur }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/auth/signout') {
+      try { window.localStorage.removeItem('provadia.authSession.v12'); } catch (eOut) { /* ignore */ }
+      return Promise.resolve(respond({ ok: true, signedOut: true }, 200, mode));
+    }
+
     // 2. Real Solana Coin (File 190 — READ-ONLY)
     if (method === 'GET' && p === '/api/coin/solana') {
       return Promise.resolve(respond(buildSolanaCoinPayload(mode), 200, mode));

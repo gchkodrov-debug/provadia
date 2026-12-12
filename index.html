@@ -3,6 +3,7 @@
 <head>
 <script src="/provadia_site_config.js"></script>
 <script src="/provadia_api_bridge.js"></script>
+<script src="/provadia_signin_gate_v12.js"></script>
 <script src="/provadia_real_coin_v12.js"></script>
 <script src="/provadia_invest_door.js"></script>
 <meta charset="UTF-8" />
@@ -96,16 +97,28 @@
     <div style="font-size:10px;letter-spacing:0.24em;color:#54ecff;text-transform:uppercase;text-shadow:0 0 12px rgba(84,236,255,0.6);">THE LIVING DOOR OF PROVADIA · REAL 3D · 31 LAYERS · AUTOMATIC AI SURFER OPENING</div>
     <div id="door-phase-label" style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#f8dea0;margin-top:4px;text-shadow:0 2px 14px rgba(0,0,0,0.9);">1 · PRESENT — PROVADIA 31-LAYER COIN</div>
   </div>
-  <div id="door-hud-bottom" style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(760px,94vw);background:rgba(5,13,22,0.78);border:1px solid rgba(240,201,117,0.45);border-radius:10px;padding:12px 16px;backdrop-filter:blur(8px);">
+  <div id="door-hud-bottom" style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:7px;width:min(840px,95vw);background:rgba(5,13,22,0.84);border:1px solid rgba(240,201,117,0.48);border-radius:10px;padding:12px 16px;backdrop-filter:blur(8px);">
     <div id="door-layer-caption" style="font-size:11px;color:#d6f4ff;text-align:center;line-height:1.4;">Layer 30 · The Black Keel — Real Solana PROVADIA Mint: <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> · Chain 777111: <code>https://rpc.provadiacoin.com</code></div>
-    <div id="door-layer-toast" style="font-size:10px;color:#ffd27e;text-align:center;min-height:14px;">Click coin to replay 31-layer separation · Click any separated layer to inspect (World layers read LOCKED before sign-in)</div>
+    <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#f0c975;font-weight:700;">Sign In Through the Coin Door to Enter PROVADIA (No Guest Entry · No Skip)</div>
+    <div id="door-signin-doors" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;"></div>
+    <form id="door-email-form" style="display:none;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;width:100%;padding:6px 8px;background:rgba(8,22,35,0.92);border:1px solid rgba(92,234,184,0.45);border-radius:6px;">
+      <input id="signin-email-input" type="email" required placeholder="Email address" style="flex:1;min-width:160px;background:#040c16;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:6px 8px;border-radius:4px;font-size:11px;" />
+      <input id="signin-name-input" type="text" placeholder="Resident name (optional)" style="width:140px;background:#040c16;color:#fff;border:1px solid rgba(84,236,255,0.35);padding:6px 8px;border-radius:4px;font-size:11px;" />
+      <input id="signin-password-input" type="password" required minlength="8" placeholder="Password (8+ chars)" style="width:145px;background:#040c16;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:6px 8px;border-radius:4px;font-size:11px;" />
+      <button id="btn-email-submit" type="submit" class="btn gold" style="padding:7px 14px;font-size:10px;border-color:#5ceab8;color:#5ceab8;font-weight:700;">Sign In &amp; Open City</button>
+    </form>
+    <div id="door-signed-bar" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-size:10px;color:#5ceab8;">
+      <span id="door-signed-label">Signed in</span>
+      <button id="btn-door-signout" type="button" class="btn" style="padding:4px 8px;font-size:9px;">Sign Out</button>
+    </div>
+    <div id="door-signin-status" style="font-size:10px;color:#ffd27e;text-align:center;min-height:14px;">Choose any of the 8 sign-in doors above to unlock the 31-layer coin and enter PROVADIA.</div>
+    <div id="door-layer-toast" style="font-size:9.5px;color:#9ec4dc;text-align:center;min-height:12px;">Click coin to replay 31-layer separation · Before sign-in, all 29 world layers remain LOCKED.</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
-      <button id="btn-enter-provadia" type="button" style="padding:9px 22px;font-size:12px;font-weight:800;letter-spacing:0.12em;background:linear-gradient(135deg,#f4cf7a,#b8862b);color:#06111c;border:none;border-radius:6px;cursor:pointer;box-shadow:0 0 22px rgba(240,201,117,0.45);">ENTER THROUGH THE SEPARATED COIN</button>
+      <button id="btn-enter-provadia" type="button" disabled style="padding:9px 22px;font-size:11px;font-weight:800;letter-spacing:0.1em;background:linear-gradient(135deg,#f4cf7a,#b8862b);color:#06111c;border:none;border-radius:6px;cursor:not-allowed;opacity:0.45;box-shadow:0 0 22px rgba(240,201,117,0.35);">LOCKED — SIGN IN THROUGH THE COIN DOOR TO ENTER</button>
       <button id="btn-replay-coin" type="button" class="btn" style="padding:8px 14px;font-size:10px;">Replay 31-Layer Opening</button>
-      <button id="btn-door-signin" type="button" class="btn gold" style="padding:8px 14px;font-size:10px;">Sign In / Connect Coin Door</button>
       <a href="/wallet.html" class="btn" style="padding:8px 14px;font-size:10px;text-decoration:none;color:#d6f4ff;">PROVADIA Wallet</a>
     </div>
-    <div class="landing-note" style="margin:0;font-size:9px;color:#9ec4dc;">PROVADIA v12.0 · 29 Filled Walk-In Worlds · Real Solana Coin &amp; Living Coin NFT (Read-Only) · Sovereign Chain 777111 Live 24/7</div>
+    <div class="landing-note" style="margin:0;font-size:9px;color:#9ec4dc;">PROVADIA v12.0 · File 194 Mandatory Coin-Door Sign-In · 29 Filled Walk-In Worlds · Sovereign Chain 777111 Live 24/7</div>
   </div>
 </section>
 
@@ -150,6 +163,8 @@
     <button class="btn gold" id="btn-solnik" type="button">SOLNIK &amp; Free AI</button>
     <button class="btn" id="btn-shadows" type="button">Shadows: 512</button>
     <button class="btn" id="btn-motion" type="button">Motion: Full</button>
+    <span id="topbar-resident-badge" style="display:none;align-items:center;padding:3px 7px;font-size:9px;color:#5ceab8;border:1px solid rgba(92,234,184,0.45);border-radius:4px;"></span>
+    <button class="btn" id="btn-topbar-signout" type="button" style="display:none;border-color:#ff9c66;color:#ffd27e;">Sign Out</button>
   </div>
 </header>
 
@@ -879,8 +894,10 @@ async function openAiCityWorkforceDrawer() {
 }
 
 // Landing entrance & legacy deep-link controller (One click/tap -> straight into live Atlantis Waterfront!)
-// ---- FILE 189: REAL 3D 31-LAYER AUTOMATIC AI SURFER DOOR COIN ENTRANCE ----
-let doorSignedIn = false;
+// ---- FILE 189 + FILE 194: REAL 3D 31-LAYER AUTOMATIC AI SURFER DOOR COIN + MANDATORY SIGN-IN GATE ----
+function isResidentSignedIn() {
+  return Boolean(window.PROVADIA_SIGNIN_GATE && window.PROVADIA_SIGNIN_GATE.isSignedIn());
+}
 let doorCoin = null;
 const doorHost = document.getElementById('door-coin-canvas-host');
 if (doorHost) {
@@ -895,64 +912,55 @@ if (doorHost) {
           const pTxt = sol && sol.priceUsd ? (` · Live Price: $${Number(sol.priceUsd).toFixed(7)} · FDV: $${Number(sol.fdvUsd || 0).toLocaleString()}`) : ' · READ-ONLY Solana Mainnet (Token-2022)';
           cap.innerHTML = `<strong>LAYER 30 · THE BLACK KEEL (REAL SOLANA COIN):</strong> <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code>${pTxt}`;
         } else {
-          cap.innerHTML = `<strong>LAYER ${String(u.activeLayer.n).padStart(2, '0')}/31 · ${u.activeLayer.name}</strong> — Instrument: <em>${u.activeLayer.inst}</em> · ${doorSignedIn ? '<span style="color:#5ceab8;">UNLOCKED</span>' : '<span style="color:#ffd27e;">LOCKED BEFORE SIGN-IN</span>'}`;
+          cap.innerHTML = `<strong>LAYER ${String(u.activeLayer.n).padStart(2, '0')}/31 · ${u.activeLayer.name}</strong> — Instrument: <em>${u.activeLayer.inst}</em> · ${isResidentSignedIn() ? '<span style="color:#5ceab8;">UNLOCKED</span>' : '<span style="color:#ffd27e;">LOCKED BEFORE SIGN-IN</span>'}`;
         }
       }
     },
     onLayerClick: (info) => {
       const toast = document.getElementById('door-layer-toast');
       if (info.n === 30) {
-        if (toast) toast.innerHTML = 'Layer 30 (The Black Keel): Real Solana Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> · Click ENTER THROUGH COIN to inspect W02/W21.';
+        if (toast) toast.innerHTML = 'Layer 30 (The Black Keel): Real Solana Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> · Sign in through one of the 8 doors above to enter PROVADIA.';
         return;
       }
-      if (!doorSignedIn) {
-        if (toast) toast.innerHTML = `<strong>${info.code} · ${info.name}: LOCKED</strong> (File 189 — Sign In / Connect Coin Door below to unlock world layers, or click ENTER THROUGH THE SEPARATED COIN).`;
+      if (!isResidentSignedIn()) {
+        if (toast) toast.innerHTML = `<strong>${info.code} · ${info.name}: LOCKED</strong> (File 194 — Nobody enters without signing in. Pick one of the 8 sign-in doors above).`;
         return;
       }
-      enterProvadiaFromLanding(true);
-      if (info.code && info.code.startsWith('W')) enterWorldWalkIn(info.code);
+      enterProvadiaFromLanding(false);
+      if (info.code && info.code.startsWith('W')) setTimeout(() => enterWorldWalkIn(info.code), 1200);
     },
   });
 }
 window.__PROVADIA_DOOR_COIN__ = doorCoin;
 
 function finishLandingDismiss() {
+  if (!isResidentSignedIn()) return; // Hard File 194 gate: NEVER dismiss landing veil before verified sign-in!
   const veil = document.getElementById('landing-veil');
   if (veil) { veil.classList.add('entered'); veil.style.display = 'none'; }
   document.body.classList.remove('on-landing');
   state.enteredFromLanding = true;
   if (doorCoin) { try { doorCoin.dispose(); } catch {} doorCoin = null; window.__PROVADIA_DOOR_COIN__ = null; }
+  if (window.PROVADIA_SIGNIN_GATE) window.PROVADIA_SIGNIN_GATE.syncGateUi();
 }
 
 function enterProvadiaFromLanding(instant = false) {
-  if (state.enteredFromLanding) return;
+  if (!isResidentSignedIn()) {
+    const st = document.getElementById('door-signin-status');
+    if (st) { st.style.color = '#ff9c66'; st.textContent = 'CITY LOCKED — File 194: Please sign in through one of the 8 Coin-Door accounts above before entering PROVADIA.'; }
+    return false;
+  }
+  if (state.enteredFromLanding) return true;
   if (instant || !doorCoin) {
     finishLandingDismiss();
-    return;
+    return true;
   }
   doorCoin.triggerEnterThroughCoin(() => finishLandingDismiss());
+  return true;
 }
 
 document.getElementById('btn-enter-provadia').onclick = () => enterProvadiaFromLanding(false);
 const btnReplayCoin = document.getElementById('btn-replay-coin');
 if (btnReplayCoin) btnReplayCoin.onclick = () => doorCoin && doorCoin.replayOpening();
-const btnDoorSignIn = document.getElementById('btn-door-signin');
-if (btnDoorSignIn) btnDoorSignIn.onclick = async () => {
-  const toast = document.getElementById('door-layer-toast');
-  try {
-    if (window.PROVADIA_INVEST_DOOR && window.ethereum) {
-      const addr = await window.PROVADIA_INVEST_DOOR.connectMetaMask();
-      doorSignedIn = true;
-      if (toast) toast.innerHTML = `<span style="color:#5ceab8;">COIN-DOOR SIGNED IN: ${addr.slice(0,8)}…${addr.slice(-4)} · All 29 world layers UNLOCKED!</span>`;
-    } else {
-      doorSignedIn = true;
-      if (toast) toast.innerHTML = '<span style="color:#5ceab8;">RESIDENT GUEST DOOR UNLOCKED (No MetaMask required for free exploration) · Click any layer or ENTER THROUGH COIN!</span>';
-    }
-  } catch (e) {
-    doorSignedIn = true;
-    if (toast) toast.innerHTML = '<span style="color:#5ceab8;">RESIDENT GUEST DOOR UNLOCKED · Click any layer or ENTER THROUGH COIN!</span>';
-  }
-};
 
 // ---- FILE 188 + FILE 190: ALL 29 WALK-IN MULTI-ROOM 3D HOUSES ----
 const walkInHouseCache = new Map();
@@ -1515,16 +1523,23 @@ const qs = new URLSearchParams(window.location.search);
 const autoPanel = routeTarget?.panel || qs.get('panel');
 const autoInst = routeTarget?.institutionCode || qs.get('inst');
 if (autoPanel || autoInst || qs.get('enter') === '1') {
-  enterProvadiaFromLanding();
-  if (autoPanel === 'homes') await openHomesDrawer();
-  else if (autoPanel === 'travel') await openTravelAndPortBoards();
-  else if (autoPanel === 'solnik') await openSolnikDrawer();
-  else if (autoPanel === 'dir29' || autoInst) {
-    await openDirectory29();
-    if (autoInst) {
-      const btn = dBody.querySelector(`button[data-svc="${autoInst}"]`);
-      if (btn) btn.click();
+  const runDeepLink = async () => {
+    enterProvadiaFromLanding(true);
+    if (autoPanel === 'homes') await openHomesDrawer();
+    else if (autoPanel === 'travel') await openTravelAndPortBoards();
+    else if (autoPanel === 'solnik') await openSolnikDrawer();
+    else if (autoPanel === 'dir29' || autoInst) {
+      await openDirectory29();
+      if (autoInst) {
+        const btn = dBody.querySelector(`button[data-svc="${autoInst}"]`);
+        if (btn) btn.click();
+      }
     }
+  };
+  if (isResidentSignedIn()) {
+    await runDeepLink();
+  } else if (window.PROVADIA_SIGNIN_GATE) {
+    window.PROVADIA_SIGNIN_GATE.queueAfterSignIn(runDeepLink);
   }
 }
 </script>
