@@ -149,7 +149,7 @@ async function loadPilotConfig() {
     return cachedPilotConfig;
   }
   try {
-    const res = await fetch('/api/rpg/agents/pilot', { cache: 'no-cache', headers: { 'X-Provadia-Player-Id': getAuthenticatedPlayerId() } });
+    const res = await fetch(`/api/rpg/agents/pilot?playerId=${encodeURIComponent(getAuthenticatedPlayerId())}`, { cache: 'no-cache' });
     if (res && res.ok) {
       const json = await res.json();
       const list = Array.isArray(json.pilotAgents) ? json.pilotAgents : (Array.isArray(json.agents) ? json.agents : []);
@@ -836,12 +836,18 @@ export function createAgentHudV15() {
     if (state.mode === 'HANDOVER') {
       const h = state.handoverData || {};
       const elapsedTicks = Number(h.elapsedTicks ?? h.ticksElapsed ?? 14);
-      const completedTasks = Number(h.completedShiftTasks ?? h.workCompletedCount ?? Math.max(3, Math.floor(elapsedTicks / 3)));
-      const partnerName = h.partnerName || state.agentName;
-      const partnerNum = h.partnerNumber || state.agentNumber;
-      const partnerWorld = h.partnerWorld || state.worldCode;
-      const summary = h.shiftSummary || `${partnerName} ran ${elapsedTicks} autonomous shifts on ${partnerWorld} while you were away — zero penalties, ready to pick up right where you left off.`;
-      const rivalryHook = h.rivalryHook || h.discoveryHook || `Agent #017 beat my ${partnerWorld} calibration queue by two ticks while you were gone — want to run a verification check together?`;
+      const workList = Array.isArray(h.workCompletedWhileAway) ? h.workCompletedWhileAway : [];
+      const completedTasks = Number(h.completedShiftTasks ?? h.workCompletedCount ?? (workList.length || Math.max(3, Math.floor(elapsedTicks / 3))));
+      const rawPartnerName = h.partner?.name || h.partnerName || state.agentName;
+      const partnerName = /^Agent #\d+$/i.test(String(rawPartnerName || '')) ? state.agentName : rawPartnerName;
+      const partnerNum = h.partner?.agentNumber || h.partnerNumber || state.agentNumber;
+      const partnerWorld = h.partner?.stationWorld || h.partnerWorld || state.worldCode;
+      const summary = h.shiftSummary
+        || (h.greeting && workList.length ? `${h.greeting} ${workList[0]}` : (h.greeting || `${partnerName} ran ${elapsedTicks} autonomous shifts on ${partnerWorld} while you were away — zero penalties, ready to pick up right where you left off.`));
+      const rawRivalry = h.rivalryHook || h.discoveryHook;
+      const rivalryHook = (rawRivalry && typeof rawRivalry === 'object')
+        ? String(rawRivalry.text || rawRivalry.summary || rawRivalry.message || `${rawRivalry.rivalName || 'Tarek Vance'} kept the ${partnerWorld} forge cadence tight while you were out—help me answer back cleanly.`)
+        : String(rawRivalry || `Tarek Vance (#017) beat my ${partnerWorld} calibration queue by two ticks while you were gone — want to run a verification check together?`);
       const linkedWo = h.linkedWorkOrder || (Array.isArray(state.dutyCard?.sideWorkOrders) ? state.dutyCard.sideWorkOrders[0] : null);
       const linkedWoId = linkedWo ? (linkedWo.workOrderId || linkedWo.id || 'WO-W02-DIE-CAL') : 'WO-W02-DIE-CAL';
 
@@ -1039,14 +1045,16 @@ export function createAgentHudV15() {
     try {
       const res = await fetch(`/api/rpg/agents/${num}/duty-card?playerId=${encodeURIComponent(getAuthenticatedPlayerId())}`, {
         cache: 'no-cache',
-        headers: { 'X-Provadia-Player-Id': getAuthenticatedPlayerId() },
       });
       if (res && res.ok) {
         const dc = await res.json();
         const card = dc.dutyCard || dc;
         state.dutyCard = card;
-        if (card.name) state.agentName = card.name;
-        if (card.island_id || card.worldCode || card.stationWorld) state.worldCode = card.island_id || card.worldCode || card.stationWorld;
+        if (card.name && !/^Agent #\d+$/i.test(String(card.name))) state.agentName = card.name;
+        if (card.island_id || card.worldCode || card.stationWorld) {
+          const cardWorld = card.island_id || card.worldCode || card.stationWorld;
+          if (card.live !== false || !pMatch) state.worldCode = cardWorld;
+        }
         if (card.specialty || card.role) state.role = card.specialty || card.role;
         if (card.filmPackId) state.filmPackId = card.filmPackId;
         if (card.filmId) state.filmId = card.filmId;
@@ -1183,12 +1191,13 @@ export function createAgentHudV15() {
       const sim = opts.simulateOfflineTicks ? `&simulateOfflineTicks=${encodeURIComponent(opts.simulateOfflineTicks)}` : '';
       const res = await fetch(`/api/rpg/agents/partner/handover?playerId=${encodeURIComponent(getAuthenticatedPlayerId())}&agentNumber=${state.agentNumber}${sim}`, {
         cache: 'no-cache',
-        headers: { 'X-Provadia-Player-Id': getAuthenticatedPlayerId() },
       });
       if (res && res.ok) {
         const json = await res.json();
         state.handoverData = json.handover || json;
-        if (state.handoverData.partnerNumber) state.swornPartnerNumber = state.handoverData.partnerNumber;
+        if (state.handoverData.partner?.agentNumber || state.handoverData.partnerNumber) {
+          state.swornPartnerNumber = state.handoverData.partner?.agentNumber || state.handoverData.partnerNumber;
+        }
       }
     } catch (_) {}
     renderBody();
@@ -1206,14 +1215,15 @@ export function createAgentHudV15() {
       const [acRes, civRes] = await Promise.all([
         fetch(`/api/rpg/agents/${state.agentNumber}/chronicle?playerId=${encodeURIComponent(getAuthenticatedPlayerId())}`, {
           cache: 'no-cache',
-          headers: { 'X-Provadia-Player-Id': getAuthenticatedPlayerId() },
         }).catch(() => null),
         fetch('/api/rpg/chronicle', { cache: 'no-cache' }).catch(() => null),
       ]);
       if (acRes && acRes.ok) {
         const aj = await acRes.json();
         state.chronicleData = aj.chronicle || aj;
-        const dList = Array.isArray(aj.civicDisputes) ? aj.civicDisputes : (Array.isArray(aj.disputes) ? aj.disputes : []);
+        const dList = Array.isArray(aj.civicDisputes)
+          ? aj.civicDisputes
+          : (Array.isArray(aj.relatedDisputes) ? aj.relatedDisputes : (Array.isArray(aj.disputes) ? aj.disputes : []));
         if (dList.length) state.disputes = dList;
       }
       if (civRes && civRes.ok) {
