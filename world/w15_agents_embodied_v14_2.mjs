@@ -98,12 +98,12 @@ const TRADE_CREST_COLORS = Object.freeze([
 ]);
 
 const CAPTAIN_SPECS = Object.freeze([
-  { agentNumber: 2, name: 'Hermes', role: 'Chain 777111 & Market Sentinel', worldCode: 'W15', capeHex: 0xf0c975, accentHex: 0xffdf80, pos: [-6.4, 2.4, 7.2], yaw: 0.48 },
-  { agentNumber: 3, name: 'OpenClaw', role: 'Solana Read-Only & Security Auditor', worldCode: 'W15', capeHex: 0xc94246, accentHex: 0xff7068, pos: [-9.2, 2.4, 11.4], yaw: 0.92 },
-  { agentNumber: 4, name: 'Muse', role: 'Civilization Governor & OAuth Steward', worldCode: 'W15', capeHex: 0xe6b84c, accentHex: 0xffe49e, pos: [0.0, 2.4, 4.4], yaw: 0.0 },
-  { agentNumber: 5, name: 'OpenCode', role: '29-World & 175-Room Integrity Engineer', worldCode: 'W15', capeHex: 0x268da6, accentHex: 0x48ecff, pos: [6.4, 2.4, 7.2], yaw: -0.48 },
-  { agentNumber: 6, name: 'Codex', role: 'Contract & Artifact Synthesizer', worldCode: 'W15', capeHex: 0x4266b8, accentHex: 0x7cb0ff, pos: [9.2, 2.4, 11.4], yaw: -0.92 },
-  { agentNumber: 7, name: 'Pi Agent', role: 'Cross-Agent Relay Critic & Board Verifier', worldCode: 'W15', capeHex: 0x2b8c6e, accentHex: 0x58eab8, pos: [0.0, 2.4, 19.6], yaw: Math.PI },
+  { agentNumber: 2, name: 'Hermes', role: 'Chain 777111 & Market Sentinel', worldCode: 'W15', capeHex: 0xf0c975, accentHex: 0xffdf80, pos: [-6.2, 2.4, 15.2], yaw: 0.28 },
+  { agentNumber: 3, name: 'OpenClaw', role: 'Solana Read-Only & Security Auditor', worldCode: 'W15', capeHex: 0xc94246, accentHex: 0xff7068, pos: [-10.0, 2.4, 16.8], yaw: 0.45 },
+  { agentNumber: 4, name: 'Muse', role: 'Civilization Governor & OAuth Steward', worldCode: 'W15', capeHex: 0xe6b84c, accentHex: 0xffe49e, pos: [-3.2, 2.4, 14.6], yaw: 0.14 },
+  { agentNumber: 5, name: 'OpenCode', role: '29-World & 175-Room Integrity Engineer', worldCode: 'W15', capeHex: 0x268da6, accentHex: 0x48ecff, pos: [3.2, 2.4, 14.6], yaw: -0.14 },
+  { agentNumber: 6, name: 'Codex', role: 'Contract & Artifact Synthesizer', worldCode: 'W15', capeHex: 0x4266b8, accentHex: 0x7cb0ff, pos: [6.2, 2.4, 15.2], yaw: -0.28 },
+  { agentNumber: 7, name: 'Pi Agent', role: 'Cross-Agent Relay Critic & Board Verifier', worldCode: 'W15', capeHex: 0x2b8c6e, accentHex: 0x58eab8, pos: [10.0, 2.4, 16.8], yaw: -0.45 },
 ]);
 
 function countForWorld(code) {
@@ -373,14 +373,36 @@ function findNamedGltfMesh(gltfScene, targetName) {
   return foundMesh;
 }
 
-function cloneMaterialWithOptionalTint(mat, tintHex = null, matchMatName = null) {
+function cloneMaterialWithOptionalTint(mat, tintHex = null, matchMatName = null, THREE = null) {
   if (!mat) return null;
   const cloneOne = (m) => {
     if (!m || typeof m.clone !== 'function') return m;
     const c = m.clone();
-    if (tintHex !== null && (!matchMatName || String(c.name || '').toLowerCase().includes(matchMatName.toLowerCase()))) {
+    const mName = String(c.name || '').toLowerCase();
+    if (tintHex !== null && (!matchMatName || mName.includes(matchMatName.toLowerCase()))) {
       if (c.color && typeof c.color.setHex === 'function') c.color.setHex(tintHex);
     }
+    // Sunset Visual Pop: warm bronze/gold rim lift so sculpted bodies, pauldrons & visors shine crisply!
+    const isCyanGlow = mName.includes('cyan') || mName.includes('visor') || mName.includes('glow') || mName.includes('crest') || mName.includes('halo');
+    if (c.emissive && typeof c.emissive.setHex === 'function') {
+      if (isCyanGlow) {
+        if ((c.emissiveIntensity || 0) < 1.35) c.emissiveIntensity = 1.45;
+      } else {
+        const curLum = (c.emissive.r || 0) + (c.emissive.g || 0) + (c.emissive.b || 0);
+        if (curLum < 0.05) {
+          c.emissive.setHex(mName.includes('gold') || mName.includes('bronze') ? 0x3b2810 : 0x241c14);
+        }
+        c.emissiveIntensity = Math.max(Number(c.emissiveIntensity) || 0, 0.22);
+      }
+    }
+    if (typeof c.roughness === 'number' && (mName.includes('gold') || mName.includes('bronze') || mName.includes('armor'))) {
+      c.roughness = Math.min(c.roughness, 0.32);
+    }
+    if (THREE && c.color && !isCyanGlow && (c.metalness || 0) < 0.4 && tintHex === null) {
+      // Gentle sunset luminance lift on dark sculpted fabrics
+      c.color.offsetHSL(0, 0.04, 0.06);
+    }
+    c.needsUpdate = true;
     return c;
   };
   return Array.isArray(mat) ? mat.map(cloneOne) : cloneOne(mat);
@@ -876,12 +898,17 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   stFrameIM.instanceMatrix.needsUpdate = true;
 
   // ==========================================================================
-  // 2. SOLNIK MCR-0150 CENTRAL KEEPER (#001) AT (0, 2.4, 8.5)
+  // 2. SOLNIK MCR-0150 CENTRAL KEEPER (#001) AT (0, 2.4, 15.6) — IN FRONT OF BLUE HOLOGRAM!
   // ==========================================================================
   const solnikRoot = new THREE.Group();
   solnikRoot.name = 'W15_Solnik_MCR0150_Keeper_001';
-  solnikRoot.position.set(0, 2.4, 8.5);
+  solnikRoot.position.set(0, 2.4, 15.6);
   group.add(solnikRoot);
+
+  // Subtle warm sunset golden key light illuminating Solnik & 6 Captains in front of the Blue Hologram
+  const heroSunsetKeyLight = new THREE.PointLight(0xffcf86, 2.8, 22, 1.5);
+  heroSunsetKeyLight.position.set(0, 6.2, 20.5);
+  group.add(heroSunsetKeyLight);
 
   // Radiant golden keeper sanctuary floor aura
   const solnikAuraMat = new THREE.MeshBasicMaterial({
@@ -1087,17 +1114,17 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   // Runtime kinematic state for ALL 238 agents
   const agentStates = new Map();
 
-  // Register #001 Solnik state
+  // Register #001 Solnik state (front-and-center in front of Blue Hologram at z=15.6!)
   agentStates.set(1, {
     agent: agentByNumber.get(1),
     specIndex: -1,
     x: 0,
     y: 2.4,
-    z: 8.5,
+    z: 15.6,
     yaw: 0,
     homeX: 0,
     homeY: 2.4,
-    homeZ: 8.5,
+    homeZ: 15.6,
     homeYaw: 0,
     phase: 0,
     overridePos: null,
@@ -1233,6 +1260,9 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
             if (o && o.isMesh) {
               o.castShadow = true;
               o.receiveShadow = true;
+              if (o.material) {
+                o.material = cloneMaterialWithOptionalTint(o.material, null, null, THREE);
+              }
             }
           });
           solnikFallback.visible = false;
@@ -1256,37 +1286,37 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
 
           if (mTorso) {
             specTorsoIM.geometry = mTorso.geometry;
-            specTorsoIM.material = cloneMaterialWithOptionalTint(mTorso.material, 0xffffff, 'robe');
+            specTorsoIM.material = cloneMaterialWithOptionalTint(mTorso.material, 0xffffff, 'robe', THREE);
           }
           if (mHead) {
             specHeadIM.geometry = mHead.geometry;
-            specHeadIM.material = cloneMaterialWithOptionalTint(mHead.material);
+            specHeadIM.material = cloneMaterialWithOptionalTint(mHead.material, null, null, THREE);
             specHeadIM.instanceColor = null; // Preserve pure Blender cyan visor & gilded crown PBR!
           }
           if (mArmL) {
             specArmLIM.geometry = mArmL.geometry;
-            specArmLIM.material = cloneMaterialWithOptionalTint(mArmL.material);
+            specArmLIM.material = cloneMaterialWithOptionalTint(mArmL.material, null, null, THREE);
           }
           if (mArmR) {
             specArmRIM.geometry = mArmR.geometry;
-            specArmRIM.material = cloneMaterialWithOptionalTint(mArmR.material);
+            specArmRIM.material = cloneMaterialWithOptionalTint(mArmR.material, null, null, THREE);
           }
           if (mLegL) {
             specLegLIM.geometry = mLegL.geometry;
-            specLegLIM.material = cloneMaterialWithOptionalTint(mLegL.material);
+            specLegLIM.material = cloneMaterialWithOptionalTint(mLegL.material, null, null, THREE);
           }
           if (mLegR) {
             specLegRIM.geometry = mLegR.geometry;
-            specLegRIM.material = cloneMaterialWithOptionalTint(mLegR.material);
+            specLegRIM.material = cloneMaterialWithOptionalTint(mLegR.material, null, null, THREE);
           }
           if (mPauldron) {
             specPauldronIM.geometry = mPauldron.geometry;
-            specPauldronIM.material = cloneMaterialWithOptionalTint(mPauldron.material);
+            specPauldronIM.material = cloneMaterialWithOptionalTint(mPauldron.material, null, null, THREE);
             specPauldronIM.instanceColor = null; // Preserve pure gilded bronze pauldron PBR!
           }
           if (mCrest) {
             specCrestIM.geometry = mCrest.geometry;
-            specCrestIM.material = cloneMaterialWithOptionalTint(mCrest.material, 0xffffff);
+            specCrestIM.material = cloneMaterialWithOptionalTint(mCrest.material, 0xffffff, null, THREE);
           }
           glbLoaded.agentParts = Boolean(mTorso && mHead && mArmL && mLegL);
         });
@@ -1308,43 +1338,43 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
             rig.rigGroup.scale.setScalar(1.0); // GLB is already exact heroic 2.15m Y-up!
             if (mTorso) {
               rig.torso.geometry = mTorso.geometry;
-              rig.torso.material = cloneMaterialWithOptionalTint(mTorso.material);
+              rig.torso.material = cloneMaterialWithOptionalTint(mTorso.material, null, null, THREE);
               rig.torso.position.set(0.0, 0.96, 0.0);
             }
             if (mHead) {
               rig.head.geometry = mHead.geometry;
-              rig.head.material = cloneMaterialWithOptionalTint(mHead.material);
+              rig.head.material = cloneMaterialWithOptionalTint(mHead.material, null, null, THREE);
               rig.head.position.set(0.0, 1.60, 0.0);
             }
             if (mCape) {
               rig.cape.geometry = mCape.geometry;
-              rig.cape.material = cloneMaterialWithOptionalTint(mCape.material, rig.spec.capeHex, 'cape');
+              rig.cape.material = cloneMaterialWithOptionalTint(mCape.material, rig.spec.capeHex, 'cape', THREE);
               rig.cape.position.set(0.0, 1.50, 0.0);
             }
             if (mHalo) {
               rig.halo.geometry = mHalo.geometry;
-              rig.halo.material = cloneMaterialWithOptionalTint(mHalo.material);
+              rig.halo.material = cloneMaterialWithOptionalTint(mHalo.material, null, null, THREE);
               rig.halo.position.set(0.0, 1.80, 0.0);
               rig.halo.rotation.set(0, 0, 0);
             }
             if (mArmL) {
               rig.armL.geometry = mArmL.geometry;
-              rig.armL.material = cloneMaterialWithOptionalTint(mArmL.material);
+              rig.armL.material = cloneMaterialWithOptionalTint(mArmL.material, null, null, THREE);
               rig.armL.position.set(-0.31, 1.48, 0.0);
             }
             if (mArmR) {
               rig.armR.geometry = mArmR.geometry;
-              rig.armR.material = cloneMaterialWithOptionalTint(mArmR.material);
+              rig.armR.material = cloneMaterialWithOptionalTint(mArmR.material, null, null, THREE);
               rig.armR.position.set(0.31, 1.48, 0.0);
             }
             if (mLegL) {
               rig.legL.geometry = mLegL.geometry;
-              rig.legL.material = cloneMaterialWithOptionalTint(mLegL.material);
+              rig.legL.material = cloneMaterialWithOptionalTint(mLegL.material, null, null, THREE);
               rig.legL.position.set(-0.118, 0.92, 0.0);
             }
             if (mLegR) {
               rig.legR.geometry = mLegR.geometry;
-              rig.legR.material = cloneMaterialWithOptionalTint(mLegR.material);
+              rig.legR.material = cloneMaterialWithOptionalTint(mLegR.material, null, null, THREE);
               rig.legR.position.set(0.118, 0.92, 0.0);
             }
           }
@@ -1415,19 +1445,28 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     });
   }
 
-  function setNameplateMode(agentNumber, mode) {
+  function repaintNameplate(agentNumber, forceMode = null) {
     const entry = nameplateByNumber.get(agentNumber);
     const ag = agentByNumber.get(agentNumber);
-    if (!entry || !ag || entry.mode === mode) return;
-    entry.mode = mode;
+    if (!entry || !ag) return;
+    if (forceMode) entry.mode = forceMode;
+    entry.sprite.userData.name = ag.name;
+    entry.sprite.userData.worldCode = ag.worldCode;
     if (hasDom && entry.canvas && entry.tex) {
-      if (mode === 'talking' && entry.canvas.width < 512) {
+      if (entry.mode === 'talking' && entry.canvas.width < 512) {
         entry.canvas.width = 512;
         entry.canvas.height = 120;
       }
-      paintNameplateCanvas(entry.canvas, ag, mode);
+      paintNameplateCanvas(entry.canvas, ag, entry.mode);
       entry.tex.needsUpdate = true;
     }
+  }
+
+  function setNameplateMode(agentNumber, mode) {
+    const entry = nameplateByNumber.get(agentNumber);
+    if (!entry) return;
+    if (entry.mode === mode && mode !== 'talking') return;
+    repaintNameplate(agentNumber, mode);
   }
 
   // ==========================================================================
@@ -1442,28 +1481,29 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   historyBeamsGroup.name = 'W15_Exchange_History_Threads_12';
   talkGroup.add(historyBeamsGroup);
 
-  // Active Featured Conversation Beam (outer glow + core + 6 streaming packets + 2 floor rings + Chat Bubble)
+  // Active Featured Conversation Beam (thick radiant golden-cyan core + additive halo + 8 streaming packets + floor rings + Chat Bubble)
   const activeBeamCoreMat = new THREE.MeshBasicMaterial({
-    color: 0x62f4ff,
+    color: 0x7ef8ff,
     transparent: true,
-    opacity: 0.94,
+    opacity: 0.98,
     depthWrite: false,
   });
   const activeBeamHaloMat = new THREE.MeshBasicMaterial({
-    color: 0xf7cf6c,
+    color: 0xffd262,
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.56,
+    blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
   let activeBeamCoreMesh = null;
   let activeBeamHaloMesh = null;
   let activeCurve = null;
 
-  const packetGeo = new THREE.SphereGeometry(0.14, 10, 8);
-  const packetGoldMat = new THREE.MeshBasicMaterial({ color: 0xffe288 });
-  const packetCyanMat = new THREE.MeshBasicMaterial({ color: 0x54ecff });
+  const packetGeo = new THREE.SphereGeometry(0.20, 12, 10);
+  const packetGoldMat = new THREE.MeshBasicMaterial({ color: 0xffe896 });
+  const packetCyanMat = new THREE.MeshBasicMaterial({ color: 0x6ef6ff });
   const activePackets = [];
-  for (let p = 0; p < 6; p += 1) {
+  for (let p = 0; p < 8; p += 1) {
     const pk = new THREE.Mesh(packetGeo, p % 2 === 0 ? packetGoldMat : packetCyanMat);
     pk.visible = false;
     talkGroup.add(pk);
@@ -1471,9 +1511,9 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   }
 
   // Radiant pulsing floor rings under BOTH conversing agents
-  const floorRingGeo = new THREE.RingGeometry(0.72, 1.15, 32);
-  const floorRingFromMat = new THREE.MeshBasicMaterial({ color: 0xf5c864, transparent: true, opacity: 0.88, side: THREE.DoubleSide, depthWrite: false });
-  const floorRingToMat = new THREE.MeshBasicMaterial({ color: 0x54ecff, transparent: true, opacity: 0.88, side: THREE.DoubleSide, depthWrite: false });
+  const floorRingGeo = new THREE.RingGeometry(0.76, 1.32, 36);
+  const floorRingFromMat = new THREE.MeshBasicMaterial({ color: 0xf7cf66, transparent: true, opacity: 0.94, side: THREE.DoubleSide, depthWrite: false });
+  const floorRingToMat = new THREE.MeshBasicMaterial({ color: 0x62f4ff, transparent: true, opacity: 0.94, side: THREE.DoubleSide, depthWrite: false });
   const floorRingFrom = new THREE.Mesh(floorRingGeo, floorRingFromMat);
   const floorRingTo = new THREE.Mesh(floorRingGeo, floorRingToMat);
   floorRingFrom.rotation.x = -Math.PI * 0.5;
@@ -1544,12 +1584,12 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       if (dist < 0.25) continue;
 
       const mid = pA.clone().add(pB).multiplyScalar(0.5);
-      mid.y += Math.min(8.5, Math.max(2.2, dist * 0.24));
+      mid.y += Math.min(8.5, Math.max(2.4, dist * 0.24));
       const curve = new THREE.QuadraticBezierCurve3(pA, mid, pB);
-      const geo = new THREE.TubeGeometry(curve, 24, 0.045, 6, false);
-      const fade = Math.max(0.16, 0.54 - i * 0.036);
+      const geo = new THREE.TubeGeometry(curve, 24, 0.068, 6, false);
+      const fade = Math.max(0.22, 0.62 - i * 0.036);
       const mat = new THREE.MeshBasicMaterial({
-        color: i % 2 === 0 ? 0xf5c864 : 0x54ecff,
+        color: i % 2 === 0 ? 0xf7cf66 : 0x5ef2ff,
         transparent: true,
         opacity: fade,
         depthWrite: false,
@@ -1594,9 +1634,9 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
 
     activeCurve = new THREE.QuadraticBezierCurve3(pA, mid, pB);
 
-    activeBeamCoreMesh = new THREE.Mesh(new THREE.TubeGeometry(activeCurve, 36, 0.075, 8, false), activeBeamCoreMat);
+    activeBeamCoreMesh = new THREE.Mesh(new THREE.TubeGeometry(activeCurve, 40, 0.13, 10, false), activeBeamCoreMat);
     activeBeamCoreMesh.name = 'W15_Active_Conversation_Beam_Core';
-    activeBeamHaloMesh = new THREE.Mesh(new THREE.TubeGeometry(activeCurve, 36, 0.175, 8, false), activeBeamHaloMat);
+    activeBeamHaloMesh = new THREE.Mesh(new THREE.TubeGeometry(activeCurve, 40, 0.29, 10, false), activeBeamHaloMat);
     activeBeamHaloMesh.name = 'W15_Active_Conversation_Beam_Halo';
     talkGroup.add(activeBeamCoreMesh, activeBeamHaloMesh);
 
@@ -1651,22 +1691,25 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       return { ok: false, reason: 'AGENT_NUMBER_OUT_OF_RANGE' };
     }
 
-    // Update live names on agent metadata if server provided authoritative ones
-    if (target.fromName) sA.agent.name = target.fromName;
-    if (target.toName) sB.agent.name = target.toName;
+    // Update live names & worlds on agent metadata if server provided authoritative ones
+    if (target.fromName) sA.agent.name = String(target.fromName);
+    if (target.fromWorld) sA.agent.worldCode = String(target.fromWorld);
+    if (target.toName) sB.agent.name = String(target.toName);
+    if (target.toWorld) sB.agent.worldCode = String(target.toWorld);
 
     activeExchange = target;
     activeFromNum = fromNum;
     activeToNum = toNum;
 
-    // Position the active conversing pair cleanly in open sunlit sunset plaza facing each other!
+    // Position the active conversing pair cleanly in open sunlit south-central forum (z=21.6)
+    // in front of Solnik (z=15.6) & 6 Captains with zero obstruction!
     if (stageOnHeroPlaza) {
       const fromPos = sA.agent.isSolnik
-        ? { x: 0, y: 2.4, z: 8.5 }
-        : { x: -3.1, y: 2.4, z: 18.2 };
+        ? { x: 0, y: 2.4, z: 15.6 }
+        : { x: -3.2, y: 2.4, z: 21.6 };
       const toPos = sB.agent.isSolnik
-        ? { x: 0, y: 2.4, z: 8.5 }
-        : (sA.agent.isSolnik ? { x: 4.2, y: 2.4, z: 11.4 } : { x: 3.1, y: 2.4, z: 18.2 });
+        ? { x: 0, y: 2.4, z: 15.6 }
+        : (sA.agent.isSolnik ? { x: 4.2, y: 2.4, z: 18.8 } : { x: 3.2, y: 2.4, z: 21.6 });
 
       sA.overridePos = fromPos;
       sB.overridePos = toPos;
@@ -1684,8 +1727,9 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     sB.yaw = sB.overrideYaw;
     sA.isTalkingNow = true;
     sB.isTalkingNow = true;
-    setNameplateMode(fromNum, 'talking');
-    setNameplateMode(toNum, 'talking');
+    // Always force-repaint both lit nameplates so they match the live VPS Chat Bubble 100% verbatim!
+    repaintNameplate(fromNum, 'talking');
+    repaintNameplate(toNum, 'talking');
 
     rebuildActiveBeamGeometry();
     rebuildHistoryThreads();
@@ -1715,17 +1759,31 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     if (!Array.isArray(agentsList)) return;
     for (let i = 0; i < agentsList.length; i += 1) {
       const rec = agentsList[i];
-      const num = Number(rec && rec.agentNumber);
+      const num = Number(rec && (rec.agentNumber ?? rec.number));
       if (!Number.isFinite(num)) continue;
       const st = agentStates.get(num);
       if (!st) continue;
-      if (rec.name) st.agent.name = String(rec.name);
-      if (rec.role) st.agent.role = String(rec.role);
-      if (rec.worldCode) st.agent.worldCode = String(rec.worldCode);
+      let labelChanged = false;
+      if (rec.name && String(rec.name) !== st.agent.name) {
+        st.agent.name = String(rec.name);
+        labelChanged = true;
+      }
+      if (rec.role && String(rec.role) !== st.agent.role) {
+        st.agent.role = String(rec.role);
+        labelChanged = true;
+      }
+      if (rec.worldCode && String(rec.worldCode) !== st.agent.worldCode) {
+        st.agent.worldCode = String(rec.worldCode);
+        labelChanged = true;
+      }
       if (rec.activityState) st.agent.activityState = String(rec.activityState).toUpperCase();
       if (rec.workStationWorld) st.agent.workStationWorld = String(rec.workStationWorld);
       st.agent.partnerNumber = rec.partnerNumber ? Number(rec.partnerNumber) : null;
       if (rec.lastOutput) st.agent.lastOutput = String(rec.lastOutput);
+      // Rebuild nameplate CanvasTexture immediately so EVERY body nameplate matches live VPS verbatim!
+      if (labelChanged) {
+        repaintNameplate(num);
+      }
     }
   }
 
@@ -1734,6 +1792,24 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     const valid = exchangesList.filter((e) => e && typeof e.message === 'string' && e.message.trim().length > 0);
     if (valid.length === 0) return;
     recentExchanges = valid.slice(0, 24);
+    // Sync authoritative exchange sender/receiver names & worlds onto agent nameplates too
+    for (let i = 0; i < recentExchanges.length; i += 1) {
+      const ex = recentExchanges[i];
+      const fNum = Number(ex.fromNumber);
+      const tNum = Number(ex.toNumber);
+      const sA = agentStates.get(fNum);
+      if (sA && ((ex.fromName && sA.agent.name !== ex.fromName) || (ex.fromWorld && sA.agent.worldCode !== ex.fromWorld))) {
+        if (ex.fromName) sA.agent.name = String(ex.fromName);
+        if (ex.fromWorld) sA.agent.worldCode = String(ex.fromWorld);
+        repaintNameplate(fNum);
+      }
+      const sB = agentStates.get(tNum);
+      if (sB && ((ex.toName && sB.agent.name !== ex.toName) || (ex.toWorld && sB.agent.worldCode !== ex.toWorld))) {
+        if (ex.toName) sB.agent.name = String(ex.toName);
+        if (ex.toWorld) sB.agent.worldCode = String(ex.toWorld);
+        repaintNameplate(tNum);
+      }
+    }
     if (autoFocusLatest) {
       const keepId = activeExchange && recentExchanges.some((e) => e.exchangeId === activeExchange.exchangeId)
         ? activeExchange.exchangeId
