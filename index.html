@@ -217,6 +217,9 @@ import { buildAiCityW15 } from '/world/ai_city_w15_v11.mjs';
 import { TOWNS_29_MANIFEST, buildTownSceneV11 } from '/world/provadia_29_towns_world_v11.mjs';
 import { mountDoorCoinEntrance } from '/world/provadia_door_coin_31_v12.mjs';
 import { buildWorldWalkInHouseV12, buildProvadiaGateArchV12 } from '/world/provadia_29_walkin_interiors_v12.mjs';
+import { buildOneLandArchipelagoV13 } from '/world/one_land_archipelago_v13.mjs';
+import { buildOneLandAtmosphereV13, injectOneLandWalkingStyles } from '/world/one_land_atmosphere_v13.mjs';
+import { createOneLandWalkerV13 } from '/world/one_land_walker_v13.mjs';
 import { WORLDS_29_FULL_V12, getWorldFullV12, GLOBAL_FLOWS_V12, REAL_COIN_CANON_V12 } from '/lib/provadia_29_worlds_full_contents_v12.mjs';
 window.WORLDS_29_FULL_V12 = WORLDS_29_FULL_V12;
 
@@ -238,7 +241,7 @@ const gpuRendererStr = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.g
 
 const scene = new THREE.Scene();
 const interiorScene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.3, 1200);
+const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.3, 2600);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
@@ -266,6 +269,18 @@ const atlantisHoloScreen = holoScreens.createScreen({ kind: 'BLOCKCHAIN', title:
 atlantisHoloScreen.position.set(16, 2.3, 18);
 atlantisHoloScreen.rotation.y = -0.35;
 atlantisGroup.add(atlantisHoloScreen);
+// File 203 — ONE LAND: All 29 World Islands + 48 Walkable Bridges + Avatar Waterfalls & Endless Horizon around Atlantis!
+injectOneLandWalkingStyles();
+const oneLandArchipelago = buildOneLandArchipelagoV13(THREE, mats, {});
+const oneLandAtmosphere = buildOneLandAtmosphereV13(THREE, oneLandArchipelago.islands, oneLandArchipelago.bridges);
+atlantisGroup.add(oneLandArchipelago.group);
+atlantisGroup.add(oneLandAtmosphere.group);
+const oneLandWalker = createOneLandWalkerV13(THREE, camera, controls, oneLandArchipelago, {
+  onEnterHouse: (worldCode) => {
+    if (oneLandWalker.isWalking()) oneLandWalker.exitWalkMode();
+    enterWorldWalkIn(worldCode);
+  },
+});
 scene.add(atlantisGroup);
 
 let aureliaWorld = null;
@@ -1427,8 +1442,22 @@ document.querySelectorAll('button.tod').forEach((b) => { b.onclick = () => setTi
 document.querySelectorAll('button.cam').forEach((b) => { b.onclick = () => setCameraPreset(b.dataset.cam, true); });
 
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { drawer.classList.remove('open'); if (state.inInterior) exitGuildhallInterior(); }
-  if (state.inInterior && (e.key === 'w' || e.key === 'ArrowUp')) document.getElementById('btn-step-fwd').click();
+  if (e.key === 'Escape') {
+    if (oneLandWalker && oneLandWalker.isWalking()) { oneLandWalker.exitWalkMode(); return; }
+    drawer.classList.remove('open');
+    if (state.inInterior) exitGuildhallInterior();
+  }
+  if (state.inInterior && (e.key === 'w' || e.key === 'ArrowUp')) {
+    document.getElementById('btn-step-fwd').click();
+    return;
+  }
+  // Walking IS the travel: pressing W or ArrowUp in the Main City starts pure on-foot bridge walking automatically (zero menus!)
+  if (!state.inInterior && state.enteredFromLanding && state.displayedCityId === 'CITY_01_ATLANTIS'
+      && oneLandWalker && !oneLandWalker.isWalking()
+      && (e.key === 'w' || e.key === 'W' || e.key === 'ArrowUp')
+      && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) {
+    oneLandWalker.startWalkMode({ hideHud: true });
+  }
 });
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -1468,7 +1497,15 @@ function animate() {
     if (ci.holoRing) ci.holoRing.rotation.y += dt * 0.8;
     if (ci.sunDisk) ci.sunDisk.rotation.y += dt * 0.55;
   }
-  controls.update();
+  if (atlantisGroup.visible) {
+    if (oneLandArchipelago && oneLandArchipelago.update) oneLandArchipelago.update(dt, t, state.timeOfDay);
+    if (oneLandAtmosphere && oneLandAtmosphere.update) oneLandAtmosphere.update(dt, t, state.timeOfDay);
+  }
+  if (oneLandWalker && oneLandWalker.isWalking()) {
+    oneLandWalker.update(dt, t);
+  } else {
+    controls.update();
+  }
   renderer.render(state.inInterior ? interiorScene : scene, camera);
   if (!state.ready) {
     state.ready = true;

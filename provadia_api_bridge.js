@@ -1103,6 +1103,127 @@
       }, 200, mode));
     }
 
+    // 14. File 203 — Additive One Land 29-Island Archipelago & On-Foot Walk State (zero-404 offline fallback)
+    if (method === 'GET' && p === '/api/one-land/archipelago') {
+      var ol = window.PROVADIA_ONE_LAND;
+      var iCount = (ol && typeof ol.getIslandsCount === 'function') ? ol.getIslandsCount() : 29;
+      var bCount = (ol && typeof ol.getBridgesCount === 'function') ? ol.getBridgesCount() : 45;
+      return Promise.resolve(respond({
+        ok: true,
+        mode: 'ONE_LAND_29_ISLANDS',
+        transport: mode,
+        islandsCount: iCount,
+        totalNodesCount: 32,
+        bridgesCount: bCount,
+        connectedAll29: true,
+        mainCity: 'MAIN_CITY_ATLANTIS',
+        heroWalkRoute: ['MAIN_CITY_ATLANTIS', 'W02', 'W15'],
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/one-land/walk-state') {
+      var wCid = String(q.get('citizenId') || 'citizen_elena').trim() || 'citizen_elena';
+      if (!civ.oneLandWalkByCitizen) civ.oneLandWalkByCitizen = {};
+      var wRec = civ.oneLandWalkByCitizen[wCid] || {
+        citizenId: wCid,
+        visitedIslands: ['MAIN_CITY_ATLANTIS'],
+        bridgesCrossedCount: 0,
+        lastPosition: { x: 18, y: 2.2, z: -16 },
+        lastIslandCode: 'MAIN_CITY_ATLANTIS',
+        checkpointsCount: 0,
+        updatedAtUtc: null,
+      };
+      return Promise.resolve(respond(Object.assign({ ok: true, mode: mode }, wRec), 200, mode));
+    }
+    if (method === 'POST' && p === '/api/one-land/walk-checkpoint') {
+      var cpCid = String((body && body.citizenId) || 'citizen_elena').trim() || 'citizen_elena';
+      if (!civ.oneLandWalkByCitizen) civ.oneLandWalkByCitizen = {};
+      if (!civ.oneLandWalkByCitizen[cpCid]) {
+        civ.oneLandWalkByCitizen[cpCid] = {
+          citizenId: cpCid,
+          visitedIslands: ['MAIN_CITY_ATLANTIS'],
+          bridgesCrossedCount: 0,
+          lastPosition: { x: 18, y: 2.2, z: -16 },
+          lastIslandCode: 'MAIN_CITY_ATLANTIS',
+          lastBridgeId: null,
+          checkpointsCount: 0,
+          updatedAtUtc: null,
+        };
+      }
+      var curW = civ.oneLandWalkByCitizen[cpCid];
+      var zType = String((body && body.zoneType) || (body && body.bridgeId ? 'BRIDGE' : 'ISLAND')).toUpperCase();
+      var codeW = String((body && (body.islandCode || body.worldCode || body.zoneId || body.nodeId)) || '').trim().toUpperCase();
+      var brId = body && body.bridgeId ? String(body.bridgeId).trim().toUpperCase() : null;
+      var posW = body && (body.position || body.pos);
+      if (posW && typeof posW === 'object' && isFinite(Number(posW.x)) && isFinite(Number(posW.y)) && isFinite(Number(posW.z))) {
+        curW.lastPosition = { x: Number(posW.x), y: Number(posW.y), z: Number(posW.z) };
+      }
+      if (Array.isArray(body && body.visitedIslands)) {
+        body.visitedIslands.forEach(function (v) {
+          var vc = String(v || '').trim().toUpperCase();
+          if (vc && curW.visitedIslands.indexOf(vc) === -1) curW.visitedIslands.push(vc);
+        });
+      }
+      var isIsle = Boolean(codeW && zType !== 'BRIDGE');
+      var changedIsle = Boolean(isIsle && codeW !== curW.lastIslandCode);
+      if (isIsle) {
+        if (curW.visitedIslands.indexOf(codeW) === -1) curW.visitedIslands.push(codeW);
+        curW.lastIslandCode = codeW;
+      }
+      if ((body && body.crossedBridge === true) || (brId && brId !== curW.lastBridgeId) || (changedIsle && codeW !== 'MAIN_CITY_ATLANTIS')) {
+        curW.bridgesCrossedCount = (curW.bridgesCrossedCount || 0) + 1;
+      }
+      if (brId) curW.lastBridgeId = brId;
+      curW.checkpointsCount = (curW.checkpointsCount || 0) + 1;
+      curW.updatedAtUtc = new Date().toISOString();
+      saveCiv(civ);
+      return Promise.resolve(respond({
+        ok: true,
+        mode: mode,
+        persisted: true,
+        storage: 'LOCAL_BROWSER_FALLBACK',
+        walkState: curW,
+      }, 200, mode));
+    }
+
+    // 14b. File 204 — Additive 232-Agent 29-Island Archipelago Crew fallbacks (zero-404 when offline)
+    if (method === 'GET' && p === '/api/workforce/archipelago') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        totalAgents: 232,
+        islandsCovered: 29,
+        minPerIsland: 7,
+        maxPerIsland: 10,
+        totalIslandUpdates: 0,
+        islands: [],
+      }, 200, mode));
+    }
+    var islCrewMatch = p.match(/^\/api\/workforce\/island\/([A-Za-z0-9_]+)$/);
+    if (method === 'GET' && islCrewMatch) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        worldCode: islCrewMatch[1].toUpperCase(),
+        agents: [],
+        queue: [],
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/workforce/archipelago/cycle') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        totalAgents: 232,
+        islandsCovered: 29,
+        islands: [],
+      }, 200, mode));
+    }
+
     // Catch-all: NEVER return 404 or 503 on /api/* — always return honest HTTP 200 labeled fallback
     return Promise.resolve(respond({
       ok: false,

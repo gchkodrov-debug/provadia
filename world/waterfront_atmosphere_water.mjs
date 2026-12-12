@@ -1272,7 +1272,7 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
     fog: false,
   });
 
-  const skyMesh = new THREE.Mesh(new THREE.SphereGeometry(420, 48, 32), skyMat);
+  const skyMesh = new THREE.Mesh(new THREE.SphereGeometry(1800, 48, 32), skyMat);
   skyMesh.name = 'Waterfront_Sky_Dome';
   skyMesh.frustumCulled = false;
   skyMesh.renderOrder = -10;
@@ -1298,7 +1298,7 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
     uFogDensity: { value: presets.DAYLIGHT.fogDensity },
   };
 
-  const waterGeom = new THREE.PlaneGeometry(420, 420, 64, 64);
+  const waterGeom = new THREE.PlaneGeometry(2400, 2400, 128, 128);
   waterGeom.rotateX(-Math.PI * 0.5);
 
   const waterMat = new THREE.ShaderMaterial({
@@ -1886,7 +1886,7 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
     waterfalls.group.visible = isAtlantis;
     if (scene.fog) {
       const p = presets[currentMode] || presets.DAYLIGHT;
-      scene.fog.density = isAtlantis ? p.fogDensity : Math.min(p.fogDensity, 0.00075);
+      scene.fog.density = isAtlantis ? Math.min(p.fogDensity, 0.00058) : Math.min(p.fogDensity, 0.00065);
       if (!isAtlantis) {
         scene.fog.color.set(currentMode === 'NIGHT' ? '#0e1d36' : '#c8d8e8');
       } else {
