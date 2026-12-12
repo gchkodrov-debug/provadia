@@ -222,7 +222,7 @@
     var lastErr = null;
     for (var i = 0; i < candidates.length; i += 1) {
       try {
-        var cid = await rpcCall(candidates[i], 'eth_chainId', [], 4500);
+        var cid = await rpcCall(candidates[i], 'eth_chainId', [], 10000);
         if (String(cid).toLowerCase() === CHAIN_ID_HEX) {
           state.rpcUrl = candidates[i];
           return cid;
@@ -364,6 +364,12 @@
       state.pool = null;
     }
     updateTopbarBadge();
+    try {
+      var drw = document.getElementById('drawer');
+      if (drw && drw.classList.contains('open') && document.getElementById('id-btn-connect')) {
+        renderInvestDoorBody();
+      }
+    } catch (e2) { /* ignore */ }
     return state;
   }
 
