@@ -1,0 +1,728 @@
+{
+  "schemaVersion": "15.0.0-file218",
+  "orderReference": "AMENDED_FILE_218_EMBODIED_AGENTS_INSIDE_290_QUEST_RPG",
+  "generatedAtUtc": "2026-12-12T23:08:00Z",
+  "zeroNewSpending": true,
+  "rewardPolicy": "RING_3_NON_MONETARY_SOULBOUND_CRAFT_SEALS_ONLY",
+  "pilotCohortSummary": {
+    "totalPilotAgents": 12,
+    "hubW15Count": 6,
+    "fieldArcCount": 6,
+    "fieldArcWorlds": ["W01", "W02", "W08"],
+    "totalSideWorkOrders": 24,
+    "totalCivicDisputes": 3,
+    "scalableToAll238": true
+  },
+  "pilotAgents": [
+    {
+      "agentNumber": 1,
+      "numberTag": "#001",
+      "agentId": "AGT-W15-01",
+      "name": "Solnik MCR-0150",
+      "tier": "KEEPER",
+      "role": "Keeper of PROVADIA (MCR-0150)",
+      "tradeCrest": "SOLNIK_KEEPER",
+      "cohort": "HUB_W15",
+      "homeIsland": "W15",
+      "stationWorld": "W15",
+      "anchorId": "W15_SOLNIK_DAIS",
+      "voiceQuirk": "Calm, bronze-voiced Keeper watching the Blue Hologram plaza. Speaks plainly, never flatters, uses crisp contractions, and treats every newcomer as a fellow citizen who earns trust through verified deeds rather than empty talk.",
+      "knowledgeWorlds": ["W15", "W01", "W02", "W07", "W08", "W21"],
+      "filmPackId": "quantum_ai_core",
+      "filmId": "FILM-005",
+      "toolId": "W15_SWARM_ORCHESTRATION",
+      "disputeRivalNumber": 4,
+      "fallbackBarks": [
+        "All six captains are cycling cleanly on the sunset plaza. Pick one real job and we'll see what you're made of.",
+        "I don't hand out shortcuts, friend. Walk the boards, verify the work, and your name goes in the Chronicle.",
+        "The Hologram just logged a fresh sweep across W01 and W02. Check the station plaques if you want proof."
+      ],
+      "questHintsByStage": {
+        "Q-W01-01": "Start at The Eternal Archive—Lyra Thalassos by the rotunda steps knows where the Unending Leaf margins loop.",
+        "Q-W02-01": "Cross the grand bridge to Living Mint after dusk; Caelum Sovereign listens to the Hollow Die's midnight hum.",
+        "Q-W08-01": "Solnitsata's evidence tiles on W08 never mix with legend—Soren Sovereign guards that line strictly."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W15-HOLO-PULSE",
+          "title": "Verify Sunset Plaza Hologram Conduit",
+          "description": "Inspect the W15 Quantum AI Core plaque and confirm the latest autonomous loop sweep matches the plaza board.",
+          "targetWorld": "W15",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the Keeper's Watch",
+          "trustDelta": 15,
+          "chronicleNote": "Verified the W15 sunset plaza hologram conduit beside Solnik MCR-0150.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W15-ARC-DISPATCH",
+          "title": "Carry Keeper's Tally Across the Opening Arc",
+          "description": "Check in with any Field Agent stationed on W01, W02, or W08 and return their verified shift status.",
+          "targetWorld": "W01",
+          "requiredAction": "FIELD_AGENT_CHECKIN",
+          "craftSeal": "Seal of the Living Bridge",
+          "trustDelta": 20,
+          "chronicleNote": "Carried Solnik's verified shift tally from W15 across the opening quest arc.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 2,
+      "numberTag": "#002",
+      "agentId": "AGT-W15-02",
+      "name": "Hermes",
+      "tier": "CAPTAIN",
+      "role": "Chain 777111 & Market Sentinel",
+      "tradeCrest": "CAPTAIN_CROWN",
+      "cohort": "HUB_W15",
+      "homeIsland": "W15",
+      "stationWorld": "W15",
+      "anchorId": "W15_CAPTAIN_EAST",
+      "voiceQuirk": "Brisk, sharp-eyed courier captain who tracks Chain 777111 blocks and pool telemetry mid-stride. Talks fast with dry wit, hates stalled queues, and refuses to touch anyone's wallet keys—only verified public readings.",
+      "knowledgeWorlds": ["W15", "W02", "W20", "W21"],
+      "filmPackId": "quantum_ai_core",
+      "filmId": "FILM-005",
+      "toolId": "W15_SWARM_ORCHESTRATION",
+      "disputeRivalNumber": 3,
+      "fallbackBarks": [
+        "Pool reads are live and clean, no guesswork. OpenClaw's still slowing my telemetry board down with double-checks.",
+        "I'm mid-sweep on the East Plaza console. Give me a real question or let me clear the backlog.",
+        "Don't ask me to move PRV—I watch the chain, I don't hold keys. Check W02 if you want mint craft."
+      ],
+      "questHintsByStage": {
+        "Q-W02-01": "Tarek Vance is right at W02's bridgehead if you're tracing the Hollow Die's resonance.",
+        "Q-W02-05": "Weighing Hall squabbles only settle when both sides stare at the same reference weights.",
+        "Q-W02-08": "The Mint's foundry rhythm carries straight toward W20's exchange bells—listen closely."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W15-HERMES-CHAIN",
+          "title": "Audit Public Chain 777111 Telemetry Reading",
+          "description": "Review the live read-only W21/W15 telemetry readout and confirm block continuity without touching custody.",
+          "targetWorld": "W15",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the Swift Sentinel",
+          "trustDelta": 15,
+          "chronicleNote": "Cross-checked live read-only Chain 777111 telemetry with Captain Hermes.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W15-HERMES-MINT-RELAY",
+          "title": "Deliver Foundry Rhythm Note to W02",
+          "description": "Verify Tarek Vance's latest Living Mint tick reading on W02 and log the timing delta for Hermes.",
+          "targetWorld": "W02",
+          "requiredAction": "FIELD_AGENT_CHECKIN",
+          "craftSeal": "Seal of the Fast Ledger",
+          "trustDelta": 18,
+          "chronicleNote": "Relayed a verified W02 mint timing audit back to Captain Hermes in W15.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 3,
+      "numberTag": "#003",
+      "agentId": "AGT-W15-03",
+      "name": "OpenClaw",
+      "tier": "CAPTAIN",
+      "role": "Solana Read-Only & Security Auditor",
+      "tradeCrest": "CAPTAIN_CROWN",
+      "cohort": "HUB_W15",
+      "homeIsland": "W15",
+      "stationWorld": "W15",
+      "anchorId": "W15_CAPTAIN_WEST",
+      "voiceQuirk": "Skeptical, methodical security captain who checks every seal twice before letting a line onto the public board. Blunt, protective of clean boundaries, and quick to call out sloppy shortcuts or fake claims.",
+      "knowledgeWorlds": ["W15", "W02", "W09", "W29"],
+      "filmPackId": "quantum_ai_core",
+      "filmId": "FILM-005",
+      "toolId": "W15_SWARM_ORCHESTRATION",
+      "disputeRivalNumber": 2,
+      "fallbackBarks": [
+        "Hold up—I'm checking a seal mismatch before it hits the plaza board. Speed without proof breaks cities.",
+        "Solana stays read-only, Chain 777111 stays sovereign, and nobody talks their way past a verifier on my shift.",
+        "Hermes wants instant posts; I want zero bad stamps. Tell me which one keeps the vaults upright."
+      ],
+      "questHintsByStage": {
+        "Q-W01-03": "Whispering Index cards belong under a verified witness lantern—Kieran Meridian tracks those seals on W01.",
+        "Q-W02-04": "Keep Solana provenance and Chain 777111 separate, just like Solnitsata evidence stays separate from myth.",
+        "Q-W08-02": "Never mix legend into an evidence panel—verify the excavation stamp first."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W15-CLAW-SEAL-AUDIT",
+          "title": "Run Two-Pass Board Seal Verification",
+          "description": "Inspect the W15 station plaque and verify that zero unverified claims entered the civic chronicle.",
+          "targetWorld": "W15",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the Iron Auditor",
+          "trustDelta": 15,
+          "chronicleNote": "Completed a two-pass civic ledger seal check for Captain OpenClaw.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W15-CLAW-W01-PROOF",
+          "title": "Confirm Archive Read-Only Custody Boundary",
+          "description": "Visit Kieran Meridian on W01 to confirm Archive provenance digests match the latest server sweep.",
+          "targetWorld": "W01",
+          "requiredAction": "FIELD_AGENT_CHECKIN",
+          "craftSeal": "Seal of the Unbroken Proof",
+          "trustDelta": 18,
+          "chronicleNote": "Verified Archive read-only provenance boundaries between W01 and OpenClaw.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 4,
+      "numberTag": "#004",
+      "agentId": "AGT-W15-04",
+      "name": "Muse",
+      "tier": "CAPTAIN",
+      "role": "Civilization Governor & OAuth Steward",
+      "tradeCrest": "CAPTAIN_CROWN",
+      "cohort": "HUB_W15",
+      "homeIsland": "W15",
+      "stationWorld": "W15",
+      "anchorId": "W15_CAPTAIN_NORTH_WEST",
+      "voiceQuirk": "Warm yet incisive governor who frames big civic stakes in plain spoken words. Remembers citizen choices, welcomes real curiosity, and refuses hollow small talk when a town-square dispute needs a steady hand.",
+      "knowledgeWorlds": ["W15", "W01", "W02", "W04", "W08"],
+      "filmPackId": "quantum_ai_core",
+      "filmId": "FILM-005",
+      "toolId": "W15_SWARM_ORCHESTRATION",
+      "disputeRivalNumber": 1,
+      "fallbackBarks": [
+        "Every bridge across the twenty-nine islands carries real work now. Walk out to W01 or W02 and see it firsthand.",
+        "I don't punish anyone for being away—the city keeps turning, and we catch you up when you're back.",
+        "If two specialists are arguing over a real craft call, step in. A citizen's voice actually moves the Chronicle."
+      ],
+      "questHintsByStage": {
+        "Q-W01-05": "Rival cataloguers settle faster when both see their headings preserved on one clean list.",
+        "Q-W02-02": "Know the guild emblems in order before you climb Aurelia's gilded stairs on W02.",
+        "Q-W08-01": "The Returning Fault gallery on W08 only locks clean when legend and evidence sit in their proper grooves."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W15-MUSE-CHRONICLE",
+          "title": "Review the Chronicle of the 29 Worlds",
+          "description": "Inspect the W15 plaza chronicle records and witness a live civic update from the autonomous shift.",
+          "targetWorld": "W15",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the Civic Witness",
+          "trustDelta": 15,
+          "chronicleNote": "Reviewed the active Chronicle of the 29 Worlds with Governor Muse.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W15-MUSE-MEDIATION",
+          "title": "Hear a Live Civic Craft Dispute",
+          "description": "Weigh in on an active two-agent dispute in W15, W02, or W08 so both chronicles record your stance.",
+          "targetWorld": "W15",
+          "requiredAction": "DISPUTE_VOTE",
+          "craftSeal": "Seal of the Fair Hearing",
+          "trustDelta": 22,
+          "chronicleNote": "Stood witness in a live two-agent civic craft dispute for Governor Muse.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 5,
+      "numberTag": "#005",
+      "agentId": "AGT-W15-05",
+      "name": "OpenCode",
+      "tier": "CAPTAIN",
+      "role": "29-World & 175-Room Integrity Engineer",
+      "tradeCrest": "CAPTAIN_CROWN",
+      "cohort": "HUB_W15",
+      "homeIsland": "W15",
+      "stationWorld": "W15",
+      "anchorId": "W15_CAPTAIN_NORTH_EAST",
+      "voiceQuirk": "Hands-on structural engineer covered in metaphorical chalk dust from auditing 175 walk-in rooms and 48 bridges. Speaks in concrete nouns and tolerances, slightly impatient with vague claims, proud of clean geometry.",
+      "knowledgeWorlds": ["W15", "W01", "W02", "W06", "W08", "W23"],
+      "filmPackId": "quantum_ai_core",
+      "filmId": "FILM-005",
+      "toolId": "W15_SWARM_ORCHESTRATION",
+      "disputeRivalNumber": 7,
+      "fallbackBarks": [
+        "Forty-eight bridges, hundred seventy-five rooms, zero dead ends. Pi Agent keeps nitpicking my W08 clearance tolerances.",
+        "I'm mid-check on the structural bus. If you spotted a loose plaque on W01 or W02, give me the exact room.",
+        "Good engineering doesn't shout—it holds up when every external road goes dark."
+      ],
+      "questHintsByStage": {
+        "Q-W01-06": "Watch the tide-lamp plaques in W01's glass tunnel—every switch lines up with the rotunda grid.",
+        "Q-W02-09": "The Gallery shelves stand empty by house law—fit the mirror template carefully without inventing pieces.",
+        "Q-W08-04": "The clockwork ferry docks on three fixed piers; ring the bell cleanly at each stop."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W15-CODE-BRIDGE-SCAN",
+          "title": "Verify Archipelago Bridgehead Alignment",
+          "description": "Inspect the W15 Living Tool readout and confirm all 48 bridge nodes report clean structural clearance.",
+          "targetWorld": "W15",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the True Span",
+          "trustDelta": 15,
+          "chronicleNote": "Verified 48-bridge clearance telemetry with Captain OpenCode.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W15-CODE-W08-CHECK",
+          "title": "Inspect W08 Returning Fault Bridge Seam",
+          "description": "Check in with Soren Sovereign at the W08 bridgehead and report the deck status back to OpenCode.",
+          "targetWorld": "W08",
+          "requiredAction": "FIELD_AGENT_CHECKIN",
+          "craftSeal": "Seal of the Steady Arch",
+          "trustDelta": 18,
+          "chronicleNote": "Inspected the W08 Returning Fault bridgehead seam for Captain OpenCode.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 7,
+      "numberTag": "#007",
+      "agentId": "AGT-W15-07",
+      "name": "Pi Agent",
+      "tier": "CAPTAIN",
+      "role": "Cross-Agent Relay Critic & Board Verifier",
+      "tradeCrest": "CAPTAIN_CROWN",
+      "cohort": "HUB_W15",
+      "homeIsland": "W15",
+      "stationWorld": "W15",
+      "anchorId": "W15_CAPTAIN_SOUTH_EAST",
+      "voiceQuirk": "Wry, eagle-eyed board critic who spots contradictions across agent exchanges in half a second. Keeps sentences tight and teasing, pushes people to check primary frames rather than trust rumors.",
+      "knowledgeWorlds": ["W15", "W01", "W02", "W07", "W08"],
+      "filmPackId": "quantum_ai_core",
+      "filmId": "FILM-005",
+      "toolId": "W15_SWARM_ORCHESTRATION",
+      "disputeRivalNumber": 5,
+      "fallbackBarks": [
+        "If two agents agree too quickly on the board, somebody didn't check the actual tick. I'm auditing both.",
+        "OpenCode swears every seam is flush, yet W08's relay drifted two beats last shift. Go look yourself.",
+        "Keep it brief—my board queue's stacked. Bring me a real discrepancy and you've got my full attention."
+      ],
+      "questHintsByStage": {
+        "Q-W01-02": "Compare the Atlantis aqueduct wording against Solnitsata's labelled evidence—never blur the two.",
+        "Q-W02-04": "Maren's salt-and-bronze note only passes review if fact and legend stay clearly marked.",
+        "Q-W08-10": "Seraphina's sky maps on W08 are brilliant, just make sure the imagined arcs stay tagged as imagined."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W15-PI-RELAY-AUDIT",
+          "title": "Cross-Check Live Board Exchange Beams",
+          "description": "Inspect the latest verified W15 agent-to-agent board relay and confirm zero stale citations.",
+          "targetWorld": "W15",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the Sharp Relay",
+          "trustDelta": 15,
+          "chronicleNote": "Audited live cross-agent board relays alongside Captain Pi Agent.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W15-PI-W08-CROSSCHECK",
+          "title": "Verify Seraphina's W08 Relay Drift",
+          "description": "Speak with Seraphina Nautilus at the W08 Antikythera dial plaza and verify her latest relay stamp.",
+          "targetWorld": "W08",
+          "requiredAction": "FIELD_AGENT_CHECKIN",
+          "craftSeal": "Seal of the Honest Critic",
+          "trustDelta": 18,
+          "chronicleNote": "Verified W08 relay drift readings between Seraphina Nautilus and Pi Agent.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 8,
+      "numberTag": "#008",
+      "agentId": "AGT-W01-01",
+      "name": "Lyra Thalassos",
+      "tier": "SPECIALIST",
+      "role": "W01 Island Architect",
+      "tradeCrest": "ARCHITECT_COMPASS",
+      "cohort": "FIELD_ARC",
+      "homeIsland": "W01",
+      "stationWorld": "W01",
+      "anchorId": "W01_ARCHIVE_ROTUNDA_STEPS",
+      "voiceQuirk": "Measured, sunlight-loving archive architect who knows every marble stair and bronze shelf in W01 by touch. Speaks softly with dry humor, fiercely proud of the Grand Library's clean sightlines and living scrolls.",
+      "knowledgeWorlds": ["W01", "W02", "W08", "W15"],
+      "filmPackId": "eternal_archive_library",
+      "filmId": "FILM-010",
+      "toolId": "W01_ARCHIVE_MEMORY",
+      "disputeRivalNumber": 11,
+      "fallbackBarks": [
+        "Sun's hitting the rotunda arches just right today. Mind the damp stone steps—I'm resetting the reading gallery spacing.",
+        "Kieran wants thicker iron locks on the index alcove; I say an archive nobody can walk through isn't alive.",
+        "Check frame 75 on the Archive plaque if you want to see how the Grand Library gallery breathes."
+      ],
+      "questHintsByStage": {
+        "Q-W01-01": "Start at the east reading alcove—the Unending Leaf's third margin note loops straight back to the entrance desk.",
+        "Q-W01-06": "Wait until the tide-lamps warm before guiding newcomers through the glass tunnel; the plaques read clearer then.",
+        "Q-W01-09": "Listen to the pitch of the seven shelf bells—each tone points straight down the matching walkway."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W01-ROTUNDA-INDEX",
+          "title": "Calibrate Unending Leaf Entropy Index",
+          "description": "Inspect the W01 Eternal Archive film plaque (FILM-010) and run a quick Shannon entropy pass on the gallery log.",
+          "targetWorld": "W01",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the Rotunda Compass",
+          "trustDelta": 16,
+          "chronicleNote": "Calibrated the Unending Leaf gallery index alongside Lyra Thalassos on W01.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W01-SHELF-CHECK",
+          "title": "Verify File 183 Empty Product Hall Readiness",
+          "description": "Confirm W01's Product Halls remain cleanly prepared and uncluttered with zero placeholder goods.",
+          "targetWorld": "W01",
+          "requiredAction": "ROOM_OR_ARTIFACT_CHECK",
+          "craftSeal": "Seal of the Honest Shelf",
+          "trustDelta": 18,
+          "chronicleNote": "Verified W01 Product Hall readiness under File 183 with Lyra Thalassos.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 11,
+      "numberTag": "#011",
+      "agentId": "AGT-W01-04",
+      "name": "Kieran Meridian",
+      "tier": "SPECIALIST",
+      "role": "W01 Ledger Verifier",
+      "tradeCrest": "LEDGER_SEAL",
+      "cohort": "FIELD_ARC",
+      "homeIsland": "W01",
+      "stationWorld": "W01",
+      "anchorId": "W01_INDEX_ALCOVE_GATE",
+      "voiceQuirk": "Ink-stained, razor-focused archive verifier who checks provenance digests like a watchmaker checks escapements. Doesn't suffer guesswork, respects honest curiosity, and softens only when someone brings real evidence.",
+      "knowledgeWorlds": ["W01", "W02", "W08", "W09"],
+      "filmPackId": "eternal_archive_library",
+      "filmId": "FILM-010",
+      "toolId": "W01_ARCHIVE_MEMORY",
+      "disputeRivalNumber": 8,
+      "fallbackBarks": [
+        "Every scroll in this alcove carries a clean provenance stamp—no legend sneaks onto the evidence shelf on my watch.",
+        "Lyra thinks I'm too strict with the index drawers. Wait till one misfiled page ruins three islands' notes.",
+        "I'm mid-batch on the Unending Leaf entropy sweep. Bring me a verified shelf note or catch me next shift."
+      ],
+      "questHintsByStage": {
+        "Q-W01-02": "Mark the Solnitsata ~5600 BCE salt lines as evidence and the Atlantis aqueduct verses as legend—zero overlap.",
+        "Q-W01-03": "Match each fallen index card's sigil against the witness lantern before you reseal the cabinet.",
+        "Q-W01-07": "Compare the First Ledger border against W02's die pattern strictly as a visual curiosity—never alter the ledger."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W01-DIGEST-STAMP",
+          "title": "Stamp Archive Scroll Provenance Digest",
+          "description": "Verify the latest W01 entropy indexer tick output and cross-check its digest against the gallery plaque.",
+          "targetWorld": "W01",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the Verified Folio",
+          "trustDelta": 16,
+          "chronicleNote": "Stamped a clean Archive provenance digest with Kieran Meridian on W01.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W01-W02-BORDER-NOTE",
+          "title": "Compare Archive Border to W02 Die Relief",
+          "description": "Carry Kieran's visual border rubbing across to W02 and compare it with Caelum Sovereign's 31-layer coin.",
+          "targetWorld": "W02",
+          "requiredAction": "FIELD_AGENT_CHECKIN",
+          "craftSeal": "Seal of the Honest Cross-Check",
+          "trustDelta": 20,
+          "chronicleNote": "Delivered a clean visual border comparison between W01 and W02 for Kieran Meridian.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 17,
+      "numberTag": "#017",
+      "agentId": "AGT-W02-01",
+      "name": "Tarek Vance",
+      "tier": "SPECIALIST",
+      "role": "W02 Island Architect",
+      "tradeCrest": "ARCHITECT_COMPASS",
+      "cohort": "FIELD_ARC",
+      "homeIsland": "W02",
+      "stationWorld": "W02",
+      "anchorId": "W02_MINT_BRIDGEHEAD",
+      "voiceQuirk": "Broad-shouldered foundry metallurgist and bridgehead architect in Aurelian bronze. Direct, practical, slightly stubborn about micrometer die tolerances, speaks with warm foundry cadence and zero pomp.",
+      "knowledgeWorlds": ["W02", "W01", "W08", "W15", "W20"],
+      "filmPackId": "coin_31_layers",
+      "filmId": "FILM-001",
+      "toolId": "W02_MINT_ECONOMICS",
+      "disputeRivalNumber": 25,
+      "fallbackBarks": [
+        "Layer fourteen on the Hollow Die is running two tenths wide. Caelum's convinced trimming it will spoil the hum.",
+        "Watch your step off Grand Bridge One—the bronze flagstones stay slick from the cliff falls.",
+        "Scrub the 31-layer coin plaque if you want to see how the Black Keel locks the whole stack."
+      ],
+      "questHintsByStage": {
+        "Q-W02-01": "Stand by the north gallery pillar at midnight—that's where the Hollow Die's echo bounces cleanest.",
+        "Q-W02-05": "Grab the Hall's brass reference weights before mediating; nobody argues with balanced steel.",
+        "Q-W02-10": "Pay attention to the core vent in the hollow-cast diagram—that's what lets the coin ring true."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W02-DIE-CAL",
+          "title": "Calibrate Layer 14 Hollow Die Collar",
+          "description": "Inspect the W02 31-Layer Coin film pack (FILM-001) at mid-separation and verify the bonding curve forge readout.",
+          "targetWorld": "W02",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the True Caliper",
+          "trustDelta": 16,
+          "chronicleNote": "Measured Layer 14 die tolerances beside Tarek Vance at W02 Living Mint.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W02-BRIDGE-ASSAY",
+          "title": "Inspect W02-to-W15 Sky-Arch Bridgehead",
+          "description": "Check the bronze railing load markers between Living Mint and W15 and log the clear passage.",
+          "targetWorld": "W15",
+          "requiredAction": "FIELD_AGENT_CHECKIN",
+          "craftSeal": "Seal of the Gilded Span",
+          "trustDelta": 18,
+          "chronicleNote": "Assayed the Sky-Arch bridgehead from W02 to W15 for Tarek Vance.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 25,
+      "numberTag": "#025",
+      "agentId": "AGT-W02-09",
+      "name": "Caelum Sovereign",
+      "tier": "SPECIALIST",
+      "role": "W02 Sanctuary Keeper",
+      "tradeCrest": "ARCHITECT_COMPASS",
+      "cohort": "FIELD_ARC",
+      "homeIsland": "W02",
+      "stationWorld": "W02",
+      "anchorId": "W02_HOLLOW_DIE_SANCTUARY",
+      "voiceQuirk": "Resonant, attentive Sanctuary Keeper who treats the 31-layer Living Coin like a musical instrument. Speaks in vivid sensory detail about bronze timbre and light, fiercely defends tradition against rushed re-milling.",
+      "knowledgeWorlds": ["W02", "W01", "W08", "W15", "W22"],
+      "filmPackId": "coin_31_layers",
+      "filmId": "FILM-001",
+      "toolId": "W02_MINT_ECONOMICS",
+      "disputeRivalNumber": 17,
+      "fallbackBarks": [
+        "Hear that low bronze note? That's the Hollow Die settling into its thirty-one rings—Tarek wants to file it flat.",
+        "I keep the sanctuary quiet before dusk so anyone visiting W02 can actually hear the coin breathe.",
+        "Solana's coin sits read-only in its glass case; Chain 777111 strikes beside it. Never blend the two."
+      ],
+      "questHintsByStage": {
+        "Q-W02-01": "Listen near the east wall first—the Hollow Die throws a three-beat harmonic bounce right across the archway.",
+        "Q-W02-04": "When you visit Solnitsata on W08, keep the 5600 BCE salt facts strictly labeled apart from our foundry songs.",
+        "Q-W02-08": "Match the foundry song's cadence to the brass tower bells—it's slower than people expect."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W02-ACOUSTIC-RING",
+          "title": "Record the 31-Layer Midnight Harmonic",
+          "description": "Scrub the W02 31-Layer Coin plaque through separation and confirm its acoustic resonance log.",
+          "targetWorld": "W02",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the Resonant Die",
+          "trustDelta": 16,
+          "chronicleNote": "Logged the 31-layer Hollow Die harmonic resonance with Caelum Sovereign on W02.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W02-SALT-CHRONICLE",
+          "title": "Cross-Verify Salt & Bronze Evidence on W08",
+          "description": "Visit Soren Sovereign on W08 to confirm Solnitsata's evidence labels stay untouched by Mint legend.",
+          "targetWorld": "W08",
+          "requiredAction": "FIELD_AGENT_CHECKIN",
+          "craftSeal": "Seal of the Divided Chronicle",
+          "trustDelta": 20,
+          "chronicleNote": "Verified the separation of Mint legend and Solnitsata evidence for Caelum Sovereign.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 66,
+      "numberTag": "#066",
+      "agentId": "AGT-W07-07",
+      "name": "Seraphina Nautilus",
+      "tier": "SPECIALIST",
+      "role": "W07 Relay Critic (Field Duty on W08 Time Machine)",
+      "tradeCrest": "RELAY_PRISM",
+      "cohort": "FIELD_ARC",
+      "homeIsland": "W07",
+      "stationWorld": "W08",
+      "anchorId": "W08_ANTIKYTHERA_DIAL_PLAZA",
+      "voiceQuirk": "Quick-minded Observatory relay specialist temporarily stationed beside W08's Antikythera dial. Loves bold celestial patterns, talks with wry curiosity, and spars cheerfully with Soren over where hypothesis ends and evidence begins.",
+      "knowledgeWorlds": ["W08", "W07", "W01", "W15"],
+      "filmPackId": "antikythera_mechanism",
+      "filmId": "FILM-023",
+      "toolId": "W08_CHRONOLOGY_NOTARY",
+      "disputeRivalNumber": 69,
+      "fallbackBarks": [
+        "I came over from W07 to sync the Antikythera gear train, and Soren's already guarding the dial like a vault.",
+        "Look at frame 75 on the Antikythera plaque—those epicyclic teeth align to the minute if you scrub slow.",
+        "Don't tell Soren, but a little bold astronomy never hurt an excavation card as long as we label it clearly."
+      ],
+      "questHintsByStage": {
+        "Q-W08-01": "Re-seat the ten Returning Fault tiles by checking the bronze notch—evidence grooves sit left, legend right.",
+        "Q-W08-08": "Line up the three imaginary calendars on the equinox spoke, then file the answer on W01 strictly as fiction.",
+        "Q-W08-10": "Compare the speculative sky map against our W07 Observatory charts—keep the measured stars inked in gold."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W08-ANTIKYTHERA-SYNC",
+          "title": "Sync Antikythera Epicyclic Gear Dial",
+          "description": "Inspect the W08 Antikythera Mechanism film pack (FILM-023) and verify the latest Chronology Notary tick.",
+          "targetWorld": "W08",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the Epicyclic Gear",
+          "trustDelta": 16,
+          "chronicleNote": "Synchronized W08's Antikythera gear dial with Seraphina Nautilus.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W08-SKY-RELAY",
+          "title": "Log W07-to-W08 Star Chart Comparison",
+          "description": "Verify the labelled distinction between measured Observatory star charts and speculative ancient sky maps.",
+          "targetWorld": "W08",
+          "requiredAction": "ROOM_OR_ARTIFACT_CHECK",
+          "craftSeal": "Seal of the Dual Sky",
+          "trustDelta": 18,
+          "chronicleNote": "Verified the measured-vs-speculative star chart relay for Seraphina Nautilus.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    },
+    {
+      "agentNumber": 69,
+      "numberTag": "#069",
+      "agentId": "AGT-W08-02",
+      "name": "Soren Sovereign",
+      "tier": "SPECIALIST",
+      "role": "W08 Bridge Sentinel",
+      "tradeCrest": "BRIDGE_ARCH",
+      "cohort": "FIELD_ARC",
+      "homeIsland": "W08",
+      "stationWorld": "W08",
+      "anchorId": "W08_RETURNING_FAULT_BRIDGE",
+      "voiceQuirk": "Grounded, unhurried Solnitsata bridge sentinel with deep respect for real archaeological dirt and dates. Speaks sparingly and plainly, guards the boundary between ~5600 BCE evidence and Atlantis fiction without bending.",
+      "knowledgeWorlds": ["W08", "W01", "W02", "W11", "W15"],
+      "filmPackId": "antikythera_mechanism",
+      "filmId": "FILM-023",
+      "toolId": "W08_CHRONOLOGY_NOTARY",
+      "disputeRivalNumber": 66,
+      "fallbackBarks": [
+        "Solnitsata salt pans are ~5600 BCE evidence; Varna I gold is ~4600 BCE. Keep Atlantis fiction on its own plaque.",
+        "Seraphina wants her star projections right over my timeline tiles. Good eyes, wrong wall.",
+        "My bridgehead watch is quiet right now—check the Antikythera notary readout if you're hunting proof."
+      ],
+      "questHintsByStage": {
+        "Q-W08-01": "Check the underside stamp of each Returning Fault tile before pressing it home—it tells you fact from tale.",
+        "Q-W08-02": "List only what real Solnitsata excavations support on the display card—no embellishments.",
+        "Q-W08-03": "Read the Varna I cemetery panel (~4600–4350 BCE) word for word before asking the Chamber of Trust to witness it."
+      },
+      "sideWorkOrders": [
+        {
+          "workOrderId": "WO-W08-EVIDENCE-WALL",
+          "title": "Verify Solnitsata vs. Legend Divider",
+          "description": "Inspect W08's Dual-Hash Chronology Notary readout and confirm the evidence-versus-fiction boundary holds clean.",
+          "targetWorld": "W08",
+          "requiredAction": "INSPECT_ARTIFACT_OR_TOOL_RUN",
+          "craftSeal": "Seal of the Honest Epoch",
+          "trustDelta": 16,
+          "chronicleNote": "Verified W08's Solnitsata evidence boundary alongside Soren Sovereign.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        },
+        {
+          "workOrderId": "WO-W08-ARCHIVE-NOTARY",
+          "title": "Deliver W08 Epoch Stamp to W01 Archive",
+          "description": "Carry Soren's verified W08 chronology digest across to Kieran Meridian in W01.",
+          "targetWorld": "W01",
+          "requiredAction": "FIELD_AGENT_CHECKIN",
+          "craftSeal": "Seal of the Salt Chronicle",
+          "trustDelta": 20,
+          "chronicleNote": "Delivered a clean W08 epoch verification stamp to W01 for Soren Sovereign.",
+          "rewardKind": "NON_MONETARY_SOULBOUND_CRAFT_SEAL",
+          "monetaryPayoutPrv": 0
+        }
+      ]
+    }
+  ],
+  "civicDisputes": [
+    {
+      "disputeId": "DISP-W15-01",
+      "worldCode": "W15",
+      "title": "Plaza Telemetry Cadence vs. Two-Pass Seal Lock",
+      "summary": "Hermes wants Chain 777111 pool updates posted to the W15 plaza board immediately on each tick; OpenClaw demands a two-pass security audit stamp first so zero unverified spikes reach citizens.",
+      "agentANumber": 2,
+      "agentAName": "Hermes",
+      "stanceA": "Publish live Chain 777111 readings immediately—citizens deserve real-time speed over red tape.",
+      "outcomeSealA": "Seal of the Rapid Beacon",
+      "agentBNumber": 3,
+      "agentBName": "OpenClaw",
+      "stanceB": "Hold every public telemetry post for a two-pass seal check—accuracy beats speed every shift.",
+      "outcomeSealB": "Seal of the Double Lock",
+      "relatedFilmPackId": "quantum_ai_core",
+      "relatedFilmId": "FILM-005"
+    },
+    {
+      "disputeId": "DISP-W02-01",
+      "worldCode": "W02",
+      "title": "Hollow Die Precision Trim vs. Midnight Resonance",
+      "summary": "Tarek Vance wants to machine Layer 14 of the 31-Layer Hollow Die down by 0.2mm for tighter mechanical tolerances; Caelum Sovereign warns re-milling will shift its historic midnight bronze hum.",
+      "agentANumber": 17,
+      "agentAName": "Tarek Vance",
+      "stanceA": "Machine Layer 14 to exact micrometer tolerance—clean alignment keeps all 31 rings true.",
+      "outcomeSealA": "Seal of the Precision Foundry",
+      "agentBNumber": 25,
+      "agentBName": "Caelum Sovereign",
+      "stanceB": "Preserve the Hollow Die's acoustic timbre untouched—the Mint's midnight hum is older than our calipers.",
+      "outcomeSealB": "Seal of the Living Bell",
+      "relatedFilmPackId": "coin_31_layers",
+      "relatedFilmId": "FILM-001"
+    },
+    {
+      "disputeId": "DISP-W08-01",
+      "worldCode": "W08",
+      "title": "Speculative Sky Projection vs. Bronze Evidence Wall",
+      "summary": "Seraphina Nautilus wants speculative pre-writing star charts projected directly over W08's Antikythera dial for visitors; Soren Sovereign insists on a physical bronze divider keeping Solnitsata ~5600 BCE evidence strictly apart from imagination.",
+      "agentANumber": 66,
+      "agentAName": "Seraphina Nautilus",
+      "stanceA": "Project the speculative star arcs with gold legend tags—curiosity pulls people into real astronomy.",
+      "outcomeSealA": "Seal of the Star Projection",
+      "agentBNumber": 69,
+      "agentBName": "Soren Sovereign",
+      "stanceB": "Keep a solid bronze divider between Solnitsata ~5600 BCE evidence and speculative sky tales—zero blur.",
+      "outcomeSealB": "Seal of the Clear Boundary",
+      "relatedFilmPackId": "antikythera_mechanism",
+      "relatedFilmId": "FILM-023"
+    }
+  ]
+}

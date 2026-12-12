@@ -1,5 +1,5 @@
-/* PROVADIA PWA Service Worker (v14.2 · Four Doors + W15 238 Bodies Sync) — Network-first; never caches live RPC/API reads */
-const CACHE_NAME = 'provadia-shell-v14-2';
+/* PROVADIA PWA Service Worker (v15.0 · File 218 Embodied AI Agents + Four Doors + W15 238 Bodies Sync) — Network-first; never caches live RPC/API reads */
+const CACHE_NAME = 'provadia-shell-v15-0';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
@@ -7,6 +7,8 @@ const SHELL_URLS = [
   '/manifest.webmanifest',
   '/surfer.html',
   '/w15_agents.html',
+  '/lib/pilot_interactive_agents.json',
+  '/world/provadia_agent_hud_v15.mjs',
   '/world/provadia_surfer_recipe_player_v14.mjs',
   '/world/one_land_archipelago_v13.mjs',
   '/world/w15_live_blue_hologram_v12_2.mjs',

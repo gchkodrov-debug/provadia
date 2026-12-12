@@ -115,11 +115,10 @@ function countForWorld(code) {
 
 /**
  * Builds the exact canonical 238-agent numbered roster (#001..#238) matching
- * vps_api_server/provadia_archipelago_232_crew_v13.mjs 1-for-1:
+ * vps_api_server/provadia_archipelago_232_crew_v13.mjs buildPermanentRoster238() 1-for-1:
  *   #001 Solnik MCR-0150 Keeper
  *   #002..#007 Six Named Captains (Hermes, OpenClaw, Muse, OpenCode, Codex, Pi Agent)
- *   #008..#010 Three W15 Specialists (Kael Stratos, Nadia Meridian, Orin Lumen)
- *   #011..#238 228 Specialists across W01..W14 and W16..W29
+ *   #008..#238 231 Specialists in W01..W29 order (including W15's 3 specialists in W15's slot)
  */
 export function buildCanonicalRoster238Client() {
   const roster = [];
@@ -127,10 +126,10 @@ export function buildCanonicalRoster238Client() {
   // #001 Solnik Keeper
   roster.push({
     agentNumber: 1,
-    agentId: 'AGT-W15-07',
-    name: 'Solnik',
+    agentId: 'AGT-W15-01',
+    name: 'Solnik MCR-0150',
     displayName: 'SOLNIK MCR-0150',
-    role: 'Truthful Status Reporter (MCR-0150)',
+    role: 'Keeper of PROVADIA (MCR-0150)',
     worldCode: 'W15',
     isSolnik: true,
     isCaptain: false,
@@ -146,7 +145,7 @@ export function buildCanonicalRoster238Client() {
     const c = CAPTAIN_SPECS[i];
     roster.push({
       agentNumber: c.agentNumber,
-      agentId: `AGT-W15-${String(i + 1).padStart(2, '0')}`,
+      agentId: `AGT-W15-${String(i + 2).padStart(2, '0')}`,
       name: c.name,
       displayName: c.name,
       role: c.role,
@@ -163,37 +162,39 @@ export function buildCanonicalRoster238Client() {
     });
   }
 
-  // #008..#010 W15 Specialists
+  // #008..#238 Specialists across W01..W29 in exact server buildPermanentRoster238() order
   const w15Specialists = [
-    { agentNumber: 8, agentId: 'AGT-W15-08', name: 'Kael Stratos', role: 'W15 Bridge Sentinel' },
-    { agentNumber: 9, agentId: 'AGT-W15-09', name: 'Nadia Meridian', role: 'W15 Room & Queue Auditor' },
-    { agentNumber: 10, agentId: 'AGT-W15-10', name: 'Orin Lumen', role: 'W15 Hologram Conduit Steward' },
+    { agentId: 'AGT-W15-08', name: 'Kael Stratos', role: 'W15 Bridge Sentinel', tradeIndex: 1 },
+    { agentId: 'AGT-W15-09', name: 'Nadia Meridian', role: 'W15 Room & Queue Auditor', tradeIndex: 2 },
+    { agentId: 'AGT-W15-10', name: 'Orin Lumen', role: 'W15 Hologram Conduit Steward', tradeIndex: 7 },
   ];
-  for (let i = 0; i < w15Specialists.length; i += 1) {
-    const s = w15Specialists[i];
-    roster.push({
-      agentNumber: s.agentNumber,
-      agentId: s.agentId,
-      name: s.name,
-      displayName: s.name,
-      role: s.role,
-      worldCode: 'W15',
-      isSolnik: false,
-      isCaptain: false,
-      tradeIndex: (i + 2) % 8,
-      activityState: i % 2 === 0 ? 'WORKING' : 'WALKING',
-      workStationWorld: 'W15',
-      partnerNumber: null,
-      lastOutput: 'Monitoring W15 forum conduits',
-    });
-  }
 
-  // #011..#238 Specialists across W01..W14 and W16..W29
-  let num = 11;
+  let num = 8;
   let nameCursor = 0;
   for (let i = 0; i < 29; i += 1) {
     const code = `W${String(i + 1).padStart(2, '0')}`;
-    if (code === 'W15') continue;
+    if (code === 'W15') {
+      for (let j = 0; j < w15Specialists.length; j += 1) {
+        const s = w15Specialists[j];
+        roster.push({
+          agentNumber: num,
+          agentId: s.agentId,
+          name: s.name,
+          displayName: s.name,
+          role: s.role,
+          worldCode: 'W15',
+          isSolnik: false,
+          isCaptain: false,
+          tradeIndex: s.tradeIndex,
+          activityState: j % 2 === 0 ? 'WORKING' : 'WALKING',
+          workStationWorld: 'W15',
+          partnerNumber: null,
+          lastOutput: 'Monitoring W15 forum conduits',
+        });
+        num += 1;
+      }
+      continue;
+    }
     const targetCount = countForWorld(code);
     for (let j = 0; j < targetCount; j += 1) {
       const fn = FIRST_NAMES[(nameCursor + j * 3) % FIRST_NAMES.length];
@@ -210,7 +211,7 @@ export function buildCanonicalRoster238Client() {
         isSolnik: false,
         isCaptain: false,
         tradeIndex: j % 8,
-        activityState: j < 3 ? 'WORKING' : 'WALKING',
+        activityState: j % 3 === 1 ? 'WALKING' : 'WORKING',
         workStationWorld: code,
         partnerNumber: null,
         lastOutput: `Standing watch on ${code}`,
@@ -616,6 +617,14 @@ function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
   return lines;
 }
 
+function formatAmbientBubbleWords(text, maxWords = 16) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  const words = clean.split(' ');
+  if (words.length <= maxWords) return clean;
+  return `${words.slice(0, maxWords).join(' ').replace(/[.,;:\s]+$/, '')}…`;
+}
+
 function paintChatBubbleCanvas(canvas, exchange) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -626,16 +635,17 @@ function paintChatBubbleCanvas(canvas, exchange) {
   const pad = 16;
   const bw = w - pad * 2;
   const bh = h - pad * 2 - 26;
+  const isWitness = Boolean(exchange && (exchange.isWitness || exchange.witnessMilestone || exchange.kind === 'WITNESS_MILESTONE'));
 
   // Drop glow shadow
   ctx.save();
-  ctx.shadowColor = 'rgba(84, 236, 255, 0.35)';
+  ctx.shadowColor = isWitness ? 'rgba(245, 200, 100, 0.45)' : 'rgba(84, 236, 255, 0.35)';
   ctx.shadowBlur = 24;
   drawRoundedRectPath(ctx, pad, pad, bw, bh, 26);
   const bg = ctx.createLinearGradient(pad, pad, pad + bw, pad + bh);
-  bg.addColorStop(0, 'rgba(4, 7, 13, 0.95)');
-  bg.addColorStop(0.55, 'rgba(7, 14, 25, 0.94)');
-  bg.addColorStop(1, 'rgba(14, 15, 22, 0.95)');
+  bg.addColorStop(0, 'rgba(4, 7, 13, 0.96)');
+  bg.addColorStop(0.55, isWitness ? 'rgba(20, 18, 10, 0.95)' : 'rgba(7, 14, 25, 0.95)');
+  bg.addColorStop(1, 'rgba(14, 15, 22, 0.96)');
   ctx.fillStyle = bg;
   ctx.fill();
   ctx.restore();
@@ -644,7 +654,7 @@ function paintChatBubbleCanvas(canvas, exchange) {
   drawRoundedRectPath(ctx, pad, pad, bw, bh, 26);
   const borderGrad = ctx.createLinearGradient(pad, pad, pad + bw, pad);
   borderGrad.addColorStop(0, '#f5c864');
-  borderGrad.addColorStop(0.5, '#54ecff');
+  borderGrad.addColorStop(0.5, isWitness ? '#ffe496' : '#54ecff');
   borderGrad.addColorStop(1, '#f5c864');
   ctx.lineWidth = 4.5;
   ctx.strokeStyle = borderGrad;
@@ -656,60 +666,139 @@ function paintChatBubbleCanvas(canvas, exchange) {
   ctx.lineTo(w * 0.5, pad + bh + 22);
   ctx.lineTo(w * 0.5 + 22, pad + bh - 1);
   ctx.closePath();
-  ctx.fillStyle = 'rgba(7, 14, 25, 0.95)';
+  ctx.fillStyle = 'rgba(7, 14, 25, 0.96)';
   ctx.fill();
   ctx.lineWidth = 3.5;
-  ctx.strokeStyle = '#54ecff';
+  ctx.strokeStyle = isWitness ? '#f5c864' : '#54ecff';
   ctx.stroke();
 
-  // Header strip
+  // Header strip (clean non-colliding spacing between speaker pair & badge!)
   const fromTag = `#${String(exchange.fromNumber || 0).padStart(3, '0')}`;
   const toTag = `#${String(exchange.toNumber || 0).padStart(3, '0')}`;
   const fromName = exchange.fromName || `Agent ${fromTag}`;
   const toName = exchange.toName || `Agent ${toTag}`;
   const fromWorld = exchange.fromWorld || 'W15';
   const toWorld = exchange.toWorld || 'W15';
-  const roadBadge = String(exchange.aiRoad || exchange.road || 'LIVE_VPS').toUpperCase();
+  const badgeText = isWitness
+    ? '★ VERIFIED MILESTONE'
+    : '● LIVE FORUM EXCHANGE';
 
-  ctx.fillStyle = 'rgba(245, 200, 100, 0.12)';
+  ctx.fillStyle = isWitness ? 'rgba(245, 200, 100, 0.20)' : 'rgba(245, 200, 100, 0.12)';
   drawRoundedRectPath(ctx, pad + 20, pad + 18, bw - 40, 56, 14);
   ctx.fill();
 
-  ctx.font = '800 30px "Segoe UI", system-ui, -apple-system, sans-serif';
+  ctx.font = '800 28px "Segoe UI", system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#f8da88';
   const headerLine = `${fromTag} ${fromName} [${fromWorld}]  ⇄  ${toTag} ${toName} [${toWorld}]`;
-  ctx.fillText(headerLine, pad + 38, pad + 46, bw - 380);
+  ctx.fillText(headerLine, pad + 38, pad + 46, bw - 430);
 
-  // Live Road badge on top-right
+  // Clean right-aligned diegetic status badge (zero raw debug router collision!)
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#54ecff';
-  ctx.font = '800 25px "Segoe UI", system-ui, sans-serif';
-  ctx.fillText(`● ${roadBadge}`, pad + bw - 38, pad + 46);
+  ctx.fillStyle = isWitness ? '#ffe496' : '#54ecff';
+  ctx.font = '800 23px "Segoe UI", system-ui, sans-serif';
+  ctx.fillText(badgeText, pad + bw - 38, pad + 46, 360);
 
-  // Main ACTUAL VPS Shared Board message body (generous 4K-legible typography!)
+  // Ambient 3D Bubble Body: File 219 split budget (crisp <= 16 words readable from 25m in 4K!)
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
   ctx.fillStyle = '#f5f9ff';
-  ctx.font = '600 35px "Segoe UI", system-ui, -apple-system, sans-serif';
-  const bodyText = String(exchange.message || '').trim();
-  const lines = wrapCanvasLines(ctx, bodyText, bw - 76, 4);
+  ctx.font = '600 40px "Segoe UI", system-ui, -apple-system, sans-serif';
+  const ambientText = formatAmbientBubbleWords(exchange.message || '', 16);
+  const lines = wrapCanvasLines(ctx, ambientText, bw - 76, 3);
   for (let i = 0; i < lines.length; i += 1) {
-    ctx.fillText(lines[i], pad + 38, pad + 96 + i * 48);
+    ctx.fillText(lines[i], pad + 38, pad + 102 + i * 56);
   }
 
-  // Footer provenance line
-  const modelStr = exchange.aiModel ? String(exchange.aiModel) : 'VPS Live Road';
-  const latStr = Number.isFinite(Number(exchange.latencyMs)) ? `${Math.round(Number(exchange.latencyMs))}ms` : 'LIVE';
-  ctx.font = '600 22px "Segoe UI", system-ui, sans-serif';
+  // Diegetic Footer provenance line
+  ctx.font = '600 21px "Segoe UI", system-ui, sans-serif';
   ctx.fillStyle = 'rgba(182, 218, 240, 0.84)';
   ctx.textAlign = 'left';
-  ctx.fillText(`VPS SHARED BOARD · ${modelStr} · ${latStr}`, pad + 38, pad + bh - 44, bw - 320);
+  ctx.fillText(isWitness ? 'CHRONICLE OF THE 29 WORLDS · W15 WITNESS' : 'W15 SHARED CIVIC BOARD · LIVE SHIFT', pad + 38, pad + bh - 42, bw - 380);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = '#62f0bc';
-  ctx.fillText('REAL LIVE EXCHANGE · $0 SPEND', pad + bw - 38, pad + bh - 44);
+  ctx.fillText('CLICK AGENT TO SPEAK', pad + bw - 38, pad + bh - 42);
+}
+
+function paintChronicleSteleCanvas(canvas, entries) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  // Dark-luxury obsidian & bronze stele backdrop
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, '#04070d');
+  bg.addColorStop(0.5, '#0a1220');
+  bg.addColorStop(1, '#110d07');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = '#f0c975';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(10, 10, w - 20, h - 20);
+  ctx.strokeStyle = 'rgba(84, 236, 255, 0.55)';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(22, 22, w - 44, h - 44);
+
+  // Header banner
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#f8da88';
+  ctx.font = '800 34px Georgia, "Times New Roman", serif';
+  ctx.fillText('CHRONICLE OF THE 29 WORLDS', w * 0.5, 64);
+
+  ctx.fillStyle = '#54ecff';
+  ctx.font = '700 18px "Segoe UI", system-ui, sans-serif';
+  ctx.fillText('VERIFIED AGENT & CITIZEN MILESTONES · SERVER-AUTHORITATIVE CIVIC LEDGER', w * 0.5, 102);
+
+  // Divider line
+  ctx.strokeStyle = 'rgba(240, 201, 117, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(46, 128);
+  ctx.lineTo(w - 46, 128);
+  ctx.stroke();
+
+  const list = Array.isArray(entries) && entries.length > 0 ? entries.slice(0, 5) : [
+    { worldCode: 'W15', title: '238-Agent Workforce Live on Watch', summary: 'Solnik MCR-0150 & 6 Captains overseeing all 29 island work stations.', kind: 'CIVIC_TICK' },
+    { worldCode: 'W02', title: 'The Living Mint Field Watch Active', summary: 'Agent #017 & #025 calibrating The Hollow Die for incoming citizens.', kind: 'FIELD_WATCH' },
+    { worldCode: 'W08', title: 'Time Machine Antikythera Resonance', summary: 'Agent #066 & #069 verifying historical continuity across epochs.', kind: 'FIELD_WATCH' },
+  ];
+
+  let yCursor = 152;
+  for (let i = 0; i < list.length; i += 1) {
+    const item = list[i] || {};
+    drawRoundedRectPath(ctx, 42, yCursor, w - 84, 82, 12);
+    ctx.fillStyle = i === 0 ? 'rgba(240, 201, 117, 0.13)' : 'rgba(12, 22, 36, 0.78)';
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = i === 0 ? 'rgba(240, 201, 117, 0.65)' : 'rgba(84, 236, 255, 0.28)';
+    ctx.stroke();
+
+    const wc = String(item.worldCode || item.worldId || 'W15').toUpperCase();
+    const head = String(item.title || item.summary || item.chronicleNote || item.message || 'Verified civic milestone').slice(0, 68);
+    const sub = String(item.summary || item.chronicleNote || item.actorLabel || (item.playerDisplayName ? `Citizen ${item.playerDisplayName}` : 'Verified on W15 Ledger')).slice(0, 86);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#54ecff';
+    ctx.font = '800 18px monospace';
+    ctx.fillText(`[${wc}]`, 60, yCursor + 26);
+
+    ctx.fillStyle = '#fff3cf';
+    ctx.font = '700 21px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(head, 134, yCursor + 26, w - 200);
+
+    ctx.fillStyle = 'rgba(214, 232, 248, 0.86)';
+    ctx.font = '500 17px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(sub, 60, yCursor + 58, w - 124);
+
+    yCursor += 92;
+  }
 }
 
 // ============================================================================
@@ -1062,10 +1151,15 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   }
 
   // ==========================================================================
-  // 4. 231 ISLAND SPECIALISTS (#008–#238) — 8 INSTANCED SCULPTED BODY LAYERS!
+  // 4. 231 ISLAND SPECIALISTS (#008–#238) — PHASE 0 2-TIER BODY LOD!
+  //    LOD0 Hero Pool (<= 24 near/pilot/talking slots, Blender 5.3 GLB, castShadow on torso+head)
+  //    LOD1 Crowd Pool (remaining ~207 background bodies, 1,130-tri sculpted Lathe, castShadow=false)
+  //    Slashes W15 GPU triangles from ~8.1M -> ~1.0M while keeping ALL 238 bodies visible!
   // ==========================================================================
   const specialists = roster.filter((a) => !a.isSolnik && !a.isCaptain); // Exact 231!
   const SPEC_COUNT = specialists.length;
+  const MAX_LOD0_SLOTS = Number.isFinite(opts.maxLod0Slots) ? Math.max(6, Math.min(48, opts.maxLod0Slots)) : 24;
+  const PILOT_AGENT_NUMS = new Set([1, 2, 3, 4, 5, 7, 8, 11, 17, 25, 66, 69]);
 
   const specTorsoMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.58, metalness: 0.24 });
   const specHeadMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0.45 });
@@ -1085,33 +1179,59 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     metalness: 0.35,
   });
 
-  const specTorsoIM = new THREE.InstancedMesh(sculptedGeos.agentTorso, specTorsoMat, SPEC_COUNT);
-  const specHeadIM = new THREE.InstancedMesh(sculptedGeos.agentHead, specHeadMat, SPEC_COUNT);
-  const specArmLIM = new THREE.InstancedMesh(sculptedGeos.agentArm, specLimbMat, SPEC_COUNT);
-  const specArmRIM = new THREE.InstancedMesh(sculptedGeos.agentArm, specLimbMat, SPEC_COUNT);
-  const specLegLIM = new THREE.InstancedMesh(sculptedGeos.agentLeg, specLimbMat, SPEC_COUNT);
-  const specLegRIM = new THREE.InstancedMesh(sculptedGeos.agentLeg, specLimbMat, SPEC_COUNT);
-  const specPauldronIM = new THREE.InstancedMesh(sculptedGeos.agentPauldron, specPauldronMat, SPEC_COUNT);
-  const specCrestIM = new THREE.InstancedMesh(sculptedGeos.agentCrest, specCrestMat, SPEC_COUNT);
-
-  const specIMs = [
-    specTorsoIM, specHeadIM, specArmLIM, specArmRIM,
-    specLegLIM, specLegRIM, specPauldronIM, specCrestIM,
+  // LOD0 Hero Pool (max 24 slots — hot-swaps to Blender 5.3 GLB w15_agent_body_parts.glb!)
+  const specLOD0TorsoIM = new THREE.InstancedMesh(sculptedGeos.agentTorso, specTorsoMat, MAX_LOD0_SLOTS);
+  const specLOD0HeadIM = new THREE.InstancedMesh(sculptedGeos.agentHead, specHeadMat, MAX_LOD0_SLOTS);
+  const specLOD0ArmLIM = new THREE.InstancedMesh(sculptedGeos.agentArm, specLimbMat, MAX_LOD0_SLOTS);
+  const specLOD0ArmRIM = new THREE.InstancedMesh(sculptedGeos.agentArm, specLimbMat, MAX_LOD0_SLOTS);
+  const specLOD0LegLIM = new THREE.InstancedMesh(sculptedGeos.agentLeg, specLimbMat, MAX_LOD0_SLOTS);
+  const specLOD0LegRIM = new THREE.InstancedMesh(sculptedGeos.agentLeg, specLimbMat, MAX_LOD0_SLOTS);
+  const specLOD0PauldronIM = new THREE.InstancedMesh(sculptedGeos.agentPauldron, specPauldronMat, MAX_LOD0_SLOTS);
+  const specLOD0CrestIM = new THREE.InstancedMesh(sculptedGeos.agentCrest, specCrestMat, MAX_LOD0_SLOTS);
+  const specLOD0IMs = [
+    specLOD0TorsoIM, specLOD0HeadIM, specLOD0ArmLIM, specLOD0ArmRIM,
+    specLOD0LegLIM, specLOD0LegRIM, specLOD0PauldronIM, specLOD0CrestIM,
   ];
+
+  // LOD1 Distant Crowd Pool (231 max slots — lightweight sculpted LatheGeometry, castShadow = false!)
+  const specLOD1TorsoIM = new THREE.InstancedMesh(sculptedGeos.agentTorso, specTorsoMat, SPEC_COUNT);
+  const specLOD1HeadIM = new THREE.InstancedMesh(sculptedGeos.agentHead, specHeadMat, SPEC_COUNT);
+  const specLOD1ArmLIM = new THREE.InstancedMesh(sculptedGeos.agentArm, specLimbMat, SPEC_COUNT);
+  const specLOD1ArmRIM = new THREE.InstancedMesh(sculptedGeos.agentArm, specLimbMat, SPEC_COUNT);
+  const specLOD1LegLIM = new THREE.InstancedMesh(sculptedGeos.agentLeg, specLimbMat, SPEC_COUNT);
+  const specLOD1LegRIM = new THREE.InstancedMesh(sculptedGeos.agentLeg, specLimbMat, SPEC_COUNT);
+  const specLOD1PauldronIM = new THREE.InstancedMesh(sculptedGeos.agentPauldron, specPauldronMat, SPEC_COUNT);
+  const specLOD1CrestIM = new THREE.InstancedMesh(sculptedGeos.agentCrest, specCrestMat, SPEC_COUNT);
+  const specLOD1IMs = [
+    specLOD1TorsoIM, specLOD1HeadIM, specLOD1ArmLIM, specLOD1ArmRIM,
+    specLOD1LegLIM, specLOD1LegRIM, specLOD1PauldronIM, specLOD1CrestIM,
+  ];
+
   const specGroup = new THREE.Group();
-  specGroup.name = 'W15_231_Island_Specialists_Sculpted_Instanced';
-  for (let i = 0; i < specIMs.length; i += 1) {
-    specIMs[i].frustumCulled = false;
-    specIMs[i].castShadow = i < 2;
-    specIMs[i].receiveShadow = false;
-    specGroup.add(specIMs[i]);
+  specGroup.name = 'W15_231_Island_Specialists_2Tier_LOD';
+  for (let i = 0; i < specLOD0IMs.length; i += 1) {
+    specLOD0IMs[i].frustumCulled = false;
+    specLOD0IMs[i].castShadow = i < 2; // Shadows ONLY on <=24 LOD0 hero torso & head!
+    specLOD0IMs[i].receiveShadow = false;
+    specLOD0IMs[i].count = 0;
+    specGroup.add(specLOD0IMs[i]);
+  }
+  for (let i = 0; i < specLOD1IMs.length; i += 1) {
+    specLOD1IMs[i].frustumCulled = false;
+    specLOD1IMs[i].castShadow = false; // Zero shadow-pass bloat on distant crowd!
+    specLOD1IMs[i].receiveShadow = false;
+    specLOD1IMs[i].count = SPEC_COUNT;
+    specGroup.add(specLOD1IMs[i]);
   }
   group.add(specGroup);
+
+  let activeLod0Count = 0;
+  let activeLod1Count = SPEC_COUNT;
 
   const skinVisorPalette = [0xf0c9a5, 0xd9a77e, 0xc9a068, 0xb8845c, 0xdfb882, 0xe8c79e];
   const pauldronPalette = [0xd9ae52, 0xc29342, 0xb5863a, 0xe0bc6c];
 
-  // Runtime kinematic state for ALL 238 agents
+  // Runtime kinematic state for ALL 238 agents (with Discrete Semantic Anchor metadata!)
   const agentStates = new Map();
 
   // Register #001 Solnik state (front-and-center in front of Blue Hologram at z=15.6!)
@@ -1126,10 +1246,17 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     homeY: 2.4,
     homeZ: 15.6,
     homeYaw: 0,
+    workX: 0,
+    workY: 2.4,
+    workZ: 15.6,
+    workYaw: 0,
+    anchorId: 'W15_SOLNIK_DAIS',
+    zoneType: 'HOLOGRAM_SANCTUARY',
     phase: 0,
     overridePos: null,
     overrideYaw: null,
     isTalkingNow: false,
+    returningToStation: false,
   });
 
   // Register #002..#007 Captain states
@@ -1146,28 +1273,31 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       homeY: spec.pos[1],
       homeZ: spec.pos[2],
       homeYaw: spec.yaw,
+      workX: spec.pos[0],
+      workY: spec.pos[1],
+      workZ: spec.pos[2],
+      workYaw: spec.yaw,
+      anchorId: `W15_CAPTAIN_PLAZA_${String(spec.agentNumber).padStart(3, '0')}`,
+      zoneType: 'CENTRAL_FORUM',
       phase: spec.agentNumber * 0.91,
       overridePos: null,
       overrideYaw: null,
       isTalkingNow: false,
+      returningToStation: false,
     });
   }
 
-  // Register #008..#238 Specialist states + instance colors
+  // Register #008..#238 Specialist states + per-agent color palettes
   const stationSlotCount = new Map();
   for (let i = 0; i < SPEC_COUNT; i += 1) {
     const ag = specialists[i];
     const wInfo = WORLD_29_FILM_PACKS_V14_1[ag.worldCode] || WORLD_29_FILM_PACKS_V14_1.W15;
     const st = stationByWorld.get(ag.worldCode) || stations[i % stations.length];
 
-    tmpColor.setHex(wInfo.colorHex);
-    specTorsoIM.setColorAt(i, tmpColor);
-    tmpColor.setHex(skinVisorPalette[i % skinVisorPalette.length]);
-    specHeadIM.setColorAt(i, tmpColor);
-    tmpColor.setHex(pauldronPalette[i % pauldronPalette.length]);
-    specPauldronIM.setColorAt(i, tmpColor);
-    tmpColor.setHex(TRADE_CREST_COLORS[ag.tradeIndex % TRADE_CREST_COLORS.length]);
-    specCrestIM.setColorAt(i, tmpColor);
+    const robeHex = wInfo.colorHex;
+    const headHex = skinVisorPalette[i % skinVisorPalette.length];
+    const pauldronHex = pauldronPalette[i % pauldronPalette.length];
+    const crestHex = TRADE_CREST_COLORS[ag.tradeIndex % TRADE_CREST_COLORS.length];
 
     const slot = stationSlotCount.get(ag.worldCode) || 0;
     stationSlotCount.set(ag.worldCode, slot + 1);
@@ -1192,6 +1322,10 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     agentStates.set(ag.agentNumber, {
       agent: ag,
       specIndex: i,
+      robeHex,
+      headHex,
+      pauldronHex,
+      crestHex,
       x: startX,
       y: startY,
       z: startZ,
@@ -1200,20 +1334,20 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       workY: st.y,
       workZ,
       workYaw,
+      loopIdx,
       loop,
       loopProg: initProg,
       loopSpeed: 0.015 + (i % 7) * 0.0026,
       loopDir: i % 2 === 0 ? 1 : -1,
+      anchorId: isWorking ? `W15_STATION_${ag.worldCode}` : `W15_WALK_LOOP_${loopIdx}`,
+      zoneType: st.y > 4.0 ? 'CITADEL_TERRACE' : 'FORUM_PROMENADE',
       phase: i * 0.73,
       overridePos: null,
       overrideYaw: null,
       isTalkingNow: false,
+      returningToStation: false,
     });
   }
-  if (specTorsoIM.instanceColor) specTorsoIM.instanceColor.needsUpdate = true;
-  if (specHeadIM.instanceColor) specHeadIM.instanceColor.needsUpdate = true;
-  if (specPauldronIM.instanceColor) specPauldronIM.instanceColor.needsUpdate = true;
-  if (specCrestIM.instanceColor) specCrestIM.instanceColor.needsUpdate = true;
 
   // ==========================================================================
   // 5. ASYNC BROWSER GLTF LOADER — HOT-SWAPS BLENDER 5.3 SCULPTED GLBS!
@@ -1271,7 +1405,7 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
           glbLoaded.solnik = true;
         });
 
-        // B. Load Blender 5.3 Sculpted 231-Agent Body Parts GLB & Hot-Swap InstancedMesh Geometries + PBR Materials!
+        // B. Load Blender 5.3 Sculpted 231-Agent Body Parts GLB onto LOD0 Hero Pool ONLY (<=24 slots)!
         //    Preserves exact anatomical restPivotYUp joint origins from meshy_body_manifest.json (1.95m standing height).
         loadGltfSafe(`${modelsBaseUrl}/w15_agent_body_parts.glb`).then((gltf) => {
           if (!gltf || !gltf.scene) return;
@@ -1285,38 +1419,38 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
           const mCrest = findNamedGltfMesh(gltf.scene, 'Agent_Trade_Crest');
 
           if (mTorso) {
-            specTorsoIM.geometry = mTorso.geometry;
-            specTorsoIM.material = cloneMaterialWithOptionalTint(mTorso.material, 0xffffff, 'robe', THREE);
+            specLOD0TorsoIM.geometry = mTorso.geometry;
+            specLOD0TorsoIM.material = cloneMaterialWithOptionalTint(mTorso.material, 0xffffff, 'robe', THREE);
           }
           if (mHead) {
-            specHeadIM.geometry = mHead.geometry;
-            specHeadIM.material = cloneMaterialWithOptionalTint(mHead.material, null, null, THREE);
-            specHeadIM.instanceColor = null; // Preserve pure Blender cyan visor & gilded crown PBR!
+            specLOD0HeadIM.geometry = mHead.geometry;
+            specLOD0HeadIM.material = cloneMaterialWithOptionalTint(mHead.material, null, null, THREE);
+            specLOD0HeadIM.instanceColor = null; // Preserve pure Blender cyan visor & gilded crown PBR!
           }
           if (mArmL) {
-            specArmLIM.geometry = mArmL.geometry;
-            specArmLIM.material = cloneMaterialWithOptionalTint(mArmL.material, null, null, THREE);
+            specLOD0ArmLIM.geometry = mArmL.geometry;
+            specLOD0ArmLIM.material = cloneMaterialWithOptionalTint(mArmL.material, null, null, THREE);
           }
           if (mArmR) {
-            specArmRIM.geometry = mArmR.geometry;
-            specArmRIM.material = cloneMaterialWithOptionalTint(mArmR.material, null, null, THREE);
+            specLOD0ArmRIM.geometry = mArmR.geometry;
+            specLOD0ArmRIM.material = cloneMaterialWithOptionalTint(mArmR.material, null, null, THREE);
           }
           if (mLegL) {
-            specLegLIM.geometry = mLegL.geometry;
-            specLegLIM.material = cloneMaterialWithOptionalTint(mLegL.material, null, null, THREE);
+            specLOD0LegLIM.geometry = mLegL.geometry;
+            specLOD0LegLIM.material = cloneMaterialWithOptionalTint(mLegL.material, null, null, THREE);
           }
           if (mLegR) {
-            specLegRIM.geometry = mLegR.geometry;
-            specLegRIM.material = cloneMaterialWithOptionalTint(mLegR.material, null, null, THREE);
+            specLOD0LegRIM.geometry = mLegR.geometry;
+            specLOD0LegRIM.material = cloneMaterialWithOptionalTint(mLegR.material, null, null, THREE);
           }
           if (mPauldron) {
-            specPauldronIM.geometry = mPauldron.geometry;
-            specPauldronIM.material = cloneMaterialWithOptionalTint(mPauldron.material, null, null, THREE);
-            specPauldronIM.instanceColor = null; // Preserve pure gilded bronze pauldron PBR!
+            specLOD0PauldronIM.geometry = mPauldron.geometry;
+            specLOD0PauldronIM.material = cloneMaterialWithOptionalTint(mPauldron.material, null, null, THREE);
+            specLOD0PauldronIM.instanceColor = null; // Preserve pure gilded bronze pauldron PBR!
           }
           if (mCrest) {
-            specCrestIM.geometry = mCrest.geometry;
-            specCrestIM.material = cloneMaterialWithOptionalTint(mCrest.material, 0xffffff, null, THREE);
+            specLOD0CrestIM.geometry = mCrest.geometry;
+            specLOD0CrestIM.material = cloneMaterialWithOptionalTint(mCrest.material, 0xffffff, null, THREE);
           }
           glbLoaded.agentParts = Boolean(mTorso && mHead && mArmL && mLegL);
         });
@@ -1387,99 +1521,162 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   }
 
   // ==========================================================================
-  // 6. 238 READABLE FLOATING NAMEPLATES (SMART 4K LOD + TALKING HIGHLIGHT)
+  // 6. 32-SLOT POOLED NAMEPLATE MANAGER (COVERS ALL 238 AGENTS IN <= 32 DRAW CALLS!)
+  //    - 7 Fixed Hero Slots (#001 Solnik + #002-#007 Captains, 512x120)
+  //    - 2 Dedicated Talking-Pair Slots (512x120 radiant gold-cyan)
+  //    - 23 Dynamically Recycled Nearest-Specialist Slots (320x76, repainted ONLY on change)
+  //    Slashes nameplate draw calls 238 -> <=32 and CanvasTexture VRAM 24.2MB -> ~5.2MB!
   // ==========================================================================
   const nameplatesGroup = new THREE.Group();
-  nameplatesGroup.name = 'W15_238_Agent_Nameplates';
+  nameplatesGroup.name = 'W15_32Slot_Pooled_Agent_Nameplates';
   group.add(nameplatesGroup);
 
-  const nameplateByNumber = new Map();
-
+  const POOLED_NAMEPLATE_SLOTS = 32;
+  const pooledSlots = [];
+  const nameplateMetadataVersion = new Map();
   for (let i = 0; i < roster.length; i += 1) {
-    const ag = roster[i];
+    nameplateMetadataVersion.set(roster[i].agentNumber, 1);
+  }
+
+  function createNameplateSlot(slotIdx, highRes) {
     let spriteMat = null;
     let canvasEl = null;
     let tex = null;
-
     if (hasDom) {
       canvasEl = document.createElement('canvas');
-      const isHero = ag.isSolnik || ag.isCaptain;
-      canvasEl.width = isHero ? 512 : 320;
-      canvasEl.height = isHero ? 120 : 76;
-      paintNameplateCanvas(canvasEl, ag, 'normal');
+      canvasEl.width = highRes ? 512 : 320;
+      canvasEl.height = highRes ? 120 : 76;
       tex = new THREE.CanvasTexture(canvasEl);
       if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
-      tex.needsUpdate = true;
       spriteMat = new THREE.SpriteMaterial({
         map: tex,
         transparent: true,
-        opacity: isHero ? 0.96 : 0.84,
+        opacity: 0.94,
         depthWrite: false,
       });
     } else {
-      spriteMat = new THREE.SpriteMaterial({ color: ag.isSolnik ? 0xf7d57a : 0xd8f6ff, transparent: true, opacity: 0.9 });
+      spriteMat = new THREE.SpriteMaterial({ color: highRes ? 0xf7d57a : 0xd8f6ff, transparent: true, opacity: 0.92 });
     }
-
     const sprite = new THREE.Sprite(spriteMat);
-    sprite.name = `W15_Nameplate_${String(ag.agentNumber).padStart(3, '0')}`;
-    const baseW = ag.isSolnik ? 3.55 : ag.isCaptain ? 3.05 : 2.15;
-    const baseH = ag.isSolnik ? 0.84 : ag.isCaptain ? 0.72 : 0.51;
-    sprite.scale.set(baseW, baseH, 1);
-    sprite.userData = {
-      agentNumber: ag.agentNumber,
-      name: ag.name,
-      worldCode: ag.worldCode,
-      isSolnik: ag.isSolnik,
-      isCaptain: ag.isCaptain,
-    };
+    sprite.name = `W15_Nameplate_PoolSlot_${String(slotIdx).padStart(2, '0')}`;
+    sprite.visible = false;
+    sprite.userData = { slotIdx, agentNumber: null, name: '', worldCode: '' };
     nameplatesGroup.add(sprite);
-
-    nameplateByNumber.set(ag.agentNumber, {
+    return {
+      slotIdx,
+      highRes,
       sprite,
       mat: spriteMat,
       canvas: canvasEl,
       tex,
-      baseW,
-      baseH,
-      mode: 'normal',
-    });
+      assignedAgentNum: null,
+      assignedMode: null,
+      assignedVersion: -1,
+    };
   }
 
-  function repaintNameplate(agentNumber, forceMode = null) {
-    const entry = nameplateByNumber.get(agentNumber);
+  // Slots 0..6: Fixed Hero Slots (Solnik #001 + 6 Captains #002..#007)
+  // Slots 7..8: Dedicated Talking-Pair Slots (512x120)
+  // Slots 9..31: 23 Recycled Nearest-Specialist Slots (320x76)
+  for (let s = 0; s < POOLED_NAMEPLATE_SLOTS; s += 1) {
+    pooledSlots.push(createNameplateSlot(s, s < 9));
+  }
+
+  function assignPoolSlot(slot, agentNumber, mode, posX, posY, posZ, opacity, scaleW, scaleH) {
     const ag = agentByNumber.get(agentNumber);
-    if (!entry || !ag) return;
-    if (forceMode) entry.mode = forceMode;
-    entry.sprite.userData.name = ag.name;
-    entry.sprite.userData.worldCode = ag.worldCode;
-    if (hasDom && entry.canvas && entry.tex) {
-      let resized = false;
-      if (entry.mode === 'talking' && entry.canvas.width < 512) {
-        entry.canvas.width = 512;
-        entry.canvas.height = 120;
-        resized = true;
-      }
-      paintNameplateCanvas(entry.canvas, ag, entry.mode);
-      if (resized) {
-        const oldTex = entry.tex;
-        const nextTex = new THREE.CanvasTexture(entry.canvas);
-        if ('colorSpace' in nextTex && THREE.SRGBColorSpace) nextTex.colorSpace = THREE.SRGBColorSpace;
-        nextTex.needsUpdate = true;
-        entry.tex = nextTex;
-        entry.mat.map = nextTex;
-        entry.mat.needsUpdate = true;
-        if (oldTex && typeof oldTex.dispose === 'function') oldTex.dispose();
-      } else {
-        entry.tex.needsUpdate = true;
+    if (!ag) {
+      slot.sprite.visible = false;
+      slot.assignedAgentNum = null;
+      return;
+    }
+    const ver = nameplateMetadataVersion.get(agentNumber) || 1;
+    if (slot.assignedAgentNum !== agentNumber || slot.assignedMode !== mode || slot.assignedVersion !== ver) {
+      slot.assignedAgentNum = agentNumber;
+      slot.assignedMode = mode;
+      slot.assignedVersion = ver;
+      slot.sprite.userData.agentNumber = agentNumber;
+      slot.sprite.userData.name = ag.name;
+      slot.sprite.userData.worldCode = ag.worldCode;
+      if (hasDom && slot.canvas && slot.tex) {
+        paintNameplateCanvas(slot.canvas, ag, mode);
+        slot.tex.needsUpdate = true;
       }
     }
+    slot.sprite.position.set(posX, posY, posZ);
+    slot.sprite.scale.set(scaleW, scaleH, 1);
+    slot.mat.opacity = opacity;
+    slot.sprite.visible = true;
   }
 
-  function setNameplateMode(agentNumber, mode) {
-    const entry = nameplateByNumber.get(agentNumber);
-    if (!entry) return;
-    if (entry.mode === mode && mode !== 'talking') return;
-    repaintNameplate(agentNumber, mode);
+  function repaintNameplate(agentNumber) {
+    const prev = nameplateMetadataVersion.get(agentNumber) || 1;
+    nameplateMetadataVersion.set(agentNumber, prev + 1);
+  }
+
+  function setNameplateMode(agentNumber) {
+    repaintNameplate(agentNumber);
+  }
+
+  let activeNameplateDrawCalls = 7;
+
+  // ==========================================================================
+  // 6B. IN-WORLD "CHRONICLE OF THE 29 WORLDS" STELE AT (-11.8, 2.4, 24.4)
+  //     Displays verified agent + player milestones from GET /api/rpg/chronicle
+  //     (+4 draw calls, +2.6MB VRAM, zero per-frame redraws!).
+  // ==========================================================================
+  const chronicleSteleGroup = new THREE.Group();
+  chronicleSteleGroup.name = 'W15_Chronicle_Of_The_29_Worlds_Stele';
+  chronicleSteleGroup.position.set(-11.8, 2.4, 24.4);
+  chronicleSteleGroup.rotation.y = 0.36;
+  group.add(chronicleSteleGroup);
+
+  const stelePlinth = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.95, 1.45), marbleMat);
+  stelePlinth.position.y = 0.475;
+  const steleFrame = new THREE.Mesh(new THREE.BoxGeometry(5.25, 3.45, 0.34), darkBronzeMat);
+  steleFrame.position.y = 2.75;
+  const steleCap = new THREE.Mesh(new THREE.BoxGeometry(5.55, 0.24, 0.48), goldMat);
+  steleCap.position.y = 4.56;
+
+  let chronicleCanvas = null;
+  let chronicleTex = null;
+  let chronicleFaceMat = null;
+  if (hasDom) {
+    chronicleCanvas = document.createElement('canvas');
+    chronicleCanvas.width = 1024;
+    chronicleCanvas.height = 640;
+    paintChronicleSteleCanvas(chronicleCanvas, []);
+    chronicleTex = new THREE.CanvasTexture(chronicleCanvas);
+    if ('colorSpace' in chronicleTex && THREE.SRGBColorSpace) chronicleTex.colorSpace = THREE.SRGBColorSpace;
+    chronicleTex.needsUpdate = true;
+    chronicleFaceMat = new THREE.MeshStandardMaterial({
+      map: chronicleTex,
+      emissiveMap: chronicleTex,
+      emissive: new THREE.Color(0xfff4df),
+      emissiveIntensity: 0.48,
+      roughness: 0.32,
+      metalness: 0.14,
+    });
+  } else {
+    chronicleFaceMat = new THREE.MeshStandardMaterial({ color: 0x0b1526, emissive: new THREE.Color(0x1b364f), emissiveIntensity: 0.55 });
+  }
+  const steleFace = new THREE.Mesh(new THREE.PlaneGeometry(4.85, 3.04), chronicleFaceMat);
+  steleFace.name = 'W15_Chronicle_Stele_DisplayFace';
+  steleFace.position.set(0, 2.75, 0.185);
+  chronicleSteleGroup.add(stelePlinth, steleFrame, steleCap, steleFace);
+
+  let chronicleEntries = [];
+  let lastChronicleSignature = '';
+
+  function updateChronicleBoard(entries) {
+    if (!Array.isArray(entries)) return;
+    chronicleEntries = entries.slice(0, 12);
+    const sig = chronicleEntries.map((e) => `${e.entryId || e.id || ''}:${e.title || e.summary || ''}`).join('|');
+    if (sig === lastChronicleSignature) return;
+    lastChronicleSignature = sig;
+    if (hasDom && chronicleCanvas && chronicleTex) {
+      paintChronicleSteleCanvas(chronicleCanvas, chronicleEntries);
+      chronicleTex.needsUpdate = true;
+    }
   }
 
   // ==========================================================================
@@ -1556,14 +1753,43 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   chatBubbleSprite.userData = { exchangeId: null, boardMessage: '' };
   talkGroup.add(chatBubbleSprite);
 
-  // Conversation State
+  // Conversation & Sanctuary State
   let recentExchanges = [];
   let activeExchange = null;
   let activeFromNum = null;
   let activeToNum = null;
   let lastServerSyncUtc = null;
   let cinematicShowcaseMode = false;
+  let sanctuaryMuted = false;
   let activeHistoryThreadCount = 0;
+
+  function setSanctuaryMuteMode(enabled) {
+    sanctuaryMuted = Boolean(enabled);
+    talkGroup.visible = !sanctuaryMuted;
+    return sanctuaryMuted;
+  }
+
+  function triggerAgentReturnToStation(agentNumber) {
+    const st = agentStates.get(Number(agentNumber));
+    if (!st) return { ok: false, reason: 'AGENT_NOT_FOUND' };
+    st.overridePos = null;
+    st.overrideYaw = null;
+    st.isTalkingNow = false;
+    st.returningToStation = true;
+    st.agent.activityState = 'WALKING';
+    st.anchorId = st.agent.isSolnik
+      ? 'W15_SOLNIK_DAIS'
+      : st.agent.isCaptain
+        ? `W15_CAPTAIN_PLAZA_${String(st.agent.agentNumber).padStart(3, '0')}`
+        : `W15_STATION_${st.agent.worldCode}`;
+    repaintNameplate(st.agent.agentNumber);
+    return {
+      ok: true,
+      agentNumber: st.agent.agentNumber,
+      anchorId: st.anchorId,
+      target: { x: st.workX, y: st.workY, z: st.workZ },
+    };
+  }
 
   function clearActiveOverrides() {
     for (const st of agentStates.values()) {
@@ -1837,9 +2063,10 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   async function syncFromServer() {
     if (typeof fetch !== 'function') return getStats();
     try {
-      const [agentsRes, exchRes] = await Promise.all([
+      const [agentsRes, exchRes, chronRes] = await Promise.all([
         fetch(resolveApiUrl('/api/workforce/agents'), { cache: 'no-cache' }).then((r) => (r && r.ok ? r.json() : null)).catch(() => null),
         fetch(resolveApiUrl('/api/workforce/exchanges'), { cache: 'no-cache' }).then((r) => (r && r.ok ? r.json() : null)).catch(() => null),
+        fetch(resolveApiUrl('/api/rpg/chronicle'), { cache: 'no-cache' }).then((r) => (r && r.ok ? r.json() : null)).catch(() => null),
       ]);
 
       if (agentsRes && Array.isArray(agentsRes.agents)) {
@@ -1847,6 +2074,9 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       }
       if (exchRes && Array.isArray(exchRes.exchanges)) {
         applyServerExchanges(exchRes.exchanges, true);
+      }
+      if (chronRes && Array.isArray(chronRes.entries || chronRes.chronicle)) {
+        updateChronicleBoard(chronRes.entries || chronRes.chronicle);
       }
       lastServerSyncUtc = new Date().toISOString();
     } catch (_) {
@@ -1920,17 +2150,45 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     solnikInnerHalo.rotation.z = -t * 0.55;
     solnikAuraMat.opacity = 0.56 + 0.20 * Math.sin(t * 2.2);
 
-    // Update Solnik nameplate position
-    const solNp = nameplateByNumber.get(1);
-    if (solNp) solNp.sprite.position.set(solSt.x, solSt.y + 2.75 + solBreath, solSt.z);
+    // Slot 0: Fixed Hero Nameplate for Solnik MCR-0150 (#001)
+    assignPoolSlot(
+      pooledSlots[0],
+      1,
+      solSt.isTalkingNow ? 'talking' : 'normal',
+      solSt.x,
+      solSt.y + 2.75 + solBreath,
+      solSt.z,
+      solSt.isTalkingNow ? 1.0 : 0.96,
+      3.55,
+      0.84,
+    );
 
-    // B. Animate 6 Named Captains (#002–#007)
+    // B. Animate 6 Named Captains (#002–#007) + Fixed Hero Nameplate Slots 1..6
+    let capSlotIdx = 1;
     for (const [cNum, rig] of captainRigMap.entries()) {
       const st = agentStates.get(cNum);
       const talking = st.isTalkingNow;
       const phase = st.phase;
+      if (st.returningToStation) {
+        const dxR = st.homeX - st.x;
+        const dzR = st.homeZ - st.z;
+        const dR = Math.hypot(dxR, dzR);
+        if (dR < 0.18) {
+          st.x = st.homeX;
+          st.y = st.homeY;
+          st.z = st.homeZ;
+          st.yaw = st.homeYaw;
+          st.returningToStation = false;
+          st.agent.activityState = 'WORKING';
+        } else {
+          const step = Math.min(dR, 2.2 * safeDt);
+          st.x += (dxR / dR) * step;
+          st.z += (dzR / dR) * step;
+          st.yaw = Math.atan2(dxR, dzR);
+        }
+      }
       rig.root.position.set(st.x, st.y, st.z);
-      rig.root.rotation.y = st.overrideYaw !== null ? st.overrideYaw : (rig.homeYaw + Math.sin(t * 0.55 + phase) * 0.22);
+      rig.root.rotation.y = st.overrideYaw !== null ? st.overrideYaw : (st.returningToStation ? st.yaw : (rig.homeYaw + Math.sin(t * 0.55 + phase) * 0.22));
 
       const gesture = talking ? Math.sin(t * 3.8 + phase) : Math.sin(t * 1.7 + phase) * 0.35;
       rig.rigGroup.position.y = Math.sin(t * 1.8 + phase) * 0.025;
@@ -1938,16 +2196,31 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       rig.armR.rotation.x = talking ? (-0.64 - gesture * 0.32) : (-0.28 - gesture * 0.14);
       rig.halo.rotation.z = glbLoaded.captain ? Math.sin(t * 1.1 + phase) * 0.08 : (t * 0.8 + phase);
 
-      const cNp = nameplateByNumber.get(cNum);
-      if (cNp) cNp.sprite.position.set(st.x, st.y + 2.52, st.z);
+      assignPoolSlot(
+        pooledSlots[capSlotIdx],
+        cNum,
+        talking ? 'talking' : 'normal',
+        st.x,
+        st.y + 2.52,
+        st.z,
+        talking ? 1.0 : 0.96,
+        3.05,
+        0.72,
+      );
+      capSlotIdx += 1;
     }
 
-    // C. Animate All 231 Sculpted Island Specialists (#008–#238)
+    // C. Animate All 231 Sculpted Island Specialists (#008–#238) via 2-Tier Body LOD!
+    const hasCam = camera && camera.position && Number.isFinite(camera.position.x);
+    if (hasCam) tmpCamPos.copy(camera.position);
+
+    const specFrameData = [];
     for (let i = 0; i < SPEC_COUNT; i += 1) {
       const ag = specialists[i];
       const st = agentStates.get(ag.agentNumber);
       const talking = st.isTalkingNow;
-      const working = !talking && ag.activityState === 'WORKING';
+      const returning = !talking && st.returningToStation;
+      const working = !talking && !returning && ag.activityState === 'WORKING';
 
       let gait = 0;
       let bob = 0;
@@ -1962,16 +2235,44 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
           st.z = st.overridePos.z;
         }
         if (st.overrideYaw !== null) st.yaw = st.overrideYaw;
+        st.anchorId = 'W15_HERO_TALK_STAGE';
         const gTalk = Math.sin(t * 4.2 + st.phase);
         bob = Math.abs(Math.sin(t * 2.1 + st.phase)) * 0.025;
         armSwingL = -0.48 + gTalk * 0.32;
         armSwingR = -0.62 - gTalk * 0.34;
         legSwing = 0;
+      } else if (returning) {
+        const dxR = st.workX - st.x;
+        const dyR = st.workY - st.y;
+        const dzR = st.workZ - st.z;
+        const distR = Math.hypot(dxR, dzR);
+        if (distR < 0.20) {
+          st.x = st.workX;
+          st.y = st.workY;
+          st.z = st.workZ;
+          st.yaw = st.workYaw;
+          st.returningToStation = false;
+          ag.activityState = 'WORKING';
+          st.anchorId = `W15_STATION_${ag.worldCode}`;
+        } else {
+          const step = Math.min(distR, 2.2 * safeDt);
+          st.x += (dxR / distR) * step;
+          st.y += dyR * Math.min(1, safeDt * 3.0);
+          st.z += (dzR / distR) * step;
+          st.yaw = Math.atan2(dxR, dzR);
+          st.anchorId = `RETURNING_TO_W15_STATION_${ag.worldCode}`;
+          gait = Math.sin(t * 6.4 + st.phase);
+          bob = Math.abs(gait) * 0.052;
+          armSwingL = gait * 0.48;
+          armSwingR = -gait * 0.48;
+          legSwing = gait * 0.52;
+        }
       } else if (working) {
         st.x = st.workX;
         st.y = st.workY;
         st.z = st.workZ;
         st.yaw = st.workYaw + Math.sin(t * 0.9 + st.phase) * 0.16;
+        st.anchorId = `W15_STATION_${ag.worldCode}`;
         const gWork = Math.sin(t * 4.6 + st.phase);
         bob = Math.sin(t * 2.3 + st.phase) * 0.015;
         armSwingL = -0.62 + gWork * 0.18;
@@ -1984,6 +2285,7 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
         st.y = st.loop.y;
         st.z = samp.z;
         st.yaw = Math.atan2(samp.dx * st.loopDir, samp.dz * st.loopDir);
+        st.anchorId = `W15_WALK_LOOP_${st.loopIdx}`;
         gait = Math.sin(t * 5.8 + st.phase);
         bob = Math.abs(gait) * 0.052;
         armSwingL = gait * 0.48;
@@ -1991,12 +2293,35 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
         legSwing = gait * 0.52;
       }
 
-      const baseY = st.y + bob;
+      const camDist = hasCam
+        ? Math.hypot(tmpCamPos.x - st.x, tmpCamPos.y - (st.y + 1.2), tmpCamPos.z - st.z)
+        : Math.hypot(st.x, st.z - 22.0);
+      const isPilot = PILOT_AGENT_NUMS.has(ag.agentNumber);
+      const priorityScore = (talking ? -1000 : 0) + (returning ? -500 : 0) + (isPilot ? -200 : 0) + camDist;
+
+      specFrameData.push({
+        ag,
+        st,
+        talking,
+        working,
+        baseY: st.y + bob,
+        armSwingL,
+        armSwingR,
+        legSwing,
+        camDist,
+        priorityScore,
+      });
+    }
+
+    // Sort indices by priority to assign <= MAX_LOD0_SLOTS to Blender 5.3 GLB LOD0 Hero Pool!
+    specFrameData.sort((a, b) => a.priorityScore - b.priorityScore);
+
+    let lod0Idx = 0;
+    let lod1Idx = 0;
+    const writeSpecialistToPool = (poolIMs, slot, fd, useGlbPivots) => {
+      const { st, working, baseY, armSwingL, armSwingR, legSwing } = fd;
       const cosY = Math.cos(st.yaw);
       const sinY = Math.sin(st.yaw);
-
-      // Exact anatomical restPivotYUp offsets when Blender 5.3 GLB is active (feet flat at y=0, 1.95m height)
-      const useGlbPivots = glbLoaded.agentParts;
       const torsoY = useGlbPivots ? 0.88 : 1.08;
       const pauldronY = useGlbPivots ? 1.39 : 1.44;
       const headY = useGlbPivots ? 1.48 : 1.70;
@@ -2005,25 +2330,52 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       const legY = useGlbPivots ? 0.84 : 0.72;
       const legOffX = useGlbPivots ? 0.105 : 0.12;
 
-      // Torso
       dummy.position.set(st.x, baseY + torsoY, st.z);
       dummy.rotation.set(0, st.yaw, 0, 'YXZ');
       dummy.scale.set(1, 1, 1);
       dummy.updateMatrix();
-      specTorsoIM.setMatrixAt(i, dummy.matrix);
+      poolIMs[0].setMatrixAt(slot, dummy.matrix);
+      tmpColor.setHex(st.robeHex);
+      poolIMs[0].setColorAt(slot, tmpColor);
 
-      // Pauldron Mantle
-      dummy.position.set(st.x, baseY + pauldronY, st.z);
-      dummy.updateMatrix();
-      specPauldronIM.setMatrixAt(i, dummy.matrix);
-
-      // Head
       dummy.position.set(st.x, baseY + headY, st.z);
       dummy.rotation.set(working ? 0.14 : 0, st.yaw, 0, 'YXZ');
       dummy.updateMatrix();
-      specHeadIM.setMatrixAt(i, dummy.matrix);
+      poolIMs[1].setMatrixAt(slot, dummy.matrix);
+      if (!useGlbPivots) {
+        tmpColor.setHex(st.headHex);
+        poolIMs[1].setColorAt(slot, tmpColor);
+      }
 
-      // Floating Trade Crest crowning agent
+      dummy.position.set(st.x - cosY * armOffX, baseY + armY, st.z + sinY * armOffX);
+      dummy.rotation.set(armSwingL, st.yaw, 0, 'YXZ');
+      dummy.updateMatrix();
+      poolIMs[2].setMatrixAt(slot, dummy.matrix);
+
+      dummy.position.set(st.x + cosY * armOffX, baseY + armY, st.z - sinY * armOffX);
+      dummy.rotation.set(armSwingR, st.yaw, 0, 'YXZ');
+      dummy.updateMatrix();
+      poolIMs[3].setMatrixAt(slot, dummy.matrix);
+
+      dummy.position.set(st.x - cosY * legOffX, baseY + legY, st.z + sinY * legOffX);
+      dummy.rotation.set(-legSwing, st.yaw, 0, 'YXZ');
+      dummy.updateMatrix();
+      poolIMs[4].setMatrixAt(slot, dummy.matrix);
+
+      dummy.position.set(st.x + cosY * legOffX, baseY + legY, st.z - sinY * legOffX);
+      dummy.rotation.set(legSwing, st.yaw, 0, 'YXZ');
+      dummy.updateMatrix();
+      poolIMs[5].setMatrixAt(slot, dummy.matrix);
+
+      dummy.position.set(st.x, baseY + pauldronY, st.z);
+      dummy.rotation.set(0, st.yaw, 0, 'YXZ');
+      dummy.updateMatrix();
+      poolIMs[6].setMatrixAt(slot, dummy.matrix);
+      if (!useGlbPivots) {
+        tmpColor.setHex(st.pauldronHex);
+        poolIMs[6].setColorAt(slot, tmpColor);
+      }
+
       if (useGlbPivots) {
         dummy.position.set(st.x, baseY + 1.92 + Math.sin(t * 2.5 + st.phase) * 0.05, st.z);
       } else {
@@ -2031,65 +2383,83 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       }
       dummy.rotation.set(0, t * 1.4 + st.phase, 0, 'YXZ');
       dummy.updateMatrix();
-      specCrestIM.setMatrixAt(i, dummy.matrix);
+      poolIMs[7].setMatrixAt(slot, dummy.matrix);
+      tmpColor.setHex(st.crestHex);
+      poolIMs[7].setColorAt(slot, tmpColor);
+    };
 
-      // Left (-X local) & Right (+X local) Arms at exact shoulder pivots
-      dummy.position.set(st.x - cosY * armOffX, baseY + armY, st.z + sinY * armOffX);
-      dummy.rotation.set(armSwingL, st.yaw, 0, 'YXZ');
-      dummy.updateMatrix();
-      specArmLIM.setMatrixAt(i, dummy.matrix);
-
-      dummy.position.set(st.x + cosY * armOffX, baseY + armY, st.z - sinY * armOffX);
-      dummy.rotation.set(armSwingR, st.yaw, 0, 'YXZ');
-      dummy.updateMatrix();
-      specArmRIM.setMatrixAt(i, dummy.matrix);
-
-      // Left (-X local) & Right (+X local) Legs at exact hip pivots
-      dummy.position.set(st.x - cosY * legOffX, baseY + legY, st.z + sinY * legOffX);
-      dummy.rotation.set(-legSwing, st.yaw, 0, 'YXZ');
-      dummy.updateMatrix();
-      specLegLIM.setMatrixAt(i, dummy.matrix);
-
-      dummy.position.set(st.x + cosY * legOffX, baseY + legY, st.z - sinY * legOffX);
-      dummy.rotation.set(legSwing, st.yaw, 0, 'YXZ');
-      dummy.updateMatrix();
-      specLegRIM.setMatrixAt(i, dummy.matrix);
-
-      // Floating Nameplate above each specialist
-      const np = nameplateByNumber.get(ag.agentNumber);
-      if (np) {
-        np.sprite.position.set(st.x, baseY + (talking ? 2.48 : 2.24), st.z);
+    for (let k = 0; k < specFrameData.length; k += 1) {
+      const fd = specFrameData[k];
+      const eligibleLod0 = glbLoaded.agentParts && lod0Idx < MAX_LOD0_SLOTS && (fd.talking || fd.camDist < 26.0 || PILOT_AGENT_NUMS.has(fd.ag.agentNumber));
+      if (eligibleLod0) {
+        writeSpecialistToPool(specLOD0IMs, lod0Idx, fd, true);
+        lod0Idx += 1;
+      } else {
+        writeSpecialistToPool(specLOD1IMs, lod1Idx, fd, false);
+        lod1Idx += 1;
       }
     }
 
-    for (let i = 0; i < specIMs.length; i += 1) {
-      specIMs[i].instanceMatrix.needsUpdate = true;
+    activeLod0Count = lod0Idx;
+    activeLod1Count = lod1Idx;
+    for (let i = 0; i < specLOD0IMs.length; i += 1) {
+      specLOD0IMs[i].count = lod0Idx;
+      specLOD0IMs[i].instanceMatrix.needsUpdate = true;
+      if (specLOD0IMs[i].instanceColor) specLOD0IMs[i].instanceColor.needsUpdate = true;
+    }
+    for (let i = 0; i < specLOD1IMs.length; i += 1) {
+      specLOD1IMs[i].count = lod1Idx;
+      specLOD1IMs[i].instanceMatrix.needsUpdate = true;
+      if (specLOD1IMs[i].instanceColor) specLOD1IMs[i].instanceColor.needsUpdate = true;
     }
 
-    // D. Smart 4K Nameplate LOD (always crystal-sharp for Solnik, Captains & Talking Pair!)
-    const hasCam = camera && camera.position && Number.isFinite(camera.position.x);
-    if (hasCam) tmpCamPos.copy(camera.position);
-    for (const [num, np] of nameplateByNumber.entries()) {
-      const st = agentStates.get(num);
-      const isHero = st.agent.isSolnik || st.agent.isCaptain;
-      if (st.isTalkingNow) {
-        np.mat.opacity = 1.0;
-        np.sprite.scale.set(3.45, 0.82, 1);
-      } else if (isHero) {
-        np.mat.opacity = 0.96;
-        np.sprite.scale.set(np.baseW, np.baseH, 1);
-      } else if (hasCam) {
-        const d = tmpCamPos.distanceTo(np.sprite.position);
-        const maxVisDist = cinematicShowcaseMode ? 28.0 : 38.0;
-        const fade = d < 14.0 ? 0.90 : d > maxVisDist ? 0.18 : (0.90 - ((d - 14.0) / (maxVisDist - 14.0)) * 0.72);
-        np.mat.opacity = fade;
-        const scBoost = d < 12.0 ? 1.12 : 1.0;
-        np.sprite.scale.set(np.baseW * scBoost, np.baseH * scBoost, 1);
+    // D. 32-Slot Pooled Nameplate Assignment (Slots 7..8 = Talking Specialists; Slots 9..31 = 23 Nearest Specialists!)
+    let talkSlotIdx = 7;
+    let specSlotIdx = 9;
+    const maxVisDist = cinematicShowcaseMode ? 26.0 : 34.0;
+    for (let k = 0; k < specFrameData.length; k += 1) {
+      const fd = specFrameData[k];
+      if (fd.talking && talkSlotIdx <= 8) {
+        assignPoolSlot(
+          pooledSlots[talkSlotIdx],
+          fd.ag.agentNumber,
+          'talking',
+          fd.st.x,
+          fd.baseY + 2.48,
+          fd.st.z,
+          1.0,
+          3.45,
+          0.82,
+        );
+        talkSlotIdx += 1;
+      } else if (specSlotIdx < POOLED_NAMEPLATE_SLOTS && (!hasCam || fd.camDist <= maxVisDist || PILOT_AGENT_NUMS.has(fd.ag.agentNumber))) {
+        const fade = fd.camDist < 14.0 ? 0.92 : Math.max(0.28, 0.92 - ((fd.camDist - 14.0) / Math.max(1, maxVisDist - 14.0)) * 0.64);
+        const scBoost = fd.camDist < 12.0 ? 1.12 : 1.0;
+        assignPoolSlot(
+          pooledSlots[specSlotIdx],
+          fd.ag.agentNumber,
+          'normal',
+          fd.st.x,
+          fd.baseY + 2.24,
+          fd.st.z,
+          fade,
+          2.15 * scBoost,
+          0.51 * scBoost,
+        );
+        specSlotIdx += 1;
       }
     }
+    // Hide any unused pool slots so Three.js issues ZERO wasted draw calls!
+    for (let s = talkSlotIdx; s <= 8; s += 1) {
+      pooledSlots[s].sprite.visible = false;
+    }
+    for (let s = specSlotIdx; s < POOLED_NAMEPLATE_SLOTS; s += 1) {
+      pooledSlots[s].sprite.visible = false;
+    }
+    activeNameplateDrawCalls = 7 + (talkSlotIdx - 7) + (specSlotIdx - 9);
 
-    // E. Animate Active Conversation Beam Packets, Floor Rings & Bubble Breathing
-    if (activeCurve && activeExchange) {
+    // E. Animate Active Conversation Beam Packets, Floor Rings & Bubble Breathing (muted cleanly in Sanctuary Mode!)
+    if (!sanctuaryMuted && activeCurve && activeExchange) {
       const pulse = 0.85 + 0.15 * Math.sin(t * 4.5);
       activeBeamCoreMat.opacity = 0.86 + 0.12 * Math.sin(t * 3.2);
       activeBeamHaloMat.opacity = 0.30 + 0.16 * Math.sin(t * 2.8);
@@ -2110,7 +2480,7 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     }
   }
 
-  // Run one initial frame so all 238 bodies & nameplates are positioned cleanly at t = 0
+  // Run one initial frame so all 238 bodies & pooled nameplates are positioned cleanly at t = 0
   update(0.016, 0.0, 'SUNSET', null);
 
   // ==========================================================================
@@ -2134,9 +2504,17 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       captainsPresent: CAPTAIN_SPECS.length,
       specialistsCount: SPEC_COUNT,
       workStationsCount: stations.length,
-      nameplatesCount: nameplateByNumber.size,
-      activeConversationBeams: activeBeamCoreMesh ? 1 : 0,
-      historyThreadsCount: activeHistoryThreadCount,
+      nameplatesCount: roster.length,
+      pooledNameplateSlots: POOLED_NAMEPLATE_SLOTS,
+      activeNameplateDrawCalls,
+      lod0ActiveCount: activeLod0Count,
+      lod1ActiveCount: activeLod1Count,
+      maxLod0Slots: MAX_LOD0_SLOTS,
+      chronicleStelePresent: Boolean(chronicleSteleGroup),
+      chronicleEntriesCount: chronicleEntries.length,
+      sanctuaryMuted,
+      activeConversationBeams: (!sanctuaryMuted && activeBeamCoreMesh) ? 1 : 0,
+      historyThreadsCount: sanctuaryMuted ? 0 : activeHistoryThreadCount,
       exchangesCount: recentExchanges.length,
       activeExchangeId: activeExchange ? activeExchange.exchangeId || null : null,
       activeChatBubbleText: bubbleMsg,
@@ -2157,7 +2535,7 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       name: st.agent.name,
       worldCode: st.agent.worldCode,
       role: st.agent.role,
-      activityState: st.isTalkingNow ? 'TALKING' : st.agent.activityState,
+      activityState: st.isTalkingNow ? 'TALKING' : (st.returningToStation ? 'RETURNING_TO_STATION' : st.agent.activityState),
       isSolnik: st.agent.isSolnik,
       isCaptain: st.agent.isCaptain,
       x: st.x,
@@ -2165,6 +2543,45 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
       z: st.z,
       yaw: st.yaw,
     };
+  }
+
+  function getAgentSpatialState(num) {
+    const st = agentStates.get(Number(num));
+    if (!st) return null;
+    return {
+      agentNumber: st.agent.agentNumber,
+      name: st.agent.name,
+      current_world: st.agent.worldCode,
+      workstation_id: `W15_STATION_${st.agent.worldCode}`,
+      anchor_id: st.anchorId,
+      zone_type: st.zoneType,
+      nav_target: st.returningToStation ? `W15_STATION_${st.agent.worldCode}` : st.anchorId,
+      activity_state: st.isTalkingNow ? 'TALKING' : (st.returningToStation ? 'RETURNING_TO_STATION' : st.agent.activityState),
+      is_returning_to_station: Boolean(st.returningToStation),
+      is_pilot: PILOT_AGENT_NUMS.has(st.agent.agentNumber),
+      position: { x: Number(st.x.toFixed(2)), y: Number(st.y.toFixed(2)), z: Number(st.z.toFixed(2)) },
+    };
+  }
+
+  const tmpRayPt = new THREE.Vector3();
+  const tmpRayClosest = new THREE.Vector3();
+  function pickAgentFromRaycaster(raycaster, maxRadius = 1.15) {
+    if (!raycaster || !raycaster.ray) return null;
+    let bestNum = null;
+    let bestDistAlongRay = Infinity;
+    for (const [num, st] of agentStates.entries()) {
+      tmpRayPt.set(st.x, st.y + 1.15, st.z);
+      raycaster.ray.closestPointToPoint(tmpRayPt, tmpRayClosest);
+      const perpDist = tmpRayClosest.distanceTo(tmpRayPt);
+      if (perpDist <= maxRadius) {
+        const along = raycaster.ray.origin.distanceTo(tmpRayClosest);
+        if (along < bestDistAlongRay) {
+          bestDistAlongRay = along;
+          bestNum = num;
+        }
+      }
+    }
+    return bestNum !== null ? getAgentSpatialState(bestNum) : null;
   }
 
   function setCinematicShowcaseMode(enabled) {
@@ -2198,14 +2615,22 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
     solnikRoot,
     captainsGroup,
     nameplatesGroup,
+    chronicleSteleGroup,
     talkGroup,
     chatBubbleSprite,
     getStats,
     getAgentPosition,
+    getAgentSpatialState,
     getExchanges: () => recentExchanges.slice(),
     focusExchange,
     syncFromServer,
     triggerLiveExchange,
+    triggerAgentReturnToStation,
+    updateChronicleBoard,
+    setSanctuaryMuteMode,
+    setSanctuaryMute: setSanctuaryMuteMode,
+    isSanctuaryMuted: () => sanctuaryMuted,
+    pickAgentFromRaycaster,
     applyServerAgentsSnapshot,
     applyServerExchanges,
     setCinematicShowcaseMode,

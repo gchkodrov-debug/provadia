@@ -1346,6 +1346,148 @@
       }, 200, mode));
     }
 
+    // 14d. Amended File 218 (v15.0) — Embodied AI Agents Inside the 290-Quest RPG offline HTTP 200 fallbacks (zero-404!)
+    if (method === 'GET' && p === '/api/rpg/agents/pilot') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        pilotCount: 12,
+        hubCount: 6,
+        fieldCount: 6,
+        totalWorkforceAgents: 238,
+        zeroNewSpending: true,
+        ring3NonMonetaryOnly: true,
+        pilotAgents: [],
+        disputes: [],
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/rpg/agents/telemetry') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        zeroNewSpending: true,
+        freeModelsOnlyEnforced: true,
+        ring3NonMonetaryOnly: true,
+        openrouterSyncCalls: 0,
+        turnStats: { totalTalkTurns: 0, liveSyncTurns: 0, fallbackPct: 100, blockedInjectionAttempts: 0, echoLoopsBlocked: 0 },
+        modelPlantSync: { openrouterSyncCalls: 0, perRoad: {} },
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/rpg/chronicle') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        title: 'Chronicle of the 29 Worlds',
+        verifiedOnly: true,
+        quarantinedClaimsExcluded: true,
+        count: 0,
+        entries: [],
+        activeDisputes: [],
+      }, 200, mode));
+    }
+    var dutyMatch = p.match(/^\/api\/rpg\/agents\/(\d+)\/duty-card$/);
+    if (method === 'GET' && dutyMatch) {
+      var dNum = Number(dutyMatch[1]);
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: 'DUTY_CARD_OFFLINE',
+        httpStatus: 200,
+        agentNumber: dNum,
+        numberTag: '#' + String(dNum).padStart(3, '0'),
+        name: 'Agent #' + String(dNum).padStart(3, '0'),
+        stationWorld: 'W15',
+        fallbackBarks: ['Standing watch in offline Duty-Card mode—the authored 290-quest spine remains 100% playable.'],
+        quickChips: [
+          { id: 'CHIP_STATION_STATUS', label: 'Ask about shift work', text: 'How is the current shift going?' },
+          { id: 'CHIP_CLUE', label: 'Ask for quest clue', text: 'Do you have a clue for my current quest?' },
+        ],
+      }, 200, mode));
+    }
+    var chronMatch = p.match(/^\/api\/rpg\/agents\/(\d+)\/chronicle$/);
+    if (method === 'GET' && chronMatch) {
+      var cNum = Number(chronMatch[1]);
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        agentNumber: cNum,
+        numberTag: '#' + String(cNum).padStart(3, '0'),
+        entries: [],
+        relatedDisputes: [],
+      }, 200, mode));
+    }
+    var talkMatch = p.match(/^\/api\/rpg\/agents\/(\d+)\/talk$/);
+    if (method === 'POST' && talkMatch) {
+      var tNum218 = Number(talkMatch[1]);
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: 'DUTY_CARD_OFFLINE',
+        latencyMs: 2,
+        agentNumber: tNum218,
+        numberTag: '#' + String(tNum218).padStart(3, '0'),
+        action: 'STAY_AT_STATION',
+        zeroNewSpending: true,
+        openrouterSyncCalls: 0,
+        envelope: {
+          intent: 'OFFER_CLUE',
+          utterance: 'Offline Duty-Card mode active—my station work holds steady while the live VPS reconnects.',
+          referenced_tick_id: 1,
+          tool_id: null,
+          film_id: null,
+          work_order_id: null,
+          tone: 'focused',
+        },
+        quickChips: [
+          { id: 'CHIP_STATION_STATUS', label: 'Ask about shift work', text: 'How is the current shift going?' },
+          { id: 'CHIP_CLUE', label: 'Ask for quest clue', text: 'Do you have a clue for my current quest?' },
+        ],
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/rpg/agents/partner/bond') {
+      var bBody = parseBody(init);
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        swornPartnerNumber: Number(bBody.agentNumber || 25),
+        zeroGuiltRule: true,
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/rpg/agents/partner/handover') {
+      var simT = Number(url.searchParams.get('simulateOfflineTicks') || 14);
+      var hNum = Number(url.searchParams.get('agentNumber') || 25);
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        zeroGuiltAbsence: true,
+        handoverReady: simT >= 10,
+        elapsedTicks: simT,
+        partner: { agentNumber: hNum, numberTag: '#' + String(hNum).padStart(3, '0'), name: 'Agent #' + String(hNum).padStart(3, '0'), stationWorld: 'W02' },
+        greeting: 'Welcome back—no rush while you were away, I kept the bench steady.',
+        workCompletedWhileAway: ['Maintained station calibration while offline.'],
+        rivalryHook: { rivalNumber: 17, text: 'Agent #017 kept the forge cadence tight while you were away.' },
+        linkedWorkOrder: null,
+      }, 200, mode));
+    }
+    if (method === 'POST' && (p === '/api/rpg/agents/work-order/accept' || p === '/api/rpg/agents/work-order/complete' || p === '/api/rpg/agents/dispute/resolve')) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        ring3NonMonetary: true,
+        prvTransferred: 0,
+        pmusdTransferred: 0,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+      }, 200, mode));
+    }
+
     // Catch-all: NEVER return 404 or 503 on /api/* — always return honest HTTP 200 labeled fallback
     return Promise.resolve(respond({
       ok: false,

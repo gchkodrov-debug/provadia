@@ -364,6 +364,96 @@
     }
     .panel-toggle-fab.is-visible { display: inline-flex; }
 
+    /* File 218: Left-Top 12-Pilot Bar & Direct Interaction Controls (hidden in ?cinema=1 via .w15-hud) */
+    .pilot-dock {
+      position: fixed;
+      top: 70px;
+      left: 18px;
+      z-index: 24;
+      width: min(350px, calc(100vw - 420px));
+      border-radius: 15px;
+      background: var(--glass);
+      border: 1px solid rgba(236, 196, 106, 0.34);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pilot-dock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pilot-dock-kicker {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .pilot-dock-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .pilot-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .pilot-actions-row .btn {
+      padding: 5px 9px;
+      font-size: 10.5px;
+    }
+    .pilot-chips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .pilot-chip {
+      appearance: none;
+      text-align: left;
+      border-radius: 9px;
+      border: 1px solid rgba(84, 232, 255, 0.24);
+      background: rgba(11, 20, 38, 0.86);
+      color: #eaf5ff;
+      padding: 6px 7px;
+      cursor: pointer;
+      transition: all 150ms ease;
+      min-width: 0;
+    }
+    .pilot-chip:hover {
+      border-color: var(--gold);
+      background: rgba(24, 42, 72, 0.94);
+      box-shadow: 0 0 14px rgba(236, 196, 106, 0.24);
+    }
+    .pilot-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .pilot-chip-world {
+      font-size: 8.5px;
+      color: var(--cyan);
+    }
+    .pilot-chip-name {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #eef6ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
     @media (min-width: 2400px) {
       .site-nav { padding: 16px 32px; }
       .coin-mark { width: 48px; height: 48px; }
@@ -371,6 +461,14 @@
       .nav-sub { font-size: 15.5px; }
       .status-pill, .nav-link, .btn { font-size: 16px; padding: 10px 18px; }
       .board-panel { top: 96px; width: 540px; border-radius: 22px; }
+      .pilot-dock { top: 96px; width: 510px; border-radius: 22px; padding: 16px 18px; gap: 12px; }
+      .pilot-dock-kicker { font-size: 13.5px; }
+      .pilot-dock-hint { font-size: 14.5px; }
+      .pilot-actions-row .btn { padding: 8px 14px; font-size: 14.5px; }
+      .pilot-chip { padding: 9px 11px; border-radius: 12px; }
+      .pilot-chip-top { font-size: 13px; }
+      .pilot-chip-world { font-size: 12px; }
+      .pilot-chip-name { font-size: 14.5px; }
       .panel-title { font-size: 22px; }
       .census-val { font-size: 20px; }
       .census-key { font-size: 13px; }
@@ -379,6 +477,7 @@
     }
     @media (max-width: 960px) {
       .nav-sub { display: none; }
+      .pilot-dock { display: none; }
       .presets-dock { max-width: calc(100vw - 36px); }
       .board-panel { top: auto; height: 42vh; bottom: 72px; }
     }
@@ -401,6 +500,22 @@
       <a class="nav-link nav-link-gold" href="/">← Return to One Land</a>
     </div>
   </header>
+
+  <aside class="pilot-dock w15-hud" id="pilotDock" aria-label="File 218 — 12 Embodied Pilot Specialists">
+    <div class="pilot-dock-head">
+      <div>
+        <div class="pilot-dock-kicker">FILE 218 · 12 PILOT SPECIALISTS</div>
+        <div class="pilot-dock-hint">Click any 3D agent in the plaza or pick a specialist below</div>
+      </div>
+    </div>
+    <div class="pilot-actions-row">
+      <button type="button" class="btn btn-primary" id="btnHudTalk">Talk (#025)</button>
+      <button type="button" class="btn" id="btnHudHandover">Shift Handover</button>
+      <button type="button" class="btn" id="btnHudChronicle">Chronicle</button>
+      <button type="button" class="btn" id="btnHudTelemetry">Telemetry</button>
+    </div>
+    <div class="pilot-chips-grid" id="pilotChipsGrid"></div>
+  </aside>
 
   <nav class="presets-dock w15-hud" aria-label="W15 Camera Presets">
     <span class="preset-label">CAMERA</span>
@@ -450,6 +565,7 @@
     import { createWaterfrontAtmosphereAndWater } from '/world/waterfront_atmosphere_water.mjs';
     import { createHolographicScreenSystem } from '/world/holographic_screens_v11.mjs';
     import { buildAiCityW15 } from '/world/ai_city_w15_v11.mjs';
+    import { createAgentHudV15, DEFAULT_12_PILOT_AGENTS } from '/world/provadia_agent_hud_v15.mjs';
 
     const params = new URLSearchParams(window.location.search);
     const isCinemaMode = params.get('cinema') === '1';
@@ -792,6 +908,125 @@
       renderStep(dt, simTime);
     }
 
+    // File 218: Embodied AI Agent HUD + 12-Pilot Bar + 3D Click-to-Talk Picker + URL Deep Links
+    const agentHud = createAgentHudV15();
+    let selectedPilotNumber = 25;
+
+    function focusAgentCamera(agentNumber, durationSec = 1.1) {
+      const api = window.PROVADIA_W15_BODIES;
+      if (!api || typeof api.getAgentPosition !== 'function') return false;
+      const p = api.getAgentPosition(Number(agentNumber) || 1);
+      if (!p) return false;
+      const len = Math.hypot(p.x, p.z) || 1;
+      const nx = p.x / len;
+      const nz = p.z / len;
+      const camPos = [p.x + nx * 9.5 + 2.2, p.y + 3.4, p.z + nz * 9.5 + 3.5];
+      const targetPos = [p.x, p.y + 1.65, p.z];
+      glideCameraTo(camPos, targetPos, durationSec);
+      return true;
+    }
+
+    function renderPilotChips(list) {
+      const grid = document.getElementById('pilotChipsGrid');
+      if (!grid) return;
+      const pilots = Array.isArray(list) && list.length ? list : DEFAULT_12_PILOT_AGENTS;
+      grid.innerHTML = pilots.slice(0, 12).map((a) => `
+        <button type="button" class="pilot-chip" data-pilot-num="${Number(a.agentNumber)}" title="#${pad3(a.agentNumber)} ${esc(a.name)} — ${esc(a.role || a.stationWorld || 'W15')}">
+          <div class="pilot-chip-top">
+            <span>#${pad3(a.agentNumber)}</span>
+            <span class="pilot-chip-world">${esc(a.stationWorld || a.worldCode || 'W15')}</span>
+          </div>
+          <div class="pilot-chip-name">${esc(a.name)}</div>
+        </button>
+      `).join('');
+      grid.querySelectorAll('[data-pilot-num]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const num = Number(btn.getAttribute('data-pilot-num')) || 25;
+          selectedPilotNumber = num;
+          const talkBtn = document.getElementById('btnHudTalk');
+          if (talkBtn) talkBtn.textContent = `Talk (#${pad3(num)})`;
+          if (!document.body.classList.contains('cinema-mode')) {
+            focusAgentCamera(num, 1.05);
+          }
+          agentHud?.open(num);
+        });
+      });
+    }
+
+    renderPilotChips(DEFAULT_12_PILOT_AGENTS);
+    fetch('/api/rpg/agents/pilot', { cache: 'no-cache' })
+      .then((r) => (r && r.ok ? r.json() : null))
+      .then((j) => {
+        if (j && Array.isArray(j.pilotAgents) && j.pilotAgents.length) {
+          renderPilotChips(j.pilotAgents);
+        }
+      })
+      .catch(() => null);
+
+    document.getElementById('btnHudTalk')?.addEventListener('click', () => agentHud?.open(selectedPilotNumber));
+    document.getElementById('btnHudHandover')?.addEventListener('click', () => agentHud?.openHandover(selectedPilotNumber));
+    document.getElementById('btnHudChronicle')?.addEventListener('click', () => agentHud?.openChronicle(selectedPilotNumber));
+    document.getElementById('btnHudTelemetry')?.addEventListener('click', () => agentHud?.openTelemetry());
+
+    // 3D Click-to-Talk Picker on #w15Canvas (distinguishes click vs OrbitControls drag; checks 12 pilots + all 238 + Chronicle Stele)
+    let ptrDownPos = null;
+    const projVec = new THREE.Vector3();
+    canvas.addEventListener('pointerdown', (e) => {
+      ptrDownPos = { x: e.clientX, y: e.clientY };
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      if (!ptrDownPos) return;
+      const dist = Math.hypot(e.clientX - ptrDownPos.x, e.clientY - ptrDownPos.y);
+      ptrDownPos = null;
+      if (dist > 6) return;
+      const rect = canvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+
+      // Check W15 Chronicle Stele at (-11.8, 4.1, 24.4)
+      projVec.set(-11.8, 4.1, 24.4).project(camera);
+      if (projVec.z >= -1 && projVec.z <= 1) {
+        const sx = (projVec.x * 0.5 + 0.5) * rect.width;
+        const sy = (-projVec.y * 0.5 + 0.5) * rect.height;
+        if (Math.hypot(sx - clickX, sy - clickY) < 42) {
+          agentHud?.openChronicle(selectedPilotNumber);
+          return;
+        }
+      }
+
+      const api = window.PROVADIA_W15_BODIES;
+      if (!api || typeof api.getAgentPosition !== 'function') return;
+      const pilotSet = new Set(DEFAULT_12_PILOT_AGENTS.map((a) => a.agentNumber));
+      let bestNum = null;
+      let bestScore = Infinity;
+      for (let n = 1; n <= 238; n++) {
+        const p = api.getAgentPosition(n);
+        if (!p) continue;
+        projVec.set(p.x, (p.y || 2.4) + 1.35, p.z).project(camera);
+        if (projVec.z < -1 || projVec.z > 1) continue;
+        const sx = (projVec.x * 0.5 + 0.5) * rect.width;
+        const sy = (-projVec.y * 0.5 + 0.5) * rect.height;
+        const pxDist = Math.hypot(sx - clickX, sy - clickY);
+        const hitRadius = pilotSet.has(n) ? 46 : 34;
+        if (pxDist <= hitRadius) {
+          const score = pxDist - (pilotSet.has(n) ? 10 : 0) + projVec.z * 8;
+          if (score < bestScore) {
+            bestScore = score;
+            bestNum = n;
+          }
+        }
+      }
+      if (bestNum != null) {
+        selectedPilotNumber = bestNum;
+        const talkBtn = document.getElementById('btnHudTalk');
+        if (talkBtn) talkBtn.textContent = `Talk (#${pad3(bestNum)})`;
+        if (!document.body.classList.contains('cinema-mode')) {
+          focusAgentCamera(bestNum, 0.95);
+        }
+        agentHud?.open(bestNum);
+      }
+    });
+
     // Expose clean viewer & filming bridge alongside window.PROVADIA_W15_BODIES
     window.PROVADIA_W15_VIEWER = {
       isReady: () => ready,
@@ -801,6 +1036,9 @@
       renderer,
       w15City,
       atmosphere,
+      agentHud,
+      focusAgentCamera,
+      openAgentHud: (n = 25) => agentHud?.open(n),
       setCameraPose,
       glideCameraTo,
       setPreset,
@@ -826,6 +1064,7 @@
         drawCalls: renderer.info.render.calls,
         triangles: renderer.info.render.triangles,
         exchangesCount: cachedExchanges.length,
+        agentHudState: agentHud ? agentHud.getState() : null,
         bodiesStats: window.PROVADIA_W15_BODIES && window.PROVADIA_W15_BODIES.getStats
           ? window.PROVADIA_W15_BODIES.getStats()
           : null,
@@ -840,6 +1079,19 @@
     animate();
     syncLiveWorkforceAndExchanges();
     setInterval(syncLiveWorkforceAndExchanges, 15000);
+
+    // File 218 URL query hooks (?agent=25, ?handover=1, ?chronicle=1, ?telemetry=1)
+    const qAgent = params.get('agent') ? Math.max(1, Math.min(238, Number(params.get('agent')) || 25)) : null;
+    if (qAgent) selectedPilotNumber = qAgent;
+    if (params.get('telemetry') === '1') {
+      agentHud?.openTelemetry();
+    } else if (params.get('handover') === '1') {
+      agentHud?.openHandover(qAgent || 25);
+    } else if (params.get('chronicle') === '1') {
+      agentHud?.openChronicle(qAgent || 25);
+    } else if (qAgent) {
+      agentHud?.open(qAgent);
+    }
   </script>
 </body>
 </html>

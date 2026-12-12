@@ -21,6 +21,7 @@
  */
 
 import { createW15LiveBlueHologramBoard } from './w15_live_blue_hologram_v12_2.mjs';
+import { createOneLandFieldAgentsV14_3 } from './one_land_field_agents_v14_3.mjs';
 
 function createPrng(seed) {
   let s = seed >>> 0;
@@ -1737,7 +1738,14 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
   // Initialize Film-Mined Living Medallions at t = 0 so initial static frame is crisp!
   updateFilmMedallions(0, 0.08);
 
-  function update(dt, t, timeOfDay = 'DAYLIGHT') {
+  // ============================================================================
+  // 8. AMENDED FILE 218 (v15.0) — 6 FIELD PILOT AGENTS ON W01, W02 & W08 PLAZAS
+  // Additive mount inside guaranteed-clear central plaza rings (<= 12 extra DCs).
+  // ============================================================================
+  const fieldAgents = createOneLandFieldAgentsV14_3(THREE, m, ONE_LAND_ISLANDS_29, opts);
+  group.add(fieldAgents.group);
+
+  function update(dt, t, timeOfDay = 'DAYLIGHT', camera = null) {
     const time = typeof t === 'number' && Number.isFinite(t) ? t : 0;
     const tod = String(timeOfDay || 'DAYLIGHT').trim().toUpperCase();
     const dusk = tod === 'NIGHT' ? 1.0 : tod === 'SUNSET' ? 0.78 : tod === 'SUNRISE' ? 0.42 : 0.08;
@@ -1749,6 +1757,10 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
 
     updateSurferInstruments(time);
     updateFilmMedallions(time, dusk);
+
+    if (fieldAgents && typeof fieldAgents.update === 'function') {
+      fieldAgents.update(dt, time, camera);
+    }
 
     for (let i = 0; i < animatedSpinners.length; i++) {
       const sp = animatedSpinners[i];
@@ -1771,6 +1783,7 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
     bridgeGroups,
     w15BlueHologram,
     filmMedallionsGroup,
+    fieldAgents,
     stats: {
       totalIslands: ONE_LAND_ISLANDS_29.length,
       worlds29Count: 29,
@@ -1781,6 +1794,7 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
       horizonSpiresCount: horizonSpireT.length,
       surferInstrumentsCount: surferCount,
       filmMinedMedallionsCount: medallionCount,
+      fieldPilotAgentsCount: fieldAgents ? fieldAgents.agents.length : 0,
     },
     getWalkSurface,
     getNearestIsland,

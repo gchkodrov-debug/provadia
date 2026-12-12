@@ -123,6 +123,7 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
   const onEnterIsland = typeof opts.onEnterIsland === 'function' ? opts.onEnterIsland : null;
   const onEnterHouse = typeof opts.onEnterHouse === 'function' ? opts.onEnterHouse : null;
   const onOpenSurferTool = typeof opts.onOpenSurferTool === 'function' ? opts.onOpenSurferTool : null;
+  const onTalkFieldAgent = typeof opts.onTalkFieldAgent === 'function' ? opts.onTalkFieldAgent : null;
   const onWalkModeChange = typeof opts.onWalkModeChange === 'function' ? opts.onWalkModeChange : null;
   const getCitizenId = typeof opts.getCitizenId === 'function'
     ? opts.getCitizenId
@@ -157,6 +158,7 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
     bridgesCrossedCount: 0,
     nearSanctuary: null,
     nearLivingInstrument: null,
+    nearFieldAgent: null,
     activePromptText: '',
     savedCameraPos: null,
     savedControlsTarget: null,
@@ -282,12 +284,20 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
     return typeof raw === 'string' ? raw.trim() : '';
   }
 
-  function updateHousePrompt(sanctuaryIsland, instrumentIsland) {
+  function updateHousePrompt(sanctuaryIsland, instrumentIsland, fieldAgent = null) {
     state.nearSanctuary = sanctuaryIsland || null;
     state.nearLivingInstrument = instrumentIsland || null;
+    state.nearFieldAgent = fieldAgent || null;
     let promptText = '';
-    if ((instrumentIsland || sanctuaryIsland) && state.walking && !state.hidePrompts) {
-      if (instrumentIsland) {
+    if ((fieldAgent || instrumentIsland || sanctuaryIsland) && state.walking && !state.hidePrompts) {
+      if (fieldAgent) {
+        const tag = fieldAgent.numberTag || `#${String(fieldAgent.agentNumber || 0).padStart(3, '0')}`;
+        const worldTag = fieldAgent.stationWorld ? ` (${fieldAgent.stationWorld})` : '';
+        const extraHints = instrumentIsland
+          ? ' · Press T for Living Tool · Press E for houses'
+          : (sanctuaryIsland ? ' · Press E for houses' : '');
+        promptText = `Press F to speak with ${tag} ${fieldAgent.name}${worldTag}${extraHints}`;
+      } else if (instrumentIsland) {
         const label = instrumentIsland.name || instrumentIsland.canonicalName || instrumentIsland.worldCode || 'World';
         const instName = resolveMinedInstrumentName(instrumentIsland);
         promptText = instName
@@ -492,7 +502,31 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
         }
       }
     }
-    updateHousePrompt(nearestSanctuary || nearestInstrument, nearestInstrument);
+
+    let nearestFieldAgent = null;
+    if (archipelago.fieldAgents && typeof archipelago.fieldAgents.getNearestFieldAgent === 'function') {
+      try {
+        nearestFieldAgent = archipelago.fieldAgents.getNearestFieldAgent(state.x, state.z, 6.5);
+      } catch (_) {
+        nearestFieldAgent = null;
+      }
+    }
+    updateHousePrompt(nearestSanctuary || nearestInstrument, nearestInstrument, nearestFieldAgent);
+  }
+
+  function openNearbyFieldAgent() {
+    const target = state.nearFieldAgent;
+    if (!target || !Number.isFinite(target.agentNumber)) return false;
+    if (onTalkFieldAgent) {
+      try { onTalkFieldAgent(target.agentNumber, target); return true; } catch (_) {}
+    }
+    if (hasDom && window.PROVADIA_AGENT_HUD_V15 && typeof window.PROVADIA_AGENT_HUD_V15.open === 'function') {
+      try {
+        window.PROVADIA_AGENT_HUD_V15.open(target.agentNumber);
+        return true;
+      } catch (_) {}
+    }
+    return false;
   }
 
   function openNearbySurferTool() {
@@ -985,6 +1019,11 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
       toggleHudChrome();
       return;
     }
+    if (code === 'KeyF' && state.nearFieldAgent) {
+      ev.preventDefault();
+      openNearbyFieldAgent();
+      return;
+    }
     if (code === 'KeyT' && state.nearLivingInstrument) {
       ev.preventDefault();
       openNearbySurferTool();
@@ -1096,8 +1135,10 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
     getBridgesCount,
     getArchipelago,
     getNearLivingInstrument: () => state.nearLivingInstrument,
+    getNearFieldAgent: () => state.nearFieldAgent,
     getActivePromptText: () => state.activePromptText,
     openNearbySurferTool,
+    openNearbyFieldAgent,
     update,
     dispose,
   };

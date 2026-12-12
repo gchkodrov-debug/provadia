@@ -222,6 +222,7 @@ import { buildOneLandArchipelagoV13 } from '/world/one_land_archipelago_v13.mjs'
 import { buildOneLandAtmosphereV13, injectOneLandWalkingStyles } from '/world/one_land_atmosphere_v13.mjs';
 import { createOneLandWalkerV13 } from '/world/one_land_walker_v13.mjs';
 import { openSurferLivingToolModal, closeSurferLivingToolModal, SURFER_29_WORLDS_CANON } from '/world/provadia_surfer_recipe_player_v14.mjs';
+import { createAgentHudV15, getAuthenticatedPlayerId } from '/world/provadia_agent_hud_v15.mjs';
 import { WORLDS_29_FULL_V12, getWorldFullV12, GLOBAL_FLOWS_V12, REAL_COIN_CANON_V12 } from '/lib/provadia_29_worlds_full_contents_v12.mjs';
 window.WORLDS_29_FULL_V12 = WORLDS_29_FULL_V12;
 
@@ -297,10 +298,24 @@ const cityInteriors = {
 let activeInteriorCityId = 'CITY_01_ATLANTIS';
 const gltfLoader = new GLTFLoader();
 
+const agentHudV15 = createAgentHudV15();
+function setSanctuaryMute(muted) {
+  const flag = Boolean(muted);
+  if (window.PROVADIA_W15_BODIES && typeof window.PROVADIA_W15_BODIES.setSanctuaryMuteMode === 'function') {
+    window.PROVADIA_W15_BODIES.setSanctuaryMuteMode(flag);
+  }
+  if (window.PROVADIA_FIELD_AGENTS && typeof window.PROVADIA_FIELD_AGENTS.setSanctuaryMuteMode === 'function') {
+    window.PROVADIA_FIELD_AGENTS.setSanctuaryMuteMode(flag);
+  }
+  if (oneLandArchipelago && typeof oneLandArchipelago.setSanctuaryMuteMode === 'function') {
+    oneLandArchipelago.setSanctuaryMuteMode(flag);
+  }
+}
+
 const state = {
   ready: false,
   coldLoadMs: null,
-  activeCitizenId: 'citizen_elena',
+  activeCitizenId: getAuthenticatedPlayerId(),
   citizen: null,
   displayedCityId: 'CITY_01_ATLANTIS',
   displayedTownCode: null,
@@ -564,6 +579,7 @@ function updateHeaderUi() {
 
 async function syncCitizenFromServer() {
   try {
+    state.activeCitizenId = getAuthenticatedPlayerId();
     const citRes = await fetch(`/api/citizen?citizenId=${encodeURIComponent(state.activeCitizenId)}`).catch(() => null);
     if (citRes && citRes.ok) {
       state.citizen = await citRes.json().catch(() => state.citizen);
@@ -613,6 +629,7 @@ async function enterGuildhallInterior() {
   cityInteriors[cid].group.visible = true;
   interiorScene.background = new THREE.Color(cid === 'CITY_02_AURELIA' ? '#2c1f14' : (cid === 'CITY_03_SOLNITSATA' ? '#281c18' : '#221810'));
   state.inInterior = true;
+  setSanctuaryMute(true);
   camera.position.set(0, 2.2, 6.2);
   controls.target.set(0, 2.4, -3.5);
   controls.update();
@@ -629,6 +646,7 @@ async function exitGuildhallInterior() {
     body: JSON.stringify({ citizenId: state.activeCitizenId }),
   }).then((r) => r.json()).then((c) => { state.citizen = c; });
   state.inInterior = false;
+  setSanctuaryMute(false);
   document.getElementById('interior-hud').classList.remove('open');
   updateHeaderUi();
   document.querySelectorAll('button.cam').forEach((b) => b.classList.toggle('active', b.dataset.cam === state.cameraPreset));
@@ -924,6 +942,7 @@ async function openAiCityWorkforceDrawer() {
       <div class="row" style="margin-top:6px;">
         <button class="btn gold" id="btn-run-wf-cycle" type="button">Run Live 6-Agent Cycle</button>
         <button class="btn gold" id="btn-w15-238-bodies" type="button">W15 238 Bodies</button>
+        <button class="btn gold" id="btn-w15-12-pilots" type="button">12 Pilot Agents</button>
         <button class="btn" id="btn-focus-w15-holo" type="button">Focus Blue Hologram</button>
         <button class="btn" id="btn-enter-w15-room" type="button">Walk Into W15 Atrium</button>
       </div>
@@ -952,6 +971,10 @@ async function openAiCityWorkforceDrawer() {
     const apiQ = new URLSearchParams(window.location.search).get('api');
     const targetUrl = apiQ ? `/w15_agents.html?api=${encodeURIComponent(apiQ)}` : '/w15_agents.html';
     window.location.href = targetUrl;
+  };
+  document.getElementById('btn-w15-12-pilots').onclick = () => {
+    drawer.classList.remove('open');
+    agentHudV15?.open(25);
   };
   document.getElementById('btn-focus-w15-holo').onclick = () => {
     if (window.__PROVADIA_V12__ && window.__PROVADIA_V12__.focusW15Hologram) window.__PROVADIA_V12__.focusW15Hologram();
@@ -1010,6 +1033,7 @@ function finishLandingDismiss() {
   if (veil) { veil.classList.add('entered'); veil.style.display = 'none'; }
   document.body.classList.remove('on-landing');
   state.enteredFromLanding = true;
+  state.activeCitizenId = getAuthenticatedPlayerId();
   if (doorCoin) { try { doorCoin.dispose(); } catch {} doorCoin = null; window.__PROVADIA_DOOR_COIN__ = null; }
   if (window.PROVADIA_SIGNIN_GATE) window.PROVADIA_SIGNIN_GATE.syncGateUi();
 }
@@ -1059,6 +1083,7 @@ async function enterWorldWalkIn(worldCode) {
   activeWalkInHouse.group.visible = true;
   interiorScene.background = new THREE.Color('#0c1724');
   state.inInterior = true;
+  setSanctuaryMute(true);
   state.displayedTownCode = code;
   state.displayedCityId = `WALKIN_${code}`;
   const sp = activeWalkInHouse.spawnPos || { x: 0, y: 2.3, z: 11 };
@@ -1086,6 +1111,7 @@ async function exitWorldWalkIn() {
   activeWalkInHouse = null;
   activeWalkInCode = null;
   state.inInterior = false;
+  setSanctuaryMute(false);
   state.displayedTownCode = null;
   document.getElementById('interior-hud').classList.remove('open');
   await showCityRegion(state.citizen?.currentCityId || 'CITY_01_ATLANTIS');
@@ -1416,7 +1442,57 @@ async function openW16ServiceDeskDrawer() {
 // Wire ordinary UI controls + keyboard accessibility
 document.getElementById('btn-d-close').onclick = () => drawer.classList.remove('open');
 document.getElementById('btn-invest-door').onclick = () => window.PROVADIA_INVEST_DOOR && window.PROVADIA_INVEST_DOOR.open('market');
-document.getElementById('btn-surfer-living-tools').onclick = () => openSurferLivingToolModal(activeWalkInCode || 'W07');
+document.getElementById('btn-surfer-living-tools').onclick = () => {
+  setSanctuaryMute(true);
+  openSurferLivingToolModal(activeWalkInCode || 'W07');
+};
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !state.inInterior) setSanctuaryMute(false);
+});
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.closest && e.target.closest('[data-surfer-close], .sv14-close, #surferCloseBtn')) {
+    if (!state.inInterior) setSanctuaryMute(false);
+  }
+});
+
+// File 218: Click-to-Talk picker for Field Agents stationed on W01/W02/W08 across One Land
+let fieldPtrDown = null;
+const fieldProjVec = new THREE.Vector3();
+canvas.addEventListener('pointerdown', (e) => {
+  fieldPtrDown = { x: e.clientX, y: e.clientY };
+});
+canvas.addEventListener('pointerup', (e) => {
+  if (!fieldPtrDown || state.inInterior || !state.enteredFromLanding) return;
+  const dist = Math.hypot(e.clientX - fieldPtrDown.x, e.clientY - fieldPtrDown.y);
+  fieldPtrDown = null;
+  if (dist > 6) return;
+  const fieldApi = window.PROVADIA_FIELD_AGENTS || (oneLandArchipelago && oneLandArchipelago.fieldAgents) || null;
+  if (!fieldApi) return;
+  const rect = canvas.getBoundingClientRect();
+  const clickX = e.clientX - rect.left;
+  const clickY = e.clientY - rect.top;
+  const fieldNums = typeof fieldApi.getFieldAgentNumbers === 'function'
+    ? fieldApi.getFieldAgentNumbers()
+    : [8, 11, 17, 25, 66, 69];
+  let bestNum = null;
+  let bestPx = 46;
+  for (const n of fieldNums) {
+    const p = typeof fieldApi.getAgentPosition === 'function' ? fieldApi.getAgentPosition(n) : null;
+    if (!p) continue;
+    fieldProjVec.set(p.x, (p.y || 2.4) + 1.35, p.z).project(camera);
+    if (fieldProjVec.z < -1 || fieldProjVec.z > 1) continue;
+    const sx = (fieldProjVec.x * 0.5 + 0.5) * rect.width;
+    const sy = (-fieldProjVec.y * 0.5 + 0.5) * rect.height;
+    const d = Math.hypot(sx - clickX, sy - clickY);
+    if (d < bestPx) {
+      bestPx = d;
+      bestNum = n;
+    }
+  }
+  if (bestNum != null) {
+    agentHudV15?.open(bestNum);
+  }
+});
 document.getElementById('btn-towns29').onclick = openTowns29AtlasDrawer;
 document.getElementById('btn-city-w02').onclick = () => enterWorldWalkIn('W02');
 document.getElementById('btn-city-w21').onclick = () => enterWorldWalkIn('W21');
@@ -1548,6 +1624,8 @@ window.__PROVADIA_V12__ = {
   exitWorldWalkIn,
   openWorldRoomsDrawer,
   triggerSurferDemo,
+  agentHudV15,
+  setSanctuaryMute,
   setCameraPose: (pos, target) => {
     if (Array.isArray(pos) && pos.length >= 3) camera.position.set(Number(pos[0]), Number(pos[1]), Number(pos[2]));
     if (Array.isArray(target) && target.length >= 3) controls.target.set(Number(target[0]), Number(target[1]), Number(target[2]));
