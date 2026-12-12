@@ -1464,33 +1464,33 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
   const WORLD_DEFAULT_PACK_V14 = {
     W01: 'eternal_archive_library',
     W02: 'coin_31_layers',
-    W03: 'harmonic_atlas_bronze',
+    W03: 'clockwork_observatory',
     W04: 'atlantean_citadel',
-    W05: 'bioenergy_hospital',
+    W05: 'three_portals_hall',
     W06: 'engineering_factory',
     W07: 'harmonic_atlas_bronze',
-    W08: 'ancient_time_vault',
-    W09: 'atlantean_citadel',
-    W10: 'quantum_ai_core',
+    W08: 'antikythera_mechanism',
+    W09: 'lycurgus_dichroic_cup',
+    W10: 'glowing_orb_oracle',
     W11: 'subterranean_mine',
-    W12: 'harmonic_atlas_bronze',
-    W13: 'quantum_ai_core',
+    W12: 'saqqara_bird_instrument',
+    W13: 'worlds_29_come_alive',
     W14: 'bioenergy_hospital',
     W15: 'quantum_ai_core',
-    W16: 'subterranean_mine',
-    W17: 'engineering_factory',
-    W18: 'atlantean_citadel',
-    W19: 'coin_31_layers',
-    W20: 'coin_31_layers',
-    W21: 'crystal_dominion',
-    W22: 'coin_31_layers',
-    W23: 'engineering_factory',
-    W24: 'eternal_archive_library',
-    W25: 'atlantean_citadel',
+    W16: 'subterranean_mechanism_entry',
+    W17: 'talos_bronze_automaton',
+    W18: 'ancient_town_4k_walkthrough',
+    W19: 'orichalcum_alloy_relic',
+    W20: 'living_coin_cyan_activation',
+    W21: 'zhang_heng_seismoscope',
+    W22: 'spread_coin_founder_cut',
+    W23: 'roman_dodecahedron',
+    W24: 'ancient_living_book',
+    W25: 'ripley_alchemical_scroll',
     W26: 'ancient_time_vault',
     W27: 'crystal_dominion',
-    W28: 'eternal_archive_library',
-    W29: 'ancient_time_vault',
+    W28: 'bioenergy_prism_instrument',
+    W29: 'shamir_green_artifact',
   };
 
   const canonicalWorldMonuments = surferMonuments.filter((sm) => /^W\d{2}$/.test(sm.id));
@@ -1605,10 +1605,13 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
 
     const pivot = new THREE.Group();
     pivot.name = `OneLand_FilmMedallion_${sm.id}`;
+    const islRef = ISLAND_BY_ID.get(sm.id);
+    const defaultInstrumentName = (islRef && islRef.instrument) ? islRef.instrument : '';
     pivot.userData = {
       worldCode: sm.id,
       packId: defaultPackId,
-      frameUrl: `./surfer_frames_v14/${defaultPackId}/frame_0075.jpg`,
+      minedInstrument: defaultInstrumentName,
+      frameUrl: `${medallionFramesBase}/${encodeURIComponent(defaultPackId)}/frame_0075.jpg`,
     };
 
     const frontFace = new THREE.Mesh(medallionFaceGeo, initialMat);
@@ -1645,18 +1648,30 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
   if (isBrowserTextureEnv) {
     const applyResolvedWorldPacks = (manifestData) => {
       const resolvedByWorld = {};
+      const resolvedInstByWorld = {};
       if (manifestData && typeof manifestData === 'object') {
         if (manifestData.worlds && typeof manifestData.worlds === 'object' && !Array.isArray(manifestData.worlds)) {
           for (const [wc, rec] of Object.entries(manifestData.worlds)) {
+            const key = String(wc).toUpperCase();
             if (rec && typeof rec.packId === 'string' && rec.packId.trim()) {
-              resolvedByWorld[String(wc).toUpperCase()] = rec.packId.trim();
+              resolvedByWorld[key] = rec.packId.trim();
+            }
+            const mInst = rec && (rec.minedInstrument || rec.instrumentName || rec.packTitle);
+            if (typeof mInst === 'string' && mInst.trim()) {
+              resolvedInstByWorld[key] = mInst.trim();
             }
           }
         }
         if (Array.isArray(manifestData.worldList)) {
           for (const rec of manifestData.worldList) {
-            if (rec && rec.worldCode && typeof rec.packId === 'string' && rec.packId.trim()) {
-              resolvedByWorld[String(rec.worldCode).toUpperCase()] = rec.packId.trim();
+            if (!rec || !rec.worldCode) continue;
+            const key = String(rec.worldCode).toUpperCase();
+            if (typeof rec.packId === 'string' && rec.packId.trim()) {
+              resolvedByWorld[key] = rec.packId.trim();
+            }
+            const mInst = rec.minedInstrument || rec.instrumentName || rec.packTitle;
+            if (typeof mInst === 'string' && mInst.trim()) {
+              resolvedInstByWorld[key] = mInst.trim();
             }
           }
         }
@@ -1665,13 +1680,16 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
       for (let i = 0; i < filmMedallionItems.length; i++) {
         const item = filmMedallionItems[i];
         const nextPackId = resolvedByWorld[item.worldCode] || item.packId;
+        if (resolvedInstByWorld[item.worldCode]) {
+          item.pivot.userData.minedInstrument = resolvedInstByWorld[item.worldCode];
+        }
         if (nextPackId !== item.packId) {
           item.packId = nextPackId;
           const nextMat = getOrCreateMedallionPackMat(nextPackId);
           item.frontFace.material = nextMat;
           item.backFace.material = nextMat;
           item.pivot.userData.packId = nextPackId;
-          item.pivot.userData.frameUrl = `./surfer_frames_v14/${nextPackId}/frame_0075.jpg`;
+          item.pivot.userData.frameUrl = `${medallionFramesBase}/${encodeURIComponent(nextPackId)}/frame_0075.jpg`;
         }
         triggerLazyPackTexture(item.packId);
       }

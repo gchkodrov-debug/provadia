@@ -1,6 +1,15 @@
-/* PROVADIA PWA Service Worker (v12.0.0-rc1) — Network-first; never caches live RPC/API reads */
-const CACHE_NAME = 'provadia-shell-v12-0';
-const SHELL_URLS = ['/favicon.ico', '/icons/provadia-coin-192.png', '/icons/provadia-coin-512.png', '/manifest.webmanifest'];
+/* PROVADIA PWA Service Worker (v14.1 · Four Doors Sync) — Network-first; never caches live RPC/API reads */
+const CACHE_NAME = 'provadia-shell-v14-1';
+const SHELL_URLS = [
+  '/favicon.ico',
+  '/icons/provadia-coin-192.png',
+  '/icons/provadia-coin-512.png',
+  '/manifest.webmanifest',
+  '/surfer.html',
+  '/world/provadia_surfer_recipe_player_v14.mjs',
+  '/world/one_land_archipelago_v13.mjs',
+  '/world/w15_live_blue_hologram_v12_2.mjs',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(SHELL_URLS)).catch(() => null));

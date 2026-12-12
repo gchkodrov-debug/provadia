@@ -157,6 +157,7 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
     bridgesCrossedCount: 0,
     nearSanctuary: null,
     nearLivingInstrument: null,
+    activePromptText: '',
     savedCameraPos: null,
     savedControlsTarget: null,
     savedControlsEnabled: true,
@@ -268,20 +269,41 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
     }
   }
 
+  function resolveMinedInstrumentName(island) {
+    if (!island) return '';
+    const wCode = String(island.worldCode || island.code || island.id || '').toUpperCase();
+    if (wCode && archipelago && archipelago.filmMedallionsGroup && Array.isArray(archipelago.filmMedallionsGroup.children)) {
+      const med = archipelago.filmMedallionsGroup.children.find(
+        (c) => c && c.userData && c.userData.worldCode === wCode && typeof c.userData.minedInstrument === 'string' && c.userData.minedInstrument.trim(),
+      );
+      if (med) return med.userData.minedInstrument.trim();
+    }
+    const raw = island.minedInstrument || island.instrumentName || island.instrument || island.portraitMotif || island.motif || '';
+    return typeof raw === 'string' ? raw.trim() : '';
+  }
+
   function updateHousePrompt(sanctuaryIsland, instrumentIsland) {
     state.nearSanctuary = sanctuaryIsland || null;
     state.nearLivingInstrument = instrumentIsland || null;
-    if (!hasDom) return;
-    ensureDomOverlays();
-    if (!housePromptEl) return;
+    let promptText = '';
     if ((instrumentIsland || sanctuaryIsland) && state.walking && !state.hidePrompts) {
       if (instrumentIsland) {
         const label = instrumentIsland.name || instrumentIsland.canonicalName || instrumentIsland.worldCode || 'World';
-        housePromptEl.textContent = `Press T to open ${label} Surfer Living Tool · Press E to enter houses`;
+        const instName = resolveMinedInstrumentName(instrumentIsland);
+        promptText = instName
+          ? `Press T to open ${label} — ${instName} Surfer Living Tool · Press E to enter houses`
+          : `Press T to open ${label} Surfer Living Tool · Press E to enter houses`;
       } else {
         const label = sanctuaryIsland.name || sanctuaryIsland.canonicalName || sanctuaryIsland.worldCode || 'World';
-        housePromptEl.textContent = `Press E to step inside ${label} houses`;
+        promptText = `Press E to step inside ${label} houses`;
       }
+    }
+    state.activePromptText = promptText;
+    if (!hasDom) return;
+    ensureDomOverlays();
+    if (!housePromptEl) return;
+    if (promptText) {
+      housePromptEl.textContent = promptText;
       housePromptEl.style.opacity = '1';
     } else {
       housePromptEl.style.opacity = '0';
@@ -1074,6 +1096,7 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
     getBridgesCount,
     getArchipelago,
     getNearLivingInstrument: () => state.nearLivingInstrument,
+    getActivePromptText: () => state.activePromptText,
     openNearbySurferTool,
     update,
     dispose,

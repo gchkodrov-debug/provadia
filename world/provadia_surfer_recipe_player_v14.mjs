@@ -855,17 +855,19 @@ function injectSurferStyles() {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 260px;
+      max-width: 440px;
     }
-    /* Bottom 29-World Strip */
+    /* Bottom 29-World Strip with subtle right edge scroll-fade */
     .ps14-worlds-strip {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 20px;
+      padding: 10px 28px 10px 20px;
       background: rgba(4, 8, 15, 0.94);
       border-top: 1px solid var(--ps-border);
       overflow-x: auto;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 95%, transparent 100%);
       z-index: 4;
     }
     .ps14-world-chip {
@@ -909,6 +911,49 @@ function injectSurferStyles() {
       overflow: hidden;
       border: 1px solid rgba(84, 232, 255, 0.36);
       box-shadow: 0 32px 100px rgba(0, 0, 0, 0.85);
+    }
+    /* Native 4K (>= 2400px) Apple/Tesla Showcase Typography & Card Scale (~1.45x) */
+    @media (min-width: 2400px) {
+      .ps14-topbar { padding: 18px 32px; gap: 18px; }
+      .ps14-badge { padding: 7px 16px; font-size: 16px; }
+      .ps14-title { font-size: 26px; }
+      .ps14-subtitle { font-size: 17px; }
+      .ps14-btn { padding: 12px 20px; border-radius: 14px; font-size: 17px; }
+      .ps14-main { gap: 26px; padding: 24px 32px; grid-template-columns: minmax(0, 1.44fr) minmax(560px, 0.96fr); }
+      .ps14-stage-card, .ps14-tool-card { border-radius: 26px; }
+      .ps14-stage-overlay-top { top: 24px; left: 26px; right: 26px; }
+      .ps14-glass-pill { padding: 15px 22px; border-radius: 18px; }
+      .ps14-stage-kicker { font-size: 15px; }
+      .ps14-stage-headline { font-size: 25px; margin-top: 4px; }
+      .ps14-stage-desc { font-size: 16.5px; max-width: 680px; margin-top: 4px; }
+      .ps14-frame-telemetry { font-size: 16.5px; line-height: 1.5; }
+      .ps14-layers-overlay { left: 26px; right: 26px; bottom: 132px; gap: 16px; }
+      .ps14-layer-card { padding: 14px 16px; border-radius: 15px; border-left-width: 4px; }
+      .ps14-layer-id { font-size: 14.5px; }
+      .ps14-layer-title { font-size: 18px; margin-top: 4px; }
+      .ps14-layer-detail { font-size: 15.5px; margin-top: 4px; line-height: 1.4; }
+      .ps14-provenance-strip { padding: 12px 22px; gap: 10px 22px; font-size: 15.5px; }
+      .ps14-prov-k { font-size: 14px; }
+      .ps14-prov-v { max-width: 720px; }
+      .ps14-controls-bar { padding: 18px 24px; gap: 14px; }
+      .ps14-step-pill { padding: 10px 14px; font-size: 15.5px; border-radius: 12px; }
+      .ps14-range { height: 10px; }
+      .ps14-tool-header { padding: 22px 26px 18px; }
+      .ps14-tool-kicker { font-size: 15.5px; }
+      .ps14-tool-name { font-size: 27px; margin-top: 6px; }
+      .ps14-tool-meta { font-size: 17px; margin-top: 5px; }
+      .ps14-tool-body { padding: 22px 26px; gap: 18px; }
+      .ps14-input-label { font-size: 15.5px; margin-bottom: 8px; }
+      .ps14-textarea { min-height: 108px; max-height: 175px; padding: 14px 16px; font-size: 19px; border-radius: 14px; }
+      .ps14-result-box { padding: 18px 20px; border-radius: 18px; gap: 16px; }
+      .ps14-road-meta { font-size: 15.5px; gap: 10px; }
+      .ps14-metrics-grid { gap: 13px; }
+      .ps14-metric-chip { padding: 12px 15px; border-radius: 12px; }
+      .ps14-metric-key { font-size: 14px; }
+      .ps14-metric-val { font-size: 19px; margin-top: 4px; }
+      .ps14-ai-answer { font-size: 19px; line-height: 1.58; padding-top: 14px; }
+      .ps14-worlds-strip { padding: 15px 36px 15px 32px; gap: 10px; }
+      .ps14-world-chip { padding: 9px 18px; font-size: 16px; }
     }
   `;
   document.head.appendChild(style);
@@ -1214,13 +1259,21 @@ export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {
       ? pack.layers
       : (DEFAULT_LAYER_SPECS.coin_31_layers);
 
-    layersOverlay.innerHTML = layers.slice(0, 4).map((l, idx) => `
+    const fallbackPhases = ['PRESENT', 'SEPARATE', 'EXPLAIN', 'REASSEMBLE'];
+    layersOverlay.innerHTML = layers.slice(0, 4).map((l, idx) => {
+      const cleanPhase = String(l.phase || l.id || fallbackPhases[idx] || `L${idx + 1}`)
+        .replace(/[_-]?\d+$/g, '')
+        .replace(/[_-]+/g, ' ')
+        .trim()
+        .toUpperCase() || fallbackPhases[idx];
+      return `
       <div class="ps14-layer-card" data-layer-idx="${idx}">
-        <div class="ps14-layer-id">${escapeHtml(l.id || `L${idx + 1}`)} · LAYER ${idx + 1}</div>
+        <div class="ps14-layer-id">${escapeHtml(cleanPhase)} · LAYER ${idx + 1}</div>
         <div class="ps14-layer-title">${escapeHtml(l.title)}</div>
         <div class="ps14-layer-detail">${escapeHtml(l.detail)}</div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   function updateStageChrome(p, breatheOffset) {
@@ -1301,10 +1354,39 @@ export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, dx, dy, dw, dh);
 
-      // Subtle luxury radial edge vignette so the 16:9 studio frame melts into #04070d
-      const vg = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.34, w * 0.5, h * 0.5, Math.max(w, h) * 0.68);
+      // Soft 4-edge dark-luxury feather directly along the drawn 16:9 frame bounds (ZERO hard letterbox seams!)
+      const vFeather = Math.max(24, dh * 0.16);
+      const topG = ctx.createLinearGradient(0, dy - 2, 0, dy + vFeather);
+      topG.addColorStop(0, 'rgba(4,7,13,1)');
+      topG.addColorStop(0.45, 'rgba(4,7,13,0.62)');
+      topG.addColorStop(1, 'rgba(4,7,13,0)');
+      ctx.fillStyle = topG;
+      ctx.fillRect(0, 0, w, dy + vFeather);
+
+      const botG = ctx.createLinearGradient(0, dy + dh - vFeather, 0, dy + dh + 2);
+      botG.addColorStop(0, 'rgba(4,7,13,0)');
+      botG.addColorStop(0.55, 'rgba(4,7,13,0.62)');
+      botG.addColorStop(1, 'rgba(4,7,13,1)');
+      ctx.fillStyle = botG;
+      ctx.fillRect(0, dy + dh - vFeather, w, h - (dy + dh - vFeather));
+
+      const hFeather = Math.max(18, dw * 0.08);
+      const leftG = ctx.createLinearGradient(dx - 2, 0, dx + hFeather, 0);
+      leftG.addColorStop(0, 'rgba(4,7,13,1)');
+      leftG.addColorStop(1, 'rgba(4,7,13,0)');
+      ctx.fillStyle = leftG;
+      ctx.fillRect(0, 0, dx + hFeather, h);
+
+      const rightG = ctx.createLinearGradient(dx + dw - hFeather, 0, dx + dw + 2, 0);
+      rightG.addColorStop(0, 'rgba(4,7,13,0)');
+      rightG.addColorStop(1, 'rgba(4,7,13,1)');
+      ctx.fillStyle = rightG;
+      ctx.fillRect(dx + dw - hFeather, 0, w - (dx + dw - hFeather), h);
+
+      // Subtle luxury radial edge vignette so the floating instrument blends seamlessly into #04070d
+      const vg = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(dw, dh) * 0.36, w * 0.5, h * 0.5, Math.max(dw, dh) * 0.64);
       vg.addColorStop(0, 'rgba(4,7,13,0)');
-      vg.addColorStop(1, 'rgba(4,7,13,0.48)');
+      vg.addColorStop(1, 'rgba(4,7,13,0.42)');
       ctx.fillStyle = vg;
       ctx.fillRect(0, 0, w, h);
     } else {
@@ -1339,7 +1421,12 @@ export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {
       <span>· ${zeroSpend ? 'ZERO NEW SPEND' : 'METERED'}</span>
     `;
 
-    // Render deterministic computation metrics cleanly (supports provadia_living_tools_v14.mjs deterministicResult!)
+    // Render deterministic computation metrics cleanly with locale-comma formatting!
+    const fmtNum = (n) => {
+      if (!Number.isFinite(n)) return String(n);
+      if (Number.isInteger(n)) return n.toLocaleString('en-US');
+      return Number(n.toFixed(4)).toLocaleString('en-US', { maximumFractionDigits: 4 });
+    };
     const det = result.deterministicResult || result.deterministic || result.computation || result.metrics || result.output || {};
     const metricEntries = [];
     if (det && typeof det === 'object') {
@@ -1348,11 +1435,11 @@ export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {
         if (v === null || v === undefined) continue;
         if (typeof v === 'object') {
           const flat = Array.isArray(v)
-            ? `[${v.slice(0, 4).map((x) => (typeof x === 'number' ? Number(x.toFixed(3)) : String(x))).join(', ')}${v.length > 4 ? '…' : ''}]`
+            ? `[${v.slice(0, 4).map((x) => (typeof x === 'number' ? fmtNum(x) : String(x))).join(', ')}${v.length > 4 ? '…' : ''}]`
             : JSON.stringify(v).slice(0, 64);
           metricEntries.push([k, flat]);
         } else {
-          metricEntries.push([k, typeof v === 'number' ? Number(v.toFixed(4)) : String(v)]);
+          metricEntries.push([k, typeof v === 'number' ? fmtNum(v) : String(v)]);
         }
       }
     }
