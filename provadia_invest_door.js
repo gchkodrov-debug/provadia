@@ -23,6 +23,12 @@
   var FOUNDER_OWNER = '0x5933291c711e2AdB22e0226E1077f7c3554A9796';
   var AWAIT = 'AWAITING LIVE NODE';
   var LS_RPC = 'provadia_rpc_url';
+  var COIN_LOGO_IMAGE_512 = 'https://provadiacoin.com/icons/provadia-coin-512.png';
+  var COIN_LOGO_THUMB_128 = '/icons/provadia-coin-128.png';
+  var TOKEN_FACTORY_CANDIDATES = [
+    '0x9A676e781A523b5d0C0e43731313A708CB607508',
+    '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512',
+  ];
 
   var CONTRACTS = {
     ProvadiaNativeCoin: '0x5FbDB2315678afecb367f032d93F642f64180aa3',
@@ -58,7 +64,8 @@
     genesisSealed: '0x85204a1f',     // genesisSealed()
     owner: '0x8da5cb5b',             // owner()
     tokenCount: '0x9f181b5e',        // tokenCount()
-    deployedTokens: '0xec81aadb',    // deployedTokens(uint256)
+    deployedTokens: '0xec81aadb',    // deployedTokens(uint256) struct getter
+    deployedTokensAlt: '0x01e8ff20', // deployedTokens(uint256) alt selector
     mintResidentCoin: '0x7b2d2cc3',  // mintResidentCoin(string,string,uint256)
     getPoolId: '0x2ef61c21',         // getPoolId(address,address)
     pools: '0xb5217bb4',             // pools(bytes32)
@@ -191,6 +198,9 @@
     dexOwner: null,
     pairTokens: [], // [{ tokenId, address, creator, name, symbol, initialSupply }]
     selectedPairAddr: null,
+    livePmusdAddress: null,
+    livePmusdSource: null,
+    lastLogoReceipt: null,
     pool: null, // { poolId, tokenA, tokenB, reserveA, reserveB, reservePrv, reservePair, initialized }
     walletAddress: null,
     walletChainHex: null,
@@ -299,6 +309,20 @@
       state.pairTokens = tokens;
       if (tokens.length > 0 && (!state.selectedPairAddr || !tokens.some(function (x) { return sameAddr(x.address, state.selectedPairAddr); }))) {
         state.selectedPairAddr = tokens[0].address;
+      }
+      // Match live chain-queried PMUSD token (never hardcoded!)
+      var foundPmusd = null;
+      for (var pi = 0; pi < tokens.length; pi += 1) {
+        if (String(tokens[pi].symbol || '').toUpperCase() === 'PMUSD') {
+          foundPmusd = tokens[pi].address;
+          break;
+        }
+      }
+      if (foundPmusd) {
+        state.livePmusdAddress = foundPmusd;
+        state.livePmusdSource = 'LIVE_CHAIN_777111_TOKEN_FACTORY';
+      } else {
+        await resolveLivePmusdAddress().catch(function () { return null; });
       }
 
       // Query ProvadiaConstantProductDEX pool reserves for (PRV, selectedPairAddr)
@@ -483,6 +507,129 @@
     return txHash;
   }
 
+  // ---- File 196: Dynamic Live Chain 777111 PMUSD Resolution + MetaMask Coin Logo Step ----
+  function isNonZeroAddr(a) {
+    return /^0x[a-fA-F0-9]{40}$/.test(String(a || '')) && String(a).toLowerCase() !== '0x0000000000000000000000000000000000000000';
+  }
+
+  async function readTokenSymbolOnChain(tokenAddr) {
+    var raw = await ethCall(tokenAddr, SEL.symbol);
+    if (!raw || raw === '0x') return '';
+    var s = strip0x(raw);
+    if (s.length >= 128) {
+      var off = decodeWordBigInt(raw, 0);
+      if (off < 256n) {
+        try { return decodeDynString(raw, off).trim(); } catch (e) { /* fallthrough */ }
+      }
+    }
+    // Fallback bytes32 ASCII symbol
+    var bytes = [];
+    for (var i = 0; i < Math.min(s.length, 64); i += 2) {
+      var b = parseInt(s.slice(i, i + 2), 16);
+      if (b > 0) bytes.push(b);
+    }
+    return new TextDecoder().decode(new Uint8Array(bytes)).trim();
+  }
+
+  async function resolveLivePmusdAddress() {
+    await ensureReachableRpc();
+    for (var fi = 0; fi < TOKEN_FACTORY_CANDIDATES.length; fi += 1) {
+      var factoryAddr = TOKEN_FACTORY_CANDIDATES[fi];
+      var countHex;
+      try {
+        countHex = await ethCall(factoryAddr, SEL.tokenCount);
+      } catch (eCount) {
+        continue;
+      }
+      var count = Number(decodeWordBigInt(countHex, 0));
+      if (!Number.isFinite(count) || count <= 0) continue;
+      var indices = [];
+      for (var k = 1; k <= Math.min(count, 20); k += 1) indices.push(k);
+      indices.push(0);
+      var selectors = [SEL.deployedTokens, SEL.deployedTokensAlt];
+      for (var si = 0; si < selectors.length; si += 1) {
+        for (var ii = 0; ii < indices.length; ii += 1) {
+          try {
+            var rawEntry = await ethCall(factoryAddr, selectors[si] + padUint(indices[ii]));
+            if (!rawEntry || rawEntry === '0x') continue;
+            var wordCount = Math.floor(strip0x(rawEntry).length / 64);
+            var candAddr = wordCount >= 2 ? decodeWordAddr(rawEntry, 1) : decodeWordAddr(rawEntry, 0);
+            if (!isNonZeroAddr(candAddr)) continue;
+            var sym = await readTokenSymbolOnChain(candAddr);
+            if (String(sym || '').toUpperCase() === 'PMUSD') {
+              state.livePmusdAddress = candAddr;
+              state.livePmusdSource = 'LIVE_CHAIN_777111_FACTORY_' + factoryAddr;
+              return candAddr;
+            }
+          } catch (eSlot) { /* try next slot/selector */ }
+        }
+      }
+    }
+    return state.livePmusdAddress || null;
+  }
+
+  async function addPrvToMetaMask() {
+    var payload = {
+      type: 'ERC20',
+      options: {
+        address: CONTRACTS.ProvadiaNativeCoin,
+        symbol: 'PRV',
+        decimals: 18,
+        image: COIN_LOGO_IMAGE_512,
+      },
+    };
+    if (!window.ethereum || typeof window.ethereum.request !== 'function') {
+      var noWallet = { ok: false, error: 'MetaMask not detected in this browser.', payload: payload };
+      state.lastLogoReceipt = noWallet;
+      return noWallet;
+    }
+    var added = await window.ethereum.request({ method: 'wallet_watchAsset', params: payload });
+    var res = {
+      ok: Boolean(added),
+      added: Boolean(added),
+      asset: 'PRV',
+      payload: payload,
+      timestampUtc: new Date().toISOString(),
+    };
+    state.lastLogoReceipt = res;
+    return res;
+  }
+
+  async function addPmusdToMetaMask() {
+    var pmusdAddr = await resolveLivePmusdAddress();
+    if (!isNonZeroAddr(pmusdAddr)) {
+      var missing = { ok: false, error: 'Could not resolve live PMUSD address from ProvadiaTokenFactory on Chain 777111.' };
+      state.lastLogoReceipt = missing;
+      return missing;
+    }
+    var payload = {
+      type: 'ERC20',
+      options: {
+        address: pmusdAddr,
+        symbol: 'PMUSD',
+        decimals: 18,
+        image: COIN_LOGO_IMAGE_512,
+      },
+    };
+    if (!window.ethereum || typeof window.ethereum.request !== 'function') {
+      var noWallet = { ok: false, error: 'MetaMask not detected in this browser.', payload: payload };
+      state.lastLogoReceipt = noWallet;
+      return noWallet;
+    }
+    var added = await window.ethereum.request({ method: 'wallet_watchAsset', params: payload });
+    var res = {
+      ok: Boolean(added),
+      added: Boolean(added),
+      asset: 'PMUSD',
+      liveQueriedAddress: pmusdAddr,
+      source: state.livePmusdSource,
+      payload: payload,
+      timestampUtc: new Date().toISOString(),
+    };
+    state.lastLogoReceipt = res;
+    return res;
+  }
+
   // ---- Build Live Explorer Snapshot compatible with 3D Holographic Screens & /api/chain/explorer ----
   function buildLiveExplorerSnapshot() {
     if (!state.live) return null;
@@ -631,6 +778,25 @@
       + '    <button class="btn" id="id-btn-addchain" type="button"' + (state.live ? '' : ' disabled') + '>+ Add PROVADIA (777111) to MetaMask</button>'
       + '    <a class="btn gold" id="id-link-wallet" href="/wallet.html" style="text-decoration:none;">PROVADIA Standalone Wallet →</a>'
       + '    <button class="btn" id="id-btn-refresh" type="button">Refresh Live Node</button>'
+      + '  </div>'
+      // File 196: MetaMask Coin Logo Registration Buttons (PRV + Live Chain-Queried PMUSD)
+      + '  <div style="margin-top:7px;padding:7px 8px;background:#050f1b;border:1px solid rgba(240,201,117,0.42);border-radius:6px;">'
+      + '    <div style="font-size:9px;color:#f4dfa4;margin-bottom:5px;"><strong>File 196 · Add Coin Logos in MetaMask</strong> (Official <code>provadia-coin-512.png</code> · Live Chain 777111 Query):</div>'
+      + '    <div class="row" style="gap:6px;align-items:center;">'
+      + '      <button class="btn gold" id="id-btn-add-prv-logo" type="button" style="display:inline-flex;align-items:center;gap:6px;">'
+      + '        <img src="' + COIN_LOGO_THUMB_128 + '" alt="PRV Coin Logo" width="16" height="16" style="border-radius:50%;object-fit:cover;" />'
+      + '        <span>+ ADD PRV TO METAMASK — WITH COIN LOGO</span>'
+      + '      </button>'
+      + '      <button class="btn" id="id-btn-add-pmusd-logo" type="button" style="display:inline-flex;align-items:center;gap:6px;border-color:#54ecff;color:#54ecff;">'
+      + '        <img src="' + COIN_LOGO_THUMB_128 + '" alt="PMUSD Coin Logo" width="16" height="16" style="border-radius:50%;object-fit:cover;" />'
+      + '        <span>+ ADD PMUSD TO METAMASK — WITH COIN LOGO</span>'
+      + '      </button>'
+      + '    </div>'
+      + '    <div style="font-size:8.5px;color:#9ec4dc;margin-top:4px;word-break:break-all;">'
+      + '      <strong>PRV:</strong> <code>' + CONTRACTS.ProvadiaNativeCoin + '</code> · '
+      + '      <strong>Live Chain-Queried PMUSD:</strong> <code id="id-live-pmusd-addr">' + (state.livePmusdAddress || (state.live ? 'Querying ProvadiaTokenFactory…' : AWAIT)) + '</code>'
+      + '    </div>'
+      + '    <div id="id-logo-receipt" style="font-size:8.5px;color:#5ceab8;margin-top:3px;word-break:break-all;">' + (state.lastLogoReceipt ? ('Last wallet_watchAsset: ' + JSON.stringify(state.lastLogoReceipt)) : 'Click either Coin Logo button above to register the official PROVADIA emblem in MetaMask.') + '</div>'
       + '  </div>'
       + '  <div style="font-size:8.5px;color:#9ec4dc;margin-top:4px;">Non-custodial: your money moves ONLY by your own signature (MetaMask or <a href="/wallet.html" style="color:#ffd27e;">/wallet.html</a>). Live Solana PROVADIA coin &amp; Living Coin NFT stay 100% untouched.</div>'
       + '</div>';
@@ -857,6 +1023,32 @@
       renderInvestDoorBody();
       if (window.__PROVADIA_V11__ && window.__PROVADIA_V11__.refreshHolographicScreens) {
         window.__PROVADIA_V11__.refreshHolographicScreens();
+      }
+    };
+
+    var btnPrvLogo = document.getElementById('id-btn-add-prv-logo');
+    if (btnPrvLogo) btnPrvLogo.onclick = async function () {
+      var rcptEl = document.getElementById('id-logo-receipt');
+      if (rcptEl) rcptEl.textContent = 'Requesting MetaMask wallet_watchAsset for PRV with official coin logo…';
+      try {
+        var res = await addPrvToMetaMask();
+        if (rcptEl) rcptEl.textContent = 'PRV Coin Logo receipt: ' + JSON.stringify(res);
+      } catch (e) {
+        if (rcptEl) rcptEl.textContent = 'Add PRV Logo error: ' + (e.message || e);
+      }
+    };
+
+    var btnPmusdLogo = document.getElementById('id-btn-add-pmusd-logo');
+    if (btnPmusdLogo) btnPmusdLogo.onclick = async function () {
+      var rcptEl = document.getElementById('id-logo-receipt');
+      var addrEl = document.getElementById('id-live-pmusd-addr');
+      if (rcptEl) rcptEl.textContent = 'Querying live Chain 777111 ProvadiaTokenFactory for PMUSD address…';
+      try {
+        var res = await addPmusdToMetaMask();
+        if (addrEl && state.livePmusdAddress) addrEl.textContent = state.livePmusdAddress;
+        if (rcptEl) rcptEl.textContent = 'PMUSD Coin Logo receipt: ' + JSON.stringify(res);
+      } catch (e) {
+        if (rcptEl) rcptEl.textContent = 'Add PMUSD Logo error: ' + (e.message || e);
       }
     };
 
@@ -1096,7 +1288,19 @@
     getLiveExplorerSnapshot: buildLiveExplorerSnapshot,
     connectMetaMask: connectMetaMask,
     addNetwork: addAndSwitchProvadiaNetwork,
+    addPrvToMetaMask: addPrvToMetaMask,
+    addPmusdToMetaMask: addPmusdToMetaMask,
+    resolveLivePmusdAddress: resolveLivePmusdAddress,
     _abi: { encodeMintResidentCoin: encodeMintResidentCoin, encodeApprove: encodeApprove, encodeAddLiquidity: encodeAddLiquidity, encodeSwap: encodeSwap, computeAmmOut: computeAmmOut, parseEther: parseEther, formatEther: formatEther },
+  };
+
+  window.PROVADIA_LOGO_STEP = {
+    LOGO_IMAGE_URL: COIN_LOGO_IMAGE_512,
+    PRV_ADDRESS: CONTRACTS.ProvadiaNativeCoin,
+    addPrvToMetaMask: addPrvToMetaMask,
+    addPmusdToMetaMask: addPmusdToMetaMask,
+    resolveLivePmusdAddress: resolveLivePmusdAddress,
+    getLastReceipt: function () { return state.lastLogoReceipt; },
   };
 
   // Start background live Chain 777111 sync immediately on arrival

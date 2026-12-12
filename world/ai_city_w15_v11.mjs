@@ -18,6 +18,8 @@
  *   - 28 Walking Articulated Engineer Avatars (InstancedMesh, smooth limb swing, glowing datapads at dusk/night)
  */
 
+import { createW15LiveBlueHologramBoard } from './w15_live_blue_hologram_v12_2.mjs';
+
 function makeFallbackMats(THREE, mats) {
   const m = mats && typeof mats === 'object' ? mats : {};
   const std = (color, roughness = 0.82, metalness = 0.06) =>
@@ -537,6 +539,31 @@ export function buildAiCityW15(THREE, mats, holoScreens) {
   }
 
   // ==========================================================================
+  // 6B. MONUMENTAL LIVE VOLUMETRIC BLUE HOLOGRAM BOARD (FILE 200 PART 5)
+  // ==========================================================================
+  const liveBlueHologram = createW15LiveBlueHologramBoard(THREE, {
+    name: 'W15_Plaza_Live_Blue_Hologram_Board',
+    width: 13.4,
+    height: 7.54,
+    pedestal: true,
+    pedestalHeight: 1.45,
+    position: [0, 2.62, 13.5],
+    rotationY: 0,
+    subtitle: 'HERMES · OPENCLAW · MUSE · OPENCODE · CODEX · PI AGENT · SOLNIK',
+    withLight: true,
+  });
+  group.add(liveBlueHologram.group);
+  screens.push(liveBlueHologram.group);
+  buildingsMeta.push({
+    id: 'w15-live-blue-hologram',
+    name: 'W15 Live Autonomous Workforce Blue Hologram Board',
+    category: 'LIVE_WORKFORCE_HOLOGRAM',
+    districtZone: 'CENTRAL_FORUM',
+    floors: 1,
+    pos: { x: 0, y: 2.62, z: 13.5 },
+  });
+
+  // ==========================================================================
   // 7. 10 ANIMATED COURIER DRONES CARRYING TASK PACKETS
   // ==========================================================================
   const droneGroup = new THREE.Group();
@@ -846,6 +873,11 @@ export function buildAiCityW15(THREE, mats, holoScreens) {
     for (let i = 0; i < imList.length; i++) {
       imList[i].instanceMatrix.needsUpdate = true;
     }
+
+    // 6. Animate monumental Live Blue Hologram Board (scanline, emitter beams & rising cyan particles)
+    if (liveBlueHologram && typeof liveBlueHologram.update === 'function') {
+      liveBlueHologram.update(safeDt, elapsed);
+    }
   }
 
   // Run one initial layout frame so all 28 engineers & 10 drones are positioned before frame 1
@@ -856,6 +888,7 @@ export function buildAiCityW15(THREE, mats, holoScreens) {
     buildingsMeta,
     citizensMeta,
     screens,
+    liveBlueHologram,
     update,
   };
 }

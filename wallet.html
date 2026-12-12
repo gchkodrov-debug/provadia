@@ -400,6 +400,33 @@
       </div>
     </div>
 
+    <!-- File 196: MetaMask Coin Logo Registration Card (PRV + Live Chain-Queried PMUSD) -->
+    <div class="card" id="file196-logo-card" style="margin-bottom:14px;border-color:var(--gold);">
+      <h3>
+        <span>File 196 · Add PROVADIA Coin Logos to MetaMask</span>
+        <span class="pill gold">LIVE CHAIN 777111 TOKEN FACTORY</span>
+      </h3>
+      <div class="kv">
+        Register the official PROVADIA coin emblem (<code>https://provadiacoin.com/icons/provadia-coin-512.png</code>) directly in MetaMask via <code>wallet_watchAsset</code>.
+        PMUSD is queried live from <code>ProvadiaTokenFactory</code> on Chain <code>777111</code> — never hardcoded.
+      </div>
+      <div class="row" style="margin-top:10px;gap:10px;">
+        <button class="btn" id="btn-add-prv-logo" type="button">
+          <img src="/icons/provadia-coin-128.png" alt="PRV Coin Logo" width="20" height="20" style="border-radius:50%;object-fit:cover;" />
+          <span>+ ADD PRV TO METAMASK — WITH COIN LOGO</span>
+        </button>
+        <button class="btn cyan" id="btn-add-pmusd-logo" type="button">
+          <img src="/icons/provadia-coin-128.png" alt="PMUSD Coin Logo" width="20" height="20" style="border-radius:50%;object-fit:cover;" />
+          <span>+ ADD PMUSD TO METAMASK — WITH COIN LOGO</span>
+        </button>
+      </div>
+      <div class="kv" style="margin-top:9px;">
+        <strong>PRV Token:</strong> <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code> &nbsp;·&nbsp;
+        <strong>Live Chain-Queried PMUSD:</strong> <code id="live-pmusd-addr">Querying ProvadiaTokenFactory on 777111…</code>
+      </div>
+      <pre class="log" id="logo-watchasset-log">Ready. Click either Coin Logo button above to call MetaMask wallet_watchAsset with the official PROVADIA coin emblem.</pre>
+    </div>
+
     <div class="grid-2" style="margin-bottom:14px;">
       <!-- Balances + Receive -->
       <div class="card">
@@ -667,8 +694,17 @@
     activeAddress: null,
     activeSource: 'NONE', // METAMASK | LOCAL_VAULT | READ_ONLY_FOUNDER
     unlockedVaultPhrase: null,
-    lastSecurityReport: null
+    lastSecurityReport: null,
+    livePmusdAddress: null,
+    livePmusdSource: null,
+    lastLogoReceipt: null
   };
+
+  var COIN_LOGO_IMAGE_512 = 'https://provadiacoin.com/icons/provadia-coin-512.png';
+  var TOKEN_FACTORY_CANDIDATES = [
+    CHAIN.contracts.ProvadiaTokenFactory || '0x9A676e781A523b5d0C0e43731313A708CB607508',
+    '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512'
+  ];
 
   // 256-word clean deterministic backup vocabulary for device-only encrypted vaults
   var WORDLIST = [
@@ -883,6 +919,147 @@
       $('send-log').textContent = 'MetaMask connection cancelled or failed: ' + (err.message || String(err));
     }
   }
+
+  // ---- File 196: Live Chain-Queried PMUSD + MetaMask Coin Logo Step ----
+  function decodeWordBigIntHex(hex, wordIdx) {
+    var clean = String(hex || '').replace(/^0x/i, '');
+    var w = clean.slice(wordIdx * 64, (wordIdx + 1) * 64);
+    return w ? BigInt('0x' + w) : 0n;
+  }
+
+  function decodeWordAddrHex(hex, wordIdx) {
+    var clean = String(hex || '').replace(/^0x/i, '');
+    var w = clean.slice(wordIdx * 64, (wordIdx + 1) * 64);
+    return w.length === 64 ? ('0x' + w.slice(24)) : '0x0000000000000000000000000000000000000000';
+  }
+
+  function decodeAbiSymbol(rawHex) {
+    var s = String(rawHex || '').replace(/^0x/i, '');
+    if (!s) return '';
+    if (s.length >= 128) {
+      var off = Number(decodeWordBigIntHex(rawHex, 0));
+      if (off < 256) {
+        var start = off * 2;
+        var len = Number(BigInt('0x' + (s.slice(start, start + 64) || '0')));
+        var bytesHex = s.slice(start + 64, start + 64 + len * 2);
+        var bytes = new Uint8Array(len);
+        for (var i = 0; i < len; i += 1) bytes[i] = parseInt(bytesHex.slice(i * 2, i * 2 + 2), 16) || 0;
+        return new TextDecoder().decode(bytes).trim();
+      }
+    }
+    var arr = [];
+    for (var j = 0; j < Math.min(s.length, 64); j += 2) {
+      var b = parseInt(s.slice(j, j + 2), 16);
+      if (b > 0) arr.push(b);
+    }
+    return new TextDecoder().decode(new Uint8Array(arr)).trim();
+  }
+
+  async function resolveLivePmusdAddress() {
+    var addrEl = $('live-pmusd-addr');
+    for (var fi = 0; fi < TOKEN_FACTORY_CANDIDATES.length; fi += 1) {
+      var factoryAddr = TOKEN_FACTORY_CANDIDATES[fi];
+      var countHex;
+      try {
+        countHex = await rpcCall('eth_call', [{ to: factoryAddr, data: '0x9f181b5e' }, 'latest']);
+      } catch (e1) {
+        continue;
+      }
+      var count = Number(decodeWordBigIntHex(countHex, 0));
+      if (!Number.isFinite(count) || count <= 0) continue;
+      var indices = [];
+      for (var k = 1; k <= Math.min(count, 20); k += 1) indices.push(k);
+      indices.push(0);
+      var selectors = ['0xec81aadb', '0x01e8ff20'];
+      for (var si = 0; si < selectors.length; si += 1) {
+        for (var ii = 0; ii < indices.length; ii += 1) {
+          try {
+            var idxPad = BigInt(indices[ii]).toString(16).padStart(64, '0');
+            var raw = await rpcCall('eth_call', [{ to: factoryAddr, data: selectors[si] + idxPad }, 'latest']);
+            if (!raw || raw === '0x') continue;
+            var words = Math.floor(String(raw).replace(/^0x/i, '').length / 64);
+            var cand = words >= 2 ? decodeWordAddrHex(raw, 1) : decodeWordAddrHex(raw, 0);
+            if (!isValidEvmAddress(cand) || cand.toLowerCase() === '0x0000000000000000000000000000000000000000') continue;
+            var symRaw = await rpcCall('eth_call', [{ to: cand, data: '0x95d89b41' }, 'latest']);
+            var sym = decodeAbiSymbol(symRaw);
+            if (sym.toUpperCase() === 'PMUSD') {
+              state.livePmusdAddress = cand;
+              state.livePmusdSource = 'LIVE_CHAIN_777111_FACTORY_' + factoryAddr;
+              if (addrEl) addrEl.textContent = cand;
+              return cand;
+            }
+          } catch (eSlot) { /* try next */ }
+        }
+      }
+    }
+    if (addrEl && !state.livePmusdAddress) addrEl.textContent = 'AWAITING LIVE CHAIN 777111 RPC';
+    return state.livePmusdAddress || null;
+  }
+
+  async function addPrvToMetaMask() {
+    var payload = {
+      type: 'ERC20',
+      options: {
+        address: CHAIN.contracts.ProvadiaNativeCoin,
+        symbol: 'PRV',
+        decimals: 18,
+        image: COIN_LOGO_IMAGE_512
+      }
+    };
+    if (!window.ethereum || typeof window.ethereum.request !== 'function') {
+      var noWallet = { ok: false, error: 'MetaMask not detected in this browser.', payload: payload };
+      state.lastLogoReceipt = noWallet;
+      return noWallet;
+    }
+    var added = await window.ethereum.request({ method: 'wallet_watchAsset', params: payload });
+    var res = { ok: Boolean(added), added: Boolean(added), asset: 'PRV', payload: payload, timestampUtc: new Date().toISOString() };
+    state.lastLogoReceipt = res;
+    return res;
+  }
+
+  async function addPmusdToMetaMask() {
+    var pmusdAddr = await resolveLivePmusdAddress();
+    if (!isValidEvmAddress(pmusdAddr)) {
+      var missing = { ok: false, error: 'Could not resolve live PMUSD address from ProvadiaTokenFactory on Chain 777111.' };
+      state.lastLogoReceipt = missing;
+      return missing;
+    }
+    var payload = {
+      type: 'ERC20',
+      options: {
+        address: pmusdAddr,
+        symbol: 'PMUSD',
+        decimals: 18,
+        image: COIN_LOGO_IMAGE_512
+      }
+    };
+    if (!window.ethereum || typeof window.ethereum.request !== 'function') {
+      var noWallet = { ok: false, error: 'MetaMask not detected in this browser.', payload: payload };
+      state.lastLogoReceipt = noWallet;
+      return noWallet;
+    }
+    var added = await window.ethereum.request({ method: 'wallet_watchAsset', params: payload });
+    var res = {
+      ok: Boolean(added),
+      added: Boolean(added),
+      asset: 'PMUSD',
+      liveQueriedAddress: pmusdAddr,
+      source: state.livePmusdSource,
+      payload: payload,
+      timestampUtc: new Date().toISOString()
+    };
+    state.lastLogoReceipt = res;
+    return res;
+  }
+
+  window.PROVADIA_LOGO_STEP = {
+    LOGO_IMAGE_URL: COIN_LOGO_IMAGE_512,
+    PRV_ADDRESS: CHAIN.contracts.ProvadiaNativeCoin,
+    addPrvToMetaMask: addPrvToMetaMask,
+    addPmusdToMetaMask: addPmusdToMetaMask,
+    resolveLivePmusdAddress: resolveLivePmusdAddress,
+    getLastReceipt: function () { return state.lastLogoReceipt; }
+  };
 
   // ---- Device-Only Encrypted Wallet (WebCrypto PBKDF2 + AES-GCM) ----
   async function deriveAesKey(passphrase, saltBytes) {
@@ -1176,6 +1353,27 @@
     localStorage.setItem('provadia_wallet_rpc', rpcUrl);
     refreshChainHeader();
     refreshBalances();
+    resolveLivePmusdAddress();
+  });
+
+  $('btn-add-prv-logo').addEventListener('click', async function () {
+    $('logo-watchasset-log').textContent = 'Calling MetaMask wallet_watchAsset for PRV with official coin logo…';
+    try {
+      var res = await addPrvToMetaMask();
+      $('logo-watchasset-log').textContent = JSON.stringify(res, null, 2);
+    } catch (err) {
+      $('logo-watchasset-log').textContent = 'Add PRV Logo error: ' + (err.message || String(err));
+    }
+  });
+
+  $('btn-add-pmusd-logo').addEventListener('click', async function () {
+    $('logo-watchasset-log').textContent = 'Querying live Chain 777111 ProvadiaTokenFactory for PMUSD and calling wallet_watchAsset…';
+    try {
+      var res = await addPmusdToMetaMask();
+      $('logo-watchasset-log').textContent = JSON.stringify(res, null, 2);
+    } catch (err) {
+      $('logo-watchasset-log').textContent = 'Add PMUSD Logo error: ' + (err.message || String(err));
+    }
   });
   $('btn-copy-addr').addEventListener('click', function () {
     if (!state.activeAddress) return;
@@ -1292,6 +1490,7 @@
   evaluatePaymentLawUi();
   setActiveAddress(CHAIN.founderOwner, 'READ_ONLY_FOUNDER');
   refreshChainHeader();
+  resolveLivePmusdAddress();
   updateSolanaPanel();
 })();
 </script>

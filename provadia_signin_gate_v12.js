@@ -62,11 +62,99 @@
     return Boolean(session && session.sessionToken && session.email);
   }
 
-  function setStatus(msg, isOk) {
+  function setStatus(msg, isOk, isErr) {
     var el = document.getElementById('door-signin-status');
     if (!el) return;
-    el.style.color = isOk ? '#5ceab8' : '#ffd27e';
+    el.style.color = isErr ? '#ff8b96' : (isOk ? '#5ceab8' : '#ffd27e');
     el.textContent = msg;
+  }
+
+  function stripOAuthQueryParams() {
+    try {
+      var u = new URL(window.location.href);
+      var changed = false;
+      ['oauth_session', 'oauth_provider', 'oauth_error'].forEach(function (k) {
+        if (u.searchParams.has(k)) {
+          u.searchParams.delete(k);
+          changed = true;
+        }
+      });
+      if (changed && window.history && typeof window.history.replaceState === 'function') {
+        var nextUrl = u.pathname + (u.search ? u.search : '') + (u.hash || '');
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function findDoorLabel(providerId) {
+    var pid = String(providerId || '').toLowerCase();
+    for (var i = 0; i < DOORS.length; i += 1) {
+      if (DOORS[i].id === pid) return DOORS[i].label;
+    }
+    return pid ? pid.toUpperCase() : 'OAuth';
+  }
+
+  function unlockCityThroughCoinEntrance() {
+    if (window.__PROVADIA_V8_1__ && window.__PROVADIA_V8_1__.enterProvadiaFromLanding) {
+      window.__PROVADIA_V8_1__.enterProvadiaFromLanding(false);
+    }
+    if (pendingAfterSignIn) {
+      var fn = pendingAfterSignIn;
+      pendingAfterSignIn = null;
+      setTimeout(fn, 1400);
+    }
+  }
+
+  async function handleOAuthCallbackOnLoad() {
+    var qs;
+    try { qs = new URLSearchParams(window.location.search); } catch (e) { return { handled: false }; }
+    var oauthErr = qs.get('oauth_error');
+    var oauthTok = qs.get('oauth_session');
+    var oauthProv = qs.get('oauth_provider') || '';
+
+    if (oauthErr) {
+      stripOAuthQueryParams();
+      setStatus(
+        'OAuth sign-in error (' + (oauthProv ? findDoorLabel(oauthProv) + ': ' : '') + oauthErr + ') — Coin Door remains locked. Zero guest bypass.',
+        false,
+        true
+      );
+      return { handled: true, ok: false, error: oauthErr };
+    }
+
+    if (!oauthTok) return { handled: false };
+
+    setStatus('Verifying ' + findDoorLabel(oauthProv) + ' OAuth session with PROVADIA back-server…', false, false);
+    try {
+      var res = await fetch('/api/auth/session?token=' + encodeURIComponent(oauthTok), {
+        method: 'GET',
+        headers: { Authorization: 'Bearer ' + oauthTok },
+        cache: 'no-cache',
+      });
+      var data = await res.json();
+      var sess = (data && data.session) || null;
+      if (!data || !data.ok || !sess || !sess.sessionToken) {
+        stripOAuthQueryParams();
+        setStatus(
+          (data && (data.error || data.message)) || 'OAuth session token could not be verified — Coin Door remains locked.',
+          false,
+          true
+        );
+        return { handled: true, ok: false, error: 'SESSION_VERIFY_FAILED' };
+      }
+      if (!sess.provider && oauthProv) sess.provider = oauthProv;
+      if (!sess.email) sess.email = (sess.displayName || oauthProv || 'resident') + '@oauth.provadia';
+      if (!sess.displayName) sess.displayName = sess.email;
+      saveSession(sess);
+      stripOAuthQueryParams();
+      setStatus('Verified ' + findDoorLabel(sess.provider) + ' OAuth session — unlocking the 31-layer Coin Door!', true, false);
+      unlockCityThroughCoinEntrance();
+      return { handled: true, ok: true, session: sess };
+    } catch (e) {
+      stripOAuthQueryParams();
+      setStatus('Could not verify OAuth session (' + (e.message || e) + ') — Coin Door remains locked.', false, true);
+      return { handled: true, ok: false, error: e.message || String(e) };
+    }
   }
 
   function syncGateUi() {
@@ -119,23 +207,30 @@
       return;
     }
     if (emailBox) emailBox.style.display = 'none';
-    setStatus('Checking ' + providerId.toUpperCase() + ' OAuth door on api.provadiacoin.com…', false);
+    var doorLabel = findDoorLabel(providerId);
+    setStatus('Checking ' + doorLabel + ' OAuth door on PROVADIA back-server…', false, false);
     try {
       var res = await fetch('/api/auth/oauth/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ provider: providerId }),
+        body: JSON.stringify({ provider: providerId, returnOrigin: window.location.origin }),
       });
       var data = await res.json();
       if (data && data.ok && data.configured && data.authorizeUrl) {
-        setStatus('Redirecting to official ' + data.label + ' sign-in…', true);
+        setStatus('Redirecting to official ' + (data.label || doorLabel) + ' OAuth sign-in…', true, false);
         window.location.href = data.authorizeUrl;
         return;
       }
-      setStatus((data && data.message) || (providerId + ' OAuth pending Founder registration. Use Personal Account (Email) right beside it to sign in now.'), false);
+      var missing = (data && Array.isArray(data.missingEnvVars) && data.missingEnvVars.length)
+        ? (' Missing credstore registration: ' + data.missingEnvVars.join(', ') + '.')
+        : '';
+      var honestMsg = (data && (data.message || data.error))
+        ? ((data.message || data.error) + (missing && String(data.message || data.error).indexOf(data.missingEnvVars[0]) === -1 ? missing : ''))
+        : (doorLabel + ' OAuth door is awaiting Founder credstore registration.' + missing + ' Zero fake login — use Personal Account (Email) right beside it to sign in now.');
+      setStatus(honestMsg, false, false);
       if (emailBox) emailBox.style.display = 'flex';
     } catch (e) {
-      setStatus('Could not reach OAuth door (' + (e.message || e) + '). Use Personal Account (Email) below to sign in.', false);
+      setStatus('Could not reach ' + doorLabel + ' OAuth door (' + (e.message || e) + '). Use Personal Account (Email) below to sign in.', false, true);
       if (emailBox) emailBox.style.display = 'flex';
     }
   }
@@ -217,10 +312,14 @@
   }
 
   session = loadStoredSession();
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', wireDom);
-  } else {
+  function bootGate() {
     wireDom();
+    handleOAuthCallbackOnLoad();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootGate);
+  } else {
+    bootGate();
   }
 
   window.PROVADIA_SIGNIN_GATE = {
@@ -231,6 +330,7 @@
     queueAfterSignIn: function (fn) { pendingAfterSignIn = fn; },
     openDoor: handleProviderClick,
     submitEmailSignIn: submitEmailSignIn,
+    handleOAuthCallbackOnLoad: handleOAuthCallbackOnLoad,
     signOut: signOut,
     syncGateUi: syncGateUi,
   };

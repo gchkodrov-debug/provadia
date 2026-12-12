@@ -873,22 +873,58 @@ async function openRpg290Drawer(filterWorld = '') {
 }
 
 async function openAiCityWorkforceDrawer() {
-  const wf = await fetch('/api/workforce/status').then((r) => r.json());
-  dKicker.textContent = 'FILES 169 / 171 / 177 · W15 AI WORKFORCE CITY · REAL STANDING TASKS';
-  dTitle.textContent = `AI Workforce (${wf.seatsTotal || 44} Active Seats · Governor Muse)`;
+  const [holo, wf] = await Promise.all([
+    fetch('/api/workforce/hologram').then((r) => r.json()).catch(() => ({ ok: false, live: false })),
+    fetch('/api/workforce/status').then((r) => r.json()).catch(() => ({})),
+  ]);
+  const isLive = Boolean(holo && holo.live);
+  const agents = Array.isArray(holo?.agents) ? holo.agents : [];
+  const board = Array.isArray(holo?.sharedBoard) ? holo.sharedBoard : [];
+  const queue = Array.isArray(holo?.standingQueue) ? holo.standingQueue : [];
+  const roads = holo?.roadsStatus || {};
+  const solnik = holo?.solnikReport || null;
+  dKicker.textContent = 'FILE 200 · W15 AI CITY · 6 NAMED AGENTS + LIVE BLUE HOLOGRAM SCREEN';
+  dTitle.textContent = isLive
+    ? `W15 AI City — Live Autonomous Workforce (${agents.length || 6} Crew + Solnik)`
+    : `W15 AI City — ${holo?.offlineReason || 'Awaiting Live Back-Server'}`;
   dBody.innerHTML = `
-    <div class="box"><div class="box-t"><span>Live Non-Simulated Task Runner</span><span class="badge LIVE">${wf.governorVerdict || 'LIVE'}</span></div>
-      <div><strong>Tasks Passed:</strong> ${wf.tasksPassed || 0} · <strong>Cycle SHA-256:</strong> ${(wf.cycleDigestSha256 || 'pending').slice(0, 20)}…</div>
-      <div class="row"><button class="btn gold" id="btn-run-wf-cycle" type="button">Run Real Agent Workforce Cycle Now</button></div>
+    <div class="box"><div class="box-t"><span>Live Blue Hologram & Standing Queue</span><span class="badge ${isLive ? 'LIVE' : 'HOLD'}">${isLive ? 'LIVE BACK-SERVER' : 'OFFLINE'}</span></div>
+      <div><strong>Total Completed:</strong> ${holo?.totalCompletedTasks ?? wf.tasksPassed ?? 0} · <strong>Queue Depth:</strong> ${queue.length} · <strong>Server UTC:</strong> ${holo?.serverTime || 'offline'}</div>
+      <div style="font-size:9px;color:#8be9ff;margin-top:3px;"><strong>4 Model Roads:</strong> Ollama=${roads.ollama?.status || 'checked'} · OpenRouter(:free)=${roads.openrouter?.status || 'checked'} · NVIDIA=${roads.nvidia?.status || 'checked'} · HuggingFace=${roads.huggingface?.status || 'checked'}</div>
+      ${solnik ? `<div style="font-size:9px;color:#ffe6a3;margin-top:4px;border-top:1px solid rgba(240,201,117,0.14);padding-top:4px;"><strong>SOLNIK MCR-0150:</strong> ${solnik.summary || solnik.status || 'Reporting live state'}</div>` : ''}
+      <div class="row" style="margin-top:6px;">
+        <button class="btn gold" id="btn-run-wf-cycle" type="button">Run Live 6-Agent Cycle</button>
+        <button class="btn" id="btn-focus-w15-holo" type="button">Focus Blue Hologram</button>
+        <button class="btn" id="btn-enter-w15-room" type="button">Walk Into W15 Atrium</button>
+      </div>
       <div id="wf-out" style="white-space:pre-wrap;font-size:9px;color:#aef6dc;margin-top:4px;"></div>
     </div>
-    <div class="box"><div class="box-t"><span>Recent Real Executed Tasks (Relay Law Verified)</span><span class="badge LIVE">${(wf.recent || []).length} LOGS</span></div>
-      ${(wf.recent || []).slice(0, 8).map((t) => `<div style="font-size:9px;border-bottom:1px solid rgba(240,201,117,0.12);padding:2px 0;"><strong>${t.task || t.taskId || t.name || 'TASK'}</strong> [${t.status}] · Builder: ${t.builder || t.builderSeat || t.owner || 'seat'} · Critic: ${t.critic || t.criticSeat || 'Cross-Family'}</div>`).join('')}
+    <div class="box"><div class="box-t"><span>Six Named Agents (W15 AI City)</span><span class="badge ${isLive ? 'LIVE' : 'HOLD'}">${agents.length} SEATED</span></div>
+      ${agents.length ? agents.map((a) => `<div style="font-size:9px;border-bottom:1px solid rgba(86,214,255,0.16);padding:4px 0;">
+        <strong style="color:#7ce8ff;">${a.name}</strong> <span style="color:#ffd27e;">(${a.role || 'Specialist'})</span> · <span class="badge LIVE">${a.status || 'READY'}</span> · Road: <code>${a.activeRoad || a.roadMode || 'LOCAL_DETERMINISTIC_VERIFIER'}</code><br/>
+        <span style="color:#d6f1ff;">Task: ${a.currentTask || 'Standing queue ready'}</span><br/>
+        <span style="color:#9ad8c6;">Last Output: ${a.lastFinishedOutput || a.lastOutput || 'Boot verified'}</span>
+      </div>`).join('') : `<div style="font-size:10px;color:#ffd27e;">${holo?.offlineReason || 'AWAITING LIVE BACK-SERVER (api.provadiacoin.com) — zero scripted mimicry.'}</div>`}
+    </div>
+    <div class="box"><div class="box-t"><span>Live Shared Agent Board (Real Peer Handoffs)</span><span class="badge LIVE">${board.length} POSTS</span></div>
+      ${board.length ? board.slice(-8).reverse().map((m) => `<div style="font-size:9px;border-bottom:1px solid rgba(240,201,117,0.12);padding:3px 0;"><strong style="color:#7ce8ff;">${m.agent || m.from || 'AGENT'}</strong> <span style="opacity:.7;">[${m.timestamp || m.at || ''}]</span>: ${m.summary || m.finding || m.message || ''}</div>`).join('') : '<div style="font-size:9px;opacity:.75;">No live board messages yet while back-server is offline.</div>'}
     </div>`;
   document.getElementById('btn-run-wf-cycle').onclick = async () => {
-    const r = await fetch('/api/workforce/cycle', { method: 'POST' }).then((x) => x.json());
-    document.getElementById('wf-out').textContent = `Cycle complete: passed=${r.tasksPassed}, failed=${r.tasksFailed}, verdict=${r.governorVerdict}, digest=${(r.cycleDigestSha256 || '').slice(0, 20)}...`;
+    const out = document.getElementById('wf-out');
+    out.textContent = 'Running live 6-agent crew cycle...';
+    const r = await fetch('/api/workforce/cycle', { method: 'POST' }).then((x) => x.json()).catch((e) => ({ ok: false, error: e.message }));
+    out.textContent = r.ok ? `Cycle complete: completed=${r.totalCompletedTasks ?? r.tasksPassed ?? 0}, boardPosts=${(r.sharedBoard || []).length}, live=${Boolean(r.live)}` : `Cycle status: ${r.offlineReason || r.error || 'offline'}`;
+    if (window.PROVADIA_W15_HOLOGRAM && window.PROVADIA_W15_HOLOGRAM.refreshHologram) await window.PROVADIA_W15_HOLOGRAM.refreshHologram();
     await refreshHolographicScreens();
+    await openAiCityWorkforceDrawer();
+  };
+  document.getElementById('btn-focus-w15-holo').onclick = () => {
+    if (window.__PROVADIA_V12__ && window.__PROVADIA_V12__.focusW15Hologram) window.__PROVADIA_V12__.focusW15Hologram();
+    drawer.classList.remove('open');
+  };
+  document.getElementById('btn-enter-w15-room').onclick = async () => {
+    drawer.classList.remove('open');
+    await enterWorldWalkIn('W15');
   };
   drawer.classList.add('open');
 }
@@ -1452,6 +1488,27 @@ window.__PROVADIA_V12__ = {
   exitWorldWalkIn,
   openWorldRoomsDrawer,
   triggerSurferDemo,
+  setCameraPose: (pos, target) => {
+    if (Array.isArray(pos) && pos.length >= 3) camera.position.set(Number(pos[0]), Number(pos[1]), Number(pos[2]));
+    if (Array.isArray(target) && target.length >= 3) controls.target.set(Number(target[0]), Number(target[1]), Number(target[2]));
+    controls.update();
+    return { pos: [camera.position.x, camera.position.y, camera.position.z], target: [controls.target.x, controls.target.y, controls.target.z] };
+  },
+  focusW15Hologram: (mode) => {
+    const pose = window.PROVADIA_W15_HOLOGRAM && window.PROVADIA_W15_HOLOGRAM.focusHologram
+      ? window.PROVADIA_W15_HOLOGRAM.focusHologram(mode || (state.inInterior ? 'interior' : 'plaza'))
+      : null;
+    if (pose && pose.cameraPos && pose.target) {
+      camera.position.set(pose.cameraPos[0], pose.cameraPos[1], pose.cameraPos[2]);
+      controls.target.set(pose.target[0], pose.target[1], pose.target[2]);
+      controls.update();
+      return pose;
+    }
+    camera.position.set(0, 9.34, 27.57);
+    controls.target.set(0, 8.99, 13.5);
+    controls.update();
+    return { cameraPos: [0, 9.34, 27.57], target: [0, 8.99, 13.5] };
+  },
   get doorCoin() { return doorCoin; },
   isReady: () => state.ready,
   getActiveWalkInCode: () => activeWalkInCode,

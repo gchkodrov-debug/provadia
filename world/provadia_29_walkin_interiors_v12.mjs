@@ -11,6 +11,8 @@
  *      -> THREE.Group (Monumental engraved bronze/gold arch with "PROVADIA" carved across the lintel)
  */
 
+import { createW15LiveBlueHologramBoard } from './w15_live_blue_hologram_v12_2.mjs';
+
 const WORLD_CANONICAL_FALLBACKS = {
   W01: { num: 1, name: 'The Eternal Archive', instrument: 'The Unending Leaf', accent: '#54ecff', glow: '#f0c975', glowName: 'Burnished Gold', accessory: 'Archive Scroll' },
   W02: { num: 2, name: 'The Living Mint', instrument: 'The Hollow Die', accent: '#f0c975', glow: '#f0c975', glowName: 'Burnished Gold', accessory: 'Minting Die' },
@@ -1073,7 +1075,106 @@ export function buildWorldWalkInHouseV12(THREE, mats, holoScreens, worldCode = '
   solnikRig.group.rotation.y = -0.65;
   group.add(solnikRig.group);
 
-  mountInteriorHoloScreen(THREE, group, styleMats, holoScreens, code, worldName, accentCss);
+  let w15BlueHologram = null;
+  if (code === 'W15') {
+    // File 200 Part 5: W15 Walk-In Hologram Command Room — Live Blue Hologram Board,
+    // 6 Named Agent Workstations (Hermes · OpenClaw · Muse · OpenCode · Codex · Pi Agent) & Solnik Podium!
+    w15BlueHologram = createW15LiveBlueHologramBoard(THREE, {
+      name: 'W15_Interior_Live_Blue_Hologram_Board',
+      width: 8.4,
+      height: 4.72,
+      pedestal: true,
+      pedestalHeight: 1.25,
+      position: [0, 0.08, -10.2],
+      rotationY: 0,
+      subtitle: 'W15 COMMAND ROOM · LIVE CREW · STANDING QUEUE · SHARED BOARD',
+      withLight: true,
+    });
+    group.add(w15BlueHologram.group);
+
+    // 6 Named Agent Workstations in a Semicircular Command Amphitheater around the Atrium
+    const w15Workstations = [
+      { name: 'HERMES', role: 'DISPATCH & RELAY', x: -7.4, z: -5.4, yaw: 0.72 },
+      { name: 'OPENCLAW', role: 'SYSTEMS RUNTIME', x: -8.2, z: 0.0, yaw: 1.48 },
+      { name: 'MUSE', role: 'GOVERNOR COMMAND', x: -7.2, z: 5.2, yaw: 2.18 },
+      { name: 'OPENCODE', role: 'API & CONTRACTS', x: 7.4, z: -5.4, yaw: -0.72 },
+      { name: 'CODEX', role: 'ARCHIVE & QUESTS', x: 8.2, z: 0.0, yaw: -1.48 },
+      { name: 'PI AGENT', role: 'TELEMETRY & RPC', x: 7.2, z: 5.2, yaw: -2.18 },
+    ];
+    const wsGroup = new THREE.Group();
+    wsGroup.name = 'W15_Six_Named_Agent_Workstations';
+    for (let wi = 0; wi < w15Workstations.length; wi++) {
+      const ws = w15Workstations[wi];
+      const station = new THREE.Group();
+      station.name = `W15_Workstation_${ws.name.replace(/\s+/g, '_')}`;
+      station.position.set(ws.x, 0, ws.z);
+      station.rotation.y = ws.yaw;
+
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.98, 1.05), styleMats.antiqueBronze);
+      desk.position.set(0, 0.49, 0);
+      station.add(desk);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(2.72, 0.1, 1.2), styleMats.burnishedGold);
+      top.position.set(0, 1.01, 0);
+      station.add(top);
+
+      // Angled glowing blue holographic workstation monitor
+      const monFrame = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.98, 0.08), styleMats.obsidianFloor);
+      monFrame.position.set(0, 1.58, -0.22);
+      monFrame.rotation.x = 0.22;
+      station.add(monFrame);
+      const monScreen = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.66, 0.86),
+        createEngravedPlaqueMaterial(THREE, ws.name, `${ws.role} · ACTIVE SEAT`, '#4ceeff', '#041a36', 384, 196)
+      );
+      monScreen.position.set(0, 1.58, -0.17);
+      monScreen.rotation.x = 0.22;
+      station.add(monScreen);
+
+      // Front console nameplate + spinning cyan status crystal
+      const frontPlate = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.2, 0.44),
+        createEngravedPlaqueMaterial(THREE, ws.name, ws.role, '#4ceeff', '#081b32', 320, 80)
+      );
+      frontPlate.position.set(0, 0.56, 0.54);
+      station.add(frontPlate);
+
+      const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), styleMats.sapphireEnergy);
+      crystal.position.set(1.05, 1.38, 0.1);
+      station.add(crystal);
+      interactiveCounters.push({ mesh: crystal, spin: true });
+
+      wsGroup.add(station);
+    }
+    group.add(wsGroup);
+
+    // Dedicated Elevated Solnik MCR-0150 Truthful Status Podium
+    const podium = new THREE.Group();
+    podium.name = 'W15_Solnik_Truthful_Podium';
+    podium.position.set(3.8, 0, 5.2);
+    const podStep = new THREE.Mesh(new THREE.CylinderGeometry(1.38, 1.62, 0.28, 10), styleMats.obsidianFloor);
+    podStep.position.y = 0.14;
+    podium.add(podStep);
+    const podRim = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.055, 8, 24), styleMats.sapphireEnergy);
+    podRim.rotation.x = Math.PI * 0.5;
+    podRim.position.y = 0.29;
+    podium.add(podRim);
+    const lectern = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.12, 0.52), styleMats.antiqueBronze);
+    lectern.position.set(-0.62, 0.84, 0.72);
+    lectern.rotation.y = -0.65;
+    podium.add(lectern);
+    const lecternPlate = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.84, 0.34),
+      createEngravedPlaqueMaterial(THREE, 'SOLNIK MCR-0150', 'TRUTHFUL STATUS REPORTER', '#54ecff', '#071b30', 320, 128)
+    );
+    lecternPlate.position.set(-0.84, 1.15, 0.96);
+    lecternPlate.rotation.y = -0.65;
+    lecternPlate.rotation.x = -0.25;
+    podium.add(lecternPlate);
+    group.add(podium);
+    solnikRig.group.position.set(3.8, 0.28, 5.2);
+  } else {
+    mountInteriorHoloScreen(THREE, group, styleMats, holoScreens, code, worldName, accentCss);
+  }
 
   // =========================================================================
   // 4. ROOM DETECTION, BOUNDS, SPAWN & UPDATE LOOP
@@ -1105,6 +1206,9 @@ export function buildWorldWalkInHouseV12(THREE, mats, holoScreens, worldCode = '
     const time = Number(t) || 0;
     instrumentRig.update(dt, time);
     solnikRig.update(time, playerPos);
+    if (w15BlueHologram && typeof w15BlueHologram.update === 'function') {
+      w15BlueHologram.update(dt, time);
+    }
 
     for (let i = 0; i < interactiveCounters.length; i++) {
       const c = interactiveCounters[i];
@@ -1122,6 +1226,7 @@ export function buildWorldWalkInHouseV12(THREE, mats, holoScreens, worldCode = '
     bounds,
     solnikRig,
     instrumentRig,
+    w15BlueHologram,
     update,
     getCurrentRoom,
     triggerSurferDemo: instrumentRig.triggerDemo,

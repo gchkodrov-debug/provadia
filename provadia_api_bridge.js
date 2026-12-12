@@ -13,10 +13,22 @@
 
   var CFG = window.__PROVADIA_SITE_CONFIG__ || {};
   var AWAIT = 'AWAITING LIVE NODE';
+  var OFFLINE_BACKSERVER_REASON = 'AWAITING LIVE BACK-SERVER (api.provadiacoin.com)';
   var DEFAULT_VPS_API = 'https://api.provadiacoin.com';
+  var LOCAL_API_DEFAULT = 'http://127.0.0.1:4535';
   var LS_API = 'provadia.apiBase';
   var LS_STATE = 'provadia.staticCitizenState.v12';
   var LS_CIV = 'provadia.localCivilizationState.v12';
+
+  var OAUTH_DOORS_META = {
+    google: { label: 'Google', requiredEnvVars: ['OAUTH_GOOGLE_CLIENT_ID', 'OAUTH_GOOGLE_CLIENT_SECRET'] },
+    apple: { label: 'Apple', requiredEnvVars: ['OAUTH_APPLE_CLIENT_ID', 'OAUTH_APPLE_TEAM_ID', 'OAUTH_APPLE_KEY_ID', 'OAUTH_APPLE_PRIVATE_KEY'] },
+    microsoft: { label: 'Microsoft', requiredEnvVars: ['OAUTH_MICROSOFT_CLIENT_ID', 'OAUTH_MICROSOFT_CLIENT_SECRET'] },
+    x: { label: 'X', requiredEnvVars: ['OAUTH_X_CLIENT_ID', 'OAUTH_X_CLIENT_SECRET'] },
+    youtube: { label: 'YouTube', requiredEnvVars: ['OAUTH_YOUTUBE_CLIENT_ID', 'OAUTH_YOUTUBE_CLIENT_SECRET'] },
+    tiktok: { label: 'TikTok', requiredEnvVars: ['OAUTH_TIKTOK_CLIENT_ID', 'OAUTH_TIKTOK_CLIENT_SECRET'] },
+    instagram: { label: 'Instagram', requiredEnvVars: ['OAUTH_INSTAGRAM_CLIENT_ID', 'OAUTH_INSTAGRAM_CLIENT_SECRET'] },
+  };
   var nativeFetch = window.fetch.bind(window);
   var memState = {};
   var memCiv = null;
@@ -67,6 +79,11 @@
     }
     if (CFG.defaultApiBase && isAllowedApiBase(CFG.defaultApiBase)) {
       return { base: trimSlash(CFG.defaultApiBase), forceStatic: false };
+    }
+    // When served directly from the local v12 back-server (127.0.0.1:4535 / localhost:4535), proxy live immediately!
+    var h = window.location.hostname;
+    if ((h === '127.0.0.1' || h === 'localhost') && String(window.location.port) === '4535') {
+      return { base: trimSlash(window.location.origin), forceStatic: false };
     }
     return { base: null, forceStatic: false };
   }
@@ -134,13 +151,17 @@
   }
   CONN.probeLiveVps = probeLiveVps;
 
-  // Kick off silent auto-probe on live HTTPS domain (or explicit API_BASE) without blocking render
+  // Kick off silent auto-probe on live HTTPS domain, explicit API_BASE, or local dev (127.0.0.1:4535)
   if (!FORCE_STATIC) {
-    var onProdDomain =
-      window.location.hostname === 'provadiacoin.com' ||
-      window.location.hostname === 'www.provadiacoin.com';
-    if (API_BASE || onProdDomain) {
-      probeLiveVps(API_BASE || DEFAULT_VPS_API);
+    var hostNow = window.location.hostname;
+    var onProdDomain = hostNow === 'provadiacoin.com' || hostNow === 'www.provadiacoin.com';
+    var onLocalHost = hostNow === '127.0.0.1' || hostNow === 'localhost';
+    if (API_BASE) {
+      probeLiveVps(API_BASE);
+    } else if (onProdDomain) {
+      probeLiveVps(DEFAULT_VPS_API);
+    } else if (onLocalHost) {
+      probeLiveVps(LOCAL_API_DEFAULT);
     }
   }
 
@@ -472,35 +493,60 @@
       }, 200, mode));
     }
 
-    // 1b. File 194 Sign-In Gate Auth Endpoints (Local PBKDF2-SHA256 fallback when VPS API is offline)
+    // 1b. File 194 + File 200 Sign-In Gate Auth Endpoints (Local PBKDF2-SHA256 email fallback + honest 7-door OAuth when VPS API is offline)
     if (method === 'GET' && p === '/api/auth/providers') {
+      var oauthRows = Object.keys(OAUTH_DOORS_META).map(function (id) {
+        return {
+          id: id,
+          provider: id,
+          label: OAUTH_DOORS_META[id].label,
+          type: 'oauth2',
+          configured: false,
+          authorizeUrl: null,
+          redirectUri: DEFAULT_VPS_API + '/api/auth/oauth/callback',
+          requiredEnvVars: OAUTH_DOORS_META[id].requiredEnvVars,
+          status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION',
+        };
+      });
+      oauthRows.push({
+        id: 'email',
+        provider: 'email',
+        label: 'Personal Account (Email)',
+        type: 'email_password',
+        configured: true,
+        status: 'LIVE_PBKDF2_SHA256_ACTIVE',
+      });
       return Promise.resolve(respond({
         ok: true,
+        live: false,
         mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
         fileRule: 'File 194 — Mandatory Sign-In Gate (No Guest Entry, No Skip)',
-        providers: [
-          { id: 'google', label: 'Google', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
-          { id: 'apple', label: 'Apple', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
-          { id: 'microsoft', label: 'Microsoft', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
-          { id: 'x', label: 'X', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
-          { id: 'youtube', label: 'YouTube', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
-          { id: 'tiktok', label: 'TikTok', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
-          { id: 'instagram', label: 'Instagram', type: 'oauth2', configured: false, status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION' },
-          { id: 'email', label: 'Personal Account (Email)', type: 'email_password', configured: true, status: 'LIVE_PBKDF2_SHA256_ACTIVE' },
-        ],
+        providers: oauthRows,
       }, 200, mode));
     }
-    if (method === 'POST' && p === '/api/auth/oauth/start') {
-      var pid = String(body.provider || '').toLowerCase();
-      var lbls = { google: 'Google', apple: 'Apple', microsoft: 'Microsoft', x: 'X', youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram' };
-      var lbl = lbls[pid] || pid;
+    if ((method === 'POST' || method === 'GET') && p === '/api/auth/oauth/start') {
+      var pid = String((body && body.provider) || q.get('provider') || '').trim().toLowerCase();
+      var meta = OAUTH_DOORS_META[pid] || { label: pid ? pid.toUpperCase() : 'OAuth', requiredEnvVars: [] };
       return Promise.resolve(respond({
         ok: false,
+        live: false,
         configured: false,
-        provider: pid,
-        label: lbl,
+        provider: pid || null,
+        label: meta.label,
+        redirectUri: DEFAULT_VPS_API + '/api/auth/oauth/callback',
+        missingEnvVars: meta.requiredEnvVars,
         status: 'OAUTH_CLIENT_ID_PENDING_FOUNDER_REGISTRATION',
-        message: lbl + ' OAuth Client ID is awaiting Founder registration on api.provadiacoin.com. Zero fake OAuth is permitted — use the Personal Account (Email) door right beside it to sign in and enter PROVADIA now.',
+        message: meta.label + ' OAuth is awaiting Founder credstore registration on api.provadiacoin.com (' + (meta.requiredEnvVars.join(', ') || 'provider credentials') + '). Zero fake OAuth is permitted — use Personal Account (Email) right beside it to sign in now.',
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/auth/oauth/callback') {
+      return Promise.resolve(respond({
+        ok: false,
+        live: false,
+        configured: false,
+        mode: mode,
+        error: 'OAuth callback executes on the live PROVADIA back-server (api.provadiacoin.com).',
       }, 200, mode));
     }
     if (method === 'POST' && p === '/api/auth/email') {
@@ -562,6 +608,7 @@
     // 3. Static datasets (never 404 even if a json file is missing)
     var datasets = {
       '/api/towns29': 'towns29',
+      '/api/worlds': 'towns29',
       '/api/quests290': 'quests290',
       '/api/workforce': 'workforce',
       '/api/institutions': 'institutions',
@@ -620,53 +667,71 @@
       });
     }
 
-    // 5. AI Workforce status & real browser-local verification cycle
+    // 5. AI Workforce Hologram / Queue / Board / Cycle (Part 5 — Honest Offline Fallback, ZERO Fake Data!)
+    if (method === 'GET' && p === '/api/workforce/hologram') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        serverTime: new Date().toISOString(),
+        roadsStatus: {},
+        standingQueue: [],
+        agents: [],
+        sharedBoard: [],
+        totalCompletedTasks: 0,
+        solnikReport: OFFLINE_BACKSERVER_REASON,
+      }, 200, mode));
+    }
+    if ((method === 'GET' || method === 'POST') && p === '/api/workforce/queue') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        standingQueue: [],
+      }, 200, mode));
+    }
+    if ((method === 'GET' || method === 'POST') && p === '/api/workforce/board') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        sharedBoard: [],
+      }, 200, mode));
+    }
     if (method === 'GET' && p === '/api/workforce/status') {
       return loadStatic('workforce').then(function (wf) {
         var seats = (wf && Array.isArray(wf.seats)) ? wf.seats : [];
         return respond({
           ok: true,
+          live: false,
           mode: mode,
+          offlineReason: OFFLINE_BACKSERVER_REASON,
           seatsTotal: seats.length || 44,
           seats: seats,
-          cyclesRun: civ.workforceCycles,
-          lastCycle: civ.lastWorkforceCycle,
-          available: Boolean(civ.lastWorkforceCycle),
-          label: civ.lastWorkforceCycle ? 'LOCAL_VERIFICATION_CYCLE_COMPLETE' : 'AWAITING LIVE VPS WORKFORCE CYCLE',
+          cyclesRun: 0,
+          lastCycle: null,
+          available: false,
+          label: OFFLINE_BACKSERVER_REASON,
           llmCalls: 0,
           paidApiCalls: 0,
         }, 200, mode);
       });
     }
     if (method === 'POST' && p === '/api/workforce/cycle') {
-      var doorSnap = window.PROVADIA_INVEST_DOOR && window.PROVADIA_INVEST_DOOR.getLiveExplorerSnapshot
-        ? window.PROVADIA_INVEST_DOOR.getLiveExplorerSnapshot()
-        : null;
-      var payloadStr = JSON.stringify({
-        cycle: civ.workforceCycles + 1,
-        ts: new Date().toISOString(),
-        block: doorSnap ? doorSnap.latestBlockNumber : AWAIT,
-        paymentLawCheck: evaluatePaymentLawLocal({ itemCategory: 'software', baseUsdPrice: 100, selectedMethod: 'PROVADIA_COIN' }).coinUsd === 90,
-      });
-      return sha256Hex(payloadStr).then(function (digest) {
-        civ.workforceCycles += 1;
-        var cycleRec = {
-          cycleId: 'LOCAL-WF-' + String(civ.workforceCycles).padStart(4, '0'),
-          finishedAtUtc: new Date().toISOString(),
-          seatsTotal: 44,
-          tasksPassed: 4,
-          tasksFailed: 0,
-          cycleDigestSha256: digest,
-          governorVerdict: 'APPROVED_LOCAL_VERIFY',
-          liveBlockChecked: doorSnap ? doorSnap.latestBlockNumber : AWAIT,
-          llmCalls: 0,
-          paidApiCalls: 0,
-        };
-        civ.lastWorkforceCycle = cycleRec;
-        saveCiv(civ);
-        recordHeartEvent('WORKFORCE_CYCLE', 'Local verification cycle ' + cycleRec.cycleId + ' sealed (' + digest.slice(0, 12) + ').');
-        return respond({ ok: true, mode: mode, cycle: cycleRec, cyclesRun: civ.workforceCycles }, 200, mode);
-      });
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        serverTime: new Date().toISOString(),
+        agents: [],
+        sharedBoard: [],
+        standingQueue: [],
+        totalCompletedTasks: 0,
+      }, 200, mode));
     }
 
     // 6. RPG 290 Quests
@@ -1062,10 +1127,17 @@
     if (!API_BASE || FORCE_STATIC || Date.now() < vpsBackoffUntil) {
       return staticRespond(method, url, init, 'STATIC_OFFLINE_FALLBACK');
     }
-    var liveInit = Object.assign({}, init || {}, { mode: 'cors', credentials: 'omit' });
+    var sameOriginLive = API_BASE === trimSlash(window.location.origin);
+    var liveInit = sameOriginLive
+      ? Object.assign({}, init || {})
+      : Object.assign({}, init || {}, { mode: 'cors', credentials: 'omit' });
+    var isAuthRoute = url.pathname.indexOf('/api/auth/') === 0;
     return nativeFetch(API_BASE + url.pathname + url.search, liveInit)
       .then(function (r) {
-        if (r.status >= 500 || r.status === 404) throw new Error('LIVE_HTTP_' + r.status);
+        // Preserve intentional 503 JSON from live /api/auth/oauth/start (missing OAuth env vars)
+        if (r.status === 404 || (r.status >= 500 && !(isAuthRoute && r.status === 503))) {
+          throw new Error('LIVE_HTTP_' + r.status);
+        }
         CONN.lastLiveOk = new Date().toISOString();
         CONN.mode = 'LIVE_VPS';
         return r;
