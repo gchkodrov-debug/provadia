@@ -563,10 +563,22 @@ function updateHeaderUi() {
 }
 
 async function syncCitizenFromServer() {
-  state.citizen = await fetch(`/api/citizen?citizenId=${encodeURIComponent(state.activeCitizenId)}`).then((r) => r.json());
-  const lh = await fetch('/api/living-heart').then((r) => r.json());
-  document.getElementById('heart-dot').classList.toggle('active', lh.state === 'ACTIVE_RESONANCE');
-  await showCityRegion(state.citizen.currentCityId);
+  try {
+    const citRes = await fetch(`/api/citizen?citizenId=${encodeURIComponent(state.activeCitizenId)}`).catch(() => null);
+    if (citRes && citRes.ok) {
+      state.citizen = await citRes.json().catch(() => state.citizen);
+    }
+    const lhRes = await fetch('/api/living-heart').catch(() => null);
+    if (lhRes && lhRes.ok) {
+      const lh = await lhRes.json().catch(() => null);
+      const dot = document.getElementById('heart-dot');
+      if (dot && lh) dot.classList.toggle('active', lh.state === 'ACTIVE_RESONANCE');
+    }
+    const targetCity = (state.citizen && state.citizen.currentCityId) || state.displayedCityId || 'CITY_01_ATLANTIS';
+    await showCityRegion(targetCity);
+  } catch (_) {
+    // Non-fatal: arrival reload or transient abort must never surface an uncaught pageerror
+  }
 }
 
 // Walkable City Interiors (Atlantis Guildhall, Aurelia Grand Exchange, Solnitsata Heritage Sanctuary!)

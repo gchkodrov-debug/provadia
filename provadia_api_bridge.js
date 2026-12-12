@@ -92,6 +92,7 @@
   var API_BASE = initialApi.base;
   var FORCE_STATIC = initialApi.forceStatic;
   var vpsBackoffUntil = 0;
+  var consecutiveVpsNetFailures = 0;
 
   var CONN = window.PROVADIA_CONNECTION = {
     apiBase: API_BASE,
@@ -110,7 +111,7 @@
     var target = trimSlash(candidateUrl || API_BASE || DEFAULT_VPS_API);
     if (!isAllowedApiBase(target)) return Promise.resolve(false);
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2200) : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
     return nativeFetch(target + '/api/health', {
       method: 'GET',
       mode: 'cors',
@@ -143,7 +144,7 @@
           CONN.mode = 'STATIC_OFFLINE_FALLBACK';
         } else {
           CONN.mode = 'STATIC_FALLBACK_AFTER_LIVE_ERROR';
-          vpsBackoffUntil = Date.now() + 20000;
+          vpsBackoffUntil = Date.now() + 3000;
         }
         document.documentElement.setAttribute('data-provadia-api', 'static');
         return false;
@@ -173,7 +174,10 @@
   };
 
   function respond(obj, status, mode) {
-    return new Response(JSON.stringify(obj), {
+    var payload = JSON.stringify(obj, function (_k, v) {
+      return typeof v === 'bigint' ? v.toString() : v;
+    });
+    return new Response(payload, {
       status: status || 200,
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
@@ -1373,9 +1377,14 @@
     var isAuthRoute = url.pathname.indexOf('/api/auth/') === 0;
     return nativeFetch(API_BASE + url.pathname + url.search, liveInit)
       .then(function (r) {
+        // Server responded over network — never let a single route 404/500 black out healthy live routes!
+        consecutiveVpsNetFailures = 0;
+        vpsBackoffUntil = 0;
         // Preserve intentional 503 JSON from live /api/auth/oauth/start (missing OAuth env vars)
         if (r.status === 404 || (r.status >= 500 && !(isAuthRoute && r.status === 503))) {
-          throw new Error('LIVE_HTTP_' + r.status);
+          var routeErr = new Error('LIVE_HTTP_' + r.status);
+          routeErr.isRouteHttpStatus = true;
+          throw routeErr;
         }
         CONN.lastLiveOk = new Date().toISOString();
         CONN.mode = 'LIVE_VPS';
@@ -1383,8 +1392,13 @@
       })
       .catch(function (err) {
         CONN.lastLiveError = String(err && err.message ? err.message : err);
-        CONN.mode = 'STATIC_FALLBACK_AFTER_LIVE_ERROR';
-        vpsBackoffUntil = Date.now() + 15000;
+        if (!err || !err.isRouteHttpStatus) {
+          consecutiveVpsNetFailures += 1;
+          if (consecutiveVpsNetFailures >= 3) {
+            vpsBackoffUntil = Date.now() + 3000;
+            CONN.mode = 'STATIC_FALLBACK_AFTER_LIVE_ERROR';
+          }
+        }
         return staticRespond(method, url, init, 'STATIC_FALLBACK_AFTER_LIVE_ERROR');
       });
   };

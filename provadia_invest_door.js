@@ -666,7 +666,17 @@
         initialized: state.pool.initialized,
         reservePrv: formatEther(state.pool.reservePrv, 2),
         reservePair: formatEther(state.pool.reservePair, 2),
-        pairToken: getSelectedPairToken(),
+        pairToken: (function () {
+          var pt = getSelectedPairToken();
+          if (!pt || typeof pt !== 'object') return null;
+          var clean = {};
+          for (var k in pt) {
+            if (Object.prototype.hasOwnProperty.call(pt, k)) {
+              clean[k] = typeof pt[k] === 'bigint' ? pt[k].toString() : pt[k];
+            }
+          }
+          return clean;
+        })(),
       } : null,
       blocks: state.blocks,
       recentTxs: state.recentTxs,

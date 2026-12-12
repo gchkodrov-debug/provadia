@@ -1122,12 +1122,24 @@ export function buildOneLandAtmosphereV13(THREE, islands, bridges) {
   // Run one initial frame so all instances are placed before frame 1
   update(0.016, 0.0, 'DAYLIGHT');
 
+  const waterfallStreamsPerIsland = {};
+  for (let i = 0; i < waterfallSpecs.length; i += 1) {
+    const wid = waterfallSpecs[i].islandId;
+    waterfallStreamsPerIsland[wid] = (waterfallStreamsPerIsland[wid] || 0) + 1;
+  }
+  const waterfallIslandsCount = Object.keys(waterfallStreamsPerIsland).length;
+
   return {
     group,
     update,
     dispose,
     stats: {
       waterfallsCount: waterfallSpecs.length,
+      waterfallStreamsCount: waterfallSpecs.length,
+      waterfallIslandsCount,
+      waterfallStreamsPerIsland,
+      mainCityAqueductWaterfallsCount: 3,
+      totalSceneWaterfallStreamsCount: waterfallSpecs.length + 3,
       sprayParticlesCount: SPRAY_COUNT,
       cloudBanksCount: CLOUD_COUNT,
       sporesCount: SPORE_COUNT,
