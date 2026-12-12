@@ -1453,6 +1453,272 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
   // Initialize Surfer Instruments at t = 0 so initial static frame is already crisp!
   updateSurferInstruments(0);
 
+  // =========================================================================
+  // F. FILE 211 FILM-MINED LIVING MEDALLIONS ON ALL 29 CANONICAL ISLANDS (W01-W29)
+  //    Museum-grade dark-bronze beveled frame (1 shared instanced geo) +
+  //    16:9 Founder film keyframe plane (1 shared geo) lazily textured from
+  //    ./surfer_frames_v14/<packId>/frame_0075.jpg, synced dynamically with
+  //    ./surfer_frames_v14/surfer_packs_manifest.json (Node-safe fallback).
+  // =========================================================================
+
+  const WORLD_DEFAULT_PACK_V14 = {
+    W01: 'eternal_archive_library',
+    W02: 'coin_31_layers',
+    W03: 'harmonic_atlas_bronze',
+    W04: 'atlantean_citadel',
+    W05: 'bioenergy_hospital',
+    W06: 'engineering_factory',
+    W07: 'harmonic_atlas_bronze',
+    W08: 'ancient_time_vault',
+    W09: 'atlantean_citadel',
+    W10: 'quantum_ai_core',
+    W11: 'subterranean_mine',
+    W12: 'harmonic_atlas_bronze',
+    W13: 'quantum_ai_core',
+    W14: 'bioenergy_hospital',
+    W15: 'quantum_ai_core',
+    W16: 'subterranean_mine',
+    W17: 'engineering_factory',
+    W18: 'atlantean_citadel',
+    W19: 'coin_31_layers',
+    W20: 'coin_31_layers',
+    W21: 'crystal_dominion',
+    W22: 'coin_31_layers',
+    W23: 'engineering_factory',
+    W24: 'eternal_archive_library',
+    W25: 'atlantean_citadel',
+    W26: 'ancient_time_vault',
+    W27: 'crystal_dominion',
+    W28: 'eternal_archive_library',
+    W29: 'ancient_time_vault',
+  };
+
+  const canonicalWorldMonuments = surferMonuments.filter((sm) => /^W\d{2}$/.test(sm.id));
+  const medallionCount = canonicalWorldMonuments.length;
+
+  const filmMedallionsGroup = new THREE.Group();
+  filmMedallionsGroup.name = 'OneLand_FilmMined_Living_Medallions_29';
+
+  // 1 shared dark-bronze beveled frame geometry + 1 subtle orichalcum bevel trim (2 instanced draw calls total!)
+  const medallionFrameGeo = new THREE.BoxGeometry(4.06, 2.44, 0.20);
+  const medallionTrimGeo = new THREE.BoxGeometry(4.22, 2.60, 0.08);
+  const medallionFaceGeo = new THREE.PlaneGeometry(3.68, 2.07); // Exact 16:9 matching 960x540 frame_0075.jpg
+
+  const medallionDarkBronzeMat = new THREE.MeshStandardMaterial({
+    color: 0x3b2c1a,
+    emissive: new THREE.Color(0x160e05),
+    emissiveIntensity: 0.26,
+    roughness: 0.30,
+    metalness: 0.84,
+  });
+
+  const medallionFramesIM = new THREE.InstancedMesh(medallionFrameGeo, medallionDarkBronzeMat, Math.max(1, medallionCount));
+  medallionFramesIM.name = 'OneLand_FilmMedallion_DarkBronzeFrames';
+  medallionFramesIM.frustumCulled = false;
+
+  const medallionTrimsIM = new THREE.InstancedMesh(medallionTrimGeo, surferBronzeMat, Math.max(1, medallionCount));
+  medallionTrimsIM.name = 'OneLand_FilmMedallion_BronzeBevelTrims';
+  medallionTrimsIM.frustumCulled = false;
+
+  if (medallionCount > 0) {
+    filmMedallionsGroup.add(medallionFramesIM, medallionTrimsIM);
+  }
+
+  // Per-pack shared material & lazy Texture cache (1 Texture + 1 Material per unique packId)
+  const medallionMatByPack = new Map();
+  const medallionTextureStarted = new Set();
+  const isBrowserTextureEnv =
+    typeof window !== 'undefined' &&
+    typeof document !== 'undefined' &&
+    typeof THREE.TextureLoader === 'function';
+  const medallionTextureLoader = isBrowserTextureEnv ? new THREE.TextureLoader() : null;
+
+  function getOrCreateMedallionPackMat(packId) {
+    const key = String(packId || 'coin_31_layers').trim() || 'coin_31_layers';
+    let mat = medallionMatByPack.get(key);
+    if (!mat) {
+      mat = new THREE.MeshStandardMaterial({
+        color: 0x261d14, // Clean obsidian-dark-bronze fallback until JPG loads (or in Node)
+        emissive: new THREE.Color(0x14100b),
+        emissiveIntensity: 0.24,
+        roughness: 0.36,
+        metalness: 0.56,
+      });
+      mat.userData = { packId: key, hasFilmTexture: false };
+      medallionMatByPack.set(key, mat);
+    }
+    return mat;
+  }
+
+  const isProdSiteForFrames = typeof location !== 'undefined' && /(^|\.)provadiacoin\.com$/i.test(location.hostname);
+  const medallionFramesBase = isProdSiteForFrames
+    ? `${String((typeof window !== 'undefined' && (window.PROVADIA_API_BASE || window.PROVADIA_SITE_CONFIG?.apiBase)) || 'https://api.provadiacoin.com').replace(/\/+$/, '')}/surfer_frames_v14`
+    : './surfer_frames_v14';
+  if (medallionTextureLoader && typeof medallionTextureLoader.setCrossOrigin === 'function') {
+    medallionTextureLoader.setCrossOrigin('anonymous');
+  }
+
+  function triggerLazyPackTexture(packId) {
+    if (!medallionTextureLoader) return;
+    const key = String(packId || '').trim();
+    if (!key || medallionTextureStarted.has(key)) return;
+    medallionTextureStarted.add(key);
+
+    const mat = getOrCreateMedallionPackMat(key);
+    const frameUrl = `${medallionFramesBase}/${encodeURIComponent(key)}/frame_0075.jpg`;
+    try {
+      medallionTextureLoader.load(
+        frameUrl,
+        (tex) => {
+          if (!tex) return;
+          if ('colorSpace' in tex && THREE.SRGBColorSpace) {
+            tex.colorSpace = THREE.SRGBColorSpace;
+          }
+          if (typeof tex.anisotropy === 'number') {
+            tex.anisotropy = 4;
+          }
+          mat.map = tex;
+          mat.color.setHex(0xffffff);
+          mat.roughness = 0.40;
+          mat.metalness = 0.12;
+          mat.emissiveMap = tex;
+          mat.emissive.setHex(0xfff4e0);
+          mat.emissiveIntensity = 0.30;
+          mat.userData.hasFilmTexture = true;
+          mat.needsUpdate = true;
+        },
+        undefined,
+        () => {
+          // Silent obsidian-bronze fallback if offline or pack not yet extracted
+        }
+      );
+    } catch (_) {
+      // Node / headless safe no-op
+    }
+  }
+
+  const filmMedallionItems = [];
+  for (let i = 0; i < medallionCount; i++) {
+    const sm = canonicalWorldMonuments[i];
+    const defaultPackId = WORLD_DEFAULT_PACK_V14[sm.id] || 'coin_31_layers';
+    const initialMat = getOrCreateMedallionPackMat(defaultPackId);
+
+    const pivot = new THREE.Group();
+    pivot.name = `OneLand_FilmMedallion_${sm.id}`;
+    pivot.userData = {
+      worldCode: sm.id,
+      packId: defaultPackId,
+      frameUrl: `./surfer_frames_v14/${defaultPackId}/frame_0075.jpg`,
+    };
+
+    const frontFace = new THREE.Mesh(medallionFaceGeo, initialMat);
+    frontFace.position.z = 0.114;
+    frontFace.name = `OneLand_FilmMedallion_Front_${sm.id}`;
+
+    const backFace = new THREE.Mesh(medallionFaceGeo, initialMat);
+    backFace.position.z = -0.114;
+    backFace.rotation.y = Math.PI;
+    backFace.name = `OneLand_FilmMedallion_Back_${sm.id}`;
+
+    pivot.add(frontFace, backFace);
+    filmMedallionsGroup.add(pivot);
+
+    filmMedallionItems.push({
+      index: i,
+      worldCode: sm.id,
+      packId: defaultPackId,
+      x: sm.x,
+      baseHoverY: sm.baseY + 4.45 * sm.scale,
+      z: sm.z,
+      scale: sm.scale,
+      phase: sm.phase,
+      pivot,
+      frontFace,
+      backFace,
+    });
+  }
+
+  group.add(filmMedallionsGroup);
+
+  // Browser-only lazy manifest sync: dynamically resolves expanded packIds from surfer_packs_manifest.json
+  // BEFORE loading textures so newly expanded Founder film packs are picked up automatically with zero waste!
+  if (isBrowserTextureEnv) {
+    const applyResolvedWorldPacks = (manifestData) => {
+      const resolvedByWorld = {};
+      if (manifestData && typeof manifestData === 'object') {
+        if (manifestData.worlds && typeof manifestData.worlds === 'object' && !Array.isArray(manifestData.worlds)) {
+          for (const [wc, rec] of Object.entries(manifestData.worlds)) {
+            if (rec && typeof rec.packId === 'string' && rec.packId.trim()) {
+              resolvedByWorld[String(wc).toUpperCase()] = rec.packId.trim();
+            }
+          }
+        }
+        if (Array.isArray(manifestData.worldList)) {
+          for (const rec of manifestData.worldList) {
+            if (rec && rec.worldCode && typeof rec.packId === 'string' && rec.packId.trim()) {
+              resolvedByWorld[String(rec.worldCode).toUpperCase()] = rec.packId.trim();
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < filmMedallionItems.length; i++) {
+        const item = filmMedallionItems[i];
+        const nextPackId = resolvedByWorld[item.worldCode] || item.packId;
+        if (nextPackId !== item.packId) {
+          item.packId = nextPackId;
+          const nextMat = getOrCreateMedallionPackMat(nextPackId);
+          item.frontFace.material = nextMat;
+          item.backFace.material = nextMat;
+          item.pivot.userData.packId = nextPackId;
+          item.pivot.userData.frameUrl = `./surfer_frames_v14/${nextPackId}/frame_0075.jpg`;
+        }
+        triggerLazyPackTexture(item.packId);
+      }
+    };
+
+    if (typeof fetch === 'function') {
+      fetch(`${medallionFramesBase}/surfer_packs_manifest.json`)
+        .then((res) => (res && res.ok ? res.json() : null))
+        .then((data) => applyResolvedWorldPacks(data))
+        .catch(() => applyResolvedWorldPacks(null));
+    } else {
+      applyResolvedWorldPacks(null);
+    }
+  }
+
+  function updateFilmMedallions(time, duskAmount) {
+    if (medallionCount === 0) return;
+    const emissiveBoost = 0.28 + (typeof duskAmount === 'number' ? duskAmount : 0.08) * 0.34;
+    for (const mat of medallionMatByPack.values()) {
+      if (mat.userData && mat.userData.hasFilmTexture) {
+        mat.emissiveIntensity = emissiveBoost;
+      }
+    }
+    for (let i = 0; i < filmMedallionItems.length; i++) {
+      const item = filmMedallionItems[i];
+      const hoverY = item.baseHoverY + Math.sin(time * 0.85 + item.phase) * 0.24;
+      const yaw = -time * 0.20 + item.phase;
+      const sc = item.scale;
+
+      item.pivot.position.set(item.x, hoverY, item.z);
+      item.pivot.rotation.set(0, yaw, 0, 'YXZ');
+      item.pivot.scale.setScalar(sc);
+
+      dummy.position.set(item.x, hoverY, item.z);
+      dummy.rotation.set(0, yaw, 0, 'YXZ');
+      dummy.scale.setScalar(sc);
+      dummy.updateMatrix();
+      medallionFramesIM.setMatrixAt(i, dummy.matrix);
+      medallionTrimsIM.setMatrixAt(i, dummy.matrix);
+    }
+    medallionFramesIM.instanceMatrix.needsUpdate = true;
+    medallionTrimsIM.instanceMatrix.needsUpdate = true;
+  }
+
+  // Initialize Film-Mined Living Medallions at t = 0 so initial static frame is crisp!
+  updateFilmMedallions(0, 0.08);
+
   function update(dt, t, timeOfDay = 'DAYLIGHT') {
     const time = typeof t === 'number' && Number.isFinite(t) ? t : 0;
     const tod = String(timeOfDay || 'DAYLIGHT').trim().toUpperCase();
@@ -1464,6 +1730,7 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
     surferCyanMat.emissiveIntensity = 1.45 + 0.45 * Math.sin(time * 2.6);
 
     updateSurferInstruments(time);
+    updateFilmMedallions(time, dusk);
 
     for (let i = 0; i < animatedSpinners.length; i++) {
       const sp = animatedSpinners[i];
@@ -1485,6 +1752,7 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
     islandGroups,
     bridgeGroups,
     w15BlueHologram,
+    filmMedallionsGroup,
     stats: {
       totalIslands: ONE_LAND_ISLANDS_29.length,
       worlds29Count: 29,
@@ -1494,6 +1762,7 @@ export function buildOneLandArchipelagoV13(THREE, mats, opts = {}) {
       lanternsCount: lanternBulbT.length,
       horizonSpiresCount: horizonSpireT.length,
       surferInstrumentsCount: surferCount,
+      filmMinedMedallionsCount: medallionCount,
     },
     getWalkSurface,
     getNearestIsland,

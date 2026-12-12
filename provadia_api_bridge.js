@@ -1224,6 +1224,76 @@
       }, 200, mode));
     }
 
+    // 14c. File 209 & 211/212 — Additive Film Mine & 29 Living Tools offline HTTP 200 fallbacks (zero-404 when offline)
+    if (method === 'GET' && p === '/api/films/mine') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        zeroNewSpending: true,
+        freeModelsOnlyEnforced: true,
+        filmsMinedCount: 0,
+        packsCount: 0,
+        worldsMappedCount: 29,
+        all4RoadsProven: false,
+        films: [],
+        packs: [],
+        worldProvenance: {},
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/tools/living') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        toolsCount: 29,
+        loopRunning: false,
+        activeRoadsCount: 0,
+        freeModelsOnlyEnforced: true,
+        zeroNewSpending: true,
+        tools: [],
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/tools/living/loop-tick') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        loopRunning: false,
+        runs: [],
+      }, 200, mode));
+    }
+    var ltRunMatch = p.match(/^\/api\/tools\/living\/([A-Za-z0-9_]+)\/run$/);
+    if (method === 'POST' && ltRunMatch) {
+      var ltCode = ltRunMatch[1].toUpperCase();
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        worldCode: ltCode,
+        zeroNewSpending: true,
+        freeModelsOnlyEnforced: true,
+        aiMode: 'OFFLINE_STATIC_PREVIEW',
+        answer: 'Living Tool ' + ltCode + ' awaits the live PROVADIA VPS back-server (https://api.provadiacoin.com) for live 4-road AI synthesis.',
+        deterministicResult: { engine: 'STATIC_FALLBACK_PREVIEW', worldCode: ltCode },
+      }, 200, mode));
+    }
+    var ltGetMatch = p.match(/^\/api\/tools\/living\/([A-Za-z0-9_]+)$/);
+    if (method === 'GET' && ltGetMatch) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        worldCode: ltGetMatch[1].toUpperCase(),
+        tool: { worldCode: ltGetMatch[1].toUpperCase() },
+        latestOutput: null,
+      }, 200, mode));
+    }
+
     // Catch-all: NEVER return 404 or 503 on /api/* — always return honest HTTP 200 labeled fallback
     return Promise.resolve(respond({
       ok: false,

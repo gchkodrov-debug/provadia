@@ -145,6 +145,7 @@
   </div>
   <div class="bar-group">
     <button class="btn gold" id="btn-invest-door" type="button" style="border-color:#5ceab8;font-weight:700;">INVEST DOOR · BUY PRV</button>
+    <button class="btn gold" id="btn-surfer-living-tools" type="button" style="border-color:#54ecff;color:#aef6ff;font-weight:700;">29 LIVING TOOLS · SURFER</button>
     <button class="btn gold" id="btn-towns29" type="button">29 Walk-In Worlds</button>
     <button class="btn gold" id="btn-city-w02" type="button">W02 Living Mint</button>
     <button class="btn gold" id="btn-city-w21" type="button">W21 Blockchain City</button>
@@ -220,6 +221,7 @@ import { buildWorldWalkInHouseV12, buildProvadiaGateArchV12 } from '/world/prova
 import { buildOneLandArchipelagoV13 } from '/world/one_land_archipelago_v13.mjs';
 import { buildOneLandAtmosphereV13, injectOneLandWalkingStyles } from '/world/one_land_atmosphere_v13.mjs';
 import { createOneLandWalkerV13 } from '/world/one_land_walker_v13.mjs';
+import { openSurferLivingToolModal, closeSurferLivingToolModal, SURFER_29_WORLDS_CANON } from '/world/provadia_surfer_recipe_player_v14.mjs';
 import { WORLDS_29_FULL_V12, getWorldFullV12, GLOBAL_FLOWS_V12, REAL_COIN_CANON_V12 } from '/lib/provadia_29_worlds_full_contents_v12.mjs';
 window.WORLDS_29_FULL_V12 = WORLDS_29_FULL_V12;
 
@@ -1168,6 +1170,7 @@ async function openWorldRoomsDrawer(worldCode) {
       <div style="font-size:9px;color:#54ecff;"><strong>Solnik MCR-0150:</strong> ${typeof wDef.solnikGlow === 'object' ? ((wDef.solnikGlow.label || wDef.solnikGlow.color) + (wDef.solnikGlow.accessory ? ' · ' + wDef.solnikGlow.accessory : '')) : wDef.solnikGlow}</div>
       <div style="font-size:8.5px;color:#ffd27e;"><strong>Home Contracts (Chain 777111):</strong> ${(wDef.homeContracts || []).map((c) => c.name || c).join(' · ')}</div>
       <div class="row" style="margin-top:5px;">
+        <button class="btn gold" id="btn-open-surfer-living-tool" type="button" style="border-color:#54ecff;color:#aef6ff;">Open ${code} Surfer Living Tool (30fps)</button>
         <button class="btn gold" id="btn-trigger-surfer" type="button">Run 7-Stage AI Surfer Instrument</button>
         <button class="btn" id="btn-exit-walkin" type="button">Exit House to City</button>
       </div>
@@ -1186,6 +1189,7 @@ async function openWorldRoomsDrawer(worldCode) {
         </div>
       </div>`).join('')}`;
 
+  document.getElementById('btn-open-surfer-living-tool').onclick = () => openSurferLivingToolModal(code);
   document.getElementById('btn-trigger-surfer').onclick = triggerSurferDemo;
   document.getElementById('btn-exit-walkin').onclick = exitWorldWalkIn;
   const b21 = document.getElementById('w21-open-invest');
@@ -1394,6 +1398,7 @@ async function openW16ServiceDeskDrawer() {
 // Wire ordinary UI controls + keyboard accessibility
 document.getElementById('btn-d-close').onclick = () => drawer.classList.remove('open');
 document.getElementById('btn-invest-door').onclick = () => window.PROVADIA_INVEST_DOOR && window.PROVADIA_INVEST_DOOR.open('market');
+document.getElementById('btn-surfer-living-tools').onclick = () => openSurferLivingToolModal(activeWalkInCode || 'W07');
 document.getElementById('btn-towns29').onclick = openTowns29AtlasDrawer;
 document.getElementById('btn-city-w02').onclick = () => enterWorldWalkIn('W02');
 document.getElementById('btn-city-w21').onclick = () => enterWorldWalkIn('W21');

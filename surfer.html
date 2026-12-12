@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <title>PROVADIA — The AI Surfer Recipe · Film Mine Bank · 29 Living Tools (30fps Canvas)</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <style>
+    :root {
+      --bg: #04070d;
+      --glass: rgba(9, 15, 27, 0.88);
+      --border: rgba(84, 232, 255, 0.24);
+      --border-gold: rgba(236, 196, 106, 0.38);
+      --gold: #ecc46a;
+      --cyan: #54e8ff;
+      --emerald: #4cf0b4;
+      --ink: #eef6ff;
+      --muted: #93acc8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 15%, rgba(20, 48, 86, 0.34), #04070d 62%, #020408 100%);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .page-grid {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(4, 7, 13, 0.94);
+      border-bottom: 1px solid rgba(236, 196, 106, 0.24);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 20;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .coin-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(236, 196, 106, 0.55);
+      box-shadow: 0 0 18px rgba(236, 196, 106, 0.28);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .nav-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .nav-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .hero-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(12, 22, 40, 0.78);
+      color: #d6ebff;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .hero-pill:hover, .hero-pill.is-active {
+      border-color: var(--cyan);
+      background: rgba(28, 122, 206, 0.34);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(84, 232, 255, 0.26);
+    }
+    .mine-pill {
+      appearance: none;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.22), rgba(20, 34, 58, 0.85));
+      color: #fff3cf;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 160ms ease;
+      white-space: nowrap;
+    }
+    .mine-pill:hover, .mine-pill.is-open {
+      border-color: #ffe399;
+      box-shadow: 0 0 22px rgba(236, 196, 106, 0.36);
+      color: #ffffff;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .vps-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(76, 240, 180, 0.42);
+      background: rgba(76, 240, 180, 0.11);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .return-link {
+      text-decoration: none;
+      border: 1px solid rgba(236, 196, 106, 0.55);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.18), rgba(22, 34, 56, 0.85));
+      color: #fff6dc;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 160ms ease;
+      white-space: nowrap;
+    }
+    .return-link:hover {
+      border-color: #ffe298;
+      box-shadow: 0 0 20px rgba(236, 196, 106, 0.32);
+    }
+    #surferStageMount {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* File 211 Film Mine Bank Slide-Over Glassmorphism Drawer (ZERO video tags!) */
+    .mine-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 5, 11, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    .mine-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mine-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(760px, 95vw);
+      z-index: 61;
+      background: linear-gradient(180deg, rgba(8, 14, 26, 0.96), rgba(4, 7, 13, 0.98));
+      border-left: 1px solid var(--border-gold);
+      box-shadow: -24px 0 80px rgba(0, 0, 0, 0.78);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      transform: translateX(102%);
+      transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .mine-drawer.is-open {
+      transform: translateX(0);
+    }
+    .mine-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(236, 196, 106, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mine-head-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .mine-head-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .mine-close-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(16, 28, 48, 0.85);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mine-close-btn:hover { border-color: var(--cyan); }
+    .mine-toolbar {
+      padding: 12px 20px;
+      border-bottom: 1px solid rgba(84, 232, 255, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mine-search {
+      flex: 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(4, 9, 18, 0.88);
+      color: #eef6ff;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .mine-search:focus { border-color: var(--cyan); }
+    .mine-stats {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+    .mine-grid {
+      padding: 16px 20px 24px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-content: start;
+    }
+    @media (max-width: 640px) {
+      .mine-grid { grid-template-columns: 1fr; }
+    }
+    .mine-card {
+      text-align: left;
+      appearance: none;
+      border: 1px solid rgba(84, 232, 255, 0.22);
+      background: rgba(10, 18, 34, 0.84);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .mine-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(84, 232, 255, 0.18);
+    }
+    .mine-card.is-active {
+      border-color: var(--gold);
+      box-shadow: 0 0 24px rgba(236, 196, 106, 0.28);
+    }
+    .mine-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020408;
+      overflow: hidden;
+    }
+    .mine-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mine-thumb-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(4, 7, 13, 0.84);
+      border: 1px solid rgba(84, 232, 255, 0.4);
+      color: var(--cyan);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
+    .mine-card-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mine-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .mine-card-file {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mine-card-meta {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .mine-worlds-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .mine-world-tag {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(84, 232, 255, 0.12);
+      border: 1px solid rgba(84, 232, 255, 0.28);
+      color: #c8f2ff;
+    }
+
+    body.cinema-mode .site-nav {
+      padding: 7px 16px;
+    }
+    @media (max-width: 1120px) {
+      .nav-center { display: none; }
+      .nav-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="site-nav">
+      <div class="nav-left">
+        <img class="coin-mark" src="/icons/provadia-coin-512.png" alt="PROVADIA Living Coin" />
+        <div>
+          <div class="nav-title">PROVADIA · THE AI SURFER RECIPE</div>
+          <div class="nav-sub">File 211 Film Mine · Dallas Clounch Exact 30fps Still-Frame Canvas · 29 Living Tools</div>
+        </div>
+      </div>
+
+      <div class="nav-center" aria-label="Featured Living Instruments">
+        <button type="button" class="hero-pill" data-hero-world="W07">W07 · Harmonic Atlas</button>
+        <button type="button" class="hero-pill" data-hero-world="W02">W02 · 31-Layer Coin</button>
+        <button type="button" class="hero-pill" data-hero-world="W15">W15 · Quantum AI Core</button>
+        <button type="button" class="hero-pill" data-hero-world="W20">W20 · Divided Tide AMM</button>
+      </div>
+
+      <div class="nav-right">
+        <button type="button" class="mine-pill" id="openMineDrawerBtn">FILM MINE BANK</button>
+        <span class="vps-pill" id="vpsStatusPill">PROBING API...</span>
+        <a class="return-link" href="/">← Return to One Land</a>
+      </div>
+    </header>
+
+    <div id="surferStageMount"></div>
+  </div>
+
+  <!-- File 211 Film Mine Bank Slide-Over Drawer (100% 30fps JPG Stills — ZERO video tags!) -->
+  <div class="mine-backdrop" id="mineBackdrop"></div>
+  <aside class="mine-drawer" id="mineDrawer" role="dialog" aria-modal="true" aria-label="File 211 Founder Film Mine Bank">
+    <div class="mine-head">
+      <div>
+        <div class="mine-head-title">FILE 211 · FOUNDER FILM MINE BANK</div>
+        <div class="mine-head-sub">Click ANY mined Founder film to scrub its genuine 30fps JPG still frames on &lt;canvas&gt; (Zero &lt;video&gt;)</div>
+      </div>
+      <button type="button" class="mine-close-btn" id="closeMineDrawerBtn">CLOSE [ESC]</button>
+    </div>
+    <div class="mine-toolbar">
+      <input type="search" class="mine-search" id="mineSearchInput" placeholder="Filter by film name, pack ID, instrument, or world (W01–W29)..." />
+      <span class="mine-stats" id="mineStatsLabel">LOADING MINE...</span>
+    </div>
+    <div class="mine-grid" id="mineGrid"></div>
+  </aside>
+
+  <script type="module">
+    import { mountSurferStage, loadSurferManifest } from './world/provadia_surfer_recipe_player_v14.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    const initialWorld = (params.get('world') || 'W07').toUpperCase();
+    const initialPack = params.get('pack') || '';
+    const initialProgress = params.has('progress') ? Number(params.get('progress')) : 0.0;
+    const autoBreathe = params.get('breathe') !== '0';
+    if (params.get('cinema') === '1') {
+      document.body.classList.add('cinema-mode');
+    }
+
+    const mountEl = document.getElementById('surferStageMount');
+    const controller = mountSurferStage(mountEl, initialWorld, {
+      initialProgress: Number.isFinite(initialProgress) ? initialProgress : 0.0,
+      autoBreathe,
+    });
+
+    if (initialPack) {
+      controller.switchPack(initialPack);
+    }
+
+    const heroButtons = Array.from(document.querySelectorAll('[data-hero-world]'));
+    function syncHeroButtons(activeCode) {
+      heroButtons.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.heroWorld === activeCode);
+      });
+    }
+    syncHeroButtons(initialWorld);
+
+    heroButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const w = btn.dataset.heroWorld;
+        syncHeroButtons(w);
+        controller.switchWorld(w);
+      });
+    });
+
+    // File 211 Film Mine Bank Drawer Logic
+    const openMineBtn = document.getElementById('openMineDrawerBtn');
+    const closeMineBtn = document.getElementById('closeMineDrawerBtn');
+    const mineBackdrop = document.getElementById('mineBackdrop');
+    const mineDrawer = document.getElementById('mineDrawer');
+    const mineSearchInput = document.getElementById('mineSearchInput');
+    const mineStatsLabel = document.getElementById('mineStatsLabel');
+    const mineGrid = document.getElementById('mineGrid');
+
+    let cachedPacks = [];
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function thumbUrlForPack(p) {
+      const midFrame = String(Math.max(1, Math.round((p.frameCount || 150) * 0.5))).padStart(4, '0');
+      const pat = p.frameUrlPattern || `/surfer_frames_v14/${p.packId}/frame_%04d.jpg`;
+      const rel = pat.replace('%04d', midFrame).replace('{frame}', midFrame);
+      if (/^https?:\/\//i.test(rel)) return rel;
+      const isProdSite = /(^|\.)provadiacoin\.com$/i.test(location.hostname);
+      const apiOrigin = String(window.PROVADIA_API_BASE || window.PROVADIA_SITE_CONFIG?.apiBase || 'https://api.provadiacoin.com').replace(/\/+$/, '');
+      return isProdSite && rel.startsWith('/surfer_frames_v14/') ? `${apiOrigin}${rel}` : rel;
+    }
+
+    function renderMineCards(filterText = '') {
+      const q = String(filterText || '').trim().toLowerCase();
+      const activePackId = controller.getState()?.packId || '';
+      const filtered = cachedPacks.filter((p) => {
+        if (!q) return true;
+        const hay = `${p.packId} ${p.title || ''} ${p.sourceMp4Basename || ''} ${p.minedInstrument || ''} ${(p.targetWorlds || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const totalFrames = cachedPacks.reduce((acc, p) => acc + (p.frameCount || 0), 0);
+      mineStatsLabel.textContent = `${filtered.length}/${cachedPacks.length} PACKS · ${totalFrames.toLocaleString()} JPGs`;
+      openMineBtn.textContent = `FILM MINE BANK (${cachedPacks.length})`;
+
+      mineGrid.innerHTML = filtered.map((p) => {
+        const isAct = p.packId === activePackId;
+        const shaShort = p.zipSha256 ? `sha256:${p.zipSha256.slice(0, 12)}…` : 'PKZIP VERIFIED';
+        const worldsHtml = (p.targetWorlds || []).slice(0, 8).map((w) => `<span class="mine-world-tag">${esc(w)}</span>`).join('');
+        return `
+          <button type="button" class="mine-card ${isAct ? 'is-active' : ''}" data-mine-pack="${esc(p.packId)}">
+            <div class="mine-thumb-wrap">
+              <img class="mine-thumb" loading="lazy" src="${esc(thumbUrlForPack(p))}" alt="${esc(p.title || p.packId)}" />
+              <span class="mine-thumb-tag">${esc(p.frameCount || 150)} × ${esc(p.fps || 30)}FPS JPG</span>
+            </div>
+            <div class="mine-card-body">
+              <div class="mine-card-title">${esc(p.minedInstrument || p.title || p.packId)}</div>
+              <div class="mine-card-file" title="${esc(p.sourceMp4Basename || '')}">${esc(p.sourceMp4Basename || p.packId)}</div>
+              <div class="mine-card-meta">${esc(p.sourceResolution || '960x540')} · ${esc(shaShort)}</div>
+              <div class="mine-worlds-row">${worldsHtml || '<span class="mine-world-tag">MINE PACK</span>'}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      mineGrid.querySelectorAll('[data-mine-pack]').forEach((card) => {
+        card.addEventListener('click', async () => {
+          const pid = card.getAttribute('data-mine-pack');
+          await controller.switchPack(pid);
+          const st = controller.getState();
+          syncHeroButtons(st.worldCode);
+          closeFilmMineDrawer();
+        });
+      });
+    }
+
+    async function hydrateMinePacks(force = false) {
+      const m = await loadSurferManifest(force);
+      cachedPacks = Array.isArray(m.packList) ? m.packList : Object.values(m.packsById || {});
+      renderMineCards(mineSearchInput.value);
+    }
+
+    function openFilmMineDrawer() {
+      mineBackdrop.classList.add('is-open');
+      mineDrawer.classList.add('is-open');
+      openMineBtn.classList.add('is-open');
+      renderMineCards(mineSearchInput.value);
+    }
+
+    function closeFilmMineDrawer() {
+      mineBackdrop.classList.remove('is-open');
+      mineDrawer.classList.remove('is-open');
+      openMineBtn.classList.remove('is-open');
+    }
+
+    openMineBtn.addEventListener('click', openFilmMineDrawer);
+    closeMineBtn.addEventListener('click', closeFilmMineDrawer);
+    mineBackdrop.addEventListener('click', closeFilmMineDrawer);
+    mineSearchInput.addEventListener('input', () => renderMineCards(mineSearchInput.value));
+
+    if (window.PROVADIA_SURFER_V14) {
+      window.PROVADIA_SURFER_V14.openFilmMineDrawer = openFilmMineDrawer;
+      window.PROVADIA_SURFER_V14.closeFilmMineDrawer = closeFilmMineDrawer;
+    }
+
+    hydrateMinePacks(false);
+
+    // Keyboard arrow scrubbing + Escape to close Film Mine Bank Drawer
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mineDrawer.classList.contains('is-open')) {
+        closeFilmMineDrawer();
+        return;
+      }
+      if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+      if (e.key === 'ArrowRight') {
+        const st = controller.getState();
+        controller.setProgress(Math.min(1, st.targetProgress + 0.06));
+      } else if (e.key === 'ArrowLeft') {
+        const st = controller.getState();
+        controller.setProgress(Math.max(0, st.targetProgress - 0.06));
+      }
+    });
+
+    // Update live VPS connection pill cleanly via /provadia_api_bridge.js
+    const vpsPill = document.getElementById('vpsStatusPill');
+    async function refreshVpsBadge() {
+      try {
+        const conn = window.PROVADIA_CONNECTION || {};
+        if (typeof conn.probeLiveVps === 'function') {
+          await conn.probeLiveVps();
+        }
+        const res = await fetch('/api/tools/living', { cache: 'no-cache' });
+        if (res && res.ok) {
+          const data = await res.json();
+          const roads = Number(data.activeRoadsCount ?? 0);
+          const total = Number(data.toolsCount ?? data.totalTools ?? (Array.isArray(data.tools) ? data.tools.length : 29));
+          const base = conn.apiBase ? new URL(conn.apiBase).host : 'api.provadiacoin.com';
+          vpsPill.textContent = roads > 0
+            ? `LIVE ${base} · ${roads}/4 ROADS · ${total} TOOLS`
+            : `CONNECTED · ${total} LIVING TOOLS`;
+          return;
+        }
+      } catch (_) {
+        // fallback label below
+      }
+      vpsPill.textContent = 'AWAITING LIVE VPS';
+    }
+    refreshVpsBadge();
+  </script>
+</body>
+</html>

@@ -23,6 +23,7 @@ const DRAG_SENSITIVITY = 0.0042;
 const MIN_PITCH = -0.82;
 const MAX_PITCH = 0.92;
 const SANCTUARY_PROMPT_RADIUS = 10.0;
+const SURFER_TOOL_PROMPT_RADIUS = 12.0;
 const DEFAULT_START_POS = { x: 18.0, y: 2.4, z: 32.0 };
 
 function clamp(v, lo, hi) {
@@ -97,9 +98,22 @@ function getIslandAnchorPos(island) {
   if (island.portalPos && Number.isFinite(island.portalPos.x)) return island.portalPos;
   if (island.sanctuaryPos && Number.isFinite(island.sanctuaryPos.x)) return island.sanctuaryPos;
   if (island.monumentPos && Number.isFinite(island.monumentPos.x)) return island.monumentPos;
+  if (island.pos && Number.isFinite(island.pos.x)) return island.pos;
   if (island.center && Number.isFinite(island.center.x)) return island.center;
   if (Number.isFinite(island.x) && Number.isFinite(island.z)) {
-    return { x: island.x, y: Number.isFinite(island.y) ? island.y : 2.2, z: island.z };
+    return { x: island.x, y: Number.isFinite(island.y) ? island.y : 2.4, z: island.z };
+  }
+  return null;
+}
+
+function getIslandInstrumentPos(island) {
+  if (!island) return null;
+  if (island.instrumentPos && Number.isFinite(island.instrumentPos.x)) return island.instrumentPos;
+  if (island.monumentPos && Number.isFinite(island.monumentPos.x)) return island.monumentPos;
+  if (island.pos && Number.isFinite(island.pos.x)) return island.pos;
+  if (island.center && Number.isFinite(island.center.x)) return island.center;
+  if (Number.isFinite(island.x) && Number.isFinite(island.z)) {
+    return { x: island.x, y: Number.isFinite(island.y) ? island.y : 2.4, z: island.z };
   }
   return null;
 }
@@ -108,6 +122,7 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
   const hasDom = typeof document !== 'undefined' && typeof window !== 'undefined';
   const onEnterIsland = typeof opts.onEnterIsland === 'function' ? opts.onEnterIsland : null;
   const onEnterHouse = typeof opts.onEnterHouse === 'function' ? opts.onEnterHouse : null;
+  const onOpenSurferTool = typeof opts.onOpenSurferTool === 'function' ? opts.onOpenSurferTool : null;
   const onWalkModeChange = typeof opts.onWalkModeChange === 'function' ? opts.onWalkModeChange : null;
   const getCitizenId = typeof opts.getCitizenId === 'function'
     ? opts.getCitizenId
@@ -141,6 +156,7 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
     crossedBridgeIds: new Set(),
     bridgesCrossedCount: 0,
     nearSanctuary: null,
+    nearLivingInstrument: null,
     savedCameraPos: null,
     savedControlsTarget: null,
     savedControlsEnabled: true,
@@ -252,14 +268,20 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
     }
   }
 
-  function updateHousePrompt(island) {
-    state.nearSanctuary = island || null;
+  function updateHousePrompt(sanctuaryIsland, instrumentIsland) {
+    state.nearSanctuary = sanctuaryIsland || null;
+    state.nearLivingInstrument = instrumentIsland || null;
     if (!hasDom) return;
     ensureDomOverlays();
     if (!housePromptEl) return;
-    if (island && state.walking && !state.hidePrompts) {
-      const label = island.name || island.canonicalName || island.worldCode || 'World';
-      housePromptEl.textContent = `Press E to step inside ${label} houses`;
+    if ((instrumentIsland || sanctuaryIsland) && state.walking && !state.hidePrompts) {
+      if (instrumentIsland) {
+        const label = instrumentIsland.name || instrumentIsland.canonicalName || instrumentIsland.worldCode || 'World';
+        housePromptEl.textContent = `Press T to open ${label} Surfer Living Tool · Press E to enter houses`;
+      } else {
+        const label = sanctuaryIsland.name || sanctuaryIsland.canonicalName || sanctuaryIsland.worldCode || 'World';
+        housePromptEl.textContent = `Press E to step inside ${label} houses`;
+      }
       housePromptEl.style.opacity = '1';
     } else {
       housePromptEl.style.opacity = '0';
@@ -412,27 +434,60 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
     }
   }
 
-  // ---- Sanctuary archway proximity check (< 10m) ----
+  // ---- Sanctuary archway (< 10m) & Living Instrument Surfer Tool (< 12m) proximity check ----
   function checkSanctuaryProximity() {
     if (!archipelago || !Array.isArray(archipelago.islands)) {
-      updateHousePrompt(null);
+      updateHousePrompt(null, null);
       return;
     }
-    let nearest = null;
-    let bestDist = SANCTUARY_PROMPT_RADIUS;
+    let nearestSanctuary = null;
+    let bestSanctuaryDist = SANCTUARY_PROMPT_RADIUS;
+    let nearestInstrument = null;
+    let bestInstrumentDist = SURFER_TOOL_PROMPT_RADIUS;
+
     for (let i = 0; i < archipelago.islands.length; i += 1) {
       const isl = archipelago.islands[i];
-      const code = isl.worldCode || isl.code || isl.id;
+      const code = String(isl.worldCode || isl.code || isl.id || '');
       if (!code || code === 'MAIN_CITY_ATLANTIS') continue;
+
       const anchor = getIslandAnchorPos(isl);
-      if (!anchor) continue;
-      const d = Math.hypot(state.x - anchor.x, state.z - anchor.z);
-      if (d < bestDist) {
-        bestDist = d;
-        nearest = isl;
+      if (anchor) {
+        const d = Math.hypot(state.x - anchor.x, state.z - anchor.z);
+        if (d < bestSanctuaryDist) {
+          bestSanctuaryDist = d;
+          nearestSanctuary = isl;
+        }
+      }
+
+      if (/^W\d{2}$/.test(code)) {
+        const instPos = getIslandInstrumentPos(isl);
+        if (instPos) {
+          const di = Math.hypot(state.x - instPos.x, state.z - instPos.z);
+          if (di < bestInstrumentDist) {
+            bestInstrumentDist = di;
+            nearestInstrument = isl;
+          }
+        }
       }
     }
-    updateHousePrompt(nearest);
+    updateHousePrompt(nearestSanctuary || nearestInstrument, nearestInstrument);
+  }
+
+  function openNearbySurferTool() {
+    const target = state.nearLivingInstrument;
+    if (!target) return false;
+    const wCode = String(target.worldCode || target.code || target.id || '').toUpperCase();
+    if (!/^W\d{2}$/.test(wCode)) return false;
+    if (onOpenSurferTool) {
+      try { onOpenSurferTool(wCode, target); return true; } catch (_) {}
+    }
+    if (hasDom && window.PROVADIA_SURFER_V14 && typeof window.PROVADIA_SURFER_V14.open === 'function') {
+      try {
+        window.PROVADIA_SURFER_V14.open(wCode);
+        return true;
+      } catch (_) {}
+    }
+    return false;
   }
 
   // ---- Apply camera transform cleanly ----
@@ -459,8 +514,8 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
       if (archipelago && Array.isArray(archipelago.islands)) {
         const found = archipelago.islands.find((i) => i.worldCode === id || i.code === id || i.id === id);
         if (found) {
-          const c = found.center || found;
-          return { x: c.x || 0, y: c.y || 4.0, z: c.z || 0, zoneType: 'ISLAND', zoneId: found.id || id, worldCode: found.worldCode || id, worldName: found.name || id };
+          const c = found.pos || found.center || found;
+          return { x: c.x || 0, y: c.y || found.deckY || 4.0, z: c.z || 0, zoneType: 'ISLAND', zoneId: found.id || id, worldCode: found.worldCode || id, worldName: found.name || id };
         }
       }
       return null;
@@ -614,8 +669,8 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
       const w02 = (archipelago && Array.isArray(archipelago.islands))
         ? archipelago.islands.find((i) => i.worldCode === 'W02' || i.id === 'W02' || i.code === 'W02')
         : null;
-      const tx = w02 ? (w02.center?.x ?? w02.x ?? 78.0) : 78.0;
-      const tz = w02 ? (w02.center?.z ?? w02.z ?? 82.0) : 82.0;
+      const tx = w02 ? (w02.pos?.x ?? w02.center?.x ?? w02.x ?? 78.0) : 78.0;
+      const tz = w02 ? (w02.pos?.z ?? w02.center?.z ?? w02.z ?? 82.0) : 82.0;
       state.yaw = Math.atan2(-(tx - state.x), -(tz - state.z));
     }
     state.pitch = Number.isFinite(options.pitch) ? clamp(options.pitch, MIN_PITCH, MAX_PITCH) : 0.03;
@@ -908,9 +963,14 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
       toggleHudChrome();
       return;
     }
-    if (code === 'KeyE' && state.nearSanctuary) {
+    if (code === 'KeyT' && state.nearLivingInstrument) {
       ev.preventDefault();
-      const target = state.nearSanctuary;
+      openNearbySurferTool();
+      return;
+    }
+    if (code === 'KeyE' && (state.nearSanctuary || state.nearLivingInstrument)) {
+      ev.preventDefault();
+      const target = state.nearSanctuary || state.nearLivingInstrument;
       const wCode = target.worldCode || target.code || target.id;
       if (onEnterHouse && wCode) {
         exitWalkMode();
@@ -1013,6 +1073,8 @@ export function createOneLandWalkerV13(THREE, camera, controls, archipelago, opt
     getIslandsCount,
     getBridgesCount,
     getArchipelago,
+    getNearLivingInstrument: () => state.nearLivingInstrument,
+    openNearbySurferTool,
     update,
     dispose,
   };
