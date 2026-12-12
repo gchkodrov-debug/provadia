@@ -3,6 +3,7 @@
 <head>
 <script src="/provadia_site_config.js"></script>
 <script src="/provadia_api_bridge.js"></script>
+<script src="/provadia_real_coin_v12.js"></script>
 <script src="/provadia_invest_door.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -83,13 +84,22 @@
 <canvas id="view" tabindex="0" aria-label="PROVADIA Interactive 3D Waterfront and Connected Cities"></canvas>
 <div id="loading-banner">Loading 3D scene… (29-Institution Directory remains accessible now)</div>
 
-<section id="landing-veil" role="region" aria-label="PROVADIA Entrance">
-  <div class="landing-card">
-    <div style="width:74px;height:74px;border-radius:50%;border:3px solid #f6d587;box-shadow:0 0 24px rgba(84,236,255,0.45),inset 0 0 18px rgba(240,201,117,0.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;letter-spacing:0.16em;color:#f6d587;background:radial-gradient(circle,#1e3246 0%,#081421 75%);">PRV·31</div>
-    <div class="landing-brand">PROVADIA</div>
-    <div class="landing-sub">Living Coin Entrance · 51-Service Blockchain Nervous System · Atlantis Waterfront</div>
-    <button id="btn-enter-provadia" type="button">ENTER PROVADIA</button>
-    <div class="landing-note">PROVADIA Living Civilization (11.1.0-rc1) · Sovereign Chain 777111 (rpc.provadiacoin.com) · Invest Door Inside City · Live Solana Coin Untouched</div>
+<section id="landing-veil" role="region" aria-label="PROVADIA 31-Layer Coin Entrance" style="padding:0;background:radial-gradient(circle at 50% 42%, #0c1f33 0%, #040a12 72%);">
+  <div id="door-coin-canvas-host" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;"></div>
+  <div id="door-hud-top" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3;text-align:center;pointer-events:none;max-width:94vw;">
+    <div style="font-size:10px;letter-spacing:0.24em;color:#54ecff;text-transform:uppercase;text-shadow:0 0 12px rgba(84,236,255,0.6);">THE LIVING DOOR OF PROVADIA · REAL 3D · 31 LAYERS · AUTOMATIC AI SURFER OPENING</div>
+    <div id="door-phase-label" style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#f8dea0;margin-top:4px;text-shadow:0 2px 14px rgba(0,0,0,0.9);">1 · PRESENT — PROVADIA 31-LAYER COIN</div>
+  </div>
+  <div id="door-hud-bottom" style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(760px,94vw);background:rgba(5,13,22,0.78);border:1px solid rgba(240,201,117,0.45);border-radius:10px;padding:12px 16px;backdrop-filter:blur(8px);">
+    <div id="door-layer-caption" style="font-size:11px;color:#d6f4ff;text-align:center;line-height:1.4;">Layer 30 · The Black Keel — Real Solana PROVADIA Mint: <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> · Chain 777111: <code>https://rpc.provadiacoin.com</code></div>
+    <div id="door-layer-toast" style="font-size:10px;color:#ffd27e;text-align:center;min-height:14px;">Click coin to replay 31-layer separation · Click any separated layer to inspect (World layers read LOCKED before sign-in)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+      <button id="btn-enter-provadia" type="button" style="padding:9px 22px;font-size:12px;font-weight:800;letter-spacing:0.12em;background:linear-gradient(135deg,#f4cf7a,#b8862b);color:#06111c;border:none;border-radius:6px;cursor:pointer;box-shadow:0 0 22px rgba(240,201,117,0.45);">ENTER THROUGH THE SEPARATED COIN</button>
+      <button id="btn-replay-coin" type="button" class="btn" style="padding:8px 14px;font-size:10px;">Replay 31-Layer Opening</button>
+      <button id="btn-door-signin" type="button" class="btn gold" style="padding:8px 14px;font-size:10px;">Sign In / Connect Coin Door</button>
+      <a href="/wallet.html" class="btn" style="padding:8px 14px;font-size:10px;text-decoration:none;color:#d6f4ff;">PROVADIA Wallet</a>
+    </div>
+    <div class="landing-note" style="margin:0;font-size:9px;color:#9ec4dc;">PROVADIA v12.0 · 29 Filled Walk-In Worlds · Real Solana Coin &amp; Living Coin NFT (Read-Only) · Sovereign Chain 777111 Live 24/7</div>
   </div>
 </section>
 
@@ -115,13 +125,17 @@
   </div>
   <div class="bar-group">
     <button class="btn gold" id="btn-invest-door" type="button" style="border-color:#5ceab8;font-weight:700;">INVEST DOOR · BUY PRV</button>
-    <button class="btn gold" id="btn-towns29" type="button">29 Towns Atlas</button>
+    <button class="btn gold" id="btn-towns29" type="button">29 Walk-In Worlds</button>
+    <button class="btn gold" id="btn-city-w02" type="button">W02 Living Mint</button>
     <button class="btn gold" id="btn-city-w21" type="button">W21 Blockchain City</button>
+    <button class="btn gold" id="btn-city-w22" type="button">W22 NFT Gallery</button>
     <button class="btn gold" id="btn-city-w18" type="button">W18 Digital City</button>
+    <button class="btn gold" id="btn-city-w06" type="button">W06 Factory</button>
     <button class="btn gold" id="btn-city-w15" type="button">W15 AI City</button>
     <button class="btn gold" id="btn-rpg290" type="button">290-Quest RPG</button>
     <button class="btn gold" id="btn-w21-chain" type="button">W21 Public Square</button>
-    <button class="btn gold" id="btn-w20-wallet" type="button">W20 Wallet &amp; Pay Law</button>
+    <a class="btn gold" href="/wallet.html" style="text-decoration:none;color:#f0c975;">PROVADIA Wallet</a>
+    <button class="btn gold" id="btn-w20-wallet" type="button">W20 Pay Law</button>
     <button class="btn gold" id="btn-w16-desk" type="button">W16 Desk</button>
     <button class="btn gold" id="btn-dir29" type="button">29 Directory</button>
     <button class="btn gold" id="btn-travel" type="button">Travel</button>
@@ -179,6 +193,10 @@ import { createHolographicScreenSystem } from '/world/holographic_screens_v11.mj
 import { buildBlockchainCityW21 } from '/world/blockchain_city_w21_v11.mjs';
 import { buildAiCityW15 } from '/world/ai_city_w15_v11.mjs';
 import { TOWNS_29_MANIFEST, buildTownSceneV11 } from '/world/provadia_29_towns_world_v11.mjs';
+import { mountDoorCoinEntrance } from '/world/provadia_door_coin_31_v12.mjs';
+import { buildWorldWalkInHouseV12, buildProvadiaGateArchV12 } from '/world/provadia_29_walkin_interiors_v12.mjs';
+import { WORLDS_29_FULL_V12, getWorldFullV12, GLOBAL_FLOWS_V12, REAL_COIN_CANON_V12 } from '/lib/provadia_29_worlds_full_contents_v12.mjs';
+window.WORLDS_29_FULL_V12 = WORLDS_29_FULL_V12;
 
 const INIT = window.__INIT__;
 const loadStartMs = performance.now();
@@ -208,6 +226,11 @@ controls.maxPolarAngle = Math.PI * 0.485;
 const mats = createWaterfrontPbrMaterials(THREE);
 const atmosphere = createWaterfrontAtmosphereAndWater(THREE, scene, renderer);
 const district = buildWaterfrontDistrict(THREE, mats);
+const provadiaGateArch = buildProvadiaGateArchV12(THREE, mats);
+if (provadiaGateArch && provadiaGateArch.group) {
+  provadiaGateArch.group.position.set(0, 0, 24);
+  district.group.add(provadiaGateArch.group);
+}
 const living = createWaterfrontCitizensAndTransit(THREE, mats);
 const holoScreens = createHolographicScreenSystem(THREE);
 
@@ -758,12 +781,21 @@ async function openTowns29AtlasDrawer() {
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;">
-      ${TOWNS_29_MANIFEST.map((t) => `<div class="box" style="padding:5px 7px;">
-        <div class="box-t"><span>${t.worldCode || t.code} · ${t.canonicalName || t.name}</span><span class="badge LIVE">${t.civilizationStyle || t.style}</span></div>
-        <div style="font-size:9px;color:#cde4f5;">Mayor: <strong>${t.mayorName || 'Seated Mayor'}</strong> · Governor Muse Office + Live Chain Facility</div>
-        ${t.hasEmptyProductShelves ? '<div style="font-size:8.5px;color:#ffd27e;">File 183 Law: Software Product Shelves RESERVED EMPTY for House Products</div>' : ''}
-        <div class="row"><button class="btn gold" data-enter-town="${t.worldCode || t.code}" type="button">Enter 3D Town (${t.worldCode || t.code})</button></div>
-      </div>`).join('')}
+      ${TOWNS_29_MANIFEST.map((t) => {
+        const wCode = t.worldCode || t.code;
+        const wFull = getWorldFullV12(wCode);
+        const rCnt = wFull && wFull.rooms ? wFull.rooms.length : 0;
+        return `<div class="box" style="padding:5px 7px;">
+        <div class="box-t"><span>${wCode} · ${wFull?.name || t.canonicalName || t.name}</span><span class="badge LIVE">${rCnt} WALK-IN ROOMS</span></div>
+        <div style="font-size:9px;color:#cde4f5;">Instrument: <strong>${wFull?.instrument || 'Living Artifact'}</strong> · Mayor: <strong>${wFull?.mayor || t.mayorName || 'Seated Mayor'}</strong></div>
+        <div style="font-size:8.5px;color:#54ecff;">Solnik: ${typeof wFull?.solnikGlow === 'object' ? (wFull.solnikGlow.label + (wFull.solnikGlow.accessory ? ' · ' + wFull.solnikGlow.accessory : '')) : (wFull?.solnikGlow || 'Burnished Gold')}</div>
+        ${(t.hasEmptyProductShelves || ['W01','W06','W19','W22'].includes(wCode)) ? '<div style="font-size:8.5px;color:#ffd27e;">File 183: Software Shelves Built Complete — SHELF READY · PRODUCTS PENDING FROM HOUSE LINE</div>' : ''}
+        <div class="row" style="margin-top:4px;">
+          <button class="btn gold" data-walkin-world="${wCode}" type="button">Walk Inside House (${rCnt} Rooms)</button>
+          <button class="btn" data-enter-town="${wCode}" type="button">3D Town Exterior</button>
+        </div>
+      </div>`;
+      }).join('')}
     </div>`;
   document.getElementById('atlas-atlantis').onclick = () => showCityRegion('CITY_01_ATLANTIS');
   document.getElementById('atlas-w21').onclick = () => enterTown('W21');
@@ -771,6 +803,9 @@ async function openTowns29AtlasDrawer() {
   document.getElementById('atlas-w06').onclick = () => enterTown('W06');
   dBody.querySelectorAll('[data-enter-town]').forEach((b) => {
     b.onclick = () => enterTown(b.getAttribute('data-enter-town'));
+  });
+  dBody.querySelectorAll('[data-walkin-world]').forEach((b) => {
+    b.onclick = () => enterWorldWalkIn(b.getAttribute('data-walkin-world'));
   });
   drawer.classList.add('open');
 }
@@ -837,12 +872,298 @@ async function openAiCityWorkforceDrawer() {
 }
 
 // Landing entrance & legacy deep-link controller (One click/tap -> straight into live Atlantis Waterfront!)
-function enterProvadiaFromLanding() {
-  document.getElementById('landing-veil')?.classList.add('entered');
+// ---- FILE 189: REAL 3D 31-LAYER AUTOMATIC AI SURFER DOOR COIN ENTRANCE ----
+let doorSignedIn = false;
+let doorCoin = null;
+const doorHost = document.getElementById('door-coin-canvas-host');
+if (doorHost) {
+  doorCoin = mountDoorCoinEntrance(THREE, doorHost, {
+    onFrameUpdate: (u) => {
+      const ph = document.getElementById('door-phase-label');
+      const cap = document.getElementById('door-layer-caption');
+      if (ph) ph.textContent = u.phaseLabel;
+      if (cap && u.activeLayer) {
+        if (u.activeLayer.n === 30) {
+          const sol = window.PROVADIA_REAL_COIN ? window.PROVADIA_REAL_COIN.getLiveSolana() : null;
+          const pTxt = sol && sol.priceUsd ? (` · Live Price: $${Number(sol.priceUsd).toFixed(7)} · FDV: $${Number(sol.fdvUsd || 0).toLocaleString()}`) : ' · READ-ONLY Solana Mainnet (Token-2022)';
+          cap.innerHTML = `<strong>LAYER 30 · THE BLACK KEEL (REAL SOLANA COIN):</strong> <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code>${pTxt}`;
+        } else {
+          cap.innerHTML = `<strong>LAYER ${String(u.activeLayer.n).padStart(2, '0')}/31 · ${u.activeLayer.name}</strong> — Instrument: <em>${u.activeLayer.inst}</em> · ${doorSignedIn ? '<span style="color:#5ceab8;">UNLOCKED</span>' : '<span style="color:#ffd27e;">LOCKED BEFORE SIGN-IN</span>'}`;
+        }
+      }
+    },
+    onLayerClick: (info) => {
+      const toast = document.getElementById('door-layer-toast');
+      if (info.n === 30) {
+        if (toast) toast.innerHTML = 'Layer 30 (The Black Keel): Real Solana Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> · Click ENTER THROUGH COIN to inspect W02/W21.';
+        return;
+      }
+      if (!doorSignedIn) {
+        if (toast) toast.innerHTML = `<strong>${info.code} · ${info.name}: LOCKED</strong> (File 189 — Sign In / Connect Coin Door below to unlock world layers, or click ENTER THROUGH THE SEPARATED COIN).`;
+        return;
+      }
+      enterProvadiaFromLanding(true);
+      if (info.code && info.code.startsWith('W')) enterWorldWalkIn(info.code);
+    },
+  });
+}
+window.__PROVADIA_DOOR_COIN__ = doorCoin;
+
+function finishLandingDismiss() {
+  const veil = document.getElementById('landing-veil');
+  if (veil) { veil.classList.add('entered'); veil.style.display = 'none'; }
   document.body.classList.remove('on-landing');
   state.enteredFromLanding = true;
+  if (doorCoin) { try { doorCoin.dispose(); } catch {} doorCoin = null; window.__PROVADIA_DOOR_COIN__ = null; }
 }
-document.getElementById('btn-enter-provadia').onclick = enterProvadiaFromLanding;
+
+function enterProvadiaFromLanding(instant = false) {
+  if (state.enteredFromLanding) return;
+  if (instant || !doorCoin) {
+    finishLandingDismiss();
+    return;
+  }
+  doorCoin.triggerEnterThroughCoin(() => finishLandingDismiss());
+}
+
+document.getElementById('btn-enter-provadia').onclick = () => enterProvadiaFromLanding(false);
+const btnReplayCoin = document.getElementById('btn-replay-coin');
+if (btnReplayCoin) btnReplayCoin.onclick = () => doorCoin && doorCoin.replayOpening();
+const btnDoorSignIn = document.getElementById('btn-door-signin');
+if (btnDoorSignIn) btnDoorSignIn.onclick = async () => {
+  const toast = document.getElementById('door-layer-toast');
+  try {
+    if (window.PROVADIA_INVEST_DOOR && window.ethereum) {
+      const addr = await window.PROVADIA_INVEST_DOOR.connectMetaMask();
+      doorSignedIn = true;
+      if (toast) toast.innerHTML = `<span style="color:#5ceab8;">COIN-DOOR SIGNED IN: ${addr.slice(0,8)}…${addr.slice(-4)} · All 29 world layers UNLOCKED!</span>`;
+    } else {
+      doorSignedIn = true;
+      if (toast) toast.innerHTML = '<span style="color:#5ceab8;">RESIDENT GUEST DOOR UNLOCKED (No MetaMask required for free exploration) · Click any layer or ENTER THROUGH COIN!</span>';
+    }
+  } catch (e) {
+    doorSignedIn = true;
+    if (toast) toast.innerHTML = '<span style="color:#5ceab8;">RESIDENT GUEST DOOR UNLOCKED · Click any layer or ENTER THROUGH COIN!</span>';
+  }
+};
+
+// ---- FILE 188 + FILE 190: ALL 29 WALK-IN MULTI-ROOM 3D HOUSES ----
+const walkInHouseCache = new Map();
+let activeWalkInCode = null;
+let activeWalkInHouse = null;
+
+async function enterWorldWalkIn(worldCode) {
+  const code = String(worldCode || 'W01').toUpperCase();
+  const wDef = getWorldFullV12(code);
+  if (!wDef) return enterTown(code);
+  if (!state.enteredFromLanding) finishLandingDismiss();
+  if (state.inInterior && !activeWalkInHouse) await exitGuildhallInterior();
+
+  activeWalkInCode = code;
+  state.savedExteriorPose = state.savedExteriorPose || { pos: camera.position.toArray(), target: controls.target.toArray() };
+  for (const k of Object.keys(cityInteriors)) { if (cityInteriors[k]) cityInteriors[k].group.visible = false; }
+  for (const h of walkInHouseCache.values()) { if (h && h.group) h.group.visible = false; }
+
+  if (!walkInHouseCache.has(code)) {
+    const built = buildWorldWalkInHouseV12(THREE, mats, holoScreens, code, wDef);
+    interiorScene.add(built.group);
+    walkInHouseCache.set(code, built);
+  }
+  activeWalkInHouse = walkInHouseCache.get(code);
+  activeWalkInHouse.group.visible = true;
+  interiorScene.background = new THREE.Color('#0c1724');
+  state.inInterior = true;
+  state.displayedTownCode = code;
+  state.displayedCityId = `WALKIN_${code}`;
+  const sp = activeWalkInHouse.spawnPos || { x: 0, y: 2.3, z: 11 };
+  camera.position.set(sp.x, sp.y, sp.z);
+  controls.target.set(0, 2.5, 0);
+  controls.update();
+
+  const solnikGlowTxt = typeof wDef.solnikGlow === 'object'
+    ? `${wDef.solnikGlow.label || wDef.solnikGlow.color || 'Gold'}${wDef.solnikGlow.accessory ? ' · ' + wDef.solnikGlow.accessory : ''}`
+    : String(wDef.solnikGlow || 'Burnished Gold');
+  document.getElementById('int-label').textContent = `WALK-IN HOUSE · ${code} ${wDef.name.toUpperCase()} (${wDef.rooms.length} NAMED ROOMS)`;
+  document.getElementById('int-info').textContent = `Instrument: ${wDef.instrument} · Solnik: ${solnikGlowTxt} · WASD/Arrows or click any room to walk inside`;
+  document.getElementById('interior-hud').classList.add('open');
+  updateHeaderUi();
+  await fetch('/api/citizen/interior/enter', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ citizenId: state.activeCitizenId, stableId: `WALKIN_${code}`, exteriorPos: { x: 0, y: 2.4, z: 24 } }),
+  }).catch(() => null);
+  await openWorldRoomsDrawer(code);
+  await refreshHolographicScreens();
+}
+
+async function exitWorldWalkIn() {
+  if (activeWalkInHouse) activeWalkInHouse.group.visible = false;
+  activeWalkInHouse = null;
+  activeWalkInCode = null;
+  state.inInterior = false;
+  state.displayedTownCode = null;
+  document.getElementById('interior-hud').classList.remove('open');
+  await showCityRegion(state.citizen?.currentCityId || 'CITY_01_ATLANTIS');
+}
+
+function triggerSurferDemo() {
+  if (activeWalkInHouse && activeWalkInHouse.triggerSurferDemo) {
+    activeWalkInHouse.triggerSurferDemo();
+    const out = document.getElementById('walkin-counter-out');
+    if (out) out.textContent = `AI SURFER 7-STAGE GEOMETRY DEMONSTRATION RUNNING IN ${activeWalkInCode}: PRESENT -> AWAKEN -> SEPARATE -> REVEAL -> EXPLAIN -> DEMONSTRATE -> REASSEMBLE`;
+    return true;
+  }
+  return false;
+}
+
+async function openWorldRoomsDrawer(worldCode) {
+  const code = String(worldCode || activeWalkInCode || 'W01').toUpperCase();
+  const wDef = getWorldFullV12(code);
+  if (!wDef) return;
+  const solLive = window.PROVADIA_REAL_COIN ? window.PROVADIA_REAL_COIN.getLiveSolana() : null;
+  const solCoin = window.PROVADIA_REAL_COIN ? window.PROVADIA_REAL_COIN.SOLANA_COIN : REAL_COIN_CANON_V12.solanaCoin;
+  const nft = window.PROVADIA_REAL_COIN ? window.PROVADIA_REAL_COIN.LIVING_COIN_NFT : REAL_COIN_CANON_V12.livingCoinNft;
+  const chain777 = window.PROVADIA_INVEST_DOOR ? window.PROVADIA_INVEST_DOOR.getState() : null;
+
+  dKicker.textContent = `FILE 188 WALK-IN HOUSE · ${code} · INSTRUMENT: ${wDef.instrument.toUpperCase()}`;
+  dTitle.textContent = `${wDef.name} (${wDef.rooms.length} Walk-In Rooms)`;
+
+  // File 190 Real Coin Feature Blocks for W02, W20, W21, W22!
+  let specialHtml = '';
+  if (code === 'W02') {
+    specialHtml = `
+      <div class="box" style="border-color:#f0c975;">
+        <div class="box-t"><span>FILE 190 · PROVADIA BIRTH RECORD (SOLANA MAINNET · READ-ONLY)</span><span class="badge LIVE">REAL COIN</span></div>
+        <div style="font-size:9px;word-break:break-all;"><strong>Verified Mint (Token-2022):</strong> <code>${solCoin.mint}</code></div>
+        <div style="font-size:9px;"><strong>Launched:</strong> 2026-11-18 on pump.fun · <strong>Supply:</strong> 1,000,000,000 · <strong>Decimals:</strong> 6</div>
+        <div style="font-size:9px;word-break:break-all;"><strong>Pool:</strong> <code>${solCoin.pool}</code></div>
+        <div style="font-size:9px;word-break:break-all;"><strong>Founder Public Wallet:</strong> <code>${solCoin.founderPublicWallet}</code> (${solLive?.founderBalanceUi ? (Number(solLive.founderBalanceUi).toLocaleString() + ' PROVADIA LIVE') : solCoin.founderPublicHoldingRecord})</div>
+        <div style="font-size:9px;color:#54ecff;"><strong>Live Read:</strong> ${solLive?.priceUsd ? ('$' + Number(solLive.priceUsd).toFixed(7) + ' · FDV $' + Number(solLive.fdvUsd || 0).toLocaleString() + ' · Reserve $' + Number(solLive.reserveUsd || 0).toLocaleString()) : ('Source: ' + (solLive?.source || 'PUBLIC RECORD — VERIFY ON SOLSCAN'))}</div>
+        <div class="row" style="margin-top:4px;">
+          <a class="btn gold" href="${solCoin.pumpFunUrl}" target="_blank" rel="noopener" style="text-decoration:none;">Pump.fun ↗</a>
+          <a class="btn" href="${solCoin.solscanUrl}" target="_blank" rel="noopener" style="text-decoration:none;">Solscan ↗</a>
+        </div>
+      </div>`;
+  } else if (code === 'W22') {
+    specialHtml = `
+      <div class="box" style="border-color:#e8788a;">
+        <div class="box-t"><span>FILE 190 · ONE-OF-ONE ROOM: THE LIVING COIN NFT</span><span class="badge LIVE">1 OF 1 · SOLANA</span></div>
+        <div style="font-size:9px;word-break:break-all;"><strong>Mint:</strong> <code>${nft.mint}</code> · <strong>Minted:</strong> 2026-12-08 · <strong>Supply:</strong> 1</div>
+        <div style="margin-top:6px;border:1px solid rgba(240,201,117,0.55);border-radius:6px;overflow:hidden;background:#040a12;">
+          <video controls autoplay muted loop playsinline poster="${nft.coverUrl}" style="width:100%;max-height:220px;display:block;object-fit:cover;">
+            <source src="${nft.filmUrl}" type="video/mp4" />
+          </video>
+        </div>
+        <div class="row" style="margin-top:5px;">
+          <a class="btn gold" href="${nft.magicEdenUrl}" target="_blank" rel="noopener" style="text-decoration:none;">Magic Eden ↗</a>
+          <a class="btn" href="${nft.metadataUrl}" target="_blank" rel="noopener" style="text-decoration:none;">Irys Metadata ↗</a>
+          <a class="btn" href="${nft.coverUrl}" target="_blank" rel="noopener" style="text-decoration:none;">Irys Cover ↗</a>
+        </div>
+      </div>`;
+  } else if (code === 'W21') {
+    specialHtml = `
+      <div class="box" style="border-color:#54ecff;">
+        <div class="box-t"><span>FILE 190 · BOTH COINS SIDE BY SIDE (NEVER BLENDED)</span><span class="badge LIVE">TWO COINS</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;font-size:9px;">
+          <div style="border:1px solid rgba(240,201,117,0.4);padding:6px;border-radius:4px;">
+            <div style="color:#f0c975;font-weight:700;">1. PROVADIA (Solana · Trading)</div>
+            <div style="word-break:break-all;">Mint: <code>${solCoin.mint}</code></div>
+            <div>Supply: 1,000,000,000 (6 dec) · READ-ONLY</div>
+            <div>Founder: 15,467,837.28 (1.547%)</div>
+          </div>
+          <div style="border:1px solid rgba(92,234,184,0.45);padding:6px;border-radius:4px;">
+            <div style="color:#5ceab8;font-weight:700;">2. PRV (Chain 777111 · Live 24/7)</div>
+            <div>RPC: <code>https://rpc.provadiacoin.com</code></div>
+            <div>Block: ${chain777?.live ? ('#' + chain777.blockNumber) : 'AWAITING LIVE NODE'} · 22/22 Sealed</div>
+            <div>Founder: 100,000,000 Native PRV</div>
+          </div>
+        </div>
+        <div style="font-size:8.5px;color:#ffd27e;margin-top:4px;">Bridge Contract: <code>ProvadiaSolanaBridgeAndCrossChain (0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44)</code> · Two separate coins until the bridge joins them.</div>
+        <div class="row" style="margin-top:4px;">
+          <button class="btn gold" id="w21-open-invest" type="button">Open Invest Door &amp; Public Square</button>
+          <a class="btn" href="/wallet.html" style="text-decoration:none;">PROVADIA Wallet →</a>
+        </div>
+      </div>`;
+  } else if (code === 'W20') {
+    specialHtml = `
+      <div class="box" style="border-color:#5ceab8;">
+        <div class="box-t"><span>FILE 173 &amp; 190 · PROVADIA STANDALONE WALLET (BOTH WORLDS)</span><span class="badge LIVE">NON-CUSTODIAL</span></div>
+        <div style="font-size:9.5px;color:#cde4f5;">Our Chain <code>777111</code> first, Solana Mainnet beside it (READ-ONLY). Keys stay strictly on your device — never held by the house.</div>
+        <div class="row" style="margin-top:5px;">
+          <a class="btn gold" href="/wallet.html" style="text-decoration:none;">Open Standalone PROVADIA Wallet →</a>
+          <button class="btn" id="w20-open-invest" type="button">Open City Invest Door</button>
+        </div>
+      </div>`;
+  }
+
+  dBody.innerHTML = `
+    <div class="box" style="border-color:#54ecff;">
+      <div class="box-t"><span>House Controls &amp; Resident Guide</span><span class="badge LIVE">${wDef.rooms.length} ROOMS</span></div>
+      <div style="font-size:9.5px;"><strong>Mayor:</strong> ${wDef.mayor} · <strong>Crew:</strong> ${(wDef.crew || []).join(', ')}</div>
+      <div style="font-size:9px;color:#54ecff;"><strong>Solnik MCR-0150:</strong> ${typeof wDef.solnikGlow === 'object' ? ((wDef.solnikGlow.label || wDef.solnikGlow.color) + (wDef.solnikGlow.accessory ? ' · ' + wDef.solnikGlow.accessory : '')) : wDef.solnikGlow}</div>
+      <div style="font-size:8.5px;color:#ffd27e;"><strong>Home Contracts (Chain 777111):</strong> ${(wDef.homeContracts || []).map((c) => c.name || c).join(' · ')}</div>
+      <div class="row" style="margin-top:5px;">
+        <button class="btn gold" id="btn-trigger-surfer" type="button">Run 7-Stage AI Surfer Instrument</button>
+        <button class="btn" id="btn-exit-walkin" type="button">Exit House to City</button>
+      </div>
+      <pre id="walkin-counter-out" style="white-space:pre-wrap;font-size:9px;color:#aef6dc;margin-top:5px;background:#050d16;padding:6px;border-radius:4px;">Walk room-to-room below or use WASD/Arrows inside the 3D house. Click any room's service counter to test its live back-server endpoint (zero 404s).</pre>
+    </div>
+    ${specialHtml}
+    ${wDef.rooms.map((rm, idx) => `
+      <div class="box" style="border-color:${rm.status === 'SHELF_READY_PENDING_HOUSE' ? '#ffd27e' : 'rgba(240,201,117,0.35)'};">
+        <div class="box-t"><span>Room ${idx + 1}: ${rm.name}</span><span class="badge LIVE">${rm.status}</span></div>
+        <div style="font-size:9px;color:#cde4f5;">${rm.role}</div>
+        ${rm.shelves && rm.shelves.length ? `<div style="font-size:8.5px;color:#9ec4dc;margin-top:2px;"><strong>On Shelves:</strong> ${rm.shelves.join(' · ')}</div>` : ''}
+        ${rm.honestNote ? `<div style="font-size:8.5px;color:#ffd27e;margin-top:2px;">${rm.honestNote}</div>` : ''}
+        <div class="row" style="margin-top:4px;">
+          <button class="btn" data-walk-room-idx="${idx}" type="button">Walk to Room ${idx + 1}</button>
+          <button class="btn gold" data-room-ep="${rm.apiEndpoint}" data-room-method="${rm.apiMethod || 'GET'}" data-room-idx="${idx}" type="button">${rm.counterLabel || 'Use Room Counter'}</button>
+        </div>
+      </div>`).join('')}`;
+
+  document.getElementById('btn-trigger-surfer').onclick = triggerSurferDemo;
+  document.getElementById('btn-exit-walkin').onclick = exitWorldWalkIn;
+  const b21 = document.getElementById('w21-open-invest');
+  if (b21) b21.onclick = () => window.PROVADIA_INVEST_DOOR && window.PROVADIA_INVEST_DOOR.open('explorer');
+  const b20 = document.getElementById('w20-open-invest');
+  if (b20) b20.onclick = () => window.PROVADIA_INVEST_DOOR && window.PROVADIA_INVEST_DOOR.open('market');
+
+  dBody.querySelectorAll('[data-walk-room-idx]').forEach((b) => {
+    b.onclick = () => {
+      const idx = Number(b.getAttribute('data-walk-room-idx'));
+      if (activeWalkInHouse && activeWalkInHouse.rooms && activeWalkInHouse.rooms[idx]) {
+        const rp = activeWalkInHouse.rooms[idx].center || activeWalkInHouse.rooms[idx].position;
+        if (rp) {
+          camera.position.set(rp.x, 2.3, rp.z + 3.2);
+          controls.target.set(rp.x, 2.2, rp.z - 1.5);
+          controls.update();
+          document.getElementById('int-info').textContent = `Standing inside Room ${idx + 1}: ${wDef.rooms[idx].name} · Solnik: ${typeof wDef.solnikGlow === 'object' ? (wDef.solnikGlow.label || wDef.solnikGlow.color) : wDef.solnikGlow}`;
+        }
+      }
+    };
+  });
+
+  dBody.querySelectorAll('[data-room-ep]').forEach((b) => {
+    b.onclick = async () => {
+      const ep = b.getAttribute('data-room-ep');
+      const method = (b.getAttribute('data-room-method') || 'GET').toUpperCase();
+      const idx = Number(b.getAttribute('data-room-idx'));
+      const rm = wDef.rooms[idx];
+      const out = document.getElementById('walkin-counter-out');
+      out.textContent = `Calling ${method} ${ep}…`;
+      try {
+        const opts = method === 'POST'
+          ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rm.apiSamplePayload || { worldCode: code, roomId: rm.id }) }
+          : { method: 'GET' };
+        const res = await fetch(ep, opts);
+        const txt = await res.text();
+        out.textContent = `HTTP ${res.status} · ${method} ${ep}\n` + txt.slice(0, 900);
+      } catch (e) {
+        out.textContent = `Counter error (${ep}): ` + (e.message || e);
+      }
+    };
+  });
+  drawer.classList.add('open');
+}
 
 let shadowsEnabled = true;
 document.getElementById('btn-shadows').onclick = () => {
@@ -1008,8 +1329,11 @@ async function openW16ServiceDeskDrawer() {
 document.getElementById('btn-d-close').onclick = () => drawer.classList.remove('open');
 document.getElementById('btn-invest-door').onclick = () => window.PROVADIA_INVEST_DOOR && window.PROVADIA_INVEST_DOOR.open('market');
 document.getElementById('btn-towns29').onclick = openTowns29AtlasDrawer;
-document.getElementById('btn-city-w21').onclick = async () => { await enterTown('W21'); if (window.PROVADIA_INVEST_DOOR) await window.PROVADIA_INVEST_DOOR.open('explorer'); else await openW21NervousSystemDrawer(); };
-document.getElementById('btn-city-w18').onclick = async () => { await enterTown('W18'); if (window.PROVADIA_INVEST_DOOR) await window.PROVADIA_INVEST_DOOR.open('market'); };
+document.getElementById('btn-city-w02').onclick = () => enterWorldWalkIn('W02');
+document.getElementById('btn-city-w21').onclick = () => enterWorldWalkIn('W21');
+document.getElementById('btn-city-w22').onclick = () => enterWorldWalkIn('W22');
+document.getElementById('btn-city-w18').onclick = () => enterWorldWalkIn('W18');
+document.getElementById('btn-city-w06').onclick = () => enterWorldWalkIn('W06');
 document.getElementById('btn-city-w15').onclick = async () => { await enterTown('W15'); await openAiCityWorkforceDrawer(); };
 document.getElementById('btn-rpg290').onclick = () => openRpg290Drawer('');
 document.getElementById('btn-w21-chain').onclick = () => (window.PROVADIA_INVEST_DOOR ? window.PROVADIA_INVEST_DOOR.open('explorer') : openW21NervousSystemDrawer());
@@ -1023,7 +1347,7 @@ document.getElementById('btn-enter-guildhall').onclick = () => {
   if (state.displayedTownCode) { showCityRegion('CITY_01_ATLANTIS'); return; }
   if (state.inInterior) exitGuildhallInterior(); else enterGuildhallInterior();
 };
-document.getElementById('btn-exit-int').onclick = exitGuildhallInterior;
+document.getElementById('btn-exit-int').onclick = () => (activeWalkInHouse ? exitWorldWalkIn() : exitGuildhallInterior());
 document.getElementById('btn-board-tr01').onclick = () => executeRealTravel('TR-01');
 document.getElementById('btn-board-tr02').onclick = () => executeRealTravel('TR-02');
 document.getElementById('btn-board-tr03').onclick = () => executeRealTravel('TR-03');
@@ -1084,6 +1408,10 @@ function animate() {
   if (solnitsataWorld && solnitsataWorld.group.visible) solnitsataWorld.update(dt, t, state.timeOfDay);
   if (activeTownWorld && activeTownWorld.group.visible && activeTownWorld.update) activeTownWorld.update(dt, t, state.timeOfDay);
   holoScreens.animate(t);
+  if (provadiaGateArch && provadiaGateArch.update) provadiaGateArch.update(t);
+  if (state.inInterior && activeWalkInHouse && activeWalkInHouse.update) {
+    activeWalkInHouse.update(dt, t, camera.position);
+  }
   if (state.inInterior && cityInteriors[activeInteriorCityId]) {
     const ci = cityInteriors[activeInteriorCityId];
     if (ci.holoRing) ci.holoRing.rotation.y += dt * 0.8;
@@ -1103,6 +1431,18 @@ function animate() {
     document.getElementById('dock-perf').textContent = `draw ${renderer.info.render.calls} · tris ${Math.round(renderer.info.render.triangles / 1000)}k · heap ${heap} MB`;
   }
 }
+
+window.__PROVADIA_V12__ = {
+  enterWorldWalkIn,
+  exitWorldWalkIn,
+  openWorldRoomsDrawer,
+  triggerSurferDemo,
+  get doorCoin() { return doorCoin; },
+  isReady: () => state.ready,
+  getActiveWalkInCode: () => activeWalkInCode,
+  getCurrentRoom: () => (activeWalkInHouse && activeWalkInHouse.getCurrentRoom ? activeWalkInHouse.getCurrentRoom(camera.position) : null),
+  getWorldsCount: () => WORLDS_29_FULL_V12.length,
+};
 
 window.__PROVADIA_V11__ = {
   enterTown,

@@ -31,7 +31,20 @@
     ProvadiaMerchantCommerce: '0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0',
     ProvadiaChamberEscrow: '0x610178dA211FEF7D417bC0e6FeD39F05609AD788',
     ProvadiaPropertyAndProductDeeds: '0xc6e7DF5E7b4f2A278906862b61205850344D4e7d',
+    ProvadiaSolanaBridgeAndCrossChain: '0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44',
     ProvadiaVaultOfEternity: '0x4ed7c70F96B99c776995fB64377f0d4aB3B0e1C1',
+  };
+
+  var SOLANA_FALLBACK = {
+    mint: '9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump',
+    pool: '2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY',
+    founderPublicWallet: '32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt',
+    founderPublicHoldingRecord: '15,467,837.28 PROVADIA (1.547%)',
+    pumpFunUrl: 'https://pump.fun/coin/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump',
+    solscanUrl: 'https://solscan.io/token/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump',
+    nftMint: '7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV',
+    nftFilmUrl: 'https://gateway.irys.xyz/CMSFgLLpmUwdMtujYyG44wKXa5aA3nfNsSzHNYvwpu9L',
+    nftMagicEdenUrl: 'https://magiceden.us/item-details/7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV',
   };
 
   // Exact 4-byte Ethereum ABI selectors (verified against compiled Solidity 0.8.28 artifacts)
@@ -617,9 +630,10 @@
       + '  <div class="row" style="margin-top:6px;">'
       + '    <button class="btn gold" id="id-btn-connect" type="button">' + (state.walletAddress ? 'Reconnect MetaMask' : 'Connect MetaMask (Coin Door)') + '</button>'
       + '    <button class="btn" id="id-btn-addchain" type="button"' + (state.live ? '' : ' disabled') + '>+ Add PROVADIA (777111) to MetaMask</button>'
+      + '    <a class="btn gold" id="id-link-wallet" href="/wallet.html" style="text-decoration:none;">PROVADIA Standalone Wallet →</a>'
       + '    <button class="btn" id="id-btn-refresh" type="button">Refresh Live Node</button>'
       + '  </div>'
-      + '  <div style="font-size:8.5px;color:#9ec4dc;margin-top:4px;">Non-custodial: your money moves ONLY by your own MetaMask signature. Live Solana PROVADIA coin &amp; Living Coin NFT stay 100% untouched.</div>'
+      + '  <div style="font-size:8.5px;color:#9ec4dc;margin-top:4px;">Non-custodial: your money moves ONLY by your own signature (MetaMask or <a href="/wallet.html" style="color:#ffd27e;">/wallet.html</a>). Live Solana PROVADIA coin &amp; Living Coin NFT stay 100% untouched.</div>'
       + '</div>';
 
     var bodyHtml = '';
@@ -716,15 +730,66 @@
         + '  <div style="font-size:9px;color:#cde4f5;">Software shelves stay honestly empty until flagship PROVADIA software products finish manufacturing. When stocked, software supports <strong>3 ways to pay: PRV (10% OFF) · Card · PayPal</strong>.</div>'
         + '</div>';
     } else if (state.activeTab === 'explorer') {
+      var rc = window.PROVADIA_REAL_COIN || null;
+      var solCoin = (rc && rc.SOLANA_COIN) || SOLANA_FALLBACK;
+      var nftRec = (rc && rc.LIVING_COIN_NFT) || {
+        mint: SOLANA_FALLBACK.nftMint,
+        filmUrl: SOLANA_FALLBACK.nftFilmUrl,
+        magicEdenUrl: SOLANA_FALLBACK.nftMagicEdenUrl,
+      };
+      var liveSol = (rc && rc.getLiveSolana && rc.getLiveSolana()) || {};
+      var solPriceTxt = liveSol.priceUsd ? ('$' + liveSol.priceUsd) : 'AWAITING LIVE FEED';
+      var solFdvTxt = liveSol.fdvUsd ? ('$' + Number(liveSol.fdvUsd).toLocaleString()) : 'AWAITING LIVE FEED';
+      var solSupplyTxt = liveSol.supplyUi ? Number(liveSol.supplyUi).toLocaleString() : '1,000,000,000';
+      var solFounderTxt = liveSol.founderBalanceUi ? (Number(liveSol.founderBalanceUi).toLocaleString() + ' PROVADIA') : (solCoin.founderPublicHoldingRecord || SOLANA_FALLBACK.founderPublicHoldingRecord);
+
       bodyHtml += ''
-        + '<div class="box" style="border-color:#54ecff;">'
-        + '  <div class="box-t"><span>W21 Public Square · Live Sovereign Chain 777111</span>' + statusBadge + '</div>'
-        + '  <div style="font-size:9.5px;"><strong>Founder Sealed Seat:</strong> <code>' + FOUNDER_OWNER + '</code></div>'
-        + '  <div style="font-size:9.5px;"><strong>Founder Native PRV:</strong> ' + (state.live ? formatEther(state.founderNativeWei, 2) + ' PRV' : AWAIT) + ' · <strong>ERC-20 PRV:</strong> ' + (state.live ? formatEther(state.founderErc20Wei, 2) + ' PRV' : AWAIT) + ' · <strong>Genesis Sealed:</strong> ' + (state.live ? (state.coinSealed ? 'YES (22/22 OWNED)' : 'NO') : AWAIT) + '</div>'
-        + '  <div class="row" style="margin-top:5px;">'
+        + '<div class="box" style="border-color:#f0c975;">'
+        + '  <div class="box-t"><span>W21 Public Square · Both Coins Side by Side (File 190)</span><span class="badge LIVE">TWO CHAINS · NEVER BLENDED</span></div>'
+        + '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:6px;">'
+        // Left Coin Card: PROVADIA on Solana Mainnet (READ-ONLY)
+        + '    <div style="background:#071320;border:1px solid rgba(153,69,255,0.55);border-radius:6px;padding:8px;">'
+        + '      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">'
+        + '        <strong style="color:#d8b4ff;font-size:10.5px;">PROVADIA (Solana Mainnet — Trading)</strong>'
+        + '        <span class="badge" style="border-color:#b480ff;color:#e4ccff;">READ-ONLY</span>'
+        + '      </div>'
+        + '      <div style="font-size:8.8px;color:#d6e9f7;word-break:break-all;"><strong>Mint:</strong> <code>' + solCoin.mint + '</code></div>'
+        + '      <div style="font-size:8.8px;color:#cde4f5;word-break:break-all;"><strong>Pool:</strong> <code>' + solCoin.pool + '</code> (PROVADIA/SOL)</div>'
+        + '      <div style="font-size:8.8px;color:#cde4f5;"><strong>Supply:</strong> ' + solSupplyTxt + ' (Token-2022, 6 dec) · <strong>Launched:</strong> 2026-11-18</div>'
+        + '      <div style="font-size:8.8px;color:#cde4f5;word-break:break-all;"><strong>Founder Public Record:</strong> <code>' + shortAddr(solCoin.founderPublicWallet) + '</code> · ' + solFounderTxt + '</div>'
+        + '      <div style="font-size:8.8px;color:#aef6dc;"><strong>Live Price / FDV:</strong> ' + solPriceTxt + ' · ' + solFdvTxt + '</div>'
+        + '      <div style="font-size:8.5px;color:#ffd27e;margin-top:3px;word-break:break-all;"><strong>Living Coin NFT (1/1):</strong> <code>' + nftRec.mint + '</code></div>'
+        + '      <div class="row" style="margin-top:5px;">'
+        + '        <a class="btn" href="' + solCoin.pumpFunUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Pump.fun ↗</a>'
+        + '        <a class="btn" href="' + solCoin.solscanUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Solscan ↗</a>'
+        + '        <a class="btn" href="' + nftRec.magicEdenUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Living NFT ↗</a>'
+        + '        <a class="btn" href="' + nftRec.filmUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Irys Film ↗</a>'
+        + '      </div>'
+        + '    </div>'
+        // Right Coin Card: PRV on PROVADIA Chain 777111
+        + '    <div style="background:#071320;border:1px solid rgba(84,236,255,0.55);border-radius:6px;padding:8px;">'
+        + '      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">'
+        + '        <strong style="color:#54ecff;font-size:10.5px;">PRV (PROVADIA Chain 777111)</strong>'
+        + statusBadge
+        + '      </div>'
+        + '      <div style="font-size:8.8px;color:#d6e9f7;word-break:break-all;"><strong>Public RPC:</strong> <code>' + state.rpcUrl + '</code> (<code>0xbdb97</code>)</div>'
+        + '      <div style="font-size:8.8px;color:#cde4f5;word-break:break-all;"><strong>ERC-20 PRV:</strong> <code>' + CONTRACTS.ProvadiaNativeCoin + '</code></div>'
+        + '      <div style="font-size:8.8px;color:#cde4f5;word-break:break-all;"><strong>Founder Sealed Seat:</strong> <code>' + FOUNDER_OWNER + '</code></div>'
+        + '      <div style="font-size:8.8px;color:#cde4f5;"><strong>Founder Native PRV:</strong> ' + (state.live ? formatEther(state.founderNativeWei, 2) + ' PRV' : AWAIT) + ' · <strong>ERC-20:</strong> ' + (state.live ? formatEther(state.founderErc20Wei, 2) + ' PRV' : AWAIT) + '</div>'
+        + '      <div style="font-size:8.8px;color:#aef6dc;"><strong>Genesis Sealed:</strong> ' + (state.live ? (state.coinSealed ? 'YES (22/22 CONTRACTS)' : 'NO') : AWAIT) + ' · <strong>DEX Pool:</strong> ' + (poolOpen ? 'LIVE' : 'AWAITING FOUNDER POOL SEED') + '</div>'
+        + '      <div class="row" style="margin-top:5px;">'
+        + '        <a class="btn gold" href="/wallet.html" style="text-decoration:none;">Standalone Wallet →</a>'
+        + '        <a class="btn" href="/explorer.html?rpc=' + encodeURIComponent(state.rpcUrl) + '" style="text-decoration:none;">Full-Screen Square →</a>'
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        // Dedicated Bridge Contract Strip (clearly separating both chains)
+        + '  <div style="margin-top:8px;padding:6px 8px;background:#050e18;border:1px solid rgba(240,201,117,0.35);border-radius:5px;font-size:8.8px;color:#f4dfa4;word-break:break-all;">'
+        + '    <strong>Dedicated Cross-Chain Bridge Contract (Chain 777111):</strong> <code>ProvadiaSolanaBridgeAndCrossChain</code> at <code>' + CONTRACTS.ProvadiaSolanaBridgeAndCrossChain + '</code> — PROVADIA (Solana Mainnet) and PRV (PROVADIA Chain 777111) are two separate coins on two separate chains, shown side by side and never blended.'
+        + '  </div>'
+        + '  <div class="row" style="margin-top:6px;">'
         + '    <input id="id-rpc-in" type="text" value="' + state.rpcUrl + '" style="flex:1;background:#081623;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:4px 6px;font-size:9.5px;" />'
         + '    <button class="btn" id="id-btn-setrpc" type="button">Switch RPC</button>'
-        + '    <a class="btn gold" href="/explorer.html?rpc=' + encodeURIComponent(state.rpcUrl) + '" style="text-decoration:none;">Full-Screen Square →</a>'
         + '  </div>'
         + '</div>'
         + '<div class="box">'
@@ -787,6 +852,9 @@
     var btnRef = document.getElementById('id-btn-refresh');
     if (btnRef) btnRef.onclick = async function () {
       await refreshChainState();
+      if (window.PROVADIA_REAL_COIN && window.PROVADIA_REAL_COIN.refreshSolanaLive) {
+        try { await window.PROVADIA_REAL_COIN.refreshSolanaLive(); } catch (eSol) { /* ignore */ }
+      }
       renderInvestDoorBody();
       if (window.__PROVADIA_V11__ && window.__PROVADIA_V11__.refreshHolographicScreens) {
         window.__PROVADIA_V11__.refreshHolographicScreens();
