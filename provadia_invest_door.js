@@ -535,8 +535,27 @@
     return Boolean(state.live && state.pool && state.pool.initialized && state.pool.reservePrv > 0n && state.pool.reservePair > 0n);
   }
 
+  function dismissLandingVeilIfOpen() {
+    try {
+      if (window.__PROVADIA_V8_1__ && window.__PROVADIA_V8_1__.enterProvadiaFromLanding) {
+        window.__PROVADIA_V8_1__.enterProvadiaFromLanding();
+      }
+      var enterBtn = document.getElementById('btn-enter-provadia');
+      if (enterBtn && document.body && document.body.classList.contains('on-landing')) {
+        enterBtn.click();
+      }
+      var veil = document.getElementById('landing-veil');
+      if (veil && document.body && document.body.classList.contains('on-landing')) {
+        document.body.classList.remove('on-landing');
+        veil.classList.add('gone');
+        veil.style.display = 'none';
+      }
+    } catch (e) { /* ignore */ }
+  }
+
   async function openInvestDoor(tabName) {
     if (tabName) state.activeTab = tabName;
+    dismissLandingVeilIfOpen();
     var drawer = document.getElementById('drawer');
     var dKicker = document.getElementById('d-kicker');
     var dTitle = document.getElementById('d-title');
