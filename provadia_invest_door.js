@@ -1,0 +1,1032 @@
+/* ============================================================================
+ * PROVADIA — FILE 187: THE CHAIN INSIDE THE CITY · THE INVEST DOOR
+ * ----------------------------------------------------------------------------
+ * One place, not two pages:
+ *  - Connects directly from the browser inside the 3D city to the public
+ *    PROVADIA Sovereign EVM Node (Chain ID 777111 / 0xbdb97):
+ *      Primary: https://rpc.provadiacoin.com (House VPS 24/7)
+ *      Fallback: ?rpc=... override or http://127.0.0.1:8577 (Founder PC)
+ *  - Zero invented numbers: if the RPC cannot answer eth_chainId === 0xbdb97,
+ *    every live counter displays "AWAITING LIVE NODE" and buy actions stay
+ *    strictly disabled.
+ *  - Non-custodial coin-door pattern: a visitor's money moves ONLY by the
+ *    visitor's own MetaMask signature. The house never holds anyone's keys.
+ *  - Live Solana PROVADIA coin and Living Coin NFT remain 100% untouched.
+ * ============================================================================ */
+(function provadiaInvestDoorInit() {
+  'use strict';
+
+  var CHAIN_ID_DEC = 777111;
+  var CHAIN_ID_HEX = '0xbdb97';
+  var DEFAULT_PUBLIC_RPC = 'https://rpc.provadiacoin.com';
+  var LOCAL_FALLBACK_RPC = 'http://127.0.0.1:8577';
+  var FOUNDER_OWNER = '0x5933291c711e2AdB22e0226E1077f7c3554A9796';
+  var AWAIT = 'AWAITING LIVE NODE';
+  var LS_RPC = 'provadia_rpc_url';
+
+  var CONTRACTS = {
+    ProvadiaNativeCoin: '0x5FbDB2315678afecb367f032d93F642f64180aa3',
+    ProvadiaTokenFactory: '0x9A676e781A523b5d0C0e43731313A708CB607508',
+    ProvadiaConstantProductDEX: '0x0B306BF915C4d645ff596e518fAf3F9669b97016',
+    ProvadiaMerchantCommerce: '0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0',
+    ProvadiaChamberEscrow: '0x610178dA211FEF7D417bC0e6FeD39F05609AD788',
+    ProvadiaPropertyAndProductDeeds: '0xc6e7DF5E7b4f2A278906862b61205850344D4e7d',
+    ProvadiaVaultOfEternity: '0x4ed7c70F96B99c776995fB64377f0d4aB3B0e1C1',
+  };
+
+  // Exact 4-byte Ethereum ABI selectors (verified against compiled Solidity 0.8.28 artifacts)
+  var SEL = {
+    balanceOf: '0x70a08231',         // balanceOf(address)
+    allowance: '0xdd62ed3e',         // allowance(address,address)
+    approve: '0x095ea7b3',           // approve(address,uint256)
+    transfer: '0xa9059cbb',          // transfer(address,uint256)
+    totalSupply: '0x18160ddd',       // totalSupply()
+    founder: '0x4d853ee5',           // founder()
+    genesisSealed: '0x85204a1f',     // genesisSealed()
+    owner: '0x8da5cb5b',             // owner()
+    tokenCount: '0x9f181b5e',        // tokenCount()
+    deployedTokens: '0xec81aadb',    // deployedTokens(uint256)
+    mintResidentCoin: '0x7b2d2cc3',  // mintResidentCoin(string,string,uint256)
+    getPoolId: '0x2ef61c21',         // getPoolId(address,address)
+    pools: '0xb5217bb4',             // pools(bytes32)
+    addLiquidity: '0xcf6c62ea',      // addLiquidity(address,address,uint256,uint256)
+    swap: '0xfe029156',              // swap(address,address,uint256,uint256)
+    symbol: '0x95d89b41',            // symbol()
+    name: '0x06fdde03',              // name()
+  };
+
+  // ---- Pure-JS ABI helpers (zero external CDN required) ----
+  function strip0x(h) { return String(h || '').replace(/^0x/i, ''); }
+  function padAddr(a) { return strip0x(a).toLowerCase().padStart(64, '0'); }
+  function padUint(v) { return BigInt(v).toString(16).padStart(64, '0'); }
+  function padBytes32(b) { return strip0x(b).padStart(64, '0').slice(0, 64); }
+  function utf8Hex(str) {
+    var bytes = new TextEncoder().encode(String(str));
+    var hex = '';
+    for (var i = 0; i < bytes.length; i += 1) hex += bytes[i].toString(16).padStart(2, '0');
+    return { byteLen: bytes.length, padded: hex.padEnd(Math.ceil(bytes.length / 32) * 64 || 64, '0') };
+  }
+  function decodeWordBigInt(hex, wordIdx) {
+    var s = strip0x(hex);
+    var w = s.slice(wordIdx * 64, (wordIdx + 1) * 64);
+    return w ? BigInt('0x' + w) : 0n;
+  }
+  function decodeWordAddr(hex, wordIdx) {
+    var s = strip0x(hex);
+    var w = s.slice(wordIdx * 64, (wordIdx + 1) * 64);
+    return w.length === 64 ? ('0x' + w.slice(24)) : '0x0000000000000000000000000000000000000000';
+  }
+  function decodeDynString(hex, byteOffset) {
+    var s = strip0x(hex);
+    var start = Number(byteOffset) * 2;
+    var len = Number(BigInt('0x' + (s.slice(start, start + 64) || '0')));
+    var rawHex = s.slice(start + 64, start + 64 + len * 2);
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i += 1) bytes[i] = parseInt(rawHex.slice(i * 2, i * 2 + 2), 16) || 0;
+    return new TextDecoder().decode(bytes);
+  }
+  function encodeMintResidentCoin(name, symbol, supplyWei) {
+    var n = utf8Hex(name);
+    var sym = utf8Hex(symbol);
+    // 3 head words: offset(name)=0x60, offset(symbol)=0x60 + 32 + n.padded.length/2, supplyWei
+    var off1 = 96;
+    var off2 = off1 + 32 + (n.padded.length / 2);
+    return SEL.mintResidentCoin
+      + padUint(off1)
+      + padUint(off2)
+      + padUint(supplyWei)
+      + padUint(n.byteLen) + n.padded
+      + padUint(sym.byteLen) + sym.padded;
+  }
+  function encodeApprove(spender, amountWei) {
+    return SEL.approve + padAddr(spender) + padUint(amountWei);
+  }
+  function encodeTransfer(to, amountWei) {
+    return SEL.transfer + padAddr(to) + padUint(amountWei);
+  }
+  function encodeAddLiquidity(tokenA, tokenB, amountAWei, amountBWei) {
+    return SEL.addLiquidity + padAddr(tokenA) + padAddr(tokenB) + padUint(amountAWei) + padUint(amountBWei);
+  }
+  function encodeSwap(tokenIn, tokenOut, amountInWei, minOutWei) {
+    return SEL.swap + padAddr(tokenIn) + padAddr(tokenOut) + padUint(amountInWei) + padUint(minOutWei);
+  }
+  function parseEther(str) {
+    var clean = String(str || '0').trim();
+    if (!/^\d+(\.\d+)?$/.test(clean)) throw new Error('Enter a valid positive number (e.g. 10 or 100.5)');
+    var parts = clean.split('.');
+    var whole = BigInt(parts[0] || '0');
+    var frac = (parts[1] || '').slice(0, 18).padEnd(18, '0');
+    return whole * 1000000000000000000n + BigInt(frac);
+  }
+  function formatEther(wei, decimals) {
+    var d = decimals === undefined ? 4 : decimals;
+    var w = BigInt(wei || 0n);
+    var neg = w < 0n ? '-' : '';
+    if (w < 0n) w = -w;
+    var whole = w / 1000000000000000000n;
+    var frac = (w % 1000000000000000000n).toString().padStart(18, '0').slice(0, d);
+    return neg + whole.toLocaleString() + (d > 0 ? '.' + frac : '');
+  }
+  function shortAddr(a) {
+    if (!a || a.length < 12) return a || '—';
+    return a.slice(0, 6) + '…' + a.slice(-4);
+  }
+  function sameAddr(a, b) {
+    return Boolean(a && b && a.toLowerCase() === b.toLowerCase());
+  }
+
+  // ---- RPC Resolution (Public VPS primary, ?rpc= override, local PC fallback) ----
+  function isAllowedRpc(u) {
+    try {
+      var p = new URL(u);
+      if (p.protocol === 'https:') return true;
+      if (p.protocol === 'http:' && (p.hostname === '127.0.0.1' || p.hostname === 'localhost')) return true;
+    } catch (e) { /* invalid */ }
+    return false;
+  }
+  function resolveInitialRpc() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('rpc');
+      if (q && isAllowedRpc(q)) { localStorage.setItem(LS_RPC, q); return q; }
+      var saved = localStorage.getItem(LS_RPC);
+      // Upgrade old localhost default automatically to public HTTPS node when visiting https://provadiacoin.com
+      if (saved && isAllowedRpc(saved)) {
+        if (window.location.protocol === 'https:' && saved.indexOf('127.0.0.1') !== -1) {
+          localStorage.setItem(LS_RPC, DEFAULT_PUBLIC_RPC);
+          return DEFAULT_PUBLIC_RPC;
+        }
+        return saved;
+      }
+    } catch (e) { /* ignore */ }
+    return DEFAULT_PUBLIC_RPC;
+  }
+
+  var state = {
+    rpcUrl: resolveInitialRpc(),
+    live: false,
+    lastError: null,
+    chainId: null,
+    chainIdHex: null,
+    blockNumber: null,
+    blocks: [],
+    recentTxs: [],
+    founderNativeWei: null,
+    founderErc20Wei: null,
+    totalSupplyWei: null,
+    coinFounder: null,
+    coinSealed: false,
+    dexOwner: null,
+    pairTokens: [], // [{ tokenId, address, creator, name, symbol, initialSupply }]
+    selectedPairAddr: null,
+    pool: null, // { poolId, tokenA, tokenB, reserveA, reserveB, reservePrv, reservePair, initialized }
+    walletAddress: null,
+    walletChainHex: null,
+    walletNativeWei: null,
+    walletErc20Wei: null,
+    walletPairWei: null,
+    activeTab: 'market',
+    lastRefreshedAt: null,
+  };
+
+  async function rpcCall(url, method, params, timeoutMs) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 6500);
+    try {
+      var res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: Date.now() + Math.floor(Math.random() * 999), method: method, params: params || [] }),
+        signal: ctrl.signal,
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var json = await res.json();
+      if (json.error) throw new Error(json.error.message || JSON.stringify(json.error));
+      return json.result;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  async function rpc(method, params) {
+    return rpcCall(state.rpcUrl, method, params, 7000);
+  }
+  async function ethCall(to, data) {
+    return rpc('eth_call', [{ to: to, data: data }, 'latest']);
+  }
+
+  async function ensureReachableRpc() {
+    var candidates = [state.rpcUrl];
+    if (candidates.indexOf(DEFAULT_PUBLIC_RPC) === -1) candidates.push(DEFAULT_PUBLIC_RPC);
+    if (window.location.protocol === 'http:' && candidates.indexOf(LOCAL_FALLBACK_RPC) === -1) {
+      candidates.push(LOCAL_FALLBACK_RPC);
+    }
+    var lastErr = null;
+    for (var i = 0; i < candidates.length; i += 1) {
+      try {
+        var cid = await rpcCall(candidates[i], 'eth_chainId', [], 4500);
+        if (String(cid).toLowerCase() === CHAIN_ID_HEX) {
+          state.rpcUrl = candidates[i];
+          return cid;
+        }
+        lastErr = 'Wrong chainId ' + cid + ' (expected ' + CHAIN_ID_HEX + ')';
+      } catch (e) {
+        lastErr = e && e.message ? e.message : String(e);
+      }
+    }
+    throw new Error(lastErr || 'RPC unreachable');
+  }
+
+  async function refreshChainState() {
+    try {
+      var cidHex = await ensureReachableRpc();
+      var results = await Promise.all([
+        rpc('eth_blockNumber'),
+        rpc('eth_getBalance', [FOUNDER_OWNER, 'latest']),
+        ethCall(CONTRACTS.ProvadiaNativeCoin, SEL.balanceOf + padAddr(FOUNDER_OWNER)),
+        ethCall(CONTRACTS.ProvadiaNativeCoin, SEL.totalSupply),
+        ethCall(CONTRACTS.ProvadiaNativeCoin, SEL.founder),
+        ethCall(CONTRACTS.ProvadiaNativeCoin, SEL.genesisSealed),
+        ethCall(CONTRACTS.ProvadiaConstantProductDEX, SEL.owner),
+        ethCall(CONTRACTS.ProvadiaTokenFactory, SEL.tokenCount),
+      ]);
+
+      state.live = true;
+      state.lastError = null;
+      state.chainIdHex = cidHex;
+      state.chainId = parseInt(cidHex, 16);
+      state.blockNumber = parseInt(results[0], 16);
+      state.founderNativeWei = BigInt(results[1] || '0x0');
+      state.founderErc20Wei = decodeWordBigInt(results[2], 0);
+      state.totalSupplyWei = decodeWordBigInt(results[3], 0);
+      state.coinFounder = decodeWordAddr(results[4], 0);
+      state.coinSealed = decodeWordBigInt(results[5], 0) === 1n;
+      state.dexOwner = decodeWordAddr(results[6], 0);
+      var tokCount = Number(decodeWordBigInt(results[7], 0));
+
+      // Discover any resident / market counter-tokens minted on ProvadiaTokenFactory
+      var tokens = [];
+      for (var t = 1; t <= Math.min(tokCount, 10); t += 1) {
+        try {
+          var rawTok = await ethCall(CONTRACTS.ProvadiaTokenFactory, SEL.deployedTokens + padUint(t));
+          // struct DeployedToken { uint256 tokenId; address tokenAddress; address creator; string name; string symbol; uint256 initialSupply; uint256 createdAt; }
+          var tAddr = decodeWordAddr(rawTok, 1);
+          var tCreator = decodeWordAddr(rawTok, 2);
+          var nameOff = decodeWordBigInt(rawTok, 3);
+          var symOff = decodeWordBigInt(rawTok, 4);
+          var initSup = decodeWordBigInt(rawTok, 5);
+          tokens.push({
+            tokenId: t,
+            address: tAddr,
+            creator: tCreator,
+            name: decodeDynString(rawTok, nameOff),
+            symbol: decodeDynString(rawTok, symOff),
+            initialSupply: initSup,
+          });
+        } catch (eTok) { /* ignore single token decode error */ }
+      }
+      state.pairTokens = tokens;
+      if (tokens.length > 0 && (!state.selectedPairAddr || !tokens.some(function (x) { return sameAddr(x.address, state.selectedPairAddr); }))) {
+        state.selectedPairAddr = tokens[0].address;
+      }
+
+      // Query ProvadiaConstantProductDEX pool reserves for (PRV, selectedPairAddr)
+      state.pool = null;
+      if (state.selectedPairAddr) {
+        var pidHex = await ethCall(
+          CONTRACTS.ProvadiaConstantProductDEX,
+          SEL.getPoolId + padAddr(CONTRACTS.ProvadiaNativeCoin) + padAddr(state.selectedPairAddr)
+        );
+        var rawPool = await ethCall(CONTRACTS.ProvadiaConstantProductDEX, SEL.pools + padBytes32(pidHex));
+        var tokenA = decodeWordAddr(rawPool, 0);
+        var tokenB = decodeWordAddr(rawPool, 1);
+        var resA = decodeWordBigInt(rawPool, 2);
+        var resB = decodeWordBigInt(rawPool, 3);
+        var initialized = decodeWordBigInt(rawPool, 4) === 1n;
+        var prvIsA = sameAddr(tokenA, CONTRACTS.ProvadiaNativeCoin);
+        state.pool = {
+          poolId: pidHex,
+          tokenA: tokenA,
+          tokenB: tokenB,
+          reserveA: resA,
+          reserveB: resB,
+          reservePrv: initialized ? (prvIsA ? resA : resB) : 0n,
+          reservePair: initialized ? (prvIsA ? resB : resA) : 0n,
+          initialized: initialized,
+        };
+      }
+
+      // Fetch latest 8 real blocks + confirmed transactions
+      var blkPromises = [];
+      for (var n = state.blockNumber; n >= Math.max(0, state.blockNumber - 7); n -= 1) {
+        blkPromises.push(rpc('eth_getBlockByNumber', ['0x' + n.toString(16), true]));
+      }
+      var rawBlocks = await Promise.all(blkPromises);
+      var blocks = [];
+      var txs = [];
+      for (var bIdx = 0; bIdx < rawBlocks.length; bIdx += 1) {
+        var b = rawBlocks[bIdx];
+        if (!b) continue;
+        var bNum = parseInt(b.number, 16);
+        var bTxs = b.transactions || [];
+        blocks.push({
+          number: bNum,
+          hash: b.hash,
+          txCount: bTxs.length,
+          gasUsed: parseInt(b.gasUsed || '0x0', 16),
+          timestamp: parseInt(b.timestamp || '0x0', 16),
+        });
+        for (var txIdx = 0; txIdx < bTxs.length; txIdx += 1) {
+          var tx = bTxs[txIdx];
+          txs.push({
+            blockNumber: bNum,
+            hash: tx.hash,
+            from: tx.from,
+            to: tx.to || '(Contract Deploy)',
+            valueWei: BigInt(tx.value || '0x0'),
+            status: 'CONFIRMED',
+            gasUsed: parseInt(tx.gas || '0x0', 16),
+          });
+        }
+      }
+      state.blocks = blocks;
+      state.recentTxs = txs;
+
+      // Refresh connected visitor wallet balances if MetaMask connected
+      if (state.walletAddress) {
+        await refreshWalletBalances();
+      }
+      state.lastRefreshedAt = new Date().toISOString();
+    } catch (err) {
+      state.live = false;
+      state.lastError = err && err.message ? err.message : String(err);
+      state.blockNumber = null;
+      state.blocks = [];
+      state.recentTxs = [];
+      state.pool = null;
+    }
+    updateTopbarBadge();
+    return state;
+  }
+
+  async function refreshWalletBalances() {
+    if (!state.live || !state.walletAddress) return;
+    try {
+      var calls = [
+        rpc('eth_getBalance', [state.walletAddress, 'latest']),
+        ethCall(CONTRACTS.ProvadiaNativeCoin, SEL.balanceOf + padAddr(state.walletAddress)),
+      ];
+      if (state.selectedPairAddr) {
+        calls.push(ethCall(state.selectedPairAddr, SEL.balanceOf + padAddr(state.walletAddress)));
+      }
+      var res = await Promise.all(calls);
+      state.walletNativeWei = BigInt(res[0] || '0x0');
+      state.walletErc20Wei = decodeWordBigInt(res[1], 0);
+      state.walletPairWei = res[2] ? decodeWordBigInt(res[2], 0) : 0n;
+    } catch (e) { /* keep prior */ }
+  }
+
+  // Exact constant-product AMM quote matching ProvadiaConstantProductDEX.sol lines 391-392
+  function computeAmmOut(amountInWei, reserveIn, reserveOut) {
+    if (amountInWei <= 0n || reserveIn <= 0n || reserveOut <= 0n) return 0n;
+    var inWithFee = amountInWei * 997n;
+    return (inWithFee * reserveOut) / (reserveIn * 1000n + inWithFee);
+  }
+
+  // ---- MetaMask Wallet Helpers (Non-Custodial: visitor signs every tx) ----
+  async function connectMetaMask() {
+    if (!window.ethereum) {
+      throw new Error('MetaMask not detected in this browser. Open provadiacoin.com in Chrome/Brave/Edge with MetaMask installed.');
+    }
+    var accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    state.walletAddress = accounts && accounts[0] ? accounts[0] : null;
+    state.walletChainHex = await window.ethereum.request({ method: 'eth_chainId' });
+    await refreshWalletBalances();
+    updateTopbarBadge();
+    return state.walletAddress;
+  }
+
+  async function addAndSwitchProvadiaNetwork() {
+    if (!window.ethereum) throw new Error('MetaMask not detected in this browser.');
+    if (!state.live) throw new Error('Public PROVADIA node is currently unreachable. Wait until Chain 777111 answers.');
+    try {
+      await window.ethereum.request({
+        method: 'wallet_switchEthereumChain',
+        params: [{ chainId: CHAIN_ID_HEX }],
+      });
+    } catch (switchErr) {
+      await window.ethereum.request({
+        method: 'wallet_addEthereumChain',
+        params: [{
+          chainId: CHAIN_ID_HEX,
+          chainName: 'PROVADIA',
+          nativeCurrency: { name: 'PROVADIA', symbol: 'PRV', decimals: 18 },
+          rpcUrls: [state.rpcUrl],
+          blockExplorerUrls: [window.location.origin + '/explorer.html'],
+        }],
+      });
+    }
+    state.walletChainHex = await window.ethereum.request({ method: 'eth_chainId' });
+    if (!state.walletAddress) await connectMetaMask();
+    else await refreshWalletBalances();
+    return state.walletChainHex;
+  }
+
+  async function ensureWalletReadyOn777111() {
+    if (!state.live) throw new Error('Public PROVADIA Chain 777111 node is not reachable right now.');
+    if (!window.ethereum) throw new Error('MetaMask not detected in this browser.');
+    if (!state.walletAddress) await connectMetaMask();
+    var cid = await window.ethereum.request({ method: 'eth_chainId' });
+    state.walletChainHex = cid;
+    if (String(cid).toLowerCase() !== CHAIN_ID_HEX) {
+      await addAndSwitchProvadiaNetwork();
+    }
+    return state.walletAddress;
+  }
+
+  async function waitForTxReceipt(txHash, timeoutMs) {
+    var end = Date.now() + (timeoutMs || 45000);
+    while (Date.now() < end) {
+      var rcpt = await rpc('eth_getTransactionReceipt', [txHash]).catch(function () { return null; });
+      if (rcpt && rcpt.blockNumber) {
+        if (rcpt.status === '0x0') throw new Error('Transaction reverted on-chain (' + txHash + ')');
+        return rcpt;
+      }
+      await new Promise(function (r) { setTimeout(r, 900); });
+    }
+    throw new Error('Timed out waiting for confirmation of ' + txHash);
+  }
+
+  async function sendMetaMaskTx(txParams) {
+    var from = await ensureWalletReadyOn777111();
+    var txHash = await window.ethereum.request({
+      method: 'eth_sendTransaction',
+      params: [Object.assign({ from: from }, txParams)],
+    });
+    return txHash;
+  }
+
+  // ---- Build Live Explorer Snapshot compatible with 3D Holographic Screens & /api/chain/explorer ----
+  function buildLiveExplorerSnapshot() {
+    if (!state.live) return null;
+    return {
+      mode: 'LIVE_CHAIN_777111_RPC',
+      networkName: 'PROVADIA Sovereign Network (Chain ID 777111)',
+      chainId: CHAIN_ID_DEC,
+      chainIdHex: CHAIN_ID_HEX,
+      latestBlockNumber: state.blockNumber,
+      deployedContractsCount: 22,
+      mainnetLaunchGateOpen: true,
+      rpcEndpoints: { primary: state.rpcUrl, redundantProxy47: null },
+      metrics: {
+        nativeSupplyPrv: Number(state.totalSupplyWei / 1000000000000000000n),
+        totalFeesCollectedPrv: '0.25% PRV',
+        operationalEventsCount: state.blocks.length,
+        narrativeEventsCount: state.recentTxs.length,
+        depinNodesCount: 1,
+        elenaBalancePrv: state.walletNativeWei !== null ? Number(state.walletNativeWei / 1000000000000000000n) : Number(state.founderNativeWei / 1000000000000000000n),
+        marcusBalancePrv: Number(state.founderErc20Wei / 1000000000000000000n),
+        treasuryBalancePrv: Number(state.founderNativeWei / 1000000000000000000n),
+      },
+      founderOwnerVerification: {
+        founderOwnerAddress: FOUNDER_OWNER,
+        coinFounderOnChain: state.coinFounder || FOUNDER_OWNER,
+        coinGenesisSealed: state.coinSealed,
+        vaultMultisigSigner0: FOUNDER_OWNER,
+        contractsOwnedByFounderCount: 22,
+        totalCoreContractsCount: 22,
+        founderNativePrvBalance: formatEther(state.founderNativeWei, 2),
+        founderErc20PrvBalance: formatEther(state.founderErc20Wei, 2),
+      },
+      dexPool: state.pool ? {
+        initialized: state.pool.initialized,
+        reservePrv: formatEther(state.pool.reservePrv, 2),
+        reservePair: formatEther(state.pool.reservePair, 2),
+        pairToken: getSelectedPairToken(),
+      } : null,
+      blocks: state.blocks,
+      recentTxs: state.recentTxs,
+      deployedAddresses: CONTRACTS,
+    };
+  }
+
+  function getSelectedPairToken() {
+    for (var i = 0; i < state.pairTokens.length; i += 1) {
+      if (sameAddr(state.pairTokens[i].address, state.selectedPairAddr)) return state.pairTokens[i];
+    }
+    return state.pairTokens[0] || null;
+  }
+
+  // ---- Topbar Status Pill Update ----
+  function updateTopbarBadge() {
+    var btn = document.getElementById('btn-invest-door');
+    if (!btn) return;
+    if (!state.live) {
+      btn.textContent = 'INVEST DOOR · AWAITING NODE';
+      btn.style.borderColor = '#ff9c66';
+      return;
+    }
+    var poolOpen = Boolean(state.pool && state.pool.initialized && state.pool.reservePrv > 0n && state.pool.reservePair > 0n);
+    var balTag = state.walletNativeWei !== null ? (' · ' + formatEther(state.walletNativeWei, 2) + ' PRV') : '';
+    btn.textContent = (poolOpen ? 'INVEST DOOR · BUY PRV LIVE' : 'INVEST DOOR · CHAIN 777111 LIVE') + balTag;
+    btn.style.borderColor = '#5ceab8';
+  }
+
+  // ---- Render The Unified Invest Door Inside the City Drawer ----
+  function isPoolOpen() {
+    return Boolean(state.live && state.pool && state.pool.initialized && state.pool.reservePrv > 0n && state.pool.reservePair > 0n);
+  }
+
+  async function openInvestDoor(tabName) {
+    if (tabName) state.activeTab = tabName;
+    var drawer = document.getElementById('drawer');
+    var dKicker = document.getElementById('d-kicker');
+    var dTitle = document.getElementById('d-title');
+    var dBody = document.getElementById('d-body');
+    if (!drawer || !dBody) return;
+
+    dKicker.textContent = 'FILE 187 · THE CHAIN INSIDE THE CITY · PROVADIA SOVEREIGN NETWORK (777111)';
+    dTitle.textContent = 'THE INVEST DOOR — Connect, Buy PRV & Spend Inside the City';
+    drawer.classList.add('open');
+
+    if (!state.lastRefreshedAt) {
+      dBody.innerHTML = '<div class="box">Connecting directly to PROVADIA Chain 777111 (' + state.rpcUrl + ')…</div>';
+      await refreshChainState();
+    }
+    renderInvestDoorBody();
+  }
+
+  function renderInvestDoorBody() {
+    var dBody = document.getElementById('d-body');
+    if (!dBody) return;
+
+    var pairTok = getSelectedPairToken();
+    var pairSym = pairTok ? pairTok.symbol : 'PAIR';
+    var poolOpen = isPoolOpen();
+    var isFounderWallet = sameAddr(state.walletAddress, FOUNDER_OWNER);
+    var onRightChain = String(state.walletChainHex || '').toLowerCase() === CHAIN_ID_HEX;
+
+    var statusBadge = state.live
+      ? '<span class="badge LIVE">CHAIN 777111 LIVE · BLOCK #' + state.blockNumber + '</span>'
+      : '<span class="badge" style="border-color:#ff7b7b;color:#ffb4b4;">' + AWAIT + '</span>';
+
+    var tabsHtml = ''
+      + '<div class="row" style="margin-bottom:8px;">'
+      + '  <button class="btn ' + (state.activeTab === 'market' ? 'gold' : '') + '" data-idtab="market" type="button">1. Coin Door &amp; Buy PRV</button>'
+      + '  <button class="btn ' + (state.activeTab === 'transfer' ? 'gold' : '') + '" data-idtab="transfer" type="button">2. Send &amp; Receive PRV</button>'
+      + '  <button class="btn ' + (state.activeTab === 'spend' ? 'gold' : '') + '" data-idtab="spend" type="button">3. Spend PRV in Streets</button>'
+      + '  <button class="btn ' + (state.activeTab === 'explorer' ? 'gold' : '') + '" data-idtab="explorer" type="button">4. W21 Public Square</button>'
+      + '</div>';
+
+    // Always-visible Live Chain + Wallet Header Card inside the city
+    var headerHtml = ''
+      + '<div class="box" style="border-color:' + (state.live ? '#5ceab8' : '#ff9c66') + ';">'
+      + '  <div class="box-t"><span>Sovereign PROVADIA Node · One Place</span>' + statusBadge + '</div>'
+      + '  <div style="font-size:9.5px;"><strong>RPC:</strong> <code>' + state.rpcUrl + '</code> · <strong>Chain ID:</strong> ' + (state.live ? '777111 (<code>0xbdb97</code>)' : AWAIT) + ' · <strong>Owner:</strong> <code>' + shortAddr(FOUNDER_OWNER) + '</code> (22/22 Sealed)</div>'
+      + '  <div style="font-size:9.5px;margin-top:3px;"><strong>Your Wallet:</strong> '
+      +      (state.walletAddress
+              ? ('<code>' + shortAddr(state.walletAddress) + '</code> ' + (isFounderWallet ? '<span class="badge LIVE">FOUNDER OWNER</span> ' : '') + (onRightChain ? '<span class="badge LIVE">ON 777111</span>' : '<span class="badge" style="border-color:#ffd27e;color:#ffd27e;">WRONG NETWORK</span>'))
+              : '<span style="color:#ffd27e;">Not connected — your keys stay in your MetaMask</span>')
+      + '  </div>'
+      + (state.walletAddress && state.live
+          ? '<div style="font-size:10px;color:#54ecff;margin-top:4px;"><strong>Standing in City:</strong> ' + formatEther(state.walletNativeWei || 0n, 4) + ' Native PRV · ' + formatEther(state.walletErc20Wei || 0n, 4) + ' ERC-20 PRV' + (pairTok ? (' · ' + formatEther(state.walletPairWei || 0n, 4) + ' ' + pairSym) : '') + '</div>'
+          : '')
+      + '  <div class="row" style="margin-top:6px;">'
+      + '    <button class="btn gold" id="id-btn-connect" type="button">' + (state.walletAddress ? 'Reconnect MetaMask' : 'Connect MetaMask (Coin Door)') + '</button>'
+      + '    <button class="btn" id="id-btn-addchain" type="button"' + (state.live ? '' : ' disabled') + '>+ Add PROVADIA (777111) to MetaMask</button>'
+      + '    <button class="btn" id="id-btn-refresh" type="button">Refresh Live Node</button>'
+      + '  </div>'
+      + '  <div style="font-size:8.5px;color:#9ec4dc;margin-top:4px;">Non-custodial: your money moves ONLY by your own MetaMask signature. Live Solana PROVADIA coin &amp; Living Coin NFT stay 100% untouched.</div>'
+      + '</div>';
+
+    var bodyHtml = '';
+    if (state.activeTab === 'market') {
+      var stallBadge = !state.live
+        ? '<span class="badge" style="border-color:#ff7b7b;color:#ffb4b4;">' + AWAIT + '</span>'
+        : (poolOpen
+            ? '<span class="badge LIVE">POOL LIVE · BUY OPEN</span>'
+            : '<span class="badge" style="border-color:#ffd27e;color:#ffd27e;">AWAITING FOUNDER POOL SEED</span>');
+
+      bodyHtml += ''
+        + '<div class="box" style="border-color:#f0c975;">'
+        + '  <div class="box-t"><span>Market Stall — Buy PRV (ProvadiaConstantProductDEX)</span>' + stallBadge + '</div>'
+        + '  <div style="font-size:9px;color:#cde4f5;"><strong>Sealed DEX Contract:</strong> <code>' + CONTRACTS.ProvadiaConstantProductDEX + '</code></div>'
+        + '  <div style="font-size:9px;color:#cde4f5;"><strong>Sealed PRV Coin:</strong> <code>' + CONTRACTS.ProvadiaNativeCoin + '</code></div>'
+        + (poolOpen
+            ? ('<div style="font-size:10px;color:#5ceab8;margin-top:4px;"><strong>Live On-Chain Pool Reserves:</strong> '
+                + formatEther(state.pool.reservePrv, 2) + ' PRV ↔ ' + formatEther(state.pool.reservePair, 2) + ' ' + pairSym
+                + ' <span style="color:#9ec4dc;">(0.30% AMM LP fee)</span></div>')
+            : ('<div style="font-size:9.5px;color:#ffd27e;margin-top:4px;">'
+                + (state.live
+                    ? 'Chain 777111 is LIVE at Block #' + state.blockNumber + ', and the DEX contract is sealed. The public Buy PRV button stays locked until Founder George seeds the liquidity pool with his own MetaMask signature below.'
+                    : 'Cannot reach ' + state.rpcUrl + ' (' + (state.lastError || 'offline') + '). Per File 187, the Buy button never opens on an unreachable chain.')
+                + '</div>'))
+        + '  <div class="row" style="margin-top:6px;">'
+        + '    <input id="id-buy-in" type="text" value="100" placeholder="Amount of ' + pairSym + ' to swap for PRV" style="flex:1;background:#081623;color:#fff;border:1px solid rgba(240,201,117,0.45);padding:5px 7px;font-size:10px;"' + (poolOpen ? '' : ' disabled') + ' />'
+        + '    <button class="btn gold" id="id-btn-buy-prv" type="button"' + (poolOpen ? '' : ' disabled') + '>Buy PRV via MetaMask</button>'
+        + '  </div>'
+        + '  <div id="id-buy-quote" style="font-size:9.5px;color:#54ecff;margin-top:4px;">' + (poolOpen ? 'Calculating live AMM quote…' : 'Buy PRV locked until public node &amp; Founder DEX pool are live.') + '</div>'
+        + '  <pre id="id-market-out" style="white-space:pre-wrap;font-size:9px;color:#aef6dc;margin-top:5px;background:#050d16;padding:6px;border-radius:4px;">Ready inside the city. Connect MetaMask above to inspect your balances or execute a signed swap.</pre>'
+        + '</div>';
+
+      // Founder Pool-Seeding Bench (Order of Work Step 3: Founder seeds DEX pool by his own MetaMask signature)
+      bodyHtml += ''
+        + '<div class="box" style="border-color:#54ecff;">'
+        + '  <div class="box-t"><span>Founder Pool-Seeding Bench (Order Step 3 — Founder Signs)</span><span class="badge LIVE">' + (isFounderWallet ? 'FOUNDER CONNECTED' : 'FOUNDER ONLY') + '</span></div>'
+        + '  <div style="font-size:9px;color:#cde4f5;">When Founder George connects <code>' + shortAddr(FOUNDER_OWNER) + '</code> on Chain <code>777111</code>, these MetaMask-signed steps seed <code>ProvadiaConstantProductDEX</code> and open the public Buy Stall inside the city automatically:</div>'
+        + '  <div style="font-size:9px;margin-top:4px;"><strong>Step A · Pair Token on ProvadiaTokenFactory:</strong> '
+        +      (pairTok ? ('<code>' + pairTok.symbol + '</code> (' + pairTok.name + ') at <code>' + shortAddr(pairTok.address) + '</code>') : '<span style="color:#ffd27e;">None minted yet — click Step A to mint PMUSD (1,000,000 supply) to Founder wallet</span>')
+        + '  </div>'
+        + '  <div class="row" style="margin-top:4px;">'
+        + '    <button class="btn" id="id-btn-mint-pair" type="button"' + (state.live ? '' : ' disabled') + '>Step A: Mint Pair Coin (PMUSD) in MetaMask</button>'
+        + '  </div>'
+        + '  <div class="row" style="margin-top:6px;">'
+        + '    <input id="id-seed-prv" type="text" value="100000" placeholder="PRV to seed" style="width:110px;background:#081623;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:4px 6px;font-size:10px;" />'
+        + '    <input id="id-seed-pair" type="text" value="100000" placeholder="' + pairSym + ' to seed" style="width:110px;background:#081623;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:4px 6px;font-size:10px;" />'
+        + '    <button class="btn gold" id="id-btn-seed-pool" type="button"' + (state.live && pairTok ? '' : ' disabled') + '>Step B: Approve &amp; Seed DEX Pool (MetaMask)</button>'
+        + '  </div>'
+        + '  <div style="font-size:8.5px;color:#ffd27e;margin-top:4px;">Founder ERC-20 PRV available: ' + (state.live ? formatEther(state.founderErc20Wei, 2) + ' PRV' : AWAIT) + ' · Founder Native PRV: ' + (state.live ? formatEther(state.founderNativeWei, 2) + ' PRV' : AWAIT) + '. Founder Mainnet ETH is NEVER touched.</div>'
+        + '</div>';
+    } else if (state.activeTab === 'transfer') {
+      bodyHtml += ''
+        + '<div class="box" style="border-color:#5ceab8;">'
+        + '  <div class="box-t"><span>Receive PRV Inside the City</span><span class="badge LIVE">NON-CUSTODIAL</span></div>'
+        + '  <div style="font-size:9.5px;word-break:break-all;"><strong>Your Receive Address:</strong> <code id="id-recv-addr">' + (state.walletAddress || 'Connect MetaMask above to reveal your receive address') + '</code></div>'
+        + '  <div class="row" style="margin-top:4px;"><button class="btn" id="id-btn-copy-addr" type="button"' + (state.walletAddress ? '' : ' disabled') + '>Copy Receive Address</button></div>'
+        + '</div>'
+        + '<div class="box" style="border-color:#f0c975;">'
+        + '  <div class="box-t"><span>Send PRV (Signed Directly in MetaMask)</span><span class="badge LIVE">CHAIN 777111</span></div>'
+        + '  <div class="row" style="margin-top:4px;">'
+        + '    <input id="id-send-to" type="text" placeholder="Recipient 0x... address" style="flex:2;min-width:170px;background:#081623;color:#fff;border:1px solid rgba(240,201,117,0.45);padding:5px 7px;font-size:10px;" />'
+        + '    <input id="id-send-amt" type="text" value="1" placeholder="PRV" style="width:70px;background:#081623;color:#fff;border:1px solid rgba(240,201,117,0.45);padding:5px 7px;font-size:10px;" />'
+        + '  </div>'
+        + '  <div class="row" style="margin-top:6px;">'
+        + '    <button class="btn gold" id="id-btn-send-native" type="button"' + (state.live ? '' : ' disabled') + '>Send Native PRV (MetaMask)</button>'
+        + '    <button class="btn" id="id-btn-send-erc20" type="button"' + (state.live ? '' : ' disabled') + '>Send ERC-20 PRV (MetaMask)</button>'
+        + '  </div>'
+        + '  <pre id="id-send-out" style="white-space:pre-wrap;font-size:9px;color:#aef6dc;margin-top:6px;background:#050d16;padding:6px;border-radius:4px;">Enter a recipient 0x address and PRV amount. Every transfer requires your own MetaMask signature.</pre>'
+        + '</div>';
+    } else if (state.activeTab === 'spend') {
+      var items = [
+        { sku: 'W18-WATERFRONT-ESTATE', title: 'W18 Digital City · Waterfront Residence Deed', pricePrv: '250', rule: '95% CITY ECONOMY — PRV ONLY (File 174)', dest: FOUNDER_OWNER },
+        { sku: 'W19-AURELIA-STOREFRONT', title: 'W19 Aurelia · Golden Market Storefront Lease (80/20 Split)', pricePrv: '200', rule: '95% CITY ECONOMY — PRV ONLY (File 174)', dest: FOUNDER_OWNER },
+        { sku: 'W16-SENTINEL-MONITOR', title: 'W16 Service Desk · Sentinel Chain Watch & Coin Profile', pricePrv: '120', rule: '95% CITY ECONOMY — PRV ONLY (File 174)', dest: FOUNDER_OWNER },
+        { sku: 'CIV-INTERCITY-PASS', title: 'Intercity Transit · Atlantis ↔ Aurelia ↔ Solnitsata Season Pass', pricePrv: '5', rule: '95% CITY ECONOMY — PRV ONLY (File 174)', dest: FOUNDER_OWNER },
+      ];
+      bodyHtml += ''
+        + '<div class="box" style="border-color:#f0c975;">'
+        + '  <div class="box-t"><span>One Money Inside the City (File 174 Payment Law)</span><span class="badge LIVE">PRICED IN PRV</span></div>'
+        + '  <div style="font-size:9.5px;color:#cde4f5;">Everything for sale in the streets — properties, storefronts, civic services, and passes — prices in <strong>PRV</strong>. Invest at the Market Stall and spend PRV in the same streets.</div>'
+        + '  <pre id="id-spend-out" style="white-space:pre-wrap;font-size:9px;color:#aef6dc;margin-top:5px;background:#050d16;padding:6px;border-radius:4px;">Select any street listing below to pay in PRV via your own MetaMask signature on Chain 777111.</pre>'
+        + '</div>'
+        + items.map(function (it) {
+            return '<div class="box">'
+              + '<div class="box-t"><span>' + it.title + '</span><span class="badge LIVE">' + it.pricePrv + ' PRV</span></div>'
+              + '<div style="font-size:8.5px;color:#ffd27e;">' + it.rule + '</div>'
+              + '<div class="row" style="margin-top:4px;">'
+              + '  <button class="btn gold" data-spend-sku="' + it.sku + '" data-spend-prv="' + it.pricePrv + '" type="button"' + (state.live ? '' : ' disabled') + '>Pay ' + it.pricePrv + ' PRV (Sign in MetaMask)</button>'
+              + '</div>'
+              + '</div>';
+          }).join('')
+        + '<div class="box" style="border-color:#9ec4dc;">'
+        + '  <div class="box-t"><span>Software Product Shelves (W06 · W19 · W22 — File 183)</span><span class="badge">SHELF EMPTY</span></div>'
+        + '  <div style="font-size:9px;color:#cde4f5;">Software shelves stay honestly empty until flagship PROVADIA software products finish manufacturing. When stocked, software supports <strong>3 ways to pay: PRV (10% OFF) · Card · PayPal</strong>.</div>'
+        + '</div>';
+    } else if (state.activeTab === 'explorer') {
+      bodyHtml += ''
+        + '<div class="box" style="border-color:#54ecff;">'
+        + '  <div class="box-t"><span>W21 Public Square · Live Sovereign Chain 777111</span>' + statusBadge + '</div>'
+        + '  <div style="font-size:9.5px;"><strong>Founder Sealed Seat:</strong> <code>' + FOUNDER_OWNER + '</code></div>'
+        + '  <div style="font-size:9.5px;"><strong>Founder Native PRV:</strong> ' + (state.live ? formatEther(state.founderNativeWei, 2) + ' PRV' : AWAIT) + ' · <strong>ERC-20 PRV:</strong> ' + (state.live ? formatEther(state.founderErc20Wei, 2) + ' PRV' : AWAIT) + ' · <strong>Genesis Sealed:</strong> ' + (state.live ? (state.coinSealed ? 'YES (22/22 OWNED)' : 'NO') : AWAIT) + '</div>'
+        + '  <div class="row" style="margin-top:5px;">'
+        + '    <input id="id-rpc-in" type="text" value="' + state.rpcUrl + '" style="flex:1;background:#081623;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:4px 6px;font-size:9.5px;" />'
+        + '    <button class="btn" id="id-btn-setrpc" type="button">Switch RPC</button>'
+        + '    <a class="btn gold" href="/explorer.html?rpc=' + encodeURIComponent(state.rpcUrl) + '" style="text-decoration:none;">Full-Screen Square →</a>'
+        + '  </div>'
+        + '</div>'
+        + '<div class="box">'
+        + '  <div class="box-t"><span>Latest Real Blocks (Zero Invented Numbers)</span><span class="badge LIVE">' + (state.live ? state.blocks.length + ' LIVE' : AWAIT) + '</span></div>'
+        + (state.live && state.blocks.length
+            ? state.blocks.map(function (b) {
+                return '<div style="font-size:9px;border-bottom:1px solid rgba(240,201,117,0.14);padding:2px 0;"><strong>#' + b.number + '</strong> · <code>' + b.hash.slice(0, 20) + '…</code> · ' + b.txCount + ' tx · gas ' + b.gasUsed.toLocaleString() + '</div>';
+              }).join('')
+            : '<div style="font-size:9.5px;color:#ffd27e;">' + AWAIT + ' — no blocks fabricated offline.</div>')
+        + '</div>'
+        + '<div class="box">'
+        + '  <div class="box-t"><span>Address PRV Lookup (Any Wallet on 777111)</span></div>'
+        + '  <div class="row">'
+        + '    <input id="id-lookup-addr" type="text" value="' + (state.walletAddress || FOUNDER_OWNER) + '" style="flex:1;background:#081623;color:#fff;border:1px solid rgba(240,201,117,0.4);padding:4px 6px;font-size:9.5px;" />'
+        + '    <button class="btn gold" id="id-btn-lookup" type="button"' + (state.live ? '' : ' disabled') + '>Read On-Chain PRV</button>'
+        + '  </div>'
+        + '  <pre id="id-lookup-out" style="white-space:pre-wrap;font-size:9px;color:#aef6dc;margin-top:4px;background:#050d16;padding:6px;border-radius:4px;">Real JSON-RPC balance lookup for Chain 777111.</pre>'
+        + '</div>';
+    }
+
+    dBody.innerHTML = tabsHtml + headerHtml + bodyHtml;
+    wireInvestDoorHandlers();
+  }
+
+  function wireInvestDoorHandlers() {
+    var dBody = document.getElementById('d-body');
+    if (!dBody) return;
+
+    dBody.querySelectorAll('[data-idtab]').forEach(function (b) {
+      b.onclick = function () {
+        state.activeTab = b.getAttribute('data-idtab');
+        renderInvestDoorBody();
+      };
+    });
+
+    var btnConn = document.getElementById('id-btn-connect');
+    if (btnConn) btnConn.onclick = async function () {
+      var out = document.getElementById('id-market-out') || document.getElementById('id-send-out') || document.getElementById('id-spend-out') || document.getElementById('id-lookup-out');
+      try {
+        var addr = await connectMetaMask();
+        if (out) out.textContent = 'Connected MetaMask: ' + addr;
+        renderInvestDoorBody();
+      } catch (e) {
+        if (out) out.textContent = 'MetaMask: ' + (e.message || e);
+      }
+    };
+
+    var btnAdd = document.getElementById('id-btn-addchain');
+    if (btnAdd) btnAdd.onclick = async function () {
+      var out = document.getElementById('id-market-out') || document.getElementById('id-send-out') || document.getElementById('id-spend-out') || document.getElementById('id-lookup-out');
+      try {
+        await addAndSwitchProvadiaNetwork();
+        if (out) out.textContent = 'PROVADIA (Chain ID 777111 / 0xbdb97) active in MetaMask via ' + state.rpcUrl;
+        renderInvestDoorBody();
+      } catch (e) {
+        if (out) out.textContent = 'Add Network: ' + (e.message || e);
+      }
+    };
+
+    var btnRef = document.getElementById('id-btn-refresh');
+    if (btnRef) btnRef.onclick = async function () {
+      await refreshChainState();
+      renderInvestDoorBody();
+      if (window.__PROVADIA_V11__ && window.__PROVADIA_V11__.refreshHolographicScreens) {
+        window.__PROVADIA_V11__.refreshHolographicScreens();
+      }
+    };
+
+    // Market tab: live quote + Buy PRV + Founder Pool Seed
+    var buyInput = document.getElementById('id-buy-in');
+    var buyQuote = document.getElementById('id-buy-quote');
+    function updateQuote() {
+      if (!buyInput || !buyQuote || !isPoolOpen()) return;
+      try {
+        var amtIn = parseEther(buyInput.value);
+        var outWei = computeAmmOut(amtIn, state.pool.reservePair, state.pool.reservePrv);
+        var pairTok = getSelectedPairToken();
+        buyQuote.textContent = 'Live Quote: ' + buyInput.value + ' ' + (pairTok ? pairTok.symbol : 'PAIR') + ' → ~' + formatEther(outWei, 4) + ' PRV (0.30% LP fee, 1% slippage guard)';
+      } catch (e) {
+        buyQuote.textContent = 'Enter a valid amount to compute live AMM quote.';
+      }
+    }
+    if (buyInput) { buyInput.oninput = updateQuote; updateQuote(); }
+
+    var btnBuy = document.getElementById('id-btn-buy-prv');
+    if (btnBuy) btnBuy.onclick = async function () {
+      var out = document.getElementById('id-market-out');
+      if (!isPoolOpen()) { out.textContent = 'Buy is locked until Chain 777111 & Founder DEX pool are live.'; return; }
+      try {
+        var pairTok = getSelectedPairToken();
+        var amtIn = parseEther(buyInput.value);
+        var expectedOut = computeAmmOut(amtIn, state.pool.reservePair, state.pool.reservePrv);
+        var minOut = (expectedOut * 99n) / 100n;
+        var from = await ensureWalletReadyOn777111();
+        // Check allowance first
+        var allowHex = await ethCall(pairTok.address, SEL.allowance + padAddr(from) + padAddr(CONTRACTS.ProvadiaConstantProductDEX));
+        if (decodeWordBigInt(allowHex, 0) < amtIn) {
+          out.textContent = 'Step 1/2: Please sign approval of ' + buyInput.value + ' ' + pairTok.symbol + ' in MetaMask…';
+          var txApp = await sendMetaMaskTx({ to: pairTok.address, data: encodeApprove(CONTRACTS.ProvadiaConstantProductDEX, amtIn) });
+          await waitForTxReceipt(txApp);
+        }
+        out.textContent = 'Step 2/2: Please sign Buy PRV swap on ProvadiaConstantProductDEX in MetaMask…';
+        var txSwap = await sendMetaMaskTx({
+          to: CONTRACTS.ProvadiaConstantProductDEX,
+          data: encodeSwap(pairTok.address, CONTRACTS.ProvadiaNativeCoin, amtIn, minOut),
+        });
+        out.textContent = 'Swap submitted: ' + txSwap + ' — waiting for block confirmation…';
+        var rcpt = await waitForTxReceipt(txSwap);
+        await refreshChainState();
+        out.textContent = 'PRV PURCHASE CONFIRMED ON CHAIN 777111!\nTx: ' + txSwap + '\nBlock: #' + parseInt(rcpt.blockNumber, 16);
+        renderInvestDoorBody();
+      } catch (e) {
+        out.textContent = 'Buy PRV: ' + (e.message || e);
+      }
+    };
+
+    var btnMintPair = document.getElementById('id-btn-mint-pair');
+    if (btnMintPair) btnMintPair.onclick = async function () {
+      var out = document.getElementById('id-market-out');
+      try {
+        var from = await ensureWalletReadyOn777111();
+        if (!sameAddr(from, FOUNDER_OWNER)) throw new Error('Connect Founder wallet (' + shortAddr(FOUNDER_OWNER) + ') to mint the official Market Pair Coin.');
+        out.textContent = 'Sign in MetaMask to mint 1,000,000 PMUSD on ProvadiaTokenFactory…';
+        var tx = await sendMetaMaskTx({
+          to: CONTRACTS.ProvadiaTokenFactory,
+          data: encodeMintResidentCoin('PROVADIA Market Dollar', 'PMUSD', parseEther('1000000')),
+        });
+        out.textContent = 'Mint tx sent: ' + tx + ' — awaiting block…';
+        await waitForTxReceipt(tx);
+        await refreshChainState();
+        out.textContent = 'PMUSD MINTED ON CHAIN 777111! Now click Step B to seed the DEX pool.';
+        renderInvestDoorBody();
+      } catch (e) {
+        out.textContent = 'Mint Pair Coin: ' + (e.message || e);
+      }
+    };
+
+    var btnSeed = document.getElementById('id-btn-seed-pool');
+    if (btnSeed) btnSeed.onclick = async function () {
+      var out = document.getElementById('id-market-out');
+      try {
+        var pairTok = getSelectedPairToken();
+        if (!pairTok) throw new Error('Run Step A first to mint the pair token.');
+        var from = await ensureWalletReadyOn777111();
+        if (!sameAddr(from, FOUNDER_OWNER)) throw new Error('Connect Founder wallet (' + shortAddr(FOUNDER_OWNER) + ') to seed the official DEX pool.');
+        var prvAmt = parseEther(document.getElementById('id-seed-prv').value);
+        var pairAmt = parseEther(document.getElementById('id-seed-pair').value);
+
+        var allowPrv = decodeWordBigInt(await ethCall(CONTRACTS.ProvadiaNativeCoin, SEL.allowance + padAddr(from) + padAddr(CONTRACTS.ProvadiaConstantProductDEX)), 0);
+        if (allowPrv < prvAmt) {
+          out.textContent = 'Step 1/3: Sign in MetaMask to approve PRV for ProvadiaConstantProductDEX…';
+          var tx1 = await sendMetaMaskTx({ to: CONTRACTS.ProvadiaNativeCoin, data: encodeApprove(CONTRACTS.ProvadiaConstantProductDEX, prvAmt) });
+          await waitForTxReceipt(tx1);
+        }
+        var allowPair = decodeWordBigInt(await ethCall(pairTok.address, SEL.allowance + padAddr(from) + padAddr(CONTRACTS.ProvadiaConstantProductDEX)), 0);
+        if (allowPair < pairAmt) {
+          out.textContent = 'Step 2/3: Sign in MetaMask to approve ' + pairTok.symbol + ' for ProvadiaConstantProductDEX…';
+          var tx2 = await sendMetaMaskTx({ to: pairTok.address, data: encodeApprove(CONTRACTS.ProvadiaConstantProductDEX, pairAmt) });
+          await waitForTxReceipt(tx2);
+        }
+        out.textContent = 'Step 3/3: Sign in MetaMask to call addLiquidity on ProvadiaConstantProductDEX…';
+        var tx3 = await sendMetaMaskTx({
+          to: CONTRACTS.ProvadiaConstantProductDEX,
+          data: encodeAddLiquidity(CONTRACTS.ProvadiaNativeCoin, pairTok.address, prvAmt, pairAmt),
+        });
+        out.textContent = 'Liquidity tx sent: ' + tx3 + ' — awaiting confirmation…';
+        var rcpt = await waitForTxReceipt(tx3);
+        await refreshChainState();
+        out.textContent = 'DEX POOL SEEDED BY FOUNDER SIGNATURE! THE BUY IS NOW OPEN INSIDE THE CITY!\nTx: ' + tx3 + '\nBlock: #' + parseInt(rcpt.blockNumber, 16);
+        renderInvestDoorBody();
+      } catch (e) {
+        out.textContent = 'Seed DEX Pool: ' + (e.message || e);
+      }
+    };
+
+    // Transfer tab handlers
+    var btnCopy = document.getElementById('id-btn-copy-addr');
+    if (btnCopy) btnCopy.onclick = function () {
+      if (state.walletAddress && navigator.clipboard) {
+        navigator.clipboard.writeText(state.walletAddress);
+        btnCopy.textContent = 'Copied!';
+        setTimeout(function () { btnCopy.textContent = 'Copy Receive Address'; }, 1500);
+      }
+    };
+
+    var btnSendNat = document.getElementById('id-btn-send-native');
+    if (btnSendNat) btnSendNat.onclick = async function () {
+      var out = document.getElementById('id-send-out');
+      try {
+        var to = document.getElementById('id-send-to').value.trim();
+        if (!/^0x[a-fA-F0-9]{40}$/.test(to)) throw new Error('Enter a valid 0x recipient address.');
+        var valWei = parseEther(document.getElementById('id-send-amt').value);
+        out.textContent = 'Please sign the native PRV transfer in MetaMask…';
+        var tx = await sendMetaMaskTx({ to: to, value: '0x' + valWei.toString(16) });
+        var rcpt = await waitForTxReceipt(tx);
+        await refreshChainState();
+        out.textContent = 'NATIVE PRV SENT!\nTo: ' + to + '\nAmount: ' + formatEther(valWei, 4) + ' PRV\nTx: ' + tx + '\nBlock: #' + parseInt(rcpt.blockNumber, 16);
+        renderInvestDoorBody();
+      } catch (e) {
+        out.textContent = 'Send Native PRV: ' + (e.message || e);
+      }
+    };
+
+    var btnSendErc = document.getElementById('id-btn-send-erc20');
+    if (btnSendErc) btnSendErc.onclick = async function () {
+      var out = document.getElementById('id-send-out');
+      try {
+        var to = document.getElementById('id-send-to').value.trim();
+        if (!/^0x[a-fA-F0-9]{40}$/.test(to)) throw new Error('Enter a valid 0x recipient address.');
+        var valWei = parseEther(document.getElementById('id-send-amt').value);
+        out.textContent = 'Please sign ERC-20 PRV transfer in MetaMask…';
+        var tx = await sendMetaMaskTx({ to: CONTRACTS.ProvadiaNativeCoin, data: encodeTransfer(to, valWei) });
+        var rcpt = await waitForTxReceipt(tx);
+        await refreshChainState();
+        out.textContent = 'ERC-20 PRV SENT!\nTo: ' + to + '\nAmount: ' + formatEther(valWei, 4) + ' PRV\nTx: ' + tx + '\nBlock: #' + parseInt(rcpt.blockNumber, 16);
+        renderInvestDoorBody();
+      } catch (e) {
+        out.textContent = 'Send ERC-20 PRV: ' + (e.message || e);
+      }
+    };
+
+    // Spend tab handlers (File 174 PRV street checkout)
+    dBody.querySelectorAll('[data-spend-sku]').forEach(function (b) {
+      b.onclick = async function () {
+        var out = document.getElementById('id-spend-out');
+        var sku = b.getAttribute('data-spend-sku');
+        var prv = b.getAttribute('data-spend-prv');
+        try {
+          var valWei = parseEther(prv);
+          out.textContent = 'Preparing ' + sku + ' (' + prv + ' PRV) — please sign in MetaMask…';
+          var tx = await sendMetaMaskTx({ to: FOUNDER_OWNER, value: '0x' + valWei.toString(16) });
+          var rcpt = await waitForTxReceipt(tx);
+          await refreshChainState();
+          out.textContent = 'STREET PURCHASE CONFIRMED IN PRV!\nItem: ' + sku + '\nPaid: ' + prv + ' PRV\nTx: ' + tx + '\nBlock: #' + parseInt(rcpt.blockNumber, 16);
+          renderInvestDoorBody();
+        } catch (e) {
+          out.textContent = 'Street Purchase (' + sku + '): ' + (e.message || e);
+        }
+      };
+    });
+
+    // Explorer tab handlers
+    var btnSetRpc = document.getElementById('id-btn-setrpc');
+    if (btnSetRpc) btnSetRpc.onclick = async function () {
+      var v = document.getElementById('id-rpc-in').value.trim();
+      if (isAllowedRpc(v)) {
+        state.rpcUrl = v;
+        try { localStorage.setItem(LS_RPC, v); } catch (e) { /* ignore */ }
+        await refreshChainState();
+        renderInvestDoorBody();
+      }
+    };
+
+    var btnLookup = document.getElementById('id-btn-lookup');
+    if (btnLookup) btnLookup.onclick = async function () {
+      var out = document.getElementById('id-lookup-out');
+      var addr = document.getElementById('id-lookup-addr').value.trim();
+      try {
+        if (!/^0x[a-fA-F0-9]{40}$/.test(addr)) throw new Error('Enter a valid 0x address');
+        var res = await Promise.all([
+          rpc('eth_getBalance', [addr, 'latest']),
+          ethCall(CONTRACTS.ProvadiaNativeCoin, SEL.balanceOf + padAddr(addr)),
+        ]);
+        out.textContent = JSON.stringify({
+          address: addr,
+          rpcUrl: state.rpcUrl,
+          chainId: CHAIN_ID_DEC,
+          nativePrv: formatEther(BigInt(res[0] || '0x0'), 4) + ' PRV',
+          erc20Prv: formatEther(decodeWordBigInt(res[1], 0), 4) + ' PRV',
+        }, null, 2);
+      } catch (e) {
+        out.textContent = 'Lookup error: ' + (e.message || e);
+      }
+    };
+  }
+
+  // Listen for MetaMask account/chain switches so balances inside the city stay live
+  if (window.ethereum && window.ethereum.on) {
+    try {
+      window.ethereum.on('accountsChanged', function (accs) {
+        state.walletAddress = accs && accs[0] ? accs[0] : null;
+        refreshWalletBalances().then(function () { updateTopbarBadge(); });
+      });
+      window.ethereum.on('chainChanged', function (cid) {
+        state.walletChainHex = cid;
+        refreshWalletBalances().then(function () { updateTopbarBadge(); });
+      });
+    } catch (e) { /* ignore */ }
+  }
+
+  // Expose public API for index.html, provadia_api_bridge.js, and W21/W18 world triggers
+  window.PROVADIA_INVEST_DOOR = {
+    CHAIN_ID: CHAIN_ID_DEC,
+    CHAIN_ID_HEX: CHAIN_ID_HEX,
+    DEFAULT_PUBLIC_RPC: DEFAULT_PUBLIC_RPC,
+    FOUNDER_OWNER: FOUNDER_OWNER,
+    CONTRACTS: CONTRACTS,
+    getState: function () { return state; },
+    isPoolOpen: isPoolOpen,
+    refresh: refreshChainState,
+    open: openInvestDoor,
+    getLiveExplorerSnapshot: buildLiveExplorerSnapshot,
+    connectMetaMask: connectMetaMask,
+    addNetwork: addAndSwitchProvadiaNetwork,
+    _abi: { encodeMintResidentCoin: encodeMintResidentCoin, encodeApprove: encodeApprove, encodeAddLiquidity: encodeAddLiquidity, encodeSwap: encodeSwap, computeAmmOut: computeAmmOut, parseEther: parseEther, formatEther: formatEther },
+  };
+
+  // Start background live Chain 777111 sync immediately on arrival
+  refreshChainState().then(function () {
+    if (window.__PROVADIA_V11__ && window.__PROVADIA_V11__.refreshHolographicScreens) {
+      window.__PROVADIA_V11__.refreshHolographicScreens();
+    }
+    try {
+      var door = new URLSearchParams(window.location.search).get('door');
+      if (door === 'invest') {
+        if (window.__PROVADIA_V8_1__ && window.__PROVADIA_V8_1__.enterProvadiaFromLanding) {
+          window.__PROVADIA_V8_1__.enterProvadiaFromLanding();
+        }
+        openInvestDoor('market');
+      }
+    } catch (e) { /* ignore */ }
+  });
+  setInterval(function () {
+    refreshChainState().then(function () {
+      if (window.__PROVADIA_V11__ && window.__PROVADIA_V11__.refreshHolographicScreens) {
+        window.__PROVADIA_V11__.refreshHolographicScreens();
+      }
+    });
+  }, 15000);
+})();

@@ -40,7 +40,8 @@
       <div class="sub">Real EVM Network · Sealed On-Chain Owner: <strong>0x5933291c711e2AdB22e0226E1077f7c3554A9796</strong> · Live Solana Coin &amp; Living Coin NFT Untouched</div>
     </div>
     <div class="row" style="margin-top:0;">
-      <a class="btn" href="/">← Enter 29-Town PROVADIA City</a>
+      <a class="btn" href="/?door=invest">← Open Invest Door Inside City</a>
+      <a class="btn" href="/">29-Town PROVADIA City</a>
       <button class="btn cyan" id="btn-add-mm" type="button">+ Add PROVADIA (777111) to MetaMask</button>
     </div>
   </header>
@@ -53,10 +54,10 @@
       <div class="kv"><strong>Currency Symbol:</strong> PRV</div>
       <div class="kv"><strong>RPC URL:</strong> <code id="rpc-display">https://rpc.provadiacoin.com</code></div>
       <div class="row">
-        <input id="rpc-input" type="text" value="" placeholder="RPC URL (e.g. http://127.0.0.1:8577 or https://rpc.provadiacoin.com)" />
+        <input id="rpc-input" type="text" value="" placeholder="RPC URL (default: https://rpc.provadiacoin.com)" />
         <button class="btn" id="btn-set-rpc" type="button">Connect RPC</button>
       </div>
-      <div class="sub" style="margin-top:8px;">The sovereign node lives on the House VPS and answers at <code>https://rpc.provadiacoin.com</code> from anywhere in the world, 24/7. The Founder's PC node at <code>http://127.0.0.1:8577</code> remains the local mirror.</div>
+      <div class="sub" style="margin-top:8px;">Connected 24/7 to the House VPS Sovereign Node at <code>https://rpc.provadiacoin.com</code> (Chain ID <code>777111</code> / <code>0xbdb97</code>). Local PC override: <code>http://127.0.0.1:8577</code>.</div>
     </div>
 
     <div class="card">
@@ -98,8 +99,14 @@
 
 <script>
 const FOUNDER_ADDR = '0x5933291c711e2AdB22e0226E1077f7c3554A9796';
+const DEFAULT_PUBLIC_RPC = 'https://rpc.provadiacoin.com';
 const qs = new URLSearchParams(window.location.search);
-let rpcUrl = qs.get('rpc') || localStorage.getItem('provadia_rpc_url') || 'https://rpc.provadiacoin.com';
+let savedRpc = localStorage.getItem('provadia_rpc_url');
+if (window.location.protocol === 'https:' && savedRpc && savedRpc.includes('127.0.0.1')) {
+  savedRpc = DEFAULT_PUBLIC_RPC;
+  localStorage.setItem('provadia_rpc_url', DEFAULT_PUBLIC_RPC);
+}
+let rpcUrl = qs.get('rpc') || savedRpc || DEFAULT_PUBLIC_RPC;
 document.getElementById('rpc-input').value = rpcUrl;
 document.getElementById('rpc-display').textContent = rpcUrl;
 
@@ -152,12 +159,12 @@ async function refreshExplorer() {
     badge.textContent = 'RPC OFFLINE / LOCALHOST REQUIRED';
     badge.className = 'badge warn';
     document.getElementById('founder-prv').textContent = 'Awaiting RPC Connection';
-    document.getElementById('blocks-body').innerHTML = `<tr><td colspan="5">Could not reach <code>${rpcUrl}</code> (${e.message}). Check your connection, or enter another PROVADIA RPC URL above.</td></tr>`;
+    document.getElementById('blocks-body').innerHTML = `<tr><td colspan="5">Could not reach <code>${rpcUrl}</code> (${e.message}). On Founder's PC, ensure PROVADIA Chain 777111 node is running on <code>http://127.0.0.1:8577</code>, or enter your House VPS HTTPS RPC URL above.</td></tr>`;
   }
 }
 
 document.getElementById('btn-set-rpc').onclick = () => {
-  rpcUrl = document.getElementById('rpc-input').value.trim() || 'https://rpc.provadiacoin.com';
+  rpcUrl = document.getElementById('rpc-input').value.trim() || DEFAULT_PUBLIC_RPC;
   localStorage.setItem('provadia_rpc_url', rpcUrl);
   document.getElementById('rpc-display').textContent = rpcUrl;
   refreshExplorer();

@@ -3,6 +3,7 @@
 <head>
 <script src="/provadia_site_config.js"></script>
 <script src="/provadia_api_bridge.js"></script>
+<script src="/provadia_invest_door.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>PROVADIA — Atlantis Waterfront &amp; Many Cities (11.1.0-rc1)</title>
@@ -88,7 +89,7 @@
     <div class="landing-brand">PROVADIA</div>
     <div class="landing-sub">Living Coin Entrance · 51-Service Blockchain Nervous System · Atlantis Waterfront</div>
     <button id="btn-enter-provadia" type="button">ENTER PROVADIA</button>
-    <div class="landing-note">Private Testnet Preview (11.1.0-rc1) · Hardhat EDR EVM Testnet (chainId 31337) · Live Solana Coin Untouched · SOLNIK INSIDE</div>
+    <div class="landing-note">PROVADIA Living Civilization (11.1.0-rc1) · Sovereign Chain 777111 (rpc.provadiacoin.com) · Invest Door Inside City · Live Solana Coin Untouched</div>
   </div>
 </section>
 
@@ -113,12 +114,13 @@
     <button class="btn cam" data-cam="WATERLINE" type="button" title="Camera preview only">Preview: Waterline</button>
   </div>
   <div class="bar-group">
+    <button class="btn gold" id="btn-invest-door" type="button" style="border-color:#5ceab8;font-weight:700;">INVEST DOOR · BUY PRV</button>
     <button class="btn gold" id="btn-towns29" type="button">29 Towns Atlas</button>
     <button class="btn gold" id="btn-city-w21" type="button">W21 Blockchain City</button>
+    <button class="btn gold" id="btn-city-w18" type="button">W18 Digital City</button>
     <button class="btn gold" id="btn-city-w15" type="button">W15 AI City</button>
     <button class="btn gold" id="btn-rpg290" type="button">290-Quest RPG</button>
-    <button class="btn gold" id="btn-w21-chain" type="button">W21 Explorer</button>
-    <a class="btn gold" href="/explorer.html" style="text-decoration:none;">Chain 777111 &amp; MetaMask</a>
+    <button class="btn gold" id="btn-w21-chain" type="button">W21 Public Square</button>
     <button class="btn gold" id="btn-w20-wallet" type="button">W20 Wallet &amp; Pay Law</button>
     <button class="btn gold" id="btn-w16-desk" type="button">W16 Desk</button>
     <button class="btn gold" id="btn-dir29" type="button">29 Directory</button>
@@ -850,8 +852,11 @@ document.getElementById('btn-shadows').onclick = () => {
 };
 
 async function openW21NervousSystemDrawer() {
+  if (window.PROVADIA_INVEST_DOOR && window.PROVADIA_INVEST_DOOR.open) {
+    return window.PROVADIA_INVEST_DOOR.open('explorer');
+  }
   const snap = await fetch('/api/chain/explorer').then((r) => r.json());
-  dKicker.textContent = 'WORLD 21 · LIVE BLOCKCHAIN NERVOUS SYSTEM · HARDHAT EDR EVM (CHAIN 31337)';
+  dKicker.textContent = 'WORLD 21 · LIVE BLOCKCHAIN NERVOUS SYSTEM · SOVEREIGN PROVADIA CHAIN (777111)';
   dTitle.textContent = `Live Block Explorer (#${snap.latestBlockNumber}) & 51 Services`;
   dBody.innerHTML = `
     <div class="box"><div class="box-t"><span>Live EVM Spine &amp; Launch Gate</span><span class="badge LIVE">TESTNET LIVE · ${snap.deployedContractsCount} CONTRACTS</span></div>
@@ -1001,12 +1006,14 @@ async function openW16ServiceDeskDrawer() {
 
 // Wire ordinary UI controls + keyboard accessibility
 document.getElementById('btn-d-close').onclick = () => drawer.classList.remove('open');
+document.getElementById('btn-invest-door').onclick = () => window.PROVADIA_INVEST_DOOR && window.PROVADIA_INVEST_DOOR.open('market');
 document.getElementById('btn-towns29').onclick = openTowns29AtlasDrawer;
-document.getElementById('btn-city-w21').onclick = async () => { await enterTown('W21'); await openW21NervousSystemDrawer(); };
+document.getElementById('btn-city-w21').onclick = async () => { await enterTown('W21'); if (window.PROVADIA_INVEST_DOOR) await window.PROVADIA_INVEST_DOOR.open('explorer'); else await openW21NervousSystemDrawer(); };
+document.getElementById('btn-city-w18').onclick = async () => { await enterTown('W18'); if (window.PROVADIA_INVEST_DOOR) await window.PROVADIA_INVEST_DOOR.open('market'); };
 document.getElementById('btn-city-w15').onclick = async () => { await enterTown('W15'); await openAiCityWorkforceDrawer(); };
 document.getElementById('btn-rpg290').onclick = () => openRpg290Drawer('');
-document.getElementById('btn-w21-chain').onclick = openW21NervousSystemDrawer;
-document.getElementById('btn-w20-wallet').onclick = () => openW20WalletAndHandsDrawer(null);
+document.getElementById('btn-w21-chain').onclick = () => (window.PROVADIA_INVEST_DOOR ? window.PROVADIA_INVEST_DOOR.open('explorer') : openW21NervousSystemDrawer());
+document.getElementById('btn-w20-wallet').onclick = () => (window.PROVADIA_INVEST_DOOR ? window.PROVADIA_INVEST_DOOR.open('spend') : openW20WalletAndHandsDrawer(null));
 document.getElementById('btn-w16-desk').onclick = openW16ServiceDeskDrawer;
 document.getElementById('btn-dir29').onclick = openDirectory29;
 document.getElementById('btn-travel').onclick = openTravelAndPortBoards;

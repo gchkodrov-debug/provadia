@@ -223,6 +223,17 @@
       }, 200, mode));
     }
     if (method === 'GET' && p === '/api/chain/explorer') {
+      var door = window.PROVADIA_INVEST_DOOR;
+      if (door && door.getLiveExplorerSnapshot) {
+        var liveSnap = door.getLiveExplorerSnapshot();
+        if (liveSnap) return Promise.resolve(respond(liveSnap, 200, 'LIVE_CHAIN_777111_RPC'));
+        if (door.refresh) {
+          return door.refresh().then(function () {
+            var snap2 = door.getLiveExplorerSnapshot();
+            return respond(snap2 || offlineChainSnapshot(mode), 200, snap2 ? 'LIVE_CHAIN_777111_RPC' : mode);
+          });
+        }
+      }
       return Promise.resolve(respond(offlineChainSnapshot(mode), 200, mode));
     }
     if (method === 'POST' && p === '/api/chain/action') {
