@@ -1,0 +1,1054 @@
+{
+  "releaseId": "PROVADIA_GLOBAL_TECH_HOLLYWOOD_GITHUB_v7_0_0_rc1",
+  "generatedAtUtc": "2026-12-11T13:44:23Z",
+  "governingOrders": [
+    "Supplementary Order 03 (Global Tech & Cinematic Infrastructure)",
+    "Supplementary Order 04 (GitHub Engineering Infrastructure)"
+  ],
+  "guardianAttachmentDisclosure": "No external Guardian addendum or JSON file was attached to the prompt or uploaded to Drive; full authoritative Module 32 v3.1.0 JSON, Operation Hollywood v4.1.0-rc1 JSON, and Document Intelligence v8.1.0-rc1 JSON were recovered directly from preserved local EVOLUTION deliveries.",
+  "recoveredSourceDigests": {
+    "module32CatalogV310Sha256": "32e9d192699bf87f3b77773a99900af333d9cae7f5f95f02405837b0090d8614",
+    "operationHollywoodV410Sha256": "8ec4ee6c82ced25723e23d41fc4523de98280b7733eafad997c6f08ef9a1ab2a",
+    "docIntelVectorV810Sha256": "ebd1e0e4d935d4f5f8f1ca547b473f7764dc5ec56d93745e37c16680510810dd",
+    "v5ProviderRegistrySha256": "27bd0aae6e3026542e052f86248fb6a53ab19d2b1c644375004f5cf2085f212a"
+  },
+  "preservedV5ProviderWorkstreamsCount": 32,
+  "summaryCounts": {
+    "ibmTechnologies": 5,
+    "philipsAndPanasonicTechnologies": 3,
+    "module32WorldwideAiTechnologies": 29,
+    "module32Organizations": 23,
+    "module32Regions": 8,
+    "module32PriorityChecks": 13,
+    "hollywoodStudiosAndFoundations": 14,
+    "hollywoodCinematicTechnologies": 18,
+    "hollywoodPermanentDepartments": 9,
+    "qualificationBreakdown": {
+      "registered": 22,
+      "simulated": 18,
+      "locally_verified": 7,
+      "live_verified": 0,
+      "blocked": 8
+    },
+    "liveExternalCallsMade": 0,
+    "totalSpendUsd": 0.0
+  },
+  "ibmWorkPackage": [
+    {
+      "id": "IBM-01-DOCLING",
+      "organization": "IBM Research",
+      "product": "IBM Docling (Document Parsing & Structured Extraction)",
+      "officialSourceUrl": "https://github.com/docling-project/docling",
+      "licenseSpdx": "MIT",
+      "commercialEligible": true,
+      "runtimeMode": "local_only",
+      "qualificationStatus": "registered",
+      "installedOnBench": false,
+      "cityInstitutions": [
+        "W01 Eternal Archive",
+        "W07 Observatory",
+        "W24 Infinite Academy",
+        "W26 Vault of Eternity"
+      ],
+      "fallback": "Verified local EVOLUTION PDF/SymPy/CV document parser (recovered from v8.1.0-rc1: 16/16 checks passed, 0 external uploads).",
+      "blocker": "None for license (MIT); `docling` Python wheel not installed on Python 3.15 bench yet."
+    },
+    {
+      "id": "IBM-02-GRANITE-DOCLING",
+      "organization": "IBM Research",
+      "product": "IBM Granite Docling (258M Vision-Language Document Model)",
+      "officialSourceUrl": "https://huggingface.co/ibm-granite/granite-docling-258M",
+      "licenseSpdx": "Apache-2.0",
+      "commercialEligible": true,
+      "runtimeMode": "local_only",
+      "qualificationStatus": "blocked",
+      "installedOnBench": false,
+      "cityInstitutions": [
+        "W01 Eternal Archive",
+        "W07 Observatory"
+      ],
+      "fallback": "Deterministic local PDF table/formula extractor + OpenCV layout segmentation (`locally_verified`).",
+      "blocker": "`torch`/CUDA modern stack not installed on legacy GT 730 (Driver 474.44); Apache-2.0 commercially eligible."
+    },
+    {
+      "id": "IBM-03-GRANITE-EMBEDDING",
+      "organization": "IBM Research",
+      "product": "IBM Granite Embedding (Multilingual 30M/125M/278M Dense Retrieval)",
+      "officialSourceUrl": "https://huggingface.co/ibm-granite/granite-embedding-107m-multilingual",
+      "licenseSpdx": "Apache-2.0",
+      "commercialEligible": true,
+      "runtimeMode": "local_only",
+      "qualificationStatus": "registered",
+      "installedOnBench": false,
+      "cityInstitutions": [
+        "W01 Eternal Archive",
+        "W10 Intelligence Universe",
+        "W28 Constellation of Minds"
+      ],
+      "fallback": "Deterministic local TF-IDF/BM25 lexical + citation index across Living Brain & all 10 cities.",
+      "blocker": "PyTorch/ONNX Runtime not installed on Python 3.15 bench; Apache-2.0 weights commercially eligible."
+    },
+    {
+      "id": "IBM-04-GRANITE-LLM-GGUF",
+      "organization": "IBM Research",
+      "product": "IBM Granite 3.x / 4.0 Open-Weight Language & Code Models (GGUF Compatible)",
+      "officialSourceUrl": "https://github.com/ibm-granite/granite-3.1-language-models",
+      "licenseSpdx": "Apache-2.0",
+      "commercialEligible": true,
+      "runtimeMode": "local_only",
+      "qualificationStatus": "registered",
+      "installedOnBench": false,
+      "cityInstitutions": [
+        "W06 Software Factory",
+        "W28 Constellation of Minds"
+      ],
+      "fallback": "Verified local `llama.cpp` + `qwen2.5-0.5b-instruct-q4_k_m.gguf` (Apache-2.0, `locally_verified` on i7-6700 CPU).",
+      "blocker": "Weights not downloaded under zero-external-fetch rule; fully compatible with installed `llama.cpp`."
+    },
+    {
+      "id": "IBM-05-QISKIT",
+      "organization": "IBM Quantum",
+      "product": "IBM Qiskit SDK (Classical-Computer Quantum Circuit Educational Simulator)",
+      "officialSourceUrl": "https://github.com/Qiskit/qiskit",
+      "licenseSpdx": "Apache-2.0",
+      "commercialEligible": true,
+      "runtimeMode": "local_only",
+      "qualificationStatus": "registered",
+      "installedOnBench": false,
+      "cityInstitutions": [
+        "W07 Observatory",
+        "W10 Intelligence Universe",
+        "W24 Infinite Academy",
+        "07 CRYSTALLIS"
+      ],
+      "fallback": "Local NumPy/SymPy linear-algebra statevector simulation (strictly educational; zero claim of physical QPU or quantum advantage).",
+      "blocker": "`qiskit` wheel not installed on Python 3.15 bench; IBM Quantum Cloud API disabled by default."
+    }
+  ],
+  "philipsPanasonicWorkPackage": [
+    {
+      "id": "PHP-01-PHILIPS-SOFTWARE-OSS",
+      "organization": "Philips Software",
+      "product": "Philips Open-Source Software Engineering & Interoperability Tools (Public GitHub OSS)",
+      "officialSourceUrl": "https://github.com/philips-software",
+      "licenseSpdx": "MIT / Apache-2.0 (Per-Repository Verification Required)",
+      "commercialEligible": true,
+      "runtimeMode": "local_only",
+      "qualificationStatus": "registered",
+      "cityInstitutions": [
+        "W14 Software Hospital",
+        "W06 Software Factory"
+      ],
+      "fallback": "EVOLUTION local diagnostic & telemetry suite (`locally_verified`).",
+      "blocker": "Individual repo selection required; proprietary clinical/medical Philips systems strictly excluded."
+    },
+    {
+      "id": "PHP-02-SIGNIFY-HUE",
+      "organization": "Philips / Signify Hue",
+      "product": "Signify Philips Hue CLIP API v2 (Separate Optional Ambient Lighting Adapter)",
+      "officialSourceUrl": "https://developers.meethue.com/develop/hue-api-v2/",
+      "licenseSpdx": "Signify Hue Developer Terms (Optional Opt-In)",
+      "commercialEligible": true,
+      "runtimeMode": "external_disabled_by_default",
+      "qualificationStatus": "simulated",
+      "cityInstitutions": [
+        "W18 Sovereign Estates",
+        "W25 Eternal Spellforge",
+        "02 AURELIA"
+      ],
+      "fallback": "In-browser simulated CIE xy/RGB lighting palette preview (`0` LAN discovery, `0` physical bulb writes).",
+      "blocker": "Physical bridge discovery & household LAN commands prohibited without separate opt-in authorization."
+    },
+    {
+      "id": "PAN-01-PANASONIC-CONNECT-OPEN-AV",
+      "organization": "Panasonic Connect",
+      "product": "Panasonic Connect Public Broadcast/AV Control Specs & Open Media Transport Standards (SRT / Web APIs)",
+      "officialSourceUrl": "https://connect.na.panasonic.com/",
+      "licenseSpdx": "Public API Specs / MPL-2.0 (SRT Open Standard); Proprietary KAIROS/Hardware Excluded",
+      "commercialEligible": true,
+      "runtimeMode": "external_disabled_by_default",
+      "qualificationStatus": "blocked",
+      "cityInstitutions": [
+        "W13 Social Media Universe",
+        "W22 Eternal Gallery",
+        "C07 Sound & Broadcast"
+      ],
+      "fallback": "Local WebGL2 + OpenCV/Blender deterministic broadcast & media pipeline (`locally_verified`).",
+      "blocker": "Panasonic Connect KAIROS/PTZ/enterprise hardware appliances require commercial hardware & partner enrollment (zero spend rule)."
+    }
+  ],
+  "module32WorldwideAiRecovered": [
+    {
+      "techId": "alibaba-qwen-wan-skills",
+      "organization": "Alibaba",
+      "region": "East Asia (China)",
+      "name": "Alibaba Qwen (2.5 / 3), Wan (2.1 / 2.2) & Wan Skills",
+      "licenseSpdx": "Apache-2.0",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "locally_verified",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "Qwen 0.5B/1.5B runs locally on i7-6700 CPU (`17-44 tok/s`); Wan2.1 video requires CUDA >=16-24 GB VRAM"
+    },
+    {
+      "techId": "baidu-ernie45-paddle",
+      "organization": "Baidu",
+      "region": "East Asia (China)",
+      "name": "Baidu ERNIE 4.5 (Open Weights) & PaddlePaddle",
+      "licenseSpdx": "Apache-2.0",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "Compact variants on GPU/CPU; MoE variants require multi-GPU/cloud"
+    },
+    {
+      "techId": "bytedance-depth-seed3d",
+      "organization": "ByteDance",
+      "region": "East Asia (China)",
+      "name": "ByteDance Depth-Anything (Apache-2.0) & Seed3D / UI-TARS",
+      "licenseSpdx": "Apache-2.0 (Depth-Anything-V2-Small/UI-TARS) / CC-BY-NC (Large variants)",
+      "commercialSafeStatus": "COMMERCIAL_WITH_THRESHOLDS",
+      "v7QualificationStatus": "registered",
+      "originalLocalHostStatus": "ADAPTER_READY_OFFLINE",
+      "hardwareRequirements": "CPU/ONNX for Small depth model; CUDA GPU for Seed3D"
+    },
+    {
+      "techId": "deepseek-r1-frameworks",
+      "organization": "DeepSeek",
+      "region": "East Asia (China)",
+      "name": "DeepSeek-R1 & Compatible Agent Harnesses",
+      "licenseSpdx": "MIT",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "Distilled 7B-8B local CPU/GPU; 671B via `:free` conduit"
+    },
+    {
+      "techId": "tencent-hunyuan3d",
+      "organization": "Tencent",
+      "region": "East Asia (China)",
+      "name": "Tencent Hunyuan3D (2.0 / 2.5)",
+      "licenseSpdx": "Tencent-Hunyuan-Community-License",
+      "commercialSafeStatus": "COMMERCIAL_WITH_THRESHOLDS",
+      "v7QualificationStatus": "blocked",
+      "originalLocalHostStatus": "CUDA_HIGH_VRAM_REQUIRED_BLOCKED_ON_BENCH",
+      "hardwareRequirements": "NVIDIA CUDA GPU >=16 GB VRAM (blocked on GT 730)"
+    },
+    {
+      "techId": "japan-nii-llmjp",
+      "organization": "NII LLM-jp (Japan)",
+      "region": "East Asia (Japan)",
+      "name": "NII LLM-jp (LLM-jp-3 / 4 Sovereign Japanese-English Models)",
+      "licenseSpdx": "Apache-2.0",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "1.8B-13B Q4 fits locally on CPU/Ollama"
+    },
+    {
+      "techId": "japan-pfn-sakana-sony",
+      "organization": "Preferred Networks / Sakana AI / Sony (Japan)",
+      "region": "East Asia (Japan)",
+      "name": "PFN Optuna v5.1.0 (MIT), Sakana AI Evolutionary Merge (Apache-2.0) & Sony Open Audio/ML Tools",
+      "licenseSpdx": "MIT (Optuna) / Apache-2.0 (Sakana AI / Sony nnabla)",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "registered",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "Standard Python CPU (GPU optional)"
+    },
+    {
+      "techId": "korea-lg-exaone",
+      "organization": "LG AI Research (South Korea)",
+      "region": "East Asia (South Korea)",
+      "name": "LG EXAONE (Research-Only Open Weights)",
+      "licenseSpdx": "EXAONE-Non-Commercial-Research-License",
+      "commercialSafeStatus": "NON_COMMERCIAL_RESEARCH_ONLY_BLOCKED_FROM_PROD",
+      "v7QualificationStatus": "blocked",
+      "originalLocalHostStatus": "BLOCKED_NON_COMMERCIAL_LICENSE",
+      "hardwareRequirements": "2.4B-32B local/GPU (research evaluation only)"
+    },
+    {
+      "techId": "korea-naver-hyperclova-x",
+      "organization": "NAVER (South Korea)",
+      "region": "East Asia (South Korea)",
+      "name": "NAVER HyperCLOVA X SEED",
+      "licenseSpdx": "HyperCLOVA-X-SEED-License",
+      "commercialSafeStatus": "COMMERCIAL_WITH_THRESHOLDS",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "0.5B-3B SEED fits locally on CPU/Ollama"
+    },
+    {
+      "techId": "samsung-smartthings-tizen",
+      "organization": "Samsung",
+      "region": "East Asia (South Korea)",
+      "name": "Samsung SmartThings & Tizen Development Tools",
+      "licenseSpdx": "Apache-2.0 (SDKs) / Samsung-Developer-Terms",
+      "commercialSafeStatus": "PROPRIETARY_OS_OR_DEVICE_GATED",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ADAPTER_VERIFIED_SYNTHETIC_REQUIRES_PHYSICAL_DEVICE",
+      "hardwareRequirements": "Physical SmartThings/Tizen device for live execution"
+    },
+    {
+      "techId": "europe-mistral-bfl-blender",
+      "organization": "European Open-Source AI & 3D (Mistral AI / Black Forest Labs / Blender Foundation)",
+      "region": "Europe (France / Germany / Netherlands)",
+      "name": "Mistral AI (Apache-2.0), FLUX.1-schnell (Apache-2.0) & Blender (GPL-3.0 Decoupled Interop)",
+      "licenseSpdx": "Apache-2.0 (Mistral/FLUX.1-schnell) / GPL-3.0 (Blender decoupled ONLY)",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "locally_verified",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "Mistral via `:free` conduit or local Ollama; Blender GUI optional external tool"
+    },
+    {
+      "techId": "philips-signify-hue-v2",
+      "organization": "Philips / Signify Hue",
+      "region": "Europe (Netherlands)",
+      "name": "Signify Philips Hue API v2 (CLIP v2 Local LAN) & Embedded Libs",
+      "licenseSpdx": "SIGNIFY-HUE-DEVELOPER-TERMS",
+      "commercialSafeStatus": "PROPRIETARY_OS_OR_DEVICE_GATED",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ADAPTER_VERIFIED_SYNTHETIC_REQUIRES_PHYSICAL_DEVICE",
+      "hardwareRequirements": "Local LAN + physical Hue Bridge"
+    },
+    {
+      "techId": "india-taiwan-canada-global-oss",
+      "organization": "International Open-Source (India AI4Bharat/Sarvam, Taiwan TAIDE/MediaTek Breeze, Canada Godot/Mila)",
+      "region": "India / Taiwan / Canada / Global",
+      "name": "AI4Bharat Indic (MIT), TAIDE Traditional Chinese (Apache-2.0/Llama), Godot Engine (MIT) & Three.js/SymPy/PQC/llama.cpp",
+      "licenseSpdx": "MIT / Apache-2.0 / BSD-3-Clause (Cohere CC-BY-NC Blocked)",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "locally_verified",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "Standard Windows/Linux/macOS CPU (verified on i7-6700, 16 GB RAM)"
+    },
+    {
+      "techId": "anthropic-claude-code-compat",
+      "organization": "Anthropic",
+      "region": "North America (USA)",
+      "name": "Claude Code & Anthropic Messages API Compatibility",
+      "licenseSpdx": "Apache-2.0 (Core) / SOURCE-AVAILABLE (Doc Skills Blocked)",
+      "commercialSafeStatus": "COMMERCIAL_WITH_THRESHOLDS",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "CPU + local Ollama"
+    },
+    {
+      "techId": "apple-realitykit-metal-arkit-vision",
+      "organization": "Apple",
+      "region": "North America (USA)",
+      "name": "RealityKit, Metal, ARKit, Vision & Foundation Models",
+      "licenseSpdx": "APPLE-PROPRIETARY-PLATFORM-SDK",
+      "commercialSafeStatus": "PROPRIETARY_OS_OR_DEVICE_GATED",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "CROSS_PLATFORM_HANDOFF_ONLY_MACOS_REQUIRED",
+      "hardwareRequirements": "macOS / iOS / visionOS device"
+    },
+    {
+      "techId": "apple-swift-mlx",
+      "organization": "Apple",
+      "region": "North America (USA)",
+      "name": "Swift & Apple MLX",
+      "licenseSpdx": "Apache-2.0 (Swift) / MIT (MLX)",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "blocked",
+      "originalLocalHostStatus": "HARDWARE_OR_OS_INCOMPATIBLE_ON_BENCH",
+      "hardwareRequirements": "Apple Silicon (M1-M4) macOS/iOS \u2014 unavailable natively on Windows x64 bench"
+    },
+    {
+      "techId": "google-antigravity-gemini-cli",
+      "organization": "Google / Alphabet",
+      "region": "North America (USA)",
+      "name": "Google Antigravity Python SDK (Alpha) & Gemini CLI Agent Skills",
+      "licenseSpdx": "Apache-2.0",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "Python 3.10+ / Node.js 22+ CPU"
+    },
+    {
+      "techId": "google-mediapipe-draco-gemma",
+      "organization": "Google / Alphabet",
+      "region": "North America (USA)",
+      "name": "Google Research Draco 3D (`draco3dgltf`), MediaPipe Tasks Vision & DeepMind Gemma",
+      "licenseSpdx": "Apache-2.0 (Draco / MediaPipe / Gemma 4) / Gemma-Terms (Gemma 2/3)",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "registered",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "Standard CPU / WebAssembly (Draco & MediaPipe run locally at $0.00)"
+    },
+    {
+      "techId": "meta-sam-2",
+      "organization": "Meta",
+      "region": "North America (USA)",
+      "name": "Segment Anything (SAM / SAM 2), PyTorch & ExecuTorch",
+      "licenseSpdx": "Apache-2.0 / BSD-3-Clause",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "CUDA GPU >=8 GB for SAM 2 neural weights; CPU fallback active locally"
+    },
+    {
+      "techId": "meta-sam-3d-objects",
+      "organization": "Meta",
+      "region": "North America (USA)",
+      "name": "SAM 3D Objects & Llama Open-Weight Models",
+      "licenseSpdx": "Meta-Community-License (Review Required)",
+      "commercialSafeStatus": "COMMERCIAL_WITH_THRESHOLDS",
+      "v7QualificationStatus": "blocked",
+      "originalLocalHostStatus": "CUDA_HIGH_VRAM_REQUIRED_BLOCKED_ON_BENCH",
+      "hardwareRequirements": "NVIDIA CUDA GPU >=16-24 GB VRAM for SAM 3D Objects"
+    },
+    {
+      "techId": "ms-babylonjs",
+      "organization": "Microsoft",
+      "region": "North America (USA)",
+      "name": "Babylon.js",
+      "licenseSpdx": "Apache-2.0",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "registered",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "Standard WebGL2/WebGPU browser"
+    },
+    {
+      "techId": "ms-onnxruntime",
+      "organization": "Microsoft",
+      "region": "North America (USA)",
+      "name": "ONNX Runtime & Microsoft Agent Skills",
+      "licenseSpdx": "MIT",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "registered",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "CPU AVX2 or DirectML/CUDA GPU"
+    },
+    {
+      "techId": "ms-playwright",
+      "organization": "Microsoft",
+      "region": "North America (USA)",
+      "name": "Playwright",
+      "licenseSpdx": "Apache-2.0",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "locally_verified",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "CPU >=2 cores, >=2 GB RAM"
+    },
+    {
+      "techId": "ms-trellis-2",
+      "organization": "Microsoft",
+      "region": "North America (USA)",
+      "name": "TRELLIS & TRELLIS.2",
+      "licenseSpdx": "MIT (Secondary nvdiffrast caveat)",
+      "commercialSafeStatus": "COMMERCIAL_WITH_THRESHOLDS",
+      "v7QualificationStatus": "blocked",
+      "originalLocalHostStatus": "CUDA_HIGH_VRAM_REQUIRED_BLOCKED_ON_BENCH",
+      "hardwareRequirements": "NVIDIA CUDA GPU >=16-24 GB VRAM (blocked on GT 730; HF ZeroGPU 0 min)"
+    },
+    {
+      "techId": "nvidia-openusd-physx-nemotron",
+      "organization": "NVIDIA",
+      "region": "North America (USA)",
+      "name": "NVIDIA OpenUSD (`.usda`), PhysX & Nemotron Open Models",
+      "licenseSpdx": "Apache-2.0 (OpenUSD) / BSD-3-Clause (PhysX) / NVIDIA-Open-Model",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "locally_verified",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "CPU for `.usda` scene generation; NVIDIA RTX CUDA GPU for Omniverse/TensorRT acceleration"
+    },
+    {
+      "techId": "ollama-local-cloud",
+      "organization": "Ollama",
+      "region": "North America (USA)",
+      "name": "Ollama Local & Budget-Controlled Cloud Runtime",
+      "licenseSpdx": "MIT (Local) / Ollama-Cloud-Terms",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "16 GB RAM fits <=8B Q4 locally"
+    },
+    {
+      "techId": "openai-codex-skills",
+      "organization": "OpenAI",
+      "region": "North America (USA)",
+      "name": "OpenAI Codex CLI & Open Agent Skills Compatibility",
+      "licenseSpdx": "Apache-2.0",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "CPU + optional local Ollama"
+    },
+    {
+      "techId": "xai-grok-build-skills",
+      "organization": "xAI",
+      "region": "North America (USA)",
+      "name": "xAI Grok Build (`.grok/skills/` Open SKILL.md)",
+      "licenseSpdx": "Apache-2.0 (Open SKILL.md Interface)",
+      "commercialSafeStatus": "COMMERCIAL_PERMISSIVE",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "CPU"
+    },
+    {
+      "techId": "singapore-sea-lion",
+      "organization": "AI Singapore",
+      "region": "Southeast Asia (Singapore)",
+      "name": "AI Singapore SEA-LION (Southeast Asian Multilingual Models)",
+      "licenseSpdx": "MIT / Upstream Base (Llama-Community or Gemma-Terms)",
+      "commercialSafeStatus": "COMMERCIAL_WITH_THRESHOLDS",
+      "v7QualificationStatus": "simulated",
+      "originalLocalHostStatus": "ACTIVE_LOCAL_VERIFIED",
+      "hardwareRequirements": "8B Q4 fits locally on 16 GB RAM CPU/Ollama"
+    }
+  ],
+  "operationHollywoodRecovered": {
+    "studiosAndFoundations": [
+      {
+        "id": "STU-01",
+        "name": "Walt Disney Animation Studios",
+        "officialUrl": "https://www.disneyanimation.com/open-source/",
+        "publicReleaseType": "DIRECT_OPEN_SOURCE_AND_RESEARCH",
+        "keyPublicResources": [
+          "Ptex",
+          "SeExpr",
+          "Partio",
+          "Disney BRDF Explorer / Principled BSDF Papers",
+          "Moana Island Scene (non-commercial research)"
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-02",
+        "name": "Pixar Animation Studios",
+        "officialUrl": "https://github.com/PixarAnimationStudios",
+        "publicReleaseType": "DIRECT_OPEN_SOURCE_AND_STANDARDS",
+        "keyPublicResources": [
+          "OpenUSD (Universal Scene Description)",
+          "OpenSubdiv",
+          "OpenTimelineIO (origin)",
+          "RenderMan Non-Commercial (not for commercial use)"
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-03",
+        "name": "Marvel Studios",
+        "officialUrl": "https://www.aswf.io/",
+        "publicReleaseType": "NO_STANDALONE_PROPRIETARY_OSS_SUITE",
+        "keyPublicResources": [
+          "No standalone proprietary VFX engine released publicly; participates through vendor pipelines (ILM, W\u0113t\u0101 FX, SPI), ASWF standards & ACES color pipeline. Zero copyrighted characters or film assets used."
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-04",
+        "name": "Industrial Light & Magic (ILM)",
+        "officialUrl": "https://github.com/AcademySoftwareFoundation",
+        "publicReleaseType": "DIRECT_OPEN_SOURCE_FOUNDATIONAL",
+        "keyPublicResources": [
+          "OpenEXR (origin)",
+          "MaterialX (origin)",
+          "Alembic (co-origin with SPI)",
+          "StageCraft / Virtual Production published papers"
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-05",
+        "name": "DreamWorks Animation",
+        "officialUrl": "https://openmoonray.org/",
+        "publicReleaseType": "DIRECT_OPEN_SOURCE_PRODUCTION_RENDERER",
+        "keyPublicResources": [
+          "OpenMoonRay (Apache-2.0 MCRT renderer + Arras distributed framework)",
+          "OpenVDB (origin, MPL-2.0)"
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-06",
+        "name": "Lionsgate",
+        "officialUrl": "https://www.oscars.org/science-technology/aces",
+        "publicReleaseType": "NO_STANDALONE_PROPRIETARY_OSS_SUITE",
+        "keyPublicResources": [
+          "No standalone public open-source VFX software suite verified; relies on industry standards (ACES, IMF SMPTE ST 2067, OpenEXR) and partner VFX houses. Zero proprietary assets extracted."
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-07",
+        "name": "Sony Pictures Imageworks (SPI)",
+        "officialUrl": "https://github.com/imageworks",
+        "publicReleaseType": "DIRECT_OPEN_SOURCE_FOUNDATIONAL",
+        "keyPublicResources": [
+          "OpenColorIO (origin)",
+          "Open Shading Language / OSL (origin)",
+          "OpenCue (origin)",
+          "Alembic (co-origin)",
+          "Field3D"
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-08",
+        "name": "W\u0113t\u0101 FX",
+        "officialUrl": "https://github.com/wetadigital",
+        "publicReleaseType": "DIRECT_OPEN_SOURCE_LIGHTING_AND_REVIEW",
+        "keyPublicResources": [
+          "wetadigital/physlight (physical lighting & camera calibration)",
+          "OpenRV / Open Review Initiative co-contributor",
+          "Published SIGGRAPH papers"
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-09",
+        "name": "Warner Bros.",
+        "officialUrl": "https://movielabs.com/",
+        "publicReleaseType": "INDUSTRY_STANDARDS_CONSORTIUM",
+        "keyPublicResources": [
+          "No standalone public proprietary VFX suite; founding participant in MovieLabs 2030 Vision (Ontology for Media Creation), ACES, and IMF mastering standards."
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-10",
+        "name": "Universal Pictures",
+        "officialUrl": "https://movielabs.com/",
+        "publicReleaseType": "INDUSTRY_STANDARDS_CONSORTIUM",
+        "keyPublicResources": [
+          "Parent of DreamWorks Animation (OpenMoonRay/OpenVDB); participates in MovieLabs 2030 Vision, ACES, and ASWF ecosystem standards."
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-11",
+        "name": "Paramount Pictures",
+        "officialUrl": "https://movielabs.com/",
+        "publicReleaseType": "INDUSTRY_STANDARDS_CONSORTIUM",
+        "keyPublicResources": [
+          "No standalone public proprietary VFX engine; participates in MovieLabs 2030 Vision, AMPAS ACES, and SMPTE IMF distribution standards."
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-12",
+        "name": "Netflix",
+        "officialUrl": "https://github.com/Netflix",
+        "publicReleaseType": "DIRECT_OPEN_SOURCE_MEDIA_AND_WORKFLOW",
+        "keyPublicResources": [
+          "Netflix/void-model (video inpainting)",
+          "Netflix Open Content (HDR/ACES test references)",
+          "ASWF Premier Member",
+          "Maestro / Conductor workflow engines"
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-13",
+        "name": "Academy Software Foundation (ASWF)",
+        "officialUrl": "https://www.aswf.io/",
+        "publicReleaseType": "NEUTRAL_OPEN_SOURCE_FOUNDATION",
+        "keyPublicResources": [
+          "MaterialX",
+          "OpenVDB",
+          "OpenColorIO",
+          "OpenEXR",
+          "OSL",
+          "OpenTimelineIO",
+          "OpenCue",
+          "OpenAssetIO",
+          "OpenFX",
+          "OpenRV",
+          "OpenMoonRay"
+        ],
+        "proprietaryExtractionBlocked": true
+      },
+      {
+        "id": "STU-14",
+        "name": "Blender Foundation",
+        "officialUrl": "https://www.blender.org/",
+        "publicReleaseType": "FULL_OPEN_SOURCE_3D_SUITE",
+        "keyPublicResources": [
+          "Blender 4.x Modeling/Sculpting/Rigging/Animation",
+          "Cycles Path Tracer (Apache-2.0 standalone / GPL-3.0 in Blender)",
+          "EEVEE Next",
+          "Native OpenUSD, MaterialX, OpenVDB, OpenColorIO & OpenEXR support"
+        ],
+        "proprietaryExtractionBlocked": true
+      }
+    ],
+    "technologies18": [
+      {
+        "id": "HOL-01",
+        "name": "Ptex",
+        "origin": "Walt Disney Animation Studios",
+        "repoUrl": "https://github.com/wdas/ptex",
+        "licenseSpdx": "BSD-3-Clause",
+        "commercialSafe": true,
+        "osHardwareFloor": "Windows/Linux/macOS C++14 CPU; quad-mesh face textures",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_TOOLCHAIN_PENDING",
+        "evolutionReconciliation": "Future UV-less micro-relief texturing for Living Coin & hero relics alongside current 1024x1024 orthographic PBR maps.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-02",
+        "name": "SeExpr",
+        "origin": "Walt Disney Animation Studios",
+        "repoUrl": "https://github.com/wdas/seexpr",
+        "licenseSpdx": "Apache-2.0",
+        "commercialSafe": true,
+        "osHardwareFloor": "Cross-platform C++ expression evaluator (low CPU footprint)",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_TOOLCHAIN_PENDING",
+        "evolutionReconciliation": "Procedural material & animation expression standard complementing EVOLUTION deterministic parametric formulas.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-03",
+        "name": "Partio",
+        "origin": "Walt Disney Animation Studios",
+        "repoUrl": "https://github.com/wdas/partio",
+        "licenseSpdx": "BSD-3-Clause",
+        "commercialSafe": true,
+        "osHardwareFloor": "Cross-platform C++/Python particle I/O library",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_TOOLCHAIN_PENDING",
+        "evolutionReconciliation": "Standard particle cache exchange for Atmospheric Engineering dust/mist complementing Three.js real-time dust motes.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-04",
+        "name": "OpenUSD (Universal Scene Description)",
+        "origin": "Pixar Animation Studios / AOUSD",
+        "repoUrl": "https://github.com/PixarAnimationStudios/OpenUSD",
+        "licenseSpdx": "Tomorrow-Open-Source-1.0 (Modified Apache-2.0)",
+        "commercialSafe": true,
+        "osHardwareFloor": "ASCII .usda authoring runs on any CPU ($0); full C++ Hydra build needs CMake/C++17",
+        "actualCostUsd": 0,
+        "maturityTier": "LOCALLY_DEMONSTRATED",
+        "evolutionReconciliation": "LIVE .usda scene authoring active now (`provadia_living_civilization_31_layers.usda`) bridging EVOLUTION GLB assets to Blender/MoonRay/Hydra!",
+        "v7QualificationStatus": "locally_verified",
+        "v7ReconciliationNote": "UPGRADED from v4.1.0-rc1: Real Blender 5.3.1 OpenUSD (.usda/.usdc/.usdz) articulated gate round-trip verified (0 triangle delta).",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-05",
+        "name": "OpenSubdiv",
+        "origin": "Pixar Animation Studios",
+        "repoUrl": "https://github.com/PixarAnimationStudios/OpenSubdiv",
+        "licenseSpdx": "Modified Apache-2.0",
+        "commercialSafe": true,
+        "osHardwareFloor": "Cross-platform CPU/GPU Catmull-Clark subdivision surfaces",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_TOOLCHAIN_PENDING",
+        "evolutionReconciliation": "Smooth subdivision limit surfaces for close-up Living Coin medallions & sculpted relics in offline renders.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-06",
+        "name": "OpenMoonRay",
+        "origin": "DreamWorks Animation / ASWF",
+        "repoUrl": "https://github.com/dreamworksanimation/openmoonray",
+        "licenseSpdx": "Apache-2.0",
+        "commercialSafe": true,
+        "osHardwareFloor": "STRICT: Linux x86-64 (RHEL/Rocky 9 VFX Reference Platform) with AVX2 multi-core CPU or XPU; NOT native Windows / GT 730",
+        "actualCostUsd": 0,
+        "maturityTier": "EXTERNAL_LINUX_WORKSTATION_GATED",
+        "evolutionReconciliation": "Primary target offline feature-film path tracer once a Linux AVX2/CUDA render host is provisioned; receives EVOLUTION OpenUSD + MaterialX exports directly.",
+        "v7QualificationStatus": "blocked",
+        "v7ReconciliationNote": "Apache-2.0 DreamWorks OpenMoonRay requires Linux AVX2 workstation/cluster; honestly blocked on Windows 10 GT 730 bench.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-07",
+        "name": "MaterialX",
+        "origin": "Industrial Light & Magic / ASWF",
+        "repoUrl": "https://github.com/AcademySoftwareFoundation/MaterialX",
+        "licenseSpdx": "Apache-2.0",
+        "commercialSafe": true,
+        "osHardwareFloor": "XML .mtlx v1.38 authoring runs on any CPU ($0); C++ shader-gen optional",
+        "actualCostUsd": 0,
+        "maturityTier": "LOCALLY_DEMONSTRATED",
+        "evolutionReconciliation": "LIVE .mtlx v1.38 StandardSurface library active now (`provadia_living_signature_materials.mtlx`) defining PROVADIA bronze, gold, marble, obsidian & plasma!",
+        "v7QualificationStatus": "simulated",
+        "v7ReconciliationNote": "Open-standard schema/artifact export verified in v4.1.0-rc1; native C++ library bindings remain registered.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-08",
+        "name": "OpenVDB",
+        "origin": "DreamWorks Animation / ASWF",
+        "repoUrl": "https://github.com/AcademySoftwareFoundation/openVDB",
+        "licenseSpdx": "MPL-2.0",
+        "commercialSafe": true,
+        "osHardwareFloor": "64-bit CPU/RAM >=16 GB for sparse voxel clouds/fog/mist; C++17",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_TOOLCHAIN_PENDING",
+        "evolutionReconciliation": "Offline volumetric clouds, coastal mist & energy plumes (note MPL-2.0 file-level copyleft disclosure); paired with GT 730-safe Three.js real-time atmospheric layers.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-09",
+        "name": "OpenColorIO (OCIO) & ACES",
+        "origin": "Sony Pictures Imageworks / ASWF / AMPAS",
+        "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+        "licenseSpdx": "BSD-3-Clause",
+        "commercialSafe": true,
+        "osHardwareFloor": "Cross-platform CPU/GPU color transforms; ACES Filmic real-time approximation runs on GT 730",
+        "actualCostUsd": 0,
+        "maturityTier": "LOCALLY_DEMONSTRATED",
+        "evolutionReconciliation": "ACES Filmic tone mapping + ACEScg MaterialX color space metadata + linear Radiance HDR studio lighting active across Gateway & Studio!",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-10",
+        "name": "OpenEXR",
+        "origin": "Industrial Light & Magic / ASWF",
+        "repoUrl": "https://github.com/AcademySoftwareFoundation/openexr",
+        "licenseSpdx": "BSD-3-Clause",
+        "commercialSafe": true,
+        "osHardwareFloor": "Cross-platform C++/Python HDR 16-bit half-float / 32-bit float image I/O",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_WITH_LOCAL_HDR_BRIDGE",
+        "evolutionReconciliation": "Pure-Node Radiance RGBE `.hdr` linear HDRI generation active locally today; OpenEXR C++/Python wheel queued for multi-layer AOV compositing.",
+        "v7QualificationStatus": "simulated",
+        "v7ReconciliationNote": "Open-standard schema/artifact export verified in v4.1.0-rc1; native C++ library bindings remain registered.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-11",
+        "name": "Open Shading Language (OSL)",
+        "origin": "Sony Pictures Imageworks / ASWF",
+        "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenShadingLanguage",
+        "licenseSpdx": "BSD-3-Clause",
+        "commercialSafe": true,
+        "osHardwareFloor": "Requires LLVM + compatible offline renderer (Cycles/MoonRay)",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_TOOLCHAIN_PENDING",
+        "evolutionReconciliation": "Custom procedural metal micro-patina & engraved relief shaders for Blender Cycles & OpenMoonRay.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-12",
+        "name": "OpenTimelineIO (OTIO)",
+        "origin": "Pixar Animation Studios / ASWF",
+        "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+        "licenseSpdx": "Apache-2.0",
+        "commercialSafe": true,
+        "osHardwareFloor": "JSON .otio schema runs on any CPU ($0)",
+        "actualCostUsd": 0,
+        "maturityTier": "LOCALLY_DEMONSTRATED",
+        "evolutionReconciliation": "LIVE .otio v1.0 42.000s (1,008 frames @ 24fps) editorial storyboard exported and governing our playable 42-second showcase!",
+        "v7QualificationStatus": "simulated",
+        "v7ReconciliationNote": "Open-standard schema/artifact export verified in v4.1.0-rc1; native C++ library bindings remain registered.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-13",
+        "name": "OpenCue",
+        "origin": "Sony Pictures Imageworks / Google / ASWF",
+        "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenCue",
+        "licenseSpdx": "Apache-2.0",
+        "commercialSafe": true,
+        "osHardwareFloor": "Multi-node server cluster (PostgreSQL + Cuebot + RQD workers)",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_CLUSTER_INFRASTRUCTURE",
+        "evolutionReconciliation": "Future render-farm job orchestration for 4K/8K batch frame rendering once dedicated render nodes are authorized.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-14",
+        "name": "OpenAssetIO",
+        "origin": "Foundry / ASWF",
+        "repoUrl": "https://github.com/OpenAssetIO/OpenAssetIO",
+        "licenseSpdx": "Apache-2.0",
+        "commercialSafe": true,
+        "osHardwareFloor": "Cross-platform C++/Python asset resolver API",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_TOOLCHAIN_PENDING",
+        "evolutionReconciliation": "Standardized asset URI resolution linking EVOLUTION SHA-256 package manifests to OpenUSD & Blender pipelines.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-15",
+        "name": "OpenFX (OFX)",
+        "origin": "ASWF",
+        "repoUrl": "https://github.com/AcademySoftwareFoundation/openfx",
+        "licenseSpdx": "BSD-3-Clause",
+        "commercialSafe": true,
+        "osHardwareFloor": "C/C++ VFX plugin host/plugin ABI",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_TOOLCHAIN_PENDING",
+        "evolutionReconciliation": "Post-production compositing plugin interoperability for DaVinci Resolve / Natron / Nuke.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-16",
+        "name": "Alembic",
+        "origin": "ILM & Sony Pictures Imageworks",
+        "repoUrl": "https://github.com/alembic/alembic",
+        "licenseSpdx": "BSD-3-Clause",
+        "commercialSafe": true,
+        "osHardwareFloor": "Cross-platform C++ baked animated geometry cache",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_TOOLCHAIN_PENDING",
+        "evolutionReconciliation": "Baked mechanical gear-train & cloth simulation interchange alongside OpenUSD & glTF/GLB.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-17",
+        "name": "Open Review Initiative (OpenRV)",
+        "origin": "ASWF / Autodesk / W\u0113t\u0101 FX",
+        "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenRV",
+        "licenseSpdx": "Apache-2.0",
+        "commercialSafe": true,
+        "osHardwareFloor": "Desktop OpenGL workstation build (C++/Qt)",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_TOOLCHAIN_PENDING",
+        "evolutionReconciliation": "Future frame-accurate visual review deck supplementing EVOLUTION built-in 4K plate & VP9 cinema inspection.",
+        "v7QualificationStatus": "registered",
+        "v7ReconciliationNote": "Eligible ASWF/Studio open-source standard recovered from v4.1.0-rc1; C++ native build pending dedicated build pipeline.",
+        "liveExternalCallsMade": 0
+      },
+      {
+        "id": "HOL-18",
+        "name": "Blender & Cycles",
+        "origin": "Blender Foundation",
+        "repoUrl": "https://www.blender.org/",
+        "licenseSpdx": "GPL-3.0 (binary) / Apache-2.0 (Cycles standalone); rendered outputs unrestricted",
+        "commercialSafe": true,
+        "osHardwareFloor": "Windows/Linux/macOS; NOT currently installed on this bench (`blender: NOT_INSTALLED`); CPU Cycles slow on i7-6700, GPU Cycles needs modern CUDA/OptiX (GT 730 unsupported for OptiX)",
+        "actualCostUsd": 0,
+        "maturityTier": "REGISTERED_NOT_INSTALLED_ON_BENCH",
+        "evolutionReconciliation": "Primary bridge for offline path-traced 4K/8K studio masters ingesting EVOLUTION `.usda` + `.mtlx` + `.glb` assets once installed.",
+        "v7QualificationStatus": "locally_verified",
+        "v7ReconciliationNote": "UPGRADED from v4.1.0-rc1: Blender 5.3.1 is NOW installed & actively executing on bench (manufactured 56+ GLBs & USD/USDZ exports).",
+        "liveExternalCallsMade": 0
+      }
+    ],
+    "departments9": [
+      {
+        "id": "C01_CINEMATIC_RENDERING",
+        "name": "Cinematic Rendering",
+        "responsibility": "High-quality film and image production",
+        "primaryStandards": [
+          "OpenUSD",
+          "OpenMoonRay",
+          "Blender Cycles",
+          "WebGL2 4K ACES"
+        ],
+        "localStatus": "ACTIVE_4K_WEBGL2_AND_USD_EXPORT"
+      },
+      {
+        "id": "C02_MATERIAL_ENGINEERING",
+        "name": "Material Engineering",
+        "responsibility": "Realistic gold, bronze, stone, glass and other surfaces",
+        "primaryStandards": [
+          "MaterialX v1.38",
+          "Ptex",
+          "SeExpr",
+          "OSL",
+          "1024x1024 PBR Maps"
+        ],
+        "localStatus": "ACTIVE_MATERIALX_AND_PBR_FORGE"
+      },
+      {
+        "id": "C03_ATMOSPHERIC_ENGINEERING",
+        "name": "Atmospheric Engineering",
+        "responsibility": "Mist, clouds, water, light and environmental movement",
+        "primaryStandards": [
+          "OpenVDB",
+          "Partio",
+          "GT 730-Safe Volumetric Dust & Caustics"
+        ],
+        "localStatus": "ACTIVE_REALTIME_ATMOSPHERE_OPENVDB_QUEUED"
+      },
+      {
+        "id": "C04_CHARACTER_ENGINEERING",
+        "name": "Character Engineering",
+        "responsibility": "Original characters, rigging, movement and facial animation",
+        "primaryStandards": [
+          "OpenSubdiv",
+          "Blender Rigging",
+          "Alembic",
+          "Canonical Solnik MCR-0150"
+        ],
+        "localStatus": "SOLNIK_AVATAR_GOVERNED_RIGGING_QUEUED"
+      },
+      {
+        "id": "C05_MECHANICAL_ANIMATION",
+        "name": "Mechanical Animation",
+        "responsibility": "Precise separation, explanation and reassembly",
+        "primaryStandards": [
+          "Doc-115 Single-Layer Robotics",
+          "M2 Relic Separation",
+          "Alembic/USD Transforms"
+        ],
+        "localStatus": "ACTIVE_31_LAYER_AND_29_RELIC_SEPARATION"
+      },
+      {
+        "id": "C06_ARCHITECTURAL_VISUALIZATION",
+        "name": "Architectural Visualization",
+        "responsibility": "Entire worlds, cities, buildings and interiors",
+        "primaryStandards": [
+          "OpenUSD",
+          "29 Walkable 3-Zone Interiors (87 Stations)",
+          "Wonderland Estates"
+        ],
+        "localStatus": "ACTIVE_29_WORLDS_87_STATIONS"
+      },
+      {
+        "id": "C07_CINEMATIC_COLOR_SCIENCE",
+        "name": "Cinematic Color Science",
+        "responsibility": "Professional color, exposure and lighting consistency",
+        "primaryStandards": [
+          "OpenColorIO",
+          "ACES Filmic / ACEScg",
+          "OpenEXR / Radiance HDR"
+        ],
+        "localStatus": "ACTIVE_ACES_FILMIC_AND_HDR_IBL"
+      },
+      {
+        "id": "C08_VIRTUAL_PRODUCTION",
+        "name": "Virtual Production",
+        "responsibility": "Camera movements, environmental composition and storytelling",
+        "primaryStandards": [
+          "OpenTimelineIO (42.000s / 1,008f @ 24fps)",
+          "Scripted Crane/Orbit/Dolly Rig"
+        ],
+        "localStatus": "ACTIVE_42S_CINEMA_DIRECTOR_AND_OTIO"
+      },
+      {
+        "id": "C09_VISUAL_QUALITY_EXAMINATION",
+        "name": "Visual Quality Examination",
+        "responsibility": "Objective technical and subjective artistic review",
+        "primaryStandards": [
+          "Operation Platinum Excellence",
+          "OpenRV",
+          "Native 4K + Histogram Telemetry"
+        ],
+        "localStatus": "ACTIVE_PLATINUM_AUDIT_AND_4K_INSPECTION"
+      }
+    ]
+  }
+}
