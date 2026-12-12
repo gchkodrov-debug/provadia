@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PROVADIA — Sovereign Blockchain Explorer (Chain ID 777111)</title>
+<style>
+  :root { --bg:#06111c; --card:#0b1c2d; --gold:#f0c975; --cyan:#54ecff; --mint:#5ceab8; --ink:#f3f8ff; --muted:#9ec4dc; --border:rgba(240,201,117,0.38); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:radial-gradient(circle at top, #122840 0%, #06111c 62%); color:var(--ink); font-family:'Segoe UI',system-ui,-apple-system,sans-serif; min-height:100vh; padding:20px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+  h1 { color:var(--gold); font-size:20px; letter-spacing:0.12em; text-transform:uppercase; }
+  .sub { color:var(--muted); font-size:12px; margin-top:4px; }
+  .btn { background:rgba(8,22,35,0.95); border:1px solid var(--gold); color:var(--gold); padding:9px 14px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; text-decoration:none; display:inline-block; border-radius:4px; font-weight:600; }
+  .btn:hover { background:var(--gold); color:#06111c; }
+  .btn.cyan { border-color:var(--cyan); color:var(--cyan); }
+  .btn.cyan:hover { background:var(--cyan); color:#06111c; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:18px; }
+  .card { background:rgba(11,28,45,0.92); border:1px solid var(--border); border-radius:6px; padding:16px; }
+  .card h2 { font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; }
+  .badge { font-size:10px; padding:2px 8px; border-radius:999px; border:1px solid var(--mint); color:var(--mint); }
+  .badge.warn { border-color:#ffb86c; color:#ffb86c; }
+  .kv { font-size:13px; margin:6px 0; line-height:1.45; word-break:break-all; }
+  .kv strong { color:var(--cyan); }
+  .big { font-size:24px; font-weight:700; color:var(--gold); margin:6px 0; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  input { background:#050f19; border:1px solid rgba(84,236,255,0.45); color:#fff; padding:8px 10px; border-radius:4px; font-size:12px; flex:1; min-width:200px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid rgba(240,201,117,0.16); word-break:break-all; }
+  th { color:var(--gold); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; }
+  pre { background:#050d16; border:1px solid rgba(92,234,184,0.3); padding:10px; border-radius:4px; color:var(--mint); font-size:11px; white-space:pre-wrap; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>PROVADIA Sovereign Chain Explorer</h1>
+      <div class="sub">Real EVM Network · Sealed On-Chain Owner: <strong>0x5933291c711e2AdB22e0226E1077f7c3554A9796</strong> · Live Solana Coin &amp; Living Coin NFT Untouched</div>
+    </div>
+    <div class="row" style="margin-top:0;">
+      <a class="btn" href="/">← Enter 29-Town PROVADIA City</a>
+      <button class="btn cyan" id="btn-add-mm" type="button">+ Add PROVADIA (777111) to MetaMask</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Network Connection Lines (File 186) <span class="badge" id="rpc-badge">CONNECTING</span></h2>
+      <div class="kv"><strong>Network Name:</strong> PROVADIA</div>
+      <div class="kv"><strong>Chain ID:</strong> 777111 (<code>0xbdb77</code>)</div>
+      <div class="kv"><strong>Currency Symbol:</strong> PRV</div>
+      <div class="kv"><strong>RPC URL:</strong> <code id="rpc-display">http://127.0.0.1:8577</code></div>
+      <div class="row">
+        <input id="rpc-input" type="text" value="" placeholder="RPC URL (e.g. http://127.0.0.1:8577 or https://rpc.provadiacoin.com)" />
+        <button class="btn" id="btn-set-rpc" type="button">Connect RPC</button>
+      </div>
+      <div class="sub" style="margin-top:8px;">On Founder's PC right now use <code>http://127.0.0.1:8577</code>. Once House VPS DNS points to <code>https://rpc.provadiacoin.com</code>, any device connects globally.</div>
+    </div>
+
+    <div class="card">
+      <h2>Founder Sealed Owner Seat <span class="badge">22 / 22 OWNED</span></h2>
+      <div class="kv"><strong>Founder Address:</strong> <code>0x5933291c711e2AdB22e0226E1077f7c3554A9796</code></div>
+      <div class="big" id="founder-prv">Loading PRV…</div>
+      <div class="kv"><strong>Latest Live Block:</strong> <span id="latest-blk">—</span> · <strong>Verified Chain ID:</strong> <span id="live-cid">—</span></div>
+      <div class="kv" style="color:#ffd27e;font-size:11px;">Founder's Ethereum Mainnet ETH (0.0324 ETH) stays 100% untouched. Sending PRV on Chain 777111 uses native PRV gas only.</div>
+    </div>
+
+    <div class="card">
+      <h2>MetaMask Live 1 PRV Transfer Proof <span class="badge">FOUNDER SIGNS</span></h2>
+      <div class="kv">Connect your MetaMask wallet (<code>0x5933291c...</code>) on PROVADIA (Chain ID <code>777111</code>), enter your destination wallet address, and sign directly in MetaMask to send <code>1 PRV</code>.</div>
+      <div class="row">
+        <input id="dest-addr" type="text" placeholder="Recipient 0x... (e.g. your old wallet)" />
+        <button class="btn cyan" id="btn-send-1prv" type="button">Sign &amp; Send 1 PRV in MetaMask</button>
+      </div>
+      <pre id="mm-out">Click "+ Add PROVADIA (777111) to MetaMask" above to add the network and view your 100,000,000 PRV balance immediately.</pre>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h2>Live Blocks &amp; Confirmed Transactions (Real JSON-RPC Data Only — Zero Invented Numbers) <button class="btn" id="btn-refresh" type="button" style="padding:4px 10px;font-size:10px;">Refresh</button></h2>
+    <table>
+      <thead><tr><th>Block #</th><th>Block Hash</th><th>Tx Count</th><th>Gas Used</th><th>Recent Tx Hashes / From → To / Value (PRV)</th></tr></thead>
+      <tbody id="blocks-body"><tr><td colspan="5">Connecting to PROVADIA JSON-RPC…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Address Balance Lookup (Any Wallet on PROVADIA 777111)</h2>
+    <div class="row">
+      <input id="lookup-addr" type="text" value="0x5933291c711e2AdB22e0226E1077f7c3554A9796" placeholder="0x..." />
+      <button class="btn" id="btn-lookup" type="button">Check Native PRV Balance</button>
+    </div>
+    <pre id="lookup-out">Enter any 0x address to read its real on-chain PRV balance directly from JSON-RPC.</pre>
+  </div>
+</div>
+
+<script>
+const FOUNDER_ADDR = '0x5933291c711e2AdB22e0226E1077f7c3554A9796';
+const qs = new URLSearchParams(window.location.search);
+let rpcUrl = qs.get('rpc') || localStorage.getItem('provadia_rpc_url') || 'http://127.0.0.1:8577';
+document.getElementById('rpc-input').value = rpcUrl;
+document.getElementById('rpc-display').textContent = rpcUrl;
+
+async function rpc(method, params = []) {
+  const r = await fetch(rpcUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: Date.now(), method, params }),
+  });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error.message || JSON.stringify(j.error));
+  return j.result;
+}
+
+function weiHexToPrv(hex) {
+  const wei = BigInt(hex || '0x0');
+  const whole = wei / 1000000000000000000n;
+  const frac = (wei % 1000000000000000000n).toString().padStart(18, '0').slice(0, 4);
+  return `${whole.toLocaleString()}.${frac} PRV`;
+}
+
+async function refreshExplorer() {
+  const badge = document.getElementById('rpc-badge');
+  try {
+    const [cidHex, blkHex, fBalHex] = await Promise.all([
+      rpc('eth_chainId'),
+      rpc('eth_blockNumber'),
+      rpc('eth_getBalance', [FOUNDER_ADDR, 'latest']),
+    ]);
+    const cid = parseInt(cidHex, 16);
+    const latest = parseInt(blkHex, 16);
+    badge.textContent = `LIVE · CHAIN ${cid}`;
+    badge.className = 'badge';
+    document.getElementById('live-cid').textContent = `${cid} (${cidHex})`;
+    document.getElementById('latest-blk').textContent = `#${latest}`;
+    document.getElementById('founder-prv').textContent = weiHexToPrv(fBalHex);
+
+    const rows = [];
+    for (let n = latest; n >= Math.max(0, latest - 12); n -= 1) {
+      const b = await rpc('eth_getBlockByNumber', ['0x' + n.toString(16), true]);
+      if (!b) continue;
+      const txs = (b.transactions || []).map((t) => {
+        const val = weiHexToPrv(t.value || '0x0');
+        return `<div><code>${t.hash.slice(0, 18)}…</code> · ${t.from.slice(0, 10)}… → ${(t.to || '(Contract Deploy)').slice(0, 12)}… · <strong>${val}</strong></div>`;
+      }).join('') || '<span style="color:#7899b0;">(empty block)</span>';
+      rows.push(`<tr><td><strong>#${n}</strong></td><td><code>${b.hash.slice(0, 22)}…</code></td><td>${(b.transactions || []).length}</td><td>${parseInt(b.gasUsed, 16).toLocaleString()}</td><td>${txs}</td></tr>`);
+    }
+    document.getElementById('blocks-body').innerHTML = rows.join('');
+  } catch (e) {
+    badge.textContent = 'RPC OFFLINE / LOCALHOST REQUIRED';
+    badge.className = 'badge warn';
+    document.getElementById('founder-prv').textContent = 'Awaiting RPC Connection';
+    document.getElementById('blocks-body').innerHTML = `<tr><td colspan="5">Could not reach <code>${rpcUrl}</code> (${e.message}). On Founder's PC, ensure PROVADIA Chain 777111 node is running on <code>http://127.0.0.1:8577</code>, or enter your House VPS HTTPS RPC URL above.</td></tr>`;
+  }
+}
+
+document.getElementById('btn-set-rpc').onclick = () => {
+  rpcUrl = document.getElementById('rpc-input').value.trim() || 'http://127.0.0.1:8577';
+  localStorage.setItem('provadia_rpc_url', rpcUrl);
+  document.getElementById('rpc-display').textContent = rpcUrl;
+  refreshExplorer();
+};
+document.getElementById('btn-refresh').onclick = refreshExplorer;
+
+document.getElementById('btn-lookup').onclick = async () => {
+  const addr = document.getElementById('lookup-addr').value.trim();
+  try {
+    const bal = await rpc('eth_getBalance', [addr, 'latest']);
+    document.getElementById('lookup-out').textContent = JSON.stringify({ address: addr, rpcUrl, nativeBalance: weiHexToPrv(bal), weiHex: bal }, null, 2);
+  } catch (e) {
+    document.getElementById('lookup-out').textContent = 'Error: ' + e.message;
+  }
+};
+
+document.getElementById('btn-add-mm').onclick = async () => {
+  const out = document.getElementById('mm-out');
+  if (!window.ethereum) { out.textContent = 'MetaMask not detected in this browser. Open this page in Chrome/Brave/Edge with MetaMask installed.'; return; }
+  try {
+    await window.ethereum.request({
+      method: 'wallet_addEthereumChain',
+      params: [{
+        chainId: '0xbdb77',
+        chainName: 'PROVADIA',
+        nativeCurrency: { name: 'PROVADIA', symbol: 'PRV', decimals: 18 },
+        rpcUrls: [rpcUrl],
+        blockExplorerUrls: [window.location.origin + '/explorer.html'],
+      }],
+    });
+    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    out.textContent = `PROVADIA (Chain ID 777111) added & connected!\nActive MetaMask Account: ${accounts[0]}\nRPC: ${rpcUrl}`;
+    refreshExplorer();
+  } catch (e) {
+    out.textContent = 'MetaMask response: ' + (e.message || String(e));
+  }
+};
+
+document.getElementById('btn-send-1prv').onclick = async () => {
+  const out = document.getElementById('mm-out');
+  const to = document.getElementById('dest-addr').value.trim();
+  if (!/^0x[a-fA-F0-9]{40}$/.test(to)) { out.textContent = 'Please enter a valid recipient 0x address (42 characters).'; return; }
+  if (!window.ethereum) { out.textContent = 'MetaMask not detected in this browser.'; return; }
+  try {
+    const [from] = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    const cidHex = await window.ethereum.request({ method: 'eth_chainId' });
+    if (cidHex.toLowerCase() !== '0xbdb77') {
+      await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0xbdb77' }] });
+    }
+    // 1 PRV = 10^18 wei = 0xde0b6b3a7640000
+    const txHash = await window.ethereum.request({
+      method: 'eth_sendTransaction',
+      params: [{ from, to, value: '0xde0b6b3a7640000' }],
+    });
+    out.textContent = `1 PRV SENT & SIGNED BY FOUNDER!\nFrom: ${from}\nTo: ${to}\nTxHash: ${txHash}\nRefreshing Explorer…`;
+    setTimeout(refreshExplorer, 1200);
+  } catch (e) {
+    out.textContent = 'Transfer cancelled or error: ' + (e.message || String(e));
+  }
+};
+
+refreshExplorer();
+setInterval(refreshExplorer, 8000);
+</script>
+</body>
+</html>

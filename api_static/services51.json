@@ -1,0 +1,483 @@
+{
+  "bundleId": "PROVADIA_SITE_DEPLOY_PROVADIACOIN_v11_0_0_rc1",
+  "generatedAtUtc": "2026-12-12T06:42:05.218Z",
+  "source": "index.html window.__INIT__",
+  "status": "STATIC_SNAPSHOT",
+  "count": 51,
+  "services51": [
+    {
+      "id": 1,
+      "phase": 1,
+      "group": "Spine",
+      "name": "Consensus & Validators",
+      "road": "INTEGRATED_OPEN_SOURCE_EVM",
+      "contract": "Hardhat EDR EVM + ProvadiaDePINRegistry"
+    },
+    {
+      "id": 2,
+      "phase": 1,
+      "group": "Spine",
+      "name": "Block Production & Finality",
+      "road": "INTEGRATED_OPEN_SOURCE_EVM",
+      "contract": "Hardhat EDR EVM JSON-RPC"
+    },
+    {
+      "id": 3,
+      "phase": 1,
+      "group": "Spine",
+      "name": "Native PROVADIA Coin (PRV)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaNativeCoin"
+    },
+    {
+      "id": 4,
+      "phase": 1,
+      "group": "Spine",
+      "name": "Protocol Fee Engine (0.25% PRV)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaNativeCoin"
+    },
+    {
+      "id": 5,
+      "phase": 1,
+      "group": "Spine",
+      "name": "Chain Governance (On-Chain Vote)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaChainGovernance"
+    },
+    {
+      "id": 6,
+      "phase": 1,
+      "group": "Spine",
+      "name": "Live Block Explorer (World 21)",
+      "road": "LIVE_EVM_RPC_INDEXER",
+      "contract": "Hardhat EDR + W21 Explorer UI"
+    },
+    {
+      "id": 42,
+      "phase": 1,
+      "group": "Spine",
+      "name": "DePIN Node Infrastructure & Work Payouts",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaDePINRegistry"
+    },
+    {
+      "id": 47,
+      "phase": 1,
+      "group": "Spine",
+      "name": "Redundant Node Access (RPC Failover Layer)",
+      "road": "LOCAL_REDUNDANT_RPC_PROXY",
+      "contract": "Primary :8545 + Failover Proxy :8546"
+    },
+    {
+      "id": 7,
+      "phase": 2,
+      "group": "Senses",
+      "name": "4-Lane Oracle Hub (Chainlink-Class: Data/Interop/Compliance/DECO)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaOracleHub"
+    },
+    {
+      "id": 8,
+      "phase": 2,
+      "group": "Senses",
+      "name": "Civilization Event Transport (Operational vs Separate Narrative Bus)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaEventTransport + ProvadiaNarrativeBus"
+    },
+    {
+      "id": 9,
+      "phase": 2,
+      "group": "Senses",
+      "name": "Indexing & Chain Search (Graph-Class Subgraph Indexer)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "Live EVM Log Subgraph Indexer"
+    },
+    {
+      "id": 10,
+      "phase": 2,
+      "group": "Senses",
+      "name": "Sentinel Monitoring (Supply, Authorities, Alerts, Profiles)",
+      "road": "LIVE_EVM_MONITOR",
+      "contract": "ProvadiaNativeCoin + ProvadiaScamAndAuditRegistry"
+    },
+    {
+      "id": 44,
+      "phase": 2,
+      "group": "Senses",
+      "name": "Verifiable Randomness (Chainlink VRF-Class Commit-Reveal)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaVerifiableRandomness"
+    },
+    {
+      "id": 45,
+      "phase": 2,
+      "group": "Senses",
+      "name": "Automation Keepers (Chainlink Automation-Class Reflexes)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaAutomationKeepers"
+    },
+    {
+      "id": 11,
+      "phase": 3,
+      "group": "Memory",
+      "name": "Provenance Registry (Ring 2: Mints/Transfers/Settlements/Deeds)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaProvenanceAndNotary"
+    },
+    {
+      "id": 12,
+      "phase": 3,
+      "group": "Memory",
+      "name": "Document / Film / Product Notarization (SHA-256 Anchor)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaProvenanceAndNotary"
+    },
+    {
+      "id": 13,
+      "phase": 3,
+      "group": "Memory",
+      "name": "Eternal Archive Anchor (W01)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaProvenanceAndNotary"
+    },
+    {
+      "id": 14,
+      "phase": 3,
+      "group": "Memory",
+      "name": "Unforgeable Block-Timestamping Service",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaProvenanceAndNotary"
+    },
+    {
+      "id": 46,
+      "phase": 3,
+      "group": "Memory",
+      "name": "Permanent Storage Anchor (IPFS CID + Arweave-Class TX Registry)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaProvenanceAndNotary (Op/Narrative Split)"
+    },
+    {
+      "id": 15,
+      "phase": 4,
+      "group": "Hands",
+      "name": "Wallet-to-Wallet PRV Transfer (Non-Custodial W20)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaNativeCoin"
+    },
+    {
+      "id": 16,
+      "phase": 4,
+      "group": "Hands",
+      "name": "Chamber of Trust Escrow (W09)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaChamberEscrow"
+    },
+    {
+      "id": 17,
+      "phase": 4,
+      "group": "Hands",
+      "name": "Atomic Swaps (Single-Tx Value <-> Asset)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaAtomicSwap"
+    },
+    {
+      "id": 18,
+      "phase": 4,
+      "group": "Hands",
+      "name": "Merchant Payments with 80/20 Fee Split in Code (W19)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaMerchantCommerce"
+    },
+    {
+      "id": 19,
+      "phase": 4,
+      "group": "Hands",
+      "name": "Subscriptions & Streaming Payments (Stop Anytime)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaStreamingSubscriptions"
+    },
+    {
+      "id": 20,
+      "phase": 4,
+      "group": "Hands",
+      "name": "Token Factory (Living Mint Industrialized — W02)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaTokenFactory + ResidentTestToken"
+    },
+    {
+      "id": 21,
+      "phase": 4,
+      "group": "Hands",
+      "name": "Decentralized Exchange (Constant-Product AMM DEX — W20)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaConstantProductDEX"
+    },
+    {
+      "id": 22,
+      "phase": 4,
+      "group": "Hands",
+      "name": "Staking (Lock PRV & Share Protocol Fees)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaStakingAndFeeAbstraction"
+    },
+    {
+      "id": 23,
+      "phase": 4,
+      "group": "Hands",
+      "name": "Fee Abstraction (Paymaster / Meta-Tx Relayer in PRV)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaStakingAndFeeAbstraction"
+    },
+    {
+      "id": 24,
+      "phase": 5,
+      "group": "Identity",
+      "name": "Citizen Identity (DID tied to Coin Sign-In)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaIdentityAndNameService"
+    },
+    {
+      "id": 25,
+      "phase": 5,
+      "group": "Identity",
+      "name": "Human-Readable Name Service (.provadia)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaIdentityAndNameService"
+    },
+    {
+      "id": 26,
+      "phase": 5,
+      "group": "Identity",
+      "name": "On-Chain Reputation Record (Chamber of Trust)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaIdentityAndNameService"
+    },
+    {
+      "id": 27,
+      "phase": 5,
+      "group": "Identity",
+      "name": "Credentials & Badges (W3C VC Hash / Ring 3 Quests)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaIdentityAndNameService"
+    },
+    {
+      "id": 28,
+      "phase": 5,
+      "group": "Identity",
+      "name": "Sentinel-Verified Profiles (People/Projects/Businesses)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaIdentityAndNameService"
+    },
+    {
+      "id": 29,
+      "phase": 6,
+      "group": "Property",
+      "name": "Real-Estate Deeds (W18 ERC-721; W23-26/29 Excluded in Solidity)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaPropertyAndProductDeeds"
+    },
+    {
+      "id": 30,
+      "phase": 6,
+      "group": "Property",
+      "name": "Product Deeds (One Design Three Lives — W22 Eternal Gallery)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaPropertyAndProductDeeds"
+    },
+    {
+      "id": 31,
+      "phase": 6,
+      "group": "Property",
+      "name": "Rental & Lease Records (Auto-Earning Lease Escrow)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaPropertyAndProductDeeds"
+    },
+    {
+      "id": 32,
+      "phase": 7,
+      "group": "Immune",
+      "name": "Security Chamber (Pre-Sign eth_call Simulation & Warning)",
+      "road": "LIVE_EVM_ETH_CALL_SIMULATOR",
+      "contract": "ProvadiaScamAndAuditRegistry + eth_call"
+    },
+    {
+      "id": 33,
+      "phase": 7,
+      "group": "Immune",
+      "name": "On-Chain Scam Address & Contract Registry",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaScamAndAuditRegistry"
+    },
+    {
+      "id": 34,
+      "phase": 7,
+      "group": "Immune",
+      "name": "Defensive Contract Audits Ledger (OZ/Trail-of-Bits Class)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaScamAndAuditRegistry"
+    },
+    {
+      "id": 35,
+      "phase": 7,
+      "group": "Immune",
+      "name": "Multisig & Time-Locked Vaults (Vault of Eternity — W26)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaVaultOfEternity"
+    },
+    {
+      "id": 36,
+      "phase": 7,
+      "group": "Immune",
+      "name": "Guarded Key Recovery Rules (Pre-Set Guardian)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaVaultOfEternity"
+    },
+    {
+      "id": 48,
+      "phase": 7,
+      "group": "Immune",
+      "name": "The Standing Guard (Forta-Class Anomaly + Immunefi Bounty + Proof-of-Reserves)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaScamAndAuditRegistry"
+    },
+    {
+      "id": 37,
+      "phase": 8,
+      "group": "Bridges",
+      "name": "Solana Bridge Testnet Gateway (Live Solana Coin Untouched)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaSolanaBridgeAndCrossChain"
+    },
+    {
+      "id": 38,
+      "phase": 8,
+      "group": "Bridges",
+      "name": "Wrapped Assets & Cross-Chain Messages (CCIP/LayerZero/Wormhole-Class)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaSolanaBridgeAndCrossChain"
+    },
+    {
+      "id": 39,
+      "phase": 9,
+      "group": "Voice & Mind",
+      "name": "Resident Voting (DAO Polls & Decisions)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaChainGovernance"
+    },
+    {
+      "id": 40,
+      "phase": 9,
+      "group": "Voice & Mind",
+      "name": "Public Treasury Record (Transparent On-Chain Balance & Flows)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaNativeCoin + ProvadiaVaultOfEternity"
+    },
+    {
+      "id": 41,
+      "phase": 9,
+      "group": "Voice & Mind",
+      "name": "The Trinity Protocol (Tool Hash <-> NFT Deed <-> City Form)",
+      "road": "DEPLOYED_SOLIDITY_CONTRACT",
+      "contract": "ProvadiaVoiceTrinityAndMind"
+    },
+    {
+      "id": 49,
+      "phase": 9,
+      "group": "Voice & Mind",
+      "name": "Chain Analytics Dashboard (Dune/Nansen-Class Live Telemetry)",
+      "road": "LIVE_EVM_ANALYTICS_ENGINE",
+      "contract": "Live Block/Tx/Volume Aggregator"
+    },
+    {
+      "id": 50,
+      "phase": 9,
+      "group": "Voice & Mind",
+      "name": "Verifiable AI & Decentralized Compute (OpenRouter/Render-Class Attested Jobs)",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaVoiceTrinityAndMind"
+    },
+    {
+      "id": 51,
+      "phase": 9,
+      "group": "Voice & Mind",
+      "name": "Privacy & Zero-Knowledge Eligibility Commitment Verifier",
+      "road": "TESTNET_STANDARD_EQUIVALENT",
+      "contract": "ProvadiaVoiceTrinityAndMind"
+    },
+    {
+      "id": 43,
+      "phase": 10,
+      "group": "Service Desk",
+      "name": "Deep Links (Shareable 1-Click Chain Action + Security Chamber Sim)",
+      "road": "DEPLOYED_SOLIDITY_AND_URI_PROTOCOL",
+      "contract": "ProvadiaVoiceTrinityAndMind + provadia:// / ?action="
+    }
+  ],
+  "w16Offerings": [
+    {
+      "order": 1,
+      "slug": "sentinel-intelligence",
+      "title": "Sentinel Intelligence Monitoring",
+      "testPricePrv": "25",
+      "sequenceNote": "Founder-ruled #1 service (FVR-24 first revenue engine)",
+      "summary": "Live supply monitoring, mint/freeze authority checks, transaction alerts, and verified project profile."
+    },
+    {
+      "order": 2,
+      "slug": "coin-website-studio",
+      "title": "Coin Website & Profile Studio",
+      "testPricePrv": "40",
+      "sequenceNote": "Founder-ruled #2",
+      "summary": "PROVADIA-grade living coin presentation site anchored with verified on-chain metadata & Sentinel badge."
+    },
+    {
+      "order": 3,
+      "slug": "merchant-commerce",
+      "title": "Merchant Commerce Checkout Setup",
+      "testPricePrv": "30",
+      "sequenceNote": "Founder-ruled #3",
+      "summary": "On-chain shop till with automated 80% Merchant / 20% House split enforced in ProvadiaMerchantCommerce."
+    },
+    {
+      "order": 4,
+      "slug": "token-factory",
+      "title": "Token Factory Coin Launch (Testnet)",
+      "testPricePrv": "50",
+      "sequenceNote": "Founder-ruled #4",
+      "summary": "Industrialized Living Mint ERC-20 deployment with instant explorer verification & optional DEX liquidity."
+    },
+    {
+      "order": 5,
+      "slug": "ai-dapp-studio",
+      "title": "AI dApp & Smart Contract Studio",
+      "testPricePrv": "75",
+      "sequenceNote": "Founder-ruled #5",
+      "summary": "Custom Solidity contract generation, local EVM deployment, unit test harness & verified ABI integration."
+    },
+    {
+      "order": 6,
+      "slug": "provenance-verification",
+      "title": "Provenance & Notarization Desk",
+      "testPricePrv": "15",
+      "sequenceNote": "Memory / Ring 2",
+      "summary": "SHA-256 document/film/product timestamping with IPFS CID & Arweave-class TX hash anchoring."
+    },
+    {
+      "order": 7,
+      "slug": "defensive-audit",
+      "title": "Scoped Defensive Smart Contract Audit",
+      "testPricePrv": "60",
+      "sequenceNote": "Immune System (W16)",
+      "summary": "Static + dynamic exploit screening, Security Chamber simulation test & on-chain AuditAttested record."
+    },
+    {
+      "order": 8,
+      "slug": "web3-intel-report",
+      "title": "Web3 Intelligence & Chain Analytics Report",
+      "testPricePrv": "20",
+      "sequenceNote": "Mind / Analytics",
+      "summary": "Custom subgraph query, wallet/holder distribution & Sentinel anomaly dossier."
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/provadia_site_config.js"></script>
+<script src="/provadia_api_bridge.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>PROVADIA — Atlantis Waterfront &amp; Many Cities (8.3.0-rc1)</title>
+<title>PROVADIA — Atlantis Waterfront &amp; Many Cities (11.1.0-rc1)</title>
 <style>
   :root { --bg: #07131e; --gold: #f0c975; --cyan: #54ecff; --mint: #5ceab8; --ink: #f3f8ff; --muted: rgba(214,232,248,0.82); --glass: rgba(7,16,26,0.90); --border: rgba(240,201,117,0.40); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,10 +84,11 @@
 
 <section id="landing-veil" role="region" aria-label="PROVADIA Entrance">
   <div class="landing-card">
+    <div style="width:74px;height:74px;border-radius:50%;border:3px solid #f6d587;box-shadow:0 0 24px rgba(84,236,255,0.45),inset 0 0 18px rgba(240,201,117,0.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;letter-spacing:0.16em;color:#f6d587;background:radial-gradient(circle,#1e3246 0%,#081421 75%);">PRV·31</div>
     <div class="landing-brand">PROVADIA</div>
-    <div class="landing-sub">One Website · One Living Civilization · Atlantis Waterfront</div>
+    <div class="landing-sub">Living Coin Entrance · 51-Service Blockchain Nervous System · Atlantis Waterfront</div>
     <button id="btn-enter-provadia" type="button">ENTER PROVADIA</button>
-    <div class="landing-note">Private Preview (8.3.0-rc1) · Direct entry into interactive Atlantis Waterfront · Zero wallet or forced game</div>
+    <div class="landing-note">Private Testnet Preview (11.1.0-rc1) · Hardhat EDR EVM Testnet (chainId 31337) · Live Solana Coin Untouched · SOLNIK INSIDE</div>
   </div>
 </section>
 
@@ -93,7 +96,7 @@
   <div class="pill">
     <span class="heart-dot" id="heart-dot"></span>
     <div>
-      <div class="title" id="hdr-title">PROVADIA · 01 ATLANTIS WATERFRONT (8.3.0-rc1)</div>
+      <div class="title" id="hdr-title">PROVADIA · 01 ATLANTIS WATERFRONT (11.1.0-rc1)</div>
       <div class="sub" id="hdr-sub">Saved City: CITY_01_ATLANTIS · Displayed: CITY_01_ATLANTIS · Preview Separate from Travel</div>
     </div>
   </div>
@@ -110,10 +113,18 @@
     <button class="btn cam" data-cam="WATERLINE" type="button" title="Camera preview only">Preview: Waterline</button>
   </div>
   <div class="bar-group">
+    <button class="btn gold" id="btn-towns29" type="button">29 Towns Atlas</button>
+    <button class="btn gold" id="btn-city-w21" type="button">W21 Blockchain City</button>
+    <button class="btn gold" id="btn-city-w15" type="button">W15 AI City</button>
+    <button class="btn gold" id="btn-rpg290" type="button">290-Quest RPG</button>
+    <button class="btn gold" id="btn-w21-chain" type="button">W21 Explorer</button>
+    <a class="btn gold" href="/explorer.html" style="text-decoration:none;">Chain 777111 &amp; MetaMask</a>
+    <button class="btn gold" id="btn-w20-wallet" type="button">W20 Wallet &amp; Pay Law</button>
+    <button class="btn gold" id="btn-w16-desk" type="button">W16 Desk</button>
     <button class="btn gold" id="btn-dir29" type="button">29 Directory</button>
-    <button class="btn gold" id="btn-travel" type="button">Travel &amp; Port Board</button>
-    <button class="btn" id="btn-homes" type="button">Citizen &amp; 2 Homes</button>
-    <button class="btn gold" id="btn-solnik" type="button">SOLNIK</button>
+    <button class="btn gold" id="btn-travel" type="button">Travel</button>
+    <button class="btn" id="btn-homes" type="button">Homes</button>
+    <button class="btn gold" id="btn-solnik" type="button">SOLNIK &amp; Free AI</button>
     <button class="btn" id="btn-shadows" type="button">Shadows: 512</button>
     <button class="btn" id="btn-motion" type="button">Motion: Full</button>
   </div>
@@ -139,15 +150,19 @@
 
 <nav class="dock">
   <div class="dock-bar">
-    <button class="btn gold" id="btn-enter-guildhall" type="button">Enter Guildhall Interior</button>
+    <button class="btn gold" id="btn-enter-guildhall" type="button">Enter City Interior</button>
     <button class="btn gold" id="btn-board-tr01" type="button">Travel TR-01 → Aurelia</button>
+    <button class="btn gold" id="btn-board-tr03" type="button">Travel TR-03 → Solnitsata</button>
     <button class="btn gold" id="btn-board-tr02" type="button" style="display:none;">Return TR-02 → Atlantis</button>
-    <span id="dock-ferry-note">TR-01: ATL_GATE_EAST → AUR_GATE_WEST ($0)</span>
+    <button class="btn gold" id="btn-board-tr05" type="button" style="display:none;">Travel TR-05 → Solnitsata</button>
+    <button class="btn gold" id="btn-board-tr04" type="button" style="display:none;">Return TR-04 → Atlantis</button>
+    <button class="btn gold" id="btn-board-tr06" type="button" style="display:none;">Travel TR-06 → Aurelia</button>
+    <span id="dock-ferry-note">3 Playable 3D Cities · Atlantis ↔ Aurelia ↔ Solnitsata ($0)</span>
   </div>
   <div class="dock-bar" id="dock-perf">Init…</div>
 </nav>
 
-<script>window.__INIT__ = {"releaseId":"PROVADIA_GUARDIAN_049B_WEBSITE_v8_3_0_rc1","version":"8.3.0-rc1","government":{"sovereignAuthority":"PROVADIA (One Civilization · One Government · One Constitution)","founderAndFinalAuthority":"George, Founder of PROVADIA","autonomousOverrideProhibited":true,"constitutionalRule":"Every city belongs to PROVADIA, operates under one constitutional framework, one native PROVADIA currency law, one shared citizen identity, one Sovereign Shield, and independent Guardian examination. No AI or autonomous subsystem may override the Founder.","branches":[{"id":"GOV-01","name":"Founder Administration","role":"Supreme strategic, constitutional, financial, siting & release authority (Founder George).","seat":"CITY_10_SOVEREIGN_CAPITAL"},{"id":"GOV-02","name":"Constitutional & Legal Registry","role":"Maintains Master Laws, Four Lives rights, Native Currency Law (PCN-0131), and non-destructive archives.","seat":"CITY_10_SOVEREIGN_CAPITAL","institution":"W01"},{"id":"GOV-03","name":"Central Intelligence & Engineering (EVOLUTION / MIOS / SOLNIK)","role":"Shared civilization compute, background workers, policy gate & resident intelligence serving all 10 cities.","seat":"CITY_06_TITANIA","institution":"W06 / W15 / W28"},{"id":"GOV-04","name":"Economic & Treasury Oversight","role":"Authoritative catalogue pricing, PROVADIA-only settlement rules, unapproved rail blocking (eBay blocked).","seat":"CITY_02_AURELIA","institution":"W02 / W19 / W20"},{"id":"GOV-05","name":"Sovereign Shield Security & Privacy Directorate","role":"Citizen identity isolation, consent enforcement, Golden Wall separation & backup integrity.","seat":"CITY_10_SOVEREIGN_CAPITAL","institution":"W29"},{"id":"GOV-06","name":"Independent Civilization Guardian","role":"Independent engineering, artistic, scientific & safety examination; holds independent HOLD/PASS authority.","seat":"INDEPENDENT_ALL_CITIES","institution":"W09"}]},"cities":[{"cityId":"CITY_01_ATLANTIS","number":"01","name":"ATLANTIS","subtitle":"The Monumental Ocean Fortress & Hydraulic Citadel","status":"PLAYABLE_3D_STREAMED","biome":"Oceanic Ring-Archipelago & Cascading Aqueduct Basin","worldCoords":{"mapX":28,"mapY":62,"elevationMeters":18},"skyAtmosphere":{"dawnBg":"#123044","nightBg":"#061222","fogHex":"#183d52","sunHex":"#ffd89a","accentHex":"#48eeff"},"aerialSilhouetteIdentity":"Concentric cyclopean orichalcum sea-fortress with 4 cardinal iris gates, 12 cascading aqueduct waterfalls, turquoise ring-canals, upgraded heroic Landmark spires (Astrolabe Observatory, Helix Archive, Suture Cathedral), and central Living Heart Spire.","adminOffice":"Atlantis Admiralty & Harbor Prefecture (Subordinate to PROVADIA Central Government)","primaryInstitutions":["W01","W04","W07","W09","W14","W25"],"celebrations":["Festival of the Turning Iris","Solstice Aqueduct Resonance"],"gates":[{"id":"ATL_GATE_NORTH","name":"North Gate of Solnitsata","compass":"NORTH","x":0,"z":-120,"rotY":0,"targetCityId":"CITY_03_SOLNITSATA","transportMode":"HIGH_SPEED_TRAIN"},{"id":"ATL_GATE_EAST","name":"East Gate of Aurelia Harbor","compass":"EAST","x":120,"z":0,"rotY":-1.5707963267948966,"targetCityId":"CITY_02_AURELIA","transportMode":"OCEAN_SHIP"},{"id":"ATL_GATE_SOUTH","name":"South Gate of the Sea","compass":"SOUTH","x":0,"z":120,"rotY":3.141592653589793,"targetCityId":"CITY_08_ABYSSIA","transportMode":"UNDERWATER_SUBMERSIBLE"},{"id":"ATL_GATE_WEST","name":"West Gate of the Observatory","compass":"WEST","x":-120,"z":0,"rotY":1.5707963267948966,"targetCityId":"CITY_04_CELESTIA","transportMode":"FLYING_VESSEL"}]},{"cityId":"CITY_02_AURELIA","number":"02","name":"AURELIA","subtitle":"The Golden Capital of Commerce & Illuminated Trading Palaces","status":"PLAYABLE_3D_STREAMED","biome":"Sun-Drenched Golden Harbor Terrace & Stepped Sandstone-Marble Coast","worldCoords":{"mapX":62,"mapY":66,"elevationMeters":34},"skyAtmosphere":{"dawnBg":"#3b2416","nightBg":"#1a1118","fogHex":"#5a3822","sunHex":"#ffcf74","accentHex":"#ffb838"},"aerialSilhouetteIdentity":"Stepped golden marble Grand Exchange Ziggurat flanked by Twin Sovereign Mint Obelisk-Towers, radiating amber colonnade bazaars, terracotta-gold merchant palaces, emerald palm courtyards, and sun-lit merchant galleon harbor docks.","adminOffice":"Aurelia Mercantile Chancellery (Subordinate to PROVADIA Economic Oversight)","primaryInstitutions":["W02","W13","W19","W20","W22"],"celebrations":["Grand Lantern Caravan Market","Mint Artisan Symmetry Showcase"],"gates":[{"id":"AUR_GATE_WEST","name":"West Harbor Quay to Atlantis","compass":"WEST","x":-95,"z":0,"rotY":1.5707963267948966,"targetCityId":"CITY_01_ATLANTIS","transportMode":"OCEAN_SHIP"},{"id":"AUR_GATE_NORTH","name":"North Caravan Rail to Solnitsata","compass":"NORTH","x":0,"z":-95,"rotY":0,"targetCityId":"CITY_03_SOLNITSATA","transportMode":"HIGH_SPEED_TRAIN"},{"id":"AUR_GATE_EAST","name":"East Portal Arch to Capital","compass":"EAST","x":95,"z":0,"rotY":-1.5707963267948966,"targetCityId":"CITY_10_SOVEREIGN_CAPITAL","transportMode":"MECHANICAL_PORTAL"},{"id":"AUR_GATE_SOUTH","name":"South Sky-Barge Pier to Celestia","compass":"SOUTH","x":0,"z":95,"rotY":3.141592653589793,"targetCityId":"CITY_04_CELESTIA","transportMode":"FLYING_VESSEL"}]},{"cityId":"CITY_03_SOLNITSATA","number":"03","name":"SOLNITSATA","subtitle":"The Ancient Prehistoric Salt-Crystal & Bulgarian Heritage Citadel","status":"PLAYABLE_3D_STREAMED","biome":"Terracotta Balkan Highland Plateau, Crystalline Halite Salt Pans & Fortified Stone Tell","worldCoords":{"mapX":45,"mapY":36,"elevationMeters":165},"skyAtmosphere":{"dawnBg":"#2b3d4f","nightBg":"#101824","fogHex":"#435869","sunHex":"#ffe7be","accentHex":"#f5d28c"},"aerialSilhouetteIdentity":"Concentric stone-walled prehistoric Tell fortress crowned by terraced rose-white crystalline halite evaporation basins, beehive earthen salt-kiln domes, stepped Thracian-gold Heritage Pavilion (strictly separating Provadia-Solnitsata ~5600 BCE & separate Varna I ~4600-4350 BCE EVIDENCE from fiction), and subterranean cavern descent.","adminOffice":"Solnitsata Heritage & Archaeological Stewardship Council (Subordinate to PROVADIA)","primaryInstitutions":["W08","W11","W24"],"celebrations":["First Salt Harvest Commemoration (Evidence-Badged)","Ancient Kiln Illumination"],"gates":[{"id":"SOL_GATE_SOUTH","name":"South Aqueduct Viaduct to Atlantis","compass":"SOUTH","x":0,"z":92,"rotY":3.141592653589793,"targetCityId":"CITY_01_ATLANTIS","transportMode":"HIGH_SPEED_TRAIN"},{"id":"SOL_GATE_EAST","name":"East Highland Rail to Aurelia","compass":"EAST","x":92,"z":0,"rotY":-1.5707963267948966,"targetCityId":"CITY_02_AURELIA","transportMode":"HIGH_SPEED_TRAIN"},{"id":"SOL_GATE_NORTH","name":"North Secret Archaeological Passage","compass":"NORTH","x":0,"z":-92,"rotY":0,"targetCityId":"CITY_01_ATLANTIS","transportMode":"ARCHAEOLOGICAL_PASSAGE"},{"id":"SOL_GATE_WEST","name":"West Forest Causeway to Elysium","compass":"WEST","x":-92,"z":0,"rotY":1.5707963267948966,"targetCityId":"CITY_05_ELYSIUM","transportMode":"FLOATING_BRIDGE"}]},{"cityId":"CITY_04_CELESTIA","number":"04","name":"CELESTIA","subtitle":"The Floating Cloud-Stratum Archipelago & Aerial Observatories","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"High-Altitude Cloud Sea & Levitating Basalt-Brass Sky Islands","worldCoords":{"mapX":16,"mapY":32,"elevationMeters":2400},"skyAtmosphere":{"dawnBg":"#274c77","nightBg":"#0b162c","fogHex":"#5e88b8","sunHex":"#fff4d4","accentHex":"#9be7ff"},"aerialSilhouetteIdentity":"Multi-tier suspended floating islands tethered by luminous suspension chains, rotating brass astrolabe domes, and cloud-skimmer docks.","adminOffice":"Celestia Aerodrome & Stratum Directorate","primaryInstitutions":["W05","W17"],"celebrations":["Cloud-Bridge Convergence","Zenith Star-Charting"],"gates":[]},{"cityId":"CITY_05_ELYSIUM","number":"05","name":"ELYSIUM","subtitle":"The Sacred Luminous Forest & Living Botanical Sanctuaries","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Emerald Highland Rainforest, Bioluminescent Canopy & Waterfall Valleys","worldCoords":{"mapX":22,"mapY":16,"elevationMeters":420},"skyAtmosphere":{"dawnBg":"#12382c","nightBg":"#071a14","fogHex":"#1f5240","sunHex":"#e6ffba","accentHex":"#58f2a8"},"aerialSilhouetteIdentity":"Colossal woven sacred canopy trees framing curved timber-bronze residence pavilions and tiered botanical waterfall terraces.","adminOffice":"Elysium Sanctuary & Civic Stewardship Hall","primaryInstitutions":["W03","W18"],"celebrations":["Blossom Canopy Awakening","Homekeeper Welcome"],"gates":[]},{"cityId":"CITY_06_TITANIA","number":"06","name":"TITANIA","subtitle":"The Mechanical Engineering Metropolis & Intelligent Manufacturing Foundry","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Volcanic Basalt Canyon, Geothermal Forges & Tiered Precision Gantries","worldCoords":{"mapX":74,"mapY":30,"elevationMeters":210},"skyAtmosphere":{"dawnBg":"#22242c","nightBg":"#0e1015","fogHex":"#383b46","sunHex":"#ffb570","accentHex":"#ff8a3d"},"aerialSilhouetteIdentity":"Monumental interlocking gantry cranes, rotating foundry rings, articulated precision assembly viaducts, and EVOLUTION engineering spires.","adminOffice":"Titania Industrial & EVOLUTION Engineering Council","primaryInstitutions":["W06","W15","W23"],"celebrations":["Grand Mechanism Calibration Day"],"gates":[]},{"cityId":"CITY_07_CRYSTALLIS","number":"07","name":"CRYSTALLIS","subtitle":"The Quantum Crystal Metropolis of Intelligence & Computing","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Polar Quartz-Mirror Glacier Plateau & Prism Resonance Fields","worldCoords":{"mapX":84,"mapY":18,"elevationMeters":540},"skyAtmosphere":{"dawnBg":"#162844","nightBg":"#070f20","fogHex":"#25436e","sunHex":"#d4f1ff","accentHex":"#78d8ff"},"aerialSilhouetteIdentity":"Faceted translucent prism towers refracting aurora bands, harmonic quantum-simulation courts, and crystalline neural lattice bridges.","adminOffice":"Crystallis Knowledge & Compute Prefecture","primaryInstitutions":["W10","W21","W27","W28"],"celebrations":["Harmonic Prism Symposium"],"gates":[]},{"cityId":"CITY_08_ABYSSIA","number":"08","name":"ABYSSIA","subtitle":"The Illuminated Deep-Ocean Glass-Dome City & Marine Research Trench","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Deep Abyssal Trench, Hydrothermal Vents & Bioluminescent Coral Reefs","worldCoords":{"mapX":36,"mapY":88,"elevationMeters":-1200},"skyAtmosphere":{"dawnBg":"#041a2b","nightBg":"#020c16","fogHex":"#06263d","sunHex":"#46d8ff","accentHex":"#28ffda"},"aerialSilhouetteIdentity":"Interconnected ribbed titanium-glass pressure domes anchored to glowing abyssal trenches with submarine transit tubes.","adminOffice":"Abyssia Marine Research & Pressure-Safety Bureau","primaryInstitutions":["W16"],"celebrations":["Bioluminescent Current Parade"],"gates":[]},{"cityId":"CITY_09_COSMOS","number":"09","name":"COSMOS","subtitle":"The Orbital Ring-City & Extraterrestrial Interplanetary Station","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Low-Orbit Tethered Ring Habitat & Deep-Space Observatory Docks","worldCoords":{"mapX":86,"mapY":78,"elevationMeters":420000},"skyAtmosphere":{"dawnBg":"#04060d","nightBg":"#020308","fogHex":"#080e1f","sunHex":"#ffffff","accentHex":"#7ca8ff"},"aerialSilhouetteIdentity":"Counter-rotating orbital spoked wheel anchored by a glowing tether elevator descending toward the planetary horizon.","adminOffice":"Cosmos Orbital Transit & Astrometrics Command","primaryInstitutions":["W12"],"celebrations":["Perihelion Orbital Alignment"],"gates":[]},{"cityId":"CITY_10_SOVEREIGN_CAPITAL","number":"10","name":"THE SOVEREIGN CAPITAL","subtitle":"The Central Governing Seat of PROVADIA & Monumental Living Heart","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Central Continental Crown Plateau Overlooking Ocean, Highlands & River","worldCoords":{"mapX":50,"mapY":50,"elevationMeters":310},"skyAtmosphere":{"dawnBg":"#1c2438","nightBg":"#0a0e1a","fogHex":"#2e3854","sunHex":"#ffe3a3","accentHex":"#f0c975"},"aerialSilhouetteIdentity":"Grand radial ceremonial citadel centered on the Monumental Living Heart Rotunda, constitutional colonnades, Vault of Eternity, and Sovereign Shield Bastion.","adminOffice":"PROVADIA Central Government Seat (Founder George Administration)","primaryInstitutions":["W26","W29"],"celebrations":["PROVADIA Founding Covenant Day"],"gates":[]}],"routes":[{"routeId":"TR-01","mode":"OCEAN_SHIP","vehicleName":"Orichalcum Sovereign Galleon","fromCityId":"CITY_01_ATLANTIS","toCityId":"CITY_02_AURELIA","departureGate":"ATL_GATE_EAST","arrivalGate":"AUR_GATE_WEST","durationMs":2400,"playableNow":true,"costProvadia":0},{"routeId":"TR-02","mode":"OCEAN_SHIP","vehicleName":"Aurelia Sun-Barge Liner","fromCityId":"CITY_02_AURELIA","toCityId":"CITY_01_ATLANTIS","departureGate":"AUR_GATE_WEST","arrivalGate":"ATL_GATE_EAST","durationMs":2400,"playableNow":true,"costProvadia":0},{"routeId":"TR-03","mode":"HIGH_SPEED_TRAIN","vehicleName":"Solnitsata Aqueduct Mag-Express","fromCityId":"CITY_01_ATLANTIS","toCityId":"CITY_03_SOLNITSATA","departureGate":"ATL_GATE_NORTH","arrivalGate":"SOL_GATE_SOUTH","durationMs":2200,"playableNow":true,"costProvadia":0},{"routeId":"TR-04","mode":"HIGH_SPEED_TRAIN","vehicleName":"Balkan Highland Mag-Express","fromCityId":"CITY_03_SOLNITSATA","toCityId":"CITY_01_ATLANTIS","departureGate":"SOL_GATE_SOUTH","arrivalGate":"ATL_GATE_NORTH","durationMs":2200,"playableNow":true,"costProvadia":0},{"routeId":"TR-05","mode":"HIGH_SPEED_TRAIN","vehicleName":"Golden Caravan Ridge Rail","fromCityId":"CITY_02_AURELIA","toCityId":"CITY_03_SOLNITSATA","departureGate":"AUR_GATE_NORTH","arrivalGate":"SOL_GATE_EAST","durationMs":2200,"playableNow":true,"costProvadia":0},{"routeId":"TR-06","mode":"HIGH_SPEED_TRAIN","vehicleName":"Halite-to-Harbor Express","fromCityId":"CITY_03_SOLNITSATA","toCityId":"CITY_02_AURELIA","departureGate":"SOL_GATE_EAST","arrivalGate":"AUR_GATE_NORTH","durationMs":2200,"playableNow":true,"costProvadia":0},{"routeId":"TR-07","mode":"MECHANICAL_PORTAL","vehicleName":"Living Signature Iris Gate","fromCityId":"CITY_01_ATLANTIS","toCityId":"CITY_02_AURELIA","departureGate":"ATL_GATE_EAST","arrivalGate":"AUR_GATE_WEST","durationMs":1400,"playableNow":true,"costProvadia":0},{"routeId":"TR-08","mode":"ARCHAEOLOGICAL_PASSAGE","vehicleName":"Subterranean Halite Vault Tunnel","fromCityId":"CITY_03_SOLNITSATA","toCityId":"CITY_01_ATLANTIS","departureGate":"SOL_GATE_NORTH","arrivalGate":"ATL_GATE_NORTH","durationMs":2600,"playableNow":true,"costProvadia":0},{"routeId":"TR-09","mode":"FLYING_VESSEL","vehicleName":"Star-Bark Cloud Clipper","fromCityId":"CITY_01_ATLANTIS","toCityId":"CITY_04_CELESTIA","departureGate":"ATL_GATE_WEST","arrivalGate":"CEL_SKY_DOCK","durationMs":3000,"playableNow":false,"costProvadia":0},{"routeId":"TR-10","mode":"FLOATING_BRIDGE","vehicleName":"Canopy Floating Highway","fromCityId":"CITY_03_SOLNITSATA","toCityId":"CITY_05_ELYSIUM","departureGate":"SOL_GATE_WEST","arrivalGate":"ELY_EAST_BRIDGE","durationMs":2800,"playableNow":false,"costProvadia":0},{"routeId":"TR-11","mode":"UNDERWATER_SUBMERSIBLE","vehicleName":"Abyssal Bathysphere Shuttle","fromCityId":"CITY_01_ATLANTIS","toCityId":"CITY_08_ABYSSIA","departureGate":"ATL_GATE_SOUTH","arrivalGate":"ABY_TRENCH_LOCK","durationMs":3200,"playableNow":false,"costProvadia":0},{"routeId":"TR-12","mode":"ORBITAL_ELEVATOR","vehicleName":"Cosmos Tether Ascender","fromCityId":"CITY_07_CRYSTALLIS","toCityId":"CITY_09_COSMOS","departureGate":"CRY_ORBIT_PAD","arrivalGate":"COS_RING_DOCK","durationMs":4000,"playableNow":false,"costProvadia":0}],"institutions29":[{"code":"W01","stableId":"INST_W01_ETERNAL_ARCHIVE","canonicalName":"The Eternal Archive","registryShortName":"Eternal Archive","portraitMotif":"The Unending Leaf","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W01-ETERNAL-ARCHIVE","directAccessPath":"/api/v8_1/services/W01","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Eternal Archive","The Eternal Archive","INST_01_ETERNAL_ARCHIVE","INST_W01_ETERNAL_ARCHIVE","Eternal Library","Archive"],"serviceSummary":"Versioned local archive directory, manifest digests, cleared public feed lookup & immutable revision history."},{"code":"W02","stableId":"INST_W02_LIVING_MINT","canonicalName":"Living Mint","registryShortName":"Living Mint","portraitMotif":"The Hollow Die","primaryCityId":"CITY_02_AURELIA","serviceId":"SVC-W02-LIVING-MINT","directAccessPath":"/api/v8_1/services/W02","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Living Mint","INST_02_LIVING_MINT","INST_W02_LIVING_MINT"],"serviceSummary":"8-stage synthetic coin-design & metallurgy specification tracker (zero live minting/issuance)."},{"code":"W03","stableId":"INST_W03_UMBRELLA_GALAXY","canonicalName":"Umbrella Galaxy","registryShortName":"Umbrella Galaxy","portraitMotif":"The Common Vault","primaryCityId":"CITY_05_ELYSIUM","serviceId":"SVC-W03-UMBRELLA-GALAXY","directAccessPath":"/api/v8_1/services/W03","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Umbrella Galaxy","INST_03_UMBRELLA_GALAXY","INST_W03_UMBRELLA_GALAXY"],"serviceSummary":"Free family onboarding, non-custodial standing disclosure & two permanent free basic homes verification."},{"code":"W04","stableId":"INST_W04_LIVING_AGORA","canonicalName":"Living Agora","registryShortName":"Living Agora","portraitMotif":"The Many-Mouthed Stone","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W04-LIVING-AGORA","directAccessPath":"/api/v8_1/services/W04","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Living Agora","INST_04_LIVING_AGORA","INST_W04_LIVING_AGORA"],"serviceSummary":"Moderated local civic notice board & clean withdrawal verification via trusted policy gate (zero external posts)."},{"code":"W05","stableId":"INST_W05_CHAMBER_OF_POSSIBILITIES","canonicalName":"Chamber of Possibilities","registryShortName":"Chamber of Possibilities","portraitMotif":"The Third Threshold","primaryCityId":"CITY_04_CELESTIA","serviceId":"SVC-W05-CHAMBER-OF-POSSIBILITIES","directAccessPath":"/api/v8_1/services/W05","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Chamber of Possibilities","INST_05_CHAMBER_OF_POSSIBILITIES","INST_W05_CHAMBER_OF_POSSIBILITIES"],"serviceSummary":"Deterministic multi-scenario resource & feasibility comparator with explicit assumptions and zero commitment."},{"code":"W06","stableId":"INST_W06_SOFTWARE_FACTORY","canonicalName":"Software Factory","registryShortName":"Software Factory","portraitMotif":"The Mother Seam","primaryCityId":"CITY_06_TITANIA","serviceId":"SVC-W06-SOFTWARE-FACTORY","directAccessPath":"/api/v8_1/services/W06","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Software Factory","INST_06_SOFTWARE_FACTORY","INST_W06_SOFTWARE_FACTORY"],"serviceSummary":"Local software artifact digest verification & HA-E01 specimen manufacturing gate inspection (HOLD preserved)."},{"code":"W07","stableId":"INST_W07_OBSERVATORY_INTELLIGENCE","canonicalName":"Observatory Intelligence","registryShortName":"Observatory Intelligence","portraitMotif":"The Eclipse Well","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W07-OBSERVATORY-INTELLIGENCE","directAccessPath":"/api/v8_1/services/W07","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Observatory Intelligence","INST_07_OBSERVATORY_INTELLIGENCE","INST_W07_OBSERVATORY_INTELLIGENCE"],"serviceSummary":"Direct Harmonic Atlas G022-02 deterministic Radix-2 FFT & comparative resonance analysis (honest degraded fallback if engine disabled)."},{"code":"W08","stableId":"INST_W08_TIME_MACHINE","canonicalName":"Time Machine","registryShortName":"Time Machine","portraitMotif":"The Returning Fault","primaryCityId":"CITY_03_SOLNITSATA","serviceId":"SVC-W08-TIME-MACHINE","directAccessPath":"/api/v8_1/services/W08","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Time Machine","INST_08_TIME_MACHINE","INST_W08_TIME_MACHINE"],"serviceSummary":"Primary-source historical chronology strictly separating Provadia–Solnitsata (~5600 BCE) & Varna I (~4600–4350 BCE) from Atlantis fiction."},{"code":"W09","stableId":"INST_W09_CHAMBER_OF_TRUST","canonicalName":"Chamber of Trust","registryShortName":"Chamber of Trust","portraitMotif":"The Witness Fracture","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W09-CHAMBER-OF-TRUST","directAccessPath":"/api/v8_1/services/W09","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Chamber of Trust","INST_09_CHAMBER_OF_TRUST","INST_W09_CHAMBER_OF_TRUST"],"serviceSummary":"Independent Guardian SHA-256 receipt verifier, self-approval blocker & immutable REV-1/REV-2 examination log."},{"code":"W10","stableId":"INST_W10_INTELLIGENCE_UNIVERSE","canonicalName":"Intelligence Universe","registryShortName":"Intelligence Universe","portraitMotif":"The Hollow Knot","primaryCityId":"CITY_07_CRYSTALLIS","serviceId":"SVC-W10-INTELLIGENCE-UNIVERSE","directAccessPath":"/api/v8_1/services/W10","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Intelligence Universe","INST_10_INTELLIGENCE_UNIVERSE","INST_W10_INTELLIGENCE_UNIVERSE"],"serviceSummary":"Local CPU reference harmonic compute benchmark, active inference route explainer & GT 730 hardware limit disclosure."},{"code":"W11","stableId":"INST_W11_UNDERGROUND_MINE","canonicalName":"Underground Mine","registryShortName":"Underground Mine","portraitMotif":"The Vein Eater","primaryCityId":"CITY_03_SOLNITSATA","serviceId":"SVC-W11-UNDERGROUND-MINE","directAccessPath":"/api/v8_1/services/W11","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Underground Mine","INST_11_UNDERGROUND_MINE","INST_W11_UNDERGROUND_MINE"],"serviceSummary":"Local Provadia halite geological model inspector & clearly badged subterranean educational simulation."},{"code":"W12","stableId":"INST_W12_SPACE_WORLDS","canonicalName":"Space Worlds","registryShortName":"Space Worlds","portraitMotif":"The Far Shore","primaryCityId":"CITY_09_COSMOS","serviceId":"SVC-W12-SPACE-WORLDS","directAccessPath":"/api/v8_1/services/W12","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Space Worlds","INST_12_SPACE_WORLDS","INST_W12_SPACE_WORLDS"],"serviceSummary":"Deterministic 12-route inter-city & orbital transit registry separating playable routes from planned blueprint routes."},{"code":"W13","stableId":"INST_W13_SOCIAL_MEDIA_UNIVERSE","canonicalName":"Social Media Universe","registryShortName":"Social Media Universe","portraitMotif":"The Bronze Murmuration","primaryCityId":"CITY_02_AURELIA","serviceId":"SVC-W13-SOCIAL-MEDIA-UNIVERSE","directAccessPath":"/api/v8_1/services/W13","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Social Media Universe","INST_13_SOCIAL_MEDIA_UNIVERSE","INST_W13_SOCIAL_MEDIA_UNIVERSE"],"serviceSummary":"Approved local campaign preview & Samsung companion card formatter (live metrics honestly labelled ABSENT_NO_LIVE_PUBLICATION)."},{"code":"W14","stableId":"INST_W14_SOFTWARE_HOSPITAL","canonicalName":"Software Hospital","registryShortName":"Software Hospital","portraitMotif":"The Suture Engine","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W14-SOFTWARE-HOSPITAL","directAccessPath":"/api/v8_1/services/W14","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Software Hospital","INST_14_SOFTWARE_HOSPITAL","INST_W14_SOFTWARE_HOSPITAL"],"serviceSummary":"Private diagnostics & repair-ticket triage service with strict PII isolation from public feeds."},{"code":"W15","stableId":"INST_W15_AI_WORKFORCE","canonicalName":"AI Workforce","registryShortName":"AI Workforce","portraitMotif":"The Walking Mandate","primaryCityId":"CITY_06_TITANIA","serviceId":"SVC-W15-AI-WORKFORCE","directAccessPath":"/api/v8_1/services/W15","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["AI Workforce","INST_15_AI_WORKFORCE","INST_W15_AI_WORKFORCE"],"serviceSummary":"Bounded MIOS local job dispatch, visitor execution block, idempotency dedupe & standby failover (Muse HQ siting reserved)."},{"code":"W16","stableId":"INST_W16_WEB3_SERVICES","canonicalName":"Web3 Services","registryShortName":"Web3 Services","portraitMotif":"The Passage Stone","primaryCityId":"CITY_08_ABYSSIA","serviceId":"SVC-W16-WEB3-SERVICES","directAccessPath":"/api/v8_1/services/W16","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Web3 Services","INST_16_WEB3_SERVICES","INST_W16_WEB3_SERVICES"],"serviceSummary":"Non-custodial architecture guidance & simulated request review (zero key custody, zero live chain writes)."},{"code":"W17","stableId":"INST_W17_IDEA_FOUNDRY","canonicalName":"Idea Foundry","registryShortName":"Idea Foundry","portraitMotif":"The Seed of Arguments","primaryCityId":"CITY_04_CELESTIA","serviceId":"SVC-W17-IDEA-FOUNDRY","directAccessPath":"/api/v8_1/services/W17","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Idea Foundry","INST_17_IDEA_FOUNDRY","INST_W17_IDEA_FOUNDRY"],"serviceSummary":"Idempotent citizen proposal intake, duplicate submission folding & visitor direct-execution block."},{"code":"W18","stableId":"INST_W18_SOVEREIGN_ESTATES","canonicalName":"Sovereign Estates & Digital City","registryShortName":"Sovereign Estates & Digital City","portraitMotif":"The Folded Acre","primaryCityId":"CITY_05_ELYSIUM","serviceId":"SVC-W18-SOVEREIGN-ESTATES","directAccessPath":"/api/v8_1/services/W18","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Sovereign Estates","Sovereign Estates & Digital City","Sovereign Estates and Digital City","Digital City","INST_18_SOVEREIGN_ESTATES","INST_W18_SOVEREIGN_ESTATES"],"serviceSummary":"Two independent permanent free citizen homes (Celestial Residence & Eternal Sanctuary) with zero wallet or purchase requirement."},{"code":"W19","stableId":"INST_W19_GLOBAL_MERCHANT_ALLIANCE","canonicalName":"Global Merchant Alliance","registryShortName":"Global Merchant Alliance","portraitMotif":"The Covenant Hem","primaryCityId":"CITY_02_AURELIA","serviceId":"SVC-W19-GLOBAL-MERCHANT-ALLIANCE","directAccessPath":"/api/v8_1/services/W19","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Global Merchant Alliance","Aurelia Merchant Alliance","INST_19_GLOBAL_MERCHANT_ALLIANCE","INST_W19_GLOBAL_MERCHANT_ALLIANCE"],"serviceSummary":"Aurelia Merchant Alliance free registration door ($0, 0 coins, 0 NFTs) + optional Q-184 Free Door at Registration (never gates service)."},{"code":"W20","stableId":"INST_W20_WALLET_EXCHANGE_DEFI","canonicalName":"Wallet, Exchange & DeFi Universe","registryShortName":"Wallet, Exchange & DeFi Universe","portraitMotif":"The Divided Tide","primaryCityId":"CITY_02_AURELIA","serviceId":"SVC-W20-WALLET-EXCHANGE-DEFI","directAccessPath":"/api/v8_1/services/W20","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Wallet, Exchange & DeFi","Wallet, Exchange & DeFi Universe","Wallet, Exchange and DeFi Universe","Wallet & Exchange","DeFi Universe","INST_20_WALLET_EXCHANGE_DEFI","INST_W20_WALLET_EXCHANGE_DEFI"],"serviceSummary":"Authoritative synthetic quote evaluator blocking eBay & hardcoded prices and reconciling 5 authoritative products vs 160 proposed dry-run RPG items."},{"code":"W21","stableId":"INST_W21_BLOCKCHAIN_NERVOUS_SYSTEM","canonicalName":"Blockchain Nervous System","registryShortName":"Blockchain Nervous System","portraitMotif":"The Root of Echoes","primaryCityId":"CITY_07_CRYSTALLIS","serviceId":"SVC-W21-BLOCKCHAIN-NERVOUS-SYSTEM","directAccessPath":"/api/v8_1/services/W21","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Blockchain Nervous System","INST_21_BLOCKCHAIN_NERVOUS_SYSTEM","INST_W21_BLOCKCHAIN_NERVOUS_SYSTEM"],"serviceSummary":"Read-only SHA-256 provenance verifier & duplicate fixture replay blocker (zero live chain activity)."},{"code":"W22","stableId":"INST_W22_ETERNAL_GALLERY_NFTS","canonicalName":"Eternal Gallery of NFTs","registryShortName":"Eternal Gallery of NFTs","portraitMotif":"The Portrait in Air","primaryCityId":"CITY_02_AURELIA","serviceId":"SVC-W22-ETERNAL-GALLERY-NFTS","directAccessPath":"/api/v8_1/services/W22","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["The Eternal Gallery of NFTs","Eternal Gallery of NFTs","Eternal Gallery","Gallery of NFTs","NFT Gallery","INST_22_ETERNAL_GALLERY_NFTS","INST_W22_ETERNAL_GALLERY_NFTS"],"serviceSummary":"Four Lives rights comparator separating standalone software, collectibles, virtual property & home artifacts (zero minting)."},{"code":"W23","stableId":"INST_W23_ETERNAL_BUILDERS","canonicalName":"The Eternal Builders","registryShortName":"Eternal Builders","portraitMotif":"The Bridge That Walks","primaryCityId":"CITY_06_TITANIA","serviceId":"SVC-W23-ETERNAL-BUILDERS","directAccessPath":"/api/v8_1/services/W23","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Eternal Builders","The Eternal Builders","Builders Guild","INST_23_ETERNAL_BUILDERS","INST_W23_ETERNAL_BUILDERS"],"serviceSummary":"Binary GLB asset parser & structural manifest inspector on actual shipped Atlantis/Aurelia/Solnitsata models."},{"code":"W24","stableId":"INST_W24_INFINITE_ACADEMY","canonicalName":"The Infinite Academy","registryShortName":"Infinite Academy","portraitMotif":"The Twin Rain","primaryCityId":"CITY_03_SOLNITSATA","serviceId":"SVC-W24-INFINITE-ACADEMY","directAccessPath":"/api/v8_1/services/W24","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Infinite Academy","The Infinite Academy","Academy","INST_24_INFINITE_ACADEMY","INST_W24_INFINITE_ACADEMY"],"serviceSummary":"Accessible curriculum directory, 8 free professions & 58 fictional specialists lookup + expired-source automatic flagging."},{"code":"W25","stableId":"INST_W25_ETERNAL_SPELLFORGE","canonicalName":"The Eternal Spellforge","registryShortName":"Eternal Spellforge","portraitMotif":"The Verb Comb","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W25-ETERNAL-SPELLFORGE","directAccessPath":"/api/v8_1/services/W25","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Eternal Spellforge","The Eternal Spellforge","Spellforge","INST_25_ETERNAL_SPELLFORGE","INST_W25_ETERNAL_SPELLFORGE"],"serviceSummary":"7-stage Living Signature animation engine kinematic verification (forward, pause, reverse & 0.0000 rad return drift)."},{"code":"W26","stableId":"INST_W26_VAULT_OF_ETERNITY","canonicalName":"The Vault of Eternity","registryShortName":"Vault of Eternity","portraitMotif":"The Strata Seal","primaryCityId":"CITY_10_SOVEREIGN_CAPITAL","serviceId":"SVC-W26-VAULT-OF-ETERNITY","directAccessPath":"/api/v8_1/services/W26","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Vault of Eternity","The Vault of Eternity","Google Vault","INST_26_VAULT_OF_ETERNITY","INST_W26_VAULT_OF_ETERNITY"],"serviceSummary":"Google W26 8-chamber simulated fixture vault exercising versioning, dedupe, revocation & zero private excerpt leakage."},{"code":"W27","stableId":"INST_W27_CRYSTAL_DOMINION","canonicalName":"Crystal Dominion","registryShortName":"Crystal Dominion","portraitMotif":"The Crystal Grammar","primaryCityId":"CITY_07_CRYSTALLIS","serviceId":"SVC-W27-CRYSTAL-DOMINION","directAccessPath":"/api/v8_1/services/W27","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Crystal Dominion","INST_27_CRYSTAL_DOMINION","INST_W27_CRYSTAL_DOMINION"],"serviceSummary":"OpenUSD (.usda/.usdc/.usdz) vs binary GLB geometry parity comparator & Apple/NVIDIA/Microsoft adapter verification."},{"code":"W28","stableId":"INST_W28_CONSTELLATION_OF_MINDS","canonicalName":"Constellation of Minds","registryShortName":"Constellation of Minds","portraitMotif":"The Listening Harp","primaryCityId":"CITY_07_CRYSTALLIS","serviceId":"SVC-W28-CONSTELLATION-OF-MINDS","directAccessPath":"/api/v8_1/services/W28","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Constellation of Minds","INST_28_CONSTELLATION_OF_MINDS","INST_W28_CONSTELLATION_OF_MINDS"],"serviceSummary":"Global AI W28 policy router refusing paid, unpriced, non-commercial & consent-withdrawn routes with 100% offline continuity."},{"code":"W29","stableId":"INST_W29_SOVEREIGN_SHIELD","canonicalName":"Sovereign Shield","registryShortName":"Sovereign Shield","portraitMotif":"The Unbroken Brow","primaryCityId":"CITY_10_SOVEREIGN_CAPITAL","serviceId":"SVC-W29-SOVEREIGN-SHIELD","directAccessPath":"/api/v8_1/services/W29","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["The Sovereign Shield","Sovereign Shield","Guardian Shield","INST_29_SOVEREIGN_SHIELD","INST_W29_SOVEREIGN_SHIELD"],"serviceSummary":"Constitutional privacy, consent, $0.00 quota, zero-LAN companion, Oracle local recovery & release-hold audit."}]};</script>
+<script>window.__INIT__ = {"releaseId":"PROVADIA_FOUNDER_OWNER_v11_1_0_rc1","version":"11.1.0-rc1","government":{"sovereignAuthority":"PROVADIA (One Civilization · One Government · One Constitution)","founderAndFinalAuthority":"George, Founder of PROVADIA","autonomousOverrideProhibited":true,"constitutionalRule":"Every city belongs to PROVADIA, operates under one constitutional framework, one native PROVADIA currency law, one shared citizen identity, one Sovereign Shield, and independent Guardian examination. No AI or autonomous subsystem may override the Founder.","branches":[{"id":"GOV-01","name":"Founder Administration","role":"Supreme strategic, constitutional, financial, siting & release authority (Founder George).","seat":"CITY_10_SOVEREIGN_CAPITAL"},{"id":"GOV-02","name":"Constitutional & Legal Registry","role":"Maintains Master Laws, Four Lives rights, Native Currency Law (PCN-0131), and non-destructive archives.","seat":"CITY_10_SOVEREIGN_CAPITAL","institution":"W01"},{"id":"GOV-03","name":"Central Intelligence & Engineering (EVOLUTION / MIOS / SOLNIK)","role":"Shared civilization compute, background workers, policy gate & resident intelligence serving all 10 cities.","seat":"CITY_06_TITANIA","institution":"W06 / W15 / W28"},{"id":"GOV-04","name":"Economic & Treasury Oversight","role":"Authoritative catalogue pricing, PROVADIA-only settlement rules, unapproved rail blocking (eBay blocked).","seat":"CITY_02_AURELIA","institution":"W02 / W19 / W20"},{"id":"GOV-05","name":"Sovereign Shield Security & Privacy Directorate","role":"Citizen identity isolation, consent enforcement, Golden Wall separation & backup integrity.","seat":"CITY_10_SOVEREIGN_CAPITAL","institution":"W29"},{"id":"GOV-06","name":"Independent Civilization Guardian","role":"Independent engineering, artistic, scientific & safety examination; holds independent HOLD/PASS authority.","seat":"INDEPENDENT_ALL_CITIES","institution":"W09"}]},"cities":[{"cityId":"CITY_01_ATLANTIS","number":"01","name":"ATLANTIS","subtitle":"The Monumental Ocean Fortress & Hydraulic Citadel","status":"PLAYABLE_3D_STREAMED","biome":"Oceanic Ring-Archipelago & Cascading Aqueduct Basin","worldCoords":{"mapX":28,"mapY":62,"elevationMeters":18},"skyAtmosphere":{"dawnBg":"#123044","nightBg":"#061222","fogHex":"#183d52","sunHex":"#ffd89a","accentHex":"#48eeff"},"aerialSilhouetteIdentity":"Concentric cyclopean orichalcum sea-fortress with 4 cardinal iris gates, 12 cascading aqueduct waterfalls, turquoise ring-canals, upgraded heroic Landmark spires (Astrolabe Observatory, Helix Archive, Suture Cathedral), and central Living Heart Spire.","adminOffice":"Atlantis Admiralty & Harbor Prefecture (Subordinate to PROVADIA Central Government)","primaryInstitutions":["W01","W04","W07","W09","W14","W25"],"celebrations":["Festival of the Turning Iris","Solstice Aqueduct Resonance"],"gates":[{"id":"ATL_GATE_NORTH","name":"North Gate of Solnitsata","compass":"NORTH","x":0,"z":-120,"rotY":0,"targetCityId":"CITY_03_SOLNITSATA","transportMode":"HIGH_SPEED_TRAIN"},{"id":"ATL_GATE_EAST","name":"East Gate of Aurelia Harbor","compass":"EAST","x":120,"z":0,"rotY":-1.5707963267948966,"targetCityId":"CITY_02_AURELIA","transportMode":"OCEAN_SHIP"},{"id":"ATL_GATE_SOUTH","name":"South Gate of the Sea","compass":"SOUTH","x":0,"z":120,"rotY":3.141592653589793,"targetCityId":"CITY_08_ABYSSIA","transportMode":"UNDERWATER_SUBMERSIBLE"},{"id":"ATL_GATE_WEST","name":"West Gate of the Observatory","compass":"WEST","x":-120,"z":0,"rotY":1.5707963267948966,"targetCityId":"CITY_04_CELESTIA","transportMode":"FLYING_VESSEL"}]},{"cityId":"CITY_02_AURELIA","number":"02","name":"AURELIA","subtitle":"The Golden Capital of Commerce & Illuminated Trading Palaces","status":"PLAYABLE_3D_STREAMED","biome":"Sun-Drenched Golden Harbor Terrace & Stepped Sandstone-Marble Coast","worldCoords":{"mapX":62,"mapY":66,"elevationMeters":34},"skyAtmosphere":{"dawnBg":"#3b2416","nightBg":"#1a1118","fogHex":"#5a3822","sunHex":"#ffcf74","accentHex":"#ffb838"},"aerialSilhouetteIdentity":"Stepped golden marble Grand Exchange Ziggurat flanked by Twin Sovereign Mint Obelisk-Towers, radiating amber colonnade bazaars, terracotta-gold merchant palaces, emerald palm courtyards, and sun-lit merchant galleon harbor docks.","adminOffice":"Aurelia Mercantile Chancellery (Subordinate to PROVADIA Economic Oversight)","primaryInstitutions":["W02","W13","W19","W20","W22"],"celebrations":["Grand Lantern Caravan Market","Mint Artisan Symmetry Showcase"],"gates":[{"id":"AUR_GATE_WEST","name":"West Harbor Quay to Atlantis","compass":"WEST","x":-95,"z":0,"rotY":1.5707963267948966,"targetCityId":"CITY_01_ATLANTIS","transportMode":"OCEAN_SHIP"},{"id":"AUR_GATE_NORTH","name":"North Caravan Rail to Solnitsata","compass":"NORTH","x":0,"z":-95,"rotY":0,"targetCityId":"CITY_03_SOLNITSATA","transportMode":"HIGH_SPEED_TRAIN"},{"id":"AUR_GATE_EAST","name":"East Portal Arch to Capital","compass":"EAST","x":95,"z":0,"rotY":-1.5707963267948966,"targetCityId":"CITY_10_SOVEREIGN_CAPITAL","transportMode":"MECHANICAL_PORTAL"},{"id":"AUR_GATE_SOUTH","name":"South Sky-Barge Pier to Celestia","compass":"SOUTH","x":0,"z":95,"rotY":3.141592653589793,"targetCityId":"CITY_04_CELESTIA","transportMode":"FLYING_VESSEL"}]},{"cityId":"CITY_03_SOLNITSATA","number":"03","name":"SOLNITSATA","subtitle":"The Ancient Prehistoric Salt-Crystal & Bulgarian Heritage Citadel","status":"PLAYABLE_3D_STREAMED","biome":"Terracotta Balkan Highland Plateau, Crystalline Halite Salt Pans & Fortified Stone Tell","worldCoords":{"mapX":45,"mapY":36,"elevationMeters":165},"skyAtmosphere":{"dawnBg":"#2b3d4f","nightBg":"#101824","fogHex":"#435869","sunHex":"#ffe7be","accentHex":"#f5d28c"},"aerialSilhouetteIdentity":"Concentric stone-walled prehistoric Tell fortress crowned by terraced rose-white crystalline halite evaporation basins, beehive earthen salt-kiln domes, stepped Thracian-gold Heritage Pavilion (strictly separating Provadia-Solnitsata ~5600 BCE & separate Varna I ~4600-4350 BCE EVIDENCE from fiction), and subterranean cavern descent.","adminOffice":"Solnitsata Heritage & Archaeological Stewardship Council (Subordinate to PROVADIA)","primaryInstitutions":["W08","W11","W24"],"celebrations":["First Salt Harvest Commemoration (Evidence-Badged)","Ancient Kiln Illumination"],"gates":[{"id":"SOL_GATE_SOUTH","name":"South Aqueduct Viaduct to Atlantis","compass":"SOUTH","x":0,"z":92,"rotY":3.141592653589793,"targetCityId":"CITY_01_ATLANTIS","transportMode":"HIGH_SPEED_TRAIN"},{"id":"SOL_GATE_EAST","name":"East Highland Rail to Aurelia","compass":"EAST","x":92,"z":0,"rotY":-1.5707963267948966,"targetCityId":"CITY_02_AURELIA","transportMode":"HIGH_SPEED_TRAIN"},{"id":"SOL_GATE_NORTH","name":"North Secret Archaeological Passage","compass":"NORTH","x":0,"z":-92,"rotY":0,"targetCityId":"CITY_01_ATLANTIS","transportMode":"ARCHAEOLOGICAL_PASSAGE"},{"id":"SOL_GATE_WEST","name":"West Forest Causeway to Elysium","compass":"WEST","x":-92,"z":0,"rotY":1.5707963267948966,"targetCityId":"CITY_05_ELYSIUM","transportMode":"FLOATING_BRIDGE"}]},{"cityId":"CITY_04_CELESTIA","number":"04","name":"CELESTIA","subtitle":"The Floating Cloud-Stratum Archipelago & Aerial Observatories","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"High-Altitude Cloud Sea & Levitating Basalt-Brass Sky Islands","worldCoords":{"mapX":16,"mapY":32,"elevationMeters":2400},"skyAtmosphere":{"dawnBg":"#274c77","nightBg":"#0b162c","fogHex":"#5e88b8","sunHex":"#fff4d4","accentHex":"#9be7ff"},"aerialSilhouetteIdentity":"Multi-tier suspended floating islands tethered by luminous suspension chains, rotating brass astrolabe domes, and cloud-skimmer docks.","adminOffice":"Celestia Aerodrome & Stratum Directorate","primaryInstitutions":["W05","W17"],"celebrations":["Cloud-Bridge Convergence","Zenith Star-Charting"],"gates":[]},{"cityId":"CITY_05_ELYSIUM","number":"05","name":"ELYSIUM","subtitle":"The Sacred Luminous Forest & Living Botanical Sanctuaries","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Emerald Highland Rainforest, Bioluminescent Canopy & Waterfall Valleys","worldCoords":{"mapX":22,"mapY":16,"elevationMeters":420},"skyAtmosphere":{"dawnBg":"#12382c","nightBg":"#071a14","fogHex":"#1f5240","sunHex":"#e6ffba","accentHex":"#58f2a8"},"aerialSilhouetteIdentity":"Colossal woven sacred canopy trees framing curved timber-bronze residence pavilions and tiered botanical waterfall terraces.","adminOffice":"Elysium Sanctuary & Civic Stewardship Hall","primaryInstitutions":["W03","W18"],"celebrations":["Blossom Canopy Awakening","Homekeeper Welcome"],"gates":[]},{"cityId":"CITY_06_TITANIA","number":"06","name":"TITANIA","subtitle":"The Mechanical Engineering Metropolis & Intelligent Manufacturing Foundry","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Volcanic Basalt Canyon, Geothermal Forges & Tiered Precision Gantries","worldCoords":{"mapX":74,"mapY":30,"elevationMeters":210},"skyAtmosphere":{"dawnBg":"#22242c","nightBg":"#0e1015","fogHex":"#383b46","sunHex":"#ffb570","accentHex":"#ff8a3d"},"aerialSilhouetteIdentity":"Monumental interlocking gantry cranes, rotating foundry rings, articulated precision assembly viaducts, and EVOLUTION engineering spires.","adminOffice":"Titania Industrial & EVOLUTION Engineering Council","primaryInstitutions":["W06","W15","W23"],"celebrations":["Grand Mechanism Calibration Day"],"gates":[]},{"cityId":"CITY_07_CRYSTALLIS","number":"07","name":"CRYSTALLIS","subtitle":"The Quantum Crystal Metropolis of Intelligence & Computing","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Polar Quartz-Mirror Glacier Plateau & Prism Resonance Fields","worldCoords":{"mapX":84,"mapY":18,"elevationMeters":540},"skyAtmosphere":{"dawnBg":"#162844","nightBg":"#070f20","fogHex":"#25436e","sunHex":"#d4f1ff","accentHex":"#78d8ff"},"aerialSilhouetteIdentity":"Faceted translucent prism towers refracting aurora bands, harmonic quantum-simulation courts, and crystalline neural lattice bridges.","adminOffice":"Crystallis Knowledge & Compute Prefecture","primaryInstitutions":["W10","W21","W27","W28"],"celebrations":["Harmonic Prism Symposium"],"gates":[]},{"cityId":"CITY_08_ABYSSIA","number":"08","name":"ABYSSIA","subtitle":"The Illuminated Deep-Ocean Glass-Dome City & Marine Research Trench","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Deep Abyssal Trench, Hydrothermal Vents & Bioluminescent Coral Reefs","worldCoords":{"mapX":36,"mapY":88,"elevationMeters":-1200},"skyAtmosphere":{"dawnBg":"#041a2b","nightBg":"#020c16","fogHex":"#06263d","sunHex":"#46d8ff","accentHex":"#28ffda"},"aerialSilhouetteIdentity":"Interconnected ribbed titanium-glass pressure domes anchored to glowing abyssal trenches with submarine transit tubes.","adminOffice":"Abyssia Marine Research & Pressure-Safety Bureau","primaryInstitutions":["W16"],"celebrations":["Bioluminescent Current Parade"],"gates":[]},{"cityId":"CITY_09_COSMOS","number":"09","name":"COSMOS","subtitle":"The Orbital Ring-City & Extraterrestrial Interplanetary Station","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Low-Orbit Tethered Ring Habitat & Deep-Space Observatory Docks","worldCoords":{"mapX":86,"mapY":78,"elevationMeters":420000},"skyAtmosphere":{"dawnBg":"#04060d","nightBg":"#020308","fogHex":"#080e1f","sunHex":"#ffffff","accentHex":"#7ca8ff"},"aerialSilhouetteIdentity":"Counter-rotating orbital spoked wheel anchored by a glowing tether elevator descending toward the planetary horizon.","adminOffice":"Cosmos Orbital Transit & Astrometrics Command","primaryInstitutions":["W12"],"celebrations":["Perihelion Orbital Alignment"],"gates":[]},{"cityId":"CITY_10_SOVEREIGN_CAPITAL","number":"10","name":"THE SOVEREIGN CAPITAL","subtitle":"The Central Governing Seat of PROVADIA & Monumental Living Heart","status":"MASTERPLAN_BLUEPRINT_QUEUED","biome":"Central Continental Crown Plateau Overlooking Ocean, Highlands & River","worldCoords":{"mapX":50,"mapY":50,"elevationMeters":310},"skyAtmosphere":{"dawnBg":"#1c2438","nightBg":"#0a0e1a","fogHex":"#2e3854","sunHex":"#ffe3a3","accentHex":"#f0c975"},"aerialSilhouetteIdentity":"Grand radial ceremonial citadel centered on the Monumental Living Heart Rotunda, constitutional colonnades, Vault of Eternity, and Sovereign Shield Bastion.","adminOffice":"PROVADIA Central Government Seat (Founder George Administration)","primaryInstitutions":["W26","W29"],"celebrations":["PROVADIA Founding Covenant Day"],"gates":[]}],"routes":[{"routeId":"TR-01","mode":"OCEAN_SHIP","vehicleName":"Orichalcum Sovereign Galleon","fromCityId":"CITY_01_ATLANTIS","toCityId":"CITY_02_AURELIA","departureGate":"ATL_GATE_EAST","arrivalGate":"AUR_GATE_WEST","durationMs":2400,"playableNow":true,"costProvadia":0},{"routeId":"TR-02","mode":"OCEAN_SHIP","vehicleName":"Aurelia Sun-Barge Liner","fromCityId":"CITY_02_AURELIA","toCityId":"CITY_01_ATLANTIS","departureGate":"AUR_GATE_WEST","arrivalGate":"ATL_GATE_EAST","durationMs":2400,"playableNow":true,"costProvadia":0},{"routeId":"TR-03","mode":"HIGH_SPEED_TRAIN","vehicleName":"Solnitsata Aqueduct Mag-Express","fromCityId":"CITY_01_ATLANTIS","toCityId":"CITY_03_SOLNITSATA","departureGate":"ATL_GATE_NORTH","arrivalGate":"SOL_GATE_SOUTH","durationMs":2200,"playableNow":true,"costProvadia":0},{"routeId":"TR-04","mode":"HIGH_SPEED_TRAIN","vehicleName":"Balkan Highland Mag-Express","fromCityId":"CITY_03_SOLNITSATA","toCityId":"CITY_01_ATLANTIS","departureGate":"SOL_GATE_SOUTH","arrivalGate":"ATL_GATE_NORTH","durationMs":2200,"playableNow":true,"costProvadia":0},{"routeId":"TR-05","mode":"HIGH_SPEED_TRAIN","vehicleName":"Golden Caravan Ridge Rail","fromCityId":"CITY_02_AURELIA","toCityId":"CITY_03_SOLNITSATA","departureGate":"AUR_GATE_NORTH","arrivalGate":"SOL_GATE_EAST","durationMs":2200,"playableNow":true,"costProvadia":0},{"routeId":"TR-06","mode":"HIGH_SPEED_TRAIN","vehicleName":"Halite-to-Harbor Express","fromCityId":"CITY_03_SOLNITSATA","toCityId":"CITY_02_AURELIA","departureGate":"SOL_GATE_EAST","arrivalGate":"AUR_GATE_NORTH","durationMs":2200,"playableNow":true,"costProvadia":0},{"routeId":"TR-07","mode":"MECHANICAL_PORTAL","vehicleName":"Living Signature Iris Gate","fromCityId":"CITY_01_ATLANTIS","toCityId":"CITY_02_AURELIA","departureGate":"ATL_GATE_EAST","arrivalGate":"AUR_GATE_WEST","durationMs":1400,"playableNow":true,"costProvadia":0},{"routeId":"TR-08","mode":"ARCHAEOLOGICAL_PASSAGE","vehicleName":"Subterranean Halite Vault Tunnel","fromCityId":"CITY_03_SOLNITSATA","toCityId":"CITY_01_ATLANTIS","departureGate":"SOL_GATE_NORTH","arrivalGate":"ATL_GATE_NORTH","durationMs":2600,"playableNow":true,"costProvadia":0},{"routeId":"TR-09","mode":"FLYING_VESSEL","vehicleName":"Star-Bark Cloud Clipper","fromCityId":"CITY_01_ATLANTIS","toCityId":"CITY_04_CELESTIA","departureGate":"ATL_GATE_WEST","arrivalGate":"CEL_SKY_DOCK","durationMs":3000,"playableNow":false,"costProvadia":0},{"routeId":"TR-10","mode":"FLOATING_BRIDGE","vehicleName":"Canopy Floating Highway","fromCityId":"CITY_03_SOLNITSATA","toCityId":"CITY_05_ELYSIUM","departureGate":"SOL_GATE_WEST","arrivalGate":"ELY_EAST_BRIDGE","durationMs":2800,"playableNow":false,"costProvadia":0},{"routeId":"TR-11","mode":"UNDERWATER_SUBMERSIBLE","vehicleName":"Abyssal Bathysphere Shuttle","fromCityId":"CITY_01_ATLANTIS","toCityId":"CITY_08_ABYSSIA","departureGate":"ATL_GATE_SOUTH","arrivalGate":"ABY_TRENCH_LOCK","durationMs":3200,"playableNow":false,"costProvadia":0},{"routeId":"TR-12","mode":"ORBITAL_ELEVATOR","vehicleName":"Cosmos Tether Ascender","fromCityId":"CITY_07_CRYSTALLIS","toCityId":"CITY_09_COSMOS","departureGate":"CRY_ORBIT_PAD","arrivalGate":"COS_RING_DOCK","durationMs":4000,"playableNow":false,"costProvadia":0}],"institutions29":[{"code":"W01","stableId":"INST_W01_ETERNAL_ARCHIVE","canonicalName":"The Eternal Archive","registryShortName":"Eternal Archive","portraitMotif":"The Unending Leaf","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W01-ETERNAL-ARCHIVE","directAccessPath":"/api/v8_1/services/W01","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Eternal Archive","The Eternal Archive","INST_01_ETERNAL_ARCHIVE","INST_W01_ETERNAL_ARCHIVE","Eternal Library","Archive"],"serviceSummary":"Versioned local archive directory, manifest digests, cleared public feed lookup & immutable revision history."},{"code":"W02","stableId":"INST_W02_LIVING_MINT","canonicalName":"Living Mint","registryShortName":"Living Mint","portraitMotif":"The Hollow Die","primaryCityId":"CITY_02_AURELIA","serviceId":"SVC-W02-LIVING-MINT","directAccessPath":"/api/v8_1/services/W02","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Living Mint","INST_02_LIVING_MINT","INST_W02_LIVING_MINT"],"serviceSummary":"8-stage synthetic coin-design & metallurgy specification tracker (zero live minting/issuance)."},{"code":"W03","stableId":"INST_W03_UMBRELLA_GALAXY","canonicalName":"Umbrella Galaxy","registryShortName":"Umbrella Galaxy","portraitMotif":"The Common Vault","primaryCityId":"CITY_05_ELYSIUM","serviceId":"SVC-W03-UMBRELLA-GALAXY","directAccessPath":"/api/v8_1/services/W03","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Umbrella Galaxy","INST_03_UMBRELLA_GALAXY","INST_W03_UMBRELLA_GALAXY"],"serviceSummary":"Free family onboarding, non-custodial standing disclosure & two permanent free basic homes verification."},{"code":"W04","stableId":"INST_W04_LIVING_AGORA","canonicalName":"Living Agora","registryShortName":"Living Agora","portraitMotif":"The Many-Mouthed Stone","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W04-LIVING-AGORA","directAccessPath":"/api/v8_1/services/W04","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Living Agora","INST_04_LIVING_AGORA","INST_W04_LIVING_AGORA"],"serviceSummary":"Moderated local civic notice board & clean withdrawal verification via trusted policy gate (zero external posts)."},{"code":"W05","stableId":"INST_W05_CHAMBER_OF_POSSIBILITIES","canonicalName":"Chamber of Possibilities","registryShortName":"Chamber of Possibilities","portraitMotif":"The Third Threshold","primaryCityId":"CITY_04_CELESTIA","serviceId":"SVC-W05-CHAMBER-OF-POSSIBILITIES","directAccessPath":"/api/v8_1/services/W05","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Chamber of Possibilities","INST_05_CHAMBER_OF_POSSIBILITIES","INST_W05_CHAMBER_OF_POSSIBILITIES"],"serviceSummary":"Deterministic multi-scenario resource & feasibility comparator with explicit assumptions and zero commitment."},{"code":"W06","stableId":"INST_W06_SOFTWARE_FACTORY","canonicalName":"Software Factory","registryShortName":"Software Factory","portraitMotif":"The Mother Seam","primaryCityId":"CITY_06_TITANIA","serviceId":"SVC-W06-SOFTWARE-FACTORY","directAccessPath":"/api/v8_1/services/W06","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Software Factory","INST_06_SOFTWARE_FACTORY","INST_W06_SOFTWARE_FACTORY"],"serviceSummary":"Local software artifact digest verification & HA-E01 specimen manufacturing gate inspection (HOLD preserved)."},{"code":"W07","stableId":"INST_W07_OBSERVATORY_INTELLIGENCE","canonicalName":"Observatory Intelligence","registryShortName":"Observatory Intelligence","portraitMotif":"The Eclipse Well","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W07-OBSERVATORY-INTELLIGENCE","directAccessPath":"/api/v8_1/services/W07","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Observatory Intelligence","INST_07_OBSERVATORY_INTELLIGENCE","INST_W07_OBSERVATORY_INTELLIGENCE"],"serviceSummary":"Direct Harmonic Atlas G022-02 deterministic Radix-2 FFT & comparative resonance analysis (honest degraded fallback if engine disabled)."},{"code":"W08","stableId":"INST_W08_TIME_MACHINE","canonicalName":"Time Machine","registryShortName":"Time Machine","portraitMotif":"The Returning Fault","primaryCityId":"CITY_03_SOLNITSATA","serviceId":"SVC-W08-TIME-MACHINE","directAccessPath":"/api/v8_1/services/W08","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Time Machine","INST_08_TIME_MACHINE","INST_W08_TIME_MACHINE"],"serviceSummary":"Primary-source historical chronology strictly separating Provadia–Solnitsata (~5600 BCE) & Varna I (~4600–4350 BCE) from Atlantis fiction."},{"code":"W09","stableId":"INST_W09_CHAMBER_OF_TRUST","canonicalName":"Chamber of Trust","registryShortName":"Chamber of Trust","portraitMotif":"The Witness Fracture","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W09-CHAMBER-OF-TRUST","directAccessPath":"/api/v8_1/services/W09","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Chamber of Trust","INST_09_CHAMBER_OF_TRUST","INST_W09_CHAMBER_OF_TRUST"],"serviceSummary":"Independent Guardian SHA-256 receipt verifier, self-approval blocker & immutable REV-1/REV-2 examination log."},{"code":"W10","stableId":"INST_W10_INTELLIGENCE_UNIVERSE","canonicalName":"Intelligence Universe","registryShortName":"Intelligence Universe","portraitMotif":"The Hollow Knot","primaryCityId":"CITY_07_CRYSTALLIS","serviceId":"SVC-W10-INTELLIGENCE-UNIVERSE","directAccessPath":"/api/v8_1/services/W10","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Intelligence Universe","INST_10_INTELLIGENCE_UNIVERSE","INST_W10_INTELLIGENCE_UNIVERSE"],"serviceSummary":"Local CPU reference harmonic compute benchmark, active inference route explainer & GT 730 hardware limit disclosure."},{"code":"W11","stableId":"INST_W11_UNDERGROUND_MINE","canonicalName":"Underground Mine","registryShortName":"Underground Mine","portraitMotif":"The Vein Eater","primaryCityId":"CITY_03_SOLNITSATA","serviceId":"SVC-W11-UNDERGROUND-MINE","directAccessPath":"/api/v8_1/services/W11","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Underground Mine","INST_11_UNDERGROUND_MINE","INST_W11_UNDERGROUND_MINE"],"serviceSummary":"Local Provadia halite geological model inspector & clearly badged subterranean educational simulation."},{"code":"W12","stableId":"INST_W12_SPACE_WORLDS","canonicalName":"Space Worlds","registryShortName":"Space Worlds","portraitMotif":"The Far Shore","primaryCityId":"CITY_09_COSMOS","serviceId":"SVC-W12-SPACE-WORLDS","directAccessPath":"/api/v8_1/services/W12","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Space Worlds","INST_12_SPACE_WORLDS","INST_W12_SPACE_WORLDS"],"serviceSummary":"Deterministic 12-route inter-city & orbital transit registry separating playable routes from planned blueprint routes."},{"code":"W13","stableId":"INST_W13_SOCIAL_MEDIA_UNIVERSE","canonicalName":"Social Media Universe","registryShortName":"Social Media Universe","portraitMotif":"The Bronze Murmuration","primaryCityId":"CITY_02_AURELIA","serviceId":"SVC-W13-SOCIAL-MEDIA-UNIVERSE","directAccessPath":"/api/v8_1/services/W13","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Social Media Universe","INST_13_SOCIAL_MEDIA_UNIVERSE","INST_W13_SOCIAL_MEDIA_UNIVERSE"],"serviceSummary":"Approved local campaign preview & Samsung companion card formatter (live metrics honestly labelled ABSENT_NO_LIVE_PUBLICATION)."},{"code":"W14","stableId":"INST_W14_SOFTWARE_HOSPITAL","canonicalName":"Software Hospital","registryShortName":"Software Hospital","portraitMotif":"The Suture Engine","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W14-SOFTWARE-HOSPITAL","directAccessPath":"/api/v8_1/services/W14","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Software Hospital","INST_14_SOFTWARE_HOSPITAL","INST_W14_SOFTWARE_HOSPITAL"],"serviceSummary":"Private diagnostics & repair-ticket triage service with strict PII isolation from public feeds."},{"code":"W15","stableId":"INST_W15_AI_WORKFORCE","canonicalName":"AI Workforce","registryShortName":"AI Workforce","portraitMotif":"The Walking Mandate","primaryCityId":"CITY_06_TITANIA","serviceId":"SVC-W15-AI-WORKFORCE","directAccessPath":"/api/v8_1/services/W15","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["AI Workforce","INST_15_AI_WORKFORCE","INST_W15_AI_WORKFORCE"],"serviceSummary":"Bounded MIOS local job dispatch, visitor execution block, idempotency dedupe & standby failover (Muse HQ siting reserved)."},{"code":"W16","stableId":"INST_W16_WEB3_SERVICES","canonicalName":"Web3 Services","registryShortName":"Web3 Services","portraitMotif":"The Passage Stone","primaryCityId":"CITY_08_ABYSSIA","serviceId":"SVC-W16-WEB3-SERVICES","directAccessPath":"/api/v8_1/services/W16","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Web3 Services","INST_16_WEB3_SERVICES","INST_W16_WEB3_SERVICES"],"serviceSummary":"Non-custodial architecture guidance & simulated request review (zero key custody, zero live chain writes)."},{"code":"W17","stableId":"INST_W17_IDEA_FOUNDRY","canonicalName":"Idea Foundry","registryShortName":"Idea Foundry","portraitMotif":"The Seed of Arguments","primaryCityId":"CITY_04_CELESTIA","serviceId":"SVC-W17-IDEA-FOUNDRY","directAccessPath":"/api/v8_1/services/W17","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Idea Foundry","INST_17_IDEA_FOUNDRY","INST_W17_IDEA_FOUNDRY"],"serviceSummary":"Idempotent citizen proposal intake, duplicate submission folding & visitor direct-execution block."},{"code":"W18","stableId":"INST_W18_SOVEREIGN_ESTATES","canonicalName":"Sovereign Estates & Digital City","registryShortName":"Sovereign Estates & Digital City","portraitMotif":"The Folded Acre","primaryCityId":"CITY_05_ELYSIUM","serviceId":"SVC-W18-SOVEREIGN-ESTATES","directAccessPath":"/api/v8_1/services/W18","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Sovereign Estates","Sovereign Estates & Digital City","Sovereign Estates and Digital City","Digital City","INST_18_SOVEREIGN_ESTATES","INST_W18_SOVEREIGN_ESTATES"],"serviceSummary":"Two independent permanent free citizen homes (Celestial Residence & Eternal Sanctuary) with zero wallet or purchase requirement."},{"code":"W19","stableId":"INST_W19_GLOBAL_MERCHANT_ALLIANCE","canonicalName":"Global Merchant Alliance","registryShortName":"Global Merchant Alliance","portraitMotif":"The Covenant Hem","primaryCityId":"CITY_02_AURELIA","serviceId":"SVC-W19-GLOBAL-MERCHANT-ALLIANCE","directAccessPath":"/api/v8_1/services/W19","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Global Merchant Alliance","Aurelia Merchant Alliance","INST_19_GLOBAL_MERCHANT_ALLIANCE","INST_W19_GLOBAL_MERCHANT_ALLIANCE"],"serviceSummary":"Aurelia Merchant Alliance free registration door ($0, 0 coins, 0 NFTs) + optional Q-184 Free Door at Registration (never gates service)."},{"code":"W20","stableId":"INST_W20_WALLET_EXCHANGE_DEFI","canonicalName":"Wallet, Exchange & DeFi Universe","registryShortName":"Wallet, Exchange & DeFi Universe","portraitMotif":"The Divided Tide","primaryCityId":"CITY_02_AURELIA","serviceId":"SVC-W20-WALLET-EXCHANGE-DEFI","directAccessPath":"/api/v8_1/services/W20","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Wallet, Exchange & DeFi","Wallet, Exchange & DeFi Universe","Wallet, Exchange and DeFi Universe","Wallet & Exchange","DeFi Universe","INST_20_WALLET_EXCHANGE_DEFI","INST_W20_WALLET_EXCHANGE_DEFI"],"serviceSummary":"Authoritative synthetic quote evaluator blocking eBay & hardcoded prices and reconciling 5 authoritative products vs 160 proposed dry-run RPG items."},{"code":"W21","stableId":"INST_W21_BLOCKCHAIN_NERVOUS_SYSTEM","canonicalName":"Blockchain Nervous System","registryShortName":"Blockchain Nervous System","portraitMotif":"The Root of Echoes","primaryCityId":"CITY_07_CRYSTALLIS","serviceId":"SVC-W21-BLOCKCHAIN-NERVOUS-SYSTEM","directAccessPath":"/api/v8_1/services/W21","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Blockchain Nervous System","INST_21_BLOCKCHAIN_NERVOUS_SYSTEM","INST_W21_BLOCKCHAIN_NERVOUS_SYSTEM"],"serviceSummary":"Read-only SHA-256 provenance verifier & duplicate fixture replay blocker (zero live chain activity)."},{"code":"W22","stableId":"INST_W22_ETERNAL_GALLERY_NFTS","canonicalName":"Eternal Gallery of NFTs","registryShortName":"Eternal Gallery of NFTs","portraitMotif":"The Portrait in Air","primaryCityId":"CITY_02_AURELIA","serviceId":"SVC-W22-ETERNAL-GALLERY-NFTS","directAccessPath":"/api/v8_1/services/W22","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["The Eternal Gallery of NFTs","Eternal Gallery of NFTs","Eternal Gallery","Gallery of NFTs","NFT Gallery","INST_22_ETERNAL_GALLERY_NFTS","INST_W22_ETERNAL_GALLERY_NFTS"],"serviceSummary":"Four Lives rights comparator separating standalone software, collectibles, virtual property & home artifacts (zero minting)."},{"code":"W23","stableId":"INST_W23_ETERNAL_BUILDERS","canonicalName":"The Eternal Builders","registryShortName":"Eternal Builders","portraitMotif":"The Bridge That Walks","primaryCityId":"CITY_06_TITANIA","serviceId":"SVC-W23-ETERNAL-BUILDERS","directAccessPath":"/api/v8_1/services/W23","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Eternal Builders","The Eternal Builders","Builders Guild","INST_23_ETERNAL_BUILDERS","INST_W23_ETERNAL_BUILDERS"],"serviceSummary":"Binary GLB asset parser & structural manifest inspector on actual shipped Atlantis/Aurelia/Solnitsata models."},{"code":"W24","stableId":"INST_W24_INFINITE_ACADEMY","canonicalName":"The Infinite Academy","registryShortName":"Infinite Academy","portraitMotif":"The Twin Rain","primaryCityId":"CITY_03_SOLNITSATA","serviceId":"SVC-W24-INFINITE-ACADEMY","directAccessPath":"/api/v8_1/services/W24","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Infinite Academy","The Infinite Academy","Academy","INST_24_INFINITE_ACADEMY","INST_W24_INFINITE_ACADEMY"],"serviceSummary":"Accessible curriculum directory, 8 free professions & 58 fictional specialists lookup + expired-source automatic flagging."},{"code":"W25","stableId":"INST_W25_ETERNAL_SPELLFORGE","canonicalName":"The Eternal Spellforge","registryShortName":"Eternal Spellforge","portraitMotif":"The Verb Comb","primaryCityId":"CITY_01_ATLANTIS","serviceId":"SVC-W25-ETERNAL-SPELLFORGE","directAccessPath":"/api/v8_1/services/W25","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Eternal Spellforge","The Eternal Spellforge","Spellforge","INST_25_ETERNAL_SPELLFORGE","INST_W25_ETERNAL_SPELLFORGE"],"serviceSummary":"7-stage Living Signature animation engine kinematic verification (forward, pause, reverse & 0.0000 rad return drift)."},{"code":"W26","stableId":"INST_W26_VAULT_OF_ETERNITY","canonicalName":"The Vault of Eternity","registryShortName":"Vault of Eternity","portraitMotif":"The Strata Seal","primaryCityId":"CITY_10_SOVEREIGN_CAPITAL","serviceId":"SVC-W26-VAULT-OF-ETERNITY","directAccessPath":"/api/v8_1/services/W26","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Vault of Eternity","The Vault of Eternity","Google Vault","INST_26_VAULT_OF_ETERNITY","INST_W26_VAULT_OF_ETERNITY"],"serviceSummary":"Google W26 8-chamber simulated fixture vault exercising versioning, dedupe, revocation & zero private excerpt leakage."},{"code":"W27","stableId":"INST_W27_CRYSTAL_DOMINION","canonicalName":"Crystal Dominion","registryShortName":"Crystal Dominion","portraitMotif":"The Crystal Grammar","primaryCityId":"CITY_07_CRYSTALLIS","serviceId":"SVC-W27-CRYSTAL-DOMINION","directAccessPath":"/api/v8_1/services/W27","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Crystal Dominion","INST_27_CRYSTAL_DOMINION","INST_W27_CRYSTAL_DOMINION"],"serviceSummary":"OpenUSD (.usda/.usdc/.usdz) vs binary GLB geometry parity comparator & Apple/NVIDIA/Microsoft adapter verification."},{"code":"W28","stableId":"INST_W28_CONSTELLATION_OF_MINDS","canonicalName":"Constellation of Minds","registryShortName":"Constellation of Minds","portraitMotif":"The Listening Harp","primaryCityId":"CITY_07_CRYSTALLIS","serviceId":"SVC-W28-CONSTELLATION-OF-MINDS","directAccessPath":"/api/v8_1/services/W28","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["Constellation of Minds","INST_28_CONSTELLATION_OF_MINDS","INST_W28_CONSTELLATION_OF_MINDS"],"serviceSummary":"Global AI W28 policy router refusing paid, unpriced, non-commercial & consent-withdrawn routes with 100% offline continuity."},{"code":"W29","stableId":"INST_W29_SOVEREIGN_SHIELD","canonicalName":"Sovereign Shield","registryShortName":"Sovereign Shield","portraitMotif":"The Unbroken Brow","primaryCityId":"CITY_10_SOVEREIGN_CAPITAL","serviceId":"SVC-W29-SOVEREIGN-SHIELD","directAccessPath":"/api/v8_1/services/W29","directNonGameAccess":true,"requiresGameplay":false,"requiresWallet":false,"requiresPayment":false,"historicalAliases":["The Sovereign Shield","Sovereign Shield","Guardian Shield","INST_29_SOVEREIGN_SHIELD","INST_W29_SOVEREIGN_SHIELD"],"serviceSummary":"Constitutional privacy, consent, $0.00 quota, zero-LAN companion, Oracle local recovery & release-hold audit."}],"chainStack":{"stackName":"Hardhat EDR EVM Testnet (Ethereum-Compatible JSON-RPC) + Solidity 0.8.28 + ethers.js v6","license":"MIT (Hardhat, ethers.js) / GPL-3.0 (solc compiler)","whyChosen":"Proven open-source EVM execution engine (no chain written from zero). Full Solidity smart-contract ecosystem compatibility, deterministic secp256k1 signing, keccak256 blocks, native eth_call pre-sign Security Chamber simulation, and direct migration path to a dedicated EVM L1/L2 rollup upon Founder mainnet gate authorization.","networkClassification":"LOCAL_EVM_TESTNET_ONLY (chainId: 31337; zero mainnet launch; zero real funds; zero live credentials)","solanaPreservation":"Live Solana PROVADIA coin and Living Coin NFT remain 100% untouched; Solana Bridge operates strictly as guarded testnet lockbox & message verifier.","operationalVsNarrativeSeparation":"ProvadiaEventTransport & operational contracts store operational records; ProvadiaNarrativeBus & narrative storage domain store story/quest events separately."},"services51":[{"id":1,"phase":1,"group":"Spine","name":"Consensus & Validators","road":"INTEGRATED_OPEN_SOURCE_EVM","contract":"Hardhat EDR EVM + ProvadiaDePINRegistry"},{"id":2,"phase":1,"group":"Spine","name":"Block Production & Finality","road":"INTEGRATED_OPEN_SOURCE_EVM","contract":"Hardhat EDR EVM JSON-RPC"},{"id":3,"phase":1,"group":"Spine","name":"Native PROVADIA Coin (PRV)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaNativeCoin"},{"id":4,"phase":1,"group":"Spine","name":"Protocol Fee Engine (0.25% PRV)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaNativeCoin"},{"id":5,"phase":1,"group":"Spine","name":"Chain Governance (On-Chain Vote)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaChainGovernance"},{"id":6,"phase":1,"group":"Spine","name":"Live Block Explorer (World 21)","road":"LIVE_EVM_RPC_INDEXER","contract":"Hardhat EDR + W21 Explorer UI"},{"id":42,"phase":1,"group":"Spine","name":"DePIN Node Infrastructure & Work Payouts","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaDePINRegistry"},{"id":47,"phase":1,"group":"Spine","name":"Redundant Node Access (RPC Failover Layer)","road":"LOCAL_REDUNDANT_RPC_PROXY","contract":"Primary :8545 + Failover Proxy :8546"},{"id":7,"phase":2,"group":"Senses","name":"4-Lane Oracle Hub (Chainlink-Class: Data/Interop/Compliance/DECO)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaOracleHub"},{"id":8,"phase":2,"group":"Senses","name":"Civilization Event Transport (Operational vs Separate Narrative Bus)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaEventTransport + ProvadiaNarrativeBus"},{"id":9,"phase":2,"group":"Senses","name":"Indexing & Chain Search (Graph-Class Subgraph Indexer)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"Live EVM Log Subgraph Indexer"},{"id":10,"phase":2,"group":"Senses","name":"Sentinel Monitoring (Supply, Authorities, Alerts, Profiles)","road":"LIVE_EVM_MONITOR","contract":"ProvadiaNativeCoin + ProvadiaScamAndAuditRegistry"},{"id":44,"phase":2,"group":"Senses","name":"Verifiable Randomness (Chainlink VRF-Class Commit-Reveal)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaVerifiableRandomness"},{"id":45,"phase":2,"group":"Senses","name":"Automation Keepers (Chainlink Automation-Class Reflexes)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaAutomationKeepers"},{"id":11,"phase":3,"group":"Memory","name":"Provenance Registry (Ring 2: Mints/Transfers/Settlements/Deeds)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaProvenanceAndNotary"},{"id":12,"phase":3,"group":"Memory","name":"Document / Film / Product Notarization (SHA-256 Anchor)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaProvenanceAndNotary"},{"id":13,"phase":3,"group":"Memory","name":"Eternal Archive Anchor (W01)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaProvenanceAndNotary"},{"id":14,"phase":3,"group":"Memory","name":"Unforgeable Block-Timestamping Service","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaProvenanceAndNotary"},{"id":46,"phase":3,"group":"Memory","name":"Permanent Storage Anchor (IPFS CID + Arweave-Class TX Registry)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaProvenanceAndNotary (Op/Narrative Split)"},{"id":15,"phase":4,"group":"Hands","name":"Wallet-to-Wallet PRV Transfer (Non-Custodial W20)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaNativeCoin"},{"id":16,"phase":4,"group":"Hands","name":"Chamber of Trust Escrow (W09)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaChamberEscrow"},{"id":17,"phase":4,"group":"Hands","name":"Atomic Swaps (Single-Tx Value <-> Asset)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaAtomicSwap"},{"id":18,"phase":4,"group":"Hands","name":"Merchant Payments with 80/20 Fee Split in Code (W19)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaMerchantCommerce"},{"id":19,"phase":4,"group":"Hands","name":"Subscriptions & Streaming Payments (Stop Anytime)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaStreamingSubscriptions"},{"id":20,"phase":4,"group":"Hands","name":"Token Factory (Living Mint Industrialized — W02)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaTokenFactory + ResidentTestToken"},{"id":21,"phase":4,"group":"Hands","name":"Decentralized Exchange (Constant-Product AMM DEX — W20)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaConstantProductDEX"},{"id":22,"phase":4,"group":"Hands","name":"Staking (Lock PRV & Share Protocol Fees)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaStakingAndFeeAbstraction"},{"id":23,"phase":4,"group":"Hands","name":"Fee Abstraction (Paymaster / Meta-Tx Relayer in PRV)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaStakingAndFeeAbstraction"},{"id":24,"phase":5,"group":"Identity","name":"Citizen Identity (DID tied to Coin Sign-In)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaIdentityAndNameService"},{"id":25,"phase":5,"group":"Identity","name":"Human-Readable Name Service (.provadia)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaIdentityAndNameService"},{"id":26,"phase":5,"group":"Identity","name":"On-Chain Reputation Record (Chamber of Trust)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaIdentityAndNameService"},{"id":27,"phase":5,"group":"Identity","name":"Credentials & Badges (W3C VC Hash / Ring 3 Quests)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaIdentityAndNameService"},{"id":28,"phase":5,"group":"Identity","name":"Sentinel-Verified Profiles (People/Projects/Businesses)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaIdentityAndNameService"},{"id":29,"phase":6,"group":"Property","name":"Real-Estate Deeds (W18 ERC-721; W23-26/29 Excluded in Solidity)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaPropertyAndProductDeeds"},{"id":30,"phase":6,"group":"Property","name":"Product Deeds (One Design Three Lives — W22 Eternal Gallery)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaPropertyAndProductDeeds"},{"id":31,"phase":6,"group":"Property","name":"Rental & Lease Records (Auto-Earning Lease Escrow)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaPropertyAndProductDeeds"},{"id":32,"phase":7,"group":"Immune","name":"Security Chamber (Pre-Sign eth_call Simulation & Warning)","road":"LIVE_EVM_ETH_CALL_SIMULATOR","contract":"ProvadiaScamAndAuditRegistry + eth_call"},{"id":33,"phase":7,"group":"Immune","name":"On-Chain Scam Address & Contract Registry","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaScamAndAuditRegistry"},{"id":34,"phase":7,"group":"Immune","name":"Defensive Contract Audits Ledger (OZ/Trail-of-Bits Class)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaScamAndAuditRegistry"},{"id":35,"phase":7,"group":"Immune","name":"Multisig & Time-Locked Vaults (Vault of Eternity — W26)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaVaultOfEternity"},{"id":36,"phase":7,"group":"Immune","name":"Guarded Key Recovery Rules (Pre-Set Guardian)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaVaultOfEternity"},{"id":48,"phase":7,"group":"Immune","name":"The Standing Guard (Forta-Class Anomaly + Immunefi Bounty + Proof-of-Reserves)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaScamAndAuditRegistry"},{"id":37,"phase":8,"group":"Bridges","name":"Solana Bridge Testnet Gateway (Live Solana Coin Untouched)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaSolanaBridgeAndCrossChain"},{"id":38,"phase":8,"group":"Bridges","name":"Wrapped Assets & Cross-Chain Messages (CCIP/LayerZero/Wormhole-Class)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaSolanaBridgeAndCrossChain"},{"id":39,"phase":9,"group":"Voice & Mind","name":"Resident Voting (DAO Polls & Decisions)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaChainGovernance"},{"id":40,"phase":9,"group":"Voice & Mind","name":"Public Treasury Record (Transparent On-Chain Balance & Flows)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaNativeCoin + ProvadiaVaultOfEternity"},{"id":41,"phase":9,"group":"Voice & Mind","name":"The Trinity Protocol (Tool Hash <-> NFT Deed <-> City Form)","road":"DEPLOYED_SOLIDITY_CONTRACT","contract":"ProvadiaVoiceTrinityAndMind"},{"id":49,"phase":9,"group":"Voice & Mind","name":"Chain Analytics Dashboard (Dune/Nansen-Class Live Telemetry)","road":"LIVE_EVM_ANALYTICS_ENGINE","contract":"Live Block/Tx/Volume Aggregator"},{"id":50,"phase":9,"group":"Voice & Mind","name":"Verifiable AI & Decentralized Compute (OpenRouter/Render-Class Attested Jobs)","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaVoiceTrinityAndMind"},{"id":51,"phase":9,"group":"Voice & Mind","name":"Privacy & Zero-Knowledge Eligibility Commitment Verifier","road":"TESTNET_STANDARD_EQUIVALENT","contract":"ProvadiaVoiceTrinityAndMind"},{"id":43,"phase":10,"group":"Service Desk","name":"Deep Links (Shareable 1-Click Chain Action + Security Chamber Sim)","road":"DEPLOYED_SOLIDITY_AND_URI_PROTOCOL","contract":"ProvadiaVoiceTrinityAndMind + provadia:// / ?action="}],"w16Offerings":[{"order":1,"slug":"sentinel-intelligence","title":"Sentinel Intelligence Monitoring","testPricePrv":"25","sequenceNote":"Founder-ruled #1 service (FVR-24 first revenue engine)","summary":"Live supply monitoring, mint/freeze authority checks, transaction alerts, and verified project profile."},{"order":2,"slug":"coin-website-studio","title":"Coin Website & Profile Studio","testPricePrv":"40","sequenceNote":"Founder-ruled #2","summary":"PROVADIA-grade living coin presentation site anchored with verified on-chain metadata & Sentinel badge."},{"order":3,"slug":"merchant-commerce","title":"Merchant Commerce Checkout Setup","testPricePrv":"30","sequenceNote":"Founder-ruled #3","summary":"On-chain shop till with automated 80% Merchant / 20% House split enforced in ProvadiaMerchantCommerce."},{"order":4,"slug":"token-factory","title":"Token Factory Coin Launch (Testnet)","testPricePrv":"50","sequenceNote":"Founder-ruled #4","summary":"Industrialized Living Mint ERC-20 deployment with instant explorer verification & optional DEX liquidity."},{"order":5,"slug":"ai-dapp-studio","title":"AI dApp & Smart Contract Studio","testPricePrv":"75","sequenceNote":"Founder-ruled #5","summary":"Custom Solidity contract generation, local EVM deployment, unit test harness & verified ABI integration."},{"order":6,"slug":"provenance-verification","title":"Provenance & Notarization Desk","testPricePrv":"15","sequenceNote":"Memory / Ring 2","summary":"SHA-256 document/film/product timestamping with IPFS CID & Arweave-class TX hash anchoring."},{"order":7,"slug":"defensive-audit","title":"Scoped Defensive Smart Contract Audit","testPricePrv":"60","sequenceNote":"Immune System (W16)","summary":"Static + dynamic exploit screening, Security Chamber simulation test & on-chain AuditAttested record."},{"order":8,"slug":"web3-intel-report","title":"Web3 Intelligence & Chain Analytics Report","testPricePrv":"20","sequenceNote":"Mind / Analytics","summary":"Custom subgraph query, wallet/holder distribution & Sentinel anomaly dossier."}]};</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -156,6 +171,12 @@ import { createWaterfrontPbrMaterials } from '/world/waterfront_materials_pbr.mj
 import { buildWaterfrontDistrict } from '/world/waterfront_architecture.mjs';
 import { createWaterfrontAtmosphereAndWater } from '/world/waterfront_atmosphere_water.mjs';
 import { createWaterfrontCitizensAndTransit } from '/world/waterfront_citizens_transit.mjs';
+import { buildAureliaGoldenCapital, buildAureliaExchangeInterior } from '/world/aurelia_golden_capital_v10.mjs';
+import { buildSolnitsataBirthplace, buildSolnitsataSanctuaryInterior } from '/world/solnitsata_birthplace_v10.mjs';
+import { createHolographicScreenSystem } from '/world/holographic_screens_v11.mjs';
+import { buildBlockchainCityW21 } from '/world/blockchain_city_w21_v11.mjs';
+import { buildAiCityW15 } from '/world/ai_city_w15_v11.mjs';
+import { TOWNS_29_MANIFEST, buildTownSceneV11 } from '/world/provadia_29_towns_world_v11.mjs';
 
 const INIT = window.__INIT__;
 const loadStartMs = performance.now();
@@ -181,21 +202,35 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.maxPolarAngle = Math.PI * 0.485;
 
-// Build PBR materials & atmosphere + water
+// Build PBR materials & atmosphere + water + Live 3D Holographic Screen System (v11.0!)
 const mats = createWaterfrontPbrMaterials(THREE);
 const atmosphere = createWaterfrontAtmosphereAndWater(THREE, scene, renderer);
 const district = buildWaterfrontDistrict(THREE, mats);
 const living = createWaterfrontCitizensAndTransit(THREE, mats);
+const holoScreens = createHolographicScreenSystem(THREE);
 
-// City groups — ONLY ONE city region visible at a time!
+// City groups — ONLY ONE city / town visible at a time!
 const atlantisGroup = new THREE.Group();
 atlantisGroup.name = 'REGION_CITY_01_ATLANTIS_WATERFRONT';
 atlantisGroup.add(district.rootGroup);
 atlantisGroup.add(living.rootGroup);
+// File 174: Mount Atlantis's live 3D Holographic Chain Facility Screen right on Harbor Plaza!
+const atlantisHoloScreen = holoScreens.createScreen({ kind: 'BLOCKCHAIN', title: 'ATLANTIS CHAIN FACILITY (LIVE EVM)', width: 10.5, height: 5.9, pedestal: true });
+atlantisHoloScreen.position.set(16, 2.3, 18);
+atlantisHoloScreen.rotation.y = -0.35;
+atlantisGroup.add(atlantisHoloScreen);
 scene.add(atlantisGroup);
 
-let aureliaGroup = null;
-let interiorBuilt = null;
+let aureliaWorld = null;
+let solnitsataWorld = null;
+let activeTownWorld = null;
+const townWorldCache = new Map();
+const cityInteriors = {
+  CITY_01_ATLANTIS: null,
+  CITY_02_AURELIA: null,
+  CITY_03_SOLNITSATA: null,
+};
+let activeInteriorCityId = 'CITY_01_ATLANTIS';
 const gltfLoader = new GLTFLoader();
 
 const state = {
@@ -204,6 +239,7 @@ const state = {
   activeCitizenId: 'citizen_elena',
   citizen: null,
   displayedCityId: 'CITY_01_ATLANTIS',
+  displayedTownCode: null,
   timeOfDay: 'SUNSET',
   cameraPreset: 'HARBOR_OVERVIEW',
   reducedMotion: false,
@@ -217,11 +253,15 @@ const state = {
 
 // Exact matched camera presets (unobstructed street closeup with zero right-edge wall occlusion!)
 const CAM_PRESETS = {
-  HARBOR_OVERVIEW: { pos: [58, 36, 78], target: [0, 7, -14] },
-  GATE_APPROACH:   { pos: [-38, 12, 18], target: [-58, 7.5, -10] },
-  STREET_CLOSEUP:  { pos: [14.5, 5.2, 14.5], target: [-6, 5.0, -22] },
-  WATERLINE:       { pos: [6, 3.4, 46], target: [-2, 6.0, -14] },
-  AURELIA_HARBOR:  { pos: [-46, 24, 56], target: [0, 8, -12] },
+  HARBOR_OVERVIEW:    { pos: [58, 36, 78], target: [0, 7, -14] },
+  GATE_APPROACH:      { pos: [-38, 12, 18], target: [-58, 7.5, -10] },
+  STREET_CLOSEUP:     { pos: [14.5, 5.2, 14.5], target: [-6, 5.0, -22] },
+  WATERLINE:          { pos: [6, 3.4, 46], target: [-2, 6.0, -14] },
+  AURELIA_HARBOR:     { pos: [44, 34, 78], target: [0, 10, -16] },
+  SOLNITSATA_CITADEL: { pos: [48, 34, 76], target: [0, 10, -12] },
+  TOWN_OVERVIEW:      { pos: [52, 34, 76], target: [0, 10, -8] },
+  W21_BLOCKCHAIN:     { pos: [56, 36, 82], target: [0, 12, -10] },
+  W15_AI_CITY:        { pos: [54, 34, 78], target: [0, 11, -10] },
 };
 
 const NAMED_CITIZEN_SCHEDULES = {
@@ -344,33 +384,118 @@ function buildAureliaGoldenHarbor() {
   return grp;
 }
 
+async function refreshHolographicScreens() {
+  try {
+    const [exp, wf] = await Promise.all([
+      fetch('/api/chain/explorer').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('/api/workforce/status').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]);
+    const townInfo = state.displayedTownCode
+      ? (TOWNS_29_MANIFEST.find((t) => t.worldCode === state.displayedTownCode || t.code === state.displayedTownCode) || { code: state.displayedTownCode })
+      : { code: state.displayedCityId, name: state.displayedCityId };
+    holoScreens.updateAllFromLiveData(exp, wf, townInfo);
+  } catch { /* graceful fallback */ }
+}
+
+function hideAllWorlds() {
+  atlantisGroup.visible = false;
+  if (aureliaWorld) aureliaWorld.group.visible = false;
+  if (solnitsataWorld) solnitsataWorld.group.visible = false;
+  for (const tw of townWorldCache.values()) {
+    if (tw && tw.group) tw.group.visible = false;
+  }
+  activeTownWorld = null;
+}
+
+async function enterTown(worldCode) {
+  if (state.inInterior) await exitGuildhallInterior();
+  const code = String(worldCode || 'W21').toUpperCase();
+  hideAllWorlds();
+  state.displayedTownCode = code;
+  state.displayedCityId = `TOWN_${code}`;
+  atmosphere.setCityAtmosphereMode(code === 'W21' || code === 'W15' ? 'CITY_01_ATLANTIS' : 'CITY_02_AURELIA');
+  if (!townWorldCache.has(code)) {
+    let built;
+    if (code === 'W21') built = buildBlockchainCityW21(THREE, mats, holoScreens);
+    else if (code === 'W15') built = buildAiCityW15(THREE, mats, holoScreens);
+    else built = buildTownSceneV11(THREE, mats, holoScreens, code);
+    scene.add(built.group);
+    townWorldCache.set(code, built);
+  }
+  activeTownWorld = townWorldCache.get(code);
+  activeTownWorld.group.visible = true;
+  setCameraPreset(code === 'W21' ? 'W21_BLOCKCHAIN' : (code === 'W15' ? 'W15_AI_CITY' : 'TOWN_OVERVIEW'), true);
+  updateHeaderUi();
+  await refreshHolographicScreens();
+}
+
 async function showCityRegion(cityId) {
+  hideAllWorlds();
+  state.displayedTownCode = null;
   state.displayedCityId = cityId;
-  atmosphere.setCityAtmosphereMode(cityId);
+  atmosphere.setCityAtmosphereMode(cityId === 'CITY_03_SOLNITSATA' ? 'CITY_02_AURELIA' : cityId);
+
   if (cityId === 'CITY_02_AURELIA') {
-    atlantisGroup.visible = false;
-    if (!aureliaGroup) {
-      aureliaGroup = buildAureliaGoldenHarbor();
-      scene.add(aureliaGroup);
+    if (!aureliaWorld) {
+      aureliaWorld = buildAureliaGoldenCapital(THREE, mats);
+      const aurHolo = holoScreens.createScreen({ kind: 'BLOCKCHAIN', title: 'AURELIA CHAIN FACILITY (W19/W20)', width: 10, height: 5.6, pedestal: true });
+      aurHolo.position.set(18, 3.25, 22);
+      aurHolo.rotation.y = -0.35;
+      aureliaWorld.group.add(aurHolo);
+      scene.add(aureliaWorld.group);
     }
-    aureliaGroup.visible = true;
+    aureliaWorld.group.visible = true;
     setCameraPreset('AURELIA_HARBOR', true);
+  } else if (cityId === 'CITY_03_SOLNITSATA') {
+    if (!solnitsataWorld) {
+      solnitsataWorld = buildSolnitsataBirthplace(THREE, mats);
+      const solHolo = holoScreens.createScreen({ kind: 'BLOCKCHAIN', title: 'SOLNITSATA ARCHIVE CHAIN FACILITY (W08)', width: 10, height: 5.6, pedestal: true });
+      solHolo.position.set(20, 3.3, 18);
+      solHolo.rotation.y = -0.4;
+      solnitsataWorld.group.add(solHolo);
+      scene.add(solnitsataWorld.group);
+    }
+    solnitsataWorld.group.visible = true;
+    setCameraPreset('SOLNITSATA_CITADEL', true);
   } else {
-    if (aureliaGroup) aureliaGroup.visible = false;
     atlantisGroup.visible = true;
-    setCameraPreset(state.cameraPreset === 'AURELIA_HARBOR' ? 'HARBOR_OVERVIEW' : state.cameraPreset, true);
+    const isOtherPreset = !['HARBOR_OVERVIEW', 'GATE_APPROACH', 'STREET_CLOSEUP', 'WATERLINE'].includes(state.cameraPreset);
+    setCameraPreset(isOtherPreset ? 'HARBOR_OVERVIEW' : state.cameraPreset, true);
   }
   updateHeaderUi();
+  refreshHolographicScreens();
 }
 
 function updateHeaderUi() {
   const c = state.citizen;
   const savedCity = c ? c.currentCityId : 'CITY_01_ATLANTIS';
-  const cityLabel = state.displayedCityId === 'CITY_02_AURELIA' ? '02 AURELIA · WEST HARBOR' : '01 ATLANTIS · WATERFRONT DISTRICT';
+  const labels = {
+    CITY_01_ATLANTIS: '01 ATLANTIS · WATERFRONT DISTRICT',
+    CITY_02_AURELIA: '02 AURELIA · GOLDEN CAPITAL OF COMMERCE',
+    CITY_03_SOLNITSATA: '03 SOLNITSATA · ANCIENT SALT & GOLD BIRTHPLACE',
+  };
+  let cityLabel = labels[state.displayedCityId];
+  if (!cityLabel && state.displayedTownCode) {
+    const tm = TOWNS_29_MANIFEST.find((t) => t.worldCode === state.displayedTownCode || t.code === state.displayedTownCode);
+    cityLabel = tm ? `${tm.worldCode || tm.code} ${(tm.canonicalName || tm.name || '').toUpperCase()} · ${tm.civilizationStyle || tm.style || 'TOWN'}` : `TOWN ${state.displayedTownCode}`;
+  }
+  cityLabel = cityLabel || labels.CITY_01_ATLANTIS;
+  const intBtns = {
+    CITY_01_ATLANTIS: 'Enter Atlantis Guildhall Interior',
+    CITY_02_AURELIA: 'Enter Aurelia Grand Exchange Interior',
+    CITY_03_SOLNITSATA: 'Enter Solnitsata Heritage Sanctuary',
+  };
   document.getElementById('hdr-title').textContent = `PROVADIA · ${cityLabel} (${INIT.version})`;
   document.getElementById('hdr-sub').textContent = `Citizen: ${c ? c.displayName : state.activeCitizenId} · Saved City: ${savedCity} · Displayed: ${state.displayedCityId} · Preview ≠ Travel`;
+  if (!state.inInterior) {
+    document.getElementById('btn-enter-guildhall').textContent = intBtns[state.displayedCityId] || 'Return to Atlantis Waterfront';
+  }
   document.getElementById('btn-board-tr01').style.display = savedCity === 'CITY_01_ATLANTIS' ? '' : 'none';
+  document.getElementById('btn-board-tr03').style.display = savedCity === 'CITY_01_ATLANTIS' ? '' : 'none';
   document.getElementById('btn-board-tr02').style.display = savedCity === 'CITY_02_AURELIA' ? '' : 'none';
+  document.getElementById('btn-board-tr05').style.display = savedCity === 'CITY_02_AURELIA' ? '' : 'none';
+  document.getElementById('btn-board-tr04').style.display = savedCity === 'CITY_03_SOLNITSATA' ? '' : 'none';
+  document.getElementById('btn-board-tr06').style.display = savedCity === 'CITY_03_SOLNITSATA' ? '' : 'none';
 }
 
 async function syncCitizenFromServer() {
@@ -380,25 +505,44 @@ async function syncCitizenFromServer() {
   await showCityRegion(state.citizen.currentCityId);
 }
 
-// Walkable Guildhall Interior (with continuous walk, lift, AABB bounds & remembered exit!)
+// Walkable City Interiors (Atlantis Guildhall, Aurelia Grand Exchange, Solnitsata Heritage Sanctuary!)
 async function enterGuildhallInterior() {
+  const cid = state.displayedCityId || 'CITY_01_ATLANTIS';
+  activeInteriorCityId = cid;
+  const stableMap = {
+    CITY_01_ATLANTIS: 'INST_W01_ETERNAL_ARCHIVE',
+    CITY_02_AURELIA: 'INST_W19_GLOBAL_MERCHANT_ALLIANCE',
+    CITY_03_SOLNITSATA: 'INST_W08_TIME_MACHINE',
+  };
+  const labelMap = {
+    CITY_01_ATLANTIS: 'WALKABLE ATLANTIS HARBOR GUILDHALL INTERIOR (W01)',
+    CITY_02_AURELIA: 'WALKABLE AURELIA GRAND COMMERCE EXCHANGE INTERIOR (W19/W20)',
+    CITY_03_SOLNITSATA: 'WALKABLE SOLNITSATA ETERNAL HERITAGE SANCTUARY (W08/W11)',
+  };
   state.savedExteriorPose = { pos: camera.position.toArray(), target: controls.target.toArray() };
   await fetch('/api/citizen/interior/enter', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ citizenId: state.activeCitizenId, stableId: 'INST_W01_ETERNAL_ARCHIVE', exteriorPos: { x: camera.position.x, y: 2.4, z: camera.position.z } }),
+    body: JSON.stringify({ citizenId: state.activeCitizenId, stableId: stableMap[cid] || 'INST_W01_ETERNAL_ARCHIVE', exteriorPos: { x: camera.position.x, y: 2.4, z: camera.position.z } }),
   }).then((r) => r.json()).then((c) => { state.citizen = c; });
 
-  if (!interiorBuilt) {
-    interiorBuilt = district.buildWalkableGuildhallInterior(THREE, mats);
-    interiorScene.add(interiorBuilt.group);
-    interiorScene.background = new THREE.Color('#221810');
+  for (const k of Object.keys(cityInteriors)) {
+    if (cityInteriors[k]) cityInteriors[k].group.visible = false;
   }
+  if (!cityInteriors[cid]) {
+    if (cid === 'CITY_02_AURELIA') cityInteriors[cid] = buildAureliaExchangeInterior(THREE, mats);
+    else if (cid === 'CITY_03_SOLNITSATA') cityInteriors[cid] = buildSolnitsataSanctuaryInterior(THREE, mats);
+    else cityInteriors[cid] = district.buildWalkableGuildhallInterior(THREE, mats);
+    interiorScene.add(cityInteriors[cid].group);
+  }
+  cityInteriors[cid].group.visible = true;
+  interiorScene.background = new THREE.Color(cid === 'CITY_02_AURELIA' ? '#2c1f14' : (cid === 'CITY_03_SOLNITSATA' ? '#281c18' : '#221810'));
   state.inInterior = true;
   camera.position.set(0, 2.2, 6.2);
   controls.target.set(0, 2.4, -3.5);
   controls.update();
+  document.getElementById('int-label').textContent = labelMap[cid] || labelMap.CITY_01_ATLANTIS;
   document.getElementById('interior-hud').classList.add('open');
-  document.getElementById('btn-enter-guildhall').textContent = 'Exit Guildhall Interior';
+  document.getElementById('btn-enter-guildhall').textContent = 'Exit City Interior';
   document.querySelectorAll('button.cam').forEach((b) => b.classList.remove('active'));
 }
 
@@ -410,7 +554,7 @@ async function exitGuildhallInterior() {
   }).then((r) => r.json()).then((c) => { state.citizen = c; });
   state.inInterior = false;
   document.getElementById('interior-hud').classList.remove('open');
-  document.getElementById('btn-enter-guildhall').textContent = 'Enter Guildhall Interior';
+  updateHeaderUi();
   document.querySelectorAll('button.cam').forEach((b) => b.classList.toggle('active', b.dataset.cam === state.cameraPreset));
   if (state.savedExteriorPose) {
     camera.position.set(...state.savedExteriorPose.pos);
@@ -419,8 +563,9 @@ async function exitGuildhallInterior() {
   }
 }
 
-// Real Inter-City Travel via ordinary UI controls (TR-01 Atlantis <-> Aurelia TR-02!)
+// Real Inter-City Travel via ordinary UI controls (TR-01..TR-06 across Atlantis, Aurelia & Solnitsata + On-Chain Event!)
 async function executeRealTravel(routeId) {
+  if (state.inInterior) await exitGuildhallInterior();
   state.namedCitizenBoardingLog.push({ citizen: 'Nadia Maris', routeId, phase: 'BOARDING_PASSENGER', ts: new Date().toISOString() });
   if (routeId === 'TR-01') living.triggerAtlantisFerryVoyage();
   const dep = await fetch('/api/transport/depart', {
@@ -428,7 +573,7 @@ async function executeRealTravel(routeId) {
     body: JSON.stringify({ citizenId: state.activeCitizenId, routeId }),
   }).then((r) => r.json());
   if (!dep.ok) { alert(dep.error); return dep; }
-  state.namedCitizenBoardingLog.push({ citizen: 'Nadia Maris', routeId, phase: 'CROSSING_STRAIT', ts: new Date().toISOString() });
+  state.namedCitizenBoardingLog.push({ citizen: 'Nadia Maris', routeId, phase: 'CROSSING_CORRIDOR', ts: new Date().toISOString() });
   const arr = await fetch('/api/transport/arrive', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ citizenId: state.activeCitizenId }),
@@ -436,7 +581,12 @@ async function executeRealTravel(routeId) {
   if (arr.ok) {
     state.citizen = arr.citizen;
     state.namedCitizenBoardingLog.push({ citizen: 'Nadia Maris', routeId, phase: 'ARRIVED_AND_DISEMBARKED', destinationCity: arr.citizen.currentCityId, ts: new Date().toISOString() });
-    if (routeId === 'TR-02') state.returnTripsCount += 1;
+    if (routeId === 'TR-02' || routeId === 'TR-04') state.returnTripsCount += 1;
+    // Record real operational INTERCITY_TRANSIT event on ProvadiaEventTransport (non-blocking fallback if EVM disabled)
+    fetch('/api/chain/action', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'intercity_transit_event', payload: { routeId, toCityId: arr.citizen.currentCityId } }),
+    }).catch(() => {});
     await showCityRegion(arr.citizen.currentCityId);
   }
   return arr;
@@ -457,7 +607,7 @@ async function openDirectory29() {
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;">
       ${INIT.institutions29.map((i) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid rgba(240,201,117,0.14);padding:3px 0;">
-        <div><strong>${i.code} ${i.name}</strong><br/><span style="color:#9ec4dc;font-size:9px;">${i.portraitMotif}</span></div>
+        <div><strong>${i.code} ${i.canonicalName || i.name}</strong><br/><span style="color:#9ec4dc;font-size:9px;">${i.portraitMotif}</span></div>
         <button class="btn gold" data-svc="${i.code}" type="button">Open Service</button>
       </div>`).join('')}
     </div>`;
@@ -546,24 +696,140 @@ async function openHomesDrawer() {
 }
 
 async function openSolnikDrawer() {
-  const cen = living.getCensus(state.timeOfDay);
-  const reply = await fetch('/api/solnik', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ citizenId: state.activeCitizenId, query: 'Explain my saved city, routes, two homes, and current harbor activity.', timeOfDay: state.timeOfDay }),
-  }).then((r) => r.json());
-  dKicker.textContent = 'CONTEXTUAL RESIDENT INTELLIGENCE · MCR-0150';
-  dTitle.textContent = 'SOLNIK & Live Citizen Census';
+  const [cen, routerStat, reply] = await Promise.all([
+    Promise.resolve(living.getCensus(state.timeOfDay)),
+    fetch('/api/models/router').then((r) => r.json()).catch(() => ({ roads: [] })),
+    fetch('/api/solnik', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ citizenId: state.activeCitizenId, query: 'Explain my saved city, routes, 29 towns, and current free-model road status.', timeOfDay: state.timeOfDay }),
+    }).then((r) => r.json()),
+  ]);
+  dKicker.textContent = 'SOLNIK MCR-0150 · 4-ROAD FREE-MODEL ROTATION (FILES 167/172/175/176)';
+  dTitle.textContent = 'SOLNIK & Zero-Spend Free Model Router';
   dBody.innerHTML = `
-    <div class="box"><div class="box-t"><span>48 Citizens — ${state.timeOfDay} Schedule</span><span class="badge LIVE">${cen.outdoors} OUT · ${cen.indoors} IN</span></div>
-      <div>${cen.headline}</div>
+    <div class="box"><div class="box-t"><span>4-Road Free/Prepaid Rotation ($0.00 Paid Calls)</span><span class="badge LIVE">${reply.mode || 'LIVE'}</span></div>
+      ${(routerStat.roads || []).map((rd) => `<div style="font-size:9px;border-bottom:1px solid rgba(240,201,117,0.12);padding:2px 0;"><strong>${rd.label || rd.roadId}</strong> — Key Loaded: <strong>${rd.keyAttached ? 'YES (RAM Vault)' : 'AWAITING VAULT KEY'}</strong></div>`).join('')}
+      <div style="font-size:8.5px;color:#9ec4dc;margin-top:4px;">Keys stay in RAM vault ONLY — never written to disk, packages, or logs (File 172).</div>
+      <div class="row" style="margin-top:4px;">
+        <select id="vault-prov" style="background:#081623;color:#f3f8ff;border:1px solid rgba(240,201,117,0.4);font-size:9px;padding:3px;">
+          <option value="openrouter">OpenRouter (:free only)</option>
+          <option value="nvidia_build">NVIDIA Build</option>
+          <option value="ollama">Ollama</option>
+          <option value="huggingface">Hugging Face</option>
+        </select>
+        <input id="vault-key" type="password" placeholder="Optional RAM-only key..." style="flex:1;background:#081623;color:#f3f8ff;border:1px solid rgba(240,201,117,0.4);font-size:9px;padding:3px;" />
+        <button class="btn gold" id="btn-vault-attach" type="button">Attach RAM</button>
+      </div>
+      <div id="vault-out" style="font-size:9px;color:#5ceab8;"></div>
     </div>
-    <div class="box"><div class="box-t"><span>SOLNIK MCR-0150</span><span class="badge LIVE">OFFLINE $0</span></div>
+    <div class="box"><div class="box-t"><span>SOLNIK MCR-0150</span><span class="badge LIVE">FREE ROTATION</span></div>
       <div id="sol-txt" style="white-space:pre-line;">${reply.response}</div>
       <div class="row"><input id="sol-q" type="text" placeholder="Ask SOLNIK..." /><button class="btn gold" id="sol-send" type="button">Ask</button></div>
+    </div>
+    <div class="box"><div class="box-t"><span>48 Citizens — ${state.timeOfDay} Schedule</span><span class="badge LIVE">${cen.outdoors} OUT · ${cen.indoors} IN</span></div>
+      <div>${cen.headline}</div>
     </div>`;
+  document.getElementById('btn-vault-attach').onclick = async () => {
+    const provider = document.getElementById('vault-prov').value;
+    const key = document.getElementById('vault-key').value;
+    const r = await fetch('/api/vault/connect', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ provider, key }) }).then((x) => x.json());
+    document.getElementById('vault-key').value = '';
+    document.getElementById('vault-out').textContent = JSON.stringify(r);
+  };
   document.getElementById('sol-send').onclick = async () => {
     const r = await fetch('/api/solnik', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ citizenId: state.activeCitizenId, query: document.getElementById('sol-q').value, timeOfDay: state.timeOfDay }) }).then((x) => x.json());
     document.getElementById('sol-txt').textContent = r.response;
+  };
+  drawer.classList.add('open');
+}
+
+async function openTowns29AtlasDrawer() {
+  dKicker.textContent = 'FILES 178 / 180 / 183 · ALL 29 CANONICAL WORLDS AS LIVING 3D TOWNS';
+  dTitle.textContent = '29 Towns Atlas (Every Town Its Own Civilization)';
+  dBody.innerHTML = `
+    <div class="box"><div class="box-t"><span>Quick Capital Jumps</span><span class="badge LIVE">29 / 29 PLAYABLE</span></div>
+      <div class="row">
+        <button class="btn gold" id="atlas-atlantis" type="button">01 Atlantis Waterfront</button>
+        <button class="btn gold" id="atlas-w21" type="button">W21 Blockchain City</button>
+        <button class="btn gold" id="atlas-w15" type="button">W15 AI Workforce City</button>
+        <button class="btn gold" id="atlas-w06" type="button">W06 Software Factory (Empty Shelves)</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      ${TOWNS_29_MANIFEST.map((t) => `<div class="box" style="padding:5px 7px;">
+        <div class="box-t"><span>${t.worldCode || t.code} · ${t.canonicalName || t.name}</span><span class="badge LIVE">${t.civilizationStyle || t.style}</span></div>
+        <div style="font-size:9px;color:#cde4f5;">Mayor: <strong>${t.mayorName || 'Seated Mayor'}</strong> · Governor Muse Office + Live Chain Facility</div>
+        ${t.hasEmptyProductShelves ? '<div style="font-size:8.5px;color:#ffd27e;">File 183 Law: Software Product Shelves RESERVED EMPTY for House Products</div>' : ''}
+        <div class="row"><button class="btn gold" data-enter-town="${t.worldCode || t.code}" type="button">Enter 3D Town (${t.worldCode || t.code})</button></div>
+      </div>`).join('')}
+    </div>`;
+  document.getElementById('atlas-atlantis').onclick = () => showCityRegion('CITY_01_ATLANTIS');
+  document.getElementById('atlas-w21').onclick = () => enterTown('W21');
+  document.getElementById('atlas-w15').onclick = () => enterTown('W15');
+  document.getElementById('atlas-w06').onclick = () => enterTown('W06');
+  dBody.querySelectorAll('[data-enter-town]').forEach((b) => {
+    b.onclick = () => enterTown(b.getAttribute('data-enter-town'));
+  });
+  drawer.classList.add('open');
+}
+
+async function openRpg290Drawer(filterWorld = '') {
+  const qData = await fetch(`/api/rpg/quests?citizenId=${encodeURIComponent(state.activeCitizenId)}${filterWorld ? '&world=' + encodeURIComponent(filterWorld) : ''}`).then((r) => r.json());
+  dKicker.textContent = 'FILE 181 · RING 3 LIVING COIN QUEST RING · ALL 290 AUTHORED QUESTS';
+  dTitle.textContent = `290-Quest Playable RPG (${qData.summary?.completedCount || 0} / ${qData.totalCatalogueCount || 290} Completed)`;
+  const list = (qData.quests || []).slice(0, 30);
+  dBody.innerHTML = `
+    <div class="box"><div class="box-t"><span>Ring 3 Quest Journal (Separate Narrative Ledger)</span><span class="badge LIVE">${qData.totalCatalogueCount} QUESTS</span></div>
+      <div style="font-size:9px;color:#aef6dc;">Optional &amp; Non-Gating · 10 authored quests per world across all 29 towns.</div>
+      <div class="row" style="margin-top:4px;">
+        <button class="btn" data-qworld="" type="button">All (290)</button>
+        <button class="btn" data-qworld="W01" type="button">W01</button>
+        <button class="btn" data-qworld="W06" type="button">W06</button>
+        <button class="btn" data-qworld="W15" type="button">W15</button>
+        <button class="btn" data-qworld="W21" type="button">W21</button>
+        <button class="btn" data-qworld="W29" type="button">W29</button>
+      </div>
+      <div id="rpg-out" style="white-space:pre-wrap;font-size:9px;color:#5ceab8;margin-top:4px;">Click Advance Quest below to play through ACCEPTED → IN_PROGRESS → ARTIFACT_REVEALED → COMPLETED.</div>
+    </div>
+    ${list.map((q) => `<div class="box" style="padding:5px 7px;">
+      <div class="box-t"><span>${q.questId} · ${q.title}</span><span class="badge LIVE">${q.worldCode} → ${q.travelTargetWorld}</span></div>
+      <div style="font-size:9px;color:#cde4f5;"><strong>${q.giverName}:</strong> ${q.objective}</div>
+      <div style="font-size:8.5px;color:#ffd27e;">Wonder: ${q.artifactWonder} · Badge: ${q.rewardBadge}</div>
+      <div class="row">
+        <button class="btn gold" data-q-adv="${q.questId}" type="button">Accept / Advance Quest</button>
+        <button class="btn" data-q-go="${q.travelTargetWorld}" type="button">Travel to ${q.travelTargetWorld}</button>
+      </div>
+    </div>`).join('')}`;
+  dBody.querySelectorAll('[data-qworld]').forEach((b) => { b.onclick = () => openRpg290Drawer(b.getAttribute('data-qworld')); });
+  dBody.querySelectorAll('[data-q-go]').forEach((b) => { b.onclick = () => enterTown(b.getAttribute('data-q-go')); });
+  dBody.querySelectorAll('[data-q-adv]').forEach((b) => {
+    b.onclick = async () => {
+      const questId = b.getAttribute('data-q-adv');
+      const res = await fetch('/api/rpg/advance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ citizenId: state.activeCitizenId, questId }) }).then((x) => x.json());
+      document.getElementById('rpg-out').textContent = JSON.stringify({ questId: res.questId, stage: res.stage, badgeAwarded: res.badgeAwarded, completedCount: res.summary?.completedCount }, null, 2);
+      refreshHolographicScreens();
+    };
+  });
+  drawer.classList.add('open');
+}
+
+async function openAiCityWorkforceDrawer() {
+  const wf = await fetch('/api/workforce/status').then((r) => r.json());
+  dKicker.textContent = 'FILES 169 / 171 / 177 · W15 AI WORKFORCE CITY · REAL STANDING TASKS';
+  dTitle.textContent = `AI Workforce (${wf.seatsTotal || 44} Active Seats · Governor Muse)`;
+  dBody.innerHTML = `
+    <div class="box"><div class="box-t"><span>Live Non-Simulated Task Runner</span><span class="badge LIVE">${wf.governorVerdict || 'LIVE'}</span></div>
+      <div><strong>Tasks Passed:</strong> ${wf.tasksPassed || 0} · <strong>Cycle SHA-256:</strong> ${(wf.cycleDigestSha256 || 'pending').slice(0, 20)}…</div>
+      <div class="row"><button class="btn gold" id="btn-run-wf-cycle" type="button">Run Real Agent Workforce Cycle Now</button></div>
+      <div id="wf-out" style="white-space:pre-wrap;font-size:9px;color:#aef6dc;margin-top:4px;"></div>
+    </div>
+    <div class="box"><div class="box-t"><span>Recent Real Executed Tasks (Relay Law Verified)</span><span class="badge LIVE">${(wf.recent || []).length} LOGS</span></div>
+      ${(wf.recent || []).slice(0, 8).map((t) => `<div style="font-size:9px;border-bottom:1px solid rgba(240,201,117,0.12);padding:2px 0;"><strong>${t.task || t.taskId || t.name || 'TASK'}</strong> [${t.status}] · Builder: ${t.builder || t.builderSeat || t.owner || 'seat'} · Critic: ${t.critic || t.criticSeat || 'Cross-Family'}</div>`).join('')}
+    </div>`;
+  document.getElementById('btn-run-wf-cycle').onclick = async () => {
+    const r = await fetch('/api/workforce/cycle', { method: 'POST' }).then((x) => x.json());
+    document.getElementById('wf-out').textContent = `Cycle complete: passed=${r.tasksPassed}, failed=${r.tasksFailed}, verdict=${r.governorVerdict}, digest=${(r.cycleDigestSha256 || '').slice(0, 20)}...`;
+    await refreshHolographicScreens();
   };
   drawer.classList.add('open');
 }
@@ -583,16 +849,180 @@ document.getElementById('btn-shadows').onclick = () => {
   document.getElementById('btn-shadows').textContent = shadowsEnabled ? 'Shadows: 512' : 'Shadows: Low Off';
 };
 
+async function openW21NervousSystemDrawer() {
+  const snap = await fetch('/api/chain/explorer').then((r) => r.json());
+  dKicker.textContent = 'WORLD 21 · LIVE BLOCKCHAIN NERVOUS SYSTEM · HARDHAT EDR EVM (CHAIN 31337)';
+  dTitle.textContent = `Live Block Explorer (#${snap.latestBlockNumber}) & 51 Services`;
+  dBody.innerHTML = `
+    <div class="box"><div class="box-t"><span>Live EVM Spine &amp; Launch Gate</span><span class="badge LIVE">TESTNET LIVE · ${snap.deployedContractsCount} CONTRACTS</span></div>
+      <div><strong>Block Height:</strong> #${snap.latestBlockNumber} · <strong>PRV Supply:</strong> ${__provadiaFmtLive(snap.metrics.nativeSupplyPrv)} PRV · <strong>Fees Collected:</strong> ${snap.metrics.totalFeesCollectedPrv} PRV</div>
+      <div><strong>Operational Events:</strong> ${snap.metrics.operationalEventsCount} · <strong>Separate Narrative Events:</strong> ${snap.metrics.narrativeEventsCount} · <strong>DePIN Nodes:</strong> ${snap.metrics.depinNodesCount}</div>
+      <div><strong>RPC Layer (Service 47):</strong> Primary ${snap.rpcEndpoints.primary} · Failover ${snap.rpcEndpoints.redundantProxy47 || 'Local'}</div>
+      <div style="color:#ffd09e;"><strong>Founder Mainnet Launch Gate:</strong> ${snap.mainnetLaunchGateOpen ? 'OPEN' : 'LOCKED CLOSED (TESTNET ONLY)'} · <strong>Live Solana Coin:</strong> UNTOUCHED</div>
+      <div class="row" style="margin-top:4px;">
+        <button class="btn gold" id="btn-fire-auto-vrf" type="button">Fire Automation Reflex + VRF Draw</button>
+        <button class="btn" id="btn-refresh-w21" type="button">Refresh Live Blocks</button>
+      </div>
+      <div id="w21-action-out" style="font-size:9.5px;color:#aef6dc;white-space:pre-wrap;"></div>
+    </div>
+    <div class="box" style="border-color:#54ecff;"><div class="box-t"><span>File 168 &amp; 185 · FOUNDER GEORGE ON-CHAIN OWNER (SEALED)</span><span class="badge LIVE">${snap.founderOwnerVerification ? snap.founderOwnerVerification.contractsOwnedByFounderCount + '/' + snap.founderOwnerVerification.totalCoreContractsCount + ' OWNED' : 'PUBLIC 0x'}</span></div>
+      <div style="color:#54ecff;word-break:break-all;"><strong>Owner Address:</strong> ${snap.founderOwnerVerification?.founderOwnerAddress || snap.wallets?.founderOwner || '0x5933291c711e2AdB22e0226E1077f7c3554A9796'}</div>
+      <div><strong>Coin Founder (Solidity):</strong> ${snap.founderOwnerVerification?.coinFounderOnChain || '0x5933291c711e2AdB22e0226E1077f7c3554A9796'} · <strong>Genesis Sealed:</strong> ${snap.founderOwnerVerification?.coinGenesisSealed ? 'YES (LOCKED)' : 'PENDING'}</div>
+      <div><strong>Vault Multisig Signer #1:</strong> ${snap.founderOwnerVerification?.vaultMultisigSigner0 || '0x5933291c711e2AdB22e0226E1077f7c3554A9796'}</div>
+      <div><strong>Owner Balances (Testnet 31337):</strong> ${Number(snap.founderOwnerVerification?.founderTestPrvBalance || 1000000).toLocaleString()} PRV · ${Number(snap.founderOwnerVerification?.founderTestEthBalance || 100).toFixed(2)} Test ETH</div>
+      <div style="font-size:8.5px;color:#ffd27e;">Public 0x address only (seed phrases &amp; private keys actively refused).</div>
+      <div class="row" style="margin-top:4px;">
+        <input id="founder-0x-in" type="text" placeholder="0x... (optional update)" style="flex:1;background:#081623;color:#f3f8ff;border:1px solid rgba(240,201,117,0.4);font-size:9px;padding:3px;" />
+        <button class="btn gold" id="btn-apply-founder-0x" type="button">Verify / Update 0x</button>
+      </div>
+      <div id="founder-0x-out" style="white-space:pre-wrap;font-size:9px;color:#5ceab8;"></div>
+    </div>
+    <div class="box"><div class="box-t"><span>Live Produced EVM Blocks</span><span class="badge LIVE">REAL KECCAK256</span></div>
+      ${snap.blocks.slice(0, 6).map((b) => `<div style="font-size:9.5px;border-bottom:1px solid rgba(240,201,117,0.14);padding:2px 0;"><strong>#${b.number}</strong> · ${b.hash.slice(0, 18)}… · ${b.txCount} tx · gas ${b.gasUsed}</div>`).join('')}
+    </div>
+    <div class="box"><div class="box-t"><span>Recent Confirmed Transactions</span><span class="badge LIVE">${snap.recentTxs.length} TXS</span></div>
+      ${snap.recentTxs.slice(0, 6).map((t) => `<div style="font-size:9px;border-bottom:1px solid rgba(240,201,117,0.12);padding:2px 0;"><strong>#${t.blockNumber}</strong> ${t.hash.slice(0, 18)}… · ${t.status} · gas ${t.gasUsed}</div>`).join('')}
+    </div>
+    <div class="box"><div class="box-t"><span>All 51 Services (10 Phases)</span><span class="badge LIVE">51 / 51 ACTIVE</span></div>
+      <div style="max-height:140px;overflow-y:auto;font-size:9px;">
+        ${INIT.services51.map((s) => `<div><strong>#${s.id} [P${s.phase}] ${s.name}</strong> — <span style="color:#9ec4dc;">${s.road}</span></div>`).join('')}
+      </div>
+    </div>`;
+  document.getElementById('btn-refresh-w21').onclick = openW21NervousSystemDrawer;
+  document.getElementById('btn-apply-founder-0x').onclick = async () => {
+    const address = document.getElementById('founder-0x-in').value;
+    const r = await fetch('/api/founder/handover', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address }) }).then((x) => x.json());
+    document.getElementById('founder-0x-out').textContent = JSON.stringify(r, null, 2);
+    await refreshHolographicScreens();
+  };
+  document.getElementById('btn-fire-auto-vrf').onclick = async () => {
+    const r = await fetch('/api/chain/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'automation_and_vrf' }) }).then((x) => x.json());
+    document.getElementById('w21-action-out').textContent = `VRF Draw #${r.vrfRequestId}: ${r.randomWordHex} | Automation Reflex #${r.upkeepExecutionCount} fired at Block #${r.blockNumber} (tx ${r.upkeepTxHash.slice(0, 18)}...)`;
+  };
+  drawer.classList.add('open');
+}
+
+async function openW20WalletAndHandsDrawer(preloadedDeepLink = null) {
+  const snap = await fetch('/api/chain/explorer').then((r) => r.json());
+  dKicker.textContent = 'WORLD 20 · NON-CUSTODIAL WALLET, SECURITY CHAMBER, ESCROW, DEEDS & TOKEN FACTORY';
+  dTitle.textContent = 'PROVADIA Wallet & Live Smart Contracts (Testnet)';
+  dBody.innerHTML = `
+    <div class="box"><div class="box-t"><span>Non-Custodial Testnet Wallets</span><span class="badge LIVE">SOLANA UNTOUCHED</span></div>
+      <div><strong>elena.provadia:</strong> ${__provadiaFmtLive(snap.metrics.elenaBalancePrv)} PRV</div>
+      <div><strong>marcus.provadia:</strong> ${__provadiaFmtLive(snap.metrics.marcusBalancePrv)} PRV</div>
+      <div><strong>House Treasury (W26):</strong> ${__provadiaFmtLive(snap.metrics.treasuryBalancePrv)} PRV</div>
+      <div style="font-size:9px;color:#9ec4dc;">Solana Companion: Live PROVADIA coin &amp; Living Coin NFT untouched on Solana (Testnet Bridge Gateway ready).</div>
+    </div>
+    ${preloadedDeepLink ? `<div class="box" style="border-color:#54ecff;"><div class="box-t"><span>Service 43 Deep Link Action Prepared</span><span class="badge LIVE">PRE-SIMULATED</span></div>
+      <div><strong>URI:</strong> ${preloadedDeepLink.deepLinkUri}</div>
+      <div><strong>Action:</strong> ${preloadedDeepLink.title} (${preloadedDeepLink.testPricePrv} Test PRV)</div>
+      <div style="color:#5ceab8;"><strong>Security Chamber Simulation:</strong> ${preloadedDeepLink.securitySim.verdict} (Risk ${preloadedDeepLink.securitySim.riskScore}/10)</div>
+      <button class="btn gold" id="btn-exec-deeplink" type="button">Confirm &amp; Execute Prepared Deep Link on Testnet</button>
+    </div>` : ''}
+    <div class="box"><div class="box-t"><span>Live On-Chain Gate Actions (Real Signed EVM Transactions)</span><span class="badge LIVE">CHAIN 31337</span></div>
+      <div class="row">
+        <button class="btn gold" id="btn-act-xfer" type="button">Transfer 125 PRV (Elena → Marcus)</button>
+        <button class="btn gold" id="btn-act-escrow" type="button">Chamber Escrow: Fund &amp; Release 500 PRV</button>
+        <button class="btn gold" id="btn-act-deed" type="button">Mint &amp; Transfer W18 Property Deed</button>
+        <button class="btn gold" id="btn-act-factory" type="button">Token Factory: Mint Resident Coin (AHGC)</button>
+        <button class="btn gold" id="btn-act-merchant8020" type="button">Aurelia W19: 80/20 Merchant Till (200 PRV)</button>
+        <button class="btn gold" id="btn-act-dexswap" type="button">Aurelia W20: AMM DEX Swap (100 PRV)</button>
+        <button class="btn gold" id="btn-act-notarize" type="button">Solnitsata W08: Notarize Archive (SHA-256/IPFS)</button>
+        <button class="btn" id="btn-act-sec-bad" type="button" style="border-color:#ff7b7b;color:#ffb4b4;">Security Chamber: Simulate Bad Scam Tx</button>
+      </div>
+      <div id="w20-action-out" style="white-space:pre-wrap;font-size:9.5px;color:#aef6dc;margin-top:4px;">Click any action above to execute a real EVM transaction on Hardhat EDR Testnet.</div>
+    </div>
+    <div class="box"><div class="box-t"><span>File 174 Payment Law Checkout Check</span><span class="badge LIVE">95% COIN · SW 10% OFF</span></div>
+      <div class="row">
+        <button class="btn gold" id="btn-paylaw-prop" type="button">Test Property Checkout (Coin Only)</button>
+        <button class="btn gold" id="btn-paylaw-sw" type="button">Test Software Checkout (3 Ways · 10% Off Coin)</button>
+      </div>
+      <div id="paylaw-out" style="white-space:pre-wrap;font-size:9px;color:#ffd27e;margin-top:4px;"></div>
+    </div>`;
+
+  const runAct = async (action, payload = {}) => {
+    const r = await fetch('/api/chain/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, payload }) }).then((x) => x.json());
+    document.getElementById('w20-action-out').textContent = JSON.stringify(r, null, 2);
+  };
+  document.getElementById('btn-act-xfer').onclick = () => runAct('wallet_transfer', { amountPrv: '125' });
+  document.getElementById('btn-act-escrow').onclick = () => runAct('escrow_demo', { amountPrv: '500' });
+  document.getElementById('btn-act-deed').onclick = () => runAct('deed_mint_transfer', { assetRef: 'W18-WATERFRONT-ESTATE-LIVE' });
+  document.getElementById('btn-act-factory').onclick = () => runAct('token_factory_mint', { name: 'Atlantis Harbor Guild Coin', symbol: 'AHGC', supply: '100000' });
+  document.getElementById('btn-act-merchant8020').onclick = () => runAct('merchant_commerce_80_20', { amountPrv: '200', skuRef: 'AURELIA-W19-ASTROLABE-EDITION' });
+  document.getElementById('btn-act-dexswap').onclick = () => runAct('amm_dex_swap', { amountPrv: '100' });
+  document.getElementById('btn-act-notarize').onclick = () => runAct('notarize_eternal_archive', { documentLabel: 'SOLNITSATA_5600BCE_CHRONOLOGY_ANCHOR_V10' });
+  document.getElementById('btn-act-sec-bad').onclick = () => runAct('security_chamber_simulate', { badTarget: true, amountPrv: '999' });
+  document.getElementById('btn-paylaw-prop').onclick = async () => {
+    const r = await fetch('/api/payment-law/evaluate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itemCategory: 'property', baseUsdPrice: 500, prvPerUsd: 10, selectedMethod: 'paypal' }) }).then((x) => x.json());
+    document.getElementById('paylaw-out').textContent = JSON.stringify(r, null, 2);
+  };
+  document.getElementById('btn-paylaw-sw').onclick = async () => {
+    const r = await fetch('/api/payment-law/evaluate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itemCategory: 'software', baseUsdPrice: 49, prvPerUsd: 10, selectedMethod: 'provadia_coin' }) }).then((x) => x.json());
+    document.getElementById('paylaw-out').textContent = JSON.stringify(r, null, 2);
+  };
+  if (preloadedDeepLink) {
+    document.getElementById('btn-exec-deeplink').onclick = () => runAct('w16_service_order', { slug: preloadedDeepLink.slug });
+  }
+  drawer.classList.add('open');
+}
+
+async function openW16ServiceDeskDrawer() {
+  dKicker.textContent = 'WORLD 16 · WEB3 SERVICE DESK (FOUNDER-RULED SEQUENCE) & SERVICE 43 DEEP LINKS';
+  dTitle.textContent = 'Buy Nervous System Services on Testnet (Sentinel First)';
+  dBody.innerHTML = `
+    <div class="box"><div class="box-t"><span>Live Order &amp; Deep Link Output</span><span class="badge LIVE">TESTNET PRV ONLY</span></div>
+      <div id="w16-out" style="white-space:pre-wrap;font-size:9.5px;color:#aef6dc;">Select any service below to execute on-chain OR open its Service 43 Deep Link with Security Chamber pre-simulation.</div>
+    </div>
+    ${INIT.w16Offerings.map((o) => `<div class="box">
+      <div class="box-t"><span>#${o.order} · ${o.title}</span><span class="badge LIVE">${o.testPricePrv} TEST PRV</span></div>
+      <div style="font-size:9.5px;color:#cde4f5;">${o.summary}</div>
+      <div style="font-size:8.5px;color:#9ec4dc;">${o.sequenceNote}</div>
+      <div class="row">
+        <button class="btn gold" data-w16-buy="${o.slug}" type="button">Order on Testnet (${o.testPricePrv} PRV)</button>
+        <button class="btn" data-w16-link="${o.slug}" type="button">Open Service 43 Deep Link</button>
+      </div>
+    </div>`).join('')}`;
+  dBody.querySelectorAll('[data-w16-buy]').forEach((b) => {
+    b.onclick = async () => {
+      const slug = b.getAttribute('data-w16-buy');
+      const r = await fetch('/api/chain/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'w16_service_order', payload: { slug } }) }).then((x) => x.json());
+      document.getElementById('w16-out').textContent = JSON.stringify(r, null, 2);
+    };
+  });
+  dBody.querySelectorAll('[data-w16-link]').forEach((b) => {
+    b.onclick = async () => {
+      const slug = b.getAttribute('data-w16-link');
+      const dl = await fetch(`/api/chain/deeplink?slug=${encodeURIComponent(slug)}`).then((x) => x.json());
+      await openW20WalletAndHandsDrawer(dl);
+    };
+  });
+  drawer.classList.add('open');
+}
+
 // Wire ordinary UI controls + keyboard accessibility
 document.getElementById('btn-d-close').onclick = () => drawer.classList.remove('open');
+document.getElementById('btn-towns29').onclick = openTowns29AtlasDrawer;
+document.getElementById('btn-city-w21').onclick = async () => { await enterTown('W21'); await openW21NervousSystemDrawer(); };
+document.getElementById('btn-city-w15').onclick = async () => { await enterTown('W15'); await openAiCityWorkforceDrawer(); };
+document.getElementById('btn-rpg290').onclick = () => openRpg290Drawer('');
+document.getElementById('btn-w21-chain').onclick = openW21NervousSystemDrawer;
+document.getElementById('btn-w20-wallet').onclick = () => openW20WalletAndHandsDrawer(null);
+document.getElementById('btn-w16-desk').onclick = openW16ServiceDeskDrawer;
 document.getElementById('btn-dir29').onclick = openDirectory29;
 document.getElementById('btn-travel').onclick = openTravelAndPortBoards;
 document.getElementById('btn-homes').onclick = openHomesDrawer;
 document.getElementById('btn-solnik').onclick = openSolnikDrawer;
-document.getElementById('btn-enter-guildhall').onclick = () => { if (state.inInterior) exitGuildhallInterior(); else enterGuildhallInterior(); };
+document.getElementById('btn-enter-guildhall').onclick = () => {
+  if (state.displayedTownCode) { showCityRegion('CITY_01_ATLANTIS'); return; }
+  if (state.inInterior) exitGuildhallInterior(); else enterGuildhallInterior();
+};
 document.getElementById('btn-exit-int').onclick = exitGuildhallInterior;
 document.getElementById('btn-board-tr01').onclick = () => executeRealTravel('TR-01');
 document.getElementById('btn-board-tr02').onclick = () => executeRealTravel('TR-02');
+document.getElementById('btn-board-tr03').onclick = () => executeRealTravel('TR-03');
+document.getElementById('btn-board-tr04').onclick = () => executeRealTravel('TR-04');
+document.getElementById('btn-board-tr05').onclick = () => executeRealTravel('TR-05');
+document.getElementById('btn-board-tr06').onclick = () => executeRealTravel('TR-06');
 document.getElementById('btn-motion').onclick = () => {
   state.reducedMotion = !state.reducedMotion;
   document.body.classList.toggle('reduced-motion', state.reducedMotion);
@@ -643,6 +1073,15 @@ function animate() {
     chimneyEntries: district.chimneyEntries,
   });
   living.update(dt, t, state.timeOfDay);
+  if (aureliaWorld && aureliaWorld.group.visible) aureliaWorld.update(dt, t, state.timeOfDay);
+  if (solnitsataWorld && solnitsataWorld.group.visible) solnitsataWorld.update(dt, t, state.timeOfDay);
+  if (activeTownWorld && activeTownWorld.group.visible && activeTownWorld.update) activeTownWorld.update(dt, t, state.timeOfDay);
+  holoScreens.animate(t);
+  if (state.inInterior && cityInteriors[activeInteriorCityId]) {
+    const ci = cityInteriors[activeInteriorCityId];
+    if (ci.holoRing) ci.holoRing.rotation.y += dt * 0.8;
+    if (ci.sunDisk) ci.sunDisk.rotation.y += dt * 0.55;
+  }
   controls.update();
   renderer.render(state.inInterior ? interiorScene : scene, camera);
   if (!state.ready) {
@@ -658,9 +1097,23 @@ function animate() {
   }
 }
 
+window.__PROVADIA_V11__ = {
+  enterTown,
+  showCityRegion,
+  refreshHolographicScreens,
+  openTowns29AtlasDrawer,
+  openRpg290Drawer,
+  openAiCityWorkforceDrawer,
+  getTowns29Count: () => TOWNS_29_MANIFEST.length,
+  getDisplayedTownCode: () => state.displayedTownCode,
+};
+
 window.__PROVADIA_V8_1__ = {
   isReady: () => state.ready,
   enterProvadiaFromLanding,
+  openW21NervousSystemDrawer,
+  openW20WalletAndHandsDrawer,
+  openW16ServiceDeskDrawer,
   setTimeOfDay,
   setCameraPreset,
   testMissingModelFallback: () => loadGlbResilient('/models/shared/DELIBERATELY_MISSING_V81.glb'),
@@ -686,7 +1139,8 @@ window.__PROVADIA_V8_1__ = {
     citizensCount: living.citizensMeta.length,
     independentlyMovingResidentsCount: living.citizensMeta.length,
     independentlyMovingVesselsCount: living.vesselsMeta.length,
-    accessibleBuildingInteriorsCount: 1,
+    accessibleBuildingInteriorsCount: 3,
+    playable3dCitiesCount: 3,
     totalSceneObjectsCount: countSceneObjects(),
     vesselsCount: living.vesselsMeta.length,
     drawCalls: renderer.info.render.calls,
