@@ -911,6 +911,7 @@ async function openAiCityWorkforceDrawer() {
       ${solnik ? `<div style="font-size:9px;color:#ffe6a3;margin-top:4px;border-top:1px solid rgba(240,201,117,0.14);padding-top:4px;"><strong>SOLNIK MCR-0150:</strong> ${solnik.summary || solnik.status || 'Reporting live state'}</div>` : ''}
       <div class="row" style="margin-top:6px;">
         <button class="btn gold" id="btn-run-wf-cycle" type="button">Run Live 6-Agent Cycle</button>
+        <button class="btn gold" id="btn-w15-238-bodies" type="button">W15 238 Bodies</button>
         <button class="btn" id="btn-focus-w15-holo" type="button">Focus Blue Hologram</button>
         <button class="btn" id="btn-enter-w15-room" type="button">Walk Into W15 Atrium</button>
       </div>
@@ -934,6 +935,11 @@ async function openAiCityWorkforceDrawer() {
     if (window.PROVADIA_W15_HOLOGRAM && window.PROVADIA_W15_HOLOGRAM.refreshHologram) await window.PROVADIA_W15_HOLOGRAM.refreshHologram();
     await refreshHolographicScreens();
     await openAiCityWorkforceDrawer();
+  };
+  document.getElementById('btn-w15-238-bodies').onclick = () => {
+    const apiQ = new URLSearchParams(window.location.search).get('api');
+    const targetUrl = apiQ ? `/w15_agents.html?api=${encodeURIComponent(apiQ)}` : '/w15_agents.html';
+    window.location.href = targetUrl;
   };
   document.getElementById('btn-focus-w15-holo').onclick = () => {
     if (window.__PROVADIA_V12__ && window.__PROVADIA_V12__.focusW15Hologram) window.__PROVADIA_V12__.focusW15Hologram();

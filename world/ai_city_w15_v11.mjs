@@ -19,6 +19,7 @@
  */
 
 import { createW15LiveBlueHologramBoard } from './w15_live_blue_hologram_v12_2.mjs';
+import { createW15AgentsEmbodiedV14_2 } from './w15_agents_embodied_v14_2.mjs';
 
 function makeFallbackMats(THREE, mats) {
   const m = mats && typeof mats === 'object' ? mats : {};
@@ -619,144 +620,20 @@ export function buildAiCityW15(THREE, mats, holoScreens) {
   }
 
   // ==========================================================================
-  // 8. 28 WALKING ARTICULATED ENGINEER AVATARS (InstancedMesh — Low Draw Calls)
+  // 8. FILE 213: ALL 238 SCULPTED AGENT BODIES (SOLNIK + 6 CAPTAINS + 231 SPECIALISTS)
+  //    Replaces legacy 28 box-limb engineers with sculpted Blender 5.3 GLB / Lathe
+  //    humanoids, 29 File-211 Film-Mine Work Stations, 238 nameplates & real VPS
+  //    live conversation light-beams + glassmorphism chat bubbles!
   // ==========================================================================
-  const ENGINEER_COUNT = 28;
-  const engineerRoster = [
-    ['Lyra Vance', 'Governor Muse Aide', 'CENTRAL_FORUM'],
-    ['Tarek Solis', 'OpenClaw Systems Engineer', 'WEST_FORUM'],
-    ['Nadia Chen', 'OpenClaw Tooling Architect', 'WEST_FORUM'],
-    ['Dorian Vale', 'Hermes Dispatch Engineer', 'WEST_FORUM'],
-    ['Sera Lind', 'Hermes Protocol Runner', 'WEST_FORUM'],
-    ['Marcus Okafor', 'Claude Code Reasoning Lead', 'WEST_FORUM'],
-    ['Elena Rostova', 'Claude Code Critic Auditor', 'WEST_FORUM'],
-    ['Kieran Patel', 'OpenCode Maintainer', 'EAST_FORUM'],
-    ['Mei-Ling Zhou', 'OpenCode API Steward', 'EAST_FORUM'],
-    ['Julian Croft', 'Codex Compiler Engineer', 'EAST_FORUM'],
-    ['Amara Diallo', 'Codex Archive Keeper', 'EAST_FORUM'],
-    ['Henrik Falk', 'Pi Agent Telemetry Specialist', 'EAST_FORUM'],
-    ['Chloe Bennett', 'Pi Agent Sensor Builder', 'EAST_FORUM'],
-    ['Soren Kald', 'Master Builder Aide', 'CITADEL_TERRACE'],
-    ['Anya Petrova', 'Architect Tower Drafter', 'CITADEL_TERRACE'],
-    ['Caleb Brooks', 'Atmosphere Shader Engineer', 'CITADEL_TERRACE'],
-    ['Priya Nair', 'Living-World AI Choreographer', 'CITADEL_TERRACE'],
-    ['Owen Mercer', 'Infra-Server Node Operator', 'CITADEL_TERRACE'],
-    ['Zara Al-Mansoor', 'Services-049 Integrator', 'CITADEL_TERRACE'],
-    ['Devon Reyes', 'Workshop-049 SBOM Verifier', 'CITADEL_TERRACE'],
-    ['Iris Thorne', 'Visual Examiner Lens Analyst', 'EXAMINER_HEADLAND'],
-    ['Gideon Hart', 'Free-Model Router Steward', 'CENTRAL_FORUM'],
-    ['Farah Haddad', 'Relay Law Compliance Officer', 'CENTRAL_FORUM'],
-    ['Leo Takahashi', 'Keccak-256 Digest Auditor', 'CENTRAL_FORUM'],
-    ['Camille Laurent', 'Drone Fleet Coordinator', 'CENTRAL_FORUM'],
-    ['Mateo Silva', 'Harbor Ferry Liaison', 'SOUTH_PIER'],
-    ['Noor Al-Sabah', 'Chain Facility Clerk', 'EAST_FORUM'],
-    ['Rowan Finch', 'Forum Lantern Keeper', 'WEST_FORUM'],
-  ];
+  const embodiedAgents = createW15AgentsEmbodiedV14_2(THREE, M);
+  group.add(embodiedAgents.group);
+  const citizensMeta = embodiedAgents.citizensMeta;
 
-  // Clean walking paths across lower forum (y = 2.4) & upper citadel terrace (y = 5.4)
-  const walkLoops = [
-    // Central forum ring around medallion (y = 2.4)
-    { y: 2.4, pts: [[-14, 16], [14, 16], [18, 4], [14, -4], [-14, -4], [-18, 4]] },
-    // West pavilion promenade (y = 2.4)
-    { y: 2.4, pts: [[-22, 16], [-22, -16], [-16, -18], [-16, 14]] },
-    // East pavilion promenade (y = 2.4)
-    { y: 2.4, pts: [[22, 16], [22, -16], [16, -18], [16, 14]] },
-    // South pier & screen walkway (y = 2.4)
-    { y: 2.4, pts: [[-14, 24], [14, 24], [5, 36], [-5, 36]] },
-    // Upper citadel terrace promenade (y = 5.4)
-    { y: 5.4, pts: [[-34, -29], [34, -29], [28, -34], [-28, -34]] },
-  ];
-
-  const robePalette = [0x245a78, 0xa84232, 0x2f6d5c, 0x8e6b2a, 0x5c3e78, 0x3a527a, 0x9c563a];
-  const skinPalette = [0xf0c9a5, 0xd9a77e, 0xb57d56, 0x8a5a3c, 0xe8bc96];
-
-  const torsoIM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.24, 0.30, 0.78, 8), new THREE.MeshStandardMaterial({ roughness: 0.78 }), ENGINEER_COUNT);
-  const headIM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.21, 10, 8), new THREE.MeshStandardMaterial({ roughness: 0.72 }), ENGINEER_COUNT);
-  const armGeo = new THREE.BoxGeometry(0.13, 0.56, 0.13);
-  const legGeo = new THREE.BoxGeometry(0.15, 0.66, 0.15);
-  const limbMat = new THREE.MeshStandardMaterial({ color: 0x343a44, roughness: 0.82 });
-  const armLIM = new THREE.InstancedMesh(armGeo, limbMat, ENGINEER_COUNT);
-  const armRIM = new THREE.InstancedMesh(armGeo, limbMat, ENGINEER_COUNT);
-  const legLIM = new THREE.InstancedMesh(legGeo, limbMat, ENGINEER_COUNT);
-  const legRIM = new THREE.InstancedMesh(legGeo, limbMat, ENGINEER_COUNT);
-  const padMat = new THREE.MeshStandardMaterial({
-    color: 0x62eaff,
-    emissive: new THREE.Color(0x48eeff),
-    emissiveIntensity: 0.45,
-    roughness: 0.25,
-  });
-  const padIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.18, 0.05), padMat, ENGINEER_COUNT);
-
-  const imList = [torsoIM, headIM, armLIM, armRIM, legLIM, legRIM, padIM];
-  for (let i = 0; i < imList.length; i++) {
-    imList[i].castShadow = i < 2;
-    imList[i].receiveShadow = false;
-    imList[i].frustumCulled = false;
-    group.add(imList[i]);
-  }
-
-  const citizensMeta = [];
-  const engineerStates = [];
-  const tmpC = new THREE.Color();
-
-  for (let i = 0; i < ENGINEER_COUNT; i++) {
-    const [name, role, zone] = engineerRoster[i];
-    const loopIdx = zone === 'CITADEL_TERRACE' ? 4 : zone === 'SOUTH_PIER' ? 3 : i % 4;
-    const loop = walkLoops[loopIdx];
-    const progress = (i * 0.173) % 1.0;
-    const speed = 0.022 + (i % 5) * 0.0045;
-
-    tmpC.setHex(robePalette[i % robePalette.length]);
-    torsoIM.setColorAt(i, tmpC);
-    tmpC.setHex(skinPalette[i % skinPalette.length]);
-    headIM.setColorAt(i, tmpC);
-
-    engineerStates.push({
-      loop,
-      progress,
-      speed,
-      dir: i % 2 === 0 ? 1 : -1,
-      phase: i * 1.41,
-      x: 0,
-      y: loop.y,
-      z: 0,
-      yaw: 0,
-    });
-
-    citizensMeta.push({
-      id: `w15-eng-${String(i + 1).padStart(2, '0')}`,
-      name,
-      profession: role,
-      homeZone: zone,
-      worldCode: 'W15',
-    });
-  }
-  if (torsoIM.instanceColor) torsoIM.instanceColor.needsUpdate = true;
-  if (headIM.instanceColor) headIM.instanceColor.needsUpdate = true;
-
-  // Scratch transform helpers for zero-allocation update()
-  const dummy = new THREE.Object3D();
+  // Scratch vectors for zero-allocation drone update()
   const dronePos = new THREE.Vector3();
   const droneNext = new THREE.Vector3();
 
-  function sampleLoop(loop, prog) {
-    const pts = loop.pts;
-    const n = pts.length;
-    const scaled = (((prog % 1) + 1) % 1) * n;
-    const idx = Math.floor(scaled) % n;
-    const nextIdx = (idx + 1) % n;
-    const frac = scaled - Math.floor(scaled);
-    const a = pts[idx];
-    const b = pts[nextIdx];
-    return {
-      x: a[0] + (b[0] - a[0]) * frac,
-      z: a[1] + (b[1] - a[1]) * frac,
-      dx: b[0] - a[0],
-      dz: b[1] - a[1],
-    };
-  }
-
-  function update(dt, t, timeOfDay) {
+  function update(dt, t, timeOfDay, camera = null) {
     const safeDt = Math.min(Math.max(Number(dt) || 0, 0), 0.1);
     const elapsed = typeof t === 'number' && Number.isFinite(t) ? t : 0;
     const tod = String(timeOfDay || 'SUNSET').trim().toUpperCase();
@@ -777,13 +654,12 @@ export function buildAiCityW15(THREE, mats, holoScreens) {
       }
     }
 
-    // 2. Street lanterns, data conduits & engineer datapads
+    // 2. Street lanterns & data conduits
     const lanternGlow = tod === 'NIGHT' ? 2.2 : tod === 'SUNSET' ? 1.7 : tod === 'SUNRISE' ? 0.75 : 0.0;
     for (let i = 0; i < lanternBulbMats.length; i++) {
       lanternBulbMats[i].emissiveIntensity = lanternGlow;
     }
     conduitMat.emissiveIntensity = (0.45 + 0.65 * duskFactor) * (0.88 + 0.12 * Math.sin(elapsed * 2.2));
-    padMat.emissiveIntensity = 0.35 + 1.15 * duskFactor;
 
     // 3. Rotating astrolabe, Pi-rotunda & Examiner lens rings
     for (let i = 0; i < rotatingRings.length; i++) {
@@ -811,67 +687,9 @@ export function buildAiCityW15(THREE, mats, holoScreens) {
       dr.packet.rotation.y = elapsed * 2.2 + dr.phase;
     }
 
-    // 5. Animate 28 Walking Articulated Engineer Avatars
-    for (let i = 0; i < ENGINEER_COUNT; i++) {
-      const st = engineerStates[i];
-      st.progress = (st.progress + st.dir * st.speed * safeDt + 1.0) % 1.0;
-      const sample = sampleLoop(st.loop, st.progress);
-      st.x = sample.x;
-      st.z = sample.z;
-      const dx = sample.dx * st.dir;
-      const dz = sample.dz * st.dir;
-      st.yaw = Math.atan2(dx, dz);
-
-      const gait = Math.sin(elapsed * 6.2 + st.phase);
-      const bob = Math.abs(gait) * 0.05;
-      const baseY = st.y + bob;
-      const cosY = Math.cos(st.yaw);
-      const sinY = Math.sin(st.yaw);
-
-      // Torso
-      dummy.position.set(st.x, baseY + 1.02, st.z);
-      dummy.rotation.set(0, st.yaw, 0);
-      dummy.scale.set(1, 1, 1);
-      dummy.updateMatrix();
-      torsoIM.setMatrixAt(i, dummy.matrix);
-
-      // Head
-      dummy.position.set(st.x, baseY + 1.62, st.z);
-      dummy.updateMatrix();
-      headIM.setMatrixAt(i, dummy.matrix);
-
-      // Left & Right Arms
-      dummy.position.set(st.x + cosY * 0.30, baseY + 1.04, st.z - sinY * 0.30);
-      dummy.rotation.set(gait * 0.45, st.yaw, 0);
-      dummy.updateMatrix();
-      armLIM.setMatrixAt(i, dummy.matrix);
-
-      // Right arm holds glowing datapad forward slightly
-      dummy.position.set(st.x - cosY * 0.30, baseY + 1.06, st.z + sinY * 0.30);
-      dummy.rotation.set(-0.55 - gait * 0.15, st.yaw, 0);
-      dummy.updateMatrix();
-      armRIM.setMatrixAt(i, dummy.matrix);
-
-      // Glowing handheld datapad
-      dummy.position.set(st.x - cosY * 0.26 + sinY * 0.34, baseY + 1.05, st.z + sinY * 0.26 + cosY * 0.34);
-      dummy.rotation.set(-0.45, st.yaw, 0);
-      dummy.updateMatrix();
-      padIM.setMatrixAt(i, dummy.matrix);
-
-      // Left & Right Legs
-      dummy.position.set(st.x + cosY * 0.13, baseY + 0.36, st.z - sinY * 0.13);
-      dummy.rotation.set(-gait * 0.55, st.yaw, 0);
-      dummy.updateMatrix();
-      legLIM.setMatrixAt(i, dummy.matrix);
-
-      dummy.position.set(st.x - cosY * 0.13, baseY + 0.36, st.z + sinY * 0.13);
-      dummy.rotation.set(gait * 0.55, st.yaw, 0);
-      dummy.updateMatrix();
-      legRIM.setMatrixAt(i, dummy.matrix);
-    }
-
-    for (let i = 0; i < imList.length; i++) {
-      imList[i].instanceMatrix.needsUpdate = true;
+    // 5. Animate all 238 Embodied Agents, Solnik, 6 Captains, Nameplates & Live VPS Conversation Beams!
+    if (embodiedAgents && typeof embodiedAgents.update === 'function') {
+      embodiedAgents.update(safeDt, elapsed, tod, camera);
     }
 
     // 6. Animate monumental Live Blue Hologram Board (scanline, emitter beams & rising cyan particles)
@@ -880,8 +698,8 @@ export function buildAiCityW15(THREE, mats, holoScreens) {
     }
   }
 
-  // Run one initial layout frame so all 28 engineers & 10 drones are positioned before frame 1
-  update(0.016, 0.0, 'SUNSET');
+  // Run one initial layout frame so all 238 embodied agents & 10 drones are positioned before frame 1
+  update(0.016, 0.0, 'SUNSET', null);
 
   return {
     group,
@@ -889,6 +707,7 @@ export function buildAiCityW15(THREE, mats, holoScreens) {
     citizensMeta,
     screens,
     liveBlueHologram,
+    embodiedAgents,
     update,
   };
 }

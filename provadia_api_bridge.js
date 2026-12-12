@@ -1218,9 +1218,57 @@
         live: false,
         mode: mode,
         offlineReason: OFFLINE_BACKSERVER_REASON,
-        totalAgents: 232,
+        totalAgents: 238,
         islandsCovered: 29,
         islands: [],
+      }, 200, mode));
+    }
+
+    // 14b2. File 213 — Additive 238 Numbered Agent Bodies & Real Board Exchanges fallbacks (zero-404 when offline)
+    if (method === 'GET' && p === '/api/workforce/agents') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        totalAgents: 238,
+        islandsCovered: 29,
+        solnikNumber: 1,
+        captainsCount: 6,
+        specialistsCount: 231,
+        zeroNewSpending: true,
+        freeModelsOnlyEnforced: true,
+        counts: { WORKING: 180, WALKING: 58, TALKING: 0, total: 238 },
+        agents: [],
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/workforce/exchanges') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        zeroNewSpending: true,
+        freeModelsOnlyEnforced: true,
+        count: 0,
+        totalExchanges: 0,
+        exchanges: [],
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/workforce/exchange') {
+      var exBody = parseBody(init);
+      var fNum = Number(exBody.fromNumber || 25) || 25;
+      var tNum = Number(exBody.toNumber || 200) || 200;
+      return Promise.resolve(respond({
+        ok: false,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        zeroNewSpending: true,
+        freeModelsOnlyEnforced: true,
+        fromNumber: fNum,
+        toNumber: tNum,
+        error: 'Live agent-to-agent AI exchange requires the live PROVADIA VPS API (https://api.provadiacoin.com).',
       }, 200, mode));
     }
 

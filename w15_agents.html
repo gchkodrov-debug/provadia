@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <title>PROVADIA — W15 Agents' City · 238 Living Bodies, Solnik & Live Exchanges</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #04070d;
+      --glass: rgba(8, 14, 26, 0.84);
+      --glass-strong: rgba(5, 10, 19, 0.92);
+      --border: rgba(84, 232, 255, 0.28);
+      --border-gold: rgba(236, 196, 106, 0.42);
+      --gold: #ecc46a;
+      --cyan: #54e8ff;
+      --emerald: #4cf0b4;
+      --ink: #eef6ff;
+      --muted: #98b2cf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #04070d;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    #w15Canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      outline: none;
+    }
+
+    /* Zero-HUD Pure 4K Cinema Mode (?cinema=1) */
+    body.cinema-mode .w15-hud {
+      display: none !important;
+    }
+
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: linear-gradient(180deg, rgba(4, 7, 13, 0.94), rgba(4, 7, 13, 0.68));
+      border-bottom: 1px solid rgba(236, 196, 106, 0.26);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .coin-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(236, 196, 106, 0.58);
+      box-shadow: 0 0 18px rgba(236, 196, 106, 0.28);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .nav-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .nav-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .status-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(76, 240, 180, 0.44);
+      background: rgba(76, 240, 180, 0.12);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .nav-link {
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(12, 22, 40, 0.84);
+      color: #e4f4ff;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 160ms ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(84, 232, 255, 0.26);
+    }
+    .nav-link-gold {
+      border-color: var(--border-gold);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.2), rgba(20, 32, 54, 0.86));
+      color: #fff4d6;
+    }
+    .nav-link-gold:hover {
+      border-color: #ffe39b;
+      box-shadow: 0 0 20px rgba(236, 196, 106, 0.34);
+    }
+
+    /* Bottom-Left Camera Presets Dock */
+    .presets-dock {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 24;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+      max-width: min(740px, calc(100vw - 410px));
+    }
+    .preset-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-right: 4px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(12, 23, 42, 0.86);
+      color: #eaf5ff;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 160ms ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--cyan);
+      background: rgba(24, 52, 86, 0.92);
+      box-shadow: 0 0 16px rgba(84, 232, 255, 0.24);
+    }
+    .btn.is-active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.28), rgba(26, 108, 178, 0.42));
+      color: #ffffff;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(24, 148, 224, 0.94), rgba(14, 96, 182, 0.96));
+      border-color: rgba(112, 238, 255, 0.78);
+      color: #ffffff;
+      box-shadow: 0 6px 22px rgba(32, 168, 255, 0.30);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.12);
+    }
+    .btn[disabled] { opacity: 0.55; cursor: wait; }
+
+    /* Right-Side Live Board & Exchange Drawer */
+    .board-panel {
+      position: fixed;
+      top: 70px;
+      right: 18px;
+      bottom: 18px;
+      width: min(375px, calc(100vw - 36px));
+      z-index: 24;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      transition: transform 220ms ease;
+    }
+    .board-panel.is-collapsed {
+      transform: translateX(calc(100% + 26px));
+    }
+    .panel-head {
+      padding: 13px 15px 11px;
+      border-bottom: 1px solid rgba(236, 196, 106, 0.22);
+      background: linear-gradient(135deg, rgba(26, 40, 68, 0.62), rgba(10, 16, 28, 0.4));
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+    .census-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(84, 232, 255, 0.16);
+      background: rgba(6, 12, 24, 0.72);
+    }
+    .census-cell {
+      border-radius: 8px;
+      border: 1px solid rgba(84, 232, 255, 0.18);
+      background: rgba(14, 24, 42, 0.74);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .census-val {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+    .census-key {
+      font-size: 9.5px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+    .exchange-trigger-box {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(84, 232, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pair-row {
+      display: grid;
+      grid-template-columns: 72px 72px 1fr;
+      gap: 6px;
+    }
+    .mini-input {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid rgba(84, 232, 255, 0.28);
+      background: rgba(4, 9, 18, 0.88);
+      color: #eef6ff;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      outline: none;
+    }
+    .mini-input:focus { border-color: var(--cyan); }
+    .trigger-status {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--emerald);
+      min-height: 14px;
+    }
+    .feed-list {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .exchange-card {
+      text-align: left;
+      appearance: none;
+      width: 100%;
+      border-radius: 11px;
+      border: 1px solid rgba(84, 232, 255, 0.22);
+      border-left: 3px solid var(--gold);
+      background: rgba(11, 20, 36, 0.84);
+      padding: 10px 11px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .exchange-card:hover {
+      border-color: var(--cyan);
+      background: rgba(18, 34, 58, 0.92);
+      box-shadow: 0 0 18px rgba(84, 232, 255, 0.2);
+    }
+    .ex-pair {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .ex-meta {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 9.5px;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+    .ex-msg {
+      font-size: 12px;
+      line-height: 1.42;
+      color: #e6f3ff;
+      margin-top: 5px;
+    }
+
+    .panel-toggle-fab {
+      position: fixed;
+      top: 72px;
+      right: 18px;
+      z-index: 23;
+      display: none;
+    }
+    .panel-toggle-fab.is-visible { display: inline-flex; }
+
+    @media (min-width: 2400px) {
+      .site-nav { padding: 16px 32px; }
+      .coin-mark { width: 48px; height: 48px; }
+      .nav-title { font-size: 20px; }
+      .nav-sub { font-size: 15.5px; }
+      .status-pill, .nav-link, .btn { font-size: 16px; padding: 10px 18px; }
+      .board-panel { top: 96px; width: 540px; border-radius: 22px; }
+      .panel-title { font-size: 22px; }
+      .census-val { font-size: 20px; }
+      .census-key { font-size: 13px; }
+      .ex-pair { font-size: 15px; }
+      .ex-msg { font-size: 17px; }
+    }
+    @media (max-width: 960px) {
+      .nav-sub { display: none; }
+      .presets-dock { max-width: calc(100vw - 36px); }
+      .board-panel { top: auto; height: 42vh; bottom: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="w15Canvas" aria-label="PROVADIA W15 Agents' City — 238 Living Sculpted Bodies"></canvas>
+
+  <header class="site-nav w15-hud">
+    <div class="nav-left">
+      <img class="coin-mark" src="/icons/provadia-coin-512.png" alt="PROVADIA Living Coin" />
+      <div>
+        <div class="nav-title">W15 AGENTS' CITY — 238 LIVING BODIES</div>
+        <div class="nav-sub">Solnik MCR-0150 (#001) · 6 Named Captains (#002–#007) · 231 Island Specialists (#008–#238) · Atlantis Sunset</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="status-pill" id="liveVpsBadge">BOOTING W15...</span>
+      <a class="nav-link" href="/surfer.html">Open 29 Living Tools</a>
+      <a class="nav-link nav-link-gold" href="/">← Return to One Land</a>
+    </div>
+  </header>
+
+  <nav class="presets-dock w15-hud" aria-label="W15 Camera Presets">
+    <span class="preset-label">CAMERA</span>
+    <button type="button" class="btn is-active" data-preset="OVERVIEW_PLAZA">Overview Plaza</button>
+    <button type="button" class="btn" data-preset="SOLNIK_CAPTAINS">Solnik &amp; Captains</button>
+    <button type="button" class="btn" data-preset="FOLLOW_ACTIVE_TALK">Follow Active Talk</button>
+    <button type="button" class="btn" data-preset="WALK_LEVEL">Walk Level</button>
+    <button type="button" class="btn" id="btnToggleBoard">Hide Board</button>
+  </nav>
+
+  <button type="button" class="btn btn-primary panel-toggle-fab w15-hud" id="btnShowBoard">Show Live Board</button>
+
+  <aside class="board-panel w15-hud" id="boardPanel" aria-label="W15 Live Agent Exchanges">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">FILE 213 · ZERO MIMICRY LIVE VPS BOARD</div>
+        <div class="panel-title">Live Agent-to-Agent Exchanges</div>
+      </div>
+      <button type="button" class="btn" id="btnSyncBoard" style="padding:5px 9px;font-size:10.5px;">Sync</button>
+    </div>
+
+    <div class="census-bar">
+      <div class="census-cell"><div class="census-val" id="statBodies">238</div><div class="census-key">Bodies</div></div>
+      <div class="census-cell"><div class="census-val" id="statBeams">0</div><div class="census-key">Live Beams</div></div>
+      <div class="census-cell"><div class="census-val" id="statExchanges">0</div><div class="census-key">Exchanges</div></div>
+    </div>
+
+    <div class="exchange-trigger-box">
+      <div class="pair-row">
+        <input type="number" class="mini-input" id="inputFromNum" min="1" max="238" value="25" aria-label="From agent number" title="From agent # (1–238)" />
+        <input type="number" class="mini-input" id="inputToNum" min="1" max="238" value="200" aria-label="To agent number" title="To agent # (1–238)" />
+        <input type="text" class="mini-input" id="inputTopic" value="Coordinate Chain 777111 & File 211 island telemetry" aria-label="Exchange topic" />
+      </div>
+      <button type="button" class="btn btn-primary" id="btnTriggerExchange">TRIGGER REAL EXCHANGE (#025 ↔ #200)</button>
+      <div class="trigger-status" id="triggerStatus">Click any live exchange below to glide camera to the talking pair.</div>
+    </div>
+
+    <div class="feed-list" id="exchangeFeedList">
+      <div style="font-size:12px;color:#98b2cf;">Syncing real agent-to-agent exchanges from live VPS Shared Board...</div>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { createWaterfrontPbrMaterials } from '/world/waterfront_materials_pbr.mjs';
+    import { createWaterfrontAtmosphereAndWater } from '/world/waterfront_atmosphere_water.mjs';
+    import { createHolographicScreenSystem } from '/world/holographic_screens_v11.mjs';
+    import { buildAiCityW15 } from '/world/ai_city_w15_v11.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    const isCinemaMode = params.get('cinema') === '1';
+    const initialTod = (params.get('tod') || 'SUNSET').trim().toUpperCase();
+    if (isCinemaMode) {
+      document.body.classList.add('cinema-mode');
+    }
+
+    const canvas = document.getElementById('w15Canvas');
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: true,
+    });
+    renderer.setPixelRatio(isCinemaMode ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.25, 2200);
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.minDistance = 4;
+    controls.maxDistance = 160;
+
+    // Build Atlantis Sunset PBR + Atmosphere + Holographic Screens + W15 Agents' City (with 238 Embodied Agents!)
+    const mats = createWaterfrontPbrMaterials(THREE);
+    const atmosphere = createWaterfrontAtmosphereAndWater(THREE, scene, renderer);
+    atmosphere.setTimeOfDay(initialTod);
+
+    const holoScreens = createHolographicScreenSystem(THREE);
+    const w15City = buildAiCityW15(THREE, mats, holoScreens);
+    scene.add(w15City.group);
+
+    // Camera Presets tuned for W15 Agents' City forum (y = 2.4) & Solnik (#001 at (0, 2.4, 8.5))
+    const CAMERA_PRESETS = {
+      OVERVIEW_PLAZA:     { pos: [40, 24, 52], target: [0, 6.8, 2] },
+      SOLNIK_CAPTAINS:    { pos: [11, 6.8, 24.5], target: [0, 4.4, 8.5] },
+      WALK_LEVEL:         { pos: [19, 4.3, 27], target: [0, 4.2, -2] },
+      HOLOGRAM_SANCTUARY: { pos: [0, 9.2, 28], target: [0, 8.8, 12] },
+    };
+
+    let activeGlide = null;
+    let currentPreset = 'OVERVIEW_PLAZA';
+    let cachedExchanges = [];
+    let ready = false;
+
+    function setCameraPose(pos, target) {
+      activeGlide = null;
+      if (Array.isArray(pos) && pos.length >= 3) {
+        camera.position.set(Number(pos[0]), Number(pos[1]), Number(pos[2]));
+      } else if (pos && typeof pos === 'object') {
+        camera.position.set(Number(pos.x) || 0, Number(pos.y) || 0, Number(pos.z) || 0);
+      }
+      if (Array.isArray(target) && target.length >= 3) {
+        controls.target.set(Number(target[0]), Number(target[1]), Number(target[2]));
+      } else if (target && typeof target === 'object') {
+        controls.target.set(Number(target.x) || 0, Number(target.y) || 0, Number(target.z) || 0);
+      }
+      controls.update();
+      return {
+        pos: [camera.position.x, camera.position.y, camera.position.z],
+        target: [controls.target.x, controls.target.y, controls.target.z],
+      };
+    }
+
+    function glideCameraTo(pos, target, durationSec = 1.35) {
+      const toPos = Array.isArray(pos)
+        ? new THREE.Vector3(pos[0], pos[1], pos[2])
+        : new THREE.Vector3(pos.x || 0, pos.y || 0, pos.z || 0);
+      const toTarget = Array.isArray(target)
+        ? new THREE.Vector3(target[0], target[1], target[2])
+        : new THREE.Vector3(target.x || 0, target.y || 0, target.z || 0);
+      activeGlide = {
+        fromPos: camera.position.clone(),
+        fromTarget: controls.target.clone(),
+        toPos,
+        toTarget,
+        elapsed: 0,
+        duration: Math.max(0.15, Number(durationSec) || 1.2),
+      };
+    }
+
+    function resolveTalkFocusPose(exchangeId = null) {
+      const bodiesApi = window.PROVADIA_W15_BODIES;
+      if (bodiesApi && typeof bodiesApi.focusExchange === 'function') {
+        const focused = bodiesApi.focusExchange(exchangeId || undefined);
+        if (focused && focused.cameraPos && focused.targetPos) {
+          return { pos: focused.cameraPos, target: focused.targetPos };
+        }
+        if (focused && focused.cameraPos && focused.target) {
+          return { pos: focused.cameraPos, target: focused.target };
+        }
+      }
+      const ex = exchangeId
+        ? cachedExchanges.find((e) => e.exchangeId === exchangeId)
+        : cachedExchanges[0];
+      if (ex && bodiesApi && typeof bodiesApi.getAgentPosition === 'function') {
+        const pA = bodiesApi.getAgentPosition(ex.fromNumber);
+        const pB = bodiesApi.getAgentPosition(ex.toNumber);
+        if (pA && pB) {
+          const midX = (pA.x + pB.x) * 0.5;
+          const midY = Math.max(pA.y, pB.y) + 2.6;
+          const midZ = (pA.z + pB.z) * 0.5;
+          const dx = pB.x - pA.x;
+          const dz = pB.z - pA.z;
+          const len = Math.hypot(dx, dz) || 1;
+          const perpX = -dz / len;
+          const perpZ = dx / len;
+          const dist = Math.max(10.5, Math.min(18, len * 1.15 + 6.5));
+          return {
+            pos: [midX + perpX * dist, midY + 2.4, midZ + perpZ * dist],
+            target: [midX, midY + 0.6, midZ],
+          };
+        }
+      }
+      return CAMERA_PRESETS.SOLNIK_CAPTAINS;
+    }
+
+    function setPreset(name, immediate = false) {
+      const key = String(name || 'OVERVIEW_PLAZA').toUpperCase();
+      currentPreset = key;
+      document.querySelectorAll('[data-preset]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-preset') === key);
+      });
+      const pose = key === 'FOLLOW_ACTIVE_TALK'
+        ? resolveTalkFocusPose()
+        : (CAMERA_PRESETS[key] || CAMERA_PRESETS.OVERVIEW_PLAZA);
+      if (immediate) setCameraPose(pose.pos, pose.target);
+      else glideCameraTo(pose.pos, pose.target, 1.25);
+      return pose;
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function pad3(n) {
+      return String(Math.max(1, Number(n) || 1)).padStart(3, '0');
+    }
+
+    const liveVpsBadge = document.getElementById('liveVpsBadge');
+    const statBodies = document.getElementById('statBodies');
+    const statBeams = document.getElementById('statBeams');
+    const statExchanges = document.getElementById('statExchanges');
+    const exchangeFeedList = document.getElementById('exchangeFeedList');
+    const triggerStatus = document.getElementById('triggerStatus');
+    const btnTriggerExchange = document.getElementById('btnTriggerExchange');
+    const inputFromNum = document.getElementById('inputFromNum');
+    const inputToNum = document.getElementById('inputToNum');
+    const inputTopic = document.getElementById('inputTopic');
+
+    function updateTriggerButtonLabel() {
+      const a = pad3(inputFromNum.value || 25);
+      const b = pad3(inputToNum.value || 200);
+      btnTriggerExchange.textContent = `TRIGGER REAL EXCHANGE (#${a} ↔ #${b})`;
+    }
+    inputFromNum.addEventListener('input', updateTriggerButtonLabel);
+    inputToNum.addEventListener('input', updateTriggerButtonLabel);
+
+    function renderExchangeFeed(exchanges) {
+      cachedExchanges = Array.isArray(exchanges) ? exchanges : [];
+      statExchanges.textContent = String(cachedExchanges.length);
+      if (!cachedExchanges.length) {
+        exchangeFeedList.innerHTML = '<div style="font-size:12px;color:#98b2cf;">No live agent-to-agent exchanges recorded yet. Click TRIGGER REAL EXCHANGE above to execute a real 4-road VPS exchange!</div>';
+        return;
+      }
+      exchangeFeedList.innerHTML = cachedExchanges.slice(0, 14).map((ex) => {
+        const fromLabel = `#${pad3(ex.fromNumber)} ${ex.fromName || 'Agent'} [${ex.fromWorld || 'W15'}]`;
+        const toLabel = `#${pad3(ex.toNumber)} ${ex.toName || 'Agent'} [${ex.toWorld || 'W15'}]`;
+        const road = ex.aiRoad || ex.aiMode || 'LIVE_VPS';
+        const model = ex.aiModel || '';
+        const ms = ex.latencyMs ? `${ex.latencyMs}ms` : '';
+        return `
+          <button type="button" class="exchange-card" data-exchange-id="${esc(ex.exchangeId || '')}">
+            <div class="ex-pair">${esc(fromLabel)} ⇄ ${esc(toLabel)}</div>
+            <div class="ex-meta">${esc(road)}${model ? ` · ${esc(model)}` : ''}${ms ? ` · ${esc(ms)}` : ''}</div>
+            <div class="ex-msg">${esc(ex.message || ex.text || '')}</div>
+          </button>
+        `;
+      }).join('');
+
+      exchangeFeedList.querySelectorAll('[data-exchange-id]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-exchange-id');
+          const pose = resolveTalkFocusPose(id);
+          glideCameraTo(pose.pos, pose.target, 1.15);
+        });
+      });
+    }
+
+    function refreshBodyStats() {
+      const api = window.PROVADIA_W15_BODIES;
+      if (api && typeof api.getStats === 'function') {
+        const st = api.getStats();
+        if (st) {
+          statBodies.textContent = String(st.renderedAgentBodies ?? st.totalBodies ?? 238);
+          statBeams.textContent = String(st.activeConversationBeams ?? 0);
+        }
+      }
+    }
+
+    async function syncLiveWorkforceAndExchanges() {
+      try {
+        const conn = window.PROVADIA_CONNECTION || {};
+        if (typeof conn.probeLiveVps === 'function') {
+          await conn.probeLiveVps();
+        }
+        if (window.PROVADIA_W15_BODIES && typeof window.PROVADIA_W15_BODIES.syncFromServer === 'function') {
+          await window.PROVADIA_W15_BODIES.syncFromServer();
+        }
+        const [exRes, holoRes] = await Promise.all([
+          fetch('/api/workforce/exchanges', { cache: 'no-cache' }).catch(() => null),
+          fetch('/api/workforce/hologram', { cache: 'no-cache' }).catch(() => null),
+        ]);
+        let exchanges = [];
+        if (exRes && exRes.ok) {
+          const ej = await exRes.json();
+          exchanges = Array.isArray(ej.exchanges) ? ej.exchanges : (Array.isArray(ej.recentExchanges) ? ej.recentExchanges : []);
+        }
+        if (holoRes && holoRes.ok) {
+          const hj = await holoRes.json();
+          if (!exchanges.length && Array.isArray(hj.recentExchanges)) exchanges = hj.recentExchanges;
+          holoScreens.updateAllFromLiveData(null, hj, { code: 'W15', name: "W15 Agents' City" });
+          const roads = Number(hj.activeRoadsCount ?? 0);
+          liveVpsBadge.textContent = hj.live
+            ? `238 BODIES · LIVE VPS · ${roads}/4 ROADS`
+            : '238 BODIES · STANDBY';
+        }
+        renderExchangeFeed(exchanges);
+        refreshBodyStats();
+        return { ok: true, exchangesCount: exchanges.length };
+      } catch (err) {
+        liveVpsBadge.textContent = '238 BODIES · AWAITING VPS';
+        return { ok: false, error: String(err?.message || err) };
+      }
+    }
+
+    async function triggerLiveExchangeUi(fromNum = null, toNum = null, topic = null) {
+      const fN = Math.max(1, Math.min(238, Number(fromNum ?? inputFromNum.value) || 25));
+      const tN = Math.max(1, Math.min(238, Number(toNum ?? inputToNum.value) || 200));
+      const top = String(topic ?? inputTopic.value ?? 'Coordinate live 29-world telemetry').trim();
+      btnTriggerExchange.disabled = true;
+      triggerStatus.textContent = `Calling live 4-road VPS AI for #${pad3(fN)} ↔ #${pad3(tN)}...`;
+      try {
+        let result = null;
+        if (window.PROVADIA_W15_BODIES && typeof window.PROVADIA_W15_BODIES.triggerLiveExchange === 'function') {
+          result = await window.PROVADIA_W15_BODIES.triggerLiveExchange(fN, tN, top);
+        } else {
+          const res = await fetch('/api/workforce/exchange', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fromNumber: fN, toNumber: tN, topic: top }),
+          });
+          result = await res.json();
+        }
+        await syncLiveWorkforceAndExchanges();
+        const ex = result?.exchange || result;
+        if (ex && ex.exchangeId) {
+          const pose = resolveTalkFocusPose(ex.exchangeId);
+          glideCameraTo(pose.pos, pose.target, 1.15);
+          triggerStatus.textContent = `LIVE EXCHANGE #${pad3(fN)} ↔ #${pad3(tN)} · ${ex.aiRoad || ex.aiMode || '4-ROAD AI'} (${ex.latencyMs || 0}ms)`;
+        } else {
+          triggerStatus.textContent = `Exchange synced (#${pad3(fN)} ↔ #${pad3(tN)}).`;
+        }
+        return result;
+      } catch (err) {
+        triggerStatus.textContent = `Exchange error: ${err?.message || String(err)}`;
+        return { ok: false, error: String(err?.message || err) };
+      } finally {
+        btnTriggerExchange.disabled = false;
+      }
+    }
+
+    // UI Bindings
+    document.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => setPreset(btn.getAttribute('data-preset'), false));
+    });
+    btnTriggerExchange.addEventListener('click', () => triggerLiveExchangeUi());
+    document.getElementById('btnSyncBoard').addEventListener('click', () => syncLiveWorkforceAndExchanges());
+
+    const boardPanel = document.getElementById('boardPanel');
+    const btnToggleBoard = document.getElementById('btnToggleBoard');
+    const btnShowBoard = document.getElementById('btnShowBoard');
+    btnToggleBoard.addEventListener('click', () => {
+      const collapsed = boardPanel.classList.toggle('is-collapsed');
+      btnToggleBoard.textContent = collapsed ? 'Show Board' : 'Hide Board';
+      btnShowBoard.classList.toggle('is-visible', collapsed);
+    });
+    btnShowBoard.addEventListener('click', () => {
+      boardPanel.classList.remove('is-collapsed');
+      btnToggleBoard.textContent = 'Hide Board';
+      btnShowBoard.classList.remove('is-visible');
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Deterministic step & live animation loop (supports window.__PROVADIA_FILM_CLOCK__ for 4K filming!)
+    const clock = new THREE.Clock();
+    let simTime = 0;
+
+    function renderStep(dt, t) {
+      if (activeGlide) {
+        activeGlide.elapsed += dt;
+        const u = Math.min(1, activeGlide.elapsed / activeGlide.duration);
+        const ease = u * u * (3 - 2 * u);
+        camera.position.lerpVectors(activeGlide.fromPos, activeGlide.toPos, ease);
+        controls.target.lerpVectors(activeGlide.fromTarget, activeGlide.toTarget, ease);
+        if (u >= 1) activeGlide = null;
+      }
+      controls.update();
+      atmosphere.update(dt, t, {});
+      if (w15City && typeof w15City.update === 'function') {
+        w15City.update(dt, t, initialTod, camera);
+      }
+      holoScreens.animate(t);
+      renderer.render(scene, camera);
+      if (!ready) ready = true;
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const filmClock = window.__PROVADIA_FILM_CLOCK__;
+      if (filmClock && filmClock.manual === true) {
+        return;
+      }
+      const dt = Math.min(clock.getDelta(), 0.05);
+      simTime = (filmClock && typeof filmClock.elapsedSec === 'number') ? filmClock.elapsedSec : (simTime + dt);
+      renderStep(dt, simTime);
+    }
+
+    // Expose clean viewer & filming bridge alongside window.PROVADIA_W15_BODIES
+    window.PROVADIA_W15_VIEWER = {
+      isReady: () => ready,
+      camera,
+      controls,
+      scene,
+      renderer,
+      w15City,
+      atmosphere,
+      setCameraPose,
+      glideCameraTo,
+      setPreset,
+      resolveTalkFocusPose,
+      syncFromServer: syncLiveWorkforceAndExchanges,
+      triggerExchange: triggerLiveExchangeUi,
+      setCinemaMode: (flag) => {
+        document.body.classList.toggle('cinema-mode', Boolean(flag));
+        if (window.PROVADIA_W15_BODIES && typeof window.PROVADIA_W15_BODIES.setCinematicShowcaseMode === 'function') {
+          window.PROVADIA_W15_BODIES.setCinematicShowcaseMode(Boolean(flag));
+        }
+      },
+      stepFrame: (dt = 1 / 24, t = null) => {
+        simTime = typeof t === 'number' ? t : (simTime + dt);
+        renderStep(dt, simTime);
+        return { t: simTime, drawCalls: renderer.info.render.calls };
+      },
+      getViewerState: () => ({
+        ready,
+        cinemaMode: document.body.classList.contains('cinema-mode'),
+        timeOfDay: initialTod,
+        preset: currentPreset,
+        drawCalls: renderer.info.render.calls,
+        triangles: renderer.info.render.triangles,
+        exchangesCount: cachedExchanges.length,
+        bodiesStats: window.PROVADIA_W15_BODIES && window.PROVADIA_W15_BODIES.getStats
+          ? window.PROVADIA_W15_BODIES.getStats()
+          : null,
+      }),
+    };
+
+    // Start in Overview Plaza facing Solnik, Captains, 238 Bodies & Live Blue Hologram!
+    setPreset('OVERVIEW_PLAZA', true);
+    if (isCinemaMode && window.PROVADIA_W15_BODIES && typeof window.PROVADIA_W15_BODIES.setCinematicShowcaseMode === 'function') {
+      window.PROVADIA_W15_BODIES.setCinematicShowcaseMode(true);
+    }
+    animate();
+    syncLiveWorkforceAndExchanges();
+    setInterval(syncLiveWorkforceAndExchanges, 15000);
+  </script>
+</body>
+</html>
