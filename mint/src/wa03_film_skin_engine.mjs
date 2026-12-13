@@ -114,10 +114,10 @@ export function detectGpuTier() {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrowViewport = typeof window !== 'undefined' && window.innerWidth <= 430;
 
-  const lowRendererRegex = /(swiftshader|llvmpipe|software|gt\s*730|gt\s*710|intel\s*hd\s*(3000|4000|500)|mali-4|adreno\s*3)/i;
-  if (lowRendererRegex.test(renderer)) reasons.push(`LOW_TIER_GPU:${renderer.slice(0, 48)}`);
-  if (cores <= 2) reasons.push(`LOW_CORES:${cores}`);
-  if (memGb <= 2) reasons.push(`LOW_RAM:${memGb}GB`);
+  const legacySoftwareOnlyRegex = /(llvmpipe|microsoft\s+basic\s+render|mali-400|adreno\s*2)/i;
+  if (legacySoftwareOnlyRegex.test(renderer)) reasons.push(`LOW_TIER_GPU:${renderer.slice(0, 48)}`);
+  if (cores <= 1) reasons.push(`LOW_CORES:${cores}`);
+  if (memGb <= 1) reasons.push(`LOW_RAM:${memGb}GB`);
   if (reducedMotion) reasons.push('PREFERS_REDUCED_MOTION');
 
   let tier = 'HIGH';

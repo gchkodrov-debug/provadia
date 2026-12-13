@@ -485,13 +485,13 @@ export function createWa03LivingMintCore(options = {}) {
     return setPullZoom(0);
   }
 
-  function goToStage(stageNum) {
+  function goToStage(stageNum, { allowPreviewJump = true } = {}) {
     const target = clamp(Math.floor(Number(stageNum) || 1), 1, 8);
-    if (target > state.maxUnlockedStage) {
+    if (!allowPreviewJump && target > state.maxUnlockedStage) {
       return { ok: false, reason: 'STAGE_LOCKED', maxUnlockedStage: state.maxUnlockedStage };
     }
     state.stageIndex = target;
-    if (state.pullProgress < 0.25 && target >= 1) {
+    if (state.pullProgress < 0.25 && target > 1) {
       state.pullProgress = 1.0;
       state.pullTarget = 1.0;
       state.atDoor = false;

@@ -505,7 +505,15 @@
     }
     .wa03-mobile-drawer-btn { display: none; }
 
-    /* Responsive Breakpoints — Zero Overflow across 320px, 375px, 390px, 430px Mobile & Tablet */
+    /* Studio Native 4K Scaling (>= 2400px) — keeps HUD editorial & legible without blocking center 3D press */
+    @media (min-width: 2400px) {
+      .wa03-topbar, .wa03-bottom-rail { zoom: 1.75; }
+      .wa03-left-rail, .wa03-right-panel { zoom: 1.75; max-height: calc((100vh / 1.75) - 160px); }
+      .wa03-workspace { grid-template-columns: 560px 1fr 660px; padding: 20px 26px; }
+      .wa03-gesture-badge { zoom: 1.65; }
+    }
+
+    /* Responsive Breakpoints — Zero Overflow & Zero Clipping across 320px, 375px, 390px, 430px Mobile & Tablet */
     @media (max-width: 1024px) {
       .wa03-workspace {
         grid-template-columns: 1fr;
@@ -522,15 +530,20 @@
       }
     }
     @media (max-width: 480px) {
-      .wa03-topbar { padding: 8px 10px; gap: 6px; }
-      .wa03-price-ribbon { align-items: flex-start; width: 100%; }
-      .wa03-top-controls { width: 100%; }
-      .wa03-pull-bar { width: 100%; justify-content: space-between; }
-      .wa03-pull-bar input[type="range"] { flex: 1; width: auto; }
-      .wa03-nav-link, .wa03-pill-btn { padding: 5px 8px; font-size: 10px; }
+      .wa03-topbar { padding: 8px 8px; gap: 6px; }
+      .wa03-brand { width: 100%; }
+      .wa03-title-col h1 { font-size: 13px; white-space: normal; }
+      .wa03-title-col small { font-size: 10px; white-space: normal; }
+      .wa03-price-ribbon { align-items: flex-start; width: 100%; font-size: 11px; }
+      .wa03-top-controls { width: 100%; gap: 5px; }
+      .wa03-pull-bar { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 4px; padding: 4px 6px; }
+      .wa03-pull-bar input[type="range"] { flex: 1 1 70px; min-width: 60px; }
+      .wa03-nav-link, .wa03-pill-btn { padding: 5px 7px; font-size: 10px; white-space: normal; }
+      .wa03-solnik-ask { flex-wrap: wrap; }
+      .wa03-solnik-ask input { flex: 1 1 140px; }
       .wa03-workspace { padding: 6px 8px; }
       .wa03-panel { padding: 9px 10px; }
-      .wa03-center-spacer { min-height: 180px; }
+      .wa03-center-spacer { min-height: 190px; }
       .wa03-bottom-rail { padding: 6px 8px 8px; }
       #wa03-stage-rail { gap: 4px; }
       .wa03-stage-pill { padding: 5px 2px; }
