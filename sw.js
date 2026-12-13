@@ -1,13 +1,23 @@
-/* PROVADIA PWA Service Worker (v17.0 · File 230 Polished Cylinder + File 224/225 MY PROVADIA Home + File 218 Agents) — Network-first; never caches live RPC/API reads */
-const CACHE_NAME = 'provadia-shell-v17-0';
+/* PROVADIA PWA Service Worker (v18.0 · File 237 Master Delivery — W13, Eye #501, Globe Film, Blockchain/22-Contracts/Coin/Wallet, Nervous System) — Network-first; never caches live RPC/API reads */
+const CACHE_NAME = 'provadia-shell-v18-0';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
   '/icons/provadia-coin-512.png',
   '/manifest.webmanifest',
+  '/w13_social_universe.html',
+  '/eye_of_eternity.html',
+  '/globe_film.html',
+  '/blockchain.html',
+  '/contracts_22.html',
+  '/coin.html',
+  '/wallet.html',
+  '/nervous_system.html',
   '/my_home.html',
   '/surfer.html',
   '/w15_agents.html',
+  '/css/provadia_screens_v18.css',
+  '/js/provadia_screens_nav_v18.mjs',
   '/lib/door_cylinder_plates_v17.json',
   '/lib/home_instruments_v16.json',
   '/lib/pilot_interactive_agents.json',

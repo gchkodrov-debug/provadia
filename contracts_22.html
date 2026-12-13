@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#04080f" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<title>PROVADIA — 22 Contracts Screen &amp; Inline Live DEX Join &amp; Buy (Chain 777111)</title>
+<link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+<style>
+  .c22-wrap { max-width: 1340px; margin: 0 auto; padding: 20px 18px 56px; }
+  .c22-hero {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding: 20px 24px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(16, 28, 44, 0.94), rgba(7, 14, 24, 0.96));
+    border: 1px solid rgba(226, 188, 107, 0.44);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.55); margin-bottom: 16px;
+  }
+  .c22-brand { display: flex; align-items: center; gap: 16px; }
+  .c22-coin-badge {
+    width: 64px; height: 64px; border-radius: 50%; position: relative; flex-shrink: 0;
+    border: 2px solid #e2bc6b; box-shadow: 0 0 24px rgba(226,188,107,0.32); overflow: hidden; background: #07101c;
+  }
+  .c22-coin-badge img { width: 100%; height: 100%; object-fit: cover; }
+  .c22-coin-tag {
+    position: absolute; bottom: 2px; left: 0; right: 0; text-align: center;
+    font-size: 7px; font-weight: 800; letter-spacing: 0.1em; color: #04080f;
+    background: linear-gradient(90deg, #e2bc6b, #f8dea0); padding: 1px 0;
+  }
+  .c22-hero h1 { font-family: var(--prv-font-display, Georgia, serif); color: #f8dea0; font-size: 21px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0; }
+  .c22-hero p { color: #a9c4da; font-size: 13px; margin: 4px 0 0; max-width: 740px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .c-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; border: 1px solid #e2bc6b; background: rgba(8,16,28,0.94); color: #f8dea0;
+    transition: all 0.16s ease;
+  }
+  .c-btn:hover { background: #e2bc6b; color: #04080f; }
+  .c-btn.cyan { border-color: #54ecff; color: #54ecff; }
+  .c-btn.cyan:hover { background: #54ecff; color: #04080f; }
+  .c-btn.mint { border-color: #5ceab8; color: #5ceab8; }
+  .c-btn.mint:hover { background: #5ceab8; color: #04080f; }
+  .c-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .c-btn.sm { padding: 5px 10px; font-size: 10px; }
+
+  .surfer-ribbon {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
+    background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px; margin-bottom: 18px;
+  }
+  .surfer-step {
+    background: rgba(11, 22, 36, 0.9); border: 1px solid rgba(226,188,107,0.3); color: #a9c4da;
+    padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .surfer-step.active { border-color: #54ecff; color: #04080f; background: #54ecff; }
+  .surfer-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .surfer-hint { margin-left: auto; font-size: 12px; color: #f8dea0; }
+
+  .panel {
+    background: rgba(9, 18, 30, 0.9); border: 1px solid rgba(226,188,107,0.34); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 20px; transition: box-shadow 0.25s, border-color 0.25s;
+  }
+  .panel.surfer-focus { border-color: #54ecff; box-shadow: 0 0 32px rgba(84,236,255,0.24); }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(226,188,107,0.2);
+  }
+  .panel-head h2 { font-family: var(--prv-font-display, Georgia, serif); font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; color: #f8dea0; margin: 0; }
+  .badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px; border: 1px solid #5ceab8; color: #5ceab8; background: rgba(92,234,184,0.08);
+  }
+  .badge.gold { border-color: #e2bc6b; color: #f8dea0; background: rgba(226,188,107,0.1); }
+  .badge.cyan { border-color: #54ecff; color: #54ecff; background: rgba(84,236,255,0.08); }
+  .badge.warn { border-color: #ffbe5c; color: #ffbe5c; background: rgba(255,190,92,0.1); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .sub-card { background: rgba(5, 12, 22, 0.92); border: 1px solid rgba(84,236,255,0.26); border-radius: 10px; padding: 15px; }
+  .kv { font-size: 12.5px; margin: 6px 0; color: #dcebf7; word-break: break-word; }
+  .kv strong { color: #54ecff; }
+  .kv code { background: #030810; border: 1px solid rgba(226,188,107,0.25); padding: 1px 6px; border-radius: 4px; color: #f8dea0; font-size: 11px; }
+
+  .field { margin-top: 10px; }
+  .field label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #9bc0d9; margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; background: #040b14; border: 1px solid rgba(84,236,255,0.4); color: #edf6ff;
+    padding: 9px 11px; border-radius: 6px; font-size: 13px;
+  }
+  .quote-box {
+    margin-top: 12px; padding: 11px 13px; border-radius: 8px;
+    background: rgba(84,236,255,0.07); border: 1px solid rgba(84,236,255,0.34); font-size: 12.5px;
+  }
+  pre.tx-log {
+    margin-top: 10px; background: #030810; border: 1px solid rgba(92,234,184,0.3); border-radius: 7px;
+    padding: 10px 12px; color: #5ceab8; font-size: 11.5px; font-family: var(--prv-font-mono, Consolas, monospace);
+    white-space: pre-wrap; word-break: break-word; max-height: 190px; overflow-y: auto;
+  }
+
+  /* Full 22 Contracts Table + Cards */
+  .contracts-table-wrap { overflow-x: auto; }
+  table.c22-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.c22-table th, table.c22-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(226,188,107,0.16); vertical-align: top; }
+  table.c22-table th { color: #f8dea0; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; background: rgba(4,10,18,0.85); }
+  table.c22-table tr:hover td { background: rgba(84,236,255,0.04); }
+  .mono { font-family: var(--prv-font-mono, Consolas, monospace); font-size: 11px; color: #54ecff; word-break: break-all; }
+</style>
+</head>
+<body class="prv-screen-body">
+<div id="provadia-screens-nav-root"></div>
+
+<main class="c22-wrap">
+  <header class="c22-hero">
+    <div class="c22-brand">
+      <div class="c22-coin-badge">
+        <img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Emblem" />
+        <span class="c22-coin-tag">PROVADIA</span>
+      </div>
+      <div>
+        <h1>Chain 777111 — All 22 Contracts &amp; Live DEX Join &amp; Buy</h1>
+        <p>Every single sealed contract of PROVADIA Sovereign EVM Chain 777111 verified live on-chain, with inline non-custodial MetaMask connect and direct PRV ↔ PMUSD DEX swaps right on this screen.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="c-btn cyan" id="btn-connect-evm" type="button">Connect MetaMask</button>
+      <button class="c-btn" id="btn-add-777111" type="button">+ Add Chain 777111</button>
+      <a class="c-btn mint" href="/wallet.html">Open Wallet →</a>
+    </div>
+  </header>
+
+  <div id="surfer-ribbon-host"></div>
+
+  <!-- INLINE NON-CUSTODIAL WALLET + LIVE DEX JOIN & BUY (NEVER SENDS VISITOR AWAY) -->
+  <section class="panel" id="dex-trade">
+    <div class="panel-head">
+      <h2>1. Inline Non-Custodial Wallet &amp; Live DEX Join &amp; Buy (PRV ↔ PMUSD · 0.30% Fee)</h2>
+      <div class="btn-row">
+        <span class="badge" id="badge-dex-live">READING POOL…</span>
+        <span class="badge gold">ZERO CUSTODY · USER SIGNS DIRECTLY</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: Connected EVM Seat & Core Token Addresses -->
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#f8dea0;text-transform:uppercase;font-size:12px;">Your Chain 777111 Non-Custodial Seat</strong>
+          <span class="badge cyan" id="wallet-seat-badge">NOT CONNECTED</span>
+        </div>
+        <div class="kv"><strong>Connected Address:</strong> <code id="evm-account">Click "Connect MetaMask" to sign directly</code></div>
+        <div class="kv"><strong>Native PRV Balance:</strong> <span id="bal-native-prv">—</span></div>
+        <div class="kv"><strong>ERC-20 PRV Balance:</strong> <span id="bal-erc20-prv">—</span></div>
+        <div class="kv"><strong>PMUSD Balance:</strong> <span id="bal-pmusd">—</span></div>
+        <hr style="border:none;border-top:1px solid rgba(226,188,107,0.18);margin:10px 0;" />
+        <div class="kv"><strong>PRV (ProvadiaNativeCoin):</strong> <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code></div>
+        <div class="kv"><strong>PMUSD (Factory Token):</strong> <code id="pmusd-live-addr">0x8e80ffe6dc044f4a766afd6e5a8732fe0977a493</code></div>
+        <div class="kv"><strong>DEX (ConstantProductDEX):</strong> <code>0x0B306BF915C4d645ff596e518fAf3F9669b97016</code></div>
+        <div class="kv"><strong>TokenFactory:</strong> <code>0x9A676e781A523b5d0C0e43731313A708CB607508</code></div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="c-btn sm" id="btn-watch-prv" type="button">+ Add PRV Coin Logo</button>
+          <button class="c-btn sm cyan" id="btn-watch-pmusd" type="button">+ Add PMUSD Coin Logo</button>
+          <button class="c-btn sm mint" id="btn-refresh-chain" type="button">↻ Refresh On-Chain</button>
+        </div>
+      </div>
+
+      <!-- Right: Live Constant-Product DEX Swap -->
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#54ecff;text-transform:uppercase;font-size:12px;">Live DEX Join &amp; Swap (Signed Directly Here)</strong>
+          <span class="badge gold">0.30% AMM FEE (997/1000)</span>
+        </div>
+        <div class="kv"><strong>Live Pool Reserves:</strong> <span id="dex-reserves-display">Reading ProvadiaConstantProductDEX…</span></div>
+        <div class="kv"><strong>Implied Spot Price:</strong> <span id="dex-spot-price">—</span></div>
+
+        <div class="field">
+          <label for="dex-direction">Swap Direction</label>
+          <select id="dex-direction">
+            <option value="PMUSD_TO_PRV">Buy PRV with PMUSD (PMUSD → PRV)</option>
+            <option value="PRV_TO_PMUSD">Swap PRV for PMUSD (PRV → PMUSD)</option>
+          </select>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="field">
+            <label for="dex-amount-in">Amount In</label>
+            <input id="dex-amount-in" type="number" min="0" step="0.01" value="10" />
+          </div>
+          <div class="field">
+            <label for="dex-slippage">Max Slippage Tolerance</label>
+            <select id="dex-slippage">
+              <option value="50">0.50%</option>
+              <option value="100" selected>1.00%</option>
+              <option value="300">3.00%</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quote-box" id="dex-quote-box">
+          Estimated Output: <strong id="dex-est-out">—</strong><br />
+          Minimum Received (after slippage): <strong id="dex-min-out">—</strong>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="c-btn cyan" id="btn-exec-dex-swap" type="button" disabled>Sign &amp; Execute Swap in MetaMask</button>
+        </div>
+        <pre class="tx-log" id="dex-tx-log">Connect MetaMask on Chain 777111 to execute non-custodial PRV ↔ PMUSD swaps directly against ProvadiaConstantProductDEX (0x0B306BF915C4d645ff596e518fAf3F9669b97016). Never leaves this screen.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 22 SEALED CONTRACTS TABLE -->
+  <section class="panel" id="sec-all-22">
+    <div class="panel-head">
+      <h2>2. All 22 Contracts of Chain 777111 (Live Bytecode &amp; On-Chain State)</h2>
+      <div class="btn-row">
+        <span class="badge" id="badge-22-count">22 / 22 SEALED</span>
+        <span class="badge cyan" id="badge-block-num">BLOCK —</span>
+      </div>
+    </div>
+
+    <div class="contracts-table-wrap">
+      <table class="c22-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Contract Name &amp; Phase</th>
+            <th>World</th>
+            <th>Verified On-Chain Address</th>
+            <th>Live Bytecode</th>
+            <th>Live On-Chain Metric</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="c22-tbody">
+          <tr><td colspan="7">Querying all 22 contracts live from Chain 777111 RPC…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="/provadia_site_config.js"></script>
+<script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+<script type="module">
+import {
+  CHAIN_777111,
+  fetchLiveChainAndContracts,
+  connectMetaMask,
+  addOrSwitchChain777111,
+  watchProvadiaToken,
+  readEvmBalances,
+  computeAmmOut,
+  parseUnits,
+  formatUnits,
+  executeDexSwapViaMetaMask,
+  escapeHtml,
+  mountSurferRibbon,
+} from '/js/provadia_blockchain_core_v18.mjs';
+
+const PRV_ADDR = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
+let chainState = null;
+let connectedAccount = null;
+
+function logDex(msg) {
+  document.getElementById('dex-tx-log').textContent = msg;
+}
+
+function updateQuote() {
+  const estEl = document.getElementById('dex-est-out');
+  const minEl = document.getElementById('dex-min-out');
+  const swapBtn = document.getElementById('btn-exec-dex-swap');
+
+  if (!chainState || !chainState.dexPool || !chainState.dexPool.initialized) {
+    estEl.textContent = 'AWAITING LIVE DEX POOL';
+    minEl.textContent = '—';
+    swapBtn.disabled = true;
+    return;
+  }
+
+  const dir = document.getElementById('dex-direction').value;
+  const amtStr = document.getElementById('dex-amount-in').value;
+  const slipBps = BigInt(document.getElementById('dex-slippage').value || '100');
+
+  try {
+    const amountInWei = parseUnits(amtStr || '0', 18);
+    if (amountInWei <= 0n) throw new Error('zero');
+    const resIn = dir === 'PMUSD_TO_PRV' ? chainState.dexPool.reservePmusd : chainState.dexPool.reservePrv;
+    const resOut = dir === 'PMUSD_TO_PRV' ? chainState.dexPool.reservePrv : chainState.dexPool.reservePmusd;
+    const outSym = dir === 'PMUSD_TO_PRV' ? 'PRV' : 'PMUSD';
+    const outWei = computeAmmOut(amountInWei, resIn, resOut);
+    const minOutWei = (outWei * (10000n - slipBps)) / 10000n;
+
+    estEl.textContent = `${formatUnits(outWei, 18, 4)} ${outSym}`;
+    minEl.textContent = `${formatUnits(minOutWei, 18, 4)} ${outSym}`;
+    swapBtn.disabled = !connectedAccount || outWei <= 0n;
+  } catch (_) {
+    estEl.textContent = 'Enter a positive amount';
+    minEl.textContent = '—';
+    swapBtn.disabled = true;
+  }
+}
+
+async function refreshUserBalances() {
+  if (!connectedAccount || !chainState) return;
+  try {
+    const b = await readEvmBalances(connectedAccount, chainState.pmusdAddress);
+    if (b) {
+      document.getElementById('bal-native-prv').textContent = `${b.nativePrv} PRV`;
+      document.getElementById('bal-erc20-prv').textContent = `${b.erc20Prv} PRV`;
+      document.getElementById('bal-pmusd').textContent = `${b.pmusd} PMUSD`;
+    }
+  } catch (_) {}
+}
+
+async function refreshChain() {
+  chainState = await fetchLiveChainAndContracts();
+  document.getElementById('pmusd-live-addr').textContent = `${chainState.pmusdAddress} (${chainState.pmusdSource})`;
+  document.getElementById('badge-block-num').textContent = chainState.latestBlockNumber != null
+    ? `BLOCK #${chainState.latestBlockNumber.toLocaleString()}`
+    : 'AWAITING LIVE NODE';
+
+  const dexBadge = document.getElementById('badge-dex-live');
+  if (chainState.dexPool && chainState.dexPool.initialized) {
+    dexBadge.textContent = 'LIVE DEX POOL · 777111';
+    dexBadge.className = 'badge';
+    const rPrv = formatUnits(chainState.dexPool.reservePrv, 18, 2);
+    const rPmusd = formatUnits(chainState.dexPool.reservePmusd, 18, 2);
+    document.getElementById('dex-reserves-display').textContent = `${rPrv} PRV ↔ ${rPmusd} PMUSD`;
+    if (chainState.dexPool.reservePrv > 0n) {
+      const spot = Number(chainState.dexPool.reservePmusd * 10000n / chainState.dexPool.reservePrv) / 10000;
+      document.getElementById('dex-spot-price').textContent = `1 PRV ≈ ${spot.toFixed(4)} PMUSD`;
+    }
+  } else {
+    dexBadge.textContent = chainState.liveRead ? 'POOL UNINITIALIZED' : 'AWAITING LIVE NODE';
+    dexBadge.className = 'badge warn';
+    document.getElementById('dex-reserves-display').textContent = chainState.liveRead ? 'Pool not yet seeded' : 'AWAITING LIVE NODE';
+  }
+
+  const deployedCount = chainState.contracts.filter((c) => c.deployedOnChain).length;
+  document.getElementById('badge-22-count').textContent = chainState.liveRead
+    ? `${deployedCount} / 22 VERIFIED LIVE`
+    : '22 / 22 CATALOG (AWAITING RPC)';
+
+  document.getElementById('c22-tbody').innerHTML = chainState.contracts.map((c) => `
+    <tr>
+      <td><strong>${String(c.index).padStart(2, '0')}</strong></td>
+      <td>
+        <strong style="color:#f8dea0;">${escapeHtml(c.label)}</strong><br />
+        <span style="font-size:10.5px;color:#7fa2bd;">${escapeHtml(c.key)} · ${escapeHtml(c.phase)}</span><br />
+        <span style="font-size:11px;color:#a9c4da;">${escapeHtml(c.role)}</span>
+      </td>
+      <td style="white-space:nowrap;color:#a9c4da;">${escapeHtml(c.world)}</td>
+      <td class="mono">${escapeHtml(c.address)}</td>
+      <td style="white-space:nowrap;">
+        ${c.deployedOnChain
+          ? `<span class="badge">${c.bytecodeBytes ? `${c.bytecodeBytes.toLocaleString()} B` : 'LIVE'}</span>`
+          : `<span class="badge warn">AWAITING RPC</span>`}
+      </td>
+      <td>
+        <span style="font-size:10px;color:#7fa2bd;display:block;">${escapeHtml(c.metricLabel)}</span>
+        <strong style="color:#5ceab8;">${escapeHtml(c.liveMetricValue)}</strong>
+      </td>
+      <td style="white-space:nowrap;">
+        <button type="button" class="c-btn sm" data-copy="${escapeHtml(c.address)}">Copy</button>
+        ${c.isDex ? `<a class="c-btn sm cyan" href="#dex-trade">Swap ↑</a>` : ''}
+      </td>
+    </tr>
+  `).join('');
+
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const addr = btn.getAttribute('data-copy');
+      try {
+        await navigator.clipboard.writeText(addr);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+      } catch (_) {}
+    });
+  });
+
+  updateQuote();
+  await refreshUserBalances();
+}
+
+document.getElementById('btn-connect-evm').addEventListener('click', async () => {
+  try {
+    const conn = await connectMetaMask(true);
+    connectedAccount = conn.address;
+    document.getElementById('evm-account').textContent = conn.address;
+    document.getElementById('wallet-seat-badge').textContent = conn.onChain777111 ? 'CONNECTED · CHAIN 777111' : `CONNECTED · ${conn.chainIdHex}`;
+    document.getElementById('wallet-seat-badge').className = conn.onChain777111 ? 'badge' : 'badge warn';
+    logDex(`Connected non-custodial wallet ${conn.address}. Ready to sign PRV ↔ PMUSD swaps directly.`);
+    await refreshUserBalances();
+    updateQuote();
+  } catch (err) {
+    logDex(`Wallet connection note: ${err.message}`);
+  }
+});
+
+document.getElementById('btn-add-777111').addEventListener('click', async () => {
+  try {
+    const res = await addOrSwitchChain777111();
+    logDex(res.added ? 'Added & switched to PROVADIA Chain 777111 (0xbdb97) in MetaMask!' : 'Switched MetaMask to PROVADIA Chain 777111 (0xbdb97).');
+  } catch (err) {
+    logDex(`Add Chain 777111 error: ${err.message}`);
+  }
+});
+
+document.getElementById('btn-watch-prv').addEventListener('click', async () => {
+  try {
+    await watchProvadiaToken(PRV_ADDR, 'PRV');
+    logDex('Requested MetaMask wallet_watchAsset for PRV with official PROVADIA coin logo.');
+  } catch (err) {
+    logDex(`Watch PRV error: ${err.message}`);
+  }
+});
+
+document.getElementById('btn-watch-pmusd').addEventListener('click', async () => {
+  try {
+    const addr = chainState?.pmusdAddress || CHAIN_777111.knownPmusdAddress;
+    await watchProvadiaToken(addr, 'PMUSD');
+    logDex(`Requested MetaMask wallet_watchAsset for PMUSD (${addr}) with official PROVADIA coin logo.`);
+  } catch (err) {
+    logDex(`Watch PMUSD error: ${err.message}`);
+  }
+});
+
+document.getElementById('btn-exec-dex-swap').addEventListener('click', async () => {
+  if (!connectedAccount || !chainState?.dexPool?.initialized) return;
+  const dir = document.getElementById('dex-direction').value;
+  const amtStr = document.getElementById('dex-amount-in').value;
+  const slipBps = BigInt(document.getElementById('dex-slippage').value || '100');
+  const pmusdAddr = chainState.pmusdAddress;
+  const tokenIn = dir === 'PMUSD_TO_PRV' ? pmusdAddr : PRV_ADDR;
+  const tokenOut = dir === 'PMUSD_TO_PRV' ? PRV_ADDR : pmusdAddr;
+
+  try {
+    const amountInWei = parseUnits(amtStr, 18);
+    const resIn = dir === 'PMUSD_TO_PRV' ? chainState.dexPool.reservePmusd : chainState.dexPool.reservePrv;
+    const resOut = dir === 'PMUSD_TO_PRV' ? chainState.dexPool.reservePrv : chainState.dexPool.reservePmusd;
+    const estOutWei = computeAmmOut(amountInWei, resIn, resOut);
+    const minOutWei = (estOutWei * (10000n - slipBps)) / 10000n;
+
+    const result = await executeDexSwapViaMetaMask({
+      account: connectedAccount,
+      tokenIn,
+      tokenOut,
+      amountInWei,
+      minOutWei,
+      onStep: (msg) => logDex(msg),
+    });
+    logDex(`SWAP CONFIRMED ON CHAIN 777111!\nSwap Tx: ${result.swapTxHash}${result.approveTxHash ? `\nApprove Tx: ${result.approveTxHash}` : ''}`);
+    await refreshChain();
+  } catch (err) {
+    logDex(`Swap cancelled or failed: ${err.message}`);
+  }
+});
+
+document.getElementById('dex-direction').addEventListener('change', updateQuote);
+document.getElementById('dex-amount-in').addEventListener('input', updateQuote);
+document.getElementById('dex-slippage').addEventListener('change', updateQuote);
+document.getElementById('btn-refresh-chain').addEventListener('click', refreshChain);
+
+mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
+  document.getElementById('dex-trade')?.classList.toggle('surfer-focus', phase === 'OPERATE');
+  document.getElementById('sec-all-22')?.classList.toggle('surfer-focus', phase === 'SEPARATE' || phase === 'EXPLAIN');
+});
+
+refreshChain();
+</script>
+</body>
+</html>

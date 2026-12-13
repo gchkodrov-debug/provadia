@@ -1,0 +1,738 @@
+/* ============================================================================
+ * PROVADIA v18.0 (FILE 237) — SHARED MUSEUM-GRADE VISUAL SYSTEM
+ * Aesthetic: Ancient Hammered Bronze · Obsidian Chiaroscuro · Luminous Cyan · Aged Gold
+ * Shared across all organized v18 screens:
+ *   w13_social_universe.html · eye_of_eternity.html · globe_film.html
+ *   blockchain.html · contracts_22.html · coin.html · wallet.html
+ *   nervous_system.html · my_home.html · w15_agents.html
+ * ============================================================================ */
+
+:root {
+  --prv-obsidian-deep: #04080f;
+  --prv-obsidian: #08101c;
+  --prv-obsidian-elevated: rgba(11, 20, 33, 0.86);
+  --prv-obsidian-glass: rgba(8, 16, 28, 0.72);
+
+  --prv-bronze-dark: #2c2114;
+  --prv-bronze: #6e5229;
+  --prv-bronze-warm: #9d773c;
+  --prv-gold: #e2bc6b;
+  --prv-gold-bright: #f8dea0;
+
+  --prv-cyan: #54ecff;
+  --prv-cyan-mid: #28b9d6;
+  --prv-cyan-dim: rgba(84, 236, 255, 0.16);
+  --prv-emerald: #5ceab8;
+  --prv-amber: #ffbe5c;
+  --prv-crimson: #ff6b7a;
+
+  --prv-text-primary: #edf6ff;
+  --prv-text-secondary: #a9c4da;
+  --prv-text-muted: #6f8ca6;
+
+  --prv-border-bronze: rgba(226, 188, 107, 0.34);
+  --prv-border-gold: rgba(248, 222, 160, 0.56);
+  --prv-border-cyan: rgba(84, 236, 255, 0.38);
+
+  --prv-shadow-panel: 0 18px 48px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(248, 222, 160, 0.14);
+  --prv-shadow-cyan: 0 0 28px rgba(84, 236, 255, 0.22);
+  --prv-shadow-gold: 0 0 26px rgba(226, 188, 107, 0.24);
+
+  --prv-radius-sm: 8px;
+  --prv-radius-md: 14px;
+  --prv-radius-lg: 20px;
+
+  --prv-font-display: "Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
+  --prv-font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --prv-font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  --prv-nav-height: 68px;
+}
+
+/* ----------------------------------------------------------------------------
+ * BASE RESET & OBSIDIAN SANCTUARY CANVAS
+ * ---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body.prv-screen-body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--prv-obsidian-deep);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(40, 185, 214, 0.14), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 85% 95%, rgba(226, 188, 107, 0.10), transparent 60%),
+    linear-gradient(180deg, #04080f 0%, #07111e 52%, #04080f 100%);
+  color: var(--prv-text-primary);
+  font-family: var(--prv-font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.prv-screen-body a {
+  color: var(--prv-cyan);
+  text-decoration: none;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+body.prv-screen-body a:hover {
+  color: var(--prv-gold-bright);
+}
+
+/* Subtle architectural bronze hairline scrollbar */
+body.prv-screen-body ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+body.prv-screen-body ::-webkit-scrollbar-track {
+  background: rgba(4, 8, 15, 0.85);
+}
+body.prv-screen-body ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--prv-bronze), var(--prv-bronze-dark));
+  border-radius: 999px;
+  border: 1px solid rgba(226, 188, 107, 0.25);
+}
+
+/* ----------------------------------------------------------------------------
+ * ORGANIZATION LAW — UNIFIED TOP SCREEN NAVIGATION BAR
+ * ---------------------------------------------------------------------------- */
+.prv-nav {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  width: 100%;
+  min-height: var(--prv-nav-height);
+  background: linear-gradient(180deg, rgba(6, 12, 22, 0.96) 0%, rgba(8, 16, 28, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--prv-border-bronze);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(84, 236, 255, 0.14);
+}
+
+.prv-nav-inner {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.prv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.prv-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.prv-brand-title {
+  font-family: var(--prv-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--prv-gold-bright);
+  text-shadow: 0 0 14px rgba(226, 188, 107, 0.4);
+}
+
+.prv-brand-sub {
+  font-family: var(--prv-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--prv-cyan);
+  text-transform: uppercase;
+}
+
+.prv-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.prv-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 188, 107, 0.22);
+  background: rgba(12, 22, 36, 0.65);
+  color: var(--prv-text-secondary) !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.prv-nav-link:hover {
+  border-color: var(--prv-border-cyan);
+  color: var(--prv-text-primary) !important;
+  background: rgba(18, 36, 56, 0.85);
+  box-shadow: 0 0 14px rgba(84, 236, 255, 0.18);
+}
+
+.prv-nav-link.is-active {
+  border-color: var(--prv-gold);
+  background: linear-gradient(135deg, rgba(110, 82, 41, 0.55), rgba(16, 44, 62, 0.72));
+  color: var(--prv-gold-bright) !important;
+  box-shadow: 0 0 18px rgba(226, 188, 107, 0.28), inset 0 0 12px rgba(84, 236, 255, 0.15);
+}
+
+.prv-nav-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Context strip directly under top nav: "You are on Screen X · Holds Y · Next -> Z" */
+.prv-screen-context {
+  border-top: 1px solid rgba(84, 236, 255, 0.12);
+  background: rgba(5, 11, 20, 0.72);
+  padding: 6px 22px;
+}
+
+.prv-screen-context-inner {
+  max-width: 1680px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--prv-text-secondary);
+}
+
+.prv-screen-context-badge {
+  font-family: var(--prv-font-mono);
+  font-size: 11px;
+  color: var(--prv-cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prv-screen-step-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prv-screen-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(84, 236, 255, 0.28);
+  background: rgba(10, 26, 42, 0.7);
+  color: var(--prv-cyan) !important;
+  font-family: var(--prv-font-mono);
+  font-size: 11px;
+}
+
+.prv-screen-step-btn:hover {
+  border-color: var(--prv-gold);
+  color: var(--prv-gold-bright) !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * CANONICAL PROVADIA COIN LOGO COMPONENT (COIN WITH "PROVADIA" NAME)
+ * ---------------------------------------------------------------------------- */
+.prv-coin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 50%;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(226, 188, 107, 0.38));
+}
+
+.prv-coin-badge--sm { width: 34px; height: 34px; }
+.prv-coin-badge--md { width: 46px; height: 46px; }
+.prv-coin-badge--lg { width: 76px; height: 76px; }
+
+.prv-coin-badge.is-animated svg .prv-coin-aura {
+  animation: prvCoinPulse 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes prvCoinPulse {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+
+/* ----------------------------------------------------------------------------
+ * AI SURFER STAGE CHOREOGRAPHY BAR
+ * (PRESENT -> SEPARATE -> EXPLAIN -> OPERATE -> REASSEMBLE)
+ * ---------------------------------------------------------------------------- */
+.prv-surfer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-radius: var(--prv-radius-md);
+  background: linear-gradient(135deg, rgba(14, 24, 38, 0.90), rgba(28, 21, 13, 0.78));
+  border: 1px solid var(--prv-border-bronze);
+  box-shadow: var(--prv-shadow-panel);
+  margin-bottom: 18px;
+}
+
+.prv-surfer-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prv-surfer-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(111, 140, 166, 0.30);
+  background: rgba(6, 13, 24, 0.72);
+  color: var(--prv-text-muted);
+  font-family: var(--prv-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.prv-surfer-step:hover {
+  border-color: var(--prv-border-cyan);
+  color: var(--prv-text-primary);
+}
+
+.prv-surfer-step.is-active {
+  border-color: var(--prv-cyan);
+  background: linear-gradient(135deg, rgba(16, 62, 84, 0.85), rgba(10, 32, 48, 0.92));
+  color: var(--prv-cyan);
+  box-shadow: 0 0 18px rgba(84, 236, 255, 0.30);
+}
+
+.prv-surfer-step.is-done {
+  border-color: rgba(226, 188, 107, 0.48);
+  color: var(--prv-gold);
+}
+
+.prv-surfer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Diegetic Holographic Card & 3-Bullet Law */
+.prv-holo-card {
+  position: relative;
+  padding: 16px 18px;
+  border-radius: var(--prv-radius-md);
+  background: linear-gradient(155deg, rgba(8, 26, 40, 0.86), rgba(6, 13, 24, 0.92));
+  border: 1px solid var(--prv-border-cyan);
+  box-shadow: var(--prv-shadow-cyan), inset 0 0 24px rgba(84, 236, 255, 0.06);
+}
+
+.prv-holo-bullets {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.prv-holo-bullet {
+  padding: 9px 12px;
+  border-radius: var(--prv-radius-sm);
+  border: 1px solid rgba(84, 236, 255, 0.22);
+  background: rgba(5, 16, 28, 0.74);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.prv-holo-bullet:hover,
+.prv-holo-bullet.is-open {
+  border-color: var(--prv-cyan);
+  background: rgba(12, 38, 56, 0.82);
+}
+
+.prv-holo-bullet-title {
+  font-family: var(--prv-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--prv-cyan);
+  letter-spacing: 0.04em;
+}
+
+.prv-holo-bullet-body {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--prv-text-secondary);
+}
+
+/* ----------------------------------------------------------------------------
+ * LAYOUT SHELL, HERO & MUSEUM-GRADE PANELS
+ * ---------------------------------------------------------------------------- */
+.prv-shell {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 22px 24px 48px;
+}
+
+.prv-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(226, 188, 107, 0.22);
+}
+
+.prv-eyebrow {
+  font-family: var(--prv-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--prv-cyan);
+  margin-bottom: 5px;
+}
+
+.prv-h1 {
+  margin: 0;
+  font-family: var(--prv-font-display);
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--prv-gold-bright);
+  text-shadow: 0 2px 22px rgba(226, 188, 107, 0.28);
+}
+
+.prv-lead {
+  margin: 6px 0 0;
+  max-width: 780px;
+  color: var(--prv-text-secondary);
+  font-size: 14px;
+}
+
+.prv-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.prv-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.prv-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.prv-panel {
+  position: relative;
+  padding: 18px 20px;
+  border-radius: var(--prv-radius-md);
+  background: var(--prv-obsidian-elevated);
+  border: 1px solid var(--prv-border-bronze);
+  box-shadow: var(--prv-shadow-panel);
+}
+
+.prv-panel--holo {
+  border-color: var(--prv-border-cyan);
+  box-shadow: var(--prv-shadow-panel), var(--prv-shadow-cyan);
+}
+
+.prv-panel--gold {
+  border-color: var(--prv-border-gold);
+  box-shadow: var(--prv-shadow-panel), var(--prv-shadow-gold);
+}
+
+.prv-panel-title {
+  margin: 0 0 12px;
+  font-family: var(--prv-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--prv-gold-bright);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Telemetry Stats */
+.prv-stat-card {
+  padding: 14px 16px;
+  border-radius: var(--prv-radius-sm);
+  background: rgba(6, 13, 24, 0.78);
+  border: 1px solid rgba(226, 188, 107, 0.24);
+}
+
+.prv-stat-label {
+  font-family: var(--prv-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--prv-text-muted);
+}
+
+.prv-stat-value {
+  margin-top: 4px;
+  font-family: var(--prv-font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--prv-cyan);
+}
+
+.prv-stat-value--gold {
+  color: var(--prv-gold-bright);
+}
+
+/* Status Pills & Buttons */
+.prv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--prv-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(111, 140, 166, 0.35);
+  background: rgba(9, 18, 30, 0.85);
+  color: var(--prv-text-secondary);
+}
+
+.prv-pill.is-live {
+  border-color: rgba(92, 234, 184, 0.55);
+  background: rgba(10, 48, 38, 0.72);
+  color: var(--prv-emerald);
+}
+
+.prv-pill.is-cyan {
+  border-color: var(--prv-border-cyan);
+  background: rgba(10, 42, 60, 0.72);
+  color: var(--prv-cyan);
+}
+
+.prv-pill.is-gold {
+  border-color: var(--prv-border-gold);
+  background: rgba(64, 46, 18, 0.72);
+  color: var(--prv-gold-bright);
+}
+
+.prv-pill.is-warn {
+  border-color: rgba(255, 190, 92, 0.55);
+  background: rgba(66, 42, 12, 0.72);
+  color: var(--prv-amber);
+}
+
+.prv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--prv-border-cyan);
+  background: linear-gradient(135deg, rgba(16, 60, 82, 0.88), rgba(10, 30, 48, 0.94));
+  color: var(--prv-cyan);
+  font-family: var(--prv-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.prv-btn:hover {
+  border-color: var(--prv-gold-bright);
+  color: var(--prv-gold-bright);
+  box-shadow: 0 0 20px rgba(84, 236, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.prv-btn--gold {
+  border-color: var(--prv-gold);
+  background: linear-gradient(135deg, rgba(126, 92, 36, 0.88), rgba(64, 45, 18, 0.95));
+  color: var(--prv-gold-bright);
+}
+
+.prv-btn--gold:hover {
+  box-shadow: var(--prv-shadow-gold);
+}
+
+.prv-btn--ghost {
+  border-color: rgba(226, 188, 107, 0.28);
+  background: rgba(8, 16, 28, 0.65);
+  color: var(--prv-text-secondary);
+}
+
+/* 3D / Video / Console Stages */
+.prv-3d-stage,
+.prv-video-stage {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  border-radius: var(--prv-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--prv-border-bronze);
+  background: radial-gradient(circle at 50% 45%, #0c1f30 0%, #04080f 75%);
+  box-shadow: var(--prv-shadow-panel);
+}
+
+.prv-video-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.prv-terminal {
+  font-family: var(--prv-font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 14px 16px;
+  border-radius: var(--prv-radius-sm);
+  background: rgba(3, 8, 15, 0.92);
+  border: 1px solid rgba(84, 236, 255, 0.26);
+  color: #bceeff;
+  max-height: 360px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.prv-input,
+.prv-select,
+.prv-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--prv-radius-sm);
+  border: 1px solid rgba(226, 188, 107, 0.30);
+  background: rgba(5, 11, 20, 0.88);
+  color: var(--prv-text-primary);
+  font-family: var(--prv-font-body);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.prv-input:focus,
+.prv-select:focus,
+.prv-textarea:focus {
+  border-color: var(--prv-cyan);
+  box-shadow: 0 0 0 2px rgba(84, 236, 255, 0.16);
+}
+
+/* Data Tables (22 Contracts / Model Registry / Mesh Audit) */
+.prv-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.prv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.prv-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-family: var(--prv-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--prv-gold);
+  border-bottom: 1px solid var(--prv-border-bronze);
+  background: rgba(14, 24, 38, 0.72);
+}
+
+.prv-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(84, 236, 255, 0.10);
+  color: var(--prv-text-secondary);
+  vertical-align: middle;
+}
+
+.prv-table tr:hover td {
+  background: rgba(16, 38, 58, 0.42);
+  color: var(--prv-text-primary);
+}
+
+.prv-mono {
+  font-family: var(--prv-font-mono);
+}
+
+/* ----------------------------------------------------------------------------
+ * RESPONSIVE BREAKPOINTS (MOBILE -> DESKTOP -> NATIVE 4K)
+ * ---------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .prv-grid-3,
+  .prv-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .prv-grid-2,
+  .prv-grid-3,
+  .prv-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .prv-shell {
+    padding: 14px 14px 36px;
+  }
+  .prv-nav-inner {
+    padding: 10px 14px;
+  }
+}
+
+@media (min-width: 2400px) {
+  body.prv-screen-body {
+    font-size: 18px;
+  }
+  .prv-shell,
+  .prv-nav-inner,
+  .prv-screen-context-inner {
+    max-width: 3120px;
+  }
+  .prv-3d-stage,
+  .prv-video-stage {
+    min-height: 760px;
+  }
+}

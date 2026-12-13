@@ -87,7 +87,7 @@
       "shortLabel": "GOOGLE",
       "category": "SIGN_IN_DOOR",
       "provider": "google",
-      "authStatus": "AWAITING_FOUNDER_OAUTH",
+      "authStatus": "LIVE_GOOGLE_OAUTH",
       "accentHex": "#54ecff",
       "ringAngleDeg": 0.0,
       "explodeVector": [
@@ -97,24 +97,24 @@
       ],
       "action": {
         "type": "SIGN_IN_OAUTH",
-        "target": "/api/auth/oauth/google",
+        "target": "/api/auth/oauth/start?provider=google",
         "requiresAuth": false
       },
       "bullets": [
         {
           "id": "google_1",
-          "title": "OAuth Door Inside Coin",
-          "explanation": "Google identity sign-in lives directly inside the mechanical coin door \u2014 zero external HTML buttons on the main page."
+          "title": "LIVE Google OAuth Door",
+          "explanation": "Production Google OAuth 2.0 sign-in lives directly inside the mechanical coin door — zero external HTML buttons on the main page."
         },
         {
           "id": "google_2",
-          "title": "Honest Registration Gate",
-          "explanation": "No simulated or fake logins: until the Founder registers Google OAuth client credentials on the server, this door reports its honest awaiting-registration status."
+          "title": "Verified Production Credentials",
+          "explanation": "Client credentials are sealed in the VPS systemd credstore; clicking this plate starts the official Google OAuth flow via /api/auth/oauth/start?provider=google."
         },
         {
           "id": "google_3",
           "title": "Unlocks Sovereign Entry",
-          "explanation": "Once authenticated through any active door, the File 194 gate releases PLATE_09_ENTER so you can fly through the coin into the 29 worlds."
+          "explanation": "Once authenticated through Google or Personal Account (Email), the File 194 gate releases PLATE_09_ENTER so you can fly through the coin into the 29 worlds."
         }
       ]
     },

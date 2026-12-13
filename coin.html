@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#04080f" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<title>PROVADIA — Solana Coin Screen &amp; Inline Phantom Buy (9UE6NStA...pvpump)</title>
+<link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+<style>
+  .coin-wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 56px; }
+  .coin-hero {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding: 20px 24px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(10, 26, 44, 0.95), rgba(6, 13, 24, 0.96));
+    border: 1px solid rgba(84, 236, 255, 0.44);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.55), 0 0 28px rgba(84,236,255,0.14); margin-bottom: 16px;
+  }
+  .coin-brand { display: flex; align-items: center; gap: 16px; }
+  .coin-emblem {
+    width: 68px; height: 68px; border-radius: 50%; position: relative; flex-shrink: 0;
+    border: 2px solid #e2bc6b; box-shadow: 0 0 26px rgba(226,188,107,0.38); overflow: hidden; background: #07101c;
+  }
+  .coin-emblem img { width: 100%; height: 100%; object-fit: cover; }
+  .coin-emblem-tag {
+    position: absolute; bottom: 2px; left: 0; right: 0; text-align: center;
+    font-size: 7px; font-weight: 800; letter-spacing: 0.1em; color: #04080f;
+    background: linear-gradient(90deg, #e2bc6b, #f8dea0); padding: 1px 0;
+  }
+  .coin-hero h1 { font-family: var(--prv-font-display, Georgia, serif); color: #f8dea0; font-size: 22px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0; }
+  .coin-hero p { color: #a9c4da; font-size: 13px; margin: 4px 0 0; max-width: 720px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; border: 1px solid #e2bc6b; background: rgba(8,16,28,0.94); color: #f8dea0;
+    transition: all 0.16s ease;
+  }
+  .btn:hover { background: #e2bc6b; color: #04080f; }
+  .btn.cyan { border-color: #54ecff; color: #54ecff; }
+  .btn.cyan:hover { background: #54ecff; color: #04080f; }
+  .btn.mint { border-color: #5ceab8; color: #5ceab8; }
+  .btn.mint:hover { background: #5ceab8; color: #04080f; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.sm { padding: 6px 10px; font-size: 10px; }
+
+  .surfer-ribbon {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
+    background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px; margin-bottom: 18px;
+  }
+  .surfer-step {
+    background: rgba(11, 22, 36, 0.9); border: 1px solid rgba(226,188,107,0.3); color: #a9c4da;
+    padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .surfer-step.active { border-color: #54ecff; color: #04080f; background: #54ecff; }
+  .surfer-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .surfer-hint { margin-left: auto; font-size: 12px; color: #f8dea0; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: rgba(10, 20, 34, 0.92); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px; padding: 12px 14px; }
+  .kpi-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: #7fa2bd; }
+  .kpi-val { font-size: 17px; font-weight: 700; color: #f8dea0; margin-top: 4px; word-break: break-word; }
+  .kpi-val.cyan { color: #54ecff; }
+  .kpi-val.mint { color: #5ceab8; }
+
+  .panel {
+    background: rgba(8, 18, 30, 0.9); border: 1px solid rgba(84,236,255,0.32); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 20px; transition: box-shadow 0.25s, border-color 0.25s;
+  }
+  .panel.surfer-focus { border-color: #f8dea0; box-shadow: 0 0 32px rgba(226,188,107,0.26); }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(84,236,255,0.2);
+  }
+  .panel-head h2 { font-family: var(--prv-font-display, Georgia, serif); font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; color: #54ecff; margin: 0; }
+  .badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px; border: 1px solid #5ceab8; color: #5ceab8; background: rgba(92,234,184,0.08);
+  }
+  .badge.gold { border-color: #e2bc6b; color: #f8dea0; background: rgba(226,188,107,0.1); }
+  .badge.cyan { border-color: #54ecff; color: #54ecff; background: rgba(84,236,255,0.08); }
+  .badge.warn { border-color: #ffbe5c; color: #ffbe5c; background: rgba(255,190,92,0.1); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .sub-card { background: rgba(5, 12, 22, 0.92); border: 1px solid rgba(226,188,107,0.25); border-radius: 10px; padding: 15px; }
+  .kv { font-size: 12.5px; margin: 6px 0; color: #dcebf7; word-break: break-all; }
+  .kv strong { color: #54ecff; }
+  .kv code { background: #030810; border: 1px solid rgba(226,188,107,0.25); padding: 1px 6px; border-radius: 4px; color: #f8dea0; font-size: 11px; }
+
+  .field { margin-top: 10px; }
+  .field label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #9bc0d9; margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; background: #040b14; border: 1px solid rgba(84,236,255,0.4); color: #edf6ff;
+    padding: 9px 11px; border-radius: 6px; font-size: 13px;
+  }
+  .quote-box {
+    margin-top: 12px; padding: 11px 13px; border-radius: 8px;
+    background: rgba(84,236,255,0.08); border: 1px solid rgba(84,236,255,0.34); font-size: 12.5px;
+  }
+  pre.tx-log {
+    margin-top: 10px; background: #030810; border: 1px solid rgba(92,234,184,0.3); border-radius: 7px;
+    padding: 10px 12px; color: #5ceab8; font-size: 11.5px; font-family: var(--prv-font-mono, Consolas, monospace);
+    white-space: pre-wrap; word-break: break-word; max-height: 190px; overflow-y: auto;
+  }
+  .nft-grid { display: grid; grid-template-columns: 160px 1fr; gap: 14px; align-items: start; }
+  .nft-cover { width: 160px; height: 160px; object-fit: cover; border-radius: 10px; border: 1px solid #e2bc6b; }
+  .nft-video { width: 100%; max-height: 240px; border-radius: 9px; border: 1px solid rgba(84,236,255,0.35); background: #000; margin-top: 12px; }
+  @media (max-width: 600px) { .nft-grid { grid-template-columns: 1fr; } .nft-cover { width: 100%; height: 200px; } }
+</style>
+</head>
+<body class="prv-screen-body">
+<div id="provadia-screens-nav-root"></div>
+
+<main class="coin-wrap">
+  <header class="coin-hero">
+    <div class="coin-brand">
+      <div class="coin-emblem">
+        <img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Emblem" />
+        <span class="coin-emblem-tag">PROVADIA</span>
+      </div>
+      <div>
+        <h1>PROVADIA — Live Solana Coin Screen</h1>
+        <p>Verified Token-2022 mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> &amp; live pool <code>2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code>. Connect Phantom non-custodially and buy directly against the live pool right here.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn cyan" id="btn-connect-phantom" type="button">Connect Phantom Wallet</button>
+      <a class="btn mint" href="/wallet.html">Dual-Chain Wallet →</a>
+      <button class="btn" id="btn-refresh-coin" type="button">↻ Refresh Live</button>
+    </div>
+  </header>
+
+  <div id="surfer-ribbon-host"></div>
+
+  <!-- Live Market KPI Strip -->
+  <section class="kpi-grid" aria-label="PROVADIA Solana Coin Live Telemetry">
+    <div class="kpi">
+      <div class="kpi-label">Live Price (USD)</div>
+      <div class="kpi-val" id="kpi-price-usd">Reading…</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Pool Reserve / Liquidity</div>
+      <div class="kpi-val mint" id="kpi-reserve-usd">Reading…</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Fully Diluted Value (FDV)</div>
+      <div class="kpi-val cyan" id="kpi-fdv-usd">Reading…</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Supply (Decimals 6)</div>
+      <div class="kpi-val" id="kpi-supply">1,000,000,000</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">24h Volume</div>
+      <div class="kpi-val cyan" id="kpi-vol-24h">Reading…</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Live Feed Source</div>
+      <div class="kpi-val mint" id="kpi-source" style="font-size:12px;">Connecting…</div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: INLINE NON-CUSTODIAL PHANTOM BUY RIGHT THERE -->
+  <section class="panel" id="sec-buy-coin">
+    <div class="panel-head">
+      <h2>1. Buy PROVADIA Right Here — Non-Custodial Phantom / Jupiter Live Pool Swap</h2>
+      <div class="btn-row">
+        <span class="badge" id="phantom-status-badge">PHANTOM NOT CONNECTED</span>
+        <span class="badge gold">100% NON-CUSTODIAL · ZERO KEYS HELD</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: Inline Swap Builder & Signer -->
+      <div class="sub-card">
+        <div class="kv"><strong>Connected Phantom Wallet:</strong> <code id="phantom-pubkey">Not connected</code></div>
+        <div class="kv"><strong>Your SOL Balance:</strong> <span id="user-sol-bal">—</span> &nbsp;·&nbsp; <strong>Your PROVADIA:</strong> <span id="user-prv-bal">—</span></div>
+
+        <div class="field">
+          <label for="swap-side">Trade Direction (Live Pool of Record)</label>
+          <select id="swap-side">
+            <option value="BUY_PROVADIA">Buy PROVADIA with SOL (SOL → PROVADIA)</option>
+            <option value="SELL_PROVADIA">Sell PROVADIA for SOL (PROVADIA → SOL)</option>
+          </select>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="field">
+            <label for="swap-amount" id="swap-amount-label">Amount in SOL</label>
+            <input id="swap-amount" type="number" min="0" step="0.01" value="0.1" />
+          </div>
+          <div class="field">
+            <label for="swap-slippage">Max Slippage</label>
+            <select id="swap-slippage">
+              <option value="50">0.50%</option>
+              <option value="100" selected>1.00%</option>
+              <option value="200">2.00%</option>
+              <option value="500">5.00%</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quote-box" id="sol-quote-box">
+          Quoted Output: <strong id="sol-quote-out">Click "Get Live Pool Quote"</strong><br />
+          Price Impact / Route: <strong id="sol-quote-meta">—</strong>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn" id="btn-get-quote" type="button">1. Get Live Pool Quote</button>
+          <button class="btn cyan" id="btn-sign-buy" type="button" disabled>2. Sign &amp; Buy in Phantom</button>
+        </div>
+        <pre class="tx-log" id="sol-tx-log">Zero custody: this page builds an unsigned Jupiter/pool swap transaction for mint 9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump and sends it to your Phantom wallet for your direct signature.</pre>
+      </div>
+
+      <!-- Right: Canonical On-Chain Record & Verified Direct Pool Links -->
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#f8dea0;text-transform:uppercase;font-size:12px;">Canonical Solana Mainnet Record</strong>
+          <span class="badge cyan">TOKEN-2022</span>
+        </div>
+        <div class="kv"><strong>Mint Address:</strong> <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code></div>
+        <div class="kv"><strong>Live Liquidity Pool (PROVADIA/SOL):</strong> <code>2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code></div>
+        <div class="kv"><strong>Token Program:</strong> <code>TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb</code></div>
+        <div class="kv"><strong>Launch Date:</strong> 2026-11-18 (pump.fun) · <strong>Decimals:</strong> 6</div>
+        <div class="kv"><strong>Founder Public Wallet:</strong> <code>32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt</code> (<strong style="color:#f8dea0;">15,467,837.28 PROVADIA = 1.547%</strong>)</div>
+        <div class="kv"><strong>Chain 777111 Bridge Anchor:</strong> <code>0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44</code></div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn sm" id="btn-copy-mint" type="button">Copy Mint</button>
+          <button class="btn sm cyan" id="btn-copy-pool" type="button">Copy Pool</button>
+        </div>
+        <hr style="border:none;border-top:1px solid rgba(84,236,255,0.16);margin:12px 0;" />
+        <div style="font-size:11px;color:#9bc0d9;margin-bottom:8px;">Direct Verification &amp; External Pool Routers:</div>
+        <div class="btn-row">
+          <a class="btn sm cyan" href="https://pump.fun/coin/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Pump.fun ↗</a>
+          <a class="btn sm" href="https://jup.ag/swap/SOL-9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Jupiter ↗</a>
+          <a class="btn sm" href="https://raydium.io/swap/?inputMint=sol&outputMint=9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Raydium ↗</a>
+          <a class="btn sm mint" href="https://solscan.io/token/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Solscan Token ↗</a>
+          <a class="btn sm" href="https://dexscreener.com/solana/2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY" target="_blank" rel="noopener noreferrer">DexScreener ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THE LIVING COIN NFT (1 OF 1) -->
+  <section class="panel" id="sec-living-nft">
+    <div class="panel-head">
+      <h2>2. PROVADIA — The Living Coin (1 of 1 NFT · Solana Mainnet)</h2>
+      <span class="badge gold">MINTED 2026-12-08 · PERMANENT IRYS STORAGE</span>
+    </div>
+    <div class="grid-2">
+      <div class="sub-card">
+        <div class="nft-grid">
+          <img class="nft-cover" src="https://gateway.irys.xyz/FazE3gdT7SvqV9QRyBfhJfK83C7q5ajRXL2hK8Qaeq2X" alt="PROVADIA The Living Coin 1 of 1 Cover" loading="lazy" />
+          <div>
+            <div class="kv"><strong>Title:</strong> PROVADIA — The Living Coin (1 of 1)</div>
+            <div class="kv"><strong>NFT Mint:</strong> <code>7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV</code></div>
+            <div class="kv"><strong>Storage:</strong> Permanent Irys Arweave Gateway (Cover + Motion Film + Metadata JSON)</div>
+            <div class="btn-row" style="margin-top:10px;">
+              <a class="btn sm" href="https://magiceden.us/item-details/7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV" target="_blank" rel="noopener noreferrer">Magic Eden ↗</a>
+              <a class="btn sm cyan" href="https://gateway.irys.xyz/FrCsf8heswiYBmKxbZGBP3nqVbrFEZCjFaRFAzgYmv3w" target="_blank" rel="noopener noreferrer">Irys Metadata ↗</a>
+              <a class="btn sm mint" href="https://solscan.io/token/7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV" target="_blank" rel="noopener noreferrer">Solscan ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-card">
+        <video class="nft-video" controls playsinline muted preload="metadata" poster="https://gateway.irys.xyz/FazE3gdT7SvqV9QRyBfhJfK83C7q5ajRXL2hK8Qaeq2X">
+          <source src="https://gateway.irys.xyz/CMSFgLLpmUwdMtujYyG44wKXa5aA3nfNsSzHNYvwpu9L" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/provadia_site_config.js"></script>
+<script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+<script type="module">
+import {
+  SOLANA_COIN,
+  fetchLiveSolanaCoin,
+  connectPhantom,
+  readSolanaWalletBalances,
+  fetchJupiterQuote,
+  buildAndSignJupiterSwap,
+  mountSurferRibbon,
+} from '/js/provadia_blockchain_core_v18.mjs';
+
+let phantomProvider = null;
+let phantomPubKey = null;
+let lastQuoteResponse = null;
+
+function logSol(msg) {
+  document.getElementById('sol-tx-log').textContent = msg;
+}
+
+async function refreshCoinTelemetry() {
+  const sol = await fetchLiveSolanaCoin();
+  document.getElementById('kpi-price-usd').textContent = sol.priceUsd != null ? `$${Number(sol.priceUsd).toFixed(8)}` : 'AWAITING LIVE READ';
+  document.getElementById('kpi-reserve-usd').textContent = sol.reserveUsd != null ? `$${Number(sol.reserveUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'AWAITING LIVE READ';
+  document.getElementById('kpi-fdv-usd').textContent = sol.fdvUsd != null ? `$${Number(sol.fdvUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'AWAITING LIVE READ';
+  document.getElementById('kpi-supply').textContent = sol.supplyUi || '1,000,000,000';
+  document.getElementById('kpi-vol-24h').textContent = sol.volume24hUsd != null ? `$${Number(sol.volume24hUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '$0';
+  document.getElementById('kpi-source').textContent = sol.source;
+}
+
+async function refreshPhantomBalances() {
+  if (!phantomPubKey) return;
+  const b = await readSolanaWalletBalances(phantomPubKey);
+  if (b.liveRead) {
+    document.getElementById('user-sol-bal').textContent = `${b.solBalance.toFixed(4)} SOL`;
+    document.getElementById('user-prv-bal').textContent = `${b.provadiaBalance.toLocaleString(undefined, { maximumFractionDigits: 2 })} PROVADIA`;
+  } else {
+    document.getElementById('user-sol-bal').textContent = 'RPC rate-limited (check Phantom)';
+    document.getElementById('user-prv-bal').textContent = '—';
+  }
+}
+
+document.getElementById('btn-connect-phantom').addEventListener('click', async () => {
+  try {
+    const conn = await connectPhantom();
+    phantomProvider = conn.provider;
+    phantomPubKey = conn.publicKey;
+    document.getElementById('phantom-pubkey').textContent = phantomPubKey;
+    document.getElementById('phantom-status-badge').textContent = 'PHANTOM CONNECTED';
+    document.getElementById('phantom-status-badge').className = 'badge';
+    logSol(`Connected non-custodial Phantom wallet: ${phantomPubKey}. Fetch a live quote to sign & execute directly.`);
+    await refreshPhantomBalances();
+    if (lastQuoteResponse) document.getElementById('btn-sign-buy').disabled = false;
+  } catch (err) {
+    logSol(`Phantom connect note: ${err.message}`);
+  }
+});
+
+document.getElementById('swap-side').addEventListener('change', (e) => {
+  const isBuy = e.target.value === 'BUY_PROVADIA';
+  document.getElementById('swap-amount-label').textContent = isBuy ? 'Amount in SOL' : 'Amount in PROVADIA';
+  document.getElementById('swap-amount').value = isBuy ? '0.1' : '10000';
+  lastQuoteResponse = null;
+  document.getElementById('btn-sign-buy').disabled = true;
+});
+
+document.getElementById('btn-get-quote').addEventListener('click', async () => {
+  const side = document.getElementById('swap-side').value;
+  const amtNum = Number(document.getElementById('swap-amount').value);
+  const slipBps = Number(document.getElementById('swap-slippage').value || 100);
+  if (!Number.isFinite(amtNum) || amtNum <= 0) {
+    logSol('Enter a valid positive amount.');
+    return;
+  }
+  const isBuy = side === 'BUY_PROVADIA';
+  const inputMint = isBuy ? SOLANA_COIN.solMint : SOLANA_COIN.mint;
+  const outputMint = isBuy ? SOLANA_COIN.mint : SOLANA_COIN.solMint;
+  const decimalsIn = isBuy ? 9 : 6;
+  const decimalsOut = isBuy ? 6 : 9;
+  const amountRaw = Math.floor(amtNum * (10 ** decimalsIn));
+
+  document.getElementById('sol-quote-out').textContent = 'Querying live Jupiter / Solana pool route…';
+  document.getElementById('sol-quote-meta').textContent = '—';
+  lastQuoteResponse = null;
+  document.getElementById('btn-sign-buy').disabled = true;
+
+  const q = await fetchJupiterQuote({ inputMint, outputMint, amountRaw, slippageBps: slipBps });
+  if (!q.ok || !q.quote) {
+    document.getElementById('sol-quote-out').textContent = 'Quote unavailable right now';
+    document.getElementById('sol-quote-meta').textContent = q.error || 'No route';
+    logSol(`Live quote note: ${q.error}. You can also trade directly on Pump.fun or Jupiter using the verified pool links on the right.`);
+    return;
+  }
+  lastQuoteResponse = q.quote;
+  const outUi = Number(q.quote.outAmount) / (10 ** decimalsOut);
+  const impact = q.quote.priceImpactPct != null ? `${(Number(q.quote.priceImpactPct) * 100).toFixed(2)}%` : '—';
+  const routeLabels = (q.quote.routePlan || []).map((r) => r?.swapInfo?.label).filter(Boolean).join(' → ') || 'Solana AMM Pool';
+
+  document.getElementById('sol-quote-out').textContent = `${outUi.toLocaleString(undefined, { maximumFractionDigits: isBuy ? 2 : 6 })} ${isBuy ? 'PROVADIA' : 'SOL'}`;
+  document.getElementById('sol-quote-meta').textContent = `Impact ${impact} · Route: ${routeLabels}`;
+  document.getElementById('btn-sign-buy').disabled = !phantomPubKey;
+  logSol(phantomPubKey
+    ? `Live pool quote locked via ${routeLabels}. Click "2. Sign & Buy in Phantom" to sign directly in your wallet.`
+    : `Live pool quote received (${routeLabels}). Connect Phantom above to sign & execute directly on this screen.`);
+});
+
+document.getElementById('btn-sign-buy').addEventListener('click', async () => {
+  if (!phantomProvider || !phantomPubKey || !lastQuoteResponse) return;
+  try {
+    const res = await buildAndSignJupiterSwap({
+      provider: phantomProvider,
+      userPublicKey: phantomPubKey,
+      quoteResponse: lastQuoteResponse,
+      onStep: (msg) => logSol(msg),
+    });
+    logSol(`SOLANA SWAP SENT!\nSignature: ${res.signature}\nVerify on Solscan: ${res.solscanUrl}`);
+    await refreshPhantomBalances();
+  } catch (err) {
+    logSol(`Swap note: ${err.message}`);
+  }
+});
+
+document.getElementById('btn-copy-mint').addEventListener('click', () => navigator.clipboard?.writeText(SOLANA_COIN.mint));
+document.getElementById('btn-copy-pool').addEventListener('click', () => navigator.clipboard?.writeText(SOLANA_COIN.pool));
+document.getElementById('btn-refresh-coin').addEventListener('click', refreshCoinTelemetry);
+
+mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
+  document.getElementById('sec-buy-coin')?.classList.toggle('surfer-focus', phase === 'OPERATE' || phase === 'SEPARATE');
+  document.getElementById('sec-living-nft')?.classList.toggle('surfer-focus', phase === 'EXPLAIN');
+});
+
+refreshCoinTelemetry();
+</script>
+</body>
+</html>

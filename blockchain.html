@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#04080f" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<title>PROVADIA — Blockchain Screen (Chain 777111 · 22 Contracts · Solana Coin · News &amp; Media)</title>
+<link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+<style>
+  .bc-wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 56px; }
+  .bc-hero {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding: 20px 24px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(16, 28, 44, 0.94), rgba(7, 14, 24, 0.96));
+    border: 1px solid rgba(226, 188, 107, 0.42);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(248,222,160,0.16);
+    margin-bottom: 16px;
+  }
+  .bc-brand { display: flex; align-items: center; gap: 16px; }
+  .bc-coin-badge {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 66px; height: 66px; border-radius: 50%; position: relative; flex-shrink: 0;
+    border: 2px solid #e2bc6b; box-shadow: 0 0 24px rgba(226,188,107,0.32); overflow: hidden; background: #07101c;
+  }
+  .bc-coin-badge img { width: 100%; height: 100%; object-fit: cover; }
+  .bc-coin-tag {
+    position: absolute; bottom: 2px; left: 0; right: 0; text-align: center;
+    font-size: 7px; font-weight: 800; letter-spacing: 0.1em; color: #04080f;
+    background: linear-gradient(90deg, #e2bc6b, #f8dea0); padding: 1px 0;
+  }
+  .bc-hero h1 { font-family: var(--prv-font-display, Georgia, serif); color: #f8dea0; font-size: 22px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0; }
+  .bc-hero p { color: #a9c4da; font-size: 13px; margin: 4px 0 0; max-width: 720px; }
+  .bc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bc-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; border: 1px solid #e2bc6b; background: rgba(8,16,28,0.92); color: #f8dea0;
+    transition: all 0.16s ease;
+  }
+  .bc-btn:hover { background: #e2bc6b; color: #04080f; }
+  .bc-btn.cyan { border-color: #54ecff; color: #54ecff; }
+  .bc-btn.cyan:hover { background: #54ecff; color: #04080f; }
+  .bc-btn.mint { border-color: #5ceab8; color: #5ceab8; }
+  .bc-btn.mint:hover { background: #5ceab8; color: #04080f; }
+
+  /* AI Surfer 5-Phase Ribbon */
+  .surfer-ribbon {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
+    background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  .surfer-step {
+    background: rgba(11, 22, 36, 0.9); border: 1px solid rgba(226,188,107,0.3); color: #a9c4da;
+    padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .surfer-step.active { border-color: #54ecff; color: #04080f; background: #54ecff; }
+  .surfer-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .surfer-hint { margin-left: auto; font-size: 12px; color: #f8dea0; }
+
+  /* KPI Strip */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi {
+    background: rgba(11, 20, 33, 0.9); border: 1px solid rgba(226,188,107,0.28); border-radius: 10px; padding: 12px 14px;
+  }
+  .kpi-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: #7fa2bd; }
+  .kpi-val { font-size: 16px; font-weight: 700; color: #f8dea0; margin-top: 4px; word-break: break-word; }
+  .kpi-val.cyan { color: #54ecff; }
+  .kpi-val.mint { color: #5ceab8; }
+
+  /* Panels */
+  .bc-section {
+    background: rgba(9, 18, 30, 0.88); border: 1px solid rgba(226,188,107,0.32); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 20px; transition: box-shadow 0.25s, border-color 0.25s;
+  }
+  .bc-section.surfer-focus { border-color: #54ecff; box-shadow: 0 0 32px rgba(84,236,255,0.24); }
+  .bc-sec-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(226,188,107,0.2);
+  }
+  .bc-sec-head h2 { font-family: var(--prv-font-display, Georgia, serif); font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; color: #f8dea0; margin: 0; }
+  .badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px; border: 1px solid #5ceab8; color: #5ceab8; background: rgba(92,234,184,0.08);
+  }
+  .badge.gold { border-color: #e2bc6b; color: #f8dea0; background: rgba(226,188,107,0.1); }
+  .badge.cyan { border-color: #54ecff; color: #54ecff; background: rgba(84,236,255,0.08); }
+  .badge.warn { border-color: #ffbe5c; color: #ffbe5c; background: rgba(255,190,92,0.1); }
+
+  /* 22 Contracts Grid */
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filter-bar input, .filter-bar select {
+    background: #040a12; border: 1px solid rgba(84,236,255,0.36); color: #edf6ff;
+    padding: 8px 11px; border-radius: 6px; font-size: 12px;
+  }
+  .filter-bar input { flex: 1; min-width: 220px; }
+  .contracts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+  .c-card {
+    background: rgba(5, 12, 22, 0.92); border: 1px solid rgba(226,188,107,0.22); border-radius: 9px; padding: 11px 13px;
+  }
+  .c-card:hover { border-color: #54ecff; }
+  .c-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .c-name { font-size: 12.5px; font-weight: 700; color: #f8dea0; }
+  .c-phase { font-size: 10px; color: #54ecff; }
+  .c-addr { font-family: var(--prv-font-mono, Consolas, monospace); font-size: 10.5px; color: #9bc0d9; word-break: break-all; margin: 5px 0; }
+  .c-meta { display: flex; justify-content: space-between; font-size: 11px; color: #a9c4da; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .c-meta strong { color: #5ceab8; }
+
+  /* Two-Column Grid */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .sub-card { background: rgba(5, 12, 22, 0.9); border: 1px solid rgba(84,236,255,0.26); border-radius: 10px; padding: 15px; }
+  .kv { font-size: 12.5px; margin: 6px 0; color: #dcebf7; word-break: break-word; }
+  .kv strong { color: #54ecff; }
+  .kv code { background: #030810; border: 1px solid rgba(226,188,107,0.25); padding: 1px 6px; border-radius: 4px; color: #f8dea0; font-size: 11px; }
+
+  /* News List */
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .news-item {
+    background: rgba(5, 12, 22, 0.92); border: 1px solid rgba(226,188,107,0.22); border-radius: 9px; padding: 13px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .news-item a { color: #f8dea0; font-weight: 700; font-size: 13px; text-decoration: none; line-height: 1.4; }
+  .news-item a:hover { color: #54ecff; }
+  .news-meta { font-size: 11px; color: #7fa2bd; display: flex; justify-content: space-between; gap: 8px; }
+
+  /* Media Grid */
+  .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .media-card { background: rgba(5, 12, 22, 0.94); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px; padding: 14px; }
+  .media-card video { width: 100%; max-height: 240px; border-radius: 8px; background: #000; border: 1px solid rgba(226,188,107,0.3); margin-top: 8px; }
+  .media-card h3 { font-size: 13px; color: #f8dea0; margin: 6px 0 4px; }
+  .media-card p { font-size: 12px; color: #a9c4da; margin: 0 0 8px; }
+</style>
+</head>
+<body class="prv-screen-body">
+<div id="provadia-screens-nav-root"></div>
+
+<main class="bc-wrap">
+  <header class="bc-hero">
+    <div class="bc-brand">
+      <div class="bc-coin-badge">
+        <img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Emblem" />
+        <span class="bc-coin-tag">PROVADIA</span>
+      </div>
+      <div>
+        <h1>PROVADIA Blockchain House</h1>
+        <p>Full Sovereign Chain 777111 (22 Live Contracts &amp; DEX) · Real Solana PROVADIA Coin · Live Public Blockchain News · House Coin &amp; Technical Media. Zero fabricated numbers.</p>
+      </div>
+    </div>
+    <div class="bc-actions">
+      <a class="bc-btn" href="/contracts_22.html">22 Contracts &amp; DEX Buy →</a>
+      <a class="bc-btn cyan" href="/coin.html">Buy Solana Coin →</a>
+      <a class="bc-btn mint" href="/wallet.html">Non-Custodial Wallet →</a>
+      <button class="bc-btn" id="btn-refresh-all" type="button">↻ Refresh Live</button>
+    </div>
+  </header>
+
+  <div id="surfer-ribbon-host"></div>
+
+  <!-- Live Telemetry KPI Strip -->
+  <section class="kpi-grid" aria-label="Live Blockchain Telemetry">
+    <div class="kpi">
+      <div class="kpi-label">Chain 777111 Status</div>
+      <div class="kpi-val mint" id="kpi-chain-status">Connecting…</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Latest Block Height</div>
+      <div class="kpi-val cyan" id="kpi-block">—</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Verified Sealed Contracts</div>
+      <div class="kpi-val" id="kpi-contracts">22 / 22</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">DEX Pool (PRV ↔ PMUSD)</div>
+      <div class="kpi-val cyan" id="kpi-dex-reserves">Reading…</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Solana PROVADIA Price</div>
+      <div class="kpi-val" id="kpi-sol-price">Reading…</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Solana Pool Reserve</div>
+      <div class="kpi-val mint" id="kpi-sol-reserve">Reading…</div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: ALL 22 CONTRACTS OF CHAIN 777111 -->
+  <section class="bc-section" id="sec-contracts">
+    <div class="bc-sec-head">
+      <h2>1. Chain 777111 — All 22 Sealed Contracts (Live On-Chain Enumeration)</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge" id="badge-chain-rpc">VERIFYING RPC</span>
+        <a class="bc-btn" href="/contracts_22.html">Open Full 22 Contracts &amp; Inline DEX Buy →</a>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <input id="contract-search" type="search" placeholder="Filter all 22 contracts by name, world, phase, or 0x address…" />
+      <select id="contract-phase-filter">
+        <option value="ALL">All 6 Phases (22 Contracts)</option>
+        <option value="Phase 1">Phase 1 · Spine</option>
+        <option value="Phase 2">Phase 2 · Senses</option>
+        <option value="Phase 3">Phase 3 · Memory</option>
+        <option value="Phase 4">Phase 4 · Hands</option>
+        <option value="Phase 5">Phase 5 · Identity</option>
+        <option value="Phase 6">Phase 6 · Immune</option>
+      </select>
+    </div>
+    <div class="contracts-grid" id="contracts-grid">
+      <div class="c-card">Querying Chain 777111 live RPC (https://rpc.provadiacoin.com)…</div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SOLANA COIN + CHAIN 777111 STATUS SIDE-BY-SIDE -->
+  <section class="bc-section" id="sec-two-worlds">
+    <div class="bc-sec-head">
+      <h2>2. Two Sovereign Worlds — Chain 777111 (PRV) &amp; Solana Mainnet (PROVADIA)</h2>
+      <span class="badge cyan">STRICTLY SEPARATED · NEVER BLENDED</span>
+    </div>
+    <div class="grid-2">
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#f8dea0;text-transform:uppercase;font-size:12px;letter-spacing:0.08em;">PROVADIA Sovereign EVM (Chain 777111)</strong>
+          <span class="badge gold">0xbdb97</span>
+        </div>
+        <div class="kv"><strong>RPC Endpoint:</strong> <code id="chain-rpc-url">https://rpc.provadiacoin.com</code></div>
+        <div class="kv"><strong>Founder Owner Seat:</strong> <code>0x5933291c711e2AdB22e0226E1077f7c3554A9796</code></div>
+        <div class="kv"><strong>PRV Native Coin:</strong> <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code></div>
+        <div class="kv"><strong>Live PMUSD Token:</strong> <code id="chain-pmusd-addr">Querying TokenFactory…</code></div>
+        <div class="kv"><strong>Constant-Product DEX:</strong> <code>0x0B306BF915C4d645ff596e518fAf3F9669b97016</code> (0.30% LP fee)</div>
+        <div class="kv"><strong>Founder Native Balance:</strong> <span id="chain-founder-bal">—</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <a class="bc-btn" href="/contracts_22.html#dex-trade">Join &amp; Buy on DEX →</a>
+          <a class="bc-btn cyan" href="/explorer.html">Raw Block Explorer →</a>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#54ecff;text-transform:uppercase;font-size:12px;letter-spacing:0.08em;">PROVADIA Real Solana Coin (Token-2022)</strong>
+          <span class="badge cyan" id="badge-sol-source">READING LIVE</span>
+        </div>
+        <div class="kv"><strong>Verified Mint:</strong> <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code></div>
+        <div class="kv"><strong>Verified Pool (PROVADIA/SOL):</strong> <code>2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code></div>
+        <div class="kv"><strong>Total Supply:</strong> <span id="sol-supply">1,000,000,000</span> · <strong>Decimals:</strong> 6 · <strong>Launch:</strong> 2026-11-18</div>
+        <div class="kv"><strong>Live Price / FDV:</strong> <span id="sol-price-fdv">Reading live feed…</span></div>
+        <div class="kv"><strong>Live Pool Reserve / 24h Vol:</strong> <span id="sol-liq-vol">Reading live feed…</span></div>
+        <div class="kv"><strong>Founder Public Record:</strong> <code>32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt</code> (15,467,837.28 PROVADIA)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <a class="bc-btn cyan" href="/coin.html">Buy PROVADIA Coin Right Here →</a>
+          <a class="bc-btn" href="https://solscan.io/token/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Solscan ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LIVE BLOCKCHAIN NEWS -->
+  <section class="bc-section" id="sec-news">
+    <div class="bc-sec-head">
+      <h2>3. Live Blockchain News (Real Public Feeds · Zero Fabricated Stories)</h2>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="badge warn" id="badge-news-status">LOADING FEEDS…</span>
+        <span style="font-size:11px;color:#7fa2bd;" id="news-updated-at"></span>
+      </div>
+    </div>
+    <div class="news-grid" id="news-grid">
+      <div class="news-item">Fetching real public crypto &amp; blockchain RSS feeds via House VPS…</div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: BLOCKCHAIN MEDIA -->
+  <section class="bc-section" id="sec-media">
+    <div class="bc-sec-head">
+      <h2>4. Blockchain Media — PROVADIA Coin Films &amp; Technical Cinema</h2>
+      <span class="badge gold" id="badge-media-status">HOUSE VERIFIED MEDIA</span>
+    </div>
+    <div class="media-grid" id="media-grid">
+      <div class="media-card">Loading PROVADIA Blockchain Media…</div>
+    </div>
+  </section>
+</main>
+
+<script src="/provadia_site_config.js"></script>
+<script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+<script type="module">
+import {
+  fetchLiveChainAndContracts,
+  fetchLiveSolanaCoin,
+  fetchBlockchainNews,
+  fetchBlockchainMedia,
+  formatUnits,
+  escapeHtml,
+  mountSurferRibbon,
+} from '/js/provadia_blockchain_core_v18.mjs';
+
+let cachedContracts = [];
+
+function renderContracts() {
+  const q = (document.getElementById('contract-search').value || '').trim().toLowerCase();
+  const phase = document.getElementById('contract-phase-filter').value;
+  const grid = document.getElementById('contracts-grid');
+  const filtered = cachedContracts.filter((c) => {
+    if (phase !== 'ALL' && !c.phase.startsWith(phase)) return false;
+    if (!q) return true;
+    return `${c.key} ${c.label} ${c.world} ${c.phase} ${c.address} ${c.role}`.toLowerCase().includes(q);
+  });
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="c-card">No contracts match that filter.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map((c) => `
+    <div class="c-card">
+      <div class="c-top">
+        <span class="c-name">#${String(c.index).padStart(2, '0')} · ${escapeHtml(c.label)}</span>
+        <span class="c-phase">${escapeHtml(c.phase)}</span>
+      </div>
+      <div class="c-addr">${escapeHtml(c.address)}</div>
+      <div style="font-size:11.5px;color:#a9c4da;line-height:1.4;">${escapeHtml(c.role)}</div>
+      <div class="c-meta">
+        <span>${escapeHtml(c.world)}</span>
+        <span>${escapeHtml(c.metricLabel)}: <strong>${escapeHtml(c.liveMetricValue)}</strong></span>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function refreshAll() {
+  // 1) Chain 777111 + 22 Contracts
+  const chain = await fetchLiveChainAndContracts();
+  cachedContracts = chain.contracts;
+  renderContracts();
+
+  document.getElementById('kpi-chain-status').textContent = chain.liveRead ? `LIVE · ${chain.chainId}` : 'AWAITING LIVE NODE';
+  document.getElementById('kpi-block').textContent = chain.latestBlockNumber != null ? `#${chain.latestBlockNumber.toLocaleString()}` : 'AWAITING LIVE NODE';
+  document.getElementById('kpi-contracts').textContent = `${chain.contractsCount} / 22`;
+  document.getElementById('badge-chain-rpc').textContent = chain.liveRead ? `LIVE · ${chain.rpcSource}` : 'AWAITING LIVE NODE';
+  document.getElementById('badge-chain-rpc').className = chain.liveRead ? 'badge' : 'badge warn';
+  document.getElementById('chain-rpc-url').textContent = chain.rpcUrl;
+  document.getElementById('chain-pmusd-addr').textContent = `${chain.pmusdAddress} (${chain.pmusdSource})`;
+  document.getElementById('chain-founder-bal').textContent = chain.founderNativePrv ? `${chain.founderNativePrv} PRV` : 'AWAITING LIVE NODE';
+
+  if (chain.dexPool && chain.dexPool.initialized) {
+    document.getElementById('kpi-dex-reserves').textContent = `${formatUnits(chain.dexPool.reservePrv, 18, 0)} PRV ↔ ${formatUnits(chain.dexPool.reservePmusd, 18, 0)} PMUSD`;
+  } else {
+    document.getElementById('kpi-dex-reserves').textContent = chain.liveRead ? 'Pool Uninitialized' : 'AWAITING LIVE NODE';
+  }
+
+  // 2) Solana Coin
+  const sol = await fetchLiveSolanaCoin();
+  const priceTxt = sol.priceUsd != null ? `$${Number(sol.priceUsd).toFixed(8)}` : 'AWAITING LIVE READ';
+  const fdvTxt = sol.fdvUsd != null ? `$${Number(sol.fdvUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '—';
+  const resTxt = sol.reserveUsd != null ? `$${Number(sol.reserveUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'AWAITING LIVE READ';
+  const volTxt = sol.volume24hUsd != null ? `$${Number(sol.volume24hUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '$0';
+  document.getElementById('kpi-sol-price').textContent = priceTxt;
+  document.getElementById('kpi-sol-reserve').textContent = resTxt;
+  document.getElementById('badge-sol-source').textContent = sol.source;
+  document.getElementById('badge-sol-source').className = sol.liveRead ? 'badge cyan' : 'badge warn';
+  document.getElementById('sol-supply').textContent = sol.supplyUi || '1,000,000,000';
+  document.getElementById('sol-price-fdv').textContent = `${priceTxt} · FDV ${fdvTxt}`;
+  document.getElementById('sol-liq-vol').textContent = `${resTxt} · 24h Vol ${volTxt}`;
+
+  // 3) Live Blockchain News
+  const news = await fetchBlockchainNews();
+  const nBadge = document.getElementById('badge-news-status');
+  nBadge.textContent = news.status;
+  nBadge.className = news.status === 'LIVE' ? 'badge' : 'badge warn';
+  document.getElementById('news-updated-at').textContent = news.fetchedAtUtc ? `Checked ${new Date(news.fetchedAtUtc).toLocaleTimeString()}` : '';
+  const newsGrid = document.getElementById('news-grid');
+  if (news.items && news.items.length) {
+    newsGrid.innerHTML = news.items.slice(0, 12).map((item) => `
+      <article class="news-item">
+        <div>
+          <a href="${escapeHtml(item.link || item.url || '#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title || 'Untitled')}</a>
+          ${item.summary ? `<p style="font-size:11.5px;color:#9bc0d9;margin:6px 0 0;line-height:1.4;">${escapeHtml(String(item.summary).slice(0, 160))}</p>` : ''}
+        </div>
+        <div class="news-meta">
+          <span>${escapeHtml(item.source || 'Public RSS')}</span>
+          <span>${item.publishedAt ? new Date(item.publishedAt).toLocaleDateString() : ''}</span>
+        </div>
+      </article>
+    `).join('');
+  } else {
+    newsGrid.innerHTML = `<div class="news-item"><strong>Live News Feed Status: ${escapeHtml(news.status)}</strong><p style="font-size:12px;color:#a9c4da;margin:6px 0 0;">Zero fabricated news is ever shown. Connect to House VPS <code>/api/blockchain/news</code> to stream live public feeds (CoinDesk, Cointelegraph, Decrypt, Blockworks, The Defiant, Ethereum Blog).</p></div>`;
+  }
+
+  // 4) Blockchain Media
+  const media = await fetchBlockchainMedia();
+  document.getElementById('badge-media-status').textContent = `${media.items.length} VERIFIED ITEMS · ${media.status}`;
+  document.getElementById('media-grid').innerHTML = media.items.map((m) => `
+    <div class="media-card">
+      <span class="badge gold">${escapeHtml(m.category || 'MEDIA')}</span>
+      <h3>${escapeHtml(m.title)}</h3>
+      <p>${escapeHtml(m.description || '')}</p>
+      ${m.mediaType === 'video' && m.mediaUrl ? `
+        <video controls playsinline muted preload="metadata" ${m.posterUrl ? `poster="${escapeHtml(m.posterUrl)}"` : ''}>
+          <source src="${escapeHtml(m.mediaUrl)}" type="video/mp4" />
+        </video>
+      ` : ''}
+      ${m.externalUrl ? `<div style="margin-top:10px;"><a class="bc-btn cyan" href="${escapeHtml(m.externalUrl)}" ${m.externalUrl.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(m.externalLabel || 'Open Media ↗')}</a></div>` : ''}
+    </div>
+  `).join('');
+}
+
+// AI Surfer 5-Phase Choreography
+mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
+  const sections = ['sec-contracts', 'sec-two-worlds', 'sec-news', 'sec-media'];
+  sections.forEach((id) => document.getElementById(id)?.classList.remove('surfer-focus'));
+  if (phase === 'SEPARATE') document.getElementById('sec-contracts')?.classList.add('surfer-focus');
+  else if (phase === 'EXPLAIN') document.getElementById('sec-two-worlds')?.classList.add('surfer-focus');
+  else if (phase === 'OPERATE') {
+    document.getElementById('sec-news')?.classList.add('surfer-focus');
+    document.getElementById('sec-media')?.classList.add('surfer-focus');
+  }
+});
+
+document.getElementById('contract-search').addEventListener('input', renderContracts);
+document.getElementById('contract-phase-filter').addEventListener('change', renderContracts);
+document.getElementById('btn-refresh-all').addEventListener('click', refreshAll);
+
+refreshAll();
+</script>
+</body>
+</html>

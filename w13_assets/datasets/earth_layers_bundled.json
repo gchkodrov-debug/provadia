@@ -1,0 +1,543 @@
+{
+  "schema_version": "1.0.0",
+  "bundled_snapshot_utc": "2026-12-04T00:00:00Z",
+  "provenance_sources": [
+    {
+      "source_id": "NATURAL_EARTH",
+      "authority": "Natural Earth Vector & Physical Atlas",
+      "license": "Public Domain (No permission required; attribution shown for cartographic auditability)",
+      "snapshot_utc": "2026-12-04T00:00:00Z",
+      "freshness_policy_hours": 8760
+    },
+    {
+      "source_id": "USGS_COMCAT",
+      "authority": "U.S. Geological Survey (USGS) Earthquake Hazards Program \u2014 ANSS ComCat",
+      "license": "U.S. Public Domain (Department of the Interior / USGS)",
+      "snapshot_utc": "2026-12-04T00:00:00Z",
+      "freshness_policy_hours": 24
+    },
+    {
+      "source_id": "NASA_GISTEMP_V4",
+      "authority": "NASA Goddard Institute for Space Studies \u2014 GISTEMP v4 Surface Temperature Analysis",
+      "license": "U.S. Public Domain (NASA Earth Science Division; Lenssen et al. 2024)",
+      "snapshot_utc": "2026-12-04T00:00:00Z",
+      "freshness_policy_hours": 720
+    },
+    {
+      "source_id": "WORLD_BANK_WDI",
+      "authority": "World Bank Open Data \u2014 World Development Indicators (Data360 / WDI)",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "snapshot_utc": "2026-12-04T00:00:00Z",
+      "freshness_policy_hours": 2160
+    }
+  ],
+  "gistemp_annual_anomaly_c": [
+    {
+      "year": 1880,
+      "anomaly_c": -0.16,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 1900,
+      "anomaly_c": -0.08,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 1920,
+      "anomaly_c": -0.27,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 1940,
+      "anomaly_c": 0.13,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 1960,
+      "anomaly_c": -0.03,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 1980,
+      "anomaly_c": 0.26,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 2000,
+      "anomaly_c": 0.39,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 2016,
+      "anomaly_c": 1.02,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 2020,
+      "anomaly_c": 1.02,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 2021,
+      "anomaly_c": 0.85,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 2022,
+      "anomaly_c": 0.89,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 2023,
+      "anomaly_c": 1.17,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 2024,
+      "anomaly_c": 1.28,
+      "baseline": "1951-1980"
+    },
+    {
+      "year": 2025,
+      "anomaly_c": 1.19,
+      "baseline": "1951-1980"
+    }
+  ],
+  "world_bank_global_benchmarks_2023": {
+    "access_to_electricity_pct": 91.6,
+    "internet_users_pct": 69.2,
+    "primary_completion_female_pct": 87.0,
+    "poverty_3usd_2021ppp_pct": 11.0,
+    "co2_emissions_excl_lulucf_mt": 39113,
+    "source": "World Bank Open Data WDI (CC BY 4.0)"
+  },
+  "layers": {
+    "geography": {
+      "id": "geography",
+      "label": "Geography & Relief",
+      "color": "#4CC9F0",
+      "source": "NATURAL_EARTH",
+      "features": [
+        {
+          "id": "GEO-01",
+          "name": "Mount Everest (Sagarmatha)",
+          "lat": 27.9881,
+          "lon": 86.925,
+          "year": -50000,
+          "era": "Planetary Relief",
+          "metric": "8,849 m Summit",
+          "summary": "Highest continental collision peak along the Himalaya-Tibet uplift zone."
+        },
+        {
+          "id": "GEO-02",
+          "name": "Null Island Geodetic Origin",
+          "lat": 0.0,
+          "lon": 0.0,
+          "year": -50000,
+          "era": "Geodesy",
+          "metric": "0.0000\u00b0N, 0.0000\u00b0E",
+          "summary": "Intersection of the Prime Meridian and Equator in the Gulf of Guinea used for cartographic calibration."
+        },
+        {
+          "id": "GEO-03",
+          "name": "Atacama Arid Plateau (Cerro Paranal)",
+          "lat": -24.6667,
+          "lon": -70.4167,
+          "year": -50000,
+          "era": "Planetary Relief",
+          "metric": "2,635 m Elevation",
+          "summary": "Hyper-arid Pacific coastal cordillera offering ~90% usable astronomical sky nights."
+        },
+        {
+          "id": "GEO-04",
+          "name": "Mauna Loa Shield Summit",
+          "lat": 19.5,
+          "lon": -155.6,
+          "year": -50000,
+          "era": "Volcanic Shield",
+          "metric": "3,397 m Station",
+          "summary": "Mid-Pacific volcanic massif rising from the abyssal plain, hosting continuous atmospheric baseline observation."
+        },
+        {
+          "id": "GEO-05",
+          "name": "Spitsbergen Arctic Permafrost",
+          "lat": 78.2358,
+          "lon": 15.4914,
+          "year": -50000,
+          "era": "Cryosphere",
+          "metric": "78.24\u00b0N High Arctic",
+          "summary": "High-latitude glaciated archipelago anchoring polar cryosphere and biodiversity preservation."
+        }
+      ]
+    },
+    "ancient_civilizations": {
+      "id": "ancient_civilizations",
+      "label": "Ancient Civilizations & Sky Instruments",
+      "color": "#F4C430",
+      "source": "UNESCO / PLEIADES / ARCHAEOLOGICAL RECORD",
+      "features": [
+        {
+          "id": "ANC-01",
+          "name": "G\u00f6bekli Tepe Megalithic Enclosures",
+          "lat": 37.2231,
+          "lon": 38.9224,
+          "year": -9500,
+          "era": "Pre-Pottery Neolithic (c. 9500 BCE)",
+          "metric": "Oldest Monumental Sanctuary",
+          "summary": "Circular T-pillar limestone enclosures in Southeastern Anatolia raised six millennia before writing."
+        },
+        {
+          "id": "ANC-02",
+          "name": "Varna Chalcolithic Necropolis & Provadia-Solnitsata Hearth",
+          "lat": 43.2131,
+          "lon": 27.8644,
+          "year": -4569,
+          "era": "Chalcolithic (c. 4569\u20134340 BCE)",
+          "metric": "Oldest Worked Gold on Earth",
+          "summary": "Prehistoric Black Sea goldsmithing and salt-minting civilization alongside Provadia-Solnitsata."
+        },
+        {
+          "id": "ANC-03",
+          "name": "Stonehenge Solstice Sarsen Ring",
+          "lat": 51.1789,
+          "lon": -1.8261,
+          "year": -3000,
+          "era": "Neolithic\u2013Bronze Age (c. 3000 BCE)",
+          "metric": "Solstice Azimuth Axis",
+          "summary": "Mortise-and-tenon sarsen lintel ring aligned to summer solstice sunrise and winter solstice sunset."
+        },
+        {
+          "id": "ANC-04",
+          "name": "Ziggurat & Royal Precinct of Ur",
+          "lat": 30.9575,
+          "lon": 46.1018,
+          "year": -2900,
+          "era": "Early Dynastic Sumer (c. 2900 BCE)",
+          "metric": "Lunar-Stellar Sky Ziggurat",
+          "summary": "Mesopotamian urban center pioneering sexagesimal sky reckoning and cuneiform Ephemerides."
+        },
+        {
+          "id": "ANC-05",
+          "name": "Mohenjo-daro Citadel",
+          "lat": 27.3292,
+          "lon": 68.1389,
+          "year": -2500,
+          "era": "Mature Harappan (c. 2500 BCE)",
+          "metric": "Cardinal Grid Metrology",
+          "summary": "Indus Valley metropolis engineered with standardized weights, fired-brick hydraulics, and cardinal streets."
+        },
+        {
+          "id": "ANC-06",
+          "name": "Great Pyramid of Giza",
+          "lat": 29.9792,
+          "lon": 31.1342,
+          "year": -2560,
+          "era": "Old Kingdom Egypt (c. 2560 BCE)",
+          "metric": "True North Alignment < 4'",
+          "summary": "Monumental Old Kingdom meridian-aligned limestone architecture on the Giza plateau."
+        },
+        {
+          "id": "ANC-07",
+          "name": "Persepolis Terrace",
+          "lat": 29.935,
+          "lon": 52.89,
+          "year": -515,
+          "era": "Achaemenid (c. 515 BCE)",
+          "metric": "Equinox Bas-Relief Calendar",
+          "summary": "Ceremonial stone terrace encoding vernal equinox astronomy and imperial road networks."
+        },
+        {
+          "id": "ANC-08",
+          "name": "Antikythera Mechanism Recovery Site",
+          "lat": 35.869,
+          "lon": 23.308,
+          "year": -150,
+          "era": "Hellenistic (c. 2nd Century BCE)",
+          "metric": "Bronze Geared Analogue Orrery",
+          "summary": "Hellenistic geared bronze astronomical computer predicting eclipses, lunar anomalies, and Olympiad cycles."
+        },
+        {
+          "id": "ANC-09",
+          "name": "El Caracol Observatory, Chich\u00e9n Itz\u00e1",
+          "lat": 20.6843,
+          "lon": -88.5678,
+          "year": 900,
+          "era": "Terminal Classic Maya (c. 900 CE)",
+          "metric": "Venus & Equinox Sightlines",
+          "summary": "Circular Maya astronomical tower calibrated to Venus extremes and solar equinoxes."
+        },
+        {
+          "id": "ANC-10",
+          "name": "Machu Picchu Intihuatana",
+          "lat": -13.1633,
+          "lon": -72.5456,
+          "year": 1450,
+          "era": "Inca Horizon Astronomy (c. 1450 CE)",
+          "metric": "Andean Solar Hitching Stone",
+          "summary": "High-Andean granite sanctuary tracking solar zenith passages and agricultural solstices."
+        }
+      ]
+    },
+    "history": {
+      "id": "history",
+      "label": "Historical Sky & Development",
+      "color": "#C77DFF",
+      "source": "WORLD_BANK_WDI",
+      "features": [
+        {
+          "id": "HIS-01",
+          "name": "Babylonian Astronomical Diaries Locus",
+          "lat": 32.5364,
+          "lon": 44.42,
+          "year": -750,
+          "era": "Neo-Babylonian (c. 750 BCE)",
+          "metric": "7-Century Sky Ledger",
+          "summary": "Continuous nightly cuneiform records of planetary synodic periods and eclipses."
+        },
+        {
+          "id": "HIS-02",
+          "name": "Alexandria Meridian & Library Locus",
+          "lat": 31.2,
+          "lon": 29.9187,
+          "year": -240,
+          "era": "Hellenistic Science (c. 240 BCE)",
+          "metric": "Eratosthenes Earth Arc",
+          "summary": "Northern anchor of Eratosthenes' solar shadow measurement of Earth's circumference."
+        },
+        {
+          "id": "HIS-03",
+          "name": "Ulugh Beg Observatory, Samarkand",
+          "lat": 39.6747,
+          "lon": 67.0056,
+          "year": 1428,
+          "era": "Timurid Renaissance (1428 CE)",
+          "metric": "40 m Fakhri Sextant",
+          "summary": "Monumental meridian arc producing the Zij-i Sultani star catalogue of 1,018 stars."
+        },
+        {
+          "id": "HIS-04",
+          "name": "Jantar Mantar Masonry Instruments, Jaipur",
+          "lat": 26.9247,
+          "lon": 75.8244,
+          "year": 1734,
+          "era": "Early Modern Astronomy (1728\u20131734 CE)",
+          "metric": "Horizon, Equatorial & Ecliptic",
+          "summary": "Stone-and-marble celestial coordinate instruments measuring solar altitude and ecliptic longitude."
+        },
+        {
+          "id": "HIS-05",
+          "name": "Global Development & Digital Benchmark (WDI)",
+          "lat": 38.8978,
+          "lon": -77.0367,
+          "year": 2023,
+          "era": "Modern Statistical Era (2023 WDI)",
+          "metric": "91.6% Electricity \u00b7 69.2% Internet",
+          "summary": "World Bank CC BY 4.0 global human development baseline across 177+ mapped economies."
+        }
+      ]
+    },
+    "science": {
+      "id": "science",
+      "label": "Science & Deep Research",
+      "color": "#06D6A0",
+      "source": "CERN / ESO / SCRIPPS / NORDGEN",
+      "features": [
+        {
+          "id": "SCI-01",
+          "name": "CERN Meyrin Particle & Data Gateway",
+          "lat": 46.2331,
+          "lon": 6.0557,
+          "year": 1954,
+          "era": "High-Energy Physics (1954\u20132026)",
+          "metric": "27 km LHC Ring \u00b7 Web Birthplace",
+          "summary": "European Organization for Nuclear Research straddling the Franco-Swiss border near Geneva."
+        },
+        {
+          "id": "SCI-02",
+          "name": "Mauna Loa Atmospheric Baseline Station",
+          "lat": 19.5,
+          "lon": -155.6,
+          "year": 1958,
+          "era": "Earth System Science (1958\u20132026)",
+          "metric": "3,397 m CO2 & O2/N2 Record",
+          "summary": "Continuous high-altitude atmospheric trace-gas observatory on Hawaii Island."
+        },
+        {
+          "id": "SCI-03",
+          "name": "ESO Paranal Very Large Telescope",
+          "lat": -24.6667,
+          "lon": -70.4167,
+          "year": 1998,
+          "era": "Adaptive Optics Interferometry",
+          "metric": "0.72\" Median Seeing \u00b7 2,635 m",
+          "summary": "Southern-hemisphere optical/infrared interferometer array in Chile's Atacama Desert."
+        },
+        {
+          "id": "SCI-04",
+          "name": "Svalbard Global Seed Vault",
+          "lat": 78.2358,
+          "lon": 15.4914,
+          "year": 2008,
+          "era": "Biosphere Preservation (2008\u20132026)",
+          "metric": "130 m Elevation Permafrost Vault",
+          "summary": "Subterranean Arctic safeguard preserving duplicate global crop diversity in Spitsbergen."
+        }
+      ]
+    },
+    "earthquakes": {
+      "id": "earthquakes",
+      "label": "USGS Megathrust & Seismicity",
+      "color": "#FF595E",
+      "source": "USGS_COMCAT",
+      "features": [
+        {
+          "id": "EQ-01",
+          "name": "1906 Off the Coast of Ecuador-Colombia",
+          "lat": 1.0,
+          "lon": -81.5,
+          "year": 1906,
+          "era": "1906-01-31 UTC",
+          "mag": 8.8,
+          "metric": "Mw 8.8 Subduction",
+          "summary": "USGS historical megathrust rupture along the Nazca\u2013South America plate boundary."
+        },
+        {
+          "id": "EQ-02",
+          "name": "1950 Assam\u2013Tibet Continental Collision",
+          "lat": 28.5,
+          "lon": 96.5,
+          "year": 1950,
+          "era": "1950-08-15 UTC",
+          "mag": 8.6,
+          "metric": "Mw 8.6 Intracontinental",
+          "summary": "Largest recorded continental collision earthquake in the eastern Himalayan syntaxis."
+        },
+        {
+          "id": "EQ-03",
+          "name": "1952 Severo-Kurilsk Kamchatka",
+          "lat": 52.76,
+          "lon": 160.06,
+          "year": 1952,
+          "era": "1952-11-04 UTC",
+          "mag": 9.0,
+          "metric": "Mw 9.0 Kuril-Kamchatka",
+          "summary": "Great subduction zone rupture along the Pacific-Okhotsk trench."
+        },
+        {
+          "id": "EQ-04",
+          "name": "1957 Andreanof Islands, Alaska",
+          "lat": 51.56,
+          "lon": -175.39,
+          "year": 1957,
+          "era": "1957-03-09 UTC",
+          "mag": 9.1,
+          "metric": "Mw 9.1 Aleutian Arc",
+          "summary": "Aleutian megathrust event recorded across circum-Pacific tide and seismic stations."
+        },
+        {
+          "id": "EQ-05",
+          "name": "1960 Valdivia, Chile (Largest Recorded)",
+          "lat": -38.24,
+          "lon": -73.05,
+          "year": 1960,
+          "era": "1960-05-22 UTC",
+          "mag": 9.5,
+          "metric": "Mw 9.5 Peak Instrumental",
+          "summary": "Largest earthquake in the USGS instrumental catalog, rupturing ~1,000 km of the Nazca trench."
+        },
+        {
+          "id": "EQ-06",
+          "name": "1964 Prince William Sound, Alaska",
+          "lat": 61.02,
+          "lon": -147.65,
+          "year": 1964,
+          "era": "1964-03-28 UTC",
+          "mag": 9.2,
+          "metric": "Mw 9.2 Aleutian Megathrust",
+          "summary": "Second-largest recorded earthquake, confirming elastic rebound at subduction zones."
+        },
+        {
+          "id": "EQ-07",
+          "name": "2004 Sumatra\u2013Andaman Megathrust",
+          "lat": 3.3,
+          "lon": 95.78,
+          "year": 2004,
+          "era": "2004-12-26 UTC",
+          "mag": 9.1,
+          "metric": "Mw 9.1 Sunda Trench",
+          "summary": "1,300 km Sunda megathrust rupture between the India and Burma plates."
+        },
+        {
+          "id": "EQ-08",
+          "name": "2011 Great T\u014dhoku, Japan",
+          "lat": 38.297,
+          "lon": 142.373,
+          "year": 2011,
+          "era": "2011-03-11 05:46:24 UTC",
+          "mag": 9.1,
+          "metric": "Mww 9.1 \u00b7 29.0 km Depth",
+          "summary": "USGS official M9.1 Japan Trench subduction earthquake east of Honshu."
+        },
+        {
+          "id": "EQ-09",
+          "name": "2025 Kamchatka Peninsula, Russia",
+          "lat": 52.495,
+          "lon": 160.24,
+          "year": 2025,
+          "era": "2025-07-29 23:24:52 UTC",
+          "mag": 8.8,
+          "metric": "Mww 8.8 \u00b7 35.0 km Depth",
+          "summary": "Shallow reverse faulting along the Pacific-North America plate boundary (~80 mm/yr convergence)."
+        }
+      ]
+    },
+    "environmental_change": {
+      "id": "environmental_change",
+      "label": "NASA Climate & Environmental Change",
+      "color": "#FF9F1C",
+      "source": "NASA_GISTEMP_V4",
+      "features": [
+        {
+          "id": "ENV-01",
+          "name": "High Arctic Amplification Zone (64\u00b0N\u201390\u00b0N)",
+          "lat": 78.0,
+          "lon": 15.0,
+          "year": 2024,
+          "era": "NASA GISTEMP v4 Zonal Band",
+          "metric": "Fastest Zonal Warming Band",
+          "summary": "Polar sea-ice albedo feedback driving multi-degree surface anomalies above 1951\u20131980 baseline."
+        },
+        {
+          "id": "ENV-02",
+          "name": "NASA GISS Global Anomaly Reference (2024 Peak)",
+          "lat": 40.805,
+          "lon": -73.965,
+          "year": 2024,
+          "era": "GISTEMP v4 1880\u20132025 Series",
+          "metric": "+1.28\u00b0C (1951\u201380) \u00b7 +1.47\u00b0C (1850\u20131900)",
+          "summary": "2024 ranked warmest year in NASA's 146-year record following 15 consecutive monthly records."
+        },
+        {
+          "id": "ENV-03",
+          "name": "Equatorial Pacific ENSO Thermal Corridor",
+          "lat": 0.0,
+          "lon": -140.0,
+          "year": 2024,
+          "era": "2023\u20132024 El Ni\u00f1o Coupling",
+          "metric": "2025 Anomaly +1.19\u00b0C (GISTEMP)",
+          "summary": "Coupled ocean-atmosphere heat exchange modulating interannual global surface anomalies."
+        },
+        {
+          "id": "ENV-04",
+          "name": "Global Carbon Emissions & Energy Transition",
+          "lat": 50.85,
+          "lon": 4.35,
+          "year": 2023,
+          "era": "World Bank WDI Planet Profile",
+          "metric": "39,113 Mt CO2e (2023 excl. LULUCF)",
+          "summary": "Global greenhouse emissions tracked alongside 91.6% electricity access in WDI Data360."
+        }
+      ]
+    }
+  }
+}

@@ -1635,6 +1635,149 @@
       }, 200, mode));
     }
 
+    // 22. File 237 (PROVADIA v18.0) — Mesh Nervous System, Runners, Combinations, Film Agent, Blockchain News/Contracts22 & W13 (zero-404 offline fallbacks)
+    if (method === 'GET' && (p === '/api/mesh/status' || p === '/api/v18/nervous-system/status')) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        status: 'OFFLINE_FALLBACK',
+        platformAgentsCount: 5,
+        runnersCount: 6,
+        filmAgentOnline: true,
+        combinationsCount: 3,
+        zeroNewSpending: true,
+      }, 200, mode));
+    }
+    if (method === 'GET' && (p === '/api/v18/agents/platform' || p === '/api/mesh/agents')) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        agents: [
+          { id: 'AGENT_PLATFORM_GITHUB', name: 'GitHub Agent', role: 'Research Librarian', state: 'OFFLINE_PREVIEW' },
+          { id: 'AGENT_PLATFORM_OLLAMA', name: 'Ollama Agent', role: 'Bench Keeper ($22 baseline / $5 alert)', state: 'OFFLINE_PREVIEW' },
+          { id: 'AGENT_PLATFORM_OPENROUTER', name: 'OpenRouter Agent', role: 'Free-Model Rotator ($0 guard)', state: 'OFFLINE_PREVIEW' },
+          { id: 'AGENT_PLATFORM_HUGGINGFACE', name: 'Hugging Face Agent', role: 'Second Rotator', state: 'OFFLINE_PREVIEW' },
+          { id: 'AGENT_PLATFORM_NVIDIA', name: 'NVIDIA Agent', role: 'NIM Key Agent', state: 'OFFLINE_PREVIEW' },
+        ],
+      }, 200, mode));
+    }
+    if (method === 'GET' && (p === '/api/v18/models/registry' || p === '/api/mesh/registry')) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        status: 'AWAITING_LIVE_VPS_REGISTRY',
+        totalModels: 0,
+        models: [],
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/mesh/runners') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        runners: [
+          { id: 'runner-openclaw', name: 'OpenClaw', role: 'Ollama Hosted Runner', state: 'STANDBY' },
+          { id: 'runner-hermes', name: 'Hermes', role: 'Multi-Brain Dispatch Runner', state: 'STANDBY' },
+          { id: 'runner-claude-code', name: 'Claude Code', role: 'Architecture & Audit Runner', state: 'STANDBY' },
+          { id: 'runner-opencode', name: 'OpenCode', role: 'Engineering & Build Runner', state: 'STANDBY' },
+          { id: 'runner-codex', name: 'Codex', role: 'Verification & Diff Runner', state: 'STANDBY' },
+          { id: 'runner-pi-agent', name: 'Pi Agent', role: 'Telemetry & Sensor Runner', state: 'STANDBY' },
+          { id: 'film-agent', name: 'Film Agent', role: 'Globe Film + Solnik Reactions', state: 'STANDBY' },
+        ],
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/mesh/combinations') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        combinations: [
+          { id: 'combo-hermes-deepseek', name: 'Hermes + DeepSeek', runner: 'runner-hermes', model: 'deepseek', state: 'STANDBY' },
+          { id: 'combo-hermes-kimi', name: 'Hermes + Kimi', runner: 'runner-hermes', model: 'kimi', state: 'STANDBY' },
+          { id: 'combo-pi-agent-deepseek-v4', name: 'Pi Agent + DeepSeek V4', runner: 'runner-pi-agent', model: 'deepseek-v4', state: 'STANDBY' },
+        ],
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/mesh/combination') {
+      var rId = String((body && (body.runnerId || body.runner)) || 'runner-hermes');
+      var mBrain = String((body && (body.modelBrain || body.model)) || 'deepseek');
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        combination: { id: 'combo-' + rId + '-' + mBrain, name: rId + ' + ' + mBrain, runner: rId, model: mBrain, state: 'LOCAL_PREVIEW' },
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/mesh/call') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        caller: String((body && body.caller) || 'citizen'),
+        target: String((body && body.target) || 'mesh'),
+        need: String((body && body.need) || ''),
+        answer: 'Awaiting live PROVADIA VPS mesh API (api.provadiacoin.com) — zero paid calls executed.',
+        evidence: { transport: mode, zeroNewSpending: true },
+        cost: '$0.00',
+        loggedAtUtc: new Date().toISOString(),
+      }, 200, mode));
+    }
+    if (method === 'GET' && (p === '/api/blockchain/news' || p === '/api/v18/news/blockchain')) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        status: 'UNAVAILABLE',
+        mode: mode,
+        items: [],
+        note: 'Live public blockchain news feeds require api.provadiacoin.com; zero fake news synthesized.',
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/blockchain/media') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        items: [
+          { id: 'globe-film', title: 'Eye of Eternity — Ancient to Now', url: 'https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4', kind: 'FOUNDER_FILM' },
+        ],
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/chain/contracts22') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        status: 'AWAITING_LIVE_CHAIN_777111',
+        chainId: 777111,
+        contracts: [],
+        mode: mode,
+      }, 200, mode));
+    }
+    if (method === 'GET' && (p === '/api/film/status' || p === '/api/film/drafts')) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        filmUrl: 'https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4',
+        ownerApprovalRequired: true,
+        drafts: [],
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/v8_1/services/W13') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        worldCode: 'W13',
+        canonicalName: 'Social Media Universe',
+        screenUrl: '/w13_social_universe.html',
+        cardsCount: 7,
+        ownerApprovalRequired: true,
+      }, 200, mode));
+    }
+
     // Catch-all: NEVER return 404 or 503 on /api/* — always return honest HTTP 200 labeled fallback
     return Promise.resolve(respond({
       ok: false,

@@ -3,1496 +3,456 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#06111c" />
+<meta name="theme-color" content="#04080f" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<title>PROVADIA Sovereign Wallet — Chain 777111 (PRV) &amp; Solana Mainnet (Read-Only)</title>
+<title>PROVADIA — Non-Custodial Dual-Chain Wallet (Chain 777111 &amp; Solana Mainnet)</title>
+<link rel="stylesheet" href="/css/provadia_screens_v18.css" />
 <style>
-  :root {
-    --bg: #050c15;
-    --bg2: #0a1828;
-    --card: rgba(11, 26, 42, 0.94);
-    --card-alt: rgba(14, 22, 34, 0.96);
-    --bronze: #a97c3e;
-    --gold: #f0c975;
-    --gold-dim: rgba(240, 201, 117, 0.34);
-    --cyan: #54ecff;
-    --cyan-dim: rgba(84, 236, 255, 0.32);
-    --mint: #5ceab8;
-    --amber: #ffb86c;
-    --danger: #ff6b7a;
-    --ink: #f3f8ff;
-    --muted: #9bc0d9;
+  .w-wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 56px; }
+  .w-hero {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding: 20px 24px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(16, 28, 44, 0.95), rgba(7, 14, 24, 0.96));
+    border: 1px solid rgba(226, 188, 107, 0.44);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.55); margin-bottom: 16px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background:
-      radial-gradient(circle at 18% 0%, rgba(240, 201, 117, 0.12) 0%, transparent 44%),
-      radial-gradient(circle at 86% 10%, rgba(84, 236, 255, 0.11) 0%, transparent 48%),
-      linear-gradient(180deg, #0b1b2e 0%, #050c15 62%, #03070e 100%);
-    color: var(--ink);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    min-height: 100vh;
-    padding: 18px 16px 40px;
-    line-height: 1.48;
+  .w-brand { display: flex; align-items: center; gap: 16px; }
+  .w-coin-badge {
+    width: 66px; height: 66px; border-radius: 50%; position: relative; flex-shrink: 0;
+    border: 2px solid #e2bc6b; box-shadow: 0 0 24px rgba(226,188,107,0.34); overflow: hidden; background: #07101c;
   }
-  .wrap { max-width: 1240px; margin: 0 auto; }
-
-  /* Header */
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 18px 20px;
-    background: linear-gradient(135deg, rgba(14, 30, 48, 0.95), rgba(8, 17, 29, 0.96));
-    border: 1px solid var(--gold-dim);
-    border-radius: 10px;
-    margin-bottom: 16px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  .w-coin-badge img { width: 100%; height: 100%; object-fit: cover; }
+  .w-coin-tag {
+    position: absolute; bottom: 2px; left: 0; right: 0; text-align: center;
+    font-size: 7px; font-weight: 800; letter-spacing: 0.1em; color: #04080f;
+    background: linear-gradient(90deg, #e2bc6b, #f8dea0); padding: 1px 0;
   }
-  .brand-title {
-    color: var(--gold);
-    font-size: 21px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-  .brand-sub { color: var(--muted); font-size: 12px; margin-top: 5px; max-width: 680px; }
-  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .w-hero h1 { font-family: var(--prv-font-display, Georgia, serif); color: #f8dea0; font-size: 22px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0; }
+  .w-hero p { color: #a9c4da; font-size: 13px; margin: 4px 0 0; max-width: 740px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
   .pill {
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--mint);
-    color: var(--mint);
-    background: rgba(92, 234, 184, 0.08);
-    font-weight: 600;
+    font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px;
+    border-radius: 999px; border: 1px solid #5ceab8; color: #5ceab8; background: rgba(92,234,184,0.08); font-weight: 700;
   }
-  .pill.gold { border-color: var(--gold); color: var(--gold); background: rgba(240, 201, 117, 0.09); }
-  .pill.cyan { border-color: var(--cyan); color: var(--cyan); background: rgba(84, 236, 255, 0.08); }
-  .pill.warn { border-color: var(--amber); color: var(--amber); background: rgba(255, 184, 108, 0.09); }
-  .pill.danger { border-color: var(--danger); color: var(--danger); background: rgba(255, 107, 122, 0.1); }
+  .pill.gold { border-color: #e2bc6b; color: #f8dea0; background: rgba(226,188,107,0.1); }
+  .pill.cyan { border-color: #54ecff; color: #54ecff; background: rgba(84,236,255,0.08); }
+  .pill.warn { border-color: #ffbe5c; color: #ffbe5c; background: rgba(255,190,92,0.1); }
 
-  .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .btn {
-    background: rgba(7, 19, 32, 0.96);
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    padding: 9px 13px;
-    font-size: 11px;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border-radius: 5px;
-    font-weight: 700;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; border: 1px solid #e2bc6b; background: rgba(8,16,28,0.94); color: #f8dea0;
+    transition: all 0.16s ease;
   }
-  .btn:hover { background: var(--gold); color: #050c15; }
-  .btn.cyan { border-color: var(--cyan); color: var(--cyan); }
-  .btn.cyan:hover { background: var(--cyan); color: #050c15; }
-  .btn.mint { border-color: var(--mint); color: var(--mint); }
-  .btn.mint:hover { background: var(--mint); color: #050c15; }
-  .btn.danger { border-color: var(--danger); color: var(--danger); }
-  .btn.danger:hover { background: var(--danger); color: #050c15; }
+  .btn:hover { background: #e2bc6b; color: #04080f; }
+  .btn.cyan { border-color: #54ecff; color: #54ecff; }
+  .btn.cyan:hover { background: #54ecff; color: #04080f; }
+  .btn.mint { border-color: #5ceab8; color: #5ceab8; }
+  .btn.mint:hover { background: #5ceab8; color: #04080f; }
   .btn.sm { padding: 6px 10px; font-size: 10px; }
-  .btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
-  /* Two-World Layout Banner */
-  .status-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
+  .surfer-ribbon {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
+    background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px; margin-bottom: 18px;
   }
-  .stat-box {
-    background: var(--card);
-    border: 1px solid rgba(240, 201, 117, 0.24);
-    border-radius: 7px;
-    padding: 11px 14px;
+  .surfer-step {
+    background: rgba(11, 22, 36, 0.9); border: 1px solid rgba(226,188,107,0.3); color: #a9c4da;
+    padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
   }
-  .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
-  .stat-val { font-size: 15px; font-weight: 700; color: var(--gold); margin-top: 3px; word-break: break-all; }
-  .stat-val.cyan { color: var(--cyan); }
-  .stat-val.mint { color: var(--mint); }
+  .surfer-step.active { border-color: #54ecff; color: #04080f; background: #54ecff; }
+  .surfer-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .surfer-hint { margin-left: auto; font-size: 12px; color: #f8dea0; }
 
-  /* Section Dividers */
-  .world-section {
-    border: 1px solid var(--gold-dim);
-    border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 20px;
-    background: rgba(8, 19, 31, 0.78);
+  /* Unified House Balances Strip */
+  .bal-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .bal-card {
+    background: rgba(11, 20, 33, 0.92); border: 1px solid rgba(226,188,107,0.3); border-radius: 11px; padding: 13px 15px;
   }
-  .world-section.solana-world {
-    border-color: var(--cyan-dim);
-    background: rgba(7, 20, 32, 0.78);
-  }
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-bottom: 12px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid rgba(240, 201, 117, 0.2);
-  }
-  .section-head h2 {
-    font-size: 15px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-  .solana-world .section-head h2 { color: var(--cyan); }
+  .bal-card.sol { border-color: rgba(84,236,255,0.34); }
+  .bal-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: #7fa2bd; }
+  .bal-val { font-size: 19px; font-weight: 700; color: #f8dea0; margin-top: 4px; word-break: break-word; }
+  .bal-val.cyan { color: #54ecff; }
+  .bal-val.mint { color: #5ceab8; }
+  .bal-sub { font-size: 11px; color: #9bc0d9; margin-top: 3px; }
 
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-  .card {
-    background: var(--card);
-    border: 1px solid rgba(240, 201, 117, 0.28);
-    border-radius: 8px;
-    padding: 15px;
+  .panel {
+    background: rgba(9, 18, 30, 0.9); border: 1px solid rgba(226,188,107,0.34); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 20px; transition: box-shadow 0.25s, border-color 0.25s;
   }
-  .solana-world .card { border-color: rgba(84, 236, 255, 0.28); }
-  .card h3 {
-    font-size: 12px;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+  .panel.solana-panel { border-color: rgba(84,236,255,0.34); }
+  .panel.surfer-focus { border-color: #54ecff; box-shadow: 0 0 32px rgba(84,236,255,0.24); }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(226,188,107,0.2);
   }
-  .solana-world .card h3 { color: var(--cyan); }
+  .panel-head h2 { font-family: var(--prv-font-display, Georgia, serif); font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; color: #f8dea0; margin: 0; }
+  .solana-panel .panel-head h2 { color: #54ecff; }
 
-  .kv { font-size: 12px; margin: 6px 0; word-break: break-all; color: var(--ink); }
-  .kv strong { color: var(--cyan); }
-  .kv code {
-    background: rgba(4, 10, 18, 0.85);
-    border: 1px solid rgba(240, 201, 117, 0.22);
-    padding: 1px 5px;
-    border-radius: 3px;
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 11px;
-    color: var(--gold);
-  }
-  .big-balance { font-size: 23px; font-weight: 700; color: var(--gold); margin: 4px 0 8px; }
-  .sub-balance { font-size: 14px; font-weight: 600; color: var(--mint); margin-bottom: 8px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .sub-card { background: rgba(5, 12, 22, 0.92); border: 1px solid rgba(226,188,107,0.22); border-radius: 10px; padding: 15px; }
+  .solana-panel .sub-card { border-color: rgba(84,236,255,0.25); }
+  .kv { font-size: 12.5px; margin: 6px 0; color: #dcebf7; word-break: break-all; }
+  .kv strong { color: #54ecff; }
+  .kv code { background: #030810; border: 1px solid rgba(226,188,107,0.25); padding: 1px 6px; border-radius: 4px; color: #f8dea0; font-size: 11px; }
 
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
-  .field { margin-top: 9px; }
-  .field label {
-    display: block;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-bottom: 4px;
+  .field { margin-top: 10px; }
+  .field label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #9bc0d9; margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; background: #040b14; border: 1px solid rgba(84,236,255,0.4); color: #edf6ff;
+    padding: 9px 11px; border-radius: 6px; font-size: 12.5px;
   }
-  input, select, textarea {
-    width: 100%;
-    background: #040d17;
-    border: 1px solid rgba(84, 236, 255, 0.36);
-    color: var(--ink);
-    padding: 8px 10px;
-    border-radius: 5px;
-    font-size: 12px;
-    font-family: inherit;
-  }
-  textarea { min-height: 62px; resize: vertical; font-family: Consolas, monospace; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-
-  .warn-box {
-    background: rgba(255, 184, 108, 0.1);
-    border: 1px solid rgba(255, 184, 108, 0.45);
-    color: #ffd9a8;
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-size: 11.5px;
-    margin: 9px 0;
-  }
-  .danger-box {
-    background: rgba(255, 107, 122, 0.12);
-    border: 1px solid rgba(255, 107, 122, 0.52);
-    color: #ffc2c8;
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-size: 11.5px;
-    margin: 9px 0;
-  }
-  .ok-box {
-    background: rgba(92, 234, 184, 0.1);
-    border: 1px solid rgba(92, 234, 184, 0.44);
-    color: #baf7e2;
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-size: 11.5px;
-    margin: 9px 0;
+  .law-box {
+    background: rgba(92, 234, 184, 0.08); border: 1px solid rgba(92, 234, 184, 0.36);
+    border-radius: 8px; padding: 12px 14px; font-size: 12px; color: #c7f7e7; line-height: 1.5;
   }
   pre.log {
-    background: #040b14;
-    border: 1px solid rgba(92, 234, 184, 0.28);
-    padding: 10px 12px;
-    border-radius: 6px;
-    color: var(--mint);
-    font-size: 11px;
-    font-family: Consolas, 'Courier New', monospace;
-    white-space: pre-wrap;
-    word-break: break-word;
-    margin-top: 10px;
-    max-height: 220px;
-    overflow-y: auto;
-  }
-
-  .seed-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .seed-word {
-    background: #040b14;
-    border: 1px solid var(--gold-dim);
-    border-radius: 4px;
-    padding: 5px 7px;
-    font-family: Consolas, monospace;
-    font-size: 11px;
-    color: var(--gold);
-  }
-  .seed-word span { color: var(--muted); margin-right: 4px; font-size: 10px; }
-
-  .nft-media {
-    display: grid;
-    grid-template-columns: 140px 1fr;
-    gap: 12px;
-    align-items: start;
-    margin-top: 8px;
-  }
-  .nft-cover {
-    width: 140px;
-    height: 140px;
-    object-fit: cover;
-    border-radius: 7px;
-    border: 1px solid var(--gold-dim);
-    background: #040b14;
-  }
-  .nft-video {
-    width: 100%;
-    max-height: 210px;
-    border-radius: 7px;
-    border: 1px solid var(--cyan-dim);
-    background: #000;
-    margin-top: 10px;
-  }
-  .identicon-wrap { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-  canvas#addr-badge {
-    width: 64px;
-    height: 64px;
-    border-radius: 6px;
-    border: 1px solid var(--gold-dim);
-    background: #040b14;
-    flex-shrink: 0;
-  }
-  .contracts-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .contract-item {
-    background: #040b14;
-    border: 1px solid rgba(240, 201, 117, 0.16);
-    border-radius: 5px;
-    padding: 6px 8px;
-    font-size: 11px;
-  }
-  .contract-item b { color: var(--gold); display: block; font-size: 10.5px; }
-  .contract-item code { font-size: 10px; color: var(--cyan); word-break: break-all; }
-
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 22px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(240, 201, 117, 0.16);
-  }
-
-  @media (max-width: 600px) {
-    body { padding: 12px 10px 32px; }
-    header { padding: 14px; }
-    .brand-title { font-size: 16px; }
-    .world-section { padding: 12px; }
-    .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    .nft-media { grid-template-columns: 1fr; }
-    .nft-cover { width: 100%; height: 180px; }
-    .seed-grid { grid-template-columns: repeat(2, 1fr); }
+    margin-top: 10px; background: #030810; border: 1px solid rgba(92,234,184,0.3); border-radius: 7px;
+    padding: 10px 12px; color: #5ceab8; font-size: 11.5px; font-family: var(--prv-font-mono, Consolas, monospace);
+    white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow-y: auto;
   }
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div>
-      <div class="brand-title" style="display:flex;align-items:center;gap:10px;"><img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Logo" width="36" height="36" style="border-radius:50%;border:1px solid rgba(240,201,117,0.85);object-fit:cover;flex-shrink:0;" /><span>PROVADIA Sovereign Wallet</span></div>
-      <div class="brand-sub">
-        Standalone Non-Custodial Two-World Wallet (File 173 · File 174 · File 190) —
-        <strong>Our Chain 777111 (PRV)</strong> first, <strong>Solana Mainnet (PROVADIA Coin &amp; Living Coin NFT)</strong> read-only beside it. Never blended.
+<body class="prv-screen-body">
+<div id="provadia-screens-nav-root"></div>
+
+<main class="w-wrap">
+  <header class="w-hero">
+    <div class="w-brand">
+      <div class="w-coin-badge">
+        <img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Emblem" />
+        <span class="w-coin-tag">PROVADIA</span>
       </div>
-      <div class="pill-row">
-        <span class="pill">100% Non-Custodial</span>
-        <span class="pill gold">Chain 777111 (0xbdb97)</span>
-        <span class="pill cyan">Solana Mainnet Read-Only</span>
-        <span class="pill warn">Zero Server Key Custody</span>
+      <div>
+        <h1>PROVADIA Sovereign Non-Custodial Wallet</h1>
+        <p>Connect your own EVM Chain 777111 wallet (MetaMask) and Phantom/Solana wallet side by side. View live house balances (PRV, PMUSD, PROVADIA) and step in 1 click to Contracts Buy or Coin Buy.</p>
+        <div class="pill-row">
+          <span class="pill">100% Non-Custodial</span>
+          <span class="pill gold">Zero Seed Phrases Asked</span>
+          <span class="pill cyan">Zero Email Inside Wallet Flow</span>
+          <span class="pill warn">Keys Stay Strictly In Your Extension</span>
+        </div>
       </div>
     </div>
-    <div class="nav-actions">
-      <a class="btn" href="/?door=invest">← Return to PROVADIA City (Invest Door)</a>
-      <a class="btn cyan" href="/explorer.html">Chain 777111 Explorer</a>
-      <a class="btn sm" href="/">29-Town City</a>
+    <div class="btn-row">
+      <a class="btn" href="/contracts_22.html#dex-trade">→ 22 Contracts &amp; DEX Buy</a>
+      <a class="btn cyan" href="/coin.html">→ Buy Solana Coin</a>
+      <a class="btn sm" href="/explorer.html">Chain Explorer</a>
+      <a class="btn sm" href="/?door=invest">← Return to City</a>
     </div>
   </header>
 
-  <div class="status-strip">
-    <div class="stat-box">
-      <div class="stat-label">PROVADIA RPC (777111)</div>
-      <div class="stat-val mint" id="top-rpc-status">Connecting…</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">Live Block / Verified Chain ID</div>
-      <div class="stat-val cyan" id="top-block-info">—</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">Active Wallet Seat</div>
-      <div class="stat-val" id="top-active-account">Not Connected</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">Solana Mainnet Feed (Read-Only)</div>
-      <div class="stat-val cyan" id="top-solana-status">Reading…</div>
-    </div>
-  </div>
+  <div id="surfer-ribbon-host"></div>
 
-  <!-- ========================================================================
-       WORLD 1: OUR OWN CHAIN FIRST — PROVADIA 777111 (PRV)
-       ======================================================================== -->
-  <section class="world-section" aria-label="PROVADIA Chain 777111 Wallet">
-    <div class="section-head">
-      <div>
-        <h2>1. Our Chain First — PROVADIA Sovereign EVM (Chain ID 777111 · PRV)</h2>
-        <div class="brand-sub">Live 24/7 RPC at <code id="rpc-url-label">https://rpc.provadiacoin.com</code> · Sealed Founder Seat: <code>0x5933291c711e2AdB22e0226E1077f7c3554A9796</code> (22/22 Contracts)</div>
-      </div>
-      <div class="row" style="margin-top:0;">
+  <!-- LIVE HOUSE BALANCES STRIP -->
+  <section class="bal-strip" aria-label="Live House Wallet Balances">
+    <div class="bal-card">
+      <div class="bal-label">Chain 777111 · Native PRV</div>
+      <div class="bal-val" id="bal-native-prv">—</div>
+      <div class="bal-sub" id="evm-seat-label">Connect MetaMask</div>
+    </div>
+    <div class="bal-card">
+      <div class="bal-label">Chain 777111 · ERC-20 PRV</div>
+      <div class="bal-val mint" id="bal-erc20-prv">—</div>
+      <div class="bal-sub">0x5FbDB231…0aa3</div>
+    </div>
+    <div class="bal-card">
+      <div class="bal-label">Chain 777111 · PMUSD</div>
+      <div class="bal-val cyan" id="bal-pmusd">—</div>
+      <div class="bal-sub" id="pmusd-sub-addr">0x8e80ff…a493</div>
+    </div>
+    <div class="bal-card sol">
+      <div class="bal-label">Solana Mainnet · PROVADIA</div>
+      <div class="bal-val" id="bal-sol-provadia">—</div>
+      <div class="bal-sub" id="sol-seat-label">Connect Phantom</div>
+    </div>
+    <div class="bal-card sol">
+      <div class="bal-label">Solana Mainnet · SOL</div>
+      <div class="bal-val cyan" id="bal-sol-native">—</div>
+      <div class="bal-sub" id="rpc-live-sub">Checking live networks…</div>
+    </div>
+  </section>
+
+  <!-- WORLD 1: CHAIN 777111 EVM WALLET (METAMASK) -->
+  <section class="panel" id="sec-evm-wallet">
+    <div class="panel-head">
+      <h2>1. PROVADIA Sovereign EVM Wallet (Chain 777111 · 0xbdb97 · PRV &amp; PMUSD)</h2>
+      <div class="btn-row">
         <button class="btn cyan" id="btn-connect-mm" type="button">Connect MetaMask</button>
         <button class="btn" id="btn-add-chain" type="button">+ Add Chain 777111</button>
         <button class="btn sm mint" id="btn-inspect-founder" type="button">Inspect Founder Seat (Read-Only)</button>
       </div>
     </div>
 
-    <!-- File 196: MetaMask Coin Logo Registration Card (PRV + Live Chain-Queried PMUSD) -->
-    <div class="card" id="file196-logo-card" style="margin-bottom:14px;border-color:var(--gold);">
-      <h3>
-        <span>File 196 · Add PROVADIA Coin Logos to MetaMask</span>
-        <span class="pill gold">LIVE CHAIN 777111 TOKEN FACTORY</span>
-      </h3>
-      <div class="kv">
-        Register the official PROVADIA coin emblem (<code>https://provadiacoin.com/icons/provadia-coin-512.png</code>) directly in MetaMask via <code>wallet_watchAsset</code>.
-        PMUSD is queried live from <code>ProvadiaTokenFactory</code> on Chain <code>777111</code> — never hardcoded.
-      </div>
-      <div class="row" style="margin-top:10px;gap:10px;">
-        <button class="btn" id="btn-add-prv-logo" type="button">
-          <img src="/icons/provadia-coin-128.png" alt="PRV Coin Logo" width="20" height="20" style="border-radius:50%;object-fit:cover;" />
-          <span>+ ADD PRV TO METAMASK — WITH COIN LOGO</span>
-        </button>
-        <button class="btn cyan" id="btn-add-pmusd-logo" type="button">
-          <img src="/icons/provadia-coin-128.png" alt="PMUSD Coin Logo" width="20" height="20" style="border-radius:50%;object-fit:cover;" />
-          <span>+ ADD PMUSD TO METAMASK — WITH COIN LOGO</span>
-        </button>
-      </div>
-      <div class="kv" style="margin-top:9px;">
-        <strong>PRV Token:</strong> <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code> &nbsp;·&nbsp;
-        <strong>Live Chain-Queried PMUSD:</strong> <code id="live-pmusd-addr">Querying ProvadiaTokenFactory on 777111…</code>
-      </div>
-      <pre class="log" id="logo-watchasset-log">Ready. Click either Coin Logo button above to call MetaMask wallet_watchAsset with the official PROVADIA coin emblem.</pre>
-    </div>
-
-    <div class="grid-2" style="margin-bottom:14px;">
-      <!-- Balances + Receive -->
-      <div class="card">
-        <h3>Live On-Chain PRV Balances <span class="pill gold" id="bal-mode-badge">AWAITING ADDRESS</span></h3>
-        <div class="kv"><strong>Inspected / Active Address:</strong> <code id="active-addr-display">None selected</code></div>
-        <div class="big-balance" id="native-prv-bal">— Native PRV</div>
-        <div class="sub-balance" id="erc20-prv-bal">— ERC-20 PRV (0x5FbDB231...0aa3)</div>
-        <div class="identicon-wrap">
-          <canvas id="addr-badge" width="64" height="64" aria-label="Address visual sigil"></canvas>
-          <div style="flex:1;">
-            <div class="kv" style="margin-top:0;"><strong>Receive PRV on Chain 777111:</strong> Share ONLY your public <code>0x...</code> address. Never share your seed phrase or private key.</div>
-            <div class="row" style="margin-top:6px;">
-              <button class="btn sm" id="btn-copy-addr" type="button">Copy Address</button>
-              <button class="btn sm cyan" id="btn-refresh-bal" type="button">Refresh Live RPC Balances</button>
-            </div>
-          </div>
+    <div class="grid-2">
+      <!-- Non-Custodial Law + File 196 Coin Logos + Quick Stepping -->
+      <div class="sub-card">
+        <div class="law-box">
+          <strong>ZERO-CUSTODY SOVEREIGNTY LAW:</strong> PROVADIA never holds your private keys, never asks for a 12/24-word recovery seed phrase, and never asks for an email address inside the wallet flow. Every signature happens directly inside your own browser wallet extension.
         </div>
-        <div class="field">
-          <label for="rpc-custom-input">JSON-RPC Endpoint (Default: https://rpc.provadiacoin.com)</label>
-          <div class="row" style="margin-top:0;">
-            <input id="rpc-custom-input" type="text" value="https://rpc.provadiacoin.com" style="flex:1;" />
-            <button class="btn sm" id="btn-apply-rpc" type="button">Use RPC</button>
-          </div>
+        <div class="kv" style="margin-top:10px;"><strong>Active EVM Address:</strong> <code id="active-evm-addr">Not connected</code></div>
+        <div class="kv"><strong>Live RPC:</strong> <code id="rpc-display">https://rpc.provadiacoin.com</code> · <strong>Block:</strong> <span id="live-block-num">—</span></div>
+        <div class="kv"><strong>PRV Token:</strong> <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code></div>
+        <div class="kv"><strong>Live PMUSD:</strong> <code id="live-pmusd-addr">Querying ProvadiaTokenFactory…</code></div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn sm" id="btn-add-prv-logo" type="button">
+            <img src="/icons/provadia-coin-128.png" alt="PRV" width="16" height="16" style="border-radius:50%;" />
+            + Add PRV Coin Logo
+          </button>
+          <button class="btn sm cyan" id="btn-add-pmusd-logo" type="button">
+            <img src="/icons/provadia-coin-128.png" alt="PMUSD" width="16" height="16" style="border-radius:50%;" />
+            + Add PMUSD Coin Logo
+          </button>
+          <button class="btn sm mint" id="btn-copy-evm" type="button">Copy 0x Address</button>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(226,188,107,0.18);">
+          <a class="btn cyan" href="/contracts_22.html#dex-trade">1-Click Step: Swap PRV ↔ PMUSD on DEX →</a>
+          <a class="btn" href="/blockchain.html">View All 22 Contracts &amp; News →</a>
         </div>
       </div>
 
-      <!-- Local Device-Only Encrypted Wallet (WebCrypto AES-GCM + PBKDF2) -->
-      <div class="card">
-        <h3>Local Device-Only Encrypted Vault <span class="pill" id="vault-status-badge">NO LOCAL VAULT</span></h3>
-        <div class="warn-box">
-          <strong>PAPER-ONLY SEED BACKUP WARNING:</strong> Keys created or restored here are encrypted strictly inside your browser with WebCrypto <code>AES-GCM-256</code> + <code>PBKDF2-SHA256</code> (210,000 iterations) in <code>localStorage</code>. Nothing is EVER transmitted to any server. Write your 12-word recovery phrase on paper ONLY — if lost, PROVADIA cannot recover it.
+      <!-- Non-Custodial Send PRV + W29 Security Chamber Shield -->
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="color:#f8dea0;text-transform:uppercase;font-size:12px;">Send PRV with W29 Security Chamber Shield</strong>
+          <span class="pill cyan">PRE-TX AUDIT</span>
         </div>
+        <div class="kv">Every transfer is checked against <code>ProvadiaScamAndAuditRegistry</code> (<code>0x59b670…0857b</code>) before MetaMask opens for your signature.</div>
         <div class="field">
-          <label for="vault-passphrase">Vault Passphrase (Min 8 Characters — Never Leaves Device)</label>
-          <input id="vault-passphrase" type="password" autocomplete="new-password" placeholder="Enter strong device passphrase…" />
-        </div>
-        <div class="row">
-          <button class="btn mint sm" id="btn-vault-create" type="button">Create Local Vault</button>
-          <button class="btn cyan sm" id="btn-vault-unlock" type="button">Unlock Saved Vault</button>
-          <button class="btn sm" id="btn-vault-lock" type="button">Lock</button>
-          <button class="btn danger sm" id="btn-vault-wipe" type="button">Wipe Device Vault</button>
-        </div>
-        <div class="field">
-          <label for="vault-restore-phrase">Restore Existing 12-Word Phrase (Device-Only, Optional)</label>
-          <textarea id="vault-restore-phrase" placeholder="Paste 12-word backup phrase ONLY to re-encrypt locally in this browser…"></textarea>
-          <div class="row" style="margin-top:6px;">
-            <button class="btn sm" id="btn-vault-restore" type="button">Restore &amp; Encrypt Locally</button>
-          </div>
-        </div>
-        <div id="vault-seed-display" style="display:none;margin-top:10px;">
-          <div class="danger-box"><strong>WRITE DOWN ON PAPER NOW:</strong> Copy these 12 words offline, then click Hide. Never paste a seed into any chat or website form!</div>
-          <div class="seed-grid" id="vault-seed-words"></div>
-          <div class="row"><button class="btn sm" id="btn-hide-seed" type="button">I Wrote It On Paper — Hide Phrase</button></div>
-        </div>
-        <pre class="log" id="vault-log">Device vault ready. Connect MetaMask for live ECDSA transaction signing, or create a local AES-GCM encrypted vault for offline backup &amp; address tracking.</pre>
-      </div>
-    </div>
-
-    <div class="grid-2" style="margin-bottom:14px;">
-      <!-- Send PRV + Security Chamber Pre-TX Inspection -->
-      <div class="card">
-        <h3>Send PRV &amp; Security Chamber Pre-TX Inspection <span class="pill cyan">W29 SHIELD</span></h3>
-        <div class="kv">Every transfer passes local Security Chamber verification (<code>ProvadiaScamAndAuditRegistry 0x59b670...0857b</code> + live <code>eth_getCode</code> + Chain <code>0xbdb97</code> lock) BEFORE MetaMask opens.</div>
-        <div class="field">
-          <label for="send-asset">Asset on PROVADIA Chain 777111</label>
+          <label for="send-asset">Asset on Chain 777111</label>
           <select id="send-asset">
             <option value="native">Native PRV (Gas &amp; Native Currency)</option>
-            <option value="erc20">ERC-20 PRV (ProvadiaNativeCoin 0x5FbDB231...0aa3)</option>
+            <option value="erc20">ERC-20 PRV (0x5FbDB231…0aa3)</option>
           </select>
         </div>
         <div class="field">
-          <label for="send-to">Recipient Public 0x Address (40 Hex Chars — Private Keys Refused)</label>
+          <label for="send-to">Recipient Public 0x Address</label>
           <input id="send-to" type="text" placeholder="0x..." />
         </div>
         <div class="field">
           <label for="send-amount">Amount (PRV)</label>
           <input id="send-amount" type="number" step="0.0001" min="0" value="1" />
         </div>
-        <div class="row">
-          <button class="btn sm" id="btn-security-inspect" type="button">1. Run Security Chamber Inspection</button>
-          <button class="btn cyan sm" id="btn-send-tx" type="button">2. Sign &amp; Send via MetaMask</button>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn sm" id="btn-w29-check" type="button">1. Run W29 Safety Check</button>
+          <button class="btn cyan sm" id="btn-send-prv" type="button">2. Sign &amp; Send in MetaMask</button>
         </div>
-        <pre class="log" id="send-log">Enter recipient 0x address and amount, then run Security Chamber Pre-TX Inspection.</pre>
+        <pre class="log" id="evm-log">Ready. Connect MetaMask on Chain 777111 to view balances or sign a transfer.</pre>
       </div>
-
-      <!-- File 174 Payment Law Checkout Simulator -->
-      <div class="card">
-        <h3>File 174 Payment Law Checkout Simulator <span class="pill gold">PCN-0131</span></h3>
-        <div class="kv">Non-software items (<strong>property, deed, service, agora, w16_service, craft</strong>) settle in <strong>PROVADIA Coin ONLY</strong> (PayPal/Stripe hard-blocked). Direct first-party <strong>software</strong> permits 3 methods: PayPal, Stripe, or <strong>PROVADIA Coin with automatic 10% OFF</strong>.</div>
-        <div class="grid-2" style="gap:8px;">
-          <div class="field">
-            <label for="pl-category">Item Category</label>
-            <select id="pl-category">
-              <option value="software">software (3-Way · 10% OFF in PRV)</option>
-              <option value="property">property (PROVADIA Coin ONLY)</option>
-              <option value="deed">deed (PROVADIA Coin ONLY)</option>
-              <option value="service">service (PROVADIA Coin ONLY)</option>
-              <option value="agora">agora (PROVADIA Coin ONLY)</option>
-              <option value="w16_service">w16_service (PROVADIA Coin ONLY)</option>
-              <option value="craft">craft (PROVADIA Coin ONLY)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="pl-method">Selected Payment Method</label>
-            <select id="pl-method">
-              <option value="provadia_coin">PROVADIA Coin (PRV)</option>
-              <option value="paypal">PayPal</option>
-              <option value="stripe">Stripe</option>
-              <option value="ebay">eBay (Blocked Everywhere Test)</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid-2" style="gap:8px;">
-          <div class="field">
-            <label for="pl-usd">Base USD Price</label>
-            <input id="pl-usd" type="number" step="0.01" min="0.01" value="49.00" />
-          </div>
-          <div class="field">
-            <label for="pl-rate">Reference PRV per 1 USD</label>
-            <input id="pl-rate" type="number" step="0.01" min="0.01" value="10.00" />
-          </div>
-        </div>
-        <div class="row">
-          <button class="btn sm gold" id="btn-eval-pl" type="button">Evaluate Checkout Law</button>
-        </div>
-        <div id="pl-verdict-box" class="ok-box" style="margin-top:10px;">Select category &amp; method to evaluate File 174 Payment Law.</div>
-        <div class="kv" style="font-size:11px;color:var(--muted);">Simulation only — zero live charge. Per File 183, software product shelves remain intentionally EMPTY pending House release.</div>
-      </div>
-    </div>
-
-    <!-- Verified Chain 777111 Contracts Directory -->
-    <div class="card">
-      <h3>Verified Sealed Contracts on PROVADIA Chain 777111 <span class="pill">OWNER 0x5933291c...9796</span></h3>
-      <div class="contracts-list" id="contracts-grid"></div>
     </div>
   </section>
 
-  <!-- ========================================================================
-       WORLD 2: SOLANA MAINNET BESIDE IT (READ-ONLY — FILE 190)
-       ======================================================================== -->
-  <section class="world-section solana-world" aria-label="Solana Mainnet Read-Only Panel">
-    <div class="section-head">
-      <div>
-        <h2>2. Solana Mainnet Beside It — Real PROVADIA Coin &amp; Living Coin NFT (READ-ONLY)</h2>
-        <div class="brand-sub">
-          Strictly separated from Chain 777111 (never blended). Cross-chain bridge contract on 777111:
-          <code>ProvadiaSolanaBridgeAndCrossChain (0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44)</code>.
-        </div>
-      </div>
-      <div class="row" style="margin-top:0;">
-        <button class="btn cyan sm" id="btn-refresh-solana" type="button">Refresh Live Solana Read</button>
-        <button class="btn sm" id="btn-connect-phantom" type="button">Connect Phantom (Read-Only)</button>
+  <!-- WORLD 2: SOLANA MAINNET WALLET (PHANTOM) -->
+  <section class="panel solana-panel" id="sec-solana-wallet">
+    <div class="panel-head">
+      <h2>2. Solana Mainnet Wallet — Phantom &amp; Real PROVADIA Coin (Strictly Separated)</h2>
+      <div class="btn-row">
+        <button class="btn cyan" id="btn-connect-phantom" type="button">Connect Phantom</button>
+        <a class="btn" href="/coin.html">1-Click Step: Buy PROVADIA Coin Right Here →</a>
       </div>
     </div>
 
     <div class="grid-2">
-      <!-- Real PROVADIA Solana Coin -->
-      <div class="card">
-        <h3>PROVADIA Solana Coin (Token-2022) <span class="pill cyan">READ-ONLY · LIVE</span></h3>
-        <div class="kv"><strong>Verified Mint:</strong> <code id="sol-mint">9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code></div>
-        <div class="kv"><strong>Verified Pool (PROVADIA/SOL):</strong> <code id="sol-pool">2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code></div>
-        <div class="kv"><strong>Launch Date:</strong> 2026-11-18 (pump.fun) · <strong>Supply:</strong> 1,000,000,000 · <strong>Decimals:</strong> 6</div>
-        <div class="kv"><strong>Founder Public Wallet Record:</strong> <code>32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt</code> (<strong style="color:var(--gold);">15,467,837.28 PROVADIA = 1.547%</strong>)</div>
-        <div class="kv"><strong>Live Price / FDV / Liquidity:</strong> <span id="sol-live-metrics">Checking live Solana RPC / API…</span></div>
-        <div class="kv"><strong>Live Feed Source:</strong> <code id="sol-live-source">AWAITING_LIVE_READ</code></div>
-        <div class="row">
-          <a class="btn cyan sm" href="https://pump.fun/coin/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Open on Pump.fun ↗</a>
-          <a class="btn sm" href="https://solscan.io/token/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Verify on Solscan ↗</a>
+      <div class="sub-card">
+        <div class="kv"><strong>Connected Phantom Public Key:</strong> <code id="active-sol-addr">Not connected</code></div>
+        <div class="kv"><strong>Verified PROVADIA Mint:</strong> <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code></div>
+        <div class="kv"><strong>Verified Pool (PROVADIA/SOL):</strong> <code>2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code></div>
+        <div class="kv"><strong>Live Price / Pool Reserve:</strong> <span id="sol-market-summary">Reading live Solana feed…</span></div>
+        <div class="kv"><strong>Founder Public Record:</strong> <code>32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt</code> (15,467,837.28 PROVADIA)</div>
+        <div class="btn-row" style="margin-top:12px;">
+          <a class="btn sm cyan" href="/coin.html">Buy PROVADIA on Coin Screen →</a>
+          <a class="btn sm" href="https://pump.fun/coin/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Pump.fun ↗</a>
+          <a class="btn sm mint" href="https://solscan.io/token/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Solscan ↗</a>
         </div>
-        <pre class="log" id="phantom-out">Optional: click "Connect Phantom (Read-Only)" to view your own Solana SOL &amp; PROVADIA balances. This wallet NEVER requests Solana signatures or moves Solana funds.</pre>
+        <pre class="log" id="sol-log">Connect Phantom to view your live SOL &amp; PROVADIA balances. Zero custody — never asks for seed phrases or email.</pre>
       </div>
 
-      <!-- The Living Coin NFT (1 of 1) -->
-      <div class="card">
-        <h3>The Living Coin NFT (1 of 1 · Solana Mainnet) <span class="pill gold">MINTED 2026-12-08</span></h3>
-        <div class="kv"><strong>NFT Mint:</strong> <code>7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV</code></div>
-        <div class="nft-media">
-          <img
-            class="nft-cover"
-            src="https://gateway.irys.xyz/FazE3gdT7SvqV9QRyBfhJfK83C7q5ajRXL2hK8Qaeq2X"
-            alt="PROVADIA — The Living Coin (1 of 1) Cover"
-            loading="lazy"
-          />
-          <div>
-            <div class="kv" style="margin-top:0;"><strong>Title:</strong> PROVADIA — The Living Coin (1 of 1)</div>
-            <div class="kv"><strong>Storage:</strong> Permanent Irys Arweave Gateway (200 OK cover + MP4 film + JSON metadata)</div>
-            <div class="row" style="margin-top:8px;">
-              <a class="btn sm" href="https://magiceden.us/item-details/7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV" target="_blank" rel="noopener noreferrer">Magic Eden ↗</a>
-              <a class="btn cyan sm" href="https://gateway.irys.xyz/FrCsf8heswiYBmKxbZGBP3nqVbrFEZCjFaRFAzgYmv3w" target="_blank" rel="noopener noreferrer">Irys Metadata ↗</a>
-              <a class="btn sm" href="https://solscan.io/token/7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV" target="_blank" rel="noopener noreferrer">Solscan ↗</a>
-            </div>
-          </div>
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#f8dea0;text-transform:uppercase;font-size:12px;">The Living Coin NFT (1 of 1 · Solana)</strong>
+          <span class="pill gold">MINTED 2026-12-08</span>
         </div>
-        <video
-          class="nft-video"
-          controls
-          playsinline
-          muted
-          preload="metadata"
-          poster="https://gateway.irys.xyz/FazE3gdT7SvqV9QRyBfhJfK83C7q5ajRXL2hK8Qaeq2X"
-        >
-          <source src="https://gateway.irys.xyz/CMSFgLLpmUwdMtujYyG44wKXa5aA3nfNsSzHNYvwpu9L" type="video/mp4" />
-        </video>
+        <div class="kv"><strong>NFT Mint:</strong> <code>7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV</code></div>
+        <div class="kv"><strong>Permanent Irys Storage:</strong> Cover + MP4 Film + JSON Metadata verified 200 OK.</div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn sm" href="https://magiceden.us/item-details/7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV" target="_blank" rel="noopener noreferrer">Magic Eden ↗</a>
+          <a class="btn sm cyan" href="https://gateway.irys.xyz/FrCsf8heswiYBmKxbZGBP3nqVbrFEZCjFaRFAzgYmv3w" target="_blank" rel="noopener noreferrer">Irys Metadata ↗</a>
+          <a class="btn sm mint" href="/coin.html#sec-living-nft">Watch Living Coin Film →</a>
+        </div>
       </div>
     </div>
   </section>
-
-  <footer>
-    PROVADIA Sovereign Wallet v12.0.0-rc1 · 100% Non-Custodial · Zero External CDNs · Zero Private Keys Stored on Any Server ·
-    Chain 777111 (<code>0xbdb97</code>) &amp; Solana Mainnet Read-Only kept strictly separate.
-  </footer>
-</div>
+</main>
 
 <script src="/provadia_site_config.js"></script>
-<script src="/provadia_api_bridge.js"></script>
-<script src="/provadia_real_coin_v12.js"></script>
-<script>
-(function provadiaWalletV12() {
-  'use strict';
+<script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+<script type="module">
+import {
+  CHAIN_777111,
+  fetchLiveChainAndContracts,
+  fetchLiveSolanaCoin,
+  connectMetaMask,
+  addOrSwitchChain777111,
+  watchProvadiaToken,
+  readEvmBalances,
+  inspectSafetyW29,
+  parseUnits,
+  encodeTransfer,
+  connectPhantom,
+  readSolanaWalletBalances,
+  shortAddr,
+  mountSurferRibbon,
+} from '/js/provadia_blockchain_core_v18.mjs';
 
-  var CANON = window.PROVADIA_REAL_COIN || {
-    SOLANA_COIN: {
-      mint: '9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump',
-      pool: '2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY',
-      founderPublicWallet: '32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt',
-      founderPublicHoldingRecord: '15,467,837.28 PROVADIA (1.547%)'
-    },
-    LIVING_COIN_NFT: {
-      mint: '7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV',
-      filmUrl: 'https://gateway.irys.xyz/CMSFgLLpmUwdMtujYyG44wKXa5aA3nfNsSzHNYvwpu9L',
-      coverUrl: 'https://gateway.irys.xyz/FazE3gdT7SvqV9QRyBfhJfK83C7q5ajRXL2hK8Qaeq2X',
-      metadataUrl: 'https://gateway.irys.xyz/FrCsf8heswiYBmKxbZGBP3nqVbrFEZCjFaRFAzgYmv3w',
-      magicEdenUrl: 'https://magiceden.us/item-details/7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV'
-    },
-    PROVADIA_CHAIN_777111: {
-      name: 'PROVADIA Sovereign EVM Network',
-      symbol: 'PRV',
-      chainId: 777111,
-      chainIdHex: '0xbdb97',
-      rpcUrl: 'https://rpc.provadiacoin.com',
-      founderOwner: '0x5933291c711e2AdB22e0226E1077f7c3554A9796',
-      contracts: {
-        ProvadiaNativeCoin: '0x5FbDB2315678afecb367f032d93F642f64180aa3',
-        ProvadiaTokenFactory: '0x9A676e781A523b5d0C0e43731313A708CB607508',
-        ProvadiaConstantProductDEX: '0x0B306BF915C4d645ff596e518fAf3F9669b97016',
-        ProvadiaChamberEscrow: '0x610178dA211FEF7D417bC0e6FeD39F05609AD788',
-        ProvadiaMerchantCommerce: '0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0',
-        ProvadiaPropertyAndProductDeeds: '0xc6e7DF5E7b4f2A278906862b61205850344D4e7d',
-        ProvadiaScamAndAuditRegistry: '0x59b670e9fA9D0A427751Af201D676719a970857b',
-        ProvadiaSolanaBridgeAndCrossChain: '0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44',
-        ProvadiaVaultOfEternity: '0x4ed7c70F96B99c776995fB64377f0d4aB3B0e1C1'
-      }
-    }
-  };
+const PRV_ADDR = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
+let evmAccount = null;
+let evmReadOnly = false;
+let pmusdAddr = CHAIN_777111.knownPmusdAddress;
 
-  var CHAIN = CANON.PROVADIA_CHAIN_777111;
-  var VAULT_STORAGE_KEY = 'provadia_v12_encrypted_vault';
-  var qs = new URLSearchParams(window.location.search);
-  var rpcUrl = qs.get('rpc') || localStorage.getItem('provadia_wallet_rpc') || CHAIN.rpcUrl;
-  if (window.location.protocol === 'https:' && rpcUrl.indexOf('127.0.0.1') !== -1) {
-    rpcUrl = CHAIN.rpcUrl;
+function logEvm(msg) { document.getElementById('evm-log').textContent = msg; }
+function logSol(msg) { document.getElementById('sol-log').textContent = msg; }
+
+async function refreshEvmBalances(addr) {
+  if (!addr) return;
+  const b = await readEvmBalances(addr, pmusdAddr);
+  if (b) {
+    document.getElementById('bal-native-prv').textContent = `${b.nativePrv} PRV`;
+    document.getElementById('bal-erc20-prv').textContent = `${b.erc20Prv} PRV`;
+    document.getElementById('bal-pmusd').textContent = `${b.pmusd} PMUSD`;
   }
+}
 
-  var state = {
-    activeAddress: null,
-    activeSource: 'NONE', // METAMASK | LOCAL_VAULT | READ_ONLY_FOUNDER
-    unlockedVaultPhrase: null,
-    lastSecurityReport: null,
-    livePmusdAddress: null,
-    livePmusdSource: null,
-    lastLogoReceipt: null
-  };
+async function bootTelemetry() {
+  const [chain, sol] = await Promise.all([
+    fetchLiveChainAndContracts(),
+    fetchLiveSolanaCoin(),
+  ]);
+  pmusdAddr = chain.pmusdAddress || CHAIN_777111.knownPmusdAddress;
+  document.getElementById('rpc-display').textContent = chain.rpcUrl;
+  document.getElementById('live-block-num').textContent = chain.latestBlockNumber != null ? `#${chain.latestBlockNumber.toLocaleString()}` : 'AWAITING LIVE NODE';
+  document.getElementById('live-pmusd-addr').textContent = `${pmusdAddr} (${chain.pmusdSource})`;
+  document.getElementById('pmusd-sub-addr').textContent = shortAddr(pmusdAddr, 8, 6);
+  document.getElementById('rpc-live-sub').textContent = chain.liveRead ? `Chain 777111 Live (#${chain.latestBlockNumber})` : 'Awaiting Chain 777111 RPC';
 
-  var COIN_LOGO_IMAGE_512 = 'https://provadiacoin.com/icons/provadia-coin-512.png';
-  var TOKEN_FACTORY_CANDIDATES = [
-    CHAIN.contracts.ProvadiaTokenFactory || '0x9A676e781A523b5d0C0e43731313A708CB607508',
-    '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512'
-  ];
+  const priceTxt = sol.priceUsd != null ? `$${Number(sol.priceUsd).toFixed(8)}` : 'AWAITING LIVE READ';
+  const resTxt = sol.reserveUsd != null ? `$${Number(sol.reserveUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '—';
+  document.getElementById('sol-market-summary').textContent = `${priceTxt} · Reserve ${resTxt} (${sol.source})`;
+}
 
-  // 256-word clean deterministic backup vocabulary for device-only encrypted vaults
-  var WORDLIST = [
-    'acorn','aegis','agate','alder','amber','anchor','anvil','arch','argon','ash','aspen','atlas',
-    'aurora','badge','balm','barge','basalt','basin','beacon','bell','beryl','birch','blade','bloom',
-    'bolt','bough','brass','breeze','bridge','brine','bronze','brook','cairn','canal','canopy','cape',
-    'carve','cedar','chalice','chart','chime','cinder','citadel','clay','cliff','cloak','cloud','clover',
-    'cobalt','codex','coil','coin','column','comet','compass','copper','coral','cove','craft','crane',
-    'crest','crown','crystal','current','cypress','dawn','deed','delta','dome','door','dove','drift',
-    'dune','dusk','eagle','earth','echo','edge','elder','elm','ember','emerald','epoch','estuary',
-    'fable','falcon','ferry','field','finch','fjord','flame','flint','flora','flute','forge','fort',
-    'fountain','frost','gable','gale','gallery','garden','garnet','gate','gear','gem','glade','glass',
-    'gleam','globe','gold','gorge','grain','granite','grove','guard','guild','halite','hall','harbor',
-    'harp','haven','hawk','hearth','helix','helm','herald','heron','hill','hollow','honey','horizon',
-    'horn','house','hymn','index','ingot','inlet','iris','iron','island','ivory','jade','jasper',
-    'jewel','journey','keel','keeper','kelp','key','kiln','knot','lagoon','lamp','lance','lantern',
-    'larch','lark','latch','laurel','leaf','ledger','lens','light','linden','linen','lodge','loom',
-    'lotus','lumen','lyre','magnet','manor','maple','marble','marina','mark','mast','meadow','medal',
-    'memory','mint','mirror','mist','monolith','moon','moor','mosaic','moss','mound','mural','muse',
-    'myrrh','nautilus','needle','nest','nexus','north','notch','oak','oar','oasis','obelisk','obsidian',
-    'ocean','ochre','olive','onyx','opal','orbit','orchard','orrery','osprey','otter','owl','palace',
-    'palm','parchment','pass','path','pavilion','pearl','pebble','pedestal','pennant','perch','petal','pharos',
-    'pier','pillar','pine','plaza','plume','poplar','port','portal','prism','proof','prow','pulse',
-    'pylon','quarry','quartz','quay','quill','quiver','raft','rain','rampart','reef','relic','ridge',
-    'ring','river','robin','rock','roof','root','rose','rotunda','rowan','ruby','rune','sable',
-    'saffron','sail','salt','sand','sapphire','scale','scepter','scroll','seal','seawall','seed','sentinel'
-  ];
-
-  function $(id) { return document.getElementById(id); }
-
-  function isValidEvmAddress(addr) {
-    return /^0x[a-fA-F0-9]{40}$/.test(String(addr || '').trim());
+document.getElementById('btn-connect-mm').addEventListener('click', async () => {
+  try {
+    const conn = await connectMetaMask(true);
+    evmAccount = conn.address;
+    evmReadOnly = false;
+    document.getElementById('active-evm-addr').textContent = evmAccount;
+    document.getElementById('evm-seat-label').textContent = shortAddr(evmAccount, 8, 6);
+    logEvm(`Connected MetaMask non-custodially: ${evmAccount} (${conn.onChain777111 ? 'Chain 777111' : conn.chainIdHex}).`);
+    await refreshEvmBalances(evmAccount);
+  } catch (err) {
+    logEvm(`MetaMask connect note: ${err.message}`);
   }
+});
 
-  function looksLikeSecretMaterial(input) {
-    var s = String(input || '').trim();
-    if (/^(0x)?[a-fA-F0-9]{64}$/.test(s)) return 'PRIVATE_KEY_HEX_64';
-    var words = s.split(/\s+/).filter(Boolean);
-    if (words.length >= 12 && words.length <= 24 && words.every(function (w) { return /^[a-z]+$/i.test(w); })) {
-      return 'SEED_PHRASE_DETECTED';
-    }
-    return null;
+document.getElementById('btn-add-chain').addEventListener('click', async () => {
+  try {
+    const res = await addOrSwitchChain777111();
+    logEvm(res.added ? 'Added PROVADIA Chain 777111 (0xbdb97) to MetaMask.' : 'Switched MetaMask to PROVADIA Chain 777111.');
+  } catch (err) {
+    logEvm(`Add Chain 777111 note: ${err.message}`);
   }
+});
 
-  function hexToBigIntSafe(hex) {
-    if (!hex || hex === '0x') return 0n;
-    return BigInt(hex);
+document.getElementById('btn-inspect-founder').addEventListener('click', async () => {
+  evmAccount = CHAIN_777111.founderOwner;
+  evmReadOnly = true;
+  document.getElementById('active-evm-addr').textContent = `${evmAccount} (READ-ONLY)`;
+  document.getElementById('evm-seat-label').textContent = 'Founder Seat (Read-Only)';
+  logEvm(`Inspecting Founder Sealed Seat read-only (${evmAccount}). Connect MetaMask to sign transactions.`);
+  await refreshEvmBalances(evmAccount);
+});
+
+document.getElementById('btn-add-prv-logo').addEventListener('click', async () => {
+  try {
+    await watchProvadiaToken(PRV_ADDR, 'PRV');
+    logEvm('Opened MetaMask wallet_watchAsset for PRV with official PROVADIA coin logo.');
+  } catch (err) { logEvm(err.message); }
+});
+
+document.getElementById('btn-add-pmusd-logo').addEventListener('click', async () => {
+  try {
+    await watchProvadiaToken(pmusdAddr, 'PMUSD');
+    logEvm(`Opened MetaMask wallet_watchAsset for PMUSD (${pmusdAddr}) with official PROVADIA coin logo.`);
+  } catch (err) { logEvm(err.message); }
+});
+
+document.getElementById('btn-copy-evm').addEventListener('click', () => {
+  if (evmAccount) navigator.clipboard?.writeText(evmAccount);
+});
+
+document.getElementById('btn-w29-check').addEventListener('click', async () => {
+  const to = document.getElementById('send-to').value.trim();
+  const amt = document.getElementById('send-amount').value.trim();
+  const res = await inspectSafetyW29(to, amt);
+  logEvm(JSON.stringify(res, null, 2));
+});
+
+document.getElementById('btn-send-prv').addEventListener('click', async () => {
+  if (!window.ethereum || !evmAccount || evmReadOnly) {
+    logEvm('Connect MetaMask first (read-only inspection cannot sign transactions).');
+    return;
   }
-
-  function formatUnits18(weiBigInt) {
-    var whole = weiBigInt / 1000000000000000000n;
-    var frac = weiBigInt % 1000000000000000000n;
-    var fracStr = frac.toString().padStart(18, '0').slice(0, 4).replace(/0+$/, '');
-    var wholeFormatted = whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return fracStr ? (wholeFormatted + '.' + fracStr) : wholeFormatted;
-  }
-
-  function parseUnits18(amountStr) {
-    var clean = String(amountStr || '').trim();
-    if (!/^\d+(\.\d{1,18})?$/.test(clean)) return null;
-    var parts = clean.split('.');
-    var whole = BigInt(parts[0] || '0') * 1000000000000000000n;
-    var frac = BigInt((parts[1] || '').padEnd(18, '0').slice(0, 18));
-    return whole + frac;
-  }
-
-  function bytesToBase64(bytes) {
-    var bin = '';
-    for (var i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
-  }
-
-  function base64ToBytes(b64) {
-    var bin = atob(b64);
-    var out = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-
-  function bytesToHex(bytes) {
-    var hex = '';
-    for (var i = 0; i < bytes.length; i += 1) hex += bytes[i].toString(16).padStart(2, '0');
-    return hex;
-  }
-
-  async function rpcCall(method, params) {
-    var resp = await fetch(rpcUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ jsonrpc: '2.0', id: Date.now(), method: method, params: params || [] })
-    });
-    if (!resp.ok) throw new Error('RPC HTTP ' + resp.status);
-    var json = await resp.json();
-    if (json.error) throw new Error(json.error.message || JSON.stringify(json.error));
-    return json.result;
-  }
-
-  function drawAddressSigil(addr) {
-    var canvas = $('addr-badge');
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#040b14';
-    ctx.fillRect(0, 0, 64, 64);
-    if (!isValidEvmAddress(addr)) {
-      ctx.strokeStyle = 'rgba(240,201,117,0.35)';
-      ctx.strokeRect(10, 10, 44, 44);
+  const asset = document.getElementById('send-asset').value;
+  const to = document.getElementById('send-to').value.trim();
+  const amt = document.getElementById('send-amount').value.trim();
+  if (!/^0x[a-fA-F0-9]{40}$/.test(to)) { logEvm('Enter a valid 40-hex 0x recipient address.'); return; }
+  try {
+    const safety = await inspectSafetyW29(to, amt);
+    if (safety.ok && !safety.safe) {
+      logEvm(`W29 SECURITY CHAMBER BLOCKED TRANSFER (riskScore=${safety.riskScore}).`);
       return;
     }
-    var hex = addr.slice(2).toLowerCase();
-    var hue1 = (parseInt(hex.slice(0, 4), 16) % 50) + 32; // gold/amber range
-    var hue2 = (parseInt(hex.slice(4, 8), 16) % 40) + 175; // sapphire/cyan range
-    for (var y = 0; y < 6; y += 1) {
-      for (var x = 0; x < 3; x += 1) {
-        var nibble = parseInt(hex[(y * 3 + x) % hex.length], 16);
-        if (nibble >= 6) {
-          ctx.fillStyle = (nibble % 2 === 0) ? ('hsl(' + hue1 + ',82%,64%)') : ('hsl(' + hue2 + ',92%,64%)');
-          ctx.fillRect(8 + x * 8, 8 + y * 8, 7, 7);
-          ctx.fillRect(8 + (5 - x) * 8, 8 + y * 8, 7, 7);
-        }
-      }
-    }
+    const wei = parseUnits(amt, 18);
+    const txParams = asset === 'native'
+      ? { from: evmAccount, to, value: '0x' + wei.toString(16) }
+      : { from: evmAccount, to: PRV_ADDR, data: encodeTransfer(to, wei) };
+    const hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [txParams] });
+    logEvm(`Transfer signed & broadcast via MetaMask!\nTx Hash: ${hash}`);
+    await refreshEvmBalances(evmAccount);
+  } catch (err) {
+    logEvm(`Transfer cancelled or failed: ${err.message}`);
   }
+});
 
-  function setActiveAddress(addr, sourceLabel) {
-    state.activeAddress = addr;
-    state.activeSource = sourceLabel;
-    $('active-addr-display').textContent = addr || 'None selected';
-    $('top-active-account').textContent = addr ? (addr.slice(0, 8) + '…' + addr.slice(-6) + ' (' + sourceLabel + ')') : 'Not Connected';
-    $('bal-mode-badge').textContent = addr ? sourceLabel : 'AWAITING ADDRESS';
-    drawAddressSigil(addr);
-    if (addr) refreshBalances();
-  }
-
-  async function refreshChainHeader() {
-    $('rpc-url-label').textContent = rpcUrl;
-    $('rpc-custom-input').value = rpcUrl;
-    try {
-      var cidHex = await rpcCall('eth_chainId', []);
-      var blkHex = await rpcCall('eth_blockNumber', []);
-      var cidNum = parseInt(cidHex, 16);
-      var blkNum = parseInt(blkHex, 16);
-      $('top-rpc-status').textContent = cidNum === 777111 ? 'LIVE · CHAIN 777111' : ('CONNECTED · CID ' + cidNum);
-      $('top-block-info').textContent = 'Block #' + blkNum + ' (' + cidHex + ')';
-    } catch (err) {
-      $('top-rpc-status').textContent = 'RPC UNREACHABLE';
-      $('top-block-info').textContent = err.message || 'Check RPC URL';
-    }
-  }
-
-  async function refreshBalances() {
-    if (!isValidEvmAddress(state.activeAddress)) return;
-    $('native-prv-bal').textContent = 'Reading Native PRV…';
-    $('erc20-prv-bal').textContent = 'Reading ERC-20 PRV…';
-    try {
-      var nativeHex = await rpcCall('eth_getBalance', [state.activeAddress, 'latest']);
-      $('native-prv-bal').textContent = formatUnits18(hexToBigIntSafe(nativeHex)) + ' Native PRV';
-    } catch (e1) {
-      $('native-prv-bal').textContent = 'Awaiting RPC (' + e1.message + ')';
-    }
-    try {
-      var paddedAddr = state.activeAddress.slice(2).toLowerCase().padStart(64, '0');
-      var callData = '0x70a08231' + paddedAddr; // balanceOf(address)
-      var tokenHex = await rpcCall('eth_call', [{ to: CHAIN.contracts.ProvadiaNativeCoin, data: callData }, 'latest']);
-      $('erc20-prv-bal').textContent = formatUnits18(hexToBigIntSafe(tokenHex)) + ' ERC-20 PRV (' + CHAIN.contracts.ProvadiaNativeCoin.slice(0, 10) + '…)';
-    } catch (e2) {
-      $('erc20-prv-bal').textContent = 'ERC-20 PRV awaiting RPC (' + e2.message + ')';
-    }
-  }
-
-  // ---- MetaMask Connect + 1-Click Add Chain 777111 ----
-  async function addOrSwitchProvadiaChain() {
-    if (!window.ethereum) {
-      $('send-log').textContent = 'No MetaMask / EIP-1193 provider detected in this browser. Install MetaMask or use the Local Device-Only Vault / PROVADIA Wallet Extension.';
-      return false;
-    }
-    try {
-      await window.ethereum.request({
-        method: 'wallet_switchEthereumChain',
-        params: [{ chainId: CHAIN.chainIdHex }]
-      });
-      return true;
-    } catch (switchErr) {
-      if (switchErr && switchErr.code === 4902) {
-        await window.ethereum.request({
-          method: 'wallet_addEthereumChain',
-          params: [{
-            chainId: CHAIN.chainIdHex,
-            chainName: CHAIN.name,
-            nativeCurrency: { name: 'PROVADIA Coin', symbol: 'PRV', decimals: 18 },
-            rpcUrls: [rpcUrl],
-            blockExplorerUrls: ['https://provadiacoin.com/explorer.html']
-          }]
-        });
-        return true;
-      }
-      throw switchErr;
-    }
-  }
-
-  async function connectMetaMask() {
-    if (!window.ethereum) {
-      $('send-log').textContent = 'MetaMask not detected in this browser. You can still inspect Founder Seat, create a Local Device-Only Vault, or read Solana Mainnet.';
-      return;
-    }
-    try {
-      var accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-      if (accounts && accounts[0]) {
-        setActiveAddress(accounts[0], 'METAMASK');
-        $('send-log').textContent = 'MetaMask connected: ' + accounts[0] + '. Click "+ Add Chain 777111" to ensure network 0xbdb97 is active before signing.';
-      }
-    } catch (err) {
-      $('send-log').textContent = 'MetaMask connection cancelled or failed: ' + (err.message || String(err));
-    }
-  }
-
-  // ---- File 196: Live Chain-Queried PMUSD + MetaMask Coin Logo Step ----
-  function decodeWordBigIntHex(hex, wordIdx) {
-    var clean = String(hex || '').replace(/^0x/i, '');
-    var w = clean.slice(wordIdx * 64, (wordIdx + 1) * 64);
-    return w ? BigInt('0x' + w) : 0n;
-  }
-
-  function decodeWordAddrHex(hex, wordIdx) {
-    var clean = String(hex || '').replace(/^0x/i, '');
-    var w = clean.slice(wordIdx * 64, (wordIdx + 1) * 64);
-    return w.length === 64 ? ('0x' + w.slice(24)) : '0x0000000000000000000000000000000000000000';
-  }
-
-  function decodeAbiSymbol(rawHex) {
-    var s = String(rawHex || '').replace(/^0x/i, '');
-    if (!s) return '';
-    if (s.length >= 128) {
-      var off = Number(decodeWordBigIntHex(rawHex, 0));
-      if (off < 256) {
-        var start = off * 2;
-        var len = Number(BigInt('0x' + (s.slice(start, start + 64) || '0')));
-        var bytesHex = s.slice(start + 64, start + 64 + len * 2);
-        var bytes = new Uint8Array(len);
-        for (var i = 0; i < len; i += 1) bytes[i] = parseInt(bytesHex.slice(i * 2, i * 2 + 2), 16) || 0;
-        return new TextDecoder().decode(bytes).trim();
-      }
-    }
-    var arr = [];
-    for (var j = 0; j < Math.min(s.length, 64); j += 2) {
-      var b = parseInt(s.slice(j, j + 2), 16);
-      if (b > 0) arr.push(b);
-    }
-    return new TextDecoder().decode(new Uint8Array(arr)).trim();
-  }
-
-  async function resolveLivePmusdAddress() {
-    var addrEl = $('live-pmusd-addr');
-    for (var fi = 0; fi < TOKEN_FACTORY_CANDIDATES.length; fi += 1) {
-      var factoryAddr = TOKEN_FACTORY_CANDIDATES[fi];
-      var countHex;
-      try {
-        countHex = await rpcCall('eth_call', [{ to: factoryAddr, data: '0x9f181b5e' }, 'latest']);
-      } catch (e1) {
-        continue;
-      }
-      var count = Number(decodeWordBigIntHex(countHex, 0));
-      if (!Number.isFinite(count) || count <= 0) continue;
-      var indices = [];
-      for (var k = 1; k <= Math.min(count, 20); k += 1) indices.push(k);
-      indices.push(0);
-      var selectors = ['0xec81aadb', '0x01e8ff20'];
-      for (var si = 0; si < selectors.length; si += 1) {
-        for (var ii = 0; ii < indices.length; ii += 1) {
-          try {
-            var idxPad = BigInt(indices[ii]).toString(16).padStart(64, '0');
-            var raw = await rpcCall('eth_call', [{ to: factoryAddr, data: selectors[si] + idxPad }, 'latest']);
-            if (!raw || raw === '0x') continue;
-            var words = Math.floor(String(raw).replace(/^0x/i, '').length / 64);
-            var cand = words >= 2 ? decodeWordAddrHex(raw, 1) : decodeWordAddrHex(raw, 0);
-            if (!isValidEvmAddress(cand) || cand.toLowerCase() === '0x0000000000000000000000000000000000000000') continue;
-            var symRaw = await rpcCall('eth_call', [{ to: cand, data: '0x95d89b41' }, 'latest']);
-            var sym = decodeAbiSymbol(symRaw);
-            if (sym.toUpperCase() === 'PMUSD') {
-              state.livePmusdAddress = cand;
-              state.livePmusdSource = 'LIVE_CHAIN_777111_FACTORY_' + factoryAddr;
-              if (addrEl) addrEl.textContent = cand;
-              return cand;
-            }
-          } catch (eSlot) { /* try next */ }
-        }
-      }
-    }
-    if (addrEl && !state.livePmusdAddress) addrEl.textContent = 'AWAITING LIVE CHAIN 777111 RPC';
-    return state.livePmusdAddress || null;
-  }
-
-  async function addPrvToMetaMask() {
-    var payload = {
-      type: 'ERC20',
-      options: {
-        address: CHAIN.contracts.ProvadiaNativeCoin,
-        symbol: 'PRV',
-        decimals: 18,
-        image: COIN_LOGO_IMAGE_512
-      }
-    };
-    if (!window.ethereum || typeof window.ethereum.request !== 'function') {
-      var noWallet = { ok: false, error: 'MetaMask not detected in this browser.', payload: payload };
-      state.lastLogoReceipt = noWallet;
-      return noWallet;
-    }
-    var added = await window.ethereum.request({ method: 'wallet_watchAsset', params: payload });
-    var res = { ok: Boolean(added), added: Boolean(added), asset: 'PRV', payload: payload, timestampUtc: new Date().toISOString() };
-    state.lastLogoReceipt = res;
-    return res;
-  }
-
-  async function addPmusdToMetaMask() {
-    var pmusdAddr = await resolveLivePmusdAddress();
-    if (!isValidEvmAddress(pmusdAddr)) {
-      var missing = { ok: false, error: 'Could not resolve live PMUSD address from ProvadiaTokenFactory on Chain 777111.' };
-      state.lastLogoReceipt = missing;
-      return missing;
-    }
-    var payload = {
-      type: 'ERC20',
-      options: {
-        address: pmusdAddr,
-        symbol: 'PMUSD',
-        decimals: 18,
-        image: COIN_LOGO_IMAGE_512
-      }
-    };
-    if (!window.ethereum || typeof window.ethereum.request !== 'function') {
-      var noWallet = { ok: false, error: 'MetaMask not detected in this browser.', payload: payload };
-      state.lastLogoReceipt = noWallet;
-      return noWallet;
-    }
-    var added = await window.ethereum.request({ method: 'wallet_watchAsset', params: payload });
-    var res = {
-      ok: Boolean(added),
-      added: Boolean(added),
-      asset: 'PMUSD',
-      liveQueriedAddress: pmusdAddr,
-      source: state.livePmusdSource,
-      payload: payload,
-      timestampUtc: new Date().toISOString()
-    };
-    state.lastLogoReceipt = res;
-    return res;
-  }
-
-  window.PROVADIA_LOGO_STEP = {
-    LOGO_IMAGE_URL: COIN_LOGO_IMAGE_512,
-    PRV_ADDRESS: CHAIN.contracts.ProvadiaNativeCoin,
-    addPrvToMetaMask: addPrvToMetaMask,
-    addPmusdToMetaMask: addPmusdToMetaMask,
-    resolveLivePmusdAddress: resolveLivePmusdAddress,
-    getLastReceipt: function () { return state.lastLogoReceipt; }
-  };
-
-  // ---- Device-Only Encrypted Wallet (WebCrypto PBKDF2 + AES-GCM) ----
-  async function deriveAesKey(passphrase, saltBytes) {
-    var enc = new TextEncoder();
-    var baseKey = await crypto.subtle.importKey('raw', enc.encode(passphrase), { name: 'PBKDF2' }, false, ['deriveKey']);
-    return crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt: saltBytes, iterations: 210000, hash: 'SHA-256' },
-      baseKey,
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['encrypt', 'decrypt']
-    );
-  }
-
-  async function deriveDeterministicAddressFromPhrase(phrase) {
-    var enc = new TextEncoder();
-    var digest = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode('PROVADIA_LOCAL_VAULT_V12::' + phrase.trim().toLowerCase())));
-    return '0x' + bytesToHex(digest.slice(12, 32));
-  }
-
-  async function encryptAndStoreVault(phrase, passphrase) {
-    var salt = crypto.getRandomValues(new Uint8Array(16));
-    var iv = crypto.getRandomValues(new Uint8Array(12));
-    var aesKey = await deriveAesKey(passphrase, salt);
-    var derivedAddress = await deriveDeterministicAddressFromPhrase(phrase);
-    var payload = JSON.stringify({ version: '12.0', address: derivedAddress, phrase: phrase, createdAtUtc: new Date().toISOString() });
-    var cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, aesKey, new TextEncoder().encode(payload));
-    var envelope = {
-      schema: 'PROVADIA_AES_GCM_PBKDF2_V12',
-      kdf: 'PBKDF2-SHA256',
-      iterations: 210000,
-      cipher: 'AES-256-GCM',
-      publicAddress: derivedAddress,
-      saltB64: bytesToBase64(salt),
-      ivB64: bytesToBase64(iv),
-      ciphertextB64: bytesToBase64(new Uint8Array(cipherBuf)),
-      savedAtUtc: new Date().toISOString()
-    };
-    localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(envelope));
-    return envelope;
-  }
-
-  async function unlockStoredVault(passphrase) {
-    var raw = localStorage.getItem(VAULT_STORAGE_KEY);
-    if (!raw) throw new Error('No encrypted local vault found on this device.');
-    var env = JSON.parse(raw);
-    var salt = base64ToBytes(env.saltB64);
-    var iv = base64ToBytes(env.ivB64);
-    var ct = base64ToBytes(env.ciphertextB64);
-    var aesKey = await deriveAesKey(passphrase, salt);
-    var plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, aesKey, ct);
-    return JSON.parse(new TextDecoder().decode(plainBuf));
-  }
-
-  function generate12WordPhrase() {
-    var rnd = crypto.getRandomValues(new Uint8Array(12));
-    var words = [];
-    for (var i = 0; i < 12; i += 1) words.push(WORDLIST[rnd[i] % WORDLIST.length]);
-    return words.join(' ');
-  }
-
-  function renderSeedGrid(phrase) {
-    var words = phrase.trim().split(/\s+/);
-    var box = $('vault-seed-words');
-    box.innerHTML = '';
-    for (var i = 0; i < words.length; i += 1) {
-      var div = document.createElement('div');
-      div.className = 'seed-word';
-      var idxSpan = document.createElement('span');
-      idxSpan.textContent = (i + 1) + '.';
-      div.appendChild(idxSpan);
-      div.appendChild(document.createTextNode(words[i]));
-      box.appendChild(div);
-    }
-    $('vault-seed-display').style.display = 'block';
-  }
-
-  function refreshVaultBadge() {
-    var raw = localStorage.getItem(VAULT_STORAGE_KEY);
-    if (!raw) {
-      $('vault-status-badge').textContent = 'NO LOCAL VAULT';
-      return;
-    }
-    try {
-      var env = JSON.parse(raw);
-      $('vault-status-badge').textContent = state.unlockedVaultPhrase
-        ? ('UNLOCKED · ' + env.publicAddress.slice(0, 8) + '…')
-        : ('LOCKED · ' + env.publicAddress.slice(0, 8) + '…');
-    } catch (e) {
-      $('vault-status-badge').textContent = 'CORRUPT VAULT';
-    }
-  }
-
-  // ---- Security Chamber Pre-TX Inspection & Send PRV ----
-  async function runSecurityChamberInspection() {
-    var toRaw = $('send-to').value.trim();
-    var amtRaw = $('send-amount').value.trim();
-    var asset = $('send-asset').value;
-
-    var secretWarning = looksLikeSecretMaterial(toRaw);
-    if (secretWarning) {
-      $('send-to').value = '';
-      $('send-log').textContent = 'SECURITY CHAMBER HARD STOP [' + secretWarning + ']: Secret material was pasted into the recipient field and immediately cleared! Never enter private keys or seed phrases into address fields.';
-      return null;
-    }
-    if (!isValidEvmAddress(toRaw)) {
-      $('send-log').textContent = 'SECURITY CHAMBER REJECTED: Recipient must be a valid 42-character 0x EVM address (/^0x[a-fA-F0-9]{40}$/).';
-      return null;
-    }
-    var amountWei = parseUnits18(amtRaw);
-    if (!amountWei || amountWei <= 0n) {
-      $('send-log').textContent = 'SECURITY CHAMBER REJECTED: Amount must be a positive PRV value.';
-      return null;
-    }
-
-    var warnings = [];
-    if (toRaw.toLowerCase() === '0x0000000000000000000000000000000000000000') {
-      warnings.push('CRITICAL: Zero burn address detected (0x0000...0000).');
-    }
-    if (state.activeAddress && toRaw.toLowerCase() === state.activeAddress.toLowerCase()) {
-      warnings.push('NOTE: Recipient matches your own active address (self-transfer).');
-    }
-    var destIsContract = false;
-    var chainIdVerified = false;
-    var registryCodePresent = false;
-    try {
-      var cidHex = await rpcCall('eth_chainId', []);
-      chainIdVerified = (cidHex && cidHex.toLowerCase() === CHAIN.chainIdHex);
-      var destCode = await rpcCall('eth_getCode', [toRaw, 'latest']);
-      destIsContract = Boolean(destCode && destCode !== '0x' && destCode.length > 4);
-      if (destIsContract) warnings.push('INFO: Destination is a smart contract address (bytecode verified on 777111).');
-      var regCode = await rpcCall('eth_getCode', [CHAIN.contracts.ProvadiaScamAndAuditRegistry, 'latest']);
-      registryCodePresent = Boolean(regCode && regCode !== '0x' && regCode.length > 4);
-    } catch (rpcErr) {
-      warnings.push('RPC INSPECTION DEGRADED: ' + rpcErr.message);
-    }
-
-    var report = {
-      ok: warnings.every(function (w) { return w.indexOf('CRITICAL:') !== 0; }),
-      chainIdVerified777111: chainIdVerified,
-      scamAuditRegistryDeployed: registryCodePresent,
-      scamAuditRegistryAddress: CHAIN.contracts.ProvadiaScamAndAuditRegistry,
-      asset: asset,
-      recipient: toRaw,
-      recipientIsContract: destIsContract,
-      amountPrv: amtRaw,
-      amountWeiHex: '0x' + amountWei.toString(16),
-      warnings: warnings,
-      inspectedAtUtc: new Date().toISOString()
-    };
-    state.lastSecurityReport = report;
-    $('send-log').textContent = JSON.stringify(report, null, 2);
-    return report;
-  }
-
-  async function signAndSendPrv() {
-    var report = await runSecurityChamberInspection();
-    if (!report || !report.ok) return;
-    if (!window.ethereum) {
-      $('send-log').textContent += '\n\nNo MetaMask provider available to sign. Install/unlock MetaMask to broadcast on Chain 777111.';
-      return;
-    }
-    try {
-      await addOrSwitchProvadiaChain();
-      var accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-      var from = accounts[0];
-      setActiveAddress(from, 'METAMASK');
-      var txParams;
-      if (report.asset === 'native') {
-        txParams = { from: from, to: report.recipient, value: report.amountWeiHex };
-      } else {
-        // ERC-20 transfer(address,uint256) selector = 0xa9059cbb
-        var toPadded = report.recipient.slice(2).toLowerCase().padStart(64, '0');
-        var valPadded = report.amountWeiHex.slice(2).padStart(64, '0');
-        txParams = {
-          from: from,
-          to: CHAIN.contracts.ProvadiaNativeCoin,
-          value: '0x0',
-          data: '0xa9059cbb' + toPadded + valPadded
-        };
-      }
-      var txHash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [txParams] });
-      $('send-log').textContent = 'TRANSACTION BROADCAST ON PROVADIA CHAIN 777111!\nTX Hash: ' + txHash + '\nSigned directly by your wallet (zero house custody).';
-      setTimeout(refreshBalances, 2000);
-    } catch (err) {
-      $('send-log').textContent = 'Transaction cancelled or failed: ' + (err.message || String(err));
-    }
-  }
-
-  // ---- File 174 Payment Law Evaluator (Exact Constitutional Rules) ----
-  function evaluatePaymentLawUi() {
-    var cat = $('pl-category').value;
-    var method = $('pl-method').value;
-    var baseUsd = Number($('pl-usd').value);
-    var rate = Number($('pl-rate').value);
-    var box = $('pl-verdict-box');
-
-    if (!Number.isFinite(baseUsd) || baseUsd <= 0 || !Number.isFinite(rate) || rate <= 0) {
-      box.className = 'danger-box';
-      box.textContent = 'INVALID INPUT: Base USD price and PRV/USD rate must be positive numbers.';
-      return;
-    }
-
-    var isSoftware = (cat === 'software');
-    var coinUsd = isSoftware ? Number((baseUsd * 0.90).toFixed(2)) : Number(baseUsd.toFixed(2));
-    var prvDue = Number((coinUsd * rate).toFixed(4));
-    var savingsUsd = Number((baseUsd - coinUsd).toFixed(2));
-
-    if (method === 'ebay') {
-      box.className = 'danger-box';
-      box.innerHTML = '<strong>BLOCKED [UNAPPROVED_CHANNEL_EBAY_BLOCKED]:</strong> eBay is hard-blocked across ALL categories pending qualification. Allowed for <code>' + cat + '</code>: ' + (isSoftware ? 'PayPal, Stripe, or PROVADIA Coin (10% OFF = $' + coinUsd.toFixed(2) + ' / ' + prvDue + ' PRV).' : 'PROVADIA Coin ONLY (' + prvDue + ' PRV).');
-      return;
-    }
-
-    if (!isSoftware && method !== 'provadia_coin') {
-      box.className = 'danger-box';
-      box.innerHTML = '<strong>BLOCKED BY FILE 174 PAYMENT LAW [PROVADIA_COIN_ONLY_NON_SOFTWARE]:</strong> Non-software category <code>' + cat + '</code> settles exclusively in <strong>PROVADIA Coin (PRV)</strong>. <code>' + method.toUpperCase() + '</code> is hard-blocked under PCN-0131. Required settlement: <strong>' + prvDue + ' PRV</strong> ($' + coinUsd.toFixed(2) + ' ref).';
-      return;
-    }
-
-    box.className = 'ok-box';
-    if (isSoftware && method === 'provadia_coin') {
-      box.innerHTML = '<strong>APPROVED [SOFTWARE · PROVADIA COIN 10% OFF]:</strong> Base $' + baseUsd.toFixed(2) + ' → Automatic 10% OFF = <strong>$' + coinUsd.toFixed(2) + '</strong> (Save $' + savingsUsd.toFixed(2) + ') = <strong>' + prvDue + ' PRV</strong> at ' + rate + ' PRV/USD.';
-    } else if (isSoftware) {
-      box.innerHTML = '<strong>APPROVED [SOFTWARE · ' + method.toUpperCase() + ']:</strong> Total <strong>$' + baseUsd.toFixed(2) + ' USD</strong>. Switch to PROVADIA Coin to save 10% automatically ($' + coinUsd.toFixed(2) + ' / ' + prvDue + ' PRV).';
+document.getElementById('btn-connect-phantom').addEventListener('click', async () => {
+  try {
+    const conn = await connectPhantom();
+    document.getElementById('active-sol-addr').textContent = conn.publicKey;
+    document.getElementById('sol-seat-label').textContent = shortAddr(conn.publicKey, 6, 6);
+    logSol(`Connected Phantom non-custodially: ${conn.publicKey}. Reading live SOL & PROVADIA balances…`);
+    const b = await readSolanaWalletBalances(conn.publicKey);
+    if (b.liveRead) {
+      document.getElementById('bal-sol-native').textContent = `${b.solBalance.toFixed(4)} SOL`;
+      document.getElementById('bal-sol-provadia').textContent = `${b.provadiaBalance.toLocaleString(undefined, { maximumFractionDigits: 2 })} PROVADIA`;
+      logSol(`Balances synced from ${b.rpc}.\nSOL: ${b.solBalance.toFixed(4)}\nPROVADIA: ${b.provadiaBalance.toLocaleString()}`);
     } else {
-      box.innerHTML = '<strong>APPROVED [NON-SOFTWARE · PROVADIA COIN ONLY]:</strong> Category <code>' + cat + '</code> settles in <strong>' + prvDue + ' PRV</strong> ($' + coinUsd.toFixed(2) + ' ref). PayPal &amp; Stripe stay hard-blocked.';
+      logSol(`Connected ${conn.publicKey}. Public Solana RPC rate-limited; view live balance inside Phantom or step to /coin.html.`);
     }
+  } catch (err) {
+    logSol(`Phantom connect note: ${err.message}`);
   }
+});
 
-  // ---- Render Verified Contracts Directory ----
-  function renderContractsGrid() {
-    var grid = $('contracts-grid');
-    grid.innerHTML = '';
-    var entries = Object.entries(CHAIN.contracts || {});
-    for (var i = 0; i < entries.length; i += 1) {
-      var div = document.createElement('div');
-      div.className = 'contract-item';
-      var b = document.createElement('b');
-      b.textContent = entries[i][0];
-      var code = document.createElement('code');
-      code.textContent = entries[i][1];
-      div.appendChild(b);
-      div.appendChild(code);
-      grid.appendChild(div);
-    }
-  }
+mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
+  document.getElementById('sec-evm-wallet')?.classList.toggle('surfer-focus', phase === 'SEPARATE' || phase === 'OPERATE');
+  document.getElementById('sec-solana-wallet')?.classList.toggle('surfer-focus', phase === 'EXPLAIN' || phase === 'OPERATE');
+});
 
-  // ---- Solana Mainnet Read-Only Panel ----
-  async function updateSolanaPanel() {
-    $('sol-live-source').textContent = 'REFRESHING…';
-    if (window.PROVADIA_REAL_COIN && typeof window.PROVADIA_REAL_COIN.refreshSolanaLive === 'function') {
-      var snap = await window.PROVADIA_REAL_COIN.refreshSolanaLive();
-      $('sol-live-source').textContent = snap.source || 'AWAITING_LIVE_READ';
-      $('top-solana-status').textContent = snap.priceUsd ? ('$' + snap.priceUsd + ' · ' + snap.source) : (snap.source || 'READ-ONLY');
-      var parts = [];
-      if (snap.priceUsd) parts.push('Price $' + snap.priceUsd);
-      if (snap.fdvUsd) parts.push('FDV $' + Number(snap.fdvUsd).toLocaleString());
-      if (snap.reserveUsd) parts.push('Pool Liquidity $' + Number(snap.reserveUsd).toLocaleString());
-      if (snap.founderBalanceUi) parts.push('Live Founder Holding: ' + Number(snap.founderBalanceUi).toLocaleString() + ' PROVADIA');
-      $('sol-live-metrics').textContent = parts.length > 0
-        ? parts.join(' · ')
-        : 'Live quote awaiting RPC/DexScreener/VPS proxy — verify live chart directly on Pump.fun or Solscan.';
-    } else {
-      $('sol-live-source').textContent = 'STATIC_CANONICAL_FALLBACK';
-      $('top-solana-status').textContent = 'READ-ONLY CANONICAL';
-      $('sol-live-metrics').textContent = 'Verify live market data on Pump.fun or Solscan (zero invented numbers).';
-    }
-  }
-
-  // ---- Event Wiring ----
-  $('btn-connect-mm').addEventListener('click', connectMetaMask);
-  $('btn-add-chain').addEventListener('click', function () {
-    addOrSwitchProvadiaChain().then(function (ok) {
-      if (ok) $('send-log').textContent = 'PROVADIA Sovereign EVM (Chain ID 777111 / 0xbdb97) added/selected in MetaMask.';
-    }).catch(function (e) {
-      $('send-log').textContent = 'Add Chain 777111 error: ' + (e.message || String(e));
-    });
-  });
-  $('btn-inspect-founder').addEventListener('click', function () {
-    setActiveAddress(CHAIN.founderOwner, 'READ_ONLY_FOUNDER');
-  });
-  $('btn-refresh-bal').addEventListener('click', function () {
-    refreshChainHeader();
-    refreshBalances();
-  });
-  $('btn-apply-rpc').addEventListener('click', function () {
-    var next = $('rpc-custom-input').value.trim();
-    if (!/^https?:\/\//i.test(next)) return;
-    rpcUrl = next;
-    localStorage.setItem('provadia_wallet_rpc', rpcUrl);
-    refreshChainHeader();
-    refreshBalances();
-    resolveLivePmusdAddress();
-  });
-
-  $('btn-add-prv-logo').addEventListener('click', async function () {
-    $('logo-watchasset-log').textContent = 'Calling MetaMask wallet_watchAsset for PRV with official coin logo…';
-    try {
-      var res = await addPrvToMetaMask();
-      $('logo-watchasset-log').textContent = JSON.stringify(res, null, 2);
-    } catch (err) {
-      $('logo-watchasset-log').textContent = 'Add PRV Logo error: ' + (err.message || String(err));
-    }
-  });
-
-  $('btn-add-pmusd-logo').addEventListener('click', async function () {
-    $('logo-watchasset-log').textContent = 'Querying live Chain 777111 ProvadiaTokenFactory for PMUSD and calling wallet_watchAsset…';
-    try {
-      var res = await addPmusdToMetaMask();
-      $('logo-watchasset-log').textContent = JSON.stringify(res, null, 2);
-    } catch (err) {
-      $('logo-watchasset-log').textContent = 'Add PMUSD Logo error: ' + (err.message || String(err));
-    }
-  });
-  $('btn-copy-addr').addEventListener('click', function () {
-    if (!state.activeAddress) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(state.activeAddress).then(function () {
-        $('send-log').textContent = 'Copied public 0x address to clipboard: ' + state.activeAddress;
-      });
-    }
-  });
-
-  $('btn-vault-create').addEventListener('click', async function () {
-    var pass = $('vault-passphrase').value;
-    if (!pass || pass.length < 8) {
-      $('vault-log').textContent = 'Enter a strong passphrase (at least 8 characters) to encrypt your local vault.';
-      return;
-    }
-    try {
-      var phrase = generate12WordPhrase();
-      var env = await encryptAndStoreVault(phrase, pass);
-      state.unlockedVaultPhrase = phrase;
-      renderSeedGrid(phrase);
-      refreshVaultBadge();
-      setActiveAddress(env.publicAddress, 'LOCAL_VAULT');
-      $('vault-log').textContent = 'Created & encrypted device-only vault with WebCrypto AES-256-GCM + PBKDF2 (210,000 iters).\nPublic Address: ' + env.publicAddress + '\nSaved ONLY in localStorage — zero network calls made.';
-    } catch (err) {
-      $('vault-log').textContent = 'Vault creation failed: ' + (err.message || String(err));
-    }
-  });
-
-  $('btn-vault-unlock').addEventListener('click', async function () {
-    var pass = $('vault-passphrase').value;
-    if (!pass) { $('vault-log').textContent = 'Enter your vault passphrase to unlock.'; return; }
-    try {
-      var data = await unlockStoredVault(pass);
-      state.unlockedVaultPhrase = data.phrase;
-      refreshVaultBadge();
-      setActiveAddress(data.address, 'LOCAL_VAULT');
-      $('vault-log').textContent = 'Vault unlocked locally in RAM.\nPublic Address: ' + data.address + '\nCreated: ' + data.createdAtUtc;
-    } catch (err) {
-      $('vault-log').textContent = 'Unlock failed (wrong passphrase or no vault stored): ' + (err.message || String(err));
-    }
-  });
-
-  $('btn-vault-restore').addEventListener('click', async function () {
-    var pass = $('vault-passphrase').value;
-    var phrase = $('vault-restore-phrase').value.trim();
-    var words = phrase.split(/\s+/).filter(Boolean);
-    if (words.length !== 12) {
-      $('vault-log').textContent = 'Restore requires exactly 12 words separated by spaces.';
-      return;
-    }
-    if (!pass || pass.length < 8) {
-      $('vault-log').textContent = 'Enter a passphrase (at least 8 characters) to re-encrypt the restored vault locally.';
-      return;
-    }
-    try {
-      var env = await encryptAndStoreVault(words.join(' '), pass);
-      state.unlockedVaultPhrase = words.join(' ');
-      $('vault-restore-phrase').value = '';
-      refreshVaultBadge();
-      setActiveAddress(env.publicAddress, 'LOCAL_VAULT');
-      $('vault-log').textContent = 'Restored & encrypted device-only vault locally.\nDerived Public Address: ' + env.publicAddress;
-    } catch (err) {
-      $('vault-log').textContent = 'Restore failed: ' + (err.message || String(err));
-    }
-  });
-
-  $('btn-vault-lock').addEventListener('click', function () {
-    state.unlockedVaultPhrase = null;
-    $('vault-passphrase').value = '';
-    $('vault-seed-display').style.display = 'none';
-    $('vault-seed-words').innerHTML = '';
-    refreshVaultBadge();
-    $('vault-log').textContent = 'Local vault locked (decrypted phrase wiped from RAM).';
-  });
-
-  $('btn-vault-wipe').addEventListener('click', function () {
-    localStorage.removeItem(VAULT_STORAGE_KEY);
-    state.unlockedVaultPhrase = null;
-    $('vault-seed-display').style.display = 'none';
-    $('vault-seed-words').innerHTML = '';
-    refreshVaultBadge();
-    $('vault-log').textContent = 'Encrypted local vault removed from this browser device.';
-  });
-
-  $('btn-hide-seed').addEventListener('click', function () {
-    $('vault-seed-display').style.display = 'none';
-    $('vault-seed-words').innerHTML = '';
-  });
-
-  $('btn-security-inspect').addEventListener('click', runSecurityChamberInspection);
-  $('btn-send-tx').addEventListener('click', signAndSendPrv);
-  $('btn-eval-pl').addEventListener('click', evaluatePaymentLawUi);
-  $('pl-category').addEventListener('change', evaluatePaymentLawUi);
-  $('pl-method').addEventListener('change', evaluatePaymentLawUi);
-  $('btn-refresh-solana').addEventListener('click', updateSolanaPanel);
-
-  $('btn-connect-phantom').addEventListener('click', async function () {
-    $('phantom-out').textContent = 'Connecting Solana wallet (READ-ONLY)…';
-    try {
-      if (!window.PROVADIA_REAL_COIN || !window.PROVADIA_REAL_COIN.readVisitorSolanaWallet) {
-        throw new Error('Solana read-only helper not loaded.');
-      }
-      var res = await window.PROVADIA_REAL_COIN.readVisitorSolanaWallet();
-      $('phantom-out').textContent = JSON.stringify(res, null, 2);
-    } catch (err) {
-      $('phantom-out').textContent = 'Solana Read-Only Notice: ' + (err.message || String(err));
-    }
-  });
-
-  // Boot
-  renderContractsGrid();
-  refreshVaultBadge();
-  evaluatePaymentLawUi();
-  setActiveAddress(CHAIN.founderOwner, 'READ_ONLY_FOUNDER');
-  refreshChainHeader();
-  resolveLivePmusdAddress();
-  updateSolanaPanel();
-})();
+bootTelemetry();
 </script>
 </body>
 </html>

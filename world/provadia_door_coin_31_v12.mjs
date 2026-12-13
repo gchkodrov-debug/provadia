@@ -38,11 +38,12 @@ export const PLATES_11 = Object.freeze([
     shortLabel: 'Google',
     category: 'SIGN_IN_DOOR',
     provider: 'google',
+    authStatus: 'LIVE_GOOGLE_OAUTH',
     accentHex: 0x54ecff,
     bullets: [
-      { title: 'OAuth 2.0 Identity', explanation: 'Links your Google account cleanly to a deterministic PROVADIA Citizen ID without ever touching private wallet keys.' },
+      { title: 'LIVE Google OAuth 2.0', explanation: 'Links your Google account cleanly to a deterministic PROVADIA Citizen ID via live production OAuth without ever touching private wallet keys.' },
       { title: 'Private WA13 Home', explanation: 'Unlocks your private MY PROVADIA Sky-Sanctuary, shelves, and Solnik memory-consent controls.' },
-      { title: 'Honest Door Status', explanation: 'Opens immediately once Founder OAuth credentials are registered; zero fake or simulated logins.' },
+      { title: 'Production Door Open', explanation: 'Live on api.provadiacoin.com with credentials sealed in VPS systemd credstore; other 6 social OAuth doors remain honestly pending registration.' },
     ],
   },
   {

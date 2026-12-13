@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#030710" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <title>PROVADIA — The Eye of Eternity (Product #501 · Solnik Inside)</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --eye-bg: #030710;
+      --eye-glass: rgba(7, 14, 28, 0.88);
+      --eye-gold: #ecc46a;
+      --eye-cyan: #54e8ff;
+      --eye-emerald: #4cf0b4;
+      --eye-ink: #eef6ff;
+      --eye-muted: #98b4d2;
+      --eye-border: rgba(84, 232, 255, 0.28);
+      --eye-border-gold: rgba(236, 196, 106, 0.42);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--eye-bg);
+      color: var(--eye-ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    #eyeCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 1;
+    }
+    #provadia-screens-nav-root {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+    }
+    .eye-stage-overlay {
+      position: fixed;
+      top: 76px;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: minmax(320px, 410px) 1fr minmax(320px, 410px);
+      gap: 16px;
+      pointer-events: none;
+    }
+    .eye-panel {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      background: linear-gradient(168deg, rgba(8, 16, 32, 0.92), rgba(3, 7, 16, 0.94));
+      border: 1px solid var(--eye-border-gold);
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 240, 200, 0.14);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow: hidden;
+      min-height: 0;
+    }
+    .eye-panel.is-cyan {
+      border-color: rgba(84, 232, 255, 0.46);
+    }
+    .eye-panel-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(236, 196, 106, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .eye-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .eye-coin {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(236, 196, 106, 0.65);
+      box-shadow: 0 0 16px rgba(236, 196, 106, 0.28);
+      flex-shrink: 0;
+    }
+    .eye-kicker {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--eye-gold);
+    }
+    .eye-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .eye-panel-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-height: 0;
+    }
+    .eye-card {
+      border: 1px solid rgba(84, 232, 255, 0.22);
+      background: rgba(5, 11, 22, 0.80);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .eye-card.is-gold {
+      border-color: rgba(236, 196, 106, 0.38);
+    }
+    .eye-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--eye-gold);
+    }
+    .eye-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(84, 232, 255, 0.36);
+      background: rgba(84, 232, 255, 0.10);
+      color: var(--eye-cyan);
+      white-space: nowrap;
+    }
+    .eye-pill.is-gold {
+      border-color: rgba(236, 196, 106, 0.50);
+      background: rgba(236, 196, 106, 0.14);
+      color: #ffe8a8;
+    }
+    .eye-pill.is-emerald {
+      border-color: rgba(76, 240, 180, 0.48);
+      background: rgba(76, 240, 180, 0.12);
+      color: var(--eye-emerald);
+    }
+    .eye-phase-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .eye-phase-step {
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 5px 2px;
+      border-radius: 7px;
+      border: 1px solid rgba(84, 232, 255, 0.22);
+      background: rgba(10, 20, 38, 0.72);
+      color: var(--eye-muted);
+      cursor: pointer;
+    }
+    .eye-phase-step.is-current {
+      border-color: var(--eye-gold);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.30), rgba(20, 48, 86, 0.90));
+      color: #fff;
+      box-shadow: 0 0 14px rgba(236, 196, 106, 0.26);
+    }
+    .eye-phase-step.is-done {
+      border-color: rgba(76, 240, 180, 0.45);
+      color: var(--eye-emerald);
+    }
+    .eye-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .eye-btn {
+      appearance: none;
+      border: 1px solid rgba(84, 232, 255, 0.32);
+      background: rgba(12, 24, 44, 0.88);
+      color: #e6f4ff;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .eye-btn:hover {
+      border-color: var(--eye-cyan);
+      box-shadow: 0 0 16px rgba(84, 232, 255, 0.22);
+    }
+    .eye-btn.is-gold {
+      border-color: rgba(236, 196, 106, 0.62);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.26), rgba(18, 34, 60, 0.92));
+      color: #fff5d8;
+    }
+    .eye-btn.is-active {
+      border-color: var(--eye-gold);
+      background: rgba(236, 196, 106, 0.24);
+      color: #fff;
+    }
+    .eye-muted {
+      font-size: 11px;
+      color: var(--eye-muted);
+      line-height: 1.42;
+    }
+    .eye-stratum-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(84, 232, 255, 0.16);
+      background: rgba(8, 16, 32, 0.72);
+      cursor: pointer;
+    }
+    .eye-stratum-item.is-selected {
+      border-color: var(--eye-gold);
+      background: rgba(236, 196, 106, 0.11);
+    }
+    .eye-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .eye-world-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .eye-world-chip {
+      text-align: left;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(84, 232, 255, 0.22);
+      background: rgba(8, 18, 34, 0.80);
+      color: #e2f2ff;
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .eye-world-chip.is-selected {
+      border-color: var(--eye-gold);
+      background: rgba(236, 196, 106, 0.18);
+      color: #fff;
+    }
+    .eye-center-hud {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 6px;
+      pointer-events: none;
+    }
+    .eye-center-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(5, 11, 22, 0.88);
+      border: 1px solid rgba(236, 196, 106, 0.42);
+      backdrop-filter: blur(14px);
+      font-size: 11px;
+      color: #eef6ff;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .eye-solnik-log {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .eye-msg {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      border: 1px solid rgba(84, 232, 255, 0.24);
+      background: rgba(8, 20, 38, 0.84);
+    }
+    .eye-msg.is-user {
+      border-color: rgba(236, 196, 106, 0.34);
+      background: rgba(28, 22, 12, 0.65);
+    }
+    .eye-input {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(84, 232, 255, 0.34);
+      background: rgba(3, 8, 16, 0.92);
+      color: #eef6ff;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      outline: none;
+    }
+    .eye-input:focus { border-color: var(--eye-cyan); }
+    .eye-film-box {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(236, 196, 106, 0.40);
+      background: #020408;
+      aspect-ratio: 16 / 9;
+    }
+    .eye-film-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @media (min-width: 2400px) {
+      .eye-stage-overlay {
+        top: 108px;
+        left: 28px;
+        right: 28px;
+        bottom: 28px;
+        grid-template-columns: 560px 1fr 560px;
+        gap: 24px;
+      }
+      .eye-title { font-size: 20px; }
+      .eye-kicker { font-size: 13px; }
+      .eye-muted, .eye-msg, .eye-btn, .eye-input { font-size: 15px; }
+      .eye-card-head { font-size: 14px; }
+      .eye-pill { font-size: 13.5px; padding: 5px 11px; }
+    }
+    @media (max-width: 1080px) {
+      .eye-stage-overlay {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+        pointer-events: auto;
+      }
+      .eye-center-hud { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+  <canvas id="eyeCanvas" aria-label="The Eye of Eternity — Product #501 3D Observatory"></canvas>
+
+  <main class="eye-stage-overlay" aria-label="The Eye of Eternity Product #501 Console">
+    <!-- LEFT PANEL: Product #501 AI Surfer Choreography + 6 Strata / Real Earth / 29 Worlds -->
+    <section class="eye-panel" aria-label="Product #501 Observatory Controls">
+      <header class="eye-panel-head">
+        <div class="eye-brand">
+          <img class="eye-coin" src="/icons/provadia-coin-512.png" alt="PROVADIA Coin" />
+          <div>
+            <div class="eye-kicker">PRODUCT #501 · STANDALONE OBSERVATORY</div>
+            <div class="eye-title">The Eye of Eternity</div>
+          </div>
+        </div>
+        <span class="eye-pill is-emerald">OWN RESOURCES · $0</span>
+      </header>
+
+      <div class="eye-panel-body">
+        <!-- AI Surfer 5-Phase Choreography -->
+        <div class="eye-card is-gold">
+          <div class="eye-card-head">
+            <span>AI SURFER 5-PHASE SIGNATURE</span>
+            <span class="eye-pill is-gold" id="eyePhaseBadge">01 · PRESENT · 0%</span>
+          </div>
+          <div class="eye-phase-grid" id="eyePhaseGrid"></div>
+          <div class="eye-muted" id="eyePhaseSummary">The Eye of Eternity hovers whole in warm orichalcum and deep obsidian observatory light.</div>
+          <div class="eye-row">
+            <input type="range" id="eyeScrubber" min="0" max="100" value="0" style="flex:1;accent-color:#ecc46a;" aria-label="Strata separation scrubber" />
+            <button type="button" class="eye-btn is-gold" id="btnEyeActivate">✦ ACTIVATE</button>
+          </div>
+        </div>
+
+        <!-- Duty Switcher (Own Resources, Separate from 7 Social Cards) -->
+        <div class="eye-row" role="tablist" aria-label="Observatory Duties">
+          <button type="button" class="eye-btn is-active" data-eye-mode="SIX_STRATA">6 Strata</button>
+          <button type="button" class="eye-btn" data-eye-mode="REAL_EARTH">Real Earth</button>
+          <button type="button" class="eye-btn" data-eye-mode="PROVADIA_29">29 Worlds</button>
+          <button type="button" class="eye-btn" data-eye-mode="LIVE_FEEDS">Live Feeds</button>
+        </div>
+
+        <!-- Dynamic Duty Inspector -->
+        <div id="eyeDutyContent" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- CENTER HUD -->
+    <div class="eye-center-hud">
+      <div class="eye-center-pill">
+        <span><strong>PRODUCT #501</strong> · Drag to orbit · Scroll to zoom</span>
+        <span class="eye-pill is-gold" id="eyeCenterStats">6 STRATA · 29 WORLDS · REAL EARTH</span>
+        <span class="eye-pill is-emerald">SEPARATE FROM W13 SOCIAL CARDS</span>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: SOLNIK INSIDE (MCR-0150) + Founder Globe Film Feed -->
+    <aside class="eye-panel is-cyan" aria-label="Solnik Inside Intelligence">
+      <header class="eye-panel-head">
+        <div>
+          <div class="eye-kicker" style="color:var(--eye-cyan);">SOLNIK INSIDE · MCR-0150</div>
+          <div class="eye-title">Built-In Product Intelligence</div>
+        </div>
+        <span class="eye-pill is-emerald" id="solnikModeBadge">OFFLINE MIND ($0)</span>
+      </header>
+
+      <div class="eye-panel-body">
+        <!-- Solnik 3-Road Mode Selector -->
+        <div class="eye-card">
+          <div class="eye-card-head">
+            <span>INDEPENDENT MIND &amp; WAKE ROADS</span>
+            <span class="eye-pill">0 PAID CALLS</span>
+          </div>
+          <div class="eye-row">
+            <button type="button" class="eye-btn is-active" data-solnik-mode="OFFLINE_DETERMINISTIC">Offline Mind</button>
+            <button type="button" class="eye-btn" data-solnik-mode="FREE_VPS_WAKE">Free VPS Wake</button>
+            <button type="button" class="eye-btn" data-solnik-mode="BYO_KEY">BYO Key</button>
+          </div>
+          <div id="solnikByoWrap" style="display:none;">
+            <input type="password" id="solnikByoInput" class="eye-input" placeholder="Optional personal API key (ephemeral memory only — never saved)" />
+          </div>
+          <div class="eye-solnik-log" id="solnikLog"></div>
+          <div class="eye-row">
+            <button type="button" class="eye-btn" data-quick-ask="Explain all 6 strata in Product #501">6 Strata</button>
+            <button type="button" class="eye-btn" data-quick-ask="Scan Real Earth seismic feeds">Real Earth</button>
+            <button type="button" class="eye-btn" data-quick-ask="Inspect the 29 PROVADIA worlds">29 Worlds</button>
+            <button type="button" class="eye-btn" data-quick-ask="React to the Founder's Globe Film">Globe Film</button>
+          </div>
+          <form id="solnikForm" class="eye-row" style="flex-wrap:nowrap;">
+            <input type="text" id="solnikInput" class="eye-input" placeholder="Ask Solnik MCR-0150 about the Eye..." />
+            <button type="submit" class="eye-btn is-gold">Ask</button>
+          </form>
+        </div>
+
+        <!-- Film Agent Live Feed inside the Eye -->
+        <div class="eye-card is-gold">
+          <div class="eye-card-head">
+            <span>FILM AGENT · FOUNDER'S GLOBE FILM</span>
+            <a href="/globe_film.html" class="eye-pill is-gold" style="text-decoration:none;">Open Cinema →</a>
+          </div>
+          <div class="eye-film-box">
+            <video id="eyeFounderFilm" src="https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="eye-muted" id="eyeFilmTelemetry">
+            Exact CDN loop · 3840×2160 @ 24fps · $0.00 credit cost · never recreated.
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import {
+      createEyeProduct501V18,
+      EYE_FIVE_PHASES,
+      EYE_SIX_STRATA,
+      REAL_EARTH_LANDMARKS,
+    } from '/js/eye_product_501_v18.mjs';
+    import { FOUNDER_GLOBE_FILM_CANON } from '/js/film_agent_solnik_v18.mjs';
+
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const phaseGrid = document.getElementById('eyePhaseGrid');
+    const phaseBadge = document.getElementById('eyePhaseBadge');
+    const phaseSummary = document.getElementById('eyePhaseSummary');
+    const scrubber = document.getElementById('eyeScrubber');
+    const btnActivate = document.getElementById('btnEyeActivate');
+    const dutyContent = document.getElementById('eyeDutyContent');
+    const solnikModeBadge = document.getElementById('solnikModeBadge');
+    const solnikByoWrap = document.getElementById('solnikByoWrap');
+    const solnikByoInput = document.getElementById('solnikByoInput');
+    const solnikLog = document.getElementById('solnikLog');
+    const solnikForm = document.getElementById('solnikForm');
+    const solnikInput = document.getElementById('solnikInput');
+    const filmVideo = document.getElementById('eyeFounderFilm');
+    const filmTelemetry = document.getElementById('eyeFilmTelemetry');
+
+    filmVideo?.addEventListener('error', () => {
+      if (filmVideo.getAttribute('src') !== FOUNDER_GLOBE_FILM_CANON.fallbackUrl) {
+        filmVideo.setAttribute('src', FOUNDER_GLOBE_FILM_CANON.fallbackUrl);
+      }
+    });
+
+    const eye = createEyeProduct501V18(THREE, {
+      OrbitControls,
+      canvas: document.getElementById('eyeCanvas'),
+      onStateChange: renderUI,
+    });
+
+    function renderUI(st) {
+      const pct = Math.round(st.progress * 100);
+      phaseBadge.textContent = `${st.phaseDetail.label} · ${pct}%`;
+      phaseSummary.textContent = st.phaseDetail.summary;
+      scrubber.value = String(pct);
+      btnActivate.textContent = st.isPlayingSequence ? '❚❚ PAUSE' : '✦ ACTIVATE';
+
+      phaseGrid.innerHTML = EYE_FIVE_PHASES.map((ph) => {
+        const cls = ph.id === st.phase ? 'is-current' : (st.progress >= ph.max ? 'is-done' : '');
+        const mid = Math.min(0.96, (ph.min + Math.min(ph.max, 1)) / 2);
+        return `<button type="button" class="eye-phase-step ${cls}" data-jump-progress="${mid.toFixed(2)}">${esc(ph.id)}</button>`;
+      }).join('');
+      phaseGrid.querySelectorAll('[data-jump-progress]').forEach((b) => {
+        b.addEventListener('click', () => {
+          eye.pauseActivateSequence();
+          eye.setProgress(Number(b.getAttribute('data-jump-progress')));
+        });
+      });
+
+      document.querySelectorAll('[data-eye-mode]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-eye-mode') === st.mode);
+      });
+
+      // Render Duty Content
+      if (st.mode === 'SIX_STRATA') {
+        dutyContent.innerHTML = `
+          <div class="eye-card">
+            <div class="eye-card-head">
+              <span>6 SEPARABLE OBSERVATORY STRATA</span>
+              <span class="eye-pill">PRODUCT #501</span>
+            </div>
+            ${EYE_SIX_STRATA.map((s) => `
+              <div class="eye-stratum-item ${st.selectedStratumId === s.id ? 'is-selected' : ''}" data-select-stratum="${esc(s.id)}">
+                <input type="checkbox" data-toggle-stratum="${esc(s.id)}" ${st.strataVisibility[s.id] ? 'checked' : ''} style="margin-top:3px;accent-color:#ecc46a;" />
+                <span class="eye-swatch" style="background:${esc(s.color)};box-shadow:0 0 8px ${esc(s.color)};"></span>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:11.5px;font-weight:700;color:#fff;">${esc(s.name)}</div>
+                  <div class="eye-muted">${esc(s.role)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        dutyContent.querySelectorAll('[data-toggle-stratum]').forEach((cb) => {
+          cb.addEventListener('click', (e) => e.stopPropagation());
+          cb.addEventListener('change', (e) => eye.toggleStratum(cb.getAttribute('data-toggle-stratum'), e.target.checked));
+        });
+        dutyContent.querySelectorAll('[data-select-stratum]').forEach((el) => {
+          el.addEventListener('click', () => eye.selectStratum(el.getAttribute('data-select-stratum')));
+        });
+      } else if (st.mode === 'REAL_EARTH') {
+        const eq = st.liveFeeds.usgsSeismic;
+        dutyContent.innerHTML = `
+          <div class="eye-card">
+            <div class="eye-card-head">
+              <span>REAL EARTH · 177 NATIONS &amp; SEISMIC</span>
+              <span class="eye-pill is-emerald">${esc(eq.status)}</span>
+            </div>
+            <div class="eye-muted">Anchored at Solnitsata, Provadia (~5600 BCE). Free public USGS M4.5+ events today: <strong>${eq.count}</strong>.</div>
+            ${eq.topEvents.length ? eq.topEvents.map((ev) => `
+              <div class="eye-stratum-item">
+                <span class="eye-pill is-gold">M${esc(ev.mag)}</span>
+                <div class="eye-muted">${esc(ev.place)}</div>
+              </div>
+            `).join('') : '<div class="eye-muted">Live seismic list populates automatically when USGS public feed is reachable (zero keys, $0).</div>'}
+            <div class="eye-card-head" style="margin-top:4px;"><span>KEY MERIDIAN ANCHORS</span></div>
+            ${REAL_EARTH_LANDMARKS.map((lm) => `
+              <div class="eye-stratum-item">
+                <div style="flex:1;">
+                  <div style="font-size:11px;font-weight:700;color:#fff;">${esc(lm.name)} <span style="color:#54e8ff;font-weight:400;">(${lm.lat}°, ${lm.lon}°)</span></div>
+                  <div class="eye-muted">${esc(lm.note)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (st.mode === 'PROVADIA_29') {
+        const sel = st.worlds.find((w) => w.code === st.selectedWorldCode) || st.worlds[0];
+        dutyContent.innerHTML = `
+          <div class="eye-card is-gold">
+            <div class="eye-card-head">
+              <span>SELECTED WORLD · ${esc(sel.code)}</span>
+              <span class="eye-pill is-gold">${st.worldsCount} CANONICAL</span>
+            </div>
+            <div style="font-size:13px;font-weight:800;color:#fff;">${esc(sel.name)}</div>
+            <div class="eye-muted">${esc(sel.summary)}</div>
+          </div>
+          <div class="eye-card">
+            <div class="eye-card-head"><span>ALL ${st.worldsCount} PROVADIA WORLDS (ORBITAL RING)</span></div>
+            <div class="eye-world-list">
+              ${st.worlds.map((w) => `
+                <button type="button" class="eye-world-chip ${w.code === st.selectedWorldCode ? 'is-selected' : ''}" data-select-world="${esc(w.code)}">
+                  <strong>${esc(w.code)}</strong> · ${esc(w.name)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        dutyContent.querySelectorAll('[data-select-world]').forEach((b) => {
+          b.addEventListener('click', () => eye.selectWorld(b.getAttribute('data-select-world')));
+        });
+      } else {
+        const vf = st.liveFeeds.vpsHealth;
+        const cp = st.liveFeeds.civilizationPulse;
+        const fm = st.liveFeeds.filmStatus;
+        dutyContent.innerHTML = `
+          <div class="eye-card">
+            <div class="eye-card-head">
+              <span>LIVE OBSERVATORY FEEDS</span>
+              <button type="button" class="eye-btn" id="btnRefreshFeeds" style="padding:3px 8px;font-size:10px;">Refresh</button>
+            </div>
+            <div class="eye-stratum-item"><div class="eye-muted"><strong>House VPS /api/health:</strong> ${esc(vf.summary)}</div></div>
+            <div class="eye-stratum-item"><div class="eye-muted"><strong>Civilization Pulse:</strong> ${cp.worldsActive} Worlds · Agents: ${esc(cp.agentsOnline ?? cp.status)}</div></div>
+            <div class="eye-stratum-item"><div class="eye-muted"><strong>Film Agent CDN:</strong> ${esc(fm.status)} · Zero-Credit Loop (${FOUNDER_GLOBE_FILM_CANON.resolution})</div></div>
+            <div class="eye-stratum-item"><div class="eye-muted"><strong>USGS Seismic:</strong> ${esc(st.liveFeeds.usgsSeismic.status)} (${st.liveFeeds.usgsSeismic.count} events)</div></div>
+          </div>
+        `;
+        dutyContent.querySelector('#btnRefreshFeeds')?.addEventListener('click', () => eye.refreshLiveFeeds());
+      }
+
+      // Solnik Inside Panel
+      solnikModeBadge.textContent =
+        st.solnikMode === 'OFFLINE_DETERMINISTIC'
+          ? 'OFFLINE MIND ($0)'
+          : st.solnikMode === 'FREE_VPS_WAKE'
+            ? 'FREE VPS WAKE ($0)'
+            : 'BYO KEY (MEMORY ONLY)';
+      solnikByoWrap.style.display = st.solnikMode === 'BYO_KEY' ? 'block' : 'none';
+      document.querySelectorAll('[data-solnik-mode]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-solnik-mode') === st.solnikMode);
+      });
+
+      solnikLog.innerHTML = st.solnikHistory
+        .map(
+          (m) => `
+          <div class="eye-msg ${m.role === 'user' ? 'is-user' : ''}">
+            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.06em;color:${m.role === 'user' ? '#ecc46a' : '#54e8ff'};margin-bottom:3px;">
+              ${m.role === 'user' ? 'CITIZEN' : `SOLNIK MCR-0150 · ${esc(m.mode || 'OFFLINE')}`}
+            </div>
+            <div>${esc(m.text)}</div>
+          </div>`
+        )
+        .join('');
+      solnikLog.scrollTop = solnikLog.scrollHeight;
+
+      filmTelemetry.textContent = `Film Agent: ${st.liveFeeds.filmStatus.status} · ${FOUNDER_GLOBE_FILM_CANON.resolution} @ ${FOUNDER_GLOBE_FILM_CANON.fps}fps · $0.00 credit cost.`;
+    }
+
+    scrubber.addEventListener('input', (e) => {
+      eye.pauseActivateSequence();
+      eye.setProgress(Number(e.target.value) / 100);
+    });
+    btnActivate.addEventListener('click', () => {
+      if (eye.getState().isPlayingSequence) eye.pauseActivateSequence();
+      else eye.playActivateSequence();
+    });
+    document.querySelectorAll('[data-eye-mode]').forEach((b) => {
+      b.addEventListener('click', () => eye.setMode(b.getAttribute('data-eye-mode')));
+    });
+    document.querySelectorAll('[data-solnik-mode]').forEach((b) => {
+      b.addEventListener('click', () => eye.setSolnikMode(b.getAttribute('data-solnik-mode')));
+    });
+    solnikByoInput.addEventListener('change', (e) => eye.setEphemeralByoKey(e.target.value));
+    document.querySelectorAll('[data-quick-ask]').forEach((b) => {
+      b.addEventListener('click', () => eye.askSolnik(b.getAttribute('data-quick-ask')));
+    });
+    solnikForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (solnikInput.value.trim()) {
+        eye.askSolnik(solnikInput.value.trim());
+        solnikInput.value = '';
+      }
+    });
+
+    eye.mount();
+    renderUI(eye.getState());
+
+    // URL query hooks for Playwright 4K Proof 02 (?stage=separate, ?progress=0.58, ?activate=1)
+    const params = new URLSearchParams(window.location.search);
+    const stage = (params.get('stage') || '').toLowerCase();
+    if (stage === 'separate') eye.setProgress(0.42);
+    else if (stage === 'explain') eye.setProgress(0.64);
+    else if (stage === 'operate') eye.setProgress(0.82);
+    else if (params.get('progress')) eye.setProgress(Number(params.get('progress')));
+    else if (params.get('activate') === '1') eye.playActivateSequence();
+  </script>
+</body>
+</html>

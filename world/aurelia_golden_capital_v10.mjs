@@ -22,6 +22,15 @@ function createSeededRand(seed = 20261212) {
   };
 }
 
+export const AURELIA_V18_PORTALS = Object.freeze([
+  { id: 'W13_SOCIAL', label: 'World 13 · Social Media Universe', href: '/w13_social_universe.html', x: 0, z: -11.5, accentHex: 0x54ecff },
+  { id: 'EYE_501', label: 'The Eye of Eternity · Product #501', href: '/eye_of_eternity.html', x: 0, z: -11.5, accentHex: 0x7ef6ff },
+  { id: 'GLOBE_FILM', label: 'Globe Film · Ancient to Now', href: '/globe_film.html', x: -16, z: -10, accentHex: 0xffd268 },
+  { id: 'BLOCKCHAIN_22', label: 'Blockchain & 22 Contracts', href: '/blockchain.html', x: 16, z: -10, accentHex: 0x58e8ff },
+  { id: 'CONTRACTS_22', label: '22 Contracts Join & Buy', href: '/contracts_22.html', x: -20, z: -2, accentHex: 0xf4c452 },
+  { id: 'NERVOUS_SYSTEM', label: 'Nervous System · Live Mesh', href: '/nervous_system.html', x: 20, z: -2, accentHex: 0x62f4ff },
+]);
+
 export function buildAureliaGoldenCapital(THREE, mats) {
   const rand = createSeededRand(202602);
   const group = new THREE.Group();
@@ -356,6 +365,210 @@ export function buildAureliaGoldenCapital(THREE, mats) {
   canalWarmLight.position.set(0, 12, 24);
   group.add(grandPlazaLight, canalWarmLight);
 
+  // ── 8. FILE 237 (v18.0) — AURELIA LIVE 3D W13 CLOCKWORK OBSERVATORY PODIUM + IN-CITY SCREEN PORTALS ──
+  // Mounted strictly inside the unlocked Aurelia 3D city (ZERO impact on File 230 at-rest arrival cylinder!).
+  const portalHitTargets = [];
+  const w13ObservatoryPodium = new THREE.Group();
+  w13ObservatoryPodium.name = 'W13_CLOCKWORK_OBSERVATORY_PODIUM_V18';
+  w13ObservatoryPodium.position.set(0, 3.48, -11.5);
+  group.add(w13ObservatoryPodium);
+
+  const obsBronzeMat = (mats && mats.darkBronze) || new THREE.MeshStandardMaterial({
+    color: 0x4d3c28,
+    metalness: 0.84,
+    roughness: 0.30,
+  });
+  const obsGoldMat = (mats && mats.orichalcumGold) || goldenDomeMat;
+  const obsCyanMat = new THREE.MeshStandardMaterial({
+    color: 0x5ef4ff,
+    emissive: new THREE.Color(0x38e4ff),
+    emissiveIntensity: 1.55,
+    roughness: 0.18,
+    metalness: 0.25,
+  });
+
+  // Stepped Octagonal Marble & Orichalcum Podium Plinth + Glowing Cyan Ley-Ring
+  const podStep1 = new THREE.Mesh(new THREE.CylinderGeometry(5.8, 6.4, 0.85, 8), warmMarbleMat);
+  podStep1.position.y = 0.425;
+  const podStep2 = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 5.1, 0.95, 8), obsBronzeMat);
+  podStep2.position.y = 1.32;
+  const podCollar = new THREE.Mesh(new THREE.TorusGeometry(4.7, 0.18, 10, 32), obsGoldMat);
+  podCollar.rotation.x = Math.PI * 0.5;
+  podCollar.position.y = 1.82;
+  const podLeyRing = new THREE.Mesh(new THREE.TorusGeometry(5.95, 0.10, 8, 40), obsCyanMat);
+  podLeyRing.rotation.x = Math.PI * 0.5;
+  podLeyRing.position.y = 0.88;
+  w13ObservatoryPodium.add(podStep1, podStep2, podCollar, podLeyRing);
+
+  // Sculpted Observatory Column Tower lifting the parting Clockwork Dome above Aurelia's red roofs!
+  const obsPedestalShaft = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 3.1, 6.2, 12), obsBronzeMat);
+  obsPedestalShaft.position.y = 4.9;
+  const obsCrownRing = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.22, 10, 36), obsGoldMat);
+  obsCrownRing.rotation.x = Math.PI * 0.5;
+  obsCrownRing.position.y = 8.1;
+  w13ObservatoryPodium.add(obsPedestalShaft, obsCrownRing);
+
+  // Parting 2-Half Sculpted Bronze Clockwork Dome (`domeHalfW`, `domeHalfE`)
+  const domePivotY = 8.4;
+  const domeHalfW = new THREE.Group();
+  domeHalfW.name = 'W13_Clockwork_Dome_Half_W';
+  domeHalfW.position.set(0, domePivotY, 0);
+  const domeShellW = new THREE.Mesh(
+    new THREE.SphereGeometry(3.35, 22, 14, Math.PI * 0.5, Math.PI, 0, Math.PI * 0.56),
+    obsBronzeMat,
+  );
+  domeShellW.material.side = THREE.DoubleSide;
+  const domeRibW = new THREE.Mesh(new THREE.TorusGeometry(3.42, 0.12, 8, 24, Math.PI * 0.56), obsGoldMat);
+  domeRibW.rotation.y = Math.PI;
+  domeHalfW.add(domeShellW, domeRibW);
+
+  const domeHalfE = new THREE.Group();
+  domeHalfE.name = 'W13_Clockwork_Dome_Half_E';
+  domeHalfE.position.set(0, domePivotY, 0);
+  const domeShellE = new THREE.Mesh(
+    new THREE.SphereGeometry(3.35, 22, 14, -Math.PI * 0.5, Math.PI, 0, Math.PI * 0.56),
+    obsBronzeMat,
+  );
+  domeShellE.material.side = THREE.DoubleSide;
+  const domeRibE = new THREE.Mesh(new THREE.TorusGeometry(3.42, 0.12, 8, 24, Math.PI * 0.56), obsGoldMat);
+  domeHalfE.add(domeShellE, domeRibE);
+  w13ObservatoryPodium.add(domeHalfW, domeHalfE);
+
+  // 6-Strata Eye of Eternity Core (`STRATUM_01_SOLNIK_CORE` .. `STRATUM_06_CLOCKWORK_CROWN`)
+  const eyeStrataGroup = new THREE.Group();
+  eyeStrataGroup.name = 'W13_6Strata_Eye_Of_Eternity_Core';
+  eyeStrataGroup.position.set(0, domePivotY + 1.55, 0);
+  const eyeStrataRings = [];
+  const strataRadii = [0.68, 1.05, 1.42, 1.78, 2.12, 2.48];
+  const strataNames = [
+    'STRATUM_01_SOLNIK_CORE',
+    'STRATUM_02_EARTH_CRUST',
+    'STRATUM_03_OCEAN_LEY',
+    'STRATUM_04_ATMOS_NET',
+    'STRATUM_05_29_WORLDS',
+    'STRATUM_06_CLOCKWORK_CROWN',
+  ];
+  const eyeCorePrism = new THREE.Mesh(new THREE.OctahedronGeometry(0.58, 1), obsCyanMat);
+  eyeCorePrism.name = strataNames[0];
+  eyeStrataGroup.add(eyeCorePrism);
+  for (let s = 1; s < strataRadii.length; s += 1) {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(strataRadii[s], 0.065, 8, 28),
+      s % 2 === 1 ? obsCyanMat : obsGoldMat,
+    );
+    ring.name = strataNames[s];
+    ring.rotation.x = (s * 0.42);
+    ring.rotation.y = (s * 0.65);
+    eyeStrataGroup.add(ring);
+    eyeStrataRings.push(ring);
+  }
+  const eyeHitProxy = new THREE.Mesh(new THREE.SphereGeometry(2.5, 12, 10), new THREE.MeshBasicMaterial({ visible: false }));
+  eyeHitProxy.userData = { portalId: 'EYE_501', label: 'The Eye of Eternity · Product #501', href: '/eye_of_eternity.html' };
+  eyeStrataGroup.add(eyeHitProxy);
+  portalHitTargets.push(eyeHitProxy);
+  w13ObservatoryPodium.add(eyeStrataGroup);
+
+  // 7 Glowing Social Hologram Beacons (`TikTok`, `YouTube`, `Instagram`, `Snapchat`, `Pinterest`, `Facebook`, `X`)
+  const SOCIAL_BEACONS_7 = [
+    { name: 'TikTok', color: 0x58f2ff },
+    { name: 'YouTube', color: 0xff8a7a },
+    { name: 'Instagram', color: 0xffb8e0 },
+    { name: 'Snapchat', color: 0xffe878 },
+    { name: 'Pinterest', color: 0xff9a8a },
+    { name: 'Facebook', color: 0x7ab8ff },
+    { name: 'X', color: 0xc8f4ff },
+  ];
+  const socialBeaconNodes = [];
+  const beaconsOrbitGroup = new THREE.Group();
+  beaconsOrbitGroup.name = 'W13_7_Social_Hologram_Beacons';
+  beaconsOrbitGroup.position.set(0, domePivotY + 2.8, 0);
+  for (let b = 0; b < SOCIAL_BEACONS_7.length; b += 1) {
+    const sb = SOCIAL_BEACONS_7[b];
+    const ang = (b / SOCIAL_BEACONS_7.length) * Math.PI * 2;
+    const orbitR = 5.4;
+    const node = new THREE.Group();
+    node.name = `W13_Social_Beacon_${sb.name}`;
+    const cardMat = new THREE.MeshBasicMaterial({
+      color: sb.color,
+      transparent: true,
+      opacity: 0.78,
+      side: THREE.DoubleSide,
+    });
+    const holoCard = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 1.05), cardMat);
+    const frame = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.04, 6, 4), obsGoldMat);
+    frame.rotation.z = Math.PI * 0.25;
+    const thread = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.03, 0.03, 2.2, 6),
+      new THREE.MeshBasicMaterial({ color: 0x54ecff, transparent: true, opacity: 0.45 }),
+    );
+    thread.position.y = -1.45;
+    holoCard.userData = { portalId: 'W13_SOCIAL', label: `W13 Social Universe (${sb.name})`, href: '/w13_social_universe.html' };
+    node.add(holoCard, frame, thread);
+    node.position.set(Math.cos(ang) * orbitR, 0.8 + (b % 2) * 0.55, Math.sin(ang) * orbitR);
+    node.lookAt(0, node.position.y, 0);
+    beaconsOrbitGroup.add(node);
+    portalHitTargets.push(holoCard);
+    socialBeaconNodes.push({ node, ang, orbitR, baseY: 0.8 + (b % 2) * 0.55 });
+  }
+  w13ObservatoryPodium.add(beaconsOrbitGroup);
+
+  const podiumHitProxy = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 7.6, 10), new THREE.MeshBasicMaterial({ visible: false }));
+  podiumHitProxy.position.y = 4.2;
+  podiumHitProxy.userData = { portalId: 'W13_SOCIAL', label: 'World 13 · Social Media Universe', href: '/w13_social_universe.html' };
+  w13ObservatoryPodium.add(podiumHitProxy);
+  portalHitTargets.push(podiumHitProxy);
+
+  const obsLight = new THREE.PointLight(0x52ecff, 4.2, 34, 1.4);
+  obsLight.position.set(0, domePivotY + 2.2, 0);
+  w13ObservatoryPodium.add(obsLight);
+
+  // Organized In-City v18 Screen Portal Waystones flanking Aurelia's Grand Plaza
+  const waystoneCrystals = [];
+  for (let p = 2; p < AURELIA_V18_PORTALS.length; p += 1) {
+    const pSpec = AURELIA_V18_PORTALS[p];
+    const wg = new THREE.Group();
+    wg.name = `Aurelia_Portal_Waystone_${pSpec.id}`;
+    wg.position.set(pSpec.x, 3.45, pSpec.z);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.58, 3.2, 8), obsBronzeMat);
+    shaft.position.y = 1.6;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.06, 8, 20), obsGoldMat);
+    ring.position.y = 3.65;
+    const crys = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.46, 0),
+      new THREE.MeshStandardMaterial({
+        color: pSpec.accentHex,
+        emissive: new THREE.Color(pSpec.accentHex),
+        emissiveIntensity: 1.45,
+        roughness: 0.18,
+      }),
+    );
+    crys.position.y = 3.65;
+    const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 4.4, 8), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.position.y = 2.2;
+    hit.userData = { portalId: pSpec.id, label: pSpec.label, href: pSpec.href };
+    wg.add(shaft, ring, crys, hit);
+    group.add(wg);
+    portalHitTargets.push(hit);
+    waystoneCrystals.push({ crys, ring, phase: p * 1.1 });
+  }
+  buildingsMeta.push({ name: 'W13 Clockwork Observatory Podium (Eye #501 + 7 Beacons)', x: 0, z: -11.5 });
+
+  let observatoryOpenOverride = null;
+  function setObservatoryOpen(fractionOrNull) {
+    observatoryOpenOverride = fractionOrNull === null || fractionOrNull === undefined
+      ? null
+      : Math.max(0, Math.min(1, Number(fractionOrNull) || 0));
+    return observatoryOpenOverride;
+  }
+
+  function pickPortalFromRaycaster(raycaster) {
+    if (!raycaster || typeof raycaster.intersectObjects !== 'function') return null;
+    const hits = raycaster.intersectObjects(portalHitTargets, false);
+    if (!hits || hits.length === 0) return null;
+    const ud = hits[0].object && hits[0].object.userData;
+    return ud ? { portalId: ud.portalId, label: ud.label, href: ud.href, distance: Number((hits[0].distance || 0).toFixed(2)) } : null;
+  }
+
   function update(dt, t, timeOfDay) {
     const isNight = timeOfDay === 'NIGHT';
     const isSunset = timeOfDay === 'SUNSET';
@@ -364,6 +577,36 @@ export function buildAureliaGoldenCapital(THREE, mats) {
     lanternGlowMat.emissiveIntensity = isNight ? 2.4 : (isSunset ? 1.65 : 0.65);
     grandPlazaLight.intensity = isNight ? 7.2 : (isSunset ? 4.8 : 2.2);
     canalWarmLight.intensity = isNight ? 5.2 : (isSunset ? 3.4 : 1.5);
+
+    // Animate W13 Parting 2-Half Bronze Clockwork Dome + 6-Strata Eye Core + 7 Social Beacons!
+    const openFrac = observatoryOpenOverride !== null
+      ? observatoryOpenOverride
+      : (0.55 + 0.40 * Math.sin(t * 0.42));
+    domeHalfW.position.x = -openFrac * 1.65;
+    domeHalfW.rotation.z = openFrac * 0.34;
+    domeHalfE.position.x = openFrac * 1.65;
+    domeHalfE.rotation.z = -openFrac * 0.34;
+
+    eyeStrataGroup.position.y = domePivotY + 1.35 + openFrac * 1.25 + Math.sin(t * 1.6) * 0.12;
+    eyeCorePrism.rotation.y = t * 1.1;
+    eyeCorePrism.rotation.x = Math.sin(t * 0.8) * 0.35;
+    for (let s = 0; s < eyeStrataRings.length; s += 1) {
+      eyeStrataRings[s].rotation.z = t * (0.32 + s * 0.14) * (s % 2 === 0 ? 1 : -1);
+      eyeStrataRings[s].rotation.y = t * (0.24 + s * 0.08);
+    }
+    beaconsOrbitGroup.rotation.y = t * 0.22;
+    for (let b = 0; b < socialBeaconNodes.length; b += 1) {
+      const bn = socialBeaconNodes[b];
+      bn.node.position.y = bn.baseY + Math.sin(t * 1.8 + b) * 0.22 + openFrac * 0.45;
+    }
+    obsLight.intensity = (isNight ? 6.4 : 4.2) + openFrac * 2.4;
+
+    for (let w = 0; w < waystoneCrystals.length; w += 1) {
+      const wc = waystoneCrystals[w];
+      wc.crys.rotation.y = t * 1.2 + wc.phase;
+      wc.crys.position.y = 3.65 + Math.sin(t * 2.0 + wc.phase) * 0.16;
+      wc.ring.rotation.y = -t * 0.8 + wc.phase;
+    }
 
     for (let i = 0; i < rotatingCrowns.length; i += 1) {
       rotatingCrowns[i].rotation.y += dt * (i === 0 ? 0.42 : 0.58);
@@ -384,7 +627,24 @@ export function buildAureliaGoldenCapital(THREE, mats) {
     }
   }
 
-  return { group, buildingsMeta, citizensMeta: citizens, bargesMeta: barges, update };
+  const aureliaApi = {
+    group,
+    buildingsMeta,
+    citizensMeta: citizens,
+    bargesMeta: barges,
+    w13ObservatoryPodium,
+    portalHitTargets,
+    portals: AURELIA_V18_PORTALS,
+    setObservatoryOpen,
+    pickPortalFromRaycaster,
+    update,
+  };
+
+  if (typeof window !== 'undefined') {
+    window.PROVADIA_AURELIA_W13_PODIUM = aureliaApi;
+  }
+
+  return aureliaApi;
 }
 
 /**

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#02050c" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <title>PROVADIA — The Globe Film Screen · Ancient to Now (Film Agent + Solnik MCR-0150)</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+  <style>
+    :root {
+      --gf-bg: #02050c;
+      --gf-gold: #ecc46a;
+      --gf-cyan: #54e8ff;
+      --gf-emerald: #4cf0b4;
+      --gf-ink: #eef6ff;
+      --gf-muted: #9ab4d2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 20%, rgba(20, 42, 76, 0.28), #02050c 68%);
+      color: var(--gf-ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    #provadia-screens-nav-root {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .gf-shell {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 18px 22px 28px;
+      display: grid;
+      grid-template-columns: 1fr 410px;
+      gap: 18px;
+      align-items: start;
+    }
+    .gf-cinema-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(170deg, rgba(8, 16, 30, 0.94), rgba(2, 5, 12, 0.98));
+      border: 1px solid rgba(236, 196, 106, 0.44);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 42px rgba(236, 196, 106, 0.10);
+    }
+    .gf-cinema-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(236, 196, 106, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .gf-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .gf-coin {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(236, 196, 106, 0.65);
+      box-shadow: 0 0 18px rgba(236, 196, 106, 0.28);
+    }
+    .gf-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gf-gold);
+    }
+    .gf-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .gf-video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+    #founderGlobeVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+    .gf-video-badge-row {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .gf-pill {
+      pointer-events: auto;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(84, 232, 255, 0.40);
+      background: rgba(4, 10, 20, 0.84);
+      color: var(--gf-cyan);
+      backdrop-filter: blur(12px);
+      white-space: nowrap;
+    }
+    .gf-pill.is-gold {
+      border-color: rgba(236, 196, 106, 0.56);
+      color: #ffe8a8;
+    }
+    .gf-pill.is-emerald {
+      border-color: rgba(76, 240, 180, 0.52);
+      color: var(--gf-emerald);
+    }
+    .gf-meta-strip {
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      border-top: 1px solid rgba(84, 232, 255, 0.16);
+      background: rgba(4, 9, 18, 0.86);
+    }
+    .gf-stat {
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(84, 232, 255, 0.18);
+      background: rgba(8, 16, 30, 0.78);
+    }
+    .gf-stat-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gf-muted);
+    }
+    .gf-stat-val {
+      margin-top: 4px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-all;
+    }
+    .gf-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gf-panel {
+      border-radius: 18px;
+      background: linear-gradient(170deg, rgba(8, 16, 32, 0.94), rgba(3, 7, 15, 0.96));
+      border: 1px solid rgba(84, 232, 255, 0.40);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+    .gf-panel.is-gold {
+      border-color: rgba(236, 196, 106, 0.44);
+    }
+    .gf-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .gf-btn {
+      appearance: none;
+      border: 1px solid rgba(84, 232, 255, 0.34);
+      background: rgba(12, 24, 44, 0.88);
+      color: #e8f5ff;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .gf-btn:hover { border-color: var(--gf-cyan); }
+    .gf-btn.is-gold {
+      border-color: rgba(236, 196, 106, 0.58);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.24), rgba(18, 34, 60, 0.92));
+      color: #fff4d6;
+    }
+    .gf-btn.is-active {
+      border-color: var(--gf-gold);
+      background: rgba(236, 196, 106, 0.22);
+      color: #fff;
+    }
+    .gf-solnik-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(84, 232, 255, 0.32);
+      background: rgba(5, 14, 28, 0.90);
+      font-size: 12px;
+      line-height: 1.5;
+      color: #eaf5ff;
+    }
+    .gf-muted {
+      font-size: 11.5px;
+      color: var(--gf-muted);
+      line-height: 1.45;
+    }
+    .gf-input {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(84, 232, 255, 0.34);
+      background: rgba(3, 8, 16, 0.92);
+      color: #eef6ff;
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
+    .gf-carrier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .gf-carrier-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(236, 196, 106, 0.24);
+      background: rgba(7, 15, 28, 0.80);
+      font-size: 11.5px;
+    }
+    @media (min-width: 2400px) {
+      .gf-shell {
+        max-width: 3480px;
+        padding: 28px 40px 40px;
+        grid-template-columns: 1fr 620px;
+        gap: 28px;
+      }
+      .gf-title { font-size: 26px; }
+      .gf-kicker { font-size: 14px; }
+      .gf-pill { font-size: 15px; padding: 8px 15px; }
+      .gf-solnik-box, .gf-muted, .gf-btn, .gf-stat-val, .gf-carrier-item { font-size: 16px; }
+      .gf-stat-label { font-size: 13px; }
+    }
+    @media (max-width: 1080px) {
+      .gf-shell { grid-template-columns: 1fr; }
+      .gf-meta-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+
+  <main class="gf-shell">
+    <!-- PRIMARY CINEMA STAGE: Endless Founder Globe Film Loop -->
+    <section class="gf-cinema-card" aria-label="Founder's Globe Film Cinema">
+      <header class="gf-cinema-head">
+        <div class="gf-brand">
+          <img class="gf-coin" src="/icons/provadia-coin-512.png" alt="PROVADIA Coin" />
+          <div>
+            <div class="gf-kicker">THE GLOBE FILM SCREEN · SOVEREIGN HTTPS CDN</div>
+            <div class="gf-title">The Eye of Eternity — Ancient to Now (Founder's Exact Film)</div>
+          </div>
+        </div>
+        <div class="gf-row">
+          <span class="gf-pill is-emerald" id="gfHealthPill">FILM AGENT · PROBING /api/health</span>
+          <button type="button" class="gf-btn is-gold" id="btnGfFullscreen">⛶ Cinema Fullscreen</button>
+        </div>
+      </header>
+
+      <div class="gf-video-stage" id="gfVideoStage">
+        <video
+          id="founderGlobeVideo"
+          src="https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-label="Founder's Globe Film — The Eye of Eternity Ancient to Now"
+        ></video>
+        <div class="gf-video-badge-row">
+          <div class="gf-row">
+            <span class="gf-pill is-gold">ENDLESS MUTED INLINE LOOP</span>
+            <span class="gf-pill is-emerald">$0.00 PLAYBACK CREDIT COST</span>
+            <span class="gf-pill">NEVER RECREATED</span>
+          </div>
+          <span class="gf-pill" id="gfTimePill">0.0s / 15.0s · LOOPS: 0</span>
+        </div>
+      </div>
+
+      <div class="gf-meta-strip">
+        <div class="gf-stat">
+          <div class="gf-stat-label">EXACT FILM FILE</div>
+          <div class="gf-stat-val">GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4</div>
+        </div>
+        <div class="gf-stat">
+          <div class="gf-stat-label">NATIVE SPEC</div>
+          <div class="gf-stat-val">3840×2160 · 24 fps · 360 frames · 15.019 s</div>
+        </div>
+        <div class="gf-stat">
+          <div class="gf-stat-label">VERIFIED SHA-256</div>
+          <div class="gf-stat-val">d5de77dd…c6cfdcf7 (73,603,195 B)</div>
+        </div>
+        <div class="gf-stat">
+          <div class="gf-stat-label">FILM AGENT HEALTH</div>
+          <div class="gf-stat-val" id="gfAgentSummary">Checking /api/health &amp; /api/film/status…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT RAIL: Solnik (MCR-0150) Live Reactions + 3-Destination Film Agent Carrier -->
+    <aside class="gf-side">
+      <section class="gf-panel" aria-label="Solnik MCR-0150 Live Film Reactions">
+        <div class="gf-row" style="justify-content:space-between;">
+          <div>
+            <div class="gf-kicker" style="color:var(--gf-cyan);">SOLNIK (MCR-0150) · LIVE REACTIONS</div>
+            <div style="font-size:15px;font-weight:800;color:#fff;">Real-Time Film Commentary</div>
+          </div>
+          <span class="gf-pill is-emerald" id="gfSolnikBadge">OFFLINE MIND ($0)</span>
+        </div>
+
+        <div class="gf-row">
+          <button type="button" class="gf-btn is-active" data-gf-solnik-mode="OFFLINE_DETERMINISTIC">Offline Mind</button>
+          <button type="button" class="gf-btn" data-gf-solnik-mode="FREE_VPS_WAKE">Free VPS Wake</button>
+          <button type="button" class="gf-btn" data-gf-solnik-mode="BYO_KEY">BYO Key</button>
+        </div>
+
+        <div id="gfByoWrap" style="display:none;">
+          <input type="password" id="gfByoInput" class="gf-input" placeholder="Optional personal API key (ephemeral memory only — never saved)" />
+        </div>
+
+        <div class="gf-solnik-box" id="gfSolnikEpochBox">
+          <div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:#ecc46a;margin-bottom:5px;" id="gfEpochLabel">
+            ANCIENT EPOCH · SOLNITSATA (~5600 BCE)
+          </div>
+          <div id="gfReactionText">
+            Solnik MCR-0150: Standing by on the Founder's exact 4K film. Commentary synchronizes automatically as the globe loops from ancient stone to the living present.
+          </div>
+        </div>
+
+        <div class="gf-row">
+          <button type="button" class="gf-btn is-gold" id="btnGfReactNow">✦ Solnik React Now</button>
+          <button type="button" class="gf-btn" id="btnGfRefreshHealth">↻ Poll /api/health</button>
+        </div>
+      </section>
+
+      <section class="gf-panel is-gold" aria-label="Film Agent Distribution Destinations">
+        <div class="gf-kicker">FILM AGENT CARRIER · 3 LIVE DESTINATIONS</div>
+        <div class="gf-muted">
+          The Film Agent carries this exact CDN film unchanged across PROVADIA with strict owner-approved publish gating (zero auto-posting, zero scraping):
+        </div>
+        <div class="gf-carrier-list">
+          <div class="gf-carrier-item">
+            <span><strong>(a) Globe Film Screen</strong> · Active Here</span>
+            <span class="gf-pill is-emerald">LOOPING</span>
+          </div>
+          <div class="gf-carrier-item">
+            <span><strong>(b) The Eye's Own Screen</strong> · Product #501</span>
+            <a class="gf-btn is-gold" href="/eye_of_eternity.html">Open Eye →</a>
+          </div>
+          <div class="gf-carrier-item">
+            <span><strong>(c) All 7 W13 Social Cards</strong> · Owner Gate</span>
+            <a class="gf-btn" href="/w13_social_universe.html">Open W13 →</a>
+          </div>
+        </div>
+        <div class="gf-muted" style="font-size:10.5px;">
+          Social Gate Law: Snapchat = <strong>ABSENT / Share-Out Only</strong> · X = <strong>$0 Web Intent</strong> unless owner supplies an ephemeral BYO key.
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+  <script type="module">
+    import {
+      createFilmAgentSolnikV18,
+      FOUNDER_GLOBE_FILM_CANON,
+      getSolnikFilmReactionForTime,
+    } from '/js/film_agent_solnik_v18.mjs';
+
+    const video = document.getElementById('founderGlobeVideo');
+    const healthPill = document.getElementById('gfHealthPill');
+    const agentSummary = document.getElementById('gfAgentSummary');
+    const timePill = document.getElementById('gfTimePill');
+    const solnikBadge = document.getElementById('gfSolnikBadge');
+    const byoWrap = document.getElementById('gfByoWrap');
+    const byoInput = document.getElementById('gfByoInput');
+    const epochLabel = document.getElementById('gfEpochLabel');
+    const reactionText = document.getElementById('gfReactionText');
+
+    const filmAgent = createFilmAgentSolnikV18({ autoPoll: true });
+    let lastTime = 0;
+
+    function syncHealthUI(st) {
+      const h = st.health;
+      healthPill.textContent = `FILM AGENT · ${h.status}`;
+      agentSummary.textContent = h.serverSummary || h.status;
+      solnikBadge.textContent =
+        st.solnikMode === 'OFFLINE_DETERMINISTIC'
+          ? 'OFFLINE MIND ($0)'
+          : st.solnikMode === 'FREE_VPS_WAKE'
+            ? 'FREE VPS WAKE ($0)'
+            : 'BYO KEY (MEMORY ONLY)';
+      byoWrap.style.display = st.solnikMode === 'BYO_KEY' ? 'block' : 'none';
+      document.querySelectorAll('[data-gf-solnik-mode]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-gf-solnik-mode') === st.solnikMode);
+      });
+    }
+
+    filmAgent.subscribe(syncHealthUI);
+    syncHealthUI(filmAgent.getState());
+
+    video.addEventListener('error', () => {
+      filmAgent.recordPlaybackError('CDN_FALLBACK');
+      if (video.getAttribute('src') !== FOUNDER_GLOBE_FILM_CANON.fallbackUrl) {
+        video.setAttribute('src', FOUNDER_GLOBE_FILM_CANON.fallbackUrl);
+      }
+    });
+
+    video.addEventListener('timeupdate', () => {
+      const t = video.currentTime || 0;
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : FOUNDER_GLOBE_FILM_CANON.durationSec;
+      if (t < lastTime - 2) {
+        filmAgent.recordLoopTick();
+      }
+      lastTime = t;
+      const loops = filmAgent.getState().health.playbackLoops;
+      timePill.textContent = `${t.toFixed(1)}s / ${dur.toFixed(1)}s · LOOPS: ${loops}`;
+      if (filmAgent.getState().solnikMode === 'OFFLINE_DETERMINISTIC') {
+        const rx = getSolnikFilmReactionForTime(t);
+        epochLabel.textContent = rx.epoch;
+        reactionText.textContent = rx.text;
+      }
+    });
+
+    document.querySelectorAll('[data-gf-solnik-mode]').forEach((b) => {
+      b.addEventListener('click', () => {
+        filmAgent.setSolnikMode(b.getAttribute('data-gf-solnik-mode'));
+      });
+    });
+
+    byoInput.addEventListener('change', (e) => filmAgent.setEphemeralByoKey(e.target.value));
+
+    document.getElementById('btnGfReactNow').addEventListener('click', async () => {
+      const rx = await filmAgent.generateSolnikReaction({
+        seconds: video.currentTime || 0,
+        prompt: 'React to the Founder Globe Film currently looping.',
+      });
+      epochLabel.textContent = `${rx.epoch} · ${rx.mode}`;
+      reactionText.textContent = rx.text;
+    });
+
+    document.getElementById('btnGfRefreshHealth').addEventListener('click', () => {
+      filmAgent.pollHealth();
+    });
+
+    document.getElementById('btnGfFullscreen').addEventListener('click', () => {
+      const stage = document.getElementById('gfVideoStage');
+      if (stage && stage.requestFullscreen) {
+        stage.requestFullscreen().catch(() => {});
+      }
+    });
+
+    // Expose clean viewer handle for automated verification & Proof 03
+    window.PROVADIA_GLOBE_FILM_SCREEN_V18 = {
+      filmAgent,
+      video,
+      canon: FOUNDER_GLOBE_FILM_CANON,
+      seekTo: (sec) => {
+        if (video) video.currentTime = Math.max(0, Number(sec) || 0);
+      },
+      getState: () => ({
+        muted: Boolean(video?.muted),
+        loop: Boolean(video?.loop),
+        playsInline: Boolean(video?.playsInline),
+        src: video?.currentSrc || video?.getAttribute('src'),
+        currentTime: video?.currentTime || 0,
+        filmAgent: filmAgent.getState(),
+      }),
+    };
+  </script>
+</body>
+</html>
