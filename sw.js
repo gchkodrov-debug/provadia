@@ -1,10 +1,13 @@
-/* PROVADIA PWA Service Worker (v19.0 · File 254: First-Hour Path, Civilization Passport, 5 Sovereign Living Cartridges, 10 Free Solnik Micro-Tools & Watchman) — Network-first; never caches live RPC/API reads */
-const CACHE_NAME = 'provadia-shell-v19-0';
+/* PROVADIA PWA Service Worker (v20.0 · File 270: WA03 The Living Mint + Home Hub Sanctuary Pedestal + City Bus) — Network-first; never caches live RPC/API reads */
+const CACHE_NAME = 'provadia-shell-v20-0';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
   '/icons/provadia-coin-512.png',
   '/manifest.webmanifest',
+  '/mint/',
+  '/mint.html',
+  '/js/wa03_city_bus_and_handoff.mjs',
   '/my_home.html',
   '/passport.html',
   '/tools/index.html',

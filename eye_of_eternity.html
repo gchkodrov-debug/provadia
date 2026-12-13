@@ -553,6 +553,7 @@
     } from '/js/eye_product_501_v18.mjs';
     import { FOUNDER_GLOBE_FILM_CANON } from '/js/film_agent_solnik_v18.mjs';
     import { loadPassport, recordChronicle } from '/js/provadia_passport_client_v19.mjs';
+    import { mountAureliaMintReceiver } from '/js/wa03_city_bus_and_handoff.mjs';
 
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -827,6 +828,13 @@
     else if (stage === 'operate') eye.setProgress(0.82);
     else if (params.get('progress')) eye.setProgress(Number(params.get('progress')));
     else if (params.get('activate') === '1') eye.playActivateSequence();
+
+    // Mount File 270 (WA03 Living Mint) City Bus Strike Receiver on the Eye of Eternity
+    mountAureliaMintReceiver({
+      onStrike: (evt) => {
+        if (eye && typeof eye.setProgress === 'function') eye.setProgress(0.42);
+      },
+    });
   </script>
 </body>
 </html>

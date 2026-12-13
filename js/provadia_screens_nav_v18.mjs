@@ -36,6 +36,15 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     group: 'CITIZEN',
   },
   {
+    id: 'living_mint',
+    shortLabel: 'Living Mint',
+    title: 'WA03 · The Living Mint (7-Station Balancier Press)',
+    holds: 'Center-Plaza Coin Minting · Offline Worker Solnik · Concept Birth Record · Hard-Locked Purchase Gate',
+    href: '/mint',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
     id: 'tools',
     shortLabel: 'Free Solnik Tools',
     title: '10 Free Instant Solnik Micro-Tools & Sovereign Cartridges',
@@ -199,6 +208,7 @@ export function detectCurrentScreen(pathname = null) {
   const path = String(pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')).toLowerCase();
   const hash = typeof window !== 'undefined' ? String(window.location.hash || '').toLowerCase() : '';
   const find = (id) => PROVADIA_SCREENS_V18.find((s) => s.id === id) || PROVADIA_SCREENS_V18[0];
+  if (path.includes('/mint')) return find('living_mint');
   if (path.includes('/tools')) return find('tools');
   if (path.includes('passport') || (path.includes('my_home') && hash.includes('passport'))) return find('passport');
   if (path.includes('my_home')) return find('my_home');

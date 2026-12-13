@@ -50,7 +50,8 @@
     }
 
     /* Pure 4K Cinema Mode (?cinema=1) hides general HUD chrome while allowing ACTIVATE drawer via API for Proof C */
-    body.cinema-mode .mh16-hud {
+    body.cinema-mode .mh16-hud,
+    body.cinema-mode #wa03-home-coin-pedestal {
       display: none !important;
     }
 
@@ -173,6 +174,7 @@
     <div class="nav-right">
       <span class="private-pill" id="homePrivacyBadge">PRIVATE · SINGLE-OWNER</span>
       <a class="nav-link" href="/passport.html">Passport</a>
+      <a class="nav-link" href="/mint">Living Mint</a>
       <a class="nav-link" href="/tools/">10 Free Tools</a>
       <a class="nav-link" href="/w15_agents.html">W15 Plaza</a>
       <a class="nav-link nav-link-gold" id="linkWalkOutCity" href="/">Walk Out to City</a>
@@ -198,6 +200,7 @@
     import { createMyProvadiaHomeV16 } from '/world/my_provadia_home_v16.mjs';
     import { createMyProvadiaHomeHudV16 } from '/world/my_provadia_home_hud_v16.mjs';
     import { mountFirstHourHomeV19 } from '/js/provadia_first_hour_home_v19.mjs';
+    import { mountHomeCoinPedestal } from '/js/wa03_city_bus_and_handoff.mjs';
 
     const params = new URLSearchParams(window.location.search);
     const isCinemaMode = params.get('cinema') === '1';
@@ -262,11 +265,15 @@
       hudApi: hud,
     });
 
+    // Mount File 270 (WA03 Living Mint) Struck Coin Sanctuary Pedestal + live Mint strike pulse
+    const wa03CoinPedestal = mountHomeCoinPedestal({ apiBase: apiParam || '' });
+
     // Expose clean viewer bridge for automated verification & 4K filming
     window.PROVADIA_MY_HOME_VIEWER = {
       home: resolvedHome,
       hud,
       firstHour,
+      wa03CoinPedestal,
       setCinemaMode: (flag) => {
         document.body.classList.toggle('cinema-mode', Boolean(flag));
       },

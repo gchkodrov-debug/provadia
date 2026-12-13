@@ -5049,6 +5049,23 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
       if (badge) badge.textContent = 'Passport · Direct Post ON';
     }
   })();
+  // Mount File 270 (WA03 Living Mint) Eye of Eternity Live Mint Strike Receiver
+  try {
+    const wa03Mod = await import('/js/wa03_city_bus_and_handoff.mjs');
+    if (wa03Mod && typeof wa03Mod.mountAureliaMintReceiver === 'function') {
+      const rx = wa03Mod.mountAureliaMintReceiver({
+        onStrike: (evt) => {
+          const sp = document.getElementById('solnikSpeech');
+          if (sp) {
+            sp.textContent = `Solnik (MCR-0150): Aurelia's Eye of Eternity received a live WA03 Living Mint strike pulse — ${evt.coinName} (${evt.symbol}) [${evt.watermark}].`;
+          }
+        },
+      });
+      if (window.PROVADIA_W13_SOCIAL_UNIVERSE_V18) {
+        window.PROVADIA_W13_SOCIAL_UNIVERSE_V18.wa03MintReceiver = rx;
+      }
+    }
+  } catch (_) {}
 </script>
 <noscript>
   <section style="max-width:960px;margin:24px auto;padding:20px;background:#0a1628;color:#eef6ff;border:1px solid #00f0ff;border-radius:12px;font-family:system-ui,sans-serif;">

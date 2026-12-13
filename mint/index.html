@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en" data-gpu-tier="AUTO" data-purchase-enabled="false">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PROVADIA · WA03 — The Living Mint (/mint · v2.1.0-rc1)</title>
+  <meta name="description" content="PROVADIA WA03 — The Living Mint: Film-Matched Vaulted Forge Hall, 7-Station Balancier Standing Coin-Screw Press, Worker Solnik, and Noncustodial PROVADIA Rail Behind Hard Lock ($245 USD · $196 IN PROVADIA · 0% Cut)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23120e0a' stroke='%23d9aa4e' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='36' fill='%23f5ce73'%3EP%3C/text%3E%3C/svg%3E" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js",
+        "three/addons/": "/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #080706;
+      --bg-iron: #14110e;
+      --bg-panel: rgba(15, 12, 9, 0.88);
+      --border-brass: rgba(217, 170, 78, 0.44);
+      --border-bright: rgba(246, 206, 118, 0.78);
+      --gold: #f4cc70;
+      --gold-dim: #c69a49;
+      --ember: #ff8e3c;
+      --text-main: #f3e6ca;
+      --text-muted: #b9a47e;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wa03-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: radial-gradient(circle at 50% 30%, #24190e 0%, #0b0907 65%, #050403 100%);
+      overflow-x: hidden;
+    }
+    #wa03-film-skin-host {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    #wa03-stage-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: auto;
+    }
+    #wa03-press-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #wa03-press-canvas:active { cursor: grabbing; }
+
+    /* Top Imperial Forge Bar */
+    .wa03-topbar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, rgba(10, 8, 6, 0.94) 0%, rgba(16, 12, 8, 0.84) 100%);
+      border-bottom: 1px solid var(--border-brass);
+      backdrop-filter: blur(8px);
+    }
+    .wa03-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .wa03-crest {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #f6cf73, #8f6321 70%, #2b1c09 100%);
+      color: #160f07;
+      font-family: Georgia, serif;
+      font-weight: 900;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 14px rgba(244, 204, 112, 0.35);
+    }
+    .wa03-title-col { min-width: 0; }
+    .wa03-title-col h1 {
+      margin: 0;
+      font-size: clamp(13px, 1.3vw, 18px);
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wa03-title-col small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .wa03-price-ribbon {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding: 5px 11px;
+      border: 1px solid var(--border-bright);
+      border-radius: 8px;
+      background: rgba(24, 17, 10, 0.92);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .wa03-price-ribbon strong { color: var(--gold); letter-spacing: 0.04em; }
+    .wa03-price-ribbon span { font-size: 10px; color: var(--ember); }
+
+    .wa03-top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .wa03-nav-link, .wa03-pill-btn {
+      appearance: none;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-brass);
+      background: rgba(20, 15, 11, 0.92);
+      color: var(--text-main);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wa03-nav-link:hover, .wa03-pill-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .wa03-pull-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-brass);
+      background: rgba(18, 13, 9, 0.9);
+      font-size: 11px;
+    }
+    .wa03-pull-bar input[type="range"] {
+      width: 84px;
+      accent-color: var(--gold);
+    }
+
+    /* Main Workspace Columns — leaves center 3D Balancier Press unobstructed! */
+    .wa03-workspace {
+      position: relative;
+      z-index: 12;
+      display: grid;
+      grid-template-columns: minmax(250px, 310px) 1fr minmax(290px, 370px);
+      gap: 12px;
+      padding: 12px 14px;
+      align-items: start;
+      pointer-events: none;
+    }
+    .wa03-left-rail, .wa03-right-panel {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 150px);
+      overflow-y: auto;
+    }
+    .wa03-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-brass);
+      border-radius: 10px;
+      padding: 11px 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .wa03-panel-hdr {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(217, 170, 78, 0.25);
+      padding-bottom: 4px;
+    }
+    .wa03-shapeb-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-brass);
+      background: #0d0a07;
+    }
+    .wa03-shapeb-frame img, .wa03-shapeb-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .wa03-shapeb-frame video { display: none; z-index: 2; }
+    .wa03-shapeb-cap {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Worker Solnik Panel */
+    .wa03-solnik-action {
+      font-size: 11px;
+      color: var(--ember);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .wa03-solnik-speech {
+      font-size: 12px;
+      line-height: 1.42;
+      color: var(--text-main);
+      margin: 0 0 8px;
+    }
+    .wa03-solnik-ask {
+      display: flex;
+      gap: 6px;
+    }
+    .wa03-solnik-ask input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-brass);
+      background: rgba(8, 7, 6, 0.9);
+      color: var(--text-main);
+      font-size: 12px;
+    }
+    .wa03-meta-line {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .wa03-meta-line strong { color: var(--gold); }
+
+    /* Center Gesture Hint (transparent pass-through to 3D Balancier Press) */
+    .wa03-center-spacer {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      pointer-events: none;
+    }
+    .wa03-gesture-badge {
+      pointer-events: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(12, 9, 6, 0.82);
+      border: 1px solid var(--border-brass);
+      font-size: 11px;
+      color: var(--gold);
+      text-align: center;
+      max-width: 100%;
+    }
+
+    /* Station Form Controls */
+    .wa03-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ember);
+      margin-bottom: 6px;
+    }
+    .wa03-lead {
+      margin: 0 0 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+    .wa03-mod-rule {
+      margin: 0 0 10px;
+      font-size: 11px;
+      line-height: 1.42;
+      color: var(--text-muted);
+      padding: 8px;
+      border-left: 2px solid var(--gold);
+      background: rgba(8, 6, 5, 0.72);
+    }
+    .wa03-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .wa03-field input, .wa03-field textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-brass);
+      background: rgba(7, 6, 5, 0.92);
+      color: var(--text-main);
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .wa03-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .wa03-check-row {
+      font-size: 11px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .wa03-price-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-bright);
+      background: rgba(34, 22, 10, 0.72);
+      margin-bottom: 10px;
+    }
+    .wa03-price-box strong { color: var(--gold); font-size: 13px; }
+    .wa03-price-box span { color: var(--text-main); font-size: 11px; }
+    .wa03-list {
+      margin: 0 0 10px;
+      padding-left: 16px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+    .wa03-list li { margin-bottom: 5px; }
+    .wa03-audit-box {
+      padding: 8px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(217, 170, 78, 0.32);
+      background: rgba(8, 7, 6, 0.85);
+      font-size: 11px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+    .wa03-meter-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .wa03-range {
+      width: 100%;
+      margin-bottom: 10px;
+      accent-color: var(--gold);
+    }
+    .wa03-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .wa03-btn-gold, .wa03-btn-iron {
+      appearance: none;
+      padding: 8px 11px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .wa03-btn-gold {
+      background: linear-gradient(180deg, #e5b75a 0%, #a97622 100%);
+      border: 1px solid #ffe09a;
+      color: #150e06;
+    }
+    .wa03-btn-iron {
+      background: rgba(24, 19, 14, 0.94);
+      border: 1px solid var(--border-brass);
+      color: var(--gold);
+    }
+    .wa03-coin-handover-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    #wa03-birth-coin-2d {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: #120d08;
+      flex: 0 0 124px;
+    }
+    .wa03-coin-meta {
+      flex: 1;
+      min-width: 150px;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .wa03-coin-meta p { margin: 4px 0; }
+    .wa03-wm-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      margin-bottom: 4px;
+      border-radius: 4px;
+      background: rgba(166, 72, 24, 0.35);
+      border: 1px solid var(--ember);
+      color: #ffd799;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    /* Bottom 8-Stage Roman Plinth Rail */
+    .wa03-bottom-rail {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 14px 10px;
+      background: linear-gradient(0deg, rgba(8, 7, 6, 0.96) 0%, rgba(16, 12, 8, 0.86) 100%);
+      border-top: 1px solid var(--border-brass);
+      backdrop-filter: blur(8px);
+    }
+    #wa03-stage-rail {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .wa03-stage-pill {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 7px;
+      border: 1px solid rgba(217, 170, 78, 0.34);
+      background: rgba(18, 14, 10, 0.9);
+      color: var(--text-muted);
+      cursor: pointer;
+      min-width: 0;
+    }
+    .wa03-stage-pill .wa03-roman {
+      font-family: Georgia, serif;
+      font-weight: 900;
+      font-size: 12px;
+      color: var(--gold-dim);
+    }
+    .wa03-stage-pill .wa03-sname {
+      font-size: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .wa03-stage-pill.is-active {
+      border-color: var(--gold);
+      background: rgba(68, 46, 16, 0.82);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(244, 204, 112, 0.25);
+    }
+    .wa03-stage-pill.is-active .wa03-roman,
+    .wa03-stage-pill.is-done .wa03-roman { color: var(--gold); }
+    .wa03-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 14px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .wa03-mobile-drawer-btn { display: none; }
+
+    /* Responsive Breakpoints — Zero Overflow across 320px, 375px, 390px, 430px Mobile & Tablet */
+    @media (max-width: 1024px) {
+      .wa03-workspace {
+        grid-template-columns: 1fr;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .wa03-center-spacer { min-height: 220px; }
+      .wa03-left-rail, .wa03-right-panel {
+        max-height: none;
+        overflow-y: visible;
+      }
+      #wa03-stage-rail {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 480px) {
+      .wa03-topbar { padding: 8px 10px; gap: 6px; }
+      .wa03-price-ribbon { align-items: flex-start; width: 100%; }
+      .wa03-top-controls { width: 100%; }
+      .wa03-pull-bar { width: 100%; justify-content: space-between; }
+      .wa03-pull-bar input[type="range"] { flex: 1; width: auto; }
+      .wa03-nav-link, .wa03-pill-btn { padding: 5px 8px; font-size: 10px; }
+      .wa03-workspace { padding: 6px 8px; }
+      .wa03-panel { padding: 9px 10px; }
+      .wa03-center-spacer { min-height: 180px; }
+      .wa03-bottom-rail { padding: 6px 8px 8px; }
+      #wa03-stage-rail { gap: 4px; }
+      .wa03-stage-pill { padding: 5px 2px; }
+      .wa03-stage-pill .wa03-sname { font-size: 9px; }
+    }
+  </style>
+</head>
+<body data-gpu-tier="AUTO" data-purchase-enabled="false">
+  <div class="wa03-viewport" data-purchase-enabled="false" data-world="WA03">
+    <!-- Layer 0: Shape A (80%) Living Forge Film Skin (13 real house films + 9 4K stills + Industrial Sanctity canvas) -->
+    <div id="wa03-film-skin-host" aria-hidden="true"></div>
+
+    <!-- Layer 1: Sculpted Blender 5.3.1 3D Vaulted Mint Hall & 7-Station Balancier Standing Screw-Press -->
+    <div id="wa03-stage-layer">
+      <canvas id="wa03-press-canvas" aria-label="WA03 3D Standing Balancier Coin-Screw Press"></canvas>
+    </div>
+
+    <!-- Layer 2: Top Imperial Forge Bar -->
+    <header class="wa03-topbar">
+      <div class="wa03-brand">
+        <div class="wa03-crest" aria-hidden="true">P</div>
+        <div class="wa03-title-col">
+          <h1>WA03 — THE LIVING MINT</h1>
+          <small>Center-Plaza Monument &amp; 7-Station Balancier Screw-Press · /mint · v2.1.0-rc1</small>
+        </div>
+      </div>
+
+      <div class="wa03-price-ribbon" data-purchase-enabled="false">
+        <strong>$245 USD · $196 IN PROVADIA</strong>
+        <span>Charged at completion only · 0% creator cut · Brass Cage LOCKED (Display Only)</span>
+      </div>
+
+      <div class="wa03-top-controls">
+        <div class="wa03-pull-bar" title="DeepSeek Pull-Zoom Gesture (0% City Plaza Landmark -> 100% Instrument in Hand)">
+          <button type="button" class="wa03-pill-btn" id="wa03-pull-btn">Pull In</button>
+          <input id="wa03-pull-slider" type="range" min="0" max="100" value="0" aria-label="Pull Zoom Progress" />
+          <span id="wa03-pull-pct">0%</span>
+          <button type="button" class="wa03-pill-btn" id="wa03-push-back-btn">Push Back</button>
+        </div>
+        <button type="button" class="wa03-pill-btn" id="wa03-magnifier-btn">Shape B Brass Loupe</button>
+        <button type="button" class="wa03-pill-btn" id="wa03-gpu-toggle-btn" data-action="low-tier">GPU: Low-Tier Fallback</button>
+        <a class="wa03-nav-link" href="/my_home.html">Home Hub Pedestal</a>
+        <a class="wa03-nav-link" href="/w13_social_universe.html">Eye of Eternity</a>
+        <a class="wa03-nav-link" href="/index.html">City Plaza</a>
+      </div>
+    </header>
+
+    <!-- Layer 3: Left Forge Rail + Center Transparent 3D Press Window + Right Active Station Brass Plate -->
+    <main class="wa03-workspace">
+      <aside class="wa03-left-rail">
+        <section class="wa03-panel" aria-label="Shape B Sliding Brass Optical Magnifier">
+          <div class="wa03-panel-hdr">Shape B · Brass Optical Magnifier (20%)</div>
+          <div class="wa03-shapeb-frame">
+            <img id="wa03-shapeb-still" alt="House 4K Mint Engraving Plate" />
+            <video id="wa03-shapeb-video" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div id="wa03-shapeb-caption" class="wa03-shapeb-cap">13 Real House Films + 9 4K Stills mapped cleanly.</div>
+        </section>
+
+        <section class="wa03-panel" aria-label="DeepSeek Offline Worker Solnik">
+          <div class="wa03-panel-hdr">Worker Solnik (MCR-0150) · Offline-First</div>
+          <div id="wa03-solnik-action" class="wa03-solnik-action">Tending the forge fire beside the Standing Screw-Press</div>
+          <p id="wa03-solnik-speech" class="wa03-solnik-speech">Pull the Mint toward you, work the seven physical stations at your own pace, and push it back when finished. Zero voice pipeline or network required.</p>
+          <div class="wa03-solnik-ask">
+            <input id="wa03-solnik-input" type="text" placeholder="Ask Worker Solnik offline..." aria-label="Ask Worker Solnik" />
+            <button type="button" class="wa03-btn-iron" id="wa03-solnik-ask-btn">Ask</button>
+          </div>
+        </section>
+
+        <section class="wa03-panel" aria-label="Vault River Heartbeat & Honest Echo Gallery">
+          <div class="wa03-panel-hdr">Vault River · City Bus · Honest Echo Gallery</div>
+          <div class="wa03-meta-line">
+            <div><strong>Echo Gallery:</strong> <span id="wa03-echo-count">0 (0 pre-stocked fake coins)</span></div>
+            <div><strong>Purchase Cage:</strong> LOCKED (<code>data-purchase-enabled="false"</code> · 3 gates: House Rehearsal, Dated Public Notice, Founder's Word)</div>
+            <div><strong>Device Minimum:</strong> WebGL 2.0 · 4 GB RAM · &ge;24 FPS (Low-Tier Fallback built-in)</div>
+            <div id="wa03-city-bus-ticker" style="margin-top:4px;color:#ffd166;">CITY BUS LIVE · Honest Idle Ember (Chain 777111)</div>
+          </div>
+        </section>
+      </aside>
+
+      <div class="wa03-center-spacer">
+        <div class="wa03-gesture-badge">
+          Drag 3D Balancier Press 360° · 720° 3-Pass Rotary Rehearsal · Click any of the 7 stations · Pull In / Push Back · CONCEPT — NOT LIVE MINTED
+        </div>
+      </div>
+
+      <aside class="wa03-right-panel" id="wa03-right-panel">
+        <section class="wa03-panel" aria-label="Active Press Station Plate">
+          <div class="wa03-panel-hdr" id="wa03-station-title">STAGE I · THE CONVERSATION</div>
+          <div id="wa03-station-sub" class="wa03-meta-line" style="margin-bottom:8px;">Station 1: Base Plate · Half-Worked Die Persists Across Sessions</div>
+          <div id="wa03-station-body"></div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Layer 4: Bottom Engraved 8-Stage Roman Plinth Rail -->
+    <footer class="wa03-bottom-rail">
+      <nav id="wa03-stage-rail" aria-label="Eight Stages on the Stone Plinth"></nav>
+      <div class="wa03-footer-meta">
+        <span>PROVADIA WA03 · Industrial Sanctity · Noncustodial PROVADIA-Only Rail Behind Hard Lock · Zero Stripe/PayPal/Card</span>
+        <span>CONCEPT — NOT LIVE MINTED · $245 USD · $196 IN PROVADIA · 0% Creator Cut · 30-Day Support · Max 2 Starts/Month</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    const p = location.pathname || '/';
+    const base = (p.endsWith('/mint.html') || p === '/mint' || p.endsWith('/mint')) ? '/mint' : (p.includes('/mint/') ? '/mint' : '.');
+    import(`${base}/src/wa03_living_mint_app.mjs`).catch((err) => {
+      console.error('[WA03] Boot error:', err);
+    });
+  </script>
+</body>
+</html>
