@@ -51,7 +51,9 @@
 
     /* Pure 4K Cinema Mode (?cinema=1) hides general HUD chrome while allowing ACTIVATE drawer via API for Proof C */
     body.cinema-mode .mh16-hud,
-    body.cinema-mode #wa03-home-coin-pedestal {
+    body.cinema-mode #wa03-home-coin-pedestal,
+    body.cinema-mode #prv-inline-comms-toggle,
+    body.cinema-mode #prv-inline-comms-drawer {
       display: none !important;
     }
 
@@ -175,6 +177,8 @@
       <span class="private-pill" id="homePrivacyBadge">PRIVATE · SINGLE-OWNER</span>
       <a class="nav-link" href="/passport.html">Passport</a>
       <a class="nav-link" href="/mint">Living Mint</a>
+      <a class="nav-link" href="/rpg_comms.html">RPG Comms</a>
+      <a class="nav-link" href="/crew_room.html" title="Internal Builder Crew War Room">Crew Room (Internal)</a>
       <a class="nav-link" href="/tools/">10 Free Tools</a>
       <a class="nav-link" href="/w15_agents.html">W15 Plaza</a>
       <a class="nav-link nav-link-gold" id="linkWalkOutCity" href="/">Walk Out to City</a>
@@ -300,6 +304,90 @@
       const qProg = params.get('progress') ? Number(params.get('progress')) : undefined;
       await hud.activateInstrument(qActivate, { progress: qProg });
     }
+
+    // Mount File 275 (v21.0) Inline Embedded District Comms Drawer (stay inside WA13 Home while chatting!)
+    (function mountInlineDistrictCommsDrawer() {
+      const apiBase = apiParam ? apiParam.replace(/\/+$/, '') : (window.location.hostname === 'provadiacoin.com' ? 'https://api.provadiacoin.com' : '');
+      const toggleBtn = document.createElement('button');
+      toggleBtn.id = 'prv-inline-comms-toggle';
+      toggleBtn.type = 'button';
+      toggleBtn.textContent = 'In-World Comms';
+      toggleBtn.style.cssText = 'position:fixed;right:14px;bottom:72px;z-index:46;padding:7px 13px;border-radius:999px;border:1px solid rgba(52,211,153,0.65);background:rgba(6,18,28,0.92);color:#a7f3d0;font-size:11.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.48);';
+
+      const drawer = document.createElement('aside');
+      drawer.id = 'prv-inline-comms-drawer';
+      drawer.setAttribute('aria-label', 'In-World District Comms Drawer');
+      drawer.style.cssText = 'position:fixed;right:14px;bottom:112px;z-index:47;width:min(340px,calc(100vw - 28px));display:none;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:rgba(5,12,24,0.96);border:1px solid rgba(52,211,153,0.48);box-shadow:0 16px 40px rgba(0,0,0,0.65);color:#eef6ff;font-size:12px;';
+      drawer.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <strong style="color:#a7f3d0;font-size:11.5px;letter-spacing:0.05em;">IN-WORLD DISTRICT COMMS (WA13)</strong>
+          <div style="display:flex;gap:6px;">
+            <a href="/rpg_comms.html" style="color:#54ecff;font-size:10.5px;text-decoration:none;border:1px solid rgba(84,236,255,0.4);padding:2px 7px;border-radius:999px;">Full Hub</a>
+            <button type="button" id="prv-inline-comms-close" style="background:none;border:1px solid rgba(255,255,255,0.25);color:#eef6ff;border-radius:6px;padding:1px 6px;cursor:pointer;font-size:11px;">x</button>
+          </div>
+        </div>
+        <div style="font-size:10px;color:#9db6d1;">25m Proximity Text · Party Rune · Zero Voice Recording · 30-day text retention notice.</div>
+        <div id="prv-inline-comms-feed" style="max-height:145px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding:6px;border-radius:8px;background:rgba(3,8,16,0.85);border:1px solid rgba(84,236,255,0.18);font-size:11px;">
+          <div style="color:#9db6d1;">Connected to WA13 Sanctuary district channel.</div>
+        </div>
+        <form id="prv-inline-comms-form" style="display:flex;gap:6px;">
+          <input id="prv-inline-comms-input" type="text" maxlength="280" placeholder="Send in-world proximity message..." style="flex:1;padding:6px 8px;border-radius:7px;border:1px solid rgba(52,211,153,0.45);background:#040a14;color:#eef6ff;font-size:11.5px;" />
+          <button type="submit" style="padding:6px 10px;border-radius:7px;border:1px solid #34d399;background:rgba(6,78,59,0.75);color:#d1fae5;font-size:11px;font-weight:700;cursor:pointer;">Send</button>
+        </form>
+      `;
+
+      document.body.appendChild(toggleBtn);
+      document.body.appendChild(drawer);
+
+      const feed = drawer.querySelector('#prv-inline-comms-feed');
+      const form = drawer.querySelector('#prv-inline-comms-form');
+      const input = drawer.querySelector('#prv-inline-comms-input');
+
+      function appendLine(author, text, tag = 'PROXIMITY') {
+        const row = document.createElement('div');
+        row.style.cssText = 'padding:4px 6px;border-radius:6px;background:rgba(12,26,44,0.85);border-left:2px solid #34d399;';
+        row.textContent = `[${tag}] ${author}: ${text}`;
+        feed.appendChild(row);
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      async function loadRecent() {
+        try {
+          const r = await fetch(`${apiBase}/api/rpg/text/history?channel=proximity&limit=8`);
+          if (!r.ok) return;
+          const j = await r.json();
+          const msgs = j?.messages || [];
+          if (msgs.length) {
+            feed.innerHTML = '';
+            msgs.slice(-8).forEach((m) => appendLine(m.senderName || m.senderId || 'Citizen', m.text || m.cleanText || '', m.channel || 'PROXIMITY'));
+          }
+        } catch (_) {}
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const open = drawer.style.display !== 'flex';
+        drawer.style.display = open ? 'flex' : 'none';
+        if (open) loadRecent();
+      });
+      drawer.querySelector('#prv-inline-comms-close')?.addEventListener('click', () => {
+        drawer.style.display = 'none';
+      });
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const txt = String(input.value || '').trim();
+        if (!txt) return;
+        input.value = '';
+        const cid = window.localStorage.getItem('provadia_citizen_id') || 'citizen_elena';
+        appendLine(cid, txt, 'PROXIMITY');
+        try {
+          await fetch(`${apiBase}/api/rpg/text/send`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ senderId: cid, channel: 'proximity', text: txt, district: 'WA13_HOME' }),
+          });
+        } catch (_) {}
+      });
+    })();
   </script>
 </body>
 </html>

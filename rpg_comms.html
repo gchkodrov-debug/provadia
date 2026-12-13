@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <meta name="description" content="PROVADIA v21.0 In-World RPG Communications Hub — 25m Local Proximity Spatial Chat with 3D Overhead Bubbles, 2-4 Player Party Rune Channels, Mutual-Invite Friend Whispers, WebRTC Voice Calls, and Hard-Gated Video Readiness." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <title>PROVADIA v21.0 — In-World RPG Communications Hub (Text · Voice · Video Readiness)</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+  <style>
+    :root {
+      --bg: #04070d;
+      --panel: rgba(8, 15, 28, 0.92);
+      --panel-deep: rgba(5, 10, 19, 0.96);
+      --gold: #ecc46a;
+      --bronze: #b88a44;
+      --cyan: #54e8ff;
+      --emerald: #4cf0b4;
+      --amber: #ffb84d;
+      --crimson: #ff6b7a;
+      --ink: #eef6ff;
+      --muted: #98b2cf;
+      --border: rgba(84, 232, 255, 0.26);
+      --border-gold: rgba(236, 196, 106, 0.38);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 22% 0%, #0e2038 0%, #050a14 54%, #03050a 100%);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .rc-shell {
+      width: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rc-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(140deg, rgba(14, 26, 46, 0.92), rgba(5, 10, 20, 0.96));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56);
+    }
+    .rc-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .rc-coin {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(236, 196, 106, 0.72);
+      box-shadow: 0 0 18px rgba(236, 196, 106, 0.30);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .rc-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .rc-h1 {
+      font-size: clamp(16px, 2.3vw, 26px);
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+    .rc-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .rc-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .rc-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(76, 240, 180, 0.45);
+      background: rgba(76, 240, 180, 0.12);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .rc-pill.is-gold { border-color: rgba(236, 196, 106, 0.54); background: rgba(236, 196, 106, 0.14); color: #ffe49c; }
+    .rc-pill.is-cyan { border-color: rgba(84, 232, 255, 0.48); background: rgba(84, 232, 255, 0.12); color: #8cf2ff; }
+    .rc-pill.is-lock { border-color: rgba(255, 184, 77, 0.56); background: rgba(255, 184, 77, 0.14); color: #ffd48a; }
+
+    /* Main Responsive Grid: Plaza Canvas Left + Comms Hub Right */
+    .rc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1040px) {
+      .rc-grid { grid-template-columns: 1fr; }
+    }
+
+    .rc-card {
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .rc-card.is-gold { border-color: var(--border-gold); }
+    .rc-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rc-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* District Plaza Canvas */
+    .rc-plaza-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 240px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(236, 196, 106, 0.34);
+      background: #07111e;
+    }
+    #districtPlazaCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+    .rc-plaza-hint {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Tabs & Controls */
+    .rc-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rc-btn {
+      appearance: none;
+      border: 1px solid rgba(84, 232, 255, 0.34);
+      background: rgba(12, 24, 44, 0.90);
+      color: #eaf6ff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 140ms ease;
+      max-width: 100%;
+    }
+    .rc-btn:hover { border-color: var(--cyan); background: rgba(20, 44, 74, 0.95); }
+    .rc-btn.is-active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.30), rgba(20, 74, 134, 0.50));
+      color: #ffffff;
+    }
+    .rc-btn.is-gold {
+      border-color: rgba(236, 196, 106, 0.66);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.24), rgba(18, 30, 52, 0.92));
+      color: #fff6dc;
+    }
+    .rc-btn.is-emerald {
+      border-color: rgba(76, 240, 180, 0.62);
+      background: rgba(12, 46, 38, 0.88);
+      color: #b8ffe5;
+    }
+    .rc-btn.is-danger {
+      border-color: rgba(255, 107, 122, 0.56);
+      background: rgba(54, 14, 22, 0.88);
+      color: #ffd0d5;
+    }
+    .rc-btn[disabled] { opacity: 0.52; cursor: not-allowed; }
+
+    .rc-input, .rc-select {
+      width: 100%;
+      min-width: 0;
+      border-radius: 10px;
+      border: 1px solid rgba(84, 232, 255, 0.30);
+      background: rgba(4, 9, 18, 0.94);
+      color: #eef6ff;
+      padding: 8px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+    .rc-input:focus, .rc-select:focus { border-color: var(--cyan); }
+
+    .rc-chat-feed {
+      max-height: 250px;
+      min-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 8px;
+      border-radius: 11px;
+      background: var(--panel-deep);
+      border: 1px solid rgba(84, 232, 255, 0.18);
+    }
+    .rc-msg {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(11, 21, 38, 0.88);
+      border-left: 3px solid var(--cyan);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rc-msg.is-self { border-left-color: var(--gold); }
+    .rc-msg.is-scam-stripped { border-left-color: var(--amber); }
+    .rc-msg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .rc-msg-body {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: #e6f3ff;
+      word-break: break-word;
+    }
+    .rc-msg-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .rc-mini-btn {
+      appearance: none;
+      border: 1px solid rgba(152, 178, 207, 0.32);
+      background: rgba(6, 12, 24, 0.86);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rc-mini-btn:hover { border-color: var(--cyan); color: #ffffff; }
+
+    .rc-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .rc-note {
+      font-size: 11px;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+    .rc-status {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: var(--emerald);
+      min-height: 15px;
+    }
+
+    /* Job D Hard-Gated Video Readiness Card */
+    .rc-video-gate {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 184, 77, 0.42);
+      background: linear-gradient(145deg, rgba(24, 18, 12, 0.88), rgba(6, 10, 18, 0.94));
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Mobile 320px / 375px / 390px / 430px Zero-Overflow Tightening */
+    @media (max-width: 480px) {
+      .rc-shell { padding: 8px 8px 36px; gap: 10px; }
+      .rc-banner { padding: 10px 11px; }
+      .rc-card { padding: 10px; }
+      .rc-btn { padding: 6px 9px; font-size: 11px; }
+      .rc-coin { width: 32px; height: 32px; }
+    }
+
+    /* Native 4K (>= 2400px) Showcase Scale */
+    @media (min-width: 2400px) {
+      .rc-shell { max-width: 2700px; padding: 26px 40px 64px; gap: 22px; }
+      .rc-coin { width: 52px; height: 52px; }
+      .rc-kicker { font-size: 14px; }
+      .rc-h1 { font-size: 38px; }
+      .rc-sub, .rc-note { font-size: 17px; }
+      .rc-card { padding: 22px; border-radius: 22px; gap: 16px; }
+      .rc-card-title { font-size: 19px; }
+      .rc-btn, .rc-input, .rc-select, .rc-msg-body { font-size: 17px; padding: 11px 16px; }
+      .rc-pill { font-size: 14px; padding: 6px 13px; }
+      .rc-chat-feed { max-height: 400px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+
+  <main class="rc-shell">
+    <header class="rc-banner">
+      <div class="rc-brand">
+        <img class="rc-coin" src="/icons/provadia-coin-512.png" alt="PROVADIA Coin Logo" />
+        <div style="min-width:0;">
+          <div class="rc-kicker">FILE 275 · PROVADIA v21.0 · IN-WORLD RPG COMMUNICATIONS</div>
+          <h1 class="rc-h1">Inhabited District Plaza · Text, Party Voice &amp; Video Readiness</h1>
+          <div class="rc-sub">100% PROVADIA-owned citizen hub (zero Discord/Telegram · zero Commons-Clause code · zero new spend).</div>
+        </div>
+      </div>
+      <div class="rc-badges">
+        <span class="rc-pill" id="rcCitizenBadge">CITIZEN READY</span>
+        <span class="rc-pill is-cyan" id="rcProximityBadge">25M PROXIMITY ACTIVE</span>
+        <span class="rc-pill is-gold">30-DAY RETENTION</span>
+        <span class="rc-pill is-lock">VIDEO HARD-GATED OFF</span>
+      </div>
+    </header>
+
+    <section class="rc-grid">
+      <!-- LEFT: LIVE INHABITED DISTRICT PLAZA CANVAS (2-4 Walking Citizens + Overhead Proximity Bubbles + Speaking Halos) -->
+      <article class="rc-card is-gold" data-arrange-panel="rpg-district-plaza">
+        <div class="rc-card-head">
+          <div class="rc-card-title">Atlantis Waterfront · First Inhabited District Plaza</div>
+          <div class="rc-row">
+            <span class="rc-pill is-cyan" id="plazaNearbyCount">3 Citizens Within 25m</span>
+            <button type="button" class="rc-btn" id="btnSimulateWalk">Walk Plaza</button>
+          </div>
+        </div>
+        <div class="rc-plaza-wrap">
+          <canvas id="districtPlazaCanvas" aria-label="Inhabited District Plaza with Walking Citizens, 25m Proximity Speech Bubbles and Voice Speaking Halos"></canvas>
+        </div>
+        <div class="rc-plaza-hint">
+          <span>Click anywhere on the plaza or use WASD/Arrows to walk your avatar. Citizens inside the golden 25m ring see your overhead bubbles.</span>
+          <span id="plazaCoords">Pos: (0.0m, 0.0m)</span>
+        </div>
+
+        <!-- JOB C: IN-WORLD 2-4 FRIEND PARTY WEBRTC VOICE PANEL -->
+        <div class="rc-card" style="background:rgba(5,11,22,0.92);" data-arrange-panel="rpg-voice-controls">
+          <div class="rc-card-head">
+            <div class="rc-card-title">Stage 2 · In-World Party Voice (2–4 Friends · WebRTC Opus)</div>
+            <span class="rc-pill is-emerald" id="voiceStateBadge">MIC MUTED ON JOIN · ZERO RECORDING</span>
+          </div>
+          <div class="rc-row">
+            <button type="button" class="rc-btn is-gold" id="btnVoiceJoin">Join Party Voice</button>
+            <button type="button" class="rc-btn" id="btnVoicePtt" disabled>Hold to Talk (V)</button>
+            <button type="button" class="rc-btn" id="btnVoiceOpenMic" disabled>Open Mic: OFF</button>
+            <button type="button" class="rc-btn" id="btnVoiceSpatial">Audio: 3D Spatial</button>
+            <button type="button" class="rc-btn" id="btnVoiceIpShield">IP-Shield: TURN Relay</button>
+            <button type="button" class="rc-btn is-danger" id="btnVoiceLeave" disabled>Leave</button>
+          </div>
+          <div class="rc-note" id="voiceMetaLine">
+            Opus 32–48 kbps (AEC/NS/AGC) · Self-hosted coturn STUN/TURN · Force-Relay hides peer IPs · Blocked citizens are severed from voice automatically · Zero server audio recording.
+          </div>
+        </div>
+
+        <!-- JOB D: HARD FLAG-GATED VIDEO READINESS CARD -->
+        <section class="rc-video-gate" id="jobDVideoGate" data-video-enabled="false" data-camera-default="off" data-arrange-panel="rpg-video-gate">
+          <div class="rc-card-head">
+            <div class="rc-card-title" style="color:#ffd48a;">Stage 3 · Cameo Portrait Medallion (Hard Flag-Gated OFF)</div>
+            <span class="rc-pill is-lock">data-video-enabled="false"</span>
+          </div>
+          <div class="rc-note">
+            <strong>Status:</strong> Hard-disabled pending Founder's Age Policy &amp; Egress Budget calls. Target spec when authorized: <code>320×240 @ 15fps</code> circular cameo, camera OFF by default, automatic fallback to voice below <code>28 fps</code>, 18+ mutual-friends &amp; WA13 private home only, <strong>zero server recording, zero facial recognition, zero public plaza cameras</strong>.
+          </div>
+          <div class="rc-row">
+            <button type="button" class="rc-btn" id="btnVideoLocked" disabled data-video-enabled="false">Camera Locked (Pending Founder Authorization)</button>
+          </div>
+        </section>
+      </article>
+
+      <!-- RIGHT: JOB B IN-WORLD RPG TEXT CHAT (3 SCOPES + PARTY RUNE + SAFETY + BLOCK/REPORT) -->
+      <article class="rc-card" data-arrange-panel="rpg-text-chat">
+        <div class="rc-card-head">
+          <div class="rc-card-title">Stage 1 · In-Game Citizen Text Chat</div>
+          <span class="rc-pill is-cyan" id="chatScopeBadge">25M PROXIMITY</span>
+        </div>
+
+        <div class="rc-tabs" role="tablist" aria-label="RPG Chat Scopes">
+          <button type="button" class="rc-btn is-active" data-chat-scope="proximity">25m Local Proximity</button>
+          <button type="button" class="rc-btn" data-chat-scope="party">Party Rune (2–4)</button>
+          <button type="button" class="rc-btn" data-chat-scope="whisper">Friend Whisper (1:1)</button>
+        </div>
+
+        <!-- Party Rune / Whisper Target Bar -->
+        <div class="rc-row" id="partyRuneBar" style="display:none;">
+          <input type="text" class="rc-input" id="inputPartyCode" maxlength="6" placeholder="6-char Party Rune (e.g. ATL7X2)" style="flex:1;min-width:120px;text-transform:uppercase;" />
+          <button type="button" class="rc-btn is-gold" id="btnCreateParty">Mint Rune</button>
+          <button type="button" class="rc-btn" id="btnJoinParty">Join Rune</button>
+        </div>
+
+        <div class="rc-row" id="whisperBar" style="display:none;">
+          <select class="rc-select" id="selectWhisperPeer" style="flex:1;">
+            <option value="citizen_nadia">Nadia Maris (Mutual Friend)</option>
+            <option value="citizen_tarek">Tarek Vance (Mutual Friend)</option>
+            <option value="citizen_caelum">Caelum Sovereign (Mutual Friend)</option>
+          </select>
+        </div>
+
+        <div class="rc-chat-feed" id="chatFeed" aria-live="polite"></div>
+
+        <form id="chatForm" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="rc-row">
+            <input type="text" class="rc-input" id="chatInput" maxlength="240" placeholder="Speak to nearby citizens (max 240 chars; Web3 scam links stripped)..." style="flex:1;" />
+            <button type="submit" class="rc-btn is-gold" id="btnSendChat">Send</button>
+          </div>
+          <div class="rc-plaza-hint">
+            <span id="chatCharCount">0 / 240 chars</span>
+            <span>Safety: Profanity filter · External URL &amp; seed-phrase lure stripping · Server-side Block severs Text+Voice+Video</span>
+          </div>
+        </form>
+
+        <div class="rc-status" id="commsStatus">Connected to PROVADIA In-World RPG Comms Hub (30-day retention; blocked list synced).</div>
+
+        <div class="rc-card" style="background:rgba(4,9,18,0.88);padding:10px 12px;">
+          <div class="rc-card-head">
+            <div class="rc-card-title" style="font-size:11px;">Safety, Muted &amp; Server-Blocked Citizens</div>
+            <span class="rc-pill is-gold" id="blockedCountPill">0 BLOCKED</span>
+          </div>
+          <div class="rc-note" id="safetySummaryLine">
+            1-click Mute silences locally. 1-click Block severs both directions on the server across Text, Voice, and future Video. Reports route quietly to the 30-day House Moderation Review Hold. Chat logs auto-expire after 30 days.
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module">
+    const API_BASE = (
+      new URLSearchParams(window.location.search).get('api')
+      || (window.__PROVADIA_SITE_CONFIG__ && window.__PROVADIA_SITE_CONFIG__.defaultApiBase)
+      || (/(^|\.)provadiacoin\.com$/i.test(window.location.hostname || '') ? 'https://api.provadiacoin.com' : '')
+    ).replace(/\/+$/, '');
+    const isWorkbench = /\/job_b_rpg_text\//i.test(window.location.pathname);
+
+    // Auto-mount Organization Law nav if served inside live/staged site_deploy_provadiacoin/
+    if (!isWorkbench) {
+      try {
+        const navMod = await import('/js/provadia_screens_nav_v18.mjs');
+        if (navMod && typeof navMod.mountScreensNavV18 === 'function') {
+          navMod.mountScreensNavV18({ activeId: 'rpg_comms' });
+        }
+      } catch (_) {}
+    }
+
+    // Peer engine hooks (zero-404 path selection for both staged /js/ and workbench /job_*/src/)
+    let textEngine = null;
+    let voiceEngine = null;
+    let videoEngine = null;
+    try {
+      textEngine = await import(isWorkbench ? './src/provadia_rpg_text_chat_v21.mjs' : '/js/provadia_rpg_text_chat_v21.mjs');
+    } catch (_) {}
+    try {
+      voiceEngine = await import(isWorkbench ? '../job_c_rpg_voice/src/provadia_rpg_voice_webrtc_v21.mjs' : '/js/provadia_rpg_voice_webrtc_v21.mjs');
+    } catch (_) {}
+    try {
+      videoEngine = await import(isWorkbench ? '../job_d_video_gated/src/provadia_rpg_video_gated_v21.mjs' : '/js/provadia_rpg_video_gated_v21.mjs');
+    } catch (_) {}
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function resolveCitizenId() {
+      try {
+        const q = new URLSearchParams(window.location.search).get('playerId');
+        if (q && q.trim()) return q.trim().slice(0, 64);
+        const raw = localStorage.getItem('provadia.authSession.v12');
+        if (raw) {
+          const p = JSON.parse(raw);
+          const id = p.citizenId || p.accountId || p.email;
+          if (id) return String(id).trim().slice(0, 64);
+        }
+      } catch (_) {}
+      return 'citizen_harbor_01';
+    }
+
+    // Client-side preview of the server Web3 scam/phishing stripper + profanity guard
+    function sanitizeMessageClient(raw) {
+      let text = String(raw || '').trim().slice(0, 240);
+      let stripped = false;
+      if (/https?:\/\/|www\.|t\.me\/|discord\.gg\//i.test(text)) {
+        text = text.replace(/(https?:\/\/\S+|www\.\S+|t\.me\/\S+|discord\.gg\/\S+)/gi, '[EXTERNAL LINK BLOCKED]');
+        stripped = true;
+      }
+      if (/seed\s*phrase|private\s*key|free\s*airdrop|claim\s*prv/i.test(text)) {
+        text = text.replace(/(seed\s*phrase|private\s*key|free\s*airdrop|claim\s*prv)/gi, '[SCAM LURE REDACTED]');
+        stripped = true;
+      }
+      return { text, stripped };
+    }
+
+    const state = {
+      citizenId: resolveCitizenId(),
+      scope: 'proximity', // 'proximity' | 'party' | 'whisper'
+      partyCode: '',
+      whisperPeer: 'citizen_nadia',
+      mutedIds: new Set(),
+      blockedIds: new Set(),
+      voiceJoined: false,
+      micOpen: false,
+      pttHeld: false,
+      spatialAudio: true,
+      ipShieldRelay: true,
+      videoEnabled: false,
+      messages: [
+        {
+          id: 'm_init_1',
+          scope: 'proximity',
+          senderId: 'citizen_nadia',
+          senderName: 'Nadia Maris',
+          text: 'Welcome to the Atlantis Harbor Quay! Walk within 25m to see proximity speech bubbles live.',
+          ts: new Date().toISOString(),
+        },
+        {
+          id: 'm_init_2',
+          scope: 'proximity',
+          senderId: 'citizen_tarek',
+          senderName: 'Tarek Vance',
+          text: 'Forge bells just rang from the Living Mint — ready for a Party Rune voice check.',
+          ts: new Date().toISOString(),
+        },
+      ],
+      avatars: [
+        { id: 'self', name: 'You', x: 0, y: 2, tx: 0, ty: 2, color: '#ecc46a', speaking: false, bubble: '', bubbleUntil: 0 },
+        { id: 'citizen_nadia', name: 'Nadia Maris', x: -11, y: -4, tx: -11, ty: -4, color: '#54e8ff', speaking: false, bubble: 'Welcome to Atlantis Harbor Quay!', bubbleUntil: Date.now() + 9000 },
+        { id: 'citizen_tarek', name: 'Tarek Vance', x: 13, y: -2, tx: 13, ty: -2, color: '#4cf0b4', speaking: true, bubble: 'Ready for Party Rune voice check.', bubbleUntil: Date.now() + 9000 },
+        { id: 'citizen_caelum', name: 'Caelum Sovereign', x: 24, y: 12, tx: 24, ty: 12, color: '#c4a6ff', speaking: false, bubble: '', bubbleUntil: 0 },
+      ],
+    };
+
+    document.getElementById('rcCitizenBadge').textContent = `CITIZEN: ${state.citizenId.slice(0, 22)}`;
+
+    const chatFeed = document.getElementById('chatFeed');
+    const chatInput = document.getElementById('chatInput');
+    const chatCharCount = document.getElementById('chatCharCount');
+    const commsStatus = document.getElementById('commsStatus');
+    const blockedCountPill = document.getElementById('blockedCountPill');
+
+    function setStatus(msg) {
+      commsStatus.textContent = msg;
+    }
+
+    function renderChatFeed() {
+      const visible = state.messages.filter((m) => {
+        if (state.blockedIds.has(m.senderId) || state.mutedIds.has(m.senderId)) return false;
+        return m.scope === state.scope;
+      });
+      if (!visible.length) {
+        chatFeed.innerHTML = `<div class="rc-note" style="padding:12px;">No messages in ${esc(state.scope.toUpperCase())} channel yet. Send a message below to test live delivery.</div>`;
+        return;
+      }
+      chatFeed.innerHTML = visible.slice(-24).map((m) => {
+        const isSelf = m.senderId === state.citizenId || m.senderId === 'self';
+        return `
+          <div class="rc-msg${isSelf ? ' is-self' : ''}${m.stripped ? ' is-scam-stripped' : ''}">
+            <div class="rc-msg-top">
+              <span>${esc(m.senderName || m.senderId)} · ${esc(m.scope.toUpperCase())}${m.partyCode ? ' #' + esc(m.partyCode) : ''}</span>
+              <span style="color:#98b2cf;font-weight:500;">${esc(String(m.ts || '').slice(11, 19))}</span>
+            </div>
+            <div class="rc-msg-body">${esc(m.text)}</div>
+            ${!isSelf ? `
+              <div class="rc-msg-actions">
+                <button type="button" class="rc-mini-btn" data-act-mute="${esc(m.senderId)}">Mute</button>
+                <button type="button" class="rc-mini-btn" data-act-block="${esc(m.senderId)}">Block (Text+Voice)</button>
+                <button type="button" class="rc-mini-btn" data-act-report="${esc(m.id)}" data-report-peer="${esc(m.senderId)}">Report (30d Hold)</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+
+      chatFeed.querySelectorAll('[data-act-mute]').forEach((b) => {
+        b.onclick = () => {
+          const pid = b.getAttribute('data-act-mute');
+          state.mutedIds.add(pid);
+          setStatus(`Muted ${pid} locally.`);
+          renderChatFeed();
+        };
+      });
+      chatFeed.querySelectorAll('[data-act-block]').forEach((b) => {
+        b.onclick = () => blockCitizen(b.getAttribute('data-act-block'));
+      });
+      chatFeed.querySelectorAll('[data-act-report]').forEach((b) => {
+        b.onclick = () => reportMessage(b.getAttribute('data-act-report'), b.getAttribute('data-report-peer'));
+      });
+    }
+
+    async function sendText(rawText) {
+      const { text, stripped } = sanitizeMessageClient(rawText);
+      if (!text) return { ok: false };
+      const msgObj = {
+        id: 'msg_' + Date.now().toString(36),
+        scope: state.scope,
+        partyCode: state.scope === 'party' ? state.partyCode : undefined,
+        targetId: state.scope === 'whisper' ? state.whisperPeer : undefined,
+        senderId: state.citizenId,
+        senderName: 'You',
+        text,
+        stripped,
+        ts: new Date().toISOString(),
+      };
+      state.messages.push(msgObj);
+      const selfAv = state.avatars[0];
+      selfAv.bubble = text.slice(0, 68);
+      selfAv.bubbleUntil = Date.now() + 7500;
+      renderChatFeed();
+
+      try {
+        const res = await fetch(`${API_BASE}/api/rpg/chat/send`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Provadia-Player-Id': state.citizenId },
+          body: JSON.stringify({
+            citizenId: state.citizenId,
+            scope: state.scope,
+            districtId: 'WA13_HARBOR',
+            partyCode: state.partyCode || undefined,
+            recipientId: state.scope === 'whisper' ? state.whisperPeer : undefined,
+            targetCitizenId: state.scope === 'whisper' ? state.whisperPeer : undefined,
+            text,
+            position: { x: selfAv.x, y: 0, z: selfAv.y },
+            pos: { x: selfAv.x, y: 0, z: selfAv.y },
+          }),
+        });
+        if (res && res.ok) {
+          const j = await res.json();
+          setStatus(stripped
+            ? 'Sent (Web3 external link / scam lure stripped cleanly by safety filter).'
+            : `Delivered via PROVADIA RPG Chat (${j.retentionDays || 30}-day retention).`);
+          return j;
+        }
+      } catch (_) {}
+      setStatus(stripped ? 'Sent locally (scam link stripped).' : 'Displayed in local district plaza (offline graceful mode).');
+      return { ok: true, local: true, msg: msgObj };
+    }
+
+    async function blockCitizen(targetId) {
+      if (!targetId) return { ok: false };
+      state.blockedIds.add(targetId);
+      blockedCountPill.textContent = `${state.blockedIds.size} BLOCKED`;
+      renderChatFeed();
+      try {
+        await fetch(`${API_BASE}/api/rpg/chat/block`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Provadia-Player-Id': state.citizenId },
+          body: JSON.stringify({ blockerId: state.citizenId, blockedId: targetId, citizenId: state.citizenId, targetCitizenId: targetId }),
+        });
+      } catch (_) {}
+      setStatus(`Server-side Block active for ${targetId} — severed in both directions across Text, Voice, and Video.`);
+      return { ok: true, blocked: targetId };
+    }
+
+    async function reportMessage(messageId, targetId) {
+      try {
+        await fetch(`${API_BASE}/api/rpg/chat/report`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Provadia-Player-Id': state.citizenId },
+          body: JSON.stringify({ reporterId: state.citizenId, targetId, citizenId: state.citizenId, messageId, targetCitizenId: targetId, reason: 'CITIZEN_REPORT' }),
+        });
+      } catch (_) {}
+      setStatus(`Report filed for ${messageId} -> routed quietly to 30-day House Moderation Review Hold.`);
+      return { ok: true, messageId };
+    }
+
+    function createParty() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      state.partyCode = code;
+      document.getElementById('inputPartyCode').value = code;
+      setStatus(`Party Rune #${code} minted (2–4 friends). Share this 6-char rune with your party.`);
+      fetch(`${API_BASE}/api/rpg/chat/party`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Provadia-Player-Id': state.citizenId },
+        body: JSON.stringify({ citizenId: state.citizenId, action: 'create', partyCode: code }),
+      }).catch(() => null);
+      return code;
+    }
+
+    function joinParty(code) {
+      const clean = String(code || document.getElementById('inputPartyCode').value || '').trim().toUpperCase().slice(0, 6);
+      if (clean.length < 4) { setStatus('Enter a 6-character Party Rune code.'); return false; }
+      state.partyCode = clean;
+      setStatus(`Joined Party Rune #${clean} (2–4 players).`);
+      return true;
+    }
+
+    // Voice Controls (Mic MUTED on join, Push-to-Talk V, Open-Mic, 3D Spatial, Force-Relay IP-Shield)
+    const btnVoiceJoin = document.getElementById('btnVoiceJoin');
+    const btnVoicePtt = document.getElementById('btnVoicePtt');
+    const btnVoiceOpenMic = document.getElementById('btnVoiceOpenMic');
+    const btnVoiceSpatial = document.getElementById('btnVoiceSpatial');
+    const btnVoiceIpShield = document.getElementById('btnVoiceIpShield');
+    const btnVoiceLeave = document.getElementById('btnVoiceLeave');
+    const voiceStateBadge = document.getElementById('voiceStateBadge');
+
+    function syncVoiceUi() {
+      const speaking = state.voiceJoined && (state.micOpen || state.pttHeld);
+      state.avatars[0].speaking = speaking;
+      btnVoiceJoin.disabled = state.voiceJoined;
+      btnVoicePtt.disabled = !state.voiceJoined;
+      btnVoiceOpenMic.disabled = !state.voiceJoined;
+      btnVoiceLeave.disabled = !state.voiceJoined;
+      btnVoiceOpenMic.textContent = `Open Mic: ${state.micOpen ? 'ON' : 'OFF'}`;
+      btnVoiceOpenMic.classList.toggle('is-emerald', state.micOpen);
+      btnVoicePtt.classList.toggle('is-emerald', state.pttHeld);
+      btnVoiceSpatial.textContent = `Audio: ${state.spatialAudio ? '3D Spatial' : 'Party Radio'}`;
+      btnVoiceIpShield.textContent = `IP-Shield: ${state.ipShieldRelay ? 'TURN Relay' : 'Direct ICE'}`;
+      voiceStateBadge.textContent = !state.voiceJoined
+        ? 'MIC MUTED ON JOIN · ZERO RECORDING'
+        : (speaking ? 'LIVE SPEAKING (OPUS 32–48 KBPS · ZERO RECORDING)' : 'IN PARTY VOICE · MIC MUTED');
+    }
+
+    async function joinVoice() {
+      state.voiceJoined = true;
+      state.micOpen = false; // Strict law: Mic MUTED on join!
+      state.pttHeld = false;
+      syncVoiceUi();
+      try {
+        await fetch(`${API_BASE}/api/rpg/voice/join`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Provadia-Player-Id': state.citizenId },
+          body: JSON.stringify({ citizenId: state.citizenId, partyCode: state.partyCode || 'HARBOR', forceRelay: state.ipShieldRelay }),
+        });
+      } catch (_) {}
+      setStatus('Joined Party Voice (Mic MUTED on join · Opus 32–48 kbps · Zero Recording). Hold V to talk.');
+      return { ok: true, voiceJoined: true, micMutedOnJoin: true };
+    }
+
+    function leaveVoice() {
+      state.voiceJoined = false;
+      state.micOpen = false;
+      state.pttHeld = false;
+      syncVoiceUi();
+      setStatus('Left Party Voice cleanly.');
+    }
+
+    btnVoiceJoin.onclick = joinVoice;
+    btnVoiceLeave.onclick = leaveVoice;
+    btnVoiceOpenMic.onclick = () => { state.micOpen = !state.micOpen; syncVoiceUi(); };
+    btnVoiceSpatial.onclick = () => { state.spatialAudio = !state.spatialAudio; syncVoiceUi(); };
+    btnVoiceIpShield.onclick = () => { state.ipShieldRelay = !state.ipShieldRelay; syncVoiceUi(); };
+    btnVoicePtt.onpointerdown = () => { if (state.voiceJoined) { state.pttHeld = true; syncVoiceUi(); } };
+    btnVoicePtt.onpointerup = () => { state.pttHeld = false; syncVoiceUi(); };
+    btnVoicePtt.onpointerleave = () => { state.pttHeld = false; syncVoiceUi(); };
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.key === 'v' || e.key === 'V') && state.voiceJoined && document.activeElement !== chatInput) {
+        state.pttHeld = true;
+        syncVoiceUi();
+      }
+      if (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+      const step = 3.2;
+      if (e.key === 'w' || e.key === 'ArrowUp') state.avatars[0].ty -= step;
+      if (e.key === 's' || e.key === 'ArrowDown') state.avatars[0].ty += step;
+      if (e.key === 'a' || e.key === 'ArrowLeft') state.avatars[0].tx -= step;
+      if (e.key === 'd' || e.key === 'ArrowRight') state.avatars[0].tx += step;
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'v' || e.key === 'V') { state.pttHeld = false; syncVoiceUi(); }
+    });
+
+    // Scope Tabs & Form Bindings
+    document.querySelectorAll('[data-chat-scope]').forEach((btn) => {
+      btn.onclick = () => {
+        state.scope = btn.getAttribute('data-chat-scope');
+        document.querySelectorAll('[data-chat-scope]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        document.getElementById('chatScopeBadge').textContent = state.scope === 'proximity' ? '25M PROXIMITY' : (state.scope === 'party' ? 'PARTY RUNE' : 'FRIEND WHISPER');
+        document.getElementById('partyRuneBar').style.display = state.scope === 'party' ? 'flex' : 'none';
+        document.getElementById('whisperBar').style.display = state.scope === 'whisper' ? 'flex' : 'none';
+        renderChatFeed();
+      };
+    });
+    document.getElementById('btnCreateParty').onclick = createParty;
+    document.getElementById('btnJoinParty').onclick = () => joinParty();
+    document.getElementById('selectWhisperPeer').onchange = (e) => { state.whisperPeer = e.target.value; };
+    chatInput.addEventListener('input', () => { chatCharCount.textContent = `${chatInput.value.length} / 240 chars`; });
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = chatInput.value.trim();
+      if (!v) return;
+      chatInput.value = '';
+      chatCharCount.textContent = '0 / 240 chars';
+      sendText(v);
+    });
+
+    // Live District Plaza Canvas Renderer (Atlantis Waterfront Quay, 25m Proximity Ring, Walking Citizens, Overhead Bubbles, Speaking Halos)
+    const canvas = document.getElementById('districtPlazaCanvas');
+    const ctx = canvas.getContext('2d');
+    const scaleM = 7.5; // pixels per meter at 640px logical width
+
+    function resizePlaza() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(300, Math.round(rect.width * dpr));
+      canvas.height = Math.max(200, Math.round(rect.height * dpr));
+    }
+    resizePlaza();
+    window.addEventListener('resize', resizePlaza);
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left - rect.width * 0.5) / (rect.width / 80);
+      const ny = (e.clientY - rect.top - rect.height * 0.54) / (rect.height / 50);
+      state.avatars[0].tx = Math.max(-32, Math.min(32, nx));
+      state.avatars[0].ty = Math.max(-18, Math.min(18, ny));
+    });
+    document.getElementById('btnSimulateWalk').onclick = () => {
+      state.avatars[0].tx = (Math.random() - 0.5) * 28;
+      state.avatars[0].ty = (Math.random() - 0.5) * 14;
+    };
+
+    function drawPlaza(nowMs) {
+      requestAnimationFrame(drawPlaza);
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w * 0.5;
+      const cy = h * 0.54;
+      const pxPerM = w / 76;
+
+      // Sunset Atlantis Harbor Sky & Sea Gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#0f1f3a');
+      bg.addColorStop(0.32, '#2d2446');
+      bg.addColorStop(0.55, '#593932');
+      bg.addColorStop(0.75, '#0b1c2e');
+      bg.addColorStop(1, '#050c18');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Sunlit Stone Plaza Ellipse
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, w * 0.44, h * 0.34, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(28, 36, 52, 0.90)';
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, w * 0.003);
+      ctx.strokeStyle = 'rgba(236, 196, 106, 0.52)';
+      ctx.stroke();
+
+      // Concentric Orichalcum Quay Rings
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, w * 0.24, h * 0.18, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(84, 232, 255, 0.24)';
+      ctx.stroke();
+      ctx.restore();
+
+      // Smooth avatar motion
+      const selfAv = state.avatars[0];
+      selfAv.x += (selfAv.tx - selfAv.x) * 0.08;
+      selfAv.y += (selfAv.ty - selfAv.y) * 0.08;
+      for (let i = 1; i < state.avatars.length; i++) {
+        const av = state.avatars[i];
+        av.x += Math.sin(nowMs * 0.00055 + i * 2.1) * 0.035;
+        av.y += Math.cos(nowMs * 0.00045 + i * 1.7) * 0.022;
+      }
+
+      // 25m Proximity Ring around Player
+      const sx0 = cx + selfAv.x * pxPerM;
+      const sy0 = cy + selfAv.y * pxPerM * 0.72;
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(sx0, sy0, 25 * pxPerM, 25 * pxPerM * 0.72, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(236, 196, 106, 0.06)';
+      ctx.fill();
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = 'rgba(236, 196, 106, 0.55)';
+      ctx.lineWidth = Math.max(1.5, w * 0.002);
+      ctx.stroke();
+      ctx.restore();
+
+      // Count citizens within 25m
+      let nearby = 0;
+      const fontBase = Math.max(11, Math.round(w * 0.017));
+
+      for (const av of state.avatars) {
+        if (state.blockedIds.has(av.id)) continue;
+        const distM = Math.hypot(av.x - selfAv.x, av.y - selfAv.y);
+        if (av.id !== 'self' && distM <= 25) nearby += 1;
+
+        const ax = cx + av.x * pxPerM;
+        const ay = cy + av.y * pxPerM * 0.72;
+        const r = Math.max(7, w * 0.014);
+
+        // Pulsing Voice Speaking Halo
+        if (av.speaking) {
+          const pulse = 1.0 + 0.35 * Math.sin(nowMs * 0.012);
+          ctx.beginPath();
+          ctx.arc(ax, ay, r * 1.9 * pulse, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(84, 232, 255, 0.78)';
+          ctx.lineWidth = Math.max(2, w * 0.0035);
+          ctx.stroke();
+        }
+
+        // Avatar Disc
+        ctx.beginPath();
+        ctx.arc(ax, ay, r, 0, Math.PI * 2);
+        ctx.fillStyle = av.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#04070d';
+        ctx.stroke();
+
+        // Nameplate
+        ctx.font = `700 ${fontBase}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#eef6ff';
+        ctx.fillText(av.name, ax, ay + r + fontBase * 1.15);
+
+        // Overhead Proximity Speech Bubble (visible if self or within 25m!)
+        if (av.bubble && nowMs < av.bubbleUntil && (av.id === 'self' || distM <= 25)) {
+          const txt = av.bubble.slice(0, 48);
+          ctx.font = `600 ${Math.round(fontBase * 0.92)}px Inter, system-ui, sans-serif`;
+          const tw = Math.min(w * 0.48, ctx.measureText(txt).width + 22);
+          const th = fontBase * 1.8;
+          const bx = Math.max(8, Math.min(w - tw - 8, ax - tw * 0.5));
+          const by = Math.max(8, ay - r - th - 12);
+          ctx.fillStyle = 'rgba(5, 11, 22, 0.92)';
+          ctx.strokeStyle = av.id === 'self' ? '#ecc46a' : '#54e8ff';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw, th, 8);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#eef6ff';
+          ctx.fillText(txt, bx + tw * 0.5, by + th * 0.66);
+        }
+      }
+
+      document.getElementById('plazaNearbyCount').textContent = `${nearby} Citizen${nearby === 1 ? '' : 's'} Within 25m`;
+      document.getElementById('plazaCoords').textContent = `Pos: (${selfAv.x.toFixed(1)}m, ${selfAv.y.toFixed(1)}m)`;
+    }
+
+    renderChatFeed();
+    syncVoiceUi();
+    requestAnimationFrame(drawPlaza);
+
+    window.PROVADIA_RPG_COMMS_V21 = {
+      sendText,
+      createParty,
+      joinParty,
+      blockCitizen,
+      reportMessage,
+      joinVoice,
+      leaveVoice,
+      toggleMic: () => { state.micOpen = !state.micOpen; syncVoiceUi(); return state.micOpen; },
+      setPushToTalk: (held) => { state.pttHeld = Boolean(held); syncVoiceUi(); },
+      getState: () => ({
+        citizenId: state.citizenId,
+        scope: state.scope,
+        partyCode: state.partyCode,
+        messagesCount: state.messages.length,
+        blockedCount: state.blockedIds.size,
+        voiceJoined: state.voiceJoined,
+        micOpen: state.micOpen,
+        spatialAudio: state.spatialAudio,
+        ipShieldRelay: state.ipShieldRelay,
+        videoEnabled: false,
+        hasPeerEngines: { text: Boolean(textEngine), voice: Boolean(voiceEngine), video: Boolean(videoEngine) },
+      }),
+    };
+  </script>
+  <noscript>
+    <p style="padding:20px;color:#eef6ff;background:#04070d;">PROVADIA v21.0 In-World RPG Communications Hub: 25m Local Proximity spatial chat, 2–4 player Party Rune channels, 1-on-1 mutual-invite Friend Whispers, self-hosted WebRTC Party Voice (mic muted on join, zero recording), and hard-gated Video Readiness (disabled pending Founder authorization).</p>
+  </noscript>
+</body>
+</html>

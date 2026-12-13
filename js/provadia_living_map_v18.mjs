@@ -38,6 +38,11 @@ const ROAD_COLORS = {
   nvidia: '#7dff6b',
   runner: '#f0c975',
   panel: '#59d2ff',
+  room_layer: '#f4c430',
+  crew_room: '#f4c430',
+  rpg_text: '#38bdf8',
+  rpg_voice: '#34d399',
+  rpg_comms: '#34d399',
   system: '#8eb8d8',
 };
 
@@ -297,7 +302,12 @@ export function initLivingMapV18(dom = {}) {
       const road = String(evt.road || 'system').toLowerCase();
 
       let cls = 'prv-noodle prv-noodle--ok';
-      let strokeColor = ROAD_COLORS[road] || '#54ecff';
+      const rawSig = `${evt.caller || ''} ${evt.target || ''} ${evt.need || ''} ${road}`.toLowerCase();
+      const isRoomLayer = rawSig.includes('#provadia-') || rawSig.includes('crew_room') || rawSig.includes('room_layer') || rawSig.includes('switch');
+      const isRpgComms = rawSig.includes('rpg_text') || rawSig.includes('rpg_voice') || rawSig.includes('rpg_comms') || rawSig.includes('rpg-comms');
+      const channelKind = isRoomLayer ? 'room_layer' : (isRpgComms ? 'rpg_comms' : 'mesh');
+
+      let strokeColor = ROAD_COLORS[road] || (isRoomLayer ? '#f4c430' : (isRpgComms ? '#34d399' : '#54ecff'));
       if (status === 'FAILED_SNAP') {
         cls = 'prv-noodle prv-noodle--red-snap';
         strokeColor = '#ff4757';
@@ -307,6 +317,12 @@ export function initLivingMapV18(dom = {}) {
       } else if (status === 'DEAD_LETTER') {
         cls = 'prv-noodle prv-noodle--dead-letter';
         strokeColor = '#ff6b7a';
+      } else if (isRoomLayer) {
+        cls = 'prv-noodle prv-noodle--ok prv-noodle--room-layer';
+        strokeColor = '#f4c430';
+      } else if (isRpgComms) {
+        cls = 'prv-noodle prv-noodle--ok prv-noodle--rpg-comms';
+        strokeColor = '#34d399';
       }
 
       const ageFade = Math.max(0.32, (idx + 1) / Math.max(1, displayedEvents.length));
@@ -324,6 +340,7 @@ export function initLivingMapV18(dom = {}) {
         'data-event-id': evt.eventId,
         'data-status': status,
         'data-road': road,
+        'data-channel-kind': channelKind,
         'data-trace-id': evt.traceId || '',
       });
 

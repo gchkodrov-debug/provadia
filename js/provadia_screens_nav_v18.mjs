@@ -45,6 +45,15 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     group: 'CITIZEN',
   },
   {
+    id: 'rpg_comms',
+    shortLabel: 'In-World RPG Comms',
+    title: 'PROVADIA In-World RPG Communications (Text · Voice · Gated Video)',
+    holds: '25m Proximity Bubbles · Friend Whispers · 2-4 Party Voice · Hard-Gated Video · Zero Recording',
+    href: '/rpg_comms.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
     id: 'tools',
     shortLabel: 'Free Solnik Tools',
     title: '10 Free Instant Solnik Micro-Tools & Sovereign Cartridges',
@@ -172,6 +181,15 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     group: 'BUILDER',
   },
   {
+    id: 'crew_room',
+    shortLabel: 'Crew War Room (Internal)',
+    title: 'PROVADIA Crew War Room · Internal Builder Layer (#provadia-*)',
+    holds: 'Gated Internal Crew Room · 7 Seats · Pinned Fences · Live v18.1 Mesh Log & Living Map Links',
+    href: '/crew_room.html',
+    tier: 'BUILDER',
+    group: 'BUILDER',
+  },
+  {
     id: 'support',
     shortLabel: 'Support',
     title: 'Customer Support Panel · 5-Minute Living Watch',
@@ -208,6 +226,8 @@ export function detectCurrentScreen(pathname = null) {
   const path = String(pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')).toLowerCase();
   const hash = typeof window !== 'undefined' ? String(window.location.hash || '').toLowerCase() : '';
   const find = (id) => PROVADIA_SCREENS_V18.find((s) => s.id === id) || PROVADIA_SCREENS_V18[0];
+  if (path.includes('crew_room')) return find('crew_room');
+  if (path.includes('rpg_comms')) return find('rpg_comms');
   if (path.includes('/mint')) return find('living_mint');
   if (path.includes('/tools')) return find('tools');
   if (path.includes('passport') || (path.includes('my_home') && hash.includes('passport'))) return find('passport');

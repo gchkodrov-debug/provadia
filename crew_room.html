@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070f" />
+  <meta name="description" content="PROVADIA Internal Crew War Room (v21.0) — Gated 3-room, 7-seat crew operations bridged into the v18.1 Living Map with mentions_only zero-swarm routing, per-route context isolation, and dead-letter holds." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <title>PROVADIA — Internal Crew War Room (v21.0 · Gated Mesh Room Layer)</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+  <style>
+    :root {
+      --cr-bg: #04070f;
+      --cr-gold: #ecc46a;
+      --cr-cyan: #54e8ff;
+      --cr-emerald: #4cf0b4;
+      --cr-amber: #ffba52;
+      --cr-red: #ff6b6b;
+      --cr-ink: #eef6ff;
+      --cr-muted: #98b4d2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 20% 10%, rgba(20, 44, 78, 0.30), #04070f 65%);
+      color: var(--cr-ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    #provadia-screens-nav-root { position: sticky; top: 0; z-index: 60; }
+    .cr-wrap {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 16px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cr-banner {
+      border-radius: 16px;
+      padding: 14px 18px;
+      background: linear-gradient(155deg, rgba(12, 22, 40, 0.96), rgba(4, 8, 16, 0.98));
+      border: 1px solid rgba(236, 196, 106, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cr-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .cr-coin {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(236, 196, 106, 0.72);
+      flex-shrink: 0;
+    }
+    .cr-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--cr-gold);
+    }
+    .cr-title { font-size: 19px; font-weight: 800; color: #fff; }
+    .cr-sub { font-size: 12px; color: var(--cr-muted); margin-top: 2px; }
+    .cr-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cr-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(84, 232, 255, 0.42);
+      background: rgba(84, 232, 255, 0.10);
+      color: var(--cr-cyan);
+      white-space: nowrap;
+    }
+    .cr-pill.is-gold { border-color: rgba(236, 196, 106, 0.56); background: rgba(236, 196, 106, 0.14); color: #ffe8a8; }
+    .cr-pill.is-emerald { border-color: rgba(76, 240, 180, 0.52); background: rgba(76, 240, 180, 0.12); color: var(--cr-emerald); }
+    .cr-pill.is-amber { border-color: rgba(255, 186, 82, 0.54); background: rgba(255, 186, 82, 0.14); color: var(--cr-amber); }
+    .cr-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr) 360px;
+      gap: 14px;
+      align-items: start;
+    }
+    .cr-card {
+      border-radius: 16px;
+      background: linear-gradient(170deg, rgba(8, 16, 30, 0.94), rgba(4, 8, 16, 0.97));
+      border: 1px solid rgba(84, 232, 255, 0.28);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .cr-card.is-gold { border-color: rgba(236, 196, 106, 0.44); }
+    .cr-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(84, 232, 255, 0.16);
+      padding-bottom: 8px;
+    }
+    .cr-card-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cr-gold);
+    }
+    .cr-room-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(84, 232, 255, 0.24);
+      background: rgba(8, 18, 34, 0.84);
+      color: #dff0ff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cr-room-btn.is-active {
+      border-color: var(--cr-gold);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.22), rgba(16, 34, 62, 0.94));
+      color: #fff;
+    }
+    .cr-btn {
+      appearance: none;
+      border: 1px solid rgba(84, 232, 255, 0.36);
+      background: rgba(12, 24, 44, 0.90);
+      color: #eaf5ff;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cr-btn:hover { border-color: var(--cr-cyan); }
+    .cr-btn.is-gold {
+      border-color: rgba(236, 196, 106, 0.62);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.24), rgba(18, 36, 64, 0.94));
+      color: #fff6dc;
+    }
+    .cr-input, .cr-select {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(84, 232, 255, 0.34);
+      background: rgba(3, 8, 16, 0.94);
+      color: #fff;
+      padding: 8px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+    .cr-input:focus, .cr-select:focus { border-color: var(--cr-cyan); }
+    .cr-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 280px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .cr-msg {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(84, 232, 255, 0.22);
+      background: rgba(6, 14, 28, 0.88);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .cr-msg.is-agent { border-color: rgba(76, 240, 180, 0.40); background: rgba(6, 22, 32, 0.90); }
+    .cr-msg.is-alert { border-color: rgba(255, 107, 107, 0.54); background: rgba(34, 10, 16, 0.88); }
+    .cr-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(84, 232, 255, 0.18);
+      background: rgba(5, 11, 22, 0.84);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+    }
+    .cr-muted { font-size: 11px; color: var(--cr-muted); line-height: 1.42; }
+    @media (min-width: 2400px) {
+      .cr-wrap { max-width: 3400px; padding: 28px 38px 56px; gap: 22px; }
+      .cr-grid { grid-template-columns: 440px minmax(0, 1fr) 520px; gap: 22px; }
+      .cr-title { font-size: 28px; }
+      .cr-card-title { font-size: 16px; }
+      .cr-msg, .cr-item, .cr-btn, .cr-input, .cr-select { font-size: 15.5px; }
+    }
+    @media (max-width: 1080px) {
+      .cr-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+
+  <main class="cr-wrap">
+    <section class="cr-banner" data-arrange-panel="crew-room-header">
+      <div class="cr-brand">
+        <img class="cr-coin" src="/icons/provadia-coin-512.png" alt="PROVADIA Coin" />
+        <div>
+          <div class="cr-kicker">FILE 275 · JOB A · INTERNAL CREW WAR ROOM ONLY (COMMONS CLAUSE)</div>
+          <h1 class="cr-title">PROVADIA Gated Crew War Room</h1>
+          <div class="cr-sub">3 Rooms · 7 Seats Max (6 Runners + @v18-mesh) · DECISION_DEFAULT_ROUTING=mentions_only · Bridged to Living Map</div>
+        </div>
+      </div>
+      <div class="cr-row">
+        <span class="cr-pill is-emerald" id="crBridgeStatus">BRIDGE: PROBING</span>
+        <span class="cr-pill is-gold">ZERO-SWARM · $0.00</span>
+        <a class="cr-btn is-gold" href="/living_map.html">Open Living Map →</a>
+        <a class="cr-btn" href="/rpg_comms.html">Citizen RPG Comms →</a>
+      </div>
+    </section>
+
+    <div class="cr-grid">
+      <!-- LEFT: 3 Rooms + 7 Seats + Pinned Files -->
+      <aside style="display:flex;flex-direction:column;gap:14px;">
+        <section class="cr-card is-gold" data-arrange-panel="crew-rooms-nav">
+          <div class="cr-card-head">
+            <span class="cr-card-title">3 Crew Rooms</span>
+            <span class="cr-pill">MENTIONS ONLY</span>
+          </div>
+          <div id="crRoomList" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </section>
+
+        <section class="cr-card" data-arrange-panel="crew-7-seats">
+          <div class="cr-card-head">
+            <span class="cr-card-title">7 Room Seats Max</span>
+            <span class="cr-pill is-emerald">6 RUNNERS + MESH</span>
+          </div>
+          <div id="crSeatsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </section>
+
+        <section class="cr-card" data-arrange-panel="crew-pinned-docs">
+          <div class="cr-card-head">
+            <span class="cr-card-title">Pinned Instructions</span>
+            <button type="button" class="cr-btn" id="btnLateJoiner" style="padding:4px 8px;font-size:10.5px;">Late-Joiner Brief</button>
+          </div>
+          <div id="crPinnedList" style="display:flex;flex-direction:column;gap:7px;"></div>
+          <div id="crLateJoinerBox" class="cr-item" style="display:none;border-color:rgba(76,240,180,0.45);"></div>
+        </section>
+      </aside>
+
+      <!-- CENTER: Live Room Feed + Composer -->
+      <section class="cr-card is-gold" data-arrange-panel="crew-room-feed">
+        <div class="cr-card-head">
+          <div>
+            <span class="cr-card-title" id="crActiveRoomTitle">#provadia-command</span>
+            <div class="cr-muted" id="crActiveRoomPurpose">Founder &amp; Captain Command</div>
+          </div>
+          <button type="button" class="cr-btn" id="btnRefreshRoom">Refresh</button>
+        </div>
+
+        <div class="cr-feed" id="crMessageFeed" aria-live="polite"></div>
+
+        <form id="crComposerForm" style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(84,232,255,0.16);padding-top:10px;">
+          <div class="cr-row">
+            <input type="text" id="crMsgInput" class="cr-input" style="flex:1;" placeholder="Plain message (0 auto-fires, $0) OR @v18-mesh <question> for evidence reply..." />
+            <button type="submit" class="cr-btn is-gold">Send</button>
+          </div>
+          <div class="cr-row">
+            <button type="button" class="cr-btn" id="btnQuickPlain">Test Plain Msg (Zero-Swarm)</button>
+            <button type="button" class="cr-btn is-gold" id="btnQuickMention">Route @v18-mesh (Evidence + Trace)</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT: Mid-Task Model Swap (Per-Route) + Hard Gates + Dead-Letter Hold -->
+      <aside style="display:flex;flex-direction:column;gap:14px;">
+        <section class="cr-card" data-arrange-panel="crew-model-swap">
+          <div class="cr-card-head">
+            <span class="cr-card-title">Mid-Task Model Swap</span>
+            <span class="cr-pill is-emerald">PER-ROUTE CONTEXT</span>
+          </div>
+          <div class="cr-muted">Swaps brain mid-task while preserving isolated per-route context (zero noisy room bleed).</div>
+          <label class="cr-muted">Target Seat
+            <select id="crSwapSeat" class="cr-select" style="margin-top:4px;"></select>
+          </label>
+          <label class="cr-muted">Free-First Model Brain
+            <select id="crSwapBrain" class="cr-select" style="margin-top:4px;"></select>
+          </label>
+          <button type="button" class="cr-btn is-gold" id="btnDoSwap">Swap Brain (Preserve Route Context)</button>
+          <div id="crRouteContextBox" class="cr-item"></div>
+        </section>
+
+        <section class="cr-card is-gold" data-arrange-panel="crew-hard-gates">
+          <div class="cr-card-head">
+            <span class="cr-card-title">Hard Gates &amp; Per-Route Dead-Letter</span>
+            <button type="button" class="cr-btn" id="btnTestHardGate" style="padding:4px 8px;font-size:10.5px;">Test Hard Gate</button>
+          </div>
+          <div id="crGatesList" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div class="cr-card-title" style="margin-top:4px;">Per-Route Dead-Letter Holds</div>
+          <div id="crDeadLetterList" style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;"></div>
+        </section>
+      </aside>
+    </div>
+
+    <noscript>
+      <section class="cr-card is-gold">
+        <h2>PROVADIA Internal Crew War Room (v21.0)</h2>
+        <p>Internal-only gated Crew War Room across #provadia-command, #provadia-builders, and #provadia-watchman with 7 seats max (6 runners + @v18-mesh), mentions_only zero-swarm routing, per-route context isolation, and direct links into the v18.1 Living Map.</p>
+      </section>
+    </noscript>
+  </main>
+
+  <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+  <script type="module">
+    let mod;
+    try {
+      mod = await import('/js/provadia_crew_room_ui_v21.mjs');
+    } catch (_) {
+      mod = await import('./src/provadia_crew_room_ui_v21.mjs');
+    }
+    const {
+      createCrewRoomControllerV21,
+      CREW_ROOMS_V21,
+      CREW_SEATS_7_MAX,
+      FREE_SWAP_BRAIN_OPTIONS,
+    } = mod;
+
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const seatSelect = document.getElementById('crSwapSeat');
+    const brainSelect = document.getElementById('crSwapBrain');
+    seatSelect.innerHTML = CREW_SEATS_7_MAX.map((s) => `<option value="${esc(s.id)}">${esc(s.handle)} — ${esc(s.name)}</option>`).join('');
+    brainSelect.innerHTML = FREE_SWAP_BRAIN_OPTIONS.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+
+    const ctrl = createCrewRoomControllerV21({
+      onStateChange: render,
+    });
+
+    function render(st) {
+      const activeRoom = st.rooms.find((r) => r.id === st.activeRoomId) || st.rooms[0];
+      document.getElementById('crActiveRoomTitle').textContent = activeRoom.label;
+      document.getElementById('crActiveRoomPurpose').textContent = activeRoom.purpose;
+      const bs = st.bridgeStatus;
+      document.getElementById('crBridgeStatus').textContent =
+        `BRIDGE: ${bs.roomDaemonStatus} · MESH: ${bs.v18MeshOperable ? 'OK' : 'FALLBACK'}${bs.vpsRssMb ? ` · RSS ${bs.vpsRssMb}MB` : ''}`;
+
+      document.getElementById('crRoomList').innerHTML = st.rooms
+        .map(
+          (r) => `<button type="button" class="cr-room-btn ${r.id === st.activeRoomId ? 'is-active' : ''}" data-select-room="${esc(r.id)}">
+            <strong>${esc(r.label)}</strong>
+            <span class="cr-muted">${esc(r.purpose)}</span>
+          </button>`
+        )
+        .join('');
+      document.querySelectorAll('[data-select-room]').forEach((b) => {
+        b.addEventListener('click', () => ctrl.selectRoom(b.getAttribute('data-select-room')));
+      });
+
+      document.getElementById('crSeatsList').innerHTML = st.seats
+        .map(
+          (s) => `<div class="cr-item">
+            <div class="cr-row" style="justify-content:space-between;">
+              <strong>${esc(s.handle)}</strong>
+              <span class="cr-pill">${esc(s.kind)}</span>
+            </div>
+            <div class="cr-muted">${esc(s.currentBrain || s.road)}</div>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('crPinnedList').innerHTML = st.pinnedFiles
+        .map(
+          (f) => `<div class="cr-item">
+            <div class="cr-row" style="justify-content:space-between;">
+              <strong style="color:#ecc46a;">${esc(f.filename)}</strong>
+              <span class="cr-pill is-gold">${esc(f.version || 'PINNED')}</span>
+            </div>
+            <div class="cr-muted">${esc(f.summary)}</div>
+          </div>`
+        )
+        .join('');
+
+      const ljBox = document.getElementById('crLateJoinerBox');
+      if (st.lateJoinerBrief) {
+        ljBox.style.display = 'flex';
+        ljBox.innerHTML = `<strong style="color:#4cf0b4;">Late-Joiner Brief (${esc(st.lateJoinerBrief.agentHandle)})</strong><div class="cr-muted">${esc(st.lateJoinerBrief.briefText)}</div>`;
+      }
+
+      const feed = document.getElementById('crMessageFeed');
+      feed.innerHTML = st.activeMessages.length
+        ? st.activeMessages
+            .map(
+              (m) => `<div class="cr-msg ${m.role === 'agent' ? 'is-agent' : (m.role === 'alert' ? 'is-alert' : '')}">
+                <div class="cr-row" style="justify-content:space-between;">
+                  <strong style="color:${m.role === 'agent' ? '#4cf0b4' : (m.role === 'alert' ? '#ff6b6b' : '#ecc46a')};">${esc(m.sender)}</strong>
+                  <span class="cr-pill">$${Number(m.costUsd || 0).toFixed(4)}</span>
+                </div>
+                <div>${esc(m.text)}</div>
+                ${m.traceId ? `<div class="cr-row"><a class="cr-btn" style="padding:4px 8px;font-size:10.5px;" href="${esc(m.livingMapUrl || `/living_map.html?traceId=${encodeURIComponent(m.traceId)}`)}">Inspect Living Map Trace (${esc(m.traceId)}) →</a></div>` : ''}
+              </div>`
+            )
+            .join('')
+        : '<div class="cr-muted">No messages in this room yet. Plain messages trigger 0 auto-fires; mention @v18-mesh to route a mesh call.</div>';
+      feed.scrollTop = feed.scrollHeight;
+
+      const rc = st.routeContexts['route-command-default'];
+      document.getElementById('crRouteContextBox').innerHTML = `
+        <strong>Route: ${esc(rc.routeId)}</strong>
+        <div class="cr-muted">Active Brain: <code>${esc(rc.modelBrain)}</code> · Swaps: ${rc.swapCount}</div>
+        <div class="cr-muted">${esc(rc.isolatedContextSummary)}</div>
+      `;
+
+      document.getElementById('crGatesList').innerHTML = st.hardGates
+        .map(
+          (g) => `<div class="cr-item">
+            <div class="cr-row" style="justify-content:space-between;">
+              <strong>${esc(g.label)}</strong>
+              <span class="cr-pill is-emerald">${esc(g.status)}</span>
+            </div>
+            <div class="cr-muted">${esc(g.detail)}</div>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('crDeadLetterList').innerHTML = st.deadLetterHolds.length
+        ? st.deadLetterHolds
+            .map(
+              (d) => `<div class="cr-item" style="border-color:rgba(255,107,107,0.45);">
+                <strong style="color:#ff8a8a;">${esc(d.deadLetterId || d.id)} · ${esc(d.routeId || 'route')}</strong>
+                <div class="cr-muted">${esc(d.reason || d.gate || 'Held in per-route dead-letter')}</div>
+              </div>`
+            )
+            .join('')
+        : '<div class="cr-muted">0 per-route dead-letter holds currently queued.</div>';
+    }
+
+    document.getElementById('crComposerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('crMsgInput');
+      if (inp.value.trim()) {
+        await ctrl.sendMessage({ text: inp.value.trim() });
+        inp.value = '';
+      }
+    });
+    document.getElementById('btnQuickPlain').addEventListener('click', () => {
+      ctrl.sendMessage({ text: 'Status note: checking pinned fences (no agent mention — zero auto-fires).' });
+    });
+    document.getElementById('btnQuickMention').addEventListener('click', () => {
+      ctrl.sendMessage({ text: '@v18-mesh verify live mesh status and emit a Living Map trace receipt.' });
+    });
+    document.getElementById('btnRefreshRoom').addEventListener('click', () => ctrl.refresh());
+    document.getElementById('btnLateJoiner').addEventListener('click', () => ctrl.inspectLateJoinerBrief('@runner-hermes'));
+    document.getElementById('btnDoSwap').addEventListener('click', () => {
+      ctrl.swapModelForRoute({ seatId: seatSelect.value, newModelBrain: brainSelect.value });
+    });
+    document.getElementById('btnTestHardGate').addEventListener('click', () => ctrl.triggerHardGateCheck());
+
+    render(ctrl.getState());
+    ctrl.refresh();
+  </script>
+</body>
+</html>

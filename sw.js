@@ -1,10 +1,16 @@
-/* PROVADIA PWA Service Worker (v20.0 · File 270: WA03 The Living Mint + Home Hub Sanctuary Pedestal + City Bus) — Network-first; never caches live RPC/API reads */
-const CACHE_NAME = 'provadia-shell-v20-0';
+/* PROVADIA PWA Service Worker (v21.0 · File 275: Internal Crew Room Layer + In-World RPG Text/Voice/Gated-Video Comms) — Network-first; never caches live RPC/API reads */
+const CACHE_NAME = 'provadia-shell-v21-0';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
   '/icons/provadia-coin-512.png',
   '/manifest.webmanifest',
+  '/crew_room.html',
+  '/rpg_comms.html',
+  '/js/provadia_crew_room_ui_v21.mjs',
+  '/js/provadia_rpg_text_chat_v21.mjs',
+  '/js/provadia_rpg_voice_webrtc_v21.mjs',
+  '/js/provadia_rpg_video_gated_v21.mjs',
   '/mint/',
   '/mint.html',
   '/js/wa03_city_bus_and_handoff.mjs',
