@@ -51,7 +51,7 @@ export const WA03_STAGES = Object.freeze([
   { index: 3, roman: 'III', id: 'STAGE_3_SCREW_REHEARSAL', station: 'Knurled Leadscrew & Balance Spheres', title: '720° 3-Pass Rotary Screw Rehearsal' },
   { index: 4, roman: 'IV', id: 'STAGE_4_COVENANT_CAP', station: 'Top Cross-Beam Covenant', title: 'Covenant $245 Scope Cap & Unsuccessful Launch Rule' },
   { index: 5, roman: 'V', id: 'STAGE_5_MARK_MODERATION', station: 'Upper Die Engraving', title: 'Mark Engraving, Mandatory P/PROVADIA & Moderation' },
-  { index: 6, roman: 'VI', id: 'STAGE_6_HARD_LOCKED_LAUNCH', station: 'Lower Die Hinged Brass Purchase Cage', title: 'Hard-Locked Launch (423 LOCKED · 3 Gates)' },
+  { index: 6, roman: 'VI', id: 'STAGE_6_HARD_LOCKED_LAUNCH', station: 'Lower Die Hinged Brass Purchase Cage', title: 'Unlocked Launch ($245 · $196 PRV · 3/3 Gates)' },
   { index: 7, roman: 'VII', id: 'STAGE_7_HONEST_ECHO_GALLERY', station: 'Vault River Echo Grate', title: 'Honest Empty Echo Gallery (0 Fake Coins)' },
   { index: 8, roman: 'VIII', id: 'STAGE_8_COIN_HANDOVER', station: 'Struck Coin Sanctuary Pedestal', title: 'CONCEPT Coin + Birth Record Document Handover' },
 ]);

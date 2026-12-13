@@ -706,7 +706,7 @@ export async function bootWa03LivingMintApp() {
     { still: 'stills/founder_plate3_mint_press_gears_dies_4k_2026_11_27.jpg', cap: 'Clip 8: Founder 3.9s Manual Press Hands · Stage III 720° Turn', video: 'desktop/founder_manual_mint_press_2026_11_27.mp4' },
     { still: 'stills/mint_frameb.jpg', cap: 'Still 7: Concentric Die Stack · Stage IV Covenant ($245 / $196)' },
     { still: 'stills/founder_plate3_coin_in_mint_press_jaws_4k_2026_11_27.jpg', cap: 'Still 2: Coin in Mint Press Jaws · Stage V Mark & Moderation' },
-    { still: 'stills/founder_plate3_mint_press_striking_coin_4k_2026_11_27.jpg', cap: 'Still 4: Press Striking Coin · Stage VI Hard-Locked Brass Cage' },
+    { still: 'stills/founder_plate3_mint_press_striking_coin_4k_2026_11_27.jpg', cap: 'Still 4: Press Striking Coin · Stage VI Unlocked Brass Cage ($245 / $196)' },
     { still: 'stills/founder_plate_the_mint_4k_2026_11_27.jpg', cap: 'Still 1: Vault River Floor Grate · Stage VII Honest Empty Echo Gallery' },
     { still: 'stills/mint_framea.jpg', cap: 'Still 6: PROVADIA Hammered P Mark · Stage VIII Warm Birth Coin' },
   ];
@@ -781,7 +781,11 @@ export async function bootWa03LivingMintApp() {
       solnikActionEl.textContent = (res && res.action) || solnik.getState?.().behaviorLabel || 'Tending the forge fire beside the Balancier Press';
     }
     if (solnikSpeechEl) {
-      solnikSpeechEl.textContent = customText || (res && res.speech) || solnik.askOffline?.(`stage ${stageNum}`) || 'Work the seven stations of the press at your own pace. Every face here is a CONCEPT preview.';
+      const rawReply = customText || (res && (res.speech || res.text)) || solnik.askOffline?.(`stage ${stageNum}`);
+      const cleanReply = typeof rawReply === 'string'
+        ? rawReply
+        : (rawReply && typeof rawReply === 'object' ? (rawReply.text || rawReply.speech || rawReply.reply || '') : '');
+      solnikSpeechEl.textContent = cleanReply || 'Work the seven stations of the press at your own pace. Noncustodial PROVADIA settlement ($245 USD · $196 IN PROVADIA) is live.';
     }
   }
 
