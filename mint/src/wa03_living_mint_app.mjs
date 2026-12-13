@@ -37,6 +37,7 @@ import {
 } from './wa03_film_skin_engine.mjs';
 
 import {
+  createLockedWalletRail,
   mountLockedWalletRail,
 } from './wa03_locked_wallet_rail.mjs';
 
@@ -584,13 +585,13 @@ function renderLowTierPressCanvas(canvas, st) {
   ctx.ellipse(0, 48, 42, 14, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Brass Cage Lock Badge
-  ctx.fillStyle = '#d4a13c';
-  ctx.fillRect(-52, 86, 104, 34);
-  ctx.fillStyle = '#120d08';
-  ctx.font = 'bold 14px system-ui, sans-serif';
+  // Brass Cage Unlocked Badge
+  ctx.fillStyle = '#4cf0b4';
+  ctx.fillRect(-58, 86, 116, 34);
+  ctx.fillStyle = '#090807';
+  ctx.font = 'bold 13px system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('LOCKED · 196 PRV', 0, 108);
+  ctx.fillText('LIVE · 196 PRV', 0, 108);
   ctx.restore();
 }
 
@@ -955,13 +956,13 @@ export async function bootWa03LivingMintApp() {
       stagePanelBody.innerHTML = `
         <div class="wa03-card-block">
           <div class="wa03-kicker">STATION 4 · TOP CROSS-BEAM · PUBLISHED COVENANT &amp; SCOPE CAP</div>
-          <div class="wa03-price-box">
+          <div class="wa03-price-box" data-notice-date="2026-12-13">
             <strong>$245 USD · $196 IN PROVADIA</strong>
-            <span>Charged at completion only · 0% creator supply cut · 0% creator fee cut ever</span>
+            <span>Dated Public Notice (2026-12-13): Charged at completion only · 0% creator supply cut · 0% creator fee cut ever · We respond within 24 to 48 hours.</span>
           </div>
           <ul class="wa03-list">
             <li><strong>Unsuccessful Launch Rule:</strong> If a house package defect prevents clean noncustodial launch or Stage VIII unaided handover, fee charged is <strong>$0.00</strong>.</li>
-            <li><strong>Included:</strong> Free Stage I–VIII CONCEPT rehearsal, formal intake review, standard noncustodial launch package, 1 mark revision, Warm Birth Coin + Birth Plate, and <strong>30-day post-birth support</strong> (max 2 commissioned starts/month).</li>
+            <li><strong>Included:</strong> Complete Stage I–VIII Chamber build, formal intake review, standard noncustodial launch package, 1 mark revision, Warm Birth Coin + verified Birth Record, and <strong>30-day post-birth support</strong> (We respond within 24 to 48 hours.; max 2 commissioned starts/month).</li>
             <li><strong>Excluded:</strong> Custodial key holding, hidden-mint/honeypot contracts, or guaranteed token liquidity/price.</li>
           </ul>
           <label class="wa03-check"><input id="f-cov-ok" type="checkbox" ${st.covenantAccepted ? 'checked' : ''} /> <span>I settle the Top Cross-Beam and accept the $245 / $196 Scope Cap &amp; Unsuccessful Launch Rule.</span></label>
@@ -1014,7 +1015,7 @@ export async function bootWa03LivingMintApp() {
     } else if (n === 6) {
       stagePanelBody.innerHTML = `
         <div class="wa03-card-block">
-          <div class="wa03-kicker">STATION 6 · LOWER DIE · BUILT-IN NONCUSTODIAL WALLET (HARD LOCKED)</div>
+          <div class="wa03-kicker">STATION 6 · LOWER DIE · BUILT-IN NONCUSTODIAL WALLET (UNLOCKED — LIVE)</div>
           <div id="wa03-locked-wallet-mount"></div>
           <div class="wa03-actions" style="margin-top:10px">
             <button type="button" class="wa03-btn-gold" id="btn-stage6-next">Inspect Vault Grate &amp; Echo Gallery &rarr; Stage VII</button>
@@ -1026,9 +1027,17 @@ export async function bootWa03LivingMintApp() {
           apiBase,
           citizenId,
           coinName: st.contractSpec.name || 'Solnitsata Salt Crown',
-          onLockedAttempt: (r) => {
-            audio.playClackThud();
-            updateSolnikPanel(6, `Solnik points to the brass slide lock: HTTP ${r.status || 423} LOCKED — display only until Rehearsal, Dated Public Notice, and Founder's Word all clear.`);
+          symbol: st.contractSpec.symbol || 'SALT',
+          totalSupply: st.contractSpec.totalSupply || 10000000,
+          markText: st.markSpec.inscription || 'CRAFT BEFORE GOLD · 4600 BCE',
+          onPurchaseComplete: (res) => {
+            audio.playCityStrike();
+            stage3d.triggerStrike();
+            if (res.birthRecord) currentBirthRecord = res.birthRecord;
+            lastStrikeReceipt = res.receipt || res;
+            updateCityBusTicker({ coinName: st.contractSpec.name || 'Solnitsata Salt Crown', symbol: st.contractSpec.symbol || 'SALT' });
+            updateSolnikPanel(8, `Solnik raises the freshly struck coin out of the unlocked press: Birth Record ${res.receipt?.receiptId || 'SEALED'} is live and resting on your Home Hub Sanctuary Pedestal. We respond within 24 to 48 hours.`);
+            goToStage(8);
           },
         });
       }
@@ -1064,16 +1073,20 @@ export async function bootWa03LivingMintApp() {
       });
     } else {
       const rec = currentBirthRecord || buildCurrentBirthRecord();
+      const isLiveSettled = Boolean(lastStrikeReceipt && (lastStrikeReceipt.liveMinted || lastStrikeReceipt.receiptId || lastStrikeReceipt.birthRecord));
+      const badgeLabel = isLiveSettled
+        ? (lastStrikeReceipt.rehearsalMode ? 'HOUSE REHEARSAL BIRTH RECORD (TEST WALLET) · P / PROVADIA' : 'VERIFIED WA03 BIRTH RECORD · LIVE MINTED · P / PROVADIA')
+        : 'IN-PROGRESS DRAFT PREVIEW — COMPLETE PAYMENT AT STAGE VI';
       stagePanelBody.innerHTML = `
         <div class="wa03-card-block">
-          <div class="wa03-kicker">STATION 7b · HANDOVER TRAY · WARM CONCEPT COIN &amp; HOME HUB BRIDGE</div>
+          <div class="wa03-kicker">STATION 7b · HANDOVER TRAY · ${isLiveSettled ? 'LIVE BIRTH RECORD' : 'IN-PROGRESS PREVIEW'} &amp; HOME HUB BRIDGE</div>
           <div class="wa03-coin-handover-wrap">
-            <canvas id="wa03-birth-coin-2d" width="220" height="220" aria-label="Warm Struck Concept Coin"></canvas>
+            <canvas id="wa03-birth-coin-2d" width="220" height="220" aria-label="Warm Struck Coin"></canvas>
             <div class="wa03-coin-meta">
-              <div class="wa03-wm-badge">CONCEPT — NOT LIVE MINTED</div>
+              <div class="wa03-wm-badge" style="${isLiveSettled ? 'border-color:#4cf0b4;color:#4cf0b4;background:rgba(76,240,180,0.14);' : ''}">${escapeHtml(badgeLabel)}</div>
               <strong>${escapeHtml(rec.coin?.name || st.contractSpec.name)} (${escapeHtml(rec.coin?.symbol || st.contractSpec.symbol)})</strong>
               <p>House Mark: <strong>P / PROVADIA</strong> · Supply: ${Number(rec.coin?.totalSupply || 1000000).toLocaleString()}</p>
-              <p>Service Fee (when live): <strong>$245 USD · $196 IN PROVADIA · 0% cut</strong></p>
+              <p>Service Fee (Dated 2026-12-13): <strong>$245 USD · $196 IN PROVADIA · 0% cut</strong> · We respond within 24 to 48 hours.</p>
               <button type="button" class="wa03-btn-iron" id="btn-flip-coin">Turn Coin (Obverse / Reverse)</button>
             </div>
           </div>
@@ -1237,29 +1250,29 @@ export async function bootWa03LivingMintApp() {
   setLowTierFallback(lowTierActive);
   updateCityBusTicker(null);
 
-  const attemptLockedPurchaseSync = () => Object.freeze({
-    ok: false,
-    locked: true,
-    httpStatus: 423,
-    status: 423,
-    purchaseEnabled: false,
-    txFired: false,
-    networkRequestSent: false,
-    code: 'HARD_LOCKED_FILE_267_PART_0',
-    gates: WA03_HARD_LOCK_GATES,
-  });
+  const attemptUnlockedPurchase = async (payload = {}) => {
+    const rail = createLockedWalletRail({ apiBase, citizenId });
+    const st = core.getState();
+    return rail.attemptPurchase({
+      coinName: st.contractSpec.name || 'Solnitsata Salt Crown',
+      symbol: st.contractSpec.symbol || 'SALT',
+      totalSupply: st.contractSpec.totalSupply || 10000000,
+      markText: st.markSpec.inscription || 'CRAFT BEFORE GOLD · 4600 BCE',
+      ...payload,
+    });
+  };
 
   // Unified Public API for Verification Suite & Proof Capture (all canonical aliases)
   const publicApi = {
-    version: '2.1.0-rc1',
+    version: '2.2.0-rc1',
     workshop: 'WA03',
     setPullZoom,
     goToStage,
     setStage: goToStage,
     setLowTierFallback,
     getGpuTier: () => (lowTierActive ? 'LOW_TIER_FALLBACK' : detectedGpu.tier),
-    attemptLiveLaunch: attemptLockedPurchaseSync,
-    attemptPurchase: attemptLockedPurchaseSync,
+    attemptLiveLaunch: attemptUnlockedPurchase,
+    attemptPurchase: attemptUnlockedPurchase,
     evaluateContractSafety,
     validateContractSafety: evaluateContractSafety,
     moderateMark: moderateMarkLocally,
@@ -1285,7 +1298,9 @@ export async function bootWa03LivingMintApp() {
       deviceMinimum: STATED_DEVICE_MINIMUM,
       filmsCount: WA03_13_FILMS_MATRIX.length,
       stillsCount: WA03_9_STILLS_MATRIX.length,
-      purchaseEnabled: false,
+      purchaseEnabled: true,
+      datedNoticeDate: '2026-12-13',
+      responseTimeNotice: 'We respond within 24 to 48 hours.',
       hardLockGates: WA03_HARD_LOCK_GATES,
       priceCanon: WA03_PRICE_CANON,
     }),

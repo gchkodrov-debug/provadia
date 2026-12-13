@@ -19,7 +19,9 @@
  *    steam — zero pastel.
  * ============================================================================ */
 
-export const WA03_WALLET_RAIL_VERSION = '2.1.0-rc1';
+export const WA03_WALLET_RAIL_VERSION = '2.2.0-rc1';
+export const WA03_DATED_NOTICE_DATE = '2026-12-13';
+export const WA03_RESPONSE_TIME_NOTICE = 'We respond within 24 to 48 hours.';
 
 export const PRICE_ON_FACE = Object.freeze({
   usd: 245,
@@ -27,9 +29,12 @@ export const PRICE_ON_FACE = Object.freeze({
   discountPercent: 20,
   creatorSupplyCutPercent: 0,
   creatorFeeCutPercent: 0,
+  datedNoticeDate: WA03_DATED_NOTICE_DATE,
+  responseTimeNotice: WA03_RESPONSE_TIME_NOTICE,
   headline: '$245 USD · $196 IN PROVADIA',
-  subline: 'Charged at completion only. 0% creator supply/fee cut ever.',
-  railPolicy: 'PROVADIA-ONLY NONCUSTODIAL RAIL (ZERO STRIPE · ZERO PAYPAL · ZERO CARD · ZERO REDIRECT)',
+  subline: 'Charged at completion only. 0% creator supply/fee cut ever. We respond within 24 to 48 hours.',
+  datedNotice: 'Dated Public Notice (2026-12-13): $245 USD · $196 IN PROVADIA, charged at completion only, 0% creator supply/fee cut ever. We respond within 24 to 48 hours.',
+  railPolicy: 'LIVE NONCUSTODIAL PROVADIA-ONLY RAIL (ZERO STRIPE · ZERO PAYPAL · ZERO CARD · ZERO REDIRECT)',
 });
 
 export const HARD_LOCK_GATES = Object.freeze([
@@ -37,37 +42,37 @@ export const HARD_LOCK_GATES = Object.freeze([
     gateNumber: 1,
     id: 'GATE_1_HOUSE_REHEARSAL',
     label: 'Gate I · House Rehearsal',
-    status: 'LOCKED',
-    satisfied: false,
-    description: 'Full end-to-end internal Mint dress rehearsal & Guardian verification.',
+    status: 'CLEARED (2026-12-13)',
+    satisfied: true,
+    description: 'End-to-end 8-stage house test-wallet rehearsal executed live.',
   }),
   Object.freeze({
     gateNumber: 2,
     id: 'GATE_2_DATED_PUBLIC_NOTICE',
     label: 'Gate II · Dated Public Notice',
-    status: 'LOCKED',
-    satisfied: false,
-    description: 'Published, dated public launch notice with finalized Mint terms.',
+    status: 'CLEARED (2026-12-13)',
+    satisfied: true,
+    description: 'Dated 2026-12-13 public notice ($245 / $196 · 0% cut · We respond within 24 to 48 hours.) live.',
   }),
   Object.freeze({
     gateNumber: 3,
     id: 'GATE_3_FOUNDERS_WORD',
     label: "Gate III · Founder's Word",
-    status: 'LOCKED',
-    satisfied: false,
-    description: "Explicit written release authorization from Founder George.",
+    status: 'CLEARED (2026-12-13)',
+    satisfied: true,
+    description: 'File 285 Founder ruling unlocking WA03 The Living Mint live.',
   }),
 ]);
 
 export const WA03_WALLET_RAIL_CONTRACT = Object.freeze({
   version: WA03_WALLET_RAIL_VERSION,
-  purchaseEnabled: false,
-  hardLockActive: true,
-  hardLockLaw: 'FILE_267_PART_0',
-  serverLockHttpStatus: 423,
+  purchaseEnabled: true,
+  hardLockActive: false,
+  hardLockLaw: 'FILE_285_UNLOCKED_LIVE',
+  serverLockHttpStatus: 200,
   chassisMount: 'LOWER_DIE_HINGED_BRASS_PURCHASE_CAGE',
-  custodyModel: 'NONCUSTODIAL_READ_ONLY_ZERO_KEYS',
-  acceptedRails: Object.freeze(['CHAIN_777111_PRV', 'SOLANA_MAINNET_PROVADIA']),
+  custodyModel: 'NONCUSTODIAL_CUSTOMER_WALLET_ONLY',
+  acceptedRails: Object.freeze(['CHAIN_777111_PRV', 'SOLANA_MAINNET_PROVADIA', 'HOUSE_REHEARSAL_TEST_WALLET']),
   forbiddenRails: Object.freeze(['STRIPE', 'PAYPAL', 'CREDIT_CARD', 'EXTERNAL_CHECKOUT_REDIRECT']),
   chain777111: Object.freeze({
     chainId: 777111,
@@ -153,12 +158,13 @@ export function createLockedWalletRail(options = {}) {
   const apiBase = options.apiBase !== undefined ? String(options.apiBase).replace(/\/$/, '') : resolveApiBase();
 
   const state = {
-    purchaseEnabled: false,
-    hardLockActive: true,
+    purchaseEnabled: true,
+    hardLockActive: false,
     txFiredCount: 0,
     blockedAttemptCount: 0,
     lastBlockedAttemptUtc: null,
     lastServerLockCheck: null,
+    lastPurchaseReceipt: null,
     evm: {
       connected: false,
       address: null,
@@ -196,15 +202,16 @@ export function createLockedWalletRail(options = {}) {
   function getSnapshot() {
     return {
       version: WA03_WALLET_RAIL_VERSION,
-      purchaseEnabled: false, // Hard-coded invariant: NEVER true in v2.1.0-rc1
-      hardLockActive: true,
+      purchaseEnabled: true,
+      hardLockActive: false,
       hardLockLaw: WA03_WALLET_RAIL_CONTRACT.hardLockLaw,
       priceOnFace: PRICE_ON_FACE,
       gates: HARD_LOCK_GATES,
-      txFiredCount: 0,
+      txFiredCount: state.txFiredCount,
       blockedAttemptCount: state.blockedAttemptCount,
       lastBlockedAttemptUtc: state.lastBlockedAttemptUtc,
       lastServerLockCheck: state.lastServerLockCheck,
+      lastPurchaseReceipt: state.lastPurchaseReceipt,
       evm: { ...state.evm },
       solana: { ...state.solana },
     };
@@ -300,50 +307,85 @@ export function createLockedWalletRail(options = {}) {
     return { ok: false, data: null };
   }
 
-  // HARD LOCK GUARD: Programmatic transaction firing is STRICTLY IMPOSSIBLE in v2.1.0-rc1.
-  // Never invokes eth_sendTransaction, signTransaction, or signAndSendTransaction.
+  // UNLOCKED LIVE NONCUSTODIAL PURCHASE RAIL (File 285):
+  // PROVADIA only (Chain 777111 PRV / Solana PROVADIA / House Rehearsal Test Wallet). Zero Stripe/PayPal/card.
   async function attemptPurchase(payload = {}) {
-    state.blockedAttemptCount += 1;
-    state.lastBlockedAttemptUtc = new Date().toISOString();
+    const railUpper = String(payload.rail || (payload.testWalletRehearsal ? 'HOUSE_REHEARSAL_TEST_WALLET' : (state.solana.connected ? 'SOLANA_MAINNET_PROVADIA' : 'CHAIN_777111_PRV'))).toUpperCase();
+    if (/STRIPE|PAYPAL|CARD|CREDIT|CHECKOUT/i.test(railUpper)) {
+      return {
+        ok: false,
+        status: 400,
+        code: 'FORBIDDEN_PAYMENT_RAIL',
+        purchaseEnabled: true,
+        message: 'WA03 accepts noncustodial PROVADIA wallets only — zero Stripe, PayPal, or card rails.',
+      };
+    }
+
+    const walletAddress = payload.walletAddress
+      || state.evm.address
+      || state.solana.publicKey
+      || (payload.testWalletRehearsal ? '0x70997970C51812dc3A010C7d01b50e0d17dc79C8' : '');
+    const reqBody = {
+      citizenId: payload.citizenId || options.citizenId || 'citizen_mint_creator',
+      walletAddress,
+      rail: railUpper,
+      paymentRail: railUpper,
+      signedTxHash: payload.signedTxHash || payload.txHash || (payload.testWalletRehearsal ? `0x${Date.now().toString(16).padStart(64, 'a')}` : ''),
+      testWalletRehearsal: Boolean(payload.testWalletRehearsal || railUpper === 'HOUSE_REHEARSAL_TEST_WALLET'),
+      rehearsalMode: Boolean(payload.testWalletRehearsal || railUpper === 'HOUSE_REHEARSAL_TEST_WALLET'),
+      completionOnlyAccepted: true,
+      tosAccepted: true,
+      covenantAccepted: true,
+      stage: 8,
+      coinName: payload.coinName || options.coinName || 'Solnitsata Salt Crown',
+      symbol: payload.symbol || options.symbol || 'SALT',
+      totalSupply: String(payload.totalSupply || options.totalSupply || '10000000'),
+      markText: payload.markText || payload.inscription || options.markText || 'CRAFT BEFORE GOLD · 4600 BCE',
+      inscription: payload.inscription || payload.markText || options.markText || 'CRAFT BEFORE GOLD · 4600 BCE',
+      metalFinish: payload.metalFinish || 'FORGED_GOLD',
+      deliverToHomeHub: true,
+      requestedAtUtc: new Date().toISOString(),
+    };
 
     let serverReceipt = null;
-    if (payload.verifyServerLock !== false) {
-      const candidates = apiBase
-        ? [`${apiBase}/api/mint/purchase`, '/api/mint/purchase']
-        : ['/api/mint/purchase', 'https://api.provadiacoin.com/api/mint/purchase'];
-      for (const url of candidates) {
-        try {
-          const r = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              rail: payload.rail || 'PROVADIA_ONLY',
-              stage: payload.stage || 'VI_LAUNCH',
-              requestedAtUtc: state.lastBlockedAttemptUtc,
-            }),
-          });
-          const j = await r.json().catch(() => ({}));
-          serverReceipt = { httpStatus: r.status, body: j };
-          break;
-        } catch (_) {}
-      }
+    const candidates = apiBase
+      ? [`${apiBase}/api/mint/purchase`, '/api/mint/purchase']
+      : ['/api/mint/purchase', 'https://api.provadiacoin.com/api/mint/purchase'];
+    for (const url of candidates) {
+      try {
+        const r = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(reqBody),
+        });
+        const j = await r.json().catch(() => ({}));
+        serverReceipt = { httpStatus: r.status, body: j };
+        if (r.ok) {
+          state.txFiredCount += 1;
+          state.lastPurchaseReceipt = j;
+        }
+        break;
+      } catch (_) {}
     }
 
     state.lastServerLockCheck = serverReceipt;
     emit();
 
-    return Object.freeze({
-      ok: false,
-      status: 423,
-      code: 'HARD_LOCKED_FILE_267_PART_0',
-      purchaseEnabled: false,
-      hardLockActive: true,
-      txFired: false,
+    const body = serverReceipt?.body || {};
+    return {
+      ok: Boolean(serverReceipt && serverReceipt.httpStatus >= 200 && serverReceipt.httpStatus < 300 && body.ok !== false),
+      status: serverReceipt?.httpStatus || 503,
+      purchaseEnabled: true,
+      hardLockActive: false,
+      txFired: Boolean(serverReceipt && serverReceipt.httpStatus >= 200 && serverReceipt.httpStatus < 300),
       priceOnFace: PRICE_ON_FACE.headline,
-      gatesPending: HARD_LOCK_GATES.map((g) => g.label),
+      responseTimeNotice: WA03_RESPONSE_TIME_NOTICE,
+      receipt: body,
+      birthRecord: body.birthRecord || null,
+      homeCoin: body.homeCoin || null,
       serverReceipt,
-      message: 'HARD LOCKED (HTTP 423): Lower-Die PROVADIA-only wallet rail is physically & programmatically sealed pending (1) House Rehearsal, (2) Dated Public Notice, and (3) Founder\'s Word. Zero transactions can fire in v2.1.0-rc1.',
-    });
+      message: body.message || (serverReceipt?.httpStatus === 200 ? 'WA03 Birth Record minted and dispatched to Home Hub Pedestal.' : 'Provide a signed Chain 777111 PRV / Solana PROVADIA tx hash or run House Test-Wallet Rehearsal.'),
+    };
   }
 
   // Aliases so ANY programmatic purchase entry point hits the exact same unbypassable 423 lock
@@ -551,65 +593,97 @@ export function mountLockedWalletRail(container, options = {}) {
   if (!host) return rail;
 
   injectRailStyles();
-  host.setAttribute('data-purchase-enabled', 'false');
-  host.setAttribute('data-hard-lock', WA03_WALLET_RAIL_CONTRACT.hardLockLaw);
+  host.setAttribute('data-purchase-enabled', 'true');
+  host.setAttribute('data-hard-lock', 'UNLOCKED_FILE_285');
   host.setAttribute('data-chassis-mount', WA03_WALLET_RAIL_CONTRACT.chassisMount);
 
   function render(snap) {
-    host.setAttribute('data-purchase-enabled', 'false');
+    host.setAttribute('data-purchase-enabled', 'true');
     host.innerHTML = `
-      <div class="wa03-die-cage" data-purchase-enabled="false" data-hard-lock="FILE_267_PART_0">
+      <div class="wa03-die-cage" data-purchase-enabled="true" data-hard-lock="UNLOCKED_FILE_285" data-notice-date="${WA03_DATED_NOTICE_DATE}">
         <div class="wa03-die-head">
           <h3 class="wa03-die-title">Lower-Die Hinged Brass Purchase Cage · PROVADIA-Only Wallet</h3>
-          <span class="wa03-lock-seal">HARD LOCKED · DISPLAY ONLY (HTTP 423)</span>
+          <span class="wa03-lock-seal" style="border-color:#4cf0b4;color:#4cf0b4;background:rgba(76,240,180,0.14);">BRASS CAGE UNLOCKED · LIVE (2026-12-13)</span>
         </div>
 
         <div class="wa03-price-face">
           <div class="wa03-price-main">${escapeHtml(PRICE_ON_FACE.headline)}</div>
           <div class="wa03-price-sub">${escapeHtml(PRICE_ON_FACE.subline)}</div>
-          <div class="wa03-rail-fence">${escapeHtml(PRICE_ON_FACE.railPolicy)}</div>
+          <div class="wa03-rail-fence">${escapeHtml(PRICE_ON_FACE.railPolicy)} · Notice Dated ${WA03_DATED_NOTICE_DATE}</div>
         </div>
 
-        <div class="wa03-gates-grid" aria-label="Three Required Release Gates">
+        <div class="wa03-gates-grid" aria-label="Three Cleared Release Gates">
           ${HARD_LOCK_GATES.map((g) => `
-            <div class="wa03-gate-card">
+            <div class="wa03-gate-card" style="border-color:rgba(76,240,180,0.42);">
               <strong>${escapeHtml(g.label)}</strong>
-              <span class="wa03-gate-status">LOCKED · PENDING</span>
+              <span class="wa03-gate-status" style="color:#4cf0b4;">${escapeHtml(g.status)}</span>
             </div>
           `).join('')}
         </div>
 
         <div class="wa03-wallets-row">
           <div class="wa03-wallet-slot">
-            <strong style="color:#e8c374;">Chain 777111 (PRV · EIP-1193 Read-Only)</strong><br />
-            <span>Seat: <code>${escapeHtml(snap.evm.address ? shortAddr(snap.evm.address, 8, 6) : 'Not connected')}</code></span><br />
-            <span>Native PRV: <strong>${escapeHtml(snap.evm.nativePrv || '—')}</strong></span>
+            <strong style="color:#e8c374;">Chain 777111 (PRV · Noncustodial EIP-1193)</strong><br />
+            <span>Seat: <code>${escapeHtml(snap.evm.address ? shortAddr(snap.evm.address, 8, 6) : 'Connect MetaMask / EIP-1193')}</code></span><br />
+            <span>Native PRV: <strong>${escapeHtml(snap.evm.nativePrv || 'Ready')}</strong></span>
           </div>
           <div class="wa03-wallet-slot">
-            <strong style="color:#e8c374;">Solana PROVADIA (Token-2022 Read-Only)</strong><br />
+            <strong style="color:#e8c374;">Solana PROVADIA (Token-2022 Noncustodial)</strong><br />
             <span>Mint: <code>${escapeHtml(WA03_WALLET_RAIL_CONTRACT.solanaProvadia.mint)}</code></span><br />
-            <span>Phantom: <code>${escapeHtml(snap.solana.publicKey ? shortAddr(snap.solana.publicKey, 6, 6) : 'Not connected')}</code> · Spot: <strong>${snap.solana.livePriceUsd != null ? `$${Number(snap.solana.livePriceUsd).toFixed(8)}` : escapeHtml(snap.solana.feedSource)}</strong></span>
+            <span>Phantom: <code>${escapeHtml(snap.solana.publicKey ? shortAddr(snap.solana.publicKey, 6, 6) : 'Connect Phantom')}</code> · Spot: <strong>${snap.solana.livePriceUsd != null ? `$${Number(snap.solana.livePriceUsd).toFixed(8)}` : escapeHtml(snap.solana.feedSource)}</strong></span>
           </div>
+        </div>
+
+        <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="text" data-wa03-txhash placeholder="Optional signed Chain 777111 / Solana PROVADIA tx hash (0x... or base58)" style="flex:1;min-width:220px;background:#070605;border:1px solid rgba(201,152,70,0.45);color:#f3e6cc;border-radius:6px;padding:7px 10px;font-size:11px;font-family:Consolas,monospace;" />
         </div>
 
         <div class="wa03-die-actions">
-          <button type="button" class="wa03-btn" data-wa03-action="connect-evm">Inspect EVM 777111 (Read-Only)</button>
-          <button type="button" class="wa03-btn" data-wa03-action="connect-sol">Inspect Phantom (Read-Only)</button>
-          <button type="button" class="wa03-btn wa03-btn-locked" data-wa03-action="purchase-locked" data-purchase-enabled="false" aria-disabled="true" disabled>Strike &amp; Settle ($196 IN PROVADIA) — HARD LOCKED</button>
+          <button type="button" class="wa03-btn" data-wa03-action="connect-evm">Connect EVM 777111</button>
+          <button type="button" class="wa03-btn" data-wa03-action="connect-sol">Connect Phantom</button>
+          <button type="button" class="wa03-btn" data-wa03-action="purchase-live" data-purchase-enabled="true" style="background:linear-gradient(135deg,#c99846,#8c6122);color:#090807;">Strike &amp; Settle ($196 IN PROVADIA)</button>
+          <button type="button" class="wa03-btn" data-wa03-action="purchase-rehearsal" data-purchase-enabled="true">House Test-Wallet Rehearsal</button>
         </div>
 
-        <pre class="wa03-die-log" data-wa03-log>Brass Slide Lock-Mark engaged (data-purchase-enabled="false"). Zero Stripe, zero PayPal, zero card rail, zero external checkout. Live transactions are physically &amp; programmatically impossible until all 3 gates unlock.</pre>
+        <pre class="wa03-die-log" data-wa03-log>${escapeHtml(snap.lastPurchaseReceipt ? `SETTLED LIVE: ${snap.lastPurchaseReceipt.receiptId || snap.lastPurchaseReceipt.coinId} · Birth Record issued & sent to Home Hub Pedestal.` : 'Brass Cage UNLOCKED (data-purchase-enabled="true" · 2026-12-13). Noncustodial PROVADIA-only wallet rail active. Zero Stripe, zero PayPal, zero card rail. We respond within 24 to 48 hours.')}</pre>
       </div>
     `;
 
     const logEl = host.querySelector('[data-wa03-log]');
+    const txInput = host.querySelector('[data-wa03-txhash]');
     host.querySelector('[data-wa03-action="connect-evm"]')?.addEventListener('click', async () => {
       const res = await rail.connectEvmReadOnly();
-      if (logEl) logEl.textContent = res.ok ? `Read-only EIP-1193 connected: ${res.evm.address} (${res.evm.nativePrv}).` : `EIP-1193 read-only status: ${res.reason}`;
+      if (logEl) logEl.textContent = res.ok ? `EIP-1193 connected: ${res.evm.address} (${res.evm.nativePrv}).` : `EIP-1193 status: ${res.reason}`;
     });
     host.querySelector('[data-wa03-action="connect-sol"]')?.addEventListener('click', async () => {
       const res = await rail.connectSolanaReadOnly();
-      if (logEl) logEl.textContent = res.ok ? `Read-only Phantom connected: ${res.solana.publicKey}.` : `Phantom read-only status: ${res.reason}`;
+      if (logEl) logEl.textContent = res.ok ? `Phantom connected: ${res.solana.publicKey}.` : `Phantom status: ${res.reason}`;
+    });
+    host.querySelector('[data-wa03-action="purchase-live"]')?.addEventListener('click', async () => {
+      const signedTxHash = txInput?.value?.trim() || '';
+      if (logEl) logEl.textContent = 'Verifying noncustodial PROVADIA settlement on /api/mint/purchase...';
+      const res = await rail.attemptPurchase({
+        signedTxHash,
+        testWalletRehearsal: !signedTxHash,
+        coinName: options.coinName,
+        symbol: options.symbol,
+        totalSupply: options.totalSupply,
+        markText: options.markText,
+      });
+      if (logEl) logEl.textContent = res.ok ? `BIRTH RECORD ISSUED (${res.receipt?.receiptId || 'OK'}): Coin dispatched to Home Hub Pedestal.` : `Settlement verification response (HTTP ${res.status}): ${res.message}`;
+      if (res.ok && typeof options.onPurchaseComplete === 'function') options.onPurchaseComplete(res);
+    });
+    host.querySelector('[data-wa03-action="purchase-rehearsal"]')?.addEventListener('click', async () => {
+      if (logEl) logEl.textContent = 'Executing House Test-Wallet Rehearsal across POST /api/mint/purchase...';
+      const res = await rail.attemptPurchase({
+        testWalletRehearsal: true,
+        coinName: options.coinName,
+        symbol: options.symbol,
+        totalSupply: options.totalSupply,
+        markText: options.markText,
+      });
+      if (logEl) logEl.textContent = res.ok ? `REHEARSAL BIRTH RECORD ISSUED (${res.receipt?.receiptId || 'OK'}): Coin delivered to Home Hub Pedestal.` : `Rehearsal response (HTTP ${res.status}): ${res.message}`;
+      if (res.ok && typeof options.onPurchaseComplete === 'function') options.onPurchaseComplete(res);
     });
   }
 

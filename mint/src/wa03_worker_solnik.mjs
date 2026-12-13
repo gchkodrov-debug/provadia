@@ -141,7 +141,7 @@ export const SOLNIK_CHOREOGRAPHY_ANCHORS = Object.freeze({
     posture: 'STAND_ATTENTIVE',
     prop: 'BRASS_CALIPER',
     filmDepthLayer: 'PRESS_FLANK',
-    caption: 'Solnik watches the Lower Die chassis: $245 USD · $196 IN PROVADIA · 0% creator cut · purchase rail physically locked pending House Rehearsal, Dated Public Notice, and Founder\'s Word.',
+    caption: 'Solnik watches the unlocked Lower Die chassis (2026-12-13): $245 USD · $196 IN PROVADIA · 0% creator cut · noncustodial PROVADIA-only wallet rail live. We respond within 24 to 48 hours.',
   },
 });
 
