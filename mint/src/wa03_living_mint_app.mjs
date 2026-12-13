@@ -1033,7 +1033,17 @@ export async function bootWa03LivingMintApp() {
           onPurchaseComplete: (res) => {
             audio.playCityStrike();
             stage3d.triggerStrike();
-            if (res.birthRecord) currentBirthRecord = res.birthRecord;
+            const baseRec = buildCurrentBirthRecord();
+            const srv = res.birthRecord || {};
+            currentBirthRecord = {
+              ...baseRec,
+              recordId: srv.receiptId || res.receipt?.receiptId || baseRec.recordId,
+              receiptId: srv.receiptId || res.receipt?.receiptId || null,
+              liveMinted: true,
+              rehearsalMode: Boolean(res.receipt?.rehearsalMode || srv.rehearsalMode),
+              serverBirthRecord: srv,
+              serverSha256: srv.sha256 || null,
+            };
             lastStrikeReceipt = res.receipt || res;
             updateCityBusTicker({ coinName: st.contractSpec.name || 'Solnitsata Salt Crown', symbol: st.contractSpec.symbol || 'SALT' });
             updateSolnikPanel(8, `Solnik raises the freshly struck coin out of the unlocked press: Birth Record ${res.receipt?.receiptId || 'SEALED'} is live and resting on your Home Hub Sanctuary Pedestal. We respond within 24 to 48 hours.`);
