@@ -601,6 +601,11 @@ export function mountFirstHourHomeV19({ THREE, homeApi, hudApi } = {}) {
             <div class="fh19-muted" style="margin-top:4px;color:#dceeff;">${esc(demoResult.summary)}</div>
           </div>
         </div>
+
+        <div class="fh19-card">
+          <div class="fh19-label">4 LIVE DISTRICTS TODAY · 25 CONSTRUCTION PORTALS (2027)</div>
+          <div class="fh19-muted">Live &amp; walkable now: <strong>Harbor Entry</strong> · <strong>WA13 MY PROVADIA</strong> · <strong>W13 Aurelia Eye</strong> · <strong>W15 AI Agents Plaza</strong>. The wider 25 worlds stand honestly behind locked 2027 architectural construction portals.</div>
+        </div>
       `;
     } else if (activeTab === 'SHELF') {
       const cartsHtml = SOVEREIGN_CARTRIDGES_5.map((c) => `

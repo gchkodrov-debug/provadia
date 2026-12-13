@@ -816,7 +816,7 @@
       const disc = sm?.discountPercent ?? sm?.mintDiscountPct ?? 15;
       pill.textContent = checks.length ? `WATCHMAN ${okCnt}/${checks.length} OK` : 'WATCHMAN OK';
       meta.textContent = checks.length
-        ? `10-min sweep: ${okCnt}/${checks.length} URLs healthy · Salt-Mint ${disc}% active · Zero PERMISSION_DENIED.`
+        ? `10-min sweep: ${okCnt}/${checks.length} URLs healthy · Salt-Mint ${disc}% active · Zero access denials.`
         : `Watchman 10-min sweep ready · Salt-Mint ${disc}% active · 238 bodies live · $0.00 paid spend.`;
     }
 
