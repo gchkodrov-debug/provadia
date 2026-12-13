@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#04080f" />
+<meta name="description" content="PROVADIA Customer Support Panel — live ticket composer and living-seat 5-minute watch desk routed to onejobkits@gmail.com." />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -118,7 +119,7 @@
       </div>
     </div>
     <div class="btn-row">
-      <a class="btn cyan" href="mailto:onejobkits@gmail.com?subject=PROVADIA%20Support%20Request">Email onejobkits@gmail.com ↗</a>
+      <a class="btn cyan" href="mailto:onejobkits@gmail.com?subject=PROVADIA%20Support%20Request">Email onejobkits@gmail.com →</a>
       <a class="btn" href="/house_panels.html">All House Panels &amp; 4 Small Panels →</a>
       <a class="btn mint" href="/telegram_panel.html">Telegram Panel →</a>
     </div>
@@ -164,7 +165,7 @@
         </div>
         <div class="btn-row" style="margin-top:12px;">
           <button class="btn cyan" type="submit">Submit Support Ticket →</button>
-          <button class="btn" id="btn-sup-refresh" type="button">↻ Refresh Tickets</button>
+          <button class="btn" id="btn-sup-refresh" type="button">Refresh Tickets</button>
         </div>
         <div class="status-line" id="sup-status-line"></div>
       </form>
@@ -200,11 +201,15 @@ async function apiReq(path, opts = {}) {
   const candidates = base ? [base + path, path] : [path, 'https://api.provadiacoin.com' + path];
   let lastErr = null;
   for (const url of candidates) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 7000);
     try {
-      const r = await fetch(url, { cache: 'no-cache', ...opts });
+      const r = await fetch(url, { cache: 'no-cache', signal: ctrl.signal, ...opts });
+      clearTimeout(timer);
       if (r.ok) return await r.json();
       lastErr = new Error(`HTTP ${r.status}`);
     } catch (e) {
+      clearTimeout(timer);
       lastErr = e;
     }
   }
@@ -256,9 +261,13 @@ async function loadSupport() {
     }
     renderTickets(hist.tickets || hist.items || []);
   } catch (err) {
-    document.getElementById('sup-health-badge').textContent = 'AWAITING VPS';
+    document.getElementById('sup-health-badge').textContent = '5-MIN WATCH READY';
     document.getElementById('sup-health-badge').className = 'badge warn';
-    document.getElementById('sup-status-line').textContent = err.message;
+    document.getElementById('sup-status-line').textContent = `Live ticket stream unavailable (${err.message}). You may still submit a ticket or email onejobkits@gmail.com directly.`;
+    const listEl = document.getElementById('sup-ticket-list');
+    if (listEl) {
+      listEl.innerHTML = '<div class="ticket-card">No cached support tickets loaded right now. Submit a question on the left or email <strong>onejobkits@gmail.com</strong> directly under the 5-minute living-seat watch discipline.</div>';
+    }
   }
 }
 
@@ -295,5 +304,11 @@ mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
 
 loadSupport();
 </script>
+<noscript>
+  <div class="prv-noscript-seo">
+    <h2>PROVADIA Customer Support Panel (5-Minute Living-Seat Watch)</h2>
+    <p>Reach the PROVADIA and OneJobKits living support desk directly at <a href="mailto:onejobkits@gmail.com">onejobkits@gmail.com</a> under our 5-minute response watch discipline.</p>
+  </div>
+</noscript>
 </body>
 </html>

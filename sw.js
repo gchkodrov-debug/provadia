@@ -1,10 +1,13 @@
-/* PROVADIA PWA Service Worker (v18.1 · File 237 Addendums: Living Map, House Panels, Citizen Arrangement Law & File 244) — Network-first; never caches live RPC/API reads */
-const CACHE_NAME = 'provadia-shell-v18-1';
+/* PROVADIA PWA Service Worker (v19.0 · File 254: First-Hour Path, Civilization Passport, 5 Sovereign Living Cartridges, 10 Free Solnik Micro-Tools & Watchman) — Network-first; never caches live RPC/API reads */
+const CACHE_NAME = 'provadia-shell-v19-0';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
   '/icons/provadia-coin-512.png',
   '/manifest.webmanifest',
+  '/my_home.html',
+  '/passport.html',
+  '/tools/index.html',
   '/w13_social_universe.html',
   '/eye_of_eternity.html',
   '/globe_film.html',
@@ -17,13 +20,15 @@ const SHELL_URLS = [
   '/telegram_panel.html',
   '/support_panel.html',
   '/house_panels.html',
-  '/my_home.html',
   '/surfer.html',
   '/w15_agents.html',
   '/css/provadia_screens_v18.css',
   '/js/provadia_screens_nav_v18.mjs',
   '/js/provadia_citizen_arrangement_v18.mjs',
   '/js/provadia_living_map_v18.mjs',
+  '/js/provadia_first_hour_home_v19.mjs',
+  '/js/provadia_passport_client_v19.mjs',
+  '/js/solnik_live_demo_worker_v19.mjs',
   '/lib/door_cylinder_plates_v17.json',
   '/lib/home_instruments_v16.json',
   '/lib/pilot_interactive_agents.json',

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <title>Compliance Deadline Calc — Free Business-Day Filing Calculator | PROVADIA</title>
+  <meta name="description" content="Calculate business-day compliance and filing deadlines, 14-day and 7-day warning dates, and daily late-penalty exposure offline with zero sign-in wall." />
+  <link rel="canonical" href="https://provadiacoin.com/tools/compliance-deadline-calc.html" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PROVADIA Compliance Deadline Calc","url":"https://provadiacoin.com/tools/compliance-deadline-calc.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+  <main class="mt-wrap">
+    <section class="mt-hero">
+      <div>
+        <div class="mt-kicker">SOLNIK MICRO-TOOL 07 · OPERATIONS &amp; FILING</div>
+        <h1 class="mt-h1">Compliance Deadline Calc</h1>
+        <p class="mt-sub">Compute exact business-day or calendar-day filing due dates, automatic 14-day / 7-day buffer alerts, and late-penalty exposure offline.</p>
+      </div>
+      <div class="mt-badges"><span class="mt-pill">FREE · ZERO WALL</span><span class="mt-pill is-cyan">OFFLINE 3s</span></div>
+    </section>
+
+    <section class="mt-grid">
+      <div class="mt-card">
+        <div class="mt-card-title">Filing Parameters</div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Trigger / Notice Date</span><input class="mt-input" id="startDate" type="date" value="2026-12-15" /></label>
+          <label class="mt-field"><span class="mt-label">Filing Window (Days)</span><input class="mt-input" id="windowDays" type="number" min="1" max="365" value="30" /></label>
+        </div>
+        <div class="mt-row-2">
+          <label class="mt-field">
+            <span class="mt-label">Counting Rule</span>
+            <select class="mt-select" id="dayRule">
+              <option value="business" selected>Business Days (Mon–Fri)</option>
+              <option value="calendar">Calendar Days (Next Business Day if Weekend)</option>
+            </select>
+          </label>
+          <label class="mt-field"><span class="mt-label">Late Penalty ($ / Day)</span><input class="mt-input" id="penDay" type="number" min="0" step="25" value="150" /></label>
+        </div>
+      </div>
+
+      <div class="mt-card is-gold">
+        <div class="mt-card-title">Deadline &amp; Reminder Schedule</div>
+        <div class="mt-kpi-row">
+          <div class="mt-kpi"><div class="mt-kpi-k">Exact Due Date</div><div class="mt-kpi-v is-gold" id="outDue">2027-01-26</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">14-Day Prep Alert</div><div class="mt-kpi-v" id="outW14">2027-01-12</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">7-Day Final Lock</div><div class="mt-kpi-v is-emerald" id="outW7">2027-01-19</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">10-Day Late Penalty</div><div class="mt-kpi-v is-rose" id="outPen">$1,500</div></div>
+        </div>
+        <div class="mt-verdict" id="outVerdict">Calculating schedule...</div>
+      </div>
+    </section>
+
+    <section id="mtSanctuaryStrip"></section>
+    <section id="mtCartridgeBox"></section>
+    <div class="mt-footer-links"><a href="/tools/">← All 10 Free Solnik Micro-Tools</a> · <a href="/my_home.html">MY PROVADIA Sanctuary</a></div>
+  </main>
+  <noscript><p style="padding:20px;color:#eef6ff;background:#080f1d;">PROVADIA Compliance Deadline Calc: compute business-day filing deadlines and reminder dates offline.</p></noscript>
+
+  <script type="module">
+    import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
+    let lastSnap = {};
+    function fmt(d) { return d.toISOString().slice(0, 10); }
+    function addDays(base, n, business) {
+      const d = new Date(base.getTime());
+      if (business) {
+        let added = 0;
+        while (added < n) {
+          d.setUTCDate(d.getUTCDate() + 1);
+          const day = d.getUTCDay();
+          if (day !== 0 && day !== 6) added += 1;
+        }
+      } else {
+        d.setUTCDate(d.getUTCDate() + n);
+        while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() + 1);
+      }
+      return d;
+    }
+    function compute() {
+      const sVal = document.getElementById('startDate').value || '2026-12-15';
+      const n = Math.max(1, Number(document.getElementById('windowDays').value) || 30);
+      const business = document.getElementById('dayRule').value === 'business';
+      const pen = Math.max(0, Number(document.getElementById('penDay').value) || 0);
+
+      const base = new Date(`${sVal}T12:00:00Z`);
+      const due = addDays(base, n, business);
+      const w14 = new Date(due.getTime() - 14 * 86400000);
+      const w7 = new Date(due.getTime() - 7 * 86400000);
+      const pen10 = pen * 10;
+
+      document.getElementById('outDue').textContent = fmt(due);
+      document.getElementById('outW14').textContent = fmt(w14);
+      document.getElementById('outW7').textContent = fmt(w7);
+      document.getElementById('outPen').textContent = `$${pen10.toLocaleString()}`;
+      document.getElementById('outVerdict').textContent = `Counting ${n} ${business ? 'business' : 'calendar'} days from ${sVal} lands on ${fmt(due)}. Set internal review for ${fmt(w14)} and final sign-off for ${fmt(w7)} to avoid $${pen.toLocaleString()}/day penalties.`;
+
+      lastSnap = {
+        summary: `Compliance Due ${fmt(due)} (Prep ${fmt(w14)} · Lock ${fmt(w7)})`,
+        inputs: { startDate: sVal, windowDays: n, rule: business ? 'business' : 'calendar', pen },
+        outputs: { due: fmt(due), warn14: fmt(w14), warn7: fmt(w7), penalty10d: pen10 },
+      };
+    }
+    document.querySelectorAll('input,select').forEach((el) => el.addEventListener('input', compute));
+    compute();
+    mountMicrotoolShell({ slug: 'compliance-deadline-calc', title: 'Compliance Deadline Calc', getSnapshot: () => lastSnap });
+  </script>
+</body>
+</html>

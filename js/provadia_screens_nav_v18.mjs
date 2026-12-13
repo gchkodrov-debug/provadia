@@ -16,53 +16,87 @@
 import { initCitizenArrangementV18 } from './provadia_citizen_arrangement_v18.mjs';
 
 export const PROVADIA_SCREENS_V18 = Object.freeze([
+  // --- CITIZEN DESTINATIONS (Citizens meet their home & tools first!) ---
   {
-    id: 'w13',
-    shortLabel: 'W13 Social Universe',
-    title: 'World 13 · Social Media Universe',
-    holds: 'Clockwork Aurelia Observatory · 6-Strata Eye · 7 Jarvis Social Hologram Cards',
-    href: '/w13_social_universe.html',
-    group: 'OBSERVATORY',
+    id: 'my_home',
+    shortLabel: 'MY PROVADIA Home',
+    title: 'MY PROVADIA · Citizen\'s Home (WA13)',
+    holds: 'Private Sky-Sanctuary · Open Balcony · 4 Living Instruments · Solnik Consent',
+    href: '/my_home.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'passport',
+    shortLabel: 'Passport',
+    title: 'PROVADIA Civilization Passport (Free Forever)',
+    holds: 'Private Citizen Identity · Earned Reputation · Owned .prv.html Cartridges · Agent Chronicle',
+    href: '/passport.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'tools',
+    shortLabel: 'Free Solnik Tools',
+    title: '10 Free Instant Solnik Micro-Tools & Sovereign Cartridges',
+    holds: 'Zero Sign-In Wall · 3-Second Offline Domain Solvers · Downloadable .prv.html Cartridges',
+    href: '/tools/index.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
   },
   {
     id: 'eye',
-    shortLabel: 'Eye #501',
+    shortLabel: 'Eye of Eternity',
     title: 'The Eye of Eternity (Product #501)',
-    holds: 'Standalone Living Instrument · Real Earth · 29 Worlds · Solnik Inside',
+    holds: 'Standalone Living Instrument · Real Earth · 4600 BCE Solnitsata Ring · Solnik Inside',
     href: '/eye_of_eternity.html',
-    group: 'OBSERVATORY',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'w13',
+    shortLabel: 'W13 Social',
+    title: 'World 13 · Social Media Universe',
+    holds: 'Clockwork Aurelia Observatory · 6-Strata Eye · 7 Jarvis Social Hologram Cards',
+    href: '/w13_social_universe.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'w15_agents',
+    shortLabel: 'W15 Plaza',
+    title: 'W15 Agents\' City · 238 Living Bodies',
+    holds: 'Solnik MCR-0150 · 6 Captains · 12 Pilot Specialists · Live Exchanges',
+    href: '/w15_agents.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
   },
   {
     id: 'globe_film',
     shortLabel: 'Globe Film',
-    title: 'Globe Film Screen · Ancient to Now',
-    holds: 'Founder\'s Continuous Globe Film Loop · Film Agent · Solnik Reactions',
+    title: 'First-Hour Presentation · The Globe Film',
+    holds: 'Ancient to Now Mobile-Fast & 4K Master · Film Agent · Solnik Live Reactions',
     href: '/globe_film.html',
-    group: 'OBSERVATORY',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
   },
   {
-    id: 'blockchain',
-    shortLabel: 'Blockchain Hub',
-    title: 'PROVADIA Blockchain Screen',
-    holds: 'Chain 777111 (22 Contracts) · Solana Coin Live · Blockchain News & Media',
-    href: '/blockchain.html',
-    group: 'CHAIN',
-  },
-  {
-    id: 'contracts22',
-    shortLabel: '22 Contracts & Buy',
-    title: 'Chain 777111 · All 22 Contracts + Live DEX Buy',
-    holds: 'All 22 Sovereign Contracts Whole · Inline MetaMask Connect · PRV ↔ PMUSD',
-    href: '/contracts_22.html',
-    group: 'CHAIN',
+    id: 'house_panels',
+    shortLabel: 'House Panels',
+    title: 'House Panels · Telegram, Support & 4 Small Panels',
+    holds: 'Telegram (@OneJobKitsBot) · Support (5-Min Watch) · Discord · Reddit · Trustpilot · Judge.me',
+    href: '/house_panels.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
   },
   {
     id: 'coin',
-    shortLabel: 'Coin & Buy',
-    title: 'PROVADIA Solana Coin Screen',
-    holds: 'Live Mint & Pool · Non-Custodial Phantom Connect · Direct Pool Swap',
+    shortLabel: 'PROVADIA Coin',
+    title: 'PROVADIA Solana Coin & 15% Mint Discount',
+    holds: 'Live Mint & Pool · Server-Side Quote · Non-Custodial Phantom Swap · Salt-Mint Vault',
     href: '/coin.html',
-    group: 'CHAIN',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
   },
   {
     id: 'wallet',
@@ -70,63 +104,8 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     title: 'PROVADIA Non-Custodial Wallet',
     holds: 'Chain 777111 EVM + Solana Phantom Balances · Zero Custody · Zero Keys Held',
     href: '/wallet.html',
-    group: 'CHAIN',
-  },
-  {
-    id: 'nervous_system',
-    shortLabel: 'Nervous System',
-    title: 'PROVADIA Nervous System · Live Mesh & Model Registry',
-    holds: '5 Platform Agents · 6 Runners · Film Agent · 200–300+ Living Model Registry',
-    href: '/nervous_system.html',
-    group: 'INTELLIGENCE',
-  },
-  {
-    id: 'living_map',
-    shortLabel: 'Living Map',
-    title: 'Part C2 · The Living Map & Pinned Route Recipes',
-    holds: '4 Concentric Rings · Live Real-Message Noodles · RED/AMBER Fallback · Receipt Inspector',
-    href: '/living_map.html',
-    group: 'INTELLIGENCE',
-  },
-  {
-    id: 'house_panels',
-    shortLabel: 'House Panels',
-    title: 'House Panels · Telegram, Support & 4 Small Panels Row',
-    holds: 'Telegram (@OneJobKitsBot) · Support (5-Min Watch) · Discord · Reddit · Trustpilot · Judge.me',
-    href: '/house_panels.html',
-    group: 'COMMUNITY',
-  },
-  {
-    id: 'telegram',
-    shortLabel: 'Telegram',
-    title: 'Telegram Panel · @OneJobKitsBot Live House Door',
-    holds: 'Live Send/Receive Console · Direct t.me/OneJobKitsBot Door · Mesh Agent Health',
-    href: '/telegram_panel.html',
-    group: 'COMMUNITY',
-  },
-  {
-    id: 'support',
-    shortLabel: 'Support',
-    title: 'Customer Support Panel · 5-Minute Living Watch',
-    holds: 'onejobkits@gmail.com Watch Discipline · Live Ticket Thread · Living-Seat Reply',
-    href: '/support_panel.html',
-    group: 'COMMUNITY',
-  },
-  {
-    id: 'my_home',
-    shortLabel: 'MY PROVADIA Home',
-    title: 'MY PROVADIA · Citizen\'s Home (WA13)',
-    holds: 'Private Sky-Sanctuary · Open Balcony · 4 Living Instruments · Solnik Consent',
-    href: '/my_home.html',
-    group: 'CITY',
-  },
-  {
-    id: 'w15_agents',
-    shortLabel: 'W15 Agents',
-    title: 'W15 Agents\' City · 238 Living Bodies',
-    holds: 'Solnik MCR-0150 · 6 Captains · 12 Pilot Specialists · Live Exchanges',
-    href: '/w15_agents.html',
-    group: 'CITY',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
   },
   {
     id: 'city',
@@ -134,7 +113,63 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     title: 'PROVADIA Main Entrance & One Land',
     holds: 'Polished Door Cylinder · 29 Walk-In Worlds · Atlantis, Aurelia & Solnitsata',
     href: '/',
-    group: 'CITY',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  // --- BUILDER / INFRASTRUCTURE (Clearly separated from Citizen Destinations) ---
+  {
+    id: 'living_map',
+    shortLabel: 'Living Map',
+    title: 'Part C2 · The Living Map & Pinned Route Recipes',
+    holds: '4 Concentric Rings · Live Real-Message Noodles · RED/AMBER Fallback · Receipt Inspector',
+    href: '/living_map.html',
+    tier: 'BUILDER',
+    group: 'BUILDER',
+  },
+  {
+    id: 'nervous_system',
+    shortLabel: 'Nervous System',
+    title: 'PROVADIA Nervous System · Live Mesh, Watchman & Model Registry',
+    holds: '5 Platform Agents · 6 Runners · Watchman 10-Min Patrol · 200-300+ Living Models',
+    href: '/nervous_system.html',
+    tier: 'BUILDER',
+    group: 'BUILDER',
+  },
+  {
+    id: 'contracts22',
+    shortLabel: '22 Contracts',
+    title: 'Chain 777111 · All 22 Contracts + Gasless Proof-of-Craft',
+    holds: 'All 22 Sovereign Contracts Whole · Inline MetaMask Connect · PRV / PMUSD',
+    href: '/contracts_22.html',
+    tier: 'BUILDER',
+    group: 'BUILDER',
+  },
+  {
+    id: 'blockchain',
+    shortLabel: 'Blockchain Hub',
+    title: 'PROVADIA Blockchain Screen',
+    holds: 'Chain 777111 (22 Contracts) · Solana Coin Live · Blockchain News & Media',
+    href: '/blockchain.html',
+    tier: 'BUILDER',
+    group: 'BUILDER',
+  },
+  {
+    id: 'telegram',
+    shortLabel: 'Telegram',
+    title: 'Telegram Panel · @OneJobKitsBot Live House Door',
+    holds: 'Live Send/Receive Console · Direct t.me/OneJobKitsBot Door · Mesh Agent Health',
+    href: '/telegram_panel.html',
+    tier: 'BUILDER',
+    group: 'BUILDER',
+  },
+  {
+    id: 'support',
+    shortLabel: 'Support',
+    title: 'Customer Support Panel · 5-Minute Living Watch',
+    holds: 'onejobkits@gmail.com Watch Discipline · Live Ticket Thread · Living-Seat Reply',
+    href: '/support_panel.html',
+    tier: 'BUILDER',
+    group: 'BUILDER',
   },
 ]);
 
@@ -162,7 +197,11 @@ function buildHrefWithApi(baseHref) {
 
 export function detectCurrentScreen(pathname = null) {
   const path = String(pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')).toLowerCase();
-  const find = (id) => PROVADIA_SCREENS_V18.find((s) => s.id === id) || PROVADIA_SCREENS_V18[PROVADIA_SCREENS_V18.length - 1];
+  const hash = typeof window !== 'undefined' ? String(window.location.hash || '').toLowerCase() : '';
+  const find = (id) => PROVADIA_SCREENS_V18.find((s) => s.id === id) || PROVADIA_SCREENS_V18[0];
+  if (path.includes('/tools')) return find('tools');
+  if (path.includes('passport') || (path.includes('my_home') && hash.includes('passport'))) return find('passport');
+  if (path.includes('my_home')) return find('my_home');
   if (path.includes('w13_social_universe')) return find('w13');
   if (path.includes('eye_of_eternity')) return find('eye');
   if (path.includes('globe_film')) return find('globe_film');
@@ -175,7 +214,6 @@ export function detectCurrentScreen(pathname = null) {
   if (path.includes('house_panels')) return find('house_panels');
   if (path.includes('telegram_panel')) return find('telegram');
   if (path.includes('support_panel')) return find('support');
-  if (path.includes('my_home')) return find('my_home');
   if (path.includes('w15_agents')) return find('w15_agents');
   return find('city');
 }
@@ -296,6 +334,35 @@ function injectNavStyles() {
       gap: 6px;
       flex-wrap: wrap;
     }
+    .pnav18-tier-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .pnav18-tier-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(236, 196, 106, 0.36);
+      background: rgba(42, 30, 12, 0.72);
+      color: #f8dea0;
+      white-space: nowrap;
+    }
+    .pnav18-tier-label.is-builder {
+      border-color: rgba(84, 232, 255, 0.32);
+      background: rgba(10, 32, 48, 0.72);
+      color: #7ef2ff;
+    }
+    .pnav18-tier-divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(236, 196, 106, 0.34);
+      margin: 0 4px;
+    }
     .pnav18-link {
       text-decoration: none;
       font-size: 11px;
@@ -308,6 +375,11 @@ function injectNavStyles() {
       color: #dcedff;
       white-space: nowrap;
       transition: all 140ms ease;
+    }
+    .pnav18-link.is-builder {
+      border-color: rgba(126, 242, 255, 0.18);
+      background: rgba(8, 16, 30, 0.74);
+      color: #9cb6d4;
     }
     .pnav18-link:hover {
       border-color: #54e8ff;
@@ -370,12 +442,27 @@ export function mountScreensNavV18(opts = {}) {
       </div>
     </div>
     <div class="pnav18-links">
-      ${PROVADIA_SCREENS_V18.map((s) => `
-        <a class="pnav18-link${s.id === current.id ? ' is-active' : ''}"
-           href="${esc(buildHrefWithApi(s.href))}"
-           data-screen-id="${esc(s.id)}"
-           title="${esc(s.title)} — ${esc(s.holds)}">${esc(s.shortLabel)}</a>
-      `).join('')}
+      <div class="pnav18-tier-group" data-nav-tier="CITIZEN" aria-label="Citizen Destinations">
+        <span class="pnav18-tier-label">Citizen</span>
+        ${PROVADIA_SCREENS_V18.filter((s) => s.tier !== 'BUILDER').map((s) => `
+          <a class="pnav18-link${s.id === current.id ? ' is-active' : ''}"
+             href="${esc(buildHrefWithApi(s.href))}"
+             data-screen-id="${esc(s.id)}"
+             data-tier="CITIZEN"
+             title="${esc(s.title)} — ${esc(s.holds)}">${esc(s.shortLabel)}</a>
+        `).join('')}
+      </div>
+      <span class="pnav18-tier-divider" aria-hidden="true"></span>
+      <div class="pnav18-tier-group" data-nav-tier="BUILDER" aria-label="Builder and Infrastructure">
+        <span class="pnav18-tier-label is-builder">Builder / Infra</span>
+        ${PROVADIA_SCREENS_V18.filter((s) => s.tier === 'BUILDER').map((s) => `
+          <a class="pnav18-link is-builder${s.id === current.id ? ' is-active' : ''}"
+             href="${esc(buildHrefWithApi(s.href))}"
+             data-screen-id="${esc(s.id)}"
+             data-tier="BUILDER"
+             title="${esc(s.title)} — ${esc(s.holds)}">${esc(s.shortLabel)}</a>
+        `).join('')}
+      </div>
     </div>
   `;
 

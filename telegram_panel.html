@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#04080f" />
+<meta name="description" content="PROVADIA Telegram Panel — live @OneJobKitsBot send and receive desk with direct Telegram door and mesh agent health." />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -119,7 +120,7 @@
       </div>
     </div>
     <div class="btn-row">
-      <a class="btn cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Open @OneJobKitsBot in Telegram ↗</a>
+      <a class="btn cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Open @OneJobKitsBot in Telegram →</a>
       <a class="btn" href="/house_panels.html">All House Panels &amp; 4 Small Panels →</a>
       <a class="btn mint" href="/support_panel.html">Customer Support Panel →</a>
     </div>
@@ -136,7 +137,7 @@
       </div>
 
       <div class="kv"><strong>Official Bot Handle:</strong> <code>@OneJobKitsBot</code></div>
-      <div class="kv"><strong>Direct Telegram Door:</strong> <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">https://t.me/OneJobKitsBot ↗</a></div>
+      <div class="kv"><strong>Direct Telegram Door:</strong> <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">https://t.me/OneJobKitsBot →</a></div>
       <div class="kv"><strong>Mesh Agent ID:</strong> <code id="tg-agent-id">AGENT_PANEL_TELEGRAM</code> · <strong>Health:</strong> <span id="tg-health-text">Reading…</span></div>
       <div class="kv"><strong>Spend / Road Policy:</strong> <span id="tg-road-policy">Free-first with automatic rotation ($0.00 spend)</span></div>
 
@@ -151,7 +152,7 @@
         </div>
         <div class="btn-row" style="margin-top:12px;">
           <button class="btn cyan" id="btn-tg-send" type="submit">Send Live Message →</button>
-          <button class="btn" id="btn-tg-refresh" type="button">↻ Refresh Thread</button>
+          <button class="btn" id="btn-tg-refresh" type="button">Refresh Thread</button>
         </div>
         <div class="status-line" id="tg-send-status"></div>
       </form>
@@ -187,11 +188,15 @@ async function apiReq(path, opts = {}) {
   const candidates = base ? [base + path, path] : [path, 'https://api.provadiacoin.com' + path];
   let lastErr = null;
   for (const url of candidates) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 7000);
     try {
-      const r = await fetch(url, { cache: 'no-cache', ...opts });
+      const r = await fetch(url, { cache: 'no-cache', signal: ctrl.signal, ...opts });
+      clearTimeout(timer);
       if (r.ok) return await r.json();
       lastErr = new Error(`HTTP ${r.status}`);
     } catch (e) {
+      clearTimeout(timer);
       lastErr = e;
     }
   }
@@ -237,9 +242,13 @@ async function loadTelegram() {
     document.getElementById('tg-health-text').textContent = `${st.status || 'OK'} · Bot ${st.botHandle || '@OneJobKitsBot'}`;
     renderMessages(hist.messages || hist.items || []);
   } catch (err) {
-    document.getElementById('tg-health-badge').textContent = 'AWAITING VPS';
+    document.getElementById('tg-health-badge').textContent = 'DIRECT DOOR READY';
     document.getElementById('tg-health-badge').className = 'badge warn';
-    document.getElementById('tg-health-text').textContent = err.message;
+    document.getElementById('tg-health-text').textContent = `Live stream temporarily unreachable (${err.message})`;
+    const feed = document.getElementById('tg-feed');
+    if (feed) {
+      feed.innerHTML = '<div class="msg-bubble">No cached Telegram thread loaded right now. Send a message on the left or open <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">@OneJobKitsBot</a> directly in Telegram.</div>';
+    }
   }
 }
 
@@ -275,5 +284,11 @@ mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
 
 loadTelegram();
 </script>
+<noscript>
+  <div class="prv-noscript-seo">
+    <h2>PROVADIA Telegram Panel — @OneJobKitsBot</h2>
+    <p>Message the official PROVADIA and OneJobKits living desk directly in Telegram at <a href="https://t.me/OneJobKitsBot">https://t.me/OneJobKitsBot</a>.</p>
+  </div>
+</noscript>
 </body>
 </html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <title>Contractor Bid Check — Free 3-Second Quote Red-Flag Analyzer | PROVADIA Solnik Tools</title>
+  <meta name="description" content="Check any contractor bid in 3 seconds offline: verify deposit percentage, labor-to-materials ratio, permit/warranty coverage, and markup red flags with zero sign-in wall." />
+  <link rel="canonical" href="https://provadiacoin.com/tools/contractor-bid-check.html" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PROVADIA Contractor Bid Check","url":"https://provadiacoin.com/tools/contractor-bid-check.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+  <main class="mt-wrap">
+    <section class="mt-hero">
+      <div>
+        <div class="mt-kicker">SOLNIK MICRO-TOOL 01 · CONSTRUCTION &amp; TRADES</div>
+        <h1 class="mt-h1">Contractor Bid Check</h1>
+        <p class="mt-sub">Audit any contractor estimate in 3 seconds offline: flag excessive upfront deposits, unbalanced materials markup, and missing permit or lien-waiver clauses.</p>
+      </div>
+      <div class="mt-badges"><span class="mt-pill">FREE · ZERO WALL</span><span class="mt-pill is-cyan">OFFLINE 3s</span></div>
+    </section>
+
+    <section class="mt-grid">
+      <div class="mt-card">
+        <div class="mt-card-title">Quote Inputs</div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Total Bid Amount ($)</span><input class="mt-input" id="bidTotal" type="number" min="0" step="100" value="18500" /></label>
+          <label class="mt-field"><span class="mt-label">Requested Upfront Deposit ($)</span><input class="mt-input" id="bidDeposit" type="number" min="0" step="100" value="6500" /></label>
+        </div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Itemized Materials ($)</span><input class="mt-input" id="bidMaterials" type="number" min="0" step="100" value="7200" /></label>
+          <label class="mt-field"><span class="mt-label">Itemized Labor &amp; Subs ($)</span><input class="mt-input" id="bidLabor" type="number" min="0" step="100" value="8400" /></label>
+        </div>
+        <div class="mt-check-list">
+          <label class="mt-check-item"><input type="checkbox" id="hasPermit" checked /> Permits &amp; inspections explicitly included</label>
+          <label class="mt-check-item"><input type="checkbox" id="hasLienWaiver" /> Conditional lien waiver on milestone draws</label>
+          <label class="mt-check-item"><input type="checkbox" id="hasWarranty" checked /> Written workmanship warranty (12+ months)</label>
+        </div>
+      </div>
+
+      <div class="mt-card is-gold">
+        <div class="mt-card-title">Instant Solnik Bid Audit</div>
+        <div class="mt-kpi-row">
+          <div class="mt-kpi"><div class="mt-kpi-k">Deposit Share</div><div class="mt-kpi-v" id="outDepPct">35.1%</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Overhead &amp; Markup</div><div class="mt-kpi-v is-gold" id="outMarkupPct">15.7%</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Unallocated Gap</div><div class="mt-kpi-v is-emerald" id="outGap">$2,900</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Risk Grade</div><div class="mt-kpi-v is-amber" id="outGrade">CAUTION</div></div>
+        </div>
+        <div class="mt-verdict" id="outVerdict">Calculating bid health...</div>
+      </div>
+    </section>
+
+    <section id="mtSanctuaryStrip"></section>
+    <section id="mtCartridgeBox"></section>
+    <div class="mt-footer-links"><a href="/tools/">← All 10 Free Solnik Micro-Tools</a> · <a href="/my_home.html">MY PROVADIA Sanctuary</a></div>
+  </main>
+  <noscript><p style="padding:20px;color:#eef6ff;background:#080f1d;">PROVADIA Contractor Bid Check: free offline calculator to audit contractor deposits, markup ratios, and missing permit/lien-waiver clauses. Enable JavaScript to compute live.</p></noscript>
+
+  <script type="module">
+    import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
+    let lastSnap = {};
+    function compute() {
+      const total = Math.max(1, Number(document.getElementById('bidTotal').value) || 0);
+      const dep = Math.max(0, Number(document.getElementById('bidDeposit').value) || 0);
+      const mat = Math.max(0, Number(document.getElementById('bidMaterials').value) || 0);
+      const lab = Math.max(0, Number(document.getElementById('bidLabor').value) || 0);
+      const hasPermit = document.getElementById('hasPermit').checked;
+      const hasLien = document.getElementById('hasLienWaiver').checked;
+      const hasWar = document.getElementById('hasWarranty').checked;
+
+      const depPct = (dep / total) * 100;
+      const gap = total - (mat + lab);
+      const markupPct = (gap / total) * 100;
+      const flags = [];
+      if (depPct > 30) flags.push(`Upfront deposit is ${depPct.toFixed(1)}% (industry safe norm is <= 25–30%).`);
+      if (markupPct > 28) flags.push(`Unitemized overhead/markup is ${markupPct.toFixed(1)}% — request line-item breakdown.`);
+      if (markupPct < 0) flags.push('Materials + labor exceed total bid — check arithmetic or hidden change-order risk.');
+      if (!hasPermit) flags.push('Permits/inspections missing from written scope.');
+      if (!hasLien) flags.push('No conditional lien waiver clause on milestone draws.');
+      if (!hasWar) flags.push('No written workmanship warranty stated.');
+
+      const grade = flags.length === 0 ? 'CLEAN' : (flags.length <= 2 ? 'CAUTION' : 'HIGH RISK');
+      document.getElementById('outDepPct').textContent = `${depPct.toFixed(1)}%`;
+      document.getElementById('outMarkupPct').textContent = `${markupPct.toFixed(1)}%`;
+      document.getElementById('outGap').textContent = `$${Math.round(gap).toLocaleString()}`;
+      const gEl = document.getElementById('outGrade');
+      gEl.textContent = grade;
+      gEl.className = `mt-kpi-v ${grade === 'CLEAN' ? 'is-emerald' : (grade === 'CAUTION' ? 'is-amber' : 'is-rose')}`;
+      document.getElementById('outVerdict').textContent = flags.length
+        ? `Red flags (${flags.length}): ${flags.join(' ')}`
+        : 'All core deposit, itemization, permit, lien-waiver, and warranty checks passed cleanly.';
+
+      lastSnap = {
+        summary: `Contractor Bid $${total.toLocaleString()} · Deposit ${depPct.toFixed(1)}% · Grade ${grade}`,
+        inputs: { total, dep, mat, lab, hasPermit, hasLien, hasWar },
+        outputs: { depPct: Number(depPct.toFixed(1)), markupPct: Number(markupPct.toFixed(1)), gap, grade, flags },
+      };
+    }
+    document.querySelectorAll('input').forEach((el) => el.addEventListener('input', compute));
+    compute();
+    mountMicrotoolShell({ slug: 'contractor-bid-check', title: 'Contractor Bid Check', getSnapshot: () => lastSnap });
+  </script>
+</body>
+</html>

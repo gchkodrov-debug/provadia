@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <title>HOA Reserve Check — Free Percent-Funded &amp; Special Assessment Calculator | PROVADIA</title>
+  <meta name="description" content="Calculate HOA reserve fund percent-funded health, reserve shortfall, and per-unit special assessment exposure in 3 seconds offline with zero sign-in wall." />
+  <link rel="canonical" href="https://provadiacoin.com/tools/hoa-reserve-check.html" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PROVADIA HOA Reserve Check","url":"https://provadiacoin.com/tools/hoa-reserve-check.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+  <main class="mt-wrap">
+    <section class="mt-hero">
+      <div>
+        <div class="mt-kicker">SOLNIK MICRO-TOOL 03 · PROPERTY &amp; HOA</div>
+        <h1 class="mt-h1">HOA Reserve Check</h1>
+        <p class="mt-sub">Verify your HOA's percent-funded reserve strength against ideal study targets and compute per-unit special assessment exposure instantly offline.</p>
+      </div>
+      <div class="mt-badges"><span class="mt-pill">FREE · ZERO WALL</span><span class="mt-pill is-cyan">OFFLINE 3s</span></div>
+    </section>
+
+    <section class="mt-grid">
+      <div class="mt-card">
+        <div class="mt-card-title">Association Reserve Inputs</div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Current Reserve Balance ($)</span><input class="mt-input" id="resBal" type="number" min="0" step="1000" value="320000" /></label>
+          <label class="mt-field"><span class="mt-label">Fully Funded Target ($)</span><input class="mt-input" id="resTarget" type="number" min="1" step="1000" value="600000" /></label>
+        </div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Total Units in Association</span><input class="mt-input" id="unitCnt" type="number" min="1" value="48" /></label>
+          <label class="mt-field"><span class="mt-label">Upcoming 3-Yr Capital Projects ($)</span><input class="mt-input" id="capProj" type="number" min="0" step="1000" value="410000" /></label>
+        </div>
+      </div>
+
+      <div class="mt-card is-gold">
+        <div class="mt-card-title">Instant HOA Health Verdict</div>
+        <div class="mt-kpi-row">
+          <div class="mt-kpi"><div class="mt-kpi-k">Percent Funded</div><div class="mt-kpi-v" id="outPct">53.3%</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Funding Band</div><div class="mt-kpi-v is-amber" id="outBand">FAIR</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">3-Yr Cash Gap</div><div class="mt-kpi-v is-gold" id="outGap">$90,000</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Est. Assessment / Unit</div><div class="mt-kpi-v is-rose" id="outPerUnit">$1,875</div></div>
+        </div>
+        <div class="mt-verdict" id="outVerdict">Calculating HOA reserve health...</div>
+      </div>
+    </section>
+
+    <section id="mtSanctuaryStrip"></section>
+    <section id="mtCartridgeBox"></section>
+    <div class="mt-footer-links"><a href="/tools/">← All 10 Free Solnik Micro-Tools</a> · <a href="/my_home.html">MY PROVADIA Sanctuary</a></div>
+  </main>
+  <noscript><p style="padding:20px;color:#eef6ff;background:#080f1d;">PROVADIA HOA Reserve Check: compute HOA percent-funded ratio and special assessment risk per unit offline.</p></noscript>
+
+  <script type="module">
+    import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
+    let lastSnap = {};
+    function compute() {
+      const bal = Math.max(0, Number(document.getElementById('resBal').value) || 0);
+      const tgt = Math.max(1, Number(document.getElementById('resTarget').value) || 1);
+      const units = Math.max(1, Number(document.getElementById('unitCnt').value) || 1);
+      const cap = Math.max(0, Number(document.getElementById('capProj').value) || 0);
+
+      const pct = (bal / tgt) * 100;
+      const band = pct >= 70 ? 'STRONG' : (pct >= 30 ? 'FAIR' : 'WEAK');
+      const gap = Math.max(0, cap - bal);
+      const perUnit = gap / units;
+      const monthly36 = perUnit / 36;
+
+      document.getElementById('outPct').textContent = `${pct.toFixed(1)}%`;
+      const bEl = document.getElementById('outBand');
+      bEl.textContent = band;
+      bEl.className = `mt-kpi-v ${band === 'STRONG' ? 'is-emerald' : (band === 'FAIR' ? 'is-amber' : 'is-rose')}`;
+      document.getElementById('outGap').textContent = `$${Math.round(gap).toLocaleString()}`;
+      document.getElementById('outPerUnit').textContent = `$${Math.round(perUnit).toLocaleString()}`;
+      document.getElementById('outVerdict').textContent = gap > 0
+        ? `${band} reserve (${pct.toFixed(1)}% funded). Upcoming 3-yr projects exceed cash by $${Math.round(gap).toLocaleString()} (~$${Math.round(perUnit).toLocaleString()}/unit or +$${monthly36.toFixed(2)}/unit/mo over 36 months).`
+        : `${band} reserve (${pct.toFixed(1)}% funded). Current reserve balance covers all planned 3-yr capital projects with $${Math.round(bal - cap).toLocaleString()} cushion.`;
+
+      lastSnap = {
+        summary: `HOA Reserve ${pct.toFixed(1)}% (${band}) · Est. Assessment $${Math.round(perUnit).toLocaleString()}/unit`,
+        inputs: { bal, tgt, units, cap },
+        outputs: { pct: Number(pct.toFixed(1)), band, gap: Math.round(gap), perUnit: Math.round(perUnit) },
+      };
+    }
+    document.querySelectorAll('input').forEach((el) => el.addEventListener('input', compute));
+    compute();
+    mountMicrotoolShell({ slug: 'hoa-reserve-check', title: 'HOA Reserve Check', getSnapshot: () => lastSnap });
+  </script>
+</body>
+</html>

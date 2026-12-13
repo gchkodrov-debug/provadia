@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Estate Executor Master Binder OS — PROVADIA Sovereign Living Cartridge (.prv.html)</title>
+<meta name="description" content="100% offline Sovereign Living Cartridge for estate executors: probate vs non-probate asset & liability ledger, net distributable estate calculator, statutory probate checklist, and Solnik Inside guidance."/>
+<style>
+:root {
+  --bg: #070c16;
+  --panel: rgba(12, 22, 38, 0.94);
+  --panel-alt: rgba(16, 29, 49, 0.92);
+  --border: rgba(226, 188, 107, 0.34);
+  --cyan: #54ecff;
+  --gold: #e8c474;
+  --gold-bright: #fff1c2;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --text: #eef6ff;
+  --muted: #9db6d1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(circle at 20% 0%, #11223d 0%, #070c16 62%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  min-height: 100vh;
+  padding: 18px;
+}
+.wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(16, 28, 48, 0.96), rgba(8, 14, 26, 0.96));
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { font-size: 18px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.02em; }
+.brand .sub { font-size: 12px; color: var(--muted); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill {
+  font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+  border: 1px solid rgba(84, 236, 255, 0.4); background: rgba(8, 30, 54, 0.8); color: var(--cyan);
+  letter-spacing: 0.03em;
+}
+.pill.gold { border-color: rgba(232, 196, 116, 0.55); color: var(--gold-bright); background: rgba(68, 48, 12, 0.55); }
+.pill.ok { border-color: rgba(52, 211, 153, 0.5); color: #a7f3d0; background: rgba(6, 78, 59, 0.45); }
+.pill.warn { border-color: rgba(251, 191, 36, 0.55); color: #fde68a; background: rgba(120, 53, 15, 0.45); }
+.pill.bad { border-color: rgba(248, 113, 113, 0.6); color: #fecaca; background: rgba(127, 29, 29, 0.5); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn {
+  padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  border: 1px solid rgba(84, 236, 255, 0.45); background: rgba(12, 42, 74, 0.85); color: var(--text);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { background: rgba(20, 74, 118, 0.95); border-color: var(--cyan); }
+.btn.gold { border-color: rgba(232, 196, 116, 0.7); background: linear-gradient(135deg, #6e4e16, #3d2a09); color: var(--gold-bright); }
+.btn.gold:hover { background: linear-gradient(135deg, #8a621c, #52380c); }
+.btn.danger { border-color: rgba(248, 113, 113, 0.5); background: rgba(92, 20, 20, 0.65); color: #fecaca; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.kpi {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+}
+.kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.kpi .val { font-size: 24px; font-weight: 800; color: var(--gold-bright); margin-top: 4px; }
+.kpi .note { font-size: 11px; color: var(--cyan); margin-top: 4px; }
+.main-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.card h2 { font-size: 15px; font-weight: 800; color: var(--gold-bright); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 120px; flex: 1; }
+.field label { font-size: 11px; color: var(--muted); font-weight: 600; }
+input, select, textarea {
+  background: rgba(5, 11, 22, 0.9); color: var(--text); border: 1px solid rgba(84, 236, 255, 0.35);
+  border-radius: 7px; padding: 7px 9px; font-size: 12.5px; font-family: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+.table-wrap { overflow-x: auto; border: 1px solid rgba(84, 236, 255, 0.22); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 8px 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); text-align: left; }
+th { background: rgba(14, 30, 54, 0.95); color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+td input, td select { width: 100%; padding: 5px 6px; font-size: 12px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.checklist { display: flex; flex-direction: column; gap: 7px; }
+.chk-item {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px;
+  background: var(--panel-alt); border: 1px solid rgba(84, 236, 255, 0.18); font-size: 12.5px; cursor: pointer;
+}
+.chk-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--ok); }
+.chk-item.done { border-color: rgba(52, 211, 153, 0.45); opacity: 0.85; }
+.solnik-box {
+  background: linear-gradient(160deg, rgba(10, 28, 52, 0.96), rgba(6, 14, 28, 0.96));
+  border: 1px solid rgba(84, 236, 255, 0.48); border-radius: 14px; padding: 15px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.solnik-out {
+  background: rgba(4, 9, 18, 0.88); border: 1px solid rgba(84, 236, 255, 0.25); border-radius: 9px;
+  padding: 11px; font-size: 12.5px; white-space: pre-wrap; min-height: 110px; color: #d6f3ff;
+}
+.seal-box {
+  background: rgba(24, 18, 8, 0.72); border: 1px solid rgba(232, 196, 116, 0.45); border-radius: 12px; padding: 13px;
+  font-size: 12px; display: flex; flex-direction: column; gap: 6px;
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; word-break: break-all; color: var(--cyan); }
+.footer-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); font-size: 12px; color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="prv-coin-svg" viewBox="0 0 120 120" width="44" height="44" aria-label="PROVADIA Coin">
+  <defs>
+    <radialGradient id="prvCoinGold" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fff4c4"/>
+      <stop offset="45%" stop-color="#e2bc6b"/>
+      <stop offset="85%" stop-color="#a8792c"/>
+      <stop offset="100%" stop-color="#6b4814"/>
+    </radialGradient>
+    <path id="prvCoinArcTop" d="M 20,60 A 40,40 0 1,1 100,60"/>
+    <path id="prvCoinArcBot" d="M 96,64 A 36,36 0 1,1 24,64"/>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#prvCoinGold)" stroke="#f8dea0" stroke-width="3"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#4a300a" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <circle cx="60" cy="60" r="30" fill="#0d1626" stroke="#54ecff" stroke-width="1.8"/>
+  <text font-family="Georgia,serif" font-size="11.5" font-weight="800" fill="#2d1a04" letter-spacing="2.4">
+    <textPath href="#prvCoinArcTop" startOffset="50%" text-anchor="middle">PROVADIA</textPath>
+  </text>
+  <text font-family="system-ui,sans-serif" font-size="7.2" font-weight="700" fill="#3a2306" letter-spacing="1.4">
+    <textPath href="#prvCoinArcBot" startOffset="50%" text-anchor="middle">CHAIN 777111</textPath>
+  </text>
+  <text x="60" y="67" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="800" fill="#54ecff">P</text>
+</svg>
+      <div>
+        <h1>Estate Executor Master Binder OS</h1>
+        <div class="sub">PROVADIA Sovereign Living Cartridge (PRV-CART-05) · 100% Offline Single-File App · Solnik Inside (MCR-0150)</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="pill gold">CHAIN 777111 CRAFT SEAL</span>
+      <span class="pill ok">100% OFFLINE READY</span>
+      <span class="pill">PURCHASING: CLOSED</span>
+    </div>
+    <div class="actions">
+      <a class="btn gold" id="studyShelfLink" href="/my_home.html">Open on MY PROVADIA 3D Study Shelf</a>
+      <button type="button" class="btn" id="btnExportJson">Save JSON</button>
+      <label class="btn" style="cursor:pointer;">Load JSON<input type="file" id="importJsonInput" accept="application/json" style="display:none;"/></label>
+      <button type="button" class="btn danger" id="btnResetSample">Reset Sample</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <main class="main-grid">
+    <section class="card">
+      <h2>
+        <span>Estate Asset & Liability Inventory Ledger</span>
+        <button type="button" class="btn" id="btnAddRow">+ Add Row</button>
+      </h2>
+      
+      <div class="controls-row">
+        <div class="field"><label>Estate Title</label><input type="text" id="ctrlEstateName"/></div>
+        <div class="field"><label>Beneficiary Count</label><input type="number" id="ctrlBenCount" min="1" max="50"/></div>
+        <div class="field"><label>Est. Admin &amp; Legal Reserve ($)</label><input type="number" id="ctrlAdminFee" min="0" step="500"/></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Asset / Liability</th><th>Classification</th><th>Probate Track</th><th>Value ($)</th><th>Net Impact</th><th>Action</th></tr></thead>
+          <tbody id="mainTableBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:6px;">
+        <h2 style="margin-bottom:8px;"><span>Probate & Estate Administration Milestone Checklist</span><span class="pill" id="chkProgressPill">0 / 0</span></h2>
+        <div class="checklist" id="checklistBox"></div>
+      </div>
+    </section>
+
+    <aside style="display:flex;flex-direction:column;gap:14px;">
+      <section class="solnik-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="color:var(--cyan);font-size:14px;">SOLNIK INSIDE (MCR-0150)</strong>
+          <span class="pill ok" id="solnikModePill">OFFLINE MIND · $0.00</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);">Built-in deterministic domain intelligence runs locally forever. Optional customer BYOK wake stays in RAM only (never persisted).</div>
+        <div class="solnik-out" id="solnikOutput">Analyzing cartridge state...</div>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="solnikPrompt" placeholder="Ask Solnik about this workbook..." style="flex:1;"/>
+          <button type="button" class="btn gold" id="btnAskSolnik">Ask Solnik</button>
+        </div>
+        <details style="font-size:11.5px;color:var(--muted);">
+          <summary style="cursor:pointer;color:var(--gold);">Optional Customer BYOK Online Wake (Memory-Only)</summary>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+            <input type="url" id="byokEndpoint" placeholder="OpenAI-compatible HTTPS endpoint URL"/>
+            <input type="password" id="byokKey" placeholder="Your API key (RAM only, never saved)"/>
+            <input type="text" id="byokModel" placeholder="Model name (e.g. gpt-4o-mini)"/>
+            <button type="button" class="btn" id="btnApplyByok">Apply Ephemeral BYOK</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="seal-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="color:var(--gold-bright);">CHAIN 777111 CRAFT SEAL &amp; MINT DISCOUNT</strong>
+          <button type="button" class="btn gold" id="btnStampSeal">Stamp Gasless Seal ($0)</button>
+        </div>
+        <div>Cartridge ID: <strong>executor_binder_os</strong> · Edition: <strong>Sovereign Living Cartridge v1.0</strong></div>
+        <div>Live Workbook SHA-256: <span class="mono" id="sealHash">computing...</span></div>
+        <div id="sealStatus" style="color:var(--ok);font-size:11.5px;">Local deterministic integrity active ($0.00 gas).</div>
+        <div style="border-top:1px solid rgba(232,196,116,0.25);padding-top:8px;margin-top:4px;font-size:11.5px;color:var(--muted);">
+          Reference List Value: <strong>$139.00 USD</strong> · With <strong>15% PROVADIA Mint Discount</strong>: <strong style="color:var(--gold-bright);">$118.15 USD</strong> · <em>Purchasing is CLOSED (demo/ownership preview only).</em>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer-bar">
+    <span>PROVADIA Civilization · Sovereign Living Cartridge (executor_binder_os.prv.html) · Works 100% offline forever.</span>
+    <span>Zero Subscriptions · Zero Telemetry · Zero External CDN Dependencies</span>
+  </footer>
+</div>
+
+<noscript>
+  <div style="max-width:900px;margin:20px auto;padding:16px;background:#101b2e;color:#eef6ff;border:1px solid #e8c474;border-radius:10px;">
+    <h2>Estate Executor Master Binder OS — PROVADIA Sovereign Living Cartridge</h2>
+    <p>100% offline Sovereign Living Cartridge for estate executors: probate vs non-probate asset & liability ledger, net distributable estate calculator, statutory probate checklist, and Solnik Inside guidance.</p>
+    <p>Enable JavaScript to run the interactive offline calculators, checklists, Solnik Inside advisor, and Chain 777111 Craft Seal.</p>
+  </div>
+</noscript>
+
+<script>
+(function() {
+  
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function fmtMoney(n) {
+  var v = Number(n) || 0;
+  return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtPct(n) {
+  return (Number(n) || 0).toFixed(1) + '%';
+}
+async function sha256Hex(str) {
+  try {
+    if (window.crypto && window.crypto.subtle) {
+      var buf = new TextEncoder().encode(str);
+      var hash = await window.crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+  } catch (_) {}
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (var i = 0; i < str.length; i++) {
+    var ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return ('00000000' + (h1 >>> 0).toString(16)).slice(-8) + ('00000000' + (h2 >>> 0).toString(16)).slice(-8) + 'offline000000000000000000000000000000000000000000';
+}
+function resolveStudyShelfHref() {
+  return (window.location.protocol === 'file:') ? 'https://provadiacoin.com/my_home.html' : '/my_home.html';
+}
+function resolveApiBase() {
+  if (window.location.protocol === 'file:') return '';
+  var p = new URLSearchParams(window.location.search).get('api');
+  if (p) return p.replace(/\/+$/, '');
+  return window.location.hostname === 'provadiacoin.com' ? 'https://api.provadiacoin.com' : '';
+}
+var BYOK_MEM = { endpoint: '', key: '', model: '' };
+async function runSolnikByokOptional(promptText, offlineAnswer) {
+  if (!BYOK_MEM.endpoint || !BYOK_MEM.key) return { mode: 'OFFLINE_DETERMINISTIC', text: offlineAnswer };
+  try {
+    var res = await fetch(BYOK_MEM.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + BYOK_MEM.key },
+      body: JSON.stringify({
+        model: BYOK_MEM.model || 'gpt-4o-mini',
+        messages: [
+          { role: 'system', content: 'You are Solnik (MCR-0150) inside a PROVADIA Sovereign Living Cartridge. Be concise, numeric, and grounded in the user data.' },
+          { role: 'user', content: promptText + '\n\nDeterministic baseline:\n' + offlineAnswer }
+        ]
+      })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    var j = await res.json();
+    var msg = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    if (msg) return { mode: 'CUSTOMER_BYOK_WAKE', text: msg };
+  } catch (e) {
+    return { mode: 'OFFLINE_FALLBACK', text: offlineAnswer + '\n\n[BYOK Wake Fallback: ' + e.message + ' — zero house spend]' };
+  }
+  return { mode: 'OFFLINE_DETERMINISTIC', text: offlineAnswer };
+}
+async function updateCraftSeal(cartridgeId, stateObj) {
+  var payload = JSON.stringify({ cartridgeId: cartridgeId, state: stateObj });
+  var digest = await sha256Hex(payload);
+  var el = document.getElementById('sealHash');
+  if (el) el.textContent = digest;
+  return digest;
+}
+async function stampGaslessReceipt(cartridgeId, title, stateObj) {
+  var digest = await updateCraftSeal(cartridgeId, stateObj);
+  var statusEl = document.getElementById('sealStatus');
+  var apiBase = resolveApiBase();
+  if (!apiBase) {
+    if (statusEl) statusEl.textContent = 'OFFLINE CRAFT SEAL READY (SHA-256 verified locally — $0 gas, connect online to anchor on Chain 777111)';
+    return;
+  }
+  try {
+    var r = await fetch(apiBase + '/api/saltmint/receipt', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: 'CARTRIDGE_CRAFT_SEAL', cartridgeId: cartridgeId, title: title, payloadSha256: digest })
+    });
+    var j = await r.json();
+    if (j && j.ok) {
+      if (statusEl) statusEl.textContent = 'CHAIN 777111 GASLESS PROOF-OF-CRAFT STAMPED (' + (j.receipt && j.receipt.receiptId ? j.receipt.receiptId : 'ANCHORED') + ' · $0 gas)';
+      return;
+    }
+  } catch (_) {}
+  if (statusEl) statusEl.textContent = 'LOCAL SHA-256 SEAL VERIFIED ($0 gas — online Chain 777111 anchor available when connected)';
+}
+function exportStateJson(filename, stateObj) {
+  var blob = new Blob([JSON.stringify(stateObj, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+}
+
+  var STORAGE_KEY = 'provadia_cartridge_executor_binder_os_v1';
+  var CARTRIDGE_ID = 'executor_binder_os';
+  var CARTRIDGE_TITLE = "Estate Executor Master Binder OS";
+  var CARTRIDGE_FILENAME = 'executor_binder_os_backup.json';
+
+  document.getElementById('studyShelfLink').href = resolveStudyShelfHref();
+
+  
+      function cloneDefaultState() {
+        return {
+          estateName: 'Estate of Eleanor & Thomas Vance',
+          benCount: 3, adminFee: 12500,
+          rows: [
+            { item: 'Primary Residence (Appraised)', cls: 'Asset', track: 'Probate', val: 485000 },
+            { item: 'Checking & High-Yield Savings', cls: 'Asset', track: 'Probate', val: 68400 },
+            { item: 'IRA / 401(k) (Named Beneficiaries)', cls: 'Asset', track: 'Non-Probate (POD/TOD)', val: 210000 },
+            { item: 'Mortgage Payoff Balance', cls: 'Liability', track: 'Probate', val: 112000 },
+            { item: 'Final Medical & Credit Claims', cls: 'Liability', track: 'Probate', val: 8900 }
+          ],
+          checklist: [
+            { label: 'Order 10+ certified copies of Death Certificate', done: true },
+            { label: 'Locate original Will & file Petition for Probate with county court', done: true },
+            { label: 'Obtain Letters Testamentary & IRS Estate EIN (Form SS-4)', done: false },
+            { label: 'Open dedicated Estate Checking Account (never commingle personal funds)', done: false },
+            { label: 'Publish statutory Notice to Creditors & log all claims', done: false },
+            { label: 'File final personal 1040 & fiduciary Form 1041 before final distribution', done: false }
+          ]
+        };
+      }
+      function calcMetrics() {
+        var gross = 0, probateAssets = 0, nonProbate = 0, liabilities = 0;
+        state.rows.forEach(function(r) {
+          var v = Math.max(0, Number(r.val) || 0);
+          if (r.cls === 'Liability') liabilities += v;
+          else {
+            gross += v;
+            if (r.track === 'Probate') probateAssets += v;
+            else nonProbate += v;
+          }
+        });
+        var admin = Math.max(0, Number(state.adminFee) || 0);
+        var netProbate = Math.max(0, probateAssets - liabilities - admin);
+        var totalNet = Math.max(0, gross - liabilities - admin);
+        var perBen = netProbate / Math.max(1, Number(state.benCount) || 1);
+        return { gross: gross, probateAssets: probateAssets, nonProbate: nonProbate, liabilities: liabilities, admin: admin, netProbate: netProbate, totalNet: totalNet, perBen: perBen };
+      }
+      function renderDomain() {
+        document.getElementById('ctrlEstateName').value = state.estateName || '';
+        document.getElementById('ctrlBenCount').value = state.benCount;
+        document.getElementById('ctrlAdminFee').value = state.adminFee;
+        var m = calcMetrics();
+        document.getElementById('kpiGrid').innerHTML =
+          '<div class="kpi"><div class="label">Gross Estate Value</div><div class="val">' + fmtMoney(m.gross) + '</div><div class="note">Probate: ' + fmtMoney(m.probateAssets) + ' · Non-Probate: ' + fmtMoney(m.nonProbate) + '</div></div>'
+          + '<div class="kpi"><div class="label">Liabilities + Admin Reserve</div><div class="val">' + fmtMoney(m.liabilities + m.admin) + '</div><div class="note">Debts: ' + fmtMoney(m.liabilities) + ' · Admin: ' + fmtMoney(m.admin) + '</div></div>'
+          + '<div class="kpi"><div class="label">Net Probate Distributable</div><div class="val">' + fmtMoney(m.netProbate) + '</div><div class="note">Total Net (incl. POD/TOD): ' + fmtMoney(m.totalNet) + '</div></div>'
+          + '<div class="kpi"><div class="label">Equal Share (' + state.benCount + ' Heirs)</div><div class="val">' + fmtMoney(m.perBen) + '</div><div class="note">Probate estate estimate (verify Will terms)</div></div>';
+        document.getElementById('mainTableBody').innerHTML = state.rows.map(function(r, i) {
+          var signed = r.cls === 'Liability' ? -Math.abs(Number(r.val) || 0) : Math.abs(Number(r.val) || 0);
+          return '<tr>'
+            + '<td><input type="text" data-row="' + i + '" data-k="item" value="' + esc(r.item) + '"/></td>'
+            + '<td><select data-row="' + i + '" data-k="cls"><option ' + (r.cls === 'Asset' ? 'selected' : '') + '>Asset</option><option ' + (r.cls === 'Liability' ? 'selected' : '') + '>Liability</option></select></td>'
+            + '<td><select data-row="' + i + '" data-k="track"><option ' + (r.track === 'Probate' ? 'selected' : '') + '>Probate</option><option ' + (r.track !== 'Probate' ? 'selected' : '') + '>Non-Probate (POD/TOD)</option></select></td>'
+            + '<td><input type="number" class="num" data-row="' + i + '" data-k="val" value="' + r.val + '" step="500"/></td>'
+            + '<td class="num"><strong style="color:' + (signed < 0 ? 'var(--bad)' : 'var(--ok)') + ';">' + fmtMoney(signed) + '</strong></td>'
+            + '<td><button type="button" class="btn danger" data-del="' + i + '">Del</button></td>'
+            + '</tr>';
+        }).join('');
+      }
+      function addDomainRow() {
+        state.rows.push({ item: 'New Estate Account / Claim', cls: 'Asset', track: 'Probate', val: 10000 });
+      }
+      function bindDomainEvents() {
+        ['ctrlEstateName', 'ctrlBenCount', 'ctrlAdminFee'].forEach(function(id) {
+          document.getElementById(id).addEventListener('input', function(e) {
+            if (id === 'ctrlEstateName') state.estateName = e.target.value;
+            if (id === 'ctrlBenCount') state.benCount = Math.max(1, Number(e.target.value) || 1);
+            if (id === 'ctrlAdminFee') state.adminFee = Math.max(0, Number(e.target.value) || 0);
+            refreshAll();
+          });
+        });
+        document.getElementById('mainTableBody').addEventListener('input', function(e) {
+          var idx = e.target.getAttribute('data-row'), k = e.target.getAttribute('data-k');
+          if (idx === null || !k) return;
+          state.rows[Number(idx)][k] = (k === 'val') ? Math.max(0, Number(e.target.value) || 0) : e.target.value;
+          refreshAll();
+        });
+        document.getElementById('mainTableBody').addEventListener('click', function(e) {
+          var del = e.target.getAttribute('data-del');
+          if (del !== null) { state.rows.splice(Number(del), 1); refreshAll(); }
+        });
+      }
+      function buildSolnikAnalysis(q) {
+        var m = calcMetrics();
+        var nextStep = state.checklist.find(function(c) { return !c.done; });
+        var lines = [
+          'Solnik (MCR-0150) · Executor Binder Summary (' + state.estateName + '):',
+          '• Gross Estate: ' + fmtMoney(m.gross) + ' | Probate Net: ' + fmtMoney(m.netProbate) + ' | Non-Probate Direct: ' + fmtMoney(m.nonProbate) + '.',
+          '• Next Pending Milestone: ' + (nextStep ? nextStep.label : 'All core probate milestones checked off!'),
+          '• Fiduciary Rule: Hold final distributions until creditor notice period closes and tax clearance is confirmed.',
+          '• Note: Organizational software only — consult a licensed probate attorney for jurisdiction-specific legal filings.'
+        ];
+        if (q) lines.push('• Query noted ("' + q + '"): Keep every receipt and distribution logged in your JSON backup.');
+        return lines.join('\n');
+      }
+    
+
+  var state = loadState();
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.rows) && Array.isArray(parsed.checklist)) return parsed;
+      }
+    } catch (_) {}
+    return cloneDefaultState();
+  }
+
+  function saveState() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    updateCraftSeal(CARTRIDGE_ID, state);
+  }
+
+  function renderChecklist() {
+    var box = document.getElementById('checklistBox');
+    var doneCount = 0;
+    box.innerHTML = state.checklist.map(function(item, idx) {
+      if (item.done) doneCount++;
+      return '<label class="chk-item ' + (item.done ? 'done' : '') + '">'
+        + '<input type="checkbox" data-chk="' + idx + '" ' + (item.done ? 'checked' : '') + '/>'
+        + '<span>' + esc(item.label) + '</span>'
+        + '</label>';
+    }).join('');
+    document.getElementById('chkProgressPill').textContent = doneCount + ' / ' + state.checklist.length + ' COMPLETE';
+  }
+
+  function refreshAll(customPrompt) {
+    renderDomain();
+    renderChecklist();
+    saveState();
+    var offlineText = buildSolnikAnalysis(customPrompt || '');
+    document.getElementById('solnikOutput').textContent = offlineText;
+    return offlineText;
+  }
+
+  document.getElementById('checklistBox').addEventListener('change', function(e) {
+    var idx = e.target.getAttribute('data-chk');
+    if (idx === null) return;
+    state.checklist[Number(idx)].done = Boolean(e.target.checked);
+    refreshAll();
+  });
+
+  document.getElementById('btnAddRow').addEventListener('click', function() {
+    addDomainRow();
+    refreshAll();
+  });
+
+  document.getElementById('btnExportJson').addEventListener('click', function() {
+    exportStateJson(CARTRIDGE_FILENAME, { cartridgeId: CARTRIDGE_ID, exportedAtUtc: new Date().toISOString(), state: state });
+  });
+
+  document.getElementById('importJsonInput').addEventListener('change', function(e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function() {
+      try {
+        var j = JSON.parse(String(reader.result || '{}'));
+        var next = j.state || j;
+        if (next && Array.isArray(next.rows) && Array.isArray(next.checklist)) {
+          state = next;
+          refreshAll();
+        }
+      } catch (_) {}
+    };
+    reader.readAsText(f);
+  });
+
+  document.getElementById('btnResetSample').addEventListener('click', function() {
+    state = cloneDefaultState();
+    refreshAll();
+  });
+
+  document.getElementById('btnStampSeal').addEventListener('click', function() {
+    stampGaslessReceipt(CARTRIDGE_ID, CARTRIDGE_TITLE, state);
+  });
+
+  document.getElementById('btnApplyByok').addEventListener('click', function() {
+    BYOK_MEM.endpoint = document.getElementById('byokEndpoint').value.trim();
+    BYOK_MEM.key = document.getElementById('byokKey').value.trim();
+    BYOK_MEM.model = document.getElementById('byokModel').value.trim();
+    document.getElementById('solnikModePill').textContent = (BYOK_MEM.endpoint && BYOK_MEM.key) ? 'BYOK WAKE READY (RAM ONLY)' : 'OFFLINE MIND · $0.00';
+  });
+
+  document.getElementById('btnAskSolnik').addEventListener('click', async function() {
+    var q = document.getElementById('solnikPrompt').value.trim();
+    var base = refreshAll(q);
+    var res = await runSolnikByokOptional(q || 'Analyze current workbook metrics and top risks.', base);
+    document.getElementById('solnikOutput').textContent = res.text;
+    document.getElementById('solnikModePill').textContent = res.mode === 'CUSTOMER_BYOK_WAKE' ? 'CUSTOMER BYOK WAKE' : 'OFFLINE MIND · $0.00';
+  });
+
+  bindDomainEvents();
+  refreshAll();
+})();
+</script>
+</body>
+</html>

@@ -4,10 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#030710" />
+  <meta name="description" content="PROVADIA The Eye of Eternity (Product #501) — Standalone 3D observatory with 6 separable planetary strata, Real Earth seismic telemetry, 29 PROVADIA worlds, 4600 BCE Solnitsata Ring Artifact portal, and Solnik Inside." />
+  <meta property="og:title" content="PROVADIA — The Eye of Eternity (Product #501 · Solnik Inside)" />
+  <meta property="og:description" content="Explore 6 concentric observatory strata, Real Earth 177-nation coordinate anchors, 29 canonical PROVADIA worlds, and the 4600 BCE Solnitsata Ring Artifact with Solnik Inside." />
   <link rel="icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
   <title>PROVADIA — The Eye of Eternity (Product #501 · Solnik Inside)</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "The Eye of Eternity — Product #501",
+    "applicationCategory": "ObservatoryApplication",
+    "url": "https://provadiacoin.com/eye_of_eternity.html",
+    "description": "Standalone 3D observatory instrument with 6 separable strata, Real Earth telemetry, 29 PROVADIA worlds, 4600 BCE Solnitsata Ring Artifact portal, and Solnik MCR-0150 intelligence."
+  }
+  </script>
   <script src="/provadia_site_config.js"></script>
   <script src="/provadia_api_bridge.js"></script>
   <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
@@ -362,9 +375,21 @@
       .eye-pill { font-size: 13.5px; padding: 5px 11px; }
     }
     @media (max-width: 1080px) {
+      html, body { overflow-y: auto; }
+      #eyeCanvas {
+        position: relative;
+        height: 44vh;
+        min-height: 290px;
+      }
       .eye-stage-overlay {
+        position: relative;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        padding: 12px;
         grid-template-columns: 1fr;
-        overflow-y: auto;
+        overflow-y: visible;
         pointer-events: auto;
       }
       .eye-center-hud { display: none; }
@@ -400,7 +425,31 @@
           <div class="eye-muted" id="eyePhaseSummary">The Eye of Eternity hovers whole in warm orichalcum and deep obsidian observatory light.</div>
           <div class="eye-row">
             <input type="range" id="eyeScrubber" min="0" max="100" value="0" style="flex:1;accent-color:#ecc46a;" aria-label="Strata separation scrubber" />
-            <button type="button" class="eye-btn is-gold" id="btnEyeActivate">✦ ACTIVATE</button>
+            <button type="button" class="eye-btn is-gold" id="btnEyeActivate">ACTIVATE</button>
+          </div>
+        </div>
+
+        <!-- Civilization Passport Exploration Sync -->
+        <div class="eye-card" id="eyePassportBar">
+          <div class="eye-card-head">
+            <span>CIVILIZATION PASSPORT MEMORY</span>
+            <a href="/passport.html" class="eye-pill is-emerald" style="text-decoration:none;">Open Passport →</a>
+          </div>
+          <div class="eye-muted" id="eyePassportText">Loading citizen exploration memory...</div>
+        </div>
+
+        <!-- 4600 BCE Solnitsata Ring Artifact Portal (Founder's Call: Never Recut Film) -->
+        <div class="eye-card is-gold" id="solnitsataRingPortal">
+          <div class="eye-card-head">
+            <span>4600 BCE SOLNITSATA RING ARTIFACT</span>
+            <span class="eye-pill is-gold">THE RING EP. 1 READY</span>
+          </div>
+          <div class="eye-muted">
+            Interactive historical anchor for Europe's oldest prehistoric salt-production town (Solnitsata, Provadia). Portal ready for Founder George's untouched <em>The Ring Episode 1</em> film — never recut or altered.
+          </div>
+          <div class="eye-row">
+            <button type="button" class="eye-btn is-gold" id="btnInspectSolnitsataRing">Inspect 4600 BCE Ring Portal</button>
+            <span class="eye-pill" id="ringPortalStatus">READY FOR EPISODE 1</span>
           </div>
         </div>
 
@@ -473,13 +522,24 @@
           <div class="eye-film-box">
             <video id="eyeFounderFilm" src="https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4" autoplay muted loop playsinline preload="metadata"></video>
           </div>
+          <div class="eye-row">
+            <button type="button" class="eye-btn" id="btnEyeFilmQuality">Switch Quality (Mobile Fast / 4K Master)</button>
+            <span class="eye-pill is-emerald" id="eyeFilmQualityBadge">AUTO</span>
+          </div>
           <div class="eye-muted" id="eyeFilmTelemetry">
-            Exact CDN loop · 3840×2160 @ 24fps · $0.00 credit cost · never recreated.
+            Exact CDN loop · $0.00 credit cost · never recreated.
           </div>
         </div>
       </div>
     </aside>
   </main>
+
+  <noscript>
+    <section style="max-width:960px;margin:24px auto;padding:20px;background:#071224;border:1px solid #ecc46a;color:#eef6ff;border-radius:14px;">
+      <h1>PROVADIA — The Eye of Eternity (Product #501)</h1>
+      <p>The Eye of Eternity is a standalone 3D living observatory with 6 separable planetary strata, Real Earth 177-nation coordinate anchors starting at Solnitsata (~5600-4600 BCE), all 29 canonical PROVADIA worlds, the 4600 BCE Solnitsata Ring Artifact portal ready for Founder George's The Ring Episode 1, and built-in Solnik (MCR-0150) intelligence.</p>
+    </section>
+  </noscript>
 
   <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
   <script type="module">
@@ -492,8 +552,12 @@
       REAL_EARTH_LANDMARKS,
     } from '/js/eye_product_501_v18.mjs';
     import { FOUNDER_GLOBE_FILM_CANON } from '/js/film_agent_solnik_v18.mjs';
+    import { loadPassport, recordChronicle } from '/js/provadia_passport_client_v19.mjs';
 
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const MOBILE_FASTSTART_URL = 'https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_MOBILE_FASTSTART.mp4';
+    const MASTER_4K_URL = FOUNDER_GLOBE_FILM_CANON.cdnUrl;
 
     const phaseGrid = document.getElementById('eyePhaseGrid');
     const phaseBadge = document.getElementById('eyePhaseBadge');
@@ -509,10 +573,54 @@
     const solnikInput = document.getElementById('solnikInput');
     const filmVideo = document.getElementById('eyeFounderFilm');
     const filmTelemetry = document.getElementById('eyeFilmTelemetry');
+    const filmQualityBtn = document.getElementById('btnEyeFilmQuality');
+    const filmQualityBadge = document.getElementById('eyeFilmQualityBadge');
+    const passportText = document.getElementById('eyePassportText');
+    const ringPortalStatus = document.getElementById('ringPortalStatus');
 
+    let usingMobileFilm = window.innerWidth <= 900;
+    function applyFilmQuality(isMobile) {
+      usingMobileFilm = Boolean(isMobile);
+      if (!filmVideo) return;
+      filmVideo.setAttribute('src', usingMobileFilm ? MOBILE_FASTSTART_URL : MASTER_4K_URL);
+      if (filmQualityBadge) {
+        filmQualityBadge.textContent = usingMobileFilm ? 'MOBILE FAST (3-6 MB)' : '4K MASTER (73.6 MB)';
+      }
+    }
+    applyFilmQuality(usingMobileFilm);
+
+    filmQualityBtn?.addEventListener('click', () => applyFilmQuality(!usingMobileFilm));
     filmVideo?.addEventListener('error', () => {
-      if (filmVideo.getAttribute('src') !== FOUNDER_GLOBE_FILM_CANON.fallbackUrl) {
+      const cur = filmVideo.getAttribute('src');
+      if (cur === MOBILE_FASTSTART_URL) {
+        applyFilmQuality(false);
+      } else if (cur !== FOUNDER_GLOBE_FILM_CANON.fallbackUrl) {
         filmVideo.setAttribute('src', FOUNDER_GLOBE_FILM_CANON.fallbackUrl);
+      }
+    });
+
+    // Connect Civilization Passport so the Eye knows what you explored
+    let activePassport = null;
+    loadPassport().then((p) => {
+      activePassport = p;
+      const places = p.exploredPlaces || [];
+      if (passportText) {
+        passportText.textContent = `Welcome back, ${p.identity?.name || p.citizenId}. The Eye remembers ${places.length} explored place(s): ${places.slice(-4).join(' · ')}.`;
+      }
+    });
+
+    document.getElementById('btnInspectSolnitsataRing')?.addEventListener('click', async () => {
+      eye.setMode('REAL_EARTH');
+      eye.setProgress(0.45);
+      if (ringPortalStatus) ringPortalStatus.textContent = 'SOLNITSATA 4600 BCE LOCKED · EP. 1 PORTAL OPEN';
+      const updated = await recordChronicle({
+        actor: 'The Eye of Eternity (Product #501)',
+        title: 'Inspected 4600 BCE Solnitsata Ring Artifact Portal',
+        detail: 'Aligned observatory to Solnitsata (~4600 BCE) for Founder George\'s untouched The Ring Episode 1.',
+        place: '4600 BCE Solnitsata Ring Artifact',
+      });
+      if (passportText && updated) {
+        passportText.textContent = `Passport updated for ${updated.identity?.name || updated.citizenId} · Explored: ${(updated.exploredPlaces || []).slice(-4).join(' · ')}`;
       }
     });
 
@@ -527,7 +635,7 @@
       phaseBadge.textContent = `${st.phaseDetail.label} · ${pct}%`;
       phaseSummary.textContent = st.phaseDetail.summary;
       scrubber.value = String(pct);
-      btnActivate.textContent = st.isPlayingSequence ? '❚❚ PAUSE' : '✦ ACTIVATE';
+      btnActivate.textContent = st.isPlayingSequence ? 'PAUSE' : 'ACTIVATE';
 
       phaseGrid.innerHTML = EYE_FIVE_PHASES.map((ph) => {
         const cls = ph.id === st.phase ? 'is-current' : (st.progress >= ph.max ? 'is-done' : '');

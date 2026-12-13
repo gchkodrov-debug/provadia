@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <title>Solnik Invoice Estimator — Free Labor, Materials &amp; Tax Calculator | PROVADIA</title>
+  <meta name="description" content="Estimate client invoices in 3 seconds offline: labor hours, materials, sales tax, net due, and optional 15% PROVADIA Mint software discount with zero sign-in wall." />
+  <link rel="canonical" href="https://provadiacoin.com/tools/solnik-invoice-estimator.html" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PROVADIA Solnik Invoice Estimator","url":"https://provadiacoin.com/tools/solnik-invoice-estimator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+  <main class="mt-wrap">
+    <section class="mt-hero">
+      <div>
+        <div class="mt-kicker">SOLNIK MICRO-TOOL 06 · BILLING &amp; CASHFLOW</div>
+        <h1 class="mt-h1">Solnik Invoice Estimator</h1>
+        <p class="mt-sub">Build a clean labor + materials + tax invoice total in 3 seconds offline, with instant comparison for a 15% PROVADIA Mint Discount option.</p>
+      </div>
+      <div class="mt-badges"><span class="mt-pill">FREE · ZERO WALL</span><span class="mt-pill is-cyan">OFFLINE 3s</span></div>
+    </section>
+
+    <section class="mt-grid">
+      <div class="mt-card">
+        <div class="mt-card-title">Invoice Line Inputs</div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Billable Hours</span><input class="mt-input" id="invHrs" type="number" min="0" step="0.5" value="12" /></label>
+          <label class="mt-field"><span class="mt-label">Hourly Rate ($/hr)</span><input class="mt-input" id="invRate" type="number" min="0" step="5" value="95" /></label>
+        </div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Materials &amp; Parts ($)</span><input class="mt-input" id="invMat" type="number" min="0" step="10" value="340" /></label>
+          <label class="mt-field"><span class="mt-label">Tax Rate (%)</span><input class="mt-input" id="invTax" type="number" min="0" max="30" step="0.25" value="7.5" /></label>
+        </div>
+      </div>
+
+      <div class="mt-card is-gold">
+        <div class="mt-card-title">Instant Invoice Summary</div>
+        <div class="mt-kpi-row">
+          <div class="mt-kpi"><div class="mt-kpi-k">Subtotal</div><div class="mt-kpi-v" id="outSub">$1,480.00</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Estimated Tax</div><div class="mt-kpi-v is-amber" id="outTax">$111.00</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Standard Total</div><div class="mt-kpi-v is-gold" id="outTot">$1,591.00</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">15% Mint Option</div><div class="mt-kpi-v is-emerald" id="outMint">$1,352.35</div></div>
+        </div>
+        <div class="mt-verdict" id="outVerdict">Calculating invoice...</div>
+      </div>
+    </section>
+
+    <section id="mtSanctuaryStrip"></section>
+    <section id="mtCartridgeBox"></section>
+    <div class="mt-footer-links"><a href="/tools/">← All 10 Free Solnik Micro-Tools</a> · <a href="/my_home.html">MY PROVADIA Sanctuary</a></div>
+  </main>
+  <noscript><p style="padding:20px;color:#eef6ff;background:#080f1d;">PROVADIA Solnik Invoice Estimator: calculate labor, materials, tax, and 15% Mint discount totals offline.</p></noscript>
+
+  <script type="module">
+    import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
+    let lastSnap = {};
+    function compute() {
+      const hrs = Math.max(0, Number(document.getElementById('invHrs').value) || 0);
+      const rate = Math.max(0, Number(document.getElementById('invRate').value) || 0);
+      const mat = Math.max(0, Number(document.getElementById('invMat').value) || 0);
+      const taxPct = Math.max(0, Number(document.getElementById('invTax').value) || 0);
+
+      const labor = hrs * rate;
+      const sub = labor + mat;
+      const tax = sub * (taxPct / 100);
+      const total = sub + tax;
+      const mint = total * 0.85;
+      const saved = total - mint;
+
+      document.getElementById('outSub').textContent = `$${sub.toFixed(2)}`;
+      document.getElementById('outTax').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('outTot').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('outMint').textContent = `$${mint.toFixed(2)}`;
+      document.getElementById('outVerdict').textContent = `Labor ($${labor.toFixed(2)}) + Materials ($${mat.toFixed(2)}) + ${taxPct}% Tax ($${tax.toFixed(2)}) = $${total.toFixed(2)}. With a 15% PROVADIA Mint discount, net due is $${mint.toFixed(2)} (client saves $${saved.toFixed(2)}).`;
+
+      lastSnap = {
+        summary: `Invoice $${total.toFixed(2)} (15% Mint: $${mint.toFixed(2)})`,
+        inputs: { hrs, rate, mat, taxPct },
+        outputs: { sub: Number(sub.toFixed(2)), tax: Number(tax.toFixed(2)), total: Number(total.toFixed(2)), mint: Number(mint.toFixed(2)) },
+      };
+    }
+    document.querySelectorAll('input').forEach((el) => el.addEventListener('input', compute));
+    compute();
+    mountMicrotoolShell({ slug: 'solnik-invoice-estimator', title: 'Solnik Invoice Estimator', getSnapshot: () => lastSnap });
+  </script>
+</body>
+</html>

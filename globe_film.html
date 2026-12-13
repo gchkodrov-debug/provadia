@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#02050c" />
+  <meta name="description" content="PROVADIA First-Hour Onboarding and Product Presentation — The Eye of Eternity (Ancient to Now) looping in mobile-fast MP4 and 4K master with Solnik MCR-0150 live commentary." />
   <link rel="icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
@@ -277,20 +278,21 @@
         <div class="gf-brand">
           <img class="gf-coin" src="/icons/provadia-coin-512.png" alt="PROVADIA Coin" />
           <div>
-            <div class="gf-kicker">THE GLOBE FILM SCREEN · SOVEREIGN HTTPS CDN</div>
+            <div class="gf-kicker">FIRST-HOUR ONBOARDING &amp; PRODUCT PRESENTATION · SOVEREIGN HTTPS CDN</div>
             <div class="gf-title">The Eye of Eternity — Ancient to Now (Founder's Exact Film)</div>
           </div>
         </div>
         <div class="gf-row">
-          <span class="gf-pill is-emerald" id="gfHealthPill">FILM AGENT · PROBING /api/health</span>
-          <button type="button" class="gf-btn is-gold" id="btnGfFullscreen">⛶ Cinema Fullscreen</button>
+          <span class="gf-pill is-emerald" id="gfHealthPill">FILM AGENT · READY</span>
+          <button type="button" class="gf-btn" id="btnGfQualityToggle">Switch to 4K Master (73.6 MB)</button>
+          <button type="button" class="gf-btn is-gold" id="btnGfFullscreen">Cinema Fullscreen</button>
         </div>
       </header>
 
       <div class="gf-video-stage" id="gfVideoStage">
         <video
           id="founderGlobeVideo"
-          src="https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4"
+          src="https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_MOBILE_FASTSTART.mp4"
           autoplay
           muted
           loop
@@ -300,9 +302,9 @@
         ></video>
         <div class="gf-video-badge-row">
           <div class="gf-row">
-            <span class="gf-pill is-gold">ENDLESS MUTED INLINE LOOP</span>
+            <span class="gf-pill is-gold" id="gfStreamModePill">MOBILE-FAST STREAM (FASTSTART)</span>
             <span class="gf-pill is-emerald">$0.00 PLAYBACK CREDIT COST</span>
-            <span class="gf-pill">NEVER RECREATED</span>
+            <span class="gf-pill">FOUNDER FILM UNTOUCHED</span>
           </div>
           <span class="gf-pill" id="gfTimePill">0.0s / 15.0s · LOOPS: 0</span>
         </div>
@@ -359,8 +361,8 @@
         </div>
 
         <div class="gf-row">
-          <button type="button" class="gf-btn is-gold" id="btnGfReactNow">✦ Solnik React Now</button>
-          <button type="button" class="gf-btn" id="btnGfRefreshHealth">↻ Poll /api/health</button>
+          <button type="button" class="gf-btn is-gold" id="btnGfReactNow">Solnik React Now</button>
+          <button type="button" class="gf-btn" id="btnGfRefreshHealth">Poll /api/health</button>
         </div>
       </section>
 
@@ -430,7 +432,47 @@
     filmAgent.subscribe(syncHealthUI);
     syncHealthUI(filmAgent.getState());
 
+    const MOBILE_FAST_URL = 'https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_MOBILE_FASTSTART.mp4';
+    const MASTER_4K_URL = 'https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4';
+    const qualityBtn = document.getElementById('btnGfQualityToggle');
+    const streamModePill = document.getElementById('gfStreamModePill');
+    let currentQuality = 'MOBILE_FAST';
+
+    function applyStreamQuality(mode) {
+      currentQuality = mode === 'MASTER_4K' ? 'MASTER_4K' : 'MOBILE_FAST';
+      const targetUrl = currentQuality === 'MASTER_4K' ? MASTER_4K_URL : MOBILE_FAST_URL;
+      const resumeAt = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+      if (video.getAttribute('src') !== targetUrl) {
+        video.setAttribute('src', targetUrl);
+        video.load();
+        video.addEventListener('loadedmetadata', () => {
+          try { video.currentTime = resumeAt; } catch (_) {}
+          video.play().catch(() => {});
+        }, { once: true });
+      }
+      if (streamModePill) {
+        streamModePill.textContent = currentQuality === 'MASTER_4K'
+          ? '4K MASTER STREAM (73.6 MB)'
+          : 'MOBILE-FAST STREAM (FASTSTART)';
+      }
+      if (qualityBtn) {
+        qualityBtn.textContent = currentQuality === 'MASTER_4K'
+          ? 'Switch to Mobile Faststart (3-6 MB)'
+          : 'Switch to 4K Master (73.6 MB)';
+      }
+    }
+
+    if (qualityBtn) {
+      qualityBtn.addEventListener('click', () => {
+        applyStreamQuality(currentQuality === 'MASTER_4K' ? 'MOBILE_FAST' : 'MASTER_4K');
+      });
+    }
+
     video.addEventListener('error', () => {
+      if (currentQuality === 'MOBILE_FAST' && video.getAttribute('src') !== MASTER_4K_URL) {
+        applyStreamQuality('MASTER_4K');
+        return;
+      }
       filmAgent.recordPlaybackError('CDN_FALLBACK');
       if (video.getAttribute('src') !== FOUNDER_GLOBE_FILM_CANON.fallbackUrl) {
         video.setAttribute('src', FOUNDER_GLOBE_FILM_CANON.fallbackUrl);
@@ -493,11 +535,19 @@
         muted: Boolean(video?.muted),
         loop: Boolean(video?.loop),
         playsInline: Boolean(video?.playsInline),
+        quality: currentQuality,
         src: video?.currentSrc || video?.getAttribute('src'),
         currentTime: video?.currentTime || 0,
         filmAgent: filmAgent.getState(),
       }),
+      setQuality: applyStreamQuality,
     };
   </script>
+  <noscript>
+    <div class="prv-noscript-seo">
+      <h2>PROVADIA — First-Hour Onboarding &amp; The Globe Film (Ancient to Now)</h2>
+      <p>Watch Founder George's exact Eye of Eternity film streaming in mobile-fast MP4 (faststart) or untouched 4K master with Solnik MCR-0150 live commentary, then enter your personal MY PROVADIA Sanctuary, Civilization Passport, and 10 free instant Solnik micro-tools.</p>
+    </div>
+  </noscript>
 </body>
 </html>

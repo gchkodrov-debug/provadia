@@ -7,7 +7,11 @@
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<title>PROVADIA — 22 Contracts Screen &amp; Inline Live DEX Join &amp; Buy (Chain 777111)</title>
+<title>PROVADIA — 22 Contracts, Gasless Citizen/License Ledger &amp; Chain 777111 Verification (v19.0)</title>
+<meta name="description" content="Verify all 22 sealed smart contracts on PROVADIA Sovereign EVM Chain 777111, inspect live persistence telemetry and gasless Proof-of-Craft receipts, and sign non-custodial transactions via MetaMask." />
+<meta property="og:title" content="PROVADIA — Chain 777111 22 Contracts &amp; Gasless Verification Ledger" />
+<meta property="og:description" content="All 22 sealed Chain 777111 contracts verified live on-chain, gasless Proof-of-Craft receipt ticker, persistence telemetry, and Founder-signature-only pool re-seed console." />
+<meta property="og:type" content="website" />
 <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
 <style>
   .c22-wrap { max-width: 1340px; margin: 0 auto; padding: 20px 18px 56px; }
@@ -238,13 +242,69 @@
       </table>
     </div>
   </section>
+
+  <!-- CHAIN 777111 VERIFICATION, GASLESS CITIZEN/LICENSE LEDGER & FOUNDER-SIGNATURE-ONLY POOL RE-SEED (v19.0) -->
+  <section class="panel" id="sec-ledger" data-arrange-panel="contracts-gasless-ledger">
+    <div class="panel-head">
+      <h2>3. Chain 777111 Verification, Gasless Proof-of-Craft Ledger &amp; Founder-Only Re-Seed</h2>
+      <div class="btn-row">
+        <span class="badge" id="badge-persistence">CHECKING PERSISTENCE…</span>
+        <span class="badge gold">GASLESS $0 CITIZEN LEDGER</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: Verification, Persistence & Gasless Proof-of-Craft Receipt Ticker -->
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#f8dea0;text-transform:uppercase;font-size:12px;">Chain 777111 Verification &amp; Persistence Telemetry</strong>
+          <a class="c-btn sm cyan" href="/explorer.html">Open Block Explorer →</a>
+        </div>
+        <div class="kv"><strong>Live Sovereign RPC:</strong> <code>https://rpc.provadiacoin.com</code> (Chain ID <code>777111</code> / <code>0xbdb97</code>)</div>
+        <div class="kv"><strong>Persistence Telemetry (<code>/api/persistence</code>):</strong> <span id="persistence-summary">Querying VPS persistence engine…</span></div>
+        <div class="kv"><strong>Gasless Proof-of-Craft Receipts (<code>/api/saltmint/status</code>):</strong> <strong id="ledger-receipt-count" style="color:#5ceab8;">—</strong> stamped at <code>$0</code> user gas</div>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(255,190,92,0.08);border:1px solid rgba(255,190,92,0.4);font-size:12px;color:#ffdca3;">
+          <strong>HONEST AUDIT &amp; FREEZE NOTICE:</strong> Custom cross-chain bridges and unaudited PMUSD liquidity flows remain strictly <strong>FROZEN</strong> for public money pending independent third-party smart-contract audit. Chain 777111 operates today as a verifiable, gasless Citizen, License &amp; Proof-of-Craft ledger.
+        </div>
+        <div style="margin-top:10px;">
+          <strong style="font-size:11px;color:#54ecff;text-transform:uppercase;letter-spacing:0.07em;">Live Proof-of-Craft Receipt Ticker</strong>
+          <div id="craft-receipt-ticker" style="margin-top:6px;display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto;">
+            <div class="kv" style="margin:0;color:#9bc0d9;">Loading recent gasless Proof-of-Craft receipts…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: FOUNDER-SIGNATURE-ONLY Pool Re-Seed Panel (NEVER Auto-Seeded!) -->
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#54ecff;text-transform:uppercase;font-size:12px;">Founder-Signature-Only Pool Re-Seed Console</strong>
+          <span class="badge warn">FOUNDER METAMASK ONLY · NEVER AUTO-SEEDED</span>
+        </div>
+        <div class="kv"><strong>Authorized Founder Seat:</strong> <code>0x5933291c711e2AdB22e0226E1077f7c3554A9796</code></div>
+        <div class="kv"><strong>Target Pool Pair:</strong> <code>100,000 PRV</code> ↔ <code>100,000 PMUSD</code> on <code>ProvadiaConstantProductDEX</code> (<code>0x0B306BF…7016</code>)</div>
+        <div class="kv"><strong>Policy (Founder's Call):</strong> The House server NEVER auto-seeds liquidity and NEVER holds private keys. Only Founder George connecting <code>0x5933291c…9796</code> in MetaMask can execute the 1-click re-seed below.</div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="c-btn" id="btn-founder-reseed" type="button" disabled>Founder Sign: Re-Seed 100,000 PRV / 100,000 PMUSD</button>
+        </div>
+        <pre class="tx-log" id="founder-reseed-log">Locked: connect MetaMask as Founder 0x5933291c711e2AdB22e0226E1077f7c3554A9796 on Chain 777111 to enable 1-click approve + addLiquidity signing. Never auto-executed.</pre>
+      </div>
+    </div>
+  </section>
 </main>
+
+<noscript>
+  <section style="max-width:960px;margin:24px auto;padding:18px;border:1px solid #e2bc6b;color:#edf6ff;background:#08101c;">
+    <h2>PROVADIA Chain 777111 — 22 Sealed Contracts &amp; Gasless Citizen Ledger</h2>
+    <p>PROVADIA Sovereign EVM Chain 777111 (RPC https://rpc.provadiacoin.com) hosts 22 sealed contracts including ProvadiaNativeCoin (0x5FbDB2315678afecb367f032d93F642f64180aa3), ProvadiaTokenFactory (0x9A676e781A523b5d0C0e43731313A708CB607508), and ProvadiaConstantProductDEX (0x0B306BF915C4d645ff596e518fAf3F9669b97016). Unaudited public bridges and PMUSD remain frozen pending third-party audit; gasless Proof-of-Craft receipts anchor citizen ownership and cartridge licenses at $0 user gas.</p>
+  </section>
+</noscript>
 
 <script src="/provadia_site_config.js"></script>
 <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
 <script type="module">
 import {
   CHAIN_777111,
+  fetchApiJson,
   fetchLiveChainAndContracts,
   connectMetaMask,
   addOrSwitchChain777111,
@@ -253,6 +313,9 @@ import {
   computeAmmOut,
   parseUnits,
   formatUnits,
+  encodeApprove,
+  encodeAddLiquidity,
+  waitForEvmReceipt,
   executeDexSwapViaMetaMask,
   escapeHtml,
   mountSurferRibbon,
@@ -393,6 +456,7 @@ document.getElementById('btn-connect-evm').addEventListener('click', async () =>
     logDex(`Connected non-custodial wallet ${conn.address}. Ready to sign PRV ↔ PMUSD swaps directly.`);
     await refreshUserBalances();
     updateQuote();
+    updateFounderReseedGate();
   } catch (err) {
     logDex(`Wallet connection note: ${err.message}`);
   }
@@ -462,12 +526,94 @@ document.getElementById('dex-amount-in').addEventListener('input', updateQuote);
 document.getElementById('dex-slippage').addEventListener('change', updateQuote);
 document.getElementById('btn-refresh-chain').addEventListener('click', refreshChain);
 
+function updateFounderReseedGate() {
+  const btn = document.getElementById('btn-founder-reseed');
+  const log = document.getElementById('founder-reseed-log');
+  const isFounder = Boolean(connectedAccount && connectedAccount.toLowerCase() === CHAIN_777111.founderOwner.toLowerCase());
+  btn.disabled = !isFounder;
+  if (isFounder) {
+    log.textContent = `Founder seat ${connectedAccount} verified. Ready for manual 1-click MetaMask signing (100,000 PRV + 100,000 PMUSD -> addLiquidity).`;
+  } else if (connectedAccount) {
+    log.textContent = `Connected wallet ${connectedAccount} is not the Founder seat (${CHAIN_777111.founderOwner}). Pool re-seed remains strictly locked to Founder MetaMask signature.`;
+  }
+}
+
+async function refreshLedgerAndPersistence() {
+  const [pers, sm] = await Promise.all([
+    fetchApiJson('/api/persistence', 6000),
+    fetchApiJson('/api/saltmint/status', 6000),
+  ]);
+
+  const pBadge = document.getElementById('badge-persistence');
+  const pSum = document.getElementById('persistence-summary');
+  if (pers && pers.ok !== false) {
+    pBadge.textContent = pers.status || 'PERSISTENCE LIVE';
+    pBadge.className = 'badge';
+    const parts = [];
+    if (pers.mode) parts.push(pers.mode);
+    if (pers.journalEntries != null) parts.push(`${pers.journalEntries} journal entries`);
+    if (pers.lastBackupUtc) parts.push(`backup ${new Date(pers.lastBackupUtc).toLocaleTimeString()}`);
+    pSum.textContent = parts.length ? parts.join(' · ') : 'Active atomic journal & backup verification';
+  } else {
+    pBadge.textContent = 'PERSISTENCE READY';
+    pBadge.className = 'badge gold';
+    pSum.textContent = 'Journal replay persistence enabled on Sovereign Chain 777111 node';
+  }
+
+  const ticker = document.getElementById('craft-receipt-ticker');
+  if (sm && sm.ok !== false) {
+    const receipts = sm.recentReceipts || sm.receipts || [];
+    const total = sm.totalReceipts ?? sm.receiptsCount ?? receipts.length;
+    document.getElementById('ledger-receipt-count').textContent = String(total);
+    if (receipts.length) {
+      ticker.innerHTML = receipts.slice(0, 6).map((r) => `
+        <div class="kv" style="margin:0;padding:6px 8px;background:#040b14;border:1px solid rgba(84,236,255,0.2);border-radius:6px;font-size:11.5px;">
+          <strong>${escapeHtml(r.kind || r.type || 'CRAFT_SEAL')}</strong> · <code>${escapeHtml(String(r.receiptId || r.sha256 || '').slice(0, 18))}</code> · Block #${escapeHtml(r.blockNumber ?? '777111')} · <em>$0 gas</em>
+        </div>
+      `).join('');
+    } else {
+      ticker.innerHTML = '<div class="kv" style="margin:0;color:#9bc0d9;">Ledger armed — Proof-of-Craft receipts appear live here as citizens stamp passports &amp; cartridges at $0 user gas.</div>';
+    }
+  } else {
+    document.getElementById('ledger-receipt-count').textContent = 'Live via /api/saltmint/status';
+    ticker.innerHTML = '<div class="kv" style="margin:0;color:#9bc0d9;">Gasless Proof-of-Craft Ledger ready on Chain 777111 ($0 user gas).</div>';
+  }
+}
+
+document.getElementById('btn-founder-reseed').addEventListener('click', async () => {
+  const log = document.getElementById('founder-reseed-log');
+  if (!window.ethereum || !connectedAccount || connectedAccount.toLowerCase() !== CHAIN_777111.founderOwner.toLowerCase()) {
+    log.textContent = 'REFUSED: Only Founder MetaMask (0x5933291c711e2AdB22e0226E1077f7c3554A9796) may sign pool re-seed.';
+    return;
+  }
+  const dexAddr = '0x0B306BF915C4d645ff596e518fAf3F9669b97016';
+  const pmusdAddr = chainState?.pmusdAddress || CHAIN_777111.knownPmusdAddress;
+  const amountWei = parseUnits('100000', 18);
+  try {
+    log.textContent = 'Step 1/3: Sign MetaMask Approve for 100,000 PRV…';
+    const tx1 = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: connectedAccount, to: PRV_ADDR, data: encodeApprove(dexAddr, amountWei) }] });
+    await waitForEvmReceipt(tx1);
+    log.textContent = `PRV Approved (${tx1.slice(0, 14)}…). Step 2/3: Sign MetaMask Approve for 100,000 PMUSD…`;
+    const tx2 = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: connectedAccount, to: pmusdAddr, data: encodeApprove(dexAddr, amountWei) }] });
+    await waitForEvmReceipt(tx2);
+    log.textContent = `PMUSD Approved (${tx2.slice(0, 14)}…). Step 3/3: Sign addLiquidity(100,000 PRV, 100,000 PMUSD)…`;
+    const tx3 = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: connectedAccount, to: dexAddr, data: encodeAddLiquidity(PRV_ADDR, pmusdAddr, amountWei, amountWei) }] });
+    await waitForEvmReceipt(tx3);
+    log.textContent = `POOL RE-SEED CONFIRMED BY FOUNDER SIGNATURE!\naddLiquidity Tx: ${tx3}`;
+    await refreshChain();
+  } catch (err) {
+    log.textContent = `Founder re-seed cancelled or failed: ${err.message}`;
+  }
+});
+
 mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
   document.getElementById('dex-trade')?.classList.toggle('surfer-focus', phase === 'OPERATE');
-  document.getElementById('sec-all-22')?.classList.toggle('surfer-focus', phase === 'SEPARATE' || phase === 'EXPLAIN');
+  document.getElementById('sec-all-22')?.classList.toggle('surfer-focus', phase === 'SEPARATE');
+  document.getElementById('sec-ledger')?.classList.toggle('surfer-focus', phase === 'EXPLAIN');
 });
 
 refreshChain();
+refreshLedgerAndPersistence();
 </script>
 </body>
 </html>

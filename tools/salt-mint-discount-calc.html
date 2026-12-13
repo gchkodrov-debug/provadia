@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <title>Salt-Mint 15% Discount Calc — PROVADIA Coin Software Savings Calculator</title>
+  <meta name="description" content="Calculate your exact 15% PROVADIA Salt-Mint Discount on Sovereign Living Cartridges (.prv.html) and team bundles vs standard USD pricing offline." />
+  <link rel="canonical" href="https://provadiacoin.com/tools/salt-mint-discount-calc.html" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PROVADIA Salt-Mint 15% Discount Calc","url":"https://provadiacoin.com/tools/salt-mint-discount-calc.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+  <main class="mt-wrap">
+    <section class="mt-hero">
+      <div>
+        <div class="mt-kicker">SOLNIK MICRO-TOOL 08 · PROVADIA SALT-MINT ECONOMY</div>
+        <h1 class="mt-h1">Salt-Mint 15% Discount Calc</h1>
+        <p class="mt-sub">Compute instant 15% PROVADIA Mint Discount savings on any Sovereign Living Cartridge (<code>.prv.html</code>) or multi-seat pack vs standard USD checkout.</p>
+      </div>
+      <div class="mt-badges"><span class="mt-pill">15% MINT DISCOUNT</span><span class="mt-pill is-gold">ZERO WALL</span></div>
+    </section>
+
+    <section class="mt-grid">
+      <div class="mt-card">
+        <div class="mt-card-title">Cartridge Bundle Inputs</div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Cartridge List Price ($)</span><input class="mt-input" id="unitUsd" type="number" min="1" step="1" value="29" /></label>
+          <label class="mt-field"><span class="mt-label">Cartridges / Seats Count</span><input class="mt-input" id="qty" type="number" min="1" max="500" value="5" /></label>
+        </div>
+        <label class="mt-field"><span class="mt-label">Salt-Mint Discount Tier (%)</span><input class="mt-input" id="discPct" type="number" min="0" max="50" value="15" /></label>
+      </div>
+
+      <div class="mt-card is-gold">
+        <div class="mt-card-title">Instant Mint Savings Breakdown</div>
+        <div class="mt-kpi-row">
+          <div class="mt-kpi"><div class="mt-kpi-k">Standard USD Total</div><div class="mt-kpi-v" id="outStd">$145.00</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">PROVADIA Mint Total</div><div class="mt-kpi-v is-emerald" id="outMint">$123.25</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Instant Savings</div><div class="mt-kpi-v is-gold" id="outSave">$21.75</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Effective Unit Price</div><div class="mt-kpi-v" id="outEff">$24.65</div></div>
+        </div>
+        <div class="mt-verdict" id="outVerdict">Calculating Salt-Mint savings...</div>
+      </div>
+    </section>
+
+    <section id="mtSanctuaryStrip"></section>
+    <section id="mtCartridgeBox"></section>
+    <div class="mt-footer-links"><a href="/tools/">← All 10 Free Solnik Micro-Tools</a> · <a href="/coin.html">PROVADIA Coin</a> · <a href="/my_home.html">MY PROVADIA Sanctuary</a></div>
+  </main>
+  <noscript><p style="padding:20px;color:#eef6ff;background:#080f1d;">PROVADIA Salt-Mint 15% Discount Calculator: compare standard USD vs 15% PROVADIA Mint Discount on Sovereign Living Cartridges.</p></noscript>
+
+  <script type="module">
+    import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
+    let lastSnap = {};
+    function compute() {
+      const unit = Math.max(0, Number(document.getElementById('unitUsd').value) || 0);
+      const qty = Math.max(1, Number(document.getElementById('qty').value) || 1);
+      const disc = Math.max(0, Math.min(50, Number(document.getElementById('discPct').value) || 15));
+
+      const std = unit * qty;
+      const save = std * (disc / 100);
+      const mint = std - save;
+      const eff = mint / qty;
+
+      document.getElementById('outStd').textContent = `$${std.toFixed(2)}`;
+      document.getElementById('outMint').textContent = `$${mint.toFixed(2)}`;
+      document.getElementById('outSave').textContent = `$${save.toFixed(2)}`;
+      document.getElementById('outEff').textContent = `$${eff.toFixed(2)}`;
+      document.getElementById('outVerdict').textContent = `At ${disc}% Salt-Mint discount, ${qty} cartridge(s) drop from $${std.toFixed(2)} to $${mint.toFixed(2)} ($${eff.toFixed(2)} each), saving $${save.toFixed(2)} immediately. Zero recurring SaaS subscriptions.`;
+
+      lastSnap = {
+        summary: `Salt-Mint ${disc}% off ${qty}x $${unit} -> $${mint.toFixed(2)} (Save $${save.toFixed(2)})`,
+        inputs: { unit, qty, disc },
+        outputs: { std: Number(std.toFixed(2)), mint: Number(mint.toFixed(2)), save: Number(save.toFixed(2)), eff: Number(eff.toFixed(2)) },
+      };
+    }
+    document.querySelectorAll('input').forEach((el) => el.addEventListener('input', compute));
+    compute();
+    mountMicrotoolShell({ slug: 'salt-mint-discount-calc', title: 'Salt-Mint 15% Discount Calc', getSnapshot: () => lastSnap });
+  </script>
+</body>
+</html>

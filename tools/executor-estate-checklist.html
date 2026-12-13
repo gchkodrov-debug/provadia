@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <title>Executor Estate Checklist — Free First-30-Days Readiness Scorer | PROVADIA</title>
+  <meta name="description" content="Score estate executor first-30-days probate readiness across certified death certificates, original will custody, banking freeze, and creditor notices offline." />
+  <link rel="canonical" href="https://provadiacoin.com/tools/executor-estate-checklist.html" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PROVADIA Executor Estate Checklist","url":"https://provadiacoin.com/tools/executor-estate-checklist.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+  <main class="mt-wrap">
+    <section class="mt-hero">
+      <div>
+        <div class="mt-kicker">SOLNIK MICRO-TOOL 05 · FAMILY &amp; LEGAL PREP</div>
+        <h1 class="mt-h1">Executor Estate Checklist</h1>
+        <p class="mt-sub">Track the 8 essential first-30-day steps every estate executor must complete cleanly (organizational checklist — not legal advice).</p>
+      </div>
+      <div class="mt-badges"><span class="mt-pill">FREE · ZERO WALL</span><span class="mt-pill is-cyan">OFFLINE 3s</span></div>
+    </section>
+
+    <section class="mt-grid">
+      <div class="mt-card">
+        <div class="mt-card-title">First-30-Days Executor Steps</div>
+        <div class="mt-check-list" id="estateChecks">
+          <label class="mt-check-item"><input type="checkbox" checked data-step="Order 10+ certified death certificates" /> Order 10+ certified death certificates</label>
+          <label class="mt-check-item"><input type="checkbox" checked data-step="Locate original signed Will &amp; Trust documents" /> Locate original signed Will &amp; Trust documents</label>
+          <label class="mt-check-item"><input type="checkbox" data-step="Secure home, mail forwarding &amp; property insurance" /> Secure home, mail forwarding &amp; property insurance</label>
+          <label class="mt-check-item"><input type="checkbox" data-step="Notify Social Security &amp; pension/employer benefits" /> Notify Social Security &amp; pension/employer benefits</label>
+          <label class="mt-check-item"><input type="checkbox" data-step="Petition probate court for Letters Testamentary" /> Petition probate court for Letters Testamentary</label>
+          <label class="mt-check-item"><input type="checkbox" data-step="Obtain Estate EIN &amp; open dedicated estate bank account" /> Obtain Estate EIN &amp; open dedicated estate bank account</label>
+          <label class="mt-check-item"><input type="checkbox" data-step="Inventory all bank, brokerage, crypto &amp; real assets" /> Inventory all bank, brokerage, crypto &amp; real assets</label>
+          <label class="mt-check-item"><input type="checkbox" data-step="Pause auto-pay subscriptions &amp; log creditor notices" /> Pause auto-pay subscriptions &amp; log creditor notices</label>
+        </div>
+      </div>
+
+      <div class="mt-card is-gold">
+        <div class="mt-card-title">Estate Readiness Score</div>
+        <div class="mt-kpi-row">
+          <div class="mt-kpi"><div class="mt-kpi-k">Completed</div><div class="mt-kpi-v" id="outDone">2 / 8</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Readiness %</div><div class="mt-kpi-v is-gold" id="outPct">25%</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Remaining Tasks</div><div class="mt-kpi-v is-amber" id="outRem">6</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Next Priority</div><div class="mt-kpi-v is-emerald" id="outNext" style="font-size:13px;">Step #3</div></div>
+        </div>
+        <div class="mt-verdict" id="outVerdict">Scoring checklist...</div>
+      </div>
+    </section>
+
+    <section id="mtSanctuaryStrip"></section>
+    <section id="mtCartridgeBox"></section>
+    <div class="mt-footer-links"><a href="/tools/">← All 10 Free Solnik Micro-Tools</a> · <a href="/my_home.html">MY PROVADIA Sanctuary</a></div>
+  </main>
+  <noscript><p style="padding:20px;color:#eef6ff;background:#080f1d;">PROVADIA Executor Estate Checklist: first-30-days probate readiness checklist for executors.</p></noscript>
+
+  <script type="module">
+    import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
+    let lastSnap = {};
+    function compute() {
+      const boxes = Array.from(document.querySelectorAll('#estateChecks input[type="checkbox"]'));
+      const done = boxes.filter((b) => b.checked);
+      const pending = boxes.filter((b) => !b.checked);
+      const pct = Math.round((done.length / boxes.length) * 100);
+      const nextStep = pending[0]?.getAttribute('data-step') || 'All 8 first-30-day milestones complete!';
+
+      document.getElementById('outDone').textContent = `${done.length} / ${boxes.length}`;
+      document.getElementById('outPct').textContent = `${pct}%`;
+      document.getElementById('outRem').textContent = String(pending.length);
+      document.getElementById('outNext').textContent = pending.length ? nextStep.slice(0, 34) : 'COMPLETE';
+      document.getElementById('outVerdict').textContent = pending.length
+        ? `Next recommended action: ${nextStep}. Save your checklist progress inside your Personal PROVADIA Sanctuary so nothing slips during probate.`
+        : 'All 8 first-30-day organizational milestones checked. Keep receipts and court filings together in your full Executor Estate Ledger cartridge.';
+
+      lastSnap = {
+        summary: `Executor Estate Checklist ${done.length}/${boxes.length} (${pct}%)`,
+        inputs: { completedSteps: done.map((b) => b.getAttribute('data-step')) },
+        outputs: { completed: done.length, total: boxes.length, pct, nextStep },
+      };
+    }
+    document.querySelectorAll('input').forEach((el) => el.addEventListener('change', compute));
+    compute();
+    mountMicrotoolShell({ slug: 'executor-estate-checklist', title: 'Executor Estate Checklist', getSnapshot: () => lastSnap });
+  </script>
+</body>
+</html>

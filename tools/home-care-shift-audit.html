@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <title>Home-Care Shift Audit — Free Caregiver Overtime &amp; Coverage Checker | PROVADIA Solnik Tools</title>
+  <meta name="description" content="Audit weekly home-care caregiver shifts, 40-hour overtime exposure, weekly payroll cost, and 24/7 coverage gaps instantly offline with zero sign-in wall." />
+  <link rel="canonical" href="https://provadiacoin.com/tools/home-care-shift-audit.html" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PROVADIA Home-Care Shift Audit","url":"https://provadiacoin.com/tools/home-care-shift-audit.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+  <main class="mt-wrap">
+    <section class="mt-hero">
+      <div>
+        <div class="mt-kicker">SOLNIK MICRO-TOOL 02 · CAREGIVING &amp; HEALTH</div>
+        <h1 class="mt-h1">Home-Care Shift Audit</h1>
+        <p class="mt-sub">Check caregiver weekly hours, automatic 1.5x overtime exposure, weekly payroll total, and coverage gaps across your family or agency schedule.</p>
+      </div>
+      <div class="mt-badges"><span class="mt-pill">FREE · ZERO WALL</span><span class="mt-pill is-cyan">OFFLINE 3s</span></div>
+    </section>
+
+    <section class="mt-grid">
+      <div class="mt-card">
+        <div class="mt-card-title">Schedule Inputs</div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Required Coverage Hours / Week</span><input class="mt-input" id="reqHrs" type="number" min="1" max="168" value="84" /></label>
+          <label class="mt-field"><span class="mt-label">Caregivers Assigned</span><input class="mt-input" id="staffCnt" type="number" min="1" max="20" value="2" /></label>
+        </div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Base Hourly Rate ($/hr)</span><input class="mt-input" id="baseRate" type="number" min="1" step="0.5" value="28" /></label>
+          <label class="mt-field"><span class="mt-label">Overtime Threshold (hrs/wk)</span><input class="mt-input" id="otThresh" type="number" min="20" max="60" value="40" /></label>
+        </div>
+      </div>
+
+      <div class="mt-card is-gold">
+        <div class="mt-card-title">Instant Shift &amp; Payroll Audit</div>
+        <div class="mt-kpi-row">
+          <div class="mt-kpi"><div class="mt-kpi-k">Avg Hrs / Caregiver</div><div class="mt-kpi-v" id="outAvg">42.0 h</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Total Overtime Hrs</div><div class="mt-kpi-v is-amber" id="outOt">4.0 h</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Weekly Payroll Est.</div><div class="mt-kpi-v is-gold" id="outPay">$2,408</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Optimal Staff Count</div><div class="mt-kpi-v is-emerald" id="outOpt">3</div></div>
+        </div>
+        <div class="mt-verdict" id="outVerdict">Calculating schedule...</div>
+      </div>
+    </section>
+
+    <section id="mtSanctuaryStrip"></section>
+    <section id="mtCartridgeBox"></section>
+    <div class="mt-footer-links"><a href="/tools/">← All 10 Free Solnik Micro-Tools</a> · <a href="/my_home.html">MY PROVADIA Sanctuary</a></div>
+  </main>
+  <noscript><p style="padding:20px;color:#eef6ff;background:#080f1d;">PROVADIA Home-Care Shift Audit: calculate caregiver weekly overtime hours, payroll exposure, and ideal staffing count offline.</p></noscript>
+
+  <script type="module">
+    import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
+    let lastSnap = {};
+    function compute() {
+      const req = Math.max(1, Number(document.getElementById('reqHrs').value) || 0);
+      const staff = Math.max(1, Number(document.getElementById('staffCnt').value) || 1);
+      const rate = Math.max(1, Number(document.getElementById('baseRate').value) || 0);
+      const thresh = Math.max(1, Number(document.getElementById('otThresh').value) || 40);
+
+      const avg = req / staff;
+      const otPerStaff = Math.max(0, avg - thresh);
+      const totalOt = otPerStaff * staff;
+      const regHrs = req - totalOt;
+      const pay = regHrs * rate + totalOt * rate * 1.5;
+      const otPremium = totalOt * rate * 0.5;
+      const optStaff = Math.ceil(req / thresh);
+
+      document.getElementById('outAvg').textContent = `${avg.toFixed(1)} h`;
+      document.getElementById('outOt').textContent = `${totalOt.toFixed(1)} h`;
+      document.getElementById('outPay').textContent = `$${Math.round(pay).toLocaleString()}`;
+      document.getElementById('outOpt').textContent = String(optStaff);
+      document.getElementById('outVerdict').textContent = totalOt > 0
+        ? `Overtime alert: ${totalOt.toFixed(1)} OT hrs/wk adding $${Math.round(otPremium).toLocaleString()}/wk ($${Math.round(otPremium * 52).toLocaleString()}/yr) in 1.5x premium. Adding ${optStaff - staff} relief caregiver(s) eliminates overtime.`
+        : `Balanced schedule: ${avg.toFixed(1)} hrs per caregiver stays within the ${thresh}-hour threshold with $0 overtime premium.`;
+
+      lastSnap = {
+        summary: `Home-Care ${req}h/wk · ${staff} staff · ${totalOt.toFixed(1)}h OT · $${Math.round(pay).toLocaleString()}/wk`,
+        inputs: { req, staff, rate, thresh },
+        outputs: { avg: Number(avg.toFixed(1)), totalOt: Number(totalOt.toFixed(1)), pay: Math.round(pay), optStaff },
+      };
+    }
+    document.querySelectorAll('input').forEach((el) => el.addEventListener('input', compute));
+    compute();
+    mountMicrotoolShell({ slug: 'home-care-shift-audit', title: 'Home-Care Shift Audit', getSnapshot: () => lastSnap });
+  </script>
+</body>
+</html>

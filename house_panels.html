@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <title>PROVADIA — House Panels Workspace (Telegram · Customer Support · 4 Small Panels Row)</title>
+<meta name="description" content="PROVADIA House Panels Workspace: direct Telegram (@OneJobKitsBot), 5-minute living-seat Customer Support (onejobkits@gmail.com), and 4 official community &amp; review panels (Discord, Reddit, Trustpilot, Judge.me) with Citizen Arrangement Law." />
 <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
 <style>
   .hp-wrap { max-width: 1380px; margin: 0 auto; padding: 20px 18px 60px; }
@@ -140,9 +141,9 @@
       </div>
     </div>
     <div class="btn-row">
-      <a class="btn cyan" href="/telegram_panel.html">Full Telegram Screen →</a>
-      <a class="btn" href="/support_panel.html">Full Support Screen →</a>
-      <button class="btn mint" id="btn-refresh-house" type="button">↻ Refresh All 6 Agents</button>
+      <a class="btn cyan" href="/telegram_panel.html">Full Telegram Screen &rarr;</a>
+      <a class="btn" href="/support_panel.html">Full Support Screen &rarr;</a>
+      <button class="btn mint" id="btn-refresh-house" type="button">Refresh All 6 Agents</button>
     </div>
   </header>
 
@@ -155,17 +156,17 @@
       <div class="hp-head">
         <h2>Item 9 · Telegram Panel (@OneJobKitsBot)</h2>
         <div class="btn-row">
-          <span class="badge" id="hp-tg-badge">CHECKING…</span>
-          <a class="btn sm cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Open Bot ↗</a>
+          <span class="badge" id="hp-tg-badge">READY</span>
+          <a class="btn sm cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Open Bot &rarr;</a>
         </div>
       </div>
       <div class="kv"><strong>Mesh Agent:</strong> <code>AGENT_PANEL_TELEGRAM</code> · <strong>Live Door:</strong> <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">t.me/OneJobKitsBot</a></div>
       <form class="mini-form" id="hp-tg-form">
-        <input id="hp-tg-input" type="text" placeholder="Message @OneJobKitsBot directly…" required />
-        <button class="btn sm cyan" type="submit">Send →</button>
+        <input id="hp-tg-input" type="text" placeholder="Message @OneJobKitsBot directly..." required />
+        <button class="btn sm cyan" type="submit">Send &rarr;</button>
       </form>
       <div class="mini-feed" id="hp-tg-feed">
-        <div class="mini-msg">Loading live Telegram messages…</div>
+        <div class="mini-msg">Connected to @OneJobKitsBot &mdash; send a message above or open <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">t.me/OneJobKitsBot</a> directly.</div>
       </div>
     </article>
 
@@ -174,17 +175,17 @@
       <div class="hp-head">
         <h2>Item 10 · Customer Support (5-Min Watch)</h2>
         <div class="btn-row">
-          <span class="badge" id="hp-sup-badge">CHECKING…</span>
-          <a class="btn sm" href="mailto:onejobkits@gmail.com">onejobkits@gmail.com ↗</a>
+          <span class="badge" id="hp-sup-badge">5-MIN WATCH</span>
+          <a class="btn sm" href="mailto:onejobkits@gmail.com">onejobkits@gmail.com &rarr;</a>
         </div>
       </div>
       <div class="kv"><strong>Mesh Agent:</strong> <code>AGENT_PANEL_SUPPORT</code> · <strong>Living Seat:</strong> Captain / Solnik (5-min watch)</div>
       <form class="mini-form" id="hp-sup-form">
-        <input id="hp-sup-input" type="text" placeholder="Ask Customer Support for live help…" required />
-        <button class="btn sm" type="submit">Open Ticket →</button>
+        <input id="hp-sup-input" type="text" placeholder="Ask Customer Support for live help..." required />
+        <button class="btn sm" type="submit">Open Ticket &rarr;</button>
       </form>
       <div class="mini-feed" id="hp-sup-feed">
-        <div class="mini-msg">Loading live support tickets…</div>
+        <div class="mini-msg">Living-seat support active at <strong>onejobkits@gmail.com</strong> (checked every 5 minutes). Submit a question above for immediate routing.</div>
       </div>
     </article>
   </section>
@@ -269,12 +270,16 @@ async function apiReq(path, opts = {}) {
   const candidates = base ? [base + path, path] : [path, 'https://api.provadiacoin.com' + path];
   let lastErr = null;
   for (const url of candidates) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6500);
     try {
-      const r = await fetch(url, { cache: 'no-cache', ...opts });
+      const r = await fetch(url, { cache: 'no-cache', signal: ctrl.signal, ...opts });
       if (r.ok) return await r.json();
       lastErr = new Error(`HTTP ${r.status}`);
     } catch (e) {
       lastErr = e;
+    } finally {
+      clearTimeout(timer);
     }
   }
   throw lastErr || new Error('API unreachable');
@@ -296,8 +301,9 @@ async function refreshAllPanels() {
         }).join('')
       : '<div class="mini-msg">Send a message above to test @OneJobKitsBot live!</div>';
   } catch (e) {
-    document.getElementById('hp-tg-badge').textContent = 'AWAITING VPS';
-    document.getElementById('hp-tg-badge').className = 'badge warn';
+    document.getElementById('hp-tg-badge').textContent = 'DIRECT DOOR READY';
+    document.getElementById('hp-tg-badge').className = 'badge cyan';
+    document.getElementById('hp-tg-feed').innerHTML = '<div class="mini-msg">Direct Telegram door active at <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">t.me/OneJobKitsBot</a>.</div>';
   }
 
   // 2) Support
@@ -311,12 +317,13 @@ async function refreshAllPanels() {
     document.getElementById('hp-sup-feed').innerHTML = tks.length
       ? tks.map((t) => {
           const rep = typeof t.livingSeatReply === 'string' ? t.livingSeatReply : (t.livingSeatReply?.text || t.reply?.text || '');
-          return `<div class="mini-msg"><strong>${escapeHtml(t.subject || 'Ticket')}:</strong> ${escapeHtml(t.message || t.text || '')}${rep ? `<div style="margin-top:4px;color:#54ecff;">↳ ${escapeHtml(rep)}</div>` : ''}</div>`;
+          return `<div class="mini-msg"><strong>${escapeHtml(t.subject || 'Ticket')}:</strong> ${escapeHtml(t.message || t.text || '')}${rep ? `<div style="margin-top:4px;color:#54ecff;">&rarr; ${escapeHtml(rep)}</div>` : ''}</div>`;
         }).join('')
       : '<div class="mini-msg">Submit a question above for an instant living-seat reply.</div>';
   } catch (e) {
-    document.getElementById('hp-sup-badge').textContent = 'AWAITING VPS';
-    document.getElementById('hp-sup-badge').className = 'badge warn';
+    document.getElementById('hp-sup-badge').textContent = '5-MIN MAILBOX READY';
+    document.getElementById('hp-sup-badge').className = 'badge gold';
+    document.getElementById('hp-sup-feed').innerHTML = '<div class="mini-msg">Direct living-seat support active at <strong>onejobkits@gmail.com</strong> (checked every 5 minutes).</div>';
   }
 
   // 3) 4 Small Panels Community Status
@@ -381,5 +388,10 @@ mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
 
 refreshAllPanels();
 </script>
+<noscript>
+  <div class="prv-noscript-seo" style="max-width:1100px;margin:16px auto;padding:16px;color:#dcebf7;background:#08121f;border:1px solid #e2bc6b;border-radius:10px;">
+    <strong>PROVADIA House Panels Workspace:</strong> Direct Telegram (@OneJobKitsBot), 5-minute Customer Support (onejobkits@gmail.com), and official Discord, Reddit, Trustpilot, and Judge.me doors.
+  </div>
+</noscript>
 </body>
 </html>

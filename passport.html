@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#030710" />
+  <meta name="description" content="PROVADIA Civilization Passport — Auto-issued free on first sign-in. Private, citizen-controlled, never sold. Earned reputation, Solnik MCR-0150 relationships, Sovereign Living Cartridges, and gasless Chain 777111 Craft Seals." />
+  <meta property="og:title" content="PROVADIA — Civilization Passport" />
+  <meta property="og:description" content="Private, citizen-controlled Civilization Passport with earned reputation, Solnik MCR-0150 memory, Sovereign Living Cartridges, and gasless Chain 777111 Proof-of-Craft receipts." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <title>PROVADIA — Civilization Passport (Private · Free · Earned Never Bought)</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "PROVADIA Civilization Passport",
+    "description": "Citizen-controlled Civilization Passport recording Identity, Earned Reputation, Agent Relationships, Sovereign Living Cartridge Ownership, Saved Micro-Tool Work, and Chain 777111 Gasless Craft Seals.",
+    "url": "https://provadiacoin.com/passport.html"
+  }
+  </script>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+  <style>
+    :root {
+      --pp-bg: #030710;
+      --pp-gold: #ecc46a;
+      --pp-cyan: #54e8ff;
+      --pp-emerald: #4cf0b4;
+      --pp-ink: #eef6ff;
+      --pp-muted: #98b4d2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 20% 10%, rgba(22, 52, 92, 0.34), #030710 62%);
+      color: var(--pp-ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    #provadia-screens-nav-root {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .pp-wrap {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 20px 22px 42px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .pp-hero {
+      border-radius: 20px;
+      padding: 20px 24px;
+      background: linear-gradient(160deg, rgba(10, 20, 38, 0.94), rgba(4, 9, 18, 0.96));
+      border: 1px solid rgba(236, 196, 106, 0.44);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pp-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .pp-coin {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(236, 196, 106, 0.72);
+      box-shadow: 0 0 22px rgba(236, 196, 106, 0.32);
+      flex-shrink: 0;
+    }
+    .pp-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pp-gold);
+    }
+    .pp-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+    .pp-sub {
+      font-size: 12.5px;
+      color: var(--pp-muted);
+      margin-top: 4px;
+    }
+    .pp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pp-card {
+      border-radius: 18px;
+      background: linear-gradient(170deg, rgba(8, 16, 32, 0.94), rgba(4, 8, 16, 0.96));
+      border: 1px solid rgba(84, 232, 255, 0.30);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.56);
+    }
+    .pp-card.is-gold {
+      border-color: rgba(236, 196, 106, 0.44);
+    }
+    .pp-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(84, 232, 255, 0.16);
+      padding-bottom: 10px;
+    }
+    .pp-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pp-gold);
+    }
+    .pp-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(84, 232, 255, 0.40);
+      background: rgba(84, 232, 255, 0.10);
+      color: var(--pp-cyan);
+      white-space: nowrap;
+    }
+    .pp-pill.is-gold {
+      border-color: rgba(236, 196, 106, 0.54);
+      background: rgba(236, 196, 106, 0.14);
+      color: #ffe8a8;
+    }
+    .pp-pill.is-emerald {
+      border-color: rgba(76, 240, 180, 0.50);
+      background: rgba(76, 240, 180, 0.12);
+      color: var(--pp-emerald);
+    }
+    .pp-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pp-field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .pp-label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--pp-muted);
+    }
+    .pp-input, .pp-select {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(84, 232, 255, 0.34);
+      background: rgba(3, 8, 16, 0.92);
+      color: #fff;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .pp-input:focus, .pp-select:focus { border-color: var(--pp-cyan); }
+    .pp-btn {
+      appearance: none;
+      border: 1px solid rgba(84, 232, 255, 0.38);
+      background: rgba(12, 24, 44, 0.88);
+      color: #eaf5ff;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pp-btn:hover { border-color: var(--pp-cyan); }
+    .pp-btn.is-gold {
+      border-color: rgba(236, 196, 106, 0.62);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.26), rgba(18, 34, 60, 0.94));
+      color: #fff5d8;
+    }
+    .pp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .pp-item {
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(84, 232, 255, 0.18);
+      background: rgba(5, 11, 22, 0.84);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pp-item-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pp-muted {
+      font-size: 11.5px;
+      color: var(--pp-muted);
+      line-height: 1.45;
+    }
+    .pp-status {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: var(--pp-emerald);
+      min-height: 16px;
+    }
+    @media (min-width: 2400px) {
+      .pp-wrap { max-width: 3200px; padding: 32px 40px 60px; gap: 26px; }
+      .pp-title { font-size: 32px; }
+      .pp-card-title { font-size: 18px; }
+      .pp-muted, .pp-item-title, .pp-btn, .pp-input, .pp-select { font-size: 16px; }
+    }
+    @media (max-width: 960px) {
+      .pp-grid, .pp-field-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+
+  <main class="pp-wrap">
+    <section class="pp-hero" data-arrange-panel="passport-hero" aria-label="Civilization Passport Header">
+      <div class="pp-brand">
+        <img class="pp-coin" src="/icons/provadia-coin-512.png" alt="PROVADIA Coin Logo" />
+        <div>
+          <div class="pp-kicker">DEEPSEEK CIVILIZATION PASSPORT · PROVADIA v19.0</div>
+          <h1 class="pp-title" id="ppCitizenHeading">Civilization Passport</h1>
+          <div class="pp-sub">Auto-issued FREE on first sign-in · Private &amp; citizen-controlled · Never sold · Reputation is earned, never bought.</div>
+        </div>
+      </div>
+      <div class="pp-row">
+        <span class="pp-pill is-emerald" id="ppSourceBadge">SYNCING PASSPORT</span>
+        <span class="pp-pill is-gold" id="ppHomeBadge">HOME: WA13 FREE</span>
+        <a class="pp-btn is-gold" href="/my_home.html">Return to MY PROVADIA Home →</a>
+      </div>
+    </section>
+
+    <div class="pp-grid">
+      <!-- 1. IDENTITY & AVATAR -->
+      <section class="pp-card is-gold" data-arrange-panel="passport-identity" aria-label="Citizen Identity">
+        <div class="pp-card-head">
+          <span class="pp-card-title">1 · Identity &amp; Citizen Avatar</span>
+          <span class="pp-pill is-emerald">PRIVATE · NEVER SOLD</span>
+        </div>
+        <div class="pp-field-grid">
+          <label class="pp-label">
+            <span>Display Name</span>
+            <input type="text" id="ppNameInput" class="pp-input" placeholder="Citizen display name" />
+          </label>
+          <label class="pp-label">
+            <span>Citizen ID</span>
+            <input type="text" id="ppIdReadout" class="pp-input" readonly />
+          </label>
+          <label class="pp-label">
+            <span>Pre-Sculpted Avatar Style (Free)</span>
+            <select id="ppAvatarSelect" class="pp-select">
+              <option value="Atlantean Navigator (Orichalcum & Sapphire)">Atlantean Navigator (Orichalcum &amp; Sapphire)</option>
+              <option value="Aurelia Architect (Sunstone & Gold)">Aurelia Architect (Sunstone &amp; Gold)</option>
+              <option value="Solnitsata Archivist (Obsidian & Bronze)">Solnitsata Archivist (Obsidian &amp; Bronze)</option>
+              <option value="W15 Observatory Steward (Cyan & Marble)">W15 Observatory Steward (Cyan &amp; Marble)</option>
+            </select>
+          </label>
+          <label class="pp-label">
+            <span>Personal Home Sanctuary</span>
+            <input type="text" id="ppHomeReadout" class="pp-input" value="WA13 Sky-Sanctuary (Free)" readonly />
+          </label>
+        </div>
+        <div class="pp-row">
+          <button type="button" class="pp-btn is-gold" id="btnSaveIdentity">Save Identity to Passport</button>
+          <span class="pp-status" id="ppIdentityStatus"></span>
+        </div>
+      </section>
+
+      <!-- 2. REPUTATION (EARNED NEVER BOUGHT) -->
+      <section class="pp-card" data-arrange-panel="passport-reputation" aria-label="Earned Reputation">
+        <div class="pp-card-head">
+          <span class="pp-card-title">2 · Reputation (Earned, Never Bought)</span>
+          <span class="pp-pill is-gold" id="ppStandingPill">GOOD STANDING</span>
+        </div>
+        <div class="pp-row" id="ppRepMetrics"></div>
+        <div class="pp-list" id="ppCertList"></div>
+      </section>
+
+      <!-- 3. RELATIONSHIPS & MEMORY -->
+      <section class="pp-card" data-arrange-panel="passport-relationships" aria-label="Agent Relationships">
+        <div class="pp-card-head">
+          <span class="pp-card-title">3 · Relationships (Agents Who Remember You)</span>
+          <span class="pp-pill">CONSENT-FIRST</span>
+        </div>
+        <div class="pp-list" id="ppRelList"></div>
+        <div class="pp-muted" id="ppExploredSummary">Explored districts &amp; strata sync automatically with The Eye of Eternity.</div>
+      </section>
+
+      <!-- 4. OWNERSHIP & CHAIN 777111 GASLESS CRAFT SEALS -->
+      <section class="pp-card is-gold" data-arrange-panel="passport-ownership" aria-label="Ownership and Craft Seals">
+        <div class="pp-card-head">
+          <span class="pp-card-title">4 · Ownership &amp; Chain 777111 Craft Seals</span>
+          <span class="pp-pill is-emerald">$0 GAS · PROOF-OF-CRAFT</span>
+        </div>
+        <div class="pp-list" id="ppOwnList"></div>
+        <div class="pp-row">
+          <button type="button" class="pp-btn is-gold" id="btnMintCraftSeal">Stamp Gasless Proof-of-Craft Receipt ($0 Gas)</button>
+          <a class="pp-btn" href="/contracts_22.html">Verify on Chain 777111 →</a>
+        </div>
+        <div class="pp-status" id="ppCraftStatus"></div>
+      </section>
+
+      <!-- 5. SAVED MICRO-TOOL WORK -->
+      <section class="pp-card" data-arrange-panel="passport-saved-tools" aria-label="Saved Micro-Tool Work">
+        <div class="pp-card-head">
+          <span class="pp-card-title">5 · Saved Work from Free Solnik Tools</span>
+          <a class="pp-btn" href="/tools/" style="padding:4px 9px;font-size:10.5px;">Open 10 Free Tools →</a>
+        </div>
+        <div class="pp-list" id="ppToolsList"></div>
+      </section>
+
+      <!-- 6. AGENT CHRONICLE -->
+      <section class="pp-card" data-arrange-panel="passport-chronicle" aria-label="Agent Chronicle">
+        <div class="pp-card-head">
+          <span class="pp-card-title">6 · Agent Chronicle</span>
+          <span class="pp-pill" id="ppChronicleCount">0 ENTRIES</span>
+        </div>
+        <div class="pp-list" id="ppChronicleList"></div>
+        <form id="ppChronicleForm" class="pp-row" style="flex-wrap:nowrap;">
+          <input type="text" id="ppChronicleInput" class="pp-input" placeholder="Record a milestone in your private Agent Chronicle..." />
+          <button type="submit" class="pp-btn is-gold">Log</button>
+        </form>
+      </section>
+    </div>
+
+    <noscript>
+      <section class="pp-card is-gold">
+        <h2>PROVADIA Civilization Passport (Static Summary)</h2>
+        <p>Every citizen of PROVADIA receives a free, private, citizen-controlled Civilization Passport on arrival. It stores your Identity, Free Pre-Sculpted Avatar, Earned Reputation (never bought), Solnik MCR-0150 Companion Relationships, Owned Sovereign Living Cartridges (.prv.html), Saved Work from the 10 Free Solnik Micro-Tools, and Gasless Chain 777111 Proof-of-Craft Receipts.</p>
+      </section>
+    </noscript>
+  </main>
+
+  <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+  <script type="module">
+    import {
+      loadPassport,
+      savePassport,
+      recordChronicle,
+      mintCraftReceipt,
+      fetchSaltMintStatus,
+    } from '/js/provadia_passport_client_v19.mjs';
+
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    let passport = null;
+
+    function renderPassport(p) {
+      passport = p;
+      document.getElementById('ppCitizenHeading').textContent = `Civilization Passport — ${p.identity?.name || p.citizenId}`;
+      document.getElementById('ppSourceBadge').textContent = p.source || 'LIVE_PASSPORT';
+      document.getElementById('ppHomeBadge').textContent = `HOME: ${p.identity?.homeId || 'WA13'} (FREE)`;
+      document.getElementById('ppNameInput').value = p.identity?.name || '';
+      document.getElementById('ppIdReadout').value = p.citizenId || '';
+      document.getElementById('ppAvatarSelect').value = p.identity?.avatarStyle || 'Atlantean Navigator (Orichalcum & Sapphire)';
+      document.getElementById('ppStandingPill').textContent = p.reputation?.standing || 'CITIZEN_IN_GOOD_STANDING';
+
+      document.getElementById('ppRepMetrics').innerHTML = `
+        <span class="pp-pill is-emerald">Quests Completed: ${Number(p.reputation?.completedQuests || 0)}</span>
+        <span class="pp-pill">Certifications: ${(p.reputation?.certifications || []).length}</span>
+        <span class="pp-pill is-gold">Rule: EARNED NEVER BOUGHT</span>
+      `;
+
+      const certs = [...(p.reputation?.certifications || []), ...(p.reputation?.contributions || [])];
+      document.getElementById('ppCertList').innerHTML = certs.length
+        ? certs.map((c) => `<div class="pp-item"><div class="pp-item-title">${esc(c)}</div></div>`).join('')
+        : '<div class="pp-muted">Complete quests in W15 or save tool work to build earned reputation.</div>';
+
+      const rels = p.relationships || [];
+      document.getElementById('ppRelList').innerHTML = rels
+        .map(
+          (r) => `<div class="pp-item">
+            <div class="pp-item-title"><span>${esc(r.name || r.agentId)}</span><span class="pp-pill">${esc(r.agentId || 'AGENT')}</span></div>
+            <div class="pp-muted">${esc(r.role || '')} — ${esc(r.remembers || '')}</div>
+          </div>`
+        )
+        .join('');
+
+      const explored = p.exploredPlaces || [];
+      document.getElementById('ppExploredSummary').textContent =
+        `Explored in PROVADIA (${explored.length}): ${explored.join(' · ')}`;
+
+      const owns = p.ownership || [];
+      document.getElementById('ppOwnList').innerHTML = owns
+        .map(
+          (o) => `<div class="pp-item">
+            <div class="pp-item-title">
+              <span>${esc(o.title || o.itemId)}</span>
+              <span class="pp-pill is-gold">${esc(o.craftSeal || o.kind || 'OWNED')}</span>
+            </div>
+            <div class="pp-muted">Kind: ${esc(o.kind || 'ENTITLEMENT')} · ID: ${esc(o.itemId || '')}</div>
+          </div>`
+        )
+        .join('');
+
+      const tools = p.savedTools || [];
+      document.getElementById('ppToolsList').innerHTML = tools.length
+        ? tools
+            .map(
+              (t) => `<div class="pp-item">
+                <div class="pp-item-title"><span>${esc(t.title || t.toolId)}</span><span class="pp-pill is-emerald">${esc(t.toolId || 'TOOL')}</span></div>
+                <div class="pp-muted">${esc(t.summary || 'Saved calculation snapshot')}</div>
+              </div>`
+            )
+            .join('')
+        : '<div class="pp-muted">No micro-tool calculations saved yet. Try any of the 10 free instant-load Solnik tools in /tools/ and click "Save Your Work Free Inside Your Personal PROVADIA Sanctuary".</div>';
+
+      const chron = p.chronicle || [];
+      document.getElementById('ppChronicleCount').textContent = `${chron.length} ENTRIES`;
+      document.getElementById('ppChronicleList').innerHTML = chron
+        .map(
+          (c) => `<div class="pp-item">
+            <div class="pp-item-title"><span>${esc(c.title || 'Milestone')}</span><span class="pp-pill">${esc(c.actor || 'CITIZEN')}</span></div>
+            <div class="pp-muted">${esc(c.detail || '')}</div>
+          </div>`
+        )
+        .join('');
+    }
+
+    document.getElementById('btnSaveIdentity').addEventListener('click', async () => {
+      const name = document.getElementById('ppNameInput').value.trim();
+      const avatarStyle = document.getElementById('ppAvatarSelect').value;
+      const updated = await savePassport({ identity: { name, avatarStyle } });
+      renderPassport(updated);
+      document.getElementById('ppIdentityStatus').textContent = 'Identity & avatar style saved privately to your Passport.';
+    });
+
+    document.getElementById('btnMintCraftSeal').addEventListener('click', async () => {
+      const statusEl = document.getElementById('ppCraftStatus');
+      statusEl.textContent = 'Stamping gasless Chain 777111 Proof-of-Craft receipt ($0 gas)...';
+      const res = await mintCraftReceipt({
+        kind: 'PASSPORT_SEAL',
+        subject: `Civilization Passport Craft Seal — ${passport?.identity?.name || passport?.citizenId}`,
+      });
+      const rec = res?.receipt || {};
+      statusEl.textContent = `Stamped ${rec.receiptId || 'PROOF-OF-CRAFT'} on Chain 777111 ($0 user gas).`;
+      const updated = await recordChronicle({
+        actor: 'Salt-Mint Ledger (Chain 777111)',
+        title: `Gasless Proof-of-Craft Stamped (${rec.receiptId || 'POC-777111'})`,
+        detail: 'Zero user gas. Anchored to Chain 777111 block head.',
+      });
+      renderPassport(updated);
+    });
+
+    document.getElementById('ppChronicleForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('ppChronicleInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      const updated = await recordChronicle({
+        actor: passport?.identity?.name || 'Citizen',
+        title: 'Citizen Chronicle Note',
+        detail: txt,
+      });
+      renderPassport(updated);
+    });
+
+    const initial = await loadPassport();
+    renderPassport(initial);
+    fetchSaltMintStatus().then((sm) => {
+      if (sm && typeof sm.receiptCount === 'number') {
+        document.getElementById('ppCraftStatus').textContent =
+          `Salt-Mint Ledger live on Chain 777111 · ${sm.receiptCount} gasless Proof-of-Craft receipts · 15% Mint Discount active.`;
+      }
+    });
+  </script>
+</body>
+</html>

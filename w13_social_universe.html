@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>PROVADIA · World 13 Aurelia — Eye of Eternity × Social Media Universe (v2.0.0-candidate)</title>
+<meta name="description" content="PROVADIA World 13 (Aurelia): Living 6-Strata Eye of Eternity observatory on Aurelia's central podium with 7 Jarvis social hologram cards (TikTok, YouTube, Instagram, Snapchat, Pinterest, Facebook, X), Citizen Direct posting with zero house gate, honest ABSENT tiers, Solnik Inside (MCR-0150), and Civilization Passport integration."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PROVADIA World 13 Aurelia — Eye of Eternity x Social Media Universe","url":"https://provadiacoin.com/w13_social_universe.html","applicationCategory":"SocialNetworkingApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
@@ -295,6 +297,7 @@
   </div>
 
   <div class="hudGroup">
+    <a class="hudBtn" id="w13PassportBadge" href="/passport.html" style="text-decoration:none;border-color:rgba(52,211,153,0.65);color:#a7f3d0;" title="Civilization Passport (Free Citizen Identity)">Passport: Connecting...</a>
     <button type="button" class="hudBtn goldBtn" id="unifiedSignInBtn">Unified Citizen Sign-In (All 7)</button>
     <button type="button" class="hudBtn" id="filmSolnikAllBtn" title="Carry Founder's Globe Film + Solnik MCR-0150 Reactions onto all 7 cards">Film · Solnik (7)</button>
     <button type="button" class="hudBtn" id="toggleDeckVisBtn">Hide/Show Cards</button>
@@ -4350,7 +4353,7 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
         + '    <button type="button" class="miniIconBtn" data-act="zout" data-pid="' + spec.id + '" title="Zoom Out">−</button>'
         + '    <button type="button" class="miniIconBtn" data-act="zin" data-pid="' + spec.id + '" title="Zoom In">+</button>'
         + '    <button type="button" class="miniIconBtn" data-act="focus" data-pid="' + spec.id + '" title="Focus Stage">⤢</button>'
-        + '    <button type="button" class="miniIconBtn" data-act="min" data-pid="' + spec.id + '" title="Minimize">' + (cardState.minimized ? "▢" : "_") + '</button>'
+        + '    <button type="button" class="miniIconBtn" data-act="min" data-pid="' + spec.id + '" title="Minimize">' + (cardState.minimized ? "+" : "_") + '</button>'
         + '  </div>'
         + '</div>';
 
@@ -5028,6 +5031,37 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
   } catch (_) {
     // Graceful fallback while arrangement module loads
   }
+  // Connect Civilization Passport v19.0 (read-only hydration + citizen handle sync)
+  (async () => {
+    const badge = document.getElementById('w13PassportBadge');
+    try {
+      const apiParam = new URLSearchParams(window.location.search).get('api');
+      const apiBase = apiParam ? apiParam.replace(/\/+$/, '') : (window.location.hostname === 'provadiacoin.com' ? 'https://api.provadiacoin.com' : '');
+      const cid = window.localStorage.getItem('provadia_citizen_id') || 'citizen_elena';
+      const r = await fetch(`${apiBase}/api/passport?citizenId=${encodeURIComponent(cid)}`);
+      const j = await r.json();
+      const p = j && (j.passport || j);
+      const name = p?.identity?.name || p?.citizenName || cid;
+      if (badge) badge.textContent = `Passport: ${name} · Direct Post ON`;
+      const handleInput = document.getElementById('citizenHandleInput');
+      if (handleInput && !handleInput.value) handleInput.value = name;
+    } catch (_) {
+      if (badge) badge.textContent = 'Passport · Direct Post ON';
+    }
+  })();
 </script>
+<noscript>
+  <section style="max-width:960px;margin:24px auto;padding:20px;background:#0a1628;color:#eef6ff;border:1px solid #00f0ff;border-radius:12px;font-family:system-ui,sans-serif;">
+    <h1>PROVADIA World 13 · Aurelia — Eye of Eternity × Social Media Universe</h1>
+    <p>World 13 replaces the old static golden dome on Aurelia's central podium with the living 6-strata Eye of Eternity observatory and 7 floating Jarvis social hologram cards: TikTok, YouTube, Instagram, Snapchat, Pinterest, Facebook, and X.</p>
+    <ul>
+      <li><strong>Citizen Direct Posting (File 244):</strong> Signed-in citizens post directly to their own accounts with zero house approval gate.</li>
+      <li><strong>Honest ABSENT Platform Tiers:</strong> Snapchat feed read stays honestly marked ABSENT (share-out only) and X metered API stays dormant at $0.00 unless the citizen supplies their own BYO key.</li>
+      <li><strong>House Voice Gate:</strong> Solnik (MCR-0150) and Film Agent house-voice publications pass through the strict 403 Owner-Approval Gate.</li>
+      <li><strong>Three Globe Duties:</strong> W13 Social Holograms, Real Earth (177 Natural Earth nations &amp; 6 layers), and PROVADIA 28/29 Worlds.</li>
+    </ul>
+    <p>Visit <a href="/my_home.html" style="color:#54ecff;">MY PROVADIA Home</a>, <a href="/passport.html" style="color:#54ecff;">Civilization Passport</a>, or <a href="/tools/" style="color:#54ecff;">Free Solnik Micro-Tools</a>.</p>
+  </section>
+</noscript>
 </body>
 </html>

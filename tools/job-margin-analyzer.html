@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <title>Job Margin Analyzer — Free Gross Margin &amp; Break-Even Calculator | PROVADIA</title>
+  <meta name="description" content="Compute true field job gross margin, overhead burden, net profit, and break-even quote price in 3 seconds offline with zero sign-in wall." />
+  <link rel="canonical" href="https://provadiacoin.com/tools/job-margin-analyzer.html" />
+  <link rel="icon" href="/favicon.ico" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PROVADIA Job Margin Analyzer","url":"https://provadiacoin.com/tools/job-margin-analyzer.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+  <main class="mt-wrap">
+    <section class="mt-hero">
+      <div>
+        <div class="mt-kicker">SOLNIK MICRO-TOOL 09 · SMALL BUSINESS</div>
+        <h1 class="mt-h1">Job Margin Analyzer</h1>
+        <p class="mt-sub">Check true gross margin, overhead burden, net profit, and safe minimum price before you sign a job quote.</p>
+      </div>
+      <div class="mt-badges"><span class="mt-pill">FREE · ZERO WALL</span><span class="mt-pill is-cyan">OFFLINE 3s</span></div>
+    </section>
+
+    <section class="mt-grid">
+      <div class="mt-card">
+        <div class="mt-card-title">Job Cost Inputs</div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Quoted Job Price ($)</span><input class="mt-input" id="jobPrice" type="number" min="1" step="100" value="4800" /></label>
+          <label class="mt-field"><span class="mt-label">Direct Materials ($)</span><input class="mt-input" id="jobMat" type="number" min="0" step="50" value="1450" /></label>
+        </div>
+        <div class="mt-row-2">
+          <label class="mt-field"><span class="mt-label">Direct Labor &amp; Crew ($)</span><input class="mt-input" id="jobLab" type="number" min="0" step="50" value="1600" /></label>
+          <label class="mt-field"><span class="mt-label">Overhead Burden (%)</span><input class="mt-input" id="jobOvh" type="number" min="0" max="60" step="1" value="15" /></label>
+        </div>
+      </div>
+
+      <div class="mt-card is-gold">
+        <div class="mt-card-title">Profitability Breakdown</div>
+        <div class="mt-kpi-row">
+          <div class="mt-kpi"><div class="mt-kpi-k">Gross Margin</div><div class="mt-kpi-v" id="outGm">36.5%</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Net Profit ($)</div><div class="mt-kpi-v is-emerald" id="outNet">$1,030</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Net Margin (%)</div><div class="mt-kpi-v is-gold" id="outNm">21.5%</div></div>
+          <div class="mt-kpi"><div class="mt-kpi-k">Break-Even Price</div><div class="mt-kpi-v is-amber" id="outBe">$3,588</div></div>
+        </div>
+        <div class="mt-verdict" id="outVerdict">Analyzing job margin...</div>
+      </div>
+    </section>
+
+    <section id="mtSanctuaryStrip"></section>
+    <section id="mtCartridgeBox"></section>
+    <div class="mt-footer-links"><a href="/tools/">← All 10 Free Solnik Micro-Tools</a> · <a href="/my_home.html">MY PROVADIA Sanctuary</a></div>
+  </main>
+  <noscript><p style="padding:20px;color:#eef6ff;background:#080f1d;">PROVADIA Job Margin Analyzer: compute gross margin, net profit, and break-even price for any field job offline.</p></noscript>
+
+  <script type="module">
+    import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
+    let lastSnap = {};
+    function compute() {
+      const price = Math.max(1, Number(document.getElementById('jobPrice').value) || 1);
+      const mat = Math.max(0, Number(document.getElementById('jobMat').value) || 0);
+      const lab = Math.max(0, Number(document.getElementById('jobLab').value) || 0);
+      const ovhPct = Math.max(0, Math.min(80, Number(document.getElementById('jobOvh').value) || 0));
+
+      const direct = mat + lab;
+      const gross = price - direct;
+      const gmPct = (gross / price) * 100;
+      const ovhCost = price * (ovhPct / 100);
+      const net = gross - ovhCost;
+      const nmPct = (net / price) * 100;
+      const be = direct / Math.max(0.05, 1 - ovhPct / 100);
+
+      document.getElementById('outGm').textContent = `${gmPct.toFixed(1)}%`;
+      const netEl = document.getElementById('outNet');
+      netEl.textContent = `$${Math.round(net).toLocaleString()}`;
+      netEl.className = `mt-kpi-v ${net >= 0 ? 'is-emerald' : 'is-rose'}`;
+      document.getElementById('outNm').textContent = `${nmPct.toFixed(1)}%`;
+      document.getElementById('outBe').textContent = `$${Math.round(be).toLocaleString()}`;
+      document.getElementById('outVerdict').textContent = nmPct >= 15
+        ? `Healthy job: ${nmPct.toFixed(1)}% net margin ($${Math.round(net).toLocaleString()} net profit after $${Math.round(ovhCost).toLocaleString()} overhead).`
+        : (net > 0
+          ? `Thin margin (${nmPct.toFixed(1)}%): one unexpected change order could erase profit. Raise quote above $${Math.round(direct / Math.max(0.05, 0.85 - ovhPct / 100)).toLocaleString()} for a 15% net target.`
+          : `Loss warning: current quote is $${Math.round(be - price).toLocaleString()} below break-even ($${Math.round(be).toLocaleString()}).`);
+
+      lastSnap = {
+        summary: `Job $${price.toLocaleString()} · Gross ${gmPct.toFixed(1)}% · Net ${nmPct.toFixed(1)}% ($${Math.round(net).toLocaleString()})`,
+        inputs: { price, mat, lab, ovhPct },
+        outputs: { gmPct: Number(gmPct.toFixed(1)), nmPct: Number(nmPct.toFixed(1)), net: Math.round(net), breakEven: Math.round(be) },
+      };
+    }
+    document.querySelectorAll('input').forEach((el) => el.addEventListener('input', compute));
+    compute();
+    mountMicrotoolShell({ slug: 'job-margin-analyzer', title: 'Job Margin Analyzer', getSnapshot: () => lastSnap });
+  </script>
+</body>
+</html>

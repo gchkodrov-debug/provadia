@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#04070d" />
+  <meta name="description" content="MY PROVADIA — Your free private WA13 3D Sky-Sanctuary overlooking the living Atlantis civilization, with Civilization Passport, pre-sculpted avatar, Solnik MCR-0150 companion, 4 living instruments, and offline Sovereign Living Cartridges." />
+  <meta property="og:title" content="MY PROVADIA — The Citizen's Home (WA13 Sky-Sanctuary)" />
+  <meta property="og:description" content="Free private 3D sanctuary, Civilization Passport, 4 TRELLIS/Blender living instruments, 5 offline Sovereign Living Cartridges (.prv.html), and 10 free Solnik micro-tools." />
   <link rel="icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
@@ -43,6 +46,7 @@
       height: 100vh;
       display: block;
       outline: none;
+      background: radial-gradient(circle at 50% 62%, #5a3a2a 0%, #24213e 48%, #0c1428 100%);
     }
 
     /* Pure 4K Cinema Mode (?cinema=1) hides general HUD chrome while allowing ACTIVATE drawer via API for Proof C */
@@ -168,11 +172,24 @@
     </div>
     <div class="nav-right">
       <span class="private-pill" id="homePrivacyBadge">PRIVATE · SINGLE-OWNER</span>
-      <a class="nav-link" href="/w15_agents.html">W15 Agents' City</a>
-      <a class="nav-link" href="/surfer.html">29 Living Tools</a>
-      <a class="nav-link nav-link-gold" id="linkWalkOutCity" href="/">← Walk Out to City</a>
+      <a class="nav-link" href="/passport.html">Passport</a>
+      <a class="nav-link" href="/tools/">10 Free Tools</a>
+      <a class="nav-link" href="/w15_agents.html">W15 Plaza</a>
+      <a class="nav-link nav-link-gold" id="linkWalkOutCity" href="/">Walk Out to City</a>
     </div>
   </header>
+
+  <noscript>
+    <main style="max-width:860px;margin:96px auto 40px;padding:24px;background:#0a1222;border:1px solid #ecc46a;border-radius:14px;color:#eef6ff;line-height:1.6;">
+      <h1>MY PROVADIA — The Citizen's Free Private 3D Home (WA13 Sky-Sanctuary)</h1>
+      <p>The engine is built, the core districts are live and walkable, and the wider 29-world civilization is in active construction. Inside your private WA13 Sanctuary you receive a free Civilization Passport, a free pre-sculpted Atlantean avatar, Solnik MCR-0150 standing beside you with an offline 3-second calculator, 4 living TRELLIS/Blender instruments, and your Study Shelf of 5 offline Sovereign Living Cartridges (.prv.html).</p>
+      <ul>
+        <li><strong>4 Live Districts:</strong> Harbor Entry (/), WA13 MY PROVADIA Home (/my_home.html), W13 Aurelia Eye + 7 Cards (/w13_social_universe.html), and W15 AI Agents' Plaza (/w15_agents.html).</li>
+        <li><strong>10 Free Instant Solnik Micro-Tools:</strong> <a href="/tools/" style="color:#54e8ff;">/tools/</a> — zero sign-in required.</li>
+        <li><strong>5 Offline Sovereign Living Cartridges:</strong> Contractor Job-Costing OS, Home Care Compliance OS, HOA Board Reserve OS, Childcare Licensing OS, and Executor Estate Binder OS.</li>
+      </ul>
+    </main>
+  </noscript>
 
   <script type="module">
     import * as THREE from 'three';
@@ -180,6 +197,7 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { createMyProvadiaHomeV16 } from '/world/my_provadia_home_v16.mjs';
     import { createMyProvadiaHomeHudV16 } from '/world/my_provadia_home_hud_v16.mjs';
+    import { mountFirstHourHomeV19 } from '/js/provadia_first_hour_home_v19.mjs';
 
     const params = new URLSearchParams(window.location.search);
     const isCinemaMode = params.get('cinema') === '1';
@@ -237,10 +255,18 @@
       onWalkOutToCity: handleWalkOutToCity,
     });
 
+    // Mount File 254 (v19.0) Grok's 8-Step First-Hour Path (Citizen Avatar, Solnik Companion, Study Shelf, 4 Live + 25 2027 Portals)
+    const firstHour = mountFirstHourHomeV19({
+      THREE,
+      homeApi: resolvedHome,
+      hudApi: hud,
+    });
+
     // Expose clean viewer bridge for automated verification & 4K filming
     window.PROVADIA_MY_HOME_VIEWER = {
       home: resolvedHome,
       hud,
+      firstHour,
       setCinemaMode: (flag) => {
         document.body.classList.toggle('cinema-mode', Boolean(flag));
       },
@@ -249,6 +275,7 @@
         timeOfDay: initialTod,
         homeState: resolvedHome && typeof resolvedHome.getState === 'function' ? resolvedHome.getState() : null,
         hudState: hud ? hud.getState() : null,
+        firstHourState: firstHour ? firstHour.getState() : null,
         videoTagCount: document.querySelectorAll('video').length,
       }),
     };
