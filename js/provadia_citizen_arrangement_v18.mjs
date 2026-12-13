@@ -85,6 +85,31 @@ function storageKey(citizenId, screenId) {
   return `provadia.citizenArrangement.v18.${citizenId}.${screenId}`;
 }
 
+function resolveApiBase() {
+  if (typeof window === 'undefined') return '';
+  try {
+    const q = new URLSearchParams(window.location.search).get('api');
+    if (q && /^https?:\/\//i.test(q.trim())) return q.trim().replace(/\/+$/, '');
+  } catch (_) {}
+  try {
+    const cfg = window.PROVADIA_SITE_CONFIG || window.__PROVADIA_API_BASE__;
+    if (typeof cfg === 'string' && /^https?:\/\//i.test(cfg)) return cfg.replace(/\/+$/, '');
+    if (cfg && typeof cfg.apiBase === 'string' && /^https?:\/\//i.test(cfg.apiBase)) {
+      return cfg.apiBase.replace(/\/+$/, '');
+    }
+    const host = String(window.location?.hostname || '').toLowerCase();
+    if (host === 'provadiacoin.com' || host.endsWith('.provadiacoin.com')) {
+      return 'https://api.provadiacoin.com';
+    }
+  } catch (_) {}
+  return '';
+}
+
+function arrangementApiUrl(query = '') {
+  const base = resolveApiBase();
+  return `${base}/api/citizen/arrangement${query}`;
+}
+
 function injectArrangementStyles() {
   if (stylesInjected || typeof document === 'undefined') return;
   stylesInjected = true;
@@ -532,10 +557,10 @@ export function initCitizenArrangementV18(opts = {}) {
     } catch (_) {}
     savedEl.textContent = 'Citizen Saved';
     try {
-      fetch('/api/citizen/arrangement', {
+      fetch(arrangementApiUrl(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Provadia-Player-Id': state.citizenId },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, screen: state.screenId }),
       }).catch(() => null);
     } catch (_) {}
     return payload;
@@ -551,7 +576,7 @@ export function initCitizenArrangementV18(opts = {}) {
 
     if (!loaded) {
       try {
-        const res = await fetch(`/api/citizen/arrangement?playerId=${encodeURIComponent(state.citizenId)}&screenId=${encodeURIComponent(state.screenId)}`, {
+        const res = await fetch(arrangementApiUrl(`?citizenId=${encodeURIComponent(state.citizenId)}&screen=${encodeURIComponent(state.screenId)}`), {
           cache: 'no-cache',
           headers: { 'X-Provadia-Player-Id': state.citizenId },
         });
@@ -591,7 +616,7 @@ export function initCitizenArrangementV18(opts = {}) {
     });
     savedEl.textContent = 'House Default';
     try {
-      fetch(`/api/citizen/arrangement?playerId=${encodeURIComponent(state.citizenId)}&screenId=${encodeURIComponent(state.screenId)}`, {
+      fetch(arrangementApiUrl(`?citizenId=${encodeURIComponent(state.citizenId)}&screen=${encodeURIComponent(state.screenId)}`), {
         method: 'DELETE',
         headers: { 'X-Provadia-Player-Id': state.citizenId },
       }).catch(() => null);
