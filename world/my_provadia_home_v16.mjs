@@ -568,14 +568,46 @@ function buildLivingCityBelow(THREE) {
   }
   cityGroup.add(miniAgentsIM);
 
-  // 5. 6 Distant Horizon Avatar Spires silhouetted against the golden sunset
-  const spireMat = new THREE.MeshStandardMaterial({ color: 0x48586c, roughness: 0.85, metalness: 0.10 });
+  // 5. 6 Softly Lit Stepped Atlantean Horizon Spires & Towers silhouetted against the sunset
+  const spireStoneMat = new THREE.MeshStandardMaterial({
+    color: 0x626b7e,
+    emissive: new THREE.Color(0x281e1a),
+    emissiveIntensity: 0.42,
+    roughness: 0.62,
+    metalness: 0.22,
+  });
+  const spireGoldRingMat = new THREE.MeshStandardMaterial({
+    color: 0xf0c76a,
+    emissive: new THREE.Color(0x8a5a1e),
+    emissiveIntensity: 0.65,
+    roughness: 0.28,
+    metalness: 0.82,
+  });
+  const spireBeaconMat = new THREE.MeshBasicMaterial({ color: 0x76f2ff });
   for (let s = 0; s < 6; s += 1) {
     const ang = -0.95 + s * 0.38;
-    const dist = 240 + (s % 2) * 45;
-    const spire = new THREE.Mesh(new THREE.ConeGeometry(16 + (s % 3) * 5, 64 + (s % 3) * 18, 7), spireMat);
-    spire.position.set(Math.sin(ang) * dist, 22, Math.cos(ang) * dist + 40);
-    cityGroup.add(spire);
+    const dist = 235 + (s % 2) * 44;
+    const hScale = 1.0 + (s % 3) * 0.24;
+    const tower = new THREE.Group();
+    tower.position.set(Math.sin(ang) * dist, 0, Math.cos(ang) * dist + 40);
+
+    const tier1 = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 14.0, 24 * hScale, 8), spireStoneMat);
+    tier1.position.y = 12 * hScale;
+    const tier2 = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 9.8, 20 * hScale, 8), spireStoneMat);
+    tier2.position.y = 33 * hScale;
+    const tier3 = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 6.2, 16 * hScale, 8), spireStoneMat);
+    tier3.position.y = 50 * hScale;
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(10.8, 0.75, 8, 16), spireGoldRingMat);
+    ring1.rotation.x = Math.PI * 0.5;
+    ring1.position.y = 24 * hScale;
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(7.4, 0.6, 8, 16), spireGoldRingMat);
+    ring2.rotation.x = Math.PI * 0.5;
+    ring2.position.y = 43 * hScale;
+    const crown = new THREE.Mesh(new THREE.OctahedronGeometry(3.4, 0), s % 2 === 0 ? spireGoldRingMat : spireBeaconMat);
+    crown.position.y = 61 * hScale;
+
+    tower.add(tier1, tier2, tier3, ring1, ring2, crown);
+    cityGroup.add(tower);
   }
 
   const ptTmp = new THREE.Vector3();
@@ -688,22 +720,76 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
     }),
   };
 
-  // --- Sunset Atmosphere Lighting inside WA13 Home ---
+  // --- Sunset Atmosphere Lighting + Rich Gradient Sky Dome ---
   const lightsGroup = new THREE.Group();
   lightsGroup.name = 'WA13_Home_Lights';
-  const hemiLight = new THREE.HemisphereLight(0xffe0b2, 0x2c425e, 1.15);
-  const sunLight = new THREE.DirectionalLight(0xffcb88, 2.35);
+  const hemiLight = new THREE.HemisphereLight(0xffe0b2, 0x2c425e, 1.25);
+  const sunLight = new THREE.DirectionalLight(0xffcb88, 2.55);
   sunLight.position.set(34, 48, 56);
-  const fillLight = new THREE.DirectionalLight(0x6ecbff, 0.75);
+  const fillLight = new THREE.DirectionalLight(0x74d4ff, 0.95);
   fillLight.position.set(-28, 32, -24);
-  const sanctuaryKeyLight = new THREE.PointLight(0xffd496, 2.4, 32, 1.4);
-  sanctuaryKeyLight.position.set(0, HOME_Y + 6.5, 1.5);
+  const rimLight = new THREE.DirectionalLight(0xffdfa0, 1.15);
+  rimLight.position.set(-14, 34, 28);
+  const sanctuaryKeyLight = new THREE.PointLight(0xffd89e, 3.4, 36, 1.35);
+  sanctuaryKeyLight.position.set(0, HOME_Y + 6.2, 2.2);
+  const pedestalWarmLightL = new THREE.PointLight(0xffd280, 2.2, 16, 1.45);
+  pedestalWarmLightL.position.set(-3.8, HOME_Y + 3.4, 2.0);
+  const pedestalWarmLightR = new THREE.PointLight(0x70e8ff, 2.0, 16, 1.45);
+  pedestalWarmLightR.position.set(3.8, HOME_Y + 3.4, 2.0);
   const hearthLight = new THREE.PointLight(0xff9b42, 2.2, 14, 1.6);
   hearthLight.position.set(7.4, HOME_Y + 1.6, -7.2);
-  const instrumentFocusLight = new THREE.PointLight(0x6ef4ff, 1.6, 12, 1.5);
-  instrumentFocusLight.position.set(0, HOME_Y + 3.2, 1.5);
-  lightsGroup.add(hemiLight, sunLight, fillLight, sanctuaryKeyLight, hearthLight, instrumentFocusLight);
+  const instrumentFocusLight = new THREE.PointLight(0xffe6b8, 2.8, 14, 1.35);
+  instrumentFocusLight.position.set(0, HOME_Y + 3.4, 1.8);
+  lightsGroup.add(
+    hemiLight, sunLight, fillLight, rimLight,
+    sanctuaryKeyLight, pedestalWarmLightL, pedestalWarmLightR, hearthLight, instrumentFocusLight,
+  );
   rootGroup.add(lightsGroup);
+
+  // Rich Gradient Sunset Sky Dome (BackSide sphere: midnight-indigo zenith -> violet twilight -> warm golden-amber horizon + solar halo!)
+  const skyUniforms = {
+    uZenith: { value: new THREE.Color(0x0b1634) },
+    uMid: { value: new THREE.Color(0x3f2d5e) },
+    uHorizon: { value: new THREE.Color(0xf4a254) },
+    uSunColor: { value: new THREE.Color(0xffe4a8) },
+    uSunDir: { value: new THREE.Vector3(0.18, 0.14, 0.96).normalize() },
+  };
+  const skyDomeMat = new THREE.ShaderMaterial({
+    uniforms: skyUniforms,
+    side: THREE.BackSide,
+    depthWrite: false,
+    vertexShader: `
+      varying vec3 vWorldDir;
+      void main() {
+        vWorldDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uZenith;
+      uniform vec3 uMid;
+      uniform vec3 uHorizon;
+      uniform vec3 uSunColor;
+      uniform vec3 uSunDir;
+      varying vec3 vWorldDir;
+      void main() {
+        vec3 d = normalize(vWorldDir);
+        float h = clamp(d.y * 0.5 + 0.5, 0.0, 1.0);
+        float horizonBand = smoothstep(0.42, 0.54, h);
+        float upperBand = smoothstep(0.54, 0.88, h);
+        vec3 col = mix(uHorizon * 0.72, uHorizon, smoothstep(0.30, 0.48, h));
+        col = mix(col, uMid, horizonBand);
+        col = mix(col, uZenith, upperBand);
+        float sunAmt = max(dot(d, normalize(uSunDir)), 0.0);
+        col += uSunColor * (pow(sunAmt, 14.0) * 0.42 + pow(sunAmt, 140.0) * 0.95);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  });
+  const skyDomeMesh = new THREE.Mesh(new THREE.SphereGeometry(680, 32, 20), skyDomeMat);
+  skyDomeMesh.name = 'WA13_Sunset_Gradient_SkyDome';
+  skyDomeMesh.position.set(0, HOME_Y, 0);
+  rootGroup.add(skyDomeMesh);
 
   // --- 1. LIVING 3D CITY BELOW ---
   const cityBelow = buildLivingCityBelow(THREE);
@@ -1115,6 +1201,23 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
                 });
               }
 
+              // Boost PBR envMapIntensity on all high-metalness HA-E01 bronze/gold GLB meshes so they gleam!
+              model.traverse((child) => {
+                if (child.isMesh && child.material) {
+                  const matsList = Array.isArray(child.material) ? child.material : [child.material];
+                  for (let mi = 0; mi < matsList.length; mi += 1) {
+                    const mat = matsList[mi];
+                    if (mat && typeof mat === 'object') {
+                      if ('envMapIntensity' in mat) mat.envMapIntensity = 1.65;
+                      if ('roughness' in mat && mat.metalness > 0.5) {
+                        mat.roughness = Math.min(mat.roughness, 0.36);
+                      }
+                      mat.needsUpdate = true;
+                    }
+                  }
+                }
+              });
+
               // Swap procedural fallback out cleanly for the real TRELLIS/Blender GLB!
               ctrl.stageMount.remove(ctrl.bodyRoot);
               ctrl.stageMount.add(model);
@@ -1124,11 +1227,12 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
               state.glbNodeCounts[instId] = namedNodes.length;
 
               const newParts = [];
+              const EXPLODE_TIGHT_SCALE = 0.38; // Tight, museum-grade Product #501 constellation directly over pedestal!
               for (let k = 0; k < namedNodes.length; k += 1) {
                 const { name, obj } = namedNodes[k];
                 const info = resolvePartExplosionVector(name, k, namedNodes.length, ctrl.spec.parts, obj.position);
-                // Scale explosion vector inversely to model scale so world-space separation is identical!
-                const invSc = 1 / Math.max(sc, 0.05);
+                // Scale explosion vector inversely to model scale * 0.38 so separated parts hover tightly in frame!
+                const invSc = (1 / Math.max(sc, 0.05)) * EXPLODE_TIGHT_SCALE;
                 newParts.push({
                   name,
                   label: info.label,
@@ -1399,23 +1503,44 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
   function setTimeOfDay(tod) {
     const clean = String(tod || 'SUNSET').trim().toUpperCase();
     state.timeOfDay = clean;
-    if (scene) {
-      const skyHex = clean === 'NIGHT' ? 0x091124 : clean === 'SUNRISE' ? 0xe8a47c : clean === 'DAYLIGHT' ? 0x7cb8e4 : 0xd88856;
-      scene.background = new THREE.Color(skyHex);
-      scene.fog = new THREE.FogExp2(skyHex, clean === 'NIGHT' ? 0.0024 : 0.0017);
-    }
     if (clean === 'NIGHT') {
-      sunLight.intensity = 0.65;
+      skyUniforms.uZenith.value.setHex(0x030714);
+      skyUniforms.uMid.value.setHex(0x0c1b36);
+      skyUniforms.uHorizon.value.setHex(0x1f3654);
+      skyUniforms.uSunColor.value.setHex(0x7cc8ff);
+      sunLight.intensity = 0.85;
       sunLight.color.setHex(0x88b4ff);
-      hemiLight.intensity = 0.72;
+      hemiLight.intensity = 0.82;
     } else if (clean === 'DAYLIGHT') {
-      sunLight.intensity = 2.65;
+      skyUniforms.uZenith.value.setHex(0x1b5da8);
+      skyUniforms.uMid.value.setHex(0x5ea8df);
+      skyUniforms.uHorizon.value.setHex(0xd4ecfa);
+      skyUniforms.uSunColor.value.setHex(0xfff7df);
+      sunLight.intensity = 2.75;
       sunLight.color.setHex(0xfff5e4);
-      hemiLight.intensity = 1.3;
-    } else {
+      hemiLight.intensity = 1.35;
+    } else if (clean === 'SUNRISE') {
+      skyUniforms.uZenith.value.setHex(0x16244c);
+      skyUniforms.uMid.value.setHex(0x7b4c6e);
+      skyUniforms.uHorizon.value.setHex(0xf8b97c);
+      skyUniforms.uSunColor.value.setHex(0xffe8b8);
       sunLight.intensity = 2.35;
+      sunLight.color.setHex(0xffd29a);
+      hemiLight.intensity = 1.2;
+    } else {
+      // Canonical Atlantis Sunset (deep midnight-indigo zenith -> violet twilight -> warm golden-amber horizon!)
+      skyUniforms.uZenith.value.setHex(0x0b1634);
+      skyUniforms.uMid.value.setHex(0x3f2d5e);
+      skyUniforms.uHorizon.value.setHex(0xf4a254);
+      skyUniforms.uSunColor.value.setHex(0xffe4a8);
+      sunLight.intensity = 2.55;
       sunLight.color.setHex(0xffcb88);
-      hemiLight.intensity = 1.15;
+      hemiLight.intensity = 1.25;
+    }
+    if (scene) {
+      const fogHex = clean === 'NIGHT' ? 0x0b172c : clean === 'DAYLIGHT' ? 0x9ccce8 : 0x8a5b58;
+      scene.background = new THREE.Color(fogHex);
+      scene.fog = new THREE.FogExp2(fogHex, clean === 'NIGHT' ? 0.0019 : 0.00125);
     }
     return state.timeOfDay;
   }
@@ -1643,6 +1768,39 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
         renderer.outputColorSpace = THREE.SRGBColorSpace;
       }
       ownsRenderer = true;
+    }
+
+    // Procedural Warm-Sunset + Gold + Cyan PMREM Studio Environment so metallic HA-E01 bronze/gold GLBs gleam!
+    if (renderer && scene && !scene.environment && typeof THREE.PMREMGenerator === 'function') {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        if (typeof pmrem.compileEquirectangularShader === 'function') pmrem.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x1b1e34);
+
+        const mkPanel = (w, h, colorHex, x, y, z, rx, ry) => {
+          const m = new THREE.Mesh(
+            new THREE.PlaneGeometry(w, h),
+            new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide }),
+          );
+          m.position.set(x, y, z);
+          m.rotation.set(rx, ry, 0);
+          envScene.add(m);
+        };
+        // Warm golden overhead softbox + bright sunset amber horizon panels + crisp cyan rim panels
+        mkPanel(18, 18, 0xffe4b0, 0, 10, 0, Math.PI * 0.5, 0);
+        mkPanel(22, 8, 0xffb85c, 0, 2, 12, 0, Math.PI);
+        mkPanel(22, 8, 0xffe0a4, 0, 3, -12, 0, 0);
+        mkPanel(16, 9, 0x62ecff, 12, 3, 0, 0, -Math.PI * 0.5);
+        mkPanel(16, 9, 0xffc970, -12, 3, 0, 0, Math.PI * 0.5);
+        mkPanel(18, 18, 0x3b2c1e, 0, -10, 0, -Math.PI * 0.5, 0);
+
+        const envRT = pmrem.fromScene(envScene, 0.04);
+        scene.environment = envRT.texture;
+        pmrem.dispose();
+      } catch (_) {
+        /* fallback cleanly to directional + point lights */
+      }
     }
 
     setTimeOfDay(mountOpts.timeOfDay || state.timeOfDay);
