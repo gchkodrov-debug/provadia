@@ -1,5 +1,5 @@
-/* PROVADIA PWA Service Worker (v16.0 · File 224/225 MY PROVADIA Home + File 218 Agents + Four Doors) — Network-first; never caches live RPC/API reads */
-const CACHE_NAME = 'provadia-shell-v16-0';
+/* PROVADIA PWA Service Worker (v17.0 · File 230 Polished Cylinder + File 224/225 MY PROVADIA Home + File 218 Agents) — Network-first; never caches live RPC/API reads */
+const CACHE_NAME = 'provadia-shell-v17-0';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
@@ -8,8 +8,11 @@ const SHELL_URLS = [
   '/my_home.html',
   '/surfer.html',
   '/w15_agents.html',
+  '/lib/door_cylinder_plates_v17.json',
   '/lib/home_instruments_v16.json',
   '/lib/pilot_interactive_agents.json',
+  '/models/door_cylinder/provadia_door_cylinder_polished_v17.glb',
+  '/world/provadia_door_coin_31_v12.mjs',
   '/world/my_provadia_home_v16.mjs',
   '/world/my_provadia_home_hud_v16.mjs',
   '/world/provadia_agent_hud_v15.mjs',

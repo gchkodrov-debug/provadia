@@ -56,16 +56,12 @@
   #loading-banner { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); z-index: 25; background: var(--glass); border: 1px solid var(--gold); padding: 6px 12px; font-size: 10px; color: var(--gold); }
   #loading-banner.done { display: none; }
 
-  /* Single Website Landing Veil — shows PROVADIA, living skyline behind it, and ONE clear action: ENTER PROVADIA */
-  #landing-veil { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: radial-gradient(circle at 50% 45%, rgba(7,18,30,0.34) 0%, rgba(5,12,22,0.72) 100%); backdrop-filter: blur(2px); transition: opacity 0.35s ease; }
+  /* File 230: Pure Mechanical Cylinder Landing Veil — ZERO external HTML clutter at rest */
+  #landing-veil { position: fixed; inset: 0; z-index: 60; display: block; background: #000000; transition: opacity 0.35s ease; overflow: hidden; }
   #landing-veil.entered { display: none; }
-  .landing-card { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 34px; background: rgba(6,15,25,0.72); border: 1px solid rgba(240,201,117,0.58); box-shadow: 0 22px 60px rgba(0,0,0,0.55); max-width: min(520px, calc(100vw - 24px)); }
-  .landing-brand { font-size: clamp(32px, 6vw, 54px); font-weight: 800; letter-spacing: 0.28em; color: #f6d587; text-indent: 0.28em; text-shadow: 0 4px 24px rgba(0,0,0,0.75); }
-  .landing-sub { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #dbeaf7; }
-  #btn-enter-provadia { margin-top: 6px; padding: 13px 34px; font-size: 13px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #07131e; background: linear-gradient(135deg, #f7d98c 0%, #e0ab4a 100%); border: 1px solid #fff2c8; cursor: pointer; box-shadow: 0 8px 28px rgba(240,201,117,0.35); }
-  #btn-enter-provadia:hover, #btn-enter-provadia:focus-visible { transform: translateY(-1px); background: linear-gradient(135deg, #ffe7a8 0%, #f0be5e 100%); outline: 2px solid #54ecff; }
-  .landing-note { font-size: 10px; color: rgba(214,232,248,0.82); }
-  body.on-landing header.topbar, body.on-landing nav.dock { visibility: hidden; pointer-events: none; }
+  #coin-door-auth-sheet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; display: none; flex-direction: column; gap: 9px; width: min(410px, calc(100vw - 32px)); padding: 16px 18px; border-radius: 16px; background: rgba(4, 10, 20, 0.94); border: 1px solid rgba(84, 236, 255, 0.52); box-shadow: 0 24px 72px rgba(0, 0, 0, 0.85), 0 0 36px rgba(84, 236, 255, 0.18); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); text-align: left; }
+  #coin-door-auth-sheet.is-open { display: flex; }
+  body.on-landing header.topbar, body.on-landing nav.dock, body.on-landing #loading-banner { visibility: hidden; pointer-events: none; }
   @media (max-width: 520px) {
     header.topbar { top: 4px; left: 4px; right: 4px; gap: 3px; }
     .pill { padding: 3px 6px; width: 100%; }
@@ -91,35 +87,21 @@
 <canvas id="view" tabindex="0" aria-label="PROVADIA Interactive 3D Waterfront and Connected Cities"></canvas>
 <div id="loading-banner">Loading 3D scene… (29-Institution Directory remains accessible now)</div>
 
-<section id="landing-veil" role="region" aria-label="PROVADIA 31-Layer Coin Entrance" style="padding:0;background:radial-gradient(circle at 50% 42%, #0c1f33 0%, #040a12 72%);">
+<section id="landing-veil" role="region" aria-label="PROVADIA Mechanical Cylinder Entrance">
+  <video id="main-bg-rings-video" src="/assets/main_page_bg_rings.mp4" autoplay muted loop playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;"></video>
   <div id="door-coin-canvas-host" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;"></div>
-  <div id="door-hud-top" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3;text-align:center;pointer-events:none;max-width:94vw;">
-    <div style="font-size:10px;letter-spacing:0.24em;color:#54ecff;text-transform:uppercase;text-shadow:0 0 12px rgba(84,236,255,0.6);">THE LIVING DOOR OF PROVADIA · REAL 3D · 31 LAYERS · AUTOMATIC AI SURFER OPENING</div>
-    <div id="door-phase-label" style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#f8dea0;margin-top:4px;text-shadow:0 2px 14px rgba(0,0,0,0.9);">1 · PRESENT — PROVADIA 31-LAYER COIN</div>
-  </div>
-  <div id="door-hud-bottom" style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:7px;width:min(840px,95vw);background:rgba(5,13,22,0.84);border:1px solid rgba(240,201,117,0.48);border-radius:10px;padding:12px 16px;backdrop-filter:blur(8px);">
-    <div id="door-layer-caption" style="font-size:11px;color:#d6f4ff;text-align:center;line-height:1.4;">Layer 30 · The Black Keel — Real Solana PROVADIA Mint: <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> · Chain 777111: <code>https://rpc.provadiacoin.com</code></div>
-    <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#f0c975;font-weight:700;">Sign In Through the Coin Door to Enter PROVADIA (No Guest Entry · No Skip)</div>
-    <div id="door-signin-doors" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;"></div>
-    <form id="door-email-form" style="display:none;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;width:100%;padding:6px 8px;background:rgba(8,22,35,0.92);border:1px solid rgba(92,234,184,0.45);border-radius:6px;">
-      <input id="signin-email-input" type="email" required placeholder="Email address" style="flex:1;min-width:160px;background:#040c16;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:6px 8px;border-radius:4px;font-size:11px;" />
-      <input id="signin-name-input" type="text" placeholder="Resident name (optional)" style="width:140px;background:#040c16;color:#fff;border:1px solid rgba(84,236,255,0.35);padding:6px 8px;border-radius:4px;font-size:11px;" />
-      <input id="signin-password-input" type="password" required minlength="8" placeholder="Password (8+ chars)" style="width:145px;background:#040c16;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:6px 8px;border-radius:4px;font-size:11px;" />
-      <button id="btn-email-submit" type="submit" class="btn gold" style="padding:7px 14px;font-size:10px;border-color:#5ceab8;color:#5ceab8;font-weight:700;">Sign In &amp; Open City</button>
+  <div id="coin-door-auth-sheet" role="dialog" aria-label="Coin Door Sign-In">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div id="coin-auth-title" style="font-size:12px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#f0c975;">COIN DOOR SIGN-IN</div>
+      <button id="btn-close-auth-sheet" type="button" class="btn" style="padding:4px 9px;font-size:10px;">Close</button>
+    </div>
+    <div id="door-signin-status" style="font-size:11px;line-height:1.45;color:#ffd27e;min-height:16px;">Sign in through the Coin Door to unlock ENTER (File 194 — zero guest bypass).</div>
+    <form id="door-email-form" style="display:none;flex-direction:column;gap:7px;width:100%;">
+      <input id="signin-email-input" type="email" required placeholder="Email address" style="width:100%;background:#040c16;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:8px 10px;border-radius:6px;font-size:12px;" />
+      <input id="signin-name-input" type="text" placeholder="Resident name (optional)" style="width:100%;background:#040c16;color:#fff;border:1px solid rgba(84,236,255,0.35);padding:8px 10px;border-radius:6px;font-size:12px;" />
+      <input id="signin-password-input" type="password" required minlength="8" placeholder="Password (8+ chars)" style="width:100%;background:#040c16;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:8px 10px;border-radius:6px;font-size:12px;" />
+      <button id="btn-email-submit" type="submit" class="btn gold" style="padding:9px 14px;font-size:11px;border-color:#5ceab8;color:#5ceab8;font-weight:700;">Sign In &amp; Unlock Coin Door</button>
     </form>
-    <div id="door-signed-bar" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-size:10px;color:#5ceab8;">
-      <span id="door-signed-label">Signed in</span>
-      <button id="btn-door-signout" type="button" class="btn" style="padding:4px 8px;font-size:9px;">Sign Out</button>
-    </div>
-    <div id="door-signin-status" style="font-size:10px;color:#ffd27e;text-align:center;min-height:14px;">Choose any of the 8 sign-in doors above to unlock the 31-layer coin and enter PROVADIA.</div>
-    <div id="door-layer-toast" style="font-size:9.5px;color:#9ec4dc;text-align:center;min-height:12px;">Click coin to replay 31-layer separation · Before sign-in, all 29 world layers remain LOCKED.</div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
-      <button id="btn-enter-provadia" type="button" disabled style="padding:9px 22px;font-size:11px;font-weight:800;letter-spacing:0.1em;background:linear-gradient(135deg,#f4cf7a,#b8862b);color:#06111c;border:none;border-radius:6px;cursor:not-allowed;opacity:0.45;box-shadow:0 0 22px rgba(240,201,117,0.35);">LOCKED — SIGN IN THROUGH THE COIN DOOR TO ENTER</button>
-      <button id="btn-enter-my-home" type="button" class="btn gold" style="display:none;padding:9px 18px;font-size:11px;font-weight:800;letter-spacing:0.08em;border-color:#5ceab8;color:#fff4d6;">ENTER MY PROVADIA HOME (WA13)</button>
-      <button id="btn-replay-coin" type="button" class="btn" style="padding:8px 14px;font-size:10px;">Replay 31-Layer Opening</button>
-      <a href="/wallet.html" class="btn" style="padding:8px 14px;font-size:10px;text-decoration:none;color:#d6f4ff;">PROVADIA Wallet</a>
-    </div>
-    <div class="landing-note" style="margin:0;font-size:9px;color:#9ec4dc;">PROVADIA v12.0 · File 194 Mandatory Coin-Door Sign-In · 29 Filled Walk-In Worlds · Sovereign Chain 777111 Live 24/7</div>
   </div>
 </section>
 
@@ -990,48 +972,119 @@ async function openAiCityWorkforceDrawer() {
   drawer.classList.add('open');
 }
 
-// Landing entrance & legacy deep-link controller (One click/tap -> straight into live Atlantis Waterfront!)
-// ---- FILE 189 + FILE 194: REAL 3D 31-LAYER AUTOMATIC AI SURFER DOOR COIN + MANDATORY SIGN-IN GATE ----
+// ---- FILE 230 + FILE 194: POLISHED MECHANICAL CYLINDER ENTRANCE + IN-COIN 11-PLATE SIGN-IN GATE ----
 function isResidentSignedIn() {
   return Boolean(window.PROVADIA_SIGNIN_GATE && window.PROVADIA_SIGNIN_GATE.isSignedIn());
 }
+
+const coinAuthSheet = document.getElementById('coin-door-auth-sheet');
+const coinAuthTitle = document.getElementById('coin-auth-title');
+const btnCloseAuthSheet = document.getElementById('btn-close-auth-sheet');
+
+function closeCoinAuthSheet() {
+  if (coinAuthSheet) coinAuthSheet.classList.remove('is-open');
+}
+function openCoinAuthSheet(providerId, titleLabel) {
+  if (coinAuthTitle) coinAuthTitle.textContent = titleLabel || 'COIN DOOR SIGN-IN';
+  if (coinAuthSheet) coinAuthSheet.classList.add('is-open');
+  if (providerId && window.PROVADIA_SIGNIN_GATE && typeof window.PROVADIA_SIGNIN_GATE.openDoor === 'function') {
+    window.PROVADIA_SIGNIN_GATE.openDoor(providerId);
+  }
+}
+if (btnCloseAuthSheet) btnCloseAuthSheet.onclick = closeCoinAuthSheet;
+
 let doorCoin = null;
+let doorFeedTimer = null;
+
+async function syncDoorLiveScreens() {
+  if (!doorCoin || typeof doorCoin.updateLiveScreenData !== 'function') return;
+  try {
+    const [chainRes, coinRes, provRes] = await Promise.all([
+      fetch('/api/chain/explorer', { cache: 'no-cache' }).then((r) => (r && r.ok ? r.json() : null)).catch(() => null),
+      fetch('/api/coin/solana', { cache: 'no-cache' }).then((r) => (r && r.ok ? r.json() : null)).catch(() => null),
+      fetch('/api/auth/providers', { cache: 'no-cache' }).then((r) => (r && r.ok ? r.json() : null)).catch(() => null),
+    ]);
+    doorCoin.updateLiveScreenData({
+      blockchain: chainRes || { unavailable: true, status: 'UNAVAILABLE', chainId: 777111 },
+      coin: coinRes || { unavailable: true, status: 'UNAVAILABLE', mint: '9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump', pool: '2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY' },
+      providers: provRes || null,
+      signedIn: isResidentSignedIn(),
+    });
+  } catch (_) {}
+}
+
+function handleDoorPlateAction(plate) {
+  const pid = String(plate?.id || plate?.nodeName || plate?.plateId || plate || '').toUpperCase();
+  const providerMap = {
+    PLATE_01_GOOGLE: ['google', 'Google Sign-In Door'],
+    PLATE_02_APPLE: ['apple', 'Apple Sign-In Door'],
+    PLATE_03_MICROSOFT: ['microsoft', 'Microsoft Sign-In Door'],
+    PLATE_04_X: ['x', 'X Sign-In Door'],
+    PLATE_05_YOUTUBE: ['youtube', 'YouTube Sign-In Door'],
+    PLATE_06_TIKTOK: ['tiktok', 'TikTok Sign-In Door'],
+    PLATE_07_INSTAGRAM: ['instagram', 'Instagram Sign-In Door'],
+    PLATE_08_EMAIL: ['email', 'Personal Account (Email)'],
+  };
+  if (providerMap[pid]) {
+    openCoinAuthSheet(providerMap[pid][0], providerMap[pid][1]);
+    return;
+  }
+  if (pid === 'PLATE_09_ENTER' || pid === 'ENTER') {
+    if (!isResidentSignedIn()) {
+      openCoinAuthSheet('email', 'ENTER LOCKED — SIGN IN FIRST (FILE 194)');
+      const st = document.getElementById('door-signin-status');
+      if (st) {
+        st.style.color = '#ff9c66';
+        st.textContent = 'CITY LOCKED — File 194: Sign in through one of the 8 Coin-Door plates before entering PROVADIA.';
+      }
+      return;
+    }
+    enterProvadiaFromLanding(false);
+    return;
+  }
+  if (pid === 'PLATE_10_REPLAY' || pid === 'REPLAY') {
+    closeCoinAuthSheet();
+    if (doorCoin && typeof doorCoin.replayOpening === 'function') doorCoin.replayOpening();
+    return;
+  }
+  if (pid === 'PLATE_11_WALLET' || pid === 'WALLET') {
+    window.location.href = '/wallet.html';
+  }
+}
+
 const doorHost = document.getElementById('door-coin-canvas-host');
 if (doorHost) {
   doorCoin = mountDoorCoinEntrance(THREE, doorHost, {
-    onFrameUpdate: (u) => {
-      const ph = document.getElementById('door-phase-label');
-      const cap = document.getElementById('door-layer-caption');
-      if (ph) ph.textContent = u.phaseLabel;
-      if (cap && u.activeLayer) {
-        if (u.activeLayer.n === 30) {
-          const sol = window.PROVADIA_REAL_COIN ? window.PROVADIA_REAL_COIN.getLiveSolana() : null;
-          const pTxt = sol && sol.priceUsd ? (` · Live Price: $${Number(sol.priceUsd).toFixed(7)} · FDV: $${Number(sol.fdvUsd || 0).toLocaleString()}`) : ' · READ-ONLY Solana Mainnet (Token-2022)';
-          cap.innerHTML = `<strong>LAYER 30 · THE BLACK KEEL (REAL SOLANA COIN):</strong> <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code>${pTxt}`;
-        } else {
-          cap.innerHTML = `<strong>LAYER ${String(u.activeLayer.n).padStart(2, '0')}/31 · ${u.activeLayer.name}</strong> — Instrument: <em>${u.activeLayer.inst}</em> · ${isResidentSignedIn() ? '<span style="color:#5ceab8;">UNLOCKED</span>' : '<span style="color:#ffd27e;">LOCKED BEFORE SIGN-IN</span>'}`;
-        }
-      }
-    },
+    GLTFLoader,
+    isSignedIn: isResidentSignedIn,
+    onActivate: () => { syncDoorLiveScreens(); },
+    onPlateClick: handleDoorPlateAction,
     onLayerClick: (info) => {
-      const toast = document.getElementById('door-layer-toast');
-      if (info.n === 30) {
-        if (toast) toast.innerHTML = 'Layer 30 (The Black Keel): Real Solana Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> · Sign in through one of the 8 doors above to enter PROVADIA.';
-        return;
+      if (info && (info.id || info.nodeName || info.plateId)) {
+        handleDoorPlateAction(info);
       }
-      if (!isResidentSignedIn()) {
-        if (toast) toast.innerHTML = `<strong>${info.code} · ${info.name}: LOCKED</strong> (File 194 — Nobody enters without signing in. Pick one of the 8 sign-in doors above).`;
-        return;
-      }
-      enterProvadiaFromLanding(false);
-      if (info.code && info.code.startsWith('W')) setTimeout(() => enterWorldWalkIn(info.code), 1200);
     },
   });
+  syncDoorLiveScreens();
+  doorFeedTimer = setInterval(syncDoorLiveScreens, 15000);
 }
 window.__PROVADIA_DOOR_COIN__ = doorCoin;
 
+if (window.PROVADIA_SIGNIN_GATE && typeof window.PROVADIA_SIGNIN_GATE.onChange === 'function') {
+  window.PROVADIA_SIGNIN_GATE.onChange((sess) => {
+    if (sess && sess.sessionToken) {
+      closeCoinAuthSheet();
+    }
+    syncDoorLiveScreens();
+  });
+}
+
 function finishLandingDismiss() {
   if (!isResidentSignedIn()) return; // Hard File 194 gate: NEVER dismiss landing veil before verified sign-in!
+  closeCoinAuthSheet();
+  if (doorFeedTimer) { clearInterval(doorFeedTimer); doorFeedTimer = null; }
+  const bgVid = document.getElementById('main-bg-rings-video');
+  if (bgVid) { try { bgVid.pause(); } catch {} }
   const veil = document.getElementById('landing-veil');
   if (veil) { veil.classList.add('entered'); veil.style.display = 'none'; }
   document.body.classList.remove('on-landing');
@@ -1043,8 +1096,9 @@ function finishLandingDismiss() {
 
 function enterProvadiaFromLanding(instant = false) {
   if (!isResidentSignedIn()) {
+    openCoinAuthSheet('email', 'CITY LOCKED — FILE 194 SIGN-IN REQUIRED');
     const st = document.getElementById('door-signin-status');
-    if (st) { st.style.color = '#ff9c66'; st.textContent = 'CITY LOCKED — File 194: Please sign in through one of the 8 Coin-Door accounts above before entering PROVADIA.'; }
+    if (st) { st.style.color = '#ff9c66'; st.textContent = 'CITY LOCKED — File 194: Please sign in through one of the 8 Coin-Door plates before entering PROVADIA.'; }
     return false;
   }
   if (state.enteredFromLanding) return true;
@@ -1056,31 +1110,14 @@ function enterProvadiaFromLanding(instant = false) {
   return true;
 }
 
-document.getElementById('btn-enter-provadia').onclick = () => enterProvadiaFromLanding(false);
 function openMyProvadiaHomePage() {
   const apiQ = new URLSearchParams(window.location.search).get('api');
   window.location.href = apiQ ? `/my_home.html?api=${encodeURIComponent(apiQ)}` : '/my_home.html';
-}
-const btnEnterMyHome = document.getElementById('btn-enter-my-home');
-if (btnEnterMyHome) {
-  const syncMyHomeDoorBtn = () => {
-    btnEnterMyHome.style.display = isResidentSignedIn() ? 'inline-flex' : 'none';
-  };
-  syncMyHomeDoorBtn();
-  if (window.PROVADIA_SIGNIN_GATE && typeof window.PROVADIA_SIGNIN_GATE.onAuthChange === 'function') {
-    window.PROVADIA_SIGNIN_GATE.onAuthChange(syncMyHomeDoorBtn);
-  }
-  btnEnterMyHome.onclick = () => {
-    if (!isResidentSignedIn()) return;
-    openMyProvadiaHomePage();
-  };
 }
 const btnMyProvadiaHomeTop = document.getElementById('btn-my-provadia-home');
 if (btnMyProvadiaHomeTop) {
   btnMyProvadiaHomeTop.onclick = openMyProvadiaHomePage;
 }
-const btnReplayCoin = document.getElementById('btn-replay-coin');
-if (btnReplayCoin) btnReplayCoin.onclick = () => doorCoin && doorCoin.replayOpening();
 
 // ---- FILE 188 + FILE 190: ALL 29 WALK-IN MULTI-ROOM 3D HOUSES ----
 const walkInHouseCache = new Map();

@@ -1,0 +1,521 @@
+{
+  "schemaVersion": "provadia.door_cylinder_plates.v17.0",
+  "orderRef": "FILE_230",
+  "title": "PROVADIA v17.0 \u2014 Main Page Polished Door Cylinder (Exact 11 Plates)",
+  "generatedBy": "atmosphere",
+  "plateCount": 11,
+  "bulletsPerPlate": 3,
+  "excludes29Worlds": true,
+  "worldsNote": "The 29 canonical worlds (W01-W29) live behind the coin door and are NOT in the main-page plate count.",
+  "glbPath": "./models/door_cylinder/provadia_door_cylinder_polished_v17.glb",
+  "baseCylinderSource": "C:\\Users\\User\\EngineMCP\\deliveries\\PROVADIA_LIVING_CINEMA_v12_0_0_rc1\\out\\provadia_living_vessel\\provadia_living_vessel_31_layers_master.glb",
+  "pbrTextureSource": "C:\\Users\\User\\EngineMCP\\deliveries\\PROVADIA_HARMONIC_ATLAS_HA_E01_v11_4_0_rc2\\assets\\textures",
+  "activateControl": {
+    "nodeName": "ACTIVATE_RING_MEDALLION",
+    "label": "ACTIVATE",
+    "isPlate": false,
+    "role": "Single visible glowing cyan ring control embedded in the sealed cylinder shell at rest. Clicking wakes all 11 mechanical plates, unfolds the 8-petal iris to reveal HEART_PROVADIA_COIN, and deploys both holographic projector cartridges."
+  },
+  "coreMechanisms": {
+    "carapaceNode": "CYLINDER_CARAPACE_SHELL",
+    "heartCoinNode": "HEART_PROVADIA_COIN",
+    "irisPetalNodes": [
+      "IRIS_PETAL_01",
+      "IRIS_PETAL_02",
+      "IRIS_PETAL_03",
+      "IRIS_PETAL_04",
+      "IRIS_PETAL_05",
+      "IRIS_PETAL_06",
+      "IRIS_PETAL_07",
+      "IRIS_PETAL_08"
+    ],
+    "projectorCartridges": [
+      {
+        "id": "blockchain_screen",
+        "nodeName": "PROJ_CARTRIDGE_BLOCKCHAIN",
+        "isPlate": false,
+        "label": "CHAIN 777111 \u00b7 22 CONTRACTS",
+        "endpoint": "/api/chain/explorer",
+        "chainId": 777111,
+        "contractCount": 22,
+        "description": "Optical holographic projector cartridge rising from the upper-left cylinder housing to project live PROVADIA Chain 777111 block height, 22 sovereign contracts, and reserve telemetry."
+      },
+      {
+        "id": "coin_screen",
+        "nodeName": "PROJ_CARTRIDGE_COIN",
+        "isPlate": false,
+        "label": "PROVADIA COIN \u00b7 SOLANA LIVE",
+        "endpoint": "/api/coin/solana",
+        "mint": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
+        "pool": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
+        "description": "Optical holographic projector cartridge rising from the upper-right cylinder housing to project live Solana PROVADIA coin price, liquidity pool reserves, and mint telemetry."
+      }
+    ]
+  },
+  "requiredGlbNodes": [
+    "CYLINDER_CARAPACE_SHELL",
+    "ACTIVATE_RING_MEDALLION",
+    "IRIS_PETAL_01",
+    "IRIS_PETAL_02",
+    "IRIS_PETAL_03",
+    "IRIS_PETAL_04",
+    "IRIS_PETAL_05",
+    "IRIS_PETAL_06",
+    "IRIS_PETAL_07",
+    "IRIS_PETAL_08",
+    "HEART_PROVADIA_COIN",
+    "PROJ_CARTRIDGE_BLOCKCHAIN",
+    "PROJ_CARTRIDGE_COIN",
+    "PLATE_01_GOOGLE",
+    "PLATE_02_APPLE",
+    "PLATE_03_MICROSOFT",
+    "PLATE_04_X",
+    "PLATE_05_YOUTUBE",
+    "PLATE_06_TIKTOK",
+    "PLATE_07_INSTAGRAM",
+    "PLATE_08_EMAIL",
+    "PLATE_09_ENTER",
+    "PLATE_10_REPLAY",
+    "PLATE_11_WALLET"
+  ],
+  "plates": [
+    {
+      "index": 1,
+      "id": "google",
+      "nodeName": "PLATE_01_GOOGLE",
+      "label": "Google Sign-In",
+      "shortLabel": "GOOGLE",
+      "category": "SIGN_IN_DOOR",
+      "provider": "google",
+      "authStatus": "AWAITING_FOUNDER_OAUTH",
+      "accentHex": "#54ecff",
+      "ringAngleDeg": 0.0,
+      "explodeVector": [
+        0.0,
+        1.55,
+        0.25
+      ],
+      "action": {
+        "type": "SIGN_IN_OAUTH",
+        "target": "/api/auth/oauth/google",
+        "requiresAuth": false
+      },
+      "bullets": [
+        {
+          "id": "google_1",
+          "title": "OAuth Door Inside Coin",
+          "explanation": "Google identity sign-in lives directly inside the mechanical coin door \u2014 zero external HTML buttons on the main page."
+        },
+        {
+          "id": "google_2",
+          "title": "Honest Registration Gate",
+          "explanation": "No simulated or fake logins: until the Founder registers Google OAuth client credentials on the server, this door reports its honest awaiting-registration status."
+        },
+        {
+          "id": "google_3",
+          "title": "Unlocks Sovereign Entry",
+          "explanation": "Once authenticated through any active door, the File 194 gate releases PLATE_09_ENTER so you can fly through the coin into the 29 worlds."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "apple",
+      "nodeName": "PLATE_02_APPLE",
+      "label": "Apple Sign-In",
+      "shortLabel": "APPLE",
+      "category": "SIGN_IN_DOOR",
+      "provider": "apple",
+      "authStatus": "AWAITING_FOUNDER_OAUTH",
+      "accentHex": "#54ecff",
+      "ringAngleDeg": 32.73,
+      "explodeVector": [
+        0.84,
+        1.3,
+        0.25
+      ],
+      "action": {
+        "type": "SIGN_IN_OAUTH",
+        "target": "/api/auth/oauth/apple",
+        "requiresAuth": false
+      },
+      "bullets": [
+        {
+          "id": "apple_1",
+          "title": "Apple ID Mechanical Plate",
+          "explanation": "Dedicated bronze-and-obsidian sign-in plate articulated out of the cylinder carapace for Sign in with Apple."
+        },
+        {
+          "id": "apple_2",
+          "title": "Privacy-First Verification",
+          "explanation": "Designed for Apple relay verification with zero third-party ad trackers; reports honest awaiting-registration status until Founder Apple Services credentials are bound."
+        },
+        {
+          "id": "apple_3",
+          "title": "File 194 Gate Enforcement",
+          "explanation": "Every visitor must pass a real sign-in door before crossing the coin threshold \u2014 zero guest bypass."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "microsoft",
+      "nodeName": "PLATE_03_MICROSOFT",
+      "label": "Microsoft Sign-In",
+      "shortLabel": "MICROSOFT",
+      "category": "SIGN_IN_DOOR",
+      "provider": "microsoft",
+      "authStatus": "AWAITING_FOUNDER_OAUTH",
+      "accentHex": "#54ecff",
+      "ringAngleDeg": 65.45,
+      "explodeVector": [
+        1.41,
+        0.64,
+        0.25
+      ],
+      "action": {
+        "type": "SIGN_IN_OAUTH",
+        "target": "/api/auth/oauth/microsoft",
+        "requiresAuth": false
+      },
+      "bullets": [
+        {
+          "id": "microsoft_1",
+          "title": "Microsoft Entra Door",
+          "explanation": "Mechanical sign-in plate for Microsoft personal and enterprise accounts, integrated into the radial cylinder ring."
+        },
+        {
+          "id": "microsoft_2",
+          "title": "Honest Credential Status",
+          "explanation": "Displays real server readiness \u2014 reports awaiting Founder OAuth registration rather than faking a session."
+        },
+        {
+          "id": "microsoft_3",
+          "title": "Direct Sovereign Session",
+          "explanation": "Binds your signed-in citizen profile directly to your PROVADIA session cookie and home instruments behind the door."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "x",
+      "nodeName": "PLATE_04_X",
+      "label": "X Sign-In",
+      "shortLabel": "X",
+      "category": "SIGN_IN_DOOR",
+      "provider": "x",
+      "authStatus": "AWAITING_FOUNDER_OAUTH",
+      "accentHex": "#54ecff",
+      "ringAngleDeg": 98.18,
+      "explodeVector": [
+        1.53,
+        -0.22,
+        0.25
+      ],
+      "action": {
+        "type": "SIGN_IN_OAUTH",
+        "target": "/api/auth/oauth/x",
+        "requiresAuth": false
+      },
+      "bullets": [
+        {
+          "id": "x_1",
+          "title": "X Identity Plate",
+          "explanation": "Articulated X (Twitter) sign-in door mounted on the cylinder body, replacing the removed HTML landing bar."
+        },
+        {
+          "id": "x_2",
+          "title": "Zero Fake Auth",
+          "explanation": "Communicates directly with the live auth backend and reports honest awaiting-registration state until X OAuth 2.0 keys are configured."
+        },
+        {
+          "id": "x_3",
+          "title": "Creator Handle Linking",
+          "explanation": "Built to link public creator identity to your PROVADIA citizen record once OAuth keys are activated."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "youtube",
+      "nodeName": "PLATE_05_YOUTUBE",
+      "label": "YouTube Sign-In",
+      "shortLabel": "YOUTUBE",
+      "category": "SIGN_IN_DOOR",
+      "provider": "youtube",
+      "authStatus": "AWAITING_FOUNDER_OAUTH",
+      "accentHex": "#54ecff",
+      "ringAngleDeg": 130.91,
+      "explodeVector": [
+        1.17,
+        -1.01,
+        0.25
+      ],
+      "action": {
+        "type": "SIGN_IN_OAUTH",
+        "target": "/api/auth/oauth/youtube",
+        "requiresAuth": false
+      },
+      "bullets": [
+        {
+          "id": "youtube_1",
+          "title": "YouTube Creator Door",
+          "explanation": "Dedicated mechanical plate for YouTube channel sign-in, emerging smoothly during the weighted cylinder rotation."
+        },
+        {
+          "id": "youtube_2",
+          "title": "Transparent Server Check",
+          "explanation": "Queries real backend provider registration and informs the visitor honestly if YouTube OAuth is not yet enabled."
+        },
+        {
+          "id": "youtube_3",
+          "title": "Media Universe Ready",
+          "explanation": "Connects verified channel identity into PROVADIA's creator and social worlds after crossing the coin door."
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "id": "tiktok",
+      "nodeName": "PLATE_06_TIKTOK",
+      "label": "TikTok Sign-In",
+      "shortLabel": "TIKTOK",
+      "category": "SIGN_IN_DOOR",
+      "provider": "tiktok",
+      "authStatus": "AWAITING_FOUNDER_OAUTH",
+      "accentHex": "#54ecff",
+      "ringAngleDeg": 163.64,
+      "explodeVector": [
+        0.44,
+        -1.49,
+        0.25
+      ],
+      "action": {
+        "type": "SIGN_IN_OAUTH",
+        "target": "/api/auth/oauth/tiktok",
+        "requiresAuth": false
+      },
+      "bullets": [
+        {
+          "id": "tiktok_1",
+          "title": "TikTok Mechanical Door",
+          "explanation": "One of the eight radial sign-in plates built into the coin body so every entry control belongs to the instrument."
+        },
+        {
+          "id": "tiktok_2",
+          "title": "Honest Registration Gate",
+          "explanation": "Never fakes a login; presents clear server-backed awaiting-registration status until Founder TikTok OAuth credentials are active."
+        },
+        {
+          "id": "tiktok_3",
+          "title": "Unified Citizen Identity",
+          "explanation": "Links creator presence to your authenticated PROVADIA citizen account under the File 194 gate."
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "id": "instagram",
+      "nodeName": "PLATE_07_INSTAGRAM",
+      "label": "Instagram Sign-In",
+      "shortLabel": "INSTAGRAM",
+      "category": "SIGN_IN_DOOR",
+      "provider": "instagram",
+      "authStatus": "AWAITING_FOUNDER_OAUTH",
+      "accentHex": "#54ecff",
+      "ringAngleDeg": 196.36,
+      "explodeVector": [
+        -0.44,
+        -1.49,
+        0.25
+      ],
+      "action": {
+        "type": "SIGN_IN_OAUTH",
+        "target": "/api/auth/oauth/instagram",
+        "requiresAuth": false
+      },
+      "bullets": [
+        {
+          "id": "instagram_1",
+          "title": "Instagram Visual Door",
+          "explanation": "Radial bronze plate for Instagram account authentication inside the illuminated coin chamber."
+        },
+        {
+          "id": "instagram_2",
+          "title": "Server-Verified Readiness",
+          "explanation": "Reports live OAuth readiness honestly \u2014 awaiting Founder Meta/Instagram app keys \u2014 with zero synthetic sessions."
+        },
+        {
+          "id": "instagram_3",
+          "title": "Gallery & City Access",
+          "explanation": "Designed to carry your verified social identity into the Eternal Gallery and Sovereign City once enabled."
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "id": "email",
+      "nodeName": "PLATE_08_EMAIL",
+      "label": "Personal Account (Email)",
+      "shortLabel": "EMAIL",
+      "category": "SIGN_IN_DOOR",
+      "provider": "email",
+      "authStatus": "LIVE_EMAIL_PBKDF2",
+      "accentHex": "#5ceab8",
+      "ringAngleDeg": 229.09,
+      "explodeVector": [
+        -1.17,
+        -1.01,
+        0.25
+      ],
+      "action": {
+        "type": "OPEN_EMAIL_AUTH_SHEET",
+        "target": "/api/auth/email",
+        "requiresAuth": false
+      },
+      "bullets": [
+        {
+          "id": "email_1",
+          "title": "Live Sovereign Email Door",
+          "explanation": "Active right now: register or sign in with your personal email and password directly inside the coin's diegetic holographic sheet."
+        },
+        {
+          "id": "email_2",
+          "title": "PBKDF2 Hardened Auth",
+          "explanation": "Credentials are salted and hashed with PBKDF2 on the sovereign VPS backend \u2014 zero plaintext storage and zero third-party dependency."
+        },
+        {
+          "id": "email_3",
+          "title": "Immediate Coin Unlock",
+          "explanation": "Completing sign-in immediately unlocks PLATE_09_ENTER and opens passage through the coin into the 29 worlds and v16.0 homes."
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "id": "enter",
+      "nodeName": "PLATE_09_ENTER",
+      "label": "ENTER PROVADIA",
+      "shortLabel": "ENTER",
+      "category": "GATE_ENTER",
+      "provider": null,
+      "authStatus": "LOCKED_UNTIL_SIGNED_IN",
+      "accentHex": "#f0c975",
+      "ringAngleDeg": 261.82,
+      "explodeVector": [
+        -1.53,
+        -0.22,
+        0.35
+      ],
+      "action": {
+        "type": "ENTER_THROUGH_COIN",
+        "target": "#enter-provadia",
+        "requiresAuth": true
+      },
+      "bullets": [
+        {
+          "id": "enter_1",
+          "title": "File 194 Sovereign Gate",
+          "explanation": "Remains locked until you sign in through an active coin door (such as Personal Account Email) \u2014 no guest entry."
+        },
+        {
+          "id": "enter_2",
+          "title": "Fly Through the Coin",
+          "explanation": "Once unlocked, activating ENTER separates the golden iris wide and launches the camera straight through the heart into PROVADIA."
+        },
+        {
+          "id": "enter_3",
+          "title": "29 Worlds & 238 Agents",
+          "explanation": "Behind this threshold stand all 29 canonical islands, v16.0 citizen homes, home instruments, and the 238-agent workforce untouched."
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "id": "replay",
+      "nodeName": "PLATE_10_REPLAY",
+      "label": "REPLAY Sequence",
+      "shortLabel": "REPLAY",
+      "category": "REPLAY",
+      "provider": null,
+      "authStatus": "ALWAYS_READY",
+      "accentHex": "#54ecff",
+      "ringAngleDeg": 294.55,
+      "explodeVector": [
+        -1.41,
+        0.64,
+        0.25
+      ],
+      "action": {
+        "type": "REPLAY_OPENING",
+        "target": "replay",
+        "requiresAuth": false
+      },
+      "bullets": [
+        {
+          "id": "replay_1",
+          "title": "Full Mechanical Re-Entry",
+          "explanation": "Retracts the 11 plates and holographic screens back into the sealed carapace, then replays the rise out of the golden astrolabe hole."
+        },
+        {
+          "id": "replay_2",
+          "title": "Three Weighted Turns",
+          "explanation": "Re-runs the deliberate, slow-motion spaceship-door rotation with interior cyan light pouring through every separating seam."
+        },
+        {
+          "id": "replay_3",
+          "title": "Zero Page Reload",
+          "explanation": "Resets the instrument choreography cleanly in-place while preserving your live session and live chain/coin telemetry."
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "id": "wallet",
+      "nodeName": "PLATE_11_WALLET",
+      "label": "PROVADIA Wallet",
+      "shortLabel": "WALLET",
+      "category": "WALLET",
+      "provider": null,
+      "authStatus": "ALWAYS_READY",
+      "accentHex": "#f0c975",
+      "ringAngleDeg": 327.27,
+      "explodeVector": [
+        -0.84,
+        1.3,
+        0.3
+      ],
+      "action": {
+        "type": "OPEN_WALLET",
+        "target": "/wallet.html",
+        "requiresAuth": false
+      },
+      "bullets": [
+        {
+          "id": "wallet_1",
+          "title": "Sovereign Wallet Portal",
+          "explanation": "Opens the dedicated PROVADIA Wallet interface (/wallet.html) directly from the mechanical cylinder plate."
+        },
+        {
+          "id": "wallet_2",
+          "title": "Chain 777111 & Solana",
+          "explanation": "Bridges visibility across PROVADIA Chain 777111 contracts and the verified Solana PROVADIA coin mint (9UE6...pump)."
+        },
+        {
+          "id": "wallet_3",
+          "title": "Non-Custodial Clarity",
+          "explanation": "Your keys remain yours; connects cleanly without intrusive popups or external landing-page clutter."
+        }
+      ]
+    }
+  ],
+  "glbBuildReport": {
+    "bytes": 6761300,
+    "megabytes": 6.448,
+    "sha256": "53d2165ae7b15e7957eccfbf5b56e0be8b266874b14c77a00a46f74b02865fb4",
+    "nodeCount": 24,
+    "plateNodeCount": 11,
+    "imageCount": 7,
+    "requiredNodesPresent": true
+  }
+}

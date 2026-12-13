@@ -402,6 +402,9 @@
     return {
       ok: true,
       mode: mode,
+      liveRead: false,
+      stale: true,
+      feedStatus: 'UNAVAILABLE_OFFLINE',
       networkName: 'PROVADIA Sovereign EVM Network (Chain ID 777111)',
       chainId: 777111,
       chainIdHex: '0xbdb97',
@@ -452,11 +455,14 @@
       magicEdenUrl: 'https://magiceden.us/item-details/7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV',
     };
     var live = rc && rc.getLiveSolana ? rc.getLiveSolana() : {};
+    var isLive = Boolean(live && live.fetchedAtUtc);
     return {
       ok: true,
       mode: mode,
       readOnly: true,
-      liveRead: Boolean(live && live.fetchedAtUtc),
+      liveRead: isLive,
+      stale: !isLive,
+      feedStatus: isLive ? 'LIVE' : 'STALE_OR_UNAVAILABLE',
       source: (live && live.source) || 'CANONICAL_ONCHAIN_PUBLIC_RECORD_AWAITING_LIVE_FEED',
       fetchedAtUtc: (live && live.fetchedAtUtc) || null,
       coin: sol,
