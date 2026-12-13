@@ -1778,6 +1778,108 @@
       }, 200, mode));
     }
 
+    // 23. File 237 v18.1 — Part C2 Living Map, Pinned Route Recipes, Items 9-11 House Panels & Citizen Arrangement Sync (zero-404 offline fallbacks)
+    if (method === 'GET' && p === '/api/mesh/map/events') {
+      return Promise.resolve(respond({ ok: true, live: false, mode: mode, idle: true, events: [], totals: { freeUsd: 0, ollamaCreditUsd: 0 } }, 200, mode));
+    }
+    if (method === 'GET' && (p === '/api/mesh/map/traces' || p === '/api/mesh/map/topology')) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        rings: ['Platforms', 'Runners', 'Specialists', 'Worlds'],
+        traces: [],
+        nodes: [],
+      }, 200, mode));
+    }
+    if (method === 'GET' && (p.indexOf('/api/mesh/map/receipt/') === 0 || p.indexOf('/api/mesh/map/replay/') === 0)) {
+      return Promise.resolve(respond({ ok: true, live: false, mode: mode, found: false, events: [] }, 200, mode));
+    }
+    if (method === 'GET' && (p === '/api/mesh/recipes' || p === '/api/mesh/recipes/runs' || p === '/api/mesh/recipes/dead-letter')) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        recipes: [
+          { id: 'recipe-film-bank-to-social-7', name: 'Film Bank -> Clip Formatter -> Owner-Approval Gate -> 7 Social Cards', hardGate: true },
+          { id: 'recipe-chain-777111-entitlement-home', name: 'Chain 777111 Receipt -> Entitlement Check -> Home Hub', hardGate: false },
+        ],
+        runs: [],
+        deadLetter: [],
+      }, 200, mode));
+    }
+    if (method === 'POST' && p.indexOf('/api/mesh/recipes/') === 0 && p.indexOf('/run') !== -1) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        status: 'AWAITING_LIVE_VPS_DISPATCHER',
+        costUsd: 0,
+      }, 200, mode));
+    }
+    if (method === 'GET' && (p === '/api/panel/telegram/status' || p === '/api/panel/telegram/messages')) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        agentId: 'AGENT_PANEL_TELEGRAM',
+        botHandle: '@OneJobKitsBot',
+        directUrl: 'https://t.me/OneJobKitsBot',
+        messages: [],
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/panel/telegram/send') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        botHandle: '@OneJobKitsBot',
+        reply: 'Offline preview — connect api.provadiacoin.com or open https://t.me/OneJobKitsBot directly.',
+      }, 200, mode));
+    }
+    if (method === 'GET' && (p === '/api/panel/support/status' || p === '/api/panel/support/tickets')) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        agentId: 'AGENT_PANEL_SUPPORT',
+        mailbox: 'onejobkits@gmail.com',
+        watchDiscipline: '5-minute live response watch',
+        tickets: [],
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/panel/support/message') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        mailbox: 'onejobkits@gmail.com',
+        reply: 'Recorded locally while offline — live tickets route to onejobkits@gmail.com (5-min watch discipline).',
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/panel/community/status') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        panels: [
+          { id: 'discord', agentId: 'AGENT_PANEL_DISCORD', name: 'Discord', url: 'https://discord.gg/kjrEhpcqcP', pairedLabel: 'OneJobKits + PROVADIA Discord' },
+          { id: 'reddit', agentId: 'AGENT_PANEL_REDDIT', name: 'Reddit', url: 'https://www.reddit.com/r/provadia/', secondaryUrl: 'https://www.reddit.com/r/onejobkits/' },
+          { id: 'trustpilot', agentId: 'AGENT_PANEL_TRUSTPILOT', name: 'Trustpilot', url: 'https://www.trustpilot.com/review/onejobkits.com', secondaryUrl: 'https://www.trustpilot.com/review/provadiacoin.com' },
+          { id: 'judgeme', agentId: 'AGENT_PANEL_JUDGEME', name: 'Judge.me', url: 'https://judge.me/reviews/stores/onejobkits.com' },
+        ],
+      }, 200, mode));
+    }
+    if (p === '/api/citizen/arrangement') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        storage: 'LOCAL_BROWSER_FALLBACK',
+        arrangement: (body && typeof body === 'object' && body.screenId) ? body : null,
+      }, 200, mode));
+    }
+
     // Catch-all: NEVER return 404 or 503 on /api/* — always return honest HTTP 200 labeled fallback
     return Promise.resolve(respond({
       ok: false,

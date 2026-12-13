@@ -698,20 +698,511 @@ body.prv-screen-body ::-webkit-scrollbar-thumb {
   font-family: var(--prv-font-mono);
 }
 
+/* ============================================================================
+ * PROVADIA v18.1 ADDENDUMS — CITIZEN ARRANGEMENT LAW, 4 SMALL PANELS ROW,
+ * PART C2 LIVING MAP NOODLES & FILE 244 (CITIZEN DIRECT vs HOUSE VOICE GATE)
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * 1. CITIZEN ARRANGEMENT LAW (ZOOM · DRAG · RESIZE SUPER-BIG <-> SUPER-SMALL)
+ * ---------------------------------------------------------------------------- */
+.prv-arrange-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--prv-radius-md);
+  background: linear-gradient(135deg, rgba(10, 20, 34, 0.92), rgba(34, 25, 14, 0.84));
+  border: 1px solid var(--prv-border-bronze);
+  box-shadow: var(--prv-shadow-panel);
+}
+
+.prv-arrange-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prv-arrange-zoom-readout {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--prv-border-cyan);
+  background: rgba(6, 18, 30, 0.86);
+  font-family: var(--prv-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--prv-cyan);
+  letter-spacing: 0.08em;
+}
+
+.prv-arrange-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(226, 188, 107, 0.34);
+  background: rgba(10, 20, 34, 0.84);
+  color: var(--prv-gold-bright);
+  font-family: var(--prv-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.prv-arrange-btn:hover {
+  border-color: var(--prv-cyan);
+  color: var(--prv-cyan);
+  box-shadow: 0 0 14px rgba(84, 236, 255, 0.24);
+}
+
+.prv-arrange-btn.is-active {
+  border-color: var(--prv-cyan);
+  background: linear-gradient(135deg, rgba(16, 62, 84, 0.9), rgba(10, 32, 48, 0.95));
+  color: var(--prv-cyan);
+  box-shadow: 0 0 18px rgba(84, 236, 255, 0.32);
+}
+
+[data-arrange-panel] {
+  position: relative;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  transform-origin: top left;
+}
+
+[data-arrange-panel].is-arrange-customized {
+  border-color: rgba(84, 236, 255, 0.52);
+}
+
+[data-arrange-panel].is-arrange-dragging,
+[data-arrange-panel].is-arrange-resizing {
+  z-index: 950 !important;
+  border-color: var(--prv-cyan) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 28px rgba(84, 236, 255, 0.36) !important;
+  user-select: none;
+}
+
+.prv-arrange-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px dashed rgba(226, 188, 107, 0.44);
+  background: rgba(7, 15, 26, 0.88);
+  color: var(--prv-gold);
+  font-family: var(--prv-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: grab;
+  user-select: none;
+}
+
+.prv-arrange-handle:active {
+  cursor: grabbing;
+  border-color: var(--prv-cyan);
+  color: var(--prv-cyan);
+}
+
+.prv-arrange-resize-corner {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 0 0 10px 0;
+  cursor: nwse-resize;
+  z-index: 12;
+  background:
+    linear-gradient(135deg, transparent 48%, rgba(226, 188, 107, 0.55) 49%, rgba(226, 188, 107, 0.55) 56%, transparent 57%),
+    linear-gradient(135deg, transparent 70%, rgba(84, 236, 255, 0.72) 71%, rgba(84, 236, 255, 0.72) 78%, transparent 79%);
+  opacity: 0.72;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.prv-arrange-resize-corner:hover {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.prv-arrange-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1200;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--prv-border-cyan);
+  background: rgba(6, 16, 28, 0.95);
+  color: var(--prv-cyan);
+  font-family: var(--prv-font-mono);
+  font-size: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.62), var(--prv-shadow-cyan);
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. ITEM 11 — FOUR SMALL PANELS ROW (DISCORD · REDDIT · TRUSTPILOT · JUDGE.ME)
+ *    Small in footprint only — each works whole and is fully arrangeable!
+ * ---------------------------------------------------------------------------- */
+.prv-small-panels-section {
+  margin-top: 20px;
+}
+
+.prv-small-panels-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.prv-small-panels-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.prv-small-panel-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 15px 18px;
+  min-height: 186px;
+  border-radius: var(--prv-radius-md);
+  background: linear-gradient(160deg, rgba(12, 22, 36, 0.92), rgba(24, 18, 11, 0.84));
+  border: 1px solid var(--prv-border-bronze);
+  box-shadow: var(--prv-shadow-panel);
+}
+
+.prv-small-panel-card:hover {
+  border-color: var(--prv-border-cyan);
+  box-shadow: var(--prv-shadow-panel), 0 0 22px rgba(84, 236, 255, 0.16);
+}
+
+.prv-small-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.prv-small-panel-title {
+  margin: 0;
+  font-family: var(--prv-font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--prv-gold-bright);
+  text-transform: uppercase;
+}
+
+.prv-small-panel-meta {
+  font-size: 12px;
+  color: var(--prv-text-secondary);
+  line-height: 1.42;
+}
+
+.prv-small-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.prv-small-panel-card--discord  { border-top: 2px solid #7d8bff; }
+.prv-small-panel-card--reddit   { border-top: 2px solid #ff7b47; }
+.prv-small-panel-card--trustpilot { border-top: 2px solid #5ceab8; }
+.prv-small-panel-card--judgeme  { border-top: 2px solid #f0c975; }
+
+/* ----------------------------------------------------------------------------
+ * 3. PART C2 — LIVING MAP SVG NOODLE ANIMATIONS & PINNED ROUTE RECIPES
+ *    Dark & still when idle; real events only (CYAN OK · RED SNAP · AMBER REROUTE)
+ * ---------------------------------------------------------------------------- */
+.prv-living-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.prv-living-map-stage {
+  position: relative;
+  width: 100%;
+  min-height: 560px;
+  border-radius: var(--prv-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--prv-border-bronze);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(16, 48, 70, 0.34) 0%, rgba(5, 11, 20, 0.94) 68%, #03070d 100%);
+  box-shadow: var(--prv-shadow-panel);
+}
+
+.prv-living-map-stage.is-map-idle {
+  background: radial-gradient(circle at 50% 50%, rgba(10, 20, 32, 0.46) 0%, #03060c 78%);
+}
+
+.prv-living-map-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  display: block;
+}
+
+/* Concentric 4 Rings: Platforms · Runners · Specialists · Worlds */
+.prv-map-ring {
+  fill: none;
+  stroke: rgba(226, 188, 107, 0.22);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 6;
+}
+
+.prv-map-ring-label {
+  fill: rgba(226, 188, 107, 0.72);
+  font-family: var(--prv-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Agent Nodes & Backpressure Queue Badges */
+.prv-map-node {
+  cursor: pointer;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.prv-map-node.is-idle {
+  opacity: 0.42;
+}
+
+.prv-map-node.is-active {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(84, 236, 255, 0.72));
+}
+
+.prv-map-node-queue {
+  fill: #071322;
+  stroke: var(--prv-amber);
+  stroke-width: 1.5;
+}
+
+/* Live Noodles (ONLY lit by real Part C events) */
+.prv-noodle {
+  fill: none;
+  stroke-linecap: round;
+  cursor: pointer;
+  transition: stroke-width 0.18s ease, opacity 0.22s ease;
+}
+
+.prv-noodle--ok {
+  stroke: var(--prv-cyan);
+  stroke-width: 2.6;
+  stroke-dasharray: 10 8;
+  filter: drop-shadow(0 0 7px rgba(84, 236, 255, 0.78));
+  animation: prvNoodleFlow 1.35s linear infinite;
+}
+
+.prv-noodle--red-snap {
+  stroke: #ff4757;
+  stroke-width: 3.4;
+  stroke-dasharray: 7 7;
+  filter: drop-shadow(0 0 11px rgba(255, 71, 87, 0.92));
+  animation: prvNoodleRedSnap 0.85s ease-in-out infinite;
+}
+
+.prv-noodle--amber-reroute {
+  stroke: #ffbe5c;
+  stroke-width: 3.0;
+  stroke-dasharray: 12 6;
+  filter: drop-shadow(0 0 10px rgba(255, 190, 92, 0.88));
+  animation: prvNoodleAmberReroute 1.05s linear infinite;
+}
+
+.prv-noodle--dead-letter {
+  stroke: #ff6b7a;
+  stroke-width: 2.6;
+  stroke-dasharray: 3 6;
+  animation: prvDeadLetterPulse 1.6s ease-in-out infinite;
+}
+
+/* Pinned Route Recipe Rails: dotted at rest -> solid glowing rail while running */
+.prv-recipe-rail {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.prv-recipe-rail--dotted {
+  stroke: rgba(226, 188, 107, 0.44);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 7;
+}
+
+.prv-recipe-rail--solid {
+  stroke: var(--prv-gold-bright);
+  stroke-width: 3.2;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 10px rgba(248, 222, 160, 0.82));
+}
+
+@keyframes prvNoodleFlow {
+  from { stroke-dashoffset: 36; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes prvNoodleRedSnap {
+  0%, 100% { opacity: 1; stroke-width: 3.6; }
+  45%      { opacity: 0.22; stroke-width: 1.4; }
+  60%      { opacity: 0.95; stroke-width: 4.0; }
+}
+
+@keyframes prvNoodleAmberReroute {
+  from { stroke-dashoffset: 36; opacity: 0.88; }
+  50%  { opacity: 1; }
+  to   { stroke-dashoffset: 0; opacity: 0.88; }
+}
+
+@keyframes prvDeadLetterPulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+.prv-map-caution-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--prv-radius-sm);
+  border: 1px solid rgba(255, 190, 92, 0.56);
+  background: rgba(58, 36, 10, 0.78);
+  color: var(--prv-amber);
+  font-family: var(--prv-font-mono);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.prv-receipt-inspector {
+  padding: 16px;
+  border-radius: var(--prv-radius-md);
+  background: rgba(5, 12, 22, 0.94);
+  border: 1px solid var(--prv-border-cyan);
+  box-shadow: var(--prv-shadow-panel), var(--prv-shadow-cyan);
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. FILE 244 — THE PEOPLE POST: CITIZEN DIRECT vs HOUSE VOICE 403 GATE BADGES
+ * ---------------------------------------------------------------------------- */
+.prv-f244-split-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--prv-radius-sm);
+  background: rgba(7, 16, 28, 0.86);
+  border: 1px solid rgba(226, 188, 107, 0.26);
+  margin-bottom: 12px;
+}
+
+.prv-badge-citizen-direct {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(92, 234, 184, 0.65);
+  background: linear-gradient(135deg, rgba(12, 58, 44, 0.88), rgba(8, 34, 30, 0.92));
+  color: var(--prv-emerald);
+  font-family: var(--prv-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 0 14px rgba(92, 234, 184, 0.22);
+}
+
+.prv-badge-house-gate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 107, 122, 0.65);
+  background: linear-gradient(135deg, rgba(68, 18, 28, 0.88), rgba(44, 16, 20, 0.92));
+  color: #ff99a4;
+  font-family: var(--prv-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 0 14px rgba(255, 107, 122, 0.22);
+}
+
+.prv-platform-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 190, 92, 0.42);
+  background: rgba(46, 30, 10, 0.72);
+  color: var(--prv-amber);
+  font-family: var(--prv-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.prv-btn--citizen-direct {
+  border-color: rgba(92, 234, 184, 0.72);
+  background: linear-gradient(135deg, rgba(14, 72, 54, 0.92), rgba(9, 42, 34, 0.96));
+  color: var(--prv-emerald);
+}
+
+.prv-btn--citizen-direct:hover {
+  border-color: var(--prv-gold-bright);
+  color: var(--prv-gold-bright);
+  box-shadow: 0 0 22px rgba(92, 234, 184, 0.32);
+}
+
+.prv-btn--house-gate {
+  border-color: rgba(255, 107, 122, 0.65);
+  background: linear-gradient(135deg, rgba(84, 24, 34, 0.9), rgba(48, 14, 22, 0.95));
+  color: #ffb3bc;
+}
+
 /* ----------------------------------------------------------------------------
  * RESPONSIVE BREAKPOINTS (MOBILE -> DESKTOP -> NATIVE 4K)
  * ---------------------------------------------------------------------------- */
 @media (max-width: 1120px) {
   .prv-grid-3,
-  .prv-grid-4 {
+  .prv-grid-4,
+  .prv-small-panels-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .prv-living-map-layout {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 780px) {
   .prv-grid-2,
   .prv-grid-3,
-  .prv-grid-4 {
+  .prv-grid-4,
+  .prv-small-panels-row {
     grid-template-columns: 1fr;
   }
   .prv-shell {
@@ -734,5 +1225,17 @@ body.prv-screen-body ::-webkit-scrollbar-thumb {
   .prv-3d-stage,
   .prv-video-stage {
     min-height: 760px;
+  }
+  .prv-living-map-stage,
+  .prv-living-map-svg {
+    min-height: 920px;
+  }
+  .prv-small-panel-card {
+    min-height: 230px;
+    padding: 18px 20px 22px;
+  }
+  .prv-arrange-resize-corner {
+    width: 26px;
+    height: 26px;
   }
 }

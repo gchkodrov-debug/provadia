@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA — The Living Map &amp; Pinned Route Recipes (Part C2)</title>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+</head>
+<body class="prv-screen-body" data-screen-id="living_map">
+  <!-- Organization Law Unified Top Screen Navigation -->
+  <div id="provadia-screens-nav-root"></div>
+
+  <main class="prv-shell">
+    <header class="prv-hero">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div id="living-map-coin-logo"></div>
+        <div>
+          <div class="prv-eyebrow">PART C2 · READ-ONLY TRUTH INSTRUMENT · ZERO N8N · ZERO FAKE ANIMATIONS</div>
+          <h1 class="prv-h1">THE LIVING MAP &amp; PINNED ROUTE RECIPES</h1>
+          <p class="prv-lead">
+            4 concentric rings (<strong>Platforms · Runners · Specialists · Worlds</strong>) fed strictly from real Part C logged exchanges.
+            Dark &amp; still when idle. Click any glowing noodle to open its exact logged receipt.
+          </p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="living-map-status-pill" class="prv-pill is-gold">INITIALIZING TRUTH STREAM...</span>
+        <button id="btn-map-refresh" type="button" class="prv-btn prv-btn--ghost">↻ Refresh</button>
+      </div>
+    </header>
+
+    <!-- AI Surfer 5-Stage Choreography Bar -->
+    <div id="living-map-surfer-bar"></div>
+
+    <!-- Live Cost Counter & Guards -->
+    <section id="living-map-stats" class="prv-grid-4" style="margin-bottom:14px;"></section>
+    <section id="living-map-guards" style="margin-bottom:16px;"></section>
+
+    <!-- Primary Split: Living Map SVG Canvas + Receipt Inspector & Controls -->
+    <section class="prv-living-map-layout">
+      <!-- Arrangeable Panel 1: Living Map SVG Truth Canvas -->
+      <div class="prv-panel prv-panel--holo" data-arrange-panel="living_map_canvas" style="padding:14px;">
+        <div class="prv-panel-title">
+          <span>Concentric 4-Ring Living Map (Real Traffic Only)</span>
+          <span class="prv-pill is-cyan">CYAN OK · RED SNAP · AMBER REROUTE</span>
+        </div>
+
+        <div id="living-map-stage" class="prv-living-map-stage is-map-idle">
+          <svg id="living-map-svg" class="prv-living-map-svg" role="img" aria-label="PROVADIA Living Map of Real Agent Traffic"></svg>
+        </div>
+
+        <!-- Live Trigger Controls (Real Part C Calls & Pinned Recipes) -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button id="btn-fire-known-call" type="button" class="prv-btn">⚡ Fire Known Mesh Call</button>
+          <button id="btn-run-recipe-2" type="button" class="prv-btn prv-btn--gold">▶ Run Recipe 2 (Chain 777111 → Home)</button>
+          <button id="btn-run-forced-fallback" type="button" class="prv-btn" style="border-color:#ffbe5c;color:#ffbe5c;">
+            ⚠ Forced Road-Fail Fallback (RED Snap → AMBER Reroute)
+          </button>
+          <button id="btn-run-recipe-1-unapproved" type="button" class="prv-btn prv-btn--house-gate">
+            ⛔ Recipe 1 Unapproved (Dead-Letter Hold)
+          </button>
+          <button id="btn-run-recipe-1-approved" type="button" class="prv-btn prv-btn--citizen-direct">
+            ✓ Recipe 1 Owner-Approved (Film → 7 Cards)
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Arrangeable Receipt Inspector + Pinned Recipes + Replay Scrubber -->
+      <div style="display:grid;gap:16px;">
+        <div id="living-map-receipt" class="prv-receipt-inspector" data-arrange-panel="living_map_receipt"></div>
+
+        <div class="prv-panel" data-arrange-panel="living_map_replay">
+          <div class="prv-panel-title">
+            <span>Replay Scrubber</span>
+            <span id="living-map-replay-readout" class="prv-pill is-cyan">LIVE REAL-TIME MODE</span>
+          </div>
+          <label for="living-map-replay-select" style="display:block;font-size:12px;color:var(--prv-text-secondary);margin-bottom:6px;">
+            Select a real recorded trace to scrub step-by-step:
+          </label>
+          <select id="living-map-replay-select" class="prv-select" style="margin-bottom:10px;"></select>
+          <input id="living-map-replay-slider" type="range" min="0" max="0" value="0" style="width:100%;" disabled />
+        </div>
+
+        <div class="prv-panel prv-panel--gold" data-arrange-panel="living_map_recipes">
+          <div class="prv-panel-title">
+            <span>Pinned Route Recipes</span>
+            <span class="prv-pill is-gold">DOTTED → SOLID RAIL</span>
+          </div>
+          <div id="living-map-recipes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Real Event Log + Dead-Letter Hold -->
+    <section class="prv-grid-2" style="margin-top:18px;">
+      <div class="prv-panel" data-arrange-panel="living_map_event_log">
+        <div class="prv-panel-title">
+          <span>Real Part C Event Log</span>
+          <span class="prv-pill is-cyan">CLICK ROW FOR RECEIPT</span>
+        </div>
+        <div id="living-map-event-log"></div>
+      </div>
+
+      <div class="prv-panel" data-arrange-panel="living_map_dead_letter">
+        <div class="prv-panel-title">
+          <span>Dead-Letter Hold</span>
+          <span class="prv-pill is-warn">OWNER GATE &amp; EXHAUSTED ROUTES</span>
+        </div>
+        <div id="living-map-dead-letter"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+  <script type="module">
+    import { mountProvadiaCoinLogo, createSurferStageController } from '/js/provadia_coin_logo_v18.mjs';
+    import { initCitizenArrangementV18 } from '/js/provadia_citizen_arrangement_v18.mjs';
+    import { initLivingMapV18 } from '/js/provadia_living_map_v18.mjs';
+
+    mountProvadiaCoinLogo(document.getElementById('living-map-coin-logo'), {
+      size: 56,
+      title: '',
+      subtitle: '',
+      animated: true,
+    });
+
+    createSurferStageController(document.getElementById('living-map-surfer-bar'), {
+      initialStage: 'OPERATE',
+    });
+
+    initCitizenArrangementV18({ screenId: 'living_map' });
+
+    const mapApi = initLivingMapV18();
+
+    document.getElementById('btn-map-refresh')?.addEventListener('click', () => mapApi.refresh());
+    document.getElementById('btn-fire-known-call')?.addEventListener('click', () => mapApi.fireKnownCall());
+    document.getElementById('btn-run-recipe-2')?.addEventListener('click', () =>
+      mapApi.runRecipe('recipe-chain-777111-entitlement-home', {})
+    );
+    document.getElementById('btn-run-forced-fallback')?.addEventListener('click', () =>
+      mapApi.runForcedFallback('recipe-chain-777111-entitlement-home')
+    );
+    document.getElementById('btn-run-recipe-1-unapproved')?.addEventListener('click', () =>
+      mapApi.runRecipe('recipe-film-bank-to-social-7', { ownerApproved: false })
+    );
+    document.getElementById('btn-run-recipe-1-approved')?.addEventListener('click', () =>
+      mapApi.runRecipe('recipe-film-bank-to-social-7', {
+        ownerApproved: true,
+        approvalSignature: 'OWNER-APPROVED-LIVING-MAP',
+      })
+    );
+  </script>
+</body>
+</html>

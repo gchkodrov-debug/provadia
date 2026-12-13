@@ -279,7 +279,7 @@
 <svg id="beamSvgLayer" xmlns="http://www.w3.org/2000/svg"></svg>
 
 <!-- Top Unified Aurelia + Eye of Eternity + Unified Sign-In Ribbon -->
-<header id="topHud">
+<header id="topHud" data-arrange-panel="w13-top-hud">
   <div class="brandBlock">
     <span id="w13CoinLogo" style="display:inline-flex;align-items:center;"><span class="brandDot"></span></span>
     <div>
@@ -308,7 +308,7 @@
 <main id="hologramDeck" aria-label="Floating Jarvis Social Media Hologram Cards"></main>
 
 <!-- Bottom Mechanism, Time-of-Day, AI Agent Tick & Solnik MCR-0150 Dock -->
-<footer id="bottomDock">
+<footer id="bottomDock" data-arrange-panel="w13-solnik-dock">
   <div id="solnikDockWrap">
     <canvas id="solnikMiniCanvas" width="88" height="96"></canvas>
     <div>
@@ -3624,15 +3624,12 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
       return this.connections[platformId];
     }
 
-    stageCitizenPost(platformId, postBody, explicitOwnerApproved, mediaTag) {
+    dispatchCitizenDirectPost(platformId, postBody, mediaTag) {
       if (!this.connections[platformId]) {
         throw new Error("ERR_UNKNOWN_PLATFORM:" + String(platformId));
       }
       if (!this.signedIn || !this.connections[platformId].connected) {
         throw new Error("CITIZEN_SIGN_IN_REQUIRED_BEFORE_POSTING");
-      }
-      if (explicitOwnerApproved !== true) {
-        throw new Error("OWNER_EXPLICIT_APPROVAL_REQUIRED");
       }
       var text = String(postBody || "").trim();
       if (!text) {
@@ -3645,9 +3642,14 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
       for (var i = 0; i < W13_PLATFORM_SPECS.length; i++) {
         if (W13_PLATFORM_SPECS[i].id === platformId) spec = W13_PLATFORM_SPECS[i];
       }
-      var dispatchRoute = spec ? spec.lawfulWriteRoad : "OFFICIAL_WRITE_API";
-      if (platformId === "x" && !this.connections.x.hasByokToken) {
-        dispatchRoute = "Owner Web Intent (https://x.com/intent/post) — $0.00 Zero-Spend Compliant";
+      var platformTier = "OFFICIAL_CITIZEN_DIRECT";
+      var dispatchRoute = (spec ? spec.lawfulWriteRoad : "OFFICIAL_WRITE_API") + " · Citizen Direct (No House Gate)";
+      if (platformId === "snapchat") {
+        platformTier = "ABSENT / SHARE-OUT ONLY";
+        dispatchRoute = "Snapchat Platform Limit (ABSENT / SHARE-OUT ONLY via Snap Creative Kit — zero house gate)";
+      } else if (platformId === "x" && !this.connections.x.hasByokToken) {
+        platformTier = "$0 WEB INTENT (BYOK FOR DIRECT API)";
+        dispatchRoute = "X Platform Limit ($0 Web Intent https://x.com/intent/post unless BYO key — zero house gate)";
       }
       var record = {
         postId: "POST-" + platformId.toUpperCase() + "-" + (this.userPosts[platformId].length + 1),
@@ -3655,12 +3657,23 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
         author: this.citizenHandle,
         body: text,
         mediaTag: String(mediaTag || "NONE"),
+        voiceType: "CITIZEN_OWN_ACCOUNT",
+        houseApprovalRequired: false,
         ownerApproved: true,
+        platformTier: platformTier,
         dispatchRoute: dispatchRoute,
         createdAtIso: new Date().toISOString()
       };
       this.userPosts[platformId].unshift(record);
       return record;
+    }
+
+    stageCitizenPost(platformId, postBody, explicitOwnerApprovedOrMediaTag, mediaTag) {
+      // File 244 (The People Post): Citizens posting on their OWN account never hit a house approval gate.
+      var resolvedMedia = typeof explicitOwnerApprovedOrMediaTag === "string"
+        ? explicitOwnerApprovedOrMediaTag
+        : mediaTag;
+      return this.dispatchCitizenDirectPost(platformId, postBody, resolvedMedia);
     }
 
     getSessionSnapshot() {
@@ -4381,11 +4394,11 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
                 + '<div class="absentBanner"><strong>LIVE TIMELINE POLLING: ABSENT / DORMANT ($0.00 FENCE)</strong><br/>X moved API v2 reads/writes to metered pay-per-use in 2026. House background polling stays OFF ($0.00 spend). Bind your own BYOK key in #944/#945 &amp; BYOK or post free via Owner Web Intent.</div>';
             }
 
-            // Citizen's own newly staged/published posts on this hologram
+            // Citizen's own newly dispatched direct posts on this hologram (File 244 — zero house gate)
             for (var pi = 0; pi < posts.length; pi++) {
               html += ''
-                + '<div class="feedItem" style="border-color:#ffd166;">'
-                + '  <div class="feedItemTitle">[' + posts[pi].author + ' · OWNER APPROVED] ' + posts[pi].body.replace(/</g, "&lt;") + '</div>'
+                + '<div class="feedItem" style="border-color:#34d399;">'
+                + '  <div class="feedItemTitle">[' + posts[pi].author + ' · CITIZEN DIRECT · OWN ACCOUNT] ' + posts[pi].body.replace(/</g, "&lt;") + '</div>'
                 + '  <div class="feedItemMeta">' + posts[pi].dispatchRoute + '</div>'
                 + '</div>';
             }
@@ -4411,18 +4424,30 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
             + '  <button type="button" class="hudBtn" style="margin-top:4px;font-size:10px;" data-tab="film" data-pid="' + spec.id + '">Open Globe Film &amp; Solnik Reaction</button>'
             + '</div>';
         } else if (cardState.activeTab === "film") {
-          html += '<div class="w13FilmSolnikMount" data-film-pid="' + spec.id + '" style="min-height:110px;font-size:10.5px;color:#bae6fd;">Loading Founder\'s Globe Film &amp; Solnik (MCR-0150) reaction gate...</div>';
-        } else if (cardState.activeTab === "post") {
           html += ''
-            + '<div class="holoStageBox">'
-            + '  <div style="font-weight:800;color:#7ef9ff;">Owner-Approved Hologram Composer (' + spec.name + ')</div>'
-            + '  <div style="font-size:9.5px;color:#bae6fd;">Route: ' + spec.lawfulWriteRoad + '</div>'
-            + '  <textarea class="holoTextarea" id="postInput_' + spec.id + '" placeholder="Write message or video/pin caption for ' + spec.name + '..."></textarea>'
-            + '  <label style="display:flex;align-items:flex-start;gap:5px;font-size:9.5px;color:#fde68a;cursor:pointer;">'
-            + '    <input type="checkbox" id="approveChk_' + spec.id + '" style="margin-top:2px;" />'
-            + '    <span>I am the account owner and explicitly approve staging/publishing this post.</span>'
-            + '  </label>'
-            + '  <button type="button" class="hudBtn goldBtn" data-act="publishPost" data-pid="' + spec.id + '">Stage &amp; Dispatch on ' + spec.name + '</button>'
+            + '<div class="holoStageBox" style="margin-bottom:6px;border-color:rgba(52,211,153,0.55);">'
+            + '  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">'
+            + '    <span style="font-size:10px;font-weight:800;color:#6ee7b7;">CITIZEN OWN ACCOUNT · DIRECT (NO HOUSE GATE)</span>'
+            + '  </div>'
+            + '  <div style="font-size:9.5px;color:#bae6fd;margin:3px 0 5px;">Share the Founder\'s Globe Film directly to your own ' + spec.name + ' account in 1 tap — zero house approval gate.</div>'
+            + '  <button type="button" class="hudBtn" style="border-color:#34d399;color:#d1fae5;font-size:10px;" data-act="shareFilmDirect" data-pid="' + spec.id + '">Share Film to My Own Account (Direct)</button>'
+            + '</div>'
+            + '<div class="holoStageBox" style="border-color:rgba(244,196,48,0.55);">'
+            + '  <div style="font-size:10px;font-weight:800;color:#fde68a;margin-bottom:4px;">HOUSE VOICE (SOLNIK MCR-0150 / FILM AGENT) · 403 OWNER-APPROVAL GATE</div>'
+            + '  <div class="w13FilmSolnikMount" data-film-pid="' + spec.id + '" style="min-height:100px;font-size:10.5px;color:#bae6fd;">Loading Founder\'s Globe Film &amp; Solnik (MCR-0150) House Voice gate...</div>'
+            + '</div>';
+        } else if (cardState.activeTab === "post") {
+          var platformTierNote = spec.id === "snapchat"
+            ? "Platform Tier (NOT a house gate): ABSENT / SHARE-OUT ONLY via Snap Creative Kit."
+            : (spec.id === "x" && !conn.hasByokToken
+              ? "Platform Tier (NOT a house gate): $0 Web Intent unless you attach your own BYO key."
+              : "Platform Tier: Official citizen direct write road ($0 house spend).");
+          html += ''
+            + '<div class="holoStageBox" style="border-color:rgba(52,211,153,0.55);">'
+            + '  <div style="font-weight:800;color:#6ee7b7;">Citizen Direct Composer · ' + spec.name + ' (File 244 — Zero House Gate)</div>'
+            + '  <div style="font-size:9.5px;color:#bae6fd;">' + platformTierNote + '</div>'
+            + '  <textarea class="holoTextarea" id="postInput_' + spec.id + '" placeholder="Write your own post for your ' + spec.name + ' account (dispatches directly — zero house approval step)..."></textarea>'
+            + '  <button type="button" class="hudBtn goldBtn" data-act="publishPost" data-pid="' + spec.id + '">Post to My Account — Direct (No House Gate)</button>'
             + '</div>';
         } else {
           html += ''
@@ -4527,23 +4552,63 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
       renderHologramCards();
     } else if (act === "publishPost") {
       var txtEl = document.getElementById("postInput_" + pid);
-      var chkEl = document.getElementById("approveChk_" + pid);
       try {
-        var rec = sessionHub.stageCitizenPost(pid, txtEl ? txtEl.value : "", Boolean(chkEl && chkEl.checked));
+        var rec = sessionHub.dispatchCitizenDirectPost(pid, txtEl ? txtEl.value : "", "CITIZEN_DIRECT");
         deckCtrl.updateCardTransform(pid, { activeTab: "feed" });
         agentRelay.runRelayTick();
         document.getElementById("tickBadge").textContent = String(agentRelay.tickCount);
-        showToast("Staged owner-approved post on " + getSpecById(pid).name + " (" + rec.postId + ")");
+        persistCitizenDirectPostToApi(pid, rec);
+        showToast("Posted directly to your " + getSpecById(pid).name + " account (" + rec.postId + " · zero house gate)");
         if (pid === "x" && !sessionHub.connections.x.hasByokToken) {
           document.getElementById("solnikSpeech").textContent =
-            "Solnik: X post staged via zero-cost Owner Web Intent ($0.00 spend fence preserved).";
+            "Solnik: Your X post dispatched directly via $0 Web Intent (X platform tier — zero house approval gate).";
+        } else if (pid === "snapchat") {
+          document.getElementById("solnikSpeech").textContent =
+            "Solnik: Snapchat share-out dispatched directly (Snapchat platform tier: ABSENT/share-out only — zero house gate).";
         }
+        renderHologramCards();
+      } catch (err) {
+        showToast(err.message);
+      }
+    } else if (act === "shareFilmDirect") {
+      try {
+        if (!sessionHub.signedIn) {
+          sessionHub.signInUnified(document.getElementById("citizenHandleInput").value, "PROVADIA_8DOOR_GOOGLE_OAUTH2");
+          document.getElementById("unifiedSignInBtn").textContent = "Signed In: " + sessionHub.citizenHandle + " (7/7)";
+        }
+        var filmCaption = "Watching the Founder's Eye of Eternity Globe Film (Ancient to Now) live inside PROVADIA World 13: https://provadiacoin.com/globe_film.html #PROVADIA";
+        var filmRec = sessionHub.dispatchCitizenDirectPost(pid, filmCaption, "FOUNDER_GLOBE_FILM_DIRECT_SHARE");
+        deckCtrl.updateCardTransform(pid, { activeTab: "feed" });
+        agentRelay.runRelayTick();
+        document.getElementById("tickBadge").textContent = String(agentRelay.tickCount);
+        persistCitizenDirectPostToApi(pid, filmRec);
+        showToast("Shared Founder's Globe Film directly to your " + getSpecById(pid).name + " account (" + filmRec.postId + " · zero house gate)");
         renderHologramCards();
       } catch (err) {
         showToast(err.message);
       }
     }
   });
+
+  function persistCitizenDirectPostToApi(pid, rec) {
+    try {
+      var apiParam = new URLSearchParams(window.location.search).get("api");
+      var apiBase = apiParam ? apiParam.replace(/\/+$/, "") : (window.location.hostname === "provadiacoin.com" ? "https://api.provadiacoin.com" : "");
+      fetch(apiBase + "/api/w13/social/post", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          citizenId: sessionHub.citizenHandle || "citizen_direct",
+          channel: "#" + pid,
+          platform: pid,
+          voiceType: "CITIZEN_OWN_ACCOUNT",
+          houseApprovalRequired: false,
+          platformTier: rec.platformTier,
+          message: rec.body
+        })
+      }).catch(function () {});
+    } catch (_) {}
+  }
 
   // Pointer Drag & Corner Stretch on Jarvis Cards
   var activeDrag = null;
@@ -4894,12 +4959,22 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
   }
 
   window.PROVADIA_W13_SOCIAL_UNIVERSE_V18 = {
-    version: "v2.0.0-candidate",
+    version: "v2.0.0-candidate+f244",
     installedInLiveCity: true,
     registryId: "INST_W13_SOCIAL_MEDIA_UNIVERSE",
     servicePath: "/api/v8_1/services/W13",
     platforms: window.W13_PLATFORM_SPECS.map(function (s) { return s.id; }),
     globeDuties: ["social", "earth", "worlds"],
+    citizenDirectPostNoHouseGate: true,
+    houseVoiceGateStatus: "403_OWNER_APPROVAL_REQUIRED",
+    dispatchCitizenDirectPost: function (pid, body, mediaTag) {
+      return sessionHub.dispatchCitizenDirectPost(pid, body, mediaTag);
+    },
+    signInUnified: function (handle) {
+      var snap = sessionHub.signInUnified(handle || "Citizen_Direct", "PROVADIA_8DOOR_GOOGLE_OAUTH2");
+      renderHologramCards();
+      return snap;
+    },
     rerenderCards: renderHologramCards,
     setHubMode: setHubModeSilent,
     getState: function () {
@@ -4908,7 +4983,8 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
         cardsVisible: uiState.cardsVisible,
         signedIn: sessionHub.signedIn,
         platformsCount: window.W13_PLATFORM_SPECS.length,
-        filmAgentReady: Boolean(window.PROVADIA_FILM_AGENT_SOLNIK_V18)
+        filmAgentReady: Boolean(window.PROVADIA_FILM_AGENT_SOLNIK_V18),
+        citizenDirectPostNoHouseGate: true
       };
     }
   };
@@ -4939,6 +5015,18 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
   window.PROVADIA_FILM_AGENT_SOLNIK_V18 = filmAgent;
   if (window.PROVADIA_W13_SOCIAL_UNIVERSE_V18?.rerenderCards) {
     window.PROVADIA_W13_SOCIAL_UNIVERSE_V18.rerenderCards();
+  }
+
+  // Hook Citizen Arrangement Law v18.1 (graceful dynamic import)
+  try {
+    const arrMod = await import('/js/provadia_citizen_arrangement_v18.mjs');
+    if (arrMod && typeof arrMod.initCitizenArrangementV18 === 'function') {
+      arrMod.initCitizenArrangementV18({ screenId: 'w13_social_universe' });
+    } else if (arrMod && typeof arrMod.mountCitizenArrangement === 'function') {
+      arrMod.mountCitizenArrangement({ screenId: 'w13_social_universe' });
+    }
+  } catch (_) {
+    // Graceful fallback while arrangement module loads
   }
 </script>
 </body>

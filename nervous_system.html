@@ -313,12 +313,13 @@
         </p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="ns-btn is-gold" id="btnOpenLivingMap" href="/living_map.html" style="text-decoration:none;">Open Living Map &amp; Pinned Route Recipes →</a>
         <button type="button" class="ns-btn is-gold" id="btnRefreshMesh">Refresh Live Mesh</button>
         <button type="button" class="ns-btn" id="btnTestOllamaRot">Prove Ollama Rotation</button>
       </div>
     </section>
 
-    <section class="ns-kpi-grid" aria-label="Nervous System Telemetry Summary">
+    <section class="ns-kpi-grid" data-arrange-panel="ns-telemetry" aria-label="Nervous System Telemetry Summary">
       <div class="ns-kpi"><div class="ns-kpi-k">Platform Agents</div><div class="ns-kpi-v is-gold" id="kpiPlatform">5</div></div>
       <div class="ns-kpi"><div class="ns-kpi-k">Runners + Film Agent</div><div class="ns-kpi-v" id="kpiRunners">7</div></div>
       <div class="ns-kpi"><div class="ns-kpi-k">Living Model Registry</div><div class="ns-kpi-v is-emerald" id="kpiModels">—</div></div>
@@ -326,7 +327,7 @@
       <div class="ns-kpi"><div class="ns-kpi-k">Silent Paid Spend</div><div class="ns-kpi-v is-emerald" id="kpiSpend">$0.00</div></div>
     </section>
 
-    <section class="ns-section is-gold">
+    <section class="ns-section is-gold" data-arrange-panel="ns-platform-agents">
       <div class="ns-sec-head">
         <div class="ns-sec-title">1 · Five First-Class Platform Agents</div>
         <span class="ns-pill is-emerald" id="platformBadge">SYNCING LIVE...</span>
@@ -334,7 +335,7 @@
       <div class="ns-cards-5" id="platformAgentsGrid"></div>
     </section>
 
-    <section class="ns-section">
+    <section class="ns-section" data-arrange-panel="ns-runners">
       <div class="ns-sec-head">
         <div class="ns-sec-title">2 · Six Addressable Runners + Film Agent (MCR-0150 Reactions)</div>
         <span class="ns-pill is-cyan" id="runnersBadge">7 BODIES READY</span>
@@ -343,7 +344,7 @@
     </section>
 
     <section class="ns-cards-2">
-      <div class="ns-section is-gold">
+      <div class="ns-section is-gold" data-arrange-panel="ns-combinations">
         <div class="ns-sec-head">
           <div class="ns-sec-title">3 · Combination Law (Any Runner × Any Brain)</div>
           <span class="ns-pill is-gold" id="combosBadge">DNA COMBINATIONS</span>
@@ -364,7 +365,7 @@
         <div class="ns-meta" id="comboStatus"></div>
       </div>
 
-      <div class="ns-section">
+      <div class="ns-section" data-arrange-panel="ns-mesh-console">
         <div class="ns-sec-head">
           <div class="ns-sec-title">4 · Unified Mesh Call Console (POST /api/mesh/call)</div>
           <span class="ns-pill is-cyan">{ caller, need, answer, evidence, cost }</span>
@@ -393,7 +394,7 @@
       </div>
     </section>
 
-    <section class="ns-section">
+    <section class="ns-section" data-arrange-panel="ns-model-registry">
       <div class="ns-sec-head">
         <div class="ns-sec-title">5 · Living Model Registry ("Mirror of Ollama")</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;" id="roadFilterBar">

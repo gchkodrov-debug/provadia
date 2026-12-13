@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#04080f" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<title>PROVADIA — Telegram Panel (@OneJobKitsBot · Live Mesh Desk)</title>
+<link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+<style>
+  .tp-wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 56px; }
+  .tp-hero {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding: 20px 24px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(12, 26, 44, 0.95), rgba(6, 13, 24, 0.96));
+    border: 1px solid rgba(84, 236, 255, 0.42);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.55); margin-bottom: 16px;
+  }
+  .tp-brand { display: flex; align-items: center; gap: 16px; }
+  .tp-coin-badge {
+    width: 64px; height: 64px; border-radius: 50%; position: relative; flex-shrink: 0;
+    border: 2px solid #e2bc6b; box-shadow: 0 0 24px rgba(226,188,107,0.34); overflow: hidden; background: #07101c;
+  }
+  .tp-coin-badge img { width: 100%; height: 100%; object-fit: cover; }
+  .tp-coin-tag {
+    position: absolute; bottom: 2px; left: 0; right: 0; text-align: center;
+    font-size: 7px; font-weight: 800; letter-spacing: 0.1em; color: #04080f;
+    background: linear-gradient(90deg, #e2bc6b, #f8dea0); padding: 1px 0;
+  }
+  .tp-hero h1 { font-family: var(--prv-font-display, Georgia, serif); color: #f8dea0; font-size: 21px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0; }
+  .tp-hero p { color: #a9c4da; font-size: 13px; margin: 4px 0 0; max-width: 720px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; border: 1px solid #e2bc6b; background: rgba(8,16,28,0.94); color: #f8dea0;
+    transition: all 0.16s ease;
+  }
+  .btn:hover { background: #e2bc6b; color: #04080f; }
+  .btn.cyan { border-color: #54ecff; color: #54ecff; }
+  .btn.cyan:hover { background: #54ecff; color: #04080f; }
+  .btn.mint { border-color: #5ceab8; color: #5ceab8; }
+  .btn.mint:hover { background: #5ceab8; color: #04080f; }
+
+  .surfer-ribbon {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
+    background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px; margin-bottom: 18px;
+  }
+  .surfer-step {
+    background: rgba(11, 22, 36, 0.9); border: 1px solid rgba(226,188,107,0.3); color: #a9c4da;
+    padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .surfer-step.active { border-color: #54ecff; color: #04080f; background: #54ecff; }
+  .surfer-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .surfer-hint { margin-left: auto; font-size: 12px; color: #f8dea0; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .panel {
+    background: rgba(9, 18, 30, 0.92); border: 1px solid rgba(84,236,255,0.34); border-radius: 14px;
+    padding: 18px 20px; transition: box-shadow 0.25s, border-color 0.25s;
+  }
+  .panel.surfer-focus { border-color: #f8dea0; box-shadow: 0 0 32px rgba(226,188,107,0.28); }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(84,236,255,0.2);
+  }
+  .panel-head h2 { font-family: var(--prv-font-display, Georgia, serif); font-size: 14.5px; letter-spacing: 0.09em; text-transform: uppercase; color: #54ecff; margin: 0; }
+  .badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px; border: 1px solid #5ceab8; color: #5ceab8; background: rgba(92,234,184,0.08);
+  }
+  .badge.gold { border-color: #e2bc6b; color: #f8dea0; background: rgba(226,188,107,0.1); }
+  .badge.cyan { border-color: #54ecff; color: #54ecff; background: rgba(84,236,255,0.08); }
+  .badge.warn { border-color: #ffbe5c; color: #ffbe5c; background: rgba(255,190,92,0.1); }
+
+  .kv { font-size: 12.5px; margin: 6px 0; color: #dcebf7; word-break: break-word; }
+  .kv strong { color: #54ecff; }
+  .kv code { background: #030810; border: 1px solid rgba(226,188,107,0.25); padding: 1px 6px; border-radius: 4px; color: #f8dea0; font-size: 11px; }
+
+  .field { margin-top: 10px; }
+  .field label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #9bc0d9; margin-bottom: 4px; }
+  .field input, .field textarea {
+    width: 100%; background: #040b14; border: 1px solid rgba(84,236,255,0.4); color: #edf6ff;
+    padding: 9px 11px; border-radius: 6px; font-size: 13px; font-family: inherit;
+  }
+  .field textarea { min-height: 82px; resize: vertical; }
+
+  .feed-box {
+    max-height: 410px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    padding-right: 4px;
+  }
+  .msg-bubble {
+    background: rgba(5, 12, 22, 0.94); border: 1px solid rgba(226,188,107,0.24); border-radius: 10px; padding: 11px 13px;
+  }
+  .msg-bubble.house { border-color: rgba(84,236,255,0.42); background: rgba(8, 22, 36, 0.94); }
+  .msg-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #7fa2bd; margin-bottom: 5px; }
+  .msg-meta strong { color: #f8dea0; }
+  .msg-bubble.house .msg-meta strong { color: #54ecff; }
+  .msg-text { font-size: 13px; color: #edf6ff; line-height: 1.48; white-space: pre-wrap; }
+  .status-line { margin-top: 10px; font-size: 12px; color: #5ceab8; min-height: 18px; }
+</style>
+</head>
+<body class="prv-screen-body">
+<div id="provadia-screens-nav-root"></div>
+
+<main class="tp-wrap">
+  <header class="tp-hero">
+    <div class="tp-brand">
+      <div class="tp-coin-badge">
+        <img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Emblem" />
+        <span class="tp-coin-tag">PROVADIA</span>
+      </div>
+      <div>
+        <h1>PROVADIA Telegram Panel — @OneJobKitsBot</h1>
+        <p>Live Telegram send &amp; receive desk backed by mesh agent <code>AGENT_PANEL_TELEGRAM</code>. Direct official door to <code>https://t.me/OneJobKitsBot</code> with instant living-seat house replies.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Open @OneJobKitsBot in Telegram ↗</a>
+      <a class="btn" href="/house_panels.html">All House Panels &amp; 4 Small Panels →</a>
+      <a class="btn mint" href="/support_panel.html">Customer Support Panel →</a>
+    </div>
+  </header>
+
+  <div id="surfer-ribbon-host"></div>
+
+  <div class="grid-2">
+    <!-- Left Panel: Bot Identity, Mesh Health & Live Composer -->
+    <section class="panel" id="panel-tg-compose" data-arrange-panel="telegram-composer">
+      <div class="panel-head">
+        <h2>1. Live Telegram Composer &amp; Bot Door</h2>
+        <span class="badge" id="tg-health-badge">CHECKING MESH…</span>
+      </div>
+
+      <div class="kv"><strong>Official Bot Handle:</strong> <code>@OneJobKitsBot</code></div>
+      <div class="kv"><strong>Direct Telegram Door:</strong> <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">https://t.me/OneJobKitsBot ↗</a></div>
+      <div class="kv"><strong>Mesh Agent ID:</strong> <code id="tg-agent-id">AGENT_PANEL_TELEGRAM</code> · <strong>Health:</strong> <span id="tg-health-text">Reading…</span></div>
+      <div class="kv"><strong>Spend / Road Policy:</strong> <span id="tg-road-policy">Free-first with automatic rotation ($0.00 spend)</span></div>
+
+      <form id="tg-send-form" style="margin-top:12px;">
+        <div class="field">
+          <label for="tg-sender">Your Citizen Name / Handle</label>
+          <input id="tg-sender" type="text" value="Citizen" placeholder="e.g. Elena or @handle" maxlength="64" />
+        </div>
+        <div class="field">
+          <label for="tg-message">Message to @OneJobKitsBot House Desk</label>
+          <textarea id="tg-message" placeholder="Ask about PROVADIA, OneJobKits, Chain 777111, or request help…" required></textarea>
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn cyan" id="btn-tg-send" type="submit">Send Live Message →</button>
+          <button class="btn" id="btn-tg-refresh" type="button">↻ Refresh Thread</button>
+        </div>
+        <div class="status-line" id="tg-send-status"></div>
+      </form>
+    </section>
+
+    <!-- Right Panel: Live Send / Receive Feed -->
+    <section class="panel" id="panel-tg-feed" data-arrange-panel="telegram-feed">
+      <div class="panel-head">
+        <h2>2. Live Telegram Conversation Stream</h2>
+        <span class="badge gold" id="tg-count-badge">0 MESSAGES</span>
+      </div>
+      <div class="feed-box" id="tg-feed">
+        <div class="msg-bubble">Loading live Telegram messages from House VPS…</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/provadia_site_config.js"></script>
+<script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+<script type="module">
+import { getApiBase, escapeHtml, mountSurferRibbon } from '/js/provadia_blockchain_core_v18.mjs';
+
+function resolveApiBase() {
+  const qs = new URLSearchParams(window.location.search);
+  const override = qs.get('api');
+  if (override) return override.replace(/\/$/, '');
+  return getApiBase();
+}
+
+async function apiReq(path, opts = {}) {
+  const base = resolveApiBase();
+  const candidates = base ? [base + path, path] : [path, 'https://api.provadiacoin.com' + path];
+  let lastErr = null;
+  for (const url of candidates) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache', ...opts });
+      if (r.ok) return await r.json();
+      lastErr = new Error(`HTTP ${r.status}`);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('API unreachable');
+}
+
+function renderMessages(list) {
+  const feed = document.getElementById('tg-feed');
+  const msgs = Array.isArray(list) ? list : [];
+  document.getElementById('tg-count-badge').textContent = `${msgs.length} MESSAGES`;
+  if (!msgs.length) {
+    feed.innerHTML = '<div class="msg-bubble">No messages yet. Send a message on the left to receive a live house reply from @OneJobKitsBot!</div>';
+    return;
+  }
+  feed.innerHTML = msgs.map((m) => {
+    const isHouse = m.direction === 'outbound' || m.role === 'house' || m.role === 'assistant' || m.from === '@OneJobKitsBot' || m.sender === '@OneJobKitsBot';
+    const who = m.sender || m.from || (isHouse ? '@OneJobKitsBot (House Seat)' : 'Citizen');
+    const when = m.createdAtUtc || m.timestampUtc || m.sentAtUtc || '';
+    const text = m.text || m.message || m.body || '';
+    return `
+      <div class="msg-bubble ${isHouse ? 'house' : ''}">
+        <div class="msg-meta">
+          <strong>${escapeHtml(who)}</strong>
+          <span>${when ? new Date(when).toLocaleString() : ''}</span>
+        </div>
+        <div class="msg-text">${escapeHtml(text)}</div>
+      </div>
+    `;
+  }).join('');
+  feed.scrollTop = feed.scrollHeight;
+}
+
+async function loadTelegram() {
+  try {
+    const [st, hist] = await Promise.all([
+      apiReq('/api/panel/telegram/status'),
+      apiReq('/api/panel/telegram/messages'),
+    ]);
+    const ok = Boolean(st && (st.ok !== false));
+    document.getElementById('tg-health-badge').textContent = ok ? (st.status || 'LIVE · OK') : 'DEGRADED';
+    document.getElementById('tg-health-badge').className = ok ? 'badge' : 'badge warn';
+    document.getElementById('tg-agent-id').textContent = st.agentId || 'AGENT_PANEL_TELEGRAM';
+    document.getElementById('tg-health-text').textContent = `${st.status || 'OK'} · Bot ${st.botHandle || '@OneJobKitsBot'}`;
+    renderMessages(hist.messages || hist.items || []);
+  } catch (err) {
+    document.getElementById('tg-health-badge').textContent = 'AWAITING VPS';
+    document.getElementById('tg-health-badge').className = 'badge warn';
+    document.getElementById('tg-health-text').textContent = err.message;
+  }
+}
+
+document.getElementById('tg-send-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const sender = document.getElementById('tg-sender').value.trim() || 'Citizen';
+  const text = document.getElementById('tg-message').value.trim();
+  const statusEl = document.getElementById('tg-send-status');
+  if (!text) return;
+  statusEl.textContent = 'Dispatching to @OneJobKitsBot mesh agent…';
+  try {
+    const res = await apiReq('/api/panel/telegram/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sender, text, message: text }),
+    });
+    document.getElementById('tg-message').value = '';
+    statusEl.textContent = res.reply?.text
+      ? `Delivered & answered live by ${res.reply.sender || '@OneJobKitsBot'}.`
+      : 'Message delivered to @OneJobKitsBot.';
+    await loadTelegram();
+  } catch (err) {
+    statusEl.textContent = `Send error: ${err.message}`;
+  }
+});
+
+document.getElementById('btn-tg-refresh').addEventListener('click', loadTelegram);
+
+mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
+  document.getElementById('panel-tg-compose')?.classList.toggle('surfer-focus', phase === 'OPERATE' || phase === 'SEPARATE');
+  document.getElementById('panel-tg-feed')?.classList.toggle('surfer-focus', phase === 'EXPLAIN');
+});
+
+loadTelegram();
+</script>
+</body>
+</html>

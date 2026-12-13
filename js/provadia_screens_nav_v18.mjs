@@ -13,6 +13,8 @@
  * is present or data-auto-mount="1" is set on the script tag.
  */
 
+import { initCitizenArrangementV18 } from './provadia_citizen_arrangement_v18.mjs';
+
 export const PROVADIA_SCREENS_V18 = Object.freeze([
   {
     id: 'w13',
@@ -79,6 +81,38 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     group: 'INTELLIGENCE',
   },
   {
+    id: 'living_map',
+    shortLabel: 'Living Map',
+    title: 'Part C2 · The Living Map & Pinned Route Recipes',
+    holds: '4 Concentric Rings · Live Real-Message Noodles · RED/AMBER Fallback · Receipt Inspector',
+    href: '/living_map.html',
+    group: 'INTELLIGENCE',
+  },
+  {
+    id: 'house_panels',
+    shortLabel: 'House Panels',
+    title: 'House Panels · Telegram, Support & 4 Small Panels Row',
+    holds: 'Telegram (@OneJobKitsBot) · Support (5-Min Watch) · Discord · Reddit · Trustpilot · Judge.me',
+    href: '/house_panels.html',
+    group: 'COMMUNITY',
+  },
+  {
+    id: 'telegram',
+    shortLabel: 'Telegram',
+    title: 'Telegram Panel · @OneJobKitsBot Live House Door',
+    holds: 'Live Send/Receive Console · Direct t.me/OneJobKitsBot Door · Mesh Agent Health',
+    href: '/telegram_panel.html',
+    group: 'COMMUNITY',
+  },
+  {
+    id: 'support',
+    shortLabel: 'Support',
+    title: 'Customer Support Panel · 5-Minute Living Watch',
+    holds: 'onejobkits@gmail.com Watch Discipline · Live Ticket Thread · Living-Seat Reply',
+    href: '/support_panel.html',
+    group: 'COMMUNITY',
+  },
+  {
     id: 'my_home',
     shortLabel: 'MY PROVADIA Home',
     title: 'MY PROVADIA · Citizen\'s Home (WA13)',
@@ -128,17 +162,22 @@ function buildHrefWithApi(baseHref) {
 
 export function detectCurrentScreen(pathname = null) {
   const path = String(pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')).toLowerCase();
-  if (path.includes('w13_social_universe')) return PROVADIA_SCREENS_V18[0];
-  if (path.includes('eye_of_eternity')) return PROVADIA_SCREENS_V18[1];
-  if (path.includes('globe_film')) return PROVADIA_SCREENS_V18[2];
-  if (path.includes('blockchain')) return PROVADIA_SCREENS_V18[3];
-  if (path.includes('contracts_22')) return PROVADIA_SCREENS_V18[4];
-  if (path.includes('/coin.html') || path.endsWith('coin.html')) return PROVADIA_SCREENS_V18[5];
-  if (path.includes('wallet')) return PROVADIA_SCREENS_V18[6];
-  if (path.includes('nervous_system')) return PROVADIA_SCREENS_V18[7];
-  if (path.includes('my_home')) return PROVADIA_SCREENS_V18[8];
-  if (path.includes('w15_agents')) return PROVADIA_SCREENS_V18[9];
-  return PROVADIA_SCREENS_V18[10];
+  const find = (id) => PROVADIA_SCREENS_V18.find((s) => s.id === id) || PROVADIA_SCREENS_V18[PROVADIA_SCREENS_V18.length - 1];
+  if (path.includes('w13_social_universe')) return find('w13');
+  if (path.includes('eye_of_eternity')) return find('eye');
+  if (path.includes('globe_film')) return find('globe_film');
+  if (path.includes('blockchain')) return find('blockchain');
+  if (path.includes('contracts_22')) return find('contracts22');
+  if (path.includes('/coin.html') || path.endsWith('coin.html')) return find('coin');
+  if (path.includes('wallet')) return find('wallet');
+  if (path.includes('nervous_system')) return find('nervous_system');
+  if (path.includes('living_map')) return find('living_map');
+  if (path.includes('house_panels')) return find('house_panels');
+  if (path.includes('telegram_panel')) return find('telegram');
+  if (path.includes('support_panel')) return find('support');
+  if (path.includes('my_home')) return find('my_home');
+  if (path.includes('w15_agents')) return find('w15_agents');
+  return find('city');
 }
 
 function injectNavStyles() {
@@ -346,6 +385,13 @@ export function mountScreensNavV18(opts = {}) {
     targetContainer.appendChild(nav);
   } else {
     document.body.insertBefore(nav, document.body.firstChild);
+  }
+
+  // Auto-initialize Citizen Arrangement Law across every organized Part B screen (never on landing)
+  if (!opts.disableArrangement) {
+    try {
+      initCitizenArrangementV18({ screenId: current.id });
+    } catch (_) {}
   }
 
   return { element: nav, current, next: nextScreen };

@@ -324,15 +324,12 @@
       return this.connections[platformId];
     }
 
-    stageCitizenPost(platformId, postBody, explicitOwnerApproved, mediaTag) {
+    dispatchCitizenDirectPost(platformId, postBody, mediaTag) {
       if (!this.connections[platformId]) {
         throw new Error("ERR_UNKNOWN_PLATFORM:" + String(platformId));
       }
       if (!this.signedIn || !this.connections[platformId].connected) {
         throw new Error("CITIZEN_SIGN_IN_REQUIRED_BEFORE_POSTING");
-      }
-      if (explicitOwnerApproved !== true) {
-        throw new Error("OWNER_EXPLICIT_APPROVAL_REQUIRED");
       }
       var text = String(postBody || "").trim();
       if (!text) {
@@ -345,9 +342,14 @@
       for (var i = 0; i < W13_PLATFORM_SPECS.length; i++) {
         if (W13_PLATFORM_SPECS[i].id === platformId) spec = W13_PLATFORM_SPECS[i];
       }
-      var dispatchRoute = spec ? spec.lawfulWriteRoad : "OFFICIAL_WRITE_API";
-      if (platformId === "x" && !this.connections.x.hasByokToken) {
-        dispatchRoute = "Owner Web Intent (https://x.com/intent/post) — $0.00 Zero-Spend Compliant";
+      var platformTier = "OFFICIAL_CITIZEN_DIRECT";
+      var dispatchRoute = (spec ? spec.lawfulWriteRoad : "OFFICIAL_WRITE_API") + " · Citizen Direct (No House Gate)";
+      if (platformId === "snapchat") {
+        platformTier = "ABSENT / SHARE-OUT ONLY";
+        dispatchRoute = "Snapchat Platform Limit (ABSENT / SHARE-OUT ONLY via Snap Creative Kit — zero house gate)";
+      } else if (platformId === "x" && !this.connections.x.hasByokToken) {
+        platformTier = "$0 WEB INTENT (BYOK FOR DIRECT API)";
+        dispatchRoute = "X Platform Limit ($0 Web Intent https://x.com/intent/post unless BYO key — zero house gate)";
       }
       var record = {
         postId: "POST-" + platformId.toUpperCase() + "-" + (this.userPosts[platformId].length + 1),
@@ -355,12 +357,23 @@
         author: this.citizenHandle,
         body: text,
         mediaTag: String(mediaTag || "NONE"),
+        voiceType: "CITIZEN_OWN_ACCOUNT",
+        houseApprovalRequired: false,
         ownerApproved: true,
+        platformTier: platformTier,
         dispatchRoute: dispatchRoute,
         createdAtIso: new Date().toISOString()
       };
       this.userPosts[platformId].unshift(record);
       return record;
+    }
+
+    stageCitizenPost(platformId, postBody, explicitOwnerApprovedOrMediaTag, mediaTag) {
+      // File 244 (The People Post): Citizens posting on their OWN account never hit a house approval gate.
+      var resolvedMedia = typeof explicitOwnerApprovedOrMediaTag === "string"
+        ? explicitOwnerApprovedOrMediaTag
+        : mediaTag;
+      return this.dispatchCitizenDirectPost(platformId, postBody, resolvedMedia);
     }
 
     getSessionSnapshot() {

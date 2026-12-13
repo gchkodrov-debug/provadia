@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#04080f" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<title>PROVADIA — Customer Support Panel (5-Minute Living-Seat Watch · onejobkits@gmail.com)</title>
+<link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+<style>
+  .sp-wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 56px; }
+  .sp-hero {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding: 20px 24px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(16, 28, 44, 0.95), rgba(7, 14, 24, 0.96));
+    border: 1px solid rgba(226, 188, 107, 0.44);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.55); margin-bottom: 16px;
+  }
+  .sp-brand { display: flex; align-items: center; gap: 16px; }
+  .sp-coin-badge {
+    width: 64px; height: 64px; border-radius: 50%; position: relative; flex-shrink: 0;
+    border: 2px solid #e2bc6b; box-shadow: 0 0 24px rgba(226,188,107,0.34); overflow: hidden; background: #07101c;
+  }
+  .sp-coin-badge img { width: 100%; height: 100%; object-fit: cover; }
+  .sp-coin-tag {
+    position: absolute; bottom: 2px; left: 0; right: 0; text-align: center;
+    font-size: 7px; font-weight: 800; letter-spacing: 0.1em; color: #04080f;
+    background: linear-gradient(90deg, #e2bc6b, #f8dea0); padding: 1px 0;
+  }
+  .sp-hero h1 { font-family: var(--prv-font-display, Georgia, serif); color: #f8dea0; font-size: 21px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0; }
+  .sp-hero p { color: #a9c4da; font-size: 13px; margin: 4px 0 0; max-width: 740px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; border: 1px solid #e2bc6b; background: rgba(8,16,28,0.94); color: #f8dea0;
+    transition: all 0.16s ease;
+  }
+  .btn:hover { background: #e2bc6b; color: #04080f; }
+  .btn.cyan { border-color: #54ecff; color: #54ecff; }
+  .btn.cyan:hover { background: #54ecff; color: #04080f; }
+  .btn.mint { border-color: #5ceab8; color: #5ceab8; }
+  .btn.mint:hover { background: #5ceab8; color: #04080f; }
+
+  .surfer-ribbon {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
+    background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px; margin-bottom: 18px;
+  }
+  .surfer-step {
+    background: rgba(11, 22, 36, 0.9); border: 1px solid rgba(226,188,107,0.3); color: #a9c4da;
+    padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .surfer-step.active { border-color: #54ecff; color: #04080f; background: #54ecff; }
+  .surfer-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .surfer-hint { margin-left: auto; font-size: 12px; color: #f8dea0; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .panel {
+    background: rgba(9, 18, 30, 0.92); border: 1px solid rgba(226,188,107,0.34); border-radius: 14px;
+    padding: 18px 20px; transition: box-shadow 0.25s, border-color 0.25s;
+  }
+  .panel.surfer-focus { border-color: #54ecff; box-shadow: 0 0 32px rgba(84,236,255,0.26); }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(226,188,107,0.2);
+  }
+  .panel-head h2 { font-family: var(--prv-font-display, Georgia, serif); font-size: 14.5px; letter-spacing: 0.09em; text-transform: uppercase; color: #f8dea0; margin: 0; }
+  .badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px; border: 1px solid #5ceab8; color: #5ceab8; background: rgba(92,234,184,0.08);
+  }
+  .badge.gold { border-color: #e2bc6b; color: #f8dea0; background: rgba(226,188,107,0.1); }
+  .badge.cyan { border-color: #54ecff; color: #54ecff; background: rgba(84,236,255,0.08); }
+  .badge.warn { border-color: #ffbe5c; color: #ffbe5c; background: rgba(255,190,92,0.1); }
+
+  .kv { font-size: 12.5px; margin: 6px 0; color: #dcebf7; word-break: break-word; }
+  .kv strong { color: #54ecff; }
+  .kv code { background: #030810; border: 1px solid rgba(226,188,107,0.25); padding: 1px 6px; border-radius: 4px; color: #f8dea0; font-size: 11px; }
+
+  .field { margin-top: 10px; }
+  .field label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #9bc0d9; margin-bottom: 4px; }
+  .field input, .field select, .field textarea {
+    width: 100%; background: #040b14; border: 1px solid rgba(84,236,255,0.4); color: #edf6ff;
+    padding: 9px 11px; border-radius: 6px; font-size: 13px; font-family: inherit;
+  }
+  .field textarea { min-height: 88px; resize: vertical; }
+
+  .ticket-list { max-height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; padding-right: 4px; }
+  .ticket-card {
+    background: rgba(5, 12, 22, 0.94); border: 1px solid rgba(226,188,107,0.25); border-radius: 10px; padding: 12px 14px;
+  }
+  .ticket-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .ticket-subj { font-weight: 700; color: #f8dea0; font-size: 13px; }
+  .ticket-reply {
+    margin-top: 8px; padding: 9px 11px; border-radius: 8px;
+    background: rgba(84,236,255,0.08); border: 1px solid rgba(84,236,255,0.34); font-size: 12.5px; color: #e6f6ff;
+  }
+  .ticket-reply strong { color: #54ecff; }
+  .status-line { margin-top: 10px; font-size: 12px; color: #5ceab8; min-height: 18px; }
+</style>
+</head>
+<body class="prv-screen-body">
+<div id="provadia-screens-nav-root"></div>
+
+<main class="sp-wrap">
+  <header class="sp-hero">
+    <div class="sp-brand">
+      <div class="sp-coin-badge">
+        <img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Emblem" />
+        <span class="sp-coin-tag">PROVADIA</span>
+      </div>
+      <div>
+        <h1>PROVADIA Customer Support Panel</h1>
+        <p>Live support ticket composer &amp; thread routed to <code>onejobkits@gmail.com</code> under the <strong>5-Minute Living-Seat Watch Discipline</strong> — instant Captain / Solnik living reply with zero silent drop-offs.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn cyan" href="mailto:onejobkits@gmail.com?subject=PROVADIA%20Support%20Request">Email onejobkits@gmail.com ↗</a>
+      <a class="btn" href="/house_panels.html">All House Panels &amp; 4 Small Panels →</a>
+      <a class="btn mint" href="/telegram_panel.html">Telegram Panel →</a>
+    </div>
+  </header>
+
+  <div id="surfer-ribbon-host"></div>
+
+  <div class="grid-2">
+    <!-- Left Panel: Support Desk Watch + Composer -->
+    <section class="panel" id="panel-sup-compose" data-arrange-panel="support-composer">
+      <div class="panel-head">
+        <h2>1. Open Support Ticket (5-Minute Watch Desk)</h2>
+        <span class="badge" id="sup-health-badge">CHECKING DESK…</span>
+      </div>
+
+      <div class="kv"><strong>Watch Mailbox:</strong> <code>onejobkits@gmail.com</code> (5-Minute Living-Seat Watch)</div>
+      <div class="kv"><strong>Mesh Agent ID:</strong> <code id="sup-agent-id">AGENT_PANEL_SUPPORT</code> · <strong>Living Seat:</strong> Captain / Solnik</div>
+      <div class="kv"><strong>SLA Discipline:</strong> <span id="sup-sla-text">5-minute live watch + instant living-seat acknowledgment</span></div>
+
+      <form id="sup-form" style="margin-top:12px;">
+        <div class="grid-2" style="gap:10px;">
+          <div class="field">
+            <label for="sup-name">Your Name / Citizen ID</label>
+            <input id="sup-name" type="text" value="Citizen" placeholder="Your name" maxlength="64" />
+          </div>
+          <div class="field">
+            <label for="sup-category">Topic</label>
+            <select id="sup-category">
+              <option value="general">General Help</option>
+              <option value="wallet">Wallet &amp; Chain 777111</option>
+              <option value="software">OneJobKits / Product #501</option>
+              <option value="account">Sign-In &amp; Account</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sup-subject">Subject</label>
+          <input id="sup-subject" type="text" placeholder="Short summary of your question…" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="sup-body">How can the Living Seat help you?</label>
+          <textarea id="sup-body" placeholder="Describe your question or issue clearly…" required></textarea>
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn cyan" type="submit">Submit Support Ticket →</button>
+          <button class="btn" id="btn-sup-refresh" type="button">↻ Refresh Tickets</button>
+        </div>
+        <div class="status-line" id="sup-status-line"></div>
+      </form>
+    </section>
+
+    <!-- Right Panel: Live Ticket Thread -->
+    <section class="panel" id="panel-sup-tickets" data-arrange-panel="support-tickets">
+      <div class="panel-head">
+        <h2>2. Live Support Tickets &amp; Living-Seat Replies</h2>
+        <span class="badge gold" id="sup-count-badge">0 TICKETS</span>
+      </div>
+      <div class="ticket-list" id="sup-ticket-list">
+        <div class="ticket-card">Loading live support tickets from House VPS…</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/provadia_site_config.js"></script>
+<script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+<script type="module">
+import { getApiBase, escapeHtml, mountSurferRibbon } from '/js/provadia_blockchain_core_v18.mjs';
+
+function resolveApiBase() {
+  const qs = new URLSearchParams(window.location.search);
+  const override = qs.get('api');
+  if (override) return override.replace(/\/$/, '');
+  return getApiBase();
+}
+
+async function apiReq(path, opts = {}) {
+  const base = resolveApiBase();
+  const candidates = base ? [base + path, path] : [path, 'https://api.provadiacoin.com' + path];
+  let lastErr = null;
+  for (const url of candidates) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache', ...opts });
+      if (r.ok) return await r.json();
+      lastErr = new Error(`HTTP ${r.status}`);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('API unreachable');
+}
+
+function renderTickets(list) {
+  const el = document.getElementById('sup-ticket-list');
+  const tickets = Array.isArray(list) ? list : [];
+  document.getElementById('sup-count-badge').textContent = `${tickets.length} TICKETS`;
+  if (!tickets.length) {
+    el.innerHTML = '<div class="ticket-card">No support tickets yet. Submit a question on the left to receive an immediate living-seat reply routed into the 5-minute watch desk (onejobkits@gmail.com).</div>';
+    return;
+  }
+  el.innerHTML = tickets.slice().reverse().map((t) => {
+    const id = t.ticketId || t.id || 'SUP';
+    const subj = t.subject || 'Support Request';
+    const body = t.message || t.body || t.text || '';
+    const who = t.citizenName || t.sender || t.name || 'Citizen';
+    const reply = t.livingSeatReply || t.reply || (Array.isArray(t.replies) ? t.replies[t.replies.length - 1] : null);
+    const replyText = typeof reply === 'string' ? reply : (reply?.text || reply?.message || '');
+    const replyBy = (typeof reply === 'object' && reply?.responder) || t.responder || 'Captain / Solnik (Living Seat)';
+    return `
+      <article class="ticket-card">
+        <div class="ticket-head">
+          <span class="ticket-subj">${escapeHtml(subj)}</span>
+          <span class="badge cyan">${escapeHtml(id)} · ${escapeHtml(t.status || 'ANSWERED')}</span>
+        </div>
+        <div style="font-size:11px;color:#7fa2bd;margin-bottom:5px;">From ${escapeHtml(who)} · ${t.createdAtUtc ? new Date(t.createdAtUtc).toLocaleString() : ''}</div>
+        <div style="font-size:12.5px;color:#edf6ff;white-space:pre-wrap;">${escapeHtml(body)}</div>
+        ${replyText ? `<div class="ticket-reply"><strong>${escapeHtml(replyBy)}:</strong> ${escapeHtml(replyText)}</div>` : ''}
+      </article>
+    `;
+  }).join('');
+}
+
+async function loadSupport() {
+  try {
+    const [st, hist] = await Promise.all([
+      apiReq('/api/panel/support/status'),
+      apiReq('/api/panel/support/tickets'),
+    ]);
+    const ok = Boolean(st && (st.ok !== false));
+    document.getElementById('sup-health-badge').textContent = ok ? (st.status || '5-MIN WATCH LIVE') : 'DEGRADED';
+    document.getElementById('sup-health-badge').className = ok ? 'badge' : 'badge warn';
+    document.getElementById('sup-agent-id').textContent = st.agentId || 'AGENT_PANEL_SUPPORT';
+    if (st.watchDiscipline || st.sla) {
+      document.getElementById('sup-sla-text').textContent = st.watchDiscipline || st.sla;
+    }
+    renderTickets(hist.tickets || hist.items || []);
+  } catch (err) {
+    document.getElementById('sup-health-badge').textContent = 'AWAITING VPS';
+    document.getElementById('sup-health-badge').className = 'badge warn';
+    document.getElementById('sup-status-line').textContent = err.message;
+  }
+}
+
+document.getElementById('sup-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const sender = document.getElementById('sup-name').value.trim() || 'Citizen';
+  const category = document.getElementById('sup-category').value;
+  const subject = document.getElementById('sup-subject').value.trim();
+  const message = document.getElementById('sup-body').value.trim();
+  const statusEl = document.getElementById('sup-status-line');
+  if (!subject || !message) return;
+  statusEl.textContent = 'Routing ticket to onejobkits@gmail.com 5-minute watch desk…';
+  try {
+    const res = await apiReq('/api/panel/support/message', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sender, citizenName: sender, category, subject, message, text: message }),
+    });
+    document.getElementById('sup-subject').value = '';
+    document.getElementById('sup-body').value = '';
+    statusEl.textContent = `Ticket ${res.ticket?.ticketId || res.ticketId || 'logged'} answered live by Captain / Solnik.`;
+    await loadSupport();
+  } catch (err) {
+    statusEl.textContent = `Submit error: ${err.message}`;
+  }
+});
+
+document.getElementById('btn-sup-refresh').addEventListener('click', loadSupport);
+
+mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
+  document.getElementById('panel-sup-compose')?.classList.toggle('surfer-focus', phase === 'OPERATE' || phase === 'SEPARATE');
+  document.getElementById('panel-sup-tickets')?.classList.toggle('surfer-focus', phase === 'EXPLAIN');
+});
+
+loadSupport();
+</script>
+</body>
+</html>

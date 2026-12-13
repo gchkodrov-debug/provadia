@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#04080f" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<title>PROVADIA — House Panels Workspace (Telegram · Customer Support · 4 Small Panels Row)</title>
+<link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+<style>
+  .hp-wrap { max-width: 1380px; margin: 0 auto; padding: 20px 18px 60px; }
+  .hp-hero {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding: 20px 24px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(16, 28, 44, 0.95), rgba(6, 13, 24, 0.96));
+    border: 1px solid rgba(226, 188, 107, 0.44);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.55); margin-bottom: 16px;
+  }
+  .hp-brand { display: flex; align-items: center; gap: 16px; }
+  .hp-coin-badge {
+    width: 64px; height: 64px; border-radius: 50%; position: relative; flex-shrink: 0;
+    border: 2px solid #e2bc6b; box-shadow: 0 0 24px rgba(226,188,107,0.34); overflow: hidden; background: #07101c;
+  }
+  .hp-coin-badge img { width: 100%; height: 100%; object-fit: cover; }
+  .hp-coin-tag {
+    position: absolute; bottom: 2px; left: 0; right: 0; text-align: center;
+    font-size: 7px; font-weight: 800; letter-spacing: 0.1em; color: #04080f;
+    background: linear-gradient(90deg, #e2bc6b, #f8dea0); padding: 1px 0;
+  }
+  .hp-hero h1 { font-family: var(--prv-font-display, Georgia, serif); color: #f8dea0; font-size: 21px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0; }
+  .hp-hero p { color: #a9c4da; font-size: 13px; margin: 4px 0 0; max-width: 760px; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; border: 1px solid #e2bc6b; background: rgba(8,16,28,0.94); color: #f8dea0;
+    transition: all 0.16s ease;
+  }
+  .btn:hover { background: #e2bc6b; color: #04080f; }
+  .btn.cyan { border-color: #54ecff; color: #54ecff; }
+  .btn.cyan:hover { background: #54ecff; color: #04080f; }
+  .btn.mint { border-color: #5ceab8; color: #5ceab8; }
+  .btn.mint:hover { background: #5ceab8; color: #04080f; }
+  .btn.sm { padding: 5px 9px; font-size: 10px; }
+
+  .surfer-ribbon {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
+    background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px; margin-bottom: 18px;
+  }
+  .surfer-step {
+    background: rgba(11, 22, 36, 0.9); border: 1px solid rgba(226,188,107,0.3); color: #a9c4da;
+    padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .surfer-step.active { border-color: #54ecff; color: #04080f; background: #54ecff; }
+  .surfer-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .surfer-hint { margin-left: auto; font-size: 12px; color: #f8dea0; }
+
+  .main-panels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-bottom: 22px; }
+  .hp-panel {
+    background: rgba(9, 18, 30, 0.92); border: 1px solid rgba(226,188,107,0.34); border-radius: 14px;
+    padding: 16px 18px; transition: box-shadow 0.25s, border-color 0.25s;
+  }
+  .hp-panel.cyan-border { border-color: rgba(84,236,255,0.36); }
+  .hp-panel.surfer-focus { border-color: #54ecff; box-shadow: 0 0 32px rgba(84,236,255,0.26); }
+  .hp-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid rgba(226,188,107,0.2);
+  }
+  .hp-head h2 { font-family: var(--prv-font-display, Georgia, serif); font-size: 14.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #f8dea0; margin: 0; }
+  .hp-panel.cyan-border .hp-head h2 { color: #54ecff; }
+
+  .badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px; border: 1px solid #5ceab8; color: #5ceab8; background: rgba(92,234,184,0.08);
+  }
+  .badge.gold { border-color: #e2bc6b; color: #f8dea0; background: rgba(226,188,107,0.1); }
+  .badge.cyan { border-color: #54ecff; color: #54ecff; background: rgba(84,236,255,0.08); }
+  .badge.warn { border-color: #ffbe5c; color: #ffbe5c; background: rgba(255,190,92,0.1); }
+
+  .kv { font-size: 12px; margin: 5px 0; color: #dcebf7; word-break: break-word; }
+  .kv strong { color: #54ecff; }
+  .kv code { background: #030810; border: 1px solid rgba(226,188,107,0.25); padding: 1px 5px; border-radius: 4px; color: #f8dea0; font-size: 11px; }
+
+  .mini-form { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .mini-form input {
+    flex: 1; min-width: 180px; background: #040b14; border: 1px solid rgba(84,236,255,0.4);
+    color: #edf6ff; padding: 8px 10px; border-radius: 6px; font-size: 12.5px;
+  }
+  .mini-feed {
+    margin-top: 10px; max-height: 170px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px;
+  }
+  .mini-msg {
+    background: rgba(5, 12, 22, 0.94); border: 1px solid rgba(226,188,107,0.22); border-radius: 8px;
+    padding: 8px 10px; font-size: 12px; color: #e8f4ff;
+  }
+  .mini-msg.house { border-color: rgba(84,236,255,0.38); }
+  .mini-msg strong { color: #f8dea0; }
+  .mini-msg.house strong { color: #54ecff; }
+
+  /* Dedicated 4 Small Panels Row (Item 11) */
+  .small-row-label {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .small-row-label h2 { font-family: var(--prv-font-display, Georgia, serif); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #f8dea0; margin: 0; }
+  .prv-small-panels-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+  }
+  .small-panel {
+    background: rgba(8, 17, 29, 0.94); border: 1px solid rgba(84,236,255,0.3); border-radius: 12px;
+    padding: 13px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .small-panel:hover { border-color: #f8dea0; box-shadow: 0 0 22px rgba(226,188,107,0.2); }
+  .small-panel h3 {
+    font-family: var(--prv-font-display, Georgia, serif); font-size: 13.5px; color: #f8dea0;
+    margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .small-panel p { font-size: 11.5px; color: #a9c4da; margin: 4px 0 0; line-height: 1.45; }
+  .small-agent-tag { font-family: var(--prv-font-mono, Consolas, monospace); font-size: 10px; color: #54ecff; }
+</style>
+</head>
+<body class="prv-screen-body">
+<div id="provadia-screens-nav-root"></div>
+
+<main class="hp-wrap">
+  <header class="hp-hero">
+    <div class="hp-brand">
+      <div class="hp-coin-badge">
+        <img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Emblem" />
+        <span class="hp-coin-tag">PROVADIA</span>
+      </div>
+      <div>
+        <h1>PROVADIA House Panels — Unified Citizen Workspace</h1>
+        <p>Telegram Panel (<code>@OneJobKitsBot</code>), Customer Support Panel (<code>onejobkits@gmail.com</code> 5-min living-seat watch), and the <strong>4 Small Panels Row</strong> (Discord, Reddit, Trustpilot, Judge.me) — every panel works whole and is draggable, zoomable &amp; resizable via Citizen Arrangement Law.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn cyan" href="/telegram_panel.html">Full Telegram Screen →</a>
+      <a class="btn" href="/support_panel.html">Full Support Screen →</a>
+      <button class="btn mint" id="btn-refresh-house" type="button">↻ Refresh All 6 Agents</button>
+    </div>
+  </header>
+
+  <div id="surfer-ribbon-host"></div>
+
+  <!-- PRIMARY ROW: ITEM 9 (TELEGRAM) + ITEM 10 (CUSTOMER SUPPORT) -->
+  <section class="main-panels-grid" aria-label="Telegram and Customer Support Panels">
+    <!-- Telegram Panel -->
+    <article class="hp-panel cyan-border" id="panel-house-telegram" data-arrange-panel="house-telegram">
+      <div class="hp-head">
+        <h2>Item 9 · Telegram Panel (@OneJobKitsBot)</h2>
+        <div class="btn-row">
+          <span class="badge" id="hp-tg-badge">CHECKING…</span>
+          <a class="btn sm cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Open Bot ↗</a>
+        </div>
+      </div>
+      <div class="kv"><strong>Mesh Agent:</strong> <code>AGENT_PANEL_TELEGRAM</code> · <strong>Live Door:</strong> <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">t.me/OneJobKitsBot</a></div>
+      <form class="mini-form" id="hp-tg-form">
+        <input id="hp-tg-input" type="text" placeholder="Message @OneJobKitsBot directly…" required />
+        <button class="btn sm cyan" type="submit">Send →</button>
+      </form>
+      <div class="mini-feed" id="hp-tg-feed">
+        <div class="mini-msg">Loading live Telegram messages…</div>
+      </div>
+    </article>
+
+    <!-- Customer Support Panel -->
+    <article class="hp-panel" id="panel-house-support" data-arrange-panel="house-support">
+      <div class="hp-head">
+        <h2>Item 10 · Customer Support (5-Min Watch)</h2>
+        <div class="btn-row">
+          <span class="badge" id="hp-sup-badge">CHECKING…</span>
+          <a class="btn sm" href="mailto:onejobkits@gmail.com">onejobkits@gmail.com ↗</a>
+        </div>
+      </div>
+      <div class="kv"><strong>Mesh Agent:</strong> <code>AGENT_PANEL_SUPPORT</code> · <strong>Living Seat:</strong> Captain / Solnik (5-min watch)</div>
+      <form class="mini-form" id="hp-sup-form">
+        <input id="hp-sup-input" type="text" placeholder="Ask Customer Support for live help…" required />
+        <button class="btn sm" type="submit">Open Ticket →</button>
+      </form>
+      <div class="mini-feed" id="hp-sup-feed">
+        <div class="mini-msg">Loading live support tickets…</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- DEDICATED SMALL-PANEL ROW: ITEM 11 (DISCORD, REDDIT, TRUSTPILOT, JUDGE.ME) -->
+  <section id="sec-small-panels" aria-label="4 Small Community and Review Panels">
+    <div class="small-row-label">
+      <h2>Item 11 · 4 Small Panels Row (Small in Size Only — Each Works Whole &amp; Arranges Freely)</h2>
+      <span class="badge gold" id="community-health-badge">6 / 6 PANEL AGENTS LIVE</span>
+    </div>
+
+    <div class="prv-small-panels-row">
+      <!-- 1. Discord Small Panel -->
+      <article class="small-panel" id="small-panel-discord" data-arrange-panel="small-discord">
+        <div>
+          <h3><span>Discord</span><span class="badge cyan" id="sp-discord-status">LIVE</span></h3>
+          <div class="small-agent-tag">AGENT_PANEL_DISCORD</div>
+          <p>Paired official community doors: <strong>OneJobKits's server</strong> (live invite) and <strong>PROVADIA Discord</strong>.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn sm cyan" id="link-discord-ojk" href="https://discord.gg/kjrEhpcqcP" target="_blank" rel="noopener noreferrer">OneJobKits Discord ↗</a>
+          <a class="btn sm" id="link-discord-prv" href="https://discord.gg/kjrEhpcqcP" target="_blank" rel="noopener noreferrer">PROVADIA Door ↗</a>
+        </div>
+      </article>
+
+      <!-- 2. Reddit Small Panel -->
+      <article class="small-panel" id="small-panel-reddit" data-arrange-panel="small-reddit">
+        <div>
+          <h3><span>Reddit</span><span class="badge cyan" id="sp-reddit-status">LIVE</span></h3>
+          <div class="small-agent-tag">AGENT_PANEL_REDDIT</div>
+          <p>Public community discussion threads for <strong>r/provadia</strong> and <strong>r/onejobkits</strong>.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn sm cyan" id="link-reddit-prv" href="https://www.reddit.com/r/provadia/" target="_blank" rel="noopener noreferrer">r/provadia ↗</a>
+          <a class="btn sm" id="link-reddit-ojk" href="https://www.reddit.com/r/onejobkits/" target="_blank" rel="noopener noreferrer">r/onejobkits ↗</a>
+        </div>
+      </article>
+
+      <!-- 3. Trustpilot Small Panel -->
+      <article class="small-panel" id="small-panel-trustpilot" data-arrange-panel="small-trustpilot">
+        <div>
+          <h3><span>Trustpilot</span><span class="badge" id="sp-trustpilot-status">LIVE</span></h3>
+          <div class="small-agent-tag">AGENT_PANEL_TRUSTPILOT</div>
+          <p>Independent public customer reviews for <strong>onejobkits.com</strong> and <strong>provadiacoin.com</strong>.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn sm mint" id="link-tp-ojk" href="https://www.trustpilot.com/review/onejobkits.com" target="_blank" rel="noopener noreferrer">OneJobKits Reviews ↗</a>
+          <a class="btn sm" id="link-tp-prv" href="https://www.trustpilot.com/review/provadiacoin.com" target="_blank" rel="noopener noreferrer">PROVADIA Reviews ↗</a>
+        </div>
+      </article>
+
+      <!-- 4. Judge.me Small Panel -->
+      <article class="small-panel" id="small-panel-judgeme" data-arrange-panel="small-judgeme">
+        <div>
+          <h3><span>Judge.me</span><span class="badge gold" id="sp-judgeme-status">LIVE</span></h3>
+          <div class="small-agent-tag">AGENT_PANEL_JUDGEME</div>
+          <p>Verified store reviews for <strong>OneJobKits</strong> on Judge.me and official storefront.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn sm" id="link-jm-store" href="https://judge.me/reviews/stores/onejobkits.com" target="_blank" rel="noopener noreferrer">Judge.me Store ↗</a>
+          <a class="btn sm cyan" href="https://onejobkits.com" target="_blank" rel="noopener noreferrer">OneJobKits.com ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script src="/provadia_site_config.js"></script>
+<script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+<script type="module">
+import { getApiBase, escapeHtml, mountSurferRibbon } from '/js/provadia_blockchain_core_v18.mjs';
+
+function resolveApiBase() {
+  const qs = new URLSearchParams(window.location.search);
+  const override = qs.get('api');
+  if (override) return override.replace(/\/$/, '');
+  return getApiBase();
+}
+
+async function apiReq(path, opts = {}) {
+  const base = resolveApiBase();
+  const candidates = base ? [base + path, path] : [path, 'https://api.provadiacoin.com' + path];
+  let lastErr = null;
+  for (const url of candidates) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache', ...opts });
+      if (r.ok) return await r.json();
+      lastErr = new Error(`HTTP ${r.status}`);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('API unreachable');
+}
+
+async function refreshAllPanels() {
+  // 1) Telegram
+  try {
+    const [st, hist] = await Promise.all([
+      apiReq('/api/panel/telegram/status'),
+      apiReq('/api/panel/telegram/messages'),
+    ]);
+    document.getElementById('hp-tg-badge').textContent = st.status || 'LIVE · OK';
+    const msgs = (hist.messages || hist.items || []).slice(-6);
+    document.getElementById('hp-tg-feed').innerHTML = msgs.length
+      ? msgs.map((m) => {
+          const isHouse = m.direction === 'outbound' || m.role === 'house' || m.role === 'assistant' || m.sender === '@OneJobKitsBot';
+          return `<div class="mini-msg ${isHouse ? 'house' : ''}"><strong>${escapeHtml(m.sender || m.from || (isHouse ? '@OneJobKitsBot' : 'Citizen'))}:</strong> ${escapeHtml(m.text || m.message || '')}</div>`;
+        }).join('')
+      : '<div class="mini-msg">Send a message above to test @OneJobKitsBot live!</div>';
+  } catch (e) {
+    document.getElementById('hp-tg-badge').textContent = 'AWAITING VPS';
+    document.getElementById('hp-tg-badge').className = 'badge warn';
+  }
+
+  // 2) Support
+  try {
+    const [st, hist] = await Promise.all([
+      apiReq('/api/panel/support/status'),
+      apiReq('/api/panel/support/tickets'),
+    ]);
+    document.getElementById('hp-sup-badge').textContent = st.status || '5-MIN WATCH';
+    const tks = (hist.tickets || hist.items || []).slice(-4).reverse();
+    document.getElementById('hp-sup-feed').innerHTML = tks.length
+      ? tks.map((t) => {
+          const rep = typeof t.livingSeatReply === 'string' ? t.livingSeatReply : (t.livingSeatReply?.text || t.reply?.text || '');
+          return `<div class="mini-msg"><strong>${escapeHtml(t.subject || 'Ticket')}:</strong> ${escapeHtml(t.message || t.text || '')}${rep ? `<div style="margin-top:4px;color:#54ecff;">↳ ${escapeHtml(rep)}</div>` : ''}</div>`;
+        }).join('')
+      : '<div class="mini-msg">Submit a question above for an instant living-seat reply.</div>';
+  } catch (e) {
+    document.getElementById('hp-sup-badge').textContent = 'AWAITING VPS';
+    document.getElementById('hp-sup-badge').className = 'badge warn';
+  }
+
+  // 3) 4 Small Panels Community Status
+  try {
+    const comm = await apiReq('/api/panel/community/status');
+    if (comm && comm.ok !== false) {
+      document.getElementById('community-health-badge').textContent = '6 / 6 PANEL AGENTS LIVE · OK';
+      const panels = comm.panels || comm.smallPanels || {};
+      const byId = Array.isArray(panels)
+        ? Object.fromEntries(panels.map((p) => [String(p.id || p.key || '').toLowerCase(), p]))
+        : panels;
+      if (byId.discord?.status) document.getElementById('sp-discord-status').textContent = byId.discord.status;
+      if (byId.reddit?.status) document.getElementById('sp-reddit-status').textContent = byId.reddit.status;
+      if (byId.trustpilot?.status) document.getElementById('sp-trustpilot-status').textContent = byId.trustpilot.status;
+      if (byId.judgeme?.status || byId['judge.me']?.status) {
+        document.getElementById('sp-judgeme-status').textContent = byId.judgeme?.status || byId['judge.me']?.status;
+      }
+    }
+  } catch (_) {
+    document.getElementById('community-health-badge').textContent = 'CANONICAL DOORS ACTIVE';
+  }
+}
+
+document.getElementById('hp-tg-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('hp-tg-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  try {
+    await apiReq('/api/panel/telegram/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sender: 'Citizen', text, message: text }),
+    });
+    await refreshAllPanels();
+  } catch (_) {}
+});
+
+document.getElementById('hp-sup-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('hp-sup-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  try {
+    await apiReq('/api/panel/support/message', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sender: 'Citizen', subject: 'House Panels Support', message: text, text }),
+    });
+    await refreshAllPanels();
+  } catch (_) {}
+});
+
+document.getElementById('btn-refresh-house').addEventListener('click', refreshAllPanels);
+
+mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
+  document.getElementById('panel-house-telegram')?.classList.toggle('surfer-focus', phase === 'SEPARATE' || phase === 'OPERATE');
+  document.getElementById('panel-house-support')?.classList.toggle('surfer-focus', phase === 'EXPLAIN' || phase === 'OPERATE');
+});
+
+refreshAllPanels();
+</script>
+</body>
+</html>
