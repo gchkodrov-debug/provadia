@@ -308,15 +308,19 @@ async function createWa03ThreeStage({ canvas, mintBase, isLowTierInitial, onStat
 
   // Load our genuine Blender 5.3.1 film-matched GLBs asynchronously without blocking UI/API readiness!
   const loader = new GLTFLoader();
-  const modelsBase = `${mintBase}/models`;
+  const isLocalHost = (location.hostname === '127.0.0.1' || location.hostname === 'localhost' || location.protocol === 'file:');
+  const modelsBase = isLocalHost ? `${mintBase}/models` : 'https://api.provadiacoin.com/media/mint/models';
 
-  const loadGlb = (url) => new Promise((resolve) => {
-    loader.load(url, (gltf) => resolve(gltf), undefined, () => resolve(null));
+  const loadGlb = (url, fallbackUrl) => new Promise((resolve) => {
+    loader.load(url, (gltf) => resolve(gltf), undefined, () => {
+      if (fallbackUrl) loader.load(fallbackUrl, (gltf) => resolve(gltf), undefined, () => resolve(null));
+      else resolve(null);
+    });
   });
 
   Promise.all([
-    loadGlb(`${modelsBase}/WA03_Living_Mint_Hall_v2_1.glb`),
-    loadGlb(`${modelsBase}/WA03_Balancier_Press_v2_1.glb`),
+    loadGlb(`${modelsBase}/WA03_Living_Mint_Hall_v2_1.glb`, `${mintBase}/models/WA03_Living_Mint_Hall_v2_1.glb`),
+    loadGlb(`${modelsBase}/WA03_Balancier_Press_v2_1.glb`, `${mintBase}/models/WA03_Balancier_Press_v2_1.glb`),
   ]).then(([hallGltf, pressGltf]) => {
     if (hallGltf?.scene) {
       const dupPress = hallGltf.scene.getObjectByName('WA03_Balancier_Press_Root');
