@@ -1843,7 +1843,7 @@
         live: false,
         mode: mode,
         agentId: 'AGENT_PANEL_SUPPORT',
-        mailbox: 'onejobkits@gmail.com',
+        mailbox: 'onejobkits@onejobkits.com',
         watchDiscipline: '5-minute live response watch',
         tickets: [],
       }, 200, mode));
@@ -1853,8 +1853,8 @@
         ok: true,
         live: false,
         mode: mode,
-        mailbox: 'onejobkits@gmail.com',
-        reply: 'Recorded locally while offline — live tickets route to onejobkits@gmail.com (5-min watch discipline).',
+        mailbox: 'onejobkits@onejobkits.com',
+        reply: 'Recorded locally while offline — live tickets route to onejobkits@onejobkits.com (5-min watch discipline).',
       }, 200, mode));
     }
     if (method === 'GET' && p === '/api/panel/community/status') {
