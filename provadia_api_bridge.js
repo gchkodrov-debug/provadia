@@ -1488,6 +1488,147 @@
       }, 200, mode));
     }
 
+    // 14e. PROVADIA v16.0 (Files 224 + 225) — MY PROVADIA Citizen Home & 4 Living Instruments HTTP 200 fallbacks (zero-404!)
+    if (method === 'GET' && p === '/api/home/state') {
+      var hPid = url.searchParams.get('playerId') || url.searchParams.get('citizenId') || 'citizen_elena';
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        offlineReason: OFFLINE_BACKSERVER_REASON,
+        houseLaws: {
+          placeNotDashboard: true,
+          noStoreInsideHome: true,
+          noStreaks: true,
+          noLoginPunishments: true,
+          noNeighborComparisons: true,
+          privateSingleOwnerDefault: true,
+          bothInitialHomesFree: true,
+          losslessInteriorSwap: true,
+          zeroCustodyWallet: true,
+        },
+        playerId: hPid,
+        registration: { registered: true, playerId: hPid, displayName: hPid, authProvider: 'offline_preview', email: null },
+        citizenship: { standing: 'CITIZEN_OF_PROVADIA', homeDistrict: 'WA13_SOVEREIGN_ESTATES', initialHomesFree: true, bothInitialHomesFree: true, rentPrv: 0 },
+        wallet: { linked: false, mode: 'READ_ONLY_OPTIONAL', custody: 'NON_CUSTODIAL_ZERO_KEYS', quietUntilNeeded: true, evmAddress: null, solanaAddress: null },
+        interiorTheme: 'ATLANTEAN_SKY_SANCTUARY',
+        availableThemes: [
+          { id: 'ATLANTEAN_SKY_SANCTUARY', name: 'Atlantean Sky-Sanctuary', costPrv: 0, freeInitialHome: true },
+          { id: 'OBSIDIAN_HORIZON_VILLA', name: 'Obsidian Horizon Villa', costPrv: 0, freeInitialHome: true },
+          { id: 'AURELIA_GOLDEN_LOGGIA', name: 'Aurelia Golden Loggia', costPrv: 0, freeInitialHome: true },
+        ],
+        consent: { rememberNameLanguage: true, rememberPurchases: true, rememberConversations: false, rememberFavoritePlaces: true, rememberWhereLeftOff: true },
+        softwareShelf: [
+          { itemId: 'PROD-501-HA-E01', kind: 'PRODUCT_501', name: 'Harmonic Atlas HA-E01 (Product #501)', status: 'OWNED_READY', launchPath: '/surfer.html?world=W07' },
+          { itemId: 'INST-HOME-01', kind: 'HOME_INSTRUMENT_V16', name: 'Sovereign Coin Assayer', status: 'INSTALLED_IN_HOME', launchPath: '/my_home.html?activate=INST-HOME-01' },
+          { itemId: 'INST-HOME-02', kind: 'HOME_INSTRUMENT_V16', name: 'Harmonic Atlas Compass', status: 'INSTALLED_IN_HOME', launchPath: '/my_home.html?activate=INST-HOME-02' },
+          { itemId: 'INST-HOME-03', kind: 'HOME_INSTRUMENT_V16', name: 'Antikythera Chrono-Astrolabe', status: 'INSTALLED_IN_HOME', launchPath: '/my_home.html?activate=INST-HOME-03' },
+          { itemId: 'INST-HOME-04', kind: 'HOME_INSTRUMENT_V16', name: 'Unending Archive Codex', status: 'INSTALLED_IN_HOME', launchPath: '/my_home.html?activate=INST-HOME-04' },
+        ],
+        artifacts: [{ artifactId: 'ART-HOME-FOUNDATION-01', title: 'WA13 Sovereign Sanctuary Cornerstone', kind: 'HOME_RELIC', worldCode: 'W18' }],
+        craftSeals: [],
+        partnerConsole: { swornPartnerNumber: 25, handover: null },
+        instrumentsCount: 4,
+        instruments: [],
+        supportThread: [],
+        notifications: [],
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/home/theme') {
+      var thBody = parseBody(init);
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        interiorTheme: String(thBody.themeId || thBody.interiorTheme || 'ATLANTEAN_SKY_SANCTUARY').toUpperCase(),
+        costPrv: 0,
+        losslessSwapVerified: true,
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/home/consent') {
+      var coBody = parseBody(init);
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        consent: Object.assign({ rememberNameLanguage: true, rememberPurchases: true, rememberConversations: false, rememberFavoritePlaces: true, rememberWhereLeftOff: true }, coBody.consent || coBody),
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/home/wallet-link') {
+      var wlBody = parseBody(init);
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        houseHoldsUserKeys: false,
+        wallet: { linked: !wlBody.unlink, mode: 'READ_ONLY_OPTIONAL', custody: 'NON_CUSTODIAL_ZERO_KEYS', evmAddress: wlBody.evmAddress || null, solanaAddress: wlBody.solanaAddress || null },
+      }, 200, mode));
+    }
+    if (method === 'POST' && p === '/api/home/support') {
+      var spBody = parseBody(init);
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        privateThreadOnly: true,
+        entry: { msgId: 'SUP-OFFLINE-1', sender: 'CITIZEN', text: String(spBody.message || '').slice(0, 300), timestampUtc: new Date().toISOString() },
+        reply: { msgId: 'SUP-OFFLINE-2', sender: 'SUPPORT_HEARTH', text: 'Saved locally in your private Support Hearth preview.', timestampUtc: new Date().toISOString() },
+      }, 200, mode));
+    }
+    var homeShowMatch = p.match(/^\/api\/home\/showcase\/([A-Za-z0-9_.-]+)$/);
+    if (method === 'GET' && homeShowMatch) {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        publicShowcase: true,
+        privateFieldsStripped: ['email', 'authProvider', 'wallet', 'supportThread', 'notifications', 'consent'],
+        playerId: homeShowMatch[1],
+        displayName: homeShowMatch[1],
+        citizenshipStanding: 'CITIZEN_OF_PROVADIA',
+        interiorTheme: 'ATLANTEAN_SKY_SANCTUARY',
+        publicArtifacts: [],
+        craftSealsCount: 0,
+        instrumentsInstalled: [],
+      }, 200, mode));
+    }
+    if (method === 'GET' && p === '/api/home/instruments') {
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        mechanismStandard: 'PRODUCT_501_TRELLIS_BLENDER_ARTICULATED_GLB',
+        presentationRecipe: 'DALLAS_CLOUNCH_5_PHASE_SLOW_MOTION',
+        count: 4,
+        instruments: [
+          { instrumentId: 'INST-HOME-01', name: 'Sovereign Coin Assayer', sourceFilmPack: 'coin_31_layers', glbPath: 'models/home_instruments/home_inst_01_sovereign_coin_assayer.glb' },
+          { instrumentId: 'INST-HOME-02', name: 'Harmonic Atlas Compass', sourceFilmPack: 'harmonic_atlas_bronze', glbPath: 'models/home_instruments/home_inst_02_harmonic_atlas_compass.glb' },
+          { instrumentId: 'INST-HOME-03', name: 'Antikythera Chrono-Astrolabe', sourceFilmPack: 'antikythera_mechanism', glbPath: 'models/home_instruments/home_inst_03_antikythera_astrolabe.glb' },
+          { instrumentId: 'INST-HOME-04', name: 'Unending Archive Codex', sourceFilmPack: 'ancient_living_book', glbPath: 'models/home_instruments/home_inst_04_archive_codex.glb' },
+        ],
+      }, 200, mode));
+    }
+    var homeActMatch = p.match(/^\/api\/home\/instruments\/([A-Za-z0-9_-]+)\/activate$/);
+    if (method === 'POST' && homeActMatch) {
+      var actId = homeActMatch[1].toUpperCase();
+      return Promise.resolve(respond({
+        ok: true,
+        live: false,
+        mode: mode,
+        zeroNewSpending: true,
+        openrouterSyncCalls: 0,
+        instrument: { instrumentId: actId, name: actId },
+        liveComputation: { engine: 'OFFLINE_HOME_INSTRUMENT_PREVIEW', instrumentId: actId },
+        solnikInside: {
+          speaker: 'SOLNIK MCR-0150',
+          mode: 'OFFLINE_DETERMINISTIC',
+          reply: 'Solnik Inside is running in offline deterministic mode for ' + actId + ' while the live VPS reconnects.',
+          openrouterSyncCalls: 0,
+          byoKeyPersisted: false,
+        },
+      }, 200, mode));
+    }
+
     // Catch-all: NEVER return 404 or 503 on /api/* — always return honest HTTP 200 labeled fallback
     return Promise.resolve(respond({
       ok: false,

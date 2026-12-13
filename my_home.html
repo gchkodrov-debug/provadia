@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <title>MY PROVADIA — The Citizen's Home (WA13 Sky-Sanctuary)</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #04070d;
+      --gold: #ecc46a;
+      --cyan: #54e8ff;
+      --emerald: #4cf0b4;
+      --ink: #eef6ff;
+      --muted: #98b2cf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #04070d;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    #myHomeCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      outline: none;
+    }
+
+    /* Pure 4K Cinema Mode (?cinema=1) hides general HUD chrome while allowing ACTIVATE drawer via API for Proof C */
+    body.cinema-mode .mh16-hud {
+      display: none !important;
+    }
+
+    .home-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 42;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 22px;
+      background: linear-gradient(180deg, rgba(4, 7, 13, 0.92), rgba(4, 7, 13, 0.56));
+      border-bottom: 1px solid rgba(236, 196, 106, 0.26);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .coin-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(236, 196, 106, 0.58);
+      box-shadow: 0 0 18px rgba(236, 196, 106, 0.28);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .nav-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .nav-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .private-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(76, 240, 180, 0.44);
+      background: rgba(76, 240, 180, 0.12);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .nav-link {
+      text-decoration: none;
+      border: 1px solid rgba(84, 232, 255, 0.28);
+      background: rgba(12, 22, 40, 0.84);
+      color: #e4f4ff;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 160ms ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(84, 232, 255, 0.26);
+    }
+    .nav-link-gold {
+      border-color: rgba(236, 196, 106, 0.48);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.22), rgba(20, 32, 54, 0.88));
+      color: #fff4d6;
+    }
+    .nav-link-gold:hover {
+      border-color: #ffe39b;
+      box-shadow: 0 0 20px rgba(236, 196, 106, 0.34);
+    }
+
+    @media (min-width: 2400px) {
+      .home-nav { padding: 18px 34px; }
+      .coin-mark { width: 48px; height: 48px; }
+      .nav-title { font-size: 20px; }
+      .nav-sub { font-size: 15.5px; }
+      .private-pill, .nav-link { font-size: 16px; padding: 10px 18px; }
+    }
+    @media (max-width: 900px) {
+      .nav-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="myHomeCanvas" aria-label="MY PROVADIA — Citizen's 3D Home Overlooking the Living City"></canvas>
+
+  <header class="home-nav mh16-hud">
+    <div class="nav-left">
+      <img class="coin-mark" src="/icons/provadia-coin-512.png" alt="PROVADIA Living Coin" />
+      <div>
+        <div class="nav-title">MY PROVADIA — CITIZEN'S HOME (WA13)</div>
+        <div class="nav-sub">Private Sky-Sanctuary Overlooking the Living City · 4 TRELLIS.2/Blender #501 Living Instruments · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="private-pill" id="homePrivacyBadge">PRIVATE · SINGLE-OWNER</span>
+      <a class="nav-link" href="/w15_agents.html">W15 Agents' City</a>
+      <a class="nav-link" href="/surfer.html">29 Living Tools</a>
+      <a class="nav-link nav-link-gold" id="linkWalkOutCity" href="/">← Walk Out to City</a>
+    </div>
+  </header>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { createMyProvadiaHomeV16 } from '/world/my_provadia_home_v16.mjs';
+    import { createMyProvadiaHomeHudV16 } from '/world/my_provadia_home_hud_v16.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    const isCinemaMode = params.get('cinema') === '1';
+    const initialTod = (params.get('tod') || 'SUNSET').trim().toUpperCase();
+    const initialTheme = (params.get('theme') || 'ATLANTEAN_SKY_SANCTUARY').trim().toUpperCase();
+    const apiParam = params.get('api');
+
+    if (isCinemaMode) {
+      document.body.classList.add('cinema-mode');
+    }
+
+    const walkOutHref = apiParam ? `/?api=${encodeURIComponent(apiParam)}` : '/';
+    const walkOutLink = document.getElementById('linkWalkOutCity');
+    if (walkOutLink) walkOutLink.href = walkOutHref;
+
+    const canvas = document.getElementById('myHomeCanvas');
+
+    function handleWalkOutToCity() {
+      window.location.href = walkOutHref;
+    }
+
+    let hud = null;
+
+    // Build & mount 3D MY PROVADIA WA13 Sky-Sanctuary scene (sets window.PROVADIA_MY_HOME_V16)
+    const resolvedHome = createMyProvadiaHomeV16(THREE, {
+      OrbitControls,
+      GLTFLoader,
+      timeOfDay: initialTod,
+      theme: initialTheme,
+      cinemaMode: isCinemaMode,
+      onWalkOutToCity: handleWalkOutToCity,
+      onActivateProgress: (info) => {
+        if (hud && info && typeof info.progress === 'number') {
+          hud.syncProgressFromScene?.(info.progress);
+        }
+      },
+      onSelectStation: (hit) => {
+        if (!hit || !hud) return;
+        if (hit.instrumentId) {
+          hud.activateInstrument(hit.instrumentId);
+          return;
+        }
+        const key = String(hit.stationId || hit || '').toUpperCase();
+        if (key.includes('RELIQUARY') || key.includes('ARTIFACT')) hud.openPanel('ARTIFACTS');
+        else if (key.includes('PARTNER')) hud.openPanel('PARTNER');
+        else if (key.includes('VAULT')) hud.openPanel('VAULT');
+        else if (key.includes('HEARTH') || key.includes('SUPPORT')) hud.openPanel('SUPPORT');
+        else if (key.includes('INSTRUMENT')) hud.openPanel('INSTRUMENTS');
+      },
+    });
+    resolvedHome.mount(canvas, { cinemaMode: isCinemaMode });
+
+    // Mount dark-luxury Home HUD & Quick-Dock (sets window.PROVADIA_MY_HOME_HUD_V16)
+    hud = createMyProvadiaHomeHudV16({
+      onWalkOutToCity: handleWalkOutToCity,
+    });
+
+    // Expose clean viewer bridge for automated verification & 4K filming
+    window.PROVADIA_MY_HOME_VIEWER = {
+      home: resolvedHome,
+      hud,
+      setCinemaMode: (flag) => {
+        document.body.classList.toggle('cinema-mode', Boolean(flag));
+      },
+      getViewerState: () => ({
+        cinemaMode: document.body.classList.contains('cinema-mode'),
+        timeOfDay: initialTod,
+        homeState: resolvedHome && typeof resolvedHome.getState === 'function' ? resolvedHome.getState() : null,
+        hudState: hud ? hud.getState() : null,
+        videoTagCount: document.querySelectorAll('video').length,
+      }),
+    };
+
+    // URL query hooks (?theme=..., ?station=balcony, ?activate=INST-HOME-01..04)
+    if (params.get('theme') && hud) {
+      await hud.setTheme(initialTheme);
+    }
+    const qStation = params.get('station');
+    if (qStation && resolvedHome && typeof resolvedHome.focusStation === 'function') {
+      resolvedHome.focusStation(qStation);
+    }
+    const qActivate = params.get('activate');
+    if (qActivate && hud) {
+      const qProg = params.get('progress') ? Number(params.get('progress')) : undefined;
+      await hud.activateInstrument(qActivate, { progress: qProg });
+    }
+  </script>
+</body>
+</html>

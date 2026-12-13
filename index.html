@@ -115,6 +115,7 @@
     <div id="door-layer-toast" style="font-size:9.5px;color:#9ec4dc;text-align:center;min-height:12px;">Click coin to replay 31-layer separation · Before sign-in, all 29 world layers remain LOCKED.</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
       <button id="btn-enter-provadia" type="button" disabled style="padding:9px 22px;font-size:11px;font-weight:800;letter-spacing:0.1em;background:linear-gradient(135deg,#f4cf7a,#b8862b);color:#06111c;border:none;border-radius:6px;cursor:not-allowed;opacity:0.45;box-shadow:0 0 22px rgba(240,201,117,0.35);">LOCKED — SIGN IN THROUGH THE COIN DOOR TO ENTER</button>
+      <button id="btn-enter-my-home" type="button" class="btn gold" style="display:none;padding:9px 18px;font-size:11px;font-weight:800;letter-spacing:0.08em;border-color:#5ceab8;color:#fff4d6;">ENTER MY PROVADIA HOME (WA13)</button>
       <button id="btn-replay-coin" type="button" class="btn" style="padding:8px 14px;font-size:10px;">Replay 31-Layer Opening</button>
       <a href="/wallet.html" class="btn" style="padding:8px 14px;font-size:10px;text-decoration:none;color:#d6f4ff;">PROVADIA Wallet</a>
     </div>
@@ -144,6 +145,7 @@
     <button class="btn cam" data-cam="WATERLINE" type="button" title="Camera preview only">Preview: Waterline</button>
   </div>
   <div class="bar-group">
+    <button class="btn gold" id="btn-my-provadia-home" type="button" style="border-color:#ecc46a;color:#fff4d6;font-weight:800;">MY PROVADIA HOME</button>
     <button class="btn gold" id="btn-invest-door" type="button" style="border-color:#5ceab8;font-weight:700;">INVEST DOOR · BUY PRV</button>
     <button class="btn gold" id="btn-surfer-living-tools" type="button" style="border-color:#54ecff;color:#aef6ff;font-weight:700;">29 LIVING TOOLS · SURFER</button>
     <button class="btn gold" id="btn-towns29" type="button">29 Walk-In Worlds</button>
@@ -304,8 +306,9 @@ function setSanctuaryMute(muted) {
   if (window.PROVADIA_W15_BODIES && typeof window.PROVADIA_W15_BODIES.setSanctuaryMuteMode === 'function') {
     window.PROVADIA_W15_BODIES.setSanctuaryMuteMode(flag);
   }
-  if (window.PROVADIA_FIELD_AGENTS && typeof window.PROVADIA_FIELD_AGENTS.setSanctuaryMuteMode === 'function') {
-    window.PROVADIA_FIELD_AGENTS.setSanctuaryMuteMode(flag);
+  const fieldApi = window.PROVADIA_FIELD_AGENTS_V14_3 || window.PROVADIA_FIELD_AGENTS || (oneLandArchipelago && oneLandArchipelago.fieldAgents) || null;
+  if (fieldApi && typeof fieldApi.setSanctuaryMuteMode === 'function') {
+    fieldApi.setSanctuaryMuteMode(flag);
   }
   if (oneLandArchipelago && typeof oneLandArchipelago.setSanctuaryMuteMode === 'function') {
     oneLandArchipelago.setSanctuaryMuteMode(flag);
@@ -1054,6 +1057,28 @@ function enterProvadiaFromLanding(instant = false) {
 }
 
 document.getElementById('btn-enter-provadia').onclick = () => enterProvadiaFromLanding(false);
+function openMyProvadiaHomePage() {
+  const apiQ = new URLSearchParams(window.location.search).get('api');
+  window.location.href = apiQ ? `/my_home.html?api=${encodeURIComponent(apiQ)}` : '/my_home.html';
+}
+const btnEnterMyHome = document.getElementById('btn-enter-my-home');
+if (btnEnterMyHome) {
+  const syncMyHomeDoorBtn = () => {
+    btnEnterMyHome.style.display = isResidentSignedIn() ? 'inline-flex' : 'none';
+  };
+  syncMyHomeDoorBtn();
+  if (window.PROVADIA_SIGNIN_GATE && typeof window.PROVADIA_SIGNIN_GATE.onAuthChange === 'function') {
+    window.PROVADIA_SIGNIN_GATE.onAuthChange(syncMyHomeDoorBtn);
+  }
+  btnEnterMyHome.onclick = () => {
+    if (!isResidentSignedIn()) return;
+    openMyProvadiaHomePage();
+  };
+}
+const btnMyProvadiaHomeTop = document.getElementById('btn-my-provadia-home');
+if (btnMyProvadiaHomeTop) {
+  btnMyProvadiaHomeTop.onclick = openMyProvadiaHomePage;
+}
 const btnReplayCoin = document.getElementById('btn-replay-coin');
 if (btnReplayCoin) btnReplayCoin.onclick = () => doorCoin && doorCoin.replayOpening();
 
@@ -1458,6 +1483,8 @@ document.addEventListener('click', (e) => {
 // File 218: Click-to-Talk picker for Field Agents stationed on W01/W02/W08 across One Land
 let fieldPtrDown = null;
 const fieldProjVec = new THREE.Vector3();
+const fieldRaycaster = new THREE.Raycaster();
+const fieldPointerNdc = new THREE.Vector2();
 canvas.addEventListener('pointerdown', (e) => {
   fieldPtrDown = { x: e.clientX, y: e.clientY };
 });
@@ -1466,18 +1493,30 @@ canvas.addEventListener('pointerup', (e) => {
   const dist = Math.hypot(e.clientX - fieldPtrDown.x, e.clientY - fieldPtrDown.y);
   fieldPtrDown = null;
   if (dist > 6) return;
-  const fieldApi = window.PROVADIA_FIELD_AGENTS || (oneLandArchipelago && oneLandArchipelago.fieldAgents) || null;
+  const fieldApi = window.PROVADIA_FIELD_AGENTS_V14_3 || window.PROVADIA_FIELD_AGENTS || (oneLandArchipelago && oneLandArchipelago.fieldAgents) || null;
   if (!fieldApi) return;
   const rect = canvas.getBoundingClientRect();
   const clickX = e.clientX - rect.left;
   const clickY = e.clientY - rect.top;
+  if (typeof fieldApi.pickAgentFromRaycaster === 'function') {
+    fieldPointerNdc.set((clickX / rect.width) * 2 - 1, -(clickY / rect.height) * 2 + 1);
+    fieldRaycaster.setFromCamera(fieldPointerNdc, camera);
+    const picked = fieldApi.pickAgentFromRaycaster(fieldRaycaster);
+    const pickedNum = typeof picked === 'number' ? picked : (picked && picked.agentNumber);
+    if (pickedNum != null) {
+      agentHudV15?.open(pickedNum);
+      return;
+    }
+  }
   const fieldNums = typeof fieldApi.getFieldAgentNumbers === 'function'
     ? fieldApi.getFieldAgentNumbers()
     : [8, 11, 17, 25, 66, 69];
   let bestNum = null;
   let bestPx = 46;
   for (const n of fieldNums) {
-    const p = typeof fieldApi.getAgentPosition === 'function' ? fieldApi.getAgentPosition(n) : null;
+    const p = typeof fieldApi.getAgentPosition === 'function'
+      ? fieldApi.getAgentPosition(n)
+      : (typeof fieldApi.getAgentSpatialState === 'function' ? fieldApi.getAgentSpatialState(n)?.pos : null);
     if (!p) continue;
     fieldProjVec.set(p.x, (p.y || 2.4) + 1.35, p.z).project(camera);
     if (fieldProjVec.z < -1 || fieldProjVec.z > 1) continue;
@@ -1597,7 +1636,7 @@ function animate() {
     if (ci.sunDisk) ci.sunDisk.rotation.y += dt * 0.55;
   }
   if (atlantisGroup.visible) {
-    if (oneLandArchipelago && oneLandArchipelago.update) oneLandArchipelago.update(dt, t, state.timeOfDay);
+    if (oneLandArchipelago && oneLandArchipelago.update) oneLandArchipelago.update(dt, t, state.timeOfDay, camera);
     if (oneLandAtmosphere && oneLandAtmosphere.update) oneLandAtmosphere.update(dt, t, state.timeOfDay);
   }
   if (oneLandWalker && oneLandWalker.isWalking()) {
