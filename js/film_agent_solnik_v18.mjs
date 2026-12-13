@@ -246,6 +246,34 @@ export function buildOfficialShareUrl(platformId, draftText, targetUrl = FOUNDER
 }
 
 export function createFilmAgentSolnikV18(options = {}) {
+  function resolveApiBase() {
+    if (options && typeof options.apiBase === 'string' && options.apiBase.trim()) {
+      return options.apiBase.trim().replace(/\/+$/, '');
+    }
+    if (typeof window !== 'undefined') {
+      try {
+        const q = new URLSearchParams(window.location.search).get('api');
+        if (q && /^https?:\/\//i.test(q.trim())) return q.trim().replace(/\/+$/, '');
+      } catch (_) {}
+      const cfg = window.PROVADIA_SITE_CONFIG || window.__PROVADIA_API_BASE__;
+      if (typeof cfg === 'string' && /^https?:\/\//i.test(cfg)) return cfg.replace(/\/+$/, '');
+      if (cfg && typeof cfg.apiBase === 'string' && /^https?:\/\//i.test(cfg.apiBase)) {
+        return cfg.apiBase.replace(/\/+$/, '');
+      }
+      const host = String(window.location?.hostname || '').toLowerCase();
+      if (host === 'provadiacoin.com' || host.endsWith('.provadiacoin.com')) {
+        return 'https://api.provadiacoin.com';
+      }
+    }
+    return '';
+  }
+
+  function apiUrl(endpoint) {
+    if (/^https?:\/\//i.test(endpoint)) return endpoint;
+    const base = resolveApiBase();
+    return base ? `${base}${endpoint}` : endpoint;
+  }
+
   const state = {
     agentId: 'FILM_AGENT_V18',
     solnikId: 'MCR-0150',
@@ -290,7 +318,7 @@ export function createFilmAgentSolnikV18(options = {}) {
 
     if (typeof fetch === 'function') {
       try {
-        const res = await fetch(FOUNDER_GLOBE_FILM_CANON.healthEndpoint, { cache: 'no-cache' });
+        const res = await fetch(apiUrl(FOUNDER_GLOBE_FILM_CANON.healthEndpoint), { cache: 'no-cache' });
         if (res && res.ok) {
           healthJson = await res.json();
           healthOk = Boolean(healthJson && (healthJson.ok || healthJson.status === 'OK'));
@@ -298,7 +326,7 @@ export function createFilmAgentSolnikV18(options = {}) {
       } catch (_) {}
 
       try {
-        const fres = await fetch(FOUNDER_GLOBE_FILM_CANON.filmStatusEndpoint, { cache: 'no-cache' });
+        const fres = await fetch(apiUrl(FOUNDER_GLOBE_FILM_CANON.filmStatusEndpoint), { cache: 'no-cache' });
         if (fres && fres.ok) {
           filmJson = await fres.json();
         }
@@ -374,7 +402,7 @@ export function createFilmAgentSolnikV18(options = {}) {
 
     if (state.solnikMode === 'FREE_VPS_WAKE' && typeof fetch === 'function') {
       try {
-        const res = await fetch(FOUNDER_GLOBE_FILM_CANON.solnikReactEndpoint, {
+        const res = await fetch(apiUrl(FOUNDER_GLOBE_FILM_CANON.solnikReactEndpoint), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -474,7 +502,7 @@ export function createFilmAgentSolnikV18(options = {}) {
 
     // Non-blocking audit log to VPS publish-gate endpoint if live
     if (typeof fetch === 'function') {
-      fetch(FOUNDER_GLOBE_FILM_CANON.publishGateEndpoint, {
+      fetch(apiUrl(FOUNDER_GLOBE_FILM_CANON.publishGateEndpoint), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

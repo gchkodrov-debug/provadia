@@ -57,7 +57,7 @@
     }
     .eye-stage-overlay {
       position: fixed;
-      top: 76px;
+      top: var(--eye-nav-h, 118px);
       left: 16px;
       right: 16px;
       bottom: 16px;
@@ -698,6 +698,18 @@
 
     eye.mount();
     renderUI(eye.getState());
+
+    // Measure Organization Law sticky nav bar height dynamically across desktop & Native 4K
+    const syncEyeNavOffset = () => {
+      const nr = document.getElementById('provadia-screens-nav-root');
+      if (!nr) return;
+      const h = Math.ceil(nr.getBoundingClientRect().height);
+      if (h > 40) document.documentElement.style.setProperty('--eye-nav-h', `${h + 14}px`);
+    };
+    syncEyeNavOffset();
+    window.addEventListener('resize', syncEyeNavOffset);
+    setTimeout(syncEyeNavOffset, 150);
+    setTimeout(syncEyeNavOffset, 600);
 
     // URL query hooks for Playwright 4K Proof 02 (?stage=separate, ?progress=0.58, ?activate=1)
     const params = new URLSearchParams(window.location.search);
