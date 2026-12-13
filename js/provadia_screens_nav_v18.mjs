@@ -14,6 +14,7 @@
  */
 
 import { initCitizenArrangementV18 } from './provadia_citizen_arrangement_v18.mjs';
+import { getLightLayerManager } from './provadia_light_layer_v22.mjs';
 
 export const PROVADIA_SCREENS_V18 = Object.freeze([
   // --- CITIZEN DESTINATIONS (Citizens meet their home & tools first!) ---
@@ -510,6 +511,12 @@ export function mountScreensNavV18(opts = {}) {
       initCitizenArrangementV18({ screenId: current.id });
     } catch (_) {}
   }
+
+  // File 287 (v22.0) — Mount persistent LIGHT MODE button across every secondary city screen
+  try {
+    const ll = getLightLayerManager({ autoMountToggle: true, autoMonitor: true });
+    ll.loadManifest().catch(() => null);
+  } catch (_) {}
 
   return { element: nav, current, next: nextScreen };
 }

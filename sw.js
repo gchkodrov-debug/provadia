@@ -1,10 +1,14 @@
-/* PROVADIA PWA Service Worker (v21.0 · File 275: Internal Crew Room Layer + In-World RPG Text/Voice/Gated-Video Comms) — Network-first; never caches live RPC/API reads */
-const CACHE_NAME = 'provadia-shell-v21-0';
+/* PROVADIA PWA Service Worker (v22.0 · File 287: The Light Layer + File 285 Unlocked Mint + File 275 Comms) — Network-first; never precaches heavy master GLBs/MP4s */
+const CACHE_NAME = 'provadia-shell-v22-0';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
   '/icons/provadia-coin-512.png',
   '/manifest.webmanifest',
+  '/js/provadia_light_layer_v22.mjs',
+  '/js/provadia_room_lru_streamer_v22.mjs',
+  '/assets/tiers/light_layer_manifest_v22.json',
+  '/assets/tiers/poster/main_page_bg_rings.jpg',
   '/crew_room.html',
   '/rpg_comms.html',
   '/js/provadia_crew_room_ui_v21.mjs',
@@ -41,7 +45,6 @@ const SHELL_URLS = [
   '/lib/door_cylinder_plates_v17.json',
   '/lib/home_instruments_v16.json',
   '/lib/pilot_interactive_agents.json',
-  '/models/door_cylinder/provadia_door_cylinder_polished_v17.glb',
   '/world/provadia_door_coin_31_v12.mjs',
   '/world/my_provadia_home_v16.mjs',
   '/world/my_provadia_home_hud_v16.mjs',

@@ -113,7 +113,7 @@
 <div id="loading-banner">Loading 3D scene… (29-Institution Directory remains accessible now)</div>
 
 <section id="landing-veil" role="region" aria-label="PROVADIA Mechanical Cylinder Entrance">
-  <video id="main-bg-rings-video" src="/assets/main_page_bg_rings.mp4" autoplay muted loop playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;"></video>
+  <video id="main-bg-rings-video" data-master-src="/assets/main_page_bg_rings.mp4" poster="/assets/tiers/poster/main_page_bg_rings.jpg" muted loop playsinline preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;background:#03070f;"></video>
   <div id="door-coin-canvas-host" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;"></div>
   <div id="coin-door-auth-sheet" role="dialog" aria-label="Coin Door Sign-In">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -238,19 +238,41 @@ import { createOneLandWalkerV13 } from '/world/one_land_walker_v13.mjs';
 import { openSurferLivingToolModal, closeSurferLivingToolModal, SURFER_29_WORLDS_CANON } from '/world/provadia_surfer_recipe_player_v14.mjs';
 import { createAgentHudV15, getAuthenticatedPlayerId } from '/world/provadia_agent_hud_v15.mjs';
 import { WORLDS_29_FULL_V12, getWorldFullV12, GLOBAL_FLOWS_V12, REAL_COIN_CANON_V12 } from '/lib/provadia_29_worlds_full_contents_v12.mjs';
+import { getLightLayerManager } from '/js/provadia_light_layer_v22.mjs';
+import { createRoomLruStreamer } from '/js/provadia_room_lru_streamer_v22.mjs';
 window.WORLDS_29_FULL_V12 = WORLDS_29_FULL_V12;
+
+// File 287 (v22.0) — The Light Layer TierManager + Front-Door Video/Poster Policy (FULL untouched; LIGHT 720p; FEATHER static poster)
+const lightLayer = getLightLayerManager({ autoMountToggle: true, autoMonitor: true });
+lightLayer.loadManifest().catch(() => null);
+const mainBgRingsVideo = document.getElementById('main-bg-rings-video');
+lightLayer.applyToFrontDoorVideo(mainBgRingsVideo, {
+  masterUrl: '/assets/main_page_bg_rings.mp4',
+  posterUrl: '/assets/tiers/poster/main_page_bg_rings.jpg',
+});
 
 const INIT = window.__INIT__;
 const loadStartMs = performance.now();
 const canvas = document.getElementById('view');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: lightLayer.currentTier !== 'FEATHER', powerPreference: 'high-performance', preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lightLayer.getRenderConfig().maxDpr));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = lightLayer.getRenderConfig().shadowsEnabled;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+lightLayer.applyToRenderer(renderer);
+lightLayer.subscribe((snap) => {
+  lightLayer.applyToRenderer(renderer);
+  lightLayer.applyToFrontDoorVideo(mainBgRingsVideo, {
+    masterUrl: '/assets/main_page_bg_rings.mp4',
+    posterUrl: '/assets/tiers/poster/main_page_bg_rings.jpg',
+  });
+  if (window.PROVADIA_ROOM_LRU_STREAMER_V22 && typeof window.PROVADIA_ROOM_LRU_STREAMER_V22.setTier === 'function') {
+    window.PROVADIA_ROOM_LRU_STREAMER_V22.setTier(snap.currentTier);
+  }
+});
 
 const gl = renderer.getContext();
 const dbg = gl.getExtension('WEBGL_debug_renderer_info');
@@ -311,6 +333,9 @@ const cityInteriors = {
 };
 let activeInteriorCityId = 'CITY_01_ATLANTIS';
 const gltfLoader = new GLTFLoader();
+lightLayer.configureTieredGltfLoader(gltfLoader, renderer).catch(() => null);
+const roomLruStreamer = createRoomLruStreamer({ THREE, tier: lightLayer.currentTier, loader: gltfLoader });
+window.PROVADIA_ROOM_LRU_STREAMER_V22 = roomLruStreamer;
 
 const agentHudV15 = createAgentHudV15();
 function setSanctuaryMute(muted) {

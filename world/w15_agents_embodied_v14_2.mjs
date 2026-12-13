@@ -1372,6 +1372,9 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
         if (!GLTFLoaderCtor) return;
         const loader = new GLTFLoaderCtor();
         if (typeof loader.setCrossOrigin === 'function') loader.setCrossOrigin('anonymous');
+        if (window.PROVADIA_LIGHT_LAYER_V22 && typeof window.PROVADIA_LIGHT_LAYER_V22.configureTieredGltfLoader === 'function') {
+          await window.PROVADIA_LIGHT_LAYER_V22.configureTieredGltfLoader(loader, null);
+        }
 
         const loadGltfSafe = (url) => new Promise((resolve) => {
           loader.load(url, (gltf) => resolve(gltf), undefined, () => resolve(null));

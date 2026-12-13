@@ -205,6 +205,10 @@
     import { createMyProvadiaHomeHudV16 } from '/world/my_provadia_home_hud_v16.mjs';
     import { mountFirstHourHomeV19 } from '/js/provadia_first_hour_home_v19.mjs';
     import { mountHomeCoinPedestal } from '/js/wa03_city_bus_and_handoff.mjs';
+    import { getLightLayerManager } from '/js/provadia_light_layer_v22.mjs';
+
+    const lightLayer = getLightLayerManager({ autoMountToggle: true, autoMonitor: true });
+    lightLayer.loadManifest().catch(() => null);
 
     const params = new URLSearchParams(window.location.search);
     const isCinemaMode = params.get('cinema') === '1';

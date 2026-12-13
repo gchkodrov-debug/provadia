@@ -668,7 +668,16 @@ export function mountDoorCoinEntrance(THREE, containerEl, callbacks = {}) {
       preserveDrawingBuffer: true,
     });
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(isCinema ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    const llTierMgr = window.PROVADIA_LIGHT_LAYER_V22 || null;
+    const llMaxDpr = llTierMgr ? (llTierMgr.getRenderConfig?.().maxDpr || 2) : 2;
+    renderer.setPixelRatio(isCinema ? 1 : Math.min(window.devicePixelRatio || 1, llMaxDpr));
+    if (llTierMgr && typeof llTierMgr.subscribe === 'function') {
+      llTierMgr.subscribe(() => {
+        if (!disposed && renderer && !isCinema) {
+          llTierMgr.applyToRenderer(renderer);
+        }
+      });
+    }
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -1166,6 +1175,9 @@ export function mountDoorCoinEntrance(THREE, containerEl, callbacks = {}) {
         if (!GLTFLoaderCtor) return;
         const loader = new GLTFLoaderCtor();
         if (typeof loader.setCrossOrigin === 'function') loader.setCrossOrigin('anonymous');
+        if (window.PROVADIA_LIGHT_LAYER_V22 && typeof window.PROVADIA_LIGHT_LAYER_V22.configureTieredGltfLoader === 'function') {
+          await window.PROVADIA_LIGHT_LAYER_V22.configureTieredGltfLoader(loader, renderer);
+        }
         loader.load(
           './models/door_cylinder/provadia_door_cylinder_polished_v17.glb',
           (gltf) => {
