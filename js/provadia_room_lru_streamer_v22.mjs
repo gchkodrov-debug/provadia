@@ -722,6 +722,8 @@ function clampInt(v, lo, hi) {
   return Math.max(lo, Math.min(hi, n));
 }
 
+export const createRoomLruStreamer = createProvadiaRoomLruStreamer;
+
 export default {
   ROOM_LRU_STREAMER_VERSION,
   TOTAL_ISLANDS,
@@ -736,5 +738,6 @@ export default {
   normalizeTier,
   disposeThreeObjectTree,
   createProvadiaRoomLruStreamer,
+  createRoomLruStreamer,
   runRoomLruStreamerSelfTests,
 };
