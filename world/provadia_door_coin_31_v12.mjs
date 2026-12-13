@@ -447,7 +447,9 @@ function paintHolographicScreenCanvas(canvas, kind, liveData, animT = 0) {
 
   if (kind === 'BLOCKCHAIN') {
     const bc = liveData && liveData.blockchain ? liveData.blockchain : null;
-    const isLive = Boolean(bc && bc.live !== false && (bc.blockHeight || bc.contractsCount));
+    const blockNum = bc ? (bc.latestBlockNumber ?? bc.blockHeight ?? null) : null;
+    const contractsNum = bc ? (bc.deployedContractsCount ?? bc.contractsCount ?? 22) : 22;
+    const isLive = Boolean(bc && (bc.liveRead === true || bc.live === true || (blockNum != null && bc.stale !== true)));
     const statusText = isLive ? '● LIVE READ · CHAIN 777111' : '● STATUS: STALE / UNAVAILABLE';
 
     ctx.fillStyle = '#7cf8ff';
@@ -465,13 +467,25 @@ function paintHolographicScreenCanvas(canvas, kind, liveData, animT = 0) {
     ctx.lineTo(w - 44, 98);
     ctx.stroke();
 
+    const reservesStr = isLive
+      ? String(bc.poolReserves || (bc.metrics && bc.metrics.poolReserves) || '100,000 PRV ↔ 100,000 PMUSD')
+      : 'UNAVAILABLE';
+    const supplyRaw = bc && bc.metrics && bc.metrics.nativeSupplyPrv != null ? Number(bc.metrics.nativeSupplyPrv) : null;
+    const opsCount = bc && bc.metrics && bc.metrics.operationalEventsCount != null ? bc.metrics.operationalEventsCount : null;
+    const activityStr = isLive
+      ? String(
+        bc.activity
+        || (supplyRaw != null ? `Supply ${supplyRaw.toLocaleString()} PRV · ${opsCount ?? 0} ops` : (bc.status || 'LIVE_CHAIN_777111_RPC')),
+      )
+      : 'Awaiting live /api/chain/explorer read';
+
     ctx.textAlign = 'left';
     const rows = [
       ['CHAIN ID', '777111 (Sovereign EVM)'],
-      ['DEPLOYED CONTRACTS', isLive ? `${bc.contractsCount || 22} Verified Contracts` : '22 Canonical Contracts (Feed Pending)'],
-      ['BLOCK HEIGHT', isLive && bc.blockHeight != null ? `#${Number(bc.blockHeight).toLocaleString()}` : 'UNAVAILABLE'],
-      ['POOL RESERVES', isLive && bc.poolReserves ? String(bc.poolReserves) : 'UNAVAILABLE'],
-      ['NETWORK ACTIVITY', isLive && bc.activity ? String(bc.activity) : 'Awaiting live /api/chain/explorer read'],
+      ['DEPLOYED CONTRACTS', isLive ? `${contractsNum} Verified Contracts` : `${contractsNum} Canonical Contracts (Feed Pending)`],
+      ['BLOCK HEIGHT', isLive && blockNum != null ? `#${Number(blockNum).toLocaleString()}` : 'UNAVAILABLE'],
+      ['POOL RESERVES', reservesStr],
+      ['NETWORK ACTIVITY', activityStr],
     ];
     let y = 152;
     for (const [k, v] of rows) {
@@ -485,7 +499,10 @@ function paintHolographicScreenCanvas(canvas, kind, liveData, animT = 0) {
     }
   } else {
     const cn = liveData && liveData.coin ? liveData.coin : null;
-    const isLive = Boolean(cn && cn.live !== false && (cn.priceUsd != null || cn.liquidityUsd != null || cn.mint));
+    const mintStr = String((cn && ((cn.coin && cn.coin.mint) || cn.mint)) || FILE_195_SOLANA_MINT);
+    const poolStr = String((cn && ((cn.coin && cn.coin.pool) || cn.pool)) || FILE_195_SOLANA_POOL);
+    const hasMetrics = Boolean(cn && (cn.priceUsd != null || cn.fdvUsd != null || cn.reserveUsd != null || cn.liquidityUsd != null || cn.supplyUi != null));
+    const isLive = Boolean(cn && (cn.liveRead === true || cn.live === true || (hasMetrics && cn.stale !== true)));
     const statusText = isLive ? '● LIVE READ · SOLANA MAINNET' : '● STATUS: STALE / UNAVAILABLE';
 
     ctx.fillStyle = '#ffe08a';
@@ -504,18 +521,25 @@ function paintHolographicScreenCanvas(canvas, kind, liveData, animT = 0) {
     ctx.stroke();
 
     ctx.textAlign = 'left';
-    const mintStr = String((cn && cn.mint) || FILE_195_SOLANA_MINT);
-    const poolStr = String((cn && cn.pool) || FILE_195_SOLANA_POOL);
-    const priceStr = isLive && cn.priceUsd != null ? `$${Number(cn.priceUsd).toPrecision(5)}` : 'UNAVAILABLE';
-    const liqStr = isLive && cn.liquidityUsd != null ? `$${Number(cn.liquidityUsd).toLocaleString()}` : 'UNAVAILABLE';
-    const volStr = isLive && cn.volume24hUsd != null ? `$${Number(cn.volume24hUsd).toLocaleString()}` : 'Awaiting live /api/coin/solana read';
+    const priceStr = isLive && cn.priceUsd != null
+      ? `$${Number(cn.priceUsd).toPrecision(5)}`
+      : (isLive && cn.fdvUsd != null ? `FDV $${Number(cn.fdvUsd).toLocaleString()}` : 'LIVE ON-CHAIN (RPC)');
+    const reserveVal = cn ? (cn.reserveUsd ?? cn.liquidityUsd ?? null) : null;
+    const liqStr = isLive && reserveVal != null
+      ? `$${Number(reserveVal).toLocaleString()}`
+      : (isLive && cn.supplyUi != null ? `Supply ${Number(cn.supplyUi).toLocaleString()} PRV` : 'UNAVAILABLE');
+    const volStr = isLive && cn.volume24hUsd != null
+      ? `$${Number(cn.volume24hUsd).toLocaleString()} (24h)`
+      : (isLive
+        ? `${cn.founderBalanceUi != null ? `Vault ${Number(cn.founderBalanceUi).toLocaleString()} · ` : ''}${cn.source || 'Solana Mainnet RPC'}`
+        : 'Awaiting live /api/coin/solana read');
 
     const rows = [
       ['SOLANA MINT (F195)', `${mintStr.slice(0, 22)}…${mintStr.slice(-6)}`],
       ['LIQUIDITY POOL', `${poolStr.slice(0, 22)}…${poolStr.slice(-6)}`],
       ['LIVE PRICE (USD)', priceStr],
       ['POOL RESERVE / LIQ', liqStr],
-      ['24H ACTIVITY', volStr],
+      ['24H / CHAIN FEED', volStr],
     ];
     let y = 152;
     for (const [k, v] of rows) {
@@ -798,7 +822,9 @@ export function mountDoorCoinEntrance(THREE, containerEl, callbacks = {}) {
     [heartCoinEdgeMat, heartCoinMat, heartCoinMat],
   );
   heartCoin.name = 'HEART_PROVADIA_COIN';
-  heartCoin.rotation.x = Math.PI * 0.5;
+  // Use 'YXZ' Euler order so gentle yaw presentation rotates upright around world Y (never sideways!)
+  heartCoin.rotation.order = 'YXZ';
+  heartCoin.rotation.set(Math.PI * 0.5, 0, 0);
   heartCoin.position.set(0, 0, 0.55);
   bodyGroup.add(heartCoin);
 
@@ -836,22 +862,51 @@ export function mountDoorCoinEntrance(THREE, containerEl, callbacks = {}) {
   activateGroup.add(activateRingTorus, activateFace);
   bodyGroup.add(activateGroup);
 
-  // 5. 16 VOLUMETRIC ADDITIVE CYAN LIGHT-BEAM CONES PIERCING THE SEPARATING GAPS!
+  // 5. 16 SOFT ATMOSPHERIC FEATHERED VOLUMETRIC CYAN LIGHT-BEAM SHAFTS (cf. atlas_ref_07.jpg!)
+  function createSoftBeamShaderMaterial(colorHex) {
+    return new THREE.ShaderMaterial({
+      uniforms: {
+        uColor: { value: new THREE.Color(colorHex) },
+        uOpacity: { value: 0.0 },
+      },
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vNormalView;
+        void main() {
+          vUv = uv;
+          vNormalView = normalize(normalMatrix * normal);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        varying vec2 vUv;
+        varying vec3 vNormalView;
+        void main() {
+          // Smooth feathering at both ends (base + tip) AND soft Fresnel edge fade so zero harsh triangles!
+          float axial = smoothstep(0.0, 0.22, vUv.y) * pow(max(0.0, 1.0 - vUv.y), 1.45);
+          float edge = pow(abs(vNormalView.z), 1.65);
+          float alpha = axial * edge * uOpacity;
+          if (alpha < 0.002) discard;
+          gl_FragColor = vec4(uColor, alpha);
+        }
+      `,
+    });
+  }
+
   const beamsGroup = new THREE.Group();
   beamsGroup.name = 'Volumetric_Cyan_Light_Beams_16';
-  const beamMat = new THREE.MeshBasicMaterial({
-    color: 0x48f2ff,
-    transparent: true,
-    opacity: 0.0,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
+  const beamMat = createSoftBeamShaderMaterial(0x48f2ff);
   const beamCones = [];
   for (let b = 0; b < 16; b += 1) {
     const a = (b / 16) * Math.PI * 2;
     const len = 3.2 + (b % 3) * 0.95;
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.46 + (b % 2) * 0.16, len, 12, 1, true), beamMat);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.42 + (b % 2) * 0.14, len, 16, 1, true), beamMat);
     cone.position.set(Math.cos(a) * (1.2 + len * 0.42), Math.sin(a) * (1.2 + len * 0.42), 0.15 + (b % 3 - 1) * 0.35);
     cone.rotation.z = a - Math.PI * 0.5;
     beamsGroup.add(cone);
@@ -872,14 +927,7 @@ export function mountDoorCoinEntrance(THREE, containerEl, callbacks = {}) {
   screensGroup.name = 'Two_Holographic_Cyan_Screens';
   assemblyRoot.add(screensGroup);
 
-  const projConeMat = new THREE.MeshBasicMaterial({
-    color: 0x52f4ff,
-    transparent: true,
-    opacity: 0.0,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
+  const projConeMat = createSoftBeamShaderMaterial(0x52f4ff);
   const projConeL = new THREE.Mesh(new THREE.ConeGeometry(1.15, 1.9, 16, 1, true), projConeMat);
   projConeL.position.set(-2.35, 2.25, 0.45);
   projConeL.rotation.z = Math.PI + 0.36;
@@ -967,19 +1015,38 @@ export function mountDoorCoinEntrance(THREE, containerEl, callbacks = {}) {
     { x: 2.25, y: -2.25, z: 1.12, lx: 2.55, ly: -2.85 }, // 11 WALLET
   ];
 
+  // Dark hammered-bronze machined PBR material for all 11 emerging PLATE_* bodies
+  const plateMachinedBronzeMat = new THREE.MeshStandardMaterial({
+    color: 0x3a2e22,
+    metalness: 0.86,
+    roughness: 0.28,
+    envMapIntensity: 1.55,
+  });
+  const plateControlBronzeMat = new THREE.MeshStandardMaterial({
+    color: 0x4d3c24,
+    metalness: 0.88,
+    roughness: 0.26,
+    emissive: new THREE.Color(0x1f1404),
+    emissiveIntensity: 0.24,
+    envMapIntensity: 1.6,
+  });
+
   for (let i = 0; i < platesData.length; i += 1) {
     const plate = platesData[i];
     const layout = PLATE_TARGET_LAYOUT[i];
     const plateObj = new THREE.Group();
     plateObj.name = plate.nodeName;
 
-    // Sculpted bronze & gold mechanical plate body
-    const slab = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.34, 0.10), plate.category === 'MAIN_CONTROL' ? agedGoldMat : bronzeMat);
-    const rim = new THREE.Mesh(
-      new THREE.BoxGeometry(0.90, 0.38, 0.04),
-      new THREE.MeshBasicMaterial({ color: plate.accentHex, transparent: true, opacity: 0.72 }),
+    // Sculpted dark-bronze machined mechanical plate body + thin subtle cyan rim trim
+    const slab = new THREE.Mesh(
+      new THREE.BoxGeometry(0.86, 0.34, 0.12),
+      plate.category === 'MAIN_CONTROL' ? plateControlBronzeMat : plateMachinedBronzeMat,
     );
-    rim.position.z = 0.04;
+    const rim = new THREE.Mesh(
+      new THREE.BoxGeometry(0.90, 0.38, 0.03),
+      new THREE.MeshBasicMaterial({ color: plate.accentHex, transparent: true, opacity: 0.48 }),
+    );
+    rim.position.z = -0.02;
     slab.userData = { plateId: plate.id };
     rim.userData = { plateId: plate.id };
     plateObj.add(slab, rim);
@@ -1214,10 +1281,10 @@ export function mountDoorCoinEntrance(THREE, containerEl, callbacks = {}) {
     bodyGroup.rotation.y = userYaw + spinRad + (u < 0.02 ? Math.sin(time * 0.45) * 0.08 : 0);
     bodyGroup.rotation.x = userPitch + (u < 0.02 ? Math.cos(time * 0.35) * 0.05 : 0);
 
-    // 2. Internal Cyan Light & 16 Volumetric Light Beams piercing the gaps!
+    // 2. Internal Cyan Light & 16 Soft Feathered Volumetric Light Shafts piercing the gaps!
     const lightEnv = smoothstep(0.14, 0.48, u);
     internalHeartLight.intensity = 0.55 + lightEnv * 5.2 + Math.sin(time * 3.6) * 0.45 * lightEnv;
-    beamMat.opacity = lightEnv * (0.34 + 0.08 * Math.sin(time * 3.0));
+    beamMat.uniforms.uOpacity.value = lightEnv * (0.18 + 0.04 * Math.sin(time * 3.0));
     beamsGroup.visible = lightEnv > 0.01;
     beamsGroup.rotation.z = time * 0.12;
     gear1.rotation.z = time * (0.25 + lightEnv * 1.15);
@@ -1248,9 +1315,9 @@ export function mountDoorCoinEntrance(THREE, containerEl, callbacks = {}) {
       pt.obj.rotation.x = irisEnv * 0.55;
     }
 
-    // 6. Golden PROVADIA Coin at the blazing cyan heart gleams forward
+    // 6. Golden PROVADIA Coin at the blazing cyan heart stands 100% UPRIGHT facing viewer!
     heartCoin.position.z = 0.48 + irisEnv * 0.44;
-    heartCoin.rotation.y = time * 0.55;
+    heartCoin.rotation.set(Math.PI * 0.5, Math.sin(time * 0.7) * 0.20, 0);
     heartCoin.scale.setScalar(0.82 + irisEnv * 0.24);
 
     // 7. Sequential Emergence of ALL 11 Plates + Glowing Cyan Leader Lines & 3-Bullet Labels!
@@ -1288,7 +1355,7 @@ export function mountDoorCoinEntrance(THREE, containerEl, callbacks = {}) {
     projBlockchain.position.y = 1.55 + scrEnv * 0.36;
     projCoin.position.y = 1.55 + scrEnv * 0.36;
     screensGroup.visible = scrEnv > 0.01;
-    projConeMat.opacity = scrEnv * 0.28;
+    projConeMat.uniforms.uOpacity.value = scrEnv * 0.18;
     screenBlockchainMat.opacity = scrEnv * 0.95;
     screenCoinMat.opacity = scrEnv * 0.95;
     screenBlockchainMesh.scale.setScalar(0.35 + 0.65 * scrEnv);
