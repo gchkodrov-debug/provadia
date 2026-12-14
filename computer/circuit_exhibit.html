@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-provadia-circuit-exhibit="FILE_322_v1.0.0">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <meta name="description" content="PROVADIA File 322 Exhibit 3 — The Computer Can Show Its Thinking: Pre-Computed Gemma-2-2B Attribution Graphs running 100% offline inside /computer/ with zero server tracing." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="canonical" href="https://provadiacoin.com/computer/circuit_exhibit.html" />
+  <title>PROVADIA — The Computer Can Show Its Thinking (Circuit Attribution Exhibit)</title>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+  <style>
+    :root {
+      --bg: #04070d; --panel: rgba(8, 15, 28, 0.95); --gold: #ecc46a; --cyan: #54e8ff;
+      --emerald: #4cf0b4; --amber: #ffb84d; --crimson: #ff6b7a; --ink: #eef6ff; --muted: #98b2cf;
+      --border-gold: rgba(236, 196, 106, 0.42); --border-cyan: rgba(84, 232, 255, 0.30);
+      --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; width: 100%; overflow-x: hidden; background: radial-gradient(circle at 18% 0%, #0d1f36 0%, #050a14 55%, #03050a 100%); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .pc-shell { width: 100%; max-width: 1580px; margin: 0 auto; padding: 14px 14px 48px; display: flex; flex-direction: column; gap: 14px; }
+    .pc-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px; border-radius: 16px; background: linear-gradient(140deg, rgba(14,26,46,0.94), rgba(5,10,20,0.97)); border: 1px solid var(--border-gold); }
+    .pc-kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .pc-card { border-radius: 16px; background: var(--panel); border: 1px solid var(--border-cyan); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow: hidden; }
+    .pc-note { font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .pc-btn-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .pc-btn { appearance: none; border: 1px solid rgba(84,232,255,0.34); background: rgba(12,24,44,0.9); color: #eaf6ff; border-radius: 10px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .pc-btn:hover { border-color: var(--cyan); background: rgba(20,44,74,0.96); }
+    .pc-btn.is-gold { border-color: rgba(236,196,106,0.72); background: linear-gradient(135deg, rgba(236,196,106,0.24), rgba(18,30,52,0.94)); color: #fff6dc; }
+    .pc-btn.is-emerald { border-color: rgba(76,240,180,0.62); background: rgba(12,46,38,0.88); color: #b8ffe5; }
+    .pc-pill { font-family: var(--mono); font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(76,240,180,0.45); background: rgba(76,240,180,0.12); color: var(--emerald); }
+    .pc-chip { appearance: none; font-family: var(--mono); font-size: 10.5px; padding: 5px 9px; border-radius: 8px; border: 1px solid rgba(236,196,106,0.34); background: rgba(10,18,32,0.9); color: #f6df9e; cursor: pointer; }
+    .pc-gate-lock { display: none; max-width: 600px; margin: 28px auto; padding: 22px; border-radius: 16px; background: var(--panel); border: 1.5px solid var(--border-gold); flex-direction: column; gap: 12px; }
+    .pc-gate-lock.is-visible { display: flex; }
+  </style>
+</head>
+<body>
+  <main class="pc-shell">
+    <header class="pc-header">
+      <div>
+        <div class="pc-kicker">FILE 322 · EXHIBIT 3 · INSIDE /COMPUTER/ · 0 SERVER TRACING</div>
+        <h1 style="font-size:clamp(18px,2.4vw,26px);font-weight:900;color:#fff;margin-top:2px;">The Computer Can Show Its Thinking — Circuit Attribution Exhibit</h1>
+      </div>
+      <div class="pc-btn-row">
+        <a class="pc-btn is-gold" href="/computer/">← Back to Browser Computer (/computer/)</a>
+        <span class="pc-pill" id="ceNetPill">OFFLINE-READY</span>
+      </div>
+    </header>
+
+    <section class="pc-gate-lock" id="ceGateLock">
+      <div class="pc-kicker">FILE 194 CITIZEN GATE</div>
+      <h2 style="font-size:18px;font-weight:900;color:#fff;">Sign In Required to Open the Circuit Exhibit</h2>
+      <p class="pc-note">Sign in through the Coin Door or inside /computer/ to explore pre-computed Gemma-2-2B attribution graphs offline.</p>
+      <div class="pc-btn-row">
+        <a class="pc-btn is-gold" href="/computer/">Go to /computer/ Sign-In →</a>
+        <a class="pc-btn" href="/">Open Coin Door (/) →</a>
+      </div>
+    </section>
+
+    <section class="pc-card" id="ceHost" hidden></section>
+  </main>
+
+  <script type="module">
+    import { mountExhibit3CircuitGraphV322 } from '/computer/js/provadia_exhibit3_circuit_graph_v322.mjs';
+
+    const netPill = document.getElementById('ceNetPill');
+    const syncNet = () => { netPill.textContent = navigator.onLine === false ? 'OFFLINE (AIRPLANE MODE)' : 'ONLINE · OFFLINE-READY'; };
+    syncNet();
+    window.addEventListener('online', syncNet);
+    window.addEventListener('offline', syncNet);
+
+    function hasSession() {
+      try {
+        if (window.PROVADIA_SIGNIN_GATE && window.PROVADIA_SIGNIN_GATE.isSignedIn?.()) return true;
+      } catch (_) {}
+      try {
+        const raw = localStorage.getItem('provadia.authSession.v12');
+        if (raw) {
+          const j = JSON.parse(raw);
+          return Boolean(j && (j.sessionToken || j.token || j.email || j.citizenId || j.accountId));
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    if (hasSession()) {
+      const host = document.getElementById('ceHost');
+      host.hidden = false;
+      mountExhibit3CircuitGraphV322(host, { standalone: true });
+    } else {
+      document.getElementById('ceGateLock').classList.add('is-visible');
+    }
+  </script>
+</body>
+</html>

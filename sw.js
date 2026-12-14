@@ -1,6 +1,7 @@
-/* PROVADIA PWA Service Worker (v31.0 · File 305 Part 10 Complete 29-World Civilization Ending With W29 Sovereign Shield On Top) — Never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v31-0';
+/* PROVADIA PWA Service Worker (v32.0 · File 322 Three Shelf Exhibits Inside /computer) — Never precaches heavy master GLBs/MP4s or ~75 MB ggml Whisper models */
+const CACHE_NAME = 'provadia-shell-v32-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
+const HEAVY_OPTIN_MODEL_RE = /ggml-.*\.bin$/i;
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
@@ -103,6 +104,7 @@ const SHELL_URLS = [
 const COMPUTER_URLS = [
   '/computer/',
   '/computer/index.html',
+  '/computer/circuit_exhibit.html',
   '/computer.html',
   '/provadia_signin_gate_v12.js',
   '/css/provadia_screens_v18.css',
@@ -117,9 +119,24 @@ const COMPUTER_URLS = [
   '/computer/vendor/xterm.css',
   '/computer/vendor/convnet_mit.js',
   '/computer/vendor/reinforce_rl_mit.js',
+  '/computer/vendor/whisper/index.js',
+  '/computer/vendor/whisper/worker.js',
+  '/computer/vendor/whisper/wasm/whisper-node.js',
+  '/computer/vendor/whisper/wasm/whisper-node.wasm',
+  '/computer/assets/whisper/jfk_sample.wav',
+  '/computer/vendor/tfjs/tf.es2017.min.js',
+  '/computer/assets/mnist_cnn/model.json',
+  '/computer/assets/mnist_cnn/group1-shard1of1',
+  '/computer/assets/mnist_cnn/group2-shard1of1',
+  '/computer/assets/mnist_cnn/group3-shard1of1',
+  '/computer/assets/mnist_cnn/group4-shard1of1',
+  '/computer/assets/circuits/gemma_2_2b_circuits_v322.json',
   '/computer/js/provadia_computer_vm_engine_v23.mjs',
   '/computer/js/provadia_computer_solnik_drawer_v23.mjs',
   '/computer/js/provadia_computer_exhibits_v24.mjs',
+  '/computer/js/provadia_exhibit1_whisper_v322.mjs',
+  '/computer/js/provadia_exhibit2_tfjs_mnist_v322.mjs',
+  '/computer/js/provadia_exhibit3_circuit_graph_v322.mjs',
   '/computer/js/provadia_computer_karpathy_exhibits_v26.mjs',
   '/computer/js/provadia_llama2c_wasm_v26.mjs',
   '/computer/assets/llama2c.wasm',
@@ -137,6 +154,7 @@ const COMPUTER_URLS = [
 const COMPUTER_MUTABLE_SHELL_URLS = new Set([
   '/computer/',
   '/computer/index.html',
+  '/computer/circuit_exhibit.html',
   '/computer.html',
   '/provadia_signin_gate_v12.js',
   '/css/provadia_screens_v18.css',
@@ -146,8 +164,12 @@ const COMPUTER_MUTABLE_SHELL_URLS = new Set([
   '/computer/js/provadia_computer_vm_engine_v23.mjs',
   '/computer/js/provadia_computer_solnik_drawer_v23.mjs',
   '/computer/js/provadia_computer_exhibits_v24.mjs',
+  '/computer/js/provadia_exhibit1_whisper_v322.mjs',
+  '/computer/js/provadia_exhibit2_tfjs_mnist_v322.mjs',
+  '/computer/js/provadia_exhibit3_circuit_graph_v322.mjs',
   '/computer/js/provadia_computer_karpathy_exhibits_v26.mjs',
   '/computer/js/provadia_llama2c_wasm_v26.mjs',
+  '/computer/assets/circuits/gemma_2_2b_circuits_v322.json',
 ]);
 
 async function warmComputerCache() {
@@ -190,7 +212,7 @@ self.addEventListener('message', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.pathname.startsWith('/api/') || url.hostname !== self.location.hostname) {
+  if (event.request.method !== 'GET' || url.pathname.startsWith('/api/') || url.hostname !== self.location.hostname || HEAVY_OPTIN_MODEL_RE.test(url.pathname)) {
     return;
   }
 

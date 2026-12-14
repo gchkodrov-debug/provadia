@@ -463,16 +463,18 @@
     </section>
 
     <footer class="pc-footer-bar">
-      <span><strong>Open-Source Stack ($0.00):</strong> v86 (BSD-2-Clause) · xterm.js (MIT) · Alpine Linux x86 linux-virt (GPLv2) · CPython 3 (PSF) · Zero CheerpX proprietary runtime.</span>
-      <span><strong>Airplane Mode Ready:</strong> Cut network + reload page → Linux boots offline &amp; /home/citizen survives in IndexedDB.</span>
+      <span><strong>Open-Source Stack ($0.00):</strong> v86 (BSD-2) · xterm.js (MIT) · Alpine Linux (GPLv2) · whisper.cpp WASM (MIT, ~75 MB on-demand) · TensorFlow.js (Apache-2.0) + 446.7 KB MNIST CNN (MIT) · Gemma-2-2B Static Circuits (0 server tracing).</span>
+      <span><strong>Airplane Mode Ready:</strong> Cut network + reload page → Linux, Small Mind, Circuit Graph &amp; cached Whisper run 100% offline.</span>
     </footer>
   </main>
 
   <script type="module">
     const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
+    // NOTE: ggml-tiny.en.bin (~75 MB) is NEVER in REQUIRED_OFFLINE_URLS (LIGHT-tier on-demand IndexedDB only; FEATHER never blocked!)
     const REQUIRED_OFFLINE_URLS = [
       '/computer/',
       '/computer/index.html',
+      '/computer/circuit_exhibit.html',
       '/provadia_signin_gate_v12.js',
       '/css/provadia_screens_v18.css',
       '/js/provadia_screens_nav_v18.mjs',
@@ -481,9 +483,24 @@
       '/favicon.ico',
       '/computer/vendor/xterm.js',
       '/computer/vendor/xterm.css',
+      '/computer/vendor/whisper/index.js',
+      '/computer/vendor/whisper/worker.js',
+      '/computer/vendor/whisper/wasm/whisper-node.js',
+      '/computer/vendor/whisper/wasm/whisper-node.wasm',
+      '/computer/assets/whisper/jfk_sample.wav',
+      '/computer/vendor/tfjs/tf.es2017.min.js',
+      '/computer/assets/mnist_cnn/model.json',
+      '/computer/assets/mnist_cnn/group1-shard1of1',
+      '/computer/assets/mnist_cnn/group2-shard1of1',
+      '/computer/assets/mnist_cnn/group3-shard1of1',
+      '/computer/assets/mnist_cnn/group4-shard1of1',
+      '/computer/assets/circuits/gemma_2_2b_circuits_v322.json',
       '/computer/js/provadia_computer_vm_engine_v23.mjs',
       '/computer/js/provadia_computer_solnik_drawer_v23.mjs',
       '/computer/js/provadia_computer_exhibits_v24.mjs',
+      '/computer/js/provadia_exhibit1_whisper_v322.mjs',
+      '/computer/js/provadia_exhibit2_tfjs_mnist_v322.mjs',
+      '/computer/js/provadia_exhibit3_circuit_graph_v322.mjs',
       '/computer/assets/libv86.js',
       '/computer/assets/v86.wasm',
       '/computer/assets/seabios.bin',
