@@ -80,8 +80,12 @@
     if (CFG.defaultApiBase && isAllowedApiBase(CFG.defaultApiBase)) {
       return { base: trimSlash(CFG.defaultApiBase), forceStatic: false };
     }
-    // When served directly from the local v12 back-server (127.0.0.1:4535 / localhost:4535), proxy live immediately!
+    // When served directly from the live production domain, bind live VPS immediately so first-millisecond fetches never race probeLiveVps()
     var h = window.location.hostname;
+    if (h === 'provadiacoin.com' || h === 'www.provadiacoin.com') {
+      return { base: DEFAULT_VPS_API, forceStatic: false };
+    }
+    // When served directly from the local v12 back-server (127.0.0.1:4535 / localhost:4535), proxy live immediately!
     if ((h === '127.0.0.1' || h === 'localhost') && String(window.location.port) === '4535') {
       return { base: trimSlash(window.location.origin), forceStatic: false };
     }
@@ -1959,7 +1963,7 @@
       return nativeFetch(input, init);
     }
     var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
-    if (!API_BASE || FORCE_STATIC || Date.now() < vpsBackoffUntil) {
+    if (!API_BASE || FORCE_STATIC || Date.now() < vpsBackoffUntil || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
       return staticRespond(method, url, init, 'STATIC_OFFLINE_FALLBACK');
     }
     var sameOriginLive = API_BASE === trimSlash(window.location.origin);

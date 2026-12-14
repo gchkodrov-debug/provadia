@@ -886,11 +886,13 @@ async function fetchJsonSafe(url, opts = {}, timeoutMs = 4500, fallback = null) 
 }
 
 function getLocalCitizenFallback() {
-  const cur = state.citizen && typeof state.citizen === 'object' ? state.citizen : {};
+  const activeId = state.activeCitizenId || 'citizen_elena';
+  const cur = (state.citizen && typeof state.citizen === 'object' && (!state.citizen.citizenId || state.citizen.citizenId === activeId)) ? state.citizen : {};
   const res = cur.residences && typeof cur.residences === 'object' ? cur.residences : {};
+  const fallbackNames = { citizen_elena: 'Elena', citizen_marcus: 'Marcus' };
   return {
-    citizenId: cur.citizenId || state.activeCitizenId || 'citizen_elena',
-    displayName: cur.displayName || state.activeCitizenId || 'PROVADIA Citizen',
+    citizenId: cur.citizenId || activeId,
+    displayName: cur.displayName || fallbackNames[activeId] || activeId || 'PROVADIA Citizen',
     currentCityId: cur.currentCityId || DEFAULT_ENTRANCE_CITY_ID,
     completedQuests: Array.isArray(cur.completedQuests) ? cur.completedQuests : [],
     travelHistory: Array.isArray(cur.travelHistory) ? cur.travelHistory : [],
@@ -1047,13 +1049,15 @@ async function openHomesDrawer() {
     if (btnWa13) btnWa13.onclick = openMyProvadiaHomePage;
     document.getElementById('sw-e').onclick = async () => {
       state.activeCitizenId = 'citizen_elena';
-      await syncCitizenFromServer({ preserveSelectedCitizen: true });
+      state.citizen = null;
       openHomesDrawer();
+      await syncCitizenFromServer({ preserveSelectedCitizen: true });
     };
     document.getElementById('sw-m').onclick = async () => {
       state.activeCitizenId = 'citizen_marcus';
-      await syncCitizenFromServer({ preserveSelectedCitizen: true });
+      state.citizen = null;
       openHomesDrawer();
+      await syncCitizenFromServer({ preserveSelectedCitizen: true });
     };
     document.getElementById('btn-place-cel').onclick = async () => {
       const hs = document.getElementById('homes-status');
