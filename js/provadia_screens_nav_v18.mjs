@@ -90,6 +90,15 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     group: 'CITIZEN',
   },
   {
+    id: 'ha_e01',
+    shortLabel: 'Harmonic Atlas',
+    title: 'Harmonic Atlas · HA-E01 v11.5.0-rc1 (17 Physical Control Stations)',
+    holds: 'Living 3D Scientific Instrument · Offline Radix-2 FFT · Solnik Inside · Honest Mock/Unmeasured Labels',
+    href: '/ha_e01/',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
     id: 'w13',
     shortLabel: 'W13 Social',
     title: 'World 13 · Social Media Universe',
@@ -264,6 +273,7 @@ export function detectCurrentScreen(pathname = null) {
   if (path.includes('my_home')) return find('my_home');
   if (path.includes('w13_social_universe')) return find('w13');
   if (path.includes('eye_of_eternity')) return find('eye');
+  if (path.includes('/ha_e01') || path.includes('harmonic_atlas')) return find('ha_e01');
   if (path.includes('globe_film')) return find('globe_film');
   if (path.includes('blockchain')) return find('blockchain');
   if (path.includes('contracts_22')) return find('contracts22');

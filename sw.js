@@ -1,5 +1,5 @@
 /* PROVADIA PWA Service Worker (v26.0 · File 304 Karpathy Build + v25.0 Civilization Restoration + File 298 Browser Computer v23.0 + File 288 Comms + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v27-1';
+const CACHE_NAME = 'provadia-shell-v28-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
 const SHELL_URLS = [
   '/favicon.ico',
@@ -10,6 +10,9 @@ const SHELL_URLS = [
   '/provadia_api_bridge.js',
   '/provadia_signin_gate_v12.js',
   '/provadia_invest_door.js',
+  '/ha_e01/',
+  '/ha_e01/index.html',
+  '/harmonic_atlas.html',
   '/crew_room.html',
   '/crew_university.html',
   '/karpathy_loop_proof.html',
