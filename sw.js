@@ -1,5 +1,6 @@
-/* PROVADIA PWA Service Worker (v22.1 · File 288: Comms All-On v21.1 + File 287 Light Layer + File 285 Unlocked Mint) — Network-first; never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v22-1';
+/* PROVADIA PWA Service Worker (v23.0 · File 298 Browser Computer + File 288 Comms v21.1 + File 287 Light Layer v22.0 + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
+const CACHE_NAME = 'provadia-shell-v23-0';
+const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
@@ -55,16 +56,62 @@ const SHELL_URLS = [
   '/world/ai_city_w15_v11.mjs',
 ];
 
+const COMPUTER_URLS = [
+  '/computer/',
+  '/computer/index.html',
+  '/computer.html',
+  '/provadia_signin_gate_v12.js',
+  '/css/provadia_screens_v18.css',
+  '/js/provadia_screens_nav_v18.mjs',
+  '/js/provadia_citizen_arrangement_v18.mjs',
+  '/icons/provadia-coin-512.png',
+  '/icons/favicon-32.png',
+  '/icons/apple-touch-icon-180.png',
+  '/favicon.ico',
+  '/computer/vendor/xterm.js',
+  '/computer/vendor/xterm.css',
+  '/computer/js/provadia_computer_vm_engine_v23.mjs',
+  '/computer/js/provadia_computer_solnik_drawer_v23.mjs',
+  '/computer/assets/libv86.js',
+  '/computer/assets/v86.wasm',
+  '/computer/assets/seabios.bin',
+  '/computer/assets/vgabios.bin',
+  '/computer/assets/vmlinuz-virt',
+  '/computer/assets/provadia-rootfs.cpio.gz',
+];
+
+async function warmComputerCache() {
+  const cache = await caches.open(COMPUTER_CACHE_NAME);
+  await Promise.allSettled(
+    COMPUTER_URLS.map(async (u) => {
+      const existing = await cache.match(u);
+      if (!existing) await cache.add(u);
+    })
+  );
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(SHELL_URLS)).catch(() => null));
+  event.waitUntil(
+    Promise.all([
+      caches.open(CACHE_NAME).then((c) => c.addAll(SHELL_URLS)).catch(() => null),
+      warmComputerCache().catch(() => null),
+    ])
+  );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
+  const keep = new Set([CACHE_NAME, COMPUTER_CACHE_NAME]);
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
   );
   self.clients.claim();
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'CACHE_COMPUTER_ASSETS') {
+    event.waitUntil(warmComputerCache().catch(() => null));
+  }
 });
 
 self.addEventListener('fetch', (event) => {
@@ -72,7 +119,34 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || url.pathname.startsWith('/api/') || url.hostname !== self.location.hostname) {
     return;
   }
+
+  const isComputerAsset =
+    url.pathname === '/computer' ||
+    url.pathname === '/computer/' ||
+    url.pathname === '/computer.html' ||
+    url.pathname.startsWith('/computer/');
+
+  if (isComputerAsset) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(COMPUTER_CACHE_NAME);
+        const cached =
+          (await cache.match(event.request, { ignoreSearch: true })) ||
+          ((url.pathname === '/computer' || url.pathname === '/computer/')
+            ? await cache.match('/computer/index.html')
+            : null);
+        if (cached) return cached;
+        const resp = await fetch(event.request);
+        if (resp && resp.ok) {
+          cache.put(event.request, resp.clone()).catch(() => null);
+        }
+        return resp;
+      })()
+    );
+    return;
+  }
+
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(event.request).catch(() => caches.match(event.request, { ignoreSearch: true }))
   );
 });

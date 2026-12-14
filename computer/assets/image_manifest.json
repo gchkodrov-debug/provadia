@@ -1,0 +1,247 @@
+{
+  "ok": true,
+  "product": "PROVADIA \u2014 The Computer Inside the Website (File 298)",
+  "version": "v23.0.0-rc1",
+  "builtAtUtc": "2026-12-14T02:06:02.556055+00:00",
+  "alpineBranch": "v3.21",
+  "arch": "x86",
+  "spendUsd": 0,
+  "zeroSecretScanPassed": true,
+  "textFilesScanned": 530,
+  "kernel": {
+    "file": "assets/vmlinuz-virt",
+    "bytes": 7717376,
+    "sha256": "dc39c1eb32b36bd8d8bd017f17d5fc18547a570e0db88a7fc479fe44480b95f9"
+  },
+  "rootfs": {
+    "file": "assets/provadia-rootfs.cpio.gz",
+    "bytes": 13819781,
+    "sha256": "6d92fc765761f8667506a84a750059c8afef840724af956016fa1920b37e03df",
+    "entriesCount": 1058,
+    "virtio9pModules": [
+      "lib/modules/6.12.120-0-virt/kernel/arch/x86/crypto/crc32c-intel.ko",
+      "lib/modules/6.12.120-0-virt/kernel/crypto/crc32c_generic.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/block/virtio_blk.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/char/hw_random/virtio-rng.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/crypto/virtio/virtio_crypto.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/gpu/drm/virtio/virtio-gpu.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/iommu/virtio-iommu.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/net/virtio_net.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/rpmsg/virtio_rpmsg_bus.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/scsi/virtio_scsi.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/virtio/virtio_balloon.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/virtio/virtio_dma_buf.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/virtio/virtio_input.ko",
+      "lib/modules/6.12.120-0-virt/kernel/drivers/virtio/virtio_vdpa.ko",
+      "lib/modules/6.12.120-0-virt/kernel/fs/9p/9p.ko",
+      "lib/modules/6.12.120-0-virt/kernel/fs/fuse/virtiofs.ko",
+      "lib/modules/6.12.120-0-virt/kernel/fs/netfs/netfs.ko",
+      "lib/modules/6.12.120-0-virt/kernel/lib/libcrc32c.ko",
+      "lib/modules/6.12.120-0-virt/kernel/net/9p/9pnet.ko",
+      "lib/modules/6.12.120-0-virt/kernel/net/9p/9pnet_fd.ko",
+      "lib/modules/6.12.120-0-virt/kernel/net/9p/9pnet_virtio.ko",
+      "lib/modules/6.12.120-0-virt/kernel/net/9p/9pnet_xen.ko",
+      "lib/modules/6.12.120-0-virt/kernel/sound/virtio/virtio_snd.ko"
+    ],
+    "overlayAndPublicFiles": [
+      "/provadia/constitution/PROVADIA_CONSTITUTION_AND_LAWS.md",
+      "/provadia/crew/CREW_PUBLIC_WORK_PRODUCTS.md",
+      "/provadia/examples/harmonic_check.py",
+      "/provadia/examples/hello_provadia.py",
+      "/provadia/examples/persistence_test.sh",
+      "/provadia/README.md",
+      "/usr/local/bin/__pycache__/solnikcpython-315.pyc",
+      "/usr/local/bin/solnik",
+      "/provadia/city/towns29.json",
+      "/provadia/city/institutions.json",
+      "/provadia/city/services51.json"
+    ]
+  },
+  "packages": [
+    {
+      "name": "linux-virt",
+      "version": "6.12.120-r0",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "name": "musl",
+      "version": "1.2.5-r12",
+      "license": "MIT"
+    },
+    {
+      "name": "busybox",
+      "version": "1.37.0-r15",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "name": "busybox-binsh",
+      "version": "1.37.0-r15",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "name": "python3",
+      "version": "3.12.16-r0",
+      "license": "PSF-2.0"
+    },
+    {
+      "name": "mkinitfs",
+      "version": "3.11.1-r0",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "name": "libssl3",
+      "version": "3.3.7-r2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libexpat",
+      "version": "2.11.0-r0",
+      "license": "MIT"
+    },
+    {
+      "name": "libbz2",
+      "version": "1.0.8-r6",
+      "license": "bzip2-1.0.6"
+    },
+    {
+      "name": "libcrypto3",
+      "version": "3.3.7-r2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libffi",
+      "version": "3.8.2-r0",
+      "license": "MIT"
+    },
+    {
+      "name": "gdbm",
+      "version": "1.24-r0",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "name": "xz-libs",
+      "version": "5.8.5-r0",
+      "license": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later"
+    },
+    {
+      "name": "mpdecimal",
+      "version": "4.0.0-r0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "libncursesw",
+      "version": "6.5_p20241006-r3",
+      "license": "X11"
+    },
+    {
+      "name": "libpanelw",
+      "version": "6.5_p20241006-r3",
+      "license": "X11"
+    },
+    {
+      "name": "readline",
+      "version": "8.2.13-r0",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "name": "sqlite-libs",
+      "version": "3.48.0-r4",
+      "license": "blessing"
+    },
+    {
+      "name": "zlib",
+      "version": "1.4-r0",
+      "license": "Zlib"
+    },
+    {
+      "name": "kmod",
+      "version": "33-r2",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "name": "lddtree",
+      "version": "1.27-r0",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "name": "mdev-conf",
+      "version": "4.7-r0",
+      "license": "MIT"
+    },
+    {
+      "name": "libblkid",
+      "version": "2.40.4-r1",
+      "license": "LGPL-2.1-or-later"
+    },
+    {
+      "name": "cryptsetup-libs",
+      "version": "2.7.5-r1",
+      "license": "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception"
+    },
+    {
+      "name": "kmod-libs",
+      "version": "33-r2",
+      "license": "LGPL-2.1-or-later"
+    },
+    {
+      "name": "libgcc",
+      "version": "14.2.0-r4",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later"
+    },
+    {
+      "name": "libstdc++",
+      "version": "14.2.0-r4",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later"
+    },
+    {
+      "name": "ncurses-terminfo-base",
+      "version": "6.5_p20241006-r3",
+      "license": "X11"
+    },
+    {
+      "name": "zstd-libs",
+      "version": "1.6.0-r1",
+      "license": "BSD-3-Clause OR GPL-2.0-or-later"
+    },
+    {
+      "name": "libeconf",
+      "version": "0.6.3-r0",
+      "license": "MIT"
+    },
+    {
+      "name": "device-mapper-libs",
+      "version": "2.03.29-r1",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause"
+    },
+    {
+      "name": "json-c",
+      "version": "0.18-r0",
+      "license": "MIT"
+    },
+    {
+      "name": "libuuid",
+      "version": "2.40.4-r1",
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "licensesSummary": [
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSD-3-Clause OR GPL-2.0-or-later",
+    "GPL-2.0-only",
+    "GPL-2.0-or-later",
+    "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+    "GPL-2.0-or-later AND LGPL-2.1-or-later",
+    "GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause",
+    "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception",
+    "GPL-3.0-or-later",
+    "LGPL-2.1-or-later",
+    "MIT",
+    "PSF-2.0",
+    "X11",
+    "Zlib",
+    "blessing",
+    "bzip2-1.0.6"
+  ]
+}

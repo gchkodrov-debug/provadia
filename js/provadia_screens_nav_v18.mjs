@@ -55,6 +55,15 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     group: 'CITIZEN',
   },
   {
+    id: 'computer',
+    shortLabel: 'Computer',
+    title: 'PROVADIA Browser Computer · Sovereign In-Tab Linux (v86 Wasm · Offline)',
+    holds: 'Real Alpine x86 Linux · Python 3 · Offline Solnik · IndexedDB Persistence · Zero Server Compute',
+    href: '/computer/',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
     id: 'tools',
     shortLabel: 'Free Solnik Tools',
     title: '10 Free Instant Solnik Micro-Tools & Sovereign Cartridges',
@@ -227,6 +236,7 @@ export function detectCurrentScreen(pathname = null) {
   const path = String(pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')).toLowerCase();
   const hash = typeof window !== 'undefined' ? String(window.location.hash || '').toLowerCase() : '';
   const find = (id) => PROVADIA_SCREENS_V18.find((s) => s.id === id) || PROVADIA_SCREENS_V18[0];
+  if (path.includes('/computer') || path.endsWith('computer.html')) return find('computer');
   if (path.includes('crew_room')) return find('crew_room');
   if (path.includes('rpg_comms')) return find('rpg_comms');
   if (path.includes('/mint')) return find('living_mint');

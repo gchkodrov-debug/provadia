@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" data-provadia-computer="v23.0.0-rc1" data-vm-engine="v86-wasm-bsd2" data-network-nic="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <meta name="description" content="PROVADIA v23.0 — The Computer Inside the Website (/computer/): real client-side x86-in-Wasm Alpine Linux computer with Python 3, IndexedDB citizen persistence, true Airplane Mode offline support, and built-in offline Solnik." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="canonical" href="https://provadiacoin.com/computer/" />
+  <title>PROVADIA v23.0 — The Computer Inside the Website (/computer/)</title>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+  <link rel="stylesheet" href="/computer/vendor/xterm.css" />
+  <script src="/computer/vendor/xterm.js"></script>
+  <script src="/computer/assets/libv86.js"></script>
+  <style>
+    :root {
+      --bg: #04070d;
+      --panel: rgba(8, 15, 28, 0.94);
+      --panel-deep: rgba(4, 9, 18, 0.98);
+      --gold: #ecc46a;
+      --bronze: #b88a44;
+      --cyan: #54e8ff;
+      --emerald: #4cf0b4;
+      --amber: #ffb84d;
+      --crimson: #ff6b7a;
+      --ink: #eef6ff;
+      --muted: #98b2cf;
+      --border-gold: rgba(236, 196, 106, 0.42);
+      --border-cyan: rgba(84, 232, 255, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 18% 0%, #0d1f36 0%, #050a14 55%, #03050a 100%);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .pc-shell {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(140deg, rgba(14, 26, 46, 0.94), rgba(5, 10, 20, 0.97));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56);
+    }
+    .pc-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .pc-coin {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(236, 196, 106, 0.72);
+      box-shadow: 0 0 18px rgba(236, 196, 106, 0.28);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .pc-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .pc-h1 {
+      font-size: clamp(16px, 2.2vw, 26px);
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+    .pc-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .pc-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pc-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(76, 240, 180, 0.45);
+      background: rgba(76, 240, 180, 0.12);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .pc-pill.is-gold { border-color: rgba(236, 196, 106, 0.58); background: rgba(236, 196, 106, 0.14); color: #ffe49c; }
+    .pc-pill.is-cyan { border-color: rgba(84, 232, 255, 0.48); background: rgba(84, 232, 255, 0.12); color: #8cf2ff; }
+    .pc-pill.is-amber { border-color: rgba(255, 184, 77, 0.56); background: rgba(255, 184, 77, 0.14); color: #ffd48a; }
+    .pc-pill.is-offline { border-color: rgba(84, 232, 255, 0.72); background: rgba(12, 40, 62, 0.85); color: #9cf4ff; }
+
+    /* Strict Sign-In Gate Lock Card */
+    .pc-gate-lock {
+      display: none;
+      max-width: 640px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 24px 22px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(12, 22, 40, 0.96), rgba(4, 9, 18, 0.98));
+      border: 1.5px solid var(--border-gold);
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.72);
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pc-gate-lock.is-visible { display: flex; }
+
+    /* Main Workstation Layout */
+    .pc-workspace {
+      display: none;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 370px);
+      gap: 14px;
+      align-items: start;
+    }
+    .pc-workspace.is-visible { display: grid; }
+    .pc-workspace.is-solnik-hidden { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 1080px) {
+      .pc-workspace, .pc-workspace.is-visible { grid-template-columns: 1fr; }
+    }
+
+    .pc-card {
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border-gold);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .pc-card.is-cyan { border-color: var(--border-cyan); }
+
+    .pc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pc-btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pc-btn {
+      appearance: none;
+      border: 1px solid rgba(84, 232, 255, 0.34);
+      background: rgba(12, 24, 44, 0.90);
+      color: #eaf6ff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 140ms ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+    }
+    .pc-btn:hover { border-color: var(--cyan); background: rgba(20, 44, 74, 0.96); }
+    .pc-btn.is-gold {
+      border-color: rgba(236, 196, 106, 0.72);
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.24), rgba(18, 30, 52, 0.94));
+      color: #fff6dc;
+    }
+    .pc-btn.is-emerald {
+      border-color: rgba(76, 240, 180, 0.62);
+      background: rgba(12, 46, 38, 0.88);
+      color: #b8ffe5;
+    }
+    .pc-btn.is-danger {
+      border-color: rgba(255, 107, 122, 0.58);
+      background: rgba(54, 14, 22, 0.88);
+      color: #ffd0d5;
+    }
+    .pc-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+    /* Boot Progress Strip */
+    .pc-boot-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pc-boot-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(18, 28, 44, 0.95);
+      border: 1px solid rgba(236, 196, 106, 0.28);
+      overflow: hidden;
+    }
+    .pc-boot-fill {
+      width: 8%;
+      height: 100%;
+      background: linear-gradient(90deg, #ecc46a 0%, #54e8ff 65%, #4cf0b4 100%);
+      transition: width 260ms ease;
+    }
+    .pc-boot-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Obsidian-Gold Terminal Container */
+    .pc-terminal-frame {
+      width: 100%;
+      min-height: 430px;
+      height: clamp(410px, 56vh, 640px);
+      border-radius: 12px;
+      background: #040810;
+      border: 1.5px solid rgba(236, 196, 106, 0.48);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85), 0 0 22px rgba(84, 232, 255, 0.08);
+      padding: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    #terminalContainer {
+      width: 100%;
+      height: 100%;
+    }
+    #terminalContainer .xterm {
+      height: 100%;
+    }
+
+    /* Starter Command Chips */
+    .pc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pc-chip {
+      appearance: none;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(236, 196, 106, 0.34);
+      background: rgba(10, 18, 32, 0.90);
+      color: #f6df9e;
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pc-chip:hover {
+      border-color: var(--cyan);
+      color: #ffffff;
+      background: rgba(16, 34, 56, 0.96);
+    }
+
+    .pc-input {
+      width: 100%;
+      min-width: 0;
+      border-radius: 9px;
+      border: 1px solid rgba(84, 232, 255, 0.36);
+      background: rgba(4, 9, 18, 0.96);
+      color: #eef6ff;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .pc-input:focus { border-color: var(--cyan); }
+
+    .pc-note {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .pc-status-line {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: var(--emerald);
+      min-height: 16px;
+      word-break: break-word;
+    }
+
+    .pc-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(6, 12, 24, 0.88);
+      border: 1px solid rgba(236, 196, 106, 0.24);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Mobile 320px / 375px / 390px / 430px Zero-Overflow Polish */
+    @media (max-width: 480px) {
+      .pc-shell { padding: 8px 8px 36px; gap: 10px; }
+      .pc-header { padding: 10px 11px; }
+      .pc-card { padding: 10px; }
+      .pc-coin { width: 32px; height: 32px; }
+      .pc-btn { padding: 6px 8px; font-size: 10.5px; }
+      .pc-pill { font-size: 9px; padding: 3px 7px; }
+      .pc-terminal-frame { min-height: 310px; height: 50vh; padding: 5px; }
+    }
+
+    /* Native 4K (>= 2400px) Showcase Scale */
+    @media (min-width: 2400px) {
+      .pc-shell { max-width: 2800px; padding: 26px 40px 64px; gap: 22px; }
+      .pc-coin { width: 54px; height: 54px; }
+      .pc-kicker { font-size: 14px; }
+      .pc-h1 { font-size: 38px; }
+      .pc-sub, .pc-note, .pc-footer-bar { font-size: 16.5px; }
+      .pc-card { padding: 22px; border-radius: 22px; gap: 16px; }
+      .pc-btn, .pc-chip, .pc-input { font-size: 16px; padding: 10px 15px; }
+      .pc-pill { font-size: 14px; padding: 6px 13px; }
+      .pc-terminal-frame { height: 64vh; min-height: 680px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+
+  <main class="pc-shell">
+    <header class="pc-header">
+      <div class="pc-brand">
+        <img class="pc-coin" src="/icons/provadia-coin-512.png" alt="PROVADIA Coin Logo" />
+        <div style="min-width:0;">
+          <div class="pc-kicker">FILE 298 · PROVADIA v23.0 · SOVEREIGN BROWSER LINUX COMPUTER</div>
+          <h1 class="pc-h1">The Computer Inside the Website (/computer/)</h1>
+          <div class="pc-sub">Real x86 Alpine Linux + Python 3 + Offline Solnik running 100% inside your browser tab · Zero server compute · Zero NIC sandbox wall.</div>
+        </div>
+      </div>
+      <div class="pc-pills">
+        <span class="pc-pill is-gold" id="pcLicenseBadge">v86 BSD-2-Clause · Alpine x86 Linux · 0 Server Compute · 0 CheerpX</span>
+        <span class="pc-pill is-amber" id="pcOfflineCacheBadge" data-offline-ready="false">CACHING FOR OFFLINE…</span>
+        <span class="pc-pill is-cyan" id="pcNetworkBadge">ONLINE</span>
+      </div>
+    </header>
+
+    <!-- STRICT SIGN-IN GATE LOCK (File 194 — ZERO GUEST BYPASS, ZERO VM BOOT UNTIL SIGNED IN) -->
+    <section class="pc-gate-lock" id="computerGateLock" role="dialog" aria-label="PROVADIA Citizen Sign-In Gate">
+      <div class="pc-kicker">FILE 194 SOVEREIGN GATE · CITIZEN SIGN-IN REQUIRED</div>
+      <h2 style="font-size:21px;font-weight:900;color:#fff;">Sign In to Boot Your Personal Browser Linux Computer</h2>
+      <p class="pc-note" style="font-size:13px;color:#d6e6f8;">
+        Your PROVADIA Browser Computer runs strictly inside your browser tab with persistent local IndexedDB storage and zero server compute.
+        To protect the room behind the Citizen Gate, the Linux VM remains completely powered off until you sign in.
+      </p>
+      <div class="pc-btn-row">
+        <a class="pc-btn is-gold" href="/">Open Coin Door Sign-In (All 8 Doors at /) →</a>
+      </div>
+      <div style="border-top:1px solid rgba(236,196,106,0.22);padding-top:12px;">
+        <div class="pc-kicker" style="margin-bottom:8px;">OR SIGN IN INLINE WITH PERSONAL ACCOUNT (EMAIL)</div>
+        <form id="computerInlineSignInForm" style="display:flex;flex-direction:column;gap:8px;">
+          <input id="gateEmailInput" class="pc-input" type="email" required placeholder="Citizen email address" />
+          <input id="gateNameInput" class="pc-input" type="text" placeholder="Display name (optional)" />
+          <input id="gatePasswordInput" class="pc-input" type="password" required minlength="8" placeholder="Password (8+ characters)" />
+          <button type="submit" class="pc-btn is-emerald" id="btnGateSignInSubmit">Sign In &amp; Power On Linux Computer</button>
+        </form>
+        <div class="pc-status-line" id="gateSignInStatus" style="margin-top:8px;color:#ffd48a;">VM Locked · Awaiting verified Citizen Sign-In (zero guest bypass).</div>
+      </div>
+    </section>
+
+    <!-- MAIN BROWSER COMPUTER WORKSTATION (VISIBLE ONLY AFTER SIGN-IN) -->
+    <section class="pc-workspace" id="computerWorkspace" aria-label="PROVADIA Browser Linux Workstation">
+      <article class="pc-card">
+        <div class="pc-toolbar">
+          <div class="pc-btn-row">
+            <span class="pc-pill is-gold" id="pcCitizenPill">CITIZEN SESSION</span>
+            <span class="pc-pill is-cyan" id="pcPersistedPill">0 SAVED FILES</span>
+          </div>
+          <div class="pc-btn-row">
+            <button type="button" class="pc-btn is-gold" id="btnVmReboot">Reboot Linux</button>
+            <button type="button" class="pc-btn is-emerald" id="btnVmSave">Save to Browser</button>
+            <button type="button" class="pc-btn is-danger" id="btnVmReset">Reset Citizen Files</button>
+            <button type="button" class="pc-btn" id="btnToggleSolnik">Solnik Advisory</button>
+          </div>
+        </div>
+
+        <div class="pc-boot-bar-wrap">
+          <div class="pc-boot-track"><div class="pc-boot-fill" id="bootProgressBar"></div></div>
+          <div class="pc-boot-meta">
+            <span id="bootStatusText">Initializing x86-to-Wasm Linux kernel…</span>
+            <span id="bootWallMeta">Sandbox Wall: 0 NIC · 0 Cookies/Wallet Access · /home/citizen → IndexedDB</span>
+          </div>
+        </div>
+
+        <div class="pc-terminal-frame">
+          <div id="terminalContainer" aria-label="PROVADIA Alpine Linux x86 Interactive Terminal"></div>
+        </div>
+
+        <div>
+          <div class="pc-kicker" style="margin-bottom:6px;">STARTER COMMANDS (CLICK TO RUN INSIDE LINUX)</div>
+          <div class="pc-chips" id="starterChips">
+            <button type="button" class="pc-chip" data-cmd="uname -a">uname -a</button>
+            <button type="button" class="pc-chip" data-cmd="python3 --version">python3 --version</button>
+            <button type="button" class="pc-chip" data-cmd="python3 /provadia/examples/hello_provadia.py">python3 /provadia/examples/hello_provadia.py</button>
+            <button type="button" class="pc-chip" data-cmd="ls -la /provadia">ls -la /provadia</button>
+            <button type="button" class="pc-chip" data-cmd='solnik "What is PROVADIA?"'>solnik "What is PROVADIA?"</button>
+            <button type="button" class="pc-chip" data-cmd="ls -la /home/citizen">ls -la /home/citizen</button>
+          </div>
+        </div>
+
+        <div class="pc-status-line" id="computerStatusLine">Ready. Files created in /home/citizen persist in browser IndexedDB across Airplane Mode reloads.</div>
+      </article>
+
+      <!-- ADVISORY SOLNIK SIDE-DRAWER (STRICTLY OUTSIDE THE VM SANDBOX WALL) -->
+      <aside class="pc-card is-cyan" id="solnikAdvisoryHost" aria-label="Solnik Advisory Drawer (Outside VM Wall)">
+        <div class="pc-kicker" style="color:var(--cyan);">SOLNIK ADVISORY · STRICTLY OUTSIDE VM WALL</div>
+        <div class="pc-note">Loading built-in offline Solnik advisory companion… (Never touches terminal controls or VM memory.)</div>
+      </aside>
+    </section>
+
+    <footer class="pc-footer-bar">
+      <span><strong>Open-Source Stack ($0.00):</strong> v86 (BSD-2-Clause) · xterm.js (MIT) · Alpine Linux x86 linux-virt (GPLv2) · CPython 3 (PSF) · Zero CheerpX proprietary runtime.</span>
+      <span><strong>Airplane Mode Ready:</strong> Cut network + reload page → Linux boots offline &amp; /home/citizen survives in IndexedDB.</span>
+    </footer>
+  </main>
+
+  <script type="module">
+    const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
+    const REQUIRED_OFFLINE_URLS = [
+      '/computer/',
+      '/computer/index.html',
+      '/provadia_signin_gate_v12.js',
+      '/css/provadia_screens_v18.css',
+      '/js/provadia_screens_nav_v18.mjs',
+      '/icons/provadia-coin-512.png',
+      '/icons/favicon-32.png',
+      '/favicon.ico',
+      '/computer/vendor/xterm.js',
+      '/computer/vendor/xterm.css',
+      '/computer/js/provadia_computer_vm_engine_v23.mjs',
+      '/computer/js/provadia_computer_solnik_drawer_v23.mjs',
+      '/computer/assets/libv86.js',
+      '/computer/assets/v86.wasm',
+      '/computer/assets/seabios.bin',
+      '/computer/assets/vgabios.bin',
+      '/computer/assets/vmlinuz-virt',
+      '/computer/assets/provadia-rootfs.cpio.gz',
+    ];
+
+    const gateLockEl = document.getElementById('computerGateLock');
+    const workspaceEl = document.getElementById('computerWorkspace');
+    const solnikHostEl = document.getElementById('solnikAdvisoryHost');
+    const terminalEl = document.getElementById('terminalContainer');
+    const bootBarEl = document.getElementById('bootProgressBar');
+    const bootTextEl = document.getElementById('bootStatusText');
+    const statusLineEl = document.getElementById('computerStatusLine');
+    const offlineCacheBadge = document.getElementById('pcOfflineCacheBadge');
+    const networkBadge = document.getElementById('pcNetworkBadge');
+    const citizenPill = document.getElementById('pcCitizenPill');
+    const persistedPill = document.getElementById('pcPersistedPill');
+    const gateSignInStatus = document.getElementById('gateSignInStatus');
+
+    let vmEngine = null;
+    let vmStarted = false;
+    let offlineCacheReady = false;
+
+    // 1. Mount Organization Law Nav cleanly without failing offline (arrangement API disabled on /computer to keep Airplane Mode 100% zero-network)
+    try {
+      const navMod = await import('/js/provadia_screens_nav_v18.mjs');
+      if (navMod && typeof navMod.mountScreensNavV18 === 'function') {
+        navMod.mountScreensNavV18({ activeId: 'computer', disableArrangement: true });
+      }
+    } catch (_) {}
+
+    // 2. Register Service Worker & Monitor Offline Cache Readiness (Airplane Mode!)
+    function updateNetworkBadge() {
+      const online = navigator.onLine !== false;
+      networkBadge.textContent = online ? 'ONLINE' : 'OFFLINE (AIRPLANE MODE)';
+      networkBadge.classList.toggle('is-offline', !online);
+      networkBadge.classList.toggle('is-cyan', online);
+    }
+    updateNetworkBadge();
+    window.addEventListener('online', updateNetworkBadge);
+    window.addEventListener('offline', updateNetworkBadge);
+
+    async function checkOfflineCacheStatus() {
+      if (typeof caches === 'undefined') return false;
+      try {
+        const cache = await caches.open(COMPUTER_CACHE_NAME);
+        const keys = await cache.keys();
+        const cachedPaths = new Set(keys.map((req) => {
+          try { return new URL(req.url).pathname; } catch (_) { return req.url; }
+        }));
+        const hits = REQUIRED_OFFLINE_URLS.filter((u) => cachedPaths.has(u)).length;
+        offlineCacheReady = hits >= REQUIRED_OFFLINE_URLS.length - 1;
+        offlineCacheBadge.setAttribute('data-offline-ready', offlineCacheReady ? 'true' : 'false');
+        if (offlineCacheReady) {
+          offlineCacheBadge.textContent = `OFFLINE CACHE READY (${hits}/${REQUIRED_OFFLINE_URLS.length})`;
+          offlineCacheBadge.className = 'pc-pill';
+        } else {
+          offlineCacheBadge.textContent = `CACHING FOR OFFLINE (${hits}/${REQUIRED_OFFLINE_URLS.length})…`;
+          offlineCacheBadge.className = 'pc-pill is-amber';
+        }
+        return offlineCacheReady;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('/sw.js').then(() => {
+        checkOfflineCacheStatus();
+      }).catch(() => {});
+    }
+    checkOfflineCacheStatus();
+    setInterval(checkOfflineCacheStatus, 2500);
+
+    // 3. Strict Sign-In Gate Check (works Online AND Offline in Airplane Mode using localStorage session!)
+    function readAuthSession() {
+      try {
+        if (window.PROVADIA_SIGNIN_GATE && typeof window.PROVADIA_SIGNIN_GATE.isSignedIn === 'function') {
+          if (window.PROVADIA_SIGNIN_GATE.isSignedIn()) {
+            const s = typeof window.PROVADIA_SIGNIN_GATE.getSession === 'function' ? window.PROVADIA_SIGNIN_GATE.getSession() : null;
+            return s || { signedIn: true, displayName: 'PROVADIA Citizen' };
+          }
+        }
+      } catch (_) {}
+      try {
+        const raw = localStorage.getItem('provadia.authSession.v12');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.sessionToken || parsed.token || parsed.email || parsed.citizenId || parsed.accountId)) {
+            return parsed;
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function mountSolnikDrawerOutsideWall() {
+      try {
+        const mod = await import('/computer/js/provadia_computer_solnik_drawer_v23.mjs');
+        const fn = mod.mountSolnikDrawerV23 || mod.mountProvadiaComputerSolnikDrawer || mod.mountSolnikDrawer || mod.createSolnikDrawer;
+        if (typeof fn === 'function') {
+          solnikHostEl.innerHTML = '';
+          fn(solnikHostEl, {
+            getOfflineReady: () => offlineCacheReady,
+          });
+        }
+      } catch (_) {
+        solnikHostEl.innerHTML = `
+          <div class="pc-kicker" style="color:var(--cyan);">SOLNIK ADVISORY · OFFLINE BUILT-IN</div>
+          <div class="pc-note">Run <code>solnik "What is PROVADIA?"</code> directly inside the Linux terminal for instant offline answers with zero internet and zero API key.</div>
+        `;
+      }
+    }
+
+    async function startVmWorkstation(session) {
+      if (vmStarted) return;
+      vmStarted = true;
+      gateLockEl.classList.remove('is-visible');
+      workspaceEl.classList.add('is-visible');
+
+      const label = session?.displayName || session?.email || session?.citizenId || 'Signed-In Citizen';
+      citizenPill.textContent = `CITIZEN: ${String(label).slice(0, 22)}`;
+      bootBarEl.style.width = '22%';
+      bootTextEl.textContent = 'Loading v86 WebAssembly CPU & Alpine x86 Linux image…';
+
+      await mountSolnikDrawerOutsideWall();
+
+      try {
+        const vmMod = await import('/computer/js/provadia_computer_vm_engine_v23.mjs');
+        const factory = vmMod.createProvadiaComputerVmV23 || vmMod.createProvadiaComputerVmEngine || vmMod.createComputerVmEngine || vmMod.mountProvadiaComputerVm || vmMod.default;
+        if (typeof factory !== 'function') {
+          throw new Error('VM engine factory export not found');
+        }
+        vmEngine = await factory({
+          terminalContainer: terminalEl,
+          onStatusChange: (st) => {
+            if (!st) return;
+            const c = Number(st.persistedFileCount || 0);
+            persistedPill.textContent = `${c} SAVED FILE${c === 1 ? '' : 'S'}`;
+            if (st.booted) {
+              bootBarEl.style.width = '100%';
+              bootTextEl.textContent = 'Alpine Linux x86 READY · /home/citizen mounted on IndexedDB · 0 Server Compute';
+              statusLineEl.textContent = 'Linux booted inside your browser tab. Try uname -a, python3 --version, or solnik "What is PROVADIA?".';
+            } else if (st.booting) {
+              bootBarEl.style.width = '55%';
+              bootTextEl.textContent = 'Booting Alpine Linux 6.12 x86 kernel in local WebAssembly…';
+            }
+          },
+          getOfflineReady: () => offlineCacheReady,
+        });
+        if (vmEngine && typeof vmEngine.boot === 'function' && !vmEngine.isBooted?.()) {
+          await vmEngine.boot();
+        }
+      } catch (err) {
+        bootTextEl.textContent = `VM boot notice: ${err && err.message ? err.message : String(err)}`;
+        statusLineEl.textContent = 'Ensure /computer/assets/ (libv86.js, v86.wasm, vmlinuz-virt, provadia-rootfs.cpio.gz) are staged.';
+      }
+    }
+
+    function syncGateState() {
+      const sess = readAuthSession();
+      if (sess) {
+        startVmWorkstation(sess);
+      } else {
+        workspaceEl.classList.remove('is-visible');
+        gateLockEl.classList.add('is-visible');
+      }
+    }
+
+    if (window.PROVADIA_SIGNIN_GATE && typeof window.PROVADIA_SIGNIN_GATE.onChange === 'function') {
+      window.PROVADIA_SIGNIN_GATE.onChange(() => syncGateState());
+    }
+    syncGateState();
+
+    // Inline Email Sign-In Form delegating cleanly to untouched provadia_signin_gate_v12.js
+    document.getElementById('computerInlineSignInForm')?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (!navigator.onLine) {
+        gateSignInStatus.textContent = 'You are offline. Sign in once while online to unlock Airplane Mode computer boot.';
+        return;
+      }
+      const email = document.getElementById('gateEmailInput').value.trim();
+      const name = document.getElementById('gateNameInput').value.trim();
+      const password = document.getElementById('gatePasswordInput').value;
+      gateSignInStatus.textContent = 'Verifying Citizen Account via PROVADIA Sign-In Gate…';
+      try {
+        if (window.PROVADIA_SIGNIN_GATE && typeof window.PROVADIA_SIGNIN_GATE.signInWithEmail === 'function') {
+          await window.PROVADIA_SIGNIN_GATE.signInWithEmail({ email, name, password });
+          syncGateState();
+          return;
+        }
+        const r = await fetch('/api/auth/email/signin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, displayName: name || email.split('@')[0], password }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && (j.sessionToken || j.token || j.ok)) {
+          localStorage.setItem('provadia.authSession.v12', JSON.stringify(j.session || j));
+          syncGateState();
+        } else {
+          gateSignInStatus.textContent = j.error || 'Sign-in could not be completed. Use the Coin Door at / to sign in.';
+        }
+      } catch (e) {
+        gateSignInStatus.textContent = `Sign-in error: ${e.message || e}`;
+      }
+    });
+
+    // Workstation Toolbar & Starter Command Chips
+    document.getElementById('btnVmReboot')?.addEventListener('click', async () => {
+      if (!vmEngine || typeof vmEngine.reboot !== 'function') return;
+      bootBarEl.style.width = '18%';
+      bootTextEl.textContent = 'Rebooting Alpine x86 Linux…';
+      await vmEngine.reboot();
+    });
+
+    document.getElementById('btnVmSave')?.addEventListener('click', async () => {
+      if (!vmEngine || typeof vmEngine.syncPersistenceNow !== 'function') return;
+      const res = await vmEngine.syncPersistenceNow();
+      const count = Array.isArray(res) ? res.length : (res?.fileCount ?? res?.count ?? 0);
+      persistedPill.textContent = `${count} SAVED FILE${count === 1 ? '' : 'S'}`;
+      statusLineEl.textContent = `Saved ${count} citizen file(s) from /home/citizen into browser IndexedDB.`;
+    });
+
+    document.getElementById('btnVmReset')?.addEventListener('click', async () => {
+      if (!vmEngine || typeof vmEngine.resetCitizenStorage !== 'function') return;
+      await vmEngine.resetCitizenStorage();
+      persistedPill.textContent = '0 SAVED FILES';
+      statusLineEl.textContent = 'Citizen IndexedDB storage cleared and Linux VM rebooted clean.';
+    });
+
+    document.getElementById('btnToggleSolnik')?.addEventListener('click', () => {
+      const hidden = workspaceEl.classList.toggle('is-solnik-hidden');
+      solnikHostEl.style.display = hidden ? 'none' : 'flex';
+    });
+
+    document.querySelectorAll('#starterChips .pc-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const cmd = chip.getAttribute('data-cmd');
+        if (!cmd) return;
+        const bridge = window.PROVADIA_COMPUTER_V23 || vmEngine;
+        if (bridge && typeof bridge.runCommand === 'function') {
+          statusLineEl.textContent = `Running: ${cmd}`;
+          bridge.runCommand(cmd).catch(() => {});
+        }
+      });
+    });
+
+    // Expose gate-lock status even before VM boots so E2E verifiers can assert gated state cleanly
+    if (!window.PROVADIA_COMPUTER_V23) {
+      window.PROVADIA_COMPUTER_V23 = {
+        isBooted: () => false,
+        getStatus: () => ({
+          booted: false,
+          gatedLocked: !readAuthSession(),
+          offlineReady: offlineCacheReady,
+          navigatorOnline: navigator.onLine !== false,
+          persistedFileCount: 0,
+          engine: 'v86-wasm-bsd2',
+          kernel: 'alpine-x86-linux-virt',
+          networkNicAttached: false,
+          serverComputeUsed: false,
+        }),
+      };
+    }
+  </script>
+  <noscript>
+    <p style="padding:20px;color:#eef6ff;background:#04070d;">PROVADIA v23.0 — The Computer Inside the Website (/computer/): requires JavaScript &amp; WebAssembly to boot the client-side x86 Alpine Linux computer (v86 BSD-2-Clause, Python 3, IndexedDB persistence, Airplane Mode offline support, built-in offline Solnik).</p>
+  </noscript>
+</body>
+</html>
