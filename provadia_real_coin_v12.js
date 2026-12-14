@@ -30,7 +30,6 @@
     chain: 'Solana Mainnet (Token-2022)',
     launchDate: '2026-11-18 (pump.fun)',
     mint: '9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump',
-    file190LabelRef: '9UE6NSLA9rPZ5xagrK1FNy3vybtmQVL2VaKB7BNpv.pump',
     pool: '2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY',
     supply: 1000000000,
     decimals: 6,

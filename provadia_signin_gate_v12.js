@@ -46,7 +46,19 @@
     session = s;
     try {
       if (s) window.localStorage.setItem(LS_SESSION, JSON.stringify(s));
-      else window.localStorage.removeItem(LS_SESSION);
+      else {
+        window.localStorage.removeItem(LS_SESSION);
+        // v39_purge_resident_keys: purge resident-scoped & legacy keys on sign-out so zero data leaks to next resident
+        try {
+          var toDel = [];
+          for (var i = 0; i < window.localStorage.length; i += 1) {
+            var k = window.localStorage.key(i);
+            if (k && /^(provadia\.(citizenId|passport|atlantisReturnView|arrangement|infinity)|provadia_w13_hologram)/i.test(k)) toDel.push(k);
+          }
+          for (var j = 0; j < toDel.length; j += 1) window.localStorage.removeItem(toDel[j]);
+          window.dispatchEvent(new CustomEvent('provadia:signout'));
+        } catch (e2) { /* ignore */ }
+      }
     } catch (e) { /* ignore */ }
     notifyListeners();
     syncGateUi();

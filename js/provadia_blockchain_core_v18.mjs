@@ -338,7 +338,7 @@ export async function resolveLivePmusdAddress(rpcUrl = getActiveRpcUrl()) {
       return { address: CHAIN_777111.knownPmusdAddress, source: 'LIVE_BYTECODE_VERIFIED_PMUSD' };
     }
   } catch (_) {}
-  return { address: CHAIN_777111.knownPmusdAddress, source: 'CANONICAL_FALLBACK_AWAITING_RPC' };
+  return { address: null, available: false, source: 'PMUSD_UNAVAILABLE_NOT_REGISTERED_IN_FACTORY' };
 }
 
 export async function readDexPoolReserves(pmusdAddress, rpcUrl = getActiveRpcUrl()) {

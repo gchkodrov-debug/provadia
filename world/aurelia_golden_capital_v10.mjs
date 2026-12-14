@@ -857,7 +857,10 @@ export function buildAureliaGoldenCapital(THREE, mats) {
       rMesh.rotation.z = t * (0.32 + s * 0.14) * (s % 2 === 0 ? 1 : -1);
       rMesh.rotation.y = t * (0.24 + s * 0.08);
     }
-    beaconsOrbitGroup.rotation.y = t * 0.14;
+    if (!socialOrbitPaused) {
+      socialOrbitPhase += dt * 0.14 * socialOrbitSpeed * socialOrbitDir;
+      beaconsOrbitGroup.rotation.y = socialOrbitPhase;
+    }
     for (let b = 0; b < socialBeaconNodes.length; b += 1) {
       const bn = socialBeaconNodes[b];
       bn.node.position.y = bn.baseY + Math.sin(t * 1.6 + b) * 0.28 + openFrac * 0.55;
@@ -902,6 +905,12 @@ export function buildAureliaGoldenCapital(THREE, mats) {
     portals: AURELIA_V18_PORTALS,
     setObservatoryOpen,
     pickPortalFromRaycaster,
+    setSocialOrbitPaused,
+    setSocialOrbitSpeed,
+    setSocialOrbitDirection,
+    pinSocialBeacon,
+    unpinSocialBeacon,
+    getSocialOrbitState,
     update,
   };
 

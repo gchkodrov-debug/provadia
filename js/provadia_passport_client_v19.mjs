@@ -159,10 +159,18 @@ function readLocalPassport(citizenId) {
 }
 
 function writeLocalPassport(passport) {
-  if (typeof window === 'undefined' || !passport?.citizenId) return;
+  if (typeof window === 'undefined' || !passport?.citizenId) return { ok: false, error: 'NO_WINDOW_OR_CITIZEN_ID' };
+  const key = LS_PASSPORT_PREFIX + passport.citizenId;
+  const serialized = JSON.stringify(passport);
   try {
-    window.localStorage.setItem(LS_PASSPORT_PREFIX + passport.citizenId, JSON.stringify(passport));
-  } catch (_) {}
+    window.localStorage.setItem(key, serialized);
+    if (window.localStorage.getItem(key) !== serialized) {
+      return { ok: false, error: 'LOCAL_STORAGE_READBACK_MISMATCH' };
+    }
+    return { ok: true, key };
+  } catch (err) {
+    return { ok: false, error: err?.name ? `${err.name}: ${err.message}` : String(err || 'STORAGE_WRITE_FAILED') };
+  }
 }
 
 function normalizeServerPassport(raw, citizenId) {
@@ -212,6 +220,7 @@ export async function loadPassport(citizenId = getActiveCitizenId()) {
 export async function savePassport(updates = {}, citizenId = getActiveCitizenId()) {
   const cid = String(citizenId || getActiveCitizenId()).trim();
   const current = readLocalPassport(cid);
+  const baseUpdatedAtUtc = updates.baseUpdatedAtUtc || current.updatedAtUtc || null;
   const identUpdates = updates.identity && typeof updates.identity === 'object' ? updates.identity : {};
   const mergedName = updates.name || updates.displayName || identUpdates.name || identUpdates.displayName || current.identity?.name;
   const mergedAvatar = updates.avatarStyle || identUpdates.avatarStyle || current.identity?.avatarStyle;
@@ -220,16 +229,20 @@ export async function savePassport(updates = {}, citizenId = getActiveCitizenId(
     identity: { ...current.identity, ...identUpdates, name: mergedName, avatarStyle: mergedAvatar },
     exploredPlaces: Array.isArray(updates.exploredPlaces) ? updates.exploredPlaces : current.exploredPlaces,
     updatedAtUtc: new Date().toISOString(),
+    source: 'LOCAL_ONLY_UNSYNCED',
+    serverAcknowledged: false,
   };
-  writeLocalPassport(next);
+  const localWrite = writeLocalPassport(next);
+  next.localWriteOk = localWrite.ok;
+  if (!localWrite.ok) next.localWriteError = localWrite.error;
 
   const base = resolveApiBaseV19();
   if (typeof fetch === 'function') {
     try {
-      // Send BOTH top-level & nested identity fields so live VPS updatePassport() never drops edits!
       const payload = {
         citizenId: cid,
         ...updates,
+        baseUpdatedAtUtc,
         name: mergedName,
         displayName: mergedName,
         avatarStyle: mergedAvatar,
@@ -243,11 +256,39 @@ export async function savePassport(updates = {}, citizenId = getActiveCitizenId(
       if (res && res.ok) {
         const json = await res.json();
         const synced = normalizeServerPassport(json, cid);
-        writeLocalPassport(synced);
+        synced.serverAcknowledged = true;
+        synced.syncState = 'SYNCED_SERVER';
+        const lw2 = writeLocalPassport(synced);
+        synced.localWriteOk = lw2.ok;
         return synced;
       }
-    } catch (_) {}
+      if (res && res.status === 409) {
+        const conflictJson = await res.json().catch(() => ({}));
+        return {
+          ...next,
+          ok: false,
+          conflict: true,
+          statusCode: 409,
+          syncState: 'CONFLICT_STALE_LOCAL',
+          source: 'CONFLICT_STALE_LOCAL',
+          serverAcknowledged: false,
+          serverPassport: conflictJson.passport || null,
+          error: conflictJson.error || 'CONFLICT_STALE_LOCAL',
+        };
+      }
+      next.syncState = localWrite.ok ? 'LOCAL_ONLY_UNSYNCED' : 'SAVE_FAILED_UNSAVED';
+      next.source = next.syncState;
+      next.syncError = `HTTP_${res?.status || 'NETWORK_ERROR'}`;
+      return next;
+    } catch (err) {
+      next.syncState = localWrite.ok ? 'LOCAL_ONLY_UNSYNCED' : 'SAVE_FAILED_UNSAVED';
+      next.source = next.syncState;
+      next.syncError = String(err?.message || err || 'NETWORK_ERROR');
+      return next;
+    }
   }
+  next.syncState = localWrite.ok ? 'LOCAL_ONLY_UNSYNCED' : 'SAVE_FAILED_UNSAVED';
+  next.source = next.syncState;
   return next;
 }
 

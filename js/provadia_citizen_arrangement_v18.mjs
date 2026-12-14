@@ -1,19 +1,28 @@
 /**
- * PROVADIA v18.1 (File 237 Addendum — THE CITIZEN ARRANGEMENT LAW)
+ * PROVADIA v39.0 Candidate Drop-In (Correction Register #1 & #22 Fix)
  * Universal per-citizen arrangement engine for EVERY screen and panel in Part B
- * (including the 4 Small Panels: Discord, Reddit, Trustpilot, Judge.me):
- *   - Drag any [data-arrange-panel] left/right/up/down (mouse + touch pointer events)
- *   - Zoom screen in/out (0.45x .. 1.85x)
- *   - Resize any panel from super big down to super small (drag corner + XS/S/M/L/XL presets)
- *   - Persisted per citizen (localStorage + async sync to /api/citizen/arrangement)
- *   - Restored automatically on page reload
- *   - 1-click Reset Default returning cleanly to the house default layout
+ * (including house_panels.html and the 4 Small Panels: Discord, Reddit, Trustpilot, Judge.me).
+ *
+ * Fixes implemented over v18.1:
+ *   1. NEVER displays "Saved" before server ACK (explicit state machine:
+ *      HOUSE_DEFAULT | SAVING | SYNCED_SERVER | LOCAL_ONLY_UNSYNCED | SAVE_FAILED_UNSAVED).
+ *   2. NEVER silently swallows localStorage QuotaExceededError/SecurityError or network/500 failures:
+ *      read-back verifies local writes, retains unsaved edits in memory, surfaces accurate status,
+ *      and exposes an explicit Retry button + retrySync() API.
+ *   3. Two-device stale-cache reconciliation via updatedAtUtc:
+ *      ALWAYS fetches /api/citizen/arrangement when online even if localStorage has a cached copy;
+ *      applies server state when server.updatedAtUtc >= local.updatedAtUtc and refreshes local cache.
+ *   4. Clean sign-out & 2nd-resident isolation:
+ *      subscribes to PROVADIA_SIGNIN_GATE, provadia:auth-changed, and cross-tab storage events;
+ *      immediately clears in-memory state + DOM transforms on sign-out or citizen switch so
+ *      Resident A's layout can never leak into Resident B or a signed-out guest.
  *
  * Hard fence: NEVER mounts on body.on-landing (File 230 at-rest cylinder arrival).
  *
  * Exports:
  *   - initCitizenArrangementV18(opts)
  *   - getCitizenArrangementApi()
+ *   - SYNC_STATES
  * Global:
  *   - window.PROVADIA_CITIZEN_ARRANGEMENT_V18
  */
@@ -25,6 +34,14 @@ const MAX_PANEL_W = 1400;
 const MIN_PANEL_H = 100;
 const MAX_PANEL_H = 1100;
 
+export const SYNC_STATES = Object.freeze({
+  HOUSE_DEFAULT: 'HOUSE_DEFAULT',
+  SAVING: 'SAVING',
+  SYNCED_SERVER: 'SYNCED_SERVER',
+  LOCAL_ONLY_UNSYNCED: 'LOCAL_ONLY_UNSYNCED',
+  SAVE_FAILED_UNSAVED: 'SAVE_FAILED_UNSAVED',
+});
+
 const SIZE_PRESETS = Object.freeze({
   XS: { width: 210, height: 155, scale: 0.78 },
   S:  { width: 310, height: 220, scale: 0.90 },
@@ -35,23 +52,46 @@ const SIZE_PRESETS = Object.freeze({
 
 let stylesInjected = false;
 let singletonApi = null;
+let ephemeralGuestId = null;
 
 function clamp(v, lo, hi) {
   return Math.max(lo, Math.min(hi, v));
 }
 
-function getCitizenId() {
-  if (typeof window === 'undefined') return 'citizen_preview';
+function parseUtcMs(val) {
+  if (!val) return 0;
+  const ms = Date.parse(String(val));
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+function getEphemeralGuestId() {
+  if (!ephemeralGuestId) {
+    ephemeralGuestId = 'guest_' + Math.random().toString(36).slice(2, 10);
+  }
+  return ephemeralGuestId;
+}
+
+function resolveCitizenIdentity() {
+  if (typeof window === 'undefined') {
+    return { citizenId: 'citizen_preview', isAuthenticated: false };
+  }
   try {
     const q = new URLSearchParams(window.location.search).get('playerId');
-    if (q && q.trim()) return q.trim().slice(0, 64);
+    if (q && q.trim()) {
+      return { citizenId: q.trim().slice(0, 64), isAuthenticated: true };
+    }
   } catch (_) {}
   try {
     const gate = window.PROVADIA_SIGNIN_GATE;
     if (gate && typeof gate.getSession === 'function') {
       const s = gate.getSession();
       const id = s && (s.citizenId || s.accountId || s.email);
-      if (id) return String(id).trim().slice(0, 64);
+      if (id) {
+        return { citizenId: String(id).trim().slice(0, 64), isAuthenticated: true };
+      }
+      if (s === null) {
+        return { citizenId: getEphemeralGuestId(), isAuthenticated: false };
+      }
     }
   } catch (_) {}
   try {
@@ -59,19 +99,18 @@ function getCitizenId() {
     if (raw) {
       const p = JSON.parse(raw);
       const id = p && (p.citizenId || p.accountId || p.email);
-      if (id) return String(id).trim().slice(0, 64);
+      if (id) {
+        return { citizenId: String(id).trim().slice(0, 64), isAuthenticated: true };
+      }
     }
   } catch (_) {}
-  try {
-    let lid = window.localStorage.getItem('provadia.localPlayerId.v15');
-    if (!lid) {
-      lid = 'resident_' + Math.random().toString(36).slice(2, 10);
-      window.localStorage.setItem('provadia.localPlayerId.v15', lid);
-    }
-    return lid;
-  } catch (_) {
-    return 'citizen_default';
-  }
+  // Signed-out fallback is an ephemeral per-tab guest ID so Resident A's layout
+  // can never bleed into a signed-out session or a second resident.
+  return { citizenId: getEphemeralGuestId(), isAuthenticated: false };
+}
+
+function getCitizenId() {
+  return resolveCitizenIdentity().citizenId;
 }
 
 function getScreenKey(explicitId = null) {
@@ -108,6 +147,53 @@ function resolveApiBase() {
 function arrangementApiUrl(query = '') {
   const base = resolveApiBase();
   return `${base}/api/citizen/arrangement${query}`;
+}
+
+function writeLocalChecked(key, payload) {
+  const serialized = JSON.stringify(payload);
+  try {
+    window.localStorage.setItem(key, serialized);
+    const readBack = window.localStorage.getItem(key);
+    if (readBack !== serialized) {
+      return { ok: false, error: 'STORAGE_READBACK_MISMATCH' };
+    }
+    return { ok: true, error: null };
+  } catch (err) {
+    const detail = err && (err.name || err.message)
+      ? `${err.name || 'StorageError'}: ${err.message || ''}`.trim()
+      : 'STORAGE_WRITE_FAILED';
+    return { ok: false, error: detail };
+  }
+}
+
+function readLocalChecked(key) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return { ok: true, data: null, error: null };
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') {
+      return { ok: false, data: null, error: 'STORAGE_CORRUPT_JSON' };
+    }
+    return { ok: true, data: parsed, error: null };
+  } catch (err) {
+    return {
+      ok: false,
+      data: null,
+      error: err && err.message ? err.message : 'STORAGE_READ_FAILED',
+    };
+  }
+}
+
+function removeLocalChecked(key) {
+  try {
+    window.localStorage.removeItem(key);
+    return { ok: window.localStorage.getItem(key) === null, error: null };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err && err.message ? err.message : 'STORAGE_REMOVE_FAILED',
+    };
+  }
 }
 
 function injectArrangementStyles() {
@@ -164,6 +250,15 @@ function injectArrangementStyles() {
       border-color: rgba(236, 196, 106, 0.62);
       color: #ffe49c;
     }
+    .pca18-btn.is-retry {
+      border-color: rgba(255, 118, 118, 0.75);
+      background: rgba(120, 22, 28, 0.88);
+      color: #ffe3e3;
+    }
+    .pca18-btn.is-retry:hover {
+      border-color: #ff9f9f;
+      background: rgba(158, 32, 40, 0.96);
+    }
     .pca18-zoom-readout {
       font-family: ui-monospace, Consolas, monospace;
       font-size: 10.5px;
@@ -176,11 +271,31 @@ function injectArrangementStyles() {
       font-family: ui-monospace, Consolas, monospace;
       font-size: 10px;
       font-weight: 700;
-      color: #4cf0b4;
-      padding: 2px 7px;
+      color: #9ed8ff;
+      padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid rgba(76, 240, 180, 0.36);
-      background: rgba(76, 240, 180, 0.10);
+      border: 1px solid rgba(84, 232, 255, 0.36);
+      background: rgba(84, 232, 255, 0.10);
+    }
+    .pca18-saved-pill.is-synced {
+      color: #4cf0b4;
+      border-color: rgba(76, 240, 180, 0.42);
+      background: rgba(76, 240, 180, 0.12);
+    }
+    .pca18-saved-pill.is-saving {
+      color: #8fd7ff;
+      border-color: rgba(143, 215, 255, 0.45);
+      background: rgba(84, 170, 255, 0.14);
+    }
+    .pca18-saved-pill.is-local-only {
+      color: #ffd36e;
+      border-color: rgba(255, 211, 110, 0.55);
+      background: rgba(255, 196, 61, 0.14);
+    }
+    .pca18-saved-pill.is-failed {
+      color: #ff9c9c;
+      border-color: rgba(255, 110, 110, 0.65);
+      background: rgba(210, 40, 50, 0.22);
     }
 
     [data-arrange-panel] {
@@ -272,6 +387,7 @@ export function initCitizenArrangementV18(opts = {}) {
     return null;
   }
   if (singletonApi) {
+    singletonApi.syncCitizenIdentity();
     singletonApi.refreshPanels();
     return singletonApi;
   }
@@ -279,14 +395,22 @@ export function initCitizenArrangementV18(opts = {}) {
 
   const screenId = getScreenKey(opts.screenId);
   let zTop = 100;
+  let opSeq = 0; // monotonic sequence to drop stale async responses after newer edits or sign-out
 
+  const initialIdentity = resolveCitizenIdentity();
   const state = {
     screenId,
-    citizenId: getCitizenId(),
+    citizenId: initialIdentity.citizenId,
+    isAuthenticated: initialIdentity.isAuthenticated,
     arrangeMode: false,
     zoom: 1.0,
     panels: {}, // { [panelId]: { dx, dy, width, height, scale, preset, zIndex } }
     savedAtUtc: null,
+    updatedAtUtc: null,
+    syncState: SYNC_STATES.HOUSE_DEFAULT,
+    dirty: false,
+    pendingAction: 'save', // 'save' | 'reset'
+    lastSaveError: null,
   };
 
   // Build toolbar (mounts inside #provadia-screens-nav-v18 .pnav18-next-wrap if present, else floating bottom-right)
@@ -301,7 +425,8 @@ export function initCitizenArrangementV18(opts = {}) {
     <span class="pca18-zoom-readout" data-arr-zoom-val>100%</span>
     <button type="button" class="pca18-btn" data-arr-zoom-in title="Zoom In">Zoom +</button>
     <button type="button" class="pca18-btn" data-arr-reset title="Reset to house default">Reset Default</button>
-    <span class="pca18-saved-pill" data-arr-saved>House Default</span>
+    <span class="pca18-saved-pill" data-arr-saved aria-live="polite">House Default</span>
+    <button type="button" class="pca18-btn is-retry" data-arr-retry hidden>Retry Save</button>
   `;
 
   function mountToolbar() {
@@ -322,6 +447,72 @@ export function initCitizenArrangementV18(opts = {}) {
   const zoomValEl = toolbar.querySelector('[data-arr-zoom-val]');
   const resetBtn = toolbar.querySelector('[data-arr-reset]');
   const savedEl = toolbar.querySelector('[data-arr-saved]');
+  const retryBtn = toolbar.querySelector('[data-arr-retry]');
+
+  function emitStatusEvent(eventName, detail = {}) {
+    try {
+      window.dispatchEvent(new CustomEvent(eventName, {
+        detail: {
+          citizenId: state.citizenId,
+          screenId: state.screenId,
+          syncState: state.syncState,
+          dirty: state.dirty,
+          error: state.lastSaveError,
+          updatedAtUtc: state.updatedAtUtc,
+          ...detail,
+        },
+      }));
+    } catch (_) {}
+  }
+
+  function renderSyncStatus() {
+    savedEl.classList.remove('is-synced', 'is-saving', 'is-local-only', 'is-failed');
+    savedEl.dataset.syncState = state.syncState;
+    switch (state.syncState) {
+      case SYNC_STATES.SAVING:
+        savedEl.textContent = 'Saving…';
+        savedEl.title = 'Waiting for server confirmation';
+        savedEl.classList.add('is-saving');
+        retryBtn.hidden = true;
+        break;
+      case SYNC_STATES.SYNCED_SERVER:
+        savedEl.textContent = 'Saved · Synced';
+        savedEl.title = state.updatedAtUtc ? `Server confirmed at ${state.updatedAtUtc}` : 'Server confirmed';
+        savedEl.classList.add('is-synced');
+        retryBtn.hidden = true;
+        break;
+      case SYNC_STATES.LOCAL_ONLY_UNSYNCED:
+        savedEl.textContent = 'Local Only (Unsynced)';
+        savedEl.title = state.lastSaveError
+          ? `Saved locally only; server sync failed (${state.lastSaveError})`
+          : 'Saved locally only; not yet confirmed by server';
+        savedEl.classList.add('is-local-only');
+        retryBtn.textContent = state.pendingAction === 'reset' ? 'Retry Reset' : 'Retry Sync';
+        retryBtn.hidden = false;
+        break;
+      case SYNC_STATES.SAVE_FAILED_UNSAVED:
+        savedEl.textContent = 'Save Failed (Unsaved)';
+        savedEl.title = state.lastSaveError
+          ? `Could not persist changes (${state.lastSaveError}). Edits kept in memory.`
+          : 'Could not persist changes. Edits kept in memory.';
+        savedEl.classList.add('is-failed');
+        retryBtn.textContent = state.pendingAction === 'reset' ? 'Retry Reset' : 'Retry Save';
+        retryBtn.hidden = false;
+        break;
+      case SYNC_STATES.HOUSE_DEFAULT:
+      default:
+        savedEl.textContent = 'House Default';
+        savedEl.title = 'Default house layout';
+        retryBtn.hidden = true;
+        break;
+    }
+  }
+
+  function setSyncState(nextState, errorMsg = null) {
+    state.syncState = nextState;
+    state.lastSaveError = errorMsg;
+    renderSyncStatus();
+  }
 
   function findContentRoot() {
     return document.querySelector('main, .ns-wrap, .hp-wrap, .lm-wrap, [data-arrange-root]') || null;
@@ -349,9 +540,11 @@ export function initCitizenArrangementV18(opts = {}) {
     const cfg = state.panels[panelId];
     if (!cfg) {
       el.style.transform = '';
+      el.style.transformOrigin = '';
       el.style.width = '';
       el.style.height = '';
       el.style.maxWidth = '';
+      el.style.overflow = '';
       el.style.zIndex = '';
       el.dataset.arrangePreset = 'M';
       return;
@@ -384,6 +577,12 @@ export function initCitizenArrangementV18(opts = {}) {
     if (cfg.preset) {
       el.dataset.arrangePreset = cfg.preset;
     }
+  }
+
+  function clearAllPanelLayoutsInDom() {
+    document.querySelectorAll('[data-arrange-panel]').forEach((el) => {
+      applyPanelLayoutToEl(el, el.getAttribute('data-arrange-panel'));
+    });
   }
 
   function decoratePanel(el) {
@@ -543,58 +742,244 @@ export function initCitizenArrangementV18(opts = {}) {
   }
 
   async function save() {
-    state.citizenId = getCitizenId();
-    state.savedAtUtc = new Date().toISOString();
+    const seq = ++opSeq;
+    const ident = resolveCitizenIdentity();
+    state.citizenId = ident.citizenId;
+    state.isAuthenticated = ident.isAuthenticated;
+    state.pendingAction = 'save';
+    state.dirty = true;
+
+    const nowUtc = new Date().toISOString();
+    state.savedAtUtc = nowUtc;
+    state.updatedAtUtc = nowUtc;
+
     const payload = {
       citizenId: state.citizenId,
       screenId: state.screenId,
       zoom: state.zoom,
-      panels: state.panels,
-      savedAtUtc: state.savedAtUtc,
+      panels: JSON.parse(JSON.stringify(state.panels)),
+      savedAtUtc: nowUtc,
+      updatedAtUtc: nowUtc,
     };
-    try {
-      window.localStorage.setItem(storageKey(state.citizenId, state.screenId), JSON.stringify(payload));
-    } catch (_) {}
-    savedEl.textContent = 'Citizen Saved';
-    try {
-      fetch(arrangementApiUrl(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Provadia-Player-Id': state.citizenId },
-        body: JSON.stringify({ ...payload, screen: state.screenId }),
-      }).catch(() => null);
-    } catch (_) {}
-    return payload;
+
+    // Never show "Saved" before server ACK.
+    setSyncState(SYNC_STATES.SAVING, null);
+
+    // 1) Local write with read-back verification (never silently swallow QuotaExceededError).
+    const localResult = writeLocalChecked(storageKey(state.citizenId, state.screenId), payload);
+
+    // 2) Server persistence with explicit ACK verification.
+    let serverOk = false;
+    let serverError = null;
+    let ackUpdatedAtUtc = nowUtc;
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      serverError = 'OFFLINE';
+    } else {
+      try {
+        const res = await fetch(arrangementApiUrl(), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Provadia-Player-Id': state.citizenId,
+          },
+          body: JSON.stringify({ ...payload, screen: state.screenId }),
+        });
+        if (!res || !res.ok) {
+          serverError = `HTTP_${res ? res.status : 'NO_RESPONSE'}`;
+        } else {
+          let ackJson = null;
+          try {
+            ackJson = await res.json();
+          } catch (_) {
+            ackJson = null;
+          }
+          if (ackJson && ackJson.ok === false) {
+            serverError = String(ackJson.error || 'SERVER_REJECTED');
+          } else {
+            serverOk = true;
+            const srvArr = (ackJson && ackJson.arrangement) || ackJson || {};
+            ackUpdatedAtUtc = srvArr.updatedAtUtc || srvArr.savedAtUtc || nowUtc;
+          }
+        }
+      } catch (err) {
+        serverError = (err && err.message) ? err.message : 'NETWORK_ERROR';
+      }
+    }
+
+    // Drop stale response if a newer edit or citizen switch happened while in-flight.
+    if (seq !== opSeq) {
+      return {
+        ok: false,
+        stale: true,
+        serverSynced: serverOk,
+        localSaved: localResult.ok,
+        syncState: state.syncState,
+        retainedInMemory: true,
+        retryable: false,
+        payload,
+      };
+    }
+
+    if (serverOk) {
+      state.updatedAtUtc = ackUpdatedAtUtc;
+      state.savedAtUtc = ackUpdatedAtUtc;
+      state.dirty = false;
+      payload.updatedAtUtc = ackUpdatedAtUtc;
+      payload.savedAtUtc = ackUpdatedAtUtc;
+      // Refresh local cache with server-confirmed timestamp if local storage is writable.
+      writeLocalChecked(storageKey(state.citizenId, state.screenId), payload);
+      setSyncState(SYNC_STATES.SYNCED_SERVER, null);
+      emitStatusEvent('provadia:arrangement-synced', { localSaved: localResult.ok });
+      return {
+        ok: true,
+        serverSynced: true,
+        localSaved: localResult.ok,
+        syncState: state.syncState,
+        updatedAtUtc: state.updatedAtUtc,
+        error: null,
+        retainedInMemory: true,
+        retryable: false,
+        payload,
+      };
+    }
+
+    // Server did NOT ACK. Distinguish local-only vs total save failure.
+    const combinedError = [localResult.error, serverError].filter(Boolean).join(' | ') || 'SYNC_FAILED';
+    state.dirty = true;
+    if (localResult.ok) {
+      setSyncState(SYNC_STATES.LOCAL_ONLY_UNSYNCED, serverError || 'SERVER_SYNC_FAILED');
+      emitStatusEvent('provadia:arrangement-local-only', { localSaved: true, serverError });
+    } else {
+      setSyncState(SYNC_STATES.SAVE_FAILED_UNSAVED, combinedError);
+      emitStatusEvent('provadia:arrangement-save-failed', {
+        localSaved: false,
+        localError: localResult.error,
+        serverError,
+      });
+    }
+
+    return {
+      ok: false,
+      serverSynced: false,
+      localSaved: localResult.ok,
+      syncState: state.syncState,
+      updatedAtUtc: state.updatedAtUtc,
+      error: combinedError,
+      retainedInMemory: true,
+      retryable: true,
+      payload,
+    };
+  }
+
+  function applyLoadedArrangement(data) {
+    state.zoom = typeof data.zoom === 'number' ? clamp(data.zoom, MIN_ZOOM, MAX_ZOOM) : 1.0;
+    state.panels = (data.panels && typeof data.panels === 'object')
+      ? JSON.parse(JSON.stringify(data.panels))
+      : {};
+    state.updatedAtUtc = data.updatedAtUtc || data.savedAtUtc || null;
+    state.savedAtUtc = data.savedAtUtc || data.updatedAtUtc || null;
   }
 
   async function restore() {
-    state.citizenId = getCitizenId();
-    let loaded = null;
-    try {
-      const raw = window.localStorage.getItem(storageKey(state.citizenId, state.screenId));
-      if (raw) loaded = JSON.parse(raw);
-    } catch (_) {}
+    const seq = ++opSeq;
+    const ident = resolveCitizenIdentity();
+    state.citizenId = ident.citizenId;
+    state.isAuthenticated = ident.isAuthenticated;
 
-    if (!loaded && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+    // 1) Read local cache for THIS citizen only.
+    const localRead = readLocalChecked(storageKey(state.citizenId, state.screenId));
+    const localData = localRead.ok ? localRead.data : null;
+    const localTs = parseUtcMs(localData && (localData.updatedAtUtc || localData.savedAtUtc));
+
+    // 2) ALWAYS fetch server when online so stale local cache never beats newer server state.
+    let serverData = null;
+    let serverFetchOk = false;
+    let serverError = null;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      serverError = 'OFFLINE';
+    } else {
       try {
-        const res = await fetch(arrangementApiUrl(`?citizenId=${encodeURIComponent(state.citizenId)}&screen=${encodeURIComponent(state.screenId)}`), {
-          cache: 'no-cache',
-          headers: { 'X-Provadia-Player-Id': state.citizenId },
-        });
+        const res = await fetch(
+          arrangementApiUrl(`?citizenId=${encodeURIComponent(state.citizenId)}&screen=${encodeURIComponent(state.screenId)}`),
+          {
+            cache: 'no-cache',
+            headers: { 'X-Provadia-Player-Id': state.citizenId },
+          }
+        );
         if (res && res.ok) {
+          serverFetchOk = true;
           const j = await res.json();
-          if (j && j.arrangement) loaded = j.arrangement;
+          if (j && j.arrangement && typeof j.arrangement === 'object') {
+            serverData = j.arrangement;
+          }
+        } else if (res && res.status === 404) {
+          serverFetchOk = true;
+          serverData = null;
+        } else {
+          serverError = `HTTP_${res ? res.status : 'NO_RESPONSE'}`;
         }
-      } catch (_) {}
+      } catch (err) {
+        serverError = (err && err.message) ? err.message : 'NETWORK_ERROR';
+      }
     }
 
-    if (loaded && typeof loaded === 'object') {
-      if (typeof loaded.zoom === 'number') state.zoom = clamp(loaded.zoom, MIN_ZOOM, MAX_ZOOM);
-      if (loaded.panels && typeof loaded.panels === 'object') state.panels = loaded.panels;
-      state.savedAtUtc = loaded.savedAtUtc || null;
-      savedEl.textContent = 'Citizen Saved';
+    if (seq !== opSeq) return getSnapshot();
+
+    const serverTs = parseUtcMs(serverData && (serverData.updatedAtUtc || serverData.savedAtUtc));
+
+    // 3) Reconcile by updatedAtUtc.
+    if (serverData && localData) {
+      if (serverTs >= localTs) {
+        // Server is newer or equal -> server wins; overwrite stale local copy.
+        applyLoadedArrangement(serverData);
+        state.dirty = false;
+        writeLocalChecked(storageKey(state.citizenId, state.screenId), {
+          citizenId: state.citizenId,
+          screenId: state.screenId,
+          zoom: state.zoom,
+          panels: state.panels,
+          savedAtUtc: state.savedAtUtc,
+          updatedAtUtc: state.updatedAtUtc,
+        });
+        setSyncState(SYNC_STATES.SYNCED_SERVER, null);
+      } else {
+        // Local has strictly newer unsynced edits -> apply local and surface Retry Sync.
+        applyLoadedArrangement(localData);
+        state.dirty = true;
+        state.pendingAction = 'save';
+        setSyncState(SYNC_STATES.LOCAL_ONLY_UNSYNCED, 'LOCAL_NEWER_THAN_SERVER');
+      }
+    } else if (serverData) {
+      applyLoadedArrangement(serverData);
+      state.dirty = false;
+      writeLocalChecked(storageKey(state.citizenId, state.screenId), {
+        citizenId: state.citizenId,
+        screenId: state.screenId,
+        zoom: state.zoom,
+        panels: state.panels,
+        savedAtUtc: state.savedAtUtc,
+        updatedAtUtc: state.updatedAtUtc,
+      });
+      setSyncState(SYNC_STATES.SYNCED_SERVER, null);
+    } else if (localData) {
+      // Never claim server-saved when only local copy exists.
+      applyLoadedArrangement(localData);
+      state.dirty = true;
+      state.pendingAction = 'save';
+      setSyncState(SYNC_STATES.LOCAL_ONLY_UNSYNCED, serverFetchOk ? 'NOT_ON_SERVER_YET' : (serverError || 'OFFLINE'));
+    } else {
+      state.zoom = 1.0;
+      state.panels = {};
+      state.savedAtUtc = null;
+      state.updatedAtUtc = null;
+      state.dirty = false;
+      setSyncState(SYNC_STATES.HOUSE_DEFAULT, null);
     }
+
     applyZoomToDom();
     refreshPanels();
+    clearAllPanelLayoutsInDom();
     Object.keys(state.panels).forEach((pid) => {
       const el = document.querySelector(`[data-arrange-panel="${CSS.escape(pid)}"]`);
       if (el) applyPanelLayoutToEl(el, pid);
@@ -603,36 +988,115 @@ export function initCitizenArrangementV18(opts = {}) {
   }
 
   async function resetDefault() {
-    state.citizenId = getCitizenId();
+    const seq = ++opSeq;
+    const ident = resolveCitizenIdentity();
+    state.citizenId = ident.citizenId;
+    state.isAuthenticated = ident.isAuthenticated;
+    state.pendingAction = 'reset';
     state.zoom = 1.0;
     state.panels = {};
     state.savedAtUtc = null;
-    try {
-      window.localStorage.removeItem(storageKey(state.citizenId, state.screenId));
-    } catch (_) {}
+    state.updatedAtUtc = null;
+    state.dirty = true;
+
+    const removeRes = removeLocalChecked(storageKey(state.citizenId, state.screenId));
     applyZoomToDom();
-    document.querySelectorAll('[data-arrange-panel]').forEach((el) => {
-      applyPanelLayoutToEl(el, el.getAttribute('data-arrange-panel'));
-    });
-    savedEl.textContent = 'House Default';
-    try {
-      fetch(arrangementApiUrl(`?citizenId=${encodeURIComponent(state.citizenId)}&screen=${encodeURIComponent(state.screenId)}`), {
-        method: 'DELETE',
-        headers: { 'X-Provadia-Player-Id': state.citizenId },
-      }).catch(() => null);
-    } catch (_) {}
+    clearAllPanelLayoutsInDom();
+    setSyncState(SYNC_STATES.SAVING, null);
+
+    let serverOk = false;
+    let serverError = null;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      serverError = 'OFFLINE';
+    } else {
+      try {
+        const res = await fetch(
+          arrangementApiUrl(`?citizenId=${encodeURIComponent(state.citizenId)}&screen=${encodeURIComponent(state.screenId)}`),
+          {
+            method: 'DELETE',
+            headers: { 'X-Provadia-Player-Id': state.citizenId },
+          }
+        );
+        if (res && (res.ok || res.status === 404)) {
+          serverOk = true;
+        } else {
+          serverError = `HTTP_${res ? res.status : 'NO_RESPONSE'}`;
+        }
+      } catch (err) {
+        serverError = (err && err.message) ? err.message : 'NETWORK_ERROR';
+      }
+    }
+
+    if (seq !== opSeq) return getSnapshot();
+
+    if (serverOk) {
+      state.dirty = false;
+      state.pendingAction = 'save';
+      setSyncState(SYNC_STATES.HOUSE_DEFAULT, null);
+    } else if (removeRes.ok) {
+      state.dirty = true;
+      setSyncState(SYNC_STATES.LOCAL_ONLY_UNSYNCED, serverError || 'SERVER_RESET_FAILED');
+    } else {
+      state.dirty = true;
+      setSyncState(SYNC_STATES.SAVE_FAILED_UNSAVED, [removeRes.error, serverError].filter(Boolean).join(' | '));
+    }
     return getSnapshot();
+  }
+
+  function retrySync() {
+    if (state.pendingAction === 'reset') {
+      return resetDefault();
+    }
+    return save();
+  }
+
+  function syncCitizenIdentity() {
+    const next = resolveCitizenIdentity();
+    if (next.citizenId === state.citizenId && next.isAuthenticated === state.isAuthenticated) {
+      return false;
+    }
+    // Invalidate any in-flight Resident A request, wipe in-memory state + DOM transforms immediately.
+    opSeq += 1;
+    if (!next.isAuthenticated) {
+      // Rotate ephemeral guest id on sign-out so previous signed-out state is never reused.
+      ephemeralGuestId = null;
+      const freshGuest = resolveCitizenIdentity();
+      state.citizenId = freshGuest.citizenId;
+      state.isAuthenticated = false;
+    } else {
+      state.citizenId = next.citizenId;
+      state.isAuthenticated = true;
+    }
+    state.zoom = 1.0;
+    state.panels = {};
+    state.savedAtUtc = null;
+    state.updatedAtUtc = null;
+    state.dirty = false;
+    state.pendingAction = 'save';
+    setSyncState(SYNC_STATES.HOUSE_DEFAULT, null);
+    applyZoomToDom();
+    clearAllPanelLayoutsInDom();
+    if (state.isAuthenticated) {
+      restore();
+    }
+    emitStatusEvent('provadia:arrangement-citizen-switched', { isAuthenticated: state.isAuthenticated });
+    return true;
   }
 
   function getSnapshot() {
     return {
       citizenId: state.citizenId,
+      isAuthenticated: state.isAuthenticated,
       screenId: state.screenId,
       arrangeMode: state.arrangeMode,
       zoom: state.zoom,
       panels: JSON.parse(JSON.stringify(state.panels)),
       registeredPanels: Array.from(document.querySelectorAll('[data-arrange-panel]')).map((el) => el.getAttribute('data-arrange-panel')),
       savedAtUtc: state.savedAtUtc,
+      updatedAtUtc: state.updatedAtUtc,
+      syncState: state.syncState,
+      dirty: state.dirty,
+      lastSaveError: state.lastSaveError,
     };
   }
 
@@ -640,6 +1104,25 @@ export function initCitizenArrangementV18(opts = {}) {
   zoomOutBtn.addEventListener('click', () => setZoom(state.zoom - 0.12));
   zoomInBtn.addEventListener('click', () => setZoom(state.zoom + 0.12));
   resetBtn.addEventListener('click', () => resetDefault());
+  retryBtn.addEventListener('click', () => retrySync());
+
+  // Subscribe to auth / sign-out / 2nd-resident switches.
+  if (typeof window !== 'undefined') {
+    window.addEventListener('provadia:auth-changed', () => syncCitizenIdentity());
+    window.addEventListener('storage', (ev) => {
+      if (!ev || ev.key === 'provadia.authSession.v12' || ev.key === null) {
+        syncCitizenIdentity();
+      }
+    });
+    try {
+      const gate = window.PROVADIA_SIGNIN_GATE;
+      if (gate && typeof gate.onChange === 'function') {
+        gate.onChange(() => syncCitizenIdentity());
+      } else if (gate && typeof gate.subscribe === 'function') {
+        gate.subscribe(() => syncCitizenIdentity());
+      }
+    } catch (_) {}
+  }
 
   singletonApi = {
     init: initCitizenArrangementV18,
@@ -650,9 +1133,12 @@ export function initCitizenArrangementV18(opts = {}) {
     resizePanel,
     setPanelSizePreset,
     save,
+    retrySync,
     restore,
     resetDefault,
+    syncCitizenIdentity,
     getSnapshot,
+    SYNC_STATES,
   };
 
   if (typeof window !== 'undefined') {

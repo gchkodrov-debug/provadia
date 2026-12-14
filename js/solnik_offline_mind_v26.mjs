@@ -286,8 +286,8 @@ if (rawScore < 0) flags.push('SCORE_CLAMPED_ZERO');
 if (auditScore === 100 && expired === 0) flags.push('READY_FOR_SURVEY');
 }
 if (expired > 0) flags.push('CRITICAL_STOP_SCHEDULE_EXPIRED');
-else if (watch30 > 0) flags.push('WATCH_30_DAY');
-else if (inp.daysLeft !== undefined) flags.push('CREDENTIAL_OK');
+if (watch30 > 0) flags.push('WATCH_30_DAY');
+if (expired === 0 && watch30 === 0 && inp.daysLeft !== undefined) flags.push('CREDENTIAL_OK');
 if (inp.activeClients !== undefined && inp.certifiedAides !== undefined) {
 math.clientRatio = r2(pos(inp.activeClients) / Math.max(1, pos(inp.certifiedAides, 1)));
 if (pos(inp.missingLogs) > 0) flags.push('ACTION_REQUIRED_UNSIGNED_LOGS');

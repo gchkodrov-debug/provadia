@@ -833,13 +833,16 @@ export function buildWorldWalkInHouseV12(THREE, mats, holoScreens, worldCode = '
   // Arrange all remaining rooms into walkable West, East, and North side chambers with real open doorways!
   const sideSpecs = rawRooms.slice(1);
   const maxVisualChambers = Math.min(sideSpecs.length, 10);
+  const hasOuterWest = maxVisualChambers >= 8;
+  const hasOuterEast = maxVisualChambers >= 9;
+  const hasOuterNorth = maxVisualChambers >= 10;
 
   // Deterministic chamber slot layout around the Central Atrium:
   // West wing (x = -19..-12), East wing (x = +12..+19), North wing (z = -20..-12)
   const chamberSlots = [
-    { wing: 'NORTH', cx: 0, cz: -17.5, w: 10.5, d: 10.5, doorYaw: 0 },
-    { wing: 'WEST', cx: -17.5, cz: -6.2, w: 10.5, d: 9.2, doorYaw: Math.PI * 0.5 },
-    { wing: 'EAST', cx: 17.5, cz: -6.2, w: 10.5, d: 9.2, doorYaw: -Math.PI * 0.5 },
+    { wing: 'NORTH', cx: 0, cz: -17.5, w: 10.5, d: 10.5, doorYaw: 0, skipBackWall: hasOuterNorth },
+    { wing: 'WEST', cx: -17.5, cz: -6.2, w: 10.5, d: 9.2, doorYaw: Math.PI * 0.5, skipBackWall: hasOuterWest },
+    { wing: 'EAST', cx: 17.5, cz: -6.2, w: 10.5, d: 9.2, doorYaw: -Math.PI * 0.5, skipBackWall: hasOuterEast },
     { wing: 'WEST', cx: -17.5, cz: 5.2, w: 10.5, d: 9.2, doorYaw: Math.PI * 0.5 },
     { wing: 'EAST', cx: 17.5, cz: 5.2, w: 10.5, d: 9.2, doorYaw: -Math.PI * 0.5 },
     { wing: 'NORTH', cx: -11.8, cz: -17.5, w: 9.5, d: 10.5, doorYaw: 0 },

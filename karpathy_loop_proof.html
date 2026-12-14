@@ -212,7 +212,8 @@
     import { askSolnikOffline as askBaseline } from '/js/solnik_offline_mind_v0_baseline.mjs';
     import { askSolnikOffline as askTuned } from '/js/solnik_offline_mind_v26.mjs';
 
-    try { mountScreensNavV18({ activeId: 'karpathy_loop_proof' }); } catch (_) {}
+    try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
+    mountScreensNavV18({ activeId: 'karpathy_loop_proof', disableArrangement: true }); } catch (_) {}
 
     function updateNetBadge() {
       const el = document.getElementById('netModePill');
@@ -251,7 +252,7 @@
     function runSideBySide() {
       const q = document.getElementById('sbsQuery').value;
       let inp = {};
-      try { inp = JSON.parse(document.getElementById('sbsInputs').value || '{}'); } catch (_) { inp = {}; }
+      try { inp = JSON.parse(document.getElementById('sbsInputs').value || '{}'); } catch (e) { document.getElementById('rightOut').textContent = 'JSON Input Error: ' + e.message; return; }
       const t0 = performance.now();
       const left = askBaseline(q, inp);
       const msL = (performance.now() - t0).toFixed(2);
@@ -361,7 +362,7 @@
     });
 
     try {
-      const res = await fetch('/data/karpathy_loop_morning_proof_v26.json');
+      const res = await ((typeof caches !== 'undefined' ? caches.match('/data/karpathy_loop_morning_proof_v26.json').then((c) => c || fetch('/data/karpathy_loop_morning_proof_v26.json')) : fetch('/data/karpathy_loop_morning_proof_v26.json')));
       if (res.ok) {
         proofData = await res.json();
         const t1 = proofData.targets[0];
@@ -375,7 +376,7 @@
     } catch (_) {}
 
     try {
-      const cr = await fetch('/data/blind_council_proof_v26.json');
+      const cr = await ((typeof caches !== 'undefined' ? caches.match('/data/blind_council_proof_v26.json').then((c) => c || fetch('/data/blind_council_proof_v26.json')) : fetch('/data/blind_council_proof_v26.json')));
       if (cr.ok) {
         const c = await cr.json();
         const det = c.deterministicDeliberationSample || {};

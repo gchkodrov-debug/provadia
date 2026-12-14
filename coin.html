@@ -88,7 +88,7 @@
   .badge.cyan { border-color: #54ecff; color: #54ecff; background: rgba(84,236,255,0.08); }
   .badge.warn { border-color: #ffbe5c; color: #ffbe5c; background: rgba(255,190,92,0.1); }
 
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
   .sub-card { background: rgba(5, 12, 22, 0.92); border: 1px solid rgba(226,188,107,0.25); border-radius: 10px; padding: 15px; }
   .kv { font-size: 12.5px; margin: 6px 0; color: #dcebf7; word-break: break-all; }
   .kv strong { color: #54ecff; }
@@ -406,46 +406,49 @@ async function refreshCoinTelemetry() {
   document.getElementById('kpi-reserve-usd').textContent = sol.reserveUsd != null ? `$${Number(sol.reserveUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'AWAITING LIVE READ';
   document.getElementById('kpi-fdv-usd').textContent = sol.fdvUsd != null ? `$${Number(sol.fdvUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'AWAITING LIVE READ';
   document.getElementById('kpi-supply').textContent = sol.supplyUi || '1,000,000,000';
-  document.getElementById('kpi-vol-24h').textContent = sol.volume24hUsd != null ? `$${Number(sol.volume24hUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '$0';
+  document.getElementById('kpi-vol-24h').textContent = sol.volume24hUsd != null && Number.isFinite(Number(sol.volume24hUsd)) ? `${Number(sol.volume24hUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'UNAVAILABLE';
   document.getElementById('kpi-source').textContent = sol.source;
   updateDiscountCalc();
 }
 
-async function fetchResilientSolanaQuote({ side, amtNum, inputMint, outputMint, amountRaw, slippageBps }) {
-  const qs = `?inputMint=${encodeURIComponent(inputMint)}&outputMint=${encodeURIComponent(outputMint)}&amount=${encodeURIComponent(String(amountRaw))}&slippageBps=${slippageBps}&side=${encodeURIComponent(side)}&amountUi=${encodeURIComponent(String(amtNum))}`;
+async function fetchResilientSolanaQuote({ side, amtStr, amtNum, inputMint, outputMint, amountRaw, slippageBps }) {
+  const isBuy = side === 'BUY_PROVADIA';
+  const sideParam = isBuy ? 'buy' : 'sell';
+  const unitParam = isBuy
+    ? `amountSol=${encodeURIComponent(String(amtStr ?? amtNum))}`
+    : `amountProvadia=${encodeURIComponent(String(amtStr ?? amtNum))}`;
+  const qs = `?side=${sideParam}&inputMint=${encodeURIComponent(inputMint)}&outputMint=${encodeURIComponent(outputMint)}&${unitParam}&slippageBps=${encodeURIComponent(String(slippageBps))}`;
   const apiBase = getApiBase();
   const candidates = apiBase
-    ? [`${apiBase}/api/coin/solana/quote${qs}`, `/api/coin/solana/quote${qs}`]
-    : [`/api/coin/solana/quote${qs}`, `https://api.provadiacoin.com/api/coin/solana/quote${qs}`];
+    ? [`${apiBase}/api/coin/solana/quote${qs}`, `https://api.provadiacoin.com/api/coin/solana/quote${qs}`]
+    : [`https://api.provadiacoin.com/api/coin/solana/quote${qs}`, `/api/coin/solana/quote${qs}`];
 
+  let lastErr = null;
   for (const url of candidates) {
     try {
       const r = await fetch(url, { cache: 'no-cache' });
-      if (r.ok) {
-        const j = await r.json();
-        if (j && (j.ok || j.outAmount || j.outAmountUi || j.quote)) {
-          return { ok: true, fromProxy: true, data: j };
+      const j = await r.json().catch(() => null);
+      if (r.ok && j && j.ok === true) {
+        // Guard: estimates NEVER enable signing unless a real live Jupiter swap quoteResponse is present AND signAllowed !== false
+        const isEst = j.isEstimate === true || j.signAllowed === false || !j.quoteResponse;
+        return { ok: true, fromProxy: true, isEstimate: isEst, signAllowed: false, data: j };
+      }
+      if (j && j.ok === false) {
+        lastErr = j.message || j.code || `HTTP ${r.status}`;
+        if (r.status === 400 || r.status === 422) {
+          return { ok: false, statusCode: r.status, code: j.code || 'QUOTE_REJECTED', error: lastErr, signAllowed: false };
         }
       }
-    } catch (_) {}
+    } catch (e) {
+      lastErr = e?.message || 'Network error';
+    }
   }
-
-  // Honest constant-product reserve fallback using live spot price (NEVER throws "Failed to fetch")
-  const isBuy = side === 'BUY_PROVADIA';
-  const priceSol = lastSolanaTelemetry?.priceSol || (lastSolanaTelemetry?.priceUsd ? lastSolanaTelemetry.priceUsd / 140 : 0.000000015);
-  const estOutUi = isBuy ? (amtNum / Math.max(priceSol, 1e-12)) * 0.99 : (amtNum * priceSol) * 0.99;
   return {
-    ok: true,
-    fromProxy: false,
-    data: {
-      mode: 'RESERVE_SPOT_ESTIMATE',
-      outAmountUi: estOutUi,
-      priceImpactPct: 0.01,
-      routeLabel: 'Pool Reserve Spot Estimate (Direct Jupiter / Raydium Links Ready)',
-      jupiterUrl: SOLANA_COIN.jupiterSwapUrl,
-      raydiumUrl: SOLANA_COIN.raydiumSwapUrl,
-      quote: null,
-    },
+    ok: false,
+    statusCode: 503,
+    code: 'UPSTREAM_QUOTE_UNAVAILABLE',
+    error: lastErr || 'Live Solana quote service temporarily unavailable — zero synthetic price fabricated.',
+    signAllowed: false,
   };
 }
 
@@ -471,7 +474,7 @@ document.getElementById('btn-connect-phantom').addEventListener('click', async (
     document.getElementById('phantom-status-badge').className = 'badge';
     logSol(`Connected non-custodial Phantom wallet: ${phantomPubKey}. Fetch a live quote to sign & execute directly.`);
     await refreshPhantomBalances();
-    if (lastQuoteResponse) document.getElementById('btn-sign-buy').disabled = false;
+    if (lastQuoteResponse && lastQuoteResponse.signAllowed === true && lastQuoteResponse.quoteResponse) document.getElementById('btn-sign-buy').disabled = false;
   } catch (err) {
     logSol(`Phantom connect note: ${err.message}`);
   }

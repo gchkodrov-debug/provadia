@@ -430,7 +430,18 @@ function setCameraPreset(name, immediate = true) {
   document.querySelectorAll('button.cam').forEach((b) => b.classList.toggle('active', b.dataset.cam === name));
 }
 
-function setTimeOfDay(mode) {
+function persistAtlantisReturnPref(patch) {
+      try {
+        const sess = JSON.parse(localStorage.getItem('provadia.authSession.v12') || 'null');
+        const cid = sess?.citizenId || sess?.userId || null;
+        if (!cid) return;
+        const k = 'provadia.atlantisReturnView.v39.' + cid;
+        const cur = JSON.parse(localStorage.getItem(k) || '{}');
+        localStorage.setItem(k, JSON.stringify({ ...cur, ...patch, renderTier: 'FULL_NATIVE_RESTORED', updatedAtUtc: new Date().toISOString() }));
+      } catch (_) {}
+    }
+    function setTimeOfDay(mode) {
+      persistAtlantisReturnPref({ tod: mode });
   state.timeOfDay = mode;
   atmosphere.setTimeOfDay(mode);
   document.querySelectorAll('button.tod').forEach((b) => b.classList.toggle('active', b.dataset.tod === mode));
@@ -794,6 +805,7 @@ async function executeRealTravel(routeId) {
     if (activeWalkInHouse) {
       activeWalkInHouse.group.visible = false;
       activeWalkInHouse = null;
+      document.getElementById('drawer')?.classList?.remove('open');
       activeWalkInCode = null;
       state.inInterior = false;
       setSanctuaryMute(false);

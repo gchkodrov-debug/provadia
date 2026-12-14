@@ -1233,7 +1233,7 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
 
   // Enable clean soft shadow rendering on renderer for real building/foundation shadows
   if (renderer && renderer.shadowMap) {
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = shadowTierEnabled;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   }
 
@@ -1336,7 +1336,7 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
     presets.DAYLIGHT.sunColor.getHex(),
     presets.DAYLIGHT.sunIntensity
   );
-  sunMoonLight.castShadow = true;
+  sunMoonLight.castShadow = shadowTierEnabled;
   if (sunMoonLight.shadow) {
     sunMoonLight.shadow.mapSize.width = 512;
     sunMoonLight.shadow.mapSize.height = 512;
@@ -1710,7 +1710,8 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
     if (scene) {
       if (scene.fog && scene.fog.isFogExp2) {
         scene.fog.color.copy(p.fogColor);
-        scene.fog.density = p.fogDensity;
+        const fogCap = activeCityId === 'CITY_02_AURELIA' ? 0.00058 : 0.00065;
+        scene.fog.density = Math.min(p.fogDensity, fogCap);
       } else {
         scene.fog = new THREE.FogExp2(p.fogColor.getHex(), p.fogDensity);
       }
@@ -1896,6 +1897,7 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
   }
 
   function setShadowTier(enabled) {
+    shadowTierEnabled = Boolean(enabled);
     sunMoonLight.castShadow = Boolean(enabled);
     if (renderer && renderer.shadowMap) {
       renderer.shadowMap.enabled = Boolean(enabled);

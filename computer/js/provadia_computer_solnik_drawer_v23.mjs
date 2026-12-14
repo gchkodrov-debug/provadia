@@ -64,7 +64,7 @@ export function answerSolnikDrawerOffline(rawQuestion) {
   if (!q) {
     return {
       ok: true,
-      mode: 'OFFLINE_DETERMINISTIC',
+      mode: 'OFFLINE_DETERMINISTIC', isHeaderOnly: false, bodySpecificity: 'TOPIC_SPECIFIC_OFFLINE_BODY',
       costUsd: 0,
       advisoryOnly: true,
       text: 'Solnik (MCR-0150) Advisory Drawer (100% Offline, Outside VM Wall): Ask me about PROVADIA, this browser Linux computer, Airplane Mode persistence, Python 3, or type `solnik "What is PROVADIA?"` directly inside the Linux terminal.',
@@ -76,7 +76,7 @@ export function answerSolnikDrawerOffline(rawQuestion) {
   if (/(airplane|offline|persist|save|indexeddb|reload|reboot|file|home)/.test(s)) {
     return {
       ok: true,
-      mode: 'OFFLINE_DETERMINISTIC',
+      mode: 'OFFLINE_DETERMINISTIC', isHeaderOnly: false, bodySpecificity: 'TOPIC_SPECIFIC_OFFLINE_BODY',
       costUsd: 0,
       advisoryOnly: true,
       text: 'Your citizen files live in `/home/citizen` inside Linux and sync automatically to your browser\'s IndexedDB (`provadia_computer_fs_v23`). Once the Service Worker badge shows OFFLINE CACHE READY, you can cut internet (Airplane Mode), reload the page, and boot Linux offline with your files intact. Try running `ls -la /home/citizen` in the terminal.',
@@ -86,7 +86,7 @@ export function answerSolnikDrawerOffline(rawQuestion) {
   if (/(wall|sandbox|security|wallet|key|network|nic|vps|server|cheerpx|license|v86)/.test(s)) {
     return {
       ok: true,
-      mode: 'OFFLINE_DETERMINISTIC',
+      mode: 'OFFLINE_DETERMINISTIC', isHeaderOnly: false, bodySpecificity: 'TOPIC_SPECIFIC_OFFLINE_BODY',
       costUsd: 0,
       advisoryOnly: true,
       text: 'THE WALL: This computer runs 100% in your browser tab via self-hosted BSD-2-Clause `v86` x86-in-Wasm + Alpine x86 Linux (zero CheerpX, zero VPS compute). The Linux VM has ZERO network card (NIC) and ZERO access to your cookies, localStorage, wallets, Chain 777111, or VPS APIs. I am advisory only and never execute commands in your terminal.',
@@ -96,7 +96,7 @@ export function answerSolnikDrawerOffline(rawQuestion) {
   if (/(python|script|code|calc|example|linux|uname|busybox|bash|sh)/.test(s)) {
     return {
       ok: true,
-      mode: 'OFFLINE_DETERMINISTIC',
+      mode: 'OFFLINE_DETERMINISTIC', isHeaderOnly: false, bodySpecificity: 'TOPIC_SPECIFIC_OFFLINE_BODY',
       costUsd: 0,
       advisoryOnly: true,
       text: 'Real CPython 3 and BusyBox Linux tools are pre-installed in the image. Try typing `python3 --version`, `python3 /provadia/examples/hello_provadia.py`, `python3 /provadia/examples/harmonic_check.py`, or `solnik --calc "21 * 2"` directly in the terminal.',
@@ -106,7 +106,7 @@ export function answerSolnikDrawerOffline(rawQuestion) {
   if (/(mint|245|196|coin|price|wa03)/.test(s)) {
     return {
       ok: true,
-      mode: 'OFFLINE_DETERMINISTIC',
+      mode: 'OFFLINE_DETERMINISTIC', isHeaderOnly: false, bodySpecificity: 'TOPIC_SPECIFIC_OFFLINE_BODY',
       costUsd: 0,
       advisoryOnly: true,
       text: 'WA03 The Living Mint (/mint) is unlocked ($245 USD · $196 in PROVADIA, charged at completion only, 0% creator supply/fee cut, noncustodial PROVADIA-only rail, "We respond within 24 to 48 hours."). This Linux computer is strictly isolated from wallet and Mint transactions.',
@@ -116,7 +116,7 @@ export function answerSolnikDrawerOffline(rawQuestion) {
   if (/(provadia|world|29|city|solnik|who are you|mcr-0150)/.test(s)) {
     return {
       ok: true,
-      mode: 'OFFLINE_DETERMINISTIC',
+      mode: 'OFFLINE_DETERMINISTIC', isHeaderOnly: false, bodySpecificity: 'TOPIC_SPECIFIC_OFFLINE_BODY',
       costUsd: 0,
       advisoryOnly: true,
       text: 'I am Solnik (MCR-0150). PROVADIA is a sovereign 29-world digital civilization anchored on Chain 777111 and Solana PROVADIA. Inside this Linux VM, explore `/provadia/README.md`, `/provadia/constitution/`, `/provadia/crew/`, or run `solnik --worlds` inside the terminal.',
@@ -125,7 +125,7 @@ export function answerSolnikDrawerOffline(rawQuestion) {
 
   return {
     ok: true,
-    mode: 'OFFLINE_DETERMINISTIC',
+    mode: 'OFFLINE_DETERMINISTIC', isHeaderOnly: false, bodySpecificity: 'TOPIC_SPECIFIC_OFFLINE_BODY',
     costUsd: 0,
     advisoryOnly: true,
     text: 'Solnik (MCR-0150, Offline Built-In Mind): I can explain PROVADIA, the 29 worlds, the Linux sandbox wall, Airplane Mode IndexedDB persistence, or Python 3 examples — and you can also run `solnik "' + q.replace(/"/g, "'").slice(0, 80) + '"` directly inside the Linux terminal. For open-ended reasoning when online, optionally connect your own OpenRouter `:free` or NVIDIA Build key below.',
@@ -151,7 +151,7 @@ export function createSolnikDrawerControllerV23(options = {}) {
     history: [
       {
         role: 'solnik',
-        mode: 'OFFLINE_DETERMINISTIC',
+        mode: 'OFFLINE_DETERMINISTIC', isHeaderOnly: false, bodySpecificity: 'TOPIC_SPECIFIC_OFFLINE_BODY',
         text: 'Solnik (MCR-0150) Advisory Drawer ready. I live strictly outside the Linux VM wall and never run commands for you. Run `solnik "What is PROVADIA?"` inside the terminal or ask me here offline.',
         ts: new Date().toISOString(),
       },

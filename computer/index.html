@@ -554,7 +554,7 @@
           try { return new URL(req.url).pathname; } catch (_) { return req.url; }
         }));
         const hits = REQUIRED_OFFLINE_URLS.filter((u) => cachedPaths.has(u)).length;
-        offlineCacheReady = hits >= REQUIRED_OFFLINE_URLS.length - 1;
+        offlineCacheReady = hits === REQUIRED_OFFLINE_URLS.length;
         offlineCacheBadge.setAttribute('data-offline-ready', offlineCacheReady ? 'true' : 'false');
         if (offlineCacheReady) {
           offlineCacheBadge.textContent = `OFFLINE CACHE READY (${hits}/${REQUIRED_OFFLINE_URLS.length})`;
