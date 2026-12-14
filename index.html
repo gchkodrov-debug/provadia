@@ -1710,6 +1710,10 @@ function countSceneObjects() {
 }
 function animate() {
   requestAnimationFrame(animate);
+  // File 287 (v22.0): While the opaque Coin Door landing veil is up on LIGHT/FEATHER, pause hidden background city ticks so weak CPUs give 100% of frame budget to the Door Cylinder!
+  if (state.ready && document.body.classList.contains('on-landing') && lightLayer.currentTier !== 'FULL') {
+    return;
+  }
   const rawDt = Math.min(clock.getDelta(), 0.05);
   const dt = state.reducedMotion ? rawDt * 0.12 : rawDt;
   const t = clock.elapsedTime;

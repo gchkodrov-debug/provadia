@@ -112,7 +112,7 @@
       var rApi = await fetch('/api/coin/solana', { cache: 'no-cache' });
       if (rApi.ok) {
         var jApi = await rApi.json();
-        if (jApi && jApi.liveRead) {
+        if (jApi && (jApi.liveRead || jApi.ok || jApi.priceUsd !== undefined || jApi.supplyUi)) {
           liveSolana.source = jApi.source || 'LIVE_VPS_SOLANA_FEED';
           liveSolana.fetchedAtUtc = jApi.fetchedAtUtc || new Date().toISOString();
           liveSolana.supplyUi = jApi.supplyUi || liveSolana.supplyUi;
@@ -126,7 +126,11 @@
           return liveSolana;
         }
       }
-    } catch (e0) { /* fall through to direct browser public RPC */ }
+    } catch (e0) { /* house VPS unavailable */ }
+    // Avoid noisy browser-side 403 CORS rejections from public Solana RPCs when house VPS is primary
+    if (window.location.hostname === 'provadiacoin.com') {
+      return liveSolana;
+    }
 
     // 2) Direct browser CORS read from public Solana Mainnet RPC (getTokenSupply + founder public holding)
     var rpcs = ['https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com'];
