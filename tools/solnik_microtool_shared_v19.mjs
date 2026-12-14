@@ -353,25 +353,25 @@ export async function mountMicrotoolShell({
         card.id = 'mtOfflineSolnikV26';
         card.className = 'mt-card';
         card.style.borderColor = 'rgba(76, 240, 180, 0.42)';
-        const defaultPrompts = {
-          'contractor-bid-check': 'contractor bid check: direct 10000, overhead 10%, contingency 5%, target margin 20%, retainage 10%',
-          'home-care-shift-audit': 'home care shift audit: 48 hours at $28/hr with 1.5x overtime',
-          'hoa-reserve-check': 'hoa reserve check: 100 units, current balance $180000, ideal balance $400000, shortfall $220000',
-          'childcare-ratio-check': 'childcare ratio check: 8 infants and 12 toddlers',
-          'executor-estate-checklist': 'executor checklist: 6 of 10 estate tasks completed',
-          'solnik-invoice-estimator': 'invoice estimator: labor $1200, materials $800, tax 8%',
-          'compliance-deadline-calc': 'compliance deadline: due in 14 business days with $50/day late fee',
-          'salt-mint-discount-calc': 'salt mint discount: $245 usd vs provadia coin 15% discount',
-          'job-margin-analyzer': 'job margin: revenue $15000, cost $9600, overhead $1800',
-          'project-milestone-builder': 'milestone builder: $20000 project in 4 draws with 10% retainage',
+        const defaultSeeds = {
+          'contractor-bid-check': { q: 'contractr bidd check: direct 10000, ovrhead 10%, contingncy 5%, target margn 20%, retanage 10%', inp: { direct: 10000, overheadPct: 10, contingencyPct: 5, marginPct: 20, retainagePct: 10 } },
+          'home-care-shift-audit': { q: 'caregiivr overtme audit: 46 hrs at $20 pay, $35 bill, 40h ot limit, 15% burdn', inp: { hrs: 46, pay: 20, bill: 35, otLimit: 40, burdenPct: 15, daysLeft: 14, chkDone: 5, chkTotal: 5, expiredCount: 0 } },
+          'hoa-reserve-check': { q: 'hoa reserve check: 100 units, current balance $180000, ideal balance $400000', inp: { units: 100, reserveBal: 180000, idealBal: 400000, annualContrib: 48000, projectCost: 220000 } },
+          'childcare-ratio-check': { q: 'childcare ratio check: 8 infants and 12 toddlers', inp: { infants: 8, toddlers: 12, staffInfants: 2, staffToddlers: 2 } },
+          'executor-estate-checklist': { q: 'executor estate probate assets $450000, liabilities $50000, 2 beneficiaries', inp: { probateAssets: 450000, nonProbate: 100000, liabilities: 50000, adminFee: 10000, benCount: 2 } },
+          'solnik-invoice-estimator': { q: 'invoice estimator: 10 labor hrs at $120, materials $800, 8% tax', inp: { laborHrs: 10, laborRate: 120, materials: 800, taxPct: 8, discountPct: 0 } },
+          'compliance-deadline-calc': { q: 'compliance deadline: due in 21 days', inp: { daysUntilDue: 21 } },
+          'salt-mint-discount-calc': { q: 'salt mint 15% discount on $39 cartridge', inp: { baseUsd: 39, discountPct: 15 } },
+          'job-margin-analyzer': { q: 'job margin analyzer: direct 10000, overhead 10%, contingency 5%, target margin 20%', inp: { direct: 10000, overheadPct: 10, contingencyPct: 5, marginPct: 20, retainagePct: 0 } },
+          'project-milestone-builder': { q: 'project milestone builder: $20000 budget with 10% holdback', inp: { budget: 20000, drawsPct: [25, 35, 30, 10], holdbackPct: 10 } },
         };
-        const seedQ = defaultPrompts[slug] || 'What is the PROVADIA 15% Mint Discount?';
-        const initialRes = mindMod.askSolnikOffline(seedQ, { activeTool: slug });
+        const seed = defaultSeeds[slug] || { q: 'What is the PROVADIA 15% Mint Discount?', inp: { baseUsd: 29, discountPct: 15 } };
+        const honestLabel = mindMod.HONEST_OFFLINE_LABEL || 'Offline mind — small, deterministic math + BM25 router, no internet, no key';
         card.innerHTML = `
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <div>
               <div class="mt-kicker" style="color:#4cf0b4;">SOLNIK OFFLINE MIND v26.0 · KARPATHY LOOP TUNED (99.011 / 100 · &lt; 32 KB)</div>
-              <div id="mtOfflineHonestFace" style="font-size:12px;color:#cde4f8;margin-top:3px;">${mindMod.HONEST_FACE_LABEL || 'Offline mind — small, deterministic math + BM25 router, no internet, no key'}</div>
+              <div id="mtOfflineHonestFace" style="font-size:12px;color:#cde4f8;margin-top:3px;">${honestLabel}</div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
               <a class="mt-btn" style="padding:6px 10px;font-size:11px;" href="/karpathy_loop_proof.html">Karpathy Loop Proof</a>
@@ -379,23 +379,41 @@ export async function mountMicrotoolShell({
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="text" class="mt-input" id="mtOfflineQ" style="flex:1;min-width:220px;" value="${seedQ.replace(/"/g, '&quot;')}" aria-label="Ask Solnik Offline Mind" />
+            <input type="text" class="mt-input" id="mtOfflineQ" style="flex:1;min-width:220px;" value="${seed.q.replace(/"/g, '&quot;')}" aria-label="Ask Solnik Offline Mind" />
             <button type="button" class="mt-btn is-emerald" id="mtOfflineAskBtn">Ask Offline Solnik</button>
           </div>
-          <div class="mt-verdict" id="mtOfflineOut" style="border-left-color:#4cf0b4;font-family:ui-monospace,Consolas,monospace;font-size:12px;"></div>
+          <div class="mt-verdict" id="mtOfflineOut" style="border-left-color:#4cf0b4;font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:pre-wrap;"></div>
         `;
         wrap.appendChild(card);
         const qEl = document.getElementById('mtOfflineQ');
         const outEl = document.getElementById('mtOfflineOut');
+        const extractNumericHints = (text, fallbackInp) => {
+          const merged = { ...(fallbackInp || {}) };
+          const mDir = text.match(/direct\s*[:=]?\s*\$?([\d,.]+)/i);
+          if (mDir) merged.direct = Number(mDir[1].replace(/,/g, ''));
+          const mOh = text.match(/(?:overhead|ovrhead)\s*[:=]?\s*([\d.]+)/i);
+          if (mOh) merged.overheadPct = Number(mOh[1]);
+          const mCo = text.match(/(?:contingency|contingncy)\s*[:=]?\s*([\d.]+)/i);
+          if (mCo) merged.contingencyPct = Number(mCo[1]);
+          const mMa = text.match(/(?:margin|margn)\s*[:=]?\s*([\d.]+)/i);
+          if (mMa) merged.marginPct = Number(mMa[1]);
+          const mRe = text.match(/(?:retainage|retanage|holdback)\s*[:=]?\s*([\d.]+)/i);
+          if (mRe) merged.retainagePct = Number(mRe[1]);
+          return merged;
+        };
         const renderOff = (q) => {
-          const r = mindMod.askSolnikOffline(q, { activeTool: slug });
-          outEl.textContent = `[intent=${r.intent} · ${r.latencyMs}ms · offline · $0.00] ${r.answer}`;
+          const t0 = performance.now();
+          const inp = extractNumericHints(q, seed.inp);
+          const r = mindMod.askSolnikOffline(q, inp);
+          const ms = (performance.now() - t0).toFixed(2);
+          const mathStr = r.math && Object.keys(r.math).length ? ` | math=${JSON.stringify(r.math)}` : '';
+          outEl.textContent = `[intent=${r.intent} · ${ms}ms · offline · $0.00] ${r.explanation}${mathStr}`;
           return r;
         };
-        outEl.textContent = `[intent=${initialRes.intent} · ${initialRes.latencyMs}ms · offline · $0.00] ${initialRes.answer}`;
+        renderOff(seed.q);
         document.getElementById('mtOfflineAskBtn').addEventListener('click', () => renderOff(qEl.value));
         qEl.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') renderOff(qEl.value); });
-        window.PROVADIA_SOLNIK_OFFLINE_V26 = { ask: renderOff, honestFace: mindMod.HONEST_FACE_LABEL };
+        window.PROVADIA_SOLNIK_OFFLINE_V26 = { ask: renderOff, honestFace: honestLabel };
       }
     }
   } catch { /* graceful offline fallback */ }
