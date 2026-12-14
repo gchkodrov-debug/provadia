@@ -1,27 +1,33 @@
 /**
- * PROVADIA FILE 275 (v21.0.0-rc1) — JOB C: IN-GAME VOICE CALLS (SLICE-RPG-COMM-02)
- * ===============================================================================
- * Pure ES Module · Zero external deps · 100% PROVADIA own build (zero Switch Cloud,
- * zero Discord/Telegram, zero paid voice SaaS).
+ * PROVADIA FILE 288 (v21.1.0-rc1) — FULL LIVE 1:1 & 4-WAY WEBRTC AUDIO + VIDEO MESH
+ * =================================================================================
+ * Pure ES Module · Zero external deps · 100% PROVADIA own build ($0.00 spend).
  *
- * Governing Fences (File 275 / Guardian §9 / Grok / Gemini):
- *  1. Invite-Only 2-4 Friend Party Voice (MAX_PARTY_VOICE_SEATS = 4; ZERO public open-mic plazas!).
- *  2. 1:1 proof first, scaling up to 4-way browser-native WebRTC mesh (Opus 32-48 kbps, AEC/NS/AGC).
- *  3. Self-hosted VPS signaling + self-hosted `coturn` STUN/TURN 12h HMAC credentials +
- *     Force-Relay IP-Shield privacy toggle (`iceTransportPolicy: 'relay'`).
- *  4. Mic STRICTLY MUTED ON JOIN (`micMuted: true`). Push-to-Talk (`V` key / touch button)
- *     + Open-Mic toggle.
- *  5. Optional Web Audio `PannerNode` 3D Spatial Stereo vs. Party Radio flat toggle +
- *     real-time speaking halo RMS telemetry for avatars.
- *  6. Weak-connection auto-degrade -> Force-Relay 32 kbps -> Text Chat fallback (never silence!).
- *  7. 1-click Mute / Kick / Leave / Block-Carries-Over-From-Chat (severs both directions immediately).
- *  8. Guardian §9 Edge Moderation: ZERO voice recording (`recordingEnabled: false` hard constant);
- *     call metadata ONLY logged (`who, when, durationSec`).
+ * File 288 Upgrades over v21.0:
+ *  1. Full live 1:1 & up to 4-way WebRTC Audio + Video (320x240 @ 15fps Cameo Medallion)
+ *     using Perfect Negotiation (polite/impolite glare-free SDP + pending ICE queue before
+ *     setRemoteDescription).
+ *  2. Fixes v21.0 backend/frontend contract mismatches:
+ *     - Accepts BOTH `participants` AND `peers` from `/api/rpg/voice/join` & room state.
+ *     - Sends & reads BOTH signal alias sets (`fromId`/`fromCitizenId`, `toId`/`targetCitizenId`,
+ *       `type`/`kind`) with monotonic `seq` + `since=seq` polling.
+ *  3. Citizen-owned toggles strictly in citizen's own hand:
+ *     - `setMicMuted(muted)` (Mic MUTED on join, Push-to-Talk `V` + Open-Mic)
+ *     - `setCameraEnabled(enabled)` / `enableVideoTrack()` (Camera OFF on join by default)
+ *     - `setSoundMuted(muted)` (Speaker/sound output toggle)
+ *  4. Real remote `<video>` + `<audio>` attachment callbacks (`onPeerStream`, `onLocalStream`).
+ *  5. Real `getPeerStats()` aggregating live `RTCPeerConnection.getStats()` audio + video
+ *     packets, bytes, `framesDecoded`, `frameWidth`, `frameHeight`, and ICE pair state.
+ *  6. Self-hosted `coturn` 12h HMAC ICE + Force-Relay IP-Shield (`iceTransportPolicy: 'relay'`),
+ *     Opus 32-48 kbps SDP clamp, ZERO server recording (`VOICE_RECORDING_ENABLED = false`),
+ *     and immediate bidirectional block carry-over.
  */
 
+export const RPG_VOICE_WEBRTC_VERSION = '21.1.0-rc1';
 export const MAX_PARTY_VOICE_SEATS = 4;
 export const PUBLIC_OPEN_MIC_PLAZA_ALLOWED = false;
-export const VOICE_RECORDING_ENABLED = false; // Hard Guardian §9 fence — zero voice recording!
+export const VOICE_RECORDING_ENABLED = false; // Immutable Guardian §9 fence
+export const SERVER_RECORDING_ENABLED = false;
 export const OPUS_MIN_KBPS = 32;
 export const OPUS_MAX_KBPS = 48;
 export const OPUS_DEFAULT_KBPS = 40;
@@ -32,6 +38,12 @@ export const VOICE_AUDIO_CONSTRAINTS = Object.freeze({
   autoGainControl: true,
   channelCount: 1,
   sampleRate: 48000,
+});
+
+export const CAMEO_VIDEO_CONSTRAINTS = Object.freeze({
+  width: { ideal: 320, max: 320 },
+  height: { ideal: 240, max: 240 },
+  frameRate: { ideal: 15, max: 15 },
 });
 
 /**
@@ -45,10 +57,7 @@ export function applyOpusBitrateSdp(sdp, kbps = OPUS_DEFAULT_KBPS) {
   let opusPt = null;
   for (const line of lines) {
     const m = line.match(/^a=rtpmap:(\d+)\s+opus\/48000/i);
-    if (m) {
-      opusPt = m[1];
-      break;
-    }
+    if (m) { opusPt = m[1]; break; }
   }
   if (!opusPt) return sdp;
 
@@ -56,7 +65,7 @@ export function applyOpusBitrateSdp(sdp, kbps = OPUS_DEFAULT_KBPS) {
   const out = lines.map((line) => {
     if (line.startsWith(`a=fmtp:${opusPt} `)) {
       patched = true;
-      let clean = line
+      const clean = line
         .replace(/;?\s*maxaveragebitrate=\d+/gi, '')
         .replace(/;?\s*useinbandfec=\d+/gi, '')
         .replace(/;?\s*usedtx=\d+/gi, '');
@@ -64,7 +73,6 @@ export function applyOpusBitrateSdp(sdp, kbps = OPUS_DEFAULT_KBPS) {
     }
     return line;
   });
-
   if (!patched) {
     const idx = out.findIndex((l) => l.startsWith(`a=rtpmap:${opusPt} `));
     if (idx >= 0) {
@@ -81,32 +89,38 @@ function resolveApiBase(explicit) {
     const q = new URLSearchParams(window.location.search).get('api');
     if (q && q.trim()) return q.trim().replace(/\/+$/, '');
   } catch (_) {}
-  if (window.PROVADIA_SITE_CONFIG?.apiBase) {
-    return String(window.PROVADIA_SITE_CONFIG.apiBase).replace(/\/+$/, '');
-  }
+  const cfg = window.__PROVADIA_SITE_CONFIG__ || window.PROVADIA_SITE_CONFIG;
+  if (cfg?.defaultApiBase) return String(cfg.defaultApiBase).replace(/\/+$/, '');
+  if (cfg?.apiBase) return String(cfg.apiBase).replace(/\/+$/, '');
   const host = String(window.location.hostname || '').toLowerCase();
-  if (host === 'localhost' || host === '127.0.0.1') {
-    return window.location.origin.replace(/\/+$/, '');
-  }
+  if (host === 'localhost' || host === '127.0.0.1') return window.location.origin.replace(/\/+$/, '');
   return 'https://api.provadiacoin.com';
 }
 
-async function apiJson(base, path, opts = {}) {
-  const res = await fetch(`${base}${path}`, {
+async function apiJson(base, urlPath, opts = {}) {
+  const res = await fetch(`${base}${urlPath}`, {
+    cache: 'no-cache',
     headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
     ...opts,
   });
   let body = null;
-  try {
-    body = await res.json();
-  } catch (_) {
-    body = { ok: false, status: res.status };
-  }
+  try { body = await res.json(); } catch (_) { body = { ok: false, status: res.status }; }
   return { ok: res.ok, status: res.status, body };
 }
 
+function normalizePeerList(body) {
+  const raw = body?.participants || body?.peers || body?.room?.participants || body?.room?.peers || [];
+  if (!Array.isArray(raw)) return [];
+  return raw.map((item) => {
+    if (typeof item === 'string') return { peerId: item, name: item };
+    const peerId = String(item?.citizenId || item?.peerId || item?.id || '');
+    const name = String(item?.displayName || item?.citizenName || item?.name || peerId);
+    return peerId ? { peerId, name } : null;
+  }).filter(Boolean);
+}
+
 /**
- * Creates the in-world 2-4 Friend Party WebRTC Voice engine.
+ * Creates the v21.1 live 1:1 & 4-way WebRTC Audio + Video Mesh engine.
  */
 export function createRpgPartyVoiceV21({
   apiBase = null,
@@ -114,12 +128,15 @@ export function createRpgPartyVoiceV21({
   citizenName = 'Citizen',
   onStateChange = null,
   onSpeakingState = null,
+  onPeerStream = null,
+  onLocalStream = null,
   onDegradeToText = null,
   onSignalEvent = null,
 } = {}) {
   const resolvedApi = resolveApiBase(apiBase);
 
   const state = {
+    version: RPG_VOICE_WEBRTC_VERSION,
     apiBase: resolvedApi,
     citizenId: String(citizenId || 'citizen_local'),
     citizenName: String(citizenName || 'Citizen'),
@@ -128,26 +145,30 @@ export function createRpgPartyVoiceV21({
     isHost: false,
     connected: false,
     joinedAtMs: null,
-    // HARD LAW: Mic strictly MUTED on join!
-    micMuted: true,
-    inputMode: 'PTT', // 'PTT' | 'OPEN_MIC'
+    // Citizen-owned toggles (strictly in citizen's own hand)
+    micMuted: true,        // MUTED on join
+    cameraEnabled: false,  // OFF on join
+    soundMuted: false,     // Speaker audible by default, 1-click mutable
+    inputMode: 'PTT',      // 'PTT' | 'OPEN_MIC'
     pttPressed: false,
-    forceRelayIpShield: false, // true -> iceTransportPolicy: 'relay' (hides peer IP)
-    spatialMode: 'SPATIAL_3D', // 'SPATIAL_3D' | 'PARTY_RADIO'
+    forceRelayIpShield: false,
+    spatialMode: 'SPATIAL_3D',
     opusKbps: OPUS_DEFAULT_KBPS,
-    connectionQuality: 'IDLE', // 'IDLE' | 'GOOD' | 'DEGRADED_RELAY_32K' | 'DEGRADED_TO_TEXT'
-    recordingEnabled: VOICE_RECORDING_ENABLED, // always false!
+    connectionQuality: 'IDLE',
+    recordingEnabled: VOICE_RECORDING_ENABLED,
+    serverRecording: SERVER_RECORDING_ENABLED,
     iceServers: [],
     turnCredentialExpiresAtUtc: null,
-    peers: new Map(), // peerId -> { peerId, name, pc, mutedLocal, speaking, level, pos, panner, gain, audioEl }
+    peers: new Map(), // peerId -> peerObj
     blockedCitizens: new Set(),
     localStream: null,
+    localAudioTrack: null,
+    localVideoTrack: null,
     localSpeaking: false,
     localLevel: 0,
     audioCtx: null,
     localAnalyser: null,
     signalPollTimer: null,
-    statsTimer: null,
     speakingRafId: null,
     lastSignalSeq: 0,
     callMetadataLog: [],
@@ -160,24 +181,24 @@ export function createRpgPartyVoiceV21({
     }
   }
 
+  function emitLocalStream() {
+    if (typeof onLocalStream === 'function') {
+      try { onLocalStream(state.localStream); } catch (_) {}
+    }
+  }
+
   function ensureAudioContext() {
     if (state.audioCtx || typeof window === 'undefined') return state.audioCtx;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    try {
-      state.audioCtx = new AC();
-    } catch (_) {
-      state.audioCtx = null;
-    }
+    try { state.audioCtx = new AC(); } catch (_) { state.audioCtx = null; }
     return state.audioCtx;
   }
 
   function applyLocalMicTrackState() {
     const shouldTransmit = state.connected && !state.micMuted && (state.inputMode === 'OPEN_MIC' || state.pttPressed);
     if (state.localStream) {
-      state.localStream.getAudioTracks().forEach((tr) => {
-        tr.enabled = shouldTransmit;
-      });
+      state.localStream.getAudioTracks().forEach((tr) => { tr.enabled = shouldTransmit; });
     }
     if (!shouldTransmit) {
       state.localSpeaking = false;
@@ -187,44 +208,60 @@ export function createRpgPartyVoiceV21({
     return shouldTransmit;
   }
 
+  function applySoundOutputState() {
+    for (const p of state.peers.values()) {
+      const effectiveMuted = state.soundMuted || p.mutedLocal;
+      if (p.gainNode) p.gainNode.gain.value = effectiveMuted ? 0 : 1;
+      if (p.audioEl) p.audioEl.muted = effectiveMuted;
+    }
+    emitState();
+  }
+
   async function fetchIceCredentials() {
-    const res = await apiJson(
-      resolvedApi,
-      `/api/rpg/voice/ice-config?citizenId=${encodeURIComponent(state.citizenId)}&partyCode=${encodeURIComponent(state.partyCode || '')}`
-    );
-    if (res.ok && res.body && Array.isArray(res.body.iceServers) && res.body.iceServers.length > 0) {
+    const qs = `?citizenId=${encodeURIComponent(state.citizenId)}&partyCode=${encodeURIComponent(state.partyCode || '')}`;
+    let res = await apiJson(resolvedApi, `/api/rpg/voice/ice-config${qs}`).catch(() => ({ ok: false }));
+    if (!res.ok || !Array.isArray(res.body?.iceServers)) {
+      res = await apiJson(resolvedApi, `/api/rpg/rtc/ice-config${qs}`).catch(() => ({ ok: false }));
+    }
+    if (res.ok && Array.isArray(res.body?.iceServers) && res.body.iceServers.length > 0) {
       state.iceServers = res.body.iceServers;
       state.turnCredentialExpiresAtUtc = res.body.expiresAtUtc || null;
       return state.iceServers;
     }
-    // Honest self-hosted STUN fallback when VPS coturn endpoint is offline in isolated unit tests
     state.iceServers = [{ urls: ['stun:api.provadiacoin.com:3478'] }];
     return state.iceServers;
   }
 
   async function acquireLocalAudio() {
-    if (state.localStream) return state.localStream;
-    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
-      return null;
-    }
+    if (state.localAudioTrack && state.localAudioTrack.readyState === 'live') return state.localStream;
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) return null;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: VOICE_AUDIO_CONSTRAINTS, video: false });
-      // HARD LAW: Mute every track immediately upon acquisition!
-      stream.getAudioTracks().forEach((tr) => { tr.enabled = false; });
-      state.localStream = stream;
+      const audioTrack = stream.getAudioTracks()[0] || null;
+      if (audioTrack) {
+        audioTrack.enabled = false; // HARD LAW: muted on join
+        state.localAudioTrack = audioTrack;
+      }
+      if (!state.localStream) {
+        state.localStream = stream;
+      } else if (audioTrack) {
+        state.localStream.addTrack(audioTrack);
+      }
 
       const ctx = ensureAudioContext();
-      if (ctx) {
-        const src = ctx.createMediaStreamSource(stream);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
-        src.connect(analyser);
-        state.localAnalyser = analyser;
+      if (ctx && state.localStream.getAudioTracks().length) {
+        try {
+          const src = ctx.createMediaStreamSource(new MediaStream([state.localStream.getAudioTracks()[0]]));
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 256;
+          src.connect(analyser);
+          state.localAnalyser = analyser;
+        } catch (_) {}
       }
-      return stream;
+      emitLocalStream();
+      return state.localStream;
     } catch (_) {
-      // Graceful headless/no-mic operation for automated verification & listen-only citizens
-      return null;
+      return state.localStream;
     }
   }
 
@@ -237,13 +274,17 @@ export function createRpgPartyVoiceV21({
     };
   }
 
+  // Posts signal with BOTH v21.0 and v21.1 field aliases for 100% compatibility
   async function postSignal(kind, targetPeerId, payload = {}) {
     if (!state.partyCode) return null;
     const msg = {
       partyCode: state.partyCode,
+      fromId: state.citizenId,
       fromCitizenId: state.citizenId,
       fromName: state.citizenName,
+      toId: targetPeerId || null,
       targetCitizenId: targetPeerId || null,
+      type: kind,
       kind,
       payload,
       sentAtUtc: new Date().toISOString(),
@@ -254,16 +295,22 @@ export function createRpgPartyVoiceV21({
     return apiJson(resolvedApi, '/api/rpg/voice/signal', {
       method: 'POST',
       body: JSON.stringify(msg),
-    });
+    }).catch(() => null);
   }
 
   function attachRemoteAudioPipeline(peerObj, remoteStream) {
+    if (!remoteStream || !remoteStream.getAudioTracks().length) return;
+    if (peerObj.audioAttached) return;
+    peerObj.audioAttached = true;
+
+    const effectiveMuted = state.soundMuted || peerObj.mutedLocal;
     const ctx = ensureAudioContext();
     if (ctx && typeof ctx.createPanner === 'function') {
       try {
-        const src = ctx.createMediaStreamSource(remoteStream);
+        const audioOnly = new MediaStream(remoteStream.getAudioTracks());
+        const src = ctx.createMediaStreamSource(audioOnly);
         const gain = ctx.createGain();
-        gain.gain.value = peerObj.mutedLocal ? 0 : 1;
+        gain.gain.value = effectiveMuted ? 0 : 1;
 
         const panner = ctx.createPanner();
         panner.panningModel = 'HRTF';
@@ -293,85 +340,132 @@ export function createRpgPartyVoiceV21({
       } catch (_) {}
     }
 
-    // Fallback HTMLAudioElement when Web Audio PannerNode is unavailable
     if (typeof document !== 'undefined') {
       const audioEl = document.createElement('audio');
       audioEl.autoplay = true;
       audioEl.playsInline = true;
-      audioEl.muted = Boolean(peerObj.mutedLocal);
+      audioEl.muted = effectiveMuted;
       audioEl.srcObject = remoteStream;
       peerObj.audioEl = audioEl;
+      audioEl.play().catch(() => {});
     }
   }
 
-  function createPeerConnection(peerId, peerName = 'Friend', initiator = false) {
-    if (state.blockedCitizens.has(peerId)) {
-      return { ok: false, reason: 'PEER_BLOCKED_FROM_CHAT' };
+  async function flushPendingIce(peerObj) {
+    if (!peerObj.pc || !peerObj.pc.remoteDescription) return;
+    while (peerObj.pendingIce.length > 0) {
+      const cand = peerObj.pendingIce.shift();
+      try { await peerObj.pc.addIceCandidate(cand); } catch (_) {}
     }
-    if (!state.peers.has(peerId) && state.peers.size + 1 >= MAX_PARTY_VOICE_SEATS) {
-      return { ok: false, reason: `MAX_PARTY_VOICE_SEATS_REACHED (${MAX_PARTY_VOICE_SEATS})` };
-    }
-    if (state.peers.has(peerId)) {
-      return { ok: true, peer: state.peers.get(peerId) };
-    }
+  }
 
+  function ensurePeerConnection(peerId, name = peerId) {
+    const pid = String(peerId || '');
+    if (!pid || pid === state.citizenId || state.blockedCitizens.has(pid)) return null;
+    if (state.peers.has(pid)) {
+      const existing = state.peers.get(pid);
+      if (name && name !== pid) existing.name = name;
+      return existing;
+    }
+    if (state.peers.size >= MAX_PARTY_VOICE_SEATS - 1) return null;
+
+    const polite = state.citizenId < pid;
     const peerObj = {
-      peerId,
-      name: peerName || peerId,
+      peerId: pid,
+      name: String(name || pid),
+      polite,
       pc: null,
+      videoSender: null,
+      audioSender: null,
+      makingOffer: false,
+      ignoreOffer: false,
+      isSettingRemoteAnswerPending: false,
+      pendingIce: [],
+      remoteStream: typeof MediaStream !== 'undefined' ? new MediaStream() : null,
+      audioAttached: false,
       mutedLocal: false,
       speaking: false,
       level: 0,
       pos: { x: 0, y: 0, z: 0 },
+      connectionState: 'new',
+      iceConnectionState: 'new',
+      sourceNode: null,
+      analyser: null,
       panner: null,
       gainNode: null,
-      analyser: null,
-      sourceNode: null,
       audioEl: null,
-      connectionState: 'connecting',
     };
 
-    if (typeof RTCPeerConnection === 'function') {
+    if (typeof RTCPeerConnection !== 'undefined') {
       const pc = new RTCPeerConnection(buildRtcConfig());
       peerObj.pc = pc;
 
-      if (state.localStream) {
-        state.localStream.getTracks().forEach((tr) => pc.addTrack(tr, state.localStream));
+      // Attach local audio & video tracks if already acquired
+      if (state.localAudioTrack && state.localStream) {
+        try { peerObj.audioSender = pc.addTrack(state.localAudioTrack, state.localStream); } catch (_) {}
       }
+      if (state.cameraEnabled && state.localVideoTrack && state.localStream) {
+        try { peerObj.videoSender = pc.addTrack(state.localVideoTrack, state.localStream); } catch (_) {}
+      }
+
+      // Glare-free Perfect Negotiation
+      pc.onnegotiationneeded = async () => {
+        try {
+          peerObj.makingOffer = true;
+          const offer = await pc.createOffer();
+          const patched = { type: offer.type, sdp: applyOpusBitrateSdp(offer.sdp, state.opusKbps) };
+          await pc.setLocalDescription(patched);
+          await postSignal('offer', pid, { sdp: pc.localDescription });
+        } catch (_) {
+          // Glare handled cleanly by polite peer
+        } finally {
+          peerObj.makingOffer = false;
+        }
+      };
 
       pc.onicecandidate = (ev) => {
         if (ev.candidate) {
-          postSignal('ice', peerId, { candidate: ev.candidate.toJSON ? ev.candidate.toJSON() : ev.candidate }).catch(() => {});
+          postSignal('ice', pid, { candidate: ev.candidate.toJSON ? ev.candidate.toJSON() : ev.candidate });
         }
       };
 
       pc.ontrack = (ev) => {
-        const stream = ev.streams && ev.streams[0];
-        if (stream) attachRemoteAudioPipeline(peerObj, stream);
-      };
-
-      pc.onconnectionstatechange = () => {
-        peerObj.connectionState = pc.connectionState;
-        if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') {
-          handleWeakOrDroppedConnection(`PEER_${peerId}_${pc.connectionState.toUpperCase()}`);
+        const stream = peerObj.remoteStream || (ev.streams && ev.streams[0]) || new MediaStream();
+        peerObj.remoteStream = stream;
+        if (ev.track && !stream.getTracks().some((t) => t.id === ev.track.id)) {
+          stream.addTrack(ev.track);
+        }
+        if (ev.track && ev.track.kind === 'audio') {
+          attachRemoteAudioPipeline(peerObj, stream);
+        }
+        if (typeof onPeerStream === 'function') {
+          try {
+            onPeerStream(pid, stream, {
+              name: peerObj.name,
+              hasAudio: stream.getAudioTracks().length > 0,
+              hasVideo: stream.getVideoTracks().length > 0,
+            });
+          } catch (_) {}
         }
         emitState();
       };
 
-      if (initiator) {
-        pc.createOffer({ offerToReceiveAudio: true })
-          .then(async (offer) => {
-            const munged = { type: offer.type, sdp: applyOpusBitrateSdp(offer.sdp, state.opusKbps) };
-            await pc.setLocalDescription(munged);
-            await postSignal('offer', peerId, { sdp: munged.sdp });
-          })
-          .catch(() => {});
-      }
+      pc.onconnectionstatechange = () => {
+        peerObj.connectionState = pc.connectionState;
+        if (pc.connectionState === 'connected') state.connectionQuality = 'GOOD';
+        else if (pc.connectionState === 'failed') handleWeakOrDroppedConnection('ICE_FAILED');
+        emitState();
+      };
+
+      pc.oniceconnectionstatechange = () => {
+        peerObj.iceConnectionState = pc.iceConnectionState;
+        emitState();
+      };
     }
 
-    state.peers.set(peerId, peerObj);
+    state.peers.set(pid, peerObj);
     emitState();
-    return { ok: true, peer: peerObj };
+    return peerObj;
   }
 
   function removePeer(peerId) {
@@ -382,144 +476,166 @@ export function createRpgPartyVoiceV21({
     try { p.panner?.disconnect(); } catch (_) {}
     try { p.gainNode?.disconnect(); } catch (_) {}
     if (p.audioEl) {
-      p.audioEl.srcObject = null;
+      try { p.audioEl.pause(); p.audioEl.srcObject = null; } catch (_) {}
     }
     state.peers.delete(peerId);
     emitState();
   }
 
-  function handleWeakOrDroppedConnection(reason) {
-    if (!state.forceRelayIpShield) {
-      state.connectionQuality = 'DEGRADED_RELAY_32K';
-      state.opusKbps = OPUS_MIN_KBPS;
-      setForceRelay(true);
-    } else {
-      state.connectionQuality = 'DEGRADED_TO_TEXT';
-      if (typeof onDegradeToText === 'function') {
+  async function handleIncomingSignal(sig) {
+    const fromId = String(sig.fromCitizenId || sig.fromId || '');
+    const targetId = sig.targetCitizenId || sig.toId || null;
+    const kind = String(sig.kind || sig.type || '').toLowerCase();
+    const payload = sig.payload || {};
+
+    if (!fromId || fromId === state.citizenId) return;
+    if (targetId && String(targetId) !== state.citizenId) return;
+    if (state.blockedCitizens.has(fromId)) return;
+
+    if (kind === 'leave' || kind === 'kick') {
+      if (kind === 'kick' && String(targetId) === state.citizenId) {
+        await leaveParty('KICKED_BY_HOST');
+      } else {
+        removePeer(fromId);
+      }
+      return;
+    }
+
+    if (kind === 'join' || kind === 'announce') {
+      const peerObj = ensurePeerConnection(fromId, sig.fromName || fromId);
+      // Impolite peer initiates offer when a new peer announces
+      if (peerObj && peerObj.pc && !peerObj.polite && peerObj.pc.signalingState === 'stable') {
         try {
-          onDegradeToText({
-            reason,
-            partyCode: state.partyCode,
-            message: 'Voice degraded cleanly to Party Text Chat — never silent dead air.',
-          });
-        } catch (_) {}
+          peerObj.makingOffer = true;
+          const offer = await peerObj.pc.createOffer();
+          const patched = { type: offer.type, sdp: applyOpusBitrateSdp(offer.sdp, state.opusKbps) };
+          await peerObj.pc.setLocalDescription(patched);
+          await postSignal('offer', fromId, { sdp: peerObj.pc.localDescription });
+        } catch (_) {} finally {
+          peerObj.makingOffer = false;
+        }
+      }
+      return;
+    }
+
+    const peerObj = ensurePeerConnection(fromId, sig.fromName || fromId);
+    if (!peerObj || !peerObj.pc) return;
+    const pc = peerObj.pc;
+
+    if (kind === 'offer' || kind === 'answer') {
+      const desc = payload.sdp || payload.description || payload;
+      if (!desc || !desc.type) return;
+      const readyForOffer = !peerObj.makingOffer && (pc.signalingState === 'stable' || peerObj.isSettingRemoteAnswerPending);
+      const offerCollision = desc.type === 'offer' && !readyForOffer;
+      peerObj.ignoreOffer = !peerObj.polite && offerCollision;
+      if (peerObj.ignoreOffer) return;
+
+      try {
+        peerObj.isSettingRemoteAnswerPending = desc.type === 'answer';
+        await pc.setRemoteDescription(desc);
+        peerObj.isSettingRemoteAnswerPending = false;
+        await flushPendingIce(peerObj);
+        if (desc.type === 'offer') {
+          const answer = await pc.createAnswer();
+          const patched = { type: answer.type, sdp: applyOpusBitrateSdp(answer.sdp, state.opusKbps) };
+          await pc.setLocalDescription(patched);
+          await postSignal('answer', fromId, { sdp: pc.localDescription });
+        }
+      } catch (_) {
+        peerObj.isSettingRemoteAnswerPending = false;
+      }
+      return;
+    }
+
+    if (kind === 'ice' || kind === 'candidate') {
+      const cand = payload.candidate || payload;
+      if (!cand) return;
+      if (pc.remoteDescription && pc.remoteDescription.type) {
+        try { await pc.addIceCandidate(cand); } catch (_) {}
+      } else {
+        peerObj.pendingIce.push(cand);
       }
     }
-    emitState();
   }
 
-  async function handleIncomingSignal(sig) {
-    if (!sig || sig.fromCitizenId === state.citizenId) return;
-    if (sig.targetCitizenId && sig.targetCitizenId !== state.citizenId) return;
-    if (state.blockedCitizens.has(sig.fromCitizenId)) return;
-
-    const fromId = sig.fromCitizenId;
-    if (sig.kind === 'kick' && sig.targetCitizenId === state.citizenId) {
-      await leaveParty('KICKED_BY_HOST');
-      return;
-    }
-    if (sig.kind === 'leave') {
-      removePeer(fromId);
-      return;
-    }
-    if (sig.kind === 'join') {
-      const initiator = state.citizenId < fromId;
-      createPeerConnection(fromId, sig.fromName || fromId, initiator);
-      return;
-    }
-
-    const res = createPeerConnection(fromId, sig.fromName || fromId, false);
-    if (!res.ok || !res.peer?.pc) return;
-    const pc = res.peer.pc;
-
+  async function pollSignals() {
+    if (!state.connected || !state.partyCode || state.disposed) return;
     try {
-      if (sig.kind === 'offer' && sig.payload?.sdp) {
-        await pc.setRemoteDescription({ type: 'offer', sdp: sig.payload.sdp });
-        const ans = await pc.createAnswer();
-        const munged = { type: ans.type, sdp: applyOpusBitrateSdp(ans.sdp, state.opusKbps) };
-        await pc.setLocalDescription(munged);
-        await postSignal('answer', fromId, { sdp: munged.sdp });
-      } else if (sig.kind === 'answer' && sig.payload?.sdp) {
-        await pc.setRemoteDescription({ type: 'answer', sdp: sig.payload.sdp });
-      } else if (sig.kind === 'ice' && sig.payload?.candidate) {
-        await pc.addIceCandidate(sig.payload.candidate);
+      const res = await apiJson(
+        resolvedApi,
+        `/api/rpg/voice/signals?partyCode=${encodeURIComponent(state.partyCode)}&citizenId=${encodeURIComponent(state.citizenId)}&since=${state.lastSignalSeq}`
+      );
+      if (!res.ok || !res.body) return;
+      const signals = Array.isArray(res.body.signals) ? res.body.signals : [];
+      for (const sig of signals) {
+        const seq = Number(sig.seq || 0);
+        if (seq > state.lastSignalSeq) state.lastSignalSeq = seq;
+        await handleIncomingSignal(sig);
+      }
+      // Also sync any newly joined peers returned alongside signals
+      const peers = normalizePeerList(res.body);
+      for (const p of peers) {
+        if (p.peerId !== state.citizenId && !state.blockedCitizens.has(p.peerId)) {
+          ensurePeerConnection(p.peerId, p.name);
+        }
       }
     } catch (_) {}
   }
 
-  async function pollSignals() {
-    if (!state.connected || !state.partyCode) return;
-    const res = await apiJson(
-      resolvedApi,
-      `/api/rpg/voice/signals?partyCode=${encodeURIComponent(state.partyCode)}&citizenId=${encodeURIComponent(state.citizenId)}&since=${state.lastSignalSeq}`
-    );
-    if (res.ok && res.body && Array.isArray(res.body.signals)) {
-      for (const s of res.body.signals) {
-        if (typeof s.seq === 'number' && s.seq > state.lastSignalSeq) {
-          state.lastSignalSeq = s.seq;
-        }
-        await handleIncomingSignal(s);
-      }
-    }
-  }
-
   function startSpeakingMonitor() {
-    if (state.speakingRafId || typeof requestAnimationFrame !== 'function') return;
+    if (typeof requestAnimationFrame === 'undefined' || state.speakingRafId) return;
     const buf = new Uint8Array(128);
-    const tick = () => {
-      if (state.disposed || !state.connected) {
-        state.speakingRafId = null;
-        return;
-      }
-      const measure = (analyser) => {
-        if (!analyser) return 0;
-        analyser.getByteTimeDomainData(buf);
+    function tick() {
+      if (!state.connected || state.disposed) { state.speakingRafId = null; return; }
+      if (state.localAnalyser && !state.micMuted && (state.inputMode === 'OPEN_MIC' || state.pttPressed)) {
+        state.localAnalyser.getByteTimeDomainData(buf);
         let sum = 0;
-        for (let i = 0; i < buf.length; i++) {
-          const v = (buf[i] - 128) / 128;
-          sum += v * v;
-        }
-        return Math.min(1, Math.sqrt(sum / buf.length) * 4.5);
-      };
-
-      const canTx = !state.micMuted && (state.inputMode === 'OPEN_MIC' || state.pttPressed);
-      const localLvl = canTx ? measure(state.localAnalyser) : 0;
-      const localSpk = localLvl > 0.08;
-      if (localSpk !== state.localSpeaking || Math.abs(localLvl - state.localLevel) > 0.05) {
-        state.localSpeaking = localSpk;
-        state.localLevel = Number(localLvl.toFixed(3));
-        onSpeakingState?.({ peerId: state.citizenId, isLocal: true, speaking: localSpk, level: state.localLevel });
+        for (let i = 0; i < buf.length; i += 1) { const v = (buf[i] - 128) / 128; sum += v * v; }
+        const rms = Math.sqrt(sum / buf.length);
+        state.localLevel = rms;
+        state.localSpeaking = rms > 0.025;
+      } else {
+        state.localLevel = 0;
+        state.localSpeaking = false;
       }
-
       for (const p of state.peers.values()) {
-        const lvl = p.mutedLocal ? 0 : measure(p.analyser);
-        const spk = lvl > 0.08;
-        if (spk !== p.speaking || Math.abs(lvl - p.level) > 0.05) {
-          p.speaking = spk;
-          p.level = Number(lvl.toFixed(3));
-          onSpeakingState?.({ peerId: p.peerId, isLocal: false, speaking: spk, level: p.level });
+        if (p.analyser && !p.mutedLocal && !state.soundMuted) {
+          p.analyser.getByteTimeDomainData(buf);
+          let sum = 0;
+          for (let i = 0; i < buf.length; i += 1) { const v = (buf[i] - 128) / 128; sum += v * v; }
+          const rms = Math.sqrt(sum / buf.length);
+          p.level = rms;
+          p.speaking = rms > 0.025;
+        } else {
+          p.level = 0;
+          p.speaking = false;
         }
+      }
+      if (typeof onSpeakingState === 'function') {
+        try {
+          onSpeakingState({
+            localSpeaking: state.localSpeaking,
+            localLevel: state.localLevel,
+            peers: Array.from(state.peers.values()).map((p) => ({ peerId: p.peerId, speaking: p.speaking, level: p.level })),
+          });
+        } catch (_) {}
       }
       state.speakingRafId = requestAnimationFrame(tick);
-    };
+    }
     state.speakingRafId = requestAnimationFrame(tick);
   }
 
-  async function joinParty({ partyCode, isHost = false, initialPeers = [] } = {}) {
-    if (!partyCode || String(partyCode).trim().length < 4) {
-      return { ok: false, reason: 'INVITE_ONLY_PARTY_CODE_REQUIRED' };
-    }
-    const cleanCode = String(partyCode).trim().toUpperCase().slice(0, 12);
-    if (initialPeers.length + 1 > MAX_PARTY_VOICE_SEATS) {
-      return { ok: false, reason: `PARTY_CEILING_EXCEEDED_MAX_${MAX_PARTY_VOICE_SEATS}` };
-    }
+  // ── Public Controls ────────────────────────────────────────────────────────
+  async function joinParty({ partyCode, isHost = false, inviteAccepted = true } = {}) {
+    if (!partyCode) return { ok: false, error: 'PARTY_CODE_REQUIRED' };
+    if (!inviteAccepted) return { ok: false, error: 'INVITE_ACCEPTANCE_REQUIRED' };
+    if (state.connected) await leaveParty('SWITCHING_PARTY');
 
-    state.partyCode = cleanCode;
+    state.partyCode = String(partyCode).trim().toUpperCase();
     state.isHost = Boolean(isHost);
-    state.micMuted = true; // HARD LAW: Mic MUTED on join!
-    state.pttPressed = false;
-    state.joinedAtMs = Date.now();
-    state.connectionQuality = 'GOOD';
+    state.micMuted = true;        // HARD LAW: muted on join
+    state.cameraEnabled = false;  // HARD LAW: camera OFF on join
+    state.lastSignalSeq = 0;
 
     await fetchIceCredentials();
     await acquireLocalAudio();
@@ -527,99 +643,100 @@ export function createRpgPartyVoiceV21({
     const joinRes = await apiJson(resolvedApi, '/api/rpg/voice/join', {
       method: 'POST',
       body: JSON.stringify({
-        partyCode: cleanCode,
+        partyCode: state.partyCode,
         citizenId: state.citizenId,
+        displayName: state.citizenName,
         citizenName: state.citizenName,
-        inviteOnly: true,
-        maxSeats: MAX_PARTY_VOICE_SEATS,
+        isHost: state.isHost,
+        inviteAccepted: true,
       }),
     });
 
-    if (joinRes.status === 403 || joinRes.status === 409) {
-      return { ok: false, status: joinRes.status, reason: joinRes.body?.error || 'PARTY_JOIN_BLOCKED' };
+    if (!joinRes.ok) {
+      state.partyCode = null;
+      return { ok: false, status: joinRes.status, error: joinRes.body?.error || 'VOICE_JOIN_FAILED', body: joinRes.body };
     }
 
     state.connected = true;
+    state.joinedAtMs = Date.now();
+    state.connectionQuality = 'GOOD';
     applyLocalMicTrackState();
 
-    const peerList = Array.isArray(joinRes.body?.peers) ? joinRes.body.peers : initialPeers;
-    for (const p of peerList) {
-      const pid = typeof p === 'string' ? p : p.citizenId;
-      const pname = typeof p === 'string' ? p : p.citizenName || pid;
-      if (pid && pid !== state.citizenId) {
-        createPeerConnection(pid, pname, state.citizenId < pid);
+    // Sync BOTH participants & peers from join response
+    const existingPeers = normalizePeerList(joinRes.body);
+    for (const p of existingPeers) {
+      if (p.peerId !== state.citizenId && !state.blockedCitizens.has(p.peerId)) {
+        const peerObj = ensurePeerConnection(p.peerId, p.name);
+        if (peerObj && peerObj.pc && !peerObj.polite) {
+          // Impolite peer initiates offer to existing room members
+          try {
+            peerObj.makingOffer = true;
+            const offer = await peerObj.pc.createOffer();
+            const patched = { type: offer.type, sdp: applyOpusBitrateSdp(offer.sdp, state.opusKbps) };
+            await peerObj.pc.setLocalDescription(patched);
+            await postSignal('offer', p.peerId, { sdp: peerObj.pc.localDescription });
+          } catch (_) {} finally {
+            peerObj.makingOffer = false;
+          }
+        }
       }
     }
 
-    await postSignal('join', null, { maxSeats: MAX_PARTY_VOICE_SEATS });
+    await postSignal('join', null, { name: state.citizenName });
+    state.signalPollTimer = setInterval(pollSignals, 700);
     startSpeakingMonitor();
-
-    if (state.signalPollTimer) clearInterval(state.signalPollTimer);
-    state.signalPollTimer = setInterval(() => { pollSignals().catch(() => {}); }, 1500);
-
     emitState();
-    return {
-      ok: true,
-      partyCode: cleanCode,
-      micMuted: state.micMuted,
-      seatCount: state.peers.size + 1,
-      maxSeats: MAX_PARTY_VOICE_SEATS,
-      recordingEnabled: VOICE_RECORDING_ENABLED,
-    };
+    return { ok: true, partyCode: state.partyCode, peers: existingPeers, state: getState() };
   }
 
   async function leaveParty(reason = 'USER_LEFT') {
-    const durationSec = state.joinedAtMs ? Math.max(0, Math.round((Date.now() - state.joinedAtMs) / 1000)) : 0;
-    const partyCode = state.partyCode;
-    const participants = [state.citizenId, ...Array.from(state.peers.keys())];
+    if (state.signalPollTimer) { clearInterval(state.signalPollTimer); state.signalPollTimer = null; }
+    if (state.speakingRafId && typeof cancelAnimationFrame !== 'undefined') {
+      cancelAnimationFrame(state.speakingRafId);
+      state.speakingRafId = null;
+    }
 
-    if (state.connected && partyCode) {
-      // Guardian §9: Log metadata ONLY (who, when, duration) — ZERO voice recording!
-      const metaRecord = {
-        partyCode,
-        who: participants,
-        whenUtc: new Date(state.joinedAtMs || Date.now()).toISOString(),
-        endedAtUtc: new Date().toISOString(),
-        durationSec,
-        iceMode: state.forceRelayIpShield ? 'FORCE_RELAY' : 'ALL',
+    const durSec = state.joinedAtMs ? Math.max(0, Math.round((Date.now() - state.joinedAtMs) / 1000)) : 0;
+    if (state.partyCode) {
+      state.callMetadataLog.push({
+        partyCode: state.partyCode,
+        citizenId: state.citizenId,
+        durationSec: durSec,
         reason,
+        endedAtUtc: new Date().toISOString(),
         recordingEnabled: false,
-      };
-      state.callMetadataLog.push(metaRecord);
-      postSignal('leave', null, { reason }).catch(() => {});
-      apiJson(resolvedApi, '/api/rpg/voice/leave', {
+      });
+      await postSignal('leave', null, { reason }).catch(() => {});
+      await apiJson(resolvedApi, '/api/rpg/voice/leave', {
         method: 'POST',
-        body: JSON.stringify(metaRecord),
+        body: JSON.stringify({ partyCode: state.partyCode, citizenId: state.citizenId, durationSec: durSec, reason }),
       }).catch(() => {});
     }
 
-    if (state.signalPollTimer) clearInterval(state.signalPollTimer);
-    if (state.statsTimer) clearInterval(state.statsTimer);
-    if (state.speakingRafId) cancelAnimationFrame(state.speakingRafId);
-    state.signalPollTimer = null;
-    state.statsTimer = null;
-    state.speakingRafId = null;
+    for (const pid of Array.from(state.peers.keys())) removePeer(pid);
 
-    for (const pid of Array.from(state.peers.keys())) {
-      removePeer(pid);
-    }
+    if (state.localVideoTrack) { try { state.localVideoTrack.stop(); } catch (_) {} state.localVideoTrack = null; }
+    if (state.localAudioTrack) { try { state.localAudioTrack.stop(); } catch (_) {} state.localAudioTrack = null; }
     if (state.localStream) {
-      state.localStream.getTracks().forEach((t) => t.stop());
+      state.localStream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
       state.localStream = null;
     }
 
     state.connected = false;
     state.partyCode = null;
-    state.micMuted = true;
-    state.pttPressed = false;
     state.joinedAtMs = null;
+    state.micMuted = true;
+    state.cameraEnabled = false;
+    state.pttPressed = false;
     state.connectionQuality = 'IDLE';
+    emitLocalStream();
     emitState();
-    return { ok: true, durationSec, recordingEnabled: false };
+    return { ok: true, durationSec: durSec };
   }
 
   function setMicMuted(muted) {
     state.micMuted = Boolean(muted);
+    if (!state.micMuted && state.inputMode === 'PTT') state.inputMode = 'OPEN_MIC';
     return applyLocalMicTrackState();
   }
 
@@ -630,14 +747,78 @@ export function createRpgPartyVoiceV21({
 
   function setPushToTalkPressed(pressed) {
     state.pttPressed = Boolean(pressed);
-    if (state.pttPressed && state.micMuted) {
-      // Explicit PTT press unmutes for the press duration only
-      state.micMuted = false;
-    }
+    if (state.pttPressed && state.micMuted) state.micMuted = false;
     return applyLocalMicTrackState();
   }
 
-  function setForceRelay(enabled) {
+  function setSoundMuted(muted) {
+    state.soundMuted = Boolean(muted);
+    applySoundOutputState();
+    return state.soundMuted;
+  }
+
+  // Citizen-owned Camera toggle (320x240 @ 15fps Cameo Medallion, adds/removes video track live)
+  async function setCameraEnabled(enabled, customConstraints = null) {
+    const wantOn = Boolean(enabled);
+    if (!wantOn) {
+      state.cameraEnabled = false;
+      if (state.localVideoTrack) {
+        try { state.localVideoTrack.stop(); } catch (_) {}
+        if (state.localStream) {
+          try { state.localStream.removeTrack(state.localVideoTrack); } catch (_) {}
+        }
+        state.localVideoTrack = null;
+      }
+      for (const p of state.peers.values()) {
+        if (p.videoSender && p.pc) {
+          try { await p.videoSender.replaceTrack(null); } catch (_) {}
+        }
+      }
+      emitLocalStream();
+      emitState();
+      return { ok: true, cameraEnabled: false };
+    }
+
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      return { ok: false, error: 'MEDIA_DEVICES_UNAVAILABLE', cameraEnabled: false };
+    }
+    try {
+      const vStream = await navigator.mediaDevices.getUserMedia({
+        video: customConstraints || CAMEO_VIDEO_CONSTRAINTS,
+        audio: false,
+      });
+      const vTrack = vStream.getVideoTracks()[0];
+      if (!vTrack) return { ok: false, error: 'NO_VIDEO_TRACK', cameraEnabled: false };
+      state.localVideoTrack = vTrack;
+      state.cameraEnabled = true;
+
+      if (!state.localStream) state.localStream = new MediaStream();
+      state.localStream.getVideoTracks().forEach((old) => {
+        try { old.stop(); state.localStream.removeTrack(old); } catch (_) {}
+      });
+      state.localStream.addTrack(vTrack);
+
+      for (const p of state.peers.values()) {
+        if (!p.pc) continue;
+        if (p.videoSender) {
+          try { await p.videoSender.replaceTrack(vTrack); } catch (_) {}
+        } else {
+          try { p.videoSender = p.pc.addTrack(vTrack, state.localStream); } catch (_) {}
+        }
+      }
+      emitLocalStream();
+      emitState();
+      return { ok: true, cameraEnabled: true, trackId: vTrack.id, settings: vTrack.getSettings ? vTrack.getSettings() : {} };
+    } catch (err) {
+      state.cameraEnabled = false;
+      emitState();
+      return { ok: false, error: String(err?.message || err), cameraEnabled: false };
+    }
+  }
+
+  const enableVideoTrack = (opts) => setCameraEnabled(true, opts);
+
+  async function setForceRelay(enabled) {
     state.forceRelayIpShield = Boolean(enabled);
     emitState();
     return state.forceRelayIpShield;
@@ -645,9 +826,8 @@ export function createRpgPartyVoiceV21({
 
   function setAudioSpatialMode(mode) {
     state.spatialMode = mode === 'PARTY_RADIO' ? 'PARTY_RADIO' : 'SPATIAL_3D';
-    // Rewire live peers between 3D PannerNode and flat Party Radio
     for (const p of state.peers.values()) {
-      if (p.analyser && p.gainNode && p.panner) {
+      if (p.analyser && p.panner && p.gainNode) {
         try {
           p.analyser.disconnect();
           p.panner.disconnect();
@@ -664,34 +844,29 @@ export function createRpgPartyVoiceV21({
     return state.spatialMode;
   }
 
-  function updateListenerPose(x, y, z, yawRad = 0) {
+  function updateListenerPose(x, y, z, fwdX = 0, fwdZ = -1) {
     const ctx = state.audioCtx;
     if (!ctx || !ctx.listener) return;
-    const L = ctx.listener;
-    if (L.positionX) {
-      L.positionX.value = x;
-      L.positionY.value = y;
-      L.positionZ.value = z;
-      L.forwardX.value = Math.sin(yawRad);
-      L.forwardY.value = 0;
-      L.forwardZ.value = -Math.cos(yawRad);
-    } else if (typeof L.setPosition === 'function') {
-      L.setPosition(x, y, z);
-    }
+    try {
+      if (ctx.listener.positionX) {
+        ctx.listener.positionX.value = Number(x) || 0;
+        ctx.listener.positionY.value = Number(y) || 0;
+        ctx.listener.positionZ.value = Number(z) || 0;
+        ctx.listener.forwardX.value = Number(fwdX) || 0;
+        ctx.listener.forwardY.value = 0;
+        ctx.listener.forwardZ.value = Number(fwdZ) || -1;
+      }
+    } catch (_) {}
   }
 
   function updatePeerPosition(peerId, x, y, z) {
     const p = state.peers.get(peerId);
     if (!p) return;
     p.pos = { x: Number(x) || 0, y: Number(y) || 0, z: Number(z) || 0 };
-    if (p.panner) {
-      if (p.panner.positionX) {
-        p.panner.positionX.value = p.pos.x;
-        p.panner.positionY.value = p.pos.y;
-        p.panner.positionZ.value = p.pos.z;
-      } else if (typeof p.panner.setPosition === 'function') {
-        p.panner.setPosition(p.pos.x, p.pos.y, p.pos.z);
-      }
+    if (p.panner && p.panner.positionX) {
+      p.panner.positionX.value = p.pos.x;
+      p.panner.positionY.value = p.pos.y;
+      p.panner.positionZ.value = p.pos.z;
     }
   }
 
@@ -699,9 +874,7 @@ export function createRpgPartyVoiceV21({
     const p = state.peers.get(peerId);
     if (!p) return false;
     p.mutedLocal = Boolean(muted);
-    if (p.gainNode) p.gainNode.gain.value = p.mutedLocal ? 0 : 1;
-    if (p.audioEl) p.audioEl.muted = p.mutedLocal;
-    emitState();
+    applySoundOutputState();
     return p.mutedLocal;
   }
 
@@ -712,36 +885,127 @@ export function createRpgPartyVoiceV21({
     return { ok: true, kicked: peerId };
   }
 
-  /**
-   * Block carry-over from Job B Text Chat: severs voice in BOTH directions immediately!
-   */
   function syncBlockedCitizens(blockedIds = []) {
     state.blockedCitizens = new Set((blockedIds || []).map((x) => String(x)));
     for (const bid of state.blockedCitizens) {
-      if (state.peers.has(bid)) {
-        removePeer(bid);
-      }
+      if (state.peers.has(bid)) removePeer(bid);
     }
     emitState();
     return Array.from(state.blockedCitizens);
   }
 
-  // Push-to-Talk 'V' keybind (ignores text inputs/textareas!)
+  function handleWeakOrDroppedConnection(reason = 'WEAK_LINK') {
+    if (!state.forceRelayIpShield) {
+      state.forceRelayIpShield = true;
+      state.opusKbps = OPUS_MIN_KBPS;
+      state.connectionQuality = 'DEGRADED_RELAY_32K';
+    } else {
+      state.connectionQuality = 'DEGRADED_TO_TEXT';
+      if (typeof onDegradeToText === 'function') {
+        try { onDegradeToText({ reason, partyCode: state.partyCode }); } catch (_) {}
+      }
+    }
+    emitState();
+    return state.connectionQuality;
+  }
+
+  // Real RTCPeerConnection.getStats() telemetry across all active peers
+  async function getPeerStats() {
+    const perPeer = {};
+    const totals = {
+      peerCount: state.peers.size,
+      connectedPeers: 0,
+      outboundAudioPackets: 0,
+      outboundAudioBytes: 0,
+      inboundAudioPackets: 0,
+      inboundAudioBytes: 0,
+      outboundVideoPackets: 0,
+      outboundVideoBytes: 0,
+      inboundVideoPackets: 0,
+      inboundVideoBytes: 0,
+      framesDecoded: 0,
+      maxFrameWidth: 0,
+      maxFrameHeight: 0,
+    };
+
+    for (const [pid, p] of state.peers.entries()) {
+      const s = {
+        peerId: pid,
+        name: p.name,
+        connectionState: p.pc?.connectionState || p.connectionState,
+        iceConnectionState: p.pc?.iceConnectionState || p.iceConnectionState,
+        outboundAudioPackets: 0,
+        outboundAudioBytes: 0,
+        inboundAudioPackets: 0,
+        inboundAudioBytes: 0,
+        outboundVideoPackets: 0,
+        outboundVideoBytes: 0,
+        inboundVideoPackets: 0,
+        inboundVideoBytes: 0,
+        framesDecoded: 0,
+        frameWidth: 0,
+        frameHeight: 0,
+        selectedCandidatePairType: null,
+      };
+      if (s.connectionState === 'connected' || s.iceConnectionState === 'connected' || s.iceConnectionState === 'completed') {
+        totals.connectedPeers += 1;
+      }
+      if (p.pc && typeof p.pc.getStats === 'function') {
+        try {
+          const report = await p.pc.getStats();
+          report.forEach((stat) => {
+            if (stat.type === 'outbound-rtp') {
+              if (stat.kind === 'audio') {
+                s.outboundAudioPackets += Number(stat.packetsSent || 0);
+                s.outboundAudioBytes += Number(stat.bytesSent || 0);
+              } else if (stat.kind === 'video') {
+                s.outboundVideoPackets += Number(stat.packetsSent || 0);
+                s.outboundVideoBytes += Number(stat.bytesSent || 0);
+              }
+            } else if (stat.type === 'inbound-rtp') {
+              if (stat.kind === 'audio') {
+                s.inboundAudioPackets += Number(stat.packetsReceived || 0);
+                s.inboundAudioBytes += Number(stat.bytesReceived || 0);
+              } else if (stat.kind === 'video') {
+                s.inboundVideoPackets += Number(stat.packetsReceived || 0);
+                s.inboundVideoBytes += Number(stat.bytesReceived || 0);
+                s.framesDecoded += Number(stat.framesDecoded || 0);
+                if (Number(stat.frameWidth || 0) > s.frameWidth) s.frameWidth = Number(stat.frameWidth);
+                if (Number(stat.frameHeight || 0) > s.frameHeight) s.frameHeight = Number(stat.frameHeight);
+              }
+            } else if (stat.type === 'candidate-pair' && stat.state === 'succeeded') {
+              s.selectedCandidatePairType = stat.nominated ? 'nominated_succeeded' : 'succeeded';
+            }
+          });
+        } catch (_) {}
+      }
+      totals.outboundAudioPackets += s.outboundAudioPackets;
+      totals.outboundAudioBytes += s.outboundAudioBytes;
+      totals.inboundAudioPackets += s.inboundAudioPackets;
+      totals.inboundAudioBytes += s.inboundAudioBytes;
+      totals.outboundVideoPackets += s.outboundVideoPackets;
+      totals.outboundVideoBytes += s.outboundVideoBytes;
+      totals.inboundVideoPackets += s.inboundVideoPackets;
+      totals.inboundVideoBytes += s.inboundVideoBytes;
+      totals.framesDecoded += s.framesDecoded;
+      if (s.frameWidth > totals.maxFrameWidth) totals.maxFrameWidth = s.frameWidth;
+      if (s.frameHeight > totals.maxFrameHeight) totals.maxFrameHeight = s.frameHeight;
+      perPeer[pid] = s;
+    }
+
+    return { ok: true, measuredAtUtc: new Date().toISOString(), totals, perPeer };
+  }
+
   function onKeyDown(ev) {
     if (ev.repeat || ev.key?.toLowerCase() !== 'v') return;
     const tag = (ev.target?.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || ev.target?.isContentEditable) return;
-    if (state.connected && state.inputMode === 'PTT') {
-      setPushToTalkPressed(true);
-    }
+    if (state.connected && state.inputMode === 'PTT') setPushToTalkPressed(true);
   }
   function onKeyUp(ev) {
     if (ev.key?.toLowerCase() !== 'v') return;
-    if (state.connected && state.inputMode === 'PTT') {
-      setPushToTalkPressed(false);
-    }
+    if (state.connected && state.inputMode === 'PTT') setPushToTalkPressed(false);
   }
-
   if (typeof window !== 'undefined') {
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
@@ -749,6 +1013,7 @@ export function createRpgPartyVoiceV21({
 
   function getState() {
     return {
+      version: RPG_VOICE_WEBRTC_VERSION,
       citizenId: state.citizenId,
       partyCode: state.partyCode,
       inviteOnly: state.inviteOnly,
@@ -757,6 +1022,8 @@ export function createRpgPartyVoiceV21({
       seatCount: state.connected ? state.peers.size + 1 : 0,
       connected: state.connected,
       micMuted: state.micMuted,
+      cameraEnabled: state.cameraEnabled,
+      soundMuted: state.soundMuted,
       inputMode: state.inputMode,
       pttPressed: state.pttPressed,
       forceRelayIpShield: state.forceRelayIpShield,
@@ -765,6 +1032,7 @@ export function createRpgPartyVoiceV21({
       opusKbps: state.opusKbps,
       connectionQuality: state.connectionQuality,
       recordingEnabled: VOICE_RECORDING_ENABLED,
+      serverRecording: SERVER_RECORDING_ENABLED,
       localSpeaking: state.localSpeaking,
       localLevel: state.localLevel,
       blockedCitizens: Array.from(state.blockedCitizens),
@@ -775,6 +1043,9 @@ export function createRpgPartyVoiceV21({
         speaking: p.speaking,
         level: p.level,
         connectionState: p.connectionState,
+        iceConnectionState: p.iceConnectionState,
+        hasRemoteAudio: Boolean(p.remoteStream?.getAudioTracks().length),
+        hasRemoteVideo: Boolean(p.remoteStream?.getVideoTracks().length),
       })),
       callMetadataLog: state.callMetadataLog.slice(-10),
     };
@@ -784,6 +1055,9 @@ export function createRpgPartyVoiceV21({
     joinParty,
     leaveParty,
     setMicMuted,
+    setCameraEnabled,
+    enableVideoTrack,
+    setSoundMuted,
     setInputMode,
     setPushToTalkPressed,
     setForceRelay,
@@ -794,6 +1068,8 @@ export function createRpgPartyVoiceV21({
     kickPeer,
     syncBlockedCitizens,
     handleWeakOrDroppedConnection,
+    getPeerStats,
+    getLocalStream: () => state.localStream,
     getState,
     dispose: () => {
       state.disposed = true;
@@ -804,4 +1080,15 @@ export function createRpgPartyVoiceV21({
       leaveParty('DISPOSED').catch(() => {});
     },
   };
+}
+
+if (typeof window !== 'undefined') {
+  window.PROVADIA_RPG_VOICE_V21 = Object.freeze({
+    version: RPG_VOICE_WEBRTC_VERSION,
+    MAX_PARTY_VOICE_SEATS,
+    VOICE_RECORDING_ENABLED,
+    CAMEO_VIDEO_CONSTRAINTS,
+    applyOpusBitrateSdp,
+    createRpgPartyVoiceV21,
+  });
 }

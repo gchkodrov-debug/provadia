@@ -309,7 +309,7 @@
       await hud.activateInstrument(qActivate, { progress: qProg });
     }
 
-    // Mount File 275 (v21.0) Inline Embedded District Comms Drawer (stay inside WA13 Home while chatting!)
+    // Mount File 275 / File 288 (v21.1) Inline Embedded District Comms Drawer (stay inside WA13 Home while chatting; 0 auto-start audio/cam!)
     (function mountInlineDistrictCommsDrawer() {
       const apiBase = apiParam ? apiParam.replace(/\/+$/, '') : (window.location.hostname === 'provadiacoin.com' ? 'https://api.provadiacoin.com' : '');
       const toggleBtn = document.createElement('button');
@@ -330,7 +330,7 @@
             <button type="button" id="prv-inline-comms-close" style="background:none;border:1px solid rgba(255,255,255,0.25);color:#eef6ff;border-radius:6px;padding:1px 6px;cursor:pointer;font-size:11px;">x</button>
           </div>
         </div>
-        <div style="font-size:10px;color:#9db6d1;">25m Proximity Text · Party Rune · Zero Voice Recording · 30-day text retention notice.</div>
+        <div style="font-size:10px;color:#9db6d1;">25m Proximity Text · Party Rune · Live Voice &amp; 18+ Video in Full Hub · Zero Recording · 30-day text retention notice.</div>
         <div id="prv-inline-comms-feed" style="max-height:145px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding:6px;border-radius:8px;background:rgba(3,8,16,0.85);border:1px solid rgba(84,236,255,0.18);font-size:11px;">
           <div style="color:#9db6d1;">Connected to WA13 Sanctuary district channel.</div>
         </div>

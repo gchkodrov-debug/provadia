@@ -48,8 +48,8 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
   {
     id: 'rpg_comms',
     shortLabel: 'In-World RPG Comms',
-    title: 'PROVADIA In-World RPG Communications (Text · Voice · Gated Video)',
-    holds: '25m Proximity Bubbles · Friend Whispers · 2-4 Party Voice · Hard-Gated Video · Zero Recording',
+    title: 'PROVADIA In-World RPG Communications (Text · Live Voice · Live 18+ Video)',
+    holds: '25m Proximity Bubbles · Friend Whispers · 2-4 Party Live Voice & 18+ Video · Citizen Controls · Zero Recording',
     href: '/rpg_comms.html',
     tier: 'CITIZEN',
     group: 'CITIZEN',

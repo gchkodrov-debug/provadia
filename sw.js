@@ -1,5 +1,5 @@
-/* PROVADIA PWA Service Worker (v22.0 · File 287: The Light Layer + File 285 Unlocked Mint + File 275 Comms) — Network-first; never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v22-0';
+/* PROVADIA PWA Service Worker (v22.1 · File 288: Comms All-On v21.1 + File 287 Light Layer + File 285 Unlocked Mint) — Network-first; never precaches heavy master GLBs/MP4s */
+const CACHE_NAME = 'provadia-shell-v22-1';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
