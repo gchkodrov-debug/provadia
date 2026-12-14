@@ -54,10 +54,10 @@
   .title { font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold); }
   .sub { font-size: 9px; color: var(--muted); }
   .bar-group { pointer-events: auto; display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
-  button.btn { background: rgba(7,18,28,0.94); border: 1px solid rgba(240,201,117,0.45); color: var(--ink); padding: 4px 8px; font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
-  button.btn:hover, button.btn:focus-visible { border-color: var(--cyan); color: var(--cyan); outline: 1px solid var(--cyan); }
-  button.btn.active { border-color: #fff0c2; background: #f0c975; color: #07131e; font-weight: 700; }
-  button.btn.gold { border-color: rgba(240,201,117,0.78); color: var(--gold); }
+  button.btn, a.btn { display: inline-flex; align-items: center; background: rgba(7,18,28,0.94); border: 1px solid rgba(240,201,117,0.45); color: var(--ink); padding: 4px 8px; font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; text-decoration: none; }
+  button.btn:hover, button.btn:focus-visible, a.btn:hover, a.btn:focus-visible { border-color: var(--cyan); color: var(--cyan); outline: 1px solid var(--cyan); }
+  button.btn.active, a.btn.active { border-color: #fff0c2; background: #f0c975; color: #07131e; font-weight: 700; }
+  button.btn.gold, a.btn.gold { border-color: rgba(240,201,117,0.78); color: var(--gold); }
 
   aside.drawer { position: fixed; top: 54px; bottom: 48px; right: 8px; width: min(420px, calc(100vw - 16px)); background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(14px); z-index: 35; display: none; flex-direction: column; overflow: hidden; }
   aside.drawer.open { display: flex; }
