@@ -36,10 +36,28 @@ export function makePlaqueTexture(title, subtitle, accentHex = '#54ecff', bgHex 
   ctx.fillStyle = accentHex;
   ctx.font = 'bold 26px Georgia, serif';
   ctx.textAlign = 'center';
-  ctx.fillText(String(title || '').slice(0, 34), 256, 78);
+  ctx.fillText(String(title || ''), 256, 78, 464);
   ctx.fillStyle = '#e8f5ff';
   ctx.font = '600 18px system-ui, sans-serif';
-  ctx.fillText(String(subtitle || '').slice(0, 48), 256, 128);
+  ctx.fillText(String(subtitle || ''), 256, 128, 464);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeSunsetSkyTexture(topHex = '#101d38', midHex = '#3a2c44', horizonHex = '#d98a4e') {
+  const cv = document.createElement('canvas');
+  cv.width = 64;
+  cv.height = 512;
+  const ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0.0, topHex);
+  g.addColorStop(0.38, midHex);
+  g.addColorStop(0.62, horizonHex);
+  g.addColorStop(0.74, '#f0b86e');
+  g.addColorStop(1.0, '#122236');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 512);
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -82,10 +100,21 @@ export function createLivingWorld3D({
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(pal.sky);
-  scene.fog = new THREE.FogExp2(pal.fog, 0.0115);
+  scene.fog = new THREE.FogExp2(pal.fog, 0.0055);
 
-  const camera = new THREE.PerspectiveCamera(48, (canvas.clientWidth || window.innerWidth) / Math.max(1, canvas.clientHeight || window.innerHeight), 0.2, 260);
-  camera.position.set(0, 12.5, 36.5);
+  // Luminous Atlantis Sunset Sky Dome + Surrounding Ocean Moat (matches W15 Craftsmanship Bar!)
+  const skyDomeMat = new THREE.MeshBasicMaterial({ map: makeSunsetSkyTexture('#0c1c36', '#2e2948', '#cf7d46'), side: THREE.BackSide, depthWrite: false, fog: false });
+  const skyDome = new THREE.Mesh(new THREE.SphereGeometry(175, 32, 24), skyDomeMat);
+  scene.add(skyDome);
+
+  const seaMat = new THREE.MeshStandardMaterial({ color: 0x15354f, roughness: 0.22, metalness: 0.65, emissive: 0x0a1e30, emissiveIntensity: 0.35 });
+  const seaPlane = new THREE.Mesh(new THREE.CylinderGeometry(165, 165, 0.4, 48), seaMat);
+  seaPlane.position.y = -1.65;
+  scene.add(seaPlane);
+
+  const camera = new THREE.PerspectiveCamera(46, (canvas.clientWidth || window.innerWidth) / Math.max(1, canvas.clientHeight || window.innerHeight), 0.2, 320);
+  // Elevated heroic 3/4 amphitheater angle showing Centerpiece + Monolith Ring + Solnik + Mayor + Portal Arch unobstructed!
+  camera.position.set(17.5, 16.5, 22.8);
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
@@ -93,13 +122,13 @@ export function createLivingWorld3D({
   controls.maxPolarAngle = Math.PI * 0.485;
   controls.minDistance = 6;
   controls.maxDistance = 68;
-  controls.target.set(0, 4.2, 0);
+  controls.target.set(0, 4.4, 0);
 
-  // Lighting (4 Time-of-Day presets)
-  const hemi = new THREE.HemisphereLight(0xd9eeff, 0x162230, 0.95);
+  // Lighting (Atlantis Golden-Hour Sunset default + 4 Time-of-Day presets)
+  const hemi = new THREE.HemisphereLight(0xffe6c4, 0x243448, 1.45);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffe7bd, 1.85);
-  sun.position.set(22, 34, 24);
+  const sun = new THREE.DirectionalLight(0xffdca3, 2.65);
+  sun.position.set(26, 36, 22);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.near = 2;
@@ -109,11 +138,14 @@ export function createLivingWorld3D({
   sun.shadow.camera.top = 38;
   sun.shadow.camera.bottom = -38;
   scene.add(sun);
-  const rimLight = new THREE.PointLight(pal.accent, 2.2, 56, 1.4);
-  rimLight.position.set(0, 11, 0);
+  const fillLight = new THREE.DirectionalLight(0x88ccff, 1.05);
+  fillLight.position.set(-24, 18, -18);
+  scene.add(fillLight);
+  const rimLight = new THREE.PointLight(pal.accent, 2.8, 65, 1.3);
+  rimLight.position.set(0, 12, 0);
   scene.add(rimLight);
-  const goldLight = new THREE.PointLight(pal.gold, 1.7, 46, 1.5);
-  goldLight.position.set(-14, 9, 14);
+  const goldLight = new THREE.PointLight(pal.gold, 2.4, 54, 1.4);
+  goldLight.position.set(-14, 10, 14);
   scene.add(goldLight);
 
   const clickables = [];
@@ -163,28 +195,28 @@ export function createLivingWorld3D({
     scene.add(orb);
   }
 
-  // LAYER 1: MONUMENTAL SOUTH ENTRANCE PORTAL ARCHWAY (z = +25.5)
+  // LAYER 1: MONUMENTAL SOUTH ENTRANCE PORTAL ARCHWAY (z = +26.8, clean sightlines)
   const portalGroup = new THREE.Group();
-  portalGroup.position.set(0, 0, 25.2);
-  const pLeft = new THREE.Mesh(new THREE.BoxGeometry(1.7, 9.6, 1.9), bronzeMat);
-  pLeft.position.set(-4.6, 4.8, 0);
+  portalGroup.position.set(0, 0, 26.8);
+  const pLeft = new THREE.Mesh(new THREE.BoxGeometry(1.5, 8.2, 1.6), bronzeMat);
+  pLeft.position.set(-4.6, 4.1, 0);
   pLeft.castShadow = true;
   portalGroup.add(pLeft);
   const pRight = pLeft.clone();
   pRight.position.x = 4.6;
   portalGroup.add(pRight);
-  const pLintel = new THREE.Mesh(new THREE.BoxGeometry(12.2, 1.45, 2.3), bronzeMat);
-  pLintel.position.set(0, 9.9, 0);
+  const pLintel = new THREE.Mesh(new THREE.BoxGeometry(11.6, 1.15, 1.9), bronzeMat);
+  pLintel.position.set(0, 8.55, 0);
   pLintel.castShadow = true;
   portalGroup.add(pLintel);
-  const pRing = new THREE.Mesh(new THREE.TorusGeometry(3.85, 0.18, 14, 48), accentMat);
-  pRing.position.set(0, 5.1, 0);
+  const pRing = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.16, 14, 48), accentMat);
+  pRing.position.set(0, 4.4, 0);
   portalGroup.add(pRing);
   animatedRings.push({ mesh: pRing, axis: 'z', speed: 0.42 });
 
-  const plaqueTex = makePlaqueTexture(portalInscription || `${worldCode} · ${worldName}`, 'LAYER 1 ENTRANCE PORTAL · CLICK TO NAVIGATE', `#${new THREE.Color(pal.gold).getHexString()}`);
-  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 2.4), new THREE.MeshBasicMaterial({ map: plaqueTex, side: THREE.DoubleSide }));
-  plaque.position.set(0, 11.55, 0);
+  const plaqueTex = makePlaqueTexture(portalInscription || `${worldCode} · ${worldName}`, 'LAYER 1 ENTRANCE PORTAL · CLICK TO RETURN TO ATLANTIS', `#${new THREE.Color(pal.gold).getHexString()}`);
+  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 2.2), new THREE.MeshBasicMaterial({ map: plaqueTex, side: THREE.DoubleSide }));
+  plaque.position.set(0, 10.1, 0);
   portalGroup.add(plaque);
   const portalHit = new THREE.Mesh(new THREE.BoxGeometry(10.5, 11.5, 3.0), new THREE.MeshBasicMaterial({ visible: false }));
   portalHit.position.set(0, 5.8, 0);
@@ -389,16 +421,16 @@ export function createLivingWorld3D({
   function setSurferPhase(phase) {
     surferPhase = String(phase || 'PRESENT').toUpperCase();
     if (surferPhase === 'PRESENT' || surferPhase === 'REASSEMBLE') {
-      camera.position.set(0, 12.5, 36.5);
-      controls.target.set(0, 4.2, 0);
+      camera.position.set(17.5, 16.5, 22.8);
+      controls.target.set(0, 4.4, 0);
     } else if (surferPhase === 'SEPARATE') {
-      camera.position.set(16, 15.5, 24);
-      controls.target.set(0, 6.2, 0);
+      camera.position.set(-16.5, 16.0, 21.5);
+      controls.target.set(0, 5.8, 0);
     } else if (surferPhase === 'EXPLAIN') {
-      camera.position.set(9.5, 6.2, 16.5);
+      camera.position.set(10.5, 6.2, 16.5);
       controls.target.set(5.4, 2.0, 9.8);
     } else if (surferPhase === 'OPERATE') {
-      camera.position.set(-14, 11.5, 22);
+      camera.position.set(-14, 11.5, 21);
       controls.target.set(0, 4.5, -2);
     }
   }
@@ -406,37 +438,41 @@ export function createLivingWorld3D({
   function setTimeOfDay(tod) {
     const t = String(tod || 'SUNSET').toUpperCase();
     if (t === 'DAYLIGHT') {
-      scene.background.setHex(0x11253a);
-      scene.fog.color.setHex(0x11253a);
-      sun.color.setHex(0xfff5de);
-      sun.intensity = 2.25;
-      hemi.intensity = 1.2;
+      skyDomeMat.map = makeSunsetSkyTexture('#1e4f8c', '#4f8dc2', '#c8e4f5');
+      skyDomeMat.needsUpdate = true;
+      scene.fog.color.setHex(0x2d5a82);
+      sun.color.setHex(0xfff8e6);
+      sun.intensity = 2.8;
+      hemi.intensity = 1.65;
     } else if (t === 'SUNRISE') {
-      scene.background.setHex(0x1c182a);
-      scene.fog.color.setHex(0x1c182a);
-      sun.color.setHex(0xffb574);
-      sun.intensity = 1.9;
-      hemi.intensity = 0.95;
+      skyDomeMat.map = makeSunsetSkyTexture('#1a1b3d', '#6e3b5c', '#f5a86b');
+      skyDomeMat.needsUpdate = true;
+      scene.fog.color.setHex(0x2c2038);
+      sun.color.setHex(0xffc285);
+      sun.intensity = 2.4;
+      hemi.intensity = 1.3;
     } else if (t === 'NIGHT') {
-      scene.background.setHex(0x03070e);
-      scene.fog.color.setHex(0x03070e);
-      sun.color.setHex(0x6da8e8);
-      sun.intensity = 0.9;
-      hemi.intensity = 0.65;
+      skyDomeMat.map = makeSunsetSkyTexture('#03060f', '#0a1428', '#172947');
+      skyDomeMat.needsUpdate = true;
+      scene.fog.color.setHex(0x050a14);
+      sun.color.setHex(0x7eb6f2);
+      sun.intensity = 1.1;
+      hemi.intensity = 0.85;
     } else {
-      scene.background.setHex(pal.sky);
+      skyDomeMat.map = makeSunsetSkyTexture('#0c1c36', '#2e2948', '#cf7d46');
+      skyDomeMat.needsUpdate = true;
       scene.fog.color.setHex(pal.fog);
-      sun.color.setHex(0xffe0aa);
-      sun.intensity = 1.85;
-      hemi.intensity = 0.95;
+      sun.color.setHex(0xffdca3);
+      sun.intensity = 2.65;
+      hemi.intensity = 1.45;
     }
   }
 
   function setCameraPreset(preset) {
-    if (preset === 'PORTAL') { camera.position.set(0, 8.2, 41.0); controls.target.set(0, 5.4, 14.0); }
-    else if (preset === 'CENTERPIECE') { camera.position.set(0, 8.5, 16.5); controls.target.set(0, 4.9, 0); }
-    else if (preset === 'SOLNIK') { camera.position.set(8.8, 4.5, 15.8); controls.target.set(5.4, 2.1, 9.8); }
-    else { camera.position.set(0, 13.5, 36.5); controls.target.set(0, 4.5, 0); }
+    if (preset === 'PORTAL') { camera.position.set(11.5, 9.5, 39.5); controls.target.set(0, 5.2, 22.0); }
+    else if (preset === 'CENTERPIECE') { camera.position.set(9.5, 8.5, 14.5); controls.target.set(0, 4.9, 0); }
+    else if (preset === 'SOLNIK') { camera.position.set(9.2, 4.5, 15.8); controls.target.set(5.4, 2.1, 9.8); }
+    else { camera.position.set(17.5, 16.5, 22.8); controls.target.set(0, 4.4, 0); }
   }
 
   function handleResize() {

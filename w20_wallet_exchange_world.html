@@ -272,7 +272,7 @@
       try {
         const res = await fetch('https://api.provadiacoin.com/api/payment-law/evaluate', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ category, paymentRail: rail, amountUsd: 100 }),
+          body: JSON.stringify({ itemCategory: category, paymentMethod: rail.toLowerCase(), amountUsd: 100 }),
         }).then((r) => r.ok ? r.json() : null).catch(() => null);
         if (res && typeof res.allowed === 'boolean') {
           allowed = res.allowed;

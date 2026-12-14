@@ -246,7 +246,7 @@
       const objectId = document.getElementById('w18ItemId').value;
       const store = getLocalHomes();
       if (!Array.isArray(store[residenceKey])) store[residenceKey] = [];
-      const entry = { objectId, placedAt: new Date().toISOString(), position: [store[residenceKey].length * 1.4, 0, 0] };
+      const entry = { objectId, placedAt: new Date().toISOString(), position: { x: Number((store[residenceKey].length * 1.4).toFixed(2)), y: 0, z: 0 } };
       store[residenceKey].push(entry);
       try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {}
 
@@ -254,7 +254,7 @@
       try {
         const res = await fetch('https://api.provadiacoin.com/api/citizen/home/place', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ citizenId: 'citizen_w18_visitor', residenceKey, homeKey: residenceKey, objectId, label: objectId, position: entry.position }),
+          body: JSON.stringify({ citizenId: 'citizen_w18_visitor', residenceKey, homeKey: residenceKey, objectId, label: objectId, position: entry.position, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 } }),
         }).then((r) => r.ok ? r.json() : null).catch(() => null);
         if (res && res.ok) syncMode = 'Live VPS + Local Checksummed Ledger';
       } catch {}
