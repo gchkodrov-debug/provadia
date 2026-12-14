@@ -283,7 +283,9 @@ export function mountKarpathyComputerExhibitsV26(hostEl) {
     if (!k2State.ready) return null;
     for (let i = 0; i < n; i++) {
       if (k2State.kind === 'DP') {
-        k2State.agent.learn();
+        // Call evaluatePolicy() + updatePolicy() directly (avoids upstream 2015 reinforcejs `self` typo inside DPAgent.learn)
+        k2State.agent.evaluatePolicy();
+        k2State.agent.updatePolicy();
       } else if (k2State.kind === 'TD') {
         const a = k2State.agent.act(k2State.curState);
         const nxt = k2State.env.sampleNextState(k2State.curState, a);

@@ -384,8 +384,8 @@
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <span class="pill green">ZERO karpathy/llm-council CODE COPIED</span>
             <span class="pill gold">CASUAL REJECTED (0 CALLS): ${c.unitChecks?.casualRejectedWithZeroCalls ? 'PASS' : 'FAIL'}</span>
-            <span class="pill">DETERMINISTIC 9-CALL RUN: ${det.callsMade}/${det.maxCallsBudget} ($${det.spendUsd})</span>
-            <span class="pill ${live.ok ? 'green' : 'gold'}">LIVE VPS MESH RUN: ${live.ok ? `PASS (${live.callsMade} calls, $${live.spendUsd})` : (live.error || 'RECORDED')}</span>
+            <span class="pill">DETERMINISTIC 9-CALL RUN: ${det.callsMade}/${det.maxCallsBudget} ($${Number(det.spendUsd || 0).toFixed(2)})</span>
+            <span class="pill ${live.ok ? 'green' : 'gold'}">LIVE VPS MESH RUN: ${live.ok ? `PASS (${live.callsMade} calls, $${Number(live.spendUsd || 0).toFixed(2)})` : (live.error || 'RECORDED')}</span>
           </div>
           <p style="margin-bottom:8px;"><strong>Chairman Synthesis (ARCHITECTURE_GATE):</strong> ${det.chairmanRuling || ''}</p>
           <p style="color:#ffdf9c;font-size:12px;"><strong>Explicit Unresolved Dissent Named:</strong> ${(det.unresolvedDissent || []).join(' · ')}</p>

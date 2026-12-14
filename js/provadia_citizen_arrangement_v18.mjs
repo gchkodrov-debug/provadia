@@ -574,7 +574,7 @@ export function initCitizenArrangementV18(opts = {}) {
       if (raw) loaded = JSON.parse(raw);
     } catch (_) {}
 
-    if (!loaded) {
+    if (!loaded && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
       try {
         const res = await fetch(arrangementApiUrl(`?citizenId=${encodeURIComponent(state.citizenId)}&screen=${encodeURIComponent(state.screenId)}`), {
           cache: 'no-cache',
