@@ -629,7 +629,7 @@ export function createHaE01SpaceshipInterface({
   const holoTitle = overlay.querySelector('#ha-holo-title');
   const holoBody = overlay.querySelector('#ha-holo-body');
   const holoCloseBtn = overlay.querySelector('#ha-holo-close');
-  const voiceHiddenBtn = overlay.querySelector('#ha-solnik-voice-btn');
+  const voiceHiddenBtn = document.getElementById('ha-solnik-voice-btn');
 
   function emitSound(cue, meta = {}) {
     if (typeof hooks.onSoundCue === 'function') {
