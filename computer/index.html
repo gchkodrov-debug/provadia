@@ -411,6 +411,7 @@
             <button type="button" class="pc-btn is-emerald" id="btnVmSave">Save to Browser</button>
             <button type="button" class="pc-btn is-danger" id="btnVmReset">Reset Citizen Files</button>
             <button type="button" class="pc-btn" id="btnToggleSolnik">Solnik Advisory</button>
+            <a class="pc-btn is-gold" id="btnReturnAtlantis" href="/?stay=city&amp;enter=1" title="Flush citizen files and return directly to Atlantis Waterfront (CITY_01_ATLANTIS)">← Return to Atlantis Waterfront</a>
           </div>
         </div>
 
@@ -448,6 +449,18 @@
       </aside>
     </section>
 
+    <!-- FILE 322 EXHIBITS PAVILION (SOVEREIGN OFFLINE CLIENT-SIDE EXHIBITS; STRICTLY BEHIND FILE 194 SIGN-IN GATE & BELOW TERMINAL CONTROLS) -->
+    <section class="pc-card is-cyan" id="provadiaComputerExhibitsHost" data-exhibits-spec="FILE_322" data-exhibit-slots="3" hidden aria-label="PROVADIA Computer Exhibits (File 322)">
+      <div class="pc-toolbar">
+        <div>
+          <div class="pc-kicker" style="color:var(--cyan);">FILE 322 · COMPUTER EXHIBITS PAVILION (3 EXHIBITS)</div>
+          <div class="pc-note">Client-side exhibits inside your browser computer (0 server compute · Exhibits 2 &amp; 3 run offline in Airplane Mode · Exhibit 1 consent-gated).</div>
+        </div>
+        <span class="pc-pill is-gold" id="pcExhibitsCountBadge">LOADING EXHIBITS…</span>
+      </div>
+      <div id="provadiaExhibitsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;"></div>
+    </section>
+
     <footer class="pc-footer-bar">
       <span><strong>Open-Source Stack ($0.00):</strong> v86 (BSD-2-Clause) · xterm.js (MIT) · Alpine Linux x86 linux-virt (GPLv2) · CPython 3 (PSF) · Zero CheerpX proprietary runtime.</span>
       <span><strong>Airplane Mode Ready:</strong> Cut network + reload page → Linux boots offline &amp; /home/citizen survives in IndexedDB.</span>
@@ -469,6 +482,7 @@
       '/computer/vendor/xterm.css',
       '/computer/js/provadia_computer_vm_engine_v23.mjs',
       '/computer/js/provadia_computer_solnik_drawer_v23.mjs',
+      '/computer/js/provadia_computer_exhibits_v24.mjs',
       '/computer/assets/libv86.js',
       '/computer/assets/v86.wasm',
       '/computer/assets/seabios.bin',
@@ -597,6 +611,12 @@
       bootTextEl.textContent = 'Loading v86 WebAssembly CPU & Alpine x86 Linux image…';
 
       await mountSolnikDrawerOutsideWall();
+      try {
+        const exMod = await import('/computer/js/provadia_computer_exhibits_v24.mjs');
+        if (exMod && typeof exMod.mountFile322ExhibitsV24 === 'function') {
+          exMod.mountFile322ExhibitsV24(document.getElementById('provadiaComputerExhibitsHost'));
+        }
+      } catch (_) {}
 
       try {
         const vmMod = await import('/computer/js/provadia_computer_vm_engine_v23.mjs');
@@ -705,6 +725,26 @@
     document.getElementById('btnToggleSolnik')?.addEventListener('click', () => {
       const hidden = workspaceEl.classList.toggle('is-solnik-hidden');
       solnikHostEl.style.display = hidden ? 'none' : 'flex';
+    });
+
+    // Safe Return to Atlantis Waterfront (flushes IndexedDB first; prevents broken offline navigation in Airplane Mode)
+    document.getElementById('btnReturnAtlantis')?.addEventListener('click', async (ev) => {
+      if (navigator.onLine === false) {
+        ev.preventDefault();
+        statusLineEl.textContent = 'You are in Airplane Mode (offline). Reconnect to return to 3D Atlantis Waterfront — your /home/citizen files stay safe in IndexedDB.';
+        return;
+      }
+      ev.preventDefault();
+      try {
+        if (vmEngine && typeof vmEngine.syncPersistenceNow === 'function') {
+          await Promise.race([
+            vmEngine.syncPersistenceNow(),
+            new Promise((r) => setTimeout(r, 600)),
+          ]);
+        }
+      } catch (_) {}
+      const apiQ = new URLSearchParams(window.location.search).get('api');
+      window.location.href = apiQ ? `/?stay=city&enter=1&api=${encodeURIComponent(apiQ)}` : '/?stay=city&enter=1';
     });
 
     document.querySelectorAll('#starterChips .pc-chip').forEach((chip) => {

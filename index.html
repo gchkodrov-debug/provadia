@@ -113,7 +113,7 @@
 <div id="loading-banner">Loading 3D scene… (29-Institution Directory remains accessible now)</div>
 
 <section id="landing-veil" role="region" aria-label="PROVADIA Mechanical Cylinder Entrance">
-  <video id="main-bg-rings-video" data-master-src="/assets/main_page_bg_rings.mp4" poster="/assets/tiers/poster/main_page_bg_rings.jpg" muted loop playsinline preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;background:#03070f;"></video>
+  <video id="main-bg-rings-video" src="/assets/main_page_bg_rings.mp4" autoplay muted loop playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;background:#03070f;"></video>
   <div id="door-coin-canvas-host" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;"></div>
   <div id="coin-door-auth-sheet" role="dialog" aria-label="Coin Door Sign-In">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -135,9 +135,10 @@
     <img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Logo" width="24" height="24" style="border-radius:50%;border:1px solid rgba(240,201,117,0.75);object-fit:cover;flex-shrink:0;" />
     <span class="heart-dot" id="heart-dot"></span>
     <div>
-      <div class="title" id="hdr-title">PROVADIA · 01 ATLANTIS WATERFRONT (v19.0)</div>
+      <div class="title" id="hdr-title">PROVADIA · 01 ATLANTIS WATERFRONT (v24.0)</div>
       <div class="sub" id="hdr-sub">Saved City: CITY_01_ATLANTIS · Displayed: CITY_01_ATLANTIS · Preview Separate from Travel</div>
     </div>
+    <button class="btn gold" id="btn-hdr-resume-saved-city" type="button" style="display:none;border-color:#54ecff;color:#aef6ff;font-weight:700;" title="Switch 3D view to your saved citizen city without altering travel state">Resume Saved City</button>
   </div>
   <div class="bar-group" id="tod-bar" role="group" aria-label="Time of Day">
     <button class="btn tod" data-tod="SUNRISE" type="button">Sunrise</button>
@@ -155,9 +156,16 @@
     <button class="btn gold" id="btn-my-provadia-home" type="button" style="border-color:#ecc46a;color:#fff4d6;font-weight:800;">MY PROVADIA HOME</button>
     <a class="btn gold" id="btn-living-mint-wa03" href="/mint" style="text-decoration:none;border-color:#e8c474;color:#fff4cc;font-weight:800;">LIVING MINT (WA03)</a>
     <a class="btn gold" id="btn-rpg-comms-v21" href="/rpg_comms.html" style="text-decoration:none;border-color:#34d399;color:#a7f3d0;font-weight:700;">IN-WORLD COMMS</a>
+    <a class="btn gold" id="btn-browser-computer-v23" href="/computer/" style="text-decoration:none;border-color:#54ecff;color:#aef6ff;font-weight:800;" title="PROVADIA Browser Linux Computer · v86 BSD-2-Clause Alpine x86 + Python 3 + Offline Airplane Mode">BROWSER COMPUTER</a>
     <a class="btn" id="btn-crew-room-v21" href="/crew_room.html" style="text-decoration:none;border-color:#e8c474;color:#f8dea0;" title="Internal Gated Crew War Room">CREW WAR ROOM (INTERNAL)</a>
     <a class="btn gold" href="/nervous_system.html" style="text-decoration:none;border-color:#54ecff;color:#aef6ff;font-weight:700;">NERVOUS SYSTEM &amp; SCREENS</a>
     <a class="btn gold" href="/w13_social_universe.html" style="text-decoration:none;color:#f0c975;">W13 SOCIAL</a>
+    <a class="btn" href="/eye_of_eternity.html" style="text-decoration:none;color:#f0c975;">Eye of Eternity</a>
+    <a class="btn" href="/passport.html" style="text-decoration:none;color:#aef6ff;">Passport</a>
+    <a class="btn" href="/tools/" style="text-decoration:none;color:#5ceab8;">10 Free Tools</a>
+    <a class="btn" href="/living_map.html" style="text-decoration:none;color:#54ecff;">Living Map</a>
+    <a class="btn" href="/globe_film.html" style="text-decoration:none;color:#f0c975;">Globe Film</a>
+    <a class="btn" href="/house_panels.html" style="text-decoration:none;color:#ffd27e;">Telegram &amp; Support</a>
     <button class="btn gold" id="btn-invest-door" type="button" style="border-color:#5ceab8;font-weight:700;">INVEST DOOR · BUY PRV</button>
     <button class="btn gold" id="btn-surfer-living-tools" type="button" style="border-color:#54ecff;color:#aef6ff;font-weight:700;">29 LIVING TOOLS · SURFER</button>
     <button class="btn gold" id="btn-towns29" type="button">29 Walk-In Worlds</button>
@@ -204,6 +212,7 @@
 <nav class="dock">
   <div class="dock-bar">
     <button class="btn gold" id="btn-enter-guildhall" type="button">Enter City Interior</button>
+    <button class="btn gold" id="btn-dock-resume-saved-city" type="button" style="display:none;border-color:#54ecff;color:#aef6ff;font-weight:700;" title="View your saved citizen city without mutating travel state">Resume Saved City</button>
     <button class="btn gold" id="btn-board-tr01" type="button">Travel TR-01 → Aurelia</button>
     <button class="btn gold" id="btn-board-tr03" type="button">Travel TR-03 → Solnitsata</button>
     <button class="btn gold" id="btn-board-tr02" type="button" style="display:none;">Return TR-02 → Atlantis</button>
@@ -238,41 +247,20 @@ import { createOneLandWalkerV13 } from '/world/one_land_walker_v13.mjs';
 import { openSurferLivingToolModal, closeSurferLivingToolModal, SURFER_29_WORLDS_CANON } from '/world/provadia_surfer_recipe_player_v14.mjs';
 import { createAgentHudV15, getAuthenticatedPlayerId } from '/world/provadia_agent_hud_v15.mjs';
 import { WORLDS_29_FULL_V12, getWorldFullV12, GLOBAL_FLOWS_V12, REAL_COIN_CANON_V12 } from '/lib/provadia_29_worlds_full_contents_v12.mjs';
-import { getLightLayerManager } from '/js/provadia_light_layer_v22.mjs';
-import { createRoomLruStreamer } from '/js/provadia_room_lru_streamer_v22.mjs';
 window.WORLDS_29_FULL_V12 = WORLDS_29_FULL_V12;
 
-// File 287 (v22.0) — The Light Layer TierManager + Front-Door Video/Poster Policy (FULL untouched; LIGHT 720p; FEATHER static poster)
-const lightLayer = getLightLayerManager({ autoMountToggle: true, autoMonitor: true });
-lightLayer.loadManifest().catch(() => null);
-const mainBgRingsVideo = document.getElementById('main-bg-rings-video');
-lightLayer.applyToFrontDoorVideo(mainBgRingsVideo, {
-  masterUrl: '/assets/main_page_bg_rings.mp4',
-  posterUrl: '/assets/tiers/poster/main_page_bg_rings.jpg',
-});
-
+// Unified Atlantis Restoration (v24.0): Native full-fidelity rendering restored (antialias: true, PCFSoftShadowMap, full DPR <= 2, native master front-door video).
 const INIT = window.__INIT__;
 const loadStartMs = performance.now();
 const canvas = document.getElementById('view');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: lightLayer.currentTier !== 'FEATHER', powerPreference: 'high-performance', preserveDrawingBuffer: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lightLayer.getRenderConfig().maxDpr));
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = lightLayer.getRenderConfig().shadowsEnabled;
+renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-lightLayer.applyToRenderer(renderer);
-lightLayer.subscribe((snap) => {
-  lightLayer.applyToRenderer(renderer);
-  lightLayer.applyToFrontDoorVideo(mainBgRingsVideo, {
-    masterUrl: '/assets/main_page_bg_rings.mp4',
-    posterUrl: '/assets/tiers/poster/main_page_bg_rings.jpg',
-  });
-  if (window.PROVADIA_ROOM_LRU_STREAMER_V22 && typeof window.PROVADIA_ROOM_LRU_STREAMER_V22.setTier === 'function') {
-    window.PROVADIA_ROOM_LRU_STREAMER_V22.setTier(snap.currentTier);
-  }
-});
 
 const gl = renderer.getContext();
 const dbg = gl.getExtension('WEBGL_debug_renderer_info');
@@ -333,9 +321,6 @@ const cityInteriors = {
 };
 let activeInteriorCityId = 'CITY_01_ATLANTIS';
 const gltfLoader = new GLTFLoader();
-lightLayer.configureTieredGltfLoader(gltfLoader, renderer).catch(() => null);
-const roomLruStreamer = createRoomLruStreamer({ THREE, tier: lightLayer.currentTier, loader: gltfLoader });
-window.PROVADIA_ROOM_LRU_STREAMER_V22 = roomLruStreamer;
 
 const agentHudV15 = createAgentHudV15();
 function setSanctuaryMute(muted) {
@@ -352,12 +337,14 @@ function setSanctuaryMute(muted) {
   }
 }
 
+const DEFAULT_ENTRANCE_CITY_ID = 'CITY_01_ATLANTIS';
 const state = {
   ready: false,
   coldLoadMs: null,
   activeCitizenId: getAuthenticatedPlayerId(),
   citizen: null,
   displayedCityId: 'CITY_01_ATLANTIS',
+  lastExteriorCityId: 'CITY_01_ATLANTIS',
   displayedTownCode: null,
   timeOfDay: 'SUNSET',
   cameraPreset: 'HARBOR_OVERVIEW',
@@ -549,12 +536,21 @@ async function enterTown(worldCode) {
 }
 
 async function showCityRegion(cityId) {
+  const normalizedCityId = (cityId === 'CITY_02_AURELIA' || cityId === 'CITY_03_SOLNITSATA')
+    ? cityId
+    : DEFAULT_ENTRANCE_CITY_ID;
+  if (normalizedCityId !== 'CITY_01_ATLANTIS' && oneLandWalker && oneLandWalker.isWalking()) {
+    oneLandWalker.exitWalkMode();
+  }
   hideAllWorlds();
   state.displayedTownCode = null;
-  state.displayedCityId = cityId;
-  atmosphere.setCityAtmosphereMode(cityId === 'CITY_03_SOLNITSATA' ? 'CITY_02_AURELIA' : cityId);
+  state.displayedCityId = normalizedCityId;
+  state.lastExteriorCityId = normalizedCityId;
+  window.PROVADIA_ACTIVE_CITY_ID = normalizedCityId;
+  if (document.body) document.body.dataset.activeCity = normalizedCityId;
+  atmosphere.setCityAtmosphereMode(normalizedCityId === 'CITY_03_SOLNITSATA' ? 'CITY_02_AURELIA' : normalizedCityId);
 
-  if (cityId === 'CITY_02_AURELIA') {
+  if (normalizedCityId === 'CITY_02_AURELIA') {
     if (!aureliaWorld) {
       aureliaWorld = buildAureliaGoldenCapital(THREE, mats);
       const aurHolo = holoScreens.createScreen({ kind: 'BLOCKCHAIN', title: 'AURELIA CHAIN FACILITY (W19/W20)', width: 10, height: 5.6, pedestal: true });
@@ -565,7 +561,7 @@ async function showCityRegion(cityId) {
     }
     aureliaWorld.group.visible = true;
     setCameraPreset('AURELIA_HARBOR', true);
-  } else if (cityId === 'CITY_03_SOLNITSATA') {
+  } else if (normalizedCityId === 'CITY_03_SOLNITSATA') {
     if (!solnitsataWorld) {
       solnitsataWorld = buildSolnitsataBirthplace(THREE, mats);
       const solHolo = holoScreens.createScreen({ kind: 'BLOCKCHAIN', title: 'SOLNITSATA ARCHIVE CHAIN FACILITY (W08)', width: 10, height: 5.6, pedestal: true });
@@ -585,9 +581,24 @@ async function showCityRegion(cityId) {
   refreshHolographicScreens();
 }
 
+const CITY_SHORT_NAMES = {
+  CITY_01_ATLANTIS: 'Atlantis',
+  CITY_02_AURELIA: 'Aurelia',
+  CITY_03_SOLNITSATA: 'Solnitsata',
+};
+
+async function resumeSavedCity() {
+  const savedCity = (state.citizen && state.citizen.currentCityId) || DEFAULT_ENTRANCE_CITY_ID;
+  if (state.inInterior) {
+    if (activeWalkInHouse) await exitWorldWalkIn();
+    else await exitGuildhallInterior();
+  }
+  await showCityRegion(savedCity);
+}
+
 function updateHeaderUi() {
   const c = state.citizen;
-  const savedCity = c ? c.currentCityId : 'CITY_01_ATLANTIS';
+  const savedCity = (c && c.currentCityId) || DEFAULT_ENTRANCE_CITY_ID;
   const labels = {
     CITY_01_ATLANTIS: '01 ATLANTIS · WATERFRONT DISTRICT',
     CITY_02_AURELIA: '02 AURELIA · GOLDEN CAPITAL OF COMMERCE',
@@ -609,6 +620,19 @@ function updateHeaderUi() {
   if (!state.inInterior) {
     document.getElementById('btn-enter-guildhall').textContent = intBtns[state.displayedCityId] || 'Return to Atlantis Waterfront';
   }
+  const showResume = Boolean(savedCity && savedCity !== state.displayedCityId);
+  const resumeLabel = `Resume Saved City: ${CITY_SHORT_NAMES[savedCity] || savedCity}`;
+  const hdrResumeBtn = document.getElementById('btn-hdr-resume-saved-city');
+  const dockResumeBtn = document.getElementById('btn-dock-resume-saved-city');
+  if (hdrResumeBtn) {
+    hdrResumeBtn.style.display = showResume ? '' : 'none';
+    hdrResumeBtn.textContent = resumeLabel;
+  }
+  if (dockResumeBtn) {
+    dockResumeBtn.style.display = showResume ? '' : 'none';
+    dockResumeBtn.textContent = resumeLabel;
+  }
+  // Real inter-city travel buttons stay gated on savedCity (matching /api/transport/depart origin check)
   document.getElementById('btn-board-tr01').style.display = savedCity === 'CITY_01_ATLANTIS' ? '' : 'none';
   document.getElementById('btn-board-tr03').style.display = savedCity === 'CITY_01_ATLANTIS' ? '' : 'none';
   document.getElementById('btn-board-tr02').style.display = savedCity === 'CITY_02_AURELIA' ? '' : 'none';
@@ -617,7 +641,7 @@ function updateHeaderUi() {
   document.getElementById('btn-board-tr06').style.display = savedCity === 'CITY_03_SOLNITSATA' ? '' : 'none';
 }
 
-async function syncCitizenFromServer() {
+async function syncCitizenFromServer({ syncViewToSavedCity = false } = {}) {
   try {
     state.activeCitizenId = getAuthenticatedPlayerId();
     const citRes = await fetch(`/api/citizen?citizenId=${encodeURIComponent(state.activeCitizenId)}`).catch(() => null);
@@ -630,8 +654,19 @@ async function syncCitizenFromServer() {
       const dot = document.getElementById('heart-dot');
       if (dot && lh) dot.classList.toggle('active', lh.state === 'ACTIVE_RESONANCE');
     }
-    const targetCity = (state.citizen && state.citizen.currentCityId) || state.displayedCityId || 'CITY_01_ATLANTIS';
-    await showCityRegion(targetCity);
+    if (syncViewToSavedCity) {
+      const targetCity = (state.citizen && state.citizen.currentCityId) || DEFAULT_ENTRANCE_CITY_ID;
+      await showCityRegion(targetCity);
+    } else {
+      // Unified Atlantis Restoration invariant: default entrance & /?door=invest NEVER hijack CITY_01_ATLANTIS
+      if (!state.displayedCityId) {
+        await showCityRegion(DEFAULT_ENTRANCE_CITY_ID);
+      } else {
+        window.PROVADIA_ACTIVE_CITY_ID = state.displayedCityId;
+        if (document.body) document.body.dataset.activeCity = state.displayedCityId;
+        updateHeaderUi();
+      }
+    }
   } catch (_) {
     // Non-fatal: arrival reload or transient abort must never surface an uncaught pageerror
   }
@@ -699,7 +734,19 @@ async function exitGuildhallInterior() {
 
 // Real Inter-City Travel via ordinary UI controls (TR-01..TR-06 across Atlantis, Aurelia & Solnitsata + On-Chain Event!)
 async function executeRealTravel(routeId) {
-  if (state.inInterior) await exitGuildhallInterior();
+  if (state.inInterior) {
+    if (activeWalkInHouse) {
+      activeWalkInHouse.group.visible = false;
+      activeWalkInHouse = null;
+      activeWalkInCode = null;
+      state.inInterior = false;
+      setSanctuaryMute(false);
+      state.displayedTownCode = null;
+      document.getElementById('interior-hud').classList.remove('open');
+    } else {
+      await exitGuildhallInterior();
+    }
+  }
   state.namedCitizenBoardingLog.push({ citizen: 'Nadia Maris', routeId, phase: 'BOARDING_PASSENGER', ts: new Date().toISOString() });
   if (routeId === 'TR-01') living.triggerAtlantisFerryVoyage();
   const dep = await fetch('/api/transport/depart', {
@@ -762,18 +809,24 @@ async function openTravelAndPortBoards() {
   ]);
   state.citizen = c;
   dKicker.textContent = 'INTER-CITY ROUTES & CLOSED-BROWSER SYNCED PORT BOARDS';
-  dTitle.textContent = 'Real Travel (Atlantis ↔ Aurelia) & Port Timetables';
+  dTitle.textContent = 'Real Travel (Atlantis ↔ Aurelia ↔ Solnitsata) & Port Timetables';
   const atlBoard = fw.portBoards?.CITY_01_ATLANTIS;
   const aurBoard = fw.portBoards?.CITY_02_AURELIA;
+  const resumeDiff = Boolean(c.currentCityId && c.currentCityId !== state.displayedCityId);
   dBody.innerHTML = `
     <div class="box"><div class="box-t"><span>Synced Port Departure Boards (Worker Event)</span><span class="badge ${fw.stale ? 'HOLD' : 'LIVE'}">${fw.stale ? 'STALE' : 'SYNCED'}</span></div>
       <div><strong>Atlantis East Harbor (ATL_GATE_EAST):</strong> ${atlBoard ? `${atlBoard.departureTime} · Event ${atlBoard.eventId} (${atlBoard.revisionId || atlBoard.revision})` : 'No timetable tick yet'}</div>
       <div><strong>Aurelia West Harbor (AUR_GATE_WEST):</strong> ${aurBoard ? `${aurBoard.departureTime} · Event ${aurBoard.eventId} (${aurBoard.revisionId || aurBoard.revision})` : 'No timetable tick yet'}</div>
     </div>
     <div class="box"><div class="box-t"><span>Active &amp; Planned Routes</span><span class="badge LIVE">SAVED CITY: ${c.currentCityId}</span></div>
-      <div class="row">
-        <button class="btn gold" id="tr-go-aur" type="button" ${c.currentCityId!=='CITY_01_ATLANTIS'?'disabled':''}>Depart TR-01: ATL_GATE_EAST → Aurelia</button>
-        <button class="btn gold" id="tr-go-atl" type="button" ${c.currentCityId!=='CITY_02_AURELIA'?'disabled':''}>Return TR-02: AUR_GATE_WEST → Atlantis</button>
+      ${resumeDiff ? `<div class="row" style="margin-bottom:6px;"><button class="btn gold" id="tr-resume-saved" type="button" style="border-color:#54ecff;color:#aef6ff;">Resume Saved City: ${CITY_SHORT_NAMES[c.currentCityId] || c.currentCityId}</button></div>` : ''}
+      <div class="row" style="flex-wrap:wrap;gap:6px;">
+        <button class="btn gold" id="tr-go-aur" type="button" ${c.currentCityId!=='CITY_01_ATLANTIS'?'disabled':''}>TR-01: Atlantis → Aurelia</button>
+        <button class="btn gold" id="tr-go-sol-atl" type="button" ${c.currentCityId!=='CITY_01_ATLANTIS'?'disabled':''}>TR-03: Atlantis → Solnitsata</button>
+        <button class="btn gold" id="tr-go-atl" type="button" ${c.currentCityId!=='CITY_02_AURELIA'?'disabled':''}>TR-02: Aurelia → Atlantis</button>
+        <button class="btn gold" id="tr-go-sol-aur" type="button" ${c.currentCityId!=='CITY_02_AURELIA'?'disabled':''}>TR-05: Aurelia → Solnitsata</button>
+        <button class="btn gold" id="tr-go-atl-sol" type="button" ${c.currentCityId!=='CITY_03_SOLNITSATA'?'disabled':''}>TR-04: Solnitsata → Atlantis</button>
+        <button class="btn gold" id="tr-go-aur-sol" type="button" ${c.currentCityId!=='CITY_03_SOLNITSATA'?'disabled':''}>TR-06: Solnitsata → Aurelia</button>
       </div>
       <div style="font-size:9.5px;color:#ffd09e;">
         <strong>All 4 Atlantis Cardinal Gates:</strong><br/>
@@ -785,8 +838,14 @@ async function openTravelAndPortBoards() {
       <div class="row" style="margin-top:4px;"><button class="btn" id="btn-q184" type="button">Complete Optional Aurelia Quest Q-184 (Non-Gating)</button></div>
       <div id="q184-res" style="font-size:9.5px;color:#aef6dc;"></div>
     </div>`;
+  const btnTrResume = document.getElementById('tr-resume-saved');
+  if (btnTrResume) btnTrResume.onclick = async () => { await resumeSavedCity(); openTravelAndPortBoards(); };
   document.getElementById('tr-go-aur').onclick = async () => { await executeRealTravel('TR-01'); openTravelAndPortBoards(); };
+  document.getElementById('tr-go-sol-atl').onclick = async () => { await executeRealTravel('TR-03'); openTravelAndPortBoards(); };
   document.getElementById('tr-go-atl').onclick = async () => { await executeRealTravel('TR-02'); openTravelAndPortBoards(); };
+  document.getElementById('tr-go-sol-aur').onclick = async () => { await executeRealTravel('TR-05'); openTravelAndPortBoards(); };
+  document.getElementById('tr-go-atl-sol').onclick = async () => { await executeRealTravel('TR-04'); openTravelAndPortBoards(); };
+  document.getElementById('tr-go-aur-sol').onclick = async () => { await executeRealTravel('TR-06'); openTravelAndPortBoards(); };
   document.getElementById('btn-q184').onclick = async () => {
     const r = await fetch('/api/citizen/quest/complete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ citizenId: state.activeCitizenId, questId: 'Q-184', souvenirItem: 'Aurelia Free Door Registry Token' }) }).then((x) => x.json());
     document.getElementById('q184-res').textContent = `Q-184: deduplicated=${r.deduplicated} · total quests=${r.citizen.completedQuests.length}`;
@@ -1094,9 +1153,10 @@ function handleDoorPlateAction(plate) {
       }
       return;
     }
-    // Grok First-Hour Path Step 2: drop signed-in citizen straight into their free WA13 MY PROVADIA home (unless ?stay=city)
-    const stayCity = new URLSearchParams(window.location.search).get('stay') === 'city';
-    if (!stayCity && doorCoin && typeof doorCoin.triggerEnterThroughCoin === 'function') {
+    // Unified Atlantis Restoration (v24.0): Normal authenticated Coin-Door entry opens directly into Atlantis Waterfront (CITY_01_ATLANTIS).
+    // MY PROVADIA Home (/my_home.html) remains 1-click accessible from Atlantis (or via explicit ?home=1).
+    const wantHome = new URLSearchParams(window.location.search).get('home') === '1';
+    if (wantHome && doorCoin && typeof doorCoin.triggerEnterThroughCoin === 'function') {
       doorCoin.triggerEnterThroughCoin(() => openMyProvadiaHomePage());
       return;
     }
@@ -1153,6 +1213,11 @@ function finishLandingDismiss() {
   state.activeCitizenId = getAuthenticatedPlayerId();
   if (doorCoin) { try { doorCoin.dispose(); } catch {} doorCoin = null; window.__PROVADIA_DOOR_COIN__ = null; }
   if (window.PROVADIA_SIGNIN_GATE) window.PROVADIA_SIGNIN_GATE.syncGateUi();
+  // Unified Atlantis Restoration invariant: authenticated arrival & /?door=invest ALWAYS open on CITY_01_ATLANTIS
+  if (state.displayedCityId !== DEFAULT_ENTRANCE_CITY_ID || !atlantisGroup.visible) {
+    showCityRegion(DEFAULT_ENTRANCE_CITY_ID);
+  }
+  syncCitizenFromServer({ syncViewToSavedCity: false });
 }
 
 function enterProvadiaFromLanding(instant = false) {
@@ -1237,7 +1302,7 @@ async function exitWorldWalkIn() {
   setSanctuaryMute(false);
   state.displayedTownCode = null;
   document.getElementById('interior-hud').classList.remove('open');
-  await showCityRegion(state.citizen?.currentCityId || 'CITY_01_ATLANTIS');
+  await showCityRegion(state.lastExteriorCityId || DEFAULT_ENTRANCE_CITY_ID);
 }
 
 function triggerSurferDemo() {
@@ -1650,6 +1715,10 @@ document.getElementById('btn-enter-guildhall').onclick = () => {
   if (state.inInterior) exitGuildhallInterior(); else enterGuildhallInterior();
 };
 document.getElementById('btn-exit-int').onclick = () => (activeWalkInHouse ? exitWorldWalkIn() : exitGuildhallInterior());
+const btnHdrResumeSaved = document.getElementById('btn-hdr-resume-saved-city');
+if (btnHdrResumeSaved) btnHdrResumeSaved.onclick = resumeSavedCity;
+const btnDockResumeSaved = document.getElementById('btn-dock-resume-saved-city');
+if (btnDockResumeSaved) btnDockResumeSaved.onclick = resumeSavedCity;
 document.getElementById('btn-board-tr01').onclick = () => executeRealTravel('TR-01');
 document.getElementById('btn-board-tr02').onclick = () => executeRealTravel('TR-02');
 document.getElementById('btn-board-tr03').onclick = () => executeRealTravel('TR-03');
@@ -1710,10 +1779,6 @@ function countSceneObjects() {
 }
 function animate() {
   requestAnimationFrame(animate);
-  // File 287 (v22.0): While the opaque Coin Door landing veil is up on LIGHT/FEATHER, pause hidden background city ticks so weak CPUs give 100% of frame budget to the Door Cylinder!
-  if (state.ready && document.body.classList.contains('on-landing') && lightLayer.currentTier !== 'FULL') {
-    return;
-  }
   const rawDt = Math.min(clock.getDelta(), 0.05);
   const dt = state.reducedMotion ? rawDt * 0.12 : rawDt;
   const t = clock.elapsedTime;
@@ -1795,9 +1860,15 @@ window.__PROVADIA_V12__ = {
   getWorldsCount: () => WORLDS_29_FULL_V12.length,
 };
 
+window.showCityRegion = showCityRegion;
+window.enterProvadiaFromLanding = enterProvadiaFromLanding;
+window.PROVADIA_ACTIVE_CITY_ID = state.displayedCityId;
+if (document.body) document.body.dataset.activeCity = state.displayedCityId;
+
 window.__PROVADIA_V11__ = {
   enterTown,
   showCityRegion,
+  resumeSavedCity,
   refreshHolographicScreens,
   openTowns29AtlasDrawer,
   openRpg290Drawer,
@@ -1809,6 +1880,7 @@ window.__PROVADIA_V11__ = {
 window.__PROVADIA_V8_1__ = {
   isReady: () => state.ready,
   enterProvadiaFromLanding,
+  resumeSavedCity,
   openW21NervousSystemDrawer,
   openW20WalletAndHandsDrawer,
   openW16ServiceDeskDrawer,
@@ -1820,8 +1892,10 @@ window.__PROVADIA_V8_1__ = {
     enteredFromLanding: Boolean(state.enteredFromLanding),
     coldLoadMs: state.coldLoadMs,
     activeCitizenId: state.activeCitizenId,
+    defaultEntranceCityId: DEFAULT_ENTRANCE_CITY_ID,
     savedCityId: state.citizen?.currentCityId || null,
     displayedCityId: state.displayedCityId,
+    savedCityDiffersFromDisplayed: Boolean(state.citizen?.currentCityId && state.citizen.currentCityId !== state.displayedCityId),
     timeOfDay: state.timeOfDay,
     cameraPreset: state.cameraPreset,
     inInterior: state.inInterior,
@@ -1850,17 +1924,28 @@ window.__PROVADIA_V8_1__ = {
 
 setTimeOfDay('SUNSET');
 setCameraPreset('HARBOR_OVERVIEW', true);
-await syncCitizenFromServer();
+await syncCitizenFromServer({ syncViewToSavedCity: false });
 animate();
 
-// Auto-handle direct legacy bookmark deep links (/worlds/, /grand-library/, /agora/, /listings/mint.html, etc.)
+// Auto-handle direct legacy bookmark deep links & Atlantis return links (?stay=city, ?enter=1, ?door=invest)
 const routeTarget = window.__ROUTE_TARGET__ || null;
 const qs = new URLSearchParams(window.location.search);
 const autoPanel = routeTarget?.panel || qs.get('panel');
 const autoInst = routeTarget?.institutionCode || qs.get('inst');
-if (autoPanel || autoInst || qs.get('enter') === '1') {
+const apiPassQ = qs.get('api');
+if (apiPassQ) {
+  const compBtn = document.getElementById('btn-browser-computer-v23');
+  if (compBtn) compBtn.href = `/computer/?api=${encodeURIComponent(apiPassQ)}`;
+}
+if (qs.get('door') === 'invest') {
+  await showCityRegion(DEFAULT_ENTRANCE_CITY_ID);
+}
+if (autoPanel || autoInst || qs.get('enter') === '1' || qs.get('stay') === 'city') {
   const runDeepLink = async () => {
     enterProvadiaFromLanding(true);
+    if (state.displayedCityId !== DEFAULT_ENTRANCE_CITY_ID || !atlantisGroup.visible) {
+      await showCityRegion(DEFAULT_ENTRANCE_CITY_ID);
+    }
     if (autoPanel === 'homes') await openHomesDrawer();
     else if (autoPanel === 'travel') await openTravelAndPortBoards();
     else if (autoPanel === 'solnik') await openSolnikDrawer();

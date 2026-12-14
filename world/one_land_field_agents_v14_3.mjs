@@ -575,14 +575,6 @@ export function createOneLandFieldAgentsV14_3(THREE, mats, islands = [], opts = 
         if (!GLTFLoaderCtor) return;
         const loader = new GLTFLoaderCtor();
         if (typeof loader.setCrossOrigin === 'function') loader.setCrossOrigin('anonymous');
-        const llMgr = window.PROVADIA_LIGHT_LAYER_V22 || null;
-        if (llMgr && llMgr.currentTier === 'FEATHER' && document.body && document.body.classList.contains('on-landing')) {
-          // On FEATHER front door, keep initial load ultra-light (<= 2 MB); procedural silhouettes stay active until entering city!
-          return;
-        }
-        if (llMgr && typeof llMgr.configureTieredGltfLoader === 'function') {
-          await llMgr.configureTieredGltfLoader(loader, null);
-        }
         loader.load(
           glbUrl,
           (gltf) => {

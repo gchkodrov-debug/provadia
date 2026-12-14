@@ -577,10 +577,6 @@
     import { createHolographicScreenSystem } from '/world/holographic_screens_v11.mjs';
     import { buildAiCityW15 } from '/world/ai_city_w15_v11.mjs';
     import { createAgentHudV15, DEFAULT_12_PILOT_AGENTS } from '/world/provadia_agent_hud_v15.mjs';
-    import { getLightLayerManager } from '/js/provadia_light_layer_v22.mjs';
-
-    const lightLayer = getLightLayerManager({ autoMountToggle: true, autoMonitor: true });
-    lightLayer.loadManifest().catch(() => null);
 
     const params = new URLSearchParams(window.location.search);
     const isCinemaMode = params.get('cinema') === '1';
@@ -592,21 +588,17 @@
     const canvas = document.getElementById('w15Canvas');
     const renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: lightLayer.currentTier !== 'FEATHER',
+      antialias: true,
       powerPreference: 'high-performance',
       preserveDrawingBuffer: true,
     });
-    renderer.setPixelRatio(isCinemaMode ? 1 : Math.min(window.devicePixelRatio || 1, lightLayer.getRenderConfig().maxDpr));
+    renderer.setPixelRatio(isCinemaMode ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.shadowMap.enabled = lightLayer.getRenderConfig().shadowsEnabled;
+    renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    if (!isCinemaMode) {
-      lightLayer.applyToRenderer(renderer);
-      lightLayer.subscribe(() => lightLayer.applyToRenderer(renderer));
-    }
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.25, 2200);

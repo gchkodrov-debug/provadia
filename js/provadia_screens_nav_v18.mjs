@@ -14,7 +14,6 @@
  */
 
 import { initCitizenArrangementV18 } from './provadia_citizen_arrangement_v18.mjs';
-import { getLightLayerManager } from './provadia_light_layer_v22.mjs';
 
 export const PROVADIA_SCREENS_V18 = Object.freeze([
   // --- CITIZEN DESTINATIONS (Citizens meet their home & tools first!) ---
@@ -103,7 +102,7 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     id: 'globe_film',
     shortLabel: 'Globe Film',
     title: 'First-Hour Presentation · The Globe Film',
-    holds: 'Ancient to Now Mobile-Fast & 4K Master · Film Agent · Solnik Live Reactions',
+    holds: 'Ancient to Now 4K Master · Film Agent · Solnik Live Reactions',
     href: '/globe_film.html',
     tier: 'CITIZEN',
     group: 'CITIZEN',
@@ -137,10 +136,10 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
   },
   {
     id: 'city',
-    shortLabel: 'Main City',
-    title: 'PROVADIA Main Entrance & One Land',
-    holds: 'Polished Door Cylinder · 29 Walk-In Worlds · Atlantis, Aurelia & Solnitsata',
-    href: '/',
+    shortLabel: 'Main City (Atlantis)',
+    title: 'PROVADIA Main Entrance · Atlantis Waterfront & One Land',
+    holds: 'Polished Door Cylinder · Original Atlantis Waterfront · 29 Walk-In Worlds · Aurelia & Solnitsata',
+    href: '/?stay=city&enter=1',
     tier: 'CITIZEN',
     group: 'CITIZEN',
   },
@@ -468,7 +467,7 @@ export function mountScreensNavV18(opts = {}) {
 
   nav.innerHTML = `
     <div class="pnav18-top">
-      <a class="pnav18-brand" href="${esc(buildHrefWithApi('/'))}">
+      <a class="pnav18-brand" href="${esc(buildHrefWithApi('/?stay=city&enter=1'))}">
         <img class="pnav18-coin" src="/icons/provadia-coin-512.png" alt="PROVADIA Coin Logo" />
         <div style="min-width:0;">
           <div class="pnav18-title-row">
@@ -521,12 +520,6 @@ export function mountScreensNavV18(opts = {}) {
       initCitizenArrangementV18({ screenId: current.id });
     } catch (_) {}
   }
-
-  // File 287 (v22.0) — Mount persistent LIGHT MODE button across every secondary city screen
-  try {
-    const ll = getLightLayerManager({ autoMountToggle: true, autoMonitor: true });
-    ll.loadManifest().catch(() => null);
-  } catch (_) {}
 
   return { element: nav, current, next: nextScreen };
 }

@@ -1,15 +1,11 @@
-/* PROVADIA PWA Service Worker (v23.0 · File 298 Browser Computer + File 288 Comms v21.1 + File 287 Light Layer v22.0 + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v23-0';
+/* PROVADIA PWA Service Worker (v24.0 · Unified Atlantis Restoration + File 298 Browser Computer v23.0 + File 288 Comms v21.1 + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
+const CACHE_NAME = 'provadia-shell-v24-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
   '/icons/provadia-coin-512.png',
   '/manifest.webmanifest',
-  '/js/provadia_light_layer_v22.mjs',
-  '/js/provadia_room_lru_streamer_v22.mjs',
-  '/assets/tiers/light_layer_manifest_v22.json',
-  '/assets/tiers/poster/main_page_bg_rings.jpg',
   '/crew_room.html',
   '/rpg_comms.html',
   '/js/provadia_crew_room_ui_v21.mjs',
@@ -72,6 +68,7 @@ const COMPUTER_URLS = [
   '/computer/vendor/xterm.css',
   '/computer/js/provadia_computer_vm_engine_v23.mjs',
   '/computer/js/provadia_computer_solnik_drawer_v23.mjs',
+  '/computer/js/provadia_computer_exhibits_v24.mjs',
   '/computer/assets/libv86.js',
   '/computer/assets/v86.wasm',
   '/computer/assets/seabios.bin',
@@ -80,10 +77,27 @@ const COMPUTER_URLS = [
   '/computer/assets/provadia-rootfs.cpio.gz',
 ];
 
+const COMPUTER_MUTABLE_SHELL_URLS = new Set([
+  '/computer/',
+  '/computer/index.html',
+  '/computer.html',
+  '/provadia_signin_gate_v12.js',
+  '/css/provadia_screens_v18.css',
+  '/js/provadia_screens_nav_v18.mjs',
+  '/js/provadia_citizen_arrangement_v18.mjs',
+  '/computer/js/provadia_computer_vm_engine_v23.mjs',
+  '/computer/js/provadia_computer_solnik_drawer_v23.mjs',
+  '/computer/js/provadia_computer_exhibits_v24.mjs',
+]);
+
 async function warmComputerCache() {
   const cache = await caches.open(COMPUTER_CACHE_NAME);
   await Promise.allSettled(
     COMPUTER_URLS.map(async (u) => {
+      if (COMPUTER_MUTABLE_SHELL_URLS.has(u)) {
+        await cache.add(new Request(u, { cache: 'reload' }));
+        return;
+      }
       const existing = await cache.match(u);
       if (!existing) await cache.add(u);
     })

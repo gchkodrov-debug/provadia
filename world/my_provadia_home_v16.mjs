@@ -1162,9 +1162,6 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
         if (!GLTFLoaderCtor) return;
         const loader = new GLTFLoaderCtor();
         if (typeof loader.setCrossOrigin === 'function') loader.setCrossOrigin('anonymous');
-        if (window.PROVADIA_LIGHT_LAYER_V22 && typeof window.PROVADIA_LIGHT_LAYER_V22.configureTieredGltfLoader === 'function') {
-          await window.PROVADIA_LIGHT_LAYER_V22.configureTieredGltfLoader(loader, renderer);
-        }
 
         for (const [instId, ctrl] of instrumentControllers.entries()) {
           const url = `${modelsBaseUrl}/${ctrl.spec.glbFile}`;
@@ -1763,14 +1760,7 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
         powerPreference: 'high-performance',
         preserveDrawingBuffer: true,
       });
-      const llMgrHome = window.PROVADIA_LIGHT_LAYER_V22 || null;
-      const homeMaxDpr = llMgrHome ? (llMgrHome.getRenderConfig?.().maxDpr || 2) : 2;
-      renderer.setPixelRatio(isCinema ? 1 : Math.min(window.devicePixelRatio || 1, homeMaxDpr));
-      if (llMgrHome && typeof llMgrHome.subscribe === 'function') {
-        llMgrHome.subscribe(() => {
-          if (renderer && !isCinema) llMgrHome.applyToRenderer(renderer);
-        });
-      }
+      renderer.setPixelRatio(isCinema ? 1 : Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth || 1280, window.innerHeight || 720);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.12;

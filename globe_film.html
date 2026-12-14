@@ -284,7 +284,7 @@
         </div>
         <div class="gf-row">
           <span class="gf-pill is-emerald" id="gfHealthPill">FILM AGENT · READY</span>
-          <button type="button" class="gf-btn" id="btnGfQualityToggle">Switch to 4K Master (73.6 MB)</button>
+          <button type="button" class="gf-btn" id="btnGfQualityToggle">Switch to Mobile Faststart (3-6 MB)</button>
           <button type="button" class="gf-btn is-gold" id="btnGfFullscreen">Cinema Fullscreen</button>
         </div>
       </header>
@@ -292,17 +292,17 @@
       <div class="gf-video-stage" id="gfVideoStage">
         <video
           id="founderGlobeVideo"
-          src="https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_MOBILE_FASTSTART.mp4"
+          src="https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4"
           autoplay
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="auto"
           aria-label="Founder's Globe Film — The Eye of Eternity Ancient to Now"
         ></video>
         <div class="gf-video-badge-row">
           <div class="gf-row">
-            <span class="gf-pill is-gold" id="gfStreamModePill">MOBILE-FAST STREAM (FASTSTART)</span>
+            <span class="gf-pill is-gold" id="gfStreamModePill">4K MASTER STREAM (73.6 MB)</span>
             <span class="gf-pill is-emerald">$0.00 PLAYBACK CREDIT COST</span>
             <span class="gf-pill">FOUNDER FILM UNTOUCHED</span>
           </div>
@@ -436,7 +436,7 @@
     const MASTER_4K_URL = 'https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4';
     const qualityBtn = document.getElementById('btnGfQualityToggle');
     const streamModePill = document.getElementById('gfStreamModePill');
-    let currentQuality = 'MOBILE_FAST';
+    let currentQuality = 'MASTER_4K';
 
     function applyStreamQuality(mode) {
       currentQuality = mode === 'MASTER_4K' ? 'MASTER_4K' : 'MOBILE_FAST';

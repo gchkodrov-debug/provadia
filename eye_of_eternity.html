@@ -520,11 +520,11 @@
             <a href="/globe_film.html" class="eye-pill is-gold" style="text-decoration:none;">Open Cinema →</a>
           </div>
           <div class="eye-film-box">
-            <video id="eyeFounderFilm" src="https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_MOBILE_FASTSTART.mp4" autoplay muted loop playsinline preload="none"></video>
+            <video id="eyeFounderFilm" src="https://api.provadiacoin.com/media/GLOBE_FILM_EYE_OF_ETERNITY_ANCIENT_TO_NOW_2026-12-12.mp4" autoplay muted loop playsinline preload="metadata"></video>
           </div>
           <div class="eye-row">
-            <button type="button" class="eye-btn" id="btnEyeFilmQuality">Switch Quality (Mobile Fast / 4K Master)</button>
-            <span class="eye-pill is-emerald" id="eyeFilmQualityBadge">AUTO</span>
+            <button type="button" class="eye-btn" id="btnEyeFilmQuality">Switch Quality (4K Master / Mobile Fast)</button>
+            <span class="eye-pill is-emerald" id="eyeFilmQualityBadge">4K MASTER (73.6 MB)</span>
           </div>
           <div class="eye-muted" id="eyeFilmTelemetry">
             Exact CDN loop · $0.00 credit cost · never recreated.
@@ -579,7 +579,7 @@
     const passportText = document.getElementById('eyePassportText');
     const ringPortalStatus = document.getElementById('ringPortalStatus');
 
-    let usingMobileFilm = window.innerWidth <= 900;
+    let usingMobileFilm = false;
     function applyFilmQuality(isMobile) {
       usingMobileFilm = Boolean(isMobile);
       if (!filmVideo) return;
