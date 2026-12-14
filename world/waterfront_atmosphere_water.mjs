@@ -1231,6 +1231,10 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
   let lastLitLanternsCount = 0;
   let lastElapsedSec = 0;
 
+  // v39.0.2: Persist shadow tier & active city fog cap across setTimeOfDay()
+  let shadowTierEnabled = true;
+  let activeCityId = 'CITY_01_ATLANTIS';
+
   // Enable clean soft shadow rendering on renderer for real building/foundation shadows
   if (renderer && renderer.shadowMap) {
     renderer.shadowMap.enabled = shadowTierEnabled;
@@ -1728,7 +1732,7 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
         renderer.toneMappingExposure = p.exposure;
       }
       if (renderer.shadowMap) {
-        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.enabled = shadowTierEnabled;
       }
     }
 
@@ -1741,7 +1745,7 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
     sunMoonLight.intensity = p.sunIntensity;
     sunMoonLight.position.copy(p.sunDir).multiplyScalar(125);
     sunMoonLight.position.y = Math.max(sunMoonLight.position.y, 18);
-    sunMoonLight.castShadow = true;
+    sunMoonLight.castShadow = shadowTierEnabled;
 
     fillLight.color.copy(p.fillColor);
     fillLight.intensity = p.fillIntensity;
@@ -1883,6 +1887,7 @@ export function createWaterfrontAtmosphereAndWater(THREE, scene, renderer) {
   }
 
   function setCityAtmosphereMode(cityId) {
+    activeCityId = cityId || 'CITY_01_ATLANTIS';
     const isAtlantis = cityId !== 'CITY_02_AURELIA';
     waterfalls.group.visible = isAtlantis;
     if (scene.fog) {
