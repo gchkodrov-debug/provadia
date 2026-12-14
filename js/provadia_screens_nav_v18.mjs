@@ -218,9 +218,9 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
   },
   {
     id: 'support',
-    shortLabel: 'Support',
-    title: 'Customer Support Panel · 5-Minute Living Watch',
-    holds: 'onejobkits@onejobkits.com Watch Discipline · Live Ticket Thread · Living-Seat Reply',
+    shortLabel: 'Customer Support',
+    title: 'Customer Support · 5-Minute Living Watch',
+    holds: 'Customer Support Desk · Live Ticket Thread · Living-Seat Reply',
     href: '/support_panel.html',
     tier: 'BUILDER',
     group: 'BUILDER',

@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#04080f" />
-<meta name="description" content="PROVADIA Telegram Panel — live @OneJobKitsBot send and receive desk with direct Telegram door and mesh agent health." />
+<meta name="description" content="PROVADIA Direct Telegram Customer Service — talk directly to the Founder and Captain on Telegram via @OneJobKitsBot." />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<title>PROVADIA — Telegram Panel (@OneJobKitsBot · Live Mesh Desk)</title>
+<title>PROVADIA — Talk to Us on Telegram (Direct Customer Service · @OneJobKitsBot)</title>
 <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
 <style>
   .tp-wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 56px; }
@@ -102,43 +102,75 @@
   .msg-bubble.house .msg-meta strong { color: #54ecff; }
   .msg-text { font-size: 13px; color: #edf6ff; line-height: 1.48; white-space: pre-wrap; }
   .status-line { margin-top: 10px; font-size: 12px; color: #5ceab8; min-height: 18px; }
+  .tg-front-door {
+    text-align: center; padding: 34px 24px 30px; border-radius: 18px; margin-bottom: 18px;
+    background: radial-gradient(circle at 50% 0%, rgba(84,236,255,0.20), rgba(8,18,32,0.96) 68%);
+    border: 2px solid rgba(84,236,255,0.62); box-shadow: 0 22px 60px rgba(0,0,0,0.62);
+  }
+  .tg-front-door h1 {
+    font-family: var(--prv-font-display, Georgia, serif); color: #f8dea0; font-size: clamp(22px, 3vw, 32px);
+    letter-spacing: 0.08em; text-transform: uppercase; margin: 10px 0 8px;
+  }
+  .tg-front-door p { color: #d6eaf8; font-size: 14.5px; max-width: 720px; margin: 0 auto 20px; line-height: 1.55; }
+  .tg-cta-giant {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; padding: 14px 32px; border-radius: 12px; text-decoration: none;
+    background: linear-gradient(135deg, #54ecff, #36c6e8); color: #04101c;
+    font-size: 16px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+    box-shadow: 0 0 32px rgba(84,236,255,0.45); transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .tg-cta-giant:hover { transform: translateY(-2px); box-shadow: 0 0 44px rgba(84,236,255,0.7); }
+  .tg-behind-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    margin: 22px 0 12px; padding: 10px 14px; border-radius: 10px;
+    background: rgba(7,14,24,0.86); border: 1px solid rgba(226,188,107,0.28);
+  }
+  .tg-behind-head span { font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #9bc0d9; }
 </style>
 </head>
 <body class="prv-screen-body">
 <div id="provadia-screens-nav-root"></div>
 
 <main class="tp-wrap">
-  <header class="tp-hero">
-    <div class="tp-brand">
+  <!-- CITIZEN FRONT DOOR STANDS FIRST ABOVE THE FOLD (FILE 283 / 284 PART B) -->
+  <section class="tg-front-door" id="tg-front-door" aria-label="Direct Telegram Customer Service Door">
+    <div style="display:flex;justify-content:center;align-items:center;gap:12px;">
       <div class="tp-coin-badge">
         <img src="/icons/provadia-coin-192.png" alt="PROVADIA Coin Emblem" />
         <span class="tp-coin-tag">PROVADIA</span>
       </div>
-      <div>
-        <h1>PROVADIA Telegram Panel — @OneJobKitsBot</h1>
-        <p>Live Telegram send &amp; receive desk backed by mesh agent <code>AGENT_PANEL_TELEGRAM</code>. Direct official door to <code>https://t.me/OneJobKitsBot</code> with instant living-seat house replies.</p>
-      </div>
+      <span class="badge">DIRECT CUSTOMER SERVICE · @OneJobKitsBot</span>
     </div>
-    <div class="btn-row">
-      <a class="btn cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Open @OneJobKitsBot in Telegram →</a>
-      <a class="btn" href="/house_panels.html">All House Panels &amp; 4 Small Panels →</a>
-      <a class="btn mint" href="/support_panel.html">Customer Support Panel →</a>
+    <h1>Direct Customer Service on Telegram</h1>
+    <p>Reach the <strong>Founder and the Captain</strong> directly in one tap. Every message enters our live customer service queue, alerts the Founder, and answers back in your conversation.</p>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a class="tg-cta-giant" id="btn-talk-telegram-primary" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Talk to us on Telegram &rarr;</a>
     </div>
-  </header>
+    <div class="btn-row" style="justify-content:center;margin-top:16px;">
+      <a class="btn mint" href="/support_panel.html">Customer Support</a>
+      <a class="btn" href="/house_panels.html">All House Panels &amp; 4 Small Panels &rarr;</a>
+    </div>
+  </section>
+
+  <!-- HOUSE SERVICE DESK & MESH INSTRUMENTS MOVED BEHIND THE CITIZEN FRONT DOOR -->
+  <div class="tg-behind-head" id="tg-desk-behind">
+    <span>Behind the Citizen Door · House Service Desk, Web Relay &amp; Agent Health</span>
+    <span class="badge" id="tg-health-badge">CHECKING DESK…</span>
+  </div>
 
   <div id="surfer-ribbon-host"></div>
 
   <div class="grid-2">
-    <!-- Left Panel: Bot Identity, Mesh Health & Live Composer -->
+    <!-- Left Panel: Web Relay Composer & Desk Health (Behind Citizen Door) -->
     <section class="panel" id="panel-tg-compose" data-arrange-panel="telegram-composer">
       <div class="panel-head">
-        <h2>1. Live Telegram Composer &amp; Bot Door</h2>
-        <span class="badge" id="tg-health-badge">CHECKING MESH…</span>
+        <h2>1. Direct Web Relay to @OneJobKitsBot</h2>
+        <span class="badge cyan">SERVICE QUEUE CONNECTED</span>
       </div>
 
       <div class="kv"><strong>Official Bot Handle:</strong> <code>@OneJobKitsBot</code></div>
       <div class="kv"><strong>Direct Telegram Door:</strong> <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">https://t.me/OneJobKitsBot →</a></div>
-      <div class="kv"><strong>Mesh Agent ID:</strong> <code id="tg-agent-id">AGENT_PANEL_TELEGRAM</code> · <strong>Health:</strong> <span id="tg-health-text">Reading…</span></div>
+      <div class="kv"><strong>Service Queue &amp; Agent:</strong> <code id="tg-agent-id">AGENT_PANEL_TELEGRAM</code> · <strong>Health:</strong> <span id="tg-health-text">Reading…</span></div>
       <div class="kv"><strong>Spend / Road Policy:</strong> <span id="tg-road-policy">Free-first with automatic rotation ($0.00 spend)</span></div>
 
       <form id="tg-send-form" style="margin-top:12px;">
@@ -255,8 +287,8 @@ async function loadTelegram() {
 try {
   const s = JSON.parse(window.localStorage.getItem('provadia.authSession.v12') || 'null');
   const tgSenderEl = document.getElementById('tg-sender');
-  if (tgSenderEl && s && (s.displayName || s.email) && tgSenderEl.value === 'Citizen') {
-    tgSenderEl.value = s.displayName || s.email;
+  if (tgSenderEl && s && s.displayName && tgSenderEl.value === 'Citizen') {
+    tgSenderEl.value = s.displayName;
   }
 } catch (_) {}
 

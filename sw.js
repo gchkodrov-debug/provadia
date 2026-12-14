@@ -1,5 +1,5 @@
 /* PROVADIA PWA Service Worker (v26.0 · File 304 Karpathy Build + v25.0 Civilization Restoration + File 298 Browser Computer v23.0 + File 288 Comms + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v26-2';
+const CACHE_NAME = 'provadia-shell-v27-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
 const SHELL_URLS = [
   '/favicon.ico',

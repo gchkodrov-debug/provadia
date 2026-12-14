@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#04080f" />
-<meta name="description" content="PROVADIA Customer Support Panel — live ticket composer and living-seat 5-minute watch desk routed to onejobkits@onejobkits.com." />
+<meta name="description" content="PROVADIA Customer Support — direct living-seat support desk and ticket composer with zero email exposure." />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<title>PROVADIA — Customer Support Panel (5-Minute Living-Seat Watch · onejobkits@onejobkits.com)</title>
+<title>PROVADIA — Customer Support (Living-Seat Support Desk)</title>
 <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
 <style>
   .sp-wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 56px; }
@@ -114,14 +114,14 @@
         <span class="sp-coin-tag">PROVADIA</span>
       </div>
       <div>
-        <h1>PROVADIA Customer Support Panel</h1>
-        <p>Live support ticket composer &amp; thread routed to <code>onejobkits@onejobkits.com</code> under the <strong>5-Minute Living-Seat Watch Discipline</strong> — instant Captain / Solnik living reply with zero silent drop-offs.</p>
+        <h1>PROVADIA Customer Support</h1>
+        <p>Direct citizen support desk under the <strong>5-Minute Living-Seat Watch Discipline</strong> — send your message below for immediate routing to our house support desk with zero silent drop-offs.</p>
       </div>
     </div>
     <div class="btn-row">
-      <a class="btn cyan" href="mailto:onejobkits@onejobkits.com?subject=PROVADIA%20Support%20Request">Email onejobkits@onejobkits.com →</a>
+      <button class="btn cyan" id="btn-customer-support-primary" type="button" onclick="document.getElementById('sup-subject')?.focus();document.getElementById('panel-sup-compose')?.scrollIntoView({behavior:'smooth',block:'start'});">Customer Support</button>
       <a class="btn" href="/house_panels.html">All House Panels &amp; 4 Small Panels →</a>
-      <a class="btn mint" href="/telegram_panel.html">Telegram Panel →</a>
+      <a class="btn mint" href="/telegram_panel.html">Talk to us on Telegram →</a>
     </div>
   </header>
 
@@ -131,11 +131,11 @@
     <!-- Left Panel: Support Desk Watch + Composer -->
     <section class="panel" id="panel-sup-compose" data-arrange-panel="support-composer">
       <div class="panel-head">
-        <h2>1. Open Support Ticket (5-Minute Watch Desk)</h2>
+        <h2>1. Customer Support Composer (5-Minute Watch Desk)</h2>
         <span class="badge" id="sup-health-badge">CHECKING DESK…</span>
       </div>
 
-      <div class="kv"><strong>Watch Mailbox:</strong> <code>onejobkits@onejobkits.com</code> (5-Minute Living-Seat Watch)</div>
+      <div class="kv"><strong>Support Channel:</strong> <code>PROVADIA Customer Support Desk</code> (5-Minute Living-Seat Watch)</div>
       <div class="kv"><strong>Mesh Agent ID:</strong> <code id="sup-agent-id">AGENT_PANEL_SUPPORT</code> · <strong>Living Seat:</strong> Captain / Solnik</div>
       <div class="kv"><strong>SLA Discipline:</strong> <span id="sup-sla-text">5-minute live watch + instant living-seat acknowledgment</span></div>
 
@@ -225,7 +225,7 @@ function renderTickets(list) {
   const tickets = Array.isArray(list) ? list : [];
   document.getElementById('sup-count-badge').textContent = `${tickets.length} TICKETS`;
   if (!tickets.length) {
-    el.innerHTML = '<div class="ticket-card">No support tickets yet. Submit a question on the left to receive an immediate living-seat reply routed into the 5-minute watch desk (onejobkits@onejobkits.com).</div>';
+    el.innerHTML = '<div class="ticket-card">No support tickets yet. Use the Customer Support composer on the left to reach our living-seat desk immediately.</div>';
     return;
   }
   el.innerHTML = tickets.slice().reverse().map((t) => {
@@ -267,10 +267,10 @@ async function loadSupport() {
   } catch (err) {
     document.getElementById('sup-health-badge').textContent = '5-MIN WATCH READY';
     document.getElementById('sup-health-badge').className = 'badge warn';
-    document.getElementById('sup-status-line').textContent = `Live ticket stream unavailable (${err.message}). You may still submit a ticket or email onejobkits@onejobkits.com directly.`;
+    document.getElementById('sup-status-line').textContent = `Live ticket stream unavailable (${err.message}). You may still submit your Customer Support message on the left.`;
     const listEl = document.getElementById('sup-ticket-list');
     if (listEl) {
-      listEl.innerHTML = '<div class="ticket-card">No cached support tickets loaded right now. Submit a question on the left or email <strong>onejobkits@onejobkits.com</strong> directly under the 5-minute living-seat watch discipline.</div>';
+      listEl.innerHTML = '<div class="ticket-card">No cached support tickets loaded right now. Submit your Customer Support message on the left under our 5-minute living-seat watch discipline.</div>';
     }
   }
 }
@@ -278,9 +278,7 @@ async function loadSupport() {
 try {
   const s = JSON.parse(window.localStorage.getItem('provadia.authSession.v12') || 'null');
   const supNameEl = document.getElementById('sup-name');
-  const supEmailEl = document.getElementById('sup-email');
-  if (supNameEl && s && (s.displayName || s.email) && supNameEl.value === 'Citizen') supNameEl.value = s.displayName || s.email;
-  if (supEmailEl && s && s.email && !supEmailEl.value) supEmailEl.value = s.email;
+  if (supNameEl && s && s.displayName && supNameEl.value === 'Citizen') supNameEl.value = s.displayName;
 } catch (_) {}
 
 document.getElementById('sup-form').addEventListener('submit', async (e) => {
@@ -292,7 +290,7 @@ document.getElementById('sup-form').addEventListener('submit', async (e) => {
   const message = document.getElementById('sup-body').value.trim();
   const statusEl = document.getElementById('sup-status-line');
   if (!subject || !message) return;
-  statusEl.textContent = 'Routing ticket to onejobkits@onejobkits.com 5-minute watch desk…';
+  statusEl.textContent = 'Routing your Customer Support message to our living-seat desk…';
   try {
     const res = await apiReq('/api/panel/support/message', {
       method: 'POST',
@@ -319,8 +317,8 @@ loadSupport();
 </script>
 <noscript>
   <div class="prv-noscript-seo">
-    <h2>PROVADIA Customer Support Panel (5-Minute Living-Seat Watch)</h2>
-    <p>Reach the PROVADIA and OneJobKits living support desk directly at <a href="mailto:onejobkits@onejobkits.com">onejobkits@onejobkits.com</a> under our 5-minute response watch discipline.</p>
+    <h2>PROVADIA Customer Support</h2>
+    <p>Reach the PROVADIA Customer Support living desk using the Customer Support composer above or directly via <a href="https://t.me/OneJobKitsBot">Talk to us on Telegram</a>.</p>
   </div>
 </noscript>
 </body>

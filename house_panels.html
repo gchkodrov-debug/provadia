@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <title>PROVADIA — House Panels Workspace (Telegram · Customer Support · 4 Small Panels Row)</title>
-<meta name="description" content="PROVADIA House Panels Workspace: direct Telegram (@OneJobKitsBot), 5-minute living-seat Customer Support (onejobkits@onejobkits.com), and 4 official community &amp; review panels (Discord, Reddit, Trustpilot, Judge.me) with Citizen Arrangement Law." />
+<meta name="description" content="PROVADIA House Panels Workspace: direct Telegram Customer Service (@OneJobKitsBot), Customer Support living-seat desk, and 4 official community &amp; review panels (Discord, Reddit, Trustpilot, Judge.me) with Citizen Arrangement Law." />
 <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
 <style>
   .hp-wrap { max-width: 1380px; margin: 0 auto; padding: 20px 18px 60px; }
@@ -137,12 +137,12 @@
       </div>
       <div>
         <h1>PROVADIA House Panels — Unified Citizen Workspace</h1>
-        <p>Telegram Panel (<code>@OneJobKitsBot</code>), Customer Support Panel (<code>onejobkits@onejobkits.com</code> 5-min living-seat watch), and the <strong>4 Small Panels Row</strong> (Discord, Reddit, Trustpilot, Judge.me) — every panel works whole and is draggable, zoomable &amp; resizable via Citizen Arrangement Law.</p>
+        <p>Direct Telegram Customer Service (<code>@OneJobKitsBot</code>), <strong>Customer Support</strong> (5-minute living-seat watch), and the <strong>4 Small Panels Row</strong> (Discord, Reddit, Trustpilot, Judge.me) — every panel works whole and is draggable, zoomable &amp; resizable via Citizen Arrangement Law.</p>
       </div>
     </div>
     <div class="btn-row">
-      <a class="btn cyan" href="/telegram_panel.html">Full Telegram Screen &rarr;</a>
-      <a class="btn" href="/support_panel.html">Full Support Screen &rarr;</a>
+      <a class="btn cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Talk to us on Telegram</a>
+      <a class="btn" href="/support_panel.html">Customer Support</a>
       <button class="btn mint" id="btn-refresh-house" type="button">Refresh All 6 Agents</button>
     </div>
   </header>
@@ -154,38 +154,38 @@
     <!-- Telegram Panel -->
     <article class="hp-panel cyan-border" id="panel-house-telegram" data-arrange-panel="house-telegram">
       <div class="hp-head">
-        <h2>Item 9 · Telegram Panel (@OneJobKitsBot)</h2>
+        <h2>Item 9 · Telegram Direct Customer Service</h2>
         <div class="btn-row">
           <span class="badge" id="hp-tg-badge">READY</span>
-          <a class="btn sm cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Open Bot &rarr;</a>
+          <a class="btn sm cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Talk to us on Telegram</a>
         </div>
       </div>
-      <div class="kv"><strong>Mesh Agent:</strong> <code>AGENT_PANEL_TELEGRAM</code> · <strong>Live Door:</strong> <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">t.me/OneJobKitsBot</a></div>
+      <div class="kv"><strong>Direct Customer Line:</strong> <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">https://t.me/OneJobKitsBot</a> · <strong>House Desk:</strong> <code>AGENT_PANEL_TELEGRAM</code></div>
       <form class="mini-form" id="hp-tg-form">
         <input id="hp-tg-input" type="text" placeholder="Message @OneJobKitsBot directly..." required />
         <button class="btn sm cyan" type="submit">Send &rarr;</button>
       </form>
       <div class="mini-feed" id="hp-tg-feed">
-        <div class="mini-msg">Connected to @OneJobKitsBot &mdash; send a message above or open <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">t.me/OneJobKitsBot</a> directly.</div>
+        <div class="mini-msg">Connected to @OneJobKitsBot &mdash; tap <strong>Talk to us on Telegram</strong> or send a message above.</div>
       </div>
     </article>
 
     <!-- Customer Support Panel -->
     <article class="hp-panel" id="panel-house-support" data-arrange-panel="house-support">
       <div class="hp-head">
-        <h2>Item 10 · Customer Support (5-Min Watch)</h2>
+        <h2>Item 10 · Customer Support</h2>
         <div class="btn-row">
           <span class="badge" id="hp-sup-badge">5-MIN WATCH</span>
-          <a class="btn sm" href="mailto:onejobkits@onejobkits.com">onejobkits@onejobkits.com &rarr;</a>
+          <a class="btn sm" id="btn-hp-customer-support" href="/support_panel.html">Customer Support</a>
         </div>
       </div>
-      <div class="kv"><strong>Mesh Agent:</strong> <code>AGENT_PANEL_SUPPORT</code> · <strong>Living Seat:</strong> Captain / Solnik (5-min watch)</div>
+      <div class="kv"><strong>Support Desk:</strong> <code>AGENT_PANEL_SUPPORT</code> · <strong>Living Seat:</strong> Captain / Solnik (5-min watch)</div>
       <form class="mini-form" id="hp-sup-form">
         <input id="hp-sup-input" type="text" placeholder="Ask Customer Support for live help..." required />
-        <button class="btn sm" type="submit">Open Ticket &rarr;</button>
+        <button class="btn sm" type="submit">Customer Support &rarr;</button>
       </form>
       <div class="mini-feed" id="hp-sup-feed">
-        <div class="mini-msg">Living-seat support active at <strong>onejobkits@onejobkits.com</strong> (checked every 5 minutes). Submit a question above for immediate routing.</div>
+        <div class="mini-msg">Direct living-seat Customer Support is active (checked every 5 minutes). Submit your question above or open the full Customer Support desk.</div>
       </div>
     </article>
   </section>
@@ -321,9 +321,9 @@ async function refreshAllPanels() {
         }).join('')
       : '<div class="mini-msg">Submit a question above for an instant living-seat reply.</div>';
   } catch (e) {
-    document.getElementById('hp-sup-badge').textContent = '5-MIN MAILBOX READY';
+    document.getElementById('hp-sup-badge').textContent = '5-MIN WATCH READY';
     document.getElementById('hp-sup-badge').className = 'badge gold';
-    document.getElementById('hp-sup-feed').innerHTML = '<div class="mini-msg">Direct living-seat support active at <strong>onejobkits@onejobkits.com</strong> (checked every 5 minutes).</div>';
+    document.getElementById('hp-sup-feed').innerHTML = '<div class="mini-msg">Direct living-seat Customer Support is active (checked every 5 minutes). Submit your question above or open the Customer Support desk.</div>';
   }
 
   // 3) 4 Small Panels Community Status
@@ -390,7 +390,7 @@ refreshAllPanels();
 </script>
 <noscript>
   <div class="prv-noscript-seo" style="max-width:1100px;margin:16px auto;padding:16px;color:#dcebf7;background:#08121f;border:1px solid #e2bc6b;border-radius:10px;">
-    <strong>PROVADIA House Panels Workspace:</strong> Direct Telegram (@OneJobKitsBot), 5-minute Customer Support (onejobkits@onejobkits.com), and official Discord, Reddit, Trustpilot, and Judge.me doors.
+    <strong>PROVADIA House Panels Workspace:</strong> Direct Telegram Customer Service (@OneJobKitsBot), 5-minute living-seat Customer Support, and official Discord, Reddit, Trustpilot, and Judge.me doors.
   </div>
 </noscript>
 </body>

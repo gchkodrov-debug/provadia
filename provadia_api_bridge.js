@@ -1905,7 +1905,7 @@
         live: false,
         mode: mode,
         agentId: 'AGENT_PANEL_SUPPORT',
-        mailbox: 'onejobkits@onejobkits.com',
+        routingChannel: 'PRIVATE_HOUSE_SUPPORT_DESK',
         watchDiscipline: '5-minute live response watch',
         tickets: [],
       }, 200, mode));
@@ -1915,8 +1915,8 @@
         ok: true,
         live: false,
         mode: mode,
-        mailbox: 'onejobkits@onejobkits.com',
-        reply: 'Recorded locally while offline — live tickets route to onejobkits@onejobkits.com (5-min watch discipline).',
+        routingChannel: 'PRIVATE_HOUSE_SUPPORT_DESK',
+        reply: 'Recorded locally while offline — live Customer Support tickets route privately to the PROVADIA Support Desk (5-minute living-seat watch).',
       }, 200, mode));
     }
     if (method === 'GET' && p === '/api/panel/community/status') {
