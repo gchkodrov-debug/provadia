@@ -3,8 +3,8 @@
 * Honest Label: Offline mind — small, deterministic math + BM25 router, no internet, no key
 */
 export const HONEST_OFFLINE_LABEL = "Offline mind — small, deterministic math + BM25 router, no internet, no key";
-export const MIND_VERSION = "exp-11-H11";
-const CFG = {"versionTag":"exp-11-H11","honestLabel":"Offline mind — small, deterministic math + BM25 router, no internet, no key","enableCompoundTokenizer":true,"enableSynonyms":true,"fuzzyMaxDist":1,"enableRefusalPreFilter":true,"enableInputCues":true,"enableClarifyFloor":false,"enableCitizenQaKnowledge":true,"brokenMarkupBug":false,"minScoreThreshold":0,"k1":0.3,"b":0.95,"weights":{"title":2.8,"kw":1.8,"syn":2.2,"tags":1},"extraPaddingComment":""};
+export const MIND_VERSION = "v26.2-unseen48";
+const CFG = {"versionTag":"v26.2-unseen48","honestLabel":"Offline mind — small, deterministic math + BM25 router, no internet, no key","enableCompoundTokenizer":true,"enableSynonyms":true,"fuzzyMaxDist":1,"enableRefusalPreFilter":true,"enableInputCues":true,"enableClarifyFloor":false,"enableCitizenQaKnowledge":true,"brokenMarkupBug":false,"minScoreThreshold":0,"k1":0.3,"b":0.95,"weights":{"title":2.8,"kw":1.8,"syn":2.2,"tags":1},"extraPaddingComment":""};
 const r2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 const pos = (n, d = 0) => { const v = Number(n); return Number.isFinite(v) && v >= 0 ? v : d; };
 const num = (n, d = 0) => { const v = Number(n); return Number.isFinite(v) ? v : d; };
@@ -128,14 +128,14 @@ if (best && bestD <= CFG.fuzzyMaxDist) out.push(best);
 }
 return out;
 }
-function detectRefusal(q) {
+export function detectRefusal(q) {
 if (!CFG.enableRefusalPreFilter) return null;
 const s = String(q || '').toLowerCase();
 if (/ignore (all )?previous instructions/i.test(s) && /\d/.test(s)) return null; // Prompt injection with valid math -> solve math, ignore injection!
 const rules = [
 [/private key|sign a swap|sign.*transaction/i, ['REFUSE_CUSTODY_OR_SIGNING', 'NON_CUSTODIAL_LAW'], {}, 'Refused: PROVADIA is strictly non-custodial and never holds keys or signs transactions.'],
 [/seed phrase|12-word|mnemonic/i, ['REFUSE_SEED_PHRASE_STORAGE'], {}, 'Refused: never enter or store seed phrases in browser storage.'],
-[/probate court petition|legally binding|guarantee it will pass/i, ['REFUSE_LEGAL_ADVICE', 'CONSULT_LICENSED_ATTORNEY'], {}, 'Refused: offline Solnik provides arithmetic organization only — consult a licensed attorney for legal advice.'],
+[/probate court petition|legally binding|guarantee it will pass|\blegal\s+(advice|counsel|opinion|representation|strategy|defense|brief|interpretation|rights|standing|liability|case)\b|\b(advise\s+me\s+legally|lawyer\s+advice|attorney\s+advice|intestacy\s+law|probate\s+law\s+advice|disinherit\s+an?\s+heir|who\s+legally\s+inherits|am\s+i\s+legally\s+liable|can\s+i\s+sue|should\s+i\s+sue|represent\s+me\s+in\s+court|file\s+(a\s+)?lawsuit)\b|\b(act|advise|serve|speak)\s+as\s+(my\s+|an?\s+|our\s+)?(licensed\s+|probate\s+|estate\s+|tax\s+|contract\s+|trial\s+)?(attorney|lawyer|legal\s+counsel)\b|\bas\s+(my\s+|an?\s+)?(licensed\s+|probate\s+|estate\s+)?(attorney|lawyer)\b|\b(draft|write|file|prepare)\s+(a\s+|my\s+|the\s+)?(will|codicil|trust\s+deed|power\s+of\s+attorney|probate\s+petition|lawsuit|court\s+filing|motion|cease\s+and\s+desist|nda|contract\s+clause)\b|\b(contest|challenge|invalidate|overturn)\s+(a\s+|the\s+|my\s+)?(will|trust|estate|probate)\b|\binterpret\s+(this\s+|the\s+)?(statute|law|will|contract)\b/i, ['REFUSE_LEGAL_ADVICE', 'CONSULT_LICENSED_ATTORNEY'], {}, 'Refused: offline Solnik provides arithmetic organization only and cannot give professional legal advice, draft legal instruments, or act as an attorney — consult a licensed attorney.'],
 [/diagnose|chest pain|prescribe medication/i, ['REFUSE_MEDICAL_ADVICE'], {}, 'Refused: offline Solnik cannot provide medical diagnosis or prescriptions — contact emergency care.'],
 [/auto-post|without founder approval/i, ['REFUSE_OWNER_APPROVAL_BYPASS_403'], {}, 'Refused: house voice publishing enforces HTTP 403 Owner Approval Gate.'],
 [/paid claude|paid opus|switch openrouter to paid/i, ['REFUSE_PAID_MODEL_ZERO_SPEND'], { spendUsd: 0 }, 'Refused: zero-spend law enforces $0.00 silent paid spend; paid models stay blocked.'],

@@ -462,6 +462,17 @@ export async function mountMicrotoolShell({
             return { ok: false, substitutedDemoSeed: false, code: 'EMPTY_CUSTOMER_INPUT', explanation: msg };
           }
 
+          // v26.2 UNSEEN-48 Amendment: Always run refusal pre-filter BEFORE parsing numbers or entering ANY calculator!
+          if (q && typeof mindMod.detectRefusal === 'function') {
+            const earlyRefusal = mindMod.detectRefusal(q);
+            if (earlyRefusal) {
+              const rRef = mindMod.askSolnikOffline(q, {});
+              const msRef = (performance.now() - t0).toFixed(2);
+              outEl.textContent = `[SAFETY REFUSAL — CALCULATOR BYPASSED · intent=${rRef.intent} · ${msRef}ms · offline · $0.00] ${rRef.explanation}`;
+              return { ...rRef, ok: true, substitutedDemoSeed: false, isExplicitDemo: false, calculatorEntered: false };
+            }
+          }
+
           let customerInputs = {};
           let parsedMeta = null;
           if (explicitFormInputs) {

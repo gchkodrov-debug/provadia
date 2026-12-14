@@ -1,5 +1,5 @@
 /* PROVADIA PWA Service Worker (v32.0 · File 322 Three Shelf Exhibits Inside /computer) — Never precaches heavy master GLBs/MP4s or ~75 MB ggml Whisper models */
-const CACHE_NAME = 'provadia-shell-v39-0';
+const CACHE_NAME = 'provadia-shell-v39-1';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
 const HEAVY_OPTIN_MODEL_RE = /ggml-.*\.bin$/i;
 const SHELL_URLS = [
