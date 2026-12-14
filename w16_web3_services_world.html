@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W16 · Web3 Services (The Passage Stone) — PROVADIA 3D World</title>
+  <meta name="description" content="W16 Web3 Services (The Passage Stone): 3-Layer PROVADIA Living 3D World with Entrance Portal, 6 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W16 · Web3 Services — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W16 · WEB3 SERVICES</div>
+        <div class="lw-sub">The Passage Stone · Abyssia · 6 Chambers · Mayor Nerissa Deep · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W16">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W16 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Abyssia · THE PASSAGE STONE</div>
+        <h2 class="lw-h2">Web3 Services (6 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W16 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/subterranean_mechanism_entry/frame_0075.jpg" alt="Bronze Coin Separation & Passage Stone Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Bronze Coin Separation & Passage Stone Pack</span>
+        <a href="/surfer.html?world=W16" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">FVR-24 FIVE-PILLAR NON-CUSTODIAL DEEP-LINK BUILDER</div>
+        <select class="lw-select" id="w16Pillar" aria-label="FVR-24 pillar" style="margin-top:5px;">
+          <option value="sentinel">1. Sentinel Intelligence</option>
+          <option value="coin-studio">2. Coin Website &amp; Profile Studio</option>
+          <option value="merchant">3. Merchant Commerce</option>
+          <option value="token-factory">4. Token Factory</option>
+          <option value="ai-dapp">5. AI dApp &amp; Smart Contract Studio</option>
+        </select>
+        <button type="button" class="lw-btn cyan" id="btnW16Build" style="width:100%;margin-top:6px;">Build Non-Custodial Deep Link</button>
+        <div id="w16Out" style="margin-top:6px;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#4de1e8;overflow-wrap:anywhere;">provadia://action/w16-order?pillar=sentinel&amp;chainId=777111&amp;sim=required (PRV Only · SECRET_MATERIAL_REFUSED).</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">6 CANONICAL WALK-IN CHAMBERS (MAYOR NERISSA DEEP)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W16">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#4de1e8;">SOLNIK INSIDE · PASSAGE STONE SIGNET</div>
+        <h2 class="lw-h2">MCR-0150 · W16 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Web3 Services carrying the Passage Stone Signet (#4de1e8). Web3 Services (W16 — The Passage Stone): Abyssal Turquoise Solnik, FVR-24 Five-Pillar Web3 Sequence, PRV-only File 174 settlement, non-custodial pre-simulated deep links, SECRET_MATERIAL_REFUSED guard.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Does W16 ever accept or hold my deployment private key?">Zero Key Custody</button>
+      <button type="button" class="lw-btn" data-quick="What are the five FVR-24 Web3 service pillars?">FVR-24 Pillars</button>
+      <button type="button" class="lw-btn" data-quick="How does the non-custodial deep-link builder work?">Pre-Sign Simulation</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W16 Web3 Services…" aria-label="Ask Solnik Inside W16" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W16 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Passage Stone</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W16_PASSAGE_STONE_ATRIUM",
+    "shortLabel": "01 The Passage Stone ",
+    "title": "The Passage Stone Atrium",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Bioluminescent deep-sea hall centering The Passage Stone cross-protocol architecture monolith.",
+    "shelves": [
+      "Non-Custodial Web3 Principles",
+      "File 174 W16 Service Rule (PRV Only)"
+    ],
+    "endpoint": "/api/world/W16/rooms"
+  },
+  {
+    "id": "W16_PASSAGE_REGISTRY_COUNTER",
+    "shortLabel": "02 Passage Registry &",
+    "title": "Passage Registry & Service Order Counter",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Persistent service-order counter logging non-custodial Web3 architecture requests and shareable deep links.",
+    "shelves": [
+      "Persistent Passage Registry",
+      "Shareable 1-Click Chain Deep Links"
+    ],
+    "endpoint": "/api/w16/service-order"
+  },
+  {
+    "id": "W16_ARCHITECTURE_GUIDANCE_HALL",
+    "shortLabel": "03 Non-Custodial Arch",
+    "title": "Non-Custodial Architecture Guidance Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Blueprint gallery documenting MetaMask Chain 777111 integration, ABI encoding, and read-only Solana links.",
+    "shelves": [
+      "Chain 777111 RPC Integration Guide",
+      "Solana Read-Only Boundary Guide"
+    ],
+    "endpoint": "/api/institution/W16/service"
+  },
+  {
+    "id": "W16_ZERO_KEY_CUSTODY_ROOM",
+    "shortLabel": "04 Zero-Key-Custody V",
+    "title": "Zero-Key-Custody Verification Room",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Audit room proving no server endpoint accepts or stores seed phrases or private keys.",
+    "shelves": [
+      "SECRET_MATERIAL_REFUSED Guard",
+      "Client-Side WebCrypto Standard"
+    ],
+    "endpoint": "/api/w29/shield/posture"
+  },
+  {
+    "id": "W16_DEEPLINK_SECURITY_DESK",
+    "shortLabel": "05 Deep-Link & Securi",
+    "title": "Deep-Link & Security Chamber Desk",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Generates verified provadia:// and ?action= deep links paired with pre-sign eth_call simulation.",
+    "shelves": [
+      "Deep-Link Generator Schema",
+      "Security Chamber Simulation Rules"
+    ],
+    "endpoint": "/api/chain/deeplink"
+  },
+  {
+    "id": "W16_FVR24_FIVE_PILLARS_HALL",
+    "shortLabel": "06 FVR-24 Five-Pillar",
+    "title": "FVR-24 Five-Pillar Web3 Sequence Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Master Plan 2 FVR-24 / CIV-053 five-pillar Web3 staging hall: Sentinel, Token Factory, Coin Website Studio, Merchant Commerce, and AI dApp / Smart Contract Studio.",
+    "shelves": [
+      "Pillar 1: Sentinel Monitoring",
+      "Pillar 2: Token Factory & Pillar 3: Coin Website Studio",
+      "Pillar 4: Merchant Commerce & Pillar 5: AI dApp / Smart Contract Studio"
+    ],
+    "endpoint": "/api/services51"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W16",
+      worldName: "Web3 Services",
+      instrumentName: "The Passage Stone",
+      portalInscription: "W16 · WEB3 SERVICES · THE PASSAGE STONE",
+      palette: {"sky":266779,"fog":333858,"floor":794926,"stone":2375247,"bronze":9407052,"gold":5104104,"accent":5104104,"secondary":15780213},
+      solnikGlowHex: "#4de1e8",
+      solnikAccessory: "Passage Stone Signet",
+      mayorName: "Mayor Nerissa Deep",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW16Build').addEventListener('click', () => {
+        const p = document.getElementById('w16Pillar').value;
+        document.getElementById('w16Out').textContent = 'provadia://action/w16-order?pillar=' + p + '&chainId=777111&rail=PRV_ONLY&preSignSim=eth_call (Non-Custodial · Zero Keys Held)';
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W16",
+        worldName: "Web3 Services",
+        worldContextSummary: "Web3 Services (W16 — The Passage Stone): Abyssal Turquoise Solnik, FVR-24 Five-Pillar Web3 Sequence, PRV-only File 174 settlement, non-custodial pre-simulated deep links, SECRET_MATERIAL_REFUSED guard.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

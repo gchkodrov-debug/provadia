@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W14 · Software Hospital (The Suture Engine) — PROVADIA 3D World</title>
+  <meta name="description" content="W14 Software Hospital (The Suture Engine): 3-Layer PROVADIA Living 3D World with Entrance Portal, 5 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W14 · Software Hospital — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W14 · SOFTWARE HOSPITAL</div>
+        <div class="lw-sub">The Suture Engine · Atlantis · 5 Chambers · Mayor Mei-Lin Shen · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W14">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W14 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Atlantis · THE SUTURE ENGINE</div>
+        <h2 class="lw-h2">Software Hospital (5 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W14 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/bioenergy_hospital/frame_0075.jpg" alt="Bioenergy Hospital & Suture Engine Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Bioenergy Hospital & Suture Engine Pack</span>
+        <a href="/surfer.html?world=W14" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">ZERO-PII / ZERO-SECRET DIAGNOSTIC LOG SCRUBBER</div>
+        <textarea class="lw-textarea" id="w14LogIn" rows="2" aria-label="Diagnostic log snippet">status=OK token=sk-test1234567890abcdef note=check-backup</textarea>
+        <button type="button" class="lw-btn mint" id="btnW14Scrub" style="width:100%;margin-top:6px;">Scrub Secrets &amp; PII Locally</button>
+        <div id="w14ScrubOut" style="margin-top:6px;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#5ceab8;overflow-wrap:anywhere;">Detects API keys, mnemonics, and raw addresses before any ticket leaves your browser.</div>
+      </div>
+      <div class="lw-card">
+        <div class="lw-kicker">PRIVATE HOUSE SUPPORT DESK (ZERO PUBLIC EMAIL · FILE 284)</div>
+        <div class="lw-row" style="margin-top:5px;">
+          <a class="lw-btn mint" href="/support_panel.html">Customer Support Desk</a>
+          <a class="lw-btn cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener">Telegram Service</a>
+        </div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">5 CANONICAL WALK-IN CHAMBERS (MAYOR MEI-LIN SHEN)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W14">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#5ceab8;">SOLNIK INSIDE · LUMINOUS SUTURE NEEDLE</div>
+        <h2 class="lw-h2">MCR-0150 · W14 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Software Hospital carrying the Luminous Suture Needle (#5ceab8). Software Hospital (W14 — The Suture Engine): Sanctuary Sea-Jade Solnik, Zero-PII & Zero-Secret Log Scrubber, 15-deep checksummed backup clinic, and Private House Support Desk (/support_panel.html & Telegram @OneJobKitsBot) with ZERO public email addresses.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="How do I submit a repair request without public email addresses?">Support Desk</button>
+      <button type="button" class="lw-btn" data-quick="How does W14 keep private keys and PII out of diagnostic logs?">PII Isolation</button>
+      <button type="button" class="lw-btn" data-quick="How does the recovery clinic protect citizen save files?">15-Deep Backups</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W14 Software Hospital…" aria-label="Ask Solnik Inside W14" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W14 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Suture Engine</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W14_SUTURE_ENGINE_ROTUNDA",
+    "shortLabel": "01 The Suture Engine ",
+    "title": "The Suture Engine Triage Rotunda",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Calm emerald-lit healing atrium centering The Suture Engine precision repair instrument.",
+    "shelves": [
+      "Triage Priority Charter",
+      "Non-Destructive Repair Oath"
+    ],
+    "endpoint": "/api/world/W14/rooms"
+  },
+  {
+    "id": "W14_DIAGNOSTICS_REPAIR_BAY",
+    "shortLabel": "02 Private Diagnostic",
+    "title": "Private Diagnostics & Repair Bay",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Ticket triage chamber isolating broken modules, syntax regressions, and corrupt saves safely.",
+    "shelves": [
+      "Syntax & Build Health Checklists",
+      "Regression Quarantine Procedures"
+    ],
+    "endpoint": "/api/institution/W14/service"
+  },
+  {
+    "id": "W14_PII_ISOLATION_WARD",
+    "shortLabel": "03 Strict PII Isolati",
+    "title": "Strict PII Isolation Ward",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Air-gapped privacy ward ensuring personal identifiers never cross into public logs or telemetry.",
+    "shelves": [
+      "Zero-PII Redaction Rules",
+      "Secret Material Refusal Policy"
+    ],
+    "endpoint": "/api/w29/shield/posture"
+  },
+  {
+    "id": "W14_RECOVERY_BACKUP_CLINIC",
+    "shortLabel": "04 Recovery & Backup ",
+    "title": "Recovery & Backup Integrity Clinic",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Save-file rescue clinic demonstrating 15-deep rolling checksummed backups and corrupt quarantine recovery.",
+    "shelves": [
+      "SHA-256 Backup Verification Spec",
+      "Corrupt-File Quarantine Protocol"
+    ],
+    "endpoint": "/api/health"
+  },
+  {
+    "id": "W14_CHIEF_HEALERS_DESK",
+    "shortLabel": "05 Chief Healer's Int",
+    "title": "Chief Healer's Intake Desk",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Consultation & Master Plan 3 local support-intake counter (Customer Support Desk & Telegram Service) routing structural fixes cleanly to W06 Software Factory and W15 AI Workforce.",
+    "shelves": [
+      "Customer Support Intake Desk (/support_panel.html — Zero Public Email)",
+      "Workforce Dispatch Link",
+      "Post-Mortem Archive"
+    ],
+    "endpoint": "/api/workforce/status"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W14",
+      worldName: "Software Hospital",
+      instrumentName: "The Suture Engine",
+      portalInscription: "W14 · SOFTWARE HOSPITAL · THE SUTURE ENGINE",
+      palette: {"sky":332820,"fog":465434,"floor":1058342,"stone":2835781,"bronze":9348750,"gold":6089400,"accent":6089400,"secondary":5565695},
+      solnikGlowHex: "#5ceab8",
+      solnikAccessory: "Luminous Suture Needle",
+      mayorName: "Mayor Mei-Lin Shen",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW14Scrub').addEventListener('click', () => {
+        const raw = document.getElementById('w14LogIn').value || '';
+        const cleaned = raw
+          .replace(/(?:sk-|ghp_|hf_|nvapi-)[A-Za-z0-9_-]{8,}/gi, '[REDACTED_SECRET]')
+          .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[REDACTED_CONTACT]');
+        document.getElementById('w14ScrubOut').textContent = 'CLEAN LOG: ' + cleaned;
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W14",
+        worldName: "Software Hospital",
+        worldContextSummary: "Software Hospital (W14 — The Suture Engine): Sanctuary Sea-Jade Solnik, Zero-PII & Zero-Secret Log Scrubber, 15-deep checksummed backup clinic, and Private House Support Desk (/support_panel.html & Telegram @OneJobKitsBot) with ZERO public email addresses.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

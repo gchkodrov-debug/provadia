@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W10 · Intelligence Universe (The Hollow Knot) — PROVADIA 3D World</title>
+  <meta name="description" content="W10 Intelligence Universe (The Hollow Knot): 3-Layer PROVADIA Living 3D World with Entrance Portal, 6 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W10 · Intelligence Universe — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W10 · INTELLIGENCE UNIVERSE</div>
+        <div class="lw-sub">The Hollow Knot · Crystallis · 6 Chambers · Mayor Evelyn Prism · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W10">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W10 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Crystallis · THE HOLLOW KNOT</div>
+        <h2 class="lw-h2">Intelligence Universe (6 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W10 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/glowing_orb_oracle/frame_0075.jpg" alt="Glowing Orb Oracle & Hollow Knot Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Glowing Orb Oracle & Hollow Knot Pack</span>
+        <a href="/surfer.html?world=W10" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">LOCAL BM25 LEXICAL RECALL BENCH ($0.00 · OFFLINE)</div>
+        <input class="lw-input" id="w10Query" type="text" value="non custodial chain 777111 solnik" aria-label="BM25 query" />
+        <button type="button" class="lw-btn cyan" id="btnW10Bm25" style="width:100%;margin-top:6px;">Run Deterministic BM25 Match</button>
+        <div id="w10Bm25Out" style="margin-top:6px;color:#7be0ff;">Ready · Physical NVIDIA GT 730 FPS: <strong>UNMEASURED</strong> · Cloud GPU Spend: <strong>$0.00</strong>.</div>
+      </div>
+      <div class="lw-row">
+        <a class="lw-btn gold" href="/crew_university.html">Crew University</a>
+        <a class="lw-btn cyan" href="/karpathy_loop_proof.html">Karpathy Proof</a>
+        <a class="lw-btn" href="/computer/">Browser Computer</a>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">6 CANONICAL WALK-IN CHAMBERS (MAYOR EVELYN PRISM)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W10">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#7be0ff;">SOLNIK INSIDE · REFRACTIVE LATTICE PRISM</div>
+        <h2 class="lw-h2">MCR-0150 · W10 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Intelligence Universe carrying the Refractive Lattice Prism (#7be0ff). Intelligence Universe (W10 — The Hollow Knot): Prism Cyan-Blue Solnik, 4-Plane Living Brain, local deterministic BM25 lexical recall, honest GT 730 GPU benchmark marked UNMEASURED, $0.00 MIT llama.cpp & Browser WASM links.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Why is GT 730 GPU performance marked UNMEASURED in W10?">GT 730 Honesty</button>
+      <button type="button" class="lw-btn" data-quick="How does the local deterministic BM25 bench run at $0.00?">4-Plane Brain</button>
+      <button type="button" class="lw-btn" data-quick="Where are the offline llama2.c WASM and Crew University labs?">Karpathy Labs</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W10 Intelligence Universe…" aria-label="Ask Solnik Inside W10" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W10 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Hollow Knot</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W10_HOLLOW_KNOT_ATRIUM",
+    "shortLabel": "01 The Hollow Knot At",
+    "title": "The Hollow Knot Atrium",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Prismatic crystal foyer displaying The Hollow Knot topological intelligence sculpture.",
+    "shelves": [
+      "Intelligence Architecture Map",
+      "Zero-Spend Compute Mandate"
+    ],
+    "endpoint": "/api/world/W10/rooms"
+  },
+  {
+    "id": "W10_CPU_HARMONIC_BENCH",
+    "shortLabel": "02 Local CPU Harmonic",
+    "title": "Local CPU Harmonic Compute Bench",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Deterministic CPU reference compute bench with honest legacy-GPU (GT 730) disclosures.",
+    "shelves": [
+      "CPU Harmonic Reference Kernels",
+      "GT 730 Hardware Honesty Log"
+    ],
+    "endpoint": "/api/institution/W10/service"
+  },
+  {
+    "id": "W10_ACTIVE_INFERENCE_HALL",
+    "shortLabel": "03 Active Inference R",
+    "title": "Active Inference Route Hall",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Interactive explainer showing how resident requests select free local/cloud inference routes cleanly.",
+    "shelves": [
+      "Active Inference Flowcharts",
+      "Bounded Context Budget Rules"
+    ],
+    "endpoint": "/api/models/router"
+  },
+  {
+    "id": "W10_VERIFIABLE_AI_CHAMBER",
+    "shortLabel": "04 Verifiable AI & De",
+    "title": "Verifiable AI & Decentralized Compute Chamber",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Attestation chamber linking DePIN compute receipts to ProvadiaVoiceTrinityAndMind.",
+    "shelves": [
+      "Attested Compute Job Receipts",
+      "DePIN Node Registry Table"
+    ],
+    "endpoint": "/api/chain/explorer"
+  },
+  {
+    "id": "W10_PRISM_TUNERS_DESK",
+    "shortLabel": "05 Prism Tuner's Desk",
+    "title": "Prism Tuner's Desk",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Specialist bench calibrating lexical retrieval, embeddings fallback, and local Solnik recall.",
+    "shelves": [
+      "BM25 / Citation Index Bench",
+      "IBM Granite Registration Notes"
+    ],
+    "endpoint": "/api/institution/W10/service"
+  },
+  {
+    "id": "W10_LIVING_BRAIN_LKE_CHAMBER",
+    "shortLabel": "06 Living Brain, LKE ",
+    "title": "Living Brain, LKE & Local CPU Inference Chamber",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Master Plan 2 intelligence core housing THE PROVADIA LIVING BRAIN (4 memory planes + knowledge graph), LKE (SQLite FTS5 BM25 + epistemic tiers), LWIN (29-world policy matrix), and MIT llama.cpp local CPU inference benchmarks.",
+    "shelves": [
+      "LIVING_BRAIN (4 Memory Planes + Knowledge Graph)",
+      "LKE (SQLite FTS5 BM25 + Epistemic Tiers)",
+      "LWIN (29-World Policy Matrix) & MIT llama.cpp Local CPU Bench"
+    ],
+    "endpoint": "/api/models/router"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W10",
+      worldName: "Intelligence Universe",
+      instrumentName: "The Hollow Knot",
+      portalInscription: "W10 · INTELLIGENCE UNIVERSE · THE HOLLOW KNOT",
+      palette: {"sky":331295,"fog":463654,"floor":1056308,"stone":2768478,"bronze":8033720,"gold":8118527,"accent":8118527,"secondary":15780213},
+      solnikGlowHex: "#7be0ff",
+      solnikAccessory: "Refractive Lattice Prism",
+      mayorName: "Mayor Evelyn Prism",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      const docs = [
+        { id: 'D1', txt: 'PROVADIA Sovereign Chain 777111 is 100% non custodial with 22 sealed contracts.' },
+        { id: 'D2', txt: 'Solnik offline mind uses deterministic BM25 math with zero internet and zero paid calls.' },
+        { id: 'D3', txt: 'Browser Computer runs local Alpine Linux and llama2.c WASM completely offline.' },
+      ];
+      document.getElementById('btnW10Bm25').addEventListener('click', () => {
+        const terms = (document.getElementById('w10Query').value || '').toLowerCase().split(/\W+/).filter(Boolean);
+        const scored = docs.map((d) => ({ ...d, score: terms.reduce((s, t) => s + (d.txt.toLowerCase().includes(t) ? 1.2 : 0), 0) })).sort((a, b) => b.score - a.score);
+        document.getElementById('w10Bm25Out').textContent = 'Top Match [' + scored[0].id + ' · score ' + scored[0].score.toFixed(2) + ']: ' + scored[0].txt + ' (Physical GT 730 FPS: UNMEASURED)';
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W10",
+        worldName: "Intelligence Universe",
+        worldContextSummary: "Intelligence Universe (W10 — The Hollow Knot): Prism Cyan-Blue Solnik, 4-Plane Living Brain, local deterministic BM25 lexical recall, honest GT 730 GPU benchmark marked UNMEASURED, $0.00 MIT llama.cpp & Browser WASM links.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

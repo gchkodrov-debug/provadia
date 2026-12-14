@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W26 · The Vault of Eternity (The Strata Seal) — PROVADIA 3D World</title>
+  <meta name="description" content="W26 The Vault of Eternity (The Strata Seal): 3-Layer PROVADIA Living 3D World with Entrance Portal, 5 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W26 · The Vault of Eternity — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W26 · THE VAULT OF ETERNITY</div>
+        <div class="lw-sub">The Strata Seal · Sovereign Capital · 5 Chambers · Mayor Imhotep Custos · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W26">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W26 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Sovereign Capital · THE STRATA SEAL</div>
+        <h2 class="lw-h2">The Vault of Eternity (5 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W26 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/subterranean_mechanism_entry/frame_0075.jpg" alt="Strata Seal & Vault River Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Strata Seal & Vault River Pack</span>
+        <a href="/surfer.html?world=W26" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card warn-border">
+        <div class="lw-kicker">PROTECTED CIVIC COMMONS &amp; PQC HONESTY DISCLOSURE</div>
+        <strong>W26 PROTECTED CIVIC WORLD</strong> · Non-Custodial Only (House never holds seed phrases).<br/>
+        <strong>NIST FIPS 203/204/205 Honesty:</strong> Existing Solana <code>Ed25519</code> assets are <strong>NOT yet quantum-resistant</strong>.
+      </div>
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">8-CHAMBER CONTENT-ADDRESSED SHA-256 CHECKER</div>
+        <input class="lw-input" id="w26Snap" type="text" value="PROVADIA_VAULT_SNAPSHOT_SEAL_V31" aria-label="Snapshot payload" />
+        <button type="button" class="lw-btn gold" id="btnW26Hash" style="width:100%;margin-top:6px;">Verify Vault Seal Hash</button>
+        <div id="w26Out" style="margin-top:6px;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#c89b52;overflow-wrap:anywhere;">Anchor: ProvadiaVaultOfEternity (0x4ed7…e1C1) · Paper-only user seed hygiene.</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">5 CANONICAL WALK-IN CHAMBERS (MAYOR IMHOTEP CUSTOS)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W26">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#c89b52;">SOLNIK INSIDE · STRATA-SEAL SIGNET RING</div>
+        <h2 class="lw-h2">MCR-0150 · W26 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at The Vault of Eternity carrying the Strata-Seal Signet Ring (#c89b52). The Vault of Eternity (W26 — The Strata Seal): Vault Amber-Gold Solnik, PROTECTED CIVIC WORLD, ProvadiaVaultOfEternity (0x4ed7…e1C1), non-custodial guardian recovery (paper seed only, zero house keys), NIST FIPS 203/204/205 PQC backup notes with honest disclosure that existing Solana Ed25519 assets are not yet quantum-resistant.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Are existing Solana Ed25519 assets quantum-resistant today?">PQC Ed25519 Honesty</button>
+      <button type="button" class="lw-btn" data-quick="Can the Vault of Eternity recover a lost seed phrase for me?">Seed Recovery Law</button>
+      <button type="button" class="lw-btn" data-quick="Is World 26 locked as a Protected Civic World?">Protected Vault</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W26 The Vault of Eternity…" aria-label="Ask Solnik Inside W26" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W26 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Strata Seal</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W26_STRATA_SEAL_ANTECHAMBER",
+    "shortLabel": "01 The Strata Seal An",
+    "title": "The Strata Seal Antechamber",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Monumental limestone-and-bronze vault foyer centering The Strata Seal interlocking vault instrument.",
+    "shelves": [
+      "Sovereign Preservation Charter",
+      "Protected Civic Commons Seal"
+    ],
+    "endpoint": "/api/world/W26/rooms"
+  },
+  {
+    "id": "W26_MULTISIG_TIMELOCK_VAULT",
+    "shortLabel": "02 Multisig, Time-Loc",
+    "title": "Multisig, Time-Locked & PQC-Signed Treasury Vault",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "On-chain vault monitor inspecting ProvadiaVaultOfEternity (0x4ed7...e1C1) timelock/multisig thresholds and Master Plan 2 NIST FIPS 203/204/205 post-quantum signed disaster-recovery backups.",
+    "shelves": [
+      "ProvadiaVaultOfEternity (0x4ed7c70F96B99c776995fB64377f0d4aB3B0e1C1)",
+      "NIST FIPS 203/204/205 Post-Quantum Signed Backups (@noble/post-quantum MIT)",
+      "Honest Disclosure: Existing Solana Ed25519 Assets Are Not Yet Quantum-Resistant"
+    ],
+    "endpoint": "/api/chain/explorer"
+  },
+  {
+    "id": "W26_GUARDED_KEY_RECOVERY",
+    "shortLabel": "03 Guarded Key Recove",
+    "title": "Guarded Key Recovery Rules Chamber",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Non-custodial guardian recovery specification chamber (Service 36) without any house key holding.",
+    "shelves": [
+      "Pre-Set Guardian Recovery Rules",
+      "Paper-Only Seed Backup Standard"
+    ],
+    "endpoint": "/api/institution/W26/service"
+  },
+  {
+    "id": "W26_EIGHT_CHAMBER_BACKUP_HALL",
+    "shortLabel": "04 8-Chamber Versione",
+    "title": "8-Chamber Versioned Backup & Dedupe Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "8-chamber vault exercising content-addressed versioning, deduplication, revocation, and zero-external-call safety.",
+    "shelves": [
+      "8-Chamber Fixture Matrix",
+      "SHA-256 Dedupe & Revocation Proof"
+    ],
+    "endpoint": "/api/institution/W26/service"
+  },
+  {
+    "id": "W26_SEAL_KEEPERS_DESK",
+    "shortLabel": "05 Seal Keeper's Veri",
+    "title": "Seal Keeper's Verification Desk",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Final seal audit counter verifying frozen releases v4 through v11.1 remain 100% untouched.",
+    "shelves": [
+      "Frozen Release Non-Destructive Rule",
+      "Release SHA-256 Digest Ledger"
+    ],
+    "endpoint": "/api/workforce/status"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W26",
+      worldName: "The Vault of Eternity",
+      instrumentName: "The Strata Seal",
+      portalInscription: "W26 · THE VAULT OF ETERNITY · THE STRATA SEAL",
+      palette: {"sky":1051911,"fog":1380617,"floor":2235153,"stone":4536616,"bronze":12094276,"gold":13146962,"accent":13146962,"secondary":5565695},
+      solnikGlowHex: "#c89b52",
+      solnikAccessory: "Strata-Seal Signet Ring",
+      mayorName: "Mayor Imhotep Custos",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW26Hash').addEventListener('click', async () => {
+        const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(document.getElementById('w26Snap').value || ''));
+        document.getElementById('w26Out').textContent = 'Vault Content-Address SHA-256: ' + Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join('');
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W26",
+        worldName: "The Vault of Eternity",
+        worldContextSummary: "The Vault of Eternity (W26 — The Strata Seal): Vault Amber-Gold Solnik, PROTECTED CIVIC WORLD, ProvadiaVaultOfEternity (0x4ed7…e1C1), non-custodial guardian recovery (paper seed only, zero house keys), NIST FIPS 203/204/205 PQC backup notes with honest disclosure that existing Solana Ed25519 assets are not yet quantum-resistant.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

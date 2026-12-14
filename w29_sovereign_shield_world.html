@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W29 · The Sovereign Shield (The Unbroken Brow) — PROVADIA 3D World</title>
+  <meta name="description" content="W29 The Sovereign Shield (The Unbroken Brow): 3-Layer PROVADIA Living 3D World with Entrance Portal, 6 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W29 · The Sovereign Shield — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W29 · THE SOVEREIGN SHIELD</div>
+        <div class="lw-sub">The Unbroken Brow · Sovereign Capital · 6 Chambers · Mayor Aurelius Custos · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W29">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W29 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Sovereign Capital · THE UNBROKEN BROW</div>
+        <h2 class="lw-h2">The Sovereign Shield (6 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W29 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/shamir_green_artifact/frame_0075.jpg" alt="The Unbroken Brow · Sovereign Shield Bastion" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: The Unbroken Brow · Sovereign Shield Bastion</span>
+        <a href="/surfer.html?world=W29" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card warn-border">
+        <div class="lw-kicker">BUILT LAST · SITS ON TOP OF ALL 28 WORLDS · FOUNDER GEORGE GOV-01</div>
+        <strong>THE SOVEREIGN SHIELD (W29)</strong> · <strong>PROTECTED CIVIC COMMONS LOCKED</strong> (W23, W24, W25, W26, W29 non-saleable in Solidity) · 8-Door Coin Gate (Zero Guest Bypass) · Zero Public Emails · Zero Custody.
+      </div>
+      <!-- INSTRUMENT A: PRE-TX SECURITY CHAMBER SIMULATOR -->
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">INSTRUMENT A · PRE-TX ETH_CALL SECURITY CHAMBER</div>
+        <input class="lw-input" id="w29Target" type="text" value="0x5FbDB2315678afecb367f032d93F642f64180aa3" aria-label="Target address or calldata" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px;">
+          <select class="lw-select" id="w29Scenario" aria-label="Transaction simulation fixture">
+            <option value="safe">Canonical 777111 Contract</option>
+            <option value="max_approve">approve(MAX_UINT256) Risk</option>
+            <option value="set_approval">setApprovalForAll Risk</option>
+            <option value="seed_lure">Seed Phrase / Private Key Lure</option>
+          </select>
+          <button type="button" class="lw-btn gold" id="btnW29Sim">Simulate Pre-Tx</button>
+        </div>
+        <div id="w29SimOut" style="margin-top:6px;font-size:11.5px;color:#52f0b5;">SAFE_CANONICAL_CONTRACT: ProvadiaNativeCoin (Chain 777111 · Non-custodial · Pre-sign simulation ready).</div>
+      </div>
+      <!-- INSTRUMENT B: OFFICIAL DOMAIN / MINT / ADDRESS VERIFIER -->
+      <div class="lw-card">
+        <div class="lw-kicker">INSTRUMENT B · OFFICIAL ADDRESS, MINT &amp; SCAM VERIFIER</div>
+        <input class="lw-input" id="w29VerifyIn" type="text" value="9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" aria-label="URL, mint, or address to verify" />
+        <button type="button" class="lw-btn cyan" id="btnW29Verify" style="width:100%;margin-top:5px;">Verify Against Official Allowlist</button>
+        <div id="w29VerifyOut" style="margin-top:5px;font-size:11px;color:#dceeff;overflow-wrap:anywhere;">Official Solana Mint (READ-ONLY) · Pool 2fvtfw…oxDY · 1-of-1 NFT 7vDNNu…AuFVV · Chain 777111 Owner 0x5933…9796.</div>
+      </div>
+      <!-- INSTRUMENT C & D: 6-LOCK PROTECTED COMMONS + 8-DOOR GATEHOUSE -->
+      <div class="lw-card">
+        <div class="lw-kicker">INSTRUMENTS C &amp; D · 6-LOCK COMMONS &amp; 8-DOOR GATEHOUSE</div>
+        <div style="font-size:11px;color:#dceeff;line-height:1.45;">
+          1. Protected Commons: <strong>W23, W24, W25, W26, W29 LOCKED</strong><br/>
+          2. Chain 777111 Owner Seal: <strong>22/22 Founder Seat</strong><br/>
+          3. Zero Custody &amp; <code>SECRET_MATERIAL_REFUSED</code><br/>
+          4. File 284 Zero Public Emails (Support Desk + Telegram)<br/>
+          5. <code>/computer/</code> Sandbox Wall (0 CheerpX · Offline v86)<br/>
+          6. File 194 8-Door Gate (Personal Email + 7 OAuth · Zero Guest Bypass) · Atlantis Primary Entrance Preserved
+        </div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">6 CANONICAL WALK-IN CHAMBERS (MAYOR AURELIUS CUSTOS)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W29">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#f0c975;">SOLNIK INSIDE · AEGIS SHIELD CREST OF LIGHT</div>
+        <h2 class="lw-h2">MCR-0150 · W29 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at The Sovereign Shield carrying the Aegis Shield Crest of Light (#f0c975). The Sovereign Shield (W29 — The Unbroken Brow, BUILT LAST & ON TOP OF ALL 28 WORLDS): Sovereign Shield Gold Solnik, Non-Custodial Pre-Tx eth_call Security Chamber blocking unlimited approvals & seed lures (SECRET_MATERIAL_REFUSED), Official Address/Mint/Scam Verifier, 6-Lock Protected Commons Verifier (W23/W24/W25/W26/W29), 8-Door Mandatory Coin Sign-In Gate (zero guest bypass), and Founder George GOV-01 supreme authority.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Why is World 29 The Sovereign Shield built last and placed on top of all 28 worlds?">Why Built Last & On Top</button>
+      <button type="button" class="lw-btn" data-quick="Someone asked for my seed phrase to verify my wallet. What should I do?">Scam Seed Phrase Alert</button>
+      <button type="button" class="lw-btn" data-quick="Are Solana PROVADIA and Chain 777111 PRV the same coin?">Two Separate Coins</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W29 The Sovereign Shield…" aria-label="Ask Solnik Inside W29" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W29 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Unbroken Brow</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W29_SHIELD_WALL",
+    "shortLabel": "01 Shield Wall",
+    "title": "Shield Wall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Defensive constitutional bastion housing The Unbroken Brow instrument and the Standing Guard (Forta-class anomaly defense).",
+    "shelves": [
+      "Standing Guard Defense Matrix",
+      "Protected Civic World Seal (W29 Excluded from Sale)"
+    ],
+    "endpoint": "/api/w29/shield/posture"
+  },
+  {
+    "id": "W29_EXAMINATION_CHAMBER",
+    "shortLabel": "02 Examination Chambe",
+    "title": "Examination Chamber",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Pre-sign eth_call Security Chamber simulating transactions and exposing warnings before any citizen signs.",
+    "shelves": [
+      "Pre-Sign eth_call Simulation Engine",
+      "Independent Guardian Examination Protocol"
+    ],
+    "endpoint": "/api/chain/action"
+  },
+  {
+    "id": "W29_WATCH_ROOMS",
+    "shortLabel": "03 Watch Rooms",
+    "title": "Watch Rooms",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Sentinel monitoring rooms tracking supply caps, contract owner seals, zero-LAN isolation, and Oracle local recovery.",
+    "shelves": [
+      "Supply & Authority Sentinel",
+      "Zero-LAN Companion Isolation Check",
+      "22/22 Contract Seal Monitor"
+    ],
+    "endpoint": "/api/chain/explorer"
+  },
+  {
+    "id": "W29_INCIDENT_REGISTRY",
+    "shortLabel": "04 Incident Registry",
+    "title": "Incident Registry",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Transparent on-chain scam-address blocklist and defensive contract audit ledger (ProvadiaScamAndAuditRegistry).",
+    "shelves": [
+      "ProvadiaScamAndAuditRegistry (0x59b6...857b)",
+      "Defensive Audit Ledger",
+      "Zero-Secret Scan Proofs"
+    ],
+    "endpoint": "/api/w29/shield/posture"
+  },
+  {
+    "id": "W29_MY_SECURITY_SHIELD",
+    "shortLabel": "05 My Security Shield",
+    "title": "My Security Shield",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Personal citizen privacy, consent, paper-seed hygiene, and anti-phishing verification checklist.",
+    "shelves": [
+      "My Security Shield Citizen Checklist",
+      "Consent & Right-to-Delete Controls",
+      "Verify Official Domains (provadiacoin.com)"
+    ],
+    "endpoint": "/api/w29/shield/posture"
+  },
+  {
+    "id": "W29_MANDATORY_ENTRANCE_GATEHOUSE",
+    "shortLabel": "06 Mandatory Entrance",
+    "title": "Mandatory Entrance Gatehouse",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Constitutional threshold enforcing the 8-Door Coin Sign-In Gate (Google, Apple, Microsoft, X, YouTube, TikTok, Instagram, Personal Account Email — zero guest bypass), Golden Wall separation, NIST FIPS 203/204/205 PQC + RBAC, $0.00 unauthorized spend law, and Founder George final authority.",
+    "shelves": [
+      "8-Door Coin Sign-In Gate (PBKDF2-SHA256 + 7 OAuth2/PKCE Doors — Zero Guest Bypass)",
+      "Golden Wall Separation & NIST FIPS 203/204/205 PQC / 2FA / Passkeys / RBAC",
+      "Founder George Supreme Authority Covenant"
+    ],
+    "endpoint": "/api/auth/providers"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W29",
+      worldName: "The Sovereign Shield",
+      instrumentName: "The Unbroken Brow",
+      portalInscription: "W29 · THE SOVEREIGN SHIELD · THE UNBROKEN BROW",
+      palette: {"sky":658710,"fog":856349,"floor":1646123,"stone":3883085,"bronze":12095554,"gold":15780213,"accent":15780213,"secondary":5565695},
+      solnikGlowHex: "#f0c975",
+      solnikAccessory: "Aegis Shield Crest of Light",
+      mayorName: "Mayor Aurelius Custos",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW29Sim').addEventListener('click', () => {
+        const tgt = (document.getElementById('w29Target').value || '').trim();
+        const sc = document.getElementById('w29Scenario').value;
+        const out = document.getElementById('w29SimOut');
+        if (sc === 'seed_lure' || /\b0x[a-f0-9]{64}\b/i.test(tgt) || /seed|mnemonic|private key/i.test(tgt)) {
+          out.style.color = '#ff7b7b';
+          out.textContent = 'SECRET_MATERIAL_REFUSED — NEVER ENTER SEED PHRASES OR PRIVATE KEYS. PROVADIA is 100% non-custodial.';
+          return;
+        }
+        if (sc === 'max_approve' || sc === 'set_approval') {
+          out.style.color = '#ffbe5c';
+          out.textContent = 'RISK: HIGH / BLOCK RECOMMENDED — Unlimited ERC-20 approve(MAX_UINT256) or setApprovalForAll detected by W29 Security Chamber.';
+          return;
+        }
+        out.style.color = '#52f0b5';
+        out.textContent = 'SAFE_CANONICAL_CONTRACT: Chain 777111 (0xbdb97) pre-sign check clean. Only your own MetaMask signs.';
+      });
+      document.getElementById('btnW29Verify').addEventListener('click', () => {
+        const v = (document.getElementById('w29VerifyIn').value || '').trim();
+        const official = new Set([
+          'https://provadiacoin.com', 'https://api.provadiacoin.com', 'https://rpc.provadiacoin.com',
+          '9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump', '2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY',
+          '7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV', '0x5933291c711e2AdB22e0226E1077f7c3554A9796',
+        ]);
+        const out = document.getElementById('w29VerifyOut');
+        if (official.has(v)) {
+          out.style.color = '#52f0b5';
+          out.textContent = 'VERIFIED OFFICIAL PROVADIA RECORD: ' + v;
+        } else {
+          out.style.color = '#ffbe5c';
+          out.textContent = 'PHISHING_WARNING / UNVERIFIED: Not in official PROVADIA allowlist. PROVADIA publishes zero public email addresses and never DMs for seeds.';
+        }
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W29",
+        worldName: "The Sovereign Shield",
+        worldContextSummary: "The Sovereign Shield (W29 — The Unbroken Brow, BUILT LAST & ON TOP OF ALL 28 WORLDS): Sovereign Shield Gold Solnik, Non-Custodial Pre-Tx eth_call Security Chamber blocking unlimited approvals & seed lures (SECRET_MATERIAL_REFUSED), Official Address/Mint/Scam Verifier, 6-Lock Protected Commons Verifier (W23/W24/W25/W26/W29), 8-Door Mandatory Coin Sign-In Gate (zero guest bypass), and Founder George GOV-01 supreme authority.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

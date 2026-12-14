@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W19 · Global Merchant Alliance (The Covenant Hem) — PROVADIA 3D World</title>
+  <meta name="description" content="W19 Global Merchant Alliance (The Covenant Hem): 3-Layer PROVADIA Living 3D World with Entrance Portal, 6 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W19 · Global Merchant Alliance — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W19 · GLOBAL MERCHANT ALLIANCE</div>
+        <div class="lw-sub">The Covenant Hem · Aurelia · 6 Chambers · Mayor Samir Al-Qadir · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W19">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W19 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Aurelia · THE COVENANT HEM</div>
+        <h2 class="lw-h2">Global Merchant Alliance (6 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W19 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/orichalcum_alloy_relic/frame_0075.jpg" alt="Orichalcum Alloy & Covenant Hem Bazaar Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Orichalcum Alloy & Covenant Hem Bazaar Pack</span>
+        <a href="/surfer.html?world=W19" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card warn-border">
+        <div class="lw-kicker">FILE 183 EMPTY SHELVES &amp; ONEJOBKITS EMBASSY</div>
+        <strong>SHELF READY — PRODUCTS PENDING FROM HOUSE LINE</strong> · OneJobKits Desk: <strong>HOLD</strong> · Registration: <strong>$0 / Single-Level Only</strong> (optional Q-184 never gates).
+      </div>
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">80/20 ON-CHAIN COMMERCE SPLIT &amp; ANTI-PYRAMID CHECK</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px;">
+          <input class="lw-input" id="w19Prv" type="number" min="1" value="1000" aria-label="Sale price PRV" />
+          <select class="lw-select" id="w19Rail" aria-label="Merchant rail"><option value="PRV">PRV (Chain 777111)</option><option value="EBAY">eBay (Blocked)</option></select>
+        </div>
+        <button type="button" class="lw-btn gold" id="btnW19Calc" style="width:100%;margin-top:6px;">Compute 80/20 Split</button>
+        <div id="w19Out" style="margin-top:6px;color:#52f0b5;">1,000 PRV → Merchant Net: <strong>800.00 PRV (80%)</strong> · House Treasury: <strong>200.00 PRV (20%)</strong> (0xA51c…91C0).</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">6 CANONICAL WALK-IN CHAMBERS (MAYOR SAMIR AL-QADIR)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W19">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#e8b35a;">SOLNIK INSIDE · COVENANT HEM SIGNET RIBBON</div>
+        <h2 class="lw-h2">MCR-0150 · W19 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Global Merchant Alliance carrying the Covenant Hem Signet Ribbon (#e8b35a). Global Merchant Alliance (W19 — The Covenant Hem): Saffron Caravan Gold Solnik, $0 single-level merchant registration (anti-pyramid, 0 coins/NFTs required), 80/20 on-chain split (ProvadiaMerchantCommerce 0xA51c…91C0), eBay hard-blocked, File 183 empty House shelves, OneJobKits desk HOLD.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="How does the code-enforced 80/20 merchant settlement split work?">80/20 Split</button>
+      <button type="button" class="lw-btn" data-quick="Does merchant registration cost money or require optional quests?">Free Registration</button>
+      <button type="button" class="lw-btn" data-quick="Why are multi-level referrals and eBay blocked in W19?">Anti-Pyramid Law</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W19 Global Merchant Alliance…" aria-label="Ask Solnik Inside W19" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W19 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Covenant Hem</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W19_COVENANT_HEM_ENTRANCE",
+    "shortLabel": "01 The Covenant Hem E",
+    "title": "The Covenant Hem Entrance Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Golden colonnade bazaar hall centering The Covenant Hem fair-trade symbol.",
+    "shelves": [
+      "Merchant Fairness Covenant",
+      "Single-Level Anti-Pyramid Charter"
+    ],
+    "endpoint": "/api/world/W19/rooms"
+  },
+  {
+    "id": "W19_FREE_MERCHANT_DOOR",
+    "shortLabel": "02 Free Single-Level ",
+    "title": "Free Single-Level Merchant Registration Door",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Zero-barrier merchant registration ($0, 0 coins, 0 NFTs required) persisting approved merchant profiles.",
+    "shelves": [
+      "Free Merchant Registration Ledger ($0 / 0 Coins / 0 NFTs)"
+    ],
+    "endpoint": "/api/w19/merchant/register"
+  },
+  {
+    "id": "W19_HOUSE_MERCHANT_SHELVES",
+    "shortLabel": "03 House Merchant Pro",
+    "title": "House Merchant Product Shelves",
+    "subtitle": "SHELF_READY_PENDING_HOUSE",
+    "status": "SHELF_READY_PENDING_HOUSE",
+    "desc": "Dedicated merchant display galleries awaiting official PROVADIA House software & product launches.",
+    "shelves": [
+      "SHELF READY — PRODUCTS PENDING FROM HOUSE LINE"
+    ],
+    "endpoint": "/api/institution/W19/service"
+  },
+  {
+    "id": "W19_80_20_SETTLEMENT_HALL",
+    "shortLabel": "04 80/20 On-Chain Com",
+    "title": "80/20 On-Chain Commerce Settlement Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Transparent settlement hall showing ProvadiaMerchantCommerce 80% merchant / 20% ecosystem code-enforced split.",
+    "shelves": [
+      "ProvadiaMerchantCommerce (0xA51c...91C0)",
+      "80/20 Smart-Contract Fee Split Diagram"
+    ],
+    "endpoint": "/api/chain/explorer"
+  },
+  {
+    "id": "W19_BAZAAR_MASTERS_DESK",
+    "shortLabel": "05 Bazaar Master's De",
+    "title": "Bazaar Master's Desk",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Payment Law verification counter confirming PRV-only crafts vs 3-way software checkout (10% OFF in PRV).",
+    "shelves": [
+      "File 174 Payment Law Reference Card",
+      "eBay Hard-Block Notice"
+    ],
+    "endpoint": "/api/payment-law/evaluate"
+  },
+  {
+    "id": "W19_ONEJOBKITS_SISTER_EMBASSY",
+    "shortLabel": "06 OneJobKits Sister-",
+    "title": "OneJobKits Sister-Business Connection Desk",
+    "subtitle": "HOLD",
+    "status": "HOLD",
+    "desc": "Master Plan 3 designated connection desk linking PROVADIA to the OneJobKits sister business under Founder scope governance.",
+    "shelves": [
+      "OneJobKits Sister-Business Bridge Charter (Standby)",
+      "Zero-Unauthorized-Commerce & Zero-Spend Fence"
+    ],
+    "endpoint": "/api/institution/W19/service"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W19",
+      worldName: "Global Merchant Alliance",
+      instrumentName: "The Covenant Hem",
+      portalInscription: "W19 · GLOBAL MERCHANT ALLIANCE · THE COVENANT HEM",
+      palette: {"sky":1314569,"fog":1708811,"floor":2497811,"stone":4864810,"bronze":12093760,"gold":15250266,"accent":15250266,"secondary":5435573},
+      solnikGlowHex: "#e8b35a",
+      solnikAccessory: "Covenant Hem Signet Ribbon",
+      mayorName: "Mayor Samir Al-Qadir",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW19Calc').addEventListener('click', () => {
+        const amt = Math.max(0, Number(document.getElementById('w19Prv').value) || 0);
+        const rail = document.getElementById('w19Rail').value;
+        document.getElementById('w19Out').textContent = rail === 'EBAY'
+          ? 'HARD BLOCKED: eBay & multi-level recruitment are constitutionally prohibited in W19.'
+          : amt.toFixed(2) + ' PRV -> Merchant 80%: ' + (amt * 0.8).toFixed(2) + ' PRV | House Treasury 20%: ' + (amt * 0.2).toFixed(2) + ' PRV (Single-level · $0 reg).';
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W19",
+        worldName: "Global Merchant Alliance",
+        worldContextSummary: "Global Merchant Alliance (W19 — The Covenant Hem): Saffron Caravan Gold Solnik, $0 single-level merchant registration (anti-pyramid, 0 coins/NFTs required), 80/20 on-chain split (ProvadiaMerchantCommerce 0xA51c…91C0), eBay hard-blocked, File 183 empty House shelves, OneJobKits desk HOLD.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

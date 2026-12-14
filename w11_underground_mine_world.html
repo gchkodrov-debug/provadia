@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W11 · Underground Mine (The Vein Eater) — PROVADIA 3D World</title>
+  <meta name="description" content="W11 Underground Mine (The Vein Eater): 3-Layer PROVADIA Living 3D World with Entrance Portal, 5 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W11 · Underground Mine — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W11 · UNDERGROUND MINE</div>
+        <div class="lw-sub">The Vein Eater · Solnitsata · 5 Chambers · Mayor Boyan Kamenov · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W11">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W11 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Solnitsata · THE VEIN EATER</div>
+        <h2 class="lw-h2">Underground Mine (5 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W11 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/subterranean_mine/frame_0075.jpg" alt="Subterranean Mine & Orichalcum Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Subterranean Mine & Orichalcum Pack</span>
+        <a href="/surfer.html?world=W11" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">SOLNITSATA HALITE STRATA &amp; EPISTEMIC COMPARATOR</div>
+        <select class="lw-select" id="w11Strata" aria-label="Geological strata depth" style="margin-top:5px;">
+          <option value="tell">0m — Prehistoric Stone Tell &amp; Fortifications [EVIDENCE]</option>
+          <option value="kiln">-15m — ~5600 BCE Ceramic Briquetage Brine Kilns [EVIDENCE]</option>
+          <option value="diapir">-400m — Mirovo Permian Halite Rock-Salt Diapir [EVIDENCE]</option>
+          <option value="lore">Ring-3 — Subterranean Tide-Seal Quests [LEGEND_FICTION]</option>
+        </select>
+        <div id="w11Out" style="margin-top:6px;color:#dceeff;"><strong>[EVIDENCE]</strong> Provadia–Solnitsata (~5600–4300 BCE): Europe's oldest known prehistoric salt-production center. Non-extractive digital geology only.</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">5 CANONICAL WALK-IN CHAMBERS (MAYOR BOYAN KAMENOV)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W11">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#d49b4b;">SOLNIK INSIDE · HALITE LANTERN PICK</div>
+        <h2 class="lw-h2">MCR-0150 · W11 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Underground Mine carrying the Halite Lantern Pick (#d49b4b). Underground Mine (W11 — The Vein Eater): Crystalline Ochre Gold Solnik, Mirovo/Provadia-Solnitsata halite diapir & ~5600 BCE prehistoric brine-kiln [EVIDENCE] strictly separated from Ring-3 [LEGEND_FICTION] subterranean quest lore.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="What is the real archaeological evidence at Provadia-Solnitsata?">Solnitsata Evidence</button>
+      <button type="button" class="lw-btn" data-quick="Explain the Mirovo rock-salt diapir geology.">Mirovo Halite</button>
+      <button type="button" class="lw-btn" data-quick="How are Ring-3 subterranean quests separated from real history?">Lore Separation</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W11 Underground Mine…" aria-label="Ask Solnik Inside W11" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W11 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Vein Eater</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W11_VEIN_EATER_PORTAL",
+    "shortLabel": "01 The Vein Eater Des",
+    "title": "The Vein Eater Descent Portal",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Carved stone minehead housing The Vein Eater crystalline strata instrument.",
+    "shelves": [
+      "Subterranean Safety Lanterns",
+      "Provadia Salt Basin Map"
+    ],
+    "endpoint": "/api/world/W11/rooms"
+  },
+  {
+    "id": "W11_HALITE_GEOLOGY_CAVERN",
+    "shortLabel": "02 Provadia Halite Ge",
+    "title": "Provadia Halite Geological Model Cavern",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Interactive 3D cross-section of the Mirovo / Provadia rock-salt diapir and brine springs.",
+    "shelves": [
+      "Halite Diapir Cross-Section",
+      "Brine Salinity Educational Charts"
+    ],
+    "endpoint": "/api/institution/W11/service"
+  },
+  {
+    "id": "W11_BRINE_KILN_ALCOVE",
+    "shortLabel": "03 Prehistoric Brine-",
+    "title": "Prehistoric Brine-Kiln Evidence Alcove",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Evidence-badged reconstruction of Neolithic/Chalcolithic ceramic brine-evaporation vessels (~5600 BCE).",
+    "shelves": [
+      "EVIDENCE: Provadia-Solnitsata Ceramic Briquetage Reconstructions"
+    ],
+    "endpoint": "/api/institution/W11/service"
+  },
+  {
+    "id": "W11_STRATA_SURVEY_CHAMBER",
+    "shortLabel": "04 Subterranean Strat",
+    "title": "Subterranean Strata Survey Chamber",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Survey bench connecting cavern resonance echoes to Atlantis South Bridge tide-seals (Ring 3 fiction).",
+    "shelves": [
+      "LEGEND_FICTION: Tide-Seal Resonance Notes",
+      "Surveyor Borislav Fieldbook"
+    ],
+    "endpoint": "/api/rpg/quests"
+  },
+  {
+    "id": "W11_CAVERN_GUIDE_DESK",
+    "shortLabel": "05 Cavern Guide's Lan",
+    "title": "Cavern Guide's Lantern Desk",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Lantern station coordinating underground passage transit back to Atlantis and Solnitsata.",
+    "shelves": [
+      "Archaeological Passage Timetable",
+      "Lantern Care Guide"
+    ],
+    "endpoint": "/api/towns29"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W11",
+      worldName: "Underground Mine",
+      instrumentName: "The Vein Eater",
+      portalInscription: "W11 · UNDERGROUND MINE · THE VEIN EATER",
+      palette: {"sky":1182983,"fog":1511432,"floor":2497554,"stone":5061675,"bronze":11764284,"gold":13933387,"accent":13933387,"secondary":5565695},
+      solnikGlowHex: "#d49b4b",
+      solnikAccessory: "Halite Lantern Pick",
+      mayorName: "Mayor Boyan Kamenov",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      const strataMap = {
+        tell: '[EVIDENCE] 0m Tell Surface: Prehistoric fortified stone settlement excavated by NAIM-BAS archaeologists.',
+        kiln: '[EVIDENCE] -15m Brine Kilns: ~5600 BCE ceramic briquetage vessels used to evaporate salt loaves — real Bulgarian prehistory.',
+        diapir: '[EVIDENCE] -400m Mirovo Halite Diapir: Natural subterranean rock-salt dome feeding the brine springs of Provadia.',
+        lore: '[LEGEND_FICTION] Ring-3 Tide-Seal Quest Lore: Creative optional RPG exploration strictly separated from real archaeology.',
+      };
+      document.getElementById('w11Strata').addEventListener('change', (e) => { document.getElementById('w11Out').textContent = strataMap[e.target.value]; });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W11",
+        worldName: "Underground Mine",
+        worldContextSummary: "Underground Mine (W11 — The Vein Eater): Crystalline Ochre Gold Solnik, Mirovo/Provadia-Solnitsata halite diapir & ~5600 BCE prehistoric brine-kiln [EVIDENCE] strictly separated from Ring-3 [LEGEND_FICTION] subterranean quest lore.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

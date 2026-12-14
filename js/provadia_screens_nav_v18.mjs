@@ -144,6 +144,15 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     group: 'CITIZEN',
   },
   {
+    id: 'w29_shield',
+    shortLabel: 'W29 Sovereign Shield',
+    title: 'World 29 · The Sovereign Shield (Built Last · On Top of All 28 Worlds)',
+    holds: 'Pre-Tx eth_call Security Chamber · Protected Civic Commons Lock (W23–W26, W29) · 8-Door Gate · Founder GOV-01',
+    href: '/w29_sovereign_shield_world.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
     id: 'globe_film',
     shortLabel: 'Globe Film',
     title: 'First-Hour Presentation · The Globe Film',
@@ -302,6 +311,7 @@ export function detectCurrentScreen(pathname = null) {
   if (path.includes('eye_of_eternity')) return find('eye');
   if (path.includes('/ha_e01') || path.includes('harmonic_atlas')) return find('ha_e01');
   if (path.includes('globe_film')) return find('globe_film');
+  if (path.includes('w29_sovereign_shield_world')) return find('w29_shield');
   if (path.includes('w21_blockchain_world')) return find('w21_ledger');
   if (path.includes('w20_wallet_exchange_world')) return find('w20_exchange');
   if (path.includes('w18_sovereign_estates_world')) return find('w18_estates');

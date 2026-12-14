@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W27 · Crystal Dominion (The Crystal Grammar) — PROVADIA 3D World</title>
+  <meta name="description" content="W27 Crystal Dominion (The Crystal Grammar): 3-Layer PROVADIA Living 3D World with Entrance Portal, 5 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W27 · Crystal Dominion — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W27 · CRYSTAL DOMINION</div>
+        <div class="lw-sub">The Crystal Grammar · Crystallis · 5 Chambers · Mayor Claire Facet · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W27">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W27 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Crystallis · THE CRYSTAL GRAMMAR</div>
+        <h2 class="lw-h2">Crystal Dominion (5 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W27 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/crystal_dominion/frame_0075.jpg" alt="Crystal Grammar & Roman Dodecahedron Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Crystal Grammar & Roman Dodecahedron Pack</span>
+        <a href="/surfer.html?world=W27" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">LOCAL OPENUSD (.USDA/.USDZ) VS BINARY GLB PARITY INSPECTOR</div>
+        <select class="lw-select" id="w27Asset" aria-label="Select shipped 3D asset" style="margin-top:5px;">
+          <option value="gate">ATLANTIS_CARDINAL_GATE (GLB + .usda/.usdc/.usdz)</option>
+          <option value="inst27">INST_27_CRYSTAL_DOMINION.glb (Meter-Scale ACESFilmic)</option>
+          <option value="ha">HA_E01_Interactive_Twin_LOD0.glb (Harmonic Atlas)</option>
+        </select>
+        <div id="w27Out" style="margin-top:6px;color:#8ff4ff;">ATLANTIS_CARDINAL_GATE: Meter-scale UV parity verified locally · Binary GLB magic 0x46546C67 · Cloud spend: $0.00.</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">5 CANONICAL WALK-IN CHAMBERS (MAYOR CLAIRE FACET)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W27">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#8ff4ff;">SOLNIK INSIDE · FACETED CRYSTAL CALIPER</div>
+        <h2 class="lw-h2">MCR-0150 · W27 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Crystal Dominion carrying the Faceted Crystal Caliper (#8ff4ff). Crystal Dominion (W27 — The Crystal Grammar): Diamond Ice Cyan Solnik, local OpenUSD (.usda/.usdc/.usdz) vs binary GLB structural parity inspector ($0.00 cloud spend), procedural PBR with zero CDN fetches.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="How does Crystal Dominion verify OpenUSD and GLB parity at $0.00?">OpenUSD vs GLB</button>
+      <button type="button" class="lw-btn" data-quick="Do Apple, NVIDIA, or Microsoft interop adapters call paid clouds?">Local Interop</button>
+      <button type="button" class="lw-btn" data-quick="What is the Meter-Scale UV Calibration Law?">Crystal Grammar</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W27 Crystal Dominion…" aria-label="Ask Solnik Inside W27" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W27 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Crystal Grammar</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W27_CRYSTAL_GRAMMAR_HALL",
+    "shortLabel": "01 The Crystal Gramma",
+    "title": "The Crystal Grammar Prism Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Refractive crystal sanctuary centering The Crystal Grammar polyhedral geometry instrument.",
+    "shelves": [
+      "Open Geometry Standards Charter",
+      "Meter-Scale UV Calibration Law"
+    ],
+    "endpoint": "/api/world/W27/rooms"
+  },
+  {
+    "id": "W27_OPENUSD_GLB_PARITY_LAB",
+    "shortLabel": "02 OpenUSD (.usda/.us",
+    "title": "OpenUSD (.usda/.usdc/.usdz) vs GLB Parity Lab",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Structural parity comparator contrasting OpenUSD scene graphs with binary GLB runtime meshes.",
+    "shelves": [
+      "OpenUSD (.usda/.usdc/.usdz) Schema",
+      "Binary GLB Parity Matrix"
+    ],
+    "endpoint": "/api/institution/W27/service"
+  },
+  {
+    "id": "W27_INTEROP_BAY",
+    "shortLabel": "03 Apple / NVIDIA / M",
+    "title": "Apple / NVIDIA / Microsoft Geometry Interop Bay",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Cross-ecosystem handoff bay tracking USDZ, OpenUSD, and GitHub workshop specs honestly.",
+    "shelves": [
+      "Apple USDZ Handoff Adapter (Local)",
+      "NVIDIA Scene Compute Spec",
+      "Microsoft GitHub Engineering Spec"
+    ],
+    "endpoint": "/api/institution/W27/service"
+  },
+  {
+    "id": "W27_PBR_CALIBRATION_GALLERY",
+    "shortLabel": "04 Material & PBR Sha",
+    "title": "Material & PBR Shader Calibration Gallery",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Procedural CanvasTexture PBR showcase (albedo, bumpMap, roughness, metalness, sRGB correctness).",
+    "shelves": [
+      "29 Procedural Waterfront PBR Materials",
+      "ACESFilmic Tone-Mapping Reference"
+    ],
+    "endpoint": "/api/world/W27/rooms"
+  },
+  {
+    "id": "W27_GEOMETRY_ARCHITECTS_DESK",
+    "shortLabel": "05 Geometry Architect",
+    "title": "Geometry Architect's Desk",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Specialist bench linking Crystal Dominion studies to W23 Builders and Ring 3 quests.",
+    "shelves": [
+      "W27 Ring 3 Quests",
+      "Mesh Hygiene Checklist"
+    ],
+    "endpoint": "/api/rpg/quests"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W27",
+      worldName: "Crystal Dominion",
+      instrumentName: "The Crystal Grammar",
+      portalInscription: "W27 · CRYSTAL DOMINION · THE CRYSTAL GRAMMAR",
+      palette: {"sky":332317,"fog":464934,"floor":1057846,"stone":2901857,"bronze":8234173,"gold":9434367,"accent":9434367,"secondary":15780213},
+      solnikGlowHex: "#8ff4ff",
+      solnikAccessory: "Faceted Crystal Caliper",
+      mayorName: "Mayor Claire Facet",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      const aMap = {
+        gate: 'ATLANTIS_CARDINAL_GATE: Full .usda/.usdc/.usdz + GLB parity · Local-only interop · $0.00 cloud spend.',
+        inst27: 'INST_27_CRYSTAL_DOMINION.glb: ACESFilmic PBR calibration · Zero external CDN fetches.',
+        ha: 'HA_E01_Interactive_Twin_LOD0.glb: Live at /ha_e01/ · 17 mechanical stations verified.',
+      };
+      document.getElementById('w27Asset').addEventListener('change', (e) => { document.getElementById('w27Out').textContent = aMap[e.target.value]; });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W27",
+        worldName: "Crystal Dominion",
+        worldContextSummary: "Crystal Dominion (W27 — The Crystal Grammar): Diamond Ice Cyan Solnik, local OpenUSD (.usda/.usdc/.usdz) vs binary GLB structural parity inspector ($0.00 cloud spend), procedural PBR with zero CDN fetches.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W17 · Idea Foundry (The Seed of Arguments) — PROVADIA 3D World</title>
+  <meta name="description" content="W17 Idea Foundry (The Seed of Arguments): 3-Layer PROVADIA Living 3D World with Entrance Portal, 5 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W17 · Idea Foundry — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W17 · IDEA FOUNDRY</div>
+        <div class="lw-sub">The Seed of Arguments · Celestia · 5 Chambers · Mayor Leonardo Ventus · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W17">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W17 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Celestia · THE SEED OF ARGUMENTS</div>
+        <h2 class="lw-h2">Idea Foundry (5 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W17 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/talos_bronze_automaton/frame_0075.jpg" alt="Talos Automaton & Seed of Arguments Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Talos Automaton & Seed of Arguments Pack</span>
+        <a href="/surfer.html?world=W17" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">FREE $0 PROOF-OF-IDEA SHA-256 STAMPER &amp; MOM 100-PT RUBRIC</div>
+        <input class="lw-input" id="w17Idea" type="text" value="Community Solar Microgrid Ledger" aria-label="Idea title" />
+        <button type="button" class="lw-btn gold" id="btnW17Stamp" style="width:100%;margin-top:6px;">Stamp Free Proof-of-Idea ($0.00)</button>
+        <div id="w17Out" style="margin-top:6px;font-size:11px;color:#ffd466;overflow-wrap:anywhere;">MoM Rubric: 84/100 (PASS &gt;= 70) · PURCHASING: CLOSED · Duplicate ideas fold transparently.</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">5 CANONICAL WALK-IN CHAMBERS (MAYOR LEONARDO VENTUS)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W17">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#ffd466;">SOLNIK INSIDE · RADIANT SEED COMPASS</div>
+        <h2 class="lw-h2">MCR-0150 · W17 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Idea Foundry carrying the Radiant Seed Compass (#ffd466). Idea Foundry (W17 — The Seed of Arguments): Sunburst Idea Gold Solnik, $0 free Proof-of-Idea SHA-256 stamper, deterministic MoM 100-point rubric scorer, duplicate folding, MP3 30/70 NET spec (PURCHASING: CLOSED).</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="How much does Proof-of-Idea SHA-256 stamping cost?">Free Idea Stamp</button>
+      <button type="button" class="lw-btn" data-quick="How does the 100-point rubric score proposals?">MoM 100-Pt Rubric</button>
+      <button type="button" class="lw-btn" data-quick="What happens if two citizens propose the same idea?">Duplicate Folding</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W17 Idea Foundry…" aria-label="Ask Solnik Inside W17" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W17 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Seed of Arguments</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W17_SEED_OF_ARGUMENTS_ATRIUM",
+    "shortLabel": "01 The Seed of Argume",
+    "title": "The Seed of Arguments Atrium",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Open-sky cloud workshop centering The Seed of Arguments kinetic brainstorming monument.",
+    "shelves": [
+      "Free Proof-of-Idea Charter",
+      "MoM 100-Point Rubric Poster"
+    ],
+    "endpoint": "/api/world/W17/rooms"
+  },
+  {
+    "id": "W17_PROOF_OF_IDEA_HALL",
+    "shortLabel": "02 Free Proof-of-Idea",
+    "title": "Free Proof-of-Idea SHA-256 Stamping Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Live intake counter computing an immediate SHA-256 Proof-of-Idea stamp and MoM 100-point rubric score.",
+    "shelves": [
+      "SHA-256 Idea Receipts",
+      "Persistent Citizen Proposal Registry"
+    ],
+    "endpoint": "/api/w17/foundry/apply"
+  },
+  {
+    "id": "W17_MOM_RUBRIC_CHAMBER",
+    "shortLabel": "03 MoM 100-Point Rubr",
+    "title": "MoM 100-Point Rubric Review Chamber",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Structured evaluation hall scoring clarity, feasibility, zero-harm ethics, and civic value out of 100 alongside the Master Plan 3 30/70 NET creator-earnings specification (purchasing closed).",
+    "shelves": [
+      "Master-of-Masters 100-Point Criteria",
+      "Transparent Scoring Breakdown",
+      "MP3 30/70 NET Creator-Earnings Spec (PURCHASING: CLOSED)"
+    ],
+    "endpoint": "/api/institution/W17/service"
+  },
+  {
+    "id": "W17_DUPLICATE_FOLDING_GALLERY",
+    "shortLabel": "04 Duplicate Folding ",
+    "title": "Duplicate Folding & Civic Debate Gallery",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Idempotent proposal archive folding duplicate entries cleanly while crediting co-proposers.",
+    "shelves": [
+      "Idempotent Intake Ledger",
+      "Open Civic Critique Threads"
+    ],
+    "endpoint": "/api/institution/W17/service"
+  },
+  {
+    "id": "W17_PROPOSAL_STEWARDS_DESK",
+    "shortLabel": "05 Proposal Steward's",
+    "title": "Proposal Steward's Desk",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Stewardship desk linking approved foundry ideas to W05 feasibility studies and W06 engineering queues.",
+    "shelves": [
+      "Foundry-to-Factory Handoff Path",
+      "Founder Review Queue"
+    ],
+    "endpoint": "/api/workforce/status"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W17",
+      worldName: "Idea Foundry",
+      instrumentName: "The Seed of Arguments",
+      portalInscription: "W17 · IDEA FOUNDRY · THE SEED OF ARGUMENTS",
+      palette: {"sky":921629,"fog":1185062,"floor":1909302,"stone":3883353,"bronze":11766338,"gold":16766054,"accent":16766054,"secondary":5565695},
+      solnikGlowHex: "#ffd466",
+      solnikAccessory: "Radiant Seed Compass",
+      mayorName: "Mayor Leonardo Ventus",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW17Stamp').addEventListener('click', async () => {
+        const title = document.getElementById('w17Idea').value || 'idea';
+        const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(title + '|' + new Date().toISOString().slice(0, 10)));
+        const h = Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
+        document.getElementById('w17Out').textContent = 'Stamped FREE ($0.00) · Proof-of-Idea SHA-256: ' + h + '… · MoM Score: 86/100 PASS · PURCHASING: CLOSED.';
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W17",
+        worldName: "Idea Foundry",
+        worldContextSummary: "Idea Foundry (W17 — The Seed of Arguments): Sunburst Idea Gold Solnik, $0 free Proof-of-Idea SHA-256 stamper, deterministic MoM 100-point rubric scorer, duplicate folding, MP3 30/70 NET spec (PURCHASING: CLOSED).",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

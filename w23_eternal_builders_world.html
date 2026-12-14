@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W23 · The Eternal Builders (The Bridge That Walks) — PROVADIA 3D World</title>
+  <meta name="description" content="W23 The Eternal Builders (The Bridge That Walks): 3-Layer PROVADIA Living 3D World with Entrance Portal, 5 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W23 · The Eternal Builders — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W23 · THE ETERNAL BUILDERS</div>
+        <div class="lw-sub">The Bridge That Walks · Titania · 5 Chambers · Mayor Marcus Vitruvius · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W23">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W23 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Titania · THE BRIDGE THAT WALKS</div>
+        <h2 class="lw-h2">The Eternal Builders (5 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W23 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/engineering_factory/frame_0075.jpg" alt="Bridge That Walks & Atlantean Masonry Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Bridge That Walks & Atlantean Masonry Pack</span>
+        <a href="/surfer.html?world=W23" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card warn-border">
+        <div class="lw-kicker">PROTECTED CIVIC COMMONS (SOLIDITY EXCLUDED FROM SALE)</div>
+        <strong>W23 THE ETERNAL BUILDERS — NEVER FOR SALE</strong> (Excluded in <code>ProvadiaPropertyAndProductDeeds 0xc6e7…4e7d</code>).
+      </div>
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">LIVE WEBGL2 &amp; VIEWPORT HYGIENE INSPECTOR</div>
+        <button type="button" class="lw-btn gold" id="btnW23Check" style="width:100%;margin-top:5px;">Run Live Viewport &amp; WebGL2 Audit</button>
+        <div id="w23Out" style="margin-top:6px;color:#dceeff;">Doc 139 Antique Bronze Style Law · Physical GT 730 &amp; Phone FPS: <strong>UNMEASURED</strong>.</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">5 CANONICAL WALK-IN CHAMBERS (MAYOR MARCUS VITRUVIUS)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W23">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#d8aa64;">SOLNIK INSIDE · GOLDEN PLUMB-BOB & SQUARE</div>
+        <h2 class="lw-h2">MCR-0150 · W23 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at The Eternal Builders carrying the Golden Plumb-Bob & Square (#d8aa64). The Eternal Builders (W23 — The Bridge That Walks): Masonry Burnished Bronze Solnik, PROTECTED CIVIC WORLD excluded from private deed sale in Solidity, Doc 139 Antique Bronze Style Law, live WebGL2 & viewport hygiene check, physical GPU/handset FPS UNMEASURED.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Can World 23 be purchased as private real estate?">Protected Civic World</button>
+      <button type="button" class="lw-btn" data-quick="What craftsmanship rules govern the Eternal Builders?">Style Law Doc 139</button>
+      <button type="button" class="lw-btn" data-quick="Are physical handset and GT 730 FPS measured here?">Hardware Honesty</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W23 The Eternal Builders…" aria-label="Ask Solnik Inside W23" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W23 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Bridge That Walks</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W23_BRIDGE_THAT_WALKS_ARCH",
+    "shortLabel": "01 The Bridge That Wa",
+    "title": "The Bridge That Walks Entry Arch",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Vaulted masonry hall honoring PROVADIA architectural craft and Doc 139 Style Law.",
+    "shelves": [
+      "Doc 139 Antique Bronze & Obsidian Style Law",
+      "Zero-Z-Fighting Masonry Standard"
+    ],
+    "endpoint": "/api/world/W23/rooms"
+  },
+  {
+    "id": "W23_GLB_ASSET_MANIFEST_BAY",
+    "shortLabel": "02 Binary GLB Asset &",
+    "title": "Binary GLB Asset & Structural Manifest Bay",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Real binary GLB header parser and structural manifest inspector covering shipped Atlantis & Aurelia models.",
+    "shelves": [
+      "Shipped Atlantis GLB Audit",
+      "Draw-Call & Triangle Budget Tables"
+    ],
+    "endpoint": "/api/institution/W23/service"
+  },
+  {
+    "id": "W23_ARCHITECTURAL_BLUEPRINT_HALL",
+    "shortLabel": "03 Atlantis & Aurelia",
+    "title": "Atlantis & Aurelia Architectural Blueprint Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Drafting hall showcasing arched canal bridges, Lighthouse Spire, Sea-Gate Arch, and Harbor Guildhall.",
+    "shelves": [
+      "Atlantis Waterfront Coordinates Spec",
+      "29-Town Civilization Styles Atlas"
+    ],
+    "endpoint": "/api/towns29"
+  },
+  {
+    "id": "W23_COIN_AND_HOUSE_WORKSHOP",
+    "shortLabel": "04 31-Layer Coin & Wa",
+    "title": "31-Layer Coin & Walk-In House Craft Workshop",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Sculptural workshop detailing the 31-layer Automatic AI Surfer coin and 29 walk-in multi-room interiors.",
+    "shelves": [
+      "31-Layer Coin Geometry Spec",
+      "AABB Walkable Room Standards"
+    ],
+    "endpoint": "/api/world/W23/rooms"
+  },
+  {
+    "id": "W23_MASTER_MASONS_DESK",
+    "shortLabel": "05 Master Mason's Ins",
+    "title": "Master Mason's Inspection Desk",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Structural sign-off bench verifying smooth WebGL2 performance on desktop and 390x844 mobile.",
+    "shelves": [
+      "Mobile Zero-Overflow Checklist",
+      "WebGL2 Renderer Telemetry"
+    ],
+    "endpoint": "/api/health"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W23",
+      worldName: "The Eternal Builders",
+      instrumentName: "The Bridge That Walks",
+      portalInscription: "W23 · THE ETERNAL BUILDERS · THE BRIDGE THAT WALKS",
+      palette: {"sky":986635,"fog":1315342,"floor":2235928,"stone":4537908,"bronze":11898190,"gold":14199396,"accent":14199396,"secondary":5565695},
+      solnikGlowHex: "#d8aa64",
+      solnikAccessory: "Golden Plumb-Bob & Square",
+      mayorName: "Mayor Marcus Vitruvius",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW23Check').addEventListener('click', () => {
+        const ov = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+        document.getElementById('w23Out').textContent = 'Viewport: ' + window.innerWidth + 'x' + window.innerHeight + ' | DPR: ' + Math.min(window.devicePixelRatio || 1, 2) + ' | Overflow: ' + ov + 'px | Protected Civic World: LOCKED | Physical GPU/Phone FPS: UNMEASURED.';
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W23",
+        worldName: "The Eternal Builders",
+        worldContextSummary: "The Eternal Builders (W23 — The Bridge That Walks): Masonry Burnished Bronze Solnik, PROTECTED CIVIC WORLD excluded from private deed sale in Solidity, Doc 139 Antique Bronze Style Law, live WebGL2 & viewport hygiene check, physical GPU/handset FPS UNMEASURED.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

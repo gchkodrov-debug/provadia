@@ -1,5 +1,5 @@
-/* PROVADIA PWA Service Worker (v30.0 · File 305 Part 9 First-Block 7 Worlds + Part 8 Four Worlds + HA-E01 + Karpathy + Restoration + Browser Computer v23.0 + Comms + Mint) — Never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v30-1';
+/* PROVADIA PWA Service Worker (v31.0 · File 305 Part 10 Complete 29-World Civilization Ending With W29 Sovereign Shield On Top) — Never precaches heavy master GLBs/MP4s */
+const CACHE_NAME = 'provadia-shell-v31-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
 const SHELL_URLS = [
   '/favicon.ico',
@@ -55,10 +55,26 @@ const SHELL_URLS = [
   '/w06_software_factory_world.html',
   '/w07_observatory_intelligence_world.html',
   '/w08_time_machine_world.html',
+  '/w09_chamber_of_trust_world.html',
+  '/w10_intelligence_universe_world.html',
+  '/w11_underground_mine_world.html',
+  '/w12_space_worlds_world.html',
+  '/w14_software_hospital_world.html',
   '/w15_agents.html',
+  '/w16_web3_services_world.html',
+  '/w17_idea_foundry_world.html',
   '/w18_sovereign_estates_world.html',
+  '/w19_global_merchant_alliance_world.html',
   '/w20_wallet_exchange_world.html',
   '/w21_blockchain_world.html',
+  '/w22_eternal_gallery_nfts_world.html',
+  '/w23_eternal_builders_world.html',
+  '/w24_infinite_academy_world.html',
+  '/w25_eternal_spellforge_world.html',
+  '/w26_vault_of_eternity_world.html',
+  '/w27_crystal_dominion_world.html',
+  '/w28_constellation_of_minds_world.html',
+  '/w29_sovereign_shield_world.html',
   '/css/provadia_living_world_v29.css',
   '/world/provadia_living_world_shell_v29.mjs',
   '/css/provadia_screens_v18.css',
