@@ -39,7 +39,7 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     id: 'living_mint',
     shortLabel: 'Living Mint',
     title: 'WA03 · The Living Mint (7-Station Balancier Press)',
-    holds: 'Center-Plaza Coin Minting · Offline Worker Solnik · Concept Birth Record · Hard-Locked Purchase Gate',
+    holds: 'Center-Plaza Coin Minting · Offline Worker Solnik · $245 USD / $196 IN PROVADIA · 0% Cut · Non-Custodial',
     href: '/mint',
     tier: 'CITIZEN',
     group: 'CITIZEN',

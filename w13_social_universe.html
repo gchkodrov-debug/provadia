@@ -4938,7 +4938,28 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
   });
 
   window.onload = function () {
+    const qPlat = String(new URLSearchParams(window.location.search).get("platform") || "").trim().toLowerCase();
+    const matchedSpec = qPlat && Array.isArray(window.W13_PLATFORM_SPECS)
+      ? window.W13_PLATFORM_SPECS.find(function (s) { return s.id === qPlat; })
+      : null;
+    if (matchedSpec) {
+      uiState.hubMode = "social";
+      uiState.cardsVisible = true;
+      deckCtrl.updateCardTransform(matchedSpec.id, { minimized: false, focused: true });
+    }
     renderHologramCards();
+    if (matchedSpec) {
+      const el = document.querySelector('.jarvisCard[data-pid="' + matchedSpec.id + '"], .jarvisCard[data-platform="' + matchedSpec.id + '"], #card-' + matchedSpec.id)
+        || Array.from(document.querySelectorAll('.jarvisCard')).find(function (c) {
+          return Boolean(c.querySelector('[data-pid="' + matchedSpec.id + '"]'));
+        });
+      if (el) {
+        el.classList.add("focusedCard");
+        el.style.zIndex = "95";
+        el.style.boxShadow = "0 0 0 2px #00f0ff, 0 0 28px rgba(0,240,255,0.55)";
+      }
+      showToast("Focused from Aurelia 3D Skyline: " + matchedSpec.name + " (" + matchedSpec.id.toUpperCase() + ")");
+    }
     requestAnimationFrame(animate);
   };
 
@@ -5037,7 +5058,12 @@ window.__EOE_PROVADIA_WORLDS__ = {"dataset_id":"provadia_28_worlds_atlas","title
     try {
       const apiParam = new URLSearchParams(window.location.search).get('api');
       const apiBase = apiParam ? apiParam.replace(/\/+$/, '') : (window.location.hostname === 'provadiacoin.com' ? 'https://api.provadiacoin.com' : '');
-      const cid = window.localStorage.getItem('provadia_citizen_id') || 'citizen_elena';
+      let authCid = '';
+      try {
+        const s = JSON.parse(window.localStorage.getItem('provadia.authSession.v12') || 'null');
+        authCid = s?.playerId || s?.citizenId || s?.accountId || '';
+      } catch (_) {}
+      const cid = authCid || window.localStorage.getItem('provadia_citizen_id') || 'citizen_elena';
       const r = await fetch(`${apiBase}/api/passport?citizenId=${encodeURIComponent(cid)}`);
       const j = await r.json();
       const p = j && (j.passport || j);

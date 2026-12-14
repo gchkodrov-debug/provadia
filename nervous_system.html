@@ -421,6 +421,7 @@
               <option value="combo-hermes-deepseek">Combination: Hermes + DeepSeek</option>
               <option value="combo-hermes-kimi">Combination: Hermes + Kimi</option>
               <option value="combo-pi-agent-deepseek-v4">Combination: Pi Agent + DeepSeek V4</option>
+              <option value="combo-openclaw-ollama">Combination: OpenClaw + Ollama</option>
               <option value="film-agent">Film Agent (Globe Film + Solnik)</option>
             </select>
           </div>
@@ -595,11 +596,16 @@
       `).join('');
     }
 
+    const DIRECT_ROAD_IDS = new Set(['deepseek', 'grok', 'gemini', 'anthropic', 'openai']);
     function renderModelRegistry() {
       const q = (document.getElementById('modelSearch').value || '').trim().toLowerCase();
       const filtered = allModels.filter((m) => {
         const road = String(m.road || '').toLowerCase();
-        if (selectedRoad !== 'ALL' && !road.includes(selectedRoad)) return false;
+        if (selectedRoad === 'direct') {
+          if (!DIRECT_ROAD_IDS.has(road) && !String(m.catalogSource || '').toUpperCase().includes('DIRECT_ROAD')) return false;
+        } else if (selectedRoad !== 'ALL' && !road.includes(selectedRoad)) {
+          return false;
+        }
         if (q) {
           const hay = `${m.id || ''} ${m.name || ''} ${m.modelId || ''} ${road}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -611,7 +617,7 @@
         tbody.innerHTML = '<tr><td colspan="6" style="color:#98b2cf;">No models matched the current filter.</td></tr>';
         return;
       }
-      tbody.innerHTML = filtered.slice(0, 260).map((m) => `
+      tbody.innerHTML = filtered.map((m) => `
         <tr>
           <td><code>${esc(m.id || m.modelId || '')}</code></td>
           <td><strong>${esc(m.name || m.modelId || '')}</strong></td>
@@ -701,7 +707,7 @@
 
       const [plat, reg, runners, combos, watchman, saltmint, health, film] = await Promise.all([
         fetchJsonTry(['/api/v18/agents/platform', '/api/mesh/agents']),
-        fetchJsonTry(['/api/v18/models/registry', '/api/mesh/registry']),
+        fetchJsonTry(['/api/v18/models/registry?limit=500', '/api/v18/models/registry', '/api/mesh/registry']),
         fetchJsonTry(['/api/mesh/runners', '/api/v18/nervous-system/status']),
         fetchJsonTry(['/api/mesh/combinations']),
         fetchJsonTry(['/api/watchman/status']),

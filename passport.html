@@ -395,8 +395,11 @@
       document.getElementById('ppAvatarSelect').value = p.identity?.avatarStyle || 'Atlantean Navigator (Orichalcum & Sapphire)';
       document.getElementById('ppStandingPill').textContent = p.reputation?.standing || 'CITIZEN_IN_GOOD_STANDING';
 
+      const completedQCount = Array.isArray(p.reputation?.completedQuests)
+        ? p.reputation.completedQuests.length
+        : Number(p.reputation?.completedQuests || 0);
       document.getElementById('ppRepMetrics').innerHTML = `
-        <span class="pp-pill is-emerald">Quests Completed: ${Number(p.reputation?.completedQuests || 0)}</span>
+        <span class="pp-pill is-emerald">Quests Completed: ${completedQCount}</span>
         <span class="pp-pill">Certifications: ${(p.reputation?.certifications || []).length}</span>
         <span class="pp-pill is-gold">Rule: EARNED NEVER BOUGHT</span>
       `;
@@ -411,7 +414,7 @@
         .map(
           (r) => `<div class="pp-item">
             <div class="pp-item-title"><span>${esc(r.name || r.agentId)}</span><span class="pp-pill">${esc(r.agentId || 'AGENT')}</span></div>
-            <div class="pp-muted">${esc(r.role || '')} — ${esc(r.remembers || '')}</div>
+            <div class="pp-muted">${esc(r.role || '')} — ${esc(r.remembers || (Array.isArray(r.memoryNotes) ? r.memoryNotes[0] : '') || '')}</div>
           </div>`
         )
         .join('');
@@ -426,7 +429,7 @@
           (o) => `<div class="pp-item">
             <div class="pp-item-title">
               <span>${esc(o.title || o.itemId)}</span>
-              <span class="pp-pill is-gold">${esc(o.craftSeal || o.kind || 'OWNED')}</span>
+              <span class="pp-pill is-gold">${esc(o.craftSeal || o.craftSealId || o.kind || 'OWNED')}</span>
             </div>
             <div class="pp-muted">Kind: ${esc(o.kind || 'ENTITLEMENT')} · ID: ${esc(o.itemId || '')}</div>
           </div>`
@@ -450,8 +453,8 @@
       document.getElementById('ppChronicleList').innerHTML = chron
         .map(
           (c) => `<div class="pp-item">
-            <div class="pp-item-title"><span>${esc(c.title || 'Milestone')}</span><span class="pp-pill">${esc(c.actor || 'CITIZEN')}</span></div>
-            <div class="pp-muted">${esc(c.detail || '')}</div>
+            <div class="pp-item-title"><span>${esc(c.title || 'Milestone')}</span><span class="pp-pill">${esc(c.actor || c.agentId || 'CITIZEN')}</span></div>
+            <div class="pp-muted">${esc(c.detail || c.summary || '')}</div>
           </div>`
         )
         .join('');
@@ -460,7 +463,7 @@
     document.getElementById('btnSaveIdentity').addEventListener('click', async () => {
       const name = document.getElementById('ppNameInput').value.trim();
       const avatarStyle = document.getElementById('ppAvatarSelect').value;
-      const updated = await savePassport({ identity: { name, avatarStyle } });
+      const updated = await savePassport({ name, displayName: name, avatarStyle, identity: { name, avatarStyle } });
       renderPassport(updated);
       document.getElementById('ppIdentityStatus').textContent = 'Identity & avatar style saved privately to your Passport.';
     });
@@ -499,9 +502,10 @@
     const initial = await loadPassport();
     renderPassport(initial);
     fetchSaltMintStatus().then((sm) => {
-      if (sm && typeof sm.receiptCount === 'number') {
+      const rcCount = sm?.receiptCount ?? sm?.totalCraftReceipts;
+      if (sm && typeof rcCount === 'number') {
         document.getElementById('ppCraftStatus').textContent =
-          `Salt-Mint Ledger live on Chain 777111 · ${sm.receiptCount} gasless Proof-of-Craft receipts · 15% Mint Discount active.`;
+          `Salt-Mint Ledger live on Chain 777111 · ${rcCount} gasless Proof-of-Craft receipts · 15% Mint Discount active.`;
       }
     });
   </script>

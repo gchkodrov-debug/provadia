@@ -11,6 +11,7 @@
 <meta name="description" content="Direct JSON-RPC block explorer for PROVADIA Sovereign EVM Chain 777111 (0xbdb97) at https://rpc.provadiacoin.com. Real on-chain blocks, transactions, and address PRV balance lookup." />
 <meta property="og:title" content="PROVADIA Sovereign Chain 777111 Block Explorer" />
 <meta property="og:type" content="website" />
+<link rel="stylesheet" href="/css/provadia_screens_v18.css" />
 <style>
   :root { --bg:#06111c; --card:#0b1c2d; --gold:#f0c975; --cyan:#54ecff; --mint:#5ceab8; --ink:#f3f8ff; --muted:#9ec4dc; --border:rgba(240,201,117,0.38); }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -40,6 +41,12 @@
 </style>
 </head>
 <body>
+<div id="provadia-screens-nav-root"></div>
+<script type="module">
+  import { mountScreensNavV18 } from '/js/provadia_screens_nav_v18.mjs';
+  const navEl = document.getElementById('provadia-screens-nav-root');
+  if (navEl) mountScreensNavV18({ container: navEl, activeId: 'blockchain' });
+</script>
 <div class="wrap">
   <header>
     <div style="display:flex;align-items:center;gap:12px;">

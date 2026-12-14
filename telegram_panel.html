@@ -252,6 +252,14 @@ async function loadTelegram() {
   }
 }
 
+try {
+  const s = JSON.parse(window.localStorage.getItem('provadia.authSession.v12') || 'null');
+  const tgSenderEl = document.getElementById('tg-sender');
+  if (tgSenderEl && s && (s.displayName || s.email) && tgSenderEl.value === 'Citizen') {
+    tgSenderEl.value = s.displayName || s.email;
+  }
+} catch (_) {}
+
 document.getElementById('tg-send-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const sender = document.getElementById('tg-sender').value.trim() || 'Citizen';
@@ -266,8 +274,9 @@ document.getElementById('tg-send-form').addEventListener('submit', async (e) => 
       body: JSON.stringify({ sender, text, message: text }),
     });
     document.getElementById('tg-message').value = '';
-    statusEl.textContent = res.reply?.text
-      ? `Delivered & answered live by ${res.reply.sender || '@OneJobKitsBot'}.`
+    const replyObj = res.houseReply || res.reply;
+    statusEl.textContent = replyObj?.text
+      ? `Delivered & answered live by ${replyObj.sender || '@OneJobKitsBot'}.`
       : 'Message delivered to @OneJobKitsBot.';
     await loadTelegram();
   } catch (err) {

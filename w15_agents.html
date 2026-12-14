@@ -478,7 +478,9 @@
     }
     @media (max-width: 960px) {
       .nav-sub { display: none; }
-      .pilot-dock { display: none; }
+      .pilot-dock { display: none; left: 10px; right: 10px; top: 68px; width: auto; max-height: 48vh; overflow-y: auto; z-index: 45; }
+      .pilot-dock.is-mobile-open { display: flex; }
+      #btnMobilePilots { display: inline-flex !important; }
       .presets-dock { max-width: calc(100vw - 36px); }
       .board-panel { top: auto; height: 42vh; bottom: 72px; }
     }
@@ -496,11 +498,12 @@
       </div>
     </div>
     <div class="nav-right">
+      <button type="button" class="nav-link nav-link-gold" id="btnMobilePilots" style="display:none;cursor:pointer;" onclick="document.getElementById('pilotDock').classList.toggle('is-mobile-open')">12 Pilots</button>
       <span class="status-pill" id="liveVpsBadge">238 BODIES · LIVE PLAZA READY</span>
       <a class="nav-link" href="/tools/">Free Solnik Tools</a>
       <a class="nav-link" href="/nervous_system.html">Watchman &amp; Mesh</a>
       <a class="nav-link" href="/surfer.html">Open 29 Living Tools</a>
-      <a class="nav-link nav-link-gold" href="/">← Return to One Land</a>
+      <a class="nav-link nav-link-gold" href="/?stay=city&amp;enter=1">← Return to Atlantis</a>
     </div>
   </header>
 
@@ -803,8 +806,8 @@
     }
 
     const HYDRATED_FALLBACK_EXCHANGES = [
-      { exchangeId: 'hydrated-w15-01', fromNumber: 1, fromName: 'Solnik MCR-0150', fromWorld: 'W15', toNumber: 25, toName: 'Archivist Meridian', toWorld: 'W01', aiRoad: 'FREE_MESH', aiModel: 'hydrated-plaza', message: '238 W15 bodies standing watch across 29 worlds. Free-first AI rotation active ($0.00 paid spend).' },
-      { exchangeId: 'hydrated-w15-02', fromNumber: 25, fromName: 'Archivist Meridian', fromWorld: 'W01', toNumber: 200, toName: 'Chain 777111 Warden', toWorld: 'W21', aiRoad: 'WATCHMAN_10M', aiModel: 'live-sweep', message: 'Watchman 10-minute URL checks healthy; Salt-Mint 15% discount active on Sovereign Living Cartridges.' },
+      { exchangeId: 'hydrated-w15-01', fromNumber: 1, fromName: 'Solnik MCR-0150', fromWorld: 'W15', toNumber: 25, toName: 'Caelum Sovereign', toWorld: 'W02', aiRoad: 'FREE_MESH', aiModel: 'hydrated-plaza', message: '238 W15 bodies standing watch across 29 worlds. Free-first AI rotation active ($0.00 paid spend).' },
+      { exchangeId: 'hydrated-w15-02', fromNumber: 25, fromName: 'Caelum Sovereign', fromWorld: 'W02', toNumber: 200, toName: 'Chain 777111 Warden', toWorld: 'W21', aiRoad: 'WATCHMAN_10M', aiModel: 'live-sweep', message: 'Watchman URL checks healthy; Salt-Mint 15% discount active on Sovereign Living Cartridges.' },
     ];
 
     function updateWatchmanStrip(wm, sm) {

@@ -1321,10 +1321,20 @@
     try {
       var door = new URLSearchParams(window.location.search).get('door');
       if (door === 'invest') {
-        if (window.__PROVADIA_V8_1__ && window.__PROVADIA_V8_1__.enterProvadiaFromLanding) {
-          window.__PROVADIA_V8_1__.enterProvadiaFromLanding();
+        var signedIn = Boolean(window.PROVADIA_SIGNIN_GATE && window.PROVADIA_SIGNIN_GATE.isSignedIn && window.PROVADIA_SIGNIN_GATE.isSignedIn());
+        if (signedIn) {
+          if (window.__PROVADIA_V8_1__ && window.__PROVADIA_V8_1__.enterProvadiaFromLanding) {
+            window.__PROVADIA_V8_1__.enterProvadiaFromLanding(true);
+            openInvestDoor('market');
+          }
+        } else if (window.PROVADIA_SIGNIN_GATE && window.PROVADIA_SIGNIN_GATE.queueAfterSignIn) {
+          window.PROVADIA_SIGNIN_GATE.queueAfterSignIn(function () {
+            if (window.__PROVADIA_V8_1__ && window.__PROVADIA_V8_1__.enterProvadiaFromLanding) {
+              window.__PROVADIA_V8_1__.enterProvadiaFromLanding(true);
+            }
+            openInvestDoor('market');
+          });
         }
-        openInvestDoor('market');
       }
     } catch (e) { /* ignore */ }
   });

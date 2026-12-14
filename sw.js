@@ -1,11 +1,15 @@
-/* PROVADIA PWA Service Worker (v24.0 · Unified Atlantis Restoration + File 298 Browser Computer v23.0 + File 288 Comms v21.1 + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v24-0';
+/* PROVADIA PWA Service Worker (v25.0 · Complete Civilization Restoration + File 298 Browser Computer v23.0 + File 288 Comms v21.1 + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
+const CACHE_NAME = 'provadia-shell-v25-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
 const SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
   '/icons/provadia-coin-512.png',
   '/manifest.webmanifest',
+  '/provadia_site_config.js',
+  '/provadia_api_bridge.js',
+  '/provadia_signin_gate_v12.js',
+  '/provadia_invest_door.js',
   '/crew_room.html',
   '/rpg_comms.html',
   '/js/provadia_crew_room_ui_v21.mjs',
@@ -25,6 +29,7 @@ const SHELL_URLS = [
   '/contracts_22.html',
   '/coin.html',
   '/wallet.html',
+  '/explorer.html',
   '/nervous_system.html',
   '/living_map.html',
   '/telegram_panel.html',
@@ -43,6 +48,9 @@ const SHELL_URLS = [
   '/lib/home_instruments_v16.json',
   '/lib/pilot_interactive_agents.json',
   '/world/provadia_door_coin_31_v12.mjs',
+  '/world/aurelia_golden_capital_v10.mjs',
+  '/world/solnitsata_birthplace_v10.mjs',
+  '/world/holographic_screens_v11.mjs',
   '/world/my_provadia_home_v16.mjs',
   '/world/my_provadia_home_hud_v16.mjs',
   '/world/provadia_agent_hud_v15.mjs',
@@ -107,7 +115,7 @@ async function warmComputerCache() {
 self.addEventListener('install', (event) => {
   event.waitUntil(
     Promise.all([
-      caches.open(CACHE_NAME).then((c) => c.addAll(SHELL_URLS)).catch(() => null),
+      caches.open(CACHE_NAME).then((c) => Promise.allSettled(SHELL_URLS.map((u) => c.add(u)))).catch(() => null),
       warmComputerCache().catch(() => null),
     ])
   );

@@ -72,10 +72,11 @@ export const SOVEREIGN_CARTRIDGES_5 = Object.freeze([
 ]);
 
 export const LIVE_DISTRICTS_4 = Object.freeze([
-  { id: 'HARBOR_ENTRY', name: 'Harbor Entry & Waterfront', href: '/', status: 'LIVE & WALKABLE', desc: 'Golden-ring arrival cylinder, Atlantis Harbor & Grand Canal.' },
+  { id: 'HARBOR_ENTRY', name: 'Harbor Entry & Atlantis Waterfront', href: '/?stay=city&enter=1', status: 'LIVE & WALKABLE', desc: 'Original Atlantis Waterfront, 29 One-Land Islands & 48 Walkable Bridges.' },
   { id: 'WA13_HOME', name: 'WA13 MY PROVADIA Home & Vault', href: '/my_home.html', status: 'ACTIVE HERE', desc: 'Your private free sanctuary, 4 living instruments, Passport & Study Shelf.' },
   { id: 'W13_AURELIA', name: 'W13 Aurelia Eye + 7 Cards', href: '/w13_social_universe.html', status: 'LIVE & WALKABLE', desc: 'Clockwork Eye of Eternity observatory & 7 citizen social hologram cards.' },
   { id: 'W15_PLAZA', name: "W15 AI Agents' Plaza + RPG", href: '/w15_agents.html', status: 'LIVE & WALKABLE', desc: '238 living agents, Chronicle Stele, Sworn Partner & 290-Quest RPG.' },
+  { id: 'BROWSER_COMPUTER', name: 'Sovereign Browser Linux Computer', href: '/computer/', status: 'LIVE & OFFLINE-CAPABLE', desc: 'Real Alpine x86 Linux + Python 3 + Offline Solnik inside your browser tab.' },
 ]);
 
 export const CONSTRUCTION_PORTALS_25 = Object.freeze([
@@ -573,7 +574,7 @@ export function mountFirstHourHomeV19({ THREE, homeApi, hudApi } = {}) {
           <div>Welcome home, <strong>${esc(passport.identity.displayName)}</strong>. Your private WA13 Sanctuary and Civilization Passport are active and free. Wallet connection is strictly optional.</div>
           <div class="fh19-pill-row">
             <button type="button" class="fh19-btn is-emerald" id="fh19StepBridgeInner">${avatarLocation === 'HARBOR_BRIDGE' ? 'Instant Return Inside Home' : 'Walk Out Door Onto Harbor Bridge'}</button>
-            <a class="fh19-btn" href="/">Enter Full 3D City</a>
+            <a class="fh19-btn" href="/?stay=city&amp;enter=1">Enter Atlantis Waterfront</a>
           </div>
         </div>
 
@@ -603,8 +604,8 @@ export function mountFirstHourHomeV19({ THREE, homeApi, hudApi } = {}) {
         </div>
 
         <div class="fh19-card">
-          <div class="fh19-label">4 LIVE DISTRICTS TODAY · 25 CONSTRUCTION PORTALS (2027)</div>
-          <div class="fh19-muted">Live &amp; walkable now: <strong>Harbor Entry</strong> · <strong>WA13 MY PROVADIA</strong> · <strong>W13 Aurelia Eye</strong> · <strong>W15 AI Agents Plaza</strong>. The wider 25 worlds stand honestly behind locked 2027 architectural construction portals.</div>
+          <div class="fh19-label">RESTORED 29 WALKABLE WORLDS · 3 PLAYABLE 3D CITIES</div>
+          <div class="fh19-muted">Live &amp; walkable now: <strong>Atlantis Waterfront</strong> · <strong>Aurelia (W13 Eye + 7 Blue Holograms)</strong> · <strong>Solnitsata</strong> · <strong>WA13 MY PROVADIA</strong> · <strong>W15 238 Agents</strong> · <strong>Living Mint (/mint)</strong> · <strong>In-World Comms</strong> · <strong>Browser Computer (/computer/)</strong>.</div>
         </div>
       `;
     } else if (activeTab === 'SHELF') {
@@ -630,6 +631,11 @@ export function mountFirstHourHomeV19({ THREE, homeApi, hudApi } = {}) {
         : '<div class="fh19-muted">No micro-tool runs saved yet. Try any of the <a href="/tools/" style="color:#54e8ff;">10 Free Solnik Micro-Tools</a> and click "Save Your Work Free Inside Your Personal PROVADIA Sanctuary".</div>';
 
       bodyHtml = `
+        <div class="fh19-card is-gold" style="border-color:rgba(84,232,255,0.45);">
+          <div class="fh19-label">SOVEREIGN BROWSER LINUX COMPUTER (OFFLINE AIRPLANE MODE)</div>
+          <div class="fh19-muted">Real Alpine x86 Linux + Python 3 + Offline Solnik running 100% inside your browser tab (v86 Wasm · Zero Server Compute).</div>
+          <div class="fh19-pill-row"><a class="fh19-btn is-gold" href="/computer/">Open Browser Computer (/computer/) →</a></div>
+        </div>
         <div class="fh19-card">
           <div class="fh19-label">SAVED WORK FROM FREE MICRO-TOOLS (${savedCount})</div>
           ${savedHtml}

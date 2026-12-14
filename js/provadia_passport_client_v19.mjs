@@ -212,9 +212,12 @@ export async function loadPassport(citizenId = getActiveCitizenId()) {
 export async function savePassport(updates = {}, citizenId = getActiveCitizenId()) {
   const cid = String(citizenId || getActiveCitizenId()).trim();
   const current = readLocalPassport(cid);
+  const identUpdates = updates.identity && typeof updates.identity === 'object' ? updates.identity : {};
+  const mergedName = updates.name || updates.displayName || identUpdates.name || identUpdates.displayName || current.identity?.name;
+  const mergedAvatar = updates.avatarStyle || identUpdates.avatarStyle || current.identity?.avatarStyle;
   const next = {
     ...current,
-    identity: { ...current.identity, ...(updates.identity || {}) },
+    identity: { ...current.identity, ...identUpdates, name: mergedName, avatarStyle: mergedAvatar },
     exploredPlaces: Array.isArray(updates.exploredPlaces) ? updates.exploredPlaces : current.exploredPlaces,
     updatedAtUtc: new Date().toISOString(),
   };
@@ -223,10 +226,19 @@ export async function savePassport(updates = {}, citizenId = getActiveCitizenId(
   const base = resolveApiBaseV19();
   if (typeof fetch === 'function') {
     try {
+      // Send BOTH top-level & nested identity fields so live VPS updatePassport() never drops edits!
+      const payload = {
+        citizenId: cid,
+        ...updates,
+        name: mergedName,
+        displayName: mergedName,
+        avatarStyle: mergedAvatar,
+        identity: { ...identUpdates, name: mergedName, avatarStyle: mergedAvatar },
+      };
       const res = await fetch(`${base}/api/passport`, {
         method: 'POST',
         headers: getAuthHeaders(cid),
-        body: JSON.stringify({ citizenId: cid, ...updates }),
+        body: JSON.stringify(payload),
       });
       if (res && res.ok) {
         const json = await res.json();
@@ -242,11 +254,15 @@ export async function savePassport(updates = {}, citizenId = getActiveCitizenId(
 export async function recordChronicle(entry = {}, citizenId = getActiveCitizenId()) {
   const cid = String(citizenId || getActiveCitizenId()).trim();
   const current = readLocalPassport(cid);
+  const actorStr = entry.actor || entry.agentId || 'Solnik (MCR-0150)';
+  const detailStr = String(entry.detail || entry.summary || '').slice(0, 400);
   const item = {
     entryId: `CHR-${Date.now().toString(36).toUpperCase()}`,
-    actor: entry.actor || 'Solnik (MCR-0150)',
+    actor: actorStr,
+    agentId: actorStr,
     title: String(entry.title || 'Observatory Milestone').slice(0, 140),
-    detail: String(entry.detail || '').slice(0, 400),
+    detail: detailStr,
+    summary: detailStr,
     place: entry.place || '',
     loggedAtUtc: new Date().toISOString(),
   };
@@ -374,10 +390,16 @@ export async function fetchSaltMintStatus() {
 export async function mintCraftReceipt(payload = {}, citizenId = getActiveCitizenId()) {
   const cid = String(citizenId || getActiveCitizenId()).trim();
   const base = resolveApiBaseV19();
+  const kindVal = payload.receiptType || payload.type || payload.kind || 'PASSPORT_SEAL';
+  const subjVal = payload.subjectTitle || payload.title || payload.subject || `Civilization Passport Seal for ${cid}`;
   const body = {
     citizenId: cid,
-    kind: payload.kind || 'PASSPORT_SEAL',
-    subject: payload.subject || `Civilization Passport Seal for ${cid}`,
+    kind: kindVal,
+    type: kindVal,
+    receiptType: kindVal,
+    subject: subjVal,
+    title: subjVal,
+    subjectTitle: subjVal,
     metadata: payload.metadata || {},
   };
 

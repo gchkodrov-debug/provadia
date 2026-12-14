@@ -300,6 +300,15 @@ export function buildSolnitsataSanctuaryInterior(THREE, mats) {
   wall.material.side = THREE.BackSide;
   group.add(wall);
 
+  // Vaulted Stone Dome Cap + Golden Oculus Ring (closes upper sky void cleanly)
+  const domeCapMat = new THREE.MeshStandardMaterial({ color: 0xb9aa96, roughness: 0.85, side: THREE.BackSide });
+  const domeCap = new THREE.Mesh(new THREE.SphereGeometry(11.8, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.48), domeCapMat);
+  domeCap.position.set(0, 9.3, 0);
+  const oculusRing = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.24, 10, 32), mats.orichalcumGold);
+  oculusRing.rotation.x = Math.PI * 0.5;
+  oculusRing.position.set(0, 14.4, 0);
+  group.add(domeCap, oculusRing);
+
   // Central Chalcolithic Sun-Disk Pedestal & Notarization Altar
   const altar = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.7, 1.2, 12), mats.ashlarStone);
   altar.position.set(0, 0.6, -2.5);
@@ -333,5 +342,5 @@ export function buildSolnitsataSanctuaryInterior(THREE, mats) {
   p2.position.set(0, 4.2, 4.5);
   group.add(amb, p1, p2);
 
-  return { group, sunDisk };
+  return { group, sunDisk, aabbBounds: { minX: -9.2, maxX: 9.2, minZ: -9.2, maxZ: 9.2 } };
 }

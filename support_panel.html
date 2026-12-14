@@ -156,6 +156,10 @@
           </div>
         </div>
         <div class="field">
+          <label for="sup-email">Contact Email (optional — for follow-up)</label>
+          <input id="sup-email" type="email" placeholder="you@example.com (optional)" maxlength="120" />
+        </div>
+        <div class="field">
           <label for="sup-subject">Subject</label>
           <input id="sup-subject" type="text" placeholder="Short summary of your question…" required maxlength="120" />
         </div>
@@ -271,9 +275,18 @@ async function loadSupport() {
   }
 }
 
+try {
+  const s = JSON.parse(window.localStorage.getItem('provadia.authSession.v12') || 'null');
+  const supNameEl = document.getElementById('sup-name');
+  const supEmailEl = document.getElementById('sup-email');
+  if (supNameEl && s && (s.displayName || s.email) && supNameEl.value === 'Citizen') supNameEl.value = s.displayName || s.email;
+  if (supEmailEl && s && s.email && !supEmailEl.value) supEmailEl.value = s.email;
+} catch (_) {}
+
 document.getElementById('sup-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const sender = document.getElementById('sup-name').value.trim() || 'Citizen';
+  const email = (document.getElementById('sup-email')?.value || '').trim();
   const category = document.getElementById('sup-category').value;
   const subject = document.getElementById('sup-subject').value.trim();
   const message = document.getElementById('sup-body').value.trim();
@@ -284,7 +297,7 @@ document.getElementById('sup-form').addEventListener('submit', async (e) => {
     const res = await apiReq('/api/panel/support/message', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sender, citizenName: sender, category, subject, message, text: message }),
+      body: JSON.stringify({ sender, citizenName: sender, email: email || undefined, category, subject, message, text: message }),
     });
     document.getElementById('sup-subject').value = '';
     document.getElementById('sup-body').value = '';

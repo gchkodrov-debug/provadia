@@ -748,8 +748,11 @@ export function createAgentHudV15() {
     if (state.mode === 'TALK') {
       const cleanUtterance = enforce35WordDiegeticUtterance(state.utterance);
       const hasArtifact = Boolean(state.filmId || state.filmPackId || state.worldCode);
-      const wo = state.workOrder || (Array.isArray(state.dutyCard?.sideWorkOrders) ? state.dutyCard.sideWorkOrders[0] : null);
-      const woId = wo ? (wo.workOrderId || wo.id || '') : '';
+      const allWorkOrders = Array.isArray(state.workOrders) && state.workOrders.length
+        ? state.workOrders
+        : (Array.isArray(state.dutyCard?.sideWorkOrders) && state.dutyCard.sideWorkOrders.length
+          ? state.dutyCard.sideWorkOrders
+          : (state.workOrder ? [state.workOrder] : []));
 
       bodyEl.innerHTML = `
         <div class="ah15-bubble" data-el="speechBubble">
@@ -782,20 +785,23 @@ export function createAgentHudV15() {
           <button type="submit" class="ah15-btn ah15-btn-primary" ${state.rateLimited || state.busy ? 'disabled' : ''}>Send</button>
         </form>
 
-        ${wo ? `
-          <div class="ah15-card">
-            <div class="ah15-card-title">
-              <span>SIDE WORK ORDER · ${esc(wo.title || woId)}</span>
-              <span class="ah15-world-pill">RING-3 CRAFT SEAL</span>
+        ${allWorkOrders.map((wo, woIdx) => {
+          const woId = wo ? (wo.workOrderId || wo.id || '') : '';
+          return `
+            <div class="ah15-card">
+              <div class="ah15-card-title">
+                <span>SIDE WORK ORDER #${woIdx + 1} · ${esc(wo.title || woId)}</span>
+                <span class="ah15-world-pill">RING-3 CRAFT SEAL</span>
+              </div>
+              <div class="ah15-card-text">${esc(wo.description || wo.objective || 'Verify this specialist\'s active workstation calibration to earn a non-monetary Soulbound Craft Seal.')}</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="ah15-btn ah15-btn-gold" data-wo-accept="${esc(woId)}">Accept Work Order</button>
+                <button type="button" class="ah15-btn ah15-btn-primary" data-wo-complete="${esc(woId)}">Verify &amp; Seal Craft</button>
+                <span class="ah15-tick-note">Reward: ${esc(wo.craftSeal || wo.reward || 'Soulbound Craft Seal (Non-Monetary)')}</span>
+              </div>
             </div>
-            <div class="ah15-card-text">${esc(wo.description || wo.objective || 'Verify this specialist\'s active workstation calibration to earn a non-monetary Soulbound Craft Seal.')}</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <button type="button" class="ah15-btn ah15-btn-gold" data-wo-accept="${esc(woId)}">Accept Work Order</button>
-              <button type="button" class="ah15-btn ah15-btn-primary" data-wo-complete="${esc(woId)}">Verify &amp; Seal Craft</button>
-              <span class="ah15-tick-note">Reward: ${esc(wo.craftSeal || wo.reward || 'Soulbound Craft Seal (Non-Monetary)')}</span>
-            </div>
-          </div>
-        ` : ''}
+          `;
+        }).join('')}
 
         <div class="ah15-status-bar" data-el="statusBar">${esc(state.statusNote)}</div>
       `;
@@ -822,14 +828,12 @@ export function createAgentHudV15() {
           if (val) sendPlayerMessage(val);
         });
       }
-      const accBtn = bodyEl.querySelector('[data-wo-accept]');
-      if (accBtn) {
+      bodyEl.querySelectorAll('[data-wo-accept]').forEach((accBtn) => {
         accBtn.addEventListener('click', () => acceptWorkOrder(accBtn.getAttribute('data-wo-accept')));
-      }
-      const compBtn = bodyEl.querySelector('[data-wo-complete]');
-      if (compBtn) {
+      });
+      bodyEl.querySelectorAll('[data-wo-complete]').forEach((compBtn) => {
         compBtn.addEventListener('click', () => completeWorkOrder(compBtn.getAttribute('data-wo-complete')));
-      }
+      });
       return;
     }
 
@@ -972,40 +976,49 @@ export function createAgentHudV15() {
       return;
     }
 
-    // TELEMETRY (Admin Diagnostics Drawer — strictly separated from player dialogue!)
+    // TELEMETRY (Admin Diagnostics Drawer — strictly separated from player dialogue! Reads real nested VPS schema!)
     const tel = state.telemetry || {};
-    const roads = tel.roads || {};
+    const turnStats = tel.turnStats || {};
+    const roads = (tel.modelPlantSync && tel.modelPlantSync.perRoad) || tel.roads || {};
     const roadKeys = Object.keys(roads).length ? Object.keys(roads) : ['ollama', 'nvidia', 'huggingface', 'openrouter'];
+    const fallbackPct = turnStats.fallbackPct ?? tel.cacheFallbackPct ?? tel.fallbackRatePct ?? 0;
+    const blockedInj = turnStats.blockedInjectionAttempts ?? tel.blockedInjections ?? tel.blockedJailbreaks ?? 0;
+    const avgTok = turnStats.estimatedTokensPerPlayerHour ?? tel.avgTokensPerPlayerHour ?? 0;
+    const orSync = tel.openrouterSyncCalls ?? turnStats.openrouterSyncCalls ?? 0;
     bodyEl.innerHTML = `
       <div class="ah15-handover-grid">
         <div class="ah15-stat-box">
           <div class="ah15-stat-k">OpenRouter Sync Calls</div>
-          <div class="ah15-stat-v" style="color:#4cf0b4;">${Number(tel.openrouterSyncCalls ?? 0)} (QUARANTINED)</div>
+          <div class="ah15-stat-v" style="color:#4cf0b4;">${Number(orSync)} (QUARANTINED)</div>
         </div>
         <div class="ah15-stat-box">
           <div class="ah15-stat-k">Shift Bark / Fallback %</div>
-          <div class="ah15-stat-v">${esc(tel.cacheFallbackPct ?? tel.fallbackRatePct ?? 0)}%</div>
+          <div class="ah15-stat-v">${esc(fallbackPct)}%</div>
         </div>
         <div class="ah15-stat-box">
           <div class="ah15-stat-k">Blocked Injections</div>
-          <div class="ah15-stat-v" style="color:#ecc46a;">${Number(tel.blockedInjections ?? tel.blockedJailbreaks ?? 0)}</div>
+          <div class="ah15-stat-v" style="color:#ecc46a;">${Number(blockedInj)}</div>
         </div>
       </div>
 
       <div class="ah15-card">
         <div class="ah15-card-title">
           <span>4-ROAD MODEL LATENCY &amp; HEALTH TELEMETRY</span>
-          <span class="ah15-world-pill">AVG ${esc(tel.avgTokensPerPlayerHour ?? 1640)} TOK / PLAYER-HR</span>
+          <span class="ah15-world-pill">AVG ${esc(avgTok)} TOK / PLAYER-HR</span>
         </div>
         <div class="ah15-tele-grid">
           ${roadKeys.map((rk) => {
             const r = roads[rk] || {};
+            const totalCalls = r.calls ?? ((Number(r.callsOk ?? 0)) + (Number(r.callsFailed ?? 0)));
+            const okPct = r.successPct ?? (totalCalls > 0 ? Math.round((Number(r.callsOk ?? 0) / totalCalls) * 100) : 0);
+            const p50 = r.p50LatencyMs ?? r.p50Ms ?? 0;
+            const p95 = r.p95LatencyMs ?? r.p95Ms ?? 0;
             return `
               <div class="ah15-stat-box">
                 <div class="ah15-stat-k">${esc(rk.toUpperCase())} ${rk === 'openrouter' ? '(ASYNC ONLY)' : '(SYNC / BG)'}</div>
                 <div class="ah15-card-text" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;margin-top:4px;">
-                  calls: ${Number(r.calls ?? 0)} · ok: ${esc(r.successPct ?? 100)}%<br/>
-                  p50: ${Number(r.p50Ms ?? 0)}ms · p95: ${Number(r.p95Ms ?? 0)}ms
+                  calls: ${Number(totalCalls)} · ok: ${esc(okPct)}%<br/>
+                  p50: ${Number(p50)}ms · p95: ${Number(p95)}ms
                 </div>
               </div>
             `;
@@ -1038,7 +1051,11 @@ export function createAgentHudV15() {
       if (Array.isArray(pMatch.fallbackBarks) && pMatch.fallbackBarks[0]) {
         state.utterance = pMatch.fallbackBarks[0];
       }
-      state.workOrder = Array.isArray(pMatch.sideWorkOrders) ? pMatch.sideWorkOrders[0] : null;
+      state.workOrders = Array.isArray(pMatch.sideWorkOrders) ? pMatch.sideWorkOrders : [];
+      state.workOrder = state.workOrders[0] || null;
+    } else {
+      state.workOrders = [];
+      state.workOrder = null;
     }
 
     // Fetch authoritative Duty-Card from VPS (or HTTP 200 offline Duty-Card fallback)
@@ -1130,7 +1147,7 @@ export function createAgentHudV15() {
       if (env && env.referenced_tick_id !== undefined) state.referencedTickId = env.referenced_tick_id;
       if (env && env.tool_id) state.toolId = env.tool_id;
       if (env && env.film_id) state.filmId = env.film_id;
-      if (json.rateLimited) {
+      if (json.rateLimited || json.rateLimitedToChipMode) {
         state.rateLimited = true;
         state.statusNote = 'Live text cooling down (6/min) — deterministic quick-reply chips remain instant!';
       } else if (json.action === 'RETURN_TO_STATION' || env?.intent === 'REFUSE_BUSY') {
@@ -1282,8 +1299,12 @@ export function createAgentHudV15() {
         }),
       });
       const json = await res.json();
-      const seal = json.craftSeal || json.reward || 'Soulbound Craft Seal';
-      state.statusNote = `Verified & Sealed! Earned "${seal}" — recorded in ${state.agentName}'s Chronicle & W15 Chronicle Stele.`;
+      if (json && json.ok === false) {
+        state.statusNote = json.message || json.error || 'Work order verification not accepted yet (check daily cap or prerequisites).';
+      } else {
+        const seal = json.seal?.sealId || json.craftSeal || json.reward || 'Soulbound Craft Seal';
+        state.statusNote = `Verified & Sealed! Earned "${seal}" — recorded in ${state.agentName}'s Chronicle & W15 Chronicle Stele.`;
+      }
       if (typeof window !== 'undefined' && window.PROVADIA_W15_BODIES && typeof window.PROVADIA_W15_BODIES.syncFromServer === 'function') {
         window.PROVADIA_W15_BODIES.syncFromServer();
       }

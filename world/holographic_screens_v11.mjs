@@ -170,7 +170,7 @@ function extractExplorerFields(snap) {
     )
   );
 
-  const networkName = firstDefined(snap.networkName, snap.network, snap.chainName) || 'HARDHAT EDR TESTNET';
+  const networkName = firstDefined(snap.networkName, snap.network, snap.chainName) || 'PROVADIA SOVEREIGN CHAIN (777111)';
   const chainId = fmtNum(firstDefined(snap.chainId, snap.networkId));
   const mainnetOpen = snap.mainnetLaunchGateOpen === true;
 
@@ -195,7 +195,7 @@ function extractExplorerFields(snap) {
     securityCount,
     networkName: String(networkName),
     chainId,
-    mainnetGateLabel: mainnetOpen ? 'MAINNET GATE OPEN' : 'TESTNET ONLY · MAINNET GATE CLOSED',
+    mainnetGateLabel: mainnetOpen ? 'SOVEREIGN CHAIN 777111 · LIVE' : 'CHAIN 777111 (0xBDB97) · PROOF-OF-CRAFT LEDGER',
   };
 }
 

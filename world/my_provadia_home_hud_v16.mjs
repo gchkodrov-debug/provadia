@@ -970,6 +970,8 @@ export function createMyProvadiaHomeHudV16(options = {}) {
         ? hd.softwareShelf
         : [
             { id: 'PROD-501-HA-E01', name: 'Harmonic Atlas HA-E01 (Product #501)', kind: 'Flagship Living Instrument', status: 'OWNED · LAUNCHABLE', launchUrl: '/surfer.html?world=W07' },
+            { id: 'PROV-COMPUTER-V23', name: 'PROVADIA Browser Linux Computer (Offline)', kind: 'Sovereign In-Tab Linux VM (v86)', status: 'OWNED · OFFLINE-READY', launchUrl: '/computer/' },
+            { id: 'PROV-TOOLS-CARTRIDGES', name: '10 Free Solnik Tools & 5 Offline Cartridges', kind: 'Sovereign Citizen Tools (.prv.html)', status: 'OWNED · FREE', launchUrl: '/tools/' },
             ...state.instruments.map((i) => ({ id: i.instrumentId, name: i.name, kind: 'Home Living Instrument', status: 'IN HOME · FREE', instrumentId: i.instrumentId })),
           ];
       drawer.innerHTML = `
@@ -992,7 +994,7 @@ export function createMyProvadiaHomeHudV16(options = {}) {
               <div class="mh16-row">
                 ${item.instrumentId
                   ? `<button type="button" class="mh16-btn is-gold" data-activate-inst="${esc(item.instrumentId)}">ACTIVATE</button>`
-                  : `<a class="mh16-btn is-primary" style="text-decoration:none;" href="${esc(item.launchUrl || '/surfer.html')}">Launch</a>`}
+                  : `<a class="mh16-btn is-primary" style="text-decoration:none;" href="${esc(item.launchUrl || item.launchPath || '/surfer.html')}">Launch</a>`}
               </div>
             </div>
           `).join('')}

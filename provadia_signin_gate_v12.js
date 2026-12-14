@@ -97,6 +97,19 @@
   function unlockCityThroughCoinEntrance() {
     if (window.__PROVADIA_V8_1__ && window.__PROVADIA_V8_1__.enterProvadiaFromLanding) {
       window.__PROVADIA_V8_1__.enterProvadiaFromLanding(false);
+    } else {
+      window.__PROVADIA_PENDING_UNLOCK__ = true;
+      var retries = 0;
+      var retryTimer = setInterval(function () {
+        retries += 1;
+        if (window.__PROVADIA_V8_1__ && window.__PROVADIA_V8_1__.enterProvadiaFromLanding) {
+          clearInterval(retryTimer);
+          window.__PROVADIA_PENDING_UNLOCK__ = false;
+          window.__PROVADIA_V8_1__.enterProvadiaFromLanding(false);
+        } else if (retries >= 60) {
+          clearInterval(retryTimer);
+        }
+      }, 150);
     }
     if (pendingAfterSignIn) {
       var fn = pendingAfterSignIn;
@@ -182,7 +195,7 @@
         var lbl = document.getElementById('door-signed-label');
         if (lbl) lbl.textContent = 'Signed in via ' + (session.provider === 'email' ? 'Personal Account' : session.provider) + ': ' + session.displayName + ' (' + session.email + ')';
       }
-      setStatus('COIN DOOR UNLOCKED — Entering PROVADIA through the separated 31-layer coin.', true);
+      setStatus('COIN DOOR UNLOCKED — Click ENTER on the Coin Door to enter Atlantis Waterfront.', true);
     } else if (signedBar) {
       signedBar.style.display = 'none';
     }
@@ -312,6 +325,13 @@
   }
 
   session = loadStoredSession();
+  window.addEventListener('storage', function (ev) {
+    if (ev && ev.key === LS_SESSION) {
+      session = loadStoredSession();
+      notifyListeners();
+      syncGateUi();
+    }
+  });
   function bootGate() {
     wireDom();
     handleOAuthCallbackOnLoad();
