@@ -1,5 +1,5 @@
 /* PROVADIA PWA Service Worker (v30.0 · File 305 Part 9 First-Block 7 Worlds + Part 8 Four Worlds + HA-E01 + Karpathy + Restoration + Browser Computer v23.0 + Comms + Mint) — Never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v30-0';
+const CACHE_NAME = 'provadia-shell-v30-1';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
 const SHELL_URLS = [
   '/favicon.ico',
