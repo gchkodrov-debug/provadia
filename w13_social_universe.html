@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROVADIA · Aurelia — Operation Infinity Holographic Social Command Center (v34)</title>
+  <title>PROVADIA · Aurelia — Operation Infinity Holographic Social Command Center (v40)</title>
   <script type="importmap">
     {
       "imports": {
@@ -35,11 +35,11 @@
       position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1;
     }
 
-    /* === TOP COMMAND DECK (Single Non-Wrapping Row · Mobile Scroll-Safe) === */
+    /* === TOP COMMAND DECK (Desktop Single Row · Mobile Zero-Clip Wrap at 320/375/390/430px) === */
     #oi-topbar {
-      position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 600;
-      display: flex; align-items: center; gap: 8px; padding: 0 12px;
-      background: linear-gradient(180deg, rgba(6, 10, 22, 0.94), rgba(6, 10, 22, 0.78));
+      position: fixed; top: 0; left: 0; right: 0; min-height: 54px; z-index: 600;
+      display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+      background: linear-gradient(180deg, rgba(6, 10, 22, 0.96), rgba(6, 10, 22, 0.84));
       border-bottom: 1px solid var(--gold-dim);
       backdrop-filter: blur(12px);
       overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap;
@@ -57,12 +57,13 @@
       border: 1px solid rgba(255,255,255,0.16); background: rgba(16, 26, 48, 0.85);
       color: var(--ink); cursor: pointer; white-space: nowrap; text-decoration: none;
       display: inline-flex; align-items: center; gap: 5px; transition: border-color 0.15s, background 0.15s;
+      max-width: 100%;
     }
     .tb-btn:hover, .tb-select:hover { border-color: var(--cyan); background: rgba(24, 42, 74, 0.95); }
     .tb-btn.active { border-color: var(--gold); background: rgba(240, 196, 100, 0.22); color: #fff6dc; }
     .tb-btn-gold { border-color: var(--gold-dim); color: var(--gold); }
     .tb-btn-cyan { border-color: var(--cyan-dim); color: var(--cyan); }
-    .tb-speed-wrap { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+    .tb-speed-wrap { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); white-space: nowrap; }
     .tb-speed-wrap input[type="range"] { width: 64px; accent-color: var(--cyan); }
 
     /* === TOAST (Cleanly below topbar) === */
@@ -79,17 +80,24 @@
     #oi-toast[data-kind="ok"] { border-color: #22c55e; color: #bbf7d0; }
     #oi-toast[data-kind="err"] { border-color: #ef4444; background: rgba(48, 8, 16, 0.96); color: #fecaca; }
 
-    /* === VISIBLE WORKSPACE SAVE FAILURE & RETRY BANNER (v34.1.0-rc1) === */
+    /* === VISIBLE WORKSPACE SAVE / READ FAILURE, DRAFT & RETRY BANNER (v40 G04) === */
     #workspace-save-banner {
       position: fixed; top: 58px; right: 14px; z-index: 940;
-      display: none; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 10px;
+      display: none; align-items: center; flex-wrap: wrap; gap: 8px; padding: 9px 14px; border-radius: 10px;
       background: rgba(54, 10, 18, 0.96); border: 1px solid #f43f5e; color: #ffe4e6;
-      font-size: 12px; font-weight: 600; max-width: min(94vw, 600px);
+      font-size: 12px; font-weight: 600; max-width: min(94vw, 620px);
       box-shadow: 0 12px 32px rgba(0,0,0,0.65);
     }
     #workspace-save-banner.visible { display: flex; }
     #workspace-save-banner[data-state="SAVED_LOCAL_ONLY"] {
-      background: rgba(6, 36, 26, 0.94); border-color: #10b981; color: #d1fae5;
+      background: rgba(12, 34, 48, 0.95); border-color: #38bdf8; color: #e0f2fe;
+    }
+    #workspace-save-banner[data-state="SYNCED_SERVER_CONFIRMED"] {
+      background: rgba(6, 36, 26, 0.95); border-color: #10b981; color: #d1fae5;
+    }
+    #workspace-save-banner[data-state="UNSAVED_DRAFT_PRESERVED"],
+    #workspace-save-banner[data-state="LOAD_READ_FAILED"] {
+      background: rgba(56, 34, 6, 0.96); border-color: #f59e0b; color: #fef3c7;
     }
     #workspace-save-banner .retry-btn {
       padding: 4px 10px; border-radius: 6px; border: 1px solid #fb7185; background: rgba(244,63,94,0.28);
@@ -125,15 +133,15 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       cursor: grab; user-select: none; flex-shrink: 0;
     }
-    .holo-head-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .holo-badge-row { display: flex; align-items: center; gap: 6px; }
+    .holo-head-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .holo-badge-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .holo-head:active { cursor: grabbing; }
     .holo-title-group { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; }
     .holo-icon { font-size: 14px; flex-shrink: 0; }
-    .holo-name { font-weight: 700; font-size: 12px; white-space: nowrap; }
-    .holo-head-btns { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .holo-name { font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .holo-head-btns { display: flex; align-items: center; gap: 3px; flex-shrink: 0; flex-wrap: wrap; }
     .hb {
-      width: 22px; height: 22px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.14);
+      width: 24px; height: 24px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.14);
       background: rgba(20, 32, 56, 0.8); color: var(--ink); font-size: 11px;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
     }
@@ -284,11 +292,11 @@
       padding: 8px 10px; border-radius: 8px; background: rgba(14, 24, 44, 0.86);
       border: 1px solid rgba(240, 196, 100, 0.18);
     }
-    .ei-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .ei-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap; }
     .ei-ts { font-size: 10px; color: var(--muted); font-family: monospace; }
     .ei-title { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
     .ei-detail { font-size: 11px; color: #c7d6ee; line-height: 1.35; margin-bottom: 5px; }
-    .ei-foot { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); }
+    .ei-foot { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); gap: 6px; flex-wrap: wrap; }
     .ei-foot a { color: var(--cyan); text-decoration: none; font-weight: 600; }
     .eye-panel-resize {
       position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize;
@@ -298,11 +306,12 @@
     .fresh-tag { font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 4px; text-transform: uppercase; }
     .fresh-live   { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid #10b981; }
     .fresh-cached { background: rgba(56, 189, 248, 0.25); color: #bae6fd; border: 1px solid #38bdf8; }
+    .fresh-stale  { background: rgba(245, 158, 11, 0.25); color: #fde68a; border: 1px solid #f59e0b; }
     .fresh-hist   { background: rgba(240, 196, 100, 0.22); color: #fde68a; border: 1px solid #d97706; }
     .fresh-auth   { background: rgba(249, 115, 22, 0.24); color: #fed7aa; border: 1px solid #ea580c; }
     .fresh-unavail{ background: rgba(100, 116, 139, 0.28); color: #cbd5e1; border: 1px solid #64748b; }
 
-    /* === MINIMIZED DOCK (Top-Left below Topbar · Zero Overlap with Inspector!) === */
+    /* === MINIMIZED DOCK === */
     #minimized-dock {
       position: fixed; left: 12px; top: 62px; z-index: 540;
       display: none; flex-wrap: nowrap; align-items: center; gap: 5px;
@@ -426,37 +435,147 @@
     }
     .auth-result-box.visible { display: block; }
 
-    /* === MOBILE 390×844 ACCESSIBLE LAYOUT (§10) === */
+    /* === v40 LANE A MOBILE ZERO-CLIP LAYOUT (320px / 375px / 390px / 430px) === */
     @media (max-width: 780px) {
-      #holo-stage {
-        inset: 94px 0 92px 0;
-        overflow-y: auto; pointer-events: auto;
-        display: flex; flex-direction: column; gap: 10px; padding: 8px 10px 24px 10px;
-        perspective: none;
+      html, body {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        width: 100%;
+        max-width: 100vw;
+        height: auto;
+        min-height: 100%;
       }
-      .holo-card { min-height: 365px; height: auto !important; flex-shrink: 0; }
-      #minimized-dock { top: 56px; left: 8px; right: 8px; max-width: none; }
-      #infinity-eye-panel {
-        left: 8px !important; right: 8px !important; top: 60px !important;
-        width: auto !important; height: calc(100vh - 160px) !important;
+      #oi-topbar {
+        position: sticky !important;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100% !important;
+        max-width: 100vw !important;
+        height: auto !important;
+        min-height: 48px;
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+        overflow-y: visible !important;
+        padding: 6px 8px !important;
+        gap: 5px !important;
       }
-      #selected-inspector { display: none !important; }
-      #solnik-bar { padding: 6px 8px; }
-      .tb-brand { font-size: 11.5px; }
-    }
-  
-/* v39.0.0-rc1 Reg #23: Mobile 320/375/390/430px stacked hologram cards & >=44px reachable touch controls */
-@media (max-width: 768px) {
-  html, body { overflow-x: hidden; max-width: 100vw; }
-  #infinity-topbar, .topbar, header { flex-wrap: wrap !important; gap: 6px !important; padding: 8px !important; }
-  #infinity-topbar button, #infinity-topbar a, #infinity-topbar select, .holo-card button { min-height: 44px !important; min-width: 44px; font-size: 13px !important; }
-  #hologram-stage, .hologram-stage { position: relative !important; display: flex !important; flex-direction: column !important; gap: 10px !important; padding: 8px !important; height: auto !important; overflow-x: hidden !important; }
-  .holo-card, .holo-screen { position: relative !important; left: auto !important; top: auto !important; transform: none !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
-  .platTitle, .holo-title { min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-  #selected-inspector { display: block !important; position: relative !important; width: 100% !important; max-width: 100% !important; }
-}
+      #oi-topbar .tb-group {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 5px !important;
+        flex-shrink: 1 !important;
+        max-width: 100% !important;
+      }
+      #oi-topbar .tb-sep { display: none !important; }
+      #oi-topbar .tb-brand {
+        font-size: 11px;
+        white-space: normal;
+        line-height: 1.2;
+      }
+      #oi-topbar .tb-btn,
+      #oi-topbar .tb-select {
+        height: auto !important;
+        min-height: 36px !important;
+        padding: 4px 8px !important;
+        font-size: 11.5px !important;
+        white-space: nowrap;
+        max-width: calc(100vw - 16px) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #oi-topbar .tb-speed-wrap {
+        font-size: 10.5px;
+        min-height: 36px;
+        max-width: 100%;
+      }
+      #oi-topbar .tb-speed-wrap input[type="range"] { width: 54px; }
 
-</style>
+      #workspace-save-banner {
+        top: auto !important;
+        bottom: 104px !important;
+        left: 8px !important;
+        right: 8px !important;
+        max-width: calc(100vw - 16px) !important;
+      }
+
+      #holo-stage {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        height: auto !important;
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+        pointer-events: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        padding: 8px 8px 136px 8px !important;
+        perspective: none !important;
+      }
+      .holo-card {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 320px;
+        height: auto !important;
+        flex-shrink: 0;
+      }
+      .holo-card .hb {
+        min-width: 32px;
+        min-height: 32px;
+      }
+      #minimized-dock {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        margin: 6px 8px 0 8px;
+        max-width: calc(100vw - 16px) !important;
+      }
+      #infinity-eye-panel {
+        left: 8px !important;
+        right: 8px !important;
+        top: 8px !important;
+        bottom: 96px !important;
+        width: auto !important;
+        max-width: calc(100vw - 16px) !important;
+        height: auto !important;
+        z-index: 750;
+      }
+      #selected-inspector {
+        left: 8px !important;
+        right: 8px !important;
+        transform: none !important;
+        bottom: 98px !important;
+        max-width: calc(100vw - 16px) !important;
+      }
+      #solnik-bar {
+        padding: 6px 8px;
+        max-width: 100vw;
+      }
+      .solnik-tag { font-size: 10px; padding: 3px 6px; }
+      #solnik-input { font-size: 13px; }
+    }
+    @media (max-width: 430px) {
+      #oi-topbar { padding: 5px 6px !important; gap: 4px !important; }
+      #oi-topbar .tb-btn, #oi-topbar .tb-select { font-size: 11px !important; padding: 4px 6px !important; min-height: 34px !important; }
+      #holo-stage { padding: 6px 6px 132px 6px !important; gap: 8px !important; }
+      .holo-card { min-height: 290px; }
+    }
+    @media (max-width: 375px) {
+      #oi-topbar { padding: 4px 4px !important; gap: 3px !important; }
+      #oi-topbar .tb-brand { font-size: 10px; }
+      #oi-topbar .tb-btn, #oi-topbar .tb-select { font-size: 10.5px !important; padding: 3px 5px !important; min-height: 32px !important; max-width: calc(100vw - 10px) !important; }
+      #oi-topbar .tb-speed-wrap input[type="range"] { width: 42px; }
+      .holo-card .hb { min-width: 28px; min-height: 28px; font-size: 11px; }
+    }
+  </style>
 </head>
 <body>
   <canvas id="aurelia-canvas" aria-label="Aurelia Golden Capital and Infinity Eye 3D Scene"></canvas>
@@ -494,7 +613,7 @@
 
   <div id="oi-toast" role="status" aria-live="polite"></div>
 
-  <!-- WORKSPACE SAVE STATUS & FAILURE RETRY BANNER (v34.1.0-rc1 · Local-Only Persistence Honest UI) -->
+  <!-- WORKSPACE SAVE / READ STATUS & FAILURE RETRY BANNER (v40 G04 Honest Persistence UI) -->
   <div id="workspace-save-banner" role="alert" aria-live="assertive">
     <span id="workspace-save-banner-text"></span>
     <button type="button" class="retry-btn" id="btn-retry-save" style="display:none;">↻ Retry Save</button>

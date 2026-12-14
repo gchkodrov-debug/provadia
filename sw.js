@@ -1,8 +1,17 @@
-/* PROVADIA PWA Service Worker (v32.0 · File 322 Three Shelf Exhibits Inside /computer) — Never precaches heavy master GLBs/MP4s or ~75 MB ggml Whisper models */
-const CACHE_NAME = 'provadia-shell-v39-1';
+/* PROVADIA PWA Service Worker (v40.0 · SP17-011 Atomic Required Shell Staging + File 322 Three Shelf Exhibits Inside /computer)
+ * - Atomically stages ALL REQUIRED_SHELL_URLS into a new versioned cache (`provadia-shell-v40-0`).
+ * - If ANY SINGLE required asset fails fetch or returns !resp.ok, deletes the incomplete staged cache,
+ *   REJECTS install, NEVER calls skipWaiting(), and NEVER deletes the previous working cache.
+ * - OPTIONAL_SHELL_URLS are strictly non-blocking and never abort install.
+ * - Never precaches heavy master GLBs/MP4s or ~75 MB ggml Whisper models.
+ */
+const CACHE_NAME = 'provadia-shell-v40-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
+const VOICE_PACK_CACHE_NAME = 'provadia-voicepack-v26';
 const HEAVY_OPTIN_MODEL_RE = /ggml-.*\.bin$/i;
-const SHELL_URLS = [
+const SW_RECEIPT_URL = '/__sw_install_receipt__.json';
+
+const REQUIRED_SHELL_URLS = [
   '/favicon.ico',
   '/icons/provadia-coin-192.png',
   '/icons/provadia-coin-512.png',
@@ -11,6 +20,32 @@ const SHELL_URLS = [
   '/provadia_api_bridge.js',
   '/provadia_signin_gate_v12.js',
   '/provadia_invest_door.js',
+  '/js/solnik_offline_mind_v26.mjs',
+  '/tools/index.html',
+  '/tools/solnik_microtool_shared_v19.mjs',
+  '/tools/contractor-bid-check.html',
+  '/tools/home-care-shift-audit.html',
+  '/tools/hoa-reserve-check.html',
+  '/tools/childcare-ratio-check.html',
+  '/tools/executor-estate-checklist.html',
+  '/tools/solnik-invoice-estimator.html',
+  '/tools/compliance-deadline-calc.html',
+  '/tools/salt-mint-discount-calc.html',
+  '/tools/job-margin-analyzer.html',
+  '/tools/project-milestone-builder.html',
+  '/css/provadia_screens_v18.css',
+  '/js/provadia_screens_nav_v18.mjs',
+  '/js/provadia_citizen_arrangement_v18.mjs',
+  '/mint.html',
+  '/w13_social_universe.html',
+  '/w15_agents.html',
+  '/contracts_22.html',
+  '/coin.html',
+  '/wallet.html',
+  '/support_panel.html',
+];
+
+const OPTIONAL_SHELL_URLS = [
   '/ha_e01/',
   '/ha_e01/index.html',
   '/harmonic_atlas.html',
@@ -18,7 +53,6 @@ const SHELL_URLS = [
   '/crew_university.html',
   '/karpathy_loop_proof.html',
   '/rpg_comms.html',
-  '/js/solnik_offline_mind_v26.mjs',
   '/js/solnik_offline_mind_v0_baseline.mjs',
   '/js/provadia_blind_council_v26.mjs',
   '/data/karpathy_loop_morning_proof_v26.json',
@@ -28,25 +62,16 @@ const SHELL_URLS = [
   '/js/provadia_rpg_voice_webrtc_v21.mjs',
   '/js/provadia_rpg_video_gated_v21.mjs',
   '/mint/',
-  '/mint.html',
   '/js/wa03_city_bus_and_handoff.mjs',
   '/my_home.html',
   '/passport.html',
-  '/tools/index.html',
-  '/tools/solnik_microtool_shared_v19.mjs',
-  '/tools/contractor-bid-check.html',
-  '/w13_social_universe.html',
   '/eye_of_eternity.html',
   '/globe_film.html',
   '/blockchain.html',
-  '/contracts_22.html',
-  '/coin.html',
-  '/wallet.html',
   '/explorer.html',
   '/nervous_system.html',
   '/living_map.html',
   '/telegram_panel.html',
-  '/support_panel.html',
   '/house_panels.html',
   '/surfer.html',
   '/w01_eternal_archive_world.html',
@@ -61,7 +86,6 @@ const SHELL_URLS = [
   '/w11_underground_mine_world.html',
   '/w12_space_worlds_world.html',
   '/w14_software_hospital_world.html',
-  '/w15_agents.html',
   '/w16_web3_services_world.html',
   '/w17_idea_foundry_world.html',
   '/w18_sovereign_estates_world.html',
@@ -78,9 +102,6 @@ const SHELL_URLS = [
   '/w29_sovereign_shield_world.html',
   '/css/provadia_living_world_v29.css',
   '/world/provadia_living_world_shell_v29.mjs',
-  '/css/provadia_screens_v18.css',
-  '/js/provadia_screens_nav_v18.mjs',
-  '/js/provadia_citizen_arrangement_v18.mjs',
   '/js/provadia_living_map_v18.mjs',
   '/js/provadia_first_hour_home_v19.mjs',
   '/js/provadia_passport_client_v19.mjs',
@@ -100,6 +121,8 @@ const SHELL_URLS = [
   '/world/w15_live_blue_hologram_v12_2.mjs',
   '/world/ai_city_w15_v11.mjs',
 ];
+
+const SHELL_URLS = [...REQUIRED_SHELL_URLS, ...OPTIONAL_SHELL_URLS];
 
 const COMPUTER_URLS = [
   '/computer/',
@@ -172,41 +195,123 @@ const COMPUTER_MUTABLE_SHELL_URLS = new Set([
   '/computer/assets/circuits/gemma_2_2b_circuits_v322.json',
 ]);
 
+async function atomicStageShellCache() {
+  // Always start from a clean staged cache for this version
+  await caches.delete(CACHE_NAME).catch(() => false);
+  const stagedCache = await caches.open(CACHE_NAME);
+  const failedRequired = [];
+
+  for (const url of REQUIRED_SHELL_URLS) {
+    try {
+      const resp = await fetch(new Request(url, { cache: 'reload' }));
+      if (!resp || !resp.ok) {
+        failedRequired.push({ url, status: resp ? resp.status : 0 });
+        continue;
+      }
+      await stagedCache.put(url, resp.clone());
+    } catch (err) {
+      failedRequired.push({ url, error: String(err && err.message ? err.message : err) });
+    }
+  }
+
+  if (failedRequired.length > 0) {
+    // Atomic rollback: delete incomplete staged cache and reject install so previous SW + cache stay 100% intact
+    await caches.delete(CACHE_NAME).catch(() => false);
+    const failedList = failedRequired.map((f) => `${f.url}(${f.status ?? f.error ?? 'ERR'})`).join(', ');
+    throw new Error(`SW_ATOMIC_INSTALL_REJECTED: ${failedRequired.length}/${REQUIRED_SHELL_URLS.length} required asset(s) failed: ${failedList}`);
+  }
+
+  // Optional shell URLs are strictly non-blocking and never abort install
+  const optionalFailed = [];
+  await Promise.allSettled(
+    OPTIONAL_SHELL_URLS.map(async (url) => {
+      try {
+        const resp = await fetch(new Request(url, { cache: 'reload' }));
+        if (resp && resp.ok) {
+          await stagedCache.put(url, resp.clone());
+        } else {
+          optionalFailed.push({ url, status: resp ? resp.status : 0 });
+        }
+      } catch (err) {
+        optionalFailed.push({ url, error: String(err && err.message ? err.message : err) });
+      }
+    })
+  );
+
+  const receipt = {
+    cacheName: CACHE_NAME,
+    installedAtUtc: new Date().toISOString(),
+    atomicVerified: true,
+    requiredTotal: REQUIRED_SHELL_URLS.length,
+    requiredCached: REQUIRED_SHELL_URLS.length,
+    requiredFailed: [],
+    optionalTotal: OPTIONAL_SHELL_URLS.length,
+    optionalCached: OPTIONAL_SHELL_URLS.length - optionalFailed.length,
+    optionalFailed,
+  };
+  await stagedCache.put(
+    SW_RECEIPT_URL,
+    new Response(JSON.stringify(receipt), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    })
+  );
+  return receipt;
+}
+
 async function warmComputerCache() {
   const cache = await caches.open(COMPUTER_CACHE_NAME);
   await Promise.allSettled(
     COMPUTER_URLS.map(async (u) => {
       if (COMPUTER_MUTABLE_SHELL_URLS.has(u)) {
-        await cache.add(new Request(u, { cache: 'reload' }));
+        const resp = await fetch(new Request(u, { cache: 'reload' }));
+        if (resp && resp.ok) await cache.put(u, resp.clone());
         return;
       }
       const existing = await cache.match(u);
-      if (!existing) await cache.add(u);
+      if (!existing) {
+        const resp = await fetch(new Request(u, { cache: 'reload' }));
+        if (resp && resp.ok) await cache.put(u, resp.clone());
+      }
     })
   );
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    Promise.all([
-      caches.open(CACHE_NAME).then((c) => Promise.allSettled(SHELL_URLS.map((u) => c.add(u)))).catch(() => null),
-      warmComputerCache().catch(() => null),
-    ])
+    (async () => {
+      // SP17-011: Atomic required shell install MUST succeed 100% before skipWaiting() is ever called.
+      await atomicStageShellCache();
+      await warmComputerCache().catch(() => null);
+      await self.skipWaiting();
+    })()
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  const keep = new Set([CACHE_NAME, COMPUTER_CACHE_NAME]);
+  const keep = new Set([CACHE_NAME, COMPUTER_CACHE_NAME, VOICE_PACK_CACHE_NAME]);
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
+      await self.clients.claim();
+    })()
   );
-  self.clients.claim();
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'CACHE_COMPUTER_ASSETS') {
+  if (!event.data) return;
+  if (event.data.type === 'CACHE_COMPUTER_ASSETS') {
     event.waitUntil(warmComputerCache().catch(() => null));
+  } else if (event.data.type === 'GET_SW_RECEIPT' && event.ports && event.ports[0]) {
+    event.waitUntil(
+      (async () => {
+        const c = await caches.open(CACHE_NAME);
+        const r = await c.match(SW_RECEIPT_URL);
+        const payload = r ? await r.json().catch(() => null) : null;
+        event.ports[0].postMessage({ cacheName: CACHE_NAME, receipt: payload });
+      })()
+    );
   }
 });
 
@@ -232,17 +337,36 @@ self.addEventListener('fetch', (event) => {
             ? await cache.match('/computer/index.html')
             : null);
         if (cached) return cached;
-        const resp = await fetch(event.request);
-        if (resp && resp.ok) {
-          cache.put(event.request, resp.clone()).catch(() => null);
+        try {
+          const resp = await fetch(event.request);
+          if (resp && resp.ok) {
+            cache.put(event.request, resp.clone()).catch(() => null);
+          }
+          return resp;
+        } catch (_) {
+          return new Response(`Offline asset not cached: ${url.pathname}`, {
+            status: 503,
+            statusText: 'Service Unavailable (Offline Asset Missing)',
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          });
         }
-        return resp;
       })()
     );
     return;
   }
 
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request, { ignoreSearch: true }))
+    fetch(event.request).catch(async () => {
+      const shellCache = await caches.open(CACHE_NAME);
+      const hit =
+        (await shellCache.match(event.request, { ignoreSearch: true })) ||
+        (await caches.match(event.request, { ignoreSearch: true }));
+      if (hit) return hit;
+      return new Response(`Offline resource unavailable: ${url.pathname}`, {
+        status: 503,
+        statusText: 'Service Unavailable (Offline)',
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      });
+    })
   );
 });

@@ -1435,19 +1435,45 @@
     var talkMatch = p.match(/^\/api\/rpg\/agents\/(\d+)\/talk$/);
     if (method === 'POST' && talkMatch) {
       var tNum218 = Number(talkMatch[1]);
+      var tBody218 = parseBody(init);
+      var qText218 = String(tBody218.message || tBody218.prompt || tBody218.text || '').trim();
+      var offlineAns218 = null;
+      try {
+        if (typeof window !== 'undefined' && typeof window.PROVADIA_W15_OFFLINE_QUERY === 'function' && qText218) {
+          offlineAns218 = window.PROVADIA_W15_OFFLINE_QUERY(qText218);
+        }
+      } catch (_) {}
+      var synthUtterance218 = (offlineAns218 && (offlineAns218.answer || offlineAns218.reply || offlineAns218.text))
+        ? String(offlineAns218.answer || offlineAns218.reply || offlineAns218.text)
+        : (function () {
+            var addM = qText218.match(/(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)/);
+            if (addM) {
+              var a = Number(addM[1]), op = addM[2], b = Number(addM[3]);
+              var calc = op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : (b !== 0 ? a / b : NaN);
+              if (Number.isFinite(calc)) {
+                return 'Offline deterministic calculation (Agent #' + String(tNum218).padStart(3, '0') + ', navigator.onLine=' + (typeof navigator !== 'undefined' ? navigator.onLine : false) + '): ' + a + ' ' + op + ' ' + b + ' = ' + calc + '.';
+              }
+            }
+            if (qText218) {
+              return 'Offline station response from Agent #' + String(tNum218).padStart(3, '0') + ' (no live VPS): received query "' + qText218.slice(0, 140) + '" — operating in verified local offline mode ($0.00 spend, zero remote calls).';
+            }
+            return 'Offline Duty-Card mode active for Agent #' + String(tNum218).padStart(3, '0') + ' (no query provided; live VPS offline).';
+          })();
       return Promise.resolve(respond({
         ok: true,
         live: false,
-        mode: 'DUTY_CARD_OFFLINE',
+        offlineDeterministic: true,
+        mode: 'OFFLINE_DETERMINISTIC_VERIFIED',
         latencyMs: 2,
         agentNumber: tNum218,
         numberTag: '#' + String(tNum218).padStart(3, '0'),
+        receivedQuery: qText218,
         action: 'STAY_AT_STATION',
         zeroNewSpending: true,
         openrouterSyncCalls: 0,
         envelope: {
-          intent: 'OFFER_CLUE',
-          utterance: 'Offline Duty-Card mode active—my station work holds steady while the live VPS reconnects.',
+          intent: (offlineAns218 && offlineAns218.intent) || 'OFFLINE_DETERMINISTIC_RESPONSE',
+          utterance: synthUtterance218,
           referenced_tick_id: 1,
           tool_id: null,
           film_id: null,

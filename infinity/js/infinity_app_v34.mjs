@@ -1,5 +1,5 @@
 /**
- * PROVADIA OPERATION INFINITY (v34.0.0-rc1)
+ * PROVADIA OPERATION INFINITY (v40.0.0-rc1 — Lane A G04 Workspace Integrity & Recovery Wiring)
  * MAIN INTERACTIVE COMMAND CENTER ORCHESTRATOR
  *
  * Unifies:
@@ -55,7 +55,7 @@ function badgeClass(state) {
 
 function freshnessClass(f) {
   if (f === 'LIVE') return 'fresh-live';
-  if (f === 'CACHED') return 'fresh-cached';
+  if (f === 'CACHED' || f === 'STALE' || f === 'PARTIAL') return 'fresh-cached';
   if (f === 'HISTORICAL' || f === 'LOCAL_VERIFIED') return 'fresh-hist';
   if (f === 'SIGN IN REQUIRED') return 'fresh-auth';
   return 'fresh-unavail';
@@ -133,13 +133,22 @@ export async function bootOperationInfinityV34() {
   workspace = new InfinityHologramWorkspaceV34({
     authManager,
     scene3d,
-    onChange: (reason) => {
+    onChange: (reason, detail) => {
       syncTopbarControls();
       renderCardsStructure();
       renderMinimizedDock();
       renderSelectedInspector();
       if (reason === 'ORBIT_PAUSED') showToast('All holographic orbital movement PAUSED.');
       if (reason === 'ORBIT_RESUMED') showToast('Holographic orbital movement RESUMED.');
+      if (reason === 'UNSAVED_DRAFT_PRESERVED' && detail?.residentId) {
+        showToast(`Unsaved edits for ${detail.residentId} preserved in isolated memory draft (not discarded; hidden from other residents).`, 'warn');
+      }
+      if (reason === 'RESIDENT_LOAD_FAILED') {
+        showToast(`Storage read FAILED (${detail?.error || 'LOAD_READ_FAILED'}) — NOT treated as missing layout. Use Retry Load or Save Current.`, 'err');
+      }
+      if (reason === 'RESIDENT_UNSAVED_DRAFT_RESTORED' && detail?.residentId) {
+        showToast(`Restored unsaved in-memory draft for ${detail.residentId}. Click Retry Save to persist locally or Discard Draft.`, 'warn');
+      }
     },
   });
 
@@ -439,7 +448,6 @@ export async function bootOperationInfinityV34() {
       node.bodyEl.querySelector('[data-feed-go]')?.addEventListener('click', () => triggerPublicFeedLoad(platformId, inp.value.trim()));
       inp?.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') triggerPublicFeedLoad(platformId, inp.value.trim()); });
       node.bodyEl.querySelector('[data-feed-auth]')?.addEventListener('click', () => openAuthModal(platformId));
-      // Auto-load real live public feed the first time Bluesky/Reddit/Mastodon becomes visible
       if (!feed && !node.feedLoading) {
         setTimeout(() => triggerPublicFeedLoad(platformId, st.publicQuery), 60);
       }
@@ -499,7 +507,6 @@ export async function bootOperationInfinityV34() {
           node.el.style.transform = 'none';
           node.el.style.zIndex = '900';
         } else if (isMobile) {
-          // Clean single-column accessible card stack on mobile 390x844!
           node.el.style.position = 'relative';
           node.el.style.left = 'auto';
           node.el.style.top = 'auto';
@@ -727,7 +734,6 @@ export async function bootOperationInfinityV34() {
     });
     eyePanelEl.querySelector('#eye-close-btn').addEventListener('click', closeEyePanel);
 
-    // Drag Eye panel freely
     const head = eyePanelEl.querySelector('.eye-panel-head');
     head.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button')) return;
@@ -751,7 +757,6 @@ export async function bootOperationInfinityV34() {
       window.addEventListener('pointerup', onUp);
     });
 
-    // Resize Eye panel freely
     const res = eyePanelEl.querySelector('.eye-panel-resize');
     res.addEventListener('pointerdown', (e) => {
       e.preventDefault();
@@ -833,14 +838,18 @@ export async function bootOperationInfinityV34() {
     scene3d.setInteractionLocked(true);
     modalBackdrop.classList.add('open');
     const snap = authManager.getSnapshot();
+    const unsavedWarn = workspace.hasUnsavedChanges && snap.provadiaSignedIn
+      ? `<div class="auth-law-banner" data-role="unsaved-switch-warning"><strong>Unsaved Edits Notice:</strong> Switching residents preserves your uncommitted edits for <b>${esc(snap.residentId)}</b> in a private per-resident memory draft (never discarded, never visible to another resident).</div>`
+      : '';
     modalBox.innerHTML = `
       <div class="mod-head">
         <h3>🪪 PROVADIA Resident Identity & Strict Privacy Isolation (§4, §9)</h3>
         <button type="button" class="hb" id="mod-x">✕</button>
       </div>
       <div class="auth-law-banner">
-        <strong>Guardian Remediation Active:</strong> Signing into PROVADIA establishes ONLY your isolated resident workspace. It sets <b>0 of 15</b> external social platforms to connected. Resident B can NEVER view Resident A's layout, feeds, notifications, or provider tokens.
+        <strong>Guardian Remediation Active:</strong> Signing into PROVADIA establishes ONLY your isolated resident workspace. It sets <b>0 of 15</b> external social platforms to connected. Resident B can NEVER view Resident A's layout, drafts, feeds, notifications, or provider tokens.
       </div>
+      ${unsavedWarn}
       <div class="res-current">
         Current Session: <strong>${snap.provadiaSignedIn ? `${esc(snap.residentDisplayName)} (${esc(snap.residentId)})` : 'Signed Out (Public Guest View)'}</strong>
         · Verified External Accounts: <strong>${snap.verifiedExternalCount}/15</strong>
@@ -855,16 +864,31 @@ export async function bootOperationInfinityV34() {
       </div>
       <div class="res-danger-row">
         <button type="button" class="oi-btn oi-btn-ghost" id="btn-revoke-all">Disconnect All 15 External Providers</button>
-        <button type="button" class="oi-btn oi-btn-rose" id="btn-sign-out">Sign Out & Clear Memory</button>
+        <button type="button" class="oi-btn oi-btn-rose" id="btn-sign-out">Sign Out & Clear Active View</button>
       </div>
     `;
     modalBox.querySelector('#mod-x').addEventListener('click', closeModal);
     const finishSignIn = (id, name) => {
       authManager.signInProvadia(id, name);
       const restored = workspace.loadForActiveResident();
+      updateSaveBannerFromResult(restored);
       syncTopbarControls();
       renderCardsStructure();
-      showToast(`Signed into PROVADIA as ${name} (0 external platforms auto-connected · ${restored.restored ? 'Personal workspace restored' : 'Clean isolated workspace loaded'}).`);
+      let summary = 'Clean isolated workspace loaded (NO_SAVED_LAYOUT_YET)';
+      let toastKind = 'info';
+      if (restored.reason === 'LOAD_READ_FAILED') {
+        summary = `Storage READ FAILED (${restored.error}) — NOT treated as empty`;
+        toastKind = 'err';
+      } else if (restored.restoredFromDraft) {
+        summary = 'Unsaved in-memory draft restored — click Retry Save to persist';
+        toastKind = 'warn';
+      } else if (restored.restored) {
+        summary = 'Local-only personal workspace restored';
+      }
+      const draftNote = restored.preservedDraftForResident
+        ? ` · Preserved unsaved draft for ${restored.preservedDraftForResident}`
+        : '';
+      showToast(`Signed into PROVADIA as ${name} (0 external platforms auto-connected · ${summary}${draftNote}).`, toastKind);
       closeModal();
     };
     modalBox.querySelector('#btn-res-a').addEventListener('click', () => finishSignIn('resident.george', 'Founder George'));
@@ -882,10 +906,15 @@ export async function bootOperationInfinityV34() {
     });
     modalBox.querySelector('#btn-sign-out').addEventListener('click', () => {
       authManager.signOutResident();
-      workspace.loadForActiveResident();
+      const out = workspace.loadForActiveResident();
+      updateSaveBannerFromResult(out);
       syncTopbarControls();
       renderCardsStructure();
-      showToast('Signed out of PROVADIA. All in-memory resident state purged.');
+      if (out.preservedDraftForResident) {
+        showToast(`Signed out. Active view cleared; unsaved draft for ${out.preservedDraftForResident} preserved privately in memory.`, 'warn');
+      } else {
+        showToast('Signed out of PROVADIA. All active resident state purged.');
+      }
       closeModal();
     });
   }
@@ -1023,8 +1052,13 @@ export async function bootOperationInfinityV34() {
   rngOrbitSpeed.addEventListener('input', () => workspace.setOrbitSpeed(Number(rngOrbitSpeed.value)));
   btnOrbitReverse.addEventListener('click', () => workspace.reverseOrbit());
   selLayout.addEventListener('change', () => {
-    workspace.applyLayout(selLayout.value);
-    showToast(`Applied layout: ${WORKSPACE_LAYOUTS_8.find((x) => x.id === selLayout.value)?.label || selLayout.value}`);
+    const out = workspace.applyLayout(selLayout.value);
+    if (out && out.errorCode === 'LOAD_READ_FAILED') {
+      updateSaveBannerFromResult(out);
+      showToast(`Storage read failed (${out.error}) — NOT treated as empty.`, 'err');
+    } else {
+      showToast(`Applied layout: ${WORKSPACE_LAYOUTS_8.find((x) => x.id === selLayout.value)?.label || selLayout.value}`);
+    }
   });
   btnReducedMotion.addEventListener('click', () => {
     workspace.setReducedMotion(!workspace.reducedMotion);
@@ -1034,24 +1068,40 @@ export async function bootOperationInfinityV34() {
     workspace.togglePrivacyMask(null);
     showToast(`Workspace Privacy Mask ${workspace.globalPrivacyMask ? 'ACTIVE' : 'OFF'}.`);
   });
+
   const saveBanner = document.getElementById('workspace-save-banner');
   const saveBannerText = document.getElementById('workspace-save-banner-text');
   const btnRetrySave = document.getElementById('btn-retry-save');
   const btnDismissSaveBanner = document.getElementById('btn-dismiss-save-banner');
+  let bannerRetryAction = 'SAVE'; // 'SAVE' | 'LOAD'
 
   function updateSaveBannerFromResult(r) {
-    if (!saveBanner || !saveBannerText) return;
-    if (r && r.ok) {
+    if (!saveBanner || !saveBannerText || !r) return;
+    if (r.errorCode === 'LOAD_READ_FAILED' || r.reason === 'LOAD_READ_FAILED') {
+      bannerRetryAction = 'LOAD';
+      saveBanner.dataset.state = 'LOAD_READ_FAILED';
+      saveBannerText.textContent = `Storage Read Failed (${r.error || 'LOAD_READ_FAILED'}) — Could not read saved layout (NOT treated as missing). Click Retry Load or Save Current.`;
+      if (btnRetrySave) { btnRetrySave.textContent = 'Retry Load'; btnRetrySave.style.display = 'inline-flex'; }
+      saveBanner.classList.add('visible');
+    } else if (r.restoredFromDraft) {
+      bannerRetryAction = 'SAVE';
+      saveBanner.dataset.state = 'UNSAVED_DRAFT_RESTORED';
+      saveBannerText.textContent = `Unsaved edits for ${r.residentId} restored from private in-memory draft (not yet persisted to browser storage). Click Retry Save to persist locally.`;
+      if (btnRetrySave) { btnRetrySave.textContent = 'Retry Save'; btnRetrySave.style.display = 'inline-flex'; }
+      saveBanner.classList.add('visible');
+    } else if (r.ok && r.savedAtUtc) {
+      bannerRetryAction = 'SAVE';
       saveBanner.dataset.state = 'SAVED_LOCAL_ONLY';
-      saveBannerText.textContent = `Saved locally in this browser for ${r.residentId} (${r.screenCount} screens · ${r.savedAtUtc}) · Local-only persistence (not synced to server).`;
+      saveBannerText.textContent = `Saved locally in this browser for ${r.residentId} (${r.screenCount ?? workspace.getOpenScreens().length} screens · ${r.savedAtUtc}) · Local-only persistence (not synced to server).`;
       if (btnRetrySave) btnRetrySave.style.display = 'none';
       saveBanner.classList.add('visible');
-    } else if (r && r.errorCode === 'STORAGE_WRITE_FAILED') {
+    } else if (r.errorCode === 'STORAGE_WRITE_FAILED') {
+      bannerRetryAction = 'SAVE';
       saveBanner.dataset.state = 'SAVE_FAILED';
       saveBannerText.textContent = `Save Failed (${r.errorName}: ${r.errorMessage}) — Local browser storage rejected the write. Your unsaved workspace edits remain retained in memory.`;
-      if (btnRetrySave) btnRetrySave.style.display = 'inline-flex';
+      if (btnRetrySave) { btnRetrySave.textContent = 'Retry Save'; btnRetrySave.style.display = 'inline-flex'; }
       saveBanner.classList.add('visible');
-    } else if (r && r.errorCode === 'SIGN_IN_REQUIRED') {
+    } else if (r.errorCode === 'SIGN_IN_REQUIRED' || r.reason === 'SIGNED_OUT' || r.reason === 'NO_SAVED_LAYOUT_YET') {
       saveBanner.classList.remove('visible');
     }
   }
@@ -1060,7 +1110,7 @@ export async function bootOperationInfinityV34() {
     const r = workspace.savePersonalArrangement();
     updateSaveBannerFromResult(r);
     if (r.ok) {
-      showToast(`Saved locally in this browser for ${r.residentId} (${r.screenCount} screens · local-only storage).`, 'ok');
+      showToast(`Saved locally in this browser for ${r.residentId} (${r.screenCount} screens · local-only storage, not server-synced).`, 'ok');
     } else if (r.errorCode === 'STORAGE_WRITE_FAILED') {
       showToast(`Save FAILED (${r.errorName}: ${r.errorMessage}). Unsaved edits retained — click Retry Save.`, 'err');
     } else {
@@ -1072,7 +1122,16 @@ export async function bootOperationInfinityV34() {
   }
 
   document.getElementById('btn-save-layout').addEventListener('click', () => attemptWorkspaceSave('TOOLBAR'));
-  btnRetrySave?.addEventListener('click', () => attemptWorkspaceSave('RETRY'));
+  btnRetrySave?.addEventListener('click', () => {
+    if (bannerRetryAction === 'LOAD') {
+      const r = workspace.loadForActiveResident();
+      updateSaveBannerFromResult(r);
+      syncTopbarControls();
+      renderCardsStructure();
+    } else {
+      attemptWorkspaceSave('RETRY');
+    }
+  });
   btnDismissSaveBanner?.addEventListener('click', () => saveBanner?.classList.remove('visible'));
   document.getElementById('btn-reset-layout').addEventListener('click', () => {
     workspace.resetLayout();
@@ -1135,12 +1194,10 @@ export async function bootOperationInfinityV34() {
 
   window.addEventListener('resize', () => renderCardsStructure());
 
-  // Initial state: 7-Screen Original Orbit around the Infinity Eye (unauthenticated guest until signed in)
   workspace.applyLayout('SEVEN_ORIGINAL');
   syncTopbarControls();
   renderCardsStructure();
 
-  // Main Animation Loop (3D Aurelia + Product #501 Eye + Orbiting Holograms)
   let prev = performance.now();
   function frame(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - prev) / 1000));
@@ -1152,10 +1209,10 @@ export async function bootOperationInfinityV34() {
   }
   requestAnimationFrame(frame);
 
-  // Clean Structured Runtime API for Verification Harness & Diagnostics
   window.PROVADIA_INFINITY_V34 = {
-    version: 'v34.1.0-rc1',
+    version: 'v40.0.0-rc1',
     attemptWorkspaceSave,
+    discardUnsavedDraft: () => workspace.discardUnsavedDraft(),
     HONEST_CONNECTION_STATES,
     INFINITY_PLATFORMS_15,
     INFINITY_EYE_CATEGORIES_16,
@@ -1188,7 +1245,7 @@ export async function bootOperationInfinityV34() {
     },
     getFullDiagnostics() {
       return {
-        version: 'v34.1.0-rc1',
+        version: 'v40.0.0-rc1',
         auth: authManager.getSnapshot(),
         workspace: workspace.getStateSummary(),
         eyePanel: {

@@ -1,14 +1,15 @@
 /**
- * PROVADIA OPERATION INFINITY (v34.1.0-rc1 — Financial Data & RPC Read Integrity Patch)
+ * PROVADIA OPERATION INFINITY (v40.0.0-rc1 — Lane A G01-G03 Financial Data & RPC Read Integrity Patch)
  * §7 THE INFINITY EYE — PRODUCT #501 INFORMATION OBSERVATORY (ALL 16 CATEGORIES)
  *
  * Preserves Product #501 Eye of Eternity 6-strata articulated golden dome & rotating Real Earth.
  * Fetches legitimate, authorized, FREE ($0.00) public APIs with strict provenance & validation:
  *   - Category 14 (Chain 777111): Rejects RPC errors even on HTTP 200, requires matching IDs,
- *     strict hex results (/^0x[0-9a-fA-F]+$/), exact chainId 777111 (0xbdb97), zero default removed,
- *     genuine block 0x0 preserved, LIVE label applied ONLY after full validation.
+ *     canonical hex results (/^0x(?:0|[1-9a-fA-F][0-9a-fA-F]*)$/), exact chainId 777111 (0xbdb97),
+ *     zero default removed, genuine block 0x0 preserved, LIVE label applied ONLY after full validation.
  *   - Category 15 (Solana Read-Only Market): Official File 195 case-sensitive Pool & Mint validated
  *     (network, returned pool address, token mint & exact price side), genuine zeros preserved,
+ *     nonzero underflow rejected, sub-precision nonzero values labeled visibly nonzero,
  *     missing/invalid reserve or volume ALWAYS displayed as UNAVAILABLE (never coerced to 0).
  */
 
@@ -30,6 +31,7 @@ export const CHAIN_777111_EXPECTED = Object.freeze({
 /**
  * Strictly parses a non-negative finite numeric metric (price / reserve / volume).
  * Preserves genuine 0 / "0" / "0.0" as VALID_ZERO.
+ * Rejects nonzero decimal underflow into 0 as NONZERO_NUMERIC_UNDERFLOW.
  * NEVER coerces null, undefined, "", NaN, negative, or non-numeric values into 0!
  */
 export function parseStrictNonNegativeMetric(raw) {
@@ -47,6 +49,11 @@ export function parseStrictNonNegativeMetric(raw) {
     }
     const n = Number(trimmed);
     if (!Number.isFinite(n) || n < 0) return { valid: false, status: 'UNAVAILABLE', value: null };
+    // A nonzero decimal must not underflow into a reported genuine zero.
+    const significand = trimmed.split(/[eE]/, 1)[0];
+    if (n === 0 && /[1-9]/.test(significand)) {
+      return { valid: false, status: 'UNAVAILABLE', reason: 'NONZERO_NUMERIC_UNDERFLOW', value: null, rawDecimal: trimmed };
+    }
     return { valid: true, status: n === 0 ? 'VALID_ZERO' : 'VALID', value: n };
   }
   return { valid: false, status: 'UNAVAILABLE', value: null };
@@ -55,7 +62,8 @@ export function parseStrictNonNegativeMetric(raw) {
 /**
  * Strictly validates a single JSON-RPC 2.0 hex quantity response.
  * Rejects RPC error objects even on HTTP 200, mismatched IDs, non-string or missing results,
- * and non-hex strings (including empty "0x"), while preserving genuine "0x0" (block zero!).
+ * and non-canonical hex strings (including empty "0x" or leading zeros like "0x00"),
+ * while preserving genuine "0x0" (block zero!).
  */
 export function validateSingleRpcHexResponse(payload, expectedId, methodName) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
@@ -75,7 +83,7 @@ export function validateSingleRpcHexResponse(payload, expectedId, methodName) {
   if (typeof payload.result !== 'string' || payload.result.length === 0) {
     return { ok: false, errorCode: 'MISSING_RESULT', detail: `${methodName}: missing result field` };
   }
-  if (!/^0x[0-9a-fA-F]+$/.test(payload.result)) {
+  if (!/^0x(?:0|[1-9a-fA-F][0-9a-fA-F]*)$/.test(payload.result)) {
     return { ok: false, errorCode: 'INVALID_HEX_RESULT', detail: `${methodName}: invalid hex quantity "${payload.result}"` };
   }
   let bigVal;
@@ -186,10 +194,12 @@ export function validateSolanaGeckoPoolPayload(payload, { nowIso = new Date().to
   const formatUsdPrice = (m) => {
     if (!m.valid) return 'UNAVAILABLE';
     if (m.value === 0) return '$0.00 USD';
+    if (m.value < 0.00000001) return 'Nonzero: <$0.00000001 USD';
     return m.value < 0.01 ? `$${m.value.toFixed(8)} USD` : `$${m.value.toFixed(4)} USD`;
   };
   const formatUsdAmount = (m) => {
     if (!m.valid) return 'UNAVAILABLE';
+    if (m.value > 0 && m.value < 0.01) return 'Nonzero: <$0.01 USD';
     return `$${m.value.toFixed(2)} USD`;
   };
 
@@ -325,7 +335,17 @@ export class InfinityEyeObservatoryV34 {
     const cacheKey = `${categoryId}${regionKey}`;
     const existing = this.cache.get(cacheKey);
     if (!forceRefresh && existing && (Date.now() - existing.fetchedAtMs) < this.ttlMs && categoryId !== 'notifications' && categoryId !== 'social_summaries') {
-      return { ...existing.data, freshness: 'CACHED', cacheAgeSec: Math.round((Date.now() - existing.fetchedAtMs) / 1000) };
+      const cacheAgeSec = Math.round((Date.now() - existing.fetchedAtMs) / 1000);
+      const cached = existing.data;
+      return {
+        ...cached, freshness: 'CACHED', originalFreshness: cached.freshness, cacheAgeSec,
+        // Item-level badges and validation must not contradict the cached result.
+        validation: cached.validation ? { ...cached.validation, originalFreshness: cached.validation.freshness, freshness: 'CACHED', cacheAgeSec } : cached.validation,
+        items: (cached.items || []).map(it => ({
+          ...it, originalFreshness: it.freshness, freshness: 'CACHED', cacheAgeSec,
+          detail: `[CACHED · ${cacheAgeSec}s since fetch · observed ${it.timestampUtc || cached.fetchedAtUtc || 'unknown'}] ${it.detail || ''}`,
+        })),
+      };
     }
 
     const nowIso = new Date().toISOString();
@@ -553,7 +573,7 @@ export class InfinityEyeObservatoryV34 {
               validation: v,
               items: [{
                 title: `PROVADIA Chain ${v.chainId} (${v.chainIdHex}) — Live Block #${v.blockNumber}${v.isGenuineBlockZero ? ' (Genesis Block 0)' : ''}`,
-                detail: `Validated read-only JSON-RPC probe (IDs 1 & 2 matched, strict hex verified, chainId 777111 confirmed) · 22 sealed contracts on chain · DEX pool seeding remains pending Founder MetaMask signature · Muse 6-retry watch incident tracked separately.`,
+                detail: `Validated read-only JSON-RPC probe (IDs 1 & 2 matched, canonical hex verified, chainId 777111 confirmed) · 22 sealed contracts on chain · DEX pool seeding remains pending Founder MetaMask signature · Muse 6-retry watch incident tracked separately.`,
                 source: `PROVADIA Public RPC (${this.rpcUrl})`,
                 timestampUtc: nowIso,
                 freshness: 'LIVE',
@@ -689,11 +709,16 @@ export class InfinityEyeObservatoryV34 {
         return {
           ...existing.data,
           freshness: 'STALE',
+          originalFreshness: existing.data.freshness,
           availability: 'STALE_CACHED',
           staleAgeSec,
           liveRefreshError: errMsg,
+          validation: existing.data.validation
+            ? { ...existing.data.validation, originalFreshness: existing.data.validation.freshness, freshness: 'STALE', staleAgeSec }
+            : existing.data.validation,
           items: existing.data.items.map((it) => ({
             ...it,
+            originalFreshness: it.freshness,
             freshness: 'STALE',
             availability: 'STALE_CACHED',
             detail: `[STALE DATA from ${existing.data.fetchedAtUtc} · ${staleAgeSec}s old · live refresh failed: ${errMsg}] ${it.detail}`,

@@ -1,21 +1,25 @@
 /**
- * PROVADIA v39.0 Candidate Drop-In (Correction Register #1 & #22 Fix)
+ * PROVADIA v40.0.0-rc1 (Lane A G04 + Correction Register #1 & #22 Fix)
  * Universal per-citizen arrangement engine for EVERY screen and panel in Part B
  * (including house_panels.html and the 4 Small Panels: Discord, Reddit, Trustpilot, Judge.me).
  *
  * Fixes implemented over v18.1:
- *   1. NEVER displays "Saved" before server ACK (explicit state machine:
- *      HOUSE_DEFAULT | SAVING | SYNCED_SERVER | LOCAL_ONLY_UNSYNCED | SAVE_FAILED_UNSAVED).
+ *   1. NEVER displays "Saved" or "Synced" before server ACK (explicit 6-state machine:
+ *      HOUSE_DEFAULT | SAVING | SYNCED_SERVER | LOCAL_ONLY_UNSYNCED | SAVE_FAILED_UNSAVED | LOAD_READ_FAILED).
  *   2. NEVER silently swallows localStorage QuotaExceededError/SecurityError or network/500 failures:
  *      read-back verifies local writes, retains unsaved edits in memory, surfaces accurate status,
  *      and exposes an explicit Retry button + retrySync() API.
- *   3. Two-device stale-cache reconciliation via updatedAtUtc:
+ *   3. Lossless unique storage keys via encodeURIComponent(citizenId) with strict-match backward
+ *      migration so `resident:a` and `resident/a` NEVER collide.
+ *   4. Explicitly distinguishes storage READ failure (`LOAD_READ_FAILED`) from genuinely missing
+ *      layout (`NO_SAVED_LAYOUT_YET`) with recovery controls.
+ *   5. Two-device stale-cache reconciliation via updatedAtUtc:
  *      ALWAYS fetches /api/citizen/arrangement when online even if localStorage has a cached copy;
  *      applies server state when server.updatedAtUtc >= local.updatedAtUtc and refreshes local cache.
- *   4. Clean sign-out & 2nd-resident isolation:
- *      subscribes to PROVADIA_SIGNIN_GATE, provadia:auth-changed, and cross-tab storage events;
- *      immediately clears in-memory state + DOM transforms on sign-out or citizen switch so
- *      Resident A's layout can never leak into Resident B or a signed-out guest.
+ *   6. Clean sign-out & 2nd-resident isolation + privacy-safe per-citizen unsaved draft preservation:
+ *      switching citizens while unsaved edits exist preserves Resident A's edits in an isolated
+ *      in-memory draft map (never silently discarded, never leaked into Resident B or signed-out guest),
+ *      wipes DOM transforms immediately, and restores Resident A's draft with Retry/Discard when returning.
  *
  * Hard fence: NEVER mounts on body.on-landing (File 230 at-rest cylinder arrival).
  *
@@ -23,6 +27,7 @@
  *   - initCitizenArrangementV18(opts)
  *   - getCitizenArrangementApi()
  *   - SYNC_STATES
+ *   - buildCitizenStorageKey(citizenId, screenId)
  * Global:
  *   - window.PROVADIA_CITIZEN_ARRANGEMENT_V18
  */
@@ -40,6 +45,7 @@ export const SYNC_STATES = Object.freeze({
   SYNCED_SERVER: 'SYNCED_SERVER',
   LOCAL_ONLY_UNSYNCED: 'LOCAL_ONLY_UNSYNCED',
   SAVE_FAILED_UNSAVED: 'SAVE_FAILED_UNSAVED',
+  LOAD_READ_FAILED: 'LOAD_READ_FAILED',
 });
 
 const SIZE_PRESETS = Object.freeze({
@@ -104,13 +110,7 @@ function resolveCitizenIdentity() {
       }
     }
   } catch (_) {}
-  // Signed-out fallback is an ephemeral per-tab guest ID so Resident A's layout
-  // can never bleed into a signed-out session or a second resident.
   return { citizenId: getEphemeralGuestId(), isAuthenticated: false };
-}
-
-function getCitizenId() {
-  return resolveCitizenIdentity().citizenId;
 }
 
 function getScreenKey(explicitId = null) {
@@ -120,7 +120,12 @@ function getScreenKey(explicitId = null) {
   return path || 'index';
 }
 
-function storageKey(citizenId, screenId) {
+// Lossless unique key so `resident:a` and `resident/a` NEVER collide!
+export function buildCitizenStorageKey(citizenId, screenId) {
+  return `provadia.citizenArrangement.v18.uri.${encodeURIComponent(String(citizenId || 'anon'))}.${encodeURIComponent(String(screenId || 'default'))}`;
+}
+
+function legacyStorageKey(citizenId, screenId) {
   return `provadia.citizenArrangement.v18.${citizenId}.${screenId}`;
 }
 
@@ -166,28 +171,62 @@ function writeLocalChecked(key, payload) {
   }
 }
 
-function readLocalChecked(key) {
+function readLocalWithMigration(citizenId, screenId) {
+  const primaryKey = buildCitizenStorageKey(citizenId, screenId);
+  const oldKey = legacyStorageKey(citizenId, screenId);
+  let raw = null;
+  let fromLegacy = false;
   try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return { ok: true, data: null, error: null };
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') {
-      return { ok: false, data: null, error: 'STORAGE_CORRUPT_JSON' };
+    raw = window.localStorage.getItem(primaryKey);
+    if (raw === null && oldKey !== primaryKey) {
+      const legacyRaw = window.localStorage.getItem(oldKey);
+      if (legacyRaw !== null) {
+        raw = legacyRaw;
+        fromLegacy = true;
+      }
     }
-    return { ok: true, data: parsed, error: null };
   } catch (err) {
     return {
       ok: false,
+      errorCode: 'LOAD_READ_FAILED',
       data: null,
-      error: err && err.message ? err.message : 'STORAGE_READ_FAILED',
+      error: `${err?.name || 'StorageError'}: ${err?.message || 'STORAGE_READ_FAILED'}`,
     };
   }
+  if (raw === null) {
+    return { ok: true, missing: true, data: null, error: null };
+  }
+  let parsed = null;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (err) {
+    return {
+      ok: false,
+      errorCode: 'LOAD_READ_FAILED',
+      data: null,
+      error: `SyntaxError: ${err?.message || 'STORAGE_CORRUPT_JSON'}`,
+    };
+  }
+  if (!parsed || typeof parsed !== 'object') {
+    return { ok: false, errorCode: 'LOAD_READ_FAILED', data: null, error: 'STORAGE_CORRUPT_OBJECT' };
+  }
+  // Guard legacy collision: only migrate if stored citizenId matches strictly.
+  if (fromLegacy) {
+    if (parsed.citizenId !== citizenId) {
+      return { ok: true, missing: true, data: null, error: null };
+    }
+    try { window.localStorage.setItem(primaryKey, raw); } catch (_) {}
+  } else if (parsed.citizenId && parsed.citizenId !== citizenId) {
+    return { ok: false, errorCode: 'LOAD_READ_FAILED', data: null, error: 'CITIZEN_ID_MISMATCH' };
+  }
+  return { ok: true, missing: false, data: parsed, error: null, migratedFromLegacyKey: fromLegacy };
 }
 
-function removeLocalChecked(key) {
+function removeLocalChecked(citizenId, screenId) {
+  const primaryKey = buildCitizenStorageKey(citizenId, screenId);
   try {
-    window.localStorage.removeItem(key);
-    return { ok: window.localStorage.getItem(key) === null, error: null };
+    window.localStorage.removeItem(primaryKey);
+    return { ok: window.localStorage.getItem(primaryKey) === null, error: null };
   } catch (err) {
     return {
       ok: false,
@@ -395,7 +434,8 @@ export function initCitizenArrangementV18(opts = {}) {
 
   const screenId = getScreenKey(opts.screenId);
   let zTop = 100;
-  let opSeq = 0; // monotonic sequence to drop stale async responses after newer edits or sign-out
+  let opSeq = 0;
+  const unsavedDrafts = new Map(); // citizenId -> isolated per-citizen unsaved draft (never leaked across citizens)
 
   const initialIdentity = resolveCitizenIdentity();
   const state = {
@@ -404,16 +444,15 @@ export function initCitizenArrangementV18(opts = {}) {
     isAuthenticated: initialIdentity.isAuthenticated,
     arrangeMode: false,
     zoom: 1.0,
-    panels: {}, // { [panelId]: { dx, dy, width, height, scale, preset, zIndex } }
+    panels: {},
     savedAtUtc: null,
     updatedAtUtc: null,
     syncState: SYNC_STATES.HOUSE_DEFAULT,
     dirty: false,
-    pendingAction: 'save', // 'save' | 'reset'
+    pendingAction: 'save', // 'save' | 'reset' | 'load'
     lastSaveError: null,
   };
 
-  // Build toolbar (mounts inside #provadia-screens-nav-v18 .pnav18-next-wrap if present, else floating bottom-right)
   const toolbar = document.createElement('div');
   toolbar.id = 'provadia-citizen-arrangement-toolbar';
   toolbar.className = 'pca18-toolbar';
@@ -484,10 +523,19 @@ export function initCitizenArrangementV18(opts = {}) {
       case SYNC_STATES.LOCAL_ONLY_UNSYNCED:
         savedEl.textContent = 'Local Only (Unsynced)';
         savedEl.title = state.lastSaveError
-          ? `Saved locally only; server sync failed (${state.lastSaveError})`
+          ? `Saved locally only; server sync not confirmed (${state.lastSaveError})`
           : 'Saved locally only; not yet confirmed by server';
         savedEl.classList.add('is-local-only');
         retryBtn.textContent = state.pendingAction === 'reset' ? 'Retry Reset' : 'Retry Sync';
+        retryBtn.hidden = false;
+        break;
+      case SYNC_STATES.LOAD_READ_FAILED:
+        savedEl.textContent = 'Load Failed (Storage Error)';
+        savedEl.title = state.lastSaveError
+          ? `Failed to read saved layout (${state.lastSaveError}). Not treated as empty.`
+          : 'Failed to read saved layout from local storage.';
+        savedEl.classList.add('is-failed');
+        retryBtn.textContent = 'Retry Load';
         retryBtn.hidden = false;
         break;
       case SYNC_STATES.SAVE_FAILED_UNSAVED:
@@ -571,12 +619,8 @@ export function initCitizenArrangementV18(opts = {}) {
     } else {
       el.style.height = '';
     }
-    if (cfg.zIndex) {
-      el.style.zIndex = String(cfg.zIndex);
-    }
-    if (cfg.preset) {
-      el.dataset.arrangePreset = cfg.preset;
-    }
+    if (cfg.zIndex) el.style.zIndex = String(cfg.zIndex);
+    if (cfg.preset) el.dataset.arrangePreset = cfg.preset;
   }
 
   function clearAllPanelLayoutsInDom() {
@@ -606,7 +650,6 @@ export function initCitizenArrangementV18(opts = {}) {
     handle.title = 'Drag to resize (super small to super big)';
     el.appendChild(handle);
 
-    // Preset size buttons
     chrome.querySelectorAll('[data-size-preset]').forEach((btn) => {
       btn.addEventListener('pointerdown', (e) => e.stopPropagation());
       btn.addEventListener('click', (e) => {
@@ -615,7 +658,6 @@ export function initCitizenArrangementV18(opts = {}) {
       });
     });
 
-    // Pointer drag-to-move
     chrome.addEventListener('pointerdown', (e) => {
       if (e.target && e.target.closest && e.target.closest('button')) return;
       e.preventDefault();
@@ -644,7 +686,6 @@ export function initCitizenArrangementV18(opts = {}) {
       window.addEventListener('pointerup', onUp);
     });
 
-    // Pointer corner drag-to-resize
     handle.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -762,13 +803,11 @@ export function initCitizenArrangementV18(opts = {}) {
       updatedAtUtc: nowUtc,
     };
 
-    // Never show "Saved" before server ACK.
     setSyncState(SYNC_STATES.SAVING, null);
 
-    // 1) Local write with read-back verification (never silently swallow QuotaExceededError).
-    const localResult = writeLocalChecked(storageKey(state.citizenId, state.screenId), payload);
+    const key = buildCitizenStorageKey(state.citizenId, state.screenId);
+    const localResult = writeLocalChecked(key, payload);
 
-    // 2) Server persistence with explicit ACK verification.
     let serverOk = false;
     let serverError = null;
     let ackUpdatedAtUtc = nowUtc;
@@ -789,11 +828,7 @@ export function initCitizenArrangementV18(opts = {}) {
           serverError = `HTTP_${res ? res.status : 'NO_RESPONSE'}`;
         } else {
           let ackJson = null;
-          try {
-            ackJson = await res.json();
-          } catch (_) {
-            ackJson = null;
-          }
+          try { ackJson = await res.json(); } catch (_) { ackJson = null; }
           if (ackJson && ackJson.ok === false) {
             serverError = String(ackJson.error || 'SERVER_REJECTED');
           } else {
@@ -807,7 +842,6 @@ export function initCitizenArrangementV18(opts = {}) {
       }
     }
 
-    // Drop stale response if a newer edit or citizen switch happened while in-flight.
     if (seq !== opSeq) {
       return {
         ok: false,
@@ -822,13 +856,13 @@ export function initCitizenArrangementV18(opts = {}) {
     }
 
     if (serverOk) {
+      unsavedDrafts.delete(state.citizenId);
       state.updatedAtUtc = ackUpdatedAtUtc;
       state.savedAtUtc = ackUpdatedAtUtc;
       state.dirty = false;
       payload.updatedAtUtc = ackUpdatedAtUtc;
       payload.savedAtUtc = ackUpdatedAtUtc;
-      // Refresh local cache with server-confirmed timestamp if local storage is writable.
-      writeLocalChecked(storageKey(state.citizenId, state.screenId), payload);
+      writeLocalChecked(key, payload);
       setSyncState(SYNC_STATES.SYNCED_SERVER, null);
       emitStatusEvent('provadia:arrangement-synced', { localSaved: localResult.ok });
       return {
@@ -844,7 +878,6 @@ export function initCitizenArrangementV18(opts = {}) {
       };
     }
 
-    // Server did NOT ACK. Distinguish local-only vs total save failure.
     const combinedError = [localResult.error, serverError].filter(Boolean).join(' | ') || 'SYNC_FAILED';
     state.dirty = true;
     if (localResult.ok) {
@@ -887,8 +920,25 @@ export function initCitizenArrangementV18(opts = {}) {
     state.citizenId = ident.citizenId;
     state.isAuthenticated = ident.isAuthenticated;
 
-    // 1) Read local cache for THIS citizen only.
-    const localRead = readLocalChecked(storageKey(state.citizenId, state.screenId));
+    // 0) If THIS citizen has a preserved in-memory unsaved draft, restore it cleanly with Retry!
+    if (unsavedDrafts.has(state.citizenId)) {
+      const draft = unsavedDrafts.get(state.citizenId);
+      applyLoadedArrangement(draft);
+      state.dirty = true;
+      state.pendingAction = 'save';
+      setSyncState(SYNC_STATES.SAVE_FAILED_UNSAVED, draft.lastSaveError || 'UNSAVED_DRAFT_RESTORED');
+      applyZoomToDom();
+      refreshPanels();
+      clearAllPanelLayoutsInDom();
+      Object.keys(state.panels).forEach((pid) => {
+        const el = document.querySelector(`[data-arrange-panel="${CSS.escape(pid)}"]`);
+        if (el) applyPanelLayoutToEl(el, pid);
+      });
+      return { ...getSnapshot(), restoredFromDraft: true };
+    }
+
+    // 1) Read local cache with explicit READ_FAILED vs MISSING distinction.
+    const localRead = readLocalWithMigration(state.citizenId, state.screenId);
     const localData = localRead.ok ? localRead.data : null;
     const localTs = parseUtcMs(localData && (localData.updatedAtUtc || localData.savedAtUtc));
 
@@ -927,14 +977,13 @@ export function initCitizenArrangementV18(opts = {}) {
     if (seq !== opSeq) return getSnapshot();
 
     const serverTs = parseUtcMs(serverData && (serverData.updatedAtUtc || serverData.savedAtUtc));
+    const key = buildCitizenStorageKey(state.citizenId, state.screenId);
 
-    // 3) Reconcile by updatedAtUtc.
     if (serverData && localData) {
       if (serverTs >= localTs) {
-        // Server is newer or equal -> server wins; overwrite stale local copy.
         applyLoadedArrangement(serverData);
         state.dirty = false;
-        writeLocalChecked(storageKey(state.citizenId, state.screenId), {
+        writeLocalChecked(key, {
           citizenId: state.citizenId,
           screenId: state.screenId,
           zoom: state.zoom,
@@ -944,7 +993,6 @@ export function initCitizenArrangementV18(opts = {}) {
         });
         setSyncState(SYNC_STATES.SYNCED_SERVER, null);
       } else {
-        // Local has strictly newer unsynced edits -> apply local and surface Retry Sync.
         applyLoadedArrangement(localData);
         state.dirty = true;
         state.pendingAction = 'save';
@@ -953,7 +1001,7 @@ export function initCitizenArrangementV18(opts = {}) {
     } else if (serverData) {
       applyLoadedArrangement(serverData);
       state.dirty = false;
-      writeLocalChecked(storageKey(state.citizenId, state.screenId), {
+      writeLocalChecked(key, {
         citizenId: state.citizenId,
         screenId: state.screenId,
         zoom: state.zoom,
@@ -962,8 +1010,17 @@ export function initCitizenArrangementV18(opts = {}) {
         updatedAtUtc: state.updatedAtUtc,
       });
       setSyncState(SYNC_STATES.SYNCED_SERVER, null);
+    } else if (!localRead.ok) {
+      // Explicitly surface storage READ failure rather than treating as genuinely missing!
+      state.zoom = 1.0;
+      state.panels = {};
+      state.savedAtUtc = null;
+      state.updatedAtUtc = null;
+      state.dirty = false;
+      state.pendingAction = 'load';
+      setSyncState(SYNC_STATES.LOAD_READ_FAILED, localRead.error || 'LOAD_READ_FAILED');
+      emitStatusEvent('provadia:arrangement-load-failed', { errorCode: 'LOAD_READ_FAILED', localError: localRead.error });
     } else if (localData) {
-      // Never claim server-saved when only local copy exists.
       applyLoadedArrangement(localData);
       state.dirty = true;
       state.pendingAction = 'save';
@@ -998,8 +1055,9 @@ export function initCitizenArrangementV18(opts = {}) {
     state.savedAtUtc = null;
     state.updatedAtUtc = null;
     state.dirty = true;
+    unsavedDrafts.delete(state.citizenId);
 
-    const removeRes = removeLocalChecked(storageKey(state.citizenId, state.screenId));
+    const removeRes = removeLocalChecked(state.citizenId, state.screenId);
     applyZoomToDom();
     clearAllPanelLayoutsInDom();
     setSyncState(SYNC_STATES.SAVING, null);
@@ -1044,9 +1102,8 @@ export function initCitizenArrangementV18(opts = {}) {
   }
 
   function retrySync() {
-    if (state.pendingAction === 'reset') {
-      return resetDefault();
-    }
+    if (state.pendingAction === 'reset') return resetDefault();
+    if (state.pendingAction === 'load') return restore();
     return save();
   }
 
@@ -1055,10 +1112,24 @@ export function initCitizenArrangementV18(opts = {}) {
     if (next.citizenId === state.citizenId && next.isAuthenticated === state.isAuthenticated) {
       return false;
     }
-    // Invalidate any in-flight Resident A request, wipe in-memory state + DOM transforms immediately.
+    // Preserve previous citizen's unsaved edits in an isolated per-citizen draft map (never lost, never leaked!).
+    let preservedDraftForCitizen = null;
+    if (state.isAuthenticated && state.citizenId && state.dirty) {
+      unsavedDrafts.set(state.citizenId, {
+        citizenId: state.citizenId,
+        screenId: state.screenId,
+        zoom: state.zoom,
+        panels: JSON.parse(JSON.stringify(state.panels)),
+        savedAtUtc: state.savedAtUtc,
+        updatedAtUtc: state.updatedAtUtc,
+        lastSaveError: state.lastSaveError,
+      });
+      preservedDraftForCitizen = state.citizenId;
+      emitStatusEvent('provadia:arrangement-draft-preserved', { preservedDraftForCitizen });
+    }
+
     opSeq += 1;
     if (!next.isAuthenticated) {
-      // Rotate ephemeral guest id on sign-out so previous signed-out state is never reused.
       ephemeralGuestId = null;
       const freshGuest = resolveCitizenIdentity();
       state.citizenId = freshGuest.citizenId;
@@ -1079,7 +1150,10 @@ export function initCitizenArrangementV18(opts = {}) {
     if (state.isAuthenticated) {
       restore();
     }
-    emitStatusEvent('provadia:arrangement-citizen-switched', { isAuthenticated: state.isAuthenticated });
+    emitStatusEvent('provadia:arrangement-citizen-switched', {
+      isAuthenticated: state.isAuthenticated,
+      preservedDraftForCitizen,
+    });
     return true;
   }
 
@@ -1097,6 +1171,7 @@ export function initCitizenArrangementV18(opts = {}) {
       syncState: state.syncState,
       dirty: state.dirty,
       lastSaveError: state.lastSaveError,
+      preservedDraftCount: unsavedDrafts.size,
     };
   }
 
@@ -1106,7 +1181,6 @@ export function initCitizenArrangementV18(opts = {}) {
   resetBtn.addEventListener('click', () => resetDefault());
   retryBtn.addEventListener('click', () => retrySync());
 
-  // Subscribe to auth / sign-out / 2nd-resident switches.
   if (typeof window !== 'undefined') {
     window.addEventListener('provadia:auth-changed', () => syncCitizenIdentity());
     window.addEventListener('storage', (ev) => {

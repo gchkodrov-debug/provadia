@@ -275,6 +275,10 @@ export class InfinityAuthManagerV34 {
   }
 
   _storageKey(residentId) {
+    return `provadia.infinity.v34.resident.uri.${encodeURIComponent(String(residentId || 'anon'))}.auth`;
+  }
+
+  _legacyStorageKey(residentId) {
     return `provadia.infinity.v34.resident.${String(residentId || 'anon').replace(/[^a-zA-Z0-9._-]/g, '_')}.auth`;
   }
 
@@ -301,8 +305,12 @@ export class InfinityAuthManagerV34 {
    * resident's previously provider-verified connections. It NEVER flips external platforms to connected!
    */
   signInProvadia(residentId, displayName = '') {
-    if (residentId && typeof residentId === 'object' && (residentId.password || residentId.rawPassword)) {
-      throw new Error('PASSWORD_COLLECTION_STRICTLY_FORBIDDEN');
+    if (residentId && typeof residentId === 'object') {
+      if (residentId.password || residentId.rawPassword) {
+        throw new Error('PASSWORD_COLLECTION_STRICTLY_FORBIDDEN');
+      }
+      displayName = residentId.displayName || displayName;
+      residentId = residentId.residentId || residentId.id || '';
     }
     const cleanId = String(residentId || '').trim();
     if (!cleanId) throw new Error('ERR_EMPTY_RESIDENT_ID');

@@ -1,17 +1,18 @@
 /**
- * PROVADIA OPERATION INFINITY (v34.0.0-rc1)
+ * PROVADIA OPERATION INFINITY (v40.0.0-rc1 — Lane A G04 Workspace Integrity & Isolation Patch)
  * §2 ALL 22 HOLOGRAM CONTROLS · §3 ALL 8 WORKSPACE LAYOUTS · §9 RESIDENT PRIVACY · §10 SUSPENDED MINIMIZED RENDERING
  *
- * Manages floating futuristic holographic social monitors directly inside Aurelia around the Infinity Eye:
- *   - Global Orbit: Pause all, Resume all, Rotation speed (0.0x-3.0x), Reverse direction (CW/CCW), Reduced Motion
- *   - Per-Screen 22 Controls: Stop individual, Select, Pull closer, Push farther, Move X/Y (mouse/touch/keyboard),
- *     Rotate & Tilt, Resize freely, Independent content zoom (50%-200%), Pin, Lock, Minimize (suspends render!),
- *     Maximize, Fullscreen, Close, Reopen (+ add up to all 15 platforms!), Return to orbit, Reset, Save per resident!
- *   - Automatic Stop & Interaction Lock: Interacting with a screen immediately stops its orbit, freezes avatar/camera,
- *     and turns the selected screen squarely toward the resident for effortless reading!
- *   - 8 Selectable Workspace Layouts: SINGLE_FOCUS, TWO_COMPARISON, FOUR_GRID, SIX_GRID, SEVEN_ORIGINAL,
- *     CURVED_PANORAMIC, FREE_ARRANGEMENT, PERSONAL_SAVED.
- *   - Simultaneous Multi-App Playback with Independent Mute (muted by default), Volume, Play/Pause & Privacy Mask.
+ * G04 Fixes implemented:
+ *   1. Lossless unique storage keys via encodeURIComponent(residentId) with safe strict-match
+ *      backward migration so `resident:a` and `resident/a` NEVER collide.
+ *   2. Privacy-safe per-resident unsaved draft map (`_unsavedDrafts`) separated from saved state:
+ *      switching residents or signing out with unsaved edits (e.g. after storage quota failure)
+ *      NEVER silently discards edits and NEVER leaks them to another resident; emits explicit
+ *      warning & recovery controls (`retrySave`, `discardUnsavedDraft`).
+ *   3. Explicitly distinguishes storage READ failure (`LOAD_READ_FAILED`) from genuinely missing
+ *      layout (`NO_SAVED_LAYOUT_YET`) with errorCode and recoveryOptions.
+ *   4. Honest local-only vs confirmed server sync semantics (`persistenceScope = 'LOCAL_BROWSER_ONLY'`,
+ *      `serverSynced = false` until real server ACK); mandatory read-back verification on local write.
  */
 
 import { INFINITY_PLATFORMS_15, getPlatformSpec, HONEST_CONNECTION_STATES } from './infinity_15_platforms_registry_v34.mjs';
@@ -29,6 +30,18 @@ export const WORKSPACE_LAYOUTS_8 = Object.freeze([
 
 const DEFAULT_OPEN_7 = ['youtube', 'tiktok', 'instagram', 'facebook', 'x', 'pinterest', 'snapchat'];
 
+const NON_DIRTY_EVENTS = new Set([
+  'LAYOUT_SAVED',
+  'LAYOUT_SAVE_FAILED',
+  'RESIDENT_RESTORED',
+  'RESIDENT_CLEARED',
+  'RESIDENT_DEFAULT_LOADED',
+  'RESIDENT_LOAD_FAILED',
+  'UNSAVED_DRAFT_PRESERVED',
+  'RESIDENT_UNSAVED_DRAFT_RESTORED',
+  'UNSAVED_DRAFT_DISCARDED',
+]);
+
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
 export class InfinityHologramWorkspaceV34 {
@@ -36,11 +49,11 @@ export class InfinityHologramWorkspaceV34 {
     this.authManager = authManager;
     this.scene3d = scene3d;
     this._externalOnChange = onChange;
-    this.onChange = (evt) => {
-      if (!['LAYOUT_SAVED', 'LAYOUT_SAVE_FAILED', 'RESIDENT_RESTORED', 'RESIDENT_CLEARED', 'RESIDENT_DEFAULT_LOADED'].includes(evt)) {
+    this.onChange = (evt, detail = null) => {
+      if (!NON_DIRTY_EVENTS.has(evt)) {
         this.hasUnsavedChanges = true;
       }
-      this._externalOnChange(evt);
+      this._externalOnChange(evt, detail);
     };
 
     this.orbitPaused = false;
@@ -54,19 +67,58 @@ export class InfinityHologramWorkspaceV34 {
     this.globalPrivacyMask = false;
     this.activeUnmutedAudioId = null; // §10 Prevents uncontrolled simultaneous video playback!
 
-    // Honest Local-Only Persistence State (v34.1.0-rc1 — NEVER false save confirmation!)
+    // Honest Local-Only Persistence State (v40.0.0-rc1 — NEVER false save/sync confirmation!)
     this.persistenceScope = 'LOCAL_BROWSER_ONLY';
+    this.serverSynced = false;
     this.hasUnsavedChanges = false;
-    this.lastSaveStatus = 'IDLE'; // IDLE | SAVED_LOCAL_ONLY | SAVE_FAILED | SIGN_IN_REQUIRED
+    this.lastSaveStatus = 'IDLE'; // IDLE | SAVED_LOCAL_ONLY | SAVE_FAILED | LOAD_READ_FAILED | UNSAVED_DRAFT_RESTORED | SIGN_IN_REQUIRED
     this.lastSavedAtUtc = null;
     this.lastSaveError = null;
+    this.activeResidentId = null;
+    this._unsavedDrafts = new Map(); // residentId -> isolated in-memory unsaved draft (strictly separated from saved state)
 
     this.screens = new Map(); // platformId -> ScreenState
     this._initDefaultScreens();
   }
 
+  // Lossless unique key using encodeURIComponent so `resident:a` and `resident/a` NEVER collide!
   _storageKey(residentId) {
+    return `provadia.infinity.v34.resident.uri.${encodeURIComponent(String(residentId || 'anon'))}.workspace`;
+  }
+
+  // Legacy lossy key checked ONLY for strict residentId===exact match backward migration.
+  _legacyStorageKey(residentId) {
     return `provadia.infinity.v34.resident.${String(residentId || 'anon').replace(/[^a-zA-Z0-9._-]/g, '_')}.workspace`;
+  }
+
+  _serializeCurrentWorkspace(residentId, timestampField = 'savedAtUtc') {
+    const nowIso = new Date().toISOString();
+    return {
+      schemaVersion: '1.2.0',
+      persistenceScope: this.persistenceScope,
+      serverSynced: false,
+      residentId,
+      [timestampField]: nowIso,
+      activeLayout: this.activeLayout,
+      orbitPaused: this.orbitPaused,
+      orbitSpeed: this.orbitSpeed,
+      orbitDirection: this.orbitDirection,
+      selectedId: this.selectedId,
+      screens: [...this.screens.values()].map(({ liveFeedData, ...rest }) => ({ ...rest })),
+    };
+  }
+
+  _applySerializedWorkspace(saved) {
+    this.orbitPaused = Boolean(saved.orbitPaused);
+    this.orbitSpeed = clamp(Number(saved.orbitSpeed ?? 1.0), 0, 3);
+    this.orbitDirection = saved.orbitDirection === -1 ? -1 : 1;
+    this.activeLayout = saved.activeLayout || 'PERSONAL_SAVED';
+    this.selectedId = saved.selectedId || null;
+    for (const s of saved.screens) {
+      if (this.screens.has(s.platformId)) {
+        this.screens.set(s.platformId, { ...this.screens.get(s.platformId), ...s, liveFeedData: null });
+      }
+    }
   }
 
   _makeScreenState(platformId, idx, total = 7) {
@@ -117,45 +169,223 @@ export class InfinityHologramWorkspaceV34 {
     this.globalPrivacyMask = false;
   }
 
-  // === §9 STRICT PER-RESIDENT WORKSPACE LOADING & ISOLATION ===
-  loadForActiveResident() {
+  hasUnsavedDraft(residentId = this.activeResidentId) {
+    return Boolean(residentId && this._unsavedDrafts.has(residentId));
+  }
+
+  discardUnsavedDraft(residentId = this.activeResidentId) {
+    if (!residentId) return { ok: false, reason: 'NO_RESIDENT_ID' };
+    const existed = this._unsavedDrafts.delete(residentId);
+    if (residentId === this.activeResidentId) {
+      this.hasUnsavedChanges = false;
+      this.onChange('UNSAVED_DRAFT_DISCARDED', { residentId });
+      return { ok: true, discarded: existed, reloadResult: this.loadForActiveResident({ skipDraftRestore: true }) };
+    }
+    this.onChange('UNSAVED_DRAFT_DISCARDED', { residentId });
+    return { ok: true, discarded: existed };
+  }
+
+  retrySave() {
+    return this.savePersonalArrangement();
+  }
+
+  // === §9 STRICT PER-RESIDENT WORKSPACE LOADING, DRAFT PRESERVATION & ISOLATION ===
+  loadForActiveResident({ skipDraftRestore = false } = {}) {
     const snap = this.authManager.getSnapshot();
-    this._initDefaultScreens(); // Always start from clean blank default so zero data leaks from previous resident!
+    const nextResidentId = (snap.provadiaSignedIn && snap.residentId) ? snap.residentId : null;
+    const prevResidentId = this.activeResidentId;
+
+    // 1. Preserve previous resident's uncommitted/unsaved edits in a privacy-safe per-resident draft map!
+    // NEVER silently discard unsaved edits (e.g. after storage quota failure) AND NEVER leak them to next resident.
+    let preservedDraftForResident = null;
+    if (prevResidentId && prevResidentId !== nextResidentId && this.hasUnsavedChanges) {
+      const draft = this._serializeCurrentWorkspace(prevResidentId, 'draftedAtUtc');
+      draft.lastSaveError = this.lastSaveError;
+      this._unsavedDrafts.set(prevResidentId, draft);
+      preservedDraftForResident = prevResidentId;
+      this.onChange('UNSAVED_DRAFT_PRESERVED', {
+        residentId: prevResidentId,
+        draftedAtUtc: draft.draftedAtUtc,
+        lastSaveError: draft.lastSaveError,
+        warning: `Unsaved edits for ${prevResidentId} were preserved in an isolated in-memory draft (not discarded and not visible to other residents).`,
+      });
+    }
+
+    // 2. Always reset active view to clean blank default before loading next resident!
+    this._initDefaultScreens();
+    this.activeResidentId = nextResidentId;
     this.hasUnsavedChanges = false;
+    this.serverSynced = false;
     this.lastSaveStatus = 'IDLE';
     this.lastSaveError = null;
-    if (!snap.provadiaSignedIn || !snap.residentId) {
+
+    if (!nextResidentId) {
       this.lastSavedAtUtc = null;
-      this.onChange('RESIDENT_CLEARED');
-      return { restored: false, reason: 'SIGNED_OUT', persistenceScope: this.persistenceScope };
+      this.onChange('RESIDENT_CLEARED', { preservedDraftForResident });
+      return {
+        restored: false,
+        ok: true,
+        reason: 'SIGNED_OUT',
+        preservedDraftForResident,
+        persistenceScope: this.persistenceScope,
+      };
     }
+
+    // 3. If THIS resident has a preserved unsaved draft in memory, restore it cleanly with explicit warning & recovery controls!
+    if (!skipDraftRestore && this._unsavedDrafts.has(nextResidentId)) {
+      const draft = this._unsavedDrafts.get(nextResidentId);
+      if (draft && draft.residentId === nextResidentId && Array.isArray(draft.screens)) {
+        this._applySerializedWorkspace(draft);
+        this.hasUnsavedChanges = true;
+        this.lastSaveStatus = 'UNSAVED_DRAFT_RESTORED';
+        this.lastSavedAtUtc = null;
+        this.lastSaveError = draft.lastSaveError || 'Unsaved edits restored from isolated in-memory draft.';
+        this.onChange('RESIDENT_UNSAVED_DRAFT_RESTORED', {
+          residentId: nextResidentId,
+          draftedAtUtc: draft.draftedAtUtc,
+          lastSaveError: this.lastSaveError,
+        });
+        return {
+          restored: true,
+          ok: true,
+          restoredFromDraft: true,
+          residentId: nextResidentId,
+          layout: this.activeLayout,
+          draftedAtUtc: draft.draftedAtUtc,
+          preservedDraftForResident,
+          recoveryOptions: ['RETRY_SAVE', 'DISCARD_DRAFT'],
+          persistenceScope: this.persistenceScope,
+        };
+      }
+    }
+
+    // 4. Read from lossless storage key (with safe strict-match legacy migration).
+    // Explicitly distinguish storage READ failure (`LOAD_READ_FAILED`) from genuinely missing layout (`NO_SAVED_LAYOUT_YET`)!
+    const primaryKey = this._storageKey(nextResidentId);
+    const legacyKey = this._legacyStorageKey(nextResidentId);
+    let raw = null;
+    let fromLegacy = false;
     try {
-      const saved = JSON.parse(localStorage.getItem(this._storageKey(snap.residentId)) || 'null');
-      if (saved && saved.residentId === snap.residentId && Array.isArray(saved.screens)) {
-        this.orbitPaused = Boolean(saved.orbitPaused);
-        this.orbitSpeed = clamp(Number(saved.orbitSpeed ?? 1.0), 0, 3);
-        this.orbitDirection = saved.orbitDirection === -1 ? -1 : 1;
-        this.activeLayout = saved.activeLayout || 'PERSONAL_SAVED';
-        this.selectedId = saved.selectedId || null;
-        for (const s of saved.screens) {
-          if (this.screens.has(s.platformId)) {
-            this.screens.set(s.platformId, { ...this.screens.get(s.platformId), ...s, liveFeedData: null });
-          }
+      raw = localStorage.getItem(primaryKey);
+      if (raw === null && legacyKey !== primaryKey) {
+        const legacyRaw = localStorage.getItem(legacyKey);
+        if (legacyRaw !== null) {
+          raw = legacyRaw;
+          fromLegacy = true;
         }
-        this.hasUnsavedChanges = false;
-        this.lastSaveStatus = 'SAVED_LOCAL_ONLY';
-        this.lastSavedAtUtc = saved.savedAtUtc || null;
-        this.lastSaveError = null;
-        this.onChange('RESIDENT_RESTORED');
-        return { restored: true, residentId: snap.residentId, layout: this.activeLayout, savedAtUtc: this.lastSavedAtUtc, persistenceScope: this.persistenceScope };
       }
     } catch (err) {
+      this.lastSavedAtUtc = null;
       this.lastSaveStatus = 'LOAD_READ_FAILED';
       this.lastSaveError = `${err?.name || 'StorageError'}: ${err?.message || String(err)}`;
+      this.onChange('RESIDENT_LOAD_FAILED', { residentId: nextResidentId, errorCode: 'LOAD_READ_FAILED', error: this.lastSaveError });
+      return {
+        restored: false,
+        ok: false,
+        residentId: nextResidentId,
+        reason: 'LOAD_READ_FAILED',
+        errorCode: 'LOAD_READ_FAILED',
+        error: this.lastSaveError,
+        preservedDraftForResident,
+        recoveryOptions: ['RETRY_LOAD', 'RESET_DEFAULT', 'SAVE_CURRENT'],
+        persistenceScope: this.persistenceScope,
+      };
     }
-    this.lastSavedAtUtc = null;
-    this.onChange('RESIDENT_DEFAULT_LOADED');
-    return { restored: false, residentId: snap.residentId, reason: 'NO_SAVED_LAYOUT_YET', persistenceScope: this.persistenceScope };
+
+    if (raw === null) {
+      this.lastSavedAtUtc = null;
+      this.lastSaveStatus = 'IDLE';
+      this.lastSaveError = null;
+      this.onChange('RESIDENT_DEFAULT_LOADED', { residentId: nextResidentId, preservedDraftForResident });
+      return {
+        restored: false,
+        ok: true,
+        residentId: nextResidentId,
+        reason: 'NO_SAVED_LAYOUT_YET',
+        preservedDraftForResident,
+        persistenceScope: this.persistenceScope,
+      };
+    }
+
+    let saved = null;
+    try {
+      saved = JSON.parse(raw);
+    } catch (err) {
+      this.lastSavedAtUtc = null;
+      this.lastSaveStatus = 'LOAD_READ_FAILED';
+      this.lastSaveError = `SyntaxError: ${err?.message || 'Corrupt JSON in local workspace storage'}`;
+      this.onChange('RESIDENT_LOAD_FAILED', { residentId: nextResidentId, errorCode: 'LOAD_READ_FAILED', error: this.lastSaveError });
+      return {
+        restored: false,
+        ok: false,
+        residentId: nextResidentId,
+        reason: 'LOAD_READ_FAILED',
+        errorCode: 'LOAD_READ_FAILED',
+        error: this.lastSaveError,
+        preservedDraftForResident,
+        recoveryOptions: ['RETRY_LOAD', 'RESET_DEFAULT', 'SAVE_CURRENT'],
+        persistenceScope: this.persistenceScope,
+      };
+    }
+
+    // If legacy key belonged to a colliding residentId (e.g. `resident:a` vs `resident/a`), do NOT load it!
+    if (fromLegacy && (!saved || saved.residentId !== nextResidentId)) {
+      this.lastSavedAtUtc = null;
+      this.lastSaveStatus = 'IDLE';
+      this.lastSaveError = null;
+      this.onChange('RESIDENT_DEFAULT_LOADED', { residentId: nextResidentId, preservedDraftForResident });
+      return {
+        restored: false,
+        ok: true,
+        residentId: nextResidentId,
+        reason: 'NO_SAVED_LAYOUT_YET',
+        preservedDraftForResident,
+        persistenceScope: this.persistenceScope,
+      };
+    }
+
+    if (!saved || typeof saved !== 'object' || saved.residentId !== nextResidentId || !Array.isArray(saved.screens)) {
+      this.lastSavedAtUtc = null;
+      this.lastSaveStatus = 'LOAD_READ_FAILED';
+      this.lastSaveError = 'INVALID_SAVED_LAYOUT_SCHEMA';
+      this.onChange('RESIDENT_LOAD_FAILED', { residentId: nextResidentId, errorCode: 'LOAD_READ_FAILED', error: this.lastSaveError });
+      return {
+        restored: false,
+        ok: false,
+        residentId: nextResidentId,
+        reason: 'LOAD_READ_FAILED',
+        errorCode: 'LOAD_READ_FAILED',
+        error: this.lastSaveError,
+        preservedDraftForResident,
+        recoveryOptions: ['RETRY_LOAD', 'RESET_DEFAULT', 'SAVE_CURRENT'],
+        persistenceScope: this.persistenceScope,
+      };
+    }
+
+    // Safe one-way backward migration from legacy key to lossless URI-encoded key.
+    if (fromLegacy) {
+      try {
+        localStorage.setItem(primaryKey, raw);
+      } catch (_) {}
+    }
+
+    this._applySerializedWorkspace(saved);
+    this.hasUnsavedChanges = false;
+    this.serverSynced = false;
+    this.lastSaveStatus = 'SAVED_LOCAL_ONLY';
+    this.lastSavedAtUtc = saved.savedAtUtc || null;
+    this.lastSaveError = null;
+    this.onChange('RESIDENT_RESTORED', { residentId: nextResidentId, preservedDraftForResident });
+    return {
+      restored: true,
+      ok: true,
+      residentId: nextResidentId,
+      layout: this.activeLayout,
+      savedAtUtc: this.lastSavedAtUtc,
+      migratedFromLegacyKey: fromLegacy,
+      preservedDraftForResident,
+      persistenceScope: this.persistenceScope,
+    };
   }
 
   savePersonalArrangement() {
@@ -163,9 +393,10 @@ export class InfinityHologramWorkspaceV34 {
     if (!snap.provadiaSignedIn || !snap.residentId) {
       this.lastSaveStatus = 'SIGN_IN_REQUIRED';
       this.lastSaveError = 'Sign into PROVADIA before saving a resident workspace.';
-      this.onChange('LAYOUT_SAVE_FAILED');
+      this.onChange('LAYOUT_SAVE_FAILED', { errorCode: 'SIGN_IN_REQUIRED' });
       return {
         ok: false,
+        serverSynced: false,
         error: 'SIGN_IN_TO_PROVADIA_REQUIRED_TO_SAVE',
         errorCode: 'SIGN_IN_REQUIRED',
         persistenceScope: this.persistenceScope,
@@ -173,37 +404,29 @@ export class InfinityHologramWorkspaceV34 {
         retryable: false,
       };
     }
-    const serialized = {
-      schemaVersion: '1.1.0',
-      persistenceScope: this.persistenceScope,
-      residentId: snap.residentId,
-      savedAtUtc: new Date().toISOString(),
-      activeLayout: this.activeLayout,
-      orbitPaused: this.orbitPaused,
-      orbitSpeed: this.orbitSpeed,
-      orbitDirection: this.orbitDirection,
-      selectedId: this.selectedId,
-      screens: [...this.screens.values()].map(({ liveFeedData, ...rest }) => rest),
-    };
+    this.activeResidentId = snap.residentId;
+    const serialized = this._serializeCurrentWorkspace(snap.residentId, 'savedAtUtc');
     const storageKey = this._storageKey(snap.residentId);
     const payloadStr = JSON.stringify(serialized);
     try {
       localStorage.setItem(storageKey, payloadStr);
-      // Mandatory read-back verification before confirming success!
+      // Mandatory read-back verification before confirming local write success!
       const verified = localStorage.getItem(storageKey);
       if (verified !== payloadStr) {
         throw new Error('LOCAL_STORAGE_READBACK_MISMATCH');
       }
     } catch (err) {
-      // NEVER swallow write failures or emit false success! Retain all in-memory edits cleanly for Retry.
+      // NEVER swallow write failures or emit false success! Retain all in-memory edits cleanly for Retry & Draft protection.
       const errorName = err?.name || 'StorageError';
       const errorMessage = err?.message || String(err);
       this.hasUnsavedChanges = true;
+      this.serverSynced = false;
       this.lastSaveStatus = 'SAVE_FAILED';
       this.lastSaveError = `${errorName}: ${errorMessage}`;
-      this.onChange('LAYOUT_SAVE_FAILED');
+      this.onChange('LAYOUT_SAVE_FAILED', { errorCode: 'STORAGE_WRITE_FAILED', errorName, errorMessage });
       return {
         ok: false,
+        serverSynced: false,
         error: 'STORAGE_WRITE_FAILED',
         errorCode: 'STORAGE_WRITE_FAILED',
         errorName,
@@ -214,14 +437,18 @@ export class InfinityHologramWorkspaceV34 {
         retryable: true,
       };
     }
+    this._unsavedDrafts.delete(snap.residentId);
     this.hasUnsavedChanges = false;
+    this.serverSynced = false; // Honest local-only scope — NEVER claim server sync without server ACK!
     this.lastSaveStatus = 'SAVED_LOCAL_ONLY';
     this.lastSavedAtUtc = serialized.savedAtUtc;
     this.lastSaveError = null;
-    this.onChange('LAYOUT_SAVED');
+    this.onChange('LAYOUT_SAVED', { residentId: snap.residentId, savedAtUtc: serialized.savedAtUtc });
     return {
       ok: true,
+      serverSynced: false,
       residentId: snap.residentId,
+      storageKey,
       screenCount: this.getOpenScreens().length,
       savedAtUtc: serialized.savedAtUtc,
       persistenceScope: this.persistenceScope,
@@ -490,12 +717,12 @@ export class InfinityHologramWorkspaceV34 {
   applyLayout(layoutId) {
     if (layoutId === 'PERSONAL_SAVED') {
       const r = this.loadForActiveResident();
-      if (r.restored) return { ok: true, layout: 'PERSONAL_SAVED', restored: true };
+      if (r.restored) return { ok: true, layout: 'PERSONAL_SAVED', restored: true, restoredFromDraft: Boolean(r.restoredFromDraft) };
+      if (r.errorCode === 'LOAD_READ_FAILED') return { ok: false, layout: this.activeLayout, restored: false, errorCode: 'LOAD_READ_FAILED', error: r.error };
     }
     this.activeLayout = layoutId;
     this.fullscreenId = null;
     const open = this.getOpenScreens();
-    // Ensure at least YouTube + Bluesky + Reddit + Telegram open if fewer than needed
     const ensureOpen = (ids) => {
       for (const id of ids) {
         const s = this.screens.get(id);
@@ -624,6 +851,7 @@ export class InfinityHologramWorkspaceV34 {
 
   getStateSummary() {
     return {
+      activeResidentId: this.activeResidentId,
       activeLayout: this.activeLayout,
       orbitPaused: this.orbitPaused,
       orbitSpeed: this.orbitSpeed,
@@ -633,7 +861,10 @@ export class InfinityHologramWorkspaceV34 {
       fullscreenId: this.fullscreenId,
       globalPrivacyMask: this.globalPrivacyMask,
       persistenceScope: this.persistenceScope,
+      serverSynced: this.serverSynced,
       hasUnsavedChanges: this.hasUnsavedChanges,
+      preservedDraftCount: this._unsavedDrafts.size,
+      hasPreservedDraftForActive: this.hasUnsavedDraft(this.activeResidentId),
       lastSaveStatus: this.lastSaveStatus,
       lastSavedAtUtc: this.lastSavedAtUtc,
       lastSaveError: this.lastSaveError,

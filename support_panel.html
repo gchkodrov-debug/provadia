@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#04080f" />
-<meta name="description" content="PROVADIA Customer Support — direct living-seat support desk and ticket composer with zero email exposure." />
+<meta name="description" content="PROVADIA Customer Support — direct living-seat support desk and ticket composer with zero email exposure and requestId idempotency." />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -44,21 +44,9 @@
   .btn.cyan:hover { background: #54ecff; color: #04080f; }
   .btn.mint { border-color: #5ceab8; color: #5ceab8; }
   .btn.mint:hover { background: #5ceab8; color: #04080f; }
-
-  .surfer-ribbon {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
-    background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px; margin-bottom: 18px;
-  }
-  .surfer-step {
-    background: rgba(11, 22, 36, 0.9); border: 1px solid rgba(226,188,107,0.3); color: #a9c4da;
-    padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-  }
-  .surfer-step.active { border-color: #54ecff; color: #04080f; background: #54ecff; }
-  .surfer-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .surfer-hint { margin-left: auto; font-size: 12px; color: #f8dea0; }
-
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
+  .btn.warn { border-color: #ffbe5c; color: #ffbe5c; }
+  .btn.warn:hover { background: #ffbe5c; color: #04080f; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
   .panel {
     background: rgba(9, 18, 30, 0.92); border: 1px solid rgba(226,188,107,0.34); border-radius: 14px;
     padding: 18px 20px; transition: box-shadow 0.25s, border-color 0.25s;
@@ -76,11 +64,9 @@
   .badge.gold { border-color: #e2bc6b; color: #f8dea0; background: rgba(226,188,107,0.1); }
   .badge.cyan { border-color: #54ecff; color: #54ecff; background: rgba(84,236,255,0.08); }
   .badge.warn { border-color: #ffbe5c; color: #ffbe5c; background: rgba(255,190,92,0.1); }
-
   .kv { font-size: 12.5px; margin: 6px 0; color: #dcebf7; word-break: break-word; }
   .kv strong { color: #54ecff; }
   .kv code { background: #030810; border: 1px solid rgba(226,188,107,0.25); padding: 1px 6px; border-radius: 4px; color: #f8dea0; font-size: 11px; }
-
   .field { margin-top: 10px; }
   .field label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #9bc0d9; margin-bottom: 4px; }
   .field input, .field select, .field textarea {
@@ -88,7 +74,6 @@
     padding: 9px 11px; border-radius: 6px; font-size: 13px; font-family: inherit;
   }
   .field textarea { min-height: 88px; resize: vertical; }
-
   .ticket-list { max-height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; padding-right: 4px; }
   .ticket-card {
     background: rgba(5, 12, 22, 0.94); border: 1px solid rgba(226,188,107,0.25); border-radius: 10px; padding: 12px 14px;
@@ -100,10 +85,13 @@
     background: rgba(84,236,255,0.08); border: 1px solid rgba(84,236,255,0.34); font-size: 12.5px; color: #e6f6ff;
   }
   .ticket-reply strong { color: #54ecff; }
-  .status-line { margin-top: 10px; font-size: 12px; color: #5ceab8; min-height: 18px; }
+  .status-line { margin-top: 10px; font-size: 12px; color: #5ceab8; min-height: 18px; line-height: 1.45; }
+  .ack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
+  .ack-box { padding: 8px 10px; border-radius: 8px; background: rgba(4, 11, 20, 0.92); border: 1px solid rgba(84,236,255,0.25); font-size: 11px; color: #cfe2f7; }
+  .ack-box strong { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #f8dea0; margin-bottom: 3px; }
 </style>
 </head>
-<body class="prv-screen-body">
+<body class="prv-screen-body" data-file284-idempotency="v40">
 <div id="provadia-screens-nav-root"></div>
 
 <main class="sp-wrap">
@@ -115,7 +103,7 @@
       </div>
       <div>
         <h1>PROVADIA Customer Support</h1>
-        <p>Direct citizen support desk under the <strong>5-Minute Living-Seat Watch Discipline</strong> — send your message below for immediate routing to our house support desk with zero silent drop-offs.</p>
+        <p>Direct citizen support desk under the <strong>5-Minute Living-Seat Watch Discipline</strong> — idempotent <code>requestId</code> submission with explicit separation between Web Desk Receipt and External Mailbox Delivery.</p>
       </div>
     </div>
     <div class="btn-row">
@@ -128,16 +116,15 @@
   <div id="surfer-ribbon-host"></div>
 
   <div class="grid-2">
-    <!-- Left Panel: Support Desk Watch + Composer -->
     <section class="panel" id="panel-sup-compose" data-arrange-panel="support-composer">
       <div class="panel-head">
         <h2>1. Customer Support Composer (5-Minute Watch Desk)</h2>
         <span class="badge" id="sup-health-badge">CHECKING DESK…</span>
       </div>
 
-      <div class="kv"><strong>Support Channel:</strong> <code>PROVADIA Customer Support Desk</code> (5-Minute Living-Seat Watch)</div>
+      <div class="kv"><strong>Support Channel:</strong> <code>PROVADIA Customer Support Desk</code> (File 284 · 0 Public Mailboxes)</div>
       <div class="kv"><strong>Mesh Agent ID:</strong> <code id="sup-agent-id">AGENT_PANEL_SUPPORT</code> · <strong>Living Seat:</strong> Captain / Solnik</div>
-      <div class="kv"><strong>SLA Discipline:</strong> <span id="sup-sla-text">5-minute live watch + instant living-seat acknowledgment</span></div>
+      <div class="kv"><strong>SLA Discipline:</strong> <span id="sup-sla-text">5-minute live watch + idempotent web desk receipt</span></div>
 
       <form id="sup-form" style="margin-top:12px;">
         <div class="grid-2" style="gap:10px;">
@@ -168,14 +155,28 @@
           <textarea id="sup-body" placeholder="Describe your question or issue clearly…" required></textarea>
         </div>
         <div class="btn-row" style="margin-top:12px;">
-          <button class="btn cyan" type="submit">Submit Support Ticket →</button>
+          <button class="btn cyan" id="btn-sup-submit" type="submit">Submit Support Ticket →</button>
+          <button class="btn warn" id="btn-sup-retry" type="button" hidden>Retry Same Request (Idempotent)</button>
           <button class="btn" id="btn-sup-refresh" type="button">Refresh Tickets</button>
+        </div>
+        <div class="ack-grid" id="sup-ack-grid" aria-live="polite">
+          <div class="ack-box">
+            <strong>Web Desk Receipt</strong>
+            <span id="sup-web-ack">NOT_SUBMITTED</span>
+          </div>
+          <div class="ack-box">
+            <strong>External Mailbox Delivery</strong>
+            <span id="sup-ext-ack">NOT_APPLICABLE_UNTIL_ACCEPTED</span>
+          </div>
+          <div class="ack-box">
+            <strong>Idempotency Request ID</strong>
+            <code id="sup-req-id-display">—</code>
+          </div>
         </div>
         <div class="status-line" id="sup-status-line"></div>
       </form>
     </section>
 
-    <!-- Right Panel: Live Ticket Thread -->
     <section class="panel" id="panel-sup-tickets" data-arrange-panel="support-tickets">
       <div class="panel-head">
         <h2>2. Live Support Tickets &amp; Living-Seat Replies</h2>
@@ -192,6 +193,46 @@
 <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
 <script type="module">
 import { getApiBase, escapeHtml, mountSurferRibbon } from '/js/provadia_blockchain_core_v18.mjs';
+
+function generateUuidV4() {
+  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function') {
+    return globalThis.crypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+    globalThis.crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < 16; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+let activePendingRequestId = null;
+let lastDraftFingerprint = '';
+
+function currentDraftFingerprint() {
+  return JSON.stringify([
+    document.getElementById('sup-name')?.value?.trim() || '',
+    document.getElementById('sup-email')?.value?.trim() || '',
+    document.getElementById('sup-category')?.value || 'general',
+    document.getElementById('sup-subject')?.value?.trim() || '',
+    document.getElementById('sup-body')?.value?.trim() || '',
+  ]);
+}
+
+function getOrCreatePendingRequestId() {
+  const fp = currentDraftFingerprint();
+  if (!activePendingRequestId || fp !== lastDraftFingerprint) {
+    activePendingRequestId = generateUuidV4();
+    lastDraftFingerprint = fp;
+  }
+  const reqEl = document.getElementById('sup-req-id-display');
+  if (reqEl) reqEl.textContent = activePendingRequestId;
+  return activePendingRequestId;
+}
 
 function resolveApiBase() {
   const qs = new URLSearchParams(window.location.search);
@@ -240,7 +281,7 @@ function renderTickets(list) {
       <article class="ticket-card">
         <div class="ticket-head">
           <span class="ticket-subj">${escapeHtml(subj)}</span>
-          <span class="badge cyan">${escapeHtml(id)} · ${escapeHtml(t.status || 'ANSWERED')}</span>
+          <span class="badge cyan">${escapeHtml(id)} · ${escapeHtml(t.status || 'WEB_DESK_LOGGED')}</span>
         </div>
         <div style="font-size:11px;color:#7fa2bd;margin-bottom:5px;">From ${escapeHtml(who)} · ${t.createdAtUtc ? new Date(t.createdAtUtc).toLocaleString() : ''}</div>
         <div style="font-size:12.5px;color:#edf6ff;white-space:pre-wrap;">${escapeHtml(body)}</div>
@@ -267,7 +308,7 @@ async function loadSupport() {
   } catch (err) {
     document.getElementById('sup-health-badge').textContent = '5-MIN WATCH READY';
     document.getElementById('sup-health-badge').className = 'badge warn';
-    document.getElementById('sup-status-line').textContent = `Live ticket stream unavailable (${err.message}). You may still submit your Customer Support message on the left.`;
+    document.getElementById('sup-status-line').textContent = `Live ticket stream unavailable (${err.message}). Your form edits remain preserved.`;
     const listEl = document.getElementById('sup-ticket-list');
     if (listEl) {
       listEl.innerHTML = '<div class="ticket-card">No cached support tickets loaded right now. Submit your Customer Support message on the left under our 5-minute living-seat watch discipline.</div>';
@@ -281,31 +322,65 @@ try {
   if (supNameEl && s && s.displayName && supNameEl.value === 'Citizen') supNameEl.value = s.displayName;
 } catch (_) {}
 
-document.getElementById('sup-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
+async function submitSupportDraft() {
   const sender = document.getElementById('sup-name').value.trim() || 'Citizen';
   const email = (document.getElementById('sup-email')?.value || '').trim();
   const category = document.getElementById('sup-category').value;
   const subject = document.getElementById('sup-subject').value.trim();
   const message = document.getElementById('sup-body').value.trim();
   const statusEl = document.getElementById('sup-status-line');
+  const webAckEl = document.getElementById('sup-web-ack');
+  const extAckEl = document.getElementById('sup-ext-ack');
+  const retryBtn = document.getElementById('btn-sup-retry');
   if (!subject || !message) return;
-  statusEl.textContent = 'Routing your Customer Support message to our living-seat desk…';
+
+  const requestId = getOrCreatePendingRequestId();
+  webAckEl.textContent = 'SENDING_AWAITING_SERVER_ACK…';
+  extAckEl.textContent = 'PENDING_WEB_DESK_ACK';
+  statusEl.textContent = `Submitting to Web Support Desk (requestId=${requestId})…`;
+
   try {
     const res = await apiReq('/api/panel/support/message', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sender, citizenName: sender, email: email || undefined, category, subject, message, text: message }),
+      headers: {
+        'Content-Type': 'application/json',
+        'Idempotency-Key': requestId,
+        'X-Provadia-Request-Id': requestId,
+      },
+      body: JSON.stringify({ requestId, sender, citizenName: sender, email: email || undefined, category, subject, message, text: message }),
     });
+    if (!res || res.ok === false) {
+      throw new Error(res?.error || 'SERVER_REJECTED_WITHOUT_ACK');
+    }
+    const ticketId = res.ticket?.ticketId || res.ticketId || 'LOGGED';
+    const dedupNote = res.deduplicated ? ' (IDEMPOTENT REPLAY — EXISTING TICKET PRESERVED)' : '';
+    webAckEl.textContent = `WEB_DESK_ACCEPTED · ${ticketId}${dedupNote}`;
+    extAckEl.textContent = res.externalEmailDeliveryVerified === true
+      ? 'EXTERNAL_MAILBOX_DELIVERY_CONFIRMED'
+      : 'EXTERNAL_MAILBOX_UNVERIFIED_PENDING_RECIPIENT_PROOF';
+    statusEl.textContent = `Web Desk Receipt Confirmed (${ticketId}${dedupNote}). External mailbox delivery is tracked separately and never assumed from web receipt alone.`;
+
+    // Clear draft & rotate requestId ONLY after confirmed server ACK!
     document.getElementById('sup-subject').value = '';
     document.getElementById('sup-body').value = '';
-    statusEl.textContent = `Ticket ${res.ticket?.ticketId || res.ticketId || 'logged'} answered live by Captain / Solnik.`;
+    activePendingRequestId = null;
+    lastDraftFingerprint = '';
+    if (retryBtn) retryBtn.hidden = true;
     await loadSupport();
   } catch (err) {
-    statusEl.textContent = `Submit error: ${err.message}`;
+    // Preserve user input AND keep the exact same requestId so retry cannot duplicate!
+    webAckEl.textContent = `WEB_DESK_ACK_MISSING (${err.message})`;
+    extAckEl.textContent = 'NOT_DISPATCHED_OR_UNCONFIRMED';
+    statusEl.textContent = `Submission not acknowledged (${err.message}). Your subject & message are preserved — click "Retry Same Request (Idempotent)" to retry safely with requestId=${requestId}.`;
+    if (retryBtn) retryBtn.hidden = false;
   }
-});
+}
 
+document.getElementById('sup-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  submitSupportDraft();
+});
+document.getElementById('btn-sup-retry').addEventListener('click', submitSupportDraft);
 document.getElementById('btn-sup-refresh').addEventListener('click', loadSupport);
 
 mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {

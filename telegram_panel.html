@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#04080f" />
-<meta name="description" content="PROVADIA Direct Telegram Customer Service — talk directly to the Founder and Captain on Telegram via @OneJobKitsBot." />
+<meta name="description" content="PROVADIA Direct Telegram Customer Service — talk directly to the Founder and Captain on Telegram via @OneJobKitsBot with requestId idempotency." />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -12,14 +12,6 @@
 <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
 <style>
   .tp-wrap { max-width: 1320px; margin: 0 auto; padding: 20px 18px 56px; }
-  .tp-hero {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-    padding: 20px 24px; border-radius: 16px;
-    background: linear-gradient(135deg, rgba(12, 26, 44, 0.95), rgba(6, 13, 24, 0.96));
-    border: 1px solid rgba(84, 236, 255, 0.42);
-    box-shadow: 0 18px 48px rgba(0,0,0,0.55); margin-bottom: 16px;
-  }
-  .tp-brand { display: flex; align-items: center; gap: 16px; }
   .tp-coin-badge {
     width: 64px; height: 64px; border-radius: 50%; position: relative; flex-shrink: 0;
     border: 2px solid #e2bc6b; box-shadow: 0 0 24px rgba(226,188,107,0.34); overflow: hidden; background: #07101c;
@@ -30,8 +22,6 @@
     font-size: 7px; font-weight: 800; letter-spacing: 0.1em; color: #04080f;
     background: linear-gradient(90deg, #e2bc6b, #f8dea0); padding: 1px 0;
   }
-  .tp-hero h1 { font-family: var(--prv-font-display, Georgia, serif); color: #f8dea0; font-size: 21px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0; }
-  .tp-hero p { color: #a9c4da; font-size: 13px; margin: 4px 0 0; max-width: 720px; }
   .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .btn {
     display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 7px;
@@ -44,20 +34,8 @@
   .btn.cyan:hover { background: #54ecff; color: #04080f; }
   .btn.mint { border-color: #5ceab8; color: #5ceab8; }
   .btn.mint:hover { background: #5ceab8; color: #04080f; }
-
-  .surfer-ribbon {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
-    background: rgba(8, 16, 28, 0.85); border: 1px solid rgba(84,236,255,0.28); border-radius: 10px; margin-bottom: 18px;
-  }
-  .surfer-step {
-    background: rgba(11, 22, 36, 0.9); border: 1px solid rgba(226,188,107,0.3); color: #a9c4da;
-    padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-  }
-  .surfer-step.active { border-color: #54ecff; color: #04080f; background: #54ecff; }
-  .surfer-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .surfer-hint { margin-left: auto; font-size: 12px; color: #f8dea0; }
-
+  .btn.warn { border-color: #ffbe5c; color: #ffbe5c; }
+  .btn.warn:hover { background: #ffbe5c; color: #04080f; }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
   .panel {
     background: rgba(9, 18, 30, 0.92); border: 1px solid rgba(84,236,255,0.34); border-radius: 14px;
@@ -76,11 +54,9 @@
   .badge.gold { border-color: #e2bc6b; color: #f8dea0; background: rgba(226,188,107,0.1); }
   .badge.cyan { border-color: #54ecff; color: #54ecff; background: rgba(84,236,255,0.08); }
   .badge.warn { border-color: #ffbe5c; color: #ffbe5c; background: rgba(255,190,92,0.1); }
-
   .kv { font-size: 12.5px; margin: 6px 0; color: #dcebf7; word-break: break-word; }
   .kv strong { color: #54ecff; }
   .kv code { background: #030810; border: 1px solid rgba(226,188,107,0.25); padding: 1px 6px; border-radius: 4px; color: #f8dea0; font-size: 11px; }
-
   .field { margin-top: 10px; }
   .field label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #9bc0d9; margin-bottom: 4px; }
   .field input, .field textarea {
@@ -88,20 +64,17 @@
     padding: 9px 11px; border-radius: 6px; font-size: 13px; font-family: inherit;
   }
   .field textarea { min-height: 82px; resize: vertical; }
-
-  .feed-box {
-    max-height: 410px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-    padding-right: 4px;
-  }
-  .msg-bubble {
-    background: rgba(5, 12, 22, 0.94); border: 1px solid rgba(226,188,107,0.24); border-radius: 10px; padding: 11px 13px;
-  }
+  .feed-box { max-height: 410px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+  .msg-bubble { background: rgba(5, 12, 22, 0.94); border: 1px solid rgba(226,188,107,0.24); border-radius: 10px; padding: 11px 13px; }
   .msg-bubble.house { border-color: rgba(84,236,255,0.42); background: rgba(8, 22, 36, 0.94); }
   .msg-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #7fa2bd; margin-bottom: 5px; }
   .msg-meta strong { color: #f8dea0; }
   .msg-bubble.house .msg-meta strong { color: #54ecff; }
   .msg-text { font-size: 13px; color: #edf6ff; line-height: 1.48; white-space: pre-wrap; }
-  .status-line { margin-top: 10px; font-size: 12px; color: #5ceab8; min-height: 18px; }
+  .status-line { margin-top: 10px; font-size: 12px; color: #5ceab8; min-height: 18px; line-height: 1.45; }
+  .ack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
+  .ack-box { padding: 8px 10px; border-radius: 8px; background: rgba(4, 11, 20, 0.92); border: 1px solid rgba(84,236,255,0.25); font-size: 11px; color: #cfe2f7; }
+  .ack-box strong { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #f8dea0; margin-bottom: 3px; }
   .tg-front-door {
     text-align: center; padding: 34px 24px 30px; border-radius: 18px; margin-bottom: 18px;
     background: radial-gradient(circle at 50% 0%, rgba(84,236,255,0.20), rgba(8,18,32,0.96) 68%);
@@ -112,9 +85,7 @@
     letter-spacing: 0.08em; text-transform: uppercase; margin: 10px 0 8px;
   }
   .tg-front-door p { color: #d6eaf8; font-size: 14.5px; max-width: 720px; margin: 0 auto 20px; line-height: 1.55; }
-  .tg-cta-giant,
-  a.tg-cta-giant:link,
-  a.tg-cta-giant:visited {
+  .tg-cta-giant, a.tg-cta-giant:link, a.tg-cta-giant:visited {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     min-height: 56px; padding: 14px 32px; border-radius: 12px; text-decoration: none;
     background: linear-gradient(135deg, #54ecff, #36c6e8); color: #04101c !important;
@@ -130,11 +101,10 @@
   .tg-behind-head span { font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #9bc0d9; }
 </style>
 </head>
-<body class="prv-screen-body">
+<body class="prv-screen-body" data-file284-idempotency="v40">
 <div id="provadia-screens-nav-root"></div>
 
 <main class="tp-wrap">
-  <!-- CITIZEN FRONT DOOR STANDS FIRST ABOVE THE FOLD (FILE 283 / 284 PART B) -->
   <section class="tg-front-door" id="tg-front-door" aria-label="Direct Telegram Customer Service Door">
     <div style="display:flex;justify-content:center;align-items:center;gap:12px;">
       <div class="tp-coin-badge">
@@ -144,7 +114,7 @@
       <span class="badge">DIRECT CUSTOMER SERVICE · @OneJobKitsBot</span>
     </div>
     <h1>Direct Customer Service on Telegram</h1>
-    <p>Reach the <strong>Founder and the Captain</strong> directly in one tap. Every message enters our live customer service queue, alerts the Founder, and answers back in your conversation.</p>
+    <p>Reach the <strong>Founder and the Captain</strong> directly in one tap via Telegram, or send an idempotent message through the Web Relay Desk below (Web Relay Receipt and External Telegram Delivery are tracked separately).</p>
     <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;align-items:center;">
       <a class="tg-cta-giant" id="btn-talk-telegram-primary" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Talk to us on Telegram &rarr;</a>
     </div>
@@ -154,7 +124,6 @@
     </div>
   </section>
 
-  <!-- HOUSE SERVICE DESK & MESH INSTRUMENTS MOVED BEHIND THE CITIZEN FRONT DOOR -->
   <div class="tg-behind-head" id="tg-desk-behind">
     <span>Behind the Citizen Door · House Service Desk, Web Relay &amp; Agent Health</span>
     <span class="badge" id="tg-health-badge">CHECKING DESK…</span>
@@ -163,11 +132,10 @@
   <div id="surfer-ribbon-host"></div>
 
   <div class="grid-2">
-    <!-- Left Panel: Web Relay Composer & Desk Health (Behind Citizen Door) -->
     <section class="panel" id="panel-tg-compose" data-arrange-panel="telegram-composer">
       <div class="panel-head">
         <h2>1. Direct Web Relay to @OneJobKitsBot</h2>
-        <span class="badge cyan">SERVICE QUEUE CONNECTED</span>
+        <span class="badge cyan">IDEMPOTENT WEB RELAY</span>
       </div>
 
       <div class="kv"><strong>Official Bot Handle:</strong> <code>@OneJobKitsBot</code></div>
@@ -186,13 +154,27 @@
         </div>
         <div class="btn-row" style="margin-top:12px;">
           <button class="btn cyan" id="btn-tg-send" type="submit">Send Live Message →</button>
+          <button class="btn warn" id="btn-tg-retry" type="button" hidden>Retry Same Request (Idempotent)</button>
           <button class="btn" id="btn-tg-refresh" type="button">Refresh Thread</button>
+        </div>
+        <div class="ack-grid" id="tg-ack-grid" aria-live="polite">
+          <div class="ack-box">
+            <strong>Web Relay Receipt</strong>
+            <span id="tg-web-ack">NOT_SUBMITTED</span>
+          </div>
+          <div class="ack-box">
+            <strong>External Telegram Delivery</strong>
+            <span id="tg-ext-ack">NOT_APPLICABLE_UNTIL_ACCEPTED</span>
+          </div>
+          <div class="ack-box">
+            <strong>Idempotency Request ID</strong>
+            <code id="tg-req-id-display">—</code>
+          </div>
         </div>
         <div class="status-line" id="tg-send-status"></div>
       </form>
     </section>
 
-    <!-- Right Panel: Live Send / Receive Feed -->
     <section class="panel" id="panel-tg-feed" data-arrange-panel="telegram-feed">
       <div class="panel-head">
         <h2>2. Live Telegram Conversation Stream</h2>
@@ -209,6 +191,43 @@
 <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
 <script type="module">
 import { getApiBase, escapeHtml, mountSurferRibbon } from '/js/provadia_blockchain_core_v18.mjs';
+
+function generateUuidV4() {
+  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function') {
+    return globalThis.crypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+    globalThis.crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < 16; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+let activePendingRequestId = null;
+let lastDraftFingerprint = '';
+
+function currentDraftFingerprint() {
+  return JSON.stringify([
+    document.getElementById('tg-sender')?.value?.trim() || '',
+    document.getElementById('tg-message')?.value?.trim() || '',
+  ]);
+}
+
+function getOrCreatePendingRequestId() {
+  const fp = currentDraftFingerprint();
+  if (!activePendingRequestId || fp !== lastDraftFingerprint) {
+    activePendingRequestId = generateUuidV4();
+    lastDraftFingerprint = fp;
+  }
+  const reqEl = document.getElementById('tg-req-id-display');
+  if (reqEl) reqEl.textContent = activePendingRequestId;
+  return activePendingRequestId;
+}
 
 function resolveApiBase() {
   const qs = new URLSearchParams(window.location.search);
@@ -242,7 +261,7 @@ function renderMessages(list) {
   const msgs = Array.isArray(list) ? list : [];
   document.getElementById('tg-count-badge').textContent = `${msgs.length} MESSAGES`;
   if (!msgs.length) {
-    feed.innerHTML = '<div class="msg-bubble">No messages yet. Send a message on the left to receive a live house reply from @OneJobKitsBot!</div>';
+    feed.innerHTML = '<div class="msg-bubble">No messages yet. Send a message on the left to queue it with @OneJobKitsBot!</div>';
     return;
   }
   feed.innerHTML = msgs.map((m) => {
@@ -289,35 +308,64 @@ async function loadTelegram() {
 try {
   const s = JSON.parse(window.localStorage.getItem('provadia.authSession.v12') || 'null');
   const tgSenderEl = document.getElementById('tg-sender');
-  if (tgSenderEl && s && s.displayName && tgSenderEl.value === 'Citizen') {
-    tgSenderEl.value = s.displayName;
-  }
+  if (tgSenderEl && s && s.displayName && tgSenderEl.value === 'Citizen') tgSenderEl.value = s.displayName;
 } catch (_) {}
 
-document.getElementById('tg-send-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
+async function submitTelegramDraft() {
   const sender = document.getElementById('tg-sender').value.trim() || 'Citizen';
   const text = document.getElementById('tg-message').value.trim();
   const statusEl = document.getElementById('tg-send-status');
+  const webAckEl = document.getElementById('tg-web-ack');
+  const extAckEl = document.getElementById('tg-ext-ack');
+  const retryBtn = document.getElementById('btn-tg-retry');
   if (!text) return;
-  statusEl.textContent = 'Dispatching to @OneJobKitsBot mesh agent…';
+
+  const requestId = getOrCreatePendingRequestId();
+  webAckEl.textContent = 'SENDING_AWAITING_SERVER_ACK…';
+  extAckEl.textContent = 'PENDING_WEB_RELAY_ACK';
+  statusEl.textContent = `Dispatching to Web Relay Desk (requestId=${requestId})…`;
+
   try {
     const res = await apiReq('/api/panel/telegram/send', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sender, text, message: text }),
+      headers: {
+        'Content-Type': 'application/json',
+        'Idempotency-Key': requestId,
+        'X-Provadia-Request-Id': requestId,
+      },
+      body: JSON.stringify({ requestId, sender, text, message: text }),
     });
+    if (!res || res.ok === false) {
+      throw new Error(res?.error || 'SERVER_REJECTED_WITHOUT_ACK');
+    }
+    const msgId = res.messageId || res.entry?.id || 'LOGGED';
+    const dedupNote = res.deduplicated ? ' (IDEMPOTENT REPLAY — EXISTING MESSAGE PRESERVED)' : '';
+    webAckEl.textContent = `WEB_RELAY_ACCEPTED · ${msgId}${dedupNote}`;
+    extAckEl.textContent = res.telegramExternalDeliveryConfirmed === true
+      ? 'EXTERNAL_TELEGRAM_DELIVERY_CONFIRMED'
+      : 'TELEGRAM_EXTERNAL_UNVERIFIED_PENDING_RECIPIENT_PROOF';
+    statusEl.textContent = `Web Relay Receipt Confirmed (${msgId}${dedupNote}). External Telegram recipient delivery is tracked separately — for direct chat open @OneJobKitsBot.`;
+
+    // Clear draft & rotate requestId ONLY after confirmed server ACK!
     document.getElementById('tg-message').value = '';
-    const replyObj = res.houseReply || res.reply;
-    statusEl.textContent = replyObj?.text
-      ? `Delivered & answered live by ${replyObj.sender || '@OneJobKitsBot'}.`
-      : 'Message delivered to @OneJobKitsBot.';
+    activePendingRequestId = null;
+    lastDraftFingerprint = '';
+    if (retryBtn) retryBtn.hidden = true;
     await loadTelegram();
   } catch (err) {
-    statusEl.textContent = `Send error: ${err.message}`;
+    // Preserve user input AND keep the exact same requestId so retry cannot duplicate!
+    webAckEl.textContent = `WEB_RELAY_ACK_MISSING (${err.message})`;
+    extAckEl.textContent = 'NOT_DISPATCHED_OR_UNCONFIRMED';
+    statusEl.textContent = `Web Relay did not acknowledge (${err.message}). Your message is preserved — click "Retry Same Request (Idempotent)" to retry safely with requestId=${requestId}.`;
+    if (retryBtn) retryBtn.hidden = false;
   }
-});
+}
 
+document.getElementById('tg-send-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  submitTelegramDraft();
+});
+document.getElementById('btn-tg-retry').addEventListener('click', submitTelegramDraft);
 document.getElementById('btn-tg-refresh').addEventListener('click', loadTelegram);
 
 mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {

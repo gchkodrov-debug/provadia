@@ -119,7 +119,23 @@
     .pc-pill.is-gold { border-color: rgba(236, 196, 106, 0.58); background: rgba(236, 196, 106, 0.14); color: #ffe49c; }
     .pc-pill.is-cyan { border-color: rgba(84, 232, 255, 0.48); background: rgba(84, 232, 255, 0.12); color: #8cf2ff; }
     .pc-pill.is-amber { border-color: rgba(255, 184, 77, 0.56); background: rgba(255, 184, 77, 0.14); color: #ffd48a; }
+    .pc-pill.is-danger { border-color: rgba(255, 107, 122, 0.68); background: rgba(74, 14, 24, 0.85); color: #ffd0d5; }
     .pc-pill.is-offline { border-color: rgba(84, 232, 255, 0.72); background: rgba(12, 40, 62, 0.85); color: #9cf4ff; }
+
+    /* Missing Required Offline Assets Diagnostic Banner */
+    .pc-missing-banner {
+      display: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(74, 14, 24, 0.86);
+      border: 1px solid rgba(255, 107, 122, 0.58);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #ffd0d5;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .pc-missing-banner.is-visible { display: block; }
 
     /* Strict Sign-In Gate Lock Card */
     .pc-gate-lock {
@@ -371,10 +387,13 @@
       </div>
       <div class="pc-pills">
         <span class="pc-pill is-gold" id="pcLicenseBadge">v86 BSD-2-Clause · Alpine x86 Linux · 0 Server Compute · 0 CheerpX</span>
-        <span class="pc-pill is-amber" id="pcOfflineCacheBadge" data-offline-ready="false">CACHING FOR OFFLINE…</span>
+        <span class="pc-pill is-amber" id="pcOfflineCacheBadge" data-offline-ready="false" data-missing-required="">CACHING FOR OFFLINE…</span>
         <span class="pc-pill is-cyan" id="pcNetworkBadge">ONLINE</span>
       </div>
     </header>
+
+    <!-- Exact Missing Required Asset Diagnostic Banner (shown whenever missingRequired.length > 0) -->
+    <div class="pc-missing-banner" id="pcMissingRequiredBanner" role="status" aria-live="polite"></div>
 
     <!-- STRICT SIGN-IN GATE LOCK (File 194 — ZERO GUEST BYPASS, ZERO VM BOOT UNTIL SIGNED IN) -->
     <section class="pc-gate-lock" id="computerGateLock" role="dialog" aria-label="PROVADIA Citizen Sign-In Gate">
@@ -470,8 +489,10 @@
 
   <script type="module">
     const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
-    // NOTE: ggml-tiny.en.bin (~75 MB) is NEVER in REQUIRED_OFFLINE_URLS (LIGHT-tier on-demand IndexedDB only; FEATHER never blocked!)
-    const REQUIRED_OFFLINE_URLS = [
+
+    // Strict 100% REQUIRED_PATHS (35/35 — ZERO off-by-one tolerance; includes kernel, rootfs, BIOS, v86, TF.js MNIST, Whisper WASM, exhibits)
+    // NOTE: ggml-tiny.en.bin (~75 MB) is NEVER in REQUIRED_PATHS (LIGHT-tier on-demand IndexedDB only; FEATHER never blocked!)
+    const REQUIRED_PATHS = [
       '/computer/',
       '/computer/index.html',
       '/computer/circuit_exhibit.html',
@@ -509,6 +530,40 @@
       '/computer/assets/provadia-rootfs.cpio.gz',
     ];
 
+    // Non-blocking OPTIONAL_PATHS (never block core Linux + File 322 Ready badge)
+    const OPTIONAL_PATHS = [
+      '/computer.html',
+      '/icons/apple-touch-icon-180.png',
+      '/js/provadia_citizen_arrangement_v18.mjs',
+      '/js/solnik_offline_mind_v26.mjs',
+      '/computer/vendor/convnet_mit.js',
+      '/computer/vendor/reinforce_rl_mit.js',
+      '/computer/js/provadia_computer_karpathy_exhibits_v26.mjs',
+      '/computer/js/provadia_llama2c_wasm_v26.mjs',
+      '/computer/assets/llama2c.wasm',
+      '/computer/assets/stories260K.bin',
+      '/computer/assets/tok512.bin',
+      '/computer/assets/micrograd_mit_reading.json',
+    ];
+
+    // Strict answer-specific offline body verifier (NEVER accepts a header-only Solnik banner!)
+    const HEADER_PREFIX_RE = /^(?:solnik\s*\(mcr-0150\)\s*(?:advisory\s*drawer|offline\s*built-in\s*mind)?[^:\n]*:\s*)/i;
+    function verifyOfflineAnswerBody(response, requiredBodyTokens = []) {
+      const rawText = String(response?.bodyText ?? response?.text ?? '').trim();
+      const strippedBody = rawText.replace(HEADER_PREFIX_RE, '').trim();
+      const isHeaderOnly = strippedBody.length < 40;
+      const lower = strippedBody.toLowerCase();
+      const missingTokens = (requiredBodyTokens || []).filter((tok) => !lower.includes(String(tok).toLowerCase()));
+      const isGenericFallback = response?.bodySpecificity === 'GENERIC_FALLBACK' || response?.bodySpecificity === 'EMPTY_PROMPT';
+      return {
+        pass: Boolean(response?.ok) && !isHeaderOnly && !isGenericFallback && missingTokens.length === 0,
+        isHeaderOnly,
+        isGenericFallback,
+        bodyLength: strippedBody.length,
+        missingTokens,
+      };
+    }
+
     const gateLockEl = document.getElementById('computerGateLock');
     const workspaceEl = document.getElementById('computerWorkspace');
     const solnikHostEl = document.getElementById('solnikAdvisoryHost');
@@ -517,6 +572,7 @@
     const bootTextEl = document.getElementById('bootStatusText');
     const statusLineEl = document.getElementById('computerStatusLine');
     const offlineCacheBadge = document.getElementById('pcOfflineCacheBadge');
+    const missingBannerEl = document.getElementById('pcMissingRequiredBanner');
     const networkBadge = document.getElementById('pcNetworkBadge');
     const citizenPill = document.getElementById('pcCitizenPill');
     const persistedPill = document.getElementById('pcPersistedPill');
@@ -525,6 +581,15 @@
     let vmEngine = null;
     let vmStarted = false;
     let offlineCacheReady = false;
+    let lastReadinessAudit = {
+      offlineReady: false,
+      requiredTotal: REQUIRED_PATHS.length,
+      requiredCached: 0,
+      missingRequired: [...REQUIRED_PATHS],
+      optionalTotal: OPTIONAL_PATHS.length,
+      optionalCached: 0,
+      missingOptional: [...OPTIONAL_PATHS],
+    };
 
     // 1. Mount Organization Law Nav cleanly without failing offline (arrangement API disabled on /computer to keep Airplane Mode 100% zero-network)
     try {
@@ -534,7 +599,7 @@
       }
     } catch (_) {}
 
-    // 2. Register Service Worker & Monitor Offline Cache Readiness (Airplane Mode!)
+    // 2. Register Service Worker & Monitor Strict 100% Offline Cache Readiness (35/35 required, zero off-by-one!)
     function updateNetworkBadge() {
       const online = navigator.onLine !== false;
       networkBadge.textContent = online ? 'ONLINE' : 'OFFLINE (AIRPLANE MODE)';
@@ -553,15 +618,43 @@
         const cachedPaths = new Set(keys.map((req) => {
           try { return new URL(req.url).pathname; } catch (_) { return req.url; }
         }));
-        const hits = REQUIRED_OFFLINE_URLS.filter((u) => cachedPaths.has(u)).length;
-        offlineCacheReady = hits === REQUIRED_OFFLINE_URLS.length;
+
+        const missingRequired = REQUIRED_PATHS.filter((u) => !cachedPaths.has(u));
+        const missingOptional = OPTIONAL_PATHS.filter((u) => !cachedPaths.has(u));
+        const requiredCached = REQUIRED_PATHS.length - missingRequired.length;
+        const optionalCached = OPTIONAL_PATHS.length - missingOptional.length;
+
+        // STRICT 100% RULE: Ready ONLY when missingRequired.length === 0 (never 34/35!)
+        offlineCacheReady = missingRequired.length === 0;
+        lastReadinessAudit = {
+          offlineReady: offlineCacheReady,
+          requiredTotal: REQUIRED_PATHS.length,
+          requiredCached,
+          missingRequired,
+          optionalTotal: OPTIONAL_PATHS.length,
+          optionalCached,
+          missingOptional,
+        };
+
         offlineCacheBadge.setAttribute('data-offline-ready', offlineCacheReady ? 'true' : 'false');
+        offlineCacheBadge.setAttribute('data-missing-required', missingRequired.join(','));
+
         if (offlineCacheReady) {
-          offlineCacheBadge.textContent = `OFFLINE CACHE READY (${hits}/${REQUIRED_OFFLINE_URLS.length})`;
+          offlineCacheBadge.textContent = `OFFLINE CACHE READY (${requiredCached}/${REQUIRED_PATHS.length})`;
           offlineCacheBadge.className = 'pc-pill';
+          if (missingBannerEl) {
+            missingBannerEl.textContent = '';
+            missingBannerEl.classList.remove('is-visible');
+          }
         } else {
-          offlineCacheBadge.textContent = `CACHING FOR OFFLINE (${hits}/${REQUIRED_OFFLINE_URLS.length})…`;
-          offlineCacheBadge.className = 'pc-pill is-amber';
+          const preview = missingRequired.slice(0, 3).join(', ');
+          const extra = missingRequired.length > 3 ? ` (+${missingRequired.length - 3} more)` : '';
+          offlineCacheBadge.textContent = `OFFLINE INCOMPLETE (${requiredCached}/${REQUIRED_PATHS.length}) · MISSING: ${preview}${extra}`;
+          offlineCacheBadge.className = 'pc-pill is-danger';
+          if (missingBannerEl) {
+            missingBannerEl.textContent = `Offline Readiness Blocked (${requiredCached}/${REQUIRED_PATHS.length} required cached). Missing required asset(s): ${missingRequired.join(', ')}`;
+            missingBannerEl.classList.add('is-visible');
+          }
         }
         return offlineCacheReady;
       } catch (_) {
@@ -661,6 +754,10 @@
         });
         if (vmEngine && typeof vmEngine.boot === 'function' && !vmEngine.isBooted?.()) {
           await vmEngine.boot();
+        }
+        // Re-attach v40 strict readiness & answer-body helpers in case VM engine replaced window.PROVADIA_COMPUTER_V23
+        if (window.PROVADIA_COMPUTER_V23 && typeof window.PROVADIA_COMPUTER_V23 === 'object') {
+          Object.assign(window.PROVADIA_COMPUTER_V23, readinessHelpersV40);
         }
       } catch (err) {
         bootTextEl.textContent = `VM boot notice: ${err && err.message ? err.message : String(err)}`;
@@ -777,23 +874,32 @@
       });
     });
 
-    // Expose gate-lock status even before VM boots so E2E verifiers can assert gated state cleanly
-    if (!window.PROVADIA_COMPUTER_V23) {
-      window.PROVADIA_COMPUTER_V23 = {
-        isBooted: () => false,
-        getStatus: () => ({
-          booted: false,
-          gatedLocked: !readAuthSession(),
-          offlineReady: offlineCacheReady,
-          navigatorOnline: navigator.onLine !== false,
-          persistedFileCount: 0,
-          engine: 'v86-wasm-bsd2',
-          kernel: 'alpine-x86-linux-virt',
-          networkNicAttached: false,
-          serverComputeUsed: false,
-        }),
-      };
-    }
+    // Expose strict readiness audit & answer-specific body verifier on window.PROVADIA_COMPUTER_V23 and window.PROVADIA_COMPUTER_READINESS_V40
+    const readinessHelpersV40 = {
+      REQUIRED_PATHS: Object.freeze([...REQUIRED_PATHS]),
+      OPTIONAL_PATHS: Object.freeze([...OPTIONAL_PATHS]),
+      checkOfflineCacheStatus,
+      getOfflineReadinessAudit: () => ({ ...lastReadinessAudit }),
+      verifyOfflineAnswerBody,
+    };
+    window.PROVADIA_COMPUTER_READINESS_V40 = readinessHelpersV40;
+    const existingBridge = window.PROVADIA_COMPUTER_V23 || {};
+    window.PROVADIA_COMPUTER_V23 = {
+      isBooted: () => false,
+      getStatus: () => ({
+        booted: false,
+        gatedLocked: !readAuthSession(),
+        offlineReady: offlineCacheReady,
+        navigatorOnline: navigator.onLine !== false,
+        persistedFileCount: 0,
+        engine: 'v86-wasm-bsd2',
+        kernel: 'alpine-x86-linux-virt',
+        networkNicAttached: false,
+        serverComputeUsed: false,
+      }),
+      ...existingBridge,
+      ...readinessHelpersV40,
+    };
   </script>
   <noscript>
     <p style="padding:20px;color:#eef6ff;background:#04070d;">PROVADIA v23.0 — The Computer Inside the Website (/computer/): requires JavaScript &amp; WebAssembly to boot the client-side x86 Alpine Linux computer (v86 BSD-2-Clause, Python 3, IndexedDB persistence, Airplane Mode offline support, built-in offline Solnik).</p>

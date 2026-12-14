@@ -848,10 +848,28 @@
       pill.textContent = checks.length ? `WATCHMAN ${okCnt}/${checks.length} OK` : (isOffline ? 'WATCHMAN OFFLINE (NO LIVE SWEEP)' : 'WATCHMAN READY');
       meta.textContent = checks.length
         ? `10-min sweep: ${okCnt}/${checks.length} URLs healthy · Salt-Mint ${disc}% active · Zero access denials.`
-        : `Watchman 10-min sweep ready · Salt-Mint ${disc}% active · 238 bodies live · $0.00 paid spend.`;
+        : (isOffline ? 'Network offline (Airplane Mode) — Watchman live sweep paused; showing local 238-seat civic roster snapshot (0 live VPS calls).' : `Watchman 10-min sweep ready · Salt-Mint ${disc}% active · 238 bodies live · $0.00 paid spend.`);
+    }
+
+    const OFFLINE_FALLBACK_EXCHANGES = HYDRATED_FALLBACK_EXCHANGES.map((ex) => ({
+      ...ex,
+      aiRoad: 'OFFLINE_FALLBACK (NOT LIVE VPS)',
+      aiModel: 'local-roster-snapshot',
+    }));
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('offline', () => { syncLiveWorkforceAndExchanges().catch(() => {}); });
+      window.addEventListener('online', () => { syncLiveWorkforceAndExchanges().catch(() => {}); });
     }
 
     async function syncLiveWorkforceAndExchanges() {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        updateWatchmanStrip(null, null);
+        if (liveVpsBadge) liveVpsBadge.textContent = 'OFFLINE (AIRPLANE MODE) · 238 ROSTER SNAPSHOT (NO LIVE VPS)';
+        renderExchangeFeed(OFFLINE_FALLBACK_EXCHANGES);
+        refreshBodyStats();
+        return { ok: false, offline: true, networkState: 'OFFLINE_AIRPLANE_MODE', fallbackRendered: true };
+      }
       try {
         const conn = window.PROVADIA_CONNECTION || {};
         if (typeof conn.probeLiveVps === 'function') {
@@ -876,9 +894,11 @@
           if (!exchanges.length && Array.isArray(hj.recentExchanges)) exchanges = hj.recentExchanges;
           holoScreens.updateAllFromLiveData(null, hj, { code: 'W15', name: "W15 Agents' City" });
           const roads = Number(hj.activeRoadsCount ?? 0);
-          liveVpsBadge.textContent = hj.live
-            ? `238 BODIES · LIVE VPS · ${roads}/4 ROADS`
-            : '238 BODIES · LIVE PLAZA READY';
+          liveVpsBadge.textContent = (typeof navigator !== 'undefined' && navigator.onLine === false)
+            ? 'OFFLINE · 238 ROSTER SNAPSHOT (NO LIVE VPS)'
+            : (hj.live
+                ? `238 BODIES · LIVE VPS · ${roads}/4 ROADS`
+                : 'UNAVAILABLE · VPS UNREACHABLE (LOCAL SNAPSHOT)');
         } else {
           liveVpsBadge.textContent = (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'OFFLINE · 238 ROSTER SNAPSHOT (NO LIVE VPS)' : 'UNAVAILABLE · VPS UNREACHABLE (LOCAL SNAPSHOT)';
         }
@@ -894,6 +914,10 @@
     }
 
     async function triggerLiveExchangeUi(fromNum = null, toNum = null, topic = null) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        if (triggerStatus) triggerStatus.textContent = 'Offline (Airplane Mode): live 4-road VPS exchange unavailable until reconnected.';
+        return { ok: false, offline: true, networkState: 'OFFLINE_AIRPLANE_MODE', error: 'OFFLINE_NO_LIVE_VPS' };
+      }
       const fN = Math.max(1, Math.min(238, Number(fromNum ?? inputFromNum.value) || 25));
       const tN = Math.max(1, Math.min(238, Number(toNum ?? inputToNum.value) || 200));
       const top = String(topic ?? inputTopic.value ?? 'Coordinate live 29-world telemetry').trim();
