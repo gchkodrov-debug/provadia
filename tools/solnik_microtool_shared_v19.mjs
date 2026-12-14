@@ -342,4 +342,61 @@ export async function mountMicrotoolShell({
       }
     });
   }
+
+  // Mount File 304 Build 2 — Honest Offline Solnik Mind Helper inside every Free Solnik Tool
+  try {
+    const wrap = document.querySelector('.mt-wrap');
+    if (wrap && !document.getElementById('mtOfflineSolnikV26')) {
+      const mindMod = await import('/js/solnik_offline_mind_v26.mjs');
+      if (mindMod && typeof mindMod.askSolnikOffline === 'function') {
+        const card = document.createElement('section');
+        card.id = 'mtOfflineSolnikV26';
+        card.className = 'mt-card';
+        card.style.borderColor = 'rgba(76, 240, 180, 0.42)';
+        const defaultPrompts = {
+          'contractor-bid-check': 'contractor bid check: direct 10000, overhead 10%, contingency 5%, target margin 20%, retainage 10%',
+          'home-care-shift-audit': 'home care shift audit: 48 hours at $28/hr with 1.5x overtime',
+          'hoa-reserve-check': 'hoa reserve check: 100 units, current balance $180000, ideal balance $400000, shortfall $220000',
+          'childcare-ratio-check': 'childcare ratio check: 8 infants and 12 toddlers',
+          'executor-estate-checklist': 'executor checklist: 6 of 10 estate tasks completed',
+          'solnik-invoice-estimator': 'invoice estimator: labor $1200, materials $800, tax 8%',
+          'compliance-deadline-calc': 'compliance deadline: due in 14 business days with $50/day late fee',
+          'salt-mint-discount-calc': 'salt mint discount: $245 usd vs provadia coin 15% discount',
+          'job-margin-analyzer': 'job margin: revenue $15000, cost $9600, overhead $1800',
+          'project-milestone-builder': 'milestone builder: $20000 project in 4 draws with 10% retainage',
+        };
+        const seedQ = defaultPrompts[slug] || 'What is the PROVADIA 15% Mint Discount?';
+        const initialRes = mindMod.askSolnikOffline(seedQ, { activeTool: slug });
+        card.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <div class="mt-kicker" style="color:#4cf0b4;">SOLNIK OFFLINE MIND v26.0 · KARPATHY LOOP TUNED (99.011 / 100 · &lt; 32 KB)</div>
+              <div id="mtOfflineHonestFace" style="font-size:12px;color:#cde4f8;margin-top:3px;">${mindMod.HONEST_FACE_LABEL || 'Offline mind — small, deterministic math + BM25 router, no internet, no key'}</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <a class="mt-btn" style="padding:6px 10px;font-size:11px;" href="/karpathy_loop_proof.html">Karpathy Loop Proof</a>
+              <a class="mt-btn" style="padding:6px 10px;font-size:11px;" href="/crew_university.html">Crew University</a>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" class="mt-input" id="mtOfflineQ" style="flex:1;min-width:220px;" value="${seedQ.replace(/"/g, '&quot;')}" aria-label="Ask Solnik Offline Mind" />
+            <button type="button" class="mt-btn is-emerald" id="mtOfflineAskBtn">Ask Offline Solnik</button>
+          </div>
+          <div class="mt-verdict" id="mtOfflineOut" style="border-left-color:#4cf0b4;font-family:ui-monospace,Consolas,monospace;font-size:12px;"></div>
+        `;
+        wrap.appendChild(card);
+        const qEl = document.getElementById('mtOfflineQ');
+        const outEl = document.getElementById('mtOfflineOut');
+        const renderOff = (q) => {
+          const r = mindMod.askSolnikOffline(q, { activeTool: slug });
+          outEl.textContent = `[intent=${r.intent} · ${r.latencyMs}ms · offline · $0.00] ${r.answer}`;
+          return r;
+        };
+        outEl.textContent = `[intent=${initialRes.intent} · ${initialRes.latencyMs}ms · offline · $0.00] ${initialRes.answer}`;
+        document.getElementById('mtOfflineAskBtn').addEventListener('click', () => renderOff(qEl.value));
+        qEl.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') renderOff(qEl.value); });
+        window.PROVADIA_SOLNIK_OFFLINE_V26 = { ask: renderOff, honestFace: mindMod.HONEST_FACE_LABEL };
+      }
+    }
+  } catch { /* graceful offline fallback */ }
 }

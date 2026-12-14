@@ -1,5 +1,5 @@
-/* PROVADIA PWA Service Worker (v25.0 · Complete Civilization Restoration + File 298 Browser Computer v23.0 + File 288 Comms v21.1 + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v25-1';
+/* PROVADIA PWA Service Worker (v26.0 · File 304 Karpathy Build + v25.0 Civilization Restoration + File 298 Browser Computer v23.0 + File 288 Comms + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
+const CACHE_NAME = 'provadia-shell-v26-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
 const SHELL_URLS = [
   '/favicon.ico',
@@ -11,7 +11,14 @@ const SHELL_URLS = [
   '/provadia_signin_gate_v12.js',
   '/provadia_invest_door.js',
   '/crew_room.html',
+  '/crew_university.html',
+  '/karpathy_loop_proof.html',
   '/rpg_comms.html',
+  '/js/solnik_offline_mind_v26.mjs',
+  '/js/solnik_offline_mind_v0_baseline.mjs',
+  '/js/provadia_blind_council_v26.mjs',
+  '/data/karpathy_loop_morning_proof_v26.json',
+  '/data/blind_council_proof_v26.json',
   '/js/provadia_crew_room_ui_v21.mjs',
   '/js/provadia_rpg_text_chat_v21.mjs',
   '/js/provadia_rpg_voice_webrtc_v21.mjs',
@@ -22,6 +29,8 @@ const SHELL_URLS = [
   '/my_home.html',
   '/passport.html',
   '/tools/index.html',
+  '/tools/solnik_microtool_shared_v19.mjs',
+  '/tools/contractor-bid-check.html',
   '/w13_social_universe.html',
   '/eye_of_eternity.html',
   '/globe_film.html',
@@ -68,15 +77,24 @@ const COMPUTER_URLS = [
   '/css/provadia_screens_v18.css',
   '/js/provadia_screens_nav_v18.mjs',
   '/js/provadia_citizen_arrangement_v18.mjs',
+  '/js/solnik_offline_mind_v26.mjs',
   '/icons/provadia-coin-512.png',
   '/icons/favicon-32.png',
   '/icons/apple-touch-icon-180.png',
   '/favicon.ico',
   '/computer/vendor/xterm.js',
   '/computer/vendor/xterm.css',
+  '/computer/vendor/convnet_mit.js',
+  '/computer/vendor/reinforce_rl_mit.js',
   '/computer/js/provadia_computer_vm_engine_v23.mjs',
   '/computer/js/provadia_computer_solnik_drawer_v23.mjs',
   '/computer/js/provadia_computer_exhibits_v24.mjs',
+  '/computer/js/provadia_computer_karpathy_exhibits_v26.mjs',
+  '/computer/js/provadia_llama2c_wasm_v26.mjs',
+  '/computer/assets/llama2c.wasm',
+  '/computer/assets/stories260K.bin',
+  '/computer/assets/tok512.bin',
+  '/computer/assets/micrograd_mit_reading.json',
   '/computer/assets/libv86.js',
   '/computer/assets/v86.wasm',
   '/computer/assets/seabios.bin',
@@ -93,9 +111,12 @@ const COMPUTER_MUTABLE_SHELL_URLS = new Set([
   '/css/provadia_screens_v18.css',
   '/js/provadia_screens_nav_v18.mjs',
   '/js/provadia_citizen_arrangement_v18.mjs',
+  '/js/solnik_offline_mind_v26.mjs',
   '/computer/js/provadia_computer_vm_engine_v23.mjs',
   '/computer/js/provadia_computer_solnik_drawer_v23.mjs',
   '/computer/js/provadia_computer_exhibits_v24.mjs',
+  '/computer/js/provadia_computer_karpathy_exhibits_v26.mjs',
+  '/computer/js/provadia_llama2c_wasm_v26.mjs',
 ]);
 
 async function warmComputerCache() {

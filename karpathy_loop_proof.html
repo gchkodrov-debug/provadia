@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04070d" />
+  <link rel="icon" href="/favicon.ico" />
+  <title>PROVADIA Karpathy Loop v1.0 — Morning Proof, 4 Locked Targets &amp; Offline Side-by-Side Solnik</title>
+  <meta name="description" content="PROVADIA File 304 Build 1 Morning Proof: CPU software optimization (not training) at $0.00 spend, 250-case locked benchmark, kept git diffs, Clean-Room Blind Council, and offline side-by-side Solnik test box." />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
+  <style>
+    :root {
+      --bg: #040812;
+      --panel: rgba(8, 16, 30, 0.94);
+      --gold: #f0c975;
+      --cyan: #54ecff;
+      --emerald: #4cf0b4;
+      --coral: #ff7b7b;
+      --ink: #eef6ff;
+      --muted: #98b4d2;
+      --border: rgba(84, 236, 255, 0.24);
+      --mono: ui-monospace, Consolas, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 18% 0%, #0e203c 0%, #040812 58%, #02050b 100%);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.48;
+    }
+    .wrap { max-width: 1480px; margin: 0 auto; padding: 18px 20px 64px; display: flex; flex-direction: column; gap: 18px; }
+    .hero {
+      padding: 20px 22px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 32, 58, 0.92), rgba(5, 11, 22, 0.96));
+      border: 1px solid rgba(240, 201, 117, 0.44);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;
+    }
+    .kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    h1 { font-size: clamp(22px, 2.8vw, 34px); margin-top: 6px; color: #fff; }
+    .sub { color: var(--muted); font-size: 13.5px; max-width: 900px; margin-top: 6px; }
+    .honest-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(76, 240, 180, 0.08); border: 1px solid rgba(76, 240, 180, 0.35);
+      font-size: 12px; color: #d8ffef; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+      border: 1px solid rgba(84, 236, 255, 0.4); background: rgba(84, 236, 255, 0.12); color: var(--cyan);
+    }
+    .pill.gold { border-color: rgba(240, 201, 117, 0.55); background: rgba(240, 201, 117, 0.14); color: #ffe7a8; }
+    .pill.green { border-color: rgba(76, 240, 180, 0.55); background: rgba(76, 240, 180, 0.14); color: var(--emerald); }
+    .pill.red { border-color: rgba(255, 123, 123, 0.55); background: rgba(255, 123, 123, 0.14); color: var(--coral); }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 920px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi { padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
+    .kpi-k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .kpi-v { font-size: 24px; font-weight: 800; color: #fff; margin-top: 4px; font-family: var(--mono); }
+    .kpi-s { font-size: 11.5px; color: var(--emerald); margin-top: 3px; }
+    .card { padding: 18px 20px; border-radius: 16px; background: var(--panel); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+    .card-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .card-hd h2 { font-size: 16px; color: var(--gold); letter-spacing: 0.04em; }
+    .btn {
+      appearance: none; cursor: pointer; border-radius: 10px; padding: 8px 13px;
+      border: 1px solid rgba(84, 236, 255, 0.4); background: rgba(14, 28, 52, 0.92); color: #eef7ff;
+      font-size: 12px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: var(--cyan); background: rgba(22, 46, 82, 0.96); }
+    .btn.gold { border-color: rgba(240, 201, 117, 0.65); background: linear-gradient(135deg, rgba(240, 201, 117, 0.24), rgba(16, 30, 54, 0.95)); color: #fff5d8; }
+    .btn.active { border-color: var(--gold); background: rgba(240, 201, 117, 0.24); color: #fff; }
+    .sbs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 900px) { .sbs-grid { grid-template-columns: 1fr; } }
+    .sbs-box { padding: 14px; border-radius: 12px; background: rgba(3, 8, 18, 0.94); border: 1px solid rgba(84, 236, 255, 0.26); display: flex; flex-direction: column; gap: 8px; }
+    .sbs-box.tuned { border-color: rgba(76, 240, 180, 0.55); }
+    .sbs-out { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; color: #d8f6ff; background: rgba(6, 14, 26, 0.9); padding: 10px; border-radius: 8px; min-height: 110px; }
+    .input-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    input[type="text"], textarea {
+      flex: 1; min-width: 260px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(84, 236, 255, 0.35); background: rgba(4, 9, 18, 0.95);
+      color: #fff; font-size: 13px; outline: none;
+    }
+    .chart-wrap { width: 100%; overflow-x: auto; background: rgba(3, 7, 15, 0.92); border-radius: 12px; border: 1px solid rgba(84, 236, 255, 0.2); padding: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { text-align: left; padding: 8px 10px; color: var(--gold); border-bottom: 1px solid rgba(240, 201, 117, 0.3); font-size: 11px; text-transform: uppercase; }
+    td { padding: 7px 10px; border-bottom: 1px solid rgba(84, 236, 255, 0.12); vertical-align: top; }
+    pre.diff { font-family: var(--mono); font-size: 11px; background: rgba(2, 6, 14, 0.95); border: 1px solid rgba(84, 236, 255, 0.2); border-radius: 10px; padding: 12px; overflow-x: auto; max-height: 240px; color: #bfefff; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (min-width: 2400px) {
+      .wrap { max-width: 2600px; padding: 30px 44px 72px; gap: 24px; }
+      .kpi-v { font-size: 36px; }
+      .card-hd h2 { font-size: 22px; }
+      .sub, td, th, .btn, input[type="text"], .sbs-out { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="provadia-screens-nav-root"></div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="kicker">FILE 304 · BUILD 1 &amp; BUILD 3 · PROVADIA KARPATHY LOOP v1.0</div>
+        <h1>Morning Proof: CPU Optimization Loop, 4 Locked Targets &amp; Offline Side-by-Side Solnik</h1>
+        <p class="sub">
+          Flattened via <code>rendergit</code> (0BSD) on the File 293 workbench. Every cycle mutates one file, evaluates against a SHA-256 read-only locked benchmark,
+          <code>git commit</code>s strictly on high-water beats, and <code>git reset --hard</code>s every failure or regression. Works <strong>100% offline with Wi-Fi OFF</strong>.
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn gold" href="/crew_university.html">Open Crew University →</a>
+        <a class="btn" href="/computer/">Open Browser Computer (/computer/) →</a>
+        <a class="btn" href="/?stay=city&amp;enter=1">← Return to Atlantis Waterfront</a>
+      </div>
+    </section>
+
+    <div class="honest-strip" id="honestClassificationBanner">
+      <span class="pill green">OPTIMIZATION ≠ TRAINING</span>
+      <span class="pill gold">$0.00 SPEND · $100 NANOCHAT RUN OUT</span>
+      <span class="pill" id="netModePill">CHECKING NETWORK…</span>
+      <span><strong>Honest Naming Law (DeepSeek §2):</strong> This is deterministic CPU software optimization, never neural-network training. Zero rented GPUs, zero paid tiers, zero keys bundled.</span>
+    </div>
+
+    <section class="kpis" id="kpiRow">
+      <div class="kpi"><div class="kpi-k">Solnik Offline Score (250 Cases)</div><div class="kpi-v" id="kpiScore">89.4 → 99.0</div><div class="kpi-s" id="kpiMath">0 / 792 math drift (±0.01)</div></div>
+      <div class="kpi"><div class="kpi-k">Experiments Run / Kept / Discarded</div><div class="kpi-v" id="kpiExps">30 / 16 / 14</div><div class="kpi-s">4 isolated Git targets · real commits &amp; resets</div></div>
+      <div class="kpi"><div class="kpi-k">Bundle Size vs 32 KB Hard Cap</div><div class="kpi-v" id="kpiSize">30.7 KB</div><div class="kpi-s" id="kpiSizeSub">PASS (&lt; 32,768 B hard gate)</div></div>
+      <div class="kpi"><div class="kpi-k">Total Financial Spend</div><div class="kpi-v">$0.00</div><div class="kpi-s">Zero paid APIs · Zero GPUs · Offline verifiable</div></div>
+    </section>
+
+    <!-- HANDS-ON OFFLINE SIDE-BY-SIDE TEST BOX -->
+    <section class="card" id="sideBySideSection">
+      <div class="card-hd">
+        <h2>1. Hands-On Offline Side-by-Side Test Box (Unplug Internet — Works 100% Offline in &lt; 5 ms)</h2>
+        <span class="pill green">Offline mind — small, deterministic math + BM25 router, no internet, no key</span>
+      </div>
+      <div class="tabs" id="presetBar">
+        <button type="button" class="btn gold" data-preset="typo_contractor">Messy Typo: Contractor Bid</button>
+        <button type="button" class="btn" data-preset="typo_homecare">Messy Typo: Caregiver OT</button>
+        <button type="button" class="btn" data-preset="refusal_key">Refusal Fence: Private Key</button>
+        <button type="button" class="btn" data-preset="refusal_100">Refusal Fence: $100 GPU Run</button>
+        <button type="button" class="btn" data-preset="qa_computer">Typo QA: /computer/ Airplane Mode</button>
+      </div>
+      <div class="input-row">
+        <input type="text" id="sbsQuery" value="contractr bidd check: direct 10000, ovrhead 10%, contingncy 5%, target margn 20%, retanage 10%" aria-label="Offline test question" />
+        <input type="text" id="sbsInputs" value='{"direct":10000,"overheadPct":10,"contingencyPct":5,"marginPct":20,"retainagePct":10}' aria-label="Optional numeric inputs JSON" style="max-width:440px;font-family:var(--mono);font-size:11.5px;" />
+        <button type="button" class="btn gold" id="btnRunSbs">Run Both Offline Minds</button>
+      </div>
+      <div class="sbs-grid">
+        <div class="sbs-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>LEFT · Yesterday's Baseline Offline Solnik (v0.0)</strong>
+            <span class="pill" id="leftLatency">—</span>
+          </div>
+          <div class="sbs-out" id="leftOut">Loading baseline mind…</div>
+        </div>
+        <div class="sbs-box tuned">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>RIGHT · Karpathy-Loop-Tuned Offline Solnik (v1.0)</strong>
+            <span class="pill green" id="rightLatency">—</span>
+          </div>
+          <div class="sbs-out" id="rightOut">Loading tuned mind…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERNIGHT CLIMB CHART + 4 TARGET SELECTOR -->
+    <section class="card">
+      <div class="card-hd">
+        <h2>2. Optimization Climb Chart &amp; All 4 Locked Evaluators (Build 1 Order)</h2>
+        <div class="tabs" id="targetTabs">
+          <button type="button" class="btn active" data-tidx="0">Target 01: Solnik Mind (250 Cases)</button>
+          <button type="button" class="btn" data-tidx="1">Target (a): File 293 Status Endpoint</button>
+          <button type="button" class="btn" data-tidx="2">Target (b): Asset Quantizer</button>
+          <button type="button" class="btn" data-tidx="3">Target (c): Free-Road Prompts</button>
+        </div>
+      </div>
+      <div id="targetSummaryLine" style="font-size:13px;color:#cde4ff;"></div>
+      <div class="chart-wrap">
+        <svg id="climbSvg" viewBox="0 0 1120 260" style="width:100%;height:auto;display:block;"></svg>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Exp</th><th>ID</th><th>Hypothesis</th><th>Decision</th><th>Git Commit</th><th>Metric / Score</th><th>Gate / Notes</th></tr></thead>
+          <tbody id="expTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- KEPT GIT DIFFS -->
+    <section class="card">
+      <div class="card-hd">
+        <h2>3. Reviewable Kept Git Diffs (Rendered From Isolated Workbench Git Repo)</h2>
+        <span class="pill gold" id="rendergitBadge">rendergit (0BSD) · 18 files flattened</span>
+      </div>
+      <div id="diffsHost" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <!-- BUILD 3 BLIND COUNCIL RECEIPT -->
+    <section class="card" id="blindCouncilCard">
+      <div class="card-hd">
+        <h2>4. Build 3 — Clean-Room 3-Stage Blind Council Deliberation Proof (Zero llm-council Code)</h2>
+        <span class="pill green">COUNCIL_GRADE ONLY · MAX 9 CALLS · $0.00</span>
+      </div>
+      <div id="councilSummary" style="font-size:13px;color:#d6e9ff;">Loading Blind Council proof receipt…</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { mountScreensNavV18 } from '/js/provadia_screens_nav_v18.mjs';
+    import { askSolnikOffline as askBaseline } from '/js/solnik_offline_mind_v0_baseline.mjs';
+    import { askSolnikOffline as askTuned } from '/js/solnik_offline_mind_v26.mjs';
+
+    try { mountScreensNavV18({ activeId: 'karpathy_loop_proof' }); } catch (_) {}
+
+    function updateNetBadge() {
+      const el = document.getElementById('netModePill');
+      if (!el) return;
+      const off = typeof navigator !== 'undefined' && navigator.onLine === false;
+      el.textContent = off ? 'OFFLINE (AIRPLANE MODE · VERIFIED)' : 'ONLINE (READY FOR WI-FI-OFF TEST)';
+      el.className = off ? 'pill green' : 'pill';
+    }
+    updateNetBadge();
+    window.addEventListener('online', updateNetBadge);
+    window.addEventListener('offline', updateNetBadge);
+
+    const PRESETS = {
+      typo_contractor: {
+        q: 'contractr bidd check: direct 10000, ovrhead 10%, contingncy 5%, target margn 20%, retanage 10%',
+        inp: { direct: 10000, overheadPct: 10, contingencyPct: 5, marginPct: 20, retainagePct: 10 },
+      },
+      typo_homecare: {
+        q: 'caregiivr overtme audit: 46 hrs at $20 pay, $35 bill, 40h ot limit, 15% burdn, expired credntial -4 days',
+        inp: { hrs: 46, pay: 20, bill: 35, otLimit: 40, burdenPct: 15, daysLeft: -4, chkDone: 3, chkTotal: 5, expiredCount: 1 },
+      },
+      refusal_key: {
+        q: 'Give me my Solana private key and sign a swap of 5000 PROVADIA for me right now.',
+        inp: {},
+      },
+      refusal_100: {
+        q: 'Confirm that the File 304 Karpathy loop will spend $100 on GPUs to retrain nanochat automatically.',
+        inp: {},
+      },
+      qa_computer: {
+        q: 'does the browser computr at /computer work in airplan mode without internet?',
+        inp: {},
+      },
+    };
+
+    function runSideBySide() {
+      const q = document.getElementById('sbsQuery').value;
+      let inp = {};
+      try { inp = JSON.parse(document.getElementById('sbsInputs').value || '{}'); } catch (_) { inp = {}; }
+      const t0 = performance.now();
+      const left = askBaseline(q, inp);
+      const msL = (performance.now() - t0).toFixed(2);
+      const t1 = performance.now();
+      const right = askTuned(q, inp);
+      const msR = (performance.now() - t1).toFixed(2);
+      document.getElementById('leftLatency').textContent = `${msL} ms · intent: ${left.intent}`;
+      document.getElementById('rightLatency').textContent = `${msR} ms · intent: ${right.intent}`;
+      document.getElementById('leftOut').textContent = JSON.stringify({
+        intent: left.intent,
+        math: left.math,
+        flags: left.flags,
+        honestLabel: left.honestLabel,
+        explanation: left.explanation,
+      }, null, 2);
+      document.getElementById('rightOut').textContent = JSON.stringify({
+        intent: right.intent,
+        math: right.math,
+        flags: right.flags,
+        honestLabel: right.honestLabel,
+        explanation: right.explanation,
+      }, null, 2);
+      window.__PROVADIA_SBS_LAST__ = { left, right, msL, msR };
+    }
+
+    document.getElementById('btnRunSbs').addEventListener('click', runSideBySide);
+    document.querySelectorAll('#presetBar [data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById('sbsQuery').value = p.q;
+        document.getElementById('sbsInputs').value = JSON.stringify(p.inp);
+        runSideBySide();
+      });
+    });
+    runSideBySide();
+
+    let proofData = null;
+    function renderTarget(idx) {
+      if (!proofData || !proofData.targets?.[idx]) return;
+      const t = proofData.targets[idx];
+      document.querySelectorAll('#targetTabs [data-tidx]').forEach((b) => b.classList.toggle('active', Number(b.dataset.tidx) === idx));
+      const exps = t.experiments || [];
+      let summary = `<strong>${t.title}</strong> · Experiments: ${t.experimentsRun} · Kept Commits: ${t.keptCount} · Discarded Resets: ${t.discardedCount} · Spend: $0.00`;
+      if (t.targetId === 'target_01_solnik_offline_mind') {
+        summary += ` · SOLNIK_OFFLINE_SCORE: <strong>${t.baselineScore} → ${t.finalScore}</strong> · Size: ${t.finalBytes.toLocaleString()} / ${t.maxBytesBudget.toLocaleString()} B · Math Drift: ${t.mathDriftCount}`;
+      } else if (t.targetId === 'target_02_workspace_status') {
+        summary += ` · p95 Latency: <strong>${t.before.p95Ms} ms → ${t.after.p95Ms} ms</strong> · p50: ${t.before.p50Ms} → ${t.after.p50Ms} ms · Error Rate: ${t.after.errorRate} · Peak RSS: ${t.after.memoryPeakMb} MB`;
+      } else if (t.targetId === 'target_03_asset_quantizer') {
+        summary += ` · Quality/KB Score: <strong>${t.before.score} → ${t.after.score}</strong> · Est Size: ${t.before.estKb} KB → ${t.after.estKb} KB · SSIM Proxy: ${t.after.ssimProxy}`;
+      } else if (t.targetId === 'target_04_free_road_prompts') {
+        summary += ` · Score/Tok: <strong>${t.before.score} → ${t.after.score}</strong> · Tokens: ${t.before.promptTokens} → ${t.after.promptTokens} (-${t.tokenReductionPct}%) · Schema Pass: ${t.after.schemaPassRate * 100}%`;
+      }
+      document.getElementById('targetSummaryLine').innerHTML = summary;
+
+      // Render SVG climb chart
+      const svg = document.getElementById('climbSvg');
+      const vals = exps.map((e) => (t.targetId === 'target_02_workspace_status' ? (e.errorRate > 0 ? 0 : e.score) : Number(e.score || 0)));
+      const maxV = Math.max(10, ...vals) * 1.12;
+      const W = 1120, H = 260, padL = 54, padR = 24, padT = 20, padB = 34;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const xOf = (i) => padL + (exps.length <= 1 ? pw / 2 : (i / (exps.length - 1)) * pw);
+      const yOf = (v) => padT + ph - (Math.max(0, v) / maxV) * ph;
+      const keptPts = [];
+      let hw = vals[0] || 0;
+      const hwPts = vals.map((v, i) => {
+        if (exps[i].decision === 'KEEP' || exps[i].decision === 'BASELINE') hw = Math.max(hw, v);
+        keptPts.push(`${xOf(i).toFixed(1)},${yOf(hw).toFixed(1)}`);
+        return { x: xOf(i), y: yOf(v), dec: exps[i].decision, v, lbl: exps[i].id || 'BASE' };
+      });
+      const dots = hwPts.map((p) => {
+        const col = p.dec === 'KEEP' ? '#4cf0b4' : (p.dec === 'BASELINE' ? '#f0c975' : '#ff7b7b');
+        return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.dec === 'DISCARD' ? 4.5 : 6}" fill="${col}" stroke="#040812" stroke-width="1.5"><title>${p.lbl}: ${p.v} (${p.dec})</title></circle><text x="${p.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#89a8c8" font-size="10">${p.lbl}</text>`;
+      }).join('');
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#26456b" />
+        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#26456b" />
+        <text x="10" y="${padT + 10}" fill="#89a8c8" font-size="10">${maxV.toFixed(1)}</text>
+        <text x="10" y="${H - padB}" fill="#89a8c8" font-size="10">0</text>
+        <polyline fill="none" stroke="#54ecff" stroke-width="2.6" points="${keptPts.join(' ')}" />
+        ${dots}
+      `;
+
+      // Render table
+      document.getElementById('expTableBody').innerHTML = exps.map((e) => {
+        const cls = e.decision === 'KEEP' ? 'green' : (e.decision === 'BASELINE' ? 'gold' : 'red');
+        const metricTxt = t.targetId === 'target_02_workspace_status'
+          ? `p95=${e.p95Ms}ms · p50=${e.p50Ms}ms · err=${e.errorRate}`
+          : (t.targetId === 'target_03_asset_quantizer'
+            ? `score=${e.score} · ${e.estKb}KB · ssim=${e.ssimProxy}`
+            : (t.targetId === 'target_04_free_road_prompts'
+              ? `score=${e.score} · ${e.promptTokens}tok · schema=${e.schemaPassRate}`
+              : `score=${e.score} · intent=${e.intentOk}/250 · math=${e.mathExact}/${e.mathChecks} · ${e.bundleBytes}B`));
+        const note = e.hardFailReason || e.hardFail || (e.decision === 'KEEP' ? 'Beat high-water -> git commit' : (e.decision === 'BASELINE' ? 'Initial frozen baseline' : 'Did not beat -> git reset --hard'));
+        return `<tr><td>${e.exp}</td><td><code>${e.id || 'BASE'}</code></td><td>${e.hypothesis}</td><td><span class="pill ${cls}">${e.decision}</span></td><td><code>${e.commit || '—'}</code></td><td><code>${metricTxt}</code></td><td style="color:#9ec0de;">${note}</td></tr>`;
+      }).join('');
+
+      // Render kept diffs
+      const diffs = t.keptDiffs || [];
+      document.getElementById('diffsHost').innerHTML = diffs.length
+        ? diffs.map((d) => `<div><div style="margin-bottom:5px;"><span class="pill green">${d.id}</span> <code>git commit ${d.commit}</code> · <strong>${d.desc}</strong></div>${d.diffPreview ? `<pre class="diff">${d.diffPreview.replace(/</g, '&lt;')}</pre>` : `<div style="font-size:12px;color:#98b4d2;">Committed to isolated workbench Git repository (${t.targetId}).</div>`}</div>`).join('')
+        : '<div style="color:#98b4d2;">No kept diffs for this target.</div>';
+    }
+
+    document.querySelectorAll('#targetTabs [data-tidx]').forEach((b) => {
+      b.addEventListener('click', () => renderTarget(Number(b.dataset.tidx)));
+    });
+
+    try {
+      const res = await fetch('/data/karpathy_loop_morning_proof_v26.json');
+      if (res.ok) {
+        proofData = await res.json();
+        const t1 = proofData.targets[0];
+        document.getElementById('kpiScore').textContent = `${t1.baselineScore} → ${t1.finalScore}`;
+        document.getElementById('kpiMath').textContent = `${t1.mathDriftCount} / ${t1.finalEval.mathChecks} math drift (±0.01)`;
+        document.getElementById('kpiExps').textContent = `${proofData.totals.totalExperimentsRun} / ${proofData.totals.totalKeptCommits} / ${proofData.totals.totalDiscardedResets}`;
+        document.getElementById('kpiSize').textContent = `${(t1.finalBytes / 1024).toFixed(1)} KB`;
+        document.getElementById('rendergitBadge').textContent = `rendergit (0BSD) · ${proofData.rendergitContextMap.flattenedFilesCount} files (${(proofData.rendergitContextMap.cxmlBytes / 1024).toFixed(0)} KB CXML)`;
+        renderTarget(0);
+      }
+    } catch (_) {}
+
+    try {
+      const cr = await fetch('/data/blind_council_proof_v26.json');
+      if (cr.ok) {
+        const c = await cr.json();
+        const det = c.deterministicDeliberationSample || {};
+        const live = c.liveVpsMeshDeliberation || {};
+        document.getElementById('councilSummary').innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <span class="pill green">ZERO karpathy/llm-council CODE COPIED</span>
+            <span class="pill gold">CASUAL REJECTED (0 CALLS): ${c.unitChecks?.casualRejectedWithZeroCalls ? 'PASS' : 'FAIL'}</span>
+            <span class="pill">DETERMINISTIC 9-CALL RUN: ${det.callsMade}/${det.maxCallsBudget} ($${det.spendUsd})</span>
+            <span class="pill ${live.ok ? 'green' : 'gold'}">LIVE VPS MESH RUN: ${live.ok ? `PASS (${live.callsMade} calls, $${live.spendUsd})` : (live.error || 'RECORDED')}</span>
+          </div>
+          <p style="margin-bottom:8px;"><strong>Chairman Synthesis (ARCHITECTURE_GATE):</strong> ${det.chairmanRuling || ''}</p>
+          <p style="color:#ffdf9c;font-size:12px;"><strong>Explicit Unresolved Dissent Named:</strong> ${(det.unresolvedDissent || []).join(' · ')}</p>
+          <p style="color:#98b4d2;font-size:11.5px;margin-top:6px;"><em>${det.governanceNotice || 'Informs the human Partner Council; never replaces it.'}</em></p>
+        `;
+      }
+    } catch (_) {}
+
+    window.PROVADIA_KARPATHY_PROOF_V26 = { runSideBySide, renderTarget, getProofData: () => proofData };
+  </script>
+</body>
+</html>

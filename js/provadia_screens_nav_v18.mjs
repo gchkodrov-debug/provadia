@@ -56,9 +56,18 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
   {
     id: 'computer',
     shortLabel: 'Computer',
-    title: 'PROVADIA Browser Computer · Sovereign In-Tab Linux (v86 Wasm · Offline)',
-    holds: 'Real Alpine x86 Linux · Python 3 · Offline Solnik · IndexedDB Persistence · Zero Server Compute',
+    title: 'PROVADIA Browser Computer · Sovereign In-Tab Linux & Karpathy Offline Labs',
+    holds: 'Real Alpine x86 Linux · Python 3 · ConvNetJS · ReinforceJS · llama2.c WASM · micrograd · Offline',
     href: '/computer/',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'crew_university',
+    shortLabel: 'Crew University',
+    title: 'PROVADIA Crew University · Zero-to-Hero, LLM101n Syllabus & Chain 777111 Academy',
+    holds: 'Citizen AI Literacy ($0 Passport Seal) · Honest LLM101n Map · Clean-Room Crypto · reader3 · makemore · Archive TF-IDF',
+    href: '/crew_university.html',
     tier: 'CITIZEN',
     group: 'CITIZEN',
   },
@@ -163,6 +172,15 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     group: 'BUILDER',
   },
   {
+    id: 'karpathy_loop_proof',
+    shortLabel: 'Karpathy Loop Proof',
+    title: 'File 304 · PROVADIA Karpathy Loop v1.0 & Clean-Room Blind Council Proof',
+    holds: '30 Git Experiments · 89.41→99.01 Offline Score · Kept Diffs · Wi-Fi-OFF Test Box · Blind Council · $0.00',
+    href: '/karpathy_loop_proof.html',
+    tier: 'BUILDER',
+    group: 'BUILDER',
+  },
+  {
     id: 'contracts22',
     shortLabel: '22 Contracts',
     title: 'Chain 777111 · All 22 Contracts + Gasless Proof-of-Craft',
@@ -236,6 +254,8 @@ export function detectCurrentScreen(pathname = null) {
   const hash = typeof window !== 'undefined' ? String(window.location.hash || '').toLowerCase() : '';
   const find = (id) => PROVADIA_SCREENS_V18.find((s) => s.id === id) || PROVADIA_SCREENS_V18[0];
   if (path.includes('/computer') || path.endsWith('computer.html')) return find('computer');
+  if (path.includes('crew_university')) return find('crew_university');
+  if (path.includes('karpathy_loop_proof')) return find('karpathy_loop_proof');
   if (path.includes('crew_room')) return find('crew_room');
   if (path.includes('rpg_comms')) return find('rpg_comms');
   if (path.includes('/mint')) return find('living_mint');

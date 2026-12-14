@@ -284,12 +284,21 @@ export function mountFile322ExhibitsV24(hostEl) {
   }
   renderCircuit();
 
+  // Mount File 304 Build 4 Karpathy Shelf Exhibits (convnetjs, reinforcejs DP/TD/DQN, llama2c.wasm, micrograd)
+  import('/computer/js/provadia_computer_karpathy_exhibits_v26.mjs')
+    .then((m) => m && typeof m.mountKarpathyComputerExhibitsV26 === 'function' && m.mountKarpathyComputerExhibitsV26(hostEl))
+    .catch(() => null);
+
   const api = {
-    exhibitsCount: 3,
+    exhibitsCount: 7,
     listExhibits: () => [
       { slot: 1, id: 'file322_whisper_voice', status: 'CONSENT_GATED_AWAITING_75MB_WASM_MODEL', offlineReady: false },
       { slot: 2, id: 'file322_tiny_offline_classifier', status: 'LIVE_OFFLINE_CLIENT_SIDE', offlineReady: true },
       { slot: 3, id: 'file322_circuit_attribution_graph', status: 'LIVE_OFFLINE_CLIENT_SIDE', offlineReady: true },
+      { slot: 4, id: 'file304_convnetjs_mit_trainer', status: 'LIVE_OFFLINE_CLIENT_SIDE', offlineReady: true },
+      { slot: 5, id: 'file304_reinforcejs_mit_dp_td_dqn_only', status: 'LIVE_OFFLINE_CLIENT_SIDE_NO_ACTOR_CRITIC', offlineReady: true },
+      { slot: 6, id: 'file304_llama2c_wasm_mit_token_inspector', status: 'LIVE_OFFLINE_CLIENT_SIDE', offlineReady: true },
+      { slot: 7, id: 'file304_micrograd_mit_reading_artifact', status: 'LIVE_OFFLINE_CLIENT_SIDE', offlineReady: true },
     ],
     classifySampleDigit: (d) => {
       const idx = Math.max(0, Math.min(9, Number(d) || 0));
