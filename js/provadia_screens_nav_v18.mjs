@@ -515,8 +515,8 @@ export function mountScreensNavV18(opts = {}) {
     document.body.insertBefore(nav, document.body.firstChild);
   }
 
-  // Auto-initialize Citizen Arrangement Law across every organized Part B screen (never on landing)
-  if (!opts.disableArrangement) {
+  // Auto-initialize Citizen Arrangement Law across every organized Part B screen (skip on offline/sandboxed /computer room so Airplane Mode stays 100% zero-network)
+  if (!opts.disableArrangement && current.id !== 'computer' && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
     try {
       initCitizenArrangementV18({ screenId: current.id });
     } catch (_) {}
