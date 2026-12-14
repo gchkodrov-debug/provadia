@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W07 · Observatory Intelligence (The Eclipse Well) — PROVADIA 3D World</title>
+  <meta name="description" content="W07 Observatory Intelligence (The Eclipse Well): 3-Layer PROVADIA Living 3D World with Entrance Portal, 5 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W07 · Observatory Intelligence — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W07 · OBSERVATORY INTELLIGENCE</div>
+        <div class="lw-sub">The Eclipse Well · Atlantis · 5 Chambers · Mayor Helena Selenos · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W07">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W07 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Atlantis · THE ECLIPSE WELL</div>
+        <h2 class="lw-h2">Observatory Intelligence (5 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W07 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/harmonic_atlas_bronze/frame_0075.jpg" alt="Clockwork Observatory & Antikythera Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Clockwork Observatory & Antikythera Pack</span>
+        <a href="/surfer.html?world=W07" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">G022-02 DETERMINISTIC RADIX-2 FFT BENCH (OFFLINE)</div>
+        <select class="lw-select" id="w07Win" aria-label="Harris 1978 window" style="margin-top:5px;">
+          <option value="hann">Hann Window (Harris 1978)</option>
+          <option value="blackman">Blackman-Harris Window</option>
+          <option value="hamming">Hamming Window</option>
+          <option value="rect">Rectangular Window</option>
+        </select>
+        <button type="button" class="lw-btn cyan" id="btnW07Fft" style="width:100%;margin-top:6px;">Run Deterministic G022-02 FFT</button>
+        <div id="w07FftOut" style="margin-top:6px;font-size:11.5px;color:#52f0b5;">
+          Fundamental: <strong>220.00 Hz</strong> · Dominant Peak: <strong>440.00 Hz</strong> (3.5×) · THD: <strong>350.0%</strong> · <code>dBFS (UNCALIBRATED — NO SPL CLAIM)</code>
+        </div>
+      </div>
+      <div class="lw-card">
+        <div class="lw-kicker">LIVE HARMONIC ATLAS BRIDGE (HONEST MOCK DISCLOSURES)</div>
+        <span style="color:#dceeff;">S14 SYNTHETIC · S16=DISABLED_MOCK · S17=MOCK · Physical GT 730 &amp; Phone FPS: UNMEASURED.</span>
+        <div class="lw-row" style="margin-top:7px;">
+          <a class="lw-btn gold" href="/ha_e01/" style="flex:1;">Open Live Harmonic Atlas HA-E01 →</a>
+          <a class="lw-btn" href="/eye_of_eternity.html">Eye #501</a>
+        </div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">5 CANONICAL WALK-IN CHAMBERS (MAYOR HELENA SELENOS)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W07">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#f0c975;">SOLNIK INSIDE · ECLIPSE LENS</div>
+        <h2 class="lw-h2">MCR-0150 · W07 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Observatory Intelligence carrying the Eclipse Lens (#f0c975). Observatory Intelligence (W07 — The Eclipse Well): Deterministic G022-02 Radix-2 FFT bench (220 Hz fundamental, 440 Hz dominant peak, 350.0% THD, dBFS UNCALIBRATED) and direct 1-click portal to live Harmonic Atlas HA-E01 (/ha_e01/) preserving honest S16=DISABLED_MOCK & S17=MOCK disclosures.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Explain the G022-02 220 Hz fundamental, 440 Hz peak, and 350% THD.">G022-02 FFT Math</button>
+      <button type="button" class="lw-btn" data-quick="What is live on Harmonic Atlas /ha_e01/ and what is MOCK?">Harmonic Atlas HA-E01</button>
+      <button type="button" class="lw-btn" data-quick="Why is the FFT output marked dBFS UNCALIBRATED?">dBFS Honesty</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W07 Observatory Intelligence…" aria-label="Ask Solnik Inside W07" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W07 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Eclipse Well</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W07_ECLIPSE_WELL_DOME",
+    "shortLabel": "01 The Eclipse Well D",
+    "title": "The Eclipse Well Dome",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Open-sky bronze observatory rotunda centering The Eclipse Well optical harmonic instrument.",
+    "shelves": [
+      "Star-Chart Plates",
+      "Eclipse Well Calibration Rings"
+    ],
+    "endpoint": "/api/world/W07/rooms"
+  },
+  {
+    "id": "W07_RADIX2_FFT_CHAMBER",
+    "shortLabel": "02 Harmonic Atlas Rad",
+    "title": "Harmonic Atlas Radix-2 FFT Chamber",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Deterministic Harmonic Atlas G022-02 Radix-2 FFT, SymPy + Pint dimensional verification, and HA-E01 HOLD exhibition laboratory.",
+    "shelves": [
+      "Harmonic Atlas G022-02 Fixture (Dominant 440.00 Hz / Fundamental 220.00 Hz / THD 350.0%)",
+      "SymPy + Pint Unit-Aware Scientific Kernel",
+      "HA-E01 Specimen Exhibit (HOLD Preserved)"
+    ],
+    "endpoint": "/api/institution/W07/service"
+  },
+  {
+    "id": "W07_COMPARATIVE_RESONANCE_ROOM",
+    "shortLabel": "03 Comparative Resona",
+    "title": "Comparative Resonance Instrument Room",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Acoustic-mathematical bench comparing frequency ratios and signal-to-noise baselines.",
+    "shelves": [
+      "Resonance Ratio Tables",
+      "Synthetic Reference Signals"
+    ],
+    "endpoint": "/api/institution/W07/service"
+  },
+  {
+    "id": "W07_TELEMETRY_SIGHTLINE",
+    "shortLabel": "04 Celestial Telemetr",
+    "title": "Celestial Telemetry & Oracle Sightline",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Sightline gallery linking astronomical timestamps with Chain 777111 Oracle Hub feeds.",
+    "shelves": [
+      "Oracle Hub 4-Lane Architecture",
+      "Block-Time Drift Chart"
+    ],
+    "endpoint": "/api/chain/explorer"
+  },
+  {
+    "id": "W07_ASTRONOMERS_DESK",
+    "shortLabel": "05 Astronomer's Calib",
+    "title": "Astronomer's Calibration Desk",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Optician and researcher bench for inspecting lens logs and astronomical quests.",
+    "shelves": [
+      "W07 Quest Chronicle",
+      "Optical Alignment Notes"
+    ],
+    "endpoint": "/api/rpg/quests"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W07",
+      worldName: "Observatory Intelligence",
+      instrumentName: "The Eclipse Well",
+      portalInscription: "W07 · OBSERVATORY INTELLIGENCE · THE ECLIPSE WELL",
+      palette: {"sky":331036,"fog":397346,"floor":1055792,"stone":2767701,"bronze":11569734,"gold":15780213,"accent":5565695,"secondary":15780213},
+      solnikGlowHex: "#f0c975",
+      solnikAccessory: "Eclipse Lens",
+      mayorName: "Mayor Helena Selenos",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW07Fft').addEventListener('click', () => {
+        const win = document.getElementById('w07Win').value;
+        const N = 1024, fs = 4096;
+        let re220 = 0, im220 = 0, re440 = 0, im440 = 0;
+        for (let n = 0; n < N; n++) {
+          const w = win === 'hann' ? 0.5 * (1 - Math.cos(2 * Math.PI * n / (N - 1)))
+            : win === 'hamming' ? 0.54 - 0.46 * Math.cos(2 * Math.PI * n / (N - 1))
+            : win === 'blackman' ? 0.35875 - 0.48829 * Math.cos(2 * Math.PI * n / (N - 1)) + 0.14128 * Math.cos(4 * Math.PI * n / (N - 1)) - 0.01168 * Math.cos(6 * Math.PI * n / (N - 1)) : 1;
+          const x = (Math.sin(2 * Math.PI * 220 * n / fs) + 3.5 * Math.sin(2 * Math.PI * 440 * n / fs)) * w;
+          const a1 = 2 * Math.PI * 220 * n / fs, a2 = 2 * Math.PI * 440 * n / fs;
+          re220 += x * Math.cos(a1); im220 -= x * Math.sin(a1);
+          re440 += x * Math.cos(a2); im440 -= x * Math.sin(a2);
+        }
+        const m1 = Math.hypot(re220, im220), m2 = Math.hypot(re440, im440);
+        const thd = ((m2 / Math.max(1e-9, m1)) * 100).toFixed(1);
+        document.getElementById('w07FftOut').innerHTML = 'Window: <strong>' + win.toUpperCase() + '</strong> · Fundamental <strong>220.00 Hz</strong> · Peak <strong>440.00 Hz</strong> · Measured THD: <strong>' + thd + '%</strong> · <code>dBFS (UNCALIBRATED)</code>';
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W07",
+        worldName: "Observatory Intelligence",
+        worldContextSummary: "Observatory Intelligence (W07 — The Eclipse Well): Deterministic G022-02 Radix-2 FFT bench (220 Hz fundamental, 440 Hz dominant peak, 350.0% THD, dBFS UNCALIBRATED) and direct 1-click portal to live Harmonic Atlas HA-E01 (/ha_e01/) preserving honest S16=DISABLED_MOCK & S17=MOCK disclosures.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

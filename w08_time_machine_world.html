@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W08 · Time Machine (The Returning Fault) — PROVADIA 3D World</title>
+  <meta name="description" content="W08 Time Machine (The Returning Fault): 3-Layer PROVADIA Living 3D World with Entrance Portal, 5 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W08 · Time Machine — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W08 · TIME MACHINE</div>
+        <div class="lw-sub">The Returning Fault · Solnitsata · 5 Chambers · Mayor Kaloyan Provadiev · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W08">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W08 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Solnitsata · THE RETURNING FAULT</div>
+        <h2 class="lw-h2">Time Machine (5 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W08 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/ancient_time_vault/frame_0075.jpg" alt="Ripley Scroll & Solnitsata Chronology Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Ripley Scroll & Solnitsata Chronology Pack</span>
+        <a href="/surfer.html?world=W08" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">STRICT 3-CHAMBER EPISTEMIC SEPARATION WALL</div>
+        <div class="lw-row" style="margin-top:5px;">
+          <button type="button" class="lw-btn mint" id="btnW08Sol">A: Solnitsata [EVIDENCE]</button>
+          <button type="button" class="lw-btn gold" id="btnW08Var">B: Varna I [EVIDENCE]</button>
+          <button type="button" class="lw-btn cyan" id="btnW08Atl">C: Atlantis [LEGEND_FICTION]</button>
+        </div>
+        <div id="w08ChamberOut" style="margin-top:6px;color:#dceeff;">
+          <strong>[EVIDENCE — CHAMBER A]</strong> Provadia–Solnitsata (~5600 BCE, NAIM-BAS excavations): Europe's oldest prehistoric salt-production center and fortified stone tell. Never blended with Atlantis fiction.<br/>
+          <strong>[EVIDENCE — CHAMBER B]</strong> Varna I Chalcolithic Necropolis (~4600–4350 BCE): separate era &amp; site (~1,000 yrs later).<br/>
+          <strong>[LEGEND_FICTION — CHAMBER C]</strong> Atlantis creative canon behind transparent divider — zero alien or pseudo-historical claims.
+        </div>
+      </div>
+      <div class="lw-card">
+        <div class="lw-kicker">SHA-256 CHRONOLOGY NOTARIZATION DESK (POST /api/w08/notarize)</div>
+        <input class="lw-input" id="w08DocIn" type="text" value="PROVADIA_SOLNITSATA_CHRONOLOGY_NOTE" aria-label="Document title to notarize" />
+        <button type="button" class="lw-btn gold" id="btnW08Notarize" style="width:100%;margin-top:6px;">Compute SHA-256 &amp; Notarize</button>
+        <div id="w08NotaryOut" style="margin-top:6px;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#52f0b5;overflow-wrap:anywhere;">Anchor: ProvadiaProvenanceAndNotary (0x8A79…C318) · Offline-capable.</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">5 CANONICAL WALK-IN CHAMBERS (MAYOR KALOYAN PROVADIEV)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W08">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#f5b96b;">SOLNIK INSIDE · CHRONICLE HOURGLASS</div>
+        <h2 class="lw-h2">MCR-0150 · W08 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Time Machine carrying the Chronicle Hourglass (#f5b96b). Time Machine (W08 — The Returning Fault): Warm Halite Amber Solnik (#f5b96b), strict 3-chamber Epistemic Separation Wall ([EVIDENCE] Provadia-Solnitsata ~5600 BCE | separate [EVIDENCE] Varna I ~4600-4350 BCE | [LEGEND_FICTION] Atlantis with zero alien claims), and SHA-256 Notarization Desk.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Explain Provadia-Solnitsata archaeology as EVIDENCE.">Solnitsata ~5600 BCE</button>
+      <button type="button" class="lw-btn" data-quick="Why is Varna I (~4600-4350 BCE) in a separate evidence chamber?">Varna I Gold</button>
+      <button type="button" class="lw-btn" data-quick="Why is Atlantis strictly separated as LEGEND_FICTION here?">Atlantis Separation</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W08 Time Machine…" aria-label="Ask Solnik Inside W08" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W08 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Returning Fault</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W08_RETURNING_FAULT_ROTUNDA",
+    "shortLabel": "01 The Returning Faul",
+    "title": "The Returning Fault Rotunda",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Central halite-and-limestone hall housing The Returning Fault temporal strata instrument.",
+    "shelves": [
+      "Epistemic Separation Law Tablet",
+      "Chronology Compass"
+    ],
+    "endpoint": "/api/world/W08/rooms"
+  },
+  {
+    "id": "W08_SOLNITSATA_EVIDENCE_GALLERY",
+    "shortLabel": "02 Provadia-Solnitsat",
+    "title": "Provadia-Solnitsata (~5600 BCE) Evidence Gallery",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Primary-source archaeological gallery documenting Europe oldest prehistoric salt-production center in northeastern Bulgaria.",
+    "shelves": [
+      "EVIDENCE: Provadia-Solnitsata (~5600 BCE, >7,500 years ago — real origin of the name PROVADIA)",
+      "Primary Sources: provadia-solnitsata.com & NAIM-BAS Publications"
+    ],
+    "endpoint": "/api/institution/W08/service"
+  },
+  {
+    "id": "W08_VARNA_EVIDENCE_CHAMBER",
+    "shortLabel": "03 Varna I (~4600-435",
+    "title": "Varna I (~4600-4350 BCE) Separate Evidence Chamber",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Distinct archaeological chamber honoring the separate Varna I Chalcolithic Necropolis and earliest large-scale worked gold.",
+    "shelves": [
+      "EVIDENCE: Varna I Chalcolithic Necropolis (~4600-4350 BCE, separate site in Varna Region)",
+      "Chronology Note: Precedes Great Pyramid of Khufu (~2560 BCE) by ~2,000 years"
+    ],
+    "endpoint": "/api/institution/W08/service"
+  },
+  {
+    "id": "W08_NOTARIZATION_DESK",
+    "shortLabel": "04 Notarization & Blo",
+    "title": "Notarization & Block-Timestamp Desk",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Live SHA-256 document/film/artifact notarization counter issuing persistent receipts anchored to Chain 777111.",
+    "shelves": [
+      "SHA-256 Notarization Ledger",
+      "ProvadiaProvenanceAndNotary Receipt Spec"
+    ],
+    "endpoint": "/api/w08/notarize"
+  },
+  {
+    "id": "W08_FICTION_BOUNDARY_HALL",
+    "shortLabel": "05 Fiction Boundary &",
+    "title": "Fiction Boundary & Chronology Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Transparent glass boundary separating real Bulgarian prehistory from PROVADIA original Atlantean fiction.",
+    "shelves": [
+      "EVIDENCE vs LEGEND_FICTION Charter",
+      "Editorial Integrity Guidelines"
+    ],
+    "endpoint": "/api/institution/W08/service"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W08",
+      worldName: "Time Machine",
+      instrumentName: "The Returning Fault",
+      portalInscription: "W08 · TIME MACHINE · THE RETURNING FAULT",
+      palette: {"sky":1248776,"fog":1577482,"floor":2497812,"stone":4996397,"bronze":12092994,"gold":16103787,"accent":16103787,"secondary":5565695},
+      solnikGlowHex: "#f5b96b",
+      solnikAccessory: "Chronicle Hourglass",
+      mayorName: "Mayor Kaloyan Provadiev",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW08Sol').addEventListener('click', () => {
+        document.getElementById('w08ChamberOut').innerHTML = '<strong>[EVIDENCE — CHAMBER A]</strong> Provadia–Solnitsata (~5600 BCE, NAIM-BAS excavations): prehistoric brine-boiling briquetage kilns and stone fortifications in modern-day Bulgaria.';
+      });
+      document.getElementById('btnW08Var').addEventListener('click', () => {
+        document.getElementById('w08ChamberOut').innerHTML = '<strong>[EVIDENCE — CHAMBER B]</strong> Varna I Chalcolithic Necropolis (~4600–4350 BCE): oldest worked gold treasure in Europe — strictly distinct chamber &amp; ~1,000 years later than earliest Solnitsata.';
+      });
+      document.getElementById('btnW08Atl').addEventListener('click', () => {
+        document.getElementById('w08ChamberOut').innerHTML = '<strong>[LEGEND_FICTION — CHAMBER C]</strong> Atlantis inside PROVADIA is creative civilization lore behind an explicit divider — NEVER blended with archaeological evidence, zero alien claims.';
+      });
+      document.getElementById('btnW08Notarize').addEventListener('click', async () => {
+        const title = document.getElementById('w08DocIn').value || 'note';
+        const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(title));
+        const sha = Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join('');
+        let mode = 'Offline Local Receipt';
+        try {
+          const r = await fetch('https://api.provadiacoin.com/api/w08/notarize', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, sha256: sha }),
+          }).then((x) => x.ok ? x.json() : null).catch(() => null);
+          if (r && (r.ok || r.receiptId)) mode = 'Live VPS + Local SHA-256 Receipt';
+        } catch {}
+        document.getElementById('w08NotaryOut').textContent = mode + ' · SHA-256: ' + sha;
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W08",
+        worldName: "Time Machine",
+        worldContextSummary: "Time Machine (W08 — The Returning Fault): Warm Halite Amber Solnik (#f5b96b), strict 3-chamber Epistemic Separation Wall ([EVIDENCE] Provadia-Solnitsata ~5600 BCE | separate [EVIDENCE] Varna I ~4600-4350 BCE | [LEGEND_FICTION] Atlantis with zero alien claims), and SHA-256 Notarization Desk.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W03 · Umbrella Galaxy (The Common Vault) — PROVADIA 3D World</title>
+  <meta name="description" content="W03 Umbrella Galaxy (The Common Vault): 3-Layer PROVADIA Living 3D World with Entrance Portal, 6 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W03 · Umbrella Galaxy — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W03 · UMBRELLA GALAXY</div>
+        <div class="lw-sub">The Common Vault · Elysium · 6 Chambers · Mayor Sylva Verdant · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W03">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W03 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Elysium · THE COMMON VAULT</div>
+        <h2 class="lw-h2">Umbrella Galaxy (6 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W03 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/atlantean_citadel/frame_0075.jpg" alt="Three Portals & Canopy Shelter Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Three Portals & Canopy Shelter Pack</span>
+        <a href="/surfer.html?world=W03" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">UMBRELLA V2 CHARTER · $0 FREE FOREVER</div>
+        <strong>$0.00 Onboarding · Zero Wallet Required · Zero Tithe</strong><br/>
+        • Free Home #1: <strong>Celestial Residence</strong><br/>
+        • Free Home #2: <strong>Eternal Sanctuary</strong><br/>
+        • Free WA13 Sky-Sanctuary (<a href="/my_home.html" style="color:#54ecff;">/my_home.html</a>) &amp; Free Passport (<a href="/passport.html" style="color:#54ecff;">/passport.html</a>)
+      </div>
+      <div class="lw-card">
+        <div class="lw-kicker">8 FREE CITIZEN PROFESSIONS EXPLORER ($0 TUITION)</div>
+        <select class="lw-select" id="w03ProfSel" aria-label="Select free profession" style="margin-top:5px;">
+          <option value="Archivist">1. Archivist (Provenance &amp; Records)</option>
+          <option value="Builder">2. Builder (3D Architecture &amp; Crafts)</option>
+          <option value="Scholar">3. Scholar (Open Science &amp; Academy)</option>
+          <option value="Merchant">4. Merchant ($0 Single-Level Trade)</option>
+          <option value="Navigator">5. Navigator (Inter-City Transit)</option>
+          <option value="Healer">6. Software Healer (QA &amp; Recovery)</option>
+          <option value="Artisan">7. Harmonic Artisan (Living Instruments)</option>
+          <option value="Sentinel">8. Civic Sentinel (Non-Custodial Safety)</option>
+        </select>
+        <div id="w03ProfOut" style="margin-top:6px;color:#52f0b5;">Archivist path: 100% free forever · Zero payment wall · Non-monetary soulbound craft progression.</div>
+      </div>
+      <div class="lw-card">
+        <div class="lw-kicker">GOLDEN WALL PRIVACY COVENANT</div>
+        <div id="w03WallOut" style="color:#dceeff;">Private single-owner homes by default · Zero server key custody · Zero public emails.</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">6 CANONICAL WALK-IN CHAMBERS (MAYOR SYLVA VERDANT)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W03">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#f0c975;">SOLNIK INSIDE · HEARTH LANTERN</div>
+        <h2 class="lw-h2">MCR-0150 · W03 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Umbrella Galaxy carrying the Hearth Lantern (#f0c975). Umbrella Galaxy (W03 — The Common Vault): $0 permanent free family shelter, zero wallet required, two permanent free homes (Celestial Residence & Eternal Sanctuary), WA13 MY PROVADIA Sky-Sanctuary, Umbrella V2 Zero-Tithe & Golden Wall privacy covenant.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="What free shelter and homes does every family get in W03?">$0 Free Shelter</button>
+      <button type="button" class="lw-btn" data-quick="How does the Golden Wall privacy covenant protect families?">Golden Wall</button>
+      <button type="button" class="lw-btn" data-quick="Are the 8 professions and onboarding really $0 forever?">8 Free Professions</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W03 Umbrella Galaxy…" aria-label="Ask Solnik Inside W03" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W03 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Common Vault</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W03_COMMON_VAULT_ATRIUM",
+    "shortLabel": "01 Common Vault Welco",
+    "title": "Common Vault Welcome Atrium",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Luminous forest sanctuary welcoming every new family and citizen at $0 cost.",
+    "shelves": [
+      "Citizen Welcome Charter",
+      "Zero-Paywall Civic Pledge"
+    ],
+    "endpoint": "/api/institution/W03/service"
+  },
+  {
+    "id": "W03_FREE_FAMILY_ONBOARDING_HALL",
+    "shortLabel": "02 Free Family Onboar",
+    "title": "Free Family Onboarding Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Interactive orientation explaining citizen identity, backup guarantees, and Four Lives rights.",
+    "shelves": [
+      "Four Lives Citizen Guide",
+      "8 Free Professions Overview"
+    ],
+    "endpoint": "/api/citizen"
+  },
+  {
+    "id": "W03_TWO_FREE_HOMES_GALLERY",
+    "shortLabel": "03 Two Free Homes Ori",
+    "title": "Two Free Homes Orientation Gallery",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Architectural preview of every citizen two permanent free homes: Celestial Residence & Eternal Sanctuary.",
+    "shelves": [
+      "Celestial Residence Floorplan",
+      "Eternal Sanctuary Floorplan"
+    ],
+    "endpoint": "/api/citizen"
+  },
+  {
+    "id": "W03_NON_CUSTODIAL_DISCLOSURE_ROOM",
+    "shortLabel": "04 Non-Custodial Stan",
+    "title": "Non-Custodial Standing Disclosure Room",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Plain-language transparency chamber guaranteeing the house never custodies citizen keys or funds.",
+    "shelves": [
+      "Non-Custodial Covenant",
+      "Golden Wall Privacy Guarantee"
+    ],
+    "endpoint": "/api/w29/shield/posture"
+  },
+  {
+    "id": "W03_CANOPY_SANCTUARY_DESK",
+    "shortLabel": "05 Canopy Sanctuary D",
+    "title": "Canopy Sanctuary Desk",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Family Envoy station for cross-world directions and Ring 3 optional quest invitations.",
+    "shelves": [
+      "29-World Civic Directory",
+      "Optional Quest Signposts"
+    ],
+    "endpoint": "/api/towns29"
+  },
+  {
+    "id": "W03_GOLDEN_WALL_COVENANT_CHAMBER",
+    "shortLabel": "06 Golden Wall & Zero",
+    "title": "Golden Wall & Zero-Tithe Covenant Chamber",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Master Plan 2/3 chamber housing the Umbrella Galaxy V2 zero-tithe covenant, independent token-project transparency profiles, and Golden Wall privacy separation records.",
+    "shelves": [
+      "Umbrella V2 Zero-Tithe Covenant Record",
+      "Golden Wall Partition & Privacy Charter",
+      "Independent Project Transparency Profiles (Synthetic Staging)"
+    ],
+    "endpoint": "/api/w29/shield/posture"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W03",
+      worldName: "Umbrella Galaxy",
+      instrumentName: "The Common Vault",
+      portalInscription: "W03 · UMBRELLA GALAXY · THE COMMON VAULT",
+      palette: {"sky":398354,"fog":530966,"floor":1320481,"stone":3360574,"bronze":10913092,"gold":15780213,"accent":5435573,"secondary":15780213},
+      solnikGlowHex: "#f0c975",
+      solnikAccessory: "Hearth Lantern",
+      mayorName: "Mayor Sylva Verdant",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('w03ProfSel').addEventListener('change', (e) => {
+        document.getElementById('w03ProfOut').textContent = e.target.value + ' path: $0.00 forever · Zero paywall · Zero streak penalty · Protected under Umbrella V2 Zero-Tithe Covenant.';
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W03",
+        worldName: "Umbrella Galaxy",
+        worldContextSummary: "Umbrella Galaxy (W03 — The Common Vault): $0 permanent free family shelter, zero wallet required, two permanent free homes (Celestial Residence & Eternal Sanctuary), WA13 MY PROVADIA Sky-Sanctuary, Umbrella V2 Zero-Tithe & Golden Wall privacy covenant.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

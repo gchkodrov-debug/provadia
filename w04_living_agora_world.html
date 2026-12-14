@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W04 · Living Agora (The Many-Mouthed Stone) — PROVADIA 3D World</title>
+  <meta name="description" content="W04 Living Agora (The Many-Mouthed Stone): 3-Layer PROVADIA Living 3D World with Entrance Portal, 5 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W04 · Living Agora — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W04 · LIVING AGORA</div>
+        <div class="lw-sub">The Many-Mouthed Stone · Atlantis · 5 Chambers · Mayor Nikos Korinthos · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W04">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W04 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Atlantis · THE MANY-MOUTHED STONE</div>
+        <h2 class="lw-h2">Living Agora (5 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W04 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/atlantean_citadel/frame_0075.jpg" alt="Living Agora Terraced Forum Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Living Agora Terraced Forum Pack</span>
+        <a href="/surfer.html?world=W04" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">FILE 174 PAYMENT LAW · RESIDENT AGORA EVALUATOR</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px;">
+          <select class="lw-select" id="w04Cat" aria-label="Agora category">
+            <option value="resident_stall">Resident Stall</option>
+            <option value="property">Property Deed</option>
+            <option value="software">House Software</option>
+          </select>
+          <select class="lw-select" id="w04Rail" aria-label="Agora payment rail">
+            <option value="PROVADIA_COIN">PRV (Chain 777111)</option>
+            <option value="EBAY">eBay</option>
+            <option value="PAYPAL">PayPal</option>
+            <option value="STRIPE">Stripe</option>
+          </select>
+        </div>
+        <button type="button" class="lw-btn cyan" id="btnW04Eval" style="width:100%;margin-top:6px;">Evaluate Agora Settlement Law</button>
+        <div id="w04EvalOut" style="margin-top:6px;color:#52f0b5;">Resident stalls settle strictly in PRV via ProvadiaChamberEscrow; eBay is hard-blocked.</div>
+      </div>
+      <div class="lw-card">
+        <div class="lw-kicker">MODERATED CIVIC PROPOSAL BOARD (ADVISORY ONLY)</div>
+        <input class="lw-input" id="w04PropIn" type="text" placeholder="Draft an advisory civic proposal (local preview)…" aria-label="Civic proposal input" />
+        <button type="button" class="lw-btn gold" id="btnW04Prop" style="width:100%;margin-top:6px;">Stage Advisory Proposal (Local)</button>
+        <div id="w04PropOut" style="margin-top:6px;color:#dceeff;">Advisory civic proposals never override Founder/Guardian constitutional locks.</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">5 CANONICAL WALK-IN CHAMBERS (MAYOR NIKOS KORINTHOS)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W04">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#f0c975;">SOLNIK INSIDE · AGORA BELL</div>
+        <h2 class="lw-h2">MCR-0150 · W04 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Living Agora carrying the Agora Bell (#f0c975). Living Agora (W04 — The Many-Mouthed Stone): Moderated civic assembly & advisory proposals, PRV-only resident stalls linked to ProvadiaChamberEscrow (0x6101…D788), and File 174 Payment Law blocking eBay & fiat on resident stalls.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Why are resident Agora stalls PRV-only and eBay blocked?">Payment Law</button>
+      <button type="button" class="lw-btn" data-quick="Are Agora civic proposals binding over Founder/Guardian locks?">Civic Proposals</button>
+      <button type="button" class="lw-btn" data-quick="How does ProvadiaChamberEscrow protect resident trades?">Escrow Law</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W04 Living Agora…" aria-label="Ask Solnik Inside W04" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W04 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Many-Mouthed Stone</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W04_MANY_MOUTHED_STONE_FORUM",
+    "shortLabel": "01 Many-Mouthed Stone",
+    "title": "Many-Mouthed Stone Forum",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Central civic amphitheater for public announcements, open dialogue, and harbor gazette notices.",
+    "shelves": [
+      "Moderated Civic Notice Board",
+      "Harbor Gazette Archives"
+    ],
+    "endpoint": "/api/institution/W04/service"
+  },
+  {
+    "id": "W04_RESIDENT_STALL_MARKET_HALL",
+    "shortLabel": "02 Resident Stall Mar",
+    "title": "Resident Stall Market Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Live resident-to-resident Agora marketplace where citizens list crafts and services under PRV-only Payment Law.",
+    "shelves": [
+      "Live Resident Agora Listings",
+      "Escrow-Protected Stall Directory"
+    ],
+    "endpoint": "/api/w04/agora/listings"
+  },
+  {
+    "id": "W04_POST_STALL_COUNTER",
+    "shortLabel": "03 Stall Registration",
+    "title": "Stall Registration & Listing Chamber",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Walk-in counter for publishing a new resident stall linked to W09 ProvadiaChamberEscrow.",
+    "shelves": [
+      "File 174 Payment Law Card (Agora = PRV Only)",
+      "Escrow Linkage Template"
+    ],
+    "endpoint": "/api/w04/agora/list"
+  },
+  {
+    "id": "W04_CIVIC_POLICY_GATE_GALLERY",
+    "shortLabel": "04 Civic Notice & Pol",
+    "title": "Civic Notice & Policy Gate Gallery",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Clean withdrawal verification gallery showing transparent moderation and right-to-withdraw records.",
+    "shelves": [
+      "Policy Gate Audit Receipts",
+      "Withdrawal Verification Log"
+    ],
+    "endpoint": "/api/payment-law/evaluate"
+  },
+  {
+    "id": "W04_HARBOR_HERALDS_DESK",
+    "shortLabel": "05 Harbor Herald's De",
+    "title": "Harbor Herald's Desk",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Cross-district bulletin counter connecting Atlantis Harbor Ferry schedules with Aurelia merchants.",
+    "shelves": [
+      "Inter-City Ferry Timetable",
+      "Aurelia Caravan Dispatch"
+    ],
+    "endpoint": "/api/ferry-worker/state"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W04",
+      worldName: "Living Agora",
+      instrumentName: "The Many-Mouthed Stone",
+      portalInscription: "W04 · LIVING AGORA · THE MANY-MOUTHED STONE",
+      palette: {"sky":791330,"fog":857638,"floor":1778480,"stone":4145994,"bronze":11568706,"gold":15780213,"accent":5565695,"secondary":16760412},
+      solnikGlowHex: "#f0c975",
+      solnikAccessory: "Agora Bell",
+      mayorName: "Mayor Nikos Korinthos",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW04Eval').addEventListener('click', () => {
+        const c = document.getElementById('w04Cat').value;
+        const r = document.getElementById('w04Rail').value;
+        let msg = '';
+        if (r === 'EBAY') msg = 'HARD BLOCKED: eBay is constitutionally banned across PROVADIA.';
+        else if (c === 'software') msg = 'ALLOWED: House Software supports 3-way rails (PRV / Stripe / PayPal).';
+        else if (r === 'PROVADIA_COIN') msg = 'PASS: Resident Agora stalls & deeds settle natively in PRV via ProvadiaChamberEscrow (0x6101…D788).';
+        else msg = 'BLOCKED: File 174 restricts resident stalls and property deeds to PRV only.';
+        document.getElementById('w04EvalOut').textContent = msg;
+      });
+      document.getElementById('btnW04Prop').addEventListener('click', () => {
+        const v = (document.getElementById('w04PropIn').value || '').trim();
+        document.getElementById('w04PropOut').textContent = v ? 'Staged locally [ADVISORY PROPOSAL · MODERATED]: "' + v.slice(0, 120) + '"' : 'Enter a short civic notice to stage locally.';
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W04",
+        worldName: "Living Agora",
+        worldContextSummary: "Living Agora (W04 — The Many-Mouthed Stone): Moderated civic assembly & advisory proposals, PRV-only resident stalls linked to ProvadiaChamberEscrow (0x6101…D788), and File 174 Payment Law blocking eBay & fiat on resident stalls.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

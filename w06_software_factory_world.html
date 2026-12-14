@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W06 · Software Factory (The Mother Seam) — PROVADIA 3D World</title>
+  <meta name="description" content="W06 Software Factory (The Mother Seam): 3-Layer PROVADIA Living 3D World with Entrance Portal, 7 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W06 · Software Factory — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W06 · SOFTWARE FACTORY</div>
+        <div class="lw-sub">The Mother Seam · Titania · 7 Chambers · Mayor Vulcan Ferrum · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W06">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W06 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Titania · THE MOTHER SEAM</div>
+        <h2 class="lw-h2">Software Factory (7 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W06 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/engineering_factory/frame_0075.jpg" alt="Orichalcum & Talos Engineering Foundry Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Orichalcum & Talos Engineering Foundry Pack</span>
+        <a href="/surfer.html?world=W06" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card warn-border">
+        <div class="lw-kicker">FILE 183 · HOUSE SOFTWARE SHELVES &amp; 20-FLAGSHIP REGISTER</div>
+        <strong>SHELF READY — PRODUCTS PENDING FROM HOUSE LINE</strong><br/>
+        <span style="color:#ffbe5c;">20-Flagship Register (FT-01..10, WA38-S01..10): HOLD — AWAITING FOUNDER RELEASE.</span>
+      </div>
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">CYCLONEDX 1.5 / SHA-256 ARTIFACT DIGEST BAY</div>
+        <input class="lw-input" id="w06SbomIn" type="text" value="provadia-cyclonedx-1.5-bom-spec" aria-label="SBOM manifest text" />
+        <button type="button" class="lw-btn cyan" id="btnW06Hash" style="width:100%;margin-top:6px;">Verify SBOM SHA-256 Locally</button>
+        <div id="w06HashOut" style="margin-top:6px;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#52f0b5;overflow-wrap:anywhere;">Ready for offline CycloneDX SHA-256 verification.</div>
+      </div>
+      <div class="lw-row">
+        <a class="lw-btn mint" href="/tools/index.html">10 Free Tools</a>
+        <a class="lw-btn gold" href="/ha_e01/">Harmonic Atlas HA-E01</a>
+        <a class="lw-btn" href="/eye_of_eternity.html">Product #501</a>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">7 CANONICAL WALK-IN CHAMBERS (MAYOR VULCAN FERRUM)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W06">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#38e8ff;">SOLNIK INSIDE · MAKER'S HAMMER OF LIGHT</div>
+        <h2 class="lw-h2">MCR-0150 · W06 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Software Factory carrying the Maker's Hammer of Light (#38e8ff). Software Factory (W06 — The Mother Seam): Electric Cyan Solnik + Maker Hammer exception (File 188), File 183 empty House Software Shelves (SHELF READY — PRODUCTS PENDING FROM HOUSE LINE), CycloneDX/SHA-256 digest bay, HOLD 20-Flagship Register, and live links to /tools/ and /ha_e01/.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Why are W06 House Software Shelves empty today?">File 183 Shelves</button>
+      <button type="button" class="lw-btn" data-quick="Why does Solnik glow Electric Cyan with the Maker Hammer in W06?">Cyan Hammer</button>
+      <button type="button" class="lw-btn" data-quick="Where can I use PROVADIA free live tools and cartridges right now?">Real Live Tools</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W06 Software Factory…" aria-label="Ask Solnik Inside W06" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W06 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Mother Seam</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W06_MOTHER_SEAM_ENTRY",
+    "shortLabel": "01 The Mother Seam En",
+    "title": "The Mother Seam Entry Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Volcanic brass atrium illuminated in electric cyan, centering The Mother Seam living instrument.",
+    "shelves": [
+      "Factory Constitutional Charter",
+      "File 174 Software 3-Way Payment Law Plaque"
+    ],
+    "endpoint": "/api/world/W06/rooms"
+  },
+  {
+    "id": "W06_HOUSE_SOFTWARE_SHELVES",
+    "shortLabel": "02 House Software Dis",
+    "title": "House Software Display Shelves",
+    "subtitle": "SHELF_READY_PENDING_HOUSE",
+    "status": "SHELF_READY_PENDING_HOUSE",
+    "desc": "Pristine glass-and-bronze display shelves reserved exclusively for authentic PROVADIA House Software products.",
+    "shelves": [
+      "SHELF READY — PRODUCTS PENDING FROM HOUSE LINE"
+    ],
+    "endpoint": "/api/payment-law/evaluate"
+  },
+  {
+    "id": "W06_ARTIFACT_DIGEST_BAY",
+    "shortLabel": "03 Artifact Digest & ",
+    "title": "Artifact Digest & SBOM Verification Bay",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "CycloneDX 1.5 SBOM verification, real bundled Three.js revision checks, and zero-secret source scans.",
+    "shelves": [
+      "CycloneDX 1.5 SBOM Manifest",
+      "SHA-256 Artifact Hash Ledger"
+    ],
+    "endpoint": "/api/institution/W06/service"
+  },
+  {
+    "id": "W06_HA_E01_GATE",
+    "shortLabel": "04 HA-E01 Specimen Ma",
+    "title": "HA-E01 Specimen Manufacturing Gate",
+    "subtitle": "HOLD",
+    "status": "HOLD",
+    "desc": "Independent Guardian manufacturing qualification gate preserving HOLD status until full clearance.",
+    "shelves": [
+      "HA-E01 Manufacturing Gate Record (HOLD Preserved)"
+    ],
+    "endpoint": "/api/institution/W06/service"
+  },
+  {
+    "id": "W06_SOLNIK_MAKERS_FORGE",
+    "shortLabel": "05 Solnik Maker's For",
+    "title": "Solnik Maker's Forge Counter",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Electric-cyan anvil station where Solnik demonstrates build pipelines, Relay Law critic checks, and tool hashing.",
+    "shelves": [
+      "Relay Law Cross-Family Critic Spec",
+      "Non-Destructive Rollback Proof"
+    ],
+    "endpoint": "/api/workforce/status"
+  },
+  {
+    "id": "W06_QA_INSPECTION_DESK",
+    "shortLabel": "06 Quality & Provenan",
+    "title": "Quality & Provenance Inspection Desk",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Final inspection bench checking zero-error builds, isolated release discipline, and Trinity Protocol hashes.",
+    "shelves": [
+      "Zero-Error Verification Checklists",
+      "Frozen Release Integrity Seals"
+    ],
+    "endpoint": "/api/workforce/cycle"
+  },
+  {
+    "id": "W06_TWENTY_FLAGSHIP_REGISTER",
+    "shortLabel": "07 20-Flagship Gated ",
+    "title": "20-Flagship Gated Register & Four Lives Showcase",
+    "subtitle": "HOLD",
+    "status": "HOLD",
+    "desc": "Master Plan 2 authoritative register of all 20 queued Flagships (FT-01 Armillary Sphere through FT-10 + WA38-S01 Compass through WA38-S10 + 7 Reserve Forms) and One Design Four Lives (80 rights), strictly gated pending Founder authorization.",
+    "shelves": [
+      "FT-01..FT-10 Founding Ten (QUEUED — PURCHASING CLOSED)",
+      "WA38-S01..WA38-S10 Sovereign Shield Ten (QUEUED — PURCHASING CLOSED)",
+      "7 Reserve Forms & Two-Signature Standard (Living Signature + SOLNIK INSIDE)"
+    ],
+    "endpoint": "/api/institution/W06/service"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W06",
+      worldName: "Software Factory",
+      instrumentName: "The Mother Seam",
+      portalInscription: "W06 · SOFTWARE FACTORY · THE MOTHER SEAM",
+      palette: {"sky":528412,"fog":660516,"floor":1318186,"stone":2897477,"bronze":10908731,"gold":3729663,"accent":3729663,"secondary":16754770},
+      solnikGlowHex: "#38e8ff",
+      solnikAccessory: "Maker's Hammer of Light",
+      mayorName: "Mayor Vulcan Ferrum",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      document.getElementById('btnW06Hash').addEventListener('click', async () => {
+        const t = document.getElementById('w06SbomIn').value || '';
+        const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+        const h = Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join('');
+        document.getElementById('w06HashOut').textContent = 'CycloneDX SHA-256: ' + h;
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W06",
+        worldName: "Software Factory",
+        worldContextSummary: "Software Factory (W06 — The Mother Seam): Electric Cyan Solnik + Maker Hammer exception (File 188), File 183 empty House Software Shelves (SHELF READY — PRODUCTS PENDING FROM HOUSE LINE), CycloneDX/SHA-256 digest bay, HOLD 20-Flagship Register, and live links to /tools/ and /ha_e01/.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

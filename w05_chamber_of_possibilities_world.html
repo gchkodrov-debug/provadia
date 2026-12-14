@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W05 · Chamber of Possibilities (The Third Threshold) — PROVADIA 3D World</title>
+  <meta name="description" content="W05 Chamber of Possibilities (The Third Threshold): 3-Layer PROVADIA Living 3D World with Entrance Portal, 5 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W05 · Chamber of Possibilities — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W05 · CHAMBER OF POSSIBILITIES</div>
+        <div class="lw-sub">The Third Threshold · Celestia · 5 Chambers · Mayor Aria Stratos · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W05">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W05 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Celestia · THE THIRD THRESHOLD</div>
+        <h2 class="lw-h2">Chamber of Possibilities (5 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W05 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/quantum_ai_core/frame_0075.jpg" alt="Three Portals & Roman Dodecahedron Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Three Portals & Roman Dodecahedron Pack</span>
+        <a href="/surfer.html?world=W05" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card warn-border">
+        <div class="lw-kicker">EXPLICIT DISCLOSURE · ZERO COMMITMENT</div>
+        <strong>[SIMULATION — REVERSIBLE SANDBOX · ZERO LEDGER WRITES · ZERO FINANCIAL COMMITMENT]</strong>
+      </div>
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">SCENARIO A / B / C DETERMINISTIC SANDTABLE</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px;">
+          <input class="lw-input" id="w05Months" type="number" min="1" max="60" value="6" aria-label="Horizon months" />
+          <input class="lw-input" id="w05Builders" type="number" min="1" max="238" value="20" aria-label="Active builders" />
+        </div>
+        <div class="lw-row" style="margin-top:6px;">
+          <button type="button" class="lw-btn cyan" id="btnW05Sim" style="flex:1;">Run Simulation</button>
+          <button type="button" class="lw-btn" id="btnW05Reset">Reset</button>
+        </div>
+        <div id="w05SimOut" style="margin-top:6px;color:#dceeff;">[SIMULATION] Scenario A (Conservative): 120 builder-months · Scenario B (Balanced): 180 · Scenario C (Full Swarm): 240 · Spend: $0.00 · Hardware FPS: UNMEASURED.</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">5 CANONICAL WALK-IN CHAMBERS (MAYOR ARIA STRATOS)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W05">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#dce8f5;">SOLNIK INSIDE · SILVER THRESHOLD LENS</div>
+        <h2 class="lw-h2">MCR-0150 · W05 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at Chamber of Possibilities carrying the Silver Threshold Lens (#dce8f5). Chamber of Possibilities (W05 — The Third Threshold): Luminous Silver Solnik exception (File 188), 100% reversible [SIMULATION] sandtable comparing Scenarios A/B/C with zero operational ledger writes and zero financial commitment.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Does the W05 sandtable write to any real ledger or treasury?">Simulation Law</button>
+      <button type="button" class="lw-btn" data-quick="Why does Solnik glow Luminous Silver (#dce8f5) inside W05?">Silver Solnik</button>
+      <button type="button" class="lw-btn" data-quick="How does the deterministic A/B/C scenario comparator work?">Scenario Math</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W05 Chamber of Possibilities…" aria-label="Ask Solnik Inside W05" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W05 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Third Threshold</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W05_THIRD_THRESHOLD_ATRIUM",
+    "shortLabel": "01 The Third Threshol",
+    "title": "The Third Threshold Atrium",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Cloud-suspended silver-lit rotunda where Solnik carries silver light and visitors enter scenario space.",
+    "shelves": [
+      "Three-Threshold Philosophy Tablets",
+      "Cloud-Stratum Astrolabe Ring"
+    ],
+    "endpoint": "/api/world/W05/rooms"
+  },
+  {
+    "id": "W05_MULTI_SCENARIO_MAP_CHAMBER",
+    "shortLabel": "02 Multi-Scenario Map",
+    "title": "Multi-Scenario Map Chamber",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Deterministic multi-scenario resource & feasibility comparator displaying explicit assumptions side by side.",
+    "shelves": [
+      "Scenario A/B/C Comparison Matrices",
+      "Explicit Assumption Ledgers"
+    ],
+    "endpoint": "/api/institution/W05/service"
+  },
+  {
+    "id": "W05_FEASIBILITY_HALL",
+    "shortLabel": "03 Resource & Feasibi",
+    "title": "Resource & Feasibility Comparator Hall",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Engineering trade-off hall weighing compute budgets, zero-spend constraints, and VPS topology.",
+    "shelves": [
+      "Zero-Spend Compute Profiles",
+      "Hardware Tier Benchmarks"
+    ],
+    "endpoint": "/api/institution/W05/service"
+  },
+  {
+    "id": "W05_ZERO_COMMITMENT_SANDTABLE",
+    "shortLabel": "04 Zero-Commitment Sa",
+    "title": "Zero-Commitment Sandtable Room",
+    "subtitle": "SIMULATION",
+    "status": "SIMULATION",
+    "desc": "Safe exploratory table where citizens test architectural and civic hypotheses without altering operational truth.",
+    "shelves": [
+      "Sandbox Blueprint Cards",
+      "Reversible Simulation Log"
+    ],
+    "endpoint": "/api/solnik"
+  },
+  {
+    "id": "W05_CARTOGRAPHERS_DESK",
+    "shortLabel": "05 Cartographer's Thr",
+    "title": "Cartographer's Threshold Desk",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Sky-dock dispatch connecting Celestia cloud corridors to W17 Idea Foundry and W12 Space Worlds.",
+    "shelves": [
+      "Celestia Sky-Barge Charts",
+      "Cross-World Route Index"
+    ],
+    "endpoint": "/api/towns29"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W05",
+      worldName: "Chamber of Possibilities",
+      instrumentName: "The Third Threshold",
+      portalInscription: "W05 · CHAMBER OF POSSIBILITIES · THE THIRD THRESHOLD",
+      palette: {"sky":725024,"fog":922664,"floor":1647160,"stone":3885155,"bronze":10464967,"gold":14477557,"accent":9099519,"secondary":14477557},
+      solnikGlowHex: "#dce8f5",
+      solnikAccessory: "Silver Threshold Lens",
+      mayorName: "Mayor Aria Stratos",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      function calcW05() {
+        const m = Math.max(1, Number(document.getElementById('w05Months').value) || 6);
+        const b = Math.max(1, Number(document.getElementById('w05Builders').value) || 20);
+        const a = Math.round(m * b * 0.7), bal = Math.round(m * b * 1.0), c = Math.round(m * b * 1.35);
+        document.getElementById('w05SimOut').textContent = '[SIMULATION] A=' + a + ' | B=' + bal + ' | C=' + c + ' deterministic unit-months (Reversible · 0 ledger writes · $0.00 spend).';
+      }
+      document.getElementById('btnW05Sim').addEventListener('click', calcW05);
+      document.getElementById('btnW05Reset').addEventListener('click', () => { document.getElementById('w05Months').value = 6; document.getElementById('w05Builders').value = 20; calcW05(); });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W05",
+        worldName: "Chamber of Possibilities",
+        worldContextSummary: "Chamber of Possibilities (W05 — The Third Threshold): Luminous Silver Solnik exception (File 188), 100% reversible [SIMULATION] sandtable comparing Scenarios A/B/C with zero operational ledger writes and zero financial commitment.",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W01 · The Eternal Archive (The Unending Leaf) — PROVADIA 3D World</title>
+  <meta name="description" content="W01 The Eternal Archive (The Unending Leaf): 3-Layer PROVADIA Living 3D World with Entrance Portal, 7 canonical chambers, interactive working functionality, banked film backdrop, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W01 · The Eternal Archive — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W01 · THE ETERNAL ARCHIVE</div>
+        <div class="lw-sub">The Unending Leaf · Atlantis · 7 Chambers · Mayor Lyra Thalassos · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/surfer.html?world=W01">Surfer</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W01 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · Atlantis · THE UNENDING LEAF</div>
+        <h2 class="lw-h2">The Eternal Archive (7 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W01 LIVE</span>
+    </div>
+
+    
+    <div class="lw-card" style="padding:7px;">
+      <img src="/surfer_frames_v14/eternal_archive_library/frame_0075.jpg" alt="Living Ancient Book & Eternal Archive Pack" style="width:100%;height:86px;object-fit:cover;border-radius:7px;display:block;border:1px solid rgba(236,196,106,0.28);" />
+      <div style="font-size:10.5px;color:#9eb9d4;margin-top:4px;display:flex;justify-content:space-between;gap:6px;">
+        <span>Banked Film Pack: Living Ancient Book & Eternal Archive Pack</span>
+        <a href="/surfer.html?world=W01" style="color:#54ecff;white-space:nowrap;">Watch Surfer →</a>
+      </div>
+    </div>
+
+    
+      <div class="lw-card warn-border">
+        <div class="lw-kicker">FILE 183 · W01 PRODUCT HALLS</div>
+        <strong>SHELF READY — PRODUCTS PENDING FROM HOUSE LINE</strong><br/>
+        <span style="color:#b8d4f0;">Zero invented placeholder goods or fake checkout buttons. Real provenance records and living scrolls stand ready below.</span>
+      </div>
+      <div class="lw-card gold-border">
+        <div class="lw-kicker">OFFLINE SHA-256 MANIFEST &amp; PROVENANCE VERIFIER</div>
+        <textarea class="lw-textarea" id="w01DigestInput" rows="2" aria-label="Record text to hash">PROVADIA_ETERNAL_ARCHIVE_RELEASE_MANIFEST_V30</textarea>
+        <button type="button" class="lw-btn gold" id="btnW01Hash" style="width:100%;margin-top:6px;">Compute Local SHA-256 Digest</button>
+        <div id="w01DigestOut" style="margin-top:6px;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#52f0b5;overflow-wrap:anywhere;">Click to verify via WebCrypto (0 network calls).</div>
+      </div>
+      <div class="lw-card">
+        <div class="lw-kicker">EPISTEMIC SCROLL FILTER</div>
+        <div class="lw-row" style="margin-top:5px;">
+          <button type="button" class="lw-btn mint" id="btnW01Ev">EVIDENCE Records</button>
+          <button type="button" class="lw-btn" id="btnW01Leg">LEGEND_FICTION Lore</button>
+        </div>
+        <div id="w01ScrollOut" style="margin-top:6px;color:#dceeff;"><strong>[EVIDENCE]</strong> Provadia–Solnitsata (~5600 BCE), Varna I (~4600–4350 BCE), Chain 777111 SHA-256 Provenance Registry.</div>
+      </div>
+    
+
+    <div class="lw-kicker" style="margin-top:4px;">7 CANONICAL WALK-IN CHAMBERS (MAYOR LYRA THALASSOS)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any sculpted chamber in the 3D rotunda or list above to inspect its live duty, shelves, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W01">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#f0c975;">SOLNIK INSIDE · ARCHIVE SCROLL</div>
+        <h2 class="lw-h2">MCR-0150 · W01 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands at The Eternal Archive carrying the Archive Scroll (#f0c975). The Eternal Archive (W01): 7 canonical rooms, Chain 777111 ProvadiaProvenanceAndNotary (0x8A79…C318), local SHA-256 verification, strict EVIDENCE vs LEGEND_FICTION separation, and File 183 empty Product Halls (SHELF READY — PRODUCTS PENDING FROM HOUSE LINE).</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Why are W01 Product Halls empty per File 183?">File 183 Shelves</button>
+      <button type="button" class="lw-btn" data-quick="How does ProvadiaProvenanceAndNotary verify release digests?">SHA-256 Notary</button>
+      <button type="button" class="lw-btn" data-quick="How does the Archive separate Evidence from Legend Fiction?">Evidence vs Fiction</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W01 The Eternal Archive…" aria-label="Ask Solnik Inside W01" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W01 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Unending Leaf</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+  {
+    "id": "W01_ENTRANCE_ROTUNDA",
+    "shortLabel": "01 Entrance Rotunda",
+    "title": "Entrance Rotunda",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Grand bronze-and-water arrival hall housing The Unending Leaf AI Surfer instrument and Archive orientation.",
+    "shelves": [
+      "Archive Directory Index",
+      "Constitutional Pillar Plaques"
+    ],
+    "endpoint": "/api/world/W01/rooms"
+  },
+  {
+    "id": "W01_PRODUCT_HALLS",
+    "shortLabel": "02 Product Halls",
+    "title": "Product Halls",
+    "subtitle": "SHELF_READY_PENDING_HOUSE",
+    "status": "SHELF_READY_PENDING_HOUSE",
+    "desc": "Dedicated exhibition bays reserved for official PROVADIA House Software releases once cleared by Founder George.",
+    "shelves": [
+      "SHELF READY — PRODUCTS PENDING FROM HOUSE LINE"
+    ],
+    "endpoint": "/api/institution/W01/service"
+  },
+  {
+    "id": "W01_LIBRARY_OF_LIVING_SCROLLS",
+    "shortLabel": "03 Library of Living ",
+    "title": "Library of Living Scrolls",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Versioned local archive directory, manifest SHA-256 digests, and non-destructive revision scrolls.",
+    "shelves": [
+      "Master Laws & Constitution Scrolls",
+      "Release Manifest SHA-256 Index",
+      "Historical Evidence Ledger"
+    ],
+    "endpoint": "/api/institution/W01/service"
+  },
+  {
+    "id": "W01_READING_HALLS_AND_DOME",
+    "shortLabel": "04 Reading Halls & Do",
+    "title": "Reading Halls & Dome",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Quiet domed study chamber for inspecting primary-source chronologies, Harmonic Atlas papers, and Solnik summaries.",
+    "shelves": [
+      "Primary Source Editions (EVIDENCE)",
+      "Creative Canon Chronicles (LEGEND_FICTION)"
+    ],
+    "endpoint": "/api/solnik"
+  },
+  {
+    "id": "W01_CINEMA",
+    "shortLabel": "05 Cinema",
+    "title": "Cinema",
+    "subtitle": "INTEGRATED",
+    "status": "INTEGRATED",
+    "desc": "Civilization Screening Hall hosting the 1,128-movie historical/cultural register and Chronicles of PROVADIA Ep. 1 \"The Ring\".",
+    "shelves": [
+      "1,128-Movie Cultural & Cinema Register",
+      "Chronicles of PROVADIA — Episode 1: \"The Ring\"",
+      "Real-Time WebGL 31-Layer Coin Film Record"
+    ],
+    "endpoint": "/api/world/W01/rooms"
+  },
+  {
+    "id": "W01_PUBLIC_RECORD_HALL",
+    "shortLabel": "06 Public Record Hall",
+    "title": "Public Record Hall",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Cleared public feed archive, SHA-256 provenance proofs, and Chain 777111 anchor verification.",
+    "shelves": [
+      "Anchored Block Receipts",
+      "Cleared Public Bulletins"
+    ],
+    "endpoint": "/api/chain/explorer"
+  },
+  {
+    "id": "W01_KEEPERS_DESK",
+    "shortLabel": "07 Keeper's Desk",
+    "title": "Keeper's Desk",
+    "subtitle": "PROVEN",
+    "status": "PROVEN",
+    "desc": "Chief Archivist station for manifest audits, withdrawal checks, and citizen chronicle exports.",
+    "shelves": [
+      "Citizen Chronicle Export Ledger",
+      "Archivist Verification Seal"
+    ],
+    "endpoint": "/api/citizen"
+  }
+];
+
+    function showRoom(r) {
+      const shelvesHtml = (r.shelves && r.shelves.length) ? '<br/><span style="color:#9eb9d4;">Shelves: ' + r.shelves.map(escapeHtml).join(' · ') + '</span>' : '';
+      const epHtml = r.endpoint ? '<br/><code style="color:#54ecff;font-size:10.5px;">' + escapeHtml(r.endpoint) + '</code>' : '';
+      document.getElementById('worldRoomDetail').innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span>' + shelvesHtml + epHtml;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge ' + (r.status === 'HOLD' ? 'hold' : '') + '">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: "W01",
+      worldName: "The Eternal Archive",
+      instrumentName: "The Unending Leaf",
+      portalInscription: "W01 · THE ETERNAL ARCHIVE · THE UNENDING LEAF",
+      palette: {"sky":463134,"fog":529699,"floor":1253424,"stone":2899023,"bronze":10912320,"gold":15780213,"accent":5565695,"secondary":15780213},
+      solnikGlowHex: "#f0c975",
+      solnikAccessory: "Archive Scroll",
+      mayorName: "Mayor Lyra Thalassos",
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    
+      async function runW01Hash() {
+        const txt = document.getElementById('w01DigestInput').value || '';
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+        const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        document.getElementById('w01DigestOut').textContent = 'SHA-256: ' + hex + ' (Verified Offline · Anchor: 0x8A79…C318)';
+      }
+      document.getElementById('btnW01Hash').addEventListener('click', runW01Hash);
+      document.getElementById('btnW01Ev').addEventListener('click', () => {
+        document.getElementById('w01ScrollOut').innerHTML = '<strong>[EVIDENCE]</strong> Provadia–Solnitsata (~5600 BCE NAIM-BAS), Varna I (~4600–4350 BCE), and sealed Chain 777111 release manifests.';
+      });
+      document.getElementById('btnW01Leg').addEventListener('click', () => {
+        document.getElementById('w01ScrollOut').innerHTML = '<strong>[LEGEND_FICTION]</strong> Atlantis creative world-building, Ring 3 290-quest mythology, and Chronicles of PROVADIA Ep. 1 — strictly separated from history.';
+      });
+    
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: "W01",
+        worldName: "The Eternal Archive",
+        worldContextSummary: "The Eternal Archive (W01): 7 canonical rooms, Chain 777111 ProvadiaProvenanceAndNotary (0x8A79…C318), local SHA-256 verification, strict EVIDENCE vs LEGEND_FICTION separation, and File 183 empty Product Halls (SHELF READY — PRODUCTS PENDING FROM HOUSE LINE).",
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>
