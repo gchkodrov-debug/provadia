@@ -517,7 +517,10 @@ document.getElementById('btn-get-quote').addEventListener('click', async () => {
     ? Number(d.outAmountUi)
     : (rawQuote && rawQuote.outAmount ? Number(rawQuote.outAmount) / (10 ** decimalsOut) : 0);
   const impactVal = d.priceImpactPct != null ? d.priceImpactPct : rawQuote?.priceImpactPct;
-  const impact = impactVal != null ? `${(Number(impactVal) * 100).toFixed(2)}%` : '—';
+  const impactPctNum = impactVal != null
+    ? (d.source === 'LIVE_GECKOTERMINAL_CONSTANT_PRODUCT_ESTIMATE' ? Number(impactVal) : Number(impactVal) * 100)
+    : null;
+  const impact = impactPctNum != null && Number.isFinite(impactPctNum) ? `${impactPctNum.toFixed(2)}%` : '—';
   const routeLabels = d.routeLabel
     || ((rawQuote?.routePlan || []).map((r) => r?.swapInfo?.label).filter(Boolean).join(' → '))
     || (d.source || 'Solana AMM Pool');
