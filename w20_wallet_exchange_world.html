@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W20 · Wallet, Exchange &amp; DeFi Universe — PROVADIA 3D World</title>
+  <meta name="description" content="World 20 (W20) The Divided Tide Exchange Citadel: 8 canonical walkable rooms, Gold Chain 777111 vs Cyan Solana Divided Tide Canal, deterministic AMM quote calculator, live File 174 Payment Law tester, and Sovereign Solar Gold Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W20 Wallet, Exchange and DeFi Universe — The Divided Tide 3D Citadel"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W20 · THE DIVIDED TIDE EXCHANGE</div>
+        <div class="lw-sub">8 Canonical Chambers · Gold Chain 777111 vs Cyan Solana · Non-Custodial · File 174 Law</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">Exchange</button>
+      <button type="button" class="lw-btn gold" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/wallet.html">2D Wallet</a>
+      <a class="lw-btn lw-desktop-only" href="/w21_blockchain_world.html">W21 Ledger</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <!-- LEFT DRAWER: LAYER 3 NON-CUSTODIAL EXCHANGE, AMM MATH & FILE 174 PAYMENT LAW -->
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W20 Exchange & Payment Law Console">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · NON-CUSTODIAL EXCHANGE CITADEL</div>
+        <h2 class="lw-h2">The Divided Tide (8 Chambers)</h2>
+      </div>
+      <span class="lw-badge">ZERO CUSTODY</span>
+    </div>
+
+    <div class="lw-kpi-grid">
+      <div class="lw-kpi">
+        <div class="lw-kpi-k">West Tide · Chain 777111</div>
+        <div class="lw-kpi-v" id="w20RpcState">Probing…</div>
+      </div>
+      <div class="lw-kpi">
+        <div class="lw-kpi-k">East Tide · Solana</div>
+        <div class="lw-kpi-v cyan" id="w20SolState">Read-Only</div>
+      </div>
+    </div>
+
+    <!-- Deterministic AMM Constant Product Calculator (x * y = k, 0.25% fee, works 100% offline!) -->
+    <div class="lw-card gold-border">
+      <div class="lw-kicker">DETERMINISTIC AMM SIMULATOR (x · y = k · 0.25% FEE)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+        <input class="lw-input" id="ammInPrv" type="number" min="1" step="10" value="100" aria-label="PRV swap input" />
+        <button type="button" class="lw-btn gold" id="btnCalcAmm">Quote PRV → PMUSD</button>
+      </div>
+      <div id="ammResult" style="margin-top:6px;color:#52f0b5;font-size:11.5px;">
+        Reference Pool (100,000 PRV : 100,000 PMUSD) → 100 PRV yields <strong>99.6507 PMUSD</strong> (0.10% price impact · simulation preview only; signing requires MetaMask).
+      </div>
+    </div>
+
+    <!-- Interactive File 174 Payment Law Tester -->
+    <div class="lw-card">
+      <div class="lw-kicker">FILE 174 PAYMENT LAW LIVE EVALUATOR</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+        <select class="lw-select" id="lawCat" aria-label="Item category">
+          <option value="property">City Property / Deed</option>
+          <option value="service">City Service</option>
+          <option value="software">House Software</option>
+        </select>
+        <select class="lw-select" id="lawRail" aria-label="Payment rail">
+          <option value="PROVADIA_COIN">PROVADIA (PRV)</option>
+          <option value="STRIPE">Stripe</option>
+          <option value="PAYPAL">PayPal</option>
+          <option value="EBAY">eBay</option>
+        </select>
+      </div>
+      <button type="button" class="lw-btn cyan" id="btnEvalLaw" style="width:100%;margin-top:6px;">Evaluate Payment Law</button>
+      <div id="lawVerdict" style="margin-top:6px;color:#dceeff;font-size:11.5px;">
+        95% City Economy: PRV only · House Software: 3-Way · eBay: HARD BLOCKED.
+      </div>
+    </div>
+
+    <div class="lw-row">
+      <a class="lw-btn gold" href="/wallet.html">Open Full Wallet</a>
+      <a class="lw-btn" href="/mint">Living Mint ($245 / $196)</a>
+    </div>
+
+    <div class="lw-kicker" style="margin-top:4px;">8 CANONICAL WALKABLE CHAMBERS (MAYOR AMUN-RA KHEPRI)</div>
+    <div class="lw-station-list" id="w20RoomList"></div>
+    <div class="lw-card" id="w20RoomDetail">Click any chamber in the 3D Citadel or list above to inspect its architectural duty and live endpoint.</div>
+  </aside>
+
+  <!-- RIGHT DRAWER: SOLNIK INSIDE (SOVEREIGN SOLAR GOLD #ffd06b) -->
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W20">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#ffd06b;">SOLNIK INSIDE · SOVEREIGN SOLAR GOLD</div>
+        <h2 class="lw-h2">Divided-Tide Balance Staff</h2>
+      </div>
+      <span class="lw-badge">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="w20SolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="w20SolnikLog">Solnik stands beside the Divided Tide Balance Scale in Sovereign Solar Gold. Ask about AMM math, File 174 Payment Law, or why Chain 777111 and Solana never blend. Seed phrases and private keys are always refused.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="How does the AMM constant-product formula calculate PRV swaps?">AMM Math</button>
+      <button type="button" class="lw-btn" data-quick="What is PROVADIA File 174 Payment Law?">Payment Law</button>
+      <button type="button" class="lw-btn" data-quick="Does PROVADIA ever hold my wallet keys or seed phrase?">Zero Custody</button>
+    </div>
+
+    <form id="w20SolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="w20SolnikInput" type="text" placeholder="Ask Solnik about W20 Exchange, AMM, Payment Law…" aria-label="Ask Solnik Inside W20" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W20 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Divided Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">Balance Scale</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('w20SolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const W20_ROOMS = [
+      { id: 'W20_DIVIDED_TIDE_ATRIUM', shortLabel: '01 Divided Tide Atrium', title: 'Divided Tide Central Atrium', subtitle: 'Gold 777111 vs Cyan Solana', status: 'PROVEN', desc: 'Central marble rotunda bisected by the Gold West Tide (Chain 777111) and Cyan East Tide (Solana Mainnet read-only), beneath the articulated Balance Scale.' },
+      { id: 'W20_STANDALONE_WALLET_HALL', shortLabel: '02 Wallet Vault Hall', title: 'Non-Custodial Wallet Hall', subtitle: 'MetaMask + Phantom', status: 'PROVEN', desc: 'Non-custodial vault pedestal connecting MetaMask (0xbdb97) and Phantom (Solana) with zero server keys and zero email inside wallet flows.' },
+      { id: 'W20_AMM_DEX_FLOOR', shortLabel: '03 AMM DEX Floor', title: 'Constant-Product AMM Floor', subtitle: '0x0B30…7016 · x·y=k', status: 'PROVEN', desc: 'Live ProvadiaConstantProductDEX pit displaying PRV ↔ PMUSD curves and deterministic 0.25% swap quotes.' },
+      { id: 'W20_PAYMENT_LAW_CHAMBER', shortLabel: '04 Payment Law Chamber', title: 'File 174 Payment Law Chamber', subtitle: 'PRV · 3-Way · eBay Blocked', status: 'PROVEN', desc: 'Three marble pillars encoding File 174 constitutional rails: 95% City Economy PRV-only, House Software 3-way, eBay hard-blocked.' },
+      { id: 'W20_ATOMIC_SWAP_STREAMING_HALL', shortLabel: '05 Atomic & Streams', title: 'Atomic Swap & Streaming Hall', subtitle: '0xB7f8…4F5e · Stop-Anytime', status: 'PROVEN', desc: 'Twin synchronized hourglass conduits visualizing ProvadiaAtomicSwap and stop-anytime ProvadiaStreamingSubscriptions.' },
+      { id: 'W20_STAKING_PAYMASTER_ROOM', shortLabel: '06 Fee Abstraction', title: 'Staking & Paymaster Room', subtitle: '0.25% Fee · Zero Fake APY', status: 'PROVEN', desc: 'ProvadiaStakingAndFeeAbstraction relayer arch displaying transparent 0.25% fee mechanics with strictly zero fabricated APY.' },
+      { id: 'W20_SOLANA_READONLY_BOARD', shortLabel: '07 Solana Read-Only', title: 'Solana Observation Gallery', subtitle: '9UE6…pump · Read-Only', status: 'PROVEN', desc: 'Elevated cyan gallery displaying real Solana PROVADIA Token-2022 mint, pool 2fvt…oxDY, and 1-of-1 Living Coin NFT strictly read-only.' },
+      { id: 'W20_TREASURY_SECURITY_DESK', shortLabel: '08 Pre-Sign Security', title: 'Treasury & Pre-Sign Desk', subtitle: 'eth_call · Sealed Seat', status: 'PROVEN', desc: 'Pre-sign simulation chamber confirming eth_call checks and Founder sealed owner seat 0x5933…9796.' },
+    ];
+
+    function showRoom(r) {
+      document.getElementById('w20RoomDetail').innerHTML = `<strong>${escapeHtml(r.title)}</strong> <span class="lw-badge">${escapeHtml(r.status)}</span><br/><span style="color:#dceeff;">${escapeHtml(r.desc)}</span>`;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('w20RoomList');
+    rList.innerHTML = W20_ROOMS.map((r) => `
+      <button type="button" class="lw-station-btn" data-rid="${r.id}">
+        <span><strong>${escapeHtml(r.shortLabel)}</strong></span>
+        <span class="lw-badge">${r.status}</span>
+      </button>
+    `).join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(W20_ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: 'W20',
+      worldName: 'Wallet, Exchange & DeFi Universe',
+      instrumentName: 'The Divided Tide Balance Scale',
+      portalInscription: 'W20 · THE DIVIDED TIDE · GOLD 777111 | CYAN SOLANA',
+      palette: { sky: 0x0b101d, fog: 0x0c1322, floor: 0x161d2b, stone: 0x363a47, bronze: 0xa6823f, gold: 0xffd06b, accent: 0x54ecff, secondary: 0xffd06b },
+      solnikGlowHex: '#ffd06b',
+      solnikAccessory: 'Divided-Tide Balance Staff',
+      mayorName: 'Mayor Amun-Ra Khepri',
+      stations: W20_ROOMS,
+      customCenterpiece: ({ THREE, group, animatedRings, bronzeMat, goldMat, accentMat }) => {
+        // Divided Tide Canal strips on the plinth axis
+        const westGold = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.25, 16), goldMat);
+        westGold.position.set(-1.7, -4.6, 0);
+        group.add(westGold);
+        const eastCyan = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.25, 16), accentMat);
+        eastCyan.position.set(1.7, -4.6, 0);
+        group.add(eastCyan);
+        // Suspended Balance Scale Instrument
+        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 5.4, 16), bronzeMat);
+        group.add(pillar);
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.24, 0.3), goldMat);
+        beam.position.y = 2.4;
+        group.add(beam);
+        const panGold = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.65, 0.35, 24), goldMat);
+        panGold.position.set(-3.1, 0.7, 0);
+        group.add(panGold);
+        const panCyan = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.65, 0.35, 24), accentMat);
+        panCyan.position.set(3.1, 0.7, 0);
+        group.add(panCyan);
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(3.8, 0.1, 12, 64), goldMat);
+        halo.position.y = 1.6;
+        group.add(halo);
+        animatedRings.push({ mesh: halo, axis: 'y', speed: 0.45 });
+      },
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('w20SolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    // Exact deterministic AMM formula
+    document.getElementById('btnCalcAmm').addEventListener('click', () => {
+      const dx = Math.max(0.01, Number(document.getElementById('ammInPrv').value) || 100);
+      const rx = 100000, ry = 100000;
+      const dxAfterFee = dx * 0.9975;
+      const dy = (ry * dxAfterFee) / (rx + dxAfterFee);
+      const impact = ((dx / (rx + dx)) * 100).toFixed(3);
+      document.getElementById('ammResult').innerHTML = `Deterministic Quote (0.25% fee): <strong>${dx.toFixed(2)} PRV → ${dy.toFixed(4)} PMUSD</strong> (${impact}% impact · MetaMask signature required for live execution).`;
+    });
+
+    // Live File 174 Payment Law Evaluator (with instant deterministic offline fallback)
+    document.getElementById('btnEvalLaw').addEventListener('click', async () => {
+      const category = document.getElementById('lawCat').value;
+      const rail = document.getElementById('lawRail').value;
+      const el = document.getElementById('lawVerdict');
+      el.textContent = 'Evaluating File 174 Constitutional Payment Law…';
+      let allowed = false, reason = '';
+      if (rail === 'EBAY') { allowed = false; reason = 'HARD BLOCKED: eBay is constitutionally banned across PROVADIA.'; }
+      else if (category === 'software') { allowed = true; reason = 'ALLOWED: House Software accepts PRV, Stripe, or PayPal (3-Way Rail).'; }
+      else if (rail === 'PROVADIA_COIN') { allowed = true; reason = 'ALLOWED: 95% City Economy settles natively in PROVADIA (PRV).'; }
+      else { allowed = false; reason = `BLOCKED: City ${category} settles exclusively in PRV under File 174.`; }
+      try {
+        const res = await fetch('https://api.provadiacoin.com/api/payment-law/evaluate', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ category, paymentRail: rail, amountUsd: 100 }),
+        }).then((r) => r.ok ? r.json() : null).catch(() => null);
+        if (res && typeof res.allowed === 'boolean') {
+          allowed = res.allowed;
+          reason = res.reason || res.verdict || reason;
+        }
+      } catch {}
+      el.innerHTML = `<strong style="color:${allowed ? '#52f0b5' : '#ffbe5c'};">${allowed ? 'PASS' : 'BLOCKED'}</strong> — ${escapeHtml(reason)}`;
+    });
+
+    // Live dual-chain probe
+    (async () => {
+      try {
+        const rpc = await fetch('https://rpc.provadiacoin.com', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] }),
+        }).then((r) => r.ok ? r.json() : null).catch(() => null);
+        document.getElementById('w20RpcState').textContent = rpc?.result ? `LIVE #${parseInt(rpc.result, 16)}` : 'AWAITING NODE';
+      } catch { document.getElementById('w20RpcState').textContent = 'OFFLINE'; }
+      try {
+        const sol = await fetch('https://api.provadiacoin.com/api/coin/solana').then((r) => r.ok ? r.json() : null).catch(() => null);
+        const p = sol?.market?.priceUsd ?? sol?.priceUsd;
+        document.getElementById('w20SolState').textContent = p ? `$${Number(p).toFixed(6)} RO` : '9UE6…pump RO';
+      } catch {}
+    })();
+
+    // Solnik Inside W20 + Client-Side Secret/Mnemonic Refusal Guard
+    async function runSolnik(q) {
+      const log = document.getElementById('w20SolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q)) {
+        log.textContent = '[SOVEREIGN SHIELD REFUSAL] Never paste private keys or seed phrases into any website or AI. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik (Sovereign Solar Gold) calculating offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: 'W20',
+        worldName: 'Wallet, Exchange & DeFi Universe',
+        worldContextSummary: 'The Divided Tide separates Chain 777111 (PRV/PMUSD) from Solana Mainnet (PROVADIA read-only). Deterministic 0.25% AMM math, File 174 Payment Law (95% PRV, House Software 3-way, eBay blocked), 100% non-custodial.',
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('w20SolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('w20SolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('w20SolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

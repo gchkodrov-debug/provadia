@@ -832,7 +832,7 @@ export function buildWorldWalkInHouseV12(THREE, mats, holoScreens, worldCode = '
 
   // Arrange all remaining rooms into walkable West, East, and North side chambers with real open doorways!
   const sideSpecs = rawRooms.slice(1);
-  const maxVisualChambers = Math.min(sideSpecs.length, 9);
+  const maxVisualChambers = Math.min(sideSpecs.length, 10);
 
   // Deterministic chamber slot layout around the Central Atrium:
   // West wing (x = -19..-12), East wing (x = +12..+19), North wing (z = -20..-12)
@@ -846,6 +846,7 @@ export function buildWorldWalkInHouseV12(THREE, mats, holoScreens, worldCode = '
     { wing: 'NORTH', cx: 11.8, cz: -17.5, w: 9.5, d: 10.5, doorYaw: 0 },
     { wing: 'WEST', cx: -28.0, cz: -6.2, w: 9.5, d: 9.2, doorYaw: Math.PI * 0.5 },
     { wing: 'EAST', cx: 28.0, cz: -6.2, w: 9.5, d: 9.2, doorYaw: -Math.PI * 0.5 },
+    { wing: 'NORTH', cx: 0, cz: -28.2, w: 9.5, d: 9.5, doorYaw: 0 },
   ];
 
   // Prioritize W22 "One-of-One Room" or W02 "Birth Record Room" into Slot 0 (North Grand Sightline!)

@@ -1,5 +1,5 @@
-/* PROVADIA PWA Service Worker (v26.0 · File 304 Karpathy Build + v25.0 Civilization Restoration + File 298 Browser Computer v23.0 + File 288 Comms + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
-const CACHE_NAME = 'provadia-shell-v28-2';
+/* PROVADIA PWA Service Worker (v29.0 · File 305 Part 8 Four Semi-Built Worlds + HA-E01 Live + File 304 Karpathy Build + v25.0 Civilization Restoration + File 298 Browser Computer v23.0 + File 288 Comms + File 285 Unlocked Mint) — Never precaches heavy master GLBs/MP4s */
+const CACHE_NAME = 'provadia-shell-v29-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
 const SHELL_URLS = [
   '/favicon.ico',
@@ -49,6 +49,11 @@ const SHELL_URLS = [
   '/house_panels.html',
   '/surfer.html',
   '/w15_agents.html',
+  '/w18_sovereign_estates_world.html',
+  '/w20_wallet_exchange_world.html',
+  '/w21_blockchain_world.html',
+  '/css/provadia_living_world_v29.css',
+  '/world/provadia_living_world_shell_v29.mjs',
   '/css/provadia_screens_v18.css',
   '/js/provadia_screens_nav_v18.mjs',
   '/js/provadia_citizen_arrangement_v18.mjs',

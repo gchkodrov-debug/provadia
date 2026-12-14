@@ -160,6 +160,30 @@ export function buildAiCityW15(THREE, mats, holoScreens) {
     addMesh(terrainGroup, new THREE.CylinderGeometry(0.32, 0.36, 4.6, 8), M.agedTimber, px, 1.0, 43.0, 0, 0, 0, true, true);
   }
 
+  // LAYER 1: MONUMENTAL SOUTHERN LANDING PIER ENTRANCE PORTAL ARCH (0, 2.4, 31.5)
+  const w15Portal = new THREE.Group();
+  w15Portal.name = 'W15_Layer1_Entrance_Portal_Arch';
+  w15Portal.position.set(0, 2.4, 31.5);
+  addMesh(w15Portal, new THREE.BoxGeometry(1.45, 7.4, 1.55), M.ashlarStone, -4.4, 3.7, 0);
+  addMesh(w15Portal, new THREE.BoxGeometry(1.45, 7.4, 1.55), M.ashlarStone, 4.4, 3.7, 0);
+  addMesh(w15Portal, new THREE.BoxGeometry(11.2, 1.15, 1.9), M.darkBronze, 0, 7.8, 0);
+  addMesh(w15Portal, new THREE.BoxGeometry(9.6, 0.28, 2.05), M.orichalcumGold, 0, 8.48, 0);
+  const w15PortalRing = addMesh(w15Portal, new THREE.TorusGeometry(3.25, 0.14, 12, 48), M.orichalcumGold, 0, 4.2, 0, 0, 0, 0, false, false);
+  rotatingRings.push({ mesh: w15PortalRing, speedY: 0.35, speedX: 0 });
+  group.add(w15Portal);
+
+  // LAYER 2: EAST FORUM 4-RING LIVING MAP HOLOGRAM TABLE (18, 2.4, 22)
+  const w15MapTable = new THREE.Group();
+  w15MapTable.name = 'W15_East_Forum_4Ring_Living_Map_Table';
+  w15MapTable.position.set(18, 2.4, 22);
+  addMesh(w15MapTable, new THREE.CylinderGeometry(3.2, 3.55, 1.15, 24), M.ashlarStone, 0, 0.58, 0);
+  addMesh(w15MapTable, new THREE.TorusGeometry(3.22, 0.12, 10, 48), M.orichalcumGold, 0, 1.18, 0, Math.PI * 0.5, 0, 0, false, false);
+  [0.75, 1.45, 2.15, 2.8].forEach((r, idx) => {
+    const ring = addMesh(w15MapTable, new THREE.TorusGeometry(r, 0.05, 8, 40), idx % 2 === 0 ? conduitMat : M.orichalcumGold, 0, 1.24, 0, Math.PI * 0.5, 0, 0, false, false);
+    rotatingRings.push({ mesh: ring, speedY: 0, speedX: 0 });
+  });
+  group.add(w15MapTable);
+
   // Elevated Northern Citadel Terrace (y = 5.4 top, z = -54..-26)
   addMesh(terrainGroup, new THREE.BoxGeometry(102, 5.2, 28), M.ashlarStone, 0, 2.8, -40, 0, 0, 0, true, true);
   addMesh(terrainGroup, new THREE.BoxGeometry(103, 0.42, 29), M.marbleTrim, 0, 5.32, -40, 0, 0, 0, false, true);

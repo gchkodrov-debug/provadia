@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W21 · Blockchain Nervous System &amp; Sovereign Ledger Hall — PROVADIA 3D World</title>
+  <meta name="description" content="World 21 (W21) Living 3D Blockchain Nervous System: Monumental Entrance Portal, 22 clickable Chain 777111 Contract Monoliths, Dual-World Astral Orrery separating Chain 777111 from Solana Mainnet, live Proof-of-Craft, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W21 Blockchain Nervous System — Sovereign Ledger Hall 3D World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W21 · SOVEREIGN LEDGER HALL</div>
+        <div class="lw-sub">22 Chain 777111 Contract Monoliths · Dual-World Astral Orrery · Non-Custodial · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">Ledger</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/blockchain.html">2D Hub</a>
+      <a class="lw-btn lw-desktop-only" href="/w20_wallet_exchange_world.html">W20 Exchange</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <!-- LEFT DRAWER: LAYER 3 WORKING NON-CUSTODIAL BLOCKCHAIN CONTROLS -->
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W21 Live Blockchain Nervous System Controls">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · NON-CUSTODIAL LIVE LEDGER</div>
+        <h2 class="lw-h2">Chain 777111 &amp; Solana Mainnet</h2>
+      </div>
+      <button type="button" class="lw-btn" id="btnRefreshW21" style="min-height:32px;padding:4px 8px;">↻</button>
+    </div>
+
+    <div class="lw-kpi-grid">
+      <div class="lw-kpi">
+        <div class="lw-kpi-k">Chain 777111 Block</div>
+        <div class="lw-kpi-v cyan" id="w21Block">Reading…</div>
+      </div>
+      <div class="lw-kpi">
+        <div class="lw-kpi-k">Sealed Contracts</div>
+        <div class="lw-kpi-v mint" id="w21ContractsCount">22 / 22</div>
+      </div>
+      <div class="lw-kpi">
+        <div class="lw-kpi-k">Solana PROVADIA</div>
+        <div class="lw-kpi-v" id="w21SolPrice">Reading…</div>
+      </div>
+      <div class="lw-kpi">
+        <div class="lw-kpi-k">Proof-of-Craft Gas</div>
+        <div class="lw-kpi-v mint" id="w21CraftStatus">$0 User Gas</div>
+      </div>
+    </div>
+
+    <div class="lw-card gold-border">
+      <strong>Strict Two-World Separation Law:</strong><br/>
+      <span style="color:#ecc46a;">Inner Gold Ring:</span> Sovereign Chain <code>777111</code> (<code>0xbdb97</code> · PRV &amp; live-queried PMUSD).<br/>
+      <span style="color:#54ecff;">Outer Cyan Ring:</span> Solana Mainnet Token-2022 (<code>9UE6…pump</code> · Pool <code>2fvt…oxDY</code> · Read-Only). Never blended. Zero custody; PROVADIA never asks for seed phrases or private keys.
+    </div>
+
+    <div class="lw-card warn-border" id="w21InspectorCard">
+      <div class="lw-kicker">CLICK ANY OF THE 22 3D MONOLITHS OR PICK BELOW</div>
+      <div id="w21InspectorBody" style="margin-top:5px;">
+        Select any contract monolith in the 3D rotunda to inspect its sealed Chain <code>777111</code> address, phase, and on-chain duty. Unaudited bridges &amp; PMUSD remain honestly <strong>FROZEN</strong> pending external audit.
+      </div>
+    </div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn gold" id="btnAdd777111">Add Chain 777111 (MetaMask)</button>
+      <a class="lw-btn" href="/contracts_22.html">All 22 Contracts</a>
+      <a class="lw-btn" href="/coin.html">Solana Coin</a>
+      <a class="lw-btn" href="/explorer.html">Explorer</a>
+    </div>
+
+    <div class="lw-kicker" style="margin-top:4px;">22 SEALED CHAIN 777111 MONOLITHS</div>
+    <div class="lw-station-list" id="w21MonolithList"></div>
+
+    <div class="lw-card">
+      <div class="lw-kicker">LIVE RSS NEWS &amp; 1-OF-1 LIVING COIN NFT</div>
+      <div id="w21NewsBox" style="margin-top:4px;color:#b8d4f0;">Loading live public RSS feed…</div>
+    </div>
+  </aside>
+
+  <!-- RIGHT DRAWER: LAYER 3 SOLNIK INSIDE (FILE 188 + BUILD 2 OFFLINE-FIRST) -->
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W21">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">SOLNIK INSIDE · MCR-0150</div>
+        <h2 class="lw-h2">Ledger Keeper · Advisory Only</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="w21SolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="w21SolnikLog">Solnik MCR-0150 stands at the Sovereign Ledger Hall plinth. Click any of the 22 Contract Monoliths or ask below — works even in Airplane Mode with zero wallet custody and $0.00 spend.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Why are Chain 777111 and Solana separated?">Dual-Chain Law</button>
+      <button type="button" class="lw-btn" data-quick="Explain the 22 sealed contracts on Chain 777111.">22 Contracts</button>
+      <button type="button" class="lw-btn" data-quick="How does non-custodial security work here?">Zero Custody</button>
+    </div>
+
+    <form id="w21SolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="w21SolnikInput" type="text" placeholder="Ask Solnik about Chain 777111, contracts, Solana, Proof-of-Craft…" aria-label="Ask Solnik Inside W21" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn mint" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" id="btnW21Support" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- BOTTOM SURFER 5-PHASE & CAMERA CHOREOGRAPHY BAR -->
+  <nav class="lw-bottom-bar lw-hud" aria-label="W21 AI Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate Rings</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">Dual Orrery</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('w21SolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const CANONICAL_22_CONTRACTS = [
+      { id: 'C01', shortLabel: '01 NativeCoin', title: 'ProvadiaNativeCoin (PRV)', phase: 'Phase 1 · Spine', addr: '0x5FbDB2315678afecb367f032d93F642f64180aa3', status: 'LIVE' },
+      { id: 'C02', shortLabel: '02 Governance', title: 'ProvadiaGovernanceDAO', phase: 'Phase 1 · Spine', addr: '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512', status: 'LIVE' },
+      { id: 'C03', shortLabel: '03 Treasury', title: 'ProvadiaTreasuryReserve', phase: 'Phase 1 · Spine', addr: '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0', status: 'LIVE' },
+      { id: 'C04', shortLabel: '04 EventBus', title: 'ProvadiaEventBus', phase: 'Phase 2 · Senses', addr: '0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9', status: 'LIVE' },
+      { id: 'C05', shortLabel: '05 Oracle', title: 'ProvadiaOracleFeed', phase: 'Phase 2 · Senses', addr: '0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9', status: 'LIVE' },
+      { id: 'C06', shortLabel: '06 Attest', title: 'ProvadiaAttestationRegistry', phase: 'Phase 2 · Senses', addr: '0x5FC8d32690cc91D4c39d9d3abcBD16989F875707', status: 'LIVE' },
+      { id: 'C07', shortLabel: '07 Provenance', title: 'ProvadiaProvenanceLedger', phase: 'Phase 3 · Memory', addr: '0x0165878A594ca255338adfa4d48449f69242Eb8F', status: 'LIVE' },
+      { id: 'C08', shortLabel: '08 Chronicle', title: 'ProvadiaCivilizationChronicle', phase: 'Phase 3 · Memory', addr: '0xa513E6E4b8f2a923D98304ec87F64353C4D5C853', status: 'LIVE' },
+      { id: 'C09', shortLabel: '09 CraftSeals', title: 'ProvadiaCraftSealRegistry', phase: 'Phase 3 · Memory', addr: '0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6', status: 'LIVE' },
+      { id: 'C10', shortLabel: '10 Escrow', title: 'ProvadiaChamberEscrow', phase: 'Phase 4 · Hands', addr: '0x8A791620dd6260079BF849Dc5567aDC3F2FdC318', status: 'LIVE' },
+      { id: 'C11', shortLabel: '11 Orders', title: 'ProvadiaServiceOrders', phase: 'Phase 4 · Hands', addr: '0x610178dA211FEF7D417bC0e6FeD39F05609AD788', status: 'LIVE' },
+      { id: 'C12', shortLabel: '12 AtomicSwap', title: 'ProvadiaAtomicSwap', phase: 'Phase 4 · Hands', addr: '0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e', status: 'LIVE' },
+      { id: 'C13', shortLabel: '13 Subscriptions', title: 'ProvadiaStreamingSubscriptions', phase: 'Phase 4 · Hands', addr: '0x0DCd1Bf9A1b36cE34237eEaFef220932846BCD82', status: 'LIVE' },
+      { id: 'C14', shortLabel: '14 TokenFactory', title: 'ProvadiaTokenFactory (PMUSD)', phase: 'Phase 4 · Hands', addr: '0x9A676e781A523b5d0C0e43731313A708CB607508', status: 'LIVE' },
+      { id: 'C15', shortLabel: '15 ConstantDEX', title: 'ProvadiaConstantProductDEX', phase: 'Phase 4 · Hands', addr: '0x0B306BF915C4d645ff596e518fAf3F9669b97016', status: 'LIVE' },
+      { id: 'C16', shortLabel: '16 StakingFee', title: 'ProvadiaStakingAndFeeAbstraction', phase: 'Phase 4 · Hands', addr: '0x959922bE3CAee4b8Cd9a407cc3ac1C251C2007B1', status: 'LIVE' },
+      { id: 'C17', shortLabel: '17 Citizens', title: 'ProvadiaCitizenPassportID', phase: 'Phase 5 · Identity', addr: '0x9A9f2CCfdE556A7E9Ff0848998Aa4a0CFD8863AE', status: 'LIVE' },
+      { id: 'C18', shortLabel: '18 Deeds', title: 'ProvadiaPropertyAndProductDeeds', phase: 'Phase 5 · Identity', addr: '0xc6e7DF5E7b4f2A278906862b61205850344D4e7d', status: 'LIVE' },
+      { id: 'C19', shortLabel: '19 Reputation', title: 'ProvadiaReputationAndBadges', phase: 'Phase 5 · Identity', addr: '0x59b670e9fA9D0A427751Af201D676719a970857b', status: 'LIVE' },
+      { id: 'C20', shortLabel: '20 BridgeFreeze', title: 'ProvadiaSolanaBridgeAndCrossChain', phase: 'Phase 6 · Immune', addr: '0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44', status: 'HOLD' },
+      { id: 'C21', shortLabel: '21 ScamAudit', title: 'ProvadiaScamAndAuditRegistry', phase: 'Phase 6 · Immune', addr: '0x4ed7c70F96B99c776995fB64377f0d4aB3B0e1C1', status: 'LIVE' },
+      { id: 'C22', shortLabel: '22 VoiceMind', title: 'ProvadiaVoiceTrinityAndMind', phase: 'Phase 6 · Immune', addr: '0xa85233C63b9Ee964Add6F2cffe00Fd84eb32338f', status: 'LIVE' },
+    ];
+
+    function inspectMonolith(st) {
+      const body = document.getElementById('w21InspectorBody');
+      body.innerHTML = `
+        <strong>${escapeHtml(st.title)}</strong> <span class="lw-badge ${st.status === 'HOLD' ? 'hold' : ''}">${escapeHtml(st.status)}</span><br/>
+        <span style="color:#9eb9d4;">${escapeHtml(st.phase)}</span><br/>
+        <code style="font-size:10.5px;color:#54ecff;word-break:break-all;">${escapeHtml(st.addr)}</code><br/>
+        <span style="color:#dceeff;">Sealed on Chain 777111 (Owner: 0x5933…9796 · Zero server private keys).${st.status === 'HOLD' ? ' Unaudited cross-chain bridge honestly frozen pending external audit.' : ''}</span>
+      `;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.cid === st.id));
+    }
+
+    const listEl = document.getElementById('w21MonolithList');
+    listEl.innerHTML = CANONICAL_22_CONTRACTS.map((c) => `
+      <button type="button" class="lw-station-btn" data-cid="${c.id}">
+        <span><strong>${escapeHtml(c.shortLabel)}</strong> · ${escapeHtml(c.phase.split('·')[1] || '')}</span>
+        <span class="lw-badge ${c.status === 'HOLD' ? 'hold' : ''}">${c.status}</span>
+      </button>
+    `).join('');
+    listEl.querySelectorAll('.lw-station-btn').forEach((btn, idx) => {
+      btn.addEventListener('click', () => inspectMonolith(CANONICAL_22_CONTRACTS[idx]));
+    });
+
+    // Build bespoke W21 3D Dual-World Astral Orrery + 22 Contract Monoliths
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: 'W21',
+      worldName: 'Blockchain Nervous System',
+      instrumentName: 'Dual-World Astral Orrery',
+      portalInscription: 'W21 · BLOCKCHAIN NERVOUS SYSTEM · 22 SEALED MONOLITHS',
+      palette: { sky: 0x06101c, fog: 0x071321, floor: 0x0f1a28, stone: 0x223244, bronze: 0x99763c, gold: 0xebc66d, accent: 0x54ecff, secondary: 0xf4cc73 },
+      solnikGlowHex: '#54ecff',
+      solnikAccessory: 'Chain 777111 Ledger Staff',
+      mayorName: 'Mayor Kaelen Vault',
+      stations: CANONICAL_22_CONTRACTS.map((c) => ({ ...c, subtitle: c.phase })),
+      customCenterpiece: ({ THREE, group, animatedRings, bronzeMat, goldMat, accentMat, stoneMat }) => {
+        // Inner Gold Ring = Chain 777111 (PRV)
+        const core = new THREE.Mesh(new THREE.OctahedronGeometry(1.45, 1), goldMat);
+        group.add(core);
+        animatedRings.push({ mesh: core, axis: 'y', speed: 0.55 });
+        const ring777 = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.17, 14, 60), goldMat);
+        group.add(ring777);
+        animatedRings.push({ mesh: ring777, axis: 'x', speed: 0.45 });
+        // Obsidian Separator Ring = ProvadiaSolanaBridgeAndCrossChain (FROZEN)
+        const sepRing = new THREE.Mesh(new THREE.TorusGeometry(3.35, 0.15, 12, 60), stoneMat);
+        sepRing.rotation.x = Math.PI / 2;
+        group.add(sepRing);
+        // Outer Cyan Ring = Solana Mainnet PROVADIA Token-2022 (READ-ONLY)
+        const ringSol = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.14, 14, 64), accentMat);
+        group.add(ringSol);
+        animatedRings.push({ mesh: ringSol, axis: 'y', speed: -0.34 });
+        const crown = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.08, 12, 48), bronzeMat);
+        crown.position.y = 2.6;
+        crown.rotation.x = Math.PI / 2;
+        group.add(crown);
+        animatedRings.push({ mesh: crown, axis: 'z', speed: 0.6 });
+      },
+      onSelectStation: (st) => inspectMonolith(st),
+      onSelectSolnik: () => {
+        document.getElementById('drawerSolnik').classList.add('is-mobile-open');
+        document.getElementById('w21SolnikInput').focus();
+      },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    // Surfer 5-Phase, Camera & TOD controls
+    document.querySelectorAll('[data-phase]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        world.setSurferPhase(btn.dataset.phase);
+      });
+    });
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    // Mobile drawer toggles
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    // Live non-custodial data hydration
+    async function hydrateW21() {
+      try {
+        const rpc = await fetch('https://rpc.provadiacoin.com', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] }),
+        }).then((r) => r.ok ? r.json() : null).catch(() => null);
+        document.getElementById('w21Block').textContent = rpc?.result ? `#${parseInt(rpc.result, 16)}` : 'AWAITING RPC';
+      } catch { document.getElementById('w21Block').textContent = 'OFFLINE'; }
+
+      try {
+        const [sol, sm, news] = await Promise.all([
+          fetch('https://api.provadiacoin.com/api/coin/solana').then((r) => r.ok ? r.json() : null).catch(() => null),
+          fetch('https://api.provadiacoin.com/api/saltmint/status').then((r) => r.ok ? r.json() : null).catch(() => null),
+          fetch('https://api.provadiacoin.com/api/blockchain/news').then((r) => r.ok ? r.json() : null).catch(() => null),
+        ]);
+        const priceUsd = sol?.market?.priceUsd ?? sol?.priceUsd;
+        document.getElementById('w21SolPrice').textContent = priceUsd ? `$${Number(priceUsd).toFixed(6)}` : 'Read-Only Live';
+        if (sm?.receiptsCount != null) {
+          document.getElementById('w21CraftStatus').textContent = `${sm.receiptsCount} Receipts · $0 Gas`;
+        }
+        const items = Array.isArray(news?.items) ? news.items.slice(0, 3) : [];
+        document.getElementById('w21NewsBox').innerHTML = items.length
+          ? items.map((it) => `• <a href="${escapeHtml(it.link || '#')}" target="_blank" rel="noopener" style="color:#54ecff;">${escapeHtml(it.title || 'Live Blockchain Update')}</a>`).join('<br/>')
+          : '1-of-1 Living Coin NFT: <code>7vDNNu…AuFVV</code> (Solana Mainnet, Read-Only).';
+      } catch {}
+    }
+    document.getElementById('btnRefreshW21').addEventListener('click', hydrateW21);
+    hydrateW21();
+
+    // MetaMask non-custodial Add Chain 777111
+    document.getElementById('btnAdd777111').addEventListener('click', async () => {
+      const log = document.getElementById('w21InspectorBody');
+      if (!window.ethereum) {
+        log.textContent = 'MetaMask not detected in this browser. Chain 777111 RPC: https://rpc.provadiacoin.com · Chain ID: 777111 (0xbdb97) · Symbol: PRV.';
+        return;
+      }
+      try {
+        await window.ethereum.request({
+          method: 'wallet_addEthereumChain',
+          params: [{ chainId: '0xbdb97', chainName: 'PROVADIA Sovereign Chain', rpcUrls: ['https://rpc.provadiacoin.com'], nativeCurrency: { name: 'PROVADIA', symbol: 'PRV', decimals: 18 }, blockExplorerUrls: ['https://provadiacoin.com/explorer.html'] }],
+        });
+        log.textContent = 'Chain 777111 (0xbdb97) ready in your MetaMask. Non-custodial: only your own wallet signs.';
+      } catch (e) { log.textContent = `Wallet action cancelled or declined: ${e?.message || 'user rejected'}`; }
+    });
+
+    // Solnik Inside W21 (Offline-First + Free VPS Wake)
+    async function runSolnik(q) {
+      const log = document.getElementById('w21SolnikLog');
+      log.textContent = 'Solnik MCR-0150 thinking (offline-first, $0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: 'W21',
+        worldName: 'Blockchain Nervous System',
+        worldContextSummary: '22 sealed Chain 777111 contracts (0xbdb97, PRV) strictly separated from Solana Mainnet PROVADIA Token-2022 (9UE6…pump). Zero custody, zero seed phrases, unaudited bridges frozen.',
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('w21SolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('w21SolnikInput');
+      runSolnik(inp.value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('w21SolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

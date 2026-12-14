@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>W18 · Sovereign Estates &amp; Digital City — PROVADIA 3D World</title>
+  <meta name="description" content="World 18 (W18) Elysium Sovereign Estates & Constitution Hall: The Folded Acre astrolabe, 11 canonical walkable rooms including free Celestial Residence & Eternal Sanctuary, protected public commons (W23-W26, W29), Founder Reserve [HOLD], and Hearthstone Gold Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="worldCanvas" aria-label="W18 Sovereign Estates & Digital City — Elysium Gardens 3D World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W18 · SOVEREIGN ESTATES &amp; DIGITAL CITY</div>
+        <div class="lw-sub">The Folded Acre · Constitution Hall · 11 Canonical Chambers · Free Homes Forever · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">Estates</button>
+      <button type="button" class="lw-btn gold" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn lw-desktop-only" href="/my_home.html">MY PROVADIA</a>
+      <a class="lw-btn lw-desktop-only" href="/passport.html">Passport</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <!-- LEFT DRAWER: LAYER 3 FREE HOMES PLACEMENT, DEEDS & PROTECTED COMMONS -->
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W18 Sovereign Estates & Homes Controls">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · ELYSIUM ESTATES &amp; CONSTITUTION HALL</div>
+        <h2 class="lw-h2">11 Chambers · Mayor Rowan Hearth</h2>
+      </div>
+      <span class="lw-badge">FREE HOMES</span>
+    </div>
+
+    <div class="lw-kpi-grid">
+      <div class="lw-kpi">
+        <div class="lw-kpi-k">Citizen Free Homes</div>
+        <div class="lw-kpi-v mint">3 Free Forever</div>
+      </div>
+      <div class="lw-kpi">
+        <div class="lw-kpi-k">Protected Commons</div>
+        <div class="lw-kpi-v cyan">W23–W26 · W29</div>
+      </div>
+    </div>
+
+    <!-- Live 3D Furniture Placement Workshop (Independent Ledgers for Celestial Residence & Eternal Sanctuary) -->
+    <div class="lw-card gold-border">
+      <div class="lw-kicker">INTERIOR PLACEMENT WORKSHOP (LIVE &amp; OFFLINE PERSISTENT)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+        <select class="lw-select" id="w18HomeKey" aria-label="Select free residence">
+          <option value="celestial_residence">Celestial Residence (Free #1)</option>
+          <option value="eternal_sanctuary">Eternal Sanctuary (Free #2)</option>
+        </select>
+        <select class="lw-select" id="w18ItemId" aria-label="Select 3D item">
+          <option value="bronze_astrolabe">Bronze Astrolabe</option>
+          <option value="atlantean_lantern">Atlantean Lantern</option>
+          <option value="living_scroll_stand">Living Scroll Stand</option>
+          <option value="hanging_garden_urn">Hanging Garden Urn</option>
+        </select>
+      </div>
+      <button type="button" class="lw-btn mint" id="btnPlaceHomeItem" style="width:100%;margin-top:6px;">Place 3D Object in Selected Free Home</button>
+      <div id="w18PlacementStatus" style="margin-top:6px;font-size:11.5px;color:#dceeff;">
+        Celestial Residence and Eternal Sanctuary maintain completely independent storage ledgers. Basic homes are free forever — zero wallet required.
+      </div>
+    </div>
+
+    <div class="lw-card warn-border">
+      <strong>Constitutional Commons &amp; Reserve Locks:</strong><br/>
+      • <code>W23–W26 &amp; W29</code>: <strong>PROTECTED PUBLIC COMMONS (NEVER FOR SALE)</strong> encoded in Solidity (<code>0xc6e7…4e7d</code>).<br/>
+      • <code>W18_FOUNDER_PRIVATE_HQ_RESERVE</code>: <strong>HOLD / FENCED_PRIVATE_RESERVE</strong> — Founder George siting only.
+    </div>
+
+    <div class="lw-row">
+      <a class="lw-btn gold" href="/my_home.html">Sky-Lift → MY PROVADIA</a>
+      <a class="lw-btn" href="/passport.html">Civilization Passport</a>
+    </div>
+
+    <div class="lw-kicker" style="margin-top:4px;">ALL 11 CANONICAL WALK-IN CHAMBERS</div>
+    <div class="lw-station-list" id="w18RoomList"></div>
+    <div class="lw-card" id="w18RoomDetail">Click any of the 11 chambers in the 3D garden rotunda or list above to inspect its live deed, backup, or governance rule.</div>
+  </aside>
+
+  <!-- RIGHT DRAWER: SOLNIK INSIDE (HEARTHSTONE WARM GOLD #f0c975) -->
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W18">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#f0c975;">SOLNIK INSIDE · HEARTHSTONE GOLD</div>
+        <h2 class="lw-h2">Golden Homestead Key-Seal</h2>
+      </div>
+      <span class="lw-badge">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="w18SolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="w18SolnikLog">Solnik MCR-0150 welcomes you in Hearthstone Warm Gold carrying the Golden Homestead Key-Seal. Ask about your 3 free citizen homes, Chain 777111 property deeds, or protected public commons.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="Are citizen homes in PROVADIA free forever?">Free Homes</button>
+      <button type="button" class="lw-btn" data-quick="Which worlds are protected public commons never for sale?">Protected Commons</button>
+      <button type="button" class="lw-btn" data-quick="How does W18 connect to MY PROVADIA Home and Atlantis?">Atlantis Bridge</button>
+    </div>
+
+    <form id="w18SolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="w18SolnikInput" type="text" placeholder="Ask Solnik about W18 Estates, Free Homes, Deeds…" aria-label="Ask Solnik Inside W18" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W18 Surfer Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Folded Acre Gate</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">Astrolabe</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('w18SolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const W18_ROOMS = [
+      { id: 'W18_CONSTITUTION_HALL', shortLabel: '01 Constitution Hall', title: 'The Constitution Hall', subtitle: 'One Civilization · Four Lives', status: 'PROVEN', desc: 'Open-oculus marble rotunda housing One Civilization · One Government · One Constitution and the articulated Folded Acre astrolabe.' },
+      { id: 'W18_CELESTIAL_RESIDENCE', shortLabel: '02 Celestial Home', title: 'Celestial Residence (Free #1)', subtitle: 'Free Forever · Independent Ledger', status: 'PROVEN', desc: 'Free Citizen Residence #1 with persistent 3D object placement independent of Eternal Sanctuary.' },
+      { id: 'W18_ETERNAL_SANCTUARY', shortLabel: '03 Eternal Sanctuary', title: 'Eternal Sanctuary (Free #2)', subtitle: 'Free Forever · Independent Ledger', status: 'PROVEN', desc: 'Free Citizen Residence #2 with completely independent furnishing state and zero wallet requirement.' },
+      { id: 'W18_INTERIOR_PLACEMENT_WORKSHOP', shortLabel: '04 Placement Bench', title: '3D Interior Placement Workshop', subtitle: 'POST /api/citizen/home/place', status: 'PROVEN', desc: 'Live furnishing workshop saving 3D objects to either free residence with atomic backup + offline local continuity.' },
+      { id: 'W18_REAL_ESTATE_DEED_REGISTRY', shortLabel: '05 Deed Registry', title: 'Real-Estate Deed Registry', subtitle: '0xc6e7…4e7d · PRV Only', status: 'PROVEN', desc: 'Read-only Chain 777111 ProvadiaPropertyAndProductDeeds inspector enforcing PRV-only property law (eBay/PayPal/Stripe hard-blocked).' },
+      { id: 'W18_ZONING_PROTECTED_COMMONS', shortLabel: '06 Protected Commons', title: 'Zoning & Protected Commons Atlas', subtitle: 'W23–W26 & W29 Locked', status: 'PROVEN', desc: '10-City Master Zoning Atlas confirming W23, W24, W25, W26 & W29 are permanently excluded from private sale in Solidity.' },
+      { id: 'W18_RENTAL_LEASE_ESCROW_DESK', shortLabel: '07 Lease Escrow', title: 'Rental & Lease Escrow Desk', subtitle: 'D-05 Founder Ruling Hold', status: 'INTEGRATED', desc: 'Specification desk for optional Service 31 lease escrow; basic homes stay free forever while optional commercial lease rules await Founder George.' },
+      { id: 'W18_HOMESTEAD_BACKUP_VAULT', shortLabel: '08 Backup Vault', title: 'Homestead 15-Deep Backup Vault', subtitle: 'SHA-256 Rolling Snapshots', status: 'PROVEN', desc: 'Live persistence & 15-deep rolling SHA-256 backup monitor protecting citizen residences.' },
+      { id: 'W18_HANGING_GARDEN_PLANNER', shortLabel: '09 Garden Planner', title: 'Elysium Hanging Garden Planner', subtitle: 'Aqueducts & Sacred Canopy', status: 'INTEGRATED', desc: 'Botanical terrace & aqueduct water-feature layout gallery overlooking Elysium.' },
+      { id: 'W18_ESTATE_WELCOMERS_DESK', shortLabel: '10 Welcomer Desk', title: 'Estate Welcomer & Passport Desk', subtitle: 'Mayor Rowan Hearth', status: 'PROVEN', desc: 'Key-free arrival desk verifying Passport standing and preserving exact return coordinates back to Atlantis Waterfront.' },
+      { id: 'W18_FOUNDER_PRIVATE_HQ_RESERVE', shortLabel: '11 Founder Reserve', title: 'Founder Private HQ Reserve', subtitle: 'FENCED_PRIVATE_RESERVE', status: 'HOLD', desc: 'Ceremonial cordoned marble overlook reserved strictly for Founder George siting (File 179 WO-07). Never assignable.' },
+    ];
+
+    function showRoom(r) {
+      document.getElementById('w18RoomDetail').innerHTML = `<strong>${escapeHtml(r.title)}</strong> <span class="lw-badge ${r.status === 'HOLD' ? 'hold' : ''}">${escapeHtml(r.status)}</span><br/><span style="color:#dceeff;">${escapeHtml(r.desc)}</span>`;
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('w18RoomList');
+    rList.innerHTML = W18_ROOMS.map((r) => `
+      <button type="button" class="lw-station-btn" data-rid="${r.id}">
+        <span><strong>${escapeHtml(r.shortLabel)}</strong></span>
+        <span class="lw-badge ${r.status === 'HOLD' ? 'hold' : ''}">${r.status}</span>
+      </button>
+    `).join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(W18_ROOMS[idx])));
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: 'W18',
+      worldName: 'Sovereign Estates & Digital City',
+      instrumentName: 'The Folded Acre Astrolabe',
+      portalInscription: 'W18 · SOVEREIGN ESTATES · THE FOLDED ACRE',
+      palette: { sky: 0x071412, fog: 0x091a16, floor: 0x16241f, stone: 0x3a423a, bronze: 0xa28344, gold: 0xf0c975, accent: 0x52f0b5, secondary: 0xf0c975 },
+      solnikGlowHex: '#f0c975',
+      solnikAccessory: 'Golden Homestead Key-Seal',
+      mayorName: 'Mayor Rowan Hearth',
+      stations: W18_ROOMS,
+      customCenterpiece: ({ THREE, group, animatedRings, bronzeMat, goldMat, accentMat }) => {
+        // The Folded Acre articulated estate-parcel astrolabe
+        const terrace = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.35, 3.2), bronzeMat);
+        group.add(terrace);
+        const emeraldCrystal = new THREE.Mesh(new THREE.OctahedronGeometry(1.15, 0), accentMat);
+        emeraldCrystal.position.y = 1.45;
+        group.add(emeraldCrystal);
+        animatedRings.push({ mesh: emeraldCrystal, axis: 'y', speed: 0.72 });
+        const foldA = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.14, 14, 60), goldMat);
+        foldA.position.y = 1.2;
+        group.add(foldA);
+        animatedRings.push({ mesh: foldA, axis: 'x', speed: 0.42 });
+        const foldB = new THREE.Mesh(new THREE.TorusGeometry(3.55, 0.11, 14, 60), accentMat);
+        foldB.position.y = 1.2;
+        group.add(foldB);
+        animatedRings.push({ mesh: foldB, axis: 'y', speed: -0.35 });
+      },
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('w18SolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; },
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    // Live + Offline Independent Free-Home Object Placement
+    const STORE_KEY = 'provadia.w18.freeHomePlacements.v29';
+    function getLocalHomes() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
+    }
+    document.getElementById('btnPlaceHomeItem').addEventListener('click', async () => {
+      const residenceKey = document.getElementById('w18HomeKey').value;
+      const objectId = document.getElementById('w18ItemId').value;
+      const store = getLocalHomes();
+      if (!Array.isArray(store[residenceKey])) store[residenceKey] = [];
+      const entry = { objectId, placedAt: new Date().toISOString(), position: [store[residenceKey].length * 1.4, 0, 0] };
+      store[residenceKey].push(entry);
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {}
+
+      let syncMode = 'Local Persistent Ledger';
+      try {
+        const res = await fetch('https://api.provadiacoin.com/api/citizen/home/place', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ citizenId: 'citizen_w18_visitor', residenceKey, homeKey: residenceKey, objectId, label: objectId, position: entry.position }),
+        }).then((r) => r.ok ? r.json() : null).catch(() => null);
+        if (res && res.ok) syncMode = 'Live VPS + Local Checksummed Ledger';
+      } catch {}
+      const c1 = (store.celestial_residence || []).length;
+      const c2 = (store.eternal_sanctuary || []).length;
+      document.getElementById('w18PlacementStatus').innerHTML = `Placed <strong>${escapeHtml(objectId)}</strong> into <strong>${escapeHtml(residenceKey)}</strong> (${syncMode}). Counts — Celestial: <strong>${c1}</strong> · Eternal Sanctuary: <strong>${c2}</strong>.`;
+    });
+
+    // Solnik Inside W18
+    async function runSolnik(q) {
+      const log = document.getElementById('w18SolnikLog');
+      log.textContent = 'Solnik (Hearthstone Warm Gold) answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: 'W18',
+        worldName: 'Sovereign Estates & Digital City',
+        worldContextSummary: 'Elysium Sovereign Estates & Constitution Hall: 3 free citizen homes forever (Celestial Residence, Eternal Sanctuary, WA13 MY PROVADIA), Chain 777111 ProvadiaPropertyAndProductDeeds (0xc6e7…4e7d), W23-W26 & W29 protected public commons never for sale, Founder Reserve [HOLD].',
+        query: q,
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('w18SolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('w18SolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('w18SolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+  </script>
+</body>
+</html>

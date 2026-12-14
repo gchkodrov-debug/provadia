@@ -117,6 +117,33 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     group: 'CITIZEN',
   },
   {
+    id: 'w18_estates',
+    shortLabel: 'W18 Estates 3D',
+    title: 'W18 Sovereign Estates & Digital City (3D World)',
+    holds: 'The Folded Acre · Constitution Hall · 11 Chambers · Free Homes Forever · Protected Commons · Solnik Inside',
+    href: '/w18_sovereign_estates_world.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'w20_exchange',
+    shortLabel: 'W20 Exchange 3D',
+    title: 'W20 Wallet, Exchange & DeFi Universe (3D World)',
+    holds: 'The Divided Tide · 8 Chambers · Chain 777111 vs Solana · Deterministic AMM · Payment Law · Solnik Inside',
+    href: '/w20_wallet_exchange_world.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'w21_ledger',
+    shortLabel: 'W21 Ledger 3D',
+    title: 'W21 Blockchain Nervous System & Sovereign Ledger Hall (3D World)',
+    holds: '22 Chain 777111 Contract Monoliths · Dual-World Astral Orrery · Non-Custodial · Proof-of-Craft · Solnik Inside',
+    href: '/w21_blockchain_world.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
     id: 'globe_film',
     shortLabel: 'Globe Film',
     title: 'First-Hour Presentation · The Globe Film',
@@ -275,6 +302,9 @@ export function detectCurrentScreen(pathname = null) {
   if (path.includes('eye_of_eternity')) return find('eye');
   if (path.includes('/ha_e01') || path.includes('harmonic_atlas')) return find('ha_e01');
   if (path.includes('globe_film')) return find('globe_film');
+  if (path.includes('w21_blockchain_world')) return find('w21_ledger');
+  if (path.includes('w20_wallet_exchange_world')) return find('w20_exchange');
+  if (path.includes('w18_sovereign_estates_world')) return find('w18_estates');
   if (path.includes('blockchain')) return find('blockchain');
   if (path.includes('contracts_22')) return find('contracts22');
   if (path.includes('/coin.html') || path.endsWith('coin.html')) return find('coin');
