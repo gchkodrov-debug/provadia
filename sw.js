@@ -291,7 +291,7 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "scope": "shell",
     "expectedType": "javascript",
     "bytes": 204,
-    "sha256": "9e6921efb8eca629c201344a33c50db5ec554a03c141ffe6f7dc4023c0b7aa78"
+    "sha256": "dfc22108be47c59267457943cd12f2c822f8a0f0bc625fde7837ba592114cf4c"
   },
   "/provadia_api_bridge.js": {
     "required": true,
@@ -696,8 +696,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 36254,
-    "sha256": "1d679f9c862720573ad59863da6f155e771fcd0ee025eaeeee41a5ee509d24f1"
+    "bytes": 36477,
+    "sha256": "37d989a32cf1834f9d24dae715c38be64aafece40147138cdc860eb80a59f438"
   },
   "/wallet.html": {
     "required": true,

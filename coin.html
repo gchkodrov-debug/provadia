@@ -406,7 +406,7 @@ async function refreshCoinTelemetry() {
   document.getElementById('kpi-reserve-usd').textContent = sol.reserveUsd != null ? `$${Number(sol.reserveUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'AWAITING LIVE READ';
   document.getElementById('kpi-fdv-usd').textContent = sol.fdvUsd != null ? `$${Number(sol.fdvUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'AWAITING LIVE READ';
   document.getElementById('kpi-supply').textContent = sol.supplyUi || '1,000,000,000';
-  document.getElementById('kpi-vol-24h').textContent = sol.volume24hUsd != null && Number.isFinite(Number(sol.volume24hUsd)) ? `${Number(sol.volume24hUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'UNAVAILABLE';
+  document.getElementById('kpi-vol-24h').textContent = sol.volume24hUsd != null && Number.isFinite(Number(sol.volume24hUsd)) ? (Number(sol.volume24hUsd) > 0 && Number(sol.volume24hUsd) < 0.01 ? 'Nonzero: <$0.01' : `${Number(sol.volume24hUsd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`) : 'UNAVAILABLE';
   document.getElementById('kpi-source').textContent = sol.source;
   updateDiscountCalc();
 }
@@ -555,7 +555,8 @@ document.getElementById('btn-get-quote').addEventListener('click', async () => {
   }
 
   const d = res.data;
-  if (d.side && String(d.side).toLowerCase() !== expectedSideParam) {
+  const allowedSides = isBuy ? ['buy', 'buy_provadia'] : ['sell', 'sell_provadia'];
+  if (d.side && !allowedSides.includes(String(d.side).trim().toLowerCase())) {
     rejectQuoteUi('ERR_SIDE_MISMATCH', `Expected side "${expectedSideParam}" but received "${d.side}".`);
     return;
   }
@@ -568,7 +569,7 @@ document.getElementById('btn-get-quote').addEventListener('click', async () => {
     return;
   }
 
-  const tsStr = d.quotedAtUtc || d.poolObservedAtUtc || d.observedAtUtc || d.timestampUtc || '';
+  const tsStr = d.fetchedAtUtc || d.quotedAtUtc || d.poolObservedAtUtc || d.observedAtUtc || d.timestampUtc || '';
   const tsMs = tsStr ? Date.parse(tsStr) : NaN;
   if (!Number.isFinite(tsMs) || (Date.now() - tsMs) > 300000 || (tsMs - Date.now()) > 60000) {
     rejectQuoteUi('ERR_MISSING_OR_STALE_TIMESTAMP', tsStr ? `Stale timestamp (${tsStr})` : 'Missing quote observation timestamp.');
