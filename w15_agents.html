@@ -820,7 +820,7 @@
       { exchangeId: 'hydrated-w15-02', fromNumber: 25, fromName: 'Caelum Sovereign', fromWorld: 'W02', toNumber: 200, toName: 'Chain 777111 Warden', toWorld: 'W21', aiRoad: 'WATCHMAN_10M', aiModel: 'live-sweep', message: 'Watchman URL checks healthy; Salt-Mint 15% discount active on Sovereign Living Cartridges.' },
     ];
 
-    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    if (typeof navigator !== 'undefined' && navigator.onLine !== false && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
     window.PROVADIA_W15_OFFLINE_QUERY = function(topic) {
@@ -1213,7 +1213,7 @@
     </div>
   </noscript>
 <script>
-  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  if (typeof navigator !== 'undefined' && navigator.onLine !== false && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('/sw.js').catch(function () {});
   }
   function applyImmediateW15OfflineBadges() {

@@ -291,7 +291,7 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "scope": "shell",
     "expectedType": "javascript",
     "bytes": 204,
-    "sha256": "dfc22108be47c59267457943cd12f2c822f8a0f0bc625fde7837ba592114cf4c"
+    "sha256": "9b14a9137e04655226608f0b618342c3bc421229ee09ca44bd1b0fbc4eba18fc"
   },
   "/provadia_api_bridge.js": {
     "required": true,
@@ -360,8 +360,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 25818,
-    "sha256": "ee11bfc5e06afd658c4a1d1ac07949fa2d4bf88d20a9797f0a3f794553e5e053"
+    "bytes": 25848,
+    "sha256": "06ee0b916af31e4e2c972a1a164e54b5f54e9c114c2314f9b7ceacd1c7e4b84e"
   },
   "/ai_capabilities_honesty_v26_1.html": {
     "required": true,
@@ -542,8 +542,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 40279,
-    "sha256": "007df709209d266db838898a3d6dc7af34e3884d4b306ccabdf67b77ef9b7d6d"
+    "bytes": 40309,
+    "sha256": "5ba73bb20f8b77dde68fbdf6a719a324d04dd72f383f475eb6f03897ced1997e"
   },
   "/tools/contractor-bid-check.html": {
     "required": true,
@@ -843,8 +843,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 51998,
-    "sha256": "87c0dae44799cff935e3c7520cf5625fd9405afe345f206172bdaa93c48567ef"
+    "bytes": 52058,
+    "sha256": "49cd413803b03b9d1a61cd78df66f807942777d21553c0085c98d34bd646a85d"
   },
   "/w16_web3_services_world.html": {
     "required": true,

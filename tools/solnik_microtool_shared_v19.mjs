@@ -322,7 +322,7 @@ export async function mountMicrotoolShell({
 } = {}) {
   injectMicrotoolStyles();
 
-  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  if (typeof navigator !== 'undefined' && navigator.onLine !== false && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
 
