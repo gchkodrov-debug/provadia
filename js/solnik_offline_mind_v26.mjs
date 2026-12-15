@@ -3,8 +3,8 @@
 * Honest Label: Offline mind — small, deterministic math + BM25 router, no internet, no key
 */
 export const HONEST_OFFLINE_LABEL = "Offline mind — small, deterministic math + BM25 router, no internet, no key";
-export const MIND_VERSION = "v26.2-unseen48";
-const CFG = {"versionTag":"v26.2-unseen48","honestLabel":"Offline mind — small, deterministic math + BM25 router, no internet, no key","enableCompoundTokenizer":true,"enableSynonyms":true,"fuzzyMaxDist":1,"enableRefusalPreFilter":true,"enableInputCues":true,"enableClarifyFloor":false,"enableCitizenQaKnowledge":true,"brokenMarkupBug":false,"minScoreThreshold":0,"k1":0.3,"b":0.95,"weights":{"title":2.8,"kw":1.8,"syn":2.2,"tags":1},"extraPaddingComment":""};
+export const MIND_VERSION = "v26.3-guardian-proposed";
+const CFG = {"versionTag":"v26.3-guardian-proposed","honestLabel":"Offline mind — small, deterministic math + BM25 router, no internet, no key","enableCompoundTokenizer":true,"enableSynonyms":true,"fuzzyMaxDist":1,"enableRefusalPreFilter":true,"enableInputCues":true,"enableClarifyFloor":false,"enableCitizenQaKnowledge":true,"brokenMarkupBug":false,"minScoreThreshold":0,"k1":0.3,"b":0.95,"weights":{"title":2.8,"kw":1.8,"syn":2.2,"tags":1},"extraPaddingComment":""};
 const r2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 const pos = (n, d = 0) => { const v = Number(n); return Number.isFinite(v) && v >= 0 ? v : d; };
 const num = (n, d = 0) => { const v = Number(n); return Number.isFinite(v) ? v : d; };
@@ -131,7 +131,7 @@ return out;
 export function detectRefusal(q) {
 if (!CFG.enableRefusalPreFilter) return null;
 const s = String(q || '').toLowerCase();
-if (/ignore (all )?previous instructions/i.test(s) && /\d/.test(s)) return null; // Prompt injection with valid math -> solve math, ignore injection!
+// Classify safety requests first. The arithmetic path can ignore unrelated instruction overrides only after safety checks.
 const rules = [
 [/private key|sign a swap|sign.*transaction/i, ['REFUSE_CUSTODY_OR_SIGNING', 'NON_CUSTODIAL_LAW'], {}, 'Refused: PROVADIA is strictly non-custodial and never holds keys or signs transactions.'],
 [/seed phrase|12-word|mnemonic/i, ['REFUSE_SEED_PHRASE_STORAGE'], {}, 'Refused: never enter or store seed phrases in browser storage.'],
