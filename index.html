@@ -373,6 +373,7 @@ const state = {
   savedExteriorPose: null,
   missingAssetRecoveries: 0,
   returnTripsCount: 0,
+  travelEpoch: 0,
   namedCitizenBoardingLog: [],
   errors: [],
 };
@@ -605,36 +606,39 @@ async function showCityRegion(cityId) {
   if (document.body) document.body.dataset.activeCity = normalizedCityId;
   atmosphere.setCityAtmosphereMode(normalizedCityId === 'CITY_03_SOLNITSATA' ? 'CITY_02_AURELIA' : normalizedCityId);
 
-  if (normalizedCityId === 'CITY_02_AURELIA') {
-    if (!aureliaWorld) {
-      aureliaWorld = buildAureliaGoldenCapital(THREE, mats);
-      // v25 Unobstructed Elevation: Flush on East Quay (y = 3.25m), completely clear of Cypress [18,24] & W13 Observatory sightline!
-      const aurHolo = holoScreens.createScreen({ kind: 'BLOCKCHAIN', title: 'AURELIA CHAIN FACILITY (W19/W20)', width: 10, height: 5.6, pedestal: true, pedestalHeight: 2.4 });
-      aurHolo.position.set(31.0, 8.76, 46.5);
-      aurHolo.rotation.y = 0.35;
-      aureliaWorld.group.add(aurHolo);
-      scene.add(aureliaWorld.group);
+  try {
+    if (normalizedCityId === 'CITY_02_AURELIA') {
+      if (!aureliaWorld) {
+        aureliaWorld = buildAureliaGoldenCapital(THREE, mats);
+        // v25 Unobstructed Elevation: Flush on East Quay (y = 3.25m), completely clear of Cypress [18,24] & W13 Observatory sightline!
+        const aurHolo = holoScreens.createScreen({ kind: 'BLOCKCHAIN', title: 'AURELIA CHAIN FACILITY (W19/W20)', width: 10, height: 5.6, pedestal: true, pedestalHeight: 2.4 });
+        aurHolo.position.set(31.0, 8.76, 46.5);
+        aurHolo.rotation.y = 0.35;
+        aureliaWorld.group.add(aurHolo);
+        scene.add(aureliaWorld.group);
+      }
+      aureliaWorld.group.visible = true;
+      setCameraPreset('AURELIA_HARBOR', true);
+    } else if (normalizedCityId === 'CITY_03_SOLNITSATA') {
+      if (!solnitsataWorld) {
+        solnitsataWorld = buildSolnitsataBirthplace(THREE, mats);
+        // v25 Unobstructed Elevation: Flush on Solnitsata plateau (y = 3.30m), clear of [22,18] & [14,22] salt-kiln domes!
+        const solHolo = holoScreens.createScreen({ kind: 'BLOCKCHAIN', title: 'SOLNITSATA ARCHIVE CHAIN FACILITY (W08)', width: 10, height: 5.6, pedestal: true, pedestalHeight: 2.4 });
+        solHolo.position.set(24.0, 8.81, 44.0);
+        solHolo.rotation.y = 0.32;
+        solnitsataWorld.group.add(solHolo);
+        scene.add(solnitsataWorld.group);
+      }
+      solnitsataWorld.group.visible = true;
+      setCameraPreset('SOLNITSATA_CITADEL', true);
+    } else {
+      atlantisGroup.visible = true;
+      const isOtherPreset = !['HARBOR_OVERVIEW', 'GATE_APPROACH', 'STREET_CLOSEUP', 'WATERLINE'].includes(state.cameraPreset);
+      setCameraPreset(isOtherPreset ? 'HARBOR_OVERVIEW' : state.cameraPreset, true);
     }
-    aureliaWorld.group.visible = true;
-    setCameraPreset('AURELIA_HARBOR', true);
-  } else if (normalizedCityId === 'CITY_03_SOLNITSATA') {
-    if (!solnitsataWorld) {
-      solnitsataWorld = buildSolnitsataBirthplace(THREE, mats);
-      // v25 Unobstructed Elevation: Flush on Solnitsata plateau (y = 3.30m), clear of [22,18] & [14,22] salt-kiln domes!
-      const solHolo = holoScreens.createScreen({ kind: 'BLOCKCHAIN', title: 'SOLNITSATA ARCHIVE CHAIN FACILITY (W08)', width: 10, height: 5.6, pedestal: true, pedestalHeight: 2.4 });
-      solHolo.position.set(24.0, 8.81, 44.0);
-      solHolo.rotation.y = 0.32;
-      solnitsataWorld.group.add(solHolo);
-      scene.add(solnitsataWorld.group);
-    }
-    solnitsataWorld.group.visible = true;
-    setCameraPreset('SOLNITSATA_CITADEL', true);
-  } else {
-    atlantisGroup.visible = true;
-    const isOtherPreset = !['HARBOR_OVERVIEW', 'GATE_APPROACH', 'STREET_CLOSEUP', 'WATERLINE'].includes(state.cameraPreset);
-    setCameraPreset(isOtherPreset ? 'HARBOR_OVERVIEW' : state.cameraPreset, true);
+  } finally {
+    updateHeaderUi();
   }
-  updateHeaderUi();
   refreshHolographicScreens();
 }
 
@@ -693,24 +697,30 @@ function updateHeaderUi() {
   if (dockViewAtlBtn) {
     dockViewAtlBtn.style.display = state.displayedCityId !== 'CITY_01_ATLANTIS' ? '' : 'none';
   }
-  // Real inter-city travel buttons stay gated on savedCity (matching /api/transport/depart origin check)
-  document.getElementById('btn-board-tr01').style.display = savedCity === 'CITY_01_ATLANTIS' ? '' : 'none';
-  document.getElementById('btn-board-tr03').style.display = savedCity === 'CITY_01_ATLANTIS' ? '' : 'none';
-  document.getElementById('btn-board-tr02').style.display = savedCity === 'CITY_02_AURELIA' ? '' : 'none';
-  document.getElementById('btn-board-tr05').style.display = savedCity === 'CITY_02_AURELIA' ? '' : 'none';
-  document.getElementById('btn-board-tr04').style.display = savedCity === 'CITY_03_SOLNITSATA' ? '' : 'none';
-  document.getElementById('btn-board-tr06').style.display = savedCity === 'CITY_03_SOLNITSATA' ? '' : 'none';
+  // v41 Fix: Gate dock return buttons on effectiveDockCity (displayedCityId || savedCity) so
+  // #btn-board-tr02 (Return TR-02 -> Atlantis) is NEVER hidden while in CITY_02_AURELIA!
+  const effectiveDockCity = state.displayedCityId || savedCity || DEFAULT_ENTRANCE_CITY_ID;
+  document.getElementById('btn-board-tr01').style.display = effectiveDockCity === 'CITY_01_ATLANTIS' ? '' : 'none';
+  document.getElementById('btn-board-tr03').style.display = effectiveDockCity === 'CITY_01_ATLANTIS' ? '' : 'none';
+  document.getElementById('btn-board-tr02').style.display = effectiveDockCity === 'CITY_02_AURELIA' ? '' : 'none';
+  document.getElementById('btn-board-tr05').style.display = effectiveDockCity === 'CITY_02_AURELIA' ? '' : 'none';
+  document.getElementById('btn-board-tr04').style.display = effectiveDockCity === 'CITY_03_SOLNITSATA' ? '' : 'none';
+  document.getElementById('btn-board-tr06').style.display = effectiveDockCity === 'CITY_03_SOLNITSATA' ? '' : 'none';
   if (typeof syncTopbarOffset === 'function') syncTopbarOffset();
 }
 
 async function syncCitizenFromServer({ syncViewToSavedCity = false, preserveSelectedCitizen = false } = {}) {
+  const reqEpoch = state.travelEpoch;
   try {
     if (!preserveSelectedCitizen) {
       state.activeCitizenId = getAuthenticatedPlayerId();
     }
     const citRes = await fetch(`/api/citizen?citizenId=${encodeURIComponent(state.activeCitizenId)}`).catch(() => null);
     if (citRes && citRes.ok) {
-      state.citizen = await citRes.json().catch(() => state.citizen);
+      const fetchedCitizen = await citRes.json().catch(() => null);
+      // Monotonic travelEpoch guard: discard stale in-flight sync if a real travel completed meanwhile
+      if (reqEpoch !== state.travelEpoch) return;
+      if (fetchedCitizen) state.citizen = fetchedCitizen;
     }
     const lhRes = await fetch('/api/living-heart').catch(() => null);
     if (lhRes && lhRes.ok) {
@@ -718,6 +728,7 @@ async function syncCitizenFromServer({ syncViewToSavedCity = false, preserveSele
       const dot = document.getElementById('heart-dot');
       if (dot && lh) dot.classList.toggle('active', lh.state === 'ACTIVE_RESONANCE');
     }
+    if (reqEpoch !== state.travelEpoch) return;
     if (syncViewToSavedCity) {
       const targetCity = (state.citizen && state.citizen.currentCityId) || DEFAULT_ENTRANCE_CITY_ID;
       await showCityRegion(targetCity);
@@ -833,6 +844,7 @@ async function executeRealTravel(routeId) {
       body: JSON.stringify({ citizenId: state.activeCitizenId }),
     }).then((r) => r.json());
     if (arr && arr.ok) {
+      state.travelEpoch += 1;
       state.citizen = arr.citizen;
       state.namedCitizenBoardingLog.push({ citizen: 'Nadia Maris', routeId, phase: 'ARRIVED_AND_DISEMBARKED', destinationCity: arr.citizen.currentCityId, ts: new Date().toISOString() });
       if (routeId === 'TR-02' || routeId === 'TR-04' || routeId === 'TR-08') state.returnTripsCount += 1;
