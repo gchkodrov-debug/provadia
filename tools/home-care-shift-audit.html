@@ -62,11 +62,19 @@
   <script type="module">
     import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
     let lastSnap = {};
+    function parseReq(id) {
+      const raw = String(document.getElementById(id).value ?? '').trim();
+      if (raw === '') return NaN;
+      return Number(raw);
+    }
     function compute() {
-      const req = Math.max(1, Number(document.getElementById('reqHrs').value) || 0);
-      const staff = Math.max(1, Number(document.getElementById('staffCnt').value) || 1);
-      const rate = Math.max(1, Number(document.getElementById('baseRate').value) || 0);
-      const thresh = Math.max(1, Number(document.getElementById('otThresh').value) || 40);
+      const req = parseReq('reqHrs'), staff = parseReq('staffCnt'), rate = parseReq('baseRate'), thresh = parseReq('otThresh');
+      if (![req,staff,rate,thresh].every(Number.isFinite) || req <= 0 || staff < 1 || rate < 0 || thresh < 1) {
+        ['outAvg','outOt','outPay','outOpt'].forEach((id) => { document.getElementById(id).textContent = 'INVALID'; });
+        document.getElementById('outVerdict').textContent = 'Validation required: enter valid positive coverage hours, staff >= 1, rate >= 0, and OT threshold >= 1 (zero silent fallback).';
+        lastSnap = { valid: false, summary: 'Invalid/missing inputs', inputs: null, outputs: null };
+        return;
+      }
 
       const avg = req / staff;
       const otPerStaff = Math.max(0, avg - thresh);

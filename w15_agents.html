@@ -1060,14 +1060,16 @@
     }
 
     renderPilotChips(DEFAULT_12_PILOT_AGENTS);
-    fetch('/api/rpg/agents/pilot', { cache: 'no-cache' })
-      .then((r) => (r && r.ok ? r.json() : null))
-      .then((j) => {
-        if (j && Array.isArray(j.pilotAgents) && j.pilotAgents.length) {
-          renderPilotChips(j.pilotAgents);
-        }
-      })
-      .catch(() => null);
+    if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+      fetch('/api/rpg/agents/pilot', { cache: 'no-cache' })
+        .then((r) => (r && r.ok ? r.json() : null))
+        .then((j) => {
+          if (j && Array.isArray(j.pilotAgents) && j.pilotAgents.length) {
+            renderPilotChips(j.pilotAgents);
+          }
+        })
+        .catch(() => null);
+    }
 
     document.getElementById('btnHudTalk')?.addEventListener('click', () => agentHud?.open(selectedPilotNumber));
     document.getElementById('btnHudCodex')?.addEventListener('click', () => {
@@ -1214,6 +1216,18 @@
   if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('/sw.js').catch(function () {});
   }
+  function applyImmediateW15OfflineBadges() {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      var p = document.getElementById('w15WatchmanPill');
+      var m = document.getElementById('w15WatchmanMeta');
+      var b = document.getElementById('liveVpsBadge');
+      if (p) p.textContent = 'WATCHMAN OFFLINE (NO LIVE SWEEP)';
+      if (m) m.textContent = 'Network offline (Airplane Mode) — Watchman live sweep paused; showing local 238-seat civic roster snapshot (0 live VPS calls).';
+      if (b) b.textContent = 'OFFLINE (AIRPLANE MODE) · 238 ROSTER SNAPSHOT (NO LIVE VPS)';
+    }
+  }
+  applyImmediateW15OfflineBadges();
+  window.addEventListener('offline', applyImmediateW15OfflineBadges);
   window.PROVADIA_W15_OFFLINE_QUERY = function (topic) {
     var clean = String(topic || '').trim() || 'status';
     var online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;

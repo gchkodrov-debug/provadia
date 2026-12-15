@@ -62,31 +62,55 @@
   <script type="module">
     import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
     let lastSnap = {};
+    function parseNumStrict(id, { min = 0, max = Infinity, allowZero = true } = {}) {
+      const raw = String(document.getElementById(id)?.value ?? '').trim();
+      if (raw === '') return { ok: false, reason: 'missing' };
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return { ok: false, reason: 'not a number' };
+      if (!allowZero && n <= 0) return { ok: false, reason: 'must be > 0' };
+      if (n < min) return { ok: false, reason: 'must be >= ' + min };
+      if (n > max) return { ok: false, reason: 'must be <= ' + max };
+      return { ok: true, value: n };
+    }
     function compute() {
-      const bal = Math.max(0, Number(document.getElementById('resBal').value) || 0);
-      const tgt = Math.max(1, Number(document.getElementById('resTarget').value) || 1);
-      const units = Math.max(1, Number(document.getElementById('unitCnt').value) || 1);
-      const cap = Math.max(0, Number(document.getElementById('capProj').value) || 0);
-
+      const pBal = parseNumStrict('resBal', { min: 0 });
+      const pTgt = parseNumStrict('resTarget', { min: 0.01, allowZero: false });
+      const pUnits = parseNumStrict('unitCnt', { min: 1, allowZero: false });
+      const pCap = parseNumStrict('capProj', { min: 0 });
+      const errs = [];
+      if (!pBal.ok) errs.push('Reserve balance (' + pBal.reason + ')');
+      if (!pTgt.ok) errs.push('Fully funded target (' + pTgt.reason + ')');
+      if (!pUnits.ok) errs.push('Unit count (' + pUnits.reason + ')');
+      if (!pCap.ok) errs.push('Upcoming capital projects (' + pCap.reason + ')');
+      if (errs.length) {
+        ['outPct','outBand','outGap','outPerUnit'].forEach((id) => { const el = document.getElementById(id); if (el) { el.textContent = 'INVALID'; el.className = 'mt-kpi-v is-rose'; } });
+        document.getElementById('outVerdict').textContent = 'Invalid or missing input — no silent fallback applied: ' + errs.join('; ') + '.';
+        lastSnap = { summary: 'INVALID INPUT', invalid: true, errors: errs, inputs: {}, outputs: {} };
+        return;
+      }
+      const bal = pBal.value, tgt = pTgt.value, units = pUnits.value, cap = pCap.value;
       const pct = (bal / tgt) * 100;
       const band = pct >= 70 ? 'STRONG' : (pct >= 30 ? 'FAIR' : 'WEAK');
       const gap = Math.max(0, cap - bal);
       const perUnit = gap / units;
       const monthly36 = perUnit / 36;
 
-      document.getElementById('outPct').textContent = `${pct.toFixed(1)}%`;
+      document.getElementById('outPct').textContent = pct.toFixed(1) + '%';
+      document.getElementById('outPct').className = 'mt-kpi-v';
       const bEl = document.getElementById('outBand');
       bEl.textContent = band;
-      bEl.className = `mt-kpi-v ${band === 'STRONG' ? 'is-emerald' : (band === 'FAIR' ? 'is-amber' : 'is-rose')}`;
-      document.getElementById('outGap').textContent = `$${Math.round(gap).toLocaleString()}`;
-      document.getElementById('outPerUnit').textContent = `$${Math.round(perUnit).toLocaleString()}`;
+      bEl.className = 'mt-kpi-v ' + (band === 'STRONG' ? 'is-emerald' : (band === 'FAIR' ? 'is-amber' : 'is-rose'));
+      document.getElementById('outGap').textContent = '$' + Math.round(gap).toLocaleString();
+      document.getElementById('outGap').className = 'mt-kpi-v';
+      document.getElementById('outPerUnit').textContent = '$' + Math.round(perUnit).toLocaleString();
+      document.getElementById('outPerUnit').className = 'mt-kpi-v';
       document.getElementById('outVerdict').textContent = gap > 0
-        ? `${band} reserve (${pct.toFixed(1)}% funded). Upcoming 3-yr projects exceed cash by $${Math.round(gap).toLocaleString()} (~$${Math.round(perUnit).toLocaleString()}/unit or +$${monthly36.toFixed(2)}/unit/mo over 36 months).`
-        : `${band} reserve (${pct.toFixed(1)}% funded). Current reserve balance covers all planned 3-yr capital projects with $${Math.round(bal - cap).toLocaleString()} cushion.`;
+        ? band + ' reserve (' + pct.toFixed(1) + '% funded). Upcoming capital work exceeds reserves by $' + Math.round(gap).toLocaleString() + ' (~$' + Math.round(perUnit).toLocaleString() + '/unit or +$' + monthly36.toFixed(0) + '/mo over 36 months).'
+        : band + ' reserve (' + pct.toFixed(1) + '% funded). Current cash ($' + bal.toLocaleString() + ') covers upcoming capital work ($' + cap.toLocaleString() + ') with a $' + Math.round(bal - cap).toLocaleString() + ' cushion.';
 
       lastSnap = {
-        summary: `HOA Reserve ${pct.toFixed(1)}% (${band}) · Est. Assessment $${Math.round(perUnit).toLocaleString()}/unit`,
-        inputs: { bal, tgt, units, cap },
+        summary: 'HOA Reserve ' + pct.toFixed(1) + '% (' + band + ') · Est. Assessment $' + Math.round(perUnit).toLocaleString() + '/unit',
+        inputs: { reserveBal: bal, ffb: tgt, units, cap },
         outputs: { pct: Number(pct.toFixed(1)), band, gap: Math.round(gap), perUnit: Math.round(perUnit) },
       };
     }

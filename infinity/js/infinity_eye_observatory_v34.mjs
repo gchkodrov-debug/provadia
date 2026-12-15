@@ -721,6 +721,7 @@ export class InfinityEyeObservatoryV34 {
             originalFreshness: it.freshness,
             freshness: 'STALE',
             availability: 'STALE_CACHED',
+            timestampUtc: it.timestampUtc || existing.data.fetchedAtUtc,
             detail: `[STALE DATA from ${existing.data.fetchedAtUtc} · ${staleAgeSec}s old · live refresh failed: ${errMsg}] ${it.detail}`,
           })),
         };

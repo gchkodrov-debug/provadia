@@ -112,6 +112,12 @@
   // Automatic non-blocking health probe of https://api.provadiacoin.com when available
   function probeLiveVps(candidateUrl) {
     if (FORCE_STATIC) return Promise.resolve(false);
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      CONN.mode = 'STATIC_OFFLINE_FALLBACK';
+      CONN.lastLiveError = 'OFFLINE_AIRPLANE_MODE';
+      document.documentElement.setAttribute('data-provadia-api', 'static');
+      return Promise.resolve(false);
+    }
     var target = trimSlash(candidateUrl || API_BASE || DEFAULT_VPS_API);
     if (!isAllowedApiBase(target)) return Promise.resolve(false);
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -155,6 +161,11 @@
       });
   }
   CONN.probeLiveVps = probeLiveVps;
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('online', function () {
+      if (!FORCE_STATIC) probeLiveVps();
+    });
+  }
 
   // Kick off silent auto-probe on live HTTPS domain, explicit API_BASE, or local dev (127.0.0.1:4535)
   if (!FORCE_STATIC) {

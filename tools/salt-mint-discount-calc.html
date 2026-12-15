@@ -59,10 +59,22 @@
   <script type="module">
     import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
     let lastSnap = {};
+    function parseStrict(id) {
+      const raw = String(document.getElementById(id).value ?? '').trim();
+      if (raw === '') return { ok: false, reason: 'missing' };
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return { ok: false, reason: 'invalid' };
+      return { ok: true, val: n };
+    }
     function compute() {
-      const unit = Math.max(0, Number(document.getElementById('unitUsd').value) || 0);
-      const qty = Math.max(1, Number(document.getElementById('qty').value) || 1);
-      const disc = Math.max(0, Math.min(50, Number(document.getElementById('discPct').value) || 15));
+      const uP = parseStrict('unitUsd'), qP = parseStrict('qty'), dP = parseStrict('discPct');
+      if (!uP.ok || !qP.ok || !dP.ok || uP.val < 0 || qP.val < 1 || dP.val < 0 || dP.val > 50) {
+        ['outStd','outMint','outSave','outEff'].forEach((id) => { document.getElementById(id).textContent = 'INVALID'; });
+        document.getElementById('outVerdict').textContent = 'Validation required: enter valid non-negative price, quantity >= 1, and discount 0–50% (zero silent fallback).';
+        lastSnap = { valid: false, summary: 'Invalid/missing inputs', inputs: null, outputs: null };
+        return;
+      }
+      const unit = uP.val, qty = qP.val, disc = dP.val;
 
       const std = unit * qty;
       const save = std * (disc / 100);

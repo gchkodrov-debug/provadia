@@ -284,6 +284,7 @@ export class InfinityAuthManagerV34 {
 
   _initDisconnectedMap() {
     this.connections = {};
+    if (this.feedCache?.clear) this.feedCache.clear();
     for (const p of INFINITY_PLATFORMS_15) {
       this.connections[p.id] = {
         platformId: p.id,
@@ -328,8 +329,17 @@ export class InfinityAuthManagerV34 {
       if (saved && saved.residentId === cleanId && saved.connections) {
         for (const p of INFINITY_PLATFORMS_15) {
           const rec = saved.connections[p.id];
-          if (rec && rec.connected === true && rec.status === HONEST_CONNECTION_STATES.CONNECTED_AND_VERIFIED && rec.verifiedAccountHandle) {
-            this.connections[p.id] = { ...this.connections[p.id], ...rec };
+          if (rec && rec.connected === true && rec.verifiedAccountHandle) {
+            if (rec.sessionExpiresAtUtc && Date.now() > Date.parse(rec.sessionExpiresAtUtc)) {
+              this.connections[p.id] = {
+                ...this.connections[p.id],
+                ...rec,
+                connected: false,
+                status: 'SESSION_STALE_REAUTH_REQUIRED',
+              };
+            } else if (rec.status === HONEST_CONNECTION_STATES.CONNECTED_AND_VERIFIED) {
+              this.connections[p.id] = { ...this.connections[p.id], ...rec };
+            }
           }
         }
       }
@@ -527,18 +537,36 @@ export class InfinityAuthManagerV34 {
     };
   }
 
-  checkSessionFreshness(platformId) {
-    const rec = this.sessions?.get?.(platformId);
-    if (!rec) return { fresh: false, status: 'DISCONNECTED' };
-    if (rec.sessionExpiresAtUtc && Date.now() > Date.parse(rec.sessionExpiresAtUtc)) {
-      rec.status = 'SESSION_STALE_REAUTH_REQUIRED';
-      if (this.feedCache?.delete) this.feedCache.delete(platformId);
-      return { fresh: false, status: 'SESSION_STALE_REAUTH_REQUIRED' };
+  _purgePlatformFeedCache(platformId) {
+    if (!this.feedCache || typeof this.feedCache.keys !== 'function') return 0;
+    let removed = 0;
+    const prefix = `${platformId}:`;
+    for (const k of [...this.feedCache.keys()]) {
+      if (k === platformId || String(k).startsWith(prefix)) {
+        this.feedCache.delete(k);
+        removed += 1;
+      }
     }
-    return { fresh: true, status: rec.status || 'CONNECTED' };
+    return removed;
   }
+
+  checkSessionFreshness(platformId) {
+    const rec = this.connections?.[platformId];
+    if (!rec || (!rec.connected && rec.status !== 'SESSION_STALE_REAUTH_REQUIRED')) {
+      return { fresh: false, connected: false, status: rec?.status || 'DISCONNECTED' };
+    }
+    if (rec.sessionExpiresAtUtc && Date.now() > Date.parse(rec.sessionExpiresAtUtc)) {
+      rec.connected = false;
+      rec.status = 'SESSION_STALE_REAUTH_REQUIRED';
+      this._purgePlatformFeedCache(platformId);
+      this._persist();
+      return { fresh: false, connected: false, status: 'SESSION_STALE_REAUTH_REQUIRED' };
+    }
+    return { fresh: Boolean(rec.connected), connected: Boolean(rec.connected), status: rec.status || 'CONNECTED' };
+  }
+
   disconnectPlatform(platformId) {
-    if (this.feedCache?.delete) this.feedCache.delete(platformId);
+    this._purgePlatformFeedCache(platformId);
     const spec = getPlatformSpec(platformId);
     if (!spec) return { ok: false, error: 'UNKNOWN_PLATFORM' };
     this.connections[platformId] = {
@@ -665,6 +693,7 @@ export class InfinityAuthManagerV34 {
   }
 
   getSnapshot() {
+    for (const p of INFINITY_PLATFORMS_15) this.checkSessionFreshness(p.id);
     const verifiedList = Object.values(this.connections).filter((c) => c.connected && c.status === HONEST_CONNECTION_STATES.CONNECTED_AND_VERIFIED);
     return {
       provadiaSignedIn: this.provadiaSignedIn,

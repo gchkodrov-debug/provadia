@@ -1,5 +1,6 @@
 window.__PROVADIA_SITE_CONFIG__ = {
-  "bundleId": "PROVADIA_COMPLETE_CIVILIZATION_RESTORATION_v25_0_0_rc1",
-  "builtAtUtc": "2026-12-14T04:29:00.000Z",
+  "bundleId": "PROVADIA_GUARDIAN_V39_IMMEDIATE_CORRECTIONS_v39_1_0_rc1",
+  "version": "39.1.0",
+  "builtAtUtc": "2026-12-15T00:17:23.422Z",
   "defaultApiBase": null
 };

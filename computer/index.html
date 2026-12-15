@@ -488,7 +488,7 @@
   </main>
 
   <script type="module">
-    const COMPUTER_CACHE_NAME = 'provadia-computer-v23-0';
+    const COMPUTER_CACHE_NAME = 'provadia-computer-v40-1';
 
     // Strict 100% REQUIRED_PATHS (35/35 — ZERO off-by-one tolerance; includes kernel, rootfs, BIOS, v86, TF.js MNIST, Whisper WASM, exhibits)
     // NOTE: ggml-tiny.en.bin (~75 MB) is NEVER in REQUIRED_PATHS (LIGHT-tier on-demand IndexedDB only; FEATHER never blocked!)
@@ -613,8 +613,20 @@
     async function checkOfflineCacheStatus() {
       if (typeof caches === 'undefined') return false;
       try {
-        const cache = await caches.open(COMPUTER_CACHE_NAME);
-        const keys = await cache.keys();
+        const allNames = await caches.keys();
+        const candidateNames = [
+          COMPUTER_CACHE_NAME,
+          ...allNames.filter((k) => k.startsWith('provadia-computer-') && !k.endsWith('__staging') && k !== COMPUTER_CACHE_NAME).sort().reverse(),
+        ];
+        let keys = [];
+        for (const cn of candidateNames) {
+          if (allNames.includes(cn)) {
+            const c = await caches.open(cn);
+            const ks = await c.keys();
+            if (ks.length > keys.length) keys = ks;
+            if (cn === COMPUTER_CACHE_NAME && ks.length >= 35) break;
+          }
+        }
         const cachedPaths = new Set(keys.map((req) => {
           try { return new URL(req.url).pathname; } catch (_) { return req.url; }
         }));

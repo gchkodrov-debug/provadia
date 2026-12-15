@@ -908,7 +908,8 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   }
 
   function loadPlaqueTexture(packId) {
-    if (!texLoader) return;
+    // V39.1 Airplane Mode guard: preserve obsidian-bronze fallback plaques offline without 503 console noise
+    if (!texLoader || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
     const key = String(packId || '').trim();
     if (!key || plaqueTexStarted.has(key)) return;
     plaqueTexStarted.add(key);
@@ -1352,7 +1353,7 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   // ==========================================================================
   // 5. ASYNC BROWSER GLTF LOADER — HOT-SWAPS BLENDER 5.3 SCULPTED GLBS!
   // ==========================================================================
-  if (hasDom) {
+  if (hasDom && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
     (async () => {
       try {
         let GLTFLoaderCtor = opts.GLTFLoader || null;
@@ -2061,7 +2062,7 @@ export function createW15AgentsEmbodiedV14_2(THREE, mats = {}, opts = {}) {
   }
 
   async function syncFromServer() {
-    if (typeof fetch !== 'function') return getStats();
+    if (typeof fetch !== 'function' || (typeof navigator !== 'undefined' && navigator.onLine === false)) return getStats();
     try {
       const [agentsRes, exchRes, chronRes] = await Promise.all([
         fetch(resolveApiUrl('/api/workforce/agents'), { cache: 'no-cache' }).then((r) => (r && r.ok ? r.json() : null)).catch(() => null),

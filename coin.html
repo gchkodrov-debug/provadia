@@ -489,33 +489,104 @@ document.getElementById('swap-side').addEventListener('change', (e) => {
 });
 
 document.getElementById('btn-get-quote').addEventListener('click', async () => {
+  const outEl = document.getElementById('sol-quote-out');
+  const metaEl = document.getElementById('sol-quote-meta');
+  const signBtn = document.getElementById('btn-sign-buy');
+  const rejectQuoteUi = (code, detail) => {
+    lastQuoteResponse = null;
+    signBtn.disabled = true;
+    outEl.textContent = `UNAVAILABLE (${code})`;
+    outEl.dataset.quoteStatus = 'REJECTED';
+    outEl.dataset.quoteError = code;
+    outEl.dataset.quoteNumeric = '';
+    outEl.dataset.quoteUnit = '';
+    outEl.dataset.quoteSide = '';
+    outEl.dataset.quoteTimestamp = '';
+    metaEl.textContent = `Status: REJECTED (${code}) · ${detail}`;
+    logSol(`Quote rejected (${code}): ${detail}`);
+  };
+
   const side = document.getElementById('swap-side').value;
-  const amtNum = Number(document.getElementById('swap-amount').value);
-  const slipBps = Number(document.getElementById('swap-slippage').value || 100);
-  if (!Number.isFinite(amtNum) || amtNum <= 0) {
-    logSol('Enter a valid positive amount.');
-    return;
-  }
   const isBuy = side === 'BUY_PROVADIA';
+  const expectedSideParam = isBuy ? 'buy' : 'sell';
+  const expectedUnit = isBuy ? 'PROVADIA' : 'SOL';
   const inputMint = isBuy ? SOLANA_COIN.solMint : SOLANA_COIN.mint;
   const outputMint = isBuy ? SOLANA_COIN.mint : SOLANA_COIN.solMint;
   const decimalsIn = isBuy ? 9 : 6;
   const decimalsOut = isBuy ? 6 : 9;
-  const amountRaw = Math.floor(amtNum * (10 ** decimalsIn));
 
-  document.getElementById('sol-quote-out').textContent = 'Querying House VPS Solana Quote Proxy…';
-  document.getElementById('sol-quote-meta').textContent = '—';
+  const rawAmtStr = String(document.getElementById('swap-amount').value || '').trim();
+  if (!/^\d+(?:\.\d+)?$/.test(rawAmtStr)) {
+    rejectQuoteUi('ERR_INVALID_AMOUNT', 'Enter a valid positive decimal amount.');
+    return;
+  }
+  const [intPart, rawFrac = ''] = rawAmtStr.split('.');
+  const trimmedFrac = rawFrac.replace(/0+$/, '');
+  if (rawFrac.length > decimalsIn || trimmedFrac.length > decimalsIn) {
+    rejectQuoteUi('ERR_EXCESSIVE_DECIMAL_PRECISION', `Maximum ${decimalsIn} decimal places allowed for ${isBuy ? 'SOL' : 'PROVADIA'}.`);
+    return;
+  }
+  const amountRawBig = BigInt(intPart) * (10n ** BigInt(decimalsIn)) + BigInt((rawFrac || '').padEnd(decimalsIn, '0').slice(0, decimalsIn) || '0');
+  if (amountRawBig <= 0n) {
+    rejectQuoteUi('ERR_ZERO_OR_NEGATIVE_AMOUNT', 'Quote amount must be strictly greater than zero.');
+    return;
+  }
+  const amtNum = Number(rawAmtStr);
+  const slipBps = Number(document.getElementById('swap-slippage').value || 100);
+
+  outEl.textContent = 'Querying House VPS Solana Quote Proxy…';
+  outEl.dataset.quoteStatus = 'LOADING';
+  metaEl.textContent = '—';
   lastQuoteResponse = null;
-  document.getElementById('btn-sign-buy').disabled = true;
+  signBtn.disabled = true;
 
-  const res = await fetchResilientSolanaQuote({ side, amtNum, inputMint, outputMint, amountRaw, slippageBps: slipBps });
-  const d = res.data || {};
-  const rawQuote = d.quote || (d.outAmount && d.routePlan ? d : null);
-  lastQuoteResponse = rawQuote;
+  const res = await fetchResilientSolanaQuote({
+    side,
+    amtStr: rawAmtStr,
+    amtNum,
+    inputMint,
+    outputMint,
+    amountRaw: amountRawBig.toString(),
+    slippageBps: slipBps,
+  });
+  if (!res.ok || !res.data || res.data.ok !== true) {
+    rejectQuoteUi(res.code || 'UPSTREAM_QUOTE_REJECTED', res.error || 'Live Solana quote unavailable.');
+    return;
+  }
 
+  const d = res.data;
+  if (d.side && String(d.side).toLowerCase() !== expectedSideParam) {
+    rejectQuoteUi('ERR_SIDE_MISMATCH', `Expected side "${expectedSideParam}" but received "${d.side}".`);
+    return;
+  }
+  if ((d.inputMint && d.inputMint !== inputMint) || (d.outputMint && d.outputMint !== outputMint)) {
+    rejectQuoteUi('ERR_MINT_MISMATCH', 'Returned quote mints did not match requested File 195 pair.');
+    return;
+  }
+  if (d.stale === true) {
+    rejectQuoteUi('ERR_STALE_QUOTE', 'Upstream pool telemetry is stale.');
+    return;
+  }
+
+  const tsStr = d.quotedAtUtc || d.poolObservedAtUtc || d.observedAtUtc || d.timestampUtc || '';
+  const tsMs = tsStr ? Date.parse(tsStr) : NaN;
+  if (!Number.isFinite(tsMs) || (Date.now() - tsMs) > 300000 || (tsMs - Date.now()) > 60000) {
+    rejectQuoteUi('ERR_MISSING_OR_STALE_TIMESTAMP', tsStr ? `Stale timestamp (${tsStr})` : 'Missing quote observation timestamp.');
+    return;
+  }
+
+  const rawQuote = (d.signAllowed === true && d.isEstimate === false && d.quoteResponse) ? d.quoteResponse : null;
   const outUi = d.outAmountUi != null
     ? Number(d.outAmountUi)
-    : (rawQuote && rawQuote.outAmount ? Number(rawQuote.outAmount) / (10 ** decimalsOut) : 0);
+    : (d.outAmount != null ? Number(d.outAmount) / (10 ** decimalsOut) : NaN);
+  if (!Number.isFinite(outUi) || outUi <= 0) {
+    rejectQuoteUi('ERR_MISSING_OR_INVALID_OUTPUT', 'Quote payload lacked a positive finite output amount.');
+    return;
+  }
+
+  const isEstimate = Boolean(res.isEstimate || d.isEstimate !== false || d.signAllowed === false || !rawQuote);
+  lastQuoteResponse = isEstimate ? null : { quoteResponse: rawQuote, signAllowed: true };
+
   const impactVal = d.priceImpactPct != null ? d.priceImpactPct : rawQuote?.priceImpactPct;
   const impactPctNum = impactVal != null
     ? (d.source === 'LIVE_GECKOTERMINAL_CONSTANT_PRODUCT_ESTIMATE' ? Number(impactVal) : Number(impactVal) * 100)
@@ -524,15 +595,27 @@ document.getElementById('btn-get-quote').addEventListener('click', async () => {
   const routeLabels = d.routeLabel
     || ((rawQuote?.routePlan || []).map((r) => r?.swapInfo?.label).filter(Boolean).join(' → '))
     || (d.source || 'Solana AMM Pool');
+  const statusLabel = isEstimate ? 'ESTIMATE_NO_SIGN' : 'LIVE_EXECUTABLE_QUOTE';
 
-  document.getElementById('sol-quote-out').textContent = `${outUi.toLocaleString(undefined, { maximumFractionDigits: isBuy ? 2 : 6 })} ${isBuy ? 'PROVADIA' : 'SOL'}`;
-  document.getElementById('sol-quote-meta').textContent = `Impact ${impact} · Route: ${routeLabels}`;
-  document.getElementById('btn-sign-buy').disabled = !(phantomPubKey && rawQuote);
-  logSol(rawQuote
+  const formattedNum = isBuy
+    ? outUi.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : outUi.toLocaleString('en-US', { minimumFractionDigits: 6, maximumFractionDigits: 9 });
+  outEl.textContent = `${formattedNum} ${expectedUnit}`;
+  outEl.dataset.quoteStatus = statusLabel;
+  outEl.dataset.quoteSide = expectedSideParam.toUpperCase();
+  outEl.dataset.quoteUnit = expectedUnit;
+  outEl.dataset.quoteNumeric = String(outUi);
+  outEl.dataset.quoteTimestamp = tsStr;
+  outEl.dataset.quoteInRaw = String(d.inAmountLamports || d.inAmountRaw || amountRawBig.toString());
+
+  metaEl.textContent = `Status: ${isEstimate ? 'ESTIMATE (SIGNING DISABLED)' : 'LIVE QUOTE'} · Side: ${expectedSideParam.toUpperCase()} · Observed: ${tsStr} · Impact ${impact} · Route: ${routeLabels}`;
+  signBtn.disabled = Boolean(isEstimate || !phantomPubKey || !lastQuoteResponse);
+
+  logSol(!isEstimate
     ? (phantomPubKey
-        ? `Live server-proxied pool quote locked (${routeLabels}). Click "2. Sign & Buy in Phantom" to sign directly.`
-        : `Live server-proxied pool quote received (${routeLabels}). Connect Phantom above to sign directly, or open verified Jupiter / Raydium links.`)
-    : `Reserve estimate computed (${routeLabels}). For direct on-chain execution, open verified Jupiter or Raydium links on the right.`);
+        ? `Live executable quote locked (${routeLabels}). Click "2. Sign & Buy in Phantom" to sign directly.`
+        : `Live executable quote received (${routeLabels}). Connect Phantom above to sign directly.`)
+    : `Read-only informational estimate (${routeLabels} · ${tsStr}). Estimates never enable transaction signing.`);
 });
 
 document.getElementById('sm-usd-input').addEventListener('input', updateDiscountCalc);

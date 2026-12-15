@@ -62,11 +62,19 @@
   <script type="module">
     import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
     let lastSnap = {};
+    function parseReq(id) {
+      const raw = String(document.getElementById(id).value ?? '').trim();
+      if (raw === '') return NaN;
+      return Number(raw);
+    }
     function compute() {
-      const budget = Math.max(100, Number(document.getElementById('projBudget').value) || 0);
-      const wks = Math.max(1, Number(document.getElementById('projWeeks').value) || 8);
-      const depPct = Math.max(5, Math.min(40, Number(document.getElementById('depCap').value) || 20));
-      const holdPct = Math.max(5, Math.min(40, Number(document.getElementById('holdPct').value) || 15));
+      const budget = parseReq('projBudget'), wks = parseReq('projWeeks'), depPct = parseReq('depCap'), holdPct = parseReq('holdPct');
+      if (![budget,wks,depPct,holdPct].every(Number.isFinite) || budget < 1 || wks < 1 || depPct < 0 || holdPct < 0 || (depPct + holdPct) > 100) {
+        ['outM1','outM2','outM3','outM4'].forEach((id) => { document.getElementById(id).textContent = 'INVALID'; });
+        document.getElementById('outVerdict').textContent = 'Validation required: enter valid budget >= 1, weeks >= 1, and deposit + holdback <= 100% (zero silent fallback).';
+        lastSnap = { valid: false, summary: 'Invalid/missing inputs', inputs: null, outputs: null };
+        return;
+      }
       const midTotalPct = Math.max(0, 100 - depPct - holdPct);
       const m2Pct = midTotalPct / 2;
       const m3Pct = midTotalPct / 2;

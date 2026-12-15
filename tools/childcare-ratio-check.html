@@ -68,18 +68,40 @@
   <script type="module">
     import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
     let lastSnap = {};
+    function parseNumStrict(id, { min = 0, max = Infinity, allowZero = true } = {}) {
+      const raw = String(document.getElementById(id)?.value ?? '').trim();
+      if (raw === '') return { ok: false, reason: 'missing' };
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return { ok: false, reason: 'not a number' };
+      if (!allowZero && n <= 0) return { ok: false, reason: 'must be > 0' };
+      if (n < min) return { ok: false, reason: 'must be >= ' + min };
+      if (n > max) return { ok: false, reason: 'must be <= ' + max };
+      return { ok: true, value: n };
+    }
     function compute() {
-      const maxPer = Math.max(1, Number(document.getElementById('ageGroup').value) || 6);
-      const kids = Math.max(0, Number(document.getElementById('childCnt').value) || 0);
-      const staff = Math.max(0, Number(document.getElementById('staffOn').value) || 0);
-
+      const pMax = parseNumStrict('ageGroup', { min: 1, allowZero: false });
+      const pKids = parseNumStrict('childCnt', { min: 0 });
+      const pStaff = parseNumStrict('staffOn', { min: 0 });
+      const errs = [];
+      if (!pMax.ok) errs.push('Age group max ratio (' + pMax.reason + ')');
+      if (!pKids.ok) errs.push('Children present (' + pKids.reason + ')');
+      if (!pStaff.ok) errs.push('Staff on floor (' + pStaff.reason + ')');
+      if (errs.length) {
+        ['outReq','outCur','outDef','outStat'].forEach((id) => { const el = document.getElementById(id); if (el) { el.textContent = 'INVALID'; el.className = 'mt-kpi-v is-rose'; } });
+        document.getElementById('outVerdict').textContent = 'Invalid or missing input — no silent fallback applied: ' + errs.join('; ') + '.';
+        lastSnap = { summary: 'INVALID INPUT', invalid: true, errors: errs, inputs: {}, outputs: {} };
+        return;
+      }
+      const maxPer = pMax.value, kids = pKids.value, staff = pStaff.value;
       const req = kids === 0 ? 0 : Math.ceil(kids / maxPer);
       const delta = staff - req;
       const compliant = delta >= 0;
       const curRatio = staff > 0 ? `1 : ${(kids / staff).toFixed(1)}` : 'NO STAFF';
 
       document.getElementById('outReq').textContent = String(req);
+      document.getElementById('outReq').className = 'mt-kpi-v';
       document.getElementById('outCur').textContent = curRatio;
+      document.getElementById('outCur').className = 'mt-kpi-v';
       const dEl = document.getElementById('outDef');
       dEl.textContent = delta >= 0 ? `+${delta} buffer` : `${delta} staff`;
       dEl.className = `mt-kpi-v ${compliant ? 'is-emerald' : 'is-rose'}`;
@@ -92,7 +114,7 @@
 
       lastSnap = {
         summary: `Childcare 1:${maxPer} · ${kids} kids / ${staff} staff · ${compliant ? 'IN RATIO' : 'OUT OF RATIO'}`,
-        inputs: { maxPer, kids, staff },
+        inputs: { maxRatio: maxPer, kids, staff },
         outputs: { req, delta, compliant, curRatio },
       };
     }

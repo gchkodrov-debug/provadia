@@ -67,11 +67,33 @@
   <script type="module">
     import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
     let lastSnap = {};
+    function parseNumStrict(id, { min = 0, max = Infinity, allowZero = true } = {}) {
+      const raw = String(document.getElementById(id)?.value ?? '').trim();
+      if (raw === '') return { ok: false, reason: 'missing' };
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return { ok: false, reason: 'not a number' };
+      if (!allowZero && n <= 0) return { ok: false, reason: 'must be > 0' };
+      if (n < min) return { ok: false, reason: 'must be >= ' + min };
+      if (n > max) return { ok: false, reason: 'must be <= ' + max };
+      return { ok: true, value: n };
+    }
     function compute() {
-      const total = Math.max(1, Number(document.getElementById('bidTotal').value) || 0);
-      const dep = Math.max(0, Number(document.getElementById('bidDeposit').value) || 0);
-      const mat = Math.max(0, Number(document.getElementById('bidMaterials').value) || 0);
-      const lab = Math.max(0, Number(document.getElementById('bidLabor').value) || 0);
+      const pTot = parseNumStrict('bidTotal', { min: 0.01, allowZero: false });
+      const pDep = parseNumStrict('bidDeposit', { min: 0 });
+      const pMat = parseNumStrict('bidMaterials', { min: 0 });
+      const pLab = parseNumStrict('bidLabor', { min: 0 });
+      const errs = [];
+      if (!pTot.ok) errs.push('Total bid (' + pTot.reason + ')');
+      if (!pDep.ok) errs.push('Deposit (' + pDep.reason + ')');
+      if (!pMat.ok) errs.push('Materials (' + pMat.reason + ')');
+      if (!pLab.ok) errs.push('Labor (' + pLab.reason + ')');
+      if (errs.length) {
+        ['outDepPct','outMarkupPct','outGap','outGrade'].forEach((id) => { const el = document.getElementById(id); if (el) { el.textContent = 'INVALID'; el.className = 'mt-kpi-v is-rose'; } });
+        document.getElementById('outVerdict').textContent = 'Invalid or missing input — no silent fallback applied: ' + errs.join('; ') + '.';
+        lastSnap = { summary: 'INVALID INPUT', invalid: true, errors: errs, inputs: {}, outputs: {} };
+        return;
+      }
+      const total = pTot.value, dep = pDep.value, mat = pMat.value, lab = pLab.value;
       const hasPermit = document.getElementById('hasPermit').checked;
       const hasLien = document.getElementById('hasLienWaiver').checked;
       const hasWar = document.getElementById('hasWarranty').checked;
@@ -89,8 +111,11 @@
 
       const grade = flags.length === 0 ? 'CLEAN' : (flags.length <= 2 ? 'CAUTION' : 'HIGH RISK');
       document.getElementById('outDepPct').textContent = `${depPct.toFixed(1)}%`;
+      document.getElementById('outDepPct').className = 'mt-kpi-v';
       document.getElementById('outMarkupPct').textContent = `${markupPct.toFixed(1)}%`;
-      document.getElementById('outGap').textContent = `$${Math.round(gap).toLocaleString()}`;
+      document.getElementById('outMarkupPct').className = 'mt-kpi-v';
+      document.getElementById('outGap').textContent = '$' + Math.round(gap).toLocaleString();
+      document.getElementById('outGap').className = 'mt-kpi-v';
       const gEl = document.getElementById('outGrade');
       gEl.textContent = grade;
       gEl.className = `mt-kpi-v ${grade === 'CLEAN' ? 'is-emerald' : (grade === 'CAUTION' ? 'is-amber' : 'is-rose')}`;
@@ -99,8 +124,8 @@
         : 'All core deposit, itemization, permit, lien-waiver, and warranty checks passed cleanly.';
 
       lastSnap = {
-        summary: `Contractor Bid $${total.toLocaleString()} · Deposit ${depPct.toFixed(1)}% · Grade ${grade}`,
-        inputs: { total, dep, mat, lab, hasPermit, hasLien, hasWar },
+        summary: 'Contractor Bid $' + total.toLocaleString() + ' · Deposit ' + depPct.toFixed(1) + '% · Grade ' + grade,
+        inputs: { direct: mat + lab, revenue: total, cost: mat + lab, total, dep, mat, lab, hasPermit, hasLien, hasWar },
         outputs: { depPct: Number(depPct.toFixed(1)), markupPct: Number(markupPct.toFixed(1)), gap, grade, flags },
       };
     }

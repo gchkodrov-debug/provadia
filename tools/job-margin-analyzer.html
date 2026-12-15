@@ -62,12 +62,33 @@
   <script type="module">
     import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
     let lastSnap = {};
+    function parseNumStrict(id, { min = 0, max = Infinity, allowZero = true } = {}) {
+      const raw = String(document.getElementById(id)?.value ?? '').trim();
+      if (raw === '') return { ok: false, reason: 'missing' };
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return { ok: false, reason: 'not a number' };
+      if (!allowZero && n <= 0) return { ok: false, reason: 'must be > 0' };
+      if (n < min) return { ok: false, reason: 'must be >= ' + min };
+      if (n > max) return { ok: false, reason: 'must be <= ' + max };
+      return { ok: true, value: n };
+    }
     function compute() {
-      const price = Math.max(1, Number(document.getElementById('jobPrice').value) || 1);
-      const mat = Math.max(0, Number(document.getElementById('jobMat').value) || 0);
-      const lab = Math.max(0, Number(document.getElementById('jobLab').value) || 0);
-      const ovhPct = Math.max(0, Math.min(80, Number(document.getElementById('jobOvh').value) || 0));
-
+      const pPrice = parseNumStrict('jobPrice', { min: 0.01, allowZero: false });
+      const pMat = parseNumStrict('jobMat', { min: 0 });
+      const pLab = parseNumStrict('jobLab', { min: 0 });
+      const pOvh = parseNumStrict('jobOvh', { min: 0, max: 80 });
+      const errs = [];
+      if (!pPrice.ok) errs.push('Job price (' + pPrice.reason + ')');
+      if (!pMat.ok) errs.push('Materials (' + pMat.reason + ')');
+      if (!pLab.ok) errs.push('Labor (' + pLab.reason + ')');
+      if (!pOvh.ok) errs.push('Overhead % (' + pOvh.reason + ')');
+      if (errs.length) {
+        ['outGm','outNet','outNm','outBe'].forEach((id) => { const el = document.getElementById(id); if (el) { el.textContent = 'INVALID'; el.className = 'mt-kpi-v is-rose'; } });
+        document.getElementById('outVerdict').textContent = 'Invalid or missing input — no silent fallback applied: ' + errs.join('; ') + '.';
+        lastSnap = { summary: 'INVALID INPUT', invalid: true, errors: errs, inputs: {}, outputs: {} };
+        return;
+      }
+      const price = pPrice.value, mat = pMat.value, lab = pLab.value, ovhPct = pOvh.value;
       const direct = mat + lab;
       const gross = price - direct;
       const gmPct = (gross / price) * 100;
@@ -76,21 +97,24 @@
       const nmPct = (net / price) * 100;
       const be = direct / Math.max(0.05, 1 - ovhPct / 100);
 
-      document.getElementById('outGm').textContent = `${gmPct.toFixed(1)}%`;
+      document.getElementById('outGm').textContent = gmPct.toFixed(1) + '%';
+      document.getElementById('outGm').className = 'mt-kpi-v';
       const netEl = document.getElementById('outNet');
-      netEl.textContent = `$${Math.round(net).toLocaleString()}`;
-      netEl.className = `mt-kpi-v ${net >= 0 ? 'is-emerald' : 'is-rose'}`;
-      document.getElementById('outNm').textContent = `${nmPct.toFixed(1)}%`;
-      document.getElementById('outBe').textContent = `$${Math.round(be).toLocaleString()}`;
+      netEl.textContent = '$' + Math.round(net).toLocaleString();
+      netEl.className = 'mt-kpi-v ' + (net >= 0 ? 'is-emerald' : 'is-rose');
+      document.getElementById('outNm').textContent = nmPct.toFixed(1) + '%';
+      document.getElementById('outNm').className = 'mt-kpi-v';
+      document.getElementById('outBe').textContent = '$' + Math.round(be).toLocaleString();
+      document.getElementById('outBe').className = 'mt-kpi-v';
       document.getElementById('outVerdict').textContent = nmPct >= 15
-        ? `Healthy job: ${nmPct.toFixed(1)}% net margin ($${Math.round(net).toLocaleString()} net profit after $${Math.round(ovhCost).toLocaleString()} overhead).`
+        ? 'Healthy job: ' + nmPct.toFixed(1) + '% net margin ($' + Math.round(net).toLocaleString() + ' net profit after $' + Math.round(ovhCost).toLocaleString() + ' overhead).'
         : (net > 0
-          ? `Thin margin (${nmPct.toFixed(1)}%): one unexpected change order could erase profit. Raise quote above $${Math.round(direct / Math.max(0.05, 0.85 - ovhPct / 100)).toLocaleString()} for a 15% net target.`
-          : `Loss warning: current quote is $${Math.round(be - price).toLocaleString()} below break-even ($${Math.round(be).toLocaleString()}).`);
+          ? 'Thin margin (' + nmPct.toFixed(1) + '%): one unexpected change order could erase profit. Raise quote above $' + Math.round(direct / Math.max(0.05, 0.85 - ovhPct / 100)).toLocaleString() + ' for a 15% net target.'
+          : 'Loss warning: current quote is $' + Math.round(be - price).toLocaleString() + ' below break-even ($' + Math.round(be).toLocaleString() + ').');
 
       lastSnap = {
-        summary: `Job $${price.toLocaleString()} · Gross ${gmPct.toFixed(1)}% · Net ${nmPct.toFixed(1)}% ($${Math.round(net).toLocaleString()})`,
-        inputs: { price, mat, lab, ovhPct },
+        summary: 'Job $' + price.toLocaleString() + ' · Gross ' + gmPct.toFixed(1) + '% · Net ' + nmPct.toFixed(1) + '% ($' + Math.round(net).toLocaleString() + ')',
+        inputs: { revenue: price, cost: direct + ovhCost, direct, overheadPct: ovhPct, price, mat, lab, ovhPct },
         outputs: { gmPct: Number(gmPct.toFixed(1)), nmPct: Number(nmPct.toFixed(1)), net: Math.round(net), breakEven: Math.round(be) },
       };
     }

@@ -85,10 +85,18 @@
       return d;
     }
     function compute() {
-      const sVal = document.getElementById('startDate').value || '2026-12-15';
-      const n = Math.max(1, Number(document.getElementById('windowDays').value) || 30);
+      const sVal = String(document.getElementById('startDate').value || '').trim();
+      const rawN = String(document.getElementById('windowDays').value ?? '').trim();
+      const rawPen = String(document.getElementById('penDay').value ?? '').trim();
+      const n = rawN === '' ? NaN : Number(rawN);
+      const pen = rawPen === '' ? NaN : Number(rawPen);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(sVal) || !Number.isFinite(n) || n < 1 || !Number.isFinite(pen) || pen < 0) {
+        ['outDue','outW14','outW7','outPen'].forEach((id) => { document.getElementById(id).textContent = 'INVALID'; });
+        document.getElementById('outVerdict').textContent = 'Validation required: enter a valid notice date, window >= 1 day, and daily penalty >= 0 (zero silent fallback).';
+        lastSnap = { valid: false, summary: 'Invalid/missing inputs', inputs: null, outputs: null };
+        return;
+      }
       const business = document.getElementById('dayRule').value === 'business';
-      const pen = Math.max(0, Number(document.getElementById('penDay').value) || 0);
 
       const base = new Date(`${sVal}T12:00:00Z`);
       const due = addDays(base, n, business);

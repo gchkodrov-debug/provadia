@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>PROVADIA — 4-Tier AI Capability Honesty, BENCH-045 Audit &amp; Blind Council v26.1</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0e1627;
+    --panel2: #121d33;
+    --border: rgba(212,175,55,0.28);
+    --gold: #f0c954;
+    --cyan: #4de2ff;
+    --mint: #4be3a2;
+    --amber: #ffb84d;
+    --red: #ff6b7d;
+    --text: #e9f1ff;
+    --muted: #9eb2d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 60px;
+    background: radial-gradient(circle at top center, #11203d 0%, #070b14 62%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--cyan); overflow-wrap: anywhere; word-break: break-word; }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px;
+    border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
+  }
+  .kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  h1 { margin: 4px 0 6px; font-size: 28px; color: #fff; letter-spacing: 0.3px; }
+  .sub { margin: 0; color: var(--muted); font-size: 14px; max-width: 820px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav-pills a {
+    color: #fff; text-decoration: none; font-size: 12px; font-weight: 600;
+    padding: 8px 12px; border-radius: 999px;
+    background: rgba(77,226,255,0.1); border: 1px solid rgba(77,226,255,0.35);
+  }
+  .nav-pills a:hover { background: rgba(77,226,255,0.2); }
+  .section-title {
+    margin: 28px 0 12px; font-size: 19px; color: var(--gold);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title span.tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 999px;
+    background: rgba(240,201,84,0.14); border: 1px solid var(--border); color: var(--gold);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .tier-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;
+  }
+  .tier-card {
+    background: linear-gradient(160deg, var(--panel), var(--panel2));
+    border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .tier-badge {
+    display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 6px; letter-spacing: 0.7px; text-transform: uppercase;
+  }
+  .t1 { background: rgba(75,227,162,0.16); color: var(--mint); border: 1px solid rgba(75,227,162,0.45); }
+  .t2 { background: rgba(77,226,255,0.14); color: var(--cyan); border: 1px solid rgba(77,226,255,0.45); }
+  .t3 { background: rgba(255,184,77,0.16); color: var(--amber); border: 1px solid rgba(255,184,77,0.45); }
+  .t4 { background: rgba(240,201,84,0.16); color: var(--gold); border: 1px solid rgba(240,201,84,0.45); }
+  .tier-card h3 { margin: 2px 0; font-size: 16px; color: #fff; }
+  .tier-meta { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .tier-meta strong { color: #d8e7ff; }
+  .panel {
+    background: linear-gradient(160deg, var(--panel), var(--panel2));
+    border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+  th { color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .num { font-variant-numeric: tabular-nums; text-align: right; }
+  .bad { color: var(--red); font-weight: 700; }
+  .good { color: var(--mint); font-weight: 700; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+  button {
+    cursor: pointer; border-radius: 10px; padding: 10px 15px; font-weight: 700; font-size: 13px;
+    border: 1px solid var(--gold); background: rgba(240,201,84,0.18); color: #fff;
+  }
+  button.sec { border-color: rgba(77,226,255,0.45); background: rgba(77,226,255,0.12); }
+  button:hover { filter: brightness(1.15); }
+  .council-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 12px; }
+  .seat-box {
+    background: rgba(7,11,20,0.68); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 12px; font-size: 12.5px;
+  }
+  .seat-box.excluded { border-color: rgba(255,107,125,0.55); background: rgba(255,107,125,0.08); }
+  .seat-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; }
+  .pill { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+  .pill-ok { background: rgba(75,227,162,0.18); color: var(--mint); }
+  .pill-ex { background: rgba(255,107,125,0.2); color: var(--red); }
+  .chair-box {
+    margin-top: 14px; padding: 14px; border-radius: 12px;
+    background: rgba(240,201,84,0.09); border: 1px solid rgba(240,201,84,0.45);
+    font-size: 13.5px;
+  }
+  .status-bar {
+    font-size: 12px; padding: 8px 12px; border-radius: 8px;
+    background: rgba(77,226,255,0.1); border: 1px solid rgba(77,226,255,0.3); color: var(--cyan);
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--cyan); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">PROVADIA · FILE 304 GUARDIAN AMENDMENT · v26.1.0-rc1</div>
+      <h1>4-Tier AI Capability Honesty, BENCH-045 Proof &amp; Blind Council</h1>
+      <p class="sub">
+        Strict engineering transparency for citizens and Guardian examiners: separating deterministic formulas,
+        lexical BM25 routing, local browser neural WASM inference, and connected free-first LLM council orchestration.
+        Zero fabricated neural claims. Zero silent demo-seed substitutions. $0.00 spend.
+      </p>
+    </div>
+    <nav class="nav-pills" aria-label="Civilization Navigation">
+      <a href="/?stay=city&enter=1">Atlantis Waterfront</a>
+      <a href="/tools/index.html">10 Free Tools</a>
+      <a href="/computer/">Browser Computer</a>
+      <a href="/mint/">Living Mint</a>
+      <a href="/w13_social_universe.html">W13 Social</a>
+      <a href="/contracts_22.html">22 Contracts</a>
+    </nav>
+  </header>
+
+  <h2 class="section-title">1. Four Distinct Capability Tiers <span class="tag">Item 7 Honesty Matrix</span></h2>
+  <section class="tier-grid" id="tierMatrix">
+    <article class="tier-card" data-tier="1">
+      <span class="tier-badge t1">Tier 1 · Deterministic Calculators</span>
+      <h3>Exact Formula Engines (Zero Neural Weights)</h3>
+      <div class="tier-meta">
+        <div><strong>Where it runs:</strong> All 10 <code>/tools/*.html</code> calculators + deterministic math modules in <code>solnik_offline_mind_v26.mjs</code>.</div>
+        <div><strong>Internet required:</strong> No — 100% offline in browser (precached in <code>sw.js</code>).</div>
+        <div><strong>Customer Input Law:</strong> Never substitutes <code>defaultSeeds</code> for blank, missing, or invalid inputs; explicit validation errors returned.</div>
+        <div><strong>Honest Limit:</strong> Exact arithmetic only (<code>&plusmn;0.01</code> locked); does not perform open-ended generative reasoning.</div>
+      </div>
+    </article>
+
+    <article class="tier-card" data-tier="2">
+      <span class="tier-badge t2">Tier 2 · BM25 Lexical Routing</span>
+      <h3>Zero-Network Intent &amp; Typo Engine (&le; 32 KB)</h3>
+      <div class="tier-meta">
+        <div><strong>Where it runs:</strong> <code>/js/solnik_offline_mind_v26.mjs</code> (<code>30,692 B &le; 32,768 B</code>).</div>
+        <div><strong>Internet required:</strong> No — zero network, zero LLM API calls, zero neural parameters.</div>
+        <div><strong>Algorithm:</strong> Lexical BM25 term scoring + Damerau-Levenshtein edit-distance typo recovery + hard constitutional refusal gate.</div>
+        <div><strong>Honest Limit:</strong> Routes across known PROVADIA tool/FAQ intents; flags unknown or ambiguous requests honestly without inventing facts.</div>
+      </div>
+    </article>
+
+    <article class="tier-card" data-tier="3">
+      <span class="tier-badge t3">Tier 3 · Local Neural Inference</span>
+      <h3>Client-Side WASM Neural Models (On-Demand)</h3>
+      <div class="tier-meta">
+        <div><strong>Where it runs:</strong> Inside <code>/computer/</code> (PROVADIA Browser Linux VM).</div>
+        <div><strong>Models:</strong> <code>whisper.cpp</code> Tiny WASM (~75 MB on-demand voice transcription) + TensorFlow.js (&le; 1 MB local classifier).</div>
+        <div><strong>Internet required:</strong> Only on first explicit on-demand model download; runs 100% offline in-tab afterward (zero audio leaves device).</div>
+        <div><strong>Honest Limit:</strong> Never loaded silently on FEATHER tier; strictly distinct from Tier 1 calculators and Tier 2 BM25 routing.</div>
+      </div>
+    </article>
+
+    <article class="tier-card" data-tier="4">
+      <span class="tier-badge t4">Tier 4 · Connected AI Capabilities</span>
+      <h3>Free-First Multi-Provider Mesh &amp; Blind Council</h3>
+      <div class="tier-meta">
+        <div><strong>Where it runs:</strong> <code>api.provadiacoin.com/api/mesh/call</code> + <code>/js/provadia_blind_council_v26_1.mjs</code>.</div>
+        <div><strong>Providers:</strong> Ollama Free/Prepaid Bench · OpenRouter <code>:free</code> · NVIDIA Build NIM Free · Hugging Face Free Router (strict <code>$0.00</code> spend).</div>
+        <div><strong>Internet required:</strong> Yes — gracefully degrades when offline or when a provider seat is rate-limited/exhausted.</div>
+        <div><strong>Honest Limit:</strong> Exhausted/error seats are excluded before Stage 2 ranking and never fabricated in Chairman synthesis.</div>
+      </div>
+    </article>
+  </section>
+
+  <h2 class="section-title">2. Preserved Original vs. Corrected BENCH-045 Proof <span class="tag">Item 1 Audit Record</span></h2>
+  <section class="panel" id="bench045Panel">
+    <p style="margin-top:0;color:var(--muted);font-size:13.5px;">
+      Both the original historical <code>BENCH-045</code> expectation and the mathematically corrected <code>BENCH-045</code> expectation are preserved verbatim.
+      Independent reconciliation against <code>cartridges/home_care_compliance_os.prv.html:L372-388</code> proved a <strong>+$100.00 hand-addition carry error</strong>
+      in raw caregiver payroll (<code>$3,432.00</code> written instead of <code>$3,332.00</code>), which multiplied by the <code>1.16</code> payroll burden yielded a
+      <code>+$116.00</code> error in <code>burdenedPay</code> and <code>-$116.00</code> in <code>grossMargin</code>. Additionally, v26.1 fixes the live
+      <code>else if (watch30 &gt; 0)</code> bug in <code>solnik_offline_mind_v26.mjs</code> so <code>WATCH_30_DAY</code> is emitted alongside <code>CRITICAL_STOP_SCHEDULE_EXPIRED</code>.
+    </p>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr>
+          <th>Caregiver Roster Item</th>
+          <th class="num">Hours (OT &gt; 40)</th>
+          <th class="num">Pay / Bill Rate</th>
+          <th class="num">Credential Days</th>
+          <th class="num">Weekly Revenue</th>
+          <th class="num">Exact Raw Pay</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Caregiver #1</td><td class="num">38 h (0 OT)</td><td class="num">$21 / $36</td><td class="num">142 d (OK)</td><td class="num">$1,368.00</td><td class="num">$798.00</td></tr>
+        <tr><td>Caregiver #2</td><td class="num">46 h (6 OT)</td><td class="num">$20 / $35</td><td class="num" style="color:var(--amber);">18 d (WATCH_30_DAY)</td><td class="num">$1,610.00</td><td class="num">$980.00 (40&times;20 + 6&times;30)</td></tr>
+        <tr><td>Caregiver #3</td><td class="num">32 h (0 OT)</td><td class="num">$19 / $34</td><td class="num" style="color:var(--red);">-4 d (EXPIRED)</td><td class="num">$1,088.00</td><td class="num">$608.00</td></tr>
+        <tr><td>Caregiver #4</td><td class="num">42 h (2 OT)</td><td class="num">$22 / $38</td><td class="num">88 d (OK)</td><td class="num">$1,596.00</td><td class="num">$946.00 (40&times;22 + 2&times;33)</td></tr>
+        <tr style="font-weight:700;background:rgba(255,255,255,0.03);">
+          <td>Exact Sum (Burden 16%, Chk 3/5)</td><td class="num">158 h (8 OT)</td><td class="num">1.5&times; OT</td><td class="num">1 Expired + 1 Watch</td><td class="num">$5,662.00</td><td class="num">$3,332.00</td>
+        </tr>
+      </tbody>
+    </table></div>
+
+    <div class="table-wrap"><table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th class="num">Original Historical BENCH-045 (Preserved)</th>
+          <th class="num">Corrected BENCH-045 (Independent Proof)</th>
+          <th class="num">Delta &amp; Root Cause</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>otHours</code></td><td class="num">8</td><td class="num good">8</td><td class="num">0 (Unchanged)</td></tr>
+        <tr><td><code>weeklyRev</code></td><td class="num">$5,662.00</td><td class="num good">$5,662.00</td><td class="num">$0.00 (Unchanged)</td></tr>
+        <tr><td><code>burdenedPay</code> (<code>Raw &times; 1.16</code>)</td><td class="num bad">$3,981.12 (3,432 &times; 1.16)</td><td class="num good">$3,865.12 (3,332 &times; 1.16)</td><td class="num">-$116.00 (+$100 raw carry error fixed)</td></tr>
+        <tr><td><code>grossMargin</code> (<code>Rev - Burdened</code>)</td><td class="num bad">$1,680.88</td><td class="num good">$1,796.88</td><td class="num">+$116.00 (Exact algebraic reconciliation)</td></tr>
+        <tr><td><code>auditScore</code> (<code>round(3/5&times;100)-20</code>)</td><td class="num">40</td><td class="num good">40</td><td class="num">0 (Unchanged)</td></tr>
+        <tr><td><code>flags</code> (v26.0 vs v26.1 Mind)</td><td class="num bad">WATCH_30_DAY omitted by else-if</td><td class="num good">EXPIRED + WATCH_30_DAY + OVERTIME_LEAK</td><td class="num">Fixed in v26.1 (independent <code>if</code>)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <h2 class="section-title">3. Remediated 3-Stage Blind Council v26.1 <span class="tag">Item 6 Demonstration</span></h2>
+  <section class="panel" id="blindCouncilPanel">
+    <div class="controls">
+      <button id="btnRunFull4" type="button">Run 4-Seat Blind Council (4 Answers &rarr; Anonymous Ranking &rarr; Synthesis)</button>
+      <button id="btnRunDegraded" class="sec" type="button">Run Degraded Sentinel Guard Test (Excludes Exhausted Seat &amp; Bad Ballot)</button>
+      <span id="councilStatus" class="status-bar">Initializing Blind Council v26.1...</span>
+    </div>
+    <div id="councilOutput"></div>
+  </section>
+</div>
+
+<script type="module">
+  import { runBlindCouncilV261 } from './js/provadia_blind_council_v26_1.mjs';
+
+  const statusEl = document.getElementById('councilStatus');
+  const outEl = document.getElementById('councilOutput');
+
+  const DEMO_DRAFTS = {
+    seat_ollama: 'Enforce strict separation between Tier 1 deterministic calculators and Tier 2 BM25 lexical routing. Never backfill blank or invalid customer inputs with defaultSeeds; reject invalid inputs explicitly and require opt-in demo loading.',
+    seat_openrouter: 'Precache all 10 /tools/*.html pages inside sw.js and register the Service Worker directly from solnik_microtool_shared_v19.mjs so cold offline reloads work identically on every micro-tool after disconnecting the network.',
+    seat_nvidia: 'Fix the BENCH-045 WATCH_30_DAY flag bug (else if -> independent if) in solnik_offline_mind_v26.mjs while staying under the 32,768-byte hard cap and zero-drift +-0.01 math gate, and preserve original vs corrected BENCH-045 verbatim.',
+    seat_hf: 'Remediate Blind Council quorum integrity: reject exhausted provider sentinels before Stage 2, ban silent A>B>C>D fallback ballots on unparseable rankings, inject all valid Stage 1 drafts into Stage 3 Chairman prompt, and skip self-choice in unresolvedDissent.',
+  };
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  }
+
+  function renderCouncil(res, modeTitle) {
+    statusEl.textContent = `${modeTitle} · Quorum: ${res.quorumStatus} · Valid Stage 1: ${res.validStage1Count}/4 · Valid Stage 2 Ballots: ${res.validBallotsCount}/${res.validStage1Count} · Spend: $${Number(res.spendUsd || 0).toFixed(2)}`;
+    const s1Html = (res.revealAudit?.stage1Drafts || []).map((s) => `
+      <div class="seat-box ${s.valid ? '' : 'excluded'}">
+        <div class="seat-head">
+          <span>${esc(s.seatId)} (${esc(s.family)})</span>
+          <span class="pill ${s.valid ? 'pill-ok' : 'pill-ex'}">${s.valid ? 'VALID STAGE 1' : 'EXCLUDED: ' + esc(s.excludedReason)}</span>
+        </div>
+        <div style="color:#cfe0fa;">${esc(s.anonymizedAnswer)}</div>
+      </div>
+    `).join('');
+
+    const s2Html = (res.revealAudit?.peerBallots || []).map((r) => `
+      <div class="seat-box ${r.ballotValid ? '' : 'excluded'}">
+        <div class="seat-head">
+          <span>Reviewer: ${esc(r.reviewer)}</span>
+          <span class="pill ${r.ballotValid ? 'pill-ok' : 'pill-ex'}">${r.ballotValid ? 'RANK: ' + esc((r.order || []).map((x) => x.replace('Candidate ', '')).join(' > ')) : 'BALLOT REJECTED: ' + esc(r.excludedReason)}</span>
+        </div>
+        <div style="color:var(--muted);font-size:11.5px;margin-bottom:5px;">
+          Randomized Ballot Map: <code>${esc(JSON.stringify(r.map))}</code>
+        </div>
+        <div style="color:#cfe0fa;">${r.ballotValid ? 'Valid blind ballot counted with self-vote excluded from Borda tally.' : 'Unparseable or failed ballot rejected (zero silent A>B>C>D fallback).'}</div>
+      </div>
+    `).join('');
+
+    const standingsRows = (res.rankedStandings || []).map((st, i) => `
+      <tr>
+        <td>#${i + 1}</td>
+        <td><code>${esc(st.seatId)}</code></td>
+        <td class="num good">${st.bordaScore}</td>
+      </tr>
+    `).join('');
+
+    const dissentHtml = (res.unresolvedDissent || []).length
+      ? res.unresolvedDissent.map((d) => `<li>${esc(d)}</li>`).join('')
+      : '<li>Unanimous non-self top choice across all valid ballots.</li>';
+
+    outEl.innerHTML = `
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+        <strong>Transport:</strong> <code>${esc(res.transportLabel)}</code> &middot; <strong>Version:</strong> <code>${esc(res.version)}</code> &middot; <strong>Excluded Seats:</strong> <code>${esc(JSON.stringify(res.excludedSeats))}</code>
+      </div>
+      <h3 style="margin:12px 0 6px;font-size:14px;color:var(--cyan);">Stage 1 — 4 Independent Seat Answers (Identity Markers Stripped)</h3>
+      <div class="council-grid">${s1Html}</div>
+
+      <h3 style="margin:16px 0 6px;font-size:14px;color:var(--cyan);">Stage 2 — Randomized Anonymous Peer Review (Candidate A–D) &amp; Borda Standings</h3>
+      <div class="council-grid">${s2Html}</div>
+
+      <table style="max-width:520px;margin-top:12px;">
+        <thead><tr><th>Rank</th><th>Anonymous Winner Mapped Back</th><th class="num">Borda Score</th></tr></thead>
+        <tbody>${standingsRows}</tbody>
+      </table>
+
+      <div class="chair-box">
+        <div style="font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px;">
+          Stage 3 — Grounded Chairman Synthesis (Full Valid Drafts Injected · Excluded Seats Forbidden)
+        </div>
+        <div id="chairmanSynthesisText">${esc(res.chairmanRuling)}</div>
+        <div style="margin-top:10px;font-size:12px;color:var(--muted);">
+          <strong>Non-Self Unresolved Dissent Preserved (${(res.unresolvedDissent || []).length}):</strong>
+          <ul style="margin:4px 0 0 18px;padding:0;">${dissentHtml}</ul>
+        </div>
+      </div>
+    `;
+  }
+
+  async function runFull4() {
+    const res = await runBlindCouncilV261({
+      question: 'Verify File 304 v26.1 Guardian Amendment remediations across BENCH-045, zero-fallback micro-tools, 10-tool offline SW caching, and Blind Council integrity.',
+      category: 'ARCHITECTURE_GATE',
+      transportLabel: 'IN_BROWSER_4_SEAT_VERIFICATION_HARNESS (ZERO_FABRICATED_REMOTE_CALLS)',
+      transport: async ({ stage, seatId, ballotMap, labels, validDrafts, rankedStandings, unresolvedDissent }) => {
+        if (stage === 1) return { ok: true, answer: DEMO_DRAFTS[seatId], costUsd: 0 };
+        if (stage === 2) {
+          const prefs = {
+            seat_ollama:     ['seat_hf', 'seat_nvidia', 'seat_openrouter', 'seat_ollama'],
+            seat_openrouter: ['seat_nvidia', 'seat_ollama', 'seat_hf', 'seat_openrouter'],
+            seat_nvidia:     ['seat_ollama', 'seat_hf', 'seat_openrouter', 'seat_nvidia'],
+            seat_hf:         ['seat_nvidia', 'seat_openrouter', 'seat_ollama', 'seat_hf'],
+          };
+          const inv = {};
+          for (const lbl of labels) inv[ballotMap[lbl]] = lbl.slice(-1);
+          const letters = prefs[seatId].map((s) => inv[s]);
+          return { ok: true, answer: `Anonymous peer critique (authors hidden): prioritized mathematical integrity, zero silent fallback, and strict quorum rules. RANK: ${letters.join('>')}`, costUsd: 0 };
+        }
+        const top = rankedStandings[0];
+        return {
+          ok: true,
+          answer: `CHAIRMAN SYNTHESIS (Grounded in ${validDrafts.length}/4 Valid Drafts): Top-ranked anonymous candidate is ${top.seatId} (Borda ${top.bordaScore}). Unified ruling adopts all four safeguards: (1) zero silent defaultSeeds substitution across all 10 tools, (2) full 10-tool sw.js precaching for offline reload, (3) BENCH-045 WATCH_30_DAY fix & original-vs-corrected mathematical ledger, and (4) Blind Council sentinel/ballot exclusion + grounded Chairman context. Preserved ${unresolvedDissent.length} non-self priority dissents. Advisory only — Founder George & Guardian hold final authority.`,
+          costUsd: 0,
+        };
+      },
+    });
+    renderCouncil(res, 'FULL 4-SEAT DEMONSTRATION');
+    window.__PROVADIA_LAST_COUNCIL_V26_1__ = res;
+  }
+
+  async function runDegraded() {
+    const res = await runBlindCouncilV261({
+      question: 'Verify Blind Council v26.1 excludes exhausted OpenRouter sentinel and unparseable Stage 2 ballot without hallucinating.',
+      category: 'SECURITY_AUDIT',
+      transportLabel: 'DEGRADED_SENTINEL_REGRESSION_HARNESS',
+      transport: async ({ stage, seatId, labels, validDrafts, excludedSeats }) => {
+        if (stage === 1) {
+          if (seatId === 'seat_openrouter') return { ok: true, answer: 'OPENROUTER_FREE_POOL_EXHAUSTED_OR_AWAITING_KEY', costUsd: 0 };
+          return { ok: true, answer: DEMO_DRAFTS[seatId], costUsd: 0 };
+        }
+        if (stage === 2) {
+          if (seatId === 'seat_ollama') return { ok: true, answer: 'Truncated commentary without any RANK line at all...', costUsd: 0 };
+          const letters = labels.map((l) => l.slice(-1)).reverse();
+          return { ok: true, answer: `Valid anonymous critique over ${labels.length} surviving candidates. RANK: ${letters.join('>')}`, costUsd: 0 };
+        }
+        return {
+          ok: true,
+          answer: `DEGRADED QUORUM SYNTHESIS (Grounded in ${validDrafts.length}/4 Valid Drafts): Excluded failed seats (${excludedSeats.map((e) => e.seatId).join(', ')}) were blocked before Stage 2 and NEVER cited. Unparseable Stage 2 ballots were rejected without silent A>B>C>D fallback.`,
+          costUsd: 0,
+        };
+      },
+    });
+    renderCouncil(res, 'DEGRADED SENTINEL GUARD PROOF');
+    window.__PROVADIA_LAST_COUNCIL_DEGRADED_V26_1__ = res;
+  }
+
+  document.getElementById('btnRunFull4').addEventListener('click', runFull4);
+  document.getElementById('btnRunDegraded').addEventListener('click', runDegraded);
+
+  // Auto-run full 4-seat demonstration on initial load so visitors and Guardian see all 3 stages immediately!
+  runFull4();
+</script>
+</body>
+</html>

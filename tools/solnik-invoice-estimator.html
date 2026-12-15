@@ -62,12 +62,33 @@
   <script type="module">
     import { mountMicrotoolShell } from '/tools/solnik_microtool_shared_v19.mjs';
     let lastSnap = {};
+    function parseNumStrict(id, { min = 0, max = Infinity, allowZero = true } = {}) {
+      const raw = String(document.getElementById(id)?.value ?? '').trim();
+      if (raw === '') return { ok: false, reason: 'missing' };
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return { ok: false, reason: 'not a number' };
+      if (!allowZero && n <= 0) return { ok: false, reason: 'must be > 0' };
+      if (n < min) return { ok: false, reason: 'must be >= ' + min };
+      if (n > max) return { ok: false, reason: 'must be <= ' + max };
+      return { ok: true, value: n };
+    }
     function compute() {
-      const hrs = Math.max(0, Number(document.getElementById('invHrs').value) || 0);
-      const rate = Math.max(0, Number(document.getElementById('invRate').value) || 0);
-      const mat = Math.max(0, Number(document.getElementById('invMat').value) || 0);
-      const taxPct = Math.max(0, Number(document.getElementById('invTax').value) || 0);
-
+      const pHrs = parseNumStrict('invHrs', { min: 0 });
+      const pRate = parseNumStrict('invRate', { min: 0 });
+      const pMat = parseNumStrict('invMat', { min: 0 });
+      const pTax = parseNumStrict('invTax', { min: 0, max: 100 });
+      const errs = [];
+      if (!pHrs.ok) errs.push('Billable hours (' + pHrs.reason + ')');
+      if (!pRate.ok) errs.push('Hourly rate (' + pRate.reason + ')');
+      if (!pMat.ok) errs.push('Materials (' + pMat.reason + ')');
+      if (!pTax.ok) errs.push('Sales tax % (' + pTax.reason + ')');
+      if (errs.length) {
+        ['outSub','outTax','outTot','outMint'].forEach((id) => { const el = document.getElementById(id); if (el) { el.textContent = 'INVALID'; el.className = 'mt-kpi-v is-rose'; } });
+        document.getElementById('outVerdict').textContent = 'Invalid or missing input — no silent fallback applied: ' + errs.join('; ') + '.';
+        lastSnap = { summary: 'INVALID INPUT', invalid: true, errors: errs, inputs: {}, outputs: {} };
+        return;
+      }
+      const hrs = pHrs.value, rate = pRate.value, mat = pMat.value, taxPct = pTax.value;
       const labor = hrs * rate;
       const sub = labor + mat;
       const tax = sub * (taxPct / 100);
@@ -75,15 +96,19 @@
       const mint = total * 0.85;
       const saved = total - mint;
 
-      document.getElementById('outSub').textContent = `$${sub.toFixed(2)}`;
-      document.getElementById('outTax').textContent = `$${tax.toFixed(2)}`;
-      document.getElementById('outTot').textContent = `$${total.toFixed(2)}`;
-      document.getElementById('outMint').textContent = `$${mint.toFixed(2)}`;
-      document.getElementById('outVerdict').textContent = `Labor ($${labor.toFixed(2)}) + Materials ($${mat.toFixed(2)}) + ${taxPct}% Tax ($${tax.toFixed(2)}) = $${total.toFixed(2)}. With a 15% PROVADIA Mint discount, net due is $${mint.toFixed(2)} (client saves $${saved.toFixed(2)}).`;
+      document.getElementById('outSub').textContent = '$' + sub.toFixed(2);
+      document.getElementById('outSub').className = 'mt-kpi-v';
+      document.getElementById('outTax').textContent = '$' + tax.toFixed(2);
+      document.getElementById('outTax').className = 'mt-kpi-v';
+      document.getElementById('outTot').textContent = '$' + total.toFixed(2);
+      document.getElementById('outTot').className = 'mt-kpi-v';
+      document.getElementById('outMint').textContent = '$' + mint.toFixed(2);
+      document.getElementById('outMint').className = 'mt-kpi-v is-emerald';
+      document.getElementById('outVerdict').textContent = 'Labor ($' + labor.toFixed(2) + ') + Materials ($' + mat.toFixed(2) + ') + ' + taxPct + '% Tax ($' + tax.toFixed(2) + ') = $' + total.toFixed(2) + '. With a 15% PROVADIA Mint discount, net due is $' + mint.toFixed(2) + ' (client saves $' + saved.toFixed(2) + ').';
 
       lastSnap = {
-        summary: `Invoice $${total.toFixed(2)} (15% Mint: $${mint.toFixed(2)})`,
-        inputs: { hrs, rate, mat, taxPct },
+        summary: 'Invoice $' + total.toFixed(2) + ' (15% Mint: $' + mint.toFixed(2) + ')',
+        inputs: { laborHrs: hrs, laborRate: rate, materials: mat, taxPct },
         outputs: { sub: Number(sub.toFixed(2)), tax: Number(tax.toFixed(2)), total: Number(total.toFixed(2)), mint: Number(mint.toFixed(2)) },
       };
     }
