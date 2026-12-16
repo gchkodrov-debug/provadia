@@ -20,6 +20,22 @@ import {
 export const AGENT_CODENAME = 'XENOPHANTOM';
 export const FOUNDER_SCHEDULE_VERSION = FOUNDER_PRICE_SCHEDULE_V1.founderScheduleVersion;
 
+const FIVE_DOOR_SVG_ICONS = Object.freeze({
+  windows: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="#38bdf8"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="#22d3ee"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="#0ea5e9"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="#67e8f9"/></svg>',
+  macos: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="2" stroke="#cbd5e1" stroke-width="1.8"/><path d="M2 18h20" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/></svg>',
+  ipad: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5" stroke="#54ecff" stroke-width="1.8"/><circle cx="19" cy="12" r="1" fill="#54ecff"/><rect x="5" y="7" width="11" height="10" rx="1" fill="rgba(84,236,255,0.18)"/></svg>',
+  iphone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5" stroke="#f0c975" stroke-width="1.8"/><line x1="10.5" y1="5" x2="13.5" y2="5" stroke="#f0c975" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  android: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2.5" stroke="#5ceab8" stroke-width="1.8"/><path d="M9 10h6M9 14h6" stroke="#5ceab8" stroke-width="1.6" stroke-linecap="round"/></svg>',
+});
+
+const FIVE_DOOR_ITEMS_DEFAULT = [
+  { id: 'windows', label: 'Windows', sub: '.exe', badge: 'Windows PC .exe' },
+  { id: 'macos', label: 'Mac', sub: '.dmg', badge: 'Mac Universal .dmg' },
+  { id: 'ipad', label: 'iPad Edition', sub: '167px · Safari', badge: 'Dedicated iPad Edition' },
+  { id: 'iphone', label: 'iPhone', sub: '.ipa', badge: 'iPhone .ipa' },
+  { id: 'android', label: 'Android', sub: '.apk', badge: 'Samsung & Android .apk' },
+];
+
 export const LIGHT_LAYER_METRICS = Object.freeze({
   codename: AGENT_CODENAME,
   tier: 'FEATHER',
@@ -333,7 +349,33 @@ function injectStylesOnce() {
       background: rgba(4, 8, 18, 0.88); border: 1px solid rgba(34, 211, 238, 0.28);
     }
     .xeno-spectrum-canvas { width: 100%; height: 100%; display: block; }
+    .xeno-five-doors {
+      position: absolute; left: 14px; top: 78px; z-index: 4; width: min(320px, calc(100% - 28px));
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(6, 12, 24, 0.90); border: 1px solid rgba(92, 234, 184, 0.34);
+    }
+    .xeno-five-doors-title {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: #5ceab8; margin-bottom: 6px;
+    }
+    .xeno-five-doors-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    }
+    .xeno-door-btn {
+      display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 5px 8px;
+      border-radius: 9px; cursor: pointer; text-align: left; color: #f3f8ff;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(84, 236, 255, 0.32);
+    }
+    .xeno-door-btn:hover { border-color: #54ecff; }
+    .xeno-door-btn-meta { display: flex; flex-direction: column; line-height: 1.15; }
+    .xeno-door-btn-lbl { font-size: 10.5px; font-weight: 700; color: #e2f1ff; }
+    .xeno-door-btn-sub { font-size: 9px; color: #94a3b8; }
+    .xeno-layer-buy-btn {
+      margin-top: 6px; margin-left: 6px; padding: 4px 8px; min-height: 30px; border-radius: 6px;
+      cursor: pointer; font-size: 10px; font-weight: 700;
+      color: #5ceab8; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(92, 234, 184, 0.5);
+    }
     @media (max-width: 720px) {
+      .xeno-five-doors { display: none; }
       .xeno-layers-panel { top: auto; bottom: 158px; max-height: 220px; width: calc(100% - 28px); }
       .xeno-coin-plate { bottom: 82px; width: calc(100% - 28px); }
     }
@@ -662,6 +704,58 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   coinPlate.appendChild(plateActions);
   container.appendChild(coinPlate);
 
+  // Customer 5-Device Download Dock (Windows, Mac, iPad Edition, iPhone, Samsung/Android)
+  const fiveDock = document.createElement('section');
+  fiveDock.className = 'xeno-five-doors';
+  fiveDock.id = 'xeno-five-doors-dock';
+  fiveDock.setAttribute('aria-label', 'Five Customer Download Doors');
+  const fiveTitle = document.createElement('div');
+  fiveTitle.className = 'xeno-five-doors-title';
+  fiveTitle.textContent = 'FIVE CUSTOMER DOORS // v48.0.0 INSTALLERS';
+  fiveDock.appendChild(fiveTitle);
+  const fiveGrid = document.createElement('div');
+  fiveGrid.className = 'xeno-five-doors-grid';
+
+  let manifestCache = null;
+  async function loadFiveDoorsManifest() {
+    if (manifestCache) return manifestCache;
+    try {
+      const r = await fetch('/downloads/five_doors_manifest_v48.json', { cache: 'no-cache' });
+      if (r.ok) manifestCache = await r.json();
+    } catch { /* fallback to default */ }
+    return manifestCache;
+  }
+
+  async function handleFiveDoorClick(doorSpec) {
+    const manifest = await loadFiveDoorsManifest();
+    const matched = manifest?.doors?.find((d) => d.id === doorSpec.id) || {};
+    if (doorSpec.id === 'ipad' && Array.isArray(matched.safariHomeScreenGuide)) {
+      seamStatus.textContent = 'IPAD EDITION: SAFARI SHARE -> ADD TO HOME SCREEN (167px) OR UNIVERSAL .IPA';
+    } else {
+      seamStatus.textContent = `${doorSpec.label.toUpperCase()} DOOR: OPENING v48.0.0 INSTALLER`;
+    }
+    if (typeof callbacks.onDownloadDoor === 'function') {
+      callbacks.onDownloadDoor({ ...doorSpec, ...matched });
+      return;
+    }
+    const targetUrl = matched.downloadUrl || 'https://drive.google.com/drive/folders/1Air5hScW3fyJrDwAnRNYUHHkXTHgN06y';
+    if (typeof window !== 'undefined' && typeof window.open === 'function') {
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  for (const doorSpec of FIVE_DOOR_ITEMS_DEFAULT) {
+    const dBtn = document.createElement('button');
+    dBtn.type = 'button';
+    dBtn.className = 'xeno-door-btn';
+    dBtn.setAttribute('data-five-door', doorSpec.id);
+    dBtn.innerHTML = `${FIVE_DOOR_SVG_ICONS[doorSpec.id] || ''}<span class="xeno-door-btn-meta"><span class="xeno-door-btn-lbl">${doorSpec.label}</span><span class="xeno-door-btn-sub">${doorSpec.sub}</span></span>`;
+    dBtn.addEventListener('click', () => handleFiveDoorClick(doorSpec));
+    fiveGrid.appendChild(dBtn);
+  }
+  fiveDock.appendChild(fiveGrid);
+  container.appendChild(fiveDock);
+
   // Right-Side Interactive 6-LAYER CORE MODULE // EXPLODED ARCHITECTURE
   const layersPanel = document.createElement('aside');
   layersPanel.className = 'xeno-layers-panel';
@@ -719,6 +813,29 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
     card.appendChild(t);
     card.appendChild(s);
     card.appendChild(p);
+    if (Number(spec.usdCard || 0) > 0) {
+      const buyBtn = document.createElement('span');
+      buyBtn.role = 'button';
+      buyBtn.tabIndex = 0;
+      buyBtn.className = 'xeno-layer-buy-btn';
+      buyBtn.setAttribute('data-xeno-buy', spec.id);
+      buyBtn.textContent = '4-Rail Buy (-20% Coin)';
+      buyBtn.addEventListener('click', async (ev) => {
+        ev.stopPropagation();
+        try {
+          const mod = await import('../js/provadia_checkout_4rail_v48.mjs');
+          mod.openCheckout4RailModal({
+            id: spec.id,
+            title: spec.name,
+            kind: 'hero_software',
+            usdPrice: Number(spec.usdCard),
+          });
+        } catch (err) {
+          seamStatus.textContent = `CHECKOUT LOAD ERROR: ${err.message || err}`;
+        }
+      });
+      card.appendChild(buyBtn);
+    }
     card.addEventListener('click', () => selectLayer(spec.id));
     layersPanel.appendChild(card);
     layerCards.set(spec.id, card);

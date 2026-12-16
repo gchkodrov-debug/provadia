@@ -14,7 +14,14 @@
  *   - File 284 zero-public-email discipline (routes inquiries to `/support_panel.html`).
  */
 
-export const PROVADIA_SHELVES_VERSION = '45.0.0';
+import {
+  CERTIFIED_LIVING_SOFTWARES_25,
+  ONEJOBKITS_10_LIVING_PDFS,
+  isRetiredCommodityId,
+} from '/js/provadia_v48_living_catalog.mjs';
+import { openCheckout4RailModal } from '/js/provadia_checkout_4rail_v48.mjs';
+
+export const PROVADIA_SHELVES_VERSION = '48.0.0';
 
 export const SHELF_CATALOG_V45 = Object.freeze({
   W01: Object.freeze([
@@ -266,6 +273,7 @@ export function detectShelfSurface(pathname = (typeof location !== 'undefined' ?
   if (p.includes('w01_eternal_archive')) return 'W01';
   if (p.includes('w06_software_factory')) return 'W06';
   if (p.includes('w19_global_merchant_alliance')) return 'W19';
+  if (p.includes('w21_blockchain_world')) return 'W21';
   if (p.includes('w22_eternal_gallery_nfts')) return 'W22';
   if (p.includes('/computer')) return 'COMPUTER';
   return null;
@@ -458,7 +466,43 @@ function handlePayOrContract(item) {
 export function mountSoftwareShelvesV45(hostEl, explicitSurface = null) {
   if (typeof document === 'undefined') return { mounted: false, count: 0 };
   const surface = explicitSurface || detectShelfSurface();
-  const items = surface ? SHELF_CATALOG_V45[surface] : null;
+  let items = surface ? (SHELF_CATALOG_V45[surface] || []) : [];
+
+  if (surface === 'W21') {
+    const prod940 = CERTIFIED_LIVING_SOFTWARES_25.find((s) => s.legacyTag === '#940') || CERTIFIED_LIVING_SOFTWARES_25[19];
+    items = [{
+      id: prod940.id,
+      title: `${prod940.legacyTag} ${prod940.title}`,
+      ecosystem: 'PROVADIA_SOVEREIGN',
+      ecosystemBadge: 'W21 CHAIN-IN-A-BOX + 23 SKINS',
+      status: 'CERTIFIED_LIVING_SOFTWARE',
+      priceLabel: `$${prod940.usdPrice} USD · Coin/Contracts -20%: $${(prod940.usdPrice * 0.8).toFixed(2)}`,
+      contractRef: 'Chain 777111 · 22 Sealed Contracts + PROVADIA Coin in 23 Living Skins',
+      summary: `${prod940.category} · Complete Sovereign Blockchain & 23 Living Skins Workbench.`,
+      demoMode: 'LINK',
+      demoUrl: '/contracts_22.html',
+      usdPrice: prod940.usdPrice,
+      kind: 'certified_software',
+    }];
+  } else if (surface === 'W06') {
+    const certCards = CERTIFIED_LIVING_SOFTWARES_25
+      .filter((s) => !isRetiredCommodityId(s.id) && !isRetiredCommodityId(s.legacyTag))
+      .map((s) => ({
+        id: s.id,
+        title: `${s.legacyTag ? s.legacyTag + ' ' : ''}${s.title}`,
+        ecosystem: 'PROVADIA_SOVEREIGN',
+        ecosystemBadge: `25 CERTIFIED · ${s.category}`,
+        status: 'CERTIFIED_LIVING_SOFTWARE',
+        priceLabel: `$${s.usdPrice} USD · Coin/Contracts -20%: $${(s.usdPrice * 0.8).toFixed(2)}`,
+        contractRef: '4-Rail Verified Settlement (Stripe / PayPal / Coin -20% / 22 Contracts -20%)',
+        summary: `World ${s.world} Living Instrument Software · Zero retired #503–#650 commodities.`,
+        demoMode: 'LINK',
+        demoUrl: s.launchPath || '/ha_e01/',
+        usdPrice: s.usdPrice,
+        kind: 'certified_software',
+      }));
+    items = [...items, ...certCards];
+  }
   if (!items || !items.length) return { mounted: false, surface, count: 0 };
 
   injectShelfStylesOnce();
@@ -466,7 +510,9 @@ export function mountSoftwareShelvesV45(hostEl, explicitSurface = null) {
     hostEl ||
     document.getElementById('provadiaSoftwareShelfHost') ||
     document.getElementById('drawerWorld') ||
-    document.getElementById('provadiaComputerExhibitsHost');
+    document.getElementById('provadia-23-living-skins-host') ||
+    document.getElementById('provadiaComputerExhibitsHost') ||
+    document.body;
   if (!target) return { mounted: false, surface, count: 0 };
 
   const existing = target.querySelector('[data-provadia-shelves-v45="true"]');
@@ -508,7 +554,18 @@ export function mountSoftwareShelvesV45(hostEl, explicitSurface = null) {
     `;
     card.querySelector('[data-shelf-action="inspect"]')?.addEventListener('click', () => handleInspect(item));
     card.querySelector('[data-shelf-action="demo"]')?.addEventListener('click', () => handleTryDemo(item));
-    card.querySelector('[data-shelf-action="checkout"]')?.addEventListener('click', () => handlePayOrContract(item));
+    card.querySelector('[data-shelf-action="checkout"]')?.addEventListener('click', () => {
+      if (item.kind === 'certified_software' && Number(item.usdPrice || 0) > 0) {
+        openCheckout4RailModal({
+          id: item.id,
+          title: item.title,
+          kind: 'certified_software',
+          usdPrice: Number(item.usdPrice),
+        });
+      } else {
+        handlePayOrContract(item);
+      }
+    });
     wrap.appendChild(card);
   }
 

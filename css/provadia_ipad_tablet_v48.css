@@ -1,0 +1,37 @@
+/* PROVADIA v48.0.0-LIVE — DEDICATED iPAD & TABLET EDITION STYLESHEET (1024x1366 & 1366x1024) */
+@media only screen and (min-width: 768px) and (max-width: 1366px) {
+  :root {
+    --provadia-ipad-touch-min: 44px;
+    --provadia-safe-top: env(safe-area-inset-top, 8px);
+    --provadia-safe-bottom: env(safe-area-inset-bottom, 10px);
+  }
+  button.btn,
+  a.btn,
+  .xeno-btn,
+  .xeno-pill,
+  .xeno-layer-card,
+  [data-signin-door],
+  [data-five-door] {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    touch-action: manipulation;
+  }
+  header.topbar {
+    top: max(6px, var(--provadia-safe-top));
+    gap: 6px;
+  }
+  nav.dock {
+    bottom: max(6px, var(--provadia-safe-bottom));
+  }
+  aside.drawer {
+    width: min(440px, 46vw);
+  }
+  #coin-door-auth-sheet {
+    width: min(480px, 86vw) !important;
+    max-height: 86vh;
+    overflow-y: auto;
+  }
+  .xeno-layers-panel {
+    width: min(330px, 34vw);
+  }
+}

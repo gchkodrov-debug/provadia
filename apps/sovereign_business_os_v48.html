@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PROVADIA v48.0.0 — #501 v2.0 Sovereign Business &amp; Reseller OS</title>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+  <link rel="stylesheet" href="/css/provadia_ipad_tablet_v48.css" />
+  <style>
+    body { margin:0; background:#050b16; color:#eef6ff; font-family:Segoe UI,system-ui,sans-serif; padding:18px; }
+    .wrap { max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+    .card { background:rgba(8,18,34,0.92); border:1px solid rgba(84,236,255,0.34); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    input, select { min-height:40px; padding:7px 10px; border-radius:8px; border:1px solid rgba(84,236,255,0.35); background:#040a14; color:#fff; font-size:12px; }
+    button, a.btn { min-height:40px; padding:8px 13px; border-radius:8px; cursor:pointer; font-size:11px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; border:1px solid #54ecff; background:rgba(14,116,144,0.28); color:#ecfeff; }
+    .gold { border-color:#f0c975 !important; color:#fff4cc !important; background:rgba(240,201,117,0.16) !important; }
+    .mint { border-color:#5ceab8 !important; color:#5ceab8 !important; background:rgba(16,185,129,0.16) !important; }
+    pre { margin:0; padding:10px; border-radius:8px; background:#030812; border:1px solid rgba(255,255,255,0.14); font-size:11px; color:#aef6ff; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="os501-root">
+    <section class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <div style="font-size:11px;letter-spacing:0.12em;color:#f0c975;font-weight:800;">PROVADIA v48.0.0 · CONSOLIDATED FLAGSHIP (#501 + #502 + #595 + #598)</div>
+          <h1 style="margin:4px 0 0;font-size:20px;">#501 v2.0 Sovereign Business &amp; Reseller OS</h1>
+        </div>
+        <div class="row">
+          <button id="os501-buy-btn" class="mint" type="button">Acquire License · $890 USD ($712 Coin -20%)</button>
+          <a href="/" class="btn">Back to City</a>
+        </div>
+      </div>
+      <div id="os501-summary" style="font-size:12px;color:#5ceab8;"></div>
+      <div id="os501-status" style="font-size:12px;color:#ffd27e;">Client-side WebCrypto AES-256-GCM + IndexedDB encrypted business OS. Zero cloud data hoarding.</div>
+    </section>
+
+    <section class="card">
+      <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:#54ecff;">1. WEBCRYPTO AES-256-GCM INDEXEDDB VAULT</div>
+      <div class="row">
+        <input id="os501-passphrase" type="password" placeholder="Vault passphrase (min 6 chars)" value="provadia-vault-demo" />
+        <button id="os501-save-vault-btn" class="mint" type="button">Encrypt &amp; Save to IndexedDB</button>
+        <button id="os501-load-vault-btn" type="button">Decrypt from IndexedDB</button>
+        <button id="os501-solnik-btn" class="gold" type="button">Ask Solnik MCR-0150</button>
+      </div>
+      <div id="os501-cipher-preview" style="font-size:11px;color:#93c5fd;font-family:monospace;">Ciphertext idle</div>
+    </section>
+
+    <section class="card">
+      <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:#54ecff;">2. CRM, P&amp;L INVOICING &amp; REAL SQL/JSON EXPORT</div>
+      <div class="row">
+        <input id="os501-crm-name" type="text" placeholder="Contact Name" />
+        <input id="os501-crm-company" type="text" placeholder="Company" />
+        <input id="os501-crm-email" type="email" placeholder="Contact Email" />
+        <button id="os501-add-crm-btn" type="button">Add CRM Contact</button>
+      </div>
+      <div class="row">
+        <input id="os501-inv-client" type="text" placeholder="Invoice Client" />
+        <input id="os501-inv-amt" type="number" step="0.01" value="245" placeholder="Amount USD" />
+        <select id="os501-inv-rail">
+          <option value="provadia_coin">PROVADIA Coin (-20%)</option>
+          <option value="chain_777111_contracts">22 Contracts (-20%)</option>
+          <option value="stripe">Stripe</option>
+          <option value="paypal">PayPal</option>
+        </select>
+        <button id="os501-add-inv-btn" type="button">Record Invoice</button>
+        <button id="os501-export-json" class="gold" type="button">Export .JSON</button>
+        <button id="os501-export-sql" class="gold" type="button">Export .SQL</button>
+      </div>
+      <pre id="os501-ledger-table"></pre>
+    </section>
+  </main>
+  <script type="module">
+    import { mountBusinessOs501 } from '/apps/sovereign_business_os_v48.mjs';
+    window.PROVADIA_OS501 = mountBusinessOs501(document.getElementById('os501-root'));
+  </script>
+</body>
+</html>
