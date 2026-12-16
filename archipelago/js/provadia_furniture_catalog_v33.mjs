@@ -8,6 +8,7 @@
  * BREW, ACTIVATE_HOLOGRAM, PLAY_HARMONIC, OPEN_COMPUTER).
  */
 import * as THREE from 'three';
+import { getFurnitureItemPricing } from '../../js/provadia_founder_price_schedule_v47.mjs';
 
 export const MATERIAL_PRESETS = Object.freeze({
   atlantean_marble: { id: 'atlantean_marble', label: 'Atlantean Marble', color: 0xeae3d4, roughness: 0.28, metalness: 0.08 },
@@ -29,7 +30,7 @@ export const COLOR_SWATCHES = Object.freeze([
   { id: 'walnut',  label: 'Walnut',   hex: 0x6e482c },
 ]);
 
-export const FURNITURE_CATALOG = Object.freeze([
+const RAW_FURNITURE_CATALOG = [
   // === LIVING ROOM (8) ===
   { id: 'lr_sofa', category: 'LIVING_ROOM', name: 'Imperial Velvet Sofa', w: 2.2, d: 0.95, h: 0.88, defaultMat: 'warm_walnut', defaultColor: 0x234c78, interaction: 'SIT', pricingStatus: 'PENDING_FOUNDER_APPROVAL' },
   { id: 'lr_armchair', category: 'LIVING_ROOM', name: 'Aurelian Lounge Armchair', w: 0.95, d: 0.92, h: 0.92, defaultMat: 'warm_walnut', defaultColor: 0x8f2836, interaction: 'SIT', pricingStatus: 'PENDING_FOUNDER_APPROVAL' },
@@ -78,8 +79,22 @@ export const FURNITURE_CATALOG = Object.freeze([
   { id: 'pr_pedestal', category: 'PREMIUM', name: 'Luxury Emerald-Inlaid Display Pedestal', w: 0.85, d: 0.85, h: 1.35, defaultMat: 'emerald_glass', defaultColor: 0x1e6c52, interaction: 'TOGGLE_LIGHT', pricingStatus: 'PENDING_FOUNDER_APPROVAL' },
   { id: 'pr_instrument', category: 'PREMIUM', name: 'Harmonic Resonance Grand Instrument', w: 1.45, d: 1.05, h: 1.45, defaultMat: 'orichalcum_gold', defaultColor: 0xdcb252, interaction: 'PLAY_HARMONIC', pricingStatus: 'PENDING_FOUNDER_APPROVAL' },
   { id: 'pr_commission', category: 'PREMIUM', name: 'Custom Commissioned Sovereign Throne', w: 1.12, d: 1.02, h: 1.68, defaultMat: 'orichalcum_gold', defaultColor: 0x8f2836, interaction: 'SIT', pricingStatus: 'PENDING_FOUNDER_APPROVAL' },
-  { id: 'pr_island_sig', category: 'PREMIUM', name: 'Island Signature Relic Showcase', w: 1.18, d: 1.18, h: 1.78, defaultMat: 'pearl_alabaster', defaultColor: 0xd67488, interaction: 'ACTIVATE_HOLOGRAM', pricingStatus: 'PENDING_FOUNDER_APPROVAL' },
-]);
+  { id: 'pr_island_sig', category: 'PREMIUM', name: 'Island Signature Relic Showcase', w: 1.18, d: 1.18, h: 1.78, defaultMat: 'pearl_alabaster', defaultColor: 0xd67488, interaction: 'ACTIVATE_HOLOGRAM', pricingStatus: 'FOUNDER_SCHEDULE_CANDIDATE_V1' },
+];
+
+export const FURNITURE_CATALOG = Object.freeze(
+  RAW_FURNITURE_CATALOG.map((item) => {
+    const p = getFurnitureItemPricing(item);
+    return Object.freeze({
+      ...item,
+      pricingStatus: 'FOUNDER_SCHEDULE_CANDIDATE_V1',
+      starterPackIncluded: p.starterPackIncluded,
+      usdCard: p.usdCard,
+      provadiaCoinUsdEquiv: p.provadiaCoinUsdEquiv,
+      priceDisplay: p.priceDisplay,
+    });
+  })
+);
 
 export function getCatalogItem(itemId) {
   return FURNITURE_CATALOG.find((x) => x.id === itemId) || FURNITURE_CATALOG[0];

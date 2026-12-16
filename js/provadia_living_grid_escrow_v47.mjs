@@ -15,6 +15,13 @@
  * Estimates NEVER enable signing (`signAllowed: false`).
  */
 
+import {
+  FOUNDER_PRICE_SCHEDULE_V1,
+  quoteFounderScheduleItem,
+} from './provadia_founder_price_schedule_v47.mjs';
+
+export { FOUNDER_PRICE_SCHEDULE_V1, quoteFounderScheduleItem };
+
 export const AGENT_FEE_USD = 0;
 export const PROVADIA_COIN_DISCOUNT_PCT = 20;
 export const META_GATE_MIN_SCORE = 95;
@@ -190,11 +197,13 @@ export function createLivingGridEscrowController() {
 
 if (typeof window !== 'undefined') {
   window.PROVADIA_LIVING_GRID_ESCROW_V47 = {
+    FOUNDER_PRICE_SCHEDULE_V1,
     LIVING_GRID_ESCROW_CONFIG,
     AGENT_FEE_USD,
     PROVADIA_COIN_DISCOUNT_PCT,
     META_GATE_MIN_SCORE,
     quoteLivingGridEscrow,
+    quoteFounderScheduleItem,
     buildEscrowReleaseGuard,
     computeCoinFirstDiscount,
     createLivingGridEscrowController,

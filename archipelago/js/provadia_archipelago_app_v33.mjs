@@ -22,6 +22,14 @@ import { ProvadiaHolographicAdNetworkV33 } from './provadia_holographic_ads_v33.
 import { ProvadiaOwnershipAndCommercialSimV33, DUAL_NETWORK_SETTLEMENT_SPECS, SUPPORT_ORDER_CATEGORIES_13 } from './provadia_ownership_and_commercial_sim_v33.mjs';
 import { ProvadiaArchipelagoAudioV33 } from './provadia_archipelago_audio_v33.mjs';
 import { ProvadiaArchipelagoCompanionsV47, ARCHIPELAGO_V47_VERSION } from './provadia_archipelago_v47_companions.mjs';
+import {
+  FOUNDER_PRICE_SCHEDULE_V1,
+  getIslandPricingById,
+  getFurnitureItemPricing,
+  getHoloAdFormatPricing,
+  getResaleEscrowFeeSchedule,
+  getCategories2To9DualDisplay,
+} from '../../js/provadia_founder_price_schedule_v47.mjs';
 
 const LS_VISITED_KEY = 'provadia.archipelago.v33.visitedIslands';
 
@@ -168,8 +176,9 @@ async function initApp() {
     });
 
     recordVisitedStamp(found.id);
+    const islPricing = getIslandPricingById(found.id);
     document.getElementById('iaActiveTitle').textContent = `${found.id} · ${found.name}`;
-    document.getElementById('iaActiveSub').textContent = `${found.eraTheme} · ${found.transportMode}`;
+    document.getElementById('iaActiveSub').textContent = `${found.eraTheme} · ${islPricing ? islPricing.priceDisplay : found.transportMode}`;
     document.getElementById('selTimeOfDay').value = worldBuilder.timeOfDay;
     if (activeDrawer) renderDrawer(activeDrawer);
     renderer.render(scene, camera);
@@ -249,24 +258,40 @@ async function initApp() {
     const simState = commercialSim.getFullState(activeIsland.id, activeIsland);
     const visited = JSON.parse(localStorage.getItem(LS_VISITED_KEY) || '[]');
 
+    const cat2To9 = getCategories2To9DualDisplay();
+    const activePricing = getIslandPricingById(activeIsland.id);
+    const activeResaleFee = getResaleEscrowFeeSchedule(activeIsland.id);
+
     if (name === 'atlas') {
       drawerTitleEl.textContent = `30 Private Island Civilizations (${visited.length}/30 Stamped)`;
       const groups = [
-        { key: 'SHOWCASE', label: 'Showcase Trio (Ocean Citadel · Coral Kingdom · Cloudspire)', items: catalog.islands.filter((i) => i.showcaseTier === 'SHOWCASE_TRIO') },
-        { key: 'C_GEMINI_VISUAL', label: 'Collection C — Gemini Visual Collection (21–30 · Original Artwork Verified)', items: catalog.islands.filter((i) => i.collection === 'C_GEMINI_VISUAL') },
-        { key: 'A_GUARDIAN_FLOW', label: 'Collection A — Guardian Google Flow (01–10)', items: catalog.islands.filter((i) => i.collection === 'A_GUARDIAN_FLOW') },
-        { key: 'B_FOUNDER_FLOW', label: 'Collection B — Founder Google Flow (11–14 Reconciled · 15–20 Pending Ref)', items: catalog.islands.filter((i) => i.collection === 'B_FOUNDER_FLOW') },
+        { key: 'SHOWCASE', label: 'Showcase Trio (IA-30 Ocean Citadel $29,500 Reserve · IA-22 Coral Kingdom & IA-24 Cloudspire $19,500 Deed / $15,600 PROVADIA)', items: catalog.islands.filter((i) => i.showcaseTier === 'SHOWCASE_TRIO') },
+        { key: 'C_GEMINI_VISUAL', label: 'Collection C — Fairy-Tale Flagships (21–29 · $8,900 Deed / $7,120 PROVADIA · 2.5% Resale Cap)', items: catalog.islands.filter((i) => i.collection === 'C_GEMINI_VISUAL') },
+        { key: 'A_GUARDIAN_FLOW', label: 'Collection A — Islands 01–10 ($1,490 Deed / $1,192 PROVADIA · $0 Yr-1 Upkeep)', items: catalog.islands.filter((i) => i.collection === 'A_GUARDIAN_FLOW') },
+        { key: 'B_FOUNDER_FLOW', label: 'Collection B — Islands 11–20 ($3,900 Deed / $3,120 PROVADIA · $0 Yr-1 Upkeep)', items: catalog.islands.filter((i) => i.collection === 'B_FOUNDER_FLOW') },
       ];
-      drawerBodyEl.innerHTML = groups.map((gr) => `
+      drawerBodyEl.innerHTML = `
+        <div class="ia-card" style="border-color:var(--emerald);">
+          <span class="ia-pill ok">FREE-FIRST CIVILIZATION LAW · $0.00 CORE</span>
+          <p style="margin:6px 0 0;font-size:11px;color:var(--muted);">
+            Touring All 30 Islands: <strong>$0.00</strong> · All 29 RPG Worlds &amp; Passport: <strong>$0.00</strong> · Free Citizen Home (WA13): <strong>$0.00</strong> · Personal 3D Body AI Agent: <strong>$0.00 FOREVER</strong>. Coin-First Pay Discount: <strong>-20% PROVADIA</strong>.
+          </p>
+        </div>
+      ` + groups.map((gr) => `
         <div class="ia-card">
           <h3>${esc(gr.label)}</h3>
           <div class="ia-grid-2">
-            ${gr.items.map((isl) => `
+            ${gr.items.map((isl) => {
+              const ip = getIslandPricingById(isl.id);
+              const priceLine = ip ? ip.priceDisplay : (isl.priceDisplay || isl.environmentMode);
+              return `
               <button class="ia-btn ${isl.id === activeIsland.id ? 'is-active' : ''}" data-jump-island="${isl.id}" style="flex-direction:column;align-items:flex-start;padding:7px 9px;">
                 <strong>${esc(isl.id)} · ${esc(isl.name)}</strong>
-                <span style="font-size:10px;color:var(--muted);">${esc(isl.environmentMode)} · ${visited.includes(isl.id) ? '✓ Stamped' : 'Explore'}</span>
+                <span style="font-size:10px;color:var(--gold);text-align:left;">${esc(priceLine)}</span>
+                <span style="font-size:10px;color:var(--muted);">${esc(isl.environmentMode)} · ${visited.includes(isl.id) ? '✓ Stamped' : 'Explore ($0)'}</span>
               </button>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         </div>
       `).join('');
@@ -285,11 +310,11 @@ async function initApp() {
       drawerBodyEl.innerHTML = `
         ${thumbHtml}
         <div class="ia-card">
-          <h3>Architectural Identity &amp; Status</h3>
+          <h3>Architectural Identity &amp; Founder Schedule v${esc(FOUNDER_PRICE_SCHEDULE_V1.founderScheduleVersion)}</h3>
           <p style="margin:0 0 6px;">${esc(activeIsland.summary)}</p>
-          <div>
-            <span class="ia-pill sim">${esc(activeIsland.availabilityStatus)}</span>
-            <span class="ia-pill pend">${esc(activeIsland.priceDisplay)}</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <span class="ia-pill ${activePricing?.isCrownReserve ? 'pend' : 'ok'}">${esc(activePricing?.mode || activeIsland.availabilityStatus)}</span>
+            <span class="ia-pill sim">${esc(activePricing?.priceDisplay || activeIsland.priceDisplay)}</span>
           </div>
         </div>
         <div class="ia-card">
@@ -302,17 +327,25 @@ async function initApp() {
           `).join('')}
         </div>
         <div class="ia-card">
+          <h3>Villas, Sub-Parcels &amp; Island Cosmetics (Founder Schedule)</h3>
+          <div style="font-size:11px;line-height:1.55;">
+            ${cat2To9.villas.map((v) => `<div>• <strong>${esc(v.label)}:</strong> <span style="color:var(--gold);">${esc(v.display)}</span></div>`).join('')}
+            ${cat2To9.eventsSpotlightsAndCosmetics.map((ev) => `<div>• <strong>${esc(ev.label)}:</strong> <span style="color:var(--cyan);">${esc(ev.display)}</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="ia-card">
           <h3>Infrastructure, Ads &amp; Ownership Terms</h3>
           <p style="margin:0 0 6px;font-size:12px;">
             Connected Services: <strong>${activeIsland.infrastructureMatrixSummary.operational} Operational</strong> ·
             <strong>${activeIsland.infrastructureMatrixSummary.simulated} Simulated</strong> ·
             <strong>${activeIsland.infrastructureMatrixSummary.pendingAuthorization} Pending Founder Auth</strong>.<br/>
-            Holographic Advertising Inventory: <strong>All 7 Formats (A–G)</strong>.<br/>
+            Holographic Advertising Inventory: <strong>All 7 Formats (A–G · Owner Revenue Share 80/20 Owner-Sourced · 65/35 Platform-Sourced)</strong>.<br/>
+            Resale Escrow Fee: <strong>${activeResaleFee.platformFeePct.toFixed(1)}%</strong>${activeResaleFee.isCollectionCCapped ? ' (Collection C 2.5% Cap)' : ''} · Custom Creator Royalty: <strong>5.0%</strong> · Cancel/Fail Fee: <strong>0%</strong>.<br/>
             Current Owner: <strong>${esc(simState.record.ownerDisplayName)}</strong>.<br/>
-            <em>No live sales or final prices are published until Founder George approves commercial terms (§15, §16).</em>
+            <em>${activePricing?.isCrownReserve ? 'IA-30 Ocean Citadel is held in FOUNDER_CAPITAL_SHOWCASE_OR_RESERVE_INQUIRY mode ($29,500 Reserve). Use Customer Support for private reserve inquiry.' : 'Non-custodial Founder Candidate Schedule v1.0.0 — simulation fenced (signAllowed: false).'}</em>
           </p>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="ia-btn is-gold" id="btnDossierInquire">🎫 Contact Customer Support</button>
+            <button class="ia-btn is-gold" id="btnDossierInquire">${activePricing?.isCrownReserve ? '👑 Submit IA-30 Reserve Inquiry' : '🎫 Contact Customer Support'}</button>
             <button class="ia-btn is-emerald" id="btnDossierSim">💎 Open Purchase Simulation</button>
           </div>
         </div>
@@ -344,7 +377,7 @@ async function initApp() {
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
             <div>
               <span class="ia-pill ${fState.canModify ? 'ok' : 'pend'}">${fState.canModify ? 'OWNER / COLLABORATOR EDIT ENABLED' : 'VISITOR READ-ONLY LOCK'}</span>
-              <div style="font-size:11px;color:var(--muted);margin-top:3px;">Active Layout: <strong>${esc(fState.activeLayoutName)}</strong> · ${fState.items.length} pieces placed · 0 hardcoded prices</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">Active Layout: <strong>${esc(fState.activeLayoutName)}</strong> · ${fState.items.length} pieces placed · Starter 6-Cat Pack $0</div>
             </div>
             <button class="ia-btn" id="btnToggleVisitorTest">${simVisitorMode ? '🔓 Switch Back to Owner' : '🔒 Test Visitor Lock'}</button>
           </div>
@@ -389,17 +422,24 @@ async function initApp() {
         </div>
 
         <div class="ia-card">
-          <h3>PROVADIA 6-Category Catalogue (${FURNITURE_CATALOG.length} Sculpted 3D Items · Pricing Pending Founder Approval)</h3>
+          <h3>PROVADIA 6-Category Catalogue (${FURNITURE_CATALOG.length} Sculpted 3D Items · Founder Schedule v1.0.0)</h3>
+          <div style="font-size:11px;color:var(--gold);margin-bottom:8px;">
+            Starter 6-Cat Pack: <strong>$0.00 FREE</strong> · Standard Item: <strong>$5 / $4.00 PROVADIA</strong> · Premium Biome: <strong>$19 / $15.20 PROVADIA</strong> · Room Bundle: <strong>$29 / $23.20 PROVADIA</strong> · Full Biome Collection: <strong>$89 / $71.20 PROVADIA</strong>
+          </div>
           <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
             ${cats.map((c) => `<button class="ia-btn ${c === selectedCategory ? 'is-active' : ''}" data-cat="${c}" style="font-size:10px;padding:4px 7px;min-height:28px;">${c.replace('_', ' ')}</button>`).join('')}
           </div>
           <div class="ia-grid-2">
-            ${catItems.map((it) => `
+            ${catItems.map((it) => {
+              const fp = getFurnitureItemPricing(it);
+              return `
               <button class="ia-btn" data-place-item="${it.id}" style="flex-direction:column;align-items:flex-start;">
                 <strong style="font-size:11px;">+ ${esc(it.name)}</strong>
+                <span style="font-size:10px;color:var(--gold);text-align:left;">${esc(fp.priceDisplay)}</span>
                 <span style="font-size:10px;color:var(--muted);">${it.w}×${it.d}m · ${it.interaction}</span>
               </button>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         </div>
 
@@ -494,16 +534,23 @@ async function initApp() {
           <span class="ia-pill ok">7/7 FORMATS MOUNTED IN 3D</span>
           <span class="ia-pill sim">MUTED BY DEFAULT: ${holoAds.muted ? 'YES' : 'NO'}</span>
           <span class="ia-pill ${holoAds.reducedMotion ? 'ok' : ''}">REDUCED MOTION: ${holoAds.reducedMotion ? 'ON' : 'OFF'}</span>
-          <p style="margin:6px 0 0;font-size:12px;color:var(--muted);">Zero auto-navigation, zero concealed placements, muted 3.5s promotional loop, Owner Approval &amp; Moderation gated.</p>
+          <p style="margin:6px 0 0;font-size:12px;color:var(--gold);">
+            <strong>Owner Ad &amp; Pavilion Revenue Share:</strong> ${esc(cat2To9.ownerRevenueShare.display)}
+          </p>
+          <p style="margin:4px 0 0;font-size:11px;color:var(--muted);">Zero auto-navigation, zero concealed placements, muted 3.5s promotional loop, Owner Approval &amp; Moderation gated.</p>
         </div>
-        ${adSum.formats.map((f) => `
+        ${adSum.formats.map((f) => {
+          const adPrice = getHoloAdFormatPricing(f.format);
+          return `
           <div class="ia-card">
             <h3>Format ${f.format} — ${esc(f.label)}</h3>
+            <div style="margin-bottom:4px;"><span class="ia-pill sim">${esc(adPrice.priceDisplay)}</span></div>
             <div style="font-size:12px;"><strong>${esc(f.campaign.headline)}</strong> · ${esc(f.campaign.subline)}</div>
             <div style="font-size:11px;color:var(--muted);margin:3px 0 6px;">Pos (${f.pos.x}, ${f.pos.y}, ${f.pos.z}) · Owner Approved: ${f.campaign.ownerApproved} · Mod: ${f.campaign.moderationStatus} ${f.isVideo ? '· 3.5s Muted Loop' : ''}</div>
             <button class="ia-btn" data-edit-ad="${f.slotId}">Edit Campaign Copy</button>
           </div>
-        `).join('')}
+        `;
+        }).join('')}
       `;
       drawerBodyEl.querySelectorAll('[data-edit-ad]').forEach((b) => {
         b.onclick = () => {
@@ -532,7 +579,9 @@ async function initApp() {
           <p style="margin:6px 0 0;font-size:12px;">
             Current Owner: <strong>${esc(rec.ownerDisplayName)}</strong> (<code>${esc(rec.ownerId)}</code>)<br/>
             Visitor Permissions: <strong>${esc(rec.visitorPermission)}</strong><br/>
-            Session Preview Visits: <strong>${rec.aggregatedVisitorStats.sessionVisitsRecorded}</strong> <em>(${esc(rec.aggregatedVisitorStats.disclosure)})</em>
+            Session Preview Visits: <strong>${rec.aggregatedVisitorStats.sessionVisitsRecorded}</strong> <em>(${esc(rec.aggregatedVisitorStats.disclosure)})</em><br/>
+            Ad &amp; Pavilion Revenue Share: <strong>${esc(cat2To9.ownerRevenueShare.display)}</strong><br/>
+            Optional Spotlights &amp; Branding: <strong>Harbor Spotlight $79 / $63.20 PROVADIA</strong> · <strong>Flag/Passport $59 / $47.20 PROVADIA</strong>
           </p>
         </div>
         <div class="ia-card">
@@ -576,8 +625,12 @@ async function initApp() {
       drawerTitleEl.textContent = `💎 Purchase & Resale Simulation Lab (ISOLATED)`;
       drawerBodyEl.innerHTML = `
         <div class="ia-card" style="border-color:var(--gold);">
-          <span class="ia-pill sim">ISOLATED SIMULATION ONLY · $0.00 REAL FUNDS</span>
-          <p style="margin:6px 0 0;font-size:12px;">Zero live transactions, zero seed phrases, zero contract mutations, zero hardcoded prices. Founder George retains sole authority over final pricing &amp; live settlement activation (§15, §16).</p>
+          <span class="ia-pill sim">ISOLATED SIMULATION ONLY · $0.00 REAL FUNDS · signAllowed: false</span>
+          <span class="ia-pill ${activePricing?.isCrownReserve ? 'pend' : 'ok'}">${esc(activePricing?.mode || 'ONE_TIME_DEED_CANDIDATE')}</span>
+          <p style="margin:6px 0 0;font-size:12px;">
+            <strong>Active Island (${esc(activeIsland.id)}):</strong> <span style="color:var(--gold);">${esc(activePricing?.priceDisplay || activeIsland.priceDisplay)}</span><br/>
+            <span style="font-size:11px;color:var(--muted);">Zero live transactions, zero seed phrases, zero contract mutations. Chain 777111 PRV &amp; Solana Mainnet <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> strictly isolated; ghost PMUSD blocked.</span>
+          </p>
         </div>
         <div class="ia-card">
           <h3>Dual-Network Separation Preview</h3>
@@ -586,17 +639,23 @@ async function initApp() {
           </select>
           <div style="font-size:12px;margin-bottom:8px;">Current Owner of <strong>${esc(activeIsland.id)}</strong>: <strong>${esc(rec.ownerDisplayName)}</strong> (<code>${esc(rec.ownerId)}</code>)</div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button class="ia-btn is-emerald" id="btnSimBuyComplete">✓ Simulate Purchase (Complete)</button>
-            <button class="ia-btn" id="btnSimBuyCancel">✕ Simulate Cancelled Purchase</button>
-            <button class="ia-btn" id="btnSimBuyFail">⚠ Simulate Failed Purchase</button>
+            ${activePricing?.isCrownReserve ? `
+              <button class="ia-btn is-gold" id="btnCrownReserveInquire">👑 Submit IA-30 Reserve Inquiry</button>
+              <button class="ia-btn" id="btnSimBuyComplete" title="Verifies IA-30 Crown Reserve instant checkout block">🔒 Test IA-30 Instant Checkout Guard</button>
+            ` : `
+              <button class="ia-btn is-emerald" id="btnSimBuyComplete">✓ Simulate Purchase (Complete)</button>
+            `}
+            <button class="ia-btn" id="btnSimBuyCancel">✕ Simulate Cancelled (0% Fee)</button>
+            <button class="ia-btn" id="btnSimBuyFail">⚠ Simulate Failed (0% Fee)</button>
           </div>
         </div>
         <div class="ia-card">
           <h3>Secondary Marketplace &amp; Resale Simulation (§14)</h3>
+          <p style="font-size:11px;color:var(--cyan);margin:0 0 6px;">${esc(cat2To9.secondaryResaleEscrowFees.display)}</p>
           <p style="font-size:11px;color:var(--muted);margin:0 0 8px;">Requested resale price is owner-set and never guaranteed. No promise of returns, appreciation, liquidity, or profit.</p>
           ${listing && listing.status === 'ACTIVE_LISTING_SIM' ? `
             <div style="margin-bottom:8px;font-size:12px;">
-              <strong>Active Listing:</strong> ${esc(listing.listingId)} · Terms: ${esc(listing.requestedPriceNotice)} · Fee Preview: ${(listing.platformFeeBpsPreview / 100).toFixed(2)}%
+              <strong>Active Listing:</strong> ${esc(listing.listingId)} · Terms: ${esc(listing.requestedPriceNotice)} · Escrow Fee: ${(listing.platformFeeBpsPreview / 100).toFixed(2)}%${listing.isCollectionCCapped ? ' (Collection C 2.5% Cap)' : ''}
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
               <button class="ia-btn is-gold" id="btnSimOffer">Submit Buyer B Offer</button>
@@ -614,11 +673,20 @@ async function initApp() {
               </div>
             `).join('')}
           ` : `
-            <button class="ia-btn is-gold" id="btnCreateListing">List Owned Island for Simulated Resale</button>
+            <button class="ia-btn is-gold" id="btnCreateListing">List Owned Island (${activeResaleFee.platformFeePct.toFixed(1)}% Escrow Preview)</button>
           `}
         </div>
       `;
       const netSel = drawerBodyEl.querySelector('#simNetwork');
+      const btnCrown = drawerBodyEl.querySelector('#btnCrownReserveInquire');
+      if (btnCrown) btnCrown.onclick = () => {
+        supportDraft = commercialSim.prepareSupportDraft({
+          islandId: activeIsland.id, propertyId: `${activeIsland.id}_CROWN_RESERVE`,
+          serviceType: 'ISLAND_ACQUISITION_INQUIRY', citizenId: sess.citizenId, citizenName: sess.displayName,
+          notes: `Founder Crown Reserve inquiry for IA-30 Ocean Citadel ($29,500 Reserve · FOUNDER_CAPITAL_SHOWCASE_OR_RESERVE_INQUIRY).`,
+        });
+        openDrawer('support');
+      };
       drawerBodyEl.querySelector('#btnSimBuyComplete').onclick = () => {
         const r = commercialSim.simulatePrimaryPurchase({ islandId: activeIsland.id, buyerId: sess.citizenId, buyerDisplayName: sess.displayName, networkId: netSel.value, outcome: 'COMPLETE' });
         syncFurnishingOwnership();
@@ -637,7 +705,7 @@ async function initApp() {
       };
       const btnList = drawerBodyEl.querySelector('#btnCreateListing');
       if (btnList) btnList.onclick = () => {
-        const r = commercialSim.createResaleListing({ islandId: activeIsland.id, ownerId: rec.ownerId, settlementNetwork: netSel.value, requestedUnitsLabel: 'Owner-Proposed Simulation Terms (Pending Founder Fee Approval)' });
+        const r = commercialSim.createResaleListing({ islandId: activeIsland.id, ownerId: rec.ownerId, settlementNetwork: netSel.value, requestedUnitsLabel: `Owner-Proposed Terms (${activeResaleFee.platformFeePct.toFixed(1)}% Escrow · ${activePricing?.priceDisplay || ''})` });
         showToast(r.ok ? `Created resale listing ${r.listing.listingId}` : `Blocked: ${r.error}`);
         renderDrawer('commercial');
       };
@@ -674,6 +742,12 @@ async function initApp() {
         serviceType: 'ISLAND_ACQUISITION_INQUIRY', citizenId: sess.citizenId, citizenName: sess.displayName,
       });
       drawerBodyEl.innerHTML = `
+        <div class="ia-card">
+          <h3>Custom Commissioning Quote Bands (USD · -20% PROVADIA)</h3>
+          <div style="font-size:11px;line-height:1.55;">
+            ${cat2To9.commissioning.map((cm) => `<div>• <strong>${esc(cm.label)}:</strong> <span style="color:var(--gold);">${esc(cm.display)}</span></div>`).join('')}
+          </div>
+        </div>
         <div class="ia-card">
           <span class="ia-pill ok">CITIZEN REVIEW REQUIRED BEFORE SUBMISSION</span>
           <p style="margin:6px 0 0;font-size:11px;color:var(--muted);">Context auto-prepared for your review. Zero private credentials or internal mailbox details are published.</p>
@@ -712,6 +786,10 @@ async function initApp() {
     if (name === 'ai') {
       drawerTitleEl.textContent = `🤖 AI Residents & SOLNIK INSIDE (§17 Honest Register)`;
       drawerBodyEl.innerHTML = `
+        <div class="ia-card" style="border-color:var(--emerald);">
+          <span class="ia-pill ok">PERSONAL AI AGENTS &amp; CONCIERGE: $0.00 FOREVER</span>
+          <p style="margin:6px 0 0;font-size:11px;color:var(--muted);">${esc(cat2To9.personalAiAgents.display)}</p>
+        </div>
         <div class="ia-card">
           <h3>Active Assistants on ${esc(activeIsland.name)}</h3>
           ${activeIsland.aiResidents.map((a) => `
@@ -877,6 +955,7 @@ async function initApp() {
   // Expose full verifiable inspection & testing API
   window.PROVADIA_ARCHIPELAGO_V33 = {
     catalog,
+    founderPriceSchedule: FOUNDER_PRICE_SCHEDULE_V1,
     loadIsland,
     getActiveIsland: () => activeIsland,
     getActiveContract: () => activeContract,

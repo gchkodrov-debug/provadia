@@ -11,6 +11,12 @@
  *   - Real offline Solnik Mind v26 integration + clearly labeled deterministic scripted island concierges (§17)
  */
 
+import {
+  FOUNDER_PRICE_SCHEDULE_V1,
+  getIslandPricingById,
+  getResaleEscrowFeeSchedule,
+} from '../../js/provadia_founder_price_schedule_v47.mjs';
+
 const LS_OWNERSHIP_KEY = 'provadia.archipelago.v33.ownershipLedger';
 const LS_RESALE_KEY = 'provadia.archipelago.v33.resaleMarket';
 const LS_SUPPORT_KEY = 'provadia.archipelago.v33.supportInquiries';
@@ -174,8 +180,21 @@ export class ProvadiaOwnershipAndCommercialSimV33 {
     if (this.activeLocks.has(islandId)) {
       return { ok: false, error: 'ERR_DUPLICATE_SALE_LOCK_ACTIVE' };
     }
+    const pricing = getIslandPricingById(islandId);
     const rec = this.getIslandRecord(islandId);
     const beforeSnapshot = JSON.stringify(rec);
+
+    if (pricing && pricing.isCrownReserve && outcome === 'COMPLETE') {
+      this._recordAudit('PRIMARY_PURCHASE_BLOCKED_IA30_CROWN_RESERVE', { islandId, attemptedBuyer: buyerId, reserveUsd: pricing.reserveUsd });
+      return {
+        ok: false,
+        error: 'FOUNDER_CROWN_RESERVE_INQUIRY_ONLY',
+        mode: pricing.mode,
+        reserveUsd: pricing.reserveUsd,
+        ownershipUnchanged: JSON.stringify(rec) === beforeSnapshot,
+        signAllowed: false,
+      };
+    }
 
     // Prevent duplicate purchase of an already privately owned island (must go through Secondary Resale!)
     if (rec.ownerId !== 'PROVADIA_TREASURY_PREVIEW') {
@@ -185,20 +204,23 @@ export class ProvadiaOwnershipAndCommercialSimV33 {
         error: 'ERR_ISLAND_ALREADY_OWNED_USE_RESALE',
         ownershipUnchanged: JSON.stringify(rec) === beforeSnapshot,
         currentOwnerId: rec.ownerId,
+        signAllowed: false,
       };
     }
 
     this.activeLocks.add(islandId);
     try {
       if (outcome === 'CANCEL' || outcome === 'FAIL') {
-        this._recordAudit(`PRIMARY_PURCHASE_SIM_${outcome}`, { islandId, buyerId, networkId, ownershipUnchanged: true });
+        this._recordAudit(`PRIMARY_PURCHASE_SIM_${outcome}`, { islandId, buyerId, networkId, ownershipUnchanged: true, cancelOrFailFeePct: 0 });
         return {
           ok: false,
           simulatedOutcome: outcome,
           reason: outcome === 'CANCEL' ? 'USER_CANCELLED_BEFORE_CONFIRMATION' : 'SIMULATED_SETTLEMENT_REJECTED',
           ownershipUnchanged: JSON.stringify(this.ledger[islandId]) === beforeSnapshot,
           currentOwnerId: rec.ownerId,
+          cancelOrFailFeePct: 0,
           liveFundsMoved: false,
+          signAllowed: false,
         };
       }
 
@@ -212,16 +234,28 @@ export class ProvadiaOwnershipAndCommercialSimV33 {
         from: prevOwner,
         to: buyerId,
         mode: `SIMULATED_PRIMARY_PURCHASE (${networkId})`,
-        pricingNote: 'SIMULATION_ONLY — Final pricing requires Founder George approval',
+        pricingNote: pricing ? `${pricing.priceDisplay} (SIMULATION_ONLY — signAllowed: false)` : 'SIMULATION_ONLY',
       });
-      this._recordAudit('PRIMARY_PURCHASE_SIM_COMPLETED', { islandId, from: prevOwner, to: buyerId, networkId });
+      this._recordAudit('PRIMARY_PURCHASE_SIM_COMPLETED', {
+        islandId,
+        from: prevOwner,
+        to: buyerId,
+        networkId,
+        deedUsd: pricing?.oneTimeDeedUsd ?? null,
+        provadiaCoinUsdEquiv: pricing?.provadiaCoinUsdEquiv ?? null,
+      });
       return {
         ok: true,
         simulatedOutcome: 'COMPLETE',
         islandId,
-        newOwnerId: buyerId,
+        tierKey: pricing?.tierKey || null,
+        deedUsd: pricing?.oneTimeDeedUsd ?? null,
+        provadiaCoinUsdEquiv: pricing?.provadiaCoinUsdEquiv ?? null,
+        year1UpkeepUsd: pricing?.year1UpkeepUsd ?? 0,
+        cancelOrFailFeePct: 0,
         network: DUAL_NETWORK_SETTLEMENT_SPECS[networkId],
         liveFundsMoved: false,
+        signAllowed: false,
         record: rec,
       };
     } finally {
@@ -232,7 +266,7 @@ export class ProvadiaOwnershipAndCommercialSimV33 {
   /**
    * §14 SECONDARY MARKETPLACE & RESALE SIMULATION
    */
-  createResaleListing({ islandId, ownerId, requestedUnitsLabel, settlementNetwork = 'CHAIN_777111_PRV_SIM', includedImprovements = '', feeBpsPreview = 350 }) {
+  createResaleListing({ islandId, ownerId, requestedUnitsLabel, settlementNetwork = 'CHAIN_777111_PRV_SIM', includedImprovements = '', feeBpsPreview = null, customCreatorAsset = false }) {
     const rec = this.getIslandRecord(islandId);
     if (rec.ownerId !== ownerId) {
       return { ok: false, error: 'FORBIDDEN_ONLY_CURRENT_OWNER_MAY_LIST' };
@@ -240,21 +274,29 @@ export class ProvadiaOwnershipAndCommercialSimV33 {
     if (this.resaleListings[islandId]?.status === 'ACTIVE_LISTING_SIM') {
       return { ok: false, error: 'ERR_DUPLICATE_RESALE_LISTING' };
     }
+    const feeSchedule = getResaleEscrowFeeSchedule(islandId, { customCreatorAsset });
+    const resolvedFeeBps = Number.isFinite(Number(feeBpsPreview)) && feeBpsPreview !== null
+      ? Number(feeBpsPreview)
+      : feeSchedule.platformFeeBps;
     const listing = {
       listingId: `RSL-${islandId}-${Date.now().toString(36)}`,
       islandId,
       sellerId: ownerId,
-      requestedPriceNotice: String(requestedUnitsLabel || 'Owner-Requested Terms (Pending Founder Fee Schedule)').slice(0, 80),
+      requestedPriceNotice: String(requestedUnitsLabel || 'Owner-Requested Terms (Founder Schedule v1.0.0 Escrow Rules)').slice(0, 80),
       settlementNetwork,
       includedImprovements: String(includedImprovements || 'Includes current saved furnishings & owner ad placements').slice(0, 240),
-      platformFeeBpsPreview: Number(feeBpsPreview),
+      platformFeeBpsPreview: resolvedFeeBps,
+      platformFeePct: resolvedFeeBps / 100,
+      isCollectionCCapped: feeSchedule.isCollectionCCapped,
+      customCreatorRoyaltyPct: FOUNDER_PRICE_SCHEDULE_V1.categories2To9Schedule.secondaryResaleEscrowFees.customCreatorRoyaltyPct,
+      cancelOrFailFeePct: FOUNDER_PRICE_SCHEDULE_V1.categories2To9Schedule.secondaryResaleEscrowFees.cancelOrFailFeePct,
       nonGuaranteeDisclosure: 'Requested resale price is set by the seller and never guaranteed. PROVADIA makes no promise of returns, appreciation, liquidity, or profit. Platform infrastructure remains PROVADIA-owned; only eligible digital island rights transfer upon authorized completion.',
       status: 'ACTIVE_LISTING_SIM',
       offers: [],
       createdAtUtc: new Date().toISOString(),
     };
     this.resaleListings[islandId] = listing;
-    this._recordAudit('RESALE_LISTING_CREATED_SIM', { islandId, sellerId: ownerId, listingId: listing.listingId });
+    this._recordAudit('RESALE_LISTING_CREATED_SIM', { islandId, sellerId: ownerId, listingId: listing.listingId, platformFeeBpsPreview: resolvedFeeBps });
     return { ok: true, listing };
   }
 
@@ -383,9 +425,10 @@ export class ProvadiaOwnershipAndCommercialSimV33 {
 
     // Honest deterministic scripted concierge (NEVER represented as live LLM reasoning!)
     const ql = q.toLowerCase();
+    const pricing = getIslandPricingById(island.id);
     let reply = `Welcome to ${island.name} (${island.id}). I am a deterministic scripted island concierge — not a live online LLM. `;
-    if (/price|cost|buy|purchase|acquire/.test(ql)) {
-      reply += `Commercial pricing is strictly PENDING FOUNDER APPROVAL (§16). You can explore all 3 walk-in buildings, test furnishing, run an isolated purchase/resale simulation, or prepare a Customer Support acquisition inquiry.`;
+    if (/price|cost|buy|purchase|acquire|fee|agent|coin/.test(ql)) {
+      reply += `Founder Schedule v${FOUNDER_PRICE_SCHEDULE_V1.founderScheduleVersion}: ${pricing ? pricing.priceDisplay : island.priceDisplay}. Touring all 30 islands, WA13 Home, 29 RPG Worlds, and your FC-021 3D Personal AI Agent are $0.00 FREE forever. Secondary resale escrow is ${pricing?.resaleFeePct ?? 3.5}% (Collection C capped at 2.5%, 0% on cancel/fail). Live wallet signing remains simulation-fenced until explicit owner confirmation.`;
     } else if (/furnish|home|room|interior/.test(ql)) {
       reply += `Walk into ${island.residenceName} to open the Furnishing Studio with 38 sculpted 3D furniture & appliance pieces across 6 categories, collision & doorway validation, undo/redo, and named saved layouts.`;
     } else if (/ad|billboard|hologram/.test(ql)) {

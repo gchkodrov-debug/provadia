@@ -12,7 +12,13 @@
  *   - mountXenophantomGate(THREE, hostEl, callbacks)
  */
 
+import {
+  FOUNDER_PRICE_SCHEDULE_V1,
+  getTop5AppPricing,
+} from '../js/provadia_founder_price_schedule_v47.mjs';
+
 export const AGENT_CODENAME = 'XENOPHANTOM';
+export const FOUNDER_SCHEDULE_VERSION = FOUNDER_PRICE_SCHEDULE_V1.founderScheduleVersion;
 
 export const LIGHT_LAYER_METRICS = Object.freeze({
   codename: AGENT_CODENAME,
@@ -36,6 +42,7 @@ export const EXPLODED_6_LAYERS = Object.freeze([
     href: '/ha_e01/',
     accent: '#22d3ee',
     zOffset: 0.48,
+    ...getTop5AppPricing('harmonicAtlas'),
   },
   {
     id: 'layer_2_wonderforge',
@@ -46,6 +53,7 @@ export const EXPLODED_6_LAYERS = Object.freeze([
     href: '/w24_infinite_academy_world.html',
     accent: '#38bdf8',
     zOffset: 0.36,
+    ...getTop5AppPricing('wonderForgeKids'),
   },
   {
     id: 'layer_3_ivo_desk',
@@ -56,6 +64,7 @@ export const EXPLODED_6_LAYERS = Object.freeze([
     href: '/the_arch/',
     accent: '#60a5fa',
     zOffset: 0.24,
+    ...getTop5AppPricing('ivoCyborgDesk'),
   },
   {
     id: 'layer_4_pulsescroll',
@@ -66,6 +75,7 @@ export const EXPLODED_6_LAYERS = Object.freeze([
     href: '/w15_cinema_world.html',
     accent: '#818cf8',
     zOffset: 0.12,
+    ...getTop5AppPricing('pulseScroll3D'),
   },
   {
     id: 'layer_5_wa03_mint',
@@ -76,6 +86,7 @@ export const EXPLODED_6_LAYERS = Object.freeze([
     href: '/mint/',
     accent: '#a78bfa',
     zOffset: 0.0,
+    ...getTop5AppPricing('mintAndExaminerWa03'),
   },
   {
     id: 'layer_6_kernel',
@@ -86,6 +97,7 @@ export const EXPLODED_6_LAYERS = Object.freeze([
     href: '/computer/',
     accent: '#c084fc',
     zOffset: -0.14,
+    ...getTop5AppPricing('layer_6_kernel'),
   },
 ]);
 
@@ -310,6 +322,11 @@ function injectStylesOnce() {
     }
     .xeno-layer-title { font-size: 12px; font-weight: 800; color: #67e8f9; }
     .xeno-layer-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .xeno-layer-price {
+      display: inline-block; margin-top: 5px; padding: 2px 7px; border-radius: 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+      color: #fde047; background: rgba(250, 204, 21, 0.10); border: 1px solid rgba(250, 204, 21, 0.34);
+    }
     .xeno-spectrum-wrap {
       position: absolute; left: 14px; right: 14px; bottom: 12px; height: 60px; z-index: 4;
       border-radius: 10px; overflow: hidden;
@@ -696,8 +713,12 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
     const s = document.createElement('div');
     s.className = 'xeno-layer-sub';
     s.textContent = spec.subtitle;
+    const p = document.createElement('div');
+    p.className = 'xeno-layer-price';
+    p.textContent = spec.priceBadge || '$0.00 FREE';
     card.appendChild(t);
     card.appendChild(s);
+    card.appendChild(p);
     card.addEventListener('click', () => selectLayer(spec.id));
     layersPanel.appendChild(card);
     layerCards.set(spec.id, card);
