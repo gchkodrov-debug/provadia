@@ -76,6 +76,11 @@
 
   nav.dock { position: fixed; bottom: 6px; left: 6px; right: 6px; z-index: 28; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; pointer-events: none; }
   .dock-bar { pointer-events: auto; display: flex; gap: 4px; flex-wrap: wrap; align-items: center; background: var(--glass); border: 1px solid var(--border); padding: 4px 8px; font-size: 9px; color: var(--muted); }
+  #btn-board-tr01, #btn-board-tr02, #btn-v45-portals-menu { min-width: 44px; min-height: 44px; justify-content: center; padding: 6px 10px; }
+  #v45-portals-popover { position: fixed; bottom: 62px; left: 8px; z-index: 36; display: none; flex-direction: column; gap: 6px; width: min(300px, calc(100vw - 16px)); padding: 10px; background: var(--glass); border: 1px solid var(--cyan); backdrop-filter: blur(14px); box-shadow: 0 14px 40px rgba(0,0,0,0.72); }
+  #v45-portals-popover.open { display: flex; }
+  #v45-portals-popover .v45-pop-title { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  #v45-portals-popover a.btn { min-height: 44px; min-width: 44px; width: 100%; justify-content: space-between; padding: 8px 10px; font-size: 10px; }
   #interior-hud { position: fixed; top: calc(var(--topbar-h, 112px) + 8px); left: 8px; z-index: 32; display: none; background: var(--glass); border: 1px solid var(--cyan); padding: 7px 10px; gap: 5px; flex-direction: column; font-size: 10px; max-width: min(320px, calc(100vw - 16px)); }
   #interior-hud.open { display: flex; }
   #loading-banner { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); z-index: 25; background: var(--glass); border: 1px solid var(--gold); padding: 6px 12px; font-size: 10px; color: var(--gold); }
@@ -109,6 +114,7 @@
   }
 }
 </script>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body class="on-landing">
 <canvas id="view" tabindex="0" aria-label="PROVADIA Interactive 3D Waterfront and Connected Cities"></canvas>
@@ -211,14 +217,25 @@
   <div class="d-body" id="d-body"></div>
 </aside>
 
+<div id="v45-portals-popover" role="menu" aria-label="PROVADIA Realms and Portals">
+  <div class="v45-pop-title"><span>PROVADIA REALMS &amp; PORTALS</span><button class="btn" id="btn-v45-portals-close" type="button" style="min-height:32px;min-width:32px;">✕</button></div>
+  <a class="btn gold" id="portal-v45-w15-cinema" href="/w15_cinema_world.html" role="menuitem"><span>W15 Cinema World</span><span>→</span></a>
+  <a class="btn gold" id="portal-v45-ep01-arch" href="/ep01_threshold_arch.html" role="menuitem"><span>EP01 Threshold Arch (Great Ivo v44)</span><span>→</span></a>
+  <a class="btn gold" id="portal-v45-ha-e01" href="/ha_e01/" role="menuitem"><span>HA-E01 Harmonic Atlas</span><span>→</span></a>
+  <a class="btn gold" id="portal-v45-wa03-mint" href="/mint/" role="menuitem"><span>WA03 Living Mint</span><span>→</span></a>
+  <a class="btn gold" id="portal-v45-rpg-comms" href="/rpg_comms.html" role="menuitem"><span>RPG Comms</span><span>→</span></a>
+  <a class="btn gold" id="portal-v45-w02-die" href="/w02_living_die_world.html" role="menuitem"><span>W02 Living Mint (Hollow Die)</span><span>→</span></a>
+</div>
+
 <nav class="dock">
   <div class="dock-bar">
+    <button class="btn gold" id="btn-v45-portals-menu" type="button" aria-haspopup="menu" aria-expanded="false" style="border-color:#54ecff;color:#aef6ff;font-weight:700;">Realms &amp; Portals ▾</button>
     <button class="btn gold" id="btn-enter-guildhall" type="button">Enter City Interior</button>
     <button class="btn gold" id="btn-dock-view-atlantis" type="button" style="display:none;border-color:#f0c975;color:#fff4cc;font-weight:700;" title="Return 3D camera view to Atlantis Entrance without altering saved travel city">View Atlantis Entrance</button>
     <button class="btn gold" id="btn-dock-resume-saved-city" type="button" style="display:none;border-color:#54ecff;color:#aef6ff;font-weight:700;" title="View your saved citizen city without mutating travel state">Resume Saved City</button>
     <button class="btn gold" id="btn-board-tr01" type="button">Travel TR-01 → Aurelia</button>
+    <button class="btn gold" id="btn-board-tr02" type="button">Return TR-02 → Atlantis</button>
     <button class="btn gold" id="btn-board-tr03" type="button">Travel TR-03 → Solnitsata</button>
-    <button class="btn gold" id="btn-board-tr02" type="button" style="display:none;">Return TR-02 → Atlantis</button>
     <button class="btn gold" id="btn-board-tr05" type="button" style="display:none;">Travel TR-05 → Solnitsata</button>
     <button class="btn gold" id="btn-board-tr04" type="button" style="display:none;">Return TR-04 → Atlantis</button>
     <button class="btn gold" id="btn-board-tr06" type="button" style="display:none;">Travel TR-06 → Aurelia</button>
@@ -697,12 +714,19 @@ function updateHeaderUi() {
   if (dockViewAtlBtn) {
     dockViewAtlBtn.style.display = state.displayedCityId !== 'CITY_01_ATLANTIS' ? '' : 'none';
   }
-  // v41 Fix: Gate dock return buttons on effectiveDockCity (displayedCityId || savedCity) so
-  // #btn-board-tr02 (Return TR-02 -> Atlantis) is NEVER hidden while in CITY_02_AURELIA!
+  // v45 Fix: Keep #btn-board-tr02 unhidden (>=44x44px) on desktop & mobile so return to Atlantis is always 1-click reachable
   const effectiveDockCity = state.displayedCityId || savedCity || DEFAULT_ENTRANCE_CITY_ID;
-  document.getElementById('btn-board-tr01').style.display = effectiveDockCity === 'CITY_01_ATLANTIS' ? '' : 'none';
+  const tr01Btn = document.getElementById('btn-board-tr01');
+  const tr02Btn = document.getElementById('btn-board-tr02');
+  if (tr01Btn) {
+    tr01Btn.style.display = effectiveDockCity === 'CITY_01_ATLANTIS' ? '' : 'none';
+    tr01Btn.classList.toggle('active', effectiveDockCity === 'CITY_01_ATLANTIS');
+  }
+  if (tr02Btn) {
+    tr02Btn.style.display = '';
+    tr02Btn.classList.toggle('active', effectiveDockCity === 'CITY_02_AURELIA');
+  }
   document.getElementById('btn-board-tr03').style.display = effectiveDockCity === 'CITY_01_ATLANTIS' ? '' : 'none';
-  document.getElementById('btn-board-tr02').style.display = effectiveDockCity === 'CITY_02_AURELIA' ? '' : 'none';
   document.getElementById('btn-board-tr05').style.display = effectiveDockCity === 'CITY_02_AURELIA' ? '' : 'none';
   document.getElementById('btn-board-tr04').style.display = effectiveDockCity === 'CITY_03_SOLNITSATA' ? '' : 'none';
   document.getElementById('btn-board-tr06').style.display = effectiveDockCity === 'CITY_03_SOLNITSATA' ? '' : 'none';
@@ -811,7 +835,20 @@ async function exitGuildhallInterior() {
 }
 
 // Real Inter-City Travel via ordinary UI controls (TR-01..TR-08 across Atlantis, Aurelia & Solnitsata + On-Chain Event!)
+const ROUTE_DEST_CITY_MAP = {
+  'TR-01': 'CITY_02_AURELIA',
+  'TR-02': 'CITY_01_ATLANTIS',
+  'TR-03': 'CITY_03_SOLNITSATA',
+  'TR-04': 'CITY_01_ATLANTIS',
+  'TR-05': 'CITY_03_SOLNITSATA',
+  'TR-06': 'CITY_02_AURELIA',
+  'TR-07': 'CITY_02_AURELIA',
+  'TR-08': 'CITY_01_ATLANTIS',
+};
 async function executeRealTravel(routeId) {
+  // v45 monotonic travelEpoch guard: claim epoch BEFORE any async work so stale syncCitizenFromServer() never overwrites #hdr-sub
+  state.travelEpoch += 1;
+  const myEpoch = state.travelEpoch;
   if (state.inInterior) {
     if (activeWalkInHouse) {
       activeWalkInHouse.group.visible = false;
@@ -826,6 +863,7 @@ async function executeRealTravel(routeId) {
       await exitGuildhallInterior();
     }
   }
+  const destCity = ROUTE_DEST_CITY_MAP[routeId] || DEFAULT_ENTRANCE_CITY_ID;
   state.namedCitizenBoardingLog.push({ citizen: 'Nadia Maris', routeId, phase: 'BOARDING_PASSENGER', ts: new Date().toISOString() });
   if (routeId === 'TR-01') living.triggerAtlantisFerryVoyage();
   try {
@@ -833,7 +871,15 @@ async function executeRealTravel(routeId) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ citizenId: state.activeCitizenId, routeId }),
     }).then((r) => r.json());
+    if (myEpoch !== state.travelEpoch) return { ok: false, stale: true };
     if (!dep || !dep.ok) {
+      // If citizen's savedCity is already at destination (e.g. clicking TR-01 when savedCity=Aurelia or TR-02 when savedCity=Atlantis), sync view & #hdr-sub cleanly
+      if ((state.citizen && state.citizen.currentCityId === destCity) || routeId === 'TR-02') {
+        if (routeId === 'TR-02') state.returnTripsCount += 1;
+        await showCityRegion(destCity);
+        updateHeaderUi();
+        return { ok: true, alreadyAtDestination: true, destinationCity: destCity };
+      }
       const trStatus = document.getElementById('tr-status-msg');
       if (trStatus) trStatus.textContent = `Route ${routeId}: ${dep?.error || 'Depart unavailable from current saved city'}`;
       return dep || { ok: false, error: 'TRAVEL_DEPART_FAILED' };
@@ -843,16 +889,19 @@ async function executeRealTravel(routeId) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ citizenId: state.activeCitizenId }),
     }).then((r) => r.json());
+    if (myEpoch !== state.travelEpoch) return { ok: false, stale: true };
     if (arr && arr.ok) {
       state.travelEpoch += 1;
       state.citizen = arr.citizen;
-      state.namedCitizenBoardingLog.push({ citizen: 'Nadia Maris', routeId, phase: 'ARRIVED_AND_DISEMBARKED', destinationCity: arr.citizen.currentCityId, ts: new Date().toISOString() });
+      const arrivedCity = (arr.citizen && arr.citizen.currentCityId) || destCity;
+      state.namedCitizenBoardingLog.push({ citizen: 'Nadia Maris', routeId, phase: 'ARRIVED_AND_DISEMBARKED', destinationCity: arrivedCity, ts: new Date().toISOString() });
       if (routeId === 'TR-02' || routeId === 'TR-04' || routeId === 'TR-08') state.returnTripsCount += 1;
       fetch('/api/chain/action', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'intercity_transit_event', payload: { routeId, toCityId: arr.citizen.currentCityId } }),
+        body: JSON.stringify({ action: 'intercity_transit_event', payload: { routeId, toCityId: arrivedCity } }),
       }).catch(() => {});
-      await showCityRegion(arr.citizen.currentCityId);
+      await showCityRegion(arrivedCity);
+      updateHeaderUi();
     }
     return arr;
   } catch (err) {
@@ -2125,6 +2174,28 @@ document.getElementById('btn-board-tr03').onclick = () => executeRealTravel('TR-
 document.getElementById('btn-board-tr04').onclick = () => executeRealTravel('TR-04');
 document.getElementById('btn-board-tr05').onclick = () => executeRealTravel('TR-05');
 document.getElementById('btn-board-tr06').onclick = () => executeRealTravel('TR-06');
+const v45PortalsBtn = document.getElementById('btn-v45-portals-menu');
+const v45PortalsPop = document.getElementById('v45-portals-popover');
+const v45PortalsClose = document.getElementById('btn-v45-portals-close');
+function setV45PortalsOpen(open) {
+  if (!v45PortalsPop || !v45PortalsBtn) return;
+  v45PortalsPop.classList.toggle('open', Boolean(open));
+  v45PortalsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+if (v45PortalsBtn && v45PortalsPop) {
+  const apiQPop = new URLSearchParams(window.location.search).get('api');
+  if (apiQPop) {
+    v45PortalsPop.querySelectorAll('a[href]').forEach((a) => {
+      const baseHref = a.getAttribute('href');
+      if (baseHref && !baseHref.includes('api=')) {
+        a.setAttribute('href', `${baseHref}${baseHref.includes('?') ? '&' : '?'}api=${encodeURIComponent(apiQPop)}`);
+      }
+    });
+  }
+  v45PortalsBtn.onclick = () => setV45PortalsOpen(!v45PortalsPop.classList.contains('open'));
+  if (v45PortalsClose) v45PortalsClose.onclick = () => setV45PortalsOpen(false);
+  window.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') setV45PortalsOpen(false); });
+}
 document.getElementById('btn-motion').onclick = () => {
   state.reducedMotion = !state.reducedMotion;
   document.body.classList.toggle('reduced-motion', state.reducedMotion);
@@ -2430,5 +2501,11 @@ if (autoPanel || autoInst || qs.get('enter') === '1' || qs.get('stay') === 'city
     <p>Try all <a href="/tools/" style="color:#54ecff;">10 Free Solnik Tools</a> with zero sign-in wall (Contractor Bid Check, Home Care Shift Audit, HOA Reserve Check, Childcare Ratio Check, Executor Estate Checklist, Solnik Invoice Estimator, Compliance Deadline Calculator, Salt-Mint Discount Calculator, Job Margin Analyzer, Project Milestone Builder) and explore <a href="/blockchain.html" style="color:#54ecff;">Chain 777111</a> and <a href="/coin.html" style="color:#54ecff;">PROVADIA Coin</a>.</p>
   </main>
 </noscript>
+
+  <!-- PROVADIA v45.0.0 Targeted Surface Wiring -->
+  <script type="module" src="/js/provadia_hydration_and_lru_guard_v45.mjs"></script>
+  <script type="module" src="/js/provadia_voice_mute_guard_v45.mjs"></script>
+  <script type="module" src="/js/provadia_chronicle_clues_v45.mjs"></script>
+  <script type="module" src="/js/provadia_hologram_screens_v45.mjs"></script>
 </body>
 </html>

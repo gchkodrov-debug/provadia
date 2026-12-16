@@ -232,6 +232,51 @@ export function createRpgPartyVoiceV21({
     return state.iceServers;
   }
 
+  function getVoiceTrackRegistry() {
+    if (typeof globalThis !== 'undefined') {
+      if (!(globalThis.__PROVADIA_COMMS_TRACKS__ instanceof Set)) {
+        globalThis.__PROVADIA_COMMS_TRACKS__ = new Set();
+      }
+      return globalThis.__PROVADIA_COMMS_TRACKS__;
+    }
+    return new Set();
+  }
+
+  function syncVoiceActiveTracks() {
+    const reg = getVoiceTrackRegistry();
+    for (const t of Array.from(reg)) {
+      if (!t || t.readyState === 'ended') reg.delete(t);
+    }
+    if (typeof globalThis !== 'undefined') {
+      globalThis.PROVADIA_COMMS_ACTIVE_TRACKS = reg.size;
+    }
+    return reg.size;
+  }
+
+  function registerVoiceTrack(track) {
+    if (track && track.readyState !== 'ended') {
+      getVoiceTrackRegistry().add(track);
+    }
+    return syncVoiceActiveTracks();
+  }
+
+  function stopAllVoiceTracksNow() {
+    const reg = getVoiceTrackRegistry();
+    if (state.localVideoTrack) { try { state.localVideoTrack.stop(); } catch (_) {} reg.delete(state.localVideoTrack); state.localVideoTrack = null; }
+    if (state.localAudioTrack) { try { state.localAudioTrack.stop(); } catch (_) {} reg.delete(state.localAudioTrack); state.localAudioTrack = null; }
+    if (state.localStream && typeof state.localStream.getTracks === 'function') {
+      state.localStream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} reg.delete(t); });
+      state.localStream = null;
+    }
+    for (const t of Array.from(reg)) {
+      try { t.stop(); } catch (_) {}
+      reg.delete(t);
+    }
+    return syncVoiceActiveTracks();
+  }
+
+  syncVoiceActiveTracks();
+
   async function acquireLocalAudio() {
     if (state.localAudioTrack && state.localAudioTrack.readyState === 'live') return state.localStream;
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) return null;
@@ -241,6 +286,7 @@ export function createRpgPartyVoiceV21({
       if (audioTrack) {
         audioTrack.enabled = false; // HARD LAW: muted on join
         state.localAudioTrack = audioTrack;
+        registerVoiceTrack(audioTrack);
       }
       if (!state.localStream) {
         state.localStream = stream;
@@ -715,12 +761,7 @@ export function createRpgPartyVoiceV21({
 
     for (const pid of Array.from(state.peers.keys())) removePeer(pid);
 
-    if (state.localVideoTrack) { try { state.localVideoTrack.stop(); } catch (_) {} state.localVideoTrack = null; }
-    if (state.localAudioTrack) { try { state.localAudioTrack.stop(); } catch (_) {} state.localAudioTrack = null; }
-    if (state.localStream) {
-      state.localStream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
-      state.localStream = null;
-    }
+    stopAllVoiceTracksNow();
 
     state.connected = false;
     state.partyCode = null;
@@ -790,6 +831,7 @@ export function createRpgPartyVoiceV21({
       const vTrack = vStream.getVideoTracks()[0];
       if (!vTrack) return { ok: false, error: 'NO_VIDEO_TRACK', cameraEnabled: false };
       state.localVideoTrack = vTrack;
+      registerVoiceTrack(vTrack);
       state.cameraEnabled = true;
 
       if (!state.localStream) state.localStream = new MediaStream();

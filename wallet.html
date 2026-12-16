@@ -118,6 +118,7 @@
     white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow-y: auto;
   }
 </style>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body class="prv-screen-body">
 <div id="provadia-screens-nav-root"></div>
@@ -137,6 +138,7 @@
           <span class="pill gold">Zero Seed Phrases Asked</span>
           <span class="pill cyan">Zero Email Inside Wallet Flow</span>
           <span class="pill warn">Keys Stay Strictly In Your Extension</span>
+          <span class="pill cyan" id="wallet-step-a-badge" data-step-a-badge>Step A: Ready</span>
         </div>
       </div>
     </div>
@@ -165,8 +167,8 @@
     </div>
     <div class="bal-card">
       <div class="bal-label">Chain 777111 · PMUSD</div>
-      <div class="bal-val cyan" id="bal-pmusd">—</div>
-      <div class="bal-sub" id="pmusd-sub-addr">0x8e80ff…a493</div>
+      <div class="bal-val cyan" id="bal-pmusd">UNAVAILABLE (Unregistered)</div>
+      <div class="bal-sub" id="pmusd-sub-addr">Unregistered in TokenFactory</div>
     </div>
     <div class="bal-card sol">
       <div class="bal-label">Solana Mainnet · PROVADIA</div>
@@ -318,12 +320,22 @@ import {
   readSolanaWalletBalances,
   shortAddr,
   mountSurferRibbon,
+  readStepASingleFlightBadge,
 } from '/js/provadia_blockchain_core_v18.mjs';
 
 const PRV_ADDR = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
 let evmAccount = null;
 let evmReadOnly = false;
-let pmusdAddr = CHAIN_777111.knownPmusdAddress;
+let pmusdAddr = null;
+
+function syncStepABadge() {
+  const el = document.getElementById('wallet-step-a-badge');
+  if (!el) return;
+  const b = readStepASingleFlightBadge();
+  el.textContent = `Step A: ${b.label}`;
+  el.className = `pill ${b.tone}`;
+  el.setAttribute('data-step-a-status', b.status);
+}
 
 function logEvm(msg) { document.getElementById('evm-log').textContent = msg; }
 function logSol(msg) { document.getElementById('sol-log').textContent = msg; }
@@ -332,22 +344,31 @@ async function refreshEvmBalances(addr) {
   if (!addr) return;
   const b = await readEvmBalances(addr, pmusdAddr);
   if (b) {
-    document.getElementById('bal-native-prv').textContent = `${b.nativePrv} PRV`;
-    document.getElementById('bal-erc20-prv').textContent = `${b.erc20Prv} PRV`;
-    document.getElementById('bal-pmusd').textContent = `${b.pmusd} PMUSD`;
+    document.getElementById('bal-native-prv').textContent = b.nativeAvailable ? `${b.nativePrv} PRV` : 'UNAVAILABLE';
+    document.getElementById('bal-erc20-prv').textContent = b.erc20Available ? `${b.erc20Prv} PRV` : 'UNAVAILABLE';
+    document.getElementById('bal-pmusd').textContent = b.pmusdAvailable ? `${b.pmusd} PMUSD` : b.pmusd;
   }
 }
 
 async function bootTelemetry() {
+  syncStepABadge();
   const [chain, sol] = await Promise.all([
     fetchLiveChainAndContracts(),
     fetchLiveSolanaCoin(),
   ]);
-  pmusdAddr = chain.pmusdAddress || CHAIN_777111.knownPmusdAddress;
+  pmusdAddr = chain.pmusdAddress || null;
   document.getElementById('rpc-display').textContent = chain.rpcUrl;
   document.getElementById('live-block-num').textContent = chain.latestBlockNumber != null ? `#${chain.latestBlockNumber.toLocaleString()}` : 'AWAITING LIVE NODE';
-  document.getElementById('live-pmusd-addr').textContent = `${pmusdAddr} (${chain.pmusdSource})`;
-  document.getElementById('pmusd-sub-addr').textContent = shortAddr(pmusdAddr, 8, 6);
+  if (pmusdAddr) {
+    document.getElementById('live-pmusd-addr').textContent = `${pmusdAddr} (${chain.pmusdSource})`;
+    document.getElementById('pmusd-sub-addr').textContent = shortAddr(pmusdAddr, 8, 6);
+  } else {
+    document.getElementById('live-pmusd-addr').textContent = chain.liveRead
+      ? 'UNAVAILABLE — PMUSD not registered in TokenFactory on Chain 777111'
+      : 'UNAVAILABLE — Awaiting Chain 777111 RPC';
+    document.getElementById('pmusd-sub-addr').textContent = chain.liveRead ? 'Unregistered in TokenFactory' : 'RPC UNAVAILABLE';
+    document.getElementById('bal-pmusd').textContent = chain.liveRead ? 'UNAVAILABLE (Unregistered)' : 'UNAVAILABLE';
+  }
   document.getElementById('rpc-live-sub').textContent = chain.liveRead ? `Chain 777111 Live (#${chain.latestBlockNumber})` : 'Awaiting Chain 777111 RPC';
 
   const priceTxt = sol.priceUsd != null ? `$${Number(sol.priceUsd).toFixed(8)}` : 'AWAITING LIVE READ';

@@ -111,6 +111,7 @@
   table.c22-table tr:hover td { background: rgba(84,236,255,0.04); }
   .mono { font-family: var(--prv-font-mono, Consolas, monospace); font-size: 11px; color: #54ecff; word-break: break-all; }
 </style>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body class="prv-screen-body">
 <div id="provadia-screens-nav-root"></div>
@@ -142,6 +143,7 @@
       <h2>1. Inline Non-Custodial Wallet &amp; Live DEX Join &amp; Buy (PRV ↔ PMUSD · 0.30% Fee)</h2>
       <div class="btn-row">
         <span class="badge" id="badge-dex-live">READING POOL…</span>
+        <span class="badge cyan" id="c22-step-a-badge" data-step-a-badge>Step A: Ready</span>
         <span class="badge gold">ZERO CUSTODY · USER SIGNS DIRECTLY</span>
       </div>
     </div>
@@ -159,7 +161,7 @@
         <div class="kv"><strong>PMUSD Balance:</strong> <span id="bal-pmusd">—</span></div>
         <hr style="border:none;border-top:1px solid rgba(226,188,107,0.18);margin:10px 0;" />
         <div class="kv"><strong>PRV (ProvadiaNativeCoin):</strong> <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code></div>
-        <div class="kv"><strong>PMUSD (Factory Token):</strong> <code id="pmusd-live-addr">0x8e80ffe6dc044f4a766afd6e5a8732fe0977a493</code></div>
+        <div class="kv"><strong>PMUSD (Factory Token):</strong> <code id="pmusd-live-addr">UNAVAILABLE (Unregistered in TokenFactory)</code></div>
         <div class="kv"><strong>DEX (ConstantProductDEX):</strong> <code>0x0B306BF915C4d645ff596e518fAf3F9669b97016</code></div>
         <div class="kv"><strong>TokenFactory:</strong> <code>0x9A676e781A523b5d0C0e43731313A708CB607508</code></div>
         <div class="btn-row" style="margin-top:12px;">
@@ -290,6 +292,9 @@
       </div>
     </div>
   </section>
+
+  <!-- 23 LIVING VIDEO SKINS (FILE 305 PART 12 · REGISTER 123 ROW 36) -->
+  <section class="panel" id="provadia-23-living-skins-host" data-provadia-23-skins-host data-screen="contracts_22"></section>
 </main>
 
 <noscript>
@@ -301,6 +306,7 @@
 
 <script src="/provadia_site_config.js"></script>
 <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
+<script type="module" src="/js/provadia_23_living_skins_v45.mjs"></script>
 <script type="module">
 import {
   CHAIN_777111,
@@ -319,6 +325,7 @@ import {
   executeDexSwapViaMetaMask,
   escapeHtml,
   mountSurferRibbon,
+  readStepASingleFlightBadge,
 } from '/js/provadia_blockchain_core_v18.mjs';
 
 const PRV_ADDR = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
@@ -367,18 +374,27 @@ function updateQuote() {
 async function refreshUserBalances() {
   if (!connectedAccount || !chainState) return;
   try {
-    const b = await readEvmBalances(connectedAccount, chainState.pmusdAddress);
+    const b = await readEvmBalances(connectedAccount, chainState.pmusdAddress || null);
     if (b) {
-      document.getElementById('bal-native-prv').textContent = `${b.nativePrv} PRV`;
-      document.getElementById('bal-erc20-prv').textContent = `${b.erc20Prv} PRV`;
-      document.getElementById('bal-pmusd').textContent = `${b.pmusd} PMUSD`;
+      document.getElementById('bal-native-prv').textContent = b.nativeAvailable ? `${b.nativePrv} PRV` : 'UNAVAILABLE';
+      document.getElementById('bal-erc20-prv').textContent = b.erc20Available ? `${b.erc20Prv} PRV` : 'UNAVAILABLE';
+      document.getElementById('bal-pmusd').textContent = b.pmusdAvailable ? `${b.pmusd} PMUSD` : b.pmusd;
     }
   } catch (_) {}
 }
 
 async function refreshChain() {
+  const stepA = readStepASingleFlightBadge();
+  const stepAEl = document.getElementById('c22-step-a-badge');
+  if (stepAEl) {
+    stepAEl.textContent = `Step A: ${stepA.label}`;
+    stepAEl.className = `badge ${stepA.tone}`;
+    stepAEl.setAttribute('data-step-a-status', stepA.status);
+  }
   chainState = await fetchLiveChainAndContracts();
-  document.getElementById('pmusd-live-addr').textContent = `${chainState.pmusdAddress} (${chainState.pmusdSource})`;
+  document.getElementById('pmusd-live-addr').textContent = chainState.pmusdAddress
+    ? `${chainState.pmusdAddress} (${chainState.pmusdSource})`
+    : (chainState.liveRead ? 'UNAVAILABLE — Unregistered in TokenFactory on Chain 777111' : 'UNAVAILABLE — Awaiting Chain 777111 RPC');
   document.getElementById('badge-block-num').textContent = chainState.latestBlockNumber != null
     ? `BLOCK #${chainState.latestBlockNumber.toLocaleString()}`
     : 'AWAITING LIVE NODE';

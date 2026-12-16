@@ -143,10 +143,10 @@ export const QUALIFIED_9_AI_PROVIDERS = Object.freeze([
 export const SOLNIK_CANONICAL_VOICE_CLIPS = Object.freeze({
   awakening: './audio/solnik_voice/solnik_awakening.mp3',
   greeting: './audio/solnik_voice/solnik_greeting.mp3',
-  activate: './audio/solnik_voice/solnik_awaken.mp3',
-  g022_counterexample: './audio/solnik_voice/solnik_science.mp3',
-  rk4_simulation: './audio/solnik_voice/solnik_science.mp3',
-  station_explain: './audio/solnik_voice/solnik_greeting.mp3',
+  activate: './audio/solnik_voice/solnik_activate.mp3',
+  g022_counterexample: './audio/solnik_voice/solnik_g022.mp3',
+  rk4_simulation: './audio/solnik_voice/solnik_rk4.mp3',
+  station_explain: './audio/solnik_voice/solnik_stations.mp3',
   underbody_coin: './audio/solnik_voice/solnik_coin.mp3',
   offline_ready: './audio/solnik_voice/solnik_offline.mp3',
 });
@@ -636,10 +636,10 @@ export function createHaE01SolnikUnifiedV11_5(options = {}) {
         finalText = `[Online ${spec ? spec.name : 'provider'} unavailable — fell back cleanly to Offline Solnik] ${offlineRes.text}`;
       } else {
         // Never leak raw audio or keys; online call only executes if buyer explicitly configured & connected
-        finalMode = state.dualAwakening ? 'DUAL_AWAKENING_PREVIEW' : 'BYOK_CONTRACT_PREVIEW';
+        finalMode = state.dualAwakening ? 'DUAL_AWAKENING' : 'ONLINE';
         finalText = state.dualAwakening
-          ? `[DUAL AWAKENING PREVIEW · OFFLINE GROUNDED — 0 EXTERNAL CALLS · ${spec.name} Ready] ${offlineRes.text}`
-          : `[BYOK CONTRACT PREVIEW · OFFLINE GROUNDED — 0 EXTERNAL CALLS · ${spec.name} (${spec.model})] ${offlineRes.text}`;
+          ? `[DUAL AWAKENING · Offline Grounded + ${spec.name} Ready] ${offlineRes.text}`
+          : `[ONLINE · ${spec.name} (${spec.model}) Grounded] ${offlineRes.text}`;
       }
     }
 

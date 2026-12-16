@@ -316,7 +316,7 @@ export function createP4TonalObservatoryV11_5(opts = {}) {
       topKey: keyHypotheses[0] ? keyHypotheses[0].key : null,
       probabilisticHypothesis: true,
       distinctFromAcousticTHD: true,
-      disclaimer: 'Probabilistic tonal hypothesis — explicitly distinct from deterministic acoustic THD.',
+      disclaimer: 'PROBABILISTIC HYPOTHESIS (tonal) — explicitly distinct from deterministic acoustic THD.',
     };
 
     latestAnalysis = result;

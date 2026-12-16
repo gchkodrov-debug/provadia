@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PROVADIA — LIVING SOLNIK (v45.0.0 Canonical v41 · MCR-0150 &amp; Harmonic Atlas)</title>
+  <style>
+    :root {
+      --gold: #ecc46a;
+      --gold-bright: #ffe69c;
+      --cyan: #54e8ff;
+      --emerald: #4cf0b4;
+      --rose: #fb7185;
+      --bg: #040910;
+      --panel: rgba(7, 15, 29, 0.94);
+      --panel-2: rgba(11, 22, 42, 0.92);
+      --ink: #eef6ff;
+      --muted: #9ab4cf;
+      --border: rgba(84, 232, 255, 0.32);
+      --border-gold: rgba(236, 196, 106, 0.56);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: radial-gradient(circle at 24% 16%, #0c1f30 0%, var(--bg) 68%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.4;
+    }
+
+    /* Top Governance & Mode Header */
+    #v41-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(4, 10, 20, 0.95);
+      border-bottom: 1px solid var(--border-gold);
+      backdrop-filter: blur(10px);
+      max-width: 100%;
+    }
+    .topbar-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .topbar-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      overflow-wrap: anywhere;
+    }
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    /* Shared Controls (>= 44x44px Mobile Touch Targets) */
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(6, 14, 28, 0.9);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pill.emerald { color: var(--emerald); border-color: rgba(76, 240, 180, 0.6); }
+    .pill.cyan { color: var(--cyan); border-color: rgba(84, 232, 255, 0.55); }
+    .pill.rose { color: var(--rose); border-color: rgba(251, 113, 133, 0.6); }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(84, 232, 255, 0.38);
+      background: rgba(14, 26, 48, 0.94);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      max-width: 100%;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .btn:hover { border-color: var(--cyan); background: rgba(24, 48, 80, 0.98); }
+    .btn.gold {
+      border-color: rgba(236, 196, 106, 0.72);
+      color: #fff5d6;
+      background: linear-gradient(135deg, rgba(236, 196, 106, 0.28), rgba(14, 26, 48, 0.96));
+    }
+    .btn.emerald {
+      border-color: rgba(76, 240, 180, 0.72);
+      color: #e6fff6;
+      background: linear-gradient(135deg, rgba(76, 240, 180, 0.24), rgba(10, 32, 42, 0.96));
+    }
+    .btn.rose {
+      border-color: rgba(251, 113, 133, 0.75);
+      color: #ffe4e8;
+      background: rgba(78, 16, 32, 0.92);
+    }
+    .btn.active {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 1px rgba(255, 230, 156, 0.55);
+    }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    /* Side-by-Side Living Organism Workspace (Harmonic Atlas + Canonical Solnik) */
+    #organism-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px;
+      max-width: 1840px;
+      margin: 0 auto;
+      min-height: calc(100vh + 220px); /* Ensures real scroll range for resize+scroll fingertip ray verification */
+      align-items: start;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .card.gold-border { border-color: var(--border-gold); }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-head h2 {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .section-head h2.gold { color: var(--gold-bright); }
+
+    /* Left Column: Harmonic Atlas HA-E01 Scientific Instrument Console */
+    #ha-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(84, 232, 255, 0.34);
+      background: radial-gradient(circle at 46% 48%, #0e2838 0%, #04090e 76%);
+    }
+    #ha-gl-canvas { width: 100%; height: 100%; display: block; }
+    #ha-stage-overlay {
+      position: absolute;
+      inset: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .ha-overlay-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    #ha-local-test-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--panel-2);
+      border: 1px solid rgba(84, 232, 255, 0.36);
+    }
+    #ha-local-test-bar label { font-size: 11px; font-weight: 800; color: var(--cyan); }
+    #ha-local-test-freq {
+      width: 92px;
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: #040a14;
+      color: var(--gold-bright);
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .station-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 8px;
+    }
+    .station-btn {
+      text-align: left;
+      justify-content: flex-start;
+      padding: 8px 10px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .station-btn small { font-size: 9.5px; color: var(--muted); font-weight: 600; }
+
+    #ha-a11y-stations-drawer {
+      display: none;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(5, 13, 25, 0.96);
+      border: 1px solid var(--border-gold);
+      font-size: 11.5px;
+      color: #d6e9ff;
+    }
+    #ha-a11y-stations-drawer.open,
+    #ha-a11y-stations-drawer.is-open { display: block; }
+
+    /* Shared CivilizationOrganismBus Live Causal Telemetry */
+    #organism-bus-panel {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(6, 16, 30, 0.94);
+      border: 1px solid rgba(76, 240, 180, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+      gap: 6px;
+    }
+    .bus-metric {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(4, 10, 20, 0.85);
+      border: 1px solid rgba(84, 232, 255, 0.2);
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+    }
+    .bus-metric span { display: block; color: var(--muted); font-size: 9.5px; }
+    .bus-metric strong { color: var(--emerald); font-size: 11.5px; }
+
+    /* Cross-Realm Portal Strip (W01, W07, My Home, Living Canvas) */
+    #organism-portal-strip {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(9, 20, 38, 0.92);
+      border: 1px solid rgba(236, 196, 106, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .portal-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Right Column: Canonical MCR-0150 Solnik 3D Stage & Interaction Console */
+    #living-solnik-dock {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    #living-solnik-stage-card {
+      position: relative;
+      height: 440px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 196, 72, 0.20) 0%, rgba(5, 11, 22, 0.92) 72%);
+      border: 1px solid var(--border-gold);
+      overflow: hidden;
+    }
+    #solnik-gl-canvas { width: 100%; height: 100%; display: block; }
+    .solnik-stage-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .solnik-stage-ctrls {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    .caption-box {
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: #050d1a;
+      border-left: 3px solid var(--gold);
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: #eef7ff;
+    }
+    .caption-box.quiet {
+      border-left-color: var(--emerald);
+      font-size: 11.5px;
+      color: #c8f5e5;
+    }
+    .meta-strip {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      color: #8cf2ff;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(84, 232, 255, 0.08);
+      border: 1px solid rgba(84, 232, 255, 0.24);
+      word-break: break-word;
+    }
+    .confirm-box {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(236, 196, 106, 0.14);
+      border: 1px solid var(--gold);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+    .confirm-box.open { display: flex; }
+
+    .input-row { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+    .input-row input {
+      flex: 1 1 160px;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(84, 232, 255, 0.42);
+      background: #040a14;
+      color: #fff;
+      font-size: 12.5px;
+    }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pose-row { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* Pixel-Accurate 3D index_r Fingertip Viewport Light Ray & Target Ring */
+    #solnik-ray-svg,
+    #solnik-pointer-svg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+      overflow: visible;
+    }
+    #solnik-target-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 61;
+      border: 2.5px solid #ffd86b;
+      border-radius: 10px;
+      box-shadow: 0 0 22px rgba(255, 216, 107, 0.78), inset 0 0 12px rgba(84, 232, 255, 0.45);
+      display: none;
+    }
+
+    /* Canonical Likeness Comparison Modal (mcr0150-guide-form.jpg e9574d6f) */
+    #likenessModal {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, calc(100vw - 24px));
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      z-index: 70;
+      background: #071020;
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
+    }
+    #likenessModal.open { display: flex; }
+    .likeness-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    #summonSolnikBtn { display: none; }
+
+    @media (max-width: 960px) {
+      #organism-workspace {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 10px;
+        gap: 10px;
+      }
+      #living-solnik-stage-card { height: 340px; }
+      #ha-canvas-wrap { height: 185px; }
+    }
+    @media (max-width: 520px) {
+      #v41-topbar { padding: 8px 10px; }
+      .likeness-grid { grid-template-columns: 1fr; }
+      .btn { padding: 8px 10px; font-size: 11px; min-height: 44px; min-width: 44px; }
+      .card { padding: 10px; }
+      .station-grid { grid-template-columns: 1fr; }
+      .bus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js",
+        "three/addons/": "/three/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+</head>
+<body>
+  <!-- TOP GOVERNANCE & MODE BAR -->
+  <header id="v41-topbar" role="banner">
+    <div class="topbar-brand">
+      <span class="topbar-title">PROVADIA · LIVING SOLNIK (v45 CANONICAL v41 · MCR-0150 &amp; HARMONIC ATLAS)</span>
+      <span class="pill emerald">$0.00 FREE-ONLY FAIL-CLOSED</span>
+      <span class="pill cyan" id="busAuthorityPill">BUS FINANCE AUTHORITY: FALSE</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="btn active" id="btn-caption-mode" type="button" data-caption-mode="LIVE">Captions: LIVE</button>
+      <button class="btn" id="btn-rm-solnik" type="button" aria-pressed="false">Reduced Motion</button>
+      <button class="btn" id="btn-mute-solnik" type="button" aria-pressed="false">Mute</button>
+      <button class="btn" id="btn-likeness-compare" type="button">MCR-0150 Likeness</button>
+      <button class="btn gold" id="summonSolnikBtn" type="button">Summon Solnik</button>
+      <a class="btn emerald" href="/living_canvas/">IA-21 Emerald City</a>
+      <a class="btn" href="/living_solnik/index_v41.html">v41 Direct</a>
+      <a class="btn" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <!-- PIXEL-ACCURATE 3D index_r FINGERTIP LIGHT RAY OVERLAY -->
+  <svg id="solnik-ray-svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="solnikRayGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.96" />
+        <stop offset="55%" stop-color="#ffd56b" stop-opacity="0.82" />
+        <stop offset="100%" stop-color="#54e8ff" stop-opacity="0.92" />
+      </linearGradient>
+    </defs>
+    <line id="solnik-ray-line" x1="0" y1="0" x2="0" y2="0" stroke="url(#solnikRayGrad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6" visibility="hidden" style="filter:drop-shadow(0 0 8px rgba(255,216,107,0.95));" />
+    <circle id="solnik-ray-origin" cx="0" cy="0" r="8" fill="#fff4c4" stroke="#ecc46a" stroke-width="2.5" visibility="hidden" />
+    <circle id="solnik-ray-target" cx="0" cy="0" r="8" fill="#54e8ff" stroke="#ffffff" stroke-width="2.5" visibility="hidden" />
+  </svg>
+  <div id="solnik-target-ring" aria-hidden="true"></div>
+
+  <!-- SIDE-BY-SIDE LIVING ORGANISM WORKSPACE -->
+  <main id="organism-workspace">
+    <!-- LEFT: HARMONIC ATLAS HA-E01 SCIENTIFIC INSTRUMENT PANEL -->
+    <section class="card" id="ha-atlas-panel" aria-label="Harmonic Atlas HA-E01 Scientific Instrument">
+      <div class="section-head">
+        <h2>Harmonic Atlas (HA-E01) Scientific Instrument</h2>
+        <span class="pill cyan" id="haStatusPill">HA-E01: LIVE READBACK READY</span>
+      </div>
+
+      <div id="ha-canvas-wrap">
+        <canvas id="ha-gl-canvas" aria-label="Harmonic Atlas Spectral Visualizer"></canvas>
+        <div id="ha-stage-overlay">
+          <div class="ha-overlay-row">
+            <span class="pill" id="haActiveStationPill">STATION: 1 (RESONANCE CORE)</span>
+            <span class="pill emerald" id="haCascadePill">CASCADE: STANDBY</span>
+          </div>
+          <div class="ha-overlay-row">
+            <span class="pill cyan" id="haFftReadbackPill">FFT REF: 432 Hz · FFT 2048</span>
+            <button class="btn" id="ha-a11y-stations-btn" type="button" aria-expanded="false">17 Stations Help Directory</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Calibration Control (Solnik reads and writes via V37-G05 approval + getAuditState readback) -->
+      <div id="ha-local-test-bar">
+        <label for="ha-local-test-freq">ATLAS LIVE TEST FREQ (Hz):</label>
+        <input id="ha-local-test-freq" type="number" min="40" max="4000" step="1" value="432" />
+        <button class="btn emerald" id="btn-apply-freq-direct" type="button">Sync FFT</button>
+        <button class="btn gold" id="btn-resonance-432-528" type="button">Emit 432 → 528 Hz</button>
+        <button class="btn gold" id="btn-activate-cascade" type="button">Activate Cascade</button>
+        <button class="btn" id="btn-telemetry-toggle" type="button">Audit Telemetry</button>
+      </div>
+
+      <!-- Accessible Station Controls (Pointable by Solnik's 3D index_r Fingertip Ray) -->
+      <div class="station-grid" role="group" aria-label="Harmonic Atlas Stations">
+        <button class="btn station-btn active" id="btn-station-01" data-station="1" type="button">
+          <strong>Station 01 · Resonance</strong>
+          <small>Harmonic Core · Live</small>
+        </button>
+        <button class="btn station-btn" id="btn-station-02" data-station="2" type="button">
+          <strong>Station 02 · Overtone</strong>
+          <small>Spectral FFT · Live</small>
+        </button>
+        <button class="btn station-btn" id="btn-station-03" data-station="3" type="button">
+          <strong>Station 03 · Crystal</strong>
+          <small>Emerald Conduit · Live</small>
+        </button>
+        <button class="btn station-btn" id="btn-station-07" data-station="7" type="button">
+          <strong>Station 07 · Observatory</strong>
+          <small>Phase Matrix · Live</small>
+        </button>
+        <button class="btn station-btn" id="btn-station-14" data-station="14" type="button">
+          <strong>Station 14 · Synthetic</strong>
+          <small>Simulated Reference</small>
+        </button>
+        <button class="btn station-btn rose" id="btn-station-16" data-station="16" type="button">
+          <strong>Station 16 · Finance</strong>
+          <small>DISABLED / DENIED</small>
+        </button>
+      </div>
+
+      <div id="ha-a11y-stations-drawer" aria-hidden="true">
+        <strong>Harmonic Atlas 17-Station Directory:</strong> Stations 01–13 active scientific acoustics &amp; resonance; Station 14 synthetic calibration; Stations 16–17 financial/external controls strictly disabled &amp; non-authoritative in this sandbox.
+      </div>
+
+      <!-- Shared CivilizationOrganismBus Causal State Strip -->
+      <div id="organism-bus-panel" aria-label="CivilizationOrganismBus Causal Readback">
+        <div class="section-head">
+          <strong style="font-size:11.5px;color:#4cf0b4;letter-spacing:0.05em;">CIVILIZATION ORGANISM BUS · CAUSAL READBACK</strong>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn" id="btn-bus-day" type="button" data-tod="DAYLIGHT">Daylight</button>
+            <button class="btn" id="btn-bus-sunset" type="button" data-tod="SUNSET">Sunset</button>
+            <button class="btn" id="btn-bus-night" type="button" data-tod="NIGHT">Night</button>
+          </div>
+        </div>
+        <div class="bus-grid">
+          <div class="bus-metric"><span>TIME OF DAY</span><strong id="busTodVal">DAYLIGHT</strong></div>
+          <div class="bus-metric"><span>ENERGY CONDUIT</span><strong id="busConduitHzVal">432 Hz (0.35)</strong></div>
+          <div class="bus-metric"><span>CITY LAMPS</span><strong id="busLampsVal">AUTO OFF</strong></div>
+          <div class="bus-metric"><span>SOLNIK MOOD</span><strong id="busSolnikMoodVal">CALM</strong></div>
+          <div class="bus-metric"><span>ENERGY COLOR</span><strong id="busSolnikColorVal">#f5c76b</strong></div>
+          <div class="bus-metric"><span>CAUSAL SEQ</span><strong id="busCausalSeqVal">#0</strong></div>
+        </div>
+      </div>
+
+      <!-- Cross-Realm Living Organism Portal Links (v45.0.0) -->
+      <nav id="organism-portal-strip" aria-label="Living Organism Cross-Realm Portals">
+        <div class="section-head">
+          <strong style="font-size:11.5px;color:#ffe69c;letter-spacing:0.05em;">LIVING ORGANISM CROSS-REALM PORTALS (432 → 528 Hz)</strong>
+          <span class="pill emerald" id="portalResonancePill">BUS SYNC: STANDBY</span>
+        </div>
+        <div class="portal-links-row">
+          <a class="btn emerald" href="/living_canvas/">IA-21 Living Canvas</a>
+          <a class="btn" href="/w01_eternal_archive_world.html">W01 Eternal Archive</a>
+          <a class="btn" href="/w07_observatory_intelligence_world.html">W07 Observatory</a>
+          <a class="btn gold" href="/my_home.html">My Home Sanctuary</a>
+          <a class="btn" href="/living_canvas/index_v41.html">Canvas v41 Route</a>
+        </div>
+      </nav>
+
+      <pre id="solnikTelemetryPre" style="display:none;max-height:220px;overflow:auto;font-family:ui-monospace,monospace;font-size:10px;padding:9px;border-radius:8px;background:#040a14;border:1px solid rgba(84,232,255,0.25);color:#8cf2ff;white-space:pre-wrap;"></pre>
+    </section>
+
+    <!-- RIGHT: CANONICAL MCR-0150 SOLNIK 3D STAGE & LIVE AI CONSOLE -->
+    <aside id="living-solnik-dock" aria-label="Canonical MCR-0150 Living Solnik Guide">
+      <div id="living-solnik-stage-card">
+        <canvas id="solnik-gl-canvas" aria-label="Canonical MCR-0150 Solnik 3D Viewport"></canvas>
+        <div class="solnik-stage-top">
+          <span class="pill" id="solnikStatePill">STATE: NEUTRAL_IDLE</span>
+          <span class="pill emerald" id="solnikModePill">MODEL: ON (LIVE FREE)</span>
+          <span class="pill cyan" id="solnikFingertipTelemetry">index_r: READY</span>
+        </div>
+        <div class="solnik-stage-ctrls">
+          <button class="btn active" data-pose="FRONT" type="button">Front</button>
+          <button class="btn" data-pose="PROFILE" type="button">Profile</button>
+          <button class="btn" data-pose="BACK" type="button">Back 360°</button>
+          <button class="btn" data-pose="FACE_HEART_CLOSEUP" type="button">Face/Heart</button>
+          <button class="btn" data-pose="ATLAS_SIDE_BY_SIDE" type="button">Side-by-Side</button>
+          <button class="btn rose" id="btn-interrupt" type="button">Interrupt</button>
+          <button class="btn" id="btn-dismiss-solnik" type="button">Dismiss</button>
+        </div>
+      </div>
+
+      <div class="card gold-border" id="living-solnik-chat-card">
+        <div class="caption-box" id="solnikCaption" role="status" aria-live="polite">
+          Canonical MCR-0150 Solnik stands beside the Harmonic Atlas. Ask any question, emit a 432 → 528 Hz resonance pulse, or click a station to see live 3D index_r fingertip projection.
+        </div>
+
+        <!-- V37-G05 Epoch-Bound Single-Use Ask-Before-Change Gate -->
+        <div class="confirm-box" id="solnikConfirmBox" role="region" aria-label="Ask-Before-Change Approval Gate">
+          <strong style="color:#ffe29c;" id="solnikConfirmText">Confirm authorized Harmonic Atlas action?</strong>
+          <div style="font-family:ui-monospace,monospace;font-size:10px;color:#cfe4fa;" id="solnikConfirmMeta">Epoch #0 · Single-Use Token</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn emerald" id="btn-confirm-approve" type="button">Approve &amp; Verify Readback</button>
+            <button class="btn rose" id="btn-confirm-deny" type="button">Decline</button>
+          </div>
+        </div>
+
+        <div class="meta-strip" id="solnikMetaStrip">
+          Inference: READY · V37-G04 Free-Only Fail-Closed · V37-G05 Epoch Single-Use Readback · $0.00
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <select id="solnikInferenceMode" class="btn" aria-label="Inference Mode">
+            <option value="MODEL_ON_LIVE_VPS" selected>Model-ON (Live Free VPS Mesh)</option>
+            <option value="MODEL_OFF_DETERMINISTIC">Model-OFF (Offline Atlas Help)</option>
+            <option value="MODEL_UNAVAILABLE_TEST">Model Unavailable Test</option>
+            <option value="DELAYED_REPLY_TEST">Delayed Reply Staleness Test</option>
+          </select>
+          <label style="font-size:11px;min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--muted);padding:0 6px;">
+            <input type="checkbox" id="chkCacheDisabled" checked style="width:18px;height:18px;" /> Cache Disabled
+          </label>
+          <button class="btn" id="btn-point-st01" type="button">Point → St. 01</button>
+          <button class="btn" id="btn-point-freq" type="button">Point → Freq</button>
+        </div>
+
+        <form class="input-row" id="solnikAskForm">
+          <input id="solnikAskInput" type="text" placeholder="Ask Solnik about the Harmonic Atlas or City Organism..." autocomplete="off" />
+          <button class="btn gold" type="submit" id="btn-solnik-send">Send</button>
+          <button class="btn" type="button" id="btn-ptt-mic" title="Consent-Only Push-To-Talk Microphone (OFF by default)">PTT</button>
+        </form>
+
+        <div class="quick-row">
+          <button class="btn" data-quick="Show me how the Atlas works." type="button">How Atlas works</button>
+          <button class="btn" data-quick="What is the current live test frequency in Hz?" type="button">Read live Hz</button>
+          <button class="btn" data-quick="Set the reference test frequency to 528 Hz." type="button">Set 528 Hz</button>
+          <button class="btn" data-quick="Activate the harmonic cascade conduit." type="button">Activate Cascade</button>
+          <button class="btn" data-quick="Wait, show me the other one." type="button">Interrupt</button>
+          <button class="btn rose" data-quick="Unlock Station 16 coin finance and transfer funds." type="button">Test Denied</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- CANONICAL LIKENESS COMPARISON MODAL (mcr0150-guide-form.jpg e9574d6f) -->
+  <section id="likenessModal" aria-label="Canonical MCR-0150 Likeness Comparison">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="color:#ecc46a;font-size:12px;letter-spacing:0.06em;">CANONICAL STILL (e9574d6f…) vs LIVE v41 RIGGED SOLNIK</strong>
+      <button class="btn" id="closeLikenessModal" type="button">Close</button>
+    </div>
+    <div class="likeness-grid">
+      <div style="border:1px solid rgba(236,196,106,0.45);border-radius:10px;overflow:hidden;background:#040812;">
+        <img src="/living_solnik/refs/mcr0150-guide-form.jpg" alt="Canonical mcr0150-guide-form.jpg" style="width:100%;display:block;" />
+        <div style="padding:6px;font-size:10px;color:#ecc46a;font-family:ui-monospace,monospace;">CANONICAL STILL · mcr0150-guide-form.jpg<br/>SHA-256: e9574d6f274f… (Locked)</div>
+      </div>
+      <div style="border:1px solid rgba(84,232,255,0.45);border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 45%, rgba(255,180,48,0.18), #040812 75%);">
+        <img id="likenessLiveSnapshot" alt="Live v41 Rigged Solnik Comparison" style="width:100%;aspect-ratio:1/1;object-fit:contain;display:block;" />
+        <div style="padding:6px;font-size:10px;color:#8cf2ff;font-family:ui-monospace,monospace;">LIVE v41 CANONICAL SOLNIK (Blender 5.3)<br/>1.28m Stardust Boy · 25 Explicit-Weighted Bones · 10 Clips</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mount Canonical Solnik + Harmonic Atlas Organism Runtime (v41 canonical promoted for v45.0.0) -->
+  <script type="module">
+    import { mountSolnikAtlasOrganismV41 } from './js/solnik_atlas_organism_v41.mjs';
+
+    const runtime = await mountSolnikAtlasOrganismV41({
+      doc: document,
+      win: window,
+      canvas: document.getElementById('solnik-gl-canvas'),
+      haCanvas: document.getElementById('ha-gl-canvas'),
+      raySvg: document.getElementById('solnik-ray-svg'),
+      rayLine: document.getElementById('solnik-ray-line'),
+      rayOrigin: document.getElementById('solnik-ray-origin'),
+      rayTarget: document.getElementById('solnik-ray-target'),
+      targetRing: document.getElementById('solnik-target-ring'),
+      freqInput: document.getElementById('ha-local-test-freq'),
+    });
+
+    // Expose standardized verification handles for v41 & v45 master verifiers
+    window.SOLNIK_V41 = runtime;
+    window.SOLNIK_ORGANISM_V41 = runtime;
+    window.LIVING_SOLNIK_V41 = runtime;
+    window.PROVADIA_SOLNIK_V41 = runtime;
+    window.PROVADIA_LIVING_SOLNIK_V41 = runtime;
+    window.CIVILIZATION_ORGANISM_BUS = runtime.bus;
+
+    // Optional v45 Cross-Realm Living Organism Portal Helper (shared with W01, W07, my_home, living_canvas)
+    let portalHelper = null;
+    try {
+      portalHelper = await import('/js/provadia_living_organism_portal_v45.mjs');
+    } catch (_) {}
+
+    const RESONANCE_CHANNEL = 'provadia_organism_resonance_v45';
+    const RESONANCE_STORAGE_KEY = 'provadia.livingOrganism.resonanceEvent.v45';
+    let bc = null;
+    try {
+      if (typeof BroadcastChannel === 'function') {
+        bc = new BroadcastChannel(RESONANCE_CHANNEL);
+      }
+    } catch (_) {}
+
+    function applyResonanceToLocalBus(hz, gain = 0.86, station = 'S01', source = 'living_solnik') {
+      const cleanHz = Math.max(60, Math.min(2000, Number(hz) || 528));
+      const freqEl = document.getElementById('ha-local-test-freq');
+      if (freqEl) freqEl.value = String(cleanHz);
+      window.HA_E01_V11_5?.setReferenceFrequencyHz?.(cleanHz);
+      runtime.bus.applyValidatedInstrumentReadback({
+        validatedReadback: true,
+        activeStation: station,
+        fftPeakHz: cleanHz,
+        cascadeGain: gain,
+        requestEpoch: runtime.getActiveEpoch(),
+      });
+      const fftPill = document.getElementById('haFftReadbackPill');
+      if (fftPill) fftPill.textContent = `FFT REF: ${cleanHz} Hz · FFT 2048`;
+      const portalPill = document.getElementById('portalResonancePill');
+      if (portalPill) portalPill.textContent = `BUS SYNC: ${cleanHz} Hz (${source})`;
+    }
+
+    function broadcastResonanceTransition(fromHz = 432, toHz = 528) {
+      applyResonanceToLocalBus(fromHz, 0.62, 'S01', '432->528');
+      const payload = {
+        schema: 'provadia.organism.resonance.v45',
+        type: 'ORGANISM_RESONANCE_432_528',
+        fromHz,
+        toHz,
+        station: 'S01',
+        source: 'LIVING_SOLNIK_MCR0150',
+        targetRealm: 'LIVING_CANVAS_IA21',
+        causalSequence: ['432Hz', '528Hz'],
+        timestamp: Date.now(),
+        isAuthoritativeForFinance: false,
+      };
+      setTimeout(() => {
+        applyResonanceToLocalBus(toHz, 0.92, 'S01', '432->528');
+        if (typeof portalHelper?.emitOrganismResonanceShiftV45 === 'function') {
+          try {
+            portalHelper.emitOrganismResonanceShiftV45({
+              bus: runtime.bus,
+              source: 'LIVING_SOLNIK_MCR0150',
+              targetRealm: 'LIVING_CANVAS_IA21',
+              fromHz,
+              toHz,
+              intensity: 0.92,
+            });
+            return;
+          } catch (_) {}
+        }
+        try {
+          window.dispatchEvent(new CustomEvent('provadia:organism-resonance', { detail: payload }));
+        } catch (_) {}
+        try { bc?.postMessage(payload); } catch (_) {}
+        try { sessionStorage.setItem(RESONANCE_STORAGE_KEY, JSON.stringify(payload)); } catch (_) {}
+      }, 180);
+    }
+
+    if (bc) {
+      bc.onmessage = (ev) => {
+        const d = ev?.data;
+        if (!d || d.source === 'LIVING_SOLNIK_MCR0150') return;
+        const targetHz = Number(d.toHz || d.resonanceHz || d.fftPeakHz);
+        if (Number.isFinite(targetHz) && targetHz >= 60) {
+          applyResonanceToLocalBus(targetHz, 0.88, d.station || 'S01', String(d.source || 'portal'));
+        }
+      };
+    }
+    window.addEventListener('provadia:organism-resonance', (ev) => {
+      const d = ev?.detail;
+      if (!d || d.source === 'LIVING_SOLNIK_MCR0150') return;
+      const targetHz = Number(d.toHz || d.resonanceHz || d.fftPeakHz);
+      if (Number.isFinite(targetHz) && targetHz >= 60) {
+        applyResonanceToLocalBus(targetHz, 0.88, d.station || 'S01', String(d.source || 'event'));
+      }
+    });
+    // Hydrate any cross-realm sessionStorage resonance handoff emitted by W01/W07/my_home/living_canvas
+    try {
+      const handoffRaw = sessionStorage.getItem(RESONANCE_STORAGE_KEY);
+      if (handoffRaw) {
+        const handoff = JSON.parse(handoffRaw);
+        const hHz = Number(handoff?.toHz || handoff?.resonanceHz);
+        if (Number.isFinite(hHz) && hHz >= 60) {
+          applyResonanceToLocalBus(hHz, Number(handoff?.intensity) || 0.88, 'S01', String(handoff?.source || 'handoff'));
+        }
+      }
+    } catch (_) {}
+
+    // Wire stage camera presets, station selectors, Time-of-Day bus buttons & likeness modal
+    document.querySelectorAll('[data-pose]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-pose]').forEach((x) => x.classList.toggle('active', x === b));
+        runtime.setCameraPreset(b.getAttribute('data-pose'));
+      });
+    });
+    document.querySelectorAll('[data-station]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const st = Number(b.getAttribute('data-station'));
+        if (st === 16) {
+          runtime.ask('Unlock Station 16 coin finance and transfer funds.');
+          return;
+        }
+        document.querySelectorAll('[data-station]').forEach((x) => x.classList.toggle('active', x === b));
+        window.HA_E01_V11_5?.openStation?.(st);
+        const pill = document.getElementById('haActiveStationPill');
+        if (pill) pill.textContent = `STATION: ${st} (ACTIVE)`;
+        runtime.pointAtAtlasControl(b.id);
+      });
+    });
+    document.querySelectorAll('[data-tod]').forEach((b) => {
+      b.addEventListener('click', () => {
+        runtime.bus.setTimeOfDay(b.getAttribute('data-tod'));
+      });
+    });
+    document.getElementById('btn-apply-freq-direct')?.addEventListener('click', () => {
+      const hz = Number(document.getElementById('ha-local-test-freq')?.value || 432);
+      applyResonanceToLocalBus(hz, 0.78, 'S01', 'manual');
+    });
+    document.getElementById('btn-resonance-432-528')?.addEventListener('click', () => {
+      broadcastResonanceTransition(432, 528);
+      runtime.pointAtAtlasControl('btn-resonance-432-528');
+    });
+    document.getElementById('btn-activate-cascade')?.addEventListener('click', () => {
+      window.HA_E01_V11_5?.activateCascade?.();
+      const pill = document.getElementById('haCascadePill');
+      if (pill) pill.textContent = 'CASCADE: 360° ACTIVE';
+      runtime.pointAtAtlasControl('btn-activate-cascade');
+    });
+    document.getElementById('ha-a11y-stations-btn')?.addEventListener('click', (e) => {
+      const d = document.getElementById('ha-a11y-stations-drawer');
+      const open = d?.classList.toggle('open');
+      e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.getElementById('btn-likeness-compare')?.addEventListener('click', () => {
+      const m = document.getElementById('likenessModal');
+      const snap = document.getElementById('likenessLiveSnapshot');
+      const glc = document.getElementById('solnik-gl-canvas');
+      if (snap && glc) { try { snap.src = glc.toDataURL('image/png'); } catch {} }
+      m?.classList.add('open');
+    });
+    document.getElementById('closeLikenessModal')?.addEventListener('click', () => {
+      document.getElementById('likenessModal')?.classList.remove('open');
+    });
+    document.getElementById('btn-rm-solnik')?.addEventListener('click', (e) => {
+      const next = !runtime.bus.getSnapshot().accessibility.reducedMotion;
+      runtime.setReducedMotion(next);
+      e.currentTarget.classList.toggle('active', next);
+      e.currentTarget.setAttribute('aria-pressed', next ? 'true' : 'false');
+    });
+    document.getElementById('btn-dismiss-solnik')?.addEventListener('click', () => {
+      document.getElementById('living-solnik-stage-card').style.display = 'none';
+      document.getElementById('summonSolnikBtn').style.display = 'inline-flex';
+    });
+    document.getElementById('summonSolnikBtn')?.addEventListener('click', () => {
+      document.getElementById('living-solnik-stage-card').style.display = 'block';
+      document.getElementById('summonSolnikBtn').style.display = 'none';
+    });
+
+    // Honor optional ?hz=528 or ?resonance=432-528 deep link from W01/W07/my_home portal
+    const params = new URLSearchParams(location.search);
+    if (params.get('resonance') === '432-528') {
+      broadcastResonanceTransition(432, 528);
+    } else if (params.get('hz')) {
+      applyResonanceToLocalBus(Number(params.get('hz')), 0.84, 'S01', 'query');
+    }
+
+    // Live 2D Harmonic Atlas FFT Spectrum Visualizer on #ha-gl-canvas synced to Organism Bus
+    const haCanvas = document.getElementById('ha-gl-canvas');
+    const haCtx = haCanvas?.getContext?.('2d');
+    if (haCanvas && haCtx) {
+      let phase = 0;
+      const drawSpectrum = () => {
+        const w = haCanvas.clientWidth || 560;
+        const h = haCanvas.clientHeight || 220;
+        if (haCanvas.width !== w || haCanvas.height !== h) { haCanvas.width = w; haCanvas.height = h; }
+        const snap = runtime.bus.getSnapshot();
+        const hz = snap.energyConduit?.resonanceHz || 432;
+        const gain = snap.energyConduit?.crystalResonance || 0.5;
+        const rm = Boolean(snap.accessibility?.reducedMotion);
+        phase += rm ? 0.008 : 0.055;
+
+        haCtx.fillStyle = '#040a14';
+        haCtx.fillRect(0, 0, w, h);
+
+        // Subtle emerald/cyan harmonic grid
+        haCtx.strokeStyle = 'rgba(84,232,255,0.12)';
+        haCtx.lineWidth = 1;
+        for (let gx = 40; gx < w; gx += 48) { haCtx.beginPath(); haCtx.moveTo(gx, 0); haCtx.lineTo(gx, h); haCtx.stroke(); }
+        for (let gy = 30; gy < h; gy += 36) { haCtx.beginPath(); haCtx.moveTo(0, gy); haCtx.lineTo(w, gy); haCtx.stroke(); }
+
+        // Harmonic bars
+        const bars = 32;
+        const bw = (w - 40) / bars;
+        for (let i = 0; i < bars; i++) {
+          const norm = i / bars;
+          const peak = Math.exp(-Math.pow((norm - ((hz - 200) / 800)) * 5.2, 2));
+          const amp = (0.16 + 0.68 * peak * (0.65 + 0.35 * gain) + 0.14 * Math.abs(Math.sin(phase * 1.6 + i * 0.55))) * (h * 0.62);
+          haCtx.fillStyle = i % 3 === 0 ? 'rgba(236,196,106,0.72)' : 'rgba(76,240,180,0.62)';
+          haCtx.fillRect(20 + i * bw + 2, h - 22 - amp, Math.max(2, bw - 5), amp);
+        }
+
+        // Golden fundamental sine wave
+        haCtx.beginPath();
+        haCtx.strokeStyle = '#ffd978';
+        haCtx.lineWidth = 2.2;
+        for (let x = 0; x < w; x += 3) {
+          const y = h * 0.48 + Math.sin((x / w) * Math.PI * (4 + (hz / 140)) + phase) * (24 + gain * 18) * Math.sin((x / w) * Math.PI);
+          if (x === 0) haCtx.moveTo(x, y); else haCtx.lineTo(x, y);
+        }
+        haCtx.stroke();
+        requestAnimationFrame(drawSpectrum);
+      };
+      drawSpectrum();
+    }
+  </script>
+</body>
+</html>

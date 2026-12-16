@@ -129,6 +129,55 @@ export function createRpgVideoGatedController(options = {}) {
     listeners: new Set(),
   };
 
+  function getGlobalTrackRegistry() {
+    if (typeof globalThis !== 'undefined') {
+      if (!(globalThis.__PROVADIA_COMMS_TRACKS__ instanceof Set)) {
+        globalThis.__PROVADIA_COMMS_TRACKS__ = new Set();
+      }
+      return globalThis.__PROVADIA_COMMS_TRACKS__;
+    }
+    return new Set();
+  }
+
+  function syncActiveTracksCounter() {
+    const reg = getGlobalTrackRegistry();
+    for (const t of Array.from(reg)) {
+      if (!t || t.readyState === 'ended') reg.delete(t);
+    }
+    if (typeof globalThis !== 'undefined') {
+      globalThis.PROVADIA_COMMS_ACTIVE_TRACKS = reg.size;
+    }
+    return reg.size;
+  }
+
+  function registerStreamTracks(stream) {
+    if (!stream || typeof stream.getTracks !== 'function') return syncActiveTracksCounter();
+    const reg = getGlobalTrackRegistry();
+    stream.getTracks().forEach((t) => {
+      if (t && t.readyState !== 'ended') reg.add(t);
+    });
+    return syncActiveTracksCounter();
+  }
+
+  function stopAllLocalTracksNow() {
+    const reg = getGlobalTrackRegistry();
+    if (state.localStream && typeof state.localStream.getTracks === 'function') {
+      state.localStream.getTracks().forEach((t) => {
+        try { t.stop(); } catch (_) {}
+        reg.delete(t);
+      });
+    }
+    state.localStream = null;
+    state.cameraActive = false;
+    for (const t of Array.from(reg)) {
+      try { t.stop(); } catch (_) {}
+      reg.delete(t);
+    }
+    return syncActiveTracksCounter();
+  }
+
+  syncActiveTracksCounter();
+
   function emit() {
     const snap = getSnapshot();
     for (const fn of state.listeners) {
@@ -235,11 +284,14 @@ export function createRpgVideoGatedController(options = {}) {
           state.statusMessage = 'Live Video session authorized (HTTP 200). Toggle Camera ON when ready — camera stays in your hand.';
         } else {
           state.sessionAuthorized = false;
+          stopAllLocalTracksNow();
           state.statusMessage = out.message || out.error || `Video enable refused (HTTP ${res.status}).`;
         }
         emit();
         return out;
       } catch (e) {
+        state.sessionAuthorized = false;
+        stopAllLocalTracksNow();
         state.statusMessage = `Unable to reach /api/rpg/video/enable (${e?.message || 'network error'}).`;
         emit();
         return { ok: false, status: 0, error: 'NETWORK_ERROR' };
@@ -254,11 +306,7 @@ export function createRpgVideoGatedController(options = {}) {
   async function setCameraEnabled(enableFlag) {
     const wantOn = Boolean(enableFlag);
     if (!wantOn) {
-      if (state.localStream) {
-        state.localStream.getVideoTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
-        state.localStream = null;
-      }
-      state.cameraActive = false;
+      stopAllLocalTracksNow();
       state.statusMessage = 'Camera OFF (citizen toggle).';
       if (onCameraToggle) onCameraToggle(false, null);
       emit();
@@ -267,7 +315,10 @@ export function createRpgVideoGatedController(options = {}) {
 
     if (!state.sessionAuthorized) {
       const auth = await enableVideoSession({ age18Attested: state.age18Attested });
-      if (!auth.ok) return auth;
+      if (!auth.ok) {
+        stopAllLocalTracksNow();
+        return auth;
+      }
     }
 
     let stream = null;
@@ -282,7 +333,7 @@ export function createRpgVideoGatedController(options = {}) {
           audio: false,
         });
       } catch (err) {
-        state.cameraActive = false;
+        stopAllLocalTracksNow();
         state.statusMessage = `Camera permission unavailable (${err?.message || 'denied'}) — voice & text remain active.`;
         emit();
         return { ok: false, cameraActive: false, error: err?.message || 'CAMERA_UNAVAILABLE' };
@@ -290,6 +341,7 @@ export function createRpgVideoGatedController(options = {}) {
     }
 
     state.localStream = stream;
+    registerStreamTracks(stream);
     state.cameraActive = true;
     state.statusMessage = 'Camera ON (320x240 @ 15fps Cameo Medallion · zero server recording).';
     if (onCameraToggle) onCameraToggle(true, stream);
@@ -339,11 +391,7 @@ export function createRpgVideoGatedController(options = {}) {
   }
 
   function instantCutAll() {
-    if (state.localStream) {
-      state.localStream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
-      state.localStream = null;
-    }
-    state.cameraActive = false;
+    stopAllLocalTracksNow();
     state.micMuted = true;
     state.peers.clear();
     state.statusMessage = 'INSTANT-CUT ACTIVATED: Camera OFF, Mic MUTED, all video medallions severed immediately.';

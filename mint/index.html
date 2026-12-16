@@ -553,6 +553,7 @@
 /* v39-w02-mobile-header: prevent right-edge W02 title clipping on 320-430px phones */
 @media (max-width: 768px) { header.topbar, .topbar, header { flex-wrap: wrap !important; overflow-x: visible !important; } .brand, h1 { white-space: normal !important; overflow-wrap: anywhere !important; max-width: 100% !important; } }
 </style>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body data-gpu-tier="AUTO" data-purchase-enabled="true">
   <div class="wa03-viewport" data-purchase-enabled="true" data-world="WA03">
@@ -660,5 +661,9 @@
       console.error('[WA03] Boot error:', err);
     });
   </script>
+
+  <!-- PROVADIA v45.0.0 Targeted Surface Wiring -->
+  <script type="module" src="/js/provadia_hydration_and_lru_guard_v45.mjs"></script>
+  <script type="module" src="/js/provadia_chronicle_clues_v45.mjs"></script>
 </body>
 </html>

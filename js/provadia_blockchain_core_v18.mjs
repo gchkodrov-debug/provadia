@@ -341,6 +341,28 @@ export async function resolveLivePmusdAddress(rpcUrl = getActiveRpcUrl()) {
   return { address: null, available: false, source: 'PMUSD_UNAVAILABLE_NOT_REGISTERED_IN_FACTORY' };
 }
 
+export function readStepASingleFlightBadge() {
+  const map = {
+    IDLE: { label: 'Ready', tone: 'cyan' },
+    PREPARING_WALLET: { label: 'Handed to Wallet', tone: 'gold' },
+    SENT_TO_METAMASK: { label: 'Handed to Wallet', tone: 'gold' },
+    AWAITING_RECEIPT: { label: 'Pending on Chain 777111', tone: 'cyan' },
+    STATUS_UNKNOWN: { label: 'Pending on Chain 777111', tone: 'warn' },
+    REJECTED: { label: 'Rejected by User', tone: 'warn' },
+    CONFIRMED: { label: 'Confirmed on Chain 777111', tone: 'mint' },
+  };
+  try {
+    const raw = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('provadia_step_a_handoff_v1'))
+      || (typeof localStorage !== 'undefined' && localStorage.getItem('provadia_step_a_handoff_v1'));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const st = String(parsed?.status || 'IDLE').toUpperCase();
+      return { status: st, ...(map[st] || map.IDLE) };
+    }
+  } catch (_) {}
+  return { status: 'IDLE', ...map.IDLE };
+}
+
 export async function readDexPoolReserves(pmusdAddress, rpcUrl = getActiveRpcUrl()) {
   const prvAddr = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
   const dexAddr = '0x0B306BF915C4d645ff596e518fAf3F9669b97016';
@@ -559,25 +581,36 @@ export async function watchProvadiaToken(tokenAddress, symbol = 'PRV') {
   });
 }
 
-export async function readEvmBalances(address, pmusdAddress = CHAIN_777111.knownPmusdAddress, rpcUrl = getActiveRpcUrl()) {
+export async function readEvmBalances(address, pmusdAddress = null, rpcUrl = getActiveRpcUrl()) {
   if (!/^0x[a-fA-F0-9]{40}$/.test(String(address || ''))) return null;
   const prvAddr = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
+  const hasPmusd = /^0x[a-fA-F0-9]{40}$/.test(String(pmusdAddress || ''));
   const calls = [
     { method: 'eth_getBalance', params: [address, 'latest'] },
     { method: 'eth_call', params: [{ to: prvAddr, data: SEL.balanceOf + padAddr(address) }, 'latest'] },
-    { method: 'eth_call', params: [{ to: pmusdAddress, data: SEL.balanceOf + padAddr(address) }, 'latest'] },
   ];
-  const [natRes, prvRes, pmusdRes] = await rpcBatch(calls, rpcUrl);
-  const nativePrvWei = natRes?.result ? decodeWordBigInt(natRes.result, 0) : 0n;
-  const erc20PrvWei = prvRes?.result ? decodeWordBigInt(prvRes.result, 0) : 0n;
-  const pmusdWei = pmusdRes?.result ? decodeWordBigInt(pmusdRes.result, 0) : 0n;
+  if (hasPmusd) {
+    calls.push({ method: 'eth_call', params: [{ to: pmusdAddress, data: SEL.balanceOf + padAddr(address) }, 'latest'] });
+  }
+  const results = await rpcBatch(calls, rpcUrl);
+  const [natRes, prvRes, pmusdRes] = results;
+  const natOk = Boolean(natRes && !natRes.error && typeof natRes.result === 'string' && /^0x[0-9a-fA-F]+$/.test(natRes.result));
+  const prvOk = Boolean(prvRes && !prvRes.error && typeof prvRes.result === 'string' && /^0x[0-9a-fA-F]{64,}$/.test(prvRes.result));
+  const pmusdOk = Boolean(hasPmusd && pmusdRes && !pmusdRes.error && typeof pmusdRes.result === 'string' && /^0x[0-9a-fA-F]{64,}$/.test(pmusdRes.result));
+
+  const nativePrvWei = natOk ? decodeWordBigInt(natRes.result, 0) : null;
+  const erc20PrvWei = prvOk ? decodeWordBigInt(prvRes.result, 0) : null;
+  const pmusdWei = pmusdOk ? decodeWordBigInt(pmusdRes.result, 0) : null;
   return {
     nativePrvWei,
     erc20PrvWei,
     pmusdWei,
-    nativePrv: formatUnits(nativePrvWei, 18, 4),
-    erc20Prv: formatUnits(erc20PrvWei, 18, 4),
-    pmusd: formatUnits(pmusdWei, 18, 4),
+    nativeAvailable: natOk,
+    erc20Available: prvOk,
+    pmusdAvailable: pmusdOk,
+    nativePrv: natOk ? formatUnits(nativePrvWei, 18, 4) : 'UNAVAILABLE',
+    erc20Prv: prvOk ? formatUnits(erc20PrvWei, 18, 4) : 'UNAVAILABLE',
+    pmusd: pmusdOk ? formatUnits(pmusdWei, 18, 4) : (hasPmusd ? 'UNAVAILABLE' : 'UNAVAILABLE (Unregistered)'),
   };
 }
 

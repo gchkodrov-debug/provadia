@@ -1,0 +1,226 @@
+{
+  "ok": true,
+  "verdict": "ALL_HA_E01_V11_5_SUITES_PASS",
+  "product": "PROVADIA — HARMONIC ATLAS — HA-E01 v11.5.0-rc1",
+  "targetUrl": "https://brain.provadiacoin.com/ha-e01-retest-k7x2",
+  "mode": "REMOTE_URL",
+  "verifiedAtUtc": "2026-12-13T17:34:43.184Z",
+  "suitesPassed": 5,
+  "suitesTotal": 5,
+  "passedChecks": 33,
+  "totalChecks": 33,
+  "spendUsd": 0,
+  "suites": [
+    {
+      "id": "SUITE_1_ARTIFACTS_MANIFEST_AND_EXAM_032_AUDITS",
+      "pass": true,
+      "passedChecks": 11,
+      "totalChecks": 11,
+      "checks": [
+        {
+          "name": "served_index_html_http_200",
+          "pass": true,
+          "detail": "HTTP 200, 3583 bytes"
+        },
+        {
+          "name": "solnik_voice_button_present_in_served_html",
+          "pass": true,
+          "detail": "id=\"ha-solnik-voice-btn\" present"
+        },
+        {
+          "name": "zero_external_cdn_zero_secrets_zero_workstation_paths",
+          "pass": true,
+          "detail": "Checked CDN, secrets, and workstation paths in index.html"
+        },
+        {
+          "name": "exact_product_spelling_present",
+          "pass": true,
+          "detail": "Verified PROVADIA / HARMONIC ATLAS / HA-E01 spelling"
+        },
+        {
+          "name": "manifest_17_stations_count_exact",
+          "pass": true,
+          "detail": "stations.length=17"
+        },
+        {
+          "name": "manifest_part_1g_mock_disabled_fences_s16_s17",
+          "pass": true,
+          "detail": "S16=true, S17=true"
+        },
+        {
+          "name": "exam032_finding4_five_canonical_parts_lod0_lod1_parity",
+          "pass": true,
+          "detail": "LOD0 missing=[], LOD1 missing=[]"
+        },
+        {
+          "name": "exam032_finding5_three_physical_crown_support_pylons",
+          "pass": true,
+          "detail": "pylons found in LOD0 (40/3)"
+        },
+        {
+          "name": "underside_8_iris_blades_and_provadia_coin_meshes",
+          "pass": true,
+          "detail": "iris=24/8, coin=5/2"
+        },
+        {
+          "name": "exam032_finding6_soundscape_minus_19_5_lufs_audit",
+          "pass": true,
+          "detail": "measured=-19.5 LUFS (target -19.5 ± 0.3 LU)"
+        },
+        {
+          "name": "canonical_piper_solnik_voice_clip_served",
+          "pass": true,
+          "detail": "HTTP 200, 164780 bytes"
+        }
+      ]
+    },
+    {
+      "id": "SUITE_2_SCIENTIFIC_P1_P2_AND_OBSERVATORIES_P3_P4_NODE",
+      "pass": true,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "checks": [
+        {
+          "name": "p1_p2_module_loads_cleanly",
+          "pass": true,
+          "detail": "runSelfTests ok=true"
+        },
+        {
+          "name": "p2_dbfs_uncalibrated_honest_badge",
+          "pass": true,
+          "detail": "hasUncalibrated=true"
+        },
+        {
+          "name": "p2_thd_suppression_polyphonic_noise_silence",
+          "pass": true,
+          "detail": "hasThdGuard=true, selfTest=true"
+        },
+        {
+          "name": "p2_four_curve_memories_and_json_roundtrip",
+          "pass": true,
+          "detail": "memories=true, roundTrip=true"
+        },
+        {
+          "name": "p3_creative_12_families_11_palettes_16_presets",
+          "pass": true,
+          "detail": "families=12, palettes=11, presets=16"
+        },
+        {
+          "name": "p4_tonal_observatory_probabilistic_and_selftests",
+          "pass": true,
+          "detail": "P4 probabilistic chord/key + 12-pitch chromagram verified"
+        },
+        {
+          "name": "p5_studio_feasibility_doc_complete",
+          "pass": true,
+          "detail": "10985 bytes covering VST3/AU/CLAP/AAX/MIDI/OSC"
+        }
+      ]
+    },
+    {
+      "id": "SUITE_3_PART_1A_SOLNIK_UNIFIED_MIND_AND_VOICE",
+      "pass": true,
+      "passedChecks": 5,
+      "totalChecks": 5,
+      "checks": [
+        {
+          "name": "solnik_station13_all_9_qualified_providers",
+          "pass": true,
+          "detail": "All 9 qualified providers present"
+        },
+        {
+          "name": "solnik_offline_default_ram_only_key_and_piper_voice",
+          "pass": true,
+          "detail": "Offline default, canonical Piper voice clips, zero secrets"
+        },
+        {
+          "name": "solnik_empty_question_helpful_prompt",
+          "pass": true,
+          "detail": "Ask me a question — for example: \"What does HA-E01 do?\", \"Why does the dominant "
+        },
+        {
+          "name": "solnik_live_telemetry_grounded_answer",
+          "pass": true,
+          "detail": "Fundamental is harmonic structure (the lowest root whose integer multiples explain the ser"
+        },
+        {
+          "name": "solnik_honest_unknown_question_handling",
+          "pass": true,
+          "detail": "That question is outside what I can verify truthfully from inside HA-E01 offline — I will "
+        }
+      ]
+    },
+    {
+      "id": "SUITE_4_PART_1D_SPACESHIP_LAW_AND_17_STATIONS_DESKTOP",
+      "pass": true,
+      "passedChecks": 7,
+      "totalChecks": 7,
+      "checks": [
+        {
+          "name": "desktop_non_black_webgl_canvas_and_zero_broken_glyphs",
+          "pass": true,
+          "detail": "{\"brokenGlyphs\":[],\"canvasCount\":1,\"nonBlack\":true,\"avgLuma\":13.56}"
+        },
+        {
+          "name": "part_1d_dormant_sealed_activate_and_voice_btn_in_dom",
+          "pass": true,
+          "detail": "hasActivate=true, voiceBtn=true, visibleBtns=4"
+        },
+        {
+          "name": "exam032_finding1_cinema_live_fov_continuity",
+          "pass": true,
+          "detail": "{\"ok\":true,\"fovLive\":25.36077,\"fovCin\":25.36077}"
+        },
+        {
+          "name": "part_1d_all_17_primary_stations_open_and_close",
+          "pass": true,
+          "detail": "opened=17/17"
+        },
+        {
+          "name": "station_16_underside_coin_disabled_mock_and_station_17_mock",
+          "pass": true,
+          "detail": "s16Fence=true, s17Fence=true"
+        },
+        {
+          "name": "browser_solnik_live_ask_and_sound_event_log",
+          "pass": true,
+          "detail": "solnikAnswered=true, audioEvents=0, fps=48.4"
+        },
+        {
+          "name": "desktop_zero_page_console_404_errors",
+          "pass": true,
+          "detail": "pageErrors=0, consoleErrors=0, http404s=0"
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "http404s": []
+    },
+    {
+      "id": "SUITE_5_EXAM_032_MOBILE_FRAMING_AND_ZERO_CROP",
+      "pass": true,
+      "passedChecks": 3,
+      "totalChecks": 3,
+      "checks": [
+        {
+          "name": "mobile_390x844_non_black_canvas_zero_broken_glyphs",
+          "pass": true,
+          "detail": "{\"brokenGlyphs\":[],\"canvasCount\":1,\"nonBlack\":true,\"avgLuma\":8.75}"
+        },
+        {
+          "name": "exam032_finding2_mobile_zero_horizontal_overflow_zero_cropped_activate",
+          "pass": true,
+          "detail": "{\"overflowX\":0,\"actBoxOk\":true,\"actRect\":{\"left\":154,\"right\":236,\"top\":678,\"bottom\":760},\"innerWidth\":390,\"innerHeight\":844}"
+        },
+        {
+          "name": "mobile_zero_page_console_404_errors",
+          "pass": true,
+          "detail": "pageErrors=0, consoleErrors=0, http404s=0"
+        }
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "http404s": []
+    }
+  ]
+}

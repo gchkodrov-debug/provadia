@@ -1,0 +1,167 @@
+/* PROVADIA v45.0.0 — Global Mobile Responsive & >=44x44px Touch Target Stylesheet */
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  /* Guarantee >=44x44px touch targets for every visible mobile control without breaking layout */
+  button,
+  [role="button"],
+  a[href],
+  [data-room],
+  [data-station] {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  a[href],
+  [role="button"],
+  [data-room],
+  [data-station] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Force wrapping on horizontal bars, HUDs, navbars, action strips, and toolbars */
+  header,
+  nav,
+  [class*="nav"],
+  [class*="bar"],
+  [class*="hud"],
+  [class*="toolbar"],
+  [class*="row"],
+  [class*="actions"],
+  [class*="controls"],
+  [class*="tabs"],
+  [class*="links"],
+  [class*="pills"],
+  [class*="dock"],
+  [class*="strip"],
+  [class*="buttons"],
+  [class*="btns"],
+  .holo-head-btns,
+  .holo-head-top,
+  .coin-brand,
+  [class*="header"],
+  [class*="menu"],
+  [class*="chips"],
+  .solnik-chips,
+  .solnik-row,
+  [id*="nav"],
+  [id*="hud"],
+  [id*="toolbar"],
+  [id*="controls"],
+  [id*="dock"] {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: visible !important;
+  }
+
+  /* Clamp containers and fixed overlays so child buttons cannot spill off-screen at 320px */
+  main,
+  section,
+  article,
+  aside,
+  form,
+  [class*="card"],
+  [class*="panel"],
+  [class*="wrap"],
+  [class*="shell"],
+  [class*="grid"] {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  [class*="fixed"],
+  .hud,
+  #hud,
+  #controls,
+  #topbar,
+  #toolbar,
+  #top-bar,
+  .top-bar,
+  .topbar {
+    left: 6px !important;
+    right: 6px !important;
+    width: auto !important;
+    max-width: calc(100vw - 12px) !important;
+    transform: none !important;
+  }
+
+  .holo-card {
+    left: 6px !important;
+    right: 6px !important;
+    width: calc(100vw - 12px) !important;
+    max-width: calc(100vw - 12px) !important;
+  }
+
+  .holo-head-btns {
+    flex-shrink: 1 !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .board-panel.is-collapsed,
+  [class*="is-collapsed"] {
+    display: none !important;
+  }
+  .board-panel:not(.is-collapsed) {
+    left: 6px !important;
+    right: 6px !important;
+    width: calc(100vw - 12px) !important;
+    max-width: calc(100vw - 12px) !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    height: auto !important;
+    max-height: 46vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    transform: none !important;
+  }
+  #boardPanel *,
+  .board-panel *,
+  .exchange-trigger-box,
+  .feed-list {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+  }
+  #btnSyncBoard,
+  .board-panel button,
+  button {
+    min-width: 44px !important;
+    flex-shrink: 0;
+  }
+  .pair-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  code, pre {
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Keep HA-E01 canonical Solnik button cleanly inside bottom-right of 320px viewport */
+  #ha-solnik-voice-btn {
+    left: auto !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    width: auto !important;
+    height: auto !important;
+  }
+}

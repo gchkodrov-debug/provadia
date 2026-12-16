@@ -197,6 +197,69 @@ export const PROVADIA_SCREENS_V18 = Object.freeze([
     tier: 'CITIZEN',
     group: 'CITIZEN',
   },
+  {
+    id: 'w02_living_die',
+    shortLabel: 'W02 Living Die',
+    title: 'World 02 · Living Mint & The Hollow Die',
+    holds: '29/29 Complete World Route · #017 Tarek Vance · #025 Caelum Sovereign · Living Tool',
+    href: '/w02_living_die_world.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'w15_cinema',
+    shortLabel: 'W15 Cinema',
+    title: 'World 15 · Grand Sky-Amphitheater & Premiere Atrium',
+    holds: 'Premiere Screen · Playable Shorts · Episode 1 Countdown · Creator Hologram Slots · Chronicle Stele',
+    href: '/w15_cinema_world.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'ep01_threshold_arch',
+    shortLabel: 'EP01 The Arch',
+    title: 'Episode 1 · The Threshold Arch & Ivo v44',
+    holds: 'Playable Street Corner · Ivo v44 AI Cyborg · Dry-Way Magic · Tag 419 Chronicle Clue',
+    href: '/the_arch/',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'ep02_animated_kingdom',
+    shortLabel: 'EP02 Kingdom',
+    title: 'Episode 2 · Enchanted Animated Fairy-Tale Kingdom',
+    holds: 'Cel-Shaded Origami Castles · Luminous Ink-Scroll Bridges · Host #102 Lyra Inkweaver',
+    href: '/ep02_animated_kingdom.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'ep03_cosmic_nebula',
+    shortLabel: 'EP03 Nebula',
+    title: 'Episode 3 · Cosmic Clockwork & Deep-Space Dimension',
+    holds: 'Mirror-Mandala Portals · Brass Astrolabe Rings · Harmonic Star-Bridges · Host #044 Astraea Chronos',
+    href: '/ep03_cosmic_nebula.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'ep04_ancient_origins',
+    shortLabel: 'EP04 Origins',
+    title: 'Episode 4 · 4600 BC Prehistoric Provadia-Solnitsata & Jade Dynasty',
+    holds: 'Salt-Crystal Temple Mounds · Varna Gold Sun-Altars · Jade Seismoscope · #066 & #069',
+    href: '/ep04_ancient_origins.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
+  {
+    id: 'ep05_sky_megacity',
+    shortLabel: 'EP05 Megacity',
+    title: 'Episode 5 · Alien Mother-of-Pearl Sky-Island Megacity (Islands 30-59)',
+    holds: 'Bioluminescent Sky Islands · Levitating Brine Waterfalls · Sky-Dock Beacons · #230 Aetherion',
+    href: '/ep05_sky_megacity.html',
+    tier: 'CITIZEN',
+    group: 'CITIZEN',
+  },
   // --- BUILDER / INFRASTRUCTURE (Clearly separated from Citizen Destinations) ---
   {
     id: 'living_map',
@@ -310,6 +373,13 @@ export function detectCurrentScreen(pathname = null) {
   if (path.includes('w13_social_universe')) return find('w13');
   if (path.includes('eye_of_eternity')) return find('eye');
   if (path.includes('/ha_e01') || path.includes('harmonic_atlas')) return find('ha_e01');
+  if (path.includes('w02_living_die_world')) return find('w02_living_die');
+  if (path.includes('w15_cinema_world')) return find('w15_cinema');
+  if (path.includes('/the_arch') || path.includes('ep01_threshold_arch')) return find('ep01_threshold_arch');
+  if (path.includes('ep02_animated_kingdom')) return find('ep02_animated_kingdom');
+  if (path.includes('ep03_cosmic_nebula')) return find('ep03_cosmic_nebula');
+  if (path.includes('ep04_ancient_origins')) return find('ep04_ancient_origins');
+  if (path.includes('ep05_sky_megacity')) return find('ep05_sky_megacity');
   if (path.includes('globe_film')) return find('globe_film');
   if (path.includes('w29_sovereign_shield_world')) return find('w29_shield');
   if (path.includes('w21_blockchain_world')) return find('w21_ledger');

@@ -455,6 +455,7 @@
       .rc-medallion-ring { max-width: 210px; }
     }
   </style>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body data-video-enabled="true">
   <div id="provadia-screens-nav-root"></div>
@@ -1086,13 +1087,6 @@
       } catch (_) {}
     }
 
-    function classifyMediaSourceV39(track) {
-      if (!track) return 'NO_MEDIA_TRACK';
-      const lbl = String(track.label || '');
-      if (/fake|synthetic|dummy|canvas|generator/i.test(lbl)) return 'BROWSER_GENERATED_SYNTHETIC_MEDIA';
-      return lbl ? 'REAL_DEVICE_MEDIA' : 'UNLABELED_MEDIA_TRACK';
-    }
-    window.PROVADIA_COMMS_HONESTY_V39 = { classifyMediaSourceV39, physicalHandsetVerified: false, notice: 'Browser/headless checks classify media track source & ICE candidate pair type explicitly; physical handset capture requires real phone test.' };
     async function getPeerStats() {
       const summary = {
         connectedPeers: 0,

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <title>PROVADIA v43 — Cinema Stage: Matched v42 vs v43 Comparison &amp; Nora Threshold Compositing Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #070b13; font-family: "Segoe UI", system-ui, sans-serif; }
+    #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+    #slate-top {
+      position: fixed; top: 18px; left: 24px; z-index: 10;
+      padding: 6px 12px; border-radius: 6px;
+      background: rgba(8, 13, 24, 0.78);
+      border: 1px solid rgba(240, 194, 107, 0.45);
+      color: #ffe9bc; font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+      display: none;
+    }
+    #subtitle-bar {
+      position: fixed; bottom: 34px; left: 50%; transform: translateX(-50%); z-index: 10;
+      padding: 8px 18px; border-radius: 8px;
+      background: rgba(7, 11, 20, 0.78);
+      color: #f5f8ff; font-size: 19px; font-weight: 500;
+      text-align: center; white-space: nowrap;
+      display: none;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js",
+        "three/addons/": "/three/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="slate-top">COMPOSITING TEST — LIVE-ACTION HUMAN STAND-IN PLATE (AWAITING NORA CAMERA FOOTAGE) · IVO v43 PBR (GLOW OFF)</div>
+  <div id="subtitle-bar"></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import {
+      createIvoFacialActingAndMagicController,
+      IVO_MORPH_TARGET_NAMES,
+    } from './js/ivo_facial_acting_and_magic_fsm_v43.mjs';
+
+    const stageEl = document.getElementById('stage');
+    const slateTop = document.getElementById('slate-top');
+    const subtitleBar = document.getElementById('subtitle-bar');
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    stageEl.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0c1526);
+    scene.fog = new THREE.FogExp2(0x0e182c, 0.020);
+
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 120);
+
+    // IDENTICAL Lighting Rig shared across v42 comparison, v43 comparison, and Threshold Film!
+    const hemi = new THREE.HemisphereLight(0x8bb6ec, 0x261f18, 0.78);
+    scene.add(hemi);
+
+    const moon = new THREE.DirectionalLight(0xa3c6f5, 1.30);
+    moon.position.set(-8, 15, 9);
+    moon.castShadow = true;
+    moon.shadow.mapSize.set(2048, 2048);
+    moon.shadow.bias = -0.0004;
+    scene.add(moon);
+
+    // Warm Aged-Brass Corner Lantern at (4.15, 2.95, 2.85) casting warm golden light & shadows onto worn stone wall, ground, Ivo & Nora!
+    const brassLight = new THREE.PointLight(0xffbe6b, 14.5, 16.0, 1.55);
+    brassLight.position.set(3.92, 2.82, 2.85);
+    brassLight.castShadow = true;
+    brassLight.shadow.mapSize.set(2048, 2048);
+    brassLight.shadow.bias = -0.0004;
+    scene.add(brassLight);
+
+    const bulb = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.14, 1),
+      new THREE.MeshStandardMaterial({ color: 0xffe4ad, emissive: 0xffb858, emissiveIntensity: 2.8, roughness: 0.15 })
+    );
+    bulb.position.set(4.15, 2.91, 2.85);
+    scene.add(bulb);
+
+    // Gentle cool front-left bounce from wet street so cloth, skin, porcelain & titanium read crisply
+    const bounce = new THREE.PointLight(0xd2e4ff, 1.8, 12.0, 1.5);
+    bounce.position.set(1.2, 1.95, 4.4);
+    scene.add(bounce);
+
+    // Wet puddles on the worn cobblestones
+    for (const [px, pz, rad] of [[0.0, 0.4, 2.0], [3.1, -0.6, 1.55], [-2.8, -0.5, 1.45], [0.2, -4.6, 1.75]]) {
+      const pm = new THREE.Mesh(
+        new THREE.CircleGeometry(rad, 32),
+        new THREE.MeshStandardMaterial({ color: 0x182231, roughness: 0.06, metalness: 0.15, transparent: true, opacity: 0.86 })
+      );
+      pm.rotation.x = -Math.PI * 0.5;
+      pm.position.set(px, 0.015, pz);
+      pm.receiveShadow = true;
+      scene.add(pm);
+    }
+
+    // Build Natural-Proportioned Live-Action Human Stand-In Witness ('Nora Stand-In', 1.67m human stature, practical wool trench coat, matched shadows & eyeline)
+    function createNoraHumanStandInRig() {
+      const g = new THREE.Group();
+      g.visible = false;
+
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xb9856a, roughness: 0.54, metalness: 0.0 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x241712, roughness: 0.72, metalness: 0.0 });
+      const coatMat = new THREE.MeshStandardMaterial({ color: 0x2b3238, roughness: 0.86, metalness: 0.0 });
+      const scarfMat = new THREE.MeshStandardMaterial({ color: 0x6e3b32, roughness: 0.82, metalness: 0.0 });
+      const bootMat = new THREE.MeshStandardMaterial({ color: 0x1a1512, roughness: 0.56, metalness: 0.05 });
+
+      const torso = new THREE.Group();
+      // Practical dark charcoal wool trench coat (human 1.67m proportions)
+      const coatUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.52, 20), coatMat);
+      coatUpper.position.y = 1.18;
+      coatUpper.scale.set(1.08, 1.0, 0.74);
+      coatUpper.castShadow = true;
+      coatUpper.receiveShadow = true;
+      torso.add(coatUpper);
+
+      const coatSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.22, 0.56, 20), coatMat);
+      coatSkirt.position.y = 0.68;
+      coatSkirt.scale.set(1.06, 1.0, 0.78);
+      coatSkirt.castShadow = true;
+      coatSkirt.receiveShadow = true;
+      torso.add(coatSkirt);
+
+      const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.036, 12, 22), scarfMat);
+      scarf.rotation.x = Math.PI * 0.5;
+      scarf.position.y = 1.44;
+      scarf.castShadow = true;
+      torso.add(scarf);
+
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 1.56, 0);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.096, 24, 20), skinMat);
+      head.scale.set(0.86, 1.08, 0.94);
+      head.castShadow = true;
+      headGroup.add(head);
+
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.103, 24, 18), hairMat);
+      hairCap.position.set(0, 0.015, -0.014);
+      hairCap.scale.set(0.90, 1.06, 0.98);
+      hairCap.castShadow = true;
+      headGroup.add(hairCap);
+
+      const bun = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 14), hairMat);
+      bun.position.set(0, -0.01, -0.105);
+      headGroup.add(bun);
+      torso.add(headGroup);
+
+      // Left & right arms + hands
+      const armL = new THREE.Group();
+      armL.position.set(0.185, 1.40, 0);
+      const sleeveL = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.038, 0.52, 14), coatMat);
+      sleeveL.position.y = -0.25;
+      sleeveL.castShadow = true;
+      armL.add(sleeveL);
+      const handL = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 10), skinMat);
+      handL.position.y = -0.53;
+      armL.add(handL);
+      torso.add(armL);
+
+      const armR = armL.clone();
+      armR.position.set(-0.185, 1.40, 0);
+      torso.add(armR);
+
+      // Left & right legs/boots
+      const legL = new THREE.Group();
+      legL.position.set(0.085, 0.52, 0);
+      const bootL = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.044, 0.50, 14), bootMat);
+      bootL.position.y = -0.25;
+      bootL.castShadow = true;
+      legL.add(bootL);
+      g.add(legL);
+
+      const legR = legL.clone();
+      legR.position.set(-0.085, 0.52, 0);
+      g.add(legR);
+
+      g.add(torso);
+      scene.add(g);
+      return { root: g, torso, headGroup, armL, armR, legL, legR };
+    }
+
+    const loader = new GLTFLoader();
+    const loadGLTF = (u) => new Promise((res, rej) => loader.load(u, res, undefined, rej));
+
+    const ivoAnchor = new THREE.Group();
+    scene.add(ivoAnchor);
+
+    const noraRig = createNoraHumanStandInRig();
+    const ivoV43 = { root: null, mixer: null, actions: {}, morphMeshes: [], morphDict: {}, bones: {}, glowNodes: [] };
+    const ivoV42 = { root: null, mixer: null, actions: {}, glowNodes: [] };
+
+    async function boot() {
+      const [cornerGltf, v43Gltf, v42Gltf] = await Promise.all([
+        loadGLTF('./assets/models/street_corner_v43.glb'),
+        loadGLTF('./assets/models/ivo_cyborg_master_v43.glb'),
+        loadGLTF('./assets/models/ivo_v42_baseline.glb'),
+      ]);
+
+      cornerGltf.scene.traverse((o) => {
+        if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+      });
+      scene.add(cornerGltf.scene);
+
+      ivoV43.root = v43Gltf.scene;
+      ivoV43.root.traverse((o) => {
+        if (o.isMesh) {
+          o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
+          if (o.morphTargetDictionary && Object.keys(o.morphTargetDictionary).length > 0) {
+            ivoV43.morphMeshes.push(o);
+            ivoV43.morphDict = o.morphTargetDictionary;
+          }
+        }
+        if (o.isBone || o.type === 'Bone') {
+          o.userData.restQuat = o.quaternion.clone();
+          ivoV43.bones[o.name] = o;
+        }
+        if (o.name && o.name.startsWith('GLOW_')) {
+          ivoV43.glowNodes.push(o);
+          o.visible = false;
+        }
+      });
+      ivoAnchor.add(ivoV43.root);
+      ivoV43.mixer = new THREE.AnimationMixer(ivoV43.root);
+      for (const c of v43Gltf.animations || []) ivoV43.actions[c.name] = ivoV43.mixer.clipAction(c);
+      if (ivoV43.actions.idle_breathe) ivoV43.actions.idle_breathe.play();
+
+      ivoV42.root = v42Gltf.scene;
+      ivoV42.root.visible = false;
+      ivoV42.root.traverse((o) => {
+        if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; }
+        if (o.name && o.name.startsWith('GLOW_')) {
+          ivoV42.glowNodes.push(o);
+          o.visible = false;
+        }
+      });
+      ivoAnchor.add(ivoV42.root);
+      ivoV42.mixer = new THREE.AnimationMixer(ivoV42.root);
+      for (const c of v42Gltf.animations || []) ivoV42.actions[c.name] = ivoV42.mixer.clipAction(c);
+      if (ivoV42.actions.idle_breathe) ivoV42.actions.idle_breathe.play();
+
+      // Stage API for deterministic comparison renders & 24fps film rendering!
+      window.__STAGE_V43__ = {
+        ready: true,
+        configureMatchedComparison({ version = 'V43', glow = false, framing = 'CLOSEUP' }) {
+          slateTop.style.display = 'none';
+          subtitleBar.style.display = 'none';
+          noraRig.root.visible = false;
+
+          // Position Ivo right beside the warm aged-brass corner lantern at (2.85, 0, 2.55) facing camera!
+          ivoAnchor.position.set(2.85, 0.0, 2.55);
+          ivoAnchor.rotation.set(0, -0.18, 0);
+
+          ivoV43.root.visible = version === 'V43';
+          ivoV42.root.visible = version === 'V42';
+          for (const g of ivoV43.glowNodes) g.visible = Boolean(glow);
+          for (const g of ivoV42.glowNodes) g.visible = Boolean(glow);
+
+          // Expressive Weta acting pose on v43 (preserving glTF bone restQuat so zero jaw distortion occurs!)
+          if (version === 'V43') {
+            const applyBoneDelta = (b, rx, ry, rz) => {
+              if (!b || !b.userData.restQuat) return;
+              const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ'));
+              b.quaternion.copy(b.userData.restQuat).multiply(dq);
+            };
+            applyBoneDelta(ivoV43.bones.Head, -0.025, 0.055, 0.045);
+            applyBoneDelta(ivoV43.bones.Eye_L, -0.015, 0.075, 0);
+            applyBoneDelta(ivoV43.bones.Eye_R, -0.015, 0.080, 0);
+            for (const mm of ivoV43.morphMeshes) {
+              const infl = mm.morphTargetInfluences;
+              if (!infl) continue;
+              for (let i = 0; i < infl.length; i++) infl[i] = 0;
+              const setM = (k, v) => { if (mm.morphTargetDictionary[k] !== undefined) infl[mm.morphTargetDictionary[k]] = v; };
+              setM('brow_inner_up', 0.42);
+              setM('brow_outer_up_L', 0.48);
+              setM('brow_outer_up_R', 0.28);
+              setM('smile_warm', 0.40);
+              setM('lip_part_breath', 0.28);
+            }
+          }
+
+          // IDENTICAL camera coordinates & focal length for v42 and v43!
+          if (framing === 'CLOSEUP') {
+            camera.fov = 34;
+            camera.updateProjectionMatrix();
+            camera.position.set(2.68, 1.67, 3.42);
+            camera.lookAt(2.84, 1.63, 2.55);
+          } else {
+            camera.fov = 42;
+            camera.updateProjectionMatrix();
+            camera.position.set(1.35, 1.52, 5.15);
+            camera.lookAt(3.15, 1.32, 2.45);
+          }
+          renderer.render(scene, camera);
+        },
+
+        initThresholdFilm() {
+          slateTop.style.display = 'block';
+          ivoV42.root.visible = false;
+          ivoV43.root.visible = true;
+          for (const g of ivoV43.glowNodes) g.visible = false; // Bare facial acting (Glow OFF)!
+          noraRig.root.visible = true;
+
+          // Shared held cinema two-shot camera (50mm equivalent fov=36):
+          // Ivo on screen-right beside the warm brass lantern & stone wall (x=2.35, z=2.15),
+          // Nora crossing forward from THE_ARCH threshold on screen-left (x=0.35 -> 0.95, z=-1.6 -> 1.15),
+          // holding BOTH in the exact same shot with matched eyelines & warm lantern ground shadows!
+          camera.fov = 37;
+          camera.updateProjectionMatrix();
+          camera.position.set(1.28, 1.58, 4.35);
+          camera.lookAt(1.62, 1.44, 1.35);
+
+          this._filmCtrl = createIvoFacialActingAndMagicController({
+            startX: 2.35,
+            startY: 0.0,
+            startZ: 2.15,
+            initialYawRad: -0.62, // Facing 3/4 toward camera-left / street square
+            glowEnabled: false,
+          });
+          // Initial quiet look down-street before Nora steps into lantern pool
+          this._filmCtrl.setLookTarget({ x: 1.2, y: 1.35, z: 3.8 }, 'quiet_street', { curious: false });
+          for (let i = 0; i < 40; i++) this._filmCtrl.step(1 / 24);
+          this._notifiedNotice = false;
+          this._notifiedSpeech = false;
+        },
+
+        stepThresholdFilmFrame(frameIndex, fps = 24) {
+          const dt = 1 / fps;
+          const t = frameIndex / fps;
+          const ctrl = this._filmCtrl;
+
+          // Nora crosses from threshold into lantern pool (0.0s .. 3.4s), then settles weight (3.4s .. 13.0s)
+          const walkT = Math.min(1.0, t / 3.4);
+          const smoothWalk = walkT * walkT * (3.0 - 2.0 * walkT);
+          const noraX = 0.25 + smoothWalk * 0.72;
+          const noraZ = -1.45 + smoothWalk * 2.55; // Crosses to (0.97, 1.10), ~1.7m from Ivo!
+          const isWalking = t < 3.4;
+          const stride = isWalking ? Math.sin(t * 5.6) * (1.0 - walkT * 0.35) : 0.0;
+          const bob = isWalking ? Math.abs(Math.cos(t * 5.6)) * 0.022 : Math.sin(t * 1.9) * 0.005;
+
+          noraRig.root.position.set(noraX, 0.0, noraZ);
+          // Nora angled 3/4 toward Ivo (facing +X/+Z toward Ivo at (2.35, 2.15)!)
+          const yawToIvo = Math.atan2(2.35 - noraX, 2.15 - noraZ);
+          noraRig.root.rotation.set(0, yawToIvo, 0);
+          noraRig.torso.position.y = bob;
+          noraRig.legL.rotation.x = stride * 0.38;
+          noraRig.legR.rotation.x = -stride * 0.38;
+          noraRig.armL.rotation.x = -stride * 0.24;
+          noraRig.armR.rotation.x = stride * 0.24;
+          // Nora's eyeline (1.56m) looks slightly up toward Ivo's 1.70m eyes!
+          noraRig.headGroup.rotation.x = -0.08;
+
+          // At t = 1.85s: Ivo notices Nora crossing! (+0.12s 3D eye-lead first, then silent brow lift, blink & warm micro-smile!)
+          if (t >= 1.85 && !this._notifiedNotice) {
+            this._notifiedNotice = true;
+            ctrl.setLookTarget({ x: 0.97, y: 1.56, z: 1.10 }, 'nora_threshold_witness', { curious: true });
+          }
+          if (Math.abs(t - 2.55) < 0.025) {
+            ctrl.triggerBlink();
+          }
+
+          // Subtle weight shift on Ivo as he notices her (2.1s .. 3.4s)
+          const weightShift = t < 2.0 ? 0.0 : Math.min(1.0, (t - 2.0) / 1.3);
+          const easeW = weightShift * weightShift * (3.0 - 2.0 * weightShift);
+
+          // At t = 4.35s (after full 2.50s silent pre-speech facial & eye reaction!): trigger pre-speech breath -> dialogue!
+          if (t >= 4.35 && !this._notifiedSpeech) {
+            this._notifiedSpeech = true;
+            ctrl.triggerSpeech(
+              'You crossed the Ring whole, Nora. Stay by the lantern—the stones ahead are slick.',
+              {
+                lookTarget: { x: noraX, y: 1.56, z: noraZ },
+                targetId: 'nora_threshold_witness',
+                durationSec: 4.6,
+              }
+            );
+          }
+
+          if (Math.abs(t - 10.4) < 0.025) {
+            ctrl.triggerBlink();
+          }
+
+          const st = ctrl.step(dt);
+
+          // Subtle camera breathing float in held cinema two-shot
+          camera.position.set(1.28 + Math.sin(t * 0.55) * 0.035, 1.58 + Math.cos(t * 0.45) * 0.015, 4.35 - t * 0.018);
+          camera.lookAt(1.64, 1.47, 1.48);
+
+          ivoAnchor.position.set(2.35 - easeW * 0.06, 0.0, 2.15 - easeW * 0.04);
+          ivoAnchor.rotation.set(0, -0.62 - easeW * 0.22, easeW * 0.02);
+
+          if (ivoV43.mixer) ivoV43.mixer.update(dt);
+          const mulBoneDelta = (b, rx, ry, rz, useCurrent = false) => {
+            if (!b || !b.userData.restQuat) return;
+            const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ'));
+            if (useCurrent) b.quaternion.multiply(dq);
+            else b.quaternion.copy(b.userData.restQuat).multiply(dq);
+          };
+          mulBoneDelta(ivoV43.bones.Head, -st.head.pitch, st.head.yaw, st.head.roll, false);
+          mulBoneDelta(ivoV43.bones.Eye_L, -st.eyes.Eye_L.pitch, st.eyes.Eye_L.yaw, 0, false);
+          mulBoneDelta(ivoV43.bones.Eye_R, -st.eyes.Eye_R.pitch, st.eyes.Eye_R.yaw, 0, false);
+          for (const mm of ivoV43.morphMeshes) {
+            const infl = mm.morphTargetInfluences;
+            if (!infl) continue;
+            for (const mName of IVO_MORPH_TARGET_NAMES) {
+              const idx = mm.morphTargetDictionary[mName];
+              if (idx !== undefined) infl[idx] = st.acting.morphs[mName] || 0;
+            }
+          }
+
+          if (st.acting.speech.isSpeaking) {
+            subtitleBar.style.display = 'block';
+            subtitleBar.textContent = 'Ivo: "You crossed the Ring whole, Nora. Stay by the lantern—the stones ahead are slick."';
+          } else {
+            subtitleBar.style.display = 'none';
+          }
+
+          renderer.render(scene, camera);
+          return {
+            frame: frameIndex,
+            tSec: Number(t.toFixed(4)),
+            actingMode: st.acting.mode,
+            speechPhase: st.acting.speech.phase,
+            isSpeaking: st.acting.speech.isSpeaking,
+            eyeLYaw: st.eyes.Eye_L.yaw,
+            headYaw: st.head.yaw,
+            morphs: st.acting.morphs,
+            noraPos: { x: Number(noraX.toFixed(3)), z: Number(noraZ.toFixed(3)) },
+          };
+        },
+      };
+    }
+
+    boot().catch((e) => {
+      console.error(e);
+      window.__STAGE_V43_ERROR__ = String(e?.stack || e);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-hydrated="true" data-world="EP01" data-ivo-version="44.0.0-v45-promoted">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050912" />
+  <title>PROVADIA EP01 — The Threshold Arch (Great Ivo v44 · Obsidian Archivist · Two-Lane AI)</title>
+  <meta name="description" content="EP01 Threshold Arch: Great Ivo v44, Obsidian Archivist companion, wet cobblestone arch, dynamic house window lights, <82% spell cancel gate, Bronze Gimbal Vault, Archive Ledger Pedestal, WA03 Living Mint sluice, and Two-Lane AI dialogue." />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050912;
+      --panel: rgba(9, 16, 30, 0.94);
+      --gold: #ecc46a;
+      --cyan: #54e8ff;
+      --emerald: #4cf0b4;
+      --amber: #ffb84d;
+      --crimson: #ff6b7a;
+      --ink: #eef6ff;
+      --muted: #98b2cf;
+      --border: rgba(84, 232, 255, 0.28);
+      --border-gold: rgba(236, 196, 106, 0.42);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 24% 0%, #10203a 0%, #050912 58%, #020409 100%);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .ep-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ep-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(140deg, rgba(16, 28, 48, 0.94), rgba(6, 11, 22, 0.96));
+      border: 1px solid var(--border-gold);
+    }
+    .ep-kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .ep-h1 { font-size: clamp(18px, 2.4vw, 28px); font-weight: 900; color: #fff; margin-top: 2px; }
+    .ep-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .ep-badges, .ep-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .ep-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(76, 240, 180, 0.45);
+      background: rgba(76, 240, 180, 0.12);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .ep-pill.is-gold { border-color: var(--border-gold); background: rgba(236, 196, 106, 0.14); color: #ffe49c; }
+    .ep-pill.is-cyan { border-color: var(--border); background: rgba(84, 232, 255, 0.12); color: #8cf2ff; }
+    .ep-pill.is-warn { border-color: rgba(255, 184, 77, 0.56); background: rgba(255, 184, 77, 0.16); color: #ffd48a; }
+    .ep-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .ep-grid { grid-template-columns: 1fr; } }
+    .ep-card {
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .ep-card.is-gold { border-color: var(--border-gold); }
+    .ep-title { font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+    .ep-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 260px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(236, 196, 106, 0.34);
+      background: radial-gradient(circle at 50% 42%, #142642 0%, #060b14 100%);
+    }
+    #ep01StageCanvas { width: 100%; height: 100%; display: block; }
+    .ep-btn {
+      appearance: none;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(84, 232, 255, 0.36);
+      background: rgba(12, 24, 44, 0.92);
+      color: #eaf6ff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ep-btn:hover { border-color: var(--cyan); background: rgba(20, 44, 76, 0.96); }
+    .ep-btn.is-gold { border-color: var(--border-gold); background: linear-gradient(135deg, rgba(236, 196, 106, 0.25), rgba(18, 30, 52, 0.94)); color: #fff6dc; }
+    .ep-btn.is-emerald { border-color: rgba(76, 240, 180, 0.65); background: rgba(12, 46, 38, 0.90); color: #b8ffe5; }
+    .ep-btn.is-danger { border-color: rgba(255, 107, 122, 0.65); background: rgba(54, 14, 22, 0.90); color: #ffd0d5; }
+    .ep-input, .ep-select {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(84, 232, 255, 0.32);
+      background: rgba(4, 9, 18, 0.94);
+      color: #eef6ff;
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+    .ep-meter {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(4, 9, 18, 0.92);
+      border: 1px solid rgba(84, 232, 255, 0.32);
+      overflow: hidden;
+      position: relative;
+    }
+    .ep-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #54e8ff, #ecc46a 82%, #4cf0b4 100%);
+      transition: width 80ms linear;
+    }
+    .ep-meter-gate {
+      position: absolute;
+      left: 82%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #ff6b7a;
+    }
+    .ep-log {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.48;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(4, 9, 18, 0.95);
+      border: 1px solid rgba(84, 232, 255, 0.22);
+      min-height: 82px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .ep-landmarks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .ep-landmark {
+      padding: 11px;
+      border-radius: 12px;
+      background: rgba(5, 11, 22, 0.94);
+      border: 1px solid rgba(236, 196, 106, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    #tag-419-marker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(236, 196, 106, 0.56);
+      background: rgba(236, 196, 106, 0.14);
+      color: #ffe49c;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+    }
+  </style>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+</head>
+<body>
+  <main class="ep-shell">
+    <header class="ep-banner">
+      <div>
+        <div class="ep-kicker">EP01 · THE THRESHOLD ARCH · GREAT IVO v44 PROMOTED TO PRODUCTION OVERLAY</div>
+        <h1 class="ep-h1">Wet Cobblestone Arch · Great Ivo &amp; Obsidian Archivist</h1>
+        <div class="ep-sub">Playable threshold corner with 16-morph Wētā acting, dynamic house window states, strict &lt;82% spell-cancel epoch gate, and Two-Lane AI dialogue.</div>
+      </div>
+      <div class="ep-badges">
+        <span id="tag-419-marker" data-tag-id="419" data-world="EP01">TAG 419 · THRESHOLD MARKER READY</span>
+        <span class="ep-pill is-cyan" id="housesDarkBadge">HOUSES DARK: TRUE</span>
+        <span class="ep-pill is-gold" id="ivoAssetBadge">IVO v44 GLB READY</span>
+        <a class="ep-btn is-gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+      </div>
+    </header>
+
+    <section class="ep-grid">
+      <!-- LEFT: 3D STAGE + SPELL <82% GATE + HOUSE WINDOW TOGGLES + LANDMARKS -->
+      <article class="ep-card is-gold">
+        <div class="ep-row" style="justify-content:space-between;">
+          <div class="ep-title">Threshold Arch Viewport · Great Ivo v44 &amp; Obsidian Archivist</div>
+          <span class="ep-pill" id="companionStatePill">ARCHIVIST: HOLDING FORMATION</span>
+        </div>
+        <div class="ep-stage">
+          <canvas id="ep01StageCanvas" aria-label="EP01 Threshold Arch 3D Viewport with Great Ivo v44 and Obsidian Archivist"></canvas>
+        </div>
+
+        <!-- HOUSE WINDOW LIGHT TOGGLES (Proves dynamic housesCurrentlyDark!) -->
+        <div class="ep-row">
+          <button type="button" class="ep-btn" id="toggle-house-north" data-house-id="house_north">North House Window: DARK</button>
+          <button type="button" class="ep-btn" id="toggle-house-west" data-house-id="house_west">West House Window: DARK</button>
+          <select class="ep-select" id="selectObstacle" style="max-width:260px;" aria-label="Street cart obstacle position">
+            <option value="PARKED_SIDE">Cart: Parked Side (Both Routes Clear)</option>
+            <option value="BLOCKING_ROUTE_EAST">Cart: Blocking East Flagstones</option>
+            <option value="BLOCKING_ROUTE_WEST">Cart: Blocking West Arcade</option>
+            <option value="BLOCKING_ARCH_CHOKEPOINT">Cart: Blocking Arch Chokepoint</option>
+          </select>
+        </div>
+
+        <!-- <82% SPELL CANCEL GATE UI -->
+        <div style="display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(5,10,19,0.92);border:1px solid rgba(84,232,255,0.24);">
+          <div class="ep-row" style="justify-content:space-between;">
+            <span class="ep-title" style="color:var(--cyan);">Dry-Way Spell Channel (&lt;82% Epoch-Revoked Cancel Gate)</span>
+            <span class="ep-pill is-cyan" id="spellProgressPill">0% · IDLE</span>
+          </div>
+          <div class="ep-meter" aria-label="Spell channel progress with 82% commit gate">
+            <div class="ep-meter-fill" id="spellMeterFill"></div>
+            <div class="ep-meter-gate" title="82% Commit Gate"></div>
+          </div>
+          <div class="ep-row">
+            <button type="button" class="ep-btn is-emerald" id="btnCastDryEast">Channel Dry East Flagstones</button>
+            <button type="button" class="ep-btn is-gold" id="btnCastDryWest">Channel Dry West Arcade</button>
+            <button type="button" class="ep-btn is-danger" id="btnCancelSpell">Cancel Spell (&lt;82%)</button>
+            <button type="button" class="ep-btn" id="btnRedirectWalk">Redirect Walk (Triggers Archivist Notice)</button>
+          </div>
+        </div>
+
+        <!-- CROSS-WORLD LANDMARK PORTALS -->
+        <div class="ep-landmarks">
+          <div class="ep-landmark">
+            <div class="ep-title">Bronze Gimbal Vault</div>
+            <div style="font-size:11.5px;color:var(--muted);">Concentric bronze timework rings linked to W08 &amp; Living Canvas.</div>
+            <a class="ep-btn" href="/living_canvas/index.html" id="linkBronzeGimbalVault">Enter Bronze Gimbal Vault →</a>
+          </div>
+          <div class="ep-landmark">
+            <div class="ep-title">Archive Ledger Pedestal</div>
+            <div style="font-size:11.5px;color:var(--muted);">Verified Ring chronicle &amp; Eternal Archive cross-seal pedestal.</div>
+            <a class="ep-btn" href="/w01_eternal_archive_world.html" id="linkArchiveLedgerPedestal">Inspect Archive Pedestal →</a>
+          </div>
+          <div class="ep-landmark">
+            <div class="ep-title">WA03 Living Mint Sluice</div>
+            <div style="font-size:11.5px;color:var(--muted);">Rainwater drainage channel leading directly to WA03 Living Mint.</div>
+            <a class="ep-btn is-gold" href="/mint.html" id="linkLivingMintSluice">Follow Mint Sluice →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- RIGHT: TWO-LANE AI DIALOGUE PANEL + EMBODIED EP01 AGENTS -->
+      <article class="ep-card">
+        <div class="ep-row" style="justify-content:space-between;">
+          <div class="ep-title">Great Ivo Two-Lane AI Dialogue Panel</div>
+          <span class="ep-pill is-gold" id="aiLaneBadge">LANE A · VPS FREE-FIRST</span>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer;">
+          <input type="checkbox" id="chkDesktopLocalBrain" style="width:18px;height:18px;" />
+          <span>Enable Opt-In Lane B Desktop Local Brain (127.0.0.1:18444 — off by default for 0 console errors)</span>
+        </label>
+        <form id="ivoAskForm" style="display:flex;flex-direction:column;gap:8px;">
+          <input type="text" class="ep-input" id="ivoPromptInput" value="Show me a dry way to the arch, but leave the houses dark." maxlength="220" aria-label="Speak to Great Ivo" />
+          <div class="ep-row">
+            <button type="submit" class="ep-btn is-gold" id="btnAskIvo">Ask Great Ivo</button>
+            <a class="ep-btn" href="/the_arch/index.html">Full v44 Corner Preview →</a>
+          </div>
+        </form>
+        <div class="ep-log" id="ivoDialogueLog">Ivo stands beside the wet cobblestone arch (Glow OFF, 16-morph acting active). Ask for a dry route or toggle house windows to verify live housesCurrentlyDark state.</div>
+
+        <div id="provadia-embodied-agents-root"></div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createIvoFacialActingAndMagicControllerV44 } from '/the_arch/js/ivo_facial_acting_and_magic_fsm_v44.mjs';
+    import { mountEmbodiedWorldAgentsV45 } from '/js/provadia_embodied_agents_29_worlds_v45.mjs';
+
+    const qs = new URLSearchParams(window.location.search);
+    const API_BASE = (
+      qs.get('api')
+      || (window.__PROVADIA_SITE_CONFIG__ && window.__PROVADIA_SITE_CONFIG__.defaultApiBase)
+      || (/(^|\.)provadiacoin\.com$/i.test(window.location.hostname || '') ? 'https://api.provadiacoin.com' : '')
+    ).replace(/\/+$/, '');
+
+    // Optional Two-Lane Brain module (Squad 1 @solnik-intel)
+    let twoLaneBrain = null;
+    try { twoLaneBrain = await import('/js/ivo_two_lane_brain_v45.mjs'); } catch (_) {}
+
+    const ivoCtrl = createIvoFacialActingAndMagicControllerV44({ glowEnabled: false, seed: 450150 });
+    const sceneState = {
+      obstacleState: 'PARKED_SIDE',
+      eastBlocked: false,
+      westBlocked: false,
+      archBlocked: false,
+      dryRouteApplied: null,
+      houses: [
+        { id: 'house_north', name: 'North House', lit: false },
+        { id: 'house_west', name: 'West House', lit: false },
+      ],
+    };
+
+    function computeHousesCurrentlyDark() {
+      return Array.isArray(sceneState.houses) && sceneState.houses.length > 0
+        ? sceneState.houses.every((h) => !h.lit)
+        : false;
+    }
+
+    const housesDarkBadge = document.getElementById('housesDarkBadge');
+    const companionStatePill = document.getElementById('companionStatePill');
+    const spellProgressPill = document.getElementById('spellProgressPill');
+    const spellMeterFill = document.getElementById('spellMeterFill');
+    const ivoDialogueLog = document.getElementById('ivoDialogueLog');
+    const aiLaneBadge = document.getElementById('aiLaneBadge');
+    const chkDesktopLocalBrain = document.getElementById('chkDesktopLocalBrain');
+    const btnNorth = document.getElementById('toggle-house-north');
+    const btnWest = document.getElementById('toggle-house-west');
+    const selectObstacle = document.getElementById('selectObstacle');
+
+    if (qs.get('localBrain') === '1') chkDesktopLocalBrain.checked = true;
+
+    function syncSceneBadges() {
+      const allDark = computeHousesCurrentlyDark();
+      housesDarkBadge.textContent = `HOUSES DARK: ${allDark ? 'TRUE' : 'FALSE'}`;
+      housesDarkBadge.classList.toggle('is-cyan', allDark);
+      housesDarkBadge.classList.toggle('is-warn', !allDark);
+      btnNorth.textContent = `North House Window: ${sceneState.houses[0].lit ? 'LIT' : 'DARK'}`;
+      btnWest.textContent = `West House Window: ${sceneState.houses[1].lit ? 'LIT' : 'DARK'}`;
+      aiLaneBadge.textContent = chkDesktopLocalBrain.checked ? 'LANE B · DESKTOP LOCAL OPT-IN' : 'LANE A · VPS FREE-FIRST';
+    }
+
+    btnNorth.onclick = () => { sceneState.houses[0].lit = !sceneState.houses[0].lit; syncSceneBadges(); };
+    btnWest.onclick = () => { sceneState.houses[1].lit = !sceneState.houses[1].lit; syncSceneBadges(); };
+    chkDesktopLocalBrain.onchange = syncSceneBadges;
+    selectObstacle.onchange = () => {
+      const v = selectObstacle.value;
+      sceneState.obstacleState = v;
+      sceneState.eastBlocked = v === 'BLOCKING_ROUTE_EAST' || v === 'BLOCKING_ARCH_CHOKEPOINT';
+      sceneState.westBlocked = v === 'BLOCKING_ROUTE_WEST' || v === 'BLOCKING_ARCH_CHOKEPOINT';
+      sceneState.archBlocked = v === 'BLOCKING_ARCH_CHOKEPOINT';
+    };
+
+    function startDryChannel(routeId) {
+      if ((routeId === 'route_east_flagstones' && sceneState.eastBlocked) || (routeId === 'route_west_arcade' && sceneState.westBlocked)) {
+        ivoDialogueLog.textContent = `Ivo: Cannot channel ${routeId} — obstacle (${sceneState.obstacleState}) blocks that stone path. Houses dark: ${computeHousesCurrentlyDark()}.`;
+        return;
+      }
+      const res = ivoCtrl.startDryWaySpell({ routeId, keepHousesDark: true }, (plan) => {
+        sceneState.dryRouteApplied = plan.routeId;
+        ivoDialogueLog.textContent = `SPELL COMMITTED (>=82%): Dried ${plan.routeId} cleanly to THE_ARCH. Houses currently dark: ${computeHousesCurrentlyDark()}.`;
+      });
+      ivoDialogueLog.textContent = `Channeling ${routeId} (epoch #${res.epochId}) — click Cancel Spell before 82% to revoke with 0 world mutations.`;
+    }
+
+    document.getElementById('btnCastDryEast').onclick = () => startDryChannel('route_east_flagstones');
+    document.getElementById('btnCastDryWest').onclick = () => startDryChannel('route_west_arcade');
+    document.getElementById('btnCancelSpell').onclick = () => {
+      const r = ivoCtrl.interruptSpell('USER_CLICK_CANCEL_BEFORE_82');
+      ivoDialogueLog.textContent = r.interrupted
+        ? `SPELL CANCELLED at ${Math.round((r.progressAtInterrupt || 0) * 100)}% (<82%). Revoked epoch #${r.revokedEpochId} — 0 world mutations applied.`
+        : `Cancel notice: ${r.alreadyCommitted ? 'Spell already crossed 82% commit gate.' : 'No active spell channeling.'}`;
+    };
+    document.getElementById('btnRedirectWalk').onclick = () => {
+      const r = ivoCtrl.setWalkDestination({ x: -3.5, z: 4.0 });
+      ivoDialogueLog.textContent = `Walk redirected (deltaYaw=${r.deltaYawRad} rad). Obsidian Archivist entered NOTICING_REDIRECT (0.36s delay -> follow).${r.interruptedSpell ? ' Uncommitted spell auto-cancelled (<82%).' : ''}`;
+    };
+
+    document.getElementById('ivoAskForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const prompt = document.getElementById('ivoPromptInput').value.trim();
+      if (!prompt) return;
+      ivoCtrl.triggerSpeech(prompt, { targetId: 'Nora' });
+      const payload = {
+        prompt,
+        useDesktopLocalBrain: chkDesktopLocalBrain.checked,
+        sceneState: {
+          ...sceneState,
+          housesCurrentlyDark: computeHousesCurrentlyDark(),
+        },
+      };
+      ivoDialogueLog.textContent = 'Ivo is weighing the street corner state...';
+      try {
+        if (twoLaneBrain && typeof twoLaneBrain.askIvoTwoLane === 'function') {
+          const out = await twoLaneBrain.askIvoTwoLane(payload);
+          ivoDialogueLog.textContent = JSON.stringify(out, null, 2);
+          return;
+        }
+        const res = await fetch(`${API_BASE}/api/ivo/local-ai`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const j = await res.json().catch(() => ({ ok: false, status: res.status }));
+        ivoDialogueLog.textContent = JSON.stringify(j, null, 2);
+      } catch (_) {
+        const recommended = sceneState.archBlocked
+          ? 'CANNOT_COMPLETE_ROUTE_BLOCKED'
+          : (!sceneState.eastBlocked ? 'DRY_ROUTE_EAST_FLAGSTONES' : (!sceneState.westBlocked ? 'DRY_ROUTE_WEST_ARCADE' : 'CANNOT_COMPLETE_ROUTE_BLOCKED'));
+        ivoDialogueLog.textContent = `Ivo (Offline Acting State): Recommended action=${recommended} | housesCurrentlyDark=${computeHousesCurrentlyDark()} | obstacle=${sceneState.obstacleState}.`;
+      }
+    });
+
+    // Lightweight 2D/WebGL interactive stage preview (guaranteed crisp on GT 730 & mobile)
+    const canvas = document.getElementById('ep01StageCanvas');
+    const ctx = canvas.getContext('2d');
+    function drawStage() {
+      requestAnimationFrame(drawStage);
+      const st = ivoCtrl.step(1 / 60);
+      const pct = Math.round(st.spell.progress * 100);
+      spellMeterFill.style.width = `${pct}%`;
+      spellProgressPill.textContent = st.spell.active
+        ? `${pct}% · CHANNELING`
+        : (st.spell.committed ? '100% · COMMITTED' : (st.spell.cancelled ? `${pct}% · CANCELLED (0 MUTATIONS)` : '0% · IDLE'));
+      companionStatePill.textContent = `ARCHIVIST: ${st.companion.state}`;
+
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(320, Math.round(rect.width));
+      const h = Math.max(200, Math.round(rect.height));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#0a1426');
+      bg.addColorStop(0.58, '#101d32');
+      bg.addColorStop(1, '#060a12');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Wet cobblestone street + Arch silhouette
+      ctx.strokeStyle = 'rgba(236, 196, 106, 0.72)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(w * 0.5, h * 0.52, Math.min(w, h) * 0.24, Math.PI, 0);
+      ctx.stroke();
+
+      // House window indicators (reflect live dynamic state!)
+      const drawHouse = (hx, hy, label, lit) => {
+        ctx.fillStyle = '#0c1322';
+        ctx.fillRect(hx, hy, 76, 86);
+        ctx.fillStyle = lit ? '#ffcf6e' : '#141e30';
+        ctx.fillRect(hx + 22, hy + 24, 32, 34);
+        ctx.fillStyle = '#98b2cf';
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillText(`${label}: ${lit ? 'LIT' : 'DARK'}`, hx - 4, hy + 102);
+      };
+      drawHouse(w * 0.10, h * 0.28, 'North', sceneState.houses[0].lit);
+      drawHouse(w * 0.76, h * 0.28, 'West', sceneState.houses[1].lit);
+
+      // Dry route ribbon if committed
+      if (sceneState.dryRouteApplied) {
+        ctx.strokeStyle = '#ecc46a';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5, h * 0.92);
+        ctx.lineTo(w * 0.5, h * 0.52);
+        ctx.stroke();
+      }
+
+      // Great Ivo v44 & Obsidian Archivist markers
+      ctx.fillStyle = '#54e8ff';
+      ctx.beginPath();
+      ctx.arc(w * 0.46, h * 0.72, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#eef6ff';
+      ctx.font = '800 12px Inter, sans-serif';
+      ctx.fillText('Great Ivo v44', w * 0.46 - 38, h * 0.72 + 26);
+
+      ctx.fillStyle = '#c4a6ff';
+      ctx.beginPath();
+      ctx.arc(w * 0.34, h * 0.76, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText('Obsidian Archivist', w * 0.34 - 50, h * 0.76 + 24);
+    }
+
+    syncSceneBadges();
+    mountEmbodiedWorldAgentsV45({ worldCode: 'EP01', apiBase: API_BASE });
+    requestAnimationFrame(drawStage);
+
+    window.PROVADIA_EP01_ARCH_V45 = {
+      version: '45.0.0',
+      ivoModelPath: '/the_arch/assets/models/ivo_cyborg_master_v44.glb',
+      getSceneState: () => ({ ...sceneState, housesCurrentlyDark: computeHousesCurrentlyDark(), ivo: ivoCtrl.getState() }),
+      toggleHouse: (idx) => { if (sceneState.houses[idx]) { sceneState.houses[idx].lit = !sceneState.houses[idx].lit; syncSceneBadges(); } return computeHousesCurrentlyDark(); },
+      startDryChannel,
+      cancelSpell: () => ivoCtrl.interruptSpell('API_CANCEL_BEFORE_82'),
+    };
+  </script>
+
+  <!-- PROVADIA v45.0.0 Targeted Surface Wiring -->
+  <script type="module" src="/js/provadia_hydration_and_lru_guard_v45.mjs"></script>
+  <script type="module" src="/js/provadia_voice_mute_guard_v45.mjs"></script>
+  <script type="module" src="/js/provadia_chronicle_clues_v45.mjs"></script>
+  <script type="module" src="/js/provadia_hologram_screens_v45.mjs"></script>
+</body>
+</html>

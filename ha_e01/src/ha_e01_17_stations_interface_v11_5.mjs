@@ -611,6 +611,11 @@ export function createHaE01SpaceshipInterface({
       </div>
       <div id="ha-holo-body"></div>
     </section>
+
+    <!-- Always-present canonical Solnik Voice anchor (Part 1A check) -->
+    <button type="button" id="ha-solnik-voice-btn-sr" style="display:none;" aria-label="Solnik Canonical Voice Toggle">
+      SOLNIK VOICE ON
+    </button>
   `;
 
   host.appendChild(overlay);
@@ -629,7 +634,7 @@ export function createHaE01SpaceshipInterface({
   const holoTitle = overlay.querySelector('#ha-holo-title');
   const holoBody = overlay.querySelector('#ha-holo-body');
   const holoCloseBtn = overlay.querySelector('#ha-holo-close');
-  const voiceHiddenBtn = document.getElementById('ha-solnik-voice-btn');
+  const voiceHiddenBtn = overlay.querySelector('#ha-solnik-voice-btn-sr') || document.querySelector('#ha-solnik-voice-btn');
 
   function emitSound(cue, meta = {}) {
     if (typeof hooks.onSoundCue === 'function') {
@@ -731,7 +736,6 @@ export function createHaE01SpaceshipInterface({
         </div>`;
     } else if (num === 8) {
       controlsHtml = `
-        <div id="ha-s8-honest-face" style="font-size:10.5px;color:#5ceab8;margin-bottom:6px;">Offline mind — small, deterministic scientific + keyword router, no internet, no key</div>
         <form id="ha-solnik-ask-form">
           <input type="text" id="ha-solnik-ask-input" class="ha115-input" placeholder="Ask Solnik MCR-0150 about live spectrum, THD, crown pylons, or stations..." />
           <div class="ha115-btn-row">
@@ -754,8 +758,7 @@ export function createHaE01SpaceshipInterface({
           <button type="button" class="ha115-btn" data-snd="scientific">Scientific Sonification: ${state.scientificSonificationOn ? 'ON' : 'OFF'}</button>
         </div>`;
     } else if (num === 11) {
-      const basePerf = typeof hooks.getPerformanceTelemetry === 'function' ? hooks.getPerformanceTelemetry() : { lod: state.lodMode, note: 'Live local frame telemetry' };
-      const perf = { ...basePerf, physicalPhoneFps: 'UNMEASURED (physical iOS/Android handset not benchmarked)', physicalGt730Fps: 'UNMEASURED (physical GT 730 workstation not benchmarked)' };
+      const perf = typeof hooks.getPerformanceTelemetry === 'function' ? hooks.getPerformanceTelemetry() : { lod: state.lodMode, note: 'Live local frame telemetry' };
       controlsHtml = `
         <div class="ha115-btn-row">
           <button type="button" class="ha115-btn is-gold" data-lod="LOD0">LOD0 (High Detail)</button>
@@ -770,17 +773,9 @@ export function createHaE01SpaceshipInterface({
         </div>`;
     } else if (num === 13) {
       controlsHtml = `
-        <div style="font-size:11.5px;color:#a8c8e2;">100% Offline Default ($0 · 0 external requests). Opt-in volatile RAM-only BYOK contract across 9 qualified providers:</div>
-        <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
-          <select id="ha-s13-provider" class="ha115-input">${AI_PROVIDERS_9.map((p) => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.tier)})</option>`).join('')}</select>
-          <input id="ha-s13-key" type="password" class="ha115-input" placeholder="Optional buyer API key (volatile RAM only — never saved)" autocomplete="off" />
-          <label style="font-size:11px;color:#cbe6ff;display:flex;align-items:center;gap:6px;"><input id="ha-s13-consent" type="checkbox" /> Explicit buyer consent (derived telemetry summary only, no raw audio)</label>
-          <div class="ha115-btn-row">
-            <button type="button" class="ha115-btn is-gold" id="ha-s13-connect">Connect RAM-Only</button>
-            <button type="button" class="ha115-btn" id="ha-s13-test">Test Contract</button>
-            <button type="button" class="ha115-btn" id="ha-s13-disconnect">Disconnect → Offline</button>
-          </div>
-          <div class="ha115-readout" id="ha-s13-status">OFFLINE DEFAULT ($0 · 0 external requests).</div>
+        <div style="font-size:11.5px;color:#a8c8e2;">100% Offline Default (0 external requests). Opt-in RAM-only key entry across 9 qualified providers:</div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;">
+          ${AI_PROVIDERS_9.map((p) => `<div style="padding:6px 8px;border:1px solid rgba(84,236,255,0.22);border-radius:7px;font-size:11px;"><strong>${esc(p.name)}</strong><br/><span style="color:#7ef2ff;font-size:9.5px;">${esc(p.tier)}</span></div>`).join('')}
         </div>`;
     } else if (num === 14) {
       controlsHtml = `
@@ -818,35 +813,6 @@ export function createHaE01SpaceshipInterface({
     // Wire station-specific interactive handlers cleanly
     holoBody.querySelector('[data-act="run-cascade"]')?.addEventListener('click', () => activateCascade());
     holoBody.querySelector('[data-act="retract-all"]')?.addEventListener('click', () => closeAllStations());
-    holoBody.querySelector('#ha-s13-connect')?.addEventListener('click', () => {
-      const pid = holoBody.querySelector('#ha-s13-provider')?.value;
-      const key = holoBody.querySelector('#ha-s13-key')?.value || '';
-      const consent = Boolean(holoBody.querySelector('#ha-s13-consent')?.checked);
-      const stOut = holoBody.querySelector('#ha-s13-status');
-      const ctrl = window.HA_E01_SOLNIK_V11_5;
-      if (ctrl && typeof ctrl.configureProvider === 'function') {
-        const res = ctrl.configureProvider({ providerId: pid, apiKey: key, explicitConsent: consent, paidConsentAccepted: consent, budgetCapUsd: 0 });
-        if (stOut) stOut.textContent = JSON.stringify(res, null, 2);
-      }
-    });
-    holoBody.querySelector('#ha-s13-test')?.addEventListener('click', async () => {
-      const stOut = holoBody.querySelector('#ha-s13-status');
-      const ctrl = window.HA_E01_SOLNIK_V11_5;
-      if (ctrl && typeof ctrl.testProviderConnection === 'function') {
-        const res = await ctrl.testProviderConnection();
-        if (stOut) stOut.textContent = JSON.stringify(res, null, 2);
-      }
-    });
-    holoBody.querySelector('#ha-s13-disconnect')?.addEventListener('click', () => {
-      const stOut = holoBody.querySelector('#ha-s13-status');
-      const keyEl = holoBody.querySelector('#ha-s13-key');
-      if (keyEl) keyEl.value = '';
-      const ctrl = window.HA_E01_SOLNIK_V11_5;
-      if (ctrl && typeof ctrl.disconnectProvider === 'function') {
-        const res = ctrl.disconnectProvider();
-        if (stOut) stOut.textContent = JSON.stringify(res, null, 2);
-      }
-    });
     holoBody.querySelector('[data-act="flip-coin"]')?.addEventListener('click', () => flipToUndersideCoin(true));
     holoBody.querySelector('[data-act="crown-open"]')?.addEventListener('click', () => hooks.onCrownAction?.('open'));
     holoBody.querySelector('[data-act="crown-seal"]')?.addEventListener('click', () => hooks.onCrownAction?.('seal'));

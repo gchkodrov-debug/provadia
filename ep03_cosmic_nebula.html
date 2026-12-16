@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#040510" />
+  <meta name="description" content="EP03 — Cosmic Clockwork & Deep-Space Dimension: kaleidoscopic mirror-mandala portals, zero-gravity brass astrolabe rings in volumetric nebula, linked to W03/W07/W12, hosted by #044 Astraea Chronos." />
+  <title>EP03 — Cosmic Clockwork &amp; Deep-Space Nebula · PROVADIA v45</title>
+  <script src="/provadia_site_config.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+</head>
+<body>
+  <canvas id="epRealmCanvas" aria-label="EP03 Cosmic Clockwork and Deep-Space Dimension 3D Realm"></canvas>
+  <script type="module">
+    import * as THREE from 'three';
+    import { mountEpisodeRealmV45 } from '/js/provadia_episode_realms_engine_v45.mjs';
+
+    mountEpisodeRealmV45(THREE, {
+      realmId: 'EP03',
+      title: 'EP03 · Cosmic Clockwork & Nebula',
+      subtitle: 'Episode Realm 03 · Zero-Gravity Astrolabe & Star-Bridges (W03 / W07 / W12)',
+      skyHex: 0x050616,
+      fogHex: 0x0b0a24,
+      fogDensity: 0.0075,
+      groundHex: 0x0d1226,
+      hemiSkyHex: 0xa78bfa,
+      hemiGroundHex: 0x0c1428,
+      sunHex: 0xfde68a,
+      surferParticleHex: 0x93c5fd,
+      extraPortals: [
+        { id: 'W03', label: 'W03 Umbrella Galaxy', href: '/w03_umbrella_galaxy_world.html', colorHex: 0xa78bfa },
+        { id: 'W07', label: 'W07 Observatory', href: '/w07_observatory_intelligence_world.html', colorHex: 0x54e8ff },
+        { id: 'W12', label: 'W12 Space Worlds', href: '/w12_space_worlds_world.html', colorHex: 0xfbbf24 },
+      ],
+      companions: [
+        {
+          id: 'AGT-044',
+          name: '#044 Astraea Chronos',
+          shortName: 'Astraea (#044)',
+          role: 'Astrolabe Navigator of the Cosmic Clockwork',
+          pos: [0, 0, 5.2],
+          robeHex: 0x312e81,
+          glowHex: 0x67e8f9,
+          lines: [
+            'Welcome to EP03 — the Cosmic Clockwork & Deep-Space Dimension. Observe the nested brass astrolabe rings turning in zero gravity.',
+            'Our three harmonic star-bridges connect directly to W03 Umbrella Galaxy, W07 Observatory Intelligence, and W12 Space Worlds.',
+            'Align 432 Hz -> 528 Hz in W07 and 336 Hz in WA03 to resonate the hidden Ring Gimbal across the Chronicle.',
+          ],
+        },
+      ],
+      onBuildWorld({ THREE, scene }) {
+        // 1. Zero-Gravity Nested Brass Astrolabe Rings
+        const brassMat = new THREE.MeshStandardMaterial({
+          color: 0xd9a84e,
+          metalness: 0.88,
+          roughness: 0.22,
+          emissive: new THREE.Color(0x3a2508),
+          emissiveIntensity: 0.35,
+        });
+        const nebulaCoreMat = new THREE.MeshStandardMaterial({
+          color: 0x8b5cf6,
+          emissive: new THREE.Color(0x6d28d9),
+          emissiveIntensity: 1.4,
+          transparent: true,
+          opacity: 0.85,
+        });
+        const astrolabeRoot = new THREE.Group();
+        astrolabeRoot.position.set(0, 8.5, -9.0);
+        const rings = [];
+        [6.8, 5.2, 3.8, 2.4].forEach((r, i) => {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.16 - i * 0.02, 12, 48), brassMat);
+          ring.rotation.set(i * 0.6, i * 0.9, 0);
+          astrolabeRoot.add(ring);
+          rings.push(ring);
+        });
+        const coreStar = new THREE.Mesh(new THREE.OctahedronGeometry(1.15, 2), nebulaCoreMat);
+        astrolabeRoot.add(coreStar);
+        scene.add(astrolabeRoot);
+
+        // 2. Kaleidoscopic Mirror-Mandala Portals
+        const mandalaMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          emissive: new THREE.Color(0x0284c7),
+          emissiveIntensity: 0.9,
+          metalness: 0.9,
+          roughness: 0.12,
+        });
+        const mandalas = [];
+        [-10, 10].forEach((mx, idx) => {
+          const mGrp = new THREE.Group();
+          mGrp.position.set(mx, 4.2, -5.0);
+          for (let k = 0; k < 8; k += 1) {
+            const a = (k / 8) * Math.PI * 2;
+            const shard = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 0), mandalaMat);
+            shard.position.set(Math.cos(a) * 2.2, Math.sin(a) * 2.2, 0);
+            mGrp.add(shard);
+          }
+          scene.add(mGrp);
+          mandalas.push({ grp: mGrp, dir: idx === 0 ? 1 : -1 });
+        });
+
+        // 3. Harmonic Star-Bridges radiating toward W03 / W07 / W12
+        const bridgeMat = new THREE.MeshBasicMaterial({ color: 0xc4b5fd, transparent: true, opacity: 0.65 });
+        [-1, 0, 1].forEach((dir) => {
+          const curve = new THREE.QuadraticBezierCurve3(
+            new THREE.Vector3(0, 0.2, 10),
+            new THREE.Vector3(dir * 9, 2.6, 0),
+            new THREE.Vector3(dir * 16, 1.2, -14),
+          );
+          scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.35, 6, false), bridgeMat));
+        });
+
+        return {
+          tick(t, dt, motion) {
+            rings.forEach((ring, i) => {
+              ring.rotation.x += dt * (0.22 + i * 0.09) * motion;
+              ring.rotation.y += dt * (0.18 + i * 0.07) * (i % 2 === 0 ? 1 : -1) * motion;
+            });
+            coreStar.rotation.y = t * 0.9 * motion;
+            mandalas.forEach((m) => {
+              m.grp.rotation.z = t * 0.45 * m.dir * motion;
+            });
+          },
+        };
+      },
+    });
+  </script>
+</body>
+</html>

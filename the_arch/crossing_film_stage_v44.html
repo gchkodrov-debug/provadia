@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <title>PROVADIA v44 — Cinema Stage: Finished Crossing Moment &amp; Same-Camera Glow-OFF Comparisons</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #070b13; font-family: "Segoe UI", system-ui, sans-serif; }
+    #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+    #slate-top {
+      position: fixed; top: 18px; left: 24px; z-index: 10;
+      padding: 6px 12px; border-radius: 6px;
+      background: rgba(8, 13, 24, 0.80);
+      border: 1px solid rgba(240, 194, 107, 0.45);
+      color: #ffe9bc; font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em;
+      display: none;
+    }
+    #beat-pill {
+      position: fixed; top: 18px; right: 24px; z-index: 10;
+      padding: 6px 12px; border-radius: 6px;
+      background: rgba(10, 22, 36, 0.80);
+      border: 1px solid rgba(82, 242, 220, 0.45);
+      color: #8af7e8; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+      display: none;
+    }
+    #subtitle-bar {
+      position: fixed; bottom: 34px; left: 50%; transform: translateX(-50%); z-index: 10;
+      padding: 9px 20px; border-radius: 8px;
+      background: rgba(7, 11, 20, 0.82);
+      border: 1px solid rgba(240, 194, 107, 0.25);
+      color: #f5f8ff; font-size: 18.5px; font-weight: 500;
+      text-align: center; white-space: nowrap;
+      display: none;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js",
+        "three/addons/": "/three/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="slate-top">COMPOSITING TEST — LIVE-ACTION HUMAN STAND-IN PLATE (CC-BY-4.0; AWAITING NORA CAMERA FOOTAGE) · IVO v44 PBR (GLOW OFF)</div>
+  <div id="beat-pill"></div>
+  <div id="subtitle-bar"></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { IVO_MORPH_TARGET_NAMES_V44 } from './js/ivo_facial_acting_and_magic_fsm_v44.mjs';
+
+    const stageEl = document.getElementById('stage');
+    const slateTop = document.getElementById('slate-top');
+    const beatPill = document.getElementById('beat-pill');
+    const subtitleBar = document.getElementById('subtitle-bar');
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    stageEl.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0c1526);
+    scene.fog = new THREE.FogExp2(0x0e182c, 0.020);
+
+    // 50mm equivalent cinema lens
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 120);
+
+    // IDENTICAL Lighting Rig shared across v42 comparison, v44 comparison, and Crossing Film!
+    const hemi = new THREE.HemisphereLight(0x8bb6ec, 0x261f18, 0.80);
+    scene.add(hemi);
+
+    const moon = new THREE.DirectionalLight(0xa3c6f5, 1.30);
+    moon.position.set(-8, 15, 9);
+    moon.castShadow = true;
+    moon.shadow.mapSize.set(2048, 2048);
+    moon.shadow.bias = -0.0004;
+    scene.add(moon);
+
+    // Warm Aged-Brass Corner Lantern at (4.15, 2.95, 2.85)
+    const brassLight = new THREE.PointLight(0xffbe6b, 14.5, 16.0, 1.55);
+    brassLight.position.set(3.92, 2.82, 2.85);
+    brassLight.castShadow = true;
+    brassLight.shadow.mapSize.set(2048, 2048);
+    brassLight.shadow.bias = -0.0004;
+    scene.add(brassLight);
+
+    const bulb = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.14, 1),
+      new THREE.MeshStandardMaterial({ color: 0xffe4ad, emissive: 0xffb858, emissiveIntensity: 2.8, roughness: 0.15 })
+    );
+    bulb.position.set(4.15, 2.91, 2.85);
+    scene.add(bulb);
+
+    // Cool twilight wet-cobble bounce fill
+    const bounce = new THREE.PointLight(0xd2e4ff, 1.85, 12.0, 1.5);
+    bounce.position.set(1.2, 1.95, 4.4);
+    scene.add(bounce);
+
+    // Wet puddles on the worn cobblestones
+    for (const [px, pz, rad] of [[0.0, 0.4, 2.0], [3.1, -0.6, 1.55], [-2.8, -0.5, 1.45], [0.2, -4.6, 1.75]]) {
+      const pm = new THREE.Mesh(
+        new THREE.CircleGeometry(rad, 32),
+        new THREE.MeshStandardMaterial({ color: 0x182231, roughness: 0.06, metalness: 0.15, transparent: true, opacity: 0.86 })
+      );
+      pm.rotation.x = -Math.PI * 0.5;
+      pm.position.set(px, 0.015, pz);
+      pm.receiveShadow = true;
+      scene.add(pm);
+    }
+
+    // Build Real-Camera Neural-Keyed Live-Action Human Stand-In Plate (4x4 16-frame sprite sheet + ground shadow + lower dark coat silhouette)
+    function createLiveActionHumanStandInPlate(texSheet) {
+      const group = new THREE.Group();
+      group.visible = false;
+
+      texSheet.colorSpace = THREE.SRGBColorSpace;
+      texSheet.repeat.set(0.25, 0.25);
+      texSheet.offset.set(0.0, 0.75);
+
+      const plateMat = new THREE.MeshBasicMaterial({
+        map: texSheet,
+        transparent: true,
+        alphaTest: 0.03,
+        depthWrite: true,
+        side: THREE.DoubleSide,
+      });
+      // Upper 0.86m..1.72m real live-action human plate (head top at 1.69m, eyeline at 1.57m!)
+      const plateMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.99), plateMat);
+      plateMesh.position.set(0, 1.24, 0);
+      group.add(plateMesh);
+
+      // Subtle dark evening coat lower-body grounding column + contact shadow on wet stone so full shots read grounded
+      const lowerCoat = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.14, 0.20, 0.86, 18),
+        new THREE.MeshStandardMaterial({ color: 0x171c26, roughness: 0.88, metalness: 0.0 })
+      );
+      lowerCoat.position.set(0.01, 0.43, -0.03);
+      lowerCoat.scale.set(0.95, 1.0, 0.65);
+      lowerCoat.castShadow = true;
+      lowerCoat.receiveShadow = true;
+      group.add(lowerCoat);
+
+      const contactShadow = new THREE.Mesh(
+        new THREE.CircleGeometry(0.38, 24),
+        new THREE.MeshBasicMaterial({ color: 0x03050a, transparent: true, opacity: 0.58, depthWrite: false })
+      );
+      contactShadow.rotation.x = -Math.PI * 0.5;
+      contactShadow.position.set(0, 0.018, 0);
+      group.add(contactShadow);
+
+      scene.add(group);
+      return {
+        root: group,
+        plateMesh,
+        setSpriteFrame(idx16) {
+          const k = Math.max(0, Math.min(15, Math.floor(idx16)));
+          const col = k % 4;
+          const row = Math.floor(k / 4);
+          texSheet.offset.set(col * 0.25, 0.75 - row * 0.25);
+        },
+      };
+    }
+
+    const loader = new GLTFLoader();
+    const texLoader = new THREE.TextureLoader();
+    const loadGLTF = (u) => new Promise((res, rej) => loader.load(u, res, undefined, rej));
+    const loadTex = (u) => new Promise((res, rej) => texLoader.load(u, res, undefined, rej));
+
+    const ivoAnchor = new THREE.Group();
+    scene.add(ivoAnchor);
+
+    const ivoV44 = { root: null, mixer: null, actions: {}, morphMeshes: [], morphDict: {}, bones: {}, glowNodes: [] };
+    const ivoV42 = { root: null, mixer: null, actions: {}, glowNodes: [] };
+    let liveStandIn = null;
+    let mpTimeline = [];
+
+    function applyBoneDelta(bone, rx, ry, rz) {
+      if (!bone || !bone.userData.restQuat) return;
+      const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ'));
+      bone.quaternion.copy(bone.userData.restQuat).multiply(dq);
+    }
+
+    function resetAllIvoV44BonesAndMorphs() {
+      for (const b of Object.values(ivoV44.bones)) {
+        if (b.userData.restQuat) b.quaternion.copy(b.userData.restQuat);
+      }
+      for (const mm of ivoV44.morphMeshes) {
+        if (!mm.morphTargetInfluences) continue;
+        for (let i = 0; i < mm.morphTargetInfluences.length; i++) mm.morphTargetInfluences[i] = 0;
+      }
+    }
+
+    function setMorphMapOnIvoV44(morphObj) {
+      for (const mm of ivoV44.morphMeshes) {
+        const infl = mm.morphTargetInfluences;
+        if (!infl || !mm.morphTargetDictionary) continue;
+        for (let i = 0; i < infl.length; i++) infl[i] = 0;
+        for (const [k, v] of Object.entries(morphObj || {})) {
+          const idx = mm.morphTargetDictionary[k];
+          if (idx !== undefined) infl[idx] = Math.max(0, Math.min(1, Number(v) || 0));
+        }
+      }
+    }
+
+    async function boot() {
+      const [cornerGltf, v44Gltf, v42Gltf, standInTex, mpResp] = await Promise.all([
+        loadGLTF('./assets/models/street_corner_v43.glb'),
+        loadGLTF('./assets/models/ivo_cyborg_master_v44.glb'),
+        loadGLTF('./assets/models/ivo_v42_baseline.glb'),
+        loadTex('./assets/textures_v43/live_action_standin_sheet_v44.png'),
+        fetch('/mp_curves.json').then((r) => r.json()),
+      ]);
+      mpTimeline = mpResp.frames || [];
+      liveStandIn = createLiveActionHumanStandInPlate(standInTex);
+
+      cornerGltf.scene.traverse((o) => {
+        if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+      });
+      scene.add(cornerGltf.scene);
+
+      ivoV44.root = v44Gltf.scene;
+      ivoV44.root.traverse((o) => {
+        if (o.isMesh) {
+          o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
+          if (o.morphTargetDictionary && Object.keys(o.morphTargetDictionary).length > 0) {
+            ivoV44.morphMeshes.push(o);
+            ivoV44.morphDict = o.morphTargetDictionary;
+          }
+        }
+        if (o.isBone || o.type === 'Bone') {
+          o.userData.restQuat = o.quaternion.clone();
+          ivoV44.bones[o.name] = o;
+        }
+        if (o.name && o.name.startsWith('GLOW_')) {
+          ivoV44.glowNodes.push(o);
+          o.visible = false;
+        }
+      });
+      ivoAnchor.add(ivoV44.root);
+
+      ivoV42.root = v42Gltf.scene;
+      ivoV42.root.visible = false;
+      ivoV42.root.traverse((o) => {
+        if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; }
+        if (o.name && o.name.startsWith('GLOW_')) {
+          ivoV42.glowNodes.push(o);
+          o.visible = false;
+        }
+      });
+      ivoAnchor.add(ivoV42.root);
+
+      window.__STAGE_V44__ = {
+        ready: true,
+        morphTargetsLoaded: Object.keys(ivoV44.morphDict),
+        configureMatchedComparison({ version = 'V44', glow = false, framing = 'CLOSEUP', poseMode = 'RECOGNITION' }) {
+          slateTop.style.display = 'none';
+          beatPill.style.display = 'none';
+          subtitleBar.style.display = 'none';
+          liveStandIn.root.visible = false;
+
+          ivoAnchor.position.set(2.85, 0.0, 2.55);
+          ivoAnchor.rotation.set(0, -0.18, 0);
+
+          ivoV44.root.visible = version === 'V44';
+          ivoV42.root.visible = version === 'V42';
+          for (const g of ivoV44.glowNodes) g.visible = Boolean(glow);
+          for (const g of ivoV42.glowNodes) g.visible = Boolean(glow);
+
+          if (version === 'V44') {
+            resetAllIvoV44BonesAndMorphs();
+            const fr145 = mpTimeline[145] || null;
+            if (poseMode === 'RAW_MEDIAPIPE' && fr145) {
+              applyBoneDelta(ivoV44.bones.Head, -0.015, 0.04, 0.02);
+              applyBoneDelta(ivoV44.bones.Eye_L, 0.0, 0.03, 0);
+              applyBoneDelta(ivoV44.bones.Eye_R, 0.0, 0.03, 0);
+              setMorphMapOnIvoV44(fr145.rawTransfer);
+            } else if (poseMode === 'REFINED_HESITATION' && fr145) {
+              applyBoneDelta(ivoV44.bones.Head, 0.045, 0.06, -0.035);
+              applyBoneDelta(ivoV44.bones.Eye_L, 0.075, 0.09, 0);
+              applyBoneDelta(ivoV44.bones.Eye_R, 0.075, 0.095, 0);
+              setMorphMapOnIvoV44(fr145.animatorRefined);
+            } else {
+              // Subtle recognition close-up pose
+              applyBoneDelta(ivoV44.bones.Head, -0.022, 0.055, 0.038);
+              applyBoneDelta(ivoV44.bones.Eye_L, -0.018, 0.085, 0);
+              applyBoneDelta(ivoV44.bones.Eye_R, -0.018, 0.090, 0);
+              setMorphMapOnIvoV44({
+                brow_inner_up: 0.36,
+                brow_outer_up_L: 0.42,
+                brow_outer_up_R: 0.26,
+                eye_squint_L: 0.18,
+                eye_squint_R: 0.16,
+                smile_warm: 0.30,
+                lip_part_breath: 0.16,
+              });
+            }
+          }
+
+          if (framing === 'CLOSEUP') {
+            camera.fov = 34;
+            camera.updateProjectionMatrix();
+            camera.position.set(2.68, 1.67, 3.42);
+            camera.lookAt(2.84, 1.635, 2.55);
+          } else {
+            camera.fov = 42;
+            camera.updateProjectionMatrix();
+            camera.position.set(1.35, 1.52, 5.15);
+            camera.lookAt(3.05, 1.32, 2.45);
+          }
+          renderer.render(scene, camera);
+        },
+
+        initCrossingFilm() {
+          slateTop.style.display = 'block';
+          beatPill.style.display = 'block';
+          ivoV42.root.visible = false;
+          ivoV44.root.visible = true;
+          for (const g of ivoV44.glowNodes) g.visible = false; // Glow strictly OFF!
+          liveStandIn.root.visible = true;
+
+          // Position Ivo on screen-right in the warm brass-lantern light pool
+          ivoAnchor.position.set(2.82, 0.0, 2.52);
+          ivoAnchor.rotation.set(0, -0.28, 0);
+          resetAllIvoV44BonesAndMorphs();
+        },
+
+        stepCrossingFilmFrame(fi, fps = 24) {
+          const tSec = fi / fps;
+          const mpFrame = mpTimeline[Math.min(fi, mpTimeline.length - 1)] || {};
+          const morphs = { ...(mpFrame.animatorRefined || {}) };
+          const beat = mpFrame.beat || 'SILENT_THOUGHT';
+
+          // 1. Live-Action Human Stand-In steps forward across the threshold (0.0s..3.2s) and holds steady facing Ivo
+          const walkProg = Math.min(1.0, Math.max(0.0, tSec / 3.1));
+          const easeWalk = 1.0 - Math.pow(1.0 - walkProg, 2.4);
+          const noraX = 1.48 + easeWalk * 0.42; // 1.48 -> 1.90
+          const noraZ = 1.85 + easeWalk * 0.82; // 1.85 -> 2.67 (foreground left in OTS!)
+          const bobY = walkProg < 0.98 ? Math.abs(Math.sin(tSec * 5.2)) * 0.016 * (1.0 - walkProg) : 0.0;
+          liveStandIn.root.position.set(noraX, bobY, noraZ);
+          // Cycle smoothly through real live-action human stand-in camera frames (natural blinks & micro-motion)
+          const spriteIdx = Math.floor((tSec * 2.2)) % 16;
+          liveStandIn.setSpriteFrame(spriteIdx);
+
+          // 2. Smooth 50mm Cinema Camera:
+          //   0.00s..2.50s: Shared Medium Two-Shot holding live-action Nora crossing & Ivo noticing
+          //   2.50s..4.10s: Smooth push-in into held Over-the-Shoulder (OTS) Close-Up on Ivo's face
+          //   4.10s..15.00s: Held tight OTS Close-Up (live-action Nora's hair/shoulder on left edge, Ivo's bare face filling right 2/3!)
+          const camPush = Math.min(1.0, Math.max(0.0, (tSec - 2.3) / 1.85));
+          const sCam = camPush * camPush * (3.0 - 2.0 * camPush); // smoothstep
+
+          camera.fov = 36.0 - sCam * 5.0; // 36 deg -> 31 deg (true ~55mm portrait close-up)
+          camera.updateProjectionMatrix();
+
+          const camX = THREE.MathUtils.lerp(1.92, 2.26, sCam);
+          const camY = THREE.MathUtils.lerp(1.56, 1.655, sCam);
+          const camZ = THREE.MathUtils.lerp(4.48, 3.48, sCam);
+          camera.position.set(camX, camY, camZ);
+
+          const lookX = THREE.MathUtils.lerp(2.26, 2.70, sCam);
+          const lookY = THREE.MathUtils.lerp(1.50, 1.635, sCam);
+          const lookZ = THREE.MathUtils.lerp(2.38, 2.52, sCam);
+          camera.lookAt(lookX, lookY, lookZ);
+
+          // Keep live-action billboard facing camera smoothly without twisting
+          liveStandIn.plateMesh.lookAt(camera.position.x, liveStandIn.root.position.y + 1.24, camera.position.z);
+
+          // 3. Weta / Alita Acting Timing on Ivo (Glow OFF):
+          //   - t = 1.20s: 3D Eyes dart onto Nora FIRST (+0.14s eye-lead before head starts turning at t = 1.34s!)
+          //   - t = 4.80s..7.80s (HESITATION_LIP_PRESS): Ivo almost speaks, presses lips together, eyes drop briefly in thought,
+          //     organic right shoulder shifts back while heavier porcelain-titanium left arm trails with damped inertia!
+          //   - t = 7.80s..9.30s (RESOLVE): 3D eyes rise back to lock onto Nora's eyeline
+          //   - t = 9.30s..10.00s (PRE_SPEECH_BREATH): Chest inhalation & lip part
+          //   - t = 10.00s..14.60s (SPEECH): Quiet spoken line with natural viseme articulation!
+          const eyeEngage = Math.min(1.0, Math.max(0.0, (tSec - 1.20) / 0.18));
+          const headEngage = Math.min(1.0, Math.max(0.0, (tSec - 1.34) / 0.65));
+          const headSmooth = headEngage * headEngage * (3.0 - 2.0 * headEngage);
+
+          // Biological micro-saccades between Nora's left & right eye (±0.028 rad)
+          const saccadeYaw = (Math.floor(tSec * 1.7) % 2 === 0 ? 0.024 : -0.020) * eyeEngage;
+          let eyePitch = -0.015 * eyeEngage;
+          let eyeYaw = (0.16 * eyeEngage - 0.05 * headSmooth) + saccadeYaw;
+          let headYaw = 0.14 * headSmooth;
+          let headPitch = -0.015 * headSmooth;
+          let headRoll = 0.025 * headSmooth;
+
+          // Hesitation beat (4.80s .. 7.80s): downward thoughtful glance + slight head dip & pullback
+          let hesWeight = 0.0;
+          if (tSec >= 4.80 && tSec < 7.80) {
+            hesWeight = Math.sin(((tSec - 4.80) / 3.00) * Math.PI);
+            eyePitch += 0.105 * hesWeight; // +X pitch looks slightly downward in bone space
+            eyeYaw -= 0.045 * hesWeight;
+            headPitch += 0.052 * hesWeight;
+            headRoll -= 0.042 * hesWeight;
+          }
+
+          // Natural asymmetric blinks (16ms L/R lag!) at t=2.95s, t=5.45s (hesitation blink), t=8.95s (resolve blink)
+          for (const bt of [2.95, 5.45, 8.95, 12.60]) {
+            const dl = Math.abs(tSec - bt);
+            const dr = Math.abs(tSec - (bt + 0.016));
+            if (dl < 0.085) morphs.blink_L = Math.max(morphs.blink_L || 0, Math.cos((dl / 0.085) * Math.PI * 0.5));
+            if (dr < 0.085) morphs.blink_R = Math.max(morphs.blink_R || 0, Math.cos((dr / 0.085) * Math.PI * 0.5));
+          }
+
+          // Spoken viseme modulation during SPEECH (10.00s .. 14.45s) — NEVER before 10.00s!
+          const isSpeaking = tSec >= 10.00 && tSec <= 14.45;
+          if (!isSpeaking) {
+            morphs.mouth_viseme_aa = 0;
+            morphs.mouth_viseme_oh = 0;
+            morphs.mouth_viseme_ee = 0;
+            if (tSec < 9.30) morphs.jaw_open = Math.min(morphs.jaw_open || 0, 0.04);
+          } else {
+            const spT = tSec - 10.00;
+            const syl = Math.max(0, Math.sin(spT * 11.2) * 0.5 + 0.5);
+            const pauseGap = (spT > 1.55 && spT < 2.05) ? 0.15 : 1.0; // Natural breath pause after "untranslated..."
+            morphs.jaw_open = Number((0.10 + 0.28 * syl * pauseGap).toFixed(4));
+            morphs.mouth_viseme_aa = Number((0.26 * Math.max(0, Math.sin(spT * 9.4)) * pauseGap).toFixed(4));
+            morphs.mouth_viseme_oh = Number((0.24 * Math.max(0, Math.cos(spT * 7.8)) * pauseGap).toFixed(4));
+            morphs.mouth_viseme_ee = Number((0.20 * Math.max(0, Math.sin(spT * 13.1 + 1.1)) * pauseGap).toFixed(4));
+          }
+
+          // Involuntary Weta breathing + mechanical-vs-organic shoulder inertia lag during hesitation
+          const breathWave = Math.sin(tSec * 2.1) * 0.5 + 0.5;
+          const preBreathBoost = (tSec >= 9.30 && tSec < 10.00) ? Math.sin(((tSec - 9.30) / 0.70) * Math.PI) * 0.035 : 0.0;
+          const hesLag = Math.max(0, Math.sin(((Math.max(4.80, Math.min(8.08, tSec)) - 5.08) / 3.00) * Math.PI));
+
+          applyBoneDelta(ivoV44.bones.Spine, -0.018 * breathWave - preBreathBoost + 0.026 * hesWeight, 0.022 * hesWeight, 0);
+          applyBoneDelta(ivoV44.bones.Chest, -0.022 * breathWave - preBreathBoost, 0.030 * headSmooth, 0.012 * hesWeight);
+          applyBoneDelta(ivoV44.bones.Neck, headPitch * 0.35, headYaw * 0.38, headRoll * 0.30);
+          applyBoneDelta(ivoV44.bones.Head, headPitch * 0.65, headYaw * 0.62, headRoll * 0.70);
+          applyBoneDelta(ivoV44.bones.Eye_L, eyePitch, eyeYaw, 0);
+          applyBoneDelta(ivoV44.bones.Eye_R, eyePitch, eyeYaw * 1.03, 0);
+
+          // Organic right arm responds immediately to breath/hesitation; porcelain-titanium left arm trails smoothly
+          applyBoneDelta(ivoV44.bones.RightUpperArm, 0.04 + 0.035 * hesWeight, 0.08, 0.02 * breathWave);
+          applyBoneDelta(ivoV44.bones.RightLowerArm, -0.16 - 0.05 * hesWeight, 0, 0);
+          applyBoneDelta(ivoV44.bones.LeftUpperArm, -0.03 + 0.022 * hesLag, -0.08, -0.01 * breathWave);
+          applyBoneDelta(ivoV44.bones.LeftLowerArm, -0.19 - 0.03 * hesLag, 0, 0);
+
+          setMorphMapOnIvoV44(morphs);
+
+          const beatLabels = {
+            SILENT_THOUGHT: 'BEAT 1 · THRESHOLD ARRIVAL & +0.14s 3D EYE-LEAD (SILENT)',
+            RECOGNITION: 'BEAT 2 · SILENT RECOGNITION (GLOW OFF · MEDIAPIPE + ANIMATOR)',
+            HESITATION_LIP_PRESS: 'BEAT 3 · INTERNAL HESITATION & LIP-PRESS (SILENT HOLD)',
+            RESOLVE: 'BEAT 4 · QUIET RESOLVE & EYELINE LOCK (SILENT HOLD)',
+            PRE_SPEECH_BREATH: 'BEAT 5 · PRE-SPEECH INTAKE BREATH',
+            SPEECH: 'BEAT 6 · SPOKEN WELCOME (SHARED LIVE-ACTION COMPOSITING SHOT)',
+          };
+          beatPill.textContent = `${beatLabels[beat] || beat} · t=${tSec.toFixed(2)}s`;
+
+          if (isSpeaking) {
+            subtitleBar.style.display = 'block';
+            subtitleBar.textContent = tSec < 11.85
+              ? 'Ivo: "You came through untranslated..."'
+              : 'Ivo: "Stay in the lantern light—the Ring hasn\'t let go of the street yet."';
+          } else {
+            subtitleBar.style.display = 'none';
+          }
+
+          renderer.render(scene, camera);
+          return {
+            frameIndex: fi,
+            tSec: Number(tSec.toFixed(4)),
+            beat,
+            isSpeaking,
+            eyeLYaw: Number(eyeYaw.toFixed(4)),
+            eyeLPitch: Number(eyePitch.toFixed(4)),
+            headYaw: Number(headYaw.toFixed(4)),
+            hesitationWeight: Number(hesWeight.toFixed(4)),
+            morphs,
+          };
+        },
+      };
+    }
+
+    boot().catch((e) => console.error('STAGE_V44_BOOT_ERR:', e));
+  </script>
+</body>
+</html>

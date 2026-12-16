@@ -737,21 +737,21 @@
 
   function getStepAStatusColors(status) {
     if (status === 'SENT_TO_METAMASK' || status === 'PREPARING_WALLET') {
-      return { border: '#54ecff', bg: 'rgba(84,236,255,0.10)', fg: '#aef6ff', badge: 'REQUEST SENT · REVIEW IN METAMASK' };
+      return { border: '#54ecff', bg: 'rgba(84,236,255,0.10)', fg: '#aef6ff', badge: 'Handed to Wallet' };
     }
     if (status === 'AWAITING_RECEIPT') {
-      return { border: '#54ecff', bg: 'rgba(84,236,255,0.10)', fg: '#aef6ff', badge: 'SUBMITTED · NOT YET CONFIRMED' };
+      return { border: '#54ecff', bg: 'rgba(84,236,255,0.10)', fg: '#aef6ff', badge: 'Pending on Chain 777111' };
     }
     if (status === 'STATUS_UNKNOWN') {
-      return { border: '#ffbe5c', bg: 'rgba(255,190,92,0.12)', fg: '#ffe0a6', badge: 'PENDING / STATUS UNKNOWN · RETRY BLOCKED' };
+      return { border: '#ffbe5c', bg: 'rgba(255,190,92,0.12)', fg: '#ffe0a6', badge: 'Pending on Chain 777111 · Status Unknown' };
     }
     if (status === 'REJECTED' || status === 'ERROR') {
-      return { border: '#ff7b7b', bg: 'rgba(255,123,123,0.10)', fg: '#ffc4c4', badge: status === 'REJECTED' ? 'REJECTED · READY' : 'ACTION STOPPED' };
+      return { border: '#ff7b7b', bg: 'rgba(255,123,123,0.10)', fg: '#ffc4c4', badge: status === 'REJECTED' ? 'Rejected by User' : 'Action Stopped' };
     }
     if (status === 'CONFIRMED') {
-      return { border: '#5ceab8', bg: 'rgba(92,234,184,0.10)', fg: '#aef6dc', badge: 'CONFIRMED ON-CHAIN' };
+      return { border: '#5ceab8', bg: 'rgba(92,234,184,0.10)', fg: '#aef6dc', badge: 'Confirmed on Chain 777111' };
     }
-    return { border: 'rgba(84,236,255,0.35)', bg: '#050d16', fg: '#cde4f5', badge: 'READY' };
+    return { border: 'rgba(84,236,255,0.35)', bg: '#050d16', fg: '#cde4f5', badge: 'Ready' };
   }
 
   function updateStepABenchDomOnly() {

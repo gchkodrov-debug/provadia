@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0818" />
+  <meta name="description" content="EP02 — Enchanted Animated Fairy-Tale Kingdom: unfolding origami castles, luminous ink-scroll bridges, stylized projections of Solnik & Ivo, hosted by #102 Lyra Inkweaver." />
+  <title>EP02 — Enchanted Animated Kingdom · PROVADIA v45</title>
+  <script src="/provadia_site_config.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+</head>
+<body>
+  <canvas id="epRealmCanvas" aria-label="EP02 Enchanted Animated Fairy-Tale Kingdom 3D Realm"></canvas>
+  <script type="module">
+    import * as THREE from 'three';
+    import { mountEpisodeRealmV45 } from '/js/provadia_episode_realms_engine_v45.mjs';
+
+    mountEpisodeRealmV45(THREE, {
+      realmId: 'EP02',
+      title: 'EP02 · Enchanted Animated Kingdom',
+      subtitle: 'Episode Realm 02 · Origami Castles & Luminous Ink Bridges',
+      skyHex: 0x160d2e,
+      fogHex: 0x201342,
+      fogDensity: 0.011,
+      groundHex: 0x1b2b3e,
+      hemiSkyHex: 0xffd2f0,
+      hemiGroundHex: 0x1d1b3a,
+      sunHex: 0xffe4b8,
+      surferParticleHex: 0xffa6e8,
+      extraPortals: [
+        { id: 'W01', label: 'W01 Archive', href: '/w01_eternal_archive_world.html', colorHex: 0x54e8ff },
+        { id: 'W15_PLAZA', label: 'W15 Plaza', href: '/w15_agents.html', colorHex: 0xecc46a },
+      ],
+      companions: [
+        {
+          id: 'AGT-102',
+          name: '#102 Lyra Inkweaver',
+          shortName: 'Lyra (#102)',
+          role: 'Keeper of the Unfolding Origami Castles',
+          pos: [-3.5, 0, 5.5],
+          robeHex: 0x6d28d9,
+          glowHex: 0xf472b6,
+          lines: [
+            'Welcome to EP02 — the Enchanted Animated Kingdom. Watch the origami towers unfold along the luminous ink-scroll bridges.',
+            'Every fold in this realm echoes the Chronicle: notice the stylized projections of Solnik and Ivo watching from the central terrace.',
+            'Step through any glowing arch or use the top bar to travel back to Atlantis, W15 Cinema, or onward to EP03 Cosmic Nebula.',
+          ],
+        },
+        {
+          id: 'PROJ-SOLNIK-IVO',
+          name: 'Solnik & Ivo (Stylized Projection)',
+          shortName: 'Solnik & Ivo',
+          role: 'Living Ink Projections',
+          pos: [3.5, 0, 4.5],
+          robeHex: 0xd97706,
+          glowHex: 0xfde047,
+          lines: [
+            'Solnik (Projection): "Even in origami and ink, the same living resonance links every realm of PROVADIA."',
+            'Ivo (Projection): "Have you checked Door 08 or Tag 419 back at the Threshold Arch? The Chronicle remembers every step."',
+          ],
+        },
+      ],
+      onBuildWorld({ THREE, scene }) {
+        // 1. Unfolding Cel-Shaded Origami Castles (3 articulated petal-towers)
+        const paperMat = new THREE.MeshToonMaterial({ color: 0xfef3c7 });
+        const roofMat = new THREE.MeshToonMaterial({ color: 0xec4899 });
+        const goldEdgeMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.7, roughness: 0.25 });
+        const castlePetals = [];
+
+        const castleCoords = [[0, -10], [-11, -7], [11, -7]];
+        castleCoords.forEach(([cx, cz], idx) => {
+          const grp = new THREE.Group();
+          grp.position.set(cx, 0, cz);
+          const core = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.2, 6.5 + idx, 6), paperMat);
+          core.position.y = 3.25;
+          const spire = new THREE.Mesh(new THREE.ConeGeometry(2.1, 4.2, 6), roofMat);
+          spire.position.y = 8.4 + idx * 0.4;
+          grp.add(core, spire);
+
+          for (let p = 0; p < 4; p += 1) {
+            const a = (p / 4) * Math.PI * 2;
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(1.8, 3.6, 0.14), paperMat);
+            wing.position.set(Math.cos(a) * 2.1, 2.2, Math.sin(a) * 2.1);
+            wing.rotation.y = -a + Math.PI * 0.5;
+            grp.add(wing);
+            castlePetals.push({ mesh: wing, phase: p + idx });
+          }
+          scene.add(grp);
+        });
+
+        // 2. Luminous Ink-Scroll Bridges
+        const inkMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          emissive: new THREE.Color(0x0ea5e9),
+          emissiveIntensity: 0.75,
+          roughness: 0.3,
+        });
+        for (let b = -1; b <= 1; b += 1) {
+          const curve = new THREE.QuadraticBezierCurve3(
+            new THREE.Vector3(b * 4, 0.15, 12),
+            new THREE.Vector3(b * 6, 1.9, 1),
+            new THREE.Vector3(b * 9, 0.25, -8),
+          );
+          const bridge = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.55, 6, false), inkMat);
+          const trim = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.12, 5, false), goldEdgeMat);
+          trim.position.y = 0.45;
+          scene.add(bridge, trim);
+        }
+
+        // 3. Animated Origami Crane Creatures
+        const cranes = [];
+        const craneMat = new THREE.MeshToonMaterial({ color: 0xf9a8d4 });
+        for (let c = 0; c < 12; c += 1) {
+          const crane = new THREE.Group();
+          const body = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), craneMat);
+          const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.05, 0.36), paperMat);
+          wingL.position.x = -0.38;
+          const wingR = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.05, 0.36), paperMat);
+          wingR.position.x = 0.38;
+          crane.add(body, wingL, wingR);
+          scene.add(crane);
+          cranes.push({ crane, wingL, wingR, angle: (c / 12) * Math.PI * 2, radius: 7 + (c % 3) * 3.5, y: 4.5 + (c % 4) * 1.1 });
+        }
+
+        return {
+          tick(t, _dt, motion) {
+            for (const p of castlePetals) {
+              p.mesh.rotation.z = Math.sin(t * 0.9 + p.phase) * 0.14 * motion;
+            }
+            for (const cr of cranes) {
+              const a = cr.angle + t * 0.32 * motion;
+              cr.crane.position.set(Math.cos(a) * cr.radius, cr.y + Math.sin(t * 2 + cr.angle) * 0.35 * motion, Math.sin(a) * cr.radius - 4);
+              cr.crane.rotation.y = -a;
+              const flap = Math.sin(t * 7.5 + cr.angle) * 0.48 * motion;
+              cr.wingL.rotation.z = flap;
+              cr.wingR.rotation.z = -flap;
+            }
+          },
+        };
+      },
+    });
+  </script>
+</body>
+</html>

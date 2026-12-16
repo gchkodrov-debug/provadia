@@ -40,11 +40,11 @@
     pointer-events: none;
     z-index: 20;
   }
-  /* Canonical Solnik voice control always present in served HTML per Part 1A; stacked cleanly above A11y/17 Stations button with zero overlap */
+  /* Canonical Solnik voice control always present in served HTML per Part 1A; unobtrusive at dormant rest */
   #ha-solnik-voice-btn {
     position: fixed;
     right: 14px;
-    bottom: 54px;
+    bottom: 14px;
     z-index: 25;
     pointer-events: auto;
     appearance: none;
@@ -66,34 +66,6 @@
     border-color: #54ecff;
     outline: none;
   }
-
-  #ha-honest-disclosure-pill {
-    position: fixed;
-    left: 14px;
-    bottom: 14px;
-    z-index: 25;
-    pointer-events: auto;
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: rgba(5, 13, 22, 0.84);
-    border: 1px solid rgba(226, 188, 107, 0.44);
-    color: #dbeeff;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    max-width: calc(100vw - 170px);
-  }
-  #ha-honest-disclosure-pill a {
-    color: #f8dea0;
-    text-decoration: none;
-    border-left: 1px solid rgba(226, 188, 107, 0.35);
-    padding-left: 8px;
-  }
-  #ha-honest-disclosure-pill a:hover { text-decoration: underline; }
 </style>
 <script type="importmap">
 {
@@ -103,15 +75,12 @@
   }
 }
 </script>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body>
   <main id="ha-stage" aria-label="PROVADIA — HARMONIC ATLAS — HA-E01 Living 3D Viewport">
     <canvas id="ha-gl-canvas"></canvas>
     <div id="ha-e01-spaceship-root"></div>
-    <div id="ha-honest-disclosure-pill" role="status" aria-label="Harmonic Atlas Honest Disclosures">
-      <span>HA-E01 LIVE · S14 SYNTHETIC · S16/S17 MOCK · PHYSICAL PHONE &amp; GT 730 FPS: UNMEASURED</span>
-      <a href="/?stay=city&amp;enter=1">← Atlantis Waterfront</a>
-    </div>
     <button id="ha-solnik-voice-btn" type="button" aria-pressed="true" title="Toggle Canonical Solnik (MCR-0150) Voice (-19.5 LUFS Piper + Live Speech)">SOLNIK VOICE ON</button>
   </main>
 

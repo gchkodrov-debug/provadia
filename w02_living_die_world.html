@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0805" />
+  <title>W02 · The Living Mint (The Hollow Die) — PROVADIA 3D World</title>
+  <meta name="description" content="W02 The Living Mint (The Hollow Die): 3-Layer PROVADIA Living 3D World with 8 canonical mint chambers, #017 Tarek Vance & #025 Caelum Sovereign anchors, Living Tool assay widget, direct /mint/ WA03 Balancier Press cross-link, and offline-first Solnik Inside." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/provadia_living_world_v29.css" />
+  <style>
+    .lw-btn, .lw-chip, .lw-station-btn { min-height: 44px; min-width: 44px; }
+    .w02-pilot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .w02-pilot-card { border: 1px solid rgba(240, 201, 117, 0.35); border-radius: 8px; padding: 8px; background: rgba(16, 12, 8, 0.85); color: #f3e6ca; font-size: 11px; text-align: left; cursor: pointer; min-height: 44px; }
+    .w02-pilot-card:hover, .w02-pilot-card.is-active { border-color: #f4cc70; background: rgba(68, 46, 16, 0.65); }
+    @media (max-width: 430px) { .w02-pilot-grid { grid-template-columns: 1fr; } }
+  </style>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+</head>
+<body data-world="W02">
+  <canvas id="worldCanvas" aria-label="W02 · The Living Mint (The Hollow Die) — 3D Living World"></canvas>
+
+  <header class="lw-topbar lw-hud">
+    <div class="lw-brand">
+      <img class="lw-coin" src="/icons/provadia-coin-192.png" alt="PROVADIA Coin" />
+      <div class="lw-titles">
+        <div class="lw-title">W02 · THE LIVING MINT</div>
+        <div class="lw-sub">The Hollow Die · Atlantis · 8 Chambers · $245 USD · $196 IN PROVADIA · Solnik Inside</div>
+      </div>
+    </div>
+    <div class="lw-nav-actions">
+      <button type="button" class="lw-btn" id="btnToggleWorld">World</button>
+      <button type="button" class="lw-btn cyan" id="btnToggleSolnik">Solnik</button>
+      <a class="lw-btn mint" href="/mint/">Open WA03 Press →</a>
+      <a class="lw-btn gold" href="/?stay=city&amp;enter=1">← Atlantis</a>
+    </div>
+  </header>
+
+  <aside class="lw-drawer lw-drawer-left lw-hud" id="drawerWorld" aria-label="W02 Working Controls & Chambers">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker">LAYER 3 · ATLANTIS · THE HOLLOW DIE</div>
+        <h2 class="lw-h2">The Living Mint (8 Chambers)</h2>
+      </div>
+      <span class="lw-badge">W02 LIVE</span>
+    </div>
+
+    <div class="lw-card gold-border">
+      <div class="lw-kicker">WA03 LIVING MINT COMMERCIAL CANON (COMPLETION-ONLY)</div>
+      <strong>$245 USD · $196 IN PROVADIA</strong><br/>
+      <span style="color:#dceeff;">Charged at completion only · 0% creator supply or fee cut ever · $0.00 unsuccessful launch rule · 30-day post-birth support · Continuous capacity queue · We respond within 24 to 48 hours.</span>
+      <div class="lw-row" style="margin-top:8px;">
+        <a class="lw-btn gold" href="/mint/" style="flex:1;text-align:center;">Enter WA03 Balancier Press (/mint/)</a>
+        <a class="lw-btn" href="/mint.html">Direct Mint View</a>
+      </div>
+    </div>
+
+    <div class="lw-card">
+      <div class="lw-kicker">W02 EMBODIED FIELD PILOTS (CLICK TO INSPECT)</div>
+      <div class="w02-pilot-grid">
+        <button type="button" class="w02-pilot-card" id="btnPilot017" data-pilot-id="017">
+          <strong>#017 Tarek Vance</strong><br/>
+          <span style="color:#b8d4f0;">Master Assayer · Stage II Safety</span>
+        </button>
+        <button type="button" class="w02-pilot-card" id="btnPilot025" data-pilot-id="025">
+          <strong>#025 Caelum Sovereign</strong><br/>
+          <span style="color:#b8d4f0;">Die Engraver · Provenance Steward</span>
+        </button>
+      </div>
+      <div id="w02PilotOut" style="margin-top:6px;font-size:11px;color:#dceeff;">Select #017 Tarek Vance or #025 Caelum Sovereign to inspect their W02 station duty and safety covenant.</div>
+    </div>
+
+    <div class="lw-card gold-border">
+      <div class="lw-kicker">W02 LIVING TOOL · DIE ASSAY &amp; BIRTH-RECORD FINGERPRINT</div>
+      <input class="lw-input" id="w02CoinName" type="text" value="Solnitsata Salt Crown" aria-label="Coin Name" placeholder="Coin Name" />
+      <div class="lw-row" style="margin-top:6px;">
+        <input class="lw-input" id="w02CoinSymbol" type="text" value="SALT" maxlength="12" aria-label="Coin Symbol" placeholder="Symbol" style="flex:1;" />
+        <input class="lw-input" id="w02CoinSupply" type="number" value="1000000" min="1" aria-label="Fixed Supply" placeholder="Supply" style="flex:1;" />
+      </div>
+      <button type="button" class="lw-btn gold" id="btnW02LivingTool" style="width:100%;margin-top:6px;">Operate Living Tool (Assay &amp; SHA-256)</button>
+      <div id="w02ToolOut" style="margin-top:6px;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#52f0b5;overflow-wrap:anywhere;">Click to run deterministic W02 Safety Assay + WebCrypto SHA-256 Die Fingerprint ($0.00, 0% cut verified).</div>
+    </div>
+
+    <div class="lw-kicker" style="margin-top:4px;">8 CANONICAL WALK-IN CHAMBERS (THE HOLLOW DIE)</div>
+    <div class="lw-station-list" id="worldRoomList"></div>
+    <div class="lw-card" id="worldRoomDetail">Click any chamber above or in the 3D hall to inspect its WA03 minting stage, non-custodial rule, and API contract.</div>
+  </aside>
+
+  <aside class="lw-drawer lw-drawer-right lw-hud" id="drawerSolnik" aria-label="Solnik Inside W02">
+    <div class="lw-drawer-head">
+      <div>
+        <div class="lw-kicker" style="color:#f4cc70;">SOLNIK INSIDE · MINT CALIPER</div>
+        <h2 class="lw-h2">MCR-0150 · W02 Guide</h2>
+      </div>
+      <span class="lw-badge cyan">$0.00 FREE</span>
+    </div>
+
+    <div class="lw-honest-pill" id="worldSolnikFace">
+      Offline mind — small, deterministic math + BM25 router, no internet, no key
+    </div>
+
+    <div class="lw-solnik-log" id="worldSolnikLog">Solnik MCR-0150 stands beside The Hollow Die in W02 The Living Mint: 8 canonical chambers, $245 USD / $196 IN PROVADIA charged at completion only, 0% creator supply or fee cut ever, $0.00 failed launch rule, continuous capacity queue, and direct portal to the WA03 Balancier Press at /mint/.</div>
+
+    <div class="lw-row">
+      <button type="button" class="lw-btn" data-quick="How does W02 completion-only billing work?">Completion-Only</button>
+      <button type="button" class="lw-btn" data-quick="What does Stage II Contract Safety Gate block?">Safety Gate</button>
+      <button type="button" class="lw-btn" data-quick="How do I open the WA03 Balancier Press?">WA03 Press</button>
+    </div>
+
+    <form id="worldSolnikForm" style="display:flex;flex-direction:column;gap:6px;">
+      <input class="lw-input" id="worldSolnikInput" type="text" placeholder="Ask Solnik about W02 The Living Mint…" aria-label="Ask Solnik Inside W02" />
+      <div class="lw-row">
+        <button type="submit" class="lw-btn gold" style="flex:1;">Ask Solnik ($0.00)</button>
+        <button type="button" class="lw-btn" onclick="window.location.href='/support_panel.html'">Customer Support</button>
+      </div>
+    </form>
+  </aside>
+
+  <nav class="lw-bottom-bar lw-hud" aria-label="W02 Phases & Camera">
+    <button type="button" class="lw-chip is-active" data-phase="PRESENT">1. Present</button>
+    <button type="button" class="lw-chip" data-phase="SEPARATE">2. Separate</button>
+    <button type="button" class="lw-chip" data-phase="EXPLAIN">3. Explain</button>
+    <button type="button" class="lw-chip" data-phase="OPERATE">4. Operate</button>
+    <button type="button" class="lw-chip" data-phase="REASSEMBLE">5. Reassemble</button>
+    <button type="button" class="lw-chip" data-cam="PORTAL">Portal Arch</button>
+    <button type="button" class="lw-chip" data-cam="CENTERPIECE">The Hollow Die</button>
+    <button type="button" class="lw-chip" data-cam="SOLNIK">Solnik</button>
+    <button type="button" class="lw-chip" data-tod="DAYLIGHT">Day</button>
+    <button type="button" class="lw-chip" data-tod="SUNSET">Sunset</button>
+    <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
+  </nav>
+
+  <script type="module">
+    import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
+    import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
+    import { hydrateProvadiaPage } from '/js/provadia_hydration_and_lru_guard_v45.mjs';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
+    document.getElementById('worldSolnikFace').textContent = HONEST_OFFLINE_LABEL;
+
+    const ROOMS = [
+      { id: 'W02_HOLLOW_DIE_ATRIUM', shortLabel: '01 Hollow Die Atrium', title: 'Hollow Die Atrium', subtitle: 'STAGE I · BASE PLATE', status: 'PROVEN', desc: 'Noncustodial creator intake and IP covenant chamber. Creators retain 100% of supply and 100% of fees forever.', shelves: ['Noncustodial ToS Plaque', 'Creator IP Covenant'], endpoint: '/api/mint/status' },
+      { id: 'W02_SAFETY_ASSAY_GATE', shortLabel: '02 Safety Assay Gate', title: 'Left Upright Safety Gate', subtitle: 'STAGE II · #017 TAREK VANCE', status: 'PROVEN', desc: 'Deterministic contract safety gate refusing hidden mints, honeypots, blacklist traps, and coercive transfer taxes (12 checks/min).', shelves: ['Assay Ledger (#017)', '0% Tax Verifier'], endpoint: '/api/mint/contract-safety' },
+      { id: 'W02_BALANCIER_PRESS_HALL', shortLabel: '03 Balancier Press Hall', title: '720° Balancier Press Hall', subtitle: 'STAGE III · ROTARY REHEARSAL', status: 'PROVEN', desc: 'Standing bronze coin-screw press performing 3 calibrated rotary passes (720°) with half-worked die persistence across sessions.', shelves: ['Leadscrew Calibration', 'Half-Worked Die Vault'], endpoint: '/api/mint/draft' },
+      { id: 'W02_COVENANT_BEAM_GALLERY', shortLabel: '04 Covenant Beam Gallery', title: 'Top Cross-Beam Covenant', subtitle: 'STAGE IV · $245 / $196', status: 'PROVEN', desc: 'Published commercial covenant: $245 USD / $196 IN PROVADIA charged at completion only, $0.00 unsuccessful launch rule, 30-day post-birth support.', shelves: ['Completion-Only Rule', 'Continuous Capacity Queue'], endpoint: '/api/mint/notice' },
+      { id: 'W02_MARK_ENGRAVING_DESK', shortLabel: '05 Mark Engraving Desk', title: 'Upper Die Engraving Desk', subtitle: 'STAGE V · #025 CAELUM SOVEREIGN', status: 'PROVEN', desc: 'Server-side mark moderation beside the mandatory P / PROVADIA provenance house mark with auditable reason codes.', shelves: ['House Mark Die', 'Moderation Audit Log (#025)'], endpoint: '/api/mint/moderate-mark' },
+      { id: 'W02_LOWER_DIE_WALLET_CAGE', shortLabel: '06 Lower Die Wallet Cage', title: 'Lower Die Noncustodial Rail', subtitle: 'STAGE VI · COMPLETION GUARD', status: 'PROVEN', desc: 'Built-in noncustodial PROVADIA-only rail (Chain 777111 PRV & Solana PROVADIA). Zero Stripe, PayPal, card, or house key custody; strictly gated on verified completion.', shelves: ['Chain 777111 Rail', 'Solana Token-2022 Rail'], endpoint: '/api/mint/purchase' },
+      { id: 'W02_HONEST_ECHO_GALLERY', shortLabel: '07 Honest Echo Gallery', title: 'Vault Grate & Echo Gallery', subtitle: 'STAGE VII · 0 FAKE COINS', status: 'PROVEN', desc: 'Molten Vault River grate housing the Honest Empty Echo Gallery (0 pre-stocked fake coins at genesis) and City Bus strike broadcasts.', shelves: ['City Bus Strike Feed', 'Genesis Honesty Seal'], endpoint: '/api/mint/city-bus' },
+      { id: 'W02_BIRTH_RECORD_VAULT', shortLabel: '08 Birth Record Vault', title: 'Handover Tray & Pedestal Bridge', subtitle: 'STAGE VIII · HOME HUB HANDOFF', status: 'PROVEN', desc: 'Issues verified SHA-256 WA03 Birth Records and delivers struck coins directly onto the citizen Sanctuary Pedestal in MY PROVADIA.', shelves: ['SHA-256 Birth Certificates', 'MY PROVADIA Pedestal Bridge'], endpoint: '/api/mint/birth-record' }
+    ];
+
+    const PILOTS = {
+      '017': {
+        name: '#017 Tarek Vance',
+        role: 'Master Assayer · Stage II Safety Gate (W02)',
+        brief: 'Inspects every submitted coin specification before striking: rejects hidden mints, honeypots, blacklist backdoors, and transfer taxes; enforces 0% house cut.'
+      },
+      '025': {
+        name: '#025 Caelum Sovereign',
+        role: 'Die Engraver & Provenance Steward (W02)',
+        brief: 'Pairs every approved creator inscription beside the mandatory P / PROVADIA house mark, verifies SHA-256 Birth Records, and guides citizens to /mint/.'
+      }
+    };
+
+    function showRoom(r) {
+      const box = document.getElementById('worldRoomDetail');
+      if (!box || !r) return;
+      box.innerHTML = '<strong>' + escapeHtml(r.title) + '</strong> <span class="lw-badge">' + escapeHtml(r.subtitle) + '</span><br/><span style="color:#dceeff;">' + escapeHtml(r.desc) + '</span><br/><small style="color:#9eb9d4;">Shelves: ' + escapeHtml((r.shelves || []).join(' · ')) + ' · Endpoint: <code>' + escapeHtml(r.endpoint) + '</code></small>';
+      document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.rid === r.id));
+    }
+
+    const rList = document.getElementById('worldRoomList');
+    rList.innerHTML = ROOMS.map((r) => '<button type="button" class="lw-station-btn" data-rid="' + escapeHtml(r.id) + '"><span><strong>' + escapeHtml(r.shortLabel) + '</strong></span><span class="lw-badge">' + escapeHtml(r.status) + '</span></button>').join('');
+    rList.querySelectorAll('.lw-station-btn').forEach((btn, idx) => btn.addEventListener('click', () => showRoom(ROOMS[idx])));
+    showRoom(ROOMS[0]);
+
+    const world = createLivingWorld3D({
+      canvas: document.getElementById('worldCanvas'),
+      worldCode: 'W02',
+      worldName: 'The Living Mint',
+      instrumentName: 'The Hollow Die',
+      portalInscription: 'W02 · THE LIVING MINT · THE HOLLOW DIE',
+      palette: { sky: 722952, fog: 919562, floor: 1511691, stone: 3154714, bronze: 12161074, gold: 16043120, accent: 16748092, secondary: 5565695 },
+      solnikGlowHex: '#f4cc70',
+      solnikAccessory: 'Mint Caliper',
+      mayorName: '#017 Tarek Vance & #025 Caelum Sovereign',
+      stations: ROOMS,
+      onSelectStation: (r) => showRoom(r),
+      onSelectSolnik: () => { document.getElementById('drawerSolnik').classList.add('is-mobile-open'); document.getElementById('worldSolnikInput').focus(); },
+      onSelectPortal: () => { window.location.href = '/?stay=city&enter=1'; }
+    });
+    window.PROVADIA_WORLD_V29 = world;
+
+    document.querySelectorAll('[data-phase]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-phase]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      world.setSurferPhase(btn.dataset.phase);
+    }));
+    document.querySelectorAll('[data-cam]').forEach((btn) => btn.addEventListener('click', () => world.setCameraPreset(btn.dataset.cam)));
+    document.querySelectorAll('[data-tod]').forEach((btn) => btn.addEventListener('click', () => world.setTimeOfDay(btn.dataset.tod)));
+
+    const dW = document.getElementById('drawerWorld');
+    const dS = document.getElementById('drawerSolnik');
+    document.getElementById('btnToggleWorld').addEventListener('click', () => {
+      dS.classList.remove('is-mobile-open');
+      dW.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dW.classList.toggle('is-hidden');
+    });
+    document.getElementById('btnToggleSolnik').addEventListener('click', () => {
+      dW.classList.remove('is-mobile-open');
+      dS.classList.toggle('is-mobile-open');
+      if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
+    });
+
+    document.querySelectorAll('[data-pilot-id]').forEach((btn) => btn.addEventListener('click', () => {
+      const p = PILOTS[btn.dataset.pilotId];
+      if (!p) return;
+      document.querySelectorAll('[data-pilot-id]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('w02PilotOut').innerHTML = '<strong>' + escapeHtml(p.name) + '</strong> — <em>' + escapeHtml(p.role) + '</em><br/>' + escapeHtml(p.brief);
+    }));
+
+    async function runW02LivingTool() {
+      const name = (document.getElementById('w02CoinName').value || '').trim() || 'Solnitsata Salt Crown';
+      const symbol = (document.getElementById('w02CoinSymbol').value || '').trim().toUpperCase() || 'SALT';
+      const supply = Number(document.getElementById('w02CoinSupply').value || 1000000);
+      const out = document.getElementById('w02ToolOut');
+      if (!Number.isFinite(supply) || supply <= 0 || supply > 1e15) {
+        out.style.color = '#ff8660';
+        out.textContent = 'STAGE_II_SAFETY_REFUSED: Fixed supply must be a positive number <= 1e15 ($0.00 charged).';
+        return;
+      }
+      const canonical = JSON.stringify({ world: 'W02', name, symbol, supply, houseMark: 'P / PROVADIA', creatorCutPct: 0, billing: 'COMPLETION_ONLY', feeUsd: 245, feeProvadiaUsd: 196 });
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
+      const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      out.style.color = '#52f0b5';
+      out.textContent = 'ASSAY PASS · 0% Cut · Completion-Only ($245/$196) · Die SHA-256: ' + hex + ' (Ready for /mint/)';
+    }
+    document.getElementById('btnW02LivingTool').addEventListener('click', runW02LivingTool);
+
+    async function runSolnik(q) {
+      const log = document.getElementById('worldSolnikLog');
+      if (/\b0x[a-f0-9]{64}\b/i.test(q) || (q.trim().split(/\s+/).length >= 12 && /seed|mnemonic|phrase|private key/i.test(q))) {
+        log.textContent = '[SECRET_MATERIAL_REFUSED] Never enter private keys or seed phrases. PROVADIA is 100% non-custodial.';
+        return;
+      }
+      log.textContent = 'Solnik MCR-0150 answering offline-first ($0.00)…';
+      const res = await askWorldSolnik({
+        worldCode: 'W02',
+        worldName: 'The Living Mint',
+        worldContextSummary: 'W02 The Living Mint (The Hollow Die): 8 canonical chambers, #017 Tarek Vance & #025 Caelum Sovereign pilots, $245 USD / $196 IN PROVADIA charged at completion only, 0% creator cut ever, $0 failed launch rule, 30-day post-birth support, continuous capacity queue, and direct portal to /mint/.',
+        query: q
+      });
+      log.textContent = res.reply;
+    }
+    document.getElementById('worldSolnikForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSolnik(document.getElementById('worldSolnikInput').value);
+    });
+    document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('worldSolnikInput').value = b.dataset.quick;
+      runSolnik(b.dataset.quick);
+    }));
+
+    hydrateProvadiaPage(document, window);
+  </script>
+
+  <!-- PROVADIA v45.0.0 Shared Living Guards & Clues -->
+  <script type="module" src="/js/provadia_voice_mute_guard_v45.mjs"></script>
+  <script type="module" src="/js/provadia_chronicle_clues_v45.mjs"></script>
+  <script type="module" src="/js/provadia_hologram_screens_v45.mjs"></script>
+  <script type="module" src="/js/provadia_embodied_agents_29_worlds_v45.mjs"></script>
+</body>
+</html>

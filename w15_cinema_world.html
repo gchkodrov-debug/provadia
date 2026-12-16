@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050914" />
+  <link rel="icon" href="/favicon.ico" />
+  <title>PROVADIA — 15 CINEMA ISLAND · Grand Sky-Amphitheater &amp; Premiere Atrium</title>
+  <meta name="description" content="PROVADIA W15 Cinema Island: Grand Sky-Amphitheater, Episode 1: The Ring premiere marquee, playable Shorts reels, Creator Hologram Ad-Slots preview, and W15 Chronicle Stele." />
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050914;
+      --panel: rgba(7, 15, 30, 0.90);
+      --border: rgba(84, 232, 255, 0.34);
+      --border-gold: rgba(236, 196, 106, 0.52);
+      --gold: #ecc46a;
+      --cyan: #54e8ff;
+      --emerald: #4cf0b4;
+      --ink: #f0f7ff;
+      --muted: #a4bdd8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; min-height: 100%; overflow-x: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    #cinemaCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 1;
+    }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+      background: rgba(5, 11, 22, 0.92); border-bottom: 1px solid var(--border-gold);
+      overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch;
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      font-weight: 800; font-size: 13.5px; color: var(--gold); white-space: nowrap;
+      letter-spacing: 0.03em; margin-right: 4px;
+    }
+    .btn, .nav-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: rgba(12, 25, 48, 0.92);
+      color: var(--ink); text-decoration: none; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .btn:hover, .nav-link:hover { border-color: var(--cyan); background: rgba(18, 40, 74, 0.96); }
+    .btn-gold, .nav-gold { border-color: var(--border-gold); color: var(--gold); }
+    .btn-yt { background: #991b1b; border-color: #ef4444; color: #ffffff; }
+    .btn-yt:hover { background: #b91c1c; }
+
+    .hud-grid {
+      position: relative; z-index: 20; margin-top: 68px; padding: 12px;
+      display: grid; grid-template-columns: minmax(280px, 420px) 1fr minmax(260px, 340px);
+      gap: 12px; pointer-events: none; max-width: 100vw;
+    }
+    .card {
+      pointer-events: auto; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .card-gold { border-color: var(--border-gold); }
+    .eyebrow {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--gold); margin-bottom: 4px;
+    }
+    h1 { font-size: 18px; line-height: 1.25; margin-bottom: 6px; }
+    .sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
+    .countdown-box {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;
+    }
+    .cd-cell {
+      background: rgba(84, 232, 255, 0.09); border: 1px solid rgba(84, 232, 255, 0.28);
+      border-radius: 8px; padding: 6px 4px; text-align: center;
+    }
+    .cd-val { font-size: 16px; font-weight: 800; color: var(--cyan); display: block; }
+    .cd-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+
+    .reel-stage {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+      background: #020611; border: 1px solid var(--border); position: relative; margin-bottom: 8px;
+    }
+    #shortPlayer { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .reel-fallback {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 12px;
+      background: radial-gradient(circle at center, rgba(16, 42, 78, 0.92), rgba(4, 10, 22, 0.96));
+    }
+    .reel-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .reel-tab.active { border-color: var(--gold); color: var(--gold); background: rgba(236, 196, 106, 0.16); }
+
+    .realm-links { display: flex; flex-direction: column; gap: 6px; }
+    .stele-coords {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; color: var(--emerald); margin-bottom: 8px;
+    }
+    .sigil-list { list-style: none; display: grid; gap: 4px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .sigil-list li { padding: 4px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.04); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: rgba(2, 6, 14, 0.78);
+      display: none; align-items: center; justify-content: center; padding: 12px;
+      backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(640px, 100%); max-height: 88vh; overflow-y: auto;
+      background: #071224; border: 1px solid var(--border-gold); border-radius: 14px; padding: 16px;
+    }
+    .slot-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 10px 0; }
+    .slot-table th, .slot-table td {
+      padding: 8px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.09); text-align: left;
+    }
+    .slot-table th { color: var(--gold); }
+    .status-toast {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 95; padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: rgba(6, 26, 48, 0.96); border: 1px solid var(--cyan); color: #fff;
+      display: none; max-width: calc(100vw - 24px); text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hud-grid { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
+      .spacer-col { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+</head>
+<body>
+  <canvas id="cinemaCanvas" aria-label="15 Cinema Island Grand Sky-Amphitheater 3D Scene"></canvas>
+
+  <nav class="topbar" aria-label="W15 Cinema Island Navigation">
+    <span class="brand">15 CINEMA ISLAND · SKY-AMPHITHEATER</span>
+    <a class="nav-link nav-gold" href="/index.html">← Atlantis</a>
+    <a class="nav-link" href="/w15_agents.html">W15 Agents Plaza</a>
+    <button type="button" class="btn btn-gold" id="btn-open-ad-slots">Creator Ad-Slots (PROVADIA)</button>
+    <button type="button" class="btn" id="btn-toggle-holo-motion">⏸ Pause Holograms</button>
+    <button type="button" class="btn" id="btn-inspect-stele">Read Chronicle Stele</button>
+    <a class="nav-link btn-yt" id="link-youtube-full-movie"
+       href="https://www.youtube.com/results?search_query=PROVADIA+Episode+1+The+Ring&amp;utm_source=provadia_city&amp;utm_medium=w15_cinema"
+       target="_blank" rel="noopener noreferrer">▶ Watch Full Movie on YouTube</a>
+  </nav>
+
+  <main class="hud-grid">
+    <!-- Left Column: Episode 1 Marquee & Playable Shorts Reels -->
+    <section class="card card-gold" aria-label="Episode 1 Premiere and Shorts Reels">
+      <div class="eyebrow">Grand Sky-Amphitheater · Premiere Atrium</div>
+      <h1>Episode 1: The Ring</h1>
+      <p class="sub">Live 3D premiere screen &amp; muted-by-default Shorts preview reels. Zero auto-navigation, zero fake sales.</p>
+
+      <div class="countdown-box" aria-label="Episode 1 Premiere Countdown">
+        <div class="cd-cell"><span class="cd-val" id="cdDays">00</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cdHours">00</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cdMins">00</span><span class="cd-lbl">Mins</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cdSecs">00</span><span class="cd-lbl">Secs</span></div>
+      </div>
+
+      <div class="reel-stage">
+        <video id="shortPlayer" muted playsinline loop preload="metadata" aria-label="W15 Cinema Shorts Preview Reel"></video>
+        <div class="reel-fallback" id="reelFallback">
+          <strong style="color:var(--gold);font-size:14px;" id="reelFallbackTitle">Reel 01 · The Threshold Arch</strong>
+          <span style="color:var(--muted);font-size:12px;margin-top:4px;" id="reelFallbackNote">Muted-by-default preview ready · Select a reel below</span>
+        </div>
+      </div>
+
+      <div class="reel-tabs" role="tablist" aria-label="Cinema Shorts Reels">
+        <button type="button" class="btn reel-tab active" data-reel="0">Reel 1</button>
+        <button type="button" class="btn reel-tab" data-reel="1">Reel 2</button>
+        <button type="button" class="btn reel-tab" data-reel="2">Reel 3</button>
+        <button type="button" class="btn reel-tab" data-reel="3">Reel 4</button>
+        <button type="button" class="btn" id="btn-reel-play">▶ Play/Pause</button>
+        <button type="button" class="btn" id="btn-reel-mute">🔇 Muted</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="nav-link btn-yt"
+           href="https://www.youtube.com/results?search_query=PROVADIA+Episode+1+The+Ring&amp;utm_source=provadia_city&amp;utm_medium=w15_cinema"
+           target="_blank" rel="noopener noreferrer">Watch Full Movie on YouTube ↗</a>
+        <a class="nav-link" href="/support_panel.html">Customer Support</a>
+      </div>
+    </section>
+
+    <div class="spacer-col" aria-hidden="true"></div>
+
+    <!-- Right Column: W15 Chronicle Stele & 5 Playable Episode Realms -->
+    <aside class="card" aria-label="Chronicle Stele and Episode Realms">
+      <div class="eyebrow">Clue 3 · W15 Chronicle Stele</div>
+      <div class="stele-coords" id="steleCoordsBadge">3D Coordinates: (-11.8, 2.4, 24.4)</div>
+      <ul class="sigil-list">
+        <li>Sigil I · <strong>#017 Tarek Vance</strong> (W02)</li>
+        <li>Sigil II · <strong>#025 Caelum Sovereign</strong> (W02)</li>
+        <li>Sigil III · <strong>#066 Seraphina Nautilus</strong> (W08)</li>
+        <li>Sigil IV · <strong>#069 Soren Sovereign</strong> (W08)</li>
+      </ul>
+      <button type="button" class="btn btn-gold" id="btn-stele-sync" style="width:100%;margin-bottom:12px;">
+        Inspect Stele &amp; Log Clue 3 Sigils
+      </button>
+
+      <div class="eyebrow">5 Playable Episode Realms</div>
+      <div class="realm-links">
+        <a class="nav-link" href="/the_arch/">EP01 · The Threshold Arch</a>
+        <a class="nav-link" href="/ep02_animated_kingdom.html">EP02 · Animated Kingdom</a>
+        <a class="nav-link" href="/ep03_cosmic_nebula.html">EP03 · Cosmic Nebula</a>
+        <a class="nav-link" href="/ep04_ancient_origins.html">EP04 · Ancient Origins (4600 BC)</a>
+        <a class="nav-link" href="/ep05_sky_megacity.html">EP05 · Sky-Island Megacity</a>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Creator Hologram Ad-Slot Preview Drawer (Non-Custodial, $0.00) -->
+  <div class="modal-backdrop" id="adSlotsBackdrop" role="dialog" aria-modal="true" aria-label="Creator Hologram Ad-Slots Preview">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div>
+          <div class="eyebrow">PROVADIA Holographic Advertising Network</div>
+          <h2 style="font-size:17px;">Creator Hologram Ad-Slot Showcase (Preview)</h2>
+        </div>
+        <button type="button" class="btn" id="btn-close-ad-slots" aria-label="Close Ad-Slot Drawer">✕</button>
+      </div>
+      <p class="sub">
+        All 7 formats (A–G) are moderation-gated, owner-approved, muted by default, and reduced-motion compliant.
+        <strong>Non-custodial preview only ($0.00 spend · zero live transactions · final pricing pending Founder schedule).</strong>
+      </p>
+      <table class="slot-table">
+        <thead>
+          <tr><th>Fmt</th><th>Display Format</th><th>World Size</th><th>Status</th></tr>
+        </thead>
+        <tbody id="adSlotsTableBody"></tbody>
+      </table>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <a class="nav-link nav-gold" href="/support_panel.html">Request Creator Slot Inquiry</a>
+        <button type="button" class="btn" id="btn-close-ad-slots-2">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import {
+      CREATOR_AD_SLOT_TIERS_V45,
+      createFloatingHologramNetworkV45,
+      mountFloatingHologramHudV45,
+    } from '/js/provadia_hologram_screens_v45.mjs';
+
+    const STELE_COORDS = Object.freeze({ x: -11.8, y: 2.4, z: 24.4 });
+    const REELS = [
+      { id: 'short_01', title: 'Reel 01 · The Threshold Arch', src: '/assets/cinema_shorts_v45/short_01.mp4' },
+      { id: 'short_02', title: 'Reel 02 · Animated Kingdom Origami', src: '/assets/cinema_shorts_v45/short_02.mp4' },
+      { id: 'short_03', title: 'Reel 03 · Cosmic Clockwork Mandala', src: '/assets/cinema_shorts_v45/short_03.mp4' },
+      { id: 'short_04', title: 'Reel 04 · Sky-Island Megacity', src: '/assets/cinema_shorts_v45/short_04.mp4' },
+    ];
+
+    const toastEl = document.getElementById('statusToast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3600);
+    }
+
+    // 1. Episode 1: The Ring Premiere Countdown
+    const premiereTargetMs = Date.parse('2026-12-31T20:00:00Z');
+    function updateCountdown() {
+      const rem = Math.max(0, premiereTargetMs - Date.now());
+      const d = Math.floor(rem / 86400000);
+      const h = Math.floor((rem % 86400000) / 3600000);
+      const m = Math.floor((rem % 3600000) / 60000);
+      const s = Math.floor((rem % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. Muted-by-Default Shorts Reel Player
+    const videoEl = document.getElementById('shortPlayer');
+    const fallbackEl = document.getElementById('reelFallback');
+    const fallbackTitle = document.getElementById('reelFallbackTitle');
+    const fallbackNote = document.getElementById('reelFallbackNote');
+    const muteBtn = document.getElementById('btn-reel-mute');
+    const playBtn = document.getElementById('btn-reel-play');
+    let activeReelIdx = 0;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function selectReel(idx) {
+      activeReelIdx = Math.max(0, Math.min(REELS.length - 1, Number(idx) || 0));
+      const reel = REELS[activeReelIdx];
+      document.querySelectorAll('.reel-tab').forEach((b, i) => b.classList.toggle('active', i === activeReelIdx));
+      fallbackTitle.textContent = reel.title;
+      fallbackNote.textContent = reducedMotion
+        ? 'Reduced motion active · Static poster preview (click Play to start)'
+        : 'Muted-by-default 480×270 reel preview';
+      fallbackEl.style.display = 'flex';
+      videoEl.muted = true;
+      videoEl.src = reel.src;
+      videoEl.load();
+      if (!reducedMotion) {
+        videoEl.play().then(() => { fallbackEl.style.display = 'none'; }).catch(() => {});
+      }
+    }
+    videoEl.addEventListener('playing', () => { fallbackEl.style.display = 'none'; });
+    videoEl.addEventListener('error', () => {
+      fallbackEl.style.display = 'flex';
+      fallbackNote.textContent = 'Preview reel standby · Premiere poster active';
+    });
+    document.querySelectorAll('.reel-tab').forEach((btn) => {
+      btn.addEventListener('click', () => selectReel(Number(btn.dataset.reel)));
+    });
+    playBtn.addEventListener('click', () => {
+      if (videoEl.paused) {
+        videoEl.play().then(() => { fallbackEl.style.display = 'none'; }).catch(() => showToast('Preview reel standby'));
+      } else {
+        videoEl.pause();
+      }
+    });
+    muteBtn.addEventListener('click', () => {
+      videoEl.muted = !videoEl.muted;
+      muteBtn.textContent = videoEl.muted ? '🔇 Muted' : '🔊 Unmuted';
+    });
+    selectReel(0);
+
+    // 3. Creator Hologram Ad-Slot Drawer
+    const adBackdrop = document.getElementById('adSlotsBackdrop');
+    const tbody = document.getElementById('adSlotsTableBody');
+    tbody.innerHTML = CREATOR_AD_SLOT_TIERS_V45.map((t) => (
+      `<tr><td><strong>${t.format}</strong></td><td>${t.name}</td><td>${t.size}</td><td>${t.settlementAsset}</td></tr>`
+    )).join('');
+    function openAdSlots() { adBackdrop.classList.add('open'); }
+    function closeAdSlots() { adBackdrop.classList.remove('open'); }
+    document.getElementById('btn-open-ad-slots').addEventListener('click', openAdSlots);
+    document.getElementById('btn-close-ad-slots').addEventListener('click', closeAdSlots);
+    document.getElementById('btn-close-ad-slots-2').addEventListener('click', closeAdSlots);
+    if (window.location.hash === '#ad-slots') openAdSlots();
+
+    // 4. Three.js Grand Sky-Amphitheater + Floating Holograms + Chronicle Stele (-11.8, 2.4, 24.4)
+    const canvas = document.getElementById('cinemaCanvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'default' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x061022);
+    scene.fog = new THREE.FogExp2(0x061022, 0.011);
+
+    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.2, 260);
+    camera.position.set(0, 8.5, 34);
+    camera.lookAt(0, 5.5, -14);
+
+    scene.add(new THREE.HemisphereLight(0x9be7ff, 0x16243e, 1.15));
+    const keyLight = new THREE.DirectionalLight(0xffe0a3, 1.45);
+    keyLight.position.set(18, 28, 20);
+    scene.add(keyLight);
+
+    // Terraced Sky-Amphitheater Floor & Seating Tiers
+    const marbleMat = new THREE.MeshStandardMaterial({ color: 0x1a2842, roughness: 0.45, metalness: 0.22 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xe2b857, roughness: 0.24, metalness: 0.85 });
+    const floor = new THREE.Mesh(new THREE.CylinderGeometry(36, 38, 1.2, 48), marbleMat);
+    floor.position.set(0, -0.6, 4);
+    scene.add(floor);
+
+    for (let tier = 0; tier < 3; tier += 1) {
+      const arc = new THREE.Mesh(
+        new THREE.TorusGeometry(16 + tier * 4.5, 0.75, 10, 40, Math.PI * 0.9),
+        marbleMat
+      );
+      arc.rotation.x = Math.PI / 2;
+      arc.rotation.z = Math.PI * 0.05;
+      arc.position.set(0, 0.6 + tier * 1.1, 4);
+      scene.add(arc);
+    }
+
+    // Grand Sky-Amphitheater Premiere Screen
+    const screenCanvas = document.createElement('canvas');
+    screenCanvas.width = 1024;
+    screenCanvas.height = 576;
+    const sctx = screenCanvas.getContext('2d');
+    if (sctx) {
+      const g = sctx.createLinearGradient(0, 0, 1024, 576);
+      g.addColorStop(0, '#05152e'); g.addColorStop(0.5, '#0b2a52'); g.addColorStop(1, '#040d1e');
+      sctx.fillStyle = g; sctx.fillRect(0, 0, 1024, 576);
+      sctx.strokeStyle = '#ecc46a'; sctx.lineWidth = 8; sctx.strokeRect(20, 20, 984, 536);
+      sctx.fillStyle = '#ecc46a'; sctx.font = '800 54px system-ui, sans-serif';
+      sctx.fillText('EPISODE 1: THE RING', 220, 240);
+      sctx.fillStyle = '#54e8ff'; sctx.font = '700 30px system-ui, sans-serif';
+      sctx.fillText('PROVADIA W15 GRAND SKY-AMPHITHEATER', 190, 315);
+    }
+    const premiereTex = new THREE.CanvasTexture(screenCanvas);
+    const premiereScreen = new THREE.Mesh(
+      new THREE.PlaneGeometry(22, 12.4),
+      new THREE.MeshBasicMaterial({ map: premiereTex })
+    );
+    premiereScreen.position.set(0, 8.2, -16);
+    scene.add(premiereScreen);
+
+    const proscenium = new THREE.Mesh(new THREE.BoxGeometry(23.2, 0.65, 0.65), goldMat);
+    proscenium.position.set(0, 14.7, -15.9);
+    scene.add(proscenium);
+
+    // W15 Chronicle Stele at EXACT 3D Coordinates (-11.8, 2.4, 24.4)
+    const steleGroup = new THREE.Group();
+    steleGroup.name = 'W15_CHRONICLE_STELE';
+    steleGroup.position.set(STELE_COORDS.x, STELE_COORDS.y, STELE_COORDS.z);
+    const steleBody = new THREE.Mesh(
+      new THREE.BoxGeometry(1.5, 4.8, 0.65),
+      new THREE.MeshStandardMaterial({ color: 0x162b46, roughness: 0.35, metalness: 0.45 })
+    );
+    const steleCrown = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), goldMat);
+    steleCrown.position.y = 2.85;
+    steleBody.userData = { kind: 'W15_CHRONICLE_STELE', coords: STELE_COORDS };
+    steleGroup.add(steleBody, steleCrown);
+    scene.add(steleGroup);
+
+    // Mount Floating Hologram Network (W15_CINEMA_ATRIUM)
+    const holoNet = createFloatingHologramNetworkV45(THREE, { zoneId: 'W15_CINEMA_ATRIUM', reducedMotion });
+    scene.add(holoNet.group);
+    const holoHud = mountFloatingHologramHudV45({ zoneId: 'W15_CINEMA_ATRIUM' });
+
+    const toggleMotionBtn = document.getElementById('btn-toggle-holo-motion');
+    let holoPaused = holoNet.getState().paused;
+    toggleMotionBtn.textContent = holoPaused ? '▶ Resume Holograms' : '⏸ Pause Holograms';
+    toggleMotionBtn.addEventListener('click', () => {
+      holoPaused = holoNet.setPaused(!holoPaused);
+      toggleMotionBtn.textContent = holoPaused ? '▶ Resume Holograms' : '⏸ Pause Holograms';
+      showToast(holoPaused ? 'Floating Holograms Paused' : 'Floating Holograms Active');
+    });
+
+    function inspectStele() {
+      try {
+        localStorage.setItem('provadia.chronicle.w15_stele_read.v45', JSON.stringify({
+          steleCoords: STELE_COORDS,
+          sigils: ['#017 Tarek Vance', '#025 Caelum Sovereign', '#066 Seraphina Nautilus', '#069 Soren Sovereign'],
+          readAtUtc: new Date().toISOString(),
+        }));
+      } catch (_) {}
+      if (window.PROVADIA_CHRONICLE_CLUES_V45 && typeof window.PROVADIA_CHRONICLE_CLUES_V45.recordSteleRead === 'function') {
+        window.PROVADIA_CHRONICLE_CLUES_V45.recordSteleRead(STELE_COORDS);
+      }
+      showToast('W15 Chronicle Stele (-11.8, 2.4, 24.4) logged: 4 Agent Sigils synced!');
+    }
+    document.getElementById('btn-inspect-stele').addEventListener('click', inspectStele);
+    document.getElementById('btn-stele-sync').addEventListener('click', inspectStele);
+
+    // Raycast click for 3D Floating Holograms & Stele
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    canvas.addEventListener('click', (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects([...holoNet.hitTargets, steleBody], false);
+      if (!hits.length) return;
+      const ud = hits[0].object.userData || {};
+      if (ud.kind === 'W15_CHRONICLE_STELE') inspectStele();
+      else if (ud.kind === 'HOLOGRAM_SCREEN_V45' && holoHud) holoHud.openScreen(ud.spec);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      const t = clock.getElapsedTime();
+      holoNet.animate(t);
+      if (!holoPaused) steleCrown.rotation.y = t * 0.9;
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    window.W15_CINEMA_WORLD_V45 = {
+      version: '45.0.0',
+      getSteleCoords: () => ({ x: steleGroup.position.x, y: steleGroup.position.y, z: steleGroup.position.z }),
+      inspectStele,
+      selectReel,
+      openAdSlots,
+      closeAdSlots,
+      getHologramState: () => holoNet.getState(),
+      toggleOrbitPause: () => holoNet.setPaused(!holoNet.getState().paused),
+    };
+  </script>
+
+  <!-- PROVADIA v45.0.0 Shared Living Guards & Clues -->
+  <script type="module" src="/js/provadia_hydration_and_lru_guard_v45.mjs"></script>
+  <script type="module" src="/js/provadia_voice_mute_guard_v45.mjs"></script>
+  <script type="module" src="/js/provadia_chronicle_clues_v45.mjs"></script>
+  <script type="module" src="/js/provadia_embodied_agents_29_worlds_v45.mjs"></script>
+</body>
+</html>

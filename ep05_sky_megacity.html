@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071124" />
+  <link rel="icon" href="data:," />
+  <meta name="description" content="EP05 — Alien Mother-of-Pearl Sky-Island Megacity anchoring Islands 30–59: bioluminescent floating sky islands, mother-of-pearl spires, levitating brine waterfalls, crystalline intelligences, interactive Sky-Dock Beacons, hosted by #230 Aetherion." />
+  <title>EP05 — Sky-Island Megacity (Islands 30–59) · PROVADIA v45</title>
+  <script src="/provadia_site_config.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    .skydock-bar {
+      position: fixed; top: 112px; left: 10px; z-index: 39;
+      display: flex; flex-wrap: wrap; gap: 6px; max-width: min(560px, calc(100vw - 20px));
+    }
+    .skydock-btn {
+      min-height: 44px; min-width: 44px; padding: 8px 11px;
+      border-radius: 10px; border: 1px solid rgba(125, 211, 252, 0.48);
+      background: rgba(8, 18, 38, 0.90); color: #e0f2fe;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .skydock-btn.is-active, .skydock-btn:hover {
+      border-color: #f0abfc; background: rgba(168, 85, 247, 0.28); color: #fff;
+    }
+    .skydock-drawer {
+      position: fixed; left: 10px; top: 168px; z-index: 43;
+      width: min(370px, calc(100vw - 20px));
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(7, 16, 34, 0.94); border: 1px solid rgba(125, 211, 252, 0.50);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+      display: none; flex-direction: column; gap: 8px; color: #e6f4ff;
+    }
+    .skydock-drawer.is-open { display: flex; }
+    .skydock-drawer h2 { font-size: 13px; color: #7dd3fc; margin: 0; }
+    .skydock-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; }
+    .skydock-list li {
+      padding: 6px 8px; border-radius: 8px;
+      background: rgba(15, 32, 62, 0.72); border: 1px solid rgba(125, 211, 252, 0.22);
+    }
+    .skydock-badge {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      padding: 2px 6px; border-radius: 6px;
+      background: rgba(236, 196, 106, 0.20); color: #fde68a; border: 1px solid rgba(236, 196, 106, 0.45);
+    }
+    @media (max-width: 640px) {
+      .skydock-bar { top: 152px; left: 8px; }
+      .skydock-drawer { top: 206px; left: 8px; right: 8px; width: auto; max-height: 36vh; overflow-y: auto; }
+    }
+  </style>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+</head>
+<body>
+  <canvas id="epRealmCanvas" aria-label="EP05 Alien Mother-of-Pearl Sky-Island Megacity Anchoring Islands 30 to 59"></canvas>
+
+  <nav class="skydock-bar" aria-label="Sky-Dock Beacons Previewing Islands 30 to 59">
+    <button type="button" class="skydock-btn" data-sector="0">Dock 30–34</button>
+    <button type="button" class="skydock-btn" data-sector="1">Dock 35–39</button>
+    <button type="button" class="skydock-btn" data-sector="2">Dock 40–44</button>
+    <button type="button" class="skydock-btn" data-sector="3">Dock 45–49</button>
+    <button type="button" class="skydock-btn" data-sector="4">Dock 50–54</button>
+    <button type="button" class="skydock-btn" data-sector="5">Dock 55–59</button>
+  </nav>
+
+  <aside id="skyDockDrawer" class="skydock-drawer" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <h2 id="skyDockTitle">Sky-Dock Beacon Preview</h2>
+      <button type="button" class="skydock-btn" id="skyDockClose" style="min-height:36px;min-width:36px;padding:4px 10px;">✕</button>
+    </div>
+    <div style="font-size:11px;color:#bae6fd;" id="skyDockMeta"></div>
+    <ul class="skydock-list" id="skyDockList"></ul>
+    <div><span class="skydock-badge">NON-TRANSACTIONAL PREVIEW · $0.00 · PRICING PENDING FOUNDER APPROVAL</span></div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { mountEpisodeRealmV45 } from '/js/provadia_episode_realms_engine_v45.mjs';
+
+    const SKY_DOCK_SECTORS = [
+      {
+        title: 'Sky-Dock Sector I · Islands 30–34 (Pearl Abyssal Ring)',
+        meta: 'Anchored to Ocean Citadel (30) & Outer Mother-of-Pearl Frontier · Read-Only Preview',
+        islands: [
+          'Island 30 — Ocean Citadel (Anchor Spire)',
+          'Island 31 — Nacre Horizon Atoll',
+          'Island 32 — Luminous Tidal Sanctuary',
+          'Island 33 — Opalescent Reef Crown',
+          'Island 34 — Brine-Mist Sky Pier',
+        ],
+      },
+      {
+        title: 'Sky-Dock Sector II · Islands 35–39 (Levitating Brine Cascades)',
+        meta: 'High-Altitude Floating Terraces & Inverted Waterfalls · Read-Only Preview',
+        islands: [
+          'Island 35 — Ascending Cascade Citadel',
+          'Island 36 — Salt-Cloud Observatory',
+          'Island 37 — Azure Vapor Gardens',
+          'Island 38 — Crystal Sluice Terrace',
+          'Island 39 — Iridescent Archway Isle',
+        ],
+      },
+      {
+        title: 'Sky-Dock Sector III · Islands 40–44 (Crystalline Intelligence Spires)',
+        meta: 'Harmonic Resonance Spires & Quiet Sanctuary Plazas · Read-Only Preview',
+        islands: [
+          'Island 40 — Prism Choir Citadel',
+          'Island 41 — Harmonic Lattice Spire',
+          'Island 42 — Starlight Quartz Cloister',
+          'Island 43 — Resonant Mirror Bastion',
+          'Island 44 — Aether-Glass Conservatory',
+        ],
+      },
+      {
+        title: 'Sky-Dock Sector IV · Islands 45–49 (Bioluminescent Cloud Archipelago)',
+        meta: 'Twilight Bioluminescent Sky-Islets & Botanical Domes · Read-Only Preview',
+        islands: [
+          'Island 45 — Biolume Canopy Crown',
+          'Island 46 — Nocturne Pearl Pavilion',
+          'Island 47 — Floating Lotus Acropolis',
+          'Island 48 — Silver Spore Promenade',
+          'Island 49 — Astral Mist Harbor',
+        ],
+      },
+      {
+        title: 'Sky-Dock Sector V · Islands 50–54 (Sovereign Sky-Dock Expanse)',
+        meta: 'Grand Airship Mooring Rings & Civic Sky-Forums · Read-Only Preview',
+        islands: [
+          'Island 50 — Grand Sky-Dock Forum',
+          'Island 51 — Celestial Astrolabe Wharf',
+          'Island 52 — Golden Cloud Viaduct',
+          'Island 53 — Sovereign Wind-Harp Keep',
+          'Island 54 — Zenith Horizon Terrace',
+        ],
+      },
+      {
+        title: 'Sky-Dock Sector VI · Islands 55–59 (Outer Crown Frontier)',
+        meta: 'Outer Horizon Sky-Civilizations · Read-Only Preview',
+        islands: [
+          'Island 55 — Aurora Pearl Summit',
+          'Island 56 — Starweaver Sanctuary',
+          'Island 57 — Opaline Ring Fortress',
+          'Island 58 — Infinite Sky-Bridge Isle',
+          'Island 59 — Crown of the Archipelago',
+        ],
+      },
+    ];
+
+    const drawer = document.getElementById('skyDockDrawer');
+    const titleEl = document.getElementById('skyDockTitle');
+    const metaEl = document.getElementById('skyDockMeta');
+    const listEl = document.getElementById('skyDockList');
+
+    function openSector(idx) {
+      const s = SKY_DOCK_SECTORS[idx] || SKY_DOCK_SECTORS[0];
+      titleEl.textContent = s.title;
+      metaEl.textContent = s.meta;
+      listEl.innerHTML = s.islands.map((item) => `<li>${item}</li>`).join('');
+      drawer.classList.add('is-open');
+      document.querySelectorAll('.skydock-btn[data-sector]').forEach((b) => {
+        b.classList.toggle('is-active', Number(b.dataset.sector) === idx);
+      });
+    }
+
+    document.querySelectorAll('.skydock-btn[data-sector]').forEach((b) => {
+      b.addEventListener('click', () => openSector(Number(b.dataset.sector)));
+    });
+    document.getElementById('skyDockClose').addEventListener('click', () => {
+      drawer.classList.remove('is-open');
+      document.querySelectorAll('.skydock-btn[data-sector]').forEach((b) => b.classList.remove('is-active'));
+    });
+
+    window.EP05_OPEN_SKYDOCK = openSector;
+
+    mountEpisodeRealmV45(THREE, {
+      realmId: 'EP05',
+      title: 'EP05 · Sky-Island Megacity (30–59)',
+      subtitle: 'Episode Realm 05 · Mother-of-Pearl Spires & Interactive Sky-Dock Beacons',
+      skyHex: 0x08142b,
+      fogHex: 0x0e1d3d,
+      fogDensity: 0.0082,
+      groundHex: 0x162b4a,
+      hemiSkyHex: 0xbae6fd,
+      hemiGroundHex: 0x1e1b4b,
+      sunHex: 0xfef08a,
+      surferParticleHex: 0x7dd3fc,
+      extraPortals: [
+        { id: 'W18_ESTATES', label: 'W18 Estates', href: '/w18_sovereign_estates_world.html', colorHex: 0x38bdf8 },
+        { id: 'LIVING_CANVAS', label: 'Living Canvas', href: '/living_canvas/', colorHex: 0x34d399 },
+      ],
+      companions: [
+        {
+          id: 'AGT-230',
+          name: '#230 Aetherion',
+          shortName: 'Aetherion (#230)',
+          role: 'Sovereign Sky-Dock Architect · Anchor of Islands 30–59',
+          pos: [0, 0, 5.8],
+          robeHex: 0x0284c7,
+          glowHex: 0x7dd3fc,
+          lines: [
+            'Welcome to EP05 — the Alien Mother-of-Pearl Sky-Island Megacity, anchoring the frontier of Islands 30 through 59.',
+            'Observe the levitating brine waterfalls ascending between the bioluminescent sky islands and the orbiting crystalline intelligences.',
+            'Select any Sky-Dock Beacon (Dock 30–34 through Dock 55–59) to preview the 30 frontier islands, or step through the portal back to Atlantis and W15 Cinema.',
+          ],
+        },
+      ],
+      onBuildWorld({ THREE, scene }) {
+        const pearlMat = new THREE.MeshStandardMaterial({
+          color: 0xf1f5f9, emissive: new THREE.Color(0x38bdf8), emissiveIntensity: 0.28, roughness: 0.14, metalness: 0.32,
+        });
+        const opalPinkMat = new THREE.MeshStandardMaterial({
+          color: 0xf5d0fe, emissive: new THREE.Color(0xc084fc), emissiveIntensity: 0.34, roughness: 0.16, metalness: 0.28,
+        });
+        const rockMat = new THREE.MeshStandardMaterial({ color: 0x243b5e, roughness: 0.80, metalness: 0.12 });
+        const brineFallMat = new THREE.MeshStandardMaterial({
+          color: 0x67e8f9, emissive: new THREE.Color(0x06b6d4), emissiveIntensity: 0.85, transparent: true, opacity: 0.78, roughness: 0.08,
+        });
+        const crystalIntelMat = new THREE.MeshStandardMaterial({
+          color: 0xfef08a, emissive: new THREE.Color(0x38bdf8), emissiveIntensity: 0.95, roughness: 0.06, metalness: 0.45,
+        });
+
+        // 1. Central Mother-of-Pearl Megacity Citadel Spire
+        const centralGrp = new THREE.Group();
+        centralGrp.position.set(0, 0, -10.5);
+        const baseRing = new THREE.Mesh(new THREE.CylinderGeometry(5.8, 4.2, 1.4, 16), pearlMat);
+        baseRing.position.y = 0.7;
+        const mainSpire = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 3.2, 14.5, 12), pearlMat);
+        mainSpire.position.y = 8.4;
+        const opalDome = new THREE.Mesh(new THREE.SphereGeometry(2.8, 20, 14), opalPinkMat);
+        opalDome.scale.set(1, 0.75, 1);
+        opalDome.position.y = 6.2;
+        const crownTip = new THREE.Mesh(new THREE.ConeGeometry(1.3, 4.6, 8), opalPinkMat);
+        crownTip.position.y = 17.8;
+        centralGrp.add(baseRing, mainSpire, opalDome, crownTip);
+        scene.add(centralGrp);
+
+        // 2. 6 Bioluminescent Floating Sky Islands + Sky-Dock Beacons (Sectors 30-59) + Levitating Brine Waterfalls
+        const floatingIsles = [];
+        const waterfalls = [];
+        for (let i = 0; i < 6; i += 1) {
+          const ang = -Math.PI * 0.85 + (i / 5) * Math.PI * 0.70;
+          const rad = 16.5 + (i % 2) * 3.5;
+          const ix = Math.sin(ang) * rad;
+          const iz = -Math.cos(ang) * rad - 4.0;
+          const iy = 3.2 + (i % 3) * 2.2;
+
+          const isle = new THREE.Group();
+          isle.position.set(ix, iy, iz);
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 2.8, 0.9, 10), pearlMat);
+          const root = new THREE.Mesh(new THREE.ConeGeometry(2.8, 4.4, 8), rockMat);
+          root.rotation.x = Math.PI;
+          root.position.y = -2.6;
+          const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 1.1, 5.2, 8), i % 2 === 0 ? pearlMat : opalPinkMat);
+          spire.position.y = 3.0;
+          const beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.85, 0), crystalIntelMat);
+          beacon.position.y = 6.5;
+          isle.add(cap, root, spire, beacon);
+          scene.add(isle);
+          floatingIsles.push({ grp: isle, baseY: iy, phase: i * 1.1, beacon });
+
+          // Levitating Brine Waterfall column between floating island and lower sky-basin
+          const fall = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.68, iy + 2.4, 10, 1, true), brineFallMat);
+          fall.position.set(ix * 0.86, (iy + 1.2) * 0.5, iz * 0.86);
+          scene.add(fall);
+          waterfalls.push({ mesh: fall, phase: i });
+        }
+
+        // 3. Orbiting Crystalline Intelligences (8 luminous harmonic entities)
+        const intelligences = [];
+        for (let k = 0; k < 8; k += 1) {
+          const ic = new THREE.Mesh(new THREE.IcosahedronGeometry(0.65, 0), crystalIntelMat);
+          scene.add(ic);
+          intelligences.push({ mesh: ic, ang: (k / 8) * Math.PI * 2, rad: 8.5 + (k % 3) * 2.4, y: 4.5 + (k % 4) * 1.8 });
+        }
+
+        // 4. Sweeping Pearlescent Sky-Bridge Deck
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.22, 20), pearlMat);
+        deck.position.set(0, 0.11, 3.5);
+        scene.add(deck);
+
+        return {
+          update(dt, simTime, reducedMotion) {
+            if (reducedMotion) return;
+            floatingIsles.forEach((f) => {
+              f.grp.position.y = f.baseY + Math.sin(simTime * 0.9 + f.phase) * 0.45;
+              f.beacon.rotation.y = simTime * 1.3 + f.phase;
+            });
+            waterfalls.forEach((w) => {
+              w.mesh.material.emissiveIntensity = 0.70 + Math.sin(simTime * 3.0 + w.phase) * 0.25;
+            });
+            intelligences.forEach((c, idx) => {
+              const a = c.ang + simTime * (0.28 + (idx % 3) * 0.08);
+              c.mesh.position.set(Math.cos(a) * c.rad, c.y + Math.sin(simTime * 1.8 + idx) * 0.45, -7.5 + Math.sin(a) * c.rad * 0.72);
+              c.mesh.rotation.x = simTime * 0.9;
+              c.mesh.rotation.y = simTime * 1.2;
+            });
+          },
+        };
+      },
+    });
+  </script>
+</body>
+</html>

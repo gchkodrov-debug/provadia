@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>PROVADIA v44.0.0-sandbox — Ivo AI Cyborg (16-Morph Wētā Acting + Unscripted Local AI Magic)</title>
+  <style>
+    :root {
+      --bg: rgba(10, 15, 26, 0.85);
+      --border: rgba(218, 172, 96, 0.42);
+      --cyan: #52f2dc;
+      --gold: #f0c26b;
+      --red: #ff6170;
+      --text: #eef4ff;
+      --dim: #9cb0cb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #090e18; color: var(--text);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      user-select: none;
+    }
+    #viewport { position: fixed; inset: 0; width: 100vw; height: 100vh; cursor: crosshair; }
+    .panel {
+      position: fixed; z-index: 10;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      backdrop-filter: blur(10px);
+      padding: 10px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+    }
+    #panel-left { top: 12px; left: 12px; width: 350px; }
+    #panel-right { top: 12px; right: 12px; width: 390px; }
+    #panel-bottom {
+      bottom: 12px; left: 12px; right: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 9px 12px;
+    }
+    .eyebrow {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 2px;
+    }
+    h1 { font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .kv {
+      display: grid; grid-template-columns: 118px 1fr; gap: 3px 8px;
+      font-size: 11px; margin-top: 5px;
+    }
+    .k { color: var(--dim); }
+    .v { font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+    .v.cyan { color: var(--cyan); }
+    .v.gold { color: var(--gold); }
+    .row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    button, input[type="text"] {
+      font-family: inherit; font-size: 11px; border-radius: 6px;
+    }
+    input[type="text"] {
+      width: 100%; padding: 6px 8px; margin-top: 5px;
+      background: rgba(8, 13, 24, 0.94); color: #fff;
+      border: 1px solid rgba(130, 165, 215, 0.38);
+      user-select: text;
+    }
+    button {
+      background: rgba(24, 37, 60, 0.94); color: var(--text);
+      border: 1px solid rgba(130, 165, 215, 0.35);
+      padding: 5px 9px; font-weight: 600; cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    button:hover { background: rgba(42, 64, 102, 0.98); border-color: var(--cyan); }
+    button.active { background: rgba(30, 92, 94, 0.94); border-color: var(--cyan); color: #fff; }
+    button.gold { background: rgba(94, 66, 20, 0.94); border-color: var(--gold); color: #ffe9ba; }
+    button.danger { background: rgba(126, 24, 38, 0.95); border-color: #ff7a86; color: #fff; }
+    button:disabled { opacity: 0.36; cursor: not-allowed; }
+    .bar-wrap {
+      margin-top: 6px; height: 8px; border-radius: 5px;
+      background: rgba(255,255,255,0.09); position: relative; overflow: hidden;
+    }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3ad4be, #f2c05e); }
+    .bar-gate { position: absolute; top: 0; bottom: 0; left: 82%; width: 2px; background: var(--red); }
+    .speech-box {
+      margin-top: 6px; padding: 6px 8px; border-radius: 7px;
+      background: rgba(16, 27, 46, 0.92); border-left: 3px solid var(--gold);
+      font-size: 11px; line-height: 1.35; color: #f6f9ff; min-height: 38px;
+    }
+    .tag3d {
+      position: fixed; transform: translate(-50%, -100%); pointer-events: none;
+      padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      background: rgba(10, 18, 32, 0.88); border: 1px solid rgba(82, 242, 220, 0.55);
+      color: #eafffc; white-space: nowrap; z-index: 8;
+    }
+    .tag3d.warn { background: rgba(98, 58, 10, 0.95); border-color: #ffd070; color: #fff3d2; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js",
+        "three/addons/": "/three/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="tag-ivo" class="tag3d">Ivo (v44 PBR · Glow OFF) · IDLE</div>
+  <div id="tag-comp" class="tag3d">Companion · Holding formation</div>
+
+  <div id="panel-left" class="panel">
+    <div class="eyebrow">PROVADIA v44 Private Sample · $0 Spend · Zero Uploads</div>
+    <h1>Ivo — Wētā 3D Eyes, Swept Hair &amp; 16-Morph Acting</h1>
+    <div class="kv">
+      <div class="k">Character Build:</div>
+      <div class="v cyan" id="ui-char-ver">v44 PBR + 3D Iris + 16 Morphs</div>
+      <div class="k">Living Glow:</div>
+      <div class="v gold" id="ui-glow">OFF (Bare Face &amp; Scales Active)</div>
+      <div class="k">Facial Acting:</div>
+      <div class="v cyan" id="ui-acting">IDLE_ATTENTIVE</div>
+      <div class="k">3D Eyeline / Morphs:</div>
+      <div class="v" id="ui-morphs">Eyes (0°) · Hesitate 0.00 · Smile 0.00</div>
+      <div class="k">Companion AI:</div>
+      <div class="v cyan" id="ui-comp">Holding companion formation</div>
+      <div class="k">Brass Lantern:</div>
+      <div class="v" id="ui-lantern">LIT</div>
+    </div>
+    <div class="row">
+      <button id="btn-ver-v44" class="active">New Ivo (v44 PBR)</button>
+      <button id="btn-ver-v42">Old Ivo (v42 Color-Only)</button>
+      <button id="btn-glow">Glow: OFF</button>
+      <button id="btn-react-closeup" class="gold">Notice &amp; Hesitate (Close-Up)</button>
+    </div>
+    <div class="row">
+      <button id="btn-lantern-start" class="gold">🕯️ Re-Light Lantern</button>
+      <button id="btn-lantern-cancel" class="danger" disabled>✕ Cancel Lantern (&lt;82%)</button>
+    </div>
+    <div class="bar-wrap" title="Brass Lantern Gesture Progress (Red = 82% Commit)">
+      <div class="bar-fill" id="bar-lantern"></div>
+      <div class="bar-gate"></div>
+    </div>
+  </div>
+
+  <div id="panel-right" class="panel">
+    <div class="eyebrow">Unscripted Local AI Reasoning · Zero Scripted Fallback</div>
+    <h1>Live World Engine &amp; Unscripted Request Test</h1>
+    <div class="kv">
+      <div class="k">Local AI Model:</div>
+      <div class="v cyan" id="ui-model">Qwen2.5-0.5B-Instruct (llama.cpp local)</div>
+      <div class="k">Last AI Telemetry:</div>
+      <div class="v" id="ui-telemetry">Ready · 0 scripted fallbacks</div>
+      <div class="k">Cart Obstacle:</div>
+      <div class="v gold" id="ui-cart">PARKED_SIDE</div>
+      <div class="k">Dry Path / Houses:</div>
+      <div class="v" id="ui-world">Wet Puddles · Houses DARK (0/2 lit)</div>
+    </div>
+    <input type="text" id="inp-prompt" value="My boots are soaked—can you clear the rainwater toward the stone gateway while keeping every cottage window blacked out?" />
+    <div class="row">
+      <button id="btn-ask-ai" class="gold">✨ Ask Ivo (Unscripted Local AI)</button>
+      <button id="btn-interrupt-spell" class="danger" disabled>✕ Interrupt Spell (&lt;82%)</button>
+    </div>
+    <div class="bar-wrap" title="Spell Channel Progress (Red = 82% World Commit Gate)">
+      <div class="bar-fill" id="bar-spell"></div>
+      <div class="bar-gate"></div>
+    </div>
+    <div class="speech-box" id="ui-speech">Type any unscripted request—Ivo reads the live street corner with local Qwen2.5-0.5B-Instruct.</div>
+    <div class="row">
+      <button data-cart="PARKED_SIDE" class="active" id="cart-parked">Cart: Side</button>
+      <button data-cart="BLOCKING_ROUTE_EAST" id="cart-east">Block East Path</button>
+      <button data-cart="BLOCKING_ARCH_CHOKEPOINT" id="cart-choke">Block Arch Choke</button>
+      <button id="btn-reset-puddles">Reset Wet</button>
+    </div>
+  </div>
+
+  <div id="panel-bottom" class="panel">
+    <div>
+      <div class="eyebrow">Street Corner Walk &amp; Mid-Walk Redirect (Click Ground or Buttons)</div>
+      <div class="row">
+        <button data-walk="0.0,4.8" id="walk-start">1. Corner Entry</button>
+        <button data-walk="2.85,2.2" id="walk-lantern">2. Brass Lantern Wall</button>
+        <button data-walk="-3.1,0.5" id="walk-west">3. West Arcade</button>
+        <button data-walk="0.0,-6.6" id="walk-arch">4. Threshold Arch</button>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">Matched Camera Presets</div>
+      <div class="row">
+        <button id="cam-corner" class="active">3/4 Street Corner</button>
+        <button id="cam-closeup">Matched Portrait Close-Up</button>
+        <button id="cam-arch">Threshold Two-Shot</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/ivo_playable_corner_runtime_v44.mjs"></script>
+
+  <!-- PROVADIA v45.0.0 Targeted Surface Wiring -->
+  <script type="module" src="/js/provadia_hydration_and_lru_guard_v45.mjs"></script>
+  <script type="module" src="/js/provadia_voice_mute_guard_v45.mjs"></script>
+  <script type="module" src="/js/provadia_chronicle_clues_v45.mjs"></script>
+  <script type="module" src="/js/provadia_hologram_screens_v45.mjs"></script>
+  <script type="module" src="/js/ivo_two_lane_brain_v45.mjs"></script>
+</body>
+</html>
