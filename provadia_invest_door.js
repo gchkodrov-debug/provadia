@@ -12,6 +12,12 @@
  *  - Non-custodial coin-door pattern: a visitor's money moves ONLY by the
  *    visitor's own MetaMask signature. The house never holds anyone's keys.
  *  - Live Solana PROVADIA coin and Living Coin NFT remain 100% untouched.
+ *  - Step A MetaMask Popup Fix (Isolated):
+ *      * Fixes MetaMask v12/v13 CAIP-25 per-chain authorization (code 4100) on
+ *        Chain 777111 (0xbdb97) so clicking Step A reliably opens MetaMask.
+ *      * Keeps "Request sent — open MetaMask to review." visible across the
+ *        15-second background refresh and page reloads, and blocks duplicate
+ *        clicks or automatic retries.
  * ============================================================================ */
 (function provadiaInvestDoorInit() {
   'use strict';
@@ -23,6 +29,8 @@
   var FOUNDER_OWNER = '0x5933291c711e2AdB22e0226E1077f7c3554A9796';
   var AWAIT = 'AWAITING LIVE NODE';
   var LS_RPC = 'provadia_rpc_url';
+  var STORAGE_STEP_A_KEY = 'provadia_step_a_handoff_v1';
+  var STEP_A_SENT_MESSAGE = 'Request sent — open MetaMask to review.';
   var COIN_LOGO_IMAGE_512 = 'https://provadiacoin.com/icons/provadia-coin-512.png';
   var COIN_LOGO_THUMB_128 = '/icons/provadia-coin-128.png';
   var TOKEN_FACTORY_CANDIDATES = [
@@ -80,6 +88,14 @@
   function padAddr(a) { return strip0x(a).toLowerCase().padStart(64, '0'); }
   function padUint(v) { return BigInt(v).toString(16).padStart(64, '0'); }
   function padBytes32(b) { return strip0x(b).padStart(64, '0').slice(0, 64); }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
   function utf8Hex(str) {
     var bytes = new TextEncoder().encode(String(str));
     var hex = '';
@@ -155,6 +171,28 @@
     return Boolean(a && b && a.toLowerCase() === b.toLowerCase());
   }
 
+  function resolveStepATimeoutMs() {
+    try {
+      if (typeof window.__PROVADIA_STEP_A_TIMEOUT_MS__ === 'number' && window.__PROVADIA_STEP_A_TIMEOUT_MS__ >= 200) {
+        return window.__PROVADIA_STEP_A_TIMEOUT_MS__;
+      }
+      var q = Number(new URLSearchParams(window.location.search).get('stepATimeoutMs'));
+      if (Number.isFinite(q) && q >= 200) return q;
+    } catch (e) { /* ignore */ }
+    return 45000;
+  }
+
+  function resolveRedrawIntervalMs() {
+    try {
+      if (typeof window.__PROVADIA_INVEST_REDRAW_MS__ === 'number' && window.__PROVADIA_INVEST_REDRAW_MS__ >= 200) {
+        return window.__PROVADIA_INVEST_REDRAW_MS__;
+      }
+      var q = Number(new URLSearchParams(window.location.search).get('redrawIntervalMs'));
+      if (Number.isFinite(q) && q >= 200) return q;
+    } catch (e) { /* ignore */ }
+    return 15000;
+  }
+
   // ---- RPC Resolution (Public VPS primary, ?rpc= override, local PC fallback) ----
   function isAllowedRpc(u) {
     try {
@@ -181,6 +219,68 @@
     return DEFAULT_PUBLIC_RPC;
   }
 
+  // ---- Step A Durable Storage Persistence (Reload Recovery without Auto-Resend) ----
+  function loadPersistedStepAHandoff() {
+    var raw = null;
+    try { raw = sessionStorage.getItem(STORAGE_STEP_A_KEY) || localStorage.getItem(STORAGE_STEP_A_KEY); } catch (e) { raw = null; }
+    if (!raw) return null;
+    try {
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch (e2) {
+      return null;
+    }
+  }
+  function persistStepAHandoff(rec) {
+    var json = JSON.stringify(rec);
+    try { sessionStorage.setItem(STORAGE_STEP_A_KEY, json); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(STORAGE_STEP_A_KEY, json); } catch (e2) { /* ignore */ }
+  }
+  function clearPersistedStepAHandoff() {
+    try { sessionStorage.removeItem(STORAGE_STEP_A_KEY); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(STORAGE_STEP_A_KEY); } catch (e2) { /* ignore */ }
+  }
+
+  function createInitialStepAState() {
+    var saved = loadPersistedStepAHandoff();
+    if (saved && (saved.status === 'SENT_TO_METAMASK' || saved.status === 'AWAITING_RECEIPT' || saved.status === 'STATUS_UNKNOWN')) {
+      var wasReloadedInFlight = saved.status === 'SENT_TO_METAMASK' || saved.status === 'AWAITING_RECEIPT';
+      var recovered = {
+        status: 'STATUS_UNKNOWN',
+        reason: wasReloadedInFlight ? 'RELOADED_WHILE_IN_FLIGHT' : (saved.reason || 'TIMEOUT_UNKNOWN'),
+        headline: STEP_A_SENT_MESSAGE,
+        detail: wasReloadedInFlight
+          ? ('Page refreshed while request (' + (saved.requestId || 'pending') + ') might still be pending in MetaMask — its status is unknown. Retry remains blocked until its status is known; check MetaMask Activity before resetting.')
+          : (saved.detail || 'This request might still be pending in MetaMask — its status is unknown. Retry remains blocked until its status is known; no duplicate request was sent automatically.'),
+        requestId: saved.requestId || null,
+        sentAtUtc: saved.sentAtUtc || null,
+        txHash: saved.txHash || null,
+        handoffCount: Number(saved.handoffCount || 1),
+        blockedRepeatClicks: Number(saved.blockedRepeatClicks || 0),
+        autoResendCount: 0,
+        redrawTicksSurvived: 0,
+      };
+      persistStepAHandoff(recovered);
+      return recovered;
+    }
+    return {
+      status: 'IDLE',
+      reason: null,
+      headline: 'Ready — click Step A once to open MetaMask.',
+      detail: 'Connect Founder MetaMask on Chain 777111 (0xbdb97), then click Step A once to review in MetaMask.',
+      requestId: null,
+      sentAtUtc: null,
+      txHash: null,
+      handoffCount: 0,
+      blockedRepeatClicks: 0,
+      autoResendCount: 0,
+      redrawTicksSurvived: 0,
+    };
+  }
+
+  var stepAInFlightMutex = false;
+  var stepAActiveTimer = null;
+
   var state = {
     rpcUrl: resolveInitialRpc(),
     live: false,
@@ -196,6 +296,7 @@
     coinFounder: null,
     coinSealed: false,
     dexOwner: null,
+    factoryOwner: null,
     pairTokens: [], // [{ tokenId, address, creator, name, symbol, initialSupply }]
     selectedPairAddr: null,
     livePmusdAddress: null,
@@ -209,6 +310,8 @@
     walletPairWei: null,
     activeTab: 'market',
     lastRefreshedAt: null,
+    backgroundRedrawTicks: 0,
+    stepA: createInitialStepAState(),
   };
 
   async function rpcCall(url, method, params, timeoutMs) {
@@ -258,7 +361,16 @@
     throw new Error(lastErr || 'RPC unreachable');
   }
 
-  async function refreshChainState() {
+  async function refreshChainState(opts) {
+    var options = opts || {};
+    var isBackgroundTick = Boolean(options.backgroundTick);
+    if (isBackgroundTick) {
+      state.backgroundRedrawTicks += 1;
+      if (state.stepA.status === 'SENT_TO_METAMASK' || state.stepA.status === 'PREPARING_WALLET') {
+        state.stepA.redrawTicksSurvived += 1;
+      }
+    }
+
     try {
       var cidHex = await ensureReachableRpc();
       var results = await Promise.all([
@@ -270,6 +382,7 @@
         ethCall(CONTRACTS.ProvadiaNativeCoin, SEL.genesisSealed),
         ethCall(CONTRACTS.ProvadiaConstantProductDEX, SEL.owner),
         ethCall(CONTRACTS.ProvadiaTokenFactory, SEL.tokenCount),
+        ethCall(CONTRACTS.ProvadiaTokenFactory, SEL.owner).catch(function () { return null; }),
       ]);
 
       state.live = true;
@@ -284,6 +397,8 @@
       state.coinSealed = decodeWordBigInt(results[5], 0) === 1n;
       state.dexOwner = decodeWordAddr(results[6], 0);
       var tokCount = Number(decodeWordBigInt(results[7], 0));
+      var facOwnerCand = results[8] ? decodeWordAddr(results[8], 0) : null;
+      state.factoryOwner = isNonZeroAddr(facOwnerCand) ? facOwnerCand : null;
 
       // Discover any resident / market counter-tokens minted on ProvadiaTokenFactory
       var tokens = [];
@@ -404,7 +519,13 @@
     try {
       var drw = document.getElementById('drawer');
       if (drw && drw.classList.contains('open') && document.getElementById('id-btn-connect')) {
-        renderInvestDoorBody();
+        if (isBackgroundTick || isStepAFlowLocked()) {
+          // CRITICAL FIX: Never replace dBody.innerHTML on the 15-second background refresh
+          // or while a Step A MetaMask request is in flight / status-unknown.
+          patchInvestDoorLiveTelemetryDom();
+        } else {
+          renderInvestDoorBody();
+        }
       }
     } catch (e2) { /* ignore */ }
     return state;
@@ -434,12 +555,79 @@
     return (inWithFee * reserveOut) / (reserveIn * 1000n + inWithFee);
   }
 
+  function isUserRejectionError(err) {
+    if (!err) return false;
+    if (err.code === 4001 || err.code === 'ACTION_REJECTED') return true;
+    var msg = String(err.message || err || '');
+    return /user rejected|user denied|rejected the request|cancelled by user|request rejected/i.test(msg);
+  }
+
+  function isAlreadyPendingWalletError(err) {
+    if (!err) return false;
+    if (err.code === -32002) return true;
+    var msg = String(err.message || err || '');
+    return /already pending|already processing|request of type .* already/i.test(msg);
+  }
+
+  function isUnauthorizedAccountOrChainError(err) {
+    if (!err) return false;
+    if (err.code === 4100) return true;
+    var msg = String(err.message || err || '');
+    return /not been authorized by the user|unauthorized/i.test(msg);
+  }
+
+  function getAuthorizedStepAOwner() {
+    return isNonZeroAddr(state.factoryOwner) ? state.factoryOwner : FOUNDER_OWNER;
+  }
+
+  async function isCaip25Missing777111() {
+    if (!window.ethereum || typeof window.ethereum.request !== 'function') return false;
+    try {
+      var perms = await window.ethereum.request({ method: 'wallet_getPermissions' });
+      if (!Array.isArray(perms)) return false;
+      for (var i = 0; i < perms.length; i += 1) {
+        var p = perms[i];
+        if (p && p.parentCapability === 'endowment:caip25') {
+          var raw = JSON.stringify(p.caveats || '').toLowerCase();
+          if (raw.indexOf('eip155:777111') === -1 && raw.indexOf('0xbdb97') === -1) {
+            return true;
+          }
+        }
+      }
+    } catch (e) { /* ignore if unsupported */ }
+    return false;
+  }
+
+  async function syncPassiveMetaMaskConnection() {
+    if (!window.ethereum || typeof window.ethereum.request !== 'function') return;
+    try {
+      var accs = await window.ethereum.request({ method: 'eth_accounts' });
+      var cid = await window.ethereum.request({ method: 'eth_chainId' });
+      state.walletAddress = accs && accs[0] ? accs[0] : null;
+      state.walletChainHex = cid || null;
+      if (state.walletAddress && state.live) {
+        await refreshWalletBalances();
+      }
+      updateTopbarBadge();
+    } catch (e) { /* passive check only */ }
+  }
+
   // ---- MetaMask Wallet Helpers (Non-Custodial: visitor signs every tx) ----
-  async function connectMetaMask() {
+  async function connectMetaMask(opts) {
+    var options = opts || {};
     if (!window.ethereum) {
       throw new Error('MetaMask not detected in this browser. Open provadiacoin.com in Chrome/Brave/Edge with MetaMask installed.');
     }
-    var accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    var accounts;
+    if (options.reauthorizePermissions) {
+      await window.ethereum.request({
+        method: 'wallet_requestPermissions',
+        params: [{ eth_accounts: {} }],
+      });
+      accounts = await window.ethereum.request({ method: 'eth_accounts' });
+    } else {
+      accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    }
     state.walletAddress = accounts && accounts[0] ? accounts[0] : null;
     state.walletChainHex = await window.ethereum.request({ method: 'eth_chainId' });
     await refreshWalletBalances();
@@ -450,26 +638,48 @@
   async function addAndSwitchProvadiaNetwork() {
     if (!window.ethereum) throw new Error('MetaMask not detected in this browser.');
     if (!state.live) throw new Error('Public PROVADIA node is currently unreachable. Wait until Chain 777111 answers.');
+    var hadExistingAccounts = false;
+    try {
+      var priorAccs = await window.ethereum.request({ method: 'eth_accounts' });
+      hadExistingAccounts = Boolean(priorAccs && priorAccs.length > 0);
+    } catch (e0) { /* ignore */ }
+
+    var newlyAddedChain = false;
     try {
       await window.ethereum.request({
         method: 'wallet_switchEthereumChain',
         params: [{ chainId: CHAIN_ID_HEX }],
       });
     } catch (switchErr) {
-      await window.ethereum.request({
-        method: 'wallet_addEthereumChain',
-        params: [{
-          chainId: CHAIN_ID_HEX,
-          chainName: 'PROVADIA',
-          nativeCurrency: { name: 'PROVADIA', symbol: 'PRV', decimals: 18 },
-          rpcUrls: [state.rpcUrl],
-          blockExplorerUrls: [window.location.origin + '/explorer.html'],
-        }],
-      });
+      if (isUserRejectionError(switchErr)) throw switchErr;
+      var msg = String((switchErr && switchErr.message) || '');
+      if (switchErr && (switchErr.code === 4902 || /unrecognized chain|unknown chain|not added|try adding/i.test(msg))) {
+        await window.ethereum.request({
+          method: 'wallet_addEthereumChain',
+          params: [{
+            chainId: CHAIN_ID_HEX,
+            chainName: 'PROVADIA',
+            nativeCurrency: { name: 'PROVADIA', symbol: 'PRV', decimals: 18 },
+            rpcUrls: [state.rpcUrl],
+            blockExplorerUrls: [window.location.origin + '/explorer.html'],
+          }],
+        });
+        newlyAddedChain = true;
+      } else {
+        throw switchErr;
+      }
     }
     state.walletChainHex = await window.ethereum.request({ method: 'eth_chainId' });
-    if (!state.walletAddress) await connectMetaMask();
-    else await refreshWalletBalances();
+    // Fix MetaMask v12/v13 CAIP-25 per-chain authorization: if the site connected on 0x1 before
+    // 0xbdb97 was added or authorized, request eth_accounts permission while 0xbdb97 is active.
+    var caip25Missing = hadExistingAccounts ? await isCaip25Missing777111() : false;
+    if ((newlyAddedChain || caip25Missing) && hadExistingAccounts) {
+      await connectMetaMask({ reauthorizePermissions: true });
+    } else if (!state.walletAddress) {
+      await connectMetaMask({ reauthorizePermissions: false });
+    } else {
+      await refreshWalletBalances();
+    }
     return state.walletChainHex;
   }
 
@@ -495,7 +705,9 @@
       }
       await new Promise(function (r) { setTimeout(r, 900); });
     }
-    throw new Error('Timed out waiting for confirmation of ' + txHash);
+    var timeoutErr = new Error('Timed out waiting for confirmation of ' + txHash);
+    timeoutErr.isTimeoutUnknown = true;
+    throw timeoutErr;
   }
 
   async function sendMetaMaskTx(txParams) {
@@ -505,6 +717,334 @@
       params: [Object.assign({ from: from }, txParams)],
     });
     return txHash;
+  }
+
+  // ---- Step A MetaMask Popup & Handoff Controller ----
+  function isPmusdAlreadyMintedOnChain() {
+    if (isNonZeroAddr(state.livePmusdAddress)) return true;
+    for (var i = 0; i < state.pairTokens.length; i += 1) {
+      if (String(state.pairTokens[i].symbol || '').toUpperCase() === 'PMUSD' && isNonZeroAddr(state.pairTokens[i].address)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function isStepAFlowLocked() {
+    var s = state.stepA.status;
+    return Boolean(stepAInFlightMutex || s === 'PREPARING_WALLET' || s === 'SENT_TO_METAMASK' || s === 'AWAITING_RECEIPT' || s === 'STATUS_UNKNOWN');
+  }
+
+  function getStepAStatusColors(status) {
+    if (status === 'SENT_TO_METAMASK' || status === 'PREPARING_WALLET') {
+      return { border: '#54ecff', bg: 'rgba(84,236,255,0.10)', fg: '#aef6ff', badge: 'REQUEST SENT · REVIEW IN METAMASK' };
+    }
+    if (status === 'AWAITING_RECEIPT') {
+      return { border: '#54ecff', bg: 'rgba(84,236,255,0.10)', fg: '#aef6ff', badge: 'SUBMITTED · NOT YET CONFIRMED' };
+    }
+    if (status === 'STATUS_UNKNOWN') {
+      return { border: '#ffbe5c', bg: 'rgba(255,190,92,0.12)', fg: '#ffe0a6', badge: 'PENDING / STATUS UNKNOWN · RETRY BLOCKED' };
+    }
+    if (status === 'REJECTED' || status === 'ERROR') {
+      return { border: '#ff7b7b', bg: 'rgba(255,123,123,0.10)', fg: '#ffc4c4', badge: status === 'REJECTED' ? 'REJECTED · READY' : 'ACTION STOPPED' };
+    }
+    if (status === 'CONFIRMED') {
+      return { border: '#5ceab8', bg: 'rgba(92,234,184,0.10)', fg: '#aef6dc', badge: 'CONFIRMED ON-CHAIN' };
+    }
+    return { border: 'rgba(84,236,255,0.35)', bg: '#050d16', fg: '#cde4f5', badge: 'READY' };
+  }
+
+  function updateStepABenchDomOnly() {
+    var box = document.getElementById('id-step-a-status');
+    var headlineEl = document.getElementById('id-step-a-headline');
+    var detailEl = document.getElementById('id-step-a-detail');
+    var badgeEl = document.getElementById('id-step-a-state-badge');
+    var btnMint = document.getElementById('id-btn-mint-pair');
+    var ackWrap = document.getElementById('id-step-a-ack-wrap');
+    var marketOut = document.getElementById('id-market-out');
+
+    var c = getStepAStatusColors(state.stepA.status);
+    if (box) {
+      box.style.borderColor = c.border;
+      box.style.background = c.bg;
+      box.style.color = c.fg;
+      box.setAttribute('data-step-a-status', state.stepA.status);
+    }
+    if (badgeEl) {
+      badgeEl.textContent = c.badge;
+      badgeEl.style.borderColor = c.border;
+      badgeEl.style.color = c.fg;
+    }
+    if (headlineEl) headlineEl.textContent = state.stepA.headline;
+    if (detailEl) detailEl.textContent = state.stepA.detail || '';
+    if (btnMint) {
+      btnMint.disabled = !state.live || isStepAFlowLocked();
+      btnMint.textContent = 'Step A: Mint Pair Coin (PMUSD) in MetaMask';
+    }
+    if (ackWrap) {
+      ackWrap.style.display = state.stepA.status === 'STATUS_UNKNOWN' ? 'flex' : 'none';
+    }
+    if (marketOut && (state.stepA.status === 'SENT_TO_METAMASK' || state.stepA.status === 'AWAITING_RECEIPT' || state.stepA.status === 'STATUS_UNKNOWN' || state.stepA.status === 'REJECTED')) {
+      marketOut.textContent = state.stepA.headline + (state.stepA.detail ? ('\n' + state.stepA.detail) : '');
+    }
+  }
+
+  function patchInvestDoorLiveTelemetryDom() {
+    var chainBadgeHost = document.getElementById('id-chain-status-badge-host');
+    if (chainBadgeHost) {
+      chainBadgeHost.innerHTML = state.live
+        ? '<span class="badge LIVE">CHAIN 777111 LIVE · BLOCK #' + state.blockNumber + '</span>'
+        : '<span class="badge" style="border-color:#ff7b7b;color:#ffb4b4;">' + AWAIT + '</span>';
+    }
+    var pmusdAddrEl = document.getElementById('id-live-pmusd-addr');
+    if (pmusdAddrEl) {
+      pmusdAddrEl.textContent = state.livePmusdAddress || (state.live ? 'Querying ProvadiaTokenFactory…' : AWAIT);
+    }
+    var standingEl = document.getElementById('id-standing-balances');
+    if (standingEl && state.walletAddress && state.live) {
+      var pairTok = getSelectedPairToken();
+      var pairSym = pairTok ? pairTok.symbol : 'PAIR';
+      standingEl.textContent = formatEther(state.walletNativeWei || 0n, 4) + ' Native PRV · '
+        + formatEther(state.walletErc20Wei || 0n, 4) + ' ERC-20 PRV'
+        + (pairTok ? (' · ' + formatEther(state.walletPairWei || 0n, 4) + ' ' + pairSym) : '');
+    }
+    var founderAvailEl = document.getElementById('id-founder-avail-strip');
+    if (founderAvailEl) {
+      founderAvailEl.textContent = 'Founder ERC-20 PRV available: '
+        + (state.live ? formatEther(state.founderErc20Wei, 2) + ' PRV' : AWAIT)
+        + ' · Founder Native PRV: '
+        + (state.live ? formatEther(state.founderNativeWei, 2) + ' PRV' : AWAIT)
+        + '. Founder Mainnet ETH is NEVER touched.';
+    }
+    updateStepABenchDomOnly();
+  }
+
+  async function runStepAMetaMaskHandoff() {
+    if (isStepAFlowLocked()) {
+      state.stepA.blockedRepeatClicks += 1;
+      if (state.stepA.status === 'STATUS_UNKNOWN') {
+        persistStepAHandoff(state.stepA);
+      }
+      updateStepABenchDomOnly();
+      return { ok: false, blocked: true, status: state.stepA.status };
+    }
+    if (isPmusdAlreadyMintedOnChain()) {
+      state.stepA.status = 'CONFIRMED';
+      state.stepA.headline = 'PMUSD is already minted on Chain 777111 (' + (state.livePmusdAddress || getSelectedPairToken().address) + ').';
+      state.stepA.detail = 'Duplicate mint request blocked — proceed to Step B when ready.';
+      updateStepABenchDomOnly();
+      return { ok: false, blocked: true, status: 'ALREADY_MINTED' };
+    }
+    if (!state.live) {
+      state.stepA.status = 'ERROR';
+      state.stepA.reason = 'RPC_UNREACHABLE';
+      state.stepA.headline = 'Action stopped — Chain 777111 RPC is unreachable.';
+      state.stepA.detail = 'Wait for Chain 777111 (' + state.rpcUrl + ') to respond before sending a Step A request.';
+      updateStepABenchDomOnly();
+      return { ok: false, status: 'RPC_UNREACHABLE' };
+    }
+    if (!window.ethereum || typeof window.ethereum.request !== 'function') {
+      state.stepA.status = 'ERROR';
+      state.stepA.reason = 'NO_METAMASK';
+      state.stepA.headline = 'Action stopped — MetaMask extension not detected.';
+      state.stepA.detail = 'Open provadiacoin.com in Chrome, Edge, or Brave with MetaMask unlocked.';
+      updateStepABenchDomOnly();
+      return { ok: false, status: 'NO_METAMASK' };
+    }
+
+    stepAInFlightMutex = true;
+    if (stepAActiveTimer) { clearTimeout(stepAActiveTimer); stepAActiveTimer = null; }
+
+    var reqId = 'STEPA-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(1000 + Math.random() * 9000);
+    var timedOut = false;
+    var activeRequestId = reqId;
+
+    try {
+      var accs = await window.ethereum.request({ method: 'eth_accounts' });
+      var from = accs && accs[0] ? accs[0] : null;
+      var cid = await window.ethereum.request({ method: 'eth_chainId' });
+      state.walletAddress = from;
+      state.walletChainHex = cid;
+
+      if (!from) {
+        stepAInFlightMutex = false;
+        state.stepA.status = 'ERROR';
+        state.stepA.reason = 'NOT_CONNECTED';
+        state.stepA.headline = 'Action stopped — MetaMask wallet is not connected.';
+        state.stepA.detail = 'Click "Connect MetaMask (Coin Door)" and "+ Add PROVADIA (777111) to MetaMask" above first, then click Step A.';
+        updateStepABenchDomOnly();
+        return { ok: false, status: 'NOT_CONNECTED' };
+      }
+
+      if (String(cid || '').toLowerCase() !== CHAIN_ID_HEX) {
+        stepAInFlightMutex = false;
+        state.stepA.status = 'ERROR';
+        state.stepA.reason = 'WRONG_NETWORK';
+        state.stepA.headline = 'Action stopped — wrong network selected in MetaMask.';
+        state.stepA.detail = 'MetaMask is currently on chain ' + (cid || 'unknown') + ', but Step A requires PROVADIA Chain 777111 (0xbdb97). Click "+ Add PROVADIA (777111) to MetaMask" above or switch networks in MetaMask first.';
+        updateStepABenchDomOnly();
+        return { ok: false, status: 'WRONG_NETWORK' };
+      }
+
+      var expectedOwner = getAuthorizedStepAOwner();
+      if (!sameAddr(from, expectedOwner)) {
+        stepAInFlightMutex = false;
+        state.stepA.status = 'ERROR';
+        state.stepA.reason = 'WRONG_WALLET';
+        state.stepA.headline = 'Action stopped — wrong account selected in MetaMask.';
+        state.stepA.detail = 'Connected account ' + shortAddr(from) + ' does not match Founder wallet ' + shortAddr(expectedOwner) + '. Switch accounts in MetaMask and try again. No transaction request was sent.';
+        updateStepABenchDomOnly();
+        return { ok: false, status: 'WRONG_WALLET' };
+      }
+
+      // Lock visible "Request sent — open MetaMask to review." state and persist before sending
+      state.stepA.status = 'SENT_TO_METAMASK';
+      state.stepA.reason = null;
+      state.stepA.requestId = reqId;
+      state.stepA.txHash = null;
+      state.stepA.sentAtUtc = new Date().toISOString();
+      state.stepA.handoffCount += 1;
+      state.stepA.headline = STEP_A_SENT_MESSAGE;
+      state.stepA.detail = 'One transaction request was handed to MetaMask (open the MetaMask popup or Chrome Side Panel to review). Double-clicks and repeat submissions are blocked.';
+      persistStepAHandoff(state.stepA);
+      updateStepABenchDomOnly();
+
+      var timeoutMs = resolveStepATimeoutMs();
+      var txCalldata = encodeMintResidentCoin('PROVADIA Market Dollar', 'PMUSD', parseEther('1000000'));
+
+      var sendStepATx = function (senderAddr) {
+        return window.ethereum.request({
+          method: 'eth_sendTransaction',
+          params: [{
+            from: senderAddr,
+            to: CONTRACTS.ProvadiaTokenFactory,
+            data: txCalldata,
+          }],
+        });
+      };
+
+      var txHash = await new Promise(function (resolve, reject) {
+        stepAActiveTimer = setTimeout(function () {
+          timedOut = true;
+          stepAActiveTimer = null;
+          var err = new Error('STEP_A_METAMASK_HANDOFF_TIMEOUT');
+          err.isStepATimeout = true;
+          reject(err);
+        }, timeoutMs);
+
+        Promise.resolve().then(function () {
+          return sendStepATx(from).catch(async function (firstErr) {
+            if (!isUnauthorizedAccountOrChainError(firstErr)) throw firstErr;
+            // MetaMask v12/v13 CAIP-25 per-chain authorization recovery (code 4100):
+            // If this site connected on 0x1 before switching to 0xbdb97, request eth_accounts
+            // permission on 0xbdb97 once and then hand the Step A transaction to MetaMask.
+            state.stepA.detail = 'Authorizing Chain 777111 (0xbdb97) permission in MetaMask — approve connection, then review the Step A transaction.';
+            updateStepABenchDomOnly();
+            await window.ethereum.request({
+              method: 'wallet_requestPermissions',
+              params: [{ eth_accounts: {} }],
+            });
+            var refreshedAccs = await window.ethereum.request({ method: 'eth_accounts' });
+            var refreshedFrom = refreshedAccs && refreshedAccs[0] ? refreshedAccs[0] : null;
+            var refreshedCid = await window.ethereum.request({ method: 'eth_chainId' });
+            state.walletAddress = refreshedFrom;
+            state.walletChainHex = refreshedCid;
+            if (!refreshedFrom || !sameAddr(refreshedFrom, expectedOwner)) {
+              throw new Error('Connected account does not match Founder wallet ' + shortAddr(expectedOwner) + '.');
+            }
+            if (String(refreshedCid || '').toLowerCase() !== CHAIN_ID_HEX) {
+              throw new Error('MetaMask is on chain ' + (refreshedCid || 'unknown') + ' instead of Chain 777111 (0xbdb97).');
+            }
+            state.stepA.headline = STEP_A_SENT_MESSAGE;
+            state.stepA.detail = 'One transaction request was handed to MetaMask (open the MetaMask popup or Chrome Side Panel to review). Double-clicks and repeat submissions are blocked.';
+            persistStepAHandoff(state.stepA);
+            updateStepABenchDomOnly();
+            return sendStepATx(refreshedFrom);
+          });
+        }).then(function (hash) {
+          if (timedOut || state.stepA.requestId !== activeRequestId) return;
+          if (stepAActiveTimer) { clearTimeout(stepAActiveTimer); stepAActiveTimer = null; }
+          resolve(hash);
+        }).catch(function (err) {
+          if (timedOut || state.stepA.requestId !== activeRequestId) return;
+          if (stepAActiveTimer) { clearTimeout(stepAActiveTimer); stepAActiveTimer = null; }
+          reject(err);
+        });
+      });
+
+      // Submitted is not yet confirmed on-chain
+      state.stepA.status = 'AWAITING_RECEIPT';
+      state.stepA.txHash = txHash;
+      state.stepA.headline = STEP_A_SENT_MESSAGE;
+      state.stepA.detail = 'Mint tx submitted (' + shortAddr(txHash) + ') — submitted is not yet confirmed. Waiting for Chain 777111 block confirmation…';
+      persistStepAHandoff(state.stepA);
+      updateStepABenchDomOnly();
+
+      await waitForTxReceipt(txHash, timeoutMs);
+      stepAInFlightMutex = false;
+      clearPersistedStepAHandoff();
+      state.stepA.status = 'CONFIRMED';
+      state.stepA.headline = 'PMUSD MINTED ON CHAIN 777111! Now click Step B to seed the DEX pool.';
+      state.stepA.detail = 'Confirmed on-chain (' + txHash + ').';
+      await refreshChainState({ backgroundTick: false });
+      renderInvestDoorBody();
+      var marketOut = document.getElementById('id-market-out');
+      if (marketOut) marketOut.textContent = 'PMUSD MINTED ON CHAIN 777111! Now click Step B to seed the DEX pool.';
+      return { ok: true, status: 'CONFIRMED', txHash: txHash };
+    } catch (err) {
+      if (stepAActiveTimer) { clearTimeout(stepAActiveTimer); stepAActiveTimer = null; }
+      stepAInFlightMutex = false;
+
+      if (isAlreadyPendingWalletError(err)) {
+        state.stepA.status = 'STATUS_UNKNOWN';
+        state.stepA.reason = 'ALREADY_PENDING_IN_WALLET';
+        state.stepA.headline = STEP_A_SENT_MESSAGE;
+        state.stepA.detail = 'A request is already pending in MetaMask (code -32002). Open MetaMask to review or reject the waiting request — retry remains blocked until its status is known.';
+        persistStepAHandoff(state.stepA);
+        updateStepABenchDomOnly();
+        return { ok: false, status: 'STATUS_UNKNOWN', reason: 'ALREADY_PENDING_IN_WALLET' };
+      }
+
+      if (err && (err.isStepATimeout || err.isTimeoutUnknown)) {
+        state.stepA.status = 'STATUS_UNKNOWN';
+        state.stepA.reason = 'TIMEOUT_UNKNOWN';
+        state.stepA.headline = STEP_A_SENT_MESSAGE;
+        state.stepA.detail = 'Request timed out after ' + Math.round(resolveStepATimeoutMs() / 1000) + 's and might still be pending in MetaMask — its status is unknown. Retry remains blocked until its status is known; no duplicate request was sent automatically.';
+        persistStepAHandoff(state.stepA);
+        updateStepABenchDomOnly();
+        return { ok: false, status: 'STATUS_UNKNOWN' };
+      }
+
+      if (isUserRejectionError(err)) {
+        clearPersistedStepAHandoff();
+        state.stepA.status = 'REJECTED';
+        state.stepA.reason = 'USER_REJECTED';
+        state.stepA.headline = 'Request rejected in MetaMask — nothing was signed or broadcast.';
+        state.stepA.detail = 'Step A has returned to a clear ready state. Click Step A only when you want to send a new request.';
+        updateStepABenchDomOnly();
+        return { ok: false, status: 'REJECTED' };
+      }
+
+      clearPersistedStepAHandoff();
+      state.stepA.status = 'ERROR';
+      state.stepA.reason = 'WALLET_ERROR';
+      state.stepA.headline = 'Action stopped — wallet request failed before signing.';
+      state.stepA.detail = String((err && err.message) || err || 'Unknown wallet error') + ' (No automatic retry sent.)';
+      updateStepABenchDomOnly();
+      return { ok: false, status: 'ERROR', error: state.stepA.detail };
+    }
+  }
+
+  function acknowledgeUnknownStepAStatus() {
+    if (stepAInFlightMutex || state.stepA.status === 'SENT_TO_METAMASK' || state.stepA.status === 'PREPARING_WALLET') return;
+    clearPersistedStepAHandoff();
+    state.stepA.status = 'IDLE';
+    state.stepA.reason = null;
+    state.stepA.requestId = null;
+    state.stepA.txHash = null;
+    state.stepA.headline = 'Unknown status cleared manually — Step A ready.';
+    state.stepA.detail = 'No wallet request was sent automatically. Click Step A only if you confirmed no request is still pending in MetaMask.';
+    updateStepABenchDomOnly();
   }
 
   // ---- File 196: Dynamic Live Chain 777111 PMUSD Resolution + MetaMask Coin Logo Step ----
@@ -743,9 +1283,13 @@
 
     if (!state.lastRefreshedAt) {
       dBody.innerHTML = '<div class="box">Connecting directly to PROVADIA Chain 777111 (' + state.rpcUrl + ')…</div>';
-      await refreshChainState();
+      await refreshChainState({ backgroundTick: false });
     }
-    renderInvestDoorBody();
+    if (isStepAFlowLocked() && document.getElementById('id-step-a-status')) {
+      patchInvestDoorLiveTelemetryDom();
+    } else {
+      renderInvestDoorBody();
+    }
   }
 
   function renderInvestDoorBody() {
@@ -755,7 +1299,8 @@
     var pairTok = getSelectedPairToken();
     var pairSym = pairTok ? pairTok.symbol : 'PAIR';
     var poolOpen = isPoolOpen();
-    var isFounderWallet = sameAddr(state.walletAddress, FOUNDER_OWNER);
+    var expectedOwner = getAuthorizedStepAOwner();
+    var isFounderWallet = sameAddr(state.walletAddress, expectedOwner);
     var onRightChain = String(state.walletChainHex || '').toLowerCase() === CHAIN_ID_HEX;
 
     var statusBadge = state.live
@@ -773,7 +1318,7 @@
     // Always-visible Live Chain + Wallet Header Card inside the city
     var headerHtml = ''
       + '<div class="box" style="border-color:' + (state.live ? '#5ceab8' : '#ff9c66') + ';">'
-      + '  <div class="box-t"><span>Sovereign PROVADIA Node · One Place</span>' + statusBadge + '</div>'
+      + '  <div class="box-t"><span>Sovereign PROVADIA Node · One Place</span><span id="id-chain-status-badge-host">' + statusBadge + '</span></div>'
       + '  <div style="font-size:9.5px;"><strong>RPC:</strong> <code>' + state.rpcUrl + '</code> · <strong>Chain ID:</strong> ' + (state.live ? '777111 (<code>0xbdb97</code>)' : AWAIT) + ' · <strong>Owner:</strong> <code>' + shortAddr(FOUNDER_OWNER) + '</code> (22/22 Sealed)</div>'
       + '  <div style="font-size:9.5px;margin-top:3px;"><strong>Your Wallet:</strong> '
       +      (state.walletAddress
@@ -781,7 +1326,7 @@
               : '<span style="color:#ffd27e;">Not connected — your keys stay in your MetaMask</span>')
       + '  </div>'
       + (state.walletAddress && state.live
-          ? '<div style="font-size:10px;color:#54ecff;margin-top:4px;"><strong>Standing in City:</strong> ' + formatEther(state.walletNativeWei || 0n, 4) + ' Native PRV · ' + formatEther(state.walletErc20Wei || 0n, 4) + ' ERC-20 PRV' + (pairTok ? (' · ' + formatEther(state.walletPairWei || 0n, 4) + ' ' + pairSym) : '') + '</div>'
+          ? '<div style="font-size:10px;color:#54ecff;margin-top:4px;"><strong>Standing in City:</strong> <span id="id-standing-balances">' + formatEther(state.walletNativeWei || 0n, 4) + ' Native PRV · ' + formatEther(state.walletErc20Wei || 0n, 4) + ' ERC-20 PRV' + (pairTok ? (' · ' + formatEther(state.walletPairWei || 0n, 4) + ' ' + pairSym) : '') + '</span></div>'
           : '')
       + '  <div class="row" style="margin-top:6px;">'
       + '    <button class="btn gold" id="id-btn-connect" type="button">' + (state.walletAddress ? 'Reconnect MetaMask' : 'Connect MetaMask (Coin Door)') + '</button>'
@@ -842,22 +1387,31 @@
         + '</div>';
 
       // Founder Pool-Seeding Bench (Order of Work Step 3: Founder seeds DEX pool by his own MetaMask signature)
+      var c = getStepAStatusColors(state.stepA.status);
       bodyHtml += ''
-        + '<div class="box" style="border-color:#54ecff;">'
+        + '<div class="box" id="id-step-a-bench" style="border-color:#54ecff;">'
         + '  <div class="box-t"><span>Founder Pool-Seeding Bench (Order Step 3 — Founder Signs)</span><span class="badge LIVE">' + (isFounderWallet ? 'FOUNDER CONNECTED' : 'FOUNDER ONLY') + '</span></div>'
         + '  <div style="font-size:9px;color:#cde4f5;">When Founder George connects <code>' + shortAddr(FOUNDER_OWNER) + '</code> on Chain <code>777111</code>, these MetaMask-signed steps seed <code>ProvadiaConstantProductDEX</code> and open the public Buy Stall inside the city automatically:</div>'
         + '  <div style="font-size:9px;margin-top:4px;"><strong>Step A · Pair Token on ProvadiaTokenFactory:</strong> '
         +      (pairTok ? ('<code>' + pairTok.symbol + '</code> (' + pairTok.name + ') at <code>' + shortAddr(pairTok.address) + '</code>') : '<span style="color:#ffd27e;">None minted yet — click Step A to mint PMUSD (1,000,000 supply) to Founder wallet</span>')
         + '  </div>'
-        + '  <div class="row" style="margin-top:4px;">'
-        + '    <button class="btn" id="id-btn-mint-pair" type="button"' + (state.live ? '' : ' disabled') + '>Step A: Mint Pair Coin (PMUSD) in MetaMask</button>'
+        + '  <div class="row" style="margin-top:4px;align-items:center;gap:6px;">'
+        + '    <button class="btn" id="id-btn-mint-pair" type="button"' + (state.live && !isStepAFlowLocked() ? '' : ' disabled') + '>Step A: Mint Pair Coin (PMUSD) in MetaMask</button>'
+        + '    <span class="badge" id="id-step-a-state-badge" style="border-color:' + c.border + ';color:' + c.fg + ';">' + escapeHtml(c.badge) + '</span>'
+        + '  </div>'
+        + '  <div id="id-step-a-status" data-step-a-status="' + escapeHtml(state.stepA.status) + '" style="margin-top:6px;padding:7px 8px;border-radius:6px;border:1px solid ' + c.border + ';background:' + c.bg + ';color:' + c.fg + ';">'
+        + '    <div id="id-step-a-headline" style="font-size:10px;font-weight:700;">' + escapeHtml(state.stepA.headline) + '</div>'
+        + '    <div id="id-step-a-detail" style="font-size:8.8px;margin-top:2px;line-height:1.38;opacity:0.94;">' + escapeHtml(state.stepA.detail || '') + '</div>'
+        + '    <div id="id-step-a-ack-wrap" class="row" style="margin-top:5px;display:' + (state.stepA.status === 'STATUS_UNKNOWN' ? 'flex' : 'none') + ';">'
+        + '      <button class="btn" id="id-btn-step-a-ack" type="button" style="border-color:#ffbe5c;color:#ffe0a6;">I Checked MetaMask Activity — Reset Step A</button>'
+        + '    </div>'
         + '  </div>'
         + '  <div class="row" style="margin-top:6px;">'
         + '    <input id="id-seed-prv" type="text" value="100000" placeholder="PRV to seed" style="width:110px;background:#081623;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:4px 6px;font-size:10px;" />'
         + '    <input id="id-seed-pair" type="text" value="100000" placeholder="' + pairSym + ' to seed" style="width:110px;background:#081623;color:#fff;border:1px solid rgba(84,236,255,0.45);padding:4px 6px;font-size:10px;" />'
         + '    <button class="btn gold" id="id-btn-seed-pool" type="button"' + (state.live && pairTok ? '' : ' disabled') + '>Step B: Approve &amp; Seed DEX Pool (MetaMask)</button>'
         + '  </div>'
-        + '  <div style="font-size:8.5px;color:#ffd27e;margin-top:4px;">Founder ERC-20 PRV available: ' + (state.live ? formatEther(state.founderErc20Wei, 2) + ' PRV' : AWAIT) + ' · Founder Native PRV: ' + (state.live ? formatEther(state.founderNativeWei, 2) + ' PRV' : AWAIT) + '. Founder Mainnet ETH is NEVER touched.</div>'
+        + '  <div id="id-founder-avail-strip" style="font-size:8.5px;color:#ffd27e;margin-top:4px;">Founder ERC-20 PRV available: ' + (state.live ? formatEther(state.founderErc20Wei, 2) + ' PRV' : AWAIT) + ' · Founder Native PRV: ' + (state.live ? formatEther(state.founderNativeWei, 2) + ' PRV' : AWAIT) + '. Founder Mainnet ETH is NEVER touched.</div>'
         + '</div>';
     } else if (state.activeTab === 'transfer') {
       bodyHtml += ''
@@ -986,6 +1540,7 @@
     }
 
     dBody.innerHTML = tabsHtml + headerHtml + bodyHtml;
+    updateStepABenchDomOnly();
     wireInvestDoorHandlers();
   }
 
@@ -1004,11 +1559,13 @@
     if (btnConn) btnConn.onclick = async function () {
       var out = document.getElementById('id-market-out') || document.getElementById('id-send-out') || document.getElementById('id-spend-out') || document.getElementById('id-lookup-out');
       try {
-        var addr = await connectMetaMask();
-        if (out) out.textContent = 'Connected MetaMask: ' + addr;
-        renderInvestDoorBody();
+        var wasAlreadyConnected = Boolean(state.walletAddress);
+        var addr = await connectMetaMask({ reauthorizePermissions: wasAlreadyConnected });
+        if (out && !isStepAFlowLocked()) out.textContent = 'Connected MetaMask: ' + addr;
+        if (!isStepAFlowLocked()) renderInvestDoorBody();
+        else patchInvestDoorLiveTelemetryDom();
       } catch (e) {
-        if (out) out.textContent = 'MetaMask: ' + (e.message || e);
+        if (out && !isStepAFlowLocked()) out.textContent = 'MetaMask: ' + (e.message || e);
       }
     };
 
@@ -1017,20 +1574,21 @@
       var out = document.getElementById('id-market-out') || document.getElementById('id-send-out') || document.getElementById('id-spend-out') || document.getElementById('id-lookup-out');
       try {
         await addAndSwitchProvadiaNetwork();
-        if (out) out.textContent = 'PROVADIA (Chain ID 777111 / 0xbdb97) active in MetaMask via ' + state.rpcUrl;
-        renderInvestDoorBody();
+        if (out && !isStepAFlowLocked()) out.textContent = 'PROVADIA (Chain ID 777111 / 0xbdb97) active in MetaMask via ' + state.rpcUrl;
+        if (!isStepAFlowLocked()) renderInvestDoorBody();
+        else patchInvestDoorLiveTelemetryDom();
       } catch (e) {
-        if (out) out.textContent = 'Add Network: ' + (e.message || e);
+        if (out && !isStepAFlowLocked()) out.textContent = 'Add Network: ' + (e.message || e);
       }
     };
 
     var btnRef = document.getElementById('id-btn-refresh');
     if (btnRef) btnRef.onclick = async function () {
-      await refreshChainState();
+      await refreshChainState({ backgroundTick: isStepAFlowLocked() });
       if (window.PROVADIA_REAL_COIN && window.PROVADIA_REAL_COIN.refreshSolanaLive) {
         try { await window.PROVADIA_REAL_COIN.refreshSolanaLive(); } catch (eSol) { /* ignore */ }
       }
-      renderInvestDoorBody();
+      if (!isStepAFlowLocked()) renderInvestDoorBody();
       if (window.__PROVADIA_V11__ && window.__PROVADIA_V11__.refreshHolographicScreens) {
         window.__PROVADIA_V11__.refreshHolographicScreens();
       }
@@ -1102,7 +1660,7 @@
         });
         out.textContent = 'Swap submitted: ' + txSwap + ' — waiting for block confirmation…';
         var rcpt = await waitForTxReceipt(txSwap);
-        await refreshChainState();
+        await refreshChainState({ backgroundTick: false });
         out.textContent = 'PRV PURCHASE CONFIRMED ON CHAIN 777111!\nTx: ' + txSwap + '\nBlock: #' + parseInt(rcpt.blockNumber, 16);
         renderInvestDoorBody();
       } catch (e) {
@@ -1111,25 +1669,18 @@
     };
 
     var btnMintPair = document.getElementById('id-btn-mint-pair');
-    if (btnMintPair) btnMintPair.onclick = async function () {
-      var out = document.getElementById('id-market-out');
-      try {
-        var from = await ensureWalletReadyOn777111();
-        if (!sameAddr(from, FOUNDER_OWNER)) throw new Error('Connect Founder wallet (' + shortAddr(FOUNDER_OWNER) + ') to mint the official Market Pair Coin.');
-        out.textContent = 'Sign in MetaMask to mint 1,000,000 PMUSD on ProvadiaTokenFactory…';
-        var tx = await sendMetaMaskTx({
-          to: CONTRACTS.ProvadiaTokenFactory,
-          data: encodeMintResidentCoin('PROVADIA Market Dollar', 'PMUSD', parseEther('1000000')),
-        });
-        out.textContent = 'Mint tx sent: ' + tx + ' — awaiting block…';
-        await waitForTxReceipt(tx);
-        await refreshChainState();
-        out.textContent = 'PMUSD MINTED ON CHAIN 777111! Now click Step B to seed the DEX pool.';
-        renderInvestDoorBody();
-      } catch (e) {
-        out.textContent = 'Mint Pair Coin: ' + (e.message || e);
-      }
-    };
+    if (btnMintPair) {
+      btnMintPair.onclick = function () {
+        runStepAMetaMaskHandoff();
+      };
+    }
+
+    var btnAck = document.getElementById('id-btn-step-a-ack');
+    if (btnAck) {
+      btnAck.onclick = function () {
+        acknowledgeUnknownStepAStatus();
+      };
+    }
 
     var btnSeed = document.getElementById('id-btn-seed-pool');
     if (btnSeed) btnSeed.onclick = async function () {
@@ -1161,7 +1712,7 @@
         });
         out.textContent = 'Liquidity tx sent: ' + tx3 + ' — awaiting confirmation…';
         var rcpt = await waitForTxReceipt(tx3);
-        await refreshChainState();
+        await refreshChainState({ backgroundTick: false });
         out.textContent = 'DEX POOL SEEDED BY FOUNDER SIGNATURE! THE BUY IS NOW OPEN INSIDE THE CITY!\nTx: ' + tx3 + '\nBlock: #' + parseInt(rcpt.blockNumber, 16);
         renderInvestDoorBody();
       } catch (e) {
@@ -1189,7 +1740,7 @@
         out.textContent = 'Please sign the native PRV transfer in MetaMask…';
         var tx = await sendMetaMaskTx({ to: to, value: '0x' + valWei.toString(16) });
         var rcpt = await waitForTxReceipt(tx);
-        await refreshChainState();
+        await refreshChainState({ backgroundTick: false });
         out.textContent = 'NATIVE PRV SENT!\nTo: ' + to + '\nAmount: ' + formatEther(valWei, 4) + ' PRV\nTx: ' + tx + '\nBlock: #' + parseInt(rcpt.blockNumber, 16);
         renderInvestDoorBody();
       } catch (e) {
@@ -1207,7 +1758,7 @@
         out.textContent = 'Please sign ERC-20 PRV transfer in MetaMask…';
         var tx = await sendMetaMaskTx({ to: CONTRACTS.ProvadiaNativeCoin, data: encodeTransfer(to, valWei) });
         var rcpt = await waitForTxReceipt(tx);
-        await refreshChainState();
+        await refreshChainState({ backgroundTick: false });
         out.textContent = 'ERC-20 PRV SENT!\nTo: ' + to + '\nAmount: ' + formatEther(valWei, 4) + ' PRV\nTx: ' + tx + '\nBlock: #' + parseInt(rcpt.blockNumber, 16);
         renderInvestDoorBody();
       } catch (e) {
@@ -1226,7 +1777,7 @@
           out.textContent = 'Preparing ' + sku + ' (' + prv + ' PRV) — please sign in MetaMask…';
           var tx = await sendMetaMaskTx({ to: FOUNDER_OWNER, value: '0x' + valWei.toString(16) });
           var rcpt = await waitForTxReceipt(tx);
-          await refreshChainState();
+          await refreshChainState({ backgroundTick: false });
           out.textContent = 'STREET PURCHASE CONFIRMED IN PRV!\nItem: ' + sku + '\nPaid: ' + prv + ' PRV\nTx: ' + tx + '\nBlock: #' + parseInt(rcpt.blockNumber, 16);
           renderInvestDoorBody();
         } catch (e) {
@@ -1242,7 +1793,7 @@
       if (isAllowedRpc(v)) {
         state.rpcUrl = v;
         try { localStorage.setItem(LS_RPC, v); } catch (e) { /* ignore */ }
-        await refreshChainState();
+        await refreshChainState({ backgroundTick: false });
         renderInvestDoorBody();
       }
     };
@@ -1275,11 +1826,17 @@
     try {
       window.ethereum.on('accountsChanged', function (accs) {
         state.walletAddress = accs && accs[0] ? accs[0] : null;
-        refreshWalletBalances().then(function () { updateTopbarBadge(); });
+        refreshWalletBalances().then(function () {
+          updateTopbarBadge();
+          patchInvestDoorLiveTelemetryDom();
+        });
       });
       window.ethereum.on('chainChanged', function (cid) {
         state.walletChainHex = cid;
-        refreshWalletBalances().then(function () { updateTopbarBadge(); });
+        refreshWalletBalances().then(function () {
+          updateTopbarBadge();
+          patchInvestDoorLiveTelemetryDom();
+        });
       });
     } catch (e) { /* ignore */ }
   }
@@ -1291,6 +1848,7 @@
     DEFAULT_PUBLIC_RPC: DEFAULT_PUBLIC_RPC,
     FOUNDER_OWNER: FOUNDER_OWNER,
     CONTRACTS: CONTRACTS,
+    STEP_A_SENT_MESSAGE: STEP_A_SENT_MESSAGE,
     getState: function () { return state; },
     isPoolOpen: isPoolOpen,
     refresh: refreshChainState,
@@ -1301,6 +1859,8 @@
     addPrvToMetaMask: addPrvToMetaMask,
     addPmusdToMetaMask: addPmusdToMetaMask,
     resolveLivePmusdAddress: resolveLivePmusdAddress,
+    runStepAMetaMaskHandoff: runStepAMetaMaskHandoff,
+    acknowledgeUnknownStepAStatus: acknowledgeUnknownStepAStatus,
     _abi: { encodeMintResidentCoin: encodeMintResidentCoin, encodeApprove: encodeApprove, encodeAddLiquidity: encodeAddLiquidity, encodeSwap: encodeSwap, computeAmmOut: computeAmmOut, parseEther: parseEther, formatEther: formatEther },
   };
 
@@ -1314,7 +1874,9 @@
   };
 
   // Start background live Chain 777111 sync immediately on arrival
-  refreshChainState().then(function () {
+  syncPassiveMetaMaskConnection();
+  refreshChainState({ backgroundTick: false }).then(function () {
+    syncPassiveMetaMaskConnection();
     if (window.__PROVADIA_V11__ && window.__PROVADIA_V11__.refreshHolographicScreens) {
       window.__PROVADIA_V11__.refreshHolographicScreens();
     }
@@ -1339,10 +1901,10 @@
     } catch (e) { /* ignore */ }
   });
   setInterval(function () {
-    refreshChainState().then(function () {
+    refreshChainState({ backgroundTick: true }).then(function () {
       if (window.__PROVADIA_V11__ && window.__PROVADIA_V11__.refreshHolographicScreens) {
         window.__PROVADIA_V11__.refreshHolographicScreens();
       }
     });
-  }, 15000);
+  }, resolveRedrawIntervalMs());
 })();

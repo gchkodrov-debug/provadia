@@ -7,8 +7,8 @@
  *      rolls back all new staging/target caches, NEVER calls skipWaiting(), and REJECTS install so the active SW & caches remain 100% intact.
  *   4. Non-destructive activate: preserves immediate prior validated working cache (N-1 rollback) AND all unrelated caches (outside managed prefixes).
  */
-const SW_RELEASE_VERSION = '26.3.0-v41.1';
-const CACHE_NAME = 'provadia-shell-v41-1';
+const SW_RELEASE_VERSION = '26.3.0-v41.1-stepa1';
+const CACHE_NAME = 'provadia-shell-v41-1-stepa1';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v41-1';
 const SHELL_STAGING_CACHE = CACHE_NAME + '__staging';
 const COMPUTER_STAGING_CACHE = COMPUTER_CACHE_NAME + '__staging';
@@ -325,8 +325,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 72916,
-    "sha256": "c16067a3189df77d73b33a880aca3e94aca9632c947f878dd14901db8901906f"
+    "bytes": 100350,
+    "sha256": "c4f4e28a8ec50b865403e2a3d239c97c47e734e94cb63b033df07cb3b29450d3"
   },
   "/ha_e01/": {
     "required": true,
