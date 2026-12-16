@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050b14" />
+  <title>PROVADIA — Standalone Offline Master Builder Badge Verifier (v47.1.0)</title>
+  <meta name="description" content="100% client-side, zero-network Ed25519 + SHA-256 verifier for PROVADIA Earned Master Builder badges (provadia.earned_badge.v1). Zero custody, zero PII, works completely offline." />
+  <style>
+    :root { --bg:#050b14; --panel:#0b1524; --gold:#e2bc6b; --cyan:#54ecff; --mint:#5ceab8; --err:#ff7b7b; --text:#eaf4ff; --muted:#95b3cc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,sans-serif; padding:18px; }
+    main { max-width:960px; margin:0 auto; }
+    .hero { background:linear-gradient(135deg,#0f1d30,#07101c); border:1px solid rgba(226,188,107,0.45); border-radius:14px; padding:18px 20px; margin-bottom:16px; }
+    h1 { margin:0 0 6px; font-size:20px; letter-spacing:0.08em; text-transform:uppercase; color:#f8dea0; }
+    p { margin:0; font-size:13px; color:var(--muted); line-height:1.5; }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .pill { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:4px 10px; border-radius:999px; border:1px solid var(--mint); color:var(--mint); }
+    .pill.gold { border-color:var(--gold); color:#f8dea0; }
+    .pill.cyan { border-color:var(--cyan); color:var(--cyan); }
+    .card { background:var(--panel); border:1px solid rgba(84,236,255,0.28); border-radius:12px; padding:16px; margin-bottom:16px; }
+    label { display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--cyan); margin-bottom:6px; font-weight:700; }
+    textarea { width:100%; min-height:170px; background:#030810; color:var(--text); border:1px solid rgba(226,188,107,0.35); border-radius:8px; padding:10px; font-family:Consolas,monospace; font-size:12px; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+    .btn { min-height:44px; padding:10px 16px; border-radius:8px; border:1px solid var(--gold); background:#081220; color:#f8dea0; font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+    .btn:hover { background:var(--gold); color:#050b14; }
+    .btn.cyan { border-color:var(--cyan); color:var(--cyan); }
+    .btn.cyan:hover { background:var(--cyan); color:#050b14; }
+    .verdict { padding:12px 14px; border-radius:8px; font-weight:700; font-size:13px; margin-bottom:12px; border:1px solid rgba(84,236,255,0.3); background:#040c16; }
+    .verdict.pass { border-color:var(--mint); color:var(--mint); background:rgba(92,234,184,0.1); }
+    .verdict.fail { border-color:var(--err); color:var(--err); background:rgba(255,123,123,0.1); }
+    pre { margin:0; background:#030810; border:1px solid rgba(226,188,107,0.22); border-radius:8px; padding:12px; font-size:11.5px; color:#cde4f5; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>PROVADIA — Standalone Master Builder Badge Verifier</h1>
+    <p>100% offline, client-side cryptographic verification for <code>provadia.earned_badge.v1</code> JSON files. Checks UTF-8 no-BOM, zero PII, earned milestone root SHA-256, canonical payload SHA-256, pinned Authority SPKI, and WebCrypto Ed25519 signature — zero network calls, zero custody.</p>
+    <div class="pills">
+      <span class="pill">100% Offline · 0 Network Calls</span>
+      <span class="pill gold">Earned Never Bought</span>
+      <span class="pill cyan">Ed25519 + SHA-256</span>
+    </div>
+    <div class="row">
+      <a class="btn" href="/passport.html">Open Passport</a>
+      <a class="btn cyan" href="/wallet.html">Open Wallet</a>
+      <a class="btn" href="/">Return to Atlantis</a>
+    </div>
+  </header>
+
+  <section class="card">
+    <label for="badge-file">1. Upload Saved Badge JSON File (or paste raw JSON below)</label>
+    <input id="badge-file" type="file" accept=".json,application/json" style="margin-bottom:12px;color:#cde4f5;" />
+    <label for="badge-json">Badge JSON Payload</label>
+    <textarea id="badge-json" placeholder='{"schema":"provadia.earned_badge.v1","claim":{...},"payloadSha256":"...","proof":{...}}'></textarea>
+    <div class="row">
+      <button type="button" class="btn cyan" id="btn-verify-badge">Verify Badge Offline</button>
+      <button type="button" class="btn" id="btn-clear-badge">Clear</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="verdict" id="verdict-banner" data-verdict="IDLE">Awaiting badge JSON input…</div>
+    <pre id="verdict-json">{ "status": "IDLE", "networkCallsMade": 0 }</pre>
+  </section>
+</main>
+
+<script type="module">
+const PINNED_AUTHORITY_SPKI_HEX = '302a300506032b6570032100fba5d0bd780f4d95870135d9157499ba54fa6ca92aee9585b07062a4cb8d307f';
+const FORBIDDEN_PII_KEYS = new Set(['email', 'phone', 'phoneNumber', 'ssn', 'streetAddress', 'ipAddress', 'realName', 'privateKey', 'seedPhrase']);
+
+function canonicalize(val) {
+  if (val === null || typeof val !== 'object') return val;
+  if (Array.isArray(val)) return val.map(canonicalize);
+  const out = {};
+  for (const k of Object.keys(val).sort()) {
+    if (val[k] !== undefined) out[k] = canonicalize(val[k]);
+  }
+  return out;
+}
+
+function hexToBytes(hex) {
+  const clean = String(hex || '').replace(/^0x/i, '');
+  if (clean.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(clean)) return null;
+  const out = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < out.length; i += 1) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
+
+async function sha256Hex(str) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function scanPii(claim) {
+  const issues = [];
+  if (claim?.privacy?.containsPrivateResidentData !== false) issues.push('PRIVACY_ATTESTATION_MISSING_OR_TRUE');
+  const walk = (obj, pfx = '') => {
+    if (!obj || typeof obj !== 'object') return;
+    for (const [k, v] of Object.entries(obj)) {
+      const p = pfx ? `${pfx}.${k}` : k;
+      if (FORBIDDEN_PII_KEYS.has(k)) issues.push(`FORBIDDEN_PII_FIELD:${p}`);
+      if (typeof v === 'string' && /[^\s@]+@[^\s@]+\.[^\s@]+/.test(v)) issues.push(`EMAIL_PATTERN_DETECTED:${p}`);
+      else if (typeof v === 'object') walk(v, p);
+    }
+  };
+  walk(claim);
+  return issues;
+}
+
+async function verifyMasterBuilderBadge(rawText, rawBytes = null) {
+  const checks = [];
+  const failures = [];
+  if (rawBytes && rawBytes.length >= 3 && rawBytes[0] === 0xef && rawBytes[1] === 0xbb && rawBytes[2] === 0xbf) {
+    failures.push('UTF8_BOM_REJECTED');
+  }
+  let badge = null;
+  try { badge = JSON.parse(rawText); } catch (_) { failures.push('INVALID_JSON'); }
+  if (!badge || typeof badge !== 'object' || badge.schema !== 'provadia.earned_badge.v1' || !badge.claim || !badge.proof) {
+    failures.push('INVALID_BADGE_SCHEMA');
+    return { verified: false, verdict: 'FAILED_SCHEMA_INVALID', networkCallsMade: 0, failures, checks };
+  }
+  checks.push({ gate: 'UTF8_NO_BOM_AND_SCHEMA', pass: failures.length === 0 });
+
+  const { claim, payloadSha256, proof } = badge;
+  const pii = scanPii(claim);
+  if (pii.length) failures.push(...pii);
+  checks.push({ gate: 'NO_PRIVATE_RESIDENT_DATA', pass: pii.length === 0, details: pii });
+
+  const qual = claim.qualification || {};
+  const milestones = Array.isArray(qual.completedMilestones) ? qual.completedMilestones : [];
+  const reqCount = Number(qual.requiredMilestonesCount || 3);
+  const wellFormed = milestones.length >= reqCount && reqCount >= 3 && milestones.every((m) => m && typeof m.milestoneId === 'string' && /^[0-9a-f]{64}$/.test(String(m.evidenceSha256 || '')));
+  const expectedRoot = wellFormed ? await sha256Hex(milestones.map((m) => `${m.milestoneId}:${m.evidenceSha256}`).sort().join('\n')) : null;
+  const earnedOk = Boolean(
+    claim.badgeCode === 'MASTER_BUILDER' &&
+    claim.badgeTitle === 'Master Builder' &&
+    claim.earned === true &&
+    claim.acquisitionRule === 'EARNED_NEVER_BOUGHT' &&
+    /^0x[a-fA-F0-9]{40}$/.test(String(claim.holderWallet || '')) &&
+    wellFormed && expectedRoot && qual.evidenceRootSha256 === expectedRoot
+  );
+  if (!earnedOk) failures.push('UNEARNED_OR_INCOMPLETE_QUALIFICATION');
+  checks.push({ gate: 'EARNED_QUALIFICATION_PROOF', pass: earnedOk, completedMilestones: milestones.length, requiredMilestones: reqCount });
+
+  const canonicalClaim = JSON.stringify(canonicalize(claim));
+  const recomputedSha = await sha256Hex(canonicalClaim);
+  const hashOk = typeof payloadSha256 === 'string' && /^[0-9a-f]{64}$/.test(payloadSha256) && recomputedSha === payloadSha256;
+  if (!hashOk) failures.push('PAYLOAD_SHA256_MISMATCH_TAMPERED');
+  checks.push({ gate: 'CANONICAL_PAYLOAD_SHA256', pass: hashOk, recomputedSha256: recomputedSha });
+
+  const issuerTrusted = String(proof.issuerPublicKeySpkiHex || '').toLowerCase() === PINNED_AUTHORITY_SPKI_HEX;
+  if (!issuerTrusted) failures.push('UNTRUSTED_ISSUER_FORGED_KEY');
+  checks.push({ gate: 'TRUSTED_AUTHORITY_PUBLIC_KEY', pass: issuerTrusted, issuerId: proof.issuerId || null });
+
+  let sigValid = false;
+  try {
+    const spkiBytes = hexToBytes(PINNED_AUTHORITY_SPKI_HEX);
+    const sigBytes = /^[0-9a-fA-F]{128}$/.test(String(proof.signatureHex || '')) ? hexToBytes(proof.signatureHex) : null;
+    if (spkiBytes && sigBytes) {
+      const pubKey = await crypto.subtle.importKey('spki', spkiBytes, { name: 'Ed25519' }, false, ['verify']);
+      sigValid = await crypto.subtle.verify('Ed25519', pubKey, sigBytes, new TextEncoder().encode(canonicalClaim));
+    }
+  } catch (_) { sigValid = false; }
+  if (!sigValid) failures.push('ED25519_SIGNATURE_INVALID');
+  checks.push({ gate: 'ED25519_CRYPTOGRAPHIC_SIGNATURE', pass: sigValid, algorithm: 'Ed25519' });
+
+  const verified = failures.length === 0;
+  return {
+    verified,
+    verdict: verified ? 'VERIFIED_EARNED_MASTER_BUILDER_BADGE' : 'VERIFICATION_FAILED',
+    networkCallsMade: 0,
+    badgeSummary: {
+      badgeId: claim.badgeId || null,
+      badgeCode: claim.badgeCode || null,
+      badgeTitle: claim.badgeTitle || null,
+      holderWallet: claim.holderWallet || null,
+      earned: Boolean(claim.earned),
+      issuedAtUtc: claim.issuedAtUtc || null,
+    },
+    checks,
+    failures,
+  };
+}
+
+let uploadedBytes = null;
+const fileInput = document.getElementById('badge-file');
+const txtInput = document.getElementById('badge-json');
+const banner = document.getElementById('verdict-banner');
+const outPre = document.getElementById('verdict-json');
+
+fileInput.addEventListener('change', async () => {
+  const f = fileInput.files?.[0];
+  if (!f) return;
+  const buf = await f.arrayBuffer();
+  uploadedBytes = new Uint8Array(buf);
+  txtInput.value = new TextDecoder('utf-8').decode(uploadedBytes);
+});
+
+document.getElementById('btn-verify-badge').addEventListener('click', async () => {
+  const res = await verifyMasterBuilderBadge(txtInput.value, uploadedBytes);
+  banner.textContent = res.verified ? 'VERIFIED — Genuine Earned Master Builder Badge (0 Network Calls)' : `VERIFICATION FAILED (${res.failures.join(', ')})`;
+  banner.className = `verdict ${res.verified ? 'pass' : 'fail'}`;
+  banner.setAttribute('data-verdict', res.verdict);
+  outPre.textContent = JSON.stringify(res, null, 2);
+});
+
+document.getElementById('btn-clear-badge').addEventListener('click', () => {
+  uploadedBytes = null;
+  fileInput.value = '';
+  txtInput.value = '';
+  banner.textContent = 'Awaiting badge JSON input…';
+  banner.className = 'verdict';
+  banner.setAttribute('data-verdict', 'IDLE');
+  outPre.textContent = JSON.stringify({ status: 'IDLE', networkCallsMade: 0 }, null, 2);
+});
+
+window.PROVADIA_BADGE_VERIFIER_V47 = { verifyMasterBuilderBadge, PINNED_AUTHORITY_SPKI_HEX };
+</script>
+</body>
+</html>

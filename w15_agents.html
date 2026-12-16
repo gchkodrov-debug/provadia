@@ -617,6 +617,7 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.25, 2200);
+    window.__PROVADIA_W15_SCENE_HOOK__ = { scene, camera };
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
@@ -1002,6 +1003,9 @@
         w15City.update(dt, t, initialTod, camera);
       }
       holoScreens.animate(t);
+      if (window.PROVADIA_W15_PERSONAL_AGENT_GRID) {
+        window.PROVADIA_W15_PERSONAL_AGENT_GRID.stepFrame(dt, { x: camera.position.x * 0.35, y: 0, z: camera.position.z * 0.35 });
+      }
       renderer.render(scene, camera);
       if (!ready) ready = true;
     }
@@ -1239,5 +1243,26 @@
   <script type="module" src="/js/provadia_voice_mute_guard_v45.mjs"></script>
   <script type="module" src="/js/provadia_chronicle_clues_v45.mjs"></script>
   <script type="module" src="/js/provadia_embodied_agents_29_worlds_v45.mjs"></script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { mountPersonalAgentOnLivingGrid } from '/world/provadia_personal_agent_grid_bridge_v47.mjs';
+    (async () => {
+      // Wait briefly until w15_agents exposes window.PROVADIA_W15_BODIES & scene hook if present
+      const hook = window.__PROVADIA_W15_SCENE_HOOK__;
+      if (hook && hook.scene) {
+        window.PROVADIA_W15_PERSONAL_AGENT_GRID = await mountPersonalAgentOnLivingGrid({
+          THREE,
+          scene: hook.scene,
+          camera: hook.camera,
+          GLTFLoader,
+          worldId: 'W15_AGENTS_CITY',
+          gridSurfaceType: 'HOUSE_INTERIOR_FLOOR',
+          parcelId: 'PARCEL_W15_PLAZA',
+          baseAnchor: { x: 2.5, y: 0, z: 3.5 },
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

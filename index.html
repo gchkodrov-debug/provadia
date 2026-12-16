@@ -120,8 +120,7 @@
 <canvas id="view" tabindex="0" aria-label="PROVADIA Interactive 3D Waterfront and Connected Cities"></canvas>
 <div id="loading-banner">Loading 3D scene… (29-Institution Directory remains accessible now)</div>
 
-<section id="landing-veil" role="region" aria-label="PROVADIA Mechanical Cylinder Entrance">
-  <video id="main-bg-rings-video" src="/assets/main_page_bg_rings.mp4" autoplay muted loop playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;background:#03070f;"></video>
+<section id="landing-veil" role="region" aria-label="PROVADIA XENOPHANTOM Stealth Web3 Front Gate">
   <div id="door-coin-canvas-host" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;"></div>
   <div id="coin-door-auth-sheet" role="dialog" aria-label="Coin Door Sign-In">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -173,6 +172,8 @@
     <a class="btn" href="/tools/" style="text-decoration:none;color:#5ceab8;">10 Free Tools</a>
     <a class="btn" href="/living_map.html" style="text-decoration:none;color:#54ecff;">Living Map</a>
     <a class="btn" href="/globe_film.html" style="text-decoration:none;color:#f0c975;">Globe Film</a>
+    <a class="btn gold" id="btn-archipelago-30" href="/archipelago/" style="text-decoration:none;border-color:#54ecff;color:#aef6ff;font-weight:800;">30 Islands</a>
+    <a class="btn" id="btn-founder-cockpit-nav" href="/founder-cockpit.html" style="text-decoration:none;color:#f0c975;">Cockpit</a>
     <a class="btn" href="/house_panels.html" style="text-decoration:none;color:#ffd27e;">Telegram &amp; Support</a>
     <button class="btn gold" id="btn-invest-door" type="button" style="border-color:#5ceab8;font-weight:700;">INVEST DOOR · BUY PRV</button>
     <button class="btn gold" id="btn-surfer-living-tools" type="button" style="border-color:#54ecff;color:#aef6ff;font-weight:700;">29 LIVING TOOLS · SURFER</button>
@@ -225,6 +226,7 @@
   <a class="btn gold" id="portal-v45-wa03-mint" href="/mint/" role="menuitem"><span>WA03 Living Mint</span><span>→</span></a>
   <a class="btn gold" id="portal-v45-rpg-comms" href="/rpg_comms.html" role="menuitem"><span>RPG Comms</span><span>→</span></a>
   <a class="btn gold" id="portal-v45-w02-die" href="/w02_living_die_world.html" role="menuitem"><span>W02 Living Mint (Hollow Die)</span><span>→</span></a>
+  <a class="btn gold" id="portal-v47-archipelago" href="/archipelago/" role="menuitem"><span>30 Imperial Archipelago Islands</span><span>→</span></a>
 </div>
 
 <nav class="dock">
@@ -249,6 +251,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mountXenophantomGate } from '/world/xenophantom-biocore.mjs';
+import { mountPersonalAgentOnLivingGrid } from '/world/provadia_personal_agent_grid_bridge_v47.mjs';
 import { createWaterfrontPbrMaterials } from '/world/waterfront_materials_pbr.mjs';
 import { buildWaterfrontDistrict } from '/world/waterfront_architecture.mjs';
 import { createWaterfrontAtmosphereAndWater } from '/world/waterfront_atmosphere_water.mjs';
@@ -1562,19 +1566,74 @@ function handleDoorPlateAction(plate) {
   }
 }
 
+let atlantisPersonalAgentGrid = null;
+async function ensurePersonalAgentInAtlantis() {
+  if (atlantisPersonalAgentGrid) return atlantisPersonalAgentGrid;
+  try {
+    atlantisPersonalAgentGrid = await mountPersonalAgentOnLivingGrid({
+      THREE,
+      scene: atlantisGroup,
+      camera,
+      GLTFLoader,
+      worldId: 'CITY_01_ATLANTIS',
+      gridSurfaceType: 'ATELIER_FLOOR_SLOT',
+      parcelId: 'PARCEL_ATLANTIS_QUAY',
+      baseAnchor: { x: 4.5, y: 0.25, z: 12.0 },
+      spaceBounds: {
+        worldId: 'CITY_01_ATLANTIS',
+        floorY: 0.25,
+        minX: -48,
+        maxX: 48,
+        minZ: -48,
+        maxZ: 48,
+        maxHeightM: 12,
+        doorways: [{ x: 0, z: 0, widthM: 2.2 }],
+        obstacles: [{ x: 0, z: -12, halfX: 2.5, halfZ: 2.5 }],
+      },
+      autoMountHudUi: true,
+    });
+    window.PROVADIA_ATLANTIS_PERSONAL_AGENT = atlantisPersonalAgentGrid;
+  } catch (e) {
+    console.warn('ATLANTIS_PERSONAL_AGENT_V47_INIT:', e?.message || e);
+  }
+  return atlantisPersonalAgentGrid;
+}
+
 const doorHost = document.getElementById('door-coin-canvas-host');
 if (doorHost) {
-  doorCoin = mountDoorCoinEntrance(THREE, doorHost, {
-    GLTFLoader,
-    isSignedIn: isResidentSignedIn,
-    onActivate: () => { syncDoorLiveScreens(); },
-    onPlateClick: handleDoorPlateAction,
-    onLayerClick: (info) => {
-      if (info && (info.id || info.nodeName || info.plateId)) {
-        handleDoorPlateAction(info);
+  const xenoGate = mountXenophantomGate(THREE, doorHost, {
+    canEnter: isResidentSignedIn,
+    onSignIn: () => {
+      openCoinAuthSheet('email', 'XENOPHANTOM COIN DOOR // SIGN IN (FILE 194)');
+    },
+    onRequireSignIn: () => {
+      openCoinAuthSheet('email', 'SYSTEM LOCKED — SIGN IN FIRST (FILE 194)');
+      const st = document.getElementById('door-signin-status');
+      if (st) {
+        st.style.color = '#ff9c66';
+        st.textContent = 'CITY LOCKED — File 194: Sign in through the Coin Door before unlatching XENOPHANTOM.';
       }
     },
+    onConnectWallet: () => {
+      window.location.href = '/wallet.html';
+    },
+    onProvadiaCoin: () => {
+      window.location.href = '/coin.html';
+    },
+    onEnterCity: () => {
+      finishLandingDismiss();
+    },
   });
+  xenoGate.triggerEnterThroughCoin = (cb) => xenoGate.unlatchVerticalSeam({ onRevealed: cb });
+  xenoGate.updateLiveScreenData = (snap) => {
+    const badge = document.getElementById('xeno-seam-status');
+    if (badge && snap && !xenoGate.getState().revealed && !xenoGate.getState().unlatching) {
+      badge.textContent = snap.signedIn ? 'SYSTEM STATUS // CITIZEN VERIFIED · READY TO UNLATCH' : 'SYSTEM STATUS // CLOSED & LOCKED';
+    }
+  };
+  xenoGate.replayOpening = () => xenoGate.setExploded(true);
+  doorCoin = xenoGate;
+  window.__PROVADIA_XENOPHANTOM_GATE__ = xenoGate;
   syncDoorLiveScreens();
   doorFeedTimer = setInterval(syncDoorLiveScreens, 15000);
 }
@@ -1593,20 +1652,19 @@ function finishLandingDismiss() {
   if (!isResidentSignedIn()) return; // Hard File 194 gate: NEVER dismiss landing veil before verified sign-in!
   closeCoinAuthSheet();
   if (doorFeedTimer) { clearInterval(doorFeedTimer); doorFeedTimer = null; }
-  const bgVid = document.getElementById('main-bg-rings-video');
-  if (bgVid) { try { bgVid.pause(); } catch {} }
   const veil = document.getElementById('landing-veil');
   if (veil) { veil.classList.add('entered'); veil.style.display = 'none'; }
   document.body.classList.remove('on-landing');
   state.enteredFromLanding = true;
   state.activeCitizenId = getAuthenticatedPlayerId();
-  if (doorCoin) { try { doorCoin.dispose(); } catch {} doorCoin = null; window.__PROVADIA_DOOR_COIN__ = null; }
+  if (doorCoin) { try { doorCoin.dispose(); } catch {} doorCoin = null; window.__PROVADIA_DOOR_COIN__ = null; window.__PROVADIA_XENOPHANTOM_GATE__ = null; }
   if (window.PROVADIA_SIGNIN_GATE) window.PROVADIA_SIGNIN_GATE.syncGateUi();
   // Unified Atlantis Restoration invariant: authenticated arrival & /?door=invest ALWAYS open on CITY_01_ATLANTIS
   if (state.displayedCityId !== DEFAULT_ENTRANCE_CITY_ID || !atlantisGroup.visible) {
     showCityRegion(DEFAULT_ENTRANCE_CITY_ID);
   }
   syncCitizenFromServer({ syncViewToSavedCity: false });
+  ensurePersonalAgentInAtlantis();
 }
 
 function enterProvadiaFromLanding(instant = false) {
@@ -2311,6 +2369,9 @@ function animate() {
   if (atlantisGroup.visible) {
     if (oneLandArchipelago && oneLandArchipelago.update) oneLandArchipelago.update(dt, t, state.timeOfDay, camera);
     if (oneLandAtmosphere && oneLandAtmosphere.update) oneLandAtmosphere.update(dt, t, state.timeOfDay);
+    if (atlantisPersonalAgentGrid && atlantisPersonalAgentGrid.stepFrame) {
+      atlantisPersonalAgentGrid.stepFrame(dt, { x: camera.position.x * 0.25, y: 0.25, z: camera.position.z * 0.25 });
+    }
   }
   if (oneLandWalker && oneLandWalker.isWalking()) {
     oneLandWalker.update(dt, t);

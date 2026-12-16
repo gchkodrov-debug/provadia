@@ -37,7 +37,7 @@
       var raw = window.localStorage.getItem(LS_SESSION);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
-      if (parsed && parsed.sessionToken && parsed.email) return parsed;
+      if (parsed && parsed.sessionToken && (parsed.email || parsed.citizenId || parsed.playerId)) return parsed;
     } catch (e) { /* ignore */ }
     return null;
   }
@@ -71,7 +71,7 @@
   }
 
   function isSignedIn() {
-    return Boolean(session && session.sessionToken && session.email);
+    return Boolean(session && session.sessionToken && (session.email || session.citizenId || session.playerId));
   }
 
   function setStatus(msg, isOk, isErr) {
@@ -205,7 +205,7 @@
       if (signedBar) {
         signedBar.style.display = 'flex';
         var lbl = document.getElementById('door-signed-label');
-        if (lbl) lbl.textContent = 'Signed in via ' + (session.provider === 'email' ? 'Personal Account' : session.provider) + ': ' + session.displayName + ' (' + session.email + ')';
+        if (lbl) lbl.textContent = 'Signed in via ' + (session.provider === 'email' ? 'Personal Account' : session.provider) + ': ' + session.displayName + ' (' + (session.email || session.citizenId || session.playerId) + ')';
       }
       setStatus('COIN DOOR UNLOCKED — Click ENTER on the Coin Door to enter Atlantis Waterfront.', true);
     } else if (signedBar) {

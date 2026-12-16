@@ -54,6 +54,11 @@
     import * as THREE from 'three';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { IVO_MORPH_TARGET_NAMES_V44 } from './js/ivo_facial_acting_and_magic_fsm_v44.mjs';
+    import {
+      verifyScenePlacement as verifyIvoScenePlacement,
+      assertZeroLocalFilesystemPaths,
+      IVO_EXCLUSIVE_HOSTS,
+    } from './js/ivo_v44_scene_placement_verifier.mjs';
 
     const stageEl = document.getElementById('stage');
     const slateTop = document.getElementById('slate-top');
@@ -482,6 +487,19 @@
             morphs,
           };
         },
+        verifyScenePlacement: (opts = {}) => verifyIvoScenePlacement({
+          hostId: opts.hostId || 'THE_ARCH',
+          actorHeightOffsetM: 0,
+          lanternActive: opts.lanternActive ?? true,
+          housesLit: opts.housesLit ?? false,
+          obstacleDistanceM: 2.1,
+          ...opts,
+        }),
+        offlineVoiceAsset: '/the_arch/assets/source/ivo_v44_crossing_voice_offline.wav',
+        offlineVisemeAsset: '/the_arch/assets/source/ivo_v44_viseme_timeline.json',
+        blenderSourceAsset: '/the_arch/assets/source/ivo_cyborg_master_v44.blend',
+        exclusiveHosts: IVO_EXCLUSIVE_HOSTS,
+        assertCleanPaths: assertZeroLocalFilesystemPaths,
       };
     }
 

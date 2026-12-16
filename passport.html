@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#030710" />
   <meta name="description" content="PROVADIA Civilization Passport — Auto-issued free on first sign-in. Private, citizen-controlled, never sold. Earned reputation, Solnik MCR-0150 relationships, Sovereign Living Cartridges, and gasless Chain 777111 Craft Seals." />
   <meta property="og:title" content="PROVADIA — Civilization Passport" />
@@ -249,7 +249,6 @@
       .pp-grid, .pp-field-grid { grid-template-columns: 1fr; }
     }
   </style>
-  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body>
   <div id="provadia-screens-nav-root"></div>
@@ -317,6 +316,22 @@
         <div class="pp-list" id="ppCertList"></div>
       </section>
 
+      <!-- 2B. PORTABLE EARNED WEB3 BADGE OWNERSHIP (SAVE & VERIFY OFFLINE) -->
+      <section class="pp-card is-gold" id="ppEarnedBadgesCard" data-arrange-panel="passport-earned-badges" aria-label="Portable Earned Web3 Badges">
+        <div class="pp-card-head">
+          <span class="pp-card-title">2B · Earned Web3 Badge Ownership (Portable · Offline-Verifiable)</span>
+          <span class="pp-pill is-emerald" id="ppEarnedBadgeCountPill">CHECKING BADGES…</span>
+        </div>
+        <div class="pp-muted">Residents keep what they earn: save your signed badge JSON to local storage/disk and verify it offline with the separate standalone verifier while completely disconnected from PROVADIA. Zero private resident data and zero on-chain minting.</div>
+        <div class="pp-list" id="ppEarnedBadgesList"></div>
+        <div class="pp-row">
+          <button type="button" class="pp-btn" id="btnLoadUnearnedTestAccount">1. Start Fresh Test Account (Unearned · 0/3)</button>
+          <button type="button" class="pp-btn" id="btnLoadTestResident">2. Earn Master Builder Badge (3/3 Milestones)</button>
+          <button type="button" class="pp-btn is-gold" id="btnSaveMasterBuilderBadge">3. Export Earned Master Builder Badge (.json)</button>
+        </div>
+        <div class="pp-status" id="ppBadgeSaveStatus"></div>
+      </section>
+
       <!-- 3. RELATIONSHIPS & MEMORY -->
       <section class="pp-card" data-arrange-panel="passport-relationships" aria-label="Agent Relationships">
         <div class="pp-card-head">
@@ -375,12 +390,19 @@
   <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
   <script type="module">
     import {
+      SYNTHETIC_TEST_RESIDENT_ID,
       loadPassport,
       savePassport,
       recordChronicle,
       mintCraftReceipt,
       fetchSaltMintStatus,
     } from '/js/provadia_passport_client_v19.mjs';
+    import {
+      SYNTHETIC_TEST_RESIDENT_MASTER_BUILDER_BADGE,
+      isEarnedBadgeQualifiedForExport,
+      triggerSaveBadgeDownload,
+      previewVerifyBadgeInBrowser,
+    } from '/js/provadia_earned_badge_v1.mjs';
 
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -459,7 +481,75 @@
           </div>`
         )
         .join('');
+
+      const badges = (Array.isArray(p.earnedBadges) ? p.earnedBadges : []).filter((b) => isEarnedBadgeQualifiedForExport(b).ok);
+      document.getElementById('ppEarnedBadgeCountPill').textContent = badges.length ? `${badges.length} EARNED · 0 PII` : '0 EARNED · EXPORT LOCKED';
+      const saveBtn = document.getElementById('btnSaveMasterBuilderBadge');
+      if (badges.length) {
+        saveBtn.disabled = false;
+        document.getElementById('ppEarnedBadgesList').innerHTML = badges
+          .map((b) => {
+            const cl = b.claim || {};
+            const ms = cl.qualification?.completedMilestones || [];
+            return `<div class="pp-item" data-badge-code="${esc(cl.badgeCode || '')}">
+              <div class="pp-item-title">
+                <span>${esc(cl.badgeTitle || 'Master Builder')} (<code>${esc(cl.badgeCode || 'MASTER_BUILDER')}</code>)</span>
+                <span class="pp-pill is-gold">EARNED · NEVER BOUGHT</span>
+              </div>
+              <div class="pp-muted">Resident: <code>${esc(cl.residentId)}</code> · Holder Wallet: <code>${esc(cl.holderWallet)}</code> · Zero Private Data</div>
+              <div class="pp-muted">Qualification: <strong>${ms.length} / ${esc(cl.qualification?.requiredMilestonesCount || 3)} Milestones</strong> · Payload SHA-256: <code>${esc(String(b.payloadSha256 || '').slice(0, 20))}…</code></div>
+              <div class="pp-muted">Proof: <code>${esc(b.proof?.algorithm || 'Ed25519')}</code> (${esc(b.proof?.issuerId || '')}) · <strong>Off-Chain Signed Portable Artifact (Not Minted On-Chain)</strong></div>
+            </div>`;
+          })
+          .join('');
+      } else {
+        saveBtn.disabled = true;
+        document.getElementById('ppEarnedBadgesList').innerHTML =
+          '<div class="pp-muted">UNEARNED (0 / 3 Master Builder milestones completed) — unearned badges cannot be exported as valid. Complete the 3 milestones ("2. Earn Master Builder Badge") to earn and export a signed badge.</div>';
+      }
     }
+
+    document.getElementById('btnLoadUnearnedTestAccount').addEventListener('click', async () => {
+      const unearnedId = 'test-resident-unearned-01';
+      try {
+        window.localStorage.setItem('provadia.citizenId.v19', unearnedId);
+        window.localStorage.removeItem('provadia.passport.v19.' + unearnedId);
+      } catch (_) {}
+      const loaded = await loadPassport(unearnedId);
+      loaded.identity = { ...(loaded.identity || {}), name: 'Test Resident Unearned 01' };
+      loaded.earnedBadges = [];
+      loaded.source = 'SYNTHETIC_TEST_UNEARNED_NO_PII';
+      renderPassport(loaded);
+      document.getElementById('ppBadgeSaveStatus').textContent =
+        'Loaded unearned test account (test-resident-unearned-01, 0/3 milestones). Export is locked because Master Builder has not been earned.';
+    });
+
+    document.getElementById('btnLoadTestResident').addEventListener('click', async () => {
+      try { window.localStorage.setItem('provadia.citizenId.v19', SYNTHETIC_TEST_RESIDENT_ID); } catch (_) {}
+      const loaded = await loadPassport(SYNTHETIC_TEST_RESIDENT_ID);
+      renderPassport(loaded);
+      document.getElementById('ppBadgeSaveStatus').textContent =
+        'Completed 3/3 Master Builder milestones on test account (test-resident-master-builder-01, zero private data) — earned badge ready to export.';
+    });
+
+    async function exportActiveEarnedMasterBuilderBadge() {
+      const badge = Array.isArray(passport?.earnedBadges) ? passport.earnedBadges[0] : null;
+      const qual = isEarnedBadgeQualifiedForExport(badge);
+      if (!qual.ok) {
+        document.getElementById('ppBadgeSaveStatus').textContent =
+          `Export blocked (${qual.reason}): unearned or incomplete Master Builder badges cannot be exported as valid.`;
+        return { ok: false, blocked: true, reason: qual.reason };
+      }
+      const dl = await triggerSaveBadgeDownload(badge);
+      document.getElementById('ppBadgeSaveStatus').textContent =
+        `Exported ${dl.fileName} (${dl.byteLength} B · WebCrypto Ed25519 check: ${dl.cryptoCheck.ok ? 'VALID' : 'FAILED'}). Verify offline while disconnected from PROVADIA using verify_provadia_badge_standalone.mjs.`;
+      return { ok: true, fileName: dl.fileName, byteLength: dl.byteLength };
+    }
+    window.__EXPORT_ACTIVE_MASTER_BUILDER_BADGE__ = exportActiveEarnedMasterBuilderBadge;
+
+    document.getElementById('btnSaveMasterBuilderBadge').addEventListener('click', async () => {
+      await exportActiveEarnedMasterBuilderBadge();
+    });
 
     document.getElementById('btnSaveIdentity').addEventListener('click', async () => {
       const name = document.getElementById('ppNameInput').value.trim();
@@ -471,17 +561,26 @@
 
     document.getElementById('btnMintCraftSeal').addEventListener('click', async () => {
       const statusEl = document.getElementById('ppCraftStatus');
-      statusEl.textContent = 'Stamping gasless Chain 777111 Proof-of-Craft receipt ($0 gas)...';
+      statusEl.textContent = 'Checking Proof-of-Craft receipt endpoint...';
       const res = await mintCraftReceipt({
         kind: 'PASSPORT_SEAL',
         subject: `Civilization Passport Craft Seal — ${passport?.identity?.name || passport?.citizenId}`,
       });
       const rec = res?.receipt || {};
-      statusEl.textContent = `Stamped ${rec.receiptId || 'PROOF-OF-CRAFT'} on Chain 777111 ($0 user gas).`;
+      const isLiveChainMint = Boolean(res?.onChainMinted === true && rec?.onChainMinted === true && !res?.simulatedOnly);
+      if (isLiveChainMint) {
+        statusEl.textContent = `Verified receipt ${rec.receiptId} on Chain 777111.`;
+      } else {
+        statusEl.textContent = `LOCAL SIMULATION PREVIEW ONLY (NOT MINTED ON CHAIN 777111) — ${rec.receiptId || 'LOCAL-PREVIEW'}.`;
+      }
       const updated = await recordChronicle({
-        actor: 'Salt-Mint Ledger (Chain 777111)',
-        title: `Gasless Proof-of-Craft Stamped (${rec.receiptId || 'POC-777111'})`,
-        detail: 'Zero user gas. Anchored to Chain 777111 block head.',
+        actor: isLiveChainMint ? 'Salt-Mint Ledger (Chain 777111)' : 'Local Simulation Preview',
+        title: isLiveChainMint
+          ? `Verified Proof-of-Craft (${rec.receiptId})`
+          : `Local Simulation Preview (${rec.receiptId || 'NOT-MINTED'})`,
+        detail: isLiveChainMint
+          ? 'Verified on Chain 777111.'
+          : 'Local simulation preview only — not minted or stamped on Chain 777111.',
       });
       renderPassport(updated);
     });
@@ -504,15 +603,15 @@
     renderPassport(initial);
     fetchSaltMintStatus().then((sm) => {
       const rcCount = sm?.receiptCount ?? sm?.totalCraftReceipts;
-      if (sm && typeof rcCount === 'number') {
+      if (sm && sm.source !== 'OFFLINE_FALLBACK' && typeof rcCount === 'number') {
         document.getElementById('ppCraftStatus').textContent =
-          `Salt-Mint Ledger live on Chain 777111 · ${rcCount} gasless Proof-of-Craft receipts · 15% Mint Discount active.`;
+          `Salt-Mint Ledger status: ${rcCount} recorded Proof-of-Craft receipts (purchasing closed).`;
+      } else {
+        document.getElementById('ppCraftStatus').textContent =
+          'Offline / Staging Mode: Local previews are strictly labeled as simulations and never shown as on-chain mints.';
       }
     });
   </script>
-
-  <!-- PROVADIA v45.0.0 Targeted Surface Wiring -->
-  <script type="module" src="/js/provadia_hydration_and_lru_guard_v45.mjs"></script>
-  <script type="module" src="/js/provadia_chronicle_clues_v45.mjs"></script>
+<div data-v47-badge-verifier-link style="text-align:center;padding:10px 14px;font-size:12px;"><a href="/badge_verifier.html" style="color:#54ecff;font-weight:700;text-decoration:none;">Verify Master Builder Badge Offline (/badge_verifier.html) &rarr;</a></div>
 </body>
 </html>

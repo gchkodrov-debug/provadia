@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#06111c" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
@@ -71,12 +71,10 @@
     </div>
   </header>
 <div id="v39-supply-reconciliation" style="margin:12px 0;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,209,102,0.35);background:rgba(15,23,42,0.85);font-size:13px;line-height:1.5;color:#e2e8f0;">
-  <strong style="color:#ffd166;">Chain 777111 Verified Supply &amp; PMUSD Ledger (Same-Block Audit #51):</strong>
-  Founder Native Gas PRV (<code>eth_getBalance</code>): <strong>100,000,000.0 PRV</strong> (nonce 0) &middot;
-  ERC-20 <code>ProvadiaNativeCoin</code> (<code>0x5FbD...aa3</code>, 18 dec) <code>totalSupply</code>: <strong>100,000,010.0 PRV</strong>
-  (Founder ERC-20: <strong>1,000,000.0 PRV</strong> + Bootstrap Deployer: <strong>98,810,000.0 PRV</strong> + Genesis Transfers: <strong>190,000.0 PRV</strong> + Block #43 DePIN Mint: <strong>+10.0 PRV</strong>) &middot;
-  DEX PRV Pool: <strong>0.0 PRV</strong> (awaiting Founder MetaMask signature) &middot;
-  PMUSD: <strong>UNAVAILABLE</strong> (0 tokens registered in <code>ProvadiaTokenFactory</code>).
+  <strong style="color:#ffd166;">Chain 777111 Live On-Chain Verification (Separate from Solana Mainnet):</strong>
+  PMUSD Factory Status: <code id="exp-pmusd-status">Checking ProvadiaTokenFactory…</code> &middot;
+  DEX Pool Status: <code id="exp-pool-status">Checking ProvadiaConstantProductDEX…</code> &middot;
+  Public-Money Swaps &amp; Bridge: <strong>FROZEN</strong>.
 </div>
 
   <div class="grid">
@@ -102,13 +100,13 @@
     </div>
 
     <div class="card">
-      <h2>MetaMask Live 1 PRV Transfer Proof <span class="badge">FOUNDER SIGNS</span></h2>
-      <div class="kv">Connect your MetaMask wallet (<code>0x5933291c...</code>) on PROVADIA (Chain ID <code>777111</code>), enter your destination wallet address, and sign directly in MetaMask to send <code>1 PRV</code>.</div>
+      <h2>Public-Money Transfer Rail <span class="badge warn">FROZEN</span></h2>
+      <div class="kv">Public-money PRV transfers and cross-chain bridge operations remain strictly <strong>FROZEN</strong> on staging and public screens. Read-only block &amp; balance verification remains active.</div>
       <div class="row">
-        <input id="dest-addr" type="text" placeholder="Recipient 0x... (e.g. your old wallet)" />
-        <button class="btn cyan" id="btn-send-1prv" type="button">Sign &amp; Send 1 PRV in MetaMask</button>
+        <input id="dest-addr" type="text" placeholder="Recipient 0x... (frozen)" disabled />
+        <button class="btn" id="btn-send-1prv" type="button" disabled>Send 1 PRV Frozen (Public-Money Paused)</button>
       </div>
-      <pre id="mm-out">Click "+ Add PROVADIA (777111) to MetaMask" above to add the network and view your 100,000,000 PRV balance immediately.</pre>
+      <pre id="mm-out">Public-money transfers are FROZEN. Use Address Balance Lookup below for read-only JSON-RPC verification.</pre>
     </div>
   </div>
 
@@ -137,7 +135,9 @@
   </section>
 </noscript>
 
-<script>
+<script type="module">
+import { fetchLiveChainAndContracts } from '/js/provadia_blockchain_core_v18.mjs';
+
 const FOUNDER_ADDR = '0x5933291c711e2AdB22e0226E1077f7c3554A9796';
 const DEFAULT_PUBLIC_RPC = 'https://rpc.provadiacoin.com';
 const qs = new URLSearchParams(window.location.search);
@@ -162,27 +162,59 @@ async function rpc(method, params = []) {
 }
 
 function weiHexToPrv(hex) {
-  const wei = BigInt(hex || '0x0');
-  const whole = wei / 1000000000000000000n;
-  const frac = (wei % 1000000000000000000n).toString().padStart(18, '0').slice(0, 4);
-  return `${whole.toLocaleString()}.${frac} PRV`;
+  if (typeof hex !== 'string' || !/^0x[0-9a-fA-F]+$/.test(hex)) return 'READ FAILED';
+  try {
+    const wei = BigInt(hex);
+    const whole = wei / 1000000000000000000n;
+    const frac = (wei % 1000000000000000000n).toString().padStart(18, '0').slice(0, 4);
+    return `${whole.toLocaleString()}.${frac} PRV`;
+  } catch (_) {
+    return 'READ FAILED';
+  }
 }
 
 async function refreshExplorer() {
   const badge = document.getElementById('rpc-badge');
+  const pmusdEl = document.getElementById('exp-pmusd-status');
+  const poolEl = document.getElementById('exp-pool-status');
   try {
-    const [cidHex, blkHex, fBalHex] = await Promise.all([
+    const [cidHex, blkHex, fBalHex, chainSnap] = await Promise.all([
       rpc('eth_chainId'),
       rpc('eth_blockNumber'),
       rpc('eth_getBalance', [FOUNDER_ADDR, 'latest']),
+      fetchLiveChainAndContracts(rpcUrl),
     ]);
+    if (typeof cidHex !== 'string' || !/^0x[0-9a-fA-F]+$/.test(cidHex) || typeof blkHex !== 'string' || !/^0x[0-9a-fA-F]+$/.test(blkHex)) {
+      throw new Error('Invalid RPC hex response');
+    }
     const cid = parseInt(cidHex, 16);
     const latest = parseInt(blkHex, 16);
-    badge.textContent = `LIVE · CHAIN ${cid}`;
+    badge.textContent = `CHAIN ${cid} REACHABLE · PUBLIC-MONEY FROZEN`;
     badge.className = 'badge';
     document.getElementById('live-cid').textContent = `${cid} (${cidHex})`;
     document.getElementById('latest-blk').textContent = `#${latest}`;
     document.getElementById('founder-prv').textContent = weiHexToPrv(fBalHex);
+
+    if (pmusdEl) {
+      if (chainSnap.pmusdStatus === 'READ_FAILED') {
+        pmusdEl.textContent = 'READ FAILED (Cannot verify TokenFactory)';
+      } else if (chainSnap.pmusdRegistered && chainSnap.pmusdAddress) {
+        pmusdEl.textContent = `${chainSnap.pmusdAddress} (REGISTERED ON CHAIN 777111)`;
+      } else {
+        pmusdEl.textContent = `NOT REGISTERED ON CHAIN 777111 (tokenCount = ${chainSnap.factoryTokenCount ?? 0})`;
+      }
+    }
+    if (poolEl) {
+      if (chainSnap.pmusdStatus === 'READ_FAILED' || chainSnap.dexPool?.poolStatus === 'READ_FAILED') {
+        poolEl.textContent = 'READ FAILED';
+      } else if (!chainSnap.pmusdRegistered) {
+        poolEl.textContent = 'PMUSD NOT REGISTERED · POOL UNINITIALIZED';
+      } else if (chainSnap.dexPool?.initialized && chainSnap.dexPool?.reservePrv > 0 && chainSnap.dexPool?.reservePmusd > 0) {
+        poolEl.textContent = 'POOL INITIALIZED · SWAPS FROZEN (PUBLIC-MONEY PAUSED)';
+      } else {
+        poolEl.textContent = 'POOL UNINITIALIZED · NOT LIVE';
+      }
+    }
 
     const rows = [];
     for (let n = latest; n >= Math.max(0, latest - 12); n -= 1) {
@@ -196,10 +228,14 @@ async function refreshExplorer() {
     }
     document.getElementById('blocks-body').innerHTML = rows.join('');
   } catch (e) {
-    badge.textContent = 'RPC OFFLINE / LOCALHOST REQUIRED';
+    badge.textContent = 'READ FAILED · RPC ERROR';
     badge.className = 'badge warn';
-    document.getElementById('founder-prv').textContent = 'Awaiting RPC Connection';
-    document.getElementById('blocks-body').innerHTML = `<tr><td colspan="5">Could not reach <code>${rpcUrl}</code> (${e.message}). On Founder's PC, ensure PROVADIA Chain 777111 node is running on <code>http://127.0.0.1:8577</code>, or enter your House VPS HTTPS RPC URL above.</td></tr>`;
+    document.getElementById('founder-prv').textContent = 'READ FAILED (RPC UNREACHABLE)';
+    document.getElementById('live-cid').textContent = 'READ FAILED';
+    document.getElementById('latest-blk').textContent = 'READ FAILED';
+    if (pmusdEl) pmusdEl.textContent = 'READ FAILED';
+    if (poolEl) poolEl.textContent = 'READ FAILED';
+    document.getElementById('blocks-body').innerHTML = `<tr><td colspan="5">READ FAILED: Could not reach <code>${rpcUrl}</code> (${e.message}). Zero balances or blocks fabricated.</td></tr>`;
   }
 }
 
@@ -214,10 +250,13 @@ document.getElementById('btn-refresh').onclick = refreshExplorer;
 document.getElementById('btn-lookup').onclick = async () => {
   const addr = document.getElementById('lookup-addr').value.trim();
   try {
+    if (!/^0x[a-fA-F0-9]{40}$/.test(addr)) throw new Error('Enter a valid 40-hex 0x address');
     const bal = await rpc('eth_getBalance', [addr, 'latest']);
-    document.getElementById('lookup-out').textContent = JSON.stringify({ address: addr, rpcUrl, nativeBalance: weiHexToPrv(bal), weiHex: bal }, null, 2);
+    const formatted = weiHexToPrv(bal);
+    if (formatted === 'READ FAILED') throw new Error('Empty or invalid RPC hex result');
+    document.getElementById('lookup-out').textContent = JSON.stringify({ address: addr, rpcUrl, nativeBalance: formatted, weiHex: bal }, null, 2);
   } catch (e) {
-    document.getElementById('lookup-out').textContent = 'Error: ' + e.message;
+    document.getElementById('lookup-out').textContent = 'READ FAILED: ' + e.message;
   }
 };
 
@@ -243,27 +282,8 @@ document.getElementById('btn-add-mm').onclick = async () => {
   }
 };
 
-document.getElementById('btn-send-1prv').onclick = async () => {
-  const out = document.getElementById('mm-out');
-  const to = document.getElementById('dest-addr').value.trim();
-  if (!/^0x[a-fA-F0-9]{40}$/.test(to)) { out.textContent = 'Please enter a valid recipient 0x address (42 characters).'; return; }
-  if (!window.ethereum) { out.textContent = 'MetaMask not detected in this browser.'; return; }
-  try {
-    const [from] = await window.ethereum.request({ method: 'eth_requestAccounts' });
-    const cidHex = await window.ethereum.request({ method: 'eth_chainId' });
-    if (cidHex.toLowerCase() !== '0xbdb97') {
-      await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0xbdb97' }] });
-    }
-    // 1 PRV = 10^18 wei = 0xde0b6b3a7640000
-    const txHash = await window.ethereum.request({
-      method: 'eth_sendTransaction',
-      params: [{ from, to, value: '0xde0b6b3a7640000' }],
-    });
-    out.textContent = `1 PRV SENT & SIGNED BY FOUNDER!\nFrom: ${from}\nTo: ${to}\nTxHash: ${txHash}\nRefreshing Explorer…`;
-    setTimeout(refreshExplorer, 1200);
-  } catch (e) {
-    out.textContent = 'Transfer cancelled or error: ' + (e.message || String(e));
-  }
+document.getElementById('btn-send-1prv').onclick = () => {
+  document.getElementById('mm-out').textContent = 'PUBLIC-MONEY FROZEN: Outbound PRV transfers remain paused.';
 };
 
 refreshExplorer();

@@ -322,6 +322,7 @@
     import { createMyProvadiaHomeHudV16 } from '/world/my_provadia_home_hud_v16.mjs';
     import { mountFirstHourHomeV19 } from '/js/provadia_first_hour_home_v19.mjs';
     import { mountHomeCoinPedestal } from '/js/wa03_city_bus_and_handoff.mjs';
+    import { mountPersonalAgentOnLivingGrid } from '/world/provadia_personal_agent_grid_bridge_v47.mjs';
 
     const params = new URLSearchParams(window.location.search);
     const isCinemaMode = params.get('cinema') === '1';
@@ -389,12 +390,48 @@
     // Mount File 270 (WA03 Living Mint) Struck Coin Sanctuary Pedestal + live Mint strike pulse
     const wa03CoinPedestal = mountHomeCoinPedestal({ apiBase: apiParam || '' });
 
+    // Mount PROVADIA v47.1.0-LIVE Free 3D Physical-Body Personal Agent + Palm Bio-HUD + EVOLUTION Builder ($0.00 forever)
+    const personalAgentGrid = await mountPersonalAgentOnLivingGrid({
+      THREE,
+      scene: resolvedHome.group,
+      camera: null,
+      GLTFLoader,
+      worldId: 'WA13_HOME',
+      gridSurfaceType: 'ATELIER_FLOOR_SLOT',
+      parcelId: 'PARCEL_WA13_SANCTUARY',
+      baseAnchor: { x: 2.1, y: 18.0, z: 2.4 },
+      spaceBounds: {
+        worldId: 'WA13_HOME',
+        floorY: 18.0,
+        minX: -12,
+        maxX: 12,
+        minZ: -12,
+        maxZ: 12,
+        maxHeightM: 6,
+        doorways: [{ x: 0, z: 0, widthM: 1.6 }],
+        obstacles: [{ x: -3.8, z: -2.2, halfX: 0.9, halfZ: 0.9 }],
+      },
+      autoMountHudUi: !isCinemaMode,
+    });
+    let _lastV47Ts = performance.now();
+    function tickPersonalAgentV47(ts) {
+      const dt = Math.min(0.05, Math.max(0.004, (ts - _lastV47Ts) / 1000));
+      _lastV47Ts = ts;
+      const st = resolvedHome.getState ? resolvedHome.getState() : null;
+      const camArr = st && Array.isArray(st.cameraPos) ? st.cameraPos : null;
+      const followTarget = camArr ? { x: camArr[0] * 0.45, y: 18.0, z: camArr[2] * 0.45 } : null;
+      personalAgentGrid.stepFrame(dt, followTarget);
+      requestAnimationFrame(tickPersonalAgentV47);
+    }
+    requestAnimationFrame(tickPersonalAgentV47);
+
     // Expose clean viewer bridge for automated verification & 4K filming
     window.PROVADIA_MY_HOME_VIEWER = {
       home: resolvedHome,
       hud,
       firstHour,
       wa03CoinPedestal,
+      personalAgentGrid,
       setCinemaMode: (flag) => {
         document.body.classList.toggle('cinema-mode', Boolean(flag));
       },

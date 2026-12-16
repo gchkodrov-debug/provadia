@@ -1039,16 +1039,18 @@ export async function bootWa03LivingMintApp() {
             stage3d.triggerStrike();
             const baseRec = buildCurrentBirthRecord();
             const srv = res.birthRecord || {};
+            const isSimulatedRehearsal = Boolean(res.receipt?.rehearsalMode || srv.rehearsalMode || res.simulatedOnly || !res.verifiedOnChainMint);
             currentBirthRecord = {
               ...baseRec,
               recordId: srv.receiptId || res.receipt?.receiptId || baseRec.recordId,
               receiptId: srv.receiptId || res.receipt?.receiptId || null,
-              liveMinted: true,
-              rehearsalMode: Boolean(res.receipt?.rehearsalMode || srv.rehearsalMode),
+              liveMinted: !isSimulatedRehearsal && Boolean(res.verifiedOnChainMint),
+              rehearsalMode: isSimulatedRehearsal,
+              watermark: isSimulatedRehearsal ? 'SIMULATION PREVIEW — NOT LIVE MINTED' : baseRec.watermark,
               serverBirthRecord: srv,
               serverSha256: srv.sha256 || null,
             };
-            lastStrikeReceipt = res.receipt || res;
+            lastStrikeReceipt = { ...(res.receipt || res), liveMinted: false, simulatedOnly: isSimulatedRehearsal };
             updateCityBusTicker({ coinName: st.contractSpec.name || 'Solnitsata Salt Crown', symbol: st.contractSpec.symbol || 'SALT' });
             updateSolnikPanel(8, `Solnik raises the freshly struck coin out of the unlocked press: Birth Record ${res.receipt?.receiptId || 'SEALED'} is live and resting on your Home Hub Sanctuary Pedestal. We respond within 24 to 48 hours.`);
             goToStage(8);
@@ -1087,13 +1089,13 @@ export async function bootWa03LivingMintApp() {
       });
     } else {
       const rec = currentBirthRecord || buildCurrentBirthRecord();
-      const isLiveSettled = Boolean(lastStrikeReceipt && (lastStrikeReceipt.liveMinted || lastStrikeReceipt.receiptId || lastStrikeReceipt.birthRecord));
+      const isLiveSettled = Boolean(lastStrikeReceipt && lastStrikeReceipt.liveMinted === true && !lastStrikeReceipt.rehearsalMode && !lastStrikeReceipt.simulatedOnly);
       const badgeLabel = isLiveSettled
-        ? (lastStrikeReceipt.rehearsalMode ? 'HOUSE REHEARSAL BIRTH RECORD (TEST WALLET) · P / PROVADIA' : 'VERIFIED WA03 BIRTH RECORD · LIVE MINTED · P / PROVADIA')
-        : 'IN-PROGRESS DRAFT PREVIEW — COMPLETE PAYMENT AT STAGE VI';
+        ? 'VERIFIED WA03 BIRTH RECORD · P / PROVADIA'
+        : 'SIMULATION / CONCEPT PREVIEW ONLY — NOT LIVE MINTED';
       stagePanelBody.innerHTML = `
         <div class="wa03-card-block">
-          <div class="wa03-kicker">STATION 7b · HANDOVER TRAY · ${isLiveSettled ? 'LIVE BIRTH RECORD' : 'IN-PROGRESS PREVIEW'} &amp; HOME HUB BRIDGE</div>
+          <div class="wa03-kicker">STATION 7b · HANDOVER TRAY · ${isLiveSettled ? 'VERIFIED RECORD' : 'SIMULATION PREVIEW (NOT MINTED)'} &amp; HOME HUB BRIDGE</div>
           <div class="wa03-coin-handover-wrap">
             <canvas id="wa03-birth-coin-2d" width="220" height="220" aria-label="Warm Struck Coin"></canvas>
             <div class="wa03-coin-meta">

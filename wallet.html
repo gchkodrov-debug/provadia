@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#04080f" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
@@ -118,7 +118,6 @@
     white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow-y: auto;
   }
 </style>
-  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body class="prv-screen-body">
 <div id="provadia-screens-nav-root"></div>
@@ -138,14 +137,13 @@
           <span class="pill gold">Zero Seed Phrases Asked</span>
           <span class="pill cyan">Zero Email Inside Wallet Flow</span>
           <span class="pill warn">Keys Stay Strictly In Your Extension</span>
-          <span class="pill cyan" id="wallet-step-a-badge" data-step-a-badge>Step A: Ready</span>
         </div>
       </div>
     </div>
     <div class="btn-row">
       <a class="btn mint" href="/w20_wallet_exchange_world.html">Enter W20 3D Exchange →</a>
-      <a class="btn" href="/contracts_22.html#dex-trade">→ 22 Contracts &amp; DEX Buy</a>
-      <a class="btn cyan" href="/coin.html">→ Buy Solana Coin</a>
+      <a class="btn" href="/contracts_22.html#dex-trade">→ 22 Contracts &amp; Pool Status (Swaps Frozen)</a>
+      <a class="btn cyan" href="/coin.html">→ Solana Coin Status (Swaps Frozen)</a>
       <a class="btn sm" href="/explorer.html">Chain Explorer</a>
       <a class="btn sm" href="/?door=invest">← Return to City</a>
     </div>
@@ -167,8 +165,8 @@
     </div>
     <div class="bal-card">
       <div class="bal-label">Chain 777111 · PMUSD</div>
-      <div class="bal-val cyan" id="bal-pmusd">UNAVAILABLE (Unregistered)</div>
-      <div class="bal-sub" id="pmusd-sub-addr">Unregistered in TokenFactory</div>
+      <div class="bal-val cyan" id="bal-pmusd">—</div>
+      <div class="bal-sub" id="pmusd-sub-addr">Verifying TokenFactory…</div>
     </div>
     <div class="bal-card sol">
       <div class="bal-label">Solana Mainnet · PROVADIA</div>
@@ -203,6 +201,7 @@
         <div class="kv"><strong>Live RPC:</strong> <code id="rpc-display">https://rpc.provadiacoin.com</code> · <strong>Block:</strong> <span id="live-block-num">—</span></div>
         <div class="kv"><strong>PRV Token:</strong> <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code></div>
         <div class="kv"><strong>Live PMUSD:</strong> <code id="live-pmusd-addr">Querying ProvadiaTokenFactory…</code></div>
+        <div class="kv"><strong>DEX Pool Status:</strong> <code id="live-pool-status">Verifying ProvadiaConstantProductDEX…</code></div>
 
         <div class="btn-row" style="margin-top:12px;">
           <button class="btn sm" id="btn-add-prv-logo" type="button">
@@ -217,7 +216,7 @@
         </div>
 
         <div class="btn-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(226,188,107,0.18);">
-          <a class="btn cyan" href="/contracts_22.html#dex-trade">1-Click Step: Swap PRV ↔ PMUSD on DEX →</a>
+          <a class="btn" href="/contracts_22.html#dex-trade">Inspect DEX Pool &amp; Quote Preview (Swaps Frozen) →</a>
           <a class="btn" href="/blockchain.html">View All 22 Contracts &amp; News →</a>
         </div>
       </div>
@@ -245,10 +244,10 @@
           <input id="send-amount" type="number" step="0.0001" min="0" value="1" />
         </div>
         <div class="btn-row" style="margin-top:12px;">
-          <button class="btn sm" id="btn-w29-check" type="button">1. Run W29 Safety Check</button>
-          <button class="btn cyan sm" id="btn-send-prv" type="button">2. Sign &amp; Send in MetaMask</button>
+          <button class="btn sm" id="btn-w29-check" type="button">1. Run W29 Safety Simulation (Read-Only)</button>
+          <button class="btn sm" id="btn-send-prv" type="button" disabled>2. Send PRV Frozen (Public-Money Paused)</button>
         </div>
-        <pre class="log" id="evm-log">Ready. Connect MetaMask on Chain 777111 to view balances or sign a transfer.</pre>
+        <pre class="log" id="evm-log">Read-only wallet inspection active. Public-money transfers and cross-chain bridge operations remain strictly FROZEN.</pre>
       </div>
     </div>
   </section>
@@ -256,10 +255,10 @@
   <!-- WORLD 2: SOLANA MAINNET WALLET (PHANTOM) -->
   <section class="panel solana-panel" id="sec-solana-wallet" data-arrange-panel="wallet-solana-phantom">
     <div class="panel-head">
-      <h2>2. Solana Mainnet Wallet — Phantom &amp; Real PROVADIA Coin (Strictly Separated)</h2>
+      <h2>2. Solana Mainnet Wallet — Phantom &amp; Real PROVADIA Coin (Strictly Separated from Chain 777111)</h2>
       <div class="btn-row">
         <button class="btn cyan" id="btn-connect-phantom" type="button">Connect Phantom</button>
-        <a class="btn" href="/coin.html">1-Click Step: Buy PROVADIA Coin Right Here →</a>
+        <a class="btn" href="/coin.html">Inspect Solana Coin Screen (Swaps Frozen) →</a>
       </div>
     </div>
 
@@ -271,7 +270,7 @@
         <div class="kv"><strong>Live Price / Pool Reserve:</strong> <span id="sol-market-summary">Reading live Solana feed…</span></div>
         <div class="kv"><strong>Founder Public Record:</strong> <code>32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt</code> (15,467,837.28 PROVADIA)</div>
         <div class="btn-row" style="margin-top:12px;">
-          <a class="btn sm cyan" href="/coin.html">Buy PROVADIA on Coin Screen →</a>
+          <a class="btn sm" href="/coin.html">Solana Coin Status (Swaps Frozen) →</a>
           <a class="btn sm" href="https://pump.fun/coin/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Pump.fun ↗</a>
           <a class="btn sm mint" href="https://solscan.io/token/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener noreferrer">Solscan ↗</a>
         </div>
@@ -320,59 +319,72 @@ import {
   readSolanaWalletBalances,
   shortAddr,
   mountSurferRibbon,
-  readStepASingleFlightBadge,
 } from '/js/provadia_blockchain_core_v18.mjs';
 
 const PRV_ADDR = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
 let evmAccount = null;
 let evmReadOnly = false;
 let pmusdAddr = null;
-
-function syncStepABadge() {
-  const el = document.getElementById('wallet-step-a-badge');
-  if (!el) return;
-  const b = readStepASingleFlightBadge();
-  el.textContent = `Step A: ${b.label}`;
-  el.className = `pill ${b.tone}`;
-  el.setAttribute('data-step-a-status', b.status);
-}
+let pmusdRegistered = false;
 
 function logEvm(msg) { document.getElementById('evm-log').textContent = msg; }
 function logSol(msg) { document.getElementById('sol-log').textContent = msg; }
 
 async function refreshEvmBalances(addr) {
   if (!addr) return;
-  const b = await readEvmBalances(addr, pmusdAddr);
+  const b = await readEvmBalances(addr, pmusdRegistered ? pmusdAddr : null);
   if (b) {
-    document.getElementById('bal-native-prv').textContent = b.nativeAvailable ? `${b.nativePrv} PRV` : 'UNAVAILABLE';
-    document.getElementById('bal-erc20-prv').textContent = b.erc20Available ? `${b.erc20Prv} PRV` : 'UNAVAILABLE';
-    document.getElementById('bal-pmusd').textContent = b.pmusdAvailable ? `${b.pmusd} PMUSD` : b.pmusd;
+    document.getElementById('bal-native-prv').textContent = b.nativePrv;
+    document.getElementById('bal-erc20-prv').textContent = b.erc20Prv;
+    document.getElementById('bal-pmusd').textContent = b.pmusd;
   }
 }
 
 async function bootTelemetry() {
-  syncStepABadge();
   const [chain, sol] = await Promise.all([
     fetchLiveChainAndContracts(),
     fetchLiveSolanaCoin(),
   ]);
-  pmusdAddr = chain.pmusdAddress || null;
+  pmusdRegistered = Boolean(chain.pmusdRegistered && chain.pmusdAddress);
+  pmusdAddr = pmusdRegistered ? chain.pmusdAddress : null;
   document.getElementById('rpc-display').textContent = chain.rpcUrl;
-  document.getElementById('live-block-num').textContent = chain.latestBlockNumber != null ? `#${chain.latestBlockNumber.toLocaleString()}` : 'AWAITING LIVE NODE';
-  if (pmusdAddr) {
-    document.getElementById('live-pmusd-addr').textContent = `${pmusdAddr} (${chain.pmusdSource})`;
-    document.getElementById('pmusd-sub-addr').textContent = shortAddr(pmusdAddr, 8, 6);
-  } else {
-    document.getElementById('live-pmusd-addr').textContent = chain.liveRead
-      ? 'UNAVAILABLE — PMUSD not registered in TokenFactory on Chain 777111'
-      : 'UNAVAILABLE — Awaiting Chain 777111 RPC';
-    document.getElementById('pmusd-sub-addr').textContent = chain.liveRead ? 'Unregistered in TokenFactory' : 'RPC UNAVAILABLE';
-    document.getElementById('bal-pmusd').textContent = chain.liveRead ? 'UNAVAILABLE (Unregistered)' : 'UNAVAILABLE';
-  }
-  document.getElementById('rpc-live-sub').textContent = chain.liveRead ? `Chain 777111 Live (#${chain.latestBlockNumber})` : 'Awaiting Chain 777111 RPC';
+  document.getElementById('live-block-num').textContent = chain.latestBlockNumber != null ? `#${chain.latestBlockNumber.toLocaleString()}` : 'READ FAILED';
 
-  const priceTxt = sol.priceUsd != null ? `$${Number(sol.priceUsd).toFixed(8)}` : 'AWAITING LIVE READ';
-  const resTxt = sol.reserveUsd != null ? `$${Number(sol.reserveUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '—';
+  const pmusdBtn = document.getElementById('btn-add-pmusd-logo');
+  const poolStatusEl = document.getElementById('live-pool-status');
+  if (chain.pmusdStatus === 'READ_FAILED') {
+    document.getElementById('live-pmusd-addr').textContent = 'READ FAILED (Cannot verify TokenFactory)';
+    document.getElementById('pmusd-sub-addr').textContent = 'READ FAILED';
+    document.getElementById('bal-pmusd').textContent = 'READ FAILED';
+    if (poolStatusEl) poolStatusEl.textContent = 'READ FAILED';
+    pmusdBtn.disabled = true;
+  } else if (pmusdRegistered) {
+    document.getElementById('live-pmusd-addr').textContent = `${pmusdAddr} (REGISTERED ON CHAIN 777111)`;
+    document.getElementById('pmusd-sub-addr').textContent = shortAddr(pmusdAddr, 8, 6);
+    if (poolStatusEl) {
+      if (chain.dexPool?.poolStatus === 'READ_FAILED') {
+        poolStatusEl.textContent = 'READ FAILED';
+      } else if (chain.dexPool?.initialized && chain.dexPool?.reservePrv > 0 && chain.dexPool?.reservePmusd > 0) {
+        poolStatusEl.textContent = 'POOL INITIALIZED · SWAPS FROZEN (PUBLIC-MONEY PAUSED)';
+      } else {
+        poolStatusEl.textContent = 'POOL UNINITIALIZED · NOT LIVE';
+      }
+    }
+    pmusdBtn.disabled = false;
+  } else {
+    document.getElementById('live-pmusd-addr').textContent = `NOT REGISTERED ON CHAIN 777111 (tokenCount = ${chain.factoryTokenCount ?? 0})`;
+    document.getElementById('pmusd-sub-addr').textContent = 'NOT REGISTERED';
+    document.getElementById('bal-pmusd').textContent = 'NOT REGISTERED';
+    if (poolStatusEl) poolStatusEl.textContent = 'PMUSD NOT REGISTERED · POOL UNINITIALIZED';
+    pmusdBtn.disabled = true;
+  }
+
+  document.getElementById('rpc-live-sub').textContent = chain.liveRead
+    ? `Chain 777111 (#${chain.latestBlockNumber}) · Separate from Solana · Public-Money Frozen`
+    : 'Chain 777111 RPC READ FAILED';
+
+  const priceTxt = sol.priceUsd != null ? `$${Number(sol.priceUsd).toFixed(8)}` : 'READ FAILED / UNAVAILABLE';
+  const resTxt = sol.reserveUsd != null ? `$${Number(sol.reserveUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'READ FAILED / UNAVAILABLE';
   document.getElementById('sol-market-summary').textContent = `${priceTxt} · Reserve ${resTxt} (${sol.source})`;
 }
 
@@ -417,8 +429,12 @@ document.getElementById('btn-add-prv-logo').addEventListener('click', async () =
 
 document.getElementById('btn-add-pmusd-logo').addEventListener('click', async () => {
   try {
+    if (!pmusdRegistered || !pmusdAddr) {
+      logEvm('PMUSD is NOT registered on Chain 777111 — refusing to register an unverified token.');
+      return;
+    }
     await watchProvadiaToken(pmusdAddr, 'PMUSD');
-    logEvm(`Opened MetaMask wallet_watchAsset for PMUSD (${pmusdAddr}) with official PROVADIA coin logo.`);
+    logEvm(`Opened MetaMask wallet_watchAsset for verified PMUSD (${pmusdAddr}).`);
   } catch (err) { logEvm(err.message); }
 });
 
@@ -430,34 +446,11 @@ document.getElementById('btn-w29-check').addEventListener('click', async () => {
   const to = document.getElementById('send-to').value.trim();
   const amt = document.getElementById('send-amount').value.trim();
   const res = await inspectSafetyW29(to, amt);
-  logEvm(JSON.stringify(res, null, 2));
+  logEvm(`READ-ONLY SIMULATION (NOT A TRANSACTION):\n${JSON.stringify(res, null, 2)}`);
 });
 
 document.getElementById('btn-send-prv').addEventListener('click', async () => {
-  if (!window.ethereum || !evmAccount || evmReadOnly) {
-    logEvm('Connect MetaMask first (read-only inspection cannot sign transactions).');
-    return;
-  }
-  const asset = document.getElementById('send-asset').value;
-  const to = document.getElementById('send-to').value.trim();
-  const amt = document.getElementById('send-amount').value.trim();
-  if (!/^0x[a-fA-F0-9]{40}$/.test(to)) { logEvm('Enter a valid 40-hex 0x recipient address.'); return; }
-  try {
-    const safety = await inspectSafetyW29(to, amt);
-    if (safety.ok && !safety.safe) {
-      logEvm(`W29 SECURITY CHAMBER BLOCKED TRANSFER (riskScore=${safety.riskScore}).`);
-      return;
-    }
-    const wei = parseUnits(amt, 18);
-    const txParams = asset === 'native'
-      ? { from: evmAccount, to, value: '0x' + wei.toString(16) }
-      : { from: evmAccount, to: PRV_ADDR, data: encodeTransfer(to, wei) };
-    const hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [txParams] });
-    logEvm(`Transfer signed & broadcast via MetaMask!\nTx Hash: ${hash}`);
-    await refreshEvmBalances(evmAccount);
-  } catch (err) {
-    logEvm(`Transfer cancelled or failed: ${err.message}`);
-  }
+  logEvm('PUBLIC-MONEY FROZEN: Outbound public-money PRV transfers are currently paused.');
 });
 
 document.getElementById('btn-connect-phantom').addEventListener('click', async () => {
@@ -467,12 +460,12 @@ document.getElementById('btn-connect-phantom').addEventListener('click', async (
     document.getElementById('sol-seat-label').textContent = shortAddr(conn.publicKey, 6, 6);
     logSol(`Connected Phantom non-custodially: ${conn.publicKey}. Reading live SOL & PROVADIA balances…`);
     const b = await readSolanaWalletBalances(conn.publicKey);
+    document.getElementById('bal-sol-native').textContent = b.solBalance !== null ? `${b.solBalance.toFixed(4)} SOL` : 'READ FAILED';
+    document.getElementById('bal-sol-provadia').textContent = b.provadiaBalance !== null ? `${b.provadiaBalance.toLocaleString(undefined, { maximumFractionDigits: 2 })} PROVADIA` : 'READ FAILED';
     if (b.liveRead) {
-      document.getElementById('bal-sol-native').textContent = `${b.solBalance.toFixed(4)} SOL`;
-      document.getElementById('bal-sol-provadia').textContent = `${b.provadiaBalance.toLocaleString(undefined, { maximumFractionDigits: 2 })} PROVADIA`;
-      logSol(`Balances synced from ${b.rpc}.\nSOL: ${b.solBalance.toFixed(4)}\nPROVADIA: ${b.provadiaBalance.toLocaleString()}`);
+      logSol(`Balances synced from ${b.rpc} (Solana Mainnet — separate from Chain 777111).`);
     } else {
-      logSol(`Connected ${conn.publicKey}. Public Solana RPC rate-limited; view live balance inside Phantom or step to /coin.html.`);
+      logSol(`Connected ${conn.publicKey}. Public Solana RPC balance read failed (never shown as zero).`);
     }
   } catch (err) {
     logSol(`Phantom connect note: ${err.message}`);
@@ -486,5 +479,6 @@ mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
 
 bootTelemetry();
 </script>
+<div data-v47-badge-verifier-link style="text-align:center;padding:10px 14px;font-size:12px;"><a href="/badge_verifier.html" style="color:#54ecff;font-weight:700;text-decoration:none;">Verify Master Builder Badge Offline (/badge_verifier.html) &rarr;</a></div>
 </body>
 </html>

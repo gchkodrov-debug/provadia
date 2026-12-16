@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#04080f" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
@@ -111,7 +111,6 @@
   table.c22-table tr:hover td { background: rgba(84,236,255,0.04); }
   .mono { font-family: var(--prv-font-mono, Consolas, monospace); font-size: 11px; color: #54ecff; word-break: break-all; }
 </style>
-  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body class="prv-screen-body">
 <div id="provadia-screens-nav-root"></div>
@@ -124,8 +123,8 @@
         <span class="c22-coin-tag">PROVADIA</span>
       </div>
       <div>
-        <h1>Chain 777111 — All 22 Contracts &amp; Live DEX Join &amp; Buy</h1>
-        <p>Every single sealed contract of PROVADIA Sovereign EVM Chain 777111 verified live on-chain, with inline non-custodial MetaMask connect and direct PRV ↔ PMUSD DEX swaps right on this screen.</p>
+        <h1>Chain 777111 — All 22 Contracts, On-Chain Verification &amp; Frozen Public-Money Rails</h1>
+        <p>Every sealed contract of PROVADIA Sovereign EVM Chain 777111 verified directly on-chain. PMUSD registration and DEX pool initialization are verified before either is called live; cross-chain bridge and public-money activity remain frozen.</p>
       </div>
     </div>
     <div class="btn-row">
@@ -137,14 +136,13 @@
 
   <div id="surfer-ribbon-host"></div>
 
-  <!-- INLINE NON-CUSTODIAL WALLET + LIVE DEX JOIN & BUY (NEVER SENDS VISITOR AWAY) -->
+  <!-- INLINE NON-CUSTODIAL WALLET + VERIFIED DEX POOL STATUS (PUBLIC-MONEY FROZEN) -->
   <section class="panel" id="dex-trade" data-arrange-panel="c22-dex-trade">
     <div class="panel-head">
-      <h2>1. Inline Non-Custodial Wallet &amp; Live DEX Join &amp; Buy (PRV ↔ PMUSD · 0.30% Fee)</h2>
+      <h2>1. Non-Custodial Wallet Inspection &amp; Verified DEX Pool Status (PRV ↔ PMUSD · Public-Money Frozen)</h2>
       <div class="btn-row">
-        <span class="badge" id="badge-dex-live">READING POOL…</span>
-        <span class="badge cyan" id="c22-step-a-badge" data-step-a-badge>Step A: Ready</span>
-        <span class="badge gold">ZERO CUSTODY · USER SIGNS DIRECTLY</span>
+        <span class="badge warn" id="badge-dex-live">CHECKING ON-CHAIN…</span>
+        <span class="badge warn" id="badge-public-money-freeze">PUBLIC-MONEY &amp; BRIDGE FROZEN</span>
       </div>
     </div>
 
@@ -155,36 +153,37 @@
           <strong style="color:#f8dea0;text-transform:uppercase;font-size:12px;">Your Chain 777111 Non-Custodial Seat</strong>
           <span class="badge cyan" id="wallet-seat-badge">NOT CONNECTED</span>
         </div>
-        <div class="kv"><strong>Connected Address:</strong> <code id="evm-account">Click "Connect MetaMask" to sign directly</code></div>
+        <div class="kv"><strong>Connected Address:</strong> <code id="evm-account">Click "Connect MetaMask" to inspect balances</code></div>
         <div class="kv"><strong>Native PRV Balance:</strong> <span id="bal-native-prv">—</span></div>
         <div class="kv"><strong>ERC-20 PRV Balance:</strong> <span id="bal-erc20-prv">—</span></div>
         <div class="kv"><strong>PMUSD Balance:</strong> <span id="bal-pmusd">—</span></div>
         <hr style="border:none;border-top:1px solid rgba(226,188,107,0.18);margin:10px 0;" />
         <div class="kv"><strong>PRV (ProvadiaNativeCoin):</strong> <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code></div>
-        <div class="kv"><strong>PMUSD (Factory Token):</strong> <code id="pmusd-live-addr">UNAVAILABLE (Unregistered in TokenFactory)</code></div>
+        <div class="kv"><strong>PMUSD (TokenFactory Check):</strong> <code id="pmusd-live-addr">Verifying ProvadiaTokenFactory on Chain 777111…</code></div>
         <div class="kv"><strong>DEX (ConstantProductDEX):</strong> <code>0x0B306BF915C4d645ff596e518fAf3F9669b97016</code></div>
         <div class="kv"><strong>TokenFactory:</strong> <code>0x9A676e781A523b5d0C0e43731313A708CB607508</code></div>
+        <div class="kv"><strong>Cross-Chain Bridge:</strong> <code>0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44</code> <span class="badge warn">FROZEN</span></div>
         <div class="btn-row" style="margin-top:12px;">
           <button class="c-btn sm" id="btn-watch-prv" type="button">+ Add PRV Coin Logo</button>
-          <button class="c-btn sm cyan" id="btn-watch-pmusd" type="button">+ Add PMUSD Coin Logo</button>
+          <button class="c-btn sm cyan" id="btn-watch-pmusd" type="button" disabled>PMUSD Not Registered</button>
           <button class="c-btn sm mint" id="btn-refresh-chain" type="button">↻ Refresh On-Chain</button>
         </div>
       </div>
 
-      <!-- Right: Live Constant-Product DEX Swap -->
+      <!-- Right: DEX Pool Verification & Quote Simulation Preview (Execution Frozen) -->
       <div class="sub-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="color:#54ecff;text-transform:uppercase;font-size:12px;">Live DEX Join &amp; Swap (Signed Directly Here)</strong>
-          <span class="badge gold">0.30% AMM FEE (997/1000)</span>
+          <strong style="color:#54ecff;text-transform:uppercase;font-size:12px;">DEX Pool On-Chain Truth &amp; Quote Preview (Swaps Frozen)</strong>
+          <span class="badge warn">SWAPS FROZEN</span>
         </div>
-        <div class="kv"><strong>Live Pool Reserves:</strong> <span id="dex-reserves-display">Reading ProvadiaConstantProductDEX…</span></div>
+        <div class="kv"><strong>Pool Reserves:</strong> <span id="dex-reserves-display">Verifying ProvadiaConstantProductDEX…</span></div>
         <div class="kv"><strong>Implied Spot Price:</strong> <span id="dex-spot-price">—</span></div>
 
         <div class="field">
-          <label for="dex-direction">Swap Direction</label>
+          <label for="dex-direction">Quote Preview Direction (Simulation Only)</label>
           <select id="dex-direction">
-            <option value="PMUSD_TO_PRV">Buy PRV with PMUSD (PMUSD → PRV)</option>
-            <option value="PRV_TO_PMUSD">Swap PRV for PMUSD (PRV → PMUSD)</option>
+            <option value="PMUSD_TO_PRV">Preview PMUSD → PRV</option>
+            <option value="PRV_TO_PMUSD">Preview PRV → PMUSD</option>
           </select>
         </div>
         <div class="grid-2" style="gap:10px;">
@@ -203,14 +202,14 @@
         </div>
 
         <div class="quote-box" id="dex-quote-box">
-          Estimated Output: <strong id="dex-est-out">—</strong><br />
-          Minimum Received (after slippage): <strong id="dex-min-out">—</strong>
+          Quote Preview (Simulation Only — Never an On-Chain Mint/Swap): <strong id="dex-est-out">—</strong><br />
+          Minimum After Slippage: <strong id="dex-min-out">—</strong>
         </div>
 
         <div class="btn-row" style="margin-top:12px;">
-          <button class="c-btn cyan" id="btn-exec-dex-swap" type="button" disabled>Sign &amp; Execute Swap in MetaMask</button>
+          <button class="c-btn" id="btn-exec-dex-swap" type="button" disabled>DEX Swap Frozen (Public-Money Activity Paused)</button>
         </div>
-        <pre class="tx-log" id="dex-tx-log">Connect MetaMask on Chain 777111 to execute non-custodial PRV ↔ PMUSD swaps directly against ProvadiaConstantProductDEX (0x0B306BF915C4d645ff596e518fAf3F9669b97016). Never leaves this screen.</pre>
+        <pre class="tx-log" id="dex-tx-log">PMUSD registration and DEX pool initialization are checked directly on Chain 777111. Public-money swaps and bridge transfers remain strictly FROZEN.</pre>
       </div>
     </div>
   </section>
@@ -292,8 +291,6 @@
       </div>
     </div>
   </section>
-
-  <!-- 23 LIVING VIDEO SKINS (FILE 305 PART 12 · REGISTER 123 ROW 36) -->
   <section class="panel" id="provadia-23-living-skins-host" data-provadia-23-skins-host data-screen="contracts_22"></section>
 </main>
 
@@ -306,7 +303,6 @@
 
 <script src="/provadia_site_config.js"></script>
 <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
-<script type="module" src="/js/provadia_23_living_skins_v45.mjs"></script>
 <script type="module">
 import {
   CHAIN_777111,
@@ -325,7 +321,6 @@ import {
   executeDexSwapViaMetaMask,
   escapeHtml,
   mountSurferRibbon,
-  readStepASingleFlightBadge,
 } from '/js/provadia_blockchain_core_v18.mjs';
 
 const PRV_ADDR = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
@@ -340,11 +335,21 @@ function updateQuote() {
   const estEl = document.getElementById('dex-est-out');
   const minEl = document.getElementById('dex-min-out');
   const swapBtn = document.getElementById('btn-exec-dex-swap');
+  swapBtn.disabled = true;
 
-  if (!chainState || !chainState.dexPool || !chainState.dexPool.initialized) {
-    estEl.textContent = 'AWAITING LIVE DEX POOL';
+  if (!chainState || !chainState.liveRead || chainState.dexPool?.status === 'READ_FAILED') {
+    estEl.textContent = 'READ FAILED (No Quote Simulated)';
     minEl.textContent = '—';
-    swapBtn.disabled = true;
+    return;
+  }
+  if (!chainState.pmusdRegistered) {
+    estEl.textContent = 'PMUSD NOT REGISTERED ON CHAIN 777111';
+    minEl.textContent = '—';
+    return;
+  }
+  if (!chainState.dexPool || !chainState.dexPool.initialized) {
+    estEl.textContent = 'DEX POOL UNINITIALIZED (NOT LIVE)';
+    minEl.textContent = '—';
     return;
   }
 
@@ -361,88 +366,110 @@ function updateQuote() {
     const outWei = computeAmmOut(amountInWei, resIn, resOut);
     const minOutWei = (outWei * (10000n - slipBps)) / 10000n;
 
-    estEl.textContent = `${formatUnits(outWei, 18, 4)} ${outSym}`;
+    estEl.textContent = `${formatUnits(outWei, 18, 4)} ${outSym} (SIMULATION ONLY — FROZEN)`;
     minEl.textContent = `${formatUnits(minOutWei, 18, 4)} ${outSym}`;
-    swapBtn.disabled = !connectedAccount || outWei <= 0n;
   } catch (_) {
     estEl.textContent = 'Enter a positive amount';
     minEl.textContent = '—';
-    swapBtn.disabled = true;
   }
 }
 
 async function refreshUserBalances() {
-  if (!connectedAccount || !chainState) return;
+  if (!connectedAccount) return;
   try {
-    const b = await readEvmBalances(connectedAccount, chainState.pmusdAddress || null);
+    const b = await readEvmBalances(connectedAccount, chainState?.pmusdRegistered ? chainState.pmusdAddress : null);
     if (b) {
-      document.getElementById('bal-native-prv').textContent = b.nativeAvailable ? `${b.nativePrv} PRV` : 'UNAVAILABLE';
-      document.getElementById('bal-erc20-prv').textContent = b.erc20Available ? `${b.erc20Prv} PRV` : 'UNAVAILABLE';
-      document.getElementById('bal-pmusd').textContent = b.pmusdAvailable ? `${b.pmusd} PMUSD` : b.pmusd;
+      document.getElementById('bal-native-prv').textContent = b.nativePrv;
+      document.getElementById('bal-erc20-prv').textContent = b.erc20Prv;
+      document.getElementById('bal-pmusd').textContent = b.pmusd;
     }
-  } catch (_) {}
+  } catch (_) {
+    document.getElementById('bal-native-prv').textContent = 'READ FAILED';
+    document.getElementById('bal-erc20-prv').textContent = 'READ FAILED';
+    document.getElementById('bal-pmusd').textContent = 'READ FAILED';
+  }
 }
 
 async function refreshChain() {
-  const stepA = readStepASingleFlightBadge();
-  const stepAEl = document.getElementById('c22-step-a-badge');
-  if (stepAEl) {
-    stepAEl.textContent = `Step A: ${stepA.label}`;
-    stepAEl.className = `badge ${stepA.tone}`;
-    stepAEl.setAttribute('data-step-a-status', stepA.status);
-  }
   chainState = await fetchLiveChainAndContracts();
-  document.getElementById('pmusd-live-addr').textContent = chainState.pmusdAddress
-    ? `${chainState.pmusdAddress} (${chainState.pmusdSource})`
-    : (chainState.liveRead ? 'UNAVAILABLE — Unregistered in TokenFactory on Chain 777111' : 'UNAVAILABLE — Awaiting Chain 777111 RPC');
+  const pmusdEl = document.getElementById('pmusd-live-addr');
+  const watchPmusdBtn = document.getElementById('btn-watch-pmusd');
+  if (chainState.pmusdStatus === 'READ_FAILED') {
+    pmusdEl.textContent = 'READ FAILED (Cannot verify ProvadiaTokenFactory)';
+    watchPmusdBtn.disabled = true;
+    watchPmusdBtn.textContent = 'PMUSD Read Failed';
+  } else if (chainState.pmusdRegistered && chainState.pmusdAddress) {
+    pmusdEl.textContent = `${chainState.pmusdAddress} (REGISTERED ON CHAIN 777111)`;
+    watchPmusdBtn.disabled = false;
+    watchPmusdBtn.textContent = '+ Add PMUSD Coin Logo';
+  } else {
+    pmusdEl.textContent = `NOT REGISTERED ON CHAIN 777111 (Factory tokenCount = ${chainState.factoryTokenCount ?? 0})`;
+    watchPmusdBtn.disabled = true;
+    watchPmusdBtn.textContent = 'PMUSD Not Registered';
+  }
+
   document.getElementById('badge-block-num').textContent = chainState.latestBlockNumber != null
     ? `BLOCK #${chainState.latestBlockNumber.toLocaleString()}`
-    : 'AWAITING LIVE NODE';
+    : 'READ FAILED';
 
   const dexBadge = document.getElementById('badge-dex-live');
-  if (chainState.dexPool && chainState.dexPool.initialized) {
-    dexBadge.textContent = 'LIVE DEX POOL · 777111';
-    dexBadge.className = 'badge';
+  if (!chainState.liveRead || chainState.dexPool?.status === 'READ_FAILED') {
+    dexBadge.textContent = 'POOL READ FAILED';
+    dexBadge.className = 'badge warn';
+    document.getElementById('dex-reserves-display').textContent = 'READ FAILED (Never shown as zero)';
+    document.getElementById('dex-spot-price').textContent = 'READ FAILED';
+  } else if (!chainState.pmusdRegistered) {
+    dexBadge.textContent = 'PMUSD NOT REGISTERED · POOL UNINITIALIZED';
+    dexBadge.className = 'badge warn';
+    document.getElementById('dex-reserves-display').textContent = 'PMUSD not registered · Pool uninitialized (not live)';
+    document.getElementById('dex-spot-price').textContent = 'UNINITIALIZED';
+  } else if (chainState.dexPool && chainState.dexPool.initialized) {
+    dexBadge.textContent = 'POOL INITIALIZED · PUBLIC-MONEY FROZEN';
+    dexBadge.className = 'badge warn';
     const rPrv = formatUnits(chainState.dexPool.reservePrv, 18, 2);
     const rPmusd = formatUnits(chainState.dexPool.reservePmusd, 18, 2);
-    document.getElementById('dex-reserves-display').textContent = `${rPrv} PRV ↔ ${rPmusd} PMUSD`;
+    document.getElementById('dex-reserves-display').textContent = `${rPrv} PRV ↔ ${rPmusd} PMUSD (Swaps Frozen)`;
     if (chainState.dexPool.reservePrv > 0n) {
       const spot = Number(chainState.dexPool.reservePmusd * 10000n / chainState.dexPool.reservePrv) / 10000;
-      document.getElementById('dex-spot-price').textContent = `1 PRV ≈ ${spot.toFixed(4)} PMUSD`;
+      document.getElementById('dex-spot-price').textContent = `1 PRV ≈ ${spot.toFixed(4)} PMUSD (Read-Only)`;
     }
   } else {
-    dexBadge.textContent = chainState.liveRead ? 'POOL UNINITIALIZED' : 'AWAITING LIVE NODE';
+    dexBadge.textContent = 'POOL UNINITIALIZED · NOT LIVE';
     dexBadge.className = 'badge warn';
-    document.getElementById('dex-reserves-display').textContent = chainState.liveRead ? 'Pool not yet seeded' : 'AWAITING LIVE NODE';
+    document.getElementById('dex-reserves-display').textContent = 'Pool not initialized on Chain 777111';
+    document.getElementById('dex-spot-price').textContent = 'UNINITIALIZED';
   }
 
   const deployedCount = chainState.contracts.filter((c) => c.deployedOnChain).length;
   document.getElementById('badge-22-count').textContent = chainState.liveRead
-    ? `${deployedCount} / 22 VERIFIED LIVE`
-    : '22 / 22 CATALOG (AWAITING RPC)';
+    ? `${deployedCount} / 22 BYTECODE VERIFIED`
+    : 'READ FAILED (RPC UNREACHABLE)';
 
   document.getElementById('c22-tbody').innerHTML = chainState.contracts.map((c) => `
     <tr>
       <td><strong>${String(c.index).padStart(2, '0')}</strong></td>
       <td>
-        <strong style="color:#f8dea0;">${escapeHtml(c.label)}</strong><br />
+        <strong style="color:#f8dea0;">${escapeHtml(c.label)}</strong>
+        ${c.frozen ? ` <span class="badge warn">${escapeHtml(c.freezeReason || 'FROZEN')}</span>` : ''}<br />
         <span style="font-size:10.5px;color:#7fa2bd;">${escapeHtml(c.key)} · ${escapeHtml(c.phase)}</span><br />
         <span style="font-size:11px;color:#a9c4da;">${escapeHtml(c.role)}</span>
       </td>
       <td style="white-space:nowrap;color:#a9c4da;">${escapeHtml(c.world)}</td>
       <td class="mono">${escapeHtml(c.address)}</td>
       <td style="white-space:nowrap;">
-        ${c.deployedOnChain
-          ? `<span class="badge">${c.bytecodeBytes ? `${c.bytecodeBytes.toLocaleString()} B` : 'LIVE'}</span>`
-          : `<span class="badge warn">AWAITING RPC</span>`}
+        ${c.bytecodeStatus === 'READ_FAILED'
+          ? `<span class="badge warn">READ FAILED</span>`
+          : (c.deployedOnChain
+              ? `<span class="badge">${c.bytecodeBytes ? `${c.bytecodeBytes.toLocaleString()} B` : 'BYTECODE VERIFIED'}</span>`
+              : `<span class="badge warn">NOT DEPLOYED</span>`)}
       </td>
       <td>
         <span style="font-size:10px;color:#7fa2bd;display:block;">${escapeHtml(c.metricLabel)}</span>
-        <strong style="color:#5ceab8;">${escapeHtml(c.liveMetricValue)}</strong>
+        <strong style="color:${c.metricStatus === 'VALID_VALUE' ? '#5ceab8' : '#ffbe5c'};">${escapeHtml(c.liveMetricValue)}</strong>
       </td>
       <td style="white-space:nowrap;">
         <button type="button" class="c-btn sm" data-copy="${escapeHtml(c.address)}">Copy</button>
-        ${c.isDex ? `<a class="c-btn sm cyan" href="#dex-trade">Swap ↑</a>` : ''}
+        ${c.frozen ? `<span class="badge warn">FROZEN</span>` : ''}
       </td>
     </tr>
   `).join('');
@@ -498,43 +525,19 @@ document.getElementById('btn-watch-prv').addEventListener('click', async () => {
 
 document.getElementById('btn-watch-pmusd').addEventListener('click', async () => {
   try {
-    const addr = chainState?.pmusdAddress || CHAIN_777111.knownPmusdAddress;
-    await watchProvadiaToken(addr, 'PMUSD');
-    logDex(`Requested MetaMask wallet_watchAsset for PMUSD (${addr}) with official PROVADIA coin logo.`);
+    if (!chainState?.pmusdRegistered || !chainState?.pmusdAddress) {
+      logDex('PMUSD is NOT registered on Chain 777111 (ProvadiaTokenFactory tokenCount = 0). Refusing to register an unverified token.');
+      return;
+    }
+    await watchProvadiaToken(chainState.pmusdAddress, 'PMUSD');
+    logDex(`Requested MetaMask wallet_watchAsset for verified PMUSD (${chainState.pmusdAddress}).`);
   } catch (err) {
     logDex(`Watch PMUSD error: ${err.message}`);
   }
 });
 
 document.getElementById('btn-exec-dex-swap').addEventListener('click', async () => {
-  if (!connectedAccount || !chainState?.dexPool?.initialized) return;
-  const dir = document.getElementById('dex-direction').value;
-  const amtStr = document.getElementById('dex-amount-in').value;
-  const slipBps = BigInt(document.getElementById('dex-slippage').value || '100');
-  const pmusdAddr = chainState.pmusdAddress;
-  const tokenIn = dir === 'PMUSD_TO_PRV' ? pmusdAddr : PRV_ADDR;
-  const tokenOut = dir === 'PMUSD_TO_PRV' ? PRV_ADDR : pmusdAddr;
-
-  try {
-    const amountInWei = parseUnits(amtStr, 18);
-    const resIn = dir === 'PMUSD_TO_PRV' ? chainState.dexPool.reservePmusd : chainState.dexPool.reservePrv;
-    const resOut = dir === 'PMUSD_TO_PRV' ? chainState.dexPool.reservePrv : chainState.dexPool.reservePmusd;
-    const estOutWei = computeAmmOut(amountInWei, resIn, resOut);
-    const minOutWei = (estOutWei * (10000n - slipBps)) / 10000n;
-
-    const result = await executeDexSwapViaMetaMask({
-      account: connectedAccount,
-      tokenIn,
-      tokenOut,
-      amountInWei,
-      minOutWei,
-      onStep: (msg) => logDex(msg),
-    });
-    logDex(`SWAP CONFIRMED ON CHAIN 777111!\nSwap Tx: ${result.swapTxHash}${result.approveTxHash ? `\nApprove Tx: ${result.approveTxHash}` : ''}`);
-    await refreshChain();
-  } catch (err) {
-    logDex(`Swap cancelled or failed: ${err.message}`);
-  }
+  logDex('PUBLIC-MONEY FROZEN: DEX swap execution is paused.');
 });
 
 document.getElementById('dex-direction').addEventListener('change', updateQuote);
@@ -545,13 +548,8 @@ document.getElementById('btn-refresh-chain').addEventListener('click', refreshCh
 function updateFounderReseedGate() {
   const btn = document.getElementById('btn-founder-reseed');
   const log = document.getElementById('founder-reseed-log');
-  const isFounder = Boolean(connectedAccount && connectedAccount.toLowerCase() === CHAIN_777111.founderOwner.toLowerCase());
-  btn.disabled = !isFounder;
-  if (isFounder) {
-    log.textContent = `Founder seat ${connectedAccount} verified. Ready for manual 1-click MetaMask signing (100,000 PRV + 100,000 PMUSD -> addLiquidity).`;
-  } else if (connectedAccount) {
-    log.textContent = `Connected wallet ${connectedAccount} is not the Founder seat (${CHAIN_777111.founderOwner}). Pool re-seed remains strictly locked to Founder MetaMask signature.`;
-  }
+  btn.disabled = true;
+  log.textContent = 'POOL FUNDING FROZEN: Pool funding and public-money liquidity actions remain strictly frozen.';
 }
 
 async function refreshLedgerAndPersistence() {
@@ -598,28 +596,7 @@ async function refreshLedgerAndPersistence() {
 
 document.getElementById('btn-founder-reseed').addEventListener('click', async () => {
   const log = document.getElementById('founder-reseed-log');
-  if (!window.ethereum || !connectedAccount || connectedAccount.toLowerCase() !== CHAIN_777111.founderOwner.toLowerCase()) {
-    log.textContent = 'REFUSED: Only Founder MetaMask (0x5933291c711e2AdB22e0226E1077f7c3554A9796) may sign pool re-seed.';
-    return;
-  }
-  const dexAddr = '0x0B306BF915C4d645ff596e518fAf3F9669b97016';
-  const pmusdAddr = chainState?.pmusdAddress || CHAIN_777111.knownPmusdAddress;
-  const amountWei = parseUnits('100000', 18);
-  try {
-    log.textContent = 'Step 1/3: Sign MetaMask Approve for 100,000 PRV…';
-    const tx1 = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: connectedAccount, to: PRV_ADDR, data: encodeApprove(dexAddr, amountWei) }] });
-    await waitForEvmReceipt(tx1);
-    log.textContent = `PRV Approved (${tx1.slice(0, 14)}…). Step 2/3: Sign MetaMask Approve for 100,000 PMUSD…`;
-    const tx2 = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: connectedAccount, to: pmusdAddr, data: encodeApprove(dexAddr, amountWei) }] });
-    await waitForEvmReceipt(tx2);
-    log.textContent = `PMUSD Approved (${tx2.slice(0, 14)}…). Step 3/3: Sign addLiquidity(100,000 PRV, 100,000 PMUSD)…`;
-    const tx3 = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: connectedAccount, to: dexAddr, data: encodeAddLiquidity(PRV_ADDR, pmusdAddr, amountWei, amountWei) }] });
-    await waitForEvmReceipt(tx3);
-    log.textContent = `POOL RE-SEED CONFIRMED BY FOUNDER SIGNATURE!\naddLiquidity Tx: ${tx3}`;
-    await refreshChain();
-  } catch (err) {
-    log.textContent = `Founder re-seed cancelled or failed: ${err.message}`;
-  }
+  log.textContent = 'POOL FUNDING FROZEN: Pool funding and public-money liquidity actions remain strictly frozen.';
 });
 
 mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
@@ -631,5 +608,6 @@ mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
 refreshChain();
 refreshLedgerAndPersistence();
 </script>
+<script type="module" src="/js/provadia_23_living_skins_v45.mjs"></script>
 </body>
 </html>

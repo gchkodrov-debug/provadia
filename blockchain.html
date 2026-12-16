@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#04080f" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
@@ -136,7 +136,6 @@
   .media-card h3 { font-size: 13px; color: #f8dea0; margin: 6px 0 4px; }
   .media-card p { font-size: 12px; color: #a9c4da; margin: 0 0 8px; }
 </style>
-  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body class="prv-screen-body">
 <div id="provadia-screens-nav-root"></div>
@@ -150,13 +149,13 @@
       </div>
       <div>
         <h1>PROVADIA Blockchain House</h1>
-        <p>Full Sovereign Chain 777111 (22 Live Contracts &amp; DEX) · Real Solana PROVADIA Coin · Live Public Blockchain News · House Coin &amp; Technical Media. Zero fabricated numbers.</p>
+        <p>Sovereign Chain 777111 (22 Sealed Contracts, Verified On-Chain State &amp; Frozen Public-Money Rails) · Separate Solana Mainnet PROVADIA Coin (Read-Only). Failed reads never show as zero.</p>
       </div>
     </div>
     <div class="bc-actions">
       <a class="bc-btn" href="/w21_blockchain_world.html" style="border-color:#52f0b5;color:#52f0b5;">Enter W21 3D Ledger Hall →</a>
-      <a class="bc-btn" href="/contracts_22.html">22 Contracts &amp; DEX Buy →</a>
-      <a class="bc-btn cyan" href="/coin.html">Buy Solana Coin →</a>
+      <a class="bc-btn" href="/contracts_22.html">22 Contracts &amp; Pool Status →</a>
+      <a class="bc-btn cyan" href="/coin.html">Solana Coin Telemetry →</a>
       <a class="bc-btn mint" href="/wallet.html">Non-Custodial Wallet →</a>
       <button class="bc-btn" id="btn-refresh-all" type="button">↻ Refresh Live</button>
     </div>
@@ -285,9 +284,7 @@
       <div class="media-card">Loading PROVADIA Blockchain Media…</div>
     </div>
   </section>
-
-  <!-- 23 LIVING VIDEO SKINS (FILE 305 PART 12 · REGISTER 123 ROW 36) -->
-  <section class="bc-section" id="provadia-23-living-skins-host" data-provadia-23-skins-host data-screen="blockchain"></section>
+  <section class="panel" id="provadia-23-living-skins-host" data-provadia-23-skins-host data-screen="blockchain"></section>
 </main>
 
 <noscript>
@@ -299,7 +296,6 @@
 
 <script src="/provadia_site_config.js"></script>
 <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
-<script type="module" src="/js/provadia_23_living_skins_v45.mjs"></script>
 <script type="module">
 import {
   fetchLiveChainAndContracts,
@@ -326,7 +322,8 @@ function renderContracts() {
     grid.innerHTML = '<div class="c-card">No contracts match that filter.</div>';
     return;
   }
-  grid.innerHTML = filtered.map((c) => `
+  grid.innerHTML = filtered.map((c) => {
+    return `
     <div class="c-card">
       <div class="c-top">
         <span class="c-name">#${String(c.index).padStart(2, '0')} · ${escapeHtml(c.label)}</span>
@@ -334,12 +331,14 @@ function renderContracts() {
       </div>
       <div class="c-addr">${escapeHtml(c.address)}</div>
       <div style="font-size:11.5px;color:#a9c4da;line-height:1.4;">${escapeHtml(c.role)}</div>
+      ${c.frozen ? `<div style="margin-top:5px;"><span class="badge warn">${escapeHtml(c.freezeReason || 'FROZEN')}</span></div>` : ''}
       <div class="c-meta">
         <span>${escapeHtml(c.world)}</span>
         <span>${escapeHtml(c.metricLabel)}: <strong>${escapeHtml(c.liveMetricValue)}</strong></span>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 async function refreshAll() {
@@ -348,30 +347,46 @@ async function refreshAll() {
   cachedContracts = chain.contracts;
   renderContracts();
 
-  document.getElementById('kpi-chain-status').textContent = chain.liveRead ? `LIVE · ${chain.chainId}` : 'AWAITING LIVE NODE';
-  document.getElementById('kpi-block').textContent = chain.latestBlockNumber != null ? `#${chain.latestBlockNumber.toLocaleString()}` : 'AWAITING LIVE NODE';
-  document.getElementById('kpi-contracts').textContent = `${chain.contractsCount} / 22`;
-  document.getElementById('badge-chain-rpc').textContent = chain.liveRead ? `LIVE · ${chain.rpcSource}` : 'AWAITING LIVE NODE';
-  document.getElementById('badge-chain-rpc').className = chain.liveRead ? 'badge' : 'badge warn';
+  document.getElementById('kpi-chain-status').textContent = chain.liveRead
+    ? (chain.partialReadFailure ? `DEGRADED READ · ${chain.chainId}` : `CHAIN ${chain.chainId} REACHABLE`)
+    : 'READ FAILED (RPC UNREACHABLE)';
+  document.getElementById('kpi-block').textContent = chain.latestBlockNumber != null ? `#${chain.latestBlockNumber.toLocaleString()}` : 'READ FAILED';
+  document.getElementById('kpi-contracts').textContent = chain.liveRead ? `${chain.deployedContractsCount} / 22 VERIFIED` : 'READ FAILED';
+  document.getElementById('badge-chain-rpc').textContent = chain.liveRead
+    ? `${chain.rpcSource} · PUBLIC-MONEY FROZEN`
+    : 'RPC READ FAILED';
+  document.getElementById('badge-chain-rpc').className = chain.liveRead && !chain.partialReadFailure ? 'badge' : 'badge warn';
   document.getElementById('chain-rpc-url').textContent = chain.rpcUrl;
-  document.getElementById('chain-pmusd-addr').textContent = `${chain.pmusdAddress} (${chain.pmusdSource})`;
-  document.getElementById('chain-founder-bal').textContent = chain.founderNativePrv ? `${chain.founderNativePrv} PRV` : 'AWAITING LIVE NODE';
 
-  if (chain.dexPool && chain.dexPool.initialized) {
-    document.getElementById('kpi-dex-reserves').textContent = `${formatUnits(chain.dexPool.reservePrv, 18, 0)} PRV ↔ ${formatUnits(chain.dexPool.reservePmusd, 18, 0)} PMUSD`;
+  if (chain.pmusdStatus === 'READ_FAILED') {
+    document.getElementById('chain-pmusd-addr').textContent = 'READ FAILED (Cannot verify TokenFactory)';
+  } else if (chain.pmusdRegistered && chain.pmusdAddress) {
+    document.getElementById('chain-pmusd-addr').textContent = `${chain.pmusdAddress} (REGISTERED ON CHAIN 777111)`;
   } else {
-    document.getElementById('kpi-dex-reserves').textContent = chain.liveRead ? 'Pool Uninitialized' : 'AWAITING LIVE NODE';
+    document.getElementById('chain-pmusd-addr').textContent = `NOT REGISTERED ON CHAIN 777111 (Factory tokenCount = ${chain.factoryTokenCount ?? 0})`;
   }
 
-  // 2) Solana Coin
+  document.getElementById('chain-founder-bal').textContent = chain.founderNativePrv != null ? `${chain.founderNativePrv} PRV` : 'READ FAILED';
+
+  if (!chain.liveRead || chain.dexPool?.status === 'READ_FAILED') {
+    document.getElementById('kpi-dex-reserves').textContent = 'READ FAILED';
+  } else if (!chain.pmusdRegistered) {
+    document.getElementById('kpi-dex-reserves').textContent = 'PMUSD Not Registered · Pool Uninitialized';
+  } else if (chain.dexPool && chain.dexPool.initialized) {
+    document.getElementById('kpi-dex-reserves').textContent = `${formatUnits(chain.dexPool.reservePrv, 18, 0)} PRV ↔ ${formatUnits(chain.dexPool.reservePmusd, 18, 0)} PMUSD (FROZEN)`;
+  } else {
+    document.getElementById('kpi-dex-reserves').textContent = 'Pool Uninitialized (Not Live)';
+  }
+
+  // 2) Solana Coin (Strictly Separated from Chain 777111 — Never Show Failed Read as $0)
   const sol = await fetchLiveSolanaCoin();
-  const priceTxt = sol.priceUsd != null ? `$${Number(sol.priceUsd).toFixed(8)}` : 'AWAITING LIVE READ';
-  const fdvTxt = sol.fdvUsd != null ? `$${Number(sol.fdvUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '—';
-  const resTxt = sol.reserveUsd != null ? `$${Number(sol.reserveUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'AWAITING LIVE READ';
-  const volTxt = sol.volume24hUsd != null ? `$${Number(sol.volume24hUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '$0';
+  const priceTxt = sol.priceUsd != null ? `$${Number(sol.priceUsd).toFixed(8)}` : 'READ FAILED / UNAVAILABLE';
+  const fdvTxt = sol.fdvUsd != null ? `$${Number(sol.fdvUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'UNAVAILABLE';
+  const resTxt = sol.reserveUsd != null ? `$${Number(sol.reserveUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'READ FAILED / UNAVAILABLE';
+  const volTxt = sol.volume24hUsd != null ? `$${Number(sol.volume24hUsd).toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'READ FAILED / UNAVAILABLE';
   document.getElementById('kpi-sol-price').textContent = priceTxt;
   document.getElementById('kpi-sol-reserve').textContent = resTxt;
-  document.getElementById('badge-sol-source').textContent = sol.source;
+  document.getElementById('badge-sol-source').textContent = `${sol.source} · SEPARATE FROM 777111`;
   document.getElementById('badge-sol-source').className = sol.liveRead ? 'badge cyan' : 'badge warn';
   document.getElementById('sol-supply').textContent = sol.supplyUi || '1,000,000,000';
   document.getElementById('sol-price-fdv').textContent = `${priceTxt} · FDV ${fdvTxt}`;
@@ -437,5 +452,6 @@ document.getElementById('btn-refresh-all').addEventListener('click', refreshAll)
 
 refreshAll();
 </script>
+<script type="module" src="/js/provadia_23_living_skins_v45.mjs"></script>
 </body>
 </html>

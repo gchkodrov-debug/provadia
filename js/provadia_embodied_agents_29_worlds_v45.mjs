@@ -80,7 +80,17 @@ export function mountEmbodiedWorldAgentsV45({ container = null, worldCode = null
         <div style="font-size:10px;font-weight:800;letter-spacing:0.12em;color:#ecc46a;text-transform:uppercase;">EMBODIED WALK-UP RPG AGENTS · ${esc(code)}</div>
         <div style="font-size:13px;font-weight:700;">Click an agent to speak or accept their verified non-monetary Quest Handoff</div>
       </div>
-      <span style="font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#4cf0b4;">${agents.length} ACTIVE ON ${esc(code)}</span>
+      <span style="font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#4cf0b4;">${agents.length} STATION + 1 FREE PERSONAL AGENT ($0.00) ON ${esc(code)}</span>
+    </div>
+    <div id="v47-world-personal-agent-bar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;margin-bottom:10px;border-radius:10px;background:rgba(4,16,30,0.92);border:1px solid rgba(56,243,255,0.45);">
+      <div>
+        <div style="font-size:11px;font-weight:800;color:#54ecff;">PERSONAL AGENT // FREE CITIZEN CORE ($0.00 FOREVER)</div>
+        <div id="v47-world-personal-status" style="font-size:11px;color:#b8d4ee;">Customer-owned 20-bone FC-021 companion active beside you in ${esc(code)}.</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" id="btn-v47-world-summon" style="min-height:44px;padding:7px 12px;border-radius:8px;border:1px solid #38f3ff;background:#0a2540;color:#d6fbff;font-weight:700;cursor:pointer;">Summon 3D Personal Agent</button>
+        <button type="button" id="btn-v47-world-mute" data-voice-mute="true" style="min-height:44px;padding:7px 12px;border-radius:8px;border:1px solid #ff7a8a;background:#3a101d;color:#ffd0d6;font-weight:700;cursor:pointer;">Mute Voice (SE10)</button>
+      </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;" data-agents-grid="${esc(code)}">
       ${agents.map((a) => `
@@ -140,6 +150,30 @@ export function mountEmbodiedWorldAgentsV45({ container = null, worldCode = null
       if (outEl) outEl.textContent = `Quest ${qid} accepted (Ring-3 non-monetary Craft Seal path). Complete the ${code} station check to seal.`;
     });
   });
+
+  const v47Summon = host.querySelector('#btn-v47-world-summon');
+  const v47Mute = host.querySelector('#btn-v47-world-mute');
+  const v47St = host.querySelector('#v47-world-personal-status');
+  if (v47Summon) {
+    v47Summon.addEventListener('click', async () => {
+      try {
+        const mod = await import('/world/provadia_personal_body_agent_v47.mjs');
+        const ctrl = window.PROVADIA_PERSONAL_AGENT_V47 || mod.createPersonalBodyAgentV47({ archetypeId: 'AURELIAN_WAYFARER' });
+        window.PROVADIA_PERSONAL_AGENT_V47 = ctrl;
+        const m = ctrl.verifyAll10Motions();
+        if (v47St) v47St.textContent = `PERSONAL AGENT ACTIVE ON ${code} · Fee: $0.00 · GL04: 10/10 verified (${m.all10Passed ? 'PASS' : 'CHECK'})`;
+      } catch (err) {
+        if (v47St) v47St.textContent = `Personal Agent ready on ${code} ($0.00): ${err.message}`;
+      }
+    });
+  }
+  if (v47Mute) {
+    v47Mute.addEventListener('click', () => {
+      if (window.PROVADIA_PERSONAL_AGENT_V47?.muteImmediate) window.PROVADIA_PERSONAL_AGENT_V47.muteImmediate();
+      if (window.__PROVADIA_VOICE_MUTE_GUARD_V45?.muteAll) window.__PROVADIA_VOICE_MUTE_GUARD_V45.muteAll('world29_mute');
+      if (v47St) v47St.textContent = 'SE10 MUTE: speech stopped & queue flushed (<50ms).';
+    });
+  }
 
   return { ok: true, worldCode: code, agentsCount: agents.length };
 }

@@ -18,8 +18,21 @@
  *   - Resilient local cache fallback so offline/static browsing never 404s.
  */
 
+import { SYNTHETIC_TEST_RESIDENT_MASTER_BUILDER_BADGE } from '/js/provadia_earned_badge_v1.mjs';
+
 const LS_PASSPORT_PREFIX = 'provadia.passport.v19.';
 const DEFAULT_VPS_API = 'https://api.provadiacoin.com';
+export const SYNTHETIC_TEST_RESIDENT_ID = 'test-resident-master-builder-01';
+
+export function isSyntheticTestResidentMode() {
+  if (typeof window === 'undefined') return false;
+  try {
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get('testResident') === '1' || qs.get('citizenId') === SYNTHETIC_TEST_RESIDENT_ID) return true;
+    if (window.localStorage.getItem('provadia.citizenId.v19') === SYNTHETIC_TEST_RESIDENT_ID) return true;
+  } catch (_) {}
+  return false;
+}
 
 export function resolveApiBaseV19() {
   if (typeof window === 'undefined') return '';
@@ -39,12 +52,13 @@ export function resolveApiBaseV19() {
 }
 
 export function getActiveCitizenId() {
+  if (isSyntheticTestResidentMode()) return SYNTHETIC_TEST_RESIDENT_ID;
   if (typeof window === 'undefined') return 'citizen_guest_preview';
   try {
     const raw = window.localStorage.getItem('provadia.authSession.v12');
     if (raw) {
       const parsed = JSON.parse(raw);
-      const id = parsed?.playerId || parsed?.citizenId || parsed?.userId || parsed?.email;
+      const id = parsed?.playerId || parsed?.citizenId || parsed?.userId;
       if (id) return String(id).trim();
     }
   } catch (_) {}
@@ -52,11 +66,12 @@ export function getActiveCitizenId() {
     const saved = window.localStorage.getItem('provadia.citizenId.v19');
     if (saved) return saved;
   } catch (_) {}
-  return 'citizen_elena';
+  return SYNTHETIC_TEST_RESIDENT_ID;
 }
 
 export function getActiveCitizenDisplayName() {
-  if (typeof window === 'undefined') return 'PROVADIA Citizen';
+  if (isSyntheticTestResidentMode()) return 'Test Resident Builder 01';
+  if (typeof window === 'undefined') return 'PROVADIA Test Resident';
   try {
     const raw = window.localStorage.getItem('provadia.authSession.v12');
     if (raw) {
@@ -64,7 +79,7 @@ export function getActiveCitizenDisplayName() {
       if (parsed?.displayName || parsed?.name) return String(parsed.displayName || parsed.name).trim();
     }
   } catch (_) {}
-  return 'Elena Vance';
+  return 'Test Resident Builder 01';
 }
 
 function getAuthHeaders(citizenId) {
@@ -86,13 +101,16 @@ function getAuthHeaders(citizenId) {
 
 export function createDefaultPassport(citizenId = getActiveCitizenId()) {
   const now = new Date().toISOString();
+  const isTestBuilder = citizenId === SYNTHETIC_TEST_RESIDENT_ID;
   return {
     schemaVersion: '19.0.0-file254',
     citizenId,
     issuedFree: true,
     privateNeverSold: true,
+    containsPrivateResidentData: false,
     identity: {
-      name: getActiveCitizenDisplayName(),
+      name: isTestBuilder ? 'Test Resident Builder 01' : getActiveCitizenDisplayName(),
+      holderWallet: isTestBuilder ? SYNTHETIC_TEST_RESIDENT_MASTER_BUILDER_BADGE.claim.holderWallet : null,
       avatarId: 'AVATAR_ATLANTEAN_01',
       avatarStyle: 'Atlantean Navigator (Orichalcum & Sapphire)',
       homeId: 'WA13',
@@ -101,10 +119,15 @@ export function createDefaultPassport(citizenId = getActiveCitizenId()) {
     reputation: {
       rule: 'EARNED_NEVER_BOUGHT',
       standing: 'CITIZEN_IN_GOOD_STANDING',
-      completedQuests: 1,
-      certifications: ['WA13_SKY_SANCTUARY_FOUNDER_WELCOME'],
-      contributions: ['First-Hour Arrival at MY PROVADIA Sanctuary'],
+      completedQuests: isTestBuilder ? 3 : 1,
+      certifications: isTestBuilder
+        ? ['MASTER_BUILDER (W15 Antigravity Master Builder Citadel)', 'WA13_SKY_SANCTUARY_FOUNDER_WELCOME']
+        : ['WA13_SKY_SANCTUARY_FOUNDER_WELCOME'],
+      contributions: isTestBuilder
+        ? ['Earned Master Builder Badge (3/3 Verified Engineering Milestones · Zero Private Data)']
+        : ['First-Hour Arrival at MY PROVADIA Sanctuary'],
     },
+    earnedBadges: isTestBuilder ? [SYNTHETIC_TEST_RESIDENT_MASTER_BUILDER_BADGE] : [],
     relationships: [
       {
         agentId: 'MCR-0150',
@@ -193,8 +216,16 @@ function normalizeServerPassport(raw, citizenId) {
 
 export async function loadPassport(citizenId = getActiveCitizenId()) {
   const cid = String(citizenId || getActiveCitizenId()).trim();
-  const base = resolveApiBaseV19();
   const local = readLocalPassport(cid);
+  if (cid === SYNTHETIC_TEST_RESIDENT_ID) {
+    if (!Array.isArray(local.earnedBadges) || !local.earnedBadges.length) {
+      local.earnedBadges = [SYNTHETIC_TEST_RESIDENT_MASTER_BUILDER_BADGE];
+    }
+    local.source = 'SYNTHETIC_TEST_RESIDENT_NO_PII';
+    writeLocalPassport(local);
+    return local;
+  }
+  const base = resolveApiBaseV19();
 
   if (typeof fetch === 'function') {
     try {
@@ -460,14 +491,17 @@ export async function mintCraftReceipt(payload = {}, citizenId = getActiveCitize
 
   return {
     ok: true,
-    source: 'LOCAL_DETERMINISTIC_RECEIPT',
+    source: 'LOCAL_SIMULATION_PREVIEW_NOT_ON_CHAIN',
+    simulatedOnly: true,
+    onChainMinted: false,
     receipt: {
-      receiptId: `POC-777111-${Date.now().toString(36).toUpperCase()}`,
+      receiptId: `LOCAL-SIM-PREVIEW-${Date.now().toString(36).toUpperCase()}`,
       citizenId: cid,
       kind: body.kind,
       subject: body.subject,
-      chainId: 777111,
-      userGasUsd: 0,
+      onChainMinted: false,
+      simulatedOnly: true,
+      note: 'LOCAL SIMULATION PREVIEW ONLY — NOT MINTED OR STAMPED ON CHAIN 777111',
       stampedAtUtc: new Date().toISOString(),
     },
   };

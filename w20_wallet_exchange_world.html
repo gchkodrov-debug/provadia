@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#050b14" />
   <title>W20 · Wallet, Exchange &amp; DeFi Universe — PROVADIA 3D World</title>
   <meta name="description" content="World 20 (W20) The Divided Tide Exchange Citadel: 8 canonical walkable rooms, Gold Chain 777111 vs Cyan Solana Divided Tide Canal, deterministic AMM quote calculator, live File 174 Payment Law tester, and Sovereign Solar Gold Solnik Inside." />
@@ -21,7 +21,6 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body>
   <canvas id="worldCanvas" aria-label="W20 Wallet, Exchange and DeFi Universe — The Divided Tide 3D Citadel"></canvas>
@@ -66,13 +65,13 @@
 
     <!-- Deterministic AMM Constant Product Calculator (x * y = k, 0.25% fee, works 100% offline!) -->
     <div class="lw-card gold-border">
-      <div class="lw-kicker">DETERMINISTIC AMM SIMULATOR (x · y = k · 0.25% FEE)</div>
+      <div class="lw-kicker">LOCAL AMM SIMULATION PREVIEW ONLY (NOT AN ON-CHAIN SWAP OR MINT)</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
         <input class="lw-input" id="ammInPrv" type="number" min="1" step="10" value="100" aria-label="PRV swap input" />
-        <button type="button" class="lw-btn gold" id="btnCalcAmm">Quote PRV → PMUSD</button>
+        <button type="button" class="lw-btn gold" id="btnCalcAmm">Simulate Quote</button>
       </div>
-      <div id="ammResult" style="margin-top:6px;color:#52f0b5;font-size:11.5px;">
-        Reference Pool (100,000 PRV : 100,000 PMUSD) → 100 PRV yields <strong>99.6507 PMUSD</strong> (0.10% price impact · simulation preview only; signing requires MetaMask).
+      <div id="ammResult" style="margin-top:6px;color:#ffd06b;font-size:11.5px;">
+        LOCAL SIMULATION ONLY (NOT LIVE / NOT AN ON-CHAIN SWAP OR MINT): Hypothetical 100,000 : 100,000 curve → 100 PRV ≈ <strong>99.6507</strong> counter-units. Actual Chain 777111 PMUSD/pool status is checked separately; public-money DEX &amp; bridge remain <strong>FROZEN</strong>.
       </div>
     </div>
 
@@ -249,14 +248,14 @@
       if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
     });
 
-    // Exact deterministic AMM formula
+    // Exact deterministic AMM formula (strictly labeled as local simulation)
     document.getElementById('btnCalcAmm').addEventListener('click', () => {
       const dx = Math.max(0.01, Number(document.getElementById('ammInPrv').value) || 100);
       const rx = 100000, ry = 100000;
       const dxAfterFee = dx * 0.9975;
       const dy = (ry * dxAfterFee) / (rx + dxAfterFee);
       const impact = ((dx / (rx + dx)) * 100).toFixed(3);
-      document.getElementById('ammResult').innerHTML = `Deterministic Quote (0.25% fee): <strong>${dx.toFixed(2)} PRV → ${dy.toFixed(4)} PMUSD</strong> (${impact}% impact · MetaMask signature required for live execution).`;
+      document.getElementById('ammResult').innerHTML = `LOCAL SIMULATION PREVIEW ONLY (NOT AN ON-CHAIN SWAP OR MINT): <strong>${dx.toFixed(2)} PRV → ${dy.toFixed(4)}</strong> hypothetical units (${impact}% curve impact · Public-money DEX &amp; bridge remain FROZEN).`;
     });
 
     // Live File 174 Payment Law Evaluator (with instant deterministic offline fallback)
@@ -283,20 +282,23 @@
       el.innerHTML = `<strong style="color:${allowed ? '#52f0b5' : '#ffbe5c'};">${allowed ? 'PASS' : 'BLOCKED'}</strong> — ${escapeHtml(reason)}`;
     });
 
-    // Live dual-chain probe
+    // Live dual-chain probe (honors ?rpc= override, never shows failed read as 0)
     (async () => {
+      const rpcTarget = params.get('rpc') || localStorage.getItem('provadia_rpc_url') || 'https://rpc.provadiacoin.com';
       try {
-        const rpc = await fetch('https://rpc.provadiacoin.com', {
+        const rpc = await fetch(rpcTarget, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] }),
         }).then((r) => r.ok ? r.json() : null).catch(() => null);
-        document.getElementById('w20RpcState').textContent = rpc?.result ? `LIVE #${parseInt(rpc.result, 16)}` : 'AWAITING NODE';
-      } catch { document.getElementById('w20RpcState').textContent = 'OFFLINE'; }
+        document.getElementById('w20RpcState').textContent = (rpc?.result && /^0x[0-9a-fA-F]+$/.test(rpc.result))
+          ? `777111 #${parseInt(rpc.result, 16)} (FROZEN)`
+          : 'READ FAILED';
+      } catch { document.getElementById('w20RpcState').textContent = 'READ FAILED'; }
       try {
-        const sol = await fetch('https://api.provadiacoin.com/api/coin/solana').then((r) => r.ok ? r.json() : null).catch(() => null);
+        const sol = await fetch('/api/coin/solana').then((r) => r.ok ? r.json() : null).catch(() => null);
         const p = sol?.market?.priceUsd ?? sol?.priceUsd;
-        document.getElementById('w20SolState').textContent = p ? `$${Number(p).toFixed(6)} RO` : '9UE6…pump RO';
-      } catch {}
+        document.getElementById('w20SolState').textContent = p != null ? `$${Number(p).toFixed(6)} RO` : 'Solana RO (No Price)';
+      } catch { document.getElementById('w20SolState').textContent = 'READ FAILED'; }
     })();
 
     // Solnik Inside W20 + Client-Side Secret/Mnemonic Refusal Guard
@@ -324,12 +326,6 @@
       runSolnik(b.dataset.quick);
     }));
   </script>
-
-  <!-- PROVADIA v45.0.0 Shared Living Guards & Clues -->
-  <script type="module" src="/js/provadia_hydration_and_lru_guard_v45.mjs"></script>
-  <script type="module" src="/js/provadia_voice_mute_guard_v45.mjs"></script>
-  <script type="module" src="/js/provadia_chronicle_clues_v45.mjs"></script>
-  <script type="module" src="/js/provadia_hologram_screens_v45.mjs"></script>
-  <script type="module" src="/js/provadia_embodied_agents_29_worlds_v45.mjs"></script>
+<script type="module" src="/js/provadia_hydration_and_lru_guard_v45.mjs"></script>
 </body>
 </html>

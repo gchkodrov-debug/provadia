@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" href="data:," />
+  <title>PROVADIA v47.1.0-LIVE — Imperial Archipelago (30 Day-1 Walkable Islands · $0 Free Agent)</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-deep: #050c17;
+      --panel: rgba(8, 18, 34, 0.90);
+      --panel-solid: #0a1628;
+      --border: rgba(84, 236, 255, 0.34);
+      --gold: #f0c85c;
+      --cyan: #54ecff;
+      --emerald: #48f0b4;
+      --rose: #ff7a8a;
+      --text: #eaf4ff;
+      --muted: #9cb6d0;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg-deep); color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    #viewportCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; display: block;
+      touch-action: none; cursor: grab;
+    }
+    #viewportCanvas:active { cursor: grabbing; }
+
+    /* Top Civilization Header */
+    .ia-topbar {
+      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; backdrop-filter: blur(10px);
+    }
+    .ia-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ia-badge {
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(240, 200, 92, 0.16); border: 1px solid rgba(240, 200, 92, 0.55); color: var(--gold);
+      white-space: nowrap;
+    }
+    .ia-title-wrap { min-width: 0; }
+    .ia-title { font-size: 15px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ia-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ia-nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .ia-btn {
+      appearance: none; border: 1px solid rgba(84, 236, 255, 0.35); background: rgba(12, 28, 52, 0.85);
+      color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      min-height: 34px; transition: border-color 0.15s, background 0.15s;
+    }
+    .ia-btn:hover, .ia-btn:focus-visible { border-color: var(--gold); background: rgba(24, 48, 82, 0.95); outline: 2px solid var(--gold); outline-offset: 1px; }
+    .ia-btn.is-gold { border-color: rgba(240, 200, 92, 0.65); color: var(--gold); }
+    .ia-btn.is-emerald { border-color: rgba(72, 240, 180, 0.6); color: var(--emerald); }
+    .ia-btn.is-active { background: rgba(84, 236, 255, 0.22); border-color: var(--cyan); color: #fff; }
+
+    /* Right Studio Rail */
+    .ia-rail {
+      position: fixed; right: 10px; top: 74px; z-index: 20;
+      display: flex; flex-direction: column; gap: 6px; max-height: calc(100vh - 160px); overflow-y: auto;
+    }
+    .ia-rail .ia-btn { justify-content: flex-start; white-space: nowrap; }
+
+    /* Bottom Exploration & Quick Controls Bar */
+    .ia-bottombar {
+      position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 12px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; backdrop-filter: blur(10px);
+    }
+    .ia-ctrl-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .ia-select {
+      background: #0d2038; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 8px; font-size: 12px; min-height: 34px;
+    }
+
+    /* Slide-Out Drawer (Dismissible, Never Covers Entire Screen Unless Narrow Mobile) */
+    .ia-drawer {
+      position: fixed; top: 70px; right: 10px; bottom: 72px; width: min(470px, calc(100vw - 20px));
+      z-index: 35; background: var(--panel-solid); border: 1px solid var(--gold);
+      border-radius: 14px; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .ia-drawer[hidden] { display: none; }
+    .ia-drawer-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 14px; border-bottom: 1px solid var(--border); background: rgba(16, 36, 66, 0.9);
+    }
+    .ia-drawer-head h2 { margin: 0; font-size: 15px; color: var(--gold); }
+    .ia-drawer-body { padding: 14px; overflow-y: auto; flex: 1; font-size: 13px; line-height: 1.48; }
+
+    /* Cards & Grids inside Drawers */
+    .ia-card {
+      background: rgba(16, 34, 60, 0.65); border: 1px solid rgba(84, 236, 255, 0.24);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .ia-card h3 { margin: 0 0 6px; font-size: 13px; color: var(--cyan); }
+    .ia-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ia-pill {
+      display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      border: 1px solid rgba(84, 236, 255, 0.45); color: var(--cyan); background: rgba(84, 236, 255, 0.10);
+    }
+    .ia-pill.ok { border-color: rgba(72, 240, 180, 0.6); color: var(--emerald); background: rgba(72, 240, 180, 0.12); }
+    .ia-pill.sim { border-color: rgba(240, 200, 92, 0.6); color: var(--gold); background: rgba(240, 200, 92, 0.12); }
+    .ia-pill.pend { border-color: rgba(255, 122, 138, 0.6); color: var(--rose); background: rgba(255, 122, 138, 0.12); }
+
+    .ia-input, .ia-textarea {
+      width: 100%; background: #071222; color: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 9px; font-size: 12px; margin: 4px 0 8px;
+    }
+    .ia-status-toast {
+      position: fixed; left: 12px; top: 76px; z-index: 30; max-width: min(440px, calc(100vw - 24px));
+      padding: 8px 12px; border-radius: 10px; background: rgba(6, 20, 38, 0.92);
+      border: 1px solid var(--emerald); color: #eafff5; font-size: 12px;
+    }
+    .ia-status-toast[hidden] { display: none; }
+
+    /* Touch D-Pad (shown on narrow/touch screens or toggle) */
+    .ia-touch-pad {
+      position: fixed; left: 12px; bottom: 76px; z-index: 25;
+      display: grid; grid-template-columns: 44px 44px 44px; gap: 4px;
+    }
+    .ia-touch-pad[hidden] { display: none; }
+    .ia-touch-btn {
+      width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--cyan);
+      background: rgba(10, 26, 48, 0.85); color: #fff; font-size: 16px; font-weight: 700;
+      touch-action: none;
+    }
+
+    @media (max-width: 780px) {
+      .ia-topbar { padding: 5px 8px; flex-wrap: nowrap; overflow-x: auto; gap: 6px; }
+      .ia-brand { flex-shrink: 0; }
+      .ia-nav-links { flex-wrap: nowrap; flex-shrink: 0; }
+      .ia-topbar .ia-btn { white-space: nowrap; font-size: 11px; padding: 4px 8px; min-height: 30px; }
+      .ia-bottombar { padding: 5px 8px; flex-wrap: nowrap; overflow-x: auto; gap: 6px; }
+      .ia-ctrl-group { flex-wrap: nowrap; }
+      .ia-bottombar .ia-btn, .ia-bottombar .ia-select { white-space: nowrap; font-size: 11px; padding: 4px 8px; min-height: 32px; }
+      .ia-status-toast { top: 62px; left: 10px; right: 10px; font-size: 11px; padding: 6px 10px; }
+      .ia-rail {
+        top: 106px; bottom: auto; right: 8px; flex-direction: column;
+        max-height: calc(100vh - 260px);
+      }
+      .ia-rail .ia-btn { font-size: 10px; padding: 4px 7px; min-height: 30px; }
+      .ia-touch-pad { left: 10px; bottom: 64px; }
+      .ia-sub { display: none; }
+      .ia-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="viewportCanvas" aria-label="PROVADIA Imperial Archipelago interactive 3D island canvas"></canvas>
+
+  <header class="ia-topbar" role="banner">
+    <div class="ia-brand">
+      <span class="ia-badge" id="iaStagingBadge">LIVE v47.1.0 · 30 WALKABLE · $0 AGENT</span>
+      <div class="ia-title-wrap">
+        <div class="ia-title" id="iaActiveTitle">Loading Imperial Archipelago…</div>
+        <div class="ia-sub" id="iaActiveSub">Atlantis Waterfront Preserved · 30 Day-1 Walkable Islands (Waves 1–3) · Ivo v44 Exclusive in IA-30</div>
+      </div>
+    </div>
+    <nav class="ia-nav-links" aria-label="Civilization navigation">
+      <button class="ia-btn is-gold" id="btnOpenAtlas">🏝 30 Islands</button>
+      <a class="ia-btn" href="/" id="linkReturnAtlantis">🏛 Atlantis</a>
+      <a class="ia-btn" href="/my_home.html" id="linkReturnHome">🏠 My Home</a>
+      <a class="ia-btn" href="/w15_agents.html" id="linkW15Agents">🤖 W15 Agents</a>
+      <a class="ia-btn" href="/living_map.html">🗺 Living Map</a>
+      <a class="ia-btn" href="/computer/">💻 Computer</a>
+      <button class="ia-btn is-emerald" id="btnUnstuck" title="Safe recovery to arrival plaza (U)">🛟 Unstuck</button>
+    </nav>
+  </header>
+
+  <div class="ia-status-toast" id="iaToast" role="status" aria-live="polite" hidden></div>
+
+  <aside class="ia-rail" aria-label="Island studios and management">
+    <button class="ia-btn is-gold" data-drawer="acquisition" id="btnDrawerAcquisition">🪧 Island Dossier</button>
+    <button class="ia-btn is-emerald" data-drawer="furnish" id="btnDrawerFurnish">🪑 Furnish Studio</button>
+    <button class="ia-btn" data-drawer="ads" id="btnDrawerAds">📡 Holo Ads (7)</button>
+    <button class="ia-btn" data-drawer="owner" id="btnDrawerOwner">🏛 Owner Panel</button>
+    <button class="ia-btn" data-drawer="commercial" id="btnDrawerCommercial">💎 Purchase/Resale Sim</button>
+    <button class="ia-btn" data-drawer="support" id="btnDrawerSupport">🎫 Support Order</button>
+    <button class="ia-btn" data-drawer="ai" id="btnDrawerAI">🤖 AI &amp; Solnik</button>
+    <button class="ia-btn" data-drawer="infra" id="btnDrawerInfra">🔗 30-Service Infra</button>
+  </aside>
+
+  <div class="ia-touch-pad" id="iaTouchPad" aria-label="Touch movement controls" hidden>
+    <span></span>
+    <button class="ia-touch-btn" data-touch="fwd" aria-label="Move forward">▲</button>
+    <span></span>
+    <button class="ia-touch-btn" data-touch="left" aria-label="Strafe left">◀</button>
+    <button class="ia-touch-btn" data-touch="back" aria-label="Move backward">▼</button>
+    <button class="ia-touch-btn" data-touch="right" aria-label="Strafe right">▶</button>
+  </div>
+
+  <footer class="ia-bottombar" role="contentinfo">
+    <div class="ia-ctrl-group">
+      <button class="ia-btn" id="btnViewToggle" title="Toggle 1st/3rd person (V)">👁 3rd Person</button>
+      <button class="ia-btn is-emerald" id="btnEnterResidence">🏠 Enter Residence</button>
+      <button class="ia-btn" id="btnEnterCommercial">🏬 Commercial Hall</button>
+      <button class="ia-btn" id="btnEnterCivic">🏛 Civic Landmark</button>
+      <button class="ia-btn" id="btnExitPlaza">🚶 Plaza</button>
+      <button class="ia-btn" id="btnToggleDoor">🚪 Toggle Door</button>
+      <button class="ia-btn" id="btnSitNearest">💺 Sit/Stand</button>
+    </div>
+    <div class="ia-ctrl-group">
+      <select class="ia-select" id="selTimeOfDay" aria-label="Time of Day">
+        <option value="SUNRISE">🌅 Sunrise</option>
+        <option value="DAYLIGHT">☀️ Daylight</option>
+        <option value="SUNSET" selected>🌇 Sunset</option>
+        <option value="NIGHT">🌙 Night</option>
+      </select>
+      <select class="ia-select" id="selQuality" aria-label="Visual Quality Tier">
+        <option value="ULTRA_8K">8K Ultra</option>
+        <option value="PREMIUM_4K" selected>4K Premium</option>
+        <option value="STANDARD_1080P">1080p Standard</option>
+        <option value="LOW_HARDWARE">Low-HW (Full City)</option>
+      </select>
+      <button class="ia-btn" id="btnSoundToggle" aria-pressed="false">🔇 Sound Off</button>
+      <button class="ia-btn" id="btnReducedMotion" aria-pressed="false">✨ Motion On</button>
+      <button class="ia-btn" id="btnTouchToggle">🕹 Touch Pad</button>
+    </div>
+  </footer>
+
+  <section class="ia-drawer" id="iaDrawer" aria-label="Active island drawer" hidden>
+    <div class="ia-drawer-head">
+      <h2 id="iaDrawerTitle">Drawer</h2>
+      <button class="ia-btn" id="btnCloseDrawer" aria-label="Close drawer">✕ Close</button>
+    </div>
+    <div class="ia-drawer-body" id="iaDrawerBody"></div>
+  </section>
+
+  <script type="module" src="/archipelago/js/provadia_archipelago_app_v33.mjs"></script>
+</body>
+</html>

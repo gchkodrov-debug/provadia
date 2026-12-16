@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#050b14" />
   <title>W21 · Blockchain Nervous System &amp; Sovereign Ledger Hall — PROVADIA 3D World</title>
   <meta name="description" content="World 21 (W21) Living 3D Blockchain Nervous System: Monumental Entrance Portal, 22 clickable Chain 777111 Contract Monoliths, Dual-World Astral Orrery separating Chain 777111 from Solana Mainnet, live Proof-of-Craft, and offline-first Solnik Inside." />
@@ -21,7 +21,6 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body>
   <canvas id="worldCanvas" aria-label="W21 Blockchain Nervous System — Sovereign Ledger Hall 3D World"></canvas>
@@ -95,8 +94,6 @@
     <div class="lw-kicker" style="margin-top:4px;">22 SEALED CHAIN 777111 MONOLITHS</div>
     <div class="lw-station-list" id="w21MonolithList"></div>
 
-    <div id="provadia-23-living-skins-host" data-provadia-23-skins-host data-screen="w21" style="margin-top:8px;"></div>
-
     <div class="lw-card">
       <div class="lw-kicker">LIVE RSS NEWS &amp; 1-OF-1 LIVING COIN NFT</div>
       <div id="w21NewsBox" style="margin-top:4px;color:#b8d4f0;">Loading live public RSS feed…</div>
@@ -149,46 +146,64 @@
     <button type="button" class="lw-chip" data-tod="NIGHT">Night</button>
   </nav>
 
-  <script type="module" src="/js/provadia_23_living_skins_v45.mjs"></script>
   <script type="module">
     import { createLivingWorld3D, askWorldSolnik, escapeHtml } from '/world/provadia_living_world_shell_v29.mjs';
     import { HONEST_OFFLINE_LABEL } from '/js/solnik_offline_mind_v26.mjs';
-    import { CONTRACTS_22_CATALOG } from '/js/provadia_blockchain_core_v18.mjs';
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('cinema') === '1') document.body.classList.add('cinema-mode');
     document.getElementById('w21SolnikFace').textContent = HONEST_OFFLINE_LABEL;
 
-    const CANONICAL_22_CONTRACTS = CONTRACTS_22_CATALOG.map((c) => ({
-      id: `C${String(c.index).padStart(2, '0')}`,
-      shortLabel: `${String(c.index).padStart(2, '0')} ${c.label.split(' ')[0]}`,
-      title: `${c.key} — ${c.label}`,
-      phase: c.phase,
-      addr: c.address,
-      status: c.key === 'ProvadiaSolanaBridgeAndCrossChain' ? 'HOLD' : 'LIVE',
-    }));
+    const CANONICAL_22_CONTRACTS = [
+      { id: 'C01', shortLabel: '01 NativeCoin', title: 'ProvadiaNativeCoin (PRV)', phase: 'Phase 1 · Spine', addr: '0x5FbDB2315678afecb367f032d93F642f64180aa3', status: 'VERIFYING' },
+      { id: 'C02', shortLabel: '02 Governance', title: 'ProvadiaChainGovernance', phase: 'Phase 1 · Spine', addr: '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512', status: 'VERIFYING' },
+      { id: 'C03', shortLabel: '03 DePIN', title: 'ProvadiaDePINRegistry', phase: 'Phase 1 · Spine', addr: '0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0', status: 'VERIFYING' },
+      { id: 'C04', shortLabel: '04 OracleHub', title: 'ProvadiaOracleHub', phase: 'Phase 2 · Senses', addr: '0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9', status: 'VERIFYING' },
+      { id: 'C05', shortLabel: '05 EventTrans', title: 'ProvadiaEventTransport', phase: 'Phase 2 · Senses', addr: '0x5FC8d32690cc91D4c39d9d3abcBD16989F875707', status: 'VERIFYING' },
+      { id: 'C06', shortLabel: '06 Narrative', title: 'ProvadiaNarrativeBus', phase: 'Phase 2 · Senses', addr: '0x0165878A594ca255338adfa4d48449f69242Eb8F', status: 'VERIFYING' },
+      { id: 'C07', shortLabel: '07 VRF', title: 'ProvadiaVerifiableRandomness', phase: 'Phase 2 · Senses', addr: '0xa513E6E4b8f2a923D98304ec87F64353C4D5C853', status: 'VERIFYING' },
+      { id: 'C08', shortLabel: '08 Keepers', title: 'ProvadiaAutomationKeepers', phase: 'Phase 2 · Senses', addr: '0x2279B7A0a67DB372996a5FaB50D91eAA73d2eBe6', status: 'VERIFYING' },
+      { id: 'C09', shortLabel: '09 Notary', title: 'ProvadiaProvenanceAndNotary', phase: 'Phase 3 · Memory', addr: '0x8A791620dd6260079BF849Dc5567aDC3F2FdC318', status: 'VERIFYING' },
+      { id: 'C10', shortLabel: '10 Escrow', title: 'ProvadiaChamberEscrow', phase: 'Phase 4 · Hands', addr: '0x610178dA211FEF7D417bC0e6FeD39F05609AD788', status: 'FROZEN', frozen: true },
+      { id: 'C11', shortLabel: '11 AtomicSwap', title: 'ProvadiaAtomicSwap', phase: 'Phase 4 · Hands', addr: '0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e', status: 'FROZEN', frozen: true },
+      { id: 'C12', shortLabel: '12 Commerce', title: 'ProvadiaMerchantCommerce', phase: 'Phase 4 · Hands', addr: '0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0', status: 'FROZEN', frozen: true },
+      { id: 'C13', shortLabel: '13 Streams', title: 'ProvadiaStreamingSubscriptions', phase: 'Phase 4 · Hands', addr: '0x0DCd1Bf9A1b36cE34237eEaFef220932846BCD82', status: 'FROZEN', frozen: true },
+      { id: 'C14', shortLabel: '14 TokenFactory', title: 'ProvadiaTokenFactory', phase: 'Phase 4 · Hands', addr: '0x9A676e781A523b5d0C0e43731313A708CB607508', status: 'PMUSD CHECK' },
+      { id: 'C15', shortLabel: '15 ConstantDEX', title: 'ProvadiaConstantProductDEX', phase: 'Phase 4 · Hands', addr: '0x0B306BF915C4d645ff596e518fAf3F9669b97016', status: 'FROZEN', frozen: true },
+      { id: 'C16', shortLabel: '16 StakingFee', title: 'ProvadiaStakingAndFeeAbstraction', phase: 'Phase 4 · Hands', addr: '0x959922bE3CAee4b8Cd9a407cc3ac1C251C2007B1', status: 'FROZEN', frozen: true },
+      { id: 'C17', shortLabel: '17 Identity', title: 'ProvadiaIdentityAndNameService', phase: 'Phase 5 · Identity', addr: '0x3Aa5ebB10DC797CAC828524e59A333d0A371443c', status: 'VERIFYING' },
+      { id: 'C18', shortLabel: '18 Deeds', title: 'ProvadiaPropertyAndProductDeeds', phase: 'Phase 5 · Identity', addr: '0xc6e7DF5E7b4f2A278906862b61205850344D4e7d', status: 'VERIFYING' },
+      { id: 'C19', shortLabel: '19 ScamAudit', title: 'ProvadiaScamAndAuditRegistry', phase: 'Phase 6 · Immune', addr: '0x59b670e9fA9D0A427751Af201D676719a970857b', status: 'VERIFYING' },
+      { id: 'C20', shortLabel: '20 Vault', title: 'ProvadiaVaultOfEternity', phase: 'Phase 6 · Immune', addr: '0x4ed7c70F96B99c776995fB64377f0d4aB3B0e1C1', status: 'FROZEN', frozen: true },
+      { id: 'C21', shortLabel: '21 BridgeFreeze', title: 'ProvadiaSolanaBridgeAndCrossChain', phase: 'Phase 6 · Immune', addr: '0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44', status: 'FROZEN', frozen: true },
+      { id: 'C22', shortLabel: '22 VoiceMind', title: 'ProvadiaVoiceTrinityAndMind', phase: 'Phase 6 · Immune', addr: '0xa85233C63b9Ee964Add6F2cffe00Fd84eb32338f', status: 'VERIFYING' },
+    ];
 
     function inspectMonolith(st) {
       const body = document.getElementById('w21InspectorBody');
+      const isHoldOrFrozen = st.frozen || st.status === 'FROZEN' || st.status === 'READ FAILED';
       body.innerHTML = `
-        <strong>${escapeHtml(st.title)}</strong> <span class="lw-badge ${st.status === 'HOLD' ? 'hold' : ''}">${escapeHtml(st.status)}</span><br/>
+        <strong>${escapeHtml(st.title)}</strong> <span class="lw-badge ${isHoldOrFrozen ? 'hold' : ''}">${escapeHtml(st.status)}</span><br/>
         <span style="color:#9eb9d4;">${escapeHtml(st.phase)}</span><br/>
         <code style="font-size:10.5px;color:#54ecff;word-break:break-all;">${escapeHtml(st.addr)}</code><br/>
-        <span style="color:#dceeff;">Sealed on Chain 777111 (Owner: 0x5933…9796 · Zero server private keys).${st.status === 'HOLD' ? ' Unaudited cross-chain bridge honestly frozen pending external audit.' : ''}</span>
+        <span style="color:#dceeff;">Chain 777111 (separate from Solana Mainnet). ${st.frozen ? 'Strictly FROZEN (bridge &amp; public-money activity paused).' : (st.note || 'On-chain bytecode verified.')}</span>
       `;
       document.querySelectorAll('.lw-station-btn').forEach((b) => b.classList.toggle('is-selected', b.dataset.cid === st.id));
     }
 
     const listEl = document.getElementById('w21MonolithList');
-    listEl.innerHTML = CANONICAL_22_CONTRACTS.map((c) => `
-      <button type="button" class="lw-station-btn" data-cid="${c.id}">
-        <span><strong>${escapeHtml(c.shortLabel)}</strong> · ${escapeHtml(c.phase.split('·')[1] || '')}</span>
-        <span class="lw-badge ${c.status === 'HOLD' ? 'hold' : ''}">${c.status}</span>
-      </button>
-    `).join('');
-    listEl.querySelectorAll('.lw-station-btn').forEach((btn, idx) => {
-      btn.addEventListener('click', () => inspectMonolith(CANONICAL_22_CONTRACTS[idx]));
-    });
+    function renderMonolithButtons() {
+      listEl.innerHTML = CANONICAL_22_CONTRACTS.map((c) => `
+        <button type="button" class="lw-station-btn" data-cid="${c.id}">
+          <span><strong>${escapeHtml(c.shortLabel)}</strong> · ${escapeHtml(c.phase.split('·')[1] || '')}</span>
+          <span class="lw-badge ${(c.frozen || c.status === 'FROZEN' || c.status === 'READ FAILED') ? 'hold' : ''}">${escapeHtml(c.status)}</span>
+        </button>
+      `).join('');
+      listEl.querySelectorAll('.lw-station-btn').forEach((btn, idx) => {
+        btn.addEventListener('click', () => inspectMonolith(CANONICAL_22_CONTRACTS[idx]));
+      });
+    }
+    renderMonolithButtons();
 
     // Build bespoke W21 3D Dual-World Astral Orrery + 22 Contract Monoliths
     const world = createLivingWorld3D({
@@ -258,32 +273,59 @@
       if (window.innerWidth >= 1024) dS.classList.toggle('is-hidden');
     });
 
-    // Live non-custodial data hydration
+    // Live non-custodial data hydration (verifies bytecode & PMUSD registration on-chain; never shows failed read as 0)
     async function hydrateW21() {
+      const rpcTarget = params.get('rpc') || localStorage.getItem('provadia_rpc_url') || 'https://rpc.provadiacoin.com';
       try {
-        const rpc = await fetch('https://rpc.provadiacoin.com', {
+        const rpcReq = (method, p = []) => fetch(rpcTarget, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] }),
-        }).then((r) => r.ok ? r.json() : null).catch(() => null);
-        document.getElementById('w21Block').textContent = rpc?.result ? `#${parseInt(rpc.result, 16)}` : 'AWAITING RPC';
-      } catch { document.getElementById('w21Block').textContent = 'OFFLINE'; }
+          body: JSON.stringify({ jsonrpc: '2.0', id: Date.now() + Math.random(), method, params: p }),
+        }).then((r) => r.ok ? r.json() : null);
+
+        const [blk, facCount, ...codes] = await Promise.all([
+          rpcReq('eth_blockNumber'),
+          rpcReq('eth_call', [{ to: '0x9A676e781A523b5d0C0e43731313A708CB607508', data: '0x9f181b5e' }, 'latest']),
+          ...CANONICAL_22_CONTRACTS.map((c) => rpcReq('eth_getCode', [c.addr, 'latest'])),
+        ]);
+
+        if (!blk?.result || !/^0x[0-9a-fA-F]+$/.test(blk.result)) throw new Error('READ_FAILED');
+        document.getElementById('w21Block').textContent = `#${parseInt(blk.result, 16)}`;
+
+        const tokCount = (facCount?.result && /^0x[0-9a-fA-F]{64,}$/.test(facCount.result))
+          ? Number(BigInt('0x' + facCount.result.slice(2, 66)))
+          : null;
+
+        let verifiedCount = 0;
+        CANONICAL_22_CONTRACTS.forEach((c, idx) => {
+          const codeHex = codes[idx]?.result;
+          const hasCode = typeof codeHex === 'string' && /^0x[0-9a-fA-F]+$/.test(codeHex) && codeHex.length > 2;
+          if (hasCode) verifiedCount += 1;
+          if (c.frozen) {
+            c.status = hasCode ? 'FROZEN' : 'READ FAILED';
+          } else if (c.id === 'C14') {
+            c.status = !hasCode ? 'READ FAILED' : (tokCount === 0 ? '0 TOKENS (NO PMUSD)' : (tokCount === null ? 'READ FAILED' : `${tokCount} TOKENS`));
+            c.note = tokCount === 0 ? 'PMUSD is NOT registered on Chain 777111 (tokenCount = 0).' : 'TokenFactory bytecode verified.';
+          } else {
+            c.status = hasCode ? 'BYTECODE OK' : 'READ FAILED';
+          }
+        });
+        document.getElementById('w21ContractsCount').textContent = `${verifiedCount} / 22 VERIFIED`;
+        renderMonolithButtons();
+      } catch {
+        document.getElementById('w21Block').textContent = 'READ FAILED';
+        document.getElementById('w21ContractsCount').textContent = 'READ FAILED';
+        CANONICAL_22_CONTRACTS.forEach((c) => { c.status = c.frozen ? 'FROZEN' : 'READ FAILED'; });
+        renderMonolithButtons();
+      }
 
       try {
-        const [sol, sm, news] = await Promise.all([
-          fetch('https://api.provadiacoin.com/api/coin/solana').then((r) => r.ok ? r.json() : null).catch(() => null),
-          fetch('https://api.provadiacoin.com/api/saltmint/status').then((r) => r.ok ? r.json() : null).catch(() => null),
-          fetch('https://api.provadiacoin.com/api/blockchain/news').then((r) => r.ok ? r.json() : null).catch(() => null),
-        ]);
+        const sol = await fetch('/api/coin/solana').then((r) => r.ok ? r.json() : null).catch(() => null);
         const priceUsd = sol?.market?.priceUsd ?? sol?.priceUsd;
-        document.getElementById('w21SolPrice').textContent = priceUsd ? `$${Number(priceUsd).toFixed(6)}` : 'Read-Only Live';
-        if (sm?.receiptsCount != null) {
-          document.getElementById('w21CraftStatus').textContent = `${sm.receiptsCount} Receipts · $0 Gas`;
-        }
-        const items = Array.isArray(news?.items) ? news.items.slice(0, 3) : [];
-        document.getElementById('w21NewsBox').innerHTML = items.length
-          ? items.map((it) => `• <a href="${escapeHtml(it.link || '#')}" target="_blank" rel="noopener" style="color:#54ecff;">${escapeHtml(it.title || 'Live Blockchain Update')}</a>`).join('<br/>')
-          : '1-of-1 Living Coin NFT: <code>7vDNNu…AuFVV</code> (Solana Mainnet, Read-Only).';
-      } catch {}
+        document.getElementById('w21SolPrice').textContent = priceUsd != null ? `$${Number(priceUsd).toFixed(6)} RO` : 'Solana RO (No Feed)';
+        document.getElementById('w21NewsBox').innerHTML = '1-of-1 Living Coin NFT: <code>7vDNNu…AuFVV</code> (Solana Mainnet, Read-Only · Strictly Separate from Chain 777111).';
+      } catch {
+        document.getElementById('w21SolPrice').textContent = 'READ FAILED';
+      }
     }
     document.getElementById('btnRefreshW21').addEventListener('click', hydrateW21);
     hydrateW21();
@@ -326,12 +368,7 @@
       runSolnik(b.dataset.quick);
     }));
   </script>
-
-  <!-- PROVADIA v45.0.0 Shared Living Guards & Clues -->
-  <script type="module" src="/js/provadia_hydration_and_lru_guard_v45.mjs"></script>
-  <script type="module" src="/js/provadia_voice_mute_guard_v45.mjs"></script>
-  <script type="module" src="/js/provadia_chronicle_clues_v45.mjs"></script>
-  <script type="module" src="/js/provadia_hologram_screens_v45.mjs"></script>
-  <script type="module" src="/js/provadia_embodied_agents_29_worlds_v45.mjs"></script>
+<script type="module" src="/js/provadia_23_living_skins_v45.mjs"></script>
+<script type="module" src="/js/provadia_hydration_and_lru_guard_v45.mjs"></script>
 </body>
 </html>

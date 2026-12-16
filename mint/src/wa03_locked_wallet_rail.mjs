@@ -111,13 +111,16 @@ function padAddr(addr) {
 }
 
 function formatUnits18(hexVal) {
+  if (typeof hexVal !== 'string' || !/^0x[0-9a-fA-F]+$/.test(hexVal)) {
+    return 'READ FAILED';
+  }
   try {
-    const raw = BigInt(hexVal || '0x0');
+    const raw = BigInt(hexVal);
     const whole = raw / 1000000000000000000n;
     const frac = (raw % 1000000000000000000n).toString().padStart(18, '0').slice(0, 4);
     return `${whole.toLocaleString()}.${frac}`;
   } catch (_) {
-    return '0.0000';
+    return 'READ FAILED';
   }
 }
 
@@ -307,84 +310,44 @@ export function createLockedWalletRail(options = {}) {
     return { ok: false, data: null };
   }
 
-  // UNLOCKED LIVE NONCUSTODIAL PURCHASE RAIL (File 285):
-  // PROVADIA only (Chain 777111 PRV / Solana PROVADIA / House Rehearsal Test Wallet). Zero Stripe/PayPal/card.
   async function attemptPurchase(payload = {}) {
-    const railUpper = String(payload.rail || (payload.testWalletRehearsal ? 'HOUSE_REHEARSAL_TEST_WALLET' : (state.solana.connected ? 'SOLANA_MAINNET_PROVADIA' : 'CHAIN_777111_PRV'))).toUpperCase();
-    if (/STRIPE|PAYPAL|CARD|CREDIT|CHECKOUT/i.test(railUpper)) {
+    if (!payload.testWalletRehearsal) {
+      state.blockedAttemptCount += 1;
+      state.lastBlockedAttemptUtc = new Date().toISOString();
+      emit();
       return {
         ok: false,
-        status: 400,
-        code: 'FORBIDDEN_PAYMENT_RAIL',
-        purchaseEnabled: true,
-        message: 'WA03 accepts noncustodial PROVADIA wallets only — zero Stripe, PayPal, or card rails.',
+        status: 423,
+        code: 'PUBLIC_MONEY_FROZEN',
+        purchaseEnabled: false,
+        hardLockActive: true,
+        txFired: false,
+        liveMinted: false,
+        message: 'PUBLIC-MONEY ACTIVITY FROZEN: Live settlement and minting are strictly frozen. Zero transactions or charges executed.',
       };
     }
-
-    const walletAddress = payload.walletAddress
-      || state.evm.address
-      || state.solana.publicKey
-      || (payload.testWalletRehearsal ? '0x70997970C51812dc3A010C7d01b50e0d17dc79C8' : '');
-    const reqBody = {
-      citizenId: payload.citizenId || options.citizenId || 'citizen_mint_creator',
-      walletAddress,
-      rail: railUpper,
-      paymentRail: railUpper,
-      signedTxHash: payload.signedTxHash || payload.txHash || (payload.testWalletRehearsal ? `0x${Date.now().toString(16).padStart(64, 'a')}` : ''),
-      testWalletRehearsal: Boolean(payload.testWalletRehearsal || railUpper === 'HOUSE_REHEARSAL_TEST_WALLET'),
-      rehearsalMode: Boolean(payload.testWalletRehearsal || railUpper === 'HOUSE_REHEARSAL_TEST_WALLET'),
-      completionOnlyAccepted: true,
-      tosAccepted: true,
-      covenantAccepted: true,
-      stage: 8,
-      coinName: payload.coinName || options.coinName || 'Solnitsata Salt Crown',
-      symbol: payload.symbol || options.symbol || 'SALT',
-      totalSupply: String(payload.totalSupply || options.totalSupply || '10000000'),
-      markText: payload.markText || payload.inscription || options.markText || 'CRAFT BEFORE GOLD · 4600 BCE',
-      inscription: payload.inscription || payload.markText || options.markText || 'CRAFT BEFORE GOLD · 4600 BCE',
-      metalFinish: payload.metalFinish || 'FORGED_GOLD',
-      deliverToHomeHub: true,
-      requestedAtUtc: new Date().toISOString(),
+    const simReceipt = {
+      ok: true,
+      receiptId: `SIM-PREVIEW-${Date.now().toString(36).toUpperCase()}`,
+      rehearsalMode: true,
+      simulatedOnly: true,
+      liveMinted: false,
+      watermark: 'SIMULATION PREVIEW — NOT LIVE MINTED',
     };
-
-    let serverReceipt = null;
-    const candidates = apiBase
-      ? [`${apiBase}/api/mint/purchase`, '/api/mint/purchase']
-      : ['/api/mint/purchase', 'https://api.provadiacoin.com/api/mint/purchase'];
-    for (const url of candidates) {
-      try {
-        const r = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(reqBody),
-        });
-        const j = await r.json().catch(() => ({}));
-        serverReceipt = { httpStatus: r.status, body: j };
-        if (r.ok) {
-          state.txFiredCount += 1;
-          state.lastPurchaseReceipt = j;
-        }
-        break;
-      } catch (_) {}
-    }
-
-    state.lastServerLockCheck = serverReceipt;
+    state.lastPurchaseReceipt = simReceipt;
     emit();
-
-    const body = serverReceipt?.body || {};
     return {
-      ok: Boolean(serverReceipt && serverReceipt.httpStatus >= 200 && serverReceipt.httpStatus < 300 && body.ok !== false),
-      status: serverReceipt?.httpStatus || 503,
-      purchaseEnabled: true,
-      hardLockActive: false,
-      txFired: Boolean(serverReceipt && serverReceipt.httpStatus >= 200 && serverReceipt.httpStatus < 300),
-      priceOnFace: PRICE_ON_FACE.headline,
-      responseTimeNotice: WA03_RESPONSE_TIME_NOTICE,
-      receipt: body,
-      birthRecord: body.birthRecord || null,
-      homeCoin: body.homeCoin || null,
-      serverReceipt,
-      message: body.message || (serverReceipt?.httpStatus === 200 ? 'WA03 Birth Record minted and dispatched to Home Hub Pedestal.' : 'Provide a signed Chain 777111 PRV / Solana PROVADIA tx hash or run House Test-Wallet Rehearsal.'),
+      ok: true,
+      status: 200,
+      purchaseEnabled: false,
+      hardLockActive: true,
+      txFired: false,
+      simulatedOnly: true,
+      verifiedOnChainMint: false,
+      liveMinted: false,
+      receipt: simReceipt,
+      birthRecord: simReceipt,
+      message: 'LOCAL SIMULATION PREVIEW ONLY — NOT A LIVE MINT OR TRANSACTION.',
     };
   }
 
@@ -598,54 +561,41 @@ export function mountLockedWalletRail(container, options = {}) {
   host.setAttribute('data-chassis-mount', WA03_WALLET_RAIL_CONTRACT.chassisMount);
 
   function render(snap) {
-    host.setAttribute('data-purchase-enabled', 'true');
+    host.setAttribute('data-purchase-enabled', 'false');
     host.innerHTML = `
-      <div class="wa03-die-cage" data-purchase-enabled="true" data-hard-lock="UNLOCKED_FILE_285" data-notice-date="${WA03_DATED_NOTICE_DATE}">
+      <div class="wa03-die-cage" data-purchase-enabled="false" data-hard-lock="PUBLIC_MONEY_FROZEN" data-notice-date="${WA03_DATED_NOTICE_DATE}">
         <div class="wa03-die-head">
-          <h3 class="wa03-die-title">Lower-Die Hinged Brass Purchase Cage · PROVADIA-Only Wallet</h3>
-          <span class="wa03-lock-seal" style="border-color:#4cf0b4;color:#4cf0b4;background:rgba(76,240,180,0.14);">BRASS CAGE UNLOCKED · LIVE (2026-12-13)</span>
+          <h3 class="wa03-die-title">Lower-Die Hinged Brass Purchase Cage · Public-Money Frozen</h3>
+          <span class="wa03-lock-seal">PUBLIC-MONEY FROZEN · SIMULATION ONLY</span>
         </div>
 
         <div class="wa03-price-face">
           <div class="wa03-price-main">${escapeHtml(PRICE_ON_FACE.headline)}</div>
           <div class="wa03-price-sub">${escapeHtml(PRICE_ON_FACE.subline)}</div>
-          <div class="wa03-rail-fence">${escapeHtml(PRICE_ON_FACE.railPolicy)} · Notice Dated ${WA03_DATED_NOTICE_DATE}</div>
-        </div>
-
-        <div class="wa03-gates-grid" aria-label="Three Cleared Release Gates">
-          ${HARD_LOCK_GATES.map((g) => `
-            <div class="wa03-gate-card" style="border-color:rgba(76,240,180,0.42);">
-              <strong>${escapeHtml(g.label)}</strong>
-              <span class="wa03-gate-status" style="color:#4cf0b4;">${escapeHtml(g.status)}</span>
-            </div>
-          `).join('')}
+          <div class="wa03-rail-fence">PUBLIC-MONEY SETTLEMENT FROZEN · REHEARSAL IS SIMULATION ONLY (NEVER A LIVE MINT)</div>
         </div>
 
         <div class="wa03-wallets-row">
           <div class="wa03-wallet-slot">
-            <strong style="color:#e8c374;">Chain 777111 (PRV · Noncustodial EIP-1193)</strong><br />
+            <strong style="color:#e8c374;">Chain 777111 (PRV · Read-Only Inspection)</strong><br />
             <span>Seat: <code>${escapeHtml(snap.evm.address ? shortAddr(snap.evm.address, 8, 6) : 'Connect MetaMask / EIP-1193')}</code></span><br />
-            <span>Native PRV: <strong>${escapeHtml(snap.evm.nativePrv || 'Ready')}</strong></span>
+            <span>Native PRV: <strong>${escapeHtml(snap.evm.nativePrv || 'Not queried')}</strong></span>
           </div>
           <div class="wa03-wallet-slot">
-            <strong style="color:#e8c374;">Solana PROVADIA (Token-2022 Noncustodial)</strong><br />
+            <strong style="color:#e8c374;">Solana PROVADIA (Separate Read-Only Network)</strong><br />
             <span>Mint: <code>${escapeHtml(WA03_WALLET_RAIL_CONTRACT.solanaProvadia.mint)}</code></span><br />
             <span>Phantom: <code>${escapeHtml(snap.solana.publicKey ? shortAddr(snap.solana.publicKey, 6, 6) : 'Connect Phantom')}</code> · Spot: <strong>${snap.solana.livePriceUsd != null ? `$${Number(snap.solana.livePriceUsd).toFixed(8)}` : escapeHtml(snap.solana.feedSource)}</strong></span>
           </div>
         </div>
 
-        <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <input type="text" data-wa03-txhash placeholder="Optional signed Chain 777111 / Solana PROVADIA tx hash (0x... or base58)" style="flex:1;min-width:220px;background:#070605;border:1px solid rgba(201,152,70,0.45);color:#f3e6cc;border-radius:6px;padding:7px 10px;font-size:11px;font-family:Consolas,monospace;" />
-        </div>
-
         <div class="wa03-die-actions">
-          <button type="button" class="wa03-btn" data-wa03-action="connect-evm">Connect EVM 777111</button>
-          <button type="button" class="wa03-btn" data-wa03-action="connect-sol">Connect Phantom</button>
-          <button type="button" class="wa03-btn" data-wa03-action="purchase-live" data-purchase-enabled="true" style="background:linear-gradient(135deg,#c99846,#8c6122);color:#090807;">Strike &amp; Settle ($196 IN PROVADIA)</button>
-          <button type="button" class="wa03-btn" data-wa03-action="purchase-rehearsal" data-purchase-enabled="true">House Test-Wallet Rehearsal</button>
+          <button type="button" class="wa03-btn" data-wa03-action="connect-evm">Connect EVM 777111 (Read-Only)</button>
+          <button type="button" class="wa03-btn" data-wa03-action="connect-sol">Connect Phantom (Read-Only)</button>
+          <button type="button" class="wa03-btn wa03-btn-locked" data-wa03-action="purchase-live" data-purchase-enabled="false" disabled>Settlement Frozen (Public-Money Paused)</button>
+          <button type="button" class="wa03-btn" data-wa03-action="purchase-rehearsal" data-purchase-enabled="false">Run Local Simulation Preview (Not a Mint)</button>
         </div>
 
-        <pre class="wa03-die-log" data-wa03-log>${escapeHtml(snap.lastPurchaseReceipt ? `SETTLED LIVE: ${snap.lastPurchaseReceipt.receiptId || snap.lastPurchaseReceipt.coinId} · Birth Record issued & sent to Home Hub Pedestal.` : 'Brass Cage UNLOCKED (data-purchase-enabled="true" · 2026-12-13). Noncustodial PROVADIA-only wallet rail active. Zero Stripe, zero PayPal, zero card rail. We respond within 24 to 48 hours.')}</pre>
+        <pre class="wa03-die-log" data-wa03-log>${escapeHtml(snap.lastPurchaseReceipt ? `SIMULATION PREVIEW ONLY (NOT A LIVE MINT): ${snap.lastPurchaseReceipt.receiptId}` : 'Public-money activity is strictly FROZEN. Simulation previews never mint on-chain and never charge.')}</pre>
       </div>
     `;
 

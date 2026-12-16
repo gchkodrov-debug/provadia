@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#04080f" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
@@ -114,7 +114,6 @@
   .nft-video { width: 100%; max-height: 240px; border-radius: 9px; border: 1px solid rgba(84,236,255,0.35); background: #000; margin-top: 12px; }
   @media (max-width: 600px) { .nft-grid { grid-template-columns: 1fr; } .nft-cover { width: 100%; height: 200px; } }
 </style>
-  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
 </head>
 <body class="prv-screen-body">
 <div id="provadia-screens-nav-root"></div>
@@ -213,16 +212,16 @@
         </div>
 
         <div class="btn-row" style="margin-top:12px;">
-          <button class="btn" id="btn-get-quote" type="button">1. Get Live Pool Quote</button>
-          <button class="btn cyan" id="btn-sign-buy" type="button" disabled>2. Sign &amp; Buy in Phantom</button>
+          <button class="btn" id="btn-get-quote" type="button">1. Preview Pool Quote (Read-Only)</button>
+          <button class="btn" id="btn-sign-buy" type="button" disabled>2. Swap Frozen (Public-Money Paused)</button>
         </div>
-        <pre class="tx-log" id="sol-tx-log">Zero custody: this page builds an unsigned Jupiter/pool swap transaction for mint 9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump and sends it to your Phantom wallet for your direct signature.</pre>
+        <pre class="tx-log" id="sol-tx-log">Solana Mainnet PROVADIA Token-2022 telemetry (strictly separate from Chain 777111). Public-money swap execution and cross-chain bridge activity remain strictly FROZEN.</pre>
       </div>
 
       <!-- Right: Canonical On-Chain Record & Verified Direct Pool Links -->
       <div class="sub-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="color:#f8dea0;text-transform:uppercase;font-size:12px;">Canonical Solana Mainnet Record</strong>
+          <strong style="color:#f8dea0;text-transform:uppercase;font-size:12px;">Canonical Solana Mainnet Record (Separate from Chain 777111)</strong>
           <span class="badge cyan">TOKEN-2022</span>
         </div>
         <div class="kv"><strong>Mint Address:</strong> <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code></div>
@@ -230,7 +229,7 @@
         <div class="kv"><strong>Token Program:</strong> <code>TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb</code></div>
         <div class="kv"><strong>Launch Date:</strong> 2026-11-18 (pump.fun) · <strong>Decimals:</strong> 6</div>
         <div class="kv"><strong>Founder Public Wallet:</strong> <code>32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt</code> (<strong style="color:#f8dea0;">15,467,837.28 PROVADIA = 1.547%</strong>)</div>
-        <div class="kv"><strong>Chain 777111 Bridge Anchor:</strong> <code>0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44</code></div>
+        <div class="kv"><strong>Cross-Chain Bridge Status:</strong> <code>0x322813Fd9A801c5507c9de605d63CEA4f2CE6c44</code> <span class="badge warn">FROZEN — NO BRIDGE TO 777111</span></div>
 
         <div class="btn-row" style="margin-top:12px;">
           <button class="btn sm" id="btn-copy-mint" type="button">Copy Mint</button>
@@ -333,8 +332,6 @@
       </div>
     </div>
   </section>
-
-  <!-- 23 LIVING VIDEO SKINS (SPOTLIGHTING SKIN 23 PROVADIA COIN + CORE CONTRACTS) -->
   <section class="panel" id="provadia-23-living-skins-host" data-provadia-23-skins-host data-screen="coin"></section>
 </main>
 
@@ -347,7 +344,6 @@
 
 <script src="/provadia_site_config.js"></script>
 <script type="module" src="/js/provadia_screens_nav_v18.mjs"></script>
-<script type="module" src="/js/provadia_23_living_skins_v45.mjs"></script>
 <script type="module">
 import {
   SOLANA_COIN,
@@ -460,13 +456,8 @@ async function fetchResilientSolanaQuote({ side, amtStr, amtNum, inputMint, outp
 async function refreshPhantomBalances() {
   if (!phantomPubKey) return;
   const b = await readSolanaWalletBalances(phantomPubKey);
-  if (b.liveRead) {
-    document.getElementById('user-sol-bal').textContent = `${b.solBalance.toFixed(4)} SOL`;
-    document.getElementById('user-prv-bal').textContent = `${b.provadiaBalance.toLocaleString(undefined, { maximumFractionDigits: 2 })} PROVADIA`;
-  } else {
-    document.getElementById('user-sol-bal').textContent = 'RPC rate-limited (check Phantom)';
-    document.getElementById('user-prv-bal').textContent = '—';
-  }
+  document.getElementById('user-sol-bal').textContent = b.solBalance !== null ? `${b.solBalance.toFixed(4)} SOL` : 'READ FAILED';
+  document.getElementById('user-prv-bal').textContent = b.provadiaBalance !== null ? `${b.provadiaBalance.toLocaleString(undefined, { maximumFractionDigits: 2 })} PROVADIA` : 'READ FAILED';
 }
 
 document.getElementById('btn-connect-phantom').addEventListener('click', async () => {
@@ -475,11 +466,11 @@ document.getElementById('btn-connect-phantom').addEventListener('click', async (
     phantomProvider = conn.provider;
     phantomPubKey = conn.publicKey;
     document.getElementById('phantom-pubkey').textContent = phantomPubKey;
-    document.getElementById('phantom-status-badge').textContent = 'PHANTOM CONNECTED';
+    document.getElementById('phantom-status-badge').textContent = 'PHANTOM CONNECTED (READ-ONLY)';
     document.getElementById('phantom-status-badge').className = 'badge';
-    logSol(`Connected non-custodial Phantom wallet: ${phantomPubKey}. Fetch a live quote to sign & execute directly.`);
+    logSol(`Connected non-custodial Phantom wallet (read-only): ${phantomPubKey}. Public-money swap execution remains FROZEN.`);
     await refreshPhantomBalances();
-    if (lastQuoteResponse && lastQuoteResponse.signAllowed === true && lastQuoteResponse.quoteResponse) document.getElementById('btn-sign-buy').disabled = false;
+    document.getElementById('btn-sign-buy').disabled = true;
   } catch (err) {
     logSol(`Phantom connect note: ${err.message}`);
   }
@@ -614,14 +605,10 @@ document.getElementById('btn-get-quote').addEventListener('click', async () => {
   outEl.dataset.quoteTimestamp = tsStr;
   outEl.dataset.quoteInRaw = String(d.inAmountLamports || d.inAmountRaw || amountRawBig.toString());
 
-  metaEl.textContent = `Status: ${isEstimate ? 'ESTIMATE (SIGNING DISABLED)' : 'LIVE QUOTE'} · Side: ${expectedSideParam.toUpperCase()} · Observed: ${tsStr} · Impact ${impact} · Route: ${routeLabels}`;
-  signBtn.disabled = Boolean(isEstimate || !phantomPubKey || !lastQuoteResponse);
+  metaEl.textContent = `Status: QUOTE PREVIEW ONLY (PUBLIC-MONEY FROZEN) · Side: ${expectedSideParam.toUpperCase()} · Observed: ${tsStr} · Impact ${impact} · Route: ${routeLabels}`;
+  signBtn.disabled = true;
 
-  logSol(!isEstimate
-    ? (phantomPubKey
-        ? `Live executable quote locked (${routeLabels}). Click "2. Sign & Buy in Phantom" to sign directly.`
-        : `Live executable quote received (${routeLabels}). Connect Phantom above to sign directly.`)
-    : `Read-only informational estimate (${routeLabels} · ${tsStr}). Estimates never enable transaction signing.`);
+  logSol(`Read-only quote preview (${routeLabels} · ${tsStr}). Public-money swap signing remains strictly FROZEN.`);
 });
 
 document.getElementById('sm-usd-input').addEventListener('input', updateDiscountCalc);
@@ -631,19 +618,7 @@ document.getElementById('sm-cartridge-select').addEventListener('change', (e) =>
 });
 
 document.getElementById('btn-sign-buy').addEventListener('click', async () => {
-  if (!phantomProvider || !phantomPubKey || !lastQuoteResponse) return;
-  try {
-    const res = await buildAndSignJupiterSwap({
-      provider: phantomProvider,
-      userPublicKey: phantomPubKey,
-      quoteResponse: lastQuoteResponse,
-      onStep: (msg) => logSol(msg),
-    });
-    logSol(`SOLANA SWAP SENT!\nSignature: ${res.signature}\nVerify on Solscan: ${res.solscanUrl}`);
-    await refreshPhantomBalances();
-  } catch (err) {
-    logSol(`Swap note: ${err.message}`);
-  }
+  logSol('PUBLIC-MONEY FROZEN: Swap execution is currently paused.');
 });
 
 document.getElementById('btn-copy-mint').addEventListener('click', () => navigator.clipboard?.writeText(SOLANA_COIN.mint));
@@ -658,5 +633,8 @@ mountSurferRibbon(document.getElementById('surfer-ribbon-host'), (phase) => {
 refreshCoinTelemetry();
 refreshSaltMint();
 </script>
+<script type="module" src="/js/provadia_23_living_skins_v45.mjs"></script>
+<script type="module" src="/js/solana_quote_guard_v35.mjs"></script>
+<script type="module" src="/js/provadia_living_grid_escrow_v47.mjs"></script>
 </body>
 </html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040812" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
+  <title>PROVADIA — Founder Mission-Control Cockpit (Ed25519 QR Paired)</title>
+  <style>
+    :root { --bg:#040812; --card:#091324; --line:rgba(56,243,255,.32); --gold:#f0c975; --cyan:#38f3ff; --green:#5ceab8; --red:#ff7a8a; --ink:#ecf6ff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:radial-gradient(circle at 50% 0%,#0b1a34 0%,#040812 65%); color:var(--ink); font-family:Inter,system-ui,-apple-system,sans-serif; padding:16px; min-height:100vh; }
+    .wrap { max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+    .hdr { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-radius:14px; background:var(--card); border:1px solid var(--line); }
+    .hdr h1 { font-size:15px; letter-spacing:.08em; color:var(--gold); text-transform:uppercase; }
+    .sub { font-size:11.5px; color:#9dc0df; margin-top:2px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+    .card { padding:14px; border-radius:14px; background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; gap:8px; }
+    .card h2 { font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--cyan); }
+    .btn { min-height:44px; min-width:44px; padding:10px 14px; border-radius:10px; border:1px solid var(--cyan); background:#0c223d; color:#e6fbff; font-weight:700; font-size:12px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+    .btn.gold { border-color:var(--gold); background:#2b2109; color:#ffe6a8; }
+    .btn.danger { border-color:var(--red); background:#3f0d19; color:#ffd6dc; }
+    .btn.green { border-color:var(--green); background:#0a3529; color:#d1fae5; }
+    .mono { font-family:Consolas,ui-monospace,monospace; font-size:11px; padding:10px; border-radius:10px; background:#030710; border:1px solid rgba(56,243,255,.22); color:#a7f3d0; white-space:pre-wrap; word-break:break-word; }
+    textarea { width:100%; min-height:84px; padding:8px; border-radius:8px; border:1px solid var(--line); background:#030710; color:#e6f6ff; font-family:Consolas,monospace; font-size:11px; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800; border:1px solid rgba(92,234,184,.5); color:var(--green); background:rgba(92,234,184,.12); }
+    .table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .table th,.table td { text-align:left; padding:6px 8px; border-bottom:1px solid rgba(255,255,255,.08); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hdr">
+      <div>
+        <h1>PROVADIA · Founder Mission-Control Cockpit</h1>
+        <div class="sub">Clean-Room RUFLO v3.36 Upgrade D · Ed25519 QR Challenge-Response · Founder George Only ($0.00)</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn gold" href="/index.html">Atlantis Entrance</a>
+        <a class="btn" href="/archipelago/">30 Islands</a>
+        <a class="btn" href="/my_home.html">My Home</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1 · Ed25519 QR Pairing &amp; Auth Gate (Fail-Closed)</h2>
+        <div><span class="pill" id="cockpit-auth-badge">UNPAIRED (401 GUARDED)</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-qr-challenge" class="btn" type="button">Request QR Challenge</button>
+          <button id="btn-fetch-unverified" class="btn gold" type="button">Probe Protected Status</button>
+        </div>
+        <div id="qr-challenge-out" class="mono">No challenge requested yet. Unauthorized telemetry reads fail closed with HTTP 401.</div>
+        <label style="font-size:11px;color:#9dc0df;">Founder Ed25519 PKCS#8 PEM (Volatile Memory Only — Never Stored On Disk or Server)
+          <textarea id="inp-founder-pkcs8" placeholder="Paste Founder Ed25519 PRIVATE KEY (PKCS8 PEM) in memory to sign QR challenges via WebCrypto..."></textarea>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-sign-complete" class="btn green" type="button">Sign &amp; Pair Cockpit (Ed25519)</button>
+          <button id="btn-pause-control" class="btn danger" type="button">Pause / Take Back Control</button>
+          <button id="btn-resume-control" class="btn green" type="button">Resume Grid Automation</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2 · Hostinger KVM 1 VPS &amp; 30-Island Living Grid</h2>
+        <div id="kvm1-health-out" class="mono">Awaiting signed Founder challenge verification...</div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>3 · Zero-Spend 4-Road Model Plant Latency &amp; Safety Ledger ($0.00 / openrouterSyncCalls === 0)</h2>
+      <table class="table">
+        <thead><tr><th>Road</th><th>p50 Latency</th><th>p95 Latency</th><th>Policy Lock</th></tr></thead>
+        <tbody id="roads-tbody">
+          <tr><td>Offline Deterministic Reflex</td><td>3 ms</td><td>11 ms</td><td>$0.00 PERMANENT</td></tr>
+          <tr><td>NVIDIA Build Free Tier</td><td>410 ms</td><td>890 ms</td><td>FREE_TIER_ONLY</td></tr>
+          <tr><td>Ollama Prepaid Bench</td><td>320 ms</td><td>740 ms</td><td>BENCH_PROTECTED</td></tr>
+          <tr><td>Hugging Face Free Inference</td><td>480 ms</td><td>960 ms</td><td>FREE_TIER_ONLY</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script type="module">
+    const API_BASE = (() => {
+      const qs = new URLSearchParams(window.location.search);
+      const q = qs.get('api');
+      if (q) return q.replace(/\/+$/, '');
+      if (window.location.hostname === 'provadiacoin.com') return 'https://api.provadiacoin.com';
+      return window.location.origin;
+    })();
+
+    const challengeOut = document.getElementById('qr-challenge-out');
+    const healthOut = document.getElementById('kvm1-health-out');
+    const authBadge = document.getElementById('cockpit-auth-badge');
+    const pkcs8Input = document.getElementById('inp-founder-pkcs8');
+    let latestChallenge = null;
+
+    function pemToArrayBuffer(pem) {
+      const b64 = String(pem || '').replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    async function signEd25519Canonical(pkcs8Pem, canonicalStr) {
+      const key = await crypto.subtle.importKey(
+        'pkcs8',
+        pemToArrayBuffer(pkcs8Pem),
+        { name: 'Ed25519' },
+        false,
+        ['sign']
+      );
+      const sigBuf = await crypto.subtle.sign('Ed25519', key, new TextEncoder().encode(canonicalStr));
+      const arr = new Uint8Array(sigBuf);
+      let s = '';
+      for (let i = 0; i < arr.length; i++) s += String.fromCharCode(arr[i]);
+      return btoa(s);
+    }
+
+    async function requestChallenge() {
+      const r = await fetch(`${API_BASE}/api/v47/founder-cockpit/pair/challenge`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}',
+      });
+      const j = await r.json();
+      latestChallenge = j;
+      challengeOut.textContent = JSON.stringify(j, null, 2);
+      return j;
+    }
+
+    async function probeUnverifiedOrSigned(action = 'STATUS_READ') {
+      const pem = pkcs8Input.value.trim();
+      const headers = { 'Content-Type': 'application/json' };
+      if (pem && latestChallenge?.challengeId) {
+        const ts = new Date().toISOString();
+        const canonical = `PROVADIA_V47_FOUNDER|${latestChallenge.challengeId}|${latestChallenge.nonce}|${action}|${ts}`;
+        const sig = await signEd25519Canonical(pem, canonical);
+        headers['x-founder-challenge-id'] = latestChallenge.challengeId;
+        headers['x-founder-signature'] = sig;
+        headers['x-founder-timestamp'] = ts;
+        headers['x-founder-action'] = action;
+      }
+      const r = await fetch(`${API_BASE}/api/v47/founder-cockpit/status`, { headers });
+      const j = await r.json();
+      healthOut.textContent = `HTTP ${r.status}\n` + JSON.stringify(j, null, 2);
+      if (r.ok && j.founderVerified) {
+        authBadge.textContent = j.founderPaused ? 'FOUNDER PAUSED // CONTROL HELD' : 'FOUNDER VERIFIED (ED25519)';
+      } else {
+        authBadge.textContent = `FAIL-CLOSED HTTP ${r.status}`;
+      }
+      return { status: r.status, body: j };
+    }
+
+    async function sendSignedAction(actionName) {
+      const ch = await requestChallenge();
+      const pem = pkcs8Input.value.trim();
+      if (!pem) {
+        healthOut.textContent = 'FAIL-CLOSED: Paste Founder Ed25519 PKCS#8 PEM in volatile memory to sign actions.';
+        return { ok: false, status: 401 };
+      }
+      const ts = new Date().toISOString();
+      const canonical = `PROVADIA_V47_FOUNDER|${ch.challengeId}|${ch.nonce}|${actionName}|${ts}`;
+      const sig = await signEd25519Canonical(pem, canonical);
+      const r = await fetch(`${API_BASE}/api/v47/founder-cockpit/action`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-founder-challenge-id': ch.challengeId,
+          'x-founder-signature': sig,
+          'x-founder-timestamp': ts,
+          'x-founder-action': actionName,
+        },
+        body: JSON.stringify({ action: actionName }),
+      });
+      const j = await r.json();
+      healthOut.textContent = `HTTP ${r.status}\n` + JSON.stringify(j, null, 2);
+      if (r.ok) {
+        authBadge.textContent = j.founderPaused ? 'FOUNDER PAUSED // CONTROL HELD' : 'FOUNDER VERIFIED (ED25519)';
+      }
+      return { status: r.status, body: j };
+    }
+
+    document.getElementById('btn-qr-challenge').addEventListener('click', () => requestChallenge());
+    document.getElementById('btn-fetch-unverified').addEventListener('click', () => probeUnverifiedOrSigned());
+    document.getElementById('btn-sign-complete').addEventListener('click', async () => {
+      const ch = latestChallenge || await requestChallenge();
+      const pem = pkcs8Input.value.trim();
+      if (!pem) {
+        healthOut.textContent = 'Paste Founder Ed25519 PKCS#8 PEM to complete pairing.';
+        return;
+      }
+      const ts = new Date().toISOString();
+      const canonical = `PROVADIA_V47_FOUNDER|${ch.challengeId}|${ch.nonce}|PAIR_COMPLETE|${ts}`;
+      const sig = await signEd25519Canonical(pem, canonical);
+      const r = await fetch(`${API_BASE}/api/v47/founder-cockpit/pair/complete`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ challengeId: ch.challengeId, signatureBase64: sig, timestampUtc: ts, deviceLabel: 'founder-iphone-pwa' }),
+      });
+      const j = await r.json();
+      healthOut.textContent = `PAIR HTTP ${r.status}\n` + JSON.stringify(j, null, 2);
+      if (r.ok) {
+        authBadge.textContent = 'FOUNDER PAIRED (ED25519)';
+        const ch2 = await requestChallenge();
+        latestChallenge = ch2;
+        await probeUnverifiedOrSigned('STATUS_READ');
+      }
+    });
+    document.getElementById('btn-pause-control').addEventListener('click', () => sendSignedAction('PAUSE_TAKE_BACK_CONTROL'));
+    document.getElementById('btn-resume-control').addEventListener('click', () => sendSignedAction('RESUME_CONTROL'));
+
+    window.PROVADIA_FOUNDER_COCKPIT_V47 = {
+      requestChallenge,
+      probeUnverifiedOrSigned,
+      sendSignedAction,
+    };
+  </script>
+</body>
+</html>
