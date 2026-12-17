@@ -1815,8 +1815,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "json",
-    "bytes": 3367,
-    "sha256": "8f07f265286727bf603a5504eced24782637c8a0f634e8b026bb13610ea86444"
+    "bytes": 3703,
+    "sha256": "680512caeab671acee33e69a679f9530225da5708cec14e93f41eb8a798bee0c"
   },
   "/config/chronicles_encrypted_vaults_v51.json": {
     "required": true,
