@@ -84,6 +84,30 @@
         </tbody>
       </table>
     </section>
+
+    <section class="card" id="v50-founder-autonomy-deck">
+      <h2>4 · PROVADIA v50.1.0 Autonomous Empire — Self-Healing Watchdog, 5-Bullet Digest &amp; 1-Tap Founder Approval Gate</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button id="btn-refresh-v50-autonomy" class="btn" type="button">↻ Refresh Watchdog, Digest &amp; Queue</button>
+        <button id="btn-propose-sample-v50" class="btn gold" type="button">+ Queue Test Tier-3 Proposal</button>
+        <span class="pill" id="v50-watchdog-pill">WATCHDOG: PROBING...</span>
+        <span class="pill" id="v50-firewall-pill">FIREWALL: 10/10 PROTECTED</span>
+      </div>
+      <div class="grid">
+        <div>
+          <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:4px;">DAILY 5-BULLET EXECUTIVE PULSE DIGEST</div>
+          <div id="v50-digest-out" class="mono">Loading executive digest...</div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:800;color:var(--cyan);margin-bottom:4px;">60s SELF-HEALING WATCHDOG &amp; 7-CHANNEL SUPPORT SPINE</div>
+          <div id="v50-watchdog-out" class="mono">Loading watchdog &amp; support summary...</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:6px;">1-TAP FOUNDER APPROVAL QUEUE (FINANCIAL / REFUND / TREASURY / YOUTUBE PREMIERE — ED25519 SIGNED)</div>
+        <div id="v50-approvals-list" style="display:flex;flex-direction:column;gap:8px;">Loading pending approvals...</div>
+      </div>
+    </section>
   </div>
 
   <script type="module">
@@ -222,6 +246,100 @@
       probeUnverifiedOrSigned,
       sendSignedAction,
     };
+
+    const digestOut = document.getElementById('v50-digest-out');
+    const wdOut = document.getElementById('v50-watchdog-out');
+    const wdPill = document.getElementById('v50-watchdog-pill');
+    const approvalsHost = document.getElementById('v50-approvals-list');
+
+    async function decideFounderApprovalV50(approvalId, action, editedNote = '') {
+      const pem = pkcs8Input.value.trim();
+      const ts = new Date().toISOString();
+      const headers = { 'Content-Type': 'application/json' };
+      if (pem) {
+        const canonical = `PROVADIA_V50_FOUNDER_APPROVAL|${approvalId}|${action}|${ts}`;
+        const sig = await signEd25519Canonical(pem, canonical);
+        headers['x-founder-signature'] = sig;
+        headers['x-founder-timestamp'] = ts;
+      }
+      const r = await fetch(`${API_BASE}/api/autonomy/founder-approvals/decide`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ approvalId, action, editedNote, timestampUtc: ts }),
+      });
+      const j = await r.json();
+      await refreshV50AutonomyDeck();
+      return { status: r.status, body: j };
+    }
+
+    async function refreshV50AutonomyDeck() {
+      try {
+        const [wd, sup, dig, app] = await Promise.all([
+          fetch(`${API_BASE}/api/autonomy/watchdog/status`).then((r) => r.json()),
+          fetch(`${API_BASE}/api/autonomy/support/tickets`).then((r) => r.json()),
+          fetch(`${API_BASE}/api/autonomy/executive-digest`).then((r) => r.json()),
+          fetch(`${API_BASE}/api/autonomy/founder-approvals`).then((r) => r.json()),
+        ]);
+        wdPill.textContent = `WATCHDOG: ${wd?.overallHealth || 'UNKNOWN'}`;
+        digestOut.textContent = (dig?.bullets || []).join('\n') || JSON.stringify(dig, null, 2);
+        wdOut.textContent = JSON.stringify({
+          overallHealth: wd?.overallHealth,
+          watchdogTotals: wd?.totals,
+          supportChannels: sup?.channelsSupported?.length || 7,
+          supportLanguages: sup?.languagesSupported?.length || 8,
+          supportTotals: sup?.totals,
+        }, null, 2);
+
+        const items = app?.items || [];
+        if (!items.length) {
+          approvalsHost.innerHTML = '<div class="mono">Queue clear: 0 items awaiting Founder action.</div>';
+        } else {
+          approvalsHost.innerHTML = items.slice(0, 12).map((it) => `
+            <div data-approval-id="${it.approvalId}" style="padding:10px;border-radius:10px;background:#040812;border:1px solid rgba(240,201,117,0.45);display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <strong style="color:#f0c975;font-size:12px;">${it.approvalId} · ${it.category}</strong>
+                <span class="pill">${it.status}</span>
+              </div>
+              <div style="font-size:12px;color:#ecf6ff;">${String(it.title || '').replace(/</g, '&lt;')}</div>
+              <div style="font-size:11px;color:#9dc0df;">${String(it.summary || '').replace(/</g, '&lt;')}</div>
+              <div style="font-size:10px;color:#5ceab8;word-break:break-all;">SHA-256 Receipt: ${it.receiptSha256}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn green" data-fa-act="APPROVE" data-fa-id="${it.approvalId}" style="min-height:34px;padding:4px 10px;">1-Tap APPROVE</button>
+                <button type="button" class="btn gold" data-fa-act="EDIT" data-fa-id="${it.approvalId}" style="min-height:34px;padding:4px 10px;">EDIT</button>
+                <button type="button" class="btn" data-fa-act="HOLD" data-fa-id="${it.approvalId}" style="min-height:34px;padding:4px 10px;">HOLD</button>
+                <button type="button" class="btn danger" data-fa-act="REJECT" data-fa-id="${it.approvalId}" style="min-height:34px;padding:4px 10px;">REJECT</button>
+              </div>
+            </div>
+          `).join('');
+          approvalsHost.querySelectorAll('[data-fa-act]').forEach((b) => {
+            b.onclick = () => {
+              const id = b.getAttribute('data-fa-id');
+              const act = b.getAttribute('data-fa-act');
+              decideFounderApprovalV50(id, act, act === 'EDIT' ? 'Founder edited conditions via 1-Tap Cockpit' : '');
+            };
+          });
+        }
+      } catch (err) {
+        digestOut.textContent = `Autonomy poll failed: ${err?.message || err}`;
+      }
+    }
+
+    document.getElementById('btn-refresh-v50-autonomy').addEventListener('click', refreshV50AutonomyDeck);
+    document.getElementById('btn-propose-sample-v50').addEventListener('click', async () => {
+      await fetch(`${API_BASE}/api/autonomy/founder-approvals/propose`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: 'YOUTUBE_OR_PRESS_PREMIERE',
+          title: 'Provadia Chronicles Episode 1 (15:00 HD) Premiere Release Gate',
+          summary: 'Awaiting Founder George 1-Tap Approval before YouTube Data API v3 premiere publish.',
+        }),
+      });
+      await refreshV50AutonomyDeck();
+    });
+
+    window.PROVADIA_FOUNDER_AUTONOMY_V50 = { refreshV50AutonomyDeck, decideFounderApprovalV50 };
+    refreshV50AutonomyDeck();
   </script>
 </body>
 </html>

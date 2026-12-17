@@ -18,6 +18,9 @@ import { mountEvolution20BladeDock } from './engine/evolution_20blade_hologram_d
 import { SUPER_SUITES_3, EXTRA_TRILOGY_SKUS, getSuiteById } from './trilogy_registry_v49.mjs';
 import { CERTIFIED_LIVING_SOFTWARES_25, ONEJOBKITS_10_LIVING_PDFS } from '../../js/provadia_v48_living_catalog.mjs';
 import { openCheckout4RailV49Modal } from '../../js/provadia_checkout_4rail_v49.mjs';
+import { mountProvadiaYouTubeTheater, openYouTubeWalkthroughModal } from '/js/provadia_youtube_theater_v50.mjs';
+import { openMuseSupportDrawer } from '/js/provadia_muse_support_orb_v50.mjs';
+import { mountFollow10ChannelsBar } from '/js/provadia_follow_10channels_v50.mjs';
 
 export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hypernova_youth_20in1', onClose } = {}) {
   if (!containerEl) return null;
@@ -39,7 +42,7 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
   const titleSide = document.createElement('div');
   const syncTitle = () => {
     titleSide.innerHTML = `
-      <div style="font-size:11px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">PROVADIA v49.0.0 // ZERO-SUBSCRIPTION SOVEREIGN SHOWROOM</div>
+      <div style="font-size:11px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">PROVADIA v50.1.0 // ZERO-SUBSCRIPTION SOVEREIGN SHOWROOM</div>
       <h1 style="margin:4px 0;font-size:22px;font-weight:900;color:#f5c85b;">${i18nFx.t('crownTitle')}</h1>
       <div style="font-size:12px;color:#cfe7ff;">${i18nFx.t('crownSubtitle')}</div>
     `;
@@ -48,6 +51,14 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
 
   const headerActions = document.createElement('div');
   headerActions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;';
+  const supportTopBtn = document.createElement('button');
+  supportTopBtn.type = 'button';
+  supportTopBtn.id = 'v50-crown-support-btn';
+  supportTopBtn.textContent = '🛟 24/7 Muse Support';
+  supportTopBtn.style.cssText = 'min-height:38px;padding:6px 14px;border-radius:10px;border:1px solid #f5c85b;background:rgba(245,200,91,0.16);color:#ffe7a3;font-weight:800;cursor:pointer;';
+  supportTopBtn.onclick = () => openMuseSupportDrawer({ door: 'web_suite', suiteId: activeSuiteId, appVersion: '50.1.0' });
+  headerActions.appendChild(supportTopBtn);
+
   if (typeof onClose === 'function') {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
@@ -178,7 +189,10 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
           <div style="font-size:10px;font-weight:800;color:#f5c85b;">#${sw.id} · ${sw.world}</div>
           <div style="font-size:12px;font-weight:700;color:#fff;">${sw.title}</div>
           <div style="font-size:11px;color:#5ceab8;">$${sw.usd}.00 USD · $${(sw.usd * 0.90).toFixed(2)} Coin (-10%)</div>
-          <button type="button" data-buy-sw25="${sw.id}" style="margin-top:4px;min-height:30px;padding:4px 8px;border-radius:7px;border:1px solid #5ceab8;background:rgba(92,234,184,0.14);color:#b8ffe5;font-size:10px;font-weight:700;cursor:pointer;">4-Rail Checkout (-10% Coin)</button>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" data-buy-sw25="${sw.id}" style="flex:1;min-height:30px;padding:4px 8px;border-radius:7px;border:1px solid #5ceab8;background:rgba(92,234,184,0.14);color:#b8ffe5;font-size:10px;font-weight:700;cursor:pointer;">4-Rail Checkout (-10% Coin)</button>
+            <button type="button" data-yt-sw25="${sw.id}" style="min-height:30px;padding:4px 8px;border-radius:7px;border:1px solid #ff3b4e;background:rgba(255,59,78,0.14);color:#ffd6da;font-size:10px;font-weight:700;cursor:pointer;">▶ 60s YT</button>
+          </div>
         </div>
       `).join('')}
     </div>
@@ -189,7 +203,19 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
       if (sw) openCheckout4RailV49Modal({ id: sw.id, title: sw.title, kind: 'living_software', usdPrice: sw.usd });
     };
   });
+  standaloneSection.querySelectorAll('[data-yt-sw25]').forEach((b) => {
+    b.onclick = () => {
+      const sw = CERTIFIED_LIVING_SOFTWARES_25.find((x) => x.id === b.getAttribute('data-yt-sw25'));
+      if (sw) openYouTubeWalkthroughModal(sw.id, sw.title);
+    };
+  });
   root.appendChild(standaloneSection);
+
+  // 3b. Official YouTube #1 Flagship Cinema & 5 SEO Playlists (Zero Autoplay)
+  const ytTheaterHost = document.createElement('div');
+  ytTheaterHost.id = 'v50-crown-youtube-theater';
+  root.appendChild(ytTheaterHost);
+  mountProvadiaYouTubeTheater(ytTheaterHost, { compact: false });
 
   // 4. 10 OneJobKits Living Instrument PDFs + onejobkits.com Link
   const pdfSection = document.createElement('section');
@@ -218,6 +244,12 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
     };
   });
   root.appendChild(pdfSection);
+
+  // 5. Follow PROVADIA Everywhere 10-Channel Official Social Bar (#1 YouTube)
+  const followHost = document.createElement('div');
+  followHost.id = 'v50-crown-10channels';
+  root.appendChild(followHost);
+  mountFollow10ChannelsBar(followHost);
 
   containerEl.appendChild(root);
   selectSuite(initialSuiteId);

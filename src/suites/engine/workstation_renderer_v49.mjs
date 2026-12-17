@@ -13,6 +13,8 @@
 import { i18nFx } from './i18n_fx_engine.mjs';
 import { sharedVault } from './sqlite_wasm_opfs_vault.mjs';
 import { triggerBrowserDownload, sha256Hex } from './open_exporters_v49.mjs';
+import { openYouTubeWalkthroughModal } from '/js/provadia_youtube_theater_v50.mjs';
+import { openMuseSupportDrawer } from '/js/provadia_muse_support_orb_v50.mjs';
 
 export function renderBladeWorkstation(hostEl, bladeSpec, { onBackToRing, onVaultSynced } = {}) {
   if (!hostEl || !bladeSpec) return null;
@@ -70,9 +72,19 @@ export function renderBladeWorkstation(hostEl, bladeSpec, { onBackToRing, onVaul
   const btnDemo = mkBtn(`ws-demo-${bladeSpec.id}`, i18nFx.t('loadDemo'), '#5ceab8', 'rgba(92,234,184,0.16)', '#b8ffe5');
   const btnSync = mkBtn(`ws-sync-${bladeSpec.id}`, 'Sync to SQLite Vault', '#00e5ff', 'rgba(0,229,255,0.16)', '#aef7ff');
   const btnExport = mkBtn(`ws-export-${bladeSpec.id}`, `${i18nFx.t('exportFile')} (${bladeSpec.exportExt})`, '#f5c85b', 'rgba(245,200,91,0.18)', '#ffe7a3');
+  const btnYoutube = mkBtn(`ws-yt-${bladeSpec.id}`, '▶ Watch 60s YouTube Walkthrough', '#ff3b4e', 'rgba(255,59,78,0.16)', '#ffd6da');
+  const btnSupport = mkBtn(`ws-support-${bladeSpec.id}`, '🛟 24/7 Support', '#a78bfa', 'rgba(167,139,250,0.16)', '#e9ddff');
   const btnBack = mkBtn(`ws-back-${bladeSpec.id}`, i18nFx.t('closeStudio'), 'rgba(255,255,255,0.32)', 'rgba(255,255,255,0.08)', '#eef6ff');
 
-  actionRow.append(btnDemo, btnSync, btnExport);
+  btnYoutube.addEventListener('click', () => openYouTubeWalkthroughModal(bladeSpec.id, bladeSpec.name));
+  btnSupport.addEventListener('click', () => openMuseSupportDrawer({
+    door: 'web_suite',
+    suiteId: bladeSpec.suiteId,
+    bladeId: bladeSpec.id,
+    appVersion: '50.1.0',
+  }));
+
+  actionRow.append(btnDemo, btnSync, btnExport, btnYoutube, btnSupport);
   if (typeof onBackToRing === 'function') actionRow.appendChild(btnBack);
   hdr.append(titleWrap, actionRow);
   root.appendChild(hdr);

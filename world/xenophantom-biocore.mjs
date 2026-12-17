@@ -725,7 +725,7 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   fiveDock.setAttribute('aria-label', 'Five Customer Download Doors');
   const fiveTitle = document.createElement('div');
   fiveTitle.className = 'xeno-five-doors-title';
-  fiveTitle.textContent = 'FIVE CUSTOMER DOORS // v49.0.0 INSTALLERS';
+  fiveTitle.textContent = 'FIVE CUSTOMER DOORS // v50.1.0 INSTALLERS';
   fiveDock.appendChild(fiveTitle);
   const fiveGrid = document.createElement('div');
   fiveGrid.className = 'xeno-five-doors-grid';
@@ -734,8 +734,8 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   async function loadFiveDoorsManifest() {
     if (manifestCache) return manifestCache;
     try {
-      let r = await fetch('/downloads/five_doors_manifest_v49.json', { cache: 'no-cache' });
-      if (!r.ok) r = await fetch('/downloads/five_doors_manifest_v48.json', { cache: 'no-cache' });
+      let r = await fetch('/downloads/five_doors_manifest_v50.json', { cache: 'no-cache' });
+      if (!r.ok) r = await fetch('/downloads/five_doors_manifest_v49.json', { cache: 'no-cache' });
       if (r.ok) manifestCache = await r.json();
     } catch { /* fallback to default */ }
     return manifestCache;
@@ -747,7 +747,7 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
     if (doorSpec.id === 'ipad' && Array.isArray(matched.safariHomeScreenGuide)) {
       seamStatus.textContent = 'IPAD EDITION: SAFARI SHARE -> ADD TO HOME SCREEN (167px) OR UNIVERSAL .IPA';
     } else {
-      seamStatus.textContent = `${doorSpec.label.toUpperCase()} DOOR: OPENING v49.0.0 INSTALLER`;
+      seamStatus.textContent = `${doorSpec.label.toUpperCase()} DOOR: OPENING v50.1.0 INSTALLER`;
     }
     if (typeof callbacks.onDownloadDoor === 'function') {
       callbacks.onDownloadDoor({ ...doorSpec, ...matched });
@@ -788,8 +788,9 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
     '  <button type="button" data-xeno-suite="apex_creator_20in1" style="padding:5px 4px;border-radius:7px;border:1px solid #a78bfa;background:rgba(167,139,250,0.14);color:#eef6ff;font-size:9.5px;font-weight:800;cursor:pointer;">18-25<br/>$249/$224.10</button>',
     '  <button type="button" data-xeno-suite="sovereign_empire_20in1" style="padding:5px 4px;border-radius:7px;border:1px solid #f5c85b;background:rgba(245,200,91,0.14);color:#ffe7a3;font-size:9.5px;font-weight:800;cursor:pointer;">25-60<br/>$499/$449.10</button>',
     '</div>',
-    '<div style="display:flex;gap:6px;align-items:center;">',
+    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">',
     '  <button type="button" id="xeno-open-60blades-btn" style="flex:1;min-height:32px;padding:4px 8px;border-radius:8px;border:1px solid #5ceab8;background:rgba(92,234,184,0.16);color:#b8ffe5;font-size:10px;font-weight:800;cursor:pointer;">Launch 60-Blade Hologram Showroom</button>',
+    '  <button type="button" id="xeno-open-yt-cinema-btn" style="min-height:32px;padding:4px 8px;border-radius:8px;border:1px solid #ff3b4e;background:rgba(255,59,78,0.16);color:#ffd6da;font-size:10px;font-weight:800;cursor:pointer;">▶ YouTube #1</button>',
     '  <a href="/suites/" style="padding:6px 8px;border-radius:8px;border:1px solid rgba(245,200,91,0.5);color:#f5c85b;font-size:10px;font-weight:800;text-decoration:none;">/suites/ ↗</a>',
     '</div>',
   ].join('');
@@ -802,6 +803,10 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   crownCard.querySelector('#xeno-open-60blades-btn').addEventListener('click', async () => {
     const mod = await import('../src/suites/crown_trilogy_showcase_v49.mjs');
     mod.openCrownTrilogyOverlay('hypernova_youth_20in1');
+  });
+  crownCard.querySelector('#xeno-open-yt-cinema-btn').addEventListener('click', async () => {
+    const yt = await import('/js/provadia_youtube_theater_v50.mjs');
+    yt.openYouTubeWalkthroughModal('ep01_the_ring', 'Provadia Chronicles — Episode 1: The Ring (15:00 HD)');
   });
   container.appendChild(crownCard);
 
