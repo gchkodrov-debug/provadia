@@ -35,6 +35,9 @@
   var PUBLIC_UNPROTECTED_PATHS = [
     '/',
     '/index.html',
+    '/suites',
+    '/suites/',
+    '/suites/index.html',
     '/coin.html',
     '/wallet.html',
     '/support_panel.html',

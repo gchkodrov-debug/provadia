@@ -376,6 +376,7 @@ function injectStylesOnce() {
     }
     @media (max-width: 720px) {
       .xeno-five-doors { display: none; }
+      .xeno-crown-card { top: 76px !important; left: 14px !important; width: calc(100% - 28px) !important; }
       .xeno-layers-panel { top: auto; bottom: 158px; max-height: 220px; width: calc(100% - 28px); }
       .xeno-coin-plate { bottom: 82px; width: calc(100% - 28px); }
     }
@@ -628,9 +629,21 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   const coinPill = document.createElement('button');
   coinPill.type = 'button';
   coinPill.className = 'xeno-pill xeno-pill-coin';
-  coinPill.textContent = 'PROVADIA COIN -20%';
+  coinPill.textContent = 'PROVADIA COIN -10%';
   coinPill.addEventListener('click', () => {
     if (typeof callbacks.onProvadiaCoin === 'function') callbacks.onProvadiaCoin();
+  });
+
+  const crownPill = document.createElement('button');
+  crownPill.type = 'button';
+  crownPill.id = 'xeno-btn-crown-trilogy';
+  crownPill.className = 'xeno-pill';
+  crownPill.style.borderColor = '#f5c85b';
+  crownPill.style.color = '#f5c85b';
+  crownPill.textContent = '20-IN-1 TRILOGY (60 BLADES)';
+  crownPill.addEventListener('click', async () => {
+    const mod = await import('../src/suites/crown_trilogy_showcase_v49.mjs');
+    mod.openCrownTrilogyOverlay('hypernova_youth_20in1');
   });
 
   const walletPill = document.createElement('button');
@@ -643,6 +656,7 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   });
 
   pills.appendChild(livingPill);
+  pills.appendChild(crownPill);
   pills.appendChild(coinPill);
   pills.appendChild(walletPill);
   topHud.appendChild(pills);
@@ -711,7 +725,7 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   fiveDock.setAttribute('aria-label', 'Five Customer Download Doors');
   const fiveTitle = document.createElement('div');
   fiveTitle.className = 'xeno-five-doors-title';
-  fiveTitle.textContent = 'FIVE CUSTOMER DOORS // v48.0.0 INSTALLERS';
+  fiveTitle.textContent = 'FIVE CUSTOMER DOORS // v49.0.0 INSTALLERS';
   fiveDock.appendChild(fiveTitle);
   const fiveGrid = document.createElement('div');
   fiveGrid.className = 'xeno-five-doors-grid';
@@ -720,7 +734,8 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   async function loadFiveDoorsManifest() {
     if (manifestCache) return manifestCache;
     try {
-      const r = await fetch('/downloads/five_doors_manifest_v48.json', { cache: 'no-cache' });
+      let r = await fetch('/downloads/five_doors_manifest_v49.json', { cache: 'no-cache' });
+      if (!r.ok) r = await fetch('/downloads/five_doors_manifest_v48.json', { cache: 'no-cache' });
       if (r.ok) manifestCache = await r.json();
     } catch { /* fallback to default */ }
     return manifestCache;
@@ -732,7 +747,7 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
     if (doorSpec.id === 'ipad' && Array.isArray(matched.safariHomeScreenGuide)) {
       seamStatus.textContent = 'IPAD EDITION: SAFARI SHARE -> ADD TO HOME SCREEN (167px) OR UNIVERSAL .IPA';
     } else {
-      seamStatus.textContent = `${doorSpec.label.toUpperCase()} DOOR: OPENING v48.0.0 INSTALLER`;
+      seamStatus.textContent = `${doorSpec.label.toUpperCase()} DOOR: OPENING v49.0.0 INSTALLER`;
     }
     if (typeof callbacks.onDownloadDoor === 'function') {
       callbacks.onDownloadDoor({ ...doorSpec, ...matched });
@@ -755,6 +770,40 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   }
   fiveDock.appendChild(fiveGrid);
   container.appendChild(fiveDock);
+
+  // Flagship Crown Trilogy Showcase Launcher Card (Ages 13-18 / 18-25 / 25-60 — Zero Sign-Up Wall)
+  const crownCard = document.createElement('section');
+  crownCard.id = 'xeno-v49-crown-card';
+  crownCard.className = 'xeno-crown-card';
+  crownCard.style.cssText = [
+    'position:absolute;left:14px;top:334px;z-index:4;width:min(320px,calc(100% - 28px));',
+    'padding:10px 12px;border-radius:12px;background:rgba(7,12,24,0.92);',
+    'border:1px solid rgba(245,200,91,0.55);display:flex;flex-direction:column;gap:6px;',
+  ].join('');
+  crownCard.innerHTML = [
+    '<div style="font-size:10px;font-weight:900;letter-spacing:0.1em;color:#f5c85b;">CROWN TRILOGY // 3x 20-IN-1 (60 BLADES)</div>',
+    '<div style="font-size:10px;color:#9ed4ff;">3 Super-Suites · 25 Living Softwares · 10 OneJobKits PDFs</div>',
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">',
+    '  <button type="button" data-xeno-suite="hypernova_youth_20in1" style="padding:5px 4px;border-radius:7px;border:1px solid #00e5ff;background:rgba(0,229,255,0.12);color:#eef6ff;font-size:9.5px;font-weight:800;cursor:pointer;">13-18<br/>$99/$89.10</button>',
+    '  <button type="button" data-xeno-suite="apex_creator_20in1" style="padding:5px 4px;border-radius:7px;border:1px solid #a78bfa;background:rgba(167,139,250,0.14);color:#eef6ff;font-size:9.5px;font-weight:800;cursor:pointer;">18-25<br/>$249/$224.10</button>',
+    '  <button type="button" data-xeno-suite="sovereign_empire_20in1" style="padding:5px 4px;border-radius:7px;border:1px solid #f5c85b;background:rgba(245,200,91,0.14);color:#ffe7a3;font-size:9.5px;font-weight:800;cursor:pointer;">25-60<br/>$499/$449.10</button>',
+    '</div>',
+    '<div style="display:flex;gap:6px;align-items:center;">',
+    '  <button type="button" id="xeno-open-60blades-btn" style="flex:1;min-height:32px;padding:4px 8px;border-radius:8px;border:1px solid #5ceab8;background:rgba(92,234,184,0.16);color:#b8ffe5;font-size:10px;font-weight:800;cursor:pointer;">Launch 60-Blade Hologram Showroom</button>',
+    '  <a href="/suites/" style="padding:6px 8px;border-radius:8px;border:1px solid rgba(245,200,91,0.5);color:#f5c85b;font-size:10px;font-weight:800;text-decoration:none;">/suites/ ↗</a>',
+    '</div>',
+  ].join('');
+  crownCard.querySelectorAll('[data-xeno-suite]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const mod = await import('../src/suites/crown_trilogy_showcase_v49.mjs');
+      mod.openCrownTrilogyOverlay(b.getAttribute('data-xeno-suite'));
+    });
+  });
+  crownCard.querySelector('#xeno-open-60blades-btn').addEventListener('click', async () => {
+    const mod = await import('../src/suites/crown_trilogy_showcase_v49.mjs');
+    mod.openCrownTrilogyOverlay('hypernova_youth_20in1');
+  });
+  container.appendChild(crownCard);
 
   // Right-Side Interactive 6-LAYER CORE MODULE // EXPLODED ARCHITECTURE
   const layersPanel = document.createElement('aside');
@@ -819,12 +868,12 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
       buyBtn.tabIndex = 0;
       buyBtn.className = 'xeno-layer-buy-btn';
       buyBtn.setAttribute('data-xeno-buy', spec.id);
-      buyBtn.textContent = '4-Rail Buy (-20% Coin)';
+      buyBtn.textContent = '4-Rail Buy (-10% Coin)';
       buyBtn.addEventListener('click', async (ev) => {
         ev.stopPropagation();
         try {
-          const mod = await import('../js/provadia_checkout_4rail_v48.mjs');
-          mod.openCheckout4RailModal({
+          const mod = await import('../js/provadia_checkout_4rail_v49.mjs');
+          mod.openCheckout4RailV49Modal({
             id: spec.id,
             title: spec.name,
             kind: 'hero_software',
