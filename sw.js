@@ -1555,8 +1555,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "json",
-    "bytes": 3246,
-    "sha256": "dc21cf76aa80ba2c8228c938604e3dd6e66679f7047e224338dd2a19b2eab252"
+    "bytes": 3988,
+    "sha256": "bfa35a70bb1e753a65449a9452e2c3704d70e59533fd24a68f8fa86d37850930"
   },
   "/js/provadia_v48_living_catalog.mjs": {
     "required": true,
