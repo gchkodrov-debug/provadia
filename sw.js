@@ -1739,8 +1739,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "json",
-    "bytes": 3314,
-    "sha256": "0f7b9634882832bda19f27780bc8ebd8d142a3d91e9a3a1cf1294e344e665840"
+    "bytes": 3650,
+    "sha256": "5b1ca6c1ae54d900833c30d79c0fa69d0cf036c41980d54c30a0aa9203b06bc2"
   },
   "/config/official_social_channels.json": {
     "required": true,
