@@ -20,6 +20,7 @@ import { i18nFx, SUPPORTED_LANGUAGES, SUPPORTED_CURRENCIES } from './i18n_fx_eng
 import { sharedVault } from './sqlite_wasm_opfs_vault.mjs';
 import { triggerBrowserDownload } from './open_exporters_v49.mjs';
 import { renderBladeWorkstation } from './workstation_renderer_v49.mjs';
+import { mountWebXRHologramButton } from '../../xr/WebXRHologramProjector.mjs';
 
 export const HOLOGRAM_STAGES_7 = Object.freeze([
   'PRESENT',
@@ -197,6 +198,7 @@ export function createEvolutionDockController(hostEl, {
   });
 
   controlsBox.append(langSel, currSel, muteBtn, buyBtn);
+  mountWebXRHologramButton(controlsBox, { id: `evo-xr-${suite.id}`, suiteLabel: suite.shortLabel, stageIdx: stageIndex });
   topBar.append(suiteTitleBox, controlsBox);
   root.appendChild(topBar);
 

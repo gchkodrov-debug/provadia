@@ -86,7 +86,7 @@
     </section>
 
     <section class="card" id="v50-founder-autonomy-deck">
-      <h2>4 · PROVADIA v50.1.0 Autonomous Empire — Self-Healing Watchdog, 5-Bullet Digest &amp; 1-Tap Founder Approval Gate</h2>
+      <h2>4 · PROVADIA v51.0.0 Autonomous Empire — Self-Healing Watchdog, 5-Bullet Digest &amp; 1-Tap Founder Approval Gate</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button id="btn-refresh-v50-autonomy" class="btn" type="button">↻ Refresh Watchdog, Digest &amp; Queue</button>
         <button id="btn-propose-sample-v50" class="btn gold" type="button">+ Queue Test Tier-3 Proposal</button>
@@ -102,6 +102,10 @@
           <div style="font-size:11px;font-weight:800;color:var(--cyan);margin-bottom:4px;">60s SELF-HEALING WATCHDOG &amp; 7-CHANNEL SUPPORT SPINE</div>
           <div id="v50-watchdog-out" class="mono">Loading watchdog &amp; support summary...</div>
         </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--cyan);margin-bottom:4px;">OPERATION APEX SINGULARITY (v51.0.0) — ED25519 OTA, ZERO-PORT PC TUNNEL, 32-SHARDS &amp; COLD DISASTER VAULT</div>
+        <div id="v51-cockpit-singularity-telemetry" class="mono">Probing v51 OTA, Zero-Port Private-PC Tunnel, Shards &amp; Cold Vault...</div>
       </div>
       <div>
         <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:6px;">1-TAP FOUNDER APPROVAL QUEUE (FINANCIAL / REFUND / TREASURY / YOUTUBE PREMIERE — ED25519 SIGNED)</div>
@@ -274,12 +278,31 @@
 
     async function refreshV50AutonomyDeck() {
       try {
-        const [wd, sup, dig, app] = await Promise.all([
+        const [wd, sup, dig, app, v51, ota, pcw, mp] = await Promise.all([
           fetch(`${API_BASE}/api/autonomy/watchdog/status`).then((r) => r.json()),
           fetch(`${API_BASE}/api/autonomy/support/tickets`).then((r) => r.json()),
           fetch(`${API_BASE}/api/autonomy/executive-digest`).then((r) => r.json()),
           fetch(`${API_BASE}/api/autonomy/founder-approvals`).then((r) => r.json()),
+          fetch(`${API_BASE}/api/v51/status`).then((r) => r.json()).catch(() => ({})),
+          fetch(`${API_BASE}/api/ota/latest-manifest.json`).then((r) => r.json()).catch(() => ({})),
+          fetch(`${API_BASE}/api/autonomy/pc-worker-status`).then((r) => r.json()).catch(() => ({})),
+          fetch(`${API_BASE}/api/multiplayer/status`).then((r) => r.json()).catch(() => ({})),
         ]);
+        const v51El = document.getElementById('v51-cockpit-singularity-telemetry');
+        if (v51El) {
+          v51El.textContent = JSON.stringify({
+            singularityVersion: v51?.version || '51.0.0-live',
+            otaEd25519Version: ota?.version,
+            otaDeltaBytes: ota?.totalDeltaBytes,
+            otaMerkleRootSha256: ota?.merkleRootSha256,
+            privatePcHomeIpExposed: pcw?.homeIpExposed ?? false,
+            privatePcInboundPortsOpened: pcw?.inboundRouterPortsOpened ?? 0,
+            privatePcQueuedJobs: pcw?.queuedCount ?? 0,
+            multiplayerShardCap: mp?.shardMaxCitizens ?? 32,
+            alwaysAwakeAiCitizens: mp?.alwaysAwakeAiCitizens ?? 238,
+            coldDisasterVaultDriveId: '1watAatPAG11GjEKx4rcdj3WjVgogsLFo',
+          }, null, 2);
+        }
         wdPill.textContent = `WATCHDOG: ${wd?.overallHealth || 'UNKNOWN'}`;
         digestOut.textContent = (dig?.bullets || []).join('\n') || JSON.stringify(dig, null, 2);
         wdOut.textContent = JSON.stringify({

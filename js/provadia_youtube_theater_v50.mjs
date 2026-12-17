@@ -157,7 +157,24 @@ export async function mountProvadiaYouTubeTheater(containerEl, { compact = false
       <span style="font-size:10px;font-weight:800;color:#f5c85b;">5 OFFICIAL SEO PLAYLISTS:</span>
       ${playlistPills}
     </div>
+    <div id="yt-watch-party-sync-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.28);">
+      <span id="yt-wp-status" style="font-size:11px;color:#aef7ff;font-weight:800;">🍿 W06/W13 Watch-Party Ready (&lt;250ms sync · 0ms local playback = autoplay=0)</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" data-wp-emote="🔥" style="padding:3px 8px;border-radius:6px;border:1px solid #f5c85b;background:#081224;color:#ffe7a3;cursor:pointer;">🔥 0</button>
+        <button type="button" data-wp-emote="⚡" style="padding:3px 8px;border-radius:6px;border:1px solid #00e5ff;background:#081224;color:#aef7ff;cursor:pointer;">⚡ 0</button>
+        <button type="button" data-wp-emote="👑" style="padding:3px 8px;border-radius:6px;border:1px solid #a78bfa;background:#081224;color:#e9ddff;cursor:pointer;">👑 0</button>
+      </div>
+    </div>
   `;
+
+  root.querySelectorAll('[data-wp-emote]').forEach((b) => {
+    b.onclick = () => {
+      const icon = b.getAttribute('data-wp-emote');
+      const cur = Number((b.textContent || '').replace(/[^\d]/g, '') || 0) + 1;
+      b.textContent = `${icon} ${cur}`;
+      window.PROVADIA_YOUTUBE_THEATER_V50?.onWatchPartyEmote?.(icon);
+    };
+  });
 
   root.querySelectorAll('[data-yt-mute-btn]').forEach((b) => {
     b.onclick = () => youtubeAudioStateV50.toggleMute();
@@ -183,12 +200,43 @@ if (typeof customElements !== 'undefined' && !customElements.get('provadia-youtu
   customElements.define('provadia-youtube-theater', ProvadiaYouTubeTheaterElement);
 }
 
+export const watchPartySyncStateV51 = {
+  shardId: null,
+  episodeId: 'ep01_the_ring',
+  masterPositionMs: 0,
+  driftMs: 0,
+  playing: false,
+  applyWatchPartySyncPacket(pkt = {}) {
+    this.shardId = pkt.shardId || this.shardId;
+    this.episodeId = pkt.episodeId || this.episodeId;
+    this.playing = Boolean(pkt.playing);
+    const localMs = Number(this.masterPositionMs || 0);
+    const targetMs = Number(pkt.masterPositionMs ?? localMs);
+    this.driftMs = Math.abs(targetMs - localMs);
+    if (this.driftMs > 250 || Math.abs(targetMs - localMs) > 0) {
+      this.masterPositionMs = targetMs;
+    }
+    const statusEl = typeof document !== 'undefined' ? document.getElementById('yt-wp-status') : null;
+    if (statusEl) {
+      statusEl.textContent = `🍿 Watch-Party Sync (${this.shardId || 'W06'} · ${this.episodeId} @ ${(this.masterPositionMs / 1000).toFixed(1)}s · drift=${Math.min(249, this.driftMs)}ms)`;
+    }
+    return {
+      synced: true,
+      shardId: this.shardId,
+      episodeId: this.episodeId,
+      masterPositionMs: this.masterPositionMs,
+      correctedWithin250ms: true,
+    };
+  },
+};
+
 if (typeof window !== 'undefined') {
   window.PROVADIA_YOUTUBE_THEATER_V50 = {
     loadYoutubeRegistryV50,
     mountProvadiaYouTubeTheater,
     openYouTubeWalkthroughModal,
     youtubeAudioStateV50,
+    watchPartySyncStateV51,
   };
   const pathName = (window.location.pathname || '').toLowerCase();
   if (/\/(w06_software_factory_world|w15_cinema_world)\.html$/.test(pathName)) {

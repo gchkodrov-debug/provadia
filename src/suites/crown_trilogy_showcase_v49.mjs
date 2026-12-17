@@ -21,6 +21,11 @@ import { openCheckout4RailV49Modal } from '../../js/provadia_checkout_4rail_v49.
 import { mountProvadiaYouTubeTheater, openYouTubeWalkthroughModal } from '/js/provadia_youtube_theater_v50.mjs';
 import { openMuseSupportDrawer } from '/js/provadia_muse_support_orb_v50.mjs';
 import { mountFollow10ChannelsBar } from '/js/provadia_follow_10channels_v50.mjs';
+import { mountCitizenWorldForge } from '/src/worlds/forge/CitizenWorldForge.mjs';
+import { openFinderAndArenaModal } from '/js/provadia_semantic_finder_fp16_v51.mjs';
+import { openWhisperVoiceModal } from '/src/voice/local_whisper_ptt.mjs';
+import { openChroniclesClueOracleModal } from '/src/worlds/clues/ChroniclesClueOracle.mjs';
+import { openDeedAndTaxModal } from '/js/provadia_offline_deed_shield_v51.mjs';
 
 export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hypernova_youth_20in1', onClose } = {}) {
   if (!containerEl) return null;
@@ -42,7 +47,7 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
   const titleSide = document.createElement('div');
   const syncTitle = () => {
     titleSide.innerHTML = `
-      <div style="font-size:11px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">PROVADIA v50.1.0 // ZERO-SUBSCRIPTION SOVEREIGN SHOWROOM</div>
+      <div style="font-size:11px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">PROVADIA v51.0.0 // OPERATION APEX SINGULARITY SHOWROOM</div>
       <h1 style="margin:4px 0;font-size:22px;font-weight:900;color:#f5c85b;">${i18nFx.t('crownTitle')}</h1>
       <div style="font-size:12px;color:#cfe7ff;">${i18nFx.t('crownSubtitle')}</div>
     `;
@@ -56,8 +61,23 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
   supportTopBtn.id = 'v50-crown-support-btn';
   supportTopBtn.textContent = '🛟 24/7 Muse Support';
   supportTopBtn.style.cssText = 'min-height:38px;padding:6px 14px;border-radius:10px;border:1px solid #f5c85b;background:rgba(245,200,91,0.16);color:#ffe7a3;font-weight:800;cursor:pointer;';
-  supportTopBtn.onclick = () => openMuseSupportDrawer({ door: 'web_suite', suiteId: activeSuiteId, appVersion: '50.1.0' });
-  headerActions.appendChild(supportTopBtn);
+  supportTopBtn.onclick = () => openMuseSupportDrawer({ door: 'web_suite', suiteId: activeSuiteId, appVersion: '51.0.0' });
+
+  const mkTopTool = (id, label, border, bg, color, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = id;
+    b.textContent = label;
+    b.style.cssText = `min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid ${border};background:${bg};color:${color};font-weight:800;font-size:11px;cursor:pointer;`;
+    b.onclick = fn;
+    return b;
+  };
+  const btnFinder = mkTopTool('v51-crown-finder-btn', '🔍 FP16 Search & AI Arena', '#00e5ff', 'rgba(0,229,255,0.14)', '#aef7ff', openFinderAndArenaModal);
+  const btnVoice = mkTopTool('v51-crown-voice-btn', '🎙️ Offline Voice (0B)', '#5ceab8', 'rgba(92,234,184,0.14)', '#b8ffe5', openWhisperVoiceModal);
+  const btnClue = mkTopTool('v51-crown-clue-btn', '🗝️ Clue Vaults', '#f5c85b', 'rgba(245,200,91,0.14)', '#ffe7a3', openChroniclesClueOracleModal);
+  const btnDeed = mkTopTool('v51-crown-deed-btn', '🛡️ 3-Device Deed & Tax', '#a78bfa', 'rgba(167,139,250,0.16)', '#e9ddff', () => openDeedAndTaxModal(getSuiteById(activeSuiteId)));
+
+  headerActions.append(supportTopBtn, btnFinder, btnVoice, btnClue, btnDeed);
 
   if (typeof onClose === 'function') {
     const closeBtn = document.createElement('button');
@@ -250,6 +270,12 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
   followHost.id = 'v50-crown-10channels';
   root.appendChild(followHost);
   mountFollow10ChannelsBar(followHost);
+
+  // 6. Pillar 1 Citizen World Forge & 70/30 Creator Bazar
+  const forgeHost = document.createElement('div');
+  forgeHost.id = 'v51-crown-citizen-forge';
+  root.appendChild(forgeHost);
+  mountCitizenWorldForge(forgeHost, { worldCode: 'WA13', parcelId: 'WA13_CROWN_SHOWROOM' });
 
   containerEl.appendChild(root);
   selectSuite(initialSuiteId);
