@@ -75,7 +75,7 @@ export async function mountVariant4FrontGateV54(container, opts = {}) {
       <div class="v4-hero-scrim" aria-hidden="true"></div>
       <div class="v4-shell">
         <header class="v4-topbar">
-          <div class="v4-brand-title">PROVADIA v54.0.0 • SOVEREIGN LIVING CIVILIZATION</div>
+          <div class="v4-brand-title">PROVADIA v54.1.0 • SOVEREIGN LIVING CIVILIZATION</div>
           <div class="v4-top-actions">
             <a class="v4-btn" href="/suites/?suite=empire&blade=1">${counts.totalLivingSoftwares || 97} SOFTWARES</a>
             <a class="v4-btn" href="/living_book.html">LIVING BOOK (101 STORIES)</a>
@@ -259,7 +259,7 @@ export async function mountVariant4FrontGateV54(container, opts = {}) {
   });
 
   window.__PROVADIA_VARIANT4_GATE__ = {
-    version: '54.0.0',
+    version: '54.1.0',
     getState: () => ({ ...sessionState }),
     openArms: () => toggleArms(true),
     closeArms: () => toggleArms(false),

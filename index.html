@@ -2687,17 +2687,18 @@ if (autoPanel || autoInst || qs.get('enter') === '1' || qs.get('stay') === 'city
 
   function buildHubBridge() {
     const api53 = window.__PROVADIA_V53__ || {};
+    const api81 = window.__PROVADIA_V8_1__ || {};
     return {
       showCityRegion: (cityId) => {
+        if (typeof api53.setMode === 'function') api53.setMode(false);
         if (typeof window.showCityRegion === 'function') window.showCityRegion(cityId);
-        else if (typeof api53.showCityRegion === 'function') api53.showCityRegion(cityId);
       },
       setCelestialMode: (flag) => {
-        if (typeof window.setCelestialCitadelModeV53 === 'function') window.setCelestialCitadelModeV53(flag);
-        else if (typeof api53.setCelestialCitadelModeV53 === 'function') api53.setCelestialCitadelModeV53(flag);
+        if (typeof api53.setMode === 'function') api53.setMode(Boolean(flag));
       },
       setLightingPreset: (preset) => {
-        if (typeof window.applyTimeOfDayPreset === 'function') window.applyTimeOfDayPreset(preset);
+        const mapped = preset === 'DAY' ? 'DAYLIGHT' : (preset === 'NIGHT' ? 'NIGHT' : 'SUNSET');
+        if (typeof api81.setTimeOfDay === 'function') api81.setTimeOfDay(mapped);
       },
       focusOrbitUnit: (u) => {
         if (u && Array.isArray(u.coordinates) && typeof window.flyCameraToCoordinates === 'function') {

@@ -117,7 +117,9 @@ html, body {
   height: 92px;
   border-radius: 50%;
   border: 2px solid var(--v54-gold-bright);
-  background: radial-gradient(circle at 38% 32%, #1d2f4e 0%, #091224 68%, #040812 100%);
+  background-color: #070b14;
+  background-image: radial-gradient(circle at 38% 32%, #1d2f4e 0%, #091224 68%, #040812 100%);
+  color: #f5c85b;
   box-shadow: 0 0 28px rgba(212, 175, 55, 0.35), 0 0 16px rgba(56, 189, 248, 0.25), inset 0 0 14px rgba(246, 216, 120, 0.25);
   cursor: pointer;
   z-index: 2;
@@ -287,7 +289,7 @@ html, body {
 /* Left Directory Rack (Worlds / Islands / Orbit Units) */
 .v54-left-rack {
   position: fixed;
-  top: 186px;
+  top: 204px;
   left: 16px;
   bottom: 102px;
   width: min(360px, calc(42vw - 24px));
@@ -396,7 +398,7 @@ html, body {
 /* Right Active-World Inspector (Default W13 Aurelia Golden Dome + 10 Social Channels) */
 .v54-right-inspector {
   position: fixed;
-  top: 186px;
+  top: 204px;
   right: 16px;
   bottom: 102px;
   width: min(390px, calc(44vw - 24px));
@@ -810,7 +812,14 @@ html, body {
   height: 20px;
 }
 
-/* Responsive Breakpoints (Tablet 1024px & Mobile 390px) */
+/* Responsive Breakpoints (Medium 1400px, Tablet 1024px & Mobile 390px) */
+@media (max-width: 1400px) {
+  .v54-left-rack,
+  .v54-right-inspector {
+    top: 218px;
+  }
+}
+
 @media (max-width: 1024px) {
   .v4-arms-grid {
     grid-template-columns: 1fr;
