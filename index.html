@@ -16,14 +16,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="canonical" href="https://provadiacoin.com/" />
-<meta name="description" content="PROVADIA v54.0.0 — Operation Celestial Citadel: Real 3D Walkable/Flyable Sky-Orbit Archipelago, 1,000-Video Golden Mandala Portals, 94 Orbital Units, Free WA13 Home &amp; Chain 777111." />
+<meta name="description" content="PROVADIA v54.1.0 — Operation Celestial Citadel: Real 3D Walkable/Flyable Sky-Orbit Archipelago, 1,000-Video Golden Mandala Portals, 94 Orbital Units, Free WA13 Home &amp; Chain 777111." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="PROVADIA v54.0.0 — Operation Celestial Citadel &amp; Living Digital Civilization" />
+<meta property="og:title" content="PROVADIA v54.1.0 — Operation Celestial Citadel &amp; Living Digital Civilization" />
 <meta property="og:description" content="Enter through the XENOPHANTOM Bio-Core 9-Door Sign-In Gate into the walkable Celestial Citadel Sky-Orbit Archipelago, 1,000-video 3D Mandala Portals, free WA13 home, and Five Customer Doors." />
 <meta property="og:url" content="https://provadiacoin.com/" />
 <meta property="og:image" content="https://provadiacoin.com/icons/provadia-coin-512.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<title>PROVADIA v54.0.0 — Operation Celestial Citadel &amp; Living Digital Civilization</title>
+<title>PROVADIA v54.1.0 — Operation Celestial Citadel &amp; Living Digital Civilization</title>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2686,17 +2686,18 @@ if (autoPanel || autoInst || qs.get('enter') === '1' || qs.get('stay') === 'city
   import { initTownStorySyncV54 } from '/js/provadia_town_story_sync_v54.mjs';
 
   function buildHubBridge() {
-    const api53 = window.__PROVADIA_V53__ || {};
-    const api81 = window.__PROVADIA_V8_1__ || {};
     return {
-      showCityRegion: (cityId) => {
+      showCityRegion: async (cityId) => {
+        const api53 = window.__PROVADIA_V53__ || {};
         if (typeof api53.setMode === 'function') api53.setMode(false);
-        if (typeof window.showCityRegion === 'function') window.showCityRegion(cityId);
+        if (typeof window.showCityRegion === 'function') await window.showCityRegion(cityId);
       },
       setCelestialMode: (flag) => {
+        const api53 = window.__PROVADIA_V53__ || {};
         if (typeof api53.setMode === 'function') api53.setMode(Boolean(flag));
       },
       setLightingPreset: (preset) => {
+        const api81 = window.__PROVADIA_V8_1__ || {};
         const mapped = preset === 'DAY' ? 'DAYLIGHT' : (preset === 'NIGHT' ? 'NIGHT' : 'SUNSET');
         if (typeof api81.setTimeOfDay === 'function') api81.setTimeOfDay(mapped);
       },
@@ -2715,6 +2716,10 @@ if (autoPanel || autoInst || qs.get('enter') === '1' || qs.get('stay') === 'city
 
     if (enterNow) {
       if (veil) veil.style.display = 'none';
+      if (document.body) document.body.classList.remove('on-landing');
+      if (typeof window.finishLandingDismiss === 'function') {
+        try { window.finishLandingDismiss(); } catch (_) {}
+      }
       await mountInCityMechanicalHubV54(buildHubBridge());
       await initTownStorySyncV54();
     } else if (veil) {

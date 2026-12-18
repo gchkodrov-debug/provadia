@@ -307,15 +307,15 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 215596,
-    "sha256": "ab4bf689200ef9c848717c8e9c7becf90deadb236134021660fc81a08dc9876f"
+    "bytes": 215871,
+    "sha256": "0101d48c5990e3ffeccb4b7d05b9a3dc3a40ccaaa3c4832645a19456027a3d83"
   },
   "/index.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 215596,
-    "sha256": "ab4bf689200ef9c848717c8e9c7becf90deadb236134021660fc81a08dc9876f"
+    "bytes": 215871,
+    "sha256": "0101d48c5990e3ffeccb4b7d05b9a3dc3a40ccaaa3c4832645a19456027a3d83"
   },
   "/favicon.ico": {
     "required": true,
