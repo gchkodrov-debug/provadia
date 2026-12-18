@@ -1,4 +1,6 @@
 // PROVADIA v54.0.0 — W13 Social Universe Strict HTTP 200 ACK & 409 Stale Conflict Guard
+const W13_API_BASE = (typeof window !== 'undefined' && /provadiacoin\.com$/i.test(window.location.hostname)) ? 'https://api.provadiacoin.com' : '';
+
 export function initW13AckGuardV54() {
   const state = {
     citizenId: 'CITIZEN-W13-DEFAULT',
@@ -34,7 +36,7 @@ export function initW13AckGuardV54() {
     banner.style.borderColor = '#38bdf8';
     banner.textContent = 'Syncing arrangement with server (awaiting HTTP 200 ACK)...';
 
-    const res = await fetch('/api/citizen/arrangement', {
+    const res = await fetch(`${W13_API_BASE}/api/citizen/arrangement`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -77,7 +79,7 @@ export function initW13AckGuardV54() {
 
   async function resetArrangement(opts = {}) {
     const banner = ensureBanner();
-    const res = await fetch(`/api/citizen/arrangement?citizenId=${encodeURIComponent(opts.citizenId || state.citizenId)}&screen=w13_social_universe`, {
+    const res = await fetch(`${W13_API_BASE}/api/citizen/arrangement?citizenId=${encodeURIComponent(opts.citizenId || state.citizenId)}&screen=w13_social_universe`, {
       method: 'DELETE',
     });
     const data = await res.json().catch(() => ({}));

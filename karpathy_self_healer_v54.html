@@ -81,8 +81,9 @@
     }
 
     document.getElementById('kh-run-btn').addEventListener('click', async () => {
+      const apiBase = /provadiacoin\.com$/i.test(window.location.hostname) ? 'https://api.provadiacoin.com' : '';
       try {
-        const r = await fetch('/api/v54/karpathy-healer/run-cycle', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        const r = await fetch(`${apiBase}/api/v54/karpathy-healer/run-cycle`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
         if (r.ok) {
           const d = await r.json();
           if (d.ledger) return render(d.ledger);

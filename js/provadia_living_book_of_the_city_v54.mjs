@@ -1,4 +1,6 @@
 // PROVADIA v54.0.0 — 7-Agent Living Book Studio Client Module
+const API_BASE = (typeof window !== 'undefined' && /provadiacoin\.com$/i.test(window.location.hostname)) ? 'https://api.provadiacoin.com' : '';
+
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -132,7 +134,7 @@ export async function bootLivingBookStudioV54() {
     if (bc) bc.postMessage(nextState);
     if (statusEl) statusEl.textContent = `SYNCED ${ep.id} (${ep.primaryWorld} / ${ep.primaryIsland}) ACROSS ALL 29 WORLDS & 30 ISLANDS`;
     try {
-      await fetch('/api/v54/living-book/city-state', {
+      await fetch(`${API_BASE}/api/v54/living-book/city-state`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ activeEpisodeId: ep.id }),
@@ -143,7 +145,7 @@ export async function bootLivingBookStudioV54() {
   async function runAgentsLocalAndServer(ep) {
     let serverLogs = null;
     try {
-      const r = await fetch('/api/v54/living-book/run-7agents', {
+      const r = await fetch(`${API_BASE}/api/v54/living-book/run-7agents`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ episodeId: ep.id, worldCode: ep.primaryWorld }),
