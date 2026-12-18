@@ -745,13 +745,13 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
     deckTrim.position.y = -1.6;
     grp.add(deck, deckTrim);
 
-    // Walkable Glass/Stone Balcony Balustrade Rim + Front Overlook Terrace overlooking archipelago
+    // Walkable Glass/Stone Balcony Balustrade Rim + Southeast Overlook Terrace overlooking archipelago
     const frontRail = new THREE.Mesh(new THREE.BoxGeometry(promW, 0.95, 0.55), matStoneCream);
     frontRail.position.set(0, 0.48, promD * 0.5 - 0.35);
     const balconyExt = new THREE.Mesh(new THREE.BoxGeometry(14, 2.4, 4.4), matCausewayFloor);
-    balconyExt.position.set(2, 0.0, promD * 0.5 + 1.0);
+    balconyExt.position.set(promW * 0.5 - 6.0, 0.0, promD * 0.5 + 1.0);
     const balconyRail = new THREE.Mesh(new THREE.BoxGeometry(14.2, 0.85, 0.45), matGoldTrim);
-    balconyRail.position.set(2, 1.55, promD * 0.5 + 3.0);
+    balconyRail.position.set(promW * 0.5 - 6.0, 1.55, promD * 0.5 + 3.0);
     grp.add(frontRail, balconyExt, balconyRail);
 
     // Upper Citadel Architecture (Gothic Twin Towers + Arch Colonnade + Warm Windows)
@@ -1214,11 +1214,11 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
       playerState.freeFlight = false;
       playerState.standingOrbitId = orbitNW.id;
       const base = orbitNW.group.position;
-      playerState.deckPos.set(base.x + 2, base.y + 1.2, base.z + orbitNW.halfD + 0.1);
+      playerState.deckPos.set(base.x + orbitNW.halfW - 4.0, base.y + 1.2, base.z + orbitNW.halfD + 1.2);
       camera.fov = 58;
       camera.updateProjectionMatrix();
-      camera.position.set(playerState.deckPos.x, playerState.deckPos.y + 2.35, playerState.deckPos.z);
-      controls.target.set(16, 34, -46);
+      camera.position.set(playerState.deckPos.x, playerState.deckPos.y + 3.0, playerState.deckPos.z);
+      controls.target.set(10, 22, -52);
       controls.update();
       return { pose: key, deckPos: playerState.deckPos.toArray(), cameraPos: camera.position.toArray(), standingOrbitId: playerState.standingOrbitId };
     }

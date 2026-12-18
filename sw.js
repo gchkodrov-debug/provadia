@@ -2001,8 +2001,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "expectedType": "javascript"
   },
   "/world/celestial-citadel-orbit-v53.mjs": {
-    "bytes": 65558,
-    "sha256": "3440293704e61aa68e5da3bb2f095c038c8735492ee31399f68947f8f93d714b",
+    "bytes": 65611,
+    "sha256": "dfdb73f1eee740a51b20eda62d7014306f6bb062c68251352fc89405a8cf859c",
     "expectedType": "javascript"
   },
   "/js/provadia_celestial_real_estate_v53.mjs": {
