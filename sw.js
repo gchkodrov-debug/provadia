@@ -1986,8 +1986,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "expectedType": "javascript"
   },
   "/config/celestial_orbit_real_estate_v53.json": {
-    "bytes": 97105,
-    "sha256": "1d1b1ce754ae44eab6b668678e1a5d4be478f9919918bff5ec416ebb9e9589b1",
+    "bytes": 97152,
+    "sha256": "ae550a2a5a3331a5da7bddf7aba53a6158901b89c4c5795d4655891497edc3ba",
     "expectedType": "json"
   },
   "/config/founder_price_schedule.json": {
@@ -2001,8 +2001,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "expectedType": "javascript"
   },
   "/world/celestial-citadel-orbit-v53.mjs": {
-    "bytes": 64825,
-    "sha256": "02614d77adad4ce1b8333a58b6e17052e396bb6bf804a8f4a71ce9ffec804a91",
+    "bytes": 65558,
+    "sha256": "3440293704e61aa68e5da3bb2f095c038c8735492ee31399f68947f8f93d714b",
     "expectedType": "javascript"
   },
   "/js/provadia_celestial_real_estate_v53.mjs": {

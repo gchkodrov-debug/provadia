@@ -612,13 +612,13 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
   // Secondary Background Multi-Arch Viaduct
   addViaduct(zone2, new THREE.Vector3(-42, 18.0, -52), new THREE.Vector3(-6, 18.0, -68), 4, 18.0, 5.8);
 
-  // CENTRAL SPIRE CITADEL ISLAND (Right-Center Hero Cathedral + Pantheon + 3 Waterfalls)
+  // CENTRAL SPIRE CITADEL ISLAND (Right-Center Hero Cathedral + Pantheon + Waterfalls)
   const citadelGroup = new THREE.Group();
-  citadelGroup.add(createCliffIsland(26, 22, -74, 34, 28, 40));
+  citadelGroup.add(createCliffIsland(26, 18, -74, 34, 28, 36));
   // Terraced Mediterranean Villas & Warm Glowing Sanctuary Houses
   const villaCoords = [
-    [10, 22, -58, 7, 7, 6], [20, 24, -55, 8, 8, 7], [32, 23, -54, 7, 9, 6],
-    [42, 24, -60, 8, 7, 7], [14, 28, -68, 9, 10, 8], [38, 29, -68, 9, 10, 8],
+    [10, 18, -58, 7, 7, 6], [20, 20, -55, 8, 8, 7], [32, 19, -54, 7, 9, 6],
+    [42, 20, -60, 8, 7, 7], [14, 24, -68, 9, 10, 8], [38, 25, -68, 9, 10, 8],
   ];
   for (const [vx, vy, vz, vw, vh, vd] of villaCoords) {
     const body = new THREE.Mesh(new THREE.BoxGeometry(vw, vh, vd), matStoneCream);
@@ -631,29 +631,29 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
     citadelGroup.add(body, roof, win);
   }
   // Teal-Domed Pantheon Rotunda on right terrace
-  const pantheonCyl = new THREE.Mesh(new THREE.CylinderGeometry(8.8, 9.4, 8.5, 14), matStoneCream);
-  pantheonCyl.position.set(37, 29, -62);
-  const pantheonDome = new THREE.Mesh(new THREE.SphereGeometry(8.5, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), matDomeCopper);
-  pantheonDome.position.set(37, 33.2, -62);
+  const pantheonCyl = new THREE.Mesh(new THREE.CylinderGeometry(8.2, 8.8, 7.5, 14), matStoneCream);
+  pantheonCyl.position.set(37, 24, -64);
+  const pantheonDome = new THREE.Mesh(new THREE.SphereGeometry(8.0, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), matDomeCopper);
+  pantheonDome.position.set(37, 27.8, -64);
   citadelGroup.add(pantheonCyl, pantheonDome);
 
-  // Towering Multi-Spire Crystalline Cathedral reaching Y = 118m
-  const cathBase = new THREE.Mesh(new THREE.BoxGeometry(22, 28, 22), matStoneCream);
-  cathBase.position.set(24, 38, -76);
-  const cathCentralSpire = new THREE.Mesh(new THREE.ConeGeometry(6.8, 62, 6), matCrystalTeal);
-  cathCentralSpire.position.set(24, 86, -76);
-  const cathGlowSlit = new THREE.Mesh(new THREE.BoxGeometry(3.2, 20, 22.4), matCrystalCyan);
-  cathGlowSlit.position.set(24, 42, -76);
+  // Towering Multi-Spire Crystalline Cathedral (Peak Y = 77m, sitting cleanly beneath Astrolabe Armillary Sphere)
+  const cathBase = new THREE.Mesh(new THREE.BoxGeometry(20, 22, 20), matStoneCream);
+  cathBase.position.set(24, 30, -82);
+  const cathCentralSpire = new THREE.Mesh(new THREE.ConeGeometry(6.0, 38, 6), matCrystalTeal);
+  cathCentralSpire.position.set(24, 58, -82);
+  const cathGlowSlit = new THREE.Mesh(new THREE.BoxGeometry(3.0, 16, 20.4), matCrystalCyan);
+  cathGlowSlit.position.set(24, 33, -82);
   citadelGroup.add(cathBase, cathCentralSpire, cathGlowSlit);
-  for (const [sx, sz, h] of [[-8, 8, 34], [8, 8, 36], [-8, -8, 32], [8, -8, 34]]) {
-    const flank = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 3.2, h, 8), matStoneWarm);
-    flank.position.set(24 + sx, 38 + h * 0.5, -76 + sz);
-    const tip = new THREE.Mesh(new THREE.ConeGeometry(2.8, 12, 6), matCrystalCyan);
-    tip.position.set(24 + sx, 38 + h + 6, -76 + sz);
+  for (const [sx, sz, h] of [[-7.5, 7.5, 22], [7.5, 7.5, 24], [-7.5, -7.5, 20], [7.5, -7.5, 22]]) {
+    const flank = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.8, h, 8), matStoneWarm);
+    flank.position.set(24 + sx, 30 + h * 0.5, -82 + sz);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(2.5, 9, 6), matCrystalCyan);
+    tip.position.set(24 + sx, 30 + h + 4.5, -82 + sz);
     citadelGroup.add(flank, tip);
   }
-  addWaterfallAndMist(citadelGroup, 14, 21, -14, -50, 7.5, 0.12);
-  addWaterfallAndMist(citadelGroup, 35, 21, -14, -49, 8.2, -0.15);
+  addWaterfallAndMist(citadelGroup, 14, 17, -14, -50, 7.5, 0.12);
+  addWaterfallAndMist(citadelGroup, 35, 17, -14, -49, 8.2, -0.15);
   zone2.add(citadelGroup);
 
   // Scattered Lagoon Islets
@@ -745,10 +745,14 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
     deckTrim.position.y = -1.6;
     grp.add(deck, deckTrim);
 
-    // Walkable Glass/Stone Balcony Balustrade Rim overlooking archipelago
-    const frontRail = new THREE.Mesh(new THREE.BoxGeometry(promW, 1.1, 0.55), matStoneCream);
-    frontRail.position.set(0, 0.55, promD * 0.5 - 0.35);
-    grp.add(frontRail);
+    // Walkable Glass/Stone Balcony Balustrade Rim + Front Overlook Terrace overlooking archipelago
+    const frontRail = new THREE.Mesh(new THREE.BoxGeometry(promW, 0.95, 0.55), matStoneCream);
+    frontRail.position.set(0, 0.48, promD * 0.5 - 0.35);
+    const balconyExt = new THREE.Mesh(new THREE.BoxGeometry(14, 2.4, 4.4), matCausewayFloor);
+    balconyExt.position.set(2, 0.0, promD * 0.5 + 1.0);
+    const balconyRail = new THREE.Mesh(new THREE.BoxGeometry(14.2, 0.85, 0.45), matGoldTrim);
+    balconyRail.position.set(2, 1.55, promD * 0.5 + 3.0);
+    grp.add(frontRail, balconyExt, balconyRail);
 
     // Upper Citadel Architecture (Gothic Twin Towers + Arch Colonnade + Warm Windows)
     const keep = new THREE.Mesh(new THREE.BoxGeometry(16 * scaleXZ, 16, 12 * scaleXZ), matStoneCream);
@@ -761,17 +765,17 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
     rightDome.position.set(10 * scaleXZ, 11, -2 * scaleXZ);
     grp.add(keep, keepSpire, rightVilla, rightDome);
 
-    // Hanging Inverted "Doctor Strange" Cyan-Crystal Stalactite Under-Towers
+    // Hanging Inverted "Doctor Strange" Cyan-Crystal Stalactite Under-Towers (flanking overlook clearly)
     if (invertedStalactites) {
-      const stalPositions = [[-10, -2, 0], [0, -2, 4], [10, -2, -2], [-4, -2, -8], [6, -2, 6]];
+      const stalPositions = [[-16, -2, 6], [-10, -2, -2], [16, -2, 6], [-4, -2, -10], [8, -2, -6]];
       for (const [sx, sy, sz] of stalPositions) {
-        const h = 18 + Math.abs(sx) * 1.1;
+        const h = 20 + Math.abs(sx) * 0.9;
         const shaft = new THREE.Mesh(new THREE.ConeGeometry(3.8, h, 6), matStoneWarm);
         shaft.rotation.x = Math.PI;
         shaft.position.set(sx * scaleXZ, sy - h * 0.5, sz * scaleXZ);
-        const crystalTip = new THREE.Mesh(new THREE.ConeGeometry(2.6, 11, 5), matCrystalCyan);
+        const crystalTip = new THREE.Mesh(new THREE.ConeGeometry(2.6, 12, 5), matCrystalCyan);
         crystalTip.rotation.x = Math.PI;
-        crystalTip.position.set(sx * scaleXZ, sy - h - 5.2, sz * scaleXZ);
+        crystalTip.position.set(sx * scaleXZ, sy - h - 5.5, sz * scaleXZ);
         grp.add(shaft, crystalTip);
       }
       // Elevated Curved Sky-Arch Viaduct arm attached to the orbiting rock
@@ -797,31 +801,33 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
 
   const orbitNW = buildOrbitingDistrict({
     id: 'ZONE_3_ORBIT_NW_INVERTED',
-    anchor: new THREE.Vector3(-44, 124, -88),
+    anchor: new THREE.Vector3(-108, 108, -165),
     orbitAmp: new THREE.Vector3(5.5, 2.2, 4.0),
     freq: 0.22,
     phase: 0.0,
-    scaleXZ: 1.05,
+    scaleXZ: 1.35,
     invertedStalactites: true,
   });
   const orbitHorizon = buildOrbitingDistrict({
     id: 'ZONE_3_ORBIT_HORIZON_CITADEL',
-    anchor: new THREE.Vector3(0, 150, -148),
+    anchor: new THREE.Vector3(-18, 118, -225),
     orbitAmp: new THREE.Vector3(6.5, 2.8, 3.5),
     freq: 0.17,
     phase: 2.1,
-    scaleXZ: 1.0,
+    scaleXZ: 1.25,
     invertedStalactites: true,
   });
   const orbitNE = buildOrbitingDistrict({
     id: 'ZONE_3_ORBIT_NE_CANTILEVER',
-    anchor: new THREE.Vector3(60, 134, -82),
+    anchor: new THREE.Vector3(126, 116, -172),
     orbitAmp: new THREE.Vector3(5.0, 2.4, 4.5),
     freq: 0.20,
     phase: 4.2,
-    scaleXZ: 1.0,
+    scaleXZ: 1.35,
     invertedStalactites: true,
   });
+  // Sweeping Elevated 6-Arch Sky-Viaduct spanning between upper orbiting citadels
+  addViaduct(zone3, new THREE.Vector3(-92, 96, -172), new THREE.Vector3(-28, 102, -215), 6, 98, 6.2);
   rootGroup.add(zone3);
 
   // =========================================================================
@@ -830,7 +836,7 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
   const zone4 = new THREE.Group();
   zone4.name = 'ZONE_4_GOLDEN_ASTROLABE_RINGS';
 
-  const astrolabeCenter = new THREE.Vector3(2, 246, -104);
+  const astrolabeCenter = new THREE.Vector3(-4, 206, -295);
   const astrolabeGroup = new THREE.Group();
   astrolabeGroup.position.copy(astrolabeCenter);
 
@@ -866,29 +872,29 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
     return g;
   }
 
-  const giantClockGear1 = buildClockworkGear(56, 40, 24);
-  giantClockGear1.position.set(22, 54, -26);
-  giantClockGear1.rotation.set(0.55, -0.25, 0);
+  const giantClockGear1 = buildClockworkGear(88, 64, 28);
+  giantClockGear1.position.set(34, 48, -25);
+  giantClockGear1.rotation.set(0.68, -0.22, 0);
 
-  const giantClockGear2 = buildClockworkGear(36, 24, 18);
-  giantClockGear2.position.set(-48, 36, -18);
-  giantClockGear2.rotation.set(0.45, 0.35, 0);
+  const giantClockGear2 = buildClockworkGear(58, 40, 20);
+  giantClockGear2.position.set(-56, 36, -18);
+  giantClockGear2.rotation.set(0.58, 0.28, 0);
 
-  const romanAzimuthRing = new THREE.Mesh(new THREE.TorusGeometry(46, 2.2, 10, 48), matGoldTrim);
+  const romanAzimuthRing = new THREE.Mesh(new THREE.TorusGeometry(72, 2.8, 10, 48), matGoldTrim);
   romanAzimuthRing.rotation.x = Math.PI / 2 - 0.32;
 
   // 3-Gimbal Counter-Rotating Golden Armillary Sphere (MECH-04)
-  const gimbal1 = new THREE.Mesh(new THREE.TorusGeometry(24, 1.35, 10, 48), matGoldTrim);
-  const gimbal2 = new THREE.Mesh(new THREE.TorusGeometry(20, 1.20, 10, 42), matGoldTrim);
-  const gimbal3 = new THREE.Mesh(new THREE.TorusGeometry(15.5, 1.05, 10, 36), matGoldTrim);
-  const solarCore = new THREE.Mesh(new THREE.SphereGeometry(5.2, 20, 16), matWarmWindow);
+  const gimbal1 = new THREE.Mesh(new THREE.TorusGeometry(38, 1.9, 10, 48), matGoldTrim);
+  const gimbal2 = new THREE.Mesh(new THREE.TorusGeometry(31, 1.65, 10, 42), matGoldTrim);
+  const gimbal3 = new THREE.Mesh(new THREE.TorusGeometry(24, 1.4, 10, 36), matGoldTrim);
+  const solarCore = new THREE.Mesh(new THREE.SphereGeometry(7.5, 20, 16), matWarmWindow);
 
   astrolabeGroup.add(giantClockGear1, giantClockGear2, romanAzimuthRing, gimbal1, gimbal2, gimbal3, solarCore);
   zone4.add(astrolabeGroup);
 
   // Walkable Golden Astrolabe Sky-Deck (Y = 228.0m) hosting SKY-CROWN-06
   const astrolabeDeck = new THREE.Group();
-  astrolabeDeck.position.set(0, 228.0, -92);
+  astrolabeDeck.position.set(8, 228.0, -310);
   const deckDisc = new THREE.Mesh(new THREE.CylinderGeometry(16, 13, 2.2, 24), matCausewayFloor);
   deckDisc.position.y = -1.1;
   const deckGoldRim = new THREE.Mesh(new THREE.TorusGeometry(16.2, 0.7, 8, 32), matGoldTrim);
@@ -902,11 +908,11 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
   // =========================================================================
   const SKY_LIFT_PADS = [
     { id: 'LIFT-CAUSEWAY', label: 'Causeway Crystal Pad', pos: new THREE.Vector3(-4.2, 1.4, 24), camPos: new THREE.Vector3(-4.2, 3.2, 31), lookAt: new THREE.Vector3(-2, 18, -45), orbitRef: null },
-    { id: 'LIFT-CITADEL', label: 'Central Citadel Terrace', pos: new THREE.Vector3(20, 22.0, -54), camPos: new THREE.Vector3(20, 24.0, -47), lookAt: new THREE.Vector3(10, 48, -60), orbitRef: null },
-    { id: 'LIFT-ORBIT-NW', label: 'NW Orbit Inverted Citadel', pos: new THREE.Vector3(0, 0, 10), camPos: new THREE.Vector3(0, 2.6, 12.5), lookAt: new THREE.Vector3(10, -28, 34), orbitRef: orbitNW },
-    { id: 'LIFT-ORBIT-HORIZON', label: 'Horizon Orbit Citadel', pos: new THREE.Vector3(0, 0, 10), camPos: new THREE.Vector3(0, 2.6, 12.5), lookAt: new THREE.Vector3(0, -32, 40), orbitRef: orbitHorizon },
-    { id: 'LIFT-ORBIT-NE', label: 'NE Cantilever Sky-Promenade', pos: new THREE.Vector3(0, 0, 10), camPos: new THREE.Vector3(0, 2.6, 12.5), lookAt: new THREE.Vector3(-12, -28, 32), orbitRef: orbitNE },
-    { id: 'LIFT-ASTROLABE-DECK', label: 'Golden Astrolabe Sky-Deck (228m)', pos: new THREE.Vector3(0, 228.0, -92), camPos: new THREE.Vector3(0, 230.2, -83), lookAt: new THREE.Vector3(0, 198, -104), orbitRef: null },
+    { id: 'LIFT-CITADEL', label: 'Central Citadel Terrace', pos: new THREE.Vector3(20, 18.0, -54), camPos: new THREE.Vector3(20, 20.0, -47), lookAt: new THREE.Vector3(10, 48, -60), orbitRef: null },
+    { id: 'LIFT-ORBIT-NW', label: 'NW Orbit Inverted Citadel', pos: new THREE.Vector3(0, 0, 10), camPos: new THREE.Vector3(2, 3.55, 19.0), lookAt: new THREE.Vector3(16, -34, 46), orbitRef: orbitNW },
+    { id: 'LIFT-ORBIT-HORIZON', label: 'Horizon Orbit Citadel', pos: new THREE.Vector3(0, 0, 10), camPos: new THREE.Vector3(2, 3.55, 17.6), lookAt: new THREE.Vector3(0, -32, 48), orbitRef: orbitHorizon },
+    { id: 'LIFT-ORBIT-NE', label: 'NE Cantilever Sky-Promenade', pos: new THREE.Vector3(0, 0, 10), camPos: new THREE.Vector3(2, 3.55, 19.0), lookAt: new THREE.Vector3(-18, -32, 42), orbitRef: orbitNE },
+    { id: 'LIFT-ASTROLABE-DECK', label: 'Golden Astrolabe Sky-Deck (228m)', pos: new THREE.Vector3(8, 228.0, -310), camPos: new THREE.Vector3(8, 230.4, -301), lookAt: new THREE.Vector3(0, 198, -280), orbitRef: null },
   ];
   for (const pad of SKY_LIFT_PADS) {
     const pGrp = new THREE.Group();
@@ -928,32 +934,32 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
 
   const atlasMux = new VideoPortalSpriteAtlasV53(THREE, currentTier.gridN);
   const HERO_PORTAL_SPECS = [
-    { pos: [-47, 36, -18], rotY: 0.42, radius: 13.5, isStar: true },   // Hero Left Jungle Pyramid Star Mandala
-    { pos: [-32, 24, -44], rotY: 0.26, radius: 7.4, isStar: false },   // Mid-Left Spiral Galaxy Oval
-    { pos: [-21, 25, -66], rotY: 0.16, radius: 5.5, isStar: false },   // Inner-Left Desert Canyon
-    { pos: [-6, 22, -86], rotY: 0.05, radius: 5.8, isStar: true },     // Center Dragon Rift
-    { pos: [4, 27, -90], rotY: -0.05, radius: 5.2, isStar: true },     // Center Astral Starlight Rift
-    { pos: [38, 60, -108], rotY: -0.18, radius: 6.8, isStar: false },  // Upper-Right Nebula Orb
-    { pos: [44, 30, -48], rotY: -0.32, radius: 9.2, isStar: true },    // Mid-Right Pegasus Diamond Mandala
-    { pos: [54, 39, -20], rotY: -0.44, radius: 14.2, isStar: true },   // Hero Right Neon Cyber-City Star Mandala
-    // Additional orbital & skyline 3D video portals (slots 09..25)
-    { pos: [-62, 68, -68], rotY: 0.35, radius: 7.5, isStar: true },
-    { pos: [66, 72, -64], rotY: -0.35, radius: 7.5, isStar: true },
-    { pos: [-24, 96, -86], rotY: 0.20, radius: 6.5, isStar: false },
-    { pos: [26, 98, -86], rotY: -0.20, radius: 6.5, isStar: false },
-    { pos: [-46, 138, -66], rotY: 0.30, radius: 7.2, isStar: true },
-    { pos: [58, 146, -64], rotY: -0.30, radius: 7.2, isStar: true },
-    { pos: [0, 166, -124], rotY: 0.0, radius: 8.0, isStar: true },
-    { pos: [-18, 42, -32], rotY: 0.15, radius: 5.0, isStar: false },
-    { pos: [18, 44, -34], rotY: -0.15, radius: 5.0, isStar: false },
-    { pos: [-78, 34, -8], rotY: 0.55, radius: 6.4, isStar: true },
-    { pos: [78, 36, -8], rotY: -0.55, radius: 6.4, isStar: true },
-    { pos: [-38, 182, -108], rotY: 0.22, radius: 6.8, isStar: false },
-    { pos: [38, 184, -108], rotY: -0.22, radius: 6.8, isStar: false },
-    { pos: [-14, 212, -110], rotY: 0.10, radius: 6.2, isStar: true },
-    { pos: [14, 212, -110], rotY: -0.10, radius: 6.2, isStar: true },
-    { pos: [-54, 112, -118], rotY: 0.28, radius: 6.6, isStar: false },
-    { pos: [54, 114, -118], rotY: -0.28, radius: 6.6, isStar: false },
+    { pos: [-48, 34, -18], rotY: 0.42, radius: 12.0, isStar: true },   // Hero Left Jungle Pyramid Star Mandala
+    { pos: [-31, 21, -46], rotY: 0.26, radius: 6.4, isStar: false },   // Mid-Left Spiral Galaxy Oval
+    { pos: [-18, 22, -72], rotY: 0.16, radius: 4.8, isStar: false },   // Inner-Left Desert Canyon
+    { pos: [-4, 19, -92], rotY: 0.05, radius: 4.6, isStar: true },     // Center Dragon Rift
+    { pos: [6, 24, -96], rotY: -0.05, radius: 4.4, isStar: false },    // Center Astral Starlight Rift
+    { pos: [38, 52, -122], rotY: -0.18, radius: 5.0, isStar: false },  // Upper-Right Nebula Orb
+    { pos: [42, 25, -48], rotY: -0.32, radius: 7.2, isStar: true },    // Mid-Right Pegasus Diamond Mandala
+    { pos: [52, 35, -18], rotY: -0.44, radius: 12.4, isStar: true },   // Hero Right Neon Cyber-City Star Mandala
+    // Upper orbital & wide archipelago flank 3D video portals (slots 09..25, clear of foreground hero sightline!)
+    { pos: [-112, 120, -148], rotY: 0.35, radius: 8.5, isStar: true },
+    { pos: [118, 124, -152], rotY: -0.35, radius: 8.5, isStar: true },
+    { pos: [-66, 114, -190], rotY: 0.22, radius: 7.2, isStar: false },
+    { pos: [62, 120, -192], rotY: -0.22, radius: 7.2, isStar: false },
+    { pos: [-18, 134, -206], rotY: 0.08, radius: 7.8, isStar: true },
+    { pos: [22, 136, -208], rotY: -0.08, radius: 7.8, isStar: true },
+    { pos: [-96, 36, 16], rotY: 0.72, radius: 8.2, isStar: true },
+    { pos: [96, 38, 16], rotY: -0.72, radius: 8.2, isStar: true },
+    { pos: [-118, 44, 42], rotY: 0.95, radius: 7.4, isStar: false },
+    { pos: [118, 44, 42], rotY: -0.95, radius: 7.4, isStar: false },
+    { pos: [-88, 74, -125], rotY: 0.42, radius: 6.8, isStar: true },
+    { pos: [88, 76, -125], rotY: -0.42, radius: 6.8, isStar: true },
+    { pos: [-56, 166, -250], rotY: 0.20, radius: 7.5, isStar: false },
+    { pos: [56, 168, -250], rotY: -0.20, radius: 7.5, isStar: false },
+    { pos: [-26, 206, -270], rotY: 0.12, radius: 6.6, isStar: true },
+    { pos: [26, 206, -270], rotY: -0.12, radius: 6.6, isStar: true },
+    { pos: [0, 178, -245], rotY: 0.0, radius: 8.0, isStar: false },
   ];
 
   const portals = [];
@@ -962,7 +968,7 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
   HERO_PORTAL_SPECS.forEach((ps, idx) => {
     const pGrp = new THREE.Group();
     pGrp.position.set(ps.pos[0], ps.pos[1], ps.pos[2]);
-    pGrp.rotation.y = ps.rotY;
+    pGrp.lookAt(0, ps.pos[1] * 0.72, 56);
 
     const slotInfo = atlasMux.getSlotRect(idx);
     const pMat = new THREE.ShaderMaterial({
@@ -984,14 +990,14 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
     pGrp.add(disc);
 
     // Golden Sacred-Geometry Rotating Mandala Ring & 8-Point Star Squares
-    const outerRing = new THREE.Mesh(new THREE.TorusGeometry(ps.radius * 0.92, ps.radius * 0.038, 8, 40), matGoldTrim);
+    const outerRing = new THREE.Mesh(new THREE.TorusGeometry(ps.radius * 0.92, ps.radius * 0.042, 8, 40), matGoldTrim);
     const innerRing = new THREE.Mesh(new THREE.TorusGeometry(ps.radius * 0.84, ps.radius * 0.024, 6, 32), matCrystalCyan);
     const starGrp = new THREE.Group();
     starGrp.add(outerRing, innerRing);
     if (ps.isStar) {
       for (const rotZ of [0, Math.PI / 4]) {
         const sqSize = ps.radius * 1.48;
-        const sqRim = new THREE.Mesh(new THREE.RingGeometry(sqSize * 0.49, sqSize * 0.515, 4), matGoldTrim);
+        const sqRim = new THREE.Mesh(new THREE.RingGeometry(sqSize * 0.49, sqSize * 0.525, 4), matGoldTrim);
         sqRim.rotation.z = rotZ + Math.PI / 4;
         starGrp.add(sqRim);
       }
@@ -1044,12 +1050,12 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
     const adUnits = loadedCatalogUnits.filter((u) => u.category === 'SCENIC_AD');
     const crownUnits = loadedCatalogUnits.filter((u) => u.category === 'CROWN_PENTHOUSE');
 
-    // 48 Sky-Apartment Crystal Terrace Plaques (InstancedMesh)
+    // 48 Sky-Apartment Compact Glowing Terrace Sconces (InstancedMesh)
     if (aptUnits.length) {
-      const g = new THREE.BoxGeometry(1.5, 2.2, 0.35);
+      const g = new THREE.BoxGeometry(0.55, 0.85, 0.22);
       const inst = new THREE.InstancedMesh(g, matCrystalCyan, aptUnits.length);
       aptUnits.forEach((u, i) => {
-        dummy.position.set(u.coordinates[0], u.coordinates[1] + 1.2, u.coordinates[2]);
+        dummy.position.set(u.coordinates[0], u.coordinates[1] + 0.5, u.coordinates[2]);
         dummy.rotation.set(0, 0.25 * i, 0);
         dummy.scale.set(1, 1, 1);
         dummy.updateMatrix();
@@ -1061,12 +1067,12 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
       realEstateGroup.add(inst);
     }
 
-    // 24 Small Boutique Sky-Businesses & Walk-In Kiosk Hologram Pedestals (InstancedMesh)
+    // 24 Small Boutique Sky-Businesses & Walk-In Kiosk Hologram Floor Rings (InstancedMesh)
     if (bizUnits.length) {
-      const g = new THREE.CylinderGeometry(0.95, 1.25, 2.4, 8);
+      const g = new THREE.CylinderGeometry(0.85, 0.95, 0.28, 8);
       const inst = new THREE.InstancedMesh(g, matGoldTrim, bizUnits.length);
       bizUnits.forEach((u, i) => {
-        dummy.position.set(u.coordinates[0], u.coordinates[1] + 1.2, u.coordinates[2]);
+        dummy.position.set(u.coordinates[0], u.coordinates[1] + 0.16, u.coordinates[2]);
         dummy.rotation.set(0, 0.4 * i, 0);
         dummy.scale.set(1, 1, 1);
         dummy.updateMatrix();
@@ -1078,15 +1084,15 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
       realEstateGroup.add(inst);
     }
 
-    // 16 Tasteful Golden Runic Architectural Ad Medallions (Between-Islands Sightlines)
+    // 16 Tasteful Golden Runic Architectural Ad Medallions (Outer Flank Plazas — never obstructing main vista)
     for (const u of adUnits) {
       const adGrp = new THREE.Group();
       adGrp.position.set(u.coordinates[0], u.coordinates[1], u.coordinates[2]);
       adGrp.lookAt(0, u.coordinates[1], 45);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.28, 8, 28), matGoldTrim);
-      const sq = new THREE.Mesh(new THREE.RingGeometry(2.6, 2.85, 4), matGoldTrim);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.22, 8, 24), matGoldTrim);
+      const sq = new THREE.Mesh(new THREE.RingGeometry(1.65, 1.85, 4), matGoldTrim);
       sq.rotation.z = Math.PI / 4;
-      const core = new THREE.Mesh(new THREE.CircleGeometry(2.45, 24), new THREE.MeshStandardMaterial({
+      const core = new THREE.Mesh(new THREE.CircleGeometry(1.58, 20), new THREE.MeshStandardMaterial({
         color: '#20c4d4', emissive: '#1696b8', emissiveIntensity: 0.72, transparent: true, opacity: 0.78, side: THREE.DoubleSide,
       }));
       core.userData = { unitId: u.unitId, unit: u };
@@ -1139,9 +1145,9 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
       return 1.40 + t * 2.20;
     }
     // Central Spire Citadel Plateau
-    if (Math.hypot(x - 26, z + 74) < 34) return 22.0;
+    if (Math.hypot(x - 26, z + 74) < 34) return 18.0;
     // Golden Astrolabe Sky-Deck
-    if (Math.hypot(x, z + 92) < 16.5) return 228.0;
+    if (Math.hypot(x - 8, z + 310) < 16.5) return 228.0;
     // Upper Orbiting Districts (check local XZ bounds)
     for (const od of orbitingDistricts) {
       const dx = Math.abs(x - od.group.position.x);
@@ -1208,33 +1214,33 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
       playerState.freeFlight = false;
       playerState.standingOrbitId = orbitNW.id;
       const base = orbitNW.group.position;
-      playerState.deckPos.set(base.x + 12, base.y, base.z + 11);
-      camera.fov = 54;
+      playerState.deckPos.set(base.x + 2, base.y + 1.2, base.z + orbitNW.halfD + 0.1);
+      camera.fov = 58;
       camera.updateProjectionMatrix();
-      camera.position.set(playerState.deckPos.x, playerState.deckPos.y + playerState.eyeHeight, playerState.deckPos.z);
-      controls.target.set(base.x + 28, base.y - 36, base.z + 52);
+      camera.position.set(playerState.deckPos.x, playerState.deckPos.y + 2.35, playerState.deckPos.z);
+      controls.target.set(16, 34, -46);
       controls.update();
       return { pose: key, deckPos: playerState.deckPos.toArray(), cameraPos: camera.position.toArray(), standingOrbitId: playerState.standingOrbitId };
     }
     if (key === 'ORBITAL_REAL_ESTATE_SHOWCASE') {
       playerState.freeFlight = false;
       playerState.standingOrbitId = null;
-      playerState.deckPos.set(-10, 22.0, -42);
-      camera.fov = 52;
+      playerState.deckPos.set(-10, 18.0, -42);
+      camera.fov = 56;
       camera.updateProjectionMatrix();
-      camera.position.set(2.0, 23.8, -32.0);
-      controls.target.set(22, 26, -60);
+      camera.position.set(2.0, 22.0, -28.0);
+      controls.target.set(22, 26, -64);
       controls.update();
       return { pose: key, deckPos: playerState.deckPos.toArray(), cameraPos: camera.position.toArray() };
     }
-    // CAUSEWAY_REPLICA (default exact Master Concept Painting vantage at Y = 1.40m causeway)
+    // CAUSEWAY_REPLICA (exact 16:9 Master Concept Painting vantage at Y = 1.40m causeway)
     playerState.freeFlight = false;
     playerState.standingOrbitId = null;
     playerState.deckPos.set(0, 1.40, 56);
-    camera.fov = 56;
+    camera.fov = 60;
     camera.updateProjectionMatrix();
     camera.position.set(0, 4.15, 56.5);
-    controls.target.set(2.0, 22.0, -48.0);
+    controls.target.set(1.5, 32.5, -64.0);
     controls.update();
     return { pose: 'CAUSEWAY_REPLICA', deckPos: playerState.deckPos.toArray(), cameraPos: camera.position.toArray() };
   }
