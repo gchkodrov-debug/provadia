@@ -7,8 +7,8 @@
  *      rolls back all new staging/target caches, NEVER calls skipWaiting(), and REJECTS install so the active SW & caches remain 100% intact.
  *   4. Non-destructive activate: preserves immediate prior validated working cache (N-1 rollback) AND all unrelated caches (outside managed prefixes).
  */
-const SW_RELEASE_VERSION = '52.0.0';
-const CACHE_NAME = 'provadia-shell-v52-0';
+const SW_RELEASE_VERSION = '53.0.0';
+const CACHE_NAME = 'provadia-shell-v53-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v41-1';
 const SHELL_STAGING_CACHE = CACHE_NAME + '__staging';
 const COMPUTER_STAGING_CACHE = COMPUTER_CACHE_NAME + '__staging';
@@ -223,7 +223,12 @@ const SHELL_URLS = [
   "/src/diamonds/layer5_security_governance_v52.mjs",
   "/src/diamonds/blade_diamond_map_v52.mjs",
   "/js/provadia_diamond_forge_hub_v52.mjs",
-  "/js/provadia_world_diamond_accelerator_v52.mjs"
+  "/js/provadia_world_diamond_accelerator_v52.mjs",
+  "/config/celestial_orbit_real_estate_v53.json",
+  "/config/founder_price_schedule.json",
+  "/world/celestial_shaders_g_a1_03_v53.mjs",
+  "/world/celestial-citadel-orbit-v53.mjs",
+  "/js/provadia_celestial_real_estate_v53.mjs"
 ];
 
 const COMPUTER_URLS = [
@@ -302,15 +307,15 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 207596,
-    "sha256": "3f0d8c3b943a2fdfea2ad54bc1f48a235a65406c3c705be8a48e47129df5ce66"
+    "bytes": 211356,
+    "sha256": "0a6f7ba71cfde5d4dd6f0a80326650c2a81a275051405c5044adc1164e02b7c4"
   },
   "/index.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 207596,
-    "sha256": "3f0d8c3b943a2fdfea2ad54bc1f48a235a65406c3c705be8a48e47129df5ce66"
+    "bytes": 211356,
+    "sha256": "0a6f7ba71cfde5d4dd6f0a80326650c2a81a275051405c5044adc1164e02b7c4"
   },
   "/favicon.ico": {
     "required": true,
@@ -1978,6 +1983,31 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
   "/js/provadia_world_diamond_accelerator_v52.mjs": {
     "bytes": 1654,
     "sha256": "6826b6fb0cb225a1d2da7b5c848c24ef0f704755d731450aa0dd17a62b5dd34c",
+    "expectedType": "javascript"
+  },
+  "/config/celestial_orbit_real_estate_v53.json": {
+    "bytes": 97105,
+    "sha256": "1d1b1ce754ae44eab6b668678e1a5d4be478f9919918bff5ec416ebb9e9589b1",
+    "expectedType": "json"
+  },
+  "/config/founder_price_schedule.json": {
+    "bytes": 5060,
+    "sha256": "e390af94e8d35eb6b612213a770c0ce2c7f2df27e6e48f137d737c29668b037e",
+    "expectedType": "json"
+  },
+  "/world/celestial_shaders_g_a1_03_v53.mjs": {
+    "bytes": 8984,
+    "sha256": "83c3e1d3ba9caa528ee99079407d5e8ef1496102ed7523a110d209629aab070a",
+    "expectedType": "javascript"
+  },
+  "/world/celestial-citadel-orbit-v53.mjs": {
+    "bytes": 64861,
+    "sha256": "8291bea496090745b589c5030aa0f713774597052f0aa5e70ccb5bdd6d28e5a4",
+    "expectedType": "javascript"
+  },
+  "/js/provadia_celestial_real_estate_v53.mjs": {
+    "bytes": 19453,
+    "sha256": "8ada0e80d5640753ff07211197dc53ee31eab9666f77e825ad2e3cec9f5378f7",
     "expectedType": "javascript"
   }
 };
