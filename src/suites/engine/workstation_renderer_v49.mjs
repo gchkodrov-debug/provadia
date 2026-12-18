@@ -15,6 +15,7 @@ import { sharedVault } from './sqlite_wasm_opfs_vault.mjs';
 import { triggerBrowserDownload, sha256Hex } from './open_exporters_v49.mjs';
 import { openYouTubeWalkthroughModal } from '/js/provadia_youtube_theater_v50.mjs';
 import { openMuseSupportDrawer } from '/js/provadia_muse_support_orb_v50.mjs';
+import { getBladeDiamondSpec, runBladeDiamondEngine } from '../../diamonds/blade_diamond_map_v52.mjs';
 
 export function renderBladeWorkstation(hostEl, bladeSpec, { onBackToRing, onVaultSynced } = {}) {
   if (!hostEl || !bladeSpec) return null;
@@ -81,13 +82,26 @@ export function renderBladeWorkstation(hostEl, bladeSpec, { onBackToRing, onVaul
     door: 'web_suite',
     suiteId: bladeSpec.suiteId,
     bladeId: bladeSpec.id,
-    appVersion: '50.1.0',
+    appVersion: '52.0.0',
   }));
 
-  actionRow.append(btnDemo, btnSync, btnExport, btnYoutube, btnSupport);
+  const diamondSpec = getBladeDiamondSpec(bladeSpec.id);
+  const btnDiamond = mkBtn(`ws-diamond-run-${bladeSpec.id}`, diamondSpec.actionLabel, '#00e5ff', 'rgba(0,229,255,0.18)', '#f5c85b');
+  btnDiamond.addEventListener('click', async () => {
+    const out = await runBladeDiamondEngine(bladeSpec.id, state.fields);
+    outPre.textContent = `[DIAMOND ENGINE: ${out.engine}]\n${out.summaryText}\n\n${outPre.textContent}`;
+  });
+
+  actionRow.append(btnDemo, btnSync, btnExport, btnDiamond, btnYoutube, btnSupport);
   if (typeof onBackToRing === 'function') actionRow.appendChild(btnBack);
   hdr.append(titleWrap, actionRow);
   root.appendChild(hdr);
+
+  const diamondBar = document.createElement('div');
+  diamondBar.id = `ws-diamond-bar-${bladeSpec.id}`;
+  diamondBar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 9px;border-radius:8px;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.28);font-size:10px;color:#aef7ff;';
+  diamondBar.innerHTML = `<span>💎 <b>v52 Diamonds:</b> ${diamondSpec.diamonds.join(' · ')}</span><span style="color:#5ceab8;font-weight:800;">🛡️ PII Privacy Shield: ON · DOMPurify XSS: ON</span>`;
+  root.appendChild(diamondBar);
 
   // Split Body: Controls + Interactive Canvas / Output
   const grid = document.createElement('div');

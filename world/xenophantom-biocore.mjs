@@ -725,7 +725,7 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   fiveDock.setAttribute('aria-label', 'Five Customer Download Doors');
   const fiveTitle = document.createElement('div');
   fiveTitle.className = 'xeno-five-doors-title';
-  fiveTitle.textContent = 'FIVE CUSTOMER DOORS // v51.0.0 INSTALLERS (OTA ED25519)';
+  fiveTitle.textContent = 'FIVE CUSTOMER DOORS // v52.0.0 INSTALLERS (OTA ED25519)';
   fiveDock.appendChild(fiveTitle);
   const fiveGrid = document.createElement('div');
   fiveGrid.className = 'xeno-five-doors-grid';
@@ -734,8 +734,8 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
   async function loadFiveDoorsManifest() {
     if (manifestCache) return manifestCache;
     try {
-      let r = await fetch('/downloads/five_doors_manifest_v51.json', { cache: 'no-cache' });
-      if (!r.ok) r = await fetch('/downloads/five_doors_manifest_v50.json', { cache: 'no-cache' });
+      let r = await fetch('/downloads/five_doors_manifest_v52.json', { cache: 'no-cache' });
+      if (!r.ok) r = await fetch('/downloads/five_doors_manifest_v51.json', { cache: 'no-cache' });
       if (r.ok) manifestCache = await r.json();
     } catch { /* fallback to default */ }
     return manifestCache;
@@ -747,7 +747,7 @@ export function mountXenophantomGate(THREE, hostEl, callbacks = {}) {
     if (doorSpec.id === 'ipad' && Array.isArray(matched.safariHomeScreenGuide)) {
       seamStatus.textContent = 'IPAD EDITION: SAFARI SHARE -> ADD TO HOME SCREEN (167px) OR UNIVERSAL .IPA';
     } else {
-      seamStatus.textContent = `${doorSpec.label.toUpperCase()} DOOR: OPENING v51.0.0 INSTALLER`;
+      seamStatus.textContent = `${doorSpec.label.toUpperCase()} DOOR: OPENING v52.0.0 INSTALLER`;
     }
     if (typeof callbacks.onDownloadDoor === 'function') {
       callbacks.onDownloadDoor({ ...doorSpec, ...matched });

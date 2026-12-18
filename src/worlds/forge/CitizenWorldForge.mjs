@@ -143,6 +143,7 @@ export async function mountCitizenWorldForge(containerEl, { worldCode = 'WA13', 
           <button type="button" id="forge-compile-btn" style="min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid #5ceab8;background:rgba(92,234,184,0.18);color:#b8ffe5;font-weight:800;font-size:11px;cursor:pointer;">Compile 3D Scene (&lt;=25KB)</button>
           <button type="button" id="forge-trellis-btn" style="min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid #a78bfa;background:rgba(167,139,250,0.16);color:#e9ddff;font-weight:800;font-size:11px;cursor:pointer;">Photo-to-3D TRELLIS Prop</button>
           <button type="button" id="forge-publish-btn" style="min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid #f5c85b;background:rgba(245,200,91,0.18);color:#ffe7a3;font-weight:800;font-size:11px;cursor:pointer;">Publish to 70/30 Bazar</button>
+          <button type="button" id="forge-csg-opt-btn" style="min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid #00e5ff;background:rgba(0,229,255,0.16);color:#aef7ff;font-weight:800;font-size:11px;cursor:pointer;">💎 Manifold CSG + glTF Shrink</button>
         </div>
         <div id="forge-receipt-out" style="padding:8px;border-radius:8px;background:#030712;border:1px solid rgba(92,234,184,0.28);font-family:Consolas,monospace;font-size:10.5px;color:#b8ffe5;white-space:pre-wrap;">Ready to compile deterministic 3D parcel layout...</div>
       </div>
@@ -229,10 +230,32 @@ export async function mountCitizenWorldForge(containerEl, { worldCode = 'WA13', 
         body: JSON.stringify({ title: promptInput.value.slice(0, 64), sceneGraph: currentCompiled.sceneGraph, coinUsdEquiv: 28, worldTag: worldCode }),
       }).then((x) => x.json());
       receiptOut.textContent = `Published ${r.listing?.listingId} (${r.listing?.creatorCutPct}/${r.listing?.houseCutPct} split, SHA-256=${r.listing?.layoutSha256?.slice(0, 16)}...)`;
-      await refreshBazar();
+      root.querySelector('#forge-csg-opt-btn').onclick = async () => {
+    const [l1, l3] = await Promise.all([
+      import('/src/diamonds/layer1_spatial_3d_v52.mjs'),
+      import('/src/diamonds/layer3_data_p2p_crdt_v52.mjs'),
+    ]);
+    const csg = l1.csgBooleanManifold('union', l1.createManifoldBoxGeometry(0, 0, 0, 3, 2, 3), l1.createManifoldBoxGeometry(1.5, 1, 0, 2, 2, 2));
+    const opt = l1.optimizeGlbBuffer(l1.buildUncompressedDenseGlb(2400));
+    const crdt = await l3.appendAutomergeChangeNode(currentCompiled.layoutSha256, { kit: kitSelect.value, watertight: csg.watertight });
+    receiptOut.textContent = `Manifold CSG watertight=${csg.watertight} (boundaryEdges=${csg.boundaryEdges}) · glTF-Transform shrank ${opt.beforeBytes}B -> ${opt.afterBytes}B (-${opt.reductionPct}%) · Automerge Hash=${crdt.changeHash.slice(0, 16)}...`;
+  };
+
+  await refreshBazar();
     } catch (e) {
       receiptOut.textContent = `Publish queued locally (${e?.message || 'offline'})`;
     }
+  };
+
+  root.querySelector('#forge-csg-opt-btn').onclick = async () => {
+    const [l1, l3] = await Promise.all([
+      import('/src/diamonds/layer1_spatial_3d_v52.mjs'),
+      import('/src/diamonds/layer3_data_p2p_crdt_v52.mjs'),
+    ]);
+    const csg = l1.csgBooleanManifold('union', l1.createManifoldBoxGeometry(0, 0, 0, 3, 2, 3), l1.createManifoldBoxGeometry(1.5, 1, 0, 2, 2, 2));
+    const opt = l1.optimizeGlbBuffer(l1.buildUncompressedDenseGlb(2400));
+    const crdt = await l3.appendAutomergeChangeNode(currentCompiled.layoutSha256, { kit: kitSelect.value, watertight: csg.watertight });
+    receiptOut.textContent = `Manifold CSG watertight=${csg.watertight} (boundaryEdges=${csg.boundaryEdges}) · glTF-Transform shrank ${opt.beforeBytes}B -> ${opt.afterBytes}B (-${opt.reductionPct}%) · Automerge Hash=${crdt.changeHash.slice(0, 16)}...`;
   };
 
   await refreshBazar();

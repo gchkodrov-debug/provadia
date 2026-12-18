@@ -7,8 +7,8 @@
  *      rolls back all new staging/target caches, NEVER calls skipWaiting(), and REJECTS install so the active SW & caches remain 100% intact.
  *   4. Non-destructive activate: preserves immediate prior validated working cache (N-1 rollback) AND all unrelated caches (outside managed prefixes).
  */
-const SW_RELEASE_VERSION = '51.0.0';
-const CACHE_NAME = 'provadia-shell-v51-0';
+const SW_RELEASE_VERSION = '52.0.0';
+const CACHE_NAME = 'provadia-shell-v52-0';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v41-1';
 const SHELL_STAGING_CACHE = CACHE_NAME + '__staging';
 const COMPUTER_STAGING_CACHE = COMPUTER_CACHE_NAME + '__staging';
@@ -210,7 +210,20 @@ const SHELL_URLS = [
   "/src/worlds/clues/ChroniclesClueOracle.mjs",
   "/js/provadia_semantic_finder_fp16_v51.mjs",
   "/js/provadia_multiplayer_presence_v51.mjs",
-  "/js/provadia_offline_deed_shield_v51.mjs"
+  "/js/provadia_offline_deed_shield_v51.mjs",
+  "/downloads/five_doors_manifest_v52.json",
+  "/config/v52_diamond_forge_sbom.json",
+  "/src/governance/devils_advocate_risk_committee.mjs",
+  "/src/ai/hardware_bootstrap_manager.mjs",
+  "/src/security/local_pii_privacy_shield.mjs",
+  "/src/diamonds/layer1_spatial_3d_v52.mjs",
+  "/src/diamonds/layer2_media_office_v52.mjs",
+  "/src/diamonds/layer3_data_p2p_crdt_v52.mjs",
+  "/src/diamonds/layer4_local_ai_voice_v52.mjs",
+  "/src/diamonds/layer5_security_governance_v52.mjs",
+  "/src/diamonds/blade_diamond_map_v52.mjs",
+  "/js/provadia_diamond_forge_hub_v52.mjs",
+  "/js/provadia_world_diamond_accelerator_v52.mjs"
 ];
 
 const COMPUTER_URLS = [
@@ -290,14 +303,14 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "scope": "shell",
     "expectedType": "html",
     "bytes": 207596,
-    "sha256": "60bf63abbe6be007bd93b750a784ac8bfb1981d9b0fd12b475f0da717b244f05"
+    "sha256": "3f0d8c3b943a2fdfea2ad54bc1f48a235a65406c3c705be8a48e47129df5ce66"
   },
   "/index.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
     "bytes": 207596,
-    "sha256": "60bf63abbe6be007bd93b750a784ac8bfb1981d9b0fd12b475f0da717b244f05"
+    "sha256": "3f0d8c3b943a2fdfea2ad54bc1f48a235a65406c3c705be8a48e47129df5ce66"
   },
   "/favicon.ico": {
     "required": true,
@@ -381,14 +394,14 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "scope": "shell",
     "expectedType": "html",
     "bytes": 3859,
-    "sha256": "f1ff8413e326f4c1d9920e4bfcde516c6870c965ff3ddaae259475d84b1304af"
+    "sha256": "c306e16e02430e558c2d8d5636cebecac0cf90aed22f15cebc4b00b366e33595"
   },
   "/ha_e01/index.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
     "bytes": 3859,
-    "sha256": "f1ff8413e326f4c1d9920e4bfcde516c6870c965ff3ddaae259475d84b1304af"
+    "sha256": "c306e16e02430e558c2d8d5636cebecac0cf90aed22f15cebc4b00b366e33595"
   },
   "/harmonic_atlas.html": {
     "required": true,
@@ -626,7 +639,7 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "scope": "shell",
     "expectedType": "html",
     "bytes": 28283,
-    "sha256": "eb7c305d4503d91bb50b786311981e336a0fd9b578a3dbe5b3c6066aa8ea89c2"
+    "sha256": "16f4768076ee9a33d23ed44b470b86b2ad37846e1c4808d3ea7039c64acd87cc"
   },
   "/tools/": {
     "required": true,
@@ -723,8 +736,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 37776,
-    "sha256": "8d6c96764c07094e7d2fa766e482f5c88c4e938c62d9f1ef01ee3df9586e7f63"
+    "bytes": 37863,
+    "sha256": "b977f4296ce52cabb2ed81b2717fe01fa31f5c2d658a715caae3f5c6ce6bb512"
   },
   "/infinity/js/infinity_15_platforms_registry_v34.mjs": {
     "required": true,
@@ -863,190 +876,190 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 18558,
-    "sha256": "3dc1cb36fea4cb3f01ef6fa708d5df359c28dc65829283a7dcde7141edb46d35"
+    "bytes": 18645,
+    "sha256": "d68cbf8ccaed1fb23340528bd0c56a2726bb7f1782e35af95f8b5099db87bb67"
   },
   "/w03_umbrella_galaxy_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 17170,
-    "sha256": "665496fef8bfbef4273b155298e948c2326e1579587a4fb3b998616d6bac250d"
+    "bytes": 17257,
+    "sha256": "7b2163064e8cd038c8826a37ed4530e8d18555b9e7e0b97acb58df6df15a31ae"
   },
   "/w04_living_agora_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 17255,
-    "sha256": "e28ddb25f42570504c4924ee5da6fccb7da5167fbf311e7f228008997e895af2"
+    "bytes": 17342,
+    "sha256": "fcdc73287c33d6dd2f0349ca65edd2e06b4f9c461eeb8845197e1bea03bb9364"
   },
   "/w05_chamber_of_possibilities_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 16563,
-    "sha256": "3be3109fe15a0382e3e7c52fe4fe9b092a0f5b6587e5daf2939c9e649ac8a8dd"
+    "bytes": 16650,
+    "sha256": "f27097ab9a4203d3b4c961ecb8a7a9c7b8e6f677f5ab427cbb1460341fc2fb19"
   },
   "/w06_software_factory_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 17884,
-    "sha256": "e87f0300d0c55b0108ebf734945cd1d6eeb62c992318ca859fa6e46eadbab71d"
+    "bytes": 17971,
+    "sha256": "e67dc30158f9177cb4704aa3587cc94fa94e9f5790c010a499325a35b958f53b"
   },
   "/w07_observatory_intelligence_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 17678,
-    "sha256": "2b20e38d681b69042d38ad95c2fcf0d8fc5794f91a0ef027b0661342ada3f845"
+    "bytes": 17765,
+    "sha256": "8cd578d8fdd2067c1cb8bc3c4a515f3047a411721c5d47781319c7d6899c6f86"
   },
   "/w08_time_machine_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 18665,
-    "sha256": "af866e328b6fda9a95a86df5974b0d5a31a9d0a1fcae25d3b7d5aa2a9b6037c0"
+    "bytes": 18752,
+    "sha256": "5e60a6a58f2e433e50875905e26060c3a8020d6da7145f1dcf6e208f79fbd2e6"
   },
   "/w09_chamber_of_trust_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 17001,
-    "sha256": "aefcc4d2cb456cab3404ab0568207a9457b2cd32b81ba50b54b2c8c115ec325e"
+    "bytes": 17088,
+    "sha256": "31db6ea7e8e3e40d2007eca749a65acbe45828ad1fa75ad5deefa71428aca078"
   },
   "/w10_intelligence_universe_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 16913,
-    "sha256": "267a03aac3d0dbc76f154757c5dc8cf78e9a1041bc28494b4adbf0b0a7efe993"
+    "bytes": 17000,
+    "sha256": "e233c0bd70e179d5e9bfebd8625e6a0f2265c0c7ba4937ab2153afe3d3a9d813"
   },
   "/w11_underground_mine_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 16047,
-    "sha256": "6821df01404780b679c14b821f2e4bb726abadf14b598d0513a9b66d0270bed7"
+    "bytes": 16134,
+    "sha256": "9a7192f272393a00c2e486b1cd08b9d8f096cd391e42e8bb267d344573e71b36"
   },
   "/w12_space_worlds_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 16666,
-    "sha256": "44fb9ad5c7b78462b04930dbb467048e7f226068c32c88a70dc05229177492f2"
+    "bytes": 16753,
+    "sha256": "50553559adffacc0a320ca7dff3d7e7c4ec0773952fd56cec6f1b51f61c8ba8e"
   },
   "/w14_software_hospital_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 16210,
-    "sha256": "979856345a7351504ba9bc737321a4970561fdfb449da7454e56fca259e6b2af"
+    "bytes": 16297,
+    "sha256": "94e27e846d8f6b9d66e4a9f48a5cba2ef013930373b0cb49d516712613f7ce79"
   },
   "/w15_agents.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 53907,
-    "sha256": "39b75369abad1e8337bb8f789c9f38dd38bd64da0dad3785ecec1cbd58fe2641"
+    "bytes": 53994,
+    "sha256": "bb7cdc7a1d258c8dabd9314e805665c324eb47b6ea3f8a4392c6cd800b528055"
   },
   "/w16_web3_services_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 16406,
-    "sha256": "d0fd4f4c3c3169f74e579aaa52b69aa65e691f9e33e67a846cde8ab25a3c5cfe"
+    "bytes": 16493,
+    "sha256": "d8c8bfe2c3973ba007764b682b8b431953cd172695d8c6f65a15265ca3f4213d"
   },
   "/w17_idea_foundry_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 15785,
-    "sha256": "34e14fde7f28df5ad365dd83dec61a47a46ce2c3aedb373be53aeb961c98594e"
+    "bytes": 15872,
+    "sha256": "e6372ec67021e078a3b5a54c6398977f5f8f2c27b42d58978774b588cadd1bc8"
   },
   "/w18_sovereign_estates_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 19872,
-    "sha256": "6314f2bec46eec8722169e1540a1aafa78d8bd63012848ca80e08d1816139d32"
+    "bytes": 19959,
+    "sha256": "7b118010480cf31a4f9b4047d8dc9d4a550bbaf69f40f032f9326c0f2d025baa"
   },
   "/w19_global_merchant_alliance_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 17339,
-    "sha256": "fd1829428b371ba53100ee683b3af032e695e110520892a7406a641332ea88de"
+    "bytes": 17426,
+    "sha256": "b1411ee5677f9d6a8d183caed27f50199e183b47ae89d24f1be5cab07b2b6e14"
   },
   "/w20_wallet_exchange_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 21102,
-    "sha256": "9ea4f167bbb161e40e78fa14fbd779f707156da301488a50ab7c138e66bf9b4e"
+    "bytes": 21189,
+    "sha256": "592065a6aac0d0d08537e2a349df2d4086e2c9ff8e64ab6b20a94187b3a3c7db"
   },
   "/w21_blockchain_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 23831,
-    "sha256": "52565be9c93972913eb80c4eaf08f2cbadb59c98d35ce752306adbf1ac407882"
+    "bytes": 23918,
+    "sha256": "9afd89542a35b5eeeea0a46400cce9657f7527d7c7c96c53d57e9a86e4439760"
   },
   "/w22_eternal_gallery_nfts_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 17083,
-    "sha256": "fb3dcdc42f36e455289a732fb3d14b0f1811d8bcba6d16d632e3b2310909718d"
+    "bytes": 17170,
+    "sha256": "c1b7bda9ec937b3bb291d1b57eb436a986446acee27e5cd8d084f39eaee85cd4"
   },
   "/w23_eternal_builders_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 15928,
-    "sha256": "093b7dfaf5e435d4069a3640760cfd8c2f9fa86784e04e78fcd2c52ca4d12044"
+    "bytes": 16015,
+    "sha256": "5c7aae7e5babb470b443ece2edeb70a6d932ed933085bdead1380e661e3e4762"
   },
   "/w24_infinite_academy_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 16780,
-    "sha256": "1ff30a7b973783150a7af2ef8c1b6e0a96353432ff8632f56868b797b6e4b9c6"
+    "bytes": 16867,
+    "sha256": "19752e1a28e0b7abceb35a69767be6eb09cee259aee5db8375ede7df89770772"
   },
   "/w25_eternal_spellforge_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 15862,
-    "sha256": "6dd361cbfc66b3ef78a07cbd1f3e924b254667fbe658c4ea2c270257c5168c9a"
+    "bytes": 15949,
+    "sha256": "241739a64a2938d1e0ac7b14da3e42e478aa8701d311fbaef3af487687034d77"
   },
   "/w26_vault_of_eternity_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 16480,
-    "sha256": "b7e9e7ac14a7b849f1c9ef7ff0f1fb57dc5dbd55d045c5f9bc3e073c8135ab43"
+    "bytes": 16567,
+    "sha256": "edd9d3153b5b9e00262a912887b750bcd4be1c838f767052c1150f92a739dffc"
   },
   "/w27_crystal_dominion_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 15728,
-    "sha256": "6718d9c2b406069a47222adfd99e7a730843d092feff4a57deeb9315cc0578d5"
+    "bytes": 15815,
+    "sha256": "3353480031de8a870e757837101944cbeb987be1e565160127d366c31c7e2496"
   },
   "/w28_constellation_of_minds_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 16838,
-    "sha256": "4960b8d64903b45eb417f2de275e4b698220f32a38a9a50f0e7d3c8ee7d74118"
+    "bytes": 16925,
+    "sha256": "13f83caa0c4c78d51fd65c30470b6ef784520253249361924865c09ca630ac61"
   },
   "/w29_sovereign_shield_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 21053,
-    "sha256": "2f3e43832345386dbd29aeba2b72bf4d4bddaef6998b7f12f2a6370cc42b592b"
+    "bytes": 21140,
+    "sha256": "2688c60b6e15da33c8f33a5c9b3ed7d45d9b86f5cb53ecb60d3869ed6a753d60"
   },
   "/three/build/three.module.js": {
     "required": true,
@@ -1634,7 +1647,7 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "scope": "shell",
     "expectedType": "html",
     "bytes": 4996,
-    "sha256": "a97fcdd4b1d9e0c752d9525e5efc8e1856f619186c175204533a14e69e53065b"
+    "sha256": "89e1531aac61af9dd6f601d9c7bd56690bebac681882b87066efc5893a1ae5b7"
   },
   "/apps/sovereign_business_os_v48.mjs": {
     "required": true,
@@ -1654,8 +1667,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 1334,
-    "sha256": "c0db82e8171ca5bb8a23ae10ede67fa8f40e545886b81e8732c2fba156de23b7"
+    "bytes": 1413,
+    "sha256": "285637662cf8cf1633169ba754a38f6c39ce47b02e5eccdd6cdd7c31bca39b06"
   },
   "/downloads/five_doors_manifest_v49.json": {
     "required": true,
@@ -1696,8 +1709,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 16064,
-    "sha256": "073a95985fc760b8411caf253a3c9858cbdaf42d102de07835c0fdc5ce8c56ea"
+    "bytes": 17202,
+    "sha256": "fe8af50e0e6299443b33b7fc9bcd398673df7c4d1047f67cc1015ece8ca6b17d"
   },
   "/src/suites/engine/evolution_20blade_hologram_dock.mjs": {
     "required": true,
@@ -1738,8 +1751,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 18992,
-    "sha256": "74465d8f2a835236b700974e69e5bbf7037b6bdc6c42a9433afc3a15e11fc459"
+    "bytes": 19261,
+    "sha256": "89ec81c8cb01321e174ed617faf379c311e023da0307f8f67f755c099aa50fd8"
   },
   "/src/suites/world_trilogy_pedestals_v49.mjs": {
     "required": true,
@@ -1801,15 +1814,15 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 20585,
-    "sha256": "15e203aa01257a2c7ba46f3aab1df0b9ae55f269dc8372faac68c9415eb542f2"
+    "bytes": 21877,
+    "sha256": "2a045af529f9e3193c888ce504a93d7df99315c771c48e179a6fbc9daf0702ca"
   },
   "/w15_cinema_world.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 25935,
-    "sha256": "f5679b12fc299e89d794479fe2a2b76e2dbb3ea417824029eae1f74d42caa4ca"
+    "bytes": 26022,
+    "sha256": "8247e4e923abb4dedeb69f3da04913cd03e52efb54312d860dcb2b6d4795e1de"
   },
   "/downloads/five_doors_manifest_v51.json": {
     "required": true,
@@ -1843,8 +1856,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 14851,
-    "sha256": "07b60499a1e34662d56062bb821b6e4d041d3e5520b4da58f9fca511ab19fa1c"
+    "bytes": 16826,
+    "sha256": "d62f9eb33238df4532ed01d88016d4783a8ead6cc5245ce0c67e68cf2e4106ed"
   },
   "/src/ota/sovereign_ota_client.mjs": {
     "required": true,
@@ -1901,6 +1914,71 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "expectedType": "javascript",
     "bytes": 6598,
     "sha256": "f2d5b3e384eb7416ae0261e75adf3dcbf66d287fbf38c41b55598f86095cba83"
+  },
+  "/downloads/five_doors_manifest_v52.json": {
+    "bytes": 2940,
+    "sha256": "a421c90ca7b636f746df0f2ee79863bd1b86ccea98ca69bc61dcf2e69d4f7c13",
+    "expectedType": "json"
+  },
+  "/config/v52_diamond_forge_sbom.json": {
+    "bytes": 12094,
+    "sha256": "4b2e85b5a4ec45aece2c07a3a39a7555680f20a0b724b54ec90bd313c533b4eb",
+    "expectedType": "json"
+  },
+  "/src/governance/devils_advocate_risk_committee.mjs": {
+    "bytes": 4207,
+    "sha256": "265962433be292587f42691e90e8605bdb498826e6a1449a6f9899fad1f9d6fa",
+    "expectedType": "javascript"
+  },
+  "/src/ai/hardware_bootstrap_manager.mjs": {
+    "bytes": 3374,
+    "sha256": "1f5a0126744f0524f4d475616c248564eb3ae4233b224d39181f817471f9afaf",
+    "expectedType": "javascript"
+  },
+  "/src/security/local_pii_privacy_shield.mjs": {
+    "bytes": 2008,
+    "sha256": "e8590ac7403de5d6a539a989749649673fa01acb66748c185c946a1e85e0b31e",
+    "expectedType": "javascript"
+  },
+  "/src/diamonds/layer1_spatial_3d_v52.mjs": {
+    "bytes": 17611,
+    "sha256": "a66116643d7facf7c4cc682e0f13b30ad2cbbb96e61446e55c134ea14e48f9c4",
+    "expectedType": "javascript"
+  },
+  "/src/diamonds/layer2_media_office_v52.mjs": {
+    "bytes": 9989,
+    "sha256": "04f3b1ca10bad968f8b89dd7c4724f30c81f2a36c62ddc350ff2bf495c62657f",
+    "expectedType": "javascript"
+  },
+  "/src/diamonds/layer3_data_p2p_crdt_v52.mjs": {
+    "bytes": 7136,
+    "sha256": "3f0fa4c5c19c5a9b3d8ff323651913ea5dbaf6856cdecd3d325d3a6e21416e65",
+    "expectedType": "javascript"
+  },
+  "/src/diamonds/layer4_local_ai_voice_v52.mjs": {
+    "bytes": 6533,
+    "sha256": "0b15e10fd46dffe663cd21690c6e11118c369b9d414247d6def0ec67b0df6cf6",
+    "expectedType": "javascript"
+  },
+  "/src/diamonds/layer5_security_governance_v52.mjs": {
+    "bytes": 10256,
+    "sha256": "210ba2353b47603f420e7b32193537155c8927c509cb34cd7a47059ecc223b36",
+    "expectedType": "javascript"
+  },
+  "/src/diamonds/blade_diamond_map_v52.mjs": {
+    "bytes": 11230,
+    "sha256": "4169148df36e6851fb2d211e5fe68c86d4915742908db096fcdc9d7b9eb4d147",
+    "expectedType": "javascript"
+  },
+  "/js/provadia_diamond_forge_hub_v52.mjs": {
+    "bytes": 7343,
+    "sha256": "01aa71414c06517a1d697f1d19ca88add1e938b8b5bd722f924f05b212184435",
+    "expectedType": "javascript"
+  },
+  "/js/provadia_world_diamond_accelerator_v52.mjs": {
+    "bytes": 1654,
+    "sha256": "6826b6fb0cb225a1d2da7b5c848c24ef0f704755d731450aa0dd17a62b5dd34c",
+    "expectedType": "javascript"
   }
 };
 

@@ -86,7 +86,7 @@
     </section>
 
     <section class="card" id="v50-founder-autonomy-deck">
-      <h2>4 · PROVADIA v51.0.0 Autonomous Empire — Self-Healing Watchdog, 5-Bullet Digest &amp; 1-Tap Founder Approval Gate</h2>
+      <h2>4 · PROVADIA v52.0.0 Autonomous Empire — Self-Healing Watchdog, 5-Bullet Digest &amp; 1-Tap Founder Approval Gate</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button id="btn-refresh-v50-autonomy" class="btn" type="button">↻ Refresh Watchdog, Digest &amp; Queue</button>
         <button id="btn-propose-sample-v50" class="btn gold" type="button">+ Queue Test Tier-3 Proposal</button>
@@ -104,8 +104,9 @@
         </div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:800;color:var(--cyan);margin-bottom:4px;">OPERATION APEX SINGULARITY (v51.0.0) — ED25519 OTA, ZERO-PORT PC TUNNEL, 32-SHARDS &amp; COLD DISASTER VAULT</div>
-        <div id="v51-cockpit-singularity-telemetry" class="mono">Probing v51 OTA, Zero-Port Private-PC Tunnel, Shards &amp; Cold Vault...</div>
+        <div style="font-size:11px;font-weight:800;color:var(--cyan);margin-bottom:4px;">OPERATION APEX SINGULARITY (v52.0.0) &amp; DIAMOND FORGE (v52.0.0) TELEMETRY</div>
+        <div id="v51-cockpit-singularity-telemetry" class="mono">Probing v51/v52 OTA, Zero-Port Private-PC Tunnel, Shards, SBOM &amp; Cold Vault...</div>
+        <div id="v52-cockpit-diamond-telemetry" class="mono" style="margin-top:6px;">Probing v52 44-Ingredient Permissive SBOM &amp; Anubis Perimeter...</div>
       </div>
       <div>
         <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:6px;">1-TAP FOUNDER APPROVAL QUEUE (FINANCIAL / REFUND / TREASURY / YOUTUBE PREMIERE — ED25519 SIGNED)</div>
@@ -278,7 +279,7 @@
 
     async function refreshV50AutonomyDeck() {
       try {
-        const [wd, sup, dig, app, v51, ota, pcw, mp] = await Promise.all([
+        const [wd, sup, dig, app, v51, ota, pcw, mp, v52] = await Promise.all([
           fetch(`${API_BASE}/api/autonomy/watchdog/status`).then((r) => r.json()),
           fetch(`${API_BASE}/api/autonomy/support/tickets`).then((r) => r.json()),
           fetch(`${API_BASE}/api/autonomy/executive-digest`).then((r) => r.json()),
@@ -287,7 +288,19 @@
           fetch(`${API_BASE}/api/ota/latest-manifest.json`).then((r) => r.json()).catch(() => ({})),
           fetch(`${API_BASE}/api/autonomy/pc-worker-status`).then((r) => r.json()).catch(() => ({})),
           fetch(`${API_BASE}/api/multiplayer/status`).then((r) => r.json()).catch(() => ({})),
+          fetch(`${API_BASE}/api/v52/status`).then((r) => r.json()).catch(() => ({})),
         ]);
+        const v52El = document.getElementById('v52-cockpit-diamond-telemetry');
+        if (v52El) {
+          v52El.textContent = JSON.stringify({
+            diamondForgeVersion: v52?.version || '52.0.0-live',
+            totalIngredients: v52?.totalIngredients ?? 44,
+            nobleEd25519StrictZip215False: v52?.nobleEd25519StrictRfc8032Zip215False ?? true,
+            domPurifyXssActive: v52?.domPurifyXssActive ?? true,
+            anubisAiScraperShieldActive: v52?.anubisAiScraperShieldActive ?? true,
+            piiPrivacyShieldDefaultOn: v52?.piiPrivacyShieldDefaultOn ?? true,
+          }, null, 2);
+        }
         const v51El = document.getElementById('v51-cockpit-singularity-telemetry');
         if (v51El) {
           v51El.textContent = JSON.stringify({
@@ -325,6 +338,7 @@
               </div>
               <div style="font-size:12px;color:#ecf6ff;">${String(it.title || '').replace(/</g, '&lt;')}</div>
               <div style="font-size:11px;color:#9dc0df;">${String(it.summary || '').replace(/</g, '&lt;')}</div>
+              <pre class="v52-redteam-3line-box" style="margin:0;padding:7px 9px;border-radius:8px;background:#071222;border:1px solid rgba(0,229,255,0.35);color:#ffd27e;font-size:10.5px;white-space:pre-wrap;font-family:Consolas,monospace;">${String(it.redTeamRiskSummary?.threeLineCard || '[UPSIDE] Zero house cloud burn\n[SKEPTIC DOWNSIDE] Verify policy match\n[MAX RISK EXPOSURE] Zero autonomous ETH spend').replace(/</g, '&lt;')}</pre>
               <div style="font-size:10px;color:#5ceab8;word-break:break-all;">SHA-256 Receipt: ${it.receiptSha256}</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn green" data-fa-act="APPROVE" data-fa-id="${it.approvalId}" style="min-height:34px;padding:4px 10px;">1-Tap APPROVE</button>

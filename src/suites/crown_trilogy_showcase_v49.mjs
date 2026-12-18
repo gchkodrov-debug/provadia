@@ -47,7 +47,7 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
   const titleSide = document.createElement('div');
   const syncTitle = () => {
     titleSide.innerHTML = `
-      <div style="font-size:11px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">PROVADIA v51.0.0 // OPERATION APEX SINGULARITY SHOWROOM</div>
+      <div style="font-size:11px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">PROVADIA v52.0.0 // OPERATION DIAMOND FORGE SHOWROOM</div>
       <h1 style="margin:4px 0;font-size:22px;font-weight:900;color:#f5c85b;">${i18nFx.t('crownTitle')}</h1>
       <div style="font-size:12px;color:#cfe7ff;">${i18nFx.t('crownSubtitle')}</div>
     `;
@@ -61,7 +61,7 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
   supportTopBtn.id = 'v50-crown-support-btn';
   supportTopBtn.textContent = '🛟 24/7 Muse Support';
   supportTopBtn.style.cssText = 'min-height:38px;padding:6px 14px;border-radius:10px;border:1px solid #f5c85b;background:rgba(245,200,91,0.16);color:#ffe7a3;font-weight:800;cursor:pointer;';
-  supportTopBtn.onclick = () => openMuseSupportDrawer({ door: 'web_suite', suiteId: activeSuiteId, appVersion: '51.0.0' });
+  supportTopBtn.onclick = () => openMuseSupportDrawer({ door: 'web_suite', suiteId: activeSuiteId, appVersion: '52.0.0' });
 
   const mkTopTool = (id, label, border, bg, color, fn) => {
     const b = document.createElement('button');
@@ -72,12 +72,16 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
     b.onclick = fn;
     return b;
   };
+  const btnDiamondHub = mkTopTool('v52-crown-diamond-btn', '💎 44-Diamond Forge & SBOM', '#00e5ff', 'rgba(0,229,255,0.2)', '#ffffff', async () => {
+    const m = await import('/js/provadia_diamond_forge_hub_v52.mjs');
+    m.openDiamondForgeModal();
+  });
   const btnFinder = mkTopTool('v51-crown-finder-btn', '🔍 FP16 Search & AI Arena', '#00e5ff', 'rgba(0,229,255,0.14)', '#aef7ff', openFinderAndArenaModal);
   const btnVoice = mkTopTool('v51-crown-voice-btn', '🎙️ Offline Voice (0B)', '#5ceab8', 'rgba(92,234,184,0.14)', '#b8ffe5', openWhisperVoiceModal);
   const btnClue = mkTopTool('v51-crown-clue-btn', '🗝️ Clue Vaults', '#f5c85b', 'rgba(245,200,91,0.14)', '#ffe7a3', openChroniclesClueOracleModal);
   const btnDeed = mkTopTool('v51-crown-deed-btn', '🛡️ 3-Device Deed & Tax', '#a78bfa', 'rgba(167,139,250,0.16)', '#e9ddff', () => openDeedAndTaxModal(getSuiteById(activeSuiteId)));
 
-  headerActions.append(supportTopBtn, btnFinder, btnVoice, btnClue, btnDeed);
+  headerActions.append(supportTopBtn, btnDiamondHub, btnFinder, btnVoice, btnClue, btnDeed);
 
   if (typeof onClose === 'function') {
     const closeBtn = document.createElement('button');
