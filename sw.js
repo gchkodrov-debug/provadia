@@ -7,8 +7,8 @@
  *      rolls back all new staging/target caches, NEVER calls skipWaiting(), and REJECTS install so the active SW & caches remain 100% intact.
  *   4. Non-destructive activate: preserves immediate prior validated working cache (N-1 rollback) AND all unrelated caches (outside managed prefixes).
  */
-const SW_RELEASE_VERSION = '54.0.0';
-const CACHE_NAME = 'provadia-shell-v53-0';
+const SW_RELEASE_VERSION = '54.1.0';
+const CACHE_NAME = 'provadia-shell-v54-1';
 const COMPUTER_CACHE_NAME = 'provadia-computer-v41-1';
 const SHELL_STAGING_CACHE = CACHE_NAME + '__staging';
 const COMPUTER_STAGING_CACHE = COMPUTER_CACHE_NAME + '__staging';
@@ -307,15 +307,15 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 212177,
-    "sha256": "7ea9ed8aac6f7b0c4ef7f3b6931596b991007053659f02e4dff677d1931c4fd2"
+    "bytes": 215630,
+    "sha256": "97c78499e6c61e9128fc97fcae84aa81f43d408842759ecced9f9a598efc361f"
   },
   "/index.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 212177,
-    "sha256": "7ea9ed8aac6f7b0c4ef7f3b6931596b991007053659f02e4dff677d1931c4fd2"
+    "bytes": 215630,
+    "sha256": "97c78499e6c61e9128fc97fcae84aa81f43d408842759ecced9f9a598efc361f"
   },
   "/favicon.ico": {
     "required": true,
@@ -636,8 +636,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 23694,
-    "sha256": "3404573709c79c4267e69be9f456054d4ca4601a36dc21a47eecb0d0789d72ba"
+    "bytes": 23684,
+    "sha256": "ea376ad14c575ec63aa1e2a693c23072175d4db599cd0140574eb256089be6d8"
   },
   "/passport.html": {
     "required": true,

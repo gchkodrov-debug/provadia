@@ -238,8 +238,9 @@ html, body {
   height: 30px;
   padding: 0 10px;
   border-radius: 6px;
-  background: rgba(18, 30, 54, 0.92);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  background-color: #070b14;
+  background-image: linear-gradient(180deg, rgba(18, 30, 54, 0.96), rgba(7, 11, 20, 0.98));
+  border: 1px solid rgba(245, 200, 91, 0.45);
   color: #f8fafc;
   font-size: 11px;
   font-weight: 700;
@@ -247,14 +248,15 @@ html, body {
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .v54-crown-btn:hover,
 .v54-crown-btn.is-active {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(56, 189, 248, 0.2));
+  background-color: #0c172b;
+  background-image: linear-gradient(135deg, rgba(245, 200, 91, 0.14), rgba(0, 229, 255, 0.12));
   border-color: var(--v54-gold-bright);
-  color: var(--v54-gold-bright);
+  color: #f5c85b;
 }
 
 .v54-light-dial {
@@ -262,22 +264,24 @@ html, body {
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--v54-border-cyan);
+  background-color: #070b14;
 }
 
 .v54-light-dial button {
   height: 30px;
   padding: 0 8px;
   border: none;
-  background: rgba(11, 20, 38, 0.95);
-  color: #cbd5e1;
+  background-color: #070b14;
+  color: #f8fafc;
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .v54-light-dial button.is-active {
-  background: #0284c7;
-  color: #ffffff;
+  background-color: #051326;
+  color: #bae6fd;
+  box-shadow: inset 0 -2px 0 #00e5ff;
 }
 
 /* Left Directory Rack (Worlds / Islands / Orbit Units) */
@@ -308,8 +312,8 @@ html, body {
 .v54-rack-tab {
   padding: 10px 6px;
   border: none;
-  background: transparent;
-  color: #cbd5e1;
+  background-color: #070b14;
+  color: #f8fafc;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -318,9 +322,9 @@ html, body {
 }
 
 .v54-rack-tab.is-active {
-  color: var(--v54-gold-bright);
-  border-bottom-color: var(--v54-gold-bright);
-  background: rgba(212, 175, 55, 0.1);
+  color: #f5c85b;
+  border-bottom-color: #f5c85b;
+  background-color: #0d1626;
 }
 
 .v54-rack-search {
@@ -357,17 +361,17 @@ html, body {
   padding: 9px 10px;
   text-align: left;
   border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(15, 25, 45, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background-color: #0a1222;
   color: #f8fafc;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .v54-dir-item:hover,
 .v54-dir-item.is-selected {
-  border-color: var(--v54-gold-bright);
-  background: rgba(212, 175, 55, 0.16);
+  border-color: #f5c85b;
+  background-color: #111c33;
 }
 
 .v54-dir-code {
@@ -489,9 +493,10 @@ html, body {
   width: 100%;
   height: 38px;
   border-radius: 8px;
-  border: 1px solid var(--v54-gold-bright);
-  background: linear-gradient(135deg, #b8891e, #f6d878);
-  color: #090e1a;
+  border: 1px solid #fff2b2;
+  background-color: #f5c85b;
+  background-image: linear-gradient(135deg, #f0c451, #ffe48a);
+  color: #050811;
   font-family: var(--v54-font-mono);
   font-size: 12px;
   font-weight: 900;
@@ -545,9 +550,10 @@ html, body {
   max-height: 36px !important;
   padding: 0 8px;
   border-radius: 6px;
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  background: linear-gradient(180deg, rgba(20, 34, 60, 0.96), rgba(9, 16, 32, 0.98));
-  color: #f8fafc;
+  border: 1px solid #f5c85b;
+  background-color: #070b14;
+  background-image: linear-gradient(180deg, #101c34, #070b14);
+  color: #f5c85b;
   font-family: var(--v54-font-mono);
   font-size: 11px;
   font-weight: 800;
@@ -561,8 +567,9 @@ html, body {
 }
 
 .v54-keybar-btn:hover {
-  border-color: var(--v54-gold-bright);
-  color: var(--v54-gold-bright);
+  border-color: #ffe48a;
+  background-color: #0d172b;
+  color: #ffffff;
 }
 
 /* Modal overlay inside hub */
@@ -675,7 +682,7 @@ html, body {
   padding: 8px 14px;
   border-radius: 8px;
   border: 1px solid var(--v54-border-gold);
-  background: rgba(14, 24, 44, 0.94);
+  background-color: #091224;
   color: #f8fafc;
   font-size: 12px;
   font-weight: 700;
@@ -685,12 +692,13 @@ html, body {
 
 .v4-btn:hover {
   border-color: var(--v54-gold-bright);
-  color: var(--v54-gold-bright);
+  color: #f5c85b;
 }
 
 .v4-btn-primary {
-  background: linear-gradient(135deg, #c29322, #f6d878);
-  color: #080d18;
+  background-color: #f5c85b;
+  background-image: linear-gradient(135deg, #f0c451, #ffe48a);
+  color: #050811;
   border-color: #fff2b2;
   font-weight: 900;
   letter-spacing: 0.06em;
@@ -718,8 +726,9 @@ html, body {
   height: 132px;
   border-radius: 50%;
   border: 2px solid var(--v54-gold-bright);
-  background: radial-gradient(circle at 40% 35%, #203457, #081020 72%);
-  color: var(--v54-gold-bright);
+  background-color: #070b14;
+  background-image: radial-gradient(circle at 40% 35%, #162742, #070b14 72%);
+  color: #f5c85b;
   font-family: var(--v54-font-mono);
   font-size: 13px;
   font-weight: 900;
@@ -781,8 +790,8 @@ html, body {
   gap: 4px;
   padding: 9px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  background: rgba(14, 24, 44, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background-color: #091224;
   color: #f8fafc;
   font-size: 11px;
   text-align: left;
@@ -793,7 +802,7 @@ html, body {
 .v4-card:hover,
 .v4-card.is-signed {
   border-color: var(--v54-cyan-glow);
-  background: rgba(20, 38, 68, 0.95);
+  background-color: #0f1f3a;
 }
 
 .v4-card svg {

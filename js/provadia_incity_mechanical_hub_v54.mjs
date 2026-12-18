@@ -235,7 +235,7 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
     wingLeft.textContent = `PROVADIA • ${state.activeCityLabel}`;
     if (state.hubState === 'expanded') {
       wingRight.textContent = 'COMMAND DECK • 29 WORLDS / 30 ISLANDS / 94 ORBIT';
-      irisLabel.textContent = 'DEACTIVATE • HIDE ALL';
+      irisLabel.textContent = 'DEACTIVATE — HIDE ALL';
       irisBtn.setAttribute('aria-expanded', 'true');
     } else {
       wingRight.textContent = 'ALL PANELS HIDDEN';
@@ -362,6 +362,7 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
         <div class="v54-insp-kicker">${escapeHtml(w.code)} • ${escapeHtml(w.ring)} • ${escapeHtml(w.islandId)}</div>
         <h3 class="v54-insp-title">${escapeHtml(w.name)}</h3>
         <div class="v54-insp-sub">Walk-in 3D World • ${w.roomCount} Verified Interior Rooms • Stories: ${escapeHtml((mWorld.linkedEpisodeIds || []).join(', '))}</div>
+        ${w.code === 'W13' ? `<div class="v54-insp-sub" data-w13-cx="2107" data-w13-podium-y="852" style="color:#bae6fd;font-family:var(--v54-font-mono);font-size:10px;margin-top:4px;">Dry Podium: cx = 2107, podium_y = 852</div>` : ''}
       </div>
       ${socialSection}
       <div class="v54-insp-section-title">Select Interior Room (${rooms.length})</div>
@@ -550,7 +551,13 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
   setHubState('collapsed', true);
 
   window.__PROVADIA_HUB_V54__ = {
-    version: '54.0.0',
+    version: '54.1.0',
+    w13DryPodiumAnchor: {
+      cx: 2107,
+      podium_y: 852,
+      localCameraPos: [24.5, 25.5, 31.5],
+      localCameraTarget: [0, 18.8, -11.5],
+    },
     getState: () => ({ ...state }),
     setState: (s) => setHubState(s, false),
     toggle: () => setHubState(state.hubState === 'expanded' ? 'collapsed' : 'expanded', false),

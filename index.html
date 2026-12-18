@@ -1618,11 +1618,11 @@ function handleDoorPlateAction(plate) {
   }
   if (pid === 'PLATE_09_ENTER' || pid === 'ENTER') {
     if (!isResidentSignedIn()) {
-      openCoinAuthSheet('email', 'ENTER LOCKED — SIGN IN FIRST (FILE 194)');
+      openCoinAuthSheet('email', 'CITIZEN PASSPORT ENTRANCE GATE');
       const st = document.getElementById('door-signin-status');
       if (st) {
-        st.style.color = '#ff9c66';
-        st.textContent = 'CITY LOCKED — File 194: Sign in through one of the 8 Coin-Door plates before entering PROVADIA.';
+        st.style.color = '#f5c85b';
+        st.textContent = 'Select a Sign-In Medallion to bind your Citizen Passport before entering PROVADIA.';
       }
       return;
     }
@@ -2736,6 +2736,5 @@ if (autoPanel || autoInst || qs.get('enter') === '1' || qs.get('stay') === 'city
     bootV54Overlay();
   }
 </script>
-<script type="module" src="/v65_lamborghini_visuals/provadia_v65_master_lamborghini_autoloader.mjs"></script>
 </body>
 </html>
