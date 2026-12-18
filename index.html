@@ -361,6 +361,8 @@ scene.add(atlantisGroup);
 let celestialCitadelV53 = null;
 let celestialUiV53 = null;
 let celestialActiveV53 = false;
+let rafPausedV53 = false;
+let savedClassicFogV53 = null;
 async function ensureCelestialCitadelV53(activate = true) {
   if (!celestialCitadelV53) {
     const [wMod, uiMod] = await Promise.all([
@@ -383,12 +385,16 @@ function setCelestialCitadelModeV53(flag) {
   celestialActiveV53 = Boolean(flag && celestialCitadelV53);
   if (celestialCitadelV53) celestialCitadelV53.group.visible = celestialActiveV53;
   atlantisClassicSubgroup.visible = !celestialActiveV53;
+  if (atmosphere && atmosphere.rootGroup) atmosphere.rootGroup.visible = !celestialActiveV53;
+  if (renderer && renderer.shadowMap) renderer.shadowMap.enabled = celestialActiveV53 ? false : Boolean(shadowsEnabled);
   if (celestialActiveV53) {
+    if (scene.fog) { savedClassicFogV53 = scene.fog; scene.fog = null; }
     controls.maxPolarAngle = Math.PI * 0.92;
     controls.minPolarAngle = 0.04;
     controls.minDistance = 0.5;
     celestialCitadelV53.setBookmarkPose('CAUSEWAY_REPLICA');
   } else {
+    if (savedClassicFogV53 !== null) scene.fog = savedClassicFogV53;
     controls.maxPolarAngle = Math.PI * 0.485;
     controls.minDistance = 2.0;
     atmosphere.setTimeOfDay(state.timeOfDay);
@@ -2413,23 +2419,26 @@ function countSceneObjects() {
 }
 function animate() {
   requestAnimationFrame(animate);
+  if (rafPausedV53) return;
   const rawDt = Math.min(clock.getDelta(), 0.05);
   if (document.hidden || webglContextLost) return;
   // Once first Atlantis frame is warm, skip hidden #view draw behind opaque #landing-veil (~55% arrival GPU relief, zero visual change)
   if (state.ready && document.body && document.body.classList.contains('on-landing')) return;
   const dt = state.reducedMotion ? rawDt * 0.12 : rawDt;
   const t = clock.elapsedTime;
-  atmosphere.update(dt, t, {
-    windowEntries: district.windowEntries,
-    lanternEntries: district.lanternEntries,
-    bannerEntries: district.bannerEntries,
-    chimneyEntries: district.chimneyEntries,
-  });
-  living.update(dt, t, state.timeOfDay);
+  if (!(atlantisGroup.visible && celestialActiveV53)) {
+    atmosphere.update(dt, t, {
+      windowEntries: district.windowEntries,
+      lanternEntries: district.lanternEntries,
+      bannerEntries: district.bannerEntries,
+      chimneyEntries: district.chimneyEntries,
+    });
+    living.update(dt, t, state.timeOfDay);
+    holoScreens.animate(t);
+  }
   if (aureliaWorld && aureliaWorld.group.visible) aureliaWorld.update(dt, t, state.timeOfDay);
   if (solnitsataWorld && solnitsataWorld.group.visible) solnitsataWorld.update(dt, t, state.timeOfDay);
   if (activeTownWorld && activeTownWorld.group.visible && activeTownWorld.update) activeTownWorld.update(dt, t, state.timeOfDay);
-  holoScreens.animate(t);
   if (provadiaGateArch && provadiaGateArch.update) provadiaGateArch.update(t);
   if (state.inInterior && activeWalkInHouse && activeWalkInHouse.update) {
     activeWalkInHouse.update(dt, t, camera.position);
@@ -2513,6 +2522,12 @@ window.__PROVADIA_V53__ = {
   getWorld: () => celestialCitadelV53,
   getUi: () => celestialUiV53,
   getTelemetry: () => (celestialCitadelV53 ? celestialCitadelV53.getTelemetry() : null),
+  setRafPaused: (flag) => { rafPausedV53 = Boolean(flag); },
+  renderSingleFrame: (simTimeSec = 4.2) => {
+    if (celestialActiveV53 && celestialCitadelV53) celestialCitadelV53.update(0.016, simTimeSec);
+    controls.update();
+    renderer.render(state.inInterior ? interiorScene : scene, camera);
+  },
 };
 window.PROVADIA_ACTIVE_CITY_ID = state.displayedCityId;
 if (document.body) document.body.dataset.activeCity = state.displayedCityId;

@@ -97,8 +97,8 @@ class VideoPortalSpriteAtlasV53 {
     this.gridN = gridN;
     this.catalog = build1024VideoCatalog();
     this.canvas = document.createElement('canvas');
-    this.canvas.width = 1024;
-    this.canvas.height = 1024;
+    this.canvas.width = 512;
+    this.canvas.height = 512;
     this.ctx = this.canvas.getContext('2d');
     this.texture = new THREE.CanvasTexture(this.canvas);
     this.texture.colorSpace = THREE.SRGBColorSpace;
@@ -159,11 +159,11 @@ class VideoPortalSpriteAtlasV53 {
 
   paintAtlas(t, force = false) {
     const now = performance.now();
-    if (!force && now - this.lastPaintAt < 65) return;
+    if (!force && now - this.lastPaintAt < 220) return;
     this.lastPaintAt = now;
 
     const N = this.gridN;
-    const cell = Math.floor(1024 / N);
+    const cell = Math.floor(512 / N);
     const ctx = this.ctx;
 
     for (let row = 0; row < N; row += 1) {
@@ -255,11 +255,11 @@ class VideoPortalSpriteAtlasV53 {
 
         // Crisp readable portal catalog code overlay at bottom of sub-tile
         ctx.fillStyle = 'rgba(7, 16, 26, 0.72)';
-        ctx.fillRect(x + 8, y + cell - 26, cell - 16, 18);
+        ctx.fillRect(x + 4, y + cell - 18, cell - 8, 14);
         ctx.fillStyle = '#f8e3a8';
-        ctx.font = 'bold 12px Segoe UI, sans-serif';
+        ctx.font = 'bold 9px Segoe UI, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`${item.id} · PORTAL`, cx, y + cell - 13);
+        ctx.fillText(`${item.id} · PORTAL`, cx, y + cell - 7);
       }
     }
     this.texture.needsUpdate = true;
@@ -1305,9 +1305,9 @@ export function createCelestialCitadelOrbitWorldV53(THREE, renderer, camera, con
     const dt = Math.min(0.05, Math.max(0.0001, dtRaw));
     visibleElapsed += dt;
     renderedFramesCount += 1;
-    if (!atlasStartScheduled && (visibleElapsed >= 1.5 || renderedFramesCount >= 8)) {
+    if (!atlasStartScheduled) {
       atlasStartScheduled = true;
-      atlasMux.ensureLazySingleDecoder();
+      setTimeout(() => atlasMux.ensureLazySingleDecoder(), 1500);
     }
 
     skyUniforms.uTime.value = elapsedSec;

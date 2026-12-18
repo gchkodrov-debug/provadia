@@ -307,15 +307,15 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 211356,
-    "sha256": "0a6f7ba71cfde5d4dd6f0a80326650c2a81a275051405c5044adc1164e02b7c4"
+    "bytes": 212177,
+    "sha256": "7ea9ed8aac6f7b0c4ef7f3b6931596b991007053659f02e4dff677d1931c4fd2"
   },
   "/index.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 211356,
-    "sha256": "0a6f7ba71cfde5d4dd6f0a80326650c2a81a275051405c5044adc1164e02b7c4"
+    "bytes": 212177,
+    "sha256": "7ea9ed8aac6f7b0c4ef7f3b6931596b991007053659f02e4dff677d1931c4fd2"
   },
   "/favicon.ico": {
     "required": true,
@@ -2001,8 +2001,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "expectedType": "javascript"
   },
   "/world/celestial-citadel-orbit-v53.mjs": {
-    "bytes": 64861,
-    "sha256": "8291bea496090745b589c5030aa0f713774597052f0aa5e70ccb5bdd6d28e5a4",
+    "bytes": 64825,
+    "sha256": "02614d77adad4ce1b8333a58b6e17052e396bb6bf804a8f4a71ce9ffec804a91",
     "expectedType": "javascript"
   },
   "/js/provadia_celestial_real_estate_v53.mjs": {
