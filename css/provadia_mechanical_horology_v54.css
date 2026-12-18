@@ -1,0 +1,854 @@
+/* PROVADIA v54.0.0-MASTER-CIVILIZATION-LIVE — Constitutional Mechanical Horology UI Stylesheet
+   Namespaced cleanly under #provadia-v4-gate and #provadia-v54-hub to leave WebGL2 3D canvas untouched.
+   WCAG AA >= 4.5:1 text contrast on obsidian-sapphire panels & brushed 24k gold bevels. */
+
+:root {
+  --v54-bg-obsidian: rgba(6, 12, 24, 0.90);
+  --v54-bg-glass: rgba(10, 18, 34, 0.86);
+  --v54-bg-pill: rgba(15, 25, 44, 0.94);
+  --v54-gold-bright: #f6d878;
+  --v54-gold-mid: #d4af37;
+  --v54-gold-deep: #8a681c;
+  --v54-cyan-glow: #38bdf8;
+  --v54-cyan-soft: #bae6fd;
+  --v54-emerald: #34d399;
+  --v54-rose: #fb7185;
+  --v54-text-primary: #f8fafc;
+  --v54-text-secondary: #cbd5e1;
+  --v54-text-muted: #94a3b8;
+  --v54-border-gold: rgba(212, 175, 55, 0.45);
+  --v54-border-cyan: rgba(56, 189, 248, 0.42);
+  --v54-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --v54-font-serif: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --v54-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Hide legacy HUD clutter when Mechanical Hub is active (preserves DOM IDs for backward compatibility) */
+body.v54-hub-active .topbar,
+body.v54-hub-active .dock,
+body.v54-hub-active #hud,
+body.v54-hub-active #btn-crew-room-v21,
+body.v54-hub-active [data-v54-superseded="1"],
+body.v54-hub-active [data-channel-count="10"] {
+  display: none !important;
+}
+
+/* Ensure zero horizontal overflow across 4K, 1080p, Tablet, and Mobile */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   IN-CITY 2-STATE MECHANICAL HUB (#provadia-v54-hub)
+   ========================================================================== */
+#provadia-v54-hub {
+  position: fixed;
+  inset: 0;
+  z-index: 4200;
+  pointer-events: none;
+  font-family: var(--v54-font-sans);
+  color: var(--v54-text-primary);
+  user-select: none;
+  box-sizing: border-box;
+}
+
+#provadia-v54-hub *,
+#provadia-v4-gate * {
+  box-sizing: border-box;
+}
+
+/* Top-Center Mechanical Iris Medallion & Status Wings */
+.v54-medallion-cluster {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  pointer-events: auto;
+  z-index: 4250;
+  max-width: calc(100vw - 24px);
+}
+
+.v54-wing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 18px;
+  background: linear-gradient(180deg, rgba(16, 26, 46, 0.94), rgba(6, 12, 24, 0.96));
+  border: 1px solid var(--v54-border-gold);
+  color: var(--v54-gold-bright);
+  font-family: var(--v54-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.v54-wing-left {
+  border-right: none;
+  border-radius: 18px 0 0 18px;
+  padding-right: 26px;
+  margin-right: -14px;
+}
+
+.v54-wing-right {
+  border-left: none;
+  border-radius: 0 18px 18px 0;
+  padding-left: 26px;
+  margin-left: -14px;
+  color: var(--v54-cyan-soft);
+}
+
+.v54-iris-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 2px solid var(--v54-gold-bright);
+  background: radial-gradient(circle at 38% 32%, #1d2f4e 0%, #091224 68%, #040812 100%);
+  box-shadow: 0 0 28px rgba(212, 175, 55, 0.35), 0 0 16px rgba(56, 189, 248, 0.25), inset 0 0 14px rgba(246, 216, 120, 0.25);
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  padding: 0;
+}
+
+.v54-iris-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 36px rgba(246, 216, 120, 0.55), 0 0 22px rgba(56, 189, 248, 0.4);
+}
+
+.v54-iris-svg {
+  width: 72px;
+  height: 72px;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#provadia-v54-hub[data-hub-state="expanded"] .v54-iris-svg {
+  transform: rotate(90deg);
+}
+
+.v54-iris-label {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #060d1c;
+  border: 1px solid var(--v54-gold-mid);
+  color: var(--v54-gold-bright);
+  font-family: var(--v54-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+}
+
+#provadia-v54-hub[data-hub-state="expanded"] .v54-iris-label {
+  background: #0c1f3a;
+  border-color: var(--v54-cyan-glow);
+  color: #ffffff;
+}
+
+/* Bottom-left Flight Compass Pill (Always visible in both State 1 and State 2) */
+.v54-flight-compass {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 4230;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(6, 12, 24, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #e2e8f0;
+  font-family: var(--v54-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(10px);
+  transition: bottom 0.3s ease;
+}
+
+#provadia-v54-hub[data-hub-state="expanded"] .v54-flight-compass {
+  bottom: 60px;
+}
+
+.v54-compass-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--v54-emerald);
+  box-shadow: 0 0 8px var(--v54-emerald);
+}
+
+/* State 2 Expanded Surfaces (hidden in State 1) */
+.v54-hub-expanded-layer {
+  display: none;
+  pointer-events: none;
+}
+
+#provadia-v54-hub[data-hub-state="expanded"] .v54-hub-expanded-layer {
+  display: block;
+}
+
+/* Top Crown Navigation Bar */
+.v54-crown-bar {
+  position: fixed;
+  top: 122px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1420px, calc(100vw - 24px));
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--v54-bg-obsidian);
+  border: 1px solid var(--v54-border-gold);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(14px);
+}
+
+.v54-crown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: rgba(18, 30, 54, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.v54-crown-btn:hover,
+.v54-crown-btn.is-active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(56, 189, 248, 0.2));
+  border-color: var(--v54-gold-bright);
+  color: var(--v54-gold-bright);
+}
+
+.v54-light-dial {
+  display: inline-flex;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--v54-border-cyan);
+}
+
+.v54-light-dial button {
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  background: rgba(11, 20, 38, 0.95);
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.v54-light-dial button.is-active {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+/* Left Directory Rack (Worlds / Islands / Orbit Units) */
+.v54-left-rack {
+  position: fixed;
+  top: 186px;
+  left: 16px;
+  bottom: 102px;
+  width: min(360px, calc(42vw - 24px));
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: var(--v54-bg-obsidian);
+  border: 1px solid var(--v54-border-gold);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+
+.v54-rack-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--v54-border-gold);
+  background: rgba(8, 15, 30, 0.96);
+}
+
+.v54-rack-tab {
+  padding: 10px 6px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.v54-rack-tab.is-active {
+  color: var(--v54-gold-bright);
+  border-bottom-color: var(--v54-gold-bright);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.v54-rack-search {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.v54-rack-search input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(4, 10, 22, 0.92);
+  color: #f8fafc;
+  font-size: 12px;
+}
+
+.v54-rack-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v54-dir-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  text-align: left;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 25, 45, 0.88);
+  color: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.v54-dir-item:hover,
+.v54-dir-item.is-selected {
+  border-color: var(--v54-gold-bright);
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.v54-dir-code {
+  font-family: var(--v54-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--v54-gold-bright);
+}
+
+.v54-dir-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.v54-dir-meta {
+  font-size: 10px;
+  color: var(--v54-cyan-soft);
+  white-space: nowrap;
+}
+
+/* Right Active-World Inspector (Default W13 Aurelia Golden Dome + 10 Social Channels) */
+.v54-right-inspector {
+  position: fixed;
+  top: 186px;
+  right: 16px;
+  bottom: 102px;
+  width: min(390px, calc(44vw - 24px));
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--v54-bg-obsidian);
+  border: 1px solid var(--v54-border-gold);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(14px);
+  overflow-y: auto;
+}
+
+.v54-insp-header {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  padding-bottom: 8px;
+}
+
+.v54-insp-kicker {
+  font-family: var(--v54-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--v54-cyan-glow);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.v54-insp-title {
+  margin: 4px 0 2px;
+  font-family: var(--v54-font-serif);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--v54-gold-bright);
+}
+
+.v54-insp-sub {
+  font-size: 12px;
+  color: var(--v54-text-secondary);
+  line-height: 1.4;
+}
+
+.v54-social-grid-10 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.v54-social-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(14, 26, 48, 0.94);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.v54-social-btn:hover {
+  border-color: var(--v54-gold-bright);
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.v54-insp-section-title {
+  font-family: var(--v54-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--v54-gold-bright);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.v54-room-select {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #081224;
+  border: 1px solid var(--v54-border-gold);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.v54-teleport-btn {
+  width: 100%;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--v54-gold-bright);
+  background: linear-gradient(135deg, #b8891e, #f6d878);
+  color: #090e1a;
+  font-family: var(--v54-font-mono);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.v54-sw-link-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(12, 22, 42, 0.9);
+  color: #f8fafc;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.v54-sw-link-chip:hover {
+  border-color: var(--v54-cyan-glow);
+}
+
+/* Bottom Uniform 36px 6-Key Bar */
+.v54-bottom-keybar {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100vw - 24px));
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--v54-bg-obsidian);
+  border: 1px solid var(--v54-border-gold);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.v54-keybar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: linear-gradient(180deg, rgba(20, 34, 60, 0.96), rgba(9, 16, 32, 0.98));
+  color: #f8fafc;
+  font-family: var(--v54-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.v54-keybar-btn:hover {
+  border-color: var(--v54-gold-bright);
+  color: var(--v54-gold-bright);
+}
+
+/* Modal overlay inside hub */
+.v54-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4400;
+  background: rgba(3, 7, 16, 0.84);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: auto;
+}
+
+.v54-modal-backdrop.is-open {
+  display: flex;
+}
+
+.v54-modal-card {
+  width: min(1040px, 96vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: #070e1d;
+  border: 1px solid var(--v54-gold-mid);
+  padding: 20px;
+  color: #f8fafc;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+/* ==========================================================================
+   VARIANT 4 FRONT MENU GATE (#provadia-v4-gate)
+   ========================================================================== */
+#provadia-v4-gate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #040812;
+  color: var(--v54-text-primary);
+  font-family: var(--v54-font-sans);
+}
+
+.v4-hero-backdrop {
+  position: fixed;
+  inset: 0;
+  background-image: url('/icons/variant4_sky_orbit_gate_v54.jpg');
+  background-size: cover;
+  background-position: center center;
+  filter: brightness(0.68) contrast(1.06);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.v4-hero-scrim {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(6, 12, 24, 0.35) 0%, rgba(4, 8, 18, 0.88) 85%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.v4-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 16px 20px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.v4-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--v54-bg-obsidian);
+  border: 1px solid var(--v54-border-gold);
+  backdrop-filter: blur(12px);
+}
+
+.v4-brand-title {
+  font-family: var(--v54-font-serif);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--v54-gold-bright);
+}
+
+.v4-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v4-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--v54-border-gold);
+  background: rgba(14, 24, 44, 0.94);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.v4-btn:hover {
+  border-color: var(--v54-gold-bright);
+  color: var(--v54-gold-bright);
+}
+
+.v4-btn-primary {
+  background: linear-gradient(135deg, #c29322, #f6d878);
+  color: #080d18;
+  border-color: #fff2b2;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.v4-btn-primary:hover {
+  color: #040812;
+  filter: brightness(1.06);
+}
+
+.v4-center-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: rgba(6, 12, 24, 0.72);
+  border: 1px solid var(--v54-border-gold);
+  backdrop-filter: blur(10px);
+}
+
+.v4-activate-medallion {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 2px solid var(--v54-gold-bright);
+  background: radial-gradient(circle at 40% 35%, #203457, #081020 72%);
+  color: var(--v54-gold-bright);
+  font-family: var(--v54-font-mono);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 0 36px rgba(212, 175, 55, 0.4), inset 0 0 18px rgba(56, 189, 248, 0.25);
+  transition: transform 0.35s ease;
+}
+
+.v4-activate-medallion:hover {
+  transform: scale(1.05);
+}
+
+.v4-arms-grid {
+  display: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+#provadia-v4-gate[data-arms-open="true"] .v4-arms-grid {
+  display: grid;
+}
+
+.v4-panel {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--v54-bg-obsidian);
+  border: 1px solid var(--v54-border-gold);
+  backdrop-filter: blur(12px);
+}
+
+.v4-panel-title {
+  margin: 0 0 10px;
+  font-family: var(--v54-font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--v54-gold-bright);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.v4-vaults-grid,
+.v4-signin-grid,
+.v4-portals-grid,
+.v4-doors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+}
+
+.v4-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(14, 24, 44, 0.92);
+  color: #f8fafc;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.v4-card:hover,
+.v4-card.is-signed {
+  border-color: var(--v54-cyan-glow);
+  background: rgba(20, 38, 68, 0.95);
+}
+
+.v4-card svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive Breakpoints (Tablet 1024px & Mobile 390px) */
+@media (max-width: 1024px) {
+  .v4-arms-grid {
+    grid-template-columns: 1fr;
+  }
+  .v54-left-rack {
+    width: 300px;
+  }
+  .v54-right-inspector {
+    width: 320px;
+  }
+  .v54-bottom-keybar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #provadia-v54-hub[data-hub-state="expanded"] .v54-flight-compass {
+    bottom: 98px;
+  }
+}
+
+@media (max-width: 760px) {
+  .v54-wing {
+    display: none;
+  }
+  .v54-crown-bar {
+    top: 118px;
+    max-height: 110px;
+    overflow-y: auto;
+  }
+  .v54-left-rack {
+    top: 234px;
+    left: 10px;
+    right: 10px;
+    width: calc(100vw - 20px);
+    height: 190px;
+    bottom: auto;
+  }
+  .v54-right-inspector {
+    top: 432px;
+    left: 10px;
+    right: 10px;
+    width: calc(100vw - 20px);
+    bottom: 104px;
+  }
+  .v54-bottom-keybar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+  }
+  .v54-flight-compass {
+    display: none;
+  }
+}

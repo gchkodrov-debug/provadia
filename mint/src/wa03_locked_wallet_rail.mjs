@@ -1,5 +1,5 @@
 /* ============================================================================
- * PROVADIA — WA03 THE LIVING MINT (v2.1.0-rc1 · FILE 270 / FILE 267 PART 0)
+ * PROVADIA — WA03 THE LIVING MINT (v2.2.0 · FILE 270 / FILE 267 PART 0)
  * BUILT-IN NONCUSTODIAL PROVADIA-ONLY LOWER-DIE WALLET RAIL (HARD LOCKED)
  * ----------------------------------------------------------------------------
  * STANDING FENCES:

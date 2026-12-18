@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PROVADIA Karpathy 24/7 Website Self-Healer AI (v54.0.0)</title>
+  <link rel="stylesheet" href="/css/provadia_mechanical_horology_v54.css"/>
+  <style>
+    body { margin: 0; background: #040812; color: #f8fafc; font-family: var(--v54-font-sans); }
+    .kh-shell { max-width: 1360px; margin: 0 auto; padding: 18px 20px 44px; display: flex; flex-direction: column; gap: 16px; }
+    .kh-score-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .kh-stat { padding: 14px; border-radius: 12px; background: rgba(7, 14, 28, 0.94); border: 1px solid rgba(212, 175, 55, 0.45); }
+    .kh-num { font-family: var(--v54-font-mono); font-size: 28px; font-weight: 900; color: #34d399; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="kh-shell">
+    <header class="v4-topbar">
+      <div>
+        <div class="v4-brand-title">KARPATHY 24/7 WEBSITE SELF-FIXING AI • BLUEPRINT WALL POLICED</div>
+        <div style="font-family:var(--v54-font-mono);font-size:11px;color:#38bdf8;margin-top:4px;">
+          Autoresearch Keep/Discard Loop • 15-Minute Systemd Timer • Zero 3D Touch • $0.00 Token Spend
+        </div>
+      </div>
+      <div class="v4-top-actions">
+        <button type="button" class="v4-btn v4-btn-primary" id="kh-run-btn">RUN BENCHMARK CYCLE NOW ($0.00)</button>
+        <a class="v4-btn" href="/?stay=city&enter=1">BACK TO 3D CITY</a>
+        <a class="v4-btn" href="/living_book.html">LIVING BOOK (101)</a>
+        <a class="v4-btn" href="/support_panel.html">CUSTOMER SUPPORT</a>
+      </div>
+    </header>
+
+    <section class="kh-score-hero" id="kh-hero"></section>
+
+    <section class="v4-panel">
+      <h2 class="v4-panel-title">8-Pillar Deterministic Sub-Benchmark Matrix</h2>
+      <div id="kh-checks" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;"></div>
+    </section>
+
+    <section class="v4-panel">
+      <h2 class="v4-panel-title">Sandboxed Worktree Self-Healing Ledger (1 KEPT + 1 DISCARDED_BY_BLUEPRINT_WALL)</h2>
+      <div id="kh-exps" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+  </div>
+  <script type="module">
+    function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+    async function render(ledger) {
+      document.getElementById('kh-hero').innerHTML = `
+        <div class="kh-stat"><div class="v54-insp-kicker">KARPATHY_WEBSITE_SCORE</div><div class="kh-num" id="kh-score-val">${Number(ledger.karpathyWebsiteScore).toFixed(2)} / 100</div></div>
+        <div class="kh-stat"><div class="v54-insp-kicker">CONSTITUTIONAL BLUEPRINT WALL</div><div class="kh-num" style="color:${ledger.blueprintWallOk ? '#34d399' : '#fb7185'};">${ledger.blueprintWallOk ? '17/17 LOCKED' : 'BLOCKED'}</div></div>
+        <div class="kh-stat"><div class="v54-insp-kicker">CLOUD TOKEN SPEND</div><div class="kh-num" style="color:#f6d878;">$0.00</div></div>
+        <div class="kh-stat"><div class="v54-insp-kicker">CADENCE</div><div style="margin-top:8px;font-size:13px;font-weight:700;color:#bae6fd;">${esc(ledger.cadence)}</div></div>
+      `;
+      const checks = (ledger.latestEvaluation && ledger.latestEvaluation.checks) || {};
+      document.getElementById('kh-checks').innerHTML = Object.entries(checks).map(([k, v]) => `
+        <div class="v4-card">
+          <div style="display:flex;justify-content:space-between;"><strong style="color:#f6d878;">${esc(k)}</strong><strong style="color:${v.passed ? '#34d399' : '#fb7185'};">${v.score}/${v.weight}</strong></div>
+          <div style="color:#cbd5e1;font-size:11px;">${esc(v.detail || (v.passed ? 'VERIFIED PASS' : 'NEEDS HEAL'))}</div>
+        </div>
+      `).join('');
+      const exps = ledger.experiments || [];
+      document.getElementById('kh-exps').innerHTML = exps.map((e) => `
+        <div class="v4-card" style="border-color:${e.status === 'KEPT' ? '#34d399' : '#fb7185'};">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="color:#f6d878;">${esc(e.experimentId)}</strong>
+            <span style="padding:2px 8px;border-radius:999px;background:${e.status === 'KEPT' ? 'rgba(52,211,153,0.18)' : 'rgba(251,113,133,0.18)'};color:${e.status === 'KEPT' ? '#34d399' : '#fb7185'};font-family:var(--v54-font-mono);font-weight:800;">${esc(e.status)}</span>
+          </div>
+          <div style="color:#cbd5e1;margin-top:4px;">${esc(e.note)}</div>
+        </div>
+      `).join('');
+      window.__KARPATHY_HEALER_V54__ = ledger;
+    }
+
+    async function load() {
+      let ledger = null;
+      try {
+        const r = await fetch('/config/karpathy_healer_ledger_v54.json', { cache: 'no-cache' });
+        if (r.ok) ledger = await r.json();
+      } catch (_) {}
+      if (ledger) await render(ledger);
+    }
+
+    document.getElementById('kh-run-btn').addEventListener('click', async () => {
+      try {
+        const r = await fetch('/api/v54/karpathy-healer/run-cycle', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        if (r.ok) {
+          const d = await r.json();
+          if (d.ledger) return render(d.ledger);
+        }
+      } catch (_) {}
+      await load();
+    });
+
+    load();
+  </script>
+</body>
+</html>

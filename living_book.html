@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Living Book of PROVADIA (v54.0.0) — 7-Agent 101-Story Chronicles Studio</title>
+  <link rel="stylesheet" href="/css/provadia_mechanical_horology_v54.css"/>
+  <style>
+    body { margin: 0; background: #040812; color: #f8fafc; font-family: var(--v54-font-sans); }
+    .lb-shell { max-width: 1440px; margin: 0 auto; padding: 18px 20px 40px; display: flex; flex-direction: column; gap: 14px; }
+    .lb-grid { display: grid; grid-template-columns: 340px 1fr 340px; gap: 14px; align-items: start; }
+    @media (max-width: 1080px) { .lb-grid { grid-template-columns: 1fr; } }
+    .lb-panel { padding: 14px; border-radius: 12px; background: rgba(7, 14, 28, 0.94); border: 1px solid rgba(212, 175, 55, 0.45); }
+  </style>
+</head>
+<body>
+  <div class="lb-shell">
+    <header class="v4-topbar">
+      <div>
+        <div class="v4-brand-title">THE LIVING BOOK OF PROVADIA • 7-AGENT 101-STORY CHRONICLES</div>
+        <div id="lb-sync-status" style="font-family:var(--v54-font-mono);font-size:11px;color:#34d399;margin-top:4px;">
+          MIT abook 7-Agent + Apache-2.0 jarvis-write + MIT story-claw • $0.00 Token Cost • A PROVADIA Production.
+        </div>
+      </div>
+      <div class="v4-top-actions">
+        <a class="v4-btn v4-btn-primary" href="/?stay=city&enter=1">BACK TO 3D CITY</a>
+        <a class="v4-btn" href="/karpathy_self_healer_v54.html">KARPATHY SELF-HEALER</a>
+        <a class="v4-btn" href="/suites/?suite=empire&blade=1">97 SOFTWARES</a>
+        <a class="v4-btn" href="/support_panel.html">CUSTOMER SUPPORT</a>
+      </div>
+    </header>
+
+    <div class="lb-panel" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+      <div id="lb-vol-tabs" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      <input type="search" id="lb-search-input" placeholder="Search EP001–EP101, World (W01–W29), Island (IA-01–IA-30)..." style="min-width:260px;flex:1;max-width:420px;height:34px;padding:0 12px;border-radius:8px;border:1px solid #38bdf8;background:#050b16;color:#fff;"/>
+    </div>
+
+    <div class="lb-grid">
+      <aside class="lb-panel" style="max-height:74vh;overflow-y:auto;" aria-label="101 Episodes Index">
+        <div class="v54-insp-kicker" style="margin-bottom:8px;">ALL 101 CHRONICLES (VOLUMES I–IV)</div>
+        <div id="lb-ep-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </aside>
+
+      <main class="lb-panel" id="lb-reader-pane" aria-label="Chapter Reader & Export"></main>
+
+      <aside class="lb-panel" aria-label="7-Agent Pipeline Telemetry">
+        <div class="v54-insp-kicker" style="margin-bottom:8px;">MIT 7-AGENT SYNTHESIS & CONTINUITY PIPELINE</div>
+        <div id="lb-agents-pane" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </aside>
+    </div>
+  </div>
+  <script type="module">
+    import { bootLivingBookStudioV54 } from '/js/provadia_living_book_of_the_city_v54.mjs';
+    bootLivingBookStudioV54();
+  </script>
+</body>
+</html>

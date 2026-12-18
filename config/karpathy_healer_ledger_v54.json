@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "54.0.0-karpathy-healer",
+  "cadence": "Every 15 minutes (systemd timer + $0.00 CPU benchmark)",
+  "spendUsd": 0,
+  "karpathyWebsiteScore": 100,
+  "blueprintWallOk": true,
+  "frozenFilesVerifiedCount": 17,
+  "latestEvaluation": {
+    "karpathyWebsiteScore": 100,
+    "wallPassed": true,
+    "checks": {
+      "blueprintWallIntegrity": {
+        "weight": 25,
+        "passed": true,
+        "score": 25,
+        "detail": "17/17 frozen 3D files verified"
+      },
+      "wcagContrastAA": {
+        "weight": 15,
+        "passed": true,
+        "score": 15,
+        "ratio": 18.17,
+        "fg": "#f8fafc",
+        "bg": "#0a101d"
+      },
+      "zeroDeadLinksAndRoutes": {
+        "weight": 15,
+        "passed": true,
+        "score": 15,
+        "missingFiles": []
+      },
+      "zeroUtf8BomAndSyntax": {
+        "weight": 10,
+        "passed": true,
+        "score": 10,
+        "bomCount": 0
+      },
+      "identityAndEmailHygiene": {
+        "weight": 10,
+        "passed": true,
+        "score": 10,
+        "leakCount": 0
+      },
+      "priceAndRailLaw": {
+        "weight": 10,
+        "passed": true,
+        "score": 10
+      },
+      "bootPayloadBudget": {
+        "weight": 8,
+        "passed": true,
+        "score": 8,
+        "bootBytes": 659298
+      },
+      "responsiveOverflowGuard": {
+        "weight": 7,
+        "passed": true,
+        "score": 7
+      }
+    },
+    "evaluatedAtUtc": "2026-12-18T14:26:48.421Z"
+  },
+  "experiments": [
+    {
+      "experimentId": "EXP-01-WCAG-CONTRAST-HEAL",
+      "status": "KEPT",
+      "beforeScore": 85,
+      "afterScore": 100,
+      "beforeRatio": 2.78,
+      "afterRatio": 18.17,
+      "blueprintWallOk": true,
+      "note": "Recovered contrast defect (#555b66 -> #e2e8f0) in isolated sandbox; Blueprint Wall intact.",
+      "timestampUtc": "2026-12-18T14:26:48.659Z"
+    },
+    {
+      "experimentId": "EXP-02-BLUEPRINT-WALL-BLOCK",
+      "status": "DISCARDED_BY_BLUEPRINT_WALL",
+      "beforeScore": 100,
+      "candidateScore": 0,
+      "postRevertScore": 100,
+      "blueprintWallRestoredOk": true,
+      "note": "Attempted 1-byte tamper on frozen v53 3D asset blocked immediately by verify_blueprint_wall.mjs; patch discarded.",
+      "timestampUtc": "2026-12-18T14:26:48.771Z"
+    }
+  ],
+  "ledgerSha256": "b25ab53c165d61fa8625788689d780bddd49c90617701e093628e3e482fcc359",
+  "updatedAtUtc": "2026-12-18T14:26:48.772Z"
+}

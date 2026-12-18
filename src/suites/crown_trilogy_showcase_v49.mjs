@@ -47,7 +47,7 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'hype
   const titleSide = document.createElement('div');
   const syncTitle = () => {
     titleSide.innerHTML = `
-      <div style="font-size:11px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">PROVADIA v52.0.0 // OPERATION DIAMOND FORGE SHOWROOM</div>
+      <div style="font-size:11px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">PROVADIA v54.0.0 // OPERATION DIAMOND FORGE SHOWROOM</div>
       <h1 style="margin:4px 0;font-size:22px;font-weight:900;color:#f5c85b;">${i18nFx.t('crownTitle')}</h1>
       <div style="font-size:12px;color:#cfe7ff;">${i18nFx.t('crownSubtitle')}</div>
     `;

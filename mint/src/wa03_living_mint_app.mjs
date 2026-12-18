@@ -1,5 +1,5 @@
 /**
- * PROVADIA — WA03: THE LIVING MINT (v2.1.0-rc1 · FILE 270 MASTER UNIFIED APPLICATION)
+ * PROVADIA — WA03: THE LIVING MINT (v2.2.0 · FILE 270 MASTER UNIFIED APPLICATION)
  * -----------------------------------------------------------------------------------
  * Integrates ALL 11 Swarm Specialist Deliverables + Blender 5.3.1 PBR Sculptures +
  * 13 Real House Mint Films & 9 4K Stills into provadiacoin.com/mint & /mint.html.
