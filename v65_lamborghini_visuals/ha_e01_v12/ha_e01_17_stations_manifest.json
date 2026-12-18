@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "12.0.0-rc1",
+  "productName": "PROVADIA — HARMONIC ATLAS — HA-E01",
+  "releaseTag": "v12.0.0-rc1",
+  "generatedDate": "2026-12-18",
+  "controllingDesignReference": {
+    "primaryVerticalFilm": {
+      "driveId": "19lp1nH9wXWvH-gmH3imSjouJfbSDJlhZ",
+      "resolution": "2160x3840",
+      "fps": 24,
+      "durationSec": 15.019,
+      "sha256": "c4af595b6451b3d1c945e48802147c06d65a2a5b179c161e5ec62f6ae0266843"
+    },
+    "supportingLandscapeFilm": {
+      "driveId": "1F8L0246w6a_G6bdirTWBcwjYVf1629cp",
+      "resolution": "3840x2160",
+      "sha256": "890434d4e5097d1e0178bdbe7a77e82c3ec26ea344f8d2c075c8ef84a181570d"
+    }
+  },
+  "standingFencesPart1G": {
+    "additionalSpendUsd": 0,
+    "publicDeployment": false,
+    "privateRetestPageOnly": "https://brain.provadiacoin.com/ha-e01-retest-k7x2/",
+    "liveCredentialsOrTransactions": false,
+    "coinFinanceStatus": "DISABLED_MOCK_PENDING_AUTHORIZATION",
+    "cityLoginStatus": "MOCK_PENDING_SEPARATE_AUTHORIZATION",
+    "preservePriorArchives": true,
+    "retailPriceCertified": false,
+    "certifiedRetailPrice": null,
+    "zeroUncertifiedPriceStrings": true
+  },
+  "exam032CanonicalMeshContract": {
+    "restoredPartNames": [
+      "Crown_Obsidian_Oculus",
+      "Clockwork_Ring_Gear_72T_Spin",
+      "Clockwork_Escapement_Bridge",
+      "Core_Faceted_Quartz_Heart",
+      "Solnik_Cyan_Oculus"
+    ],
+    "crownSupportPylons": [
+      "Crown_Support_Pylon_01",
+      "Crown_Support_Pylon_02",
+      "Crown_Support_Pylon_03"
+    ],
+    "undersideIrisBlades": [
+      "Underside_Iris_Blade_01",
+      "Underside_Iris_Blade_02",
+      "Underside_Iris_Blade_03",
+      "Underside_Iris_Blade_04",
+      "Underside_Iris_Blade_05",
+      "Underside_Iris_Blade_06",
+      "Underside_Iris_Blade_07",
+      "Underside_Iris_Blade_08"
+    ],
+    "underbodyCoinHalves": [
+      "PROVADIA_Underbody_Coin_Top",
+      "PROVADIA_Underbody_Coin_Bottom"
+    ],
+    "hologramEmitterParts": [
+      "ACTIVATE_Medallion_Ring",
+      "Hologram_Emitter_Cartridge",
+      "Hologram_Beam_Cone"
+    ],
+    "lodParityRequired": [
+      "HA_E01_Living_Master_v11_5_0_rc1.blend",
+      "HA_E01_Interactive_Twin_LOD0.glb",
+      "HA_E01_Interactive_Twin_LOD1.glb"
+    ]
+  },
+  "spaceshipLaw": {
+    "defaultState": "SEALED_DORMANT",
+    "externalToolbarVisibleAtRest": false,
+    "visibleControlsAtRest": 1,
+    "visibleControlIdAtRest": "station-01-activate",
+    "cascadeSequence": "SINGLE_SLOW_360_PIANO_CASCADE",
+    "retractReversesSlowly": true,
+    "keyboardTouchScreenReaderEquivalents": true,
+    "non3dNavigationAlwaysAvailable": true
+  },
+  "stationCountFormula": {
+    "activation": 1,
+    "chapterStations": 7,
+    "toolbarFunctions": 4,
+    "additionalSystems": 5,
+    "total": 17
+  },
+  "count": 17,
+  "stations": [
+    {
+      "stationNumber": 1,
+      "id": "station-01-activate",
+      "category": "ACTIVATION",
+      "title": "ACTIVATE / Guided 360° Demonstration",
+      "mechanismLocation": "Front-center circular cyan medallion on equatorial bronze carapace",
+      "boundMeshIds": [
+        "ACTIVATE_Medallion_Ring"
+      ],
+      "visibleAtDormantRest": true,
+      "mode": "LIVE_OFFLINE",
+      "summary": "Single visible glowing cyan ACTIVATE control at dormant rest. Triggers one slow 360° rotation with sequential piano-like hatch, cartridge, crown, hologram, and iris emergence and retraction. Skippable and reduced-motion aware.",
+      "keyboardShortcut": "Space / Enter",
+      "physicalCartridgeId": "Physical_Station_Cartridge_01"
+    },
+    {
+      "stationNumber": 2,
+      "id": "station-02-carapace-left",
+      "category": "CHAPTER_STATION",
+      "title": "Carapace L — Analysis Window",
+      "mechanismLocation": "Port-side recessed bronze hatch and emerging control cartridge",
+      "boundMeshIds": [
+        "Hologram_Emitter_Cartridge"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE",
+      "summary": "Selects FFT/STFT analysis window functions (Hann, Blackman-Harris, Rectangular, Hamming, Flat-Top) and overlap/smoothing parameters feeding the P2 Shared Analysis Bus.",
+      "keyboardShortcut": "2",
+      "physicalCartridgeId": "Physical_Station_Cartridge_02"
+    },
+    {
+      "stationNumber": 3,
+      "id": "station-03-carapace-right",
+      "category": "CHAPTER_STATION",
+      "title": "Carapace R — Signal, Microphone & Audio File Input",
+      "mechanismLocation": "Starboard-side recessed bronze hatch and emerging input cartridge",
+      "boundMeshIds": [
+        "Hologram_Emitter_Cartridge"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE",
+      "summary": "P1 Real Instrument Input: consented WebAudio microphone/interface capture (monitoring OFF by default, Stop releases device cleanly), local WAV/MP3/FLAC/OGG decode with playback/pause/seek, CSV waveform import, and synthetic reference fixtures (220 Hz, 440 Hz, triad, detuned, pink noise, silence). Zero upload.",
+      "keyboardShortcut": "3",
+      "physicalCartridgeId": "Physical_Station_Cartridge_03"
+    },
+    {
+      "stationNumber": 4,
+      "id": "station-04-polar-crown",
+      "category": "CHAPTER_STATION",
+      "title": "Polar Crown — Living Signature Phases",
+      "mechanismLocation": "Upper bronze Polar Crown bolted by 3 physical telescoping support pylons",
+      "boundMeshIds": [
+        "Crown_Obsidian_Oculus",
+        "Crown_Support_Pylon_01",
+        "Crown_Support_Pylon_02",
+        "Crown_Support_Pylon_03"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE",
+      "summary": "Controls AI Surfer Living Signature phases (PRESENT -> SEPARATE -> EXPLAIN -> OPERATE -> REASSEMBLE), scrub, pause, and reassemble while visibly demonstrating physical Crown Support Pylons.",
+      "keyboardShortcut": "4",
+      "physicalCartridgeId": "Physical_Station_Cartridge_04"
+    },
+    {
+      "stationNumber": 5,
+      "id": "station-05-clockwork",
+      "category": "CHAPTER_STATION",
+      "title": "Clockwork — Scientific Inspector & Curve Memories",
+      "mechanismLocation": "Mid-equatorial exposed 72-tooth brass ring gear & escapement bridge with right-expanding cyan holographic HUD",
+      "boundMeshIds": [
+        "Clockwork_Ring_Gear_72T_Spin",
+        "Clockwork_Escapement_Bridge",
+        "Hologram_Beam_Cone"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE",
+      "summary": "P2 Scientific Observatory: 2D spectrum, spectrogram, 3D waterfall, harmonic map, fundamental with confidence, measured peak separate from inferred pitch, labeled THD (suppressed on polyphonic/noise/silence), 4 curve memories, and CSV/JSON/PNG/project export.",
+      "keyboardShortcut": "5",
+      "physicalCartridgeId": "Physical_Station_Cartridge_05"
+    },
+    {
+      "stationNumber": 6,
+      "id": "station-06-talons",
+      "category": "CHAPTER_STATION",
+      "title": "Talons — Reference A/B & Motor Comparison",
+      "mechanismLocation": "Lower sculpted bronze chassis talons and twin brass scissor linkage arms",
+      "boundMeshIds": [
+        "Clockwork_Escapement_Bridge"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE",
+      "summary": "Compares Reference A vs Reference B recordings, curve memory overlays, and live mechanical/harmonic motor states side by side.",
+      "keyboardShortcut": "6",
+      "physicalCartridgeId": "Physical_Station_Cartridge_06"
+    },
+    {
+      "stationNumber": 7,
+      "id": "station-07-core",
+      "category": "CHAPTER_STATION",
+      "title": "Core — RK4 Simulations, P3 Creative & P4 Tonal Observatory",
+      "mechanismLocation": "Central luminous faceted quartz heart chamber",
+      "boundMeshIds": [
+        "Core_Faceted_Quartz_Heart",
+        "Hologram_Beam_Cone"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE",
+      "summary": "RK4 harmonic physics simulations + P3 Creative Observatory (12 geometry families, 11 palettes, 16 presets, particles, shaders, snapshots, WebMIDI Learn, recording) + P4 Tonal Observatory (12 pitch-class strengths, probabilistic note/chord/key hypotheses, interactive 3D tonal map).",
+      "keyboardShortcut": "7",
+      "physicalCartridgeId": "Physical_Station_Cartridge_07"
+    },
+    {
+      "stationNumber": 8,
+      "id": "station-08-solnik",
+      "category": "CHAPTER_STATION",
+      "title": "SOLNIK MCR-0150 — Grounded ASK & Canonical Voice",
+      "mechanismLocation": "Front-upper cyan Solnik Oculus lens assembly",
+      "boundMeshIds": [
+        "Solnik_Cyan_Oculus"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE_DEFAULT",
+      "summary": "Offline-first unified Solnik (MCR-0150) mind grounded in live instrument telemetry with 16-clip Charon studio neural voice bank normalized to -22.90 LUFS (ha-solnik-voice-btn always present; optional OS Verbatim Readout secondary toggle).",
+      "keyboardShortcut": "8",
+      "physicalCartridgeId": "Physical_Station_Cartridge_08"
+    },
+    {
+      "stationNumber": 9,
+      "id": "station-09-presentation",
+      "category": "TOOLBAR_FUNCTION",
+      "title": "Presentation — Live 3D Twin / Cinema Reference Mode",
+      "mechanismLocation": "Recessed upper-left presentation hatch",
+      "boundMeshIds": [
+        "Crown_Obsidian_Oculus"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE",
+      "summary": "Switches between Live Interactive 3D Twin and Cinema Reference camera framing with matched 25.36077° vertical FOV and optical continuity (fixes Exam 032 Finding #1; never substitutes prerecorded video for live 3D geometry).",
+      "keyboardShortcut": "9",
+      "physicalCartridgeId": "Physical_Station_Cartridge_09"
+    },
+    {
+      "stationNumber": 10,
+      "id": "station-10-sound",
+      "category": "TOOLBAR_FUNCTION",
+      "title": "Sound — Cinematic Mechanical Audio & Scientific Sonification",
+      "mechanismLocation": "Recessed upper-right acoustic hatch",
+      "boundMeshIds": [
+        "Clockwork_Ring_Gear_72T_Spin"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE",
+      "summary": "Independent controls for procedural cinematic mechanical sound cues and scientific sonification (strictly separated; scientific sonification OFF by default; master soundscape normalized to -22.90 LUFS).",
+      "keyboardShortcut": "0",
+      "physicalCartridgeId": "Physical_Station_Cartridge_10"
+    },
+    {
+      "stationNumber": 11,
+      "id": "station-11-performance",
+      "category": "TOOLBAR_FUNCTION",
+      "title": "Performance — LOD & Adaptive Device Quality",
+      "mechanismLocation": "Recessed rear-left thermal louver hatch",
+      "boundMeshIds": [
+        "Clockwork_Escapement_Bridge"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE",
+      "summary": "Selects LOD0 / LOD1 mesh tiers with honest local frame-time telemetry (default physical device badge UNMEASURED) plus 1-Click 5s Physical Device FPS & GPU Self-Certifier exporting JSON receipt.",
+      "keyboardShortcut": "P",
+      "physicalCartridgeId": "Physical_Station_Cartridge_11"
+    },
+    {
+      "stationNumber": 12,
+      "id": "station-12-motion",
+      "category": "TOOLBAR_FUNCTION",
+      "title": "Motion — Full / Reduced Motion & Accessibility",
+      "mechanismLocation": "Recessed rear-right accessibility hatch",
+      "boundMeshIds": [
+        "Crown_Support_Pylon_01"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "LIVE_OFFLINE",
+      "summary": "Toggles full vs reduced motion, skips cascade animations cleanly, and activates keyboard/screen-reader non-3D station navigation drawer.",
+      "keyboardShortcut": "M",
+      "physicalCartridgeId": "Physical_Station_Cartridge_12"
+    },
+    {
+      "stationNumber": 13,
+      "id": "station-13-ai-connection",
+      "category": "ADDITIONAL_SYSTEM",
+      "title": "AI Connection — Opt-In Provider Conduit & Dual Awakening",
+      "mechanismLocation": "Recessed rear-center conduit bay",
+      "boundMeshIds": [
+        "Solnik_Cyan_Oculus"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "OPT_IN_OFFLINE_DEFAULT",
+      "summary": "Houses nested opt-in provider selection (9 provider choices), explicit user consent, ephemeral BYO key entry, connection test, disconnect, and dual awakening. Offline instrument remains 100% functional without any key.",
+      "keyboardShortcut": "A",
+      "physicalCartridgeId": "Physical_Station_Cartridge_13"
+    },
+    {
+      "stationNumber": 14,
+      "id": "station-14-resonance-network",
+      "category": "ADDITIONAL_SYSTEM",
+      "title": "Resonance Network — Voluntary Twin Collaboration",
+      "mechanismLocation": "Recessed lower-port telemetry bay",
+      "boundMeshIds": [
+        "Core_Faceted_Quartz_Heart"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "SYNTHETIC_PROOF_ONLY",
+      "summary": "Voluntary twin sharing consent, comparison, and instant revoke. Explicitly labeled synthetic local research proof until separately authorized; zero background uploads.",
+      "keyboardShortcut": "R",
+      "physicalCartridgeId": "Physical_Station_Cartridge_14"
+    },
+    {
+      "stationNumber": 15,
+      "id": "station-15-connection-hub",
+      "category": "ADDITIONAL_SYSTEM",
+      "title": "PROVADIA Connection Hub — 9 External Channels",
+      "mechanismLocation": "Recessed lower-starboard dispatch bay",
+      "boundMeshIds": [
+        "Hologram_Emitter_Cartridge"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "VERIFIED_LINKS_ONLY",
+      "summary": "Renders all 9 mandated external public destinations (X, YouTube @PROVADIAChronicles, Facebook, Instagram, Pinterest, Reddit, Telegram Direct Message, Support Email mailto:support@provadiacoin.com, Trustpilot Honest Reviews) plus [Return to PROVADIA Hub], with 0 automatic outbound requests until clicked.",
+      "keyboardShortcut": "H",
+      "physicalCartridgeId": "Physical_Station_Cartridge_15",
+      "externalChannels": [
+        {
+          "id": "ext-01-x",
+          "label": "X",
+          "handle": "@PROVADIACoin",
+          "url": "https://x.com/PROVADIACoin"
+        },
+        {
+          "id": "ext-02-youtube",
+          "label": "YouTube (@PROVADIAChronicles)",
+          "handle": "@PROVADIAChronicles",
+          "url": "https://www.youtube.com/@PROVADIAChronicles"
+        },
+        {
+          "id": "ext-03-facebook",
+          "label": "Facebook",
+          "handle": "PROVADIA",
+          "url": "https://www.facebook.com/provadia"
+        },
+        {
+          "id": "ext-04-instagram",
+          "label": "Instagram",
+          "handle": "@provadiacoin",
+          "url": "https://www.instagram.com/provadiacoin"
+        },
+        {
+          "id": "ext-05-pinterest",
+          "label": "Pinterest",
+          "handle": "@provadiacoin",
+          "url": "https://www.pinterest.com/provadiacoin"
+        },
+        {
+          "id": "ext-06-reddit",
+          "label": "Reddit",
+          "handle": "r/provadia",
+          "url": "https://www.reddit.com/r/provadia"
+        },
+        {
+          "id": "ext-07-telegram",
+          "label": "Telegram Direct Message",
+          "handle": "@OneJobKitsBot",
+          "url": "https://t.me/OneJobKitsBot"
+        },
+        {
+          "id": "ext-08-email",
+          "label": "Support Email",
+          "handle": "support@provadiacoin.com",
+          "url": "mailto:support@provadiacoin.com"
+        },
+        {
+          "id": "ext-09-trustpilot",
+          "label": "Trustpilot Honest Reviews",
+          "handle": "provadiacoin.com",
+          "url": "https://www.trustpilot.com/review/provadiacoin.com"
+        }
+      ],
+      "returnHubAction": {
+        "id": "return-provadia-hub",
+        "label": "Return to PROVADIA Hub",
+        "url": "https://provadiacoin.com/"
+      }
+    },
+    {
+      "stationNumber": 16,
+      "id": "station-16-underbody-coin",
+      "category": "ADDITIONAL_SYSTEM",
+      "title": "Underbody PROVADIA Coin — 8-Blade Mechanical Iris & Coin Chamber",
+      "mechanismLocation": "Underside 8-blade radial mechanical iris opening into luminous cyan coin chamber",
+      "boundMeshIds": [
+        "Underside_Iris_Blade_01",
+        "Underside_Iris_Blade_02",
+        "Underside_Iris_Blade_03",
+        "Underside_Iris_Blade_04",
+        "Underside_Iris_Blade_05",
+        "Underside_Iris_Blade_06",
+        "Underside_Iris_Blade_07",
+        "Underside_Iris_Blade_08",
+        "PROVADIA_Underbody_Coin_Top",
+        "PROVADIA_Underbody_Coin_Bottom"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "DISABLED_MOCK",
+      "fenceNotice": "PART 1G FENCE: Wallet connect, signing, custody, and exchange purchase actions are strictly DISABLED / MOCK inside HA-E01 until separate legal, financial, technical, and Founder authorization. Timestamped read-only market display shows explicit stale/unavailable status when offline.",
+      "summary": "Flips the spacecraft to the underside, rotates the 8 radial bronze iris blades open, reveals the milled antique-gold PROVADIA Coin (split/reassemble animation), and displays read-only market metadata with finance actions strictly DISABLED/MOCK.",
+      "keyboardShortcut": "C",
+      "physicalCartridgeId": "Physical_Station_Cartridge_16"
+    },
+    {
+      "stationNumber": 17,
+      "id": "station-17-digital-city-gateway",
+      "category": "ADDITIONAL_SYSTEM",
+      "title": "Digital City Gateway — Identity Portal (Mock)",
+      "mechanismLocation": "Lower-aft mechanical portal hatch",
+      "boundMeshIds": [
+        "ACTIVATE_Medallion_Ring"
+      ],
+      "visibleAtDormantRest": false,
+      "mode": "MOCK",
+      "fenceNotice": "PART 1G FENCE: City login (Google, Apple, X, email) is strictly MOCK inside HA-E01 until separately authorized. Zero credentials are captured or transmitted by this instrument; state is preserved with a clean return route.",
+      "summary": "Mechanical portal previewing Google, Apple, X, and email identity entry into PROVADIA Digital City while capturing zero credentials and preserving local instrument state.",
+      "keyboardShortcut": "G",
+      "physicalCartridgeId": "Physical_Station_Cartridge_17"
+    }
+  ],
+  "audioMasteringStandard": {
+    "targetIntegratedLufs": -22.9,
+    "toleranceLu": 0.1,
+    "solnikVoiceModel": "Charon Studio Neural Bank (16 offline regimes)",
+    "solnikClipCount": 16,
+    "soundscapeStem": "assets/audio/ha_e01_v12_observatory_soundscape_42s.mp3"
+  },
+  "visualFiligreeAndCartridges": {
+    "controllingVerticalFilm": "d5007c79 (19lp1nH9wXWvH-gmH3imSjouJfbSDJlhZ)",
+    "pbrMaps2k": [
+      "assets/textures/relic_filigree_normal_2k.png",
+      "assets/textures/relic_filigree_roughness_2k.png",
+      "assets/textures/relic_gold_inlay_2k.png",
+      "assets/textures/relic_cyan_glyph_emissive_2k.png",
+      "assets/textures/provadia_coin_relief_2k.png",
+      "assets/textures/provadia_coin_normal_2k.png"
+    ],
+    "physicalCartridges": [
+      "Physical_Station_Cartridge_01",
+      "Physical_Station_Cartridge_02",
+      "Physical_Station_Cartridge_03",
+      "Physical_Station_Cartridge_04",
+      "Physical_Station_Cartridge_05",
+      "Physical_Station_Cartridge_06",
+      "Physical_Station_Cartridge_07",
+      "Physical_Station_Cartridge_08",
+      "Physical_Station_Cartridge_09",
+      "Physical_Station_Cartridge_10",
+      "Physical_Station_Cartridge_11",
+      "Physical_Station_Cartridge_12",
+      "Physical_Station_Cartridge_13",
+      "Physical_Station_Cartridge_14",
+      "Physical_Station_Cartridge_15",
+      "Physical_Station_Cartridge_16",
+      "Physical_Station_Cartridge_17"
+    ],
+    "retractToZeroWhenClosed": true
+  }
+}
