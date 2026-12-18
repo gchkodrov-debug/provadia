@@ -47,7 +47,12 @@ async function __pvAttach(ctx){
   // until the real vault videos are deployed. Re-enable: __PV_SHOW_MURALS__=true
   // Emissive wash guard: wrapper emissive (#00e5ff etc x0.35, emissiveMap
   // never upgraded to the JPG) turned Atlantis flat cyan in the QA shot.
-  ctx.scene.traverse(o=>{if(o.userData?.provadiaV652Wrapped)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&'emissiveIntensity' in m)m.emissiveIntensity=Math.min(m.emissiveIntensity,0.06)})});
+  // v65.5 texture fix (Gemini/George 2026-12-18): RepeatWrapping both axes,
+  // repeat 2x2, white material so 2K marble plates stay crisp. Applied only to
+  // mapped facade materials (roof caps keep their color), and re-applied after
+  // the wrapper's async JPG upgrade swaps m.map (canvas fallback first).
+  const __pvTexFix=()=>ctx.scene.traverse(o=>{if(o.userData?.provadiaV652Wrapped)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m)return;if('emissiveIntensity' in m)m.emissiveIntensity=Math.min(m.emissiveIntensity,0.06);if(m.map){const t=m.map;t.wrapS=t.wrapT=ctx.THREE.RepeatWrapping;t.repeat.set(2,2);t.needsUpdate=true;if(m.color)m.color.setHex(0xffffff);m.needsUpdate=true}})});
+  __pvTexFix();[800,2500,7000,15000].forEach(ms=>setTimeout(__pvTexFix,ms));
   let hidden=0;if(!window.__PV_SHOW_MURALS__)ctx.scene.traverse(o=>{if(o.userData?.provadiaV652MuralOverlay&&o.visible){o.visible=false;hidden++}});
   const R=window.__PV_V652_RESULT__;R.muralsHidden=(R.muralsHidden||0)+hidden;R.calls++;R.wrappedBuildingCount+=r.wrappedBuildingCount||0;
   R.livingMuralCount+=r.livingMuralCount||0;R.scenes=__pvScenes.size;
@@ -98,7 +103,7 @@ function drawer(c){
  const st=document.createElement('style');st.textContent=`#pv-v654-toggle{position:fixed;right:14px;bottom:86px;z-index:2147483000;background:#050505;color:#f5c86b;border:1px solid #c9a24a;border-radius:999px;padding:10px 16px;font:700 13px system-ui;cursor:pointer;box-shadow:0 4px 24px #0009}#pv-v654-drawer{position:fixed;right:14px;bottom:134px;z-index:2147483000;background:#050505f2;border:1px solid #c9a24a;border-radius:16px;padding:14px;display:none;max-width:320px;max-height:75vh;overflow:auto;font-family:system-ui}#pv-v654-drawer a,#pv-v654-drawer button{display:block;width:100%;box-sizing:border-box;text-align:left;color:#ffe2a8;background:#14100a;border:1px solid #6b5626;border-radius:10px;padding:9px 12px;margin:5px 0;text-decoration:none;font-size:14px;cursor:pointer}#pv-v654-drawer h3{color:#f5c86b;margin:2px 0 8px;font-size:14px;letter-spacing:.08em}`;document.head.append(st);
  const b=document.createElement('button');b.id='pv-v654-toggle';b.textContent=`✦ ${c.softwares} SOFTWARES · ${c.worldsAndCities} WORLDS`;
  const d=document.createElement('nav');d.id='pv-v654-drawer';d.setAttribute('aria-label','PROVADIA Lamborghini');
- d.innerHTML=`<h3>PROVADIA v65.4 · CITIZEN PASSPORT</h3><div style="color:#cbb;font-size:12px">${c.softwares} softwares · ${c.worldsAndCities} worlds · ${c.walkInInteriors} interiors · ${c.embodiedAgents} agents · ${c.vaultVideos} videos</div>`+(REG.routes||[]).map(r=>`<a href="${r.href}">${r.label}</a>`).join('')+`<button id="pv-v654-xr">ENTER EYEWEAR (APPLE VISION · GOOGLE XR)</button>`;
+ d.innerHTML=`<h3>PROVADIA v65.5 · CITIZEN PASSPORT</h3><div style="color:#cbb;font-size:12px">${c.softwares} softwares · ${c.worldsAndCities} worlds · ${c.walkInInteriors} interiors · ${c.embodiedAgents} agents · ${c.vaultVideos} videos</div>`+(REG.routes||[]).map(r=>`<a href="${r.href}">${r.label}</a>`).join('')+`<button id="pv-v654-xr">ENTER EYEWEAR (APPLE VISION · GOOGLE XR)</button>`;
  b.onclick=()=>d.style.display=d.style.display==='block'?'none':'block';
  document.body.append(b,d);
  d.querySelector('#pv-v654-xr').onclick=async()=>{try{const m=await import('/v65/provadia_v65_4_webxr_eyewear_immersion.mjs');m.enterEyewear()}catch(e){}};
