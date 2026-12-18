@@ -4,7 +4,7 @@ export async function enterEyewear(){
   if(navigator.xr){
    for(const mode of['immersive-vr','immersive-ar']){
     if(await navigator.xr.isSessionSupported(mode).catch(()=>false)){
-     const r=window.__PROVADIA_RENDERER__||window.__PROVADIA_V53__?.renderer;
+     const r=window.__PROVADIA_LIVE_SCENE__?.renderer||window.__PROVADIA_RENDERER__||window.__PROVADIA_V53__?.renderer;
      if(r?.xr){r.xr.enabled=true;if(r.xr.setReferenceSpaceType)r.xr.setReferenceSpaceType('local-floor');}
      const s=await navigator.xr.requestSession(mode,{optionalFeatures:['local-floor','hand-tracking','layers']});
      if(r?.xr?.setSession)await r.xr.setSession(s);

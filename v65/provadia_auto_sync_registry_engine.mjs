@@ -1,4 +1,88 @@
-// PROVADIA v65.4 Auto-Sync Registry Engine + Lamborghini launcher. Citizen Passport. "A PROVADIA Production." FVR-19 signAllowed:false
+// PROVADIA v65.5 Auto-Sync Registry Engine + Lamborghini launcher. Citizen Passport. "A PROVADIA Production." FVR-19 signAllowed:false
+
+// ---- v65.5 ZERO-TOUCH LIVE SCENE HOOK (0/17 frozen files touched) ----
+// index.html/my_home.html/suites share one importmap "three" singleton
+// (/three/build/three.module.js).
+// CORRECTION to the 6-line sketch, proven in headless test + three.module.js
+// source: WebGLRenderer sets `this.render = function...` INSIDE its
+// constructor (own property), so a prototype.render patch never fires,
+// before or after construction. The working zero-touch door is
+// Scene.prototype.onBeforeRender: renderer.render() calls
+// scene.onBeforeRender(renderer, scene, camera, target) every frame, and
+// Scene inherits it (no own copy), so patching it here captures the real
+// walkable scene even though this module loads last.
+// Pages without an importmap (e.g. surfer.html) fail the dynamic import
+// quietly and keep the registry/drawer only.
+const __pvScenes=new Set();let __pvFacadeMod=null,__pvAttaching=false;
+window.__PROVADIA_LIVE_SCENES__=window.__PROVADIA_LIVE_SCENES__||[];
+window.__PV_V652_RESULT__={scenes:0,wrappedBuildingCount:0,livingMuralCount:0,calls:0,last:null};
+const __PV_EXCL=/sky|dome|ocean|water|sea|ground|terrain|road|bridgedeck|avatar|citizen|solnik|ivo|agent|portal_ring|cloud|sun|particle/i;
+const __PV_TARGET=/house|bldg|building|cube|villa|palazzo|pavilion|bastion|tower|citadel|gatehouse|arcade|townhouse|block|annex|keep|wall/i;
+// Mirror of Gemini's wrapper selection, so we only call it when new
+// unwrapped buildings actually exist (city/interiors load lazily, long
+// after Frame 1; the wrapper itself traverses once per call).
+function __pvCandidates(scene){let n=0;try{scene.traverse(o=>{
+ if(!o||!o.isMesh||o.userData?.provadiaV652Wrapped||o.userData?.provadiaV652MuralOverlay)return;
+ const nm=`${o.name||""} ${o.parent?.name||""}`;if(__PV_EXCL.test(nm))return;
+ const gt=o.geometry?.type||"";const isBox=gt.includes("Box");
+ const noTex=!Array.isArray(o.material)&&o.material&&!o.material.map;
+ if(!(__PV_TARGET.test(nm)||(isBox&&noTex)))return;
+ if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const bb=o.geometry.boundingBox;
+ if(bb){const sx=(bb.max.x-bb.min.x)*(o.scale?.x||1),sy=(bb.max.y-bb.min.y)*(o.scale?.y||1),sz=(bb.max.z-bb.min.z)*(o.scale?.z||1);
+  if(sy<1.2||sx<1.5||sz<1.5||(sx>250&&sy<4))return;}
+ n++;})}catch(e){}return n}
+async function __pvAttach(ctx){
+ if(__pvAttaching)return;const cand=__pvCandidates(ctx.scene);
+ if(!cand)return;__pvAttaching=true;
+ try{
+  __pvFacadeMod=__pvFacadeMod||await import('/v65/provadia_v65_2_square_building_video_facade_wrapper.mjs');
+  const fn=__pvFacadeMod.attachSquareBuildingVideoFacadeWrapper||__pvFacadeMod.default;
+  // zoneId 'ALL' -> no single-zone pool, wrapper falls back to all 120 assignments.
+  // Plates live at /facades-v65/<plate>.jpg (verified 200); /assets/v65_2_facades is 404.
+  const r=fn({THREE:ctx.THREE,scene:ctx.scene,camera:ctx.camera,renderer:ctx.renderer,zoneId:'ALL',mediaBaseUrl:'/facades-v65'});
+  // VISUAL QA GUARD (headless city screenshot 2026-12-18): mural video files
+  // are 404 at /facades-v65/videos/*, so murals render as giant black canvas
+  // billboards (large slabs/walls pass the wrapper filter) and bury the city.
+  // Keep Gemini's 2K facade materials; hide only the mural overlay planes
+  // until the real vault videos are deployed. Re-enable: __PV_SHOW_MURALS__=true
+  // Emissive wash guard: wrapper emissive (#00e5ff etc x0.35, emissiveMap
+  // never upgraded to the JPG) turned Atlantis flat cyan in the QA shot.
+  ctx.scene.traverse(o=>{if(o.userData?.provadiaV652Wrapped)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&'emissiveIntensity' in m)m.emissiveIntensity=Math.min(m.emissiveIntensity,0.06)})});
+  let hidden=0;if(!window.__PV_SHOW_MURALS__)ctx.scene.traverse(o=>{if(o.userData?.provadiaV652MuralOverlay&&o.visible){o.visible=false;hidden++}});
+  const R=window.__PV_V652_RESULT__;R.muralsHidden=(R.muralsHidden||0)+hidden;R.calls++;R.wrappedBuildingCount+=r.wrappedBuildingCount||0;
+  R.livingMuralCount+=r.livingMuralCount||0;R.scenes=__pvScenes.size;
+  R.last={candidates:cand,wrapped:r.wrappedBuildingCount,murals:r.livingMuralCount,version:r.version,frozenFilesModified:r.frozenFilesModified,at:new Date().toISOString()};
+  console.info('[PROVADIA v65.5] facade wraps attached',JSON.stringify(R));
+ }catch(e){window.__PV_V652_ERROR__=String(e&&e.stack||e);console.warn('[PROVADIA v65.5] facade attach failed',e)}
+ finally{__pvAttaching=false}
+}
+function __pvWatchScene(ctx){
+ // Buildings arrive lazily (enter city / switch city / interior), so scan
+ // soon, then keep a light 10s watch; __pvAttach no-ops when nothing is new.
+ [600,2500,7000,18000].forEach(t=>setTimeout(()=>__pvAttach(ctx),t));
+ setInterval(()=>__pvAttach(ctx),10000);
+}
+(async()=>{try{
+ const THREE=await import('three');
+ if(!THREE.Scene||THREE.Scene.prototype.__pvV655Hooked)return;
+ const _origOBR=THREE.Scene.prototype.onBeforeRender;
+ THREE.Scene.prototype.onBeforeRender=function(renderer,scene,camera){
+  scene=scene||this;
+  if(scene&&scene.isScene&&camera&&camera.isCamera&&!__pvScenes.has(scene)){
+   __pvScenes.add(scene);
+   const ctx={THREE,scene,camera,renderer};
+   window.__PROVADIA_LIVE_SCENES__.push(ctx);
+   if(!window.__PROVADIA_LIVE_SCENE__)window.__PROVADIA_LIVE_SCENE__=ctx;
+   window.__PROVADIA_RENDERER__=renderer; // WebXR eyewear module reads this
+   console.info('[PROVADIA v65.5] live scene captured, scenes=',__pvScenes.size);
+   setTimeout(()=>{window.dispatchEvent(new CustomEvent('provadia:scene-ready',{detail:ctx}));__pvWatchScene(ctx)},0);
+  }
+  return _origOBR&&_origOBR.apply(this,arguments);
+ };
+ THREE.Scene.prototype.__pvV655Hooked=true;
+ console.info('[PROVADIA v65.5] zero-touch scene hook installed');
+}catch(e){console.info('[PROVADIA v65.5] no importmap three on this page; registry only');}})();
+// ---- end v65.5 hook ----
 let REG=null;
 export function counts(r=REG){const o={};if(!r)return o;for(const k of['softwares','worldsAndCities','walkInInteriors','wrapped3dBuildings','embodiedAgents','vaultVideos','livingBookStories','smartContracts777111','nativeDeviceDoors'])o[k]=(r[k]?.items||[]).length;return o}
 export function registerNewAsset(type,item){if(!REG||!REG[type])return null;REG[type].items.push(item);apply();return counts()}
@@ -24,15 +108,7 @@ async function boot(){
  try{REG=await(await fetch('/config/provadia_live_universe_registry.json',{cache:'no-cache'})).json()}catch(e){return}
  window.PROVADIA_REGISTRY=REG;window.PROVADIA_REGISTER_NEW_ASSET=registerNewAsset;apply();
  new MutationObserver(()=>fixText(counts())).observe(document.body,{childList:true,subtree:true});
- // Additive 3D bridge: attach Gemini facade wrapper only if live scene is exposed; never edit frozen files.
- let tries=0;const iv=setInterval(async()=>{
-  if(++tries>40||window.__PV_V652_ATTACHED__)return clearInterval(iv);
-  const cands=[window,window.__PROVADIA_V53__,window.__PROVADIA_V12__,window.__PROVADIA_V11__].filter(Boolean);
-  for(const o of cands){const scene=o.scene||o.__scene||o.THREE_SCENE;const THREE=o.THREE||window.THREE;
-   if(scene&&THREE&&scene.isScene){clearInterval(iv);window.__PV_V652_ATTACHED__=true;
-    try{const m=await import('/v65/provadia_v65_2_square_building_video_facade_wrapper.mjs');window.__PV_V652_RESULT__=m.default({THREE,scene,camera:o.camera||null,renderer:o.renderer||null,mediaBaseUrl:'/facades-v65'})}catch(e){window.__PV_V652_ERROR__=String(e)}
-    return}}
- },1500);
+ // 3D scene: v65.5 zero-touch hook above (provadia:scene-ready).
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 export default boot;
