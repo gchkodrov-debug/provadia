@@ -1916,8 +1916,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "sha256": "f2d5b3e384eb7416ae0261e75adf3dcbf66d287fbf38c41b55598f86095cba83"
   },
   "/downloads/five_doors_manifest_v52.json": {
-    "bytes": 2940,
-    "sha256": "a421c90ca7b636f746df0f2ee79863bd1b86ccea98ca69bc61dcf2e69d4f7c13",
+    "bytes": 3523,
+    "sha256": "93cce6904a251b6b4225d94ce301470967abcf6f3427e16a5cfeb93b0d999739",
     "expectedType": "json"
   },
   "/config/v52_diamond_forge_sbom.json": {
