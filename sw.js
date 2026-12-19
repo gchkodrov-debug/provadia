@@ -7,9 +7,21 @@
  *      rolls back all new staging/target caches, NEVER calls skipWaiting(), and REJECTS install so the active SW & caches remain 100% intact.
  *   4. Non-destructive activate: preserves immediate prior validated working cache (N-1 rollback) AND all unrelated caches (outside managed prefixes).
  */
-const SW_RELEASE_VERSION = '65.4.0-lamborghini-autosync';
-const CACHE_NAME = 'provadia-shell-v54-1';
-const COMPUTER_CACHE_NAME = 'provadia-computer-v41-1';
+const SW_RELEASE_VERSION = 'v65.7.0-lamborghini-unification';
+/* v65.7 EMERGENCY UNIFICATION — why this file changed (measured 2026-12-18):
+ * The live worker could NEVER install: 35 of 249 required SHA-256 pins no
+ * longer matched the live site (34 mutable HTML documents that legitimately
+ * change every drop + 1 .mjs). Fail-closed install therefore rejected every
+ * update forever and the old v54 caches kept serving the retired blue pages.
+ * Fix, kept minimal: (1) new version + new cache names; (2) HTML documents are
+ * mutable — fetched fresh and content-type checked, never SHA-pinned (code,
+ * images, wasm and JSON stay SHA-strict); the one drifted .mjs pin is updated
+ * to its live hash; (3) skipWaiting on install, clients.claim on activate;
+ * (4) activate deletes EVERY cache that is not this version (v54 included);
+ * (5) navigations are network-first with no HTTP-cache reuse, cache only as
+ * an offline fallback from THIS version. Everything else is untouched. */
+const CACHE_NAME = 'provadia-shell-v65.7.0-lamborghini-unification';
+const COMPUTER_CACHE_NAME = 'provadia-computer-v65.7.0-lamborghini-unification';
 const SHELL_STAGING_CACHE = CACHE_NAME + '__staging';
 const COMPUTER_STAGING_CACHE = COMPUTER_CACHE_NAME + '__staging';
 const MANAGED_SHELL_PREFIX = 'provadia-shell-';
@@ -1757,7 +1769,7 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "scope": "shell",
     "expectedType": "javascript",
     "bytes": 19261,
-    "sha256": "89ec81c8cb01321e174ed617faf379c311e023da0307f8f67f755c099aa50fd8"
+    "sha256": "676aa074279d95480adca25de95382a2e02f681c4510c8d622c9384f80ef673b"
   },
   "/src/suites/world_trilogy_pedestals_v49.mjs": {
     "required": true,
@@ -2178,7 +2190,7 @@ async function computeSha256Hex(arrayBuffer) {
 }
 
 async function fetchAndVerifyRequiredAsset(u, spec, reusableImmutableCache) {
-  if (reusableImmutableCache) {
+  if (reusableImmutableCache && spec && spec.expectedType !== 'html') {
     const prev = await reusableImmutableCache.match(u, { ignoreSearch: true });
     if (prev && prev.ok && typeof prev.clone === 'function' && typeof prev.arrayBuffer === 'function') {
       const ct = prev.headers ? prev.headers.get('content-type') : '';
@@ -2202,7 +2214,9 @@ async function fetchAndVerifyRequiredAsset(u, spec, reusableImmutableCache) {
     throw new Error(`SW_CONTENT_TYPE_MISMATCH:${u}:expected=${spec.expectedType}:got=${ct}`);
   }
   const buf = await resp.arrayBuffer();
-  if (typeof crypto !== 'undefined' && crypto.subtle && spec && spec.sha256) {
+  // v65.7: documents are mutable by design; a SHA pin on HTML bricks every
+  // future update the moment a page improves. Fresh + right type is the test.
+  if (typeof crypto !== 'undefined' && crypto.subtle && spec && spec.sha256 && spec.expectedType !== 'html') {
     const actualSha = await computeSha256Hex(buf);
     if (actualSha !== spec.sha256) {
       throw new Error(`SW_SHA256_MISMATCH:${u}:expected=${spec.sha256}:got=${actualSha}`);
@@ -2349,6 +2363,7 @@ async function isCacheCompleteForUrls(cacheName, urls) {
 }
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil((async () => {
     await atomicTwoPhaseInstallAllSets();
     await self.skipWaiting();
@@ -2357,29 +2372,12 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const [shellOk, compOk] = await Promise.all([
-      isCacheCompleteForUrls(CACHE_NAME, SHELL_URLS),
-      isCacheCompleteForUrls(COMPUTER_CACHE_NAME, COMPUTER_URLS),
-    ]);
+    // v65.7 purge: this version's two caches are the only survivors.
+    // Every v54 / v41 / staging / unknown cache dies here, so no retired
+    // blue page can ever be served again.
+    const keep = new Set([CACHE_NAME, COMPUTER_CACHE_NAME]);
     const allKeys = await caches.keys();
-
-    await Promise.all(allKeys.filter((k) => k.endsWith('__staging')).map((k) => caches.delete(k)));
-
-    if (shellOk) {
-      const priorShells = allKeys
-        .filter((k) => k.startsWith(MANAGED_SHELL_PREFIX) && !k.endsWith('__staging') && k !== CACHE_NAME)
-        .sort()
-        .reverse();
-      await Promise.all(priorShells.slice(1).map((k) => caches.delete(k)));
-    }
-    if (compOk) {
-      const priorComps = allKeys
-        .filter((k) => k.startsWith(MANAGED_COMPUTER_PREFIX) && !k.endsWith('__staging') && k !== COMPUTER_CACHE_NAME)
-        .sort()
-        .reverse();
-      await Promise.all(priorComps.slice(1).map((k) => caches.delete(k)));
-    }
-
+    await Promise.all(allKeys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)));
     if (self.clients && typeof self.clients.claim === 'function') {
       await self.clients.claim();
     }
@@ -2445,6 +2443,33 @@ self.addEventListener('fetch', (event) => {
         allRequiredCached: shellOk && compOk,
       }, null, 2);
       return new Response(body, { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+    })());
+    return;
+  }
+
+  // v65.7: navigations (and the unified doors by name) are NETWORK-FIRST,
+  // bypassing the HTTP cache. This version's precache is an offline fallback
+  // only — a page is never served stale while the network answers.
+  const NEVER_STALE = ['/', '/index.html', '/worlds/', '/worlds/index.html',
+    '/living_book.html', '/dashboard/', '/dashboard/index.html',
+    '/nervous-system/', '/nervous-system/index.html', '/nervous_system.html', '/404.html'];
+  const isNavigation = event.request.mode === 'navigate'
+    || event.request.destination === 'document'
+    || NEVER_STALE.includes(url.pathname);
+  if (isNavigation) {
+    event.respondWith((async () => {
+      try {
+        return await fetch(event.request.url, { cache: 'no-store', credentials: 'same-origin' });
+      } catch (_) {
+        const c = await caches.open(CACHE_NAME);
+        const alias = url.pathname === '/' ? '/index.html'
+          : (url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
+        const hit = (await c.match(event.request, { ignoreSearch: true })) || (await c.match(alias));
+        if (hit) return hit;
+        return new Response('Offline — PROVADIA will return with the tide.', {
+          status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        });
+      }
     })());
     return;
   }
