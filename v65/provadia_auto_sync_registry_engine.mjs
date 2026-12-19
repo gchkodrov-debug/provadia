@@ -147,7 +147,7 @@ export default boot;
  try{ window.__PROVADIA_V65_6_DISABLE_AUTOBOOT__=true;
       const av=await import('/v65/provadia_v65_6_avatar_wardrobe_and_animated_citizens_dropin.mjs');
       av.mountPersonalHubDualWardrobeUI();
-      const _pill=document.querySelector('#provadia-v65-6-wardrobe-hud .pv656-pill'); if(_pill)_pill.style.bottom='140px'; // clear of support+drawer buttons
+      const _pill=document.querySelector('#provadia-v65-6-wardrobe-hud .pv656-pill'); if(_pill){_pill.style.bottom='140px';_pill.style.zIndex='2147482998'} const _wd=document.querySelector('#provadia-v65-6-wardrobe-hud .pv656-drawer'); if(_wd)_wd.style.zIndex='2147482998'; // above ACTIVATE overlay, clear of support+drawer
       let THREE=null; try{THREE=await import('three')}catch(e){}
       if(THREE){ av.installZeroTouchSceneAvatarHook(THREE);
        (window.__PROVADIA_LIVE_SCENES__||[]).forEach(c=>{try{if(c&&c.scene)av.attachAnimatedCitizensToScene({THREE,scene:c.scene})}catch(e){}});
