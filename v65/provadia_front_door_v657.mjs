@@ -1,4 +1,4 @@
-// PROVADIA Front Door v65.7 — obsidian #050505 + 24k gold #D4AF37.
+// PROVADIA Front Door v65.7 + v68 REV2 keel flip (GATE-00 floor kept whole) — obsidian #050505 + 24k gold #D4AF37.
 // The front door IS the root: no bypass parameters, no legacy page beneath it
 // in view. Citizen Passport only. FVR-19: rehearsal lock, signAllowed:false —
 // no wallet signature is ever requested here. $0: no external fonts or calls,
@@ -108,7 +108,21 @@ const CSS = `
 .pv657-door-card i{display:block;font-style:normal;color:var(--pv-gold);font-size:15px;margin-bottom:6px}
 .pv657-door-card b{display:block;font-weight:400;font-size:13px;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase}
 .pv657-door-card span{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.14em;color:var(--pv-mut);text-transform:uppercase}
-.pv657-credit{margin:30px 0 0;font-size:11px;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:#A9956B}
+
+.pv68-flip{display:inline-flex;align-items:center;gap:14px;margin:18px 0 0;padding:7px 22px 7px 7px;cursor:pointer;
+ font-family:inherit;border:1px solid rgba(212,175,55,.55);border-radius:999px;color:var(--pv-gold-hi);
+ background:linear-gradient(180deg,rgba(18,14,5,.88),rgba(5,5,5,.94));
+ box-shadow:inset 0 1px 0 rgba(243,217,139,.22),0 10px 34px rgba(0,0,0,.65);
+ transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.pv68-flip:hover{transform:translateY(-2px);border-color:var(--pv-gold-hi);box-shadow:0 12px 40px rgba(212,175,55,.18)}
+.pv68-flip:focus-visible{outline:2px solid var(--pv-gold-hi);outline-offset:3px}
+.pv68-flip img{width:74px;height:42px;object-fit:cover;border-radius:999px;display:block;
+ border:1px solid rgba(212,175,55,.7);filter:brightness(1.08) saturate(1.05)}
+.pv68-flip b{font-weight:400;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;text-align:left;line-height:1.7}
+.pv68-flip b span{display:block;font-size:9.5px;letter-spacing:.2em;color:var(--pv-mut)}
+.pv68-flip i{font-style:normal;font-size:17px;color:var(--pv-gold)}
+@media (max-width:760px){.pv68-flip{padding-right:16px}.pv68-flip b{letter-spacing:.14em;font-size:10.5px}}
+.pv657-credit{margin:20px 0 0;font-size:11px;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:#A9956B}
 .pv657-rise{animation:pv657-rise 1.1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pv657-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 /* ---- Sign-in gate ---- */
@@ -364,6 +378,11 @@ function showFrontDoor() {
           <i>${g}</i><b>${name}</b><span>${note}</span>
         </button>`).join('')}
       </nav>
+      <button class="pv68-flip pv657-rise" type="button" data-pv68-keel aria-label="Flip 180 degrees to the bottom matrix engine keel">
+        <img src="/v68/plates/keel-engine.jpg" alt="">
+        <b>Flip 180&deg; &middot; Bottom Matrix Engine Keel<span>Turn the civilization over &middot; see the clockwork</span></b>
+        <i>&#8635;</i>
+      </button>
       <p class="pv657-credit">A PROVADIA Production.</p>
     </main>`;
   document.body.appendChild(door);
@@ -372,6 +391,9 @@ function showFrontDoor() {
   door.querySelector('[data-pv657-crown]').addEventListener('click', () => openSignInGate('/nervous-system/'));
   door.querySelectorAll('[data-pv657-dest]').forEach((b) =>
     b.addEventListener('click', () => go(b.getAttribute('data-pv657-dest'))));
+  // v68: the keel is behind the same Passport as everything else — go()
+  // opens the pop-out gate first when the citizen has not entered.
+  door.querySelector('[data-pv68-keel]')?.addEventListener('click', () => go('/nervous-system/?keel=1'));
   fillCounts(door);
 }
 
