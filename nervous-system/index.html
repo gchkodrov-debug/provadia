@@ -2,8 +2,8 @@
 <html lang="en" data-pv-world="ISLAND-00">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROVADIA — The Nervous System · 154 Islands</title>
-<meta name="description" content="ISLAND-00, the Nervous System of PROVADIA — a living DNA double helix above a sapphire ocean of 154 bridged islands. A PROVADIA Production.">
+<title>PROVADIA — The Nervous System · 154 Islands · KEEL-ENGINE-00</title>
+<meta name="description" content="ISLAND-00, the Nervous System of PROVADIA — a living DNA double helix above a sapphire ocean of 154 bridged islands, and KEEL-ENGINE-00, the gold horological Bottom Matrix Engine turning beneath it. A PROVADIA Production.">
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <style>
 :root{--gold:#D4AF37;--gold2:#F5C85B;--cyan:#00F0FF;--ink:#050505;--paper:#F6F1E3}
@@ -73,6 +73,31 @@ background:radial-gradient(60% 50% at 50% 42%,rgba(212,175,55,.16),transparent 7
 #veil{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,#0a1832,#020610 75%);transition:opacity .9s}
 #veil div{text-align:center}#veil .t{font-size:26px;letter-spacing:.4em;color:var(--paper)}
 #veil .s{font-size:10px;letter-spacing:.42em;color:var(--gold2);margin-top:12px;animation:sh 1.6s infinite}
+
+#counts{margin-top:7px;font-size:9.5px;letter-spacing:.24em;color:#8fd8c8;opacity:.92;text-shadow:0 1px 8px #000}
+#flip{position:fixed;z-index:16;left:50%;transform:translateX(-50%);bottom:82px;font-family:Georgia,serif;
+font-size:12px;letter-spacing:.2em;color:#0a0a05;cursor:pointer;white-space:nowrap;
+background:linear-gradient(180deg,#f6da8a,#d4af37 55%,#a87d1e);border:1px solid #ffe6a8;border-radius:999px;
+padding:13px 24px;box-shadow:0 10px 38px rgba(0,0,0,.6),0 0 26px rgba(212,175,55,.35);transition:.2s}
+#flip:hover{box-shadow:0 10px 38px rgba(0,0,0,.6),0 0 44px rgba(245,200,91,.65);filter:brightness(1.07)}
+body.keel #flip{background:linear-gradient(180deg,#0d3a2e,#07241c);color:#7ef0c8;border-color:#17e8a8}
+#keelLeader{position:fixed;inset:0;z-index:24;pointer-events:none;display:none}
+#keelCallout{position:fixed;z-index:26;top:50%;transform:translateY(-58%);right:26px;width:min(348px,86vw);
+display:none;background:linear-gradient(160deg,rgba(10,14,28,.96),rgba(5,6,10,.95));
+border:1px solid rgba(212,175,55,.9);outline:1px solid rgba(23,232,168,.35);outline-offset:4px;
+border-radius:16px;padding:22px 24px 18px;box-shadow:0 26px 80px rgba(0,0,0,.75),0 0 34px rgba(212,175,55,.18);
+backdrop-filter:blur(10px)}
+#keelCallout .k{font-size:10px;letter-spacing:.32em;color:var(--gold2)}
+#keelCallout h2{font-size:25px;font-weight:400;line-height:1.16;margin:8px 0 4px;color:var(--paper)}
+#keelCallout .sub2{font-size:12px;letter-spacing:.16em;color:#3ff0bc}
+#keelCallout p{font-size:14px;line-height:1.58;color:#ddd6c4;margin:12px 0 4px}
+#keelCallout h3{font-size:10px;letter-spacing:.28em;margin:15px 0 7px;font-weight:400;color:var(--gold2)}
+#keelCallout .conn{font-size:13.5px;line-height:1.55;padding:9px 12px;border:1px solid rgba(212,175,55,.4);
+border-radius:10px;color:#f0e6cc;background:rgba(212,175,55,.07)}
+#keelCallout .foot{margin-top:13px;font-size:8.5px;letter-spacing:.22em;color:#8fa8c8}
+#keelCallout .x{position:absolute;top:10px;right:14px;background:none;border:0;color:#cbbd93;font-size:20px;cursor:pointer}
+@media(max-width:760px){#flip{bottom:118px;font-size:10px;padding:11px 16px;max-width:94vw;white-space:normal;text-align:center}
+#counts{display:none}#keelCallout{top:auto;bottom:172px;transform:none;right:14px}}
 @media(max-width:760px){.brand .name{font-size:19px}#top{padding:14px 16px 30px}#bottom{padding:30px 14px 14px}
 #credit{display:none}#chips{max-width:100%}#hint{display:none}#pill{padding:8px 12px}}
 </style>
@@ -82,7 +107,8 @@ background:radial-gradient(60% 50% at 50% 42%,rgba(212,175,55,.16),transparent 7
 
 <header class="hud" id="top">
   <div class="brand"><div class="name">PRO<b>VADIA</b></div>
-  <div class="sub">THE NERVOUS SYSTEM · ISLAND-00 · 154 ISLANDS</div><div class="rule"></div></div>
+  <div class="sub">THE NERVOUS SYSTEM · ISLAND-00 · 154 ISLANDS</div><div class="rule"></div>
+  <div id="counts"></div></div>
   <div id="pill"><div class="a"><span class="dot"></span>LIVE IN CIVILIZATION NOW&nbsp; <b data-pv-presence-total>1</b></div>
   <div class="b">IN THIS WORLD NOW&nbsp; <b data-pv-presence-world>1</b></div></div>
 </header>
@@ -104,6 +130,9 @@ background:radial-gradient(60% 50% at 50% 42%,rgba(212,175,55,.16),transparent 7
   </div>
 </footer>
 <div id="credit">A PROVADIA Production.</div>
+<button id="flip"></button>
+<svg id="keelLeader" aria-hidden="true"></svg>
+<aside id="keelCallout"></aside>
 <div id="tip"></div>
 <aside id="panel"></aside>
 
@@ -133,6 +162,16 @@ const P=()=>window.PROVADIA_PRESENCE||null;
 const entered=()=>{ try{ if(gate&&gate.isEntered) return !!gate.isEntered(); }catch(e){}
   try{ return !!sessionStorage.getItem('pv_passport'); }catch(e){ return false; } };
 try{ P()&&P().setWorld&&P().setWorld('ISLAND-00'); }catch(e){}
+/* v68 growth law, guarded: position(index,opts) (the golden angle) /
+   sproutVeins(id,index) / assertRatchetGate live in /v68/autoSproutVein.mjs.
+   A new island sprouts at position(n) and grows sproutVeins(id,n) — one vein to
+   the crown, one keel shaft down into KEEL-ENGINE-00. If the module is not on
+   this host yet the ocean and the keel stand exactly as built; never a break. */
+window.PROVADIA_SPROUT=null;
+import('/v68/autoSproutVein.mjs').then(m=>{window.PROVADIA_SPROUT=m;
+ try{ const c=(window.__PV_KEEL__||{}).counts||{};
+   window.__PV_RATCHET__=m.assertRatchetGate({islands:c.islands,signAllowed:false,enterBypass:false});
+ }catch(e){} }).catch(()=>{});
 
 /* ---------- the 154, by their real names ---------- */
 const NAMES={"IA": [["IA-01", "Solnitsata Dawn Lagoon"], ["IA-02", "Varna Gold Causeway"], ["IA-03", "Whispering Halite Shoals"], ["IA-04", "Swallow's Reed Estuary"], ["IA-05", "Amber Lantern Atoll"], ["IA-06", "Porcelain Gear Reef"], ["IA-07", "Mother-of-Pearl Sounding Cay"], ["IA-08", "Ochre Kiln Peninsula"], ["IA-09", "Star-Brine Mirror Lagoon"], ["IA-10", "Red-Thread Harbor"], ["IA-11", "Sapphire Astrolabe Key"], ["IA-12", "Carved Limestone Arch"], ["IA-13", "Golden Viaduct Sanctuary"], ["IA-14", "Turquoise Cascade Atoll"], ["IA-15", "Cymatic Coral Amphitheater"], ["IA-16", "Sunlit Salt-Crystal Terrace"], ["IA-17", "Orichalcum Lighthouse Isle"], ["IA-18", "Mist-Veiled Waterfall Spire"], ["IA-19", "Harmonic Bell Harbor"], ["IA-20", "Twilight Aurora Cay"], ["IA-21", "Emerald Crystal City"], ["IA-22", "Coral Kingdom"], ["IA-23", "Frostheim"], ["IA-24", "Cloudspire"], ["IA-25", "Arabian Moon"], ["IA-26", "Sugarhaven"], ["IA-27", "Crownfall"], ["IA-28", "Elvaria"], ["IA-29", "Golden Rus — Kitezh Mirror-Lake"], ["IA-30", "Ocean Citadel — Zenith Horizon Sanctuary"]], "MV": [["EXP-01", "Red-Mesa Portal Ranch (1.6 GHz Sky-Triangle Valley)"], ["EXP-02", "Mahone Money-Pit Treasure Island (1795 Flood-Tunnel Shafts)"], ["EXP-03", "The Sovereign Relic Expeditions (4-Continent Temple Sanctuary)"], ["EXP-04", "Uncharted Colony: The Stranded Ark-Saucer"], ["EXP-05", "Eclipse Bio-Station & Thermal-Hunt Jungle Moon"], ["EXP-06", "Chrono-Highway: Four Eras of Clocktower Square"], ["EXP-07", "Titan-Forge Prime: Living Mecha-Vehicle Planet"], ["EXP-08", "Pleistocene Glacier Kingdom"], ["EXP-09", "Thousand Nights: Citadel of the Brass Lamp & Flying Carpet Skies"], ["EXP-10", "Persepolis Hourglass Palace (Chrono-Sand Parkour Citadel)"], ["SLAV-01", "Vasilisa the Beautiful — Golden Birch Palace & Forest of Three Horsemen"], ["SLAV-02", "Tsarevich Ivan, The Firebird & Golden-Apple Conservatory"], ["SLAV-03", "The Two Ivans — Twin Heroes Crossroads & Mirror-Lake"], ["SLAV-04", "Finist the Bright Falcon — Crystal Feather Sky-Keep"], ["SLAV-05", "Sister Alyonushka & Brother Ivanushka — Crystal Spring Tsardom"], ["SLAV-06", "Whirlwind Steed Sivka-Burka — Starlight Silver-Birch Tower"], ["SLAV-07", "Father Frost Morozko — Crystal Pine Winter Kingdom"], ["SLAV-08", "Invisible Island Palace — Golden Spindle Clockwork Tower"], ["SLAV-09", "The Wild Geese-Swans — Amber Orchard & Marble Bridge"], ["SLAV-10", "The Silver Saucer & Crimson Apple — 360° Scrying Rotunda"], ["SLAV-11", "At the Pike's Command — Emerald Malachite Winter Hall"], ["SLAV-12", "The Frog Princess (Vasilisa the Wise) — Star-Carpet Astronomer Palace"], ["SLAV-13", "Tiny Havroshechka — Singing Silver-Leaf Golden-Apple Haven"], ["SLAV-14", "Warrior Queen Marya Morevna — Fire-Steed Conservatory"], ["SLAV-15", "Youngest Ivan, Great in Wisdom — Enchanted Gusli Golden Manor"], ["SLAV-16", "The Seven Simeons — Master Artisans Celestial Ship Basilica"], ["HIST-01", "Mount Song Shaolin Monastery & 36-Chamber Golden Courtyard"], ["HIST-02", "8,000-Year Plovdiv (Nebet Tepe, Eumolpias & Philippopolis Marble Theatre)"], ["HIST-03", "Bulgaria Cradle of Gold, Salt & Royal Heritage (Varna, Solnitsata, Tsarevets & Madara)"], ["HIST-04", "Ancient Alexandria — Great Library & Pharos Lighthouse Sanctuary"], ["HIST-05", "Classical Greece — Acropolis Parthenon, Delphi & Rhodes Harbor"], ["HIST-06", "Constantinople / Historic Istanbul — Golden Mosaic Dome & Basilica Cistern"], ["HIST-07", "Ancient Giza Pyramids & Pharaonic Golden Temple Valley (~2,600 BC)"], ["HIST-08", "Carpathia: Cliffside Castle of Count Dracula & Borgo Pass Keep (1897 Public Domain)"], ["FANT-01", "The Sovereign Star-Ring of Ember-Peak (Alfheim Waterfall Citadel & Mount Muspel Forge)"], ["FANT-02", "Green-Burrow Halfling Hills & Fafnir's Dragon-Peak Golden Hoard"], ["FANT-03", "Crimson Eclipse: Moonlit Obsidian Gothic Vampire Cathedral Metropolis"], ["FANT-04", "Silver-Moon Howl: Lycanthrope Silver-Pine Aurora Fortress"], ["FANT-05", "Quarantine Dawn: Sovereign Bastion & 108 Hz Bio-Harmonic Survival Citadel"]], "EARTH": [["EARTH-CITY-01", "Bulgarian Provadia-Solnitsata, Plovdiv & Serdica Heritage Citadel"], ["EARTH-CITY-02", "Aegean Carrara Marble Harbor & Ionic Colonnade"], ["EARTH-CITY-03", "Alpine Horological Valley & Tourbillon Canton"], ["EARTH-CITY-04", "Kyoto Hinoki Cedar-Gold Sanctuary & Mirror Pond"], ["EARTH-CITY-05", "Alexandria Astral Library & Pharos Meridian Rotunda"], ["EARTH-CITY-06", "Andean Sun-Gold Observatory & Cloud-Terrace Citadel"], ["EARTH-CITY-07", "Nordic Aurora Fjord Bastion & Geothermal Glass Atrium"], ["SANCTUARY-01", "Emerald Rainforest Geodesic Crystal Biodome"], ["SANCTUARY-02", "Bioluminescent Coral Glass-Tunnel Deep-Reef Marine Sanctuary"], ["SANCTUARY-03", "Golden Savanna Open-Horizon Oasis & Elevated Skywalk"], ["SANCTUARY-04", "Sakura & Sacred Lotus Sovereign Botanical Conservatory"], ["SANCTUARY-05", "Abyssal Pelagic Manta & Kelp Cathedral Glass Dome"], ["SANCTUARY-06", "Highland Cloud-Forest Orchid & Pollinator Amphitheater"], ["CASTLE-01", "Royal Turquoise Waterfall Citadel of Solnitsata Crown"], ["CASTLE-02", "Alpine Horological Observatory Fortress"], ["CASTLE-03", "Balkan Tsarevets & Rila Mountain Golden Keep"], ["CASTLE-04", "Cloudspire Viaduct & Twin-Cascade Sky-Castle"], ["CASTLE-05", "Emerald Cliff & Sapphire Lagoon Sea-Fortress"], ["CASTLE-06", "Frostheim Glacial Waterfall & Aurora Crown Fortress"]], "EMB": [["EMB-01", "Silicon & Sovereign AI Keynote Spire"], ["EMB-02", "Hypercar Wind-Tunnel & Aerodynamics Pavilion"], ["EMB-03", "Master Horology & Royal Coachbuilders Salon"], ["EMB-04", "Haute Couture Floating Prism Catwalk"], ["EMB-05", "Spatial Audio & Next-Gen Optical Display Dome"], ["EMB-06", "Orbital Propulsion & Deep-Space Systems Chancery"], ["EMB-07", "Precision Robotics & Cyborg Actuator Foundry"], ["EMB-08", "Clean-Room Photonics & Quantum Lattice Pavilion"], ["EMB-09", "Solar Catamaran & Autonomous Naval Architecture Yard"], ["EMB-10", "Zero-Knowledge Institutional Treasury & Notary Hall"], ["EMB-11", "Parametric Carrara Marble & BIM Architecture Salon"], ["EMB-12", "Biophysical Instrumentation & Longevity Observatory"], ["EMB-13", "Symphonic Concert Grand & Acoustic Engineering Hall"], ["EMB-14", "Global Supply-Chain & Autonomous Fleet Digital Twin"], ["EMB-15", "Air-Gapped Cyber Defense & Shamir Cold-Vault Bastion"], ["EMB-16", "Halite Crystalline Battery & Clean Fusion Grid Dome"], ["EMB-17", "Virtual Production LED Volume & Cinema Soundstage"], ["EMB-18", "Chalcolithic 24k Goldcraft & Gemological Assay House"], ["EMB-19", "Executive eVTOL & Stratospheric Mobility Hangar"], ["EMB-20", "Sovereign Diplomatic Chancery & Cross-World Trade Guild"]], "REALMS16": [["CP-01", "CP-01 Kryptara"], ["CP-02", "CP-02 Mars Biodome"], ["CP-03", "CP-03 Mercury Relay"], ["CP-04", "CP-04 Venus Aerostat"], ["CP-05", "CP-05 Jupiter Data-Lake"], ["CP-06", "CP-06 Saturn Ring-Ledger"], ["CP-07", "CP-07 Uranus Gimbal"], ["CP-08", "CP-08 Neptune Cryo-Vault"], ["CP-09", "CP-09 Helios Crown"], ["CP-10", "CP-10 6-Lens Telescope"], ["AM-01", "AM-01 Antikythera"], ["AM-02", "AM-02 Plimpton 322"], ["AM-03", "AM-03 Inca Khipu"], ["AM-04", "AM-04 Banu Musa"], ["AM-05", "AM-05 Solnitsata/Varna"], ["AM-06", "AM-06 Cymatic Oracle"]]};
@@ -178,7 +217,8 @@ const camera=new THREE.PerspectiveCamera(42,1,0.5,3000);
 camera.position.set(54,94,316);
 const controls=new OrbitControls(camera,canvas);
 controls.target.set(0,30,-10); controls.enableDamping=true; controls.dampingFactor=.055;
-controls.minDistance=34; controls.maxDistance=640; controls.maxPolarAngle=1.52;
+controls.minDistance=34; controls.maxDistance=760;
+controls.minPolarAngle=.06; controls.maxPolarAngle=Math.PI-.06; /* +90 sky .. -90 keel: the whole sphere */
 controls.autoRotate=true; controls.autoRotateSpeed=0.22;
 let touched=false;
 addEventListener('pointerdown',()=>{if(!touched){touched=true;controls.autoRotate=false;}},{passive:true});
@@ -209,6 +249,7 @@ scene.add(new THREE.Mesh(new THREE.SphereGeometry(1400,32,18),new THREE.ShaderMa
   c=mix(c,vec3(.004,.006,.03),smoothstep(.4,.95,h));
   c+=vec3(.58,.46,.20)*pow(max(0.,1.-abs(h-.012)*13.),3.)*.55;      /* gold horizon */
   c+=vec3(.02,.26,.36)*pow(max(0.,1.-abs(h-.10)*5.),2.)*.75;        /* sapphire aurora breath */
+  c=mix(c,vec3(.003,.008,.026),smoothstep(0.,.30,-h));   /* the abyss under the ocean */
   gl_FragColor=vec4(c,1.);}`})));
 { const n=2600,pos=new Float32Array(n*3),col=new Float32Array(n*3),C=new THREE.Color();
   let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
@@ -718,6 +759,476 @@ function refreshPresence(){
 }
 refreshPresence(); setInterval(refreshPresence,3000);
 
+/* ============================================================================
+   KEEL-ENGINE-00 — the Bottom Matrix Engine, under ISLAND-00 (v68 REV2)
+   One obsidian / gold / bronze horological engine at (0,-58,0), ten real
+   subsystem assemblies KEEL-01..10, and one drive shaft to the underside of
+   every one of the 154 islands. Counts shown are the counts actually built:
+   the helix graph's own nodes/edges + 154 islands + 10 assemblies + 154
+   shafts. No invented node totals, no simulated telemetry — the gears turn
+   at a calm idle and the only pulse in this scene is a real sign-in pulse.
+   ============================================================================ */
+const KMAT={
+ gold:MAT.gold,
+ goldB:MAT.goldB,
+ bronze:std(0x9a6224,{roughness:.3,metalness:.92,emissive:0x331a00,emissiveIntensity:.6}),
+ copper:std(0xb87333,{roughness:.28,metalness:.92,emissive:0x2e1400,emissiveIntensity:.55}),
+ obsidian:std(0x0b1020,{roughness:.26,metalness:.55,emissive:0x050914,emissiveIntensity:.7}),
+ darkRock:std(0x1c2a4e,{flatShading:true,roughness:.95,metalness:.05}),
+ emerald:new THREE.MeshBasicMaterial({color:0x17e8a8}),
+ cyan:new THREE.MeshBasicMaterial({color:0x18d8f5}),
+ jewel:std(0x0a6a4a,{roughness:.1,metalness:.25,emissive:0x06b87a,emissiveIntensity:1.15,flatShading:true}),
+ ruby:std(0x6a0a1e,{roughness:.12,metalness:.25,emissive:0xa80a2e,emissiveIntensity:.9,flatShading:true}),
+};
+const keel=new THREE.Group(); scene.add(keel);
+const keelSpinners=[];                       /* {o,speed,phase} — idle calm */
+function keelSpin(o,speed,phase=0){keelSpinners.push({o,speed,phase});return o;}
+
+/* light for the underside of the world (the sun never reaches here) */
+const keelKey=new THREE.DirectionalLight(0xffe2b0,1.7); keelKey.position.set(150,-240,200); scene.add(keelKey);
+const keelGold=new THREE.PointLight(0xf5c85b,16000,460,1.8); keelGold.position.set(80,-150,150); scene.add(keelGold);
+const keelHeart=new THREE.PointLight(0x17e8a8,6500,300,1.8); keelHeart.position.set(0,-66,0); scene.add(keelHeart);
+const keelRim=new THREE.PointLight(0x18a8f5,7000,420,1.8); keelRim.position.set(-190,-90,-160); scene.add(keelRim);
+
+/* ---------- the ceiling of the sea: what the ocean looks like from below.
+   The top ocean shader is single-sided (faces the sky), so from underneath
+   this engraved obsidian-sapphire vault is the water's underside. It faces
+   down only — from above it does not exist, and the top view is untouched. */
+function vaultTex(){
+ const n=1024,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');
+ const r=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);
+ r.addColorStop(0,'rgba(8,38,58,.86)');r.addColorStop(.35,'rgba(5,22,42,.90)');
+ r.addColorStop(.72,'rgba(3,10,26,.95)');r.addColorStop(1,'rgba(2,5,14,.98)');
+ g.fillStyle=r;g.fillRect(0,0,n,n);
+ const ring=(rad,col,w)=>{g.beginPath();g.arc(n/2,n/2,rad,0,6.283);g.strokeStyle=col;g.lineWidth=w;g.stroke();};
+ /* engraved rings under the island rings above (82/138/198/330 of 700) */
+ [82,138,198,330].forEach((d,i)=>{const rad=d/700*n/2;
+   ring(rad,'rgba(212,175,55,'+(.75-i*.12)+')',2.4);ring(rad-7,'rgba(23,232,168,.30)',1.2);
+   ring(rad+7,'rgba(212,175,55,.22)',1);});
+ for(let i=0;i<180;i++){const a=i/180*6.283,L=i%15===0?26:(i%5===0?15:8);
+  g.beginPath();g.moveTo(n/2+Math.cos(a)*(n/2-14),n/2+Math.sin(a)*(n/2-14));
+  g.lineTo(n/2+Math.cos(a)*(n/2-14-L),n/2+Math.sin(a)*(n/2-14-L));
+  g.strokeStyle=i%15===0?'rgba(245,200,91,.7)':'rgba(212,175,55,.30)';g.lineWidth=i%15===0?2.4:1.2;g.stroke();}
+ for(let i=0;i<60;i++){const a=i/60*6.283;
+  g.beginPath();g.moveTo(n/2+Math.cos(a)*34,n/2+Math.sin(a)*34);
+  g.lineTo(n/2+Math.cos(a)*(n/2-40),n/2+Math.sin(a)*(n/2-40));
+  g.strokeStyle='rgba(120,190,230,.055)';g.lineWidth=1;g.stroke();}
+ ring(30,'rgba(245,200,91,.9)',3);ring(42,'rgba(23,232,168,.5)',1.6);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+{ const vault=new THREE.Mesh(new THREE.CircleGeometry(700,72),
+   new THREE.MeshBasicMaterial({map:vaultTex(),transparent:true,depthWrite:false}));
+  vault.rotation.x=Math.PI/2; vault.position.y=-.6; vault.renderOrder=1; scene.add(vault); }
+
+/* gold / emerald dust drifting in the abyss below the ocean */
+{ const n=1500,pos=new Float32Array(n*3),col=new Float32Array(n*3),C=new THREE.Color();
+  let s=31; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const a=rnd()*6.283,r=40+Math.pow(rnd(),.7)*760;
+   pos.set([Math.cos(a)*r,-8-rnd()*330,Math.sin(a)*r],i*3);
+   C.set(rnd()<.45?0xf5c85b:(rnd()<.6?0x17e8a8:0x7ec8f5)).multiplyScalar(.25+rnd()*.8);
+   col.set([C.r,C.g,C.b],i*3);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:2.2,sizeAttenuation:false,vertexColors:true,
+   map:GLOW,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}))); }
+
+/* ---------- a real gear: toothed annulus, spokes, hub, bolts, jewel bearings.
+   Built in the XZ plane (axis = Y); tilt the wrapper for a vertical wheel. */
+function makeGear(R,o={}){
+ const t=o.t||Math.max(1.1,R*.075), teeth=o.teeth||Math.round(R*1.15), mat=o.mat||'gold',
+       spokes=o.spokes||6, P=new Parts();
+ /* open rim: a flattened torus band — you see straight through the wheel
+    between its spokes, the way a real movement is read */
+ P.add(mat,new THREE.TorusGeometry(R*.915,R*.088,10,72),[0,0,0],[Math.PI/2,0,0],
+       [1,1,Math.max(.34,t/(2*R*.088))]);
+ P.add(o.hub||'obsidian',new THREE.TorusGeometry(R*.83,R*.020,8,64),[0,0,0],[Math.PI/2,0,0]);
+ const tw=6.283*R/teeth*.46, tl=R*.085+1.1;                     /* the teeth */
+ for(let i=0;i<teeth;i++){const a=i/teeth*6.283;
+  P.add(mat,BOX(tl,t*.92,tw),[Math.cos(a)*(R+tl/2-.3),0,Math.sin(a)*(R+tl/2-.3)],[0,-a,0]);}
+ P.add('goldB',new THREE.TorusGeometry(R*.90,Math.max(.14,R*.008),6,72),[0,t*.62,0],[Math.PI/2,0,0]);
+ P.add('goldB',new THREE.TorusGeometry(R*.90,Math.max(.14,R*.008),6,72),[0,-t*.62,0],[Math.PI/2,0,0]);
+ const hubR=R*.20;
+ P.add(o.hub||'obsidian',CYL(hubR,hubR,t*2.1,24));
+ P.add(mat,new THREE.TorusGeometry(hubR,t*.22,8,36),[0,t*1.05,0],[Math.PI/2,0,0]);
+ P.add(mat,new THREE.TorusGeometry(hubR,t*.22,8,36),[0,-t*1.05,0],[Math.PI/2,0,0]);
+ for(let i=0;i<spokes;i++){const a=i/spokes*6.283+(o.phase||0),L=R*.85-hubR*.6;
+  P.add(mat,BOX(L,t*.82,R*.10),[Math.cos(a)*(hubR*.6+L/2),0,Math.sin(a)*(hubR*.6+L/2)],[0,-a,0]);
+  P.add('emerald',SPH(Math.max(.42,R*.028),10,8),
+        [Math.cos(a)*R*.90,t*.72,Math.sin(a)*R*.90]);            /* jewel bearings */
+  P.add('emerald',SPH(Math.max(.42,R*.028),10,8),
+        [Math.cos(a)*R*.90,-t*.72,Math.sin(a)*R*.90]);
+  const b=a+3.1416/spokes;
+  P.add('bronze',CYL(R*.035,R*.035,t*1.7,10),[Math.cos(b)*R*.90,0,Math.sin(b)*R*.90]);} /* bolts */
+ if(o.inner){const r2=R*.55;                                     /* inner chapter ring */
+  P.add(o.inner,new THREE.TorusGeometry(r2,t*.30,8,60),[0,0,0],[Math.PI/2,0,0]);
+  for(let i=0;i<spokes*4;i++){const a=i/(spokes*4)*6.283;
+   P.add(i%4?'goldB':'emerald',BOX(R*.07,t*.5,R*.018),
+         [Math.cos(a)*r2,0,Math.sin(a)*r2],[0,-a,0]);}}
+ const g=new THREE.Group(), built=P.build();
+ for(const k in built)g.add(new THREE.Mesh(built[k],KMAT[k]));
+ return g;}
+function gearAt(R,o,pos,tilt,speed){
+ const wrap=new THREE.Group(); wrap.position.set(...pos);
+ if(tilt)wrap.rotation.set(...tilt);
+ const spin=makeGear(R,o); wrap.add(spin); keelSpin(spin,speed,o.spinPhase||0);
+ keel.add(wrap); return wrap;}
+
+/* ---------- ISLAND-00's underside: the rock keel the sanctuary hangs on */
+{ const rock=new THREE.ConeGeometry(27,31,26,5); rock.rotateX(Math.PI);
+  const a=rock.attributes.position;
+  for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i),z=a.getZ(i);const r=Math.hypot(x,z);
+   if(r>.01){const th=Math.atan2(z,x);
+    const k=1+Math.sin(th*3+1.2)*.14+Math.sin(th*7-y*.22)*.09+Math.sin(th*11+y*.4)*.05;
+    a.setX(i,x*k);a.setZ(i,z*k);}}
+  rock.computeVertexNormals();
+  const m=new THREE.Mesh(rock,KMAT.darkRock); m.position.y=-14; keel.add(m);
+  const P=new Parts();
+  for(let i=0;i<12;i++){const th=i/12*6.283;                       /* gold ribs down the rock */
+   P.add('gold',BOX(.55,30,.55),[Math.cos(th)*13.5,-14,Math.sin(th)*13.5],
+         [Math.sin(th)*.72,0,-Math.cos(th)*.72]);
+   P.add('jewel',new THREE.OctahedronGeometry(1.15),
+         [Math.cos(th+.26)*19,-7-(i%3)*4,Math.sin(th+.26)*19],[0,th,0],[1,1.9,1]);}
+  P.add('gold',new THREE.TorusGeometry(26.4,.7,10,64),[0,-1.2,0],[Math.PI/2,0,0]);
+  P.add('emerald',new THREE.TorusGeometry(25.2,.22,6,64),[0,-2.6,0],[Math.PI/2,0,0]);
+  const b=P.build(); for(const k in b)keel.add(new THREE.Mesh(b[k],KMAT[k])); }
+
+/* ---------- the central shaft: sanctuary -> engine -> tourbillon */
+{ const P=new Parts();
+  P.add('gold',CYL(1.7,1.7,100,20),[0,-48,0]);
+  P.add('obsidian',CYL(2.6,2.6,86,20),[0,-52,0],[0,0,0],[1,1,1]);
+  [-26,-38,-46,-58,-70,-80,-90].forEach((y,i)=>{
+   P.add(i%2?'bronze':'gold',CYL(4.4-(i%3)*.7,4.4-(i%3)*.7,2.2,24),[0,y,0]);
+   P.add('emerald',new THREE.TorusGeometry(4.4-(i%3)*.7,.22,6,36),[0,y+1.3,0],[Math.PI/2,0,0]);});
+  const b=P.build(); for(const k in b){const m=new THREE.Mesh(b[k],KMAT[k]);
+   if(k==='obsidian')m.scale.set(.62,1,.62); keel.add(m);}
+  /* emerald + cyan conduits wound around the shaft, helix below answering the helix above */
+  [[0x17e8a8,0],[0x18d8f5,Math.PI]].forEach(([col,ph])=>{
+   class C extends THREE.Curve{getPoint(t,target=new THREE.Vector3()){
+     const a=t*7*6.283+ph; return target.set(Math.cos(a)*3.4,-6-t*86,Math.sin(a)*3.4);}}
+   keel.add(new THREE.Mesh(new THREE.TubeGeometry(new C(),220,.24,6),
+     new THREE.MeshBasicMaterial({color:col})));}); }
+
+/* ---------- the great wheels of KEEL-ENGINE-00 */
+gearAt(27,{t:2.2,teeth:44,mat:'gold',spokes:6,inner:'bronze'},[0,-42,0],null,.14);
+gearAt(63,{t:3.4,teeth:78,mat:'gold',spokes:8,inner:'bronze',phase:.2},[0,-58,0],null,.055);
+gearAt(45,{t:2.8,teeth:60,mat:'bronze',spokes:6,inner:'gold',phase:.5},[0,-71,0],null,-.085);
+gearAt(19,{t:1.8,teeth:32,mat:'copper',spokes:5},[0,-83,0],null,.22);
+/* vertical wheels standing in the movement, like a tower clock opened up */
+[[38,-56,0,19,0],[ -38,-56,0,19,0],[0,-56,38,16,1],[0,-56,-38,16,1],
+ [27,-66,27,11,2],[-27,-66,-27,11,2],[27,-66,-27,11,3],[-27,-66,27,11,3]].forEach(([x,y,z,R,k],i)=>{
+ const tilt=k===0?[0,0,Math.PI/2]:k===1?[Math.PI/2,0,0]:[Math.PI/2,0,(k===2?.785:-.785)];
+ gearAt(R,{t:1.7,teeth:Math.round(R*1.5),mat:i%2?'bronze':'gold',spokes:5,phase:i*.4},
+        [x,y,z],tilt,(i%2?-1:1)*(.16+R*.002));});
+/* obsidian movement plates the wheels are jewelled into */
+{ const P=new Parts();
+  [0,1,2,3].forEach(i=>{const a=i/4*6.283+.785;
+   P.add('obsidian',BOX(46,1.6,9),[Math.cos(a)*34,-49,Math.sin(a)*34],[0,-a,0]);
+   P.add('obsidian',BOX(40,1.6,8),[Math.cos(a+.785)*30,-77,Math.sin(a+.785)*30],[0,-a-.785,0]);
+   P.add('gold',CYL(.8,.8,30,10),[Math.cos(a)*54,-63,Math.sin(a)*54]);
+   P.add('gold',CYL(.8,.8,30,10),[Math.cos(a)*15,-63,Math.sin(a)*15]);
+   P.add('ruby',SPH(1.05,12,10),[Math.cos(a)*38,-47.6,Math.sin(a)*38]);
+   P.add('jewel',SPH(1.05,12,10),[Math.cos(a+.785)*30,-75.6,Math.sin(a+.785)*30]);});
+  const b=P.build(); for(const k in b)keel.add(new THREE.Mesh(b[k],KMAT[k])); }
+
+/* the engraved dial under the engine — the face you meet when you flip */
+function dialTex(){
+ const n=1024,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');
+ const r=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);
+ r.addColorStop(0,'#12203c');r.addColorStop(.55,'#0a1226');r.addColorStop(1,'#050810');
+ g.fillStyle=r;g.beginPath();g.arc(n/2,n/2,n/2,0,6.283);g.fill();
+ const ring=(rad,col,w)=>{g.beginPath();g.arc(n/2,n/2,rad,0,6.283);g.strokeStyle=col;g.lineWidth=w;g.stroke();};
+ ring(500,'#D4AF37',7);ring(478,'rgba(212,175,55,.45)',2);ring(392,'rgba(23,232,168,.55)',2.4);
+ ring(300,'rgba(212,175,55,.6)',3);ring(190,'rgba(212,175,55,.35)',2);ring(96,'#D4AF37',4);
+ for(let i=0;i<154;i++){const a=i/154*6.283;                      /* one tick per island */
+  g.beginPath();g.moveTo(n/2+Math.cos(a)*402,n/2+Math.sin(a)*402);
+  g.lineTo(n/2+Math.cos(a)*470,n/2+Math.sin(a)*470);
+  g.strokeStyle=i%10===0?'rgba(245,200,91,.95)':'rgba(212,175,55,.42)';
+  g.lineWidth=i%10===0?4:2;g.stroke();}
+ for(let i=0;i<10;i++){const a=i/10*6.283-.5;                     /* the ten assemblies */
+  g.beginPath();g.arc(n/2+Math.cos(a)*346,n/2+Math.sin(a)*346,13,0,6.283);
+  g.fillStyle='#06251a';g.fill();g.strokeStyle='#17e8a8';g.lineWidth=3;g.stroke();
+  g.fillStyle='#F5C85B';g.font='30px Georgia';g.textAlign='center';g.textBaseline='middle';
+  g.fillText(String(i+1).padStart(2,'0'),n/2+Math.cos(a)*262,n/2+Math.sin(a)*262);}
+ for(let i=0;i<72;i++){const a=i/72*6.283;
+  g.beginPath();g.moveTo(n/2+Math.cos(a)*110,n/2+Math.sin(a)*110);
+  g.lineTo(n/2+Math.cos(a)*182,n/2+Math.sin(a)*182);
+  g.strokeStyle='rgba(150,200,240,.14)';g.lineWidth=1.4;g.stroke();}
+ g.fillStyle='#F5C85B';g.textAlign='center';g.font='34px Georgia';
+ g.fillText('K E E L - E N G I N E - 0 0',n/2,n/2+150);
+ g.fillStyle='rgba(180,220,255,.85)';g.font='21px Georgia';
+ g.fillText('THE BOTTOM MATRIX ENGINE · 154 SHAFTS · 10 ASSEMBLIES',n/2,n/2+186);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+{ const dial=new THREE.Mesh(new THREE.CircleGeometry(52,72),
+   new THREE.MeshStandardMaterial({map:dialTex(),roughness:.34,metalness:.5,
+     emissive:0xffffff,emissiveMap:null,emissiveIntensity:0}));
+  dial.material.emissiveMap=dial.material.map; dial.material.emissiveIntensity=.42;
+  dial.rotation.x=Math.PI/2; dial.position.y=-88.5; keel.add(dial);
+  const P=new Parts();
+  P.add('obsidian',CYL(52,49,3.2,72),[0,-86.6,0]);
+  P.add('gold',new THREE.TorusGeometry(52,1.1,10,80),[0,-88.2,0],[Math.PI/2,0,0]);
+  P.add('emerald',new THREE.TorusGeometry(49.5,.26,6,80),[0,-89.2,0],[Math.PI/2,0,0]);
+  for(let i=0;i<24;i++){const a=i/24*6.283;                       /* hanging crystals */
+   P.add(i%3?'jewel':'ruby',new THREE.OctahedronGeometry(1.3),
+         [Math.cos(a)*50,-93-(i%4)*2.4,Math.sin(a)*50],[0,a,0],[1,2.2,1]);
+   P.add('gold',CYL(.12,.12,5+(i%4)*2.4,6),[Math.cos(a)*50,-90.5-(i%4)*1.2,Math.sin(a)*50]);}
+  const b=P.build(); for(const k in b)keel.add(new THREE.Mesh(b[k],KMAT[k])); }
+
+/* tourbillon heart, turning under everything */
+const tourbillon=new THREE.Group(); tourbillon.position.y=-101; keel.add(tourbillon);
+{ const cage=new THREE.Group(); tourbillon.add(cage); keelSpin(cage,.30);
+  [0,.785,1.571].forEach((a,i)=>{
+   const m=new THREE.Mesh(new THREE.TorusGeometry(11-i*1.6,.42,8,56),i===1?KMAT.bronze:KMAT.gold);
+   m.rotation.set(Math.PI/2+a*.55,a,0); cage.add(m);});
+  const bal=makeGear(8.5,{t:1,teeth:28,mat:'gold',spokes:4}); cage.add(bal); keelSpin(bal,-.9);
+  const gem=new THREE.Mesh(new THREE.OctahedronGeometry(3.1),KMAT.jewel);
+  gem.scale.y=1.8; tourbillon.add(gem); tourbillon.userData.gem=gem;
+  const gl=glowSprite(0x17e8a8,38,.75); tourbillon.add(gl);
+  const gl2=glowSprite(0xf5c85b,90,.34); gl2.position.y=16; tourbillon.add(gl2); }
+
+/* ---------- the ten real assemblies, KEEL-01 .. KEEL-10 ---------- */
+const KEEL_DEFS=[
+ ['KEEL-01','3-Seat Differential','Gemini + Antigravity + Captain Muse',
+  'Three builder seats on one differential: design, software and the captain\u2019s hand turn at different speeds and the city still drives straight. Nothing ships from one seat alone.',
+  'Registry & Auto-Sync · every world drop · the 154 islands',0xf5c85b],
+ ['KEEL-02','Presence Bus','CITIZEN_SIGN_IN_PULSE',
+  'The real pulse of the city. When a citizen signs in, one BroadcastChannel message lights the helix and sends the arrival wave to their island. Honest counts only \u2014 never simulated.',
+  'ISLAND-00 helix · presence badges · every island door',0x17e8a8],
+ ['KEEL-03','Registry & Auto-Sync','The universe registry',
+  'One registry of record for worlds, islands, doors and routes. Auto-sync keeps the ocean, the dashboards and the search index reading the same city.',
+  '154 islands · Omni-Search · dashboards · service worker',0x18d8f5],
+ ['KEEL-04','Omni-Search','3,952 keywords',
+  '3,952 real keywords over the whole civilization: worlds, tools, suites and islands found by name, not by hunting menus.',
+  'Registry · every door · Solnik',0x7e9bff],
+ ['KEEL-05','EVOLUTION Factory','1,086-video factory',
+  'The film factory of the city: 1,086 videos in the EVOLUTION pipeline, the moving pictures behind the worlds.',
+  'Worlds · showroom · Chronicles',0xf58a3c],
+ ['KEEL-06','Solnik & 238 Agents','The Keeper and his crew',
+  'Solnik, Keeper of the Wall, and the 238 agents of the city \u2014 the living staff inside the worlds and tools.',
+  'Every product · Omni-Search · presence bus',0xffd98a],
+ ['KEEL-07','Solana Coin','File 195',
+  'The PROVADIA coin on Solana, exactly as recorded in File 195 \u2014 the only source its addresses are ever copied from.',
+  'Treasury · Mint · W29 Sovereign Shield',0x37e6a0],
+ ['KEEL-08','Chain 777111','22 contracts',
+  'PROVADIA\u2019s own chain, 777111, and its 22 contracts. Signing is closed (FVR-19) \u2014 the engine idles, no hand is asked to sign.',
+  'Treasury · passports · W29 Sovereign Shield',0xc89aff],
+ ['KEEL-09','Service Worker','Offline doors',
+  'The service worker that keeps the doors standing offline: the city you already visited opens again with no network at all.',
+  'Every door · registry · the citizen\u2019s machine',0x4ac8f5],
+ ['KEEL-10','W29 Sovereign Shield','The shield world',
+  'World 29, the Sovereign Shield: the guard ring around keys, contracts and citizens. The house never holds a citizen\u2019s keys.',
+  'Chain 777111 · Solana coin · Citizen Passport',0xf55b7a],
+];
+function keelLabel(id,name){
+ const c=document.createElement('canvas');c.width=640;c.height=150;const g=c.getContext('2d');
+ g.fillStyle='rgba(4,7,16,.82)';g.strokeStyle='rgba(212,175,55,.95)';g.lineWidth=3;
+ g.beginPath();g.roundRect(14,14,612,122,30);g.fill();g.stroke();
+ g.strokeStyle='rgba(23,232,168,.55)';g.lineWidth=1.4;
+ g.beginPath();g.roundRect(24,24,592,102,24);g.stroke();
+ g.textAlign='center';g.fillStyle='#F5C85B';g.font='44px Georgia';g.fillText(id,320,72);
+ g.fillStyle='#F6F1E3';g.font='30px Georgia';
+ g.fillText(name.length>30?name.slice(0,29)+'\u2026':name,320,114);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
+ s.scale.set(32,32*150/640,1); return s;}
+
+const assemblies=[];
+KEEL_DEFS.forEach((d,i)=>{
+ const [id,name,sub,desc,connects,col]=d;
+ const a=.78+i/10*6.283, R=104, y=i%2?-66:-50;
+ const g=new THREE.Group();
+ g.position.set(Math.cos(a)*R,y,Math.sin(a)*R); g.rotation.y=Math.PI/2-a; /* +Z outward */
+ keel.add(g);
+ const asm={id,name,sub,desc,connects,col,angle:a,group:g,explode:0,parts:[]};
+ const part=(o,dir)=>{g.add(o);asm.parts.push({o,base:o.position.clone(),dir:new THREE.Vector3(...dir)});return o;};
+ /* obsidian housing + gold arc cradle (falls back when separated) */
+ const housing=new THREE.Group();
+ { const P=new Parts();
+   P.add('obsidian',new THREE.TorusGeometry(13.5,1.15,10,48),[0,0,-.6]);
+   P.add('obsidian',CYL(4.2,4.2,2.0,24),[0,0,-.6],[Math.PI/2,0,0]);
+   for(let k=0;k<3;k++){const th=k/3*6.283+.5;
+    P.add('obsidian',BOX(11,1.7,1.3),[Math.cos(th)*7.6,Math.sin(th)*7.6,-.6],[0,0,th]);}
+   P.add('gold',new THREE.TorusGeometry(14.6,.65,10,56,4.2),[0,0,.6],[0,0,-.55]);
+   P.add('bronze',new THREE.TorusGeometry(16.2,.34,8,56,3.4),[0,0,-.4],[0,0,2.4]);
+   P.add('emerald',new THREE.TorusGeometry(12.2,.2,6,48),[0,0,1.1]);
+   for(let k=0;k<10;k++){const th=k/10*6.283;
+    P.add(k%2?'gold':'bronze',CYL(.5,.5,2.6,8),[Math.cos(th)*13.5,Math.sin(th)*13.5,.4],[Math.PI/2,0,0]);}
+   [-7,0,7].forEach(x=>{P.add('gold',CYL(.42,.42,11,8),[x,-17.5,-1]);
+    P.add('jewel',new THREE.OctahedronGeometry(1.05),[x,-24,-1],[0,0,0],[1,2,1]);});
+   const b=P.build(); for(const k in b)housing.add(new THREE.Mesh(b[k],KMAT[k])); }
+ part(housing,[0,0,-7]);
+ /* main wheel, facing the citizen */
+ const wheelWrap=new THREE.Group(); wheelWrap.rotation.x=Math.PI/2; wheelWrap.position.z=2.2;
+ const wheel=makeGear(10.6,{t:1.5,teeth:36,mat:i%2?'bronze':'gold',spokes:5,phase:i*.5,inner:'bronze'});
+ wheelWrap.add(wheel); keelSpin(wheel,(i%2?-1:1)*.20,i*.7);
+ part(wheelWrap,[0,0,6]);
+ /* pinion meshing at the shoulder */
+ const pinWrap=new THREE.Group(); pinWrap.rotation.x=Math.PI/2;
+ pinWrap.position.set(12.6,8.4,2.4);
+ const pin=makeGear(4.6,{t:1.2,teeth:18,mat:'copper',spokes:4});
+ pinWrap.add(pin); keelSpin(pin,(i%2?1:-1)*.46,i);
+ part(pinWrap,[7,5,7]);
+ const pin2Wrap=new THREE.Group(); pin2Wrap.rotation.x=Math.PI/2;
+ pin2Wrap.position.set(-11.8,-8.8,2.4);
+ const pin2=makeGear(3.6,{t:1.1,teeth:15,mat:'gold',spokes:4});
+ pin2Wrap.add(pin2); keelSpin(pin2,(i%2?-1:1)*.58,i*2);
+ part(pin2Wrap,[-7,-5,7]);
+ /* the living core */
+ const core=new THREE.Group(); core.position.z=4.6;
+ const gem=new THREE.Mesh(new THREE.OctahedronGeometry(2.5),
+   std(col,{roughness:.1,metalness:.25,emissive:col,emissiveIntensity:.55,flatShading:true}));
+ gem.scale.y=1.65; core.add(gem); asm.gem=gem;
+ core.add(glowSprite(col,11,.65));
+ const cage=new THREE.Mesh(new THREE.TorusGeometry(4.3,.2,8,40),KMAT.gold);
+ cage.rotation.x=.6; core.add(cage); asm.cage=cage;
+ part(core,[0,0,13]);
+ const label=keelLabel(id,name); label.position.set(0,21,2); part(label,[0,6,4]);
+ /* invisible hand: one generous pick sphere per assembly */
+ const pick=new THREE.Mesh(SPH(17,12,10),
+   new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));
+ pick.userData.keel=asm; g.add(pick); pickables.push(pick);
+ /* drive shaft + emerald conduit back into the great wheel */
+ const inner=new THREE.Vector3(Math.cos(a)*60,-58,Math.sin(a)*60);
+ const outer=new THREE.Vector3(Math.cos(a)*(R-4),y,Math.sin(a)*(R-4));
+ const dir=outer.clone().sub(inner), len=dir.length();
+ const shaft=new THREE.Mesh(CYL(.85,.85,len,12),KMAT.gold);
+ shaft.position.copy(inner).add(outer).multiplyScalar(.5);
+ shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
+ keel.add(shaft);
+ [.28,.55,.82].forEach(k=>{const c=new THREE.Mesh(CYL(1.7,1.7,1.6,16),KMAT.bronze);
+   c.position.lerpVectors(inner,outer,k); c.quaternion.copy(shaft.quaternion); keel.add(c);});
+ [[0x17e8a8,-3.2],[0x18d8f5,3.2]].forEach(([cc,off])=>{
+   const mid=inner.clone().add(outer).multiplyScalar(.5); mid.y+=off-4;
+   const cur=new THREE.QuadraticBezierCurve3(
+     inner.clone().add(new THREE.Vector3(0,off*.4,0)),mid,
+     outer.clone().add(new THREE.Vector3(0,off*.4,0)));
+   keel.add(new THREE.Mesh(new THREE.TubeGeometry(cur,26,.26,6),
+     new THREE.MeshBasicMaterial({color:cc})));});
+ assemblies.push(asm);
+});
+
+/* ---------- 154 drive shafts, one to every island's underside ---------- */
+let shaftCount=0;
+{ const pos=[],colA=[];
+  const EM=new THREE.Color(0x17e8a8),GD=new THREE.Color(0xf5c85b),CY=new THREE.Color(0x18d8f5);
+  const START={1:[30,-44],2:[60,-58],3:[44,-71],4:[34,-80]};
+  const coneGeo=new THREE.ConeGeometry(6.4,10,16,3); coneGeo.rotateX(Math.PI);
+  const land=ISLANDS.filter(i=>!i.planet);
+  const cones=new THREE.InstancedMesh(coneGeo,KMAT.darkRock,land.length);
+  const sockets=new THREE.InstancedMesh(SPH(1.05,12,10),KMAT.emerald,ISLANDS.length);
+  const collars=new THREE.InstancedMesh(new THREE.TorusGeometry(2.1,.34,8,20),KMAT.gold,ISLANDS.length);
+  const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(Math.PI/2,0,0);
+  land.forEach((isl,i)=>{const s=(isl.scale||1)*1.02;
+   M.compose(new THREE.Vector3(isl.pos.x,-5*s,isl.pos.z),new THREE.Quaternion(),
+             new THREE.Vector3(s,s,s)); cones.setMatrixAt(i,M);});
+  ISLANDS.forEach((isl,i)=>{
+   const a=Math.atan2(isl.pos.z,isl.pos.x);
+   /* planets hang in the sky: their shaft lands on the sea tether anchor */
+   const end=isl.planet?new THREE.Vector3(isl.pos.x*.88,-4,isl.pos.z*.88)
+                       :new THREE.Vector3(isl.pos.x,-9.5*(isl.scale||1),isl.pos.z);
+   const [sr,sy]=START[isl.ring]||START[2];
+   const start=new THREE.Vector3(Math.cos(a)*sr,sy,Math.sin(a)*sr);
+   const mid=start.clone().add(end).multiplyScalar(.5); mid.y-=13;   /* a catenary sag */
+   const pts=new THREE.QuadraticBezierCurve3(start,mid,end).getPoints(18);
+   const c0=isl.ring===1?GD:(isl.ring===4?CY:EM);
+   for(let k=0;k<pts.length-1;k++){
+    const f=k/(pts.length-1), c=c0.clone().lerp(GD,f*.65).multiplyScalar(.34+.5*Math.sin(f*3.1416));
+    pos.push(pts[k].x,pts[k].y,pts[k].z,pts[k+1].x,pts[k+1].y,pts[k+1].z);
+    colA.push(c.r,c.g,c.b,c.r,c.g,c.b);}
+   shaftCount++;
+   M.compose(end,new THREE.Quaternion(),new THREE.Vector3(1,1,1)); sockets.setMatrixAt(i,M);
+   Q.setFromEuler(E);
+   M.compose(end.clone().add(new THREE.Vector3(0,1.6,0)),Q,new THREE.Vector3(1,1,1));
+   collars.setMatrixAt(i,M);});
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colA,3));
+  const lines=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,
+    transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
+  lines.renderOrder=3; keel.add(lines); keel.add(cones,sockets,collars); }
+
+/* ---------- honest counts, computed from what was actually built ---------- */
+const edgeSet=new Set();
+NODES.forEach(n=>[...(n.i||[]),...(n.o||[])].forEach(m=>{
+ if(byId.has(m))edgeSet.add([n.id,m].sort().join('|'));}));
+const PV_COUNTS={helixNodes:NODES.length,helixEdges:edgeSet.size,islands:ISLANDS.length,
+ keelAssemblies:assemblies.length,driveShafts:shaftCount};
+window.__PV_KEEL__={counts:PV_COUNTS,assemblies,engine:'KEEL-ENGINE-00'};
+{ const el=document.getElementById('counts');
+  if(el)el.textContent=PV_COUNTS.helixNodes+' HELIX NODES \u00B7 '+PV_COUNTS.helixEdges+' EDGES \u00B7 '
+    +PV_COUNTS.islands+' ISLANDS \u00B7 '+PV_COUNTS.keelAssemblies+' KEEL ASSEMBLIES \u00B7 '
+    +PV_COUNTS.driveShafts+' DRIVE SHAFTS'; }
+
+/* ---------- the gold callout, with its leader line ---------- */
+const calloutEl=document.getElementById('keelCallout'), leaderEl=document.getElementById('keelLeader');
+let activeKeel=null;
+function showKeel(asm){
+ activeKeel=asm;
+ if(!asm){calloutEl.style.display='none';leaderEl.style.display='none';return;}
+ calloutEl.innerHTML='<button class="x" aria-label="Close">\u00D7</button>'
+  +'<div class="k">'+asm.id+' \u00B7 KEEL-ENGINE-00</div><h2>'+asm.name+'</h2>'
+  +'<div class="sub2">'+asm.sub+'</div><p>'+asm.desc+'</p>'
+  +'<h3>WHAT IT CONNECTS</h3><div class="conn">'+asm.connects+'</div>'
+  +'<div class="foot">HOVER SEPARATES THE ASSEMBLY \u00B7 IT REASSEMBLES ITSELF</div>';
+ calloutEl.style.display='block'; leaderEl.style.display='block';
+ calloutEl.querySelector('.x').onclick=()=>showKeel(null);
+ stateEl.textContent=asm.id+' \u00B7 '+asm.name.toUpperCase();}
+const _pv=new THREE.Vector3();
+function drawLeader(){
+ if(!activeKeel)return;
+ activeKeel.group.getWorldPosition(_pv); _pv.y+=4; _pv.project(camera);
+ const behind=_pv.z>1;
+ const x=(_pv.x*.5+.5)*innerWidth, y=(-_pv.y*.5+.5)*innerHeight;
+ const r=calloutEl.getBoundingClientRect();
+ const ex=r.left, ey=r.top+r.height*.34, mx=(x+ex)/2;
+ leaderEl.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);
+ leaderEl.innerHTML=behind?'':'<polyline points="'+x+','+y+' '+mx+','+y+' '+mx+','+ey+' '+ex+','+ey
+  +'" fill="none" stroke="#F5C85B" stroke-width="1.6" opacity=".92"/>'
+  +'<circle cx="'+x+'" cy="'+y+'" r="6" fill="none" stroke="#F5C85B" stroke-width="1.8"/>'
+  +'<circle cx="'+x+'" cy="'+y+'" r="2.2" fill="#17e8a8"/>'
+  +'<circle cx="'+ex+'" cy="'+ey+'" r="3.4" fill="#F5C85B"/>';}
+
+/* ---------- flip 180 degrees: top ocean <-> bottom matrix engine ---------- */
+const TOP_VIEW={p:[54,94,316],t:[0,30,-10]};
+const KEEL_VIEW={p:[130,-150,264],t:[4,-36,0]};
+let keelMode=false;
+const flipBtn=document.getElementById('flip');
+function setFlipLabel(){
+ flipBtn.textContent=keelMode?'\u2191 RETURN TO TOP \u00B7 ISLAND-00 & THE 154 ISLANDS'
+                             :'\u2193 FLIP 180\u00B0 TO BOTTOM MATRIX ENGINE KEEL';
+ document.body.classList.toggle('keel',keelMode);}
+function goKeel(on,instant){
+ keelMode=!!on; setFlipLabel(); controls.autoRotate=false; touched=true;
+ const v=keelMode?KEEL_VIEW:TOP_VIEW;
+ if(!keelMode)showKeel(null);
+ stateEl.textContent=keelMode?'KEEL-ENGINE-00 \u00B7 IDLE_RESTING':'IDLE_RESTING';
+ if(instant){camera.position.set(...v.p);controls.target.set(...v.t);controls.update();return;}
+ flight={t0:performance.now(),dur:2600,flip:true,fromP:camera.position.clone(),
+   fromT:controls.target.clone(),toP:new THREE.Vector3(...v.p),toT:new THREE.Vector3(...v.t)};}
+flipBtn.onclick=()=>goKeel(!keelMode);
+setFlipLabel();
+
+/* per-frame: idle gears, separation / reassembly, leader line */
+function keelTick(t,dt){
+ keelSpinners.forEach(s=>{s.o.rotation.y=s.phase+t*s.speed;});
+ if(tourbillon.userData.gem)tourbillon.userData.gem.rotation.y=-t*.7;
+ keelHeart.intensity=6500+Math.sin(t*1.1)*700;      /* same breath as the helix heart */
+ assemblies.forEach(asm=>{
+  const want=asm===activeKeel?1:0;
+  asm.explode+=(want-asm.explode)*Math.min(1,dt*4.2);
+  if(Math.abs(want-asm.explode)<.001)asm.explode=want;
+  const e=asm.explode*asm.explode*(3-2*asm.explode);
+  asm.parts.forEach(p=>p.o.position.copy(p.base).addScaledVector(p.dir,e));
+  asm.gem.rotation.y=t*.8+asm.angle; asm.cage.rotation.z=t*.5;});
+ drawLeader();}
+
+/* ?keel=1 starts flipped under the ocean; &callout=KEEL-01 opens that assembly.
+   ?still=1 holds the camera still (screenshots, kiosks). */
+{ const q=new URLSearchParams(location.search);
+  if(q.get('still')){controls.autoRotate=false;touched=true;}
+  if(q.get('keel')){ goKeel(true,true);
+    const want=(q.get('callout')||'').toUpperCase();
+    const asm=assemblies.find(a=>a.id===want);
+    if(asm){showKeel(asm); asm.explode=1;} } }
+
 /* ---------- entering a world ---------- */
 const worldEl=document.getElementById('world'),frame=document.getElementById('wframe'),
       wload=document.getElementById('wload');
@@ -747,7 +1258,7 @@ document.getElementById('back').onclick=()=>{
  worldEl.style.display='none'; frame.src='about:blank'; current=null;
  try{ P()&&P().setWorld&&P().setWorld('ISLAND-00'); }catch(e){} refreshPresence(); };
 addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(current)document.getElementById('back').click();
-  else {panel.style.display='none';showFilaments(null);} }});
+  else {panel.style.display='none';showFilaments(null);showKeel(null);} }});
 
 /* ---------- picking & tooltip ---------- */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=document.getElementById('tip');
@@ -759,8 +1270,11 @@ canvas.addEventListener('pointermove',e=>{
  const o=cast(e); hovered=o;
  if(!o){tip.style.opacity='0';canvas.style.cursor='grab';return;}
  canvas.style.cursor='pointer';
- const isl=o.userData.island,node=o.userData.node;
- tip.innerHTML=isl?`<div class="id">${isl.id} · ${isl.family.toUpperCase()}</div>
+ const isl=o.userData.island,node=o.userData.node,asm=o.userData.keel;
+ if(asm&&asm!==activeKeel)showKeel(asm);
+ tip.innerHTML=asm?`<div class="id">${asm.id} · KEEL-ENGINE-00</div>
+   <div class="nm">${asm.name}</div><div class="go">${asm.sub.toUpperCase()}</div>`
+  :isl?`<div class="id">${isl.id} · ${isl.family.toUpperCase()}</div>
    <div class="nm">${isl.name}</div><div class="go">CLICK TO ENTER →</div>`
   :`<div class="id">${KIND[node.s]}</div><div class="nm">${node.n}</div>
     <div class="go">CLICK · WHAT CONNECTS TO WHAT</div>`;
@@ -771,7 +1285,8 @@ canvas.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY]);
 canvas.addEventListener('pointerup',e=>{
  if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;
  const o=cast(e); if(!o)return;
- if(o.userData.node)openNode(o.userData.node);
+ if(o.userData.keel)showKeel(o.userData.keel);
+ else if(o.userData.node)openNode(o.userData.node);
  else if(o.userData.island)enterIsland(o.userData.island);});
 
 /* ---------- camera flights ---------- */
@@ -782,6 +1297,7 @@ const VIEWS={all:[[54,94,316],[0,30,-10]],helix:[[64,74,104],[0,62,0]],
 document.querySelectorAll('[data-fly]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); b.classList.add('on');
  const [p,t]=VIEWS[b.dataset.fly]; controls.autoRotate=false; touched=true;
+ keelMode=false; setFlipLabel(); showKeel(null);
  flight={t0:performance.now(),fromP:camera.position.clone(),fromT:controls.target.clone(),
    toP:new THREE.Vector3(...p),toT:new THREE.Vector3(...t)};});
 
@@ -811,13 +1327,17 @@ function animate(){
    if(e>3.6){wave=null;helix.scale.set(1,1,1);pulseSprite.material.opacity=0;stateEl.textContent='IDLE_RESTING';}
  }
  if(flight){
-   const k=Math.min(1,(now-flight.t0)/1900),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+   const k=Math.min(1,(now-flight.t0)/(flight.dur||1900)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
    camera.position.lerpVectors(flight.fromP,flight.toP,e);
    controls.target.lerpVectors(flight.fromT,flight.toT,e);
+   if(flight.flip){ /* swing wide around the rim of the sea, never through the islands */
+     const h=Math.hypot(camera.position.x,camera.position.z)||1, push=Math.sin(e*Math.PI)*230;
+     camera.position.x+=camera.position.x/h*push; camera.position.z+=camera.position.z/h*push; }
    if(k>=1)flight=null;
  }
+ keelTick(t,dt);
  const dist=camera.position.distanceTo(controls.target);
- labelSprites.forEach(l=>l.visible=dist<250);
+ labelSprites.forEach(l=>l.visible=dist<250&&!keelMode);
  controls.update();
  renderer.render(scene,camera);
  frames++; fpsN++;
@@ -827,7 +1347,7 @@ function animate(){
    if(now-born>4000&&frames>150)fpsEl.textContent=Math.round(fpsN*1000/(now-fpsT))+' FPS · LIVE';
    fpsT=now; fpsN=0; }
 }
-window.__PV__={ISLANDS,NODES,enterIsland,openNode,arrivalWave};
+window.__PV__={ISLANDS,NODES,enterIsland,openNode,arrivalWave,goKeel,showKeel,assemblies,counts:PV_COUNTS,camera,controls};
 animate();
 </script>
 </body>
