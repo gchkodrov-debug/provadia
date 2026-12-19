@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA v58.0.0 REV 4 — GW-01 5,500-Mile Walkable 3D Great Wall & Silk-Road Cities</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    html,body{margin:0;padding:0;background:#040812;color:#eef6ff;font-family:Segoe UI,system-ui,sans-serif;overflow-x:hidden;}
+    .v58-hdr{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;background:rgba(7,11,20,0.92);border-bottom:1px solid rgba(245,200,91,0.45);backdrop-filter:blur(12px);}
+    .v58-key{height:36px;padding:0 12px;border-radius:8px;border:1px solid #f5c85b;background:#070b14;color:#f5c85b;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;}
+    .v58-key:hover{border-color:#00e5ff;color:#ffffff;}
+  </style></head>
+<body>
+  <header class="v58-hdr">
+    <div>
+      <div style="font-size:10px;color:#5ceab8;font-weight:800;">CITIZEN PASSPORT · 8,851.8 KM MING / 21,196.18 KM ALL-DYNASTY · ESA/DLR COPERNICUS DEM GLO-30 ATTRIBUTION</div>
+      <h1 style="margin:2px 0 0;font-size:18px;color:#f5c85b;">GW-01 — THE 5,500-MILE WALKABLE 3D GREAT WALL &amp; SILK-ROAD VALLEY CITIES</h1>
+    </div>
+    <nav style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a class="v58-key" href="/?stay=city&enter=1">CITY HUB</a>
+      <a class="v58-key" href="/earth_cities/">177 EARTH CITIES</a>
+      <a class="v58-key" href="/planets/wp01_wp07_wonders.html?wonder=WP-04">WP-04 PHAROS/WALL</a>
+    </nav>
+  </header>
+  <main style="padding:20px;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+    <div style="padding:16px;border-radius:14px;background:#070b14;border:1px solid rgba(245,200,91,0.45);display:flex;flex-direction:column;gap:10px;">
+      <div id="gwEraReadout" style="font-size:14px;font-weight:900;color:#00e5ff;">FRAME 001/240 • WARRING STATES & QIN-HAN (~220 BCE)</div>
+      <input id="gwDynastySlider" type="range" min="1" max="240" value="220" aria-label="240-Frame Great Wall Dynasty Time-Dial" />
+      <pre id="gwDetails" style="margin:0;padding:12px;border-radius:8px;background:#040812;color:#cfe7ff;font-size:12px;white-space:pre-wrap;"></pre>
+    </div>
+  </main>
+  <script type="module">
+    import { computeGreatWallDynastyFrame } from '/src/earth_177_twin_cities_v58.mjs';
+    const sl = document.getElementById('gwDynastySlider');
+    const era = document.getElementById('gwEraReadout');
+    const det = document.getElementById('gwDetails');
+    function sync() {
+      const info = computeGreatWallDynastyFrame(Number(sl.value || 220));
+      era.textContent = 'FRAME ' + String(info.frame).padStart(3, '0') + '/240 • ' + info.era;
+      det.textContent = JSON.stringify({ ...info, corridorStops: ['Shanhaiguan (Old Dragons Head)', 'Jiankou', 'Mutianyu', 'Jinshanling', 'Gubeikou', 'Datong', 'Jiayuguan Fortress'], wa26Settlement: 'Regime B Coin / Chain 777111 Only ($0 free citizen tour)' }, null, 2);
+    }
+    sl.oninput = sync;
+    sync();
+  </script>
+</body>
+</html>

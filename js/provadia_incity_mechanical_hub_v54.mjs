@@ -69,11 +69,11 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
 
   let catalog = null;
   try {
-    const res = await fetch('/config/provadia_catalog_v54.json', { cache: 'no-cache' });
-    catalog = await res.json();
+    const res = await fetch('/config/provadia_catalog_v58.json', { cache: 'no-cache' });
+    catalog = res.ok ? await res.json() : await fetch('/config/provadia_catalog_v54.json', { cache: 'no-cache' }).then((r) => r.json());
   } catch (err) {
     console.warn('[v54-hub] Failed to fetch catalog JSON, using minimal fallback:', err);
-    catalog = { worlds: [], imperialIslands: [], orbitalUnits: [], socialChannels10: [], superSuites: [], standaloneSoftwares: [], onejobkitsPdfs: [] };
+    catalog = { worlds: [], imperialIslands: [], orbitalUnits: [], ancientMachineIslands: [], celestialPlanets: [], wonderPlanets: [], earthCorridors: [], socialChannels10: [], superSuites: [], standaloneSoftwares: [], onejobkitsPdfs: [] };
   }
 
   let matrix = null;
@@ -174,21 +174,26 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
           <button type="button" class="is-active" data-light="GOLDEN">GOLDEN</button>
           <button type="button" data-light="NIGHT">NIGHT</button>
         </div>
-        <button type="button" class="v54-crown-btn" id="v54-open-sw97-btn">97 LIVING SOFTWARES</button>
-        <a class="v54-crown-btn" href="/living_book.html">LIVING BOOK (101 STORIES)</a>
+        <button type="button" class="v54-crown-btn" id="v54-open-sw97-btn">136 LIVING SOFTWARES</button>
+        <a class="v54-crown-btn" href="/planets/cp10_live_observatory.html">CP-10 OBSERVATORY</a>
+        <a class="v54-crown-btn" href="/earth_cities/">177 EARTH CITIES</a>
+        <a class="v54-crown-btn" href="/living_book.html">LIVING BOOK (101)</a>
         <a class="v54-crown-btn" href="/blockchain.html">CHAIN 777111</a>
         <a class="v54-crown-btn" href="/passport.html">CITIZEN PASSPORT</a>
         <button type="button" class="v54-crown-btn" id="v54-mute-btn" data-solnik-mute="1">🔊 VOICE ON</button>
       </nav>
 
       <aside class="v54-left-rack" aria-label="Civilization Directory Rack">
-        <div class="v54-rack-tabs">
+        <div class="v54-rack-tabs" style="flex-wrap:wrap;gap:4px;">
           <button type="button" class="v54-rack-tab is-active" data-dir-tab="worlds">29 WORLDS</button>
           <button type="button" class="v54-rack-tab" data-dir-tab="islands">30 ISLANDS</button>
+          <button type="button" class="v54-rack-tab" data-dir-tab="machines">7 MACHINES</button>
+          <button type="button" class="v54-rack-tab" data-dir-tab="planets">18 PLANETS</button>
+          <button type="button" class="v54-rack-tab" data-dir-tab="earth">177 EARTH / ZOO</button>
           <button type="button" class="v54-rack-tab" data-dir-tab="orbit">94 ORBIT</button>
         </div>
         <div class="v54-rack-search">
-          <input type="search" id="v54-dir-search" placeholder="Search 29 Worlds (175 rooms), 30 Islands, 94 Orbit..." aria-label="Filter Civilization Directory"/>
+          <input type="search" id="v54-dir-search" placeholder="Search 29 Worlds, 30 IA, AM-01..07, CP-01..11, 177 Earth, 108 Zoo..." aria-label="Filter Civilization Directory"/>
         </div>
         <div class="v54-rack-list" id="v54-dir-list"></div>
       </aside>
@@ -198,19 +203,19 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
       <footer class="v54-bottom-keybar" role="navigation" aria-label="Six Quick Action Keys">
         <a class="v54-keybar-btn" href="/my_home.html">MY HOME (WA13)</a>
         <a class="v54-keybar-btn" href="/mint.html">LIVING MINT ($245/$196)</a>
-        <button type="button" class="v54-keybar-btn" id="v54-keybar-sw-btn">97 SOFTWARES</button>
-        <a class="v54-keybar-btn" href="/living_book.html">LIVING BOOK</a>
-        <a class="v54-keybar-btn" href="/karpathy_self_healer_v54.html">KARPATHY HEALER</a>
+        <button type="button" class="v54-keybar-btn" id="v54-keybar-sw-btn">136 SOFTWARES</button>
+        <a class="v54-keybar-btn" href="/walkin_estates/">3-MODE CASTLES</a>
+        <a class="v54-keybar-btn" href="/sanctuaries/">108 SANCTUARIES</a>
         <a class="v54-keybar-btn" href="/support_panel.html">CUSTOMER SUPPORT</a>
       </footer>
     </div>
 
-    <div class="v54-modal-backdrop" id="v54-sw97-modal" role="dialog" aria-modal="true" aria-label="97 Living Softwares Showroom">
+    <div class="v54-modal-backdrop" id="v54-sw97-modal" role="dialog" aria-modal="true" aria-label="136 Living Softwares Showroom">
       <div class="v54-modal-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(212,175,55,0.35);padding-bottom:12px;margin-bottom:14px;">
           <div>
-            <div class="v54-insp-kicker">PERPETUAL ONE-TIME LICENSE • ZERO HOUSE AI BURN • -20% PROVADIA COIN & CHAIN 777111</div>
-            <h2 style="margin:4px 0 0;font-family:var(--v54-font-serif);color:#f6d878;font-size:20px;">97 LIVING SOFTWARES CATALOG (3x 20-IN-1 + 27 STANDALONE + 10 PDFS)</h2>
+            <div class="v54-insp-kicker">PERPETUAL ONE-TIME LICENSE • ZERO HOUSE AI BURN • -10% COIN & CHAIN 777111 (-20% ON WA03 MINT)</div>
+            <h2 style="margin:4px 0 0;font-family:var(--v54-font-serif);color:#f6d878;font-size:20px;">136 LIVING SOFTWARES CATALOG (5x 20-IN-1 = 100 BLADES + 26 STANDALONE + 10 PDFS)</h2>
           </div>
           <button type="button" class="v4-btn" id="v54-close-sw97-btn">CLOSE</button>
         </div>
@@ -234,7 +239,7 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
   function updateWings() {
     wingLeft.textContent = `PROVADIA • ${state.activeCityLabel}`;
     if (state.hubState === 'expanded') {
-      wingRight.textContent = 'COMMAND DECK • 29 WORLDS / 30 ISLANDS / 94 ORBIT';
+      wingRight.textContent = 'COMMAND DECK • 29 WORLDS / 30 IA / 7 AM / 18 PLANETS / 177 EARTH';
       irisLabel.textContent = 'DEACTIVATE — HIDE ALL';
       irisBtn.setAttribute('aria-expanded', 'true');
     } else {
@@ -276,6 +281,39 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
           <span class="v54-dir-meta">$${isl.coinContractUsdEquiv} Coin</span>
         </button>`;
       }).join('');
+    } else if (state.dirTab === 'machines') {
+      const items = (catalog.ancientMachineIslands || []).filter((m) =>
+        !q || `${m.id} ${m.name} ${m.engine}`.toLowerCase().includes(q)
+      );
+      html = items.map((m) => `<a class="v54-dir-item" href="${escapeHtml(m.route)}" style="text-decoration:none;">
+        <div>
+          <div class="v54-dir-code">${escapeHtml(m.id)} • $0.00 LIVING MACHINE</div>
+          <div class="v54-dir-name">${escapeHtml(m.name)}</div>
+        </div>
+        <span class="v54-dir-meta">WALK IN →</span>
+      </a>`).join('');
+    } else if (state.dirTab === 'planets') {
+      const items = [...(catalog.celestialPlanets || []), ...(catalog.wonderPlanets || [])].filter((p) =>
+        !q || `${p.id} ${p.name} ${p.machineRole || p.ancient || ''}`.toLowerCase().includes(q)
+      );
+      html = items.map((p) => `<a class="v54-dir-item" href="${escapeHtml(p.route)}" style="text-decoration:none;">
+        <div>
+          <div class="v54-dir-code">${escapeHtml(p.id)} • 24/7 FREE · 1/1 REGIME B</div>
+          <div class="v54-dir-name">${escapeHtml(p.name)}</div>
+        </div>
+        <span class="v54-dir-meta">$${Number(p.usdEquiv || 29500).toLocaleString()} →</span>
+      </a>`).join('');
+    } else if (state.dirTab === 'earth') {
+      const items = (catalog.earthCorridors || []).filter((c) =>
+        !q || `${c.id} ${c.name}`.toLowerCase().includes(q)
+      );
+      html = items.map((c) => `<a class="v54-dir-item" href="${escapeHtml(c.route)}" style="text-decoration:none;">
+        <div>
+          <div class="v54-dir-code">${escapeHtml(c.id)} • TIER A $0 FOREVER</div>
+          <div class="v54-dir-name">${escapeHtml(c.name)}</div>
+        </div>
+        <span class="v54-dir-meta">PORTAL →</span>
+      </a>`).join('');
     } else {
       const items = (catalog.orbitalUnits || []).filter((u) =>
         !q || `${u.unitId} ${u.title} ${u.category}`.toLowerCase().includes(q)
@@ -404,7 +442,7 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
         ${suites.map((s) => `<div class="v4-card">
           <div style="color:#38bdf8;font-weight:800;">${escapeHtml(s.ages)}</div>
           <div style="color:#f6d878;font-weight:800;font-size:13px;">${escapeHtml(s.name)}</div>
-          <div>USD $${s.usd} • PROVADIA Coin (-20%) $${s.coin}</div>
+          <div>USD $${s.usd} • PROVADIA Coin (-10%) $${s.coin}</div>
           <a class="v4-btn v4-btn-primary" style="margin-top:6px;" href="/suites/?suite=${encodeURIComponent(s.id)}&blade=1">OPEN 20 BLADES →</a>
         </div>`).join('')}
       </div>
@@ -491,6 +529,14 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
   dirSearch.addEventListener('input', () => {
     state.search = dirSearch.value;
     renderDirectory();
+  });
+
+  insp.addEventListener('click', (ev) => {
+    const tp = ev.target.closest('[data-teleport-url]');
+    if (tp) {
+      const dest = tp.getAttribute('data-teleport-url');
+      if (dest) window.location.href = dest;
+    }
   });
 
   dirList.addEventListener('click', (ev) => {

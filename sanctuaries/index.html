@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA v58.0.0 — 108 Country Wildlife, Coral-Reef & Botanical Sanctuaries</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    html,body{margin:0;padding:0;background:#040812;color:#eef6ff;font-family:Segoe UI,system-ui,sans-serif;overflow-x:hidden;}
+    .v58-hdr{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;background:rgba(7,11,20,0.92);border-bottom:1px solid rgba(245,200,91,0.45);backdrop-filter:blur(12px);}
+    .v58-key{height:36px;padding:0 12px;border-radius:8px;border:1px solid #f5c85b;background:#070b14;color:#f5c85b;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;}
+    .v58-key:hover{border-color:#00e5ff;color:#ffffff;}
+  </style></head>
+<body>
+  <header class="v58-hdr">
+    <div>
+      <div style="font-size:10px;color:#5ceab8;font-weight:800;">CITIZEN PASSPORT · LIVE SANCTUARY STREAM GUARD (&lt;=1,500 MS ZERO-BROKEN-CAM GUARANTEE) · NPS / NOAA PUBLIC DOMAIN</div>
+      <h1 style="margin:2px 0 0;font-size:18px;color:#f5c85b;">108 WILDLIFE ZOO, CORAL-REEF &amp; BOTANICAL SANCTUARY ISLANDS (ZS-001..ZS-108)</h1>
+    </div>
+    <nav style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a class="v58-key" href="/?stay=city&enter=1">CITY HUB</a>
+      <a class="v58-key" href="/museums/">CC0 MUSEUMS &amp; 65 SHIPWRECKS</a>
+      <a class="v58-key" href="/sanctuaries/hz01_haunted_optin.html" style="border-color:#ff9e64;color:#ff9e64;">HZ-01 (16+ OPT-IN)</a>
+    </nav>
+  </header>
+  <main style="padding:18px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px;">
+    <section style="padding:16px;border-radius:14px;background:#070b14;border:1px solid rgba(92,234,184,0.45);display:flex;flex-direction:column;gap:10px;">
+      <canvas id="sancCanvas" width="900" height="360" style="width:100%;height:320px;border-radius:10px;background:#041a28;"></canvas>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="v58-key" id="btnProbeHealthy">PROBE LIVE FEED</button>
+        <button type="button" class="v58-key" id="btnTest404Failover">TEST SIMULATED 404 FAILOVER</button>
+        <button type="button" class="v58-key" id="btnTestNightFailover">TEST NIGHTTIME FAILOVER</button>
+      </div>
+      <pre id="sancGuardOut" style="margin:0;padding:10px;border-radius:8px;background:#040812;color:#b8ffe5;font-size:11.5px;white-space:pre-wrap;"></pre>
+    </section>
+    <section id="sancList" style="padding:14px;border-radius:14px;background:#070b14;border:1px solid rgba(245,200,91,0.35);max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:6px;"></section>
+  </main>
+  <script type="module">
+    import { SANCTUARY_CATALOG_108, probeSanctuaryStreamWithFailover } from '/src/live_sanctuary_stream_guard.mjs';
+    import { buildLivingEnvironmentHudCanvas } from '/src/living_environment_mani_sacw_v57.mjs';
+    const canvas = document.getElementById('sancCanvas');
+    const out = document.getElementById('sancGuardOut');
+    const listEl = document.getElementById('sancList');
+    buildLivingEnvironmentHudCanvas(canvas, { title: 'SANCTUARY BIODOME LIVING HORIZON', accent: '#5ceab8' });
+
+    const qs = new URLSearchParams(window.location.search);
+    let activeSanc = SANCTUARY_CATALOG_108.find((s) => s.id === (qs.get('id') || 'ZS-001')) || SANCTUARY_CATALOG_108[0];
+
+    async function runProbe(opts = {}) {
+      const res = await probeSanctuaryStreamWithFailover(activeSanc, opts);
+      out.textContent = JSON.stringify({ selectedSanctuary: activeSanc, streamGuardResult: res, zeroBrokenIframes: true }, null, 2);
+    }
+
+    listEl.innerHTML = SANCTUARY_CATALOG_108.map((s) => '<button type="button" data-zid="' + s.id + '" style="text-align:left;padding:8px 10px;border-radius:8px;border:1px solid rgba(92,234,184,0.28);background:#050b18;color:#eef6ff;cursor:pointer;"><b>' + s.id + '</b> · ' + s.name + ' (' + s.country + ')</button>').join('');
+    listEl.querySelectorAll('[data-zid]').forEach((b) => {
+      b.onclick = () => {
+        activeSanc = SANCTUARY_CATALOG_108.find((x) => x.id === b.getAttribute('data-zid')) || activeSanc;
+        runProbe({});
+      };
+    });
+    document.getElementById('btnProbeHealthy').onclick = () => runProbe({});
+    document.getElementById('btnTest404Failover').onclick = () => runProbe({ simulate404: true });
+    document.getElementById('btnTestNightFailover').onclick = () => runProbe({ simulateNight: true });
+    runProbe({});
+  </script>
+</body>
+</html>

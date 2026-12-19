@@ -8,7 +8,7 @@
 
 import { i18nFx } from './engine/i18n_fx_engine.mjs';
 import { mountEvolution20BladeDock } from './engine/evolution_20blade_hologram_dock.mjs';
-import { SUPER_SUITES_4, EXTRA_TRILOGY_SKUS, getSuiteById, resolveSuiteByQuery } from './trilogy_registry_v49.mjs';
+import { SUPER_SUITES_5, EXTRA_TRILOGY_SKUS, getSuiteById, resolveSuiteByQuery } from './trilogy_registry_v49.mjs';
 import { CERTIFIED_LIVING_SOFTWARES_25, ONEJOBKITS_10_LIVING_PDFS } from '../../js/provadia_v48_living_catalog.mjs';
 import { openCheckout4RailV49Modal } from '../../js/provadia_checkout_4rail_v49.mjs';
 
@@ -31,7 +31,7 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'web3
   const titleSide = document.createElement('div');
   const syncTitle = () => {
     titleSide.innerHTML = `
-      <div style="font-size:10px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">PROVADIA v55.0.0 // 116 LIVING SOFTWARES (80 SUITE BLADES + 36 WORLD FLAGSHIPS)</div>
+      <div style="font-size:10px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">PROVADIA v58.0.0 // 136 LIVING SOFTWARES (100 SUITE BLADES + 36 WORLD FLAGSHIPS)</div>
       <h1 style="margin:2px 0 0;font-size:18px;font-weight:900;color:#f5c85b;">${i18nFx.t('crownTitle')}</h1>
     `;
   };
@@ -45,7 +45,7 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'web3
   tabsRow.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;align-items:center;';
 
   const tabBtns = new Map();
-  SUPER_SUITES_4.forEach((s) => {
+  SUPER_SUITES_5.forEach((s) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('data-gen-tab', s.id);
@@ -82,7 +82,7 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'web3
   dockHost.id = 'v49-crown-dock-host';
 
   function syncTabs() {
-    for (const s of SUPER_SUITES_4) {
+    for (const s of SUPER_SUITES_5) {
       const b = tabBtns.get(s.id);
       const act = s.id === activeSuiteId;
       b.style.borderColor = act ? '#00e5ff' : 'rgba(245,200,76,0.52)';
@@ -193,9 +193,11 @@ export function renderCrownShowcaseContent(containerEl, { initialSuiteId = 'web3
     selectSuite,
     openBlade: (bladeId) => {
       const up = String(bladeId || '').toUpperCase();
-      const targetSuite = up.startsWith('W3-')
-        ? 'web3_sovereign_20in1'
-        : (up.startsWith('HY-') ? 'hypernova_youth_20in1' : (up.startsWith('AP-') ? 'apex_creator_20in1' : 'sovereign_empire_20in1'));
+      const targetSuite = up.startsWith('SP-')
+        ? 'spatial_empire_20in1'
+        : (up.startsWith('W3-')
+          ? 'web3_sovereign_20in1'
+          : (up.startsWith('HY-') ? 'hypernova_youth_20in1' : (up.startsWith('AP-') ? 'apex_creator_20in1' : 'sovereign_empire_20in1')));
       if (targetSuite !== activeSuiteId) selectSuite(targetSuite);
       return dockController?.openBladeWorkstation(up);
     },

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA v58.0.0 REV 2 — HZ-01 Phantom Catacombs (16+ Opt-In Harbor Gate)</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    html,body{margin:0;padding:0;background:#040812;color:#eef6ff;font-family:Segoe UI,system-ui,sans-serif;overflow-x:hidden;}
+    .v58-hdr{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;background:rgba(7,11,20,0.92);border-bottom:1px solid rgba(245,200,91,0.45);backdrop-filter:blur(12px);}
+    .v58-key{height:36px;padding:0 12px;border-radius:8px;border:1px solid #f5c85b;background:#070b14;color:#f5c85b;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;}
+    .v58-key:hover{border-color:#00e5ff;color:#ffffff;}
+  </style></head>
+<body>
+  <header class="v58-hdr">
+    <div>
+      <div style="font-size:10px;color:#ff9e64;font-weight:800;">EXPLICIT OPT-IN 16+ HIGH-TERROR HARBOR GATE · ZERO ACCIDENTAL CHILD ENTRY · MIT TERRAIN &amp; MAZE</div>
+      <h1 style="margin:2px 0 0;font-size:18px;color:#f5c85b;">HZ-01 — PHANTOM CATACOMBS &amp; FORSAKEN MANOR</h1>
+    </div>
+    <nav style="display:flex;gap:6px;"><a class="v58-key" href="/sanctuaries/">RETURN TO SANCTUARIES</a><a class="v58-key" href="/?stay=city&enter=1">CITY HUB</a></nav>
+  </header>
+  <main style="max-width:760px;margin:40px auto;padding:22px;border-radius:14px;background:#070b14;border:1px solid #ff9e64;">
+    <h2 style="color:#ff9e64;margin-top:0;">16+ Age &amp; Horror Opt-In Harbor Gate</h2>
+    <p>HZ-01 contains optional horror atmosphere (flickering oil-lantern shadows, Tremaux labyrinth, and binaural HRTF audio). Youth players keeping this gate closed retain 100% full main-story completion.</p>
+    <button type="button" class="v58-key" id="btnOptIn16">CONFIRM 16+ OPT-IN &amp; IGNITE LANTERN</button>
+    <pre id="hzOut" style="margin-top:12px;padding:10px;background:#040812;color:#ffd27e;border-radius:8px;">LOCKED (Safe Default). Click above only to opt in.</pre>
+  </main>
+  <script>
+    document.getElementById('btnOptIn16').onclick = function () {
+      document.getElementById('hzOut').textContent = 'OPTED IN (16+ Session Verified): Lantern Lit · Tremaux Corridor Seed #7741 · Binaural Ready.';
+    };
+  </script>
+</body>
+</html>

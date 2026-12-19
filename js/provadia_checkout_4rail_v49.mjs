@@ -143,8 +143,11 @@ export function evaluateV49Checkout({
   }
 
   const isDiscountRail = cleanRail === 'provadia_coin' || cleanRail === 'chain_777111_contracts';
-  const discountPct = isDiscountRail ? COIN_DISCOUNT_PCT_V49 : 0;
-  const netUsd = isDiscountRail ? Number((baseUsd * COIN_MULTIPLIER_V49).toFixed(2)) : baseUsd;
+  const hasWa03MintOnly = list.length === 1 && /living_mint|wa03/i.test(String(list[0]?.id || list[0]?.code || ''));
+  const discPct = !isPureSoftware ? 0 : (hasWa03MintOnly ? 20 : COIN_DISCOUNT_PCT_V49);
+  const mult = !isPureSoftware ? 1.0 : (hasWa03MintOnly ? 0.80 : COIN_MULTIPLIER_V49);
+  const discountPct = isDiscountRail ? discPct : 0;
+  const netUsd = isDiscountRail ? Number((baseUsd * mult).toFixed(2)) : baseUsd;
   const savingsUsd = Number((baseUsd - netUsd).toFixed(2));
 
   const resolvedAffId = affiliateId || captureAffiliateRefFromUrl();
@@ -213,7 +216,10 @@ export function openCheckout4RailV49Modal(item, opts = {}) {
   const cat = normalizeV49Category(item);
   const isPureSw = cat === 'software' || cat === 'onejobkits_pdf';
   const baseUsd = Number(item?.usd ?? item?.usdPrice ?? item?.baseUsdPrice ?? 99);
-  const coinUsd = Number((baseUsd * COIN_MULTIPLIER_V49).toFixed(2));
+  const isWa03 = isPureSw && /living_mint|wa03/i.test(String(item?.id || item?.code || ''));
+  const discPct = !isPureSw ? 0 : (isWa03 ? 20 : COIN_DISCOUNT_PCT_V49);
+  const mult = !isPureSw ? 1.0 : (isWa03 ? 0.80 : COIN_MULTIPLIER_V49);
+  const coinUsd = Number((baseUsd * mult).toFixed(2));
   const activeRef = opts.affiliateId || captureAffiliateRefFromUrl();
 
   modalRootV49.innerHTML = `
@@ -240,11 +246,11 @@ export function openCheckout4RailV49Modal(item, opts = {}) {
           </button>
         ` : ''}
         <button type="button" class="p49-rail coin" data-rail-v49="provadia_coin">
-          <div style="font-size:11px;font-weight:800;color:#f5c85b;">${isPureSw ? 'Rail 3' : 'Rail 1'} · PROVADIA Coin (-10% OFF)</div>
+          <div style="font-size:11px;font-weight:800;color:#f5c85b;">${isPureSw ? 'Rail 3' : 'Rail 1'} · PROVADIA Coin ${discPct > 0 ? `(-${discPct}% OFF)` : '(Equiv Reference)'}</div>
           <div style="font-size:13px;font-weight:900;color:#5ceab8;">${i18nFx.formatCurrency(coinUsd)} ($${coinUsd.toFixed(2)} USD)</div>
         </button>
         <button type="button" class="p49-rail contract" data-rail-v49="chain_777111_contracts">
-          <div style="font-size:11px;font-weight:800;color:#5ceab8;">${isPureSw ? 'Rail 4' : 'Rail 2'} · Chain 777111 22-Contracts (-10% OFF)</div>
+          <div style="font-size:11px;font-weight:800;color:#5ceab8;">${isPureSw ? 'Rail 4' : 'Rail 2'} · Chain 777111 22-Contracts ${discPct > 0 ? `(-${discPct}% OFF)` : '(Equiv Reference)'}</div>
           <div style="font-size:13px;font-weight:900;color:#00e5ff;">${i18nFx.formatCurrency(coinUsd)} ($${coinUsd.toFixed(2)} USD)</div>
         </button>
       </div>

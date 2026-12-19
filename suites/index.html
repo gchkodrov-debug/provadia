@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROVADIA v55.0.0 — 116 Living Softwares & 4x 20-in-1 Horological Quartet</title>
+  <title>PROVADIA v58.0.0 — 136 Living Softwares & 5x 20-in-1 Horological Pantheon</title>
   <script src="/provadia_site_config.js"></script>
   <script src="/provadia_api_bridge.js"></script>
   <script src="/provadia_signin_gate_v12.js"></script>
@@ -22,7 +22,7 @@
 <body style="margin:0;background:#050505;color:#eef6ff;min-height:100vh;">
   <div style="width:100%;padding:8px 18px;box-sizing:border-box;background:#050505;border-bottom:1px solid rgba(245,200,76,0.22);">
     <header class="v4-topbar" style="margin:0;background:#050505;border-color:rgba(245,200,76,0.38);">
-      <div class="v4-brand-title" id="suites-v54-deeplink-banner">PROVADIA v55.0.0 • 116 LIVING SOFTWARES (80 SUITE BLADES + 36 WORLD FLAGSHIPS)</div>
+      <div class="v4-brand-title" id="suites-v54-deeplink-banner">PROVADIA v58.0.0 • 136 LIVING SOFTWARES (100 SUITE BLADES + 36 WORLD FLAGSHIPS)</div>
       <div class="v4-top-actions">
         <a class="v4-btn v4-btn-primary" href="/?stay=city&enter=1">BACK TO 3D CITY</a>
         <a class="v4-btn" href="/book/">LIVING BOOK (101)</a>
@@ -44,14 +44,16 @@
 
     const rawBlade = (qs.get('blade') || '').trim();
     if (rawBlade) {
-      const prefix = initialSuiteId.startsWith('web3')
-        ? 'W3'
-        : (initialSuiteId.startsWith('sovereign') ? 'SE' : (initialSuiteId.startsWith('apex') ? 'AP' : 'HY'));
+      const prefix = initialSuiteId.startsWith('spatial')
+        ? 'SP'
+        : (initialSuiteId.startsWith('web3')
+          ? 'W3'
+          : (initialSuiteId.startsWith('sovereign') ? 'SE' : (initialSuiteId.startsWith('apex') ? 'AP' : 'HY')));
       const bladeCode = /^\d+$/.test(rawBlade) ? (prefix + '-' + rawBlade.padStart(2, '0')) : rawBlade.toUpperCase();
       setTimeout(() => {
         try { crown.openBlade(bladeCode); } catch (_) {}
         const bEl = document.getElementById('suites-v54-deeplink-banner');
-        if (bEl) bEl.textContent = 'PROVADIA v55.0.0 • DEEP-LINKED BLADE: ' + bladeCode + ' (' + initialSuiteId.toUpperCase() + ')';
+        if (bEl) bEl.textContent = 'PROVADIA v58.0.0 • DEEP-LINKED BLADE: ' + bladeCode + ' (' + initialSuiteId.toUpperCase() + ')';
         window.__PROVADIA_SUITES_DEEPLINK_V54__ = { suiteId: initialSuiteId, bladeCode, opened: true };
       }, 80);
     }

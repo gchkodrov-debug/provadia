@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA v58.0.0 — 177 Countries $0 Open 3D Twin Cities & 360° Street Dolly</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    html,body{margin:0;padding:0;background:#040812;color:#eef6ff;font-family:Segoe UI,system-ui,sans-serif;overflow-x:hidden;}
+    .v58-hdr{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;background:rgba(7,11,20,0.92);border-bottom:1px solid rgba(245,200,91,0.45);backdrop-filter:blur(12px);}
+    .v58-key{height:36px;padding:0 12px;border-radius:8px;border:1px solid #f5c85b;background:#070b14;color:#f5c85b;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;}
+    .v58-key:hover{border-color:#00e5ff;color:#ffffff;}
+  </style></head>
+<body>
+  <header class="v58-hdr">
+    <div>
+      <div style="font-size:10px;color:#5ceab8;font-weight:800;letter-spacing:0.12em;">CITIZEN PASSPORT · TIER A $0.00 KEYLESS DEFAULT · ZERO HOUSE GOOGLE BILLING EXPOSURE · PANORAMAX 360° DOLLY</div>
+      <h1 style="margin:2px 0 0;font-size:18px;color:#f5c85b;">LIVING EARTH: 177 COUNTRIES OPEN 3D TWIN CITIES &amp; REGIONAL BAZAARS</h1>
+    </div>
+    <nav style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a class="v58-key" href="/?stay=city&enter=1">CITY HUB</a>
+      <a class="v58-key" href="/great_wall/">GW-01 GREAT WALL (8,851.8 km)</a>
+      <a class="v58-key" href="/sanctuaries/">108 SANCTUARIES</a>
+      <a class="v58-key" href="/walkin_estates/">3-MODE CASTLES</a>
+    </nav>
+  </header>
+  <main style="padding:18px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;">
+    <section style="padding:16px;border-radius:14px;background:#070b14;border:1px solid rgba(0,229,255,0.4);display:flex;flex-direction:column;gap:12px;">
+      <canvas id="earth3dPreviewCanvas" width="960" height="420" style="width:100%;height:340px;border-radius:10px;background:#050d1c;border:1px solid rgba(245,200,91,0.35);"></canvas>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="v58-key" id="btnPanoramaxDolly">360° PANORAMAX STREET DOLLY (ENTER → GO TO)</button>
+        <button type="button" class="v58-key" id="btnEmitRegionalMarket">EMIT 24/7 REGIONAL MARKET ULDC</button>
+        <button type="button" class="v58-key" id="btnTierBByok" style="border-color:#00e5ff;color:#00e5ff;">TIER B: VOLATILE CITIZEN BYOK KEY ($0 HOUSE BURN)</button>
+      </div>
+      <pre id="earthCityOut" style="margin:0;padding:10px;border-radius:8px;background:#040812;color:#aef7ff;font-size:11.5px;white-space:pre-wrap;min-height:110px;"></pre>
+    </section>
+    <section style="padding:16px;border-radius:14px;background:#070b14;border:1px solid rgba(245,200,91,0.4);display:flex;flex-direction:column;gap:10px;">
+      <input id="earthSearch" type="search" placeholder="Search 177 Countries (e.g. Bulgaria, Japan PLATEAU, China, Polar)..." style="height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(0,229,255,0.4);background:#040812;color:#fff;" />
+      <div id="earthCountryList" style="display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto;"></div>
+    </section>
+  </main>
+  <footer style="padding:12px 18px;font-size:11px;color:#9cc2df;">Apache-2.0 3DTilesRendererJS + BSD-3 MapLibre/Photosphere + Japan PLATEAU CC BY 4.0 + Overture 2.6B ODbL + ArcticDEM/REMA Open Data · A PROVADIA Production.</footer>
+  <script type="module">
+    import { EARTH_177_COUNTRIES, emitRegionalMarketCapsule, setVolatileEarthByokKey } from '/src/earth_177_twin_cities_v58.mjs';
+    const listEl = document.getElementById('earthCountryList');
+    const outEl = document.getElementById('earthCityOut');
+    const searchEl = document.getElementById('earthSearch');
+    const canvas = document.getElementById('earth3dPreviewCanvas');
+    const qs = new URLSearchParams(window.location.search);
+    let activeCountry = EARTH_177_COUNTRIES.find((c) => c.iso.toLowerCase() === String(qs.get('country') || 'BG').toLowerCase()) || EARTH_177_COUNTRIES[0];
+    let dollyBlend = 0.25;
+
+    function drawCityCanvas() {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#061124'); g.addColorStop(0.58, '#1a4363'); g.addColorStop(1, '#f5c85b');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(7, 13, 28, 0.86)';
+      for (let i = 0; i < 18; i++) {
+        const bh = 60 + ((i * 37 + activeCountry.name.length * 13) % 160) * (1 + dollyBlend * 0.2);
+        ctx.fillRect(28 + i * 51, h - 55 - bh, 38, bh);
+      }
+      ctx.fillStyle = '#5ceab8';
+      ctx.font = 'bold 16px Segoe UI, sans-serif';
+      ctx.fillText(activeCountry.name + ' [' + activeCountry.cultureGrammar + ']', 24, 34);
+      ctx.fillStyle = '#00e5ff';
+      ctx.font = '13px monospace';
+      ctx.fillText('Tier A Open Data: ' + activeCountry.dataset + ' · 360° Dolly Blend: ' + Math.round(dollyBlend * 100) + '%', 24, 58);
+      if (activeCountry.cannonNote) {
+        ctx.fillStyle = '#f5c85b';
+        ctx.fillText(activeCountry.cannonNote, 24, 82);
+      }
+    }
+
+    function renderList() {
+      const q = (searchEl.value || '').trim().toLowerCase();
+      const filtered = EARTH_177_COUNTRIES.filter((c) => !q || (c.name + ' ' + c.iso + ' ' + c.continent).toLowerCase().includes(q));
+      listEl.innerHTML = filtered.slice(0, 60).map((c) => '<button type="button" data-iso="' + c.iso + '" style="text-align:left;padding:8px 10px;border-radius:8px;border:1px solid rgba(245,200,91,0.3);background:' + (c.iso === activeCountry.iso ? 'rgba(0,229,255,0.18)' : '#050a16') + ';color:#eef6ff;cursor:pointer;"><b>' + c.iso + '</b> · ' + c.name + ' <span style="color:#9cc2df;font-size:11px;">(' + c.continent + ')</span></button>').join('');
+      listEl.querySelectorAll('[data-iso]').forEach((b) => {
+        b.onclick = () => {
+          activeCountry = EARTH_177_COUNTRIES.find((x) => x.iso === b.getAttribute('data-iso')) || activeCountry;
+          drawCityCanvas();
+          outEl.textContent = JSON.stringify({ totalCatalogCountries: EARTH_177_COUNTRIES.length, selected: activeCountry, tier: 'TIER_A_KEYLESS_FREE' }, null, 2);
+        };
+      });
+    }
+
+    document.getElementById('btnPanoramaxDolly').onclick = () => {
+      dollyBlend = dollyBlend >= 0.9 ? 0.25 : 0.95;
+      drawCityCanvas();
+      outEl.textContent = JSON.stringify({ action: 'PANORAMAX_360_DOLLY_BLEND', target: activeCountry.name, opacityBlend: dollyBlend, hardCut: false }, null, 2);
+    };
+    document.getElementById('btnEmitRegionalMarket').onclick = async () => {
+      const res = await emitRegionalMarketCapsule(activeCountry);
+      outEl.textContent = JSON.stringify(res, null, 2);
+    };
+    document.getElementById('btnTierBByok').onclick = () => {
+      const status = setVolatileEarthByokKey('google', '');
+      outEl.textContent = JSON.stringify({ note: 'Volatile RAM-only BYOK slot ready (0 localStorage, 0 house keys).', ...status }, null, 2);
+    };
+    searchEl.oninput = renderList;
+    renderList();
+    drawCityCanvas();
+    outEl.textContent = JSON.stringify({ totalCountries: EARTH_177_COUNTRIES.length, activeCountry, houseCloudBurnUsd: 0 }, null, 2);
+  </script>
+</body>
+</html>

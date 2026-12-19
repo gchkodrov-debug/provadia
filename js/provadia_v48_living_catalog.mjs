@@ -6,15 +6,18 @@
  * Coin-First & 22-Contracts Discount: -20% OFF (`price * 0.80`) per Founder Price Schedule v1.0.0.
  */
 
-export const CATALOG_V48_VERSION = '48.0.0-live';
-export const COIN_CONTRACT_DISCOUNT_PCT = 20;
-export const COIN_CONTRACT_MULTIPLIER = 0.80;
+export const CATALOG_V48_VERSION = '58.0.0-live';
+export const COIN_CONTRACT_DISCOUNT_PCT = 10;
+export const COIN_CONTRACT_MULTIPLIER = 0.90;
+export const WA03_MINT_DISCOUNT_PCT = 20;
 export const FOUNDER_LIVE_CHECKOUT_GATE = 'REHEARSAL';
 
-export function computeDiscountedUsd(usd) {
+export function computeDiscountedUsd(usd, id = '') {
   const n = Number(usd);
   if (!Number.isFinite(n) || n <= 0) return 0;
-  return Number((n * COIN_CONTRACT_MULTIPLIER).toFixed(2));
+  const isWa03 = /living_mint_packager|wa03/i.test(String(id || ''));
+  const mult = isWa03 ? 0.80 : COIN_CONTRACT_MULTIPLIER;
+  return Number((n * mult).toFixed(2));
 }
 
 /**
@@ -29,7 +32,9 @@ export function isRetiredCommodityId(rawId) {
 }
 
 function makeItem(spec) {
-  const coinUsd = computeDiscountedUsd(spec.usd);
+  const isWa03 = /living_mint_packager|wa03/i.test(String(spec.id || spec.code || ''));
+  const discPct = isWa03 ? WA03_MINT_DISCOUNT_PCT : COIN_CONTRACT_DISCOUNT_PCT;
+  const coinUsd = computeDiscountedUsd(spec.usd, spec.id || spec.code);
   return Object.freeze({
     ...spec,
     title: spec.title || spec.name,
@@ -39,7 +44,7 @@ function makeItem(spec) {
     world: (Array.isArray(spec.worlds) && spec.worlds[0]) || 'W01',
     launchPath: spec.launchPath || spec.href || '/',
     itemCategory: 'software',
-    coinContractDiscountPct: COIN_CONTRACT_DISCOUNT_PCT,
+    coinContractDiscountPct: discPct,
     coinUsdEquiv: coinUsd,
     contractUsdEquiv: coinUsd,
     checkoutRails: Object.freeze(['stripe', 'paypal', 'provadia_coin', 'chain_777111_contracts']),

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA v57.0.0 — AM-06 Hypogeum 110–114 Hz Resonance Oracle Island</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "three": "/three/build/three.module.js",
+    "three/addons/": "/three/examples/jsm/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/css/provadia_mechanical_horology_v54.css" />
+  <link rel="stylesheet" href="/css/provadia_surfer_horology_v55.css" />
+  <style>
+    html,body{margin:0;padding:0;background:#050505;color:#eef6ff;font-family:Segoe UI,system-ui,sans-serif;overflow-x:hidden;}
+    #islandCanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;display:block;}
+    .am-topbar{position:fixed;top:10px;left:10px;right:10px;z-index:30;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;background:rgba(7,11,20,0.88);border:1px solid rgba(245,200,91,0.45);border-radius:12px;backdrop-filter:blur(12px);}
+    .am-key{height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(245,200,91,0.62);background:#070b14;color:#f5c85b;font-size:11px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;}
+    .am-key:hover,.am-key:focus-visible{border-color:#00e5ff;color:#ffffff;outline:2px solid #00e5ff;}
+    #islandSurferWrap{position:relative;z-index:20;margin-top:68vh;background:#050505;border-top:1px solid rgba(245,200,91,0.38);}
+  </style>
+</head>
+<body>
+  <canvas id="islandCanvas" aria-label="AM-06 Hypogeum 110–114 Hz Resonance Oracle Island 3D Living Machine"></canvas>
+  <header class="am-topbar">
+    <div>
+      <div style="font-size:10px;letter-spacing:0.14em;color:#00e5ff;font-weight:800;">CITIZEN PASSPORT · AM-06 · $0.00 OPERATIONAL 24/7</div>
+      <div style="font-size:15px;font-weight:900;color:#f5c85b;">AM-06 Hypogeum 110–114 Hz Resonance Oracle Island</div>
+      <div style="font-size:11px;color:#cfe7ff;">Spatial WebAudio Mastering, Convolution Reverb & Promo Studio</div>
+    </div>
+    <nav style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a class="am-key" href="/?stay=city&enter=1">CITY HUB</a>
+      <a class="am-key" href="/islands/">ALL 7 MACHINES</a>
+      <a class="am-key" href="/planets/cp10_live_observatory.html">CP-10 OBSERVATORY</a>
+      <a class="am-key" href="/archipelago/">30 IA ISLANDS</a>
+      <a class="am-key" href="/my_home.html">MY HOME (WA13)</a>
+      <a class="am-key" href="/suites/">136 SOFTWARES</a>
+    </nav>
+  </header>
+  <main id="islandSurferWrap">
+    <div id="islandSurferHost"></div>
+    <div style="padding:10px 18px;font-size:11px;color:#9cc2df;text-align:center;">A PROVADIA Production. · Network B Living Synapse ULDC v1.0 Active</div>
+  </main>
+  <script type="module">
+    import { mountAncientMachineIslandScene } from '/src/ancient_machine_islands_v57.mjs';
+    mountAncientMachineIslandScene('am06_hypogeum');
+  </script>
+</body>
+</html>

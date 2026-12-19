@@ -1,14 +1,15 @@
 /**
- * PROVADIA v55.0.0 — Unified 80-Blade 4x 20-in-1 Super-Suites + 36 World Flagships (= 116 Living Softwares)
- * Preserves 100% of v49–v54 exports (TRILOGY_SUITES, SUPER_SUITES_3, ALL_60_BLADES) additively.
+ * PROVADIA v58.0.0 — Unified 100-Blade 5x 20-in-1 Super-Suites + 36 World Flagships (= 136 Living Softwares + #137 Aeternum)
+ * Preserves 100% of v49–v55 exports (TRILOGY_SUITES, SUPER_SUITES_3, SUPER_SUITES_4, ALL_60_BLADES, ALL_80_BLADES) additively.
  */
 
 import { HYPERNOVA_YOUTH_SUITE } from './hypernova-youth/index.mjs';
 import { APEX_CREATOR_SUITE } from './apex-creator/index.mjs';
 import { SOVEREIGN_EMPIRE_SUITE } from './sovereign-empire/index.mjs';
 import { WEB3_SOVEREIGN_SUITE } from './web3-sovereign/index.mjs';
+import { SPATIAL_EMPIRE_SUITE } from './spatial-empire/index.mjs';
 
-export const TRILOGY_VERSION = '55.0.0-live';
+export const TRILOGY_VERSION = '58.0.0-live';
 export const COIN_DISCOUNT_PCT_V49 = 10;
 export const COIN_MULTIPLIER_V49 = 0.90;
 
@@ -17,6 +18,7 @@ export const SUITE_SURFER_PACK_MAP = Object.freeze({
   apex_creator_20in1: 'harmonic_atlas_240',
   sovereign_empire_20in1: 'notary_ledger_502_240',
   web3_sovereign_20in1: 'scroll_501_horology_240',
+  spatial_empire_20in1: 'software_factory_foundry_240',
 });
 
 export const SUPER_SUITES_3 = Object.freeze([
@@ -32,7 +34,15 @@ export const SUPER_SUITES_4 = Object.freeze([
   WEB3_SOVEREIGN_SUITE,
 ]);
 
-export const TRILOGY_SUITES = SUPER_SUITES_4;
+export const SUPER_SUITES_5 = Object.freeze([
+  HYPERNOVA_YOUTH_SUITE,
+  APEX_CREATOR_SUITE,
+  SOVEREIGN_EMPIRE_SUITE,
+  WEB3_SOVEREIGN_SUITE,
+  SPATIAL_EMPIRE_SUITE,
+]);
+
+export const TRILOGY_SUITES = SUPER_SUITES_5;
 
 export const EXTRA_TRILOGY_SKUS = Object.freeze([
   {
@@ -44,12 +54,20 @@ export const EXTRA_TRILOGY_SKUS = Object.freeze([
     badge: '10-SEAT ENTERPRISE',
   },
   {
+    id: 'all5_pantheon_pack',
+    title: 'PROVADIA ALL-5 SOVEREIGN PANTHEON MASTER PACK (All 100 Blades)',
+    kind: 'certified_software',
+    usdPrice: 1199.00,
+    coinUsdPrice: 1079.10,
+    badge: 'ALL 100 BLADES PANTHEON PACK',
+  },
+  {
     id: 'all4_dynasty_pack',
-    title: 'PROVADIA ALL-4 GENERATIONAL + WEB3 DYNASTY PACK (All 80 Blades)',
+    title: 'PROVADIA ALL-4 GENERATIONAL + WEB3 DYNASTY PACK (80 Blades)',
     kind: 'certified_software',
     usdPrice: 999.00,
     coinUsdPrice: 899.10,
-    badge: 'ALL 80 BLADES SOVEREIGN DYNASTY',
+    badge: '80 BLADES SOVEREIGN DYNASTY',
   },
   {
     id: 'all3_dynasty_pack',
@@ -72,23 +90,29 @@ export const ALL_80_BLADES = Object.freeze([
   ...WEB3_SOVEREIGN_SUITE.blades.map((b) => ({ ...b, suiteId: WEB3_SOVEREIGN_SUITE.id, suiteLabel: WEB3_SOVEREIGN_SUITE.shortLabel })),
 ]);
 
+export const ALL_100_BLADES = Object.freeze([
+  ...ALL_80_BLADES,
+  ...SPATIAL_EMPIRE_SUITE.blades.map((b) => ({ ...b, suiteId: SPATIAL_EMPIRE_SUITE.id, suiteLabel: SPATIAL_EMPIRE_SUITE.shortLabel })),
+]);
+
 export function resolveSuiteByQuery(rawQuery = '') {
   const q = String(rawQuery || '').trim().toLowerCase();
   if (!q || q === 'youth' || q === 'hypernova' || q === 'hypernova_youth_20in1') return HYPERNOVA_YOUTH_SUITE.id;
   if (q === 'creator' || q === 'apex' || q === 'apex_creator_20in1') return APEX_CREATOR_SUITE.id;
   if (q === 'empire' || q === 'sovereign' || q === 'sovereign_empire_20in1') return SOVEREIGN_EMPIRE_SUITE.id;
   if (q === 'web3' || q === 'vault' || q === 'web3_sovereign_20in1') return WEB3_SOVEREIGN_SUITE.id;
-  const hit = SUPER_SUITES_4.find((s) => s.id.toLowerCase() === q);
+  if (q === 'spatial' || q === 'spatial_empire' || q === 'spatial_empire_20in1') return SPATIAL_EMPIRE_SUITE.id;
+  const hit = SUPER_SUITES_5.find((s) => s.id.toLowerCase() === q);
   return hit ? hit.id : HYPERNOVA_YOUTH_SUITE.id;
 }
 
 export function getSuiteById(suiteId) {
   const resolved = resolveSuiteByQuery(suiteId);
-  return SUPER_SUITES_4.find((s) => s.id === resolved) || HYPERNOVA_YOUTH_SUITE;
+  return SUPER_SUITES_5.find((s) => s.id === resolved) || HYPERNOVA_YOUTH_SUITE;
 }
 
 export function findBladeById(bladeId) {
-  return ALL_80_BLADES.find((b) => b.id === String(bladeId || '').toUpperCase()) || ALL_80_BLADES[0];
+  return ALL_100_BLADES.find((b) => b.id === String(bladeId || '').toUpperCase()) || ALL_100_BLADES[0];
 }
 
 export const WORLD_TRILOGY_MAP = Object.freeze({
@@ -112,7 +136,7 @@ export function getWorldPavilionSpec(worldCode = 'W01') {
   const code = String(worldCode || 'W01').toUpperCase();
   if (WORLD_TRILOGY_MAP[code]) return { worldCode: code, ...WORLD_TRILOGY_MAP[code] };
   const idx = Math.max(1, Math.min(29, parseInt(code.replace(/\D/g, ''), 10) || 1));
-  const suite = SUPER_SUITES_4[idx % 4];
+  const suite = SUPER_SUITES_5[idx % 5];
   return {
     worldCode: code,
     pavilion: `${code} Hologram Kiosk (${suite.shortLabel})`,

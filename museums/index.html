@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA v58.0.0 — Smithsonian & CMA CC0 3D Museum Islands + NOAA 65 Shipwrecks</title>
+  <script src="/provadia_site_config.js"></script>
+  <script src="/provadia_api_bridge.js"></script>
+  <script src="/provadia_signin_gate_v12.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    html,body{margin:0;padding:0;background:#040812;color:#eef6ff;font-family:Segoe UI,system-ui,sans-serif;overflow-x:hidden;}
+    .v58-hdr{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;background:rgba(7,11,20,0.92);border-bottom:1px solid rgba(245,200,91,0.45);backdrop-filter:blur(12px);}
+    .v58-key{height:36px;padding:0 12px;border-radius:8px;border:1px solid #f5c85b;background:#070b14;color:#f5c85b;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;}
+    .v58-key:hover{border-color:#00e5ff;color:#ffffff;}
+  </style></head>
+<body>
+  <header class="v58-hdr">
+    <div>
+      <div style="font-size:10px;color:#5ceab8;font-weight:800;">CITIZEN PASSPORT · 100% CC0 PUBLIC DOMAIN &amp; U.S. FEDERAL NOAA MODELS ($0.00 COPYRIGHT RESTRICTIONS)</div>
+      <h1 style="margin:2px 0 0;font-size:18px;color:#f5c85b;">WALK-IN 3D WORLD MUSEUM ISLANDS &amp; ABYSSIA 65 SHIPWRECK DIVES</h1>
+    </div>
+    <nav style="display:flex;gap:6px;"><a class="v58-key" href="/?stay=city&enter=1">CITY HUB</a><a class="v58-key" href="/planets/cp10_live_observatory.html">CP-10 OBSERVATORY</a><a class="v58-key" href="/sanctuaries/">108 SANCTUARIES</a></nav>
+  </header>
+  <main style="padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+    <article style="padding:16px;border-radius:14px;background:#070b14;border:1px solid rgba(245,200,91,0.45);">
+      <div style="color:#00e5ff;font-size:11px;font-weight:800;">CLEVELAND MUSEUM OF ART CC0 · 436+ 3D SCULPTURES</div>
+      <h2 style="color:#f5c85b;font-size:17px;">G-A1-07 Multi-Wing CC0 Sculpture Hall</h2>
+      <p style="font-size:13px;color:#cfe7ff;">Armor for Man and Horse, Head of Buddha, Aphrodite, Trajan, Amenhotep III &amp; Apis Bull in millimeter-accurate CC0 laser scans.</p>
+      <button type="button" class="v58-key" data-emit-art="CMA-CC0-BUDDHA">INSPECT &amp; EMIT ArtifactInspection ULDC</button>
+    </article>
+    <article style="padding:16px;border-radius:14px;background:#070b14;border:1px solid rgba(245,200,91,0.45);">
+      <div style="color:#00e5ff;font-size:11px;font-weight:800;">SMITHSONIAN OPEN ACCESS CC0 · 2.8M+ PUBLIC DOMAIN</div>
+      <h2 style="color:#f5c85b;font-size:17px;">Space Shuttle OV-103 Discovery &amp; Fossils Biodome</h2>
+      <p style="font-size:13px;color:#cfe7ff;">Linked directly to CP-10 MIT WorldWideTelescope planetarium ceiling and W01 Eternal Archive.</p>
+      <button type="button" class="v58-key" data-emit-art="SI-CC0-OV103">INSPECT &amp; EMIT ArtifactInspection ULDC</button>
+    </article>
+    <article style="padding:16px;border-radius:14px;background:#070b14;border:1px solid rgba(92,234,184,0.45);">
+      <div style="color:#5ceab8;font-size:11px;font-weight:800;">NOAA MONITOR NMS PUBLIC DOMAIN · 65 3D SHIPWRECKS</div>
+      <h2 style="color:#f5c85b;font-size:17px;">ABYSSIA &amp; IA-22 Submersible Shipwreck Dive</h2>
+      <p style="font-size:13px;color:#cfe7ff;">USS Monitor, Three Sisters Wrecks &amp; Flower Pot Wrecks over MIT fft-ocean + SACW-v2 underwater caustics.</p>
+      <button type="button" class="v58-key" data-emit-art="NOAA-USS-MONITOR">PING MarineSonar ULDC</button>
+    </article>
+  </main>
+  <pre id="museumOut" style="margin:0 20px 20px;padding:12px;border-radius:10px;background:#070b14;color:#aef7ff;border:1px solid rgba(0,229,255,0.35);">Click any artifact above to emit a verified ULDC v1.0 provenance capsule.</pre>
+  <script type="module">
+    import { livingSynapseBus, verifyUniversalLivingDataCapsule } from '/src/living_synapse_bus.mjs';
+    document.querySelectorAll('[data-emit-art]').forEach((b) => {
+      b.onclick = async () => {
+        const art = b.getAttribute('data-emit-art');
+        const em = await livingSynapseBus.emitCapsule({ capsuleType: art.startsWith('NOAA') ? 'MarineSonar' : 'ArtifactInspection', sourceNode: 'MUSEUMS_CC0', targetNode: 'W01', typedPayload: { artifactId: art, license: 'CC0_PUBLIC_DOMAIN', royaltyUsd: 0 } });
+        const v = await verifyUniversalLivingDataCapsule(em.capsule);
+        document.getElementById('museumOut').textContent = JSON.stringify({ artifactId: art, sha256: em.capsule.sha256Digest, verified: v.valid }, null, 2);
+      };
+    });
+  </script>
+</body>
+</html>
