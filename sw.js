@@ -245,7 +245,8 @@ const SHELL_URLS = [
   "/js/provadia_surfer_canvas_240_v55.mjs",
   "/src/suites/web3-sovereign/index.mjs",
   "/config/provadia_catalog_v55.json",
-  "/book/index.html"
+  "/book/index.html",
+  "/downloads/five_doors_manifest_v55.json"
 ];
 
 const COMPUTER_URLS = [
@@ -324,15 +325,15 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 216138,
-    "sha256": "b7599e90ee8490017cefbb857d5e7a32c2d13001c05c5b8d3e8c7ed15e623cd3"
+    "bytes": 216190,
+    "sha256": "e8e86b0137656c4d9b2e85f5ba3f6b729ca2a45016b1c9f15c131633755f1aac"
   },
   "/index.html": {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 216138,
-    "sha256": "b7599e90ee8490017cefbb857d5e7a32c2d13001c05c5b8d3e8c7ed15e623cd3"
+    "bytes": 216190,
+    "sha256": "e8e86b0137656c4d9b2e85f5ba3f6b729ca2a45016b1c9f15c131633755f1aac"
   },
   "/favicon.ico": {
     "required": true,
@@ -2059,8 +2060,15 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 1944,
-    "sha256": "00754b445eadcbb8654042f50b96b10ff67fc57ed3a509a6b6fce91e96e2350b"
+    "bytes": 2051,
+    "sha256": "9b6e35ba0e50a1c71ba1bc00179632f8d2c139e73c138b7490e090736bfa7e55"
+  },
+  "/downloads/five_doors_manifest_v55.json": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "json",
+    "bytes": 3533,
+    "sha256": "84498006589b28b930ed0bf7d164adc80d0b6b583196b3540345f57a675ed11a"
   }
 };
 

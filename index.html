@@ -41,7 +41,7 @@
   }
 }
 </script>
-<script>if ('serviceWorker' in navigator && window.location.protocol === 'https:') { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {})); }</script>
+<script>if ('serviceWorker' in navigator && window.location.protocol === 'https:') { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {})); }</script>
 <style>
   :root { --bg: #07131e; --gold: #f0c975; --cyan: #54ecff; --mint: #5ceab8; --ink: #f3f8ff; --muted: rgba(214,232,248,0.82); --glass: rgba(7,16,26,0.90); --border: rgba(240,201,117,0.40); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
