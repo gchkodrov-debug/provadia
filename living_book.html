@@ -1,57 +1,223 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-pv-world="W01">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>The Living Book of PROVADIA (v54.0.0) — 7-Agent 101-Story Chronicles Studio</title>
-  <link rel="stylesheet" href="/css/provadia_mechanical_horology_v54.css"/>
-  <style>
-    body { margin: 0; background: #040812; color: #f8fafc; font-family: var(--v54-font-sans); }
-    .lb-shell { max-width: 1440px; margin: 0 auto; padding: 18px 20px 40px; display: flex; flex-direction: column; gap: 14px; }
-    .lb-grid { display: grid; grid-template-columns: 340px 1fr 340px; gap: 14px; align-items: start; }
-    @media (max-width: 1080px) { .lb-grid { grid-template-columns: 1fr; } }
-    .lb-panel { padding: 14px; border-radius: 12px; background: rgba(7, 14, 28, 0.94); border: 1px solid rgba(212, 175, 55, 0.45); }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>The Living Book of PROVADIA — 101 Chronicles · W01 Eternal Archive</title>
+<meta name="description" content="Inside W01, the Eternal Archive: the Living Book rotunda, 101 Chronicles in Volumes I–IV, the Seven Chroniclers, and the #501-X Sovereign Codex. A PROVADIA Production.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" as="image" href="/agents-v65/SANCTUARY_PLATE_03_LIVING_BOOK_101_CHRONICLES_ROTUNDA_2K.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#D4AF37;--hi:#F3D98B;--dim:#9A7B2D;--ink:#F5EBD2;--mut:#C9B892;--bg:#050505;--panel:rgba(12,10,6,.78)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman','Liberation Serif',serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:#D4AF37;color:#050505}
+/* return bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:12px 22px;background:linear-gradient(180deg,rgba(5,5,5,.94),rgba(5,5,5,.78));border-bottom:1px solid rgba(212,175,55,.4);backdrop-filter:blur(10px)}
+.back{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--hi);padding:9px 16px;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.07);transition:.25s;white-space:nowrap}
+.back:hover{background:rgba(212,175,55,.18);border-color:var(--hi)}
+.bar .where{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--mut);text-align:center}
+.bar .where b{color:var(--hi);font-weight:400}
+.presence{display:flex;gap:18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.presence b{color:var(--hi);font-size:16px;font-weight:400}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);margin-right:7px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero .plate{position:absolute;inset:0;background:url('/agents-v65/SANCTUARY_PLATE_03_LIVING_BOOK_101_CHRONICLES_ROTUNDA_2K.jpg') center 42%/cover;
+ filter:brightness(.92) saturate(.72) sepia(.48) contrast(1.08);animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.13) translateY(-1.8%)}}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 44%,rgba(5,5,5,.02),rgba(5,5,5,.38) 70%,rgba(5,5,5,.92) 100%),linear-gradient(180deg,rgba(5,5,5,.7),rgba(5,5,5,0) 28%,rgba(5,5,5,.14) 64%,#050505 100%)}
+.frame{position:absolute;inset:74px 16px 16px;border:1px solid rgba(212,175,55,.34);pointer-events:none}
+.frame:before{content:"";position:absolute;inset:5px;border:1px solid rgba(212,175,55,.13)}
+.hero-in{position:relative;z-index:3;padding:120px 28px 70px;max-width:1080px}
+.kick{display:flex;align-items:center;justify-content:center;gap:16px;font-size:11px;letter-spacing:.5em;text-indent:.5em;color:var(--hi);text-transform:uppercase}
+.kick:before,.kick:after{content:"";width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.kick:after{background:linear-gradient(90deg,var(--gold),transparent)}
+.coin{width:104px;height:104px;border-radius:50%;margin:24px 0 4px;border:1px solid rgba(212,175,55,.7);box-shadow:0 0 70px rgba(212,175,55,.4),0 18px 50px rgba(0,0,0,.85)}
+h1{font-size:clamp(46px,7.6vw,102px);font-weight:400;letter-spacing:.1em;text-indent:.1em;line-height:1.04;color:#F7E7BC;text-transform:uppercase;
+ text-shadow:0 2px 0 #6d5516,0 12px 48px rgba(0,0,0,.92),0 0 90px rgba(212,175,55,.28)}
+h1 .thin{display:block;font-size:.34em;letter-spacing:.62em;text-indent:.62em;color:var(--hi);margin-bottom:12px}
+.sub{margin:20px auto 0;max-width:760px;font-size:clamp(15px,1.7vw,19px);line-height:1.75;font-style:italic;color:#E9D9B4;text-shadow:0 2px 18px #000}
+.line{width:min(640px,80vw);height:1px;margin:30px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.line:after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:10px;padding:0 12px}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.stat{min-width:168px;padding:16px 22px 13px;border:1px solid rgba(212,175,55,.45);background:rgba(5,5,5,.66);backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:38px;font-weight:400;color:var(--hi);line-height:1}
+.stat span{display:block;margin-top:7px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+.gold-btn{padding:16px 40px;border:1px solid var(--gold);color:#0a0803;background:linear-gradient(180deg,#F3D98B,#D4AF37 55%,#A8842A);
+ font-size:12px;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;box-shadow:0 14px 44px rgba(212,175,55,.3),inset 0 1px 0 #fff3cf;transition:.25s}
+.gold-btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.ghost{padding:16px 32px;border:1px solid rgba(212,175,55,.55);background:rgba(5,5,5,.62);font-size:12px;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;transition:.25s}
+.ghost:hover{border-color:var(--hi);color:var(--hi);background:rgba(212,175,55,.12)}
+/* sections */
+section{position:relative;max-width:1360px;margin:0 auto;padding:96px 30px 20px}
+h2{font-size:clamp(30px,4.4vw,54px);font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:#F7E7BC}
+h2 .thin{display:block;font-size:11px;letter-spacing:.54em;text-indent:.54em;color:var(--gold);margin-bottom:16px}
+.lede{max-width:780px;margin:20px auto 0;text-align:center;font-style:italic;line-height:1.8;color:var(--mut);font-size:16px}
+.seven{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:54px}
+.ch{position:relative;padding:30px 14px 24px;text-align:center;border:1px solid rgba(212,175,55,.38);
+ background:linear-gradient(180deg,rgba(212,175,55,.09),rgba(10,8,5,.92) 42%);transition:.3s;overflow:hidden}
+.ch:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:44px;height:2px;background:var(--gold)}
+.ch:hover{transform:translateY(-6px);border-color:var(--hi);box-shadow:0 22px 50px rgba(0,0,0,.7),0 0 34px rgba(212,175,55,.14)}
+.ch .num{font-size:40px;color:var(--hi);line-height:1}
+.ch .seal{width:54px;height:54px;margin:16px auto;border-radius:50%;border:1px solid rgba(212,175,55,.6);display:flex;align-items:center;justify-content:center;
+ color:var(--gold);font-size:18px;background:radial-gradient(circle,rgba(212,175,55,.2),rgba(5,5,5,.9) 70%);box-shadow:inset 0 0 0 4px #050505,inset 0 0 0 5px rgba(212,175,55,.35)}
+.ch h3{font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);line-height:1.7}
+.ch p{margin-top:10px;font-size:12px;font-style:italic;line-height:1.65;color:var(--mut)}
+/* spines */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:44px}
+.tools input{width:min(420px,90vw);padding:14px 20px;background:rgba(12,10,6,.9);border:1px solid rgba(212,175,55,.5);color:var(--ink);
+ font-family:inherit;font-size:14px;letter-spacing:.08em;outline:none}
+.tools input:focus{border-color:var(--hi);box-shadow:0 0 0 1px rgba(212,175,55,.4)}
+.tools input::placeholder{color:rgba(201,184,146,.6);font-style:italic}
+.count{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:30px;
+ padding:26px;border:1px solid rgba(212,175,55,.32);background:linear-gradient(180deg,rgba(20,16,9,.85),rgba(5,5,5,.96));box-shadow:inset 0 1px 0 rgba(212,175,55,.25),0 30px 70px rgba(0,0,0,.6)}
+.spine{position:relative;aspect-ratio:.62;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+ padding:14px 6px 12px;border:1px solid rgba(212,175,55,.42);text-align:center;transition:.25s;overflow:hidden;
+ background:linear-gradient(90deg,#171208,#2b2110 18%,#171208 34%,#0d0a05 82%,#241a0c)}
+.spine:before,.spine:after{content:"";position:absolute;left:8px;right:8px;height:1px;background:rgba(212,175,55,.65)}
+.spine:before{top:34px}.spine:after{bottom:30px}
+.spine:hover{transform:translateY(-8px);border-color:var(--hi);box-shadow:0 18px 36px rgba(0,0,0,.75),0 0 26px rgba(212,175,55,.18)}
+.spine .ep{font-size:9px;letter-spacing:.3em;color:var(--mut)}
+.spine .n{font-size:30px;color:var(--hi);line-height:1}
+.spine .v{writing-mode:vertical-rl;font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:rgba(201,184,146,.8)}
+.spine .d{color:var(--gold);font-size:9px}
+.spine.hide{display:none}
+/* codex door */
+.codex{position:relative;margin-top:60px;overflow:hidden;border:1px solid rgba(212,175,55,.5)}
+.codex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.46) saturate(.8) sepia(.3) contrast(1.07)}
+.codex .in{position:relative;padding:84px 30px;text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(5,5,5,.25),rgba(5,5,5,.88))}
+.codex h2{font-size:clamp(34px,5vw,64px)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:48px}
+.door{padding:26px 20px;border:1px solid rgba(212,175,55,.38);background:var(--panel);transition:.25s}
+.door:hover{border-color:var(--hi);transform:translateY(-4px)}
+.door small{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+.door h3{margin-top:10px;font-size:19px;font-weight:400;letter-spacing:.08em;color:#F7E7BC}
+.door p{margin-top:8px;font-size:13px;font-style:italic;line-height:1.65;color:var(--mut)}
+footer{max-width:1360px;margin:0 auto;padding:80px 30px 46px;text-align:center}
+footer .prod{font-style:italic;color:var(--mut);letter-spacing:.1em}
+footer .fine{margin-top:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,184,146,.55);line-height:2}
+@media(max-width:1100px){.seven{grid-template-columns:repeat(4,1fr)}.bar .where{display:none}}
+@media(max-width:680px){.seven{grid-template-columns:repeat(2,1fr)}.presence span:last-child{display:none}.back{letter-spacing:.14em;padding:9px 10px}section{padding:70px 16px 10px}.frame{inset:68px 8px 8px}}
+</style>
 </head>
 <body>
-  <div class="lb-shell">
-    <header class="v4-topbar">
-      <div>
-        <div class="v4-brand-title">THE LIVING BOOK OF PROVADIA • 7-AGENT 101-STORY CHRONICLES</div>
-        <div id="lb-sync-status" style="font-family:var(--v54-font-mono);font-size:11px;color:#34d399;margin-top:4px;">
-          MIT abook 7-Agent + Apache-2.0 jarvis-write + MIT story-claw • $0.00 Token Cost • A PROVADIA Production.
-        </div>
-      </div>
-      <div class="v4-top-actions">
-        <a class="v4-btn v4-btn-primary" href="/?stay=city&enter=1">BACK TO 3D CITY</a>
-        <a class="v4-btn" href="/karpathy_self_healer_v54.html">KARPATHY SELF-HEALER</a>
-        <a class="v4-btn" href="/suites/?suite=empire&blade=1">97 SOFTWARES</a>
-        <a class="v4-btn" href="/support_panel.html">CUSTOMER SUPPORT</a>
-      </div>
-    </header>
 
-    <div class="lb-panel" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
-      <div id="lb-vol-tabs" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-      <input type="search" id="lb-search-input" placeholder="Search EP001–EP101, World (W01–W29), Island (IA-01–IA-30)..." style="min-width:260px;flex:1;max-width:420px;height:34px;padding:0 12px;border-radius:8px;border:1px solid #38bdf8;background:#050b16;color:#fff;"/>
+<header class="bar">
+  <a class="back" href="/nervous-system/">← Return to 3D Island Ocean / Nervous System</a>
+  <div class="where"><b>W01</b> · The Eternal Archive</div>
+  <div class="presence" title="Real presence in this browser — no invented numbers">
+    <span><span class="dot"></span><b data-pv-presence-total>1</b> in PROVADIA</span>
+    <span><b data-pv-presence-world="W01">1</b> in W01</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="plate"></div><div class="shade"></div><div class="frame"></div>
+  <div class="hero-in">
+    <div class="kick">Inside the island · W01</div>
+    <img class="coin" src="/icons/provadia-coin-512.png" alt="PROVADIA">
+    <h1><span class="thin">The</span>Living Book</h1>
+    <p class="sub">A rotunda of black stone and 24-karat light, where the civilization writes itself — one hundred and one Chronicles, seven Chroniclers, and the Codex that holds them all.</p>
+    <div class="line"></div>
+    <div class="stats">
+      <div class="stat"><b>101</b><span>Chronicles</span></div>
+      <div class="stat"><b>VII</b><span>Chroniclers</span></div>
+      <div class="stat"><b>I–IV</b><span>Volumes</span></div>
+      <div class="stat"><b>#501-X</b><span>Sovereign Codex</span></div>
     </div>
-
-    <div class="lb-grid">
-      <aside class="lb-panel" style="max-height:74vh;overflow-y:auto;" aria-label="101 Episodes Index">
-        <div class="v54-insp-kicker" style="margin-bottom:8px;">ALL 101 CHRONICLES (VOLUMES I–IV)</div>
-        <div id="lb-ep-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-      </aside>
-
-      <main class="lb-panel" id="lb-reader-pane" aria-label="Chapter Reader & Export"></main>
-
-      <aside class="lb-panel" aria-label="7-Agent Pipeline Telemetry">
-        <div class="v54-insp-kicker" style="margin-bottom:8px;">MIT 7-AGENT SYNTHESIS & CONTINUITY PIPELINE</div>
-        <div id="lb-agents-pane" style="display:flex;flex-direction:column;gap:8px;"></div>
-      </aside>
+    <div class="ctas">
+      <a class="gold-btn" href="#chronicles">Open the Chronicles</a>
+      <a class="ghost" href="/codex-501x/">The #501-X Codex</a>
+      <a class="ghost" href="/agents-v65/">The Agents' Senate</a>
     </div>
   </div>
-  <script type="module">
-    import { bootLivingBookStudioV54 } from '/js/provadia_living_book_of_the_city_v54.mjs';
-    bootLivingBookStudioV54();
-  </script>
+</div>
+
+<section id="chroniclers">
+  <h2><span class="thin">The seven seats</span>The Chroniclers</h2>
+  <p class="lede">Seven seats around the rotunda table. No chronicle leaves this room until every seat has read it — the story is argued here, in the gold dark, before the ocean ever hears it.</p>
+  <div class="seven" id="seven"></div>
+</section>
+
+<section id="chronicles">
+  <h2><span class="thin">Volumes I – IV</span>101 Chronicles</h2>
+  <p class="lede">Every spine is a door. Choose a chronicle and step into the Senate where the Living Book is kept, or open the Codex for the sovereign shelf.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Find a chronicle — try 7, 42, EP101…" aria-label="Find a chronicle">
+    <span class="count" id="count">101 spines on the shelf</span>
+  </div>
+  <div class="shelf" id="shelf"></div>
+
+  <div class="codex">
+    <img src="/agents-v65/SANCTUARY_PLATE_01_W15_238_AGENTS_SENATE_2K.jpg" alt="">
+    <div class="in">
+      <h2><span class="thin">The sovereign shelf</span>#501-X Codex</h2>
+      <p class="lede">Beyond the hundred and first chronicle stands the book that contains the books.</p>
+      <div class="ctas"><a class="gold-btn" href="/codex-501x/">Enter the Codex</a></div>
+    </div>
+  </div>
+
+  <nav class="doors">
+    <a class="door" href="/w01_eternal_archive_world.html"><small>W01</small><h3>The Eternal Archive</h3><p>The world this rotunda stands inside.</p></a>
+    <a class="door" href="/agents-v65/"><small>W15</small><h3>238 Agents · The Senate</h3><p>The Living Book tab, the partners, the self-healer.</p></a>
+    <a class="door" href="/karpathy_self_healer_v54.html"><small>The Watchtower</small><h3>Self-Healer</h3><p>The tourbillon that keeps the civilization whole.</p></a>
+    <a class="door" href="/suites/?suite=empire&amp;blade=1"><small>The Empire</small><h3>The Softwares</h3><p>Every living instrument of PROVADIA.</p></a>
+    <a class="door" href="/support_panel.html"><small>One door</small><h3>Customer Support</h3><p>Ask, and the house answers.</p></a>
+    <a class="door" href="/nervous-system/"><small>154 islands</small><h3>The Island Ocean</h3><p>Back out under the sky of the Nervous System.</p></a>
+  </nav>
+</section>
+
+<footer>
+  <div class="line"></div>
+  <div class="prod">A PROVADIA Production.</div>
+  <div class="fine">W01 · The Eternal Archive · The Living Book<br>Presence is real and counted in this browser only — no invented citizens</div>
+</footer>
+
+<script>
+(function(){
+  var seats=[
+    ["I","Origins","Where every island's first morning is written."],
+    ["II","The Worlds","Keeper of the twenty-nine and their skies."],
+    ["III","The Cities","Harbours, citadels, and the roads between."],
+    ["IV","The Citizens","Names, arrivals, and the lives in the homes."],
+    ["V","Continuity","No thread dropped; no clue left unpaid."],
+    ["VI","The Films","Chronicles turned to light and sound."],
+    ["VII","The Seal","The last reader. Nothing ships unsealed."]
+  ];
+  document.getElementById('seven').innerHTML=seats.map(function(s){
+    return '<article class="ch"><div class="num">'+s[0]+'</div><div class="seal">◆</div>'+
+      '<h3>Chronicler '+s[0]+'<br>'+s[1]+'</h3><p>'+s[2]+'</p></article>';
+  }).join('');
+
+  var shelf=document.getElementById('shelf'), html='';
+  for(var i=1;i<=101;i++){
+    var ep='EP'+String(i).padStart(3,'0');
+    html+='<a class="spine" data-ep="'+ep+'" data-n="'+i+'" href="/agents-v65/" title="Chronicle '+ep+' — open in the Agents’ Senate">'+
+      '<span class="ep">'+ep+'</span><span class="n">'+i+'</span><span class="v">Chronicle</span><span class="d">◆</span></a>';
+  }
+  shelf.innerHTML=html;
+
+  var q=document.getElementById('q'), count=document.getElementById('count');
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toUpperCase().replace(/^EP0*/,'').replace(/^0+/,'');
+    var shown=0;
+    shelf.querySelectorAll('.spine').forEach(function(el){
+      var ok=!v || el.dataset.n===v || el.dataset.n.indexOf(v)===0 || el.dataset.ep.indexOf(q.value.trim().toUpperCase())>-1;
+      el.classList.toggle('hide',!ok); if(ok)shown++;
+    });
+    count.textContent=shown+(shown===1?' spine':' spines')+' on the shelf';
+  });
+})();
+</script>
+<script type="module">
+  try { await import('/v65/provadia_presence_bus_v657.mjs'); } catch (e) { /* presence is a gift, never a gate */ }
+</script>
 </body>
 </html>
