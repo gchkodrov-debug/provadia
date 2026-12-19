@@ -1,20 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>PROVADIA v54.0.0 — All 29 Worlds Directory</title>
-  <link rel="stylesheet" href="/css/provadia_mechanical_horology_v54.css"/>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>PROVADIA — 154 Islands · The Nervous System</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" as="image" href="/cities-v65/CITY_PLATE_01_ATLANTIS_BIOLUMINESCENT_GOLDEN_HARBOR_2K.jpg">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#D4AF37;--hi:#F3D98B;--dim:#9A7B2D;--ink:#F5EBD2;--mut:#C9B892;--bg:#050505}
+html,body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman','Liberation Serif',serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.plate{position:fixed;inset:0;background-size:cover;background-position:center 40%;filter:brightness(.82) saturate(.76) sepia(.4) contrast(1.08);transform:scale(1.04);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.11) translateY(-1.6%)}}
+.shade{position:fixed;inset:0;background:radial-gradient(ellipse 64% 54% at 50% 42%,rgba(5,5,5,.04),rgba(5,5,5,.44) 68%,rgba(5,5,5,.97) 100%),linear-gradient(180deg,rgba(5,5,5,.9),rgba(5,5,5,.1) 28%,rgba(5,5,5,.34) 60%,rgba(5,5,5,.98))}
+.frame{position:fixed;inset:16px;border:1px solid rgba(212,175,55,.36);pointer-events:none;z-index:5}
+.frame:before{content:"";position:absolute;inset:5px;border:1px solid rgba(212,175,55,.14)}
+.inner{position:relative;z-index:4;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 30px 38px}
+.kick{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.52em;text-indent:.52em;color:var(--hi);text-transform:uppercase}
+.kick:before,.kick:after{content:"";width:74px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.kick:after{background:linear-gradient(90deg,var(--gold),transparent)}
+.coin{width:112px;height:112px;border-radius:50%;margin:22px 0 6px;border:1px solid rgba(212,175,55,.7);box-shadow:0 0 64px rgba(212,175,55,.38),0 18px 50px rgba(0,0,0,.8)}
+h1{font-size:clamp(54px,9vw,118px);font-weight:400;letter-spacing:.16em;text-indent:.16em;line-height:1.02;color:#F7E7BC;text-shadow:0 2px 0 #6d5516,0 10px 44px rgba(0,0,0,.9),0 0 80px rgba(212,175,55,.25)}
+.sub{margin-top:14px;font-size:clamp(15px,2vw,21px);letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:var(--hi)}
+.line{width:min(640px,80vw);height:1px;margin:26px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.line:after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:10px;background:transparent;padding:0 10px}
+.rings{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.rings b{color:var(--hi);font-size:20px;font-weight:400}
+.enter{display:inline-block;margin-top:34px;padding:18px 58px;border:1px solid var(--gold);color:#0a0803;background:linear-gradient(180deg,#F3D98B,#D4AF37 55%,#A8842A);font-size:15px;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;box-shadow:0 14px 44px rgba(212,175,55,.28),inset 0 1px 0 #fff3cf;transition:.25s}
+.enter:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.doors a{padding:11px 22px;border:1px solid rgba(212,175,55,.5);background:rgba(5,5,5,.62);backdrop-filter:blur(6px);font-size:11px;letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:var(--ink);transition:.25s}
+.doors a:hover{border-color:var(--hi);color:var(--hi);background:rgba(212,175,55,.12)}
+.note{margin-top:26px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,184,146,.75)}
+.prod{margin-top:10px;font-style:italic;color:rgba(201,184,146,.65);font-size:13px;letter-spacing:.08em}
+@media(max-width:640px){.frame{inset:8px}.coin{width:82px;height:82px}.enter{padding:16px 34px}}
+</style>
 </head>
-<body style="margin:0;background:#040812;color:#f8fafc;font-family:var(--v54-font-sans);padding:24px;">
-  <div style="max-width:1280px;margin:0 auto;">
-    <header class="v4-topbar" style="margin-bottom:16px;">
-      <div class="v4-brand-title">PROVADIA v54.0.0 • ALL 29 WORLDS DIRECTORY</div>
-      <div class="v4-top-actions"><a class="v4-btn v4-btn-primary" href="/?stay=city&enter=1">ENTER 3D CITY HUB</a></div>
-    </header>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-      <a class="v4-card" href="/w01_eternal_archive_world.html"><strong style="color:#f6d878;">W01</strong><span>/w01_eternal_archive_world.html</span></a><a class="v4-card" href="/w02_living_die_world.html"><strong style="color:#f6d878;">W02</strong><span>/w02_living_die_world.html</span></a><a class="v4-card" href="/w03_umbrella_galaxy_world.html"><strong style="color:#f6d878;">W03</strong><span>/w03_umbrella_galaxy_world.html</span></a><a class="v4-card" href="/w04_living_agora_world.html"><strong style="color:#f6d878;">W04</strong><span>/w04_living_agora_world.html</span></a><a class="v4-card" href="/w05_chamber_of_possibilities_world.html"><strong style="color:#f6d878;">W05</strong><span>/w05_chamber_of_possibilities_world.html</span></a><a class="v4-card" href="/w06_software_factory_world.html"><strong style="color:#f6d878;">W06</strong><span>/w06_software_factory_world.html</span></a><a class="v4-card" href="/w07_observatory_intelligence_world.html"><strong style="color:#f6d878;">W07</strong><span>/w07_observatory_intelligence_world.html</span></a><a class="v4-card" href="/w08_time_machine_world.html"><strong style="color:#f6d878;">W08</strong><span>/w08_time_machine_world.html</span></a><a class="v4-card" href="/w09_chamber_of_trust_world.html"><strong style="color:#f6d878;">W09</strong><span>/w09_chamber_of_trust_world.html</span></a><a class="v4-card" href="/w10_intelligence_universe_world.html"><strong style="color:#f6d878;">W10</strong><span>/w10_intelligence_universe_world.html</span></a><a class="v4-card" href="/w11_underground_mine_world.html"><strong style="color:#f6d878;">W11</strong><span>/w11_underground_mine_world.html</span></a><a class="v4-card" href="/w12_space_worlds_world.html"><strong style="color:#f6d878;">W12</strong><span>/w12_space_worlds_world.html</span></a><a class="v4-card" href="/w13_social_universe.html"><strong style="color:#f6d878;">W13</strong><span>/w13_social_universe.html</span></a><a class="v4-card" href="/w14_software_hospital_world.html"><strong style="color:#f6d878;">W14</strong><span>/w14_software_hospital_world.html</span></a><a class="v4-card" href="/w15_cinema_world.html"><strong style="color:#f6d878;">W15</strong><span>/w15_cinema_world.html</span></a><a class="v4-card" href="/w16_web3_services_world.html"><strong style="color:#f6d878;">W16</strong><span>/w16_web3_services_world.html</span></a><a class="v4-card" href="/w17_idea_foundry_world.html"><strong style="color:#f6d878;">W17</strong><span>/w17_idea_foundry_world.html</span></a><a class="v4-card" href="/w18_sovereign_estates_world.html"><strong style="color:#f6d878;">W18</strong><span>/w18_sovereign_estates_world.html</span></a><a class="v4-card" href="/w19_global_merchant_alliance_world.html"><strong style="color:#f6d878;">W19</strong><span>/w19_global_merchant_alliance_world.html</span></a><a class="v4-card" href="/w20_wallet_exchange_world.html"><strong style="color:#f6d878;">W20</strong><span>/w20_wallet_exchange_world.html</span></a><a class="v4-card" href="/w21_blockchain_world.html"><strong style="color:#f6d878;">W21</strong><span>/w21_blockchain_world.html</span></a><a class="v4-card" href="/w22_eternal_gallery_nfts_world.html"><strong style="color:#f6d878;">W22</strong><span>/w22_eternal_gallery_nfts_world.html</span></a><a class="v4-card" href="/w23_eternal_builders_world.html"><strong style="color:#f6d878;">W23</strong><span>/w23_eternal_builders_world.html</span></a><a class="v4-card" href="/w24_infinite_academy_world.html"><strong style="color:#f6d878;">W24</strong><span>/w24_infinite_academy_world.html</span></a><a class="v4-card" href="/w25_eternal_spellforge_world.html"><strong style="color:#f6d878;">W25</strong><span>/w25_eternal_spellforge_world.html</span></a><a class="v4-card" href="/w26_vault_of_eternity_world.html"><strong style="color:#f6d878;">W26</strong><span>/w26_vault_of_eternity_world.html</span></a><a class="v4-card" href="/w27_crystal_dominion_world.html"><strong style="color:#f6d878;">W27</strong><span>/w27_crystal_dominion_world.html</span></a><a class="v4-card" href="/w28_constellation_of_minds_world.html"><strong style="color:#f6d878;">W28</strong><span>/w28_constellation_of_minds_world.html</span></a><a class="v4-card" href="/w29_sovereign_shield_world.html"><strong style="color:#f6d878;">W29</strong><span>/w29_sovereign_shield_world.html</span></a>
-    </div>
-  </div>
+<body>
+<div class="plate" style="background-image:url('/cities-v65/CITY_PLATE_01_ATLANTIS_BIOLUMINESCENT_GOLDEN_HARBOR_2K.jpg')"></div><div class="shade"></div><div class="frame"></div>
+<main class="inner">
+  <div class="kick">One living civilization</div>
+  <img class="coin" src="/icons/provadia-coin-512.png" alt="PROVADIA">
+  <h1>PROVADIA</h1>
+  <div class="sub">154 Islands — The Nervous System</div>
+  <div class="line"></div>
+  <div class="rings"><span><b>29</b> Wonders</span><span><b>30</b> Sky-Islands</span><span><b>19</b> Living Earth</span><span><b>20</b> Embassies</span><span><b>39</b> Multiverse</span><span><b>10</b> Planets</span><span><b>6</b> Machine-Islands</span><span><b>#137</b> Aeternum</span></div>
+  <a class="enter" href="/nervous-system/">Enter the Nervous System</a>
+  <nav class="doors">
+    <a href="/cities-v65/">The Cities</a><a href="/islands-v65/">The Islands</a>
+    <a href="/planets-v65/">The Planets</a><a href="/living_book.html">The Living Book</a>
+  </nav>
+  <div class="note" id="pv-note">Opening the island ocean… touch anywhere to stay</div>
+  <div class="prod">A PROVADIA Production.</div>
+</main>
+
+<script>
+(function(){
+  var t=setTimeout(function(){location.replace('/nervous-system/')},1200);
+  ['pointerdown','keydown','touchstart','wheel'].forEach(function(e){
+    addEventListener(e,function(){clearTimeout(t);var n=document.getElementById('pv-note');if(n)n.textContent='The ocean is waiting — enter when you are ready.'},{once:true,passive:true});
+  });
+})();
+</script>
 </body>
 </html>
