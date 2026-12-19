@@ -267,8 +267,12 @@ export async function mountVariant4FrontGateV54(container, opts = {}) {
     sessionState.citizenId = `CITIZEN-${sessionState.provider.toUpperCase()}-V55`;
     try {
       localStorage.setItem('provadia.authSession.v12', JSON.stringify({
-        signedIn: true, provider: sessionState.provider, email: sessionState.email,
-        citizenId: sessionState.citizenId, authenticatedAtUtc: new Date().toISOString(),
+        signedIn: true,
+        sessionToken: 'v55_tok_' + Date.now().toString(36),
+        provider: sessionState.provider,
+        email: sessionState.email,
+        citizenId: sessionState.citizenId,
+        authenticatedAtUtc: new Date().toISOString(),
       }));
     } catch (_) {}
     authStatusEl.style.color = '#34d399';

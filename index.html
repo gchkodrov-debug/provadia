@@ -133,6 +133,20 @@
     window.pinSocialBeacon = function(id){ window.pinnedSocialBeaconId = id || null; return window.pinnedSocialBeaconId; };
     window.unpinSocialBeacon = function(){ window.pinnedSocialBeaconId = null; return null; };
     window.getSocialOrbitState = function(){ return { paused: window.socialOrbitPaused, phase: window.socialOrbitPhase, speed: window.socialOrbitSpeed, dir: window.socialOrbitDir, pinned: window.pinnedSocialBeaconId }; };
+    // Zero-404 Mural Video Guard: skip un-deployed /facades-v65/videos/*.mp4 requests while !window.__PV_SHOW_MURALS__
+    (function(){
+      var d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+      if (d && d.set) {
+        Object.defineProperty(HTMLVideoElement.prototype, 'src', {
+          configurable: true, enumerable: true,
+          get: function(){ return d.get ? d.get.call(this) : ''; },
+          set: function(v){
+            if (!window.__PV_SHOW_MURALS__ && typeof v === 'string' && v.indexOf('/facades-v65/videos/') !== -1) return;
+            d.set.call(this, v);
+          }
+        });
+      }
+    })();
   </script>
 </head>
 <body class="on-landing">
