@@ -117,3 +117,45 @@ async function boot(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 export default boot;
+
+// ---- v65.6 ALL THREE MOUNTED (Muse, Founder order 2026-12-18 18:03 CT) ----
+// Omni-Search+bell, W19 affiliate+SEO JSON-LD, 10-skin wardrobe+animated citizens.
+// Each module isolated in its own try/catch: one failing can never break the page.
+// Avatar note: its autoboot passes window.__PROVADIA_LIVE_SCENE__ (our ctx object
+// {THREE,scene,camera,renderer}) where a Scene is expected, so we disable autoboot
+// and call its own exported functions with the real scene instead. Module unedited.
+(async()=>{
+ const ready=()=>document.readyState==='loading'?new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true})):Promise.resolve();
+ await ready();
+ window.__PV_V656_MOUNTED__=window.__PV_V656_MOUNTED__||{};
+ try{ await import('/v65/provadia_v65_6_omni_search_notifications_autofactory_dropin.mjs');
+      window.__PV_V656_MOUNTED__.omni=!!document.getElementById('provadia-v65-6-crown-hud');
+      console.info('[PROVADIA v65.6] omni-search mounted=',window.__PV_V656_MOUNTED__.omni);
+ }catch(e){console.warn('[PROVADIA v65.6] omni failed',e)}
+ try{ const aff=await import('/v65/provadia_v65_6_w19_affiliate_and_seo_dropin.mjs');
+      const remount=()=>{try{return aff.mountShowroomPedestalShareButtons()}catch(e){return{mountedCount:0}}};
+      [3000,8000,20000].forEach(t=>setTimeout(remount,t));
+      // Pages with no showroom pedestals still get the affiliate door (link only).
+      if(!document.querySelector('.provadia-v65-6-share-earn-btn')&&/^(\/|\/index\.html|\/suites\/|\/my_home\.html)$/i.test(location.pathname)&&!document.getElementById('pv-v656-share')){
+       const a=document.createElement('a');a.id='pv-v656-share';a.href='/affiliate-seo-v65/';
+       a.textContent='Share & Earn 15%–30%';
+       a.style.cssText='position:fixed;left:14px;bottom:16px;z-index:2147482999;background:#050505;color:#f5c85b;border:1px solid #c9a24a;border-radius:999px;padding:8px 14px;font:700 12px system-ui;text-decoration:none;box-shadow:0 4px 18px #0009';
+       document.body.append(a);}
+      window.__PV_V656_MOUNTED__.affiliate=document.documentElement.getAttribute('data-provadia-v65-6-w19-seo');
+      console.info('[PROVADIA v65.6] affiliate+SEO',window.__PV_V656_MOUNTED__.affiliate);
+ }catch(e){console.warn('[PROVADIA v65.6] affiliate failed',e)}
+ try{ window.__PROVADIA_V65_6_DISABLE_AUTOBOOT__=true;
+      const av=await import('/v65/provadia_v65_6_avatar_wardrobe_and_animated_citizens_dropin.mjs');
+      av.mountPersonalHubDualWardrobeUI();
+      const _pill=document.querySelector('#provadia-v65-6-wardrobe-hud .pv656-pill'); if(_pill)_pill.style.bottom='140px'; // clear of support+drawer buttons
+      let THREE=null; try{THREE=await import('three')}catch(e){}
+      if(THREE){ av.installZeroTouchSceneAvatarHook(THREE);
+       (window.__PROVADIA_LIVE_SCENES__||[]).forEach(c=>{try{if(c&&c.scene)av.attachAnimatedCitizensToScene({THREE,scene:c.scene})}catch(e){}});
+       window.addEventListener('provadia:scene-ready',ev=>{try{const d=ev.detail||{};if(d.scene)av.attachAnimatedCitizensToScene({THREE:d.THREE||THREE,scene:d.scene})}catch(e){}});
+      }
+      window.__PV_V656_MOUNTED__.wardrobe=!!document.getElementById('provadia-v65-6-wardrobe-hud');
+      window.__PV_V656_MOUNTED__.citizenHook=!!THREE;
+      console.info('[PROVADIA v65.6] wardrobe=',window.__PV_V656_MOUNTED__.wardrobe,'citizenHook=',!!THREE);
+ }catch(e){console.warn('[PROVADIA v65.6] avatars failed',e)}
+})();
+// ---- end v65.6 all three ----
