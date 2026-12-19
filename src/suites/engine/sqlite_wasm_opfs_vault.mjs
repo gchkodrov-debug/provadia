@@ -37,6 +37,10 @@ const SCHEMA_TABLES = [
   'documents_notary',
   'blade_projects',
   'vault_snapshots',
+  'web3_tax_lots',
+  'web3_approvals',
+  'web3_portfolio',
+  'web3_invoices',
 ];
 
 const IDB_NAME = 'provadia_v49_vault_idb';

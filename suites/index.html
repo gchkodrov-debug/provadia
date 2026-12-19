@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROVADIA v54.0.0 — 97 Living Softwares & 3x 20-in-1 Trilogy Showroom</title>
+  <title>PROVADIA v55.0.0 — 116 Living Softwares & 4x 20-in-1 Horological Quartet</title>
   <script src="/provadia_site_config.js"></script>
   <script src="/provadia_api_bridge.js"></script>
   <script src="/provadia_signin_gate_v12.js"></script>
@@ -17,15 +17,16 @@
   </script>
   <link rel="stylesheet" href="/css/provadia_ipad_tablet_v48.css" />
   <link rel="stylesheet" href="/css/provadia_mechanical_horology_v54.css" />
+  <link rel="stylesheet" href="/css/provadia_surfer_horology_v55.css" />
 </head>
-<body style="margin:0;background:#040812;color:#eef6ff;min-height:100vh;">
-  <div style="max-width:1380px;margin:0 auto;padding:12px 16px 0;">
-    <header class="v4-topbar">
-      <div class="v4-brand-title" id="suites-v54-deeplink-banner">PROVADIA v54.0.0 • 97 LIVING SOFTWARES SHOWROOM</div>
+<body style="margin:0;background:#050505;color:#eef6ff;min-height:100vh;">
+  <div style="width:100%;padding:8px 18px;box-sizing:border-box;background:#050505;border-bottom:1px solid rgba(245,200,76,0.22);">
+    <header class="v4-topbar" style="margin:0;background:#050505;border-color:rgba(245,200,76,0.38);">
+      <div class="v4-brand-title" id="suites-v54-deeplink-banner">PROVADIA v55.0.0 • 116 LIVING SOFTWARES (80 SUITE BLADES + 36 WORLD FLAGSHIPS)</div>
       <div class="v4-top-actions">
         <a class="v4-btn v4-btn-primary" href="/?stay=city&enter=1">BACK TO 3D CITY</a>
-        <a class="v4-btn" href="/living_book.html">LIVING BOOK (101)</a>
-        <a class="v4-btn" href="/karpathy_self_healer_v54.html">KARPATHY HEALER</a>
+        <a class="v4-btn" href="/book/">LIVING BOOK (101)</a>
+        <a class="v4-btn" href="/tools/">36 FLAGSHIPS &amp; TOOLS</a>
         <a class="v4-btn" href="/support_panel.html">CUSTOMER SUPPORT</a>
       </div>
     </header>
@@ -33,25 +34,24 @@
   <main id="suites-page-root"></main>
   <script type="module">
     import { renderCrownShowcaseContent } from '/src/suites/crown_trilogy_showcase_v49.mjs';
+    import { resolveSuiteByQuery } from '/src/suites/trilogy_registry_v49.mjs';
+
     const qs = new URLSearchParams(window.location.search);
-    const suiteMap = {
-      youth: 'hypernova_youth_20in1',
-      creator: 'apex_creator_20in1',
-      empire: 'sovereign_empire_20in1',
-    };
-    const rawSuite = (qs.get('suite') || 'hypernova_youth_20in1').toLowerCase();
-    const initialSuiteId = suiteMap[rawSuite] || qs.get('suite') || 'hypernova_youth_20in1';
+    const rawSuite = qs.get('suite') || 'web3';
+    const initialSuiteId = resolveSuiteByQuery(rawSuite);
     const crown = renderCrownShowcaseContent(document.getElementById('suites-page-root'), { initialSuiteId });
     window.PROVADIA_V49_CROWN = crown;
 
     const rawBlade = (qs.get('blade') || '').trim();
     if (rawBlade) {
-      const prefix = initialSuiteId.startsWith('sovereign') ? 'SE' : (initialSuiteId.startsWith('apex') ? 'AP' : 'HY');
+      const prefix = initialSuiteId.startsWith('web3')
+        ? 'W3'
+        : (initialSuiteId.startsWith('sovereign') ? 'SE' : (initialSuiteId.startsWith('apex') ? 'AP' : 'HY'));
       const bladeCode = /^\d+$/.test(rawBlade) ? (prefix + '-' + rawBlade.padStart(2, '0')) : rawBlade.toUpperCase();
       setTimeout(() => {
         try { crown.openBlade(bladeCode); } catch (_) {}
         const bEl = document.getElementById('suites-v54-deeplink-banner');
-        if (bEl) bEl.textContent = 'PROVADIA v54.0.0 • DEEP-LINKED BLADE: ' + bladeCode + ' (' + initialSuiteId.toUpperCase() + ')';
+        if (bEl) bEl.textContent = 'PROVADIA v55.0.0 • DEEP-LINKED BLADE: ' + bladeCode + ' (' + initialSuiteId.toUpperCase() + ')';
         window.__PROVADIA_SUITES_DEEPLINK_V54__ = { suiteId: initialSuiteId, bladeCode, opened: true };
       }, 80);
     }
@@ -60,7 +60,7 @@
   <script type="module" src="/src/worlds/clues/ChroniclesClueOracle.mjs"></script>
   <script type="module" src="/js/provadia_diamond_forge_hub_v52.mjs"></script>
   <script type="module" src="/js/provadia_town_story_sync_v54.mjs"></script>
-<script type="module" src="/v65_lamborghini_visuals/provadia_v65_master_lamborghini_autoloader.mjs"></script>
-<script type="module" src="/v65/provadia_auto_sync_registry_engine.mjs"></script>
+  <script type="module" src="/v65_lamborghini_visuals/provadia_v65_master_lamborghini_autoloader.mjs"></script>
+  <script type="module" src="/v65/provadia_auto_sync_registry_engine.mjs"></script>
 </body>
 </html>

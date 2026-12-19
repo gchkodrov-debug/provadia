@@ -13,9 +13,6 @@
 import { i18nFx } from './i18n_fx_engine.mjs';
 import { sharedVault } from './sqlite_wasm_opfs_vault.mjs';
 import { triggerBrowserDownload, sha256Hex } from './open_exporters_v49.mjs';
-import { openYouTubeWalkthroughModal } from '/js/provadia_youtube_theater_v50.mjs';
-import { openMuseSupportDrawer } from '/js/provadia_muse_support_orb_v50.mjs';
-import { getBladeDiamondSpec, runBladeDiamondEngine } from '../../diamonds/blade_diamond_map_v52.mjs';
 
 export function renderBladeWorkstation(hostEl, bladeSpec, { onBackToRing, onVaultSynced } = {}) {
   if (!hostEl || !bladeSpec) return null;
@@ -43,9 +40,9 @@ export function renderBladeWorkstation(hostEl, bladeSpec, { onBackToRing, onVaul
   root.setAttribute('data-blade-id', bladeSpec.id);
   root.style.cssText = [
     'display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;',
-    'background:linear-gradient(155deg, rgba(7,11,20,0.98), rgba(11,24,42,0.96));',
-    'border:1px solid rgba(0,229,255,0.48);color:#eef6ff;font-family:Segoe UI,system-ui,sans-serif;',
-    'box-shadow:0 20px 60px rgba(0,0,0,0.75);',
+    'background:rgba(10,12,18,0.68);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);',
+    'border:1px solid rgba(245,200,76,0.42);color:#eef6ff;font-family:Segoe UI,system-ui,sans-serif;',
+    'box-shadow:0 18px 48px rgba(0,0,0,0.65);',
   ].join('');
 
   // Top Header Bar
@@ -73,35 +70,12 @@ export function renderBladeWorkstation(hostEl, bladeSpec, { onBackToRing, onVaul
   const btnDemo = mkBtn(`ws-demo-${bladeSpec.id}`, i18nFx.t('loadDemo'), '#5ceab8', 'rgba(92,234,184,0.16)', '#b8ffe5');
   const btnSync = mkBtn(`ws-sync-${bladeSpec.id}`, 'Sync to SQLite Vault', '#00e5ff', 'rgba(0,229,255,0.16)', '#aef7ff');
   const btnExport = mkBtn(`ws-export-${bladeSpec.id}`, `${i18nFx.t('exportFile')} (${bladeSpec.exportExt})`, '#f5c85b', 'rgba(245,200,91,0.18)', '#ffe7a3');
-  const btnYoutube = mkBtn(`ws-yt-${bladeSpec.id}`, '▶ Watch 60s YouTube Walkthrough', '#ff3b4e', 'rgba(255,59,78,0.16)', '#ffd6da');
-  const btnSupport = mkBtn(`ws-support-${bladeSpec.id}`, '🛟 24/7 Support', '#a78bfa', 'rgba(167,139,250,0.16)', '#e9ddff');
   const btnBack = mkBtn(`ws-back-${bladeSpec.id}`, i18nFx.t('closeStudio'), 'rgba(255,255,255,0.32)', 'rgba(255,255,255,0.08)', '#eef6ff');
 
-  btnYoutube.addEventListener('click', () => openYouTubeWalkthroughModal(bladeSpec.id, bladeSpec.name));
-  btnSupport.addEventListener('click', () => openMuseSupportDrawer({
-    door: 'web_suite',
-    suiteId: bladeSpec.suiteId,
-    bladeId: bladeSpec.id,
-    appVersion: '52.0.0',
-  }));
-
-  const diamondSpec = getBladeDiamondSpec(bladeSpec.id);
-  const btnDiamond = mkBtn(`ws-diamond-run-${bladeSpec.id}`, diamondSpec.actionLabel, '#00e5ff', 'rgba(0,229,255,0.18)', '#f5c85b');
-  btnDiamond.addEventListener('click', async () => {
-    const out = await runBladeDiamondEngine(bladeSpec.id, state.fields);
-    outPre.textContent = `[DIAMOND ENGINE: ${out.engine}]\n${out.summaryText}\n\n${outPre.textContent}`;
-  });
-
-  actionRow.append(btnDemo, btnSync, btnExport, btnDiamond, btnYoutube, btnSupport);
+  actionRow.append(btnDemo, btnSync, btnExport);
   if (typeof onBackToRing === 'function') actionRow.appendChild(btnBack);
   hdr.append(titleWrap, actionRow);
   root.appendChild(hdr);
-
-  const diamondBar = document.createElement('div');
-  diamondBar.id = `ws-diamond-bar-${bladeSpec.id}`;
-  diamondBar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 9px;border-radius:8px;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.28);font-size:10px;color:#aef7ff;';
-  diamondBar.innerHTML = `<span>💎 <b>v52 Diamonds:</b> ${diamondSpec.diamonds.join(' · ')}</span><span style="color:#5ceab8;font-weight:800;">🛡️ PII Privacy Shield: ON · DOMPurify XSS: ON</span>`;
-  root.appendChild(diamondBar);
 
   // Split Body: Controls + Interactive Canvas / Output
   const grid = document.createElement('div');

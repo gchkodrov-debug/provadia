@@ -115,6 +115,8 @@
   @media (max-width: 600px) { .nft-grid { grid-template-columns: 1fr; } .nft-cover { width: 100%; height: 200px; } }
 </style>
   <link rel="stylesheet" href="/css/provadia_ipad_tablet_v48.css" />
+  <link rel="stylesheet" href="/css/provadia_mechanical_horology_v54.css" />
+  <link rel="stylesheet" href="/css/provadia_surfer_horology_v55.css" />
 </head>
 <body class="prv-screen-body">
 <div id="provadia-screens-nav-root"></div>
@@ -326,10 +328,8 @@
           </div>
         </div>
       </div>
-      <div class="sub-card">
-        <video class="nft-video" controls playsinline muted preload="metadata" poster="https://gateway.irys.xyz/FazE3gdT7SvqV9QRyBfhJfK83C7q5ajRXL2hK8Qaeq2X">
-          <source src="https://gateway.irys.xyz/CMSFgLLpmUwdMtujYyG44wKXa5aA3nfNsSzHNYvwpu9L" type="video/mp4" />
-        </video>
+      <div class="sub-card" style="background:#050505;padding:0;overflow:hidden;">
+        <div id="provadia-coin-1of1-surfer240"></div>
       </div>
     </div>
   </section>
@@ -356,6 +356,9 @@ import {
   buildAndSignJupiterSwap,
   mountSurferRibbon,
 } from '/js/provadia_blockchain_core_v18.mjs';
+
+import { mountNftSurferShowcaseV55 } from '/js/provadia_nft_surfer_showcase_v55.mjs';
+try { mountNftSurferShowcaseV55('#provadia-coin-1of1-surfer240'); } catch (_) {}
 
 let phantomProvider = null;
 let phantomPubKey = null;

@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>(function(){try{var q=new URLSearchParams(location.search);if(q.get('stay')==='city'||q.get('enter')==='1'){location.replace('/nervous-system/');}}catch(e){}})();</script>
 <script src="/provadia_site_config.js"></script>
 <script src="/provadia_api_bridge.js"></script>
 <script src="/provadia_signin_gate_v12.js"></script>
@@ -42,7 +41,7 @@
   }
 }
 </script>
-<script>if ('serviceWorker' in navigator && window.location.protocol === 'https:') { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(() => {})); }</script>
+<script>if ('serviceWorker' in navigator && window.location.protocol === 'https:') { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {})); }</script>
 <style>
   :root { --bg: #07131e; --gold: #f0c975; --cyan: #54ecff; --mint: #5ceab8; --ink: #f3f8ff; --muted: rgba(214,232,248,0.82); --glass: rgba(7,16,26,0.90); --border: rgba(240,201,117,0.40); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -89,8 +88,8 @@
   #loading-banner { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); z-index: 25; background: var(--glass); border: 1px solid var(--gold); padding: 6px 12px; font-size: 10px; color: var(--gold); }
   #loading-banner.done { display: none; }
 
-  /* File 230: Pure Mechanical Cylinder Landing Veil — ZERO external HTML clutter at rest */
-  #landing-veil { position: fixed; inset: 0; z-index: 60; display: block; background: #000000; transition: opacity 0.35s ease; overflow: hidden; }
+  /* File 230 + v55.0.0: Pure #050505 Mechanical 240-Frame Front Door Veil */
+  #landing-veil { position: fixed; inset: 0; z-index: 60; display: block; background: #050505; transition: opacity 0.35s ease; overflow-x: hidden; overflow-y: auto; }
   #landing-veil.entered { display: none; }
   #coin-door-auth-sheet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; display: none; flex-direction: column; gap: 9px; width: min(410px, calc(100vw - 32px)); padding: 16px 18px; border-radius: 16px; background: rgba(4, 10, 20, 0.94); border: 1px solid rgba(84, 236, 255, 0.52); box-shadow: 0 24px 72px rgba(0, 0, 0, 0.85), 0 0 36px rgba(84, 236, 255, 0.18); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); text-align: left; }
   #coin-door-auth-sheet.is-open { display: flex; }
@@ -117,10 +116,10 @@
   }
 }
 </script>
-<script type="module" src="/v65/provadia_front_door_v657.mjs"></script>
   <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
   <link rel="stylesheet" href="/css/provadia_ipad_tablet_v48.css" />
   <link rel="stylesheet" href="/css/provadia_mechanical_horology_v54.css"/>
+  <link rel="stylesheet" href="/css/provadia_surfer_horology_v55.css"/>
   <script>
     // v54 Zero-3D-Touch Shim: initializes Aurelia W13 orbit state referenced by frozen aurelia_golden_capital_v10.mjs
     window.socialOrbitPaused = false;

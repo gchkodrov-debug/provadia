@@ -167,9 +167,8 @@ export function evaluateV49Checkout({
     savingsUsd,
     localizedBaseDisplay: i18nFx.formatCurrency(baseUsd),
     localizedNetDisplay: i18nFx.formatCurrency(netUsd),
-    deedReceiptId: `DEED-V51-${(list[0]?.id || 'ASSET').toUpperCase()}-${Date.now().toString(36).toUpperCase()}`,
+    deedReceiptId: `DEED-V49-${(list[0]?.id || 'ASSET').toUpperCase()}-${Date.now().toString(36).toUpperCase()}`,
     contractsPipeline: cleanRail === 'chain_777111_contracts' ? CONTRACTS_PIPELINE_22 : null,
-    stripeTaxConfig: isPureSoftware ? { automatic_tax: { enabled: true }, tax_id_collection: { enabled: true } } : null,
     w19AffiliateSplit: resolvedAffId
       ? {
           singleLevelOnly: true,
@@ -232,7 +231,7 @@ export function openCheckout4RailV49Modal(item, opts = {}) {
       <div class="p49-rails">
         ${isPureSw ? `
           <button type="button" class="p49-rail" data-rail-v49="stripe">
-            <div style="font-size:11px;font-weight:800;color:#93c5fd;">Rail 1 · Stripe + Auto VAT/GST Tax</div>
+            <div style="font-size:11px;font-weight:800;color:#93c5fd;">Rail 1 · Stripe (Standard)</div>
             <div style="font-size:13px;font-weight:900;">${i18nFx.formatCurrency(baseUsd)} ($${baseUsd.toFixed(2)} USD)</div>
           </button>
           <button type="button" class="p49-rail" data-rail-v49="paypal">

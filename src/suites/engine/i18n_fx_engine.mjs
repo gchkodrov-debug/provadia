@@ -36,10 +36,10 @@ export const SUPPORTED_CURRENCIES = Object.freeze([
 
 export const I18N_DICTIONARY = Object.freeze({
   EN: {
-    crownTitle: 'PROVADIA 20-IN-1 LIVING HOLOGRAM TRILOGY',
-    crownSubtitle: '60 Living Working Software Blades · Shared Local SQLite-WASM/OPFS Vault · Zero Monthly SaaS Subscriptions',
-    counterSuites: '3 Flagship 20-in-1 Generational Hologram Super-Suites (60 Integrated Blades)',
-    counterStandalone: '25 Standalone Living Softwares',
+    crownTitle: 'PROVADIA 4x 20-IN-1 HOROLOGICAL SOFTWARE QUARTET (116 LIVING SOFTWARES)',
+    crownSubtitle: '80 Live Super-Suite Blades + 36 World Flagships · Shared Local SQLite-WASM/OPFS Vault · Zero Monthly SaaS Subscriptions',
+    counterSuites: '4 Flagship 20-in-1 Living Horology Super-Suites (80 Integrated Blades)',
+    counterStandalone: '26 Hero & Standalone World Flagships + 10 OneJobKits PDFs (36 Flagships)',
     counterPdfs: '10 OneJobKits Living Instrument PDFs',
     loadDemo: '1-Click Load Live Demo Project',
     exportFile: 'Export Open File',

@@ -224,7 +224,7 @@ export const APEX_CREATOR_BLADES = [
       { key: 'title', label: 'Paper / Source Title', type: 'text' },
       { key: 'year', label: 'Year', type: 'number' },
     ],
-    defaultData: { style: 'IEEE', author: 'Nakamoto, S. & Chkodrov, G.', title: 'Local-First Encrypted WebAssembly Civilizations', year: 2026 },
+    defaultData: { style: 'IEEE', author: 'Nakamoto, S. & Citizen Passport', title: 'Local-First Encrypted WebAssembly Civilizations', year: 2026 },
     demoData: () => ({ style: 'APA', author: 'Vaswani, A. et al.', title: 'Attention Is All You Need', year: 2017 }),
     compute: (f) => ({ text: `CITATION (${f.style}): ${f.author} (${f.year}). "${f.title}."\nDaily Query Cap: UNLIMITED · Offline Literature Vault Synced` }),
     buildExport: (f) => ({ filename: 'AP-10_references.bib', mimeType: 'text/plain', content: `@article{provadia_${f.year},\n  author = {${f.author}},\n  title = {${f.title}},\n  year = {${f.year}}\n}\n` }),
