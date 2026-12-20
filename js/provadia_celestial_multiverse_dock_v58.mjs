@@ -25,6 +25,10 @@ export function mountCelestialMultiverseDockV58() {
     <a href="/earth_cities/" style="height:28px;padding:0 8px;border-radius:7px;border:1px solid #f5c85b;background:#070b14;color:#f5c85b;font-size:10px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">177 EARTH</a>
     <a href="/sanctuaries/" style="height:28px;padding:0 8px;border-radius:7px;border:1px solid #5ceab8;background:#070b14;color:#5ceab8;font-size:10px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">108 SANCTUARIES</a>
     <a href="/walkin_estates/" style="height:28px;padding:0 8px;border-radius:7px;border:1px solid #00e5ff;background:#070b14;color:#00e5ff;font-size:10px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">3-MODE CASTLES</a>
+    <a href="/embassy_row/" style="height:28px;padding:0 8px;border-radius:7px;border:1px solid #f5c85b;background:#070b14;color:#f5c85b;font-size:10px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">EE-01..05 EMBASSY</a>
+    <a href="/orbital_hangar/" style="height:28px;padding:0 8px;border-radius:7px;border:1px solid #00e5ff;background:#070b14;color:#00e5ff;font-size:10px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">ORBIT-01</a>
+    <a href="/abyss_trident/" style="height:28px;padding:0 8px;border-radius:7px;border:1px solid #5ceab8;background:#070b14;color:#5ceab8;font-size:10px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">ABYSS-01</a>
+    <a href="/grand_prix/" style="height:28px;padding:0 8px;border-radius:7px;border:1px solid #f5c85b;background:#070b14;color:#f5c85b;font-size:10px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;">GP-01</a>
   `;
   document.body.appendChild(pill);
 

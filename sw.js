@@ -7,7 +7,7 @@
  *      rolls back all new staging/target caches, NEVER calls skipWaiting(), and REJECTS install so the active SW & caches remain 100% intact.
  *   4. Non-destructive activate: preserves immediate prior validated working cache (N-1 rollback) AND all unrelated caches (outside managed prefixes).
  */
-const SW_RELEASE_VERSION = '58.0.0-living-earth-multiverse';
+const SW_RELEASE_VERSION = '59.0.0-enterprise-orbit-abyss-grandprix';
 /* v65.7 EMERGENCY UNIFICATION — why this file changed (measured 2026-12-18):
  * The live worker could NEVER install: 35 of 249 required SHA-256 pins no
  * longer matched the live site (34 mutable HTML documents that legitimately
@@ -20,8 +20,8 @@ const SW_RELEASE_VERSION = '58.0.0-living-earth-multiverse';
  * (4) activate deletes EVERY cache that is not this version (v54 included);
  * (5) navigations are network-first with no HTTP-cache reuse, cache only as
  * an offline fallback from THIS version. Everything else is untouched. */
-const CACHE_NAME = 'provadia-shell-v58-0';
-const COMPUTER_CACHE_NAME = 'provadia-computer-v58-0';
+const CACHE_NAME = 'provadia-shell-v59-0';
+const COMPUTER_CACHE_NAME = 'provadia-computer-v59-0';
 const SHELL_STAGING_CACHE = CACHE_NAME + '__staging';
 const COMPUTER_STAGING_CACHE = COMPUTER_CACHE_NAME + '__staging';
 const MANAGED_SHELL_PREFIX = 'provadia-shell-';
@@ -271,7 +271,21 @@ const SHELL_URLS = [
   "/great_wall/index.html",
   "/sanctuaries/index.html",
   "/museums/index.html",
-  "/walkin_estates/index.html"
+  "/walkin_estates/index.html",
+  "/src/enterprise_brand_shield_v59.mjs",
+  "/src/orbital_shuttle_and_starcruiser_v59.mjs",
+  "/src/abyssal_submarine_and_swim_v59.mjs",
+  "/src/bulgaria_heraclea_serdica_v59.mjs",
+  "/src/grand_prix_superspeedway_v59.mjs",
+  "/src/electric_floating_sea_cities_v59.mjs",
+  "/config/founder_price_schedule_v59.json",
+  "/config/provadia_catalog_v59.json",
+  "/embassy_row/index.html",
+  "/orbital_hangar/index.html",
+  "/abyss_trident/index.html",
+  "/heraclea_serdica/index.html",
+  "/grand_prix/index.html",
+  "/sea_cities/index.html"
 ];
 
 const COMPUTER_URLS = [
@@ -2034,8 +2048,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "expectedType": "json"
   },
   "/config/founder_price_schedule.json": {
-    "bytes": 7375,
-    "sha256": "1cfcdf2197109b82ed7cfa3cd5081c4453607433397a3bd3a783d0c828b958f0",
+    "bytes": 9214,
+    "sha256": "ee4033ad331f9615bd4aaa80b545b74a8abdbb6adba9f10fec36c71677bc438e",
     "expectedType": "json"
   },
   "/world/celestial_shaders_g_a1_03_v53.mjs": {
@@ -2155,8 +2169,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 8977,
-    "sha256": "ab876d52f020a4a3099508118809bdabc5eb32b8175c0dbbba570315a526281d"
+    "bytes": 9469,
+    "sha256": "fbcdec6818823fac80293ddb074e6c9a8f30b3007ea68670b393895d76691eb1"
   },
   "/src/live_sanctuary_stream_guard.mjs": {
     "required": true,
@@ -2190,8 +2204,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 3179,
-    "sha256": "d94ad9d90f806a9cc52920c8e5554ec9594ad19149b2c6bd9448b94a08d6003a"
+    "bytes": 4161,
+    "sha256": "cd968301e986d9e334226a4bf44a0616696e5eb347d6e4460a963a40868813e9"
   },
   "/config/founder_price_schedule_v58.json": {
     "required": true,
@@ -2204,8 +2218,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "json",
-    "bytes": 283661,
-    "sha256": "3646d5c9b0c91c4f97c50833294e2fb198f723e72f959c01e84e0e6b35165859"
+    "bytes": 285591,
+    "sha256": "25dddf0d301ab9b31a0d215550c7f66278b52bfe08b901cc75b68e83420023d6"
   },
   "/islands/index.html": {
     "required": true,
@@ -2239,8 +2253,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 7755,
-    "sha256": "bc3e48578183de56684f3d972e2d015d3bfc4895f03ed1e096d47d94a7f4e100"
+    "bytes": 7883,
+    "sha256": "6240ed712eedea1e56a4f4bb08c19a41b79cfbf66e4ff01ccf603d5ba59b4ef3"
   },
   "/great_wall/index.html": {
     "required": true,
@@ -2269,6 +2283,104 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "expectedType": "html",
     "bytes": 3140,
     "sha256": "c3de667cf4445c70d7b9352c8fee2cf0a1d5860f1fbb45c38ff23acdd8c74224"
+  },
+  "/src/enterprise_brand_shield_v59.mjs": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "javascript",
+    "bytes": 19979,
+    "sha256": "b81ed2cd513f90ba326a8c45776c4020de83279453c3c2b5140e2aac51b680b5"
+  },
+  "/src/orbital_shuttle_and_starcruiser_v59.mjs": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "javascript",
+    "bytes": 12415,
+    "sha256": "7bd930a591f479d0b9f73480e37297dbf149ddd0e9bd27b40af1f03b7582e41f"
+  },
+  "/src/abyssal_submarine_and_swim_v59.mjs": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "javascript",
+    "bytes": 12308,
+    "sha256": "489409d18ed0bb093115d5d9487e6de9db8c690c727aff881942b577511a87a8"
+  },
+  "/src/bulgaria_heraclea_serdica_v59.mjs": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "javascript",
+    "bytes": 10434,
+    "sha256": "e959c462e6097814a2fd6e48a12127825debc40830a6bb99df8f9e6199ece7c1"
+  },
+  "/src/grand_prix_superspeedway_v59.mjs": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "javascript",
+    "bytes": 12147,
+    "sha256": "e6a886e1dae43f6c7b6c0c3234d747af1ad93d8e8914238b94723bf903d083d6"
+  },
+  "/src/electric_floating_sea_cities_v59.mjs": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "javascript",
+    "bytes": 9095,
+    "sha256": "ca9aa63541c878a0fb7a276670dad81855fe1aa3131198c3bec12dbdfaa4bdc4"
+  },
+  "/config/founder_price_schedule_v59.json": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "json",
+    "bytes": 22263,
+    "sha256": "f3b249a49da1b4e5168f3e05b03cbd9430a8b5f37fa1304a4ac20014938bd4eb"
+  },
+  "/config/provadia_catalog_v59.json": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "json",
+    "bytes": 288217,
+    "sha256": "c7dd793059bd0c14ea5afea2827660254e29b690184109711e02cce8bf3998ba"
+  },
+  "/embassy_row/index.html": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "html",
+    "bytes": 5648,
+    "sha256": "194b0c905ce827d120f0093a334827cd2329166582481e9ee1b2aec20a4dbb3e"
+  },
+  "/orbital_hangar/index.html": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "html",
+    "bytes": 4725,
+    "sha256": "0b964aeb7ea9fa4179f30667c5c05e8fc69b2cdaf58b7db73e11bd0f1479ebac"
+  },
+  "/abyss_trident/index.html": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "html",
+    "bytes": 4979,
+    "sha256": "19c60090d19b8c0466c9b9b89fe6ac62e85d5b2c123554ae790c573c7e25c0a9"
+  },
+  "/heraclea_serdica/index.html": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "html",
+    "bytes": 4651,
+    "sha256": "8389ba86a44195b86a7a131808adac1c6523d0645a58856e828c23a7991bad16"
+  },
+  "/grand_prix/index.html": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "html",
+    "bytes": 4544,
+    "sha256": "706e57d664839f4d32bb6d4fc59b404b8f302e65a1290b98d5a475de40e37a84"
+  },
+  "/sea_cities/index.html": {
+    "required": true,
+    "scope": "shell",
+    "expectedType": "html",
+    "bytes": 4449,
+    "sha256": "250b60a2610dc384e13c1805d29eeebd2013f5138e776d31685474dc2a83ee96"
   }
 };
 

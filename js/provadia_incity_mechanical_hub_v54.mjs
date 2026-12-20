@@ -69,11 +69,11 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
 
   let catalog = null;
   try {
-    const res = await fetch('/config/provadia_catalog_v58.json', { cache: 'no-cache' });
-    catalog = res.ok ? await res.json() : await fetch('/config/provadia_catalog_v54.json', { cache: 'no-cache' }).then((r) => r.json());
+    const res = await fetch('/config/provadia_catalog_v59.json', { cache: 'no-cache' });
+    catalog = res.ok ? await res.json() : await fetch('/config/provadia_catalog_v58.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : fetch('/config/provadia_catalog_v54.json', { cache: 'no-cache' }).then((x) => x.json())));
   } catch (err) {
     console.warn('[v54-hub] Failed to fetch catalog JSON, using minimal fallback:', err);
-    catalog = { worlds: [], imperialIslands: [], orbitalUnits: [], ancientMachineIslands: [], celestialPlanets: [], wonderPlanets: [], earthCorridors: [], socialChannels10: [], superSuites: [], standaloneSoftwares: [], onejobkitsPdfs: [] };
+    catalog = { worlds: [], imperialIslands: [], orbitalUnits: [], ancientMachineIslands: [], celestialPlanets: [], wonderPlanets: [], earthCorridors: [], v59FrontierRealms: [], socialChannels10: [], superSuites: [], standaloneSoftwares: [], onejobkitsPdfs: [] };
   }
 
   let matrix = null;
@@ -190,6 +190,7 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
           <button type="button" class="v54-rack-tab" data-dir-tab="machines">7 MACHINES</button>
           <button type="button" class="v54-rack-tab" data-dir-tab="planets">18 PLANETS</button>
           <button type="button" class="v54-rack-tab" data-dir-tab="earth">177 EARTH / ZOO</button>
+          <button type="button" class="v54-rack-tab" data-dir-tab="frontier">v59 FRONTIER</button>
           <button type="button" class="v54-rack-tab" data-dir-tab="orbit">94 ORBIT</button>
         </div>
         <div class="v54-rack-search">
@@ -313,6 +314,17 @@ export async function mountInCityMechanicalHubV54(bridge = {}) {
           <div class="v54-dir-name">${escapeHtml(c.name)}</div>
         </div>
         <span class="v54-dir-meta">PORTAL →</span>
+      </a>`).join('');
+    } else if (state.dirTab === 'frontier') {
+      const items = (catalog.v59FrontierRealms || []).filter((f) =>
+        !q || `${f.id} ${f.name} ${f.kind}`.toLowerCase().includes(q)
+      );
+      html = items.map((f) => `<a class="v54-dir-item" href="${escapeHtml(f.route)}" style="text-decoration:none;">
+        <div>
+          <div class="v54-dir-code">${escapeHtml(f.id)} • v59 FRONTIER</div>
+          <div class="v54-dir-name">${escapeHtml(f.name)}</div>
+        </div>
+        <span class="v54-dir-meta">ENTER →</span>
       </a>`).join('');
     } else {
       const items = (catalog.orbitalUnits || []).filter((u) =>

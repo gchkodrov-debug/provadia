@@ -16,6 +16,9 @@ export const MULTIVERSE_PORTAL_CATEGORIES = Object.freeze([
   { id: 'MUSEUMS_CC0', label: 'Smithsonian & NOAA CC0 3D Wonders', route: '/museums/', defaultCountry: 'CMA-01', color: '#ffd27e', previewKind: 'MUSEUM' },
   { id: 'ANCIENT_MACHINES', label: '7 Living Ancient Machine-Islands (AM-01..07)', route: '/islands/', defaultCountry: 'AM-01', color: '#f5c85b', previewKind: 'MACHINE' },
   { id: 'CELESTIAL_PLANETS', label: 'CP-10 Space Observatory & 11 Planets', route: '/planets/cp10_live_observatory.html', defaultCountry: 'CP-10', color: '#38bdf8', previewKind: 'PLANET' },
+  { id: 'ORBIT01_HANGAR', label: 'ORBIT-01 CC0 Shuttle & Star-Cruisers', route: '/orbital_hangar/', defaultCountry: 'OV-103', color: '#00e5ff', previewKind: 'PLANET' },
+  { id: 'ABYSS01_SUBMARINE', label: 'ABYSS-01 Submarine & Trident Palace', route: '/abyss_trident/', defaultCountry: 'ABYSS-01', color: '#5ceab8', previewKind: 'SANCTUARY' },
+  { id: 'GP01_SEA01_CITIES', label: 'GP-01 31° Grand Prix & SEA-01 Sea-Cities', route: '/grand_prix/', defaultCountry: 'GP-01', color: '#f5c85b', previewKind: 'EARTH_CITY' },
 ]);
 
 function drawMandalaPreviewCanvas(canvas, slotIdx, category, phaseOffset) {
@@ -152,9 +155,8 @@ export function mountDoctorStrangeBalconyPortals(opts = {}) {
     while (cleanups.length) { const fn = cleanups.pop(); try { fn(); } catch (_) {} }
     dock.querySelectorAll('.v58-portal-slot').forEach((n) => n.remove());
 
-    const activeTriple = modeSet === 0
-      ? MULTIVERSE_PORTAL_CATEGORIES.slice(0, 3)
-      : MULTIVERSE_PORTAL_CATEGORIES.slice(3, 6);
+    const start = modeSet * 3;
+    const activeTriple = MULTIVERSE_PORTAL_CATEGORIES.slice(start, start + 3);
 
     activeTriple.forEach((cat, idx) => {
       const btn = document.createElement('a');
@@ -194,7 +196,7 @@ export function mountDoctorStrangeBalconyPortals(opts = {}) {
   const cycleBtn = dock.querySelector('#v58-portal-cycle-btn');
   if (cycleBtn) {
     cycleBtn.addEventListener('click', () => {
-      modeSet = (modeSet + 1) % 2;
+      modeSet = (modeSet + 1) % 3;
       renderPortalRings();
     });
   }
@@ -202,7 +204,7 @@ export function mountDoctorStrangeBalconyPortals(opts = {}) {
   window.PROVADIA_BALCONY_PORTALS_V58 = {
     sourceWorld,
     categories: MULTIVERSE_PORTAL_CATEGORIES,
-    cycleDial: () => { modeSet = (modeSet + 1) % 2; renderPortalRings(); },
+    cycleDial: () => { modeSet = (modeSet + 1) % 3; renderPortalRings(); },
     emitPortalBookmark: async (catId = 'EARTH_177') => {
       const cat = MULTIVERSE_PORTAL_CATEGORIES.find((x) => x.id === catId) || MULTIVERSE_PORTAL_CATEGORIES[0];
       const em = await livingSynapseBus.emitCapsule({
