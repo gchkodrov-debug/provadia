@@ -1792,8 +1792,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 7594,
-    "sha256": "f07b834e5d01cc20ca0f91f3a3b1d61b964adbb91886ff2318c47d5bdb442183"
+    "bytes": 7581,
+    "sha256": "7a95ff0bcd51f53852d18b8ce31f562d8ccb5df0edba0e30f597fa36390b6d23"
   },
   "/src/suites/crown_trilogy_showcase_v49.mjs": {
     "required": true,
@@ -2099,8 +2099,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 40193,
-    "sha256": "b39f8434036a2386bc8a578acf46b205ab240e706c835d83af5df087d7c16114"
+    "bytes": 40180,
+    "sha256": "cda39068410fe5e72178e811fc24e62e2837453c30876f47d020b3595b6a661e"
   },
   "/src/solnik_dual_brain_v56.mjs": {
     "required": true,
@@ -2127,8 +2127,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 18480,
-    "sha256": "35892edda2f3d9844ef44e38d18e70a718eaac03abb1f071cbdc341c536c902e"
+    "bytes": 18457,
+    "sha256": "c926720f8711b184e1a3f8a14f567f79a8814826e74c5b70b19e96fb01864166"
   },
   "/src/cp10_wwt_live_observatory_v57.mjs": {
     "required": true,

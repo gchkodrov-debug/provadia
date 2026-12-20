@@ -602,6 +602,6 @@ export const SPATIAL_EMPIRE_SUITE = Object.freeze({
   coinUsdPrice: 269.10,
   coinDiscountPct: 10,
   threeYearSaasDrainUsd: 18500,
-  surferPackId: 'software_factory_foundry_240',
+  surferPackId: 'quantum_ai_core',
   blades: Object.freeze(SPATIAL_EMPIRE_BLADES),
 });

@@ -18,7 +18,7 @@ export const SUITE_SURFER_PACK_MAP = Object.freeze({
   apex_creator_20in1: 'harmonic_atlas_240',
   sovereign_empire_20in1: 'notary_ledger_502_240',
   web3_sovereign_20in1: 'scroll_501_horology_240',
-  spatial_empire_20in1: 'software_factory_foundry_240',
+  spatial_empire_20in1: 'quantum_ai_core',
 });
 
 export const SUPER_SUITES_3 = Object.freeze([
