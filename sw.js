@@ -679,8 +679,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "html",
-    "bytes": 24154,
-    "sha256": "399b3b87e6519f428f03fb7c833e82e4abbc6e257e905b5fd0bac0bd5f10dfcc"
+    "bytes": 24827,
+    "sha256": "9d5919a9641445db293336f9de4381fd14e4c70c329ea9a05c55607797f47918"
   },
   "/passport.html": {
     "required": true,
@@ -2156,7 +2156,7 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "scope": "shell",
     "expectedType": "javascript",
     "bytes": 8977,
-    "sha256": "c0e3bee7e2c4516e40a6632dd49446e6472425d4c0e7e38c71a49cda507c42e8"
+    "sha256": "ab876d52f020a4a3099508118809bdabc5eb32b8175c0dbbba570315a526281d"
   },
   "/src/live_sanctuary_stream_guard.mjs": {
     "required": true,

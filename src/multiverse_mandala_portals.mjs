@@ -124,7 +124,7 @@ export function mountDoctorStrangeBalconyPortals(opts = {}) {
   dock.id = 'provadia-balcony-portals-v58';
   dock.setAttribute('aria-label', 'Three Spinning Doctor Strange Balcony Portals');
   dock.style.cssText = [
-    'position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:44;',
+    'position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:44;',
     'display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;',
     'background:rgba(5,9,18,0.88);border:1px solid rgba(245,200,91,0.55);',
     'backdrop-filter:blur(14px);box-shadow:0 18px 48px rgba(0,0,0,0.72);',
