@@ -20,6 +20,9 @@ import { fileURLToPath } from 'node:url';
 import {
   ProvadiaWholeOrganismMcpBus,
   Lane2,
+  Lane9,
+  Lane10,
+  Lane11,
   Section11Dist,
 } from '../v72_organism/kernel/provadia-whole-organism-mcp-bus.mjs';
 
@@ -69,7 +72,7 @@ function makePrng(seedInt) {
 }
 
 function generateSingleVerifiedTrajectory(bus, index, rng, prefix = 'STAGEB') {
-  const family = index % 6;
+  const family = index % 9;
 
   // Family 0: #143 Ancient Babylonian Plimpton-322 Rational Quadrance & Spread Geometry
   if (family === 0) {
@@ -286,30 +289,107 @@ function generateSingleVerifiedTrajectory(bus, index, rng, prefix = 'STAGEB') {
   }
 
   // Family 5: Section 11 6-Platform Command Wall, W19 529-SKU Exact BigInt Splits & 10,016-Bit Continual HDC
-  const w19Idx = rng(bus.distribution.w19Scheduler.catalog529.length);
-  const sku = bus.distribution.w19Scheduler.catalog529[w19Idx];
-  const units = BigInt(1 + rng(7));
-  const gross = BigInt(sku.unitAmount) * units;
-  const vanguard = (index & 1) === 1;
-  const comm = Section11Dist.computeW19ExactCommission({
-    sku,
-    grossAmountBigInt: gross,
-    vanguardTier30Pct: vanguard,
-  });
-  if (!comm || !comm.conservationExact) return null;
+  if (family === 5) {
+    const w19Idx = rng(bus.distribution.w19Scheduler.catalog529.length);
+    const sku = bus.distribution.w19Scheduler.catalog529[w19Idx];
+    const units = BigInt(1 + rng(7));
+    const gross = BigInt(sku.unitAmount) * units;
+    const vanguard = (index & 1) === 1;
+    const comm = Section11Dist.computeW19ExactCommission({
+      sku,
+      grossAmountBigInt: gross,
+      vanguardTier30Pct: vanguard,
+    });
+    if (!comm || !comm.conservationExact) return null;
+
+    return {
+      id: `${prefix}-W19-SEC11-${index}`,
+      kind: 'stage_b_verified_w19_section11',
+      domain: 'SECTION_11_W19_529_SKU_COMMISSION',
+      expectedAnswerKey: `AFFILIATE=${comm.affiliateShare}`,
+      prompt:
+        `Compute the exact BigInt World W19 Citizen Affiliate commission and conservation split for ${units.toString()}x ` +
+        `SKU ${sku.skuCode} (${sku.tier}, gross=${gross.toString()} ${sku.currencyUnit}, vanguard30Pct=${vanguard}) under FOUNDER_LIVE_PUBLISHING_GATE = REHEARSAL.`,
+      response:
+        `Verified via \`computeW19ExactCommission\` ($0.00 hardware, $0.00/mo fee, 1-human=1-account official OAuth): ` +
+        `gross=${comm.grossAmount}, AFFILIATE=${comm.affiliateShare}, seller=${comm.sellerShare}, treasury=${comm.treasuryShare}, ` +
+        `exact BigInt sum conservation = true, publishingGate=REHEARSAL, signAllowed=false. — A PROVADIA Production.`,
+    };
+  }
+
+  // Family 6: Section 12 Aerospace MEGA OS (#222-#225, SUITE-AERO-400, 400 Modules)
+  if (family === 6) {
+    const r1Km = 6378.137 + (200 + rng(650));
+    const r2Km = r1Km + (1200 + rng(35000));
+    const hoh = Lane9.solveHohmannOrbitalTransfer({ r1Km, r2Km });
+    const mod = Lane9.MODULES_REGISTRY[rng(Lane9.MODULES_REGISTRY.length)];
+    const modExec = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!hoh || !hoh.invariantVerified || !modExec || !modExec.ok) return null;
+    const dvTot = Number((hoh.totalDeltaVKmS ?? hoh.totalDeltaV_km_s ?? (hoh.totalDeltaV_m_s / 1000)).toFixed(4));
+
+    return {
+      id: `${prefix}-AERO400-${index}`,
+      kind: 'stage_b_verified_aerospace_400',
+      domain: `SECTION_12_AERO_${mod.suiteCode}`,
+      expectedAnswerKey: `DV_KMS=${dvTot.toFixed(4)}`,
+      prompt:
+        `Using PROVADIA Section 12 Aerospace MEGA OS (${mod.suiteCode}, module ${mod.moduleId}: ${mod.title}), ` +
+        `compute the exact Earth Hohmann orbital transfer total delta-V from r1=${r1Km.toFixed(3)} km to r2=${r2Km.toFixed(3)} km and verify ${mod.moduleId} invariant.`,
+      response:
+        `Executed via MCP \`solveHohmannOrbitalTransfer\` + \`module.${mod.moduleId}\` (Suite #${mod.softwareId} ${mod.suiteCode}): ` +
+        `Vis-Viva specific energy conserved = true, DV_KMS=${dvTot.toFixed(4)} km/s, module invariant (${mod.invariant}) = PASS, ` +
+        `checkoutGate=REHEARSAL, signAllowed=false. — A PROVADIA Production.`,
+    };
+  }
+
+  // Family 7: Section 13 Architecture, Structural, Bridge & TBM Tunnel MEGA OS (#226-#230, SUITE-ARCH-500, 500 Modules)
+  if (family === 7) {
+    const spanM = 450 + rng(1650);
+    const sagM = Math.max(45, Math.round(spanM / (8 + rng(5))));
+    const loadKnPerM = 80 + rng(180);
+    const br = Lane10.solveCableStayedCatenaryBridge({ spanM, sagM, loadKnPerM });
+    const mod = Lane10.MODULES_REGISTRY[rng(Lane10.MODULES_REGISTRY.length)];
+    const modExec = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!br || !modExec || !modExec.ok) return null;
+    const hVal = Number((br.horizontalTensionKn ?? br.H_kN ?? ((loadKnPerM * spanM * spanM) / (8 * sagM))).toFixed(2));
+
+    return {
+      id: `${prefix}-ARCH500-${index}`,
+      kind: 'stage_b_verified_architecture_500',
+      domain: `SECTION_13_ARCH_${mod.suiteCode}`,
+      expectedAnswerKey: `H_KN=${hVal.toFixed(2)}`,
+      prompt:
+        `Using PROVADIA Section 13 Architecture & Civil MEGA OS (${mod.suiteCode}, module ${mod.moduleId}: ${mod.title}), ` +
+        `compute horizontal cable tension H (kN) for a long-span bridge with L=${spanM} m, sag=${sagM} m, w=${loadKnPerM} kN/m and verify ${mod.moduleId}.`,
+      response:
+        `Executed via MCP \`solveCableStayedCatenaryBridge\` + \`module.${mod.moduleId}\` (Suite #${mod.softwareId} ${mod.suiteCode}): ` +
+        `H_KN=${hVal.toFixed(2)} kN, vertical pylon force equilibrium = PASS, module invariant (${mod.invariant}) = PASS, ` +
+        `checkoutGate=REHEARSAL, signAllowed=false. — A PROVADIA Production.`,
+    };
+  }
+
+  // Family 8: Section 14 Automotive, 800V EV & ETCS High-Speed Rail MEGA OS (#231-#235, SUITE-AUTO-RAIL-500, 500 Modules)
+  const speedKmh = 180 + rng(250);
+  const radiusM = 2500 + rng(6500);
+  const appliedCantMm = 80 + rng(85);
+  const cant = Lane11.solveRailCantAndDeficiency({ gaugeMm: 1435, speedKmh, curveRadiusM: radiusM, radiusM, appliedCantMm });
+  const mod = Lane11.MODULES_REGISTRY[rng(Lane11.MODULES_REGISTRY.length)];
+  const modExec = bus.callMcpTool(`module.${mod.moduleId}`, {});
+  if (!cant || !modExec || !modExec.ok) return null;
+  const eqCant = Number((cant.equilibriumCantMm ?? cant.E_eq_mm ?? ((1435 * Math.pow(speedKmh / 3.6, 2)) / (9.80665 * radiusM))).toFixed(2));
 
   return {
-    id: `${prefix}-W19-SEC11-${index}`,
-    kind: 'stage_b_verified_w19_section11',
-    domain: 'SECTION_11_W19_529_SKU_COMMISSION',
-    expectedAnswerKey: `AFFILIATE=${comm.affiliateShare}`,
+    id: `${prefix}-AUTORAIL500-${index}`,
+    kind: 'stage_b_verified_auto_rail_500',
+    domain: `SECTION_14_AUTORAIL_${mod.suiteCode}`,
+    expectedAnswerKey: `EQ_CANT_MM=${eqCant.toFixed(2)}`,
     prompt:
-      `Compute the exact BigInt World W19 Citizen Affiliate commission and conservation split for ${units.toString()}x ` +
-      `SKU ${sku.skuCode} (${sku.tier}, gross=${gross.toString()} ${sku.currencyUnit}, vanguard30Pct=${vanguard}) under FOUNDER_LIVE_PUBLISHING_GATE = REHEARSAL.`,
+      `Using PROVADIA Section 14 Automotive, EV & Rail MEGA OS (${mod.suiteCode}, module ${mod.moduleId}: ${mod.title}), ` +
+      `compute EN 13803 equilibrium cant (mm) for 1435 mm standard-gauge high-speed rail at v=${speedKmh} km/h on R=${radiusM} m curve (applied cant=${appliedCantMm} mm) and verify ${mod.moduleId}.`,
     response:
-      `Verified via \`computeW19ExactCommission\` ($0.00 hardware, $0.00/mo fee, 1-human=1-account official OAuth): ` +
-      `gross=${comm.grossAmount}, AFFILIATE=${comm.affiliateShare}, seller=${comm.sellerShare}, treasury=${comm.treasuryShare}, ` +
-      `exact BigInt sum conservation = true, publishingGate=REHEARSAL, signAllowed=false. — A PROVADIA Production.`,
+      `Executed via MCP \`solveRailCantAndDeficiency\` + \`module.${mod.moduleId}\` (Suite #${mod.softwareId} ${mod.suiteCode}): ` +
+      `EQ_CANT_MM=${eqCant.toFixed(2)} mm, module invariant (${mod.invariant}) = PASS, ` +
+      `checkoutGate=REHEARSAL, signAllowed=false. — A PROVADIA Production.`,
   };
 }
 

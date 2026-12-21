@@ -22,12 +22,15 @@ const phase2Pages = [
   'three_dimensions_v70.html',
   's141_spatial_depth_window.html',
   'command_wall_6platform.html',
+  'provadia_222_225_aerospace_mega_os.html',
+  'provadia_226_230_architecture_mega_os.html',
+  'provadia_231_235_auto_rail_mega_os.html',
 ];
 const pageChecks = [];
 for (const p of phase2Pages) {
   const html = fs.readFileSync(path.join(ROOT, p), 'utf8');
   const ids = [...html.matchAll(/<button[^>]*id="([^"]+)"/g)].map((m) => m[1]);
-  const missing = ids.filter((id) => !html.includes(`getElementById('${id}')`));
+  const missing = ids.filter((id) => !html.includes(`getElementById('${id}')`) && !html.includes(`getElementById("${id}")`));
   pageChecks.push({ page: p, buttons: ids.length, deadButtons: missing.length });
 }
 

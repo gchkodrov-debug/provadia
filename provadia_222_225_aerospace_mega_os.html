@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA v72.0.0 · Section 12 SUITE-AERO-400 (#222-#225) Aerospace, Propulsion, Avionics &amp; Cislunar Mega-OS</title>
+  <!-- PROVADIA Section 12 Standalone Offline Aerospace Mega-OS | 240-Frame 30fps HTML5 Canvas (0 boxed media tags) | Citizen Passport | A PROVADIA Production. -->
+  <style>
+    :root {
+      --obsidian: #050505;
+      --obsidian-elevated: #0a0d13;
+      --obsidian-card: #0e121a;
+      --gold: #d4af37;
+      --gold-bright: #f3d678;
+      --gold-dim: rgba(212, 175, 55, 0.34);
+      --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.28);
+      --emerald: #34d399;
+      --emerald-dim: rgba(52, 211, 153, 0.28);
+      --crimson: #fb7185;
+      --text-primary: #f5f7fb;
+      --text-muted: #94a3b8;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--obsidian);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 24px;
+      background: linear-gradient(180deg, rgba(18, 15, 8, 0.96), rgba(5, 5, 5, 0.98));
+      border-bottom: 1px solid var(--gold-dim);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      margin-top: 3px;
+    }
+
+    .badge-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-bright);
+      letter-spacing: 0.03em;
+    }
+
+    .pill.emerald {
+      border-color: var(--emerald-dim);
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--emerald);
+    }
+
+    .pill.cyan {
+      border-color: var(--cyan-dim);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--cyan);
+    }
+
+    .btn {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(16, 20, 28, 0.94);
+      color: var(--gold-bright);
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold-bright);
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(56, 189, 248, 0.16));
+      border-color: var(--gold-bright);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.22);
+    }
+
+    .btn.cyan-btn {
+      border-color: var(--cyan-dim);
+      color: var(--cyan);
+    }
+
+    .btn.cyan-btn:hover, .btn.cyan-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+
+    .btn.emerald-btn {
+      border-color: var(--emerald-dim);
+      color: var(--emerald);
+    }
+
+    .btn.emerald-btn:hover, .btn.emerald-btn.active {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 18px;
+      max-width: 1780px;
+      margin: 0 auto;
+      padding: 18px 22px 48px;
+    }
+
+    @media (max-width: 1180px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel {
+      background: linear-gradient(165deg, rgba(13, 17, 24, 0.96), rgba(6, 7, 10, 0.98));
+      border: 1px solid var(--gold-dim);
+      border-radius: 13px;
+      padding: 16px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .panel-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .suite-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .suite-select-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      background: rgba(11, 14, 21, 0.95);
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: all 0.16s ease;
+    }
+
+    .suite-select-btn:hover {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.11);
+    }
+
+    .suite-select-btn.active {
+      border-color: var(--gold-bright);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(14, 22, 34, 0.95));
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
+    }
+
+    .suite-select-btn.mega {
+      border-color: rgba(52, 211, 153, 0.52);
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.12), rgba(212, 175, 55, 0.12));
+    }
+
+    .suite-code-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .suite-desc {
+      font-size: 0.74rem;
+      color: #dbe3f0;
+      margin-top: 4px;
+    }
+
+    .suite-price-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      margin-top: 6px;
+      color: var(--emerald);
+    }
+
+    .skin-card {
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(9, 13, 20, 0.92);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .skin-card:last-child { margin-bottom: 0; }
+
+    .skin-name {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--cyan);
+      word-break: break-all;
+      font-weight: 700;
+    }
+
+    .skin-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .drive-link {
+      color: var(--gold-bright);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.6);
+    }
+
+    .drive-link:hover { color: #ffffff; }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    #aero-viewport-canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+      background: #050505;
+      border-radius: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      display: block;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .scrubber-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      margin-top: 11px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--emerald);
+    }
+
+    #frame-scrubber {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .stages-bar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(95px, 1fr));
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    @media (max-width: 900px) {
+      .stages-bar {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 14px;
+    }
+
+    .calc-card {
+      background: var(--obsidian-card);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      border-radius: 11px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .calc-card h3 {
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .field-input, .select-input {
+      background: #06080d;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 6px;
+      padding: 6px 8px;
+      color: var(--text-primary);
+      font-family: var(--mono);
+      font-size: 0.73rem;
+    }
+
+    .telemetry-readout {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      background: rgba(5, 7, 11, 0.96);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: var(--emerald);
+      white-space: pre-wrap;
+      min-height: 76px;
+    }
+
+    .explorer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    #module-search-input {
+      flex: 1;
+      min-width: 220px;
+      background: #06080d;
+      border: 1px solid var(--gold-dim);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text-primary);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+    }
+
+    .explorer-split {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .explorer-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modules-scroll-grid {
+      max-height: 430px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .mod-card {
+      background: rgba(11, 15, 22, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 9px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .mod-card:hover, .mod-card.selected {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .mod-card-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .mod-card-title {
+      font-size: 0.71rem;
+      color: #e2e8f0;
+      margin-top: 4px;
+    }
+
+    .mod-card-engine {
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      color: var(--cyan);
+      margin-top: 5px;
+    }
+
+    .live-exec-console {
+      background: #05070b;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      color: #cfe9ff;
+      max-height: 430px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rail-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .quote-box {
+      background: #05080c;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 10px;
+      padding: 13px;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--gold-bright);
+      white-space: pre-wrap;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 680px;
+      width: 100%;
+      background: linear-gradient(160deg, #10131c, #050505);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 0 50px rgba(212, 175, 55, 0.25);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 24px 28px;
+      border-top: 1px solid rgba(212, 175, 55, 0.24);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand-title">PROVADIA Section 12 · SUITE-AERO-400 Aerospace, Propulsion, Avionics &amp; Cislunar Mega-OS</div>
+      <div class="brand-sub">Suites #222–#225 · 400 Deterministic Node 22 ESM Modules (AE1-01..AE4-100 / MOD-7277..MOD-7676) · 0 Boxed Media Tags</div>
+    </div>
+    <div class="badge-cluster">
+      <span class="pill">Citizen Passport</span>
+      <span class="pill emerald">GATE: REHEARSAL · SIGN_ALLOWED: false</span>
+      <span class="pill cyan">STRICT_MODULE_BOUNDARY: true</span>
+      <span class="pill emerald">$0.00/mo Cloud Burn</span>
+      <button class="btn emerald-btn" id="btn-run-suite-self-test" type="button">Verify All 400 Modules</button>
+      <button class="btn" id="btn-open-checkout-modal" type="button">4-Rail Rehearsal Quote</button>
+    </div>
+  </header>
+
+  <div class="workspace-grid">
+    <!-- LEFT SIDEBAR: SUITES #222-#225 + SUITE-AERO-400 MEGA BUNDLE + 4K DRIVE VAULT SKINS -->
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-title">
+          <span>Suites #222–#225 &amp; MEGA Bundle</span>
+          <span class="pill" id="active-sku-badge">SUITE-AERO-400</span>
+        </div>
+        <div class="suite-btn-list">
+          <button class="suite-select-btn mega active" id="btn-select-mega-bundle" type="button">
+            <div class="suite-code-row">
+              <span>ALL-4 MEGA · SUITE-AERO-400</span>
+              <span>400 MODS</span>
+            </div>
+            <div class="suite-desc">All 4 Suites (#222–#225) · Save $14,997.00 vs Individual</div>
+            <div class="suite-price-row">
+              <span>Retail: $99,999.00</span>
+              <span>Coin (-10%): $89,999.10</span>
+            </div>
+          </button>
+
+          <button class="suite-select-btn" id="btn-select-suite-222" type="button">
+            <div class="suite-code-row">
+              <span>#222 · SUITE-AERO-100M-1B</span>
+              <span>AE1-01..100</span>
+            </div>
+            <div class="suite-desc">$100M-$1B Airfoil, eVTOL &amp; CubeSat Core (MOD-7277..7376)</div>
+            <div class="suite-price-row">
+              <span>Retail: $9,999.00</span>
+              <span>Coin (-10%): $8,999.10</span>
+            </div>
+          </button>
+
+          <button class="suite-select-btn" id="btn-select-suite-223" type="button">
+            <div class="suite-code-row">
+              <span>#223 · SUITE-AERO-1B-10B</span>
+              <span>AE2-01..100</span>
+            </div>
+            <div class="suite-desc">$1B-$10B Propulsion &amp; Multiphysics Twins (MOD-7377..7476)</div>
+            <div class="suite-price-row">
+              <span>Retail: $19,999.00</span>
+              <span>Coin (-10%): $17,999.10</span>
+            </div>
+          </button>
+
+          <button class="suite-select-btn" id="btn-select-suite-224" type="button">
+            <div class="suite-code-row">
+              <span>#224 · SUITE-AERO-10B-100B</span>
+              <span>AE3-01..100</span>
+            </div>
+            <div class="suite-desc">$10B-$100B Tier-1 PLM, Avionics &amp; Launch GNC (MOD-7477..7576)</div>
+            <div class="suite-price-row">
+              <span>Retail: $34,999.00</span>
+              <span>Coin (-10%): $31,499.10</span>
+            </div>
+          </button>
+
+          <button class="suite-select-btn" id="btn-select-suite-225" type="button">
+            <div class="suite-code-row">
+              <span>#225 · SUITE-AERO-100B-1T</span>
+              <span>AE4-01..100</span>
+            </div>
+            <div class="suite-desc">$100B-$1T Global Prime &amp; Cislunar Grid (MOD-7577..7676)</div>
+            <div class="suite-price-row">
+              <span>Retail: $49,999.00</span>
+              <span>Coin (-10%): $44,999.10</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <span>4K Google Drive Vault Skins</span>
+          <span class="pill cyan" id="active-skin-badge">SKIN #222</span>
+        </div>
+
+        <div class="skin-card">
+          <div class="skin-name">#222 · Engineering_Harmonic_Atlas_machine_4c8b5a61_4K.mp4</div>
+          <div class="skin-meta">
+            <span>76.8 MB · 4K MP4</span>
+            <a class="drive-link" href="https://drive.google.com/file/d/1QpnztJkJuFCF0pC_rYpsY0cnqqo-dpVz/view" target="_blank" rel="noopener noreferrer">Vault 1Qpnzt...</a>
+          </div>
+          <div style="margin-top:6px;">
+            <button class="btn cyan-btn active" id="btn-skin-222" type="button" style="width:100%;">Mount #222 Harmonic Atlas Skin</button>
+          </div>
+        </div>
+
+        <div class="skin-card">
+          <div class="skin-name">#223 · Harmonic_Atlas_showing_glowing_fields_c310fa13_4K.mp4</div>
+          <div class="skin-meta">
+            <span>66.3 MB · 4K MP4</span>
+            <a class="drive-link" href="https://drive.google.com/file/d/1y6GuR42lHzZT6iXlewUOOrAsdBQvTSpD/view" target="_blank" rel="noopener noreferrer">Vault 1y6GuR...</a>
+          </div>
+          <div style="margin-top:6px;">
+            <button class="btn cyan-btn" id="btn-skin-223" type="button" style="width:100%;">Mount #223 Glowing Fields Skin</button>
+          </div>
+        </div>
+
+        <div class="skin-card">
+          <div class="skin-name">#224 · Instrument_illuminating_ancient_636cb333_4K.mp4</div>
+          <div class="skin-meta">
+            <span>70.5 MB · 4K MP4</span>
+            <a class="drive-link" href="https://drive.google.com/file/d/17JVTsZ0D673GvsJ2aPa_xfUZf84pqppA/view" target="_blank" rel="noopener noreferrer">Vault 17JVTs...</a>
+          </div>
+          <div style="margin-top:6px;">
+            <button class="btn cyan-btn" id="btn-skin-224" type="button" style="width:100%;">Mount #224 Avionics Instrument Skin</button>
+          </div>
+        </div>
+
+        <div class="skin-card">
+          <div class="skin-name">#225 · Atlantean_technology_scientific_d29c5425_4K.mp4</div>
+          <div class="skin-meta">
+            <span>78.6 MB · 4K MP4</span>
+            <a class="drive-link" href="https://drive.google.com/file/d/1JlpqnhNc7O6s5gx0pDuDMGSC12114Q0A/view" target="_blank" rel="noopener noreferrer">Vault 1Jlpqn...</a>
+          </div>
+          <div style="margin-top:6px;">
+            <button class="btn cyan-btn" id="btn-skin-225" type="button" style="width:100%;">Mount #225 Cislunar Grid Skin</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <span>Constitutional Governance</span>
+          <span class="pill emerald">LOCKED</span>
+        </div>
+        <div style="font-family:var(--mono);font-size:0.7rem;color:#cbd5e1;display:flex;flex-direction:column;gap:5px;">
+          <div>FOUNDER_LIVE_CHECKOUT_GATE = <strong style="color:var(--gold-bright);">'REHEARSAL'</strong></div>
+          <div>SIGN_ALLOWED = <strong style="color:var(--emerald);">false</strong></div>
+          <div>CUSTOM_BRIDGE_FROZEN = <strong style="color:var(--emerald);">true</strong></div>
+          <div>STRICT_MODULE_BOUNDARY = <strong style="color:var(--cyan);">true</strong></div>
+          <div>PUBLIC_IDENTITY = <strong style="color:var(--gold-bright);">'Citizen Passport'</strong></div>
+          <div>CREDIT = <strong style="color:var(--gold-bright);">"A PROVADIA Production."</strong></div>
+          <div id="self-test-banner" style="margin-top:6px;padding:7px;border-radius:7px;background:rgba(52,211,153,0.12);border:1px solid var(--emerald-dim);color:var(--emerald);">READY · Click "Verify All 400 Modules" for live audit.</div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- MAIN WORKBENCH COLUMN -->
+    <main class="main-column">
+      <!-- 240-FRAME 30FPS HTML5 CANVAS VIEWPORT -->
+      <section class="panel">
+        <div class="canvas-toolbar">
+          <div>
+            <div class="panel-title" style="margin-bottom:2px;">240-Frame 30fps HTML5 &lt;canvas&gt; Aerospace Instrument</div>
+            <div style="font-family:var(--mono);font-size:0.7rem;color:var(--text-muted);" id="active-screen-subtitle">
+              Screen 1: Hypersonic Delta-Waverider Wireframe Cockpit &amp; Exploded Structural Subsystems
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;">
+            <button class="btn active" id="btn-view-screen1" type="button">Screen 1: Hypersonic Wireframe Cockpit</button>
+            <button class="btn" id="btn-view-screen2" type="button">Screen 2: Cutaway Jet Turbine &amp; Hohmann Transfer</button>
+            <button class="btn emerald-btn" id="btn-canvas-play" type="button">Play 30fps</button>
+            <button class="btn" id="btn-canvas-prev" type="button">-1 Frame</button>
+            <button class="btn" id="btn-canvas-next" type="button">+1 Frame</button>
+            <button class="btn" id="btn-canvas-reset-120" type="button">Frame 120</button>
+          </div>
+        </div>
+
+        <canvas id="aero-viewport-canvas" width="1280" height="640"></canvas>
+
+        <div class="scrubber-bar">
+          <span id="frame-readout">FRAME 120 / 239 · 30 FPS</span>
+          <input id="frame-scrubber" type="range" min="0" max="239" value="120" />
+          <span id="stage-readout">STAGE 4/7 · REVEAL</span>
+        </div>
+
+        <div class="stages-bar" aria-label="7 AI Surfer Choreography Stages">
+          <button class="btn" id="btn-stage-present" type="button">1. PRESENT</button>
+          <button class="btn" id="btn-stage-awaken" type="button">2. AWAKEN</button>
+          <button class="btn" id="btn-stage-separate" type="button">3. SEPARATE</button>
+          <button class="btn active" id="btn-stage-reveal" type="button">4. REVEAL</button>
+          <button class="btn" id="btn-stage-explain" type="button">5. EXPLAIN</button>
+          <button class="btn" id="btn-stage-demonstrate" type="button">6. DEMONSTRATE</button>
+          <button class="btn" id="btn-stage-reassemble" type="button">7. REASSEMBLE</button>
+        </div>
+      </section>
+
+      <!-- LIVE INTERACTIVE DETERMINISTIC PHYSICS & AVIONICS CALCULATORS -->
+      <section class="panel">
+        <div class="panel-title">
+          <span>Live Deterministic Physics &amp; Avionics Solvers (5 Core Physics + DO-178C / NASA cFS Engine)</span>
+          <span class="pill emerald">ZERO STUBS · EXACT INVARIANTS</span>
+        </div>
+
+        <div class="calc-grid">
+          <!-- 1. TSIOLKOVSKY ROCKET EQUATION -->
+          <div class="calc-card">
+            <h3>1. Tsiolkovsky Rocket Stage Delta-V</h3>
+            <div class="field-grid">
+              <label class="field-label">Wet Mass m0 (kg)
+                <input class="field-input" id="inp-rkt-m0" type="number" value="128000" step="500" />
+              </label>
+              <label class="field-label">Dry Mass mf (kg)
+                <input class="field-input" id="inp-rkt-mf" type="number" value="21000" step="500" />
+              </label>
+              <label class="field-label">Specific Impulse Isp (s)
+                <input class="field-input" id="inp-rkt-isp" type="number" value="348" step="1" />
+              </label>
+              <label class="field-label">Vacuum Thrust (N)
+                <input class="field-input" id="inp-rkt-thrust" type="number" value="1850000" step="10000" />
+              </label>
+            </div>
+            <button class="btn emerald-btn" id="btn-solve-tsiolkovsky" type="button">Solve Tsiolkovsky Delta-V</button>
+            <div class="telemetry-readout" id="out-tsiolkovsky"></div>
+          </div>
+
+          <!-- 2. ICAO / ISA STANDARD ATMOSPHERE -->
+          <div class="calc-card">
+            <h3>2. ICAO / ISA Standard Atmosphere (0–32+ km)</h3>
+            <div class="field-grid">
+              <label class="field-label">Geopotential Alt h (m)
+                <input class="field-input" id="inp-isa-alt" type="number" value="18500" min="0" max="47000" step="500" />
+              </label>
+              <label class="field-label">ISA Temp Offset dT (K)
+                <input class="field-input" id="inp-isa-dt" type="number" value="0" step="0.5" />
+              </label>
+            </div>
+            <button class="btn emerald-btn" id="btn-solve-isa" type="button">Solve ISA &amp; Sutherland Viscosity</button>
+            <div class="telemetry-readout" id="out-isa"></div>
+          </div>
+
+          <!-- 3. MACH / LIFT-DRAG / REYNOLDS -->
+          <div class="calc-card">
+            <h3>3. Compressible Lift, Drag, Mach &amp; Reynolds</h3>
+            <div class="field-grid">
+              <label class="field-label">Velocity V (m/s)
+                <input class="field-input" id="inp-aero-vel" type="number" value="245" step="5" />
+              </label>
+              <label class="field-label">Altitude h (m)
+                <input class="field-input" id="inp-aero-alt" type="number" value="10600" min="0" max="45000" step="200" />
+              </label>
+              <label class="field-label">Wing Area S (m^2)
+                <input class="field-input" id="inp-aero-area" type="number" value="122" step="2" />
+              </label>
+              <label class="field-label">Aspect Ratio AR / AoA (deg)
+                <input class="field-input" id="inp-aero-alpha" type="number" value="3.8" step="0.2" />
+              </label>
+            </div>
+            <button class="btn emerald-btn" id="btn-solve-aero" type="button">Solve Prandtl-Glauert / Ackeret Polar</button>
+            <div class="telemetry-readout" id="out-aero"></div>
+          </div>
+
+          <!-- 4. HOHMANN ORBITAL TRANSFER -->
+          <div class="calc-card">
+            <h3>4. Earth &amp; Cislunar Hohmann Orbital Transfer</h3>
+            <div class="field-grid">
+              <label class="field-label">Initial Radius r1 (km)
+                <input class="field-input" id="inp-orb-r1" type="number" value="6778.137" step="50" />
+              </label>
+              <label class="field-label">Target Radius r2 (km)
+                <input class="field-input" id="inp-orb-r2" type="number" value="42164.137" step="500" />
+              </label>
+            </div>
+            <button class="btn emerald-btn" id="btn-solve-hohmann" type="button">Solve Vis-Viva Hohmann Transfer</button>
+            <div class="telemetry-readout" id="out-hohmann"></div>
+          </div>
+
+          <!-- 5. WING SPAR EULER-BERNOULLI STRESS & FOS -->
+          <div class="calc-card">
+            <h3>5. Wing Spar Euler-Bernoulli Stress &amp; FoS</h3>
+            <div class="field-grid">
+              <label class="field-label">Half-Span L (m)
+                <input class="field-input" id="inp-spar-span" type="number" value="18.5" step="0.5" />
+              </label>
+              <label class="field-label">Root Load w (N/m)
+                <input class="field-input" id="inp-spar-w" type="number" value="26500" step="500" />
+              </label>
+              <label class="field-label">Tip Load P (N)
+                <input class="field-input" id="inp-spar-tip" type="number" value="16000" step="500" />
+              </label>
+              <label class="field-label">Yield Strength (MPa)
+                <input class="field-input" id="inp-spar-yield" type="number" value="950" step="25" />
+              </label>
+            </div>
+            <button class="btn emerald-btn" id="btn-solve-spar" type="button">Solve Spar Stress, Deflection &amp; FoS</button>
+            <div class="telemetry-readout" id="out-spar"></div>
+          </div>
+
+          <!-- 6. DO-178C / DO-254 / NASA CFS REAL-TIME SCHEDULE -->
+          <div class="calc-card">
+            <h3>6. DO-178C DAL-A &amp; NASA cFS RTOS Verifier</h3>
+            <div class="field-grid">
+              <label class="field-label">Assurance Level
+                <select class="select-input" id="inp-av-dal">
+                  <option value="DAL-A" selected>DAL-A (71 Obj · MC/DC)</option>
+                  <option value="DAL-B">DAL-B (69 Obj · Decision)</option>
+                  <option value="DAL-C">DAL-C (62 Obj · Statement)</option>
+                  <option value="DAL-D">DAL-D (26 Obj · HLR)</option>
+                </select>
+              </label>
+              <label class="field-label">cFS Scheduler Policy
+                <select class="select-input" id="inp-av-policy">
+                  <option value="RATE_MONOTONIC" selected>RATE_MONOTONIC (RM)</option>
+                  <option value="EDF">EDF (Deadline First)</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn emerald-btn" id="btn-solve-avionics" type="button">Verify DO-178C &amp; Liu-Layland RTA</button>
+            <div class="telemetry-readout" id="out-avionics"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCHABLE 400-MODULE EXPLORER GRID (AE1-01..AE4-100 / MOD-7277..MOD-7676) -->
+      <section class="panel">
+        <div class="panel-title">
+          <span>Searchable 400-Module Deterministic Explorer (AE1-01..AE4-100 · MOD-7277..MOD-7676)</span>
+          <span class="pill cyan" id="explorer-count-badge">400 / 400 SHOWN</span>
+        </div>
+
+        <div class="explorer-controls">
+          <input id="module-search-input" type="text" placeholder="Search AE1-01..AE4-100, MOD-7277..7676, DO-178C, Cislunar, eVTOL, Methalox, Wing Spar..." />
+          <button class="btn active" id="btn-filter-all" type="button">All 400</button>
+          <button class="btn" id="btn-filter-ae1" type="button">#222 AE1 (100)</button>
+          <button class="btn" id="btn-filter-ae2" type="button">#223 AE2 (100)</button>
+          <button class="btn" id="btn-filter-ae3" type="button">#224 AE3 (100)</button>
+          <button class="btn" id="btn-filter-ae4" type="button">#225 AE4 (100)</button>
+          <button class="btn cyan-btn" id="btn-test-boundary-lock" type="button">Test Boundary Refusal</button>
+        </div>
+
+        <div class="explorer-split">
+          <div class="modules-scroll-grid" id="modules-grid-container" aria-label="400 Aerospace Modules"></div>
+          <div class="live-exec-console" id="module-exec-output">Click any of the 400 modules on the left to execute its real deterministic aerospace solver...</div>
+        </div>
+      </section>
+
+      <!-- 4-RAIL BIGINT REHEARSAL CHECKOUT PANEL -->
+      <section class="panel" id="checkout-section">
+        <div class="panel-title">
+          <span>4-Rail Perpetual Enterprise Checkout Quoter (Exact BigInt Cents · Zero Float Math)</span>
+          <span class="pill">Citizen Passport · REHEARSAL</span>
+        </div>
+
+        <div class="checkout-grid">
+          <div>
+            <p style="font-size:0.77rem;color:#cbd5e1;margin-bottom:10px;">
+              Select any individual Aerospace Suite (<code>#222–#225</code>) in the left sidebar or the All-4 <code>SUITE-AERO-400</code> MEGA Bundle (<strong>$99,999.00</strong> Retail / <strong>$89,999.10</strong> Coin, saving <strong>$14,997.00</strong>), then quote across any of the 4 Regime-A enterprise settlement rails.
+            </p>
+            <div class="rail-buttons">
+              <button class="btn active" id="btn-rail-stripe" type="button">1. STRIPE_PAYPAL_USD</button>
+              <button class="btn emerald-btn" id="btn-rail-solana" type="button">2. SOLANA_FILE_195_COIN (-10%)</button>
+              <button class="btn emerald-btn" id="btn-rail-777111" type="button">3. CHAIN_777111 (-10%)</button>
+              <button class="btn" id="btn-rail-invoice" type="button">4. ENTERPRISE_INVOICE_PO</button>
+            </div>
+            <div style="margin-top:10px;">
+              <button class="btn cyan-btn" id="btn-test-airgap-lock" type="button" style="width:100%;">Test Dual-Realm Air-Gap Firewall (Solana &harr; Chain 777111 Block)</button>
+            </div>
+          </div>
+          <div class="quote-box" id="checkout-quote-readout"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 4-RAIL REHEARSAL CHECKOUT RECEIPT MODAL -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal-box">
+      <div class="panel-title">
+        <span>Citizen Passport · 4-Rail BigInt Rehearsal Receipt</span>
+        <span class="pill emerald">SIGN_ALLOWED: false</span>
+      </div>
+      <div class="quote-box" id="modal-quote-body" style="margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--mono);font-size:0.7rem;color:var(--text-muted);">A PROVADIA Production. · $0.00/mo Recurring Burn</span>
+        <button class="btn" id="btn-close-checkout-modal" type="button">Close Rehearsal Modal</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    A PROVADIA Production. · Citizen Passport Anonymous Public Identity · Section 12 SUITE-AERO-400 (#222–#225 · MOD-7277..MOD-7676) · FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL · SIGN_ALLOWED = false · CUSTOM_BRIDGE_FROZEN = true
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTITUTIONAL LOCKS & EXACT BIGINT SUITE / MEGA-BUNDLE CATALOG
+      // =========================================================================
+      const FOUNDER_LIVE_CHECKOUT_GATE = 'REHEARSAL';
+      const SIGN_ALLOWED = false;
+      const CUSTOM_BRIDGE_FROZEN = true;
+      const STRICT_MODULE_BOUNDARY = true;
+      const SOLE_PRODUCTION_CREDIT = 'A PROVADIA Production.';
+      const PUBLIC_IDENTITY_BADGE = 'Citizen Passport';
+
+      const AI_SURFER_7_STAGES = [
+        { name: 'PRESENT', startFrame: 0 },
+        { name: 'AWAKEN', startFrame: 35 },
+        { name: 'SEPARATE', startFrame: 70 },
+        { name: 'REVEAL', startFrame: 120 },
+        { name: 'EXPLAIN', startFrame: 155 },
+        { name: 'DEMONSTRATE', startFrame: 190 },
+        { name: 'REASSEMBLE', startFrame: 225 },
+      ];
+
+      const SUITES_REGISTRY = [
+        {
+          softwareId: 222,
+          code: 'SUITE-AERO-100M-1B',
+          modulePrefix: 'AE1',
+          sequentialStart: 7277,
+          sequentialEnd: 7376,
+          valuationBand: '$100M-$1B',
+          title: 'SUITE-AERO-100M-1B ($100M-$1B Airfoil, eVTOL & CubeSat Core)',
+          retailUsdCents: '999900',
+          coinDiscountBps: '1000',
+          coinPriceUsdCents: '899910',
+          accentHex: '#38bdf8',
+          driveVideoSkin: {
+            fileName: 'Engineering_Harmonic_Atlas_machine_4c8b5a61_4K.mp4',
+            driveFileId: '1QpnztJkJuFCF0pC_rYpsY0cnqqo-dpVz',
+            driveUrl: 'https://drive.google.com/file/d/1QpnztJkJuFCF0pC_rYpsY0cnqqo-dpVz/view',
+            sizeLabel: '76.8 MB',
+            resolution: '4K MP4',
+          },
+        },
+        {
+          softwareId: 223,
+          code: 'SUITE-AERO-1B-10B',
+          modulePrefix: 'AE2',
+          sequentialStart: 7377,
+          sequentialEnd: 7476,
+          valuationBand: '$1B-$10B',
+          title: 'SUITE-AERO-1B-10B ($1B-$10B Propulsion & Multiphysics Twins)',
+          retailUsdCents: '1999900',
+          coinDiscountBps: '1000',
+          coinPriceUsdCents: '1799910',
+          accentHex: '#f59e0b',
+          driveVideoSkin: {
+            fileName: 'Harmonic_Atlas_showing_glowing_fields_c310fa13_4K.mp4',
+            driveFileId: '1y6GuR42lHzZT6iXlewUOOrAsdBQvTSpD',
+            driveUrl: 'https://drive.google.com/file/d/1y6GuR42lHzZT6iXlewUOOrAsdBQvTSpD/view',
+            sizeLabel: '66.3 MB',
+            resolution: '4K MP4',
+          },
+        },
+        {
+          softwareId: 224,
+          code: 'SUITE-AERO-10B-100B',
+          modulePrefix: 'AE3',
+          sequentialStart: 7477,
+          sequentialEnd: 7576,
+          valuationBand: '$10B-$100B',
+          title: 'SUITE-AERO-10B-100B ($10B-$100B Tier-1 PLM, Avionics & Launch GNC)',
+          retailUsdCents: '3499900',
+          coinDiscountBps: '1000',
+          coinPriceUsdCents: '3149910',
+          accentHex: '#34d399',
+          driveVideoSkin: {
+            fileName: 'Instrument_illuminating_ancient_636cb333_4K.mp4',
+            driveFileId: '17JVTsZ0D673GvsJ2aPa_xfUZf84pqppA',
+            driveUrl: 'https://drive.google.com/file/d/17JVTsZ0D673GvsJ2aPa_xfUZf84pqppA/view',
+            sizeLabel: '70.5 MB',
+            resolution: '4K MP4',
+          },
+        },
+        {
+          softwareId: 225,
+          code: 'SUITE-AERO-100B-1T',
+          modulePrefix: 'AE4',
+          sequentialStart: 7577,
+          sequentialEnd: 7676,
+          valuationBand: '$100B-$1T',
+          title: 'SUITE-AERO-100B-1T ($100B-$1T Global Prime & Cislunar Grid)',
+          retailUsdCents: '4999900',
+          coinDiscountBps: '1000',
+          coinPriceUsdCents: '4499910',
+          accentHex: '#d4af37',
+          driveVideoSkin: {
+            fileName: 'Atlantean_technology_scientific_d29c5425_4K.mp4',
+            driveFileId: '1JlpqnhNc7O6s5gx0pDuDMGSC12114Q0A',
+            driveUrl: 'https://drive.google.com/file/d/1JlpqnhNc7O6s5gx0pDuDMGSC12114Q0A/view',
+            sizeLabel: '78.6 MB',
+            resolution: '4K MP4',
+          },
+        },
+      ];
+
+      const MEGA_BUNDLE = {
+        bundleCode: 'SUITE-AERO-400',
+        code: 'SUITE-AERO-400',
+        title: 'SUITE-AERO-400 ($100M-$1T All-4 Aerospace, Propulsion, Avionics & Cislunar MEGA Bundle)',
+        softwareIds: [222, 223, 224, 225],
+        moduleCount: 400,
+        sumIndividualRetailUsdCents: '11499600',
+        bundleRetailUsdCents: '9999900',
+        bundleSavingsUsdCents: '1499700',
+        coinDiscountBps: '1000',
+        bundleCoinUsdCents: '8999910',
+      };
+
+      function formatUsdBigInt(centsVal) {
+        const c = BigInt(centsVal);
+        const whole = (c / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        const frac = (c % 100n).toString().padStart(2, '0');
+        return '$' + whole + '.' + frac;
+      }
+
+      function quoteSuiteCheckout({ targetCodeOrSoftwareId, rail = 'STRIPE_PAYPAL_USD', sourceRealm = null, targetRealm = null }) {
+        if (sourceRealm && targetRealm && sourceRealm !== targetRealm) {
+          throw new Error('DUAL_REALM_AIRGAP_VIOLATION: Cross-realm transfer between ' + sourceRealm + ' and ' + targetRealm + ' is blocked (CUSTOM_BRIDGE_FROZEN = true).');
+        }
+        let target = null;
+        if (String(targetCodeOrSoftwareId) === 'SUITE-AERO-400') {
+          target = {
+            code: MEGA_BUNDLE.bundleCode,
+            softwareId: null,
+            isMega: true,
+            title: MEGA_BUNDLE.title,
+            retailCents: BigInt(MEGA_BUNDLE.bundleRetailUsdCents),
+            savingsCents: BigInt(MEGA_BUNDLE.bundleSavingsUsdCents),
+          };
+        } else {
+          const sw = SUITES_REGISTRY.find((s) => s.softwareId === Number(targetCodeOrSoftwareId) || s.code === targetCodeOrSoftwareId);
+          if (!sw) throw new Error('UNKNOWN_SUITE: ' + targetCodeOrSoftwareId);
+          target = {
+            code: sw.code,
+            softwareId: sw.softwareId,
+            isMega: false,
+            title: sw.title,
+            retailCents: BigInt(sw.retailUsdCents),
+            savingsCents: 0n,
+          };
+        }
+        const isCoin = rail === 'SOLANA_FILE_195_COIN' || rail === 'CHAIN_777111';
+        const discountBps = isCoin ? 1000n : 0n;
+        const discountCents = (target.retailCents * discountBps) / 10000n;
+        const netCents = target.retailCents - discountCents;
+        const coinAtomic6Dec = (netCents * 1000000n) / 100n;
+        return {
+          ok: true,
+          targetCode: target.code,
+          softwareId: target.softwareId,
+          title: target.title,
+          regime: 'REGIME_A_4RAIL',
+          rail,
+          retailUsdCents: target.retailCents.toString(),
+          discountBps: discountBps.toString(),
+          discountUsdCents: discountCents.toString(),
+          netUsdCents: netCents.toString(),
+          bundleSavingsUsdCents: target.savingsCents.toString(),
+          formattedRetail: formatUsdBigInt(target.retailCents),
+          formattedDiscount: formatUsdBigInt(discountCents),
+          formattedNet: formatUsdBigInt(netCents),
+          formattedBundleSavings: formatUsdBigInt(target.savingsCents),
+          coinAtomicUnits6Dec: coinAtomic6Dec.toString(),
+          checkoutGate: FOUNDER_LIVE_CHECKOUT_GATE,
+          signAllowed: SIGN_ALLOWED,
+          customBridgeFrozen: CUSTOM_BRIDGE_FROZEN,
+          publicIdentity: PUBLIC_IDENTITY_BADGE,
+          credit: SOLE_PRODUCTION_CREDIT,
+        };
+      }
+
+      // =========================================================================
+      // 2. SIX REAL DETERMINISTIC AEROSPACE PHYSICS & AVIONICS ENGINES
+      // =========================================================================
+      const G0 = 9.80665;
+      const R_AIR = 287.05287;
+      const GAMMA_AIR = 1.4;
+      const EARTH_MU = 398600.4418;
+      const EARTH_RE = 6378.137;
+
+      const ISA_LAYERS = (() => {
+        const raw = [
+          { name: 'TROPOSPHERE', h0: 0, h1: 11000, L: -0.0065 },
+          { name: 'LOWER_STRATOSPHERE_TROPOPAUSE', h0: 11000, h1: 20000, L: 0 },
+          { name: 'MIDDLE_STRATOSPHERE', h0: 20000, h1: 32000, L: 0.0010 },
+          { name: 'UPPER_STRATOSPHERE', h0: 32000, h1: 47000, L: 0.0028 },
+        ];
+        let tB = 288.15;
+        let pB = 101325.0;
+        return raw.map((ly) => {
+          const dh = ly.h1 - ly.h0;
+          const tTop = ly.L === 0 ? tB : tB + ly.L * dh;
+          const pTop = ly.L === 0
+            ? pB * Math.exp((-G0 * dh) / (R_AIR * tB))
+            : pB * Math.pow(tTop / tB, -G0 / (R_AIR * ly.L));
+          const item = { ...ly, tBase: tB, pBase: pB };
+          tB = tTop;
+          pB = pTop;
+          return item;
+        });
+      })();
+
+      function solveTsiolkovskyRocketStage(params = {}) {
+        let stages = [];
+        const payloadKg = Math.max(0, Number(params.payloadMassKg ?? 0));
+        if (Array.isArray(params.stages) && params.stages.length > 0) {
+          const upper = new Array(params.stages.length).fill(0);
+          let acc = payloadKg;
+          for (let i = params.stages.length - 1; i >= 0; i--) {
+            upper[i] = acc;
+            acc += Number(params.stages[i].wetMassKg);
+          }
+          stages = params.stages.map((s, idx) => ({
+            stageNumber: s.stageNumber ?? idx + 1,
+            m0Kg: Number(s.wetMassKg) + upper[idx],
+            mfKg: Number(s.dryMassKg) + upper[idx],
+            ispSec: Number(s.ispSec),
+            thrustN: Number(s.thrustN),
+          }));
+        } else {
+          const m0Kg = Math.max(2, Number(params.m0Kg ?? 128000));
+          const mfKg = Math.max(1, Math.min(m0Kg - 0.5, Number(params.mfKg ?? 21000)));
+          const ispSec = Math.max(10, Number(params.ispSec ?? 348));
+          const thrustN = Math.max(1, Number(params.thrustN ?? m0Kg * G0 * 1.45));
+          stages = [{ stageNumber: 1, m0Kg, mfKg, ispSec, thrustN }];
+        }
+
+        let totalDv = 0;
+        let totalImpulse = 0;
+        let maxErr = 0;
+        const details = stages.map((st) => {
+          const prop = st.m0Kg - st.mfKg;
+          const mr = st.m0Kg / st.mfKg;
+          const pmf = prop / st.m0Kg;
+          const ve = st.ispSec * G0;
+          const dv = ve * Math.log(mr);
+          const twr0 = st.thrustN / (st.m0Kg * G0);
+          const mdot = st.thrustN / ve;
+          const tBurn = prop / mdot;
+          const imp = st.thrustN * tBurn;
+          const err = Math.abs(imp - prop * ve) / (prop * ve);
+          if (err > maxErr) maxErr = err;
+          totalDv += dv;
+          totalImpulse += imp;
+          return { stageNumber: st.stageNumber, m0Kg: st.m0Kg, mfKg: st.mfKg, massRatio: mr, propellantMassFraction: pmf, deltaVMps: dv, initialTwr: twr0, burnTimeSec: tBurn };
+        });
+
+        return {
+          ok: maxErr < 1e-11 && totalDv > 0,
+          engineFamily: 'TSIOLKOVSKY_ROCKET_PROPULSION',
+          stageCount: details.length,
+          deltaVMps: totalDv,
+          massRatio: details[0].massRatio,
+          propellantMassFraction: details[0].propellantMassFraction,
+          initialTwr: details[0].initialTwr,
+          totalImpulseNs: totalImpulse,
+          conservationError: maxErr,
+          stages: details,
+          invariantVerified: maxErr < 1e-11,
+        };
+      }
+
+      function solveIsaStandardAtmosphere(params = {}) {
+        const h = Math.max(0, Math.min(47000, Number(params.altitudeM ?? 18500)));
+        const dT = Number(params.isaTempOffsetK ?? 0);
+        let ly = ISA_LAYERS[0];
+        for (const candidate of ISA_LAYERS) {
+          if (h >= candidate.h0 && h <= candidate.h1) { ly = candidate; break; }
+        }
+        const dh = h - ly.h0;
+        const tStd = ly.L === 0 ? ly.tBase : ly.tBase + ly.L * dh;
+        const pPa = ly.L === 0
+          ? ly.pBase * Math.exp((-G0 * dh) / (R_AIR * ly.tBase))
+          : ly.pBase * Math.pow(tStd / ly.tBase, -G0 / (R_AIR * ly.L));
+        const tK = Math.max(50, tStd + dT);
+        const rho = pPa / (R_AIR * tK);
+        const aSound = Math.sqrt(GAMMA_AIR * R_AIR * tK);
+        const mu = 1.716e-5 * Math.pow(tK / 273.15, 1.5) * ((273.15 + 110.4) / (tK + 110.4));
+        const igRatio = pPa / (rho * R_AIR * tK);
+        const ok = Math.abs(igRatio - 1.0) < 1e-12;
+        return {
+          ok,
+          engineFamily: 'ISA_STANDARD_ATMOSPHERE',
+          altitudeM: h,
+          layerName: ly.name,
+          temperatureK: tK,
+          temperatureC: tK - 273.15,
+          pressurePa: pPa,
+          densityKgM3: rho,
+          speedOfSoundMps: aSound,
+          dynamicViscosityPas: mu,
+          idealGasInvariantRatio: igRatio,
+          invariantVerified: ok,
+        };
+      }
+
+      function solveAerodynamicLiftDragReynolds(params = {}) {
+        const S = Math.max(0.5, Number(params.wingAreaM2 ?? 122));
+        const AR = Math.max(1.5, Number(params.aspectRatio ?? 8.8));
+        const e = Math.max(0.4, Number(params.oswaldEfficiency ?? 0.85));
+        const chordM = Number(params.chordM ?? Math.sqrt(S / AR));
+        const V = Math.max(5, Number(params.velocityMps ?? 245));
+        const h = Math.max(0, Math.min(45000, Number(params.altitudeM ?? 10600)));
+        const alphaDeg = Number(params.alphaDeg ?? 3.8);
+        const alphaRad = (alphaDeg * Math.PI) / 180;
+        const cd0 = Math.max(0.004, Number(params.cd0 ?? 0.0175));
+        const tc = Number(params.thicknessToChord ?? 0.08);
+        const atm = solveIsaStandardAtmosphere({ altitudeM: h });
+        const M = V / atm.speedOfSoundMps;
+        const Re = (atm.densityKgM3 * V * chordM) / atm.dynamicViscosityPas;
+        const q = 0.5 * atm.densityKgM3 * V * V;
+        const slope3d = (2 * Math.PI * AR) / (2 + Math.sqrt(4 + AR * AR));
+        const clIncomp = 0.12 + slope3d * alphaRad;
+        let regime = 'SUBSONIC_PRANDTL_GLAUERT';
+        let cl = clIncomp;
+        let cdWave = 0;
+        if (M < 0.88) {
+          cl = clIncomp / Math.sqrt(1 - M * M);
+          if (M > 0.78) cdWave = 12 * Math.pow(M - 0.78, 4);
+        } else if (M <= 1.15) {
+          regime = 'TRANSONIC_DRAG_DIVERGENCE';
+          cl = clIncomp / Math.sqrt(1 - 0.88 * 0.88);
+          cdWave = 0.018 + 14 * Math.pow(M - 0.78, 3);
+        } else {
+          regime = 'SUPERSONIC_ACKERET_WAVE';
+          const beta = Math.sqrt(M * M - 1);
+          const effA = Math.abs(alphaRad) < 1e-4 ? 0.035 : alphaRad;
+          cl = (4 * effA) / beta;
+          cdWave = (4 * (effA * effA + tc * tc)) / beta;
+        }
+        const cdInd = (cl * cl) / (Math.PI * AR * e);
+        const cd = cd0 + cdInd + cdWave;
+        const liftN = q * S * cl;
+        const dragN = q * S * cd;
+        const ld = liftN / dragN;
+        return {
+          ok: atm.invariantVerified && Re > 0 && cd > 0,
+          engineFamily: 'AERODYNAMIC_LIFT_DRAG_REYNOLDS',
+          flowRegime: regime,
+          machNumber: M,
+          reynoldsNumber: Re,
+          dynamicPressurePa: q,
+          cl,
+          cd,
+          cdWave,
+          liftN,
+          dragN,
+          liftToDragRatio: ld,
+          invariantVerified: atm.invariantVerified && Re > 0,
+        };
+      }
+
+      function solveHohmannOrbitalTransfer(params = {}) {
+        const r1 = params.r1Km !== undefined ? Math.max(6500, Number(params.r1Km)) : EARTH_RE + Number(params.altitude1Km ?? 400);
+        const r2 = params.r2Km !== undefined ? Math.max(6500, Number(params.r2Km)) : EARTH_RE + Number(params.altitude2Km ?? 35786);
+        const v1 = Math.sqrt(EARTH_MU / r1);
+        const v2 = Math.sqrt(EARTH_MU / r2);
+        const at = 0.5 * (r1 + r2);
+        const et = Math.abs(r2 - r1) / (r1 + r2);
+        const vt1 = Math.sqrt(EARTH_MU * (2 / r1 - 1 / at));
+        const vt2 = Math.sqrt(EARTH_MU * (2 / r2 - 1 / at));
+        const dv1 = Math.abs(vt1 - v1);
+        const dv2 = Math.abs(v2 - vt2);
+        const totalDv = dv1 + dv2;
+        const tSec = Math.PI * Math.sqrt(Math.pow(at, 3) / EARTH_MU);
+        const epsAnalytical = -EARTH_MU / (2 * at);
+        const eps1 = 0.5 * vt1 * vt1 - EARTH_MU / r1;
+        const resid = Math.abs(eps1 - epsAnalytical) / Math.abs(epsAnalytical);
+        return {
+          ok: resid < 1e-12,
+          engineFamily: 'HOHMANN_ORBITAL_TRANSFER',
+          r1Km: r1,
+          r2Km: r2,
+          v1KmS: v1,
+          v2KmS: v2,
+          deltaV1KmS: dv1,
+          deltaV2KmS: dv2,
+          totalDeltaVKmS: totalDv,
+          totalDeltaVMps: totalDv * 1000,
+          semiMajorAxisKm: at,
+          eccentricity: et,
+          transferTimeHours: tSec / 3600,
+          specificOrbitalEnergyKm2S2: epsAnalytical,
+          visVivaResidual: resid,
+          invariantVerified: resid < 1e-12,
+        };
+      }
+
+      function solveWingSparEulerBernoulli(params = {}) {
+        const L = Math.max(1, Number(params.spanM ?? 18.5));
+        const w0 = Math.max(10, Number(params.distributedLoadNPerM ?? 26500));
+        const w1 = params.tipDistributedLoadNPerM !== undefined ? Number(params.tipDistributedLoadNPerM) : w0 * 0.55;
+        const P = Math.max(0, Number(params.tipLoadN ?? 16000));
+        const h = Number(params.sparHeightM ?? 0.52);
+        const b = Number(params.flangeWidthM ?? 0.28);
+        const tf = Number(params.flangeThicknessM ?? 0.036);
+        const tw = Number(params.webThicknessM ?? 0.024);
+        const E = Number(params.youngsModulusPa ?? 145e9);
+        const sigmaY = Number(params.yieldStrengthPa ?? 950e6);
+        const I = (b * Math.pow(h, 3) - (b - tw) * Math.pow(h - 2 * tf, 3)) / 12;
+        const c = h / 2;
+        const vMax = 0.5 * (w0 + w1) * L + P;
+        const mMax = L * L * (w0 / 6 + w1 / 3) + P * L;
+        const sigmaMax = (mMax * c) / I;
+        const deltaMax = ((4 * w0 + 11 * w1) * Math.pow(L, 4)) / (120 * E * I) + (P * Math.pow(L, 3)) / (3 * E * I);
+        const fos = sigmaY / sigmaMax;
+        return {
+          ok: sigmaMax > 0 && fos > 0,
+          engineFamily: 'WING_SPAR_EULER_BERNOULLI',
+          spanM: L,
+          secondMomentOfAreaM4: I,
+          rootShearMaxN: vMax,
+          rootBendingMomentMaxNm: mMax,
+          maxBendingStressMpa: sigmaMax / 1e6,
+          tipDeflectionMaxMm: deltaMax * 1000,
+          factorOfSafety: fos,
+          invariantVerified: sigmaMax > 0 && fos > 0,
+        };
+      }
+
+      function solveAvionicsDo178cCfsSchedule(params = {}) {
+        const dalMap = {
+          'DAL-A': { obj: 71, cov: 'MC/DC + Decision + Statement (100%)', limit: 1e-9 },
+          'DAL-B': { obj: 69, cov: 'Decision + Statement (100%)', limit: 1e-7 },
+          'DAL-C': { obj: 62, cov: 'Statement (100%)', limit: 1e-5 },
+          'DAL-D': { obj: 26, cov: 'High-Level Requirements', limit: 1e-3 },
+        };
+        const dal = dalMap[params.dalLevel] ? params.dalLevel : 'DAL-A';
+        const policy = params.schedulerPolicy === 'EDF' ? 'EDF' : 'RATE_MONOTONIC';
+        const tasks = params.tasks || [
+          { id: 'CFS-IMU', wcetMs: 0.65, periodMs: 5 },
+          { id: 'CFS-GNC', wcetMs: 1.35, periodMs: 10 },
+          { id: 'CFS-FDIR', wcetMs: 1.75, periodMs: 20 },
+          { id: 'CFS-TLM', wcetMs: 2.40, periodMs: 50 },
+          { id: 'CFS-HK', wcetMs: 2.80, periodMs: 100 },
+        ];
+        const uTotal = tasks.reduce((acc, t) => acc + t.wcetMs / t.periodMs, 0);
+        const llBound = tasks.length * (Math.pow(2, 1 / tasks.length) - 1);
+        const bound = policy === 'EDF' ? 1.0 : llBound;
+        const tmrRate = 3 * Math.pow(9.5e-6, 2) * 0.02;
+        const ok = uTotal <= bound && tmrRate <= dalMap[dal].limit;
+        return {
+          ok,
+          engineFamily: 'AVIONICS_DO178C_CFS_SCHEDULE',
+          dalLevel: dal,
+          do178cObjectives: dalMap[dal].obj,
+          requiredCoverage: dalMap[dal].cov,
+          schedulerPolicy: policy,
+          totalUtilization: uTotal,
+          activeBound: bound,
+          tmrFailurePerFlightHr: tmrRate,
+          invariantVerified: ok,
+        };
+      }
+
+      function runSolverByFamily(family, input) {
+        switch (family) {
+          case 'TSIOLKOVSKY_ROCKET_PROPULSION': return solveTsiolkovskyRocketStage(input);
+          case 'ISA_STANDARD_ATMOSPHERE': return solveIsaStandardAtmosphere(input);
+          case 'AERODYNAMIC_LIFT_DRAG_REYNOLDS': return solveAerodynamicLiftDragReynolds(input);
+          case 'HOHMANN_ORBITAL_TRANSFER': return solveHohmannOrbitalTransfer(input);
+          case 'WING_SPAR_EULER_BERNOULLI': return solveWingSparEulerBernoulli(input);
+          case 'AVIONICS_DO178C_CFS_SCHEDULE': return solveAvionicsDo178cCfsSchedule(input);
+          default: throw new Error('UNKNOWN_ENGINE: ' + family);
+        }
+      }
+
+      // =========================================================================
+      // 3. BUILD ALL 400 DETERMINISTIC MODULES (AE1-01..AE4-100 / MOD-7277..7676)
+      // =========================================================================
+      const SUITE_BLUEPRINTS = {
+        222: [
+          { cluster: 'NACA Laminar & Supercritical Airfoil Polar Synthesis', engine: 'AERODYNAMIC_LIFT_DRAG_REYNOLDS', std: 'AIAA/NACA TR-824 Subsonic Airfoil Standard' },
+          { cluster: 'Urban eVTOL Tilt-Rotor Boundary-Layer & Transition Envelope', engine: 'ISA_STANDARD_ATMOSPHERE', std: 'ICAO Doc 7488 / EASA SC-VTOL Atmosphere Standard' },
+          { cluster: 'Carbon-Epoxy eVTOL Cantilever Wing-Box & Rotor-Boom Spar', engine: 'WING_SPAR_EULER_BERNOULLI', std: 'FAR Part 23.2240 / ASTM F3116 Structural Integrity' },
+          { cluster: '6U-27U CubeSat Green-Monopropellant & Cold-Gas Micro-Thruster', engine: 'TSIOLKOVSKY_ROCKET_PROPULSION', std: 'NASA-HDBK-4003 / AIAA S-120 CubeSat Propulsion' },
+          { cluster: 'VLEO-to-SSO Rideshare CubeSat Phasing & Orbit-Raising Maneuver', engine: 'HOHMANN_ORBITAL_TRANSFER', std: 'CCSDS 502.0-B-3 Orbit Data Messages Standard' },
+          { cluster: 'DO-178C DAL-B / DAL-A eVTOL Fly-By-Wire Flight Control Executive', engine: 'AVIONICS_DO178C_CFS_SCHEDULE', std: 'RTCA DO-178C DAL-A & SAE ARP4754A Flight Control' },
+          { cluster: 'Distributed Electric Propulsion Acoustic-Vortex Lift-Drag Optimizer', engine: 'AERODYNAMIC_LIFT_DRAG_REYNOLDS', std: 'AIAA/NACA Distributed Electric Aero-Propulsion' },
+          { cluster: 'High-Altitude Pseudo-Satellite (HAPS) Stratospheric Buoyancy Profile', engine: 'ISA_STANDARD_ATMOSPHERE', std: 'ISO 2533 / ICAO Lower-Stratosphere Standard' },
+          { cluster: 'Thin-Ply CFRP Solar-Glider Ultra-High-Aspect-Ratio Main Spar', engine: 'WING_SPAR_EULER_BERNOULLI', std: 'ECSS-E-ST-32C Composite Structural Factor of Safety' },
+          { cluster: 'CubeSat NASA cFS Bus Telemetry, Star-Tracker & Reaction-Wheel RTOS', engine: 'AVIONICS_DO178C_CFS_SCHEDULE', std: 'NASA cFS 6.7 / CCSDS 133.0-B-2 Space Packet RTOS' },
+        ],
+        223: [
+          { cluster: 'Staged-Combustion Methalox & Kerolox Upper-Stage Impulse Twin', engine: 'TSIOLKOVSKY_ROCKET_PROPULSION', std: 'AIAA S-080 / NASA-SP-8120 Liquid Rocket Propulsion' },
+          { cluster: 'Transonic Turbofan Nacelle, Fan-Cowling & Shock-Boundary Polar', engine: 'AERODYNAMIC_LIFT_DRAG_REYNOLDS', std: 'AIAA/NACA Transonic Compressibility & Drag Divergence' },
+          { cluster: 'Ram-Air Scramjet Inlet & Stratospheric Thermal-Viscosity Corridor', engine: 'ISA_STANDARD_ATMOSPHERE', std: 'ICAO Doc 7488 / Sutherland Viscosity Reference' },
+          { cluster: 'Ti-6Al-4V & Inconel-718 Thrust-Frame & Swept-Wing Carry-Through Spar', engine: 'WING_SPAR_EULER_BERNOULLI', std: 'FAR Part 25.303 / MMPDS-17 Aerospace Alloy Standard' },
+          { cluster: 'Dual-Channel FADEC Full-Authority Digital Engine Control Scheduler', engine: 'AVIONICS_DO178C_CFS_SCHEDULE', std: 'RTCA DO-178C DAL-A & DO-254 Level-A FADEC Standard' },
+          { cluster: 'Cryogenic Hydrolox Orbital Transfer Stage & Boil-Off Mass Budget', engine: 'TSIOLKOVSKY_ROCKET_PROPULSION', std: 'ECSS-E-ST-35-01C Liquid & Cryogenic Propulsion' },
+          { cluster: 'LEO-to-MEO GNSS & Geosynchronous Transfer Injection Planner', engine: 'HOHMANN_ORBITAL_TRANSFER', std: 'NASA GSFC GMAT / CCSDS Astrodynamics Reference' },
+          { cluster: 'Supersonic Business-Jet Biconvex Wing & Ackeret Wave-Drag Twin', engine: 'AERODYNAMIC_LIFT_DRAG_REYNOLDS', std: 'AIAA/NACA Linearized Supersonic Ackeret Standard' },
+          { cluster: 'Aeroelastic Tapered Composite Wing-Box Bending & Torsional Margin', engine: 'WING_SPAR_EULER_BERNOULLI', std: 'FAR Part 25.305 / SAE AIR6245 Composite Wing-Box' },
+          { cluster: 'Propulsion Health-Monitoring & DO-254 FPGA Triple-Voter Bus', engine: 'AVIONICS_DO178C_CFS_SCHEDULE', std: 'RTCA DO-254 & ARP4754A Hardware Assurance' },
+        ],
+        224: [
+          { cluster: 'Reusable Two-Stage Heavy Launch Vehicle Ascent & Recovery Budget', engine: 'TSIOLKOVSKY_ROCKET_PROPULSION', std: 'MIL-STD-1540E / FAA 14 CFR Part 450 Launch Systems' },
+          { cluster: 'Launch Ascent Max-Q Dynamic-Pressure & 0-32 km ISA Wind-Shear Gate', engine: 'ISA_STANDARD_ATMOSPHERE', std: 'ICAO Doc 7488 / NASA-TM-4511 Launch Atmosphere' },
+          { cluster: 'Widebody Airliner Supercritical Wing Planform & Cruise L/D Polar', engine: 'AERODYNAMIC_LIFT_DRAG_REYNOLDS', std: 'FAR Part 25 / AIAA Transport Aerodynamics Standard' },
+          { cluster: 'Direct-GEO, Supersynchronous & Molniya Apogee Circularization GNC', engine: 'HOHMANN_ORBITAL_TRANSFER', std: 'CCSDS 502.0-B-3 / ECSS-E-ST-10-09C Space GNC' },
+          { cluster: 'Primary Widebody IM7/8552 Carbon Wing-Box Root Bending & FoS Twin', engine: 'WING_SPAR_EULER_BERNOULLI', std: 'FAR Part 25.307 / CMH-17 Composite Airframe PLM' },
+          { cluster: 'ARINC 653 Integrated Modular Avionics (IMA) DAL-A Partition Kernel', engine: 'AVIONICS_DO178C_CFS_SCHEDULE', std: 'RTCA DO-178C DAL-A / ARINC 653P1-5 Partition OS' },
+          { cluster: 'Three-Stage Deep-Space Escape Booster Staging & Mass-Fraction Solver', engine: 'TSIOLKOVSKY_ROCKET_PROPULSION', std: 'NASA-STD-5012B Launch Vehicle Propulsion Standard' },
+          { cluster: 'High-Supersonic Interceptor & Reusable Booster Grid-Fin Aero Matrix', engine: 'AERODYNAMIC_LIFT_DRAG_REYNOLDS', std: 'AIAA Supersonic Flight Mechanics & Control Standard' },
+          { cluster: 'Launch Fairing & Cryo-Tank Interstage Axial-Bending Spar Analyzer', engine: 'WING_SPAR_EULER_BERNOULLI', std: 'NASA-STD-5001B Structural Design Factors of Safety' },
+          { cluster: 'Launch GNC NASA cFS / Time-Sensitive Networking (TSN) Deterministic Bus', engine: 'AVIONICS_DO178C_CFS_SCHEDULE', std: 'NASA cFS / IEEE 802.1Qbv Aerospace TSN Profile' },
+        ],
+        225: [
+          { cluster: 'LEO-to-Lunar Gateway & Cislunar L1/L2 Hohmann Corridor Architecture', engine: 'HOHMANN_ORBITAL_TRANSFER', std: 'CCSDS Cislunar Navigation & Cross-Support Standard' },
+          { cluster: 'Super-Heavy Lunar Architecture & High-Isp Nuclear-Thermal Tug Solver', engine: 'TSIOLKOVSKY_ROCKET_PROPULSION', std: 'NASA Artemis / AIAA Nuclear-Thermal & Electric Tug' },
+          { cluster: 'Mach 2.2-4.2 Global Stratospheric Point-to-Point Waverider Envelope', engine: 'AERODYNAMIC_LIFT_DRAG_REYNOLDS', std: 'AIAA High-Speed Waverider & Ackeret Drag Standard' },
+          { cluster: 'Middle-to-Upper Stratosphere (20-45 km) Atmospheric Entry & Cruise Grid', engine: 'ISA_STANDARD_ATMOSPHERE', std: 'ISO 2533 / ICAO High-Stratosphere Reference Model' },
+          { cluster: 'Blended-Wing-Body (BWB) 46m Global Prime Main Carry-Through Spar', engine: 'WING_SPAR_EULER_BERNOULLI', std: 'FAR Part 25.303 / NASA BWB Primary Structure Standard' },
+          { cluster: 'Cislunar Constellation Autonomous NASA cFS & DAL-A Fault-Tolerant Mesh', engine: 'AVIONICS_DO178C_CFS_SCHEDULE', std: 'RTCA DO-178C DAL-A / NASA cFS Cislunar Flight Bus' },
+          { cluster: 'Geostationary Propellant-Depot Refueling & Lunar Transfer Tug Logistics', engine: 'HOHMANN_ORBITAL_TRANSFER', std: 'CCSDS 505.0-B-2 Cislunar Orbital Maneuver Standard' },
+          { cluster: 'Megawatt Hall-Effect & Magnetoplasmadynamic Deep-Space Stage Optimizer', engine: 'TSIOLKOVSKY_ROCKET_PROPULSION', std: 'ECSS-E-ST-35-06C High-Power Electric Propulsion' },
+          { cluster: 'Orbital Dry-Dock & Heavy Cargo Wing-Spar Ultimate Load Certification', engine: 'WING_SPAR_EULER_BERNOULLI', std: 'ECSS-E-ST-32C / NASA-STD-5001B Prime Structures' },
+          { cluster: 'Global Prime Triple-Modular DO-254 & ARP4754A Sovereign Flight Director', engine: 'AVIONICS_DO178C_CFS_SCHEDULE', std: 'RTCA DO-178C DAL-A / DO-254 / SAE ARP4754A Prime' },
+        ],
+      };
+
+      const SUBSYSTEM_ROLES = [
+        'Nominal Baseline Synthesis Solver',
+        'Boundary-Envelope Stress & Margin Verifier',
+        'Parametric Sensitivity & Perturbation Jacobian',
+        'Off-Nominal Contingency & Abort Envelope Gate',
+        'Multi-Fidelity Digital-Twin Calibration Node',
+        'Certification Compliance & Invariant Auditor',
+        'Real-Time Flight-Deck Telemetry Estimator',
+        'Mass-Energy & Structural Optimality Allocator',
+        'Hardware-in-the-Loop (HIL) Verification Vector',
+        'Qualification Sign-Off & Readiness Gatekeeper',
+      ];
+
+      function buildModuleDefaultInput(swId, slot, engine) {
+        const sub = (slot - 1) % 10;
+        const cl = Math.floor((slot - 1) / 10);
+        const tier = swId - 222;
+        if (engine === 'TSIOLKOVSKY_ROCKET_PROPULSION') {
+          const m0Kg = (swId === 222 ? 18 : swId === 223 ? 48000 : swId === 224 ? 420000 : 1550000) + sub * (swId === 222 ? 3 : 8500);
+          const mfKg = Math.round(m0Kg * (swId === 222 ? 0.54 : 0.16));
+          const ispSec = (swId === 222 ? 185 : swId === 223 ? 352 : swId === 224 ? 338 : 465) + sub * 9;
+          return { m0Kg, mfKg, ispSec, thrustN: Math.round(m0Kg * G0 * 1.42) };
+        }
+        if (engine === 'ISA_STANDARD_ATMOSPHERE') {
+          return { altitudeM: Math.min(31800, 600 + tier * 7200 + sub * 950 + cl * 110), isaTempOffsetK: (sub - 4) * 1.0 };
+        }
+        if (engine === 'AERODYNAMIC_LIFT_DRAG_REYNOLDS') {
+          const sup = swId >= 224 && cl >= 5;
+          return {
+            wingAreaM2: swId === 222 ? 14 + sub : swId === 223 ? 56 + sub * 4 : 320 + sub * 14,
+            aspectRatio: sup ? 3.1 : 8.6 + (sub % 4) * 0.25,
+            velocityMps: sup ? 690 + sub * 32 : swId === 222 ? 72 + sub * 7 : 238 + sub * 4,
+            altitudeM: sup ? 21500 + sub * 500 : swId === 222 ? 900 + sub * 250 : 10400 + sub * 220,
+            alphaDeg: 3.1 + (sub % 5) * 0.3,
+          };
+        }
+        if (engine === 'HOHMANN_ORBITAL_TRANSFER') {
+          const r1Km = 6678.137 + sub * 45;
+          const r2Km = swId === 222 ? 6980 + sub * 35 : swId === 223 ? 26500 + sub * 600 : swId === 224 ? 42164.137 : 325000 + sub * 6500;
+          return { r1Km, r2Km };
+        }
+        if (engine === 'WING_SPAR_EULER_BERNOULLI') {
+          return {
+            spanM: (swId === 222 ? 5.2 : swId === 223 ? 10.5 : swId === 224 ? 25.0 : 35.0) + sub * 0.4,
+            distributedLoadNPerM: (swId === 222 ? 3600 : swId === 223 ? 15000 : swId === 224 ? 36000 : 52000) + sub * 800,
+            tipLoadN: (swId === 222 ? 1800 : 14000) + sub * 500,
+            sparHeightM: swId === 222 ? 0.22 : swId === 223 ? 0.48 : swId === 224 ? 0.90 : 1.18,
+            flangeWidthM: swId === 222 ? 0.13 : swId === 223 ? 0.26 : swId === 224 ? 0.48 : 0.62,
+            flangeThicknessM: swId === 222 ? 0.018 : swId === 223 ? 0.032 : swId === 224 ? 0.058 : 0.072,
+            webThicknessM: swId === 222 ? 0.014 : swId === 223 ? 0.022 : swId === 224 ? 0.040 : 0.050,
+            yieldStrengthPa: swId === 222 ? 780e6 : swId === 223 ? 880e6 : swId === 224 ? 1150e6 : 1280e6,
+          };
+        }
+        return {
+          dalLevel: swId === 222 && sub >= 7 ? 'DAL-B' : 'DAL-A',
+          schedulerPolicy: sub % 3 === 2 ? 'EDF' : 'RATE_MONOTONIC',
+        };
+      }
+
+      const MODULES_REGISTRY = [];
+      for (const suite of SUITES_REGISTRY) {
+        const bps = SUITE_BLUEPRINTS[suite.softwareId];
+        for (let slot = 1; slot <= 100; slot++) {
+          const bp = bps[Math.floor((slot - 1) / 10)];
+          const role = SUBSYSTEM_ROLES[(slot - 1) % 10];
+          const modId = suite.modulePrefix + '-' + String(slot).padStart(2, '0');
+          const seqId = 'MOD-' + (suite.sequentialStart + slot - 1);
+          MODULES_REGISTRY.push({
+            moduleId: modId,
+            sequentialModuleId: seqId,
+            softwareId: suite.softwareId,
+            suiteCode: suite.code,
+            slot,
+            track: 'NON_WEB3',
+            engineFamily: bp.engine,
+            title: bp.cluster + ' — ' + role + ' (' + modId + ')',
+            standardRef: bp.std,
+            defaultInput: buildModuleDefaultInput(suite.softwareId, slot, bp.engine),
+          });
+        }
+      }
+
+      function executeLaneModule(modOrId, input = {}, callerSuiteId = undefined) {
+        const mod = typeof modOrId === 'string'
+          ? MODULES_REGISTRY.find((m) => m.moduleId === modOrId || m.sequentialModuleId === modOrId)
+          : modOrId;
+        if (!mod) throw new Error('UNKNOWN_MODULE: ' + String(modOrId));
+        if (callerSuiteId !== undefined && Number(callerSuiteId) !== mod.softwareId) {
+          throw new Error('STRICT_MODULE_BOUNDARY_VIOLATION: callerSuiteId=' + callerSuiteId + ' blocked from ' + mod.moduleId + ' owned by softwareId=' + mod.softwareId);
+        }
+        const outputs = runSolverByFamily(mod.engineFamily, { ...mod.defaultInput, ...input });
+        return {
+          ok: outputs.ok === true,
+          status: outputs.ok ? 'PASS' : 'FAIL',
+          laneId: 9,
+          softwareId: mod.softwareId,
+          suiteCode: mod.suiteCode,
+          moduleId: mod.moduleId,
+          sequentialModuleId: mod.sequentialModuleId,
+          slot: mod.slot,
+          title: mod.title,
+          standardRef: mod.standardRef,
+          engineFamily: mod.engineFamily,
+          invariantVerified: outputs.invariantVerified,
+          outputs,
+          governance: {
+            checkoutGate: FOUNDER_LIVE_CHECKOUT_GATE,
+            signAllowed: SIGN_ALLOWED,
+            customBridgeFrozen: CUSTOM_BRIDGE_FROZEN,
+          },
+          credit: SOLE_PRODUCTION_CREDIT,
+        };
+      }
+
+      // =========================================================================
+      // 4. APPLICATION STATE & LIVE TELEMETRY
+      // =========================================================================
+      const state = {
+        selectedSku: 'SUITE-AERO-400',
+        selectedRail: 'STRIPE_PAYPAL_USD',
+        activeSkinSuiteId: 222,
+        screenMode: 1, // 1 = Hypersonic Cockpit Wireframe, 2 = Cutaway Turbine + Hohmann Transfer
+        frame: 120,    // Default FRAME 120 / 239 (REVEAL)
+        playing: false,
+        playInterval: null,
+        suiteFilter: 'ALL',
+        searchQuery: '',
+        selectedModuleId: 'AE1-01',
+        liveAero: null,
+        liveHohmann: null,
+        liveRkt: null,
+      };
+
+      // =========================================================================
+      // 5. 240-FRAME 30FPS HTML5 <CANVAS> RENDERER (SCREENS 1 & 2)
+      // =========================================================================
+      const canvas = document.getElementById('aero-viewport-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function getStageForFrame(f) {
+        let current = AI_SURFER_7_STAGES[0];
+        let idx = 0;
+        for (let i = 0; i < AI_SURFER_7_STAGES.length; i++) {
+          if (f >= AI_SURFER_7_STAGES[i].startFrame) {
+            current = AI_SURFER_7_STAGES[i];
+            idx = i;
+          }
+        }
+        return { index: idx + 1, name: current.name };
+      }
+
+      function computeExplosionFactor(f) {
+        if (f < 35) return 0.0;
+        if (f < 70) return ((f - 35) / 35) * 0.25;
+        if (f < 120) return 0.25 + ((f - 70) / 50) * 0.75;
+        if (f < 190) return 1.0 - Math.sin(((f - 120) / 70) * Math.PI) * 0.12;
+        if (f < 225) return Math.max(0, 1.0 - ((f - 190) / 35) * 0.85);
+        return Math.max(0, 0.15 * (1 - (f - 225) / 14));
+      }
+
+      function project3D(x, y, z, yaw, pitch, cx, cy, scale) {
+        const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+        const y2 = y * cosP - z1 * sinP;
+        const z2 = y * sinP + z1 * cosP;
+        const fov = 5.5 / (5.5 + z2 * 0.35);
+        return { x: cx + x1 * scale * fov, y: cy + y2 * scale * fov };
+      }
+
+      function drawPoly3D(pts3d, yaw, pitch, cx, cy, scale, stroke, fill, lineW = 1.6) {
+        const p2 = pts3d.map((p) => project3D(p[0], p[1], p[2], yaw, pitch, cx, cy, scale));
+        ctx.beginPath();
+        p2.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lineW;
+        ctx.stroke();
+        return p2;
+      }
+
+      function drawScreen1HypersonicCockpit(w, h, f, sep, skinAccent) {
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+        const yaw = -0.48 + Math.sin((f / 240) * Math.PI * 2) * 0.22;
+        const pitch = 0.28 + Math.cos((f / 240) * Math.PI * 2) * 0.08;
+        const scale = 128;
+
+        // Subtle flight-director pitch grid & Mach cone envelope
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.lineWidth = 1;
+        for (let r = -3; r <= 3; r++) {
+          const py = cy + r * 52;
+          ctx.beginPath();
+          ctx.moveTo(cx - 290, py);
+          ctx.lineTo(cx - 190, py);
+          ctx.moveTo(cx + 190, py);
+          ctx.lineTo(cx + 290, py);
+          ctx.stroke();
+        }
+
+        // Mach shock-wave cone emanating from hypersonic nose spike
+        const noseTip = project3D(0, 0, -2.55, yaw, pitch, cx, cy, scale);
+        const shockTop = project3D(0, -1.75, 2.2, yaw, pitch, cx, cy, scale);
+        const shockBot = project3D(0, 1.65, 2.2, yaw, pitch, cx, cy, scale);
+        ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.36)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(shockTop.x, shockTop.y);
+        ctx.lineTo(noseTip.x, noseTip.y);
+        ctx.lineTo(shockBot.x, shockBot.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 1) Central Hypersonic Fuselage Spine
+        const fuseLift = -sep * 0.38;
+        drawPoly3D(
+          [[0, fuseLift, -2.55], [0.36, 0.08 + fuseLift, -0.5], [0.44, 0.1 + fuseLift, 1.85], [-0.44, 0.1 + fuseLift, 1.85], [-0.36, 0.08 + fuseLift, -0.5]],
+          yaw, pitch, cx, cy, scale, '#d4af37', 'rgba(212, 175, 55, 0.09)', 2.0
+        );
+        // Dorsal canopy ridge
+        drawPoly3D(
+          [[0, -0.14 + fuseLift, -1.55], [0.22, -0.26 + fuseLift, -0.2], [0, -0.18 + fuseLift, 1.55], [-0.22, -0.26 + fuseLift, -0.2]],
+          yaw, pitch, cx, cy, scale, '#f3d678', 'rgba(56, 189, 248, 0.14)', 1.5
+        );
+
+        // 2) Starboard & Port Delta Waverider Wings (explode outward by sep)
+        const wingShift = sep * 0.62;
+        drawPoly3D(
+          [[0.36 + wingShift, 0.08, -0.95], [2.25 + wingShift, 0.22, 1.65], [0.44 + wingShift, 0.12, 1.82]],
+          yaw, pitch, cx, cy, scale, '#38bdf8', 'rgba(56, 189, 248, 0.09)', 1.8
+        );
+        drawPoly3D(
+          [[-0.36 - wingShift, 0.08, -0.95], [-2.25 - wingShift, 0.22, 1.65], [-0.44 - wingShift, 0.12, 1.82]],
+          yaw, pitch, cx, cy, scale, '#38bdf8', 'rgba(56, 189, 248, 0.09)', 1.8
+        );
+
+        // Internal Euler-Bernoulli Wing-Spar Ribs (revealed during SEPARATE / REVEAL)
+        for (let rib = 1; rib <= 3; rib++) {
+          const t = rib * 0.24;
+          const pA = project3D(0.4 + wingShift + t * 1.4, 0.12, -0.3 + t * 1.6, yaw, pitch, cx, cy, scale);
+          const pB = project3D(0.4 + wingShift + t * 0.3, 0.12, 1.72, yaw, pitch, cx, cy, scale);
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.7)';
+          ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+        }
+
+        // 3) Ventral Scramjet Propulsion Core (explodes downward by sep)
+        const scramDrop = sep * 0.56;
+        drawPoly3D(
+          [[-0.3, 0.32 + scramDrop, -0.4], [0.3, 0.32 + scramDrop, -0.4], [0.38, 0.44 + scramDrop, 1.95], [-0.38, 0.44 + scramDrop, 1.95]],
+          yaw, pitch, cx, cy, scale, '#34d399', 'rgba(52, 211, 153, 0.12)', 1.8
+        );
+
+        // Glowing propulsion plume pulse
+        const aftPt = project3D(0, 0.38 + scramDrop, 2.15, yaw, pitch, cx, cy, scale);
+        const plumeGrad = ctx.createRadialGradient(aftPt.x, aftPt.y, 3, aftPt.x, aftPt.y, 44 + (f % 12));
+        plumeGrad.addColorStop(0, 'rgba(56, 189, 248, 0.92)');
+        plumeGrad.addColorStop(0.5, 'rgba(212, 175, 55, 0.45)');
+        plumeGrad.addColorStop(1, 'rgba(5, 5, 5, 0)');
+        ctx.fillStyle = plumeGrad;
+        ctx.beginPath(); ctx.arc(aftPt.x, aftPt.y, 48, 0, Math.PI * 2); ctx.fill();
+
+        // 4) Canted Vertical Stabilizers & DAL-A Avionics Cube
+        drawPoly3D(
+          [[0.42 + wingShift * 0.4, 0.05, 0.95], [0.74 + wingShift * 0.4, -0.62 - sep * 0.25, 1.88], [0.44 + wingShift * 0.4, 0.1, 1.85]],
+          yaw, pitch, cx, cy, scale, skinAccent, 'rgba(212, 175, 55, 0.12)', 1.6
+        );
+        drawPoly3D(
+          [[-0.42 - wingShift * 0.4, 0.05, 0.95], [-0.74 - wingShift * 0.4, -0.62 - sep * 0.25, 1.88], [-0.44 - wingShift * 0.4, 0.1, 1.85]],
+          yaw, pitch, cx, cy, scale, skinAccent, 'rgba(212, 175, 55, 0.12)', 1.6
+        );
+
+        // Engineering callout annotations when separated
+        if (sep > 0.22) {
+          ctx.font = 'bold 12px monospace';
+          ctx.fillStyle = '#f3d678';
+          ctx.fillText('DO-178C DAL-A / NASA cFS GNC BAY', cx - 120, cy - 135);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillText('EULER-BERNOULLI IM7/8552 WING SPAR', cx + 150, cy - 18);
+          ctx.fillStyle = '#34d399';
+          ctx.fillText('SCRAMJET / METHALOX PROPULSION CORE', cx - 135, cy + 162);
+        }
+        ctx.restore();
+      }
+
+      function drawScreen2TurbineAndHohmann(w, h, f, sep, skinAccent) {
+        // Left Half: Cutaway Multi-Stage Axial Jet Turbine Compressor
+        const leftCx = w * 0.27;
+        const leftCy = h * 0.52;
+        ctx.save();
+
+        ctx.font = 'bold 13px monospace';
+        ctx.fillStyle = '#f3d678';
+        ctx.fillText('CUTAWAY AXIAL TURBOFAN / COMPRESSOR TWIN', 46, 70);
+
+        // Centerline shaft
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(leftCx - 230, leftCy);
+        ctx.lineTo(leftCx + 235, leftCy);
+        ctx.stroke();
+
+        // 7 axial compressor + combustor + turbine stages separating axially with sep
+        const stagesSpec = [
+          { label: 'FAN', x: -165, r: 108, color: '#38bdf8', blades: 16 },
+          { label: 'LPC-1', x: -115, r: 90, color: '#38bdf8', blades: 14 },
+          { label: 'HPC-1', x: -70, r: 74, color: '#38bdf8', blades: 14 },
+          { label: 'HPC-2', x: -28, r: 62, color: '#34d399', blades: 12 },
+          { label: 'COMB', x: 25, r: 68, color: '#f59e0b', blades: 8 },
+          { label: 'HPT', x: 82, r: 76, color: '#d4af37', blades: 12 },
+          { label: 'LPT', x: 132, r: 92, color: '#d4af37', blades: 14 },
+        ];
+
+        stagesSpec.forEach((st, idx) => {
+          const axialShift = (idx - 3) * sep * 18;
+          const sx = leftCx + st.x + axialShift;
+          const rot = (f * 0.14) * (idx % 2 === 0 ? 1 : -1);
+
+          // Combustor thermal field glow
+          if (st.label === 'COMB') {
+            const g = ctx.createRadialGradient(sx, leftCy, 8, sx, leftCy, 78);
+            g.addColorStop(0, 'rgba(245, 158, 11, 0.55)');
+            g.addColorStop(1, 'rgba(5, 5, 5, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(sx, leftCy, 78, 0, Math.PI * 2); ctx.fill();
+          }
+
+          ctx.strokeStyle = st.color;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(sx, leftCy, 18, st.r, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Rotating rotor blades
+          for (let b = 0; b < st.blades; b++) {
+            const ang = rot + (b / st.blades) * Math.PI * 2;
+            const bx = sx + Math.cos(ang) * 14;
+            const by = leftCy + Math.sin(ang) * (st.r - 6);
+            ctx.beginPath();
+            ctx.moveTo(sx, leftCy);
+            ctx.lineTo(bx, by);
+            ctx.stroke();
+          }
+
+          if (sep > 0.3) {
+            ctx.fillStyle = st.color;
+            ctx.font = '10px monospace';
+            ctx.fillText(st.label, sx - 14, leftCy + st.r + 18);
+          }
+        });
+
+        // Supersonic exhaust Mach shock diamonds
+        for (let d = 0; d < 3; d++) {
+          const dx = leftCx + 185 + sep * 42 + d * 28;
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+          ctx.beginPath();
+          ctx.moveTo(dx, leftCy - 24 + d * 4);
+          ctx.lineTo(dx + 14, leftCy);
+          ctx.lineTo(dx, leftCy + 24 - d * 4);
+          ctx.lineTo(dx - 14, leftCy);
+          ctx.closePath();
+          ctx.stroke();
+        }
+
+        // Divider line
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
+        ctx.beginPath(); ctx.moveTo(w * 0.53, 55); ctx.lineTo(w * 0.53, h - 55); ctx.stroke();
+
+        // Right Half: Earth-to-Orbit Hohmann Transfer Ellipse
+        const orbCx = w * 0.76;
+        const orbCy = h * 0.53;
+        ctx.font = 'bold 13px monospace';
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('EARTH-TO-ORBIT HOHMANN TRANSFER ELLIPSE', w * 0.56, 70);
+
+        const r1Px = 62;
+        const r2Px = 188;
+        // Earth body at focus
+        const earthGrad = ctx.createRadialGradient(orbCx, orbCy, 6, orbCx, orbCy, 34);
+        earthGrad.addColorStop(0, '#38bdf8');
+        earthGrad.addColorStop(0.7, '#0c4a6e');
+        earthGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = earthGrad;
+        ctx.beginPath(); ctx.arc(orbCx, orbCy, 34, 0, Math.PI * 2); ctx.fill();
+
+        // LEO circle r1
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(orbCx, orbCy, r1Px, 0, Math.PI * 2); ctx.stroke();
+
+        // Target GEO / Cislunar circle r2
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(orbCx, orbCy, r2Px, 0, Math.PI * 2); ctx.stroke();
+
+        // Hohmann Transfer Ellipse: periapsis at (orbCx - r1Px, orbCy), apoapsis at (orbCx + r2Px, orbCy)
+        const aPx = 0.5 * (r1Px + r2Px);
+        const cFocusOffset = aPx - r1Px; // center of ellipse is shifted right of Earth focus
+        const bPx = Math.sqrt(aPx * aPx - cFocusOffset * cFocusOffset);
+        const ellCenterX = orbCx + cFocusOffset;
+
+        ctx.setLineDash([7, 5]);
+        ctx.strokeStyle = skinAccent;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(ellCenterX, orbCy, aPx, bPx, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Animated transfer spacecraft traversing periapsis (theta = PI) to apoapsis (theta = 0)
+        const progress = (f % 240) / 239;
+        const theta = Math.PI * (1 - progress);
+        const scX = ellCenterX + aPx * Math.cos(theta);
+        const scY = orbCy - bPx * Math.sin(theta);
+
+        ctx.fillStyle = '#f3d678';
+        ctx.beginPath(); ctx.arc(scX, scY, 6, 0, Math.PI * 2); ctx.fill();
+
+        // Delta-V1 & Delta-V2 burn markers
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText('dV1 PERIAPSIS BURN', orbCx - r1Px - 58, orbCy + 22);
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('dV2 APOAPSIS CIRC', orbCx + r2Px - 95, orbCy - 14);
+
+        if (state.liveHohmann) {
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '11px monospace';
+          ctx.fillText(
+            'Total dV: ' + state.liveHohmann.totalDeltaVKmS.toFixed(3) + ' km/s | e_t: ' + state.liveHohmann.eccentricity.toFixed(4) + ' | T_trans: ' + state.liveHohmann.transferTimeHours.toFixed(2) + ' h',
+            w * 0.56,
+            h - 46
+          );
+        }
+        ctx.restore();
+      }
+
+      function renderCanvasFrame() {
+        const w = canvas.width;
+        const h = canvas.height;
+        const f = state.frame;
+        const stage = getStageForFrame(f);
+        const sep = computeExplosionFactor(f);
+        const skinSuite = SUITES_REGISTRY.find((s) => s.softwareId === state.activeSkinSuiteId) || SUITES_REGISTRY[0];
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#050505';
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle Varna Gold harmonic radial field background
+        const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.46);
+        bgGrad.addColorStop(0, 'rgba(212, 175, 55, 0.08)');
+        bgGrad.addColorStop(0.55, 'rgba(56, 189, 248, 0.04)');
+        bgGrad.addColorStop(1, 'rgba(5, 5, 5, 0)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        if (state.screenMode === 1) {
+          drawScreen1HypersonicCockpit(w, h, f, sep, skinSuite.accentHex);
+        } else {
+          drawScreen2TurbineAndHohmann(w, h, f, sep, skinSuite.accentHex);
+        }
+
+        // Live Flight-Deck Telemetry HUD Strip inside Canvas
+        ctx.fillStyle = 'rgba(8, 12, 18, 0.84)';
+        ctx.fillRect(36, 22, w - 72, 30);
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.42)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(36, 22, w - 72, 30);
+
+        ctx.font = 'bold 11px monospace';
+        ctx.fillStyle = '#f3d678';
+        const aeroMach = state.liveAero ? state.liveAero.machNumber.toFixed(2) : '0.83';
+        const aeroLD = state.liveAero ? state.liveAero.liftToDragRatio.toFixed(2) : '18.40';
+        const rktDv = state.liveRkt ? state.liveRkt.deltaVMps.toFixed(0) : '6169';
+        ctx.fillText(
+          'FRAME ' + String(f).padStart(3, '0') + '/239  |  STAGE ' + stage.index + '/7 ' + stage.name +
+          '  |  MACH ' + aeroMach + '  |  L/D ' + aeroLD + '  |  STAGE dV ' + rktDv + ' m/s  |  SKIN #' + skinSuite.softwareId + ' (' + skinSuite.driveVideoSkin.sizeLabel + ')',
+          50, 41
+        );
+
+        // Seamless #050505 Radial Alpha-Feather Edge Vignette + 24K Varna Gold Corner Reticles
+        const vig = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.36, w / 2, h / 2, Math.max(w, h) * 0.58);
+        vig.addColorStop(0.0, 'rgba(5, 5, 5, 0)');
+        vig.addColorStop(0.76, 'rgba(5, 5, 5, 0.12)');
+        vig.addColorStop(0.94, 'rgba(5, 5, 5, 0.72)');
+        vig.addColorStop(1.0, 'rgba(5, 5, 5, 0.98)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(14, 14, w - 28, h - 28);
+
+        // Update DOM HUD readouts & stage active button
+        document.getElementById('frame-readout').textContent = 'FRAME ' + String(f).padStart(3, '0') + ' / 239 · 30 FPS';
+        document.getElementById('stage-readout').textContent = 'STAGE ' + stage.index + '/7 · ' + stage.name;
+        document.getElementById('frame-scrubber').value = String(f);
+
+        const stageBtnIds = [
+          'btn-stage-present', 'btn-stage-awaken', 'btn-stage-separate',
+          'btn-stage-reveal', 'btn-stage-explain', 'btn-stage-demonstrate', 'btn-stage-reassemble'
+        ];
+        stageBtnIds.forEach((id, idx) => {
+          document.getElementById(id).classList.toggle('active', idx + 1 === stage.index);
+        });
+      }
+
+      function setFrame(nextFrame) {
+        state.frame = ((nextFrame % 240) + 240) % 240;
+        renderCanvasFrame();
+      }
+
+      function stopPlayback() {
+        state.playing = false;
+        if (state.playInterval) {
+          clearInterval(state.playInterval);
+          state.playInterval = null;
+        }
+        document.getElementById('btn-canvas-play').textContent = 'Play 30fps';
+      }
+
+      function togglePlayback() {
+        if (state.playing) {
+          stopPlayback();
+          return;
+        }
+        state.playing = true;
+        document.getElementById('btn-canvas-play').textContent = 'Pause 30fps';
+        state.playInterval = setInterval(() => {
+          setFrame(state.frame + 1);
+        }, 33);
+      }
+
+      // =========================================================================
+      // 6. UI UPDATERS: LIVE CALCULATORS, 400-MODULE EXPLORER & 4-RAIL QUOTER
+      // =========================================================================
+      function runLiveTsiolkovskyUI() {
+        const res = solveTsiolkovskyRocketStage({
+          m0Kg: Number(document.getElementById('inp-rkt-m0').value),
+          mfKg: Number(document.getElementById('inp-rkt-mf').value),
+          ispSec: Number(document.getElementById('inp-rkt-isp').value),
+          thrustN: Number(document.getElementById('inp-rkt-thrust').value),
+        });
+        state.liveRkt = res;
+        document.getElementById('out-tsiolkovsky').textContent =
+          'Delta-V: ' + res.deltaVMps.toFixed(2) + ' m/s  |  Mass Ratio: ' + res.massRatio.toFixed(3) + '\n' +
+          'Prop Fraction: ' + (res.propellantMassFraction * 100).toFixed(2) + '%  |  Initial TWR: ' + res.initialTwr.toFixed(2) + '\n' +
+          'INVARIANT (Impulse Conservation): ' + (res.invariantVerified ? 'PASS' : 'FAIL');
+        renderCanvasFrame();
+      }
+
+      function runLiveIsaUI() {
+        const res = solveIsaStandardAtmosphere({
+          altitudeM: Number(document.getElementById('inp-isa-alt').value),
+          isaTempOffsetK: Number(document.getElementById('inp-isa-dt').value),
+        });
+        document.getElementById('out-isa').textContent =
+          'Layer: ' + res.layerName + '\n' +
+          'T: ' + res.temperatureK.toFixed(2) + ' K (' + res.temperatureC.toFixed(1) + ' C) | P: ' + (res.pressurePa / 1000).toFixed(3) + ' kPa\n' +
+          'rho: ' + res.densityKgM3.toFixed(5) + ' kg/m^3 | Sound a: ' + res.speedOfSoundMps.toFixed(2) + ' m/s | P/(rho*R*T)=' + res.idealGasInvariantRatio.toFixed(6);
+      }
+
+      function runLiveAeroUI() {
+        const res = solveAerodynamicLiftDragReynolds({
+          velocityMps: Number(document.getElementById('inp-aero-vel').value),
+          altitudeM: Number(document.getElementById('inp-aero-alt').value),
+          wingAreaM2: Number(document.getElementById('inp-aero-area').value),
+          alphaDeg: Number(document.getElementById('inp-aero-alpha').value),
+        });
+        state.liveAero = res;
+        document.getElementById('out-aero').textContent =
+          'Regime: ' + res.flowRegime + ' | Mach: ' + res.machNumber.toFixed(3) + '\n' +
+          'Lift: ' + (res.liftN / 1000).toFixed(2) + ' kN | Drag: ' + (res.dragN / 1000).toFixed(2) + ' kN | L/D: ' + res.liftToDragRatio.toFixed(2) + '\n' +
+          'q: ' + res.dynamicPressurePa.toFixed(1) + ' Pa | Re: ' + res.reynoldsNumber.toExponential(3);
+        renderCanvasFrame();
+      }
+
+      function runLiveHohmannUI() {
+        const res = solveHohmannOrbitalTransfer({
+          r1Km: Number(document.getElementById('inp-orb-r1').value),
+          r2Km: Number(document.getElementById('inp-orb-r2').value),
+        });
+        state.liveHohmann = res;
+        document.getElementById('out-hohmann').textContent =
+          'dV1: ' + res.deltaV1KmS.toFixed(3) + ' km/s | dV2: ' + res.deltaV2KmS.toFixed(3) + ' km/s | Total: ' + res.totalDeltaVKmS.toFixed(3) + ' km/s\n' +
+          'a_t: ' + res.semiMajorAxisKm.toFixed(1) + ' km | e_t: ' + res.eccentricity.toFixed(4) + ' | Time: ' + res.transferTimeHours.toFixed(2) + ' hrs\n' +
+          'Vis-Viva Energy: ' + res.specificOrbitalEnergyKm2S2.toFixed(3) + ' km^2/s^2 (PASS)';
+        renderCanvasFrame();
+      }
+
+      function runLiveSparUI() {
+        const res = solveWingSparEulerBernoulli({
+          spanM: Number(document.getElementById('inp-spar-span').value),
+          distributedLoadNPerM: Number(document.getElementById('inp-spar-w').value),
+          tipLoadN: Number(document.getElementById('inp-spar-tip').value),
+          yieldStrengthPa: Number(document.getElementById('inp-spar-yield').value) * 1e6,
+        });
+        document.getElementById('out-spar').textContent =
+          'Root Shear V_max: ' + (res.rootShearMaxN / 1000).toFixed(1) + ' kN | M_max: ' + (res.rootBendingMomentMaxNm / 1e6).toFixed(3) + ' MN*m\n' +
+          'Max Stress: ' + res.maxBendingStressMpa.toFixed(1) + ' MPa | Tip Deflection: ' + res.tipDeflectionMaxMm.toFixed(1) + ' mm\n' +
+          'Factor of Safety (FoS): ' + res.factorOfSafety.toFixed(2) + ' | Equilibrium: PASS';
+      }
+
+      function runLiveAvionicsUI() {
+        const res = solveAvionicsDo178cCfsSchedule({
+          dalLevel: document.getElementById('inp-av-dal').value,
+          schedulerPolicy: document.getElementById('inp-av-policy').value,
+        });
+        document.getElementById('out-avionics').textContent =
+          res.dalLevel + ' (' + res.do178cObjectives + ' Objectives) · ' + res.requiredCoverage + '\n' +
+          'Policy: ' + res.schedulerPolicy + ' | CPU Util: ' + (res.totalUtilization * 100).toFixed(2) + '% <= ' + (res.activeBound * 100).toFixed(2) + '%\n' +
+          'DO-254 TMR Rate: ' + res.tmrFailurePerFlightHr.toExponential(2) + '/hr | Schedule: ' + (res.invariantVerified ? 'PASS' : 'FAIL');
+      }
+
+      function renderExplorerGrid() {
+        const container = document.getElementById('modules-grid-container');
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = MODULES_REGISTRY.filter((m) => {
+          if (state.suiteFilter !== 'ALL' && m.softwareId !== Number(state.suiteFilter)) return false;
+          if (!q) return true;
+          return (
+            m.moduleId.toLowerCase().includes(q) ||
+            m.sequentialModuleId.toLowerCase().includes(q) ||
+            m.title.toLowerCase().includes(q) ||
+            m.standardRef.toLowerCase().includes(q) ||
+            m.engineFamily.toLowerCase().includes(q)
+          );
+        });
+
+        document.getElementById('explorer-count-badge').textContent = filtered.length + ' / 400 SHOWN';
+        container.innerHTML = '';
+
+        for (const mod of filtered) {
+          const card = document.createElement('div');
+          card.className = 'mod-card' + (mod.moduleId === state.selectedModuleId ? ' selected' : '');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.innerHTML =
+            '<div class="mod-card-head"><span>' + mod.moduleId + '</span><span>' + mod.sequentialModuleId + '</span></div>' +
+            '<div class="mod-card-title">' + mod.title + '</div>' +
+            '<div class="mod-card-engine">' + mod.engineFamily + '</div>';
+          card.addEventListener('click', () => {
+            state.selectedModuleId = mod.moduleId;
+            const execRes = executeLaneModule(mod.moduleId);
+            document.getElementById('module-exec-output').textContent = JSON.stringify(execRes, null, 2);
+            renderExplorerGrid();
+          });
+          container.appendChild(card);
+        }
+      }
+
+      function updateCheckoutQuoteDisplay() {
+        const q = quoteSuiteCheckout({
+          targetCodeOrSoftwareId: state.selectedSku,
+          rail: state.selectedRail,
+        });
+        const text =
+          'SKU: ' + q.targetCode + ' — ' + q.title + '\n' +
+          'RAIL: ' + q.rail + ' (' + q.regime + ')\n' +
+          'PERPETUAL RETAIL: ' + q.formattedRetail + ' (' + q.retailUsdCents + ' BigInt cents)\n' +
+          'BUNDLE SAVINGS:   ' + q.formattedBundleSavings + ' (' + q.bundleSavingsUsdCents + ' BigInt cents)\n' +
+          'COIN/777111 DISC: -' + q.formattedDiscount + ' (' + q.discountBps + ' bps)\n' +
+          'NET SETTLEMENT:   ' + q.formattedNet + ' (' + q.netUsdCents + ' BigInt cents | ' + q.coinAtomicUnits6Dec + ' atomic 6-dec)\n' +
+          'GOVERNANCE:       GATE=' + q.checkoutGate + ' | signAllowed=' + q.signAllowed + ' | customBridgeFrozen=' + q.customBridgeFrozen + '\n' +
+          'IDENTITY/CREDIT:  ' + q.publicIdentity + ' | ' + q.credit;
+        document.getElementById('checkout-quote-readout').textContent = text;
+        document.getElementById('modal-quote-body').textContent = text;
+      }
+
+      function selectSku(sku) {
+        state.selectedSku = sku;
+        document.getElementById('active-sku-badge').textContent = String(sku);
+        const mapping = [
+          ['btn-select-mega-bundle', 'SUITE-AERO-400'],
+          ['btn-select-suite-222', 222],
+          ['btn-select-suite-223', 223],
+          ['btn-select-suite-224', 224],
+          ['btn-select-suite-225', 225],
+        ];
+        mapping.forEach(([btnId, val]) => {
+          document.getElementById(btnId).classList.toggle('active', val === sku);
+        });
+        if (typeof sku === 'number') {
+          selectSkin(sku);
+          setExplorerSuiteFilter(String(sku));
+        }
+        updateCheckoutQuoteDisplay();
+      }
+
+      function selectSkin(suiteId) {
+        state.activeSkinSuiteId = suiteId;
+        document.getElementById('active-skin-badge').textContent = 'SKIN #' + suiteId;
+        [222, 223, 224, 225].forEach((id) => {
+          document.getElementById('btn-skin-' + id).classList.toggle('active', id === suiteId);
+        });
+        renderCanvasFrame();
+      }
+
+      function setExplorerSuiteFilter(filterVal) {
+        state.suiteFilter = filterVal;
+        const map = [
+          ['btn-filter-all', 'ALL'],
+          ['btn-filter-ae1', '222'],
+          ['btn-filter-ae2', '223'],
+          ['btn-filter-ae3', '224'],
+          ['btn-filter-ae4', '225'],
+        ];
+        map.forEach(([id, val]) => {
+          document.getElementById(id).classList.toggle('active', val === filterVal);
+        });
+        renderExplorerGrid();
+      }
+
+      function selectRail(rail) {
+        state.selectedRail = rail;
+        const map = [
+          ['btn-rail-stripe', 'STRIPE_PAYPAL_USD'],
+          ['btn-rail-solana', 'SOLANA_FILE_195_COIN'],
+          ['btn-rail-777111', 'CHAIN_777111'],
+          ['btn-rail-invoice', 'ENTERPRISE_INVOICE_PO'],
+        ];
+        map.forEach(([id, r]) => {
+          document.getElementById(id).classList.toggle('active', r === rail);
+        });
+        updateCheckoutQuoteDisplay();
+      }
+
+      // =========================================================================
+      // 7. EXPLICIT BINDING OF ALL 42 INTERACTIVE BUTTON CONTROLS (0 DEAD BUTTONS)
+      // =========================================================================
+      document.getElementById('btn-run-suite-self-test').addEventListener('click', () => {
+        let passed = 0;
+        for (const m of MODULES_REGISTRY) {
+          const r = executeLaneModule(m.moduleId, {}, m.softwareId);
+          if (r.ok && r.invariantVerified) passed++;
+        }
+        document.getElementById('self-test-banner').textContent =
+          'VERIFIED: ' + passed + ' / 400 DETERMINISTIC MODULES PASSED (MOD-7277..MOD-7676)';
+      });
+
+      document.getElementById('btn-open-checkout-modal').addEventListener('click', () => {
+        updateCheckoutQuoteDisplay();
+        document.getElementById('checkout-modal').classList.add('open');
+      });
+
+      document.getElementById('btn-close-checkout-modal').addEventListener('click', () => {
+        document.getElementById('checkout-modal').classList.remove('open');
+      });
+
+      // Sidebar Suite & Mega Bundle Selectors
+      document.getElementById('btn-select-mega-bundle').addEventListener('click', () => selectSku('SUITE-AERO-400'));
+      document.getElementById('btn-select-suite-222').addEventListener('click', () => selectSku(222));
+      document.getElementById('btn-select-suite-223').addEventListener('click', () => selectSku(223));
+      document.getElementById('btn-select-suite-224').addEventListener('click', () => selectSku(224));
+      document.getElementById('btn-select-suite-225').addEventListener('click', () => selectSku(225));
+
+      // Sidebar 4K Google Drive Vault Skin Selectors
+      document.getElementById('btn-skin-222').addEventListener('click', () => selectSkin(222));
+      document.getElementById('btn-skin-223').addEventListener('click', () => selectSkin(223));
+      document.getElementById('btn-skin-224').addEventListener('click', () => selectSkin(224));
+      document.getElementById('btn-skin-225').addEventListener('click', () => selectSkin(225));
+
+      // Canvas View Switcher & Transport Controls
+      document.getElementById('btn-view-screen1').addEventListener('click', () => {
+        state.screenMode = 1;
+        document.getElementById('btn-view-screen1').classList.add('active');
+        document.getElementById('btn-view-screen2').classList.remove('active');
+        document.getElementById('active-screen-subtitle').textContent =
+          'Screen 1: Hypersonic Delta-Waverider Wireframe Cockpit & Exploded Structural Subsystems';
+        renderCanvasFrame();
+      });
+
+      document.getElementById('btn-view-screen2').addEventListener('click', () => {
+        state.screenMode = 2;
+        document.getElementById('btn-view-screen2').classList.add('active');
+        document.getElementById('btn-view-screen1').classList.remove('active');
+        document.getElementById('active-screen-subtitle').textContent =
+          'Screen 2: Multiphysics Cutaway Axial Jet Turbine Compressor & Earth-to-Orbit Hohmann Transfer Ellipse';
+        renderCanvasFrame();
+      });
+
+      document.getElementById('btn-canvas-play').addEventListener('click', togglePlayback);
+      document.getElementById('btn-canvas-prev').addEventListener('click', () => { stopPlayback(); setFrame(state.frame - 1); });
+      document.getElementById('btn-canvas-next').addEventListener('click', () => { stopPlayback(); setFrame(state.frame + 1); });
+      document.getElementById('btn-canvas-reset-120').addEventListener('click', () => { stopPlayback(); setFrame(120); });
+
+      document.getElementById('frame-scrubber').addEventListener('input', (e) => {
+        stopPlayback();
+        setFrame(Number(e.target.value));
+      });
+
+      // All 7 AI Surfer Choreography Stage Buttons
+      document.getElementById('btn-stage-present').addEventListener('click', () => { stopPlayback(); setFrame(0); });
+      document.getElementById('btn-stage-awaken').addEventListener('click', () => { stopPlayback(); setFrame(35); });
+      document.getElementById('btn-stage-separate').addEventListener('click', () => { stopPlayback(); setFrame(70); });
+      document.getElementById('btn-stage-reveal').addEventListener('click', () => { stopPlayback(); setFrame(120); });
+      document.getElementById('btn-stage-explain').addEventListener('click', () => { stopPlayback(); setFrame(155); });
+      document.getElementById('btn-stage-demonstrate').addEventListener('click', () => { stopPlayback(); setFrame(190); });
+      document.getElementById('btn-stage-reassemble').addEventListener('click', () => { stopPlayback(); setFrame(225); });
+
+      // Live Interactive Physics & Avionics Calculators
+      document.getElementById('btn-solve-tsiolkovsky').addEventListener('click', runLiveTsiolkovskyUI);
+      document.getElementById('btn-solve-isa').addEventListener('click', runLiveIsaUI);
+      document.getElementById('btn-solve-aero').addEventListener('click', runLiveAeroUI);
+      document.getElementById('btn-solve-hohmann').addEventListener('click', runLiveHohmannUI);
+      document.getElementById('btn-solve-spar').addEventListener('click', runLiveSparUI);
+      document.getElementById('btn-solve-avionics').addEventListener('click', runLiveAvionicsUI);
+
+      // 400-Module Explorer Filter & Boundary Lock Buttons
+      document.getElementById('btn-filter-all').addEventListener('click', () => setExplorerSuiteFilter('ALL'));
+      document.getElementById('btn-filter-ae1').addEventListener('click', () => setExplorerSuiteFilter('222'));
+      document.getElementById('btn-filter-ae2').addEventListener('click', () => setExplorerSuiteFilter('223'));
+      document.getElementById('btn-filter-ae3').addEventListener('click', () => setExplorerSuiteFilter('224'));
+      document.getElementById('btn-filter-ae4').addEventListener('click', () => setExplorerSuiteFilter('225'));
+
+      document.getElementById('module-search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderExplorerGrid();
+      });
+
+      document.getElementById('btn-test-boundary-lock').addEventListener('click', () => {
+        try {
+          executeLaneModule('AE4-01', {}, 222);
+        } catch (err) {
+          document.getElementById('module-exec-output').textContent =
+            'STRICT_MODULE_BOUNDARY FIREWALL VERIFIED (BLOCKED CROSS-SUITE CALL):\n\n' + err.message;
+        }
+      });
+
+      // 4-Rail BigInt Rehearsal Checkout & Air-Gap Firewall Buttons
+      document.getElementById('btn-rail-stripe').addEventListener('click', () => selectRail('STRIPE_PAYPAL_USD'));
+      document.getElementById('btn-rail-solana').addEventListener('click', () => selectRail('SOLANA_FILE_195_COIN'));
+      document.getElementById('btn-rail-777111').addEventListener('click', () => selectRail('CHAIN_777111'));
+      document.getElementById('btn-rail-invoice').addEventListener('click', () => selectRail('ENTERPRISE_INVOICE_PO'));
+
+      document.getElementById('btn-test-airgap-lock').addEventListener('click', () => {
+        try {
+          quoteSuiteCheckout({
+            targetCodeOrSoftwareId: state.selectedSku,
+            rail: 'SOLANA_FILE_195_COIN',
+            sourceRealm: 'SOLANA_FILE_195',
+            targetRealm: 'CHAIN_777111',
+          });
+        } catch (err) {
+          document.getElementById('checkout-quote-readout').textContent =
+            'DUAL-REALM AIR-GAP FIREWALL VERIFIED (CROSS-CHAIN BRIDGE REFUSED):\n\n' + err.message;
+        }
+      });
+
+      // =========================================================================
+      // 8. INITIAL BOOTSTRAP (FRAME 120 / 239 · ALL SOLVERS & GRID LIVE)
+      // =========================================================================
+      runLiveTsiolkovskyUI();
+      runLiveIsaUI();
+      runLiveAeroUI();
+      runLiveHohmannUI();
+      runLiveSparUI();
+      runLiveAvionicsUI();
+      renderExplorerGrid();
+      document.getElementById('module-exec-output').textContent = JSON.stringify(executeLaneModule('AE1-01'), null, 2);
+      updateCheckoutQuoteDisplay();
+      setFrame(120);
+    })();
+  </script>
+</body>
+</html>

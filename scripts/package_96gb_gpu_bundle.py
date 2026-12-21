@@ -50,15 +50,21 @@ def main():
         "ORGANISM_GENESIS_TO_HEAD_GRAPH.json",
         "BLUEPRINT_LOCK.json",
         "command_wall_6platform.html",
+        "provadia_222_225_aerospace_mega_os.html",
+        "provadia_226_230_architecture_mega_os.html",
+        "provadia_231_235_auto_rail_mega_os.html",
         "v68/autoSproutVein.mjs",
         "api_static/services51.json",
         "scripts/verify_7276_modules.mjs",
         "scripts/verify_section11_distribution.mjs",
         "scripts/verify_hdc_continual_learning_10016.mjs",
+        "scripts/verify_sections12_14_1400_modules_and_brain.mjs",
         "scripts/generate_stage_b_verified_self_play.mjs",
         "v72_organism/memory/verified_episodes_rfc6962_journal.jsonl",
         "v72_organism/catalog/softwares_221_registry.json",
+        "v72_organism/catalog/softwares_222_235_expansion_registry.json",
         "v72_organism/modules/modules_7276_registry.json",
+        "v72_organism/modules/modules_1400_mega_engineering_registry.json",
         "v72_organism/commerce/world_graph_156plus.json",
         "v72_organism/engines/ProvadiaDynastySeal221.lean",
         "v72_organism/training/provadia_living_organism_master_corpus.jsonl",
@@ -133,8 +139,11 @@ def main():
 
     shutil.rmtree(test_dir, ignore_errors=True)
 
-    bundle_sha = sha256_file(BUNDLE_TAR)
-    bundle_bytes = BUNDLE_TAR.stat().st_size
+    repo_bundle_copy = ROOT / "v72_organism/track_b_forge" / BUNDLE_TAR.name
+    shutil.copy2(BUNDLE_TAR, repo_bundle_copy)
+
+    bundle_sha = sha256_file(repo_bundle_copy)
+    bundle_bytes = repo_bundle_copy.stat().st_size
     corpus_count = sum(
         1 for line in (ROOT / "v72_organism/training/provadia_living_organism_master_corpus.jsonl").open("r", encoding="utf-8")
         if line.strip()
@@ -147,6 +156,10 @@ def main():
         "sha256": bundle_sha,
         "filesPackaged": added_count,
         "corpusRecords": corpus_count,
+        "softwaresTotalExpanded": 235,
+        "modulesTotalExpanded": 8676,
+        "sections12to14NewSuites": 14,
+        "sections12to14NewModules": 1400,
         "hdcContinualCortexBits": 10016,
         "defaultApache2ModelPreset": "qwen3-30b-a3b-moe",
         "availableApache2Presets": [
@@ -157,7 +170,7 @@ def main():
         ],
         "threeStage24HrCurriculum": {
             "stageA": "3-Epoch NF4/bf16 QLoRA SFT with Validation EarlyStoppingCallback(patience=2)",
-            "stageB": "3,600+ Execution-Verified 100%-PASS Synthetic Self-Play Trajectories (#143 Plimpton-322, Antikythera Anthyphairesis, Clifford Cl(3,0), Lean 4 & 221 Softwares)",
+            "stageB": "3,600+ Execution-Verified 100%-PASS Synthetic Self-Play Trajectories (#143 Plimpton-322, Antikythera Anthyphairesis, Clifford Cl(3,0), Lean 4, 221 Core/Sovereign Softwares & #222-#235 Aero/Arch/Auto-Rail 1,400 Modules)",
             "stageC": "240-Cycle Karpathy autoresearch (Strict Held-Out Benchmark Accuracy Ratchet + Hourly Drive Checkpoint Backups + Final Q4_K_M imatrix .gguf SHA-256 Export)",
         },
         "autoresearchCyclesDefault": 240,
@@ -169,6 +182,9 @@ def main():
             "GDRIVE_OAUTH_ACCESS_TOKEN=\"<TOKEN>\" bash LAUNCH_96GB_GPU_ONE_COMMAND.sh"
         ),
         "credit": "A PROVADIA Production.",
+        "sharedSyncDeskFolderId": "1kDCVhI1_Ar4Lxsk0IHLHlxKHVtGigKua",
+        "driveFileId": "1jQ1AlRFTbRyKusjwuz3o8bmw_VEXOUY5",
+        "driveViewUrl": "https://drive.google.com/file/d/1jQ1AlRFTbRyKusjwuz3o8bmw_VEXOUY5/view",
     }
     manifest_out = ROOT / "v72_organism/track_b_forge/BUNDLE_96GB_GPU_MANIFEST.json"
     manifest_out.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

@@ -99,6 +99,19 @@ MUTATION_ARMS = [
         ],
     },
     {
+        "arm": "SECTIONS12_14_AERO_ARCH_AUTORAIL_1400",
+        "lr": 3.4e-5,
+        "neftune": 3.5,
+        "wd": 0.02,
+        "focus_kinds": [
+            "stage_b_verified_aerospace_400",
+            "stage_b_verified_architecture_500",
+            "stage_b_verified_auto_rail_500",
+            "sections12_14_verified_trajectory",
+            "sections12_14_flagship_suite",
+        ],
+    },
+    {
         "arm": "ULTRA_FINE_COSINE_SHARPENING",
         "lr": 9.0e-6,
         "neftune": 1.0,
@@ -123,17 +136,23 @@ def run_deterministic_organism_gates() -> dict:
     hdc_data = json.loads(
         subprocess.check_output(["node", str(BUNDLE_ROOT / "scripts/verify_hdc_continual_learning_10016.mjs")], cwd=str(BUNDLE_ROOT), text=True)
     )
+    mega1400_data = json.loads(
+        subprocess.check_output(["node", str(BUNDLE_ROOT / "scripts/verify_sections12_14_1400_modules_and_brain.mjs")], cwd=str(BUNDLE_ROOT), text=True)
+    )
     passed = (
         mod_data.get("status") == "PASS"
         and mod_data.get("passedModules") == 7276
         and sec11_data.get("status") == "PASS"
         and hdc_data.get("status") == "PASS"
         and hdc_data.get("hdcDimensions") == 10016
+        and mega1400_data.get("status") == "PASS"
+        and mega1400_data.get("modulesPassedByDomainId") == 1400
     )
     return {
         "ok": passed,
         "elapsedSec": round(time.time() - t0, 3),
         "modulesPassed": mod_data.get("passedModules"),
+        "mega1400ModulesPassed": mega1400_data.get("modulesPassedByDomainId"),
         "section11Status": sec11_data.get("status"),
         "hdc10016Status": hdc_data.get("status"),
         "score": 1.0 if passed else 0.0,

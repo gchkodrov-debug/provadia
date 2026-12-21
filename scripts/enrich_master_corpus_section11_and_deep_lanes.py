@@ -52,8 +52,12 @@ def build_section11_records():
         ("SEC11-SRC-DISTRIBUTION-INDEX", "section11_distribution_source", "v72_organism/distribution/index.mjs"),
         ("SEC11-SRC-VERIFY-GATE", "section11_distribution_source", "scripts/verify_section11_distribution.mjs"),
         ("HDC10016-SRC-VERIFY-CONTINUAL", "continual_hdc_10016_source", "scripts/verify_hdc_continual_learning_10016.mjs"),
+        ("HDC10016-SRC-ENCODE-1400-MEGA", "continual_hdc_10016_source", "scripts/encode_1400_mega_modules_into_hdc_and_registries.mjs"),
         ("STAGEB-SRC-SELF-PLAY-GENERATOR", "continual_hdc_10016_source", "scripts/generate_stage_b_verified_self_play.mjs"),
         ("KERNEL-SRC-WHOLE-ORGANISM-BUS", "deep_engine_source", "v72_organism/kernel/provadia-whole-organism-mcp-bus.mjs"),
+        ("SEC12-HTML-AEROSPACE-MEGA-OS", "sections12_14_mega_os_ui", "provadia_222_225_aerospace_mega_os.html"),
+        ("SEC13-HTML-ARCHITECTURE-MEGA-OS", "sections12_14_mega_os_ui", "provadia_226_230_architecture_mega_os.html"),
+        ("SEC14-HTML-AUTO-RAIL-MEGA-OS", "sections12_14_mega_os_ui", "provadia_231_235_auto_rail_mega_os.html"),
     ]
     for rec_id, kind, rel in sec11_files:
         p = ROOT / rel
@@ -180,6 +184,71 @@ def build_section11_records():
     return records
 
 
+def build_sections_12_14_verified_records():
+    """Append verified 100% PASS execution trajectories for all 14 Flagship Suites (#222-#235),
+    all 3 MEGA Bundles (SUITE-AERO-400, SUITE-ARCH-500, SUITE-AUTO-RAIL-500), and ALL 1,400 new
+    deterministic modules (from the verified RFC-6962 continual-learning replay journal & registries)."""
+    records = []
+    sw_exp_path = ROOT / "v72_organism/catalog/softwares_222_235_expansion_registry.json"
+    journal_path = ROOT / "v72_organism/memory/verified_episodes_rfc6962_journal.jsonl"
+
+    if sw_exp_path.exists():
+        exp_data = json.loads(sw_exp_path.read_text(encoding="utf-8"))
+        for b in exp_data.get("megaBundles", []):
+            code = b["bundleCode"]
+            records.append({
+                "id": f"SEC12-14-BUNDLE-{code}",
+                "kind": "sections12_14_flagship_suite",
+                "prompt": f"Quote the true perpetual enterprise retail price, 10% PROVADIA Coin / Chain 777111 advantage, savings, and module coverage for MEGA Bundle `{code}` under FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL.",
+                "response": (
+                    f"MEGA Bundle `{code}` covers Suites {b['softwareIds']} ({b['moduleCount']} deterministic Node 22 ESM modules): "
+                    f"individual retail sum = {b['sumIndividualRetailUsdCents']} cents, MEGA Bundle perpetual retail = {b['bundleRetailUsdCents']} cents "
+                    f"(saves {b['bundleSavingsUsdCents']} cents), 10% PROVADIA Coin / Chain 777111 advantage = {b['bundleCoinUsdCents']} cents. "
+                    f"checkoutGate = REHEARSAL, signAllowed = false, customBridgeFrozen = true. — A PROVADIA Production."
+                ),
+            })
+
+        for sw in exp_data.get("softwares", []):
+            sid = sw["softwareId"]
+            skin = sw["driveVideoSkin"]
+            records.append({
+                "id": f"SEC12-14-SUITE-{sid}-{sw['code']}",
+                "kind": "sections12_14_flagship_suite",
+                "prompt": f"Describe PROVADIA Flagship Software #{sid} (`{sw['code']}`: {sw['title']}), its exact BigInt perpetual pricing, paired zero-overlap 4K Google Drive Vault skin, and MCP routing.",
+                "response": (
+                    f"PROVADIA Flagship Software #{sid} (`{sw['code']}`, prefix `{sw['modulePrefix']}-01..100`, 100 deterministic modules): "
+                    f"{sw['title']}. Perpetual retail = {sw['retailUsdCents']} USD cents (-10% PROVADIA Coin / Chain 777111 = {sw['coinPriceUsdCents']} cents, "
+                    f"REGIME_A_4RAIL, FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL, signAllowed = false, customBridgeFrozen = true). "
+                    f"Paired zero-overlap Google Drive Vault Video Skin: `{skin['fileName']}` (`{skin['driveFileId']}`, {skin['sizeLabel']}, {skin['resolution']}), "
+                    f"rendered on `#050505` Obsidian 240-frame 30fps `<canvas>` with 7-stage AI Surfer choreography (PRESENT -> AWAKEN -> SEPARATE -> REVEAL -> EXPLAIN -> DEMONSTRATE -> REASSEMBLE) "
+                    f"and Citizen Passport anonymous UI. Callable on Whole-Organism MCP Bus via `organism.execute_software` (`softwareId={sid}`). — A PROVADIA Production."
+                ),
+            })
+
+    # Add ALL 1,414 verified 100% PASS RFC-6962 continual-learning execution trajectories from journal!
+    if journal_path.exists():
+        with journal_path.open("r", encoding="utf-8") as jf:
+            for line in jf:
+                line = line.strip()
+                if not line:
+                    continue
+                row = json.loads(line)
+                p = row.get("payload", {})
+                ep_id = p.get("episodeId", "")
+                if not ep_id:
+                    continue
+                records.append({
+                    "id": f"SEC12-14-VERIFIED-TRAJ-{ep_id}",
+                    "kind": "sections12_14_verified_trajectory",
+                    "prompt": sanitize(p["prompt"]),
+                    "response": sanitize(
+                        f"{p['verifiedSolution']} [RFC-6962 Leaf: {row['rfc6962LeafHash'][:16]}..., MoA Verdict: {p['moaVerdict']}]"
+                    ),
+                })
+
+    return records
+
+
 def main():
     existing = []
     seen_ids = set()
@@ -191,9 +260,12 @@ def main():
                     continue
                 rec = json.loads(line)
                 rid = rec.get("id")
-                # Drop previous SEC11-* / DEEP-LANE-SRC-* / KERNEL-SRC-* so re-runs update cleanly in place
+                # Drop previous SEC11-* / SEC12-* / SEC13-* / SEC14-* / DEEP-LANE-SRC-* / KERNEL-SRC-* so re-runs update cleanly in place
                 if rid and (
                     rid.startswith("SEC11-")
+                    or rid.startswith("SEC12-")
+                    or rid.startswith("SEC13-")
+                    or rid.startswith("SEC14-")
                     or rid.startswith("HDC10016-")
                     or rid.startswith("STAGEB-")
                     or rid.startswith("DEEP-LANE-SRC-")
@@ -204,7 +276,7 @@ def main():
                 if rid:
                     seen_ids.add(rid)
 
-    new_records = build_section11_records()
+    new_records = build_section11_records() + build_sections_12_14_verified_records()
     added = 0
     for rec in new_records:
         # Final safety check for 0 banned tokens
@@ -224,19 +296,24 @@ def main():
         kinds[k] = kinds.get(k, 0) + 1
 
     manifest = {
-        "version": "72.0.0-SECTION11-READY",
+        "version": "72.0.0-SECTIONS12-14-235-SOFTWARES-8676-MODULES",
         "generatedAtUtc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "corpusPath": "v72_organism/training/provadia_living_organism_master_corpus.jsonl",
         "deduplicatedRecords": len(existing),
         "recordKinds": kinds,
         "sha256": corpus_sha,
         "covers": {
-            "softwares": 221,
-            "modules": 7276,
-            "deepAlgorithmicLanes": 8,
+            "softwaresBaseline": 221,
+            "softwaresSections12to14": 14,
+            "softwaresTotalExpanded": 235,
+            "modulesBaseline": 7276,
+            "modulesSections12to14": 1400,
+            "modulesTotalExpanded": 8676,
+            "deepAlgorithmicLanes": 11,
             "core51Engines": 51,
+            "hdcContinualCortexBits": 10016,
             "worlds": 172,
-            "vaultVideoSkins": 247,
+            "vaultVideoSkins": 261,
             "sanctuaryPlates": 46,
             "diamondCommercials": 80,
             "multiverseQuestsTotal": 2560,
@@ -256,9 +333,16 @@ def main():
     if GRAPH_PATH.exists():
         g = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
         milestones = g.get("canonicalMilestones", [])
-        milestones = [m for m in milestones if m.get("id") != "SECTION_11_6PLATFORM_W19_COMMAND_WALL"]
+        milestones = [
+            m for m in milestones
+            if m.get("id") not in (
+                "SECTION_11_6PLATFORM_W19_COMMAND_WALL",
+                "SECTIONS_12_14_MEGA_ENGINEERING_1400_MODULES",
+            )
+        ]
         milestones.append({
             "id": "SECTION_11_6PLATFORM_W19_COMMAND_WALL",
+            "label": "Section 11 Zero-Cost 6-Platform Official OAuth MCP Command Wall, Watchdog 3-Strike Retention Loop & W19 529-SKU Citizen OAuth Auto-Scheduler",
             "title": "Section 11 Zero-Cost 6-Platform Official OAuth MCP Command Wall, Watchdog 3-Strike Retention Loop & W19 529-SKU Citizen OAuth Auto-Scheduler",
             "status": "BUILT_AND_VERIFIED",
             "publishingGate": "REHEARSAL",
@@ -268,6 +352,22 @@ def main():
                 "command_wall_6platform.html",
                 "v72_organism/distribution/watchdog_retention_loop.mjs",
                 "v72_organism/distribution/w19_citizen_oauth_scheduler.mjs",
+            ],
+        })
+        milestones.append({
+            "id": "SECTIONS_12_14_MEGA_ENGINEERING_1400_MODULES",
+            "label": "Sections 12-14 Flagship Engineering Suites #222-#235 (SUITE-AERO-400 + SUITE-ARCH-500 + SUITE-AUTO-RAIL-500 — 1,400 Deterministic Modules Wired Into 10,016-Bit HDC Cortex)",
+            "title": "Sections 12-14 Flagship Engineering Suites #222-#235 (14 Suites, 1,400 Deterministic Modules)",
+            "status": "BUILT_AND_VERIFIED",
+            "checkoutGate": "REHEARSAL",
+            "costUsd": "0.00",
+            "artifacts": [
+                "v72_organism/lanes/lane9_aerospace_400/index.mjs",
+                "v72_organism/lanes/lane10_architecture_500/index.mjs",
+                "v72_organism/lanes/lane11_auto_rail_500/index.mjs",
+                "provadia_222_225_aerospace_mega_os.html",
+                "provadia_226_230_architecture_mega_os.html",
+                "provadia_231_235_auto_rail_mega_os.html",
             ],
         })
         g["canonicalMilestones"] = milestones

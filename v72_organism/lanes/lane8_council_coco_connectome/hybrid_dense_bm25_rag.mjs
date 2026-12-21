@@ -553,10 +553,20 @@ export function buildOrganismHybridRag(repoRoot = '/root/provadia-forge') {
     }
   }
 
-  // 2. All 221 Softwares (+ read-only specPath Part 1 summaries for #143..#221)
-  const softwares = Array.isArray(softwaresRegistry.softwares)
-    ? softwaresRegistry.softwares
+  // 2. All 221 Softwares (+ read-only specPath Part 1 summaries for #143..#221) + Sections 12-14 Flagship Expansion (#222..#235 & 1,400 Modules)
+  const expansionSwPath = path.join(repoRoot, 'v72_organism/catalog/softwares_222_235_expansion_registry.json');
+  const expansionModPath = path.join(repoRoot, 'v72_organism/modules/modules_1400_mega_engineering_registry.json');
+  const expansionSoftwares = fs.existsSync(expansionSwPath)
+    ? JSON.parse(fs.readFileSync(expansionSwPath, 'utf8')).softwares || []
     : [];
+  const expansionModules = fs.existsSync(expansionModPath)
+    ? JSON.parse(fs.readFileSync(expansionModPath, 'utf8')).modules || []
+    : [];
+
+  const softwares = [
+    ...(Array.isArray(softwaresRegistry.softwares) ? softwaresRegistry.softwares : []),
+    ...expansionSoftwares,
+  ];
   for (const sw of softwares) {
     const cleanTitle = String(sw.title || '').replace(/\\#/g, '#');
     const specExcerpt = sw.specPath
@@ -566,15 +576,31 @@ export function buildOrganismHybridRag(repoRoot = '/root/provadia-forge') {
       id: `SW-${sw.softwareId}`,
       category: 'SOFTWARE',
       title: `#${sw.softwareId} (${sw.code}) — ${cleanTitle}`,
-      text: `Software #${sw.softwareId} SW-${sw.softwareId} ${sw.code} Tier ${sw.tier} Track ${sw.track} Modules ${sw.moduleCount} RetailCents ${sw.retailUsdCents} CoinCents ${sw.coinPriceUsdCents} ${cleanTitle}\n${specExcerpt}`,
+      text: `Software #${sw.softwareId} SW-${sw.softwareId} ${sw.code} Tier ${sw.tier || sw.valuationBand || 'MEGA'} Track ${sw.track} Modules ${sw.moduleCount} RetailCents ${sw.retailUsdCents} CoinCents ${sw.coinPriceUsdCents} ${cleanTitle}\n${specExcerpt}`,
       metadata: {
         softwareId: sw.softwareId,
         code: sw.code,
-        tier: sw.tier,
+        tier: sw.tier || sw.valuationBand || 'MEGA',
         track: sw.track,
         moduleCount: sw.moduleCount,
         retailUsdCents: sw.retailUsdCents,
         coinPriceUsdCents: sw.coinPriceUsdCents,
+      },
+    });
+  }
+
+  for (const mod of expansionModules) {
+    rag.addDocument({
+      id: mod.moduleId,
+      category: 'MEGA_ENGINEERING_MODULE',
+      title: `${mod.moduleId} (${mod.sequentialModuleId}) — ${mod.title}`,
+      text: `Module ${mod.moduleId} ${mod.sequentialModuleId} Suite #${mod.softwareId} ${mod.suiteCode} Engine ${mod.engineFamily} Standard ${mod.standardRef} Invariant ${mod.invariant} ${mod.title}`,
+      metadata: {
+        moduleId: mod.moduleId,
+        sequentialModuleId: mod.sequentialModuleId,
+        softwareId: mod.softwareId,
+        suiteCode: mod.suiteCode,
+        engineFamily: mod.engineFamily,
       },
     });
   }

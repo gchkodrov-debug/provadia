@@ -141,6 +141,9 @@ def main():
         "three_dimensions_v70.html",
         "s141_spatial_depth_window.html",
         "command_wall_6platform.html",
+        "provadia_222_225_aerospace_mega_os.html",
+        "provadia_226_230_architecture_mega_os.html",
+        "provadia_231_235_auto_rail_mega_os.html",
     ]
     for rel in top_files:
         p = ROOT / rel

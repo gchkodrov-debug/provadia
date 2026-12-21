@@ -35,10 +35,11 @@ export LLAMA_CPP_DIR="${LLAMA_CPP_DIR:-${BUNDLE_ROOT}/.gpu_build/llama.cpp}"
 export HF_HUB_DISABLE_XET=1
 
 if [[ "${1:-}" == "--preflight" || "${1:-}" == "--dry-run" ]]; then
-  echo "[PREFLIGHT] Verifying 7,276 modules, 51 core systems, Section 11 Command Wall/W19 & 10,016-bit Continual HDC..."
+  echo "[PREFLIGHT] Verifying 8,676 modules (7,276 + 1,400 Aero/Arch/Auto-Rail), 51 core systems, Section 11 & 10,016-bit Continual HDC..."
   node "${BUNDLE_ROOT}/scripts/verify_7276_modules.mjs"
   node "${BUNDLE_ROOT}/scripts/verify_section11_distribution.mjs"
   node "${BUNDLE_ROOT}/scripts/verify_hdc_continual_learning_10016.mjs"
+  node "${BUNDLE_ROOT}/scripts/verify_sections12_14_1400_modules_and_brain.mjs"
   python3 "${SCRIPT_DIR}/qlora_sft_v72.py" \
     --preflight \
     --model-preset "${MODEL_PRESET}" \
@@ -108,10 +109,11 @@ if [[ ! -x "${LLAMA_CPP_DIR}/build/bin/llama-quantize" ]]; then
   cmake --build "${LLAMA_CPP_DIR}/build" --config Release -j "$(nproc)" --target llama-quantize llama-imatrix llama-server
 fi
 
-# 4. Pre-Train Deterministic Organism & 10,016-Bit Continual HDC Verification
+# 4. Pre-Train Deterministic Organism, Sections 12-14 (1,400 Modules) & 10,016-Bit Continual HDC Verification
 node "${BUNDLE_ROOT}/scripts/verify_7276_modules.mjs"
 node "${BUNDLE_ROOT}/scripts/verify_section11_distribution.mjs"
 node "${BUNDLE_ROOT}/scripts/verify_hdc_continual_learning_10016.mjs"
+node "${BUNDLE_ROOT}/scripts/verify_sections12_14_1400_modules_and_brain.mjs"
 
 # 5. Execute Stage A (3-Epoch Early-Stopped SFT) + Stage B (Execution-Verified Self-Play) + Stage C (240-Cycle Autoresearch) + Final GGUF Export
 export RUN_GPU_TRAIN=1

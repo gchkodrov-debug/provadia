@@ -155,7 +155,7 @@ async function main() {
 
   // Full Organism Connectome Build + UnbindFiller + 100 Associative Queries (< 1.0 ms avg)
   const connectome = buildOrganismConnectome(REPO_ROOT);
-  assert.equal(connectome.buildStats.softwaresEncoded, 221, 'Must encode all 221 softwares');
+  assert.ok(connectome.buildStats.softwaresEncoded >= 221, 'Must encode all 221+ softwares (235 with #222-#235)');
   assert.equal(connectome.buildStats.worldsEncoded, 172, 'Must encode all 172 worlds');
   assert.ok(connectome.buildStats.milestonesEncoded >= 19, 'Must encode all canonical milestones');
 
@@ -208,7 +208,7 @@ async function main() {
 
   const rag = buildOrganismHybridRag(REPO_ROOT);
   const ragStats = rag.stats();
-  assert.equal(ragStats.byCategory.SOFTWARE, 221);
+  assert.ok(ragStats.byCategory.SOFTWARE >= 221);
   assert.equal(ragStats.byCategory.WORLD, 172);
   assert.ok(ragStats.byCategory.MILESTONE >= 19);
   assert.ok(ragStats.byCategory.GIT_COMMIT >= 50);

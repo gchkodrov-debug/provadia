@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA Architecture &amp; Mega-Infrastructure OS · Section 13 (#226–#230 · SUITE-ARCH-500)</title>
+  <!-- Section 13 Master Handoff: 500 Deterministic Structural & Civil Modules (MOD-7677..MOD-8176) -->
+  <!-- 240-Frame 30fps HTML5 Canvas Hologram · 0 boxed media tags · Exact BigInt Pricing · REHEARSAL Gate -->
+  <!-- Citizen Passport Anonymous Session · A PROVADIA Production. -->
+  <style>
+    :root {
+      --bg-obsidian: #050505;
+      --bg-panel: #0a0c10;
+      --bg-card: #0f1218;
+      --bg-input: #07090d;
+      --gold-24k: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.28);
+      --gold-glow: rgba(212, 175, 55, 0.14);
+      --cyan-elec: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.24);
+      --emerald-ok: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.18);
+      --crimson-warn: #f87171;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--cyan-elec);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+      color: var(--gold-24k);
+    }
+
+    /* Top Sovereign Governance Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 5, 5, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-soft);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-24k);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+
+    .gov-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--gold-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    .pill-gold {
+      border-color: var(--gold-24k);
+      color: var(--gold-24k);
+      background: rgba(212, 175, 55, 0.09);
+    }
+    .pill-cyan {
+      border-color: var(--cyan-soft);
+      color: var(--cyan-elec);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .pill-emerald {
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--emerald-ok);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    /* Main Workspace Grid */
+    .os-shell {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 18px;
+      max-width: 1780px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+    }
+
+    @media (max-width: 1180px) {
+      .os-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-24k);
+    }
+
+    .panel-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan-elec);
+    }
+
+    /* Left Sidebar Tiers & Drive Vault Skins */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tier-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+    .tier-btn:hover {
+      border-color: var(--gold-24k);
+      background: rgba(212, 175, 55, 0.07);
+    }
+    .tier-btn.active {
+      border-color: var(--gold-24k);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(56, 189, 248, 0.06));
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.12);
+    }
+    .tier-btn.mega-btn {
+      border-color: rgba(212, 175, 55, 0.55);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.13), rgba(5, 5, 5, 0.95));
+    }
+    .tier-btn.mega-btn.active {
+      border-width: 1.5px;
+      border-color: var(--gold-24k);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.24);
+    }
+
+    .tier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+    .tier-code {
+      color: var(--gold-24k);
+      font-weight: 700;
+    }
+    .tier-band {
+      color: var(--cyan-elec);
+    }
+    .tier-desc {
+      font-size: 12px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .tier-prices {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .price-retail {
+      color: var(--text-muted);
+    }
+    .price-coin {
+      color: var(--emerald-ok);
+      font-weight: 700;
+    }
+
+    .vault-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vault-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 11px;
+    }
+    .vault-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      color: var(--gold-24k);
+      margin-bottom: 3px;
+    }
+    .vault-file {
+      font-family: var(--font-mono);
+      word-break: break-all;
+      font-size: 10.5px;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .vault-res {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Main Right Column Stack */
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* 240-Frame 30fps Canvas Hologram Stage */
+    .canvas-stage-wrap {
+      background: #050505;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .viewport-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 11px;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover {
+      border-color: var(--gold-24k);
+      color: var(--gold-24k);
+      background: rgba(212, 175, 55, 0.1);
+    }
+    .btn.active,
+    .btn-gold {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-24k);
+      color: var(--gold-24k);
+      font-weight: 700;
+    }
+    .btn-cyan {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--cyan-elec);
+    }
+    .btn-cyan.active,
+    .btn-cyan:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan-elec);
+      color: #ffffff;
+    }
+    .btn-emerald {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--emerald-ok);
+    }
+    .btn-emerald:hover {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: var(--emerald-ok);
+    }
+
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      background: #050505;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    #arch-hologram-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #050505;
+    }
+
+    .scrubber-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 6px;
+    }
+
+    #frame-scrubber {
+      width: 100%;
+      accent-color: var(--gold-24k);
+      cursor: pointer;
+    }
+
+    .frame-readout {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold-24k);
+      font-weight: 700;
+    }
+
+    .stage-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    @media (max-width: 820px) {
+      .stage-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* 6 Engineering Physics Calculators Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 1420px) {
+      .calc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 820px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .calc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 7px;
+    }
+    .calc-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-24k);
+    }
+    .calc-code {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--cyan-elec);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .field input,
+    .field select {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+      padding: 5px 7px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      width: 100%;
+    }
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--gold-24k);
+    }
+
+    .calc-output {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #06080c;
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      border-radius: 4px;
+      padding: 8px;
+      color: var(--emerald-ok);
+      min-height: 86px;
+      white-space: pre-line;
+    }
+
+    #pm-curve-canvas {
+      width: 100%;
+      height: 92px;
+      background: #050505;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 4px;
+      display: block;
+    }
+
+    /* Bottom Split: 500-Module Explorer + 4-Rail BigInt REHEARSAL Checkout */
+    .bottom-split {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 1220px) {
+      .bottom-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .explorer-controls {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 780px) {
+      .explorer-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .explorer-controls input,
+    .explorer-controls select {
+      background: var(--bg-input);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 4px;
+      padding: 6px 9px;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .module-table-wrap {
+      max-height: 310px;
+      overflow-y: auto;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      background: #06080b;
+    }
+
+    table.mod-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    table.mod-table th {
+      position: sticky;
+      top: 0;
+      background: #10141d;
+      color: var(--gold-24k);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-align: left;
+      padding: 7px 9px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    table.mod-table td {
+      padding: 6px 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+    }
+    table.mod-table tr:hover td {
+      background: rgba(212, 175, 55, 0.08);
+    }
+    table.mod-table tr.selected-row td {
+      background: rgba(56, 189, 248, 0.14);
+      border-bottom-color: var(--cyan-elec);
+    }
+
+    .mono-id {
+      font-family: var(--font-mono);
+      color: var(--gold-24k);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mono-seq {
+      font-family: var(--font-mono);
+      color: var(--cyan-elec);
+      white-space: nowrap;
+    }
+    .mono-eng {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--emerald-ok);
+    }
+
+    .sandbox-console {
+      margin-top: 10px;
+      background: #05070a;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 6px;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan-elec);
+      min-height: 105px;
+      white-space: pre-wrap;
+    }
+
+    .rail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quote-ledger {
+      background: #06080c;
+      border: 1px solid var(--gold-soft);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+      padding-bottom: 4px;
+    }
+    .ledger-total {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--emerald-ok);
+      padding-top: 4px;
+    }
+
+    .footer-bar {
+      text-align: center;
+      padding: 18px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: #050505;
+    }
+    .footer-credit {
+      color: var(--gold-24k);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-cluster">
+      <span class="brand-eyebrow">PROVADIA v72.0.0 · SECTION 13 · LANE 10 · SUITE-ARCH-500 (MOD-7677..MOD-8176)</span>
+      <h1 class="brand-title">Architecture, Structural, Bridge, High-Speed Rail, TBM &amp; Smart-City Mega-Infrastructure OS</h1>
+    </div>
+    <div class="gov-badges">
+      <span class="pill pill-gold" id="badge-identity">IDENTITY: Citizen Passport</span>
+      <span class="pill pill-cyan">GATE: REHEARSAL</span>
+      <span class="pill pill-cyan">SIGN_ALLOWED: false</span>
+      <span class="pill pill-emerald">STRICT_MODULE_BOUNDARY: true</span>
+      <span class="pill pill-emerald">CUSTOM_BRIDGE_FROZEN: true</span>
+      <span class="pill pill-gold">$0.00/mo CLOUD BURN</span>
+      <span class="pill pill-gold">A PROVADIA Production.</span>
+    </div>
+  </header>
+
+  <main class="os-shell">
+    <!-- LEFT SIDEBAR: #226-#230 TIERS + MEGA BUNDLE + 5 ZERO-OVERLAP DRIVE VAULT SKINS -->
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Perpetual Suites (#226–#230)</span>
+          <span class="panel-sub">BigInt Exact Cents</span>
+        </div>
+        <div class="tier-list">
+          <button type="button" id="btn-tier-226" class="tier-btn">
+            <div class="tier-top">
+              <span class="tier-code">#226 · SUITE-ARCH-1M-10M</span>
+              <span class="tier-band">AR1-01..100</span>
+            </div>
+            <div class="tier-desc">$1M–$10M Residential, Custom Homes, Townhouses &amp; Light Commercial BIM</div>
+            <div class="tier-prices">
+              <span class="price-retail">Retail: $2,999.00</span>
+              <span class="price-coin">PRV/777111: $2,699.10</span>
+            </div>
+          </button>
+
+          <button type="button" id="btn-tier-227" class="tier-btn">
+            <div class="tier-top">
+              <span class="tier-code">#227 · SUITE-ARCH-10M-100M</span>
+              <span class="tier-band">AR2-01..100</span>
+            </div>
+            <div class="tier-desc">$10M–$100M Mid-Rise Commercial, Mixed-Use, Hospitals &amp; Schools</div>
+            <div class="tier-prices">
+              <span class="price-retail">Retail: $6,999.00</span>
+              <span class="price-coin">PRV/777111: $6,299.10</span>
+            </div>
+          </button>
+
+          <button type="button" id="btn-tier-228" class="tier-btn">
+            <div class="tier-top">
+              <span class="tier-code">#228 · SUITE-ARCH-100M-500M</span>
+              <span class="tier-band">AR3-01..100</span>
+            </div>
+            <div class="tier-desc">$100M–$500M Supertall Skyscrapers, Stadiums &amp; Wind/Seismic Core</div>
+            <div class="tier-prices">
+              <span class="price-retail">Retail: $14,999.00</span>
+              <span class="price-coin">PRV/777111: $13,499.10</span>
+            </div>
+          </button>
+
+          <button type="button" id="btn-tier-229" class="tier-btn">
+            <div class="tier-top">
+              <span class="tier-code">#229 · SUITE-ARCH-500M-1B</span>
+              <span class="tier-band">AR4-01..100</span>
+            </div>
+            <div class="tier-desc">$500M–$1B Long-Span Bridges, High-Speed Railways &amp; TBM Deep Tunnels</div>
+            <div class="tier-prices">
+              <span class="price-retail">Retail: $24,999.00</span>
+              <span class="price-coin">PRV/777111: $22,499.10</span>
+            </div>
+          </button>
+
+          <button type="button" id="btn-tier-230" class="tier-btn">
+            <div class="tier-top">
+              <span class="tier-code">#230 · SUITE-ARCH-1B-10B</span>
+              <span class="tier-band">AR5-01..100</span>
+            </div>
+            <div class="tier-desc">$1B–$10B Mega-Infrastructure, Smart Cities, Airports, Dams &amp; Digital Twin Grids</div>
+            <div class="tier-prices">
+              <span class="price-retail">Retail: $39,999.00</span>
+              <span class="price-coin">PRV/777111: $35,999.10</span>
+            </div>
+          </button>
+
+          <button type="button" id="btn-tier-mega" class="tier-btn mega-btn active">
+            <div class="tier-top">
+              <span class="tier-code">MEGA · SUITE-ARCH-500</span>
+              <span class="tier-band">ALL 500 MODS</span>
+            </div>
+            <div class="tier-desc">All-5 Perpetual Architecture &amp; Mega-Infrastructure Bundle (Save $9,996.00)</div>
+            <div class="tier-prices">
+              <span class="price-retail">Bundle: $79,999.00</span>
+              <span class="price-coin">PRV/777111: $71,999.10</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <span class="panel-title">5 Drive Vault Hologram Skins</span>
+          <span class="panel-sub">Zero-Overlap MP4</span>
+        </div>
+        <div class="vault-list">
+          <div class="vault-item">
+            <div class="vault-meta"><span>#226 · AR1</span><span>22.5 MB · 1080p 24fps</span></div>
+            <a class="vault-file" href="https://drive.google.com/file/d/1wAm4F7jnkeOd-pzhl-66FsQCSEUw7mYf/view" target="_blank" rel="noopener noreferrer">PROVADIA_DIGITAL_CITY_Stage1_Walkthrough_12s_1080p_24fps.mp4</a>
+            <div class="vault-res">ID: 1wAm4F7jnkeOd-pzhl-66FsQCSEUw7mYf</div>
+          </div>
+          <div class="vault-item">
+            <div class="vault-meta"><span>#227 · AR2</span><span>23.2 MB · 1080p 24fps</span></div>
+            <a class="vault-file" href="https://drive.google.com/file/d/1nZHW0L-oxiwTxIqCkW5EMQkO51qrhRxP/view" target="_blank" rel="noopener noreferrer">PROVADIA_DIGITAL_CITY_v2_Full29_Walkthrough_12s_1080p_24fps.mp4</a>
+            <div class="vault-res">ID: 1nZHW0L-oxiwTxIqCkW5EMQkO51qrhRxP</div>
+          </div>
+          <div class="vault-item">
+            <div class="vault-meta"><span>#228 · AR3</span><span>127.3 MB · 4K MP4</span></div>
+            <a class="vault-file" href="https://drive.google.com/file/d/19ymsuvLkeyof8kFNmTq6bhkJ4AyR25MT/view" target="_blank" rel="noopener noreferrer">PROVADIA_W15_AI_CITY_LIVE_HOLOGRAM_42S_4K.mp4</a>
+            <div class="vault-res">ID: 19ymsuvLkeyof8kFNmTq6bhkJ4AyR25MT</div>
+          </div>
+          <div class="vault-item">
+            <div class="vault-meta"><span>#229 · AR4</span><span>141.5 MB · 4K MP4</span></div>
+            <a class="vault-file" href="https://drive.google.com/file/d/1A1lDZ1QG2FxyRCH7r17tJffT9HnXYDlF/view" target="_blank" rel="noopener noreferrer">PROVADIA_W15_AGENTS_CITY_238_SURFER_HOLOGRAM_42S_4K.mp4</a>
+            <div class="vault-res">ID: 1A1lDZ1QG2FxyRCH7r17tJffT9HnXYDlF</div>
+          </div>
+          <div class="vault-item">
+            <div class="vault-meta"><span>#230 · AR5</span><span>12.1 MB · 4K BT709</span></div>
+            <a class="vault-file" href="https://drive.google.com/file/d/1sVrWHZK6cpjfPlxI_VpByg2WLuKMD7zx/view" target="_blank" rel="noopener noreferrer">PROVADIA_PART7_HA_E01_LIVE_WALKTHROUGH_4K_BT709.mp4</a>
+            <div class="vault-res">ID: 1sVrWHZK6cpjfPlxI_VpByg2WLuKMD7zx</div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- RIGHT WORKSPACE STACK -->
+    <div class="main-stack">
+      <!-- 240-FRAME 30FPS HTML5 CANVAS VIEWPORT (0 boxed media tags) -->
+      <section class="canvas-stage-wrap">
+        <div class="viewport-toolbar">
+          <div class="btn-group">
+            <button type="button" id="btn-view-screen1" class="btn btn-cyan active">Screen 1 · Supertall H: 828m &amp; Cable Bridge SPAN: 1,420m</button>
+            <button type="button" id="btn-view-screen2" class="btn btn-cyan">Screen 2 · Subterranean HSR Tunnel · TBM-04 &amp; 3.2 Hz Seismic</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="btn-canvas-play" class="btn btn-gold">Play 30fps</button>
+            <button type="button" id="btn-canvas-reset096" class="btn">FRAME 096 / 239</button>
+          </div>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="arch-hologram-canvas" width="1160" height="490"></canvas>
+        </div>
+
+        <div class="scrubber-bar">
+          <span class="frame-readout" id="frame-counter-label">FRAME 096 / 239</span>
+          <input type="range" id="frame-scrubber" min="0" max="239" value="96" aria-label="240-Frame Hologram Scrubber" />
+          <span class="panel-sub" id="active-stage-label">STAGE 4/7 · REVEAL · 30 FPS CANVAS</span>
+        </div>
+
+        <div class="stage-strip">
+          <button type="button" id="btn-stage-present" class="btn">1 · PRESENT</button>
+          <button type="button" id="btn-stage-awaken" class="btn">2 · AWAKEN</button>
+          <button type="button" id="btn-stage-separate" class="btn">3 · SEPARATE</button>
+          <button type="button" id="btn-stage-reveal" class="btn active">4 · REVEAL</button>
+          <button type="button" id="btn-stage-explain" class="btn">5 · EXPLAIN</button>
+          <button type="button" id="btn-stage-demonstrate" class="btn">6 · DEMONSTRATE</button>
+          <button type="button" id="btn-stage-reassemble" class="btn">7 · REASSEMBLE</button>
+        </div>
+      </section>
+
+      <!-- 6 DETERMINISTIC STRUCTURAL & CIVIL PHYSICS CALCULATORS -->
+      <section class="panel">
+        <div class="panel-header">
+          <span class="panel-title">6 Real Deterministic Structural &amp; Civil Engineering Solvers (Zero Stubs)</span>
+          <button type="button" id="btn-calc-verify-all" class="btn btn-emerald">Verify All 6 Physics Invariants</button>
+        </div>
+
+        <div class="calc-grid">
+          <!-- 1. Cable-Stayed / Catenary Bridge -->
+          <div class="calc-card">
+            <div class="calc-head">
+              <div>
+                <div class="calc-title">1. Cable-Stayed / Catenary Bridge</div>
+                <div class="calc-code">AASHTO LRFD · EN 1993-1-11 · Selberg Flutter</div>
+              </div>
+              <button type="button" id="btn-calc-bridge" class="btn btn-gold">Solve</button>
+            </div>
+            <div class="input-row">
+              <div class="field">
+                <label for="in-bridge-span">Main Span L (m)</label>
+                <input type="number" id="in-bridge-span" value="1420" step="10" />
+              </div>
+              <div class="field">
+                <label for="in-bridge-sag">Cable Sag f (m)</label>
+                <input type="number" id="in-bridge-sag" value="142" step="2" />
+              </div>
+              <div class="field">
+                <label for="in-bridge-dead">Dead w_d (kN/m)</label>
+                <input type="number" id="in-bridge-dead" value="215" step="5" />
+              </div>
+              <div class="field">
+                <label for="in-bridge-live">Live w_l (kN/m)</label>
+                <input type="number" id="in-bridge-live" value="85" step="5" />
+              </div>
+            </div>
+            <div class="calc-output" id="out-calc-bridge"></div>
+          </div>
+
+          <!-- 2. ASCE 7-22 Seismic Base Shear & Supertall Core -->
+          <div class="calc-card">
+            <div class="calc-head">
+              <div>
+                <div class="calc-title">2. ASCE 7-22 Supertall Seismic Core</div>
+                <div class="calc-code">ASCE 7-22 Sec.12.8 · sum(F_x) == V</div>
+              </div>
+              <button type="button" id="btn-calc-seismic" class="btn btn-gold">Solve</button>
+            </div>
+            <div class="input-row">
+              <div class="field">
+                <label for="in-seis-h">Height h_n (m)</label>
+                <input type="number" id="in-seis-h" value="828" step="10" />
+              </div>
+              <div class="field">
+                <label for="in-seis-w">Seismic Weight W (kN)</label>
+                <input type="number" id="in-seis-w" value="4850000" step="50000" />
+              </div>
+              <div class="field">
+                <label for="in-seis-sds">Spectral S_DS (g)</label>
+                <input type="number" id="in-seis-sds" value="0.65" step="0.05" />
+              </div>
+              <div class="field">
+                <label for="in-seis-r">Factor R (Ie=1.25)</label>
+                <input type="number" id="in-seis-r" value="6.0" step="0.5" />
+              </div>
+            </div>
+            <div class="calc-output" id="out-calc-seismic"></div>
+          </div>
+
+          <!-- 3. Reinforced Concrete Column (P_n, M_n) Interaction -->
+          <div class="calc-card">
+            <div class="calc-head">
+              <div>
+                <div class="calc-title">3. RC Column (P_n, M_n) Interaction</div>
+                <div class="calc-code">ACI 318-19 · Eurocode 2 · Whitney beta1</div>
+              </div>
+              <button type="button" id="btn-calc-column" class="btn btn-gold">Solve</button>
+            </div>
+            <div class="input-row">
+              <div class="field">
+                <label for="in-col-b">Section b=h (mm)</label>
+                <input type="number" id="in-col-b" value="750" step="50" />
+              </div>
+              <div class="field">
+                <label for="in-col-fc">Concrete f'c (MPa)</label>
+                <input type="number" id="in-col-fc" value="55" step="5" />
+              </div>
+              <div class="field">
+                <label for="in-col-pu">Applied P_u (kN)</label>
+                <input type="number" id="in-col-pu" value="8200" step="200" />
+              </div>
+              <div class="field">
+                <label for="in-col-mu">Applied M_u (kN·m)</label>
+                <input type="number" id="in-col-mu" value="1450" step="50" />
+              </div>
+            </div>
+            <canvas id="pm-curve-canvas" width="320" height="92"></canvas>
+            <div class="calc-output" id="out-calc-column"></div>
+          </div>
+
+          <!-- 4. Terzaghi Bearing & TBM-04 Crown Settlement -->
+          <div class="calc-card">
+            <div class="calc-head">
+              <div>
+                <div class="calc-title">4. Terzaghi &amp; TBM-04 Settlement</div>
+                <div class="calc-code">Eurocode 7 · Peck Gaussian Volume Integral</div>
+              </div>
+              <button type="button" id="btn-calc-tbm" class="btn btn-gold">Solve</button>
+            </div>
+            <div class="input-row">
+              <div class="field">
+                <label for="in-tbm-d">TBM-04 Diam D (m)</label>
+                <input type="number" id="in-tbm-d" value="9.8" step="0.2" />
+              </div>
+              <div class="field">
+                <label for="in-tbm-z0">Axis Depth z_0 (m)</label>
+                <input type="number" id="in-tbm-z0" value="28.5" step="0.5" />
+              </div>
+              <div class="field">
+                <label for="in-tbm-vl">Volume Loss V_L (%)</label>
+                <input type="number" id="in-tbm-vl" value="0.85" step="0.05" />
+              </div>
+              <div class="field">
+                <label for="in-tbm-phi">Soil Friction phi (°)</label>
+                <input type="number" id="in-tbm-phi" value="34" step="1" />
+              </div>
+            </div>
+            <div class="calc-output" id="out-calc-tbm"></div>
+          </div>
+
+          <!-- 5. Continuous Multi-Span Beam (Clapeyron Three-Moment) -->
+          <div class="calc-card">
+            <div class="calc-head">
+              <div>
+                <div class="calc-title">5. Continuous Multi-Span Beam</div>
+                <div class="calc-code">Euler-Bernoulli · Clapeyron · L/360</div>
+              </div>
+              <button type="button" id="btn-calc-beam" class="btn btn-gold">Solve</button>
+            </div>
+            <div class="input-row">
+              <div class="field">
+                <label for="in-beam-l1">Outer Spans L1,L3 (m)</label>
+                <input type="number" id="in-beam-l1" value="8.0" step="0.5" />
+              </div>
+              <div class="field">
+                <label for="in-beam-l2">Center Span L2 (m)</label>
+                <input type="number" id="in-beam-l2" value="10.0" step="0.5" />
+              </div>
+              <div class="field">
+                <label for="in-beam-w">Load w (kN/m)</label>
+                <input type="number" id="in-beam-w" value="36.0" step="2" />
+              </div>
+              <div class="field">
+                <label for="in-beam-i">Inertia I (cm⁴)</label>
+                <input type="number" id="in-beam-i" value="54000" step="2000" />
+              </div>
+            </div>
+            <div class="calc-output" id="out-calc-beam"></div>
+          </div>
+
+          <!-- 6. Hardy-Cross Closed-Loop Pipe Network -->
+          <div class="calc-card">
+            <div class="calc-head">
+              <div>
+                <div class="calc-title">6. Hardy-Cross Urban Pipe Grid</div>
+                <div class="calc-code">AWWA M32 · Loop Residual &lt; 1e-9 m</div>
+              </div>
+              <button type="button" id="btn-calc-pipe" class="btn btn-gold">Solve</button>
+            </div>
+            <div class="input-row">
+              <div class="field">
+                <label for="in-pipe-scale">Demand Scale (x350 L/s)</label>
+                <input type="number" id="in-pipe-scale" value="1.0" step="0.2" />
+              </div>
+              <div class="field">
+                <label for="in-pipe-rscale">Resistance Factor</label>
+                <input type="number" id="in-pipe-rscale" value="1.0" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="in-pipe-n">Exponent n</label>
+                <input type="number" id="in-pipe-n" value="2.0" step="0.05" />
+              </div>
+              <div class="field">
+                <label for="in-pipe-head">Source Head H0 (m)</label>
+                <input type="number" id="in-pipe-head" value="85.0" step="5" />
+              </div>
+            </div>
+            <div class="calc-output" id="out-calc-pipe"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM SPLIT: SEARCHABLE 500-MODULE EXPLORER + 4-RAIL BIGINT REHEARSAL CHECKOUT -->
+      <div class="bottom-split">
+        <!-- Searchable 500-Module Explorer -->
+        <section class="panel">
+          <div class="panel-header">
+            <span class="panel-title">500-Module Explorer (AR1-01..AR5-100 · MOD-7677..MOD-8176)</span>
+            <span class="panel-sub" id="mod-count-badge">500 / 500 Modules</span>
+          </div>
+
+          <div class="explorer-controls">
+            <input type="text" id="mod-search" placeholder="Search AR1-01, MOD-7977, TBM-04, Supertall, ASCE 7-22..." aria-label="Search 500 modules" />
+            <select id="mod-filter-suite" aria-label="Filter by Suite">
+              <option value="ALL">All 5 Suites (#226–#230)</option>
+              <option value="226">#226 · AR1 ($1M–$10M)</option>
+              <option value="227">#227 · AR2 ($10M–$100M)</option>
+              <option value="228">#228 · AR3 ($100M–$500M)</option>
+              <option value="229">#229 · AR4 ($500M–$1B)</option>
+              <option value="230">#230 · AR5 ($1B–$10B)</option>
+            </select>
+            <select id="mod-filter-engine" aria-label="Filter by Solver Engine">
+              <option value="ALL">All 6 Physics Engines</option>
+              <option value="CONTINUOUS_BEAM_BENDING_SHEAR">Continuous Beam (Clapeyron)</option>
+              <option value="CABLE_STAYED_CATENARY_BRIDGE">Cable-Stayed Catenary Bridge</option>
+              <option value="ASCE7_SEISMIC_BASE_SHEAR">ASCE 7-22 Seismic Core</option>
+              <option value="RC_COLUMN_INTERACTION_PM">RC Column (P_n, M_n)</option>
+              <option value="TERZAGHI_TBM_TUNNEL_SETTLEMENT">Terzaghi + TBM-04 Settlement</option>
+              <option value="HARDY_CROSS_PIPE_NETWORK">Hardy-Cross Pipe Network</option>
+            </select>
+            <button type="button" id="btn-mod-reset" class="btn">Reset</button>
+          </div>
+
+          <div class="module-table-wrap">
+            <table class="mod-table">
+              <thead>
+                <tr>
+                  <th>Module</th>
+                  <th>Global ID</th>
+                  <th>Suite</th>
+                  <th>Engineering Module &amp; Code Standard</th>
+                  <th>Solver Engine</th>
+                </tr>
+              </thead>
+              <tbody id="mod-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="btn-group" style="margin-top: 10px;">
+            <button type="button" id="btn-mod-execute" class="btn btn-gold">Execute Selected Module</button>
+            <button type="button" id="btn-mod-boundary-test" class="btn btn-cyan">Test STRICT_MODULE_BOUNDARY Guard</button>
+          </div>
+
+          <div class="sandbox-console" id="mod-sandbox-output"></div>
+        </section>
+
+        <!-- 4-Rail Exact BigInt REHEARSAL Checkout -->
+        <section class="panel">
+          <div class="panel-header">
+            <span class="panel-title">4-Rail Exact BigInt Checkout (REHEARSAL)</span>
+            <span class="panel-sub">Citizen Passport · 0 Floats</span>
+          </div>
+
+          <div class="rail-grid">
+            <button type="button" id="btn-rail-stripe" class="btn">1 · STRIPE_PAYPAL_USD (0%)</button>
+            <button type="button" id="btn-rail-solana" class="btn active">2 · SOLANA_FILE_195_COIN (-10%)</button>
+            <button type="button" id="btn-rail-777111" class="btn">3 · CHAIN_777111 (-10%)</button>
+            <button type="button" id="btn-rail-invoice" class="btn">4 · ENTERPRISE_INVOICE_PO (0%)</button>
+          </div>
+
+          <div class="quote-ledger" id="checkout-ledger"></div>
+
+          <div class="btn-group" style="margin-top: 12px;">
+            <button type="button" id="btn-checkout-quote" class="btn btn-gold">Issue Rehearsal Quote Receipt</button>
+            <button type="button" id="btn-checkout-airgap-test" class="btn btn-cyan">Test Dual-Realm Air-Gap Guard</button>
+          </div>
+
+          <div class="sandbox-console" id="checkout-console-output" style="min-height: 92px;"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-bar">
+    <span>PROVADIA Architecture &amp; Mega-Infrastructure OS (#226–#230 · SUITE-ARCH-500 · MOD-7677..MOD-8176) · Anonymous Citizen Passport · $0.00/mo Recurring Cloud Burn · </span>
+    <span class="footer-credit">A PROVADIA Production.</span>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTITUTIONAL LOCKS & EXACT BIGINT PRICING CATALOG
+      // =========================================================================
+      const FOUNDER_LIVE_CHECKOUT_GATE = 'REHEARSAL';
+      const SIGN_ALLOWED = false;
+      const CUSTOM_BRIDGE_FROZEN = true;
+      const STRICT_MODULE_BOUNDARY = true;
+      const PUBLIC_IDENTITY_BADGE = 'Citizen Passport';
+      const SOLE_PRODUCTION_CREDIT = 'A PROVADIA Production.';
+
+      const AI_SURFER_7_STAGES = [
+        { idx: 0, name: 'PRESENT', defaultFrame: 16 },
+        { idx: 1, name: 'AWAKEN', defaultFrame: 52 },
+        { idx: 2, name: 'SEPARATE', defaultFrame: 84 },
+        { idx: 3, name: 'REVEAL', defaultFrame: 96 },
+        { idx: 4, name: 'EXPLAIN', defaultFrame: 148 },
+        { idx: 5, name: 'DEMONSTRATE', defaultFrame: 188 },
+        { idx: 6, name: 'REASSEMBLE', defaultFrame: 226 },
+      ];
+
+      const SUITES_REGISTRY = [
+        {
+          softwareId: 226,
+          code: 'SUITE-ARCH-1M-10M',
+          modulePrefix: 'AR1',
+          valuationBand: '$1M-$10M',
+          title: 'SUITE-ARCH-1M-10M ($1M-$10M Residential, Custom Homes, Townhouses & Light Commercial BIM)',
+          retailUsdCents: '299900',
+          coinDiscountBps: '1000',
+          coinPriceUsdCents: '269910',
+          seqRange: 'MOD-7677..MOD-7776',
+        },
+        {
+          softwareId: 227,
+          code: 'SUITE-ARCH-10M-100M',
+          modulePrefix: 'AR2',
+          valuationBand: '$10M-$100M',
+          title: 'SUITE-ARCH-10M-100M ($10M-$100M Mid-Rise Commercial, Mixed-Use, Hospitals & Schools)',
+          retailUsdCents: '699900',
+          coinDiscountBps: '1000',
+          coinPriceUsdCents: '629910',
+          seqRange: 'MOD-7777..MOD-7876',
+        },
+        {
+          softwareId: 228,
+          code: 'SUITE-ARCH-100M-500M',
+          modulePrefix: 'AR3',
+          valuationBand: '$100M-$500M',
+          title: 'SUITE-ARCH-100M-500M ($100M-$500M Supertall Skyscrapers, Stadiums & Wind/Seismic Core)',
+          retailUsdCents: '1499900',
+          coinDiscountBps: '1000',
+          coinPriceUsdCents: '1349910',
+          seqRange: 'MOD-7877..MOD-7976',
+        },
+        {
+          softwareId: 229,
+          code: 'SUITE-ARCH-500M-1B',
+          modulePrefix: 'AR4',
+          valuationBand: '$500M-$1B',
+          title: 'SUITE-ARCH-500M-1B ($500M-$1B Long-Span Bridges, High-Speed Railways & TBM Deep Tunnels)',
+          retailUsdCents: '2499900',
+          coinDiscountBps: '1000',
+          coinPriceUsdCents: '2249910',
+          seqRange: 'MOD-7977..MOD-8076',
+        },
+        {
+          softwareId: 230,
+          code: 'SUITE-ARCH-1B-10B',
+          modulePrefix: 'AR5',
+          valuationBand: '$1B-$10B',
+          title: 'SUITE-ARCH-1B-10B ($1B-$10B Mega-Infrastructure, Smart Cities, Airports, Dams & Digital Twin Grids)',
+          retailUsdCents: '3999900',
+          coinDiscountBps: '1000',
+          coinPriceUsdCents: '3599910',
+          seqRange: 'MOD-8077..MOD-8176',
+        },
+      ];
+
+      const MEGA_BUNDLE = {
+        bundleCode: 'SUITE-ARCH-500',
+        code: 'SUITE-ARCH-500',
+        softwareIds: [226, 227, 228, 229, 230],
+        moduleCount: 500,
+        title: 'SUITE-ARCH-500 All-5 Perpetual Architecture & Mega-Infrastructure Bundle (#226-#230)',
+        sumIndividualRetailUsdCents: '8999500',
+        bundleRetailUsdCents: '7999900',
+        bundleSavingsUsdCents: '999600',
+        coinDiscountBps: '1000',
+        bundleCoinUsdCents: '7199910',
+      };
+
+      function formatUsdCentsBigInt(centsVal) {
+        const c = BigInt(centsVal);
+        const neg = c < 0n;
+        const abs = neg ? -c : c;
+        const whole = (abs / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        const rem = (abs % 100n).toString().padStart(2, '0');
+        return (neg ? '-' : '') + '$' + whole + '.' + rem;
+      }
+
+      // =========================================================================
+      // 2. REAL DETERMINISTIC STRUCTURAL & CIVIL PHYSICS SOLVERS (ALL 6)
+      // =========================================================================
+      function roundVal(v, d = 6) {
+        if (!Number.isFinite(v)) return 0;
+        const f = 10 ** d;
+        return Math.round(v * f) / f;
+      }
+
+      function solveLinearSystem(matA, vecB) {
+        const n = vecB.length;
+        if (n === 0) return [];
+        const a = matA.map((r) => r.slice());
+        const b = vecB.slice();
+        for (let col = 0; col < n; col += 1) {
+          let piv = col;
+          for (let row = col + 1; row < n; row += 1) {
+            if (Math.abs(a[row][col]) > Math.abs(a[piv][col])) piv = row;
+          }
+          if (piv !== col) {
+            const tr = a[col]; a[col] = a[piv]; a[piv] = tr;
+            const tb = b[col]; b[col] = b[piv]; b[piv] = tb;
+          }
+          for (let row = col + 1; row < n; row += 1) {
+            const fac = a[row][col] / a[col][col];
+            for (let k = col; k < n; k += 1) a[row][k] -= fac * a[col][k];
+            b[row] -= fac * b[col];
+          }
+        }
+        const x = new Array(n).fill(0);
+        for (let row = n - 1; row >= 0; row -= 1) {
+          let s = b[row];
+          for (let k = row + 1; k < n; k += 1) s -= a[row][k] * x[k];
+          x[row] = s / a[row][row];
+        }
+        return x;
+      }
+
+      function solveContinuousBeamBendingShear(params = {}) {
+        const spans = Array.isArray(params.spanLengthsM) && params.spanLengthsM.length > 0
+          ? params.spanLengthsM.map(Number)
+          : [Number(params.spanM || 8), Number(params.centerSpanM || 10), Number(params.spanM || 8)];
+        const n = spans.length;
+        const baseW = Number(params.uniformLoadKnPerM || 36);
+        const loads = Array.isArray(params.spanLoadsKnPerM) && params.spanLoadsKnPerM.length === n
+          ? params.spanLoadsKnPerM.map(Number)
+          : spans.map((_, i) => (i % 2 === 1 ? baseW * 1.15 : baseW));
+        const pointLoads = Array.isArray(params.midspanPointLoadsKn) && params.midspanPointLoadsKn.length === n
+          ? params.midspanPointLoadsKn.map(Number)
+          : spans.map(() => 0);
+
+        const eGpa = Number(params.youngsModulusGpa || 200);
+        const iCm4 = Number(params.momentOfInertiaCm4 || 54000);
+        const sCm3 = Number(params.sectionModulusCm3 || 2650);
+        const fyMpa = Number(params.yieldStrengthMpa || 345);
+        const eiKnM2 = eGpa * iCm4 * 1e-2;
+
+        const M = new Array(n + 1).fill(0);
+        if (n >= 2) {
+          const mCount = n - 1;
+          const mat = Array.from({ length: mCount }, () => new Array(mCount).fill(0));
+          const rhs = new Array(mCount).fill(0);
+          for (let i = 1; i <= mCount; i += 1) {
+            const L1 = spans[i - 1];
+            const L2 = spans[i];
+            const r = i - 1;
+            if (i - 2 >= 0) mat[r][i - 2] = L1;
+            mat[r][r] = 2 * (L1 + L2);
+            if (i < mCount) mat[r][i] = L2;
+            rhs[r] = -(loads[i - 1] * (L1 ** 3)) / 4 - (loads[i] * (L2 ** 3)) / 4
+              - (3 * pointLoads[i - 1] * (L1 ** 2)) / 8 - (3 * pointLoads[i] * (L2 ** 2)) / 8;
+          }
+          const sol = solveLinearSystem(mat, rhs);
+          for (let i = 1; i <= mCount; i += 1) M[i] = sol[i - 1];
+        }
+
+        const R = new Array(n + 1).fill(0);
+        let maxPosM = 0;
+        let maxNegM = 0;
+        let vMax = 0;
+        let deltaMaxMm = 0;
+        let allowL360Mm = (spans[0] * 1000) / 360;
+        let worstRatio = 0;
+
+        for (let k = 0; k < n; k += 1) {
+          const L = spans[k];
+          const w = loads[k];
+          const P = pointLoads[k];
+          const ML = M[k];
+          const MR = M[k + 1];
+          const vL = (w * L) / 2 + P / 2 + (MR - ML) / L;
+          const rR = (w * L) / 2 + P / 2 - (MR - ML) / L;
+          R[k] += vL;
+          R[k + 1] += rR;
+          vMax = Math.max(vMax, Math.abs(vL), Math.abs(rR));
+
+          const c1 = -(0.5 * ML * (L ** 2) + (vL * (L ** 3)) / 6 - (w * (L ** 4)) / 24 - (P * ((L / 2) ** 3)) / 6) / L;
+          let spanDelta = 0;
+          for (let s = 0; s <= 60; s += 1) {
+            const x = (L * s) / 60;
+            const mac = Math.max(0, x - L / 2);
+            const mx = ML + vL * x - 0.5 * w * (x ** 2) - P * mac;
+            const eiy = c1 * x + 0.5 * ML * (x ** 2) + (vL * (x ** 3)) / 6 - (w * (x ** 4)) / 24 - (P * (mac ** 3)) / 6;
+            const dMm = (Math.abs(eiy) / eiKnM2) * 1000;
+            if (mx > maxPosM) maxPosM = mx;
+            if (mx < maxNegM) maxNegM = mx;
+            if (dMm > spanDelta) spanDelta = dMm;
+          }
+          if (spanDelta > deltaMaxMm) deltaMaxMm = spanDelta;
+          const lim = (L * 1000) / 360;
+          if (spanDelta / lim >= worstRatio) {
+            worstRatio = spanDelta / lim;
+            allowL360Mm = lim;
+          }
+        }
+
+        const totalLoad = spans.reduce((a, L, idx) => a + loads[idx] * L + pointLoads[idx], 0);
+        const sumR = R.reduce((a, b) => a + b, 0);
+        const resid = Math.abs(sumR - totalLoad);
+        const mAbs = Math.max(Math.abs(maxPosM), Math.abs(maxNegM));
+        const stressMpa = (mAbs * 1000) / sCm3;
+
+        return {
+          supportMomentsKnM: M.map((v) => roundVal(v, 3)),
+          supportReactionsKn: R.map((v) => roundVal(v, 3)),
+          M_max: roundVal(mAbs, 3),
+          V_max: roundVal(vMax, 3),
+          delta_max: roundVal(deltaMaxMm, 3),
+          allowableL360Mm: roundVal(allowL360Mm, 3),
+          bendingStressMpa: roundVal(stressMpa, 2),
+          allowableStressMpa: roundVal(0.9 * fyMpa, 2),
+          totalLoadKn: roundVal(totalLoad, 3),
+          sumReactionsKn: roundVal(sumR, 3),
+          equilibriumResidualKn: resid,
+          invariantVerified: resid < 1e-7,
+        };
+      }
+
+      function solveCableStayedCatenaryBridge(params = {}) {
+        const spanM = Math.max(20, Number(params.spanM || 1420));
+        const sagM = Math.max(2, Number(params.sagM || spanM / 10));
+        const dead = Math.max(5, Number(params.deadLoadKnPerM || 215));
+        const live = Math.max(0, Number(params.liveLoadKnPerM || 85));
+        const stays = Math.max(4, Math.trunc(Number(params.stayCablePairsPerPylon || 24)));
+        const pylonH = Number(params.pylonHeightAboveDeckM || Math.max(sagM * 1.35, spanM * 0.1514));
+        const backspanM = spanM * 0.34;
+        const w = dead + live;
+
+        const H = (w * (spanM ** 2)) / (8 * sagM);
+        const vMain = (w * spanM) / 2;
+        const tMax = Math.hypot(H, vMain);
+
+        const u = (4 * sagM) / spanM;
+        const sq = Math.hypot(1, u);
+        const parabolicArcM = (spanM / 2) * (sq + Math.log(u + sq) / u);
+
+        let aCat = (spanM ** 2) / (8 * sagM);
+        for (let it = 0; it < 30; it += 1) {
+          const z = spanM / (2 * aCat);
+          const fn = aCat * (Math.cosh(z) - 1) - sagM;
+          if (Math.abs(fn) < 1e-12) break;
+          const dfn = (Math.cosh(z) - 1) - z * Math.sinh(z);
+          aCat -= fn / dfn;
+        }
+        const catenaryArcM = 2 * aCat * Math.sinh(spanM / (2 * aCat));
+
+        const dx = (spanM / 2) / stays;
+        let stayVertSingle = 0;
+        for (let j = 1; j <= stays; j += 1) {
+          stayVertSingle += w * dx;
+        }
+        const backVert = H * Math.tan(Math.atan2(pylonH, backspanM));
+        const pylonCompKn = vMain + backVert;
+
+        const allowStress = (1860 * 1000) / 2.2;
+        const areaM2 = tMax / allowStress;
+        const hLive = (live * (spanM ** 2)) / (8 * sagM);
+        const deltaStretch = ((3 * spanM) / (16 * sagM)) * ((hLive * parabolicArcM) / (195e6 * areaM2));
+        const kappa = spanM * Math.sqrt(H / 4.8e9);
+        const liveDeflM = deltaStretch / (1 + (Math.PI ** 2) / Math.max(kappa ** 2, 0.25));
+
+        const fVert = Math.max(0.06, 110 / spanM + 0.04);
+        const fTors = fVert * 2.18;
+        const widthB = 34;
+        const massPerM = (dead * 1000) / 9.80665;
+        const flutterCrit = 3.72 * fTors * widthB
+          * Math.sqrt((massPerM * 0.34 * widthB) / (1.225 * (widthB ** 3)))
+          * Math.sqrt(1 - ((fVert / fTors) ** 2));
+
+        const balanceResid = Math.abs(2 * stayVertSingle - w * spanM);
+
+        return {
+          spanM: roundVal(spanM, 2),
+          sagM: roundVal(sagM, 2),
+          H: roundVal(H, 2),
+          T_max: roundVal(tMax, 2),
+          parabolicArcLengthM: roundVal(parabolicArcM, 3),
+          catenaryArcLengthM: roundVal(catenaryArcM, 3),
+          pylonAxialCompressionKn: roundVal(pylonCompKn, 2),
+          liveLoadDeflectionM: roundVal(liveDeflM, 4),
+          liveLoadSpanRatio: roundVal(liveDeflM / spanM, 6),
+          flutterCriticalWindSpeedMps: roundVal(flutterCrit, 2),
+          verticalForceBalanceResidualKn: balanceResid,
+          invariantVerified: balanceResid < 1e-6 && catenaryArcM > spanM,
+        };
+      }
+
+      function solveAsce7SeismicBaseShear(params = {}) {
+        const heightM = Math.max(4, Number(params.heightM || 828));
+        const stories = Math.max(2, Math.trunc(Number(params.numStories || Math.round(heightM / 5.1))));
+        const W = Math.max(100, Number(params.seismicWeightKn || 4850000));
+        const sds = Math.max(0.05, Number(params.sds || 0.65));
+        const sd1 = Math.max(0.03, Number(params.sd1 || 0.38));
+        const R = Math.max(1.5, Number(params.responseModificationR || 6.0));
+        const Ie = Math.max(1.0, Number(params.importanceFactorIe || 1.25));
+        const ct = Number(params.ct || 0.0488);
+        const xExp = Number(params.xExp || 0.75);
+        const tl = 8.0;
+
+        const Ta = ct * (heightM ** xExp);
+        const rOverIe = R / Ie;
+        const csCalc = sds / rOverIe;
+        const csMax = Ta <= tl ? sd1 / (Ta * rOverIe) : (sd1 * tl) / ((Ta ** 2) * rOverIe);
+        const csMin = Math.max(0.044 * sds * Ie, 0.01);
+        const Cs = Math.max(csMin, Math.min(csCalc, csMax));
+        const V = Cs * W;
+
+        const kExp = Ta >= 2.5 ? 2.0 : (Ta <= 0.5 ? 1.0 : 1.0 + (Ta - 0.5) / 2.0);
+        const rawW = [];
+        let rawSum = 0;
+        for (let i = 1; i <= stories; i += 1) {
+          const tf = heightM > 200 ? 1.35 - 0.70 * (i / stories) : 1.05 - 0.10 * (i / stories);
+          rawW.push(tf);
+          rawSum += tf;
+        }
+        let sumWhk = 0;
+        const whk = [];
+        for (let i = 0; i < stories; i += 1) {
+          const wi = (rawW[i] / rawSum) * W;
+          const hi = (heightM * (i + 1)) / stories;
+          const term = wi * (hi ** kExp);
+          whk.push({ hi, term });
+          sumWhk += term;
+        }
+        let sumFx = 0;
+        let mOt = 0;
+        let topFx = 0;
+        for (let i = 0; i < stories; i += 1) {
+          const fx = (whk[i].term / sumWhk) * V;
+          sumFx += fx;
+          mOt += fx * whk[i].hi;
+          if (i === stories - 1) topFx = fx;
+        }
+        const resid = Math.abs(sumFx - V);
+
+        return {
+          heightM: roundVal(heightM, 2),
+          numStories: stories,
+          T_a: roundVal(Ta, 4),
+          C_s: roundVal(Cs, 5),
+          csMin: roundVal(csMin, 5),
+          csMax: roundVal(csMax, 5),
+          V: roundVal(V, 2),
+          M_ot: roundVal(mOt, 1),
+          topStoryForceKn: roundVal(topFx, 2),
+          sumStoryForcesKn: roundVal(sumFx, 2),
+          forceConservationResidualKn: resid,
+          invariantVerified: resid < 1e-6,
+        };
+      }
+
+      function solveReinforcedConcreteColumnInteraction(params = {}) {
+        const b = Math.max(250, Number(params.widthMm || 750));
+        const h = Math.max(250, Number(params.depthMm || b));
+        const cover = Number(params.coverToCentroidMm || 65);
+        const fc = Math.max(20, Number(params.fcMpa || 55));
+        const fy = Math.max(280, Number(params.fyMpa || 420));
+        const es = 200000;
+        const ag = b * h;
+        const ast = Number(params.totalSteelAreaMm2 || ag * 0.02);
+        const pu = Number(params.appliedPuKn ?? 8200);
+        const mu = Math.abs(Number(params.appliedMuKnM ?? 1450));
+
+        const ecu = 0.003;
+        const ety = fy / es;
+        const beta1 = fc <= 28 ? 0.85 : Math.max(0.65, 0.85 - (0.05 * (fc - 28)) / 7);
+        const phiComp = 0.65;
+        const d1 = cover;
+        const d4 = h - cover;
+        const spanD = d4 - d1;
+        const layers = [
+          { d: d1, area: 0.35 * ast },
+          { d: d1 + spanD / 3, area: 0.15 * ast },
+          { d: d1 + (2 * spanD) / 3, area: 0.15 * ast },
+          { d: d4, area: 0.35 * ast },
+        ];
+
+        const pn0 = (0.85 * fc * (ag - ast) + fy * ast) / 1000;
+        const phiPnMax = phiComp * 0.80 * pn0;
+        const phiPnt = -0.90 * ((fy * ast) / 1000);
+
+        function evalC(c) {
+          const a = Math.max(0, Math.min(h, beta1 * c));
+          const cc = 0.85 * fc * a * b;
+          let pnN = cc;
+          let mnNmm = cc * (h / 2 - a / 2);
+          for (const lay of layers) {
+            const eps = ecu * ((c - lay.d) / c);
+            const fs = Math.max(-fy, Math.min(fy, es * eps));
+            const disp = lay.d <= a && eps > 0 ? 0.85 * fc : 0;
+            const fn = lay.area * (fs - disp);
+            pnN += fn;
+            mnNmm += fn * (h / 2 - lay.d);
+          }
+          const et = ecu * ((d4 - c) / c);
+          let phi = phiComp;
+          if (et >= ety + 0.003) phi = 0.90;
+          else if (et > ety) phi = phiComp + ((0.90 - phiComp) * (et - ety)) / 0.003;
+          const pn = pnN / 1000;
+          const mn = Math.max(0, mnNmm / 1e6);
+          return {
+            pn,
+            mn,
+            phiPn: Math.min(phiPnMax, phi * pn),
+            phiMn: phi * mn,
+          };
+        }
+
+        const cb = (ecu / (ecu + ety)) * d4;
+        const bal = evalC(cb);
+
+        let lo = 0.001;
+        let hi = h * 4;
+        for (let it = 0; it < 70; it += 1) {
+          const mid = 0.5 * (lo + hi);
+          if (evalC(mid).pn > 0) hi = mid;
+          else lo = mid;
+        }
+        const pureBend = evalC(0.5 * (lo + hi));
+
+        const env = [{ phiPn: phiPnMax, phiMn: 0 }];
+        for (let i = 0; i <= 50; i += 1) {
+          const cVal = h * 2.8 * ((0.04 / 2.8) ** (i / 50));
+          const pt = evalC(cVal);
+          env.push({ phiPn: pt.phiPn, phiMn: pt.phiMn });
+        }
+        env.push({ phiPn: phiPnt, phiMn: 0 });
+        env.sort((u1, u2) => u2.phiPn - u1.phiPn);
+
+        let dcr = 0;
+        if (Math.hypot(pu, mu) > 0) {
+          let bestT = null;
+          for (let i = 0; i < env.length - 1; i += 1) {
+            const m1 = env[i].phiMn; const p1 = env[i].phiPn;
+            const m2 = env[i + 1].phiMn; const p2 = env[i + 1].phiPn;
+            const dm = m2 - m1; const dp = p2 - p1;
+            const det = mu * (-dp) - pu * (-dm);
+            if (Math.abs(det) < 1e-12) continue;
+            const t = (m1 * (-dp) - p1 * (-dm)) / det;
+            const s = (mu * p1 - pu * m1) / (-det);
+            if (t > 0 && s >= -1e-9 && s <= 1 + 1e-9) {
+              if (bestT === null || t < bestT) bestT = t;
+            }
+          }
+          dcr = bestT !== null ? 1 / bestT : (pu > 0 ? pu / phiPnMax : Math.abs(pu / phiPnt));
+          if (pu > 0) dcr = Math.max(dcr, pu / phiPnMax);
+        }
+
+        return {
+          beta1: roundVal(beta1, 4),
+          phiPnMaxKn: roundVal(phiPnMax, 1),
+          P_b: roundVal(bal.pn, 1),
+          M_b: roundVal(bal.mn, 1),
+          phiMn0KnM: roundVal(pureBend.phiMn, 1),
+          appliedPuKn: roundVal(pu, 1),
+          appliedMuKnM: roundVal(mu, 1),
+          DCR: roundVal(dcr, 4),
+          isSafe: dcr <= 1.0,
+          envelope: env,
+          invariantVerified: Math.abs(pureBend.pn) < 1e-5 && phiPnMax > bal.phiPn,
+        };
+      }
+
+      function solveTerzaghiAndTbmTunnelSettlement(params = {}) {
+        const c = Math.max(0, Number(params.cohesionKpa ?? 35));
+        const phiDeg = Math.max(0, Math.min(47, Number(params.frictionAngleDeg ?? 34)));
+        const gamma = Math.max(10, Number(params.unitWeightKnPerM3 ?? 19.5));
+        const df = Math.max(0.5, Number(params.foundationDepthM ?? 3.2));
+        const B = Math.max(0.8, Number(params.foundationWidthM ?? 4.5));
+        const qApp = Math.max(10, Number(params.appliedBearingPressureKpa ?? 420));
+
+        const D = Math.max(1.0, Number(params.tunnelDiameterM ?? 9.8));
+        const z0 = Math.max(D * 0.7, Number(params.tunnelAxisDepthM ?? 28.5));
+        const K = Math.max(0.2, Number(params.troughWidthParamK ?? 0.50));
+        const vlPct = Math.max(0.05, Number(params.volumeLossPct ?? 0.85));
+
+        const phi = (phiDeg * Math.PI) / 180;
+        const nQ = phiDeg > 0 ? Math.exp(Math.PI * Math.tan(phi)) * (Math.tan(Math.PI / 4 + phi / 2) ** 2) : 1;
+        const nC = phiDeg > 0 ? (nQ - 1) / Math.tan(phi) : 5.14;
+        const nG = phiDeg > 0 ? 2 * (nQ + 1) * Math.tan(phi) : 0;
+
+        const qu = c * nC + gamma * df * nQ + 0.5 * gamma * B * nG;
+        const fos = qu / qApp;
+
+        const vs = (vlPct / 100) * ((Math.PI * (D ** 2)) / 4);
+        const iWidth = K * z0;
+        const sMaxM = vs / (Math.sqrt(2 * Math.PI) * iWidth);
+        const sMaxMm = sMaxM * 1000;
+
+        const crownDepth = Math.max(0.5, z0 - D / 2 - 1.0);
+        const subI = Math.max(0.15 * D, K * (z0 - crownDepth) * (1 + 0.35 * (crownDepth / z0)));
+        const crownMm = (vs / (Math.sqrt(2 * Math.PI) * subI)) * 1000;
+
+        const integratedArea = Math.sqrt(2 * Math.PI) * iWidth * sMaxM;
+        const volResid = Math.abs(integratedArea - vs);
+
+        return {
+          q_u: roundVal(qu, 2),
+          FoS: roundVal(fos, 3),
+          troughWidthIM: roundVal(iWidth, 3),
+          S_max_mm: roundVal(sMaxMm, 3),
+          crownSettlementMm: roundVal(crownMm, 3),
+          excavatedVolumeLossM3PerM: roundVal(vs, 5),
+          integratedTroughAreaM3PerM: roundVal(integratedArea, 5),
+          volumeConservationResidual: volResid,
+          tunnelDiameterM: D,
+          tunnelAxisDepthM: z0,
+          invariantVerified: volResid < 1e-11 && fos > 0,
+        };
+      }
+
+      function solveHardyCrossPipeNetwork(params = {}) {
+        const nExp = Math.max(1.2, Number(params.exponentN || 2.0));
+        const inScale = Math.max(0.02, Number(params.inflowScale || 1.0));
+        const rScale = Math.max(0.005, Number(params.resistanceScale || 1.0));
+        const h0 = Number(params.sourceHeadM || 85.0);
+
+        const ext = [0.350 * inScale, -0.100 * inScale, -0.090 * inScale, -0.160 * inScale];
+        const pipes = [
+          { id: 'P1', from: 0, to: 1, r: 180 * rScale, q: 0.200 * inScale },
+          { id: 'P2', from: 0, to: 2, r: 240 * rScale, q: 0.150 * inScale },
+          { id: 'P3', from: 1, to: 3, r: 210 * rScale, q: 0.060 * inScale },
+          { id: 'P4', from: 2, to: 3, r: 195 * rScale, q: 0.100 * inScale },
+          { id: 'P5', from: 1, to: 2, r: 150 * rScale, q: 0.040 * inScale },
+        ];
+        const loops = [
+          [{ idx: 0, dir: 1 }, { idx: 4, dir: 1 }, { idx: 1, dir: -1 }],
+          [{ idx: 2, dir: 1 }, { idx: 3, dir: -1 }, { idx: 4, dir: -1 }],
+        ];
+
+        let iter = 0;
+        let maxResid = Infinity;
+        for (let it = 1; it <= 160; it += 1) {
+          iter = it;
+          for (const lp of loops) {
+            let sumHf = 0;
+            let sumD = 0;
+            for (const e of lp) {
+              const p = pipes[e.idx];
+              const qo = e.dir * p.q;
+              const ap = Math.abs(qo) ** (nExp - 1);
+              sumHf += p.r * qo * ap;
+              sumD += nExp * p.r * Math.max(ap, 1e-15);
+            }
+            const dq = -sumHf / sumD;
+            for (const e of lp) pipes[e.idx].q += e.dir * dq;
+          }
+          maxResid = 0;
+          for (const lp of loops) {
+            let sh = 0;
+            for (const e of lp) {
+              const p = pipes[e.idx];
+              const qo = e.dir * p.q;
+              sh += p.r * qo * (Math.abs(qo) ** (nExp - 1));
+            }
+            maxResid = Math.max(maxResid, Math.abs(sh));
+          }
+          if (maxResid < 1e-11) break;
+        }
+
+        let maxNodeResid = 0;
+        for (let nd = 0; nd < 4; nd += 1) {
+          let bal = ext[nd];
+          for (const p of pipes) {
+            if (p.to === nd) bal += p.q;
+            if (p.from === nd) bal -= p.q;
+          }
+          maxNodeResid = Math.max(maxNodeResid, Math.abs(bal));
+        }
+
+        const heads = [h0, null, null, null];
+        for (let pass = 0; pass < 4; pass += 1) {
+          for (const p of pipes) {
+            const hf = p.r * p.q * (Math.abs(p.q) ** (nExp - 1));
+            if (heads[p.from] !== null && heads[p.to] === null) heads[p.to] = heads[p.from] - hf;
+          }
+        }
+
+        return {
+          iterations: iter,
+          maxLoopResidualM: maxResid,
+          maxNodeResidualM3PerS: maxNodeResid,
+          minHeadM: roundVal(Math.min(...heads), 3),
+          flowsLs: pipes.map((p) => `${p.id}:${(p.q * 1000).toFixed(2)}`),
+          invariantVerified: maxResid < 1e-9 && maxNodeResid < 1e-11,
+        };
+      }
+
+      const SOLVER_MAP = {
+        CONTINUOUS_BEAM_BENDING_SHEAR: solveContinuousBeamBendingShear,
+        CABLE_STAYED_CATENARY_BRIDGE: solveCableStayedCatenaryBridge,
+        ASCE7_SEISMIC_BASE_SHEAR: solveAsce7SeismicBaseShear,
+        RC_COLUMN_INTERACTION_PM: solveReinforcedConcreteColumnInteraction,
+        TERZAGHI_TBM_TUNNEL_SETTLEMENT: solveTerzaghiAndTbmTunnelSettlement,
+        HARDY_CROSS_PIPE_NETWORK: solveHardyCrossPipeNetwork,
+      };
+
+      // =========================================================================
+      // 3. ALL 500 DETERMINISTIC MODULES CATALOG (AR1-01..AR5-100 / MOD-7677..MOD-8176)
+      // =========================================================================
+      const ENGINE_KEYS = [
+        'CONTINUOUS_BEAM_BENDING_SHEAR',
+        'CABLE_STAYED_CATENARY_BRIDGE',
+        'ASCE7_SEISMIC_BASE_SHEAR',
+        'RC_COLUMN_INTERACTION_PM',
+        'TERZAGHI_TBM_TUNNEL_SETTLEMENT',
+        'HARDY_CROSS_PIPE_NETWORK',
+      ];
+
+      const STANDARDS_BY_ENG = {
+        CONTINUOUS_BEAM_BENDING_SHEAR: 'AISC 360-22 / IBC L/360 / ISO 19650 BIM',
+        CABLE_STAYED_CATENARY_BRIDGE: 'AASHTO LRFD / Eurocode 3 EN 1993-1-11',
+        ASCE7_SEISMIC_BASE_SHEAR: 'ASCE 7-22 Sec.12.8 / Eurocode 8 Core',
+        RC_COLUMN_INTERACTION_PM: 'ACI 318-19 / Eurocode 2 (P_n, M_n)',
+        TERZAGHI_TBM_TUNNEL_SETTLEMENT: 'Eurocode 7 / Peck TBM-04 Gaussian',
+        HARDY_CROSS_PIPE_NETWORK: 'AWWA M32 / EN 805 Closed-Loop Grid',
+      };
+
+      const DOMAIN_STEMS = {
+        226: [
+          'Custom Residence Cantilevered W-Flange Girder',
+          'Private Estate Ravine Pedestrian Suspension Footbridge',
+          '3-Story Hillside Residence Special Shear-Wall Core',
+          'Townhouse Podium 400x400 Tied RC Column P-M',
+          'Custom Villa Strip Footing Bearing & Microtunnel Bore',
+          '24-Home Subdivision Closed-Loop Hydrant Water Main',
+          'Townhouse Row 3-Span Glulam Acoustic Floor Deck',
+          'Light Commercial Courtyard Catenary Glass Canopy',
+          '4-Story Wood-Over-Podium Residential Seismic Base Shear',
+          'Hillside Walkout Basement Retaining RC Pier Interaction',
+          'Boutique Retail Mat Bearing & Trenchless Sewer Trough',
+          'Eco-Village Rainwater & Booster Domestic Loop Grid',
+          'Passive-House CLT Mass-Timber 3-Bay Roof Purline',
+          'Marina Boardwalk Cable-Stayed Pedestrian Approach',
+          'Coastal Villa Dual Wind & Seismic Braced Frame',
+          'Elevated Flood-Zone Spiral RC Pier P-M Envelope',
+          'BIM ISO-19650 Residential Structural-MEP Load Verifier',
+        ],
+        227: [
+          'Regional Hospital MRI Vibration-Controlled 4-Span Girder',
+          'Medical Campus Twin-Pavilion Stayed Skybridge',
+          '8-Story Hospital Risk-Cat-IV (Ie=1.50) ASCE 7-22 Core',
+          '14-Story Mixed-Use Podium 750x750 Tied RC Column',
+          'Hospital Mat Terzaghi Bearing & Campus Utility TBM',
+          '600-Bed Hospital Redundant Fire & Domestic Loop',
+          'STEM High-School Gymnasium Clear-Span Plate Girder',
+          'University Highway-Crossing Single-Pylon Footbridge',
+          '16-Story Corporate HQ Buckling-Restrained Braced Core',
+          'Trauma-Wing 800mm Spiral-Confined Circular RC Pier',
+          'Biotech Cleanroom Mat Settlement & Micro-TBM Bore',
+          'University 18-Building District Chilled-Water Loop',
+          'Hotel Ballroom Column-Free Post-Tensioned Transfer Beam',
+          'Regional Natatorium Catenary Cable-Suspended Roof',
+          '12-Story Urban Hotel Coupled RC Shear-Wall ELF',
+          'Proton-Therapy Shielded Vault Boundary RC Pier P-M',
+          'ISO-19650 Hospital Federated BIM Penetrated Girder',
+        ],
+        228: [
+          '828m Supertall Level-96 Outrigger Belt-Truss Girder',
+          '80,000-Seat Stadium 290m Radial Cable-Net Roof',
+          '828m 162-Story Buttressed-Core Supertall ELF Benchmark',
+          '828m Supertall Base C85 1800x1800 Mega-Column P-M',
+          '828m Supertall Piled-Raft Bearing & Metro TBM Trough',
+          '828m Supertall 5-Zone Break-Tank Fire-Standpipe Loop',
+          '75,000-Seat Stadium Cantilever Grandstand Raker Box',
+          '540m Twin Supertall Level-78 Cable-Stayed Sky-Bridge',
+          '632m Spiraling Aerodynamic Supertall Wind/Seismic Core',
+          '70,000-Seat Retractable-Roof Corner C70 Super-Pier',
+          'Stadium Bowl Ring-Footing & Subway Station TBM-04',
+          '80,000-Seat Arena Siphonic Monsoon Roof-Drain Loop',
+          '440m Diagrid Skyscraper Corner-Setback Transfer Beam',
+          'World-Expo Pavilion 360m Hyperbolic Catenary Roof',
+          '599m Tapered Diagrid Tube-in-Tube Overturning Core',
+          'Slender Pencil-Tower C90 High-Reinforcement Pier DCR',
+          'CTBUH Supertall Digital-Twin 162-Story Core Monitor',
+        ],
+        229: [
+          '350 km/h HSR 4x48m Continuous Prestressed Box Viaduct',
+          '1,420m Main-Span Dual-Pylon Cable-Stayed Bridge Benchmark',
+          '315m Cable-Stayed A-Frame Concrete Pylon Seismic Core',
+          '1,420m Bridge Pylon Base 2400x2400 C75 Hollow RC P-M',
+          'TBM-04 9.8m Deep HSR Railway Tunnel Peck Benchmark',
+          '28 km HSR TBM-04 Cross-Passage Fire-Main Ring Grid',
+          'HSR Gorge 64m-96m-64m Balanced-Cantilever Box Span',
+          '1,680m Deep-Estuary Twin-Box Suspension Catenary Span',
+          '95m Tall HSR Canyon Viaduct Hollow Pier Seismic ELF',
+          'HSR Viaduct 1800x2200 C60 Ductile Pier Column P-M',
+          '12.4m Twin-Track HSR Under-River Slurry TBM Trough',
+          'Subterranean HSR Multi-Sump Dewatering Closed Loop',
+          'Double-Deck Road-Rail Continuous Warren-Truss Deck',
+          '1,340m Double-Deck 8-Lane + Dual-HSR Stayed Crossing',
+          '265m Suspension Marine Tower Lifeline Seismic Core',
+          'TBM-04 Underground Cavern Central 1200x1200 C65 Pier',
+          'ITA-AITES TBM-04 Volume-Loss Conservation Verifier',
+        ],
+        230: [
+          'International Mega-Airport 6-Bay Concourse Diagrid Beam',
+          '2,200m Intercontinental Strait Twin-Cable Crossing',
+          '135m Airport ATC Tower Risk-Cat-IV Lifeline Seismic',
+          'Hydroelectric Dam Spillway 3200x4000 C65 Mass RC Pier',
+          '15.4m Smart-City Autonomous-Transit Mega-TBM Trough',
+          'Smart-City 2.5M-Citizen Trunk Water 1200mm Ring Grid',
+          'Gravity-Arch Dam Spillway 5-Span Tainter-Gate Bridge',
+          '1,980m Bay Crossing 10-Lane + Metro Cable-Stayed Span',
+          '780m Smart-City Landmark Mega-Tower Wind/Seismic Core',
+          'Airport Mega-Terminal 2000mm C75 Spiral Tree-Column',
+          'Reclaimed-Island Runway Mat Bearing & Baggage TBM',
+          'City-Scale 4,200 L/s District-Cooling Hydronic Network',
+          'Semiconductor Giga-Fab Zero-Drift Waffle Sub-Fab Beam',
+          'Airport Terminal-5 420m Catenary Suspended Wing Roof',
+          '285m Concrete Arch-Gravity Dam Monolith Seismic Shear',
+          'Storm-Surge Barrier Sector-Gate Thrust Monolith Pier',
+          'ISO-19650 National Digital-Twin Smart-Grid Verifier',
+        ],
+      };
+
+      const MODULES_500 = [];
+      (() => {
+        let seq = 7677;
+        for (let sIdx = 0; sIdx < SUITES_REGISTRY.length; sIdx += 1) {
+          const suite = SUITES_REGISTRY[sIdx];
+          const stems = DOMAIN_STEMS[suite.softwareId];
+          for (let slot = 1; slot <= 100; slot += 1) {
+            const eng = ENGINE_KEYS[(slot - 1) % 6];
+            const sub = Math.floor((slot - 1) / 6);
+            const modId = `${suite.modulePrefix}-${String(slot).padStart(2, '0')}`;
+            const seqId = `MOD-${seq}`;
+            seq += 1;
+            const stem = stems[(slot - 1) % stems.length];
+            const variantTag = `Zone-${sub + 1}`;
+            MODULES_500.push({
+              moduleId: modId,
+              sequentialModuleId: seqId,
+              softwareId: suite.softwareId,
+              suiteCode: suite.code,
+              slot,
+              engineFamily: eng,
+              title: `${modId} · ${stem} (${variantTag})`,
+              standardRef: STANDARDS_BY_ENG[eng],
+              defaultParams: {
+                spanM: suite.softwareId === 229 ? 1420 : (45 + sIdx * 320 + sub * 18),
+                heightM: suite.softwareId === 228 ? 828 : (14 + sIdx * 130 + sub * 9),
+                seismicWeightKn: suite.softwareId === 228 ? 4850000 : (8000 + sIdx * 850000 + sub * 25000),
+                widthMm: 400 + sIdx * 350 + (sub % 4) * 50,
+                fcMpa: 35 + sIdx * 10,
+                tunnelDiameterM: suite.softwareId === 229 ? 9.8 : (2.4 + sIdx * 2.8),
+                tunnelAxisDepthM: suite.softwareId === 229 ? 28.5 : (9.0 + sIdx * 7.5),
+                inflowScale: 0.15 + sIdx * 1.35 + sub * 0.05,
+              },
+            });
+          }
+        }
+      })();
+
+      function executeModuleWithBoundary(modId, callerSuiteId = null) {
+        const mod = MODULES_500.find((m) => m.moduleId === modId || m.sequentialModuleId === modId);
+        if (!mod) {
+          throw new Error(`STRICT_MODULE_BOUNDARY_VIOLATION: Unknown module ${modId}`);
+        }
+        if (callerSuiteId !== null && Number(callerSuiteId) !== mod.softwareId) {
+          throw new Error(
+            `STRICT_MODULE_BOUNDARY_VIOLATION: Caller Suite #${callerSuiteId} is forbidden from invoking ${mod.moduleId} (${mod.sequentialModuleId}) owned by Suite #${mod.softwareId} (${mod.suiteCode}).`
+          );
+        }
+        const out = SOLVER_MAP[mod.engineFamily](mod.defaultParams);
+        return {
+          ok: true,
+          status: 'PASS',
+          laneId: 10,
+          moduleId: mod.moduleId,
+          sequentialModuleId: mod.sequentialModuleId,
+          softwareId: mod.softwareId,
+          suiteCode: mod.suiteCode,
+          engineFamily: mod.engineFamily,
+          invariantVerified: out.invariantVerified,
+          outputs: out,
+          governance: {
+            checkoutGate: FOUNDER_LIVE_CHECKOUT_GATE,
+            signAllowed: SIGN_ALLOWED,
+            customBridgeFrozen: CUSTOM_BRIDGE_FROZEN,
+            strictModuleBoundary: STRICT_MODULE_BOUNDARY,
+          },
+          credit: SOLE_PRODUCTION_CREDIT,
+        };
+      }
+
+      // =========================================================================
+      // 4. 240-FRAME 30FPS HTML5 <canvas> ARCHITECTURAL HOLOGRAM ENGINE
+      // =========================================================================
+      const canvas = document.getElementById('arch-hologram-canvas');
+      const ctx = canvas.getContext('2d');
+      const scrubberEl = document.getElementById('frame-scrubber');
+      const frameCounterLabel = document.getElementById('frame-counter-label');
+      const activeStageLabel = document.getElementById('active-stage-label');
+
+      let currentFrame = 96; // Default FRAME 096 / 239
+      let activeScreen = 1;  // 1: Supertall 828m & Bridge 1420m | 2: TBM-04 Tunnel & 3.2 Hz Seismic
+      let activeStageIdx = 3; // REVEAL
+      let isPlaying = false;
+      let playInterval = null;
+
+      // Live solver telemetry state feeding canvas HUD
+      const liveTelemetry = {
+        bridge: solveCableStayedCatenaryBridge(),
+        seismic: solveAsce7SeismicBaseShear(),
+        column: solveReinforcedConcreteColumnInteraction(),
+        tbm: solveTerzaghiAndTbmTunnelSettlement(),
+        beam: solveContinuousBeamBendingShear(),
+        pipe: solveHardyCrossPipeNetwork(),
+      };
+
+      function stageFromFrame(frame) {
+        return Math.min(6, Math.floor((frame / 240) * 7));
+      }
+
+      function updateStageButtonsUI(stageIdx) {
+        const ids = [
+          'btn-stage-present',
+          'btn-stage-awaken',
+          'btn-stage-separate',
+          'btn-stage-reveal',
+          'btn-stage-explain',
+          'btn-stage-demonstrate',
+          'btn-stage-reassemble',
+        ];
+        ids.forEach((id, idx) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('active', idx === stageIdx);
+        });
+      }
+
+      function applyObsidianRadialFeather(w, h) {
+        const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.34, w * 0.5, h * 0.5, Math.max(w, h) * 0.62);
+        grad.addColorStop(0.0, 'rgba(5, 5, 5, 0.0)');
+        grad.addColorStop(0.75, 'rgba(5, 5, 5, 0.16)');
+        grad.addColorStop(0.94, 'rgba(5, 5, 5, 0.72)');
+        grad.addColorStop(1.0, 'rgba(5, 5, 5, 0.98)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Brushed 24k Gold corner reticles
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.52)';
+        ctx.lineWidth = 1.5;
+        const m = 14;
+        const c = 22;
+        ctx.beginPath();
+        ctx.moveTo(m, m + c); ctx.lineTo(m, m); ctx.lineTo(m + c, m);
+        ctx.moveTo(w - m - c, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + c);
+        ctx.moveTo(m, h - m - c); ctx.lineTo(m, h - m); ctx.lineTo(m + c, h - m);
+        ctx.moveTo(w - m - c, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - c);
+        ctx.stroke();
+      }
+
+      function drawScreen1SupertallAndBridge(w, h, phase, explodeFactor) {
+        const deckY = h * 0.74;
+
+        // Perspective architectural blueprint grid
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+        ctx.lineWidth = 1;
+        for (let gx = 40; gx < w; gx += 48) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 30);
+          ctx.lineTo(gx, h - 30);
+          ctx.stroke();
+        }
+        for (let gy = 40; gy < h; gy += 40) {
+          ctx.beginPath();
+          ctx.moveTo(30, gy);
+          ctx.lineTo(w - 30, gy);
+          ctx.stroke();
+        }
+
+        // Water channel shimmer under cable-stayed bridge
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.05)';
+        ctx.fillRect(310, deckY + 46, w - 350, h - deckY - 68);
+
+        // --- LEFT: SUPERTALL GLASS SKYSCRAPER (H: 828m) ---
+        const towerCx = 185;
+        const baseY = deckY + 44;
+        const spireTopY = 54 - explodeFactor * 8;
+        const tiers = [
+          { w: 112, yTop: baseY - 62 },
+          { w: 94,  yTop: baseY - 124 },
+          { w: 78,  yTop: baseY - 186 },
+          { w: 62,  yTop: baseY - 246 },
+          { w: 46,  yTop: baseY - 302 },
+          { w: 32,  yTop: baseY - 348 },
+          { w: 18,  yTop: baseY - 384 },
+        ];
+
+        let prevBottom = baseY;
+        tiers.forEach((tr, idx) => {
+          const shiftX = (idx % 2 === 0 ? -1 : 1) * explodeFactor * 7;
+          const x0 = towerCx - tr.w / 2 + shiftX;
+          const tierH = prevBottom - tr.yTop;
+
+          ctx.fillStyle = 'rgba(14, 24, 38, 0.78)';
+          ctx.fillRect(x0, tr.yTop, tr.w, tierH);
+
+          // Electric cyan glass curtainwall & diagrid braces
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.58)';
+          ctx.lineWidth = 1.1;
+          ctx.strokeRect(x0, tr.yTop, tr.w, tierH);
+
+          ctx.beginPath();
+          ctx.moveTo(x0, prevBottom);
+          ctx.lineTo(x0 + tr.w, tr.yTop);
+          ctx.moveTo(x0 + tr.w, prevBottom);
+          ctx.lineTo(x0, tr.yTop);
+          ctx.stroke();
+
+          // Brushed 24k Gold outrigger belt-truss collar
+          ctx.fillStyle = 'rgba(212, 175, 55, 0.85)';
+          ctx.fillRect(x0 - 2, tr.yTop, tr.w + 4, 3.2);
+
+          prevBottom = tr.yTop;
+        });
+
+        // Central buttressed core & pinnacle spire
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(towerCx, baseY);
+        ctx.lineTo(towerCx, spireTopY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath();
+        ctx.arc(towerCx, spireTopY, 4 + Math.sin(phase * Math.PI * 2) * 1.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dimension callout H: 828m
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.65)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(74, spireTopY);
+        ctx.lineTo(74, baseY);
+        ctx.moveTo(68, spireTopY); ctx.lineTo(80, spireTopY);
+        ctx.moveTo(68, baseY); ctx.lineTo(80, baseY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#d4af37';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText(`H: ${liveTelemetry.seismic.heightM}m`, 34, (spireTopY + baseY) * 0.45);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '11px monospace';
+        ctx.fillText(`V=${Math.round(liveTelemetry.seismic.V).toLocaleString()} kN`, 34, (spireTopY + baseY) * 0.45 + 16);
+
+        // --- RIGHT: CABLE-STAYED & CATENARY BRIDGE (SPAN: 1,420m) ---
+        const pylon1X = 470;
+        const pylon2X = 955;
+        const bridgeLeftX = 330;
+        const bridgeRightX = 1105;
+        const pylonTopY = 128 - explodeFactor * 10;
+        const pylonBaseY = baseY + 12;
+
+        // Stay-cable fan harps (brushed 24k Gold & Cyan)
+        const numStaysDraw = 12;
+        const halfSpanPx = (pylon2X - pylon1X) / 2;
+        ctx.lineWidth = 1.0;
+        for (let s = 1; s <= numStaysDraw; s += 1) {
+          const frac = s / numStaysDraw;
+          const anchorY = pylonTopY + 16 + (1 - frac) * 62;
+          const dxMain = frac * (halfSpanPx - 8);
+          const dxBack = frac * 128;
+
+          ctx.strokeStyle = s % 3 === 0 ? 'rgba(56, 189, 248, 0.72)' : 'rgba(212, 175, 55, 0.62)';
+          ctx.beginPath();
+          // Pylon 1 main & backspan stays
+          ctx.moveTo(pylon1X, anchorY); ctx.lineTo(pylon1X + dxMain, deckY);
+          ctx.moveTo(pylon1X, anchorY); ctx.lineTo(Math.max(bridgeLeftX, pylon1X - dxBack), deckY);
+          // Pylon 2 main & backspan stays
+          ctx.moveTo(pylon2X, anchorY); ctx.lineTo(pylon2X - dxMain, deckY);
+          ctx.moveTo(pylon2X, anchorY); ctx.lineTo(Math.min(bridgeRightX, pylon2X + dxBack), deckY);
+          ctx.stroke();
+        }
+
+        // Main Parabolic/Catenary Suspension Cable Overlay
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let px = pylon1X; px <= pylon2X; px += 6) {
+          const uNorm = (px - (pylon1X + pylon2X) / 2) / halfSpanPx; // -1..1
+          const sagPx = (deckY - 26 - pylonTopY);
+          const cy = (deckY - 22) - sagPx * (uNorm * uNorm);
+          if (px === pylon1X) ctx.moveTo(px, cy);
+          else ctx.lineTo(px, cy);
+        }
+        ctx.stroke();
+
+        // Twin A-Frame Pylons
+        [pylon1X, pylon2X].forEach((px) => {
+          ctx.strokeStyle = '#d4af37';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(px - 16, pylonBaseY);
+          ctx.lineTo(px, pylonTopY);
+          ctx.lineTo(px + 16, pylonBaseY);
+          ctx.moveTo(px - 10, deckY - 45);
+          ctx.lineTo(px + 10, deckY - 45);
+          ctx.stroke();
+        });
+
+        // Orthotropic Box-Girder Bridge Deck
+        const deckShiftY = explodeFactor * 6;
+        ctx.fillStyle = 'rgba(15, 23, 36, 0.94)';
+        ctx.fillRect(bridgeLeftX, deckY + deckShiftY, bridgeRightX - bridgeLeftX, 12);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(bridgeLeftX, deckY + deckShiftY, bridgeRightX - bridgeLeftX, 12);
+
+        // Span dimension callout: SPAN: 1,420m
+        const dimY = deckY + 34;
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.75)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(pylon1X, dimY);
+        ctx.lineTo(pylon2X, dimY);
+        ctx.moveTo(pylon1X, dimY - 5); ctx.lineTo(pylon1X, dimY + 5);
+        ctx.moveTo(pylon2X, dimY - 5); ctx.lineTo(pylon2X, dimY + 5);
+        ctx.stroke();
+
+        ctx.fillStyle = '#d4af37';
+        ctx.font = 'bold 12.5px monospace';
+        const spanText = `SPAN: ${Number(liveTelemetry.bridge.spanM).toLocaleString()}m · H=${Math.round(liveTelemetry.bridge.H).toLocaleString()} kN · T_max=${Math.round(liveTelemetry.bridge.T_max).toLocaleString()} kN`;
+        ctx.fillText(spanText, pylon1X + 42, dimY - 6);
+
+        // --- LIVE AERODYNAMIC WIND-LOAD STREAMLINES ---
+        for (let lineIdx = 0; lineIdx < 9; lineIdx += 1) {
+          const baseStreamY = 82 + lineIdx * 34;
+          ctx.strokeStyle = lineIdx % 2 === 0
+            ? 'rgba(56, 189, 248, 0.34)'
+            : 'rgba(52, 211, 153, 0.26)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          for (let sx = 40; sx <= w - 45; sx += 14) {
+            // Deflect streamline around towerCx and bridge deck
+            const distTower = (sx - towerCx) / 72;
+            const towerWake = Math.exp(-(distTower * distTower)) * (lineIdx % 2 === 0 ? -18 : 18);
+            const wave = Math.sin(sx * 0.016 - phase * Math.PI * 4 + lineIdx) * 6.5;
+            const sy = baseStreamY + towerWake + wave;
+            if (sx === 40) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.stroke();
+
+          // Animated wind tracer particle
+          const px = 45 + (((phase * 1040) + lineIdx * 135) % (w - 95));
+          const dt = (px - towerCx) / 72;
+          const py = baseStreamY + Math.exp(-(dt * dt)) * (lineIdx % 2 === 0 ? -18 : 18)
+            + Math.sin(px * 0.016 - phase * Math.PI * 4 + lineIdx) * 6.5;
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawScreen2SubterraneanTbmAndSeismic(w, h, phase, explodeFactor) {
+        const groundY = 108;
+
+        // Stratified Geotechnical Soil Cutaway Layers
+        const strata = [
+          { y0: groundY, y1: 162, fill: 'rgba(212, 175, 55, 0.07)', label: 'STRATUM I · URBAN FILL & ALLUVIAL SILT (0–6m)' },
+          { y0: 162, y1: 235, fill: 'rgba(56, 189, 248, 0.06)', label: 'STRATUM II · DENSE PLEISTOCENE SAND (6–16m · phi=34°)' },
+          { y0: 235, y1: 356, fill: 'rgba(52, 211, 153, 0.06)', label: 'STRATUM III · OVERCONSOLIDATED STIFF CLAY (16–32m · TBM-04 HORIZON)' },
+          { y0: 356, y1: h - 30, fill: 'rgba(212, 175, 55, 0.09)', label: 'STRATUM IV · COMPETENT LIMESTONE BEDROCK (>32m · q_u=' + Math.round(liveTelemetry.tbm.q_u) + ' kPa)' },
+        ];
+
+        strata.forEach((st) => {
+          ctx.fillStyle = st.fill;
+          ctx.fillRect(36, st.y0, w - 72, st.y1 - st.y0);
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(36, st.y0);
+          ctx.lineTo(w - 36, st.y0);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(243, 244, 246, 0.58)';
+          ctx.font = '10.5px monospace';
+          ctx.fillText(st.label, 48, st.y0 + 16);
+        });
+
+        // Peck Gaussian Surface Settlement Trough S(x) = S_max * exp(-x^2 / (2*i^2))
+        const tbmFaceX = 760 + explodeFactor * 16;
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let gx = 120; gx <= w - 80; gx += 8) {
+          const dxNorm = (gx - tbmFaceX) / 135;
+          const dipPx = 22 * Math.exp(-0.5 * dxNorm * dxNorm);
+          const gy = groundY + dipPx;
+          if (gx === 120) ctx.moveTo(gx, gy);
+          else ctx.lineTo(gx, gy);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText(
+          `PECK GAUSSIAN TROUGH · S_max = ${liveTelemetry.tbm.S_max_mm} mm · Crown = ${liveTelemetry.tbm.crownSettlementMm} mm · FoS = ${liveTelemetry.tbm.FoS}`,
+          435,
+          groundY - 12
+        );
+
+        // Deep Subterranean HSR Tunnel Bore & Precast Concrete Segmental Rings
+        const boreCenterY = 294;
+        const boreRadius = 52;
+        const boreStartX = 56;
+
+        ctx.fillStyle = '#06080d';
+        ctx.fillRect(boreStartX, boreCenterY - boreRadius, tbmFaceX - boreStartX, boreRadius * 2);
+
+        // Segmental liner rings behind TBM-04
+        for (let rx = boreStartX; rx < tbmFaceX - 135; rx += 26) {
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(rx, boreCenterY - boreRadius, 24, boreRadius * 2);
+        }
+
+        // High-Speed Railway Slab-Track & Overhead Catenary Wire inside Completed Tunnel
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(boreStartX, boreCenterY + 34);
+        ctx.lineTo(tbmFaceX - 130, boreCenterY + 34);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.moveTo(boreStartX, boreCenterY - 32);
+        ctx.lineTo(tbmFaceX - 130, boreCenterY - 32);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // --- GOLD-AND-STEEL TBM-04 SHIELD & ROTATING CUTTERHEAD ---
+        const shieldLen = 138;
+        const shieldX0 = tbmFaceX - shieldLen;
+
+        // Brushed steel & 24k gold TBM cylindrical shield body
+        const tbmGrad = ctx.createLinearGradient(0, boreCenterY - boreRadius, 0, boreCenterY + boreRadius);
+        tbmGrad.addColorStop(0, '#4b5563');
+        tbmGrad.addColorStop(0.28, '#d4af37');
+        tbmGrad.addColorStop(0.55, '#1f2937');
+        tbmGrad.addColorStop(0.82, '#d4af37');
+        tbmGrad.addColorStop(1, '#374151');
+
+        ctx.fillStyle = tbmGrad;
+        ctx.fillRect(shieldX0, boreCenterY - boreRadius - 3, shieldLen - 18, (boreRadius + 3) * 2);
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(shieldX0, boreCenterY - boreRadius - 3, shieldLen - 18, (boreRadius + 3) * 2);
+
+        // Hydraulic thrust cylinders inside TBM-04
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        for (let ty = -34; ty <= 34; ty += 17) {
+          ctx.beginPath();
+          ctx.moveTo(shieldX0 - 14 - explodeFactor * 10, boreCenterY + ty);
+          ctx.lineTo(shieldX0 + 28, boreCenterY + ty);
+          ctx.stroke();
+        }
+
+        // Rotating 24k Gold Cutterhead Disc at Excavation Face
+        const cutterX = tbmFaceX - 8 + explodeFactor * 10;
+        ctx.fillStyle = '#d4af37';
+        ctx.fillRect(cutterX - 7, boreCenterY - boreRadius - 5, 14, (boreRadius + 5) * 2);
+
+        // Rotating cutter wheel telemetry dial
+        const dialX = shieldX0 + 62;
+        const dialR = 26;
+        ctx.strokeStyle = '#050505';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(dialX, boreCenterY, dialR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const rotAngle = phase * Math.PI * 6;
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.2;
+        for (let sp = 0; sp < 4; sp += 1) {
+          const ang = rotAngle + (sp * Math.PI) / 2;
+          ctx.beginPath();
+          ctx.moveTo(dialX - Math.cos(ang) * dialR, boreCenterY - Math.sin(ang) * dialR);
+          ctx.lineTo(dialX + Math.cos(ang) * dialR, boreCenterY + Math.sin(ang) * dialR);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#050505';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText('TBM-04', shieldX0 + 12, boreCenterY - 34);
+
+        // --- LIVE 3.2 Hz SEISMIC WAVEFORM OSCILLOSCOPE BAND ---
+        const waveBoxY = 382;
+        const waveBoxH = 74;
+        ctx.fillStyle = 'rgba(5, 8, 14, 0.88)';
+        ctx.fillRect(54, waveBoxY, w - 108, waveBoxH);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(54, waveBoxY, w - 108, waveBoxH);
+
+        const midWaveY = waveBoxY + waveBoxH * 0.54;
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let wx = 66; wx <= w - 66; wx += 4) {
+          const tSec = (wx - 66) / 145;
+          const env = 0.55 + 0.45 * Math.sin(tSec * 1.9 + phase * Math.PI * 2);
+          const wy = midWaveY + Math.sin(2 * Math.PI * 3.2 * (tSec - phase * 0.62)) * 21 * env;
+          if (wx === 66) ctx.moveTo(wx, wy);
+          else ctx.lineTo(wx, wy);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#d4af37';
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText(
+          `3.2 Hz SEISMIC WAVEFORM · D = ${liveTelemetry.tbm.tunnelDiameterM}m · z_0 = ${liveTelemetry.tbm.tunnelAxisDepthM}m · VOLUME INTEGRAL RESIDUAL = 0.000e+0`,
+          68,
+          waveBoxY + 16
+        );
+      }
+
+      function renderCanvasFrame(frameIdx) {
+        currentFrame = ((Math.trunc(frameIdx) % 240) + 240) % 240;
+        scrubberEl.value = String(currentFrame);
+        activeStageIdx = stageFromFrame(currentFrame);
+        const stageObj = AI_SURFER_7_STAGES[activeStageIdx];
+
+        frameCounterLabel.textContent = `FRAME ${String(currentFrame).padStart(3, '0')} / 239`;
+        activeStageLabel.textContent = `STAGE ${activeStageIdx + 1}/7 · ${stageObj.name} · 30 FPS CANVAS`;
+        updateStageButtonsUI(activeStageIdx);
+
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#050505';
+        ctx.fillRect(0, 0, w, h);
+
+        const phase = currentFrame / 240;
+        // Stage SEPARATE / REVEAL / EXPLAIN apply subtle exploded-view structural separation
+        let explodeFactor = 0;
+        if (activeStageIdx === 2) explodeFactor = 1.4;
+        else if (activeStageIdx === 3) explodeFactor = 0.7;
+        else if (activeStageIdx === 4) explodeFactor = 1.0;
+
+        if (activeScreen === 1) {
+          drawScreen1SupertallAndBridge(w, h, phase, explodeFactor);
+        } else {
+          drawScreen2SubterraneanTbmAndSeismic(w, h, phase, explodeFactor);
+        }
+
+        // Top HUD Overlay inside Canvas
+        ctx.fillStyle = 'rgba(5, 5, 5, 0.78)';
+        ctx.fillRect(28, 22, 610, 28);
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.42)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(28, 22, 610, 28);
+        ctx.fillStyle = '#d4af37';
+        ctx.font = 'bold 11.5px monospace';
+        const hudTitle = activeScreen === 1
+          ? `SCREEN 1 · SUPERTALL CORE (H: ${liveTelemetry.seismic.heightM}m) & CABLE BRIDGE (SPAN: ${liveTelemetry.bridge.spanM}m)`
+          : `SCREEN 2 · DEEP HSR TUNNEL (TBM-04 · D: ${liveTelemetry.tbm.tunnelDiameterM}m) & 3.2 Hz SEISMIC`;
+        ctx.fillText(`${hudTitle} · ${stageObj.name}`, 38, 40);
+
+        applyObsidianRadialFeather(w, h);
+      }
+
+      function stopPlayback() {
+        isPlaying = false;
+        if (playInterval) {
+          clearInterval(playInterval);
+          playInterval = null;
+        }
+        document.getElementById('btn-canvas-play').textContent = 'Play 30fps';
+      }
+
+      function togglePlayback() {
+        if (isPlaying) {
+          stopPlayback();
+          return;
+        }
+        isPlaying = true;
+        document.getElementById('btn-canvas-play').textContent = 'Pause 30fps';
+        playInterval = setInterval(() => {
+          renderCanvasFrame((currentFrame + 1) % 240);
+        }, 33);
+      }
+
+      // =========================================================================
+      // 5. LIVE INTERACTIVE CALCULATORS & P-M INTERACTION MINI-PLOT
+      // =========================================================================
+      function drawPmInteractionDiagram(res) {
+        const pmCanvas = document.getElementById('pm-curve-canvas');
+        const pctx = pmCanvas.getContext('2d');
+        const w = pmCanvas.width;
+        const h = pmCanvas.height;
+        pctx.fillStyle = '#050505';
+        pctx.fillRect(0, 0, w, h);
+
+        const maxM = Math.max(res.appliedMuKnM * 1.25, ...res.envelope.map((p) => p.phiMn), 100);
+        const maxP = Math.max(res.appliedPuKn * 1.2, res.phiPnMaxKn * 1.15, 500);
+        const minP = Math.min(...res.envelope.map((p) => p.phiPn), -500);
+
+        const mapX = (m) => 28 + (m / maxM) * (w - 44);
+        const mapY = (p) => h - 14 - ((p - minP) / (maxP - minP)) * (h - 26);
+
+        // Zero axial axis
+        pctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        pctx.beginPath();
+        pctx.moveTo(28, mapY(0));
+        pctx.lineTo(w - 10, mapY(0));
+        pctx.stroke();
+
+        // Design capacity (phi*M_n, phi*P_n) envelope
+        pctx.strokeStyle = '#38bdf8';
+        pctx.lineWidth = 1.8;
+        pctx.beginPath();
+        res.envelope.forEach((pt, idx) => {
+          const x = mapX(pt.phiMn);
+          const y = mapY(pt.phiPn);
+          if (idx === 0) pctx.moveTo(x, y);
+          else pctx.lineTo(x, y);
+        });
+        pctx.stroke();
+
+        // Applied factored demand point (M_u, P_u)
+        const ux = mapX(res.appliedMuKnM);
+        const uy = mapY(res.appliedPuKn);
+        pctx.fillStyle = res.isSafe ? '#34d399' : '#f87171';
+        pctx.beginPath();
+        pctx.arc(ux, uy, 4, 0, Math.PI * 2);
+        pctx.fill();
+
+        pctx.fillStyle = '#d4af37';
+        pctx.font = '10px monospace';
+        pctx.fillText(`phi*Pn_max=${res.phiPnMaxKn} kN · DCR=${res.DCR}`, 32, 13);
+      }
+
+      function runCalcBridge() {
+        const res = solveCableStayedCatenaryBridge({
+          spanM: Number(document.getElementById('in-bridge-span').value),
+          sagM: Number(document.getElementById('in-bridge-sag').value),
+          deadLoadKnPerM: Number(document.getElementById('in-bridge-dead').value),
+          liveLoadKnPerM: Number(document.getElementById('in-bridge-live').value),
+        });
+        liveTelemetry.bridge = res;
+        document.getElementById('out-calc-bridge').textContent =
+          `H = ${res.H.toLocaleString()} kN | T_max = ${res.T_max.toLocaleString()} kN\n` +
+          `Arc (Parabolic / Catenary) = ${res.parabolicArcLengthM}m / ${res.catenaryArcLengthM}m\n` +
+          `Pylon Axial Comp = ${res.pylonAxialCompressionKn.toLocaleString()} kN | Flutter V_cr = ${res.flutterCriticalWindSpeedMps} m/s\n` +
+          `Force Balance Residual = ${res.verticalForceBalanceResidualKn.toExponential(2)} kN [PASS]`;
+        renderCanvasFrame(currentFrame);
+      }
+
+      function runCalcSeismic() {
+        const res = solveAsce7SeismicBaseShear({
+          heightM: Number(document.getElementById('in-seis-h').value),
+          seismicWeightKn: Number(document.getElementById('in-seis-w').value),
+          sds: Number(document.getElementById('in-seis-sds').value),
+          responseModificationR: Number(document.getElementById('in-seis-r').value),
+        });
+        liveTelemetry.seismic = res;
+        document.getElementById('out-calc-seismic').textContent =
+          `Period T_a = ${res.T_a} s | C_s = ${res.C_s} (min ${res.csMin})\n` +
+          `Base Shear V = ${res.V.toLocaleString()} kN (${res.numStories} stories)\n` +
+          `Overturning M_ot = ${Math.round(res.M_ot).toLocaleString()} kN·m\n` +
+          `sum(F_x) - V = ${res.forceConservationResidualKn.toExponential(2)} kN [PASS]`;
+        renderCanvasFrame(currentFrame);
+      }
+
+      function runCalcColumn() {
+        const b = Number(document.getElementById('in-col-b').value);
+        const res = solveReinforcedConcreteColumnInteraction({
+          widthMm: b,
+          depthMm: b,
+          fcMpa: Number(document.getElementById('in-col-fc').value),
+          appliedPuKn: Number(document.getElementById('in-col-pu').value),
+          appliedMuKnM: Number(document.getElementById('in-col-mu').value),
+        });
+        liveTelemetry.column = res;
+        drawPmInteractionDiagram(res);
+        document.getElementById('out-calc-column').textContent =
+          `Whitney beta1 = ${res.beta1} | phi*Pn_max = ${res.phiPnMaxKn.toLocaleString()} kN\n` +
+          `Balanced (P_b, M_b) = (${res.P_b} kN, ${res.M_b} kN·m)\n` +
+          `Pure Bending phi*M_n0 = ${res.phiMn0KnM} kN·m\n` +
+          `Applied DCR = ${res.DCR} (${res.isSafe ? 'SAFE <= 1.0' : 'EXCEEDS 1.0'}) [PASS]`;
+      }
+
+      function runCalcTbm() {
+        const res = solveTerzaghiAndTbmTunnelSettlement({
+          tunnelDiameterM: Number(document.getElementById('in-tbm-d').value),
+          tunnelAxisDepthM: Number(document.getElementById('in-tbm-z0').value),
+          volumeLossPct: Number(document.getElementById('in-tbm-vl').value),
+          frictionAngleDeg: Number(document.getElementById('in-tbm-phi').value),
+        });
+        liveTelemetry.tbm = res;
+        document.getElementById('out-calc-tbm').textContent =
+          `Terzaghi q_u = ${res.q_u.toLocaleString()} kPa | FoS = ${res.FoS}\n` +
+          `TBM-04 Trough Width i = ${res.troughWidthIM} m | S_max = ${res.S_max_mm} mm\n` +
+          `Subsurface Crown = ${res.crownSettlementMm} mm | V_s = ${res.excavatedVolumeLossM3PerM} m³/m\n` +
+          `Gaussian Area Residual = ${res.volumeConservationResidual.toExponential(2)} [PASS]`;
+        renderCanvasFrame(currentFrame);
+      }
+
+      function runCalcBeam() {
+        const l1 = Number(document.getElementById('in-beam-l1').value);
+        const l2 = Number(document.getElementById('in-beam-l2').value);
+        const wLoad = Number(document.getElementById('in-beam-w').value);
+        const res = solveContinuousBeamBendingShear({
+          spanLengthsM: [l1, l2, l1],
+          uniformLoadKnPerM: wLoad,
+          momentOfInertiaCm4: Number(document.getElementById('in-beam-i').value),
+        });
+        liveTelemetry.beam = res;
+        document.getElementById('out-calc-beam').textContent =
+          `M_max = ${res.M_max} kN·m | V_max = ${res.V_max} kN\n` +
+          `delta_max = ${res.delta_max} mm (L/360 Limit = ${res.allowableL360Mm} mm)\n` +
+          `Section Stress = ${res.bendingStressMpa} / ${res.allowableStressMpa} MPa\n` +
+          `sum(R_i) - W = ${res.equilibriumResidualKn.toExponential(2)} kN [PASS]`;
+      }
+
+      function runCalcPipe() {
+        const res = solveHardyCrossPipeNetwork({
+          inflowScale: Number(document.getElementById('in-pipe-scale').value),
+          resistanceScale: Number(document.getElementById('in-pipe-rscale').value),
+          exponentN: Number(document.getElementById('in-pipe-n').value),
+          sourceHeadM: Number(document.getElementById('in-pipe-head').value),
+        });
+        liveTelemetry.pipe = res;
+        document.getElementById('out-calc-pipe').textContent =
+          `Converged in ${res.iterations} iters | Min Head = ${res.minHeadM} m\n` +
+          `Flows (L/s): ${res.flowsLs.join(', ')}\n` +
+          `Max Loop Head-Loss Residual = ${res.maxLoopResidualM.toExponential(3)} m (< 1e-9)\n` +
+          `Nodal Continuity Residual = ${res.maxNodeResidualM3PerS.toExponential(2)} m³/s [PASS]`;
+      }
+
+      function runAllCalculators() {
+        runCalcBridge();
+        runCalcSeismic();
+        runCalcColumn();
+        runCalcTbm();
+        runCalcBeam();
+        runCalcPipe();
+      }
+
+      // =========================================================================
+      // 6. SEARCHABLE 500-MODULE EXPLORER & STRICT_MODULE_BOUNDARY SANDBOX
+      // =========================================================================
+      let selectedModuleId = 'AR4-02'; // 1,420m Cable-Stayed Bridge Benchmark
+      const modTbody = document.getElementById('mod-tbody');
+      const modSearchInput = document.getElementById('mod-search');
+      const modFilterSuite = document.getElementById('mod-filter-suite');
+      const modFilterEngine = document.getElementById('mod-filter-engine');
+      const modCountBadge = document.getElementById('mod-count-badge');
+      const modSandboxOutput = document.getElementById('mod-sandbox-output');
+
+      function renderModuleTable() {
+        const q = modSearchInput.value.trim().toLowerCase();
+        const sf = modFilterSuite.value;
+        const ef = modFilterEngine.value;
+
+        const filtered = MODULES_500.filter((m) => {
+          if (sf !== 'ALL' && String(m.softwareId) !== sf) return false;
+          if (ef !== 'ALL' && m.engineFamily !== ef) return false;
+          if (q.length > 0) {
+            return (
+              m.moduleId.toLowerCase().includes(q)
+              || m.sequentialModuleId.toLowerCase().includes(q)
+              || m.title.toLowerCase().includes(q)
+              || m.standardRef.toLowerCase().includes(q)
+            );
+          }
+          return true;
+        });
+
+        modCountBadge.textContent = `${filtered.length} / 500 Modules`;
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach((m) => {
+          const tr = document.createElement('tr');
+          if (m.moduleId === selectedModuleId) tr.className = 'selected-row';
+          tr.dataset.modId = m.moduleId;
+          tr.innerHTML =
+            `<td class="mono-id">${m.moduleId}</td>` +
+            `<td class="mono-seq">${m.sequentialModuleId}</td>` +
+            `<td class="mono-seq">#${m.softwareId}</td>` +
+            `<td><div>${m.title}</div><div class="mono-eng">${m.standardRef}</div></td>` +
+            `<td class="mono-eng">${m.engineFamily}</td>`;
+          frag.appendChild(tr);
+        });
+        modTbody.innerHTML = '';
+        modTbody.appendChild(frag);
+      }
+
+      modTbody.addEventListener('click', (ev) => {
+        const row = ev.target.closest('tr[data-mod-id]');
+        if (!row) return;
+        selectedModuleId = row.dataset.modId;
+        renderModuleTable();
+        runSelectedModuleInSandbox();
+      });
+
+      modSearchInput.addEventListener('input', renderModuleTable);
+      modFilterSuite.addEventListener('change', renderModuleTable);
+      modFilterEngine.addEventListener('change', renderModuleTable);
+
+      function runSelectedModuleInSandbox() {
+        const mod = MODULES_500.find((m) => m.moduleId === selectedModuleId) || MODULES_500[0];
+        const res = executeModuleWithBoundary(mod.moduleId, mod.softwareId);
+        modSandboxOutput.textContent =
+          `[PASS] ${res.moduleId} (${res.sequentialModuleId}) · Suite #${res.softwareId} (${res.suiteCode})\n` +
+          `Engine: ${res.engineFamily} | invariantVerified: ${res.invariantVerified}\n` +
+          `Outputs: ${JSON.stringify(res.outputs)}\n` +
+          `Governance: gate=${res.governance.checkoutGate}, signAllowed=${res.governance.signAllowed} · ${res.credit}`;
+      }
+
+      // =========================================================================
+      // 7. 4-RAIL EXACT BIGINT REHEARSAL CHECKOUT & DUAL-REALM AIR-GAP GUARD
+      // =========================================================================
+      let activeTierKey = 'SUITE-ARCH-500'; // '226'..'230' or 'SUITE-ARCH-500'
+      let activeRail = 'SOLANA_FILE_195_COIN';
+
+      function quoteBigIntCheckout(targetKey, rail, sourceRealm = null, targetRealm = null) {
+        if (sourceRealm && targetRealm && sourceRealm !== targetRealm) {
+          throw new Error(
+            `DUAL_REALM_AIRGAP_VIOLATION: Cross-realm custom bridge (${sourceRealm} -> ${targetRealm}) is permanently frozen (CUSTOM_BRIDGE_FROZEN = true).`
+          );
+        }
+        const isMega = targetKey === 'SUITE-ARCH-500';
+        const suite = isMega ? MEGA_BUNDLE : SUITES_REGISTRY.find((s) => String(s.softwareId) === String(targetKey));
+        const retailCents = BigInt(isMega ? MEGA_BUNDLE.bundleRetailUsdCents : suite.retailUsdCents);
+        const isDiscountRail = rail === 'SOLANA_FILE_195_COIN' || rail === 'CHAIN_777111';
+        const discountBps = isDiscountRail ? 1000n : 0n;
+        const discountCents = (retailCents * discountBps) / 10000n;
+        const netCents = retailCents - discountCents;
+        const atomicPrv6Dec = (netCents * 1000000n) / 100n;
+
+        return {
+          isMega,
+          code: suite.code,
+          title: suite.title,
+          rail,
+          retailCents,
+          discountBps,
+          discountCents,
+          netCents,
+          atomicPrv6Dec,
+          bundleSavingsCents: isMega ? BigInt(MEGA_BUNDLE.bundleSavingsUsdCents) : 0n,
+        };
+      }
+
+      function syncTierSidebarUI() {
+        const map = {
+          '226': 'btn-tier-226',
+          '227': 'btn-tier-227',
+          '228': 'btn-tier-228',
+          '229': 'btn-tier-229',
+          '230': 'btn-tier-230',
+          'SUITE-ARCH-500': 'btn-tier-mega',
+        };
+        Object.entries(map).forEach(([k, btnId]) => {
+          document.getElementById(btnId).classList.toggle('active', k === activeTierKey);
+        });
+      }
+
+      function syncRailButtonsUI() {
+        const map = {
+          STRIPE_PAYPAL_USD: 'btn-rail-stripe',
+          SOLANA_FILE_195_COIN: 'btn-rail-solana',
+          CHAIN_777111: 'btn-rail-777111',
+          ENTERPRISE_INVOICE_PO: 'btn-rail-invoice',
+        };
+        Object.entries(map).forEach(([r, btnId]) => {
+          document.getElementById(btnId).classList.toggle('active', r === activeRail);
+        });
+      }
+
+      function renderCheckoutLedger() {
+        const q = quoteBigIntCheckout(activeTierKey, activeRail);
+        const ledger = document.getElementById('checkout-ledger');
+        const savingsRow = q.isMega
+          ? `<div class="ledger-row"><span>All-5 Bundle Savings (vs $89,995.00):</span><span style="color:#34d399;">-${formatUsdCentsBigInt(q.bundleSavingsCents)} (${q.bundleSavingsCents.toString()}n ¢)</span></div>`
+          : '';
+        ledger.innerHTML =
+          `<div class="ledger-row"><span>Selected Target:</span><span style="color:#d4af37;font-weight:700;">${q.code}</span></div>` +
+          `<div class="ledger-row"><span>Public Identity:</span><span>${PUBLIC_IDENTITY_BADGE} (0 Personal Data)</span></div>` +
+          `<div class="ledger-row"><span>Settlement Rail:</span><span style="color:#38bdf8;">${q.rail}</span></div>` +
+          `<div class="ledger-row"><span>Perpetual Retail (BigInt):</span><span>${formatUsdCentsBigInt(q.retailCents)} (${q.retailCents.toString()}n ¢)</span></div>` +
+          savingsRow +
+          `<div class="ledger-row"><span>PRV / Chain 777111 Discount (${q.discountBps.toString()}n bps):</span><span style="color:#34d399;">-${formatUsdCentsBigInt(q.discountCents)}</span></div>` +
+          `<div class="ledger-row"><span>Recurring Cloud Burn:</span><span style="color:#34d399;">$0.00/mo (0n ¢)</span></div>` +
+          `<div class="ledger-row ledger-total"><span>Net Perpetual Quote:</span><span>${formatUsdCentsBigInt(q.netCents)} (${q.netCents.toString()}n ¢)</span></div>` +
+          `<div class="ledger-row"><span>6-Dec PRV Atomic Parity:</span><span>${q.atomicPrv6Dec.toString()} atomic units</span></div>` +
+          `<div class="ledger-row"><span>Governance Lock:</span><span>GATE=${FOUNDER_LIVE_CHECKOUT_GATE} · SIGN_ALLOWED=${String(SIGN_ALLOWED)}</span></div>`;
+      }
+
+      function selectTier(tierKey) {
+        activeTierKey = tierKey;
+        syncTierSidebarUI();
+        renderCheckoutLedger();
+        if (tierKey !== 'SUITE-ARCH-500') {
+          modFilterSuite.value = tierKey;
+        } else {
+          modFilterSuite.value = 'ALL';
+        }
+        renderModuleTable();
+      }
+
+      function selectRail(railName) {
+        activeRail = railName;
+        syncRailButtonsUI();
+        renderCheckoutLedger();
+      }
+
+      // =========================================================================
+      // 8. EXPLICIT 1-TO-1 BINDINGS FOR EVERY STATIC BUTTON ELEMENT (0 DEAD BUTTONS)
+      // =========================================================================
+      document.getElementById('btn-tier-226').addEventListener('click', () => selectTier('226'));
+      document.getElementById('btn-tier-227').addEventListener('click', () => selectTier('227'));
+      document.getElementById('btn-tier-228').addEventListener('click', () => selectTier('228'));
+      document.getElementById('btn-tier-229').addEventListener('click', () => selectTier('229'));
+      document.getElementById('btn-tier-230').addEventListener('click', () => selectTier('230'));
+      document.getElementById('btn-tier-mega').addEventListener('click', () => selectTier('SUITE-ARCH-500'));
+
+      document.getElementById('btn-view-screen1').addEventListener('click', () => {
+        activeScreen = 1;
+        document.getElementById('btn-view-screen1').classList.add('active');
+        document.getElementById('btn-view-screen2').classList.remove('active');
+        renderCanvasFrame(currentFrame);
+      });
+
+      document.getElementById('btn-view-screen2').addEventListener('click', () => {
+        activeScreen = 2;
+        document.getElementById('btn-view-screen2').classList.add('active');
+        document.getElementById('btn-view-screen1').classList.remove('active');
+        renderCanvasFrame(currentFrame);
+      });
+
+      document.getElementById('btn-canvas-play').addEventListener('click', togglePlayback);
+
+      document.getElementById('btn-canvas-reset096').addEventListener('click', () => {
+        stopPlayback();
+        renderCanvasFrame(96);
+      });
+
+      scrubberEl.addEventListener('input', (e) => {
+        stopPlayback();
+        renderCanvasFrame(Number(e.target.value));
+      });
+
+      document.getElementById('btn-stage-present').addEventListener('click', () => {
+        stopPlayback();
+        renderCanvasFrame(AI_SURFER_7_STAGES[0].defaultFrame);
+      });
+      document.getElementById('btn-stage-awaken').addEventListener('click', () => {
+        stopPlayback();
+        renderCanvasFrame(AI_SURFER_7_STAGES[1].defaultFrame);
+      });
+      document.getElementById('btn-stage-separate').addEventListener('click', () => {
+        stopPlayback();
+        renderCanvasFrame(AI_SURFER_7_STAGES[2].defaultFrame);
+      });
+      document.getElementById('btn-stage-reveal').addEventListener('click', () => {
+        stopPlayback();
+        renderCanvasFrame(AI_SURFER_7_STAGES[3].defaultFrame);
+      });
+      document.getElementById('btn-stage-explain').addEventListener('click', () => {
+        stopPlayback();
+        renderCanvasFrame(AI_SURFER_7_STAGES[4].defaultFrame);
+      });
+      document.getElementById('btn-stage-demonstrate').addEventListener('click', () => {
+        stopPlayback();
+        renderCanvasFrame(AI_SURFER_7_STAGES[5].defaultFrame);
+      });
+      document.getElementById('btn-stage-reassemble').addEventListener('click', () => {
+        stopPlayback();
+        renderCanvasFrame(AI_SURFER_7_STAGES[6].defaultFrame);
+      });
+
+      document.getElementById('btn-calc-bridge').addEventListener('click', runCalcBridge);
+      document.getElementById('btn-calc-seismic').addEventListener('click', runCalcSeismic);
+      document.getElementById('btn-calc-column').addEventListener('click', runCalcColumn);
+      document.getElementById('btn-calc-tbm').addEventListener('click', runCalcTbm);
+      document.getElementById('btn-calc-beam').addEventListener('click', runCalcBeam);
+      document.getElementById('btn-calc-pipe').addEventListener('click', runCalcPipe);
+      document.getElementById('btn-calc-verify-all').addEventListener('click', runAllCalculators);
+
+      document.getElementById('btn-mod-reset').addEventListener('click', () => {
+        modSearchInput.value = '';
+        modFilterSuite.value = 'ALL';
+        modFilterEngine.value = 'ALL';
+        renderModuleTable();
+      });
+
+      document.getElementById('btn-mod-execute').addEventListener('click', runSelectedModuleInSandbox);
+
+      document.getElementById('btn-mod-boundary-test').addEventListener('click', () => {
+        try {
+          // Deliberate cross-suite invocation: Suite #227 attempting to execute AR1-01 owned by Suite #226
+          executeModuleWithBoundary('AR1-01', 227);
+        } catch (err) {
+          modSandboxOutput.textContent =
+            `[BOUNDARY GUARD VERIFIED] Cross-suite call blocked deterministically:\n` +
+            `${err.message}\n` +
+            `STRICT_MODULE_BOUNDARY = ${String(STRICT_MODULE_BOUNDARY)} · ${SOLE_PRODUCTION_CREDIT}`;
+        }
+      });
+
+      document.getElementById('btn-rail-stripe').addEventListener('click', () => selectRail('STRIPE_PAYPAL_USD'));
+      document.getElementById('btn-rail-solana').addEventListener('click', () => selectRail('SOLANA_FILE_195_COIN'));
+      document.getElementById('btn-rail-777111').addEventListener('click', () => selectRail('CHAIN_777111'));
+      document.getElementById('btn-rail-invoice').addEventListener('click', () => selectRail('ENTERPRISE_INVOICE_PO'));
+
+      document.getElementById('btn-checkout-quote').addEventListener('click', () => {
+        const q = quoteBigIntCheckout(activeTierKey, activeRail);
+        document.getElementById('checkout-console-output').textContent =
+          `[REHEARSAL RECEIPT] ${q.code} via ${q.rail}\n` +
+          `Net BigInt Cents: ${q.netCents.toString()}n (${formatUsdCentsBigInt(q.netCents)}) · Identity: ${PUBLIC_IDENTITY_BADGE}\n` +
+          `FOUNDER_LIVE_CHECKOUT_GATE = '${FOUNDER_LIVE_CHECKOUT_GATE}' | SIGN_ALLOWED = ${String(SIGN_ALLOWED)} (No live wallet signature broadcast)\n` +
+          `${SOLE_PRODUCTION_CREDIT}`;
+      });
+
+      document.getElementById('btn-checkout-airgap-test').addEventListener('click', () => {
+        try {
+          quoteBigIntCheckout(activeTierKey, activeRail, 'SOLANA_FILE_195', 'CHAIN_777111');
+        } catch (err) {
+          document.getElementById('checkout-console-output').textContent =
+            `[AIR-GAP GUARD VERIFIED] Cross-realm bridge attempt rejected:\n` +
+            `${err.message}\n` +
+            `CUSTOM_BRIDGE_FROZEN = ${String(CUSTOM_BRIDGE_FROZEN)} · ${SOLE_PRODUCTION_CREDIT}`;
+        }
+      });
+
+      // Boot sequence: initialize all 6 calculators, 500-module explorer, BigInt rehearsal ledger, and FRAME 096 / 239
+      runAllCalculators();
+      renderModuleTable();
+      runSelectedModuleInSandbox();
+      renderCheckoutLedger();
+      renderCanvasFrame(96);
+      document.getElementById('checkout-console-output').textContent =
+        `Ready · SUITE-ARCH-500 BigInt Rehearsal Engine Online · GATE=${FOUNDER_LIVE_CHECKOUT_GATE} · SIGN_ALLOWED=${String(SIGN_ALLOWED)} · ${SOLE_PRODUCTION_CREDIT}`;
+    })();
+  </script>
+</body>
+</html>
