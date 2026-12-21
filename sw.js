@@ -2107,7 +2107,7 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "scope": "shell",
     "expectedType": "json",
     "bytes": 3533,
-    "sha256": "7241ec2d7d7042710dc200ec17aa4d82b4206eed6251998548dba4f72be41777"
+    "sha256": "14831d517c913b62771da416ab4c06e627d6a68021310579d2560d641547539b"
   },
   "/src/suites/spatial-empire/index.mjs": {
     "required": true,
