@@ -160,12 +160,12 @@ const FAMILY_SPECS = {
     primaryBtnLabel: 'Run ML-KEM/ML-DSA NTT + Surface-Code Threshold + Dilution Cryo',
     secondaryBtnLabel: 'Run Tensor-Network Contraction Optimizer + QUBO/Ising Solver',
     params: [
-      ['param-a', 'Rotated Surface-Code Distance d', '15'],
+      ['param-a', 'Rotated Surface-Code Distance d', '19'],
       ['param-b', 'Physical Gate Error Rate p', '0.001'],
       ['param-c', 'Cryostat Active Qubit Count', '256'],
       ['param-d', 'ML-KEM Ring Modulus q', '3329'],
     ],
-    defaults: { a: 15, b: 0.001, c: 256, d: 3329 },
+    defaults: { a: 19, b: 0.001, c: 256, d: 3329 },
   },
   AGRI_WATER: {
     laneImportPath: '../lanes/lane16_agri_water_500/index.mjs',
