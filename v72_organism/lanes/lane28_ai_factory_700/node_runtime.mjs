@@ -13,6 +13,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { CONSTITUTIONAL_LOCKS } from '../../constitution/constitutional_locks.mjs';
+import { inspectFile298CitizenComputerHealth } from '../../tools/file298_computer_bridge/index.mjs';
+import { getLazyMediaAdaptersRegistry } from '../../tools/lazy_media_bridges/index.mjs';
 import * as Lane28 from './index.mjs';
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -1077,6 +1079,9 @@ export function buildAndSaveSelfAtlas(bus = null, repoRoot = DEFAULT_REPO_ROOT, 
     autoDeployToLive: false,
   }));
 
+  const citizenComputerFile298 = inspectFile298CitizenComputerHealth(root);
+  const lazyOptionalMitMediaBridges = getLazyMediaAdaptersRegistry();
+
   const atlasPayload = {
     schema: 'PROVADIA_V72_SELF_ATLAS_WHOLE_BRAIN_V1',
     version: '72.0.0',
@@ -1099,6 +1104,16 @@ export function buildAndSaveSelfAtlas(bus = null, repoRoot = DEFAULT_REPO_ROOT, 
       sandboxGeneratedJobsCount: sandboxJobs.length,
     },
     constitutionalLocks: CONSTITUTIONAL_LOCKS,
+    citizenComputerFile298,
+    lazyOptionalMitMediaBridges,
+    additiveUpgradeTools: {
+      reaSoftwareMcp: 'v72_organism/tools/rea_software_mcp/index.mjs',
+      videoUiWatcher: 'v72_organism/tools/video_ui_watcher/index.mjs',
+      sovereignScrapeGraph: 'v72_organism/tools/sovereign_scrapegraph/index.mjs',
+      rufloDeltas: 'v72_organism/tools/ruflo_deltas/index.mjs',
+      file298ComputerBridge: 'v72_organism/tools/file298_computer_bridge/index.mjs',
+      lazyMediaBridges: 'v72_organism/tools/lazy_media_bridges/index.mjs',
+    },
     diskHeadroom,
     hdcStatus,
     ggufModels,

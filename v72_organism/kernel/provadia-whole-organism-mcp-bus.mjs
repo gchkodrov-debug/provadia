@@ -44,6 +44,12 @@ import * as VisionDock from '../vision/index.mjs';
 import * as VoiceDock from '../voice/index.mjs';
 import * as RlvrDock from '../rlvr/index.mjs';
 import * as AgentHarnessDock from '../agent_harness/index.mjs';
+import * as ReaSoftwareMcp from '../tools/rea_software_mcp/index.mjs';
+import * as VideoUiWatcher from '../tools/video_ui_watcher/index.mjs';
+import * as SovereignScrapeGraph from '../tools/sovereign_scrapegraph/index.mjs';
+import * as RufloDeltas from '../tools/ruflo_deltas/index.mjs';
+import * as File298ComputerBridge from '../tools/file298_computer_bridge/index.mjs';
+import * as LazyMediaBridges from '../tools/lazy_media_bridges/index.mjs';
 import * as Core51 from '../lanes/core_51_engines/core_51_engines_registry_and_solvers.mjs';
 import * as Section11Dist from '../distribution/index.mjs';
 
@@ -271,6 +277,16 @@ export class ProvadiaWholeOrganismMcpBus {
       vaultVideoSkinsTotal: 247 + this.expansionSuites.length,
       megaBundlesMounted: this.expansionMegaBundles.map((b) => b.bundleCode),
       multiBrainCouncil: VisionDock.MULTI_BRAIN_COUNCIL_REGISTRY,
+      citizenComputerFile298: File298ComputerBridge.FILE_298_STANDALONE_ARCHIVE_MANIFEST,
+      lazyOptionalMitMediaBridges: Object.keys(LazyMediaBridges.LAZY_MEDIA_ADAPTER_MANIFESTS),
+      additiveUpgradeToolsMounted: [
+        'rea_software_mcp',
+        'video_ui_watcher',
+        'sovereign_scrapegraph',
+        'ruflo_deltas',
+        'file298_computer_bridge',
+        'lazy_media_bridges',
+      ],
       sandboxToolsRegistered: this.sandboxToolRegistry.size,
       section11Platforms: Section11Dist.PLATFORM_IDS.length,
       w19CatalogSkus: Section11Dist.W19_TOTAL_SKUS,
@@ -609,6 +625,12 @@ export class ProvadiaWholeOrganismMcpBus {
       ...Lane27.listMcpTools().map((t) => ({ ...t, laneId: 27 })),
       ...Lane28.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
       ...Lane29.listMcpTools().map((t) => ({ ...t, laneId: 29 })),
+      ...ReaSoftwareMcp.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
+      ...VideoUiWatcher.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
+      ...SovereignScrapeGraph.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
+      ...RufloDeltas.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
+      ...File298ComputerBridge.listMcpTools().map((t) => ({ ...t, laneId: 3, softwareId: 298 })),
+      ...LazyMediaBridges.listMcpTools().map((t) => ({ ...t, laneId: 1 })),
     ];
 
     const suiteTools = this.expansionSuites.map((sw) => ({
@@ -791,6 +813,34 @@ export class ProvadiaWholeOrganismMcpBus {
       return VisionDock.routeMultiBrainCouncil(args);
     }
 
+    // Additive Upgrades 1/5 .. 5/5 Sovereign Tool Bridges
+    if (name.startsWith('rea.')) {
+      if (name === 'rea.inspect_bundle') return ReaSoftwareMcp.inspectStaticJsAndElectronBundle(args);
+      if (name === 'rea.inspect_binary_headers') {
+        const safePath = ReaSoftwareMcp.assertSandboxedLocalInspectionPath(args.filePath);
+        return ReaSoftwareMcp.inspectBinaryHeaderMetadata(safePath, args);
+      }
+      return ReaSoftwareMcp.callMcpTool(name, args);
+    }
+    if (name.startsWith('video_watcher.')) {
+      return VideoUiWatcher.callMcpTool(name, args);
+    }
+    if (name.startsWith('scrapegraph.')) {
+      return SovereignScrapeGraph.callMcpTool(name, args);
+    }
+    if (name.startsWith('ruflo_delta.')) {
+      return RufloDeltas.callMcpTool(name, args);
+    }
+    if (name.startsWith('computer298.')) {
+      if (name === 'computer298.health_and_feather_audit') {
+        return File298ComputerBridge.inspectFile298CitizenComputerHealth(this.repoRoot);
+      }
+      return File298ComputerBridge.callMcpTool(name, { ...args, repoRoot: this.repoRoot });
+    }
+    if (name.startsWith('lazy_media.')) {
+      return LazyMediaBridges.callMcpTool(name, args);
+    }
+
     if (this.sandboxToolRegistry.has(name)) {
       const sbTool = this.sandboxToolRegistry.get(name);
       if (sbTool.handler) {
@@ -959,6 +1009,12 @@ export {
   VoiceDock,
   RlvrDock,
   AgentHarnessDock,
+  ReaSoftwareMcp,
+  VideoUiWatcher,
+  SovereignScrapeGraph,
+  RufloDeltas,
+  File298ComputerBridge,
+  LazyMediaBridges,
   Core51,
   Section11Dist,
 };

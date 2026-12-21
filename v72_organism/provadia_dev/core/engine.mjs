@@ -20,6 +20,10 @@ import { fileURLToPath } from 'node:url';
 import * as AgentHarnessDock from '../../agent_harness/index.mjs';
 import { ProvadiaWholeOrganismMcpBus, Lane28, Lane28Runtime } from '../../kernel/provadia-whole-organism-mcp-bus.mjs';
 import {
+  DEFAULT_REASONING_BANK_DB_PATH,
+  RufloReasoningBank,
+} from '../../tools/ruflo_deltas/reasoning_bank.mjs';
+import {
   getActiveModelState,
   recordProvadiaDevRlvrAndCorpusTuple,
   routeTaskThroughZeroCostBrains,
@@ -153,10 +157,19 @@ export function planProvadiaDevTask(instruction, options = {}) {
     throw new Error('PROVADIA_DEV_EMPTY_INSTRUCTION: Provide a plain-English task instruction');
   }
 
-  // (a) Query Self-Atlas & 10,016-bit HDC Cortex (< 1 ms)
+  // (a) Query Self-Atlas, 10,016-bit HDC Cortex (< 1 ms), and RuFlo ReasoningBank top-k repair hints
   const hdcRecall = bus.recallVerifiedSolutions(cleanInstruction, 6);
   const hdcAssoc = bus.connectome.associativeQuery(cleanInstruction, 8);
   const modelState = getActiveModelState(repoRoot);
+  let reasoningBankHints = [];
+  if (fs.existsSync(DEFAULT_REASONING_BANK_DB_PATH)) {
+    const rb = new RufloReasoningBank(DEFAULT_REASONING_BANK_DB_PATH);
+    try {
+      reasoningBankHints = rb.retrieveTopKHints(cleanInstruction, 3);
+    } finally {
+      rb.close();
+    }
+  }
 
   // Detect explicit target path or showroom ID from instruction/options
   const suiteMatch =
@@ -284,6 +297,7 @@ export function planProvadiaDevTask(instruction, options = {}) {
         similarity: r.similarity,
       })),
     },
+    reasoningBankHints,
     activeBrain: {
       presetId: modelState.activePrimaryBrain.presetId,
       label: modelState.activePrimaryBrain.label,
@@ -1531,6 +1545,75 @@ export function formatHumanReadableJobSummary(manifest) {
     '================================================================================',
   ];
   return lines.join('\n');
+}
+
+/**
+ * Upgrade 2/5 Hook: Trigger or Plan an Isolated Sandbox Repair Branch in `provadia-dev`
+ * directly from a failed `video_ui_watcher` UI-defect report (`autoDeployToLive: false`).
+ */
+export async function triggerProvadiaDevRepairFromVideoReport(
+  defectReportOrPath,
+  {
+    dryRunPlanOnly = false,
+    jobId = null,
+    repoRoot = DEFAULT_REPO_ROOT,
+  } = {}
+) {
+  const root = path.resolve(repoRoot);
+  const report =
+    typeof defectReportOrPath === 'string'
+      ? JSON.parse(fs.readFileSync(path.resolve(root, defectReportOrPath), 'utf8'))
+      : defectReportOrPath;
+
+  if (!report || typeof report !== 'object') {
+    throw new Error('VIDEO_WATCHER_REPAIR_INVALID_REPORT: Expected defect report object or JSON path');
+  }
+  if (report.cleanUiPass === true || Number(report.totalDefectsCount || 0) === 0) {
+    return {
+      ok: true,
+      repairTriggered: false,
+      reason: 'ZERO_UI_DEFECTS_IN_VIDEO_REPORT',
+      verdict: report.verdict || 'PASS_ZERO_UI_DEFECTS',
+      autoDeployToLive: false,
+    };
+  }
+
+  const targetRelPath = report.targetRelPath || 'v72_organism/showrooms/suite_328.html';
+  const instruction =
+    report.provadiaDevRepairPrompt ||
+    `Modify a copy of showroom ${targetRelPath} card inside an isolated sandbox to fix ${report.totalDefectsCount} video_ui_watcher UI defects`;
+
+  if (dryRunPlanOnly) {
+    const plan = planProvadiaDevTask(instruction, { repoRoot: root, targetRelPath });
+    return {
+      ok: true,
+      repairTriggered: false,
+      dryRunPlanOnly: true,
+      targetRelPath,
+      instruction,
+      defectsCount: report.totalDefectsCount,
+      plan,
+      autoDeployToLive: false,
+    };
+  }
+
+  const resolvedJobId = jobId || `video_repair_${Date.now()}`;
+  const manifest = await runProvadiaDevTask(instruction, {
+    repoRoot: root,
+    jobId: resolvedJobId,
+    targetRelPath,
+  });
+
+  return {
+    ok: Boolean(manifest?.approvalCard?.verification?.overallPass),
+    repairTriggered: true,
+    jobId: manifest.jobId,
+    sandboxBranch: manifest.worktree.branchName,
+    approvalState: manifest.approvalState,
+    approveCommand: manifest.approvalCard.approveCommand,
+    rfc6962MerkleRootHex: manifest.rfc6962MerkleReceipt.merkleRootSha256,
+    autoDeployToLive: false,
+  };
 }
 
 export { switchActiveBrainModel, Lane28Runtime };

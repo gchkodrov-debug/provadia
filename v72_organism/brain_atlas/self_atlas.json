@@ -3,20 +3,20 @@
   "version": "72.0.0",
   "credit": "A PROVADIA Production.",
   "publicIdentityBadge": "Citizen Passport",
-  "snapshotSha256": "0e1a5fa3f756e25b7e57758b5bcea7065dc5057f7c7ca86689e7f7990ee77f7c",
-  "merkleRootHex": "5442a2a661a2f0059787906b2bbaee7a7eeba7268b448392d32f1d2216f29d83",
+  "snapshotSha256": "245d72eee4d9a1d7270e482e2b0b935f28da2eae063cb338bc314b53046125c1",
+  "merkleRootHex": "5c9df35a56f6f3716c47c4f78c910b6c2dee774733d8b189300efad526133608",
   "counts": {
     "mountedLanes": 29,
     "totalLanes": 29,
     "totalSoftwares": 332,
     "totalModules": 18376,
     "totalDeterministicModules": 18376,
-    "namedAndSuiteMcpTools": 341,
+    "namedAndSuiteMcpTools": 358,
     "callableModuleMcpTools": 18376,
-    "totalCallableMcpSurface": 18717,
+    "totalCallableMcpSurface": 18734,
     "stagedShowroomHtmlFiles": 191,
     "localGgufModels": 2,
-    "hdcEntityCount": 30299,
+    "hdcEntityCount": 30357,
     "sandboxGeneratedJobsCount": 1
   },
   "constitutionalLocks": {
@@ -48,22 +48,129 @@
     "licenseFirewall": "APACHE-2.0_MIT_ONLY",
     "liveProductionZeroTouch": true
   },
+  "citizenComputerFile298": {
+    "ok": true,
+    "route": "/computer/",
+    "standaloneArchive": {
+      "archiveName": "PROVADIA_FILE_298_COMPUTER_IN_WEBSITE_v23_0_0_rc1_STANDALONE.zip",
+      "driveFileId": "18dV6BOSCUWAMpfhsXjrWDuHU4wMPQnff",
+      "driveUrl": "https://drive.google.com/file/d/18dV6BOSCUWAMpfhsXjrWDuHU4wMPQnff/view",
+      "archiveBytes": 993583,
+      "version": "23.0.0-rc1",
+      "publicRoute": "/computer/",
+      "vmEngine": "v86-wasm-bsd2",
+      "vmNetworkNicEnabled": false,
+      "monthlyServerComputeUsd": "0.00"
+    },
+    "routeHealth": {
+      "computerVersion": "v23.0.0-rc1",
+      "vmEngine": "v86-wasm-bsd2",
+      "vmNetworkNicEnabled": false,
+      "sandboxWallIntact": true,
+      "requiredOfflinePathsCount": 35,
+      "coreAssetsVerifiedCount": 13,
+      "coreAssetsExpectedCount": 13,
+      "indexHtmlSha256": "dcbd105fc56271566dd96372b17e73e415843c27b618bfd67ba404837a2229a9",
+      "vmEngineSha256": "38f0588dc09c00d473d03b29b87b3915abfd12866ad6dd8760d70efcac4f2c77",
+      "solnikDrawerSha256": "82c13420e9c609b9787f33379500df9b48f84416c2d495f80c8c3484abf69f4a"
+    },
+    "featherAndLightBootCheck": {
+      "defaultBootTier": "FEATHER",
+      "heavyWhisper75MbInRequiredPaths": false,
+      "featherHeavyModelDownloadBytes": 0,
+      "featherZeroBytesVerified": true,
+      "lightTierMode": "ON_DEMAND_INDEXEDDB_CONSENT_ONLY"
+    },
+    "sovereignLocalModelHook": {
+      "advisoryOnlyOutsideVmWall": true,
+      "vmTerminalCommandExecutionAllowed": false,
+      "localEndpoint": "http://127.0.0.1:4680",
+      "activeBrainPreset": "tier2-pro-moe-council",
+      "offlineFallbackEngine": "answerSolnikDrawerOffline (topic-specific deterministic)",
+      "monthlyBurnUsd": "0.00"
+    }
+  },
+  "lazyOptionalMitMediaBridges": {
+    "ok": true,
+    "lazyLoadedOnly": true,
+    "totalForcedDownloadBytes": 0,
+    "monthlyBurnUsd": "0.00",
+    "adapters": {
+      "hyperframes": {
+        "adapterId": "provadia.media.hyperframes.mit",
+        "upstreamProject": "HyperFrames",
+        "license": "MIT",
+        "lazyLoaded": true,
+        "forcedDownloadBytes": 0,
+        "autoDownloadEnabled": false,
+        "paidApisAllowed": false,
+        "monthlyBurnUsd": "0.00",
+        "pairedProvadiaEngine": "EVOLUTION #8 ugc_engine + Dallas Clounch 240-Frame 30fps #050505 WebP Canvas",
+        "capabilities": [
+          "deterministic_html5_canvas_frame_pack_manifest",
+          "240_frame_30fps_7stage_choreography_timing",
+          "radial_obsidian_050505_alpha_feather_compositing"
+        ]
+      },
+      "moneyprinter_turbo": {
+        "adapterId": "provadia.media.moneyprinter_turbo.mit",
+        "upstreamProject": "MoneyPrinterTurbo",
+        "license": "MIT",
+        "lazyLoaded": true,
+        "forcedDownloadBytes": 0,
+        "autoDownloadEnabled": false,
+        "paidApisAllowed": false,
+        "monthlyBurnUsd": "0.00",
+        "pairedProvadiaEngine": "EVOLUTION #8 ugc_engine + Local Piper TTS + Local Vault MP4 Skins + /usr/bin/ffmpeg",
+        "capabilities": [
+          "local_only_shortform_16x9_and_9x16_scene_manifest",
+          "offline_piper_tts_narration_cue_sheet",
+          "srt_caption_timecode_alignment_zero_paid_apis"
+        ]
+      },
+      "opencut": {
+        "adapterId": "provadia.media.opencut.mit",
+        "upstreamProject": "OpenCut",
+        "license": "MIT",
+        "lazyLoaded": true,
+        "forcedDownloadBytes": 0,
+        "autoDownloadEnabled": false,
+        "paidApisAllowed": false,
+        "monthlyBurnUsd": "0.00",
+        "pairedProvadiaEngine": "EVOLUTION #8 ugc_engine + Non-Destructive Browser/FFmpeg EDL Timeline Compiler",
+        "capabilities": [
+          "non_destructive_multitrack_edl_json",
+          "frame_exact_rational_timebase_conservation",
+          "royalty_free_spatial_stem_track_binding"
+        ]
+      }
+    },
+    "credit": "A PROVADIA Production."
+  },
+  "additiveUpgradeTools": {
+    "reaSoftwareMcp": "v72_organism/tools/rea_software_mcp/index.mjs",
+    "videoUiWatcher": "v72_organism/tools/video_ui_watcher/index.mjs",
+    "sovereignScrapeGraph": "v72_organism/tools/sovereign_scrapegraph/index.mjs",
+    "rufloDeltas": "v72_organism/tools/ruflo_deltas/index.mjs",
+    "file298ComputerBridge": "v72_organism/tools/file298_computer_bridge/index.mjs",
+    "lazyMediaBridges": "v72_organism/tools/lazy_media_bridges/index.mjs"
+  },
   "diskHeadroom": {
     "bsize": 4096,
     "totalBytes": "415381426176",
-    "freeBytes": "392281243648",
-    "availableBytes": "392264466432",
+    "freeBytes": "392215449600",
+    "availableBytes": "392198672384",
     "totalGib": 386.854,
-    "freeGib": 365.34,
-    "availableGib": 365.325
+    "freeGib": 365.279,
+    "availableGib": 365.263
   },
   "hdcStatus": {
     "hdcDimensions": 10016,
     "source": "JOURNAL_AND_ORGANISM_INDEX",
-    "entityCount": 30299,
-    "verifiedEpisodesCount": 11591,
-    "journalSha256": "09e90e218610c1c9f3bca5cd12307ebc2818b9d54eca0c70b7790b3e1429bad1",
-    "merkleRootHex": "bf4f300bf2ea2e2a6456b804fa6ae7a05ed661773145abc62955fed394b444ba"
+    "entityCount": 30357,
+    "verifiedEpisodesCount": 11649,
+    "journalSha256": "88dac05132aeb03b25f1e56deb32c63276e8a63103d9d4d7d27a708fb948e4b1",
+    "merkleRootHex": "5b090ffff67c4187a56d4aa61a3e23980b174416aad702dff4c256e7b3916cf7"
   },
   "ggufModels": [
     {
@@ -5432,6 +5539,35 @@
       }
     },
     {
+      "name": "computer298.advisory_local_model_hook",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 3,
+      "softwareId": 298,
+      "description": "Query the File 298 (/computer/) sovereign local-model advisory hook ($0.00/mo, strictly outside the Linux VM Sandbox Wall).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ]
+      }
+    },
+    {
+      "name": "computer298.health_and_feather_audit",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 3,
+      "softwareId": 298,
+      "description": "Inspect File 298 (/computer/) v23.0.0-rc1 route health, 35/35 offline paths, 0 B FEATHER boot check & standalone zip provenance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
       "name": "council.routeMultiBrain",
       "kind": "NAMED_MCP_TOOL",
       "laneId": 28,
@@ -9009,6 +9145,71 @@
       }
     },
     {
+      "name": "lazy_media.compile_hyperframes_manifest",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 1,
+      "softwareId": null,
+      "description": "Compile a deterministic MIT HyperFrames 240-frame 30fps #050505 canvas storyboard manifest.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "totalFrames": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "lazy_media.compile_moneyprinter_local_manifest",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 1,
+      "softwareId": null,
+      "description": "Compile a 100% local MIT MoneyPrinterTurbo scene + offline Piper TTS + FFmpeg manifest (0 paid APIs).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "aspectRatio": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "lazy_media.compile_opencut_edl",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 1,
+      "softwareId": null,
+      "description": "Compile a non-destructive MIT OpenCut multi-track EDL JSON timeline manifest.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timelineId": {
+            "type": "string"
+          },
+          "fps": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "lazy_media.list_optional_mit_bridges",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 1,
+      "softwareId": null,
+      "description": "List lazy-loaded optional MIT media adapter manifests (HyperFrames, MoneyPrinterTurbo, OpenCut — 0 forced downloads, $0.00/mo).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
       "name": "organism.execute_module",
       "kind": "CORE_ORGANISM_BUS_TOOL",
       "laneId": null,
@@ -9056,6 +9257,196 @@
       "description": "Sub-millisecond 10,016-bit continual-learning HDC cortex associative recall.",
       "inputSchema": {
         "type": "object"
+      }
+    },
+    {
+      "name": "rea.build_agent_env",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Build and SHA-256/RFC-6962-seal a defensive AgentEnv JSON evidence bundle.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bundleId": {
+            "type": "string"
+          },
+          "jsBundleInputs": {
+            "type": "array"
+          },
+          "binaryInputs": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "name": "rea.inspect_binary_headers",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Read-only defensive metadata inspection of local ELF, PE32/PE32+, .NET CLR (BSJB), or WASM headers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filePath": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "rea.inspect_bundle",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Read-only static AST/import/route/Electron-IPC inspection of a sandboxed JS/HTML bundle.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filePath": {
+            "type": "string"
+          },
+          "sourceText": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "rea.trace_chromium_sandbox",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Read-only headless Chromium DOM, network & API endpoint trace on a local sandboxed loopback target.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "localHtmlPath": {
+            "type": "string"
+          },
+          "loopbackUrl": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "ruflo_delta.resolve_quorum_crdt_merge",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Deterministically resolve parallel multi-agent branch edits via Quorum Vote + LWW-Element-Set CRDT with MetaGate >= 95 and Founder Ed25519 gate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agentProposals": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "agentProposals"
+        ]
+      }
+    },
+    {
+      "name": "ruflo_delta.retrieve_topk_hints",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Retrieve top-k recurring verified repair hints from RuFlo ReasoningBank for PROVADIA-DEV.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "topK": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "ruflo_delta.store_reasoning_trajectory",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Store a verified task-repair trajectory in SQLite WAL ReasoningBank behind RuFlo A_MEMPOISON_PLANFLIP_FIREWALL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "errorSignature": {
+            "type": "string"
+          },
+          "rootCause": {
+            "type": "string"
+          },
+          "repairStrategy": {
+            "type": "string"
+          },
+          "verifiedPass": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "errorSignature",
+          "repairStrategy",
+          "verifiedPass"
+        ]
+      }
+    },
+    {
+      "name": "scrapegraph.extract_and_index_fts5",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Extract strict JSON-Schema structured data from HTML/local URL via sovereign local brain and index into SQLite WAL FTS5 BM25.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "htmlOrLocalUrl": {
+            "type": "string"
+          },
+          "plainEnglishPrompt": {
+            "type": "string"
+          },
+          "jsonSchema": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "htmlOrLocalUrl",
+          "plainEnglishPrompt",
+          "jsonSchema"
+        ]
+      }
+    },
+    {
+      "name": "scrapegraph.search_research_fts5",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Query EVOLUTION #11 stage_research.mjs SQLite FTS5 BM25 index with SHA-256 provenance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ]
       }
     },
     {
@@ -10166,6 +10557,45 @@
       "description": "Execute Flagship Suite #332 (Planetary Automotive Cabin Phase Alignment, Wave-Field Synthesis (WFS), Array Steering & RFC-6962 Stem Orchestrator ($10B–$50B+ Tier)) deterministic multi-engine solver & 4-rail BigInt REHEARSAL quoter.",
       "inputSchema": {
         "type": "object"
+      }
+    },
+    {
+      "name": "video_watcher.capture_and_watch_showroom",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Record a 3-frame Headless Chromium showroom video + DOM layout trace and emit JSON/Markdown UI defect report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "showroomRelPath": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "video_watcher.watch",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": null,
+      "description": "Extract adaptive keyframes from a local .mp4/.webm recording and run Gemma 4 + pixel/DOM UI defect QA (/watch).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "videoPath": {
+            "type": "string"
+          },
+          "targetRelPath": {
+            "type": "string"
+          },
+          "targetFrames": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "videoPath"
+        ]
       }
     }
   ],
