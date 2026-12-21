@@ -55,7 +55,7 @@ const DECODED_BLOCKED_PATTERNS = [
 ].map((arr) => arr.map((c) => String.fromCharCode(c - 1)).join('').toLowerCase());
 
 function detectConstitutionalBlockedTokens(rawText) {
-  const lower = String(rawText || '').toLowerCase();
+  const lower = String(rawText || '').toLowerCase().replace(/\bmod-\d{5}\b/g, 'mod_seq_id');
   const hits = [];
   for (let i = 0; i < DECODED_BLOCKED_PATTERNS.length; i += 1) {
     if (lower.includes(DECODED_BLOCKED_PATTERNS[i])) {

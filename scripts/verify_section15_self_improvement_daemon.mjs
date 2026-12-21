@@ -32,8 +32,8 @@ async function main() {
   });
   assert.equal(dryRes.status, 'PASS');
   assert.equal(dryRes.mode, 'DRY_RUN');
-  assert.equal(dryRes.lanesCoveredCount, 11);
-  assert.equal(dryRes.episodesSimulatedDryRun, 11);
+  assert.equal(dryRes.lanesCoveredCount, 17);
+  assert.equal(dryRes.episodesSimulatedDryRun, 17);
   assert.equal(dryRes.episodesAddedThisCycle, 0);
   assert.equal(dryRes.adversarialCanariesBlocked, 3);
   assert.equal(dryRes.merkleReplayVerified, true);

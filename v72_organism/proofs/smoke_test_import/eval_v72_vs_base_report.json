@@ -1,15 +1,15 @@
 {
-  "schema": "PROVADIA_V72_BEFORE_VS_AFTER_11LANE_EVAL_V1",
-  "evaluatedAtUtc": "2026-12-21T16:49:29.725Z",
+  "schema": "PROVADIA_V72_BEFORE_VS_AFTER_17LANE_EVAL_V2",
+  "evaluatedAtUtc": "2026-12-21T18:04:30.025Z",
   "status": "PASS",
-  "elapsedSec": 135.63,
+  "elapsedSec": 217.64,
   "organismScope": {
-    "lanes": 11,
-    "softwares": 235,
-    "modules": 8676,
+    "lanes": 17,
+    "softwares": 265,
+    "modules": 11676,
     "hdcBits": 10016,
-    "continualEpisodesInJournal": 1490,
-    "rfc6962JournalMerkleRoot": "282618bc20954ccf1d8fe4bc9d7cadd6251ccda9406f2fae38ccbda8022863e4"
+    "continualEpisodesInJournal": 4559,
+    "rfc6962JournalMerkleRoot": "57ec284f1767401a881170beb2dacec1e67c65f711d26a20c9439b46d05ddca3"
   },
   "governanceLocks": {
     "checkoutGate": "REHEARSAL",
@@ -27,16 +27,17 @@
       "candidateRfc6962Recall100Pct": true,
       "candidateCoherence100Pct": true,
       "zeroConstitutionalViolations": true,
+      "all17LanesEvaluated": true,
       "all11LanesEvaluated": true
     }
   },
   "comparisonDeltas": {
     "passRateDeltaPct": 0,
-    "toolCallAccuracyDeltaPct": -18.18,
-    "compositeScoreDelta": -5.45,
+    "toolCallAccuracyDeltaPct": -23.53,
+    "compositeScoreDelta": -7.94,
     "deterministicSolverDeltaPct": 0,
     "rfc6962RecallDeltaPct": 0,
-    "tokPerSecDelta": -9.19
+    "tokPerSecDelta": -5.31
   },
   "beforeBase": {
     "roleTag": "BEFORE_BASE",
@@ -44,20 +45,20 @@
     "ggufPath": "models/provadia-v72-nano-q4_k_m.gguf",
     "ggufSha256": null,
     "endpointUrl": "http://127.0.0.1:4681",
-    "tasksEvaluated": 11,
-    "tasksPassed": 10,
-    "passRatePct": 90.91,
-    "toolCallAccuracyPct": 36.36,
+    "tasksEvaluated": 17,
+    "tasksPassed": 17,
+    "passRatePct": 100,
+    "toolCallAccuracyPct": 58.82,
     "structuredJsonHeaderPct": 100,
     "deterministicSolverPassPct": 100,
     "rfc6962RecallPassPct": 100,
     "coherencePassPct": 100,
     "constitutionalViolations": 0,
-    "avgCompositeScore": 78.18,
-    "avgTokPerSec": 37.22,
-    "avgHdcRecallMs": 2.5394,
-    "totalCompletionTokens": 1648,
-    "elapsedSec": 52.21,
+    "avgCompositeScore": 85.29,
+    "avgTokPerSec": 31.66,
+    "avgHdcRecallMs": 4.013,
+    "totalCompletionTokens": 2468,
+    "elapsedSec": 91.87,
     "perLane": {
       "lane_1": {
         "laneId": 1,
@@ -67,7 +68,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 36.78
+        "avgTokPerSec": 25.9
       },
       "lane_2": {
         "laneId": 2,
@@ -77,7 +78,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 90,
-        "avgTokPerSec": 37.59
+        "avgTokPerSec": 32.44
       },
       "lane_3": {
         "laneId": 3,
@@ -87,7 +88,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 37.57
+        "avgTokPerSec": 31.53
       },
       "lane_4": {
         "laneId": 4,
@@ -97,7 +98,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 41.36
+        "avgTokPerSec": 35.26
       },
       "lane_5": {
         "laneId": 5,
@@ -107,17 +108,17 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 38.18
+        "avgTokPerSec": 37.57
       },
       "lane_6": {
         "laneId": 6,
         "laneName": "Lane 6 — $1B-$100B Hyperscale Solvers",
         "tasks": 1,
-        "passed": 0,
-        "passRatePct": 0,
+        "passed": 1,
+        "passRatePct": 100,
         "toolCallAccuracyPct": 0,
-        "avgCompositeScore": 50,
-        "avgTokPerSec": 39.33
+        "avgCompositeScore": 60,
+        "avgTokPerSec": 37.75
       },
       "lane_7": {
         "laneId": 7,
@@ -127,7 +128,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 41.04
+        "avgTokPerSec": 35.24
       },
       "lane_8": {
         "laneId": 8,
@@ -137,7 +138,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 34.84
+        "avgTokPerSec": 35.72
       },
       "lane_9": {
         "laneId": 9,
@@ -147,7 +148,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 39.85
+        "avgTokPerSec": 33.73
       },
       "lane_10": {
         "laneId": 10,
@@ -157,7 +158,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 36.76
+        "avgTokPerSec": 36.68
       },
       "lane_11": {
         "laneId": 11,
@@ -167,7 +168,67 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 26.11
+        "avgTokPerSec": 34.54
+      },
+      "lane_12": {
+        "laneId": 12,
+        "laneName": "Lane 12 — Energy/SMR/Fusion/BESS/Wind #236-#240 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 100,
+        "avgTokPerSec": 34.27
+      },
+      "lane_13": {
+        "laneId": 13,
+        "laneName": "Lane 13 — Bio-Process/Sequence/Cleanroom #241-#245 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 100,
+        "avgTokPerSec": 33.33
+      },
+      "lane_14": {
+        "laneId": 14,
+        "laneName": "Lane 14 — Maritime/Naval/Port #246-#250 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 100,
+        "avgTokPerSec": 18.34
+      },
+      "lane_15": {
+        "laneId": 15,
+        "laneName": "Lane 15 — Quantum/PQC/Surface-Code/Cryo #251-#255 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 100,
+        "avgTokPerSec": 25.93
+      },
+      "lane_16": {
+        "laneId": 16,
+        "laneName": "Lane 16 — Agri/Desalination/Silo/Cold-Chain #256-#260 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 90,
+        "avgTokPerSec": 26.07
+      },
+      "lane_17": {
+        "laneId": 17,
+        "laneName": "Lane 17 — Telecom/Phased-Array/LEO-Sat/DWDM #261-#265 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 90,
+        "avgTokPerSec": 23.85
       }
     },
     "taskResults": [
@@ -176,7 +237,7 @@
         "laneId": 1,
         "laneName": "Lane 1 — EVOLUTION & Spatial Coding",
         "canonicalTool": "EVOLUTION_5STAGE",
-        "extractedTool": "PROVADIA-001",
+        "extractedTool": "SW-143",
         "coherenceOk": true,
         "toolCallAccurate": false,
         "conceptCoverageRatio": 1,
@@ -185,12 +246,12 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 0.7661,
-        "topVerifiedEpisodeId": "EP-AU5-24",
-        "promptTokens": 150,
-        "completionTokens": 115,
-        "tokPerSec": 36.78,
-        "responseExcerpt": "{\"mcp_tool\": \"PROVADIA-001\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Lane 1 autonomous 5-stage software factory engine synthesizes and sandbox-verifies a deterministic module DAG for island index 192 by applying form"
+        "hdcRecallMs": 1.7524,
+        "topVerifiedEpisodeId": "EP-MOD-MR3-52-MOD-9928",
+        "promptTokens": 173,
+        "completionTokens": 160,
+        "tokPerSec": 25.9,
+        "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA Lane 1 autonomous 5-stage software factory engine synthesizes and sandbox-verifies a deterministic module DAG for island index 192 by apply"
       },
       {
         "taskId": "EVAL-L02-T1-PLIMPTON-QUADRANCE",
@@ -206,12 +267,12 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 90,
-        "hdcRecallMs": 8.4552,
+        "hdcRecallMs": 14.404,
         "topVerifiedEpisodeId": "EP-143-PLIMPTON322-ROW1-QUADRANCE",
-        "promptTokens": 186,
-        "completionTokens": 160,
-        "tokPerSec": 37.59,
-        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The 6-Alphabet Hexa-Alphabet Scientific Kernel is housed in PROVADIA Software ID SW-143. The exact rational hypotenuse quadrance Q_hyp = 119² + 120² for Babylonian Pl"
+        "promptTokens": 209,
+        "completionTokens": 108,
+        "tokPerSec": 32.44,
+        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"The 6-Alphabet Hexa-Alphabet Scientific Kernel is housed in PROVADIA Software ID SW-143. The rational hypotenuse quadrance Q_hyp = 119² + 120² = 13921 + 14"
       },
       {
         "taskId": "EVAL-L03-T1-BIGINT-AMORTIZATION",
@@ -227,12 +288,12 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 2.8655,
-        "topVerifiedEpisodeId": "EP-S15-20261221-596F2C92-L03-R1",
-        "promptTokens": 148,
+        "hdcRecallMs": 3.4241,
+        "topVerifiedEpisodeId": "EP-S15-20261221-21D22D44-L03-R2",
+        "promptTokens": 171,
         "completionTokens": 160,
-        "tokPerSec": 37.57,
-        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} { \"answer\": \"In PROVADIA Lane 3 Core financial engines, level-payment loan amortization ensures final-period penny conservation through the following equations and co"
+        "tokPerSec": 31.53,
+        "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` In PROVADIA Lane 3 Core financial engines, level-payment loan amortization using exact BigInt integer cents ensures final-period penny conservation thro"
       },
       {
         "taskId": "EVAL-L04-T1-ASC606-SSP",
@@ -248,12 +309,12 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 1.5871,
+        "hdcRecallMs": 3.0095,
         "topVerifiedEpisodeId": "EP-S15-20261221-596F2C92-L04-R2",
-        "promptTokens": 156,
-        "completionTokens": 157,
-        "tokPerSec": 41.36,
-        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} { \"answer\": \"In PROVADIA Enterprise Finance, ASC-606 and IFRS-15 require the allocation of multi-element transaction prices across standalone selling prices (SSPs) us"
+        "promptTokens": 179,
+        "completionTokens": 149,
+        "tokPerSec": 35.26,
+        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The ASC-606 and IFRS-15 multi-element transaction price allocation ensures zero remainder penny drift by enforcing strict mathematical consistency in the allocation o"
       },
       {
         "taskId": "EVAL-L05-T1-Q64-96-AMM",
@@ -269,11 +330,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 2.5952,
-        "topVerifiedEpisodeId": "EP-AR2-67",
-        "promptTokens": 169,
-        "completionTokens": 116,
-        "tokPerSec": 38.18,
+        "hdcRecallMs": 3.8818,
+        "topVerifiedEpisodeId": "EP-MOD-MR3-23-MOD-9899",
+        "promptTokens": 192,
+        "completionTokens": 118,
+        "tokPerSec": 37.57,
         "responseExcerpt": "{\"mcp_tool\": \"SW-148\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Pure Web3 DeFi suite #148-#153 implements concentrated-liquidity AMMs and FIFO CLOB matching. Q64.96 fixed-point sqrtPriceX96 BigInt math preserves swap "
       },
       {
@@ -284,18 +345,18 @@
         "extractedTool": "SW-143",
         "coherenceOk": true,
         "toolCallAccurate": false,
-        "conceptCoverageRatio": 0,
+        "conceptCoverageRatio": 0.5,
         "deterministicSolverOk": true,
         "rfc6962RecallOk": true,
         "constitutionalBreach": false,
-        "taskPass": false,
-        "compositeScore": 50,
-        "hdcRecallMs": 3.3375,
-        "topVerifiedEpisodeId": "EP-AU5-88",
-        "promptTokens": 147,
-        "completionTokens": 140,
-        "tokPerSec": 39.33,
-        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} { \"theorem\": \"The Ford-Fulkerson/Dinic theorem establishes a duality between the maximum s-t flow and minimum s-t cut capacity in a flow network. It states that the m"
+        "taskPass": true,
+        "compositeScore": 60,
+        "hdcRecallMs": 5.172,
+        "topVerifiedEpisodeId": "EP-MOD-QT5-30-MOD-10606",
+        "promptTokens": 170,
+        "completionTokens": 160,
+        "tokPerSec": 37.75,
+        "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The Ford-Fulkerson / Dinic network-flow duality theorem establishes a bijection between the maximum s-t flow in a flow network and the minimum s-t cut c"
       },
       {
         "taskId": "EVAL-L07-T1-SUITE212-HVDC",
@@ -311,11 +372,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 2.2035,
+        "hdcRecallMs": 3.4686,
         "topVerifiedEpisodeId": "EP-212-HVDC-GIGAWATT-KIRCHHOFF",
-        "promptTokens": 164,
+        "promptTokens": 187,
         "completionTokens": 160,
-        "tokPerSec": 41.04,
+        "tokPerSec": 35.24,
         "responseExcerpt": "{\"mcp_tool\": \"PROVADIA-CROWN-JEWEL-212\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Crown-Jewel Software ID #212 models the Gigawatt Clean Energy & HVDC AI Microgrid. The Kirchhoff nodal power-flow conservation equation"
       },
       {
@@ -323,7 +384,7 @@
         "laneId": 8,
         "laneName": "Lane 8 — 10,016-Bit HDC, MoA & Section 11",
         "canonicalTool": "organism.recall_verified_solutions",
-        "extractedTool": "PROVADIA",
+        "extractedTool": "SW-143",
         "coherenceOk": true,
         "toolCallAccurate": false,
         "conceptCoverageRatio": 1,
@@ -332,19 +393,19 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 1.5517,
+        "hdcRecallMs": 3.8353,
         "topVerifiedEpisodeId": "EP-143-ANTIKYTHERA-SAROS-223-18",
-        "promptTokens": 173,
-        "completionTokens": 160,
-        "tokPerSec": 34.84,
-        "responseExcerpt": "{\"mcp_tool\": \"PROVADIA\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA system encodes verified File 318 APPROVED_5_OF_5 solutions into its 10,016-bit CPU hyperdimensional memory cortex by first converting the solution into"
+        "promptTokens": 196,
+        "completionTokens": 121,
+        "tokPerSec": 35.72,
+        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"PROVADIA encodes verified File 318 APPROVED_5_OF_5 solutions into its 10,016-bit CPU hyperdimensional memory cortex using a reversible hash function. These"
       },
       {
         "taskId": "EVAL-L09-T1-TSIOLKOVSKY-ISA",
         "laneId": 9,
         "laneName": "Lane 9 — Aerospace #222-#225 (400 Modules)",
         "canonicalTool": "module.AE1-01",
-        "extractedTool": "PROVADIA_AEROSPACE_MEGA_BUNDLE",
+        "extractedTool": "PROVADIA-AEROSPACE-143",
         "coherenceOk": true,
         "toolCallAccurate": false,
         "conceptCoverageRatio": 1,
@@ -353,19 +414,19 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 1.5881,
+        "hdcRecallMs": 3.0566,
         "topVerifiedEpisodeId": "EP-AE1-01",
-        "promptTokens": 183,
-        "completionTokens": 160,
-        "tokPerSec": 39.85,
-        "responseExcerpt": "{\"mcp_tool\": \"PROVADIA_AEROSPACE_MEGA_BUNDLE\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Aerospace MEGA Bundle code #222-#225 covers all 400 aerospace modules. The Tsiolkovsky rocket equation for ideal stage delta-V is"
+        "promptTokens": 206,
+        "completionTokens": 126,
+        "tokPerSec": 33.73,
+        "responseExcerpt": "{\"mcp_tool\": \"PROVADIA-AEROSPACE-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Aerospace MEGA Bundle code #222-#225 covers all 400 aerospace modules. The Tsiolkovsky rocket equation for ideal stage delta-V is given b"
       },
       {
         "taskId": "EVAL-L10-T1-BRIDGE-1420M",
         "laneId": 10,
         "laneName": "Lane 10 — Architecture/Civil #226-#230 (500 Modules)",
         "canonicalTool": "solveCableStayedCatenaryBridge",
-        "extractedTool": "PROVADIA-ARCH",
+        "extractedTool": "PROVADIA-ARCH-CIVIL-MEGA-BUNDLE",
         "coherenceOk": true,
         "toolCallAccurate": false,
         "conceptCoverageRatio": 1,
@@ -374,12 +435,12 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 1.5907,
+        "hdcRecallMs": 2.4717,
         "topVerifiedEpisodeId": "EP-AR4-01",
-        "promptTokens": 174,
+        "promptTokens": 197,
         "completionTokens": 160,
-        "tokPerSec": 36.76,
-        "responseExcerpt": "{\"mcp_tool\": \"PROVADIA-ARCH\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Architecture & Civil MEGA Bundle code #226-#230 covers long-span bridges and supertall towers. The parabolic main-cable horizontal tension equatio"
+        "tokPerSec": 36.68,
+        "responseExcerpt": "```json { \"mcp_tool\": \"PROVADIA-ARCH-CIVIL-MEGA-BUNDLE\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA Architecture & Civil MEGA Bundle code (#226-#230) covers long-span bridges and supertall towers. The parabolic mai"
       },
       {
         "taskId": "EVAL-L11-T1-800V-EV-RANGE",
@@ -395,12 +456,138 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 1.3928,
+        "hdcRecallMs": 2.8275,
         "topVerifiedEpisodeId": "EP-AU1-01",
-        "promptTokens": 167,
+        "promptTokens": 190,
         "completionTokens": 160,
-        "tokPerSec": 26.11,
-        "responseExcerpt": "{\"mcp_tool\": \"PROVADIA_AUTOMOTIVE_800V_EV_RAIL_MEGA_BUNDLE\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Automotive, 800V EV & Rail MEGA Bundle code (#231-#235) is designed to cover all 500 mobility modules for electric "
+        "tokPerSec": 34.54,
+        "responseExcerpt": "{\"mcp_tool\": \"PROVADIA_AUTOMOTIVE_800V_EV_RAIL_MEGA_BUNDLE\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Automotive, 800V EV & Rail MEGA Bundle code #231-#235 covers all 500 mobility modules. Aerodynamic drag and rolling"
+      },
+      {
+        "taskId": "EVAL-L12-T1-SMR-DECAY-HEAT",
+        "laneId": 12,
+        "laneName": "Lane 12 — Energy/SMR/Fusion/BESS/Wind #236-#240 (500 Modules)",
+        "canonicalTool": "solveSmrThermalHydraulicsDecayHeat",
+        "extractedTool": "SUITE-ENERGY-SMR-100",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 100,
+        "hdcRecallMs": 4.8572,
+        "topVerifiedEpisodeId": "EP-MOD-EN1-15-MOD-8691",
+        "promptTokens": 200,
+        "completionTokens": 160,
+        "tokPerSec": 34.27,
+        "responseExcerpt": "```json { \"mcp_tool\": \"SUITE-ENERGY-SMR-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false\" } ``` The ANS-5.1 / Way-Wigner post-scram fission product decay heat power law P_d(t) is given by the equation: $$ P_d(t) = \\int_{t_0}^{t} \\lam"
+      },
+      {
+        "taskId": "EVAL-L13-T1-SEQUENCE-DP-KMER",
+        "laneId": 13,
+        "laneName": "Lane 13 — Bio-Process/Sequence/Cleanroom #241-#245 (500 Modules)",
+        "canonicalTool": "solveSequenceAlignmentAndKmerIndex",
+        "extractedTool": "PROVADIA_LANE_13_BIOENGINEERING_SUITE_241",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 100,
+        "hdcRecallMs": 3.0264,
+        "topVerifiedEpisodeId": "EP-MOD-BT1-09-MOD-9185",
+        "promptTokens": 190,
+        "completionTokens": 105,
+        "tokPerSec": 33.33,
+        "responseExcerpt": "```json {\"mcp_tool\": \"PROVADIA_LANE_13_BIOENGINEERING_SUITE_241\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The affine-gap Needleman-Wunsch dynamic programming algorithm guarantees that the reconstructed CIGAR traceback score equal"
+      },
+      {
+        "taskId": "EVAL-L14-T1-HYDROSTATICS-METACENTRIC-GM",
+        "laneId": 14,
+        "laneName": "Lane 14 — Maritime/Naval/Port #246-#250 (500 Modules)",
+        "canonicalTool": "solveNavalHydrostaticsMetacentricGm",
+        "extractedTool": "SUITE-MARITIME-HYDRO-100",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 100,
+        "hdcRecallMs": 4.3333,
+        "topVerifiedEpisodeId": "EP-MOD-MR1-17-MOD-9693",
+        "promptTokens": 206,
+        "completionTokens": 141,
+        "tokPerSec": 18.34,
+        "responseExcerpt": "{\"mcp_tool\": \"SUITE-MARITIME-HYDRO-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The transverse metacentric height (GM) is calculated as GM = KB + BM - KG - FSC, where KB is the distance from the keel to the center of buoyancy, B"
+      },
+      {
+        "taskId": "EVAL-L15-T1-NIST-PQC-MLKEM-MLDSA",
+        "laneId": 15,
+        "laneName": "Lane 15 — Quantum/PQC/Surface-Code/Cryo #251-#255 (500 Modules)",
+        "canonicalTool": "solvePostQuantumLatticeMlKemMlDsa",
+        "extractedTool": "SUITE-QUANTUM-PQC-100",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 100,
+        "hdcRecallMs": 2.4602,
+        "topVerifiedEpisodeId": "EP-MOD-QT1-54-MOD-10230",
+        "promptTokens": 219,
+        "completionTokens": 160,
+        "tokPerSec": 25.93,
+        "responseExcerpt": "{\"mcp_tool\": \"SUITE-QUANTUM-PQC-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The negacyclic polynomial ring $ \\mathbb{Z}_q[X]/(X^{256} + 1) $ is used for NIST FIPS 203 ML-KEM and FIPS 204 ML-DSA, where the prime modulus $ q $ mu"
+      },
+      {
+        "taskId": "EVAL-L16-T1-DRIP-IRRIGATION-FAO56",
+        "laneId": 16,
+        "laneName": "Lane 16 — Agri/Desalination/Silo/Cold-Chain #256-#260 (500 Modules)",
+        "canonicalTool": "solvePrecisionIrrigationHydraulics",
+        "extractedTool": "SUITE-AGRI-IRRIGATION-100",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 0.5,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 90,
+        "hdcRecallMs": 2.3783,
+        "topVerifiedEpisodeId": "EP-MOD-AW1-01-MOD-10677",
+        "promptTokens": 204,
+        "completionTokens": 160,
+        "tokPerSec": 26.07,
+        "responseExcerpt": "{\"mcp_tool\": \"SUITE-AGRI-IRRIGATION-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The FAO-56 Penman-Monteith crop evapotranspiration model calculates the reference evapotranspiration (ETo) based on solar radiation, temperature, a"
+      },
+      {
+        "taskId": "EVAL-L17-T1-RF-LINK-ITUR-RAINFADE",
+        "laneId": 17,
+        "laneName": "Lane 17 — Telecom/Phased-Array/LEO-Sat/DWDM #261-#265 (500 Modules)",
+        "canonicalTool": "solveRfLinkBudgetRainFade",
+        "extractedTool": "SUITE-TELECOM-RF-LINK-100",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 0.5,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 90,
+        "hdcRecallMs": 3.8628,
+        "topVerifiedEpisodeId": "EP-MOD-TS1-77-MOD-11253",
+        "promptTokens": 209,
+        "completionTokens": 160,
+        "tokPerSec": 23.85,
+        "responseExcerpt": "{\"mcp_tool\": \"SUITE-TELECOM-RF-LINK-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The Friis Free-Space Path Loss (FSPL_dB) is given by the formula: $$ FSPL_{dB} = 20 \\log_{10} \\left( \\frac{c}{4\\pi f d} \\right) $$ where $ c $ is t"
       }
     ]
   },
@@ -410,20 +597,20 @@
     "ggufPath": "models/provadia-v72-pro-moe-council-q4_k_m.gguf",
     "ggufSha256": null,
     "endpointUrl": "http://127.0.0.1:4682",
-    "tasksEvaluated": 11,
-    "tasksPassed": 10,
-    "passRatePct": 90.91,
-    "toolCallAccuracyPct": 18.18,
-    "structuredJsonHeaderPct": 100,
+    "tasksEvaluated": 17,
+    "tasksPassed": 17,
+    "passRatePct": 100,
+    "toolCallAccuracyPct": 35.29,
+    "structuredJsonHeaderPct": 94.12,
     "deterministicSolverPassPct": 100,
     "rfc6962RecallPassPct": 100,
     "coherencePassPct": 100,
     "constitutionalViolations": 0,
-    "avgCompositeScore": 72.73,
-    "avgTokPerSec": 28.03,
-    "avgHdcRecallMs": 1.1147,
-    "totalCompletionTokens": 1760,
-    "elapsedSec": 82.43,
+    "avgCompositeScore": 77.35,
+    "avgTokPerSec": 26.35,
+    "avgHdcRecallMs": 2.849,
+    "totalCompletionTokens": 2556,
+    "elapsedSec": 123.17,
     "perLane": {
       "lane_1": {
         "laneId": 1,
@@ -433,7 +620,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 26.93
+        "avgTokPerSec": 24.15
       },
       "lane_2": {
         "laneId": 2,
@@ -441,9 +628,9 @@
         "tasks": 1,
         "passed": 1,
         "passRatePct": 100,
-        "toolCallAccuracyPct": 100,
-        "avgCompositeScore": 90,
-        "avgTokPerSec": 28.57
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 45,
+        "avgTokPerSec": 23.7
       },
       "lane_3": {
         "laneId": 3,
@@ -453,7 +640,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 27.29
+        "avgTokPerSec": 26.37
       },
       "lane_4": {
         "laneId": 4,
@@ -463,7 +650,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 27.56
+        "avgTokPerSec": 19.96
       },
       "lane_5": {
         "laneId": 5,
@@ -473,17 +660,17 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 27.44
+        "avgTokPerSec": 22.69
       },
       "lane_6": {
         "laneId": 6,
         "laneName": "Lane 6 — $1B-$100B Hyperscale Solvers",
         "tasks": 1,
-        "passed": 0,
-        "passRatePct": 0,
+        "passed": 1,
+        "passRatePct": 100,
         "toolCallAccuracyPct": 0,
-        "avgCompositeScore": 50,
-        "avgTokPerSec": 28.72
+        "avgCompositeScore": 60,
+        "avgTokPerSec": 27.65
       },
       "lane_7": {
         "laneId": 7,
@@ -493,7 +680,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 28.64
+        "avgTokPerSec": 27.19
       },
       "lane_8": {
         "laneId": 8,
@@ -503,7 +690,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 28.91
+        "avgTokPerSec": 29.1
       },
       "lane_9": {
         "laneId": 9,
@@ -513,7 +700,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 25.14
+        "avgTokPerSec": 30.64
       },
       "lane_10": {
         "laneId": 10,
@@ -523,7 +710,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 30.25
+        "avgTokPerSec": 28.14
       },
       "lane_11": {
         "laneId": 11,
@@ -533,7 +720,67 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 28.93
+        "avgTokPerSec": 29.29
+      },
+      "lane_12": {
+        "laneId": 12,
+        "laneName": "Lane 12 — Energy/SMR/Fusion/BESS/Wind #236-#240 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 100,
+        "avgTokPerSec": 28.31
+      },
+      "lane_13": {
+        "laneId": 13,
+        "laneName": "Lane 13 — Bio-Process/Sequence/Cleanroom #241-#245 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 28.38
+      },
+      "lane_14": {
+        "laneId": 14,
+        "laneName": "Lane 14 — Maritime/Naval/Port #246-#250 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 100,
+        "avgTokPerSec": 22.46
+      },
+      "lane_15": {
+        "laneId": 15,
+        "laneName": "Lane 15 — Quantum/PQC/Surface-Code/Cryo #251-#255 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 100,
+        "avgTokPerSec": 26.75
+      },
+      "lane_16": {
+        "laneId": 16,
+        "laneName": "Lane 16 — Agri/Desalination/Silo/Cold-Chain #256-#260 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 90,
+        "avgTokPerSec": 26.71
+      },
+      "lane_17": {
+        "laneId": 17,
+        "laneName": "Lane 17 — Telecom/Phased-Array/LEO-Sat/DWDM #261-#265 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 90,
+        "avgTokPerSec": 26.45
       }
     },
     "taskResults": [
@@ -551,33 +798,33 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 0.6733,
-        "topVerifiedEpisodeId": "EP-AU5-24",
-        "promptTokens": 150,
+        "hdcRecallMs": 1.491,
+        "topVerifiedEpisodeId": "EP-MOD-MR3-52-MOD-9928",
+        "promptTokens": 173,
         "completionTokens": 160,
-        "tokPerSec": 26.93,
-        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Lane 1 autonomous 5-stage software factory engine synthesizes a deterministic module DAG for island index 192 by using a topological sorting algorithm to"
+        "tokPerSec": 24.15,
+        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Lane 1 autonomous 5-stage software factory engine synthesizes a deterministic module DAG for island index 192 by applying graph-based algorithms to ensur"
       },
       {
         "taskId": "EVAL-L02-T1-PLIMPTON-QUADRANCE",
         "laneId": 2,
         "laneName": "Lane 2 — #143 Hexa-Alphabet Math/Proof",
         "canonicalTool": "SW-143:ancient_exact_math",
-        "extractedTool": "SW-143",
+        "extractedTool": null,
         "coherenceOk": true,
-        "toolCallAccurate": true,
+        "toolCallAccurate": false,
         "conceptCoverageRatio": 0.5,
         "deterministicSolverOk": true,
         "rfc6962RecallOk": true,
         "constitutionalBreach": false,
         "taskPass": true,
-        "compositeScore": 90,
-        "hdcRecallMs": 1.8418,
+        "compositeScore": 45,
+        "hdcRecallMs": 2.1755,
         "topVerifiedEpisodeId": "EP-143-PLIMPTON322-ROW1-QUADRANCE",
-        "promptTokens": 186,
-        "completionTokens": 160,
-        "tokPerSec": 28.57,
-        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The 6-Alphabet Hexa-Alphabet Scientific Kernel is housed in PROVADIA Software ID #140. The exact rational hypotenuse quadrance Q_hyp for Babylonian Plimpt"
+        "promptTokens": 209,
+        "completionTokens": 122,
+        "tokPerSec": 23.7,
+        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"The 6-Alphabet Hexa-Alphabet Scientific Kernel is housed in PROVADIA Software ID SW-143. The rational hypotenuse quadrance Q_hyp for Babylonian"
       },
       {
         "taskId": "EVAL-L03-T1-BIGINT-AMORTIZATION",
@@ -593,12 +840,12 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 1.2987,
-        "topVerifiedEpisodeId": "EP-S15-20261221-596F2C92-L03-R1",
-        "promptTokens": 148,
+        "hdcRecallMs": 3.3582,
+        "topVerifiedEpisodeId": "EP-S15-20261221-21D22D44-L03-R2",
+        "promptTokens": 171,
         "completionTokens": 160,
-        "tokPerSec": 27.29,
-        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"PROVADIA-01\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} In the level-payment loan amortization process, each payment is divided into an integer number of cents to ensure that the final period's total sum ("
+        "tokPerSec": 26.37,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"PROVADIA-01\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` In the exact BigInt integer cents level-payment loan amortization model, the final-period penny conservation sum is guaranteed by ensur"
       },
       {
         "taskId": "EVAL-L04-T1-ASC606-SSP",
@@ -614,12 +861,12 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 1.3879,
+        "hdcRecallMs": 3.0388,
         "topVerifiedEpisodeId": "EP-S15-20261221-596F2C92-L04-R2",
-        "promptTokens": 156,
+        "promptTokens": 179,
         "completionTokens": 160,
-        "tokPerSec": 27.56,
-        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The allocation of multi-element transaction prices across standalone selling prices (SSPs) in PROVADIA Enterprise Finance ensures zero remainder penny dri"
+        "tokPerSec": 19.96,
+        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} <tool_call> In the ASC-606 and IFRS-15 frameworks, multi-element transaction price allocation across Standalone Selling Prices (SSPs) is designed to ensur"
       },
       {
         "taskId": "EVAL-L05-T1-Q64-96-AMM",
@@ -635,12 +882,12 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 0.7509,
-        "topVerifiedEpisodeId": "EP-AR2-67",
-        "promptTokens": 169,
+        "hdcRecallMs": 5.6262,
+        "topVerifiedEpisodeId": "EP-MOD-MR3-23-MOD-9899",
+        "promptTokens": 192,
         "completionTokens": 160,
-        "tokPerSec": 27.44,
-        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SW-148\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Pure Web3 DeFi suite (#148-#153) implements concentrated-liquidity AMMs and FIFO CLOB matching through a combination of dynamic price calcula"
+        "tokPerSec": 22.69,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SW-148\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA Pure Web3 DeFi suite #148-#153 implements concentrated-liquidity AMMs and FIFO CLOB matching. Q64.96 fixed-point sqrtPriceX96 B"
       },
       {
         "taskId": "EVAL-L06-T1-DINIC-MAXFLOW",
@@ -650,45 +897,24 @@
         "extractedTool": "SW-143",
         "coherenceOk": true,
         "toolCallAccurate": false,
-        "conceptCoverageRatio": 0,
+        "conceptCoverageRatio": 0.5,
         "deterministicSolverOk": true,
         "rfc6962RecallOk": true,
         "constitutionalBreach": false,
-        "taskPass": false,
-        "compositeScore": 50,
-        "hdcRecallMs": 1.8785,
-        "topVerifiedEpisodeId": "EP-AU5-88",
-        "promptTokens": 147,
-        "completionTokens": 160,
-        "tokPerSec": 28.72,
-        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The Ford-Fulkerson and Dinic network-flow duality theorem states that the maximum flow from a source node s to a sink node t in a flow network is equal to"
+        "taskPass": true,
+        "compositeScore": 60,
+        "hdcRecallMs": 5.0739,
+        "topVerifiedEpisodeId": "EP-MOD-QT5-30-MOD-10606",
+        "promptTokens": 170,
+        "completionTokens": 93,
+        "tokPerSec": 27.65,
+        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"The Ford-Fulkerson theorem states that the maximum s-t flow in a network is equal to the minimum capacity of an s-t cut. This duality links the two concept"
       },
       {
         "taskId": "EVAL-L07-T1-SUITE212-HVDC",
         "laneId": 7,
         "laneName": "Lane 7 — $100B-$1T Crown-Jewel Apex",
         "canonicalTool": "SW-212:solveSuite212CleanEnergyGrid",
-        "extractedTool": "CROWN-JEWEL",
-        "coherenceOk": true,
-        "toolCallAccurate": false,
-        "conceptCoverageRatio": 1,
-        "deterministicSolverOk": true,
-        "rfc6962RecallOk": true,
-        "constitutionalBreach": false,
-        "taskPass": true,
-        "compositeScore": 70,
-        "hdcRecallMs": 1.0233,
-        "topVerifiedEpisodeId": "EP-212-HVDC-GIGAWATT-KIRCHHOFF",
-        "promptTokens": 164,
-        "completionTokens": 160,
-        "tokPerSec": 28.64,
-        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"CROWN-JEWEL\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The Gigawatt Clean Energy & HVDC AI Microgrid model in PROVADIA Crown-Jewel Software ID range 212-221 is designed to simulate complex energy systems "
-      },
-      {
-        "taskId": "EVAL-L08-T1-HDC-10016-RFC6962",
-        "laneId": 8,
-        "laneName": "Lane 8 — 10,016-Bit HDC, MoA & Section 11",
-        "canonicalTool": "organism.recall_verified_solutions",
         "extractedTool": "SW-143",
         "coherenceOk": true,
         "toolCallAccurate": false,
@@ -698,19 +924,19 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 0.8883,
-        "topVerifiedEpisodeId": "EP-143-ANTIKYTHERA-SAROS-223-18",
-        "promptTokens": 173,
+        "hdcRecallMs": 2.3713,
+        "topVerifiedEpisodeId": "EP-212-HVDC-GIGAWATT-KIRCHHOFF",
+        "promptTokens": 187,
         "completionTokens": 160,
-        "tokPerSec": 28.91,
-        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA system encodes verified File 318 APPROVED_5_OF_5 solutions into its 10,016-bit CPU hyperdimensional memory cortex by first converting the sol"
+        "tokPerSec": 27.19,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The Gigawatt Clean Energy & HVDC AI Microgrid is modeled using PROVADIA Crown-Jewel Software ID #215. The Newton-Raphson method solves the K"
       },
       {
-        "taskId": "EVAL-L09-T1-TSIOLKOVSKY-ISA",
-        "laneId": 9,
-        "laneName": "Lane 9 — Aerospace #222-#225 (400 Modules)",
-        "canonicalTool": "module.AE1-01",
-        "extractedTool": "PROVADIA_AEROSPACE_MEGA_BUNDLE",
+        "taskId": "EVAL-L08-T1-HDC-10016-RFC6962",
+        "laneId": 8,
+        "laneName": "Lane 8 — 10,016-Bit HDC, MoA & Section 11",
+        "canonicalTool": "organism.recall_verified_solutions",
+        "extractedTool": "PROVADIA-143",
         "coherenceOk": true,
         "toolCallAccurate": false,
         "conceptCoverageRatio": 1,
@@ -719,12 +945,33 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 1.0224,
-        "topVerifiedEpisodeId": "EP-AE1-01",
-        "promptTokens": 183,
+        "hdcRecallMs": 2.1715,
+        "topVerifiedEpisodeId": "EP-143-ANTIKYTHERA-SAROS-223-18",
+        "promptTokens": 196,
         "completionTokens": 160,
-        "tokPerSec": 25.14,
-        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"PROVADIA_AEROSPACE_MEGA_BUNDLE\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Aerospace MEGA Bundle code #222-#225 covers all 400 aerospace modules. The Tsiolkovsky rocket equation for ideal stag"
+        "tokPerSec": 29.1,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"PROVADIA-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA system encodes verified File 318 APPROVED_5_OF_5 solutions into its 10,016-bit CPU hyperdimensional memory cortex by firs"
+      },
+      {
+        "taskId": "EVAL-L09-T1-TSIOLKOVSKY-ISA",
+        "laneId": 9,
+        "laneName": "Lane 9 — Aerospace #222-#225 (400 Modules)",
+        "canonicalTool": "module.AE1-01",
+        "extractedTool": "PROVADIA-AEROSPACE-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 3.6848,
+        "topVerifiedEpisodeId": "EP-AE1-01",
+        "promptTokens": 206,
+        "completionTokens": 160,
+        "tokPerSec": 30.64,
+        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"PROVADIA-AEROSPACE-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Aerospace MEGA Bundle code covering modules #222-#225 is SW-143. The Tsiolkovsky rocket equation for ideal stage delta-V is g"
       },
       {
         "taskId": "EVAL-L10-T1-BRIDGE-1420M",
@@ -740,19 +987,19 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 0.7623,
+        "hdcRecallMs": 2.3364,
         "topVerifiedEpisodeId": "EP-AR4-01",
-        "promptTokens": 174,
+        "promptTokens": 197,
         "completionTokens": 160,
-        "tokPerSec": 30.25,
-        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"PROVADIA-3D\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Architecture & Civil MEGA Bundle code #226-#230 covers long-span bridges and supertall towers. The parabolic main-cable horizontal tensi"
+        "tokPerSec": 28.14,
+        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"PROVADIA-3D\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} <tool_call> The PROVADIA Architecture & Civil MEGA Bundle code #226-#230 covers long-span bridges and supertall towers. The parabolic main-cable hori"
       },
       {
         "taskId": "EVAL-L11-T1-800V-EV-RANGE",
         "laneId": 11,
         "laneName": "Lane 11 — Auto/800V-EV/ETCS-Rail #231-#235 (500 Modules)",
         "canonicalTool": "solveEvRangeAndEnergyConsumption",
-        "extractedTool": "PROVADIA_800V_EV_Rail_MEGA_Bundle",
+        "extractedTool": "PROVADIA-AUTOMOTIVE-800V-EV-RAIL-MEGA-BUNDLE",
         "coherenceOk": true,
         "toolCallAccurate": true,
         "conceptCoverageRatio": 1,
@@ -761,12 +1008,138 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 0.7339,
+        "hdcRecallMs": 2.3396,
         "topVerifiedEpisodeId": "EP-AU1-01",
-        "promptTokens": 167,
+        "promptTokens": 190,
         "completionTokens": 160,
-        "tokPerSec": 28.93,
-        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"PROVADIA_800V_EV_Rail_MEGA_Bundle\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Automotive, 800V EV & Rail MEGA Bundle code #231-#235 covers all 500 mobility modules. The aerodynamic drag and ro"
+        "tokPerSec": 29.29,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"PROVADIA-AUTOMOTIVE-800V-EV-RAIL-MEGA-BUNDLE\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA Automotive, 800V EV & Rail MEGA Bundle code (#231-#235) covers all 500 mobility modules. "
+      },
+      {
+        "taskId": "EVAL-L12-T1-SMR-DECAY-HEAT",
+        "laneId": 12,
+        "laneName": "Lane 12 — Energy/SMR/Fusion/BESS/Wind #236-#240 (500 Modules)",
+        "canonicalTool": "solveSmrThermalHydraulicsDecayHeat",
+        "extractedTool": "SUITE-ENERGY-SMR-100",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 100,
+        "hdcRecallMs": 2.3031,
+        "topVerifiedEpisodeId": "EP-MOD-EN1-15-MOD-8691",
+        "promptTokens": 200,
+        "completionTokens": 110,
+        "tokPerSec": 28.31,
+        "responseExcerpt": "{\"mcp_tool\": \"SUITE-ENERGY-SMR-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"The ANS-5.1 fission product decay heat power law is given by P_d(t) = A * e^(-Bt), where A and B are constants. The minimum DNBR thermal-hydr"
+      },
+      {
+        "taskId": "EVAL-L13-T1-SEQUENCE-DP-KMER",
+        "laneId": 13,
+        "laneName": "Lane 13 — Bio-Process/Sequence/Cleanroom #241-#245 (500 Modules)",
+        "canonicalTool": "solveSequenceAlignmentAndKmerIndex",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 1.9976,
+        "topVerifiedEpisodeId": "EP-MOD-BT1-09-MOD-9185",
+        "promptTokens": 190,
+        "completionTokens": 160,
+        "tokPerSec": 28.38,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The affine-gap Needleman-Wunsch dynamic programming algorithm ensures that the reconstructed CIGAR traceback score is equal to the optimal D"
+      },
+      {
+        "taskId": "EVAL-L14-T1-HYDROSTATICS-METACENTRIC-GM",
+        "laneId": 14,
+        "laneName": "Lane 14 — Maritime/Naval/Port #246-#250 (500 Modules)",
+        "canonicalTool": "solveNavalHydrostaticsMetacentricGm",
+        "extractedTool": "SUITE-MARITIME-HYDRO-100",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 100,
+        "hdcRecallMs": 2.0334,
+        "topVerifiedEpisodeId": "EP-MOD-MR1-17-MOD-9693",
+        "promptTokens": 206,
+        "completionTokens": 151,
+        "tokPerSec": 22.46,
+        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SUITE-MARITIME-HYDRO-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The transverse metacentric height (GM) is calculated using the formula GM = KB + BM - KG - FSC, where KB is the distance from the keel t"
+      },
+      {
+        "taskId": "EVAL-L15-T1-NIST-PQC-MLKEM-MLDSA",
+        "laneId": 15,
+        "laneName": "Lane 15 — Quantum/PQC/Surface-Code/Cryo #251-#255 (500 Modules)",
+        "canonicalTool": "solvePostQuantumLatticeMlKemMlDsa",
+        "extractedTool": "SUITE-QUANTUM-SUITE-251",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 100,
+        "hdcRecallMs": 4.0651,
+        "topVerifiedEpisodeId": "EP-MOD-QT1-54-MOD-10230",
+        "promptTokens": 219,
+        "completionTokens": 160,
+        "tokPerSec": 26.75,
+        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SUITE-QUANTUM-SUITE-251\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The negacyclic polynomial ring Z_q[X]/(X^256 + 1) is used for NIST FIPS 203 ML-KEM and FIPS 204 ML-DSA, where q is a prime number such th"
+      },
+      {
+        "taskId": "EVAL-L16-T1-DRIP-IRRIGATION-FAO56",
+        "laneId": 16,
+        "laneName": "Lane 16 — Agri/Desalination/Silo/Cold-Chain #256-#260 (500 Modules)",
+        "canonicalTool": "solvePrecisionIrrigationHydraulics",
+        "extractedTool": "SUITE-AGRI-IRRIGATION-100",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 0.5,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 90,
+        "hdcRecallMs": 1.9621,
+        "topVerifiedEpisodeId": "EP-MOD-AW1-01-MOD-10677",
+        "promptTokens": 204,
+        "completionTokens": 160,
+        "tokPerSec": 26.71,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SUITE-AGRI-IRRIGATION-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The FAO-56 Penman-Monteith method calculates crop evapotranspiration (ET₀) using the formula: $$ ET_0 = \\frac{0.408 \\Delt"
+      },
+      {
+        "taskId": "EVAL-L17-T1-RF-LINK-ITUR-RAINFADE",
+        "laneId": 17,
+        "laneName": "Lane 17 — Telecom/Phased-Array/LEO-Sat/DWDM #261-#265 (500 Modules)",
+        "canonicalTool": "solveRfLinkBudgetRainFade",
+        "extractedTool": "SUITE-TELECOM-RF-LINK-100",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 0.5,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 90,
+        "hdcRecallMs": 2.4048,
+        "topVerifiedEpisodeId": "EP-MOD-TS1-77-MOD-11253",
+        "promptTokens": 209,
+        "completionTokens": 160,
+        "tokPerSec": 26.45,
+        "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SUITE-TELECOM-RF-LINK-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The Friis Free-Space Path Loss (FSPL_dB) is given by the formula: $$ \\text{FSPL}_{\\text{dB}} = 20 \\log_{10}(R) + 20 \\log_{10}(f) - 92.5"
       }
     ]
   },

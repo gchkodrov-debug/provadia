@@ -362,14 +362,21 @@ const laneChecks = {
   lane9_aero222: bus.callMcpTool('module.AE1-01', {}).ok,
   lane10_arch229: bus.callMcpTool('module.AR4-01', {}).ok,
   lane11_autorail234: bus.callMcpTool('module.AU4-01', {}).ok,
+  lane12_energy236: bus.callMcpTool('module.EN1-01', {}).ok,
+  lane13_biotech241: bus.callMcpTool('module.BT1-01', {}).ok,
+  lane14_maritime246: bus.callMcpTool('module.MR1-01', {}).ok,
+  lane15_quantum251: bus.callMcpTool('module.QT1-01', {}).ok,
+  lane16_agriwater256: bus.callMcpTool('module.AW1-01', {}).ok,
+  lane17_telecom261: bus.callMcpTool('module.TS1-01', {}).ok,
 };
 for (const [k, ok] of Object.entries(laneChecks)) {
-  assert.equal(ok, true, `11-lane MCP smoke failed on ${k}`);
+  assert.equal(ok, true, `17-lane MCP smoke failed on ${k}`);
 }
 console.log(JSON.stringify({
   llamaLoadVerified: true,
   completionTokens: data.usage?.completion_tokens || 0,
   tokPerSec: Number((data.timings?.predicted_per_second || 0).toFixed(2)),
+  all17LanesMcpPassed: true,
   all11LanesMcpPassed: true,
   laneChecks,
 }));
@@ -462,7 +469,8 @@ receipt = {
     },
     "beforeVsAfterBenchmarkSummary": {
         "tasksPerModel": eval_data["afterCandidate"]["tasksEvaluated"],
-        "lanesEvaluated": 11,
+        "totalHeldOutBenchmarkTasks": 51,
+        "lanesEvaluated": len(eval_data["afterCandidate"]["perLane"]),
         "beforeBaseLabel": eval_data["beforeBase"]["label"],
         "beforeBasePassRatePct": eval_data["beforeBase"]["passRatePct"],
         "beforeBaseToolCallAccuracyPct": eval_data["beforeBase"]["toolCallAccuracyPct"],

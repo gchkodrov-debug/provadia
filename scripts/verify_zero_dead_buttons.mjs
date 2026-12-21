@@ -50,10 +50,10 @@ for (const sr of ['v72_organism/showrooms/suite_212.html', 'v72_organism/showroo
   srChecks.push({ page: sr, buttons: ids.length, deadButtons: missing.length + (hasSkinBind ? 0 : 1), videoTags: videoTagCount });
 }
 
-// Check All 14 Staged Sections 12-14 Flagship Showrooms (#222-#235) against mega_showroom_222_235_engine.mjs
+// Check All 44 Staged Sections 12-18 Flagship Showrooms (#222-#265) against mega_showroom_222_235_engine.mjs
 const megaEnginePath = path.join(ROOT, 'v72_organism/showrooms/mega_showroom_222_235_engine.mjs');
 const megaEngine = fs.existsSync(megaEnginePath) ? fs.readFileSync(megaEnginePath, 'utf8') : '';
-for (let sid = 222; sid <= 235; sid += 1) {
+for (let sid = 222; sid <= 265; sid += 1) {
   const sr = `v72_organism/showrooms/suite_${sid}.html`;
   const full = path.join(ROOT, sr);
   if (!fs.existsSync(full) || !megaEngine) {

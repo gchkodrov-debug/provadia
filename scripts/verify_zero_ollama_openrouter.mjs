@@ -22,7 +22,7 @@ const SKIP_FILES = new Set([
   'V72_REAL_LIVE_MODEL_AND_221_ENGINES_PROOF.md',
 ]);
 
-const PATTERN = /\b(ollama|openrouter|11434)\b/i;
+const PATTERN = /\b(ollama|openrouter)\b|(?<!MOD-)\b11434\b/i;
 
 const violations = [];
 const frozenPreserved = [];

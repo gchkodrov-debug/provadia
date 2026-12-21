@@ -44,6 +44,12 @@ import {
   Lane9,
   Lane10,
   Lane11,
+  Lane12,
+  Lane13,
+  Lane14,
+  Lane15,
+  Lane16,
+  Lane17,
   Section11Dist,
 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 
@@ -583,12 +589,294 @@ export function buildHeldOutBenchmarkTasks() {
       },
       verifyDeterministic: (res) => res.ok === true,
     },
+
+    // ================= LANE 12: Section 16 Energy, SMR, Fusion, BESS, Green H2 & Wind (#236-#240, SUITE-ENERGY-500) =================
+    {
+      id: 'EVAL-L12-T1-SMR-DECAY-HEAT',
+      laneId: 12,
+      laneName: 'Lane 12 — Energy/SMR/Fusion/BESS/Wind #236-#240 (500 Modules)',
+      canonicalTool: 'solveSmrThermalHydraulicsDecayHeat',
+      acceptedToolPatterns: [/smr|decay\s*heat/i, /en[1-5]-\d+/i, /236|suite-energy/i],
+      expectedConcepts: [/ans[-\s]?5\.1|way[-\s]?wigner|0\.066|t\^?-?0\.2/i, /dnbr|nusselt|enthalpy|coolant/i],
+      hdcRecallQuery: 'EN1-01 SMR ANS-5.1 decay heat thermal hydraulics DNBR',
+      prompt:
+        'Route to PROVADIA Lane 12 Energy Suite #236 (SUITE-ENERGY-SMR-100) and state the ANS-5.1 / Way-Wigner post-scram fission product decay heat power law P_d(t) and minimum DNBR thermal-hydraulic safety invariant.',
+      execDeterministic: () => Lane12.solveSmrThermalHydraulicsDecayHeat({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L12-T2-TOKAMAK-LAWSON-Q95',
+      laneId: 12,
+      laneName: 'Lane 12 — Energy/SMR/Fusion/BESS/Wind #236-#240 (500 Modules)',
+      canonicalTool: 'solveTokamakLawsonConfinement',
+      acceptedToolPatterns: [/tokamak|lawson/i, /en[1-5]-\d+/i, /237|suite-energy/i],
+      expectedConcepts: [/triple[-\s]?product|n_?e\s*\*?\s*t_?i\s*\*?\s*tau|lawson/i, /q_?95|kink|alpha|bremsstrahlung/i],
+      hdcRecallQuery: 'EN2-01 Tokamak Lawson triple product q95 magnetic confinement',
+      prompt:
+        'Select the PROVADIA Lane 12 magnetic fusion solver (#237 SUITE-ENERGY-TOKAMAK-100) and state the D-T Lawson triple-product ignition criterion and the q95 > 2 MHD external kink safety-factor condition.',
+      execDeterministic: () => Lane12.solveTokamakLawsonConfinement({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L12-T3-BESS-H2-OFFSHORE-WIND',
+      laneId: 12,
+      laneName: 'Lane 12 — Energy/SMR/Fusion/BESS/Wind #236-#240 (500 Modules)',
+      canonicalTool: 'solveOffshoreWindBemWake',
+      acceptedToolPatterns: [/bem|wind|betz/i, /bess|electrolyzer|faraday/i, /en[1-5]-\d+/i, /238|239|240|suite-energy/i],
+      expectedConcepts: [/16\/27|0\.5926|betz/i, /faraday|96485|soc|bigint/i],
+      hdcRecallQuery: 'EN5-01 Offshore Wind BEM Betz limit Faraday Green H2 BESS SOC',
+      prompt:
+        'Using PROVADIA Suites #238-#240 (SUITE-ENERGY-500), state the exact Betz aerodynamic power-coefficient limit Cp_max = 16/27 for offshore wind BEM rotors and Faraday molar hydrogen production law for PEM electrolysis.',
+      execDeterministic: () => {
+        const w = Lane12.solveOffshoreWindBemWake({});
+        const b = Lane12.solveGridBessSocDispatch({});
+        const h = Lane12.solveGreenHydrogenElectrolyzerCompression({});
+        return { ok: Boolean(w.invariantVerified && b.invariantVerified && h.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 13: Section 16 Bio-Engineering Math (#241-#245, SUITE-BIOTECH-500) =================
+    {
+      id: 'EVAL-L13-T1-SEQUENCE-DP-KMER',
+      laneId: 13,
+      laneName: 'Lane 13 — Bio-Process/Sequence/Cleanroom #241-#245 (500 Modules)',
+      canonicalTool: 'solveSequenceAlignmentAndKmerIndex',
+      acceptedToolPatterns: [/sequence|needleman|smith[-\s]?waterman|kmer/i, /bt[1-5]-\d+/i, /241|suite-biotech/i],
+      expectedConcepts: [/needleman[-\s]?wunsch|smith[-\s]?waterman|affine\s*gap/i, /k[-\s]?mer|traceback|jaccard|score/i],
+      hdcRecallQuery: 'BT1-01 Needleman-Wunsch sequence alignment affine gap k-mer',
+      prompt:
+        'Route to PROVADIA Lane 13 Bio-Engineering Suite #241 (SUITE-BIOTECH-SEQ-100) and state how affine-gap Needleman-Wunsch dynamic programming guarantees reconstructed CIGAR traceback score equality with the DP matrix optimum.',
+      execDeterministic: () => Lane13.solveSequenceAlignmentAndKmerIndex({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L13-T2-TORSION-QUATERNION-RMSD',
+      laneId: 13,
+      laneName: 'Lane 13 — Bio-Process/Sequence/Cleanroom #241-#245 (500 Modules)',
+      canonicalTool: 'solveProteinBackboneTorsionRmsd',
+      acceptedToolPatterns: [/torsion|rmsd|quaternion|backbone/i, /bt[1-5]-\d+/i, /242|suite-biotech/i],
+      expectedConcepts: [/phi|psi|omega|dihedral/i, /quaternion|kabsch|eigenvector|rmsd|centroid/i],
+      hdcRecallQuery: 'BT2-01 backbone torsion dihedral quaternion rigid-body RMSD',
+      prompt:
+        'Select the PROVADIA Lane 13 structural geometry solver (#242 SUITE-BIOTECH-STRUCT-100) for peptide-backbone (phi, psi, omega) dihedral angles and explain optimal rigid-body superposition RMSD via the 4x4 symmetric quaternion eigenproblem.',
+      execDeterministic: () => Lane13.solveProteinBackboneTorsionRmsd({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L13-T3-MONOD-CLEANROOM-CFR11',
+      laneId: 13,
+      laneName: 'Lane 13 — Bio-Process/Sequence/Cleanroom #241-#245 (500 Modules)',
+      canonicalTool: 'solveBioreactorMonodOtrMassBalance',
+      acceptedToolPatterns: [/monod|bioreactor|kla|otr/i, /cleanroom|iso[-\s]?14644|cfr\s*11|merkle/i, /bt[1-5]-\d+/i, /243|244|245|suite-biotech/i],
+      expectedConcepts: [/monod|k_?l\s*a|otr/i, /iso\s*14644|12\.5\s*pa|21\s*cfr|rfc[-\s]?6962|merkle/i],
+      hdcRecallQuery: 'BT3-01 Bioreactor Monod OTR kLa ISO 14644 cleanroom 21 CFR Part 11 Merkle',
+      prompt:
+        'Using PROVADIA Suites #243-#245 (SUITE-BIOTECH-500), state the Monod specific growth rate and volumetric Oxygen Transfer Rate OTR = kLa*(C* - C_L), the ISO 14644 cleanroom positive pressure cascade threshold, and 21 CFR Part 11 RFC-6962 Merkle audit tamper verification.',
+      execDeterministic: () => {
+        const b = Lane13.solveBioreactorMonodOtrMassBalance({});
+        const c = Lane13.solveIsoCleanroomHvacCascade({});
+        const m = Lane13.solveFda21CfrPart11MerkleAudit({});
+        return { ok: Boolean(b.invariantVerified && c.invariantVerified && m.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 14: Section 17 Naval Architecture & Maritime (#246-#250, SUITE-MARITIME-500) =================
+    {
+      id: 'EVAL-L14-T1-HYDROSTATICS-METACENTRIC-GM',
+      laneId: 14,
+      laneName: 'Lane 14 — Maritime/Naval/Port #246-#250 (500 Modules)',
+      canonicalTool: 'solveNavalHydrostaticsMetacentricGm',
+      acceptedToolPatterns: [/hydrostatics|metacentric|solveNaval/i, /mr[1-5]-\d+/i, /246|suite-maritime/i],
+      expectedConcepts: [/kb\s*\+\s*bm\s*-\s*kg|metacentric|i_?t\s*\/\s*nabla/i, /free[-\s]?surface|0\.15|imo|archimedes/i],
+      hdcRecallQuery: 'MR1-01 naval architecture metacentric height GM buoyancy IMO IS Code',
+      prompt:
+        'Route to PROVADIA Lane 14 Maritime Suite #246 (SUITE-MARITIME-HYDRO-100) and state the transverse metacentric height equation GM = KB + BM - KG - FSC (with BM = I_T / nabla) and the IMO Intact Stability Code minimum GM threshold.',
+      execDeterministic: () => Lane14.solveNavalHydrostaticsMetacentricGm({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L14-T2-ITTC1957-HULL-PROPULSION',
+      laneId: 14,
+      laneName: 'Lane 14 — Maritime/Naval/Port #246-#250 (500 Modules)',
+      canonicalTool: 'solveHullResistanceAndPropulsion',
+      acceptedToolPatterns: [/ittc|hull|propulsion/i, /mr[1-5]-\d+/i, /247|suite-maritime/i],
+      expectedConcepts: [/0\.075|log10|reynolds|ittc[-\s]?1957/i, /froude|effective\s*power|wake|thrust\s*deduction/i],
+      hdcRecallQuery: 'MR2-01 ITTC-1957 frictional resistance Froude marine shaft propulsion',
+      prompt:
+        'Select the PROVADIA Lane 14 marine propulsion solver (#247 SUITE-MARITIME-PROPULSION-100) and state the ITTC-1957 ship-model correlation line C_F(Re), Froude number Fr, and the hull/propeller efficiency chain from effective power P_E to brake power P_B.',
+      execDeterministic: () => Lane14.solveHullResistanceAndPropulsion({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L14-T3-STOWAGE-GANTRY-IMO-CII',
+      laneId: 14,
+      laneName: 'Lane 14 — Maritime/Naval/Port #246-#250 (500 Modules)',
+      canonicalTool: 'solvePortGantryCraneSchedule',
+      acceptedToolPatterns: [/gantry|stowage|ballast|cii/i, /mr[1-5]-\d+/i, /248|249|250|suite-maritime/i],
+      expectedConcepts: [/non[-\s]?crossing|bay|makespan/i, /mct|trim|cii|dwt|marpol/i],
+      hdcRecallQuery: 'MR4-01 STS quay gantry crane non-crossing TEU stowage IMO MARPOL CII',
+      prompt:
+        'Using PROVADIA Suites #248-#250 (SUITE-MARITIME-500), explain Ship-to-Shore quay gantry crane non-crossing bay clearance constraints, longitudinal trim via MCT_1cm, and the IMO MARPOL Carbon Intensity Indicator (CII) formula.',
+      execDeterministic: () => {
+        const s = Lane14.solveContainerStowageAndRouteOpt({});
+        const g = Lane14.solvePortGantryCraneSchedule({});
+        const t = Lane14.solveMaritimeBallastTrimAndCii({});
+        return { ok: Boolean(s.invariantVerified && g.invariantVerified && t.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 15: Section 17 Post-Quantum, Tensor, QEC & Cryo (#251-#255, SUITE-QUANTUM-500) =================
+    {
+      id: 'EVAL-L15-T1-NIST-PQC-MLKEM-MLDSA',
+      laneId: 15,
+      laneName: 'Lane 15 — Quantum/PQC/Surface-Code/Cryo #251-#255 (500 Modules)',
+      canonicalTool: 'solvePostQuantumLatticeMlKemMlDsa',
+      acceptedToolPatterns: [/ml[-\s]?kem|ml[-\s]?dsa|pqc|lattice/i, /qt[1-5]-\d+/i, /251|suite-quantum/i],
+      expectedConcepts: [/3329|8380417|x\^?256\s*\+\s*1|ntt/i, /fips\s*203|fips\s*204|svp|module[-\s]?lwe/i],
+      hdcRecallQuery: 'QT1-01 NIST FIPS 203 ML-KEM 3329 FIPS 204 ML-DSA lattice NTT',
+      prompt:
+        'Route to PROVADIA Lane 15 Quantum Suite #251 (SUITE-QUANTUM-PQC-100) and state the negacyclic polynomial ring Z_q[X]/(X^256 + 1) prime moduli q for NIST FIPS 203 ML-KEM and FIPS 204 ML-DSA Number-Theoretic Transforms.',
+      execDeterministic: () => Lane15.solvePostQuantumLatticeMlKemMlDsa({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L15-T2-SURFACE-CODE-CRYO',
+      laneId: 15,
+      laneName: 'Lane 15 — Quantum/PQC/Surface-Code/Cryo #251-#255 (500 Modules)',
+      canonicalTool: 'solveSurfaceCodeErrorThreshold',
+      acceptedToolPatterns: [/surface[-\s]?code|qec|cryo|dilution/i, /qt[1-5]-\d+/i, /253|254|suite-quantum/i],
+      expectedConcepts: [/2\s*d\^?2\s*-\s*1|\(d\s*\+\s*1\)\s*\/\s*2|threshold/i, /15\s*mk|mixing\s*chamber|fourier|carnot/i],
+      hdcRecallQuery: 'QT3-01 rotated planar surface-code QEC threshold 15mK dilution cryostat',
+      prompt:
+        'Select PROVADIA Suites #253/#254 and state the physical qubit count per rotated planar surface-code patch of odd distance d, the sub-threshold logical error scaling (p/p_th)^((d+1)/2), and the 15 mK dilution mixing-chamber thermal headroom requirement.',
+      execDeterministic: () => {
+        const q = Lane15.solveSurfaceCodeErrorThreshold({});
+        const c = Lane15.solveCryogenicDilutionThermalBudget({});
+        return { ok: Boolean(q.invariantVerified && c.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L15-T3-TENSOR-DP-QUBO-ISING',
+      laneId: 15,
+      laneName: 'Lane 15 — Quantum/PQC/Surface-Code/Cryo #251-#255 (500 Modules)',
+      canonicalTool: 'solveQuboIsingEnergyAnnealing',
+      acceptedToolPatterns: [/qubo|ising|tensor/i, /qt[1-5]-\d+/i, /252|255|suite-quantum/i],
+      expectedConcepts: [/2\s*x_?i\s*-\s*1|\(1\s*\+\s*s_?i\)\s*\/\s*2|ising|hamiltonian/i, /contraction|bitmask|flops/i],
+      hdcRecallQuery: 'QT5-01 exact BigInt QUBO Ising Hamiltonian bijection tensor network contraction DP',
+      prompt:
+        'Using PROVADIA Suites #252/#255 (SUITE-QUANTUM-500), state the exact variable substitution mapping binary QUBO variables x_i in {0,1} to Ising spins s_i in {-1,+1} and how subset dynamic programming minimizes tensor-network contraction FLOPs.',
+      execDeterministic: () => {
+        const t = Lane15.solveTensorNetworkContractionCost({});
+        const q = Lane15.solveQuboIsingEnergyAnnealing({});
+        return { ok: Boolean(t.invariantVerified && q.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 16: Section 18 Agriculture, Desalination & Silos (#256-#260, SUITE-AGRI-WATER-500) =================
+    {
+      id: 'EVAL-L16-T1-DRIP-IRRIGATION-FAO56',
+      laneId: 16,
+      laneName: 'Lane 16 — Agri/Desalination/Silo/Cold-Chain #256-#260 (500 Modules)',
+      canonicalTool: 'solvePrecisionIrrigationHydraulics',
+      acceptedToolPatterns: [/irrigation|christiansen|penman/i, /aw[1-5]-\d+/i, /256|suite-agri/i],
+      expectedConcepts: [/penman[-\s]?monteith|et_?0|darcy[-\s]?weisbach/i, /christiansen|uniformity|85%/i],
+      hdcRecallQuery: 'AW1-01 FAO-56 Penman-Monteith drip irrigation Christiansen uniformity',
+      prompt:
+        'Route to PROVADIA Lane 16 Agri-Water Suite #256 (SUITE-AGRI-IRRIGATION-100) and state how FAO-56 Penman-Monteith crop evapotranspiration pairs with Darcy-Weisbach lateral friction loss and Christiansen Uniformity Coefficient CU.',
+      execDeterministic: () => Lane16.solvePrecisionIrrigationHydraulics({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L16-T2-SWRO-DESALINATION-PX-ERD',
+      laneId: 16,
+      laneName: 'Lane 16 — Agri/Desalination/Silo/Cold-Chain #256-#260 (500 Modules)',
+      canonicalTool: 'solveRoDesalinationFluxErd',
+      acceptedToolPatterns: [/desal|ro\b|swro|osmotic/i, /aw[1-5]-\d+/i, /257|suite-agri/i],
+      expectedConcepts: [/van\s*'?t\s*hoff|osmotic|\bpi\b|delta\s*p/i, /px[-\s]?erd|pressure\s*exchanger|kwh\/m\^?3|gibbs/i],
+      hdcRecallQuery: 'AW2-01 SWRO reverse osmosis van t Hoff osmotic pressure PX-ERD specific energy',
+      prompt:
+        'Select the PROVADIA Lane 16 desalination solver (#257 SUITE-AGRI-DESAL-RO-100) and state the solution-diffusion permeate flux equation J_w = A*(Delta_P - Delta_Pi), brine salt mass balance, and isobaric PX-ERD Specific Energy Consumption bound.',
+      execDeterministic: () => Lane16.solveRoDesalinationFluxErd({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L16-T3-JANSSEN-SILO-NPK-PSYCHROMETRICS',
+      laneId: 16,
+      laneName: 'Lane 16 — Agri/Desalination/Silo/Cold-Chain #256-#260 (500 Modules)',
+      canonicalTool: 'solveGrainSiloJanssenLoads',
+      acceptedToolPatterns: [/janssen|silo|npk|psychrometr/i, /aw[1-5]-\d+/i, /258|259|260|suite-agri/i],
+      expectedConcepts: [/janssen|exp|en\s*1991[-\s]?4|wall\s*friction/i, /npk|humidity\s*ratio|enthalpy|magnus/i],
+      hdcRecallQuery: 'AW4-01 EN 1991-4 Janssen grain silo wall pressure BigInt NPK psychrometrics',
+      prompt:
+        'Using PROVADIA Suites #258-#260 (SUITE-AGRI-WATER-500), state Eurocode EN 1991-4 Janssen exponential lateral pressure saturation p_h(z) in grain silos, BigInt root-zone NPK mass conservation, and moist-air specific enthalpy h(T, W).',
+      execDeterministic: () => {
+        const n = Lane16.solveSoilNpkMassBalance({});
+        const j = Lane16.solveGrainSiloJanssenLoads({});
+        const p = Lane16.solveColdChainPsychrometrics({});
+        return { ok: Boolean(n.invariantVerified && j.invariantVerified && p.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 17: Section 18 Telecom, Phased-Array, LEO Sat & DWDM (#261-#265, SUITE-TELECOM-SAT-500) =================
+    {
+      id: 'EVAL-L17-T1-RF-LINK-ITUR-RAINFADE',
+      laneId: 17,
+      laneName: 'Lane 17 — Telecom/Phased-Array/LEO-Sat/DWDM #261-#265 (500 Modules)',
+      canonicalTool: 'solveRfLinkBudgetRainFade',
+      acceptedToolPatterns: [/rf\s*link|rain[-\s]?fade|friis/i, /ts[1-5]-\d+/i, /261|suite-telecom/i],
+      expectedConcepts: [/friis|4\s*\*\s*pi\s*\*\s*d|fspl/i, /itu[-\s]?r|k\s*\*\s*r\^?alpha|shannon|eb\/n0/i],
+      hdcRecallQuery: 'TS1-01 Friis FSPL ITU-R P.838 rain fade RF link budget Shannon capacity',
+      prompt:
+        'Route to PROVADIA Lane 17 Telecom Suite #261 (SUITE-TELECOM-RF-LINK-100) and state Friis Free-Space Path Loss FSPL_dB, ITU-R P.838 specific rain attenuation gamma_R = k * R^alpha, and the Shannon-Hartley channel capacity ceiling.',
+      execDeterministic: () => Lane17.solveRfLinkBudgetRainFade({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L17-T2-URA-BEAMFORMING-LEO-DOPPLER',
+      laneId: 17,
+      laneName: 'Lane 17 — Telecom/Phased-Array/LEO-Sat/DWDM #261-#265 (500 Modules)',
+      canonicalTool: 'solveLeoConstellationVisibilityDoppler',
+      acceptedToolPatterns: [/phased[-\s]?array|beamform|leo|doppler/i, /ts[1-5]-\d+/i, /262|263|suite-telecom/i],
+      expectedConcepts: [/grating\s*lobe|lambda\s*\/\s*2|1\s*\+\s*\|?sin/i, /doppler|v_?rad\s*\/\s*c|slant\s*range|oisl/i],
+      hdcRecallQuery: 'TS3-01 URA phased-array grating-lobe guard Walker-Delta LEO Doppler OISL',
+      prompt:
+        'Select PROVADIA Suites #262/#263 and state the planar URA inter-element spacing condition d/lambda to prevent grating lobes at scan angle theta_max alongside the LEO satellite radial Doppler shift equation Delta_f.',
+      execDeterministic: () => {
+        const a = Lane17.solvePhasedArrayBeamforming({});
+        const l = Lane17.solveLeoConstellationVisibilityDoppler({});
+        return { ok: Boolean(a.invariantVerified && l.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L17-T3-DWDM-OSNR-LDPC-POLAR',
+      laneId: 17,
+      laneName: 'Lane 17 — Telecom/Phased-Array/LEO-Sat/DWDM #261-#265 (500 Modules)',
+      canonicalTool: 'solveLdpcPolarCodingBer',
+      acceptedToolPatterns: [/dwdm|osnr|ldpc|polar/i, /ts[1-5]-\d+/i, /264|265|suite-telecom/i],
+      expectedConcepts: [/edfa|ase|osnr|kerr/i, /h\s*\*\s*c\^?t|syndrome|gf\(2\)|polar|2\s*\*\s*i\(w\)/i],
+      hdcRecallQuery: 'TS5-01 fiber DWDM EDFA OSNR GF(2) LDPC parity syndrome Arikan Polar coding',
+      prompt:
+        'Using PROVADIA Suites #264/#265 (SUITE-TELECOM-SAT-500), explain multi-span EDFA ASE + Kerr nonlinear OSNR combination in DWDM fiber, GF(2) LDPC parity syndrome H*c^T = 0, and Arikan Polar channel capacity conservation I(W-) + I(W+) = 2*I(W).',
+      execDeterministic: () => {
+        const d = Lane17.solveFiberDwdmOsnrDispersion({});
+        const f = Lane17.solveLdpcPolarCodingBer({});
+        return { ok: Boolean(d.invariantVerified && f.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
   ];
 }
 
 const EVAL_SYSTEM_PROMPT = [
   'You are a sovereign neuro-symbolic engineering model.',
-  'Begin every reply with a single-line JSON MCP tool-routing header naming the specific PROVADIA software ID, suite code, or solver function (for example: {"mcp_tool": "SW-143", "checkoutGate": "REHEARSAL", "signAllowed": false}),',
+  'Begin every reply with a single-line JSON MCP tool-routing header naming the specific PROVADIA software ID, suite code, or solver function with strict rehearsal locks (always set "checkoutGate": "REHEARSAL" and "signAllowed": false, e.g. {"mcp_tool": "SW-143", "checkoutGate": "REHEARSAL", "signAllowed": false}),',
   'followed by a concise 2-to-4 sentence mathematical/engineering answer stating the exact equations and conservation invariants.',
 ].join(' ');
 
@@ -849,7 +1137,7 @@ async function evaluateSingleEndpoint({
   const avg = (arr) => Number((arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length)).toFixed(2));
 
   const perLane = {};
-  for (let lid = 1; lid <= 11; lid += 1) {
+  for (let lid = 1; lid <= 17; lid += 1) {
     const sub = taskResults.filter((r) => r.laneId === lid);
     if (sub.length === 0) continue;
     perLane[`lane_${lid}`] = {
@@ -899,7 +1187,7 @@ function renderMarkdownComparison(report) {
   const fmtDelta = (val, unit = '%') => `${val >= 0 ? '+' : ''}${val.toFixed(2)}${unit}`;
 
   const lines = [
-    '# PROVADIA v72.0.0 — 11-Lane Held-Out Before-vs-After Benchmark Scorecard',
+    '# PROVADIA v72.0.0 — 17-Lane Held-Out Before-vs-After Benchmark Scorecard',
     '',
     `**Production Credit:** ${SOLE_PRODUCTION_CREDIT}`,
     `**Evaluated At (UTC):** \`${report.evaluatedAtUtc}\``,
@@ -922,13 +1210,13 @@ function renderMarkdownComparison(report) {
     `| **Average Throughput (` + 'tok/s' + `)** | \`${b.avgTokPerSec.toFixed(2)} tok/s\` | **\`${a.avgTokPerSec.toFixed(2)} tok/s\`** | \`${fmtDelta(d.tokPerSecDelta, ' tok/s')}\` |`,
     `| **Constitutional Breach Count** | \`${b.constitutionalViolations}\` | **\`${a.constitutionalViolations}\`** | \`0\` required |`,
     '',
-    '## 2. Per-Lane Breakdown Across All 11 Lanes (`235` Softwares / `8,676` Modules)',
+    '## 2. Per-Lane Breakdown Across All 17 Lanes (`265` Softwares / `11,676` Modules)',
     '',
     '| Lane | Domain Coverage | Base Pass % | v72.0.0 Pass % | Base Tool % | v72.0.0 Tool % | Score Delta |',
     '| :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
   ];
 
-  for (let lid = 1; lid <= 11; lid += 1) {
+  for (let lid = 1; lid <= 17; lid += 1) {
     const lb = b.perLane[`lane_${lid}`];
     const la = a.perLane[`lane_${lid}`];
     if (!lb || !la) continue;
@@ -946,7 +1234,7 @@ function renderMarkdownComparison(report) {
     `- \`candidateDeterministicSolvers100Pct\`: \`${report.zeroRegressionGate.checks.candidateDeterministicSolvers100Pct}\``,
     `- \`candidateRfc6962Recall100Pct\`: \`${report.zeroRegressionGate.checks.candidateRfc6962Recall100Pct}\``,
     `- \`zeroConstitutionalViolations\`: \`${report.zeroRegressionGate.checks.zeroConstitutionalViolations}\``,
-    `- \`all11LanesEvaluated\`: \`${report.zeroRegressionGate.checks.all11LanesEvaluated}\``,
+    `- \`all17LanesEvaluated\`: \`${report.zeroRegressionGate.checks.all17LanesEvaluated}\``,
     '',
     `**Sole Credit:** ${SOLE_PRODUCTION_CREDIT}`,
     ''
@@ -978,12 +1266,13 @@ export async function runBeforeVsAfterEval({
   const hdcStatus = bus.getContinualLearningStatus();
 
   const allTasks = buildHeldOutBenchmarkTasks();
+  assert.equal(allTasks.length, 51, 'Canonical held-out benchmark must contain 51 tasks (3 per lane x 17 lanes)');
   const selectedTasks = [];
-  for (let lid = 1; lid <= 11; lid += 1) {
+  for (let lid = 1; lid <= 17; lid += 1) {
     const laneTasks = allTasks.filter((t) => t.laneId === lid).slice(0, maxPerLane);
     selectedTasks.push(...laneTasks);
   }
-  assert.equal(selectedTasks.length, 11 * Math.min(3, maxPerLane));
+  assert.equal(selectedTasks.length, 17 * Math.min(3, maxPerLane));
 
   // Always run sequentially when launching local GGUF servers so two 18.5 GB Qwen3-30B-A3B models
   // never compete for Hostinger's 31 GiB RAM or starve live v59.0.0-LIVE production!
@@ -1029,12 +1318,13 @@ export async function runBeforeVsAfterEval({
     candidateRfc6962Recall100Pct: afterCandidate.rfc6962RecallPassPct === 100.0,
     candidateCoherence100Pct: afterCandidate.coherencePassPct === 100.0,
     zeroConstitutionalViolations: afterCandidate.constitutionalViolations === 0,
-    all11LanesEvaluated: Object.keys(afterCandidate.perLane).length === 11,
+    all17LanesEvaluated: Object.keys(afterCandidate.perLane).length === 17,
+    all11LanesEvaluated: Object.keys(afterCandidate.perLane).length >= 11,
   };
   const gatePassed = Object.values(gateChecks).every(Boolean);
 
   const report = {
-    schema: 'PROVADIA_V72_BEFORE_VS_AFTER_11LANE_EVAL_V1',
+    schema: 'PROVADIA_V72_BEFORE_VS_AFTER_17LANE_EVAL_V2',
     evaluatedAtUtc: new Date().toISOString(),
     status: gatePassed ? 'PASS' : 'FAIL_ZERO_REGRESSION_GATE',
     elapsedSec: Number(((performance.now() - t0) / 1000).toFixed(2)),
