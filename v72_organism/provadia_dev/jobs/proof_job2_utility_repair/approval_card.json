@@ -1,0 +1,53 @@
+{
+  "schema": "PROVADIA_DEV_FOUNDER_APPROVAL_CARD_V1",
+  "cardId": "APPROVAL-PROOF_JOB2_UTILITY_REPAIR",
+  "jobId": "proof_job2_utility_repair",
+  "status": "AWAITING_FOUNDER_APPROVAL",
+  "instruction": "Generate and unit-test a BigInt treasury reserve waterfall utility module in sandbox_generated",
+  "mode": "SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
+  "sandboxBranch": "sandbox/dev_20261221212135_proof_job2_utility_r",
+  "changedFiles": [
+    "v72_organism/sandbox_generated/proof_job2_utility_repair/schema.json",
+    "v72_organism/sandbox_generated/proof_job2_utility_repair/module.mjs",
+    "v72_organism/sandbox_generated/proof_job2_utility_repair/module.test.mjs",
+    "v72_organism/sandbox_generated/proof_job2_utility_repair/showroom.html"
+  ],
+  "diffStats": {
+    "filesChanged": 4,
+    "insertions": 164,
+    "deletions": 1
+  },
+  "verification": {
+    "overallPass": true,
+    "testPassed": true,
+    "repairAttemptsUsed": 2,
+    "repairRetryDemonstrated": true,
+    "chromiumZeroConsoleErrors": true,
+    "gemma4VisionInspected": true,
+    "secretScannerPassed": true,
+    "astFirewallPassed": true
+  },
+  "rlvrTrainingTuple": {
+    "corpusRecordId": "PROVADIA-DEV-RLVR-PROOF_JOB2_UTILITY_REPAIR",
+    "tupleSha256": "3d0f3c43dc1407b94b156567576a3b8e81a5acb857e9669c1cbc011aa1c6e683",
+    "binaryReward": 1
+  },
+  "rfc6962MerkleRootHex": "d4a983524e61fc3548ded56e70ef734e2d2280f50035e64b22a13a54850f0253",
+  "approveCommand": "provadia-dev approve proof_job2_utility_repair --confirm-founder",
+  "rollbackCommand": "provadia-dev rollback proof_job2_utility_repair",
+  "autoDeployToLive": false,
+  "liveProductionTouched": false,
+  "constitutionalLocks": {
+    "checkoutGate": "REHEARSAL",
+    "publishingGate": "REHEARSAL",
+    "signAllowed": false,
+    "customBridgeFrozen": true,
+    "strictModuleBoundary": true,
+    "autoDeployToLive": false,
+    "cockpitBindAddress": "127.0.0.1",
+    "tokenFileModeOctal": "0600",
+    "monthlyExtraSpendUsd": "0.00",
+    "publicIdentityBadge": "Citizen Passport",
+    "soleCredit": "A PROVADIA Production."
+  }
+}

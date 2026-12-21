@@ -26,6 +26,7 @@ const phase2Pages = [
   'provadia_226_230_architecture_mega_os.html',
   'provadia_231_235_auto_rail_mega_os.html',
   'v72_organism/showrooms/index.html',
+  'v72_organism/provadia_dev/cockpit/index.html',
 ];
 const pageChecks = [];
 for (const p of phase2Pages) {

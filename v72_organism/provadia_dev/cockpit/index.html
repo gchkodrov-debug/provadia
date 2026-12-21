@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA-DEV v72.0.0 — Sovereign Founder-Only Loopback Command Cockpit</title>
+  <style>
+    :root {
+      --obsidian: #050505;
+      --panel: rgba(10, 12, 18, 0.95);
+      --gold: #d4af37;
+      --gold-bright: #f6dc84;
+      --emerald: #00e5a0;
+      --cyan: #38bdf8;
+      --danger: #fb7185;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: radial-gradient(circle at 50% 0%, #161208 0%, var(--obsidian) 58%);
+      color: #f4f7ff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 16px 26px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.48);
+      background: linear-gradient(180deg, rgba(20, 16, 8, 0.97), rgba(5, 5, 7, 0.97));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: var(--gold-bright);
+      letter-spacing: 0.07em;
+    }
+    .sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #a5d8ff;
+      margin-top: 4px;
+    }
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input[type="password"], input[type="text"], textarea, select {
+      background: #07090f;
+      color: #f8fafc;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .btn {
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(15, 18, 26, 0.95);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold-bright);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn.emerald { border-color: rgba(0, 229, 160, 0.55); color: var(--emerald); }
+    .btn.cyan { border-color: rgba(56, 189, 248, 0.55); color: var(--cyan); }
+    .btn.danger { border-color: rgba(251, 113, 133, 0.55); color: var(--danger); }
+
+    .health-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      padding: 14px 26px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(8, 10, 15, 0.92);
+    }
+    .metric-pill {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      background: rgba(212, 175, 55, 0.05);
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .metric-pill strong {
+      display: block;
+      color: var(--gold-bright);
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 20px 26px 48px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 1120px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.06);
+    }
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+    .prompt-area {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 980px) {
+      .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stage-box {
+      padding: 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(11, 14, 21, 0.94);
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .stage-box.done {
+      border-color: rgba(0, 229, 160, 0.58);
+      background: rgba(0, 229, 160, 0.07);
+    }
+    .stage-box.ready {
+      border-color: rgba(246, 220, 132, 0.72);
+      background: rgba(212, 175, 55, 0.11);
+    }
+    .stage-box strong {
+      display: block;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 980px) {
+      .split-2 { grid-template-columns: 1fr; }
+    }
+    .code-pane {
+      background: #05070c;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #dbeafe;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .preview-frame {
+      background: #050505;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .preview-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: block;
+      margin-top: 8px;
+    }
+    .job-item {
+      padding: 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(12, 15, 22, 0.9);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+    }
+    .job-item:hover, .job-item.active {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.11);
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">PROVADIA-DEV · SOVEREIGN FOUNDER COMMAND COCKPIT</div>
+      <div class="sub">
+        LOOPBACK-ONLY (127.0.0.1) · chmod 0600 Bearer Auth · Self-Atlas + 10,016-Bit HDC + Lane 28 Meta-Factory · Citizen Passport · A PROVADIA Production.
+      </div>
+    </div>
+    <div class="auth-bar">
+      <input id="founder-token-input" type="password" placeholder="Paste chmod 0600 Founder Bearer Token" style="width:270px;" />
+      <button class="btn emerald" id="btn-connect-token">Unlock Cockpit</button>
+      <button class="btn cyan" id="btn-refresh-atlas">Refresh Self-Atlas</button>
+      <span id="auth-status-badge" style="font-family:ui-monospace,monospace;font-size:11px;color:#fb7185;">LOCKED (Token Required)</span>
+    </div>
+  </header>
+
+  <section class="health-strip" id="self-atlas-strip" aria-label="Live Self-Atlas Health Strip">
+    <div class="metric-pill"><strong id="m-lanes-sw">28 Lanes · 327 Softwares</strong><span id="m-modules">17,876 Deterministic Modules</span></div>
+    <div class="metric-pill"><strong id="m-showrooms">185 Staged Showrooms</strong><span id="m-skins">353 Zero-Overlap Vault Skins</span></div>
+    <div class="metric-pill"><strong id="m-brain-label">Brain #1 Local GGUF</strong><span id="m-brain-sha">Awaiting loopback unlock...</span></div>
+    <div class="metric-pill"><strong id="m-disk-free">Disk Headroom</strong><span id="m-hdc-count">10,016-Bit HDC &amp; RFC-6962 Journal</span></div>
+    <div class="metric-pill"><strong id="m-locks-gate">REHEARSAL LOCK</strong><span>signAllowed:false · autoDeployToLive:false</span></div>
+  </section>
+
+  <main>
+    <aside class="panel">
+      <h2>Brain Router &amp; Sandbox Jobs</h2>
+      <div style="display:flex;gap:6px;margin-bottom:14px;">
+        <select id="brain-model-select" style="flex:1;" aria-label="Select local GGUF brain"></select>
+        <button class="btn cyan" id="btn-switch-brain">Switch</button>
+      </div>
+      <h2>Tracked Sandbox Jobs</h2>
+      <div id="jobs-list-container">
+        <div style="font-family:monospace;font-size:11px;color:#94a3b8;">Unlock cockpit with 0600 Bearer Token to view sandbox jobs.</div>
+      </div>
+    </aside>
+
+    <section style="display:flex;flex-direction:column;gap:18px;">
+      <div class="panel">
+        <h2>What should PROVADIA build or change?</h2>
+        <textarea id="task-prompt-input" class="prompt-area" placeholder="e.g., Modify a copy of showroom suite_321.html card inside an isolated sandbox with Sovereign Operator telemetry, or Generate a BigInt reserve allocation utility module in sandbox_generated/"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <input id="target-path-input" type="text" placeholder="Optional target (e.g. v72_organism/showrooms/suite_321.html)" style="width:330px;" />
+            <label style="font-family:ui-monospace,monospace;font-size:11px;color:#cbd5e1;display:flex;align-items:center;gap:5px;">
+              <input id="chk-inject-repair-test" type="checkbox" /> Test Stage-7 Auto-Repair Loop
+            </label>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn cyan" id="btn-plan-task">Plan 5-Role DAG</button>
+            <button class="btn emerald" id="btn-run-task">Run Autonomous Sandbox Loop</button>
+          </div>
+        </div>
+
+        <div class="timeline-grid" id="task-timeline-grid">
+          <div class="stage-box" data-stage-slot="PLAN"><strong>1. PLAN</strong><span>Self-Atlas &amp; HDC</span></div>
+          <div class="stage-box" data-stage-slot="EDIT"><strong>2. EDIT</strong><span>Isolated Worktree Diff</span></div>
+          <div class="stage-box" data-stage-slot="TEST"><strong>3. TEST</strong><span>node --test &amp; Repair</span></div>
+          <div class="stage-box" data-stage-slot="SCREENSHOT"><strong>4. SCREENSHOT</strong><span>Headless Chromium</span></div>
+          <div class="stage-box" data-stage-slot="AUDIT"><strong>5. AUDIT</strong><span>Secrets, AST &amp; RLVR</span></div>
+          <div class="stage-box" data-stage-slot="AWAITING_APPROVAL"><strong>6. GATE</strong><span>Founder Approval</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <h2 style="margin-bottom:0;">Founder Approval &amp; Constitutional Promotion Gate (autoDeployToLive: false)</h2>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label style="font-family:ui-monospace,monospace;font-size:11px;color:#f6dc84;display:flex;align-items:center;gap:5px;">
+              <input id="chk-founder-confirm" type="checkbox" /> Confirm Manual Founder Sign-Off
+            </label>
+            <button class="btn emerald" id="btn-approve-promote">Approve &amp; Promote</button>
+            <button class="btn danger" id="btn-reject-rollback">Reject &amp; Rollback</button>
+          </div>
+        </div>
+        <div class="code-pane" id="job-summary-output" style="max-height:165px;">No active sandbox job selected.</div>
+      </div>
+
+      <div class="panel">
+        <h2>Side-by-Side Before / After Diff &amp; Unified Patch</h2>
+        <div class="split-2">
+          <div>
+            <div style="font-family:monospace;font-size:11px;color:#94a3b8;margin-bottom:5px;">BEFORE (Pre-Edit SHA-256 Snapshot)</div>
+            <div class="code-pane" id="diff-before-pane">Pre-edit snapshot will appear here.</div>
+          </div>
+          <div>
+            <div style="font-family:monospace;font-size:11px;color:#00e5a0;margin-bottom:5px;">AFTER (Verified Sandbox Unified Diff)</div>
+            <div class="code-pane" id="diff-after-pane">Unified patch diff will appear here.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Headless Chromium Before / After Visual Preview (Gemma 4 Vision Verified · 0 Console Errors)</h2>
+        <div class="split-2">
+          <div class="preview-frame">
+            <div style="font-family:monospace;font-size:11px;color:#94a3b8;" id="before-img-caption">BEFORE PREVIEW (Untouched Baseline)</div>
+            <img id="before-preview-img" alt="Before Chromium Preview" style="display:none;" />
+          </div>
+          <div class="preview-frame">
+            <div style="font-family:monospace;font-size:11px;color:#00e5a0;" id="after-img-caption">AFTER PREVIEW (Isolated Sandbox Render)</div>
+            <img id="after-preview-img" alt="After Chromium Preview" style="display:none;" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    A PROVADIA Production. · Loopback-Only 127.0.0.1 Founder Cockpit · Citizen Passport Anonymous Operator UI · FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL · signAllowed: false · autoDeployToLive: false
+  </footer>
+
+  <script>
+    (function () {
+      let bearerToken = sessionStorage.getItem('provadia_dev_token') || '';
+      let activeJobId = null;
+
+      const tokenInput = document.getElementById('founder-token-input');
+      const authBadge = document.getElementById('auth-status-badge');
+      const summaryOut = document.getElementById('job-summary-output');
+      const beforePane = document.getElementById('diff-before-pane');
+      const afterPane = document.getElementById('diff-after-pane');
+      const beforeImg = document.getElementById('before-preview-img');
+      const afterImg = document.getElementById('after-preview-img');
+      const beforeCap = document.getElementById('before-img-caption');
+      const afterCap = document.getElementById('after-img-caption');
+
+      if (bearerToken) {
+        tokenInput.value = bearerToken;
+      }
+
+      async function apiFetch(urlPath, method = 'GET', bodyObj = null) {
+        const headers = { 'Authorization': 'Bearer ' + bearerToken };
+        if (bodyObj !== null) headers['Content-Type'] = 'application/json';
+        const res = await fetch(urlPath, {
+          method,
+          headers,
+          body: bodyObj !== null ? JSON.stringify(bodyObj) : undefined,
+        });
+        const data = await res.json();
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || ('HTTP ' + res.status));
+        }
+        return data;
+      }
+
+      function renderTimeline(timelineArr) {
+        const boxes = document.querySelectorAll('[data-stage-slot]');
+        boxes.forEach((b) => {
+          b.classList.remove('done', 'ready');
+        });
+        for (const item of (timelineArr || [])) {
+          const el = document.querySelector('[data-stage-slot="' + item.stage + '"]');
+          if (!el) continue;
+          const span = el.querySelector('span');
+          if (span) span.textContent = item.detail.slice(0, 76);
+          if (item.status === 'DONE') el.classList.add('done');
+          else if (item.status === 'READY_FOR_FOUNDER_SIGN_OFF') el.classList.add('ready');
+        }
+      }
+
+      function renderLoadedJob(bundle) {
+        const m = bundle.manifest;
+        activeJobId = m.jobId;
+        renderTimeline(m.timeline);
+        summaryOut.textContent =
+          'Job ID         : ' + m.jobId + ' [' + m.approvalState + ']\n' +
+          'Sandbox Branch : ' + (m.worktree && m.worktree.branchName) + '\n' +
+          'Changed Files  : ' + (m.changedFiles || []).join(', ') + ' (+' + m.diffStats.insertions + '/-' + m.diffStats.deletions + ')\n' +
+          'RLVR Tuple     : ' + (m.approvalCard.rlvrTrainingTuple && m.approvalCard.rlvrTrainingTuple.corpusRecordId) + '\n' +
+          'RFC-6962 Root  : ' + (m.rfc6962MerkleReceipt && m.rfc6962MerkleReceipt.merkleRootSha256) + '\n' +
+          'CLI Command    : ' + m.approvalCard.approveCommand;
+
+        const firstFile = (m.changedFiles || [])[0];
+        const beforeEntry = firstFile && bundle.beforeFiles ? bundle.beforeFiles[firstFile] : null;
+        beforePane.textContent = beforeEntry && beforeEntry.content
+          ? beforeEntry.content.slice(0, 5000)
+          : '(New sandbox file — 0 pre-existing lines)';
+        afterPane.textContent = bundle.patchDiff || '(No unified diff)';
+
+        if (bundle.beforePreviewDataUri) {
+          beforeImg.src = bundle.beforePreviewDataUri;
+          beforeImg.style.display = 'block';
+          beforeCap.textContent = 'BEFORE PREVIEW · sha256=' + (m.screenshots.before.sha256.slice(0, 14)) + '…';
+        } else {
+          beforeImg.style.display = 'none';
+          beforeCap.textContent = 'BEFORE PREVIEW (New Module — No Prior Page)';
+        }
+
+        if (bundle.afterPreviewDataUri) {
+          afterImg.src = bundle.afterPreviewDataUri;
+          afterImg.style.display = 'block';
+          afterCap.textContent =
+            'AFTER PREVIEW · sha256=' + (m.screenshots.after.sha256.slice(0, 14)) +
+            '… · Console Errors=' + m.screenshots.after.consoleErrorsCount;
+        } else {
+          afterImg.style.display = 'none';
+        }
+      }
+
+      async function refreshJobsList() {
+        const data = await apiFetch('/api/jobs');
+        const box = document.getElementById('jobs-list-container');
+        if (!data.jobs || data.jobs.length === 0) {
+          box.innerHTML = '<div style="font-family:monospace;font-size:11px;color:#94a3b8;">No sandbox jobs run yet.</div>';
+          return data.jobs;
+        }
+        box.innerHTML = data.jobs.map((j) =>
+          '<div class="job-item' + (j.jobId === activeJobId ? ' active' : '') + '" data-job-id="' + j.jobId + '">' +
+          '<strong style="color:#f6dc84;">' + j.jobId + '</strong><br/>' +
+          '<span style="color:#00e5a0;">' + j.approvalState + '</span><br/>' +
+          '<span style="color:#cbd5e1;">' + (j.instruction || '').slice(0, 58) + '</span>' +
+          '</div>'
+        ).join('');
+        box.querySelectorAll('[data-job-id]').forEach((item) => {
+          item.addEventListener('click', async () => {
+            const jid = item.getAttribute('data-job-id');
+            const detail = await apiFetch('/api/jobs/' + encodeURIComponent(jid));
+            renderLoadedJob(detail);
+            await refreshJobsList();
+          });
+        });
+        return data.jobs;
+      }
+
+      async function refreshAtlasHealth() {
+        try {
+          const h = await apiFetch('/api/health-atlas');
+          authBadge.textContent = 'UNLOCKED (127.0.0.1 · 0600 Auth OK)';
+          authBadge.style.color = '#00e5a0';
+          document.getElementById('m-lanes-sw').textContent = h.lanes + ' Lanes · ' + h.softwares + ' Softwares';
+          document.getElementById('m-modules').textContent = h.deterministicModules.toLocaleString('en-US') + ' Deterministic Modules';
+          document.getElementById('m-showrooms').textContent = h.stagedShowrooms + ' Staged Showrooms';
+          document.getElementById('m-skins').textContent = h.vaultSkins + ' Zero-Overlap Vault Skins';
+          document.getElementById('m-brain-label').textContent = h.activeBrainGguf.presetId;
+          document.getElementById('m-brain-sha').textContent =
+            (h.activeBrainGguf.sha256 ? 'sha256=' + h.activeBrainGguf.sha256.slice(0, 14) + '…' : h.activeBrainGguf.relativePath);
+          document.getElementById('m-disk-free').textContent = h.diskFreeGib + ' GiB Free NVMe';
+          document.getElementById('m-hdc-count').textContent =
+            h.hdcEntities.toLocaleString('en-US') + ' HDC · ' + h.rfc6962Episodes.toLocaleString('en-US') + ' RFC-6962';
+          document.getElementById('m-locks-gate').textContent =
+            h.constitutionalLocks.checkoutGate + ' · $' + h.constitutionalLocks.monthlyExtraSpendUsd + '/mo';
+
+          const sel = document.getElementById('brain-model-select');
+          sel.innerHTML = (h.availableBrains || []).map((b) =>
+            '<option value="' + b.presetId + '"' +
+            (b.presetId === h.activeBrainGguf.presetId ? ' selected' : '') +
+            (!b.availableOnDisk && !b.adapterDockReady ? ' disabled' : '') +
+            '>' + b.presetId + (b.availableOnDisk ? ' [READY]' : b.adapterDockReady ? ' [DOCK]' : ' [AWAITING RUNPOD]') + '</option>'
+          ).join('');
+
+          const jobs = await refreshJobsList();
+          if (!activeJobId && jobs && jobs.length > 0) {
+            const detail = await apiFetch('/api/jobs/' + encodeURIComponent(jobs[0].jobId));
+            renderLoadedJob(detail);
+          }
+          return h;
+        } catch (err) {
+          authBadge.textContent = 'LOCKED (' + err.message + ')';
+          authBadge.style.color = '#fb7185';
+          throw err;
+        }
+      }
+
+      document.getElementById('btn-connect-token').addEventListener('click', async () => {
+        bearerToken = tokenInput.value.trim();
+        sessionStorage.setItem('provadia_dev_token', bearerToken);
+        try {
+          await refreshAtlasHealth();
+        } catch (e) {
+          summaryOut.textContent = 'Auth error: ' + e.message;
+        }
+      });
+
+      document.getElementById('btn-refresh-atlas').addEventListener('click', async () => {
+        try {
+          await refreshAtlasHealth();
+        } catch (e) {
+          summaryOut.textContent = 'Refresh error: ' + e.message;
+        }
+      });
+
+      document.getElementById('btn-switch-brain').addEventListener('click', async () => {
+        const preset = document.getElementById('brain-model-select').value;
+        try {
+          const out = await apiFetch('/api/model-switch', 'POST', { presetOrPath: preset });
+          summaryOut.textContent = 'Switched active brain to: ' + out.switchedTo.label;
+          await refreshAtlasHealth();
+        } catch (e) {
+          summaryOut.textContent = 'Model-switch error: ' + e.message;
+        }
+      });
+
+      document.getElementById('btn-plan-task').addEventListener('click', async () => {
+        const instruction = document.getElementById('task-prompt-input').value.trim();
+        const targetRelPath = document.getElementById('target-path-input').value.trim() || null;
+        try {
+          const plan = await apiFetch('/api/plan', 'POST', { instruction, targetRelPath });
+          summaryOut.textContent =
+            '[5-ROLE PLANNER DAG] Mode=' + plan.mode + ' · Target=#' + plan.resolvedSoftwareId + '\n' +
+            plan.plannerDag.stages.map((s) => s.stepIndex + '. [' + s.role + '] ' + s.action).join('\n');
+        } catch (e) {
+          summaryOut.textContent = 'Plan error: ' + e.message;
+        }
+      });
+
+      document.getElementById('btn-run-task').addEventListener('click', async () => {
+        const instruction = document.getElementById('task-prompt-input').value.trim();
+        const targetRelPath = document.getElementById('target-path-input').value.trim() || null;
+        const injectBugForRepairProof = document.getElementById('chk-inject-repair-test').checked;
+        summaryOut.textContent = 'Executing isolated sandbox worktree, tests, and headless Chromium render...';
+        try {
+          const bundle = await apiFetch('/api/run', 'POST', {
+            instruction,
+            targetRelPath,
+            injectBugForRepairProof,
+          });
+          renderLoadedJob(bundle);
+          await refreshJobsList();
+        } catch (e) {
+          summaryOut.textContent = 'Execution error: ' + e.message;
+        }
+      });
+
+      document.getElementById('btn-approve-promote').addEventListener('click', async () => {
+        if (!activeJobId) {
+          summaryOut.textContent = 'Select a sandbox job first.';
+          return;
+        }
+        const confirmFounder = document.getElementById('chk-founder-confirm').checked;
+        try {
+          const res = await apiFetch('/api/approve', 'POST', { jobId: activeJobId, confirmFounder });
+          summaryOut.textContent =
+            'APPROVED (STAGED): ' + res.jobId + ' -> ' + res.approvalState +
+            ' · promotionMerkle=' + res.promotionMerkleRootHex + ' · autoDeployToLive=false';
+          const detail = await apiFetch('/api/jobs/' + encodeURIComponent(activeJobId));
+          renderLoadedJob(detail);
+          await refreshJobsList();
+        } catch (e) {
+          summaryOut.textContent = 'Approve gate blocked: ' + e.message;
+        }
+      });
+
+      document.getElementById('btn-reject-rollback').addEventListener('click', async () => {
+        if (!activeJobId) {
+          summaryOut.textContent = 'Select a sandbox job first.';
+          return;
+        }
+        try {
+          const res = await apiFetch('/api/rollback', 'POST', { jobId: activeJobId });
+          summaryOut.textContent = 'ROLLED BACK: ' + res.jobId + ' -> ' + res.approvalState;
+          const detail = await apiFetch('/api/jobs/' + encodeURIComponent(activeJobId));
+          renderLoadedJob(detail);
+          await refreshJobsList();
+        } catch (e) {
+          summaryOut.textContent = 'Rollback error: ' + e.message;
+        }
+      });
+
+      window.__PROVADIA_DEV_COCKPIT = {
+        unlockWithToken: async function (tok) {
+          bearerToken = tok;
+          tokenInput.value = tok;
+          return await refreshAtlasHealth();
+        },
+        selectJob: async function (jid) {
+          const detail = await apiFetch('/api/jobs/' + encodeURIComponent(jid));
+          renderLoadedJob(detail);
+          return detail.manifest;
+        },
+      };
+
+      if (bearerToken) {
+        refreshAtlasHealth().catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SANDBOX-DEV-PROOF-JOB2-UTILITY-REPAIR",
+  "type": "object",
+  "properties": {
+    "grossCents": {
+      "type": [
+        "integer",
+        "string"
+      ],
+      "minimum": 0
+    },
+    "reserveBps": {
+      "type": [
+        "integer",
+        "string"
+      ],
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "operationsBps": {
+      "type": [
+        "integer",
+        "string"
+      ],
+      "minimum": 0,
+      "maximum": 10000
+    }
+  },
+  "additionalProperties": false
+}

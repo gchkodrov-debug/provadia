@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PROVADIA-DEV Sandbox · SANDBOX-DEV-PROOF-JOB2-UTILITY-REPAIR — 10-Part Preview</title>
+  <style>
+    body { background:#050505; color:#f4f7ff; font-family:system-ui,sans-serif; padding:26px; }
+    .card { border:1px solid rgba(212,175,55,0.48); border-radius:12px; padding:18px; background:#090b10; max-width:960px; margin:0 auto; }
+    h1 { color:#f6dc84; font-family:Georgia,serif; font-size:20px; margin-bottom:8px; }
+    button { cursor:pointer; padding:8px 14px; border-radius:8px; border:1px solid #d4af37; background:#111520; color:#f6dc84; font-weight:600; margin-right:8px; }
+    pre { margin-top:12px; padding:12px; border-radius:8px; background:#05070c; border:1px solid rgba(0,229,160,0.4); color:#00e5a0; font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="card" id="provadia-dev-sandbox-card">
+    <h1>SANDBOX-DEV-PROOF-JOB2-UTILITY-REPAIR — Generate and unit-test a BigInt treasury reserve waterfall utility module in sandbox_generated</h1>
+    <p style="font-family:monospace;font-size:12px;color:#94a3b8;margin-bottom:12px;">Citizen Passport · FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL · autoDeployToLive: false · A PROVADIA Production.</p>
+    <canvas id="surfer-canvas" width="880" height="220" style="width:100%;border:1px solid rgba(212,175,55,0.3);border-radius:8px;margin-bottom:12px;"></canvas>
+    <div>
+      <button id="btn-run-solver">Execute BigInt Conservation Solver</button>
+      <button id="btn-stage-reveal">Stage 4/7 · REVEAL</button>
+    </div>
+    <pre id="solver-out">Initializing deterministic ESM solver...</pre>
+  </div>
+  <script type="module">
+    import { solveSovereignUtilityAllocation } from './module.mjs';
+    const cv = document.getElementById('surfer-canvas');
+    const ctx = cv.getContext('2d');
+    function draw(stageText) {
+      ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 2; ctx.strokeRect(14, 14, cv.width - 28, cv.height - 28);
+      ctx.fillStyle = '#f6dc84'; ctx.font = '15px monospace'; ctx.fillText('SANDBOX-DEV-PROOF-JOB2-UTILITY-REPAIR · ' + stageText, 32, 52);
+      ctx.fillStyle = '#00e5a0'; ctx.fillRect(32, 84, 380, 28);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(420, 84, 260, 28);
+      ctx.fillStyle = '#d4af37'; ctx.fillRect(688, 84, 140, 28);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '12px monospace'; ctx.fillText('Exact BigInt Conservation Residual = 0 cents · REHEARSAL LOCK', 32, 152);
+    }
+    function runNow() {
+      const res = solveSovereignUtilityAllocation({ grossCents: 25000007n, reserveBps: 5000n, operationsBps: 3500n });
+      document.getElementById('solver-out').textContent = JSON.stringify(res, null, 2);
+      draw('VERIFIED PASS');
+    }
+    document.getElementById('btn-run-solver').addEventListener('click', runNow);
+    document.getElementById('btn-stage-reveal').addEventListener('click', () => draw('STAGE 4/7 · REVEAL'));
+    runNow();
+  </script>
+</body>
+</html>

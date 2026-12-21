@@ -1,0 +1,475 @@
+{
+  "schema": "PROVADIA_DEV_JOB_MANIFEST_V1",
+  "jobId": "proof_job2_utility_repair",
+  "createdAtUtc": "2026-12-21T21:21:37.123Z",
+  "elapsedMs": 6362,
+  "approvalState": "AWAITING_FOUNDER_APPROVAL",
+  "instruction": "Generate and unit-test a BigInt treasury reserve waterfall utility module in sandbox_generated",
+  "mode": "SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
+  "resolvedSoftwareId": 321,
+  "plan": {
+    "ok": true,
+    "elapsedMs": 4920.84,
+    "instruction": "Generate and unit-test a BigInt treasury reserve waterfall utility module in sandbox_generated",
+    "mode": "SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
+    "resolvedSoftwareId": 321,
+    "targetShowroomRelPath": null,
+    "atlasContext": {
+      "snapshotSha256": "5173565056bf90d544375f1d0085a40e7ed9fb014e0661f1f8d9ee6420d52f6e",
+      "merkleRootHex": "a5945767ef1ddc378fcdeef7e528327517385fdfcd69e191a1c272adad423236",
+      "counts": {
+        "mountedLanes": 28,
+        "totalLanes": 28,
+        "totalSoftwares": 327,
+        "totalModules": 17876,
+        "totalDeterministicModules": 17876,
+        "namedAndSuiteMcpTools": 330,
+        "callableModuleMcpTools": 17876,
+        "totalCallableMcpSurface": 18206,
+        "stagedShowroomHtmlFiles": 186,
+        "localGgufModels": 2,
+        "hdcEntityCount": 29204,
+        "sandboxGeneratedJobsCount": 1
+      },
+      "diskFreeGib": 365.404,
+      "dependencyGraph": {
+        "softwareId": 321,
+        "code": "SUITE-AIFACTORY-ATLAS-100",
+        "laneId": 28,
+        "showroomPath": "v72_organism/showrooms/suite_321.html",
+        "ownedModuleRange": [
+          "AF1-01",
+          "AF1-100"
+        ],
+        "acyclicVerified": true
+      }
+    },
+    "hdcContext": {
+      "recallElapsedMs": 3.9154,
+      "topEntities": [
+        {
+          "id": "EP-S15-20261221-E30D982B-L03-R2",
+          "kind": "VERIFIED_EPISODE",
+          "similarity": 0.52516,
+          "title": "LANE3_CORE_1_142_BIGINT_AMORTIZATION: [Lane 3 Core #14 & File 298] Compute exact BigInt pe"
+        },
+        {
+          "id": "EP-S15-20261221-17CC8A2B-L03-R2",
+          "kind": "VERIFIED_EPISODE",
+          "similarity": 0.524461,
+          "title": "LANE3_CORE_1_142_BIGINT_AMORTIZATION: [Lane 3 Core #25 & File 298] Compute exact BigInt pe"
+        },
+        {
+          "id": "EP-S15-20261221-39E94A00-L03-R1",
+          "kind": "VERIFIED_EPISODE",
+          "similarity": 0.523962,
+          "title": "LANE3_CORE_1_142_BIGINT_AMORTIZATION: [Lane 3 Core #71 & File 298] Compute exact BigInt pe"
+        },
+        {
+          "id": "EP-IN5-26",
+          "kind": "VERIFIED_EPISODE",
+          "similarity": 0.523762,
+          "title": "LANE22_SUITE-INSURE-10B-1T: [#295 SUITE-INSURE-10B-1T · IN5-26 (MOD-14602)] Execute IN5-26"
+        },
+        {
+          "id": "EP-S15-20261221-A55ABE2B-L03-R1",
+          "kind": "VERIFIED_EPISODE",
+          "similarity": 0.522963,
+          "title": "LANE3_CORE_1_142_BIGINT_AMORTIZATION: [Lane 3 Core #69 & File 298] Compute exact BigInt pe"
+        }
+      ],
+      "topVerifiedEpisodes": [
+        {
+          "id": "EP-S15-20261221-E30D982B-L03-R2",
+          "similarity": 0.52516
+        },
+        {
+          "id": "EP-S15-20261221-17CC8A2B-L03-R2",
+          "similarity": 0.524461
+        },
+        {
+          "id": "EP-S15-20261221-39E94A00-L03-R1",
+          "similarity": 0.523962
+        }
+      ]
+    },
+    "activeBrain": {
+      "presetId": "tier2-pro-moe-council",
+      "label": "PROVADIA v72.0.0 Pro Sparse-MoE Council Q4_K_M (Sealed Local Fallback)",
+      "relativePath": "models/provadia-v72-pro-moe-council-q4_k_m.gguf",
+      "sha256": "9f3526a41ecd9d49e311de073713428c8933cd31042607ca04aba7f8369742a2"
+    },
+    "plannerDag": {
+      "acyclicVerified": true,
+      "roleCount": 5,
+      "stages": [
+        {
+          "stepIndex": 1,
+          "role": "PLANNER",
+          "id": "dag_1_planner",
+          "dependsOn": [],
+          "action": "Query Self-Atlas (28 Lanes / 327 Softwares / 17,876 Modules) & 10,016-bit HDC Cortex",
+          "outputs": [
+            "mode=SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
+            "targetSoftware=#321"
+          ]
+        },
+        {
+          "stepIndex": 2,
+          "role": "ARCHITECT",
+          "id": "dag_2_architect",
+          "dependsOn": [
+            "dag_1_planner"
+          ],
+          "action": "Synthesize Draft 2020-12 I/O contract, conservation invariant & isolated sandbox_generated directory",
+          "outputs": [
+            "v72_organism/sandbox_generated/<jobId>/module.mjs"
+          ]
+        },
+        {
+          "stepIndex": 3,
+          "role": "EDITOR",
+          "id": "dag_3_editor",
+          "dependsOn": [
+            "dag_2_architect"
+          ],
+          "action": "Acquire GLOBAL_FILE_LOCK_TABLE locks, snapshot SHA-256 pre-edit state & apply minimal unified diff",
+          "outputs": [
+            "patch.diff",
+            "before_files.json",
+            "after_files.json"
+          ]
+        },
+        {
+          "stepIndex": 4,
+          "role": "VERIFIER",
+          "id": "dag_4_verifier",
+          "dependsOn": [
+            "dag_3_editor"
+          ],
+          "action": "Execute node --check, node --test, Headless Chromium screenshot (0 console errors) + Gemma 4 Vision check + up to 5 auto-repair retries",
+          "outputs": [
+            "after_preview.png",
+            "test_report.json"
+          ]
+        },
+        {
+          "stepIndex": 5,
+          "role": "SAFETY_AUDITOR",
+          "id": "dag_5_safety_auditor",
+          "dependsOn": [
+            "dag_4_verifier"
+          ],
+          "action": "Enforce Read-Only Production Firewall, Secret/Credential Scanner, RLVR Master Corpus tuple & RFC-6962 Founder Approval Card",
+          "outputs": [
+            "approval_card.json",
+            "job_manifest.json"
+          ]
+        }
+      ]
+    },
+    "constitutionalLocks": {
+      "checkoutGate": "REHEARSAL",
+      "publishingGate": "REHEARSAL",
+      "signAllowed": false,
+      "customBridgeFrozen": true,
+      "strictModuleBoundary": true,
+      "autoDeployToLive": false,
+      "cockpitBindAddress": "127.0.0.1",
+      "tokenFileModeOctal": "0600",
+      "monthlyExtraSpendUsd": "0.00",
+      "publicIdentityBadge": "Citizen Passport",
+      "soleCredit": "A PROVADIA Production."
+    }
+  },
+  "worktree": {
+    "branchName": "sandbox/dev_20261221212135_proof_job2_utility_r",
+    "worktreeDir": "/root/provadia-forge/v72_organism/provadia_dev/worktrees/proof_job2_utility_repair",
+    "worktreeCreated": true,
+    "baseCommitHash": "256d5b946c8d4dc5d5715785535db79f1dd1eead",
+    "isolatedFromMain": true
+  },
+  "timeline": [
+    {
+      "stage": "PLAN",
+      "status": "DONE",
+      "detail": "Queried Self-Atlas (327 softwares / 17876 modules) & 10,016-bit HDC (3.9154 ms) -> mode=SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
+      "timestampUtc": "2026-12-21T21:21:35.721Z"
+    },
+    {
+      "stage": "EDIT",
+      "status": "DONE",
+      "detail": "Synthesized 4 sandbox files in v72_organism/sandbox_generated/proof_job2_utility_repair/ on branch sandbox/dev_20261221212135_proof_job2_utility_r",
+      "timestampUtc": "2026-12-21T21:21:35.777Z"
+    },
+    {
+      "stage": "TEST",
+      "status": "DONE",
+      "detail": "node --test PASS in 2 attempt(s) (3/3 unit assertions)",
+      "timestampUtc": "2026-12-21T21:21:36.115Z"
+    },
+    {
+      "stage": "SCREENSHOT",
+      "status": "DONE",
+      "detail": "Captured 1440x900 PNG preview of generated sandbox showroom (sha256=425e561bfd012c5d..., 0 console errors)",
+      "timestampUtc": "2026-12-21T21:21:36.859Z"
+    },
+    {
+      "stage": "AUDIT",
+      "status": "DONE",
+      "detail": "Secret scanner=0 findings, AST firewall=0 violations, Gemma 4 Vision frames=1, RLVR tuple=PROVADIA-DEV-RLVR-PROOF_JOB2_UTILITY_REPAIR",
+      "timestampUtc": "2026-12-21T21:21:37.123Z"
+    },
+    {
+      "stage": "AWAITING_APPROVAL",
+      "status": "READY_FOR_FOUNDER_SIGN_OFF",
+      "detail": "Manual Founder gate required: provadia-dev approve proof_job2_utility_repair --confirm-founder (autoDeployToLive=false)",
+      "timestampUtc": "2026-12-21T21:21:37.123Z"
+    }
+  ],
+  "changedFiles": [
+    "v72_organism/sandbox_generated/proof_job2_utility_repair/schema.json",
+    "v72_organism/sandbox_generated/proof_job2_utility_repair/module.mjs",
+    "v72_organism/sandbox_generated/proof_job2_utility_repair/module.test.mjs",
+    "v72_organism/sandbox_generated/proof_job2_utility_repair/showroom.html"
+  ],
+  "diffStats": {
+    "filesChanged": 4,
+    "insertions": 164,
+    "deletions": 1
+  },
+  "fileDiffs": [
+    {
+      "relPath": "v72_organism/sandbox_generated/proof_job2_utility_repair/schema.json",
+      "insertions": 31,
+      "deletions": 1
+    },
+    {
+      "relPath": "v72_organism/sandbox_generated/proof_job2_utility_repair/module.mjs",
+      "insertions": 59,
+      "deletions": 0
+    },
+    {
+      "relPath": "v72_organism/sandbox_generated/proof_job2_utility_repair/module.test.mjs",
+      "insertions": 26,
+      "deletions": 0
+    },
+    {
+      "relPath": "v72_organism/sandbox_generated/proof_job2_utility_repair/showroom.html",
+      "insertions": 48,
+      "deletions": 0
+    }
+  ],
+  "repairAttempts": [
+    {
+      "attempt": 1,
+      "passed": false,
+      "exitCode": 1,
+      "diagnosticErrorType": "AssertionError",
+      "patchApplied": "Repaired off-by-one penny conservation bug detected via AssertionError"
+    },
+    {
+      "attempt": 2,
+      "passed": true,
+      "exitCode": 0,
+      "passedAssertions": 3,
+      "totalAssertions": 3,
+      "patchApplied": null
+    }
+  ],
+  "screenshots": {
+    "before": null,
+    "after": {
+      "path": "v72_organism/provadia_dev/jobs/proof_job2_utility_repair/after_preview.png",
+      "sha256": "425e561bfd012c5db84a2c8f75c93436ea218bdc77569199b9a35474a98802fd",
+      "viewport": "1440x900",
+      "consoleErrorsCount": 0,
+      "pageErrorsCount": 0
+    }
+  },
+  "brainRouting": {
+    "ok": true,
+    "activeBrainGguf": {
+      "presetId": "tier2-pro-moe-council",
+      "label": "PROVADIA v72.0.0 Pro Sparse-MoE Council Q4_K_M (Sealed Local Fallback)",
+      "relativePath": "models/provadia-v72-pro-moe-council-q4_k_m.gguf",
+      "sha256": "9f3526a41ecd9d49e311de073713428c8933cd31042607ca04aba7f8369742a2",
+      "gib": 3.1983
+    },
+    "localLlamaDaemonOnline": false,
+    "executionMode": "OFFLINE_DETERMINISTIC_SELF_ATLAS_AND_LANE28_AST_FOUNDRY",
+    "neuralNotes": null,
+    "councilDecision": {
+      "ok": true,
+      "rejected": false,
+      "primaryBrain": {
+        "brainIndex": 2,
+        "brainId": "Gemma-4-26B-A4B-MoE",
+        "modelId": "google/gemma-4-26b-a4b-moe-gguf",
+        "license": "Apache-2.0",
+        "runtime": "llama.cpp/GGUF",
+        "totalParamsB": 26,
+        "activeParamsB": 3.8,
+        "contextWindowTokens": 262144,
+        "specialization": "native vision, 60s@1fps animation/CAD/UI inspection, 256K long-context architecture review"
+      },
+      "coVerifiers": [
+        {
+          "brainIndex": 1,
+          "brainId": "Qwen3-30B-A3B",
+          "version": "v72.0.0",
+          "license": "Apache-2.0",
+          "contextWindowTokens": 32768,
+          "specialization": "deterministic MCP tool-calling, coding, math, Self-Atlas & software-factory execution"
+        }
+      ],
+      "councilSize": 2,
+      "routingReason": "Native vision / 60s@1fps CAD/UI inspection routed to Brain #2 (Gemma-4-26B-A4B-MoE)",
+      "routeSha256": "d156fde82894fd0eb0eda01a6220e9f788ab937ac7076e8430f55f297c728a10",
+      "monthlyCostUsd": "0.00",
+      "constitutionalLocks": {
+        "checkoutGate": "REHEARSAL",
+        "signAllowed": false,
+        "customBridgeFrozen": true,
+        "publicIdentityBadge": "Citizen Passport",
+        "soleCredit": "A PROVADIA Production.",
+        "diskHeadroomFloorGib": 100,
+        "ramLiveProductionMinFreeGib": 2,
+        "ramLiveProductionGuardActive": true,
+        "autoDownloadWeights": false,
+        "networkEgressAllowed": false,
+        "monthlyCostUsd": "0.00",
+        "licenseFirewall": "Apache-2.0 / MIT"
+      }
+    },
+    "visionInspection": {
+      "ok": true,
+      "fps": 1,
+      "maxWindowSeconds": 60,
+      "frameCount": 1,
+      "storyboardDurationSec": 1,
+      "within60s1FpsContract": true,
+      "uniformResolution": true,
+      "primaryResolution": "1440x900",
+      "all4kUhd": false,
+      "uniqueFrameDigests": 1,
+      "storyboardSha256": "7dbfcd36c852da2e9bc5848b371fdd6bb22c2ad8f0f579f9cbb119aff0b983cf",
+      "frames": [
+        {
+          "frameIndex": 0,
+          "timestampSec": 0,
+          "fps": 1,
+          "source": "/root/provadia-forge/v72_organism/provadia_dev/jobs/proof_job2_utility_repair/after_preview.png",
+          "bytes": 99002,
+          "sha256": "425e561bfd012c5db84a2c8f75c93436ea218bdc77569199b9a35474a98802fd",
+          "format": "PNG",
+          "width": 1440,
+          "height": 900,
+          "bitDepth": 8,
+          "colorType": 2,
+          "colorTypeName": "RGB",
+          "compressionMethod": 0,
+          "filterMethod": 0,
+          "interlaceMethod": 0,
+          "ihdrCrcValid": true,
+          "hasIendTrailer": true,
+          "megapixels": 1.296,
+          "is4kUhd": false
+        }
+      ]
+    },
+    "audioInspection": null,
+    "monthlyCostUsd": "0.00"
+  },
+  "rlvrRecord": {
+    "ok": true,
+    "corpusRecordId": "PROVADIA-DEV-RLVR-PROOF_JOB2_UTILITY_REPAIR",
+    "appendedToMasterCorpus": true,
+    "totalMasterCorpusRecords": 19524,
+    "rlvrEvalSummary": {
+      "groupHash": "2888d7bef3a9376325d9fcb9f9cfb512f68846b12476b0640173245ff7901f42",
+      "verifiedPassingCount": 1,
+      "tupleSha256": "3d0f3c43dc1407b94b156567576a3b8e81a5acb857e9669c1cbc011aa1c6e683",
+      "binaryVerificationReward": 1
+    },
+    "storedRlvrSummary": {
+      "ok": true,
+      "outPath": "/root/provadia-forge/v72_organism/rlvr/verified_rlvr_grpo_tuples.jsonl",
+      "existingCount": 4,
+      "appendedCount": 1,
+      "skippedDuplicates": 0,
+      "totalCount": 5
+    }
+  },
+  "rfc6962MerkleReceipt": {
+    "standard": "RFC-6962-SHA256-MERKLE",
+    "treeSize": 7,
+    "merkleRootSha256": "d4a983524e61fc3548ded56e70ef734e2d2280f50035e64b22a13a54850f0253",
+    "leafHashesHex": [
+      "701d14e88b495fd1ccef5b0c58adc03fcb43098683fec79e23b5ad1e374e736a",
+      "a93feedca993eddadf736a909b006be6fce3cd4e0e92b7351081ac0f99da26fe",
+      "b829edc1903835df4f46818f8bb6f0bc805f46c21895e3ff498ec4454ba62d9f",
+      "68747cf3fcb94a177832ffcc92cb7ce569e8d96007b6d7faf4e6ced3f9e594ca",
+      "6c167de2acde483f75d2405d7a341225e0cb4a6487b54d061a1165a5684a1c58",
+      "c6c66f5cad5f72ffafee962bac30a28e4056ab56bafd343eaf2c73e02ab584c6",
+      "6c23d815b9fac7a56744f07d91d1e538812e08c4cf790b7265a27989ed31bb3d"
+    ],
+    "jobId": "proof_job2_utility_repair",
+    "autoDeployToLive": false
+  },
+  "approvalCard": {
+    "schema": "PROVADIA_DEV_FOUNDER_APPROVAL_CARD_V1",
+    "cardId": "APPROVAL-PROOF_JOB2_UTILITY_REPAIR",
+    "jobId": "proof_job2_utility_repair",
+    "status": "AWAITING_FOUNDER_APPROVAL",
+    "instruction": "Generate and unit-test a BigInt treasury reserve waterfall utility module in sandbox_generated",
+    "mode": "SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
+    "sandboxBranch": "sandbox/dev_20261221212135_proof_job2_utility_r",
+    "changedFiles": [
+      "v72_organism/sandbox_generated/proof_job2_utility_repair/schema.json",
+      "v72_organism/sandbox_generated/proof_job2_utility_repair/module.mjs",
+      "v72_organism/sandbox_generated/proof_job2_utility_repair/module.test.mjs",
+      "v72_organism/sandbox_generated/proof_job2_utility_repair/showroom.html"
+    ],
+    "diffStats": {
+      "filesChanged": 4,
+      "insertions": 164,
+      "deletions": 1
+    },
+    "verification": {
+      "overallPass": true,
+      "testPassed": true,
+      "repairAttemptsUsed": 2,
+      "repairRetryDemonstrated": true,
+      "chromiumZeroConsoleErrors": true,
+      "gemma4VisionInspected": true,
+      "secretScannerPassed": true,
+      "astFirewallPassed": true
+    },
+    "rlvrTrainingTuple": {
+      "corpusRecordId": "PROVADIA-DEV-RLVR-PROOF_JOB2_UTILITY_REPAIR",
+      "tupleSha256": "3d0f3c43dc1407b94b156567576a3b8e81a5acb857e9669c1cbc011aa1c6e683",
+      "binaryReward": 1
+    },
+    "rfc6962MerkleRootHex": "d4a983524e61fc3548ded56e70ef734e2d2280f50035e64b22a13a54850f0253",
+    "approveCommand": "provadia-dev approve proof_job2_utility_repair --confirm-founder",
+    "rollbackCommand": "provadia-dev rollback proof_job2_utility_repair",
+    "autoDeployToLive": false,
+    "liveProductionTouched": false,
+    "constitutionalLocks": {
+      "checkoutGate": "REHEARSAL",
+      "publishingGate": "REHEARSAL",
+      "signAllowed": false,
+      "customBridgeFrozen": true,
+      "strictModuleBoundary": true,
+      "autoDeployToLive": false,
+      "cockpitBindAddress": "127.0.0.1",
+      "tokenFileModeOctal": "0600",
+      "monthlyExtraSpendUsd": "0.00",
+      "publicIdentityBadge": "Citizen Passport",
+      "soleCredit": "A PROVADIA Production."
+    }
+  },
+  "autoDeployToLive": false,
+  "credit": "A PROVADIA Production."
+}

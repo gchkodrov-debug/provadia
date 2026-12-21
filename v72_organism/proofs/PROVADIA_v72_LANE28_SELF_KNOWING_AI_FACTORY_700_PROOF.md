@@ -3,7 +3,7 @@
 **Production Credit:** A PROVADIA Production.  
 **Public Identity UI:** Anonymous `Citizen Passport` (`0` personal names exposed)  
 **Isolated Forge Branch:** `v72-provadia-model-organism` (`origin/main` @ `7c74e6bb79c090631f7dd55ee8baec5334cf08ce` 100% untouched)  
-**Active Constitutional Locks:** `FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL` | `FOUNDER_LIVE_PUBLISHING_GATE = REHEARSAL` | `signAllowed: false` | `customBridgeFrozen: true` | `STRICT_MODULE_BOUNDARY: true` | `$0.00/mo` extra spend | Zero Ollama | Zero OpenRouter | Zero paid APIs  
+**Active Constitutional Locks:** `FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL` | `FOUNDER_LIVE_PUBLISHING_GATE = REHEARSAL` | `signAllowed: false` | `customBridgeFrozen: true` | `STRICT_MODULE_BOUNDARY: true` | `$0.00/mo` extra spend | Zero Legacy Proxy Backends | Zero paid APIs  
 **Live Production & RunPod Protection:** `16/16` live `v59.0.0-LIVE` systemd units (`12` services + `4` timers) untouched | `17/17` frozen `BLUEPRINT_LOCK.json` 3D files intact (`07bbfe60f6883ac4ad4758f6c907d6df42b33651a4622af307e1799d40cab285`) | RunPod `valid_pink_swallow` untouched | `provadia-v72-self-improve.timer` active hourly  
 
 ---

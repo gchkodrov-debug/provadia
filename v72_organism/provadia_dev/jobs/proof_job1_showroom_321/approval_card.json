@@ -1,0 +1,50 @@
+{
+  "schema": "PROVADIA_DEV_FOUNDER_APPROVAL_CARD_V1",
+  "cardId": "APPROVAL-PROOF_JOB1_SHOWROOM_321",
+  "jobId": "proof_job1_showroom_321",
+  "status": "AWAITING_FOUNDER_APPROVAL",
+  "instruction": "Modify a copy of showroom suite_321.html card inside an isolated sandbox with Sovereign Operator telemetry seal",
+  "mode": "SANDBOX_SHOWROOM_UI_EDIT",
+  "sandboxBranch": "sandbox/dev_20261221212058_proof_job1_showroom_",
+  "changedFiles": [
+    "v72_organism/showrooms/suite_321.html"
+  ],
+  "diffStats": {
+    "filesChanged": 1,
+    "insertions": 4,
+    "deletions": 0
+  },
+  "verification": {
+    "overallPass": true,
+    "testPassed": true,
+    "repairAttemptsUsed": 1,
+    "repairRetryDemonstrated": false,
+    "chromiumZeroConsoleErrors": true,
+    "gemma4VisionInspected": true,
+    "secretScannerPassed": true,
+    "astFirewallPassed": true
+  },
+  "rlvrTrainingTuple": {
+    "corpusRecordId": "PROVADIA-DEV-RLVR-PROOF_JOB1_SHOWROOM_321",
+    "tupleSha256": "87f74a40d352ddec1a3b016207b7156c70904e78ed67768f4cfa1ef59eb2b385",
+    "binaryReward": 1
+  },
+  "rfc6962MerkleRootHex": "f813d2c66bae1473ca982d4a337f8c365297bf9d31ca26f99791ee8cae0254d9",
+  "approveCommand": "provadia-dev approve proof_job1_showroom_321 --confirm-founder",
+  "rollbackCommand": "provadia-dev rollback proof_job1_showroom_321",
+  "autoDeployToLive": false,
+  "liveProductionTouched": false,
+  "constitutionalLocks": {
+    "checkoutGate": "REHEARSAL",
+    "publishingGate": "REHEARSAL",
+    "signAllowed": false,
+    "customBridgeFrozen": true,
+    "strictModuleBoundary": true,
+    "autoDeployToLive": false,
+    "cockpitBindAddress": "127.0.0.1",
+    "tokenFileModeOctal": "0600",
+    "monthlyExtraSpendUsd": "0.00",
+    "publicIdentityBadge": "Citizen Passport",
+    "soleCredit": "A PROVADIA Production."
+  }
+}
