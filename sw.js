@@ -20,8 +20,8 @@ const SW_RELEASE_VERSION = '59.0.0-enterprise-orbit-abyss-grandprix';
  * (4) activate deletes EVERY cache that is not this version (v54 included);
  * (5) navigations are network-first with no HTTP-cache reuse, cache only as
  * an offline fallback from THIS version. Everything else is untouched. */
-const CACHE_NAME = 'provadia-shell-v59-0-1';
-const COMPUTER_CACHE_NAME = 'provadia-computer-v59-0-1';
+const CACHE_NAME = 'provadia-shell-v59-0-2';
+const COMPUTER_CACHE_NAME = 'provadia-computer-v59-0-2';
 const SHELL_STAGING_CACHE = CACHE_NAME + '__staging';
 const COMPUTER_STAGING_CACHE = COMPUTER_CACHE_NAME + '__staging';
 const MANAGED_SHELL_PREFIX = 'provadia-shell-';
@@ -2107,7 +2107,7 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "scope": "shell",
     "expectedType": "json",
     "bytes": 3533,
-    "sha256": "14831d517c913b62771da416ab4c06e627d6a68021310579d2560d641547539b"
+    "sha256": "596b4bb47147ec9d97c373fa7a42a1940888e55f22fe571c750f5ec7f1d51529"
   },
   "/src/suites/spatial-empire/index.mjs": {
     "required": true,
