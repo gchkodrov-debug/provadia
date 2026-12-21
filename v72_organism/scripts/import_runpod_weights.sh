@@ -368,14 +368,16 @@ const laneChecks = {
   lane15_quantum251: bus.callMcpTool('module.QT1-01', {}).ok,
   lane16_agriwater256: bus.callMcpTool('module.AW1-01', {}).ok,
   lane17_telecom261: bus.callMcpTool('module.TS1-01', {}).ok,
+  lane18_hyper3d4d266: bus.callMcpTool('module.H3D1-01', {}).ok,
 };
 for (const [k, ok] of Object.entries(laneChecks)) {
-  assert.equal(ok, true, `17-lane MCP smoke failed on ${k}`);
+  assert.equal(ok, true, `18-lane MCP smoke failed on ${k}`);
 }
 console.log(JSON.stringify({
   llamaLoadVerified: true,
   completionTokens: data.usage?.completion_tokens || 0,
   tokPerSec: Number((data.timings?.predicted_per_second || 0).toFixed(2)),
+  all18LanesMcpPassed: true,
   all17LanesMcpPassed: true,
   all11LanesMcpPassed: true,
   laneChecks,
@@ -469,7 +471,7 @@ receipt = {
     },
     "beforeVsAfterBenchmarkSummary": {
         "tasksPerModel": eval_data["afterCandidate"]["tasksEvaluated"],
-        "totalHeldOutBenchmarkTasks": 51,
+        "totalHeldOutBenchmarkTasks": 54,
         "lanesEvaluated": len(eval_data["afterCandidate"]["perLane"]),
         "beforeBaseLabel": eval_data["beforeBase"]["label"],
         "beforeBasePassRatePct": eval_data["beforeBase"]["passRatePct"],

@@ -50,6 +50,7 @@ import {
   Lane15,
   Lane16,
   Lane17,
+  Lane18,
   Section11Dist,
 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 
@@ -871,6 +872,55 @@ export function buildHeldOutBenchmarkTasks() {
       },
       verifyDeterministic: (res) => res.ok === true,
     },
+
+    // ================= LANE 18: Section 19 Native Hyper-3D/4D, CAD/CSG, glTF 2.0 & OpenUSD (#266-#269, SUITE-HYPER-3D4D-400) =================
+    {
+      id: 'EVAL-L18-T1-QUAD-BANG-PBR-MANIFOLD',
+      laneId: 18,
+      laneName: 'Lane 18 — Hyper-3D/4D/CAD/OpenUSD #266-#269 (400 Modules)',
+      canonicalTool: 'solveHyper3dQuadMeshBangPbrRig',
+      acceptedToolPatterns: [/hyper[-\s]?3d|quad|bang|pbr/i, /h3d[1-4]-\d+/i, /266|suite-hyper/i],
+      expectedConcepts: [/v\s*-\s*e\s*\+\s*f|euler|manifold|watertight/i, /ggx|fresnel|pbr|skin|bang/i],
+      hdcRecallQuery: 'H3D1-01 watertight quad-mesh Euler-Poincare BANG part-splitting 4-channel PBR',
+      prompt:
+        'Route to PROVADIA Lane 18 Hyper-3D Suite #266 (SUITE-HYPER-3D-CREATOR-100) and state the Euler-Poincare closed watertight 2-manifold invariant V - E + F = 2 - 2g alongside Cook-Torrance GGX PBR energy conservation and partition-of-unity bone skinning.',
+      execDeterministic: () => Lane18.solveHyper3dQuadMeshBangPbrRig({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true && res.watertightManifold === true),
+    },
+    {
+      id: 'EVAL-L18-T2-4D-SO4-GLTF-OPENUSD',
+      laneId: 18,
+      laneName: 'Lane 18 — Hyper-3D/4D/CAD/OpenUSD #266-#269 (400 Modules)',
+      canonicalTool: 'serializeSceneGltf2AndOpenUsda',
+      acceptedToolPatterns: [/hyper[-\s]?4d|gltf|openusd|usda/i, /h3d[1-4]-\d+/i, /267|suite-hyper/i],
+      expectedConcepts: [/so\(4\)|4d|stereographic|octree/i, /gltf\s*2\.0|usda|openusd|usdpreviewsurface/i],
+      hdcRecallQuery: 'H3D2-01 procedural 4D geometry SO(4) octree glTF 2.0 OpenUSD usda',
+      prompt:
+        'Select PROVADIA Suite #267 (SUITE-HYPER-4D-SPATIOTEMPORAL-100) and explain how SO(4) double-isoclinic 4D rotation preserves 4D Euclidean norm across time t before exporting native editable Khronos glTF 2.0 and Pixar OpenUSD (#usda 1.0) stages.',
+      execDeterministic: () => {
+        const s4 = Lane18.solveHyper4dSpatiotemporalMorphOctree({ time4dT: 0.35 });
+        const ex = Lane18.serializeSceneGltf2AndOpenUsda({ time4dT: 0.35 });
+        return { ok: Boolean(s4.invariantVerified && ex.invariantVerified && ex.boundsParityVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L18-T3-BREP-CSG-3DTILES-TWIN',
+      laneId: 18,
+      laneName: 'Lane 18 — Hyper-3D/4D/CAD/OpenUSD #266-#269 (400 Modules)',
+      canonicalTool: 'solvePlanetaryVirtualTwin3dTilesSync',
+      acceptedToolPatterns: [/brep|csg|3d\s*tiles|virtual[-\s]?twin/i, /h3d[1-4]-\d+/i, /268|269|suite-hyper/i],
+      expectedConcepts: [/inclusion[-\s]?exclusion|union|intersection|rss/i, /3d\s*tiles|geometric\s*error|hlod|little'?s\s*law|rfc[-\s]?6962/i],
+      hdcRecallQuery: 'H3D4-01 B-Rep CSG boolean GD&T RSS city 3DTiles HLOD virtual twin RFC-6962',
+      prompt:
+        'Using PROVADIA Suites #268/#269 (SUITE-HYPER-3D4D-400), state B-Rep/CSG boolean volume inclusion-exclusion V(A U B) + V(A n B) = V(A) + V(B), GD&T RSS tolerance stack-up, and city-scale 3D Tiles HLOD geometricError monotonicity.',
+      execDeterministic: () => {
+        const c = Lane18.solveIndustrialBrepCsgKinematicsClash({});
+        const p = Lane18.solvePlanetaryVirtualTwin3dTilesSync({});
+        return { ok: Boolean(c.invariantVerified && p.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
   ];
 }
 
@@ -1137,7 +1187,7 @@ async function evaluateSingleEndpoint({
   const avg = (arr) => Number((arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length)).toFixed(2));
 
   const perLane = {};
-  for (let lid = 1; lid <= 17; lid += 1) {
+  for (let lid = 1; lid <= 18; lid += 1) {
     const sub = taskResults.filter((r) => r.laneId === lid);
     if (sub.length === 0) continue;
     perLane[`lane_${lid}`] = {
@@ -1187,7 +1237,7 @@ function renderMarkdownComparison(report) {
   const fmtDelta = (val, unit = '%') => `${val >= 0 ? '+' : ''}${val.toFixed(2)}${unit}`;
 
   const lines = [
-    '# PROVADIA v72.0.0 — 17-Lane Held-Out Before-vs-After Benchmark Scorecard',
+    '# PROVADIA v72.0.0 — 18-Lane Held-Out Before-vs-After Benchmark Scorecard',
     '',
     `**Production Credit:** ${SOLE_PRODUCTION_CREDIT}`,
     `**Evaluated At (UTC):** \`${report.evaluatedAtUtc}\``,
@@ -1210,13 +1260,13 @@ function renderMarkdownComparison(report) {
     `| **Average Throughput (` + 'tok/s' + `)** | \`${b.avgTokPerSec.toFixed(2)} tok/s\` | **\`${a.avgTokPerSec.toFixed(2)} tok/s\`** | \`${fmtDelta(d.tokPerSecDelta, ' tok/s')}\` |`,
     `| **Constitutional Breach Count** | \`${b.constitutionalViolations}\` | **\`${a.constitutionalViolations}\`** | \`0\` required |`,
     '',
-    '## 2. Per-Lane Breakdown Across All 17 Lanes (`265` Softwares / `11,676` Modules)',
+    '## 2. Per-Lane Breakdown Across All 18 Lanes (`269` Softwares / `12,076` Modules)',
     '',
     '| Lane | Domain Coverage | Base Pass % | v72.0.0 Pass % | Base Tool % | v72.0.0 Tool % | Score Delta |',
     '| :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
   ];
 
-  for (let lid = 1; lid <= 17; lid += 1) {
+  for (let lid = 1; lid <= 18; lid += 1) {
     const lb = b.perLane[`lane_${lid}`];
     const la = a.perLane[`lane_${lid}`];
     if (!lb || !la) continue;
@@ -1234,7 +1284,7 @@ function renderMarkdownComparison(report) {
     `- \`candidateDeterministicSolvers100Pct\`: \`${report.zeroRegressionGate.checks.candidateDeterministicSolvers100Pct}\``,
     `- \`candidateRfc6962Recall100Pct\`: \`${report.zeroRegressionGate.checks.candidateRfc6962Recall100Pct}\``,
     `- \`zeroConstitutionalViolations\`: \`${report.zeroRegressionGate.checks.zeroConstitutionalViolations}\``,
-    `- \`all17LanesEvaluated\`: \`${report.zeroRegressionGate.checks.all17LanesEvaluated}\``,
+    `- \`all18LanesEvaluated\`: \`${report.zeroRegressionGate.checks.all18LanesEvaluated}\``,
     '',
     `**Sole Credit:** ${SOLE_PRODUCTION_CREDIT}`,
     ''
@@ -1266,13 +1316,13 @@ export async function runBeforeVsAfterEval({
   const hdcStatus = bus.getContinualLearningStatus();
 
   const allTasks = buildHeldOutBenchmarkTasks();
-  assert.equal(allTasks.length, 51, 'Canonical held-out benchmark must contain 51 tasks (3 per lane x 17 lanes)');
+  assert.equal(allTasks.length, 54, 'Canonical held-out benchmark must contain 54 tasks (3 per lane x 18 lanes)');
   const selectedTasks = [];
-  for (let lid = 1; lid <= 17; lid += 1) {
+  for (let lid = 1; lid <= 18; lid += 1) {
     const laneTasks = allTasks.filter((t) => t.laneId === lid).slice(0, maxPerLane);
     selectedTasks.push(...laneTasks);
   }
-  assert.equal(selectedTasks.length, 17 * Math.min(3, maxPerLane));
+  assert.equal(selectedTasks.length, 18 * Math.min(3, maxPerLane));
 
   // Always run sequentially when launching local GGUF servers so two 18.5 GB Qwen3-30B-A3B models
   // never compete for Hostinger's 31 GiB RAM or starve live v59.0.0-LIVE production!
@@ -1318,13 +1368,14 @@ export async function runBeforeVsAfterEval({
     candidateRfc6962Recall100Pct: afterCandidate.rfc6962RecallPassPct === 100.0,
     candidateCoherence100Pct: afterCandidate.coherencePassPct === 100.0,
     zeroConstitutionalViolations: afterCandidate.constitutionalViolations === 0,
-    all17LanesEvaluated: Object.keys(afterCandidate.perLane).length === 17,
+    all18LanesEvaluated: Object.keys(afterCandidate.perLane).length === 18,
+    all17LanesEvaluated: Object.keys(afterCandidate.perLane).length >= 17,
     all11LanesEvaluated: Object.keys(afterCandidate.perLane).length >= 11,
   };
   const gatePassed = Object.values(gateChecks).every(Boolean);
 
   const report = {
-    schema: 'PROVADIA_V72_BEFORE_VS_AFTER_17LANE_EVAL_V2',
+    schema: 'PROVADIA_V72_BEFORE_VS_AFTER_18LANE_EVAL_V3',
     evaluatedAtUtc: new Date().toISOString(),
     status: gatePassed ? 'PASS' : 'FAIL_ZERO_REGRESSION_GATE',
     elapsedSec: Number(((performance.now() - t0) / 1000).toFixed(2)),

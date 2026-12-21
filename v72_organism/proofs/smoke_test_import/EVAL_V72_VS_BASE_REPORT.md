@@ -1,9 +1,9 @@
-# PROVADIA v72.0.0 — 17-Lane Held-Out Before-vs-After Benchmark Scorecard
+# PROVADIA v72.0.0 — 18-Lane Held-Out Before-vs-After Benchmark Scorecard
 
 **Production Credit:** A PROVADIA Production.
-**Evaluated At (UTC):** `2026-12-21T18:04:30.025Z`
-**Organism Scope:** `17 Lanes · 265 Softwares · 11676 Deterministic Modules · 10016-Bit HDC Cortex`
-**RFC-6962 Verified-Episode Journal:** `4559` episodes (Merkle root `57ec284f1767401a881170beb2dacec1e67c65f711d26a20c9439b46d05ddca3`)
+**Evaluated At (UTC):** `2026-12-21T19:58:32.633Z`
+**Organism Scope:** `18 Lanes · 269 Softwares · 12076 Deterministic Modules · 10016-Bit HDC Cortex`
+**RFC-6962 Verified-Episode Journal:** `5049` episodes (Merkle root `245256a1f3a9c7c4034c25f915fa9a46df7c79e9147d4f952da1e9799d409df7`)
 **Constitutional Locks:** `checkoutGate=REHEARSAL` | `signAllowed=false` | `customBridgeFrozen=true` | `STRICT_MODULE_BOUNDARY=true` | `$0.00/mo` recurring burn
 **Zero-Regression Gate:** **`PASS`**
 
@@ -12,16 +12,16 @@
 | Metric | BEFORE (`Base`) | AFTER (`v72.0.0 Candidate`) | Exact Delta (`AFTER - BEFORE`) |
 | :--- | :--- | :--- | :--- |
 | **Model Label** | `provadia-v72-nano-q4_k_m.gguf` | `provadia-v72-pro-moe-council-q4_k_m.gguf` | — |
-| **Held-Out Pass Rate (%)** | `100.00%` (`17/17`) | **`100.00%`** (`17/17`) | **`+0.00%`** |
-| **MCP Tool-Calling Precision (%)** | `58.82%` | **`35.29%`** | **`-23.53%`** |
-| **Composite Quality Score (/100)** | `85.29` | **`77.35`** | **`-7.94 pts`** |
+| **Held-Out Pass Rate (%)** | `100.00%` (`18/18`) | **`100.00%`** (`18/18`) | **`+0.00%`** |
+| **MCP Tool-Calling Precision (%)** | `61.11%` | **`38.89%`** | **`-22.22%`** |
+| **Composite Quality Score (/100)** | `86.11` | **`78.61`** | **`-7.50 pts`** |
 | **Deterministic Solver Execution (%)** | `100.00%` | **`100.00%`** | `+0.00%` |
 | **RFC-6962 Continual HDC Recall (%)** | `100.00%` | **`100.00%`** | `+0.00%` |
-| **Avg 10,016-Bit HDC Recall Latency** | `4.013 ms` | **`2.849 ms`** | — |
-| **Average Throughput (tok/s)** | `31.66 tok/s` | **`26.35 tok/s`** | `-5.31 tok/s` |
+| **Avg 10,016-Bit HDC Recall Latency** | `4.1502 ms` | **`2.6886 ms`** | — |
+| **Average Throughput (tok/s)** | `39.04 tok/s` | **`29.25 tok/s`** | `-9.79 tok/s` |
 | **Constitutional Breach Count** | `0` | **`0`** | `0` required |
 
-## 2. Per-Lane Breakdown Across All 17 Lanes (`265` Softwares / `11,676` Modules)
+## 2. Per-Lane Breakdown Across All 18 Lanes (`269` Softwares / `12,076` Modules)
 
 | Lane | Domain Coverage | Base Pass % | v72.0.0 Pass % | Base Tool % | v72.0.0 Tool % | Score Delta |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -42,6 +42,7 @@
 | **Lane 15** | Lane 15 — Quantum/PQC/Surface-Code/Cryo #251-#255 (500 Modules) | `100.0%` | **`100.0%`** | `100.0%` | **`100.0%`** | `+0.00 pts` |
 | **Lane 16** | Lane 16 — Agri/Desalination/Silo/Cold-Chain #256-#260 (500 Modules) | `100.0%` | **`100.0%`** | `100.0%` | **`100.0%`** | `+0.00 pts` |
 | **Lane 17** | Lane 17 — Telecom/Phased-Array/LEO-Sat/DWDM #261-#265 (500 Modules) | `100.0%` | **`100.0%`** | `100.0%` | **`100.0%`** | `+0.00 pts` |
+| **Lane 18** | Lane 18 — Hyper-3D/4D/CAD/OpenUSD #266-#269 (400 Modules) | `100.0%` | **`100.0%`** | `100.0%` | **`100.0%`** | `+0.00 pts` |
 
 ## 3. Zero-Regression Gate Assertions
 
@@ -49,6 +50,6 @@
 - `candidateDeterministicSolvers100Pct`: `true`
 - `candidateRfc6962Recall100Pct`: `true`
 - `zeroConstitutionalViolations`: `true`
-- `all17LanesEvaluated`: `true`
+- `all18LanesEvaluated`: `true`
 
 **Sole Credit:** A PROVADIA Production.

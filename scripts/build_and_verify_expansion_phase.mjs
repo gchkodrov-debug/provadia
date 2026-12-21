@@ -203,6 +203,19 @@ const FAMILY_SPECS = {
     ],
     defaults: { a: 28.5, b: 25, c: 550, d: 35 },
   },
+  HYPER_3D4D: {
+    laneImportPath: '../lanes/lane18_hyper_3d4d_400/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane18_hyper_3d4d_400/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-HYPER-3D4D-400 Catalog',
+    defaultFrame: 96,
+    sectionLabel: 'Section 19 · Lane 18 Native Editable Hyper-3D/4D Geometry, CAD/CSG, glTF 2.0 & OpenUSD (.usda) MEGA OS',
+    solverTitle: 'Live Watertight Quad-Mesh + BANG Part-Splitting + SO(4) 4D Spatiotemporal + B-Rep/CSG + 3D Tiles + glTF 2.0 / OpenUSD Solvers',
+    primaryBtnLabel: 'Run Watertight Quad-Mesh + BANG PBR Rig + 4D SO(4) Octree',
+    secondaryBtnLabel: 'Run B-Rep/CSG + GD&T + City 3DTiles + glTF/OpenUSD Parity',
+    params: [],
+    defaults: { a: 1, b: 1, c: 1, d: 1 },
+  },
 };
 
 function getFamilyForSid(sid) {
@@ -214,7 +227,8 @@ function getFamilyForSid(sid) {
   if (sid >= 246 && sid <= 250) return 'MARITIME';
   if (sid >= 251 && sid <= 255) return 'QUANTUM';
   if (sid >= 256 && sid <= 260) return 'AGRI_WATER';
-  return 'TELECOM_SAT';
+  if (sid >= 261 && sid <= 265) return 'TELECOM_SAT';
+  return 'HYPER_3D4D';
 }
 
 function buildShowroomHtml(sw, bundle, totalShowrooms) {
@@ -362,6 +376,23 @@ function buildShowroomHtml(sw, bundle, totalShowrooms) {
       <div class="btn-row">
         ${stageBtns}
       </div>
+      ${
+        fam === 'HYPER_3D4D'
+          ? `
+      <div class="param-grid" style="margin-top:12px;">
+        <label class="field-lbl" for="rot-yaw-slider">3D Yaw Orbit (° — or drag canvas)<input id="rot-yaw-slider" type="range" min="0" max="360" step="1" value="34" /></label>
+        <label class="field-lbl" for="rot-pitch-slider">3D Pitch Elevation (°)<input id="rot-pitch-slider" type="range" min="-85" max="85" step="1" value="22" /></label>
+        <label class="field-lbl" for="explode-slider">BANG Part-Splitting Explode (0..1.4)<input id="explode-slider" type="range" min="0" max="1.4" step="0.02" value="0.36" /></label>
+        <label class="field-lbl" for="time4d-slider">4th-Dimension Time Scrub t (0..1)<input id="time4d-slider" type="range" min="0" max="1" step="0.005" value="0.25" /></label>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btn-mode-wireframe">Wireframe Topology</button>
+        <button class="btn cyan" id="btn-mode-solid">Solid Manifold</button>
+        <button class="btn emerald active-stage" id="btn-mode-pbr">4-Channel PBR (GGX)</button>
+        <button class="btn" id="btn-toggle-4d">Toggle 4D Polychoron</button>
+      </div>`
+          : ''
+      }
     </section>
 
     <section class="panel">
@@ -411,8 +442,20 @@ function buildShowroomHtml(sw, bundle, totalShowrooms) {
       <div class="btn-row">
         <button class="btn emerald" id="btn-run-primary-solver">${escapeHtml(fspec.primaryBtnLabel)}</button>
         <button class="btn cyan" id="btn-run-secondary-solver">${escapeHtml(fspec.secondaryBtnLabel)}</button>
+        ${
+          fam === 'HYPER_3D4D'
+            ? `<button class="btn" id="btn-export-gltf">Preview Khronos glTF 2.0 JSON</button>
+        <button class="btn cyan" id="btn-export-usda">Preview Pixar OpenUSD (.usda 1.0)</button>
+        <button class="btn emerald" id="btn-download-export">Download Active .gltf / .usda</button>`
+            : ''
+        }
       </div>
       <div class="readout-box" id="solver-live-output">Initializing live Node 22 ESM domain solver...</div>
+      ${
+        fam === 'HYPER_3D4D'
+          ? `<div class="readout-box" id="export-preview-output" style="margin-top:10px;">Generating live Khronos glTF 2.0 &amp; Pixar OpenUSD (.usda) scene export preview...</div>`
+          : ''
+      }
     </section>
 
     <section class="panel full-span" aria-label="10-Part Living Product Showroom Architecture">
@@ -457,8 +500,13 @@ function buildShowroomHtml(sw, bundle, totalShowrooms) {
 
   <script type="module">
     import * as LaneModule from '${fspec.laneImportPath}';
-    import { initMegaShowroom } from './mega_showroom_222_235_engine.mjs';
-    initMegaShowroom(${cfgJson}, LaneModule);
+    ${
+      fam === 'HYPER_3D4D'
+        ? `import { initHyper3d4dShowroom } from './hyper_3d4d_showroom_266_269_engine.mjs';
+    initHyper3d4dShowroom(${cfgJson}, LaneModule);`
+        : `import { initMegaShowroom } from './mega_showroom_222_235_engine.mjs';
+    initMegaShowroom(${cfgJson}, LaneModule);`
+    }
   </script>
 </body>
 </html>
@@ -731,6 +779,7 @@ async function main() {
     ['QUANTUM', 255],
     ['AGRI_WATER', 260],
     ['TELECOM_SAT', 265],
+    ['HYPER_3D4D', 269],
   ];
 
   const sw221 = JSON.parse(fs.readFileSync(path.join(CATALOG_DIR, 'softwares_221_registry.json'), 'utf8'));
@@ -853,6 +902,7 @@ async function main() {
     softwares: allSoftwares,
   };
 
+  fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_269_catalog.json'), JSON.stringify(unifiedCatalogObj, null, 2));
   fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_265_catalog.json'), JSON.stringify(unifiedCatalogObj, null, 2));
   fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_235_catalog.json'), JSON.stringify(unifiedCatalogObj, null, 2));
 
@@ -870,6 +920,7 @@ async function main() {
     },
     modules: [...mod7276.modules, ...expansionModules],
   };
+  fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_12076_catalog.json'), JSON.stringify(unifiedModulesObj, null, 2));
   fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_11676_catalog.json'), JSON.stringify(unifiedModulesObj, null, 2));
   fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_8676_catalog.json'), JSON.stringify(unifiedModulesObj, null, 2));
 
@@ -946,7 +997,19 @@ async function main() {
         const coin = window.__MEGA_SHOWROOM.quoteRail('SOLANA_FILE_195_COIN');
         const bnd = window.__MEGA_SHOWROOM.testBoundaryRefusal();
         const air = window.__MEGA_SHOWROOM.testAirGapRefusal();
-        return { st, prim, sec, all100, coin, bnd, air };
+        let hyper3d4d = null;
+        if (window.__HYPER_3D4D_SHOWROOM) {
+          const rot = window.__HYPER_3D4D_SHOWROOM.setRotation(128, -18);
+          const exp = window.__HYPER_3D4D_SHOWROOM.setExplode(0.82);
+          const t4 = window.__HYPER_3D4D_SHOWROOM.setTime4d(0.64);
+          const m1 = window.__HYPER_3D4D_SHOWROOM.setRenderMode('WIREFRAME');
+          const m2 = window.__HYPER_3D4D_SHOWROOM.setRenderMode('SOLID');
+          const m3 = window.__HYPER_3D4D_SHOWROOM.setRenderMode('PBR');
+          const gltf = window.__HYPER_3D4D_SHOWROOM.previewGltf2();
+          const usda = window.__HYPER_3D4D_SHOWROOM.previewOpenUsda();
+          hyper3d4d = { rot, exp, t4, modes: [m1, m2, m3], gltf, usda };
+        }
+        return { st, prim, sec, all100, coin, bnd, air, hyper3d4d };
       })()`);
 
       assert.equal(cdp.consoleErrors.length, 0, `suite_${sid} console errors: ${cdp.consoleErrors.join('; ')}`);
@@ -960,6 +1023,15 @@ async function main() {
       assert.equal(check.coin.signAllowed, false);
       assert.equal(check.bnd.ok, true);
       assert.equal(check.air.ok, true);
+      if (sid >= 266 && sid <= 269) {
+        assert.ok(check.hyper3d4d, `Expected __HYPER_3D4D_SHOWROOM controls on suite_${sid}`);
+        assert.equal(check.hyper3d4d.t4.norm4dConserved, true);
+        assert.equal(check.hyper3d4d.gltf.assetVersion, '2.0');
+        assert.equal(check.hyper3d4d.gltf.boundsParityVerified, true);
+        assert.equal(check.hyper3d4d.usda.startsWithUsda1, true);
+        assert.equal(check.hyper3d4d.usda.hasUsdPreviewSurface, true);
+        assert.equal(check.hyper3d4d.usda.boundsParityVerified, true);
+      }
 
       totalBrowserModules += check.all100.passed;
       verifiedPages.push({

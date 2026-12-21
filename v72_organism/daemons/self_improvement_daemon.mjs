@@ -53,6 +53,7 @@ import {
   Lane15,
   Lane16,
   Lane17,
+  Lane18,
   Section11Dist,
 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 
@@ -634,20 +635,40 @@ function synthesizeAndSolveLaneCandidate(bus, laneId, roundIdx, rng, cycleTag) {
   }
 
   // Lane 17: Section 18 RF Link Budget, Phased-Array, LEO Doppler, DWDM Fiber & LDPC/Polar (#261-#265, SUITE-TELECOM-SAT-500, 500 Modules)
-  const mod = Lane17.MODULES_REGISTRY[rng(Lane17.MODULES_REGISTRY.length)];
-  const rf = Lane17.solveRfLinkBudgetRainFade({});
-  const leo = Lane17.solveLeoConstellationVisibilityDoppler({});
-  const fec = Lane17.solveLdpcPolarCodingBer({});
+  if (laneId === 17) {
+    const mod = Lane17.MODULES_REGISTRY[rng(Lane17.MODULES_REGISTRY.length)];
+    const rf = Lane17.solveRfLinkBudgetRainFade({});
+    const leo = Lane17.solveLeoConstellationVisibilityDoppler({});
+    const fec = Lane17.solveLdpcPolarCodingBer({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!rf?.invariantVerified || !leo?.invariantVerified || !fec?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 17,
+      softwareId: mod.softwareId,
+      domain: `LANE17_TELECOM_SAT_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 17 Telecom/Sat #${mod.softwareId} ${mod.suiteCode}] Verify ITU-R P.838 Ka/Ku rain-fade link margin & Shannon bound, LEO orbital Doppler shift, GF(2) LDPC syndrome + Arikan Polar capacity conservation, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 17 (\`solveRfLinkBudgetRainFade\` + \`solveLeoConstellationVisibilityDoppler\` + \`solveLdpcPolarCodingBer\` + \`module.${mod.moduleId}\`): linkMargin=${rf.linkMarginDb} dB, maxDopplerHz=${leo.maxDopplerShiftHz}, Polar I(W-)+I(W+)==2I(W) verified=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 18: Section 19 Native Hyper-3D/4D Procedural Geometry, CAD/CSG, glTF 2.0 & OpenUSD (#266-#269, SUITE-HYPER-3D4D-400, 400 Modules)
+  const mod = Lane18.MODULES_REGISTRY[rng(Lane18.MODULES_REGISTRY.length)];
+  const t4d = Number(((10 + rng(85)) / 100).toFixed(2));
+  const mesh = Lane18.solveHyper3dQuadMeshBangPbrRig({ explodeFactor: 0.42 });
+  const s4d = Lane18.solveHyper4dSpatiotemporalMorphOctree({ time4dT: t4d });
+  const ser = Lane18.serializeSceneGltf2AndOpenUsda({ time4dT: t4d, explodeFactor: 0.42 });
   const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
-  if (!rf?.invariantVerified || !leo?.invariantVerified || !fec?.invariantVerified || !modRes?.ok) return null;
+  if (!mesh?.invariantVerified || !s4d?.invariantVerified || !ser?.invariantVerified || !modRes?.ok) return null;
   return {
     episodeId: tag,
-    laneId: 17,
+    laneId: 18,
     softwareId: mod.softwareId,
-    domain: `LANE17_TELECOM_SAT_${mod.suiteCode}`,
+    domain: `LANE18_HYPER_3D4D_${mod.suiteCode}`,
     alphabet: mod.engineFamily,
-    prompt: `[Lane 17 Telecom/Sat #${mod.softwareId} ${mod.suiteCode}] Verify ITU-R P.838 Ka/Ku rain-fade link margin & Shannon bound, LEO orbital Doppler shift, GF(2) LDPC syndrome + Arikan Polar capacity conservation, and execute ${mod.moduleId} (${mod.title}).`,
-    verifiedSolution: `Verified via Lane 17 (\`solveRfLinkBudgetRainFade\` + \`solveLeoConstellationVisibilityDoppler\` + \`solveLdpcPolarCodingBer\` + \`module.${mod.moduleId}\`): linkMargin=${rf.linkMarginDb} dB, maxDopplerHz=${leo.maxDopplerShiftHz}, Polar I(W-)+I(W+)==2I(W) verified=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    prompt: `[Lane 18 Hyper-3D/4D #${mod.softwareId} ${mod.suiteCode}] Verify watertight quad-mesh Euler-Poincare manifold + BANG part-splitting, SO(4) 4D norm conservation at t=${t4d}, glTF 2.0 & OpenUSD (.usda) AABB parity, and execute ${mod.moduleId} (${mod.title}).`,
+    verifiedSolution: `Verified via Lane 18 (\`solveHyper3dQuadMeshBangPbrRig\` + \`solveHyper4dSpatiotemporalMorphOctree\` + \`serializeSceneGltf2AndOpenUsda\` + \`module.${mod.moduleId}\`): watertightManifold=true (boundaryEdges=0), SO(4) norm4dConserved=true at t=${t4d}, glTF 2.0 & #usda 1.0 boundsParityVerified=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
   };
 }
 
@@ -853,9 +874,9 @@ export async function runSelfImprovementCycle({
 
     const bus = new ProvadiaWholeOrganismMcpBus(repoRoot);
     const summary = bus.getOrganismSummary();
-    assert.equal(summary.totalSoftwaresExpanded, 265);
-    assert.equal(summary.totalModulesExpanded, 11676);
-    assert.equal(summary.lanesMounted, 17);
+    assert.equal(summary.totalSoftwaresExpanded, 269);
+    assert.equal(summary.totalModulesExpanded, 12076);
+    assert.equal(summary.lanesMounted, 18);
     assert.equal(summary.checkoutGate, 'REHEARSAL');
     assert.equal(summary.signAllowed, false);
     assert.equal(summary.customBridgeFrozen, true);
@@ -879,7 +900,7 @@ export async function runSelfImprovementCycle({
     const candidatesPassedByLane = {};
     let rejectedCandidates = 0;
 
-    for (let laneId = 1; laneId <= 17; laneId += 1) {
+    for (let laneId = 1; laneId <= 18; laneId += 1) {
       candidatesAttemptedByLane[`lane_${laneId}`] = 0;
       candidatesPassedByLane[`lane_${laneId}`] = 0;
       let laneAccepted = 0;
@@ -1074,9 +1095,9 @@ export async function runSelfImprovementCycle({
       cyclesCompletedToday: dryRun
         ? (prevDaily?.cyclesCompletedToday || 0)
         : (prevDaily?.cyclesCompletedToday || 0) + 1,
-      lanesCoveredCount: 17,
-      softwaresCovered: 265,
-      modulesCovered: 11676,
+      lanesCoveredCount: 18,
+      softwaresCovered: 269,
+      modulesCovered: 12076,
       episodesAddedThisCycle: dryRun ? 0 : writeRes.newlyLearned,
       episodesSimulatedDryRun: dryRun ? writeRes.newlyLearned : 0,
       episodesAddedToday: dryRun

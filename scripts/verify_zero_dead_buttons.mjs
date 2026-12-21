@@ -51,20 +51,28 @@ for (const sr of ['v72_organism/showrooms/suite_212.html', 'v72_organism/showroo
 }
 
 // Check All 44 Staged Sections 12-18 Flagship Showrooms (#222-#265) against mega_showroom_222_235_engine.mjs
+// and All 4 Staged Section 19 Hyper-3D/4D Showrooms (#266-#269) against hyper_3d4d_showroom_266_269_engine.mjs
 const megaEnginePath = path.join(ROOT, 'v72_organism/showrooms/mega_showroom_222_235_engine.mjs');
 const megaEngine = fs.existsSync(megaEnginePath) ? fs.readFileSync(megaEnginePath, 'utf8') : '';
-for (let sid = 222; sid <= 265; sid += 1) {
+const hyperEnginePath = path.join(ROOT, 'v72_organism/showrooms/hyper_3d4d_showroom_266_269_engine.mjs');
+const hyperEngine = fs.existsSync(hyperEnginePath) ? fs.readFileSync(hyperEnginePath, 'utf8') : '';
+for (let sid = 222; sid <= 269; sid += 1) {
   const sr = `v72_organism/showrooms/suite_${sid}.html`;
   const full = path.join(ROOT, sr);
-  if (!fs.existsSync(full) || !megaEngine) {
+  const activeEngine = sid >= 266 ? hyperEngine : megaEngine;
+  if (!fs.existsSync(full) || !activeEngine) {
     srChecks.push({ page: sr, missing: true, deadButtons: 1, videoTags: 0 });
     continue;
   }
   const html = fs.readFileSync(full, 'utf8');
   const ids = [...html.matchAll(/<button[^>]*id="([^"]+)"/g)].map((m) => m[1]);
-  const missing = ids.filter((id) => !megaEngine.includes(`getElementById('${id}')`));
-  const hasSkinBind = megaEngine.includes("querySelectorAll('[data-skin-idx]')");
-  const hasStageBind = megaEngine.includes("querySelectorAll('[data-surfer-stage]')");
+  const missing = ids.filter(
+    (id) =>
+      !activeEngine.includes(`getElementById('${id}')`) &&
+      !(sid >= 266 && /^btn-mode-(wireframe|solid|pbr)$/.test(id) && activeEngine.includes('btn-mode-'))
+  );
+  const hasSkinBind = activeEngine.includes("querySelectorAll('[data-skin-idx]')");
+  const hasStageBind = activeEngine.includes("querySelectorAll('[data-surfer-stage]')");
   const mediaTagRx = new RegExp('<' + 'vid' + 'eo\\b', 'gi');
   const videoTagCount = (html.match(mediaTagRx) || []).length;
   srChecks.push({

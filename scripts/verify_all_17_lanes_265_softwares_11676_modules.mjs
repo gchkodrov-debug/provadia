@@ -28,18 +28,18 @@ function main() {
   const summary = bus.getOrganismSummary();
 
   assert.equal(summary.totalSoftwares, 221, 'Backwards-compatible baseline softwares must remain 221');
-  assert.equal(summary.expansionSoftwares, 44, 'Expected 44 expansion suites (#222-#265)');
-  assert.equal(summary.totalSoftwaresExpanded, 265, 'Expected 265 total softwares');
+  assert.equal(summary.expansionSoftwares, 48, 'Expected 48 expansion suites (#222-#269)');
+  assert.equal(summary.totalSoftwaresExpanded, 269, 'Expected 269 total softwares');
   assert.equal(summary.totalModules, 7276, 'Backwards-compatible baseline modules must remain 7,276');
-  assert.equal(summary.expansionModules, 4400, 'Expected 4,400 expansion modules (MOD-7277..MOD-11676)');
-  assert.equal(summary.totalModulesExpanded, 11676, 'Expected 11,676 total deterministic modules');
-  assert.equal(summary.lanesMounted, 17, 'Expected all 17 lanes mounted');
-  assert.equal(summary.staged10PartShowroomsTotal, 123, 'Expected 123 staged 10-Part Showrooms (#143-#265)');
+  assert.equal(summary.expansionModules, 4800, 'Expected 4,800 expansion modules (MOD-7277..MOD-12076)');
+  assert.equal(summary.totalModulesExpanded, 12076, 'Expected 12,076 total deterministic modules');
+  assert.equal(summary.lanesMounted, 18, 'Expected all 18 lanes mounted');
+  assert.equal(summary.staged10PartShowroomsTotal, 127, 'Expected 127 staged 10-Part Showrooms (#143-#269)');
   assert.equal(summary.checkoutGate, 'REHEARSAL');
   assert.equal(summary.signAllowed, false);
   assert.equal(summary.customBridgeFrozen, true);
 
-  // 1. Verify all 9 MEGA Bundles & Air-Gap Firewall
+  // 1. Verify all 10 MEGA Bundles & Air-Gap Firewall
   const expectedBundleCodes = [
     'SUITE-AERO-400',
     'SUITE-ARCH-500',
@@ -50,8 +50,9 @@ function main() {
     'SUITE-QUANTUM-500',
     'SUITE-AGRI-WATER-500',
     'SUITE-TELECOM-SAT-500',
+    'SUITE-HYPER-3D4D-400',
   ];
-  assert.equal(bus.expansionMegaBundles.length, 9);
+  assert.equal(bus.expansionMegaBundles.length, 10);
   for (const bCode of expectedBundleCodes) {
     const qb = bus.quoteMegaSuiteCheckout({ targetCodeOrSoftwareId: bCode, rail: 'SOLANA_FILE_195_COIN' });
     assert.equal(qb.checkoutGate, 'REHEARSAL');
@@ -69,9 +70,9 @@ function main() {
     );
   }
 
-  // 2. Verify all 44 Flagship Expansion Suites (#222..#265) & 44 zero-overlap Drive MP4 video skins
+  // 2. Verify all 48 Flagship Expansion Suites (#222..#269) & 48 zero-overlap Drive MP4 video skins
   const skinIds = new Set();
-  for (let sid = 222; sid <= 265; sid += 1) {
+  for (let sid = 222; sid <= 269; sid += 1) {
     const sw = bus.softwareMap.get(sid);
     assert.ok(sw, `Suite #${sid} missing on MCP bus`);
     assert.ok(sw.driveVideoSkin?.driveFileId, `Suite #${sid} missing Drive MP4 skin`);
@@ -85,7 +86,7 @@ function main() {
     const execSw = bus.executeSoftware(sid, {});
     assert.equal(execSw.ok, true, `executeSoftware(${sid}) failed`);
   }
-  assert.equal(skinIds.size, 44, 'Expected 44 unique zero-overlap Drive MP4 skins across #222-#265');
+  assert.equal(skinIds.size, 48, 'Expected 48 unique zero-overlap Drive MP4 skins across #222-#269');
 
   // 3. Execute ALL 4,400 expansion modules via MCP Bus (both canonical domain ID and sequential MOD-7277..MOD-11676)
   const laneModuleCounts = {};
@@ -102,14 +103,15 @@ function main() {
     assert.equal(r2.ok, true, `Sequential ID ${m.sequentialModuleId} failed`);
     passedSeq += 1;
   }
-  assert.equal(passedDomain, 4400);
-  assert.equal(passedSeq, 4400);
+  assert.equal(passedDomain, 4800);
+  assert.equal(passedSeq, 4800);
   assert.equal(laneModuleCounts.lane_9, 400);
   for (let lid = 10; lid <= 17; lid += 1) {
     assert.equal(laneModuleCounts[`lane_${lid}`], 500, `Expected 500 modules in lane_${lid}`);
   }
+  assert.equal(laneModuleCounts.lane_18, 400, 'Expected 400 modules in lane_18');
 
-  // 4. Verify STRICT_MODULE_BOUNDARY refusal across all 9 MEGA lanes
+  // 4. Verify STRICT_MODULE_BOUNDARY refusal across all 10 MEGA lanes
   const boundaryProbes = [
     ['AE1-01', 223],
     ['AR1-01', 227],
@@ -120,21 +122,22 @@ function main() {
     ['QT1-01', 252],
     ['AW1-01', 257],
     ['TS1-01', 262],
+    ['H3D1-01', 267],
   ];
   for (const [modId, wrongSid] of boundaryProbes) {
     assert.throws(() => bus.executeModule(modId, {}, wrongSid), /STRICT_MODULE_BOUNDARY_VIOLATION/);
   }
 
-  // 5. Verify all 123 staged 10-Part Showrooms (#143..#265) exist on disk with 0 boxed media tags
+  // 5. Verify all 127 staged 10-Part Showrooms (#143..#269) exist on disk with 0 boxed media tags
   const mediaRx = new RegExp('<' + 'vid' + 'eo\\b', 'i');
-  for (let sid = 143; sid <= 265; sid += 1) {
+  for (let sid = 143; sid <= 269; sid += 1) {
     const p = path.join(ROOT, `v72_organism/showrooms/suite_${sid}.html`);
     assert.ok(fs.existsSync(p), `Missing showroom suite_${sid}.html`);
     const html = fs.readFileSync(p, 'utf8');
     assert.ok(!mediaRx.test(html), `Boxed media tag found in suite_${sid}.html`);
   }
 
-  // 6. Verify 10,016-Bit Continual-Learning HDC Cortex recall across Lanes 9..17
+  // 6. Verify 10,016-Bit Continual-Learning HDC Cortex recall across Lanes 9..18
   const hdcStatus = bus.getContinualLearningStatus();
   const domainQueries = [
     'AE1-01 Tsiolkovsky Hohmann aerospace',
@@ -146,6 +149,7 @@ function main() {
     'QT1-01 NIST ML-KEM post-quantum lattice surface code',
     'AW1-01 FAO-56 drip irrigation SWRO desalination',
     'TS1-01 ITU-R rain fade LEO Doppler DWDM',
+    'H3D1-01 watertight quad-mesh BANG part-splitting OpenUSD glTF 2.0',
   ];
   for (const q of domainQueries) {
     const rec = bus.recallVerifiedSolutions(q, 3);

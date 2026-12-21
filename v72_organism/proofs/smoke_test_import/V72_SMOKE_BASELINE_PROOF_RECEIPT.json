@@ -1,6 +1,6 @@
 {
   "schema": "PROVADIA_V72_GPU_TRAINED_WEIGHT_IMPORT_PROOF_RECEIPT_V1",
-  "sealedAtUtc": "2026-12-21T18:04:30Z",
+  "sealedAtUtc": "2026-12-21T19:58:32Z",
   "mode": "DRY_RUN_BASELINE_SMOKE",
   "status": "PASS",
   "importedArtifacts": {
@@ -20,10 +20,11 @@
     "safetensorsBytes": 0
   },
   "llamaCppAnd11LaneMcpSmoke": {
-    "loadTimeSec": 4,
+    "loadTimeSec": 45,
     "llamaLoadVerified": true,
     "completionTokens": 22,
-    "tokPerSec": 27.74,
+    "tokPerSec": 30.01,
+    "all18LanesMcpPassed": true,
     "all17LanesMcpPassed": true,
     "all11LanesMcpPassed": true,
     "laneChecks": {
@@ -43,42 +44,43 @@
       "lane14_maritime246": true,
       "lane15_quantum251": true,
       "lane16_agriwater256": true,
-      "lane17_telecom261": true
+      "lane17_telecom261": true,
+      "lane18_hyper3d4d266": true
     }
   },
   "beforeVsAfterBenchmarkSummary": {
-    "tasksPerModel": 17,
-    "totalHeldOutBenchmarkTasks": 51,
-    "lanesEvaluated": 17,
+    "tasksPerModel": 18,
+    "totalHeldOutBenchmarkTasks": 54,
+    "lanesEvaluated": 18,
     "beforeBaseLabel": "provadia-v72-nano-q4_k_m.gguf",
     "beforeBasePassRatePct": 100,
-    "beforeBaseToolCallAccuracyPct": 58.82,
-    "beforeBaseCompositeScore": 85.29,
-    "beforeBaseAvgTokPerSec": 31.66,
+    "beforeBaseToolCallAccuracyPct": 61.11,
+    "beforeBaseCompositeScore": 86.11,
+    "beforeBaseAvgTokPerSec": 39.04,
     "afterCandidateLabel": "provadia-v72-pro-moe-council-q4_k_m.gguf",
     "afterCandidatePassRatePct": 100,
-    "afterCandidateToolCallAccuracyPct": 35.29,
-    "afterCandidateCompositeScore": 77.35,
-    "afterCandidateAvgTokPerSec": 26.35,
+    "afterCandidateToolCallAccuracyPct": 38.89,
+    "afterCandidateCompositeScore": 78.61,
+    "afterCandidateAvgTokPerSec": 29.25,
     "deltas": {
       "passRateDeltaPct": 0,
-      "toolCallAccuracyDeltaPct": -23.53,
-      "compositeScoreDelta": -7.94,
+      "toolCallAccuracyDeltaPct": -22.22,
+      "compositeScoreDelta": -7.5,
       "deterministicSolverDeltaPct": 0,
       "rfc6962RecallDeltaPct": 0,
-      "tokPerSecDelta": -5.31
+      "tokPerSecDelta": -9.79
     },
     "zeroRegressionGate": "PASS",
     "reportJsonPath": "/root/provadia-forge/v72_organism/proofs/smoke_test_import/eval_v72_vs_base_report.json",
     "reportMarkdownPath": "/root/provadia-forge/v72_organism/proofs/smoke_test_import/EVAL_V72_VS_BASE_REPORT.md"
   },
   "organismContinualBrain": {
-    "lanes": 17,
-    "softwares": 265,
-    "modules": 11676,
+    "lanes": 18,
+    "softwares": 269,
+    "modules": 12076,
     "hdcBits": 10016,
-    "continualEpisodesInJournal": 4559,
-    "rfc6962JournalMerkleRoot": "57ec284f1767401a881170beb2dacec1e67c65f711d26a20c9439b46d05ddca3"
+    "continualEpisodesInJournal": 5049,
+    "rfc6962JournalMerkleRoot": "245256a1f3a9c7c4034c25f915fa9a46df7c79e9147d4f952da1e9799d409df7"
   },
   "governanceLocks": {
     "checkoutGate": "REHEARSAL",
