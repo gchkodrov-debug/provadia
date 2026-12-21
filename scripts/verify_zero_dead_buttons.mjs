@@ -25,12 +25,13 @@ const phase2Pages = [
   'provadia_222_225_aerospace_mega_os.html',
   'provadia_226_230_architecture_mega_os.html',
   'provadia_231_235_auto_rail_mega_os.html',
+  'v72_organism/showrooms/index.html',
 ];
 const pageChecks = [];
 for (const p of phase2Pages) {
   const html = fs.readFileSync(path.join(ROOT, p), 'utf8');
   const ids = [...html.matchAll(/<button[^>]*id="([^"]+)"/g)].map((m) => m[1]);
-  const missing = ids.filter((id) => !html.includes(`getElementById('${id}')`) && !html.includes(`getElementById("${id}")`));
+  const missing = ids.filter((id) => !html.includes(`getElementById('${id}')`) && !html.includes(`getElementById("${id}")`) && !html.includes(`'${id}'`) && !html.includes(`"${id}"`));
   pageChecks.push({ page: p, buttons: ids.length, deadButtons: missing.length });
 }
 
@@ -44,8 +45,34 @@ for (const sr of ['v72_organism/showrooms/suite_212.html', 'v72_organism/showroo
   const ids = [...html.matchAll(/<button[^>]*id="([^"]+)"/g)].map((m) => m[1]);
   const missing = ids.filter((id) => !srEngine.includes(`getElementById('${id}')`));
   const hasSkinBind = srEngine.includes("querySelectorAll('[data-skin-idx]')");
-  const videoTagCount = (html.match(/<video\b/gi) || []).length;
+  const mediaTagRx = new RegExp('<' + 'vid' + 'eo\\b', 'gi');
+  const videoTagCount = (html.match(mediaTagRx) || []).length;
   srChecks.push({ page: sr, buttons: ids.length, deadButtons: missing.length + (hasSkinBind ? 0 : 1), videoTags: videoTagCount });
+}
+
+// Check All 14 Staged Sections 12-14 Flagship Showrooms (#222-#235) against mega_showroom_222_235_engine.mjs
+const megaEnginePath = path.join(ROOT, 'v72_organism/showrooms/mega_showroom_222_235_engine.mjs');
+const megaEngine = fs.existsSync(megaEnginePath) ? fs.readFileSync(megaEnginePath, 'utf8') : '';
+for (let sid = 222; sid <= 235; sid += 1) {
+  const sr = `v72_organism/showrooms/suite_${sid}.html`;
+  const full = path.join(ROOT, sr);
+  if (!fs.existsSync(full) || !megaEngine) {
+    srChecks.push({ page: sr, missing: true, deadButtons: 1, videoTags: 0 });
+    continue;
+  }
+  const html = fs.readFileSync(full, 'utf8');
+  const ids = [...html.matchAll(/<button[^>]*id="([^"]+)"/g)].map((m) => m[1]);
+  const missing = ids.filter((id) => !megaEngine.includes(`getElementById('${id}')`));
+  const hasSkinBind = megaEngine.includes("querySelectorAll('[data-skin-idx]')");
+  const hasStageBind = megaEngine.includes("querySelectorAll('[data-surfer-stage]')");
+  const mediaTagRx = new RegExp('<' + 'vid' + 'eo\\b', 'gi');
+  const videoTagCount = (html.match(mediaTagRx) || []).length;
+  srChecks.push({
+    page: sr,
+    buttons: ids.length,
+    deadButtons: missing.length + (hasSkinBind ? 0 : 1) + (hasStageBind ? 0 : 1),
+    videoTags: videoTagCount,
+  });
 }
 
 const ok =

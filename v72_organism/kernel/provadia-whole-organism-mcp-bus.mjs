@@ -78,6 +78,43 @@ export class ProvadiaWholeOrganismMcpBus {
     this._rag = null;
     this._distribution = null;
     this._mcpToolIndex = null;
+    this._unifiedCatalog = null;
+  }
+
+  getUnifiedCatalog() {
+    if (!this._unifiedCatalog) {
+      const catPath = path.join(this.repoRoot, 'v72_organism/catalog/unified_softwares_235_catalog.json');
+      if (fs.existsSync(catPath)) {
+        this._unifiedCatalog = JSON.parse(fs.readFileSync(catPath, 'utf8'));
+      } else {
+        this._unifiedCatalog = {
+          schema: 'PROVADIA_V72_UNIFIED_235_SOFTWARES_CATALOG_FALLBACK',
+          counts: {
+            totalSoftwares: this.softwaresReg.counts.totalSoftwares + this.expansionSuites.length,
+            totalDeterministicModules: this.modulesReg.counts.totalModules + this.expansionModules.length,
+            staged10PartShowroomsTotal: 93,
+          },
+          megaBundles: this.expansionMegaBundles,
+          softwares: [...this.softwaresReg.softwares, ...this.expansionSuites],
+        };
+      }
+    }
+    return this._unifiedCatalog;
+  }
+
+  getUnifiedSoftwareEntry(idOrCode) {
+    const cat = this.getUnifiedCatalog();
+    const num = Number(idOrCode);
+    const up = String(idOrCode ?? '').trim().toUpperCase();
+    const sw = cat.softwares.find(
+      (s) => s.softwareId === num || String(s.code || '').toUpperCase() === up
+    );
+    if (sw) return { kind: 'SOFTWARE', entry: sw };
+    const bundle = (cat.megaBundles || []).find(
+      (b) => String(b.bundleCode || '').toUpperCase() === up
+    );
+    if (bundle) return { kind: 'MEGA_BUNDLE', entry: bundle };
+    throw new Error(`UNKNOWN_UNIFIED_CATALOG_ENTRY: ${idOrCode}`);
   }
 
   get distribution() {
@@ -113,6 +150,7 @@ export class ProvadiaWholeOrganismMcpBus {
       file298Tools: 35,
       hdcBits: Lane8.HDC_DIMENSIONS,
       lanesMounted: 11,
+      staged10PartShowroomsTotal: 93,
       megaBundlesMounted: this.expansionMegaBundles.map((b) => b.bundleCode),
       section11Platforms: Section11Dist.PLATFORM_IDS.length,
       w19CatalogSkus: Section11Dist.W19_TOTAL_SKUS,
@@ -269,6 +307,7 @@ export class ProvadiaWholeOrganismMcpBus {
       { name: 'organism.execute_module', description: 'Execute any deterministic module across MOD-0001..MOD-8676 / AE1-01..AU5-100.' },
       { name: 'organism.execute_software', description: 'Execute any Built Software across #1..#235.' },
       { name: 'organism.quote_mega_checkout', description: 'Quote exact BigInt 4-rail REHEARSAL pricing for #222..#235 or MEGA Bundles.' },
+      { name: 'organism.get_unified_catalog', description: 'Inspect unified 235-software / 8,676-module catalog & 93 staged 10-Part Showrooms.' },
       { name: 'organism.recall_verified_solutions', description: 'Sub-millisecond 10,016-bit continual-learning HDC cortex associative recall.' },
     ];
 
@@ -299,6 +338,13 @@ export class ProvadiaWholeOrganismMcpBus {
     }
     if (name === 'organism.quote_mega_checkout') {
       return this.quoteMegaSuiteCheckout(args);
+    }
+    if (name === 'organism.get_unified_catalog') {
+      if (args && args.idOrCode !== undefined) {
+        return this.getUnifiedSoftwareEntry(args.idOrCode);
+      }
+      const cat = this.getUnifiedCatalog();
+      return { schema: cat.schema, counts: cat.counts, pricingSubtotalsUsdCents: cat.pricingSubtotalsUsdCents, megaBundles: cat.megaBundles };
     }
     if (name === 'organism.recall_verified_solutions') {
       return this.recallVerifiedSolutions(args.query || '', args.topK || 5);
