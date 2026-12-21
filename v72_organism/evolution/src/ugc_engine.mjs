@@ -11,8 +11,8 @@ export { validateUgcAssetPack };
 export const LAZY_OPTIONAL_MEDIA_BRIDGES_MODULE_PATH = '../../tools/lazy_media_bridges/index.mjs';
 
 /**
- * Dynamically lazy-loads the MIT `HyperFrames`, `MoneyPrinterTurbo`, and `OpenCut` manifest compilers on demand
- * (zero startup overhead, zero forced binary/weight downloads, $0.00/mo).
+ * Dynamically lazy-loads the MIT `HyperFrames`, `MoneyPrinterTurbo`, `OpenCut`, and `Meetily` manifest compilers
+ * on demand (zero startup overhead, zero forced binary/weight downloads, $0.00/mo).
  */
 export async function loadOptionalMitMediaBridgesLazy() {
   return await import(LAZY_OPTIONAL_MEDIA_BRIDGES_MODULE_PATH);

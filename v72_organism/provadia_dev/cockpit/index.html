@@ -241,6 +241,7 @@
       <input id="founder-token-input" type="password" placeholder="Paste chmod 0600 Founder Bearer Token" style="width:270px;" />
       <button class="btn emerald" id="btn-connect-token">Unlock Cockpit</button>
       <button class="btn cyan" id="btn-refresh-atlas">Refresh Self-Atlas</button>
+      <a class="btn cyan" id="lnk-bindwidth-studio" href="/bindwidth-sizer" target="_blank" rel="noopener" style="text-decoration:none;">Bindwidth Hardware/TCO Sizer</a>
       <span id="auth-status-badge" style="font-family:ui-monospace,monospace;font-size:11px;color:#fb7185;">LOCKED (Token Required)</span>
     </div>
   </header>
@@ -263,6 +264,25 @@
       <h2>Tracked Sandbox Jobs</h2>
       <div id="jobs-list-container">
         <div style="font-family:monospace;font-size:11px;color:#94a3b8;">Unlock cockpit with 0600 Bearer Token to view sandbox jobs.</div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:14px 0;" />
+      <h2>Bindwidth Hardware/TCO Sizer (0 B)</h2>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <select id="cockpit-bw-profile" aria-label="Select Bindwidth hardware profile">
+          <option value="hostinger_kvm8_cpu">Hostinger KVM 8 CPU (32G / 366G)</option>
+          <option value="rtx_pro_6000_blackwell_96gb">RTX PRO 6000 96GB (200G Disk Guard)</option>
+          <option value="local_citizen_laptop_edge">Citizen Laptop / Edge (16G / $0)</option>
+          <option value="bobcat_g290_resonance_node_001">Bobcat G290 #001 (Metadata Only)</option>
+        </select>
+        <div style="display:flex;gap:6px;">
+          <select id="cockpit-bw-savelimit" style="flex:1;" aria-label="Select checkpoint save_total_limit">
+            <option value="1" selected>save_total_limit = 1</option>
+            <option value="2">save_total_limit = 2 (200G Test)</option>
+          </select>
+          <button class="btn emerald" id="btn-cockpit-bindwidth-eval">Size</button>
+        </div>
+        <div class="code-pane" id="cockpit-bw-output" style="max-height:145px;font-size:10.5px;">Pure-JS Bindwidth Sizer &amp; Juxhin 0 B Candidates (Granite 4.2 · Inkling · SKIP/WATCH Giants) ready.</div>
       </div>
     </aside>
 
@@ -600,6 +620,32 @@
           return detail.manifest;
         },
       };
+
+      async function evaluateCockpitBindwidthTab() {
+        const outBox = document.getElementById('cockpit-bw-output');
+        const profileId = document.getElementById('cockpit-bw-profile').value;
+        const saveLimit = Number(document.getElementById('cockpit-bw-savelimit').value);
+        try {
+          const bwMod = await import('/tools/bindwidth_sizer/engine.mjs');
+          const res = bwMod.evaluateBindwidthScenario({
+            profileId,
+            saveTotalLimit: profileId === 'rtx_pro_6000_blackwell_96gb' ? saveLimit : 0,
+          });
+          outBox.textContent =
+            'Verdict : ' + res.deploymentVerdict + '\n' +
+            'MoE Tok/s: ' + res.bandwidthAndRoofline.activeMoeDecodeCeilingTokPerSec + ' (vs ' + res.bandwidthAndRoofline.totalDenseEquivalentDecodeCeilingTokPerSec + ' dense)\n' +
+            'Memory  : ' + res.memoryAndKvCache.totalMemoryRequiredGiB + ' / ' + res.memoryAndKvCache.usableMemoryGiB + ' GiB (KV ' + res.memoryAndKvCache.kvCacheTotalGiB + ' GiB)\n' +
+            'Disk    : ' + res.diskHeadroomGuard.activeConfig.requiredDiskGiB + ' / ' + res.diskHeadroomGuard.activeConfig.availableDiskGiB + ' GiB [' + res.diskHeadroomGuard.alertCode + ']\n' +
+            'TCO     : $' + res.tcoComparisonMonthlyUsd.ownedSovereignMonthlyUsd.toFixed(2) + '/mo owned vs $' + res.tcoComparisonMonthlyUsd.commercialMeteredApiMonthlyUsd.toFixed(2) + '/mo API';
+        } catch (err) {
+          outBox.textContent = 'Bindwidth tab note: open /bindwidth-sizer on loopback (' + err.message + ')';
+        }
+      }
+
+      document.getElementById('btn-cockpit-bindwidth-eval').addEventListener('click', evaluateCockpitBindwidthTab);
+      document.getElementById('cockpit-bw-profile').addEventListener('change', evaluateCockpitBindwidthTab);
+      document.getElementById('cockpit-bw-savelimit').addEventListener('change', evaluateCockpitBindwidthTab);
+      evaluateCockpitBindwidthTab();
 
       if (bearerToken) {
         refreshAtlasHealth().catch(() => {});

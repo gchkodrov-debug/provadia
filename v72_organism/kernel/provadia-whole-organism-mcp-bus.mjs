@@ -50,6 +50,7 @@ import * as SovereignScrapeGraph from '../tools/sovereign_scrapegraph/index.mjs'
 import * as RufloDeltas from '../tools/ruflo_deltas/index.mjs';
 import * as File298ComputerBridge from '../tools/file298_computer_bridge/index.mjs';
 import * as LazyMediaBridges from '../tools/lazy_media_bridges/index.mjs';
+import * as BindwidthSizer from '../tools/bindwidth_sizer/index.mjs';
 import * as Core51 from '../lanes/core_51_engines/core_51_engines_registry_and_solvers.mjs';
 import * as Section11Dist from '../distribution/index.mjs';
 
@@ -631,6 +632,7 @@ export class ProvadiaWholeOrganismMcpBus {
       ...RufloDeltas.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
       ...File298ComputerBridge.listMcpTools().map((t) => ({ ...t, laneId: 3, softwareId: 298 })),
       ...LazyMediaBridges.listMcpTools().map((t) => ({ ...t, laneId: 1 })),
+      ...BindwidthSizer.listMcpTools().map((t) => ({ ...t, laneId: 28, softwareId: 326 })),
     ];
 
     const suiteTools = this.expansionSuites.map((sw) => ({
@@ -840,6 +842,9 @@ export class ProvadiaWholeOrganismMcpBus {
     if (name.startsWith('lazy_media.')) {
       return LazyMediaBridges.callMcpTool(name, args);
     }
+    if (name.startsWith('bindwidth.')) {
+      return BindwidthSizer.callMcpTool(name, { ...args, repoRoot: this.repoRoot });
+    }
 
     if (this.sandboxToolRegistry.has(name)) {
       const sbTool = this.sandboxToolRegistry.get(name);
@@ -1015,6 +1020,7 @@ export {
   RufloDeltas,
   File298ComputerBridge,
   LazyMediaBridges,
+  BindwidthSizer,
   Core51,
   Section11Dist,
 };

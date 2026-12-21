@@ -36,6 +36,8 @@ import {
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const COCKPIT_HTML_PATH = path.join(THIS_DIR, 'index.html');
+const BINDWIDTH_HTML_PATH = path.resolve(THIS_DIR, '../../tools/bindwidth_sizer/bindwidth_sizer.html');
+const BINDWIDTH_ENGINE_PATH = path.resolve(THIS_DIR, '../../tools/bindwidth_sizer/engine.mjs');
 
 function sendJson(res, statusCode, payload) {
   const body = JSON.stringify(payload);
@@ -112,6 +114,35 @@ export async function startFounderCockpitServer({
           'X-Frame-Options': 'DENY',
         });
         res.end(html);
+        return;
+      }
+
+      // Serve pure-JS zero-backend Bindwidth Sovereign Hardware/TCO Sizer on loopback (`127.0.0.1` only)
+      if (method === 'GET' && (urlPath === '/bindwidth-sizer' || urlPath === '/bindwidth_sizer.html')) {
+        const bwHtml = fs.readFileSync(BINDWIDTH_HTML_PATH, 'utf8');
+        res.writeHead(200, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'Content-Security-Policy':
+            "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",
+          'X-Content-Type-Options': 'nosniff',
+          'X-Frame-Options': 'DENY',
+        });
+        res.end(bwHtml);
+        return;
+      }
+
+      if (
+        method === 'GET' &&
+        (urlPath === '/engine.mjs' || urlPath === '/tools/bindwidth_sizer/engine.mjs')
+      ) {
+        const bwJs = fs.readFileSync(BINDWIDTH_ENGINE_PATH, 'utf8');
+        res.writeHead(200, {
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'X-Content-Type-Options': 'nosniff',
+        });
+        res.end(bwJs);
         return;
       }
 

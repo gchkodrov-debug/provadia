@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA v72.0.0 — Bindwidth Sovereign Hardware &amp; TCO Sizer</title>
+  <style>
+    :root {
+      --obsidian: #050505;
+      --panel: rgba(11, 13, 20, 0.96);
+      --gold: #d4af37;
+      --gold-bright: #f6dc84;
+      --emerald: #00e5a0;
+      --cyan: #38bdf8;
+      --danger: #fb7185;
+      --warn: #fbbf24;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #171207 0%, var(--obsidian) 60%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 18px 26px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(8, 9, 13, 0.96);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-family: Georgia, serif; font-size: 20px; color: var(--gold-bright); letter-spacing: 0.06em; }
+    .sub { font-family: ui-monospace, monospace; font-size: 11px; color: #a5d8ff; margin-top: 4px; }
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 20px 26px 48px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 1080px) { main { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    h2 { font-family: Georgia, serif; font-size: 15px; color: var(--gold-bright); margin-bottom: 12px; }
+    label { display: block; font-family: ui-monospace, monospace; font-size: 11px; color: #cbd5e1; margin: 9px 0 4px; }
+    select, input, textarea {
+      width: 100%;
+      background: #06080e;
+      color: #f8fafc;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      cursor: pointer;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.58);
+      background: rgba(17, 20, 29, 0.96);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn:hover { background: rgba(212, 175, 55, 0.2); }
+    .btn.emerald { border-color: rgba(0, 229, 160, 0.58); color: var(--emerald); }
+    .btn.cyan { border-color: rgba(56, 189, 248, 0.58); color: var(--cyan); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      background: rgba(212, 175, 55, 0.05);
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .kpi strong { display: block; font-size: 15px; color: var(--gold-bright); margin-bottom: 3px; }
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      border: 1px solid rgba(0, 229, 160, 0.48);
+      background: rgba(0, 229, 160, 0.07);
+    }
+    .alert-box.warn { border-color: rgba(251, 191, 36, 0.65); background: rgba(251, 191, 36, 0.09); color: #fde68a; }
+    .alert-box.crit { border-color: rgba(251, 113, 133, 0.72); background: rgba(251, 113, 133, 0.11); color: #fecdd3; }
+    pre {
+      background: #05070c;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">BINDWIDTH · SOVEREIGN HARDWARE, DISK-GUARD &amp; TCO SIZER</div>
+      <div class="sub">100% Pure-JS · Zero-Backend · Zero-Telemetry · $0.00/mo · Citizen Passport · A PROVADIA Production.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn emerald" id="btn-evaluate">Compute Roofline &amp; Disk Guard</button>
+      <button class="btn cyan" id="btn-copy-adr">Copy Markdown ADR</button>
+      <button class="btn" id="btn-download-json">Export Reloadable JSON</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="panel">
+      <h2>Hardware Profile &amp; Model Geometry</h2>
+      <label for="sel-profile">Verified Sovereign Hardware Profile</label>
+      <select id="sel-profile"></select>
+
+      <label for="sel-model">Target Open-Weight Model / Candidate</label>
+      <select id="sel-model"></select>
+
+      <div class="row-2">
+        <div>
+          <label for="inp-ctx">Context Window (tok)</label>
+          <input id="inp-ctx" type="number" value="16384" min="512" step="512" />
+        </div>
+        <div>
+          <label for="inp-save-limit">Checkpoint save_total_limit</label>
+          <select id="inp-save-limit">
+            <option value="0">0 (Inference Only)</option>
+            <option value="1" selected>1 (200G Safe Guard)</option>
+            <option value="2">2 (Test 200G Overflow!)</option>
+            <option value="3">3 (Multi-Slot Volume)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="inp-humans">Human Operators</label>
+          <input id="inp-humans" type="number" value="2" min="0" max="500" />
+        </div>
+        <div>
+          <label for="inp-agents">24/7 Autonomous Agents</label>
+          <input id="inp-agents" type="number" value="2" min="0" max="500" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="inp-disk">Available Disk (GiB)</label>
+          <input id="inp-disk" type="number" value="366" min="1" step="1" />
+        </div>
+        <div>
+          <label for="inp-burst-hrs">GPU Burst Hours / Mo</label>
+          <input id="inp-burst-hrs" type="number" value="24" min="0" step="1" />
+        </div>
+      </div>
+
+      <label for="txt-reload-json" style="margin-top:14px;">Reload Saved Scenario JSON</label>
+      <textarea id="txt-reload-json" rows="4" placeholder='Paste exported {"schema":"PROVADIA_V72_BINDWIDTH_SCENARIO_V1","scenario":{...}} here'></textarea>
+      <button class="btn cyan" id="btn-reload-json" style="margin-top:8px;width:100%;">Reload &amp; Verify SHA-256</button>
+    </aside>
+
+    <section style="display:flex;flex-direction:column;gap:16px;">
+      <div class="panel">
+        <h2>Live Roofline, Concurrency, Disk Headroom &amp; TCO Verdict</h2>
+        <div id="disk-alert-banner" class="alert-box">Initializing pure-JS Bindwidth engine...</div>
+        <div class="kpi-grid" id="kpi-container"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Markdown Architecture Decision Record (ADR)</h2>
+        <pre id="adr-markdown-out"></pre>
+      </div>
+
+      <div class="panel">
+        <h2>Reloadable Deterministic Scenario JSON</h2>
+        <pre id="scenario-json-out"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    A PROVADIA Production. · Pure-JS Zero-Telemetry Bindwidth Engine · Citizen Passport UI · ZERO Model Downloads (0 B)
+  </footer>
+
+  <script type="module">
+    import {
+      VERIFIED_HARDWARE_PROFILES,
+      SOVEREIGN_MODEL_PRESETS,
+      evaluateBindwidthScenario,
+      exportBindwidthMarkdownDecisionRecord,
+      exportReloadableScenarioJson,
+      reloadBindwidthScenarioJson,
+    } from './engine.mjs';
+
+    const selProfile = document.getElementById('sel-profile');
+    const selModel = document.getElementById('sel-model');
+    const inpCtx = document.getElementById('inp-ctx');
+    const inpSaveLimit = document.getElementById('inp-save-limit');
+    const inpHumans = document.getElementById('inp-humans');
+    const inpAgents = document.getElementById('inp-agents');
+    const inpDisk = document.getElementById('inp-disk');
+    const inpBurstHrs = document.getElementById('inp-burst-hrs');
+    const alertBanner = document.getElementById('disk-alert-banner');
+    const kpiContainer = document.getElementById('kpi-container');
+    const adrOut = document.getElementById('adr-markdown-out');
+    const jsonOut = document.getElementById('scenario-json-out');
+    const reloadArea = document.getElementById('txt-reload-json');
+
+    selProfile.innerHTML = Object.values(VERIFIED_HARDWARE_PROFILES)
+      .map((p) => `<option value="${p.profileId}">${p.label}</option>`)
+      .join('');
+    selModel.innerHTML = Object.values(SOVEREIGN_MODEL_PRESETS)
+      .map((m) => `<option value="${m.modelPresetId}">${m.label}</option>`)
+      .join('');
+
+    function syncProfileDefaults() {
+      const p = VERIFIED_HARDWARE_PROFILES[selProfile.value];
+      if (!p) return;
+      selModel.value = p.defaultModelPresetId;
+      inpDisk.value = p.availableDiskGiB;
+      inpSaveLimit.value = p.trainingBurstRole ? '1' : '0';
+      inpBurstHrs.value = p.trainingBurstRole ? '24' : '0';
+    }
+
+    let lastResult = null;
+
+    function renderEvaluation(res) {
+      lastResult = res;
+      const d = res.diskHeadroomGuard;
+      alertBanner.className =
+        'alert-box' + (d.alertLevel === 'CRITICAL' ? ' crit' : d.alertLevel === 'WARNING' ? ' warn' : '');
+      alertBanner.textContent =
+        `[${res.deploymentVerdict}] ${d.alertCode} — ${d.recommendation}`;
+
+      const m = res.memoryAndKvCache;
+      const b = res.bandwidthAndRoofline;
+      const c = res.concurrencyLoad;
+      const t = res.tcoComparisonMonthlyUsd;
+
+      kpiContainer.innerHTML = [
+        `<div class="kpi"><strong>${m.totalMemoryRequiredGiB} / ${m.usableMemoryGiB} GiB</strong>Weights ${m.totalWeightsGiB} GiB (Active ${m.activeMoeSliceGiB} GiB) · KV ${m.kvCacheTotalGiB} GiB (${m.concurrentSlotsProvisioned} slots) · ${m.memoryFitVerdict}</div>`,
+        `<div class="kpi"><strong>${b.activeMoeDecodeCeilingTokPerSec} tok/s MoE</strong>Dense ceiling: ${b.totalDenseEquivalentDecodeCeilingTokPerSec} tok/s (${b.moeBandwidthSpeedupRatio}x MoE gain) · TTFT: ${b.estimatedTtftMs ?? 'N/A'} ms</div>`,
+        `<div class="kpi"><strong>${c.totalUtilizationPct}% Duty Load</strong>${c.humanOperatorsCount} Humans + ${c.autonomousAgents24x7Count} 24/7 Agents · Headroom: ${c.concurrencyHeadroomPct}%</div>`,
+        `<div class="kpi"><strong>${d.activeConfig.requiredDiskGiB} / ${d.activeConfig.availableDiskGiB} GiB Disk</strong>limit=1: ${d.comparisonSaveTotalLimit1.requiredDiskGiB} GiB vs limit=2: ${d.comparisonSaveTotalLimit2.requiredDiskGiB} GiB</div>`,
+        `<div class="kpi"><strong>$${t.ownedSovereignMonthlyUsd.toFixed(2)}/mo Owned</strong>Burst Rental: $${t.burstGpuRentalMonthlyUsd.toFixed(2)}/mo · Metered API: $${t.commercialMeteredApiMonthlyUsd.toFixed(2)}/mo</div>`,
+      ].join('');
+
+      adrOut.textContent = exportBindwidthMarkdownDecisionRecord(res);
+      jsonOut.textContent = JSON.stringify(exportReloadableScenarioJson(res), null, 2);
+    }
+
+    function runCurrentForm() {
+      const p = VERIFIED_HARDWARE_PROFILES[selProfile.value];
+      const saveLimit = Number(inpSaveLimit.value);
+      const isTrain = Boolean(p?.trainingBurstRole || saveLimit > 0);
+      const res = evaluateBindwidthScenario({
+        profileId: selProfile.value,
+        modelPresetId: selModel.value,
+        workloadMode: isTrain ? 'QLORA_TRAINING_AND_GGUF_EXPORT' : p?.defaultWorkloadMode,
+        contextTokens: Number(inpCtx.value),
+        saveTotalLimit: saveLimit,
+        humanOperatorsCount: Number(inpHumans.value),
+        autonomousAgents24x7Count: Number(inpAgents.value),
+        availableDiskGiB: Number(inpDisk.value),
+        burstRentalHoursPerMonth: Number(inpBurstHrs.value),
+      });
+      renderEvaluation(res);
+    }
+
+    selProfile.addEventListener('change', () => {
+      syncProfileDefaults();
+      runCurrentForm();
+    });
+    selModel.addEventListener('change', runCurrentForm);
+    document.getElementById('btn-evaluate').addEventListener('click', runCurrentForm);
+
+    document.getElementById('btn-copy-adr').addEventListener('click', async () => {
+      if (navigator.clipboard && adrOut.textContent) {
+        try { await navigator.clipboard.writeText(adrOut.textContent); } catch (_) {}
+      }
+    });
+
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      if (!lastResult) return;
+      const blob = new Blob([JSON.stringify(exportReloadableScenarioJson(lastResult), null, 2)], {
+        type: 'application/json',
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${lastResult.scenarioId}.bindwidth.json`;
+      a.click();
+    });
+
+    document.getElementById('btn-reload-json').addEventListener('click', () => {
+      try {
+        const reloaded = reloadBindwidthScenarioJson(reloadArea.value.trim());
+        renderEvaluation(reloaded.evaluation);
+      } catch (err) {
+        alertBanner.className = 'alert-box crit';
+        alertBanner.textContent = 'Reload JSON Error: ' + err.message;
+      }
+    });
+
+    syncProfileDefaults();
+    runCurrentForm();
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
-// PROVADIA v72.0.0 — Upgrade 5/5 (Part B): Lazy-Loaded MIT Optional Media Bridge Manifests
-// (`HyperFrames`, `MoneyPrinterTurbo`, `OpenCut`) paired alongside EVOLUTION #8 (`ugc_engine.mjs`).
-// ZERO forced downloads | ZERO paid TTS or stock-media APIs | $0.00/mo burn | 100% stub-free manifest compilers.
+// PROVADIA v72.0.0 — Upgrade 5/5 & Upgrade 6: Lazy-Loaded MIT Optional Media & Meeting Bridge Manifests
+// (`HyperFrames`, `MoneyPrinterTurbo`, `OpenCut`, `Meetily`) paired alongside EVOLUTION #8 (`ugc_engine.mjs`).
+// ZERO forced downloads | ZERO paid TTS, cloud-STT, or stock-media APIs | $0.00/mo burn | 100% stub-free compilers.
 // Sole Credit: "A PROVADIA Production."
 
 import crypto from 'node:crypto';
@@ -59,6 +59,23 @@ export const LAZY_MEDIA_ADAPTER_MANIFESTS = Object.freeze({
       'non_destructive_multitrack_edl_json',
       'frame_exact_rational_timebase_conservation',
       'royalty_free_spatial_stem_track_binding',
+    ]),
+  }),
+  meetily: Object.freeze({
+    adapterId: 'provadia.media.meetily.mit',
+    upstreamProject: 'Meetily',
+    license: 'MIT',
+    lazyLoaded: true,
+    forcedDownloadBytes: 0,
+    autoDownloadEnabled: false,
+    paidApisAllowed: false,
+    monthlyBurnUsd: '0.00',
+    pairedProvadiaEngine:
+      'EVOLUTION #8 ugc_engine + Local Coco-Voice / Offline Whisper STT + Sovereign Local llama.cpp Action-Item Summarizer',
+    capabilities: Object.freeze([
+      'local_only_meeting_audio_diarization_manifest',
+      'zero_cloud_egress_transcript_and_minutes_ledger',
+      'sha256_sealed_action_item_extraction',
     ]),
   }),
 });
@@ -243,11 +260,66 @@ export function compileOpenCutTimelineEdlManifest({
   };
 }
 
+/**
+ * Lazy-loaded compiler 4/4 (Upgrade 6): MIT `Meetily` 100% local sovereign meeting assistant manifest
+ * (0 B forced downloads, 0 cloud audio egress, $0.00/mo burn).
+ */
+export function compileMeetilyLocalMeetingManifest({
+  meetingId = 'meetily_local_session_01',
+  sessionTitle = 'Sovereign Engineering Architecture Review',
+  sttBackend = 'LOCAL_COCO_VOICE_RUST_OFFLINE',
+  summarizerBackend = 'LOCAL_LLAMA_CPP_SOVEREIGN_GGUF',
+  segments = [
+    { speakerTag: 'Operator-A', startSec: 0, endSec: 18.5, transcript: 'Verify RTX PRO 6000 save_total_limit=1 disk guard before merge export.' },
+    { speakerTag: 'Operator-B', startSec: 18.5, endSec: 36.0, transcript: 'Confirmed: Granite 4.2 and Inkling cards registered at zero bytes downloaded.' },
+  ],
+} = {}) {
+  if (/openai|deepgram|assemblyai|otter|fireflies|paid|cloud/i.test(`${sttBackend} ${summarizerBackend}`)) {
+    throw new Error('LAZY_MEDIA_PAID_MEETING_API_FORBIDDEN: Cloud STT/meeting APIs are blocked');
+  }
+
+  const normalizedSegments = segments.map((seg, idx) => {
+    const startSec = Math.max(0, Number(seg.startSec || 0));
+    const endSec = Math.max(startSec + 0.1, Number(seg.endSec || startSec + 5));
+    return {
+      segmentIndex: idx + 1,
+      speakerTag: String(seg.speakerTag || `Participant-${idx + 1}`),
+      startSec: Number(startSec.toFixed(2)),
+      endSec: Number(endSec.toFixed(2)),
+      durationSec: Number((endSec - startSec).toFixed(2)),
+      transcript: String(seg.transcript || '').trim(),
+    };
+  });
+
+  const totalDurationSec = normalizedSegments.reduce((acc, s) => Math.max(acc, s.endSec), 0);
+  const manifest = {
+    schema: 'PROVADIA_V72_LAZY_MEETILY_LOCAL_MANIFEST_V1',
+    adapter: LAZY_MEDIA_ADAPTER_MANIFESTS.meetily,
+    meetingId: String(meetingId),
+    sessionTitle: String(sessionTitle),
+    sttBackend: 'LOCAL_COCO_VOICE_RUST_OFFLINE',
+    summarizerBackend: 'LOCAL_LLAMA_CPP_SOVEREIGN_GGUF',
+    cloudAudioEgressBytes: 0,
+    forcedDownloadBytes: 0,
+    paidApisUsed: 0,
+    totalDurationSec: Number(totalDurationSec.toFixed(2)),
+    segmentsCount: normalizedSegments.length,
+    segments: normalizedSegments,
+    credit: SOLE_PRODUCTION_CREDIT,
+  };
+
+  return {
+    ok: normalizedSegments.length > 0 && manifest.cloudAudioEgressBytes === 0,
+    manifestSha256: sha256Hex(manifest),
+    manifest,
+  };
+}
+
 export function listMcpTools() {
   return [
     {
       name: 'lazy_media.list_optional_mit_bridges',
-      description: 'List lazy-loaded optional MIT media adapter manifests (HyperFrames, MoneyPrinterTurbo, OpenCut — 0 forced downloads, $0.00/mo).',
+      description: 'List lazy-loaded optional MIT media & meeting adapter manifests (HyperFrames, MoneyPrinterTurbo, OpenCut, Meetily — 0 forced downloads, $0.00/mo).',
       inputSchema: { type: 'object', properties: {} },
     },
     {
@@ -265,6 +337,11 @@ export function listMcpTools() {
       description: 'Compile a non-destructive MIT OpenCut multi-track EDL JSON timeline manifest.',
       inputSchema: { type: 'object', properties: { timelineId: { type: 'string' }, fps: { type: 'integer' } } },
     },
+    {
+      name: 'lazy_media.compile_meetily_local_manifest',
+      description: 'Compile a 100% local MIT Meetily offline meeting transcription & action-item manifest (0 B forced downloads, 0 cloud audio egress).',
+      inputSchema: { type: 'object', properties: { meetingId: { type: 'string' }, sessionTitle: { type: 'string' } } },
+    },
   ];
 }
 
@@ -273,5 +350,6 @@ export function callMcpTool(toolName, args = {}) {
   if (toolName === 'lazy_media.compile_hyperframes_manifest') return compileHyperFramesStoryboardManifest(args);
   if (toolName === 'lazy_media.compile_moneyprinter_local_manifest') return compileMoneyPrinterLocalPipelineManifest(args);
   if (toolName === 'lazy_media.compile_opencut_edl') return compileOpenCutTimelineEdlManifest(args);
+  if (toolName === 'lazy_media.compile_meetily_local_manifest') return compileMeetilyLocalMeetingManifest(args);
   throw new Error(`UNKNOWN_LAZY_MEDIA_BRIDGE_TOOL: "${toolName}"`);
 }

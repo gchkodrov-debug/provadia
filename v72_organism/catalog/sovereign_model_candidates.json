@@ -1,0 +1,147 @@
+{
+  "schema": "PROVADIA_V72_SOVEREIGN_MODEL_CANDIDATES_V1",
+  "version": "72.0.0",
+  "credit": "A PROVADIA Production.",
+  "zeroDownloadPolicy": {
+    "downloadedBytesInThisStep": 0,
+    "autoDownloadEnabled": false,
+    "runpodValidPinkSwallowTouched": false,
+    "minFreeDiskHeadroomGibForHeavyPull": 100,
+    "licenseFirewallAllowed": [
+      "Apache-2.0",
+      "MIT",
+      "BSD-2-Clause",
+      "BSD-3-Clause"
+    ],
+    "monthlyCloudBurnUsd": "0.00"
+  },
+  "postRunPodApache2BenchmarkCandidates": [
+    {
+      "candidateId": "ibm-granite-4.2-family",
+      "familyName": "IBM Granite 4.2",
+      "vendor": "IBM Research",
+      "license": "Apache-2.0",
+      "licenseVerifiedPermissive": true,
+      "status": "BOOKMARKED_POST_RUNPOD_BENCHMARK_READY",
+      "downloadedBytes": 0,
+      "contextWindowTokens": 524288,
+      "nativeThinkReasoningTags": true,
+      "variants": [
+        {
+          "variantId": "granite-4.2-3b-dense",
+          "bindwidthPresetId": "granite_4_2_3b_q4_k_m",
+          "architecture": "Dense Transformer (3.2B)",
+          "totalParamsB": 3.2,
+          "activeParamsB": 3.2,
+          "q4KmWeightsGiB": 1.81,
+          "targetHardwareProfiles": [
+            "local_citizen_laptop_edge",
+            "hostinger_kvm8_cpu"
+          ],
+          "organismRole": "5-Door Citizen Edge Brain, File 298 /computer/ $0.00/mo Local Advisory Hook & Fast Always-On Router"
+        },
+        {
+          "variantId": "granite-4.2-8b-dense",
+          "bindwidthPresetId": "granite_4_2_8b_q4_k_m",
+          "architecture": "Dense Transformer (8.1B)",
+          "totalParamsB": 8.1,
+          "activeParamsB": 8.1,
+          "q4KmWeightsGiB": 4.57,
+          "targetHardwareProfiles": [
+            "hostinger_kvm8_cpu",
+            "local_citizen_laptop_edge"
+          ],
+          "organismRole": "Hostinger KVM 8 CPU Low-Memory Verifier, 512K Long-Repo Diff Auditor & PROVADIA-DEV Fast Sandbox Critic"
+        },
+        {
+          "variantId": "granite-4.2-30b-dense",
+          "bindwidthPresetId": "granite_4_2_30b_dense_q4_k_m",
+          "architecture": "Dense Transformer (30.0B)",
+          "totalParamsB": 30.0,
+          "activeParamsB": 30.0,
+          "q4KmWeightsGiB": 16.94,
+          "targetHardwareProfiles": [
+            "rtx_pro_6000_blackwell_96gb",
+            "hostinger_kvm8_cpu"
+          ],
+          "organismRole": "Post-RunPod Side-by-Side Dense Benchmark Challenger vs. Qwen3-30B-A3B (3.3B Active MoE) in eval_v72_vs_base.mjs (91 held-out tasks)"
+        }
+      ],
+      "benchmarkProtocol": "Run eval_v72_vs_base.mjs (91 deterministic 29-lane tasks) comparing dense 512K <think> precision vs. Qwen3-30B-A3B 9.24x Sparse-MoE CPU decode bandwidth advantage."
+    },
+    {
+      "candidateId": "thinking-machines-lab-inkling",
+      "familyName": "Thinking Machines Lab Inkling",
+      "vendor": "Thinking Machines Lab",
+      "license": "Apache-2.0",
+      "licenseVerifiedPermissive": true,
+      "status": "BOOKMARKED_MULTIMODAL_DOCK_CHALLENGER",
+      "downloadedBytes": 0,
+      "bindwidthPresetId": "thinking_machines_inkling_q4_k_m",
+      "architecture": "Multimodal Vision-Language Reasoning Architecture",
+      "targetComparisonDock": "v72_organism/vision/index.mjs (Google Gemma 4 26B A4B MoE · 3.8B active · 256K context)",
+      "targetHardwareProfiles": [
+        "rtx_pro_6000_blackwell_96gb",
+        "hostinger_kvm8_cpu"
+      ],
+      "evaluationCriteria": [
+        "Headless Chromium 3840x2160 UI defect detection accuracy in video_ui_watcher (/watch)",
+        "Engineering CAD / B-Rep / circuit schematic visual grounding precision",
+        "Native llama.cpp / GGUF mmproj vision encoder support & active-parameter tok/s vs. Gemma 4 26B A4B"
+      ]
+    }
+  ],
+  "hardwareGatedSkipAndWatchAudit": [
+    {
+      "candidateId": "ornith-1.0-397b-moe",
+      "familyName": "Ornith-1.0",
+      "architecture": "397B Sparse-MoE (~37B Active)",
+      "bindwidthPresetId": "ornith_1_0_397b_moe_q4_k_m",
+      "downloadedBytes": 0,
+      "decision": "SKIP_HARDWARE_GATED",
+      "watchCondition": "WATCH_ONLY_IF_SUB_35B_APACHE2_DISTILL_RELEASED",
+      "q4KmWeightsGiB": 224.13,
+      "bf16WeightsGiB": 794.0,
+      "hardwareGateReason": "Q4_K_M weights alone require ~224.1 GiB (> 2.3x single RTX PRO 6000 96 GiB VRAM and > 7x Hostinger KVM 8 32 GiB RAM), forcing severe PCIe/NVMe thrashing unless deployed on a 4x96GB multi-GPU server."
+    },
+    {
+      "candidateId": "tencent-hy3-295b-moe",
+      "familyName": "Tencent Hy3",
+      "architecture": "295B Sparse-MoE (~32B Active)",
+      "bindwidthPresetId": "tencent_hy3_295b_moe_q4_k_m",
+      "downloadedBytes": 0,
+      "decision": "SKIP_HARDWARE_AND_LICENSE_GATED",
+      "watchCondition": "WATCH_SMALLER_APACHE2_VARIANT_AND_VERIFY_LICENSE_CLAUSES",
+      "q4KmWeightsGiB": 166.54,
+      "bf16WeightsGiB": 590.0,
+      "hardwareGateReason": "Q4_K_M weights require ~166.5 GiB (> 96 GiB single RTX PRO 6000 VRAM ceiling and > 32 GiB Hostinger KVM 8 RAM) plus mandatory commercial/territory clause review under verify_license_firewall.mjs."
+    },
+    {
+      "candidateId": "longcat-2.0-1.6t-moe",
+      "familyName": "LongCat-2.0",
+      "architecture": "1.6T (1,600B) Ultra-Scale Sparse-MoE (~68B Active)",
+      "bindwidthPresetId": "longcat_2_0_1600b_moe_q4_k_m",
+      "downloadedBytes": 0,
+      "decision": "SKIP_HARDWARE_GATED_CLUSTER_ONLY",
+      "watchCondition": "SKIP_FOR_SINGLE_NODE_SOVEREIGN_FOOTPRINT",
+      "q4KmWeightsGiB": 903.28,
+      "bf16WeightsGiB": 3200.0,
+      "hardwareGateReason": "Even 4-bit quantized weights (~903.3 GiB) exceed the entire 387 GiB Hostinger NVMe drive by 2.3x and require a 12-to-16 GPU H200/B200 datacenter cluster ($15k-$30k/mo burn — violates $0.00/mo Sovereign TCO rule)."
+    }
+  ],
+  "lazyZeroByteCompanionTools": [
+    {
+      "toolId": "meetily-local-meeting-assistant",
+      "name": "Meetily (Local Sovereign Meeting Assistant)",
+      "license": "MIT",
+      "downloadedBytes": 0,
+      "lazyAdapterModule": "v72_organism/tools/lazy_media_bridges/index.mjs",
+      "mcpToolName": "lazy_media.compile_meetily_local_manifest",
+      "pairedEngines": [
+        "EVOLUTION #8 (v72_organism/evolution/src/ugc_engine.mjs)",
+        "Coco-Voice MIT Local Rust STT / Offline Whisper",
+        "Sovereign Local llama.cpp Action-Item & Minutes Summarizer ($0.00/mo)"
+      ]
+    }
+  ]
+}

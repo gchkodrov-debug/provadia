@@ -1516,6 +1516,12 @@ export function getSelfAtlasHealthStrip(repoRoot = DEFAULT_REPO_ROOT) {
     diskFreeGib: atlas.diskHeadroom.availableGib,
     diskTotalGib: atlas.diskHeadroom.totalGib,
     trackedJobsCount: jobs.length,
+    bindwidthSizer: {
+      cockpitRoute: '/bindwidth-sizer',
+      standaloneUiRelPath: 'v72_organism/tools/bindwidth_sizer/bindwidth_sizer.html',
+      candidatesCatalogPath: 'v72_organism/catalog/sovereign_model_candidates.json',
+      zeroWeightDownloadsBytes: 0,
+    },
     constitutionalLocks: PROVADIA_DEV_CONSTITUTIONAL_LOCKS,
   };
 }

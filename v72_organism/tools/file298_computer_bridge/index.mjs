@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 import { answerSolnikDrawerOffline } from '../../../computer/js/provadia_computer_solnik_drawer_v23.mjs';
 import { getActiveModelState } from '../../provadia_dev/core/backend_router.mjs';
+import { evaluateBindwidthScenario } from '../bindwidth_sizer/engine.mjs';
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_REPO_ROOT = path.resolve(THIS_DIR, '../../..');
@@ -128,6 +129,23 @@ export function inspectFile298CitizenComputerHealth(repoRoot = DEFAULT_REPO_ROOT
       offlineFallbackEngine: 'answerSolnikDrawerOffline (topic-specific deterministic)',
       monthlyBurnUsd: '0.00',
     },
+    bindwidthHardwareAndTcoSizer: (() => {
+      const edgeEval = evaluateBindwidthScenario({
+        profileId: 'local_citizen_laptop_edge',
+        modelPresetId: 'granite_4_2_3b_q4_k_m',
+      });
+      return {
+        toolId: 'bindwidth_sizer',
+        standaloneUiPath: 'v72_organism/tools/bindwidth_sizer/bindwidth_sizer.html',
+        cockpitLoopbackLink: '/bindwidth-sizer',
+        candidatesCatalogPath: 'v72_organism/catalog/sovereign_model_candidates.json',
+        edgeCitizenProfileVerdict: edgeEval.deploymentVerdict,
+        edgeDecodeCeilingTokPerSec: edgeEval.bandwidthAndRoofline.activeMoeDecodeCeilingTokPerSec,
+        edgeMemoryRequiredGiB: edgeEval.memoryAndKvCache.totalMemoryRequiredGiB,
+        edgeOwnedMonthlyTcoUsd: edgeEval.tcoComparisonMonthlyUsd.ownedSovereignMonthlyUsd,
+        zeroWeightDownloadsBytes: 0,
+      };
+    })(),
   };
 }
 

@@ -3,17 +3,17 @@
   "version": "72.0.0",
   "credit": "A PROVADIA Production.",
   "publicIdentityBadge": "Citizen Passport",
-  "snapshotSha256": "245d72eee4d9a1d7270e482e2b0b935f28da2eae063cb338bc314b53046125c1",
-  "merkleRootHex": "5c9df35a56f6f3716c47c4f78c910b6c2dee774733d8b189300efad526133608",
+  "snapshotSha256": "5320eb80dc91f25afff0d3bc11283b38e65b52a7be26bec2fc0b9951488f193b",
+  "merkleRootHex": "1bb4d1acc2f17aea1a638a527788cc27c582b59efd04e86f21dd911eaa86b588",
   "counts": {
     "mountedLanes": 29,
     "totalLanes": 29,
     "totalSoftwares": 332,
     "totalModules": 18376,
     "totalDeterministicModules": 18376,
-    "namedAndSuiteMcpTools": 358,
+    "namedAndSuiteMcpTools": 363,
     "callableModuleMcpTools": 18376,
-    "totalCallableMcpSurface": 18734,
+    "totalCallableMcpSurface": 18739,
     "stagedShowroomHtmlFiles": 191,
     "localGgufModels": 2,
     "hdcEntityCount": 30357,
@@ -88,6 +88,17 @@
       "activeBrainPreset": "tier2-pro-moe-council",
       "offlineFallbackEngine": "answerSolnikDrawerOffline (topic-specific deterministic)",
       "monthlyBurnUsd": "0.00"
+    },
+    "bindwidthHardwareAndTcoSizer": {
+      "toolId": "bindwidth_sizer",
+      "standaloneUiPath": "v72_organism/tools/bindwidth_sizer/bindwidth_sizer.html",
+      "cockpitLoopbackLink": "/bindwidth-sizer",
+      "candidatesCatalogPath": "v72_organism/catalog/sovereign_model_candidates.json",
+      "edgeCitizenProfileVerdict": "APPROVED_SOVEREIGN_READY",
+      "edgeDecodeCeilingTokPerSec": 41.67,
+      "edgeMemoryRequiredGiB": 3.77,
+      "edgeOwnedMonthlyTcoUsd": 2.41,
+      "zeroWeightDownloadsBytes": 0
     }
   },
   "lazyOptionalMitMediaBridges": {
@@ -143,9 +154,38 @@
           "frame_exact_rational_timebase_conservation",
           "royalty_free_spatial_stem_track_binding"
         ]
+      },
+      "meetily": {
+        "adapterId": "provadia.media.meetily.mit",
+        "upstreamProject": "Meetily",
+        "license": "MIT",
+        "lazyLoaded": true,
+        "forcedDownloadBytes": 0,
+        "autoDownloadEnabled": false,
+        "paidApisAllowed": false,
+        "monthlyBurnUsd": "0.00",
+        "pairedProvadiaEngine": "EVOLUTION #8 ugc_engine + Local Coco-Voice / Offline Whisper STT + Sovereign Local llama.cpp Action-Item Summarizer",
+        "capabilities": [
+          "local_only_meeting_audio_diarization_manifest",
+          "zero_cloud_egress_transcript_and_minutes_ledger",
+          "sha256_sealed_action_item_extraction"
+        ]
       }
     },
     "credit": "A PROVADIA Production."
+  },
+  "bindwidthHardwareAndCandidates": {
+    "schema": "PROVADIA_V72_BINDWIDTH_SCENARIO_V1",
+    "standaloneUiRelPath": "v72_organism/tools/bindwidth_sizer/bindwidth_sizer.html",
+    "cockpitRoute": "/bindwidth-sizer",
+    "profileIds": [
+      "hostinger_kvm8_cpu",
+      "rtx_pro_6000_blackwell_96gb",
+      "local_citizen_laptop_edge",
+      "bobcat_g290_resonance_node_001"
+    ],
+    "sovereignCandidatesCatalogSha256": "6f27470817b4012296a7e9b1f42ebe02519e968453b6b986ba5e0724371202f7",
+    "zeroWeightDownloadsBytes": 0
   },
   "additiveUpgradeTools": {
     "reaSoftwareMcp": "v72_organism/tools/rea_software_mcp/index.mjs",
@@ -153,16 +193,18 @@
     "sovereignScrapeGraph": "v72_organism/tools/sovereign_scrapegraph/index.mjs",
     "rufloDeltas": "v72_organism/tools/ruflo_deltas/index.mjs",
     "file298ComputerBridge": "v72_organism/tools/file298_computer_bridge/index.mjs",
-    "lazyMediaBridges": "v72_organism/tools/lazy_media_bridges/index.mjs"
+    "lazyMediaBridges": "v72_organism/tools/lazy_media_bridges/index.mjs",
+    "bindwidthSizer": "v72_organism/tools/bindwidth_sizer/index.mjs",
+    "sovereignModelCandidatesJson": "v72_organism/catalog/sovereign_model_candidates.json"
   },
   "diskHeadroom": {
     "bsize": 4096,
     "totalBytes": "415381426176",
-    "freeBytes": "392215449600",
-    "availableBytes": "392198672384",
+    "freeBytes": "392175104000",
+    "availableBytes": "392158326784",
     "totalGib": 386.854,
-    "freeGib": 365.279,
-    "availableGib": 365.263
+    "freeGib": 365.242,
+    "availableGib": 365.226
   },
   "hdcStatus": {
     "hdcDimensions": 10016,
@@ -5539,6 +5581,89 @@
       }
     },
     {
+      "name": "bindwidth.evaluate_scenario",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 326,
+      "description": "Pure-JS zero-telemetry LLM sizing & TCO calculator: computes KV-cache GiB, Active vs. Total MoE decode ceiling, prefill/decode load, human vs. 24/7 agent concurrency, required disk headroom (save_total_limit=1 vs 2 anti-200G-crash check), and Owned vs. Rental vs. API TCO.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profileId": {
+            "type": "string"
+          },
+          "modelPresetId": {
+            "type": "string"
+          },
+          "contextTokens": {
+            "type": "integer"
+          },
+          "saveTotalLimit": {
+            "type": "integer"
+          },
+          "humanOperatorsCount": {
+            "type": "integer"
+          },
+          "autonomousAgents24x7Count": {
+            "type": "integer"
+          },
+          "availableDiskGiB": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "bindwidth.export_decision_record",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 326,
+      "description": "Export a Markdown Architecture Decision Record (ADR) and reloadable deterministic JSON scenario envelope for any Bindwidth hardware/model configuration.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profileId": {
+            "type": "string"
+          },
+          "modelPresetId": {
+            "type": "string"
+          },
+          "saveTotalLimit": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "bindwidth.list_profiles_and_candidates",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 326,
+      "description": "List the 4 pre-loaded Bindwidth sovereign hardware profiles (Hostinger KVM 8, RTX PRO 6000 96GB with 200G overlay guard, Citizen Laptop/Edge, Bobcat G290 #001 metadata) + 0 B post-RunPod Apache-2.0 benchmark candidates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "bindwidth.reload_scenario_json",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 326,
+      "description": "Reload a saved Bindwidth JSON scenario and verify 100% deterministic SHA-256 replay.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scenarioPayload": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "scenarioPayload"
+        ]
+      }
+    },
+    {
       "name": "computer298.advisory_local_model_hook",
       "kind": "NAMED_MCP_TOOL",
       "laneId": 3,
@@ -9163,6 +9288,24 @@
       }
     },
     {
+      "name": "lazy_media.compile_meetily_local_manifest",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 1,
+      "softwareId": null,
+      "description": "Compile a 100% local MIT Meetily offline meeting transcription & action-item manifest (0 B forced downloads, 0 cloud audio egress).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "meetingId": {
+            "type": "string"
+          },
+          "sessionTitle": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
       "name": "lazy_media.compile_moneyprinter_local_manifest",
       "kind": "NAMED_MCP_TOOL",
       "laneId": 1,
@@ -9203,7 +9346,7 @@
       "kind": "NAMED_MCP_TOOL",
       "laneId": 1,
       "softwareId": null,
-      "description": "List lazy-loaded optional MIT media adapter manifests (HyperFrames, MoneyPrinterTurbo, OpenCut — 0 forced downloads, $0.00/mo).",
+      "description": "List lazy-loaded optional MIT media & meeting adapter manifests (HyperFrames, MoneyPrinterTurbo, OpenCut, Meetily — 0 forced downloads, $0.00/mo).",
       "inputSchema": {
         "type": "object",
         "properties": {}
