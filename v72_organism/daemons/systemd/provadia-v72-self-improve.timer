@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly Timer for PROVADIA v72.0.0 Section 15 CPU Self-Improvement Daemon ($0.00/mo, Nice=19)
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=120
+Persistent=true
+Unit=provadia-v72-self-improve.service
+
+[Install]
+WantedBy=timers.target
