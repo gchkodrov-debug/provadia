@@ -20,8 +20,8 @@ const SW_RELEASE_VERSION = '59.0.0-enterprise-orbit-abyss-grandprix';
  * (4) activate deletes EVERY cache that is not this version (v54 included);
  * (5) navigations are network-first with no HTTP-cache reuse, cache only as
  * an offline fallback from THIS version. Everything else is untouched. */
-const CACHE_NAME = 'provadia-shell-v59-0';
-const COMPUTER_CACHE_NAME = 'provadia-computer-v59-0';
+const CACHE_NAME = 'provadia-shell-v59-0-1';
+const COMPUTER_CACHE_NAME = 'provadia-computer-v59-0-1';
 const SHELL_STAGING_CACHE = CACHE_NAME + '__staging';
 const COMPUTER_STAGING_CACHE = COMPUTER_CACHE_NAME + '__staging';
 const MANAGED_SHELL_PREFIX = 'provadia-shell-';
@@ -2288,8 +2288,8 @@ const REQUIRED_DEPENDENCY_MANIFEST = {
     "required": true,
     "scope": "shell",
     "expectedType": "javascript",
-    "bytes": 19979,
-    "sha256": "b81ed2cd513f90ba326a8c45776c4020de83279453c3c2b5140e2aac51b680b5"
+    "bytes": 22218,
+    "sha256": "4b46868719c1978ffecceb5a7b7bfe3a1ed23a53fd47150285725e651d435fa8"
   },
   "/src/orbital_shuttle_and_starcruiser_v59.mjs": {
     "required": true,
