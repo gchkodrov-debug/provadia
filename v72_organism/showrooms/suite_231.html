@@ -22,218 +22,46 @@
       min-height: 100vh;
     }
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding: 18px 28px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding: 18px 28px; border-bottom: 1px solid rgba(212, 175, 55, 0.45);
       background: linear-gradient(180deg, rgba(18, 14, 7, 0.95), rgba(5, 5, 7, 0.96));
     }
-    .brand {
-      font-family: Georgia, serif;
-      font-size: 19px;
-      color: var(--gold-bright);
-      letter-spacing: 0.08em;
-    }
-    .sub {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      color: #a5d8ff;
-      margin-top: 5px;
-    }
+    .brand { font-family: Georgia, serif; font-size: 19px; color: var(--gold-bright); letter-spacing: 0.08em; }
+    .sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #a5d8ff; margin-top: 5px; }
     .btn {
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-      padding: 8px 13px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--gold-bright);
-      background: rgba(15, 17, 24, 0.94);
-      border: 1px solid rgba(212, 175, 55, 0.48);
-      border-radius: 8px;
-      transition: background 0.15s, border-color 0.15s;
+      cursor: pointer; text-decoration: none; display: inline-block; padding: 8px 13px; font-size: 12px; font-weight: 600;
+      color: var(--gold-bright); background: rgba(15, 17, 24, 0.94); border: 1px solid rgba(212, 175, 55, 0.48);
+      border-radius: 8px; transition: background 0.15s, border-color 0.15s;
     }
-    .btn:hover, .btn.active-stage {
-      background: rgba(212, 175, 55, 0.22);
-      border-color: var(--gold-bright);
-    }
-    .btn.emerald {
-      border-color: rgba(0, 229, 160, 0.5);
-      color: var(--emerald);
-    }
-    .btn.cyan {
-      border-color: rgba(56, 189, 248, 0.5);
-      color: var(--cyan);
-    }
-    main {
-      max-width: 1480px;
-      margin: 0 auto;
-      padding: 22px 26px 56px;
-      display: grid;
-      grid-template-columns: 1.38fr 1fr;
-      gap: 22px;
-    }
-    @media (max-width: 1080px) {
-      main { grid-template-columns: 1fr; }
-    }
-    .panel {
-      background: var(--panel);
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.07);
-    }
+    .btn:hover, .btn.active-stage { background: rgba(212, 175, 55, 0.22); border-color: var(--gold-bright); }
+    .btn.emerald { border-color: rgba(0, 229, 160, 0.5); color: var(--emerald); }
+    .btn.cyan { border-color: rgba(56, 189, 248, 0.5); color: var(--cyan); }
+    main { max-width: 1480px; margin: 0 auto; padding: 22px 26px 56px; display: grid; grid-template-columns: 1.38fr 1fr; gap: 22px; }
+    @media (max-width: 1080px) { main { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid rgba(212, 175, 55, 0.38); border-radius: 14px; padding: 18px; box-shadow: 0 0 28px rgba(212, 175, 55, 0.07); }
     .full-span { grid-column: 1 / -1; }
-    h2 {
-      font-family: Georgia, serif;
-      font-size: 16px;
-      color: var(--gold-bright);
-      margin-bottom: 10px;
-      letter-spacing: 0.03em;
-    }
-    #surfer-canvas {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      background: #050505;
-      border-radius: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      display: block;
-    }
-    .hud-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-      font-family: ui-monospace, monospace;
-      font-size: 11px;
-      color: var(--emerald);
-    }
-    #frame-scrubber {
-      width: 100%;
-      margin-top: 9px;
-      accent-color: var(--gold);
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-    }
-    .price-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .price-card {
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.36);
-      background: rgba(212, 175, 55, 0.06);
-      font-family: ui-monospace, monospace;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    .price-card.bundle {
-      border-color: rgba(0, 229, 160, 0.42);
-      background: rgba(0, 229, 160, 0.06);
-    }
-    .readout-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      font-family: ui-monospace, monospace;
-      font-size: 11px;
-      color: #c5e8ff;
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .param-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      margin: 10px 0;
-    }
-    .field-lbl {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-family: ui-monospace, monospace;
-      font-size: 11px;
-      color: var(--gold-bright);
-    }
-    .field-lbl input, .explorer-bar input, .explorer-bar select {
-      padding: 8px 10px;
-      border-radius: 7px;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      background: #07090e;
-      color: #f8fafc;
-      font-family: ui-monospace, monospace;
-      font-size: 12px;
-    }
-    .explorer-bar {
-      display: grid;
-      grid-template-columns: 240px 1fr auto auto;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 900px) {
-      .explorer-bar { grid-template-columns: 1fr; }
-    }
-    .parts-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 11px;
-    }
-    @media (max-width: 960px) {
-      .parts-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .part-card {
-      background: rgba(11, 13, 19, 0.94);
-      border: 1px solid rgba(212, 175, 55, 0.30);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 11px;
-      line-height: 1.45;
-      color: #dbe4f3;
-    }
-    .part-card strong {
-      display: block;
-      color: var(--gold-bright);
-      margin-bottom: 4px;
-      font-family: ui-monospace, monospace;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: ui-monospace, monospace;
-      font-size: 11px;
-    }
-    th, td {
-      text-align: left;
-      padding: 8px 9px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    h2 { font-family: Georgia, serif; font-size: 16px; color: var(--gold-bright); margin-bottom: 10px; letter-spacing: 0.03em; }
+    #surfer-canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #050505; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.28); display: block; }
+    .hud-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-family: ui-monospace, monospace; font-size: 11px; color: var(--emerald); }
+    #frame-scrubber { width: 100%; margin-top: 9px; accent-color: var(--gold); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .price-card { padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.36); background: rgba(212, 175, 55, 0.06); font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.45; }
+    .price-card.bundle { border-color: rgba(0, 229, 160, 0.42); background: rgba(0, 229, 160, 0.06); }
+    .readout-box { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.32); font-family: ui-monospace, monospace; font-size: 11px; color: #c5e8ff; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto; }
+    .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0; }
+    .field-lbl { display: flex; flex-direction: column; gap: 4px; font-family: ui-monospace, monospace; font-size: 11px; color: var(--gold-bright); }
+    .field-lbl input, .explorer-bar input, .explorer-bar select { padding: 8px 10px; border-radius: 7px; border: 1px solid rgba(212, 175, 55, 0.4); background: #07090e; color: #f8fafc; font-family: ui-monospace, monospace; font-size: 12px; }
+    .explorer-bar { display: grid; grid-template-columns: 240px 1fr auto auto; gap: 8px; align-items: center; margin-bottom: 12px; }
+    @media (max-width: 900px) { .explorer-bar { grid-template-columns: 1fr; } }
+    .parts-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
+    @media (max-width: 960px) { .parts-grid { grid-template-columns: repeat(2, 1fr); } }
+    .part-card { background: rgba(11, 13, 19, 0.94); border: 1px solid rgba(212, 175, 55, 0.30); border-radius: 10px; padding: 12px; font-size: 11px; line-height: 1.45; color: #dbe4f3; }
+    .part-card strong { display: block; color: var(--gold-bright); margin-bottom: 4px; font-family: ui-monospace, monospace; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 11px; }
+    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     th { color: var(--gold-bright); }
-    footer {
-      text-align: center;
-      padding: 18px;
-      font-size: 11px;
-      color: var(--muted);
-      border-top: 1px solid rgba(212, 175, 55, 0.26);
-      font-family: ui-monospace, monospace;
-    }
+    footer { text-align: center; padding: 18px; font-size: 11px; color: var(--muted); border-top: 1px solid rgba(212, 175, 55, 0.26); font-family: ui-monospace, monospace; }
   </style>
 </head>
 <body>
@@ -248,7 +76,7 @@
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn cyan" href="../../provadia_231_235_auto_rail_mega_os.html">SUITE-AUTO-RAIL-500 MEGA OS Cockpit</a>
-      <a class="btn" href="./index.html">All 93 Showrooms</a>
+      <a class="btn" href="./index.html">All 103 Showrooms</a>
       <a class="btn" href="../../gate00_supreme.html">GATE-00 SUPREME</a>
     </div>
   </header>
@@ -319,7 +147,7 @@
     <section class="panel full-span">
       <h2>Part 6 · Live 800V EV, UIC 60 Hertzian Contact &amp; ETCS ESM Solvers (EV Wh/km · 842 MPa Hertz · ETCS SUBSET-026 · ASIL-D)</h2>
       <p style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">
-        Wired directly to <code>../lanes/lane11_auto_rail_500/index.mjs</code> (pure Node 22 / Browser ES module — zero stubs, zero random generators, exact physical &amp; mathematical conservation invariants).
+        Wired directly to <code>../lanes/lane11_auto_rail_500/index.mjs</code> (pure Node 22 / Browser ES module — zero stubs, zero pseudo-random calls, exact physical &amp; mathematical conservation invariants).
       </p>
       <div class="param-grid">
         <label class="field-lbl" for="param-a">Cruise / Train Speed (km/h)<input id="param-a" type="number" step="any" value="240" /></label>
@@ -377,7 +205,7 @@
   <script type="module">
     import * as LaneModule from '../lanes/lane11_auto_rail_500/index.mjs';
     import { initMegaShowroom } from './mega_showroom_222_235_engine.mjs';
-    initMegaShowroom({"softwareId": 231, "suiteCode": "SUITE-AUTO-1M-10M", "title": "SUITE-AUTO-1M-10M ($1M-$10M Automotive Diagnostics, CAN/OBD-II, EV Battery Pack & Short-Line Rail Yard Tools)", "family": "AUTO_RAIL", "familySuiteCount": 5, "megaBundleCode": "SUITE-AUTO-RAIL-500", "retailUsdCents": "399900", "coinPriceUsdCents": "359910", "bundleRetailUsdCents": "9999900", "bundleCoinUsdCents": "8999910", "skinId": 257, "defaultFrame": 144, "driveVideoSkin": {"fileName": "Bio-energy_scientific_instrument_e8eeacf7_4K.mp4", "driveFileId": "11sWMviHEJjpo1rJ1Pr-MGGnLvuoZXJgD", "driveUrl": "https://drive.google.com/file/d/11sWMviHEJjpo1rJ1Pr-MGGnLvuoZXJgD/view", "sizeLabel": "70.4 MB", "resolution": "4K MP4"}, "solverDefaults": {"a": 240, "b": 105, "c": 0.18, "d": 85}}, LaneModule);
+    initMegaShowroom({"softwareId":231,"suiteCode":"SUITE-AUTO-1M-10M","title":"SUITE-AUTO-1M-10M ($1M-$10M Automotive Diagnostics, CAN/OBD-II, EV Battery Pack & Short-Line Rail Yard Tools)","family":"AUTO_RAIL","familySuiteCount":5,"megaBundleCode":"SUITE-AUTO-RAIL-500","retailUsdCents":"399900","coinPriceUsdCents":"359910","bundleRetailUsdCents":"9999900","bundleCoinUsdCents":"8999910","skinId":257,"defaultFrame":144,"driveVideoSkin":{"fileName":"Bio-energy_scientific_instrument_e8eeacf7_4K.mp4","driveFileId":"11sWMviHEJjpo1rJ1Pr-MGGnLvuoZXJgD","driveUrl":"https://drive.google.com/file/d/11sWMviHEJjpo1rJ1Pr-MGGnLvuoZXJgD/view","sizeLabel":"70.4 MB","resolution":"4K MP4"},"solverDefaults":{"a":240,"b":105,"c":0.18,"d":85}}, LaneModule);
   </script>
 </body>
 </html>
