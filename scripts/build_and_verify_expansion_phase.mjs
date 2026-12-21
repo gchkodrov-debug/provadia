@@ -396,6 +396,19 @@ const FAMILY_SPECS = {
     ],
     defaults: { a: 28, b: 327, c: 17876, d: 5 },
   },
+  SPATIAL_AUDIO: {
+    laneImportPath: '../lanes/lane29_spatial_audio_8d_500/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane29_spatial_audio_8d_500/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-SPATIAL-AUDIO-8D-500 Catalog',
+    defaultFrame: 108,
+    sectionLabel: 'Lane 29 · Spatial Audio, 8D Tempo-Locked Orbit, Woodworth HRTF Binaural, 7th-Order 64-Ch Ambisonics, Object Cinema & Cabin WFS MEGA OS',
+    solverTitle: 'Live 8D Auto-Pan (<190Hz Mono Sub + Stereo WAV), Woodworth HRTF ITD/ILD, 7th-Order 64-Ch ACN/SN3D Ambisonics, BS.1770 LUFS & Cabin WFS Solvers',
+    primaryBtnLabel: 'Run 8D Orbit (<190Hz Sub) + Woodworth HRTF + 64-Ch ACN/SN3D HOA',
+    secondaryBtnLabel: 'Run 128-Track Object Room/BS.1770 LUFS + Cabin ToF/WFS + Stem Merkle',
+    params: [],
+    defaults: { a: 6.0, b: 42.0, c: 16.0, d: 7 },
+  },
 };
 
 function getFamilyForSid(sid) {
@@ -418,7 +431,8 @@ function getFamilyForSid(sid) {
   if (sid >= 306 && sid <= 310) return 'MINING_GEO';
   if (sid >= 311 && sid <= 315) return 'HEALTH_OPS';
   if (sid >= 316 && sid <= 320) return 'LEGAL_TAX';
-  return 'AI_FACTORY';
+  if (sid >= 321 && sid <= 327) return 'AI_FACTORY';
+  return 'SPATIAL_AUDIO';
 }
 
 function buildShowroomHtml(sw, bundle, totalShowrooms) {
@@ -581,7 +595,22 @@ function buildShowroomHtml(sw, bundle, totalShowrooms) {
         <button class="btn emerald active-stage" id="btn-mode-pbr">4-Channel PBR (GGX)</button>
         <button class="btn" id="btn-toggle-4d">Toggle 4D Polychoron</button>
       </div>`
-          : ''
+          : fam === 'SPATIAL_AUDIO'
+            ? `
+      <div class="param-grid" style="margin-top:12px;">
+        <label class="field-lbl" for="orbit-speed-slider">8D Orbit Period (2s..20s)<input id="orbit-speed-slider" type="range" min="2" max="20" step="0.5" value="6" /></label>
+        <label class="field-lbl" for="azimuth-slider">3D Source Azimuth (° — or drag sphere)<input id="azimuth-slider" type="range" min="-180" max="180" step="1" value="42" /></label>
+        <label class="field-lbl" for="elevation-slider">3D Source Elevation (-60°..+60°)<input id="elevation-slider" type="range" min="-60" max="60" step="1" value="16" /></label>
+        <label class="field-lbl" for="distance-slider">Source Radial Distance (0.45m..3.0m)<input id="distance-slider" type="range" min="0.45" max="3.0" step="0.05" value="1.65" /></label>
+      </div>
+      <div class="btn-row">
+        <button class="btn emerald" id="btn-toggle-live-audio">Start Live Headphone 8D / HRTF / HOA Pad</button>
+        <button class="btn active-stage" id="btn-audio-mode-8d">8D Auto-Pan Orbit</button>
+        <button class="btn cyan" id="btn-audio-mode-hrtf">True Binaural HRTF</button>
+        <button class="btn" id="btn-audio-mode-foa">1st-Order Ambisonics (4-Ch)</button>
+        <button class="btn" id="btn-audio-mode-hoa3">3rd-Order Ambisonics (16-Ch)</button>
+      </div>`
+            : ''
       }
     </section>
 
@@ -637,14 +666,19 @@ function buildShowroomHtml(sw, bundle, totalShowrooms) {
             ? `<button class="btn" id="btn-export-gltf">Preview Khronos glTF 2.0 JSON</button>
         <button class="btn cyan" id="btn-export-usda">Preview Pixar OpenUSD (.usda 1.0)</button>
         <button class="btn emerald" id="btn-download-export">Download Active .gltf / .usda</button>`
-            : ''
+            : fam === 'SPATIAL_AUDIO'
+              ? `<button class="btn cyan" id="btn-export-wav">Synthesize Clean 16-Bit Stereo WAV</button>
+        <button class="btn emerald" id="btn-download-wav">Download Clean Stereo .wav</button>`
+              : ''
         }
       </div>
       <div class="readout-box" id="solver-live-output">Initializing live Node 22 ESM domain solver...</div>
       ${
         fam === 'HYPER_3D4D'
           ? `<div class="readout-box" id="export-preview-output" style="margin-top:10px;">Generating live Khronos glTF 2.0 &amp; Pixar OpenUSD (.usda) scene export preview...</div>`
-          : ''
+          : fam === 'SPATIAL_AUDIO'
+            ? `<div class="readout-box" id="export-preview-output" style="margin-top:10px;">Synthesizing clean 16-bit stereo RIFF/WAVE preview (0 copyrighted audio, 0 external downloads)...</div>`
+            : ''
       }
     </section>
 
@@ -694,7 +728,10 @@ function buildShowroomHtml(sw, bundle, totalShowrooms) {
       fam === 'HYPER_3D4D'
         ? `import { initHyper3d4dShowroom } from './hyper_3d4d_showroom_266_269_engine.mjs';
     initHyper3d4dShowroom(${cfgJson}, LaneModule);`
-        : `import { initMegaShowroom } from './mega_showroom_222_235_engine.mjs';
+        : fam === 'SPATIAL_AUDIO'
+          ? `import { initSpatialAudio8dShowroom } from './spatial_audio_8d_showroom_328_332_engine.mjs';
+    initSpatialAudio8dShowroom(${cfgJson}, LaneModule);`
+          : `import { initMegaShowroom } from './mega_showroom_222_235_engine.mjs';
     initMegaShowroom(${cfgJson}, LaneModule);`
     }
   </script>
@@ -980,6 +1017,7 @@ async function main() {
     ['HEALTH_OPS', 315],
     ['LEGAL_TAX', 320],
     ['AI_FACTORY', 327],
+    ['SPATIAL_AUDIO', 332],
   ];
 
   const sw221 = JSON.parse(fs.readFileSync(path.join(CATALOG_DIR, 'softwares_221_registry.json'), 'utf8'));
@@ -1104,6 +1142,7 @@ async function main() {
 
   const unifiedCatalogJson = JSON.stringify(unifiedCatalogObj, null, 2);
   fs.writeFileSync(path.join(CATALOG_DIR, `unified_softwares_${allSoftwares.length}_catalog.json`), unifiedCatalogJson);
+  fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_332_catalog.json'), unifiedCatalogJson);
   fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_327_catalog.json'), unifiedCatalogJson);
   fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_269_catalog.json'), unifiedCatalogJson);
   fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_265_catalog.json'), unifiedCatalogJson);
@@ -1125,6 +1164,7 @@ async function main() {
   };
   const unifiedModulesJson = JSON.stringify(unifiedModulesObj, null, 2);
   fs.writeFileSync(path.join(MODULES_DIR, `unified_modules_${7276 + expansionModules.length}_catalog.json`), unifiedModulesJson);
+  fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_18376_catalog.json'), unifiedModulesJson);
   fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_17876_catalog.json'), unifiedModulesJson);
   fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_12076_catalog.json'), unifiedModulesJson);
   fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_11676_catalog.json'), unifiedModulesJson);
@@ -1215,7 +1255,18 @@ async function main() {
           const usda = window.__HYPER_3D4D_SHOWROOM.previewOpenUsda();
           hyper3d4d = { rot, exp, t4, modes: [m1, m2, m3], gltf, usda };
         }
-        return { st, prim, sec, all100, coin, bnd, air, hyper3d4d };
+        let spatialAudio = null;
+        if (window.__SPATIAL_AUDIO_SHOWROOM) {
+          const orb = window.__SPATIAL_AUDIO_SHOWROOM.setOrbitPeriod(4.5);
+          const m8d = window.__SPATIAL_AUDIO_SHOWROOM.setSpatialMode('8D_ORBIT');
+          const mHrtf = window.__SPATIAL_AUDIO_SHOWROOM.setSpatialMode('HRTF_BINAURAL');
+          const mFoa = window.__SPATIAL_AUDIO_SHOWROOM.setSpatialMode('FOA_1ST_4CH');
+          const mHoa3 = window.__SPATIAL_AUDIO_SHOWROOM.setSpatialMode('HOA_3RD_16CH');
+          const drag = window.__SPATIAL_AUDIO_SHOWROOM.dragSourceSphere(78, 24, 1.35);
+          const wav = window.__SPATIAL_AUDIO_SHOWROOM.exportStereoWavPreview(0.6);
+          spatialAudio = { orb, modes: [m8d, mHrtf, mFoa, mHoa3], drag, wav };
+        }
+        return { st, prim, sec, all100, coin, bnd, air, hyper3d4d, spatialAudio };
       })()`);
 
       assert.equal(cdp.consoleErrors.length, 0, `suite_${sid} console errors: ${cdp.consoleErrors.join('; ')}`);
@@ -1237,6 +1288,15 @@ async function main() {
         assert.equal(check.hyper3d4d.usda.startsWithUsda1, true);
         assert.equal(check.hyper3d4d.usda.hasUsdPreviewSurface, true);
         assert.equal(check.hyper3d4d.usda.boundsParityVerified, true);
+      }
+      if (sid >= 328 && sid <= 332) {
+        assert.ok(check.spatialAudio, `Expected __SPATIAL_AUDIO_SHOWROOM controls on suite_${sid}`);
+        assert.equal(check.spatialAudio.orb.orbitPeriodSec, 4.5);
+        assert.equal(check.spatialAudio.modes[2].ambisonicChannels, 4);
+        assert.equal(check.spatialAudio.modes[3].ambisonicChannels, 16);
+        assert.ok(check.spatialAudio.drag.woodworthItdMs > 0);
+        assert.equal(check.spatialAudio.wav.riffMagicVerified, true);
+        assert.ok(check.spatialAudio.wav.wavByteLength > 44000);
       }
 
       totalBrowserModules += check.all100.passed;

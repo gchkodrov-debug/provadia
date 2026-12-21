@@ -154,9 +154,9 @@ async function verifyCockpitInHeadlessChromium({ url, token, job1Id }) {
     const parsed = JSON.parse(evalOut.result.value);
     assert.equal(consoleErrors.length, 0, `Cockpit console errors: ${consoleErrors.join('; ')}`);
     assert.equal(pageErrors.length, 0, `Cockpit page errors: ${pageErrors.join('; ')}`);
-    assert.equal(parsed.lanes, 28);
-    assert.equal(parsed.softwares, 327);
-    assert.equal(parsed.modules, 17876);
+    assert.equal(parsed.lanes, 29);
+    assert.equal(parsed.softwares, 332);
+    assert.equal(parsed.modules, 18376);
     assert.equal(parsed.loadedJobId, job1Id);
     assert.equal(parsed.hasDiffHunk, true);
     assert.equal(parsed.afterImgShown, true);
@@ -323,9 +323,11 @@ async function main() {
   assert.equal(planCheck.plannerDag.roleCount, 5);
 
   const statusCheck = runCliJson(['status', '--json']);
-  assert.equal(statusCheck.health.lanes, 28);
-  assert.equal(statusCheck.health.softwares, 327);
-  assert.equal(statusCheck.health.deterministicModules, 17876);
+  assert.equal(statusCheck.health.lanes, 29);
+  assert.equal(statusCheck.health.softwares, 332);
+  assert.equal(statusCheck.health.deterministicModules, 18376);
+  assert.equal(statusCheck.health.stagedShowrooms, 190);
+  assert.equal(statusCheck.health.vaultSkins, 358);
   assert.ok(statusCheck.jobs.length >= 2);
 
   const diffCheck = runCliJson(['diff', job1Id, '--json']);

@@ -177,17 +177,17 @@ async function main() {
   const bus = new ProvadiaWholeOrganismMcpBus(ROOT);
   const summary = bus.getOrganismSummary();
 
-  // 1. Verify Grand Totals (28 Lanes | 327 Softwares | 17,876 Modules | 353 Zero-Overlap Skins)
-  assert.equal(summary.lanesMounted, 28);
-  assert.equal(summary.totalSoftwaresExpanded, 327);
-  assert.equal(summary.totalModulesExpanded, 17876);
-  assert.equal(summary.staged10PartShowroomsTotal, 185);
-  assert.equal(summary.vaultVideoSkinsTotal, 353);
+  // 1. Verify Grand Totals (29 Lanes | 332 Softwares | 18,376 Modules | 358 Zero-Overlap Skins)
+  assert.equal(summary.lanesMounted, 29);
+  assert.equal(summary.totalSoftwaresExpanded, 332);
+  assert.equal(summary.totalModulesExpanded, 18376);
+  assert.equal(summary.staged10PartShowroomsTotal, 190);
+  assert.equal(summary.vaultVideoSkinsTotal, 358);
   assert.equal(summary.checkoutGate, 'REHEARSAL');
   assert.equal(summary.signAllowed, false);
   assert.equal(summary.customBridgeFrozen, true);
 
-  // Check zero overlap across all 353 skins (247 baseline + 106 expansion; #228 legacy overlap accounted per Section 13, 0 overlap across all #236..#327)
+  // Check zero overlap across all 358 skins (247 baseline + 111 expansion; #228 legacy overlap accounted per Section 13, 0 overlap across all #236..#332)
   const skins247 = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'v72_organism/surfer_packs_247/manifest_247_skins.json'), 'utf8')
   );
@@ -201,7 +201,7 @@ async function main() {
     }
     expSet.add(fid);
   }
-  assert.equal(expSet.size, 106);
+  assert.equal(expSet.size, 111);
 
   // 2. Execute ALL 5,100 modules in Lanes 19–27 + ALL 700 modules in Lane 28 (+ AF-01..100 aliases)
   let lanes19to27Passed = 0;
@@ -245,9 +245,9 @@ async function main() {
   // 4. Verify Self-Atlas (#321) Introspection APIs
   const atlasBefore = bus.refreshSelfAtlas();
   const prevAtlasSha = atlasBefore.snapshotSha256;
-  assert.equal(atlasBefore.counts.mountedLanes, 28);
-  assert.equal(atlasBefore.counts.totalSoftwares, 327);
-  assert.equal(atlasBefore.counts.totalModules, 17876);
+  assert.equal(atlasBefore.counts.mountedLanes, 29);
+  assert.equal(atlasBefore.counts.totalSoftwares, 332);
+  assert.equal(atlasBefore.counts.totalModules, 18376);
 
   const modLookup = bus.callMcpTool('atlas.query', { action: 'lookupModule', id: 'AF7-100' });
   assert.equal(modLookup.found, true);

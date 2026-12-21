@@ -39,6 +39,7 @@ import * as Lane26 from '../lanes/lane26_health_ops_500/index.mjs';
 import * as Lane27 from '../lanes/lane27_legal_tax_500/index.mjs';
 import * as Lane28 from '../lanes/lane28_ai_factory_700/index.mjs';
 import * as Lane28Runtime from '../lanes/lane28_ai_factory_700/node_runtime.mjs';
+import * as Lane29 from '../lanes/lane29_spatial_audio_8d_500/index.mjs';
 import * as VisionDock from '../vision/index.mjs';
 import * as VoiceDock from '../voice/index.mjs';
 import * as RlvrDock from '../rlvr/index.mjs';
@@ -81,6 +82,7 @@ export class ProvadiaWholeOrganismMcpBus {
       ...Lane26.SUITES_REGISTRY,
       ...Lane27.SUITES_REGISTRY,
       ...Lane28.SUITES_REGISTRY,
+      ...Lane29.SUITES_REGISTRY,
     ];
     this.expansionMegaBundles = [
       Lane9.MEGA_BUNDLE,
@@ -103,6 +105,7 @@ export class ProvadiaWholeOrganismMcpBus {
       Lane26.MEGA_BUNDLE,
       Lane27.MEGA_BUNDLE,
       Lane28.MEGA_BUNDLE,
+      Lane29.MEGA_BUNDLE,
     ];
     this.expansionModules = [
       ...Lane9.MODULES_REGISTRY,
@@ -125,6 +128,7 @@ export class ProvadiaWholeOrganismMcpBus {
       ...Lane26.MODULES_REGISTRY,
       ...Lane27.MODULES_REGISTRY,
       ...Lane28.MODULES_REGISTRY,
+      ...Lane29.MODULES_REGISTRY,
     ];
 
     this.softwareMap = new Map(this.softwaresReg.softwares.map((s) => [s.softwareId, s]));
@@ -142,6 +146,9 @@ export class ProvadiaWholeOrganismMcpBus {
       this.moduleMap.set(em.moduleId, em);
       if (em.sequentialModuleId) {
         this.moduleMap.set(em.sequentialModuleId, em);
+      }
+      if (em.aliasModuleId) {
+        this.moduleMap.set(em.aliasModuleId, em);
       }
       if (!this.modulesBySuite.has(em.softwareId)) this.modulesBySuite.set(em.softwareId, []);
       this.modulesBySuite.get(em.softwareId).push(em);
@@ -182,15 +189,18 @@ export class ProvadiaWholeOrganismMcpBus {
 
   getUnifiedCatalog() {
     if (!this._unifiedCatalog) {
+      const cat332Path = path.join(this.repoRoot, 'v72_organism/catalog/unified_softwares_332_catalog.json');
       const cat327Path = path.join(this.repoRoot, 'v72_organism/catalog/unified_softwares_327_catalog.json');
       const cat269Path = path.join(this.repoRoot, 'v72_organism/catalog/unified_softwares_269_catalog.json');
       const cat265Path = path.join(this.repoRoot, 'v72_organism/catalog/unified_softwares_265_catalog.json');
       const cat235Path = path.join(this.repoRoot, 'v72_organism/catalog/unified_softwares_235_catalog.json');
-      const catPath = fs.existsSync(cat327Path)
-        ? cat327Path
-        : fs.existsSync(cat269Path)
-          ? cat269Path
-          : (fs.existsSync(cat265Path) ? cat265Path : cat235Path);
+      const catPath = fs.existsSync(cat332Path)
+        ? cat332Path
+        : fs.existsSync(cat327Path)
+          ? cat327Path
+          : fs.existsSync(cat269Path)
+            ? cat269Path
+            : (fs.existsSync(cat265Path) ? cat265Path : cat235Path);
       if (fs.existsSync(catPath)) {
         this._unifiedCatalog = JSON.parse(fs.readFileSync(catPath, 'utf8'));
       } else {
@@ -243,7 +253,7 @@ export class ProvadiaWholeOrganismMcpBus {
 
   getOrganismSummary() {
     return {
-      version: '72.0.0-DEEP-ORGANISM-327-SELF-KNOWING',
+      version: '72.0.0-DEEP-ORGANISM-332-SELF-KNOWING',
       credit: 'A PROVADIA Production.',
       totalSoftwares: this.softwaresReg.counts.totalSoftwares,
       expansionSoftwares: this.expansionSuites.length,
@@ -256,7 +266,7 @@ export class ProvadiaWholeOrganismMcpBus {
       core51Engines: Core51.CORE_51_ENGINES_REGISTRY.length,
       file298Tools: 35,
       hdcBits: Lane8.HDC_DIMENSIONS,
-      lanesMounted: 28,
+      lanesMounted: 29,
       staged10PartShowroomsTotal: 79 + this.expansionSuites.length,
       vaultVideoSkinsTotal: 247 + this.expansionSuites.length,
       megaBundlesMounted: this.expansionMegaBundles.map((b) => b.bundleCode),
@@ -361,6 +371,9 @@ export class ProvadiaWholeOrganismMcpBus {
     } else if (sid >= 321 && sid <= 327) {
       laneId = 28;
       raw = Lane28.executeLaneModule(mod.moduleId, input, callerSuiteId ?? sid);
+    } else if (sid >= 328 && sid <= 332) {
+      laneId = 29;
+      raw = Lane29.executeLaneModule(mod.moduleId, input, callerSuiteId ?? sid);
     } else {
       throw new Error(`UNROUTED_MODULE: ${moduleId} (softwareId=${sid}, track=${mod.track})`);
     }
@@ -479,6 +492,10 @@ export class ProvadiaWholeOrganismMcpBus {
       const res = Lane28.executeSuite(sid, payload);
       return { ok: Boolean(res && res.ok === true), laneId: 28, softwareId: sid, code: sw.code, result: res };
     }
+    if (sid >= 328 && sid <= 332) {
+      const res = Lane29.executeSuite(sid, payload);
+      return { ok: Boolean(res && res.ok === true), laneId: 29, softwareId: sid, code: sw.code, result: res };
+    }
     const mods = this.modulesBySuite.get(sid) || [];
     const slot = Math.max(1, Math.min(mods.length, Number(payload.slot || 1)));
     const targetMod = mods[slot - 1];
@@ -563,6 +580,9 @@ export class ProvadiaWholeOrganismMcpBus {
     if ((num >= 321 && num <= 327) || raw.startsWith('SUITE-AI-FACTORY') || raw.startsWith('AF')) {
       return Lane28.quoteSuiteCheckout({ targetCodeOrSoftwareId, rail, sourceRealm, targetRealm });
     }
+    if ((num >= 328 && num <= 332) || raw.startsWith('SUITE-SPATIAL-AUDIO') || raw.startsWith('SA')) {
+      return Lane29.quoteSuiteCheckout({ targetCodeOrSoftwareId, rail, sourceRealm, targetRealm });
+    }
     throw new Error(`UNKNOWN_MEGA_CHECKOUT_TARGET: ${targetCodeOrSoftwareId}`);
   }
 
@@ -588,6 +608,7 @@ export class ProvadiaWholeOrganismMcpBus {
       ...Lane26.listMcpTools().map((t) => ({ ...t, laneId: 26 })),
       ...Lane27.listMcpTools().map((t) => ({ ...t, laneId: 27 })),
       ...Lane28.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
+      ...Lane29.listMcpTools().map((t) => ({ ...t, laneId: 29 })),
     ];
 
     const suiteTools = this.expansionSuites.map((sw) => ({
@@ -598,10 +619,10 @@ export class ProvadiaWholeOrganismMcpBus {
     }));
 
     const coreBusTools = [
-      { name: 'organism.execute_module', description: 'Execute any deterministic module across MOD-0001..MOD-17876 / AE1-01..AF7-100.' },
-      { name: 'organism.execute_software', description: 'Execute any Built Software across #1..#327.' },
-      { name: 'organism.quote_mega_checkout', description: 'Quote exact BigInt 4-rail REHEARSAL pricing for #222..#327 or 20 MEGA Bundles.' },
-      { name: 'organism.get_unified_catalog', description: 'Inspect unified 327-software / 17,876-module catalog & 185 staged 10-Part Showrooms.' },
+      { name: 'organism.execute_module', description: 'Execute any deterministic module across MOD-0001..MOD-18376 / AE1-01..SA5-100.' },
+      { name: 'organism.execute_software', description: 'Execute any Built Software across #1..#332.' },
+      { name: 'organism.quote_mega_checkout', description: 'Quote exact BigInt 4-rail REHEARSAL pricing for #222..#332 or 21 MEGA Bundles.' },
+      { name: 'organism.get_unified_catalog', description: 'Inspect unified 332-software / 18,376-module catalog & 190 staged 10-Part Showrooms.' },
       { name: 'organism.recall_verified_solutions', description: 'Sub-millisecond 10,016-bit continual-learning HDC cortex associative recall.' },
       { name: 'atlas.query', laneId: 28, softwareId: 321, description: 'Zero-hallucination Self-Atlas introspection query (lookupModule, listBySector, resolveDependencyGraph, verifyToolExists, diffFromSnapshot, summary).' },
       { name: 'factory.generateSoftwareSandbox', laneId: 28, softwareId: 322, description: '9-stage Software-Inside-Software deterministic codegen, unit-test, AST audit, showroom & RFC-6962 Merkle seal inside v72_organism/sandbox_generated/<jobId>/.' },
@@ -810,6 +831,7 @@ export class ProvadiaWholeOrganismMcpBus {
       26: Lane26,
       27: Lane27,
       28: Lane28,
+      29: Lane29,
     };
     if (!this._mcpToolIndex) {
       this._mcpToolIndex = new Map();
@@ -932,6 +954,7 @@ export {
   Lane27,
   Lane28,
   Lane28Runtime,
+  Lane29,
   VisionDock,
   VoiceDock,
   RlvrDock,

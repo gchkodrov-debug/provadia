@@ -51,6 +51,9 @@ function assertNotProtectedProductionPath(targetPath) {
 
 function inferSectorFromLaneOrSoftware(laneSlugOrCode = '', softwareId = 0, track = 'NON_WEB3') {
   const s = String(laneSlugOrCode).toUpperCase();
+  if (s.includes('SPATIAL_AUDIO') || s.includes('AMBISONICS') || (softwareId >= 328 && softwareId <= 332)) {
+    return 'SPATIAL_AUDIO_8D_AMBISONICS';
+  }
   if (s.includes('AI_FACTORY') || s.includes('AIFACTORY') || (softwareId >= 321 && softwareId <= 327)) {
     return 'AI_FACTORY';
   }

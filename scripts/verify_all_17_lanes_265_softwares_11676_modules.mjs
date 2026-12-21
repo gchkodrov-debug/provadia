@@ -28,13 +28,13 @@ function main() {
   const summary = bus.getOrganismSummary();
 
   assert.equal(summary.totalSoftwares, 221, 'Backwards-compatible baseline softwares must remain 221');
-  assert.equal(summary.expansionSoftwares, 106, 'Expected 106 expansion suites (#222-#327)');
-  assert.equal(summary.totalSoftwaresExpanded, 327, 'Expected 327 total softwares');
+  assert.equal(summary.expansionSoftwares, 111, 'Expected 111 expansion suites (#222-#332)');
+  assert.equal(summary.totalSoftwaresExpanded, 332, 'Expected 332 total softwares');
   assert.equal(summary.totalModules, 7276, 'Backwards-compatible baseline modules must remain 7,276');
-  assert.equal(summary.expansionModules, 10600, 'Expected 10,600 expansion modules (MOD-7277..MOD-17876)');
-  assert.equal(summary.totalModulesExpanded, 17876, 'Expected 17,876 total deterministic modules');
-  assert.equal(summary.lanesMounted, 28, 'Expected all 28 lanes mounted');
-  assert.equal(summary.staged10PartShowroomsTotal, 185, 'Expected 185 staged 10-Part Showrooms (#143-#327)');
+  assert.equal(summary.expansionModules, 11100, 'Expected 11,100 expansion modules (MOD-7277..MOD-18376)');
+  assert.equal(summary.totalModulesExpanded, 18376, 'Expected 18,376 total deterministic modules');
+  assert.equal(summary.lanesMounted, 29, 'Expected all 29 lanes mounted');
+  assert.equal(summary.staged10PartShowroomsTotal, 190, 'Expected 190 staged 10-Part Showrooms (#143-#332)');
   assert.equal(summary.checkoutGate, 'REHEARSAL');
   assert.equal(summary.signAllowed, false);
   assert.equal(summary.customBridgeFrozen, true);
@@ -61,8 +61,9 @@ function main() {
     'SUITE-HEALTH-OPS-500',
     'SUITE-LEGAL-TAX-500',
     'SUITE-AI-FACTORY-700',
+    'SUITE-SPATIAL-AUDIO-8D-500',
   ];
-  assert.equal(bus.expansionMegaBundles.length, 20);
+  assert.equal(bus.expansionMegaBundles.length, 21);
   for (const bCode of expectedBundleCodes) {
     const qb = bus.quoteMegaSuiteCheckout({ targetCodeOrSoftwareId: bCode, rail: 'SOLANA_FILE_195_COIN' });
     assert.equal(qb.checkoutGate, 'REHEARSAL');
@@ -80,9 +81,9 @@ function main() {
     );
   }
 
-  // 2. Verify all 106 Flagship Expansion Suites (#222..#327) & 106 zero-overlap Drive MP4 video skins
+  // 2. Verify all 111 Flagship Expansion Suites (#222..#332) & 111 zero-overlap Drive MP4 video skins
   const skinIds = new Set();
-  for (let sid = 222; sid <= 327; sid += 1) {
+  for (let sid = 222; sid <= 332; sid += 1) {
     const sw = bus.softwareMap.get(sid);
     assert.ok(sw, `Suite #${sid} missing on MCP bus`);
     assert.ok(sw.driveVideoSkin?.driveFileId, `Suite #${sid} missing Drive MP4 skin`);
@@ -96,9 +97,9 @@ function main() {
     const execSw = bus.executeSoftware(sid, {});
     assert.equal(execSw.ok, true, `executeSoftware(${sid}) failed`);
   }
-  assert.equal(skinIds.size, 106, 'Expected 106 unique zero-overlap Drive MP4 skins across #222-#327');
+  assert.equal(skinIds.size, 111, 'Expected 111 unique zero-overlap Drive MP4 skins across #222-#332');
 
-  // 3. Execute ALL 10,600 expansion modules via MCP Bus (both canonical domain ID and sequential MOD-7277..MOD-17876)
+  // 3. Execute ALL 11,100 expansion modules via MCP Bus (both canonical domain ID and sequential MOD-7277..MOD-18376)
   const laneModuleCounts = {};
   let passedDomain = 0;
   let passedSeq = 0;
@@ -113,8 +114,8 @@ function main() {
     assert.equal(r2.ok, true, `Sequential ID ${m.sequentialModuleId} failed`);
     passedSeq += 1;
   }
-  assert.equal(passedDomain, 10600);
-  assert.equal(passedSeq, 10600);
+  assert.equal(passedDomain, 11100);
+  assert.equal(passedSeq, 11100);
   assert.equal(laneModuleCounts.lane_9, 400);
   for (let lid = 10; lid <= 17; lid += 1) {
     assert.equal(laneModuleCounts[`lane_${lid}`], 500, `Expected 500 modules in lane_${lid}`);
@@ -123,7 +124,7 @@ function main() {
   for (const lid of [19, 20, 21, 28]) {
     assert.equal(laneModuleCounts[`lane_${lid}`], 700, `Expected 700 modules in lane_${lid}`);
   }
-  for (const lid of [22, 23, 24, 25, 26, 27]) {
+  for (const lid of [22, 23, 24, 25, 26, 27, 29]) {
     assert.equal(laneModuleCounts[`lane_${lid}`], 500, `Expected 500 modules in lane_${lid}`);
   }
 
@@ -149,14 +150,15 @@ function main() {
     ['HO1-01', 312],
     ['LT1-01', 317],
     ['AF1-01', 322],
+    ['SA1-01', 329],
   ];
   for (const [modId, wrongSid] of boundaryProbes) {
     assert.throws(() => bus.executeModule(modId, {}, wrongSid), /STRICT_MODULE_BOUNDARY_VIOLATION/);
   }
 
-  // 5. Verify all 185 staged 10-Part Showrooms (#143..#327) exist on disk with 0 boxed media tags
+  // 5. Verify all 190 staged 10-Part Showrooms (#143..#332) exist on disk with 0 boxed media tags
   const mediaRx = new RegExp('<' + 'vid' + 'eo\\b', 'i');
-  for (let sid = 143; sid <= 327; sid += 1) {
+  for (let sid = 143; sid <= 332; sid += 1) {
     const p = path.join(ROOT, `v72_organism/showrooms/suite_${sid}.html`);
     assert.ok(fs.existsSync(p), `Missing showroom suite_${sid}.html`);
     const html = fs.readFileSync(p, 'utf8');

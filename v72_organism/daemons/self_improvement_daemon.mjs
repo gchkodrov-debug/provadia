@@ -65,6 +65,7 @@ import {
   Lane27,
   Lane28,
   Lane28Runtime,
+  Lane29,
   Section11Dist,
 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 
@@ -847,20 +848,41 @@ function synthesizeAndSolveLaneCandidate(bus, laneId, roundIdx, rng, cycleTag) {
   }
 
   // Lane 28: Sovereign Self-Knowing AI Meta-Factory (#321-#327, SUITE-AI-FACTORY-700, 700 Modules)
-  const mod = Lane28.MODULES_REGISTRY[rng(Lane28.MODULES_REGISTRY.length)];
-  const atlasCheck = Lane28.solveSelfAtlasIntrospectionGraph({});
-  const foundryCheck = Lane28.solveSoftwareInsideSoftwareFoundry({});
-  const govCheck = Lane28.solveConstitutionalSafetyGovernor({});
+  if (laneId === 28) {
+    const mod = Lane28.MODULES_REGISTRY[rng(Lane28.MODULES_REGISTRY.length)];
+    const atlasCheck = Lane28.solveSelfAtlasIntrospectionGraph({});
+    const foundryCheck = Lane28.solveSoftwareInsideSoftwareFoundry({});
+    const govCheck = Lane28.solveConstitutionalSafetyGovernor({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!atlasCheck?.invariantVerified || !foundryCheck?.invariantVerified || !govCheck?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 28,
+      softwareId: mod.softwareId,
+      domain: `LANE28_AI_FACTORY_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 28 Self-Knowing AI Factory #${mod.softwareId} ${mod.suiteCode}] Verify Self-Atlas SHA-256 introspection, 9-stage Software-Inside-Software AST safety foundry, Constitutional Safety Governor, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 28 (\`solveSelfAtlasIntrospectionGraph\` + \`solveSoftwareInsideSoftwareFoundry\` + \`solveConstitutionalSafetyGovernor\` + \`module.${mod.moduleId}\`): Self-Atlas verified=true, 9-stage AST foundry=PASS (autoDeployToLive=false), ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 29: Spatial Audio, 8D Auto-Pan, HRTF & 7th-Order 64-Ch Ambisonics (#328-#332, SUITE-SPATIAL-AUDIO-8D-500, 500 Modules)
+  const mod = Lane29.MODULES_REGISTRY[rng(Lane29.MODULES_REGISTRY.length)];
+  const orbitSec = 3 + rng(14);
+  const azDeg = -150 + rng(300);
+  const pan8d = Lane29.solve8dAutoPanOrbitAndWavExport({ orbitPeriodSec: orbitSec, initialAzimuthDeg: azDeg, durationSec: 0.15 });
+  const hrtf = Lane29.solveHrtfBinauralWoodworthHeadTrack({ azimuthDeg: azDeg, elevationDeg: 18 });
+  const hoa64 = Lane29.solveHigherOrderAmbisonicsHoa64({ ambisonicOrder: 7, azimuthDeg: azDeg, elevationDeg: 18 });
   const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
-  if (!atlasCheck?.invariantVerified || !foundryCheck?.invariantVerified || !govCheck?.invariantVerified || !modRes?.ok) return null;
+  if (!pan8d?.invariantVerified || !hrtf?.invariantVerified || !hoa64?.invariantVerified || !modRes?.ok) return null;
   return {
     episodeId: tag,
-    laneId: 28,
+    laneId: 29,
     softwareId: mod.softwareId,
-    domain: `LANE28_AI_FACTORY_${mod.suiteCode}`,
+    domain: `LANE29_SPATIAL_AUDIO_8D_${mod.suiteCode}`,
     alphabet: mod.engineFamily,
-    prompt: `[Lane 28 Self-Knowing AI Factory #${mod.softwareId} ${mod.suiteCode}] Verify Self-Atlas SHA-256 introspection, 9-stage Software-Inside-Software AST safety foundry, Constitutional Safety Governor, and execute ${mod.moduleId} (${mod.title}).`,
-    verifiedSolution: `Verified via Lane 28 (\`solveSelfAtlasIntrospectionGraph\` + \`solveSoftwareInsideSoftwareFoundry\` + \`solveConstitutionalSafetyGovernor\` + \`module.${mod.moduleId}\`): Self-Atlas verified=true, 9-stage AST foundry=PASS (autoDeployToLive=false), ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    prompt: `[Lane 29 Spatial Audio & 8D/Ambisonics #${mod.softwareId} ${mod.suiteCode}] Verify 8D tempo-locked orbit (T=${orbitSec}s, <190Hz mono sub-bass, gL^2+gR^2=1), Woodworth spherical-head ITD at az=${azDeg} deg, 7th-order 64-channel ACN/SN3D spherical harmonics addition theorem, and execute ${mod.moduleId} (${mod.title}).`,
+    verifiedSolution: `Verified via Lane 29 (\`solve8dAutoPanOrbitAndWavExport\` + \`solveHrtfBinauralWoodworthHeadTrack\` + \`solveHigherOrderAmbisonicsHoa64\` + \`module.${mod.moduleId}\`): gL^2+gR^2=1, Woodworth ITD=${hrtf.itdMs} ms, 64-ch ACN/SN3D drift=${hoa64.maxDegreeAdditionTheoremDrift}, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
   };
 }
 
@@ -1066,18 +1088,18 @@ export async function runSelfImprovementCycle({
 
     const bus = new ProvadiaWholeOrganismMcpBus(repoRoot);
     const summary = bus.getOrganismSummary();
-    assert.equal(summary.totalSoftwaresExpanded, 327);
-    assert.equal(summary.totalModulesExpanded, 17876);
-    assert.equal(summary.lanesMounted, 28);
+    assert.equal(summary.totalSoftwaresExpanded, 332);
+    assert.equal(summary.totalModulesExpanded, 18376);
+    assert.equal(summary.lanesMounted, 29);
     assert.equal(summary.checkoutGate, 'REHEARSAL');
     assert.equal(summary.signAllowed, false);
     assert.equal(summary.customBridgeFrozen, true);
 
     // Refresh Self-Atlas SHA-256 hash (skipping disk write in dryRun mode so 0 bytes mutate on disk!)
     const refreshedAtlas = bus.refreshSelfAtlas({ skipWrite: dryRun });
-    assert.equal(refreshedAtlas.counts.mountedLanes, 28);
-    assert.equal(refreshedAtlas.counts.totalSoftwares, 327);
-    assert.equal(refreshedAtlas.counts.totalModules, 17876);
+    assert.equal(refreshedAtlas.counts.mountedLanes, 29);
+    assert.equal(refreshedAtlas.counts.totalSoftwares, 332);
+    assert.equal(refreshedAtlas.counts.totalModules, 18376);
 
     // Run 1 isolated dry-run sandbox software-generation-and-test check (cleaned up after check)
     const tmpSandboxRoot = `/tmp/provadia_s15_sandbox_probe_${process.pid}`;
@@ -1130,7 +1152,7 @@ export async function runSelfImprovementCycle({
     const candidatesPassedByLane = {};
     let rejectedCandidates = 0;
 
-    for (let laneId = 1; laneId <= 28; laneId += 1) {
+    for (let laneId = 1; laneId <= 29; laneId += 1) {
       candidatesAttemptedByLane[`lane_${laneId}`] = 0;
       candidatesPassedByLane[`lane_${laneId}`] = 0;
       let laneAccepted = 0;
@@ -1325,9 +1347,9 @@ export async function runSelfImprovementCycle({
       cyclesCompletedToday: dryRun
         ? (prevDaily?.cyclesCompletedToday || 0)
         : (prevDaily?.cyclesCompletedToday || 0) + 1,
-      lanesCoveredCount: 28,
-      softwaresCovered: 327,
-      modulesCovered: 17876,
+      lanesCoveredCount: 29,
+      softwaresCovered: 332,
+      modulesCovered: 18376,
       selfAtlasSnapshotSha256: refreshedAtlas.snapshotSha256,
       selfAtlasMerkleRootHex: refreshedAtlas.merkleRootHex,
       sandboxSoftwareCodegenDryRunCheck: sandboxCodegenCheck,

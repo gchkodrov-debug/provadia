@@ -51,17 +51,21 @@ for (const sr of ['v72_organism/showrooms/suite_212.html', 'v72_organism/showroo
   srChecks.push({ page: sr, buttons: ids.length, deadButtons: missing.length + (hasSkinBind ? 0 : 1), videoTags: videoTagCount });
 }
 
-// Check All Staged Flagship Showrooms (#222-#327) against mega_showroom_222_235_engine.mjs
-// and Section 19 Hyper-3D/4D Showrooms (#266-#269) against hyper_3d4d_showroom_266_269_engine.mjs
+// Check All Staged Flagship Showrooms (#222-#332) against mega_showroom_222_235_engine.mjs,
+// Section 19 Hyper-3D/4D Showrooms (#266-#269) against hyper_3d4d_showroom_266_269_engine.mjs,
+// and Lane 29 Spatial Audio Showrooms (#328-#332) against spatial_audio_8d_showroom_328_332_engine.mjs
 const megaEnginePath = path.join(ROOT, 'v72_organism/showrooms/mega_showroom_222_235_engine.mjs');
 const megaEngine = fs.existsSync(megaEnginePath) ? fs.readFileSync(megaEnginePath, 'utf8') : '';
 const hyperEnginePath = path.join(ROOT, 'v72_organism/showrooms/hyper_3d4d_showroom_266_269_engine.mjs');
 const hyperEngine = fs.existsSync(hyperEnginePath) ? fs.readFileSync(hyperEnginePath, 'utf8') : '';
-for (let sid = 222; sid <= 327; sid += 1) {
+const spatialAudioEnginePath = path.join(ROOT, 'v72_organism/showrooms/spatial_audio_8d_showroom_328_332_engine.mjs');
+const spatialAudioEngine = fs.existsSync(spatialAudioEnginePath) ? fs.readFileSync(spatialAudioEnginePath, 'utf8') : '';
+for (let sid = 222; sid <= 332; sid += 1) {
   const sr = `v72_organism/showrooms/suite_${sid}.html`;
   const full = path.join(ROOT, sr);
   const isHyper = sid >= 266 && sid <= 269;
-  const activeEngine = isHyper ? hyperEngine : megaEngine;
+  const isSpatialAudio = sid >= 328 && sid <= 332;
+  const activeEngine = isHyper ? hyperEngine : isSpatialAudio ? spatialAudioEngine : megaEngine;
   if (!fs.existsSync(full) || !activeEngine) {
     srChecks.push({ page: sr, missing: true, deadButtons: 1, videoTags: 0 });
     continue;

@@ -1588,6 +1588,7 @@ export function buildOrganismConnectome(
   const t0 = performance.now();
   const graphPath = path.join(repoRoot, 'ORGANISM_GENESIS_TO_HEAD_GRAPH.json');
   const softwaresPath = path.join(repoRoot, 'v72_organism/catalog/softwares_221_registry.json');
+  const unified332Path = path.join(repoRoot, 'v72_organism/catalog/unified_softwares_332_catalog.json');
   const unified327Path = path.join(repoRoot, 'v72_organism/catalog/unified_softwares_327_catalog.json');
   const unified269Path = path.join(repoRoot, 'v72_organism/catalog/unified_softwares_269_catalog.json');
   const unified265Path = path.join(repoRoot, 'v72_organism/catalog/unified_softwares_265_catalog.json');
@@ -1601,9 +1602,11 @@ export function buildOrganismConnectome(
 
   const genesisGraph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
   const softwaresRegistry = JSON.parse(fs.readFileSync(softwaresPath, 'utf8'));
-  const activeUnifiedPath = fs.existsSync(unified327Path)
-    ? unified327Path
-    : (fs.existsSync(unified269Path) ? unified269Path : (fs.existsSync(unified265Path) ? unified265Path : null));
+  const activeUnifiedPath = fs.existsSync(unified332Path)
+    ? unified332Path
+    : fs.existsSync(unified327Path)
+      ? unified327Path
+      : (fs.existsSync(unified269Path) ? unified269Path : (fs.existsSync(unified265Path) ? unified265Path : null));
   const expansionSoftwares = activeUnifiedPath
     ? (JSON.parse(fs.readFileSync(activeUnifiedPath, 'utf8')).softwares || []).filter((s) => s.softwareId >= 222)
     : fs.existsSync(expansionSoftwaresPath)

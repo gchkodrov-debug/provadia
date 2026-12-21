@@ -177,7 +177,7 @@ export function planProvadiaDevTask(instruction, options = {}) {
         Boolean(suiteMatch)));
 
   let resolvedSoftwareId = suiteMatch ? Number(suiteMatch[1]) : 321;
-  if (resolvedSoftwareId < 143 || resolvedSoftwareId > 327) {
+  if (resolvedSoftwareId < 143 || resolvedSoftwareId > 332) {
     resolvedSoftwareId = 321;
   }
 
@@ -202,7 +202,7 @@ export function planProvadiaDevTask(instruction, options = {}) {
       role: 'PLANNER',
       id: 'dag_1_planner',
       dependsOn: [],
-      action: 'Query Self-Atlas (28 Lanes / 327 Softwares / 17,876 Modules) & 10,016-bit HDC Cortex',
+      action: `Query Self-Atlas (${atlas.counts.mountedLanes} Lanes / ${atlas.counts.totalSoftwares} Softwares / ${atlas.counts.totalModules.toLocaleString('en-US')} Modules) & 10,016-bit HDC Cortex`,
       outputs: [`mode=${mode}`, `targetSoftware=#${resolvedSoftwareId}`],
     },
     {
@@ -1485,8 +1485,8 @@ export function getSelfAtlasHealthStrip(repoRoot = DEFAULT_REPO_ROOT) {
     softwares: atlas.counts.totalSoftwares,
     deterministicModules: atlas.counts.totalModules,
     callableMcpSurface: atlas.counts.totalCallableMcpSurface,
-    stagedShowrooms: 185,
-    vaultSkins: 353,
+    stagedShowrooms: 79 + bus.expansionSuites.length,
+    vaultSkins: 247 + bus.expansionSuites.length,
     hdcEntities: atlas.hdcStatus.entityCount,
     rfc6962Episodes: atlas.hdcStatus.verifiedEpisodesCount,
     atlasSnapshotSha256: atlas.snapshotSha256,

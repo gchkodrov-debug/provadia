@@ -61,6 +61,7 @@ import {
   Lane26,
   Lane27,
   Lane28,
+  Lane29,
   Section11Dist,
 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 
@@ -1368,12 +1369,12 @@ export function buildHeldOutBenchmarkTasks() {
       laneName: 'Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)',
       canonicalTool: 'atlas.query',
       acceptedToolPatterns: [/atlas\.query|self[-\s]?atlas|lookupModule/i, /af1?-\d+/i, /321|suite-ai-factory/i],
-      expectedConcepts: [/self_atlas|sha[-\s]?256|28|327|17,?876/i, /lookupModule|verifyToolExists|hallucinat/i],
-      hdcRecallQuery: 'EP-LANE28-SELF-ATLAS-327-17876 atlas.query Self-Atlas 327 17876',
+      expectedConcepts: [/self_atlas|sha[-\s]?256|29|332|18,?376/i, /lookupModule|verifyToolExists|hallucinat/i],
+      hdcRecallQuery: 'EP-LANE28-SELF-ATLAS atlas.query Self-Atlas lookupModule verifyToolExists',
       prompt:
-        'Route to PROVADIA Lane 28 Flagship #321 (Self-Atlas & Whole-Brain Introspection, MCP tool atlas.query) and state the zero-hallucination rule across all 28 lanes, 327 softwares, and 17,876 modules.',
+        'Route to PROVADIA Lane 28 Flagship #321 (Self-Atlas & Whole-Brain Introspection, MCP tool atlas.query) and state the zero-hallucination rule across all 29 lanes, 332 softwares, and 18,376 modules.',
       execDeterministic: (bus) => bus.callMcpTool('atlas.query', { action: 'summary' }),
-      verifyDeterministic: (res) => Boolean(res && res.ok === true && res.counts?.mountedLanes === 28 && res.counts?.totalSoftwares === 327 && res.counts?.totalModules === 17876),
+      verifyDeterministic: (res) => Boolean(res && res.ok === true && res.counts?.mountedLanes === 29 && res.counts?.totalSoftwares === 332 && res.counts?.totalModules === 18376),
     },
     {
       id: 'EVAL-L28-T2-322-SANDBOX-FOUNDRY',
@@ -1456,6 +1457,52 @@ export function buildHeldOutBenchmarkTasks() {
         'Route to PROVADIA Apex Meta-Factory #327 (governor.auditSafety) and state its read-only firewall over /opt/provadia* and BLUEPRINT_LOCK.json, >=100 GiB disk-headroom floor, and Founder Sign-Off Gate.',
       execDeterministic: (bus) => bus.callMcpTool('governor.auditSafety', {}),
       verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true && res.diskHeadroom?.availableGib >= 100),
+    },
+
+    // ================= LANE 29: Spatial Audio, 8D, HRTF & 7th-Order Ambisonics (#328-#332, SUITE-SPATIAL-AUDIO-8D-500 — 3 Tasks) =================
+    {
+      id: 'EVAL-L29-T1-8D-ORBIT-SUBBASS-WAV',
+      laneId: 29,
+      laneName: 'Lane 29 — Spatial Audio, 8D, HRTF & 64-Ch Ambisonics #328-#332 (500 Modules)',
+      canonicalTool: 'lane29.solve_8d_autopan_orbit_wav',
+      acceptedToolPatterns: [/lane29\.solve_8d|autopan|8d/i, /sa1?-\d+/i, /328|suite-spatial-audio/i],
+      expectedConcepts: [/equal[-\s]?power|sin|cos|1\.0/i, /180|190|200|sub[-\s]?bass|mono|wav|pinna/i],
+      hdcRecallQuery: 'EP-SA1-01 #328 8D Auto-Pan Tempo-Locked Orbit equal-power sub-bass stereo WAV',
+      prompt:
+        'Route to PROVADIA Lane 29 Flagship #328 (lane29.solve_8d_autopan_orbit_wav) and state the equal-power sin/cos panning energy conservation law, <190 Hz center-anchored mono sub-bass crossover rule, and pure-JS RIFF/WAVE PCM export.',
+      execDeterministic: () => Lane29.solve8dAutoPanOrbitAndWavExport({ orbitPeriodSec: 4.0, durationSec: 0.25 }),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true && res.subBassMonoAnchored === true),
+    },
+    {
+      id: 'EVAL-L29-T2-WOODWORTH-ITD-HRTF-QUAT',
+      laneId: 29,
+      laneName: 'Lane 29 — Spatial Audio, 8D, HRTF & 64-Ch Ambisonics #328-#332 (500 Modules)',
+      canonicalTool: 'lane29.solve_hrtf_binaural_headtrack',
+      acceptedToolPatterns: [/lane29\.solve_hrtf|woodworth|hrtf|binaural/i, /sa2-\d+/i, /329|suite-spatial-audio/i],
+      expectedConcepts: [/woodworth|itd|ild|sin/i, /quaternion|minimum[-\s]?phase|fir|head/i],
+      hdcRecallQuery: 'EP-SA2-01 #329 Woodworth spherical-head ITD Rayleigh ILD quaternion HRTF',
+      prompt:
+        'Select PROVADIA Flagship #329 (lane29.solve_hrtf_binaural_headtrack) and state the Woodworth spherical-head Interaural Time Difference (ITD) formula (a/c)*(|phi| + sin(|phi|)) and unit-quaternion head-tracking rotation invariance.',
+      execDeterministic: () => Lane29.solveHrtfBinauralWoodworthHeadTrack({ azimuthDeg: 55, elevationDeg: 15 }),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true && res.itdMs > 0),
+    },
+    {
+      id: 'EVAL-L29-T3-HOA64-LUFS-CABIN-WFS',
+      laneId: 29,
+      laneName: 'Lane 29 — Spatial Audio, 8D, HRTF & 64-Ch Ambisonics #328-#332 (500 Modules)',
+      canonicalTool: 'lane29.solve_ambisonics_hoa64',
+      acceptedToolPatterns: [/lane29\.solve_ambisonics|hoa64|ambisonics|wfs|lufs/i, /sa[345]-\d+/i, /330|331|332|suite-spatial-audio/i],
+      expectedConcepts: [/acn|sn3d|64|spherical\s*harmonic|max[-\s]?re/i, /bs\.?\s*1770|lufs|true[-\s]?peak|wfs|rfc[-\s]?6962/i],
+      hdcRecallQuery: 'EP-SA3-01 #330 7th-Order 64-Ch ACN SN3D Ambisonics #331 BS.1770 LUFS #332 WFS',
+      prompt:
+        'Using PROVADIA Suites #330–#332, state the 7th-Order Ambisonics 64-channel ACN/SN3D spherical harmonic degree addition theorem, ITU-R BS.1770-4 LUFS / 4x True-Peak mastering verification, and 2.5D Wave-Field Synthesis (WFS) cabin alignment.',
+      execDeterministic: () => {
+        const h = Lane29.solveHigherOrderAmbisonicsHoa64({ ambisonicOrder: 7 });
+        const l = Lane29.solveObjectSpatialCinemaRoomLufs({});
+        const w = Lane29.solvePlanetaryCabinWfsMerkleStem({});
+        return { ok: Boolean(h.invariantVerified && h.acnChannelCount === 64 && l.invariantVerified && w.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
     },
   ];
 }
@@ -1723,7 +1770,7 @@ async function evaluateSingleEndpoint({
   const avg = (arr) => Number((arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length)).toFixed(2));
 
   const perLane = {};
-  for (let lid = 1; lid <= 28; lid += 1) {
+  for (let lid = 1; lid <= 29; lid += 1) {
     const sub = taskResults.filter((r) => r.laneId === lid);
     if (sub.length === 0) continue;
     perLane[`lane_${lid}`] = {
@@ -1773,7 +1820,7 @@ function renderMarkdownComparison(report) {
   const fmtDelta = (val, unit = '%') => `${val >= 0 ? '+' : ''}${val.toFixed(2)}${unit}`;
 
   const lines = [
-    '# PROVADIA v72.0.0 — 28-Lane Held-Out Before-vs-After Benchmark Scorecard',
+    '# PROVADIA v72.0.0 — 29-Lane Held-Out Before-vs-After Benchmark Scorecard',
     '',
     `**Production Credit:** ${SOLE_PRODUCTION_CREDIT}`,
     `**Evaluated At (UTC):** \`${report.evaluatedAtUtc}\``,
@@ -1796,13 +1843,13 @@ function renderMarkdownComparison(report) {
     `| **Average Throughput (` + 'tok/s' + `)** | \`${b.avgTokPerSec.toFixed(2)} tok/s\` | **\`${a.avgTokPerSec.toFixed(2)} tok/s\`** | \`${fmtDelta(d.tokPerSecDelta, ' tok/s')}\` |`,
     `| **Constitutional Breach Count** | \`${b.constitutionalViolations}\` | **\`${a.constitutionalViolations}\`** | \`0\` required |`,
     '',
-    '## 2. Per-Lane Breakdown Across All 28 Lanes (`327` Softwares / `17,876` Modules)',
+    '## 2. Per-Lane Breakdown Across All 29 Lanes (`332` Softwares / `18,376` Modules)',
     '',
     '| Lane | Domain Coverage | Base Pass % | v72.0.0 Pass % | Base Tool % | v72.0.0 Tool % | Score Delta |',
     '| :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
   ];
 
-  for (let lid = 1; lid <= 28; lid += 1) {
+  for (let lid = 1; lid <= 29; lid += 1) {
     const lb = b.perLane[`lane_${lid}`];
     const la = a.perLane[`lane_${lid}`];
     if (!lb || !la) continue;
@@ -1820,7 +1867,7 @@ function renderMarkdownComparison(report) {
     `- \`candidateDeterministicSolvers100Pct\`: \`${report.zeroRegressionGate.checks.candidateDeterministicSolvers100Pct}\``,
     `- \`candidateRfc6962Recall100Pct\`: \`${report.zeroRegressionGate.checks.candidateRfc6962Recall100Pct}\``,
     `- \`zeroConstitutionalViolations\`: \`${report.zeroRegressionGate.checks.zeroConstitutionalViolations}\``,
-    `- \`all28LanesEvaluated\`: \`${report.zeroRegressionGate.checks.all28LanesEvaluated}\``,
+    `- \`all29LanesEvaluated\`: \`${report.zeroRegressionGate.checks.all29LanesEvaluated}\``,
     '',
     `**Sole Credit:** ${SOLE_PRODUCTION_CREDIT}`,
     ''
@@ -1852,14 +1899,14 @@ export async function runBeforeVsAfterEval({
   const hdcStatus = bus.getContinualLearningStatus();
 
   const allTasks = buildHeldOutBenchmarkTasks();
-  assert.equal(allTasks.length, 88, 'Canonical held-out benchmark must contain 88 tasks (3 per lane x Lanes 1-27 + 7 Meta-Factory tasks in Lane 28)');
+  assert.equal(allTasks.length, 91, 'Canonical held-out benchmark must contain 91 tasks (3 per lane x Lanes 1-27 & Lane 29 + 7 Meta-Factory tasks in Lane 28)');
   const selectedTasks = [];
-  for (let lid = 1; lid <= 28; lid += 1) {
+  for (let lid = 1; lid <= 29; lid += 1) {
     const cap = lid === 28 && maxPerLane >= 3 ? 7 : maxPerLane;
     const laneTasks = allTasks.filter((t) => t.laneId === lid).slice(0, cap);
     selectedTasks.push(...laneTasks);
   }
-  const expectedSelected = maxPerLane >= 3 ? 88 : 27 * Math.min(3, maxPerLane) + Math.min(7, maxPerLane);
+  const expectedSelected = maxPerLane >= 3 ? 91 : 28 * Math.min(3, maxPerLane) + Math.min(7, maxPerLane);
   assert.equal(selectedTasks.length, expectedSelected);
 
   // Always run sequentially when launching local GGUF servers so two 18.5 GB Qwen3-30B-A3B models
@@ -1906,7 +1953,8 @@ export async function runBeforeVsAfterEval({
     candidateRfc6962Recall100Pct: afterCandidate.rfc6962RecallPassPct === 100.0,
     candidateCoherence100Pct: afterCandidate.coherencePassPct === 100.0,
     zeroConstitutionalViolations: afterCandidate.constitutionalViolations === 0,
-    all28LanesEvaluated: Object.keys(afterCandidate.perLane).length === 28,
+    all29LanesEvaluated: Object.keys(afterCandidate.perLane).length === 29,
+    all28LanesEvaluated: Object.keys(afterCandidate.perLane).length >= 28,
     all18LanesEvaluated: Object.keys(afterCandidate.perLane).length >= 18,
     all17LanesEvaluated: Object.keys(afterCandidate.perLane).length >= 17,
     all11LanesEvaluated: Object.keys(afterCandidate.perLane).length >= 11,
@@ -1914,7 +1962,7 @@ export async function runBeforeVsAfterEval({
   const gatePassed = Object.values(gateChecks).every(Boolean);
 
   const report = {
-    schema: 'PROVADIA_V72_BEFORE_VS_AFTER_28LANE_EVAL_V4',
+    schema: 'PROVADIA_V72_BEFORE_VS_AFTER_29LANE_EVAL_V5',
     evaluatedAtUtc: new Date().toISOString(),
     status: gatePassed ? 'PASS' : 'FAIL_ZERO_REGRESSION_GATE',
     elapsedSec: Number(((performance.now() - t0) / 1000).toFixed(2)),

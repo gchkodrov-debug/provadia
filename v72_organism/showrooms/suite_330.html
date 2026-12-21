@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA #330 · SUITE-SPATIAL-AMBISONICS-HOA64-100 — 10-Part Living Product Showroom</title>
+  <style>
+    :root {
+      --obsidian: #050505;
+      --panel: rgba(9, 11, 16, 0.92);
+      --gold: #d4af37;
+      --gold-bright: #f6dc84;
+      --cyan: #38bdf8;
+      --emerald: #00e5a0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: radial-gradient(circle at 50% 0%, #141108 0%, var(--obsidian) 56%);
+      color: #f4f7ff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding: 18px 28px; border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(180deg, rgba(18, 14, 7, 0.95), rgba(5, 5, 7, 0.96));
+    }
+    .brand { font-family: Georgia, serif; font-size: 19px; color: var(--gold-bright); letter-spacing: 0.08em; }
+    .sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #a5d8ff; margin-top: 5px; }
+    .btn {
+      cursor: pointer; text-decoration: none; display: inline-block; padding: 8px 13px; font-size: 12px; font-weight: 600;
+      color: var(--gold-bright); background: rgba(15, 17, 24, 0.94); border: 1px solid rgba(212, 175, 55, 0.48);
+      border-radius: 8px; transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover, .btn.active-stage { background: rgba(212, 175, 55, 0.22); border-color: var(--gold-bright); }
+    .btn.emerald { border-color: rgba(0, 229, 160, 0.5); color: var(--emerald); }
+    .btn.cyan { border-color: rgba(56, 189, 248, 0.5); color: var(--cyan); }
+    main { max-width: 1480px; margin: 0 auto; padding: 22px 26px 56px; display: grid; grid-template-columns: 1.38fr 1fr; gap: 22px; }
+    @media (max-width: 1080px) { main { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid rgba(212, 175, 55, 0.38); border-radius: 14px; padding: 18px; box-shadow: 0 0 28px rgba(212, 175, 55, 0.07); }
+    .full-span { grid-column: 1 / -1; }
+    h2 { font-family: Georgia, serif; font-size: 16px; color: var(--gold-bright); margin-bottom: 10px; letter-spacing: 0.03em; }
+    #surfer-canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #050505; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.28); display: block; }
+    .hud-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-family: ui-monospace, monospace; font-size: 11px; color: var(--emerald); }
+    #frame-scrubber { width: 100%; margin-top: 9px; accent-color: var(--gold); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .price-card { padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.36); background: rgba(212, 175, 55, 0.06); font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.45; }
+    .price-card.bundle { border-color: rgba(0, 229, 160, 0.42); background: rgba(0, 229, 160, 0.06); }
+    .readout-box { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.32); font-family: ui-monospace, monospace; font-size: 11px; color: #c5e8ff; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto; }
+    .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0; }
+    .field-lbl { display: flex; flex-direction: column; gap: 4px; font-family: ui-monospace, monospace; font-size: 11px; color: var(--gold-bright); }
+    .field-lbl input, .explorer-bar input, .explorer-bar select { padding: 8px 10px; border-radius: 7px; border: 1px solid rgba(212, 175, 55, 0.4); background: #07090e; color: #f8fafc; font-family: ui-monospace, monospace; font-size: 12px; }
+    .explorer-bar { display: grid; grid-template-columns: 240px 1fr auto auto; gap: 8px; align-items: center; margin-bottom: 12px; }
+    @media (max-width: 900px) { .explorer-bar { grid-template-columns: 1fr; } }
+    .parts-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
+    @media (max-width: 960px) { .parts-grid { grid-template-columns: repeat(2, 1fr); } }
+    .part-card { background: rgba(11, 13, 19, 0.94); border: 1px solid rgba(212, 175, 55, 0.30); border-radius: 10px; padding: 12px; font-size: 11px; line-height: 1.45; color: #dbe4f3; }
+    .part-card strong { display: block; color: var(--gold-bright); margin-bottom: 4px; font-family: ui-monospace, monospace; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 11px; }
+    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    th { color: var(--gold-bright); }
+    footer { text-align: center; padding: 18px; font-size: 11px; color: var(--muted); border-top: 1px solid rgba(212, 175, 55, 0.26); font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">#330 · SUITE-SPATIAL-AMBISONICS-HOA64-100 — Higher-Order Ambisonics (FOA 4-Ch → 7th-Order 64-Ch ACN/SN3D, SO(3) Rotation &amp; AllRAD/Max-rE) Engine ($500M–$1B Tier)</div>
+      <div class="sub">
+        Lane 29 · Spatial Audio, 8D Tempo-Locked Orbit, Woodworth HRTF Binaural, 7th-Order 64-Ch Ambisonics, Object Cinema &amp; Cabin WFS MEGA OS · 100 DETERMINISTIC MODULES (SA3-01..100) ·
+        STRICT_MODULE_BOUNDARY · Citizen Passport ·
+        <span id="active-skin-label">SKIN #356 · M02_SLOT_163.mp4 (3.1 MB)</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn cyan" href="./index.html">SUITE-SPATIAL-AUDIO-8D-500 Catalog</a>
+      <a class="btn" href="./index.html">All 190 Showrooms</a>
+      <a class="btn" href="../../gate00_supreme.html">GATE-00 SUPREME</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Part 1–2 · 240-Frame 30fps Horological Blueprint &lt;canvas&gt; &amp; 7-Stage AI Surfer Choreography (0 Boxed Media Tags)</h2>
+      <canvas id="surfer-canvas" width="1280" height="720"></canvas>
+      <div class="hud-row">
+        <span id="frame-label">FRAME 108 / 240 · 30 FPS HOROLOGICAL CANVAS</span>
+        <span id="stage-label">STAGE 4/7 · REVEAL</span>
+      </div>
+      <input id="frame-scrubber" type="range" min="1" max="240" value="108" />
+      <div class="btn-row">
+        <button class="btn emerald" id="btn-play">Play 30fps Awaken</button>
+        <button class="btn" id="btn-awaken-stage">Jump to REVEAL Stage</button>
+        <button class="btn" id="btn-reset">Reset Frame 001</button>
+        <button class="btn cyan" data-skin-idx="0">Vault Skin #356 (1080p MP4)</button>
+        <a class="btn" href="https://drive.google.com/file/d/15bMuCvFy5DQJKR_KczQD6R_vaoH6Hhtl/view" target="_blank" rel="noopener noreferrer">Verify Drive Vault MP4 (15bMuCvFy5…)</a>
+      </div>
+      <div class="btn-row">
+        <button class="btn stage-chip" data-surfer-stage="0">1. PRESENT</button>
+        <button class="btn stage-chip" data-surfer-stage="1">2. AWAKEN</button>
+        <button class="btn stage-chip" data-surfer-stage="2">3. SEPARATE</button>
+        <button class="btn stage-chip" data-surfer-stage="3">4. REVEAL</button>
+        <button class="btn stage-chip" data-surfer-stage="4">5. EXPLAIN</button>
+        <button class="btn stage-chip" data-surfer-stage="5">6. DEMONSTRATE</button>
+        <button class="btn stage-chip" data-surfer-stage="6">7. REASSEMBLE</button>
+      </div>
+      
+      <div class="param-grid" style="margin-top:12px;">
+        <label class="field-lbl" for="orbit-speed-slider">8D Orbit Period (2s..20s)<input id="orbit-speed-slider" type="range" min="2" max="20" step="0.5" value="6" /></label>
+        <label class="field-lbl" for="azimuth-slider">3D Source Azimuth (° — or drag sphere)<input id="azimuth-slider" type="range" min="-180" max="180" step="1" value="42" /></label>
+        <label class="field-lbl" for="elevation-slider">3D Source Elevation (-60°..+60°)<input id="elevation-slider" type="range" min="-60" max="60" step="1" value="16" /></label>
+        <label class="field-lbl" for="distance-slider">Source Radial Distance (0.45m..3.0m)<input id="distance-slider" type="range" min="0.45" max="3.0" step="0.05" value="1.65" /></label>
+      </div>
+      <div class="btn-row">
+        <button class="btn emerald" id="btn-toggle-live-audio">Start Live Headphone 8D / HRTF / HOA Pad</button>
+        <button class="btn active-stage" id="btn-audio-mode-8d">8D Auto-Pan Orbit</button>
+        <button class="btn cyan" id="btn-audio-mode-hrtf">True Binaural HRTF</button>
+        <button class="btn" id="btn-audio-mode-foa">1st-Order Ambisonics (4-Ch)</button>
+        <button class="btn" id="btn-audio-mode-hoa3">3rd-Order Ambisonics (16-Ch)</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Part 3–5 · True Perpetual Retail &amp; SUITE-SPATIAL-AUDIO-8D-500 Bundle Pricing (Exact BigInt 4-Rail REHEARSAL)</h2>
+      <div class="price-grid">
+        <div class="price-card">
+          <div>Suite #330 Perpetual Deed</div>
+          <strong style="color:#f6dc84;font-size:17px;">$19,999.00</strong><br/>
+          <span style="color:#00e5a0;">-10% PRV Coin / 777111: <strong>$17,999.10</strong></span>
+        </div>
+        <div class="price-card bundle">
+          <div>SUITE-SPATIAL-AUDIO-8D-500 (500 Mods)</div>
+          <strong style="color:#f6dc84;font-size:17px;">$99,999.00</strong> <span style="color:#94a3b8;">(Saves $18,996.00)</span><br/>
+          <span style="color:#00e5a0;">-10% PRV Coin / 777111: <strong>$89,999.10</strong></span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-scope-suite">Select Single Suite #330</button>
+        <button class="btn emerald" id="btn-scope-bundle">Select SUITE-SPATIAL-AUDIO-8D-500 Bundle</button>
+        <span id="checkout-scope-badge" style="align-self:center;font-family:ui-monospace,monospace;font-size:11px;color:#f6dc84;">ACTIVE DEED: #330 SUITE-SPATIAL-AMBISONICS-HOA64-100</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-quote-card">Quote Stripe/PayPal USD</button>
+        <button class="btn" id="btn-quote-bank">Quote Enterprise PO</button>
+        <button class="btn emerald" id="btn-quote-coin">Quote PRV Coin (-10%)</button>
+        <button class="btn cyan" id="btn-quote-777111">Quote Chain 777111 (-10%)</button>
+        <button class="btn" id="btn-verify-airgap">Verify Air-Gap Lock</button>
+      </div>
+      <div class="readout-box" id="quote-output">FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL · signAllowed: false · customBridgeFrozen: true</div>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn cyan" id="btn-test-boundary">Verify Car Steering-Wheel STRICT_MODULE_BOUNDARY Shield</button>
+      </div>
+      <div class="readout-box" id="boundary-output">Car Steering-Wheel single-suite isolation active (STRICT_MODULE_BOUNDARY: true). Click above to test live cross-suite refusal.</div>
+    </section>
+
+    <section class="panel full-span">
+      <h2>Part 6 · Live 8D Auto-Pan (&lt;190Hz Mono Sub + Stereo WAV), Woodworth HRTF ITD/ILD, 7th-Order 64-Ch ACN/SN3D Ambisonics, BS.1770 LUFS &amp; Cabin WFS Solvers</h2>
+      <p style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">
+        Wired directly to <code>../lanes/lane29_spatial_audio_8d_500/index.mjs</code> (pure Node 22 / Browser ES module — zero stubs, zero pseudo-random calls, exact physical &amp; mathematical conservation invariants).
+      </p>
+      <div class="param-grid">
+        
+      </div>
+      <div class="btn-row">
+        <button class="btn emerald" id="btn-run-primary-solver">Run 8D Orbit (&lt;190Hz Sub) + Woodworth HRTF + 64-Ch ACN/SN3D HOA</button>
+        <button class="btn cyan" id="btn-run-secondary-solver">Run 128-Track Object Room/BS.1770 LUFS + Cabin ToF/WFS + Stem Merkle</button>
+        <button class="btn cyan" id="btn-export-wav">Synthesize Clean 16-Bit Stereo WAV</button>
+        <button class="btn emerald" id="btn-download-wav">Download Clean Stereo .wav</button>
+      </div>
+      <div class="readout-box" id="solver-live-output">Initializing live Node 22 ESM domain solver...</div>
+      <div class="readout-box" id="export-preview-output" style="margin-top:10px;">Synthesizing clean 16-bit stereo RIFF/WAVE preview (0 copyrighted audio, 0 external downloads)...</div>
+    </section>
+
+    <section class="panel full-span" aria-label="10-Part Living Product Showroom Architecture">
+      <h2>10-Part PROVADIA Living Product Showroom Guarantee</h2>
+      <div class="parts-grid">
+        <div class="part-card"><strong>01. Horological Canvas</strong>240-frame 30fps #050505 Obsidian &amp; 24k-Gold blueprint canvas (0 boxed media tags).</div>
+        <div class="part-card"><strong>02. 7-Stage Choreography</strong>PRESENT → AWAKEN → SEPARATE → REVEAL → EXPLAIN → DEMONSTRATE → REASSEMBLE.</div>
+        <div class="part-card"><strong>03. Boundary Shield</strong>Car Steering-Wheel single-suite customer UI (<code>STRICT_MODULE_BOUNDARY: true</code>).</div>
+        <div class="part-card"><strong>04. True Perpetual Deeds</strong>Exact <code>BigInt</code> integer cents ($19,999.00 suite / $99,999.00 MEGA Bundle, $0.00/mo).</div>
+        <div class="part-card"><strong>05. 4-Rail Rehearsal</strong>Card, PO, Solana File 195 (-10%), Chain 777111 (-10%) under <code>REHEARSAL</code> lock.</div>
+        <div class="part-card"><strong>06. Live ESM Solvers</strong>All 100 deterministic modules (SA3-01..100) callable live in browser &amp; MCP bus.</div>
+        <div class="part-card"><strong>07. 10,016-Bit HDC Brain</strong>Magnitude Apache-2.0 + sub-ms 10,016-bit continual HDC cortex + RFC-6962 replay journal.</div>
+        <div class="part-card"><strong>08. Multimodal Voice</strong>Proactive Coco (Apache-2.0) + Coco-Voice (MIT) + local Piper TTS ($0.00/mo egress).</div>
+        <div class="part-card"><strong>09. Citizen Passport</strong>Anonymous Citizen Passport public UI (zero personal names exposed).</div>
+        <div class="part-card"><strong>10. Dynasty Seal</strong>A PROVADIA Production. · Zero-overlap Vault Skin #356 (15bMuCvFy5DQ…).</div>
+      </div>
+    </section>
+
+    <section class="panel full-span">
+      <h2>All 100 Verified Deterministic Modules in Suite #330 (SA3-01..100 · MOD-18077..MOD-18176)</h2>
+      <div class="explorer-bar">
+        <input id="module-search-input" type="search" placeholder="Filter 100 modules by ID, title, standard..." />
+        <select id="module-select" aria-label="Select deterministic module"></select>
+        <button class="btn cyan" id="btn-run-selected-module">Execute Selected Module</button>
+        <button class="btn emerald" id="btn-run-all-100-modules">Run All 100 Suite Modules Self-Test</button>
+      </div>
+      <div class="readout-box" id="module-live-output" style="margin-bottom:12px;">Select any module above or run all 100 suite modules live against the ESM solver.</div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Module ID</th><th>Global Seq ID</th><th>Engineering Module Title</th><th>Solver Engine</th><th>Standard</th><th>Conservation Invariant</th></tr>
+          </thead>
+          <tbody id="module-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    A PROVADIA Production. · Citizen Passport Anonymous Public UI · FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL · signAllowed: false · customBridgeFrozen: true
+  </footer>
+
+  <script type="module">
+    import * as LaneModule from '../lanes/lane29_spatial_audio_8d_500/index.mjs';
+    import { initSpatialAudio8dShowroom } from './spatial_audio_8d_showroom_328_332_engine.mjs';
+    initSpatialAudio8dShowroom({"softwareId":330,"suiteCode":"SUITE-SPATIAL-AMBISONICS-HOA64-100","title":"Higher-Order Ambisonics (FOA 4-Ch → 7th-Order 64-Ch ACN/SN3D, SO(3) Rotation & AllRAD/Max-rE) Engine ($500M–$1B Tier)","family":"SPATIAL_AUDIO","familySuiteCount":5,"megaBundleCode":"SUITE-SPATIAL-AUDIO-8D-500","retailUsdCents":"1999900","coinPriceUsdCents":"1799910","bundleRetailUsdCents":"9999900","bundleCoinUsdCents":"8999910","skinId":356,"defaultFrame":108,"driveVideoSkin":{"fileName":"M02_SLOT_163.mp4","driveFileId":"15bMuCvFy5DQJKR_KczQD6R_vaoH6Hhtl","driveUrl":"https://drive.google.com/file/d/15bMuCvFy5DQJKR_KczQD6R_vaoH6Hhtl/view","sizeLabel":"3.1 MB","resolution":"1080p MP4"},"solverDefaults":{"a":6,"b":42,"c":16,"d":7}}, LaneModule);
+  </script>
+</body>
+</html>

@@ -1,37 +1,37 @@
 {
   "schema": "PROVADIA_DEV_JOB_MANIFEST_V1",
   "jobId": "proof_job2_utility_repair",
-  "createdAtUtc": "2026-12-21T21:21:37.123Z",
-  "elapsedMs": 6362,
+  "createdAtUtc": "2026-12-21T21:46:53.207Z",
+  "elapsedMs": 7529,
   "approvalState": "AWAITING_FOUNDER_APPROVAL",
   "instruction": "Generate and unit-test a BigInt treasury reserve waterfall utility module in sandbox_generated",
   "mode": "SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
   "resolvedSoftwareId": 321,
   "plan": {
     "ok": true,
-    "elapsedMs": 4920.84,
+    "elapsedMs": 5896.64,
     "instruction": "Generate and unit-test a BigInt treasury reserve waterfall utility module in sandbox_generated",
     "mode": "SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
     "resolvedSoftwareId": 321,
     "targetShowroomRelPath": null,
     "atlasContext": {
-      "snapshotSha256": "5173565056bf90d544375f1d0085a40e7ed9fb014e0661f1f8d9ee6420d52f6e",
-      "merkleRootHex": "a5945767ef1ddc378fcdeef7e528327517385fdfcd69e191a1c272adad423236",
+      "snapshotSha256": "fe8e3387fe260054977afc577d8c7d25b22ba7166290a6db1343e1c542dcd97f",
+      "merkleRootHex": "a14fbdc653ca73b86a6e2581b03183511b5071738cc0ed942fdb716391ee4ff8",
       "counts": {
-        "mountedLanes": 28,
-        "totalLanes": 28,
-        "totalSoftwares": 327,
-        "totalModules": 17876,
-        "totalDeterministicModules": 17876,
-        "namedAndSuiteMcpTools": 330,
-        "callableModuleMcpTools": 17876,
-        "totalCallableMcpSurface": 18206,
-        "stagedShowroomHtmlFiles": 186,
+        "mountedLanes": 29,
+        "totalLanes": 29,
+        "totalSoftwares": 332,
+        "totalModules": 18376,
+        "totalDeterministicModules": 18376,
+        "namedAndSuiteMcpTools": 342,
+        "callableModuleMcpTools": 18376,
+        "totalCallableMcpSurface": 18718,
+        "stagedShowroomHtmlFiles": 191,
         "localGgufModels": 2,
-        "hdcEntityCount": 29204,
+        "hdcEntityCount": 12147,
         "sandboxGeneratedJobsCount": 1
       },
-      "diskFreeGib": 365.404,
+      "diskFreeGib": 365.338,
       "dependencyGraph": {
         "softwareId": 321,
         "code": "SUITE-AIFACTORY-ATLAS-100",
@@ -45,7 +45,7 @@
       }
     },
     "hdcContext": {
-      "recallElapsedMs": 3.9154,
+      "recallElapsedMs": 3.518,
       "topEntities": [
         {
           "id": "EP-S15-20261221-E30D982B-L03-R2",
@@ -60,6 +60,12 @@
           "title": "LANE3_CORE_1_142_BIGINT_AMORTIZATION: [Lane 3 Core #25 & File 298] Compute exact BigInt pe"
         },
         {
+          "id": "EP-S15-20261221-00E10F42-L03-R1",
+          "kind": "VERIFIED_EPISODE",
+          "similarity": 0.524361,
+          "title": "LANE3_CORE_1_142_BIGINT_AMORTIZATION: [Lane 3 Core #40 & File 298] Compute exact BigInt pe"
+        },
+        {
           "id": "EP-S15-20261221-39E94A00-L03-R1",
           "kind": "VERIFIED_EPISODE",
           "similarity": 0.523962,
@@ -70,12 +76,6 @@
           "kind": "VERIFIED_EPISODE",
           "similarity": 0.523762,
           "title": "LANE22_SUITE-INSURE-10B-1T: [#295 SUITE-INSURE-10B-1T · IN5-26 (MOD-14602)] Execute IN5-26"
-        },
-        {
-          "id": "EP-S15-20261221-A55ABE2B-L03-R1",
-          "kind": "VERIFIED_EPISODE",
-          "similarity": 0.522963,
-          "title": "LANE3_CORE_1_142_BIGINT_AMORTIZATION: [Lane 3 Core #69 & File 298] Compute exact BigInt pe"
         }
       ],
       "topVerifiedEpisodes": [
@@ -88,8 +88,8 @@
           "similarity": 0.524461
         },
         {
-          "id": "EP-S15-20261221-39E94A00-L03-R1",
-          "similarity": 0.523962
+          "id": "EP-S15-20261221-00E10F42-L03-R1",
+          "similarity": 0.524361
         }
       ]
     },
@@ -108,7 +108,7 @@
           "role": "PLANNER",
           "id": "dag_1_planner",
           "dependsOn": [],
-          "action": "Query Self-Atlas (28 Lanes / 327 Softwares / 17,876 Modules) & 10,016-bit HDC Cortex",
+          "action": "Query Self-Atlas (29 Lanes / 332 Softwares / 18,376 Modules) & 10,016-bit HDC Cortex",
           "outputs": [
             "mode=SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
             "targetSoftware=#321"
@@ -183,48 +183,48 @@
     }
   },
   "worktree": {
-    "branchName": "sandbox/dev_20261221212135_proof_job2_utility_r",
+    "branchName": "sandbox/dev_20261221214651_proof_job2_utility_r",
     "worktreeDir": "/root/provadia-forge/v72_organism/provadia_dev/worktrees/proof_job2_utility_repair",
     "worktreeCreated": true,
-    "baseCommitHash": "256d5b946c8d4dc5d5715785535db79f1dd1eead",
+    "baseCommitHash": "06d16278c5718397652a3e2dc61a2a77881c8cb6",
     "isolatedFromMain": true
   },
   "timeline": [
     {
       "stage": "PLAN",
       "status": "DONE",
-      "detail": "Queried Self-Atlas (327 softwares / 17876 modules) & 10,016-bit HDC (3.9154 ms) -> mode=SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
-      "timestampUtc": "2026-12-21T21:21:35.721Z"
+      "detail": "Queried Self-Atlas (332 softwares / 18376 modules) & 10,016-bit HDC (3.518 ms) -> mode=SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
+      "timestampUtc": "2026-12-21T21:46:51.616Z"
     },
     {
       "stage": "EDIT",
       "status": "DONE",
-      "detail": "Synthesized 4 sandbox files in v72_organism/sandbox_generated/proof_job2_utility_repair/ on branch sandbox/dev_20261221212135_proof_job2_utility_r",
-      "timestampUtc": "2026-12-21T21:21:35.777Z"
+      "detail": "Synthesized 4 sandbox files in v72_organism/sandbox_generated/proof_job2_utility_repair/ on branch sandbox/dev_20261221214651_proof_job2_utility_r",
+      "timestampUtc": "2026-12-21T21:46:51.687Z"
     },
     {
       "stage": "TEST",
       "status": "DONE",
       "detail": "node --test PASS in 2 attempt(s) (3/3 unit assertions)",
-      "timestampUtc": "2026-12-21T21:21:36.115Z"
+      "timestampUtc": "2026-12-21T21:46:52.099Z"
     },
     {
       "stage": "SCREENSHOT",
       "status": "DONE",
       "detail": "Captured 1440x900 PNG preview of generated sandbox showroom (sha256=425e561bfd012c5d..., 0 console errors)",
-      "timestampUtc": "2026-12-21T21:21:36.859Z"
+      "timestampUtc": "2026-12-21T21:46:52.921Z"
     },
     {
       "stage": "AUDIT",
       "status": "DONE",
       "detail": "Secret scanner=0 findings, AST firewall=0 violations, Gemma 4 Vision frames=1, RLVR tuple=PROVADIA-DEV-RLVR-PROOF_JOB2_UTILITY_REPAIR",
-      "timestampUtc": "2026-12-21T21:21:37.123Z"
+      "timestampUtc": "2026-12-21T21:46:53.207Z"
     },
     {
       "stage": "AWAITING_APPROVAL",
       "status": "READY_FOR_FOUNDER_SIGN_OFF",
       "detail": "Manual Founder gate required: provadia-dev approve proof_job2_utility_repair --confirm-founder (autoDeployToLive=false)",
-      "timestampUtc": "2026-12-21T21:21:37.123Z"
+      "timestampUtc": "2026-12-21T21:46:53.207Z"
     }
   ],
   "changedFiles": [
@@ -384,8 +384,8 @@
   "rlvrRecord": {
     "ok": true,
     "corpusRecordId": "PROVADIA-DEV-RLVR-PROOF_JOB2_UTILITY_REPAIR",
-    "appendedToMasterCorpus": true,
-    "totalMasterCorpusRecords": 19524,
+    "appendedToMasterCorpus": false,
+    "totalMasterCorpusRecords": 20059,
     "rlvrEvalSummary": {
       "groupHash": "2888d7bef3a9376325d9fcb9f9cfb512f68846b12476b0640173245ff7901f42",
       "verifiedPassingCount": 1,
@@ -395,19 +395,19 @@
     "storedRlvrSummary": {
       "ok": true,
       "outPath": "/root/provadia-forge/v72_organism/rlvr/verified_rlvr_grpo_tuples.jsonl",
-      "existingCount": 4,
-      "appendedCount": 1,
-      "skippedDuplicates": 0,
-      "totalCount": 5
+      "existingCount": 7,
+      "appendedCount": 0,
+      "skippedDuplicates": 1,
+      "totalCount": 7
     }
   },
   "rfc6962MerkleReceipt": {
     "standard": "RFC-6962-SHA256-MERKLE",
     "treeSize": 7,
-    "merkleRootSha256": "d4a983524e61fc3548ded56e70ef734e2d2280f50035e64b22a13a54850f0253",
+    "merkleRootSha256": "e1fa21df226c8dc62c37bb2cff50c6583c0baf5d5e51da7fe43f00b298493b71",
     "leafHashesHex": [
-      "701d14e88b495fd1ccef5b0c58adc03fcb43098683fec79e23b5ad1e374e736a",
-      "a93feedca993eddadf736a909b006be6fce3cd4e0e92b7351081ac0f99da26fe",
+      "0d819847d334f56d8e97327a9dab2196c21810e228c8fceec7f20711b7895f8e",
+      "57fbe47b704af29889ceced3fafd3f44bef313fea63f06034a0e1b2337128c93",
       "b829edc1903835df4f46818f8bb6f0bc805f46c21895e3ff498ec4454ba62d9f",
       "68747cf3fcb94a177832ffcc92cb7ce569e8d96007b6d7faf4e6ced3f9e594ca",
       "6c167de2acde483f75d2405d7a341225e0cb4a6487b54d061a1165a5684a1c58",
@@ -424,7 +424,7 @@
     "status": "AWAITING_FOUNDER_APPROVAL",
     "instruction": "Generate and unit-test a BigInt treasury reserve waterfall utility module in sandbox_generated",
     "mode": "SANDBOX_UTILITY_CODEGEN_AND_REPAIR",
-    "sandboxBranch": "sandbox/dev_20261221212135_proof_job2_utility_r",
+    "sandboxBranch": "sandbox/dev_20261221214651_proof_job2_utility_r",
     "changedFiles": [
       "v72_organism/sandbox_generated/proof_job2_utility_repair/schema.json",
       "v72_organism/sandbox_generated/proof_job2_utility_repair/module.mjs",
@@ -451,7 +451,7 @@
       "tupleSha256": "3d0f3c43dc1407b94b156567576a3b8e81a5acb857e9669c1cbc011aa1c6e683",
       "binaryReward": 1
     },
-    "rfc6962MerkleRootHex": "d4a983524e61fc3548ded56e70ef734e2d2280f50035e64b22a13a54850f0253",
+    "rfc6962MerkleRootHex": "e1fa21df226c8dc62c37bb2cff50c6583c0baf5d5e51da7fe43f00b298493b71",
     "approveCommand": "provadia-dev approve proof_job2_utility_repair --confirm-founder",
     "rollbackCommand": "provadia-dev rollback proof_job2_utility_repair",
     "autoDeployToLive": false,
