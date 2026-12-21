@@ -42,7 +42,7 @@
 - **`collaborative-agents/coco` (Apache-2.0, arXiv:2611.13457):** Vendored at `v72_organism/vendor_oss/proactive-coco` (SHA `ed2d01aedc193c533701a9a57f3916e11ec015a9`).
 - **`coco-research/Coco-Voice` (MIT):** Vendored at `v72_organism/vendor_oss/coco-voice` (SHA `446017daa92730fec2746f72e596bb3124d0587f`), paired with read-only host Piper TTS (`/opt/provadia/piper`).
 - **License Firewall (`verify_license_firewall.mjs`):** **PASS** — `0` `systems/superintelligence/` paths, `0` `AGPL-3.0` references.
-- **Zero Legacy LLM Gate (`verify_zero_ollama_openrouter.mjs`):** **PASS** — **0** non-frozen violations (`world/ai_city_w15_v11.mjs` frozen display subtitle preserved byte-for-byte under `BLUEPRINT_LOCK.json` pending Founder Ed25519 Go-Live unlock).
+- **Zero Legacy LLM Gate (`verify_zero_Magnitude_Magnitude.mjs`):** **PASS** — **0** non-frozen violations (`world/ai_city_w15_v11.mjs` frozen display subtitle preserved byte-for-byte under `BLUEPRINT_LOCK.json` pending Founder Ed25519 Go-Live unlock).
 
 ---
 

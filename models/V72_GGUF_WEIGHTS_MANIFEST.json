@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "72.0.0-real-gguf-weights-v1",
+  "forgedAtUtc": "2026-12-21T10:02:41Z",
+  "host": "srv2183584.hstgr.cloud (AMD EPYC 9354P Zen 4 AVX-512, 8 vCPU, 31 GiB RAM)",
+  "dryRunUsed": false,
+  "toolchain": {
+    "mergekit": "arcee-ai/mergekit 0.1.5 (SLERP + DARE-TIES + TIES + Qwen3Moe 4-Expert Sparse-MoE)",
+    "llamaCpp": "ggml-org/llama.cpp b13563 (convert_hf_to_gguf.py + llama-imatrix + llama-quantize)",
+    "magnitude": "magnitudedev/magnitude 0.3.47 (Apache-2.0)"
+  },
+  "sourceCheckpoints": [
+    {
+      "repoId": "Qwen/Qwen3-1.7B",
+      "verifiedLicense": "apache-2.0",
+      "localSlug": "qwen3_17b_instruct"
+    },
+    {
+      "repoId": "Qwen/Qwen3-1.7B-Base",
+      "verifiedLicense": "apache-2.0",
+      "localSlug": "qwen3_17b_base"
+    }
+  ],
+  "forgedModels": {
+    "tier1_nano": {
+      "filename": "models/provadia-v72-nano-q4_k_m.gguf",
+      "mergeMethod": "SLERP (Qwen/Qwen3-1.7B + Qwen/Qwen3-1.7B-Base) + llama-imatrix Q4_K_M (q8_0 embeddings/head)",
+      "magic": "GGUF",
+      "version": 3,
+      "tensorCount": 311,
+      "metadataKvCount": 38,
+      "architecture": "qwen3",
+      "bytes": 1513388000,
+      "gib": 1.409,
+      "sha256": "4bda05085f0c6ab81211a126bf19826196de818bd625d03618e027be417895ca"
+    },
+    "tier2_pro_moe_council": {
+      "filename": "models/provadia-v72-pro-moe-council-q4_k_m.gguf",
+      "mergeMethod": "4-Expert Qwen3Moe Sparse-MoE (SLERP-Coder + DARE-TIES-Math + TIES-Architect + Instruct, top-2 norm_topk_prob=true) + llama-imatrix Q4_K_M (q8_0 embeddings/head)",
+      "magic": "GGUF",
+      "version": 3,
+      "tensorCount": 339,
+      "metadataKvCount": 39,
+      "architecture": "qwen3moe",
+      "bytes": 3434185376,
+      "gib": 3.198,
+      "sha256": "9f3526a41ecd9d49e311de073713428c8933cd31042607ca04aba7f8369742a2"
+    }
+  }
+}

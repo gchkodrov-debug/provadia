@@ -1,0 +1,15 @@
+merge_method: dare_ties
+base_model: hf_cache/qwen3_17b_instruct
+dtype: bfloat16
+parameters:
+  int8_mask: true
+  normalize: true
+models:
+  - model: hf_cache/qwen3_17b_instruct
+    parameters:
+      density: 0.85
+      weight: 0.78
+  - model: hf_cache/qwen3_17b_base
+    parameters:
+      density: 0.55
+      weight: 0.22

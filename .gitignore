@@ -2,3 +2,11 @@
 # Pass-2 240-frame WebP packs stay local on NVMe (manifest & showrooms are committed)
 v72_organism/surfer_packs_247/skin_*/
 v72_organism/surfer_packs_247/local_cache_*/
+
+# Real multi-GB GGUF weights & HF safetensors stay on Hostinger 377GB NVMe (manifests/YAMLs committed)
+models/*.gguf
+models/*.imatrix
+models/hf_cache/
+models/work/
+models/llama_cpp_bin/
+models/llama_cpp_src/

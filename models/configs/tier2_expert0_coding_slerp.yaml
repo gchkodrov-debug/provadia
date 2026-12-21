@@ -1,0 +1,16 @@
+merge_method: slerp
+base_model: hf_cache/qwen3_17b_instruct
+dtype: bfloat16
+parameters:
+  t:
+    - filter: self_attn
+      value: [0.0, 0.08, 0.16, 0.12, 0.04]
+    - filter: mlp
+      value: [0.08, 0.22, 0.32, 0.20, 0.08]
+    - value: 0.15
+slices:
+  - sources:
+      - model: hf_cache/qwen3_17b_instruct
+        layer_range: [0, 28]
+      - model: hf_cache/qwen3_17b_base
+        layer_range: [0, 28]

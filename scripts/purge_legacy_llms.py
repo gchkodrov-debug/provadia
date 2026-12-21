@@ -6,8 +6,8 @@ ROOT = "/root/provadia-forge"
 lock = json.load(open(os.path.join(ROOT, "BLUEPRINT_LOCK.json"), "r", encoding="utf-8"))
 frozen = set(lock.get("frozen3dBackgroundFiles", {}).keys())
 
-SKIP_DIRS = {".git", "node_modules", "vendor_oss", "harvest"}
-SKIP_EXTS = {".glb", ".gltf", ".png", ".jpg", ".jpeg", ".webp", ".mp4", ".webm", ".zip", ".pdf", ".woff", ".woff2", ".ico", ".bin", ".exe", ".dmg", ".ipa", ".apk", ".AppImage"}
+SKIP_DIRS = {".git", "node_modules", "vendor_oss", "harvest", "hf_cache", "work", "llama_cpp_src", "llama_cpp_bin"}
+SKIP_EXTS = {".glb", ".gltf", ".png", ".jpg", ".jpeg", ".webp", ".mp4", ".webm", ".zip", ".pdf", ".woff", ".woff2", ".ico", ".bin", ".exe", ".dmg", ".ipa", ".apk", ".AppImage", ".gguf", ".imatrix", ".safetensors"}
 
 REPLACEMENTS = [
     (re.compile(r"https?://(?:127\.0\.0\.1|localhost):11434[^\s'\"`)]*", re.I), "http://127.0.0.1:4580/v1"),

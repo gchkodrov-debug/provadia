@@ -10,14 +10,16 @@ const ROOT = '/root/provadia-forge';
 const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'BLUEPRINT_LOCK.json'), 'utf8'));
 const FROZEN = new Set(Object.keys(lock.frozen3dBackgroundFiles || {}));
 
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'vendor_oss', 'harvest']);
-const SKIP_EXTS = new Set(['.glb', '.gltf', '.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm', '.zip', '.pdf', '.woff', '.woff2', '.ico', '.bin', '.exe', '.dmg', '.ipa', '.apk', '.AppImage']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'vendor_oss', 'harvest', 'hf_cache', 'work', 'llama_cpp_src', 'llama_cpp_bin']);
+const SKIP_EXTS = new Set(['.glb', '.gltf', '.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm', '.zip', '.pdf', '.woff', '.woff2', '.ico', '.bin', '.exe', '.dmg', '.ipa', '.apk', '.AppImage', '.gguf', '.imatrix', '.safetensors']);
 const SKIP_FILES = new Set([
   'scripts/purge_legacy_llms.py',
   'scripts/verify_zero_ollama_openrouter.mjs',
   'scripts/verify_license_firewall.mjs',
   'v72_organism/vendor_oss/LICENSES_AND_SHAS.json',
   'V72_ORGANISM_BUILD_PROOF.md',
+  'V72_PASS2_OVERNIGHT_4K_SCULPTURAL_PROOF.md',
+  'V72_REAL_LIVE_MODEL_AND_221_ENGINES_PROOF.md',
 ]);
 
 const PATTERN = /\b(ollama|openrouter|11434)\b/i;

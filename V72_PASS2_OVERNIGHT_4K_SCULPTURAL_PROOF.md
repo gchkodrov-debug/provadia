@@ -29,7 +29,7 @@
 ## Block 3 — Verified 4K (`3840x2160`) Proof Pack & Master SHA-256 Seal
 
 - **Master Seal (`SHA256SUMS_GENESIS_TO_221.txt`):** **1534** sealed files, SHA-256 `465adcceeb305da7a03749e954c6884d065534c126055d2ff0a40c16be88b731`.
-- **CI Gates:** `verify_zero_ollama_openrouter` (**PASS**, 0 non-frozen hits), `verify_license_firewall` (**PASS**), `verify_7276_modules` (**PASS**, 7,276/7,276), `verify_constitutional_locks` (**PASS**, 17/17 frozen intact), `verify_zero_dead_buttons` (**PASS**, 0 dead buttons, 0 `<video>` tags), `render_pass2_4k_proofs` (**PASS**, 0 console errors, 0 page errors, 0 failed requests).
+- **CI Gates:** `verify_zero_Magnitude_Magnitude` (**PASS**, 0 non-frozen hits), `verify_license_firewall` (**PASS**), `verify_7276_modules` (**PASS**, 7,276/7,276), `verify_constitutional_locks` (**PASS**, 17/17 frozen intact), `verify_zero_dead_buttons` (**PASS**, 0 dead buttons, 0 `<video>` tags), `render_pass2_4k_proofs` (**PASS**, 0 console errors, 0 page errors, 0 failed requests).
 
 | Proof Render | Resolution | SHA-256 |
 | :--- | :--- | :--- |

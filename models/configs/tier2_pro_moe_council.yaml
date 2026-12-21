@@ -1,0 +1,22 @@
+base_model: hf_cache/qwen3_17b_instruct
+architecture: qwen3
+gate_mode: cheap_embed
+dtype: bfloat16
+experts_per_token: 2
+experts:
+  - source_model: work/tier2_exp0_coding_hf
+    positive_prompts:
+      - "Write production TypeScript, Node.js, Python, Rust, GLSL shaders, Three.js WebGL, and EVOLUTION software architecture"
+      - "Compile, refactor, and unit-test full-stack software algorithms and data structures"
+  - source_model: work/tier2_exp1_math_hf
+    positive_prompts:
+      - "Solve exact fixed-point financial equations, Lean 4 formal theorems, linear algebra, FEA, HVDC power flow, and actuarial IBNR"
+      - "Prove mathematical conservation invariants, Buckingham-Pi dimensional analysis, and rational trigonometry"
+  - source_model: work/tier2_exp2_arch_hf
+    positive_prompts:
+      - "Step-by-step logical deduction, cryptographic protocol verification, FROST threshold signatures, and self-verification"
+      - "Analyze multi-constraint optimization, simplex LP, max-flow min-cut, and formal security properties"
+  - source_model: hf_cache/qwen3_17b_instruct
+    positive_prompts:
+      - "Select the exact MCP software module, format structured JSON tool arguments, and synthesize executive technical reports"
+      - "Coordinate Mixture-of-Agents council roles, Citizen Passport rules, and Two-Regime checkout verification"
