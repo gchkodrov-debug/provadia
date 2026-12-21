@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SANDBOX-PROOF-SELF-GEN-001 Deterministic I/O Contract",
+  "jobId": "proof_self_gen_001",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "deltaTempK",
+      "surfaceAreaM2"
+    ],
+    "properties": {
+      "deltaTempK": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 5000,
+        "default": 120
+      },
+      "surfaceAreaM2": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 10000,
+        "default": 4
+      },
+      "thicknessM": {
+        "type": "number",
+        "minimum": 0.001,
+        "maximum": 100,
+        "default": 0.25
+      },
+      "lossFraction": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.95,
+        "default": 0.12
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "ok",
+      "jobId",
+      "code",
+      "totalThermalPowerW",
+      "usefulPowerW",
+      "dissipatedLossW",
+      "conservationResidualW",
+      "invariantVerified",
+      "credit"
+    ],
+    "properties": {
+      "ok": {
+        "type": "boolean"
+      },
+      "jobId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "code": {
+        "type": "string",
+        "minLength": 1
+      },
+      "totalThermalPowerW": {
+        "type": "number",
+        "minimum": 0
+      },
+      "usefulPowerW": {
+        "type": "number",
+        "minimum": 0
+      },
+      "dissipatedLossW": {
+        "type": "number",
+        "minimum": 0
+      },
+      "conservationResidualW": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.000001
+      },
+      "invariantVerified": {
+        "type": "boolean"
+      },
+      "credit": {
+        "type": "string"
+      }
+    }
+  }
+}

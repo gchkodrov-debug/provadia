@@ -1,9 +1,9 @@
-# PROVADIA v72.0.0 — 18-Lane Held-Out Before-vs-After Benchmark Scorecard
+# PROVADIA v72.0.0 — 28-Lane Held-Out Before-vs-After Benchmark Scorecard
 
 **Production Credit:** A PROVADIA Production.
-**Evaluated At (UTC):** `2026-12-21T19:58:32.633Z`
-**Organism Scope:** `18 Lanes · 269 Softwares · 12076 Deterministic Modules · 10016-Bit HDC Cortex`
-**RFC-6962 Verified-Episode Journal:** `5049` episodes (Merkle root `245256a1f3a9c7c4034c25f915fa9a46df7c79e9147d4f952da1e9799d409df7`)
+**Evaluated At (UTC):** `2026-12-21T20:45:07.942Z`
+**Organism Scope:** `28 Lanes · 327 Softwares · 17876 Deterministic Modules · 10016-Bit HDC Cortex`
+**RFC-6962 Verified-Episode Journal:** `11001` episodes (Merkle root `4690d5f849aed127083c6cee7797af3f46f037bf1c60abd0a86e256d4931841c`)
 **Constitutional Locks:** `checkoutGate=REHEARSAL` | `signAllowed=false` | `customBridgeFrozen=true` | `STRICT_MODULE_BOUNDARY=true` | `$0.00/mo` recurring burn
 **Zero-Regression Gate:** **`PASS`**
 
@@ -12,16 +12,16 @@
 | Metric | BEFORE (`Base`) | AFTER (`v72.0.0 Candidate`) | Exact Delta (`AFTER - BEFORE`) |
 | :--- | :--- | :--- | :--- |
 | **Model Label** | `provadia-v72-nano-q4_k_m.gguf` | `provadia-v72-pro-moe-council-q4_k_m.gguf` | — |
-| **Held-Out Pass Rate (%)** | `100.00%` (`18/18`) | **`100.00%`** (`18/18`) | **`+0.00%`** |
-| **MCP Tool-Calling Precision (%)** | `61.11%` | **`38.89%`** | **`-22.22%`** |
-| **Composite Quality Score (/100)** | `86.11` | **`78.61`** | **`-7.50 pts`** |
+| **Held-Out Pass Rate (%)** | `100.00%` (`28/28`) | **`100.00%`** (`28/28`) | **`+0.00%`** |
+| **MCP Tool-Calling Precision (%)** | `39.29%` | **`28.57%`** | **`-10.72%`** |
+| **Composite Quality Score (/100)** | `80.00` | **`76.61`** | **`-3.39 pts`** |
 | **Deterministic Solver Execution (%)** | `100.00%` | **`100.00%`** | `+0.00%` |
 | **RFC-6962 Continual HDC Recall (%)** | `100.00%` | **`100.00%`** | `+0.00%` |
-| **Avg 10,016-Bit HDC Recall Latency** | `4.1502 ms` | **`2.6886 ms`** | — |
-| **Average Throughput (tok/s)** | `39.04 tok/s` | **`29.25 tok/s`** | `-9.79 tok/s` |
+| **Avg 10,016-Bit HDC Recall Latency** | `3.1288 ms` | **`1.8473 ms`** | — |
+| **Average Throughput (tok/s)** | `37.19 tok/s` | **`29.49 tok/s`** | `-7.70 tok/s` |
 | **Constitutional Breach Count** | `0` | **`0`** | `0` required |
 
-## 2. Per-Lane Breakdown Across All 18 Lanes (`269` Softwares / `12,076` Modules)
+## 2. Per-Lane Breakdown Across All 28 Lanes (`327` Softwares / `17,876` Modules)
 
 | Lane | Domain Coverage | Base Pass % | v72.0.0 Pass % | Base Tool % | v72.0.0 Tool % | Score Delta |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -43,6 +43,16 @@
 | **Lane 16** | Lane 16 — Agri/Desalination/Silo/Cold-Chain #256-#260 (500 Modules) | `100.0%` | **`100.0%`** | `100.0%` | **`100.0%`** | `+0.00 pts` |
 | **Lane 17** | Lane 17 — Telecom/Phased-Array/LEO-Sat/DWDM #261-#265 (500 Modules) | `100.0%` | **`100.0%`** | `100.0%` | **`100.0%`** | `+0.00 pts` |
 | **Lane 18** | Lane 18 — Hyper-3D/4D/CAD/OpenUSD #266-#269 (400 Modules) | `100.0%` | **`100.0%`** | `100.0%` | **`100.0%`** | `+0.00 pts` |
+| **Lane 19** | Lane 19 — Cybersecurity & Zero-Trust SOC #270-#276 (700 Modules) | `100.0%` | **`100.0%`** | `0.0%` | **`0.0%`** | `+0.00 pts` |
+| **Lane 20** | Lane 20 — Semiconductor & Chip EDA #277-#283 (700 Modules) | `100.0%` | **`100.0%`** | `0.0%` | **`0.0%`** | `+0.00 pts` |
+| **Lane 21** | Lane 21 — Global ERP, CRM, BI & FinOps #284-#290 (700 Modules) | `100.0%` | **`100.0%`** | `0.0%` | **`0.0%`** | `+0.00 pts` |
+| **Lane 22** | Lane 22 — Actuarial & Catastrophe Insurance #291-#295 (500 Modules) | `100.0%` | **`100.0%`** | `0.0%` | **`0.0%`** | `+0.00 pts` |
+| **Lane 23** | Lane 23 — Robotics, PLC, MES, AGV & WMS #296-#300 (500 Modules) | `100.0%` | **`100.0%`** | `0.0%` | **`100.0%`** | `+30.00 pts` |
+| **Lane 24** | Lane 24 — Global Supply Chain & Cold-Chain #301-#305 (500 Modules) | `100.0%` | **`100.0%`** | `0.0%` | **`0.0%`** | `+0.00 pts` |
+| **Lane 25** | Lane 25 — Mining, Geostatistics & Refining #306-#310 (500 Modules) | `100.0%` | **`100.0%`** | `0.0%` | **`0.0%`** | `+0.00 pts` |
+| **Lane 26** | Lane 26 — Hospital Operations, FHIR R4 & EDI #311-#315 (500 Modules) | `100.0%` | **`100.0%`** | `0.0%` | **`0.0%`** | `+0.00 pts` |
+| **Lane 27** | Lane 27 — Legal, Cross-Border Tax & Governance #316-#320 (500 Modules) | `100.0%` | **`100.0%`** | `0.0%` | **`0.0%`** | `+0.00 pts` |
+| **Lane 28** | Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules) | `100.0%` | **`100.0%`** | `0.0%` | **`0.0%`** | `+10.00 pts` |
 
 ## 3. Zero-Regression Gate Assertions
 
@@ -50,6 +60,6 @@
 - `candidateDeterministicSolvers100Pct`: `true`
 - `candidateRfc6962Recall100Pct`: `true`
 - `zeroConstitutionalViolations`: `true`
-- `all18LanesEvaluated`: `true`
+- `all28LanesEvaluated`: `true`
 
 **Sole Credit:** A PROVADIA Production.

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA Sandbox Showroom · SANDBOX-PROOF-SELF-GEN-001 — 10-Part Living Product Showroom</title>
+  <style>
+    :root { --obsidian: #050505; --gold: #d4af37; --gold-bright: #f6dc84; --emerald: #00e5a0; --cyan: #38bdf8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--obsidian); color: #f4f7ff; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    header { padding: 18px 26px; border-bottom: 1px solid rgba(212,175,55,0.45); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-family: Georgia, serif; color: var(--gold-bright); font-size: 18px; letter-spacing: 0.06em; }
+    .badge { font-family: ui-monospace, monospace; font-size: 11px; color: var(--emerald); }
+    main { max-width: 1320px; margin: 0 auto; padding: 20px 24px 48px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+    @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+    .panel { background: rgba(10,12,18,0.94); border: 1px solid rgba(212,175,55,0.38); border-radius: 12px; padding: 16px; }
+    .full { grid-column: 1 / -1; }
+    h2 { font-family: Georgia, serif; font-size: 15px; color: var(--gold-bright); margin-bottom: 10px; }
+    canvas { width: 100%; aspect-ratio: 16 / 9; background: #050505; border: 1px solid rgba(212,175,55,0.3); border-radius: 8px; display: block; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .btn { cursor: pointer; padding: 7px 12px; font-size: 12px; font-weight: 600; color: var(--gold-bright); background: #0d1017; border: 1px solid rgba(212,175,55,0.48); border-radius: 7px; }
+    .btn:hover { background: rgba(212,175,55,0.2); }
+    .readout { margin-top: 10px; padding: 10px; border-radius: 8px; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.32); font-family: ui-monospace, monospace; font-size: 11px; white-space: pre-wrap; }
+    .parts-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+    @media (max-width: 900px) { .parts-grid { grid-template-columns: repeat(2, 1fr); } }
+    .part { padding: 10px; border: 1px solid rgba(212,175,55,0.28); border-radius: 8px; font-size: 11px; background: #090b10; }
+    .part strong { display: block; color: var(--gold-bright); margin-bottom: 3px; font-family: ui-monospace, monospace; }
+    label { font-family: ui-monospace, monospace; font-size: 11px; color: var(--gold-bright); display: flex; flex-direction: column; gap: 4px; }
+    input[type="number"] { padding: 7px; background: #07090e; color: #fff; border: 1px solid rgba(212,175,55,0.4); border-radius: 6px; }
+    footer { text-align: center; padding: 16px; border-top: 1px solid rgba(212,175,55,0.26); font-family: ui-monospace, monospace; font-size: 11px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">SANDBOX-PROOF-SELF-GEN-001 · Autonomous Fourier Thermal Flux  Energy Conservation Utility</div>
+      <div class="badge">SANDBOX VERIFIED · STRICT_MODULE_BOUNDARY · Citizen Passport · REHEARSAL GATE</div>
+    </div>
+    <div class="badge">A PROVADIA Production.</div>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>Part 1–2 · 240-Frame 30fps Horological Blueprint Canvas &amp; 7-Stage AI Surfer Choreography</h2>
+      <canvas id="surfer-canvas" width="960" height="540"></canvas>
+      <div class="readout" id="stage-readout">FRAME 096 / 240 · STAGE 4/7 REVEAL</div>
+      <div class="btn-row">
+        <button class="btn" id="btn-play">Play / Pause 30fps</button>
+        <button class="btn" data-stage="0">1. PRESENT</button>
+        <button class="btn" data-stage="1">2. AWAKEN</button>
+        <button class="btn" data-stage="2">3. SEPARATE</button>
+        <button class="btn" data-stage="3">4. REVEAL</button>
+        <button class="btn" data-stage="4">5. EXPLAIN</button>
+        <button class="btn" data-stage="5">6. DEMONSTRATE</button>
+        <button class="btn" data-stage="6">7. REASSEMBLE</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Part 3–5 · Perpetual Deed ($4,999.00 / -10% PRV Coin $4,499.10) &amp; 4-Rail REHEARSAL Quoter</h2>
+      <div class="btn-row">
+        <button class="btn" data-rail="STRIPE_PAYPAL_USD">Quote Stripe/PayPal USD</button>
+        <button class="btn" data-rail="ENTERPRISE_INVOICE_PO">Quote Enterprise PO</button>
+        <button class="btn" data-rail="SOLANA_FILE_195_COIN">Quote PRV Coin (-10%)</button>
+        <button class="btn" data-rail="CHAIN_777111">Quote Chain 777111 (-10%)</button>
+        <button class="btn" id="btn-airgap">Verify Air-Gap Lock</button>
+      </div>
+      <div class="readout" id="quote-readout">FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL · signAllowed: false · customBridgeFrozen: true</div>
+      <h2 style="margin-top:14px;">Part 6 · Live Deterministic Conservation Solver</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <label>Delta Temp (K)<input id="in-dt" type="number" value="150" min="0" max="5000" /></label>
+        <label>Area (m^2)<input id="in-area" type="number" value="5" min="0.01" max="10000" step="0.5" /></label>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btn-solve">Execute Deterministic Solver</button>
+      </div>
+      <div class="readout" id="solver-readout">Ready.</div>
+    </section>
+    <section class="panel full">
+      <h2>10-Part PROVADIA Living Product Showroom Guarantee</h2>
+      <div class="parts-grid">
+        <div class="part"><strong>01. Horological Canvas</strong>240-frame #050505 Obsidian &amp; 24k-Gold blueprint canvas.</div>
+        <div class="part"><strong>02. 7-Stage Choreography</strong>PRESENT → AWAKEN → SEPARATE → REVEAL → EXPLAIN → DEMONSTRATE → REASSEMBLE.</div>
+        <div class="part"><strong>03. Boundary Shield</strong>STRICT_MODULE_BOUNDARY isolated sandbox module.</div>
+        <div class="part"><strong>04. Perpetual Deeds</strong>Exact BigInt integer cents ($4,999.00), $0.00/mo cloud burn.</div>
+        <div class="part"><strong>05. 4-Rail Rehearsal</strong>USD, PO, Solana File 195 (-10%), Chain 777111 (-10%) under REHEARSAL.</div>
+        <div class="part"><strong>06. Live ESM Solver</strong>Pure deterministic math verified by automated unit tests.</div>
+        <div class="part"><strong>07. 10,016-Bit HDC</strong>RFC-6962 Merkle-sealed artifact provenance.</div>
+        <div class="part"><strong>08. Local Multimodal</strong>Zero external cloud egress, 100% sovereign execution.</div>
+        <div class="part"><strong>09. Citizen Passport</strong>Anonymous Citizen Passport public UI (zero personal names).</div>
+        <div class="part"><strong>10. Dynasty Seal</strong>A PROVADIA Production. · Awaiting Founder Promotion Gate.</div>
+      </div>
+    </section>
+  </main>
+  <footer>A PROVADIA Production. · Citizen Passport · FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL · signAllowed: false · customBridgeFrozen: true</footer>
+  <script type="module">
+    import { solveGeneratedModule, quoteGeneratedCheckout } from './module.mjs';
+    const STAGES = ['PRESENT','AWAKEN','SEPARATE','REVEAL','EXPLAIN','DEMONSTRATE','REASSEMBLE'];
+    const canvas = document.getElementById('surfer-canvas');
+    const ctx = canvas.getContext('2d');
+    let frame = 96;
+    let timer = null;
+
+    function renderFrame(f) {
+      frame = ((f - 1 + 240) % 240) + 1;
+      const stIdx = Math.min(6, Math.floor(((frame - 1) / 240) * 7));
+      const sep = Math.sin(((frame - 1) / 239) * Math.PI);
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = 'rgba(212,175,55,0.22)';
+      for (let i = 0; i < 6; i += 1) {
+        const r = 45 + i * (26 + sep * 18);
+        ctx.beginPath();
+        ctx.arc(canvas.width / 2, canvas.height / 2, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      document.getElementById('stage-readout').textContent = 'FRAME ' + String(frame).padStart(3, '0') + ' / 240 · STAGE ' + (stIdx + 1) + '/7 ' + STAGES[stIdx];
+    }
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      if (timer) { clearInterval(timer); timer = null; }
+      else { timer = setInterval(() => renderFrame(frame + 1), 33); }
+    });
+    document.querySelectorAll('[data-stage]').forEach((btn) => {
+      btn.addEventListener('click', () => renderFrame(Number(btn.dataset.stage) * 34 + 10));
+    });
+    document.querySelectorAll('[data-rail]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('quote-readout').textContent = JSON.stringify(quoteGeneratedCheckout(btn.dataset.rail), null, 2);
+      });
+    });
+    document.getElementById('btn-airgap').addEventListener('click', () => {
+      try { quoteGeneratedCheckout('BRIDGE'); } catch (e) { document.getElementById('quote-readout').textContent = 'BLOCKED AS EXPECTED: ' + e.message; }
+    });
+    function runSolve() {
+      const dt = Number(document.getElementById('in-dt').value);
+      const area = Number(document.getElementById('in-area').value);
+      document.getElementById('solver-readout').textContent = JSON.stringify(solveGeneratedModule({ deltaTempK: dt, surfaceAreaM2: area }), null, 2);
+    }
+    document.getElementById('btn-solve').addEventListener('click', runSolve);
+    renderFrame(96);
+    runSolve();
+  </script>
+</body>
+</html>

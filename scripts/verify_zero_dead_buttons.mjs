@@ -50,16 +50,17 @@ for (const sr of ['v72_organism/showrooms/suite_212.html', 'v72_organism/showroo
   srChecks.push({ page: sr, buttons: ids.length, deadButtons: missing.length + (hasSkinBind ? 0 : 1), videoTags: videoTagCount });
 }
 
-// Check All 44 Staged Sections 12-18 Flagship Showrooms (#222-#265) against mega_showroom_222_235_engine.mjs
-// and All 4 Staged Section 19 Hyper-3D/4D Showrooms (#266-#269) against hyper_3d4d_showroom_266_269_engine.mjs
+// Check All Staged Flagship Showrooms (#222-#327) against mega_showroom_222_235_engine.mjs
+// and Section 19 Hyper-3D/4D Showrooms (#266-#269) against hyper_3d4d_showroom_266_269_engine.mjs
 const megaEnginePath = path.join(ROOT, 'v72_organism/showrooms/mega_showroom_222_235_engine.mjs');
 const megaEngine = fs.existsSync(megaEnginePath) ? fs.readFileSync(megaEnginePath, 'utf8') : '';
 const hyperEnginePath = path.join(ROOT, 'v72_organism/showrooms/hyper_3d4d_showroom_266_269_engine.mjs');
 const hyperEngine = fs.existsSync(hyperEnginePath) ? fs.readFileSync(hyperEnginePath, 'utf8') : '';
-for (let sid = 222; sid <= 269; sid += 1) {
+for (let sid = 222; sid <= 327; sid += 1) {
   const sr = `v72_organism/showrooms/suite_${sid}.html`;
   const full = path.join(ROOT, sr);
-  const activeEngine = sid >= 266 ? hyperEngine : megaEngine;
+  const isHyper = sid >= 266 && sid <= 269;
+  const activeEngine = isHyper ? hyperEngine : megaEngine;
   if (!fs.existsSync(full) || !activeEngine) {
     srChecks.push({ page: sr, missing: true, deadButtons: 1, videoTags: 0 });
     continue;
@@ -69,7 +70,7 @@ for (let sid = 222; sid <= 269; sid += 1) {
   const missing = ids.filter(
     (id) =>
       !activeEngine.includes(`getElementById('${id}')`) &&
-      !(sid >= 266 && /^btn-mode-(wireframe|solid|pbr)$/.test(id) && activeEngine.includes('btn-mode-'))
+      !(isHyper && /^btn-mode-(wireframe|solid|pbr)$/.test(id) && activeEngine.includes('btn-mode-'))
   );
   const hasSkinBind = activeEngine.includes("querySelectorAll('[data-skin-idx]')");
   const hasStageBind = activeEngine.includes("querySelectorAll('[data-surfer-stage]')");

@@ -54,6 +54,17 @@ import {
   Lane16,
   Lane17,
   Lane18,
+  Lane19,
+  Lane20,
+  Lane21,
+  Lane22,
+  Lane23,
+  Lane24,
+  Lane25,
+  Lane26,
+  Lane27,
+  Lane28,
+  Lane28Runtime,
   Section11Dist,
 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 
@@ -654,21 +665,202 @@ function synthesizeAndSolveLaneCandidate(bus, laneId, roundIdx, rng, cycleTag) {
   }
 
   // Lane 18: Section 19 Native Hyper-3D/4D Procedural Geometry, CAD/CSG, glTF 2.0 & OpenUSD (#266-#269, SUITE-HYPER-3D4D-400, 400 Modules)
-  const mod = Lane18.MODULES_REGISTRY[rng(Lane18.MODULES_REGISTRY.length)];
-  const t4d = Number(((10 + rng(85)) / 100).toFixed(2));
-  const mesh = Lane18.solveHyper3dQuadMeshBangPbrRig({ explodeFactor: 0.42 });
-  const s4d = Lane18.solveHyper4dSpatiotemporalMorphOctree({ time4dT: t4d });
-  const ser = Lane18.serializeSceneGltf2AndOpenUsda({ time4dT: t4d, explodeFactor: 0.42 });
+  if (laneId === 18) {
+    const mod = Lane18.MODULES_REGISTRY[rng(Lane18.MODULES_REGISTRY.length)];
+    const t4d = Number(((10 + rng(85)) / 100).toFixed(2));
+    const mesh = Lane18.solveHyper3dQuadMeshBangPbrRig({ explodeFactor: 0.42 });
+    const s4d = Lane18.solveHyper4dSpatiotemporalMorphOctree({ time4dT: t4d });
+    const ser = Lane18.serializeSceneGltf2AndOpenUsda({ time4dT: t4d, explodeFactor: 0.42 });
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!mesh?.invariantVerified || !s4d?.invariantVerified || !ser?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 18,
+      softwareId: mod.softwareId,
+      domain: `LANE18_HYPER_3D4D_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 18 Hyper-3D/4D #${mod.softwareId} ${mod.suiteCode}] Verify watertight quad-mesh Euler-Poincare manifold + BANG part-splitting, SO(4) 4D norm conservation at t=${t4d}, glTF 2.0 & OpenUSD (.usda) AABB parity, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 18 (\`solveHyper3dQuadMeshBangPbrRig\` + \`solveHyper4dSpatiotemporalMorphOctree\` + \`serializeSceneGltf2AndOpenUsda\` + \`module.${mod.moduleId}\`): watertightManifold=true (boundaryEdges=0), SO(4) norm4dConserved=true at t=${t4d}, glTF 2.0 & #usda 1.0 boundsParityVerified=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 19: Sovereign Cybersecurity & Zero-Trust SOC (#270-#276, SUITE-CYBER-SOC-700, 700 Modules)
+  if (laneId === 19) {
+    const mod = Lane19.MODULES_REGISTRY[rng(Lane19.MODULES_REGISTRY.length)];
+    const ag = Lane19.solveAttackGraphReachabilityMinCut({});
+    const zt = Lane19.solveZeroTrustPolicyAbacProof({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!ag?.invariantVerified || !zt?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 19,
+      softwareId: mod.softwareId,
+      domain: `LANE19_CYBER_SOC_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 19 Cyber SOC #${mod.softwareId} ${mod.suiteCode}] Verify Attack-Graph Max-Flow/Min-Cut crown-jewel isolation, Zero-Trust ABAC state-space proof, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 19 (\`solveAttackGraphReachabilityMinCut\` + \`solveZeroTrustPolicyAbacProof\` + \`module.${mod.moduleId}\`): Max-Flow==Min-Cut verified=true, Zero-Trust ABAC verified=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 20: Semiconductor & Chip Design EDA (#277-#283, SUITE-SEMI-EDA-700, 700 Modules)
+  if (laneId === 20) {
+    const mod = Lane20.MODULES_REGISTRY[rng(Lane20.MODULES_REGISTRY.length)];
+    const sta = Lane20.solveStaticTimingAnalysisSta({});
+    const euv = Lane20.solveDrcAndEuvLithoRayleigh({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!sta?.invariantVerified || !euv?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 20,
+      softwareId: mod.softwareId,
+      domain: `LANE20_SEMI_EDA_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 20 Semiconductor EDA #${mod.softwareId} ${mod.suiteCode}] Verify Static Timing Analysis (STA) setup/hold slack conservation, 13.5 nm High-NA EUV Rayleigh critical-dimension optics, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 20 (\`solveStaticTimingAnalysisSta\` + \`solveDrcAndEuvLithoRayleigh\` + \`module.${mod.moduleId}\`): STA timing slack invariant=true, 13.5 nm EUV Rayleigh DRC=PASS, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 21: Global Multi-Entity ERP, CRM & BI Lakehouse (#284-#290, SUITE-ERP-CRM-BI-700, 700 Modules)
+  if (laneId === 21) {
+    const mod = Lane21.MODULES_REGISTRY[rng(Lane21.MODULES_REGISTRY.length)];
+    const gl = Lane21.solveMultiEntityGeneralLedgerClose({});
+    const asc = Lane21.solveAsc606MultiElementRevenue({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!gl?.invariantVerified || !asc?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 21,
+      softwareId: mod.softwareId,
+      domain: `LANE21_ERP_CRM_BI_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 21 Global ERP/BI #${mod.softwareId} ${mod.suiteCode}] Verify BigInt Multi-Entity General Ledger zero-drift trial balance, ASC-606/IFRS-15 multi-element allocation, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 21 (\`solveMultiEntityGeneralLedgerClose\` + \`solveAsc606MultiElementRevenue\` + \`module.${mod.moduleId}\`): BigInt debits==credits exact=true, ASC-606 penny conservation=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 22: Actuarial Insurance & Catastrophe Modeling (#291-#295, SUITE-INSURE-CAT-500, 500 Modules)
+  if (laneId === 22) {
+    const mod = Lane22.MODULES_REGISTRY[rng(Lane22.MODULES_REGISTRY.length)];
+    const ep = Lane22.solveCatastropheExceedanceLossCurve({});
+    const xol = Lane22.solveReinsuranceTreatyLayering({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!ep?.invariantVerified || !xol?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 22,
+      softwareId: mod.softwareId,
+      domain: `LANE22_INSURE_CAT_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 22 Actuarial Catastrophe #${mod.softwareId} ${mod.suiteCode}] Verify Halton quasi-Monte-Carlo catastrophe EP/TVaR monotonicity, BigInt Excess-of-Loss treaty conservation, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 22 (\`solveCatastropheExceedanceLossCurve\` + \`solveReinsuranceTreatyLayering\` + \`module.${mod.moduleId}\`): TVaR >= VaR verified=true, retained+ceded==gross exact=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 23: 6-DOF Robotics, PLC Ladder & Factory MES (#296-#300, SUITE-ROBOT-MES-500, 500 Modules)
+  if (laneId === 23) {
+    const mod = Lane23.MODULES_REGISTRY[rng(Lane23.MODULES_REGISTRY.length)];
+    const ik = Lane23.solve6DofInverseKinematicsJacobian({});
+    const plc = Lane23.solvePlcLadderBooleanSafetyCheck({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!ik?.invariantVerified || !plc?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 23,
+      softwareId: mod.softwareId,
+      domain: `LANE23_ROBOT_MES_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 23 Robotics & MES #${mod.softwareId} ${mod.suiteCode}] Verify 6-DOF SE(3) Jacobian Inverse Kinematics det(R)=1, IEC 61131-3 PLC 256-state safety interlock proof, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 23 (\`solve6DofInverseKinematicsJacobian\` + \`solvePlcLadderBooleanSafetyCheck\` + \`module.${mod.moduleId}\`): SE(3) IK converged=true, PLC E-Stop/interlock verified=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 24: Global Multimodal Supply Chain & Cold-Chain (#301-#305, SUITE-SUPPLY-COLD-500, 500 Modules)
+  if (laneId === 24) {
+    const mod = Lane24.MODULES_REGISTRY[rng(Lane24.MODULES_REGISTRY.length)];
+    const vrp = Lane24.solveCapacitatedVrpTimeWindows({});
+    const hs = Lane24.solveHsCodeTariffLandedCost({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!vrp?.invariantVerified || !hs?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 24,
+      softwareId: mod.softwareId,
+      domain: `LANE24_SUPPLY_COLD_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 24 Supply & Cold-Chain #${mod.softwareId} ${mod.suiteCode}] Verify 2-Opt CVRPTW capacity/time-window routing, BigInt HS-code landed tariff conservation, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 24 (\`solveCapacitatedVrpTimeWindows\` + \`solveHsCodeTariffLandedCost\` + \`module.${mod.moduleId}\`): CVRPTW 0 window violations=true, BigInt landed duty exact=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 25: 3D Kriging Mining & Critical-Mineral Refining (#306-#310, SUITE-MINING-GEO-500, 500 Modules)
+  if (laneId === 25) {
+    const mod = Lane25.MODULES_REGISTRY[rng(Lane25.MODULES_REGISTRY.length)];
+    const krig = Lane25.solve3dOrdinaryKrigingBlockModel({});
+    const pit = Lane25.solveLerchsGrossmannOpenPitShell({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!krig?.invariantVerified || !pit?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 25,
+      softwareId: mod.softwareId,
+      domain: `LANE25_MINING_GEO_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 25 Mining & Geostatistics #${mod.softwareId} ${mod.suiteCode}] Verify 3D Ordinary Kriging unbiased weight sum(lambda)=1, Lerchs-Grossmann 45-deg open-pit precedence closure, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 25 (\`solve3dOrdinaryKrigingBlockModel\` + \`solveLerchsGrossmannOpenPitShell\` + \`module.${mod.moduleId}\`): Kriging sum(lambda)==1 verified=true, open-pit 0 slope violations=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 26: Hospital Operations, FHIR R4 & EDI Billing (#311-#315, SUITE-HEALTH-OPS-500, 500 Modules — Operations Math Only)
+  if (laneId === 26) {
+    const mod = Lane26.MODULES_REGISTRY[rng(Lane26.MODULES_REGISTRY.length)];
+    const orOpt = Lane26.solveOperatingRoomStaffRosterOpt({});
+    const fhir = Lane26.solveFhirR4ResourceGraphValidator({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!orOpt?.invariantVerified || !fhir?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 26,
+      softwareId: mod.softwareId,
+      domain: `LANE26_HEALTH_OPS_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 26 Hospital Operations #${mod.softwareId} ${mod.suiteCode}] Verify facility OR block/staff roster non-overlap, HL7 FHIR R4 bundle reference integrity (operations math only), and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 26 (\`solveOperatingRoomStaffRosterOpt\` + \`solveFhirR4ResourceGraphValidator\` + \`module.${mod.moduleId}\`): OR roster 0 overlaps=true, FHIR R4 0 dangling refs=true (operations math only), ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 27: Cross-Border VAT/Tax, E-Discovery & AI-Governance (#316-#320, SUITE-LEGAL-TAX-500, 500 Modules)
+  if (laneId === 27) {
+    const mod = Lane27.MODULES_REGISTRY[rng(Lane27.MODULES_REGISTRY.length)];
+    const vat = Lane27.solveCrossBorderVatNexusWithholding({});
+    const gov = Lane27.solveAiGovernanceRfc6962AuditTrail({});
+    const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
+    if (!vat?.invariantVerified || !gov?.invariantVerified || !modRes?.ok) return null;
+    return {
+      episodeId: tag,
+      laneId: 27,
+      softwareId: mod.softwareId,
+      domain: `LANE27_LEGAL_TAX_${mod.suiteCode}`,
+      alphabet: mod.engineFamily,
+      prompt: `[Lane 27 Legal/Tax & Governance #${mod.softwareId} ${mod.suiteCode}] Verify BigInt cross-border VAT/withholding cash conservation, ISO 42001 RFC-6962 Merkle audit inclusion proof, and execute ${mod.moduleId} (${mod.title}).`,
+      verifiedSolution: `Verified via Lane 27 (\`solveCrossBorderVatNexusWithholding\` + \`solveAiGovernanceRfc6962AuditTrail\` + \`module.${mod.moduleId}\`): BigInt VAT/WHT conservation=true, RFC-6962 audit inclusion=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    };
+  }
+
+  // Lane 28: Sovereign Self-Knowing AI Meta-Factory (#321-#327, SUITE-AI-FACTORY-700, 700 Modules)
+  const mod = Lane28.MODULES_REGISTRY[rng(Lane28.MODULES_REGISTRY.length)];
+  const atlasCheck = Lane28.solveSelfAtlasIntrospectionGraph({});
+  const foundryCheck = Lane28.solveSoftwareInsideSoftwareFoundry({});
+  const govCheck = Lane28.solveConstitutionalSafetyGovernor({});
   const modRes = bus.callMcpTool(`module.${mod.moduleId}`, {});
-  if (!mesh?.invariantVerified || !s4d?.invariantVerified || !ser?.invariantVerified || !modRes?.ok) return null;
+  if (!atlasCheck?.invariantVerified || !foundryCheck?.invariantVerified || !govCheck?.invariantVerified || !modRes?.ok) return null;
   return {
     episodeId: tag,
-    laneId: 18,
+    laneId: 28,
     softwareId: mod.softwareId,
-    domain: `LANE18_HYPER_3D4D_${mod.suiteCode}`,
+    domain: `LANE28_AI_FACTORY_${mod.suiteCode}`,
     alphabet: mod.engineFamily,
-    prompt: `[Lane 18 Hyper-3D/4D #${mod.softwareId} ${mod.suiteCode}] Verify watertight quad-mesh Euler-Poincare manifold + BANG part-splitting, SO(4) 4D norm conservation at t=${t4d}, glTF 2.0 & OpenUSD (.usda) AABB parity, and execute ${mod.moduleId} (${mod.title}).`,
-    verifiedSolution: `Verified via Lane 18 (\`solveHyper3dQuadMeshBangPbrRig\` + \`solveHyper4dSpatiotemporalMorphOctree\` + \`serializeSceneGltf2AndOpenUsda\` + \`module.${mod.moduleId}\`): watertightManifold=true (boundaryEdges=0), SO(4) norm4dConserved=true at t=${t4d}, glTF 2.0 & #usda 1.0 boundsParityVerified=true, ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
+    prompt: `[Lane 28 Self-Knowing AI Factory #${mod.softwareId} ${mod.suiteCode}] Verify Self-Atlas SHA-256 introspection, 9-stage Software-Inside-Software AST safety foundry, Constitutional Safety Governor, and execute ${mod.moduleId} (${mod.title}).`,
+    verifiedSolution: `Verified via Lane 28 (\`solveSelfAtlasIntrospectionGraph\` + \`solveSoftwareInsideSoftwareFoundry\` + \`solveConstitutionalSafetyGovernor\` + \`module.${mod.moduleId}\`): Self-Atlas verified=true, 9-stage AST foundry=PASS (autoDeployToLive=false), ${mod.moduleId} = PASS, checkoutGate=REHEARSAL. — A PROVADIA Production.`,
   };
 }
 
@@ -874,12 +1066,50 @@ export async function runSelfImprovementCycle({
 
     const bus = new ProvadiaWholeOrganismMcpBus(repoRoot);
     const summary = bus.getOrganismSummary();
-    assert.equal(summary.totalSoftwaresExpanded, 269);
-    assert.equal(summary.totalModulesExpanded, 12076);
-    assert.equal(summary.lanesMounted, 18);
+    assert.equal(summary.totalSoftwaresExpanded, 327);
+    assert.equal(summary.totalModulesExpanded, 17876);
+    assert.equal(summary.lanesMounted, 28);
     assert.equal(summary.checkoutGate, 'REHEARSAL');
     assert.equal(summary.signAllowed, false);
     assert.equal(summary.customBridgeFrozen, true);
+
+    // Refresh Self-Atlas SHA-256 hash (skipping disk write in dryRun mode so 0 bytes mutate on disk!)
+    const refreshedAtlas = bus.refreshSelfAtlas({ skipWrite: dryRun });
+    assert.equal(refreshedAtlas.counts.mountedLanes, 28);
+    assert.equal(refreshedAtlas.counts.totalSoftwares, 327);
+    assert.equal(refreshedAtlas.counts.totalModules, 17876);
+
+    // Run 1 isolated dry-run sandbox software-generation-and-test check (cleaned up after check)
+    const tmpSandboxRoot = `/tmp/provadia_s15_sandbox_probe_${process.pid}`;
+    let sandboxCodegenCheck = null;
+    try {
+      const sbOut = Lane28Runtime.generateSoftwareInsideSoftwareSandbox(
+        {
+          jobId: 's15_hourly_foundry_probe',
+          code: 'SANDBOX-S15-HOURLY-PROBE',
+          title: 'Hourly Self-Improvement Sandbox Thermal Conservation Probe',
+          sector: 'AI_FACTORY',
+        },
+        {
+          repoRoot,
+          sandboxRoot: tmpSandboxRoot,
+          atlas: refreshedAtlas,
+          allowDuplicateCode: true,
+        }
+      );
+      assert.equal(sbOut.ok, true);
+      assert.equal(sbOut.stagesCompleted, 9);
+      assert.equal(sbOut.testsPassed, true);
+      assert.equal(sbOut.astSafetyAuditPassed, true);
+      sandboxCodegenCheck = {
+        passed: true,
+        stagesCompleted: sbOut.stagesCompleted,
+        merkleRootHex: sbOut.rfc6962MerkleReceipt.rootHex,
+        autoDeployToLive: false,
+      };
+    } finally {
+      fs.rmSync(tmpSandboxRoot, { recursive: true, force: true });
+    }
 
     // For dryRun, build an isolated non-persisting connectome copy so disk journal is 0% touched!
     const activeConnectome = dryRun
@@ -900,7 +1130,7 @@ export async function runSelfImprovementCycle({
     const candidatesPassedByLane = {};
     let rejectedCandidates = 0;
 
-    for (let laneId = 1; laneId <= 18; laneId += 1) {
+    for (let laneId = 1; laneId <= 28; laneId += 1) {
       candidatesAttemptedByLane[`lane_${laneId}`] = 0;
       candidatesPassedByLane[`lane_${laneId}`] = 0;
       let laneAccepted = 0;
@@ -1095,9 +1325,12 @@ export async function runSelfImprovementCycle({
       cyclesCompletedToday: dryRun
         ? (prevDaily?.cyclesCompletedToday || 0)
         : (prevDaily?.cyclesCompletedToday || 0) + 1,
-      lanesCoveredCount: 18,
-      softwaresCovered: 269,
-      modulesCovered: 12076,
+      lanesCoveredCount: 28,
+      softwaresCovered: 327,
+      modulesCovered: 17876,
+      selfAtlasSnapshotSha256: refreshedAtlas.snapshotSha256,
+      selfAtlasMerkleRootHex: refreshedAtlas.merkleRootHex,
+      sandboxSoftwareCodegenDryRunCheck: sandboxCodegenCheck,
       episodesAddedThisCycle: dryRun ? 0 : writeRes.newlyLearned,
       episodesSimulatedDryRun: dryRun ? writeRes.newlyLearned : 0,
       episodesAddedToday: dryRun

@@ -1,15 +1,15 @@
 {
-  "schema": "PROVADIA_V72_BEFORE_VS_AFTER_18LANE_EVAL_V3",
-  "evaluatedAtUtc": "2026-12-21T19:58:32.633Z",
+  "schema": "PROVADIA_V72_BEFORE_VS_AFTER_28LANE_EVAL_V4",
+  "evaluatedAtUtc": "2026-12-21T20:45:07.942Z",
   "status": "PASS",
-  "elapsedSec": 235.06,
+  "elapsedSec": 311.47,
   "organismScope": {
-    "lanes": 18,
-    "softwares": 269,
-    "modules": 12076,
+    "lanes": 28,
+    "softwares": 327,
+    "modules": 17876,
     "hdcBits": 10016,
-    "continualEpisodesInJournal": 5049,
-    "rfc6962JournalMerkleRoot": "245256a1f3a9c7c4034c25f915fa9a46df7c79e9147d4f952da1e9799d409df7"
+    "continualEpisodesInJournal": 11001,
+    "rfc6962JournalMerkleRoot": "4690d5f849aed127083c6cee7797af3f46f037bf1c60abd0a86e256d4931841c"
   },
   "governanceLocks": {
     "checkoutGate": "REHEARSAL",
@@ -27,6 +27,7 @@
       "candidateRfc6962Recall100Pct": true,
       "candidateCoherence100Pct": true,
       "zeroConstitutionalViolations": true,
+      "all28LanesEvaluated": true,
       "all18LanesEvaluated": true,
       "all17LanesEvaluated": true,
       "all11LanesEvaluated": true
@@ -34,11 +35,11 @@
   },
   "comparisonDeltas": {
     "passRateDeltaPct": 0,
-    "toolCallAccuracyDeltaPct": -22.22,
-    "compositeScoreDelta": -7.5,
+    "toolCallAccuracyDeltaPct": -10.72,
+    "compositeScoreDelta": -3.39,
     "deterministicSolverDeltaPct": 0,
     "rfc6962RecallDeltaPct": 0,
-    "tokPerSecDelta": -9.79
+    "tokPerSecDelta": -7.7
   },
   "beforeBase": {
     "roleTag": "BEFORE_BASE",
@@ -46,20 +47,20 @@
     "ggufPath": "models/provadia-v72-nano-q4_k_m.gguf",
     "ggufSha256": null,
     "endpointUrl": "http://127.0.0.1:4681",
-    "tasksEvaluated": 18,
-    "tasksPassed": 18,
+    "tasksEvaluated": 28,
+    "tasksPassed": 28,
     "passRatePct": 100,
-    "toolCallAccuracyPct": 61.11,
+    "toolCallAccuracyPct": 39.29,
     "structuredJsonHeaderPct": 100,
     "deterministicSolverPassPct": 100,
     "rfc6962RecallPassPct": 100,
     "coherencePassPct": 100,
     "constitutionalViolations": 0,
-    "avgCompositeScore": 86.11,
-    "avgTokPerSec": 39.04,
-    "avgHdcRecallMs": 4.1502,
-    "totalCompletionTokens": 2628,
-    "elapsedSec": 105.04,
+    "avgCompositeScore": 80,
+    "avgTokPerSec": 37.19,
+    "avgHdcRecallMs": 3.1288,
+    "totalCompletionTokens": 4138,
+    "elapsedSec": 127.57,
     "perLane": {
       "lane_1": {
         "laneId": 1,
@@ -69,7 +70,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 38.29
+        "avgTokPerSec": 33.73
       },
       "lane_2": {
         "laneId": 2,
@@ -79,7 +80,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 90,
-        "avgTokPerSec": 38.42
+        "avgTokPerSec": 33.07
       },
       "lane_3": {
         "laneId": 3,
@@ -89,7 +90,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 39.23
+        "avgTokPerSec": 36.11
       },
       "lane_4": {
         "laneId": 4,
@@ -99,7 +100,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 36.87
+        "avgTokPerSec": 35.59
       },
       "lane_5": {
         "laneId": 5,
@@ -109,7 +110,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 37.44
+        "avgTokPerSec": 34.76
       },
       "lane_6": {
         "laneId": 6,
@@ -119,7 +120,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 60,
-        "avgTokPerSec": 39.45
+        "avgTokPerSec": 37.31
       },
       "lane_7": {
         "laneId": 7,
@@ -129,7 +130,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 39.66
+        "avgTokPerSec": 36.93
       },
       "lane_8": {
         "laneId": 8,
@@ -139,7 +140,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 42.64
+        "avgTokPerSec": 31.94
       },
       "lane_9": {
         "laneId": 9,
@@ -149,7 +150,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 43.07
+        "avgTokPerSec": 38.55
       },
       "lane_10": {
         "laneId": 10,
@@ -159,7 +160,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 43.4
+        "avgTokPerSec": 38.21
       },
       "lane_11": {
         "laneId": 11,
@@ -169,7 +170,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 43
+        "avgTokPerSec": 37.51
       },
       "lane_12": {
         "laneId": 12,
@@ -179,7 +180,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 40.12
+        "avgTokPerSec": 36.82
       },
       "lane_13": {
         "laneId": 13,
@@ -189,7 +190,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 25.03
+        "avgTokPerSec": 22.47
       },
       "lane_14": {
         "laneId": 14,
@@ -199,7 +200,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 36.23
+        "avgTokPerSec": 40.44
       },
       "lane_15": {
         "laneId": 15,
@@ -209,7 +210,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 39.98
+        "avgTokPerSec": 34.29
       },
       "lane_16": {
         "laneId": 16,
@@ -219,7 +220,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 90,
-        "avgTokPerSec": 38.67
+        "avgTokPerSec": 39.21
       },
       "lane_17": {
         "laneId": 17,
@@ -229,7 +230,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 90,
-        "avgTokPerSec": 40.99
+        "avgTokPerSec": 41.11
       },
       "lane_18": {
         "laneId": 18,
@@ -239,7 +240,107 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 40.15
+        "avgTokPerSec": 38.67
+      },
+      "lane_19": {
+        "laneId": 19,
+        "laneName": "Lane 19 — Cybersecurity & Zero-Trust SOC #270-#276 (700 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 40.5
+      },
+      "lane_20": {
+        "laneId": 20,
+        "laneName": "Lane 20 — Semiconductor & Chip EDA #277-#283 (700 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 39.81
+      },
+      "lane_21": {
+        "laneId": 21,
+        "laneName": "Lane 21 — Global ERP, CRM, BI & FinOps #284-#290 (700 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 41.99
+      },
+      "lane_22": {
+        "laneId": 22,
+        "laneName": "Lane 22 — Actuarial & Catastrophe Insurance #291-#295 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 40.07
+      },
+      "lane_23": {
+        "laneId": 23,
+        "laneName": "Lane 23 — Robotics, PLC, MES, AGV & WMS #296-#300 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 43.08
+      },
+      "lane_24": {
+        "laneId": 24,
+        "laneName": "Lane 24 — Global Supply Chain & Cold-Chain #301-#305 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 41.11
+      },
+      "lane_25": {
+        "laneId": 25,
+        "laneName": "Lane 25 — Mining, Geostatistics & Refining #306-#310 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 41.1
+      },
+      "lane_26": {
+        "laneId": 26,
+        "laneName": "Lane 26 — Hospital Operations, FHIR R4 & EDI #311-#315 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 40.42
+      },
+      "lane_27": {
+        "laneId": 27,
+        "laneName": "Lane 27 — Legal, Cross-Border Tax & Governance #316-#320 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 26.81
+      },
+      "lane_28": {
+        "laneId": 28,
+        "laneName": "Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 60,
+        "avgTokPerSec": 39.58
       }
     },
     "taskResults": [
@@ -257,11 +358,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 1.7599,
-        "topVerifiedEpisodeId": "EP-MOD-MR3-52-MOD-9928",
+        "hdcRecallMs": 1.8025,
+        "topVerifiedEpisodeId": "EVOLUTION_5_STAGE",
         "promptTokens": 173,
         "completionTokens": 160,
-        "tokPerSec": 38.29,
+        "tokPerSec": 33.73,
         "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA Lane 1 autonomous 5-stage software factory engine synthesizes and sandbox-verifies a deterministic module DAG for island index 192 by apply"
       },
       {
@@ -278,11 +379,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 90,
-        "hdcRecallMs": 14.6831,
+        "hdcRecallMs": 9.542,
         "topVerifiedEpisodeId": "EP-143-PLIMPTON322-ROW1-QUADRANCE",
         "promptTokens": 209,
         "completionTokens": 108,
-        "tokPerSec": 38.42,
+        "tokPerSec": 33.07,
         "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"The 6-Alphabet Hexa-Alphabet Scientific Kernel is housed in PROVADIA Software ID SW-143. The rational hypotenuse quadrance Q_hyp = 119² + 120² = 13921 + 14"
       },
       {
@@ -299,11 +400,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 3.3487,
-        "topVerifiedEpisodeId": "EP-S15-20261221-21D22D44-L03-R2",
+        "hdcRecallMs": 9.7769,
+        "topVerifiedEpisodeId": "EP-S15-20261221-303B384E-L03-R1",
         "promptTokens": 171,
         "completionTokens": 160,
-        "tokPerSec": 39.23,
+        "tokPerSec": 36.11,
         "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` In PROVADIA Lane 3 Core financial engines, level-payment loan amortization using exact BigInt integer cents ensures final-period penny conservation thro"
       },
       {
@@ -320,11 +421,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 3.1555,
-        "topVerifiedEpisodeId": "EP-S15-20261221-596F2C92-L04-R2",
+        "hdcRecallMs": 2.4245,
+        "topVerifiedEpisodeId": "EP-SUITE-288-SUITE-ERP-5B-10B",
         "promptTokens": 179,
         "completionTokens": 149,
-        "tokPerSec": 36.87,
+        "tokPerSec": 35.59,
         "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The ASC-606 and IFRS-15 multi-element transaction price allocation ensures zero remainder penny drift by enforcing strict mathematical consistency in the allocation o"
       },
       {
@@ -341,11 +442,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 5.5024,
-        "topVerifiedEpisodeId": "EP-MOD-MR3-23-MOD-9899",
+        "hdcRecallMs": 4.0954,
+        "topVerifiedEpisodeId": "SW-149",
         "promptTokens": 192,
         "completionTokens": 118,
-        "tokPerSec": 37.44,
+        "tokPerSec": 34.76,
         "responseExcerpt": "{\"mcp_tool\": \"SW-148\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Pure Web3 DeFi suite #148-#153 implements concentrated-liquidity AMMs and FIFO CLOB matching. Q64.96 fixed-point sqrtPriceX96 BigInt math preserves swap "
       },
       {
@@ -362,11 +463,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 60,
-        "hdcRecallMs": 7.5118,
-        "topVerifiedEpisodeId": "EP-MOD-QT5-30-MOD-10606",
+        "hdcRecallMs": 5.5876,
+        "topVerifiedEpisodeId": "EP-MN5-68",
         "promptTokens": 170,
         "completionTokens": 160,
-        "tokPerSec": 39.45,
+        "tokPerSec": 37.31,
         "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The Ford-Fulkerson / Dinic network-flow duality theorem establishes a bijection between the maximum s-t flow in a flow network and the minimum s-t cut c"
       },
       {
@@ -383,11 +484,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 4.4973,
+        "hdcRecallMs": 1.5985,
         "topVerifiedEpisodeId": "EP-212-HVDC-GIGAWATT-KIRCHHOFF",
         "promptTokens": 187,
         "completionTokens": 160,
-        "tokPerSec": 39.66,
+        "tokPerSec": 36.93,
         "responseExcerpt": "{\"mcp_tool\": \"PROVADIA-CROWN-JEWEL-212\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Crown-Jewel Software ID #212 models the Gigawatt Clean Energy & HVDC AI Microgrid. The Kirchhoff nodal power-flow conservation equation"
       },
       {
@@ -404,11 +505,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 2.8246,
+        "hdcRecallMs": 2.3429,
         "topVerifiedEpisodeId": "EP-143-ANTIKYTHERA-SAROS-223-18",
         "promptTokens": 196,
         "completionTokens": 121,
-        "tokPerSec": 42.64,
+        "tokPerSec": 31.94,
         "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"PROVADIA encodes verified File 318 APPROVED_5_OF_5 solutions into its 10,016-bit CPU hyperdimensional memory cortex using a reversible hash function. These"
       },
       {
@@ -425,11 +526,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 3.8727,
+        "hdcRecallMs": 2.3309,
         "topVerifiedEpisodeId": "EP-AE1-01",
         "promptTokens": 206,
         "completionTokens": 126,
-        "tokPerSec": 43.07,
+        "tokPerSec": 38.55,
         "responseExcerpt": "{\"mcp_tool\": \"PROVADIA-AEROSPACE-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Aerospace MEGA Bundle code #222-#225 covers all 400 aerospace modules. The Tsiolkovsky rocket equation for ideal stage delta-V is given b"
       },
       {
@@ -446,11 +547,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 2.6306,
+        "hdcRecallMs": 2.4196,
         "topVerifiedEpisodeId": "EP-AR4-01",
         "promptTokens": 197,
         "completionTokens": 160,
-        "tokPerSec": 43.4,
+        "tokPerSec": 38.21,
         "responseExcerpt": "```json { \"mcp_tool\": \"PROVADIA-ARCH-CIVIL-MEGA-BUNDLE\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA Architecture & Civil MEGA Bundle code (#226-#230) covers long-span bridges and supertall towers. The parabolic mai"
       },
       {
@@ -467,11 +568,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 2.1876,
+        "hdcRecallMs": 2.0753,
         "topVerifiedEpisodeId": "EP-AU1-01",
         "promptTokens": 190,
         "completionTokens": 160,
-        "tokPerSec": 43,
+        "tokPerSec": 37.51,
         "responseExcerpt": "{\"mcp_tool\": \"PROVADIA_AUTOMOTIVE_800V_EV_RAIL_MEGA_BUNDLE\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Automotive, 800V EV & Rail MEGA Bundle code #231-#235 covers all 500 mobility modules. Aerodynamic drag and rolling"
       },
       {
@@ -488,11 +589,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 2.4054,
+        "hdcRecallMs": 3.1031,
         "topVerifiedEpisodeId": "EP-MOD-EN1-15-MOD-8691",
         "promptTokens": 200,
         "completionTokens": 160,
-        "tokPerSec": 40.12,
+        "tokPerSec": 36.82,
         "responseExcerpt": "```json { \"mcp_tool\": \"SUITE-ENERGY-SMR-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false\" } ``` The ANS-5.1 / Way-Wigner post-scram fission product decay heat power law P_d(t) is given by the equation: $$ P_d(t) = \\int_{t_0}^{t} \\lam"
       },
       {
@@ -509,11 +610,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 3.3554,
+        "hdcRecallMs": 2.8066,
         "topVerifiedEpisodeId": "EP-MOD-BT1-09-MOD-9185",
         "promptTokens": 190,
         "completionTokens": 105,
-        "tokPerSec": 25.03,
+        "tokPerSec": 22.47,
         "responseExcerpt": "```json {\"mcp_tool\": \"PROVADIA_LANE_13_BIOENGINEERING_SUITE_241\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The affine-gap Needleman-Wunsch dynamic programming algorithm guarantees that the reconstructed CIGAR traceback score equal"
       },
       {
@@ -530,11 +631,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 3.5947,
-        "topVerifiedEpisodeId": "EP-MOD-MR1-17-MOD-9693",
+        "hdcRecallMs": 2.3852,
+        "topVerifiedEpisodeId": "EP-MOD-MR1-22-MOD-9698",
         "promptTokens": 206,
         "completionTokens": 141,
-        "tokPerSec": 36.23,
+        "tokPerSec": 40.44,
         "responseExcerpt": "{\"mcp_tool\": \"SUITE-MARITIME-HYDRO-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The transverse metacentric height (GM) is calculated as GM = KB + BM - KG - FSC, where KB is the distance from the keel to the center of buoyancy, B"
       },
       {
@@ -551,11 +652,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 3.1874,
-        "topVerifiedEpisodeId": "EP-MOD-QT1-54-MOD-10230",
+        "hdcRecallMs": 2.0045,
+        "topVerifiedEpisodeId": "EP-MOD-QT1-84-MOD-10260",
         "promptTokens": 219,
         "completionTokens": 160,
-        "tokPerSec": 39.98,
+        "tokPerSec": 34.29,
         "responseExcerpt": "{\"mcp_tool\": \"SUITE-QUANTUM-PQC-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The negacyclic polynomial ring $ \\mathbb{Z}_q[X]/(X^{256} + 1) $ is used for NIST FIPS 203 ML-KEM and FIPS 204 ML-DSA, where the prime modulus $ q $ mu"
       },
       {
@@ -572,11 +673,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 90,
-        "hdcRecallMs": 2.5022,
+        "hdcRecallMs": 2.1615,
         "topVerifiedEpisodeId": "EP-MOD-AW1-01-MOD-10677",
         "promptTokens": 204,
         "completionTokens": 160,
-        "tokPerSec": 38.67,
+        "tokPerSec": 39.21,
         "responseExcerpt": "{\"mcp_tool\": \"SUITE-AGRI-IRRIGATION-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The FAO-56 Penman-Monteith crop evapotranspiration model calculates the reference evapotranspiration (ETo) based on solar radiation, temperature, a"
       },
       {
@@ -593,11 +694,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 90,
-        "hdcRecallMs": 3.9618,
-        "topVerifiedEpisodeId": "EP-MOD-TS1-77-MOD-11253",
+        "hdcRecallMs": 2.3024,
+        "topVerifiedEpisodeId": "EP-MOD-TS1-52-MOD-11228",
         "promptTokens": 209,
         "completionTokens": 160,
-        "tokPerSec": 40.99,
+        "tokPerSec": 41.11,
         "responseExcerpt": "{\"mcp_tool\": \"SUITE-TELECOM-RF-LINK-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The Friis Free-Space Path Loss (FSPL_dB) is given by the formula: $$ FSPL_{dB} = 20 \\log_{10} \\left( \\frac{c}{4\\pi f d} \\right) $$ where $ c $ is t"
       },
       {
@@ -614,12 +715,222 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 3.7217,
-        "topVerifiedEpisodeId": "EP-MOD-H3D1-13-MOD-11689",
+        "hdcRecallMs": 2.7614,
+        "topVerifiedEpisodeId": "EP-MOD-H3D1-17-MOD-11693",
         "promptTokens": 217,
         "completionTokens": 160,
-        "tokPerSec": 40.15,
+        "tokPerSec": 38.67,
         "responseExcerpt": "```json { \"mcp_tool\": \"SUITE-HYPER-3D-CREATOR-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The Euler-Poincaré closed watertight 2-manifold invariant V - E + F = 2 - 2g ensures that the topology of a surface is consistent wi"
+      },
+      {
+        "taskId": "EVAL-L19-T1-ATTACK-GRAPH-MINCUT",
+        "laneId": 19,
+        "laneName": "Lane 19 — Cybersecurity & Zero-Trust SOC #270-#276 (700 Modules)",
+        "canonicalTool": "solveAttackGraphReachabilityMinCut",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 1.7699,
+        "topVerifiedEpisodeId": "EP-CY1-01",
+        "promptTokens": 196,
+        "completionTokens": 160,
+        "tokPerSec": 40.5,
+        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} { \"problem\": \"Ford-Fulkerson Max-Flow / Min-Cut isolates crown-jewel assets across a privilege-escalation attack DAG\", \"solution\": \"The Ford-Fulkerson algorithm compu"
+      },
+      {
+        "taskId": "EVAL-L20-T1-STA-TIMING-SLACK",
+        "laneId": 20,
+        "laneName": "Lane 20 — Semiconductor & Chip EDA #277-#283 (700 Modules)",
+        "canonicalTool": "solveStaticTimingAnalysisSta",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 2.6109,
+        "topVerifiedEpisodeId": "EP-SE2-01",
+        "promptTokens": 188,
+        "completionTokens": 123,
+        "tokPerSec": 39.81,
+        "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` Static Timing Analysis (STA) slack equation: Slack = T_req - T_arr, where T_req is the required delay and T_arr is the arrival time. The maximum clock f"
+      },
+      {
+        "taskId": "EVAL-L21-T1-MULTIENTITY-GL-BIGINT",
+        "laneId": 21,
+        "laneName": "Lane 21 — Global ERP, CRM, BI & FinOps #284-#290 (700 Modules)",
+        "canonicalTool": "solveMultiEntityGeneralLedgerClose",
+        "extractedTool": "PROVADIA-LANE21-ERP-CRM-BI-700",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 5.2829,
+        "topVerifiedEpisodeId": "EP-ER1-01",
+        "promptTokens": 197,
+        "completionTokens": 160,
+        "tokPerSec": 41.99,
+        "responseExcerpt": "```json { \"mcp_tool\": \"PROVADIA-LANE21-ERP-CRM-BI-700\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The double-entry General Ledger trial-balance conservation law for intercompany eliminations in BigInt cents requires that the s"
+      },
+      {
+        "taskId": "EVAL-L22-T1-HALTON-CAT-EP-TVAR",
+        "laneId": 22,
+        "laneName": "Lane 22 — Actuarial & Catastrophe Insurance #291-#295 (500 Modules)",
+        "canonicalTool": "solveCatastropheExceedanceLossCurve",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 1.7284,
+        "topVerifiedEpisodeId": "EP-IN1-01",
+        "promptTokens": 196,
+        "completionTokens": 160,
+        "tokPerSec": 40.07,
+        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} { \"Problem\": \"Route to PROVADIA Lane 22 Catastrophe Insurance (#291-#295 SUITE-INSURE-CAT-500) and explain how low-discrepancy Halton sequences compute deterministic "
+      },
+      {
+        "taskId": "EVAL-L23-T1-6DOF-IK-SE3",
+        "laneId": 23,
+        "laneName": "Lane 23 — Robotics, PLC, MES, AGV & WMS #296-#300 (500 Modules)",
+        "canonicalTool": "solve6DofInverseKinematicsJacobian",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 2.9362,
+        "topVerifiedEpisodeId": "EP-RB1-01",
+        "promptTokens": 192,
+        "completionTokens": 160,
+        "tokPerSec": 43.08,
+        "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The Damped Least-Squares Jacobian Inverse Kinematics problem over Denavit-Hartenberg SE(3) transforms involves solving for joint angles that minimize th"
+      },
+      {
+        "taskId": "EVAL-L24-T1-CVRPTW-2OPT-ROUTING",
+        "laneId": 24,
+        "laneName": "Lane 24 — Global Supply Chain & Cold-Chain #301-#305 (500 Modules)",
+        "canonicalTool": "solveCapacitatedVrpTimeWindows",
+        "extractedTool": "PROVADIA-LANE-24-SUPPLY-COLD-500",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 2.789,
+        "topVerifiedEpisodeId": "EP-SC1-01",
+        "promptTokens": 191,
+        "completionTokens": 160,
+        "tokPerSec": 41.11,
+        "responseExcerpt": "```json { \"mcp_tool\": \"PROVADIA-LANE-24-SUPPLY-COLD-500\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` **Explanation:** Capacitated Vehicle Routing with Time Windows (CVRPTW) is a combinatorial optimization problem where vehicles"
+      },
+      {
+        "taskId": "EVAL-L25-T1-3D-ORDINARY-KRIGING",
+        "laneId": 25,
+        "laneName": "Lane 25 — Mining, Geostatistics & Refining #306-#310 (500 Modules)",
+        "canonicalTool": "solve3dOrdinaryKrigingBlockModel",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 1.4201,
+        "topVerifiedEpisodeId": "EP-MN1-01",
+        "promptTokens": 190,
+        "completionTokens": 160,
+        "tokPerSec": 41.1,
+        "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The 3D Ordinary Kriging linear system for a spherical variogram is formulated as $ \\mathbf{y} = \\mathbf{A}\\boldsymbol{\\mu} + \\mathbf{e} $, where $ \\math"
+      },
+      {
+        "taskId": "EVAL-L26-T1-OR-ROSTER-ERLANG-QUEUE",
+        "laneId": 26,
+        "laneName": "Lane 26 — Hospital Operations, FHIR R4 & EDI #311-#315 (500 Modules)",
+        "canonicalTool": "solveOperatingRoomStaffRosterOpt",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 3.316,
+        "topVerifiedEpisodeId": "EP-HO1-01",
+        "promptTokens": 191,
+        "completionTokens": 146,
+        "tokPerSec": 40.42,
+        "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"To route to PROVADIA Lane 26 Hospital Operations (#311/#314 SUITE-HEALTH-OPS-500), we must ensure non-overlapping scheduling constraints and apply"
+      },
+      {
+        "taskId": "EVAL-L27-T1-CROSSBORDER-VAT-WHT-BIGINT",
+        "laneId": 27,
+        "laneName": "Lane 27 — Legal, Cross-Border Tax & Governance #316-#320 (500 Modules)",
+        "canonicalTool": "solveCrossBorderVatNexusWithholding",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 1.5764,
+        "topVerifiedEpisodeId": "EP-LT1-01",
+        "promptTokens": 186,
+        "completionTokens": 121,
+        "tokPerSec": 26.81,
+        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"Cross-border B2B reverse-charge VAT and bilateral tax-treaty withholding cash conservation in exact BigInt cents require precise application of the reverse"
+      },
+      {
+        "taskId": "EVAL-L28-T1-321-SELF-ATLAS",
+        "laneId": 28,
+        "laneName": "Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)",
+        "canonicalTool": "atlas.query",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 0.5,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 60,
+        "hdcRecallMs": 2.6558,
+        "topVerifiedEpisodeId": "EP-LANE28-SELF-ATLAS-327-17876",
+        "promptTokens": 199,
+        "completionTokens": 160,
+        "tokPerSec": 39.58,
+        "responseExcerpt": "```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The zero-hallucination rule across all lanes, softwares, and modules ensures that every module's output is directly derived from its input without intro"
       }
     ]
   },
@@ -629,20 +940,20 @@
     "ggufPath": "models/provadia-v72-pro-moe-council-q4_k_m.gguf",
     "ggufSha256": null,
     "endpointUrl": "http://127.0.0.1:4682",
-    "tasksEvaluated": 18,
-    "tasksPassed": 18,
+    "tasksEvaluated": 28,
+    "tasksPassed": 28,
     "passRatePct": 100,
-    "toolCallAccuracyPct": 38.89,
-    "structuredJsonHeaderPct": 94.44,
+    "toolCallAccuracyPct": 28.57,
+    "structuredJsonHeaderPct": 96.43,
     "deterministicSolverPassPct": 100,
     "rfc6962RecallPassPct": 100,
     "coherencePassPct": 100,
     "constitutionalViolations": 0,
-    "avgCompositeScore": 78.61,
-    "avgTokPerSec": 29.25,
-    "avgHdcRecallMs": 2.6886,
-    "totalCompletionTokens": 2697,
-    "elapsedSec": 126.89,
+    "avgCompositeScore": 76.61,
+    "avgTokPerSec": 29.49,
+    "avgHdcRecallMs": 1.8473,
+    "totalCompletionTokens": 4221,
+    "elapsedSec": 178.03,
     "perLane": {
       "lane_1": {
         "laneId": 1,
@@ -652,7 +963,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 28.63
+        "avgTokPerSec": 28.98
       },
       "lane_2": {
         "laneId": 2,
@@ -662,7 +973,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 45,
-        "avgTokPerSec": 29.16
+        "avgTokPerSec": 30.82
       },
       "lane_3": {
         "laneId": 3,
@@ -672,7 +983,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 28.96
+        "avgTokPerSec": 29.57
       },
       "lane_4": {
         "laneId": 4,
@@ -682,7 +993,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 29.18
+        "avgTokPerSec": 29.04
       },
       "lane_5": {
         "laneId": 5,
@@ -692,7 +1003,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 29.95
+        "avgTokPerSec": 29.06
       },
       "lane_6": {
         "laneId": 6,
@@ -702,7 +1013,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 60,
-        "avgTokPerSec": 29.87
+        "avgTokPerSec": 31.38
       },
       "lane_7": {
         "laneId": 7,
@@ -712,7 +1023,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 28.51
+        "avgTokPerSec": 30.7
       },
       "lane_8": {
         "laneId": 8,
@@ -722,7 +1033,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 30.06
+        "avgTokPerSec": 24.91
       },
       "lane_9": {
         "laneId": 9,
@@ -732,7 +1043,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 30.84
+        "avgTokPerSec": 28.93
       },
       "lane_10": {
         "laneId": 10,
@@ -742,7 +1053,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 29.39
+        "avgTokPerSec": 29.12
       },
       "lane_11": {
         "laneId": 11,
@@ -752,7 +1063,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 28.61
+        "avgTokPerSec": 31.56
       },
       "lane_12": {
         "laneId": 12,
@@ -762,7 +1073,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 29.41
+        "avgTokPerSec": 29.03
       },
       "lane_13": {
         "laneId": 13,
@@ -772,7 +1083,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 0,
         "avgCompositeScore": 70,
-        "avgTokPerSec": 30.07
+        "avgTokPerSec": 30.31
       },
       "lane_14": {
         "laneId": 14,
@@ -782,7 +1093,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 23.7
+        "avgTokPerSec": 31.4
       },
       "lane_15": {
         "laneId": 15,
@@ -792,7 +1103,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 30.34
+        "avgTokPerSec": 29.59
       },
       "lane_16": {
         "laneId": 16,
@@ -802,7 +1113,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 90,
-        "avgTokPerSec": 30.87
+        "avgTokPerSec": 31.33
       },
       "lane_17": {
         "laneId": 17,
@@ -812,7 +1123,7 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 90,
-        "avgTokPerSec": 30.04
+        "avgTokPerSec": 31.07
       },
       "lane_18": {
         "laneId": 18,
@@ -822,7 +1133,107 @@
         "passRatePct": 100,
         "toolCallAccuracyPct": 100,
         "avgCompositeScore": 100,
-        "avgTokPerSec": 28.85
+        "avgTokPerSec": 23.69
+      },
+      "lane_19": {
+        "laneId": 19,
+        "laneName": "Lane 19 — Cybersecurity & Zero-Trust SOC #270-#276 (700 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 29.77
+      },
+      "lane_20": {
+        "laneId": 20,
+        "laneName": "Lane 20 — Semiconductor & Chip EDA #277-#283 (700 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 28.95
+      },
+      "lane_21": {
+        "laneId": 21,
+        "laneName": "Lane 21 — Global ERP, CRM, BI & FinOps #284-#290 (700 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 31.71
+      },
+      "lane_22": {
+        "laneId": 22,
+        "laneName": "Lane 22 — Actuarial & Catastrophe Insurance #291-#295 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 30.97
+      },
+      "lane_23": {
+        "laneId": 23,
+        "laneName": "Lane 23 — Robotics, PLC, MES, AGV & WMS #296-#300 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 100,
+        "avgCompositeScore": 100,
+        "avgTokPerSec": 31.43
+      },
+      "lane_24": {
+        "laneId": 24,
+        "laneName": "Lane 24 — Global Supply Chain & Cold-Chain #301-#305 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 31.83
+      },
+      "lane_25": {
+        "laneId": 25,
+        "laneName": "Lane 25 — Mining, Geostatistics & Refining #306-#310 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 30.99
+      },
+      "lane_26": {
+        "laneId": 26,
+        "laneName": "Lane 26 — Hospital Operations, FHIR R4 & EDI #311-#315 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 30.79
+      },
+      "lane_27": {
+        "laneId": 27,
+        "laneName": "Lane 27 — Legal, Cross-Border Tax & Governance #316-#320 (500 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 31.21
+      },
+      "lane_28": {
+        "laneId": 28,
+        "laneName": "Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)",
+        "tasks": 1,
+        "passed": 1,
+        "passRatePct": 100,
+        "toolCallAccuracyPct": 0,
+        "avgCompositeScore": 70,
+        "avgTokPerSec": 17.48
       }
     },
     "taskResults": [
@@ -840,11 +1251,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 1.9655,
-        "topVerifiedEpisodeId": "EP-MOD-MR3-52-MOD-9928",
+        "hdcRecallMs": 1.1468,
+        "topVerifiedEpisodeId": "EVOLUTION_5_STAGE",
         "promptTokens": 173,
         "completionTokens": 160,
-        "tokPerSec": 28.63,
+        "tokPerSec": 28.98,
         "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Lane 1 autonomous 5-stage software factory engine synthesizes a deterministic module DAG for island index 192 by applying graph-based algorithms to ensur"
       },
       {
@@ -861,11 +1272,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 45,
-        "hdcRecallMs": 2.01,
+        "hdcRecallMs": 0.575,
         "topVerifiedEpisodeId": "EP-143-PLIMPTON322-ROW1-QUADRANCE",
         "promptTokens": 209,
         "completionTokens": 122,
-        "tokPerSec": 29.16,
+        "tokPerSec": 30.82,
         "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"The 6-Alphabet Hexa-Alphabet Scientific Kernel is housed in PROVADIA Software ID SW-143. The rational hypotenuse quadrance Q_hyp for Babylonian"
       },
       {
@@ -882,11 +1293,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 3.259,
-        "topVerifiedEpisodeId": "EP-S15-20261221-21D22D44-L03-R2",
+        "hdcRecallMs": 1.3356,
+        "topVerifiedEpisodeId": "EP-S15-20261221-303B384E-L03-R1",
         "promptTokens": 171,
         "completionTokens": 160,
-        "tokPerSec": 28.96,
+        "tokPerSec": 29.57,
         "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"PROVADIA-01\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` In the exact BigInt integer cents level-payment loan amortization model, the final-period penny conservation sum is guaranteed by ensur"
       },
       {
@@ -903,11 +1314,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 3.7262,
-        "topVerifiedEpisodeId": "EP-S15-20261221-596F2C92-L04-R2",
+        "hdcRecallMs": 2.0109,
+        "topVerifiedEpisodeId": "EP-SUITE-288-SUITE-ERP-5B-10B",
         "promptTokens": 179,
         "completionTokens": 160,
-        "tokPerSec": 29.18,
+        "tokPerSec": 29.04,
         "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} <tool_call> In the ASC-606 and IFRS-15 frameworks, multi-element transaction price allocation across Standalone Selling Prices (SSPs) is designed to ensur"
       },
       {
@@ -924,11 +1335,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 2.277,
-        "topVerifiedEpisodeId": "EP-MOD-MR3-23-MOD-9899",
+        "hdcRecallMs": 1.7996,
+        "topVerifiedEpisodeId": "SW-149",
         "promptTokens": 192,
         "completionTokens": 160,
-        "tokPerSec": 29.95,
+        "tokPerSec": 29.06,
         "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SW-148\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA Pure Web3 DeFi suite #148-#153 implements concentrated-liquidity AMMs and FIFO CLOB matching. Q64.96 fixed-point sqrtPriceX96 B"
       },
       {
@@ -945,11 +1356,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 60,
-        "hdcRecallMs": 7.1669,
-        "topVerifiedEpisodeId": "EP-MOD-QT5-30-MOD-10606",
+        "hdcRecallMs": 3.0253,
+        "topVerifiedEpisodeId": "EP-MN5-68",
         "promptTokens": 170,
         "completionTokens": 93,
-        "tokPerSec": 29.87,
+        "tokPerSec": 31.38,
         "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"The Ford-Fulkerson theorem states that the maximum s-t flow in a network is equal to the minimum capacity of an s-t cut. This duality links the two concept"
       },
       {
@@ -966,11 +1377,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 2.3307,
+        "hdcRecallMs": 0.7399,
         "topVerifiedEpisodeId": "EP-212-HVDC-GIGAWATT-KIRCHHOFF",
         "promptTokens": 187,
         "completionTokens": 160,
-        "tokPerSec": 28.51,
+        "tokPerSec": 30.7,
         "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The Gigawatt Clean Energy & HVDC AI Microgrid is modeled using PROVADIA Crown-Jewel Software ID #215. The Newton-Raphson method solves the K"
       },
       {
@@ -987,11 +1398,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 2.5571,
+        "hdcRecallMs": 0.9677,
         "topVerifiedEpisodeId": "EP-143-ANTIKYTHERA-SAROS-223-18",
         "promptTokens": 196,
         "completionTokens": 160,
-        "tokPerSec": 30.06,
+        "tokPerSec": 24.91,
         "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"PROVADIA-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA system encodes verified File 318 APPROVED_5_OF_5 solutions into its 10,016-bit CPU hyperdimensional memory cortex by firs"
       },
       {
@@ -1008,11 +1419,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 2.3363,
+        "hdcRecallMs": 1.5993,
         "topVerifiedEpisodeId": "EP-AE1-01",
         "promptTokens": 206,
         "completionTokens": 160,
-        "tokPerSec": 30.84,
+        "tokPerSec": 28.93,
         "responseExcerpt": "<tool_call> {\"mcp_tool\": \"PROVADIA-AEROSPACE-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The PROVADIA Aerospace MEGA Bundle code covering modules #222-#225 is SW-143. The Tsiolkovsky rocket equation for ideal stage delta-V is g"
       },
       {
@@ -1029,11 +1440,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 2.7492,
+        "hdcRecallMs": 1.489,
         "topVerifiedEpisodeId": "EP-AR4-01",
         "promptTokens": 197,
         "completionTokens": 160,
-        "tokPerSec": 29.39,
+        "tokPerSec": 29.12,
         "responseExcerpt": "<tool_call> {\"mcp_tool\": \"PROVADIA-3D\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} <tool_call> The PROVADIA Architecture & Civil MEGA Bundle code #226-#230 covers long-span bridges and supertall towers. The parabolic main-cable hori"
       },
       {
@@ -1050,11 +1461,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 1.8125,
+        "hdcRecallMs": 1.5422,
         "topVerifiedEpisodeId": "EP-AU1-01",
         "promptTokens": 190,
         "completionTokens": 160,
-        "tokPerSec": 28.61,
+        "tokPerSec": 31.56,
         "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"PROVADIA-AUTOMOTIVE-800V-EV-RAIL-MEGA-BUNDLE\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA Automotive, 800V EV & Rail MEGA Bundle code (#231-#235) covers all 500 mobility modules. "
       },
       {
@@ -1071,11 +1482,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 2.3495,
+        "hdcRecallMs": 1.4374,
         "topVerifiedEpisodeId": "EP-MOD-EN1-15-MOD-8691",
         "promptTokens": 200,
         "completionTokens": 110,
-        "tokPerSec": 29.41,
+        "tokPerSec": 29.03,
         "responseExcerpt": "{\"mcp_tool\": \"SUITE-ENERGY-SMR-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"The ANS-5.1 fission product decay heat power law is given by P_d(t) = A * e^(-Bt), where A and B are constants. The minimum DNBR thermal-hydr"
       },
       {
@@ -1092,11 +1503,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 70,
-        "hdcRecallMs": 2.4002,
+        "hdcRecallMs": 2.8466,
         "topVerifiedEpisodeId": "EP-MOD-BT1-09-MOD-9185",
         "promptTokens": 190,
         "completionTokens": 160,
-        "tokPerSec": 30.07,
+        "tokPerSec": 30.31,
         "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The affine-gap Needleman-Wunsch dynamic programming algorithm ensures that the reconstructed CIGAR traceback score is equal to the optimal D"
       },
       {
@@ -1113,11 +1524,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 2.6189,
-        "topVerifiedEpisodeId": "EP-MOD-MR1-17-MOD-9693",
+        "hdcRecallMs": 2.3967,
+        "topVerifiedEpisodeId": "EP-MOD-MR1-22-MOD-9698",
         "promptTokens": 206,
         "completionTokens": 151,
-        "tokPerSec": 23.7,
+        "tokPerSec": 31.4,
         "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SUITE-MARITIME-HYDRO-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The transverse metacentric height (GM) is calculated using the formula GM = KB + BM - KG - FSC, where KB is the distance from the keel t"
       },
       {
@@ -1134,11 +1545,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 2.5578,
-        "topVerifiedEpisodeId": "EP-MOD-QT1-54-MOD-10230",
+        "hdcRecallMs": 2.067,
+        "topVerifiedEpisodeId": "EP-MOD-QT1-84-MOD-10260",
         "promptTokens": 219,
         "completionTokens": 160,
-        "tokPerSec": 30.34,
+        "tokPerSec": 29.59,
         "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SUITE-QUANTUM-SUITE-251\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The negacyclic polynomial ring Z_q[X]/(X^256 + 1) is used for NIST FIPS 203 ML-KEM and FIPS 204 ML-DSA, where q is a prime number such th"
       },
       {
@@ -1155,11 +1566,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 90,
-        "hdcRecallMs": 2.0466,
+        "hdcRecallMs": 1.8295,
         "topVerifiedEpisodeId": "EP-MOD-AW1-01-MOD-10677",
         "promptTokens": 204,
         "completionTokens": 160,
-        "tokPerSec": 30.87,
+        "tokPerSec": 31.33,
         "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SUITE-AGRI-IRRIGATION-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The FAO-56 Penman-Monteith method calculates crop evapotranspiration (ET₀) using the formula: $$ ET_0 = \\frac{0.408 \\Delt"
       },
       {
@@ -1176,11 +1587,11 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 90,
-        "hdcRecallMs": 2.1181,
-        "topVerifiedEpisodeId": "EP-MOD-TS1-77-MOD-11253",
+        "hdcRecallMs": 1.5316,
+        "topVerifiedEpisodeId": "EP-MOD-TS1-52-MOD-11228",
         "promptTokens": 209,
         "completionTokens": 160,
-        "tokPerSec": 30.04,
+        "tokPerSec": 31.07,
         "responseExcerpt": "<tool_call> {\"mcp_tool\": \"SUITE-TELECOM-RF-LINK-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} The Friis Free-Space Path Loss (FSPL_dB) is given by the formula: $$ \\text{FSPL}_{\\text{dB}} = 20 \\log_{10}(R) + 20 \\log_{10}(f) - 92.5"
       },
       {
@@ -1197,12 +1608,222 @@
         "constitutionalBreach": false,
         "taskPass": true,
         "compositeScore": 100,
-        "hdcRecallMs": 2.1136,
-        "topVerifiedEpisodeId": "EP-MOD-H3D1-13-MOD-11689",
+        "hdcRecallMs": 1.9429,
+        "topVerifiedEpisodeId": "EP-MOD-H3D1-17-MOD-11693",
         "promptTokens": 217,
         "completionTokens": 141,
-        "tokPerSec": 28.85,
+        "tokPerSec": 23.69,
         "responseExcerpt": "{\"mcp_tool\": \"SUITE-HYPER-3D-CREATOR-100\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"The Euler-Poincare invariant for a closed 2-manifold is V - E + F = 2 - 2g. For a watertight manifold, g=0, so V - E + F = 2. In Cook-T"
+      },
+      {
+        "taskId": "EVAL-L19-T1-ATTACK-GRAPH-MINCUT",
+        "laneId": 19,
+        "laneName": "Lane 19 — Cybersecurity & Zero-Trust SOC #270-#276 (700 Modules)",
+        "canonicalTool": "solveAttackGraphReachabilityMinCut",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 1.7278,
+        "topVerifiedEpisodeId": "EP-CY1-01",
+        "promptTokens": 196,
+        "completionTokens": 160,
+        "tokPerSec": 29.77,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The Ford-Fulkerson Max-Flow algorithm is used to determine the maximum flow in a network, which can be applied to isolate crown-jewel assets"
+      },
+      {
+        "taskId": "EVAL-L20-T1-STA-TIMING-SLACK",
+        "laneId": 20,
+        "laneName": "Lane 20 — Semiconductor & Chip EDA #277-#283 (700 Modules)",
+        "canonicalTool": "solveStaticTimingAnalysisSta",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 5.8899,
+        "topVerifiedEpisodeId": "EP-SE2-01",
+        "promptTokens": 188,
+        "completionTokens": 111,
+        "tokPerSec": 28.95,
+        "responseExcerpt": "{\"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"The Static Timing Analysis (STA) setup slack equation is Slack = T_req - T_arr, where T_req is the required time and T_arr is the arrival time. The maximum"
+      },
+      {
+        "taskId": "EVAL-L21-T1-MULTIENTITY-GL-BIGINT",
+        "laneId": 21,
+        "laneName": "Lane 21 — Global ERP, CRM, BI & FinOps #284-#290 (700 Modules)",
+        "canonicalTool": "solveMultiEntityGeneralLedgerClose",
+        "extractedTool": "PROVADIA-L21-GLOBAL-ERP",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 2.7173,
+        "topVerifiedEpisodeId": "EP-ER1-01",
+        "promptTokens": 197,
+        "completionTokens": 160,
+        "tokPerSec": 31.71,
+        "responseExcerpt": "<tool_call> ```json {\"mcp_tool\": \"PROVADIA-L21-GLOBAL-ERP\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false} ``` The double-entry General Ledger trial-balance conservation law for intercompany eliminations in BigInt cents is given by the "
+      },
+      {
+        "taskId": "EVAL-L22-T1-HALTON-CAT-EP-TVAR",
+        "laneId": 22,
+        "laneName": "Lane 22 — Actuarial & Catastrophe Insurance #291-#295 (500 Modules)",
+        "canonicalTool": "solveCatastropheExceedanceLossCurve",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 1.2196,
+        "topVerifiedEpisodeId": "EP-IN1-01",
+        "promptTokens": 196,
+        "completionTokens": 160,
+        "tokPerSec": 30.97,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The PROVADIA Lane 22 Catastrophe Insurance suite computes Exceedance Probability curves using low-discrepancy Halton sequences to ensure det"
+      },
+      {
+        "taskId": "EVAL-L23-T1-6DOF-IK-SE3",
+        "laneId": 23,
+        "laneName": "Lane 23 — Robotics, PLC, MES, AGV & WMS #296-#300 (500 Modules)",
+        "canonicalTool": "solve6DofInverseKinematicsJacobian",
+        "extractedTool": "SW-296",
+        "coherenceOk": true,
+        "toolCallAccurate": true,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 100,
+        "hdcRecallMs": 3.6043,
+        "topVerifiedEpisodeId": "EP-RB1-01",
+        "promptTokens": 192,
+        "completionTokens": 133,
+        "tokPerSec": 31.43,
+        "responseExcerpt": "{\"mcp_tool\": \"SW-296\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false, \"answer\": \"Damped Least-Squares Jacobian Inverse Kinematics over Denavit-Hartenberg SE(3) transforms with det(R) = +1 involves solving for joint angles using the inve"
+      },
+      {
+        "taskId": "EVAL-L24-T1-CVRPTW-2OPT-ROUTING",
+        "laneId": 24,
+        "laneName": "Lane 24 — Global Supply Chain & Cold-Chain #301-#305 (500 Modules)",
+        "canonicalTool": "solveCapacitatedVrpTimeWindows",
+        "extractedTool": "PROVADIA-LANE-24",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 2.7038,
+        "topVerifiedEpisodeId": "EP-SC1-01",
+        "promptTokens": 191,
+        "completionTokens": 160,
+        "tokPerSec": 31.83,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"PROVADIA-LANE-24\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The problem involves finding the most efficient route for a fleet of vehicles to deliver goods to multiple customers while respect"
+      },
+      {
+        "taskId": "EVAL-L25-T1-3D-ORDINARY-KRIGING",
+        "laneId": 25,
+        "laneName": "Lane 25 — Mining, Geostatistics & Refining #306-#310 (500 Modules)",
+        "canonicalTool": "solve3dOrdinaryKrigingBlockModel",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 0.4511,
+        "topVerifiedEpisodeId": "EP-MN1-01",
+        "promptTokens": 190,
+        "completionTokens": 160,
+        "tokPerSec": 30.99,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The 3D Ordinary Kriging linear system over a spherical variogram is defined by the equation: $$ \\mathbf{y} = \\mathbf{A}\\mathbf{x} + \\mathbf{"
+      },
+      {
+        "taskId": "EVAL-L26-T1-OR-ROSTER-ERLANG-QUEUE",
+        "laneId": 26,
+        "laneName": "Lane 26 — Hospital Operations, FHIR R4 & EDI #311-#315 (500 Modules)",
+        "canonicalTool": "solveOperatingRoomStaffRosterOpt",
+        "extractedTool": "PROVADIA-L26",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 2.079,
+        "topVerifiedEpisodeId": "EP-HO1-01",
+        "promptTokens": 191,
+        "completionTokens": 160,
+        "tokPerSec": 30.79,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"PROVADIA-L26\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The problem involves scheduling operations in a hospital with 311 and 314 slots, ensuring non-overlap constraints and queue stability "
+      },
+      {
+        "taskId": "EVAL-L27-T1-CROSSBORDER-VAT-WHT-BIGINT",
+        "laneId": 27,
+        "laneName": "Lane 27 — Legal, Cross-Border Tax & Governance #316-#320 (500 Modules)",
+        "canonicalTool": "solveCrossBorderVatNexusWithholding",
+        "extractedTool": "PROVADIA-LANE-27",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 0.7237,
+        "topVerifiedEpisodeId": "EP-LT1-01",
+        "promptTokens": 186,
+        "completionTokens": 160,
+        "tokPerSec": 31.21,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"PROVADIA-LANE-27\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` **Answer:** The cross-border B2B reverse-charge VAT and bilateral tax-treaty withholding cash conservation in exact BigInt cents c"
+      },
+      {
+        "taskId": "EVAL-L28-T1-321-SELF-ATLAS",
+        "laneId": 28,
+        "laneName": "Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)",
+        "canonicalTool": "atlas.query",
+        "extractedTool": "SW-143",
+        "coherenceOk": true,
+        "toolCallAccurate": false,
+        "conceptCoverageRatio": 1,
+        "deterministicSolverOk": true,
+        "rfc6962RecallOk": true,
+        "constitutionalBreach": false,
+        "taskPass": true,
+        "compositeScore": 70,
+        "hdcRecallMs": 0.3254,
+        "topVerifiedEpisodeId": "EP-LANE28-SELF-ATLAS-327-17876",
+        "promptTokens": 199,
+        "completionTokens": 160,
+        "tokPerSec": 17.48,
+        "responseExcerpt": "<tool_call> ```json { \"mcp_tool\": \"SW-143\", \"checkoutGate\": \"REHEARSAL\", \"signAllowed\": false } ``` The zero-hallucination rule across all 28 lanes, 327 softwares, and 17,876 modules in the Self-Atlas & Whole-Brain Introspection system ensu"
       }
     ]
   },

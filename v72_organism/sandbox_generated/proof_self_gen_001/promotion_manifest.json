@@ -1,0 +1,148 @@
+{
+  "schema": "PROVADIA_V72_LANE28_SANDBOX_PROMOTION_MANIFEST_V1",
+  "jobId": "proof_self_gen_001",
+  "code": "SANDBOX-PROOF-SELF-GEN-001",
+  "title": "Autonomous Fourier Thermal Flux & Energy Conservation Utility",
+  "sector": "AI_FACTORY_SANDBOX_PROOF",
+  "license": "Apache-2.0",
+  "jobDirectory": "/root/provadia-forge/v72_organism/sandbox_generated/proof_self_gen_001",
+  "status": "SANDBOX_VERIFIED_AWAITING_FOUNDER_PROMOTION_GATE",
+  "autoDeployToLive": false,
+  "liveProductionTouched": false,
+  "protectedProductionPathsUntouched": [
+    "/opt/provadia*",
+    "/srv/provadia",
+    "/var/www"
+  ],
+  "checkoutGate": "REHEARSAL",
+  "signAllowed": false,
+  "customBridgeFrozen": true,
+  "stagesSummary": {
+    "stage1SpecNormalized": {
+      "stage": 1,
+      "name": "SPEC_NORMALIZATION_AND_ATLAS_DUPLICATE_CHECK",
+      "passed": true,
+      "jobId": "proof_self_gen_001",
+      "code": "SANDBOX-PROOF-SELF-GEN-001",
+      "specSha256": "53f41193aa5a9991a29717818b3a13e9d0d85bd1c4c332265b869117b0fdfb12",
+      "checkedAgainstModules": 17876,
+      "exactCodeCollision": false,
+      "minTitleSimHashHammingDistance": 21
+    },
+    "stage2SchemaValid": true,
+    "stage3ModuleGenerated": true,
+    "stage4UnitTestsGenerated": true,
+    "stage5AstSafetyAudit": {
+      "passed": true,
+      "violationsCount": 0
+    },
+    "stage6IsolatedTestRunner": {
+      "passed": true,
+      "totalAttempts": 2
+    },
+    "stage7AutoRepairLoop": {
+      "repairTriggered": true,
+      "attemptsLog": [
+        {
+          "attempt": 1,
+          "passed": false,
+          "exitCode": 1,
+          "stdoutExcerpt": "TAP version 13\n# Subtest: Stage 4.1 — Nominal operating point & exact thermal power conservation (LHS === RHS)\nnot ok 1 - Stage 4.1 — Nominal operating point & exact thermal power conservation (LHS === RHS)\n  ---\n  duration_ms: 1.676754\n  type: 'test'\n  location: '/root/provadia-forge/v72_organism/sandbox_generated/proof_self_gen_001/module.test.mjs:5:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected ok === true\n    \n    false !== true\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionEr",
+          "stderrExcerpt": "",
+          "patchApplied": "REMOVED_CONSERVATION_BIAS_FROM_STDERR_ASSERTION_FAILURE"
+        },
+        {
+          "attempt": 2,
+          "passed": true,
+          "exitCode": 0,
+          "stdoutExcerpt": "TAP version 13\n# Subtest: Stage 4.1 — Nominal operating point & exact thermal power conservation (LHS === RHS)\nok 1 - Stage 4.1 — Nominal operating point & exact thermal power conservation (LHS === RHS)\n  ---\n  duration_ms: 1.341233\n  type: 'test'\n  ...\n# Subtest: Stage 4.2 — Zero deltaTempK minimum boundary envelope\nok 2 - Stage 4.2 — Zero deltaTempK minimum boundary envelope\n  ---\n  duration_ms: 0.26603\n  type: 'test'\n  ...\n# Subtest: Stage 4.3 — High-scale clamping boundary stability\nok 3 - Stage 4.3 — High-scale clamping boundary stability\n  ---\n  duration_ms: 0.279241\n  type: 'test'\n  ...",
+          "stderrExcerpt": "",
+          "patchApplied": null
+        }
+      ]
+    },
+    "stage8ShowroomHtml": {
+      "passed": true,
+      "buttonCount": 14,
+      "deadButtonsCount": 0,
+      "boxedMediaTagsCount": 0
+    },
+    "stage9McpAndMerkleSeal": {
+      "mcpToolName": "sandbox.proof_self_gen_001.solve",
+      "merkleRootHex": "a136cab68d0574277e05bcec1915a6e919e5c2cf6dc69cb5d84c4ee6f8cb29a3",
+      "moduleInclusionVerified": true
+    }
+  },
+  "artifacts": [
+    {
+      "fileName": "schema.json",
+      "path": "/root/provadia-forge/v72_organism/sandbox_generated/proof_self_gen_001/schema.json",
+      "bytes": 1824,
+      "sha256": "461a7ce9d60636f2e4f2a5b5e13cacd0a5f32858b2a1f0df1a0ef780ace5bc99"
+    },
+    {
+      "fileName": "module.mjs",
+      "path": "/root/provadia-forge/v72_organism/sandbox_generated/proof_self_gen_001/module.mjs",
+      "bytes": 3383,
+      "sha256": "4116e3fb421b022f6d0f758daf7001ff68c6b1d89012733d1a2b6a116b131d7c"
+    },
+    {
+      "fileName": "module.test.mjs",
+      "path": "/root/provadia-forge/v72_organism/sandbox_generated/proof_self_gen_001/module.test.mjs",
+      "bytes": 2215,
+      "sha256": "604beeab4452dc37b4c50b0c623b93611db5521ab3c7d0fe1ac3aa8d1029b707"
+    },
+    {
+      "fileName": "showroom.html",
+      "path": "/root/provadia-forge/v72_organism/sandbox_generated/proof_self_gen_001/showroom.html",
+      "bytes": 9560,
+      "sha256": "6fb6a17d3ef0be437396ee5d62cf73343c1f3afc23071fb38c9fd32804a3d80e"
+    },
+    {
+      "fileName": "mcp_tool_descriptor.json",
+      "path": "/root/provadia-forge/v72_organism/sandbox_generated/proof_self_gen_001/mcp_tool_descriptor.json",
+      "bytes": 2379,
+      "sha256": "a8f21c5c434fa28712e341de9d13c3cab26945922a77b2709f4e979d05ee6919"
+    }
+  ],
+  "rfc6962MerkleReceipt": {
+    "leafCount": 5,
+    "rootHex": "a136cab68d0574277e05bcec1915a6e919e5c2cf6dc69cb5d84c4ee6f8cb29a3",
+    "leafHashesHex": [
+      "4707a86d9ebb2ea98b2640e3c454c9b83f544f462f92355120b4f9cf415e26ae",
+      "1c4eb0cc25517884b4e294377766beec17bcc08c36cab68ab90d3182eaadca6a",
+      "dda19faedfda28b4b54fd9e15b6c64a449c36cfc146c4db39b1173ad73d177fa",
+      "9b4209af6c558eef9304f5c8bffc3817863116fd833d3660e3722012cd35d29c",
+      "1dcee4259548438d51b0e4c8896082ebe645709ae088e7060ddc405b62e32124"
+    ],
+    "moduleLeafIndex": 1,
+    "moduleAuditPath": [
+      {
+        "side": "LEFT",
+        "hashHex": "4707a86d9ebb2ea98b2640e3c454c9b83f544f462f92355120b4f9cf415e26ae"
+      },
+      {
+        "side": "RIGHT",
+        "hashHex": "486c02c73b5c8cceedec0387f5b691b91ea0b0e077dc4bec03badce61e8987c5"
+      },
+      {
+        "side": "RIGHT",
+        "hashHex": "1dcee4259548438d51b0e4c8896082ebe645709ae088e7060ddc405b62e32124"
+      }
+    ],
+    "inclusionVerified": true
+  },
+  "founderSignOffCard": {
+    "cardId": "FOUNDER-APPROVAL-PROOF_SELF_GEN_001",
+    "jobId": "proof_self_gen_001",
+    "code": "SANDBOX-PROOF-SELF-GEN-001",
+    "title": "Autonomous Fourier Thermal Flux & Energy Conservation Utility",
+    "approvalState": "PENDING_FOUNDER_EXPLICIT_SIGN_OFF",
+    "autoDeployToLive": false,
+    "testAttemptsToGreen": 2,
+    "astViolations": 0,
+    "rfc6962MerkleRootHex": "a136cab68d0574277e05bcec1915a6e919e5c2cf6dc69cb5d84c4ee6f8cb29a3",
+    "publicIdentityBadge": "Citizen Passport",
+    "credit": "A PROVADIA Production."
+  }
+}

@@ -369,14 +369,25 @@ const laneChecks = {
   lane16_agriwater256: bus.callMcpTool('module.AW1-01', {}).ok,
   lane17_telecom261: bus.callMcpTool('module.TS1-01', {}).ok,
   lane18_hyper3d4d266: bus.callMcpTool('module.H3D1-01', {}).ok,
+  lane19_cyber270: bus.callMcpTool('module.CY1-01', {}).ok,
+  lane20_semieda277: bus.callMcpTool('module.SE1-01', {}).ok,
+  lane21_erpbi284: bus.callMcpTool('module.ER1-01', {}).ok,
+  lane22_insure291: bus.callMcpTool('module.IN1-01', {}).ok,
+  lane23_robot296: bus.callMcpTool('module.RB1-01', {}).ok,
+  lane24_supply301: bus.callMcpTool('module.SC1-01', {}).ok,
+  lane25_mining306: bus.callMcpTool('module.MN1-01', {}).ok,
+  lane26_healthops311: bus.callMcpTool('module.HO1-01', {}).ok,
+  lane27_legaltax316: bus.callMcpTool('module.LT1-01', {}).ok,
+  lane28_aifactory321: bus.callMcpTool('module.AF1-01', {}).ok && bus.callMcpTool('atlas.query', { action: 'summary' }).ok,
 };
 for (const [k, ok] of Object.entries(laneChecks)) {
-  assert.equal(ok, true, `18-lane MCP smoke failed on ${k}`);
+  assert.equal(ok, true, `28-lane MCP smoke failed on ${k}`);
 }
 console.log(JSON.stringify({
   llamaLoadVerified: true,
   completionTokens: data.usage?.completion_tokens || 0,
   tokPerSec: Number((data.timings?.predicted_per_second || 0).toFixed(2)),
+  all28LanesMcpPassed: true,
   all18LanesMcpPassed: true,
   all17LanesMcpPassed: true,
   all11LanesMcpPassed: true,
@@ -471,7 +482,7 @@ receipt = {
     },
     "beforeVsAfterBenchmarkSummary": {
         "tasksPerModel": eval_data["afterCandidate"]["tasksEvaluated"],
-        "totalHeldOutBenchmarkTasks": 54,
+        "totalHeldOutBenchmarkTasks": 88,
         "lanesEvaluated": len(eval_data["afterCandidate"]["perLane"]),
         "beforeBaseLabel": eval_data["beforeBase"]["label"],
         "beforeBasePassRatePct": eval_data["beforeBase"]["passRatePct"],

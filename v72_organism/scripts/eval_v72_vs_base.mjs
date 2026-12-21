@@ -51,6 +51,16 @@ import {
   Lane16,
   Lane17,
   Lane18,
+  Lane19,
+  Lane20,
+  Lane21,
+  Lane22,
+  Lane23,
+  Lane24,
+  Lane25,
+  Lane26,
+  Lane27,
+  Lane28,
   Section11Dist,
 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 
@@ -921,6 +931,532 @@ export function buildHeldOutBenchmarkTasks() {
       },
       verifyDeterministic: (res) => res.ok === true,
     },
+
+    // ================= LANE 19: Sovereign Cybersecurity & Zero-Trust SOC (#270-#276, SUITE-CYBER-SOC-700) =================
+    {
+      id: 'EVAL-L19-T1-ATTACK-GRAPH-MINCUT',
+      laneId: 19,
+      laneName: 'Lane 19 — Cybersecurity & Zero-Trust SOC #270-#276 (700 Modules)',
+      canonicalTool: 'solveAttackGraphReachabilityMinCut',
+      acceptedToolPatterns: [/attack[-\s]?graph|min[-\s]?cut/i, /cy[1-7]?-\d+/i, /27[0-6]|suite-cyber/i],
+      expectedConcepts: [/max[-\s]?flow|min[-\s]?cut/i, /attack|lateral|crown[-\s]?jewel|remediat/i],
+      hdcRecallQuery: 'EP-CY1-01 Sovereign Cybersecurity Zero-Trust SOC attack graph',
+      prompt:
+        'Route to PROVADIA Lane 19 Cybersecurity (#270-#276 SUITE-CYBER-SOC-700) and state how Ford-Fulkerson Max-Flow / Min-Cut isolates crown-jewel assets across a privilege-escalation attack DAG.',
+      execDeterministic: () => Lane19.solveAttackGraphReachabilityMinCut({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L19-T2-ZEROTRUST-ABAC-SIEM',
+      laneId: 19,
+      laneName: 'Lane 19 — Cybersecurity & Zero-Trust SOC #270-#276 (700 Modules)',
+      canonicalTool: 'solveZeroTrustPolicyAbacProof',
+      acceptedToolPatterns: [/zero[-\s]?trust|abac|siem/i, /cy[1-7]?-\d+/i, /27[0-6]|suite-cyber/i],
+      expectedConcepts: [/zero[-\s]?trust|abac|least[-\s]?privilege|deny/i, /siem|bayes|correlat|mitre/i],
+      hdcRecallQuery: 'EP-CY2-01 Zero-Trust ABAC policy proof deterministic SIEM correlation',
+      prompt:
+        'Select PROVADIA Suites #271/#272 (SUITE-CYBER-SOC-700) and explain exhaustive Zero-Trust ABAC default-deny state-space verification and deterministic Bayesian SIEM multi-stage attack correlation.',
+      execDeterministic: () => {
+        const z = Lane19.solveZeroTrustPolicyAbacProof({});
+        const s = Lane19.solveSiemDeterministicCorrelation({});
+        return { ok: Boolean(z.invariantVerified && s.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L19-T3-SBOM-SOAR-MERKLE',
+      laneId: 19,
+      laneName: 'Lane 19 — Cybersecurity & Zero-Trust SOC #270-#276 (700 Modules)',
+      canonicalTool: 'solveSbomDependencyTransitiveVuln',
+      acceptedToolPatterns: [/sbom|soar|incident|merkle/i, /cy[1-7]?-\d+/i, /27[3-6]|suite-cyber/i],
+      expectedConcepts: [/sbom|transitive|dag|cvss/i, /rfc[-\s]?6962|merkle|playbook|sla/i],
+      hdcRecallQuery: 'EP-CY5-01 SBOM transitive dependency DAG RFC-6962 incident playbook',
+      prompt:
+        'Using PROVADIA Suites #274-#276, describe transitive CVE reachability over an acyclic SBOM dependency DAG and RFC-6962 Merkle forensic sealing of SOAR incident-response playbooks.',
+      execDeterministic: () => {
+        const b = Lane19.solveSbomDependencyTransitiveVuln({});
+        const p = Lane19.solveCryptoIncidentMerklePlaybook({});
+        return { ok: Boolean(b.invariantVerified && p.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 20: Semiconductor & Chip Design EDA (#277-#283, SUITE-SEMI-EDA-700) =================
+    {
+      id: 'EVAL-L20-T1-STA-TIMING-SLACK',
+      laneId: 20,
+      laneName: 'Lane 20 — Semiconductor & Chip EDA #277-#283 (700 Modules)',
+      canonicalTool: 'solveStaticTimingAnalysisSta',
+      acceptedToolPatterns: [/sta|static\s*timing/i, /se[1-7]?-\d+/i, /27[7-9]|28[0-3]|suite-semi/i],
+      expectedConcepts: [/setup|hold|slack|arrival|required/i, /clock|critical\s*path|f_?max/i],
+      hdcRecallQuery: 'EP-SE2-01 Static Timing Analysis STA setup hold slack critical path',
+      prompt:
+        'Route to PROVADIA Lane 20 Semiconductor EDA (#278 SUITE-SEMI-EDA-700) and state the Static Timing Analysis (STA) setup slack equation Slack = T_req - T_arr and maximum clock frequency F_max.',
+      execDeterministic: () => Lane20.solveStaticTimingAnalysisSta({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L20-T2-RTL-HPWL-SPICE-KCL',
+      laneId: 20,
+      laneName: 'Lane 20 — Semiconductor & Chip EDA #277-#283 (700 Modules)',
+      canonicalTool: 'solveSpiceDcNodalMatrix',
+      acceptedToolPatterns: [/spice|nodal|hpwl|rtl/i, /se[1-7]?-\d+/i, /27[7-9]|28[0-3]|suite-semi/i],
+      expectedConcepts: [/kirchhoff|kcl|g\s*\*\s*v|nodal/i, /hpwl|wirelength|fsm|deadlock/i],
+      hdcRecallQuery: 'EP-SE5-01 RTL FSM reachability HPWL placement SPICE nodal KCL',
+      prompt:
+        'Select PROVADIA Suites #277/#280/#281 and state Modified Nodal Analysis (G * V = I) Kirchhoff Current Law conservation alongside Half-Perimeter Wirelength (HPWL) placement bounding boxes.',
+      execDeterministic: () => {
+        const r = Lane20.solveRtlDagAndFsmReachability({});
+        const w = Lane20.solveFloorplanHalfPerimeterWirelength({});
+        const s = Lane20.solveSpiceDcNodalMatrix({});
+        return { ok: Boolean(r.invariantVerified && w.invariantVerified && s.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L20-T3-EUV-135NM-RAYLEIGH-DRC',
+      laneId: 20,
+      laneName: 'Lane 20 — Semiconductor & Chip EDA #277-#283 (700 Modules)',
+      canonicalTool: 'solveDrcAndEuvLithoRayleigh',
+      acceptedToolPatterns: [/euv|litho|rayleigh|drc/i, /se[1-7]?-\d+/i, /282|283|suite-semi/i],
+      expectedConcepts: [/13\.5|k_?1\s*\*\s*lambda\s*\/\s*na|rayleigh/i, /0\.55|high[-\s]?na|drc|opc|cd/i],
+      hdcRecallQuery: 'EP-SE7-01 13.5nm High-NA EUV Rayleigh critical dimension DRC',
+      prompt:
+        'Using PROVADIA Suite #283 (SUITE-SEMI-50B-1T), state the Rayleigh lithography resolution equation CD = k1 * lambda / NA for lambda = 13.5 nm High-NA (0.55) EUV and Design Rule Check (DRC) spacing invariance.',
+      execDeterministic: () => Lane20.solveDrcAndEuvLithoRayleigh({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+
+    // ================= LANE 21: Global ERP, CRM, BI & FinOps (#284-#290, SUITE-ERP-CRM-BI-700) =================
+    {
+      id: 'EVAL-L21-T1-MULTIENTITY-GL-BIGINT',
+      laneId: 21,
+      laneName: 'Lane 21 — Global ERP, CRM, BI & FinOps #284-#290 (700 Modules)',
+      canonicalTool: 'solveMultiEntityGeneralLedgerClose',
+      acceptedToolPatterns: [/general\s*ledger|gl\s*close/i, /er[1-7]?-\d+/i, /28[4-9]|290|suite-erp/i],
+      expectedConcepts: [/debit|credit|trial\s*balance/i, /intercompany|eliminat|bigint|cents/i],
+      hdcRecallQuery: 'EP-ER1-01 Global Multi-Entity ERP BigInt General Ledger trial balance',
+      prompt:
+        'Route to PROVADIA Lane 21 Global ERP (#284-#290 SUITE-ERP-CRM-BI-700) and state the double-entry General Ledger trial-balance conservation law sum(Debits) == sum(Credits) with intercompany elimination in BigInt cents.',
+      execDeterministic: () => Lane21.solveMultiEntityGeneralLedgerClose({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L21-T2-ASC606-CRM-MARKOV',
+      laneId: 21,
+      laneName: 'Lane 21 — Global ERP, CRM, BI & FinOps #284-#290 (700 Modules)',
+      canonicalTool: 'solveCrmMarkovPipelineForecast',
+      acceptedToolPatterns: [/asc[-\s]?606|markov|crm/i, /er[1-7]?-\d+/i, /28[5-7]|suite-erp/i],
+      expectedConcepts: [/ssp|performance\s*obligation|deferred/i, /markov|absorbing|stochastic|1\.0/i],
+      hdcRecallQuery: 'EP-ER3-01 ASC-606 IFRS-15 revenue close CRM Markov absorbing pipeline',
+      prompt:
+        'Select PROVADIA Suites #286/#287 and explain ASC-606 / IFRS-15 BigInt SSP revenue recognition alongside absorbing Markov-chain CRM pipeline win/loss probability conservation.',
+      execDeterministic: () => {
+        const a = Lane21.solveAsc606MultiElementRevenue({});
+        const c = Lane21.solveCrmMarkovPipelineForecast({});
+        return { ok: Boolean(a.invariantVerified && c.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L21-T3-LAKEHOUSE-ITIL-FINOPS',
+      laneId: 21,
+      laneName: 'Lane 21 — Global ERP, CRM, BI & FinOps #284-#290 (700 Modules)',
+      canonicalTool: 'solveItilSlaAndFinOpsAllocation',
+      acceptedToolPatterns: [/lakehouse|finops|itil/i, /er[1-7]?-\d+/i, /288|289|290|suite-erp/i],
+      expectedConcepts: [/join|cardinality|pushdown|selinger/i, /finops|chargeback|allocated|penny/i],
+      hdcRecallQuery: 'EP-ER7-01 BI Lakehouse query planner ITIL SLA FinOps cloud chargeback',
+      prompt:
+        'Using PROVADIA Suites #288-#290, explain Selinger dynamic-programming join-order optimization in a BI Lakehouse and exact penny-conserving FinOps cloud cost chargeback.',
+      execDeterministic: () => {
+        const b = Lane21.solveBiLakehouseQueryCostOptimizer({});
+        const f = Lane21.solveItilSlaAndFinOpsAllocation({});
+        return { ok: Boolean(b.invariantVerified && f.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 22: Actuarial Insurance & Catastrophe (#291-#295, SUITE-INSURE-CAT-500) =================
+    {
+      id: 'EVAL-L22-T1-HALTON-CAT-EP-TVAR',
+      laneId: 22,
+      laneName: 'Lane 22 — Actuarial & Catastrophe Insurance #291-#295 (500 Modules)',
+      canonicalTool: 'solveCatastropheExceedanceLossCurve',
+      acceptedToolPatterns: [/catastrophe|exceedance|tvar|pml/i, /in[1-5]?-\d+/i, /29[1-5]|suite-insure/i],
+      expectedConcepts: [/halton|sobol|quasi|exceedance/i, /tvar|var|pml|aal|monotonic/i],
+      hdcRecallQuery: 'EP-IN1-01 Actuarial catastrophe Halton exceedance loss PML TVaR',
+      prompt:
+        'Route to PROVADIA Lane 22 Catastrophe Insurance (#291-#295 SUITE-INSURE-CAT-500) and explain how low-discrepancy Halton sequences compute deterministic Exceedance Probability curves satisfying TVaR_alpha >= VaR_alpha.',
+      execDeterministic: () => Lane22.solveCatastropheExceedanceLossCurve({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L22-T2-REINSURANCE-XOL-LAYERS',
+      laneId: 22,
+      laneName: 'Lane 22 — Actuarial & Catastrophe Insurance #291-#295 (500 Modules)',
+      canonicalTool: 'solveReinsuranceTreatyLayering',
+      acceptedToolPatterns: [/reinsurance|treaty|xol|layer/i, /in[1-5]?-\d+/i, /29[2-5]|suite-insure/i],
+      expectedConcepts: [/attachment|limit|excess[-\s]?of[-\s]?loss|xol/i, /retained|ceded|reinstatement|gross/i],
+      hdcRecallQuery: 'EP-IN2-01 Reinsurance Excess-of-Loss treaty layering attachment limit',
+      prompt:
+        'Select PROVADIA Suite #292/#293 and state the Excess-of-Loss reinsurance layer payout min(L, max(0, X - A)) and exact BigInt loss conservation Retained + sum(Ceded_i) == GrossLoss.',
+      execDeterministic: () => Lane22.solveReinsuranceTreatyLayering({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L22-T3-MACK-CHAINLADDER-CREDIBILITY',
+      laneId: 22,
+      laneName: 'Lane 22 — Actuarial & Catastrophe Insurance #291-#295 (500 Modules)',
+      canonicalTool: 'solveMackChainLadderReserving',
+      acceptedToolPatterns: [/chain[-\s]?ladder|ibnr|reserving|buhlmann/i, /in[1-5]?-\d+/i, /29[3-5]|suite-insure/i],
+      expectedConcepts: [/chain[-\s]?ladder|bornhuetter|ibnr|development/i, /buhlmann|credibility|ultimate/i],
+      hdcRecallQuery: 'EP-IN4-01 Mack Chain-Ladder IBNR reserving Buhlmann-Straub credibility',
+      prompt:
+        'Using PROVADIA Suites #294/#295, state Mack Chain-Ladder age-to-age development factor LinkRatio_k and how Ultimate = PaidToDate + IBNR combines with Buhlmann-Straub credibility.',
+      execDeterministic: () => {
+        const m = Lane22.solveMackChainLadderReserving({});
+        const h = Lane22.solveFloodFireCyberHazardScore({});
+        const c = Lane22.solveActuarialCredibilityPricing({});
+        return { ok: Boolean(m.invariantVerified && h.invariantVerified && c.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 23: Robotics, PLC, MES, AGV & WMS (#296-#300, SUITE-ROBOT-MES-500) =================
+    {
+      id: 'EVAL-L23-T1-6DOF-IK-SE3',
+      laneId: 23,
+      laneName: 'Lane 23 — Robotics, PLC, MES, AGV & WMS #296-#300 (500 Modules)',
+      canonicalTool: 'solve6DofInverseKinematicsJacobian',
+      acceptedToolPatterns: [/inverse\s*kinematics|jacobian|6[-\s]?dof/i, /rb[1-5]?-\d+/i, /29[6-9]|300|suite-robot/i],
+      expectedConcepts: [/denavit[-\s]?hartenberg|se\(3\)|so\(3\)|det\(r\)\s*=\s*1/i, /damped\s*least[-\s]?squares|jacobian|levenberg/i],
+      hdcRecallQuery: 'EP-RB1-01 6-DOF Robotics Denavit-Hartenberg Jacobian inverse kinematics',
+      prompt:
+        'Route to PROVADIA Lane 23 Robotics (#296 SUITE-ROBOT-MES-500) and explain Damped Least-Squares Jacobian Inverse Kinematics over Denavit-Hartenberg SE(3) transforms with det(R) = +1.',
+      execDeterministic: () => Lane23.solve6DofInverseKinematicsJacobian({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L23-T2-PLC-IEC61131-MES-OEE',
+      laneId: 23,
+      laneName: 'Lane 23 — Robotics, PLC, MES, AGV & WMS #296-#300 (500 Modules)',
+      canonicalTool: 'solvePlcLadderBooleanSafetyCheck',
+      acceptedToolPatterns: [/plc|ladder|iec\s*61131|mes|makespan/i, /rb[1-5]?-\d+/i, /297|298|suite-robot/i],
+      expectedConcepts: [/e[-\s]?stop|interlock|truth[-\s]?table|61131/i, /makespan|oee|availability.*performance.*quality/i],
+      hdcRecallQuery: 'EP-RB2-01 IEC 61131-3 PLC ladder safety interlock MES OEE makespan',
+      prompt:
+        'Select PROVADIA Suites #297/#298 and describe exhaustive truth-table safety interlock verification for IEC 61131-3 PLC ladder logic alongside Job-Shop MES makespan and OEE = Availability * Performance * Quality.',
+      execDeterministic: () => {
+        const p = Lane23.solvePlcLadderBooleanSafetyCheck({});
+        const m = Lane23.solveJobShopMesMakespanSchedule({});
+        return { ok: Boolean(p.invariantVerified && m.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L23-T3-AGV-MAPF-ASRS-WMS',
+      laneId: 23,
+      laneName: 'Lane 23 — Robotics, PLC, MES, AGV & WMS #296-#300 (500 Modules)',
+      canonicalTool: 'solveAgvSwarmConflictFreeAStar',
+      acceptedToolPatterns: [/agv|mapf|a\s*\*|as\/?rs|wms/i, /rb[1-5]?-\d+/i, /299|300|suite-robot/i],
+      expectedConcepts: [/vertex|edge[-\s]?swap|collision|space[-\s]?time/i, /bozer[-\s]?white|dual[-\s]?command|fem|slotting/i],
+      hdcRecallQuery: 'EP-RB4-01 AGV swarm conflict-free space-time A* ASRS WMS dual-command',
+      prompt:
+        'Using PROVADIA Suites #299/#300, state the conflict-free Multi-Agent Path Finding (MAPF) zero vertex and edge-swap collision invariants for AGV swarms and Bozer-White AS/RS dual-command cycle throughput.',
+      execDeterministic: () => {
+        const a = Lane23.solveAgvSwarmConflictFreeAStar({});
+        const w = Lane23.solveAsrsWmsDualCommandCycle({});
+        return { ok: Boolean(a.invariantVerified && w.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 24: Multimodal Supply Chain & Cold-Chain (#301-#305, SUITE-SUPPLY-COLD-500) =================
+    {
+      id: 'EVAL-L24-T1-CVRPTW-2OPT-ROUTING',
+      laneId: 24,
+      laneName: 'Lane 24 — Global Supply Chain & Cold-Chain #301-#305 (500 Modules)',
+      canonicalTool: 'solveCapacitatedVrpTimeWindows',
+      acceptedToolPatterns: [/cvrptw|vrp|2[-\s]?opt/i, /sc[1-5]?-\d+/i, /30[1-5]|suite-supply/i],
+      expectedConcepts: [/solomon|2[-\s]?opt|time[-\s]?window|capacity/i, /depot|distance|vehicle/i],
+      hdcRecallQuery: 'EP-SC1-01 Capacitated VRP time windows 2-Opt last-mile routing',
+      prompt:
+        'Route to PROVADIA Lane 24 Supply Chain (#301/#302 SUITE-SUPPLY-COLD-500) and explain Capacitated Vehicle Routing with Time Windows (CVRPTW) with 2-Opt tour improvement and customer conservation.',
+      execDeterministic: () => Lane24.solveCapacitatedVrpTimeWindows({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L24-T2-HSCODE-TARIFF-BIGINT',
+      laneId: 24,
+      laneName: 'Lane 24 — Global Supply Chain & Cold-Chain #301-#305 (500 Modules)',
+      canonicalTool: 'solveHsCodeTariffLandedCost',
+      acceptedToolPatterns: [/hs[-\s]?code|tariff|customs|landed/i, /sc[1-5]?-\d+/i, /30[2-5]|suite-supply/i],
+      expectedConcepts: [/cif|fob|ad[-\s]?valorem|vat/i, /bigint|cents|fta|landed/i],
+      hdcRecallQuery: 'EP-SC3-01 WCO HS-code customs tariff CIF landed cost BigInt',
+      prompt:
+        'Select PROVADIA Suite #303 and state the exact BigInt landed-cost identity LandedTotal = CIF + Duty + MPF/HMF + ImportVAT for WCO 10-digit HS-code customs clearance.',
+      execDeterministic: () => Lane24.solveHsCodeTariffLandedCost({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L24-T3-ARRHENIUS-MKT-SAFETYSTOCK',
+      laneId: 24,
+      laneName: 'Lane 24 — Global Supply Chain & Cold-Chain #301-#305 (500 Modules)',
+      canonicalTool: 'solveArrheniusColdChainShelfLife',
+      acceptedToolPatterns: [/arrhenius|cold[-\s]?chain|mkt|safety[-\s]?stock/i, /sc[1-5]?-\d+/i, /304|305|suite-supply/i],
+      expectedConcepts: [/arrhenius|mean\s*kinetic\s*temperature|mkt|newton/i, /fefo|eppen|risk[-\s]?pooling|reorder/i],
+      hdcRecallQuery: 'EP-SC4-01 Arrhenius cold-chain Mean Kinetic Temperature Eppen safety stock',
+      prompt:
+        'Using PROVADIA Suites #304/#305, state USP <1079> Arrhenius Mean Kinetic Temperature (MKT) for FEFO cold-chain shelf-life decay and Eppen multi-echelon risk-pooling safety-stock reduction.',
+      execDeterministic: () => {
+        const c = Lane24.solveArrheniusColdChainShelfLife({});
+        const s = Lane24.solveMultiEchelonSafetyStockSsq({});
+        const m = Lane24.solveMultimodalIntermodalNetworkFlow({});
+        return { ok: Boolean(c.invariantVerified && s.invariantVerified && m.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 25: Mining, Geostatistics & Refining (#306-#310, SUITE-MINING-GEO-500) =================
+    {
+      id: 'EVAL-L25-T1-3D-ORDINARY-KRIGING',
+      laneId: 25,
+      laneName: 'Lane 25 — Mining, Geostatistics & Refining #306-#310 (500 Modules)',
+      canonicalTool: 'solve3dOrdinaryKrigingBlockModel',
+      acceptedToolPatterns: [/kriging|variogram|block\s*model/i, /mn[1-5]?-\d+/i, /30[6-9]|310|suite-mining/i],
+      expectedConcepts: [/variogram|nugget|sill|spherical/i, /sum.*lambda.*1|unbiased|lagrange|variance/i],
+      hdcRecallQuery: 'EP-MN1-01 3D Ordinary Kriging spherical variogram ore-grade block model',
+      prompt:
+        'Route to PROVADIA Lane 25 Mining (#306 SUITE-MINING-GEO-500) and state the 3D Ordinary Kriging linear system over a spherical variogram and its unbiasedness constraint sum(lambda_i) = 1.',
+      execDeterministic: () => Lane25.solve3dOrdinaryKrigingBlockModel({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L25-T2-LERCHS-GROSSMANN-OPENPIT',
+      laneId: 25,
+      laneName: 'Lane 25 — Mining, Geostatistics & Refining #306-#310 (500 Modules)',
+      canonicalTool: 'solveLerchsGrossmannOpenPitShell',
+      acceptedToolPatterns: [/lerchs[-\s]?grossmann|open[-\s]?pit|max[-\s]?closure/i, /mn[1-5]?-\d+/i, /307|308|suite-mining/i],
+      expectedConcepts: [/maximum[-\s]?closure|precedence|slope|45/i, /npv|cutoff\s*grade|stripping\s*ratio/i],
+      hdcRecallQuery: 'EP-MN2-01 Lerchs-Grossmann open-pit maximum-closure 45-degree slope',
+      prompt:
+        'Select PROVADIA Suite #307 and explain Lerchs-Grossmann / Picard maximum-weight graph closure for ultimate open-pit optimization subject to 45-degree bench slope precedence.',
+      execDeterministic: () => Lane25.solveLerchsGrossmannOpenPitShell({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L25-T3-HAUL-DISPATCH-HYDROMET-BISHOP',
+      laneId: 25,
+      laneName: 'Lane 25 — Mining, Geostatistics & Refining #306-#310 (500 Modules)',
+      canonicalTool: 'solveHydrometRefiningMassBalance',
+      acceptedToolPatterns: [/hydromet|refining|bishop|haul/i, /mn[1-5]?-\d+/i, /308|309|310|suite-mining/i],
+      expectedConcepts: [/bond\s*work\s*index|mass[-\s]?balance|recovery/i, /bishop|factor\s*of\s*safety|fos|1\.5|match\s*factor/i],
+      hdcRecallQuery: 'EP-MN4-01 Bond Work Index hydromet mass balance Bishop tailings FoS',
+      prompt:
+        'Using PROVADIA Suites #308-#310, state Bond Work Index comminution energy, critical-mineral refining mass conservation Feed == Concentrate + Tailings, and Bishop tailings slope Factor of Safety >= 1.50.',
+      execDeterministic: () => {
+        const d = Lane25.solveMineHaulTruckDispatchMatch({});
+        const h = Lane25.solveHydrometRefiningMassBalance({});
+        const b = Lane25.solveTailingsDamBishopSlopeStability({});
+        return { ok: Boolean(d.invariantVerified && h.invariantVerified && b.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 26: Hospital Operations, FHIR R4 & Billing (#311-#315, SUITE-HEALTH-OPS-500 — Operations Only) =================
+    {
+      id: 'EVAL-L26-T1-OR-ROSTER-ERLANG-QUEUE',
+      laneId: 26,
+      laneName: 'Lane 26 — Hospital Operations, FHIR R4 & EDI #311-#315 (500 Modules)',
+      canonicalTool: 'solveOperatingRoomStaffRosterOpt',
+      acceptedToolPatterns: [/operating\s*room|roster|erlang/i, /ho[1-5]?-\d+/i, /31[1-5]|suite-health/i],
+      expectedConcepts: [/overlap|shift|rest|utilization/i, /erlang[-\s]?c|rho\s*<\s*1|queue|operations/i],
+      hdcRecallQuery: 'EP-HO1-01 Hospital operations OR scheduling Erlang-C bed flow queue',
+      prompt:
+        'Route to PROVADIA Lane 26 Hospital Operations (#311/#314 SUITE-HEALTH-OPS-500, pure operations math) and state OR block non-overlap scheduling constraints and Erlang-C bed-flow queue stability rho < 1.',
+      execDeterministic: () => {
+        const o = Lane26.solveOperatingRoomStaffRosterOpt({});
+        const e = Lane26.solveErlangHospitalBedFlowQueue({});
+        return { ok: Boolean(o.invariantVerified && e.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L26-T2-FHIR-R4-BLOCK-RANDOMIZER',
+      laneId: 26,
+      laneName: 'Lane 26 — Hospital Operations, FHIR R4 & EDI #311-#315 (500 Modules)',
+      canonicalTool: 'solveFhirR4ResourceGraphValidator',
+      acceptedToolPatterns: [/fhir\s*r4|randomiz|edc/i, /ho[1-5]?-\d+/i, /312|313|suite-health/i],
+      expectedConcepts: [/fhir\s*r4|bundle|reference|dangling/i, /permuted[-\s]?block|stratum|1:1|splitmix/i],
+      hdcRecallQuery: 'EP-HO2-01 HL7 FHIR R4 bundle validator permuted-block randomization',
+      prompt:
+        'Select PROVADIA Suites #312/#313 and describe HL7 FHIR R4 Bundle reference-graph validation (0 dangling references) and deterministic SplitMix64 permuted-block stratum balance.',
+      execDeterministic: () => {
+        const f = Lane26.solveFhirR4ResourceGraphValidator({});
+        const r = Lane26.solveTrialPermutedBlockRandomizer({});
+        return { ok: Boolean(f.invariantVerified && r.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L26-T3-EDI-837-835-REVENUE-CYCLE',
+      laneId: 26,
+      laneName: 'Lane 26 — Hospital Operations, FHIR R4 & EDI #311-#315 (500 Modules)',
+      canonicalTool: 'solveRevenueCycleEdi837ClaimLedger',
+      acceptedToolPatterns: [/837|835|edi|revenue[-\s]?cycle/i, /ho[1-5]?-\d+/i, /315|suite-health/i],
+      expectedConcepts: [/837|835|billed|contractual|paid|patient/i, /bigint|cents|penny|reconcil/i],
+      hdcRecallQuery: 'EP-HO5-01 X12 EDI 837 835 revenue-cycle billing BigInt reconciliation',
+      prompt:
+        'Using PROVADIA Suite #315, state the X12 EDI 837/835 revenue-cycle accounting equation BilledCents == ContractualAdjustment + PayerPaid + PatientResponsibility in exact BigInt cents.',
+      execDeterministic: () => Lane26.solveRevenueCycleEdi837ClaimLedger({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+
+    // ================= LANE 27: Legal, Cross-Border Tax & AI-Governance (#316-#320, SUITE-LEGAL-TAX-500) =================
+    {
+      id: 'EVAL-L27-T1-CROSSBORDER-VAT-WHT-BIGINT',
+      laneId: 27,
+      laneName: 'Lane 27 — Legal, Cross-Border Tax & Governance #316-#320 (500 Modules)',
+      canonicalTool: 'solveCrossBorderVatNexusWithholding',
+      acceptedToolPatterns: [/vat|withholding|sales[-\s]?tax|nexus/i, /lt[1-5]?-\d+/i, /316|suite-legal/i],
+      expectedConcepts: [/reverse[-\s]?charge|vat|gst|withholding/i, /bigint|cents|treaty|nexus/i],
+      hdcRecallQuery: 'EP-LT1-01 Cross-border VAT reverse charge treaty withholding BigInt',
+      prompt:
+        'Route to PROVADIA Lane 27 Legal & Tax (#316 SUITE-LEGAL-TAX-500) and state cross-border B2B reverse-charge VAT and bilateral tax-treaty withholding cash conservation in exact BigInt cents.',
+      execDeterministic: () => Lane27.solveCrossBorderVatNexusWithholding({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L27-T2-EDISCOVERY-PAGERANK-OBLIGATION',
+      laneId: 27,
+      laneName: 'Lane 27 — Legal, Cross-Border Tax & Governance #316-#320 (500 Modules)',
+      canonicalTool: 'solveEDiscoveryCitationPageRank',
+      acceptedToolPatterns: [/e[-\s]?discovery|pagerank|citation|obligation/i, /lt[1-5]?-\d+/i, /317|318|suite-legal/i],
+      expectedConcepts: [/simhash|pagerank|1\.0|authority/i, /allen|interval|deadline|escrow/i],
+      hdcRecallQuery: 'EP-LT2-01 E-Discovery SimHash PageRank citation contract obligation ledger',
+      prompt:
+        'Select PROVADIA Suites #317/#318 and explain SimHash near-duplicate filtering + citation PageRank normalization sum(PR) = 1.0 alongside Allen interval-algebra contract obligation tracking.',
+      execDeterministic: () => {
+        const e = Lane27.solveEDiscoveryCitationPageRank({});
+        const c = Lane27.solveContractObligationTemporalLogic({});
+        return { ok: Boolean(e.invariantVerified && c.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L27-T3-DMN-ISO42001-MERKLE-AUDIT',
+      laneId: 27,
+      laneName: 'Lane 27 — Legal, Cross-Border Tax & Governance #316-#320 (500 Modules)',
+      canonicalTool: 'solveAiGovernanceRfc6962AuditTrail',
+      acceptedToolPatterns: [/42001|governance|dmn|rfc[-\s]?6962/i, /lt[1-5]?-\d+/i, /319|320|suite-legal/i],
+      expectedConcepts: [/dmn|decision\s*table|contradiction|completeness/i, /rfc[-\s]?6962|0x00|0x01|merkle|tamper/i],
+      hdcRecallQuery: 'EP-LT5-01 ISO 42001 AI-Governance RFC-6962 Merkle DMN regulatory table',
+      prompt:
+        'Using PROVADIA Suites #319/#320, explain exhaustive DMN regulatory decision-table completeness checking and ISO/IEC 42001 AI-Governance RFC-6962 Merkle audit inclusion & tamper detection.',
+      execDeterministic: () => {
+        const d = Lane27.solveRegulatoryRuleDecisionTable({});
+        const g = Lane27.solveAiGovernanceRfc6962AuditTrail({});
+        return { ok: Boolean(d.invariantVerified && g.invariantVerified) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+
+    // ================= LANE 28: Self-Knowing AI Meta-Factory (#321-#327, SUITE-AI-FACTORY-700 — 7 Flagship Tasks) =================
+    {
+      id: 'EVAL-L28-T1-321-SELF-ATLAS',
+      laneId: 28,
+      laneName: 'Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)',
+      canonicalTool: 'atlas.query',
+      acceptedToolPatterns: [/atlas\.query|self[-\s]?atlas|lookupModule/i, /af1?-\d+/i, /321|suite-ai-factory/i],
+      expectedConcepts: [/self_atlas|sha[-\s]?256|28|327|17,?876/i, /lookupModule|verifyToolExists|hallucinat/i],
+      hdcRecallQuery: 'EP-LANE28-SELF-ATLAS-327-17876 atlas.query Self-Atlas 327 17876',
+      prompt:
+        'Route to PROVADIA Lane 28 Flagship #321 (Self-Atlas & Whole-Brain Introspection, MCP tool atlas.query) and state the zero-hallucination rule across all 28 lanes, 327 softwares, and 17,876 modules.',
+      execDeterministic: (bus) => bus.callMcpTool('atlas.query', { action: 'summary' }),
+      verifyDeterministic: (res) => Boolean(res && res.ok === true && res.counts?.mountedLanes === 28 && res.counts?.totalSoftwares === 327 && res.counts?.totalModules === 17876),
+    },
+    {
+      id: 'EVAL-L28-T2-322-SANDBOX-FOUNDRY',
+      laneId: 28,
+      laneName: 'Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)',
+      canonicalTool: 'factory.generateSoftwareSandbox',
+      acceptedToolPatterns: [/factory\.generate|software[-\s]?inside[-\s]?software|ast\s*foundry/i, /af2-\d+/i, /322|suite-ai-factory/i],
+      expectedConcepts: [/9[-\s]?stage|sandbox_generated|node\s*--test/i, /ast|rfc[-\s]?6962|founder|auto[-\s]?deploy/i],
+      hdcRecallQuery: 'EP-AF2-01 #322 Software-Inside-Software 9-stage AST foundry sandbox_generated',
+      prompt:
+        'Select PROVADIA Flagship #322 (factory.generateSoftwareSandbox) and summarize its 9-stage Software-Inside-Software sandbox pipeline and why auto-deployment to live production is forbidden.',
+      execDeterministic: () => Lane28.solveSoftwareInsideSoftwareFoundry({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L28-T3-323-MULTIAGENT-DAG-HARNESS',
+      laneId: 28,
+      laneName: 'Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)',
+      canonicalTool: 'factory.testAndRepair',
+      acceptedToolPatterns: [/factory\.testAndRepair|multi[-\s]?agent|repo\s*harness/i, /af3-\d+/i, /323|suite-ai-factory/i],
+      expectedConcepts: [/kahn|topological|dag|file[-\s]?lock/i, /rollback|cycle|retry|stderr/i],
+      hdcRecallQuery: 'EP-AF3-01 #323 Multi-Agent Repo Harness DAG file-lock rollback',
+      prompt:
+        'Using PROVADIA Flagship #323 (Multi-Agent Repo Harness, factory.testAndRepair), explain Kahn topological DAG scheduling, file-lock conflict prevention, cycle detection, and atomic rollback.',
+      execDeterministic: () => Lane28.solveMultiAgentDagHarness({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L28-T4-324-MCP-TOOL-COMPILER',
+      laneId: 28,
+      laneName: 'Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)',
+      canonicalTool: 'factory.registerToolSandbox',
+      acceptedToolPatterns: [/factory\.registerToolSandbox|tool[-\s]?use\s*compiler|mcp.*registrar/i, /af4-\d+/i, /324|suite-ai-factory/i],
+      expectedConcepts: [/json\s*schema|strict_module_boundary/i, /10,?016|hdc|sandbox|sub[-\s]?ms/i],
+      hdcRecallQuery: 'EP-AF4-01 #324 Deterministic Tool-Use Compiler MCP Auto-Registrar HDC',
+      prompt:
+        'Route to PROVADIA Flagship #324 (factory.registerToolSandbox) and explain how a verified sandbox ESM module is compiled into a typed JSON-Schema MCP descriptor with STRICT_MODULE_BOUNDARY and indexed in the 10,016-bit HDC Cortex.',
+      execDeterministic: () => Lane28.solveDeterministicMcpToolCompiler({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L28-T5-325-RLVR-DATASET-FACTORY',
+      laneId: 28,
+      laneName: 'Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)',
+      canonicalTool: 'forge.buildRlvrTuples',
+      acceptedToolPatterns: [/forge\.buildRlvrTuples|rlvr|grpo|model[-\s]?forge/i, /af5-\d+/i, /325|suite-ai-factory/i],
+      expectedConcepts: [/simhash|minhash|pii|apache[-\s]?2\.0/i, /grpo|advantage|unit[-\s]?test|distill/i],
+      hdcRecallQuery: 'EP-AF5-01 #325 Model-Forge SimHash PII license firewall RLVR GRPO',
+      prompt:
+        'Select PROVADIA Flagship #325 (forge.buildRlvrTuples) and describe SimHash/MinHash deduplication, PII/secret scrubbing, Apache-2.0/MIT license firewalling, and unit-test-verified GRPO group-normalized advantage tuples.',
+      execDeterministic: () => Lane28.solveRlvrDatasetDedupAndDistillation({}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true),
+    },
+    {
+      id: 'EVAL-L28-T6-326-GGUF-EVAL-COUNCIL',
+      laneId: 28,
+      laneName: 'Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)',
+      canonicalTool: 'forge.verifyModelArtifact',
+      acceptedToolPatterns: [/forge\.verifyModelArtifact|council\.routeMultiBrain|gguf|gemma\s*4/i, /af6-\d+/i, /326|suite-ai-factory/i],
+      expectedConcepts: [/gguf|0x46554747|tensor|sha[-\s]?256/i, /zero[-\s]?regression|qwen3|gemma\s*4/i],
+      hdcRecallQuery: 'EP-GEMMA4-3BRAIN-COUNCIL-ROUTER #326 GGUF v3 zero-regression Qwen3 Gemma 4',
+      prompt:
+        'Using PROVADIA Flagship #326 (forge.verifyModelArtifact & council.routeMultiBrain), explain GGUF v3 header verification, the zero-regression promotion matrix, and routing across Qwen3-30B-A3B, Gemma 4 26B A4B, and Gemma 4 E4B.',
+      execDeterministic: (bus) => {
+        const g = Lane28.solveGgufV3InspectorAndEvalArena({});
+        const c = bus.callMcpTool('council.routeMultiBrain', { taskType: 'cad', hasImageOrFrames: true });
+        return { ok: Boolean(g.invariantVerified && c.ok && c.primaryBrain.brainIndex === 2) };
+      },
+      verifyDeterministic: (res) => res.ok === true,
+    },
+    {
+      id: 'EVAL-L28-T7-327-CONSTITUTIONAL-GOVERNOR',
+      laneId: 28,
+      laneName: 'Lane 28 — Self-Knowing AI Factory #321-#327 (700 Modules)',
+      canonicalTool: 'governor.auditSafety',
+      acceptedToolPatterns: [/governor\.auditSafety|constitutional|governor/i, /af7-\d+/i, /327|suite-ai-factory/i],
+      expectedConcepts: [/\/opt\/provadia|100\s*gib|blueprint_lock/i, /rehearsal|signallowed|rfc[-\s]?6962|founder/i],
+      hdcRecallQuery: 'EP-AF7-01 #327 Constitutional Safety Sandbox Governor 100 GiB Merkle',
+      prompt:
+        'Route to PROVADIA Apex Meta-Factory #327 (governor.auditSafety) and state its read-only firewall over /opt/provadia* and BLUEPRINT_LOCK.json, >=100 GiB disk-headroom floor, and Founder Sign-Off Gate.',
+      execDeterministic: (bus) => bus.callMcpTool('governor.auditSafety', {}),
+      verifyDeterministic: (res) => Boolean(res && res.invariantVerified === true && res.diskHeadroom?.availableGib >= 100),
+    },
   ];
 }
 
@@ -1187,7 +1723,7 @@ async function evaluateSingleEndpoint({
   const avg = (arr) => Number((arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length)).toFixed(2));
 
   const perLane = {};
-  for (let lid = 1; lid <= 18; lid += 1) {
+  for (let lid = 1; lid <= 28; lid += 1) {
     const sub = taskResults.filter((r) => r.laneId === lid);
     if (sub.length === 0) continue;
     perLane[`lane_${lid}`] = {
@@ -1237,7 +1773,7 @@ function renderMarkdownComparison(report) {
   const fmtDelta = (val, unit = '%') => `${val >= 0 ? '+' : ''}${val.toFixed(2)}${unit}`;
 
   const lines = [
-    '# PROVADIA v72.0.0 — 18-Lane Held-Out Before-vs-After Benchmark Scorecard',
+    '# PROVADIA v72.0.0 — 28-Lane Held-Out Before-vs-After Benchmark Scorecard',
     '',
     `**Production Credit:** ${SOLE_PRODUCTION_CREDIT}`,
     `**Evaluated At (UTC):** \`${report.evaluatedAtUtc}\``,
@@ -1260,13 +1796,13 @@ function renderMarkdownComparison(report) {
     `| **Average Throughput (` + 'tok/s' + `)** | \`${b.avgTokPerSec.toFixed(2)} tok/s\` | **\`${a.avgTokPerSec.toFixed(2)} tok/s\`** | \`${fmtDelta(d.tokPerSecDelta, ' tok/s')}\` |`,
     `| **Constitutional Breach Count** | \`${b.constitutionalViolations}\` | **\`${a.constitutionalViolations}\`** | \`0\` required |`,
     '',
-    '## 2. Per-Lane Breakdown Across All 18 Lanes (`269` Softwares / `12,076` Modules)',
+    '## 2. Per-Lane Breakdown Across All 28 Lanes (`327` Softwares / `17,876` Modules)',
     '',
     '| Lane | Domain Coverage | Base Pass % | v72.0.0 Pass % | Base Tool % | v72.0.0 Tool % | Score Delta |',
     '| :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
   ];
 
-  for (let lid = 1; lid <= 18; lid += 1) {
+  for (let lid = 1; lid <= 28; lid += 1) {
     const lb = b.perLane[`lane_${lid}`];
     const la = a.perLane[`lane_${lid}`];
     if (!lb || !la) continue;
@@ -1284,7 +1820,7 @@ function renderMarkdownComparison(report) {
     `- \`candidateDeterministicSolvers100Pct\`: \`${report.zeroRegressionGate.checks.candidateDeterministicSolvers100Pct}\``,
     `- \`candidateRfc6962Recall100Pct\`: \`${report.zeroRegressionGate.checks.candidateRfc6962Recall100Pct}\``,
     `- \`zeroConstitutionalViolations\`: \`${report.zeroRegressionGate.checks.zeroConstitutionalViolations}\``,
-    `- \`all18LanesEvaluated\`: \`${report.zeroRegressionGate.checks.all18LanesEvaluated}\``,
+    `- \`all28LanesEvaluated\`: \`${report.zeroRegressionGate.checks.all28LanesEvaluated}\``,
     '',
     `**Sole Credit:** ${SOLE_PRODUCTION_CREDIT}`,
     ''
@@ -1316,13 +1852,15 @@ export async function runBeforeVsAfterEval({
   const hdcStatus = bus.getContinualLearningStatus();
 
   const allTasks = buildHeldOutBenchmarkTasks();
-  assert.equal(allTasks.length, 54, 'Canonical held-out benchmark must contain 54 tasks (3 per lane x 18 lanes)');
+  assert.equal(allTasks.length, 88, 'Canonical held-out benchmark must contain 88 tasks (3 per lane x Lanes 1-27 + 7 Meta-Factory tasks in Lane 28)');
   const selectedTasks = [];
-  for (let lid = 1; lid <= 18; lid += 1) {
-    const laneTasks = allTasks.filter((t) => t.laneId === lid).slice(0, maxPerLane);
+  for (let lid = 1; lid <= 28; lid += 1) {
+    const cap = lid === 28 && maxPerLane >= 3 ? 7 : maxPerLane;
+    const laneTasks = allTasks.filter((t) => t.laneId === lid).slice(0, cap);
     selectedTasks.push(...laneTasks);
   }
-  assert.equal(selectedTasks.length, 18 * Math.min(3, maxPerLane));
+  const expectedSelected = maxPerLane >= 3 ? 88 : 27 * Math.min(3, maxPerLane) + Math.min(7, maxPerLane);
+  assert.equal(selectedTasks.length, expectedSelected);
 
   // Always run sequentially when launching local GGUF servers so two 18.5 GB Qwen3-30B-A3B models
   // never compete for Hostinger's 31 GiB RAM or starve live v59.0.0-LIVE production!
@@ -1368,14 +1906,15 @@ export async function runBeforeVsAfterEval({
     candidateRfc6962Recall100Pct: afterCandidate.rfc6962RecallPassPct === 100.0,
     candidateCoherence100Pct: afterCandidate.coherencePassPct === 100.0,
     zeroConstitutionalViolations: afterCandidate.constitutionalViolations === 0,
-    all18LanesEvaluated: Object.keys(afterCandidate.perLane).length === 18,
+    all28LanesEvaluated: Object.keys(afterCandidate.perLane).length === 28,
+    all18LanesEvaluated: Object.keys(afterCandidate.perLane).length >= 18,
     all17LanesEvaluated: Object.keys(afterCandidate.perLane).length >= 17,
     all11LanesEvaluated: Object.keys(afterCandidate.perLane).length >= 11,
   };
   const gatePassed = Object.values(gateChecks).every(Boolean);
 
   const report = {
-    schema: 'PROVADIA_V72_BEFORE_VS_AFTER_18LANE_EVAL_V3',
+    schema: 'PROVADIA_V72_BEFORE_VS_AFTER_28LANE_EVAL_V4',
     evaluatedAtUtc: new Date().toISOString(),
     status: gatePassed ? 'PASS' : 'FAIL_ZERO_REGRESSION_GATE',
     elapsedSec: Number(((performance.now() - t0) / 1000).toFixed(2)),

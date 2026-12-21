@@ -216,6 +216,186 @@ const FAMILY_SPECS = {
     params: [],
     defaults: { a: 1, b: 1, c: 1, d: 1 },
   },
+  CYBER: {
+    laneImportPath: '../lanes/lane19_cyber_soc_700/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane19_cyber_soc_700/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-CYBER-SOC-700 Catalog',
+    defaultFrame: 104,
+    sectionLabel: 'Lane 19 · Sovereign Cybersecurity, Zero-Trust SOC, Attack-Graph, SIEM & SBOM MEGA OS',
+    solverTitle: 'Live Zero-Trust Policy Lattice, Attack-Graph Min-Cut, Deterministic SIEM Correlation, SBOM DAG & Incident-Response Solvers',
+    primaryBtnLabel: 'Run Zero-Trust SOC + Attack-Graph Min-Cut + SIEM Correlation',
+    secondaryBtnLabel: 'Run SBOM Dependency Graph + Cryptographic Policy Proofs + Playbook',
+    params: [
+      ['param-a', 'Attack-Graph Node Count', '64'],
+      ['param-b', 'SIEM Telemetry Window (min)', '15'],
+      ['param-c', 'SBOM Transitive Depth', '8'],
+      ['param-d', 'Zero-Trust Quorum Threshold', '3'],
+    ],
+    defaults: { a: 64, b: 15, c: 8, d: 3 },
+  },
+  SEMI_EDA: {
+    laneImportPath: '../lanes/lane20_semi_eda_700/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane20_semi_eda_700/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-SEMI-EDA-700 Catalog',
+    defaultFrame: 112,
+    sectionLabel: 'Lane 20 · Semiconductor & Chip Design (EDA), RTL, STA, Placement, SPICE, DRC & EUV MEGA OS',
+    solverTitle: 'Live RTL Graph Check, Static Timing Analysis (STA), Floorplan/HPWL Placement, SPICE MNA, DRC & 13.5nm EUV Lithography Solvers',
+    primaryBtnLabel: 'Run RTL Graph + Static Timing Analysis (STA) + HPWL Placement',
+    secondaryBtnLabel: 'Run SPICE Nodal MNA + DRC Geometry + 13.5nm EUV Rayleigh Mask',
+    params: [
+      ['param-a', 'Clock Frequency Target (MHz)', '3200'],
+      ['param-b', 'EUV Wavelength lambda (nm)', '13.5'],
+      ['param-c', 'High-NA Numerical Aperture', '0.55'],
+      ['param-d', 'Macro Cell Count', '16'],
+    ],
+    defaults: { a: 3200, b: 13.5, c: 0.55, d: 16 },
+  },
+  ERP_BI: {
+    laneImportPath: '../lanes/lane21_erp_crm_bi_700/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane21_erp_crm_bi_700/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-ERP-CRM-BI-700 Catalog',
+    defaultFrame: 118,
+    sectionLabel: 'Lane 21 · Global Multi-Entity ERP, General Ledger, ASC-606/IFRS, CRM, BI Lakehouse, ITIL & FinOps MEGA OS',
+    solverTitle: 'Live BigInt Double-Entry General Ledger, ASC-606/IFRS Close, CRM Markov Pipeline, BI Query Cost, ITIL & FinOps Chargeback Solvers',
+    primaryBtnLabel: 'Run Multi-Entity BigInt GL Trial Balance + ASC-606/IFRS Close',
+    secondaryBtnLabel: 'Run CRM Pipeline + BI Lakehouse Optimizer + ITIL + FinOps Chargeback',
+    params: [
+      ['param-a', 'Contract Value (USD)', '1250000'],
+      ['param-b', 'Consolidation Entities', '6'],
+      ['param-c', 'Lakehouse Join Relations', '8'],
+      ['param-d', 'Monthly Cloud Spend (USD)', '420000'],
+    ],
+    defaults: { a: 1250000, b: 6, c: 8, d: 420000 },
+  },
+  INSURE_CAT: {
+    laneImportPath: '../lanes/lane22_insure_cat_500/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane22_insure_cat_500/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-INSURE-CAT-500 Catalog',
+    defaultFrame: 124,
+    sectionLabel: 'Lane 22 · Actuarial Insurance, Quasi-Monte-Carlo Catastrophe EP Curves, Reinsurance & Reserving MEGA OS',
+    solverTitle: 'Live Deterministic Halton/Sobol Catastrophe Loss EP/TVaR, Reinsurance XoL Treaty Layering, Chain-Ladder/BF IBNR & Peril Solvers',
+    primaryBtnLabel: 'Run Quasi-MC Catastrophe EP/PML/TVaR + Reinsurance Treaty Layering',
+    secondaryBtnLabel: 'Run Chain-Ladder/BF Claims Reserving + Flood/Fire/Cyber Risk Score',
+    params: [
+      ['param-a', 'Quasi-MC Halton Scenarios', '256'],
+      ['param-b', 'Treaty Attachment Point (USD)', '10000000'],
+      ['param-c', 'Treaty Layer Limit (USD)', '50000000'],
+      ['param-d', 'Return Period Target (Years)', '250'],
+    ],
+    defaults: { a: 256, b: 10000000, c: 50000000, d: 250 },
+  },
+  ROBOT_MES: {
+    laneImportPath: '../lanes/lane23_robot_mes_500/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane23_robot_mes_500/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-ROBOT-MES-500 Catalog',
+    defaultFrame: 130,
+    sectionLabel: 'Lane 23 · 6-DOF Robotics Inverse Kinematics, PLC IEC 61131-3 Ladder, Factory MES, AGV & WMS MEGA OS',
+    solverTitle: 'Live Denavit-Hartenberg 6-DOF IK/FK, PLC Ladder Safety Interlock Verifier, Job-Shop MES OEE, Conflict-Free AGV & WMS Solvers',
+    primaryBtnLabel: 'Run 6-DOF Robotics IK/FK + PLC Ladder Safety Interlock Check',
+    secondaryBtnLabel: 'Run Factory MES Job-Shop Schedule + AGV Swarm MAPF + WMS Slotting',
+    params: [
+      ['param-a', 'Target End-Effector X (mm)', '420'],
+      ['param-b', 'Target End-Effector Y (mm)', '180'],
+      ['param-c', 'Target End-Effector Z (mm)', '310'],
+      ['param-d', 'Active AGV Fleet Count', '8'],
+    ],
+    defaults: { a: 420, b: 180, c: 310, d: 8 },
+  },
+  SUPPLY_COLD: {
+    laneImportPath: '../lanes/lane24_supply_cold_500/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane24_supply_cold_500/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-SUPPLY-COLD-500 Catalog',
+    defaultFrame: 136,
+    sectionLabel: 'Lane 24 · Global Multimodal Supply Chain, CVRPTW Routing, HS-Code Customs Tariff, Cold-Chain & Safety-Stock MEGA OS',
+    solverTitle: 'Live Multimodal Route Optimizer, Time-Window VRP, BigInt HS-Code Customs Duty, Arrhenius/Newton Cold-Chain & (s,Q) Safety-Stock Solvers',
+    primaryBtnLabel: 'Run Multimodal Supply Chain + Last-Mile CVRPTW + BigInt Customs Tariff',
+    secondaryBtnLabel: 'Run Cold-Chain Thermal Decay MKT + Multi-Echelon Safety-Stock',
+    params: [
+      ['param-a', 'Delivery Stops Count', '16'],
+      ['param-b', 'Reefer Core Temp T0 (°C)', '4.0'],
+      ['param-c', 'Ambient Excursion Temp (°C)', '28.0'],
+      ['param-d', 'Lead Time (Days)', '14'],
+    ],
+    defaults: { a: 16, b: 4.0, c: 28.0, d: 14 },
+  },
+  MINING_GEO: {
+    laneImportPath: '../lanes/lane25_mining_geo_500/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane25_mining_geo_500/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-MINING-GEO-500 Catalog',
+    defaultFrame: 142,
+    sectionLabel: 'Lane 25 · 3D Ordinary Kriging Block Models, Lerchs-Grossmann Open-Pit, Fleet Dispatch & Refining Mass-Balance MEGA OS',
+    solverTitle: 'Live 3D Variogram & Ordinary Kriging, Lerchs-Grossmann Max-Closure Open-Pit Shell, Haulage Dispatch & Hydromet Mass-Balance Solvers',
+    primaryBtnLabel: 'Run 3D Kriging Ore-Grade Block Model + Lerchs-Grossmann Open-Pit',
+    secondaryBtnLabel: 'Run Haul-Truck Fleet Dispatch + Critical-Mineral Refining Mass Balance',
+    params: [
+      ['param-a', 'Cutoff Ore Grade (g/t)', '1.45'],
+      ['param-b', 'Variogram Range a (m)', '85'],
+      ['param-c', 'Active Haul Trucks', '24'],
+      ['param-d', 'Leach Recovery Target (%)', '92'],
+    ],
+    defaults: { a: 1.45, b: 85, c: 24, d: 92 },
+  },
+  HEALTH_OPS: {
+    laneImportPath: '../lanes/lane26_health_ops_500/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane26_health_ops_500/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-HEALTH-OPS-500 Catalog',
+    defaultFrame: 116,
+    sectionLabel: 'Lane 26 · Hospital Operations Scheduling, FHIR R4 Interoperability, EDC Randomization & Revenue-Cycle Billing (Operations Math Only)',
+    solverTitle: 'Live Hospital OR/Roster Scheduling, HL7 FHIR R4 Schema Validator, Deterministic Block Randomization & BigInt EDI 837/835 Billing Solvers',
+    primaryBtnLabel: 'Run Hospital OR/Shift Roster + HL7 FHIR R4 Bundle Validator',
+    secondaryBtnLabel: 'Run Deterministic Stratum Balance + BigInt Revenue-Cycle Reconciliation',
+    params: [
+      ['param-a', 'Operating Rooms Scheduled', '12'],
+      ['param-b', 'Staff Roster Count', '40'],
+      ['param-c', 'Enrollment Block Capacity', '120'],
+      ['param-d', 'Claim Batch Lines', '96'],
+    ],
+    defaults: { a: 12, b: 40, c: 120, d: 96 },
+  },
+  LEGAL_TAX: {
+    laneImportPath: '../lanes/lane27_legal_tax_500/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane27_legal_tax_500/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-LEGAL-TAX-500 Catalog',
+    defaultFrame: 122,
+    sectionLabel: 'Lane 27 · Cross-Border VAT/GST Rule Engine, E-Discovery Citation Graph, Contract Obligation Ledger & AI-Governance Audit MEGA OS',
+    solverTitle: 'Live BigInt Cross-Border VAT/Withholding Engine, E-Discovery SimHash/Citation PageRank, Obligation State-Machine & RFC-6962 Governance Solvers',
+    primaryBtnLabel: 'Run BigInt Cross-Border VAT/Sales-Tax + E-Discovery Citation Graph',
+    secondaryBtnLabel: 'Run Contract Obligation Deadline Ledger + Regulatory Merkle Proof Trail',
+    params: [
+      ['param-a', 'VAT/GST Rate (bps)', '2000'],
+      ['param-b', 'Invoice Net Amount (USD)', '125000'],
+      ['param-c', 'Corpus Document Nodes', '24'],
+      ['param-d', 'Contract Milestones', '16'],
+    ],
+    defaults: { a: 2000, b: 125000, c: 24, d: 16 },
+  },
+  AI_FACTORY: {
+    laneImportPath: '../lanes/lane28_ai_factory_700/index.mjs',
+    laneFsPath: 'v72_organism/lanes/lane28_ai_factory_700/index.mjs',
+    navHref: './index.html',
+    navLabel: 'SUITE-AI-FACTORY-700 Catalog',
+    defaultFrame: 120,
+    sectionLabel: 'Lane 28 · Sovereign Self-Knowing Meta-Factory: Self-Atlas, 9-Stage AST Foundry, Multi-Agent Harness, MCP Compiler, RLVR & Governor',
+    solverTitle: 'Live Self-Atlas Introspection, 9-Stage Software-Inside-Software Foundry, DAG Harness, MCP Schema Compiler, RLVR/GRPO, GGUF Arena & Governor',
+    primaryBtnLabel: 'Run Self-Atlas Introspection + 9-Stage AST Foundry + MCP Compiler',
+    secondaryBtnLabel: 'Run Multi-Agent DAG + RLVR/SimHash Factory + GGUF Zero-Regression + Governor',
+    params: [
+      ['param-a', 'Organism Lanes Indexed', '28'],
+      ['param-b', 'Total Built Softwares', '327'],
+      ['param-c', 'Total Deterministic Modules', '17876'],
+      ['param-d', 'Max Repair Retry Budget', '5'],
+    ],
+    defaults: { a: 28, b: 327, c: 17876, d: 5 },
+  },
 };
 
 function getFamilyForSid(sid) {
@@ -228,7 +408,17 @@ function getFamilyForSid(sid) {
   if (sid >= 251 && sid <= 255) return 'QUANTUM';
   if (sid >= 256 && sid <= 260) return 'AGRI_WATER';
   if (sid >= 261 && sid <= 265) return 'TELECOM_SAT';
-  return 'HYPER_3D4D';
+  if (sid >= 266 && sid <= 269) return 'HYPER_3D4D';
+  if (sid >= 270 && sid <= 276) return 'CYBER';
+  if (sid >= 277 && sid <= 283) return 'SEMI_EDA';
+  if (sid >= 284 && sid <= 290) return 'ERP_BI';
+  if (sid >= 291 && sid <= 295) return 'INSURE_CAT';
+  if (sid >= 296 && sid <= 300) return 'ROBOT_MES';
+  if (sid >= 301 && sid <= 305) return 'SUPPLY_COLD';
+  if (sid >= 306 && sid <= 310) return 'MINING_GEO';
+  if (sid >= 311 && sid <= 315) return 'HEALTH_OPS';
+  if (sid >= 316 && sid <= 320) return 'LEGAL_TAX';
+  return 'AI_FACTORY';
 }
 
 function buildShowroomHtml(sw, bundle, totalShowrooms) {
@@ -593,7 +783,7 @@ function buildUnifiedIndexHtml(allSoftwares, megaBundles) {
       </p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="btn cyan" href="../catalog/unified_softwares_265_catalog.json">Unified Catalog JSON</a>
+      <a class="btn cyan" href="../catalog/unified_softwares_${totalSoftwares}_catalog.json">Unified Catalog JSON</a>
       <a class="btn" href="../../gate00_supreme.html">GATE-00 SUPREME</a>
     </div>
   </header>
@@ -780,6 +970,16 @@ async function main() {
     ['AGRI_WATER', 260],
     ['TELECOM_SAT', 265],
     ['HYPER_3D4D', 269],
+    ['CYBER', 276],
+    ['SEMI_EDA', 283],
+    ['ERP_BI', 290],
+    ['INSURE_CAT', 295],
+    ['ROBOT_MES', 300],
+    ['SUPPLY_COLD', 305],
+    ['MINING_GEO', 310],
+    ['HEALTH_OPS', 315],
+    ['LEGAL_TAX', 320],
+    ['AI_FACTORY', 327],
   ];
 
   const sw221 = JSON.parse(fs.readFileSync(path.join(CATALOG_DIR, 'softwares_221_registry.json'), 'utf8'));
@@ -902,9 +1102,12 @@ async function main() {
     softwares: allSoftwares,
   };
 
-  fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_269_catalog.json'), JSON.stringify(unifiedCatalogObj, null, 2));
-  fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_265_catalog.json'), JSON.stringify(unifiedCatalogObj, null, 2));
-  fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_235_catalog.json'), JSON.stringify(unifiedCatalogObj, null, 2));
+  const unifiedCatalogJson = JSON.stringify(unifiedCatalogObj, null, 2);
+  fs.writeFileSync(path.join(CATALOG_DIR, `unified_softwares_${allSoftwares.length}_catalog.json`), unifiedCatalogJson);
+  fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_327_catalog.json'), unifiedCatalogJson);
+  fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_269_catalog.json'), unifiedCatalogJson);
+  fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_265_catalog.json'), unifiedCatalogJson);
+  fs.writeFileSync(path.join(CATALOG_DIR, 'unified_softwares_235_catalog.json'), unifiedCatalogJson);
 
   const unifiedModulesObj = {
     schema: 'PROVADIA_V72_UNIFIED_MODULES_CATALOG_V2',
@@ -920,9 +1123,12 @@ async function main() {
     },
     modules: [...mod7276.modules, ...expansionModules],
   };
-  fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_12076_catalog.json'), JSON.stringify(unifiedModulesObj, null, 2));
-  fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_11676_catalog.json'), JSON.stringify(unifiedModulesObj, null, 2));
-  fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_8676_catalog.json'), JSON.stringify(unifiedModulesObj, null, 2));
+  const unifiedModulesJson = JSON.stringify(unifiedModulesObj, null, 2);
+  fs.writeFileSync(path.join(MODULES_DIR, `unified_modules_${7276 + expansionModules.length}_catalog.json`), unifiedModulesJson);
+  fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_17876_catalog.json'), unifiedModulesJson);
+  fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_12076_catalog.json'), unifiedModulesJson);
+  fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_11676_catalog.json'), unifiedModulesJson);
+  fs.writeFileSync(path.join(MODULES_DIR, 'unified_modules_8676_catalog.json'), unifiedModulesJson);
 
   // Update showrooms/index.html
   fs.writeFileSync(path.join(SHOWROOMS_DIR, 'index.html'), buildUnifiedIndexHtml(allSoftwares, expansionBundles), 'utf8');

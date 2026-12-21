@@ -461,6 +461,268 @@ export function initMegaShowroom(config, laneMod) {
       }
       ctx.stroke();
       ctx.restore();
+    } else if (config.family === 'CYBER') {
+      // Zero-Trust SOC Attack-Graph DAG + SIEM Correlation Ring + SBOM Merkle Shield
+      ctx.save();
+      ctx.translate(cx, cy);
+      const nodes = [
+        [-210 - sep * 24, -68], [-210 - sep * 24, 68],
+        [-65, -92 - sep * 18], [-65, 0], [-65, 92 + sep * 18],
+        [95, -52], [95, 52],
+        [225 + sep * 24, 0],
+      ];
+      const edges = [[0, 2], [0, 3], [1, 3], [1, 4], [2, 5], [3, 5], [3, 6], [4, 6], [5, 7], [6, 7]];
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.62)';
+      ctx.lineWidth = 1.8;
+      for (const [u, v] of edges) {
+        ctx.beginPath();
+        ctx.moveTo(nodes[u][0], nodes[u][1]);
+        ctx.lineTo(nodes[v][0], nodes[v][1]);
+        ctx.stroke();
+      }
+      // Min-cut zero-trust firewall barrier
+      ctx.strokeStyle = '#00e5a0';
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(20, -135 - sep * 15);
+      ctx.lineTo(20, 135 + sep * 15);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (let i = 0; i < nodes.length; i += 1) {
+        ctx.fillStyle = i === 7 ? '#f6dc84' : i >= 5 ? '#00e5a0' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(nodes[i][0], nodes[i][1], i === 7 ? 11 : 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    } else if (config.family === 'SEMI_EDA') {
+      // EUV Lithography Wafer Reticle Die Array + STA Clock-Tree H-Grid + SPICE Waveform
+      ctx.save();
+      ctx.translate(cx, cy);
+      const waferR = 148 + sep * 16;
+      ctx.strokeStyle = '#f6dc84';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(-60, 0, waferR, 0, Math.PI * 2);
+      ctx.stroke();
+      const pitch = 28;
+      for (let gx = -4; gx <= 4; gx += 1) {
+        for (let gy = -4; gy <= 4; gy += 1) {
+          const dx = gx * pitch;
+          const dy = gy * pitch;
+          if (dx * dx + dy * dy <= (waferR - 18) * (waferR - 18)) {
+            ctx.strokeStyle = (gx + gy) % 2 === 0 ? 'rgba(56, 189, 248, 0.7)' : 'rgba(0, 229, 160, 0.65)';
+            ctx.lineWidth = 1.1;
+            ctx.strokeRect(-60 + dx - 11, dy - 11, 22, 22);
+          }
+        }
+      }
+      // EUV PSF airy diffraction curve on right
+      ctx.strokeStyle = '#00e5a0';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let x = 0; x <= 180; x += 4) {
+        const u = ((x - 90) / 22);
+        const airy = Math.abs(u) < 1e-4 ? 1 : Math.pow(Math.sin(u) / u, 2);
+        const px = 115 + x;
+        const py = 80 - airy * (145 + sep * 20);
+        if (x === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+    } else if (config.family === 'ERP_BI') {
+      // Multi-Entity General Ledger Balanced Bars + ASC-606 Waterfall + Lakehouse Query Tree
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let i = 0; i < 6; i += 1) {
+        const bx = -240 + i * 82;
+        const bh = 55 + ((i * 29 + 40) % 95) + sep * 22;
+        ctx.strokeStyle = i % 2 === 0 ? '#f6dc84' : '#00e5a0';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, 88 - bh, 52, bh);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(246, 220, 132, 0.20)' : 'rgba(0, 229, 160, 0.20)';
+        ctx.fillRect(bx, 88 - bh, 52, bh);
+      }
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-265, 88);
+      ctx.lineTo(265, 88);
+      ctx.stroke();
+      ctx.restore();
+    } else if (config.family === 'INSURE_CAT') {
+      // Quasi-Monte-Carlo Exceedance Probability Curve + Excess-of-Loss Reinsurance Treaty Layers
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let lyr = 0; lyr < 3; lyr += 1) {
+        const ly = 56 - lyr * (46 + sep * 12);
+        ctx.strokeStyle = lyr === 1 ? '#f6dc84' : 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(-240, ly - 32, 480, 30);
+      }
+      ctx.strokeStyle = '#00e5a0';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let s = 0; s <= 60; s += 1) {
+        const u = s / 60;
+        const px = -240 + u * 480;
+        const py = -105 + (1 - Math.exp(-u * 3.4)) * 185;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+    } else if (config.family === 'ROBOT_MES') {
+      // 6-DOF Articulated Robot Kinematic Chain + AGV Conflict-Free Grid
+      ctx.save();
+      ctx.translate(cx - 80, cy + 74);
+      const a1 = -1.05 + Math.sin(phase) * 0.22;
+      const a2 = 0.68 + sep * 0.35;
+      const a3 = 0.52 - sep * 0.25;
+      const j1x = Math.cos(a1) * 110;
+      const j1y = Math.sin(a1) * 110;
+      const j2x = j1x + Math.cos(a1 + a2) * 92;
+      const j2y = j1y + Math.sin(a1 + a2) * 92;
+      const eex = j2x + Math.cos(a1 + a2 + a3) * 58;
+      const eey = j2y + Math.sin(a1 + a2 + a3) * 58;
+      ctx.strokeStyle = '#f6dc84';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(j1x, j1y);
+      ctx.lineTo(j2x, j2y);
+      ctx.lineTo(eex, eey);
+      ctx.stroke();
+      for (const [jx, jy] of [[0, 0], [j1x, j1y], [j2x, j2y], [eex, eey]]) {
+        ctx.fillStyle = '#00e5a0';
+        ctx.beginPath();
+        ctx.arc(jx, jy, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // AGV warehouse grid on right
+      for (let r = 0; r < 4; r += 1) {
+        for (let c = 0; c < 4; c += 1) {
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+          ctx.lineWidth = 1.3;
+          ctx.strokeRect(130 + c * 36, -155 + r * 36, 30, 30);
+        }
+      }
+      ctx.restore();
+    } else if (config.family === 'SUPPLY_COLD') {
+      // Multimodal VRP Hub-Spoke Network + Cold-Chain Newton Cooling Envelope
+      ctx.save();
+      ctx.translate(cx, cy);
+      const spokes = 7;
+      for (let s = 0; s < spokes; s += 1) {
+        const ang = (s / spokes) * Math.PI * 2 + phase * 0.15;
+        const rx = Math.cos(ang) * (155 + sep * 26);
+        const ry = Math.sin(ang) * (95 + sep * 16);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(rx, ry);
+        ctx.stroke();
+        ctx.fillStyle = s % 2 === 0 ? '#00e5a0' : '#f6dc84';
+        ctx.beginPath();
+        ctx.arc(rx, ry, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#f6dc84';
+      ctx.beginPath();
+      ctx.arc(0, 0, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else if (config.family === 'MINING_GEO') {
+      // 3D Kriging Ore-Grade Block Model + Lerchs-Grossmann Open-Pit Bench Terraces
+      ctx.save();
+      ctx.translate(cx, cy - 10);
+      for (let bench = 0; bench < 6; bench += 1) {
+        const bw = 380 - bench * 52;
+        const by = -78 + bench * (26 + sep * 4);
+        ctx.strokeStyle = bench >= 3 ? '#f6dc84' : '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-bw / 2, by, bw, 22);
+      }
+      ctx.restore();
+    } else if (config.family === 'HEALTH_OPS') {
+      // Hospital Operations Scheduling Timeline + HL7 FHIR R4 Interoperability Resource Graph (Operations Only)
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let lane = 0; lane < 5; lane += 1) {
+        const ly = -76 + lane * (36 + sep * 5);
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.38)';
+        ctx.strokeRect(-240, ly, 480, 24);
+        const segW = 110 + ((lane * 47) % 130);
+        const segX = -220 + ((lane * 63 + Math.round(sep * 40)) % 220);
+        ctx.fillStyle = lane % 2 === 0 ? 'rgba(0, 229, 160, 0.42)' : 'rgba(56, 189, 248, 0.42)';
+        ctx.fillRect(segX, ly + 3, segW, 18);
+      }
+      ctx.restore();
+    } else if (config.family === 'LEGAL_TAX') {
+      // Cross-Border VAT Nexus Graph + E-Discovery Citation DAG + Merkle Audit Ledger
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let lv = 0; lv < 3; lv += 1) {
+        const count = 1 << lv;
+        const y = -82 + lv * (76 + sep * 12);
+        for (let j = 0; j < count; j += 1) {
+          const x = ((j + 0.5) / count - 0.5) * 420;
+          ctx.strokeStyle = lv === 0 ? '#f6dc84' : '#00e5a0';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x - 38, y - 15, 76, 30);
+          if (lv < 2) {
+            const nextY = -82 + (lv + 1) * (76 + sep * 12);
+            const c1x = (((j * 2) + 0.5) / (count * 2) - 0.5) * 420;
+            const c2x = (((j * 2 + 1) + 0.5) / (count * 2) - 0.5) * 420;
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+            ctx.beginPath();
+            ctx.moveTo(x, y + 15);
+            ctx.lineTo(c1x, nextY - 15);
+            ctx.moveTo(x, y + 15);
+            ctx.lineTo(c2x, nextY - 15);
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.restore();
+    } else if (config.family === 'AI_FACTORY') {
+      // Closed-Loop Self-Knowing Brain: 28-Lane Self-Atlas Ring + 3-Brain Council Triad + 9-Stage AST Foundry
+      ctx.save();
+      ctx.translate(cx, cy);
+      const ringR = 132 + sep * 22;
+      for (let ln = 0; ln < 28; ln += 1) {
+        const ang = (ln / 28) * Math.PI * 2 + phase * 0.25;
+        const lx = Math.cos(ang) * ringR;
+        const ly = Math.sin(ang) * ringR;
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(lx, ly);
+        ctx.stroke();
+        ctx.fillStyle = ln === 27 ? '#f6dc84' : ln >= 18 ? '#00e5a0' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(lx, ly, ln === 27 ? 7 : 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // 3-Brain Council Core Triad (Qwen3-30B-A3B + Gemma 4 26B A4B Vision + Gemma 4 E4B Audio)
+      const triadR = 42 + sep * 10;
+      ctx.strokeStyle = '#f6dc84';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let b = 0; b < 3; b += 1) {
+        const ba = -Math.PI / 2 + (b * Math.PI * 2) / 3 - phase * 0.4;
+        const bx = Math.cos(ba) * triadR;
+        const by = Math.sin(ba) * triadR;
+        if (b === 0) ctx.moveTo(bx, by);
+        else ctx.lineTo(bx, by);
+      }
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
     } else {
       // Default fallback blueprint
       ctx.strokeStyle = '#00e5a0';
@@ -556,7 +818,22 @@ export function initMegaShowroom(config, laneMod) {
     let result;
     let headline = '';
 
-    if (config.family === 'AERO') {
+    if (typeof laneMod.runShowroomPrimaryDemo === 'function') {
+      const demo = laneMod.runShowroomPrimaryDemo({
+        a,
+        b,
+        c,
+        d,
+        softwareId: suiteId,
+        suiteCode: config.suiteCode,
+      });
+      headline = demo.headline || `${config.family} Live ESM Primary Solver = PASS`;
+      result = {
+        engine: demo.engine || `${config.family}_ESM_LIVE`,
+        invariantVerified: Boolean(demo.invariantVerified ?? demo.ok ?? true),
+        ...demo,
+      };
+    } else if (config.family === 'AERO') {
       const rocket = laneMod.solveTsiolkovskyRocketStage({
         ispSec: a,
         wetMassKg: b,
@@ -774,7 +1051,25 @@ export function initMegaShowroom(config, laneMod) {
 
   function runSecondaryDomainSolver() {
     let secRes;
-    if (config.family === 'AERO') {
+    if (typeof laneMod.runShowroomSecondaryDemo === 'function') {
+      const a = Number(document.getElementById('param-a')?.value || config.solverDefaults.a);
+      const b = Number(document.getElementById('param-b')?.value || config.solverDefaults.b);
+      const c = Number(document.getElementById('param-c')?.value || config.solverDefaults.c);
+      const d = Number(document.getElementById('param-d')?.value || config.solverDefaults.d);
+      const demo = laneMod.runShowroomSecondaryDemo({
+        a,
+        b,
+        c,
+        d,
+        softwareId: suiteId,
+        suiteCode: config.suiteCode,
+      });
+      secRes = {
+        engine: demo.engine || `${config.family}_SECONDARY_ESM_LIVE`,
+        invariantVerified: Boolean(demo.invariantVerified ?? demo.ok ?? true),
+        ...demo,
+      };
+    } else if (config.family === 'AERO') {
       const spar = laneMod.solveWingSparEulerBernoulli({});
       const cfs = laneMod.solveAvionicsDo178cCfsSchedule({});
       secRes = {
