@@ -1,0 +1,86 @@
+{
+  "schema": "PROVADIA_V72_GPU_TRAINED_WEIGHT_IMPORT_PROOF_RECEIPT_V1",
+  "sealedAtUtc": "2026-12-21T16:49:29Z",
+  "mode": "DRY_RUN_BASELINE_SMOKE",
+  "status": "PASS",
+  "importedArtifacts": {
+    "ggufPath": "/root/provadia-forge/models/provadia-v72-pro-moe-council-q4_k_m.gguf",
+    "ggufSha256": "9f3526a41ecd9d49e311de073713428c8933cd31042607ca04aba7f8369742a2",
+    "sha256ManifestVerified": "true",
+    "ggufHeader": {
+      "magic": "GGUF",
+      "version": 3,
+      "tensorCount": 339,
+      "metadataKvCount": 39,
+      "bytes": 3434185376,
+      "gib": 3.198
+    },
+    "safetensorsPath": null,
+    "safetensorsSha256": null,
+    "safetensorsBytes": 0
+  },
+  "llamaCppAnd11LaneMcpSmoke": {
+    "loadTimeSec": 4,
+    "llamaLoadVerified": true,
+    "completionTokens": 22,
+    "tokPerSec": 32.46,
+    "all11LanesMcpPassed": true,
+    "laneChecks": {
+      "lane1_evolution": true,
+      "lane2_hexa143": true,
+      "lane3_core137": true,
+      "lane4_enterprise144": true,
+      "lane5_web3_149": true,
+      "lane6_hyperscale180": true,
+      "lane7_crown221": true,
+      "lane8_hdc_w19": true,
+      "lane9_aero222": true,
+      "lane10_arch229": true,
+      "lane11_autorail234": true
+    }
+  },
+  "beforeVsAfterBenchmarkSummary": {
+    "tasksPerModel": 11,
+    "lanesEvaluated": 11,
+    "beforeBaseLabel": "provadia-v72-nano-q4_k_m.gguf",
+    "beforeBasePassRatePct": 90.91,
+    "beforeBaseToolCallAccuracyPct": 36.36,
+    "beforeBaseCompositeScore": 78.18,
+    "beforeBaseAvgTokPerSec": 37.22,
+    "afterCandidateLabel": "provadia-v72-pro-moe-council-q4_k_m.gguf",
+    "afterCandidatePassRatePct": 90.91,
+    "afterCandidateToolCallAccuracyPct": 18.18,
+    "afterCandidateCompositeScore": 72.73,
+    "afterCandidateAvgTokPerSec": 28.03,
+    "deltas": {
+      "passRateDeltaPct": 0,
+      "toolCallAccuracyDeltaPct": -18.18,
+      "compositeScoreDelta": -5.45,
+      "deterministicSolverDeltaPct": 0,
+      "rfc6962RecallDeltaPct": 0,
+      "tokPerSecDelta": -9.19
+    },
+    "zeroRegressionGate": "PASS",
+    "reportJsonPath": "/root/provadia-forge/v72_organism/proofs/smoke_test_import/eval_v72_vs_base_report.json",
+    "reportMarkdownPath": "/root/provadia-forge/v72_organism/proofs/smoke_test_import/EVAL_V72_VS_BASE_REPORT.md"
+  },
+  "organismContinualBrain": {
+    "lanes": 11,
+    "softwares": 235,
+    "modules": 8676,
+    "hdcBits": 10016,
+    "continualEpisodesInJournal": 1490,
+    "rfc6962JournalMerkleRoot": "282618bc20954ccf1d8fe4bc9d7cadd6251ccda9406f2fae38ccbda8022863e4"
+  },
+  "governanceLocks": {
+    "checkoutGate": "REHEARSAL",
+    "publishingGate": "REHEARSAL",
+    "signAllowed": false,
+    "customBridgeFrozen": true,
+    "strictModuleBoundary": true,
+    "selfImproveHourlyTimerActive": true,
+    "liveProductionTouched": false,
+    "monthlyBurnUsd": "0.00"
+  },
+  "credit": "A PROVADIA Production."
+}
