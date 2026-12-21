@@ -3,13 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROVADIA — GATE-00 SUPREME | 360° Living Globe-Coin</title>
+  <title>PROVADIA — GATE-00 SUPREME | 4K PBR Sculpted Living Globe-Coin</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./three/build/three.module.js",
+        "three/addons/": "./three/examples/jsm/"
+      }
+    }
+  </script>
   <style>
     :root {
       --obsidian: #050505;
       --gold: #e6be4c;
-      --gold-soft: #f5d76e;
-      --bronze: #8f6229;
+      --gold-soft: #f6dc84;
+      --bronze: #996b2e;
       --cyan: #38bdf8;
       --emerald: #00e5a0;
     }
@@ -24,7 +32,7 @@
     #canvas-host { position: fixed; inset: 0; z-index: 1; }
     #leader-svg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 
-    /* Top Minimal Luxury HUD */
+    /* Top Minimal Luxury Horological HUD */
     header {
       position: fixed; top: 18px; left: 26px; right: 26px; z-index: 5;
       display: flex; align-items: center; justify-content: space-between;
@@ -33,20 +41,22 @@
     .brand {
       pointer-events: auto;
       display: flex; flex-direction: column; gap: 4px;
-      padding: 12px 18px;
-      background: rgba(5, 5, 8, 0.72);
-      border: 1px solid rgba(230, 190, 76, 0.45);
+      padding: 12px 20px;
+      background: linear-gradient(135deg, rgba(8, 8, 12, 0.86), rgba(18, 14, 7, 0.78));
+      border: 1px solid rgba(230, 190, 76, 0.58);
       border-radius: 10px;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(246, 220, 132, 0.28);
     }
     .brand-title {
-      font-family: Georgia, serif;
-      font-size: 20px; letter-spacing: 0.18em; font-weight: 700;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px; letter-spacing: 0.20em; font-weight: 700;
       color: var(--gold-soft);
+      text-shadow: 0 0 18px rgba(230, 190, 76, 0.35);
     }
     .brand-sub {
       font-family: ui-monospace, monospace;
-      font-size: 11px; letter-spacing: 0.08em; color: #9fc5ff;
+      font-size: 11px; letter-spacing: 0.09em; color: #a7d4ff;
     }
     .controls {
       pointer-events: auto;
@@ -57,35 +67,37 @@
       padding: 10px 14px;
       font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
       color: var(--gold-soft);
-      background: rgba(8, 10, 16, 0.78);
-      border: 1px solid rgba(230, 190, 76, 0.45);
+      background: rgba(8, 10, 16, 0.84);
+      border: 1px solid rgba(230, 190, 76, 0.50);
       border-radius: 8px;
+      backdrop-filter: blur(10px);
       transition: all 0.2s ease;
     }
-    .hud-btn:hover { background: rgba(230, 190, 76, 0.2); border-color: var(--gold-soft); }
+    .hud-btn:hover { background: rgba(230, 190, 76, 0.24); border-color: var(--gold-soft); }
 
     /* Telemetry Strip */
     #telemetry-readout {
       position: fixed; top: 96px; left: 26px; z-index: 5;
       font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.06em;
       color: var(--emerald);
-      padding: 7px 12px;
-      background: rgba(5, 8, 12, 0.72);
-      border: 1px solid rgba(0, 229, 160, 0.35);
+      padding: 7px 14px;
+      background: rgba(5, 8, 12, 0.82);
+      border: 1px solid rgba(0, 229, 160, 0.42);
       border-radius: 6px;
+      backdrop-filter: blur(8px);
     }
 
     /* Mandatory Multi-Provider Pre-Entry Sign-In Dock */
     .signin-dock {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       z-index: 6;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-      padding: 14px 22px;
-      background: rgba(5, 6, 10, 0.84);
-      border: 1px solid rgba(230, 190, 76, 0.55);
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
+      padding: 13px 22px;
+      background: linear-gradient(180deg, rgba(8, 9, 14, 0.88), rgba(5, 5, 8, 0.94));
+      border: 1px solid rgba(230, 190, 76, 0.62);
       border-radius: 14px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 0 40px rgba(230, 190, 76, 0.14);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 0 48px rgba(230, 190, 76, 0.16), inset 0 1px 0 rgba(246, 220, 132, 0.25);
       max-width: 96vw;
     }
     .signin-label {
@@ -98,27 +110,27 @@
     }
     .auth-btn {
       cursor: pointer;
-      padding: 9px 14px;
+      padding: 8px 14px;
       font-size: 12px; font-weight: 600;
       color: #f8fafc;
-      background: rgba(20, 26, 38, 0.9);
-      border: 1px solid rgba(230, 190, 76, 0.38);
+      background: rgba(18, 24, 36, 0.92);
+      border: 1px solid rgba(230, 190, 76, 0.42);
       border-radius: 8px;
       transition: all 0.2s ease;
     }
     .auth-btn:hover {
-      background: rgba(230, 190, 76, 0.24);
+      background: rgba(230, 190, 76, 0.26);
       border-color: var(--gold-soft);
       color: #fff6d6;
     }
     .credit {
-      font-size: 10px; color: #94a3b8; letter-spacing: 0.08em;
+      font-size: 10px; color: #a1b0c8; letter-spacing: 0.08em;
     }
 
     /* Rehearsal Gate Modal */
     #auth-modal {
       display: none; position: fixed; inset: 0; z-index: 20;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.78);
       align-items: center; justify-content: center;
     }
     #auth-modal.open { display: flex; }
@@ -129,6 +141,7 @@
       border: 1px solid var(--gold);
       border-radius: 14px;
       display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
     }
     .modal-card h2 { font-family: Georgia, serif; color: var(--gold-soft); font-size: 20px; }
     .modal-card p { font-size: 13px; line-height: 1.55; color: #cbd5e1; }
@@ -141,7 +154,7 @@
   <header>
     <div class="brand">
       <div class="brand-title">PROVADIA · GATE-00 SUPREME</div>
-      <div class="brand-sub" id="dallas-stage">STAGE 1/7 · PRESENT — 360° LIVING GLOBE-COIN</div>
+      <div class="brand-sub" id="dallas-stage">STAGE 1/7 · PRESENT — 4K PBR LIVING GLOBE-COIN</div>
     </div>
     <div class="controls">
       <button class="hud-btn" id="btn-upright">Upright Globe</button>

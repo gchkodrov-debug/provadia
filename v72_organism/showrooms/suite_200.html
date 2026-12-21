@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA #200 · SUITE-TE-200 — 10-Part Living Product Showroom</title>
+  <style>
+    :root { --obsidian:#050505; --gold:#e6be4c; --gold2:#f6dc84; --cyan:#38bdf8; --emerald:#00e5a0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { background:var(--obsidian); color:#f4f7ff; font-family:system-ui,-apple-system,sans-serif; min-height:100vh; }
+    header {
+      display:flex; justify-content:space-between; align-items:center; gap:16px;
+      padding:18px 28px; border-bottom:1px solid rgba(230,190,76,0.42);
+      background:linear-gradient(180deg, rgba(16,12,6,0.92), rgba(5,5,8,0.94));
+    }
+    .brand { font-family:Georgia,serif; font-size:20px; color:var(--gold2); letter-spacing:0.12em; }
+    .sub { font-family:ui-monospace,monospace; font-size:11px; color:#9fc5ff; margin-top:4px; }
+    .btn {
+      cursor:pointer; text-decoration:none; display:inline-block;
+      padding:9px 14px; font-size:12px; font-weight:600; color:var(--gold2);
+      background:rgba(14,18,28,0.9); border:1px solid rgba(230,190,76,0.48); border-radius:8px;
+    }
+    .btn:hover { background:rgba(230,190,76,0.22); border-color:var(--gold2); }
+    main { max-width:1440px; margin:0 auto; padding:24px 28px 60px; display:grid; grid-template-columns: 1.35fr 1fr; gap:24px; }
+    .stage-panel, .info-panel {
+      background:rgba(8,10,16,0.88); border:1px solid rgba(230,190,76,0.40); border-radius:14px; padding:18px;
+    }
+    #surfer-canvas { width:100%; height:auto; aspect-ratio:16/9; background:#050505; border-radius:10px; display:block; }
+    .hud-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px; font-family:ui-monospace,monospace; font-size:11px; color:var(--emerald); }
+    #frame-scrubber { width:100%; margin-top:10px; accent-color:var(--gold); }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    h2 { font-family:Georgia,serif; font-size:16px; color:var(--gold2); margin-bottom:10px; }
+    .price-box { display:flex; justify-content:space-between; padding:12px 14px; border:1px solid rgba(0,229,160,0.4); border-radius:10px; margin-bottom:14px; background:rgba(0,229,160,0.06); font-family:ui-monospace,monospace; font-size:13px; }
+    #quote-output { margin-top:10px; padding:10px 12px; border-radius:8px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.35); font-family:ui-monospace,monospace; font-size:11px; color:#b8e4ff; }
+    .parts-grid { grid-column:1 / -1; display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; }
+    .part-card { background:rgba(10,12,18,0.9); border:1px solid rgba(230,190,76,0.30); border-radius:10px; padding:12px; font-size:11px; line-height:1.45; }
+    .part-card strong { display:block; color:var(--gold2); margin-bottom:4px; font-family:ui-monospace,monospace; }
+    .mod-table-wrap { grid-column:1 / -1; background:rgba(8,10,16,0.9); border:1px solid rgba(230,190,76,0.34); border-radius:12px; padding:16px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-family:ui-monospace,monospace; font-size:11px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid rgba(255,255,255,0.08); }
+    th { color:var(--gold2); }
+    footer { text-align:center; padding:18px; font-size:11px; color:#94a3b8; border-top:1px solid rgba(230,190,76,0.25); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">#200 · SUITE-TE-200 — PROVADIA BUILT SOFTWARE #200 (SUITE #62 / SUITE-NWH4-100)</div>
+      <div class="sub">TIER: TIER_E · TRACK: NON_WEB3 · 100 DETERMINISTIC MODULES · STRICT_MODULE_BOUNDARY · <span id="active-skin-label">SKIN #58 · LOCAL_REAL_240_PACK</span></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="./index.html">All 79 Showrooms</a>
+      <a class="btn" href="../../gate00_supreme.html">GATE-00 SUPREME</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-panel">
+      <h2>Part 1–2 · 240-Frame 30fps HTML5 &lt;canvas&gt; Living Instrument (Zero &lt;video&gt; Tags)</h2>
+      <canvas id="surfer-canvas" width="1280" height="720"></canvas>
+      <div class="hud-row">
+        <span id="frame-label">FRAME 001 / 240 · 30 FPS CANVAS</span>
+        <span id="stage-label">STAGE 1/7 · PRESENT</span>
+      </div>
+      <input id="frame-scrubber" type="range" min="1" max="240" value="1" />
+      <div class="btn-row">
+        <button class="btn" id="btn-play">Play 30fps Awaken</button>
+        <button class="btn" id="btn-awaken-stage">Jump to REVEAL Stage</button>
+        <button class="btn" id="btn-reset">Reset Frame 001</button>
+        <button class="btn" data-skin-idx="0">Skin #58</button>
+<button class="btn" data-skin-idx="1">Skin #96</button>
+      </div>
+    </section>
+
+    <section class="info-panel">
+      <h2>Part 3–5 · Two-Regime 4-Rail Checkout (BigInt Fixed-Point)</h2>
+      <div class="price-box">
+        <div>Perpetual Retail<br/><strong style="color:#f6dc84;font-size:17px;">$14,999.00</strong></div>
+        <div>-10% PROVADIA Coin<br/><strong style="color:#00e5a0;font-size:17px;">$13,499.10</strong></div>
+      </div>
+      <p style="font-size:12px;line-height:1.5;color:#cbd5e1;margin-bottom:12px;">
+        Single-product Car Steering-Wheel boundary (<code>STRICT_MODULE_BOUNDARY: true</code>). Inference powered locally by <strong>Magnitude Apache-2.0</strong> + <strong>Proactive Coco</strong> + <strong>Coco-Voice MIT</strong> (0 legacy LLM egress).
+      </p>
+      <div class="btn-row">
+        <button class="btn" id="btn-quote-card">Quote CARD</button>
+        <button class="btn" id="btn-quote-bank">Quote BANK</button>
+        <button class="btn" id="btn-quote-coin">Quote PROVADIA Coin (-10%)</button>
+        <button class="btn" id="btn-quote-777111">Quote Chain 777111</button>
+      </div>
+      <div id="quote-output">FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL · signAllowed: false · Select a rail to compute exact BigInt quote.</div>
+    </section>
+
+    <section class="parts-grid" aria-label="10-Part Living Product Showroom">
+      <div class="part-card"><strong>01. Hero Canvas</strong>240-frame 30fps radial-feathered #050505 WebP canvas.</div>
+      <div class="part-card"><strong>02. 7-Stage Scrubber</strong>Dallas Clounch PRESENT → REASSEMBLE choreography.</div>
+      <div class="part-card"><strong>03. Boundary Shield</strong>Car Steering-Wheel isolated customer UI.</div>
+      <div class="part-card"><strong>04. Exact Pricing</strong>BigInt USD cents + 6-dec Solana Coin math.</div>
+      <div class="part-card"><strong>05. 4-Rail Rehearsal</strong>Card, Bank, Coin (-10%), Chain 777111 quote.</div>
+      <div class="part-card"><strong>06. Deterministic Core</strong>100 verified modules wired to AIOS/MCP.</div>
+      <div class="part-card"><strong>07. Zero-Burn Engine</strong>Magnitude Apache-2.0 tiered RAM/NVMe MoE.</div>
+      <div class="part-card"><strong>08. Voice & Agency</strong>Proactive Coco + Coco-Voice MIT + Piper TTS.</div>
+      <div class="part-card"><strong>09. Citizen Passport</strong>Anonymous public identity (0 personal names).</div>
+      <div class="part-card"><strong>10. Dynasty Seal</strong>A PROVADIA Production. · Commercial #58.</div>
+    </section>
+
+    <section class="mod-table-wrap">
+      <h2>Sample Verified Deterministic Modules (100 total in suite)</h2>
+      <table>
+        <thead><tr><th>Module ID</th><th>Title</th><th>Engine</th><th>Invariant</th></tr></thead>
+        <tbody>
+          <tr><td>MOD-5077</td><td>Market Benchmark Foundation ($80B-$90B/Yr Non-Web3 Hyperscale Rung 4</td><td>FIXED_POINT_FINANCE</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5078</td><td>Regime A 4-Rail Pricing (`FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL`, `</td><td>PHYSICS_ENGINEERING</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5079</td><td>Single-Blade Unlock: **$849.00 USD** / **$764.10** (-10% Coin / Chai</td><td>FIXED_POINT_FINANCE</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5080</td><td>1. Three Brand-New Zero-Overlap Vault Video Skins (\#172, \#173, \#1</td><td>PHYSICS_ENGINEERING</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5081</td><td>2. Car Steering-Wheel STRICT\_MODULE\_BOUNDARY Firewall &amp; Boot Self-</td><td>FIXED_POINT_FINANCE</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5082</td><td>3. Complete 100 Domain-Locked Non-Web3 $80B-$90B/Yr Hyperscale Modul</td><td>PHYSICS_ENGINEERING</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5083</td><td>NWH4-04: OOXML (`DOCX`, `XLSX`, `PPTX` ISO-29500) Lossless Round-Tri</td><td>FIXED_POINT_FINANCE</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5084</td><td>NWH4-05: Power-Query / M-Style Declarative Data-Connector Folding &amp; </td><td>PHYSICS_ENGINEERING</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5085</td><td>NWH4-07: Unified Team-Channels, Threaded-Chat, Live-Whiteboard &amp; Mee</td><td>FIXED_POINT_FINANCE</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5086</td><td>NWH4-17: Desktop-to-Web Font-Metric Parity &amp; Exact-Pagination Print-</td><td>PHYSICS_ENGINEERING</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5087</td><td>NWH4-18: Large-Workbook (`1M-Row` In-Memory VertiPaq Column-Store Pi</td><td>FIXED_POINT_FINANCE</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+<tr><td>MOD-5088</td><td>NWH4-20: Booking-Page &amp; Shared-Group-Calendar Timezone-Safe Round-Ro</td><td>PHYSICS_ENGINEERING</td><td>ZERO_FLOATS_EXACT_CONSERVATION</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>A PROVADIA Production. · Anonymous Citizen Passport · Plate PLATE-12 · FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL</footer>
+
+  <script type="module">
+    import { initLivingShowroom } from './living_showroom_240_engine.js';
+    initLivingShowroom({"softwareId": 200, "suiteCode": "SUITE-TE-200", "title": "PROVADIA BUILT SOFTWARE #200 (SUITE #62 / SUITE-NWH4-100)", "retailUsdCents": "1499900", "coinPriceUsdCents": "1349910", "skins": [{"skinId": 58, "frameCount": 240, "fps": 30, "originType": "LOCAL_REAL_240_PACK", "urlPrefix": "../../v72_organism/surfer_packs_247/local_cache_worlds_29_come_alive"}, {"skinId": 96, "frameCount": 240, "fps": 30, "originType": "LOCAL_REAL_240_PACK", "urlPrefix": "../../v72_organism/surfer_packs_247/local_cache_library_aisle_guide"}]});
+  </script>
+</body>
+</html>

@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Verify Zero Dead Buttons on GATE-00 SUPREME and all 6 Phase 2 HTML pages
-// Checks every <button id="..."> and [data-auth-provider] has a matching handler binding!
+// Verify Zero Dead Buttons on GATE-00 SUPREME, all 6 Phase 2 pages, and Suite #212/#221 Showrooms
 // A PROVADIA Production.
 
 import fs from 'node:fs';
@@ -31,11 +30,26 @@ for (const p of phase2Pages) {
   pageChecks.push({ page: p, buttons: ids.length, deadButtons: missing.length });
 }
 
+// Check Pass-2 10-Part Living Showrooms (#212, #221) against living_showroom_240_engine.js
+const srEngine = fs.readFileSync(path.join(ROOT, 'v72_organism/showrooms/living_showroom_240_engine.js'), 'utf8');
+const srChecks = [];
+for (const sr of ['v72_organism/showrooms/suite_212.html', 'v72_organism/showrooms/suite_221.html']) {
+  const full = path.join(ROOT, sr);
+  if (!fs.existsSync(full)) { srChecks.push({ page: sr, missing: true, deadButtons: 1 }); continue; }
+  const html = fs.readFileSync(full, 'utf8');
+  const ids = [...html.matchAll(/<button[^>]*id="([^"]+)"/g)].map((m) => m[1]);
+  const missing = ids.filter((id) => !srEngine.includes(`getElementById('${id}')`));
+  const hasSkinBind = srEngine.includes("querySelectorAll('[data-skin-idx]')");
+  const videoTagCount = (html.match(/<video\b/gi) || []).length;
+  srChecks.push({ page: sr, buttons: ids.length, deadButtons: missing.length + (hasSkinBind ? 0 : 1), videoTags: videoTagCount });
+}
+
 const ok =
   unbound.length === 0 &&
   hasAuthBinding &&
   authBtns.length === 8 &&
-  pageChecks.every((c) => c.deadButtons === 0);
+  pageChecks.every((c) => c.deadButtons === 0) &&
+  srChecks.every((c) => c.deadButtons === 0 && c.videoTags === 0);
 
 console.log(JSON.stringify({
   gate: 'verify_zero_dead_buttons',
@@ -44,6 +58,7 @@ console.log(JSON.stringify({
   gate00AuthProviders: authBtns.length,
   gate00Unbound: unbound,
   pageChecks,
+  showroomChecks: srChecks,
 }, null, 2));
 
 if (!ok) process.exit(1);
