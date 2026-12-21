@@ -4,9 +4,11 @@
 // A PROVADIA Production.
 
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-export const DEFAULT_DYNASTY_SEAL_PATH =
-  '/root/provadia-forge/v72_organism/engines/ProvadiaDynastySeal221.lean';
+export const DEFAULT_DYNASTY_SEAL_PATH = fileURLToPath(
+  new URL('../../engines/ProvadiaDynastySeal221.lean', import.meta.url)
+);
 
 const FORBIDDEN_ESCAPES = new Set(['sorry', 'admit', 'axiom']);
 

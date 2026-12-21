@@ -6,6 +6,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import * as Lane1 from '../lanes/lane1_evolution/index.mjs';
 import * as Lane2 from '../lanes/lane2_hexa_alphabet/index.mjs';
@@ -16,8 +17,9 @@ import * as Lane6 from '../lanes/lane6_decacorn_hyperscale_176_203/index.mjs';
 import * as Lane7 from '../lanes/lane7_titan_crown_204_221/index.mjs';
 import * as Lane8 from '../lanes/lane8_council_coco_connectome/index.mjs';
 import * as Core51 from '../lanes/core_51_engines/core_51_engines_registry_and_solvers.mjs';
+import * as Section11Dist from '../distribution/index.mjs';
 
-const ROOT = '/root/provadia-forge';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 export class ProvadiaWholeOrganismMcpBus {
   constructor(repoRoot = ROOT) {
@@ -37,6 +39,14 @@ export class ProvadiaWholeOrganismMcpBus {
     }
     this._connectome = null;
     this._rag = null;
+    this._distribution = null;
+  }
+
+  get distribution() {
+    if (!this._distribution) {
+      this._distribution = Section11Dist.createIntegratedSection11Stack(this.repoRoot);
+    }
+    return this._distribution;
   }
 
   get connectome() {
@@ -61,6 +71,9 @@ export class ProvadiaWholeOrganismMcpBus {
       file298Tools: 35,
       hdcBits: Lane8.HDC_DIMENSIONS,
       lanesMounted: 8,
+      section11Platforms: Section11Dist.PLATFORM_IDS.length,
+      w19CatalogSkus: Section11Dist.W19_TOTAL_SKUS,
+      publishingGate: Section11Dist.FOUNDER_LIVE_PUBLISHING_GATE,
     };
   }
 
@@ -158,6 +171,23 @@ export class ProvadiaWholeOrganismMcpBus {
   }
 
   /**
+   * Execute Section 11 6-Platform Official OAuth MCP Command Wall, Watchdog 3-Strike / Proactive Coco Retention Loop,
+   * or World W19 (529-SKU) Citizen OAuth Auto-Scheduler tools ($0.00 cost, FOUNDER_LIVE_PUBLISHING_GATE = REHEARSAL).
+   */
+  executeDistributionTool(toolName, payload = {}) {
+    const stack = this.distribution;
+    if (toolName === 'command_wall.snapshot') return stack.commandWall.getCommandWallSnapshot();
+    if (toolName === 'command_wall.schedule') return stack.commandWall.scheduleApprovedPost(payload);
+    if (toolName === 'command_wall.batch') return stack.commandWall.autoScheduleFolderBatch(payload);
+    if (toolName === 'watchdog.health_check') return stack.watchdog.runHourlyOAuthHealthCheck(payload);
+    if (toolName === 'watchdog.coco_retention_cycle') return stack.watchdog.runProactiveCocoEvolutionFeedbackCycle(payload);
+    if (toolName === 'w19.connect_oauth') return stack.w19Scheduler.connectCitizenOfficialOAuth(payload);
+    if (toolName === 'w19.schedule_affiliate_post') return stack.w19Scheduler.scheduleAffiliatePost(payload);
+    if (toolName === 'w19.rollup_summary') return stack.w19Scheduler.getW19RollupSummary();
+    return stack.commandWall.handleMcpRequest({ method: 'tools/call', params: { name: toolName, arguments: payload } });
+  }
+
+  /**
    * Query 10,000-Bit VSA/HDC Hyperdimensional Connectome (< 1 ms) + Hybrid Dense/BM25 RRF RAG
    */
   retrieveContext(query, topK = 5) {
@@ -171,7 +201,7 @@ export class ProvadiaWholeOrganismMcpBus {
   }
 }
 
-export { Lane1, Lane2, Lane3, Lane4, Lane5, Lane6, Lane7, Lane8, Core51 };
+export { Lane1, Lane2, Lane3, Lane4, Lane5, Lane6, Lane7, Lane8, Core51, Section11Dist };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const bus = new ProvadiaWholeOrganismMcpBus();

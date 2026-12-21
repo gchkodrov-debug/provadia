@@ -140,6 +140,7 @@ def main():
         "w_aet_01_aeternum_dna.html",
         "three_dimensions_v70.html",
         "s141_spatial_depth_window.html",
+        "command_wall_6platform.html",
     ]
     for rel in top_files:
         p = ROOT / rel

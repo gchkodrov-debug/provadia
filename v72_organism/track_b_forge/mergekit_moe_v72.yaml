@@ -1,21 +1,27 @@
-# Track B (RTX PRO 6000 96GB) — Arcee MergeKit Sparse-MoE Fusion Config for v72.0.0 PROVADIA Model
-# Target Output: .gguf Sparse-MoE loaded into magnitudedev/magnitude (Apache-2.0)
+# Track B (RTX PRO 6000 96GB VRAM) — Pure Apache-2.0 High-Capacity Arcee MergeKit 4-Expert Qwen3Moe Config
+# Used when MODEL_PRESET=mergekit-qwen3-4x14b-moe (alongside native Qwen/Qwen3-30B-A3B & Qwen/Qwen3-32B presets)
+# Target Output: .gguf Sparse-MoE + Safetensors loaded into magnitudedev/magnitude (Apache-2.0)
 # Credit: A PROVADIA Production.
 
-base_model: Qwen/Qwen2.5-Coder-32B-Instruct
-gate_mode: hidden
+base_model: Qwen/Qwen3-14B
+architecture: qwen3
+gate_mode: cheap_embed
 dtype: bfloat16
 experts_per_token: 2
 experts:
-  - source_model: Qwen/Qwen2.5-Coder-32B-Instruct
+  - source_model: Qwen/Qwen3-14B
     positive_prompts:
-      - "Autonomous full-stack software engineering, OpenCode, TypeScript, Node.js, Rust, Three.js WebGL"
-      - "PROVADIA EVOLUTION 5-stage factory and deterministic CI verification"
-  - source_model: deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+      - "Autonomous full-stack software engineering, OpenCode, TypeScript, Node.js, Rust, Three.js 4K PBR WebGL"
+      - "PROVADIA EVOLUTION 5-stage factory, Section 11 6-Platform Official OAuth MCP Command Wall, and W19 529-SKU scheduler"
+  - source_model: work_96gb/expert_math_formal_14b
     positive_prompts:
-      - "Exact BigInt fixed-point financial math, actuarial clearing, HVDC load-flow, semiconductor yield"
-      - "Lean 4 formal theorem proving and cryptographic Merkle/ZK/FROST verification"
-  - source_model: mistralai/Mistral-Small-24B-Instruct-2501
+      - "Exact BigInt fixed-point financial math, ASC-606, actuarial chain-ladder IBNR, HVDC power-flow, semiconductor yield"
+      - "Hexa-Alphabet Lean 4 formal proofs, Clifford Cl(3,0), Buckingham-Pi nullspace, OpenQASM 3.1, Plimpton-322 rational math"
+  - source_model: work_96gb/expert_web3_crypto_14b
     positive_prompts:
-      - "Chief Systems Architect, 3D/4K visual direction, luxury obsidian and 24K gold design"
-      - "Anonymous Citizen Passport, constitutional rules, and license firewall auditing"
+      - "RFC-9591 FROST 3-of-5 Ed25519 quorum, BIS Agora atomic PvP/DvP, Q64.96 concentrated-liquidity AMM, Shamir GF(256)"
+      - "Dual-Realm Air-Gap between Solana File 195 6-decimal BigInt and Sovereign EVM Chain 777111 (customBridgeFrozen=true)"
+  - source_model: Qwen/Qwen3-14B
+    positive_prompts:
+      - "File 318 5-Role MoA Council Default-Reject Self-Verifier, Proactive Coco retention ranking, and Citizen Passport compliance"
+      - "Select the exact deterministic module among 221 Built Softwares and 7,276 specification modules"

@@ -21,6 +21,7 @@ const phase2Pages = [
   'w_aet_01_aeternum_dna.html',
   'three_dimensions_v70.html',
   's141_spatial_depth_window.html',
+  'command_wall_6platform.html',
 ];
 const pageChecks = [];
 for (const p of phase2Pages) {

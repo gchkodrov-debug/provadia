@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash, createHmac } from 'node:crypto';
 
-export const SERVICES51_JSON_PATH = '/root/provadia-forge/api_static/services51.json';
+export const SERVICES51_JSON_PATH = new URL('../../../api_static/services51.json', import.meta.url).pathname;
 export const SOLANA_DECIMALS_SCALE = 1_000_000n;
 export const EVM_WEI_PER_SOLANA_ATOMIC = 1_000_000_000_000n;
 export const SOVEREIGN_CHAIN_ID = 777111;

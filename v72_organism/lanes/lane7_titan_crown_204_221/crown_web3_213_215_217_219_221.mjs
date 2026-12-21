@@ -988,7 +988,7 @@ export function computeLagrangeCoefficientModL(signerId, quorumIds) {
 
 // Cached 7,276-Module Dynasty Seal Binary Merkle Tree for fast repeated proofs across 1,800-module sweeps
 let cachedDynastyTree = null;
-const DEFAULT_REGISTRY_PATH = '/root/provadia-forge/v72_organism/modules/modules_7276_registry.json';
+const DEFAULT_REGISTRY_PATH = new URL('../../modules/modules_7276_registry.json', import.meta.url).pathname;
 
 export function buildBinaryMerkleTree(leafHexes) {
   if (!Array.isArray(leafHexes) || leafHexes.length === 0) {

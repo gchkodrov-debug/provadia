@@ -9,7 +9,7 @@ import path from 'node:path';
 
 const ROOT = '/root/provadia-forge';
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'harvest']);
-const SKIP_EXTS = new Set(['.glb', '.gltf', '.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm', '.zip', '.pdf', '.woff', '.woff2', '.ico']);
+const SKIP_EXTS = new Set(['.glb', '.gltf', '.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm', '.zip', '.gz', '.tgz', '.pdf', '.woff', '.woff2', '.ico']);
 const SKIP_FILES = new Set([
   'scripts/verify_license_firewall.mjs',
   'v72_organism/vendor_oss/LICENSES_AND_SHAS.json',
