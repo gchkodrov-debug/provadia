@@ -33,7 +33,7 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const REPO_ROOT = '/root/provadia-forge';
+const REPO_ROOT = path.resolve(__dirname, '../../..');
 
 function verifyBitExactPermutationReference(vec, shift) {
   const k = ((shift % HDC_DIMENSIONS) + HDC_DIMENSIONS) % HDC_DIMENSIONS;
@@ -93,8 +93,9 @@ async function main() {
   const vecA2 = seedHypervector('ALPHA_GENESIS_SOLNIK_001');
 
   assert.ok(vecA instanceof BigUint64Array);
+  assert.equal(HDC_DIMENSIONS, 10016);
   assert.equal(vecA.length, 157);
-  assert.equal(vecA[156] >> 16n, 0n, 'Trailing 48 bits of word 156 must be masked to 0n');
+  assert.equal(vecA[156] >> 32n, 0n, 'Trailing 32 bits of word 156 must be masked to 0n');
   assert.equal(hammingDistance(vecA, vecA2), 0, 'seedHypervector must be deterministic');
 
   // Verify 64-bit BigInt SWAR popcount matches fast hammingDistance bit-for-bit
@@ -122,24 +123,24 @@ async function main() {
 
   // Exact XOR self-inverse binding: bind(bind(A, B), A) distance to B === 0
   const boundAB = bind(vecA, vecB);
-  assert.equal(boundAB[156] >> 16n, 0n);
+  assert.equal(boundAB[156] >> 32n, 0n);
   const recoveredB = bind(boundAB, vecA);
   const selfInverseDist = hammingDistance(recoveredB, vecB);
   assert.equal(selfInverseDist, 0, 'bind(bind(A, B), A) must recover B with distance === 0');
   assert.equal(hammingDistance(bind(boundAB, vecB), vecA), 0);
 
-  // Exact cyclic 10,000-bit permutation verification
+  // Exact cyclic 10,016-bit permutation verification
   const perm317 = permute(vecA, 317);
-  assert.equal(perm317[156] >> 16n, 0n);
+  assert.equal(perm317[156] >> 32n, 0n);
   const refPerm317 = verifyBitExactPermutationReference(vecA, 317);
-  assert.equal(hammingDistance(perm317, refPerm317), 0, 'Word-level cyclic 10,000-bit permute must match bit-exact reference');
+  assert.equal(hammingDistance(perm317, refPerm317), 0, 'Word-level cyclic 10,016-bit permute must match bit-exact reference');
   assert.equal(hammingDistance(permute(perm317, -317), vecA), 0, 'Inverse permutation must recover original with distance 0');
   const permDist = hammingDistance(vecA, permute(vecA, 1));
   assert.ok(permDist >= 4700 && permDist <= 5300, `Permuted vector must be quasi-orthogonal: ${permDist}`);
 
   // Majority bundle superposition similarity > 0.65 (odd & even tie-broken)
   const bundledABC = bundle([vecA, vecB, vecC]);
-  assert.equal(bundledABC[156] >> 16n, 0n);
+  assert.equal(bundledABC[156] >> 32n, 0n);
   const simBundleA = similarity(bundledABC, vecA);
   const simBundleB = similarity(bundledABC, vecB);
   const simBundleC = similarity(bundledABC, vecC);
@@ -148,7 +149,7 @@ async function main() {
   assert.ok(simBundleC > 0.65, `Expected bundle similarity(C) > 0.65, got ${simBundleC}`);
 
   const bundledEvenAB = bundle([vecA, vecB]);
-  assert.equal(bundledEvenAB[156] >> 16n, 0n);
+  assert.equal(bundledEvenAB[156] >> 32n, 0n);
   assert.ok(similarity(bundledEvenAB, vecA) > 0.65);
   assert.ok(similarity(bundledEvenAB, vecB) > 0.65);
 

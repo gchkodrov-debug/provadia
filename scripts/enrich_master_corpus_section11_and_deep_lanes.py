@@ -51,6 +51,8 @@ def build_section11_records():
         ("SEC11-SRC-W19-CITIZEN-SCHEDULER", "section11_distribution_source", "v72_organism/distribution/w19_citizen_oauth_scheduler.mjs"),
         ("SEC11-SRC-DISTRIBUTION-INDEX", "section11_distribution_source", "v72_organism/distribution/index.mjs"),
         ("SEC11-SRC-VERIFY-GATE", "section11_distribution_source", "scripts/verify_section11_distribution.mjs"),
+        ("HDC10016-SRC-VERIFY-CONTINUAL", "continual_hdc_10016_source", "scripts/verify_hdc_continual_learning_10016.mjs"),
+        ("STAGEB-SRC-SELF-PLAY-GENERATOR", "continual_hdc_10016_source", "scripts/generate_stage_b_verified_self_play.mjs"),
         ("KERNEL-SRC-WHOLE-ORGANISM-BUS", "deep_engine_source", "v72_organism/kernel/provadia-whole-organism-mcp-bus.mjs"),
     ]
     for rec_id, kind, rel in sec11_files:
@@ -190,7 +192,13 @@ def main():
                 rec = json.loads(line)
                 rid = rec.get("id")
                 # Drop previous SEC11-* / DEEP-LANE-SRC-* / KERNEL-SRC-* so re-runs update cleanly in place
-                if rid and (rid.startswith("SEC11-") or rid.startswith("DEEP-LANE-SRC-") or rid.startswith("KERNEL-SRC-")):
+                if rid and (
+                    rid.startswith("SEC11-")
+                    or rid.startswith("HDC10016-")
+                    or rid.startswith("STAGEB-")
+                    or rid.startswith("DEEP-LANE-SRC-")
+                    or rid.startswith("KERNEL-SRC-")
+                ):
                     continue
                 existing.append(rec)
                 if rid:

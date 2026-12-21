@@ -54,6 +54,9 @@ def main():
         "api_static/services51.json",
         "scripts/verify_7276_modules.mjs",
         "scripts/verify_section11_distribution.mjs",
+        "scripts/verify_hdc_continual_learning_10016.mjs",
+        "scripts/generate_stage_b_verified_self_play.mjs",
+        "v72_organism/memory/verified_episodes_rfc6962_journal.jsonl",
         "v72_organism/catalog/softwares_221_registry.json",
         "v72_organism/modules/modules_7276_registry.json",
         "v72_organism/commerce/world_graph_156plus.json",
@@ -103,7 +106,7 @@ def main():
             for fp in sorted(base.rglob("*")):
                 if fp.is_dir():
                     continue
-                if "__pycache__" in fp.parts or "out_qlora_v72" in fp.parts or fp.suffix in (".pyc", ".gguf", ".imatrix"):
+                if "__pycache__" in fp.parts or "out_qlora_v72" in fp.parts or fp.suffix in (".pyc", ".gguf", ".imatrix", ".gz", ".tgz"):
                     continue
                 rel_p = fp.relative_to(ROOT).as_posix()
                 tf.add(fp, arcname=f"{TOP_DIR}/{rel_p}")
@@ -132,6 +135,10 @@ def main():
 
     bundle_sha = sha256_file(BUNDLE_TAR)
     bundle_bytes = BUNDLE_TAR.stat().st_size
+    corpus_count = sum(
+        1 for line in (ROOT / "v72_organism/training/provadia_living_organism_master_corpus.jsonl").open("r", encoding="utf-8")
+        if line.strip()
+    )
     manifest = {
         "bundleFilename": BUNDLE_TAR.name,
         "createdAtUtc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -139,7 +146,8 @@ def main():
         "mib": round(bundle_bytes / (1024 * 1024), 3),
         "sha256": bundle_sha,
         "filesPackaged": added_count,
-        "corpusRecords": 8432,
+        "corpusRecords": corpus_count,
+        "hdcContinualCortexBits": 10016,
         "defaultApache2ModelPreset": "qwen3-30b-a3b-moe",
         "availableApache2Presets": [
             "qwen3-30b-a3b-moe",
@@ -147,8 +155,13 @@ def main():
             "mergekit-qwen3-4x14b-moe",
             "qwen3-4b-nano",
         ],
-        "autoresearchCyclesRange": "72-96 (default 84 ~5-min single-GPU cycles)",
-        "targetWallClockWindow": "6.0 to 8.0 hours on RTX PRO 6000 96GB GPU",
+        "threeStage24HrCurriculum": {
+            "stageA": "3-Epoch NF4/bf16 QLoRA SFT with Validation EarlyStoppingCallback(patience=2)",
+            "stageB": "3,600+ Execution-Verified 100%-PASS Synthetic Self-Play Trajectories (#143 Plimpton-322, Antikythera Anthyphairesis, Clifford Cl(3,0), Lean 4 & 221 Softwares)",
+            "stageC": "240-Cycle Karpathy autoresearch (Strict Held-Out Benchmark Accuracy Ratchet + Hourly Drive Checkpoint Backups + Final Q4_K_M imatrix .gguf SHA-256 Export)",
+        },
+        "autoresearchCyclesDefault": 240,
+        "targetWallClockWindow": "20.0 to 24.0 hours on RunPod RTX PRO 6000 96GB GPU",
         "isolatedUnpackPreflightVerified": True,
         "oneCommandLaunch": (
             "tar -xzf PROVADIA_v72_RTX_PRO_6000_96GB_ONE_COMMAND_BUNDLE.tar.gz && "

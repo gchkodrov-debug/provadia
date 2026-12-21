@@ -1,11 +1,12 @@
 {
   "bundleFilename": "PROVADIA_v72_RTX_PRO_6000_96GB_ONE_COMMAND_BUNDLE.tar.gz",
-  "createdAtUtc": "2026-12-21T13:13:56Z",
-  "bytes": 1777866,
-  "mib": 1.696,
-  "sha256": "9248ebc9760d0e13a42405e4a8e4c51dbfdda68ce4bfd2696d6c083c1637efd4",
-  "filesPackaged": 117,
-  "corpusRecords": 8432,
+  "createdAtUtc": "2026-12-21T14:34:39Z",
+  "bytes": 1811793,
+  "mib": 1.728,
+  "sha256": "e170a381fcc7fb35a1d50aa6723c10496219647b8fec8d7fc41e358d22aa9057",
+  "filesPackaged": 121,
+  "corpusRecords": 8434,
+  "hdcContinualCortexBits": 10016,
   "defaultApache2ModelPreset": "qwen3-30b-a3b-moe",
   "availableApache2Presets": [
     "qwen3-30b-a3b-moe",
@@ -13,8 +14,13 @@
     "mergekit-qwen3-4x14b-moe",
     "qwen3-4b-nano"
   ],
-  "autoresearchCyclesRange": "72-96 (default 84 ~5-min single-GPU cycles)",
-  "targetWallClockWindow": "6.0 to 8.0 hours on RTX PRO 6000 96GB GPU",
+  "threeStage24HrCurriculum": {
+    "stageA": "3-Epoch NF4/bf16 QLoRA SFT with Validation EarlyStoppingCallback(patience=2)",
+    "stageB": "3,600+ Execution-Verified 100%-PASS Synthetic Self-Play Trajectories (#143 Plimpton-322, Antikythera Anthyphairesis, Clifford Cl(3,0), Lean 4 & 221 Softwares)",
+    "stageC": "240-Cycle Karpathy autoresearch (Strict Held-Out Benchmark Accuracy Ratchet + Hourly Drive Checkpoint Backups + Final Q4_K_M imatrix .gguf SHA-256 Export)"
+  },
+  "autoresearchCyclesDefault": 240,
+  "targetWallClockWindow": "20.0 to 24.0 hours on RunPod RTX PRO 6000 96GB GPU",
   "isolatedUnpackPreflightVerified": true,
   "oneCommandLaunch": "tar -xzf PROVADIA_v72_RTX_PRO_6000_96GB_ONE_COMMAND_BUNDLE.tar.gz && cd provadia_v72_96gb_gpu_bundle && GDRIVE_OAUTH_ACCESS_TOKEN=\"<TOKEN>\" bash LAUNCH_96GB_GPU_ONE_COMMAND.sh",
   "credit": "A PROVADIA Production.",

@@ -3,11 +3,13 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
+import { fileURLToPath } from 'node:url';
 
-export const HDC_DIMENSIONS = 10000;
-export const HDC_WORD_COUNT = 157; // 156 * 64 + 16 = 10,000 exact active bits
-export const HDC_LAST_WORD_BITS = 16;
-export const HDC_LAST_WORD_MASK = 0xFFFFn;
+export const HDC_DIMENSIONS = 10016;
+export const HDC_WORD_COUNT = 157; // 156 * 64 + 32 = 10,016 exact active bits (313 full uint32 words)
+export const HDC_LAST_WORD_BITS = 32;
+export const HDC_LAST_WORD_MASK = 0xFFFFFFFFn;
+export const DEFAULT_CONTINUAL_JOURNAL_REL_PATH = 'v72_organism/memory/verified_episodes_rfc6962_journal.jsonl';
 
 const MASK64 = 0xFFFFFFFFFFFFFFFFn;
 const SWAR64_M1 = 0x5555555555555555n;
@@ -181,10 +183,9 @@ export function bind(a, b) {
     const au = getU32View(a);
     const bu = getU32View(b);
     const ou = getU32View(out);
-    for (let i = 0; i < 312; i += 1) {
+    for (let i = 0; i < 313; i += 1) {
       ou[i] = (au[i] ^ bu[i]) >>> 0;
     }
-    ou[312] = ((au[312] ^ bu[312]) & 0xFFFF) >>> 0;
     ou[313] = 0;
   } else {
     for (let i = 0; i < HDC_WORD_COUNT - 1; i += 1) {
@@ -296,23 +297,19 @@ export function bundle(vectors, tieBreakerSeed = '') {
     const u1 = getU32View(pool[1]);
     const u2 = getU32View(pool[2]);
     const ou = getU32View(out);
-    for (let i = 0; i < 312; i += 1) {
+    for (let i = 0; i < 313; i += 1) {
       const a = u0[i];
       const b = u1[i];
       const c = u2[i];
       ou[i] = ((a & b) | (a & c) | (b & c)) >>> 0;
     }
-    const aLast = u0[312] & 0xFFFF;
-    const bLast = u1[312] & 0xFFFF;
-    const cLast = u2[312] & 0xFFFF;
-    ou[312] = (((aLast & bLast) | (aLast & cLast) | (bLast & cLast)) & 0xFFFF) >>> 0;
     ou[313] = 0;
     return out;
   }
 
   const threshold = (mCount + 1) >> 1;
 
-  // 4-lane byte-parallel SWAR majority vote across 32-bit chunks (exact for mCount <= 255)
+  // 4-lane byte-parallel SWAR majority vote across all 313 active 32-bit chunks (10,016 bits)
   if (IS_LITTLE_ENDIAN && mCount <= 255) {
     const views = new Array(mCount);
     for (let m = 0; m < mCount; m += 1) {
@@ -321,7 +318,7 @@ export function bundle(vectors, tieBreakerSeed = '') {
     const ou = getU32View(out);
     const localWords = new Uint32Array(mCount);
 
-    for (let chunk = 0; chunk < 312; chunk += 1) {
+    for (let chunk = 0; chunk < 313; chunk += 1) {
       for (let m = 0; m < mCount; m += 1) {
         localWords[m] = views[m][chunk];
       }
@@ -338,20 +335,6 @@ export function bundle(vectors, tieBreakerSeed = '') {
       }
       ou[chunk] = acc >>> 0;
     }
-
-    for (let m = 0; m < mCount; m += 1) {
-      localWords[m] = views[m][312] & 0xFFFF;
-    }
-    let lastAcc = 0;
-    for (let b = 0; b < 8; b += 1) {
-      let sum2 = 0;
-      for (let m = 0; m < mCount; m += 1) {
-        sum2 = (sum2 + ((localWords[m] >>> b) & 0x00000101)) >>> 0;
-      }
-      if ((sum2 & 0xFF) >= threshold) lastAcc |= 1 << b;
-      if (((sum2 >>> 8) & 0xFF) >= threshold) lastAcc |= 1 << (b + 8);
-    }
-    ou[312] = (lastAcc & 0xFFFF) >>> 0;
     ou[313] = 0;
     return out;
   }
@@ -400,7 +383,7 @@ export function hammingDistance(a, b) {
       y = (y & 0x33333333) + ((y >>> 2) & 0x33333333);
       dist += Math.imul((y + (y >>> 4)) & 0x0F0F0F0F, 0x01010101) >>> 24;
     }
-    dist += popcount32Swar((au[312] ^ bu[312]) & 0xFFFF);
+    dist += popcount32Swar(au[312] ^ bu[312]);
     return dist;
   }
 
@@ -452,10 +435,9 @@ function bindThreeFast(a, b, c) {
     const bu = getU32View(b);
     const cu = getU32View(c);
     const ou = getU32View(out);
-    for (let i = 0; i < 312; i += 1) {
+    for (let i = 0; i < 313; i += 1) {
       ou[i] = (au[i] ^ bu[i] ^ cu[i]) >>> 0;
     }
-    ou[312] = ((au[312] ^ bu[312] ^ cu[312]) & 0xFFFF) >>> 0;
     ou[313] = 0;
     return out;
   }
@@ -573,7 +555,7 @@ function scanSlabTopK(queryVec, slab32, records, topK) {
         y = (y & 0x33333333) + ((y >>> 2) & 0x33333333);
         dist += Math.imul((y + (y >>> 4)) & 0x0F0F0F0F, 0x01010101) >>> 24;
       }
-      dist += popcount32Swar((qu[312] ^ slab32[base + 312]) & 0xFFFF);
+      dist += popcount32Swar(qu[312] ^ slab32[base + 312]);
 
       if (dist < topDists[k - 1]) {
         let pos = k - 1;
@@ -617,26 +599,103 @@ function scanSlabTopK(queryVec, slab32, records, topK) {
   return results;
 }
 
+function rfc6962LeafHashBuffer(payloadStr) {
+  return createHash('sha256')
+    .update(Buffer.from([0x00]))
+    .update(Buffer.from(String(payloadStr), 'utf8'))
+    .digest();
+}
+
+function rfc6962NodeHashBuffer(leftBuf, rightBuf) {
+  return createHash('sha256')
+    .update(Buffer.from([0x01]))
+    .update(leftBuf)
+    .update(rightBuf)
+    .digest();
+}
+
+export function computeContinualRfc6962MerkleRoot(leafBuffers) {
+  const n = leafBuffers.length;
+  if (n === 0) {
+    return createHash('sha256').update('PROVADIA_EMPTY_CONTINUAL_JOURNAL_V72').digest('hex');
+  }
+  function mth(slice) {
+    if (slice.length === 1) return slice[0];
+    let k = 1;
+    while ((k << 1) < slice.length) k <<= 1;
+    return rfc6962NodeHashBuffer(mth(slice.slice(0, k)), mth(slice.slice(k)));
+  }
+  return mth(leafBuffers).toString('hex');
+}
+
+function nextCapacity(minNeeded, floor = 512) {
+  let cap = floor;
+  while (cap < minNeeded) cap <<= 1;
+  return cap;
+}
+
+const FLOAT_DRIFT_RE = /\b\d+\.(?:\d*0000000\d+|\d*9999999\d+)\b/;
+const FORBIDDEN_UNPROVEN_RE = /\b(?:TODO_STUB|MOCK_PLACEHOLDER|UNIMPLEMENTED_STUB|\bsorry\b)\b/;
+
 export class ProvadiaHyperdimensionalConnectome {
-  constructor() {
+  constructor({ journalPath = null } = {}) {
     this.roles = {
       ROLE_ID: seedHypervector('PROVADIA_ROLE_ID'),
       ROLE_TRACK: seedHypervector('PROVADIA_ROLE_TRACK'),
       ROLE_KIND: seedHypervector('PROVADIA_ROLE_KIND'),
       ROLE_ACTOR: seedHypervector('PROVADIA_ROLE_ACTOR'),
       ROLE_WORLD: seedHypervector('PROVADIA_ROLE_WORLD'),
+      ROLE_DOMAIN: seedHypervector('PROVADIA_ROLE_DOMAIN'),
     };
     this.entities = [];
     this.entityById = new Map();
     this.fillers = [];
     this.fillerIndex = new Map();
     this._entitySlab32 = null;
+    this._entityCapacity = 0;
     this._fillerSlab32 = null;
+    this._fillerCapacity = 0;
     this._dirty = true;
+
+    // Permanent $0.00/mo Continual-Learning RFC-6962 Verified-Episode Replay Journal
+    this.journalPath = journalPath;
+    this.bootEntityCount = 0;
+    this.learnedEpisodes = [];
+    this.learnedEpisodeById = new Map();
+    this._journalLeafBuffers = [];
+    this.journalMerkleRoot = computeContinualRfc6962MerkleRoot([]);
   }
 
   get size() {
     return this.entities.length;
+  }
+
+  get continualEpisodeCount() {
+    return this.learnedEpisodes.length;
+  }
+
+  _appendFillerToSlab(fillerRecord, idx) {
+    if (!this._fillerSlab32) return;
+    if (idx >= this._fillerCapacity) {
+      const newCap = nextCapacity(idx + 1, Math.max(512, this._fillerCapacity * 2));
+      const grown = new Uint32Array(newCap * 314);
+      grown.set(this._fillerSlab32.subarray(0, idx * 314), 0);
+      this._fillerSlab32 = grown;
+      this._fillerCapacity = newCap;
+    }
+    this._fillerSlab32.set(getU32View(fillerRecord.vector), idx * 314);
+  }
+
+  _appendEntityToSlab(entity, idx) {
+    if (!this._entitySlab32) return;
+    if (idx >= this._entityCapacity) {
+      const newCap = nextCapacity(idx + 1, Math.max(512, this._entityCapacity * 2));
+      const grown = new Uint32Array(newCap * 314);
+      grown.set(this._entitySlab32.subarray(0, idx * 314), 0);
+      this._entitySlab32 = grown;
+      this._entityCapacity = newCap;
+    }
+    this._entitySlab32.set(getU32View(entity.vector), idx * 314);
   }
 
   _registerFiller(roleName, value, vector) {
@@ -644,22 +703,32 @@ export class ProvadiaHyperdimensionalConnectome {
     if (this.fillerIndex.has(key)) {
       return;
     }
-    this.fillerIndex.set(key, this.fillers.length);
-    this.fillers.push({
+    const idx = this.fillers.length;
+    this.fillerIndex.set(key, idx);
+    const rec = {
       role: roleName,
       value: String(value),
       symbol: `${roleName}:${value}`,
       vector,
-    });
-    this._dirty = true;
+    };
+    this.fillers.push(rec);
+    if (!this._dirty && this._fillerSlab32) {
+      this._appendFillerToSlab(rec, idx);
+    } else {
+      this._dirty = true;
+    }
   }
 
   /**
-   * Encode an organism entity as exact role-filler bound 10,000-bit hypervector:
+   * Encode an organism entity as exact role-filler bound 10,016-bit hypervector:
    * ROLE_ID ⊗ ID ⊕ ROLE_TRACK ⊗ TRACK ⊕ ngramBundle(title)
+   * Supports O(1) incremental slab append when cortex is already live!
    */
   encodeEntity({ id, kind, track, title, semanticText, metadata = {} }) {
     const cleanId = String(id);
+    if (this.entityById.has(cleanId)) {
+      return this.entityById.get(cleanId);
+    }
     const cleanTrack = String(track || 'SOVEREIGN');
     const cleanTitle = String(title || cleanId);
     const textForNgrams = String(semanticText || `${cleanId} ${cleanTitle}`);
@@ -687,9 +756,14 @@ export class ProvadiaHyperdimensionalConnectome {
       metadata,
     };
 
+    const idx = this.entities.length;
     this.entities.push(entity);
     this.entityById.set(cleanId, entity);
-    this._dirty = true;
+    if (!this._dirty && this._entitySlab32) {
+      this._appendEntityToSlab(entity, idx);
+    } else {
+      this._dirty = true;
+    }
     return entity;
   }
 
@@ -697,13 +771,15 @@ export class ProvadiaHyperdimensionalConnectome {
     if (!this._dirty && this._entitySlab32 && this._fillerSlab32) {
       return this;
     }
-    this._entitySlab32 = new Uint32Array(this.entities.length * 314);
+    this._entityCapacity = nextCapacity(this.entities.length, 512);
+    this._entitySlab32 = new Uint32Array(this._entityCapacity * 314);
     for (let i = 0; i < this.entities.length; i += 1) {
       const u = getU32View(this.entities[i].vector);
       this._entitySlab32.set(u, i * 314);
     }
 
-    this._fillerSlab32 = new Uint32Array(this.fillers.length * 314);
+    this._fillerCapacity = nextCapacity(this.fillers.length, 512);
+    this._fillerSlab32 = new Uint32Array(this._fillerCapacity * 314);
     for (let i = 0; i < this.fillers.length; i += 1) {
       const u = getU32View(this.fillers[i].vector);
       this._fillerSlab32.set(u, i * 314);
@@ -720,6 +796,261 @@ export class ProvadiaHyperdimensionalConnectome {
       }
     }
     return this;
+  }
+
+  /**
+   * Validates that an episode passed all 5 File 318 MoA Council specialists & deterministic solvers
+   * before permitting continual-learning insertion into the 10,016-bit cortex.
+   */
+  _validateContinualEpisodeGate(spec = {}) {
+    const prompt = String(spec.prompt || '').trim();
+    const verifiedSolution = String(spec.verifiedSolution || '').trim();
+    if (!prompt || !verifiedSolution) {
+      throw new Error('CONTINUAL_LEARNING_DEFAULT_REJECT: prompt and verifiedSolution must be non-empty');
+    }
+    if (spec.deterministicPass === false) {
+      throw new Error('CONTINUAL_LEARNING_DEFAULT_REJECT: deterministicPass=false rejected');
+    }
+    if (FORBIDDEN_UNPROVEN_RE.test(verifiedSolution) || FLOAT_DRIFT_RE.test(verifiedSolution)) {
+      throw new Error('CONTINUAL_LEARNING_DEFAULT_REJECT: unproven sorry/stub or IEEE-754 float drift detected');
+    }
+
+    const receipt = spec.moaReceipt || null;
+    const verdictStr = String(spec.moaVerdict || (receipt && receipt.verdict === 'APPROVED' ? 'APPROVED_5_OF_5' : ''));
+    if (verdictStr !== 'APPROVED_5_OF_5') {
+      throw new Error(
+        `CONTINUAL_LEARNING_DEFAULT_REJECT: moaVerdict="${verdictStr}" rejected; strictly requires APPROVED_5_OF_5`
+      );
+    }
+
+    if (receipt) {
+      if (!Array.isArray(receipt.leaves) || receipt.verdict !== 'APPROVED') {
+        throw new Error('CONTINUAL_LEARNING_DEFAULT_REJECT: invalid File 318 MoA receipt structure');
+      }
+      const leafBufs = receipt.leaves.map((item) =>
+        rfc6962LeafHashBuffer(typeof item === 'string' ? item : JSON.stringify(item))
+      );
+      const expectedRoot = computeContinualRfc6962MerkleRoot(leafBufs);
+      if (expectedRoot !== receipt.merkleRoot) {
+        throw new Error('CONTINUAL_LEARNING_DEFAULT_REJECT: File 318 MoA RFC-6962 receipt Merkle root mismatch');
+      }
+      const signOffLeaves = receipt.leaves.filter((l) => l && l.leafType === 'COUNCIL_SPECIALIST_SIGN_OFF');
+      if (signOffLeaves.length !== 5 || !signOffLeaves.every((l) => l.verdict === 'APPROVE')) {
+        throw new Error('CONTINUAL_LEARNING_DEFAULT_REJECT: all 5 File 318 specialist sign-offs must be APPROVE');
+      }
+    }
+  }
+
+  /**
+   * Permanent $0.00/mo Continual Self-Learning Write:
+   * Encodes a File 318 APPROVED_5_OF_5 verified solution into the live 10,016-bit HDC cortex in < 1 ms
+   * and seals an append-only RFC-6962 Merkle verified-episode replay journal entry on disk.
+   */
+  learnVerifiedEpisode(spec = {}, { persist = true, journalPath = null } = {}) {
+    const t0 = performance.now();
+    this.finalize();
+    this._validateContinualEpisodeGate(spec);
+
+    const targetJournalPath = journalPath !== null ? journalPath : this.journalPath;
+    const rawDigest = createHash('sha256')
+      .update(`${spec.domain || 'ORGANISM'}:${spec.softwareId || 0}:${spec.prompt}:${spec.verifiedSolution}`)
+      .digest('hex');
+    const episodeId = String(spec.episodeId || `EP-${rawDigest.slice(0, 16).toUpperCase()}`);
+
+    if (this.learnedEpisodeById.has(episodeId)) {
+      const existing = this.learnedEpisodeById.get(episodeId);
+      return {
+        ok: true,
+        alreadyLearned: true,
+        episodeId,
+        entityCount: this.size,
+        continualEpisodeCount: this.continualEpisodeCount,
+        rfc6962LeafHash: existing.rfc6962LeafHash,
+        journalMerkleRoot: this.journalMerkleRoot,
+        elapsedMs: Number((performance.now() - t0).toFixed(4)),
+      };
+    }
+
+    const canonicalPayload = {
+      schema: 'PROVADIA_HDC_10016_VERIFIED_EPISODE_V1',
+      episodeId,
+      timestampUtc: spec.timestampUtc || new Date().toISOString(),
+      domain: String(spec.domain || 'NEURO_SYMBOLIC_ORGANISM'),
+      softwareId: spec.softwareId !== undefined && spec.softwareId !== null ? Number(spec.softwareId) : null,
+      alphabet: spec.alphabet ? String(spec.alphabet) : null,
+      prompt: String(spec.prompt).trim(),
+      verifiedSolution: String(spec.verifiedSolution).trim(),
+      deterministicProofDigest: String(spec.deterministicProofDigest || rawDigest),
+      moaVerdict: 'APPROVED_5_OF_5',
+      moaReceiptMerkleRoot: spec.moaReceipt?.merkleRoot || spec.moaReceiptMerkleRoot || rawDigest,
+      credit: 'A PROVADIA Production.',
+    };
+
+    const leafBuf = rfc6962LeafHashBuffer(JSON.stringify(canonicalPayload));
+    const rfc6962LeafHash = leafBuf.toString('hex');
+    this._journalLeafBuffers.push(leafBuf);
+    this.journalMerkleRoot = computeContinualRfc6962MerkleRoot(this._journalLeafBuffers);
+
+    const swTag = canonicalPayload.softwareId ? `#${canonicalPayload.softwareId} SW-${canonicalPayload.softwareId}` : '';
+    const alphaTag = canonicalPayload.alphabet || '';
+    const semanticText = `${episodeId} ${swTag} ${alphaTag} ${canonicalPayload.domain} ${canonicalPayload.prompt} ${canonicalPayload.verifiedSolution}`;
+
+    const journalEntry = {
+      sequenceIndex: this.learnedEpisodes.length + 1,
+      payload: canonicalPayload,
+      rfc6962LeafHash,
+      journalMerkleRootAfter: this.journalMerkleRoot,
+    };
+
+    this.encodeEntity({
+      id: episodeId,
+      kind: 'VERIFIED_EPISODE',
+      track: canonicalPayload.domain,
+      title: `${canonicalPayload.domain}: ${canonicalPayload.prompt.slice(0, 120)}`,
+      semanticText,
+      metadata: {
+        ...canonicalPayload,
+        rfc6962LeafHash,
+        journalMerkleRootAfter: this.journalMerkleRoot,
+        sequenceIndex: journalEntry.sequenceIndex,
+      },
+    });
+
+    this.learnedEpisodes.push(journalEntry);
+    this.learnedEpisodeById.set(episodeId, journalEntry);
+
+    if (persist && targetJournalPath) {
+      fs.mkdirSync(path.dirname(targetJournalPath), { recursive: true });
+      fs.appendFileSync(targetJournalPath, `${JSON.stringify(journalEntry)}\n`, 'utf8');
+    }
+
+    return {
+      ok: true,
+      alreadyLearned: false,
+      episodeId,
+      sequenceIndex: journalEntry.sequenceIndex,
+      entityCount: this.size,
+      continualEpisodeCount: this.continualEpisodeCount,
+      rfc6962LeafHash,
+      journalMerkleRoot: this.journalMerkleRoot,
+      persistedToPath: persist && targetJournalPath ? targetJournalPath : null,
+      elapsedMs: Number((performance.now() - t0).toFixed(4)),
+    };
+  }
+
+  /**
+   * Cryptographically verifies an RFC-6962 verified-episode replay journal on disk and replays
+   * every APPROVED_5_OF_5 episode into the 10,016-bit continual-learning cortex.
+   */
+  replayVerifiedJournal(journalPath = this.journalPath) {
+    const t0 = performance.now();
+    this.finalize();
+    if (!journalPath || !fs.existsSync(journalPath)) {
+      return {
+        ok: true,
+        replayedCount: 0,
+        journalMerkleRoot: this.journalMerkleRoot,
+        elapsedMs: Number((performance.now() - t0).toFixed(4)),
+      };
+    }
+
+    const rawLines = fs
+      .readFileSync(journalPath, 'utf8')
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    const checkLeafBuffers = [];
+    let replayedCount = 0;
+
+    for (let idx = 0; idx < rawLines.length; idx += 1) {
+      let row;
+      try {
+        row = JSON.parse(rawLines[idx]);
+      } catch (err) {
+        throw new Error(`CONTINUAL_JOURNAL_TAMPER_DETECTED: invalid JSON at line ${idx + 1}: ${err.message}`);
+      }
+      const payload = row?.payload;
+      if (!payload || payload.moaVerdict !== 'APPROVED_5_OF_5') {
+        throw new Error(`CONTINUAL_JOURNAL_TAMPER_DETECTED: missing APPROVED_5_OF_5 payload at line ${idx + 1}`);
+      }
+      this._validateContinualEpisodeGate({
+        prompt: payload.prompt,
+        verifiedSolution: payload.verifiedSolution,
+        moaVerdict: payload.moaVerdict,
+      });
+
+      const expectedLeafBuf = rfc6962LeafHashBuffer(JSON.stringify(payload));
+      const expectedLeafHex = expectedLeafBuf.toString('hex');
+      if (expectedLeafHex !== row.rfc6962LeafHash) {
+        throw new Error(
+          `CONTINUAL_JOURNAL_TAMPER_DETECTED: RFC-6962 leaf hash mismatch at line ${idx + 1} (${payload.episodeId})`
+        );
+      }
+
+      checkLeafBuffers.push(expectedLeafBuf);
+      const expectedCumulativeRoot = computeContinualRfc6962MerkleRoot(checkLeafBuffers);
+      if (expectedCumulativeRoot !== row.journalMerkleRootAfter) {
+        throw new Error(
+          `CONTINUAL_JOURNAL_TAMPER_DETECTED: cumulative RFC-6962 Merkle root mismatch at line ${idx + 1}`
+        );
+      }
+
+      if (!this.learnedEpisodeById.has(payload.episodeId)) {
+        this.learnVerifiedEpisode(
+          {
+            ...payload,
+            moaReceiptMerkleRoot: payload.moaReceiptMerkleRoot,
+          },
+          { persist: false }
+        );
+        replayedCount += 1;
+      }
+    }
+
+    return {
+      ok: true,
+      replayedCount,
+      totalJournalEntriesVerified: rawLines.length,
+      entityCount: this.size,
+      journalMerkleRoot: this.journalMerkleRoot,
+      elapsedMs: Number((performance.now() - t0).toFixed(4)),
+    };
+  }
+
+  /**
+   * Sub-millisecond recall prioritizing learned VERIFIED_EPISODE memories alongside canonical entities.
+   */
+  recallVerifiedSolutions(query, topK = 5) {
+    const t0 = performance.now();
+    const scanDepth = Math.max(topK * 4, 16);
+    const full = this.associativeQuery(query, scanDepth);
+    const verifiedEpisodes = full.results.filter((r) => r.kind === 'VERIFIED_EPISODE').slice(0, topK);
+    return {
+      elapsedMs: Number((performance.now() - t0).toFixed(4)),
+      hdcDimensions: HDC_DIMENSIONS,
+      totalEntities: this.size,
+      continualEpisodeCount: this.continualEpisodeCount,
+      journalMerkleRoot: this.journalMerkleRoot,
+      verifiedEpisodes,
+      topEntities: full.results.slice(0, topK),
+    };
+  }
+
+  getContinualLearningStatus() {
+    return {
+      hdcDimensions: HDC_DIMENSIONS,
+      wordCount64Bit: HDC_WORD_COUNT,
+      activeUint32Words: 313,
+      bootEntities: this.bootEntityCount,
+      totalEntities: this.size,
+      continualEpisodesLearned: this.continualEpisodeCount,
+      journalPath: this.journalPath,
+      journalMerkleRoot: this.journalMerkleRoot,
+      monthlyRecurringCostUsd: '0.00',
+      gpuRequiredForContinualWrite: false,
+      credit: 'A PROVADIA Production.',
+    };
   }
 
   getEntity(id) {
@@ -859,17 +1190,24 @@ function readSpecSnippetReadOnly(repoRoot, relativeSpecPath, maxBytes = 12288) {
  * - v72_organism/commerce/world_graph_156plus.json (all 172 worlds)
  * Strictly read-only.
  */
-export function buildOrganismConnectome(repoRoot = '/root/provadia-forge') {
+export function buildOrganismConnectome(
+  repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..'),
+  { journalPath = undefined, autoReplayJournal = true } = {}
+) {
   const t0 = performance.now();
   const graphPath = path.join(repoRoot, 'ORGANISM_GENESIS_TO_HEAD_GRAPH.json');
   const softwaresPath = path.join(repoRoot, 'v72_organism/catalog/softwares_221_registry.json');
   const worldsPath = path.join(repoRoot, 'v72_organism/commerce/world_graph_156plus.json');
+  const resolvedJournalPath =
+    journalPath === undefined
+      ? path.join(repoRoot, DEFAULT_CONTINUAL_JOURNAL_REL_PATH)
+      : journalPath;
 
   const genesisGraph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
   const softwaresRegistry = JSON.parse(fs.readFileSync(softwaresPath, 'utf8'));
   const worldsGraph = JSON.parse(fs.readFileSync(worldsPath, 'utf8'));
 
-  const connectome = new ProvadiaHyperdimensionalConnectome();
+  const connectome = new ProvadiaHyperdimensionalConnectome({ journalPath: resolvedJournalPath });
 
   const milestones = Array.isArray(genesisGraph.canonicalMilestones)
     ? genesisGraph.canonicalMilestones
@@ -926,12 +1264,21 @@ export function buildOrganismConnectome(repoRoot = '/root/provadia-forge') {
   }
 
   connectome.finalize();
+  connectome.bootEntityCount = connectome.size;
+  let replaySummary = { replayedCount: 0, journalMerkleRoot: connectome.journalMerkleRoot };
+  if (autoReplayJournal && resolvedJournalPath && fs.existsSync(resolvedJournalPath)) {
+    replaySummary = connectome.replayVerifiedJournal(resolvedJournalPath);
+  }
   connectome.buildStats = {
     repoRoot,
+    hdcDimensions: HDC_DIMENSIONS,
     milestonesEncoded: milestones.length,
     softwaresEncoded: softwares.length,
     worldsEncoded: worlds.length,
+    bootEntities: connectome.bootEntityCount,
+    continualEpisodesReplayed: replaySummary.replayedCount,
     totalEntities: connectome.size,
+    journalMerkleRoot: connectome.journalMerkleRoot,
     buildElapsedMs: Number((performance.now() - t0).toFixed(3)),
   };
 

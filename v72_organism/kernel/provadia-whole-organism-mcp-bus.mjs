@@ -188,7 +188,7 @@ export class ProvadiaWholeOrganismMcpBus {
   }
 
   /**
-   * Query 10,000-Bit VSA/HDC Hyperdimensional Connectome (< 1 ms) + Hybrid Dense/BM25 RRF RAG
+   * Query 10,016-Bit Continual-Learning VSA/HDC Hyperdimensional Connectome (< 1 ms) + Hybrid Dense/BM25 RRF RAG
    */
   retrieveContext(query, topK = 5) {
     const t0 = performance.now();
@@ -198,6 +198,22 @@ export class ProvadiaWholeOrganismMcpBus {
     const ragHits = this.rag.search(query, topK);
     const ragMs = performance.now() - t1;
     return { query, hdcMs, ragMs, hdcHits, ragHits };
+  }
+
+  /**
+   * Permanent $0.00/mo Post-GPU Continual Self-Learning:
+   * Encodes a File 318 APPROVED_5_OF_5 verified solution into the 10,016-bit HDC cortex + RFC-6962 replay journal.
+   */
+  learnVerifiedSolution(episodeSpec, options = {}) {
+    return this.connectome.learnVerifiedEpisode(episodeSpec, options);
+  }
+
+  recallVerifiedSolutions(query, topK = 5) {
+    return this.connectome.recallVerifiedSolutions(query, topK);
+  }
+
+  getContinualLearningStatus() {
+    return this.connectome.getContinualLearningStatus();
   }
 }
 

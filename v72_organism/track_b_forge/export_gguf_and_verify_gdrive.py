@@ -119,7 +119,12 @@ def merge_and_quantize_gguf(args, out_dir: Path, llama_cpp_dir: Path) -> list[Pa
     f16_gguf.unlink(missing_ok=True)
 
     artifacts = [q4_gguf, imatrix_path, adapter_tar]
-    for meta_fn in ["phase1_sft_metrics.json", "phase2_autoresearch_summary.json", "autoresearch_72_96_ledger.jsonl"]:
+    for meta_fn in [
+        "phase1_sft_metrics.json",
+        "phase2_autoresearch_summary.json",
+        "autoresearch_240_ledger.jsonl",
+        "held_out_240cycle_benchmark.jsonl",
+    ]:
         mp = out_dir / meta_fn
         if mp.exists():
             artifacts.append(mp)
