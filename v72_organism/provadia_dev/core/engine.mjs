@@ -23,6 +23,7 @@ import {
   DEFAULT_REASONING_BANK_DB_PATH,
   RufloReasoningBank,
 } from '../../tools/ruflo_deltas/reasoning_bank.mjs';
+import { compressCliAndTestOutput } from '../../tools/bdo_output_compressor/index.mjs';
 import {
   getActiveModelState,
   recordProvadiaDevRlvrAndCorpusTuple,
@@ -64,6 +65,18 @@ function sanitizeSlug(input, maxLen = 28) {
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_+|_+$/g, '');
   return (s || 'task').slice(0, maxLen);
+}
+
+/**
+ * Upgrade 7 Hook: Compacts verbose CLI / `node --test` / build / file-tree outputs via
+ * `bdo_output_compressor` (60–90% context reduction, 100% error-line preservation, `--raw` bypass)
+ * before feeding context into local `Qwen3-30B-A3B` / `Tier-2 GGUF`.
+ */
+export function compactToolOutputForLocalBrain(rawText, options = {}) {
+  return compressCliAndTestOutput(rawText, {
+    raw: Boolean(options.raw),
+    maxChars: options.maxChars ?? 3200,
+  });
 }
 
 /**
@@ -1054,6 +1067,9 @@ export async function runProvadiaDevTask(instruction, options = {}) {
             : syntaxProc;
 
         const combinedOut = `${testProc.stdout || ''}\n${testProc.stderr || ''}`;
+        const compactedOut = compactToolOutputForLocalBrain(combinedOut, {
+          raw: Boolean(options.rawToolOutput),
+        });
         if (testProc.status === 0) {
           const passMatch = combinedOut.match(/^# pass\s+(\d+)/m);
           const totalMatch = combinedOut.match(/^# tests\s+(\d+)/m);
@@ -1067,6 +1083,10 @@ export async function runProvadiaDevTask(instruction, options = {}) {
             passedAssertions,
             totalAssertions,
             patchApplied: null,
+            bdoCompression: {
+              charReductionPct: compactedOut.charReductionPct,
+              errorPreservationRatePct: compactedOut.errorPreservationRatePct,
+            },
           });
           break;
         }
@@ -1107,6 +1127,11 @@ export async function runProvadiaDevTask(instruction, options = {}) {
           exitCode: testProc.status ?? 1,
           diagnosticErrorType: diag.errorType || 'AssertionError',
           patchApplied: patchReason,
+          bdoCompactedDiagnostic: compactedOut.compressedText,
+          bdoCompression: {
+            charReductionPct: compactedOut.charReductionPct,
+            errorPreservationRatePct: compactedOut.errorPreservationRatePct,
+          },
         });
         if (!patchReason) break;
       }
@@ -1162,14 +1187,24 @@ export async function runProvadiaDevTask(instruction, options = {}) {
     ...(beforeScreenshot ? [beforeScreenshot.screenshotPath] : []),
     ...(afterScreenshot ? [afterScreenshot.screenshotPath] : []),
   ];
+  const combinedDiffText = fileDiffs.map((d) => d.unifiedDiff).join('\n\n');
+  const bdoPromptContext = compactToolOutputForLocalBrain(
+    `${instruction}\n${combinedDiffText}`,
+    { raw: Boolean(options.rawToolOutput), maxChars: 2400 }
+  );
   const brainRouting = await routeTaskThroughZeroCostBrains({
-    instruction,
+    instruction: bdoPromptContext.compressedText || instruction,
     taskType: pngPathsToInspect.length > 0 ? 'ui_audit' : 'coding',
     screenshotPngPaths: pngPathsToInspect,
     repoRoot,
   });
-
-  const combinedDiffText = fileDiffs.map((d) => d.unifiedDiff).join('\n\n');
+  brainRouting.bdoPromptCompression = {
+    rawBypass: bdoPromptContext.rawBypass,
+    originalChars: bdoPromptContext.originalChars,
+    compressedChars: bdoPromptContext.compressedChars,
+    charReductionPct: bdoPromptContext.charReductionPct,
+    errorPreservationRatePct: bdoPromptContext.errorPreservationRatePct,
+  };
   const secretAudit = scanForSecretsAndForbiddenTokens(
     `${instruction}\n${combinedDiffText}`,
     { checkSourceHygiene: true }

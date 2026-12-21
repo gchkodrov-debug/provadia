@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { answerSolnikDrawerOffline } from '../../../computer/js/provadia_computer_solnik_drawer_v23.mjs';
 import { getActiveModelState } from '../../provadia_dev/core/backend_router.mjs';
 import { evaluateBindwidthScenario } from '../bindwidth_sizer/engine.mjs';
+import { NOMAD_MODULAR_OPT_IN_PACKS } from '../nomad_offline_ark/index.mjs';
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_REPO_ROOT = path.resolve(THIS_DIR, '../../..');
@@ -146,6 +147,16 @@ export function inspectFile298CitizenComputerHealth(repoRoot = DEFAULT_REPO_ROOT
         zeroWeightDownloadsBytes: 0,
       };
     })(),
+    nomadOfflineArkCompanion: {
+      toolId: 'nomad_offline_ark',
+      modulePath: 'v72_organism/tools/nomad_offline_ark/index.mjs',
+      optInPacks: Object.keys(NOMAD_MODULAR_OPT_IN_PACKS),
+      kiwixDefaultTier: 'COMPACT_TEXT_ONLY_NOPIC',
+      kiwix125GbFullWikipediaDiskGuard: true,
+      bindPolicy: '127.0.0.1_OR_AUTHENTICATED_PRIVATE_LAN_ONLY',
+      sovereignAiBackendOnly: 'SOVEREIGN_LLAMA_CPP_GGUF',
+      zeroForcedDownloadsBytes: 0,
+    },
   };
 }
 

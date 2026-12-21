@@ -3,17 +3,17 @@
   "version": "72.0.0",
   "credit": "A PROVADIA Production.",
   "publicIdentityBadge": "Citizen Passport",
-  "snapshotSha256": "5320eb80dc91f25afff0d3bc11283b38e65b52a7be26bec2fc0b9951488f193b",
-  "merkleRootHex": "1bb4d1acc2f17aea1a638a527788cc27c582b59efd04e86f21dd911eaa86b588",
+  "snapshotSha256": "b1ebda9216725694273605ef6d71953a9b01ccea9beb1c48eb2eabea818a8433",
+  "merkleRootHex": "68388fc6ae16fd03531be6e3679ae3cb8a37e6c0ca6e504ae02724a361f5f8a4",
   "counts": {
     "mountedLanes": 29,
     "totalLanes": 29,
     "totalSoftwares": 332,
     "totalModules": 18376,
     "totalDeterministicModules": 18376,
-    "namedAndSuiteMcpTools": 363,
+    "namedAndSuiteMcpTools": 367,
     "callableModuleMcpTools": 18376,
-    "totalCallableMcpSurface": 18739,
+    "totalCallableMcpSurface": 18743,
     "stagedShowroomHtmlFiles": 191,
     "localGgufModels": 2,
     "hdcEntityCount": 30357,
@@ -99,6 +99,22 @@
       "edgeMemoryRequiredGiB": 3.77,
       "edgeOwnedMonthlyTcoUsd": 2.41,
       "zeroWeightDownloadsBytes": 0
+    },
+    "nomadOfflineArkCompanion": {
+      "toolId": "nomad_offline_ark",
+      "modulePath": "v72_organism/tools/nomad_offline_ark/index.mjs",
+      "optInPacks": [
+        "kiwix",
+        "protomaps",
+        "kolibri",
+        "cyberchef",
+        "flatnotes"
+      ],
+      "kiwixDefaultTier": "COMPACT_TEXT_ONLY_NOPIC",
+      "kiwix125GbFullWikipediaDiskGuard": true,
+      "bindPolicy": "127.0.0.1_OR_AUTHENTICATED_PRIVATE_LAN_ONLY",
+      "sovereignAiBackendOnly": "SOVEREIGN_LLAMA_CPP_GGUF",
+      "zeroForcedDownloadsBytes": 0
     }
   },
   "lazyOptionalMitMediaBridges": {
@@ -184,8 +200,16 @@
       "local_citizen_laptop_edge",
       "bobcat_g290_resonance_node_001"
     ],
-    "sovereignCandidatesCatalogSha256": "6f27470817b4012296a7e9b1f42ebe02519e968453b6b986ba5e0724371202f7",
+    "sovereignCandidatesCatalogSha256": "ed535c2b7d68a438b561ade3844919283dca700787e1b394e8cdd825aedc1632",
     "zeroWeightDownloadsBytes": 0
+  },
+  "cubeSandboxHostProbe": {
+    "verdict": "STAY_ON_WORKTREE_FIREWALL",
+    "blockers": [
+      "/dev/kvm device absent inside current VPS guest (nested KVM passthrough disabled by outer hypervisor)"
+    ],
+    "probeSha256": "376fe6eb5aa4379eed294fbc53ef34e6854c90be46b208ebf1329ffbd12de8d5",
+    "downloadedBytes": 0
   },
   "additiveUpgradeTools": {
     "reaSoftwareMcp": "v72_organism/tools/rea_software_mcp/index.mjs",
@@ -195,16 +219,19 @@
     "file298ComputerBridge": "v72_organism/tools/file298_computer_bridge/index.mjs",
     "lazyMediaBridges": "v72_organism/tools/lazy_media_bridges/index.mjs",
     "bindwidthSizer": "v72_organism/tools/bindwidth_sizer/index.mjs",
+    "bdoOutputCompressor": "v72_organism/tools/bdo_output_compressor/index.mjs",
+    "nomadOfflineArk": "v72_organism/tools/nomad_offline_ark/index.mjs",
+    "cubeSandboxProbe": "v72_organism/tools/cubesandbox_probe/index.mjs",
     "sovereignModelCandidatesJson": "v72_organism/catalog/sovereign_model_candidates.json"
   },
   "diskHeadroom": {
     "bsize": 4096,
     "totalBytes": "415381426176",
-    "freeBytes": "392175104000",
-    "availableBytes": "392158326784",
+    "freeBytes": "392138108928",
+    "availableBytes": "392121331712",
     "totalGib": 386.854,
-    "freeGib": 365.242,
-    "availableGib": 365.226
+    "freeGib": 365.207,
+    "availableGib": 365.191
   },
   "hdcStatus": {
     "hdcDimensions": 10016,
@@ -5581,6 +5608,30 @@
       }
     },
     {
+      "name": "bdo.compress_output",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 323,
+      "description": "BDO-class CLI/log/test output compressor: cuts local-LLM context bloat 60–90% via ANSI/boilerplate stripping, error-type & directory grouping, deduplication with counts, bounded truncation, and --raw bypass while preserving 100% of error lines.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "raw": {
+            "type": "boolean"
+          },
+          "maxChars": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
       "name": "bindwidth.evaluate_scenario",
       "kind": "NAMED_MCP_TOOL",
       "laneId": 28,
@@ -5700,6 +5751,17 @@
       "description": "Route tasks across Brain #1 Qwen3-30B-A3B, Brain #2 Gemma-4-26B-A4B-MoE (vision/60s@1fps/256K), and Brain #3 Gemma-4-E4B-Audio (30s audio).",
       "inputSchema": {
         "type": "object"
+      }
+    },
+    {
+      "name": "cubesandbox.probe_host_capabilities",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 327,
+      "description": "Read-only host capability probe for TencentCloud/CubeSandbox (<60ms CubeVM microVM): audits /dev/kvm, nested virtualization, cgroups v2, eBPF/BTF, and RAM/NVMe headroom -> emits READY_FOR_MICROVM vs STAY_ON_WORKTREE_FIREWALL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
       }
     },
     {
@@ -9347,6 +9409,44 @@
       "laneId": 1,
       "softwareId": null,
       "description": "List lazy-loaded optional MIT media & meeting adapter manifests (HyperFrames, MoneyPrinterTurbo, OpenCut, Meetily — 0 forced downloads, $0.00/mo).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "nomad_ark.compile_manifest",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 3,
+      "softwareId": 298,
+      "description": "Compile a ZERO-DOWNLOAD (0 B) Apache-2.0 Project N.O.M.A.D. Offline-Ark manifest paired with File 298 (/computer/): Kiwix compact-first 125GB disk guard, ProtoMaps, Kolibri, CyberChef, FlatNotes, sovereign llama.cpp-only AI routing, and 127.0.0.1/private-LAN authenticated bind.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bindHost": {
+            "type": "string"
+          },
+          "kiwixTier": {
+            "type": "string"
+          },
+          "selectedPacks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "availableDiskGiB": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "nomad_ark.list_modular_packs",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 3,
+      "softwareId": 298,
+      "description": "List the 5 opt-in Project N.O.M.A.D. offline civilization packs & disk safety tiers (0 B downloaded).",
       "inputSchema": {
         "type": "object",
         "properties": {}

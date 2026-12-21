@@ -51,6 +51,9 @@ import * as RufloDeltas from '../tools/ruflo_deltas/index.mjs';
 import * as File298ComputerBridge from '../tools/file298_computer_bridge/index.mjs';
 import * as LazyMediaBridges from '../tools/lazy_media_bridges/index.mjs';
 import * as BindwidthSizer from '../tools/bindwidth_sizer/index.mjs';
+import * as BdoOutputCompressor from '../tools/bdo_output_compressor/index.mjs';
+import * as NomadOfflineArk from '../tools/nomad_offline_ark/index.mjs';
+import * as CubeSandboxProbe from '../tools/cubesandbox_probe/index.mjs';
 import * as Core51 from '../lanes/core_51_engines/core_51_engines_registry_and_solvers.mjs';
 import * as Section11Dist from '../distribution/index.mjs';
 
@@ -633,6 +636,9 @@ export class ProvadiaWholeOrganismMcpBus {
       ...File298ComputerBridge.listMcpTools().map((t) => ({ ...t, laneId: 3, softwareId: 298 })),
       ...LazyMediaBridges.listMcpTools().map((t) => ({ ...t, laneId: 1 })),
       ...BindwidthSizer.listMcpTools().map((t) => ({ ...t, laneId: 28, softwareId: 326 })),
+      ...BdoOutputCompressor.listMcpTools().map((t) => ({ ...t, laneId: 28, softwareId: 323 })),
+      ...NomadOfflineArk.listMcpTools().map((t) => ({ ...t, laneId: 3, softwareId: 298 })),
+      ...CubeSandboxProbe.listMcpTools().map((t) => ({ ...t, laneId: 28, softwareId: 327 })),
     ];
 
     const suiteTools = this.expansionSuites.map((sw) => ({
@@ -845,6 +851,15 @@ export class ProvadiaWholeOrganismMcpBus {
     if (name.startsWith('bindwidth.')) {
       return BindwidthSizer.callMcpTool(name, { ...args, repoRoot: this.repoRoot });
     }
+    if (name.startsWith('bdo.')) {
+      return BdoOutputCompressor.callMcpTool(name, args);
+    }
+    if (name.startsWith('nomad_ark.')) {
+      return NomadOfflineArk.callMcpTool(name, { ...args, repoRoot: this.repoRoot });
+    }
+    if (name.startsWith('cubesandbox.')) {
+      return CubeSandboxProbe.callMcpTool(name, { ...args, repoRoot: this.repoRoot });
+    }
 
     if (this.sandboxToolRegistry.has(name)) {
       const sbTool = this.sandboxToolRegistry.get(name);
@@ -1021,6 +1036,9 @@ export {
   File298ComputerBridge,
   LazyMediaBridges,
   BindwidthSizer,
+  BdoOutputCompressor,
+  NomadOfflineArk,
+  CubeSandboxProbe,
   Core51,
   Section11Dist,
 };

@@ -1,37 +1,37 @@
 {
   "schema": "PROVADIA_DEV_JOB_MANIFEST_V1",
   "jobId": "proof_job1_showroom_321",
-  "createdAtUtc": "2026-12-21T22:28:59.685Z",
-  "elapsedMs": 7766,
+  "createdAtUtc": "2026-12-21T22:36:52.305Z",
+  "elapsedMs": 6948,
   "approvalState": "AWAITING_FOUNDER_APPROVAL",
   "instruction": "Modify a copy of showroom suite_321.html card inside an isolated sandbox with Sovereign Operator telemetry seal",
   "mode": "SANDBOX_SHOWROOM_UI_EDIT",
   "resolvedSoftwareId": 321,
   "plan": {
     "ok": true,
-    "elapsedMs": 5463.03,
+    "elapsedMs": 4849.34,
     "instruction": "Modify a copy of showroom suite_321.html card inside an isolated sandbox with Sovereign Operator telemetry seal",
     "mode": "SANDBOX_SHOWROOM_UI_EDIT",
     "resolvedSoftwareId": 321,
     "targetShowroomRelPath": "v72_organism/showrooms/suite_321.html",
     "atlasContext": {
-      "snapshotSha256": "5320eb80dc91f25afff0d3bc11283b38e65b52a7be26bec2fc0b9951488f193b",
-      "merkleRootHex": "1bb4d1acc2f17aea1a638a527788cc27c582b59efd04e86f21dd911eaa86b588",
+      "snapshotSha256": "b1ebda9216725694273605ef6d71953a9b01ccea9beb1c48eb2eabea818a8433",
+      "merkleRootHex": "68388fc6ae16fd03531be6e3679ae3cb8a37e6c0ca6e504ae02724a361f5f8a4",
       "counts": {
         "mountedLanes": 29,
         "totalLanes": 29,
         "totalSoftwares": 332,
         "totalModules": 18376,
         "totalDeterministicModules": 18376,
-        "namedAndSuiteMcpTools": 363,
+        "namedAndSuiteMcpTools": 367,
         "callableModuleMcpTools": 18376,
-        "totalCallableMcpSurface": 18739,
+        "totalCallableMcpSurface": 18743,
         "stagedShowroomHtmlFiles": 191,
         "localGgufModels": 2,
         "hdcEntityCount": 30357,
         "sandboxGeneratedJobsCount": 1
       },
-      "diskFreeGib": 365.247,
+      "diskFreeGib": 365.212,
       "dependencyGraph": {
         "softwareId": 321,
         "code": "SUITE-AIFACTORY-ATLAS-100",
@@ -45,7 +45,7 @@
       }
     },
     "hdcContext": {
-      "recallElapsedMs": 3.4058,
+      "recallElapsedMs": 3.5057,
       "topEntities": [
         {
           "id": "EP-AF1-94",
@@ -101,11 +101,11 @@
         "rootCause": "Seeking beyond (duration - 1/fps) exceeds last frame PTS",
         "repairStrategy": "Use -vf select=eq(n,frameIdx) -vsync vfr for <= 120 frames and clamp seek <= duration - 1.05/fps",
         "verificationCommand": "node v72_organism/tools/video_ui_watcher/index.mjs",
-        "successCount": 3,
-        "patternScore": 2.9,
+        "successCount": 4,
+        "patternScore": 3.268273,
         "bm25Relevance": 0.000001,
-        "combinedRankScore": 2.900001,
-        "trajectorySha256": "02e4dba8ed6fd91c4cfc3511cbe217ecb5de6a127b78218c74f8650c5cdeef18"
+        "combinedRankScore": 3.268274,
+        "trajectorySha256": "3edb0d5e7f125d5d029fd4055bbdc6575a79e3e8fd1bca60767afb05d06c2133"
       }
     ],
     "activeBrain": {
@@ -198,48 +198,48 @@
     }
   },
   "worktree": {
-    "branchName": "sandbox/dev_20261221222857_proof_job1_showroom_",
+    "branchName": "sandbox/dev_20261221223650_proof_job1_showroom_",
     "worktreeDir": "/root/provadia-forge/v72_organism/provadia_dev/worktrees/proof_job1_showroom_321",
     "worktreeCreated": true,
-    "baseCommitHash": "ae24bca8a2a2873822f0a78bf4ae56bc9138ded0",
+    "baseCommitHash": "0c7e0bb1cfd963a0e18211d88050213f583d1d47",
     "isolatedFromMain": true
   },
   "timeline": [
     {
       "stage": "PLAN",
       "status": "DONE",
-      "detail": "Queried Self-Atlas (332 softwares / 18376 modules) & 10,016-bit HDC (3.4058 ms) -> mode=SANDBOX_SHOWROOM_UI_EDIT",
-      "timestampUtc": "2026-12-21T22:28:57.430Z"
+      "detail": "Queried Self-Atlas (332 softwares / 18376 modules) & 10,016-bit HDC (3.5057 ms) -> mode=SANDBOX_SHOWROOM_UI_EDIT",
+      "timestampUtc": "2026-12-21T22:36:50.262Z"
     },
     {
       "stage": "EDIT",
       "status": "DONE",
-      "detail": "Applied unified diff (+4/-0 lines) to isolated worktree copy of v72_organism/showrooms/suite_321.html on branch sandbox/dev_20261221222857_proof_job1_showroom_",
-      "timestampUtc": "2026-12-21T22:28:58.529Z"
+      "detail": "Applied unified diff (+4/-0 lines) to isolated worktree copy of v72_organism/showrooms/suite_321.html on branch sandbox/dev_20261221223650_proof_job1_showroom_",
+      "timestampUtc": "2026-12-21T22:36:51.248Z"
     },
     {
       "stage": "TEST",
       "status": "DONE",
       "detail": "Verified 100/100 live ESM suite modules + 0 dead buttons + 0 boxed media tags in isolated overlay",
-      "timestampUtc": "2026-12-21T22:28:59.543Z"
+      "timestampUtc": "2026-12-21T22:36:52.172Z"
     },
     {
       "stage": "SCREENSHOT",
       "status": "DONE",
       "detail": "Captured Before/After 1440x900 PNGs (after sha256=3c1f34506e076668..., 0 console errors)",
-      "timestampUtc": "2026-12-21T22:28:59.543Z"
+      "timestampUtc": "2026-12-21T22:36:52.172Z"
     },
     {
       "stage": "AUDIT",
       "status": "DONE",
       "detail": "Secret scanner=0 findings, AST firewall=0 violations, Gemma 4 Vision frames=2, RLVR tuple=PROVADIA-DEV-RLVR-PROOF_JOB1_SHOWROOM_321",
-      "timestampUtc": "2026-12-21T22:28:59.685Z"
+      "timestampUtc": "2026-12-21T22:36:52.305Z"
     },
     {
       "stage": "AWAITING_APPROVAL",
       "status": "READY_FOR_FOUNDER_SIGN_OFF",
       "detail": "Manual Founder gate required: provadia-dev approve proof_job1_showroom_321 --confirm-founder (autoDeployToLive=false)",
-      "timestampUtc": "2026-12-21T22:28:59.685Z"
+      "timestampUtc": "2026-12-21T22:36:52.305Z"
     }
   ],
   "changedFiles": [
@@ -391,7 +391,14 @@
       ]
     },
     "audioInspection": null,
-    "monthlyCostUsd": "0.00"
+    "monthlyCostUsd": "0.00",
+    "bdoPromptCompression": {
+      "rawBypass": false,
+      "originalChars": 967,
+      "compressedChars": 898,
+      "charReductionPct": 7.14,
+      "errorPreservationRatePct": 100
+    }
   },
   "rlvrRecord": {
     "ok": true,
@@ -401,25 +408,25 @@
     "rlvrEvalSummary": {
       "groupHash": "5548186e0c0b08b1cd9cd0bc6847295dae3a97fa4ebb1213e87d4a70702957ab",
       "verifiedPassingCount": 1,
-      "tupleSha256": "676e4cecfab800f4674ac2b30aa32aa6962c9a9e5908f889c936dc6b46108e64",
+      "tupleSha256": "ba2174a7cb1b349e40256eaa29bc23e6ff557db46508ae15bd6c068f01e7eac9",
       "binaryVerificationReward": 1
     },
     "storedRlvrSummary": {
       "ok": true,
       "outPath": "/root/provadia-forge/v72_organism/rlvr/verified_rlvr_grpo_tuples.jsonl",
-      "existingCount": 8,
+      "existingCount": 9,
       "appendedCount": 1,
       "skippedDuplicates": 0,
-      "totalCount": 9
+      "totalCount": 10
     }
   },
   "rfc6962MerkleReceipt": {
     "standard": "RFC-6962-SHA256-MERKLE",
     "treeSize": 4,
-    "merkleRootSha256": "67e9fd7445823d5aed05e354235b2717bfd68f658af4ad62b370e29fc4a6245d",
+    "merkleRootSha256": "02629cdd9b613898c20fe2e3951174d7a67a4b9cf6cbacfc64937388f10683d1",
     "leafHashesHex": [
-      "c7f2f72e8fdc12b18ef384a7e4f57c31e8f5cbb42335b606c8d1c9f45c366241",
-      "fdf042234da61a1c149d8bff0613dde88e5739e5c344f663f46553c68775202b",
+      "3d8c349365bad9ce4378aa4a5a4d9eea15d2073a580a26e6c9b9cb12de1517a0",
+      "d6ba2170461fa768d863d3742713315a9854d0a63c9f72460b39577bc049bc20",
       "73670dc03d57404fce9caf9d19ce957b7b03f6475e42153809ee52258ce60b4f",
       "a82e1264fcdcd6dbad7c4a205aae6d59abf9cfd106eccee19f7b6ddee4df2e38"
     ],
@@ -433,7 +440,7 @@
     "status": "AWAITING_FOUNDER_APPROVAL",
     "instruction": "Modify a copy of showroom suite_321.html card inside an isolated sandbox with Sovereign Operator telemetry seal",
     "mode": "SANDBOX_SHOWROOM_UI_EDIT",
-    "sandboxBranch": "sandbox/dev_20261221222857_proof_job1_showroom_",
+    "sandboxBranch": "sandbox/dev_20261221223650_proof_job1_showroom_",
     "changedFiles": [
       "v72_organism/showrooms/suite_321.html"
     ],
@@ -454,10 +461,10 @@
     },
     "rlvrTrainingTuple": {
       "corpusRecordId": "PROVADIA-DEV-RLVR-PROOF_JOB1_SHOWROOM_321",
-      "tupleSha256": "676e4cecfab800f4674ac2b30aa32aa6962c9a9e5908f889c936dc6b46108e64",
+      "tupleSha256": "ba2174a7cb1b349e40256eaa29bc23e6ff557db46508ae15bd6c068f01e7eac9",
       "binaryReward": 1
     },
-    "rfc6962MerkleRootHex": "67e9fd7445823d5aed05e354235b2717bfd68f658af4ad62b370e29fc4a6245d",
+    "rfc6962MerkleRootHex": "02629cdd9b613898c20fe2e3951174d7a67a4b9cf6cbacfc64937388f10683d1",
     "approveCommand": "provadia-dev approve proof_job1_showroom_321 --confirm-founder",
     "rollbackCommand": "provadia-dev rollback proof_job1_showroom_321",
     "autoDeployToLive": false,

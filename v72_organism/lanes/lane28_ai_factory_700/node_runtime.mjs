@@ -16,6 +16,7 @@ import { CONSTITUTIONAL_LOCKS } from '../../constitution/constitutional_locks.mj
 import { inspectFile298CitizenComputerHealth } from '../../tools/file298_computer_bridge/index.mjs';
 import { getLazyMediaAdaptersRegistry } from '../../tools/lazy_media_bridges/index.mjs';
 import { listBindwidthProfilesAndCandidates } from '../../tools/bindwidth_sizer/index.mjs';
+import { probeCubeSandboxHostCapabilities } from '../../tools/cubesandbox_probe/index.mjs';
 import * as Lane28 from './index.mjs';
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -1083,6 +1084,7 @@ export function buildAndSaveSelfAtlas(bus = null, repoRoot = DEFAULT_REPO_ROOT, 
   const citizenComputerFile298 = inspectFile298CitizenComputerHealth(root);
   const lazyOptionalMitMediaBridges = getLazyMediaAdaptersRegistry();
   const bindwidthHardwareAndCandidates = listBindwidthProfilesAndCandidates(root);
+  const cubeSandboxHostProbe = probeCubeSandboxHostCapabilities({ repoRoot: root });
 
   const atlasPayload = {
     schema: 'PROVADIA_V72_SELF_ATLAS_WHOLE_BRAIN_V1',
@@ -1116,6 +1118,12 @@ export function buildAndSaveSelfAtlas(bus = null, repoRoot = DEFAULT_REPO_ROOT, 
       sovereignCandidatesCatalogSha256: bindwidthHardwareAndCandidates.sovereignCandidatesCatalogSha256,
       zeroWeightDownloadsBytes: 0,
     },
+    cubeSandboxHostProbe: {
+      verdict: cubeSandboxHostProbe.verdict,
+      blockers: cubeSandboxHostProbe.blockers,
+      probeSha256: cubeSandboxHostProbe.probeSha256,
+      downloadedBytes: 0,
+    },
     additiveUpgradeTools: {
       reaSoftwareMcp: 'v72_organism/tools/rea_software_mcp/index.mjs',
       videoUiWatcher: 'v72_organism/tools/video_ui_watcher/index.mjs',
@@ -1124,6 +1132,9 @@ export function buildAndSaveSelfAtlas(bus = null, repoRoot = DEFAULT_REPO_ROOT, 
       file298ComputerBridge: 'v72_organism/tools/file298_computer_bridge/index.mjs',
       lazyMediaBridges: 'v72_organism/tools/lazy_media_bridges/index.mjs',
       bindwidthSizer: 'v72_organism/tools/bindwidth_sizer/index.mjs',
+      bdoOutputCompressor: 'v72_organism/tools/bdo_output_compressor/index.mjs',
+      nomadOfflineArk: 'v72_organism/tools/nomad_offline_ark/index.mjs',
+      cubeSandboxProbe: 'v72_organism/tools/cubesandbox_probe/index.mjs',
       sovereignModelCandidatesJson: 'v72_organism/catalog/sovereign_model_candidates.json',
     },
     diskHeadroom,

@@ -67,7 +67,7 @@
           "organismRole": "Post-RunPod Side-by-Side Dense Benchmark Challenger vs. Qwen3-30B-A3B (3.3B Active MoE) in eval_v72_vs_base.mjs (91 held-out tasks)"
         }
       ],
-      "benchmarkProtocol": "Run eval_v72_vs_base.mjs (91 deterministic 29-lane tasks) comparing dense 512K <think> precision vs. Qwen3-30B-A3B 9.24x Sparse-MoE CPU decode bandwidth advantage."
+      "benchmarkProtocol": "Run eval_v72_vs_base.mjs (91 deterministic 29-lane tasks) comparing dense 512K <think> precision vs. Qwen3-30B-A3B 9.0x Sparse-MoE CPU decode bandwidth advantage."
     },
     {
       "candidateId": "thinking-machines-lab-inkling",
@@ -89,6 +89,33 @@
         "Engineering CAD / B-Rep / circuit schematic visual grounding precision",
         "Native llama.cpp / GGUF mmproj vision encoder support & active-parameter tok/s vs. Gemma 4 26B A4B"
       ]
+    }
+  ],
+  "postRunPodMitSpecialistCandidates": [
+    {
+      "candidateId": "baidu-unlimited-ocr-3b-a0.5b",
+      "hfRepo": "baidu/Unlimited-OCR",
+      "familyName": "Unlimited-OCR",
+      "vendor": "Baidu Open-Source Research",
+      "license": "MIT",
+      "licenseVerifiedPermissive": true,
+      "status": "BOOKMARKED_POST_RUNPOD_LONG_HORIZON_OCR_CANDIDATE",
+      "downloadedBytes": 0,
+      "architecture": "3B Total / 500M (0.5B) Active Sparse-MoE with Rolling Sliding-Window Attention (R-SWA)",
+      "totalParamsB": 3.0,
+      "activeParamsB": 0.5,
+      "kvCacheScaling": "CONSTANT_BOUNDED_KV_CACHE_VIA_R_SWA",
+      "q4KmWeightsGiB": 1.72,
+      "pairedExistingLocalTools": [
+        "tesseract.js (offline WASM/JS OCR)",
+        "pypdf (deterministic text-layer PDF parser)"
+      ],
+      "targetHardwareProfiles": [
+        "hostinger_kvm8_cpu",
+        "local_citizen_laptop_edge",
+        "rtx_pro_6000_blackwell_96gb"
+      ],
+      "organismRole": "Long-horizon multi-hundred-page engineering specification PDF, Living Book, and scanned blueprint/table OCR ingestion without KV-cache OOM growth."
     }
   ],
   "hardwareGatedSkipAndWatchAudit": [
@@ -129,6 +156,22 @@
       "hardwareGateReason": "Even 4-bit quantized weights (~903.3 GiB) exceed the entire 387 GiB Hostinger NVMe drive by 2.3x and require a 12-to-16 GPU H200/B200 datacenter cluster ($15k-$30k/mo burn — violates $0.00/mo Sovereign TCO rule)."
     }
   ],
+  "skippedFrameworksAndPaidWrappersAudit": [
+    {
+      "itemId": "praison-ai-agent-framework",
+      "name": "PraisonAI",
+      "downloadedBytes": 0,
+      "decision": "SKIP_DUPLICATE_OF_RUFLO_AND_PROVADIA_DEV",
+      "reason": "100% redundant with our existing sovereign Clean-Room RuFlo v47.1.0 + Upgrade 4 ruflo_deltas (SQLite WAL ReasoningBank + A_MEMPOISON_PLANFLIP_FIREWALL + Quorum LWW-Element-Set CRDT merge, MetaGate >= 95) + PROVADIA-DEV 5-role DAG harness."
+    },
+    {
+      "itemId": "higgsfield-paid-api-wrappers",
+      "name": "Higgsfield Paid-API Video Wrappers",
+      "downloadedBytes": 0,
+      "decision": "SKIP_PAID_CLOUD_API_FORBIDDEN",
+      "reason": "Requires metered commercial cloud API keys and recurring per-render spend — hard-blocked by our $0.00/mo cloud burn & zero-paid-API lock; superseded locally by Dallas Clounch 240-frame 30fps WebP canvas choreography, EVOLUTION #7/#8, and lazy MIT HyperFrames/OpenCut."
+    }
+  ],
   "lazyZeroByteCompanionTools": [
     {
       "toolId": "meetily-local-meeting-assistant",
@@ -141,6 +184,19 @@
         "EVOLUTION #8 (v72_organism/evolution/src/ugc_engine.mjs)",
         "Coco-Voice MIT Local Rust STT / Offline Whisper",
         "Sovereign Local llama.cpp Action-Item & Minutes Summarizer ($0.00/mo)"
+      ]
+    },
+    {
+      "toolId": "project-nomad-offline-ark",
+      "name": "Project N.O.M.A.D. Sovereign Offline Ark Manifest",
+      "license": "Apache-2.0",
+      "downloadedBytes": 0,
+      "lazyAdapterModule": "v72_organism/tools/nomad_offline_ark/index.mjs",
+      "mcpToolName": "nomad_ark.compile_manifest",
+      "pairedEngines": [
+        "File 298 /computer/ Offline Citizen Computer",
+        "Kiwix Compact-First (125 GB Full Wikipedia Disk Guard)",
+        "ProtoMaps Regional, Kolibri STEM, CyberChef, FlatNotes + Sovereign llama.cpp Only"
       ]
     }
   ]
