@@ -392,7 +392,7 @@ export class HaE01StationsInterfaceV12 {
         </select>
         <label class="ha-metric-lbl">Ephemeral API Key (RAM-Only · Never Saved to Disk/Storage)</label>
         <input type="password" class="ha-input" id="s13-api-key" autocomplete="off" placeholder="Paste ephemeral key into volatile RAM..." />
-        <label class="ha-metric-lbl">Optional Custom / Local Endpoint Override (e.g. Ollama / Local Proxy)</label>
+        <label class="ha-metric-lbl">Optional Custom / Local Endpoint Override (e.g. Magnitude / Local Proxy)</label>
         <input type="text" class="ha-input" id="s13-endpoint" value="${this.app.solnik.customEndpointOverride}" placeholder="Leave blank for official provider endpoint" />
         <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#d8e8f8;margin-bottom:10px;">
           <input type="checkbox" id="s13-consent" ${st13.consentGranted ? 'checked' : ''} />

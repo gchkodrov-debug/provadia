@@ -1,0 +1,17 @@
+# Self-Hosted $0 SearXNG Technical Research Configuration (Staging Only)
+use_default_settings: true
+server:
+  bind_address: "127.0.0.1"
+  port: 4585
+  limiter: false
+  image_proxy: false
+  secret_key: "CHANGE_ON_FOUNDER_GO_LIVE"
+search:
+  safe_search: 1
+  autocomplete: ""
+  formats:
+    - html
+    - json
+outgoing:
+  request_timeout: 5.0
+  enable_http2: true

@@ -1,0 +1,1605 @@
+{
+  "tray": {
+    "settings": "Configuración...",
+    "checkUpdates": "Buscar actualizaciones...",
+    "copyLastTranscript": "Copiar la última transcripción",
+    "unloadModel": "Descargar modelo",
+    "model": "Modelo",
+    "quit": "Salir",
+    "cancel": "Cancelar",
+    "startNotes": "Iniciar notas...",
+    "startRecordingMeeting": "Start recording a meeting",
+    "pasteLastTake": "Pegar la última toma",
+    "copyLastTake": "Copy last take",
+    "openApp": "Open Coco Voice",
+    "stopRecordingMeeting": "Detener la grabación de la reunión"
+  },
+  "sidebar": {
+    "general": "General",
+    "models": "Modelos",
+    "advanced": "Avanzado",
+    "postProcessing": "Post Proceso",
+    "history": "Historial",
+    "debug": "Depuración",
+    "about": "Acerca de",
+    "navigation": "Primary navigation",
+    "home": "Inicio",
+    "voiceSection": "Voz",
+    "recordMeeting": "Grabar una reunión",
+    "meetingHistory": "Historial de reuniones",
+    "askMeetings": "Pregunta a tus reuniones",
+    "foldersAndTemplates": "Carpetas y plantillas",
+    "agentAccess": "Acceso para agentes",
+    "dictationHistory": "Historial de dictado",
+    "perAppProfiles": "Perfiles por aplicación",
+    "wordsAndCleanup": "Palabras y limpieza",
+    "settings": "Configuración",
+    "dictateHeading": "Dicta en cualquier lugar",
+    "dictateBody": "Mantén pulsado tu atajo, habla y suelta. Las palabras se escriben donde esté el cursor.",
+    "changeShortcut": "Cambiar atajo",
+    "recentDictations": "Dictados recientes",
+    "seeAllDictations": "Todos los dictados →",
+    "seeAllMeetings": "Todas las reuniones →",
+    "startRecording": "Iniciar grabación",
+    "meetingReady": "Meeting recording is not available yet.",
+    "meetingsUnavailable": "Meetings is not available on this configuration.",
+    "profilesReady": "Per-app profiles are not available yet.",
+    "cleanupSettings": "Open Settings to enable clean-up",
+    "loadingRecent": "Loading recent dictations…",
+    "recentFailed": "Recent dictations could not be loaded.",
+    "shortcutNotSet": "Shortcut not set",
+    "sectionPlaceholder": "Disponible en esta sección cuando esté activado.",
+    "holdToTalk": "mantén para hablar",
+    "dictationSearchPlaceholder": "Palabras que dijiste",
+    "dictationSearchAria": "Buscar dictados",
+    "cleanedUp": "Limpio",
+    "emptyDictationSearch": "Ningún dictado coincide con tu búsqueda.",
+    "keptDays": "Guardado 30 días",
+    "homeHeading": "Buenos días",
+    "homeMeetingsBody": "Notas y transcripción creadas en este Mac. La grabación solo empieza al pulsar Iniciar.",
+    "recentMeetings": "Reuniones recientes",
+    "more": "Más",
+    "keep": "Conservar",
+    "kept": "Conservado",
+    "editText": "Editar texto",
+    "tryAgain": "Intentar de nuevo"
+  },
+  "onboarding": {
+    "subtitle": "Para comenzar, elige un modelo de transcripción",
+    "existingModelsTitle": "Compatible Models",
+    "downloadModelsTitle": "Available to Download",
+    "showAllModels": "Show all {{total}} models",
+    "showFewerModels": "Show fewer models",
+    "recommended": "Recomendado",
+    "customModelDescription": "Sin soporte oficial",
+    "modelCard": {
+      "accuracy": "precisión",
+      "speed": "velocidad"
+    },
+    "models": {
+      "small": {
+        "name": "Whisper Small",
+        "description": "Rápido y bastante preciso."
+      },
+      "medium": {
+        "name": "Whisper Medium",
+        "description": "Buena precisión, velocidad media"
+      },
+      "turbo": {
+        "name": "Whisper Turbo",
+        "description": "Equilibrio entre precisión y velocidad."
+      },
+      "large": {
+        "name": "Whisper Large",
+        "description": "Buena precisión, pero lento."
+      },
+      "parakeet-tdt-0.6b-v2": {
+        "name": "Parakeet V2",
+        "description": "Solo inglés. El mejor modelo para hablantes de inglés."
+      },
+      "parakeet-tdt-0.6b-v3": {
+        "name": "Parakeet V3",
+        "description": "Rápido y preciso"
+      },
+      "moonshine-base": {
+        "name": "Moonshine Base",
+        "description": "Muy rápido, solo inglés. Maneja bien los acentos."
+      },
+      "moonshine-tiny-streaming-en": {
+        "name": "Moonshine V2 Tiny",
+        "description": "Ultrarrápido, solo inglés"
+      },
+      "moonshine-small-streaming-en": {
+        "name": "Moonshine V2 Small",
+        "description": "Rápido, solo inglés. Buen equilibrio entre velocidad y precisión."
+      },
+      "moonshine-medium-streaming-en": {
+        "name": "Moonshine V2 Medium",
+        "description": "Solo inglés. Alta calidad."
+      },
+      "breeze-asr": {
+        "name": "Breeze ASR",
+        "description": "Optimizado para mandarín taiwanés. Soporte para cambio de código."
+      },
+      "sense-voice-int8": {
+        "name": "SenseVoice",
+        "description": "Muy rápido. Chino, inglés, japonés, coreano, cantonés."
+      },
+      "gigaam-v3-e2e-ctc": {
+        "name": "GigaAM v3",
+        "description": "Reconocimiento de voz en ruso. Rápido y preciso."
+      },
+      "canary-180m-flash": {
+        "name": "Canary 180M Flash",
+        "description": "Muy rápido. Inglés, alemán, español, francés. Soporta traducción."
+      },
+      "canary-1b-v2": {
+        "name": "Canary 1B v2",
+        "description": "Multilingüe preciso. 25 idiomas europeos. Soporta traducción."
+      },
+      "cohere-int8": {
+        "name": "Cohere",
+        "description": "Un modelo grande, más lento, pero muy preciso y multilingüe."
+      }
+    },
+    "errors": {
+      "selectModel": "Failed to select model"
+    },
+    "permissions": {
+      "title": "Permisos Requeridos",
+      "description": "Coco Voice necesita algunos permisos para funcionar correctamente.",
+      "microphone": {
+        "title": "Acceso al Micrófono",
+        "description": "Necesario para escuchar tu voz para la transcripción."
+      },
+      "accessibility": {
+        "title": "Acceso de Accesibilidad",
+        "description": "Necesario para escribir el texto transcrito en tus aplicaciones.",
+        "stale": {
+          "description": "macOS muestra Coco Voice como permitido, pero la entrada está desactualizada (suele pasar tras una actualización), así que pegar no funcionará. Para solucionarlo:",
+          "step1": "Abre Ajustes del Sistema › Privacidad y seguridad y luego la lista de apps con permiso para controlar tu Mac.",
+          "step2": "Selecciona Coco Voice y elimínalo con el botón menos (-).",
+          "step3": "Vuelve a añadir Coco Voice con el botón más (+) y actívalo.",
+          "checkAgain": "Comprobar de nuevo",
+          "continueWithoutTyping": "Continue without typing"
+        }
+      },
+      "grant": "Conceder Permiso",
+      "granted": "Concedido",
+      "waiting": "Esperando...",
+      "allGranted": "¡Todo listo!",
+      "errors": {
+        "checkFailed": "Error al verificar permisos. Por favor, inténtalo de nuevo.",
+        "requestFailed": "Error al solicitar permiso. Por favor, inténtalo de nuevo."
+      }
+    },
+    "tryIt": {
+      "title": "Try it",
+      "prompt": "Hold {{shortcut}} and say: \"Monday, scratch that, Tuesday\"",
+      "cleanedResult": "Tuesday.",
+      "done": "Done",
+      "cleanupExplanation": "La limpieza eliminó \"Lunes, perdón\". Así se limpia cada dictado.",
+      "cleanupExplanationCustom": "La limpieza eliminó \"{{dropped}}\". Así se limpia cada dictado.",
+      "inputAria": "Pruébalo aquí"
+    },
+    "measuredReason": "Menos palabras erróneas entre {{compared}} modelos medidos: {{wrong}} por cada 100 palabras, {{speed}}× más rápido que el tiempo real, {{memory}} MB de memoria.",
+    "staleAx": {
+      "eyebrow": "Ajustes del Sistema",
+      "heading": "Coco Voice está activado, pero macOS sigue bloqueándolo",
+      "step1": "1. En Ajustes del Sistema › Privacidad y seguridad, abre la lista de apps con permiso para controlar tu Mac, selecciona Coco Voice y pulsa menos (−).",
+      "step2": "2. Pulsa más (+), elige Aplicaciones → Coco Voice y actívalo.",
+      "step3": "3. Vuelve aquí. Comprobamos de nuevo automáticamente.",
+      "subtitle": "Esto ocurre tras una actualización: macOS conserva la entrada anterior. Tres pasos lo resuelven:"
+    },
+    "welcome": {
+      "accessibilityDesc": "Para escribir tus palabras en otras apps",
+      "accessibilityTitle": "Accesibilidad",
+      "allowMicrophone": "Permitir micrófono",
+      "allowed": "Permitido",
+      "continueWithoutTypingHint": "Tus palabras irán al portapapeles. Puedes activar la escritura después.",
+      "eyebrow": "Bienvenido",
+      "heading": "Coco Voice convierte tu voz en texto, en este Mac",
+      "microphoneDesc": "Para escucharte",
+      "microphoneTitle": "Micrófono",
+      "openAccessibility": "Abrir ajustes de Accesibilidad",
+      "subtitle": "Dos permisos y la descarga de un modelo. Alrededor de un minuto."
+    },
+    "download": {
+      "cancelAria": "Cancelar descarga de {{model}}",
+      "cancelledMessage": "Descarga cancelada. No se guardó nada.",
+      "defaultModel": "Modelo de voz",
+      "eyebrow": "Modelo de voz",
+      "failedChecksum": "La descarga se detuvo: el archivo no pasó la verificación. No se guardó nada.",
+      "failedDiskSpace": "La descarga se detuvo: no hay suficiente espacio en disco. No se guardó nada.",
+      "failedNetwork": "La descarga se detuvo: se perdió la conexión en {{doneMb}} MB. No se guardó nada.",
+      "failedOther": "La descarga se detuvo en {{doneMb}} MB. No se guardó nada.",
+      "heading": "Descargando {{model}}",
+      "modelSize": "{{model}} · {{sizeMb}} MB",
+      "preparing": "Preparando modelo…",
+      "progressAnnounce": "{{percent}} % descargado",
+      "progressAria": "Progreso de descarga de {{model}}",
+      "progressEta": "{{doneMb}} MB de {{totalMb}} MB · unos {{seconds}} segundos restantes",
+      "progressOf": "{{doneMb}} MB de {{totalMb}} MB",
+      "verifying": "Verificando descarga…"
+    }
+  },
+  "modelSelector": {
+    "custom": "Personalizado",
+    "streaming": "Streaming",
+    "active": "Activo",
+    "switching": "Cambiando...",
+    "noModelsAvailable": "No hay modelos disponibles",
+    "verifying": "Verificando {{modelName}}...",
+    "verifyingGeneric": "Verificando...",
+    "extracting": "Extrayendo {{modelName}}...",
+    "extractingMultiple": "Extrayendo {{count}} modelos...",
+    "extractingGeneric": "Extrayendo...",
+    "downloading": "Descargando {{percentage}}%",
+    "downloadingMultiple": "Descargando {{count}} modelos...",
+    "modelReady": "Modelo Listo",
+    "loading": "Cargando {{modelName}}...",
+    "loadingGeneric": "Cargando...",
+    "modelError": "Error del Modelo",
+    "modelUnloaded": "Modelo Descargado",
+    "noModelDownloadRequired": "Sin Modelo - Descarga Requerida",
+    "deleteModel": "Eliminar {{modelName}}",
+    "downloadSpeed": "{{speed}} MB/s",
+    "capabilities": {
+      "languageSelection": "Soporta múltiples idiomas de entrada",
+      "languageCount": "{{total}} languages",
+      "translation": "Puede traducir al inglés",
+      "translate": "Traducir al inglés",
+      "singleLanguage": "Solo admite este idioma",
+      "languageOnly": "Solo {{language}}",
+      "streaming": "Muestra la transcripción en vivo mientras hablas"
+    },
+    "cancel": "Cancelar",
+    "cancelDownload": "Cancelar descarga",
+    "legacy": "Heredado",
+    "licence": "Licencia: {{licence}}",
+    "downloadFailed": {
+      "network": "Error en la descarga: comprueba tu conexión a internet.",
+      "diskSpace": "Error en la descarga: no hay suficiente espacio en disco.",
+      "checksum": "Error en la descarga: el archivo no superó la comprobación de integridad.",
+      "other": "Error en la descarga.",
+      "retry": "Reintentar",
+      "skip": "Omitir por ahora"
+    }
+  },
+  "settings": {
+    "modelSettings": {
+      "title": "Configuración de {{model}}"
+    },
+    "models": {
+      "title": "Modelos de Transcripción",
+      "description": "Selecciona un modelo de transcripción o descarga modelos adicionales. Diferentes modelos ofrecen distintos niveles de precisión y velocidad.",
+      "deleteConfirm": "¿Estás seguro de que deseas eliminar {{modelName}}? Necesitarás descargarlo de nuevo para usarlo.",
+      "deleteActiveConfirm": "{{modelName}} es tu modelo activo. Eliminarlo detendrá las transcripciones hasta que selecciones un nuevo modelo. ¿Estás seguro?",
+      "deleteTitle": "Eliminar modelo",
+      "filters": {
+        "allLanguages": "Todos los idiomas"
+      },
+      "noModelsMatch": "Ningún modelo coincide con este filtro.",
+      "yourModels": "Modelos descargados",
+      "availableModels": "Disponibles para descargar",
+      "searchPlaceholder": "Buscar modelos por nombre…",
+      "rescan": {
+        "label": "Volver a escanear",
+        "tooltip": "Vuelve a escanear en busca de modelos añadidos a la carpeta de modelos o a la caché de Hugging Face fuera de Coco Voice"
+      },
+      "rescanning": "Volviendo a escanear…"
+    },
+    "general": {
+      "title": "General",
+      "shortcut": {
+        "title": "Atajos de Coco Voice",
+        "description": "Configura atajos de teclado para activar la grabación de voz a texto",
+        "loading": "Cargando atajos...",
+        "none": "No hay atajos configurados",
+        "notFound": "Atajo no encontrado",
+        "pressKeys": "Presiona teclas...",
+        "bindings": {
+          "transcribe": {
+            "name": "Atajo de Transcripción",
+            "description": "El atajo de teclado para grabar y transcribir tu voz."
+          },
+          "cancel": {
+            "name": "Atajo de Cancelar",
+            "description": "El atajo de teclado para cancelar la grabación actual."
+          },
+          "transcribe_with_post_process": {
+            "name": "Tecla de Post Procesamiento",
+            "description": "Opcional: Una tecla de acceso rápido dedicada que siempre aplica post procesamiento con IA a tu transcripción."
+          },
+          "correction": {
+            "name": "Decir corrección",
+            "description": "El atajo de teclado para decir una corrección que reemplaza tu último dictado. Asigna una tecla para activarlo."
+          }
+        },
+        "errors": {
+          "restore": "Error al restaurar el atajo original",
+          "set": "Error al configurar el atajo: {{error}}",
+          "reset": "Error al restablecer el atajo al valor original"
+        }
+      },
+      "language": {
+        "title": "Idioma",
+        "description": "Selecciona el idioma para el reconocimiento de voz. Auto detectará automáticamente el idioma, mientras que seleccionar un idioma específico puede mejorar la precisión para ese idioma.",
+        "searchPlaceholder": "Buscar idiomas...",
+        "noResults": "No se encontraron idiomas",
+        "auto": "Auto"
+      },
+      "pushToTalk": {
+        "label": "Presionar para Hablar",
+        "description": "Mantén presionado para grabar, suelta para detener"
+      }
+    },
+    "sound": {
+      "title": "Sonido",
+      "microphone": {
+        "title": "Micrófono",
+        "description": "Selecciona tu dispositivo de micrófono preferido",
+        "placeholder": "Seleccionar micrófono...",
+        "loading": "Cargando..."
+      },
+      "audioFeedback": {
+        "label": "Retroalimentación de Audio",
+        "description": "Reproducir sonido cuando la grabación inicia y se detiene"
+      },
+      "outputDevice": {
+        "title": "Dispositivo de Salida",
+        "description": "Selecciona tu dispositivo de salida de audio preferido para los sonidos de retroalimentación",
+        "placeholder": "Seleccionar dispositivo de salida...",
+        "loading": "Cargando..."
+      },
+      "volume": {
+        "title": "Volumen",
+        "description": "Ajusta el volumen de los sonidos de retroalimentación de audio"
+      }
+    },
+    "advanced": {
+      "groups": {
+        "app": "Aplicación",
+        "output": "Salida",
+        "transcription": "Transcripción",
+        "history": "Historial",
+        "experimental": "Experimental"
+      },
+      "experimentalToggle": {
+        "label": "Funciones Experimentales",
+        "description": "Habilitar funciones experimentales que aún están en desarrollo."
+      },
+      "lazyStreamClose": {
+        "label": "Mantener micrófono abierto entre transcripciones",
+        "description": "Mantiene el flujo del micrófono abierto durante 30 segundos después de detener la grabación, reduciendo la latencia en transcripciones consecutivas. Puede degradar la calidad del audio Bluetooth mientras está activo."
+      },
+      "acceleration": {
+        "transcribe": {
+          "title": "Aceleración de Whisper",
+          "description": "Aceleración por hardware para modelos Whisper. Auto usa GPU si está disponible (Metal en macOS, Vulkan en Windows/Linux)."
+        },
+        "ort": {
+          "title": "Aceleración de ONNX",
+          "description": "Aceleración por hardware para modelos ONNX (Parakeet, Canary, Moonshine, etc.). DirectML en Windows es experimental. Los modelos pueden fallar al transcribir."
+        },
+        "gpuDevice": {
+          "auto": "Auto"
+        }
+      },
+      "startHidden": {
+        "label": "Iniciar Oculto",
+        "description": "Lanzar en la bandeja del sistema sin abrir la ventana."
+      },
+      "autostart": {
+        "label": "Iniciar al Arranque",
+        "description": "Iniciar Coco Voice automáticamente cuando inicies sesión en tu computadora."
+      },
+      "showTrayIcon": {
+        "label": "Mostrar Icono de Bandeja",
+        "description": "Mostrar el icono de Coco Voice en la bandeja del sistema."
+      },
+      "overlay": {
+        "style": {
+          "title": "Overlay",
+          "description": "Choose the recording overlay: None hides it, Minimal shows a compact pill, Live shows transcription in real time as you speak (streaming-capable models only — look for the Streaming badge in the model picker). On Linux 'None' is recommended.",
+          "options": {
+            "none": "Ninguna",
+            "minimal": "Minimal",
+            "live": "Live"
+          }
+        },
+        "position": {
+          "title": "Posición de Superposición",
+          "description": "Mostrar superposición de retroalimentación visual durante la grabación y transcripción. En Linux se recomienda 'Ninguna'.",
+          "options": {
+            "bottom": "Abajo",
+            "top": "Arriba"
+          }
+        }
+      },
+      "pasteMethod": {
+        "title": "Método de Pegado",
+        "description": "Elige cómo se inserta el texto. Directo: simula escritura mediante entrada del sistema. Ninguno: omite el pegado, solo actualiza historial/portapapeles.",
+        "options": {
+          "clipboard": "Portapapeles ({{modifier}}+V)",
+          "clipboardCtrlShiftV": "Portapapeles (Ctrl+Shift+V)",
+          "clipboardShiftInsert": "Portapapeles (Shift+Insert)",
+          "direct": "Directo",
+          "none": "Ninguno",
+          "externalScript": "Script externo"
+        },
+        "externalScriptPlaceholder": "/ruta/a/su/script.sh"
+      },
+      "typingTool": {
+        "title": "Herramienta de Escritura",
+        "description": "Elige qué herramienta de escritura de Linux usar para el método de pegado directo. Auto detectará y usará automáticamente la mejor herramienta disponible para tu sistema.",
+        "options": {
+          "auto": "Auto (Recomendado)"
+        }
+      },
+      "clipboardHandling": {
+        "title": "Manejo del Portapapeles",
+        "description": "No Modificar Portapapeles conserva el contenido actual de tu portapapeles después de la transcripción. Copiar al Portapapeles deja el resultado de la transcripción en tu portapapeles después de pegar.",
+        "options": {
+          "dontModify": "No Modificar Portapapeles",
+          "copyToClipboard": "Copiar al Portapapeles"
+        },
+        "privacyHint": "Otras aplicaciones y herramientas del portapapeles pueden ver el texto del portapapeles, y el Portapapeles universal puede copiarlo en tus otros dispositivos Apple."
+      },
+      "autoSubmit": {
+        "title": "Envío automático",
+        "description": "Envía automáticamente la combinación de teclas seleccionada después de insertar el texto. Cmd+Enter se aplica en macOS, mientras que Windows/Linux usan Super+Enter.",
+        "options": {
+          "off": "Desactivado",
+          "enter": "Enter",
+          "cmdEnter": "Cmd+Enter",
+          "superEnter": "Super+Enter",
+          "ctrlEnter": "Ctrl+Enter"
+        }
+      },
+      "translateToEnglish": {
+        "label": "Traducir al Inglés",
+        "description": "Traducir automáticamente el habla de otros idiomas al inglés durante la transcripción."
+      },
+      "modelUnload": {
+        "title": "Descargar Modelo",
+        "description": "Liberar automáticamente la memoria GPU/CPU cuando el modelo no se ha usado durante el tiempo especificado",
+        "options": {
+          "never": "Nunca",
+          "immediately": "Inmediatamente",
+          "min2": "Después de 2 minutos",
+          "min5": "Después de 5 minutos",
+          "min10": "Después de 10 minutos",
+          "min15": "Después de 15 minutos",
+          "hour1": "Después de 1 hora",
+          "sec15": "Después de 15 segundos (Depuración)"
+        }
+      },
+      "customWords": {
+        "title": "Palabras Personalizadas",
+        "description": "Agrega palabras que a menudo se escuchan mal o se escriben incorrectamente durante la transcripción. El sistema corregirá automáticamente palabras similares para que coincidan con tu lista.",
+        "placeholder": "Agregar una palabra",
+        "add": "Agregar",
+        "remove": "Eliminar {{word}}",
+        "duplicate": "\"{{word}}\" ya existe"
+      },
+      "voiceActivityDetection": {
+        "title": "Voice Activity Detection",
+        "description": "Filter silence from recordings. Streaming-capable models use a longer VAD tail; disabling VAD records raw audio."
+      },
+      "corrections": {
+        "title": "Correcciones",
+        "description": "Sustituye palabras o frases concretas en el texto final sin distinguir mayúsculas y minúsculas.",
+        "fromPlaceholder": "De",
+        "toPlaceholder": "A",
+        "duplicate": "Ya existe una corrección para \"{{word}}\"",
+        "remove": "Eliminar corrección de {{from}} a {{to}}"
+      }
+    },
+    "postProcessing": {
+      "hotkey": {
+        "title": "Tecla de acceso rápido"
+      },
+      "correction": {
+        "title": "Corrección iterativa",
+        "toggleLabel": "Decir correcciones",
+        "toggleDescription": "Añade un atajo explícito que pulsas para reemplazar tu último dictado con una corrección hablada. Nunca se activa solo por palabras clave. Pulsa la tecla asignada, di la corrección y el texto anterior se edita en el mismo lugar."
+      },
+      "api": {
+        "title": "API (Compatible con OpenAI)",
+        "provider": {
+          "title": "Proveedor",
+          "description": "Selecciona un proveedor compatible con OpenAI."
+        },
+        "appleIntelligence": {
+          "unavailable": "Apple Intelligence no está disponible en este dispositivo. Requiere un Mac con Apple Silicon ejecutando macOS Tahoe (26.0) o posterior con Apple Intelligence habilitado en Ajustes del Sistema."
+        },
+        "baseUrl": {
+          "title": "URL Base",
+          "description": "URL base de la API para el proveedor seleccionado. Solo se puede editar el proveedor personalizado.",
+          "placeholder": "https://api.openai.com/v1"
+        },
+        "apiKey": {
+          "title": "Clave API",
+          "description": "Clave API para el proveedor seleccionado.",
+          "placeholder": "sk-..."
+        },
+        "model": {
+          "title": "Modelo",
+          "descriptionCustom": "Proporciona el identificador del modelo esperado por tu endpoint personalizado.",
+          "descriptionDefault": "Elige un modelo expuesto por el proveedor seleccionado.",
+          "placeholderWithOptions": "Buscar o seleccionar un modelo",
+          "placeholderNoOptions": "Escribe un nombre de modelo",
+          "refreshModels": "Actualizar modelos"
+        },
+        "localLlm": {
+          "title": "Modelo local",
+          "description": "Se ejecuta en este Mac: cuando corriges lo que acabas de decir (\"scratch that\", \"I mean\"), conserva solo lo que querías decir y no omite ninguna palabra. Para revisar muletillas y la ortografía, usa un proveedor en la nube.",
+          "notDownloaded": "No descargado",
+          "downloading": "Descargando {{percent}}%",
+          "ready": "Listo",
+          "download": "Descargar",
+          "cancel": "Cancelar",
+          "checking": "Comprobando...",
+          "unavailable": "El modelo local no está disponible."
+        }
+      },
+      "prompts": {
+        "title": "Prompt",
+        "selectedPrompt": {
+          "title": "Prompt Seleccionado",
+          "description": "Selecciona una plantilla para refinar las transcripciones o crea una nueva. Usa ${output} dentro del texto del prompt para hacer referencia a la transcripción capturada."
+        },
+        "noPrompts": "No hay prompts disponibles",
+        "selectPrompt": "Seleccionar un prompt",
+        "createNew": "Crear Nuevo Prompt",
+        "promptLabel": "Etiqueta del Prompt",
+        "promptLabelPlaceholder": "Ingresa el nombre del prompt",
+        "promptInstructions": "Instrucciones del Prompt",
+        "promptInstructionsPlaceholder": "Escribe las instrucciones para ejecutar después de la transcripción. Ejemplo: Mejora la gramática y claridad del siguiente texto: ${output}",
+        "promptTip": "Consejo: Usa <code>${output}</code> para insertar el texto transcrito en tu prompt.",
+        "updatePrompt": "Actualizar Prompt",
+        "deletePrompt": "Eliminar Prompt",
+        "createPrompt": "Crear Prompt",
+        "cancel": "Cancelar",
+        "selectToEdit": "Selecciona un prompt arriba para ver y editar sus detalles.",
+        "createFirst": "Haz clic en 'Crear Nuevo Prompt' arriba para crear tu primer prompt de post procesamiento."
+      }
+    },
+    "history": {
+      "title": "Historial",
+      "openFolder": "Abrir Carpeta de Grabaciones",
+      "loading": "Cargando historial...",
+      "empty": "Aún no hay transcripciones. ¡Comienza a grabar para crear tu historial!",
+      "copyToClipboard": "Copiar transcripción al portapapeles",
+      "save": "Guardar transcripción",
+      "unsave": "Eliminar de guardados",
+      "delete": "Eliminar entrada",
+      "deleteError": "Error al eliminar la entrada. Por favor, intenta de nuevo.",
+      "retranscribe": "Re-transcribir",
+      "retranscribeError": "No se pudo re-transcribir. Por favor, inténtalo de nuevo.",
+      "transcribing": "Transcribiendo...",
+      "transcriptionFailed": "La transcripción falló. Puedes re-transcribir usando el ícono de reintentar.",
+      "edit": "Editar",
+      "saveEdit": "Guardar",
+      "editError": "No se pudo guardar el cambio",
+      "learnedOne": "Corrección aprendida: \"{{from}}\" → \"{{to}}\"",
+      "learnedMany": "Se aprendieron {{count}} correcciones de tu edición",
+      "keepDictationsHeading": "Conservar dictados",
+      "keepLabel": "Conservar",
+      "optionNever": "Nunca",
+      "option24Hours": "24 horas",
+      "option30Days": "30 días",
+      "optionForever": "Para siempre",
+      "keepAudioTitle": "Conservar el audio",
+      "keepAudioOffDesc": "Desactivado: solo se guarda el texto",
+      "keepAudioOnDesc": "Activado: se guarda el audio junto con el texto",
+      "neverFooter": "Nunca: no se escribe ni texto ni audio en el disco. El historial permanece vacío.",
+      "kept24HoursBadge": "Guardado 24 horas",
+      "keptForeverBadge": "Guardado para siempre"
+    },
+    "debug": {
+      "title": "Depuración",
+      "logDirectory": {
+        "title": "Directorio de Registros",
+        "description": "Ubicación donde se almacenan los archivos de registro"
+      },
+      "logLevel": {
+        "title": "Nivel de Registro",
+        "description": "Establece el nivel de detalle del registro"
+      },
+      "liveLogs": {
+        "title": "Registros en Vivo",
+        "description": "Transmite los registros de la aplicación en tiempo real para diagnosticar problemas sin abrir el archivo de registro. Solo se muestran los registros emitidos mientras este panel está abierto; respeta el ajuste de Nivel de Registro de arriba.",
+        "live": "En Vivo",
+        "paused": "En Pausa",
+        "pause": "Pausar",
+        "resume": "Reanudar",
+        "copied": "Copiado",
+        "lineCount": "{{count}} líneas",
+        "empty": "Esperando registros… Las entradas aparecerán aquí a medida que la aplicación las emita."
+      },
+      "updateChecks": {
+        "label": "Buscar Actualizaciones",
+        "description": "Buscar automáticamente nuevas versiones de Coco Voice"
+      },
+      "soundTheme": {
+        "label": "Tema de Sonido",
+        "description": "Elige un tema de sonido para la retroalimentación de inicio y parada de grabación",
+        "preview": "Escuchar tema de sonido"
+      },
+      "wordCorrectionThreshold": {
+        "title": "Umbral de Corrección de Palabras",
+        "description": "Sensibilidad para correcciones de palabras personalizadas"
+      },
+      "historyLimit": {
+        "title": "Límite de Historial",
+        "description": "Número máximo de entradas de historial a conservar",
+        "entries": "entradas"
+      },
+      "recordingRetention": {
+        "title": "Eliminación automática de grabaciones",
+        "description": "Eliminar automáticamente grabaciones antiguas para ahorrar espacio",
+        "never": "Nunca",
+        "preserveLimit": "Mantener las últimas {{count}}",
+        "days3": "Después de 3 días",
+        "weeks2": "Después de 2 semanas",
+        "months3": "Después de 3 meses",
+        "placeholder": "Seleccionar período de retención..."
+      },
+      "alwaysOnMicrophone": {
+        "label": "Micrófono Siempre Activo",
+        "description": "Mantener el micrófono activo para una respuesta más rápida"
+      },
+      "clamshellMicrophone": {
+        "title": "Micrófono en Modo Clamshell",
+        "description": "Micrófono a usar cuando la tapa del portátil está cerrada"
+      },
+      "postProcessingToggle": {
+        "label": "Post Procesamiento",
+        "description": "Habilitar refinamiento de texto impulsado por IA después de la transcripción"
+      },
+      "muteWhileRecording": {
+        "label": "Silenciar Durante la Grabación",
+        "description": "Silenciar el audio del sistema durante la grabación"
+      },
+      "appendTrailingSpace": {
+        "label": "Agregar Espacio Final",
+        "description": "Agregar un espacio después de la transcripción pegada"
+      },
+      "keyboardImplementation": {
+        "title": "Implementación del teclado",
+        "description": "Elige el sistema que gestiona los atajos de teclado.",
+        "bindingsReset": "Los atajos de teclado eran incompatibles y se restablecieron a los valores predeterminados"
+      },
+      "paths": {
+        "appData": "Datos de la Aplicación:",
+        "models": "Modelos:",
+        "settings": "Configuración:",
+        "title": "Rutas de la aplicación",
+        "description": "Carpetas y archivos internos para diagnóstico"
+      },
+      "pasteDelay": {
+        "title": "Retraso de pegado (antes)",
+        "description": "Retraso (en milisegundos) después de copiar el texto, antes de enviar la pulsación de tecla de pegar. Auméntelo si no se pega nada."
+      },
+      "pasteDelayAfter": {
+        "title": "Retraso de pegado (después)",
+        "description": "Retraso (en milisegundos) después de la pulsación de tecla de pegar, antes de restaurar el portapapeles anterior. Auméntelo si se pega el contenido antiguo del portapapeles en lugar de la transcripción."
+      },
+      "recordingBuffer": {
+        "title": "Búfer de grabación adicional",
+        "description": "Tiempo adicional (en milisegundos) para seguir grabando después de soltar la tecla, para capturar el audio restante. 0 = sin búfer adicional."
+      },
+      "whatsNewPreview": {
+        "title": "Vista previa de novedades",
+        "description": "Abrir la nota de la versión incluida más reciente sin marcarla como vista",
+        "button": "Vista previa",
+        "noNotes": "No se encontraron notas de la versión incluidas",
+        "error": "No se pudo mostrar la vista previa de las notas de la versión"
+      }
+    },
+    "about": {
+      "title": "Acerca de",
+      "version": {
+        "title": "Versión",
+        "description": "Versión actual de Coco Voice"
+      },
+      "appDataDirectory": {
+        "title": "Directorio de Datos de la Aplicación",
+        "description": "Ubicación donde Coco Voice almacena sus datos"
+      },
+      "sourceCode": {
+        "title": "Código Fuente",
+        "description": "Ver código fuente y contribuir",
+        "button": "Ver en GitHub"
+      },
+      "acknowledgments": {
+        "title": "Reconocimientos",
+        "ggml": {
+          "title": "ggml",
+          "description": "Inferencia de alto rendimiento del modelo de reconocimiento automático de voz Whisper de OpenAI",
+          "details": "Coco Voice usa ggml para procesamiento de voz a texto rápido y local. Gracias al increíble trabajo de Georgi Gerganov y colaboradores."
+        },
+        "ccByModelDetails": "Con licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "ccByModelDetails_changed": "Con licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modificado: convertido a {{format}} por {{converter}}."
+      },
+      "whatsNewUpdates": {
+        "label": "Mostrar novedades",
+        "description": "Mostrar notas de la versión después de las actualizaciones de Coco Voice"
+      }
+    },
+    "online": {
+      "eyebrow": "Configuración",
+      "title": "Qué se conecta a internet",
+      "intro": "Tu voz se convierte en texto en este Mac. Estos son los destinos con los que esta versión de Coco Voice puede comunicarse y qué recibe cada uno.",
+      "leavesLabel": "Sale de tu Mac:",
+      "openHeading": "Al abrir la aplicación y mientras está en ejecución",
+      "githubName": "GitHub (versiones de Coco Voice)",
+      "githubWhen": "Al iniciar y luego aproximadamente cada 6 horas mientras la aplicación está en ejecución, cuando la búsqueda de actualizaciones está activada en Configuración",
+      "githubLeaves": "una solicitud de la lista de versiones y otra del archivo de actualización cuando se encuentra una versión nueva. Sin voz ni texto.",
+      "updateChecksOn": "Búsqueda de actualizaciones activa",
+      "updateChecksOff": "Búsqueda de actualizaciones desactivada",
+      "clickHeading": "Solo cuando haces clic",
+      "modelFilesName": "Archivos de modelos de Coco Voice",
+      "modelFilesWhen": "Cuando haces clic en Descargar en un modelo de voz integrado.",
+      "modelFilesLeaves": "el nombre del archivo de modelo solicitado. Sin voz ni texto.",
+      "huggingFaceWhen": "Cuando haces clic en Descargar en un modelo del catálogo o pulsas su licencia para abrirla en el navegador.",
+      "huggingFaceLeaves": "el nombre del modelo, la versión y el nombre del archivo, además de un token de Hugging Face si ya está configurado en este Mac. Sin voz ni texto.",
+      "cleanupHeading": "Solo cuando eliges un proveedor de limpieza",
+      "cloudWhen": "Cuando se ejecuta la limpieza con el proveedor en la nube que elegiste.",
+      "cloudLeaves": "el texto de lo que dijiste, las instrucciones de limpieza y tu clave de API. Al listar modelos solo se envía tu clave de API.",
+      "customName": "Limpieza personalizada (Ollama)",
+      "customWhen": "Cuando se ejecuta la limpieza con Personalizado como proveedor elegido. Habla con un programa en este Mac a menos que cambies su dirección.",
+      "customLeaves": "nada con la dirección inicial. El texto de lo que dijiste y las instrucciones de limpieza van al programa en este Mac.",
+      "staysOnMac": "Se queda en este Mac",
+      "onDeviceNote": "La limpieza en el dispositivo (Apple Intelligence o el modelo local) no se comunica con ninguno de estos destinos."
+    },
+    "agentsCanAsk": {
+      "title": "Los agentes pueden preguntarte",
+      "label": "Permitir que agentes locales te pregunten por voz",
+      "description": "Al activarlo, los agentes locales en este Mac pueden mostrar una pregunta breve en la píldora para que respondas con tu voz.",
+      "descriptionWithMeetings": "Al activarlo, los agentes locales en este Mac pueden mostrar una pregunta breve en la píldora para que respondas con tu voz. Para que también puedan leer tus reuniones, activa Reuniones → Acceso para agentes.",
+      "offByDefault": "Desactivado por defecto · Permanece en este Mac",
+      "connectLabel": "Comando stdio local para tu agente",
+      "copyCommand": "Copiar"
+    },
+    "focusedText": {
+      "title": "Contexto en el cuadro activo",
+      "readBoxLabel": "Leer el cuadro de texto activo para ajustar espacios, mayúsculas y ediciones por voz",
+      "readBoxDescription": "Lee hasta 4.096 caracteres antes del cursor en este Mac para ajustar puntuación y correcciones por voz. Nunca lee contraseñas ni apps bloqueadas.",
+      "windowContextLabel": "Coincidir también con nombres visibles en la ventana activa",
+      "windowContextDescription": "Conserva las mayúsculas de identificadores y nombres visibles en el título de la ventana activa en este Mac.",
+      "privacyNote": "Se lee solo localmente en este Mac — nunca se registra, guarda en el historial ni se envía a modelos en la nube.",
+      "offByDefaultBadge": "Desactivado por defecto · Permanece en este Mac"
+    }
+  },
+  "footer": {
+    "checkingUpdates": "Buscando actualizaciones...",
+    "updateAvailableShort": "Actualización disponible",
+    "upToDate": "Actualizado",
+    "updateCheckingDisabled": "Búsqueda de Actualizaciones Deshabilitada",
+    "downloading": "Descargando... {{progress}}%",
+    "installing": "Instalando...",
+    "preparing": "Preparando...",
+    "checkForUpdates": "Buscar actualizaciones",
+    "portableUpdateTitle": "Actualización manual necesaria",
+    "portableUpdateMessage": "Las instalaciones portátiles no se pueden actualizar automáticamente. Para actualizar: descarga el instalador NSIS más reciente desde GitHub Releases, instálalo en la misma carpeta y luego copia tu carpeta Data/ (ajustes, modelos, grabaciones) de la versión anterior a la nueva.",
+    "portableUpdateButton": "Abrir GitHub Releases"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "delete": "Eliminar",
+    "close": "Cerrar",
+    "open": "Abrir",
+    "copy": "Copiar",
+    "clear": "Limpiar",
+    "noOptionsFound": "No se encontraron opciones",
+    "selectOption": "Selecciona una opción...",
+    "notAvailable": "No disponible",
+    "moreInfo": "Más información",
+    "play": "Reproducir",
+    "pause": "Pausar"
+  },
+  "accessibility": {
+    "permissionsDescription": "Coco Voice necesita permisos de accesibilidad para escribir texto transcrito.",
+    "openSettings": "Abrir Ajustes del Sistema"
+  },
+  "errors": {
+    "loadDirectory": "Error al cargar el directorio: {{error}}",
+    "micPermissionDeniedTitle": "Acceso al micrófono denegado",
+    "micPermissionDenied": {
+      "generic": "El sistema operativo denegó el acceso al micrófono. Por favor, conceda el permiso del micrófono en la configuración del sistema.",
+      "windows": "Active el acceso al micrófono en Configuración → Privacidad y seguridad → Micrófono (incluido el acceso de aplicaciones de escritorio).",
+      "macos": "Conceda el acceso al micrófono en Ajustes del Sistema → Privacidad y seguridad → Micrófono.",
+      "linux": "Conceda el acceso al micrófono en la configuración de sonido o privacidad de su sistema."
+    },
+    "noInputDeviceTitle": "No se encontró micrófono",
+    "noInputDevice": "No se detectó ningún dispositivo de entrada de audio. Conecta un micrófono o auriculares e inténtalo de nuevo.",
+    "recordingFailed": "Error al iniciar la grabación: {{error}}",
+    "modelLoadFailed": "Error al cargar el modelo: {{model}}",
+    "modelLoadFailedUnknown": "modelo desconocido",
+    "transcriptionFailedTitle": "Error de transcripción",
+    "pasteNotice": {
+      "clipboardAndHistory": "Puede que el pegado no haya funcionado. Tus palabras están en el portapapeles y en el Historial.",
+      "clipboardOnly": "Puede que el pegado no haya funcionado. Tus palabras están en el portapapeles.",
+      "historyOnly": "Puede que el pegado no haya funcionado. Tus palabras están en el Historial.",
+      "neither": "Puede que el pegado no haya funcionado."
+    },
+    "shortcutRegistrationFailedTitle": "No se pudo configurar un atajo",
+    "shortcutRegistrationFailedTaken": "Otra aplicación ya usa {{binding}}. Elige otra tecla en Configuración, o cierra esa aplicación e inténtalo de nuevo.",
+    "shortcutRegistrationFailedRejected": "{{binding}} no se puede usar como atajo. Elige otra tecla en Configuración.",
+    "shortcutRegistrationFailedOther": "{{binding}} no se pudo configurar. Inténtalo de nuevo, o elige otra tecla en Configuración.",
+    "shortcutRegistrationFailedPermission": "Activa Coco Voice en Ajustes del Sistema y vuelve aquí. Tu atajo empezará a funcionar solo.",
+    "shortcutRegistrationFailedMore": " (+{{count}} más)",
+    "shortcutRegistrationOpenSettings": "Abrir Configuración",
+    "shortcutRegistrationTryAgain": "Reintentar"
+  },
+  "appLanguage": {
+    "title": "Idioma de la aplicación",
+    "description": "Cambia el idioma de la interfaz de Coco Voice"
+  },
+  "theme": {
+    "title": "Tema de la aplicación",
+    "description": "Elige si Coco Voice sigue el tema del sistema o permanece claro u oscuro",
+    "options": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    }
+  },
+  "overlay": {
+    "transcribing": "Transcribiendo...",
+    "processing": "Procesando...",
+    "polishing": "Editando...",
+    "stillWorking": "Todavía trabajando",
+    "pillStates": {
+      "listening": "Listening",
+      "working": "Working",
+      "sentToApp": "Sent to {{app}}",
+      "onClipboard": "On the clipboard",
+      "wordsKeptPressPaste": "Words kept · press ⌘V",
+      "captionClipboard": "Typing is off: press ⌘V",
+      "captionKept": "Pasting failed, nothing lost",
+      "captionListening": "Default: the wave, no words",
+      "captionSent": "Typed into the app",
+      "captionStreaming": "Live words, only with a model that streams",
+      "captionWorking": "Turning speech into text",
+      "sampleStream": "\"can we move the review to…\"",
+      "handsFreeHint": "Manos libres · pulsa {{key}} para detener · Esc cancela",
+      "sentGeneric": "Enviado",
+      "wordsKeptPressPasteNonMac": "Texto guardado · pulsa Ctrl+V"
+    },
+    "agentAsk": {
+      "asksLabel": "{{agent}} asks",
+      "waitingCount": "+{{count}} waiting",
+      "answerSentTo": "Respuesta enviada",
+      "manyMoreWaiting": "{{count}} preguntas más en espera",
+      "meetingWaitingBadge": "? {{count}} en espera",
+      "oneMoreWaiting": "1 pregunta más en espera",
+      "promptLine": "{{agent}} dice que pregunta: \"{{question}}\" · mantén {{key}} para responder"
+    },
+    "meetingPill": {
+      "recordingTime": "Grabando {{time}}",
+      "stopButton": "Detener"
+    }
+  },
+  "whatsNew": {
+    "title": "Nuevo en Coco Voice v{{version}}",
+    "rollbackTitle": "If an update fails",
+    "rollbackMessage": "{{failedVersion}} did not start, so Coco Voice went back to {{currentVersion}}. Your settings and history are unchanged.",
+    "reportIt": "Informar",
+    "eyebrow": "Novedades en {{version}}",
+    "v020Body": "",
+    "v020Heading": "Un nuevo diseño"
+  },
+  "cleanupStatus": {
+    "chip": {
+      "noModel": "Sin mejorar: falta el modelo",
+      "noApiKey": "Sin mejorar: falta la clave API",
+      "noModelChosen": "Sin mejorar: no hay modelo elegido",
+      "noPrompt": "Sin mejorar: falta el prompt",
+      "noProvider": "Sin mejorar: falta el proveedor",
+      "appleOff": "Sin mejorar: Apple AI desactivada",
+      "tooLong": "Demasiado largo, pegado tal cual",
+      "stoppedEarly": "Pegado tal cual",
+      "timedOut": "Pasted as said",
+      "busy": "Apple Intelligence busy",
+      "modelFailed": "El modelo no cargó, pegado tal cual",
+      "fallbackNeedsYou": "Sin mejorar",
+      "fallbackThisTake": "Pegado tal cual"
+    },
+    "sentence": {
+      "noModel": "El post procesamiento está desactivado: el modelo en el dispositivo no está descargado.",
+      "noApiKey": "El post procesamiento está desactivado: el proveedor no tiene clave API.",
+      "noModelChosen": "El post procesamiento está desactivado: no hay ningún modelo elegido.",
+      "noPrompt": "El post procesamiento está desactivado: no hay ningún prompt configurado.",
+      "noProvider": "El post procesamiento está desactivado: no hay ningún proveedor elegido.",
+      "appleOff": "El post procesamiento está desactivado: Apple Intelligence no está disponible en este Mac.",
+      "tooLong": "El post procesamiento no se ejecutó esta vez: el texto era demasiado largo para el modelo en el dispositivo.",
+      "stoppedEarly": "El post procesamiento no se ejecutó esta vez: el modelo en el dispositivo se detuvo antes de tiempo.",
+      "timedOut": "Cleanup took too long, so the original text was pasted.",
+      "busy": "Apple Intelligence was still cleaning up the previous take.",
+      "modelFailed": "El post procesamiento no se ejecutó esta vez: el modelo en el dispositivo no se cargó."
+    },
+    "announce": "{{sentence}} Pegado tal cual.",
+    "action": {
+      "download": "Descargar modelo",
+      "addKey": "Añadir clave API",
+      "chooseModel": "Seleccionar modelo",
+      "choosePrompt": "Seleccionar prompt",
+      "chooseProvider": "Seleccionar proveedor",
+      "useLocal": "Usar modelo en el dispositivo"
+    }
+  },
+  "notices": {
+    "clipboardDefault": "Después de pegar, el texto dictado permanece en el portapapeles para que puedas pegarlo otra vez. Sustituye lo que habías copiado antes. Puedes desactivarlo en Configuración > Avanzado > Manejo del Portapapeles."
+  },
+  "meetings": {
+    "consent": {
+      "reminder": "In many places, including California, Florida, Illinois, Maryland, Massachusetts, Pennsylvania and Washington, everyone in the conversation must agree to being recorded. Tell participants before you start.",
+      "copyAnnouncement": "Copy announcement",
+      "announcement": "I'm taking notes with an app that records and transcribes on my computer. Tell me if you'd rather I didn't.",
+      "announcementAgentOn": "I'm taking notes with an app that records and transcribes on my computer, and my AI assistant can read the notes. Tell me if you'd rather I didn't.",
+      "orgRules": "Check your organisation's rules before using this in work meetings.",
+      "toldEveryone": "I've told everyone",
+      "start": "Start",
+      "cancel": "Cancel",
+      "cannotStart": "Could not start the meeting.",
+      "title": "Avisa primero a los participantes",
+      "nothingSavedYet": "Nothing is saved until you start.",
+      "optionalTag": "optional",
+      "startRecording": "Start recording"
+    },
+    "pill": {
+      "recording": "Recording",
+      "stop": "Stop",
+      "micOnly": "Solo micrófono"
+    },
+    "sidebar": "Reuniones",
+    "toggle": {
+      "label": "Meetings",
+      "description": "Show the Meetings section. It stays hidden on macOS older than 14.4."
+    },
+    "offer": {
+      "title": "Start notes?",
+      "zoomInCall": "Zoom is in a call.",
+      "zoomOpen": "Zoom is open.",
+      "teamsInCall": "Teams is in a call.",
+      "teamsOpen": "Teams is open.",
+      "meet": "Google Meet está en una llamada.",
+      "meetOpen": "Es posible que Google Meet esté abierto.",
+      "notRecording": "Not recording",
+      "neverOnItsOwn": "Coco Voice never records on its own.",
+      "start": "Start notes",
+      "notNow": "Not now"
+    },
+    "view": {
+      "title": "Meeting, {{time}}",
+      "channels": "Me and Others",
+      "participantsWith": "{{first}} con {{others}}",
+      "meWithSpeakers": "Yo con {{names}}",
+      "channel": {
+        "me": "Me",
+        "others": "Others"
+      },
+      "recording": "Recording",
+      "finished": "Finished",
+      "stop": "Stop",
+      "autoScrolling": "Auto-scrolling",
+      "scrollPaused": "Scroll paused",
+      "mic": "Me: {{name}}",
+      "noMeeting": "No meeting is open. Start notes from the menu bar.",
+      "loadFailed": "Could not load the saved lines.",
+      "stopFailed": "Could not stop the meeting.",
+      "warnings": {
+        "systemAudioSilent": "No call audio heard yet. Check that System Audio Recording is allowed for Coco Voice in System Settings.",
+        "micFellBackToDefault": "Your selected microphone was not found, so Me uses the default microphone."
+      },
+      "hints": {
+        "headphones": "Use headphones. On speakers, the call can leak into your microphone.",
+        "dictation": "Dictation still works during a meeting.",
+        "dictationWithKey": "El dictado sigue funcionando (mantén pulsado {{key}}).",
+        "noHiddenMode": "No hay modo oculto ni en segundo plano. La píldora permanece visible mientras se graba.",
+        "dictationWithKeyPress": "El dictado sigue funcionando (pulsa {{key}})."
+      },
+      "shortcutFailed": "No se pudo registrar el atajo de reunión. Inicia y detén desde aquí o desde la barra de menús.",
+      "jumpToLatest": "Ir a lo último"
+    },
+    "list": {
+      "heading": "All meetings",
+      "countOne": "1 meeting",
+      "countMany": "{{count}} meetings",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Title, notes, or transcript",
+      "searchAria": "Search meetings",
+      "untitled": "Meeting",
+      "dateAndDuration": "{{date}} · {{minutes}} min",
+      "dateAndUnderOneMin": "{{date}} · < 1 min",
+      "notesReady": "Notas listas",
+      "transcriptOnly": "Solo transcripción",
+      "exportMarkdown": "Export Markdown",
+      "delete": "Delete",
+      "confirmPrompt": "Delete this meeting?",
+      "confirmDelete": "Confirm delete",
+      "cancelDelete": "Cancel",
+      "emptyList": "Aún no hay reuniones. Inicia notas desde la barra de menús.",
+      "emptySearch": "No meetings match your search.",
+      "audioLeftWarning": "Meeting deleted, but its audio folder is still on disk.",
+      "loadFailed": "Could not load meetings.",
+      "exportFailed": "Could not export Markdown.",
+      "deleteFailed": "Could not delete the meeting.",
+      "backToAll": "Todas las reuniones",
+      "finishingNotes": "Finalizando notas"
+    },
+    "record": {
+      "startNowHeading": "Empezar ahora",
+      "whenCallStartsHeading": "Cuando empieza una llamada",
+      "offerLabel": "Ofrecer iniciar notas",
+      "offerDescription": "Muestra «¿Iniciar notas?» cuando Zoom, Meet o Teams está en llamada. Nunca graba por su cuenta.",
+      "wordsHeading": "Palabras y nombres de reuniones",
+      "wordsDescription": "Se usa solo en reuniones, separado de tus palabras personalizadas de dictado.",
+      "wordsPlaceholder": "Añadir nombre o término...",
+      "addWord": "Añadir",
+      "removeWordAria": "Quitar {{word}}",
+      "dictationKeepsWorking": "Grabar una reunión nunca detiene el dictado. Tu atajo sigue funcionando.",
+      "defaultActiveTitle": "Reunión",
+      "startNowDescription": "Records you (Me) from your microphone and everyone else (Others) from the sound of the call. Transcribed on this Mac. You will be asked to tell the room first.",
+      "defaultTitle": "Reunión"
+    },
+    "notes": {
+      "ready": "Notas listas",
+      "finishing": "Finalizando notas: {{seconds}} s",
+      "yourNotes": "Tus notas",
+      "placeholder": "Anota puntos clave durante la reunión...",
+      "heading": "Notas",
+      "subtitle": "De tus notas y la transcripción",
+      "summary": "Resumen",
+      "decisions": "Decisiones",
+      "actions": "Acciones",
+      "yourNote": "tu nota",
+      "oversized": "Se omitieron {{count}} segmentos demasiado largos al crear las notas.",
+      "transcriptHeading": "Transcripción",
+      "failed": "No se pudieron crear las notas. Tu transcripción y tus notas están a salvo.",
+      "retry": "Reintentar",
+      "openQuestions": "Preguntas abiertas",
+      "citeRule": "Cada línea enlaza al momento del que proviene. Una línea sin fuente no se muestra.",
+      "notesSoFar": "Notas hasta ahora",
+      "notesSoFarHint": "Se actualiza cada pocos minutos.",
+      "timeToNotes": "Listo en {{seconds}} s",
+      "leftOutHeading": "Dejado fuera",
+      "smallTalkLabel": "Tratado como charla informal",
+      "uncoveredLabel": "No cubierto por ninguna nota",
+      "showInTranscript": "Mostrar en la transcripción",
+      "leftOutRule": "Las ideas descartadas o en duda no son notas. Permanecen en la transcripción.",
+      "catchUpButton": "¿Qué me perdí?",
+      "catchUpWindow": "Últimos 5 minutos",
+      "foldersHeading": "Carpetas",
+      "templatesHeading": "Plantillas de notas",
+      "openFolder": "Abierta",
+      "closedFolder": "Cerrada",
+      "newFolderPlaceholder": "Nombre de carpeta...",
+      "createFolder": "Añadir carpeta",
+      "editTemplates": "Editar plantillas",
+      "flatFoldersHint": "Carpetas locales en este Mac. Un solo nivel.",
+      "noteTemplateDialogSubtitle": "Notas iniciales para esta reunión.",
+      "noteTemplateDialogTitle": "Note template",
+      "onThisMacFolder": "On this Mac",
+      "templateNotSelected": "Not selected",
+      "templateSelected": "Selected",
+      "addTemplate": "Añadir plantilla",
+      "catchUpChooseWindow": "Ventana de resumen",
+      "catchUpMinutesPill": "{{minutes}} min",
+      "catchUpWindowMinutes": "Últimos {{minutes}} minutos",
+      "folderWithCount": "{{name}} · {{count}} reuniones",
+      "goToTime": "Ir a {{time}}",
+      "noFoldersYet": "Aún no hay carpetas.",
+      "noTemplatesYet": "Aún no hay plantillas.",
+      "notEnoughSaid": "Todavía no se ha dicho lo suficiente.",
+      "noteTemplateDialogSubtitleGeneric": "Notas iniciales para esta reunión.",
+      "notesSoFarNoModel": "Las notas necesitan un modelo de limpieza. Descarga uno en Modelos.",
+      "notesSoFarPending": "Las notas aparecerán tras unos minutos.",
+      "nothingLeftOut": "No se omitió nada.",
+      "nothingWasSaid": "No se dijo nada, así que no hay notas.",
+      "reasonTranscriptionFailed": "The audio was recorded, but none of it could be transcribed.",
+      "reasonInterrupted": "Coco Voice se cerró mientras creaba las notas.",
+      "reasonNoModel": "No hay ningún modelo de limpieza descargado. Descarga uno en Modelos.",
+      "reasonUnavailable": "Las notas aún no están disponibles en este sistema.",
+      "renameFolder": "Renombrar",
+      "templateNamePlaceholder": "Nombre de la plantilla",
+      "templateSectionsPlaceholder": "Encabezados separados por comas",
+      "notesSoFarSubtitle": "Notas hasta ahora. Se actualizan cada pocos minutos.",
+      "finishingAbout": "Terminando notas: unos {{seconds}} s",
+      "smallTalkFallback": "Charla informal",
+      "smallTalkRow": "{{topic}}, {{range}}. No es una decisión, tarea ni pregunta.",
+      "notCoveredFallback": "Ninguna nota cubre esta parte.",
+      "notCoveredRow": "{{range}}. {{reason}}.",
+      "noteTemplateDialogForMeeting": "Iniciando notas para {{meeting}}.",
+      "viewYourNotes": "Tus notas",
+      "viewSwitchAria": "Vista de notas"
+    },
+    "retention": {
+      "title": "Reuniones · Retención",
+      "deleteAudioLabel": "Eliminar el audio después de crear las notas",
+      "deleteAudioDescription": "Activado por defecto. Los archivos de audio se eliminan cuando las notas están listas.",
+      "keepTranscriptsLabel": "Conservar transcripciones en este Mac",
+      "keepTranscriptsDescription": "Las transcripciones permanecen aquí hasta que las elimines.",
+      "onThisMac": "En este Mac",
+      "deleteAll": "Eliminar todo",
+      "confirmPrompt": "¿Eliminar todas las reuniones, transcripciones, notas y grabaciones?",
+      "confirmDeleteAll": "Confirmar eliminar todo",
+      "cancel": "Cancelar",
+      "audioLeftWarning": "Se eliminaron las reuniones, pero no se pudo borrar una o más carpetas de audio.",
+      "actionFailed": "No se pudo actualizar la retención de reuniones.",
+      "continueDeleteAll": "Continuar",
+      "confirmStep2Prompt": "Última comprobación: ¿eliminar permanentemente todas las reuniones, transcripciones, notas y audios locales?",
+      "deleteTimerLabel": "Eliminar transcripciones después de",
+      "deleteTimerOff": "Desactivado (conservar hasta borrar)",
+      "deleteAllDone": "Se eliminaron todas las reuniones.",
+      "deleteAllDoneCount_one": "Se eliminó {{count}} reunión.",
+      "deleteAllDoneCount_other": "Se eliminaron {{count}} reuniones.",
+      "deleteAllFailed": "No se pudieron eliminar las reuniones. Inténtalo de nuevo.",
+      "deleteAllTokenMissing": "No se pudo preparar la eliminación. Inténtalo de nuevo."
+    },
+    "storage": {
+      "filesTitle": "Meetings · Files",
+      "saveMarkdownLabel": "Save notes as Markdown files",
+      "saveMarkdownDescription": "Off by default. Writes one plain .md file per meeting into your chosen folder.",
+      "folderLabel": "Folder",
+      "chooseFolder": "Choose folder",
+      "syncRule": "Written locally on this Mac. Coco Voice never uploads files.",
+      "syncWarning": "This folder syncs with {{service}}. Files saved here follow your {{service}} settings.",
+      "languageTitle": "Meeting language",
+      "autoDetect": "Auto-detect",
+      "thisMeetingOverride": "Override for this meeting",
+      "pause": "Pause",
+      "resume": "Resume",
+      "pausedBadge": "Paused",
+      "pausedHint": "Paused: nothing is recorded. Still one meeting.",
+      "addAudio": "Add audio to this meeting",
+      "trashTab": "Trash",
+      "kept30Days": "Deleted today · kept 30 days",
+      "restore": "Restore",
+      "searchTranscriptPlaceholder": "Search this transcript",
+      "deleteSpan": "Eliminar fragmento",
+      "olderNoteBanner": "Recording {{title}} {{elapsed}}",
+      "olderNoteHint": "{{title}} keeps recording while you read this. The timer keeps running.",
+      "backToLive": "Back to live notes",
+      "importTab": "Import notes",
+      "importDescription": "Bring notes from another meeting app. Exported Markdown or text files; nothing is fetched online.",
+      "chooseImportFiles": "Choose files or a folder",
+      "importIntoFolder": "Import into folder: {{folder}}",
+      "importAction": "Import {{count}} notes",
+      "addAudioButton": "Add audio",
+      "addAudioDescription": "Records more into the same notes. Asks you to tell the room again.",
+      "afterMeetingHeading": "After the meeting",
+      "changeFolder": "Change",
+      "chooseShort": "Choose",
+      "deleteTimerNotesStay": "Notes stay unless you delete the meeting.",
+      "importFileTypes": ".md and .txt files",
+      "importFlatFolderHint": "One flat folder, on this Mac",
+      "optionalTimerOff": "Off (optional timer)",
+      "activeCall": "Llamada activa",
+      "daysCount": "{{count}} días",
+      "deleteNow": "Eliminar ahora",
+      "deletePartConfirm": "¿Eliminar estas líneas de la transcripción, el audio y las notas? Esta acción no se puede deshacer.",
+      "deleteThisPart": "Eliminar esta parte",
+      "deletedDaysAgoKept30": "Eliminada hace {{count}} días · conservada 30 días",
+      "folderPlaceholder": "~/Documents/Coco Voice Notes",
+      "importCompletedSummary": "Se importaron {{imported}}. Se omitieron {{skipped}} que ya estaban importados.",
+      "importFailedItem": "{{name}}: {{reason}}",
+      "importFilesFoundIn": "Se encontraron {{count}} archivos en {{folder}}",
+      "languageDescription": "Independiente del dictado. Elige un idioma o Detección automática.",
+      "moreActions": "Más acciones",
+      "nextMatch": "Siguiente",
+      "prevMatch": "Anterior",
+      "searchMatchCounter": "{{current}} de {{total}}",
+      "segmentSelected": "#{{index}} (seleccionado)",
+      "trashEmpty": "La papelera está vacía.",
+      "selectedTag": "(seleccionado)",
+      "selectedCount": "{{count}} seleccionados",
+      "importIntoFolderLabel": "Importar en carpeta",
+      "deletePartFailed": "No se pudo eliminar esta parte.",
+      "restoreFailed": "No se pudo restaurar la reunión."
+    },
+    "ask": {
+      "singleHeading": "Ask this meeting",
+      "acrossHeading": "Ask across meetings",
+      "scopeThisMeeting": "This meeting only",
+      "scopeAll": "All meetings on this Mac",
+      "scopeFolder": "Folder",
+      "scopePicked": "Picked set",
+      "placeholderSingle": "Ask a question about this meeting...",
+      "placeholderAcross": "Ask across your meetings...",
+      "askButton": "Ask",
+      "voiceAskAria": "Ask by voice",
+      "listeningQuestion": "Listening for your question...",
+      "citationRule": "Every answer cites the meeting and exact moment it came from.",
+      "todosTab": "Your to-dos",
+      "acrossSubtitle": "Questions can use every meeting on this Mac.",
+      "assistantSpeaker": "Coco Voice",
+      "singleSubtitle": "Questions use this meeting only.",
+      "answering": "Respondiendo…",
+      "chooseFolder": "Carpeta:"
+    },
+    "agent": {
+      "todosSubtitle": "From your last 14 days of meetings",
+      "todosDone": "Done",
+      "todosFooter": "Each to-do opens the moment you said it. Found on this Mac; updated after every meeting.",
+      "accessAndVoiceHint": "Permite que un agente de IA en este Mac (Claude Code, Cursor, Codex) consulte tus reuniones mientras trabajas. Desactivado hasta que lo actives. Cuando está activado, los agentes de IA que conectes pueden leer las transcripciones y notas de tus reuniones. Tu agente puede enviarlas a su propio servicio en la nube, bajo los términos de ese servicio. Coco Voice en sí no envía nada. Hay un interruptor independiente para que los agentes puedan hacerte preguntas por voz, en Configuración → Más ajustes.",
+      "masterLabel": "Allow local agents to read meetings",
+      "offByDefault": "Off by default",
+      "canReadHeading": "What an agent can read",
+      "liveMeetingLabel": "The meeting happening now",
+      "pastMeetingsLabel": "Past meetings",
+      "audioLabel": "Meeting audio",
+      "audioNever": "Never · Not offered",
+      "connectHeading": "Connect an agent",
+      "copyCommand": "Copy",
+      "recentReadsHeading": "Recent reads",
+      "connectSubtitle": "Add this to your agent's MCP settings:",
+      "liveOnlyHint": "Para compartir solo la reunión en curso, desactiva «{{past}}» y «{{todos}}».",
+      "disabledSwitchesHint": "Cuando Acceso para agentes está desactivado, estos interruptores aparecen atenuados y no se pueden cambiar.",
+      "liveMeetingDescription": "Live transcript, updated every few seconds",
+      "pastMeetingsDescription": "Notes and transcripts",
+      "copiedCommand": "Copiado",
+      "copyFallbackHint": "Usa la ruta completa a Coco Voice si tu agente no logra encontrarlo.",
+      "readList": "{{agent}} consultó la lista de tus reuniones · {{when}}",
+      "readLive": "{{agent}} leyó la transcripción en vivo de \"{{meeting}}\" · {{when}}",
+      "readLiveNoMeeting": "{{agent}} comprobó si había una reunión en vivo · {{when}}",
+      "readNotes": "{{agent}} leyó las notas de \"{{meeting}}\" · {{when}}",
+      "readTranscript": "{{agent}} leyó la transcripción de \"{{meeting}}\" · {{when}}",
+      "recentReadsEmpty": "Ningún agente ha leído nada todavía.",
+      "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+      "whenDate": "{{weekday}} {{day}} {{month}} {{time}}",
+      "whenToday": "Hoy {{time}}",
+      "whenYesterday": "Ayer {{time}}",
+      "todosLabel": "Decisiones y tareas",
+      "todosDescription": "Decisiones y tareas de tus reuniones, sin la transcripción",
+      "readAskUser": "{{agent}} te hizo una pregunta · {{when}}",
+      "readAskMeetings": "{{agent}} buscó \"{{query}}\" en tus reuniones · {{when}}",
+      "readAskMeetingsNoQuery": "{{agent}} buscó en tus reuniones · {{when}}",
+      "readTodos": "{{agent}} leyó tus tareas · {{when}}",
+      "readActions": "{{agent}} leyó tus decisiones y tareas · {{when}}",
+      "activeBeforeCaptureNotice": "El acceso para agentes está activado: tu agente de IA puede leer esta reunión a medida que se transcribe."
+    },
+    "upcoming": {
+      "title": "Coming up",
+      "subtitle": "Read from your Mac's calendar, only after you allow it in macOS. Coco Voice doesn't send your calendar anywhere.",
+      "noneSelected": "No calendars chosen yet. Pick calendars for Coming up in Settings > Meetings.",
+      "empty": "No upcoming meetings in your chosen calendars.",
+      "with": "With {{names}}",
+      "notStarted": "Not started",
+      "startNotes": "Start notes",
+      "countOfTotal": "{{shown}} de {{total}}",
+      "emptyTodayTomorrow": "No hay reuniones hoy ni mañana.",
+      "notesStarted": "Notas iniciadas",
+      "nothingStartsByItself": "Nada comienza por sí solo.",
+      "permissionDenied": "El acceso al calendario está desactivado en Ajustes del Sistema.",
+      "cardSubtitle": "Del calendario de este Mac, una vez que lo actives.",
+      "pickInSettings": "Elige calendarios en Configuración › Reuniones para ver las próximas.",
+      "openSettings": "Abrir"
+    },
+    "calendar": {
+      "title": "Calendars for Coming up",
+      "noneChosen": "None chosen yet. Pick the calendars Coming up may read.",
+      "description": "Only checked calendars are read on this Mac.",
+      "empty": "No test calendars available yet on this Mac.",
+      "blockedWork": "Work calendar: never read",
+      "readAria": "Read calendar",
+      "markWorkButton": "Mark a calendar as work",
+      "retentionNote": "Only the title, start, end, calendar name and attendee names are kept, on this Mac, and only while Meetings is open unless you start notes. Coco never changes your calendar.",
+      "promptHeading": "The macOS permission prompt",
+      "consentNote": "Start notes from Coming up always shows the consent reminder first.",
+      "chosenCount": "{{count}} elegidos.",
+      "blockedWorkMarked": "Lo marcaste como trabajo: nunca se lee",
+      "useWorkCalendarForNames": "Usar este calendario laboral para los nombres de reuniones",
+      "workOptInOnNote": "{{account}} · La lectura permanece en este Mac",
+      "workOptInOffNote": "{{account}} · Bloqueado de forma predeterminada hasta activarlo"
+    },
+    "files": {
+      "chooseFolder": "Elegir carpeta",
+      "subtitleV020": "Si esta carpeta se sincroniza con la nube, tus notas saldrán de este Mac. Eliminar una reunión en Coco Voice no borra los archivos ya guardados aquí.",
+      "syncWarningV020": "▲ Esta carpeta se sincroniza con {{service}}. Tus notas se copiarán en {{service}} bajo tu cuenta y saldrán de este Mac.",
+      "switchDescV020": "Desactivado por defecto. Al activarlo, cada reunión terminada también se guarda como archivo Markdown en la carpeta que elijas."
+    },
+    "language": {
+      "sameAsDefault": "Igual que el predeterminado",
+      "thisMeetingHelp": "Se aplica solo a la grabación actual y se restablece al detenerla.",
+      "thisMeetingSelectLabel": "Esta reunión",
+      "changeAria": "Cambiar idioma de la reunión",
+      "heading": "Idioma de reuniones"
+    },
+    "title": {
+      "editHint": "Haz clic para renombrar",
+      "emptyError": "El título no puede estar vacío.",
+      "inputLabel": "Título de la reunión"
+    },
+    "todos": {
+      "empty": "No hay tareas de los últimos 14 días.",
+      "loadFailed": "No se pudieron cargar las tareas.",
+      "youSaidIn": "Lo dijiste en {{title}}, {{date}}",
+      "youSaidInNoDate": "Lo dijiste en {{title}}"
+    },
+    "startProblem": {
+      "title": "No se está grabando el sonido de tu Mac",
+      "permissionBody": "Coco Voice necesita permiso para grabar el audio de tu Mac.",
+      "deviceBody": "El dispositivo de audio no se inició (error {{code}}).",
+      "recordMicOnly": "Grabar solo mi micrófono"
+    }
+  },
+  "profiles": {
+    "addApp": "Add an app",
+    "subtitle": "How your words are written depends on the app in front. Apps without a profile use the default.",
+    "edit": "Edit",
+    "remove": "Remove",
+    "defaultName": "Default",
+    "defaultDesc": "Every other app",
+    "neverHeading": "Never dictate in",
+    "neverRowDesc": "The shortcut does nothing here",
+    "neverEmpty": "No blocked apps yet.",
+    "useFrontApp": "Use app in front",
+    "appIdPlaceholder": "App name or bundle ID (e.g. Mail or com.apple.mail)",
+    "namePlaceholder": "Display name (e.g. Mail)",
+    "toneLabel": "Style",
+    "toneAuto": "Match app",
+    "toneFormal": "Full sentences",
+    "toneCasual": "Casual",
+    "toneDirect": "Direct",
+    "toneCode": "Code names keep their casing",
+    "capsAndPunct": "capitals and punctuation",
+    "noTrailingStop": "no full stop at the end",
+    "exactWords": "Exactly what you said",
+    "cleanupOn": "clean-up on",
+    "cleanupOff": "clean-up off",
+    "cleanupDefault": "clean-up default",
+    "cleanupLabel": "Limpieza",
+    "cleanupLight": "limpieza ligera",
+    "cleanupOptionLight": "Ligera",
+    "cleanupOptionOff": "Desactivada",
+    "cleanupOptionOn": "Activada",
+    "removeProfile": "Eliminar perfil",
+    "repoWordsLabel": "Palabras del repositorio abierto",
+    "repoWordsOff": "palabras del repo desactivadas",
+    "repoWordsOn": "palabras del repo activadas",
+    "sameAsDefault": "Igual que el predeterminado",
+    "websiteLabel": "Sitio web",
+    "websiteNameLabel": "Nombre de la regla",
+    "websiteNamePlaceholder": "Nombre de la regla (p. ej., Banca)",
+    "websitePlaceholder": "Sitio web (opcional, p. ej., bank.example)"
+  },
+  "homeNotices": {
+    "staleAccessibility": "Tras la actualización, vuelve a activar Coco Voice en Ajustes del Sistema.",
+    "fixThreeSteps": "Solucionarlo (3 pasos)",
+    "shortcutUnset": "Your shortcut is not set up.",
+    "chooseShortcut": "Elegir atajo",
+    "typingOff": "Typing is off. Dictations copy to your clipboard.",
+    "turnTypingOn": "Activar escritura",
+    "cleanupModelMissing": "Clean-up skipped: local model not downloaded.",
+    "openModels": "Open Models",
+    "updateReady": "Actualización lista: {{version}}",
+    "restartNow": "Reiniciar ahora",
+    "v022OtherNoticesLabel": "Other Home notices, one at a time, always the one thing to fix:",
+    "v022ShortcutDesc": "Otra app usa fn.",
+    "v022ShortcutHeading": "Tu atajo no está configurado",
+    "v022StaleBody": "macOS conservó la entrada anterior. Hasta corregirlo, tus palabras irán al portapapeles.",
+    "v022StaleHeading": "Tras la actualización, vuelve a activar Coco Voice en Ajustes del Sistema",
+    "v022TypingOffDesc": "Tus palabras van al portapapeles.",
+    "v022TypingOffHeading": "La escritura está desactivada",
+    "v022UpdateReadyDesc": "Se instala al reiniciar.",
+    "v022ShortcutDescWithKey": "Otra app usa {{shortcut}}.",
+    "v022ShortcutDescPermission": "Activa Coco Voice en Ajustes del Sistema y vuelve aquí. Tu atajo empezará a funcionar solo.",
+    "v022ShortcutDescFailed": "{{shortcut}} no se pudo configurar.",
+    "v022StaleBodyKept": "macOS conservó la entrada anterior. Hasta corregirlo, tus palabras irán al portapapeles."
+  },
+  "v022": {
+    "about": {
+      "checkForUpdatesButton": "Buscar actualizaciones",
+      "everyLaunchDesc": "github.com (comprobación de actualizaciones al iniciar y luego aproximadamente cada 6 horas; desactívala en Configuración)",
+      "everyLaunchTitle": "Al iniciar y luego aproximadamente cada 6 horas",
+      "heading": "Coco Voice {{version}}",
+      "onDeviceContactsNone": "La limpieza en el dispositivo (Apple Intelligence o modelo local) no contacta ninguno de estos.",
+      "onlineSummaryIntro": "Tu voz, reuniones y notas se quedan en este Mac. Estos son los únicos sitios que contacta la app:",
+      "onlyWhenClickDesc": "{{modelHost}}, {{hfHost}} (descargas de modelos)",
+      "onlyWhenClickTitle": "Solo cuando haces clic",
+      "onlyWhenCloudDesc": "7 proveedores o tu propio servidor en localhost",
+      "onlyWhenCloudTitle": "Solo si eliges un proveedor de limpieza en la nube",
+      "sourceCodeButton": "Código fuente",
+      "upToDateNote": "Coco Voice está actualizado",
+      "whatsNewBody": "Graba una reunión desde Inicio. Las reuniones y el dictado ahora tienen sus propias secciones.",
+      "whatsNewButton": "Novedades",
+      "whatsNewEyebrow": "Novedades en {{version}}",
+      "whatsNewTitle": "Reuniones y un nuevo diseño",
+      "checkUpdatesFailed": "No se pudo comprobar. Inténtalo de nuevo.",
+      "checkingUpdates": "Comprobando…",
+      "githubUpdateCheckPrefix": "github.com (búsqueda de actualizaciones, ",
+      "onlyWhenCloudDescCount": "{{count}} proveedores, o tu propio servidor en localhost",
+      "turnItOffInSettings": "desactívala en Configuración",
+      "updateReadyNote": "Actualización lista: {{version}}",
+      "updatesOffSummaryDesc": "github.com (la búsqueda de actualizaciones está desactivada en Configuración)"
+    },
+    "models": {
+      "cleanupNotesHeading": "Limpieza y notas: funciona en este Mac",
+      "deleteButton": "Eliminar",
+      "downloadButton": "Descargar",
+      "inUse": "En uso",
+      "qwenDescription": "Limpieza, notas de reuniones y Preguntar · 2.5 GB · Apache-2.0",
+      "qwenTitle": "Qwen3-4B",
+      "searchModels": "Buscar modelos",
+      "showFewerSpeech": "Mostrar menos",
+      "showMoreSpeech": "Mostrar los {{count}} modelos de voz",
+      "speechHeading": "Voz: usado para dictado y reuniones",
+      "useButton": "Usar",
+      "downloadFailedChecksum": "Error de descarga: la comprobación del archivo no coincide.",
+      "downloadFailedDiskSpace": "Error de descarga: no hay suficiente espacio libre en disco.",
+      "downloadFailedNetwork": "Error de descarga: comprueba tu conexión.",
+      "downloadFailedOther": "Error de descarga.",
+      "tryAgainButton": "Intentar de nuevo",
+      "parakeetV3Languages": "Inglés y 24 idiomas europeos",
+      "whisper99Languages": "99 idiomas",
+      "englishOnly": "Inglés",
+      "noteFast": "rápido",
+      "noteSmallest": "el más pequeño",
+      "languageCount": "{{count}} idiomas"
+    },
+    "settings": {
+      "calendarsForComingUp": "Calendarios para Próximas",
+      "changeButton": "Cambiar",
+      "checkForUpdates": "Buscar actualizaciones",
+      "chooseButton": "Elegir",
+      "defaultMicrophone": "Micrófono predeterminado del sistema",
+      "deletedAfterNotes": "Se elimina al terminar las notas",
+      "dictationShortcut": "Atajo de dictado",
+      "filesSection": "Archivos",
+      "handsFreeDesc": "Pulsa dos veces el atajo para empezar, una vez para parar, Escape cancela",
+      "handsFreePillPreview": "Manos libres · pulsa el atajo para parar · Esc cancela",
+      "handsFreeTitle": "Manos libres",
+      "holdToTalk": "Mantener para hablar",
+      "holdToTalkHint": "Desactivado: pulsa una vez para empezar y otra para parar",
+      "howWordsAreTyped": "Cómo se escriben las palabras",
+      "keepMeetingAudio": "Conservar audio de reuniones",
+      "keepWordsOnClipboard": "Mantener palabras en el portapapeles",
+      "languageSection": "Idioma",
+      "meetingLanguageHint": "Detección automática (Whisper Large v3 Turbo para no inglés)",
+      "microphoneLabel": "Micrófono",
+      "noneChosenYet": "Nada elegido aún",
+      "noneSelected": "Ninguno",
+      "notesAsFiles": "Notas como archivos",
+      "onlyIfPastingFails": "Solo si falla el pegado",
+      "openAtLogin": "Abrir al iniciar sesión",
+      "openLink": "Abrir",
+      "overlayEyebrow": "Superposición",
+      "pasteDelayLabel": "Retraso de pegado",
+      "pasteDelayValue": "{{ms}} ms",
+      "pasteLabel": "Pegar",
+      "pillBottomDesc": "Como hoy",
+      "pillBottomTitle": "Parte inferior de la pantalla",
+      "pillListening": "Escuchando",
+      "pillTopDesc": "Debajo de la cámara",
+      "pillTopTitle": "Parte superior de la pantalla",
+      "retentionLegal": "Las reuniones se graban y transcriben en tu ordenador. Coco Voice no sube tu audio ni tus transcripciones.",
+      "secondKeyHandsFree": "Segunda tecla para manos libres",
+      "shortcutAndMicHeading": "Atajo y micrófono",
+      "showInMenuBar": "Mostrar en la barra de menús",
+      "soundsHint": "Tonos de inicio y parada",
+      "soundsLabel": "Sonidos",
+      "stateOff": "Desactivado",
+      "stateOn": "Activado",
+      "thisMeetingLanguageHint": "Esta reunión: cambiar el idioma hablado antes de empezar",
+      "typingHeading": "Escritura",
+      "updateChecksHint": "Contacta con github.com al iniciar",
+      "wherePillShows": "Dónde aparece la píldora",
+      "changeDictationShortcut": "Cambiar atajo de dictado",
+      "changeLanguage": "Cambiar idioma",
+      "changeMicrophone": "Cambiar micrófono",
+      "changePasteDelay": "Cambiar retraso de pegado",
+      "changePasteMethod": "Cambiar cómo se escriben las palabras",
+      "chooseSecondKeyAria": "Elegir segunda tecla para manos libres",
+      "clipboardAlways": "También después de pegar",
+      "filesBreadcrumb": "Archivos",
+      "handsFreeDescWithKey": "Pulsa dos veces {{key}} para empezar, una vez para detener y Escape cancela",
+      "handsFreeDoubleTapSummary": "Doble pulsación en {{key}}",
+      "handsFreeGeneralDesc": "Pulsa dos veces tu atajo para seguir escuchando sin mantener pulsada la tecla.",
+      "handsFreePillPreviewWithKey": "Manos libres · pulsa {{key}} para detener · Esc cancela",
+      "keptForDaysThenDeleted": "{{days}} días y luego se elimina",
+      "languageBreadcrumb": "Idioma",
+      "meetingWordsAndNames": "Palabras y nombres de reuniones",
+      "meetingWordsAndNamesDesc": "Nombres y términos guardados para reuniones",
+      "moreSettingsHeading": "Más ajustes",
+      "openCalendars": "Abrir Calendarios",
+      "openHandsFreeAria": "Abrir Manos libres",
+      "openKeepMeetingAudio": "Abrir Conservar audio de reuniones",
+      "openMeetingLanguage": "Abrir Idioma de reuniones",
+      "openMeetingWords": "Abrir Palabras y nombres de reuniones",
+      "openNotesAsFiles": "Abrir Notas como archivos",
+      "pasteCtrlShiftVLabel": "Ctrl+Shift+V",
+      "pasteDirectLabel": "Escribir directamente",
+      "pasteExternalScriptLabel": "Tu script",
+      "pasteNoneLabel": "No escribir",
+      "pasteShiftInsertLabel": "Shift+Insert",
+      "retentionBreadcrumb": "Retención",
+      "trayPasteLastDesc": "Si el foco cambió mientras hablabas, haz clic en el icono de la barra de menús y elige Pegar la última toma.",
+      "trayPasteLastHeading": "Pegar la última toma desde la barra de menús",
+      "trayPasteLastTitle": "Barra de menús · Pegar la última toma",
+      "wherePillShowsGeneralDesc": "Elige la parte superior o inferior de la pantalla activa.",
+      "yourShortcut": "tu atajo",
+      "appearance": "Apariencia",
+      "keptOnMac": "Guardado en este Mac",
+      "off": "Desactivado",
+      "listeningPreview": "Escuchando",
+      "calendars": "Calendarios",
+      "openButton": "Abrir",
+      "microphone": "Micrófono",
+      "language": "Idioma",
+      "howWordsTyped": "Cómo se escriben las palabras",
+      "keepClipboard": "Mantener palabras en el portapapeles",
+      "clipboardOnFailOnly": "Solo si falla el pegado",
+      "calendarsSelected": "{{count}} seleccionados",
+      "appHeading": "Aplicación",
+      "sounds": "Sonidos",
+      "contactsGithubAtLaunch": "Contacta con github.com al iniciar"
+    },
+    "words": {
+      "addABlockButton": "Add a block",
+      "addButton": "Add",
+      "addWordPlaceholder": "Add a word",
+      "afterYouFixExample": "You changed \"cocoa voice\" to \"Coco Voice\" in Slack.",
+      "afterYouFixHeading": "After you fix a word",
+      "alwaysWritePrompt": "Always write \"Coco Voice\"?",
+      "cleanEveryTake": "Clean every take",
+      "cleanEveryTakeDesc": "Fixes punctuation, drops \"um\" and \"scratch that\"",
+      "cleanUpHeading": "Clean up",
+      "cleanupStyle": "Clean-up style",
+      "cuePlaceholder": "Cue phrase (e.g. meeting sign-off)",
+      "defaultPrompt": "Default prompt",
+      "editButton": "Edit",
+      "expandedPlaceholder": "Expanded text",
+      "notNowButton": "Not now",
+      "offerToRememberFix": "Offer to remember a fix",
+      "offerToRememberFixDesc": "After you correct a word, ask to add it",
+      "onThisMacModel": "On this Mac (Qwen3-4B)",
+      "rememberButton": "Remember",
+      "rememberedWordsNote": "Remembered words appear in Words and clean-up, where you can remove them.",
+      "removeButton": "Remove",
+      "removeFillerWords": "Remove filler words",
+      "removeFillerWordsDesc": "Follows the language you speak",
+      "saveBlockButton": "Save block",
+      "savedBlocksDesc": "Say the cue while dictating and the block is typed. Stored only on this Mac.",
+      "savedBlocksHeading": "Saved blocks",
+      "whereCleanupRuns": "Where clean-up runs",
+      "wordsFromOpenRepo": "Words from the open repo",
+      "wordsFromOpenRepoDesc": "File and function names from the project you are in",
+      "yourWordsDesc": "Names and terms spelled your way, in dictation. Meetings have their own list.",
+      "yourWordsHeading": "Your words",
+      "afterYouFixDynamic": "Cambiaste \"{{old}}\" a \"{{new}}\" en {{app}}.",
+      "alwaysWriteDynamic": "¿Escribir siempre \"{{word}}\"?",
+      "noBlocksYet": "Aún no hay bloques.",
+      "noWordsYet": "Aún no hay palabras.",
+      "onThisMacAppleIntelligence": "En este Mac (Apple Intelligence)",
+      "onThisMacModelName": "En este Mac ({{model}})",
+      "removeBlockButton": "Eliminar bloque",
+      "removeWordAria": "Eliminar {{word}}",
+      "saveFailed": "No se pudo guardar. Inténtalo de nuevo."
+    }
+  },
+  "app": {
+    "name": "Coco Voice"
+  },
+  "home": {
+    "allDictationsArrow": "Todos los dictados →",
+    "allMeetingsArrow": "Todas las reuniones →",
+    "dictateAnywhere": "Dicta en cualquier lugar",
+    "dictateAnywhereBody": "Mantén tu atajo, habla y suelta. Las palabras se escriben donde esté tu cursor.",
+    "greetingAfternoon": "Buenas tardes",
+    "greetingEvening": "Buenas noches"
+  },
+  "ui": {
+    "segmented": {
+      "option": "{{label}}, {{index}} de {{total}}",
+      "optionSelected": "{{label}}, {{index}} de {{total}}, seleccionado"
+    },
+    "timeChip": {
+      "jumpTo": "Ir a {{minutes}} minutos {{seconds}} segundos"
+    }
+  }
+}

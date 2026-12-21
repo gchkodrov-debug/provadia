@@ -165,7 +165,7 @@ function buildHudTexture(THREE, state) {
 
     ctx.font = '18px Consolas, monospace';
     ctx.fillStyle = '#dbeeff';
-    ctx.fillText(`STATUS: ${state.statusLabel} · OPENROUTER SYNC: 0`, 28, 206);
+    ctx.fillText(`STATUS: ${state.statusLabel} · Magnitude SYNC: 0`, 28, 206);
     tex.needsUpdate = true;
   }
 
@@ -184,7 +184,7 @@ export function mountBiomechSkyHud(THREE, opts = {}) {
 
   const state = {
     agentFeeUsd: AGENT_FEE_USD,
-    openrouterSyncCalls: 0,
+    MagnitudeSyncCalls: 0,
     blueprintCodename: BLUEPRINT_CODENAME,
     visible: opts.visible !== false,
     reducedMotion,

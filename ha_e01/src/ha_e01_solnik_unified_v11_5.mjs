@@ -40,14 +40,14 @@ export const EXAM_032_RESTORED_PARTS = Object.freeze([
 
 export const QUALIFIED_9_AI_PROVIDERS = Object.freeze([
   {
-    id: 'openrouter_free',
-    name: 'OpenRouter :free',
-    provider: 'openrouter',
+    id: 'Magnitude_free',
+    name: 'Magnitude Apache-2.0',
+    provider: 'Magnitude',
     model: 'qwen/qwen3-235b-a22b:free',
     tier: 'FREE_FIRST_OPT_IN',
     requiresKey: true,
     paidConsentRequired: false,
-    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+    endpoint: 'http://127.0.0.1:4580/v1',
     note: 'Qualified free-only conduit (:free models only; automatic paid fallback forbidden).',
   },
   {
@@ -62,15 +62,15 @@ export const QUALIFIED_9_AI_PROVIDERS = Object.freeze([
     note: 'NVIDIA NIM developer catalog (buyer-owned key in volatile RAM only).',
   },
   {
-    id: 'ollama_local',
-    name: 'Ollama Local',
-    provider: 'ollama',
+    id: 'Magnitude_local',
+    name: 'Magnitude Local',
+    provider: 'Magnitude',
     model: 'qwen2.5:7b-instruct',
     tier: 'FREE_LOCAL_PRIVATE',
     requiresKey: false,
     paidConsentRequired: false,
-    endpoint: 'http://127.0.0.1:11434/api/chat',
-    note: 'Local private Ollama server on buyer machine (zero cloud traffic).',
+    endpoint: 'http://127.0.0.1:4580/v1',
+    note: 'Local private Magnitude server on buyer machine (zero cloud traffic).',
   },
   {
     id: 'google_gemini',

@@ -40,13 +40,13 @@ export const CREW_ROOMS_V21 = Object.freeze([
 ]);
 
 export const CREW_SEATS_7_MAX = Object.freeze([
-  { id: 'v18-mesh', handle: '@v18-mesh', name: 'v18.1 Mesh Gateway (Solnik + 6 Captains + 3 Specialists)', kind: 'GATEWAY', currentBrain: 'ollama/qwen2.5:7b-instruct', road: 'ollama' },
-  { id: 'runner-openclaw', handle: '@runner-openclaw', name: 'OpenClaw Runner', kind: 'RUNNER', currentBrain: 'ollama/qwen2.5:7b-instruct', road: 'ollama' },
-  { id: 'runner-hermes', handle: '@runner-hermes', name: 'Hermes Runner', kind: 'RUNNER', currentBrain: 'openrouter/deepseek:free', road: 'openrouter' },
-  { id: 'runner-claude-code', handle: '@runner-claude-code', name: 'Claude Code Runner', kind: 'RUNNER', currentBrain: 'openrouter/qwen3:free', road: 'openrouter' },
+  { id: 'v18-mesh', handle: '@v18-mesh', name: 'v18.1 Mesh Gateway (Solnik + 6 Captains + 3 Specialists)', kind: 'GATEWAY', currentBrain: 'Magnitude/qwen2.5:7b-instruct', road: 'Magnitude' },
+  { id: 'runner-openclaw', handle: '@runner-openclaw', name: 'OpenClaw Runner', kind: 'RUNNER', currentBrain: 'Magnitude/qwen2.5:7b-instruct', road: 'Magnitude' },
+  { id: 'runner-hermes', handle: '@runner-hermes', name: 'Hermes Runner', kind: 'RUNNER', currentBrain: 'Magnitude/deepseek:free', road: 'Magnitude' },
+  { id: 'runner-claude-code', handle: '@runner-claude-code', name: 'Claude Code Runner', kind: 'RUNNER', currentBrain: 'Magnitude/qwen3:free', road: 'Magnitude' },
   { id: 'runner-opencode', handle: '@runner-opencode', name: 'OpenCode Runner', kind: 'RUNNER', currentBrain: 'huggingface/free', road: 'huggingface' },
   { id: 'runner-codex', handle: '@runner-codex', name: 'Codex Runner', kind: 'RUNNER', currentBrain: 'nvidia/llama-3.3-70b', road: 'nvidia' },
-  { id: 'runner-pi-agent', handle: '@runner-pi-agent', name: 'Pi Agent Runner', kind: 'RUNNER', currentBrain: 'openrouter/deepseek-v4:free', road: 'openrouter' },
+  { id: 'runner-pi-agent', handle: '@runner-pi-agent', name: 'Pi Agent Runner', kind: 'RUNNER', currentBrain: 'Magnitude/deepseek-v4:free', road: 'Magnitude' },
 ]);
 
 export const DEFAULT_PINNED_FILES = Object.freeze([
@@ -71,9 +71,9 @@ export const DEFAULT_PINNED_FILES = Object.freeze([
 ]);
 
 export const FREE_SWAP_BRAIN_OPTIONS = Object.freeze([
-  'ollama/qwen2.5:7b-instruct',
-  'openrouter/qwen3-235b:free',
-  'openrouter/deepseek-r1:free',
+  'Magnitude/qwen2.5:7b-instruct',
+  'Magnitude/qwen3-235b:free',
+  'Magnitude/deepseek-r1:free',
   'huggingface/mistral-7b:free',
   'nvidia/llama-3.3-70b-instruct',
 ]);
@@ -145,7 +145,7 @@ export function createCrewRoomControllerV21(options = {}) {
       'route-command-default': {
         routeId: 'route-command-default',
         seatId: 'v18-mesh',
-        modelBrain: 'ollama/qwen2.5:7b-instruct',
+        modelBrain: 'Magnitude/qwen2.5:7b-instruct',
         swapCount: 0,
         isolatedContextSummary: 'Per-route context isolated from room noise; carries pinned fences + active route receipts only.',
         lastTraceId: null,
@@ -345,7 +345,7 @@ export function createCrewRoomControllerV21(options = {}) {
     const existing = state.routeContexts[routeId] || {
       routeId,
       seatId,
-      modelBrain: 'ollama/qwen2.5:7b-instruct',
+      modelBrain: 'Magnitude/qwen2.5:7b-instruct',
       swapCount: 0,
       isolatedContextSummary: 'Per-route context preserved.',
       lastTraceId: null,

@@ -42,7 +42,7 @@ export const LIGHT_LAYER_METRICS = Object.freeze({
   featherMaxMb: 2.0,
   lightMaxMb: 5.0,
   heavyBootWeightsBytes: 0,
-  openrouterSyncCalls: 0,
+  MagnitudeSyncCalls: 0,
   agentFeeUsd: 0,
   videoFakeryElements: 0,
   kinematicsHz: 120,

@@ -147,7 +147,7 @@ export const HA_E01_STATIONS_17 = Object.freeze([
     shortLabel: '13 · AI Connection',
     name: 'AI Connection — 9 Qualified Opt-In Providers (RAM-Only Keys)',
     hardwarePart: 'Crown_Support_Pylon_03',
-    mechanism: 'Opt-in external provider bridge (OpenRouter :free, NVIDIA Build, Ollama Local, Gemini, OpenAI, Anthropic, Groq, Mistral, DeepSeek).',
+    mechanism: 'Opt-in external provider bridge (Magnitude Apache-2.0, NVIDIA Build, Magnitude Local, Gemini, OpenAI, Anthropic, Groq, Mistral, DeepSeek).',
     category: 'AI_MIND',
     fence: 'OPT_IN',
   },
@@ -204,9 +204,9 @@ export const CASCADE_PHASES = Object.freeze([
 ]);
 
 const AI_PROVIDERS_9 = Object.freeze([
-  { id: 'openrouter_free', name: 'OpenRouter (:free)', tier: 'FREE FIRST' },
+  { id: 'Magnitude_free', name: 'Magnitude (:free)', tier: 'FREE FIRST' },
   { id: 'nvidia_build',    name: 'NVIDIA Build NIM',   tier: 'FREE CREDITS' },
-  { id: 'ollama_local',    name: 'Ollama Local',       tier: 'LOCAL $0' },
+  { id: 'Magnitude_local',    name: 'Magnitude Local',       tier: 'LOCAL $0' },
   { id: 'google_gemini',   name: 'Google Gemini',      tier: 'OPT-IN BYOK' },
   { id: 'openai',          name: 'OpenAI',             tier: 'OPT-IN BYOK' },
   { id: 'anthropic',       name: 'Anthropic Claude',   tier: 'OPT-IN BYOK' },

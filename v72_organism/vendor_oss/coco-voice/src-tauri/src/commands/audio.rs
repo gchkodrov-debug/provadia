@@ -1,0 +1,370 @@
+use crate::audio_feedback;
+use crate::audio_toolkit::audio::{list_input_devices, list_output_devices};
+use crate::managers::audio::{AudioRecordingManager, MicrophoneMode};
+use crate::settings::{get_settings, update_settings};
+use log::warn;
+use serde::{Deserialize, Serialize};
+use specta::Type;
+use std::sync::Arc;
+use tauri::{AppHandle, Manager};
+
+#[cfg(target_os = "windows")]
+use winreg::{
+    enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE},
+    RegKey, HKEY,
+};
+
+#[derive(Serialize, Type)]
+pub struct CustomSounds {
+    start: bool,
+    stop: bool,
+}
+
+fn custom_sound_exists(app: &AppHandle, sound_type: &str) -> bool {
+    crate::portable::resolve_app_data(app, &format!("custom_{}.wav", sound_type))
+        .is_ok_and(|path| path.exists())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn check_custom_sounds(app: AppHandle) -> CustomSounds {
+    CustomSounds {
+        start: custom_sound_exists(&app, "start"),
+        stop: custom_sound_exists(&app, "stop"),
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, Type)]
+pub struct AudioDevice {
+    pub index: String,
+    pub name: String,
+    pub is_default: bool,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum PermissionAccess {
+    Allowed,
+    Denied,
+    Unknown,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, Type)]
+pub struct WindowsMicrophonePermissionStatus {
+    pub supported: bool,
+    pub overall_access: PermissionAccess,
+    pub device_access: PermissionAccess,
+    pub app_access: PermissionAccess,
+    pub desktop_app_access: PermissionAccess,
+}
+
+#[cfg(target_os = "windows")]
+fn read_registry_permission_access(root_hkey: HKEY, path: &str) -> PermissionAccess {
+    let root = RegKey::predef(root_hkey);
+    let Ok(key) = root.open_subkey(path) else {
+        return PermissionAccess::Unknown;
+    };
+
+    let Ok(value) = key.get_value::<String, _>("Value") else {
+        return PermissionAccess::Unknown;
+    };
+
+    match value.to_ascii_lowercase().as_str() {
+        "allow" => PermissionAccess::Allowed,
+        "deny" => PermissionAccess::Denied,
+        _ => PermissionAccess::Unknown,
+    }
+}
+
+#[cfg(target_os = "windows")]
+fn get_windows_microphone_permission_status_impl() -> WindowsMicrophonePermissionStatus {
+    const MICROPHONE_PATH: &str =
+        "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone";
+    const DESKTOP_APPS_PATH: &str =
+        "Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone\\NonPackaged";
+
+    let device_access = read_registry_permission_access(HKEY_LOCAL_MACHINE, MICROPHONE_PATH);
+    let app_access = read_registry_permission_access(HKEY_CURRENT_USER, MICROPHONE_PATH);
+    let desktop_app_access = read_registry_permission_access(HKEY_CURRENT_USER, DESKTOP_APPS_PATH);
+
+    let overall_access = if [device_access, app_access, desktop_app_access]
+        .into_iter()
+        .any(|access| access == PermissionAccess::Denied)
+    {
+        PermissionAccess::Denied
+    } else if [device_access, app_access, desktop_app_access]
+        .into_iter()
+        .all(|access| access == PermissionAccess::Allowed)
+    {
+        PermissionAccess::Allowed
+    } else {
+        PermissionAccess::Unknown
+    };
+
+    WindowsMicrophonePermissionStatus {
+        supported: true,
+        overall_access,
+        device_access,
+        app_access,
+        desktop_app_access,
+    }
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_windows_microphone_permission_status() -> WindowsMicrophonePermissionStatus {
+    #[cfg(target_os = "windows")]
+    {
+        get_windows_microphone_permission_status_impl()
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    {
+        WindowsMicrophonePermissionStatus {
+            supported: false,
+            overall_access: PermissionAccess::Unknown,
+            device_access: PermissionAccess::Unknown,
+            app_access: PermissionAccess::Unknown,
+            desktop_app_access: PermissionAccess::Unknown,
+        }
+    }
+}
+
+const MACOS_SYSTEM_AUDIO_PRIVACY_URL: &str =
+    "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture";
+
+#[tauri::command]
+#[specta::specta]
+pub fn open_microphone_privacy_settings() -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    {
+        use std::process::Command;
+        Command::new("cmd")
+            .args(["/C", "start", "", "ms-settings:privacy-microphone"])
+            .spawn()
+            .map_err(|e| format!("Failed to open Windows microphone privacy settings: {}", e))?;
+        return Ok(());
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    {
+        Err("Opening microphone privacy settings is only supported on Windows".to_string())
+    }
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn open_system_audio_privacy_settings() -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    {
+        use std::process::Command;
+        Command::new("/usr/bin/open")
+            .arg(MACOS_SYSTEM_AUDIO_PRIVACY_URL)
+            .spawn()
+            .map_err(|e| format!("Failed to open macOS system audio privacy settings: {}", e))?;
+        return Ok(());
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    {
+        Err("Opening macOS system audio privacy settings is only supported on macOS".to_string())
+    }
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn update_microphone_mode(app: AppHandle, always_on: bool) -> Result<(), String> {
+    update_settings(&app, |s| s.always_on_microphone = always_on);
+
+    // Update the audio manager mode
+    let rm = app.state::<Arc<AudioRecordingManager>>();
+    let new_mode = if always_on {
+        MicrophoneMode::AlwaysOn
+    } else {
+        MicrophoneMode::OnDemand
+    };
+
+    rm.update_mode(new_mode)
+        .map_err(|e| format!("Failed to update microphone mode: {}", e))
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_microphone_mode(app: AppHandle) -> Result<bool, String> {
+    let settings = get_settings(&app);
+    Ok(settings.always_on_microphone)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_available_microphones() -> Result<Vec<AudioDevice>, String> {
+    let devices =
+        list_input_devices().map_err(|e| format!("Failed to list audio devices: {}", e))?;
+
+    let mut result = vec![AudioDevice {
+        index: "default".to_string(),
+        name: "Default".to_string(),
+        is_default: true,
+    }];
+
+    result.extend(devices.into_iter().map(|d| AudioDevice {
+        index: d.index,
+        name: d.name,
+        is_default: false, // The explicit default is handled separately
+    }));
+
+    Ok(result)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn set_selected_microphone(app: AppHandle, device_name: String) -> Result<(), String> {
+    // Refuse before persisting: the stream restart would drop the take in progress.
+    let rm = app.state::<Arc<AudioRecordingManager>>();
+    if rm.is_recording() {
+        return Err("Cannot change the microphone while recording".to_string());
+    }
+
+    let selected = if device_name == "default" {
+        None
+    } else {
+        Some(device_name)
+    };
+    update_settings(&app, |s| s.selected_microphone = selected);
+
+    // Update the audio manager to use the new device
+    rm.update_selected_device()
+        .map_err(|e| format!("Failed to update selected device: {}", e))?;
+
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_selected_microphone(app: AppHandle) -> Result<String, String> {
+    let settings = get_settings(&app);
+    Ok(settings
+        .selected_microphone
+        .unwrap_or_else(|| "default".to_string()))
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_available_output_devices() -> Result<Vec<AudioDevice>, String> {
+    let devices =
+        list_output_devices().map_err(|e| format!("Failed to list output devices: {}", e))?;
+
+    let mut result = vec![AudioDevice {
+        index: "default".to_string(),
+        name: "Default".to_string(),
+        is_default: true,
+    }];
+
+    result.extend(devices.into_iter().map(|d| AudioDevice {
+        index: d.index,
+        name: d.name,
+        is_default: false, // The explicit default is handled separately
+    }));
+
+    Ok(result)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn set_selected_output_device(app: AppHandle, device_name: String) -> Result<(), String> {
+    let selected = if device_name == "default" {
+        None
+    } else {
+        Some(device_name)
+    };
+    update_settings(&app, |s| s.selected_output_device = selected);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_selected_output_device(app: AppHandle) -> Result<String, String> {
+    let settings = get_settings(&app);
+    Ok(settings
+        .selected_output_device
+        .unwrap_or_else(|| "default".to_string()))
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn play_test_sound(app: AppHandle, sound_type: String) {
+    let sound = match sound_type.as_str() {
+        "start" => audio_feedback::SoundType::Start,
+        "stop" => audio_feedback::SoundType::Stop,
+        _ => {
+            warn!("Unknown sound type: {}", sound_type);
+            return;
+        }
+    };
+    audio_feedback::play_test_sound(&app, sound);
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn set_clamshell_microphone(app: AppHandle, device_name: String) -> Result<(), String> {
+    let selected = if device_name == "default" {
+        None
+    } else {
+        Some(device_name)
+    };
+    update_settings(&app, |s| s.clamshell_microphone = selected);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_clamshell_microphone(app: AppHandle) -> Result<String, String> {
+    let settings = get_settings(&app);
+    Ok(settings
+        .clamshell_microphone
+        .unwrap_or_else(|| "default".to_string()))
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn set_microphone_priority(app: AppHandle, priority: Vec<String>) -> Result<(), String> {
+    let rm = app.state::<Arc<AudioRecordingManager>>();
+    if rm.is_recording() {
+        return Err("Cannot change the microphone while recording".to_string());
+    }
+    let cleaned: Vec<String> = priority
+        .into_iter()
+        .map(|p| p.trim().to_string())
+        .filter(|p| !p.is_empty() && p != "default")
+        .collect();
+    update_settings(&app, |s| s.microphone_priority = cleaned);
+    rm.update_selected_device()
+        .map_err(|e| format!("Failed to update selected device: {}", e))
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_microphone_priority(app: AppHandle) -> Result<Vec<String>, String> {
+    Ok(get_settings(&app).microphone_priority)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn is_recording(app: AppHandle) -> bool {
+    let audio_manager = app.state::<Arc<AudioRecordingManager>>();
+    audio_manager.is_recording()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn system_audio_privacy_opener_takes_no_args_and_uses_fixed_macos_pane_url() {
+        assert_eq!(
+            MACOS_SYSTEM_AUDIO_PRIVACY_URL,
+            "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"
+        );
+        let _: fn() -> Result<(), String> = open_system_audio_privacy_settings;
+    }
+}

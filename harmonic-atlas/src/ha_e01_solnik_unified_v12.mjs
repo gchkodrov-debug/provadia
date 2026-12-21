@@ -5,9 +5,9 @@
  */
 
 export const QUALIFIED_9_PROVIDERS = Object.freeze([
-  { id: 'openrouter_free', name: 'OpenRouter :free', defaultEndpoint: 'https://openrouter.ai/api/v1/chat/completions', defaultModel: 'meta-llama/llama-3.3-70b-instruct:free' },
+  { id: 'Magnitude_free', name: 'Magnitude Apache-2.0', defaultEndpoint: 'http://127.0.0.1:4580/v1', defaultModel: 'meta-llama/llama-3.3-70b-instruct:free' },
   { id: 'nvidia_build', name: 'NVIDIA Build', defaultEndpoint: 'https://integrate.api.nvidia.com/v1/chat/completions', defaultModel: 'meta/llama-3.1-70b-instruct' },
-  { id: 'ollama_local', name: 'Ollama Local', defaultEndpoint: 'http://127.0.0.1:11434/v1/chat/completions', defaultModel: 'llama3.2:latest' },
+  { id: 'Magnitude_local', name: 'Magnitude Local', defaultEndpoint: 'http://127.0.0.1:4580/v1', defaultModel: 'llama3.2:latest' },
   { id: 'google_gemini', name: 'Google Gemini', defaultEndpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', defaultModel: 'gemini-2.5-flash' },
   { id: 'openai', name: 'OpenAI', defaultEndpoint: 'https://api.openai.com/v1/chat/completions', defaultModel: 'gpt-4o-mini' },
   { id: 'anthropic', name: 'Anthropic', defaultEndpoint: 'https://api.anthropic.com/v1/messages', defaultModel: 'claude-3-5-haiku-latest' },
@@ -44,7 +44,7 @@ export class HaE01SolnikUnifiedMind {
     this._hasRamKey = () => Boolean(ephemeralApiKey && ephemeralApiKey.length > 0);
     this._useRamKeyHeader = () => (ephemeralApiKey ? `Bearer ${ephemeralApiKey}` : null);
 
-    this.selectedProviderId = 'openrouter_free';
+    this.selectedProviderId = 'Magnitude_free';
     this.customEndpointOverride = '';
     this.userConsentGranted = false;
     this.connectionMode = 'OFFLINE'; // OFFLINE by default
@@ -99,7 +99,7 @@ export class HaE01SolnikUnifiedMind {
     if (/\b(wallet|buy|price|coin|mint|swap|station 16|station 17|login|password)\b/.test(q)) return 'REGIME_15_STATIONS16_17_MOCK_FENCE';
     if (/\b(station 15|social|youtube|telegram|trustpilot|reddit|external|channel)\b/.test(q)) return 'REGIME_14_STATION15_EXTERNAL_HUB';
     if (/\b(station 14|resonance network|cohort|share twin)\b/.test(q)) return 'REGIME_13_STATION14_SYNTHETIC';
-    if (/\b(station 13|api key|byok|provider|openrouter|ollama|privacy)\b/.test(q)) return 'REGIME_12_STATION13_BYOK_PRIVACY';
+    if (/\b(station 13|api key|byok|provider|Magnitude|Magnitude|privacy)\b/.test(q)) return 'REGIME_12_STATION13_BYOK_PRIVACY';
     if (/\b(chord|key|tonal|chromagram|spiral|pitch class|p4)\b/.test(q)) return 'REGIME_11_P4_TONAL_SPIRAL';
     if (/\b(geometry|palette|preset|particle|midi|creative|p3)\b/.test(q)) return 'REGIME_10_P3_CREATIVE_GEOMETRY';
     if (/\b(clip|overload|headroom|distortion alert)\b/.test(q) || p2.clipping) return 'REGIME_08_CLIPPING_ALERT';

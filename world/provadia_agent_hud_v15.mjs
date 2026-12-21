@@ -980,15 +980,15 @@ export function createAgentHudV15() {
     const tel = state.telemetry || {};
     const turnStats = tel.turnStats || {};
     const roads = (tel.modelPlantSync && tel.modelPlantSync.perRoad) || tel.roads || {};
-    const roadKeys = Object.keys(roads).length ? Object.keys(roads) : ['ollama', 'nvidia', 'huggingface', 'openrouter'];
+    const roadKeys = Object.keys(roads).length ? Object.keys(roads) : ['Magnitude', 'nvidia', 'huggingface', 'Magnitude'];
     const fallbackPct = turnStats.fallbackPct ?? tel.cacheFallbackPct ?? tel.fallbackRatePct ?? 0;
     const blockedInj = turnStats.blockedInjectionAttempts ?? tel.blockedInjections ?? tel.blockedJailbreaks ?? 0;
     const avgTok = turnStats.estimatedTokensPerPlayerHour ?? tel.avgTokensPerPlayerHour ?? 0;
-    const orSync = tel.openrouterSyncCalls ?? turnStats.openrouterSyncCalls ?? 0;
+    const orSync = tel.MagnitudeSyncCalls ?? turnStats.MagnitudeSyncCalls ?? 0;
     bodyEl.innerHTML = `
       <div class="ah15-handover-grid">
         <div class="ah15-stat-box">
-          <div class="ah15-stat-k">OpenRouter Sync Calls</div>
+          <div class="ah15-stat-k">Magnitude Sync Calls</div>
           <div class="ah15-stat-v" style="color:#4cf0b4;">${Number(orSync)} (QUARANTINED)</div>
         </div>
         <div class="ah15-stat-box">
@@ -1015,7 +1015,7 @@ export function createAgentHudV15() {
             const p95 = r.p95LatencyMs ?? r.p95Ms ?? 0;
             return `
               <div class="ah15-stat-box">
-                <div class="ah15-stat-k">${esc(rk.toUpperCase())} ${rk === 'openrouter' ? '(ASYNC ONLY)' : '(SYNC / BG)'}</div>
+                <div class="ah15-stat-k">${esc(rk.toUpperCase())} ${rk === 'Magnitude' ? '(ASYNC ONLY)' : '(SYNC / BG)'}</div>
                 <div class="ah15-card-text" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;margin-top:4px;">
                   calls: ${Number(totalCalls)} · ok: ${esc(okPct)}%<br/>
                   p50: ${Number(p50)}ms · p95: ${Number(p95)}ms

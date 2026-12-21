@@ -1,7 +1,7 @@
 /**
  * PROVADIA v47.1.0-LIVE — Personal 3D Physical-Body Agent Runtime
  * ============================================================================
- * $0.00 Forever (AGENT_FEE_USD = 0, zero paywalls, openrouterSyncCalls = 0).
+ * $0.00 Forever (AGENT_FEE_USD = 0, zero paywalls, MagnitudeSyncCalls = 0).
  *
  * Features:
  *   - 4 Customer-Owned Archetypes (100% distinct from Solnik MCR-0150 & Great Ivo):
@@ -369,7 +369,7 @@ export function runOfflineReflex(promptText = '', context = {}) {
     latencyMs,
     within15MsBudget: latencyMs < 15.0,
     feeUsd: AGENT_FEE_USD,
-    openrouterSyncCalls: 0,
+    MagnitudeSyncCalls: 0,
   };
 }
 
@@ -533,7 +533,7 @@ export function createPersonalBodyAgentV47(options = {}) {
     lastMuteDurationMs: 0,
     loadedLod: null,
     loadedUrl: null,
-    openrouterSyncCalls: 0,
+    MagnitudeSyncCalls: 0,
   };
 
   function selectArchetype(slugOrId) {

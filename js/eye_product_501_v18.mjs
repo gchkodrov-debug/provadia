@@ -13,7 +13,7 @@
  *       * Live Feeds (/api/health, /api/tools/living, /api/workforce/agents, Film Agent)
  *   - SOLNIK INSIDE (MCR-0150):
  *       * Built-in OFFLINE_DETERMINISTIC mind ($0.00, works with zero network)
- *       * FREE_VPS_WAKE via free-first VPS roads (openrouterSyncCalls === 0)
+ *       * FREE_VPS_WAKE via free-first VPS roads (MagnitudeSyncCalls === 0)
  *       * BYO_KEY (ephemeral browser memory only — zero persistence)
  *
  * Zero secrets, zero paid calls, zero regressions.

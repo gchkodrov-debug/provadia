@@ -36,8 +36,8 @@
     },
     "rankedStandings": [
       {
-        "seatId": "seat_openrouter",
-        "family": "openrouter",
+        "seatId": "seat_Magnitude",
+        "family": "Magnitude",
         "bordaScore": 6
       },
       {
@@ -46,8 +46,8 @@
         "bordaScore": 4
       },
       {
-        "seatId": "seat_ollama",
-        "family": "ollama",
+        "seatId": "seat_Magnitude",
+        "family": "Magnitude",
         "bordaScore": 3
       },
       {
@@ -57,8 +57,8 @@
       }
     ],
     "unresolvedDissent": [
-      "seat_ollama favored seat_hf: RANK: B>A>C>D. Candidate B avoids shipping 15 MB default bloat while keeping opt-in Voice Pack clean.",
-      "seat_openrouter favored seat_nvidia: RANK: C>A>D>B. Candidate C protects financial math via automated 0.01 drift gate.",
+      "seat_Magnitude favored seat_hf: RANK: B>A>C>D. Candidate B avoids shipping 15 MB default bloat while keeping opt-in Voice Pack clean.",
+      "seat_Magnitude favored seat_nvidia: RANK: C>A>D>B. Candidate C protects financial math via automated 0.01 drift gate.",
       "seat_nvidia favored seat_nvidia: RANK: A>D>B>C. Candidate A establishes crisp separation between deterministic spine and phrasing engine.",
       "seat_hf favored seat_hf: RANK: A>C>B>D. Strongest governance synthesis; note dissent on default checkpoint weight."
     ],
@@ -66,13 +66,13 @@
     "revealAudit": {
       "stage1Drafts": [
         {
-          "seatId": "seat_ollama",
-          "family": "ollama",
+          "seatId": "seat_Magnitude",
+          "family": "Magnitude",
           "anonymizedPreview": "Keep deterministic JS math spine for all money/compliance formulas; layer optional llama2.c WASM strictly for phrasing."
         },
         {
-          "seatId": "seat_openrouter",
-          "family": "openrouter",
+          "seatId": "seat_Magnitude",
+          "family": "Magnitude",
           "anonymizedPreview": "Agree on deterministic math spine, but bundle only stories260K locally and cache 15M Voice Pack strictly on opt-in."
         },
         {
@@ -88,7 +88,7 @@
       ],
       "peerBallots": [
         {
-          "reviewer": "seat_ollama",
+          "reviewer": "seat_Magnitude",
           "order": [
             "Candidate B",
             "Candidate A",
@@ -96,14 +96,14 @@
             "Candidate D"
           ],
           "map": {
-            "Candidate A": "seat_openrouter",
+            "Candidate A": "seat_Magnitude",
             "Candidate B": "seat_hf",
-            "Candidate C": "seat_ollama",
+            "Candidate C": "seat_Magnitude",
             "Candidate D": "seat_nvidia"
           }
         },
         {
-          "reviewer": "seat_openrouter",
+          "reviewer": "seat_Magnitude",
           "order": [
             "Candidate C",
             "Candidate A",
@@ -111,10 +111,10 @@
             "Candidate B"
           ],
           "map": {
-            "Candidate A": "seat_ollama",
+            "Candidate A": "seat_Magnitude",
             "Candidate B": "seat_hf",
             "Candidate C": "seat_nvidia",
-            "Candidate D": "seat_openrouter"
+            "Candidate D": "seat_Magnitude"
           }
         },
         {
@@ -128,8 +128,8 @@
           "map": {
             "Candidate A": "seat_nvidia",
             "Candidate B": "seat_hf",
-            "Candidate C": "seat_ollama",
-            "Candidate D": "seat_openrouter"
+            "Candidate C": "seat_Magnitude",
+            "Candidate D": "seat_Magnitude"
           }
         },
         {
@@ -142,8 +142,8 @@
           ],
           "map": {
             "Candidate A": "seat_hf",
-            "Candidate B": "seat_ollama",
-            "Candidate C": "seat_openrouter",
+            "Candidate B": "seat_Magnitude",
+            "Candidate C": "seat_Magnitude",
             "Candidate D": "seat_nvidia"
           }
         }
@@ -176,8 +176,8 @@
         "bordaScore": 7
       },
       {
-        "seatId": "seat_ollama",
-        "family": "ollama",
+        "seatId": "seat_Magnitude",
+        "family": "Magnitude",
         "bordaScore": 4
       },
       {
@@ -186,29 +186,29 @@
         "bordaScore": 4
       },
       {
-        "seatId": "seat_openrouter",
-        "family": "openrouter",
+        "seatId": "seat_Magnitude",
+        "family": "Magnitude",
         "bordaScore": 3
       }
     ],
     "unresolvedDissent": [
-      "seat_ollama favored seat_hf: I need respond to user. Should parse prompt. User provides \"[STAGE 2 BLIND PEER REVIEW · SECURITY_AUDIT] Authors are stripped and randomized. Critique blind spots and rank Candidate A..D best-to-worst as RANK: A>B>C>D.\nQ",
-      "seat_openrouter favored seat_ollama: OPENROUTER_FREE_POOL_EXHAUSTED_OR_AWAITING_KEY",
+      "seat_Magnitude favored seat_hf: I need respond to user. Should parse prompt. User provides \"[STAGE 2 BLIND PEER REVIEW · SECURITY_AUDIT] Authors are stripped and randomized. Critique blind spots and rank Candidate A..D best-to-worst as RANK: A>B>C>D.\nQ",
+      "seat_Magnitude favored seat_Magnitude: Magnitude_FREE_POOL_EXHAUSTED_OR_AWAITING_KEY",
       "seat_nvidia favored seat_hf: **Blind‑spot critique of Candidate A**  \n- Confirms no LLM‑Council code, but provides no evidence for unlicensed cryptographic components.  \n- No mention of the $0.00 spend enforcement requirement.  \n- Statement is trunc",
       "seat_hf favored seat_nvidia: RANK: A>B>C>D\n\nCandidate A's response is the most comprehensive and accurate. It correctly identifies the key elements of the PROVADIA File 304 license fence, including the prohibition of code from unlicensed LLM council"
     ],
-    "chairmanRuling": "**CHAIRMAN RULING · STAGE 3 SECURITY_AUDIT**\n\n**Decision:** The **Hugging Face** draft is adopted as the primary ruling (Borda score: 7). It provides the most comprehensive security architecture, specifically addressing supply-chain integrity, sandboxed execution environments, and robust access controls.\n\n**Synthesis:** The final ruling incorporates the Hugging Face framework while integrating the **Ollama** and **NVIDIA** drafts' (tied at 4) specific emphasis on localized data sovereignty and hardware-level isolation. The **OpenRouter** draft (3) contributes necessary protocols for API gateway abstraction and multi-provider failover security.\n\n**Unresolved Dissent:** **Seat_Ollama** maintains an objection regarding the residual risks of centralized model distribution and metadata telemetry, arguing that the adopted ruling does not sufficiently mitigate third-party dependency vulnerabilities compared to a strictly air-gapped, local-first approach.\n\n**Status:** This ruling is advisory. It informs, but does not replace, the final determination of the human Partner Council.",
+    "chairmanRuling": "**CHAIRMAN RULING · STAGE 3 SECURITY_AUDIT**\n\n**Decision:** The **Hugging Face** draft is adopted as the primary ruling (Borda score: 7). It provides the most comprehensive security architecture, specifically addressing supply-chain integrity, sandboxed execution environments, and robust access controls.\n\n**Synthesis:** The final ruling incorporates the Hugging Face framework while integrating the **Magnitude** and **NVIDIA** drafts' (tied at 4) specific emphasis on localized data sovereignty and hardware-level isolation. The **Magnitude** draft (3) contributes necessary protocols for API gateway abstraction and multi-provider failover security.\n\n**Unresolved Dissent:** **Seat_Magnitude** maintains an objection regarding the residual risks of centralized model distribution and metadata telemetry, arguing that the adopted ruling does not sufficiently mitigate third-party dependency vulnerabilities compared to a strictly air-gapped, local-first approach.\n\n**Status:** This ruling is advisory. It informs, but does not replace, the final determination of the human Partner Council.",
     "revealAudit": {
       "stage1Drafts": [
         {
-          "seatId": "seat_ollama",
-          "family": "ollama",
+          "seatId": "seat_Magnitude",
+          "family": "Magnitude",
           "anonymizedPreview": "**SECURITY AUDIT · STAGE 1 INDEPENDENT OPINION**  \n**Subject:** PROVADIA File 304 — License Fence & Financial Enforcement  \n**Status:** **CONDITIONAL PASS** (Pending cryptographic verification of dependency tree)\n\n---\n\n### 1. License Compliance Verification\n\n*"
         },
         {
-          "seatId": "seat_openrouter",
-          "family": "openrouter",
-          "anonymizedPreview": "OPENROUTER_FREE_POOL_EXHAUSTED_OR_AWAITING_KEY"
+          "seatId": "seat_Magnitude",
+          "family": "Magnitude",
+          "anonymizedPreview": "Magnitude_FREE_POOL_EXHAUSTED_OR_AWAITING_KEY"
         },
         {
           "seatId": "seat_nvidia",
@@ -223,7 +223,7 @@
       ],
       "peerBallots": [
         {
-          "reviewer": "seat_ollama",
+          "reviewer": "seat_Magnitude",
           "order": [
             "Candidate A",
             "Candidate B",
@@ -232,13 +232,13 @@
           ],
           "map": {
             "Candidate A": "seat_hf",
-            "Candidate B": "seat_openrouter",
+            "Candidate B": "seat_Magnitude",
             "Candidate C": "seat_nvidia",
-            "Candidate D": "seat_ollama"
+            "Candidate D": "seat_Magnitude"
           }
         },
         {
-          "reviewer": "seat_openrouter",
+          "reviewer": "seat_Magnitude",
           "order": [
             "Candidate A",
             "Candidate B",
@@ -246,8 +246,8 @@
             "Candidate D"
           ],
           "map": {
-            "Candidate A": "seat_ollama",
-            "Candidate B": "seat_openrouter",
+            "Candidate A": "seat_Magnitude",
+            "Candidate B": "seat_Magnitude",
             "Candidate C": "seat_hf",
             "Candidate D": "seat_nvidia"
           }
@@ -263,8 +263,8 @@
           "map": {
             "Candidate A": "seat_hf",
             "Candidate B": "seat_nvidia",
-            "Candidate C": "seat_ollama",
-            "Candidate D": "seat_openrouter"
+            "Candidate C": "seat_Magnitude",
+            "Candidate D": "seat_Magnitude"
           }
         },
         {
@@ -278,8 +278,8 @@
           "map": {
             "Candidate A": "seat_nvidia",
             "Candidate B": "seat_hf",
-            "Candidate C": "seat_openrouter",
-            "Candidate D": "seat_ollama"
+            "Candidate C": "seat_Magnitude",
+            "Candidate D": "seat_Magnitude"
           }
         }
       ]

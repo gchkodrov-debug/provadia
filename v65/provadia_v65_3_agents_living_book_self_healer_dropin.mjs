@@ -48,7 +48,7 @@ export const CURATED_VAULT_MEDIA_V65_3 = Object.freeze({
       vaultVideoSha256: "de0035f3f21c2a7f9e87c0aee511db63473cdca5c1e45fe02b8efa93d1ecac3d",
       sanctuaryPlateFile: "SANCTUARY_PLATE_01_W15_238_AGENTS_SENATE_2K.jpg",
       sanctuaryPlateSha256: "486e7846cf63edaf2de4f69dc4e1ebb7781a60d3536ef687562ee3733fbd15e9",
-      wings: Object.freeze({ ollama: 60, openrouter: 61, nvidia: 58, huggingface: 59, total: 238 })
+      wings: Object.freeze({ Magnitude: 60, Magnitude: 61, nvidia: 58, huggingface: 59, total: 238 })
     }),
     livingSolnikAndPartners: Object.freeze({
       routePattern: "/living_solnik",

@@ -1,0 +1,18 @@
+Coco Voice is a fork of Handy (https://github.com/cjpais/Handy), Copyright (c) 2025 CJ Pais, used under the MIT License (see LICENSE).
+
+Speech and cleanup models
+Models are not bundled with the app. They are downloaded at runtime, and each keeps its own license. The license of every catalog model is recorded in src-tauri/src/catalog/catalog.json and on the model's own card.
+
+The app offers only models under MIT, Apache-2.0 or CC-BY-4.0.
+
+Models under a non-commercial, custom or uncleared license are not offered. They are listed in LEGAL_HOLD_IDS in src-tauri/src/catalog/mod.rs, and any other catalog license is held by default.
+
+cidre (https://github.com/yury/cidre): Copyright (c) Yury Korolev, used under the MIT License.
+
+DTLN-aec: Copyright (c) 2020 Nils L. Westhausen (MIT). Weights are not shipped.
+
+Speaker split models (opt-in runtime download, not bundled)
+
+WeSpeaker speaker embedding model (wespeaker_en_voxceleb_resnet34.onnx): pretrained speaker embedding checkpoint trained on VoxCeleb, from WeSpeaker (https://github.com/wenet-e2e/wespeaker), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Converted to ONNX by k2-fsa/sherpa-onnx.
+
+pyannote segmentation-3.0: MIT License, Copyright (c) 2022 CNRS. Packaged as ONNX by k2-fsa/sherpa-onnx.

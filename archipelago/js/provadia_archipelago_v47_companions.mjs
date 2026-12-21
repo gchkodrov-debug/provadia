@@ -2,7 +2,7 @@
  * PROVADIA v47.1.0-LIVE — Imperial Archipelago Companion & Exclusive Host Bridge
  * - Spawns the player's Layer-1 Free 3D Physical-Body Agent ($0.00 forever) beside the player on ALL 30 islands (IA-01..IA-30).
  * - Hosts Ivo v44 EXCLUSIVELY inside IA-30 Ocean Citadel (strictly absent on IA-01..IA-29).
- * - Zero paid API calls (openrouterSyncCalls === 0), zero external secrets, UTF-8 no-BOM.
+ * - Zero paid API calls (MagnitudeSyncCalls === 0), zero external secrets, UTF-8 no-BOM.
  */
 
 export const ARCHIPELAGO_V47_VERSION = '47.1.0-live';
@@ -26,7 +26,7 @@ export class ProvadiaArchipelagoCompanionsV47 {
     this.ivoV44Active = false;
     this.activeIslandId = null;
     this.simTime = 0;
-    this.openrouterSyncCalls = 0;
+    this.MagnitudeSyncCalls = 0;
 
     this._buildPersonalBodyAgentMesh();
     this._tryBindPersonalBodyModule();
@@ -232,7 +232,7 @@ export class ProvadiaArchipelagoCompanionsV47 {
       personalAgentModuleBound: this.personalAgentModuleLoaded,
       ivoV44ExclusiveIslandId: IVO_V44_EXCLUSIVE_ISLAND_ID,
       ivoV44Active: this.ivoV44Active,
-      openrouterSyncCalls: this.openrouterSyncCalls,
+      MagnitudeSyncCalls: this.MagnitudeSyncCalls,
     };
   }
 }

@@ -1,0 +1,21 @@
+# Track B (RTX PRO 6000 96GB) — Arcee MergeKit Sparse-MoE Fusion Config for v72.0.0 PROVADIA Model
+# Target Output: .gguf Sparse-MoE loaded into magnitudedev/magnitude (Apache-2.0)
+# Credit: A PROVADIA Production.
+
+base_model: Qwen/Qwen2.5-Coder-32B-Instruct
+gate_mode: hidden
+dtype: bfloat16
+experts_per_token: 2
+experts:
+  - source_model: Qwen/Qwen2.5-Coder-32B-Instruct
+    positive_prompts:
+      - "Autonomous full-stack software engineering, OpenCode, TypeScript, Node.js, Rust, Three.js WebGL"
+      - "PROVADIA EVOLUTION 5-stage factory and deterministic CI verification"
+  - source_model: deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+    positive_prompts:
+      - "Exact BigInt fixed-point financial math, actuarial clearing, HVDC load-flow, semiconductor yield"
+      - "Lean 4 formal theorem proving and cryptographic Merkle/ZK/FROST verification"
+  - source_model: mistralai/Mistral-Small-24B-Instruct-2501
+    positive_prompts:
+      - "Chief Systems Architect, 3D/4K visual direction, luxury obsidian and 24K gold design"
+      - "Anonymous Citizen Passport, constitutional rules, and license firewall auditing"

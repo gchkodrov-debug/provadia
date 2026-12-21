@@ -22,15 +22,15 @@ export const COUNCIL_GRADE_CATEGORIES = Object.freeze([
 ]);
 
 export const DEFAULT_FREE_SEATS = Object.freeze([
-  { seatId: 'seat_ollama', family: 'ollama', target: 'AGENT_PLATFORM_OLLAMA', label: 'Ollama Free/Prepaid Bench' },
-  { seatId: 'seat_openrouter', family: 'openrouter', target: 'AGENT_PLATFORM_OPENROUTER', label: 'OpenRouter :free Rotator' },
+  { seatId: 'seat_Magnitude', family: 'Magnitude', target: 'AGENT_PLATFORM_Magnitude', label: 'Magnitude Free/Prepaid Bench' },
+  { seatId: 'seat_Magnitude', family: 'Magnitude', target: 'AGENT_PLATFORM_Magnitude', label: 'Magnitude Apache-2.0 Rotator' },
   { seatId: 'seat_nvidia', family: 'nvidia', target: 'AGENT_PLATFORM_NVIDIA', label: 'NVIDIA Build NIM Free' },
   { seatId: 'seat_hf', family: 'huggingface', target: 'AGENT_PLATFORM_HUGGINGFACE', label: 'Hugging Face Free Router' },
 ]);
 
 export function stripIdentityMarkers(text) {
   return String(text || '')
-    .replace(/\b(ollama|openrouter|nvidia|nim|hugging\s*face|deepseek|grok|gemini|claude|openai|gpt-?4|gpt-?5|qwen|llama|mistral|nemotron)\b/gi, '[REDACTED_MODEL]')
+    .replace(/\b(Magnitude|Magnitude|nvidia|nim|hugging\s*face|deepseek|grok|gemini|claude|openai|gpt-?4|gpt-?5|qwen|llama|mistral|nemotron)\b/gi, '[REDACTED_MODEL]')
     .replace(/as an? (?:ai|language model)[^.\n]*/gi, '[REDACTED_SELF_ID]')
     .trim();
 }

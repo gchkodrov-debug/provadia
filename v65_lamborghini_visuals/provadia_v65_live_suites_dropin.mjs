@@ -60,7 +60,7 @@ export const V65_VAULT_ARCHETYPES = [
       },
       {
         "label": "DUAL-BRAIN CONDUIT",
-        "detail": "Offline Solnik + optional Citizen BYOK OpenRouter",
+        "detail": "Offline Solnik + optional Citizen BYOK Magnitude",
         "ax": 0.65,
         "ay": 0.62,
         "bx": 0.85,

@@ -32,8 +32,8 @@ const RING_RADII = {
 };
 
 const ROAD_COLORS = {
-  ollama: '#54ecff',
-  openrouter: '#5ceab8',
+  Magnitude: '#54ecff',
+  Magnitude: '#5ceab8',
   huggingface: '#b494ff',
   nvidia: '#7dff6b',
   runner: '#f0c975',
@@ -120,7 +120,7 @@ export function initLivingMapV18(dom = {}) {
     apiBase,
     topology: null,
     events: [],
-    costs: { freeRoadCostUsd: 0, ollamaCreditDeltaTotalUsd: 0, byRoad: {} },
+    costs: { freeRoadCostUsd: 0, MagnitudeCreditDeltaTotalUsd: 0, byRoad: {} },
     guards: { loopAlerts: [], deepseekCautionTraces: [] },
     recipes: [],
     deadLetters: [],
@@ -454,7 +454,7 @@ export function initLivingMapV18(dom = {}) {
     const displayed = getDisplayedEvents();
     const isIdle = displayed.length === 0;
     const freeUsd = Number(state.costs?.freeRoadCostUsd || 0);
-    const ollamaDelta = Number(state.costs?.ollamaCreditDeltaTotalUsd || 0);
+    const MagnitudeDelta = Number(state.costs?.MagnitudeCreditDeltaTotalUsd || 0);
     const loopCount = (state.guards?.loopAlerts || []).length;
     const dsCount = (state.guards?.deepseekCautionTraces || []).length;
     const snapCount = displayed.filter((e) => e.status === 'FAILED_SNAP').length;
@@ -474,8 +474,8 @@ export function initLivingMapV18(dom = {}) {
           <div class="prv-stat-value">${fmtUsd(freeUsd)}</div>
         </div>
         <div class="prv-stat-card">
-          <div class="prv-stat-label">Prepaid Ollama Touched</div>
-          <div class="prv-stat-value prv-stat-value--gold">${fmtUsd(ollamaDelta)}</div>
+          <div class="prv-stat-label">Prepaid Magnitude Touched</div>
+          <div class="prv-stat-value prv-stat-value--gold">${fmtUsd(MagnitudeDelta)}</div>
         </div>
         <div class="prv-stat-card">
           <div class="prv-stat-label">Real Logged Events</div>
@@ -550,7 +550,7 @@ export function initLivingMapV18(dom = {}) {
             reroutedFrom: ev.reroutedFrom || null,
             latencyMs: ev.latencyMs,
             costUsd: ev.costUsd,
-            ollamaCreditDeltaUsd: ev.ollamaCreditDeltaUsd || 0,
+            MagnitudeCreditDeltaUsd: ev.MagnitudeCreditDeltaUsd || 0,
             need: ev.need,
             answer: ev.answer,
             evidence: ev.evidence,
@@ -771,7 +771,7 @@ export function initLivingMapV18(dom = {}) {
   }
 
   async function runForcedFallback(recipeId = 'recipe-chain-777111-entitlement-home') {
-    const out = await runRecipe(recipeId, { forceFailRoad: 'ollama' });
+    const out = await runRecipe(recipeId, { forceFailRoad: 'Magnitude' });
     const rerouteEvt = [...state.events]
       .reverse()
       .find((e) => e.status === 'REROUTE_AMBER' || e.status === 'FAILED_SNAP');

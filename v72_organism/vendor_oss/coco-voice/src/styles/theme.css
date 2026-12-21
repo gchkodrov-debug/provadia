@@ -1,0 +1,100 @@
+/* Coco Research Brand Theme (Light + Dark) & Bundled Local Fonts */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/archivo-600-0.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/archivo-700-1.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/martian-400-0.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/martian-500-1.woff2") format("woff2");
+}
+
+:root {
+  --font-display:
+    "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono-brand:
+    "Martian Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light theme tokens */
+  --light-color-text: #0b1020;
+  --light-color-background: #f5f7fc;
+  --light-color-surface: #ffffff;
+  --light-color-surface-elevated: #eef3fb;
+  --light-color-border: rgba(15, 25, 50, 0.12);
+  --light-color-logo-primary: #3b6ff5;
+  --light-color-highlight: #1d4ed8;
+  --light-color-logo-stroke: #0b1020;
+  --light-color-needs-you: #d97706;
+  --light-color-needs-you-fill: rgba(255, 182, 110, 0.22);
+  --light-color-quiet: #52607a;
+
+  /* Dark theme tokens (Coco Research deep-space ground + periwinkle/amber accents) */
+  --dark-color-text: #eef2fb;
+  --dark-color-background: #03050b;
+  --dark-color-surface: #090f1d;
+  --dark-color-surface-elevated: #0e1629;
+  --dark-color-border: rgba(169, 196, 255, 0.14);
+  --dark-color-logo-primary: #5b8dff;
+  --dark-color-highlight: #a9c4ff;
+  --dark-color-logo-stroke: #a9c4ff;
+  --dark-color-needs-you: #ffb66e;
+  --dark-color-needs-you-fill: rgba(255, 182, 110, 0.22);
+  --dark-color-quiet: #8d98b2;
+
+  --color-background-ui: #5b8dff;
+  --color-text-stroke: #eef2fb;
+
+  /* Active palette (defaults to light; overridden by media query or data-theme) */
+  --color-text: var(--light-color-text);
+  --color-background: var(--light-color-background);
+  --color-surface: var(--light-color-surface);
+  --color-surface-elevated: var(--light-color-surface-elevated);
+  --color-border: var(--light-color-border);
+  --color-logo-primary: var(--light-color-logo-primary);
+  --color-highlight: var(--light-color-highlight);
+  --color-logo-stroke: var(--light-color-logo-stroke);
+  --color-needs-you: var(--light-color-needs-you);
+  --color-needs-you-fill: var(--light-color-needs-you-fill);
+  --color-quiet: var(--light-color-quiet);
+  --color-mid-gray: var(--light-color-quiet);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: var(--dark-color-text);
+    --color-background: var(--dark-color-background);
+    --color-surface: var(--dark-color-surface);
+    --color-surface-elevated: var(--dark-color-surface-elevated);
+    --color-border: var(--dark-color-border);
+    --color-logo-primary: var(--dark-color-logo-primary);
+    --color-highlight: var(--dark-color-highlight);
+    --color-logo-stroke: var(--dark-color-logo-stroke);
+    --color-needs-you: var(--dark-color-needs-you);
+    --color-needs-you-fill: var(--dark-color-needs-you-fill);
+    --color-quiet: var(--dark-color-quiet);
+    --color-mid-gray: var(--dark-color-quiet);
+  }
+}

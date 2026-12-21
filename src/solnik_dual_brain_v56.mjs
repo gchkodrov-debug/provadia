@@ -1,12 +1,12 @@
 /**
- * PROVADIA v56.0.0 REV 3 — #501 Dual-Signature Brain & Volatile OpenRouter :free Conduit
+ * PROVADIA v56.0.0 REV 3 — #501 Dual-Signature Brain & Volatile Magnitude Apache-2.0 Conduit
  * =======================================================================================
  * - Half A (100% Offline Built-In Mind, $0.00): Deterministic Solnik MCR-0150 + local arithmetic guard.
- * - Half B (Optional Citizen Volatile BYOK OpenRouter :free Rotator): Never persisted to localStorage,
+ * - Half B (Optional Citizen Volatile BYOK Magnitude Apache-2.0 Rotator): Never persisted to localStorage,
  *   zero house keys, strictly paidFallbackPermitted: false.
  */
 
-export const OPENROUTER_FREE_MODELS_V56 = Object.freeze([
+export const Magnitude_FREE_MODELS_V56 = Object.freeze([
   'deepseek/deepseek-r1:free',
   'qwen/qwen-2.5-coder-32b-instruct:free',
   'meta-llama/llama-3.3-70b-instruct:free',
@@ -19,10 +19,10 @@ export const DUAL_BRAIN_CONDUIT_POLICY = Object.freeze({
   houseHoldsUserKeys: false,
   houseSpendUsd: 0,
   localStoragePersistenceAllowed: false,
-  freeModelsRotation: OPENROUTER_FREE_MODELS_V56,
+  freeModelsRotation: Magnitude_FREE_MODELS_V56,
 });
 
-export function setVolatileOpenRouterKey(rawKey = '') {
+export function setVolatileMagnitudeKey(rawKey = '') {
   volatileByokState.apiKey = String(rawKey || '').trim();
   return {
     configured: Boolean(volatileByokState.apiKey),
@@ -31,7 +31,7 @@ export function setVolatileOpenRouterKey(rawKey = '') {
   };
 }
 
-export function clearVolatileOpenRouterKey() {
+export function clearVolatileMagnitudeKey() {
   volatileByokState.apiKey = '';
   return { configured: false, cleared: true };
 }
@@ -79,14 +79,14 @@ export async function querySolnikDualBrain(promptText = '', opts = {}) {
     };
   }
 
-  // Optional Half B: Citizen BYOK OpenRouter :free rotation (strictly :free, never paid)
+  // Optional Half B: Citizen BYOK Magnitude Apache-2.0 rotation (strictly :free, never paid)
   if (opts.allowRemoteByok && volatileByokState.apiKey && typeof fetch === 'function') {
-    for (let i = 0; i < OPENROUTER_FREE_MODELS_V56.length; i++) {
-      const idx = (volatileByokState.activeIndex + i) % OPENROUTER_FREE_MODELS_V56.length;
-      const model = OPENROUTER_FREE_MODELS_V56[idx];
+    for (let i = 0; i < Magnitude_FREE_MODELS_V56.length; i++) {
+      const idx = (volatileByokState.activeIndex + i) % Magnitude_FREE_MODELS_V56.length;
+      const model = Magnitude_FREE_MODELS_V56[idx];
       if (!model.endsWith(':free')) continue;
       try {
-        const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        const resp = await fetch('http://127.0.0.1:4580/v1', {
           method: 'POST',
           signal: AbortSignal.timeout(8000),
           headers: {
@@ -99,7 +99,7 @@ export async function querySolnikDualBrain(promptText = '', opts = {}) {
           const data = await resp.json();
           const msg = data?.choices?.[0]?.message?.content;
           if (msg) {
-            volatileByokState.activeIndex = (idx + 1) % OPENROUTER_FREE_MODELS_V56.length;
+            volatileByokState.activeIndex = (idx + 1) % Magnitude_FREE_MODELS_V56.length;
             return { ok: true, engine: `BYOK_FREE:${model}`, answer: msg, paidFallbackPermitted: false, spendUsd: 0 };
           }
         }

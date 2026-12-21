@@ -28,9 +28,9 @@ export const HOLOGRAM_STAGES_7 = Object.freeze([
   'REASSEMBLE',
 ]);
 
-let volatileByokConfig = { provider: 'openrouter_free', apiKey: '' };
+let volatileByokConfig = { provider: 'Magnitude_free', apiKey: '' };
 
-export function setVolatileByokKey(apiKey, provider = 'openrouter_free') {
+export function setVolatileByokKey(apiKey, provider = 'Magnitude_free') {
   volatileByokConfig = { provider, apiKey: String(apiKey || '').trim() };
   return { configured: Boolean(volatileByokConfig.apiKey), storage: 'RAM_ONLY_ZERO_SERVER_SAVE' };
 }

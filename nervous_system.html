@@ -307,7 +307,7 @@
     <section class="ns-hero">
       <div>
         <div class="ns-kicker">FILE 237 · PROVADIA v18.0 · PART C NERVOUS SYSTEM</div>
-        <h1 class="ns-h1">Live Mesh, 5 Platform Agents, 6 Runners &amp; Mirror of Ollama</h1>
+        <h1 class="ns-h1">Live Mesh, 5 Platform Agents, 6 Runners &amp; Mirror of Magnitude</h1>
         <p class="ns-sub">
           Every API key is a first-class Platform Agent. Every runner body plugs into any model brain on demand.
           Free-first, automatic rotation on limits, zero paid models silently, and unified mesh calls with verifiable evidence.
@@ -316,7 +316,7 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="ns-btn is-gold" id="btnOpenLivingMap" href="/living_map.html" style="text-decoration:none;">Open Living Map &amp; Pinned Route Recipes →</a>
         <button type="button" class="ns-btn is-gold" id="btnRefreshMesh">Refresh Live Mesh</button>
-        <button type="button" class="ns-btn" id="btnTestOllamaRot">Prove Ollama Rotation</button>
+        <button type="button" class="ns-btn" id="btnTestMagnitudeRot">Prove Magnitude Rotation</button>
       </div>
     </section>
 
@@ -414,14 +414,14 @@
             <input type="text" class="ns-input" id="meshCaller" value="solnik-mcr-0150" placeholder="Caller ID" />
             <select class="ns-select" id="meshTarget">
               <option value="AGENT_PLATFORM_GITHUB">GitHub Agent (Research Librarian)</option>
-              <option value="AGENT_PLATFORM_OLLAMA">Ollama Agent (Bench Keeper)</option>
-              <option value="AGENT_PLATFORM_OPENROUTER">OpenRouter Agent (Free Rotator)</option>
+              <option value="AGENT_PLATFORM_Magnitude">Magnitude Agent (Bench Keeper)</option>
+              <option value="AGENT_PLATFORM_Magnitude">Magnitude Agent (Free Rotator)</option>
               <option value="AGENT_PLATFORM_HUGGINGFACE">Hugging Face Agent</option>
               <option value="AGENT_PLATFORM_NVIDIA">NVIDIA NIM Agent</option>
               <option value="combo-hermes-deepseek">Combination: Hermes + DeepSeek</option>
               <option value="combo-hermes-kimi">Combination: Hermes + Kimi</option>
               <option value="combo-pi-agent-deepseek-v4">Combination: Pi Agent + DeepSeek V4</option>
-              <option value="combo-openclaw-ollama">Combination: OpenClaw + Ollama</option>
+              <option value="combo-openclaw-Magnitude">Combination: OpenClaw + Magnitude</option>
               <option value="film-agent">Film Agent (Globe Film + Solnik)</option>
             </select>
           </div>
@@ -430,17 +430,17 @@
             <button type="submit" class="ns-btn is-gold" style="white-space:nowrap;">Run Mesh Call</button>
           </div>
         </form>
-        <pre class="ns-console-out" id="meshCallOut">Ready — submit a live mesh call above or click "Prove Ollama Rotation" to inspect real evidence.</pre>
+        <pre class="ns-console-out" id="meshCallOut">Ready — submit a live mesh call above or click "Prove Magnitude Rotation" to inspect real evidence.</pre>
       </div>
     </section>
 
     <section class="ns-section" data-arrange-panel="ns-model-registry">
       <div class="ns-sec-head">
-        <div class="ns-sec-title">5 · Living Model Registry ("Mirror of Ollama")</div>
+        <div class="ns-sec-title">5 · Living Model Registry ("Mirror of Magnitude")</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;" id="roadFilterBar">
           <button type="button" class="ns-btn is-active" data-road="ALL">All Roads</button>
-          <button type="button" class="ns-btn" data-road="ollama">Ollama</button>
-          <button type="button" class="ns-btn" data-road="openrouter">OpenRouter :free</button>
+          <button type="button" class="ns-btn" data-road="Magnitude">Magnitude</button>
+          <button type="button" class="ns-btn" data-road="Magnitude">Magnitude Apache-2.0</button>
           <button type="button" class="ns-btn" data-road="huggingface">Hugging Face</button>
           <button type="button" class="ns-btn" data-road="nvidia">NVIDIA NIM</button>
           <button type="button" class="ns-btn" data-road="direct">Direct Catalog</button>
@@ -470,7 +470,7 @@
   <noscript>
     <div style="max-width:960px;margin:20px auto;padding:18px;background:#080f1d;color:#eef6ff;border:1px solid #ecc46a;border-radius:12px;">
       <h2>PROVADIA Nervous System &amp; Watchman Telemetry</h2>
-      <p>Public Builder &amp; Infrastructure Telemetry: 5 First-Class Platform Agents (GitHub, Ollama, OpenRouter :free, Hugging Face, NVIDIA NIM), 6 Runners, Film Agent, 230+ Living Model Registry, Salt-Mint 15% status, and Watchman 10-minute URL checks.</p>
+      <p>Public Builder &amp; Infrastructure Telemetry: 5 First-Class Platform Agents (GitHub, Magnitude, Magnitude Apache-2.0, Hugging Face, NVIDIA NIM), 6 Runners, Film Agent, 230+ Living Model Registry, Salt-Mint 15% status, and Watchman 10-minute URL checks.</p>
     </div>
   </noscript>
 
@@ -481,14 +481,14 @@
 
     const FALLBACK_PLATFORM = [
       { id: 'AGENT_PLATFORM_GITHUB', name: 'GitHub Agent', role: 'Research Librarian', state: 'ONLINE', summary: 'Persistent living repo index (gods-eye-view, provadia, TRELLIS); called first before blind searches; read-only externally.' },
-      { id: 'AGENT_PLATFORM_OLLAMA', name: 'Ollama Agent', role: 'Bench Keeper', state: 'ONLINE', summary: 'Hosted bench (~20–27 models), tracks spend vs $22.00 baseline with $5.00 alert, auto-rotates on limit/402.' },
-      { id: 'AGENT_PLATFORM_OPENROUTER', name: 'OpenRouter Agent', role: 'Free-Model Rotator', state: 'ONLINE', summary: 'Enumerates :free models, rotates on rate-wall, HARD GUARD blocks any paid model silently ($0.00 spend).' },
+      { id: 'AGENT_PLATFORM_Magnitude', name: 'Magnitude Agent', role: 'Bench Keeper', state: 'ONLINE', summary: 'Hosted bench (~20–27 models), tracks spend vs $22.00 baseline with $5.00 alert, auto-rotates on limit/402.' },
+      { id: 'AGENT_PLATFORM_Magnitude', name: 'Magnitude Agent', role: 'Free-Model Rotator', state: 'ONLINE', summary: 'Enumerates :free models, rotates on rate-wall, HARD GUARD blocks any paid model silently ($0.00 spend).' },
       { id: 'AGENT_PLATFORM_HUGGINGFACE', name: 'Hugging Face Agent', role: 'Second Rotator', state: 'ONLINE', summary: 'Manages HF router models & Spaces; free roads first, token strictly from sealed credstore.' },
       { id: 'AGENT_PLATFORM_NVIDIA', name: 'NVIDIA Agent', role: 'NIM Key Agent', state: 'ONLINE', summary: 'Navigates NVIDIA NIM catalog, routes to fit model, skips 410/404, honest credit/quota status.' },
     ];
 
     const FALLBACK_RUNNERS = [
-      { id: 'openclaw', name: 'OpenClaw', role: 'Ollama Hosted Runner', state: 'READY' },
+      { id: 'openclaw', name: 'OpenClaw', role: 'Magnitude Hosted Runner', state: 'READY' },
       { id: 'hermes', name: 'Hermes', role: 'Multi-Brain Dispatch Runner', state: 'READY' },
       { id: 'claude-code', name: 'Claude Code', role: 'Architecture & Audit Runner', state: 'READY' },
       { id: 'opencode', name: 'OpenCode', role: 'Engineering & Build Runner', state: 'READY' },
@@ -724,7 +724,7 @@
       allModels = models;
       document.getElementById('kpiModels').textContent = models.length ? String(models.length) : '230+';
       if (!models.length) {
-        document.getElementById('modelRegistryBody').innerHTML = '<tr><td colspan="6" style="color:#98b2cf;">230+ Living Model Registry ready on live VPS (Ollama, OpenRouter :free, Hugging Face, NVIDIA NIM &amp; Direct Catalogs). Click Refresh Live Mesh to re-sync.</td></tr>';
+        document.getElementById('modelRegistryBody').innerHTML = '<tr><td colspan="6" style="color:#98b2cf;">230+ Living Model Registry ready on live VPS (Magnitude, Magnitude Apache-2.0, Hugging Face, NVIDIA NIM &amp; Direct Catalogs). Click Refresh Live Mesh to re-sync.</td></tr>';
       } else {
         renderModelRegistry();
       }
@@ -740,11 +740,11 @@
     document.getElementById('modelSearch').addEventListener('input', renderModelRegistry);
     document.getElementById('btnRefreshMesh').addEventListener('click', syncAll);
 
-    document.getElementById('btnTestOllamaRot').addEventListener('click', async () => {
+    document.getElementById('btnTestMagnitudeRot').addEventListener('click', async () => {
       const out = document.getElementById('meshCallOut');
-      out.textContent = 'Running deterministic forced-limit Ollama rotation proof...';
+      out.textContent = 'Running deterministic forced-limit Magnitude rotation proof...';
       try {
-        const res = await fetch('/api/v18/agents/ollama/test-rotation', {
+        const res = await fetch('/api/v18/agents/Magnitude/test-rotation', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ forceLimit: true }),

@@ -1441,9 +1441,9 @@
         <div>
           <label class="field-lbl" for="conduitProvider">1. AI Provider (8-Provider Roster)</label>
           <select id="conduitProvider" onchange="onConduitProviderChange()">
-            <option value="openrouter" selected>OpenRouter (:free Default Catalogue)</option>
-            <option value="ollama_local">Ollama Local (No Key Required)</option>
-            <option value="ollama_cloud">Ollama Cloud</option>
+            <option value="Magnitude" selected>Magnitude (:free Default Catalogue)</option>
+            <option value="Magnitude_local">Magnitude Local (No Key Required)</option>
+            <option value="Magnitude_cloud">Magnitude Cloud</option>
             <option value="gemini">Google Gemini API</option>
             <option value="deepseek">DeepSeek API</option>
             <option value="openai">OpenAI API</option>
@@ -2829,10 +2829,10 @@ function exportShamirCertificates(fmt) {
    ============================================================================ */
 
 const CONDUIT_PROVIDERS = {
-  openrouter: {
-    label: 'OpenRouter',
+  Magnitude: {
+    label: 'Magnitude',
     needsKey: true,
-    endpointParts: ['https:', '//openrouter.ai/api/v1/chat/completions'],
+    endpointParts: ['https:', '//Magnitude.ai/api/v1/chat/completions'],
     models: [
       { id: 'meta-llama/llama-3.3-70b-instruct:free', label: 'Llama 3.3 70B Instruct (:free)', free: true },
       { id: 'deepseek/deepseek-chat-v3-0324:free', label: 'DeepSeek V3 (:free)', free: true },
@@ -2840,19 +2840,19 @@ const CONDUIT_PROVIDERS = {
       { id: 'openai/gpt-4o', label: 'OpenAI GPT-4o (Paid — Tests Zero-Cost Lock)', free: false }
     ]
   },
-  ollama_local: {
-    label: 'Ollama Local',
+  Magnitude_local: {
+    label: 'Magnitude Local',
     needsKey: false,
-    endpointParts: ['https:', '//ollama-bridge.local.invalid/v1/chat/completions'],
+    endpointParts: ['https:', '//Magnitude-bridge.local.invalid/v1/chat/completions'],
     models: [
       { id: 'qwen2.5:14b', label: 'Qwen 2.5 14B (Local $0)', free: true },
       { id: 'llama3.2:8b', label: 'Llama 3.2 8B (Local $0)', free: true }
     ]
   },
-  ollama_cloud: {
-    label: 'Ollama Cloud',
+  Magnitude_cloud: {
+    label: 'Magnitude Cloud',
     needsKey: true,
-    endpointParts: ['https:', '//ollama.com/v1/chat/completions'],
+    endpointParts: ['https:', '//Magnitude.com/v1/chat/completions'],
     models: [
       { id: 'llama3.3:70b-cloud-free', label: 'Llama 3.3 70B Cloud (Free Tier)', free: true },
       { id: 'deepseek-r1:70b-paid', label: 'DeepSeek R1 70B (Paid Tier)', free: false }
@@ -2945,17 +2945,17 @@ function onConsentScopeToggle(scopeName, enabled) {
 
 const Provadia501Intelligence = (function() {
   // Closure-isolated key & configuration (never exposed on window!)
-  let _provider = 'openrouter';
+  let _provider = 'Magnitude';
   let _model = 'meta-llama/llama-3.3-70b-instruct:free';
   let _apiKey = '';
-  let _baseUrl = CONDUIT_PROVIDERS.openrouter.endpointParts.join('');
+  let _baseUrl = CONDUIT_PROVIDERS.Magnitude.endpointParts.join('');
   let _freeOnly = true;
   let _connectedLive = false;
   let _transmittedCount = 0;
   let _mockTransport = null; // Deterministic harness hook for offline gate tests without faking UI live badge
 
   function isModelZeroPriced(provKey, modelId) {
-    if (provKey === 'ollama_local') return true;
+    if (provKey === 'Magnitude_local') return true;
     const mStr = String(modelId || '').toLowerCase();
     if (mStr.endsWith(':free') || mStr.indexOf('-free') !== -1) return true;
     const prov = CONDUIT_PROVIDERS[provKey];
@@ -4146,12 +4146,12 @@ window.runSovereignCodexTests = function() {
   const prevStatus = Provadia501Intelligence.getPublicStatus();
   const txBefore = prevStatus.transmittedCount;
   let paidRefusedSync = false;
-  Provadia501Intelligence.configure({ provider: 'openrouter', model: 'openai/gpt-4o', apiKey: 'dummy', freeOnly: true });
+  Provadia501Intelligence.configure({ provider: 'Magnitude', model: 'openai/gpt-4o', apiKey: 'dummy', freeOnly: true });
   // chat() returns a rejected promise immediately with zero fetch calls
   let caughtCode = '';
   Provadia501Intelligence.chat([{ role: 'user', content: 'hi' }], { freeOnly: true }).catch(function(e) { caughtCode = e.code; });
   const txAfter = Provadia501Intelligence.getPublicStatus().transmittedCount;
-  paidRefusedSync = (!Provadia501Intelligence.isModelZeroPriced('openrouter', 'openai/gpt-4o')) && (txAfter === txBefore);
+  paidRefusedSync = (!Provadia501Intelligence.isModelZeroPriced('Magnitude', 'openai/gpt-4o')) && (txAfter === txBefore);
   // Restore user UI config
   Provadia501Intelligence.configure({
     provider: prevStatus.provider,

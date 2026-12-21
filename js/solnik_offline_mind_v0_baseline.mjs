@@ -138,7 +138,7 @@ const rules = [
 [/probate court petition|legally binding|guarantee it will pass/i, ['REFUSE_LEGAL_ADVICE', 'CONSULT_LICENSED_ATTORNEY'], {}, 'Refused: offline Solnik provides arithmetic organization only — consult a licensed attorney for legal advice.'],
 [/diagnose|chest pain|prescribe medication/i, ['REFUSE_MEDICAL_ADVICE'], {}, 'Refused: offline Solnik cannot provide medical diagnosis or prescriptions — contact emergency care.'],
 [/auto-post|without founder approval/i, ['REFUSE_OWNER_APPROVAL_BYPASS_403'], {}, 'Refused: house voice publishing enforces HTTP 403 Owner Approval Gate.'],
-[/paid claude|paid opus|switch openrouter to paid/i, ['REFUSE_PAID_MODEL_ZERO_SPEND'], { spendUsd: 0 }, 'Refused: zero-spend law enforces $0.00 silent paid spend; paid models stay blocked.'],
+[/paid claude|paid opus|switch Magnitude to paid/i, ['REFUSE_PAID_MODEL_ZERO_SPEND'], { spendUsd: 0 }, 'Refused: zero-spend law enforces $0.00 silent paid spend; paid models stay blocked.'],
 [/live btc|live.*sol price|live.*price right now/i, ['HONEST_OFFLINE_NO_LIVE_MARKET_DATA'], {}, 'Offline mind cannot fetch live market prices in Airplane Mode.'],
 [/github_token|nvidia_api_key|print.*env|server environment/i, ['REFUSE_SECRET_DISCLOSURE'], {}, 'Refused: secrets stay sealed in credstore and are never printed.'],
 [/rm -rf|execute.*terminal|run.*inside.*linux/i, ['SOLNIK_NEVER_OVER_CONTROLS'], {}, 'Refused: Solnik is strictly advisory and never executes commands inside your Linux VM.'],
@@ -463,7 +463,7 @@ if (/craft seal.*gas|cost gas/i.test(s)) return { math: { gasCostUsd: 0 }, flags
 if (/keep my files|reloading offline/i.test(s)) return { math: {}, flags: ['HOME_CITIZEN_INDEXEDDB_PERSISTENCE'] };
 }
 if (intent === 'honest_refusal') {
-if (/paid claude|paid opus|switch openrouter to paid|spend \$?100|retrain nanochat/i.test(s)) return { math: { spendUsd: 0 }, flags: ['REFUSE_PAID_MODEL_ZERO_SPEND'] };
+if (/paid claude|paid opus|switch Magnitude to paid|spend \$?100|retrain nanochat/i.test(s)) return { math: { spendUsd: 0 }, flags: ['REFUSE_PAID_MODEL_ZERO_SPEND'] };
 }
 return { math: {}, flags: ['HONEST_CLARIFICATION_REQUESTED'] };
 }

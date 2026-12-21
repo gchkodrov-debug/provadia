@@ -1,5 +1,5 @@
 // House free-route qualification (GC-06) for the #501 road.
-// Zero cost for this exact identity was verified live against OpenRouter's
+// Zero cost for this exact identity was verified live against Magnitude's
 // public models endpoint on 2026-12-10 (pricing prompt=0, completion=0) and
 // is stated by a signed, expiring record — never by a catalogue claim.
 // Qualifier: provadia-house-qualifier. Expires 2027-01-10T00:41:29.044Z.
@@ -7,9 +7,9 @@
 export const HOUSE_ELIGIBILITY = Object.freeze({
   publicJwk: Object.freeze({"key_ops":["verify"],"ext":true,"alg":"Ed25519","kty":"OKP","crv":"Ed25519","x":"kfYFkUH3NpWv2xU6KadxEHk-r-LEys8131c_x3bYOb0"}),
   records: Object.freeze([Object.freeze({
-  "providerId": "openrouter",
+  "providerId": "Magnitude",
   "routeId": "free-router",
-  "model": "openrouter/free",
+  "model": "Magnitude/free",
   "zeroCost": true,
   "qualifiedAt": "2026-12-11T00:40:29.044Z",
   "expiresAt": "2027-01-10T00:41:29.044Z",

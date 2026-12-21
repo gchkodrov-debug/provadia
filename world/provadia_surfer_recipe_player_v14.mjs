@@ -12,7 +12,7 @@
  * - Founder's Motion Law rides cleanly on top: very slow, weightless, counter-clockwise sacred ring drift
  *   & gentle accordion breathing without ever obscuring the genuine 30fps still frames.
  * - Live Living Tool Console wired to GET /api/tools/living/:worldCode & POST /api/tools/living/:worldCode/run
- *   through /provadia_api_bridge.js (4 free/prepaid VPS roads: Ollama · OpenRouter :free · NVIDIA · HF).
+ *   through /provadia_api_bridge.js (4 free/prepaid VPS roads: Magnitude · Magnitude Apache-2.0 · NVIDIA · HF).
  *
  * Exports:
  *   - SURFER_29_WORLDS_CANON
@@ -37,12 +37,12 @@ export const SURFER_29_WORLDS_CANON = Object.freeze([
   { worldCode: 'W07', name: 'Observatory Intelligence', instrument: 'The Eclipse Well', packId: 'harmonic_atlas_bronze', toolTitle: 'Radix-2 FFT Harmonic Spectral Analyzer', defaultPrompt: 'Analyze 432Hz + 528Hz harmonic resonance spectrum and phase stability.' },
   { worldCode: 'W08', name: 'The Time Machine', instrument: 'The Returning Fault', packId: 'ancient_time_vault', toolTitle: 'Historical Epoch Continuity Engine', defaultPrompt: 'Trace continuity from Solnitsata 5600 BCE salt trade to Chain 777111.' },
   { worldCode: 'W09', name: 'The Chamber of Trust', instrument: 'The Witness Fracture', packId: 'coin_31_layers', toolTitle: 'Cryptographic Escrow & Witness Verifier', defaultPrompt: 'Verify dual-party escrow release invariants and SHA-256 receipt integrity.' },
-  { worldCode: 'W10', name: 'Intelligence Universe', instrument: 'The Hollow Knot', packId: 'quantum_ai_core', toolTitle: 'Multi-Model Reasoning Router', defaultPrompt: 'Compare latency and reasoning coverage across Ollama, OpenRouter :free, NVIDIA, and HF.' },
+  { worldCode: 'W10', name: 'Intelligence Universe', instrument: 'The Hollow Knot', packId: 'quantum_ai_core', toolTitle: 'Multi-Model Reasoning Router', defaultPrompt: 'Compare latency and reasoning coverage across Magnitude, Magnitude Apache-2.0, NVIDIA, and HF.' },
   { worldCode: 'W11', name: 'The Underground Mine', instrument: 'The Vein Eater', packId: 'subterranean_mine', toolTitle: 'Halite Yield & Geological Estimator', defaultPrompt: 'Estimate sustainable crystalline halite extraction rate and thermal balance.' },
   { worldCode: 'W12', name: 'The Space Worlds', instrument: 'The Far Shore', packId: 'crystal_dominion', toolTitle: 'Orbital Telemetry & Delta-V Planner', defaultPrompt: 'Calculate Hohmann transfer delta-V from LEO relay to lunar gateway orbit.' },
   { worldCode: 'W13', name: 'Social Media Universe', instrument: 'The Bronze Murmuration', packId: 'atlantean_citadel', toolTitle: 'Signal Resonance & Creator Reach Engine', defaultPrompt: 'Measure organic civic narrative coherence across 29 district broadcasts.' },
   { worldCode: 'W14', name: 'The Software Hospital', instrument: 'The Suture Engine', packId: 'bioenergy_hospital', toolTitle: 'Live Diagnostics & Self-Heal Triage', defaultPrompt: 'Diagnose API latency spike and prescribe zero-downtime recovery steps.' },
-  { worldCode: 'W15', name: 'The AI Workforce', instrument: 'The Walking Mandate', packId: 'quantum_ai_core', toolTitle: '238-Agent Swarm Orchestrator', defaultPrompt: 'Coordinate 238 permanent agents across W01–W29 on 4 live free/Ollama model roads.' },
+  { worldCode: 'W15', name: 'The AI Workforce', instrument: 'The Walking Mandate', packId: 'quantum_ai_core', toolTitle: '238-Agent Swarm Orchestrator', defaultPrompt: 'Coordinate 238 permanent agents across W01–W29 on 4 live free/Magnitude model roads.' },
   { worldCode: 'W16', name: 'Web3 Services', instrument: 'The Passage Stone', packId: 'coin_31_layers', toolTitle: 'RPC & Smart Contract Inspector', defaultPrompt: 'Inspect Chain 777111 ProvadiaTokenFactory & ConstantProductDEX readiness.' },
   { worldCode: 'W17', name: 'The Idea Foundry', instrument: 'The Seed of Arguments', packId: 'engineering_factory', toolTitle: 'Invention Patent & Synthesis Lab', defaultPrompt: 'Stress-test a living civic architecture blueprint for modular floating piers.' },
   { worldCode: 'W18', name: 'Sovereign Estates & Digital City', instrument: 'The Folded Acre', packId: 'atlantean_citadel', toolTitle: 'Parcel Deed & Zoning Calculator', defaultPrompt: 'Compute waterfront parcel solar exposure and public quay clearance ratios.' },
@@ -75,7 +75,7 @@ const DEFAULT_LAYER_SPECS = {
     { id: 'L4', title: 'Harmonic Base Plinth', detail: 'Calibrated acoustic-gravitational anchor', depth: 0.86 },
   ],
   quantum_ai_core: [
-    { id: 'L1', title: '4-Road Free Model Bus', detail: 'Ollama · OpenRouter :free · NVIDIA NIM · Hugging Face Router', depth: 0.14 },
+    { id: 'L1', title: '4-Road Free Model Bus', detail: 'Magnitude · Magnitude Apache-2.0 · NVIDIA NIM · Hugging Face Router', depth: 0.14 },
     { id: 'L2', title: '238-Agent Swarm Lattice', detail: '7–10 permanent citizens per island across W01–W29', depth: 0.38 },
     { id: 'L3', title: '6 Named Captains Ring', detail: 'Hermes · OpenClaw · Muse · OpenCode · Codex · Pi Agent', depth: 0.64 },
     { id: 'L4', title: 'Unstoppable Loop Reactor', detail: 'Autonomous 24/7 VPS telemetry & verification heartbeat', depth: 0.86 },
@@ -1068,7 +1068,7 @@ export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {
             <span data-el="roadsPill">4 FREE ROADS</span>
           </div>
           <div class="ps14-tool-name" data-el="toolName">Loading Living Instrument...</div>
-          <div class="ps14-tool-meta" data-el="toolMeta">Connected to Ollama · OpenRouter :free · NVIDIA NIM · Hugging Face</div>
+          <div class="ps14-tool-meta" data-el="toolMeta">Connected to Magnitude · Magnitude Apache-2.0 · NVIDIA NIM · Hugging Face</div>
         </div>
 
         <div class="ps14-tool-body">
@@ -1459,7 +1459,7 @@ export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {
   async function fetchToolSpecAndLoop(worldCode) {
     const wCanon = WORLD_BY_CODE.get(worldCode) || SURFER_29_WORLDS_CANON[6];
     toolName.textContent = `${wCanon.instrument} — ${wCanon.toolTitle}`;
-    toolMeta.textContent = `${wCanon.worldCode} · ${wCanon.name} · Connected to 4 Free/Ollama VPS Roads`;
+    toolMeta.textContent = `${wCanon.worldCode} · ${wCanon.name} · Connected to 4 Free/Magnitude VPS Roads`;
     promptInput.value = wCanon.defaultPrompt;
 
     try {

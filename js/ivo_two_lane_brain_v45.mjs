@@ -6,7 +6,7 @@
  *
  * Two-Lane Architecture:
  *   - Lane A (Default Web/Mobile): Fast VPS free-model router (`POST /api/ivo/local-ai`:
- *     nvidia nemotron/fast -> ollama -> deterministic stateful acting response at $0.00).
+ *     nvidia nemotron/fast -> Magnitude -> deterministic stateful acting response at $0.00).
  *   - Lane B (Desktop Power-Users): Opt-in `http://127.0.0.1:18444` local llama-server probe
  *     ONLY when user enables Desktop Local Brain toggle OR `?localBrain=1` URL param
  *     (ZERO background probes & ZERO console errors otherwise!).

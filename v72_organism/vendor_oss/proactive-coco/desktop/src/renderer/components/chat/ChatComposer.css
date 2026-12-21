@@ -1,0 +1,136 @@
+.chat-composer-surface textarea {
+  field-sizing: content;
+  overflow-y: auto;
+}
+
+.chat-composer-surface textarea:focus,
+.chat-composer-surface textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.chat-composer-surface button:not(:disabled):hover {
+  filter: brightness(0.95);
+}
+
+/* Size against the composer, including zoom and the expanded workspace rails. */
+.chat-composer-surface {
+  container-type: inline-size;
+  container-name: composer;
+}
+
+.chat-composer-actions,
+.chat-composer-tools,
+.chat-composer-send-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-composer-actions {
+  margin-top: 8px;
+}
+
+.chat-composer-tools {
+  flex-shrink: 0;
+}
+
+.chat-composer-send-actions {
+  margin-left: auto;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.composer-context-reading {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.composer-context-reading[data-level="warn"] svg { color: #aa690a; }
+.composer-context-reading[data-level="high"] svg { color: #cb4c46; }
+.chat-composer-actions button.chat-composer-context:has(.composer-context-reading) {
+  width: auto !important;
+  padding-inline: 6px !important;
+}
+.chat-composer-context-icon {
+  display: none;
+}
+
+.chat-composer-send-actions .tutor-model-picker {
+  flex: 0 1 200px;
+  min-width: 0;
+}
+
+.chat-composer-send-actions .tutor-model-picker select {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+@container composer (max-width: 640px) {
+  .chat-composer-actions,
+  .chat-composer-tools,
+  .chat-composer-send-actions {
+    gap: 4px;
+  }
+
+  .chat-composer-send-actions {
+    flex: 1;
+  }
+
+  .chat-composer-action-label {
+    display: none;
+  }
+
+  .chat-composer-context-icon {
+    display: block;
+  }
+
+  /* Override the shared pill styles only in the compact toolbar. */
+  .chat-composer-actions button {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+  }
+
+  .chat-composer-understanding,
+  .chat-composer-context {
+    background: transparent !important;
+    color: var(--coco-color-text-secondary) !important;
+  }
+
+  .chat-composer-send-actions .tutor-model-picker select {
+    border-color: transparent;
+    background: transparent;
+    padding: 6px 2px;
+  }
+
+  .chat-composer-send-actions .tutor-model-picker select:focus-visible {
+    border-color: var(--coco-color-text-secondary);
+  }
+}
+
+.screenshot-edit-button {
+  position: absolute;
+  bottom: 5px;
+  left: 4px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 50%);
+  border-radius: 50%;
+  color: white;
+  background: rgb(21 26 35 / 86%);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 24%);
+  cursor: pointer;
+}
+.screenshot-edit-button:hover { background: #141923; }
+.screenshot-edit-button:focus-visible {
+  outline: 2px solid var(--coco-color-primary);
+  outline-offset: 2px;
+}

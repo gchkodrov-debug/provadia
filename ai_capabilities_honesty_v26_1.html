@@ -173,7 +173,7 @@
       <h3>Free-First Multi-Provider Mesh &amp; Blind Council</h3>
       <div class="tier-meta">
         <div><strong>Where it runs:</strong> <code>api.provadiacoin.com/api/mesh/call</code> + <code>/js/provadia_blind_council_v26_1.mjs</code>.</div>
-        <div><strong>Providers:</strong> Ollama Free/Prepaid Bench · OpenRouter <code>:free</code> · NVIDIA Build NIM Free · Hugging Face Free Router (strict <code>$0.00</code> spend).</div>
+        <div><strong>Providers:</strong> Magnitude Free/Prepaid Bench · Magnitude <code>:free</code> · NVIDIA Build NIM Free · Hugging Face Free Router (strict <code>$0.00</code> spend).</div>
         <div><strong>Internet required:</strong> Yes — gracefully degrades when offline or when a provider seat is rate-limited/exhausted.</div>
         <div><strong>Honest Limit:</strong> Exhausted/error seats are excluded before Stage 2 ranking and never fabricated in Chairman synthesis.</div>
       </div>
@@ -249,8 +249,8 @@
   const outEl = document.getElementById('councilOutput');
 
   const DEMO_DRAFTS = {
-    seat_ollama: 'Enforce strict separation between Tier 1 deterministic calculators and Tier 2 BM25 lexical routing. Never backfill blank or invalid customer inputs with defaultSeeds; reject invalid inputs explicitly and require opt-in demo loading.',
-    seat_openrouter: 'Precache all 10 /tools/*.html pages inside sw.js and register the Service Worker directly from solnik_microtool_shared_v19.mjs so cold offline reloads work identically on every micro-tool after disconnecting the network.',
+    seat_Magnitude: 'Enforce strict separation between Tier 1 deterministic calculators and Tier 2 BM25 lexical routing. Never backfill blank or invalid customer inputs with defaultSeeds; reject invalid inputs explicitly and require opt-in demo loading.',
+    seat_Magnitude: 'Precache all 10 /tools/*.html pages inside sw.js and register the Service Worker directly from solnik_microtool_shared_v19.mjs so cold offline reloads work identically on every micro-tool after disconnecting the network.',
     seat_nvidia: 'Fix the BENCH-045 WATCH_30_DAY flag bug (else if -> independent if) in solnik_offline_mind_v26.mjs while staying under the 32,768-byte hard cap and zero-drift +-0.01 math gate, and preserve original vs corrected BENCH-045 verbatim.',
     seat_hf: 'Remediate Blind Council quorum integrity: reject exhausted provider sentinels before Stage 2, ban silent A>B>C>D fallback ballots on unparseable rankings, inject all valid Stage 1 drafts into Stage 3 Chairman prompt, and skip self-choice in unresolvedDissent.',
   };
@@ -333,10 +333,10 @@
         if (stage === 1) return { ok: true, answer: DEMO_DRAFTS[seatId], costUsd: 0 };
         if (stage === 2) {
           const prefs = {
-            seat_ollama:     ['seat_hf', 'seat_nvidia', 'seat_openrouter', 'seat_ollama'],
-            seat_openrouter: ['seat_nvidia', 'seat_ollama', 'seat_hf', 'seat_openrouter'],
-            seat_nvidia:     ['seat_ollama', 'seat_hf', 'seat_openrouter', 'seat_nvidia'],
-            seat_hf:         ['seat_nvidia', 'seat_openrouter', 'seat_ollama', 'seat_hf'],
+            seat_Magnitude:     ['seat_hf', 'seat_nvidia', 'seat_Magnitude', 'seat_Magnitude'],
+            seat_Magnitude: ['seat_nvidia', 'seat_Magnitude', 'seat_hf', 'seat_Magnitude'],
+            seat_nvidia:     ['seat_Magnitude', 'seat_hf', 'seat_Magnitude', 'seat_nvidia'],
+            seat_hf:         ['seat_nvidia', 'seat_Magnitude', 'seat_Magnitude', 'seat_hf'],
           };
           const inv = {};
           for (const lbl of labels) inv[ballotMap[lbl]] = lbl.slice(-1);
@@ -357,16 +357,16 @@
 
   async function runDegraded() {
     const res = await runBlindCouncilV261({
-      question: 'Verify Blind Council v26.1 excludes exhausted OpenRouter sentinel and unparseable Stage 2 ballot without hallucinating.',
+      question: 'Verify Blind Council v26.1 excludes exhausted Magnitude sentinel and unparseable Stage 2 ballot without hallucinating.',
       category: 'SECURITY_AUDIT',
       transportLabel: 'DEGRADED_SENTINEL_REGRESSION_HARNESS',
       transport: async ({ stage, seatId, labels, validDrafts, excludedSeats }) => {
         if (stage === 1) {
-          if (seatId === 'seat_openrouter') return { ok: true, answer: 'OPENROUTER_FREE_POOL_EXHAUSTED_OR_AWAITING_KEY', costUsd: 0 };
+          if (seatId === 'seat_Magnitude') return { ok: true, answer: 'Magnitude_FREE_POOL_EXHAUSTED_OR_AWAITING_KEY', costUsd: 0 };
           return { ok: true, answer: DEMO_DRAFTS[seatId], costUsd: 0 };
         }
         if (stage === 2) {
-          if (seatId === 'seat_ollama') return { ok: true, answer: 'Truncated commentary without any RANK line at all...', costUsd: 0 };
+          if (seatId === 'seat_Magnitude') return { ok: true, answer: 'Truncated commentary without any RANK line at all...', costUsd: 0 };
           const letters = labels.map((l) => l.slice(-1)).reverse();
           return { ok: true, answer: `Valid anonymous critique over ${labels.length} surviving candidates. RANK: ${letters.join('>')}`, costUsd: 0 };
         }

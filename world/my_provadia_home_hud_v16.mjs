@@ -790,7 +790,7 @@ export function createMyProvadiaHomeHudV16(options = {}) {
     const solnikText = res.solnikInsight || res.solnikResponse || res.solnik?.message || `Solnik Inside (${inst.name}): Built-in offline mind active — ready for live citizen telemetry.`;
     const solnikRouteLabel = state.solnikMode === 'OFFLINE'
       ? 'OFFLINE DETERMINISTIC ($0)'
-      : (state.solnikMode === 'VPS_FREE' ? 'FREE VPS WAKE (0 OPENROUTER SYNC)' : 'BYO KEY (LOCAL SESSION)');
+      : (state.solnikMode === 'VPS_FREE' ? 'FREE VPS WAKE (0 Magnitude SYNC)' : 'BYO KEY (LOCAL SESSION)');
 
     activateDrawer.innerHTML = `
       <header class="mh16-head">

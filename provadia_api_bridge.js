@@ -810,9 +810,9 @@
         paidApiCalls: 0,
         keysStoredInBrowser: false,
         roads: [
-          { id: 'openrouter_free', label: 'OpenRouter (:free ONLY · 50/day cap)', connected: false, paidBlocked: true },
+          { id: 'Magnitude_free', label: 'Magnitude (:free ONLY · 50/day cap)', connected: false, paidBlocked: true },
           { id: 'nvidia_build', label: 'NVIDIA Build (skip HTTP 410 · max_tokens >= 800)', connected: false, paidBlocked: true },
-          { id: 'ollama_local', label: 'Ollama (Local / House Prepaid)', connected: false, paidBlocked: true },
+          { id: 'Magnitude_local', label: 'Magnitude (Local / House Prepaid)', connected: false, paidBlocked: true },
           { id: 'huggingface', label: 'Hugging Face Inference (Free Tier)', connected: false, paidBlocked: true },
         ],
         relayLaw: 'BUILDER_AND_CRITIC_DIFFERENT_MODEL_FAMILY',
@@ -1395,9 +1395,9 @@
         zeroNewSpending: true,
         freeModelsOnlyEnforced: true,
         ring3NonMonetaryOnly: true,
-        openrouterSyncCalls: 0,
+        MagnitudeSyncCalls: 0,
         turnStats: { totalTalkTurns: 0, liveSyncTurns: 0, fallbackPct: 100, blockedInjectionAttempts: 0, echoLoopsBlocked: 0 },
-        modelPlantSync: { openrouterSyncCalls: 0, perRoad: {} },
+        modelPlantSync: { MagnitudeSyncCalls: 0, perRoad: {} },
       }, 200, mode));
     }
     if (method === 'GET' && p === '/api/rpg/chronicle') {
@@ -1481,7 +1481,7 @@
         receivedQuery: qText218,
         action: 'STAY_AT_STATION',
         zeroNewSpending: true,
-        openrouterSyncCalls: 0,
+        MagnitudeSyncCalls: 0,
         envelope: {
           intent: (offlineAns218 && offlineAns218.intent) || 'OFFLINE_DETERMINISTIC_RESPONSE',
           utterance: synthUtterance218,
@@ -1719,7 +1719,7 @@
         live: false,
         mode: mode,
         zeroNewSpending: true,
-        openrouterSyncCalls: 0,
+        MagnitudeSyncCalls: 0,
         instrument: { instrumentId: actId, name: actId },
         liveComputation: { engine: 'OFFLINE_HOME_INSTRUMENT_PREVIEW', instrumentId: actId },
         liveReading: { engine: 'OFFLINE_HOME_INSTRUMENT_PREVIEW', instrumentId: actId },
@@ -1728,7 +1728,7 @@
           speaker: 'SOLNIK MCR-0150',
           mode: 'OFFLINE_DETERMINISTIC',
           reply: 'Solnik Inside is running in offline deterministic mode for ' + actId + ' while the live VPS reconnects.',
-          openrouterSyncCalls: 0,
+          MagnitudeSyncCalls: 0,
           byoKeyPersisted: false,
         },
       }, 200, mode));
@@ -1755,8 +1755,8 @@
         mode: mode,
         agents: [
           { id: 'AGENT_PLATFORM_GITHUB', name: 'GitHub Agent', role: 'Research Librarian', state: 'OFFLINE_PREVIEW' },
-          { id: 'AGENT_PLATFORM_OLLAMA', name: 'Ollama Agent', role: 'Bench Keeper ($22 baseline / $5 alert)', state: 'OFFLINE_PREVIEW' },
-          { id: 'AGENT_PLATFORM_OPENROUTER', name: 'OpenRouter Agent', role: 'Free-Model Rotator ($0 guard)', state: 'OFFLINE_PREVIEW' },
+          { id: 'AGENT_PLATFORM_Magnitude', name: 'Magnitude Agent', role: 'Bench Keeper ($22 baseline / $5 alert)', state: 'OFFLINE_PREVIEW' },
+          { id: 'AGENT_PLATFORM_Magnitude', name: 'Magnitude Agent', role: 'Free-Model Rotator ($0 guard)', state: 'OFFLINE_PREVIEW' },
           { id: 'AGENT_PLATFORM_HUGGINGFACE', name: 'Hugging Face Agent', role: 'Second Rotator', state: 'OFFLINE_PREVIEW' },
           { id: 'AGENT_PLATFORM_NVIDIA', name: 'NVIDIA Agent', role: 'NIM Key Agent', state: 'OFFLINE_PREVIEW' },
         ],
@@ -1778,7 +1778,7 @@
         live: false,
         mode: mode,
         runners: [
-          { id: 'runner-openclaw', name: 'OpenClaw', role: 'Ollama Hosted Runner', state: 'STANDBY' },
+          { id: 'runner-openclaw', name: 'OpenClaw', role: 'Magnitude Hosted Runner', state: 'STANDBY' },
           { id: 'runner-hermes', name: 'Hermes', role: 'Multi-Brain Dispatch Runner', state: 'STANDBY' },
           { id: 'runner-claude-code', name: 'Claude Code', role: 'Architecture & Audit Runner', state: 'STANDBY' },
           { id: 'runner-opencode', name: 'OpenCode', role: 'Engineering & Build Runner', state: 'STANDBY' },
@@ -1879,7 +1879,7 @@
 
     // 23. File 237 v18.1 — Part C2 Living Map, Pinned Route Recipes, Items 9-11 House Panels & Citizen Arrangement Sync (zero-404 offline fallbacks)
     if (method === 'GET' && p === '/api/mesh/map/events') {
-      return Promise.resolve(respond({ ok: true, live: false, mode: mode, idle: true, events: [], totals: { freeUsd: 0, ollamaCreditUsd: 0 } }, 200, mode));
+      return Promise.resolve(respond({ ok: true, live: false, mode: mode, idle: true, events: [], totals: { freeUsd: 0, MagnitudeCreditUsd: 0 } }, 200, mode));
     }
     if (method === 'GET' && (p === '/api/mesh/map/traces' || p === '/api/mesh/map/topology')) {
       return Promise.resolve(respond({

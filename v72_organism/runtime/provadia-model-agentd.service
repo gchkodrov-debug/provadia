@@ -1,0 +1,17 @@
+# STAGING ONLY — Do NOT install into /etc/systemd/system until explicit Founder Go-Live sign-off!
+[Unit]
+Description=PROVADIA v72.0.0 Model Agent Daemon (Magnitude Apache-2.0 Tiered Sparse-MoE Engine)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/provadia-forge
+ExecStart=/usr/bin/node /root/provadia-forge/v72_organism/runtime/provadia-model-agentd.mjs
+Environment=MAGNITUDE_BIN=/root/.magnitude/bin/magnitude
+Environment=PROVADIA_CHECKOUT_GATE=REHEARSAL
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

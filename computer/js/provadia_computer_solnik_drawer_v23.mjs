@@ -10,7 +10,7 @@
  *     deterministic Solnik answers + guides citizens to run `solnik "..."`
  *     directly inside the Linux terminal.
  *   - Optional "Wake Deeper Mind (Your Own Key · Free-First)":
- *       * OpenRouter (:free models ONLY — paid models strictly blocked!)
+ *       * Magnitude (:free models ONLY — paid models strictly blocked!)
  *       * NVIDIA Build (citizen's own key)
  *       * Stored in volatile RAM by default; optional citizen opt-in to
  *         browser-only localStorage; 1-click Clear Key purges immediately.
@@ -23,7 +23,7 @@ export const SOLNIK_DRAWER_VERSION = '23.0.0-rc1';
 
 const LS_OPTIN_KEY_STORAGE = 'provadia.computer.solnik.byoKey.optIn.v23';
 
-export const OPENROUTER_FREE_ONLY_MODELS = Object.freeze([
+export const Magnitude_FREE_ONLY_MODELS = Object.freeze([
   'qwen/qwen3-235b-a22b:free',
   'deepseek/deepseek-r1:free',
   'meta-llama/llama-3.3-70b-instruct:free',
@@ -55,7 +55,7 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
-export function isStrictFreeOpenRouterModel(modelId) {
+export function isStrictFreeMagnitudeModel(modelId) {
   return String(modelId || '').trim().toLowerCase().endsWith(':free');
 }
 
@@ -128,7 +128,7 @@ export function answerSolnikDrawerOffline(rawQuestion) {
     mode: 'OFFLINE_DETERMINISTIC', isHeaderOnly: false, bodySpecificity: 'TOPIC_SPECIFIC_OFFLINE_BODY',
     costUsd: 0,
     advisoryOnly: true,
-    text: 'Solnik (MCR-0150, Offline Built-In Mind): I can explain PROVADIA, the 29 worlds, the Linux sandbox wall, Airplane Mode IndexedDB persistence, or Python 3 examples — and you can also run `solnik "' + q.replace(/"/g, "'").slice(0, 80) + '"` directly inside the Linux terminal. For open-ended reasoning when online, optionally connect your own OpenRouter `:free` or NVIDIA Build key below.',
+    text: 'Solnik (MCR-0150, Offline Built-In Mind): I can explain PROVADIA, the 29 worlds, the Linux sandbox wall, Airplane Mode IndexedDB persistence, or Python 3 examples — and you can also run `solnik "' + q.replace(/"/g, "'").slice(0, 80) + '"` directly inside the Linux terminal. For open-ended reasoning when online, optionally connect your own Magnitude `:free` or NVIDIA Build key below.',
   };
 }
 
@@ -142,8 +142,8 @@ export function createSolnikDrawerControllerV23(options = {}) {
     neverExecutesVmCommands: true,
     keyNeverEntersVm: true,
     keyNeverSentToProvadiaServers: true,
-    provider: 'offline', // 'offline' | 'openrouter_free' | 'nvidia_build'
-    selectedModel: OPENROUTER_FREE_ONLY_MODELS[0],
+    provider: 'offline', // 'offline' | 'Magnitude_free' | 'nvidia_build'
+    selectedModel: Magnitude_FREE_ONLY_MODELS[0],
     rememberInBrowserOptIn: false,
     keyLoaded: false,
     busy: false,
@@ -166,7 +166,7 @@ export function createSolnikDrawerControllerV23(options = {}) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.key && parsed.provider) {
           volatileKey = String(parsed.key);
-          state.provider = parsed.provider === 'nvidia_build' ? 'nvidia_build' : 'openrouter_free';
+          state.provider = parsed.provider === 'nvidia_build' ? 'nvidia_build' : 'Magnitude_free';
           state.rememberInBrowserOptIn = true;
           state.keyLoaded = true;
           state.lastStatus = `Citizen BYO key restored from browser-only opt-in storage (${state.provider}).`;
@@ -181,9 +181,9 @@ export function createSolnikDrawerControllerV23(options = {}) {
     }
   }
 
-  function configureByoKey({ provider = 'openrouter_free', apiKey = '', rememberInBrowserOptIn = false } = {}) {
+  function configureByoKey({ provider = 'Magnitude_free', apiKey = '', rememberInBrowserOptIn = false } = {}) {
     const cleanKey = String(apiKey || '').trim();
-    const prov = provider === 'nvidia_build' ? 'nvidia_build' : (provider === 'openrouter_free' ? 'openrouter_free' : 'offline');
+    const prov = provider === 'nvidia_build' ? 'nvidia_build' : (provider === 'Magnitude_free' ? 'Magnitude_free' : 'offline');
 
     if (prov === 'offline' || !cleanKey) {
       return clearKey();
@@ -191,7 +191,7 @@ export function createSolnikDrawerControllerV23(options = {}) {
 
     volatileKey = cleanKey;
     state.provider = prov;
-    state.selectedModel = prov === 'nvidia_build' ? NVIDIA_BUILD_MODELS[0] : OPENROUTER_FREE_ONLY_MODELS[0];
+    state.selectedModel = prov === 'nvidia_build' ? NVIDIA_BUILD_MODELS[0] : Magnitude_FREE_ONLY_MODELS[0];
     state.rememberInBrowserOptIn = Boolean(rememberInBrowserOptIn);
     state.keyLoaded = true;
     state.lastStatus = state.rememberInBrowserOptIn
@@ -232,11 +232,11 @@ export function createSolnikDrawerControllerV23(options = {}) {
     const systemPrompt =
       'You are Solnik (MCR-0150), an advisory guide strictly outside the PROVADIA browser Linux VM sandbox wall. Give concise, accurate technical advice. Never claim to execute commands in the user terminal.';
 
-    if (state.provider === 'openrouter_free') {
-      for (const model of OPENROUTER_FREE_ONLY_MODELS) {
-        if (!isStrictFreeOpenRouterModel(model)) continue; // Hard :free guard
+    if (state.provider === 'Magnitude_free') {
+      for (const model of Magnitude_FREE_ONLY_MODELS) {
+        if (!isStrictFreeMagnitudeModel(model)) continue; // Hard :free guard
         try {
-          const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          const res = await fetch('http://127.0.0.1:4580/v1', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -258,7 +258,7 @@ export function createSolnikDrawerControllerV23(options = {}) {
             const txt = j?.choices?.[0]?.message?.content;
             if (txt) {
               state.selectedModel = model;
-              return { mode: `BYO_OPENROUTER_FREE (${model})`, text: String(txt).trim() };
+              return { mode: `BYO_Magnitude_FREE (${model})`, text: String(txt).trim() };
             }
           }
         } catch (_) {
@@ -357,7 +357,7 @@ export function createSolnikDrawerControllerV23(options = {}) {
 
   const api = {
     version: SOLNIK_DRAWER_VERSION,
-    OPENROUTER_FREE_ONLY_MODELS,
+    Magnitude_FREE_ONLY_MODELS,
     NVIDIA_BUILD_MODELS,
     STARTER_TERMINAL_GUIDES,
     ask,
@@ -434,10 +434,10 @@ export function mountSolnikDrawerV23(containerEl, opts = {}) {
         </summary>
         <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px;">
           <div style="font-size:10.5px;color:#98b4d2;line-height:1.4;">
-            Optional BYO key (OpenRouter <code>:free</code> models only or NVIDIA Build). Sent directly from your browser — NEVER sent to PROVADIA servers and NEVER passed into the Linux VM.
+            Optional BYO key (Magnitude <code>:free</code> models only or NVIDIA Build). Sent directly from your browser — NEVER sent to PROVADIA servers and NEVER passed into the Linux VM.
           </div>
           <select id="solnikByoProvider" style="padding:6px 8px;border-radius:7px;border:1px solid rgba(84,232,255,0.34);background:#040914;color:#fff;font-size:11.5px;">
-            <option value="openrouter_free" ${st.provider === 'openrouter_free' ? 'selected' : ''}>OpenRouter (:free models ONLY · Free-First)</option>
+            <option value="Magnitude_free" ${st.provider === 'Magnitude_free' ? 'selected' : ''}>Magnitude (:free models ONLY · Free-First)</option>
             <option value="nvidia_build" ${st.provider === 'nvidia_build' ? 'selected' : ''}>NVIDIA Build (Own Key)</option>
           </select>
           <input id="solnikByoKeyInput" type="password" placeholder="Paste your personal API key (never enters VM)" style="padding:6px 8px;border-radius:7px;border:1px solid rgba(84,232,255,0.34);background:#040914;color:#fff;font-size:11.5px;" />
@@ -473,7 +473,7 @@ export function mountSolnikDrawerV23(containerEl, opts = {}) {
     });
 
     root.querySelector('#solnikByoSaveBtn')?.addEventListener('click', () => {
-      const prov = root.querySelector('#solnikByoProvider')?.value || 'openrouter_free';
+      const prov = root.querySelector('#solnikByoProvider')?.value || 'Magnitude_free';
       const key = root.querySelector('#solnikByoKeyInput')?.value || '';
       const rem = Boolean(root.querySelector('#solnikByoRemember')?.checked);
       ctrl.configureByoKey({ provider: prov, apiKey: key, rememberInBrowserOptIn: rem });

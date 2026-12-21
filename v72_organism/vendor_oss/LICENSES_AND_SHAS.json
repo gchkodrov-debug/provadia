@@ -1,0 +1,36 @@
+{
+  "generatedAtUtc": "2026-12-21T07:29:44Z",
+  "approvedStack": [
+    {
+      "name": "magnitudedev/magnitude",
+      "license": "Apache-2.0",
+      "version": "0.3.47",
+      "binaryPath": "/root/.magnitude/bin/magnitude",
+      "repoUrl": "https://github.com/magnitudedev/magnitude",
+      "role": "Tiered GPU + 32GB RAM + 400GB NVMe Sparse-MoE .gguf inference engine (provadia-model-agentd)"
+    },
+    {
+      "name": "collaborative-agents/coco",
+      "license": "Apache-2.0",
+      "commitSha": "ed2d01aedc193c533701a9a57f3916e11ec015a9",
+      "vendorPath": "v72_organism/vendor_oss/proactive-coco",
+      "repoUrl": "https://github.com/collaborative-agents/coco",
+      "paper": "arXiv:2611.13457",
+      "role": "Always-On Local Context Observer (GUM/streamembed) + Pi Proactive Executor"
+    },
+    {
+      "name": "coco-research/Coco-Voice",
+      "license": "MIT",
+      "commitSha": "446017daa92730fec2746f72e596bb3124d0587f",
+      "vendorPath": "v72_organism/vendor_oss/coco-voice",
+      "repoUrl": "https://github.com/coco-research/Coco-Voice",
+      "role": "100% Offline Local Rust Speech-to-Text (STT) paired with local Piper TTS"
+    }
+  ],
+  "hardBlocked": [
+    "coco-research/coco/systems/superintelligence/",
+    "AGPL-3.0 (Mira)",
+    "ollama (port 11434)",
+    "openrouter"
+  ]
+}

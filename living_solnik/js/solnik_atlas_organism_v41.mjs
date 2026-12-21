@@ -82,7 +82,7 @@ export const FREE_ONLY_MODEL_PATTERNS = Object.freeze([
   /^meta\/llama-3\.3-70b-instruct$/i,
   /^qwen\/qwen2\.5-coder-32b-instruct$/i,
   /^mistralai\/mistral-large-2-instruct$/i,
-  /^ollama\//i,
+  /^Magnitude\//i,
   /^hf\//i,
 ]);
 
@@ -106,7 +106,7 @@ export function isFreeModelAllowlisted(modelName, providerName = '') {
   const p = String(providerName || '').trim().toLowerCase();
   if (!m) return false;
   if (/\b(paid|gpt-4|gpt-5|claude-3|claude-4|opus|sonnet-paid|o1-pro|o3)\b/i.test(m) && !/:free$/i.test(m)) return false;
-  if (p.includes('openrouter') && !/:free$/i.test(m)) return false;
+  if (p.includes('Magnitude') && !/:free$/i.test(m)) return false;
   return FREE_ONLY_MODEL_PATTERNS.some((rx) => rx.test(m));
 }
 

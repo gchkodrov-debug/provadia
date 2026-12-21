@@ -5,7 +5,7 @@
  * - Renders a monumental glowing volumetric Blue Hologram Board (1920x1080 dynamic CanvasTexture)
  *   showing ALL 238 permanent agents visibly at work across all 29 islands (W01–W29, 7–10/island),
  *   the 6 Named Captains (Hermes · OpenClaw · Muse · OpenCode · Codex · Pi Agent), Solnik MCR-0150,
- *   all 4 live free/Ollama model roads, live Shared Agent Board, and Standing Work Queue.
+ *   all 4 live free/Magnitude model roads, live Shared Agent Board, and Standing Work Queue.
  * - Features genuine 3D AI Surfer Layered Glass Choreography (PRESENT -> SEPARATE -> EXPLAIN -> REASSEMBLE):
  *   3 translucent holographic glass depth layers (rear grid frame, main 1920x1080 board, and forward floating
  *   cyan data-ring + 29-island orbital hologram layer) smoothly separate forward up to +1.8m, fan/explain,
@@ -106,7 +106,7 @@ function computeActiveRoadsCount(data) {
   if (typeof data.activeRoadsCount === 'number') return data.activeRoadsCount;
   const rs = data.roadsStatus || data.roads || {};
   let active = 0;
-  for (const key of ['ollama', 'openrouter', 'nvidia', 'huggingface']) {
+  for (const key of ['Magnitude', 'Magnitude', 'nvidia', 'huggingface']) {
     const r = rs[key];
     if (r && (r.active === true || r.configured === true || String(r.status || '').toUpperCase().includes('ACTIVE') || String(r.status || '').toUpperCase().includes('READY'))) {
       active++;
@@ -215,7 +215,7 @@ function paintBlueHologramCanvas(ctx, data, boardSubtitle, pulsePhase = 0, surfe
   ctx.font = 'bold 20px monospace';
   ctx.fillText(isLive ? '● LIVE BACK-SERVER' : '○ AWAITING LIVE BACK-SERVER', badgeX + badgeW * 0.5, 73);
 
-  // ACTIVE ROADS PILL (OLLAMA · OPENROUTER · NVIDIA · HF)
+  // ACTIVE ROADS PILL (Magnitude · Magnitude · NVIDIA · HF)
   const roadPillW = 490;
   const roadPillX = badgeX - roadPillW - 14;
   drawRoundedRect(ctx, roadPillX, 50, roadPillW, 46, 23);
@@ -226,7 +226,7 @@ function paintBlueHologramCanvas(ctx, data, boardSubtitle, pulsePhase = 0, surfe
   ctx.stroke();
   ctx.fillStyle = '#d8fbff';
   ctx.font = 'bold 18px monospace';
-  ctx.fillText(`ACTIVE ROADS: ${activeRoads}/4 (OLLAMA·OR·NVIDIA·HF)`, roadPillX + roadPillW * 0.5, 73);
+  ctx.fillText(`ACTIVE ROADS: ${activeRoads}/4 (Magnitude·OR·NVIDIA·HF)`, roadPillX + roadPillW * 0.5, 73);
 
   // Telemetry strip below header
   const queueArr = Array.isArray(data && data.standingQueue) ? data.standingQueue : [];
@@ -466,7 +466,7 @@ function paintBlueHologramCanvas(ctx, data, boardSubtitle, pulsePhase = 0, surfe
       const roadStr = String((ag && (ag.roadMode || ag.assignedRoad || ag.road)) || '').toUpperCase();
       const stStr = normalizeStatus(ag && ag.status);
       let fillCol = '#3ce6ff'; // cyan working
-      if (roadStr.includes('OPENROUTER') || roadStr.includes('OLLAMA') || roadStr.includes('NVIDIA') || roadStr.includes('HUGGING')) {
+      if (roadStr.includes('Magnitude') || roadStr.includes('Magnitude') || roadStr.includes('NVIDIA') || roadStr.includes('HUGGING')) {
         fillCol = wave > 0 ? '#ffe078' : '#ffb844'; // gold live LLM road!
       } else if (stStr === 'COMPLETED' || (a + Math.floor(pulsePhase)) % 3 === 0) {
         fillCol = wave > -0.2 ? '#4ef5bc' : '#2cd49b'; // emerald completed
