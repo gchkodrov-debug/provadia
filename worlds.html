@@ -89,7 +89,7 @@
 <body>
   <canvas id="world-canvas"></canvas>
 
-  <div class="gov-crest">MODEL #1 + EVOLUTION AUTONOMOUS CIVILIZATION GOVERNOR · 4 DIMENSIONS (173 WORLDS) · autoSproutVein SELF-CREATING ACTIVE</div>
+  <div class="gov-crest" id="gov-crest-banner">MODEL #1 + EVOLUTION AUTONOMOUS CIVILIZATION GOVERNOR · 4 DIMENSIONS (173 WORLDS) · autoSproutVein SELF-CREATING ACTIVE</div>
 
   <section class="hud-card left">
     <h4>2,880 UNIFIED RPG QUESTS</h4>
@@ -387,6 +387,22 @@ fetch('/v72_organism/commerce/world_graph_4dimensions_173plus.json').then(r => r
     orb.position.set(Math.cos(a) * rad, 8 + (idx % 7) * 1.4, -10 - Math.abs(Math.sin(a)) * rad);
     worldStarGroup.add(orb);
   });
+}).catch(() => {});
+
+// Load Persistent SQLite WAL Newly Built Structures (Section 24.4 Visible Day-to-Day Island Growth)
+fetch('/api/v72/world-evolution/structures').then(r => r.ok ? r.json() : null).then(d => {
+  if (d && Array.isArray(d.items) && d.items.length) {
+    const newest = d.items[0];
+    document.getElementById('gov-crest-banner').textContent = `NEWLY BUILT SINCE LAST VISIT: ${newest.title} (${newest.city_code}) · ${d.items.length} AUTONOMOUS STRUCTURES PERSISTED`;
+    d.items.slice(0, 6).forEach((st, idx) => {
+      const shrine = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 2.2, 8), brightGoldMat);
+      shrine.position.set(-9 + idx * 3.6, 1.1, -6.5);
+      const plaque = makeOverheadBadge('NEWLY BUILT BY AUTONOMOUS ENGINE', st.parcel_id.slice(0, 22));
+      plaque.position.set(0, 1.65, 0);
+      shrine.add(plaque);
+      scene.add(shrine);
+    });
+  }
 }).catch(() => {});
 
 // Controls & Modals

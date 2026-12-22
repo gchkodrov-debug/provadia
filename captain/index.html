@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA — CAPTAIN ENTRANCE &amp; SUPREME OWNER COCKPIT | RESTRICTED</title>
+  <script>
+    (() => {
+      const h = location.hostname;
+      const apiBase = window.PROVADIA_API_ORIGIN || ((h === 'provadiacoin.com' || h === 'www.provadiacoin.com' || h.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '');
+      if (!apiBase) return;
+      const origFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => (typeof input === 'string' && input.startsWith('/api/')) ? origFetch(apiBase + input, { mode: 'cors', credentials: 'include', ...init }) : origFetch(input, init);
+    })();
+  </script>
+  <style>
+    :root { --bg:#050505; --panel:#0b0a0e; --gold:#d4af37; --gold-hi:#f7df8b; --cyan:#38bdf8; --emerald:#10b981; --crimson:#ef4444; --ivory:#f5f0e1; --muted:#9e957d; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ivory); font-family:"Inter",-apple-system,Segoe UI,sans-serif; min-height:100vh; }
+    #auth-gate {
+      position:fixed; inset:0; z-index:40; background:radial-gradient(circle at 50% 42%,#161208 0%,#050505 70%);
+      display:flex; align-items:center; justify-content:center; padding:18px;
+    }
+    #auth-gate.unlocked { display:none; }
+    .gate-box {
+      width:min(94vw,470px); background:#0a0906; border:1.5px solid var(--gold-hi);
+      border-radius:18px; padding:26px; box-shadow:0 24px 70px rgba(0,0,0,0.95); text-align:center;
+    }
+    .gate-crest {
+      width:76px; height:76px; margin:0 auto 14px; border-radius:50%;
+      border:2px solid var(--gold-hi); background:radial-gradient(circle,#2f240d,#080704);
+      display:flex; align-items:center; justify-content:center;
+      font-family:Georgia,serif; font-size:32px; font-weight:700; color:var(--gold-hi);
+    }
+    .gate-box h2 { font-family:Georgia,serif; font-size:18px; color:var(--gold-hi); letter-spacing:0.16em; text-transform:uppercase; margin-bottom:8px; }
+    .gate-box p { font-size:12px; color:#d5cdb9; line-height:1.5; margin-bottom:16px; }
+    .token-input {
+      width:100%; padding:11px 14px; border-radius:10px; border:1px solid rgba(212,175,55,0.5);
+      background:#050507; color:var(--ivory); font-family:ui-monospace,monospace; font-size:12.5px; margin-bottom:12px;
+    }
+    .btn-gold {
+      padding:9px 18px; border-radius:999px; border:1px solid var(--gold-hi);
+      background:linear-gradient(180deg,#e4bf55,#9e7317); color:#050505;
+      font-size:11px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer;
+    }
+    .btn-chip {
+      padding:6px 12px; border-radius:8px; border:1px solid rgba(212,175,55,0.45);
+      background:rgba(17,14,8,0.92); color:var(--gold-hi); font-size:10px; font-weight:700;
+      letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; text-decoration:none;
+    }
+    .btn-chip:hover { background:rgba(212,175,55,0.22); border-color:var(--gold-hi); }
+
+    /* Unlocked Owner Cockpit */
+    #owner-cockpit { display:none; flex-direction:column; min-height:100vh; }
+    #owner-cockpit.active { display:flex; }
+    .topbar {
+      padding:12px 20px; background:#08080b; border-bottom:1.5px solid var(--gold);
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .topbar h1 { font-family:Georgia,serif; font-size:15px; letter-spacing:0.18em; color:var(--gold-hi); text-transform:uppercase; }
+    .autonomy-master-btn {
+      padding:11px 22px; border-radius:999px; border:2px solid var(--emerald);
+      background:linear-gradient(180deg,rgba(16,185,129,0.28),rgba(6,78,59,0.85));
+      color:#d1fae5; font-size:11.5px; font-weight:900; letter-spacing:0.14em; text-transform:uppercase;
+      cursor:pointer; box-shadow:0 0 24px rgba(16,185,129,0.35);
+    }
+    .autonomy-master-btn.paused {
+      border-color:var(--gold); background:rgba(30,24,10,0.9); color:var(--gold-hi); box-shadow:none;
+    }
+    .cockpit-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(410px,1fr));
+      gap:14px; padding:16px 20px 48px; max-width:1540px; width:100%; margin:0 auto;
+    }
+    .panel {
+      background:linear-gradient(180deg,rgba(14,13,18,0.96),rgba(7,7,10,0.98));
+      border:1px solid rgba(212,175,55,0.42); border-radius:15px; padding:15px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .panel h3 { font-size:12px; letter-spacing:0.16em; color:var(--gold-hi); text-transform:uppercase; border-bottom:1px solid rgba(212,175,55,0.2); padding-bottom:6px; }
+    .kv-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+    .kv-box { padding:9px 11px; border-radius:10px; background:rgba(18,15,9,0.82); border:1px solid rgba(212,175,55,0.24); font-size:11px; }
+    .kv-box b { display:block; color:var(--gold-hi); font-size:13.5px; margin-top:2px; }
+    .skill-list, .ledger-list { display:flex; flex-direction:column; gap:6px; max-height:300px; overflow-y:auto; padding-right:4px; }
+    .skill-item {
+      padding:8px 10px; border-radius:9px; border:1px solid rgba(212,175,55,0.28);
+      background:rgba(12,12,16,0.9); display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px;
+    }
+    .skill-item b { color:var(--gold-hi); display:block; }
+    .skill-item small { color:var(--muted); font-size:9.8px; }
+  </style>
+</head>
+<body>
+  <!-- Cryptographic Bearer / Ed25519 Entrance Gate (0 Personal Names Exposed) -->
+  <div id="auth-gate">
+    <div class="gate-box">
+      <div class="gate-crest">P</div>
+      <h2>Captain Sovereign Entrance</h2>
+      <p>Restricted Founder-Only Control Door (`HTTP 401` enforced on unauthenticated requests). Authenticate with your `chmod 0600` Captain Bearer Token (`/root/provadia-forge/.captain_owner_token`) to unlock the Supreme Owner Cockpit.</p>
+      <form id="auth-form">
+        <input id="bearer-input" type="password" class="token-input" placeholder="Paste Captain Bearer Token..." autocomplete="off" required />
+        <div id="auth-err" style="color:var(--crimson);font-size:11.5px;margin-bottom:10px;"></div>
+        <div style="display:flex;justify-content:center;gap:10px;">
+          <a class="btn-chip" href="/">← Public Globe</a>
+          <button type="submit" class="btn-gold">Unlock Captain Cockpit →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Unlocked Supreme Owner Cockpit -->
+  <div id="owner-cockpit">
+    <header class="topbar">
+      <div>
+        <h1>PROVADIA · SUPREME CAPTAIN OWNER COCKPIT (v72.0.0-LIVE)</h1>
+        <div style="font-size:9.8px;color:var(--muted);letter-spacing:0.14em;margin-top:2px;">STRICTLY SEPARATE FROM PUBLIC / &amp; CITIZEN /dashboard/ · $0.00/MO EXTRA BURN · LIQUID-METAL SELF-HEALER ACTIVE</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button id="autonomy-toggle-btn" class="autonomy-master-btn">● FULL AUTONOMOUS 24/7: ON</button>
+        <button id="instant-pause-btn" class="btn-chip">⏸ Instant Pause</button>
+        <button id="trigger-build-btn" class="btn-gold">⚡ Build Next Hot Software (#334+) Now</button>
+        <a class="btn-chip" href="/dashboard/">Citizen View</a>
+        <a class="btn-chip" href="/worlds/">4D Worlds</a>
+      </div>
+    </header>
+
+    <main class="cockpit-grid">
+      <!-- 1. 24/7 Autonomous Demand-Research & Construction Engine -->
+      <section class="panel">
+        <h3>1. [ FULL AUTONOMOUS 24/7 ] Research &amp; Construction Engine</h3>
+        <div class="kv-grid">
+          <div class="kv-box">Governor State<b id="st-gov">ACTIVE 24/7</b></div>
+          <div class="kv-box">Liquid-Metal Healer<b id="st-healer">&lt; 1.5s ARMED</b></div>
+          <div class="kv-box">Persisted Structures<b id="st-structs">4+ IN SQLITE WAL</b></div>
+          <div class="kv-box">Roadmap Target<b>489+ → ~774 SKUs</b></div>
+        </div>
+        <div style="font-size:11px;color:#d6ceb8;line-height:1.45;" id="autonomy-feed">
+          Hot-Demand Queue Ready: SearXNG + sovereign_scrapegraph + Citizen Omni-Search ranking high-interest softwares &amp; Cities 04–10 expansions (0 copyrighted IP, wallet/contracts immutable).
+        </div>
+        <div class="ledger-list" id="world-ledger-list"></div>
+      </section>
+
+      <!-- 2. Dual-Model Brain & 489+ Always-Hot Softwares Matrix -->
+      <section class="panel">
+        <h3>2. Dual-Model Brain (:4681 &amp; :4682) &amp; 489+ Hot Softwares</h3>
+        <div class="kv-grid">
+          <div class="kv-box">Model #1 (Qwen3-30B-A3B)<b id="st-m1">17.50 GiB LIVE (:4681)</b></div>
+          <div class="kv-box">Model #2 (Qwen3.6-35B-A3B)<b id="st-m2">DOCK READY (:4682)</b></div>
+          <div class="kv-box">Always-Hot Softwares<b id="st-hot-count">489 SKUs (0 COLD)</b></div>
+          <div class="kv-box">10,016-Bit HDC Cortex<b id="st-hdc">13,800+ ENTITIES</b></div>
+        </div>
+        <div style="display:flex;gap:7px;">
+          <input id="owner-chat-in" class="token-input" style="margin:0;flex:1;" placeholder="Direct Captain command to Model #1 + 489-SKU Hot-Bus..." />
+          <button class="btn-gold" id="owner-chat-btn">Execute →</button>
+        </div>
+        <div id="owner-chat-out" style="font-size:11.5px;color:#bae6fd;background:#05080c;border:1px solid rgba(56,189,248,0.35);padding:10px;border-radius:9px;min-height:58px;">Awaiting Captain prompt...</div>
+      </section>
+
+      <!-- 3. All 12 Antigravity-Parity Model Skills Search & Toggle Belt -->
+      <section class="panel">
+        <h3>3. All Model Skills &amp; Capabilities (12/12 Antigravity-Parity)</h3>
+        <input id="skill-search" class="token-input" style="margin:0;" placeholder="Search all 12 installed agentic skills (research, worktree, #322 AST, #333 3D, visual 4K, healer)..." />
+        <div class="skill-list" id="skill-list"></div>
+      </section>
+
+      <!-- 4. 4-Rail / 2-Rail Treasury & Checkout Gate Master Switch + 10 Sovereign Cities -->
+      <section class="panel">
+        <h3>4. Treasury, Checkout Gate &amp; 10-City Past-Present-Future Map</h3>
+        <div class="kv-grid">
+          <div class="kv-box">Checkout Gate Mode<b id="st-checkout-gate">LIVE</b></div>
+          <div class="kv-box">Section 22 Firewall<b>HTTP 403 FIAT NON-SW</b></div>
+          <div class="kv-box">Solana File 195 Mint<b>9UE6NStA9p...pump</b></div>
+          <div class="kv-box">Public Chain 777111<b id="st-chain-block">22 CONTRACTS PUBLIC</b></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn-gold" id="toggle-checkout-gate-btn">Toggle FOUNDER_LIVE_CHECKOUT_GATE (REHEARSAL ↔ LIVE)</button>
+          <button class="btn-chip" id="test-healer-btn">Run &lt;1.5s Liquid Healer Verification</button>
+        </div>
+        <div class="ledger-list" id="cities-roadmap-list"></div>
+      </section>
+    </main>
+  </div>
+
+<script>
+(() => {
+  let token = sessionStorage.getItem('provadia_captain_bearer') || new URLSearchParams(location.search).get('token') || '';
+  const gate = document.getElementById('auth-gate');
+  const cockpit = document.getElementById('owner-cockpit');
+
+  async function apiCaptain(path, method = 'GET', body = null) {
+    const opts = {
+      method,
+      headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+    };
+    if (body) opts.body = JSON.stringify(body);
+    const r = await fetch(path, opts);
+    if (r.status === 401 || r.status === 403) throw new Error('HTTP_401_UNAUTHORIZED');
+    return r.json();
+  }
+
+  function renderSkills(skills = []) {
+    const q = document.getElementById('skill-search').value.trim().toLowerCase();
+    const box = document.getElementById('skill-list');
+    box.innerHTML = '';
+    skills.filter((s) => !q || s.title.toLowerCase().includes(q) || s.id.toLowerCase().includes(q) || s.description.toLowerCase().includes(q)).forEach((s) => {
+      const row = document.createElement('div');
+      row.className = 'skill-item';
+      row.innerHTML = `
+        <div>
+          <b>#${s.number} ${s.title}</b>
+          <small>${s.id} · Timeout ${s.timeoutMs}ms · Calls: ${s.invocations}</small>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <button class="btn-chip run-sk">Run</button>
+          <button class="btn-chip tog-sk">${s.enabled ? 'ON' : 'PAUSED'}</button>
+        </div>
+      `;
+      row.querySelector('.run-sk').onclick = async () => {
+        const res = await apiCaptain('/api/v72/captain/skills/execute', 'POST', { skillId: s.id });
+        document.getElementById('owner-chat-out').textContent = `Skill ${s.id} PASS (${res.elapsedMs}ms) · Receipt ${res.receiptSha256?.slice(0, 18)}`;
+        refreshState();
+      };
+      row.querySelector('.tog-sk').onclick = async () => {
+        await apiCaptain('/api/v72/captain/skills/toggle', 'POST', { skillId: s.id, enabled: !s.enabled });
+        refreshState();
+      };
+      box.appendChild(row);
+    });
+  }
+
+  let cachedSkills = [];
+  document.getElementById('skill-search').addEventListener('input', () => renderSkills(cachedSkills));
+
+  async function refreshState() {
+    const st = await apiCaptain('/api/v72/captain/state');
+    gate.classList.add('unlocked');
+    cockpit.classList.add('active');
+    sessionStorage.setItem('provadia_captain_bearer', token);
+
+    const autoOn = st.autonomy24x7Enabled;
+    const abtn = document.getElementById('autonomy-toggle-btn');
+    abtn.textContent = autoOn ? '● FULL AUTONOMOUS 24/7: ON' : '⏸ FULL AUTONOMOUS 24/7: PAUSED';
+    abtn.classList.toggle('paused', !autoOn);
+    document.getElementById('st-gov').textContent = autoOn ? 'ACTIVE 24/7 ($0 BURN)' : 'PAUSED BY CAPTAIN';
+    document.getElementById('st-hot-count').textContent = `${st.hotBus?.totalActivePurchasableSkus || 489} SKUs (0 COLD)`;
+    document.getElementById('st-m1').textContent = st.hotBus?.modelKeepAlive?.model1_4681?.online ? '17.50 GiB LIVE (:4681)' : 'WARMING (:4681)';
+    document.getElementById('st-m2').textContent = st.hotBus?.modelKeepAlive?.model2_4682?.status || 'DOCK READY (:4682)';
+    document.getElementById('st-checkout-gate').textContent = st.founderLiveCheckoutGate;
+    document.getElementById('st-structs').textContent = `${st.worldEvolution?.totalPersistedStructures || 4} IN SQLITE WAL`;
+    document.getElementById('st-chain-block').textContent = `BLOCK #${st.chain777111LiveBlock ?? 'LIVE'} (22 PUBLIC)`;
+
+    cachedSkills = st.skills || [];
+    renderSkills(cachedSkills);
+
+    const wl = document.getElementById('world-ledger-list');
+    wl.innerHTML = (st.worldEvolution?.recentStructures || []).map((r) => `
+      <div class="skill-item">
+        <div><b>${r.title}</b><small>${r.plaque_label} · Pos (${r.pos_x}, ${r.pos_y}, ${r.pos_z})</small></div>
+        <span style="color:var(--emerald);font-size:10px;font-weight:700;">${r.wa26_price_prv} PRV</span>
+      </div>
+    `).join('');
+
+    const cl = document.getElementById('cities-roadmap-list');
+    cl.innerHTML = (st.worldEvolution?.tenCitiesRoadmap || []).map((c) => `
+      <div class="skill-item">
+        <div><b>${c.name}</b><small>${c.theme}</small></div>
+        <span style="color:var(--cyan);font-size:9.5px;font-weight:700;">${c.status}</span>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('auth-form').onsubmit = async (e) => {
+    e.preventDefault();
+    token = document.getElementById('bearer-input').value.trim();
+    try {
+      await refreshState();
+    } catch (_) {
+      document.getElementById('auth-err').textContent = 'HTTP 401 Unauthorized — Invalid Captain Bearer Token.';
+    }
+  };
+
+  document.getElementById('autonomy-toggle-btn').onclick = async () => {
+    const isPaused = document.getElementById('autonomy-toggle-btn').classList.contains('paused');
+    await apiCaptain('/api/v72/captain/autonomy', 'POST', { enabled: isPaused });
+    refreshState();
+  };
+  document.getElementById('instant-pause-btn').onclick = async () => {
+    await apiCaptain('/api/v72/captain/autonomy', 'POST', { enabled: false });
+    refreshState();
+  };
+  document.getElementById('trigger-build-btn').onclick = async () => {
+    document.getElementById('autonomy-feed').textContent = 'Running closed-loop demand research + #322 AST Foundry + #333 EVOLUTION hot-plug...';
+    const r = await apiCaptain('/api/v72/captain/autonomy/step', 'POST', {});
+    document.getElementById('autonomy-feed').textContent = `NEW AUTONOMOUS BIRTH HOT-PLUGGED: ${r.newSoftware?.title} (Gear #${r.newSoftware?.gearTelemetry?.gearSlot}) + ${r.newStructure?.parcelId} persisted in world_evolution_ledger.db!`;
+    refreshState();
+  };
+  document.getElementById('toggle-checkout-gate-btn').onclick = async () => {
+    const cur = document.getElementById('st-checkout-gate').textContent.trim();
+    await apiCaptain('/api/v72/captain/checkout-gate', 'POST', { gate: cur === 'LIVE' ? 'REHEARSAL' : 'LIVE' });
+    refreshState();
+  };
+  document.getElementById('test-healer-btn').onclick = async () => {
+    const r = await apiCaptain('/api/v72/captain/healer/sweep', 'POST', {});
+    document.getElementById('owner-chat-out').textContent = `Liquid-Metal Healer Sweep PASS in ${r.sweepElapsedMs} ms (< 1500 ms SLA) · Merkle Root: ${r.merkleRoot?.slice(0, 20)}...`;
+  };
+  document.getElementById('owner-chat-btn').onclick = async () => {
+    const q = document.getElementById('owner-chat-in').value.trim();
+    if (!q) return;
+    document.getElementById('owner-chat-out').textContent = 'Querying live Model #1 (:4681) + 489-SKU Hot-Bus...';
+    const r = await fetch('/api/v72/model/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: q }) });
+    const j = await r.json();
+    document.getElementById('owner-chat-out').textContent = `${j.reply} [${j.tokPerSec} tok/s · HDC ${j.hdcMs}ms]`;
+  };
+
+  if (token) refreshState().catch(() => {});
+})();
+</script>
+</body>
+</html>

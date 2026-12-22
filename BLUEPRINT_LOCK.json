@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "54.0.0-blueprint-lock-v1",
+  "schemaVersion": "72.0.0-live-blueprint-lock-v2",
   "title": "PROVADIA CONSTITUTIONAL INFRASTRUCTURE BLUEPRINT WALL (MASTER PLANS 1-3 THROUGH v53.0.0)",
   "createdAtUtc": "2026-12-18T08:00:00Z",
   "masterBlueprintDocId": "1AgQCBCwNsxfImMWDGX0ytOGU6uLFhZ_OmwH-CEJmx5g",
@@ -94,7 +94,12 @@
     }
   },
   "protectedInventory": {
-    "canonicalCities": ["CITY_01_ATLANTIS", "CITY_02_AURELIA", "CITY_03_SOLNITSATA", "CELESTIAL_CITADEL_SKY_ORBIT_V53"],
+    "canonicalCities": [
+      "CITY_01_ATLANTIS",
+      "CITY_02_AURELIA",
+      "CITY_03_SOLNITSATA",
+      "CELESTIAL_CITADEL_SKY_ORBIT_V53"
+    ],
     "canonicalWorldsCount": 29,
     "canonicalRoomsCount": 175,
     "walkableBridgesCount": 48,
@@ -109,38 +114,158 @@
     "chroniclesEpisodesCount": 101,
     "solanaMintAddress": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
     "blockedGhostPmusd": "0x8e80ffe6dc044f4a766afd6e5a8732fe0977a493",
-    "wa03Prices": { "usdCard": 245, "provadiaCoinUsdEquiv": 196, "discountPercent": 20 }
+    "wa03Prices": {
+      "usdCard": 245,
+      "provadiaCoinUsdEquiv": 196,
+      "discountPercent": 20
+    }
   },
   "requiredWorldFiles29": [
-    { "code": "W01", "file": "w01_eternal_archive_world.html", "minBytes": 4000 },
-    { "code": "W02", "file": "w02_living_die_world.html", "minBytes": 4000 },
-    { "code": "W03", "file": "w03_umbrella_galaxy_world.html", "minBytes": 4000 },
-    { "code": "W04", "file": "w04_living_agora_world.html", "minBytes": 4000 },
-    { "code": "W05", "file": "w05_chamber_of_possibilities_world.html", "minBytes": 4000 },
-    { "code": "W06", "file": "w06_software_factory_world.html", "minBytes": 4000 },
-    { "code": "W07", "file": "w07_observatory_intelligence_world.html", "minBytes": 4000 },
-    { "code": "W08", "file": "w08_time_machine_world.html", "minBytes": 4000 },
-    { "code": "W09", "file": "w09_chamber_of_trust_world.html", "minBytes": 4000 },
-    { "code": "W10", "file": "w10_intelligence_universe_world.html", "minBytes": 4000 },
-    { "code": "W11", "file": "w11_underground_mine_world.html", "minBytes": 4000 },
-    { "code": "W12", "file": "w12_space_worlds_world.html", "minBytes": 4000 },
-    { "code": "W13", "file": "w13_social_universe.html", "minBytes": 4000 },
-    { "code": "W14", "file": "w14_software_hospital_world.html", "minBytes": 4000 },
-    { "code": "W15", "file": "w15_agents.html", "minBytes": 4000 },
-    { "code": "W16", "file": "w16_web3_services_world.html", "minBytes": 4000 },
-    { "code": "W17", "file": "w17_idea_foundry_world.html", "minBytes": 4000 },
-    { "code": "W18", "file": "w18_sovereign_estates_world.html", "minBytes": 4000 },
-    { "code": "W19", "file": "w19_global_merchant_alliance_world.html", "minBytes": 4000 },
-    { "code": "W20", "file": "w20_wallet_exchange_world.html", "minBytes": 4000 },
-    { "code": "W21", "file": "w21_blockchain_world.html", "minBytes": 4000 },
-    { "code": "W22", "file": "w22_eternal_gallery_nfts_world.html", "minBytes": 4000 },
-    { "code": "W23", "file": "w23_eternal_builders_world.html", "minBytes": 4000 },
-    { "code": "W24", "file": "w24_infinite_academy_world.html", "minBytes": 4000 },
-    { "code": "W25", "file": "w25_eternal_spellforge_world.html", "minBytes": 4000 },
-    { "code": "W26", "file": "w26_vault_of_eternity_world.html", "minBytes": 4000 },
-    { "code": "W27", "file": "w27_crystal_dominion_world.html", "minBytes": 4000 },
-    { "code": "W28", "file": "w28_constellation_of_minds_world.html", "minBytes": 4000 },
-    { "code": "W29", "file": "w29_sovereign_shield_world.html", "minBytes": 4000 }
+    {
+      "code": "W01",
+      "file": "w01_eternal_archive_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W02",
+      "file": "w02_living_die_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W03",
+      "file": "w03_umbrella_galaxy_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W04",
+      "file": "w04_living_agora_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W05",
+      "file": "w05_chamber_of_possibilities_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W06",
+      "file": "w06_software_factory_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W07",
+      "file": "w07_observatory_intelligence_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W08",
+      "file": "w08_time_machine_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W09",
+      "file": "w09_chamber_of_trust_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W10",
+      "file": "w10_intelligence_universe_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W11",
+      "file": "w11_underground_mine_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W12",
+      "file": "w12_space_worlds_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W13",
+      "file": "w13_social_universe.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W14",
+      "file": "w14_software_hospital_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W15",
+      "file": "w15_agents.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W16",
+      "file": "w16_web3_services_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W17",
+      "file": "w17_idea_foundry_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W18",
+      "file": "w18_sovereign_estates_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W19",
+      "file": "w19_global_merchant_alliance_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W20",
+      "file": "w20_wallet_exchange_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W21",
+      "file": "w21_blockchain_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W22",
+      "file": "w22_eternal_gallery_nfts_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W23",
+      "file": "w23_eternal_builders_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W24",
+      "file": "w24_infinite_academy_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W25",
+      "file": "w25_eternal_spellforge_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W26",
+      "file": "w26_vault_of_eternity_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W27",
+      "file": "w27_crystal_dominion_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W28",
+      "file": "w28_constellation_of_minds_world.html",
+      "minBytes": 4000
+    },
+    {
+      "code": "W29",
+      "file": "w29_sovereign_shield_world.html",
+      "minBytes": 4000
+    }
   ],
   "requiredCoreRoutes": [
     "index.html",
@@ -155,7 +280,11 @@
     "coin.html",
     "my_home.html",
     "passport.html",
-    "tools/index.html"
+    "tools/index.html",
+    "dashboard/index.html",
+    "softwares/index.html",
+    "worlds/index.html",
+    "captain/index.html"
   ],
   "requiredVpsModules": [
     "provadia_civilization_api_server_v12.mjs",
@@ -169,6 +298,33 @@
     "provadia_v53_routes_mount.mjs",
     "celestial/celestial_orbit_service_v53.mjs"
   ],
-  "forbiddenLicenses": ["GPL-2.0", "GPL-3.0", "AGPL-3.0", "SSPL-1.0", "BSL-1.1", "UNLICENSED"],
-  "forbiddenTokens": ["borledo77"]
+  "forbiddenLicenses": [
+    "GPL-2.0",
+    "GPL-3.0",
+    "AGPL-3.0",
+    "SSPL-1.0",
+    "BSL-1.1",
+    "UNLICENSED"
+  ],
+  "forbiddenTokens": [
+    "borledo77"
+  ],
+  "releaseId": "v72.0.0-LIVE",
+  "reSealedAtUtc": "2026-12-22T21:14:02.035Z",
+  "authorizedFrontDoorCutover": {
+    "founderAuthorizedDate": "2026-12-22",
+    "rollbackArchive": "/root/provadia-forge/backups/pre_v72_live_cutover_2026-12-22.tar.zst",
+    "publicRoutesPromoted": [
+      "/",
+      "/dashboard/",
+      "/captain/",
+      "/softwares/",
+      "/worlds/",
+      "/worlds/dimension4_aeterna_verticalis.html",
+      "/contracts_22.html"
+    ],
+    "totalAlwaysHotSoftwares": 489,
+    "totalDeterministicModules": 18412,
+    "totalConnectedWorlds4D": 173
+  }
 }

@@ -79,12 +79,14 @@
         <nav class="nav-list">
           <button class="nav-btn active" data-tab="command">Command Hub</button>
           <button class="nav-btn" data-tab="worlds">4 Dimensions · 173+ Worlds (RPG)</button>
-          <button class="nav-btn" data-tab="softwares">333 Softwares</button>
+          <button class="nav-btn" data-tab="softwares">489+ Hot Softwares</button>
           <button class="nav-btn" data-tab="ask-model">Ask &amp; Inspect Model #1</button>
           <button class="nav-btn" data-tab="telemetry">Glass Engine Telemetry</button>
           <button class="nav-btn" data-tab="payments">Stripe · PayPal · Coin · 22 Contracts</button>
+          <button class="nav-btn" id="dash-add-chain-btn">🦊 Add Chain 777111 to MetaMask</button>
           <button class="nav-btn" data-tab="doors">5 Native Device Doors</button>
           <div class="nav-section-label">SOVEREIGN ENGINES</div>
+          <a class="nav-btn engine-dock" href="/softwares/">🔥 All 489+ Always-Hot Softwares<small>$19 to $299,999 · 100% Free Demos</small></a>
           <a class="nav-btn engine-dock" href="/softwares/333_evolution_engine_os.html">⚙ Software #333 · EVOLUTION OS<small>$1,499–$14,999 · 4-Rail Live</small></a>
           <a class="nav-btn engine-dock" href="/engines/model1_architect_engine_os.html">🧠 Engine #M1 · Model #1 Architect<small>NOT FOR SALE · 17.50 GiB Live</small></a>
           <a class="nav-btn engine-dock" href="/engines/model2_coder_vision_engine_os.html">⚡ Engine #M2 · Model #2 Coder/3D<small>NOT FOR SALE · 43,931 Trajectories</small></a>
@@ -116,20 +118,27 @@
       </section>
       <section class="card">
         <div class="card-head">
-          <div><div class="card-title">333 Living Softwares · All Connected</div><div class="card-sub">18,376+ Deterministic Modules · 191+ 240-Frame Showrooms · 80 Commercials</div></div>
-          <span class="card-sub" id="soft-count-label">333 / 333 LIVE</span>
+          <div><div class="card-title">489+ Always-Hot Softwares · 0ms Cold Load</div><div class="card-sub">$19 Blades to $299,999 Ultra-MEGA · 18,412 Modules · 4 Software Rails</div></div>
+          <span class="card-sub" id="soft-count-label">489 / 489 HOT</span>
         </div>
         <div class="soft-toolbar">
-          <input id="soft-search" class="soft-search" placeholder="Search all 333 softwares (#001-#333, EVOLUTION, Aerospace, Architecture, Auto/Rail, Web3...)" />
-          <a class="gold-cta" href="/showrooms/index.html" style="white-space:nowrap;">191 Showrooms</a>
+          <input id="soft-search" class="soft-search" placeholder="Search all 489+ hot softwares (HY-01 $19, #97 $29, #501-X, #333, Aerospace, HRTF, Linux #298)..." />
+          <a class="gold-cta" href="/softwares/" style="white-space:nowrap;">Full 489+ Storefront</a>
         </div>
         <div class="soft-grid" id="soft-grid"></div>
-        <div class="rail-strip"><span>1. STRIPE LIVE</span><span>2. PAYPAL LIVE</span><span>3. SOLANA PRV COIN (-10% / WA03 -20%)</span><span>4. CHAIN 777111 (22 CONTRACTS)</span></div>
+        <div class="rail-strip"><span>1. STRIPE (SOFTWARES ONLY)</span><span>2. PAYPAL (SOFTWARES ONLY)</span><span>3. SOLANA PRV COIN (-10% / WA03 -20%)</span><span>4. PUBLIC 22 CONTRACTS (777111)</span></div>
       </section>
       <section class="card">
         <div class="card-head">
-          <div><div class="card-title">Ask &amp; Inspect Model #1 · Live Neural Console</div><div class="card-sub">Qwen3-30B-A3B (17.50 GiB GGUF) + Magnitude + 10,016-Bit HDC + 18,376 Solvers</div></div>
+          <div><div class="card-title">Ask &amp; Inspect Model #1 · 489+ Active Brain Tools</div><div class="card-sub">Qwen3-30B-A3B (17.50 GiB) + 10,016-Bit HDC + 12 Skills + All 489+ Hot Softwares</div></div>
           <button class="mech-probe gold-cta" id="probe-hello-btn" style="padding:5px 11px;font-size:9.5px;">Test: "How are you?"</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;">
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="HY-01" style="padding:4px 8px;font-size:8.8px;">Run $19 HY-01</button>
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="#97" style="padding:4px 8px;font-size:8.8px;">Run $29 #97</button>
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="#501-X" style="padding:4px 8px;font-size:8.8px;">Run $149 #501-X</button>
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="EVO-BUILDER-333" style="padding:4px 8px;font-size:8.8px;">Run $1,499 #333</button>
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="SW-332" style="padding:4px 8px;font-size:8.8px;">Run $49,999 #332 8D</button>
         </div>
         <div class="console-split">
           <canvas id="neural-core-canvas"></canvas>
@@ -391,8 +400,23 @@
     const inp = document.getElementById('chat-input');
     askModel1(inp.value); inp.value = '';
   });
-  document.getElementById('probe-hello-btn').onclick = () => askModel1('How are you? Give me a live status check of your neural core, connected 4 Dimensions (173+ worlds), 333 softwares, and 4 payment rails.');
-  document.getElementById('enter-rpg-btn').onclick = () => { window.location.href = '/worlds'; };
+  document.getElementById('probe-hello-btn').onclick = () => askModel1('How are you? Give me a live status check of your neural core, connected 4 Dimensions (173+ worlds), 489+ always-hot softwares, and Section 22 payment firewall.');
+  document.querySelectorAll('.brain-sku-probe').forEach(b => {
+    b.onclick = () => askModel1(`Execute software ${b.dataset.sku} through your live Always-Hot MCP Bus and summarize the verified deterministic output.`);
+  });
+  const addChainBtn = document.getElementById('dash-add-chain-btn');
+  if (addChainBtn) {
+    addChainBtn.onclick = async () => {
+      if (!window.ethereum) { window.location.href = '/contracts_22.html'; return; }
+      try {
+        await window.ethereum.request({
+          method: 'wallet_addEthereumChain',
+          params: [{ chainId: '0xbdb97', chainName: 'PROVADIA Sovereign Chain 777111 (22 Public Contracts)', nativeCurrency: { name: 'PROVADIA', symbol: 'PRV', decimals: 18 }, rpcUrls: ['https://rpc.provadiacoin.com'], blockExplorerUrls: ['https://provadiacoin.com/explorer.html'] }]
+        });
+      } catch (_) {}
+    };
+  }
+  document.getElementById('enter-rpg-btn').onclick = () => { window.location.href = '/worlds/'; };
   document.querySelectorAll('.nav-btn[data-tab]').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');

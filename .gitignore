@@ -17,6 +17,8 @@ v72_organism/track_b_forge/out_qlora_v72/
 v72_organism/qwen36_350gb_forge/out_qwen36_v72/
 v72_organism/qwen36_350gb_forge/*.tar.gz
 v72_organism/datasets/provadia_v72_whole_universe_qwen36_master_corpus.jsonl
+.captain_owner_token
+backups/
 logs/
 logs/*.log
 
@@ -24,6 +26,9 @@ logs/*.log
 v72_organism/provadia_dev/.auth/
 v72_organism/provadia_dev/worktrees/
 
-# SQLite transient WAL / SHM lock sidecars
+# SQLite transient WAL / SHM lock sidecars & live runtime ledger DB
+v72_organism/ledger/*.db
 *.sqlite-wal
 *.sqlite-shm
+*.db-wal
+*.db-shm

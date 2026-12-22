@@ -116,7 +116,7 @@ export function runAutonomousGovernorCycle({
     deterministicPass: allRoutesHealthy,
     moaVerdict: 'APPROVED_5_OF_5',
     domain: 'AUTONOMOUS_CIVILIZATION_GOVERNOR',
-  });
+  }, { persist: false });
 
   const ledger = {
     schema: 'PROVADIA_V72_AUTONOMOUS_CIVILIZATION_GOVERNOR_LEDGER',
