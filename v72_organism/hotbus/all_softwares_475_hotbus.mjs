@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 
-import { ProvadiaWholeOrganismMcpBus } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
+import { ProvadiaWholeOrganismMcpBus, Lane30, Lane31 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 import { buildOrganismConnectome } from '../lanes/lane8_council_coco_connectome/ProvadiaHyperdimensionalConnectome.mjs';
 import { sproutVeins } from '../../v68/autoSproutVein.mjs';
 
@@ -289,6 +289,32 @@ export class AllSoftwaresAlwaysHotBus {
       });
     }
 
+    // #334 SUITE-OMNI-ROBOTICS-100 (Lane 30, 100 Modules OMNI-ROB-001..100 / MOD-18377..18476)
+    // + #335 SUITE-CENTAUR-BILLION-100 (Lane 31, 100 Modules CENT-BIL-001..100 / MOD-18477..18576)
+    // + Combined #334+#335 Global Holding & Multi-Plant Source-Escrow Crown ($299,999 / $269,999.10 PRV)
+    for (const [sku, code, label, cents, mods, url] of [
+      ['OMNI-ROB-CITIZEN-334', 'SUITE-OMNI-ROBOTICS-100', '#334 SUITE-OMNI-ROBOTICS-100 — Citizen Engineer Tier (1–3 Devices · Live MuJoCo 3D Studio & 7-DOF IK)', '29900', 100, '/softwares/suite_334.html'],
+      ['OMNI-ROB-LAB10-334', 'SUITE-OMNI-ROBOTICS-100', '#334 SUITE-OMNI-ROBOTICS-100 — 10-Seat Robotics Lab & Cell Tier (RRT*, IBVS/PBVS & 16x Sim2Real)', '999900', 100, '/softwares/suite_334.html'],
+      ['SW-334', 'SUITE-OMNI-ROBOTICS-100', '#334 (SUITE-OMNI-ROBOTICS-100) — Top-100 ($10M–$100M+/Yr) Physical-AI & Live MuJoCo 3D Super-Suite', '7999900', 100, '/softwares/suite_334.html'],
+      ['CENTAUR-CITIZEN-335', 'SUITE-CENTAUR-BILLION-100', '#335 SUITE-CENTAUR-BILLION-100 — Citizen Founder Single-Seat Tier (Sub-4ms 1M-Row OLAP & BigInt GL)', '49900', 100, '/softwares/suite_335.html'],
+      ['CENTAUR-GROWTH25-335', 'SUITE-CENTAUR-BILLION-100', '#335 SUITE-CENTAUR-BILLION-100 — 25-Seat Mid-Market Growth Tier (Max-Flow Supply Chain & SOC2)', '2499900', 100, '/softwares/suite_335.html'],
+      ['SW-335', 'SUITE-CENTAUR-BILLION-100', '#335 (SUITE-CENTAUR-BILLION-100) — Top-100 ($100M–$1B/Yr) Mega Enterprise & Digital-Thread Super-Suite', '14999900', 100, '/softwares/suite_335.html'],
+      ['BUNDLE-CROWN-334-335', 'CROWN-334-335', '#334 + #335 Combined Global Holding & Multi-Plant Source-Escrow Crown (200 Enterprise & Robotics Modules)', '29999900', 200, '/softwares/suite_335.html'],
+    ]) {
+      this._registerHotSku({
+        skuId: sku,
+        code,
+        group: 'GROUP_B_SOVEREIGN_MEGA',
+        category: sku.includes('334') && !sku.startsWith('BUNDLE') ? 'PHYSICAL_AI_ROBOTICS_334' : 'CENTAUR_MEGA_ENTERPRISE_335',
+        title: label,
+        priceUsdCents: cents,
+        discountPct: 10,
+        moduleCount: mods,
+        worldPedestal: 'W-DIM4-01',
+        workstationUrl: url,
+      });
+    }
+
     // All 21 MEGA & 700-Module Ultra-MEGA Bundles ($79,999 up to $299,999!)
     for (const b of cat333.megaBundles || []) {
       const bCode = b.bundleCode || b.code;
@@ -314,7 +340,7 @@ export class AllSoftwaresAlwaysHotBus {
       'Acoustic RT60 Verifier', 'Deterministic BOM Exploder', 'Cold-Chain Thermal Integrator', 'Precision Geohash Indexer',
       'Bezier Cam Profile Generator', 'RFC-8785 Canonical JSON Sealer',
     ];
-    for (let k = 0; k < 70; k++) {
+    for (let k = 0; k < 69; k++) {
       const num = 525 + k;
       const cents = String((29 + (k % 8) * 20) * 100);
       this._registerHotSku({
@@ -412,7 +438,14 @@ export class AllSoftwaresAlwaysHotBus {
     const swMatch = sku.skuId.match(/^SW-(\d+)$/);
     const swNum = swMatch ? Number(swMatch[1]) : 0;
 
-    if (swNum >= 222 && swNum <= 332) {
+    if (swNum === 334 || sku.code === 'SUITE-OMNI-ROBOTICS-100') {
+      deterministicOutput = Lane30.executeSuite(334, inputPayload);
+    } else if (swNum === 335 || sku.code === 'SUITE-CENTAUR-BILLION-100' || sku.skuId === 'BUNDLE-CROWN-334-335') {
+      const cent = Lane31.executeSuite(335, inputPayload);
+      deterministicOutput = sku.skuId === 'BUNDLE-CROWN-334-335'
+        ? { combinedCrown: true, robotics334: Lane30.runOmniRobotics20SelfTests(), centaur335: cent }
+        : cent;
+    } else if (swNum >= 222 && swNum <= 332) {
       // Execute the first canonical module of that expansion suite on our real MCP Bus
       const suiteInfo = this.mcpBus.expansionSuites.find((s) => Number(s.softwareId) === swNum);
       const prefix = suiteInfo?.modulePrefix || 'AE1';
@@ -548,7 +581,7 @@ export class AllSoftwaresAlwaysHotBus {
       bootElapsedMs: this.bootElapsedMs,
       rssMiB: Number((process.memoryUsage().rss / (1024 * 1024)).toFixed(1)),
       totalActivePurchasableSkus: this.skusOrdered.length,
-      totalDeterministicInnerModules: 18412,
+      totalDeterministicInnerModules: 18612,
       sovereignCrownEnginesNotForSale: [
         { id: 'M1', title: 'Sovereign Engine #M1 — Model #1 Qwen3-30B-A3B (17.50 GiB)', isForSale: false },
         { id: 'M2', title: 'Sovereign Engine #M2 — Model #2 Qwen3.6-35B-A3B (Slot #2)', isForSale: false },

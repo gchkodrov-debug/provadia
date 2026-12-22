@@ -58,8 +58,27 @@
     .msg-user { align-self:flex-end; background:rgba(212,175,55,0.16); border:1px solid rgba(212,175,55,0.45); padding:7px 11px; border-radius:10px; color:var(--ivory); max-width:90%; }
     .msg-ai { align-self:flex-start; background:rgba(12,18,24,0.9); border:1px solid rgba(56,189,248,0.4); padding:8px 11px; border-radius:10px; color:#e2f2fe; max-width:96%; }
     .trace-meta { margin-top:5px; font-size:9.5px; letter-spacing:0.09em; color:var(--gold-hi); text-transform:uppercase; }
-    .chat-form { display:flex; gap:7px; margin-top:8px; }
-    .chat-input { flex:1; padding:8px 11px; border-radius:9px; border:1px solid rgba(212,175,55,0.42); background:#050507; color:var(--ivory); font-size:12.5px; }
+    .chat-form { display:flex; gap:7px; margin-top:6px; position:relative; }
+    .chat-input { flex:1; padding:8px 11px; border-radius:9px; border:1px solid rgba(212,175,55,0.42); background:#050507; color:var(--ivory); font-size:12px; }
+    .dash-popup {
+      position:absolute; left:0; right:0; bottom:calc(100% + 6px); z-index:55;
+      max-height:210px; overflow-y:auto; background:#07090f; border:1.5px solid var(--gold-hi);
+      border-radius:11px; padding:5px; box-shadow:0 16px 40px rgba(0,0,0,0.95); display:none;
+    }
+    .dash-popup.open { display:block; }
+    .dash-pop-row { padding:6px 8px; border-radius:7px; cursor:pointer; display:flex; justify-content:space-between; gap:8px; font-size:10.5px; }
+    .dash-pop-row:hover { background:rgba(212,175,55,0.2); }
+    .dash-pop-row code { color:var(--gold-hi); font-weight:800; }
+    .dash-pop-row span { color:#cbd5e1; font-size:9.8px; text-align:right; }
+    .dash-orch-bar {
+      margin-top:6px; padding:5px 8px; border-radius:9px; background:rgba(14,18,28,0.92);
+      border:1px solid rgba(212,175,55,0.34); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; font-size:9.5px;
+    }
+    .dash-mode-pill {
+      padding:3px 8px; border-radius:999px; border:1px solid rgba(212,175,55,0.38);
+      background:#080a0f; color:var(--muted); font-size:9px; font-weight:800; cursor:pointer;
+    }
+    .dash-mode-pill.active { border-color:var(--emerald); background:rgba(16,185,129,0.18); color:#a7f3d0; }
     #checkout-drawer { position:fixed; inset:0; background:rgba(3,3,5,0.8); backdrop-filter:blur(14px); z-index:40; display:none; align-items:center; justify-content:center; padding:16px; }
     #checkout-drawer.open { display:flex; }
     .drawer-card { width:min(95vw,520px); background:#0b0a08; border:1.5px solid var(--gold); border-radius:18px; padding:20px; }
@@ -86,7 +105,9 @@
           <button class="nav-btn" id="dash-add-chain-btn">🦊 Add Chain 777111 to MetaMask</button>
           <button class="nav-btn" data-tab="doors">5 Native Device Doors</button>
           <div class="nav-section-label">SOVEREIGN ENGINES</div>
-          <a class="nav-btn engine-dock" href="/softwares/">🔥 All 489+ Always-Hot Softwares<small>$19 to $299,999 · 100% Free Demos</small></a>
+          <a class="nav-btn engine-dock" href="/softwares/">🔥 All 495 Always-Hot Softwares<small>$19 to $299,999 · 100% Free Demos</small></a>
+          <a class="nav-btn engine-dock" href="/softwares/suite_334.html">🤖 #334 OMNI-ROBOTICS-100<small>Live MuJoCo 3D · $299–$299,999</small></a>
+          <a class="nav-btn engine-dock" href="/softwares/suite_335.html">🏛 #335 CENTAUR-BILLION-100<small>Sub-4ms 1M OLAP · $499–$299,999</small></a>
           <a class="nav-btn engine-dock" href="/softwares/333_evolution_engine_os.html">⚙ Software #333 · EVOLUTION OS<small>$1,499–$14,999 · 4-Rail Live</small></a>
           <a class="nav-btn engine-dock" href="/engines/model1_architect_engine_os.html">🧠 Engine #M1 · Model #1 Architect<small>NOT FOR SALE · 17.50 GiB Live</small></a>
           <a class="nav-btn engine-dock" href="/engines/model2_coder_vision_engine_os.html">⚡ Engine #M2 · Model #2 Coder/3D<small>NOT FOR SALE · 43,931 Trajectories</small></a>
@@ -130,24 +151,35 @@
       </section>
       <section class="card">
         <div class="card-head">
-          <div><div class="card-title">Ask &amp; Inspect Model #1 · 489+ Active Brain Tools</div><div class="card-sub">Qwen3-30B-A3B (17.50 GiB) + 10,016-Bit HDC + 12 Skills + All 489+ Hot Softwares</div></div>
+          <div><div class="card-title">Ask &amp; Inspect Model #1 · 16 / Commands · 13 @ Connectors</div><div class="card-sub">Qwen3-30B-A3B (17.50 GiB) + 29 SKILL.md Playbooks + All 495 Hot Softwares (#334 &amp; #335 Live)</div></div>
           <button class="mech-probe gold-cta" id="probe-hello-btn" style="padding:5px 11px;font-size:9.5px;">Test: "How are you?"</button>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;">
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">
+          <button type="button" class="gold-cta" id="dash-open-slash" style="padding:4px 8px;font-size:8.8px;">/ Commands (16)</button>
+          <button type="button" class="gold-cta" id="dash-open-at" style="padding:4px 8px;font-size:8.8px;">@ Connectors (13)</button>
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="SW-334" style="padding:4px 8px;font-size:8.8px;">@Robotics #334</button>
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="SW-335" style="padding:4px 8px;font-size:8.8px;">@EnterpriseApex #335</button>
           <button type="button" class="gold-cta brain-sku-probe" data-sku="HY-01" style="padding:4px 8px;font-size:8.8px;">Run $19 HY-01</button>
-          <button type="button" class="gold-cta brain-sku-probe" data-sku="#97" style="padding:4px 8px;font-size:8.8px;">Run $29 #97</button>
-          <button type="button" class="gold-cta brain-sku-probe" data-sku="#501-X" style="padding:4px 8px;font-size:8.8px;">Run $149 #501-X</button>
           <button type="button" class="gold-cta brain-sku-probe" data-sku="EVO-BUILDER-333" style="padding:4px 8px;font-size:8.8px;">Run $1,499 #333</button>
-          <button type="button" class="gold-cta brain-sku-probe" data-sku="SW-332" style="padding:4px 8px;font-size:8.8px;">Run $49,999 #332 8D</button>
         </div>
         <div class="console-split">
           <canvas id="neural-core-canvas"></canvas>
           <div class="chat-box">
             <div class="chat-log" id="chat-log"></div>
             <form class="chat-form" id="chat-form">
-              <input id="chat-input" class="chat-input" placeholder="Ask Model #1 anything (e.g., 'How are you?', inspect reasoning, or run a solver)..." autocomplete="off" />
+              <div id="dash-slash-popup" class="dash-popup" role="listbox"></div>
+              <div id="dash-at-popup" class="dash-popup" role="listbox"></div>
+              <input id="chat-input" class="chat-input" placeholder="Type / (/btw, /plan, /goal) or @ (@Robotics, @EnterpriseApex, @HotBus495) or ask Model #1..." autocomplete="off" />
               <button type="submit" class="gold-cta">Ask →</button>
             </form>
+            <div class="dash-orch-bar" id="dash-orchestrator-bar">
+              <span style="color:var(--gold-hi);font-weight:800;">PROFILE:</span>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <button type="button" class="dash-mode-pill active" data-profile="orchestrator_sovereign_high">● Orchestrator · Sovereign High</button>
+                <button type="button" class="dash-mode-pill" data-profile="autonomous_scheduled_builder">Autonomous Builder</button>
+                <button type="button" class="dash-mode-pill" data-profile="direct_fast">Direct Fast (/btw)</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -372,24 +404,84 @@
     openCheckout({ id: sku, name: `Software #333 EVOLUTION — ${sku} Perpetual Deed`, cents: usd, discountPct: 10n, regime: 'A' }, prv);
   }
 
-  // 4. Ask & Inspect Model #1 Live Chat & Intelligence Inspector + Separate 4-Dimension RPG HUD Route
+  let dashProfileId = 'orchestrator_sovereign_high';
+  const DASH_SLASH_16 = [
+    ['/btw', 'Non-blocking fast side-channel query'], ['/plan', 'Structured execution & verification checklist'],
+    ['/goal', 'Bounded 12-iteration execution loop'], ['/compact', 'Auto-compact context at 75% of 32,768'],
+    ['/schedule', 'Manage recurring research & build jobs'], ['/browser', 'Headless Playwright/Chromium DOM agent'],
+    ['/grill-me', '3-question spec interview'], ['/teamwork', '4-role Architect/Coder/3D/QA team'],
+    ['/learn', 'Record verified fix into SQLite + HDC'], ['/boost', 'Dual-model / 5-role critique mode'],
+    ['/mcp:engine:new_scene', 'Scaffold Three.js r187 Draco .glb scene'], ['/chrome-devtools', 'CDP 0-error & WebGL audit'],
+    ['/a11y-debugging', 'WCAG contrast & 4-width mobile audit'], ['/compose-preview', '390x844 / 1440x900 / 4K preview'],
+    ['/provadia-customizations', 'Blueprint lock & 29 SKILL.md inspector'], ['/five-doors-hub', '5 Native Device Doors verifier']
+  ];
+  const DASH_AT_13 = [
+    ['@Robotics', '#334 SUITE-OMNI-ROBOTICS-100 + MuJoCo 3D'], ['@EnterpriseApex', '#335 SUITE-CENTAUR-BILLION-100 + 1M OLAP'],
+    ['@HotBus495', 'Direct call into all 495 Hot SKUs'], ['@SoftwareFoundry', 'Engines #322 & #333 AST generator'],
+    ['@Swarm', 'Multi-worker RuFlo + 238 W15 Agents'], ['@Forge3D', 'Three.js / GLB / OPT-925 3D generator'],
+    ['@PriorArtIP', 'Clean-room MIT/Apache-2.0 IP verifier'], ['@SheetsOLAP', 'Sub-4ms OLAP & BigInt spreadsheet'],
+    ['@DeckStudio', 'Obsidian & 24k-Gold slide builder'], ['@MailVault', 'Zero-PII draft & notification queue'],
+    ['@EdgeInfra', 'Nginx, TLS, systemd & Bindwidth shield'], ['@PaymentLaw', 'Section 22 Two-Regime validator'],
+    ['@LiquidHealer', '<1.5s SHA-256 Merkle self-healer']
+  ];
+  const dSlashPop = document.getElementById('dash-slash-popup');
+  const dAtPop = document.getElementById('dash-at-popup');
+  const dChatIn = document.getElementById('chat-input');
+
+  function renderDashPop(el, items, q) {
+    const f = (q || '').toLowerCase();
+    const list = items.filter(([k, d]) => !f || k.toLowerCase().includes(f) || d.toLowerCase().includes(f));
+    el.innerHTML = list.map(([k, d]) => `<div class="dash-pop-row" data-tok="${k}"><code>${k}</code><span>${d}</span></div>`).join('');
+    el.querySelectorAll('.dash-pop-row').forEach(r => {
+      r.onclick = () => {
+        const tok = r.dataset.tok;
+        dChatIn.value = tok.startsWith('/') ? (tok + ' ') : ((dChatIn.value.replace(/@[a-z0-9_-]*$/i, '').trim() + ' ' + tok + ' ').trimStart());
+        dSlashPop.classList.remove('open'); dAtPop.classList.remove('open'); dChatIn.focus();
+      };
+    });
+    el.classList.toggle('open', list.length > 0);
+  }
+  dChatIn.addEventListener('input', () => {
+    const v = dChatIn.value;
+    if (v.startsWith('/') && !v.includes(' ')) { dAtPop.classList.remove('open'); renderDashPop(dSlashPop, DASH_SLASH_16, v); }
+    else if (/@[a-z0-9_-]*$/i.test(v)) { dSlashPop.classList.remove('open'); renderDashPop(dAtPop, DASH_AT_13, v.match(/@[a-z0-9_-]*$/i)[0]); }
+    else { dSlashPop.classList.remove('open'); dAtPop.classList.remove('open'); }
+  });
+  document.getElementById('dash-open-slash').onclick = () => {
+    dAtPop.classList.remove('open');
+    dSlashPop.classList.contains('open') ? dSlashPop.classList.remove('open') : renderDashPop(dSlashPop, DASH_SLASH_16, '');
+  };
+  document.getElementById('dash-open-at').onclick = () => {
+    dSlashPop.classList.remove('open');
+    dAtPop.classList.contains('open') ? dAtPop.classList.remove('open') : renderDashPop(dAtPop, DASH_AT_13, '');
+  };
+  document.querySelectorAll('#dash-orchestrator-bar .dash-mode-pill').forEach(b => {
+    b.onclick = () => {
+      dashProfileId = b.dataset.profile;
+      document.querySelectorAll('#dash-orchestrator-bar .dash-mode-pill').forEach(x => x.classList.toggle('active', x === b));
+      fetch('/api/v72/orchestrator/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profileId: dashProfileId }) }).catch(() => {});
+    };
+  });
+
+  // 4. Ask & Inspect Model #1 Live Chat + 16 Slash Commands + 13 @ Connectors
   async function askModel1(promptText) {
     if (!promptText.trim()) return;
+    dSlashPop.classList.remove('open'); dAtPop.classList.remove('open');
     const u = document.createElement('div'); u.className = 'msg-user'; u.textContent = promptText; chatLog.appendChild(u);
-    const a = document.createElement('div'); a.className = 'msg-ai'; a.textContent = 'Querying Model #1 (Qwen3-30B-A3B · 17.50 GiB GGUF on Hostinger KVM 8)...';
+    const a = document.createElement('div'); a.className = 'msg-ai'; a.textContent = `Querying Model #1 (${dashProfileId} · 17.50 GiB GGUF on Hostinger KVM 8)...`;
     chatLog.appendChild(a); chatLog.scrollTop = chatLog.scrollHeight;
     engine.targetGold = 1.85; badge.textContent = 'MODEL #1 THINKING · LIVE STREAM';
     const t0 = performance.now();
     try {
       const res = await fetch('/api/v72/model/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: promptText, inspectReasoning: true })
+        body: JSON.stringify({ prompt: promptText, profileId: dashProfileId, inspectReasoning: true })
       });
       const data = await res.json();
       const dt = Math.round(performance.now() - t0);
-      a.innerHTML = `<div>${data.reply || data.output}</div><div class="trace-meta">MODEL: ${data.model || 'Qwen3-30B-A3B-v72-Q4_K_M'} · ${data.tokPerSec || '25.1'} TOK/S · HDC ${data.hdcMs || '0.42'}ms · SOLVERS: ${data.solverStatus || 'VERIFIED'} · ${dt}ms</div>`;
+      a.innerHTML = `<div>${data.reply || data.output}</div><div class="trace-meta">MODEL: ${data.model || 'Qwen3-30B-A3B-v72-Q4_K_M'} · PROFILE: ${data.orchestratorProfile || dashProfileId} · ${data.tokPerSec || '25.1'} TOK/S · HDC ${data.hdcMs || '0.42'}ms · SOLVERS: ${data.solverStatus || 'VERIFIED'} · ${dt}ms</div>`;
     } catch (_) {
-      a.innerHTML = `<div>Model #1 UI Console ready — waiting for Hostinger /api/v72/model/chat mount onto provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf.</div>`;
+      a.innerHTML = `<div>Model #1 UI Console ready — waiting for Hostinger /api/v72/model/chat mount.</div>`;
     } finally {
       engine.targetGold = 0; badge.textContent = 'VERIFIED · STANDBY 0 RPM'; chatLog.scrollTop = chatLog.scrollHeight;
     }

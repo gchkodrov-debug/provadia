@@ -40,6 +40,8 @@ import * as Lane27 from '../lanes/lane27_legal_tax_500/index.mjs';
 import * as Lane28 from '../lanes/lane28_ai_factory_700/index.mjs';
 import * as Lane28Runtime from '../lanes/lane28_ai_factory_700/node_runtime.mjs';
 import * as Lane29 from '../lanes/lane29_spatial_audio_8d_500/index.mjs';
+import * as Lane30 from '../lanes/lane30_omni_robotics_100/index.mjs';
+import * as Lane31 from '../lanes/lane31_centaur_billion_100/index.mjs';
 import * as VisionDock from '../vision/index.mjs';
 import * as VoiceDock from '../voice/index.mjs';
 import * as RlvrDock from '../rlvr/index.mjs';
@@ -94,6 +96,8 @@ export class ProvadiaWholeOrganismMcpBus {
       ...Lane27.SUITES_REGISTRY,
       ...Lane28.SUITES_REGISTRY,
       ...Lane29.SUITES_REGISTRY,
+      ...Lane30.SUITES_REGISTRY,
+      ...Lane31.SUITES_REGISTRY,
     ];
     this.expansionMegaBundles = [
       Lane9.MEGA_BUNDLE,
@@ -117,6 +121,8 @@ export class ProvadiaWholeOrganismMcpBus {
       Lane27.MEGA_BUNDLE,
       Lane28.MEGA_BUNDLE,
       Lane29.MEGA_BUNDLE,
+      Lane30.MEGA_BUNDLE,
+      Lane31.MEGA_BUNDLE,
     ];
     this.expansionModules = [
       ...Lane9.MODULES_REGISTRY,
@@ -140,6 +146,8 @@ export class ProvadiaWholeOrganismMcpBus {
       ...Lane27.MODULES_REGISTRY,
       ...Lane28.MODULES_REGISTRY,
       ...Lane29.MODULES_REGISTRY,
+      ...Lane30.MODULES_REGISTRY,
+      ...Lane31.MODULES_REGISTRY,
     ];
 
     this.softwareMap = new Map(this.softwaresReg.softwares.map((s) => [s.softwareId, s]));
@@ -277,7 +285,7 @@ export class ProvadiaWholeOrganismMcpBus {
       core51Engines: Core51.CORE_51_ENGINES_REGISTRY.length,
       file298Tools: 35,
       hdcBits: Lane8.HDC_DIMENSIONS,
-      lanesMounted: 29,
+      lanesMounted: 31,
       staged10PartShowroomsTotal: 79 + this.expansionSuites.length,
       vaultVideoSkinsTotal: 247 + this.expansionSuites.length,
       megaBundlesMounted: this.expansionMegaBundles.map((b) => b.bundleCode),
@@ -395,6 +403,12 @@ export class ProvadiaWholeOrganismMcpBus {
     } else if (sid >= 328 && sid <= 332) {
       laneId = 29;
       raw = Lane29.executeLaneModule(mod.moduleId, input, callerSuiteId ?? sid);
+    } else if (sid === 334) {
+      laneId = 30;
+      raw = Lane30.executeLaneModule(mod.moduleId, input, callerSuiteId ?? sid);
+    } else if (sid === 335) {
+      laneId = 31;
+      raw = Lane31.executeLaneModule(mod.moduleId, input, callerSuiteId ?? sid);
     } else {
       throw new Error(`UNROUTED_MODULE: ${moduleId} (softwareId=${sid}, track=${mod.track})`);
     }
@@ -517,6 +531,14 @@ export class ProvadiaWholeOrganismMcpBus {
       const res = Lane29.executeSuite(sid, payload);
       return { ok: Boolean(res && res.ok === true), laneId: 29, softwareId: sid, code: sw.code, result: res };
     }
+    if (sid === 334) {
+      const res = Lane30.executeSuite(sid, payload);
+      return { ok: Boolean(res && res.ok === true), laneId: 30, softwareId: sid, code: sw.code, result: res };
+    }
+    if (sid === 335) {
+      const res = Lane31.executeSuite(sid, payload);
+      return { ok: Boolean(res && res.ok === true), laneId: 31, softwareId: sid, code: sw.code, result: res };
+    }
     const mods = this.modulesBySuite.get(sid) || [];
     const slot = Math.max(1, Math.min(mods.length, Number(payload.slot || 1)));
     const targetMod = mods[slot - 1];
@@ -604,6 +626,12 @@ export class ProvadiaWholeOrganismMcpBus {
     if ((num >= 328 && num <= 332) || raw.startsWith('SUITE-SPATIAL-AUDIO') || raw.startsWith('SA')) {
       return Lane29.quoteSuiteCheckout({ targetCodeOrSoftwareId, rail, sourceRealm, targetRealm });
     }
+    if (num === 334 || raw.startsWith('SUITE-OMNI-ROBOTICS') || raw.startsWith('OMNI-ROB')) {
+      return Lane30.quoteSuiteCheckout({ targetCodeOrSoftwareId, rail, sourceRealm, targetRealm });
+    }
+    if (num === 335 || raw.startsWith('SUITE-CENTAUR-BILLION') || raw.startsWith('CENT-BIL') || raw.startsWith('CENTAUR-') || raw === 'BUNDLE-CROWN-334-335') {
+      return Lane31.quoteSuiteCheckout({ targetCodeOrSoftwareId, rail, sourceRealm, targetRealm });
+    }
     throw new Error(`UNKNOWN_MEGA_CHECKOUT_TARGET: ${targetCodeOrSoftwareId}`);
   }
 
@@ -630,6 +658,8 @@ export class ProvadiaWholeOrganismMcpBus {
       ...Lane27.listMcpTools().map((t) => ({ ...t, laneId: 27 })),
       ...Lane28.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
       ...Lane29.listMcpTools().map((t) => ({ ...t, laneId: 29 })),
+      ...Lane30.listMcpTools().map((t) => ({ ...t, laneId: 30, softwareId: 334 })),
+      ...Lane31.listMcpTools().map((t) => ({ ...t, laneId: 31, softwareId: 335 })),
       ...ReaSoftwareMcp.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
       ...VideoUiWatcher.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
       ...SovereignScrapeGraph.listMcpTools().map((t) => ({ ...t, laneId: 28 })),
@@ -907,6 +937,8 @@ export class ProvadiaWholeOrganismMcpBus {
       27: Lane27,
       28: Lane28,
       29: Lane29,
+      30: Lane30,
+      31: Lane31,
     };
     if (!this._mcpToolIndex) {
       this._mcpToolIndex = new Map();
@@ -1030,6 +1062,8 @@ export {
   Lane28,
   Lane28Runtime,
   Lane29,
+  Lane30,
+  Lane31,
   VisionDock,
   VoiceDock,
   RlvrDock,

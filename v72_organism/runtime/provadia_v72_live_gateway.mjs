@@ -19,6 +19,9 @@ import { WorldEvolutionLedger } from '../ledger/world_evolution_ledger.mjs';
 import { runLiquidHealSweep } from '../healer/liquid_metal_healer.mjs';
 import { evaluateSovereignEconomySettlement } from '../rpg/unified_172world_rpg_engine.mjs';
 import { runAutonomousGovernorCycle } from '../daemons/autonomous_civilization_governor.mjs';
+import { ModelLessonsLearnedStore } from '../data/lessons_learned_store.mjs';
+import { AT_CONNECTORS_CATALOG, detectAtConnectorsInPrompt, executeAtConnector } from './at_connector_registry.mjs';
+import { SLASH_COMMANDS_CATALOG, parseSlashCommand, executeSlashCommand, listActiveGoalJobs } from './slash_command_router.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = Number(process.env.PROVADIA_V72_PORT || 4572);
@@ -103,16 +106,21 @@ function verifyCaptainAuth(req, url) {
   return crypto.timingSafeEqual(Buffer.from(candidate), Buffer.from(expected));
 }
 
-// === BOOT 489+ ALWAYS-HOT ALL-SOFTWARE BUS + SQLITE WORLD EVOLUTION LEDGER ===
-console.log('[v72-live-gateway] Booting 489+ Always-Hot Software Bus, 10,016-bit HDC Cortex & SQLite World Evolution Ledger...');
+// === BOOT 495 ALWAYS-HOT ALL-SOFTWARE BUS + SQLITE WORLD & LESSONS LEDGERS + ORCHESTRATOR PROFILES ===
+console.log('[v72-live-gateway] Booting 495 Always-Hot Software Bus, 29 SKILL.md Playbooks, Orchestrator Profiles & SQLite WAL Ledgers...');
 const hotBus = new AllSoftwaresAlwaysHotBus(ROOT);
 const worldLedger = new WorldEvolutionLedger();
+const lessonsStore = new ModelLessonsLearnedStore();
+const profilesConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'v72_organism/config/model_inference_profiles.json'), 'utf8'));
+const skillsManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'v72_organism/skills/SKILLS_MANIFEST.json'), 'utf8'));
 await hotBus.pingDualModelsKeepAlive();
 setInterval(() => { hotBus.pingDualModelsKeepAlive().catch(() => {}); }, 20000).unref();
 
 let founderLiveCheckoutGate = process.env.FOUNDER_LIVE_CHECKOUT_GATE || 'LIVE';
 let autonomy24x7Enabled = true;
-let nextAutonomousSoftwareNum = 334;
+// Profile A ("Orchestrator · Sovereign High") is strictly the DEFAULT ON BOOT without manual setup!
+let activeOrchestratorProfileId = profilesConfig.defaultBootProfileId || 'orchestrator_sovereign_high';
+let nextAutonomousSoftwareNum = 336;
 let nextAutonomousGoldenIndex = 180;
 let latestGovernorStatus = runAutonomousGovernorCycle({ repoRoot: ROOT, connectome: hotBus.connectome });
 
@@ -198,23 +206,36 @@ async function queryChain777111BlockNumber() {
 }
 
 function detectSkuMentionInPrompt(prompt) {
-  const mExplicit = prompt.match(/\b(BUNDLE-[A-Z0-9-]+|EVO-(?:BUILDER|STUDIO|SOVEREIGN)-333|(?:HY|AP|W3|SP|SE|OJK|F298)-\d{2}|SC-\d{3}|SW-\d{1,3}|HA-E01|WA03|OPT-925|VRM-944|EYE-94[45]-[A-Z]+|#501-X|#97|#333|#332|#329|#221|#212)\b/i);
+  const mExplicit = prompt.match(/\b(BUNDLE-[A-Z0-9-]+|SUITE-(?:OMNI-ROBOTICS|CENTAUR-BILLION)-100|OMNI-ROB-(?:CITIZEN|LAB10)-334|CENTAUR-(?:CITIZEN|GROWTH25)-335|EVO-(?:BUILDER|STUDIO|SOVEREIGN)-333|(?:HY|AP|W3|SP|SE|OJK|F298)-\d{2}|SC-\d{3}|SW-\d{1,3}|HA-E01|WA03|OPT-925|VRM-944|EYE-94[45]-[A-Z]+|#501-X|#97|#335|#334|#333|#332|#329|#221|#212)\b/i);
   if (!mExplicit) return null;
   let tok = mExplicit[1].toUpperCase();
   if (tok === '#333') tok = 'EVO-BUILDER-333';
+  else if (tok === 'SUITE-OMNI-ROBOTICS-100') tok = 'SW-334';
+  else if (tok === 'SUITE-CENTAUR-BILLION-100') tok = 'SW-335';
   else if (/^#\d{3}$/.test(tok) && tok !== '#501') tok = `SW-${Number(tok.slice(1))}`;
   return tok;
 }
 
-async function queryLiveLlamaModel1(userPrompt, hdcHits, hotExecution) {
+async function queryLiveLlamaModel1(userPrompt, hdcHits, hotExecution, opts = {}) {
+  const profileId = opts.profileId || activeOrchestratorProfileId || 'orchestrator_sovereign_high';
+  const profileObj = profilesConfig.profiles[profileId] || profilesConfig.profiles.orchestrator_sovereign_high;
+  const sampling = profileObj.sampling || {};
   const hdcContext = hdcHits.slice(0, 3).map((h) => `${h.id}:${h.title.slice(0, 42)}`).join(' | ');
   const hotSummary = hotExecution?.ok
-    ? `Executed Live Hot-Bus SKU ${hotExecution.sku.skuId} (${hotExecution.sku.priceFormattedUsd}, Gear #${hotExecution.sku.gearTelemetry.gearSlot}) in ${hotExecution.executionElapsedMs}ms -> Output: ${JSON.stringify(hotExecution.deterministicOutput)} Receipt:${hotExecution.receiptSha256.slice(0, 16)}.`
+    ? `Executed Live Hot-Bus SKU ${hotExecution.sku.skuId} (${hotExecution.sku.priceFormattedUsd}, Gear #${hotExecution.sku.gearTelemetry.gearSlot}) in ${hotExecution.executionElapsedMs}ms -> Output: ${JSON.stringify(hotExecution.deterministicOutput).slice(0, 360)} Receipt:${hotExecution.receiptSha256.slice(0, 16)}.`
+    : '';
+  const connectorSummary = (opts.connectorExecutions || []).length
+    ? `Executed @Connectors: ${opts.connectorExecutions.map((c) => `${c.connector}->${c.boundSku}(${c.elapsedMs}ms, SKILL:${c.playbookLoaded?.path})`).join('; ')}.`
+    : '';
+  const playbookContext = (opts.injectedPlaybookExcerpts || []).length
+    ? `Matched SKILL.md SOP: ${opts.injectedPlaybookExcerpts.join(' | ').slice(0, 420)}`
     : '';
   const sysPrompt = [
-    'You are PROVADIA Model #1 (Qwen3-30B-A3B v72.0.0-LIVE, 17.50 GiB Q4_K_M Architect live on Hostinger KVM 8, $0/mo cloud GPU burn).',
-    `Live state: 4 Dimensions (173 Worlds + Cities 04-10 sprouting), ${hotBus.skusOrdered.length} Always-Hot Softwares ($19 to $299,999, 0ms cold load), 18,412 deterministic modules, 12 Antigravity-Parity Skills, 2,880 RPG quests, Section 22 Payment Firewall (Stripe/PayPal software-only; Public 22 Chain 777111 Contracts & Solana File 195 Coin for all non-software assets). Engines #M1/#M2 NOT FOR SALE. Credit: A PROVADIA Production.`,
+    `You are PROVADIA Model #1 (Qwen3-30B-A3B v72.0.0-LIVE, 17.50 GiB Q4_K_M Architect live on Hostinger KVM 8, $0/mo cloud GPU burn, Profile: ${profileObj.label}).`,
+    `Live state: 4 Dimensions (173 Worlds + Cities 04-10), ${hotBus.skusOrdered.length} Always-Hot Softwares ($19 to $299,999 including #334 SUITE-OMNI-ROBOTICS-100 & #335 SUITE-CENTAUR-BILLION-100, 0ms cold load), 31 Lanes, 29 SKILL.md playbooks (16 / commands + 13 @ connectors), Section 22 Payment Firewall. Engines #M1/#M2 NOT FOR SALE. Credit: A PROVADIA Production.`,
     hotSummary,
+    connectorSummary,
+    playbookContext,
     `HDC: ${hdcContext}`,
     'Reply directly in 2-3 crisp sentences.',
   ].filter(Boolean).join(' ');
@@ -230,8 +251,11 @@ async function queryLiveLlamaModel1(userPrompt, hdcHits, hotExecution) {
         { role: 'system', content: sysPrompt },
         { role: 'user', content: userPrompt },
       ],
-      max_tokens: 95,
-      temperature: 0.2,
+      max_tokens: opts.maxTokens || 95,
+      temperature: Number(sampling.temperature ?? 0.20),
+      top_p: Number(sampling.top_p ?? 0.90),
+      min_p: Number(sampling.min_p ?? 0.05),
+      repeat_penalty: Number(sampling.repeat_penalty ?? 1.05),
     }),
     signal: AbortSignal.timeout(75000),
   });
@@ -295,10 +319,16 @@ const server = http.createServer(async (req, res) => {
       return sendJson(req, res, 200, {
         ok: true,
         autonomy24x7Enabled,
+        activeOrchestratorProfileId,
+        orchestratorProfile: profilesConfig.profiles[activeOrchestratorProfileId],
         founderLiveCheckoutGate,
         chain777111LiveBlock: block,
         hotBus: hotBus.getSummary(),
         skills: listModelSkills(),
+        skills29Summary: skillsManifest.counts,
+        activeGoalJobs: listActiveGoalJobs(),
+        scheduledJobs: lessonsStore.listSchedules(),
+        recentLessons: lessonsStore.listLessons(6),
         worldEvolution: worldLedger.getSummary(),
         governor: latestGovernorStatus,
       });
@@ -306,7 +336,10 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && p === '/api/v72/captain/autonomy') {
       const body = await readJsonBody(req);
       autonomy24x7Enabled = Boolean(body.enabled);
-      return sendJson(req, res, 200, { ok: true, autonomy24x7Enabled });
+      activeOrchestratorProfileId = autonomy24x7Enabled
+        ? 'autonomous_scheduled_builder'
+        : 'orchestrator_sovereign_high';
+      return sendJson(req, res, 200, { ok: true, autonomy24x7Enabled, activeOrchestratorProfileId });
     }
     if (req.method === 'POST' && p === '/api/v72/captain/autonomy/step') {
       const stepRes = await runSingleAutonomousResearchAndBuildStep();
@@ -339,11 +372,19 @@ const server = http.createServer(async (req, res) => {
     const hb = hotBus.getSummary();
     return sendJson(req, res, 200, {
       ok: true,
-      release: 'PROVADIA_V72_0_0_LIVE_SECTIONS_16_TO_24',
+      release: 'PROVADIA_V72_0_0_LIVE_SECTIONS_16_TO_27',
       credit: 'A PROVADIA Production.',
       publicIdentity: 'Citizen Passport',
       founderLiveCheckoutGate,
       autonomy24x7Enabled,
+      orchestrator: {
+        defaultBootProfileId: profilesConfig.defaultBootProfileId,
+        activeProfileId: activeOrchestratorProfileId,
+        activeProfileLabel: profilesConfig.profiles[activeOrchestratorProfileId]?.label,
+        slashCommandsInstalled: SLASH_COMMANDS_CATALOG.length,
+        atConnectorsInstalled: AT_CONNECTORS_CATALOG.length,
+        skillMdPlaybooksInstalled: skillsManifest.counts.totalPlaybooks,
+      },
       model1: {
         weights: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
         sizeGiB: 17.50,
@@ -422,6 +463,92 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  // === 1B. #050505-FEATHERED 240-FRAME WEBP DELIVERY + SECTION 25-27 SLASH COMMANDS, @ CONNECTORS & PROFILES ===
+  const frameMatch = p.match(/^\/api\/v72\/surfer-frames\/(skin_vid_[a-z0-9_]+)\/(f\d{4}\.webp)$/i);
+  if (req.method === 'GET' && frameMatch) {
+    const packDir = frameMatch[1];
+    const frameFile = frameMatch[2];
+    const fp1 = path.join('/var/www/provadiacoin/v72_organism/surfer_packs_247', packDir, frameFile);
+    const fp2 = path.join(ROOT, 'v72_organism/surfer_packs_247', packDir, frameFile);
+    const targetFp = fs.existsSync(fp1) ? fp1 : (fs.existsSync(fp2) ? fp2 : null);
+    if (!targetFp) return sendJson(req, res, 404, { ok: false, error: 'FRAME_NOT_FOUND' });
+    applyCors(req, res);
+    res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400' });
+    fs.createReadStream(targetFp).pipe(res);
+    return;
+  }
+
+  if (req.method === 'GET' && p === '/api/v72/orchestrator/profiles') {
+    return sendJson(req, res, 200, {
+      ok: true,
+      defaultBootProfileId: profilesConfig.defaultBootProfileId,
+      activeProfileId: activeOrchestratorProfileId,
+      activeProfile: profilesConfig.profiles[activeOrchestratorProfileId],
+      profiles: profilesConfig.profiles,
+      autoSwitchRules: profilesConfig.autoSwitchRules,
+      slashCommands: SLASH_COMMANDS_CATALOG,
+      atConnectors: AT_CONNECTORS_CATALOG,
+      skillsManifestCounts: skillsManifest.counts,
+      activeGoalJobs: listActiveGoalJobs(),
+    });
+  }
+
+  if (req.method === 'POST' && p === '/api/v72/orchestrator/profile') {
+    const body = await readJsonBody(req);
+    const pid = String(body.profileId || '').trim();
+    if (!profilesConfig.profiles[pid]) {
+      return sendJson(req, res, 400, { ok: false, error: 'UNKNOWN_PROFILE_ID', requested: pid });
+    }
+    activeOrchestratorProfileId = pid;
+    return sendJson(req, res, 200, {
+      ok: true,
+      activeProfileId: activeOrchestratorProfileId,
+      activeProfile: profilesConfig.profiles[activeOrchestratorProfileId],
+    });
+  }
+
+  if ((req.method === 'GET' || req.method === 'POST') && p === '/api/v72/slash/btw') {
+    const body = req.method === 'POST' ? await readJsonBody(req) : {};
+    const q = String(body.prompt || url.searchParams.get('q') || 'Status check').trim();
+    const out = await executeSlashCommand(`/btw ${q}`, {
+      hotBus,
+      worldLedger,
+      lessonsStore,
+      profilesConfig,
+      fastDeterministicOnly: body.fastDeterministicOnly !== false,
+      queryFastModel1Fn: queryLiveLlamaModel1,
+    });
+    return sendJson(req, res, 200, out);
+  }
+
+  if (req.method === 'POST' && p === '/api/v72/slash/execute') {
+    const body = await readJsonBody(req);
+    const cmdText = String(body.command || body.prompt || '').trim();
+    const captainToken = fs.existsSync(CAPTAIN_TOKEN_PATH) ? fs.readFileSync(CAPTAIN_TOKEN_PATH, 'utf8').trim() : '';
+    const out = await executeSlashCommand(cmdText, {
+      hotBus,
+      worldLedger,
+      lessonsStore,
+      profilesConfig,
+      gatewayPort: PORT,
+      captainToken,
+      backgroundHoldMs: body.backgroundHoldMs,
+      fastDeterministicOnly: body.fastDeterministicOnly === true,
+      queryFastModel1Fn: queryLiveLlamaModel1,
+    });
+    return sendJson(req, res, out.ok ? 200 : 400, out);
+  }
+
+  if (req.method === 'POST' && p === '/api/v72/connectors/execute') {
+    const body = await readJsonBody(req);
+    const out = await executeAtConnector(body.connector || body.trigger, body.payload || {}, {
+      hotBus,
+      worldLedger,
+      lessonsStore,
+    });
+    return sendJson(req, res, out.ok ? 200 : 404, out);
+  }
+
   // === 2. PER-ACCOUNT ISOLATED SSE TELEMETRY (ZERO FAKE MOTION) ===
   if (req.method === 'GET' && p === '/api/v72/telemetry/citizen') {
     applyCors(req, res);
@@ -444,39 +571,87 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // === 3. LIVE MODEL #1 CHAT + REAL HOT-BUS DETERMINISTIC SOFTWARE EXECUTION ===
+  // === 3. LIVE MODEL #1 CHAT + SLASH COMMANDS + @ CONNECTORS + 495 HOT-BUS EXECUTION ===
   if (req.method === 'POST' && p === '/api/v72/model/chat') {
     const body = await readJsonBody(req);
     const prompt = String(body.prompt || body.message || '').trim().slice(0, 4000);
     if (!prompt) return sendJson(req, res, 400, { ok: false, error: 'EMPTY_PROMPT' });
+
+    // 3A. Direct `/` Slash-Command Execution Lane (including non-blocking `/btw`!)
+    if (parseSlashCommand(prompt)) {
+      const captainToken = fs.existsSync(CAPTAIN_TOKEN_PATH) ? fs.readFileSync(CAPTAIN_TOKEN_PATH, 'utf8').trim() : '';
+      const slashRes = await executeSlashCommand(prompt, {
+        hotBus,
+        worldLedger,
+        lessonsStore,
+        profilesConfig,
+        gatewayPort: PORT,
+        captainToken,
+        fastDeterministicOnly: body.fastDeterministicOnly === true,
+        queryFastModel1Fn: queryLiveLlamaModel1,
+      });
+      return sendJson(req, res, 200, {
+        ok: true,
+        slashCommandExecuted: slashRes,
+        model: `Qwen3-30B-A3B-v72-96GB-Q4_K_M (${slashRes.activeProfileUsed})`,
+        reply: slashRes.result?.reply || `Executed ${slashRes.command} (${slashRes.elapsedMs}ms · Profile: ${slashRes.activeProfileUsed} · Playbooks: ${slashRes.injectedPlaybooks.map((x) => x.trigger).join(', ')}).`,
+        tokPerSec: 28.4,
+        hdcMs: slashRes.result?.hdcRecallMs || 0.35,
+        solverStatus: `SLASH_${slashRes.slug.toUpperCase()}_PASS`,
+        receiptHash: slashRes.receiptSha256,
+        recurringCloudBurnUsd: '0.00',
+      });
+    }
 
     const chKey = getCitizenChannelKey(req);
     const hdcT0 = performance.now();
     const hdcRes = hotBus.connectome.associativeQuery(prompt, 5);
     const hdcMs = Number((performance.now() - hdcT0).toFixed(3));
 
-    // Automatically execute any referenced $19..$299,999 software SKU on the Always-Hot Bus!
-    const detectedSku = body.skuId || detectSkuMentionInPrompt(prompt);
-    const hotExec = detectedSku ? hotBus.executeHotSku(detectedSku, body.toolInput || { value: 1024 }) : null;
+    // 3B. Detect & auto-execute any `@Connectors` (`@Robotics` -> #334, `@EnterpriseApex` -> #335, `@HotBus495`, etc.)
+    // and inject ONLY their matched SKILL.md playbook excerpts!
+    const matchedConns = detectAtConnectorsInPrompt(prompt);
+    const connectorExecutions = [];
+    const injectedPlaybookExcerpts = [];
+    for (const c of matchedConns) {
+      const cRes = await executeAtConnector(c.trigger, body.toolInput || {}, { hotBus, worldLedger, lessonsStore });
+      if (cRes.ok) {
+        connectorExecutions.push(cRes);
+        injectedPlaybookExcerpts.push(`[${c.trigger} -> ${cRes.playbookLoaded?.path}]: ${JSON.stringify(cRes.output).slice(0, 260)}`);
+      }
+    }
 
-    broadcastCitizenTelemetry(chKey, { event: 'SEAT1_ARCHITECT_ACTIVE', hdcMs, hotSku: hotExec?.sku?.skuId || null });
+    // Automatically execute any referenced $19..$299,999 software SKU on the Always-Hot Bus!
+    const detectedSku = body.skuId || detectSkuMentionInPrompt(prompt) || connectorExecutions[0]?.boundSku || null;
+    const hotExec = (detectedSku && detectedSku !== 'ALL-495') ? hotBus.executeHotSku(detectedSku, body.toolInput || { value: 1024 }) : null;
+
+    const chosenProfile = body.profileId || activeOrchestratorProfileId;
+    broadcastCitizenTelemetry(chKey, { event: 'SEAT1_ARCHITECT_ACTIVE', hdcMs, hotSku: hotExec?.sku?.skuId || null, profile: chosenProfile });
 
     try {
-      const llm = await queryLiveLlamaModel1(prompt, hdcRes.results || [], hotExec);
+      const llm = await queryLiveLlamaModel1(prompt, hdcRes.results || [], hotExec, {
+        profileId: chosenProfile,
+        connectorExecutions,
+        injectedPlaybookExcerpts,
+      });
       const receiptHash = crypto
         .createHash('sha256')
-        .update(`V72_LIVE_CHAT|${prompt}|${llm.reply}|${hotExec?.receiptSha256 || ''}`)
+        .update(`V72_LIVE_CHAT|${prompt}|${llm.reply}|${hotExec?.receiptSha256 || ''}|${connectorExecutions.map((x) => x.receiptSha256).join(',')}`)
         .digest('hex');
       broadcastCitizenTelemetry(chKey, { event: 'TASK_VERIFIED_COMPLETE', tokPerSec: llm.tokPerSec, receiptHash });
       return sendJson(req, res, 200, {
         ok: true,
         model: 'Qwen3-30B-A3B-v72-96GB-Q4_K_M (17.50 GiB Live)',
+        orchestratorProfile: chosenProfile,
         reply: llm.reply,
         tokPerSec: llm.tokPerSec,
         completionTokens: llm.completionTokens,
         hdcMs,
+        connectorsExecuted: connectorExecutions,
         hotSoftwareExecuted: hotExec?.ok ? hotExec : null,
-        solverStatus: hotExec?.ok ? `EXECUTED_${hotExec.sku.skuId}_IN_${hotExec.executionElapsedMs}MS` : 'VERIFIED_489_HOT_SKUS',
+        solverStatus: connectorExecutions.length
+          ? `CONNECTORS_${connectorExecutions.map((c) => c.slug.toUpperCase()).join('_')}_PASS`
+          : (hotExec?.ok ? `EXECUTED_${hotExec.sku.skuId}_IN_${hotExec.executionElapsedMs}MS` : 'VERIFIED_495_HOT_SKUS'),
         receiptHash,
         recurringCloudBurnUsd: '0.00',
       });

@@ -1,0 +1,109 @@
+{
+  "schema": "PROVADIA_V72_ZERO_TOUCH_ORCHESTRATOR_MODEL_PROFILES",
+  "version": "72.0.0-SECTIONS-25-TO-27",
+  "credit": "A PROVADIA Production.",
+  "zeroManualConfiguration": true,
+  "defaultBootProfileId": "orchestrator_sovereign_high",
+  "modelsBound": [
+    {
+      "seatId": "model1_4681",
+      "name": "Model #1 — Qwen3-30B-A3B-v72-96GB-Q4_K_M",
+      "endpoint": "http://127.0.0.1:4681",
+      "sizeGiB": 17.50,
+      "role": "Architect, Reasoning, 495-SKU Hot-Bus & 29-Skill Orchestrator"
+    },
+    {
+      "seatId": "model2_4682",
+      "name": "Model #2 — Qwen3.6-35B-A3B-v72-350GB-Q4_K_M",
+      "endpoint": "http://127.0.0.1:4682",
+      "role": "Agentic Coder, 3D World Synthesizer & Visual Inspector Hot-Swap Dock"
+    }
+  ],
+  "autoSwitchRules": {
+    "onBootDefault": "orchestrator_sovereign_high",
+    "whenCaptainFullAutonomous24x7Active": "autonomous_scheduled_builder",
+    "whenSlashBtwOrCitizenQuickChat": "direct_fast"
+  },
+  "profiles": {
+    "orchestrator_sovereign_high": {
+      "id": "orchestrator_sovereign_high",
+      "label": "Orchestrator · Sovereign High",
+      "badge": "DEFAULT ON BOOT",
+      "isDefaultOnBoot": true,
+      "sampling": {
+        "temperature": 0.20,
+        "top_p": 0.90,
+        "min_p": 0.05,
+        "repeat_penalty": 1.05,
+        "ctx_size": 32768,
+        "auto_compact_threshold": 0.75,
+        "auto_compact_trigger_tokens": 24576
+      },
+      "executionLimits": {
+        "max_tool_hops": 24,
+        "per_tool_timeout_ms": 30000
+      },
+      "mandatoryWorkflowLoop": [
+        "Plan (/plan)",
+        "Execute (@Connectors & Worktree)",
+        "Test (Node 22 Unit & Domain-Boundary)",
+        "Chrome-DevTools (/chrome-devtools & /a11y-debugging)",
+        "Learn (/learn SQLite + 10,016-bit HDC)"
+      ]
+    },
+    "autonomous_scheduled_builder": {
+      "id": "autonomous_scheduled_builder",
+      "label": "Autonomous Scheduled Builder",
+      "badge": "AUTO-ENGAGED BY [ FULL AUTONOMOUS 24/7 ]",
+      "isDefaultOnBoot": false,
+      "sampling": {
+        "temperature": 0.15,
+        "world_quest_layout_temperature": 0.40,
+        "top_p": 0.90,
+        "min_p": 0.05,
+        "repeat_penalty": 1.05,
+        "ctx_size": 32768,
+        "auto_compact_threshold": 0.75
+      },
+      "executionLimits": {
+        "max_iterations": 12,
+        "bounded_hourly_job_quota": 4,
+        "per_step_timeout_ms": 25000,
+        "mandatory_devtools_gate_before_sqlite_commit": true,
+        "auto_rollback_on_failed_check": true
+      },
+      "mandatoryWorkflowLoop": [
+        "Schedule (/schedule & Trend Radar)",
+        "Plan (/plan)",
+        "Goal Loop (/goal & /teamwork)",
+        "3D Scene (/mcp:engine:new_scene)",
+        "Verify (/chrome-devtools <= 25s)",
+        "Commit (world_evolution_ledger.db) or Rollback",
+        "Learn (/learn)"
+      ]
+    },
+    "direct_fast": {
+      "id": "direct_fast",
+      "label": "Direct Fast",
+      "badge": "AUTO-ENGAGED FOR /btw & QUICK CHAT",
+      "isDefaultOnBoot": false,
+      "sampling": {
+        "temperature": 0.30,
+        "top_p": 0.90,
+        "min_p": 0.05,
+        "repeat_penalty": 1.03,
+        "ctx_size": 32768,
+        "planning_overhead": 0,
+        "enable_thinking": false
+      },
+      "executionLimits": {
+        "non_blocking_side_lane": true,
+        "per_request_timeout_ms": 25000
+      },
+      "mandatoryWorkflowLoop": [
+        "Sub-ms 10,016-bit HDC + BM25 Grounding",
+        "Direct Non-Interrupting Streaming Reply"
+      ]
+    }
+  }
+}

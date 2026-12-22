@@ -26,6 +26,8 @@ export const PROTECTED_LIVE_ROUTES = [
   { src: 'captain/index.html', dst: 'captain/index.html', anchor: 'FULL AUTONOMOUS 24/7' },
   { src: 'softwares/index.html', dst: 'softwares/index.html', anchor: 'NOT FOR SALE' },
   { src: 'softwares/333_evolution_engine_os.html', dst: 'softwares/333_evolution_engine_os.html', anchor: 'SUITE-EVO-500' },
+  { src: 'softwares/suite_334.html', dst: 'softwares/suite_334.html', anchor: 'SUITE-OMNI-ROBOTICS-100' },
+  { src: 'softwares/suite_335.html', dst: 'softwares/suite_335.html', anchor: 'SUITE-CENTAUR-BILLION-100' },
   { src: 'engines/model1_architect_engine_os.html', dst: 'engines/model1_architect_engine_os.html', anchor: 'NOT FOR SALE' },
   { src: 'engines/model2_coder_vision_engine_os.html', dst: 'engines/model2_coder_vision_engine_os.html', anchor: 'NOT FOR SALE' },
   { src: 'worlds/index.html', dst: 'worlds/index.html', anchor: '2,880 UNIFIED RPG QUESTS' },
