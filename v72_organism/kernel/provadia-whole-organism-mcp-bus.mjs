@@ -54,6 +54,7 @@ import * as BindwidthSizer from '../tools/bindwidth_sizer/index.mjs';
 import * as BdoOutputCompressor from '../tools/bdo_output_compressor/index.mjs';
 import * as NomadOfflineArk from '../tools/nomad_offline_ark/index.mjs';
 import * as CubeSandboxProbe from '../tools/cubesandbox_probe/index.mjs';
+import * as PaperclipCouncil from '../tools/paperclip_council/index.mjs';
 import * as Core51 from '../lanes/core_51_engines/core_51_engines_registry_and_solvers.mjs';
 import * as Section11Dist from '../distribution/index.mjs';
 
@@ -639,6 +640,7 @@ export class ProvadiaWholeOrganismMcpBus {
       ...BdoOutputCompressor.listMcpTools().map((t) => ({ ...t, laneId: 28, softwareId: 323 })),
       ...NomadOfflineArk.listMcpTools().map((t) => ({ ...t, laneId: 3, softwareId: 298 })),
       ...CubeSandboxProbe.listMcpTools().map((t) => ({ ...t, laneId: 28, softwareId: 327 })),
+      ...PaperclipCouncil.listMcpTools().map((t) => ({ ...t, laneId: 28, softwareId: 323 })),
     ];
 
     const suiteTools = this.expansionSuites.map((sw) => ({
@@ -860,6 +862,9 @@ export class ProvadiaWholeOrganismMcpBus {
     if (name.startsWith('cubesandbox.')) {
       return CubeSandboxProbe.callMcpTool(name, { ...args, repoRoot: this.repoRoot });
     }
+    if (name.startsWith('paperclip.')) {
+      return PaperclipCouncil.callMcpTool(name, { ...args, repoRoot: this.repoRoot });
+    }
 
     if (this.sandboxToolRegistry.has(name)) {
       const sbTool = this.sandboxToolRegistry.get(name);
@@ -1039,6 +1044,7 @@ export {
   BdoOutputCompressor,
   NomadOfflineArk,
   CubeSandboxProbe,
+  PaperclipCouncil,
   Core51,
   Section11Dist,
 };

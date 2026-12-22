@@ -3,20 +3,20 @@
   "version": "72.0.0",
   "credit": "A PROVADIA Production.",
   "publicIdentityBadge": "Citizen Passport",
-  "snapshotSha256": "b1ebda9216725694273605ef6d71953a9b01ccea9beb1c48eb2eabea818a8433",
-  "merkleRootHex": "68388fc6ae16fd03531be6e3679ae3cb8a37e6c0ca6e504ae02724a361f5f8a4",
+  "snapshotSha256": "a62ab81c27cf53cf27041aa1be7f0cc29d79cc7254a447750d42c0c30ba954d4",
+  "merkleRootHex": "32cf8b78c2e57ac193fafc644a69c4b0c23d276e11bedfe85f0eef3fc0199ea1",
   "counts": {
     "mountedLanes": 29,
     "totalLanes": 29,
     "totalSoftwares": 332,
     "totalModules": 18376,
     "totalDeterministicModules": 18376,
-    "namedAndSuiteMcpTools": 367,
+    "namedAndSuiteMcpTools": 372,
     "callableModuleMcpTools": 18376,
-    "totalCallableMcpSurface": 18743,
+    "totalCallableMcpSurface": 18748,
     "stagedShowroomHtmlFiles": 191,
     "localGgufModels": 2,
-    "hdcEntityCount": 30357,
+    "hdcEntityCount": 30763,
     "sandboxGeneratedJobsCount": 1
   },
   "constitutionalLocks": {
@@ -208,7 +208,7 @@
     "blockers": [
       "/dev/kvm device absent inside current VPS guest (nested KVM passthrough disabled by outer hypervisor)"
     ],
-    "probeSha256": "376fe6eb5aa4379eed294fbc53ef34e6854c90be46b208ebf1329ffbd12de8d5",
+    "probeSha256": "73078ea74015d36618da786532db582dc4eddaad87e6df277209987b0369d035",
     "downloadedBytes": 0
   },
   "additiveUpgradeTools": {
@@ -222,24 +222,25 @@
     "bdoOutputCompressor": "v72_organism/tools/bdo_output_compressor/index.mjs",
     "nomadOfflineArk": "v72_organism/tools/nomad_offline_ark/index.mjs",
     "cubeSandboxProbe": "v72_organism/tools/cubesandbox_probe/index.mjs",
+    "paperclipCouncil": "v72_organism/tools/paperclip_council/index.mjs",
     "sovereignModelCandidatesJson": "v72_organism/catalog/sovereign_model_candidates.json"
   },
   "diskHeadroom": {
     "bsize": 4096,
     "totalBytes": "415381426176",
-    "freeBytes": "392138108928",
-    "availableBytes": "392121331712",
+    "freeBytes": "368908226560",
+    "availableBytes": "368891449344",
     "totalGib": 386.854,
-    "freeGib": 365.207,
-    "availableGib": 365.191
+    "freeGib": 343.573,
+    "availableGib": 343.557
   },
   "hdcStatus": {
     "hdcDimensions": 10016,
     "source": "JOURNAL_AND_ORGANISM_INDEX",
-    "entityCount": 30357,
-    "verifiedEpisodesCount": 11649,
-    "journalSha256": "88dac05132aeb03b25f1e56deb32c63276e8a63103d9d4d7d27a708fb948e4b1",
-    "merkleRootHex": "5b090ffff67c4187a56d4aa61a3e23980b174416aad702dff4c256e7b3916cf7"
+    "entityCount": 30763,
+    "verifiedEpisodesCount": 12055,
+    "journalSha256": "f7f9ca4016247c93daa567fa481be0b040fe4ce2238d12ddc98632284cbb8fc6",
+    "merkleRootHex": "ef96792dc72323a819566f26338f05cf29d9561f870fcf6b9d8f566d2db733f5"
   },
   "ggufModels": [
     {
@@ -9500,6 +9501,135 @@
       "description": "Sub-millisecond 10,016-bit continual-learning HDC cortex associative recall.",
       "inputSchema": {
         "type": "object"
+      }
+    },
+    {
+      "name": "paperclip.checkout_files",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 323,
+      "description": "Atomically check out file locks in crash-safe SQLite WAL (`file_locks.mjs`), blocking concurrent contention deterministically.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticketId": {
+            "type": "string"
+          },
+          "seatId": {
+            "type": "string"
+          },
+          "targetFiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "worktreeBranch": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticketId",
+          "seatId",
+          "targetFiles"
+        ]
+      }
+    },
+    {
+      "name": "paperclip.create_ticket",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 323,
+      "description": "Seat 1 (Qwen3-30B-A3B Architect/Auditor): Create a goal-ancestry Paperclip ticket spec in pure node:sqlite WAL (zero Postgres) under the Bindwidth 31 GiB RAM guard.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "instruction": {
+            "type": "string"
+          },
+          "parentGoalId": {
+            "type": "string"
+          },
+          "targetFiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "instruction"
+        ]
+      }
+    },
+    {
+      "name": "paperclip.get_audit_trail",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 323,
+      "description": "Retrieve and verify the RFC-6962 hash-chained SQLite WAL Paperclip audit trail & active Bindwidth RAM broker state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticketId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "paperclip.handoff_seat",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 323,
+      "description": "Atomically hand off a Paperclip ticket between Seat 1 (Qwen3-30B-A3B) and Seat 2 (Qwen3.6-35B-A3B), enforcing single-active-heavy-seat swap on 127.0.0.1:4680 (RSS <= 23.5 GiB).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticketId": {
+            "type": "string"
+          },
+          "fromSeatId": {
+            "type": "string"
+          },
+          "toSeatId": {
+            "type": "string"
+          },
+          "releaseLocksOnHandoff": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ticketId",
+          "toSeatId"
+        ]
+      }
+    },
+    {
+      "name": "paperclip.run_dual_model_cycle",
+      "kind": "NAMED_MCP_TOOL",
+      "laneId": 28,
+      "softwareId": 323,
+      "description": "Execute an end-to-end 2-seat Paperclip cycle (Seat 1 spec -> Seat 2 SQLite lock + isolated git worktree + node --test + BDO + video_ui_watcher -> Seat 1 final diff audit -> gated Approval Card).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "instruction": {
+            "type": "string"
+          },
+          "targetRelPath": {
+            "type": "string"
+          },
+          "verifyContentionBlocking": {
+            "type": "boolean"
+          }
+        }
       }
     },
     {

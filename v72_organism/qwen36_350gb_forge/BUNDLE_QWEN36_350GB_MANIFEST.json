@@ -1,0 +1,29 @@
+{
+  "schema": "PROVADIA_V72_QWEN36_350GB_BUNDLE_MANIFEST_V1",
+  "bundleFilename": "PROVADIA_v72_QWEN36_35B_A3B_WHOLE_UNIVERSE_350GB_BUNDLE.tar.gz",
+  "bundleRelPath": "v72_organism/qwen36_350gb_forge/PROVADIA_v72_QWEN36_35B_A3B_WHOLE_UNIVERSE_350GB_BUNDLE.tar.gz",
+  "createdAtUtc": "2026-12-22T05:25:32Z",
+  "bytes": 33076907,
+  "mib": 31.545,
+  "sha256": "f31e0fb0a3e4818ec7be1475cd27f2d95db52046f254044679862d1211ab66c9",
+  "sharedSyncDeskFolderId": "1kDCVhI1_Ar4Lxsk0IHLHlxKHVtGigKua",
+  "driveFileId": "1nkeyTaA4V2krhl-uXtv4Sd64GiUuQ0ug",
+  "driveViewUrl": "https://drive.google.com/file/d/1nkeyTaA4V2krhl-uXtv4Sd64GiUuQ0ug/view",
+  "remoteReadBackSha256Verified": true,
+  "filesPackaged": 252,
+  "targetModel": "Qwen/Qwen3.6-35B-A3B",
+  "license": "Apache-2.0",
+  "wholeUniverseTrajectories": 43931,
+  "stagesIncluded": [
+    "STAGE_A_WHOLE_UNIVERSE_SFT",
+    "STAGE_B_VERIFIED_SELF_PLAY",
+    "DISK_SAFE_GPU_Q4_K_M_GGUF_EXPORT"
+  ],
+  "stageCExcludedZeroWaste": true,
+  "minContainerDiskGiB": 300,
+  "targetRuntimeHours": "2.5 to 3.5 hours",
+  "all5ProductionBugFixesPreflightVerified": true,
+  "isolatedUnpackAndStageBSelfPlayVerified": true,
+  "oneCommandRunPodLaunch": "tar -xzf PROVADIA_v72_QWEN36_35B_A3B_WHOLE_UNIVERSE_350GB_BUNDLE.tar.gz && cd provadia_v72_qwen36_350gb_bundle && bash LAUNCH_QWEN36_350GB_ONE_COMMAND.sh",
+  "credit": "A PROVADIA Production."
+}

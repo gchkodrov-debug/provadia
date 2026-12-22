@@ -60,8 +60,13 @@ export function discoverAvailableBrainModels(repoRoot = DEFAULT_REPO_ROOT) {
   }
 
   const runpodDir = path.join(modelsDir, 'runpod_v72_qwen3_30b_a3b');
-  let runpodGgufPath = null;
-  if (fs.existsSync(runpodDir)) {
+  const directModel1Gguf = path.join(modelsDir, 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf');
+  const directModel2Qwen36Gguf = path.join(
+    modelsDir,
+    'provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf'
+  );
+  let runpodGgufPath = fs.existsSync(directModel1Gguf) ? directModel1Gguf : null;
+  if (!runpodGgufPath && fs.existsSync(runpodDir)) {
     const found = fs
       .readdirSync(runpodDir)
       .filter((f) => f.endsWith('.gguf'))
@@ -90,12 +95,37 @@ export function discoverAvailableBrainModels(repoRoot = DEFAULT_REPO_ROOT) {
   } else {
     catalog.push({
       presetId: 'qwen3-30b-a3b-runpod-v72',
-      role: 'BRAIN_1_PRIMARY_CODING_AND_ATLAS',
-      label: 'Qwen3-30B-A3B v72.0.0 (Awaiting RunPod valid_pink_swallow Import)',
+      role: 'PAPERCLIP_SEAT_1_ARCHITECT_AND_AUDITOR',
+      label: 'Seat 1 · Qwen3-30B-A3B v72.0.0 (Out-of-Core GGUF Merge / Architect & Final Diff Auditor)',
       license: 'Apache-2.0',
       availableOnDisk: false,
       priority: 1,
-      relativePath: 'models/runpod_v72_qwen3_30b_a3b/provadia-v72-qwen3-30b-a3b-moe-96gb-q4_k_m.gguf',
+      relativePath: 'models/provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
+    });
+  }
+
+  if (fs.existsSync(directModel2Qwen36Gguf)) {
+    const info2 = Lane28Runtime.inspectLocalGgufModelFile(directModel2Qwen36Gguf, null, {
+      repoRoot: root,
+    });
+    catalog.push({
+      presetId: 'qwen3.6-35b-a3b-agentic-coder',
+      role: 'PAPERCLIP_SEAT_2_AGENTIC_CODER_AND_VISION',
+      label: 'Seat 2 · Qwen3.6-35B-A3B Whole-Universe Agentic Coder & Vision GGUF',
+      license: 'Apache-2.0',
+      availableOnDisk: true,
+      priority: 1,
+      ...info2,
+    });
+  } else {
+    catalog.push({
+      presetId: 'qwen3.6-35b-a3b-agentic-coder',
+      role: 'PAPERCLIP_SEAT_2_AGENTIC_CODER_AND_VISION',
+      label: 'Seat 2 · Qwen3.6-35B-A3B Whole-Universe Agentic Coder (350GB RunPod Bundle Staged)',
+      license: 'Apache-2.0',
+      availableOnDisk: false,
+      priority: 2,
+      relativePath: 'models/provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf',
     });
   }
 
@@ -180,6 +210,14 @@ export function getActiveModelState(repoRoot = DEFAULT_REPO_ROOT, statePath = DE
   return {
     activePrimaryBrain: active,
     llamaCppEndpoint: saved?.llamaCppEndpoint || 'http://127.0.0.1:4680',
+    paperclipTwoSeatRamBroker: {
+      seat1ArchitectModel: 'Qwen3-30B-A3B',
+      seat2AgenticCoderModel: 'Qwen3.6-35B-A3B',
+      maxSimultaneousHeavyModels: 1,
+      maxAllowedHostRssGiB: 23.5,
+      sqliteWalCoordinator: 'v72_organism/tools/paperclip_council/index.mjs',
+      zeroPostgresBloat: true,
+    },
     visionAdapter: 'v72_organism/vision/index.mjs (Gemma-4-26B-A4B-MoE)',
     voiceAdapter: 'v72_organism/voice/index.mjs (Gemma-4-E4B-Audio)',
     availableModels: catalog,

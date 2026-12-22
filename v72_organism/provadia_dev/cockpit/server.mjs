@@ -33,6 +33,11 @@ import {
   ensureFounderAuthTokenFile,
   verifyFounderCockpitRequest,
 } from '../core/firewall_and_auth.mjs';
+import {
+  PaperclipCouncilTicketBus,
+  PAPERCLIP_SEAT_ROSTER,
+  runPaperclipDualModelCycle,
+} from '../../tools/paperclip_council/index.mjs';
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const COCKPIT_HTML_PATH = path.join(THIS_DIR, 'index.html');
@@ -270,6 +275,33 @@ export async function startFounderCockpitServer({
           const body = await readJsonBody(req);
           const resOut = switchActiveBrainModel(body.presetOrPath, { repoRoot: root });
           sendJson(res, 200, resOut);
+          return;
+        }
+
+        if (method === 'GET' && urlPath === '/api/paperclip-audit') {
+          const pcBus = new PaperclipCouncilTicketBus();
+          try {
+            const trail = pcBus.getVerifiedAuditTrail();
+            sendJson(res, 200, {
+              ok: true,
+              seats: PAPERCLIP_SEAT_ROSTER,
+              maxAllowedHostRssGiB: 23.5,
+              zeroPostgresBloat: true,
+              auditTrail: trail,
+            });
+          } finally {
+            pcBus.close();
+          }
+          return;
+        }
+
+        if (method === 'POST' && urlPath === '/api/paperclip-cycle') {
+          const body = await readJsonBody(req);
+          const cycleOut = await runPaperclipDualModelCycle({
+            ...body,
+            repoRoot: root,
+          });
+          sendJson(res, 200, cycleOut);
           return;
         }
 

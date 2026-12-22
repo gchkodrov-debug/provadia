@@ -1557,6 +1557,7 @@ export function getSelfAtlasHealthStrip(repoRoot = DEFAULT_REPO_ROOT) {
       candidatesCatalogPath: 'v72_organism/catalog/sovereign_model_candidates.json',
       zeroWeightDownloadsBytes: 0,
     },
+    paperclipCouncil: modelState.paperclipTwoSeatRamBroker,
     constitutionalLocks: PROVADIA_DEV_CONSTITUTIONAL_LOCKS,
   };
 }

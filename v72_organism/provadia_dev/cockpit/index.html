@@ -284,6 +284,18 @@
         </div>
         <div class="code-pane" id="cockpit-bw-output" style="max-height:145px;font-size:10.5px;">Pure-JS Bindwidth Sizer &amp; Juxhin 0 B Candidates (Granite 4.2 · Inkling · SKIP/WATCH Giants) ready.</div>
       </div>
+
+      <hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:14px 0;" />
+      <h2>Paperclip 2-Seat Council (SQLite WAL)</h2>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="font-family:ui-monospace,monospace;font-size:10.5px;color:#a5d8ff;line-height:1.4;">
+          Seat 1: <strong style="color:#f6dc84;">Qwen3-30B-A3B</strong> (Architect &amp; Diff Auditor)<br/>
+          Seat 2: <strong style="color:#00e5a0;">Qwen3.6-35B-A3B</strong> (Worktree Coder &amp; Vision)<br/>
+          Broker: Single Active Seat (127.0.0.1:4680 · RSS &lt;= 23.5 GiB · 0 Postgres)
+        </div>
+        <button class="btn cyan" id="btn-cockpit-paperclip-status">Inspect Paperclip SQLite Audit Trail</button>
+        <div class="code-pane" id="cockpit-paperclip-output" style="max-height:130px;font-size:10.5px;">Atomic SQLite WAL file locks + RFC-6962 2-seat handoff bus ready (autoDeployToLive: false).</div>
+      </div>
     </aside>
 
     <section style="display:flex;flex-direction:column;gap:18px;">
@@ -646,6 +658,21 @@
       document.getElementById('cockpit-bw-profile').addEventListener('change', evaluateCockpitBindwidthTab);
       document.getElementById('cockpit-bw-savelimit').addEventListener('change', evaluateCockpitBindwidthTab);
       evaluateCockpitBindwidthTab();
+
+      document.getElementById('btn-cockpit-paperclip-status').addEventListener('click', async () => {
+        const pcOut = document.getElementById('cockpit-paperclip-output');
+        try {
+          const data = await apiFetch('/api/paperclip-audit');
+          const tr = data.auditTrail;
+          pcOut.textContent =
+            'Chain Intact : ' + tr.chainIntegrityVerified + ' (' + tr.totalAuditEvents + ' events)\n' +
+            'Active Seat  : ' + (tr.activeBrokerState ? tr.activeBrokerState.active_seat_id + ' [' + tr.activeBrokerState.active_model_id + ']' : 'IDLE_STANDBY') + '\n' +
+            'RSS Ceiling  : <= ' + data.maxAllowedHostRssGiB + ' GiB (1 active model)\n' +
+            'RFC-6962 Root: ' + tr.rfc6962MerkleRootHex.slice(0, 20) + '…';
+        } catch (err) {
+          pcOut.textContent = 'Unlock cockpit with 0600 token to inspect Paperclip audit trail (' + err.message + ')';
+        }
+      });
 
       if (bearerToken) {
         refreshAtlasHealth().catch(() => {});

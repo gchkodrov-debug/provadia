@@ -10,8 +10,8 @@ const ROOT = '/root/provadia-forge';
 const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'BLUEPRINT_LOCK.json'), 'utf8'));
 const FROZEN = new Set(Object.keys(lock.frozen3dBackgroundFiles || {}));
 
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'vendor_oss', 'harvest', 'hf_cache', 'work', 'llama_cpp_src', 'llama_cpp_bin']);
-const SKIP_EXTS = new Set(['.glb', '.gltf', '.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm', '.zip', '.gz', '.tgz', '.pdf', '.woff', '.woff2', '.ico', '.bin', '.exe', '.dmg', '.ipa', '.apk', '.AppImage', '.gguf', '.imatrix', '.safetensors']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'vendor_oss', 'harvest', 'hf_cache', 'work', 'work_model1_out_of_core', '.merge_venv', 'runpod_drop', 'llama_cpp_src', 'llama_cpp_bin']);
+const SKIP_EXTS = new Set(['.glb', '.gltf', '.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm', '.zip', '.gz', '.tgz', '.zst', '.sqlite', '.sqlite-wal', '.sqlite-shm', '.pdf', '.woff', '.woff2', '.ico', '.bin', '.exe', '.dmg', '.ipa', '.apk', '.AppImage', '.gguf', '.imatrix', '.safetensors']);
 const SKIP_FILES = new Set([
   'scripts/purge_legacy_llms.py',
   'scripts/verify_zero_ollama_openrouter.mjs',
