@@ -82,7 +82,8 @@ export function discoverAvailableBrainModels(repoRoot = DEFAULT_REPO_ROOT) {
   const catalog = [];
 
   if (runpodGgufPath && fs.existsSync(runpodGgufPath)) {
-    const info = Lane28Runtime.inspectLocalGgufModelFile(runpodGgufPath, null, { repoRoot: root });
+    const mEntry1 = manifest?.forgedModels?.seat1_qwen3_30b_a3b_runpod_v72 || null;
+    const info = Lane28Runtime.inspectLocalGgufModelFile(runpodGgufPath, mEntry1, { repoRoot: root });
     catalog.push({
       presetId: 'qwen3-30b-a3b-runpod-v72',
       role: 'BRAIN_1_PRIMARY_CODING_AND_ATLAS',

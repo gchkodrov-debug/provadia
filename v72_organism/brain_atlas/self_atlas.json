@@ -3,8 +3,8 @@
   "version": "72.0.0",
   "credit": "A PROVADIA Production.",
   "publicIdentityBadge": "Citizen Passport",
-  "snapshotSha256": "a62ab81c27cf53cf27041aa1be7f0cc29d79cc7254a447750d42c0c30ba954d4",
-  "merkleRootHex": "32cf8b78c2e57ac193fafc644a69c4b0c23d276e11bedfe85f0eef3fc0199ea1",
+  "snapshotSha256": "f02d8cac71470f254f4a4aa07d35b7f142159102176239a4349c944bcbcf1ae9",
+  "merkleRootHex": "81a3d2634e1abba9fa74f38ff71aa3303eee2f586919bbc5cd2fcbd9230aff9e",
   "counts": {
     "mountedLanes": 29,
     "totalLanes": 29,
@@ -15,8 +15,8 @@
     "callableModuleMcpTools": 18376,
     "totalCallableMcpSurface": 18748,
     "stagedShowroomHtmlFiles": 191,
-    "localGgufModels": 2,
-    "hdcEntityCount": 30763,
+    "localGgufModels": 3,
+    "hdcEntityCount": 30821,
     "sandboxGeneratedJobsCount": 1
   },
   "constitutionalLocks": {
@@ -85,7 +85,7 @@
       "advisoryOnlyOutsideVmWall": true,
       "vmTerminalCommandExecutionAllowed": false,
       "localEndpoint": "http://127.0.0.1:4680",
-      "activeBrainPreset": "tier2-pro-moe-council",
+      "activeBrainPreset": "qwen3-30b-a3b-runpod-v72",
       "offlineFallbackEngine": "answerSolnikDrawerOffline (topic-specific deterministic)",
       "monthlyBurnUsd": "0.00"
     },
@@ -208,7 +208,7 @@
     "blockers": [
       "/dev/kvm device absent inside current VPS guest (nested KVM passthrough disabled by outer hypervisor)"
     ],
-    "probeSha256": "73078ea74015d36618da786532db582dc4eddaad87e6df277209987b0369d035",
+    "probeSha256": "75d0c3e79bf7b58ecd697d29e9f56b7eeb6bc00da41fd6cda4de395d38ebf939",
     "downloadedBytes": 0
   },
   "additiveUpgradeTools": {
@@ -228,19 +228,19 @@
   "diskHeadroom": {
     "bsize": 4096,
     "totalBytes": "415381426176",
-    "freeBytes": "368908226560",
-    "availableBytes": "368891449344",
+    "freeBytes": "349887385600",
+    "availableBytes": "349870608384",
     "totalGib": 386.854,
-    "freeGib": 343.573,
-    "availableGib": 343.557
+    "freeGib": 325.858,
+    "availableGib": 325.842
   },
   "hdcStatus": {
     "hdcDimensions": 10016,
     "source": "JOURNAL_AND_ORGANISM_INDEX",
-    "entityCount": 30763,
-    "verifiedEpisodesCount": 12055,
-    "journalSha256": "f7f9ca4016247c93daa567fa481be0b040fe4ce2238d12ddc98632284cbb8fc6",
-    "merkleRootHex": "ef96792dc72323a819566f26338f05cf29d9561f870fcf6b9d8f566d2db733f5"
+    "entityCount": 30821,
+    "verifiedEpisodesCount": 12113,
+    "journalSha256": "f100490a9c822aca97ffffa0c8e1cb7a32be0c3dc29022487f6a584fc2501194",
+    "merkleRootHex": "ae18d5f56a13e12cc3c01e8ae21761a05e056c78ca9e703aced3bd197894d5a1"
   },
   "ggufModels": [
     {
@@ -274,6 +274,22 @@
       "metadataKvCount": 39,
       "architecture": "qwen3moe",
       "mergeMethod": "4-Expert Qwen3Moe Sparse-MoE (SLERP-Coder + DARE-TIES-Math + TIES-Architect + Instruct, top-2 norm_topk_prob=true) + llama-imatrix Q4_K_M (q8_0 embeddings/head)"
+    },
+    {
+      "fileName": "provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf",
+      "relativePath": "models/provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf",
+      "bytes": 18787638656,
+      "gib": 17.4974,
+      "sha256": "dfc69eb93d0ee526b62f920a8ed8b12da79d3a88145a46fe874bd1d7a78a245b",
+      "header4kSha256": "4247113c1b4fcfec49805f9e544e270095f65505e9b4d5886c3f4cf5df277cee",
+      "sha256Source": "MANIFEST_SIZE_AND_HEADER_VERIFIED",
+      "validGgufHeader": true,
+      "magic": "GGUF",
+      "version": 3,
+      "tensorCount": 579,
+      "metadataKvCount": 39,
+      "architecture": "qwen3moe",
+      "mergeMethod": null
     }
   ],
   "sandboxGeneratedJobs": [
