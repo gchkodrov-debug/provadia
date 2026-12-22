@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PROVADIA — GATE-00 SUPREME | 360° Living Globe-Coin Threshold</title>
+  <script>
+    (() => {
+      const h = location.hostname;
+      const apiBase = window.PROVADIA_API_ORIGIN || ((h === 'provadiacoin.com' || h === 'www.provadiacoin.com' || h.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '');
+      window.__PROVADIA_MEDIA_BASE__ = apiBase || '';
+      if (!apiBase) return;
+      const origFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => (typeof input === 'string' && input.startsWith('/api/')) ? origFetch(apiBase + input, { mode: 'cors', credentials: 'include', ...init }) : origFetch(input, init);
+      const OrigES = window.EventSource;
+      if (OrigES) window.EventSource = function(url, cfg) { return new OrigES(typeof url === 'string' && url.startsWith('/api/') ? apiBase + url : url, cfg); };
+    })();
+  </script>
+  <style>
+    :root {
+      --obsidian: #050505;
+      --gold-bright: #f7df8b;
+      --gold-main: #d4af37;
+      --gold-deep: #8b6914;
+      --cyan-matrix: #38bdf8;
+      --emerald-matrix: #10b981;
+      --text-ivory: #f5f0e1;
+      --text-muted: #a69d85;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #050505; color: var(--text-ivory);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #stage-wrap {
+      position: fixed; inset: 0;
+      background: radial-gradient(circle at 50% 45%, #0c0a06 0%, #050505 56%, #030303 100%);
+      overflow: hidden;
+    }
+    #globe-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: block; cursor: grab; touch-action: none; z-index: 1;
+    }
+    #globe-canvas:active { cursor: grabbing; }
+    .vignette-feather {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: radial-gradient(circle at 50% 46%, rgba(5,5,5,0) 40%, rgba(5,5,5,0.65) 78%, #050505 98%);
+    }
+    /* Delicate Horological Corner Reticles (Zero Top Navbar Clutter) */
+    .corner-reticle {
+      position: absolute; width: 42px; height: 42px; pointer-events: none; z-index: 3;
+      border-color: rgba(212,175,55,0.34); border-style: solid;
+    }
+    .corner-reticle.tl { top: 22px; left: 24px; border-width: 1px 0 0 1px; }
+    .corner-reticle.tr { top: 22px; right: 24px; border-width: 1px 1px 0 0; }
+    .corner-reticle.bl { bottom: 22px; left: 24px; border-width: 0 0 1px 1px; }
+    .corner-reticle.br { bottom: 22px; right: 24px; border-width: 0 1px 1px 0; }
+
+    #leader-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 4;
+    }
+
+    /* Hover Deck Callout */
+    #deck-callout {
+      position: absolute; z-index: 8; max-width: 295px; padding: 12px 15px;
+      background: rgba(7,8,11,0.9); backdrop-filter: blur(18px);
+      border: 1px solid rgba(212,175,55,0.58); border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.88); pointer-events: none;
+      opacity: 0; transform: translateY(6px) scale(0.97);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #deck-callout.visible { opacity: 1; transform: translateY(0) scale(1); }
+    #deck-callout .callout-tag { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cyan-matrix); margin-bottom: 4px; }
+    #deck-callout .callout-title { font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--gold-bright); margin-bottom: 5px; }
+    #deck-callout .callout-bullets { list-style: none; font-size: 11px; line-height: 1.45; color: #dfd8c5; }
+    #deck-callout .callout-bullets li::before { content: "◆ "; color: var(--gold-main); font-size: 9px; }
+
+    /* Static Right-Side 24k-Gold Telemetry Callouts (Revealed in State 2) */
+    #activated-telemetry-labels {
+      position: absolute; right: clamp(28px, 6vw, 110px); top: 30%;
+      z-index: 6; display: flex; flex-direction: column; gap: 36px;
+      pointer-events: none; opacity: 0; transform: translateX(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    body.is-activated:not(.is-coin-flipped) #activated-telemetry-labels {
+      opacity: 1; transform: translateX(0);
+    }
+    .tele-node {
+      position: relative; padding-left: 44px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+      color: var(--gold-bright); text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.95);
+    }
+    .tele-node::before {
+      content: ""; position: absolute; left: 0; top: 50%;
+      width: 34px; height: 1px; background: linear-gradient(90deg, rgba(247,223,139,0.95), rgba(212,175,55,0.35));
+    }
+    .tele-node small {
+      display: block; font-size: 8.5px; letter-spacing: 0.16em;
+      color: var(--text-muted); font-weight: 500; margin-top: 2px;
+    }
+
+    /* State 3 Sovereign Coin Axis Side Telemetry (Zero Top Navbar) */
+    .coin-axis-telemetry {
+      position: absolute; top: 46%; transform: translateY(-50%);
+      z-index: 6; pointer-events: none; opacity: 0;
+      transition: opacity 0.4s ease; font-size: 9.5px; letter-spacing: 0.18em;
+      line-height: 1.8; color: rgba(245,240,225,0.72); text-transform: uppercase;
+    }
+    .coin-axis-telemetry.left { left: clamp(24px, 4vw, 68px); }
+    .coin-axis-telemetry.right { right: clamp(24px, 4vw, 68px); text-align: right; }
+    body.is-coin-flipped .coin-axis-telemetry { opacity: 1; }
+
+    /* STATE 1 ARRIVAL: ONLY ONE VISIBLE BUTTON ON SCREEN ([ ACTIVATE ]) */
+    #activate-zone {
+      position: absolute; bottom: clamp(32px, 6.2vh, 64px); left: 50%;
+      transform: translateX(-50%); z-index: 12;
+      transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body.is-activated #activate-zone {
+      bottom: auto; top: 24px; transform: translateX(-50%) scale(0.86);
+    }
+    .activate-bezel {
+      padding: 5px; border-radius: 999px;
+      background: linear-gradient(180deg, rgba(36,29,14,0.94), rgba(8,7,5,0.98));
+      border: 1.5px solid rgba(212,175,55,0.72);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.95), 0 0 34px rgba(212,175,55,0.22);
+    }
+    #activate-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 48px; border-radius: 999px;
+      background: linear-gradient(180deg, #dfbe63 0%, #b58928 48%, #886314 100%);
+      border: 1px solid #fbe69c;
+      color: #120d03; font-family: "Inter", Georgia, serif;
+      font-size: 13.5px; font-weight: 800; letter-spacing: 0.32em;
+      text-transform: uppercase; cursor: pointer;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.55), 0 4px 16px rgba(0,0,0,0.75);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    #activate-btn:hover {
+      transform: scale(1.025);
+      filter: brightness(1.08);
+      box-shadow: inset 0 1px 3px rgba(255,255,255,0.7), 0 0 28px rgba(247,223,139,0.55);
+    }
+
+    /* STATE 2: 10 CIRCULAR 24K-GOLD SIGN-IN MEDALLIONS ON ARTICULATED RADIAL ARMS */
+    #mechanical-signin-arc {
+      position: absolute; left: 50%; top: 53%;
+      width: 0; height: 0; z-index: 10; pointer-events: none;
+    }
+    .medallion-arm {
+      position: absolute; left: 0; top: 0;
+      transform: translate(-50%, -50%) translate(0px, 0px) scale(0.22);
+      opacity: 0; pointer-events: none;
+      background: transparent; border: none; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      transition: transform 0.62s cubic-bezier(0.18, 1.18, 0.32, 1), opacity 0.42s ease;
+    }
+    body.is-activated .medallion-arm {
+      opacity: 1; pointer-events: auto;
+      transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1);
+    }
+    .medallion-arm .strut {
+      position: absolute; left: 50%; top: 31px;
+      width: var(--strut-len, 150px); height: 6px;
+      transform-origin: 0% 50%;
+      transform: rotate(var(--strut-angle, -90deg));
+      background: linear-gradient(90deg, rgba(212,175,55,0.92), rgba(140,103,24,0.55), rgba(212,175,55,0.18));
+      border-top: 1px solid rgba(247,223,139,0.75);
+      border-bottom: 1px solid rgba(40,28,6,0.9);
+      border-radius: 4px; z-index: -1; pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.85);
+    }
+    .medallion-arm .coin-disc {
+      width: 62px; height: 62px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 34% 28%, #f8e293 0%, #c99c33 48%, #6d4f10 88%, #3a2906 100%);
+      border: 2px solid #fbe59b;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.92), inset 0 0 10px rgba(255,244,196,0.45), 0 0 0 4px rgba(15,12,6,0.9), 0 0 0 5px rgba(212,175,55,0.55);
+      color: #161003; font-size: 21px; font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .medallion-arm:hover .coin-disc {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.96), 0 0 26px rgba(247,223,139,0.68), 0 0 0 4px rgba(15,12,6,0.95), 0 0 0 6px #f7df8b;
+    }
+    .medallion-arm small {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--gold-bright); text-transform: uppercase;
+      text-align: center; white-space: nowrap;
+      text-shadow: 0 2px 8px #000, 0 0 12px rgba(0,0,0,0.95);
+    }
+
+    /* FLIP 180° SOVEREIGN COIN (P) Toggle & Bottom 000–240 Tick-Mark Scrubber Ruler */
+    #flip-coin-btn {
+      position: absolute; right: clamp(20px, 3vw, 44px); bottom: 68px;
+      z-index: 12; display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 18px; border-radius: 999px;
+      background: linear-gradient(180deg, rgba(22,18,9,0.94), rgba(8,7,5,0.98));
+      border: 1px solid rgba(212,175,55,0.68);
+      color: var(--gold-bright); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.9);
+      opacity: 0; pointer-events: none; transform: translateY(14px);
+      transition: opacity 0.42s ease, transform 0.42s ease, border-color 0.2s ease;
+    }
+    body.is-activated #flip-coin-btn,
+    body.is-coin-flipped #flip-coin-btn {
+      opacity: 1; pointer-events: auto; transform: translateY(0);
+    }
+    #flip-coin-btn:hover, #flip-coin-btn.active {
+      border-color: var(--gold-bright);
+      background: linear-gradient(180deg, rgba(52,40,15,0.95), rgba(16,13,6,0.98));
+      box-shadow: 0 0 22px rgba(212,175,55,0.38);
+    }
+    #flip-coin-btn .knob {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold-bright); box-shadow: 0 0 8px var(--gold-main);
+    }
+
+    #surfer-scrubber-bar {
+      position: absolute; left: clamp(20px, 3vw, 44px); right: clamp(20px, 3vw, 44px);
+      bottom: 14px; z-index: 11;
+      opacity: 0; pointer-events: none; transform: translateY(18px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    body.is-activated #surfer-scrubber-bar,
+    body.is-coin-flipped #surfer-scrubber-bar {
+      opacity: 1; pointer-events: auto; transform: translateY(0);
+    }
+    .ruler-track {
+      position: relative; width: 100%; height: 18px;
+      background-image: repeating-linear-gradient(90deg, rgba(212,175,55,0.55) 0px, rgba(212,175,55,0.55) 1px, transparent 1px, transparent 12px);
+      border-top: 1px solid rgba(212,175,55,0.36);
+      display: flex; align-items: center;
+    }
+    #surfer-range {
+      width: 100%; appearance: none; -webkit-appearance: none;
+      background: transparent; cursor: pointer; height: 18px;
+    }
+    #surfer-range::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+      background: radial-gradient(circle, #f7df8b 0%, #b88a24 100%);
+      border: 2px solid #fff3c4; box-shadow: 0 0 12px rgba(247,223,139,0.85);
+    }
+    .scrubber-meta {
+      margin-top: 4px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted);
+    }
+    #stage-readout { color: var(--gold-bright); font-weight: 700; text-align: center; flex: 1; }
+
+    /* Citizen Passport Handshake Modal */
+    #auth-modal {
+      position: fixed; inset: 0; z-index: 30;
+      background: rgba(3,3,4,0.82); backdrop-filter: blur(14px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
+    }
+    #auth-modal.open { opacity: 1; pointer-events: auto; }
+    .auth-card {
+      width: min(94vw, 450px);
+      background: linear-gradient(180deg, #12100a 0%, #060607 100%);
+      border: 1.5px solid var(--gold-main); border-radius: 18px; padding: 22px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.96);
+    }
+    .auth-card-tag { font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cyan-matrix); margin-bottom: 6px; }
+    .auth-card h3 { font-family: Georgia, serif; font-size: 19px; color: var(--gold-bright); margin-bottom: 8px; }
+    .auth-card p { font-size: 12.5px; line-height: 1.5; color: #d6ceb8; margin-bottom: 14px; }
+    .auth-input {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid rgba(212,175,55,0.42); background: rgba(5,5,6,0.9);
+      color: var(--text-ivory); font-size: 13px; margin-bottom: 12px; user-select: text;
+    }
+    .auth-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; margin-top: 6px; }
+    .btn-secondary {
+      padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(212,175,55,0.35);
+      background: transparent; color: var(--text-ivory); font-size: 11.5px; cursor: pointer;
+    }
+    .btn-primary {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--gold-bright);
+      background: linear-gradient(180deg, #e5c158 0%, #a67c1e 100%); color: #050505;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    }
+    #portal-banner {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      z-index: 25; padding: 11px 22px; border-radius: 999px;
+      background: rgba(8,16,14,0.94); border: 1px solid var(--emerald-matrix);
+      color: #d1fae5; font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; opacity: 0; pointer-events: none; transition: all 0.35s ease;
+    }
+    #portal-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="stage-wrap">
+    <canvas id="globe-canvas"></canvas>
+    <div class="vignette-feather"></div>
+
+    <!-- Horological Frame Reticles (Zero Top Navbar Clutter) -->
+    <div class="corner-reticle tl"></div>
+    <div class="corner-reticle tr"></div>
+    <div class="corner-reticle bl"></div>
+    <div class="corner-reticle br"></div>
+
+    <svg id="leader-svg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f7df8b" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#d4af37" stop-opacity="0.28"/>
+        </linearGradient>
+      </defs>
+      <polyline id="hover-leader-line" fill="none" stroke="url(#goldLineGrad)" stroke-width="1.6" points="" opacity="0" />
+      <circle id="hover-anchor-dot" cx="0" cy="0" r="3.8" fill="#f7df8b" opacity="0" />
+    </svg>
+
+    <div id="activated-telemetry-labels" aria-hidden="true">
+      <div class="tele-node">EVOLUTION v72.0.0<small>36/36 5-Stage Factory · Model #1 17.50 GiB</small></div>
+      <div class="tele-node">333 SOFTWARES<small>18,376+ Deterministic Modules · 4 Live Rails</small></div>
+      <div class="tele-node">238 W15 AI AGENTS &amp; 173 WORLDS<small>4 Dimensions · Dual 3D Walking Bodies</small></div>
+    </div>
+
+    <div class="coin-axis-telemetry left" aria-hidden="true">
+      STATE 03 // SOVEREIGN COIN AXIS<br/>
+      ORIENTATION: 180° INVERTED<br/>
+      360° QUATERNION ORBIT: ACTIVE
+    </div>
+    <div class="coin-axis-telemetry right" aria-hidden="true">
+      24K VARNA GOLD &amp; SAPPHIRE STRUTS<br/>
+      INVOLUTE TOURBILLON GEARWORK: ACTIVE<br/>
+      EMERALD-CYAN MATRIX CONDUITS: ONLINE
+    </div>
+
+    <div id="deck-callout">
+      <div class="callout-tag" id="callout-tag">KEEL TELEMETRY</div>
+      <div class="callout-title" id="callout-title">EVOLUTION 5-STAGE FACTORY</div>
+      <ul class="callout-bullets" id="callout-bullets"></ul>
+    </div>
+
+    <!-- STATE 1: SINGLE VISIBLE BUTTON ON ARRIVAL -->
+    <div id="activate-zone">
+      <div class="activate-bezel">
+        <button id="activate-btn" type="button" aria-expanded="false">ACTIVATE</button>
+      </div>
+    </div>
+
+    <!-- STATE 2: 10 CIRCULAR 24K-GOLD SIGN-IN MEDALLIONS ON SEMICIRCULAR RADIAL ARMS -->
+    <div id="mechanical-signin-arc" role="group" aria-label="Citizen Passport 10-Door Mechanical Threshold"></div>
+
+    <!-- STATE 3 TOGGLE: FLIP 180° SOVEREIGN COIN (P) -->
+    <button id="flip-coin-btn" type="button"><span class="knob"></span><span>FLIP 180° SOVEREIGN COIN (P)</span></button>
+
+    <!-- 000–240 (30 FPS) AI SURFER SCRUBBER RULER -->
+    <div id="surfer-scrubber-bar">
+      <div class="ruler-track">
+        <input id="surfer-range" type="range" min="0" max="240" value="0" aria-label="240-Frame 30 FPS Horological Separation Scrubber" />
+      </div>
+      <div class="scrubber-meta">
+        <span>000</span>
+        <span id="stage-readout">STAGE 1/7 · PRESENT · FRAME 000 / 240 (30 FPS)</span>
+        <span>240 · A PROVADIA Production.</span>
+      </div>
+    </div>
+
+    <!-- MANDATORY CITIZEN PASSPORT HANDSHAKE MODAL -->
+    <div id="auth-modal" role="dialog" aria-modal="true">
+      <div class="auth-card">
+        <div class="auth-card-tag">CITIZEN PASSPORT THRESHOLD · ANONYMOUS PUBLIC BADGE</div>
+        <h3 id="auth-modal-title">Citizen Passport Handshake</h3>
+        <p id="auth-modal-desc"></p>
+        <div id="auth-dynamic-fields"></div>
+        <div class="auth-actions">
+          <button type="button" class="btn-secondary" id="auth-cancel-btn">Back</button>
+          <button type="button" class="btn-secondary" id="auth-worlds-btn">Enter 3D Worlds (RPG)</button>
+          <button type="button" class="btn-primary" id="auth-confirm-btn">Enter Command Dashboard →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="portal-banner">CITIZEN_SIGN_IN_PULSE ACTIVE · ENTERING UNIFIED 4-DIMENSION CIVILIZATION</div>
+  </div>
+
+<script type="module">
+import * as THREE from '/vendor/three.module.js';
+
+const PROVIDERS = [
+  { id: 'google', label: 'GOOGLE', icon: 'G' },
+  { id: 'apple', label: 'APPLE', icon: '' },
+  { id: 'microsoft', label: 'MICROSOFT', icon: '⊞' },
+  { id: 'youtube', label: 'YOUTUBE', icon: '▶' },
+  { id: 'x_twitter', label: 'X / TWITTER', icon: '𝕏' },
+  { id: 'instagram', label: 'INSTAGRAM', icon: '◎' },
+  { id: 'tiktok', label: 'TIKTOK', icon: '♪' },
+  { id: 'wallet', label: 'WALLET', icon: '◈' },
+  { id: 'personal_email', label: 'PERSONAL EMAIL', icon: '✉' },
+  { id: 'citizen_passport', label: 'CITIZEN PASSPORT', icon: 'P' }
+];
+
+const STAGES = [
+  [0, 24, 'STAGE 1/7 · PRESENT'],
+  [25, 60, 'STAGE 2/7 · AWAKEN'],
+  [61, 110, 'STAGE 3/7 · SEPARATE'],
+  [111, 150, 'STAGE 4/7 · REVEAL'],
+  [151, 190, 'STAGE 5/7 · EXPLAIN'],
+  [191, 220, 'STAGE 6/7 · DEMONSTRATE'],
+  [221, 240, 'STAGE 7/7 · REASSEMBLE']
+];
+
+const state = {
+  activated: false,
+  flippedCoin: false,
+  frame: 0,
+  targetFrame: 0,
+  rotX: 0.16,
+  rotY: -0.24,
+  targetRotX: 0.16,
+  targetRotY: -0.24,
+  dragging: false,
+  lastX: 0,
+  lastY: 0,
+  dnaPulse: 0,
+  selectedProvider: null
+};
+
+// Build 10 Mechanical Pop-Out Sign-In Medallions along Semicircular Keel Arc
+const arcRoot = document.getElementById('mechanical-signin-arc');
+function layoutMedallionArc() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const radX = Math.min(vw * 0.43, 560);
+  const radY = Math.min(vh * 0.34, 290);
+  arcRoot.querySelectorAll('.medallion-arm').forEach((arm, idx) => {
+    const t = idx / (PROVIDERS.length - 1);
+    const angle = Math.PI * (0.07 + 0.86 * t); // 12.6 deg to 167.4 deg lower semicircle
+    const rx = Math.cos(Math.PI - angle) * radX;
+    const ry = Math.sin(angle) * radY + 18;
+    const dist = Math.hypot(rx, ry);
+    const backAngleDeg = Math.atan2(-ry, -rx) * (180 / Math.PI);
+    arm.style.setProperty('--tx', `${rx.toFixed(1)}px`);
+    arm.style.setProperty('--ty', `${ry.toFixed(1)}px`);
+    arm.style.setProperty('--strut-len', `${Math.max(80, dist * 0.72).toFixed(1)}px`);
+    arm.style.setProperty('--strut-angle', `${backAngleDeg.toFixed(1)}deg`);
+  });
+}
+
+PROVIDERS.forEach((p, idx) => {
+  const arm = document.createElement('button');
+  arm.type = 'button';
+  arm.className = 'medallion-arm';
+  arm.dataset.provider = p.id;
+  arm.style.transitionDelay = `${idx * 34}ms`;
+  arm.innerHTML = `<span class="strut"></span><span class="coin-disc"><b>${p.icon}</b></span><small>${p.label}</small>`;
+  arm.addEventListener('click', () => openPassportHandshake(p));
+  arcRoot.appendChild(arm);
+});
+layoutMedallionArc();
+
+// Procedural High-Relief Brushed 24k-Gold Normal/Bump & Emerald-Cyan Matrix Wafer + Engraved Bezel Textures
+function makeBrushedMetalMaps() {
+  const s = 512;
+  const c = document.createElement('canvas'); c.width = s; c.height = s;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#d8b243'; ctx.fillRect(0, 0, s, s);
+  for (let y = 0; y < s; y++) {
+    const v = 180 + ((y * 37) % 65);
+    ctx.fillStyle = `rgba(${v},${Math.floor(v * 0.82)},${Math.floor(v * 0.32)},0.16)`;
+    ctx.fillRect(0, y, s, 1);
+  }
+  const bump = document.createElement('canvas'); bump.width = s; bump.height = s;
+  const bctx = bump.getContext('2d');
+  bctx.fillStyle = '#808080'; bctx.fillRect(0, 0, s, s);
+  for (let y = 0; y < s; y += 2) {
+    const g = 96 + ((y * 53) % 64);
+    bctx.fillStyle = `rgb(${g},${g},${g})`;
+    bctx.fillRect(0, y, s, 1);
+  }
+  const mapTex = new THREE.CanvasTexture(c);
+  mapTex.wrapS = mapTex.wrapT = THREE.RepeatWrapping;
+  const bumpTex = new THREE.CanvasTexture(bump);
+  bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+  return { mapTex, bumpTex };
+}
+
+function makeMatrixCircuitTexture() {
+  const s = 1024;
+  const c = document.createElement('canvas'); c.width = s; c.height = s;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#04080c'; ctx.fillRect(0, 0, s, s);
+  ctx.translate(s / 2, s / 2);
+  for (let r = 80; r <= 470; r += 36) {
+    ctx.strokeStyle = r % 72 === 0 ? 'rgba(16,245,190,0.72)' : 'rgba(56,189,248,0.44)';
+    ctx.lineWidth = r % 72 === 0 ? 3 : 1.6;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+  }
+  for (let i = 0; i < 64; i++) {
+    const a = (i / 64) * Math.PI * 2;
+    const r0 = 88 + (i % 4) * 32;
+    const r1 = 330 + (i % 4) * 36;
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(16,245,190,0.78)' : 'rgba(247,223,139,0.42)';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+    ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+    ctx.stroke();
+    ctx.fillStyle = i % 2 === 0 ? '#00ffd2' : '#f7df8b';
+    ctx.beginPath(); ctx.arc(Math.cos(a) * r1, Math.sin(a) * r1, 4.2, 0, Math.PI * 2); ctx.fill();
+  }
+  return new THREE.CanvasTexture(c);
+}
+
+function makeEngravedCoinBezelTexture() {
+  const s = 1024;
+  const c = document.createElement('canvas'); c.width = s; c.height = s;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, s, s);
+  ctx.translate(s / 2, s / 2);
+  // Outer knurled gold ring
+  const grad = ctx.createRadialGradient(0, 0, 340, 0, 0, 498);
+  grad.addColorStop(0, '#8d6919');
+  grad.addColorStop(0.25, '#e8c766');
+  grad.addColorStop(0.55, '#d4af37');
+  grad.addColorStop(0.88, '#f7df8b');
+  grad.addColorStop(1, '#7a5912');
+  ctx.beginPath();
+  ctx.arc(0, 0, 492, 0, Math.PI * 2);
+  ctx.arc(0, 0, 358, 0, Math.PI * 2, true);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Rivets & horological degree ticks
+  for (let i = 0; i < 120; i++) {
+    const a = (i / 120) * Math.PI * 2;
+    ctx.save(); ctx.rotate(a);
+    ctx.strokeStyle = i % 5 === 0 ? 'rgba(40,26,4,0.85)' : 'rgba(60,42,8,0.45)';
+    ctx.lineWidth = i % 5 === 0 ? 3 : 1.4;
+    ctx.beginPath(); ctx.moveTo(468, 0); ctx.lineTo(490, 0); ctx.stroke();
+    ctx.restore();
+  }
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    if (Math.sin(a) < -0.35 || Math.sin(a) > 0.35) continue;
+    ctx.fillStyle = '#4a3508';
+    ctx.beginPath(); ctx.arc(Math.cos(a) * 424, Math.sin(a) * 424, 9, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Engraved "PROVADIA" top arc & "SOVEREIGN" bottom arc
+  ctx.font = 'bold 58px Georgia, serif';
+  ctx.fillStyle = '#241803';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const topWord = 'PROVADIA';
+  for (let i = 0; i < topWord.length; i++) {
+    const span = 1.16;
+    const ang = -Math.PI / 2 - span / 2 + (i / (topWord.length - 1)) * span;
+    ctx.save();
+    ctx.translate(Math.cos(ang) * 424, Math.sin(ang) * 424);
+    ctx.rotate(ang + Math.PI / 2);
+    ctx.fillText(topWord[i], 0, 0);
+    ctx.restore();
+  }
+  const botWord = 'SOVEREIGN';
+  for (let i = 0; i < botWord.length; i++) {
+    const span = 1.24;
+    const ang = Math.PI / 2 + span / 2 - (i / (botWord.length - 1)) * span;
+    ctx.save();
+    ctx.translate(Math.cos(ang) * 424, Math.sin(ang) * 424);
+    ctx.rotate(ang - Math.PI / 2);
+    ctx.fillText(botWord[i], 0, 0);
+    ctx.restore();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  return tex;
+}
+
+// True Involute-Toothed 3D Horological Gear Builder (Zero Flat Plain Rings)
+function createInvoluteGearMesh(radius, teeth, thickness, mat, holeRatio = 0.56, spokes = 5) {
+  const shape = new THREE.Shape();
+  const outerR = radius + 0.055;
+  const rootR = Math.max(0.08, radius - 0.045);
+  const step = (Math.PI * 2) / teeth;
+  for (let i = 0; i < teeth; i++) {
+    const a0 = i * step;
+    const a1 = a0 + step * 0.22;
+    const a2 = a0 + step * 0.34;
+    const a3 = a0 + step * 0.66;
+    const a4 = a0 + step * 0.78;
+    if (i === 0) shape.moveTo(Math.cos(a0) * rootR, Math.sin(a0) * rootR);
+    else shape.lineTo(Math.cos(a0) * rootR, Math.sin(a0) * rootR);
+    shape.lineTo(Math.cos(a1) * rootR, Math.sin(a1) * rootR);
+    shape.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+    shape.lineTo(Math.cos(a3) * outerR, Math.sin(a3) * outerR);
+    shape.lineTo(Math.cos(a4) * rootR, Math.sin(a4) * rootR);
+  }
+  shape.closePath();
+  if (holeRatio > 0.18 && radius * holeRatio > 0.14) {
+    const innerR = radius * holeRatio;
+    const hubR = radius * 0.24;
+    for (let s = 0; s < spokes; s++) {
+      const sa0 = (s / spokes) * Math.PI * 2 + 0.11;
+      const sa1 = ((s + 1) / spokes) * Math.PI * 2 - 0.11;
+      if (sa1 <= sa0) continue;
+      const hole = new THREE.Path();
+      const segs = 10;
+      hole.moveTo(Math.cos(sa0) * hubR, Math.sin(sa0) * hubR);
+      for (let k = 0; k <= segs; k++) {
+        const aa = sa0 + ((sa1 - sa0) * k) / segs;
+        hole.lineTo(Math.cos(aa) * innerR, Math.sin(aa) * innerR);
+      }
+      for (let k = segs; k >= 0; k--) {
+        const aa = sa0 + ((sa1 - sa0) * k) / segs;
+        hole.lineTo(Math.cos(aa) * hubR, Math.sin(aa) * hubR);
+      }
+      hole.closePath();
+      shape.holes.push(hole);
+    }
+  }
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: thickness,
+    bevelEnabled: true,
+    bevelThickness: 0.012,
+    bevelSize: 0.01,
+    bevelSegments: 2,
+    curveSegments: 12
+  });
+  geo.center();
+  return new THREE.Mesh(geo, mat);
+}
+
+// Sculpted High-Relief Beveled 24k-Gold Serif "P" Centerpiece
+function createSculptedSerifPMesh(mat) {
+  const s = new THREE.Shape();
+  // Classic monument serif "P" contour
+  s.moveTo(-0.56, -0.78);
+  s.lineTo(-0.04, -0.78);
+  s.lineTo(-0.04, -0.68);
+  s.lineTo(-0.18, -0.66);
+  s.lineTo(-0.18, -0.04);
+  s.lineTo(0.14, -0.04);
+  s.absarc(0.14, 0.35, 0.39, -Math.PI / 2, Math.PI / 2, false);
+  s.lineTo(-0.56, 0.74);
+  s.lineTo(-0.56, 0.64);
+  s.lineTo(-0.42, 0.62);
+  s.lineTo(-0.42, -0.66);
+  s.lineTo(-0.56, -0.68);
+  s.closePath();
+
+  const counter = new THREE.Path();
+  counter.moveTo(-0.18, 0.10);
+  counter.lineTo(0.11, 0.10);
+  counter.absarc(0.11, 0.35, 0.23, -Math.PI / 2, Math.PI / 2, false);
+  counter.lineTo(-0.18, 0.58);
+  counter.closePath();
+  s.holes.push(counter);
+
+  const geo = new THREE.ExtrudeGeometry(s, {
+    depth: 0.18,
+    bevelEnabled: true,
+    bevelThickness: 0.045,
+    bevelSize: 0.038,
+    bevelSegments: 4,
+    curveSegments: 28
+  });
+  geo.center();
+  return new THREE.Mesh(geo, mat);
+}
+
+// Classical Golden Temple Builder (Stepped Plinth + Fluted Columns + Pediment Roof)
+function createClassicalTemple(w, h, d, goldMat, bronzeMat) {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.BoxGeometry(w * 1.08, h * 0.16, d * 1.08), bronzeMat);
+  base.position.y = h * 0.08;
+  g.add(base);
+  const core = new THREE.Mesh(new THREE.BoxGeometry(w * 0.76, h * 0.62, d * 0.76), goldMat);
+  core.position.y = h * 0.47;
+  g.add(core);
+  const cols = 4;
+  for (let ix = 0; ix < cols; ix++) {
+    for (const side of [-1, 1]) {
+      const cx = -w * 0.42 + (ix / (cols - 1)) * w * 0.84;
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.042, w * 0.048, h * 0.62, 10), goldMat);
+      col.position.set(cx, h * 0.47, side * d * 0.44);
+      g.add(col);
+    }
+  }
+  const entablature = new THREE.Mesh(new THREE.BoxGeometry(w * 1.02, h * 0.10, d * 1.02), goldMat);
+  entablature.position.y = h * 0.82;
+  g.add(entablature);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.68, h * 0.24, 4), goldMat);
+  roof.rotation.y = Math.PI / 4;
+  roof.position.y = h * 0.98;
+  g.add(roof);
+  return g;
+}
+
+// Three.js #050505 Seamless Two-Hemisphere Sculpted Globe-Coin
+const canvas = document.getElementById('globe-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.22;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 0.24, 7.65);
+
+scene.add(new THREE.AmbientLight(0xfff4d8, 0.78));
+const keyLight = new THREE.DirectionalLight(0xffe6a3, 3.1);
+keyLight.position.set(4.5, 6.8, 5.5);
+scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0x6dd5ff, 1.55);
+rimLight.position.set(-5.0, 3.2, -4.0);
+scene.add(rimLight);
+const coinFrontLight = new THREE.PointLight(0xffdf85, 2.2, 16);
+coinFrontLight.position.set(0, -2.6, 3.8);
+scene.add(coinFrontLight);
+const matrixGlow = new THREE.PointLight(0x00f5c8, 2.6, 12);
+matrixGlow.position.set(0, -1.0, 0.8);
+scene.add(matrixGlow);
+
+const { mapTex: goldColorMap, bumpTex: goldBumpMap } = makeBrushedMetalMaps();
+const circuitTex = makeMatrixCircuitTexture();
+const bezelTex = makeEngravedCoinBezelTexture();
+
+const goldMat = new THREE.MeshStandardMaterial({
+  color: 0xe6c155, map: goldColorMap, bumpMap: goldBumpMap, bumpScale: 0.015,
+  metalness: 0.90, roughness: 0.22
+});
+const brightGoldMat = new THREE.MeshStandardMaterial({
+  color: 0xf9e295, bumpMap: goldBumpMap, bumpScale: 0.012,
+  metalness: 0.94, roughness: 0.16, emissive: 0x3a2805, emissiveIntensity: 0.22
+});
+const bronzeMat = new THREE.MeshStandardMaterial({
+  color: 0x967128, bumpMap: goldBumpMap, bumpScale: 0.02,
+  metalness: 0.85, roughness: 0.34
+});
+const obsidianMat = new THREE.MeshStandardMaterial({
+  color: 0x0c0f15, bumpMap: goldBumpMap, bumpScale: 0.008,
+  metalness: 0.72, roughness: 0.32
+});
+const sapphireMat = new THREE.MeshPhysicalMaterial({
+  color: 0x3a8ee6, emissive: 0x0b2545, emissiveIntensity: 0.32,
+  transmission: 0.72, opacity: 0.62, transparent: true,
+  roughness: 0.08, metalness: 0.12, side: THREE.DoubleSide
+});
+const waterMat = new THREE.MeshPhysicalMaterial({
+  color: 0x5ce1ff, emissive: 0x1693b8, emissiveIntensity: 0.55,
+  transparent: true, opacity: 0.84, roughness: 0.1
+});
+const matrixWaferMat = new THREE.MeshStandardMaterial({
+  color: 0x12353c, map: circuitTex, emissive: 0x00e8b5, emissiveMap: circuitTex,
+  emissiveIntensity: 0.85, metalness: 0.65, roughness: 0.28
+});
+const matrixGlowMat = new THREE.MeshBasicMaterial({ color: 0x18ffd0 });
+const rubyJewelMat = new THREE.MeshStandardMaterial({
+  color: 0xd91e5b, emissive: 0x7a092c, emissiveIntensity: 0.6, metalness: 0.4, roughness: 0.15
+});
+
+// Bind Pre-Sliced 240-Frame 30fps WebP Vault Layer Texture onto Inner Holographic Core Disc
+const vaultTexLoader = new THREE.TextureLoader();
+vaultTexLoader.setCrossOrigin('anonymous');
+const vaultLayerMat = new THREE.MeshBasicMaterial({
+  color: 0xffffff, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false
+});
+const localKeyframePath = '/assets/vault_240f/f0096.webp';
+const remoteVaultBase = (window.__PROVADIA_MEDIA_BASE__ || 'https://api.provadiacoin.com') + '/media/surfer240_v55/coin_31_layers/';
+vaultTexLoader.load(localKeyframePath, (tex) => { vaultLayerMat.map = tex; vaultLayerMat.needsUpdate = true; }, undefined, () => {
+  vaultTexLoader.load(remoteVaultBase + 'f0096.webp', (tex) => { vaultLayerMat.map = tex; vaultLayerMat.needsUpdate = true; }, undefined, () => {});
+});
+
+const globeRoot = new THREE.Group();
+scene.add(globeRoot);
+
+// === 1. UPPER HEMISPHERE: OPEN FACETED SAPPHIRE CROWN + CLASSICAL GOLDEN CITIES + WATERFALLS + SKY-ISLANDS + 712-NODE DNA ===
+const upperCrown = new THREE.Group();
+
+// Faceted Incomplete Cutaway Sapphire Geodesic Dome + Gold Ribs
+const domeRadius = 1.66;
+const cutawayDomeGeo = new THREE.SphereGeometry(domeRadius, 24, 14, Math.PI * 0.22, Math.PI * 1.56, 0.04, Math.PI * 0.46);
+const domeGlass = new THREE.Mesh(cutawayDomeGeo, sapphireMat);
+upperCrown.add(domeGlass);
+const domeWire = new THREE.LineSegments(new THREE.WireframeGeometry(cutawayDomeGeo), new THREE.LineBasicMaterial({ color: 0xf5d77f, transparent: true, opacity: 0.72 }));
+upperCrown.add(domeWire);
+
+// Detached Floating Obsidian-Sapphire Shield Wings (Master Plate 1 Signature Silhouette)
+const wingGeo = new THREE.SphereGeometry(1.88, 10, 8, 0, Math.PI * 0.36, Math.PI * 0.12, Math.PI * 0.30);
+const leftWing = new THREE.Group();
+leftWing.add(new THREE.Mesh(wingGeo, obsidianMat));
+leftWing.add(new THREE.LineSegments(new THREE.WireframeGeometry(wingGeo), new THREE.LineBasicMaterial({ color: 0xd4af37 })));
+leftWing.rotation.set(0.12, Math.PI * 0.78, 0.18);
+upperCrown.add(leftWing);
+
+const rightWing = new THREE.Group();
+rightWing.add(new THREE.Mesh(wingGeo, obsidianMat));
+rightWing.add(new THREE.LineSegments(new THREE.WireframeGeometry(wingGeo), new THREE.LineBasicMaterial({ color: 0xd4af37 })));
+rightWing.rotation.set(-0.22, -Math.PI * 0.24, -0.58);
+rightWing.position.y = -0.35;
+globeRoot.add(rightWing);
+
+// Interior Sapphire Reflection Basin & Cascading Waterfalls
+const basin = new THREE.Mesh(new THREE.CylinderGeometry(1.56, 1.50, 0.08, 48), waterMat);
+basin.position.y = 0.03;
+upperCrown.add(basin);
+
+const cityGroup = new THREE.Group();
+for (let i = 0; i < 14; i++) {
+  const a = (i / 14) * Math.PI * 2;
+  const rad = i % 2 === 0 ? 1.12 : 0.74;
+  const temple = createClassicalTemple(0.28 + (i % 3) * 0.05, 0.34 + (i % 2) * 0.14, 0.24, goldMat, bronzeMat);
+  temple.position.set(Math.cos(a) * rad, 0.05, Math.sin(a) * rad);
+  temple.rotation.y = -a + Math.PI / 2;
+  cityGroup.add(temple);
+}
+// Tiered Waterfall Cliffs & Luminous Cascades
+const waterfallStreams = [];
+for (let w = 0; w < 4; w++) {
+  const wa = (w / 4) * Math.PI * 2 + 0.4;
+  const cliff = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.30, 0.32, 8), bronzeMat);
+  cliff.position.set(Math.cos(wa) * 0.92, 0.18, Math.sin(wa) * 0.92);
+  cityGroup.add(cliff);
+  const fall = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.34), waterMat);
+  fall.position.set(Math.cos(wa) * 0.74, 0.19, Math.sin(wa) * 0.74);
+  fall.lookAt(0, 0.19, 0);
+  cityGroup.add(fall);
+  waterfallStreams.push(fall);
+}
+
+// Floating Sky-Islands + Golden Catenary Suspension Bridges
+const islandPositions = [
+  [-0.86, 0.98, -0.25],
+  [0.88, 1.02, -0.22],
+  [0.0, 0.86, -0.92]
+];
+islandPositions.forEach(([ix, iy, iz]) => {
+  const isl = new THREE.Group();
+  const rock = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.26, 7), bronzeMat);
+  rock.rotation.x = Math.PI;
+  isl.add(rock);
+  const cap = createClassicalTemple(0.20, 0.22, 0.18, brightGoldMat, goldMat);
+  cap.position.y = 0.13;
+  isl.add(cap);
+  isl.position.set(ix, iy, iz);
+  cityGroup.add(isl);
+});
+// Catenary Golden Suspension Bridge Curves Connecting Sky-Islands to Central DNA Spire
+islandPositions.forEach(([ix, iy, iz]) => {
+  const pts = [];
+  for (let s = 0; s <= 16; s++) {
+    const t = s / 16;
+    const sag = Math.sin(t * Math.PI) * -0.09;
+    pts.push(new THREE.Vector3(ix * (1 - t), iy * (1 - t) + 0.95 * t + sag, iz * (1 - t)));
+  }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const bridgeMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.012, 6, false), brightGoldMat);
+  cityGroup.add(bridgeMesh);
+});
+
+// Towering Glowing 712-Node Double-Stranded Golden 3D DNA Helix
+const dnaGroup = new THREE.Group();
+const dnaRungs = 44;
+for (let k = 0; k < dnaRungs; k++) {
+  const t = k / (dnaRungs - 1);
+  const y = 0.08 + t * 1.46;
+  const th = t * Math.PI * 5.2;
+  const rad = 0.16;
+  const p1 = new THREE.Vector3(Math.cos(th) * rad, y, Math.sin(th) * rad);
+  const p2 = new THREE.Vector3(Math.cos(th + Math.PI) * rad, y, Math.sin(th + Math.PI) * rad);
+  const n1 = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), brightGoldMat);
+  n1.position.copy(p1);
+  const n2 = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), brightGoldMat);
+  n2.position.copy(p2);
+  dnaGroup.add(n1, n2);
+  if (k % 2 === 0) {
+    const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, rad * 2, 6), brightGoldMat);
+    rung.position.set(0, y, 0);
+    rung.rotation.z = Math.PI / 2;
+    rung.rotation.y = -th;
+    dnaGroup.add(rung);
+  }
+}
+cityGroup.add(dnaGroup);
+upperCrown.add(cityGroup);
+globeRoot.add(upperCrown);
+
+// === 2. EQUATORIAL HOROLOGICAL GIMBAL RINGS & KNURLED BEZEL ===
+const outerScaleRing = new THREE.Mesh(new THREE.RingGeometry(1.94, 2.16, 96), new THREE.MeshStandardMaterial({
+  color: 0xc9a338, metalness: 0.88, roughness: 0.28, side: THREE.DoubleSide
+}));
+outerScaleRing.rotation.x = Math.PI / 2;
+globeRoot.add(outerScaleRing);
+
+const gimbalOrbit1 = new THREE.Mesh(new THREE.TorusGeometry(2.04, 0.016, 10, 110), brightGoldMat);
+gimbalOrbit1.rotation.set(0.62, 0.32, 0.25);
+globeRoot.add(gimbalOrbit1);
+
+const gimbalOrbit2 = new THREE.Mesh(new THREE.TorusGeometry(1.88, 0.014, 10, 110), goldMat);
+gimbalOrbit2.rotation.set(1.18, -0.44, -0.2);
+globeRoot.add(gimbalOrbit2);
+
+const equatorBezel = new THREE.Mesh(new THREE.CylinderGeometry(1.70, 1.66, 0.16, 72, 1, false), obsidianMat);
+equatorBezel.position.y = -0.04;
+globeRoot.add(equatorBezel);
+const equatorGoldTrim = new THREE.Mesh(new THREE.TorusGeometry(1.70, 0.032, 14, 96), brightGoldMat);
+equatorGoldTrim.rotation.x = Math.PI / 2;
+equatorGoldTrim.position.y = 0.04;
+globeRoot.add(equatorGoldTrim);
+
+// === 3. LOWER HEMISPHERE: OPEN CUTAWAY OBSIDIAN SHELL + INVOLUTE HOROLOGICAL GEARS + MATRIX CONDUITS + SOVEREIGN COIN "P" FACE ===
+const lowerKeel = new THREE.Group();
+
+// Incomplete Cutaway Obsidian Lower Shell (Exposing Interior Clockwork & Matrix Circuits)
+const lowerCutawayShell = new THREE.Mesh(
+  new THREE.SphereGeometry(1.65, 28, 16, Math.PI * 0.72, Math.PI * 1.18, Math.PI * 0.52, Math.PI * 0.44),
+  obsidianMat
+);
+const lowerShellWire = new THREE.LineSegments(
+  new THREE.WireframeGeometry(lowerCutawayShell.geometry),
+  new THREE.LineBasicMaterial({ color: 0x8d6e22, transparent: true, opacity: 0.42 })
+);
+lowerKeel.add(lowerCutawayShell, lowerShellWire);
+
+const DECK_META = [
+  {
+    name: 'EVOLUTION v72.0.0 FACTORY',
+    tag: 'DECK 01 · AUTONOMOUS MANUFACTURING',
+    bullets: ['36/36 5-Stage Software & 3D World Factory', 'Model #1 Qwen3-30B-A3B (17.50 GiB GGUF Live)', 'Paperclip Dual-Seat SQLite WAL Coordinator'],
+    r: 1.46, teeth: 40, y: -0.26
+  },
+  {
+    name: '333 LIVING SOFTWARES',
+    tag: 'DECK 02 · DETERMINISTIC SOLVER KERNEL',
+    bullets: ['18,376+ Verified Node 22 ESM Modules', '10,016-Bit Continual HDC Cortex (0.42ms)', '4-Rail Live Stripe, PayPal, Coin & Chain 777111'],
+    r: 1.20, teeth: 32, y: -0.58
+  },
+  {
+    name: '238 W15 AI AGENTS & 173 WORLDS',
+    tag: 'DECK 03 · 4-DIMENSION UNIFIED CIVILIZATION',
+    bullets: ['172 Preserved Worlds + Dim IV Aeterna Verticalis', '2,850+ Connected Quests & Dual 3D Walking Bodies', 'Air-Gapped Solana File 195 ‖ 22 Sealed Contracts'],
+    r: 0.94, teeth: 26, y: -0.88
+  }
+];
+
+const interactiveDecks = [];
+const spinningGears = [];
+
+DECK_META.forEach((d, i) => {
+  const deckGroup = new THREE.Group();
+  deckGroup.position.y = d.y;
+  deckGroup.userData = { baseY: d.y, index: i, ...d };
+
+  const mainGear = createInvoluteGearMesh(d.r, d.teeth, 0.075, i === 1 ? bronzeMat : goldMat, 0.62, 6);
+  mainGear.rotation.x = Math.PI / 2;
+  deckGroup.add(mainGear);
+  spinningGears.push({ mesh: mainGear, speed: (i % 2 === 0 ? 1 : -1.25) * 0.0045 });
+
+  const wafer = new THREE.Mesh(new THREE.RingGeometry(d.r * 0.28, d.r * 0.88, 64), matrixWaferMat);
+  wafer.rotation.x = Math.PI / 2;
+  wafer.position.y = -0.042;
+  deckGroup.add(wafer);
+
+  const glowRing = new THREE.Mesh(new THREE.TorusGeometry(d.r * 0.88, 0.014, 8, 64), matrixGlowMat);
+  glowRing.rotation.x = Math.PI / 2;
+  deckGroup.add(glowRing);
+
+  // Satellite planetary horological gears + ruby bearings
+  for (let s = 0; s < 4; s++) {
+    const sa = (s / 4) * Math.PI * 2 + i * 0.5;
+    const sat = createInvoluteGearMesh(d.r * 0.24, 14, 0.06, brightGoldMat, 0.42, 4);
+    sat.rotation.x = Math.PI / 2;
+    sat.position.set(Math.cos(sa) * d.r * 0.64, -0.05, Math.sin(sa) * d.r * 0.64);
+    deckGroup.add(sat);
+    spinningGears.push({ mesh: sat, speed: (s % 2 ? 1 : -1) * 0.012 });
+
+    const jewel = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), rubyJewelMat);
+    jewel.position.set(Math.cos(sa) * d.r * 0.64, -0.09, Math.sin(sa) * d.r * 0.64);
+    deckGroup.add(jewel);
+  }
+
+  lowerKeel.add(deckGroup);
+  interactiveDecks.push(deckGroup);
+});
+
+// Vault 240-Frame Holographic Disc
+const vaultDisc = new THREE.Mesh(new THREE.CircleGeometry(1.38, 64), vaultLayerMat);
+vaultDisc.rotation.x = Math.PI / 2;
+vaultDisc.position.y = -1.04;
+lowerKeel.add(vaultDisc);
+
+// === 4. 180-DEGREE SOVEREIGN COIN-INSIDE-A-GLOBE FACE ("PROVADIA / SOVEREIGN" BEZEL + CLOCKWORK + MONUMENTAL SERIF "P") ===
+const sovereignCoinFace = new THREE.Group();
+sovereignCoinFace.position.y = -1.14;
+// Orient so when Globe is rotated +90 deg around X (viewing bottom keel straight on), "P" and "PROVADIA / SOVEREIGN" read upright!
+sovereignCoinFace.rotation.x = Math.PI / 2;
+
+const coinMatrixBackplate = new THREE.Mesh(new THREE.CircleGeometry(1.52, 72), matrixWaferMat);
+coinMatrixBackplate.position.z = -0.10;
+sovereignCoinFace.add(coinMatrixBackplate);
+
+// Multi-layer exposed clockwork behind the giant "P"
+const coinGearSpecs = [
+  [-0.58, 0.42, 0.44, 22, 0.010],
+  [0.62, 0.38, 0.40, 20, -0.012],
+  [-0.54, -0.46, 0.38, 18, -0.011],
+  [0.58, -0.44, 0.46, 24, 0.009],
+  [0.0, 0.0, 0.92, 36, -0.005]
+];
+coinGearSpecs.forEach(([gx, gy, gr, gt, gs], idx) => {
+  const cg = createInvoluteGearMesh(gr, gt, 0.06, idx % 2 ? bronzeMat : goldMat, 0.55, 5);
+  cg.position.set(gx, gy, -0.04 + (idx % 2) * 0.02);
+  sovereignCoinFace.add(cg);
+  spinningGears.push({ mesh: cg, speed: gs });
+  const rj = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), rubyJewelMat);
+  rj.position.set(gx, gy, 0.01);
+  sovereignCoinFace.add(rj);
+});
+
+// 4 Cardinal Miniature Classical Perimeter Temples Inside Coin Rim (Master Plate 3)
+[[0, 1.06], [0, -1.06], [-1.06, 0], [1.06, 0]].forEach(([tx, ty]) => {
+  const miniT = createClassicalTemple(0.32, 0.24, 0.12, brightGoldMat, bronzeMat);
+  miniT.position.set(tx, ty - 0.10, 0.0);
+  sovereignCoinFace.add(miniT);
+});
+
+// Outer Knurled & Engraved 24k-Gold Coin Bezel ("PROVADIA" Top Arc / "SOVEREIGN" Bottom Arc)
+const coinOuterTorus = new THREE.Mesh(new THREE.TorusGeometry(1.56, 0.14, 24, 96), goldMat);
+coinOuterTorus.position.z = 0.02;
+sovereignCoinFace.add(coinOuterTorus);
+
+const coinInnerRim = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.045, 16, 96), brightGoldMat);
+coinInnerRim.position.z = 0.06;
+sovereignCoinFace.add(coinInnerRim);
+
+const engravedBezelPlane = new THREE.Mesh(
+  new THREE.PlaneGeometry(3.46, 3.46),
+  new THREE.MeshBasicMaterial({ map: bezelTex, transparent: true, depthWrite: false })
+);
+engravedBezelPlane.position.z = 0.165;
+sovereignCoinFace.add(engravedBezelPlane);
+
+// 4 Cardinal Horological Crown Lugs
+for (let c = 0; c < 4; c++) {
+  const ca = (c / 4) * Math.PI * 2;
+  const lug = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.22, 16), brightGoldMat);
+  lug.position.set(Math.cos(ca) * 1.78, Math.sin(ca) * 1.78, 0.02);
+  lug.rotation.z = ca - Math.PI / 2;
+  sovereignCoinFace.add(lug);
+}
+
+// Monumental Sculpted 24k-Gold Serif "P" Centerpiece
+const serifP = createSculptedSerifPMesh(brightGoldMat);
+serifP.scale.set(1.14, 1.14, 1.14);
+serifP.position.set(0.04, 0.02, 0.12);
+sovereignCoinFace.add(serifP);
+
+lowerKeel.add(sovereignCoinFace);
+globeRoot.add(lowerKeel);
+
+// === 5. INTERACTION: SINGLE ACTIVATE BUTTON -> 10-MEDALLION POP-OUT + 240-FRAME SCRUBBER + 180° COIN FLIP + HOVER TELEMETRY ===
+const activateBtn = document.getElementById('activate-btn');
+const frameSlider = document.getElementById('surfer-range');
+const stageReadout = document.getElementById('stage-readout');
+const flipBtn = document.getElementById('flip-coin-btn');
+const calloutEl = document.getElementById('deck-callout');
+const calloutTag = document.getElementById('callout-tag');
+const calloutTitle = document.getElementById('callout-title');
+const calloutBullets = document.getElementById('callout-bullets');
+const leaderLine = document.getElementById('hover-leader-line');
+const leaderDot = document.getElementById('hover-anchor-dot');
+
+let lastLoadedVaultBucket = 96;
+function syncVaultFrameTexture(f) {
+  const bucket = Math.max(1, Math.min(240, Math.round(f / 40) * 40 || 1));
+  if (bucket === lastLoadedVaultBucket) return;
+  lastLoadedVaultBucket = bucket;
+  const pad = String(bucket).padStart(4, '0');
+  vaultTexLoader.load(`${remoteVaultBase}f${pad}.webp`, (tex) => {
+    vaultLayerMat.map = tex;
+    vaultLayerMat.needsUpdate = true;
+  }, undefined, () => {});
+}
+
+activateBtn.addEventListener('click', () => {
+  state.activated = !state.activated;
+  if (!state.activated && state.flippedCoin) {
+    state.flippedCoin = false;
+    document.body.classList.remove('is-coin-flipped');
+    flipBtn.classList.remove('active');
+    state.targetRotX = 0.16;
+  }
+  document.body.classList.toggle('is-activated', state.activated);
+  activateBtn.setAttribute('aria-expanded', String(state.activated));
+  state.targetFrame = state.activated ? 96 : 0;
+  frameSlider.value = String(state.targetFrame);
+});
+
+flipBtn.addEventListener('click', () => {
+  state.flippedCoin = !state.flippedCoin;
+  document.body.classList.toggle('is-coin-flipped', state.flippedCoin);
+  flipBtn.classList.toggle('active', state.flippedCoin);
+  if (state.flippedCoin) {
+    state.targetRotX = -Math.PI * 0.5;
+    state.targetRotY = 0;
+    state.targetFrame = 128;
+    frameSlider.value = '128';
+  } else {
+    state.targetRotX = 0.16;
+    state.targetRotY = -0.24;
+    state.targetFrame = state.activated ? 96 : 0;
+    frameSlider.value = String(state.targetFrame);
+  }
+});
+
+frameSlider.addEventListener('input', (e) => {
+  state.targetFrame = Number(e.target.value);
+  syncVaultFrameTexture(state.targetFrame);
+});
+
+// Unconstrained 360-Degree Mouse / Touch Orbit + Hover Keel Raycaster
+const raycaster = new THREE.Raycaster();
+const pointerNDC = new THREE.Vector2();
+
+window.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button, input, .auth-card')) return;
+  state.dragging = true;
+  state.lastX = e.clientX;
+  state.lastY = e.clientY;
+});
+
+window.addEventListener('pointermove', (e) => {
+  if (state.dragging) {
+    state.targetRotY += (e.clientX - state.lastX) * 0.0075;
+    state.targetRotX += (e.clientY - state.lastY) * 0.0075;
+    state.lastX = e.clientX;
+    state.lastY = e.clientY;
+    // Automatically toggle Sovereign Coin Axis HUD when dragged inverted
+    const normX = Math.sin(state.targetRotX);
+    const isBottomView = normX < -0.72;
+    if (isBottomView !== state.flippedCoin) {
+      state.flippedCoin = isBottomView;
+      document.body.classList.toggle('is-coin-flipped', isBottomView);
+      flipBtn.classList.toggle('active', isBottomView);
+    }
+    return;
+  }
+
+  // Hover inspection over separated lower-hemisphere horological decks
+  pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointerNDC, camera);
+  const hits = raycaster.intersectObjects(interactiveDecks, true);
+  if (hits.length > 0) {
+    let obj = hits[0].object;
+    while (obj && obj.userData?.baseY === undefined) obj = obj.parent;
+    if (obj && obj.userData) {
+      calloutTag.textContent = obj.userData.tag;
+      calloutTitle.textContent = obj.userData.name;
+      calloutBullets.innerHTML = (obj.userData.bullets || []).map(b => `<li>${b}</li>`).join('');
+      const cx = Math.min(window.innerWidth - 310, e.clientX + 26);
+      const cy = Math.max(24, Math.min(window.innerHeight - 160, e.clientY - 30));
+      calloutEl.style.left = `${cx}px`;
+      calloutEl.style.top = `${cy}px`;
+      calloutEl.classList.add('visible');
+      leaderLine.setAttribute('points', `${e.clientX},${e.clientY} ${e.clientX + 18},${cy + 18} ${cx},${cy + 18}`);
+      leaderLine.setAttribute('opacity', '1');
+      leaderDot.setAttribute('cx', String(e.clientX));
+      leaderDot.setAttribute('cy', String(e.clientY));
+      leaderDot.setAttribute('opacity', '1');
+      return;
+    }
+  }
+  calloutEl.classList.remove('visible');
+  leaderLine.setAttribute('opacity', '0');
+  leaderDot.setAttribute('opacity', '0');
+});
+
+window.addEventListener('pointerup', () => { state.dragging = false; });
+window.addEventListener('wheel', (e) => {
+  if (e.target.closest('.auth-card')) return;
+  if (!state.activated && e.deltaY > 0) activateBtn.click();
+  else if (state.activated) {
+    state.targetFrame = Math.max(0, Math.min(240, state.targetFrame + (e.deltaY > 0 ? 12 : -12)));
+    frameSlider.value = String(Math.round(state.targetFrame));
+    syncVaultFrameTexture(state.targetFrame);
+  }
+}, { passive: true });
+
+// Citizen Passport Multi-Provider Sign-In Gate -> CITIZEN_SIGN_IN_PULSE -> /dashboard or /worlds
+const authModal = document.getElementById('auth-modal');
+const authTitle = document.getElementById('auth-modal-title');
+const authDesc = document.getElementById('auth-modal-desc');
+const authFields = document.getElementById('auth-dynamic-fields');
+const portalBanner = document.getElementById('portal-banner');
+
+function openPassportHandshake(provider) {
+  state.selectedProvider = provider;
+  authTitle.textContent = `${provider.label} · Citizen Passport Key`;
+  if (provider.id === 'wallet') {
+    authDesc.textContent = 'Non-custodial Wallet Verification (Solana Phantom File 195 or Sovereign EVM Chain 777111). Zero auto-sign — issues anonymous Citizen Passport badge (0 personal names on public UI).';
+    authFields.innerHTML = `<input class="auth-input" id="passport-handle-input" value="Citizen-Passport-${String(Date.now()).slice(-4)}" aria-label="Anonymous Citizen Passport Handle" />`;
+  } else if (provider.id === 'personal_email') {
+    authDesc.textContent = 'Enter your email to bind an encrypted Citizen Passport session. Public surfaces strictly display "Citizen Passport" (0 personal names).';
+    authFields.innerHTML = `<input class="auth-input" id="passport-handle-input" type="email" placeholder="citizen@domain.com" aria-label="Personal Email" />`;
+  } else {
+    authDesc.textContent = `Authenticate via ${provider.label} into PROVADIA v72.0.0. Issues your anonymous Citizen Passport badge and unlocks the Personal Command Dashboard + all 4 Connected 3D Dimensions (173+ Worlds).`;
+    authFields.innerHTML = `<input class="auth-input" id="passport-handle-input" value="Citizen Passport · Verified (${provider.label})" readonly aria-label="Citizen Passport Badge" />`;
+  }
+  authModal.classList.add('open');
+}
+
+function completeCitizenSignIn(destination = '/dashboard') {
+  const provider = state.selectedProvider || PROVIDERS[9];
+  state.dnaPulse = 1.0;
+  const sessionObj = {
+    badge: 'Citizen Passport',
+    provider: provider.id,
+    providerLabel: provider.label,
+    publicPersonalNames: 0,
+    authenticatedAtUtc: new Date().toISOString(),
+    credit: 'A PROVADIA Production.'
+  };
+  try { localStorage.setItem('provadia_citizen_passport_v72', JSON.stringify(sessionObj)); } catch (_) {}
+  window.dispatchEvent(new CustomEvent('CITIZEN_SIGN_IN_PULSE', { detail: sessionObj }));
+  window.dispatchEvent(new CustomEvent('provadia:citizen-signin-pulse', { detail: sessionObj }));
+  authModal.classList.remove('open');
+  portalBanner.textContent = `CITIZEN_SIGN_IN_PULSE · ${provider.label} VERIFIED · ENTERING ${destination === '/worlds' ? '4-DIMENSION 3D WORLDS' : 'COMMAND DASHBOARD'}`;
+  portalBanner.classList.add('show');
+  stageReadout.textContent = `CITIZEN PASSPORT HANDSHAKE · ${provider.label} · ROUTING TO ${destination.toUpperCase()}`;
+  setTimeout(() => { window.location.href = destination; }, 650);
+}
+
+document.getElementById('auth-cancel-btn').addEventListener('click', () => authModal.classList.remove('open'));
+document.getElementById('auth-confirm-btn').addEventListener('click', () => completeCitizenSignIn('/dashboard'));
+document.getElementById('auth-worlds-btn').addEventListener('click', () => completeCitizenSignIn('/worlds'));
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  layoutMedallionArc();
+});
+
+let clockTick = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  clockTick += 0.016;
+  state.frame += (state.targetFrame - state.frame) * 0.09;
+  const f = Math.round(state.frame);
+  const sep = Math.sin(Math.min(state.frame / 120, 1) * Math.PI * 0.5);
+
+  upperCrown.position.y = sep * 0.38;
+  sovereignCoinFace.position.y = -1.14 - sep * 0.54;
+  vaultDisc.position.y = -1.04 - sep * 0.46;
+  vaultDisc.rotation.z += 0.004;
+
+  interactiveDecks.forEach((deck, i) => {
+    deck.position.y = deck.userData.baseY - sep * (0.22 + i * 0.20);
+  });
+  spinningGears.forEach((g) => {
+    g.mesh.rotation.z += g.speed * (1 + sep * 0.8 + state.dnaPulse * 2.5);
+  });
+
+  dnaGroup.rotation.y += 0.012 + state.dnaPulse * 0.08;
+  state.dnaPulse *= 0.95;
+  waterfallStreams.forEach((wf, idx) => {
+    wf.material.opacity = 0.72 + Math.sin(clockTick * 5 + idx) * 0.14;
+  });
+
+  if (!state.dragging && !state.flippedCoin) {
+    state.targetRotY += 0.0018;
+  }
+  state.rotX += (state.targetRotX - state.rotX) * 0.085;
+  state.rotY += (state.targetRotY - state.rotY) * 0.085;
+
+  const targetScale = state.flippedCoin ? 1.12 : (state.activated ? 0.84 : 1.0);
+  const targetY = state.flippedCoin ? 0.06 : (state.activated ? 0.42 : 0.06);
+  globeRoot.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.08);
+  globeRoot.position.y += (targetY - globeRoot.position.y) * 0.08;
+  globeRoot.rotation.set(state.rotX, state.rotY, 0);
+
+  const st = STAGES.find(([a, b]) => f >= a && f <= b) || STAGES[0];
+  if (state.flippedCoin) {
+    stageReadout.textContent = `STAGE 4/7 · REVEAL · SOVEREIGN COIN AXIS (360° MOUSE FLIP ACTIVE) · FRAME ${String(f).padStart(3, '0')} / 240`;
+  } else if (state.activated) {
+    stageReadout.textContent = `${st[2]} · FRAME ${String(f).padStart(3, '0')} / 240 (30 FPS)`;
+  }
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

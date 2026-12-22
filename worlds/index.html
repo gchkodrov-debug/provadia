@@ -1,68 +1,529 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050505">
-<title>PROVADIA — 154 Islands · The Nervous System</title>
-<link rel="icon" href="/favicon.ico">
-<link rel="preload" as="image" href="/cities-v65/CITY_PLATE_01_ATLANTIS_BIOLUMINESCENT_GOLDEN_HARBOR_2K.jpg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA — Unified 4-Dimension 3D Civilization &amp; 2,880-Quest RPG HUD (173 Connected Worlds)</title>
+  <script>
+    (() => {
+      const h = location.hostname;
+      const apiBase = window.PROVADIA_API_ORIGIN || ((h === 'provadiacoin.com' || h === 'www.provadiacoin.com' || h.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '');
+      if (!apiBase) return;
+      const origFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => (typeof input === 'string' && input.startsWith('/api/')) ? origFetch(apiBase + input, { mode: 'cors', credentials: 'include', ...init }) : origFetch(input, init);
+    })();
+  </script>
+  <style>
+    :root { --bg:#050505; --gold:#d4af37; --gold-hi:#f7df8b; --cyan:#38bdf8; --emerald:#10b981; --ivory:#f5f0e1; --muted:#a69d85; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { width:100%; height:100%; overflow:hidden; background:#050505; color:var(--ivory); font-family:"Inter",-apple-system,Segoe UI,sans-serif; }
+    #world-canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--gold:#D4AF37;--hi:#F3D98B;--dim:#9A7B2D;--ink:#F5EBD2;--mut:#C9B892;--bg:#050505}
-html,body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman','Liberation Serif',serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.plate{position:fixed;inset:0;background-size:cover;background-position:center 40%;filter:brightness(.82) saturate(.76) sepia(.4) contrast(1.08);transform:scale(1.04);animation:drift 26s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.11) translateY(-1.6%)}}
-.shade{position:fixed;inset:0;background:radial-gradient(ellipse 64% 54% at 50% 42%,rgba(5,5,5,.04),rgba(5,5,5,.44) 68%,rgba(5,5,5,.97) 100%),linear-gradient(180deg,rgba(5,5,5,.9),rgba(5,5,5,.1) 28%,rgba(5,5,5,.34) 60%,rgba(5,5,5,.98))}
-.frame{position:fixed;inset:16px;border:1px solid rgba(212,175,55,.36);pointer-events:none;z-index:5}
-.frame:before{content:"";position:absolute;inset:5px;border:1px solid rgba(212,175,55,.14)}
-.inner{position:relative;z-index:4;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 30px 38px}
-.kick{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.52em;text-indent:.52em;color:var(--hi);text-transform:uppercase}
-.kick:before,.kick:after{content:"";width:74px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-.kick:after{background:linear-gradient(90deg,var(--gold),transparent)}
-.coin{width:112px;height:112px;border-radius:50%;margin:22px 0 6px;border:1px solid rgba(212,175,55,.7);box-shadow:0 0 64px rgba(212,175,55,.38),0 18px 50px rgba(0,0,0,.8)}
-h1{font-size:clamp(54px,9vw,118px);font-weight:400;letter-spacing:.16em;text-indent:.16em;line-height:1.02;color:#F7E7BC;text-shadow:0 2px 0 #6d5516,0 10px 44px rgba(0,0,0,.9),0 0 80px rgba(212,175,55,.25)}
-.sub{margin-top:14px;font-size:clamp(15px,2vw,21px);letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:var(--hi)}
-.line{width:min(640px,80vw);height:1px;margin:26px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
-.line:after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:10px;background:transparent;padding:0 10px}
-.rings{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.rings b{color:var(--hi);font-size:20px;font-weight:400}
-.enter{display:inline-block;margin-top:34px;padding:18px 58px;border:1px solid var(--gold);color:#0a0803;background:linear-gradient(180deg,#F3D98B,#D4AF37 55%,#A8842A);font-size:15px;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;box-shadow:0 14px 44px rgba(212,175,55,.28),inset 0 1px 0 #fff3cf;transition:.25s}
-.enter:hover{filter:brightness(1.12);transform:translateY(-2px)}
-.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
-.doors a{padding:11px 22px;border:1px solid rgba(212,175,55,.5);background:rgba(5,5,5,.62);backdrop-filter:blur(6px);font-size:11px;letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:var(--ink);transition:.25s}
-.doors a:hover{border-color:var(--hi);color:var(--hi);background:rgba(212,175,55,.12)}
-.note{margin-top:26px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,184,146,.75)}
-.prod{margin-top:10px;font-style:italic;color:rgba(201,184,146,.65);font-size:13px;letter-spacing:.08em}
-@media(max-width:640px){.frame{inset:8px}.coin{width:82px;height:82px}.enter{padding:16px 34px}}
-</style>
+    /* Top Center Governor Banner (Master Plate 9) */
+    .gov-crest {
+      position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:10;
+      background:linear-gradient(180deg,rgba(14,15,20,0.94),rgba(7,8,12,0.96));
+      border:1.5px solid var(--gold-hi); border-radius:999px; padding:7px 22px;
+      font-size:10.5px; font-weight:800; letter-spacing:0.15em; text-transform:uppercase;
+      color:var(--gold-hi); box-shadow:0 12px 32px rgba(0,0,0,0.85); white-space:nowrap;
+    }
+
+    /* Top-Left Quest HUD Card & Top-Right Sovereign Economy Card (Master Plate 9) */
+    .hud-card {
+      position:fixed; top:60px; z-index:10; width:345px;
+      background:rgba(8,10,15,0.88); backdrop-filter:blur(16px);
+      border:1.5px solid rgba(212,175,55,0.58); border-radius:14px; padding:12px 14px;
+      box-shadow:0 16px 38px rgba(0,0,0,0.85);
+    }
+    .hud-card.left { left:16px; }
+    .hud-card.right { right:16px; width:365px; }
+    .hud-card h4 { font-size:11px; letter-spacing:0.15em; color:var(--gold-hi); text-transform:uppercase; margin-bottom:5px; }
+    .hud-card p { font-size:10.5px; line-height:1.45; color:#dfd7c3; }
+    .quest-bar { height:6px; border-radius:999px; background:rgba(212,175,55,0.18); margin:7px 0; overflow:hidden; }
+    .quest-fill { width:64%; height:100%; background:linear-gradient(90deg,#d4af37,#38bdf8); }
+    .chip-row { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+    .chip {
+      padding:5px 9px; border-radius:7px; border:1px solid rgba(212,175,55,0.48);
+      background:rgba(18,15,9,0.92); color:var(--gold-hi); font-size:9.5px; font-weight:700;
+      letter-spacing:0.09em; text-transform:uppercase; cursor:pointer; text-decoration:none;
+    }
+    .chip:hover, .chip.active { background:linear-gradient(180deg,#e4bf55,#9e7519); color:#050505; border-color:var(--gold-hi); }
+
+    /* Dimension Switcher & Direct Preserved World Jump Strip */
+    .dim-dock {
+      position:fixed; bottom:62px; left:50%; transform:translateX(-50%); z-index:10;
+      display:flex; flex-wrap:wrap; justify-content:center; gap:7px;
+      background:rgba(7,8,12,0.88); backdrop-filter:blur(14px);
+      border:1px solid rgba(212,175,55,0.48); border-radius:12px; padding:8px 12px;
+    }
+
+    /* Bottom Multiplayer Proximity Chat & Party Voice Bar (Master Plate 9) */
+    .comms-bar {
+      position:fixed; bottom:12px; left:50%; transform:translateX(-50%); z-index:10;
+      background:rgba(7,9,14,0.94); border:1.5px solid rgba(212,175,55,0.62);
+      border-radius:999px; padding:8px 22px; display:flex; align-items:center; gap:14px;
+      font-size:10px; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; color:#a7f3d0;
+      white-space:nowrap; box-shadow:0 12px 30px rgba(0,0,0,0.9);
+    }
+    .voice-wave { color:var(--cyan); font-weight:900; letter-spacing:0.06em; }
+
+    /* Floating Modal for 6 Machine-Islands / 173-World Portal Directory / WA26 Resale */
+    #rpg-modal {
+      position:fixed; inset:0; z-index:30; background:rgba(3,4,7,0.82); backdrop-filter:blur(14px);
+      display:none; align-items:center; justify-content:center; padding:16px;
+    }
+    #rpg-modal.open { display:flex; }
+    .rpg-modal-card {
+      width:min(95vw,640px); max-height:84vh; overflow-y:auto;
+      background:#0b0a08; border:1.5px solid var(--gold-hi); border-radius:16px; padding:20px;
+    }
+    .portal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:10px; }
+    .portal-item {
+      padding:8px; border-radius:8px; border:1px solid rgba(212,175,55,0.34);
+      background:rgba(18,15,9,0.88); color:var(--ivory); text-decoration:none; font-size:10.5px; display:block;
+    }
+    .portal-item:hover { border-color:var(--gold-hi); background:rgba(212,175,55,0.16); }
+    .portal-item b { color:var(--gold-hi); display:block; }
+  </style>
 </head>
 <body>
-<div class="plate" style="background-image:url('/cities-v65/CITY_PLATE_01_ATLANTIS_BIOLUMINESCENT_GOLDEN_HARBOR_2K.jpg')"></div><div class="shade"></div><div class="frame"></div>
-<main class="inner">
-  <div class="kick">One living civilization</div>
-  <img class="coin" src="/icons/provadia-coin-512.png" alt="PROVADIA">
-  <h1>PROVADIA</h1>
-  <div class="sub">154 Islands — The Nervous System</div>
-  <div class="line"></div>
-  <div class="rings"><span><b>29</b> Wonders</span><span><b>30</b> Sky-Islands</span><span><b>19</b> Living Earth</span><span><b>20</b> Embassies</span><span><b>39</b> Multiverse</span><span><b>10</b> Planets</span><span><b>6</b> Machine-Islands</span><span><b>#137</b> Aeternum</span></div>
-  <a class="enter" href="/nervous-system/">Enter the Nervous System</a>
-  <nav class="doors">
-    <a href="/cities-v65/">The Cities</a><a href="/islands-v65/">The Islands</a>
-    <a href="/planets-v65/">The Planets</a><a href="/living_book.html">The Living Book</a>
-  </nav>
-  <div class="note" id="pv-note">Opening the island ocean… touch anywhere to stay</div>
-  <div class="prod">A PROVADIA Production.</div>
-</main>
+  <canvas id="world-canvas"></canvas>
 
-<script>
-(function(){
-  var t=setTimeout(function(){location.replace('/nervous-system/')},1200);
-  ['pointerdown','keydown','touchstart','wheel'].forEach(function(e){
-    addEventListener(e,function(){clearTimeout(t);var n=document.getElementById('pv-note');if(n)n.textContent='The ocean is waiting — enter when you are ready.'},{once:true,passive:true});
+  <div class="gov-crest">MODEL #1 + EVOLUTION AUTONOMOUS CIVILIZATION GOVERNOR · 4 DIMENSIONS (173 WORLDS) · autoSproutVein SELF-CREATING ACTIVE</div>
+
+  <section class="hud-card left">
+    <h4>2,880 UNIFIED RPG QUESTS</h4>
+    <p>(290 CORE PBKDF2 + 2,560 MULTIVERSE + 30 DIM IV · CHRONICLES EP001–101 SYNC)</p>
+    <div class="quest-bar"><div class="quest-fill"></div></div>
+    <p id="active-quest-line" style="color:var(--cyan);">Active: <b>Q-001 The Torn Colophon</b> &amp; <b>AM-01 Antikythera 223-Tooth Saros</b></p>
+    <div class="chip-row">
+      <button class="chip" id="btn-machine-islands">6 Machine-Islands (AM-01..06)</button>
+      <button class="chip" id="btn-swap-partner">Swap Slot A/B Skins (10+5 Free)</button>
+      <button class="chip" id="btn-talk-solnik">Talk to #001 Solnik / Model #1</button>
+    </div>
+  </section>
+
+  <section class="hud-card right">
+    <h4>SOVEREIGN ECONOMY LEDGER</h4>
+    <p><b style="color:#a7f3d0;">KEPT SACRED &amp; FREE ($0):</b> 2 WA13 Homes + 10 Avatars + 4 FC-021 Partners + Engines #M1/#M2 + W01/W09/W14/W23–29/108 Zoos</p>
+    <p style="margin-top:4px;"><b style="color:var(--gold-hi);">BUY &amp; RESELL:</b> WA26 Homes ($99–$1,992 PRV · No-Loss 80/15/5), 94 Orbital Units, CP-01..09, Balcony Ads, 333 Softwares</p>
+    <div class="chip-row">
+      <button class="chip" id="btn-wa26-deed">WA26 Resale Sign (80/15/5)</button>
+      <a class="chip" href="/my_home.html">My 2 Free Homes</a>
+      <a class="chip" href="/contracts_22.html">22 Chain 777111 Contracts</a>
+      <a class="chip" href="/dashboard">Command Dashboard →</a>
+    </div>
+  </section>
+
+  <div class="dim-dock">
+    <button class="chip active" data-dim="ALL">All 4 Dimensions Plaza</button>
+    <button class="chip" data-dim="DIM1">Dim I · 45 Sky-Dome &amp; DNA Worlds</button>
+    <button class="chip" data-dim="DIM2">Dim II · 69 Cradle &amp; 29-World City</button>
+    <button class="chip" data-dim="DIM3">Dim III · 58 Earth Zoos &amp; 39 Multiverse</button>
+    <a class="chip" href="/worlds/dimension4_aeterna_verticalis.html">Dim IV · Aeterna Verticalis Sky-Metropolis →</a>
+    <button class="chip" id="btn-all-portals">Browse All 173 Walk-In Portals</button>
+  </div>
+
+  <div class="comms-bar">
+    <span class="voice-wave">ılılılı</span>
+    <span>25m PROXIMITY CHAT &amp; 2–4 PARTY COTURN VOICE (101 WSS SHARDS)</span>
+    <span>·</span>
+    <span>CITIZEN PASSPORT</span>
+    <span>·</span>
+    <span style="color:var(--gold-hi);">A PROVADIA Production.</span>
+  </div>
+
+  <div id="rpg-modal">
+    <div class="rpg-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="modal-title" style="color:var(--gold-hi);font-family:Georgia,serif;">Portal Directory</h3>
+        <button class="chip" id="modal-close">Close ✕</button>
+      </div>
+      <div id="modal-body" style="margin-top:10px;font-size:12px;line-height:1.5;color:#dfd7c3;"></div>
+    </div>
+  </div>
+
+<script type="module">
+import * as THREE from '/vendor/three.module.js';
+
+const canvas = document.getElementById('world-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.16;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x141d29);
+scene.fog = new THREE.FogExp2(0x1c2836, 0.0065);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 600);
+camera.position.set(0, 4.2, 13.8);
+
+scene.add(new THREE.HemisphereLight(0xfff1cf, 0x1d2b3a, 1.45));
+const sun = new THREE.DirectionalLight(0xffe09e, 3.0);
+sun.position.set(18, 28, 16);
+scene.add(sun);
+
+const marbleMat = new THREE.MeshStandardMaterial({ color: 0xe6decb, roughness: 0.38, metalness: 0.08 });
+const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.22, metalness: 0.92 });
+const brightGoldMat = new THREE.MeshStandardMaterial({ color: 0xf7df8b, roughness: 0.16, metalness: 0.95, emissive: 0x4b3507, emissiveIntensity: 0.25 });
+const obsidianMat = new THREE.MeshStandardMaterial({ color: 0x0d121a, roughness: 0.26, metalness: 0.78 });
+const emeraldRobeMat = new THREE.MeshStandardMaterial({ color: 0x134e3a, roughness: 0.48, metalness: 0.18 });
+const glassDomeMat = new THREE.MeshPhysicalMaterial({ color: 0x7cc6ee, transmission: 0.65, transparent: true, opacity: 0.58, roughness: 0.08 });
+const waterMat = new THREE.MeshPhysicalMaterial({ color: 0x7ce7ff, emissive: 0x1e96c8, emissiveIntensity: 0.42, transparent: true, opacity: 0.82 });
+
+// === 1. NEOCLASSICAL MARBLE & 24K-GOLD GRAND PLAZA COLONNADE (MASTER PLATE 9) ===
+const plazaFloor = new THREE.Mesh(new THREE.CylinderGeometry(16, 16.5, 0.6, 64), marbleMat);
+plazaFloor.position.y = -0.3;
+scene.add(plazaFloor);
+const compassInlay = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.1, 48), goldMat);
+compassInlay.rotation.x = -Math.PI / 2;
+compassInlay.position.y = 0.015;
+scene.add(compassInlay);
+
+// Left Classical Colonnade Archway & Balustrade
+for (let i = 0; i < 5; i++) {
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 6.2, 16), marbleMat);
+  col.position.set(-7.5 + i * 0.4, 3.1, -2.5 - i * 2.2);
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.35, 0.95), goldMat);
+  cap.position.set(col.position.x, 6.3, col.position.z);
+  scene.add(col, cap);
+}
+
+// Background Floating Sky-Islands, Golden Suspension Bridge & Waterfall Botanical Biodome
+const bgBiodome = new THREE.Group();
+bgBiodome.position.set(9.5, 5.5, -26);
+const cliff = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 9.2, 9, 16), new THREE.MeshStandardMaterial({ color: 0x5c6458, roughness: 0.85 }));
+const dome = new THREE.Mesh(new THREE.SphereGeometry(6.8, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), glassDomeMat);
+dome.position.y = 4.5;
+const domeRibs = new THREE.LineSegments(new THREE.WireframeGeometry(dome.geometry), new THREE.LineBasicMaterial({ color: 0xf7df8b }));
+domeRibs.position.y = 4.5;
+bgBiodome.add(cliff, dome, domeRibs);
+for (let w = -2; w <= 2; w++) {
+  const wf = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 8.8), waterMat);
+  wf.position.set(w * 2.1, 0, 7.6);
+  bgBiodome.add(wf);
+}
+scene.add(bgBiodome);
+
+[[-12, 11, -30], [-2, 9.5, -22], [18, 12.5, -34]].forEach(([ix, iy, iz]) => {
+  const rock = new THREE.Mesh(new THREE.ConeGeometry(2.4, 3.4, 7), marbleMat);
+  rock.rotation.x = Math.PI;
+  rock.position.set(ix, iy, iz);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.4, 0.5, 12), goldMat);
+  crown.position.set(ix, iy + 1.8, iz);
+  scene.add(rock, crown);
+});
+
+// === 2. WA26 FOR SALE / NO-LOSS RESALE 24K-GOLD SIGN & 30FPS HOLOGRAM SHOWROOM FRAME ===
+function makeLabelTex(header, sub, bg = '#0f1318') {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  const x = c.getContext('2d');
+  x.fillStyle = bg; x.fillRect(0, 0, 512, 256);
+  x.strokeStyle = '#f7df8b'; x.lineWidth = 8; x.strokeRect(8, 8, 496, 240);
+  x.fillStyle = '#f7df8b'; x.font = 'bold 48px Georgia, serif'; x.textAlign = 'center';
+  x.fillText(header, 256, 102);
+  x.fillStyle = '#d9f99d'; x.font = 'bold 25px Inter, sans-serif';
+  x.fillText(sub, 256, 168);
+  x.fillStyle = '#cbd5e1'; x.font = '20px Inter, sans-serif';
+  x.fillText('2-RAIL COIN & CHAIN 777111 ONLY', 256, 212);
+  return new THREE.CanvasTexture(c);
+}
+
+const pedestal = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.5, 1.2), marbleMat);
+pedestal.position.set(-5.2, 0.75, 2.2);
+const signBoard = new THREE.Mesh(
+  new THREE.BoxGeometry(2.3, 1.35, 0.16),
+  new THREE.MeshBasicMaterial({ map: makeLabelTex('WA26 FOR SALE', 'NO-LOSS 80/15/5 DEED') })
+);
+signBoard.position.set(-5.2, 2.25, 2.2);
+signBoard.rotation.y = 0.32;
+scene.add(pedestal, signBoard);
+
+const holoFrame = new THREE.Mesh(
+  new THREE.BoxGeometry(2.6, 1.55, 0.14),
+  new THREE.MeshBasicMaterial({ map: makeLabelTex('333 SOFTWARES', '240-FRAME SHOWROOM', '#08121c') })
+);
+holoFrame.position.set(5.6, 1.35, 2.4);
+holoFrame.rotation.y = -0.38;
+scene.add(holoFrame);
+
+// === 3. DUAL PHYSICAL 3D WALKING BODIES ([SLOT B] CITIZEN + [SLOT A] IVO v44 PARTNER) + CANONICAL YOUTHFUL 2,400-PARTICLE BOY #001 SOLNIK + SERA VANE ===
+function makeOverheadBadge(line1, line2) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 140;
+  const x = c.getContext('2d');
+  x.fillStyle = 'rgba(8,10,15,0.88)'; x.fillRect(10, 10, 492, 120);
+  x.strokeStyle = '#d4af37'; x.lineWidth = 4; x.strokeRect(10, 10, 492, 120);
+  x.fillStyle = '#38bdf8'; x.font = 'bold 24px Inter, sans-serif'; x.textAlign = 'center';
+  x.fillText(line1, 256, 54);
+  x.fillStyle = '#f7df8b'; x.font = 'bold 30px Georgia, serif';
+  x.fillText(line2, 256, 102);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+  sp.scale.set(2.3, 0.64, 1);
+  return sp;
+}
+
+function buildArticulatedAvatar(bodyMat, trimMat, scale = 1.0) {
+  const g = new THREE.Group();
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.74, 8, 14), bodyMat);
+  torso.position.y = 1.32;
+  const chestSun = new THREE.Mesh(new THREE.SphereGeometry(0.10, 12, 12), brightGoldMat);
+  chestSun.position.set(0, 1.44, 0.25);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 14), trimMat);
+  head.position.y = 1.98;
+  const legL = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.72, 6, 10), bodyMat);
+  legL.position.set(-0.15, 0.54, 0);
+  const legR = legL.clone(); legR.position.x = 0.15;
+  const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.62, 6, 10), trimMat);
+  armL.position.set(-0.38, 1.32, 0);
+  const armR = armL.clone(); armR.position.x = 0.38;
+  g.add(torso, chestSun, head, legL, legR, armL, armR);
+  g.scale.setScalar(scale);
+  g.userData = { legL, legR, armL, armR, torsoMat: bodyMat };
+  return g;
+}
+
+const playerPair = new THREE.Group();
+// Slot B: Citizen Physical 3D Walking Body
+const slotBAvatar = buildArticulatedAvatar(goldMat, marbleMat, 1.05);
+slotBAvatar.position.set(-1.95, 0, 1.2);
+slotBAvatar.rotation.y = 0.35;
+const badgeB = makeOverheadBadge('[SLOT B] CITIZEN AVATAR', 'AURELIAN SOLAR KNIGHT');
+badgeB.position.set(0, 2.55, 0);
+slotBAvatar.add(badgeB);
+
+// Slot A: Personal AI Agent Partner (Ivo v44 / FC-021 Physical 3D Body)
+const slotAPartner = buildArticulatedAvatar(obsidianMat, brightGoldMat, 1.08);
+slotAPartner.position.set(-0.55, 0, 0.9);
+slotAPartner.rotation.y = 0.25;
+const badgeA = makeOverheadBadge('[SLOT A] AI PARTNER ($0)', 'IVO v44 · FC-021');
+badgeA.position.set(0, 2.55, 0);
+slotAPartner.add(badgeA);
+
+// Palm Holographic RPG Quest Scan Reticle Projected onto Plaza Floor
+const holoProjector = new THREE.Group();
+holoProjector.position.set(0.35, 0.05, 1.6);
+for (let h = 0; h < 3; h++) {
+  const hr = new THREE.Mesh(
+    new THREE.TorusGeometry(0.68 - h * 0.16, 0.02, 8, 40),
+    new THREE.MeshBasicMaterial({ color: h % 2 ? 0xf7df8b : 0x38bdf8 })
+  );
+  hr.rotation.x = Math.PI / 2;
+  hr.position.y = h * 0.45;
+  holoProjector.add(hr);
+}
+playerPair.add(slotBAvatar, slotAPartner, holoProjector);
+scene.add(playerPair);
+
+// CANONICAL CHARACTER LOCK: #001 Solnik (MCR-0150) — Strictly 2,400-Particle Warm-Golden Horological Boy (1.32m Child Scale, NEVER Elderly)
+const solnikBoyGroup = new THREE.Group();
+solnikBoyGroup.position.set(1.25, 0, 0.85);
+const solnikPts = new Float32Array(2400 * 3);
+for (let i = 0; i < 2400; i++) {
+  // Deterministic golden-ratio spiral distribution shaping a youthful 1.32m boy silhouette (head + torso + limbs)
+  const u = (i + 0.5) / 2400;
+  const phi = i * 2.39996323;
+  let rx, ry, rz;
+  if (u > 0.78) {
+    // Youthful child head (y: 1.04..1.34m)
+    const hu = (u - 0.78) / 0.22;
+    const rad = 0.16 * Math.sin(hu * Math.PI);
+    rx = Math.cos(phi) * rad;
+    ry = 1.04 + hu * 0.30;
+    rz = Math.sin(phi) * rad;
+  } else if (u > 0.32) {
+    // Boy tunic & horological chest heart (y: 0.48..1.04m)
+    const tu = (u - 0.32) / 0.46;
+    const rad = 0.21 * (1.0 - tu * 0.25);
+    rx = Math.cos(phi) * rad;
+    ry = 0.48 + tu * 0.56;
+    rz = Math.sin(phi) * rad * 0.82;
+  } else {
+    // Youthful legs (y: 0.02..0.48m)
+    const lu = u / 0.32;
+    const side = i % 2 === 0 ? -0.09 : 0.09;
+    rx = side + Math.cos(phi) * 0.065;
+    ry = 0.02 + lu * 0.46;
+    rz = Math.sin(phi) * 0.065;
+  }
+  solnikPts[i * 3] = rx;
+  solnikPts[i * 3 + 1] = ry;
+  solnikPts[i * 3 + 2] = rz;
+}
+const solnikGeo = new THREE.BufferGeometry();
+solnikGeo.setAttribute('position', new THREE.BufferAttribute(solnikPts, 3));
+const solnikParticles = new THREE.Points(solnikGeo, new THREE.PointsMaterial({
+  color: 0xffdf7e, size: 0.032, transparent: true, opacity: 0.94
+}));
+const solnikHeartGear = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.018, 8, 24), brightGoldMat);
+solnikHeartGear.position.set(0, 0.84, 0.14);
+const badgeSolnik = makeOverheadBadge('#001 SOLNIK (MCR-0150)', '2,400-PARTICLE GOLDEN BOY');
+badgeSolnik.position.set(0, 1.78, 0);
+solnikBoyGroup.add(solnikParticles, solnikHeartGear, badgeSolnik);
+scene.add(solnikBoyGroup);
+
+// W15 Envoy Sera Vane
+const seraVane = buildArticulatedAvatar(emeraldRobeMat, goldMat, 1.02);
+seraVane.position.set(2.65, 0, 1.25);
+seraVane.rotation.y = -0.38;
+const badgeSera = makeOverheadBadge('W15 ENVOY · WA26 TOURS', 'SERA VANE');
+badgeSera.position.set(0, 2.55, 0);
+seraVane.add(badgeSera);
+scene.add(seraVane);
+
+// Ambient Constellation of All 173 Connected Worlds Overhead
+const worldStarGroup = new THREE.Group();
+scene.add(worldStarGroup);
+fetch('/v72_organism/commerce/world_graph_4dimensions_173plus.json').then(r => r.ok ? r.json() : null).then(d => {
+  const nodes = d?.nodes || [];
+  nodes.forEach((n, idx) => {
+    const a = idx * 2.39996;
+    const rad = 14 + (idx % 12) * 1.8;
+    const orb = new THREE.Mesh(
+      new THREE.OctahedronGeometry(n.id === 'W-DIM4-01' ? 0.55 : 0.22),
+      n.id === 'W-DIM4-01' ? brightGoldMat : goldMat
+    );
+    orb.position.set(Math.cos(a) * rad, 8 + (idx % 7) * 1.4, -10 - Math.abs(Math.sin(a)) * rad);
+    worldStarGroup.add(orb);
   });
-})();
+}).catch(() => {});
+
+// Controls & Modals
+const modal = document.getElementById('rpg-modal');
+const modalTitle = document.getElementById('modal-title');
+const modalBody = document.getElementById('modal-body');
+document.getElementById('modal-close').onclick = () => modal.classList.remove('open');
+
+const CANONICAL_29_FILES = [
+  ['W01 Eternal Archive (Sacred Free)', '/w01_eternal_archive_world.html'],
+  ['W02 Living Die Foundry', '/w02_living_die_world.html'],
+  ['W03 Umbrella Galaxy', '/w03_umbrella_galaxy_world.html'],
+  ['W04 Living Agora', '/w04_living_agora_world.html'],
+  ['W06 Software Factory', '/w06_software_factory_world.html'],
+  ['W09 Chamber of Trust (Sacred Free)', '/w09_chamber_of_trust_world.html'],
+  ['W12 Space Worlds & Planets', '/w12_space_worlds_world.html'],
+  ['W13 Social Universe', '/w13_social_universe.html'],
+  ['W14 Software Hospital (Sacred Free)', '/w14_software_hospital_world.html'],
+  ['W15 238 Embodied AI Agents City', '/w15_agents.html'],
+  ['W18 Sovereign Estates & WA26', '/w18_sovereign_estates_world.html'],
+  ['W19 Global Merchant Alliance', '/w19_global_merchant_alliance_world.html'],
+  ['W21 Chain 777111 Nervous System', '/w21_blockchain_world.html'],
+  ['W29 Sovereign Shield (Sacred Free)', '/w29_sovereign_shield_world.html'],
+  ['One Land 30-Island Archipelago', '/archipelago/index.html'],
+  ['39-Realm Multiverse (2,560 Quests)', '/multiverse_v62_rev4.html'],
+  ['Dimension IV: Aeterna Verticalis', '/worlds/dimension4_aeterna_verticalis.html'],
+  ['Classic v59 Civilization Deck', '/v59_classic_civilization.html']
+];
+
+document.getElementById('btn-all-portals').onclick = () => {
+  modalTitle.textContent = '173 Preserved & Additive Walk-In 3D Worlds (4 Dimensions)';
+  modalBody.innerHTML = `<p>100% of Dimensions I (45), II (69), and III (58) are preserved intact alongside Additive Dimension IV (Aeterna Verticalis):</p>
+    <div class="portal-grid">${CANONICAL_29_FILES.map(([name, url]) => `<a class="portal-item" href="${url}"><b>${name}</b><span>Enter Walk-In 3D World →</span></a>`).join('')}</div>`;
+  modal.classList.add('open');
+};
+
+document.getElementById('btn-machine-islands').onclick = () => {
+  modalTitle.textContent = '6 Ancient Machine-Islands (AM-01..AM-06) — Live Deterministic Puzzle Locks';
+  modalBody.innerHTML = `<div class="portal-grid">
+    <div class="portal-item"><b>AM-01 Antikythera</b><span>223-tooth Saros Ratio 223/19 · Unlocks CP-01..02</span></div>
+    <div class="portal-item"><b>AM-02 Plimpton-322</b><span>Base-60 Rational Quadrance (119,120,169) · CP-03..04</span></div>
+    <div class="portal-item"><b>AM-03 Inca Khipu</b><span>7-Bit Cord Register 777111 · Unlocks CP-05..06</span></div>
+    <div class="portal-item"><b>AM-04 Banu Musa</b><span>24-Pin Waterfall Drum · Unlocks CP-07</span></div>
+    <div class="portal-item"><b>AM-05 Astrolabe</b><span>23.439° Ecliptic Stereographic Lock · CP-08..09</span></div>
+    <div class="portal-item"><b>AM-06 / CP-10 Telescope</b><span>6-Lens 1420.4058 MHz Hydrogen-Line (Sacred Free)</span></div>
+  </div>`;
+  modal.classList.add('open');
+};
+
+let skinIdx = 0;
+const SKIN_COLORS = [0xd4af37, 0x38bdf8, 0x10b981, 0xe879f9, 0xf97316];
+document.getElementById('btn-swap-partner').onclick = () => {
+  skinIdx = (skinIdx + 1) % SKIN_COLORS.length;
+  slotBAvatar.userData.torsoMat.color.setHex(SKIN_COLORS[skinIdx]);
+  document.getElementById('active-quest-line').innerHTML = `Slot B Free Avatar Skin #${skinIdx + 1}/10 Equipped ($0.00 Birthright) · Slot A Ivo v44 Synchronized`;
+};
+
+document.getElementById('btn-talk-solnik').onclick = async () => {
+  const line = document.getElementById('active-quest-line');
+  line.textContent = 'Asking #001 Solnik & Model #1 (Qwen3-30B-A3B 17.50 GiB)...';
+  try {
+    const r = await fetch('/api/v72/model/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Speak briefly as #001 Solnik welcoming a Citizen and their AI Partner to the 4 Connected Dimensions (173 Worlds) and 2,880 RPG Quests.' })
+    });
+    const j = await r.json();
+    line.textContent = (j.reply || j.output).slice(0, 185);
+  } catch (_) {
+    line.textContent = '#001 Solnik (2,400-Particle Boy): All 173 worlds, 4 Dimensions, and 2,880 quests stand open before you and your Partner.';
+  }
+};
+
+document.getElementById('btn-wa26-deed').onclick = () => {
+  modalTitle.textContent = 'WA26 Sovereign 3D Resale Sign — On-Chain No-Loss 80/15/5 Deed';
+  modalBody.innerHTML = `<p><b>Regime B Strict 2-Rail Law:</b> Settles exclusively in Solana File 195 PROVADIA Coin (6-dec BigInt) or Sovereign EVM Chain 777111 (22 Contracts). Zero fiat, zero rentals, zero principal loss (ResaleAsk &ge; Floor; atomic 80% Seller / 15% House / 5% W19 Affiliate).</p>
+  <div style="display:flex;gap:8px;margin-top:12px;">
+    <button class="chip" onclick="fetch('/api/checkout/solana_coin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({skuId:'WA26-VILLA-99',priceCents:'9900',coinCents:'9900',regime:'B'})}).then(()=>this.textContent='Wallet Request Sent (Phantom — 0 Auto-Sign)')">1. Solana PROVADIA Coin ($99 PRV)</button>
+    <button class="chip" onclick="fetch('/api/checkout/chain_777111',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({skuId:'WA26-VILLA-99',priceCents:'9900',coinCents:'9900',regime:'B'})}).then(()=>this.textContent='Wallet Request Sent (Chain 777111 — 0 Auto-Sign)')">2. Chain 777111 DeedTransferGate ($99 PRV)</button>
+  </div>`;
+  modal.classList.add('open');
+};
+
+document.querySelectorAll('[data-dim]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-dim]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const d = b.dataset.dim;
+  if (d === 'DIM1') scene.background.setHex(0x091322);
+  else if (d === 'DIM2') scene.background.setHex(0x181c24);
+  else if (d === 'DIM3') scene.background.setHex(0x0f201b);
+  else scene.background.setHex(0x141d29);
+});
+
+const keys = {};
+let camYaw = 0, dragging = false, lx = 0;
+window.addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; });
+window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; });
+window.addEventListener('pointermove', e => { if (dragging) { camYaw -= (e.clientX - lx) * 0.005; lx = e.clientX; } });
+window.addEventListener('pointerup', () => { dragging = false; });
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+let t = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  t += 0.016;
+
+  // WASD Walk for Dual Physical 3D Bodies (Slot B Citizen + Slot A Partner)
+  const dx = (keys['d'] ? 0.06 : 0) - (keys['a'] ? 0.06 : 0);
+  const dz = (keys['s'] ? 0.06 : 0) - (keys['w'] ? 0.06 : 0);
+  if (dx || dz) {
+    playerPair.position.x = Math.max(-8, Math.min(8, playerPair.position.x + dx));
+    playerPair.position.z = Math.max(-6, Math.min(6, playerPair.position.z + dz));
+  }
+  const swing = Math.sin(t * 3.4) * (dx || dz ? 0.42 : 0.12);
+  [slotBAvatar, slotAPartner].forEach((av, i) => {
+    const s = i === 0 ? swing : -swing;
+    av.userData.legL.rotation.x = s;
+    av.userData.legR.rotation.x = -s;
+    av.userData.armL.rotation.x = -s * 0.6;
+    av.userData.armR.rotation.x = s * 0.6;
+  });
+
+  holoProjector.children.forEach((r, i) => { r.rotation.z += (i % 2 ? -1 : 1) * 0.025; });
+  solnikHeartGear.rotation.z += 0.03;
+  solnikParticles.rotation.y = Math.sin(t * 1.2) * 0.12;
+  worldStarGroup.rotation.y += 0.0012;
+
+  camera.position.set(Math.sin(camYaw) * 13.8, 4.2, Math.cos(camYaw) * 13.8);
+  camera.lookAt(0, 1.8, -1.5);
+  renderer.render(scene, camera);
+}
+animate();
 </script>
 </body>
 </html>
