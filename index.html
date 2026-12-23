@@ -63,7 +63,15 @@ html,body{width:100%;height:100%;background:#050505;color:var(--text);font-famil
    math, so the invisible target always sits exactly on the painted crest
    (top of the artwork) at any window size, zoom or tilt. The old static
    bottom:96px placement sat ~850px below the painted word, so clicks on
-   the visible ACTIVATE hit the canvas and nothing happened. */
+   the visible ACTIVATE hit the canvas and nothing happened.
+   DOOR HARDENING (2026-12-23, phone-first): the zone is LIVE FROM THE FIRST
+   FRAME — before Plate 15 arrives it is positioned from the plate's known
+   dimensions (1344x756), so a tap during the load/coin phase lands on the
+   button itself instead of being swallowed by the canvas drag handler while
+   the button sat visibility:hidden. While the plate is still loading the
+   zone pulses a gold halo (.is-loading) and a LOADING… label sits under the
+   crest; both clear the instant the plate is live. The hit-zone also carries
+   ~12px of extra padding beyond the painted word on every side. */
 .activate-crest{
   position:fixed;left:50%;top:8%;transform:translate(-50%,-50%);z-index:28;
   padding:0;box-sizing:border-box;border-radius:999px;cursor:pointer;
@@ -74,6 +82,19 @@ html,body{width:100%;height:100%;background:#050505;color:var(--text);font-famil
   transition:box-shadow 0.2s ease,border-color 0.2s ease;
 }
 .activate-crest:hover{box-shadow:0 0 38px rgba(245,200,91,0.55);border-color:rgba(245,200,91,0.35)}
+.activate-crest.is-loading{animation:crestPulse 1.05s ease-in-out infinite alternate}
+@keyframes crestPulse{
+  from{box-shadow:0 0 10px rgba(245,200,91,0.18);border-color:rgba(245,200,91,0.10)}
+  to{box-shadow:0 0 46px rgba(245,200,91,0.78);border-color:rgba(245,200,91,0.45)}
+}
+#crestLoading{
+  position:fixed;z-index:29;transform:translate(-50%,0);pointer-events:none;
+  font-size:11px;font-weight:800;letter-spacing:0.30em;color:var(--gold-bright);
+  text-shadow:0 0 12px rgba(245,200,91,0.65),0 2px 6px #000;white-space:nowrap;
+  opacity:0;transition:opacity 0.25s ease;
+}
+#crestLoading.show{opacity:1;animation:crestLabelPulse 1.05s ease-in-out infinite alternate}
+@keyframes crestLabelPulse{from{opacity:0.45}to{opacity:1}}
 
 /* Staged Right Horological Telemetry Callouts (Hidden until State 2 or Zoom) */
 .right-callouts{
@@ -161,6 +182,7 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
   </header>
 
   <button class="activate-crest" type="button" id="activateBtn" aria-label="ACTIVATE — reveal the Citizen Passport sign-in medallions">ACTIVATE</button>
+  <div id="crestLoading" aria-hidden="true">LOADING…</div>
 
   <div class="medallion-arc" id="medallionArc"></div>
 
@@ -258,36 +280,48 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
   window.addEventListener('resize', resize);
   resize();
 
-  document.getElementById('activateBtn').addEventListener('click', () => {
-    stateOpen = !stateOpen;
+  function setDoor(open) {
+    stateOpen = open;
     document.body.classList.toggle('state-open', stateOpen);
     targetFrame = stateOpen ? 120 : 1;
-  });
+  }
+  document.getElementById('activateBtn').addEventListener('click', () => { pendingActivate = false; setDoor(!stateOpen); });
 
   // FRONT-DOOR REPAIR (2026-12-23): track the transparent ACTIVATE zone onto
   // Plate 15's painted crest. Crest rect measured on the artwork itself
   // (plate_15_gate00_photoreal_globe.jpg, 1344x756): fractions of the plate.
+  // DOOR HARDENING (2026-12-23): fractions re-measured on the plate with a
+  // bounding-box pass (plaque x 0.417-0.587, y 0.019-0.134 of the artwork),
+  // hit-zone padded ~12px beyond the painted word on all sides, and the zone
+  // stays LIVE before the plate arrives (predicted from the plate's known
+  // 1344x756 dimensions) so early taps are never swallowed.
   const activateBtnEl = document.getElementById('activateBtn');
-  const CREST_F = { cx: 0.515, cy: 0.0725, w: 0.150, h: 0.115 };
+  const crestLoadingEl = document.getElementById('crestLoading');
+  const CREST_F = { cx: 0.502, cy: 0.0765, w: 0.170, h: 0.115 };
+  const PRED_PLATE = { naturalWidth: 1344, naturalHeight: 756 };
   let lastCrestBox = '';
+  let lastZone = null; // {cx, cy, w, h} in CSS px, center-based
   function positionActivateCrest(plate) {
-    if (flippedCoin || !plate) {
+    if (flippedCoin) {
       if (lastCrestBox !== 'hidden') {
         lastCrestBox = 'hidden';
         activateBtnEl.style.visibility = 'hidden';
         activateBtnEl.style.pointerEvents = 'none';
       }
+      lastZone = null;
       return;
     }
+    const P = plate || PRED_PLATE;
     const vw = window.innerWidth, vh = window.innerHeight;
-    const scale = Math.min(vw / plate.naturalWidth, vh / plate.naturalHeight) * 0.94 * zoom;
-    const dw = plate.naturalWidth * scale, dh = plate.naturalHeight * scale;
+    const scale = Math.min(vw / P.naturalWidth, vh / P.naturalHeight) * 0.94 * zoom;
+    const dw = P.naturalWidth * scale, dh = P.naturalHeight * scale;
     const cxp = vw * 0.5 + tiltX * vw * 0.08;
     const cyp = vh * 0.49 + tiltY * vh * 0.08;
-    const bw = Math.max(CREST_F.w * dw * 1.12, 150);
-    const bh = Math.max(CREST_F.h * dh * 1.2, 52);
+    const bw = Math.max(CREST_F.w * dw + 24, 150);
+    const bh = Math.max(CREST_F.h * dh + 24, 56);
     const bx = cxp + (CREST_F.cx - 0.5) * dw;
     const by = cyp + (CREST_F.cy - 0.5) * dh;
+    lastZone = { cx: bx, cy: by, w: bw, h: bh };
     const key = Math.round(bx) + ',' + Math.round(by) + ',' + Math.round(bw) + ',' + Math.round(bh);
     if (key !== lastCrestBox) {
       lastCrestBox = key;
@@ -297,6 +331,69 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
       activateBtnEl.style.top = by + 'px';
       activateBtnEl.style.width = bw + 'px';
       activateBtnEl.style.height = bh + 'px';
+    }
+  }
+
+  // DOOR HARDENING — load-state + intent buffering.
+  // Exact cause of the swallowed early taps: positionActivateCrest() set the
+  // button visibility:hidden + pointer-events:none until Plate 15's first
+  // frame, so a tap during the load / gold-coin phase fell through to the
+  // globe canvas, whose pointerdown handler treats every touch as a drag —
+  // the tap vanished and the door never opened. On a phone the plate takes
+  // seconds to arrive, so the owner's whole first interaction was dead.
+  // Fixes: (1) the zone is live from the first frame (above); (2) a pulsing
+  // LOADING… state while the plate is in flight; (3) any tap that still
+  // lands on the canvas inside the crest zone or the medallion arc before
+  // the door is live is captured here (capture phase, before the canvas
+  // drag handler) and executed the moment the plate is live.
+  let heroFailed = false;
+  heroPlate.addEventListener('error', () => { heroFailed = true; });
+  let doorLive = false;
+  let pendingActivate = false;
+  function computeDoorLive() {
+    if (heroPlate.complete && heroPlate.naturalWidth > 0) return true;
+    if (heroFailed || (heroPlate.complete && heroPlate.naturalWidth === 0)) {
+      return fallbackPlate.complete && fallbackPlate.naturalWidth > 0;
+    }
+    return false;
+  }
+  function bufferTap(e) {
+    if (doorLive || flippedCoin || stateOpen) return;
+    const x = e.clientX, y = e.clientY;
+    if (typeof x !== 'number' || typeof y !== 'number') return;
+    let hit = false;
+    if (lastZone) {
+      hit = Math.abs(x - lastZone.cx) <= lastZone.w / 2 + 24 && Math.abs(y - lastZone.cy) <= lastZone.h / 2 + 24;
+    }
+    if (!hit) {
+      for (const el of medEls) {
+        const r = el.getBoundingClientRect();
+        const mx = r.left + r.width / 2, my = r.top + r.height / 2;
+        if (Math.abs(x - mx) <= 48 && Math.abs(y - my) <= 48) { hit = true; break; }
+      }
+    }
+    if (hit) pendingActivate = true;
+  }
+  document.addEventListener('pointerdown', bufferTap, true);
+  document.addEventListener('click', bufferTap, true);
+  function updateDoorState() {
+    const live = computeDoorLive();
+    if (live && !doorLive) {
+      doorLive = true;
+      activateBtnEl.classList.remove('is-loading');
+      crestLoadingEl.classList.remove('show');
+      if (pendingActivate && !stateOpen && !flippedCoin) setDoor(true);
+      pendingActivate = false;
+    }
+    if (!live) {
+      activateBtnEl.classList.toggle('is-loading', !flippedCoin);
+      if (!flippedCoin && lastZone) {
+        crestLoadingEl.style.left = lastZone.cx + 'px';
+        crestLoadingEl.style.top = (lastZone.cy + lastZone.h / 2 + 8) + 'px';
+        crestLoadingEl.classList.add('show');
+      } else {
+        crestLoadingEl.classList.remove('show');
+      }
     }
   }
 
@@ -431,6 +528,8 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
 
     // Keep the ACTIVATE click-zone glued to the painted crest (repair above)
     positionActivateCrest(activePlate);
+    // Door hardening: LOADING state + buffered-tap flush, once per frame
+    updateDoorState();
 
     // Position 10 Pop-Out Medallions & Golden Light Tethers along bottom arc
     const vw = window.innerWidth, vh = window.innerHeight;
