@@ -406,6 +406,23 @@
 </style>
 </head>
 <body>
+<script>
+  /* Citizen Passport Gate — this one canonical world is entered only through the
+     GATE-00 sign-in on the landing page. Zero ?enter=1 bypass: the parameter is
+     stripped and never honored. No passport session -> back to GATE-00. */
+  (function () {
+    if (window.location.search.indexOf('enter=1') !== -1) {
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    }
+    if (!sessionStorage.getItem('provadia_citizen_passport')) {
+      window.location.replace('/');
+    }
+  })();
+  function provadiaSignOut() {
+    sessionStorage.removeItem('provadia_citizen_passport');
+    window.location.href = '/';
+  }
+</script>
 
 <div id="viewport"></div>
 <div id="labels-layer"></div>
@@ -423,6 +440,7 @@
   </div>
   <div class="top-btns">
     <span class="pill-safe">REHEARSAL &bull; $0 SPEND</span>
+    <button class="btn" onclick="provadiaSignOut()">SIGN OUT</button>
     <button class="btn" onclick="summonModelsToPlayer()">SUMMON CYBORGS</button>
     <button class="btn" onclick="toggleAllDoors()">OPEN ALL DOORS</button>
     <button class="btn btn-cyan" id="btn-fly" onclick="toggleSkyCarFlight()">FLY SKY-CAR (F)</button>
