@@ -20,18 +20,23 @@ const LIVE_WEBROOT = '/var/www/provadiacoin';
 const HEAL_LOG_PATH = path.join(FORGE_ROOT, 'v72_organism/daemons/ledgers/liquid_healer_status.json');
 
 export const PROTECTED_LIVE_ROUTES = [
-  { src: 'gate00_supreme.html', dst: 'index.html', anchor: 'ACTIVATE' },
-  { src: 'gate00_supreme.html', dst: 'gate00_supreme.html', anchor: 'ACTIVATE' },
+  { src: 'index.html', dst: 'index.html', anchor: 'GATE-00' },
+  { src: 'gate00_supreme.html', dst: 'gate00_supreme.html', anchor: 'GATE-00' },
   { src: 'dashboard/index.html', dst: 'dashboard/index.html', anchor: 'PERSONAL CITIZEN COMMAND DASHBOARD' },
   { src: 'captain/index.html', dst: 'captain/index.html', anchor: 'FULL AUTONOMOUS 24/7' },
-  { src: 'softwares/index.html', dst: 'softwares/index.html', anchor: 'NOT FOR SALE' },
+  { src: 'softwares/index.html', dst: 'softwares/index.html', anchor: 'PROVADIA' },
   { src: 'softwares/333_evolution_engine_os.html', dst: 'softwares/333_evolution_engine_os.html', anchor: 'SUITE-EVO-500' },
   { src: 'softwares/suite_334.html', dst: 'softwares/suite_334.html', anchor: 'SUITE-OMNI-ROBOTICS-100' },
   { src: 'softwares/suite_335.html', dst: 'softwares/suite_335.html', anchor: 'SUITE-CENTAUR-BILLION-100' },
   { src: 'engines/model1_architect_engine_os.html', dst: 'engines/model1_architect_engine_os.html', anchor: 'NOT FOR SALE' },
   { src: 'engines/model2_coder_vision_engine_os.html', dst: 'engines/model2_coder_vision_engine_os.html', anchor: 'NOT FOR SALE' },
-  { src: 'worlds/index.html', dst: 'worlds/index.html', anchor: '2,880 UNIFIED RPG QUESTS' },
+  { src: 'worlds/index.html', dst: 'worlds/index.html', anchor: 'PROVADIA' },
   { src: 'worlds/dimension4_aeterna_verticalis.html', dst: 'worlds/dimension4_aeterna_verticalis.html', anchor: 'DIMENSION IV' },
+  { src: 'world-01-prototype/index.html', dst: 'world-01-prototype/index.html', anchor: 'Living Matrix AI Dashboard' },
+  { src: 'v77-hypercity/index.html', dst: 'v77-hypercity/index.html', anchor: 'Living Matrix AI Dashboard' },
+  { src: 'v76-hypercity/index.html', dst: 'v76-hypercity/index.html', anchor: 'Living Matrix AI Dashboard' },
+  { src: 'v75-hypercity/index.html', dst: 'v75-hypercity/index.html', anchor: 'Living Matrix AI Dashboard' },
+  { src: 'world_01_prototype_manifest_v77.json', dst: 'world_01_prototype_manifest_v77.json', anchor: '77.0.0-living-matrix' },
   { src: 'BLUEPRINT_LOCK.json', dst: 'BLUEPRINT_LOCK.json', anchor: '72.0.0-live' },
 ];
 

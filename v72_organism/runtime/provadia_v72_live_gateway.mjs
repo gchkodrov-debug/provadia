@@ -22,6 +22,7 @@ import { runAutonomousGovernorCycle } from '../daemons/autonomous_civilization_g
 import { ModelLessonsLearnedStore } from '../data/lessons_learned_store.mjs';
 import { AT_CONNECTORS_CATALOG, detectAtConnectorsInPrompt, executeAtConnector } from './at_connector_registry.mjs';
 import { SLASH_COMMANDS_CATALOG, parseSlashCommand, executeSlashCommand, listActiveGoalJobs } from './slash_command_router.mjs';
+import { createLivingMatrixHub } from './living_matrix_ws_and_chat.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = Number(process.env.PROVADIA_V72_PORT || 4572);
@@ -63,7 +64,7 @@ function applyCors(req, res) {
     res.setHeader('Access-Control-Allow-Origin', 'https://provadiacoin.com');
   }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Citizen-Passport');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Citizen-Passport, X-Matrix-Session, Accept');
 }
 
 function sendJson(req, res, status, obj) {
@@ -116,7 +117,14 @@ const skillsManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'v72_organism/
 await hotBus.pingDualModelsKeepAlive();
 setInterval(() => { hotBus.pingDualModelsKeepAlive().catch(() => {}); }, 20000).unref();
 
-let founderLiveCheckoutGate = process.env.FOUNDER_LIVE_CHECKOUT_GATE || 'LIVE';
+let founderLiveCheckoutGate = process.env.FOUNDER_LIVE_CHECKOUT_GATE || 'REHEARSAL';
+const livingMatrixHub = createLivingMatrixHub({
+  repoRoot: ROOT,
+  hotBus,
+  applyCors,
+  sendJson,
+  readJsonBody,
+});
 let autonomy24x7Enabled = true;
 // Profile A ("Orchestrator · Sovereign High") is strictly the DEFAULT ON BOOT without manual setup!
 let activeOrchestratorProfileId = profilesConfig.defaultBootProfileId || 'orchestrator_sovereign_high';
@@ -281,6 +289,12 @@ const server = http.createServer(async (req, res) => {
 
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const p = url.pathname.replace(/\/+$/, '') || '/';
+
+  // === 0A. v77.0.0 LIVING MATRIX UNIFIED DUAL-MODEL (:4681 + :4682) + 238-AGENT ROUTER ===
+  if (p.startsWith('/api/models/')) {
+    const handled = await livingMatrixHub.handleHttpModelsRoute(req, res, url, p);
+    if (handled !== false) return;
+  }
 
   // === 0. PRIVATE FOUNDER-ONLY /captain/ GATE (STRICT HTTP 401 WITHOUT VALID BEARER TOKEN) ===
   if (p === '/captain' || p === '/captain/index.html') {
@@ -769,6 +783,8 @@ const server = http.createServer(async (req, res) => {
   return sendJson(req, res, 404, { ok: false, error: 'V72_ROUTE_NOT_FOUND', path: p });
 });
 
+livingMatrixHub.attachWebSocketUpgrade(server);
+
 server.listen(PORT, HOST, () => {
-  console.log(`[v72-live-gateway] ${hotBus.skusOrdered.length} Always-Hot Softwares & 12 Skills LIVE on http://${HOST}:${PORT}`);
+  console.log(`[v72-live-gateway] ${hotBus.skusOrdered.length} Always-Hot Softwares, Living Matrix WS/SSE & 12 Skills LIVE on http://${HOST}:${PORT}`);
 });
