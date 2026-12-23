@@ -427,6 +427,36 @@
     .workbench { top: auto; bottom: 54px; right: 12px; width: 310px; max-height: 50vh; }
     .status-card { width: 255px; padding: 8px 10px; }
   }
+
+  /* Phase 3 ADD A — iPhone portrait HUD (max-width: 768px): the topbar collapses
+     to ONE slim 44px single row — [P] PROVADIA · SIGN OUT · [CONTROLS ▾] — with
+     every other control inside a collapsible dropdown drawer, and the status
+     card hidden, so zero HUD boxes overlap the 3D scene or speech bubbles. */
+  .controls-toggle { display: none; }
+  @media (max-width: 768px) {
+    .topbar {
+      top: 0; left: 0; right: 0; height: 44px; padding: 0 10px; border-radius: 0;
+      flex-wrap: nowrap;
+    }
+    .brand { gap: 7px; min-width: 0; }
+    .coin-badge { width: 26px; height: 26px; font-size: 12px; flex: none; }
+    .brand-title { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { display: none; }
+    .top-btns { flex-wrap: nowrap; gap: 6px; }
+    .top-btns .pill-safe { display: none; }
+    .controls-toggle { display: inline-flex; align-items: center; }
+    .topbar .top-btns .btn:not(#btn-signout) { display: none; }
+    .topbar.open .top-btns {
+      position: absolute; top: 44px; left: 0; right: 0; z-index: 41;
+      display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+      padding: 10px; background: var(--panel); border-bottom: 1px solid var(--border);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.75);
+    }
+    .topbar.open .top-btns .btn { display: block; width: 100%; padding: 10px 12px; font-size: 12px; text-align: left; }
+    .topbar.open .top-btns .pill-safe { display: block; text-align: center; }
+    .status-card { display: none; }
+    .matrix-chat-dock { width: calc(100vw - 16px); }
+  }
 </style>
 </head>
 <body>
@@ -464,14 +494,16 @@
   </div>
   <div class="top-btns">
     <span class="pill-safe">REHEARSAL &bull; $0 SPEND</span>
-    <button class="btn" onclick="provadiaSignOut()">SIGN OUT</button>
+    <button class="btn" id="btn-signout" onclick="provadiaSignOut()">SIGN OUT</button>
     <button class="btn" onclick="summonModelsToPlayer()">SUMMON CYBORGS</button>
     <button class="btn" onclick="toggleAllDoors()">OPEN ALL DOORS</button>
     <button class="btn btn-cyan" id="btn-fly" onclick="toggleSkyCarFlight()">FLY SKY-CAR (F)</button>
     <button class="btn" id="btn-cam" onclick="cycleCameraDistance()">CAM: 3RD-PERSON</button>
     <button class="btn" onclick="toggleDollhouse(true)">360&deg; DOLLHOUSE</button>
     <button class="btn" id="btn-wb" onclick="toggleWorkbench()">495 SOLVERS</button>
+    <button class="btn" id="btn-broadcast" onclick="toggleLiveBroadcast()" title="OFF: your flights, doors and 360-room moves stay private to your own session. ON: they are mirrored live to other citizens.">LIVE BROADCAST: OFF</button>
   </div>
+  <button class="btn controls-toggle" id="btn-controls" onclick="toggleMobileControls()" aria-expanded="false">CONTROLS &#9662;</button>
 </header>
 
 <!-- Left Live Location, Door Proximity & 360° Stratum Card -->
@@ -503,6 +535,7 @@
       <span class="net-dot online-m2" id="badge-m2">M2 :4682</span>
     </div>
     <div class="mc-win-btns">
+      <button class="mc-icon-btn" onclick="toggleVoiceOutput()" id="btn-voice" title="Hear King #1, King #2 and the Workers speak their replies aloud">&#128266; VOICE: ON</button>
       <button class="mc-icon-btn" onclick="toggleChatExpand()" id="btn-chat-exp" title="Expand / Compact">EXPAND</button>
       <button class="mc-icon-btn" onclick="toggleChatMinimize()" id="btn-chat-min" title="Minimize / Restore">MIN</button>
     </div>
@@ -1784,10 +1817,12 @@ function handleWorkerDispatch(disp) {
   const king = disp.kingSeat === 'm2' ? m2Cyborg : m1Cyborg;
   const d = DISTRICT_BY_SKU[disp.skuId] || DISTRICTS.find((x) => x.dept === (disp.department && disp.department.key));
   setCyborgOverheadSpeech(king, disp.kingBubble);
+  speakAloud(disp.kingBubble, disp.kingSeat === 'm2' ? 'm2' : 'm1');
   if (!d) return;
   activateDistrict(d, disp);
   fireArcPulse(king.actor.root, 2.3, d.obj, 3.8, 0xf5c85b, () => {
     setCyborgOverheadSpeech(d.worker, disp.workerBubble);
+    speakAloud(disp.workerBubble, 'worker');
     fireArcPulse(d.worker.actor.root, 2.3, king.actor.root, 2.3, d.color, null);
   });
 }
@@ -2457,6 +2492,12 @@ function finalizeStreamingTurn(payload) {
   /* Phase 3: non-stream fallback path for the dispatch choreography
      (the live WS/SSE worker_dispatch event normally fires first; deduped). */
   if (payload?.workerDispatch) handleWorkerDispatch(payload.workerDispatch);
+  /* ADD D: speak each King's finished reply aloud in its own voice. */
+  if (payload?.outputs) {
+    for (const o of payload.outputs) {
+      if (o && o.reply) speakAloud(o.reply, o.speakerId === 'm2' ? 'm2' : (o.speakerId === 'm1' ? 'm1' : 'worker'));
+    }
+  }
   Object.values(activeStreamBubbles).forEach((st) => {
     const out = (payload.outputs || []).find((o) => o.speakerId === st.seat);
     const metaSpan = st.el.querySelector('.turn-hdr span:last-child');
@@ -2560,7 +2601,8 @@ async function sendMatrixMessage(promptText, opts = {}) {
       currentZone: currentZoneIndex,
       locationName: document.getElementById('st-bldg').textContent,
       prompt: promptText,
-      skuId: opts.skuId || undefined
+      skuId: opts.skuId || undefined,
+      broadcast: liveBroadcast || undefined
     }));
     return;
   }
@@ -2582,7 +2624,8 @@ async function sendMatrixMessage(promptText, opts = {}) {
         currentZone: currentZoneIndex,
         locationName: document.getElementById('st-bldg').textContent,
         prompt: promptText,
-        skuId: opts.skuId || undefined
+        skuId: opts.skuId || undefined,
+        broadcast: liveBroadcast || undefined
       })
     });
     if (!resp.ok || !resp.body) throw new Error('HTTP_' + resp.status);
@@ -2631,6 +2674,72 @@ window.handleMatrixChatSubmit = function(e) {
 window.sendQuickPrompt = function(txt) {
   document.getElementById('matrix-chat-dock').classList.remove('minimized');
   sendMatrixMessage(txt);
+};
+
+/* =====================================================================
+   ADD D — VOICE OUTPUT (Web Speech) + LIVE BROADCAST TOGGLE + MOBILE DRAWER
+   King #1, King #2 and the colored Workers each speak with a distinct
+   natural voice. Voice is ON by default and becomes effective after the
+   citizen's first click/tap (browser gesture rule); toggling OFF cancels
+   speech instantly. World actions stay scoped to the citizen's own
+   session unless LIVE BROADCAST is explicitly switched ON.
+   ===================================================================== */
+let voiceOutputOn = true;
+let voiceUnlocked = false;
+const SEAT_VOICES = { m1: null, m2: null, worker: null };
+function pickSeatVoices() {
+  if (!window.speechSynthesis) return;
+  const vs = window.speechSynthesis.getVoices();
+  if (!vs.length) return;
+  const en = vs.filter((v) => /^en([-_]|$)/i.test(v.lang || ''));
+  const pool = en.length ? en : vs;
+  const find = (names) => pool.find((v) => names.some((n) => (v.name || '').toLowerCase().includes(n))) || null;
+  SEAT_VOICES.m1 = find(['uk english male', 'microsoft guy', 'microsoft david', 'daniel']) || pool[0];
+  SEAT_VOICES.m2 = find(['google us english', 'microsoft christopher', 'microsoft eric', 'alex']) || pool[1] || pool[0];
+  SEAT_VOICES.worker = find(['uk english female', 'microsoft aria', 'microsoft jenny', 'samantha', 'microsoft zira']) || pool[2] || pool[0];
+}
+if (window.speechSynthesis) {
+  pickSeatVoices();
+  window.speechSynthesis.onvoiceschanged = pickSeatVoices;
+}
+window.addEventListener('pointerdown', () => { voiceUnlocked = true; }, { once: true });
+
+function speakAloud(text, who) {
+  if (!voiceOutputOn || !voiceUnlocked || !window.speechSynthesis) return;
+  const clean = String(text || '').replace(/[*_#`>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 420);
+  if (!clean) return;
+  const u = new SpeechSynthesisUtterance(clean);
+  if (who === 'm2') { u.voice = SEAT_VOICES.m2; u.pitch = 1.0; u.rate = 1.02; }
+  else if (who === 'worker') { u.voice = SEAT_VOICES.worker; u.pitch = 1.15; u.rate = 1.05; }
+  else { u.voice = SEAT_VOICES.m1; u.pitch = 0.85; u.rate = 1.0; }
+  window.speechSynthesis.speak(u);
+}
+window.toggleVoiceOutput = function () {
+  voiceOutputOn = !voiceOutputOn;
+  if (!voiceOutputOn && window.speechSynthesis) window.speechSynthesis.cancel();
+  const b = document.getElementById('btn-voice');
+  if (b) b.innerHTML = voiceOutputOn ? '&#128266; VOICE: ON' : '&#128263; VOICE: OFF';
+};
+
+let liveBroadcast = false;
+window.toggleLiveBroadcast = function () {
+  liveBroadcast = !liveBroadcast;
+  const b = document.getElementById('btn-broadcast');
+  if (b) {
+    b.textContent = liveBroadcast ? 'LIVE BROADCAST: ON' : 'LIVE BROADCAST: OFF';
+    b.classList.toggle('active', liveBroadcast);
+  }
+};
+
+window.toggleMobileControls = function () {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  const open = bar.classList.toggle('open');
+  const btn = document.getElementById('btn-controls');
+  if (btn) {
+    btn.innerHTML = open ? 'CONTROLS &#9652;' : 'CONTROLS &#9662;';
+    btn.setAttribute('aria-expanded', String(open));
+  }
 };
 
 /* Web Speech API Voice Microphone Toggle */
