@@ -897,7 +897,7 @@
   let carryingWithAvatar = false;
 
   const selectionGizmo = new THREE.Group();
-  const controlNetBox = new THREE.MeshPath ? new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.2), new THREE.MeshBasicMaterial({ color: 0x57e2ff, wireframe: true, transparent: true, opacity: 0.75 })) : new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.2), new THREE.MeshBasicMaterial({ color: 0x57e2ff, wireframe: true, transparent: true, opacity: 0.75 }));
+  const controlNetBox = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.2), new THREE.MeshBasicMaterial({ color: 0x57e2ff, wireframe: true, transparent: true, opacity: 0.75 }));
   controlNetBox.position.y = 1.3;
   selectionGizmo.add(controlNetBox);
 
