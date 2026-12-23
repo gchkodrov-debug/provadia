@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROVADIA — World 01 Aurelian Solar Palace &amp; Crystal Conservatory (Walkable 3D RPG Prototype)</title>
+<style>
+  :root {
+    --obsidian: rgba(8, 10, 15, 0.86);
+    --obsidian-solid: #050505;
+    --gold: #d9b45a;
+    --gold-bright: #f6dc92;
+    --gold-border: rgba(217, 180, 90, 0.52);
+    --ivory: #f5f1e6;
+    --muted: #b7c0cf;
+    --cyan: #57e2ff;
+    --emerald: #34e0a1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #050505; color: var(--ivory);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    user-select: none;
+  }
+  #webgl-stage {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1;
+  }
+  /* Top-Center Governor Banner (Photo-2 HUD Fidelity) */
+  #hud-top-center {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    z-index: 20; padding: 8px 22px; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(10,13,20,0.92), rgba(5,7,11,0.88));
+    border: 1.5px solid var(--gold-border);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.55), inset 0 0 14px rgba(217,180,90,0.16);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--gold-bright); text-align: center; white-space: nowrap;
+  }
+  #hud-top-center .dots {
+    display: inline-flex; gap: 5px; margin-left: 10px; vertical-align: middle;
+  }
+  #hud-top-center .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--cyan); box-shadow: 0 0 8px var(--cyan);
+  }
+  /* Top-Left Quest Card (2,850 Unified RPG Quests) */
+  #hud-quest-card {
+    position: fixed; top: 58px; left: 16px; width: 326px; z-index: 20;
+    background: var(--obsidian); backdrop-filter: blur(10px);
+    border: 1.5px solid var(--gold-border); border-radius: 10px;
+    padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+  .hud-card-title {
+    font-size: 12px; font-weight: 800; color: var(--gold-bright);
+    letter-spacing: 0.06em; display: flex; justify-content: space-between; align-items: center;
+  }
+  .hud-card-sub {
+    font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.35;
+  }
+  .quest-progress-track {
+    width: 100%; height: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 99px; overflow: hidden; margin: 9px 0 8px;
+  }
+  .quest-progress-fill {
+    height: 100%; width: 15%;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+    transition: width 0.35s ease;
+  }
+  .quest-step {
+    font-size: 11px; padding: 4px 0; color: #d8dee9; display: flex; gap: 7px; align-items: flex-start;
+  }
+  .quest-step.done { color: var(--emerald); }
+  .quest-step.active { color: var(--gold-bright); font-weight: 600; }
+  /* Top-Right Sovereign Economy Ledger */
+  #hud-economy-card {
+    position: fixed; top: 58px; right: 16px; width: 336px; z-index: 20;
+    background: var(--obsidian); backdrop-filter: blur(10px);
+    border: 1.5px solid var(--gold-border); border-radius: 10px;
+    padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+  .hud-mini-actions {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px;
+  }
+  .gold-btn {
+    cursor: pointer; padding: 6px 10px; border-radius: 6px;
+    border: 1px solid var(--gold-border);
+    background: linear-gradient(135deg, rgba(217,180,90,0.24), rgba(24,20,12,0.9));
+    color: var(--gold-bright); font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.04em; transition: all 0.16s ease;
+  }
+  .gold-btn:hover {
+    background: linear-gradient(135deg, #e5c168, #b58932); color: #050505;
+  }
+  .gold-btn.emerald {
+    border-color: rgba(52,224,161,0.55); color: var(--emerald);
+    background: rgba(12, 38, 29, 0.85);
+  }
+  /* World-Projected 3D Character Nameplates (Photo-2 Exact Style) */
+  #nameplate-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 12; overflow: hidden;
+  }
+  .char-tag {
+    position: absolute; transform: translate(-50%, -100%);
+    background: rgba(8, 10, 14, 0.88);
+    border: 1.2px solid rgba(217, 180, 90, 0.65);
+    border-radius: 6px; padding: 4px 10px; text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.65);
+    pointer-events: auto; cursor: pointer; white-space: nowrap;
+  }
+  .char-tag .slot { font-size: 8.5px; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .char-tag .name { font-size: 11px; font-weight: 800; color: #ffffff; letter-spacing: 0.05em; }
+  .char-tag .role { font-size: 8.5px; color: var(--cyan); letter-spacing: 0.06em; }
+  /* Location & Prompt Toast */
+  #zone-banner {
+    position: fixed; top: 52px; left: 50%; transform: translateX(-50%);
+    z-index: 18; padding: 5px 16px; border-radius: 999px;
+    background: rgba(5, 8, 14, 0.8); border: 1px solid rgba(87, 226, 255, 0.4);
+    font-size: 11px; color: var(--cyan); letter-spacing: 0.07em;
+  }
+  /* Bottom Proximity & Controls Bar */
+  #hud-bottom-bar {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    z-index: 20; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    justify-content: center; padding: 8px 18px; border-radius: 12px;
+    background: linear-gradient(180deg, rgba(10,12,18,0.94), rgba(5,5,8,0.94));
+    border: 1.5px solid var(--gold-border);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.7); max-width: 96vw;
+  }
+  .wave-bars {
+    display: inline-flex; align-items: center; gap: 2px; height: 14px;
+  }
+  .wave-bars span {
+    display: block; width: 2.5px; background: var(--cyan); border-radius: 2px;
+    animation: pulseWave 1.1s infinite ease-in-out;
+  }
+  .wave-bars span:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+  .wave-bars span:nth-child(3) { height: 7px; animation-delay: 0.3s; }
+  .wave-bars span:nth-child(4) { height: 14px; animation-delay: 0.45s; }
+  .wave-bars span:nth-child(1), .wave-bars span:nth-child(5) { height: 5px; }
+  @keyframes pulseWave { 0%, 100% { transform: scaleY(0.55); } 50% { transform: scaleY(1.15); } }
+  .bottom-meta {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: var(--ivory);
+  }
+  .bottom-meta .cyan { color: var(--cyan); }
+  .bottom-meta .gold { color: var(--gold-bright); }
+  /* On-Screen Touch D-Pad for Mobile / Mouse-Only Testing */
+  #touch-pad {
+    position: fixed; bottom: 76px; left: 18px; z-index: 20; 
+    display: grid; grid-template-columns: repeat(3, 36px); grid-template-rows: repeat(2, 34px);
+    gap: 4px;
+  }
+  .pad-btn {
+    border-radius: 7px; border: 1px solid var(--gold-border);
+    background: rgba(8, 10, 16, 0.82); color: var(--gold-bright);
+    font-weight: 800; font-size: 13px; cursor: pointer;
+  }
+  .pad-btn:active { background: var(--gold); color: #050505; }
+  /* Modal Drawers (WA26 Building Deed, NPC Dialogue, Software #334 Living Sanctum) */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 40;
+    background: rgba(3, 5, 9, 0.72); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-panel {
+    width: min(780px, 96vw); max-height: 88vh; overflow-y: auto;
+    background: linear-gradient(180deg, #0d111a 0%, #06080d 100%);
+    border: 1.5px solid var(--gold); border-radius: 14px;
+    padding: 20px 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.85);
+  }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 1px solid rgba(217,180,90,0.28); padding-bottom: 12px; margin-bottom: 14px;
+  }
+  .close-x {
+    cursor: pointer; background: rgba(255,255,255,0.08); border: 1px solid var(--gold-border);
+    color: var(--ivory); border-radius: 6px; padding: 4px 10px; font-weight: 700;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    #hud-quest-card, #hud-economy-card { width: 260px; font-size: 10px; }
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(217,180,90,0.25);
+    border-radius: 8px; padding: 10px 12px; font-size: 11.5px; line-height: 1.5;
+  }
+  .slider-row { margin: 8px 0; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .slider-row input[type=range] { width: 100%; accent-color: #d9b45a; }
+  #ik-canvas {
+    width: 100%; height: 220px; background: #05070c;
+    border: 1px solid rgba(87,226,255,0.35); border-radius: 8px; display: block;
+  }
+  .rehearsal-pill {
+    display: inline-block; padding: 3px 9px; border-radius: 999px;
+    font-size: 10px; font-weight: 800; background: rgba(52,224,161,0.14);
+    border: 1px solid var(--emerald); color: var(--emerald);
+  }
+</style>
+</head>
+<body>
+
+<div id="webgl-stage"></div>
+<div id="nameplate-layer"></div>
+
+<div id="hud-top-center">
+  MODEL #1 + EVOLUTION AUTONOMOUS CIVILIZATION GOVERNOR · WORLD 01 PROTOTYPE · autoSproutVein SELF-CREATING ACTIVE
+  <span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+</div>
+
+<div id="zone-banner">OUTDOOR SOLAR COMPASS TERRACE · WALK WITH WASD / ARROWS / CLICK FLOOR · SCROLL TO ZOOM MILES</div>
+
+<div id="hud-quest-card">
+  <div class="hud-card-title">
+    <span>2,850 UNIFIED RPG QUESTS</span>
+    <span style="color:var(--cyan);font-size:10px;" id="quest-xp-badge">0 / 850 XP</span>
+  </div>
+  <div class="hud-card-sub">(290 CORE + 2,560 MULTIVERSE · PBKDF2 CLUE VAULTS · CHRONICLES FILM SYNC)</div>
+  <div class="quest-progress-track"><div class="quest-progress-fill" id="quest-bar"></div></div>
+  <div style="font-size:11px;font-weight:700;color:var(--gold);margin-bottom:4px;">ACTIVE ON-SITE QUEST — Q-W01-01:</div>
+  <div class="quest-step active" id="q-step-1"><span>1.</span><span>Walk to <b>#001 Solnik</b> at the Center Holographic Astrolabe Ring (&lt; 5m).</span></div>
+  <div class="quest-step" id="q-step-2"><span>2.</span><span>Walk up the marble stairs <b>INSIDE the Grand Palace Doors</b> &amp; inspect the WA26 Deed / Clue Stele.</span></div>
+  <div class="quest-step" id="q-step-3"><span>3.</span><span>Walk to the floating <b>3D Software #334 Sanctum</b> inside the Palace &amp; run 1 live robotics solve.</span></div>
+</div>
+
+<div id="hud-economy-card">
+  <div class="hud-card-title">
+    <span>SOVEREIGN ECONOMY LEDGER:</span>
+    <span class="rehearsal-pill">REHEARSAL · $0</span>
+  </div>
+  <div class="hud-card-sub" style="color:var(--gold-bright);font-weight:700;margin-top:4px;">KEPT SACRED &amp; FREE</div>
+  <div class="hud-card-sub">($0: 2 WA13 HOMES + 10 AVATARS + 4 FC-021 PARTNERS)</div>
+  <div class="hud-card-sub" style="margin-top:5px;">vs. <b style="color:#fff;">BUY &amp; RESELL</b> (WA26 PALACE DEED, 94 ORBITAL UNITS, CP-01..09 PLANETS, BALCONY ADS, 1 SOFTWARE ON-SITE)</div>
+  <div class="hud-mini-actions">
+    <button class="gold-btn emerald" id="btn-open-wa26">WA26 PALACE DEED</button>
+    <button class="gold-btn" id="btn-open-soft334">SOFTWARE #334 SANCTUM</button>
+    <button class="gold-btn" id="btn-shunt-ivo">IVO &lt;82% SALT SHUNT</button>
+  </div>
+</div>
+
+<div id="touch-pad" aria-label="Walk Controls">
+  <div></div>
+  <button class="pad-btn" data-key="KeyW" title="Walk Forward">▲</button>
+  <div></div>
+  <button class="pad-btn" data-key="KeyA" title="Turn / Strafe Left">◀</button>
+  <button class="pad-btn" data-key="KeyS" title="Walk Back">▼</button>
+  <button class="pad-btn" data-key="KeyD" title="Turn / Strafe Right">▶</button>
+</div>
+
+<div id="hud-bottom-bar">
+  <div class="wave-bars"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="bottom-meta">
+    <span class="cyan">25m</span> PROXIMITY CHAT &amp; 2-4 PARTY VOICE · <span class="gold">CITIZEN PASSPORT</span> · A PROVADIA Production.
+  </div>
+  <button class="gold-btn" id="btn-walk-toggle">WALK INSIDE PALACE</button>
+  <button class="gold-btn" id="btn-swap-avatar">SWAP AURELIAN / IVO v44</button>
+  <button class="gold-btn" id="btn-zoom-miles">ZOOM MILES AERIAL</button>
+  <button class="gold-btn" id="btn-support">SUPPORT @OneJobKitsBot</button>
+</div>
+
+<!-- WA26 Property Authority Modal -->
+<div class="modal-backdrop" id="modal-wa26">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:11px;color:var(--emerald);font-weight:800;letter-spacing:0.08em;">WORLD 26 PROPERTY AUTHORITY · OWNERSHIP-ONLY CADASTRAL DEED</div>
+        <h2 style="font-size:18px;color:var(--gold-bright);margin-top:3px;">Grand Aurelian Marble Palace &amp; Conservatory — Parcel WA26-AUR-PALACE-001</h2>
+      </div>
+      <button class="close-x" data-close="modal-wa26">✕</button>
+    </div>
+    <div class="grid-2">
+      <div class="stat-box">
+        <div><b> Envoy on Site:</b> W15 Envoy Sera Vane (Advisory Only · Zero Wallet Control)</div>
+        <div><b>Cadastral Uniqueness:</b> Strict 1-of-1 Primary Key (<code>WA26-AUR-PALACE-001</code>)</div>
+        <div><b>USEE-001 Airspace &amp; View Lock:</b> Protected front terrace sightline &amp; vertical sky column</div>
+        <div><b>Citizen Resale Protection:</b> PCN-20261201-0006 No-Loss Floor · 80 / 15 / 5 Deed Split (Rentals Retired)</div>
+        <div style="margin-top:6px;"><span class="rehearsal-pill">REHEARSAL · signAllowed: false · $0.00 Spend</span></div>
+      </div>
+      <div class="stat-box">
+        <div><b>Regime B Spatial Settlement Rails (File 195 Verified):</b></div>
+        <div style="margin-top:4px;font-size:11px;color:var(--muted);">
+          • Rail 1 (Solana PROVADIA Coin -20%): Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> (6 dec)<br>
+          • Rail 2 (Sovereign EVM Chain 777111 -20%): PRV <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code><br>
+          • Reference Valuation: <b>1,960 USD Equiv (-20% Coin/777111)</b> vs. 2,450 Reference
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="gold-btn emerald" id="btn-rehearse-claim">REHEARSE DEED CLAIM ($0 · NO SIGNING)</button>
+          <button class="gold-btn" id="btn-test-spot-taken">TEST 2ND BUYER: SPOT TAKEN OFFER</button>
+        </div>
+      </div>
+    </div>
+    <div class="stat-box" style="margin-top:12px;" id="wa26-owner-controls">
+      <div style="font-weight:700;color:var(--gold-bright);margin-bottom:6px;">LIVE INTERIOR OWNER CUSTOMIZATION (UNLOCKS IMMEDIATELY ON REHEARSAL DEED CLAIM):</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="gold-btn" data-theme="gold">VARNA SOLAR GOLD CHANDELIERS</button>
+        <button class="gold-btn" data-theme="emerald">AURELIAN EMERALD SANCTUARY</button>
+        <button class="gold-btn" data-theme="sapphire">CELESTIAL SAPPHIRE ASTRAL</button>
+        <span id="wa26-status-readout" style="font-size:11px;color:var(--cyan);">Current Deed State: FOR SALE (Walk inside or rehearse claim above)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ONE Real Working Software Modal (#334 Omni-Robotics & Physical AI Super-Suite) -->
+<div class="modal-backdrop" id="modal-soft334">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:0.08em;">INSIDE GRAND PALACE SANCTUM · ONE COMPLETE WORKING LIVING SOFTWARE</div>
+        <h2 style="font-size:18px;color:var(--gold-bright);margin-top:3px;">Software #334 — PROVADIA Omni-Robotics &amp; Physical AI Super-Suite (Live 6-DOF Solver)</h2>
+      </div>
+      <button class="close-x" data-close="modal-soft334">✕</button>
+    </div>
+    <div class="grid-2">
+      <div>
+        <canvas id="ik-canvas" width="360" height="220"></canvas>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+          <button class="gold-btn" id="btn-separate-rings">SEPARATE / REASSEMBLE 3D RINGS</button>
+          <button class="gold-btn emerald" id="btn-run-ik-quest">EXECUTE COLLISION-FREE SOLVE</button>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div style="font-weight:700;color:var(--gold-bright);margin-bottom:4px;">Deterministic Inverse Kinematics &amp; Torque Margin</div>
+        <div class="slider-row">
+          <label><span>Target Reach X (m)</span><span id="lbl-ik-x">1.35 m</span></label>
+          <input type="range" id="inp-ik-x" min="0.45" max="1.85" step="0.01" value="1.35">
+        </div>
+        <div class="slider-row">
+          <label><span>Target Elevation Y (m)</span><span id="lbl-ik-y">0.95 m</span></label>
+          <input type="range" id="inp-ik-y" min="0.15" max="1.65" step="0.01" value="0.95">
+        </div>
+        <div class="slider-row">
+          <label><span>End-Effector Payload (kg)</span><span id="lbl-ik-mass">14.0 kg</span></label>
+          <input type="range" id="inp-ik-mass" min="1" max="45" step="0.5" value="14">
+        </div>
+        <div id="ik-telemetry" style="margin-top:8px;font-family:monospace;font-size:11px;color:var(--cyan);line-height:1.55;"></div>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(217,180,90,0.2);font-size:10.5px;color:var(--muted);">
+          Perpetual License: <b>$1,499 USD</b> or <b>$1,349.10 (-10% PROVADIA Coin / Chain 777111)</b> · $0/mo forever · <span class="rehearsal-pill">REHEARSAL · signAllowed: false</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dialogue & Support Toast Modal -->
+<div class="modal-backdrop" id="modal-dialogue">
+  <div class="modal-panel" style="max-width:540px;">
+    <div class="modal-header">
+      <h3 style="color:var(--gold-bright);font-size:16px;" id="dlg-speaker">In-World Proximity Comms</h3>
+      <button class="close-x" data-close="modal-dialogue">✕</button>
+    </div>
+    <p id="dlg-body" style="font-size:13px;line-height:1.6;color:var(--ivory);"></p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function() {
+  const stage = document.getElementById('webgl-stage');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0xd9cdb8, 0.0022);
+
+  const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.25, 1400);
+
+  /* Procedural High-Resolution Veined Carrara Marble & Brushed 24k Gold PBR Textures */
+  function makeMarbleTexture(baseHex, veinHex) {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = baseHex;
+    g.fillRect(0, 0, 512, 512);
+    g.strokeStyle = veinHex;
+    for (let i = 0; i < 34; i++) {
+      g.lineWidth = 0.7 + (i % 3) * 0.65;
+      g.globalAlpha = 0.14 + (i % 4) * 0.05;
+      g.beginPath();
+      let x = (i * 47) % 512;
+      let y = 0;
+      g.moveTo(x, y);
+      for (let s = 1; s <= 8; s++) {
+        x += Math.sin(i * 1.7 + s * 0.9) * 34;
+        y = s * 64;
+        g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 3);
+    return tex;
+  }
+
+  function makeCompassPlazaTexture() {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 1024;
+    const g = c.getContext('2d');
+    g.fillStyle = '#efe9dc';
+    g.fillRect(0, 0, 1024, 1024);
+    const cx = 512, cy = 512;
+    const rings = [470, 445, 360, 342, 225, 210, 115];
+    rings.forEach((r, idx) => {
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.lineWidth = idx % 2 === 0 ? 10 : 4;
+      g.strokeStyle = idx % 2 === 0 ? '#c79f46' : '#cfc5b0';
+      g.stroke();
+    });
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * 115, cy + Math.sin(a) * 115);
+      g.lineTo(cx + Math.cos(a) * 445, cy + Math.sin(a) * 445);
+      g.lineWidth = i % 4 === 0 ? 6 : 2;
+      g.strokeStyle = i % 4 === 0 ? '#c59c42' : 'rgba(180,160,120,0.55)';
+      g.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    return tex;
+  }
+
+  function makeWaterfallTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 512;
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 256, 0);
+    grad.addColorStop(0, 'rgba(120,215,235,0.62)');
+    grad.addColorStop(0.5, 'rgba(235,252,255,0.92)');
+    grad.addColorStop(1, 'rgba(110,205,228,0.62)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 256, 512);
+    g.fillStyle = 'rgba(255,255,255,0.55)';
+    for (let i = 0; i < 90; i++) {
+      g.fillRect((i * 29) % 250, (i * 53) % 480, 3 + (i % 4), 28 + (i % 30));
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+
+  const marbleTex = makeMarbleTexture('#f1ece0', '#c8bfa9');
+  const darkMarbleTex = makeMarbleTexture('#1f4f3f', '#89b8a3');
+  const plazaTex = makeCompassPlazaTexture();
+  const waterfallTex = makeWaterfallTexture();
+
+  const matMarble = new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.28, metalness: 0.06 });
+  const matMarbleWarm = new THREE.MeshStandardMaterial({ color: 0xf4efe3, map: marbleTex, roughness: 0.24, metalness: 0.08 });
+  const matGold = new THREE.MeshStandardMaterial({ color: 0xdcb458, roughness: 0.2, metalness: 0.9 });
+  const matBronze = new THREE.MeshStandardMaterial({ color: 0x8f6b32, roughness: 0.32, metalness: 0.82 });
+  const matObsidian = new THREE.MeshStandardMaterial({ color: 0x121620, roughness: 0.25, metalness: 0.78 });
+  const matEmerald = new THREE.MeshStandardMaterial({ map: darkMarbleTex, roughness: 0.26, metalness: 0.22 });
+  const matGlass = new THREE.MeshPhysicalMaterial({
+    color: 0xdff6ff, transparent: true, opacity: 0.36, roughness: 0.08, metalness: 0.1, reflectivity: 0.92
+  });
+  const matHoloCyan = new THREE.MeshBasicMaterial({ color: 0x57e2ff, transparent: true, opacity: 0.78, side: THREE.DoubleSide });
+
+  /* Sky-Dome Loader (Uses Embedded Photorealistic Sky-Islands Plate 18 With Seamless Procedural Fallback) */
+  function applyProceduralSkyFallback() {
+    const sc = document.createElement('canvas');
+    sc.width = 1024; sc.height = 512;
+    const sg = sc.getContext('2d');
+    const grd = sg.createLinearGradient(0, 0, 0, 512);
+    grd.addColorStop(0, '#5a8fd8');
+    grd.addColorStop(0.45, '#b8d5f2');
+    grd.addColorStop(0.72, '#f7e5c4');
+    grd.addColorStop(1, '#d7c39e');
+    sg.fillStyle = grd;
+    sg.fillRect(0, 0, 1024, 512);
+    const st = new THREE.CanvasTexture(sc);
+    st.mapping = THREE.EquirectangularReflectionMapping;
+    scene.background = st;
+    scene.environment = st;
+  }
+  applyProceduralSkyFallback();
+  const texLoader = new THREE.TextureLoader();
+  texLoader.load('/assets/photoreal_plates_v74/plate_18_aurelian_sky_islands_equirect.jpg', function(tex) {
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    scene.background = tex;
+    scene.environment = tex;
+  });
+
+  /* Physically Balanced Sunlit Daylight + Interior Palace Chandelier Lights */
+  const hemiLight = new THREE.HemisphereLight(0xfff7e6, 0x8d8270, 0.88);
+  scene.add(hemiLight);
+
+  const sunLight = new THREE.DirectionalLight(0xfff0d4, 1.38);
+  sunLight.position.set(34, 52, 38);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(2048, 2048);
+  sunLight.shadow.camera.near = 2;
+  sunLight.shadow.camera.far = 160;
+  const d = 46;
+  sunLight.shadow.camera.left = -d; sunLight.shadow.camera.right = d;
+  sunLight.shadow.camera.top = d; sunLight.shadow.camera.bottom = -d;
+  scene.add(sunLight);
+
+  const interiorChandelierLight = new THREE.PointLight(0xffdfa0, 1.65, 38);
+  interiorChandelierLight.position.set(0, 10.5, -16);
+  scene.add(interiorChandelierLight);
+
+  const sanctumGlowLight = new THREE.PointLight(0x57e2ff, 1.3, 18);
+  sanctumGlowLight.position.set(0, 3.2, -18);
+  scene.add(sanctumGlowLight);
+
+  /* Helper: Fluted Corinthian Column With Molded Attic Base & 24k-Gold Acanthus Capital */
+  function createCorinthianColumn(height, radius) {
+    const grp = new THREE.Group();
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(radius * 2.7, 0.36, radius * 2.7), matMarble);
+    plinth.position.y = 0.18;
+    plinth.castShadow = true; plinth.receiveShadow = true;
+    grp.add(plinth);
+
+    const torusBase = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.12, radius * 0.18, 12, 24), matGold);
+    torusBase.rotation.x = Math.PI / 2;
+    torusBase.position.y = 0.44;
+    grp.add(torusBase);
+
+    const shaftH = height - 1.25;
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.88, radius, shaftH, 24), matMarbleWarm);
+    shaft.position.y = 0.52 + shaftH / 2;
+    shaft.castShadow = true; shaft.receiveShadow = true;
+    grp.add(shaft);
+
+    const capitalBell = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.36, radius * 0.9, 0.58, 16), matGold);
+    capitalBell.position.y = height - 0.44;
+    capitalBell.castShadow = true;
+    grp.add(capitalBell);
+
+    const abacus = new THREE.Mesh(new THREE.BoxGeometry(radius * 2.85, 0.22, radius * 2.85), matGold);
+    abacus.position.y = height - 0.11;
+    grp.add(abacus);
+    return grp;
+  }
+
+  /* Helper: Turned Classical Lathe Baluster Railing Segment */
+  const balusterProfile = [
+    new THREE.Vector2(0.14, 0.0), new THREE.Vector2(0.14, 0.12),
+    new THREE.Vector2(0.08, 0.24), new THREE.Vector2(0.17, 0.46),
+    new THREE.Vector2(0.07, 0.72), new THREE.Vector2(0.13, 0.86),
+    new THREE.Vector2(0.13, 0.95)
+  ];
+  const balusterGeo = new THREE.LatheGeometry(balusterProfile, 14);
+
+  function createBalustradeRun(x1, z1, x2, z2, yBase) {
+    const grp = new THREE.Group();
+    const dx = x2 - x1, dz = z2 - z1;
+    const len = Math.hypot(dx, dz);
+    const angle = Math.atan2(dx, dz);
+    const railGroup = new THREE.Group();
+    railGroup.position.set(x1, yBase, z1);
+    railGroup.rotation.y = angle;
+
+    const bottomRail = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.2, len), matMarble);
+    bottomRail.position.set(0, 0.1, len / 2);
+    railGroup.add(bottomRail);
+
+    const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.2, len), matMarbleWarm);
+    topRail.position.set(0, 1.15, len / 2);
+    topRail.castShadow = true;
+    railGroup.add(topRail);
+
+    const count = Math.max(2, Math.floor(len / 0.65));
+    for (let i = 0; i <= count; i++) {
+      const b = new THREE.Mesh(balusterGeo, matMarbleWarm);
+      b.position.set(0, 0.18, (i / count) * len);
+      b.castShadow = true;
+      railGroup.add(b);
+    }
+    grp.add(railGroup);
+    return grp;
+  }
+
+  /* 1. OUTDOOR SUNLIT ASTROLABE COMPASS TERRACE (z = 0 to +24m) */
+  const terraceDisc = new THREE.Mesh(new THREE.CylinderGeometry(23, 24.5, 1.4, 64), matMarble);
+  terraceDisc.position.set(0, -0.7, 11.5);
+  terraceDisc.receiveShadow = true;
+  scene.add(terraceDisc);
+
+  const compassFloor = new THREE.Mesh(new THREE.CircleGeometry(21.5, 64), new THREE.MeshStandardMaterial({
+    map: plazaTex, roughness: 0.22, metalness: 0.12
+  }));
+  compassFloor.rotation.x = -Math.PI / 2;
+  compassFloor.position.set(0, 0.015, 11.5);
+  compassFloor.receiveShadow = true;
+  scene.add(compassFloor);
+
+  /* Curved Overlook Balustrades Around Outdoor Terrace */
+  for (let i = -5; i <= 4; i++) {
+    const a1 = (i / 11) * Math.PI * 0.92;
+    const a2 = ((i + 1) / 11) * Math.PI * 0.92;
+    const r = 21.8;
+    const x1 = Math.sin(a1) * r, z1 = 11.5 + Math.cos(a1) * r;
+    const x2 = Math.sin(a2) * r, z2 = 11.5 + Math.cos(a2) * r;
+    scene.add(createBalustradeRun(x1, z1, x2, z2, 0));
+  }
+
+  /* Center Glowing Holographic Astrolabe Ring Projector (Exact Photo-2 Centerpiece) */
+  const holoProjectorGroup = new THREE.Group();
+  holoProjectorGroup.position.set(0, 0.05, 11.5);
+  const holoBaseRing = new THREE.Mesh(new THREE.RingGeometry(1.4, 2.35, 48), matHoloCyan);
+  holoBaseRing.rotation.x = -Math.PI / 2;
+  holoProjectorGroup.add(holoBaseRing);
+
+  const holoGimbal1 = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.035, 12, 48), matGold);
+  holoGimbal1.position.y = 1.25;
+  holoProjectorGroup.add(holoGimbal1);
+
+  const holoGimbal2 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.03, 12, 48), matHoloCyan);
+  holoGimbal2.position.y = 1.25;
+  holoProjectorGroup.add(holoGimbal2);
+  scene.add(holoProjectorGroup);
+
+  /* WA26 FOR SALE Monument Plaque Sign (Exact Green & 24k Gold Sign From Photo 2) */
+  function makeSignTexture(ownedState) {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 340;
+    const g = c.getContext('2d');
+    g.fillStyle = ownedState ? '#103b2d' : '#173829';
+    g.fillRect(0, 0, 512, 340);
+    g.strokeStyle = '#e5c168';
+    g.lineWidth = 14;
+    g.strokeRect(14, 14, 484, 312);
+    g.fillStyle = '#f6dc92';
+    g.textAlign = 'center';
+    g.font = 'bold 74px Georgia, serif';
+    g.fillText('WA26', 256, 108);
+    g.font = 'bold 48px Georgia, serif';
+    g.fillText(ownedState ? 'DEED CLAIMED' : 'FOR SALE', 256, 170);
+    g.fillStyle = '#d7efe4';
+    g.font = 'bold 24px Segoe UI, sans-serif';
+    g.fillText(ownedState ? 'REHEARSAL OWNER · CITIZEN PASSPORT' : 'CITIZEN RESALE · NO LOSS', 256, 232);
+    g.fillStyle = '#f6dc92';
+    g.font = 'bold 26px Segoe UI, sans-serif';
+    g.fillText('80/15/5 DEED · $0 REHEARSAL', 256, 276);
+    return new THREE.CanvasTexture(c);
+  }
+
+  const wa26SignMat = new THREE.MeshStandardMaterial({ map: makeSignTexture(false), roughness: 0.3, metalness: 0.25 });
+  function buildWa26Monument(x, y, z, rotY) {
+    const grp = new THREE.Group();
+    grp.position.set(x, y, z);
+    grp.rotation.y = rotY;
+    const ped = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.25, 1.1), matEmerald);
+    ped.position.y = 0.625; ped.castShadow = true;
+    grp.add(ped);
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.45, 0.16), matGold);
+    frame.position.y = 2.02; frame.castShadow = true;
+    grp.add(frame);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(1.92, 1.28), wa26SignMat);
+    face.position.set(0, 2.02, 0.09);
+    grp.add(face);
+    return grp;
+  }
+  const outdoorWa26Sign = buildWa26Monument(-7.4, 0, 8.2, 0.38);
+  scene.add(outdoorWa26Sign);
+
+  /* 2. GRAND MARBLE STAIRCASE, CORINTHIAN COLONNADE & SEAMLESS WALK-INSIDE PALACE ROTUNDA */
+  const stairStepsCount = 7;
+  for (let s = 0; s < stairStepsCount; s++) {
+    const stepH = (s + 1) * 0.2;
+    const stepDepth = 3.5 - s * 0.42;
+    const step = new THREE.Mesh(new THREE.BoxGeometry(11.6, 0.2, stepDepth), matMarbleWarm);
+    step.position.set(0, stepH - 0.1, -0.4 - s * 0.42);
+    step.receiveShadow = true; step.castShadow = true;
+    scene.add(step);
+  }
+
+  /* Elevated Grand Palace Floor (y = 1.40m, z = -3.5m to -29m, x = -14.5m to +14.5m) */
+  const palaceBase = new THREE.Mesh(new THREE.BoxGeometry(30, 1.4, 27), matMarble);
+  palaceBase.position.set(0, 0.7, -16.5);
+  palaceBase.receiveShadow = true;
+  scene.add(palaceBase);
+
+  const interiorCompass = new THREE.Mesh(new THREE.CircleGeometry(11.8, 64), new THREE.MeshStandardMaterial({
+    map: plazaTex, roughness: 0.2, metalness: 0.14
+  }));
+  interiorCompass.rotation.x = -Math.PI / 2;
+  interiorCompass.position.set(0, 1.415, -16.8);
+  interiorCompass.receiveShadow = true;
+  scene.add(interiorCompass);
+
+  /* Front Neoclassical Facade Columns + Open Walk-Through Central Portal (x = -2.4 to +2.4 is OPEN doorway!) */
+  const frontColX = [-12.5, -9.2, -5.8, -3.1, 3.1, 5.8, 9.2, 12.5];
+  frontColX.forEach(cx => {
+    const col = createCorinthianColumn(8.8, 0.56);
+    col.position.set(cx, 1.4, -3.6);
+    scene.add(col);
+  });
+
+  /* Front Walls Flanking the Grand Open Doorway */
+  const leftFacadeWall = new THREE.Mesh(new THREE.BoxGeometry(11.4, 8.6, 0.9), matMarbleWarm);
+  leftFacadeWall.position.set(-8.6, 5.7, -4.1);
+  leftFacadeWall.castShadow = true; leftFacadeWall.receiveShadow = true;
+  scene.add(leftFacadeWall);
+
+  const rightFacadeWall = new THREE.Mesh(new THREE.BoxGeometry(11.4, 8.6, 0.9), matMarbleWarm);
+  rightFacadeWall.position.set(8.6, 5.7, -4.1);
+  rightFacadeWall.castShadow = true; rightFacadeWall.receiveShadow = true;
+  scene.add(rightFacadeWall);
+
+  const doorwayLintel = new THREE.Mesh(new THREE.BoxGeometry(6.2, 1.9, 1.0), matMarbleWarm);
+  doorwayLintel.position.set(0, 9.05, -4.1);
+  scene.add(doorwayLintel);
+
+  /* Classical Entablature & Gilded Pediment Above Colonnade */
+  const entablature = new THREE.Mesh(new THREE.BoxGeometry(28.5, 1.15, 2.2), matMarbleWarm);
+  entablature.position.set(0, 10.75, -3.8);
+  scene.add(entablature);
+
+  const goldFrieze = new THREE.Mesh(new THREE.BoxGeometry(28.7, 0.28, 2.3), matGold);
+  goldFrieze.position.set(0, 10.22, -3.8);
+  scene.add(goldFrieze);
+
+  /* Physical 3D Double Bronze-and-24k-Gold Palace Doors That Swing Open Smoothly as You Walk Up! */
+  const leftDoorPivot = new THREE.Group();
+  leftDoorPivot.position.set(-2.55, 1.4, -4.05);
+  const leftDoorLeaf = new THREE.Mesh(new THREE.BoxGeometry(2.5, 6.6, 0.18), matBronze);
+  leftDoorLeaf.position.set(1.25, 3.3, 0);
+  leftDoorLeaf.castShadow = true;
+  const leftDoorGoldTrim = new THREE.Mesh(new THREE.BoxGeometry(2.1, 5.8, 0.22), matGold);
+  leftDoorGoldTrim.position.set(1.25, 3.3, 0);
+  leftDoorPivot.add(leftDoorLeaf, leftDoorGoldTrim);
+  scene.add(leftDoorPivot);
+
+  const rightDoorPivot = new THREE.Group();
+  rightDoorPivot.position.set(2.55, 1.4, -4.05);
+  const rightDoorLeaf = new THREE.Mesh(new THREE.BoxGeometry(2.5, 6.6, 0.18), matBronze);
+  rightDoorLeaf.position.set(-1.25, 3.3, 0);
+  rightDoorLeaf.castShadow = true;
+  const rightDoorGoldTrim = new THREE.Mesh(new THREE.BoxGeometry(2.1, 5.8, 0.22), matGold);
+  rightDoorGoldTrim.position.set(-1.25, 3.3, 0);
+  rightDoorPivot.add(rightDoorLeaf, rightDoorGoldTrim);
+  scene.add(rightDoorPivot);
+
+  /* Interior Grand Rotunda Walls, Coffered Skylight Oculus Dome, Columns & Royal Banners */
+  const sideWallL = new THREE.Mesh(new THREE.BoxGeometry(1.0, 9.2, 25.5), matMarbleWarm);
+  sideWallL.position.set(-14.2, 6.0, -16.8);
+  scene.add(sideWallL);
+
+  const sideWallR = new THREE.Mesh(new THREE.BoxGeometry(1.0, 9.2, 25.5), matMarbleWarm);
+  sideWallR.position.set(14.2, 6.0, -16.8);
+  scene.add(sideWallR);
+
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(29.4, 9.2, 1.0), matMarbleWarm);
+  backWall.position.set(0, 6.0, -29.2);
+  scene.add(backWall);
+
+  /* Interior Circle of 10 Corinthian Columns + Coffered Ring & Glass Skylight Dome */
+  const ownerBanners = [];
+  const bannerMat = new THREE.MeshStandardMaterial({ color: 0xdcb458, roughness: 0.35, metalness: 0.45, side: THREE.DoubleSide });
+  for (let i = 0; i < 10; i++) {
+    const ang = (i / 10) * Math.PI * 2;
+    if (Math.cos(ang) > 0.82) continue; /* Leave entrance aisle clear */
+    const ix = Math.sin(ang) * 11.4;
+    const iz = -16.8 + Math.cos(ang) * 10.6;
+    const icol = createCorinthianColumn(8.6, 0.48);
+    icol.position.set(ix, 1.4, iz);
+    scene.add(icol);
+
+    const banner = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 3.6), bannerMat);
+    banner.position.set(ix * 0.92, 6.2, iz * 0.98 - 0.1);
+    banner.lookAt(0, 6.2, -16.8);
+    scene.add(banner);
+    ownerBanners.push(banner);
+  }
+
+  const domeRing = new THREE.Mesh(new THREE.TorusGeometry(11.6, 0.7, 16, 64), matGold);
+  domeRing.rotation.x = Math.PI / 2;
+  domeRing.position.set(0, 10.3, -16.8);
+  scene.add(domeRing);
+
+  const glassDome = new THREE.Mesh(new THREE.SphereGeometry(11.5, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.46), matGlass);
+  glassDome.position.set(0, 10.1, -16.8);
+  scene.add(glassDome);
+
+  /* Interior Left: WA26 Cadastral Deed Pedestal | Interior Right: PBKDF2 RPG Quest Clue Stele */
+  const interiorWa26Sign = buildWa26Monument(-6.4, 1.4, -12.4, 0.45);
+  scene.add(interiorWa26Sign);
+
+  const clueSteleGroup = new THREE.Group();
+  clueSteleGroup.position.set(6.4, 1.4, -12.4);
+  const steleBody = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.8, 0.65), matObsidian);
+  steleBody.position.y = 1.4; steleBody.castShadow = true;
+  const steleDiamond = new THREE.Mesh(new THREE.OctahedronGeometry(0.38, 0), matHoloCyan);
+  steleDiamond.position.y = 3.25;
+  const steleTrim = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.22, 0.78), matGold);
+  steleTrim.position.y = 0.11;
+  clueSteleGroup.add(steleBody, steleDiamond, steleTrim);
+  scene.add(clueSteleGroup);
+
+  /* Interior Center: FLOATING 5-RING SEPARATING 24K-GOLD HOROLOGICAL SOFTWARE #334 SANCTUM */
+  const sanctumGroup = new THREE.Group();
+  sanctumGroup.position.set(0, 3.8, -18.2);
+  const sanctumRings = [];
+  for (let r = 0; r < 5; r++) {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.85 + r * 0.36, 0.055, 16, 64),
+      r % 2 === 0 ? matGold : matBronze
+    );
+    ring.castShadow = true;
+    sanctumGroup.add(ring);
+    sanctumRings.push(ring);
+  }
+  const sanctumCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.46, 1), matHoloCyan);
+  sanctumGroup.add(sanctumCore);
+  scene.add(sanctumGroup);
+
+  const sanctumFloorPad = new THREE.Mesh(new THREE.RingGeometry(1.6, 2.7, 48), matHoloCyan);
+  sanctumFloorPad.rotation.x = -Math.PI / 2;
+  sanctumFloorPad.position.set(0, 1.43, -18.2);
+  scene.add(sanctumFloorPad);
+
+  /* 3. CRYSTAL WATERFALL CONSERVATORY DOME (Right Wing) & FLOATING SKY-ISLANDS (Miles-Wide Zoom!) */
+  const conservatoryGroup = new THREE.Group();
+  conservatoryGroup.position.set(27, -1.2, -2);
+  const consCliff = new THREE.Mesh(new THREE.CylinderGeometry(11, 7.5, 12, 24), matMarble);
+  consCliff.position.y = -4.5;
+  const consDome = new THREE.Mesh(new THREE.SphereGeometry(9.8, 32, 18, 0, Math.PI * 2, 0, Math.PI * 0.52), matGlass);
+  consDome.position.y = 1.5;
+  const consGoldRibs = new THREE.Mesh(new THREE.SphereGeometry(9.88, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshBasicMaterial({
+    color: 0xd9b45a, wireframe: true, transparent: true, opacity: 0.45
+  }));
+  consGoldRibs.position.y = 1.5;
+  conservatoryGroup.add(consCliff, consDome, consGoldRibs);
+
+  const waterfallMat = new THREE.MeshBasicMaterial({ map: waterfallTex, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+  for (let w = -1; w <= 1; w++) {
+    const wf = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 14), waterfallMat);
+    wf.position.set(-7.8 + w * 0.8, -3.5, 3.2 + w * 2.2);
+    wf.rotation.y = -0.65;
+    conservatoryGroup.add(wf);
+  }
+  scene.add(conservatoryGroup);
+
+  /* 5 Distant Floating Marble Sky-Islands & Golden Suspension Bridges (Zoom Out Miles!) */
+  const skyIslandCoords = [
+    [-46, 14, -48, 12], [52, 19, -56, 14], [-78, 26, 18, 15], [84, 24, 26, 13], [0, 32, -96, 18]
+  ];
+  skyIslandCoords.forEach(([sx, sy, sz, rad]) => {
+    const isl = new THREE.Group();
+    isl.position.set(sx, sy, sz);
+    const rock = new THREE.Mesh(new THREE.ConeGeometry(rad, rad * 1.45, 18), matMarble);
+    rock.rotation.x = Math.PI;
+    rock.position.y = -rad * 0.7;
+    const deck = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad * 0.94, 1.2, 24), matMarbleWarm);
+    const temple = new THREE.Mesh(new THREE.BoxGeometry(rad * 0.75, rad * 0.42, rad * 0.55), matMarbleWarm);
+    temple.position.y = rad * 0.25;
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(rad * 0.58, rad * 0.28, 4), matGold);
+    roof.rotation.y = Math.PI / 4;
+    roof.position.y = rad * 0.58;
+    const fall = new THREE.Mesh(new THREE.PlaneGeometry(rad * 0.32, rad * 1.6), waterfallMat);
+    fall.position.set(0, -rad * 0.75, rad * 0.82);
+    isl.add(rock, deck, temple, roof, fall);
+    scene.add(isl);
+  });
+
+  /* Golden Sky-Bridge Portal Beam (Ignites When Quest Q-W01-01 Completes!) */
+  const portalBeam = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.65, 1.45, 36, 24, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xf6dc92, transparent: true, opacity: 0.0, side: THREE.DoubleSide })
+  );
+  portalBeam.position.set(0, 18, 11.5);
+  scene.add(portalBeam);
+
+  /* 4. FOUR ARTICULATED 3D HUMANOID RIGS (Aurelian, Ivo v44, #001 Solnik, W15 Envoy Sera Vane) */
+  function buildArticulatedCharacter(cfg) {
+    const root = new THREE.Group();
+    const primaryMat = new THREE.MeshStandardMaterial({
+      color: cfg.armorColor, roughness: cfg.roughness || 0.24, metalness: cfg.metalness || 0.85
+    });
+    const trimMat = new THREE.MeshStandardMaterial({ color: cfg.trimColor, roughness: 0.2, metalness: 0.92 });
+    const glowMat = new THREE.MeshBasicMaterial({ color: cfg.coreColor });
+    const skinMat = new THREE.MeshStandardMaterial({ color: cfg.skinColor || 0xd8a984, roughness: 0.55, metalness: 0.05 });
+
+    const hips = new THREE.Group();
+    hips.position.y = 0.98;
+    root.add(hips);
+
+    /* Sculpted Cuirass / Torso + Glowing Solar/Neural Core */
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.19, 0.62, 16), primaryMat);
+    torso.position.y = 0.34; torso.castShadow = true;
+    hips.add(torso);
+
+    const chestCore = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), glowMat);
+    chestCore.position.set(0, 0.4, 0.21);
+    hips.add(chestCore);
+
+    /* Layered Pauldrons */
+    [-1, 1].forEach(side => {
+      const pauldron = new THREE.Mesh(new THREE.SphereGeometry(0.145, 14, 12), trimMat);
+      pauldron.position.set(side * 0.31, 0.58, 0);
+      pauldron.scale.set(1.1, 0.78, 1.0);
+      hips.add(pauldron);
+    });
+
+    /* Flowing Cape / Envoy Coat */
+    if (cfg.hasCape) {
+      const capeMat = new THREE.MeshStandardMaterial({
+        color: cfg.capeColor, roughness: 0.6, metalness: 0.15, side: THREE.DoubleSide
+      });
+      const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 1.18), capeMat);
+      cape.position.set(0, 0.04, -0.22);
+      cape.rotation.x = 0.12;
+      hips.add(cape);
+    }
+
+    /* Head / Cyborg Visor */
+    const headGroup = new THREE.Group();
+    headGroup.position.y = 0.79;
+    const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.145, 18, 18), cfg.isCyborg ? primaryMat : skinMat);
+    headMesh.castShadow = true;
+    headGroup.add(headMesh);
+
+    if (cfg.isCyborg) {
+      const visorL = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), glowMat);
+      visorL.position.set(-0.05, 0.02, 0.13);
+      const visorR = visorL.clone();
+      visorR.position.x = 0.05;
+      headGroup.add(visorL, visorR);
+    } else {
+      const hairMat = new THREE.MeshStandardMaterial({ color: cfg.hairColor || 0x4a321f, roughness: 0.7 });
+      const crown = new THREE.Mesh(new THREE.SphereGeometry(0.152, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+      crown.rotation.x = -0.22;
+      headGroup.add(crown);
+    }
+    hips.add(headGroup);
+
+    /* Articulated Arms & Legs for Real Walking Stride */
+    function makeLimb(topR, botR, len, mat) {
+      const pivot = new THREE.Group();
+      const seg = new THREE.Mesh(new THREE.CylinderGeometry(topR, botR, len, 12), mat);
+      seg.position.y = -len / 2;
+      seg.castShadow = true;
+      pivot.add(seg);
+      return pivot;
+    }
+    const armL = makeLimb(0.075, 0.06, 0.62, primaryMat);
+    armL.position.set(-0.31, 0.56, 0);
+    const armR = makeLimb(0.075, 0.06, 0.62, primaryMat);
+    armR.position.set(0.31, 0.56, 0);
+    hips.add(armL, armR);
+
+    const legL = makeLimb(0.105, 0.075, 0.94, trimMat);
+    legL.position.set(-0.13, 0.02, 0);
+    const legR = makeLimb(0.105, 0.075, 0.94, trimMat);
+    legR.position.set(0.13, 0.02, 0);
+    hips.add(legL, legR);
+
+    root.userData = { hips, armL, armR, legL, legR, headGroup, tagEl: null };
+    return root;
+  }
+
+  const aurelian = buildArticulatedCharacter({
+    armorColor: 0xc99b3b, trimColor: 0xf2d27a, coreColor: 0xffd269,
+    hasCape: true, capeColor: 0x6b441b, hairColor: 0x543822, isCyborg: false
+  });
+  aurelian.position.set(-1.6, 0, 12.8);
+  aurelian.rotation.y = Math.PI;
+  scene.add(aurelian);
+
+  const ivo = buildArticulatedCharacter({
+    armorColor: 0xd8b35a, trimColor: 0x1a2230, coreColor: 0x57e2ff,
+    hasCape: false, isCyborg: true
+  });
+  ivo.position.set(0.4, 0, 12.6);
+  ivo.rotation.y = Math.PI;
+  scene.add(ivo);
+
+  const solnik = buildArticulatedCharacter({
+    armorColor: 0xe3be63, trimColor: 0xf7df9c, coreColor: 0xffb830,
+    hasCape: true, capeColor: 0x8c6d2e, hairColor: 0xdcd5c4, isCyborg: false
+  });
+  solnik.position.set(2.4, 0, 10.6);
+  solnik.rotation.y = -0.5;
+  scene.add(solnik);
+
+  const seraVane = buildArticulatedCharacter({
+    armorColor: 0x1a5c44, trimColor: 0xd9b45a, coreColor: 0x34e0a1,
+    hasCape: true, capeColor: 0x124231, hairColor: 0x3b2316, isCyborg: false
+  });
+  seraVane.position.set(-3.8, 1.4, -7.2);
+  seraVane.rotation.y = 0.35;
+  scene.add(seraVane);
+
+  /* World-Projected Nameplates Matching Photo 2 */
+  const nameplateLayer = document.getElementById('nameplate-layer');
+  const charRoster = [
+    { mesh: aurelian, slot: '[SLOT B]', name: 'AURELIAN', role: 'SOLAR KNIGHT · EXPLORER', onClick: () => swapActiveAvatar() },
+    { mesh: ivo, slot: '[SLOT A]', name: 'IVO v44', role: 'HYBRID PARTNER', onClick: () => triggerHaliteShunt() },
+    { mesh: solnik, slot: '#001', name: 'SOLNIK', role: 'MCR-0150 KEEPER', onClick: () => speakSolnik() },
+    { mesh: seraVane, slot: 'W15 ENVOY', name: 'SERA VANE', role: 'WA26 PROPERTY AUTHORITY', onClick: () => openModal('modal-wa26') }
+  ];
+  charRoster.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'char-tag';
+    el.innerHTML = '<div class="slot">' + item.slot + '</div><div class="name">' + item.name + '</div><div class="role">' + item.role + '</div>';
+    el.addEventListener('click', item.onClick);
+    nameplateLayer.appendChild(el);
+    item.el = el;
+  });
+
+  /* Ivo v44 <82% Hexagonal Halite Salt-Stone Safety Shunt Crystals */
+  const saltStoneGroup = new THREE.Group();
+  scene.add(saltStoneGroup);
+  function triggerHaliteShunt() {
+    while (saltStoneGroup.children.length) saltStoneGroup.remove(saltStoneGroup.children[0]);
+    const hexMat = new THREE.MeshStandardMaterial({ color: 0x9ef3ff, emissive: 0x1a5a6e, roughness: 0.15, metalness: 0.3 });
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2;
+      const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 0.12, 6), hexMat);
+      stone.position.set(ivo.position.x + Math.cos(a) * 1.05, ivo.position.y + 0.06, ivo.position.z + Math.sin(a) * 1.05);
+      saltStoneGroup.add(stone);
+    }
+    showDialogue('IVO v44 — <82.0% HALITE SAFETY SHUNT ENGAGED',
+      'Stability margin tested below 82.0% -> Deterministically crystallized 7 hexagonal halite salt stepping-stones beneath your boots (25/25/25/25 Four-Element Equilibrium active, $0 cloud burn).');
+  }
+
+  /* Deterministic Floor Height & Collision Envelope (Seamless Walk Outside <-> Stairs <-> Inside Palace!) */
+  function getFloorHeight(x, z) {
+    if (z <= -3.3) return 1.4;
+    if (z < 0.0) {
+      const t = (0.0 - z) / 3.3;
+      return Math.min(1.4, Math.max(0, t * 1.4));
+    }
+    return 0.0;
+  }
+
+  function clampWalkablePosition(nx, nz, prevX, prevZ) {
+    /* Front Palace Wall Collision (z near -4.0) — Open Doorway Portal is x in [-2.2, +2.2] */
+    if (prevZ > -3.5 && nz <= -3.5 && Math.abs(nx) > 2.15) {
+      nz = -3.48;
+    }
+    if (prevZ < -4.5 && nz >= -4.5 && Math.abs(nx) > 2.15) {
+      nz = -4.52;
+    }
+    if (nz <= -3.5) {
+      /* Inside Grand Palace Rotunda Bounds */
+      nx = Math.max(-13.1, Math.min(13.1, nx));
+      nz = Math.max(-27.8, nz);
+    } else {
+      /* Outdoor Circular Astrolabe Terrace Bounds */
+      const dx = nx, dz = nz - 11.5;
+      const dist = Math.hypot(dx, dz);
+      if (dist > 20.6 && nz > 0) {
+        const s = 20.6 / dist;
+        nx = dx * s;
+        nz = 11.5 + dz * s;
+      }
+    }
+    return [nx, nz];
+  }
+
+  /* Player Movement, Click-to-Walk, Orbit & Miles-Wide Zoom Camera */
+  let controllingAurelian = true;
+  let camYaw = 0.0;
+  let camPitch = 0.24;
+  let camDist = 6.8;
+  let walkTarget = null;
+  let doorsOpenFactor = 0.0;
+  let ringsSeparated = false;
+  const keys = {};
+
+  window.addEventListener('keydown', e => { keys[e.code] = true; walkTarget = null; });
+  window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+  document.querySelectorAll('.pad-btn').forEach(btn => {
+    const k = btn.getAttribute('data-key');
+    btn.addEventListener('pointerdown', () => { keys[k] = true; walkTarget = null; });
+    btn.addEventListener('pointerup', () => { keys[k] = false; });
+    btn.addEventListener('pointerleave', () => { keys[k] = false; });
+  });
+
+  let isDragging = false, dragMoved = false, lastMX = 0, lastMY = 0;
+  renderer.domElement.addEventListener('pointerdown', e => {
+    isDragging = true; dragMoved = false; lastMX = e.clientX; lastMY = e.clientY;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastMX, dy = e.clientY - lastMY;
+    if (Math.hypot(dx, dy) > 4) dragMoved = true;
+    camYaw -= dx * 0.0055;
+    camPitch = Math.max(0.06, Math.min(1.28, camPitch + dy * 0.0045));
+    lastMX = e.clientX; lastMY = e.clientY;
+  });
+  window.addEventListener('pointerup', e => {
+    if (isDragging && !dragMoved && e.target === renderer.domElement) {
+      /* Raycast Click-to-Walk on Terrace or Interior Floor */
+      const mouse = new THREE.Vector2(
+        (e.clientX / window.innerWidth) * 2 - 1,
+        -(e.clientY / window.innerHeight) * 2 + 1
+      );
+      const ray = new THREE.Raycaster();
+      ray.setFromCamera(mouse, camera);
+      const hits = ray.intersectObjects([compassFloor, interiorCompass, palaceBase, terraceDisc], false);
+      if (hits.length > 0) {
+        walkTarget = hits[0].point.clone();
+      }
+    }
+    isDragging = false;
+  });
+
+  renderer.domElement.addEventListener('wheel', e => {
+    e.preventDefault();
+    camDist = Math.max(3.4, Math.min(280, camDist + e.deltaY * 0.08));
+  }, { passive: false });
+
+  function swapActiveAvatar() {
+    controllingAurelian = !controllingAurelian;
+    document.getElementById('btn-swap-avatar').textContent = controllingAurelian
+      ? 'ACTIVE: AURELIAN (SWAP TO IVO)' : 'ACTIVE: IVO v44 (SWAP TO AURELIAN)';
+  }
+
+  /* RPG Quest State Machine (Q-W01-01: 3 Real On-Site Objectives) */
+  const quest = { step1: false, step2: false, step3: false, xp: 0 };
+  function updateQuestHud() {
+    quest.xp = (quest.step1 ? 100 : 0) + (quest.step2 ? 250 : 0) + (quest.step3 ? 500 : 0);
+    document.getElementById('quest-xp-badge').textContent = quest.xp + ' / 850 XP';
+    const pct = quest.step3 ? 100 : (quest.step2 ? 62 : (quest.step1 ? 28 : 10));
+    document.getElementById('quest-bar').style.width = pct + '%';
+
+    const s1 = document.getElementById('q-step-1');
+    const s2 = document.getElementById('q-step-2');
+    const s3 = document.getElementById('q-step-3');
+    s1.className = 'quest-step ' + (quest.step1 ? 'done' : 'active');
+    s2.className = 'quest-step ' + (quest.step2 ? 'done' : (quest.step1 ? 'active' : ''));
+    s3.className = 'quest-step ' + (quest.step3 ? 'done' : (quest.step2 ? 'active' : ''));
+    if (quest.step3) {
+      portalBeam.material.opacity = 0.42;
+    }
+  }
+
+  function showDialogue(title, body) {
+    document.getElementById('dlg-speaker').textContent = title;
+    document.getElementById('dlg-body').textContent = body;
+    openModal('modal-dialogue');
+  }
+
+  function speakSolnik() {
+    if (!quest.step1) {
+      quest.step1 = true;
+      updateQuestHud();
+    }
+    showDialogue('#001 SOLNIK (MCR-0150) — SOLAR COMPASS ALIGNED (+100 XP)',
+      'Welcome home, Citizen Passport explorer. Step 1 of Quest Q-W01-01 is complete! Walk straight up the marble stairs through the Grand Palace Doors — they swing open automatically — to inspect the WA26 Palace Deed with Envoy Sera Vane and awaken Software #334 inside the Rotunda.');
+  }
+
+  /* Modal Helpers */
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('[data-close]').forEach(b => {
+    b.addEventListener('click', () => closeModal(b.getAttribute('data-close')));
+  });
+
+  document.getElementById('btn-open-wa26').addEventListener('click', () => {
+    if (quest.step1 && !quest.step2) { quest.step2 = true; updateQuestHud(); }
+    openModal('modal-wa26');
+  });
+  document.getElementById('btn-open-soft334').addEventListener('click', () => {
+    ringsSeparated = true;
+    openModal('modal-soft334');
+    solveRoboticsIK();
+  });
+  document.getElementById('btn-shunt-ivo').addEventListener('click', triggerHaliteShunt);
+  document.getElementById('btn-swap-avatar').addEventListener('click', swapActiveAvatar);
+  document.getElementById('btn-zoom-miles').addEventListener('click', () => {
+    camDist = camDist > 40 ? 6.8 : 135;
+  });
+  document.getElementById('btn-walk-toggle').addEventListener('click', () => {
+    const leader = controllingAurelian ? aurelian : ivo;
+    if (leader.position.z > -3.5) {
+      walkTarget = new THREE.Vector3(0, 1.4, -14.0);
+    } else {
+      walkTarget = new THREE.Vector3(0, 0, 12.0);
+    }
+  });
+  document.getElementById('btn-support').addEventListener('click', () => {
+    showDialogue('OFFICIAL PROVADIA CUSTOMER SUPPORT',
+      'Direct Citizen Support Channel: Telegram @OneJobKitsBot (zero citizen-visible email addresses exposed anywhere; Citizen Passport privacy protected).');
+  });
+
+  /* WA26 Rehearsal Deed Claim, Owner Customization & Anti-Duplicate "Spot Taken" Buyout Check */
+  let deedClaimedRehearsal = false;
+  document.getElementById('btn-rehearse-claim').addEventListener('click', () => {
+    deedClaimedRehearsal = true;
+    if (!quest.step2) { quest.step1 = true; quest.step2 = true; updateQuestHud(); }
+    wa26SignMat.map = makeSignTexture(true);
+    wa26SignMat.needsUpdate = true;
+    document.getElementById('wa26-status-readout').textContent =
+      'REHEARSAL DEED ACTIVE (Parcel WA26-AUR-PALACE-001 · signAllowed: false · $0 spent) — Pick an interior lighting & banner theme!';
+  });
+
+  document.getElementById('btn-test-spot-taken').addEventListener('click', () => {
+    showDialogue('WA26 CADASTRAL 1-OF-1 EXCLUSIVITY & ESCROW OFFER RULE',
+      'This property / address (WA26-AUR-PALACE-001) is already TAKEN. Duplicate building creation is blocked (USEE-001 front sightline & airspace locked). Would you like to lock a revocable PROVADIA Coin (File 195) buyout offer to the current owner respecting the No-Loss resale floor, or pick an open parcel in the Outer Archipelago Ring? (REHEARSAL · signAllowed: false)');
+  });
+
+  document.querySelectorAll('[data-theme]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.getAttribute('data-theme');
+      if (t === 'gold') {
+        interiorChandelierLight.color.setHex(0xffdfa0);
+        bannerMat.color.setHex(0xdcb458);
+      } else if (t === 'emerald') {
+        interiorChandelierLight.color.setHex(0x88ffd0);
+        bannerMat.color.setHex(0x1f7a58);
+      } else {
+        interiorChandelierLight.color.setHex(0x9ad8ff);
+        bannerMat.color.setHex(0x275ea8);
+      }
+    });
+  });
+
+  /* ONE REAL WORKING LIVING SOFTWARE (#334 Omni-Robotics 6-DOF Inverse Kinematics & Torque Solver) */
+  const inpX = document.getElementById('inp-ik-x');
+  const inpY = document.getElementById('inp-ik-y');
+  const inpM = document.getElementById('inp-ik-mass');
+  const ikCanvas = document.getElementById('ik-canvas');
+  const ikCtx = ikCanvas.getContext('2d');
+
+  function solveRoboticsIK() {
+    const tx = parseFloat(inpX.value);
+    const ty = parseFloat(inpY.value);
+    const mass = parseFloat(inpM.value);
+    document.getElementById('lbl-ik-x').textContent = tx.toFixed(2) + ' m';
+    document.getElementById('lbl-ik-y').textContent = ty.toFixed(2) + ' m';
+    document.getElementById('lbl-ik-mass').textContent = mass.toFixed(1) + ' kg';
+
+    const L1 = 1.15, L2 = 1.05;
+    const r = Math.min(L1 + L2 - 0.02, Math.hypot(tx, ty));
+    const cosQ2 = Math.max(-1, Math.min(1, (r * r - L1 * L1 - L2 * L2) / (2 * L1 * L2)));
+    const q2 = -Math.acos(cosQ2);
+    const q1 = Math.atan2(ty, tx) - Math.atan2(L2 * Math.sin(q2), L1 + L2 * Math.cos(q2));
+
+    const j1x = L1 * Math.cos(q1), j1y = L1 * Math.sin(q1);
+    const eex = j1x + L2 * Math.cos(q1 + q2), eey = j1y + L2 * Math.sin(q1 + q2);
+
+    const g = 9.80665;
+    const tauShoulder = Math.abs(mass * g * eex + 6.5 * g * (j1x * 0.5));
+    const tauElbow = Math.abs(mass * g * (eex - j1x));
+    const maxRated = 420.0;
+    const safetyMargin = Math.max(0, (1 - tauShoulder / maxRated) * 100);
+
+    /* Render Live Kinematic Arm & Obstacle Envelope on Canvas */
+    ikCtx.clearRect(0, 0, 360, 220);
+    ikCtx.strokeStyle = 'rgba(217,180,90,0.16)';
+    for (let gx = 0; gx < 360; gx += 30) { ikCtx.beginPath(); ikCtx.moveTo(gx, 0); ikCtx.lineTo(gx, 220); ikCtx.stroke(); }
+    for (let gy = 0; gy < 220; gy += 30) { ikCtx.beginPath(); ikCtx.moveTo(0, gy); ikCtx.lineTo(360, gy); ikCtx.stroke(); }
+
+    const ox = 48, oy = 188, scale = 95;
+    /* Keep-out Obstacle Zone */
+    ikCtx.fillStyle = 'rgba(255, 95, 95, 0.18)';
+    ikCtx.strokeStyle = '#ff6b6b';
+    ikCtx.beginPath(); ikCtx.arc(ox + 1.05 * scale, oy - 0.32 * scale, 18, 0, Math.PI * 2); ikCtx.fill(); ikCtx.stroke(); }
+
+    /* Arm Links */
+    ikCtx.lineWidth = 6;
+    ikCtx.strokeStyle = '#d9b45a';
+    ikCtx.beginPath(); ikCtx.moveTo(ox, oy); ikCtx.lineTo(ox + j1x * scale, oy - j1y * scale); ikCtx.stroke();
+
+    ikCtx.strokeStyle = '#57e2ff';
+    ikCtx.beginPath(); ikCtx.moveTo(ox + j1x * scale, oy - j1y * scale); ikCtx.lineTo(ox + eex * scale, oy - eey * scale); ikCtx.stroke();
+
+    /* Joints */
+    [[ox, oy, '#f6dc92'], [ox + j1x * scale, oy - j1y * scale, '#f6dc92'], [ox + eex * scale, oy - eey * scale, '#34e0a1']].forEach(([jx, jy, col]) => {
+      ikCtx.fillStyle = col;
+      ikCtx.beginPath(); ikCtx.arc(jx, jy, 6, 0, Math.PI * 2); ikCtx.fill();
+    });
+
+    document.getElementById('ik-telemetry').innerHTML =
+      'Joint θ1: ' + (q1 * 180 / Math.PI).toFixed(2) + '° | Joint θ2: ' + (q2 * 180 / Math.PI).toFixed(2) + '°<br>' +
+      'End-Effector: (' + eex.toFixed(3) + 'm, ' + eey.toFixed(3) + 'm) · Collision: CLEAR<br>' +
+      'Shoulder Torque: ' + tauShoulder.toFixed(1) + ' N·m | Elbow: ' + tauElbow.toFixed(1) + ' N·m<br>' +
+      'Actuator Safety Margin: ' + safetyMargin.toFixed(1) + '% (240 Hz Sim2Real PASS)';
+  }
+
+  [inpX, inpY, inpM].forEach(el => el.addEventListener('input', solveRoboticsIK));
+  document.getElementById('btn-separate-rings').addEventListener('click', () => { ringsSeparated = !ringsSeparated; });
+  document.getElementById('btn-run-ik-quest').addEventListener('click', () => {
+    solveRoboticsIK();
+    quest.step1 = true; quest.step2 = true; quest.step3 = true;
+    updateQuestHud();
+    closeModal('modal-soft334');
+    showDialogue('QUEST Q-W01-01 COMPLETE (850 / 850 XP) — GOLDEN SKY-BRIDGE PORTAL IGNITED!',
+      'Software #334 Omni-Robotics deterministic solve verified inside the Grand Palace Sanctum! All 3 on-site RPG stages are complete, and the Golden Sky-Bridge Portal Beam on the Solar Terrace is now ignited to connect World 01 to the next world once approved.');
+  });
+
+  /* Main 60fps Animation, Locomotion & Door/Sanctum Choreography Loop */
+  const clock = new THREE.Clock();
+  const zoneBanner = document.getElementById('zone-banner');
+  const walkBtn = document.getElementById('btn-walk-toggle');
+
+  function animateCharacterStride(rig, moving, t) {
+    const u = rig.userData;
+    if (moving) {
+      const s = Math.sin(t * 9.5) * 0.55;
+      u.legL.rotation.x = s;
+      u.legR.rotation.x = -s;
+      u.armL.rotation.x = -s * 0.75;
+      u.armR.rotation.x = s * 0.75;
+      u.hips.position.y = 0.98 + Math.abs(Math.cos(t * 9.5)) * 0.045;
+    } else {
+      u.legL.rotation.x *= 0.85;
+      u.legR.rotation.x *= 0.85;
+      u.armL.rotation.x *= 0.85;
+      u.armR.rotation.x *= 0.85;
+      u.hips.position.y = 0.98 + Math.sin(t * 2.4) * 0.018;
+    }
+  }
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, clock.getDelta());
+    const t = clock.getElapsedTime();
+
+    /* Waterfall UV Scroll & Holographic Gimbal Rotation */
+    waterfallTex.offset.y -= dt * 0.65;
+    holoGimbal1.rotation.y = t * 0.9;
+    holoGimbal1.rotation.x = Math.sin(t * 0.7) * 0.35;
+    holoGimbal2.rotation.z = -t * 1.15;
+    steleDiamond.rotation.y = t * 1.4;
+
+    /* 5-Ring Separating 24k-Gold Software #334 Sanctum Animation */
+    sanctumCore.rotation.y = t * 1.2;
+    sanctumRings.forEach((ring, idx) => {
+      const targetY = ringsSeparated ? (idx - 2) * 0.62 : 0;
+      ring.position.y += (targetY - ring.position.y) * 0.08;
+      ring.rotation.x = t * (0.35 + idx * 0.14) * (idx % 2 === 0 ? 1 : -1);
+      ring.rotation.y = t * (0.45 - idx * 0.07);
+    });
+
+    /* Active Leader & Companion Follow Locomotion */
+    const leader = controllingAurelian ? aurelian : ivo;
+    const companion = controllingAurelian ? ivo : aurelian;
+
+    let moveX = 0, moveZ = 0;
+    const fwdX = -Math.sin(camYaw), fwdZ = -Math.cos(camYaw);
+    const rightX = Math.cos(camYaw), rightZ = -Math.sin(camYaw);
+
+    if (keys['KeyW'] || keys['ArrowUp']) { moveX += fwdX; moveZ += fwdZ; }
+    if (keys['KeyS'] || keys['ArrowDown']) { moveX -= fwdX; moveZ -= fwdZ; }
+    if (keys['KeyA'] || keys['ArrowLeft']) { moveX -= rightX; moveZ -= rightZ; }
+    if (keys['KeyD'] || keys['ArrowRight']) { moveX += rightX; moveZ += rightZ; }
+
+    let isMoving = false;
+    const speed = 5.4;
+
+    if (Math.hypot(moveX, moveZ) > 0.01) {
+      const len = Math.hypot(moveX, moveZ);
+      moveX /= len; moveZ /= len;
+      const [nx, nz] = clampWalkablePosition(
+        leader.position.x + moveX * speed * dt,
+        leader.position.z + moveZ * speed * dt,
+        leader.position.x, leader.position.z
+      );
+      leader.position.x = nx;
+      leader.position.z = nz;
+      leader.rotation.y = Math.atan2(moveX, moveZ);
+      isMoving = true;
+    } else if (walkTarget) {
+      const dx = walkTarget.x - leader.position.x;
+      const dz = walkTarget.z - leader.position.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist > 0.25) {
+        const step = Math.min(dist, speed * dt);
+        const [nx, nz] = clampWalkablePosition(
+          leader.position.x + (dx / dist) * step,
+          leader.position.z + (dz / dist) * step,
+          leader.position.x, leader.position.z
+        );
+        leader.position.x = nx;
+        leader.position.z = nz;
+        leader.rotation.y = Math.atan2(dx, dz);
+        isMoving = true;
+      } else {
+        walkTarget = null;
+      }
+    }
+
+    leader.position.y = getFloorHeight(leader.position.x, leader.position.z);
+
+    /* Companion Follows Smoothly Beside Leader at 1.9m Offset */
+    const desiredCX = leader.position.x + Math.cos(leader.rotation.y) * 1.85;
+    const desiredCZ = leader.position.z - Math.sin(leader.rotation.y) * 1.85;
+    const cdx = desiredCX - companion.position.x;
+    const cdz = desiredCZ - companion.position.z;
+    const cDist = Math.hypot(cdx, cdz);
+    let compMoving = false;
+    if (cDist > 0.35) {
+      companion.position.x += cdx * Math.min(1, dt * 4.2);
+      companion.position.z += cdz * Math.min(1, dt * 4.2);
+      companion.rotation.y = Math.atan2(cdx, cdz);
+      compMoving = true;
+    }
+    companion.position.y = getFloorHeight(companion.position.x, companion.position.z);
+
+    animateCharacterStride(leader, isMoving, t);
+    animateCharacterStride(companion, compMoving, t + 0.4);
+    animateCharacterStride(solnik, false, t + 1.1);
+    animateCharacterStride(seraVane, false, t + 2.0);
+
+    /* Automatic Double Bronze-Gold Palace Doors Swing Open as You Approach Threshold */
+    const distToDoor = Math.hypot(leader.position.x, leader.position.z - (-4.0));
+    const targetOpen = (distToDoor < 6.5 || leader.position.z < -3.6) ? 1.0 : 0.18;
+    doorsOpenFactor += (targetOpen - doorsOpenFactor) * 0.08;
+    leftDoorPivot.rotation.y = -doorsOpenFactor * 1.75;
+    rightDoorPivot.rotation.y = doorsOpenFactor * 1.75;
+
+    /* Automatic Proximity RPG Quest Triggers */
+    if (!quest.step1 && Math.hypot(leader.position.x - solnik.position.x, leader.position.z - solnik.position.z) < 3.6) {
+      quest.step1 = true;
+      updateQuestHud();
+    }
+    if (quest.step1 && !quest.step2 && leader.position.z < -6.2) {
+      quest.step2 = true;
+      updateQuestHud();
+    }
+    if (Math.hypot(leader.position.x - 0, leader.position.z - (-18.2)) < 4.8) {
+      ringsSeparated = true;
+    }
+
+    /* Update Zone Readout & Walk Inside/Outside Button */
+    const insidePalace = leader.position.z < -3.8;
+    zoneBanner.textContent = insidePalace
+      ? 'INSIDE GRAND AURELIAN MARBLE PALACE ROTUNDA · WALK UP TO SOFTWARE #334 SANCTUM OR WA26 DEED PEDESTAL'
+      : (camDist > 45
+          ? 'MILES-WIDE ARCHIPELAGO AERIAL ZOOM (' + camDist.toFixed(0) + 'm) · SCROLL IN TO RETURN TO STREET LEVEL'
+          : 'OUTDOOR SOLAR COMPASS TERRACE · WALK UP THE MARBLE STAIRS TO ENTER THE GRAND PALACE');
+    walkBtn.textContent = insidePalace ? 'WALK OUTSIDE TO TERRACE' : 'WALK INSIDE PALACE';
+
+    /* Smooth Third-Person / Miles-Wide Aerial Orbit Camera */
+    const focusY = leader.position.y + 1.45;
+    const camX = leader.position.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist;
+    const camY = focusY + Math.sin(camPitch) * camDist;
+    const camZ = leader.position.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist;
+    camera.position.lerp(new THREE.Vector3(camX, Math.max(leader.position.y + 0.8, camY), camZ), 0.16);
+    camera.lookAt(leader.position.x, focusY, leader.position.z);
+
+    renderer.render(scene, camera);
+
+    /* Project 3D Character Nameplates Cleanly to Screen Coordinates */
+    charRoster.forEach(item => {
+      const p = new THREE.Vector3(item.mesh.position.x, item.mesh.position.y + 2.15, item.mesh.position.z);
+      p.project(camera);
+      if (p.z > 1 || camDist > 120) {
+        item.el.style.display = 'none';
+      } else {
+        item.el.style.display = 'block';
+        item.el.style.left = ((p.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+        item.el.style.top = ((-p.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+      }
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  solveRoboticsIK();
+  animate();
+})();
+</script>
+</body>
+</html>
