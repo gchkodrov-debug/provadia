@@ -4,6 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROVADIA — GATE-00 Living Civilization &amp; 495-Engine Horological Globe</title>
+<script>
+/* DOOR HARDENING — earliest-possible tap buffer. This runs before the body
+   parses, so even a tap that lands while the document is still arriving is
+   recorded if it falls in the crest band (center-x, from just under the top
+   bar to mid-screen — where the painted ACTIVATE sits at every aspect). The
+   main script adopts the flag and opens the door the moment it can. */
+window.__crestTapAt = 0;
+(function(){
+  function h(e){
+    if (typeof e.clientX !== 'number') return;
+    var w = window.innerWidth, h = window.innerHeight;
+    if (e.clientX > w * 0.28 && e.clientX < w * 0.72 && e.clientY > h * 0.05 && e.clientY < h * 0.52) {
+      window.__crestTapAt = Date.now();
+    }
+  }
+  document.addEventListener('pointerdown', h, true);
+  document.addEventListener('click', h, true);
+  window.__crestTapOff = function(){
+    document.removeEventListener('pointerdown', h, true);
+    document.removeEventListener('click', h, true);
+  };
+})();
+</script>
 <style>
 :root{
   --void:#050505;
@@ -350,6 +373,10 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
   heroPlate.addEventListener('error', () => { heroFailed = true; });
   let doorLive = false;
   let pendingActivate = false;
+  // Adopt any tap the head buffer caught while the document was arriving,
+  // then retire the head listener (the capture buffer below takes over).
+  if (window.__crestTapAt) pendingActivate = true;
+  if (window.__crestTapOff) window.__crestTapOff();
   function computeDoorLive() {
     if (heroPlate.complete && heroPlate.naturalWidth > 0) return true;
     if (heroFailed || (heroPlate.complete && heroPlate.naturalWidth === 0)) {
