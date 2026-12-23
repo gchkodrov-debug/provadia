@@ -1,1354 +1,1899 @@
-<!doctype html>
-<html lang="en" data-pv-world="ISLAND-00">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROVADIA — The Nervous System · 154 Islands · KEEL-ENGINE-00</title>
-<meta name="description" content="ISLAND-00, the Nervous System of PROVADIA — a living DNA double helix above a sapphire ocean of 154 bridged islands, and KEEL-ENGINE-00, the gold horological Bottom Matrix Engine turning beneath it. A PROVADIA Production.">
-<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROVADIA v75.0 — Aurelian Fifth-Element Hyper-City &amp; Floating Sky-Islands (Walk, Rooftops &amp; Fly Sky-Car)</title>
 <style>
-:root{--gold:#D4AF37;--gold2:#F5C85B;--cyan:#00F0FF;--ink:#050505;--paper:#F6F1E3}
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#020610;color:var(--paper);
-font-family:Georgia,'Times New Roman',serif}
-#scene{position:fixed;inset:0;display:block;cursor:grab}#scene:active{cursor:grabbing}
-.hud{position:fixed;z-index:10;pointer-events:none}
-#top{top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
-padding:20px 28px 42px;background:linear-gradient(180deg,rgba(2,6,16,.55),rgba(2,6,16,.18) 55%,transparent)}
-.brand .name{font-size:30px;letter-spacing:.34em;font-weight:400;color:var(--paper);text-shadow:0 2px 18px #000}
-.brand .name b{color:var(--gold2);font-weight:400}
-.brand .sub{margin-top:5px;font-size:11px;letter-spacing:.42em;color:#cfe3ff;opacity:.92}
-.brand .rule{width:210px;height:1px;margin-top:10px;background:linear-gradient(90deg,var(--gold),transparent)}
-#pill{pointer-events:auto;text-align:right;background:rgba(5,5,5,.58);border:1px solid rgba(212,175,55,.55);
-border-radius:999px;padding:10px 18px 9px;backdrop-filter:blur(8px);box-shadow:0 6px 30px rgba(0,0,0,.45)}
-#pill .a{font-size:11px;letter-spacing:.24em;color:#e9dcb8;white-space:nowrap}
-#pill .b{font-size:10px;letter-spacing:.24em;color:#9fd8ff;margin-top:3px;white-space:nowrap}
-#pill b{color:var(--gold2);font-size:15px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;
-background:#37e6a0;box-shadow:0 0 10px #37e6a0;margin-right:8px;vertical-align:1px}
-#bottom{left:0;right:0;bottom:0;padding:44px 28px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;
-background:linear-gradient(0deg,rgba(2,6,16,.85),rgba(2,6,16,.35) 55%,transparent)}
-#chips{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto;max-width:62vw}
-.chip{font-family:Georgia,serif;font-size:11px;letter-spacing:.18em;color:#e9dcb8;background:rgba(5,5,5,.62);
-border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:9px 15px;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
-.chip:hover,.chip.on{color:#0a0a05;background:linear-gradient(180deg,#f0d27a,#c9a13a);border-color:#f0d27a}
-#right{text-align:right;pointer-events:auto}
-#hint{font-size:11px;letter-spacing:.22em;color:#cfe3ff;opacity:.9;margin-bottom:9px;text-shadow:0 1px 8px #000}
-#status{font-size:10px;letter-spacing:.26em;color:#8fd8e8;margin-bottom:9px}
-#status b{color:var(--cyan);font-weight:400}
-#test{font-family:Georgia,serif;font-size:10px;letter-spacing:.16em;color:#bfefff;background:rgba(3,16,28,.65);
-border:1px solid rgba(0,240,255,.45);border-radius:999px;padding:8px 14px;cursor:pointer}
-#test:hover{background:rgba(0,240,255,.18);color:#fff}
-#credit{position:fixed;z-index:10;bottom:18px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;
-color:rgba(246,241,227,.62);pointer-events:none;text-shadow:0 1px 8px #000;white-space:nowrap}
-#fps{position:fixed;z-index:10;right:28px;bottom:118px;font-size:10px;letter-spacing:.2em;color:rgba(180,220,255,.75);pointer-events:none}
-#tip{position:fixed;z-index:20;pointer-events:none;opacity:0;transition:opacity .15s;max-width:320px;
-background:rgba(5,5,5,.88);border:1px solid rgba(212,175,55,.7);border-radius:12px;padding:11px 15px;backdrop-filter:blur(8px)}
-#tip .id{font-size:10px;letter-spacing:.3em;color:var(--gold2)}
-#tip .nm{font-size:17px;line-height:1.25;margin-top:3px}
-#tip .go{font-size:10px;letter-spacing:.2em;color:#9fd8ff;margin-top:6px}
-#panel{position:fixed;z-index:30;top:96px;right:24px;width:min(360px,88vw);max-height:calc(100vh - 190px);overflow:auto;
-background:linear-gradient(165deg,rgba(8,10,18,.94),rgba(5,5,5,.92));border:1px solid rgba(212,175,55,.65);border-radius:18px;
-padding:22px 24px;display:none;box-shadow:0 24px 70px rgba(0,0,0,.6);backdrop-filter:blur(10px)}
-#panel .k{font-size:10px;letter-spacing:.32em;color:var(--cyan)}
-#panel h2{font-size:23px;font-weight:400;line-height:1.2;margin:8px 0 6px;color:var(--paper)}
-#panel p{font-size:14px;line-height:1.55;color:#d8d2c2;margin:6px 0 14px}
-#panel h3{font-size:10px;letter-spacing:.28em;margin:15px 0 7px;font-weight:400}
-#panel h3.up{color:var(--cyan)}#panel h3.dn{color:var(--gold2)}
-#panel .row{font-size:13.5px;padding:7px 10px;border:1px solid rgba(246,241,227,.12);border-radius:9px;margin-bottom:6px;cursor:pointer}
-#panel .row:hover{border-color:rgba(212,175,55,.7)}
-#panel .proto{font-size:11px;letter-spacing:.12em;color:#9fb6d8;line-height:1.6}
-#panel .x{position:absolute;top:12px;right:16px;background:none;border:0;color:#cbbd93;font-size:20px;cursor:pointer}
-#world{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:#050505}
-#wbar{min-height:58px;display:flex;align-items:center;gap:18px;padding:8px 20px;flex-wrap:wrap;
-background:linear-gradient(90deg,#0a0d18,#050505 55%,#0a0d18);border-bottom:1px solid rgba(212,175,55,.6)}
-#back{font-family:Georgia,serif;font-size:11px;letter-spacing:.16em;color:#0a0a05;cursor:pointer;
-background:linear-gradient(180deg,#f0d27a,#c9a13a);border:0;border-radius:999px;padding:10px 17px}
-#wname{font-size:17px;letter-spacing:.06em}#wname small{display:block;font-size:9px;letter-spacing:.3em;color:var(--gold2)}
-#wbar .sp{flex:1}
-#wbar a,#wcount{font-size:10px;letter-spacing:.18em;color:#cfe3ff;text-decoration:none;white-space:nowrap}
-#wbar a:hover{color:var(--gold2)}#wcount b{color:var(--gold2);font-size:14px}
-#wframe{flex:1;border:0;width:100%;background:#050505}
-#wload{position:absolute;inset:58px 0 0;display:grid;place-items:center;pointer-events:none;
-background:radial-gradient(60% 50% at 50% 42%,rgba(212,175,55,.16),transparent 70%),#050505;transition:opacity .6s}
-#wload div{text-align:center;font-size:12px;letter-spacing:.4em;color:var(--gold2);animation:sh 1.6s ease-in-out infinite}
-@keyframes sh{50%{opacity:.35}}
-#veil{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,#0a1832,#020610 75%);transition:opacity .9s}
-#veil div{text-align:center}#veil .t{font-size:26px;letter-spacing:.4em;color:var(--paper)}
-#veil .s{font-size:10px;letter-spacing:.42em;color:var(--gold2);margin-top:12px;animation:sh 1.6s infinite}
+  :root {
+    --obsidian: rgba(8, 10, 16, 0.88);
+    --obsidian-solid: #050505;
+    --gold: #d9b45a;
+    --gold-bright: #f6dc92;
+    --gold-border: rgba(217, 180, 90, 0.58);
+    --ivory: #f5f1e6;
+    --muted: #b7c0cf;
+    --cyan: #57e2ff;
+    --emerald: #34e0a1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #050505; color: var(--ivory);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    user-select: none;
+  }
+  #webgl-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; }
+  #nameplate-layer { position: fixed; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
 
-#counts{margin-top:7px;font-size:9.5px;letter-spacing:.24em;color:#8fd8c8;opacity:.92;text-shadow:0 1px 8px #000}
-#flip{position:fixed;z-index:16;left:50%;transform:translateX(-50%);bottom:82px;font-family:Georgia,serif;
-font-size:12px;letter-spacing:.2em;color:#0a0a05;cursor:pointer;white-space:nowrap;
-background:linear-gradient(180deg,#f6da8a,#d4af37 55%,#a87d1e);border:1px solid #ffe6a8;border-radius:999px;
-padding:13px 24px;box-shadow:0 10px 38px rgba(0,0,0,.6),0 0 26px rgba(212,175,55,.35);transition:.2s}
-#flip:hover{box-shadow:0 10px 38px rgba(0,0,0,.6),0 0 44px rgba(245,200,91,.65);filter:brightness(1.07)}
-body.keel #flip{background:linear-gradient(180deg,#0d3a2e,#07241c);color:#7ef0c8;border-color:#17e8a8}
-#keelLeader{position:fixed;inset:0;z-index:24;pointer-events:none;display:none}
-#keelCallout{position:fixed;z-index:26;top:50%;transform:translateY(-58%);right:26px;width:min(348px,86vw);
-display:none;background:linear-gradient(160deg,rgba(10,14,28,.96),rgba(5,6,10,.95));
-border:1px solid rgba(212,175,55,.9);outline:1px solid rgba(23,232,168,.35);outline-offset:4px;
-border-radius:16px;padding:22px 24px 18px;box-shadow:0 26px 80px rgba(0,0,0,.75),0 0 34px rgba(212,175,55,.18);
-backdrop-filter:blur(10px)}
-#keelCallout .k{font-size:10px;letter-spacing:.32em;color:var(--gold2)}
-#keelCallout h2{font-size:25px;font-weight:400;line-height:1.16;margin:8px 0 4px;color:var(--paper)}
-#keelCallout .sub2{font-size:12px;letter-spacing:.16em;color:#3ff0bc}
-#keelCallout p{font-size:14px;line-height:1.58;color:#ddd6c4;margin:12px 0 4px}
-#keelCallout h3{font-size:10px;letter-spacing:.28em;margin:15px 0 7px;font-weight:400;color:var(--gold2)}
-#keelCallout .conn{font-size:13.5px;line-height:1.55;padding:9px 12px;border:1px solid rgba(212,175,55,.4);
-border-radius:10px;color:#f0e6cc;background:rgba(212,175,55,.07)}
-#keelCallout .foot{margin-top:13px;font-size:8.5px;letter-spacing:.22em;color:#8fa8c8}
-#keelCallout .x{position:absolute;top:10px;right:14px;background:none;border:0;color:#cbbd93;font-size:20px;cursor:pointer}
-@media(max-width:760px){#flip{bottom:118px;font-size:10px;padding:11px 16px;max-width:94vw;white-space:normal;text-align:center}
-#counts{display:none}#keelCallout{top:auto;bottom:172px;transform:none;right:14px}}
-@media(max-width:760px){.brand .name{font-size:19px}#top{padding:14px 16px 30px}#bottom{padding:30px 14px 14px}
-#credit{display:none}#chips{max-width:100%}#hint{display:none}#pill{padding:8px 12px}}
+  #hud-top-center {
+    position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+    z-index: 20; padding: 7px 18px; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(10,13,20,0.93), rgba(5,7,11,0.9));
+    border: 1.5px solid var(--gold-border);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6), inset 0 0 14px rgba(217,180,90,0.18);
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em;
+    color: var(--gold-bright); text-align: center; white-space: nowrap; max-width: 96vw; overflow: hidden; text-overflow: ellipsis;
+  }
+  #hud-top-center .dots { display: inline-flex; gap: 5px; margin-left: 8px; vertical-align: middle; }
+  #hud-top-center .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+  #zone-banner {
+    position: fixed; top: 44px; left: 50%; transform: translateX(-50%);
+    z-index: 18; padding: 5px 15px; border-radius: 999px;
+    background: rgba(5, 8, 14, 0.86); border: 1px solid rgba(87, 226, 255, 0.48);
+    font-size: 10.5px; color: var(--cyan); letter-spacing: 0.05em; text-align: center;
+    max-width: 94vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  #hud-quest-card {
+    position: fixed; top: 76px; left: 12px; width: 318px; z-index: 20;
+    background: var(--obsidian); backdrop-filter: blur(10px);
+    border: 1.5px solid var(--gold-border); border-radius: 10px;
+    padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+  }
+  #hud-economy-card {
+    position: fixed; top: 76px; right: 12px; width: 334px; z-index: 20;
+    background: var(--obsidian); backdrop-filter: blur(10px);
+    border: 1.5px solid var(--gold-border); border-radius: 10px;
+    padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+  }
+  .hud-card-title {
+    font-size: 11px; font-weight: 800; color: var(--gold-bright);
+    letter-spacing: 0.06em; display: flex; justify-content: space-between; align-items: center;
+  }
+  .hud-card-sub { font-size: 9.8px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+  .quest-progress-track {
+    width: 100%; height: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 99px; overflow: hidden; margin: 7px 0 6px;
+  }
+  .quest-progress-fill {
+    height: 100%; width: 20%;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+    transition: width 0.35s ease;
+  }
+  .quest-step { font-size: 10px; padding: 2.5px 0; color: #d8dee9; display: flex; gap: 5px; }
+  .quest-step.done { color: var(--emerald); }
+  .quest-step.active { color: var(--gold-bright); font-weight: 600; }
+
+  .hud-mini-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+  .gold-btn {
+    cursor: pointer; padding: 5px 9px; border-radius: 6px;
+    border: 1px solid var(--gold-border);
+    background: linear-gradient(135deg, rgba(217,180,90,0.24), rgba(20,17,10,0.92));
+    color: var(--gold-bright); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.04em; transition: all 0.15s ease;
+  }
+  .gold-btn:hover { background: linear-gradient(135deg, #e5c168, #b58932); color: #050505; }
+  .gold-btn.emerald { border-color: rgba(52,224,161,0.6); color: var(--emerald); background: rgba(11, 38, 28, 0.9); }
+  .gold-btn.cyan { border-color: rgba(87,226,255,0.65); color: var(--cyan); background: rgba(9, 28, 40, 0.92); }
+  .gold-btn.active-mode { background: var(--cyan); color: #050505; border-color: #ffffff; box-shadow: 0 0 12px rgba(87,226,255,0.6); }
+
+  #hyper3d-dock {
+    position: fixed; bottom: 62px; right: 12px; width: 344px; z-index: 22;
+    background: linear-gradient(180deg, rgba(8,12,20,0.94), rgba(5,6,10,0.95));
+    border: 1.5px solid rgba(87, 226, 255, 0.55); border-radius: 11px;
+    padding: 9px 11px; box-shadow: 0 12px 34px rgba(0,0,0,0.78);
+  }
+  .dock-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; margin-top: 5px; }
+  .dock-input, .dock-select {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(217,180,90,0.4);
+    color: var(--ivory); border-radius: 5px; padding: 4px 6px; font-size: 10px;
+  }
+  .dock-slider { width: 100%; accent-color: #57e2ff; height: 13px; }
+
+  .char-tag {
+    position: absolute; transform: translate(-50%, -100%);
+    background: rgba(7, 9, 14, 0.9);
+    border: 1.2px solid rgba(217, 180, 90, 0.72);
+    border-radius: 6px; padding: 3px 8px; text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.7);
+    pointer-events: auto; cursor: pointer; white-space: nowrap;
+  }
+  .char-tag .slot { font-size: 7.5px; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .char-tag .name { font-size: 10px; font-weight: 800; color: #ffffff; letter-spacing: 0.05em; }
+  .char-tag .role { font-size: 7.5px; color: var(--cyan); letter-spacing: 0.06em; }
+
+  #touch-pad {
+    position: fixed; bottom: 68px; left: 12px; z-index: 20;
+    display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 35px);
+    gap: 4px;
+  }
+  #flight-pad {
+    position: fixed; bottom: 148px; left: 12px; z-index: 20;
+    display: none; gap: 4px;
+  }
+  #flight-pad.visible { display: flex; }
+  .pad-btn {
+    border-radius: 7px; border: 1px solid var(--gold-border);
+    background: rgba(8, 10, 16, 0.86); color: var(--gold-bright);
+    font-weight: 800; font-size: 12px; cursor: pointer; padding: 6px 8px;
+  }
+  .pad-btn:active { background: var(--gold); color: #050505; }
+
+  #hud-bottom-bar {
+    position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
+    z-index: 20; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    justify-content: center; padding: 6px 12px; border-radius: 12px;
+    background: linear-gradient(180deg, rgba(10,12,18,0.95), rgba(5,5,8,0.95));
+    border: 1.5px solid var(--gold-border);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.75); width: max-content; max-width: 98vw;
+  }
+  .bottom-meta { font-size: 10px; font-weight: 600; letter-spacing: 0.03em; color: var(--ivory); }
+  .bottom-meta .cyan { color: var(--cyan); }
+  .bottom-meta .gold { color: var(--gold-bright); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 40;
+    background: rgba(3, 5, 9, 0.78); backdrop-filter: blur(7px);
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-panel {
+    width: min(960px, 96vw); max-height: 90vh; overflow-y: auto;
+    background: linear-gradient(180deg, #0d111a 0%, #06080d 100%);
+    border: 1.5px solid var(--gold); border-radius: 14px;
+    padding: 18px 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.88);
+  }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 1px solid rgba(217,180,90,0.28); padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .close-x {
+    cursor: pointer; background: rgba(255,255,255,0.08); border: 1px solid var(--gold-border);
+    color: var(--ivory); border-radius: 6px; padding: 4px 10px; font-weight: 700;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 230px 1fr 260px; gap: 12px; }
+  @media (max-width: 900px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    #hud-quest-card { display: none; }
+    #hud-economy-card { top: 74px; right: 8px; width: 255px; }
+    #hyper3d-dock { width: 265px; bottom: 72px; right: 8px; }
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(217,180,90,0.25);
+    border-radius: 8px; padding: 10px 12px; font-size: 11px; line-height: 1.48;
+  }
+  .pillar-item {
+    padding: 4px 7px; border-radius: 6px; margin-bottom: 4px;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(87,226,255,0.22);
+    font-size: 9.8px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .pillar-item b { color: var(--gold-bright); }
+  .pillar-item span { color: var(--emerald); font-family: monospace; font-size: 9.5px; }
+  .slider-row { margin: 6px 0; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-bottom: 2px; }
+  .slider-row input[type=range] { width: 100%; accent-color: #d9b45a; }
+  #ik-canvas {
+    width: 100%; height: 235px; background: #05070c;
+    border: 1px solid rgba(87,226,255,0.38); border-radius: 8px; display: block;
+  }
+  .rehearsal-pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 9.5px; font-weight: 800; background: rgba(52,224,161,0.14);
+    border: 1px solid var(--emerald); color: var(--emerald);
+  }
 </style>
 </head>
-<body data-pv-world="ISLAND-00">
-<canvas id="scene"></canvas>
+<body>
 
-<header class="hud" id="top">
-  <div class="brand"><div class="name">PRO<b>VADIA</b></div>
-  <div class="sub">THE NERVOUS SYSTEM · ISLAND-00 · 154 ISLANDS</div><div class="rule"></div>
-  <div id="counts"></div></div>
-  <div id="pill"><div class="a"><span class="dot"></span>LIVE IN CIVILIZATION NOW&nbsp; <b data-pv-presence-total>1</b></div>
-  <div class="b">IN THIS WORLD NOW&nbsp; <b data-pv-presence-world>1</b></div></div>
-</header>
+<div id="webgl-stage"></div>
+<div id="nameplate-layer"></div>
 
-<div id="fps"></div>
-<footer class="hud" id="bottom">
-  <nav id="chips">
-    <button class="chip on" data-fly="all">ALL 154</button>
-    <button class="chip" data-fly="helix">THE HELIX</button>
-    <button class="chip" data-fly="wonders">29 WONDERS</button>
-    <button class="chip" data-fly="sky">SKY + EARTH</button>
-    <button class="chip" data-fly="emb">EMBASSIES</button>
-    <button class="chip" data-fly="planets">PLANETS</button>
-  </nav>
-  <div id="right">
-    <div id="status">HELIX&nbsp; <b id="state">IDLE_RESTING</b></div>
-    <div id="hint">DRAG TO ORBIT · SCROLL TO ZOOM · CLICK AN ISLAND</div>
-    <button id="test">TEST SIGN-IN ARRIVAL WAVE (USER_TRACE_TEST)</button>
+<div id="hud-top-center">
+  PROVADIA v75.0 · AURELIAN FIFTH-ELEMENT HYPER-CITY · ARCH #222 · AUTO/RAIL #226 · AERO #231 · ROBOTICS #334 · HYPER-3D #266-#269
+  <span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+</div>
+
+<div id="zone-banner">FIFTH-ELEMENT HYPER-CITY LIVE · WALK STREETS &amp; BRIDGES, LAND ON HIGH-RISE ROOFTOPS, OR PRESS [F] TO FLY YOUR SKY-CAR</div>
+
+<div id="hud-quest-card">
+  <div class="hud-card-title">
+    <span>FIFTH-ELEMENT HYPER-CITY</span>
+    <span style="color:var(--cyan);font-size:10px;" id="quest-xp-badge">ALT: 0m · WALK</span>
   </div>
-</footer>
-<div id="credit">A PROVADIA Production.</div>
-<button id="flip"></button>
-<svg id="keelLeader" aria-hidden="true"></svg>
-<aside id="keelCallout"></aside>
-<div id="tip"></div>
-<aside id="panel"></aside>
+  <div class="hud-card-sub">5 Connected Districts · 68 High-Rises · 90 Flying Cars · 6 Maglev Sky-Trains · Pets &amp; Citizens</div>
+  <div class="quest-progress-track"><div class="quest-progress-fill" id="quest-bar"></div></div>
+  <div class="quest-step active" id="q-step-1"><span>1.</span><span>Walk East onto <b>Fifth-Element Grand Boulevard</b> (roads, towers, citizens &amp; pets) or West across the <b>Golden Sky-Bridge</b>.</span></div>
+  <div class="quest-step" id="q-step-2"><span>2.</span><span>Press <b>[F] / FLY SKY-CAR</b> to soar between skyscrapers &amp; land on the <b>+84m High-Rise Penthouse Rooftop</b>.</span></div>
+  <div class="quest-step" id="q-step-3"><span>3.</span><span>Ride the <b>Elevated Maglev Bullet Train</b> or command <b>#334 Bronze Talos</b> &amp; <b>Ivo v44</b>.</span></div>
+</div>
 
-<section id="world">
-  <div id="wbar">
-    <button id="back">← RETURN TO 3D ISLAND OCEAN / NERVOUS SYSTEM</button>
-    <div id="wname"></div><div class="sp"></div>
-    <span id="wcount">IN THIS WORLD NOW&nbsp; <b>1</b></span>
-    <a href="/avatars-v65/" target="_blank" rel="noopener">WARDROBE · 10 FREE SKINS</a>
-    <a id="wfull" href="#" target="_blank" rel="noopener">OPEN FULL PAGE ↗</a>
+<div id="hud-economy-card">
+  <div class="hud-card-title">
+    <span>CITY FLIGHT &amp; ENGINEERING STACK</span>
+    <span class="rehearsal-pill">REHEARSAL · $0</span>
   </div>
-  <iframe id="wframe" title="PROVADIA world"></iframe>
-  <div id="wload"><div>OPENING THE WORLD…</div></div>
-</section>
-<div id="veil"><div><div class="t">PROVADIA</div><div class="s">RAISING THE SAPPHIRE OCEAN</div></div></div>
+  <div class="hud-card-sub" style="color:var(--gold-bright);font-weight:700;margin-top:3px;">FREE CITIZEN BIRTHRIGHT: AVATAR AURELIAN + AI CYBORG IVO v44 + CYBER-HOUND PET + FLYING SKY-CAR</div>
+  <div class="hud-mini-actions">
 
-<script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-document.body.dataset.pvWorld='ISLAND-00';
+    <button class="gold-btn cyan" id="btn-fly-toggle">FLY SKY-CAR (F)</button>
 
-/* ---------- shared contracts (guarded; page stands alone if absent) ---------- */
-let gate=null;
-try{ await import('/v65/provadia_presence_bus_v657.mjs'); }catch(e){}
-try{ gate=await import('/v65/provadia_front_door_v657.mjs'); }catch(e){}
-const P=()=>window.PROVADIA_PRESENCE||null;
-const entered=()=>{ try{ if(gate&&gate.isEntered) return !!gate.isEntered(); }catch(e){}
-  try{ return !!sessionStorage.getItem('pv_passport'); }catch(e){ return false; } };
-try{ P()&&P().setWorld&&P().setWorld('ISLAND-00'); }catch(e){}
-/* v68 growth law, guarded: position(index,opts) (the golden angle) /
-   sproutVeins(id,index) / assertRatchetGate live in /v68/autoSproutVein.mjs.
-   A new island sprouts at position(n) and grows sproutVeins(id,n) — one vein to
-   the crown, one keel shaft down into KEEL-ENGINE-00. If the module is not on
-   this host yet the ocean and the keel stand exactly as built; never a break. */
-window.PROVADIA_SPROUT=null;
-import('/v68/autoSproutVein.mjs').then(m=>{window.PROVADIA_SPROUT=m;
- try{ const c=(window.__PV_KEEL__||{}).counts||{};
-   window.__PV_RATCHET__=m.assertRatchetGate({islands:c.islands,signAllowed:false,enterBypass:false});
- }catch(e){} }).catch(()=>{});
+    <button class="gold-btn emerald" id="btn-ride-train">RIDE SKY-TRAIN</button>
 
-/* ---------- the 154, by their real names ---------- */
-const NAMES={"IA": [["IA-01", "Solnitsata Dawn Lagoon"], ["IA-02", "Varna Gold Causeway"], ["IA-03", "Whispering Halite Shoals"], ["IA-04", "Swallow's Reed Estuary"], ["IA-05", "Amber Lantern Atoll"], ["IA-06", "Porcelain Gear Reef"], ["IA-07", "Mother-of-Pearl Sounding Cay"], ["IA-08", "Ochre Kiln Peninsula"], ["IA-09", "Star-Brine Mirror Lagoon"], ["IA-10", "Red-Thread Harbor"], ["IA-11", "Sapphire Astrolabe Key"], ["IA-12", "Carved Limestone Arch"], ["IA-13", "Golden Viaduct Sanctuary"], ["IA-14", "Turquoise Cascade Atoll"], ["IA-15", "Cymatic Coral Amphitheater"], ["IA-16", "Sunlit Salt-Crystal Terrace"], ["IA-17", "Orichalcum Lighthouse Isle"], ["IA-18", "Mist-Veiled Waterfall Spire"], ["IA-19", "Harmonic Bell Harbor"], ["IA-20", "Twilight Aurora Cay"], ["IA-21", "Emerald Crystal City"], ["IA-22", "Coral Kingdom"], ["IA-23", "Frostheim"], ["IA-24", "Cloudspire"], ["IA-25", "Arabian Moon"], ["IA-26", "Sugarhaven"], ["IA-27", "Crownfall"], ["IA-28", "Elvaria"], ["IA-29", "Golden Rus — Kitezh Mirror-Lake"], ["IA-30", "Ocean Citadel — Zenith Horizon Sanctuary"]], "MV": [["EXP-01", "Red-Mesa Portal Ranch (1.6 GHz Sky-Triangle Valley)"], ["EXP-02", "Mahone Money-Pit Treasure Island (1795 Flood-Tunnel Shafts)"], ["EXP-03", "The Sovereign Relic Expeditions (4-Continent Temple Sanctuary)"], ["EXP-04", "Uncharted Colony: The Stranded Ark-Saucer"], ["EXP-05", "Eclipse Bio-Station & Thermal-Hunt Jungle Moon"], ["EXP-06", "Chrono-Highway: Four Eras of Clocktower Square"], ["EXP-07", "Titan-Forge Prime: Living Mecha-Vehicle Planet"], ["EXP-08", "Pleistocene Glacier Kingdom"], ["EXP-09", "Thousand Nights: Citadel of the Brass Lamp & Flying Carpet Skies"], ["EXP-10", "Persepolis Hourglass Palace (Chrono-Sand Parkour Citadel)"], ["SLAV-01", "Vasilisa the Beautiful — Golden Birch Palace & Forest of Three Horsemen"], ["SLAV-02", "Tsarevich Ivan, The Firebird & Golden-Apple Conservatory"], ["SLAV-03", "The Two Ivans — Twin Heroes Crossroads & Mirror-Lake"], ["SLAV-04", "Finist the Bright Falcon — Crystal Feather Sky-Keep"], ["SLAV-05", "Sister Alyonushka & Brother Ivanushka — Crystal Spring Tsardom"], ["SLAV-06", "Whirlwind Steed Sivka-Burka — Starlight Silver-Birch Tower"], ["SLAV-07", "Father Frost Morozko — Crystal Pine Winter Kingdom"], ["SLAV-08", "Invisible Island Palace — Golden Spindle Clockwork Tower"], ["SLAV-09", "The Wild Geese-Swans — Amber Orchard & Marble Bridge"], ["SLAV-10", "The Silver Saucer & Crimson Apple — 360° Scrying Rotunda"], ["SLAV-11", "At the Pike's Command — Emerald Malachite Winter Hall"], ["SLAV-12", "The Frog Princess (Vasilisa the Wise) — Star-Carpet Astronomer Palace"], ["SLAV-13", "Tiny Havroshechka — Singing Silver-Leaf Golden-Apple Haven"], ["SLAV-14", "Warrior Queen Marya Morevna — Fire-Steed Conservatory"], ["SLAV-15", "Youngest Ivan, Great in Wisdom — Enchanted Gusli Golden Manor"], ["SLAV-16", "The Seven Simeons — Master Artisans Celestial Ship Basilica"], ["HIST-01", "Mount Song Shaolin Monastery & 36-Chamber Golden Courtyard"], ["HIST-02", "8,000-Year Plovdiv (Nebet Tepe, Eumolpias & Philippopolis Marble Theatre)"], ["HIST-03", "Bulgaria Cradle of Gold, Salt & Royal Heritage (Varna, Solnitsata, Tsarevets & Madara)"], ["HIST-04", "Ancient Alexandria — Great Library & Pharos Lighthouse Sanctuary"], ["HIST-05", "Classical Greece — Acropolis Parthenon, Delphi & Rhodes Harbor"], ["HIST-06", "Constantinople / Historic Istanbul — Golden Mosaic Dome & Basilica Cistern"], ["HIST-07", "Ancient Giza Pyramids & Pharaonic Golden Temple Valley (~2,600 BC)"], ["HIST-08", "Carpathia: Cliffside Castle of Count Dracula & Borgo Pass Keep (1897 Public Domain)"], ["FANT-01", "The Sovereign Star-Ring of Ember-Peak (Alfheim Waterfall Citadel & Mount Muspel Forge)"], ["FANT-02", "Green-Burrow Halfling Hills & Fafnir's Dragon-Peak Golden Hoard"], ["FANT-03", "Crimson Eclipse: Moonlit Obsidian Gothic Vampire Cathedral Metropolis"], ["FANT-04", "Silver-Moon Howl: Lycanthrope Silver-Pine Aurora Fortress"], ["FANT-05", "Quarantine Dawn: Sovereign Bastion & 108 Hz Bio-Harmonic Survival Citadel"]], "EARTH": [["EARTH-CITY-01", "Bulgarian Provadia-Solnitsata, Plovdiv & Serdica Heritage Citadel"], ["EARTH-CITY-02", "Aegean Carrara Marble Harbor & Ionic Colonnade"], ["EARTH-CITY-03", "Alpine Horological Valley & Tourbillon Canton"], ["EARTH-CITY-04", "Kyoto Hinoki Cedar-Gold Sanctuary & Mirror Pond"], ["EARTH-CITY-05", "Alexandria Astral Library & Pharos Meridian Rotunda"], ["EARTH-CITY-06", "Andean Sun-Gold Observatory & Cloud-Terrace Citadel"], ["EARTH-CITY-07", "Nordic Aurora Fjord Bastion & Geothermal Glass Atrium"], ["SANCTUARY-01", "Emerald Rainforest Geodesic Crystal Biodome"], ["SANCTUARY-02", "Bioluminescent Coral Glass-Tunnel Deep-Reef Marine Sanctuary"], ["SANCTUARY-03", "Golden Savanna Open-Horizon Oasis & Elevated Skywalk"], ["SANCTUARY-04", "Sakura & Sacred Lotus Sovereign Botanical Conservatory"], ["SANCTUARY-05", "Abyssal Pelagic Manta & Kelp Cathedral Glass Dome"], ["SANCTUARY-06", "Highland Cloud-Forest Orchid & Pollinator Amphitheater"], ["CASTLE-01", "Royal Turquoise Waterfall Citadel of Solnitsata Crown"], ["CASTLE-02", "Alpine Horological Observatory Fortress"], ["CASTLE-03", "Balkan Tsarevets & Rila Mountain Golden Keep"], ["CASTLE-04", "Cloudspire Viaduct & Twin-Cascade Sky-Castle"], ["CASTLE-05", "Emerald Cliff & Sapphire Lagoon Sea-Fortress"], ["CASTLE-06", "Frostheim Glacial Waterfall & Aurora Crown Fortress"]], "EMB": [["EMB-01", "Silicon & Sovereign AI Keynote Spire"], ["EMB-02", "Hypercar Wind-Tunnel & Aerodynamics Pavilion"], ["EMB-03", "Master Horology & Royal Coachbuilders Salon"], ["EMB-04", "Haute Couture Floating Prism Catwalk"], ["EMB-05", "Spatial Audio & Next-Gen Optical Display Dome"], ["EMB-06", "Orbital Propulsion & Deep-Space Systems Chancery"], ["EMB-07", "Precision Robotics & Cyborg Actuator Foundry"], ["EMB-08", "Clean-Room Photonics & Quantum Lattice Pavilion"], ["EMB-09", "Solar Catamaran & Autonomous Naval Architecture Yard"], ["EMB-10", "Zero-Knowledge Institutional Treasury & Notary Hall"], ["EMB-11", "Parametric Carrara Marble & BIM Architecture Salon"], ["EMB-12", "Biophysical Instrumentation & Longevity Observatory"], ["EMB-13", "Symphonic Concert Grand & Acoustic Engineering Hall"], ["EMB-14", "Global Supply-Chain & Autonomous Fleet Digital Twin"], ["EMB-15", "Air-Gapped Cyber Defense & Shamir Cold-Vault Bastion"], ["EMB-16", "Halite Crystalline Battery & Clean Fusion Grid Dome"], ["EMB-17", "Virtual Production LED Volume & Cinema Soundstage"], ["EMB-18", "Chalcolithic 24k Goldcraft & Gemological Assay House"], ["EMB-19", "Executive eVTOL & Stratospheric Mobility Hangar"], ["EMB-20", "Sovereign Diplomatic Chancery & Cross-World Trade Guild"]], "REALMS16": [["CP-01", "CP-01 Kryptara"], ["CP-02", "CP-02 Mars Biodome"], ["CP-03", "CP-03 Mercury Relay"], ["CP-04", "CP-04 Venus Aerostat"], ["CP-05", "CP-05 Jupiter Data-Lake"], ["CP-06", "CP-06 Saturn Ring-Ledger"], ["CP-07", "CP-07 Uranus Gimbal"], ["CP-08", "CP-08 Neptune Cryo-Vault"], ["CP-09", "CP-09 Helios Crown"], ["CP-10", "CP-10 6-Lens Telescope"], ["AM-01", "AM-01 Antikythera"], ["AM-02", "AM-02 Plimpton 322"], ["AM-03", "AM-03 Inca Khipu"], ["AM-04", "AM-04 Banu Musa"], ["AM-05", "AM-05 Solnitsata/Varna"], ["AM-06", "AM-06 Cymatic Oracle"]]};
-const W=[["W01","Eternal Archive"],["W02","Living Mint & Treasury"],["W03","Umbrella Galaxy"],
-["W04","Living Agora"],["W05","Chamber of Possibilities"],["W06","Software Factory"],
-["W07","Harmonic Atlas Observatory"],["W08","Time Machine"],["W09","Chamber of Trust"],
-["W10","Intelligence Universe"],["W11","Underground Mine"],["W12","Space Worlds"],
-["W13","Aurelia Piazza & Homes"],["W14","Software Hospital"],["W15","Agents Citadel"],
-["W16","Web3 Services"],["W17","Idea Foundry of the Isles"],["W18","Sovereign Estates"],
-["W19","Affiliate & Global Merchant Alliance"],["W20","Vault & Contracts — Wallet Exchange"],
-["W21","Vault & Contracts — Blockchain Citadel"],["W22","Eternal Gallery of NFTs"],
-["W23","Eternal Builders"],["W24","Infinite Academy"],["W25","Idea Foundry"],
-["W26","Vault of Eternity"],["W27","Crystal Dominion"],["W28","Constellation of Minds"],
-["W29","Sovereign Shield"]];
-const WROUTE={W01:'/living_book.html',W02:'/treasury-v65/',W03:'/softwares/',W06:'/vault-quote/',
- W07:'/harmonic-atlas/',W13:'/interiors-v65/',W15:'/agents-v65/',W19:'/affiliate-seo-v65/',
- W20:'/treasury-v65/',W21:'/treasury-v65/',W25:'/omni-search-autofactory-v65/'};
-const ISLANDS=[];
-W.forEach(([id,name],i)=>ISLANDS.push({id,name,ring:1,family:'The 29 Wonders',
-  route:WROUTE[id]||(i%2?'/worlds-v65/':'/cities-v65/')}));
-NAMES.IA.forEach(([id,name])=>ISLANDS.push({id,name,ring:2,family:'Archipelago & Sky-Islands',route:'/islands-v65/'}));
-NAMES.REALMS16.filter(r=>r[0].startsWith('AM-')).forEach(([id,n])=>ISLANDS.push({id,
-  name:n.replace(/^AM-\d+\s*/,''),ring:2,family:'Ancient Machine Islands',route:'/planets-v65/'}));
-NAMES.EARTH.forEach(([id,name])=>ISLANDS.push({id,name,ring:2,family:'Living Earth',route:'/living-earth-v65/'}));
-NAMES.EMB.forEach(([id,name])=>ISLANDS.push({id,name,ring:3,family:'Enterprise Embassy Row',route:'/embassies-aeternum-v65/'}));
-ISLANDS.push({id:'W-AET-01',name:'#137 Aeternum — Blue Hologram Grand Rotunda',ring:3,
-  family:'Aeternum',route:'/embassies-aeternum-v65/'});
-NAMES.MV.forEach(([id,name])=>ISLANDS.push({id,name,ring:3,family:'The Multiverse',route:'/worlds-v65/'}));
-NAMES.REALMS16.filter(r=>r[0].startsWith('CP-')).forEach(([id,n])=>ISLANDS.push({id,
-  name:n.replace(/^CP-\d+\s*/,''),ring:4,family:'Celestial Planets',route:'/planets-v65/',planet:true}));
-console.assert(ISLANDS.length===154,'PROVADIA island count',ISLANDS.length);
-window.__PV_ISLAND_COUNT__=ISLANDS.length;
+    <button class="gold-btn" id="btn-ask-ivo">AI CYBORG IVO v44</button>
+    <button class="gold-btn" id="btn-open-soft334">⚙ #334 ROBOTICS</button>
 
-/* ---------- renderer / camera ---------- */
-const canvas=document.getElementById('scene');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.28;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();
-scene.fog=new THREE.FogExp2(0x071228,0.00042);
-const camera=new THREE.PerspectiveCamera(42,1,0.5,3000);
-camera.position.set(54,94,316);
-const controls=new OrbitControls(camera,canvas);
-controls.target.set(0,30,-10); controls.enableDamping=true; controls.dampingFactor=.055;
-controls.minDistance=34; controls.maxDistance=760;
-controls.minPolarAngle=.06; controls.maxPolarAngle=Math.PI-.06; /* +90 sky .. -90 keel: the whole sphere */
-controls.autoRotate=true; controls.autoRotateSpeed=0.22;
-let touched=false;
-addEventListener('pointerdown',()=>{if(!touched){touched=true;controls.autoRotate=false;}},{passive:true});
-addEventListener('wheel',()=>{touched=true;controls.autoRotate=false;},{passive:true});
-function size(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
-addEventListener('resize',size); size();
+    <button class="gold-btn emerald" id="btn-open-wa26">WA26 DEED</button>
 
-scene.add(new THREE.HemisphereLight(0x9fc8ff,0x12203c,1.3));
-const moonLight=new THREE.DirectionalLight(0xffe0ae,2.5); moonLight.position.set(-220,260,150); scene.add(moonLight);
-const rim=new THREE.DirectionalLight(0x35c8ff,0.9); rim.position.set(240,90,-220); scene.add(rim);
-const heart=new THREE.PointLight(0xf5c85b,9000,340,1.9); heart.position.set(0,58,0); scene.add(heart);
-const heartCyan=new THREE.PointLight(0x00d8ff,4200,220,1.9); heartCyan.position.set(0,24,0); scene.add(heartCyan);
+    <button class="gold-btn cyan" id="btn-city-spec">5TH ELEMENT STACK</button>
+  </div>
+</div>
 
-/* ---------- canvas textures ---------- */
-function radialTex(stops,n=128){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');
- const r=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);stops.forEach(([o,col])=>r.addColorStop(o,col));
- g.fillStyle=r;g.fillRect(0,0,n,n);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-const GLOW=radialTex([[0,'rgba(255,255,255,1)'],[.18,'rgba(255,255,255,.75)'],[.45,'rgba(255,255,255,.22)'],[1,'rgba(255,255,255,0)']]);
-function glowSprite(color,scale,opacity=.8){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color,
- transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(scale,scale,1);return s;}
+<div id="hyper3d-dock">
+  <div class="hud-card-title">
+    <span style="color:var(--cyan);">SUITE-HYPER-3D4D-400 (#266-#269)</span>
+    <span style="font-size:9px;color:var(--emerald);">CLICK ANY 3D OBJECT</span>
+  </div>
+  <div class="hud-card-sub" id="sel-obj-label" style="color:#fff;font-weight:700;margin-top:2px;">Selected: Mediterranean Olive Tree #1 (5 Parts)</div>
+  <div class="dock-row">
+    <button class="gold-btn cyan" id="btn-carry-toggle">CARRY (G)</button>
+    <button class="gold-btn" id="btn-lift-up">LIFT +Y</button>
+    <button class="gold-btn" id="btn-drop-floor">DROP</button>
+    <button class="gold-btn" id="btn-rot-obj">ROT 45°</button>
+    <button class="gold-btn" id="btn-talos-carry">TALOS CARRY</button>
+  </div>
+  <div style="margin-top:5px;">
+    <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);">
+      <span>BANG Part-Splitting (#266)</span>
+      <span id="lbl-bang-val">0.00</span>
+    </div>
+    <input type="range" class="dock-slider" id="inp-bang" min="0" max="1.35" step="0.01" value="0">
+  </div>
+  <div class="dock-row">
+    <select class="dock-select" id="sel-pbr-mat">
+      <option value="gold">24k Varna Gold</option>
+      <option value="marble">Carrara Marble</option>
+      <option value="bronze">Talos Bronze</option>
+      <option value="emerald">Aurelian Emerald</option>
+      <option value="obsidian">Obsidian Carbon</option>
+      <option value="holo">Cyan Holo-Crystal</option>
+    </select>
+    <button class="gold-btn" id="btn-apply-pbr">APPLY PBR</button>
+    <input type="text" class="dock-input" id="inp-text3d" value="Sky Mech" style="width:82px;">
+    <button class="gold-btn emerald" id="btn-spawn-text3d">+ SPAWN</button>
+  </div>
+</div>
 
-/* sky dome + stars + moon */
-scene.add(new THREE.Mesh(new THREE.SphereGeometry(1400,32,18),new THREE.ShaderMaterial({
- side:THREE.BackSide,depthWrite:false,fog:false,
- vertexShader:`varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`varying vec3 v;void main(){float h=normalize(v).y;
-  vec3 c=mix(vec3(.035,.10,.22),vec3(.008,.018,.07),smoothstep(-.02,.45,h));
-  c=mix(c,vec3(.004,.006,.03),smoothstep(.4,.95,h));
-  c+=vec3(.58,.46,.20)*pow(max(0.,1.-abs(h-.012)*13.),3.)*.55;      /* gold horizon */
-  c+=vec3(.02,.26,.36)*pow(max(0.,1.-abs(h-.10)*5.),2.)*.75;        /* sapphire aurora breath */
-  c=mix(c,vec3(.003,.008,.026),smoothstep(0.,.30,-h));   /* the abyss under the ocean */
-  gl_FragColor=vec4(c,1.);}`})));
-{ const n=2600,pos=new Float32Array(n*3),col=new Float32Array(n*3),C=new THREE.Color();
-  let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
-  for(let i=0;i<n;i++){const a=rnd()*Math.PI*2,h=Math.pow(rnd(),.65)*.98+.02,r=1250*Math.sqrt(1-h*h);
-   pos.set([Math.cos(a)*r,h*1250-30,Math.sin(a)*r],i*3);
-   C.set(rnd()<.28?0xf5c85b:(rnd()<.5?0xbfe4ff:0xffffff)).multiplyScalar(.35+rnd()*.85); col.set([C.r,C.g,C.b],i*3);}
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:2.6,sizeAttenuation:false,vertexColors:true,
-   map:GLOW,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}))); }
-const moon=glowSprite(0xf5c85b,260,.7); moon.position.set(-430,275,-780); scene.add(moon);
-const moonCore=glowSprite(0xffe0ae,58,.95); moonCore.position.copy(moon.position); scene.add(moonCore);
+<div id="flight-pad">
+  <button class="pad-btn" data-key="Space">ASCEND ▲</button>
+  <button class="pad-btn" data-key="KeyC">DIVE ▼</button>
+  <button class="pad-btn" data-key="ShiftLeft" style="color:#57e2ff;">BOOST ⚡</button>
+</div>
 
-/* ---------- the sapphire-obsidian ocean ---------- */
-const oceanU={uTime:{value:0}};
-const ocean=new THREE.Mesh(new THREE.CircleGeometry(1250,72),new THREE.ShaderMaterial({
- uniforms:oceanU,fog:false,
- vertexShader:`varying vec2 p;varying float d;void main(){vec4 w=modelMatrix*vec4(position,1.);p=w.xz;
-  vec4 mv=viewMatrix*w;d=-mv.z;gl_Position=projectionMatrix*mv;}`,
- fragmentShader:`varying vec2 p;varying float d;uniform float uTime;
-  float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
-  float noise(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);
-   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-  void main(){float r=length(p);float t=uTime;
-   float w=noise(p*.055+t*.10)*.55+noise(p*.16-t*.14)*.30+noise(p*.55+t*.22)*.15;
-   float swell=sin(r*.11-t*1.1+noise(p*.02)*6.)*.5+.5;
-   vec3 deep=vec3(.012,.04,.11), sap=vec3(.02,.15,.34), lift=vec3(.04,.32,.50);
-   vec3 c=mix(deep,sap,clamp(w*1.15,0.,1.));
-   c=mix(c,lift,pow(w,3.)*.75+swell*.10);
-   c+=vec3(.0,.35,.42)*pow(max(0.,1.-r/320.),2.)*.30;                 /* lit heart of the sea */
-   /* gold specular glints, alive on the wave crests */
-   float g1=noise(p*.85+vec2(t*.7,-t*.45)), g2=noise(p*2.0-vec2(t*1.1,t*.6));
-   float glint=pow(smoothstep(.80,1.05,g1*.6+g2*.55),2.4);
-   c+=vec3(1.,.76,.36)*glint*(.25+.75*max(0.,1.-r/520.));
-   c+=vec3(.2,.8,.95)*pow(smoothstep(.88,1.,noise(p*1.6+t*.6)),3.)*.3;
-   /* engraved gold rings the islands stand on */
-   float rings=0.;
-   rings+=smoothstep(1.5,.0,abs(r-82.))*.85+smoothstep(1.2,.0,abs(r-138.))*.6
-         +smoothstep(1.2,.0,abs(r-198.))*.5+smoothstep(1.8,.0,abs(r-30.))*.9
-         +smoothstep(.7,.0,abs(r-110.))*.22+smoothstep(.7,.0,abs(r-168.))*.18+smoothstep(.8,.0,abs(r-238.))*.28;
-   c+=vec3(.83,.65,.25)*rings*(.85+.3*sin(t*1.4+r*.2));
-   c=mix(c,vec3(.027,.07,.16),smoothstep(260.,1150.,r));              /* melt into the horizon */
-   c=mix(c,vec3(.027,.07,.16),1.-exp(-d*.00062));
-   gl_FragColor=vec4(c,1.);}`}));
-ocean.rotation.x=-Math.PI/2; scene.add(ocean);
+<div id="touch-pad" aria-label="Movement Controls">
+  <div></div>
+  <button class="pad-btn" data-key="KeyW">▲</button>
+  <div></div>
+  <button class="pad-btn" data-key="KeyA">◀</button>
+  <button class="pad-btn" data-key="KeyS">▼</button>
+  <button class="pad-btn" data-key="KeyD">▶</button>
+</div>
 
-/* ---------- shared materials & merged-geometry kit ---------- */
-const std=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.55,metalness:.12,...o});
-const MAT={
- rock:std(0x34497a,{flatShading:true,roughness:.92,metalness:.05}),
- rock2:std(0x273a63,{flatShading:true,roughness:.95}),
- marble:std(0xe6d6b2,{roughness:.38,metalness:.05}),
- marbleD:std(0xcdbb96,{roughness:.5}),
- obsidian:std(0x10182e,{roughness:.3,metalness:.35}),
- gold:std(0xd4af37,{roughness:.24,metalness:.9,emissive:0x4a3000,emissiveIntensity:.55}),
- goldB:new THREE.MeshBasicMaterial({color:0xf5c85b}),
- garden:std(0x0a4030,{roughness:.9,flatShading:true}),
- sapphire:std(0x0f3a74,{roughness:.2,metalness:.45,emissive:0x07224e,emissiveIntensity:.8}),
- teal:std(0x0a5462,{roughness:.22,metalness:.4,emissive:0x04323c,emissiveIntensity:.8}),
- emerald:std(0x0a4f38,{roughness:.22,metalness:.4,emissive:0x04301f,emissiveIntensity:.8}),
- indigo:std(0x2c2a7a,{roughness:.22,metalness:.45,emissive:0x100e3c,emissiveIntensity:.9}),
- crystal:std(0x1b6a92,{roughness:.12,metalness:.2,emissive:0x044a66,emissiveIntensity:.8,flatShading:true,transparent:true,opacity:.94}),
- win:new THREE.MeshBasicMaterial({color:0xa8ecff}),
- winG:new THREE.MeshBasicMaterial({color:0xffd27a}),
- water:new THREE.MeshBasicMaterial({color:0x35d8f5,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),
-};
-function mergeGeos(list){const pos=[],nor=[],uv=[];
- for(let g of list){ if(g.index)g=g.toNonIndexed();
-  const a=g.attributes; for(let i=0;i<a.position.array.length;i++)pos.push(a.position.array[i]);
-  for(let i=0;i<a.normal.array.length;i++)nor.push(a.normal.array[i]);
-  if(a.uv)for(let i=0;i<a.uv.array.length;i++)uv.push(a.uv.array[i]); else for(let i=0;i<a.position.count*2;i++)uv.push(0);}
- const g=new THREE.BufferGeometry();
- g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
- g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
- g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); return g;}
-class Parts{constructor(){this.m={};}
- add(mat,geo,p=[0,0,0],r=[0,0,0],s=[1,1,1]){
-  geo.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...p),
-   new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)),new THREE.Vector3(...s)));
-  (this.m[mat]=this.m[mat]||[]).push(geo); return this;}
- build(){const o={};for(const k in this.m)o[k]=mergeGeos(this.m[k]);return o;}}
-const CYL=(a,b,h,n=18)=>new THREE.CylinderGeometry(a,b,h,n);
-const SPH=(r,a=18,b=12)=>new THREE.SphereGeometry(r,a,b);
-const BOX=(x,y,z)=>new THREE.BoxGeometry(x,y,z);
-const TOR=(r,t)=>new THREE.TorusGeometry(r,t,8,42);
-const CONE=(r,h,n=16)=>new THREE.ConeGeometry(r,h,n);
-function seeded(n){let s=n*7919+13;return()=>(s=(s*16807)%2147483647)/2147483647;}
+<div id="hud-bottom-bar">
+  <div class="bottom-meta">
+    <span class="gold">CITIZEN PASSPORT</span> · <b>AURELIAN</b> + <b>IVO v44</b> + <b>PET</b> · A PROVADIA Production.
+  </div>
+  <button class="gold-btn" id="btn-go-palace">PALACE &amp; TERRACE</button>
+  <button class="gold-btn cyan" id="btn-go-city">5TH ELEMENT BLVD</button>
+  <button class="gold-btn emerald" id="btn-go-rooftop">+84m HIGH-RISE ROOFTOP</button>
+  <button class="gold-btn" id="btn-go-maglev">MAGLEV STATION</button>
+  <button class="gold-btn" id="btn-go-starport">AEROSPACE SKYPORT</button>
+  <button class="gold-btn" id="btn-go-bridge">WATERFALL ISLANDS</button>
+  <button class="gold-btn" id="btn-zoom-miles">AERIAL VIEW</button>
+  <button class="gold-btn" id="btn-support">@OneJobKitsBot</button>
+</div>
 
-/* sculpted rock: displaced, faceted, never a cone */
-function rockGeo(seed,R=6.6,H=8.2){
- const g=new THREE.CylinderGeometry(R*.94,R*.60,H,22,4),rnd=seeded(seed),ph=[];
- for(let i=0;i<6;i++)ph.push(rnd()*6.28);
- const a=g.attributes.position;
- for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i),z=a.getZ(i);const r=Math.hypot(x,z);
-  if(r>.01){const th=Math.atan2(z,x),v=(y+H/2)/H;
-   const n=Math.sin(th*3+ph[0])*.16+Math.sin(th*5+ph[1]+v*3)*.12+Math.sin(th*9+ph[2]-v*5)*.07
-          +Math.sin(th*2+ph[3])*.10*(1-v);
-   const bulge=1+Math.sin(v*Math.PI)*.07;            /* shouldered cliff, wide at the waterline */
-   const k=(1+n*(1-v*.55))*bulge; x*=k; z*=k;
-   if(v<.98)y+=Math.sin(th*7+ph[4])*.22*(1-v);}
-  a.setXYZ(i,x,y,z);}
- g.computeVertexNormals(); return g;}
-function windows(P,r,y,n,mat='win',h=.62){for(let i=0;i<n;i++){const a=i/n*6.283+ .2;
- P.add(mat,BOX(.20,h,.09),[Math.cos(a)*r,y,Math.sin(a)*r],[0,-a+Math.PI/2,0]);}}
-function columns(P,r,y,h,n,cr=.13){for(let i=0;i<n;i++){const a=i/n*6.283;
- P.add('marble',CYL(cr,cr*1.15,h,8),[Math.cos(a)*r,y+h/2,Math.sin(a)*r]);
- P.add('gold',BOX(cr*3,.14,cr*3),[Math.cos(a)*r,y+h+.07,Math.sin(a)*r],[0,-a,0]);}}
-function tower(P,x,z,h,r,roof,base=2.6){
- P.add('marble',CYL(r*.86,r,h,14),[x,base+h/2,z]);
- P.add('gold',TOR(r*.95,.07),[x,base+h*.55,z],[Math.PI/2,0,0]);
- P.add('gold',CYL(r*1.12,r*1.12,.22,14),[x,base+h+.1,z]);
- P.add(roof,CONE(r*1.18,r*2.5,14),[x,base+h+.2+r*1.25,z]);
- P.add('goldB',SPH(.17,10,8),[x,base+h+.35+r*2.5,z]);
- for(let i=0;i<3;i++)P.add(i%2?'win':'winG',BOX(.16,.5,.08),[x,base+h*(.3+i*.24),z+r*.93]);}
-function trees(P,rnd,n=7){for(let i=0;i<n;i++){const a=rnd()*6.283,r=4.3+rnd()*1.3,x=Math.cos(a)*r,z=Math.sin(a)*r,h=.9+rnd()*.9;
- P.add('obsidian',CYL(.05,.08,h,5),[x,2.6+h/2,z]);
- P.add('garden',SPH(.42+rnd()*.25,8,6),[x,2.75+h+.3,z],[0,0,0],[1,1.25,1]);
- P.add('garden',SPH(.3,7,5),[x+.3,2.7+h,z+.15]);}}
+<div class="modal-backdrop" id="modal-spec">
+  <div class="modal-panel" style="max-width:780px;">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:10.5px;color:var(--cyan);font-weight:800;letter-spacing:0.08em;">FIFTH ELEMENT (1997) PRODUCTION DESIGN × PROVADIA HIGH-END SOFTWARE STACK</div>
+        <h2 style="font-size:17px;color:var(--gold-bright);margin-top:3px;">Aurelian Fifth-Element Hyper-City — Unified Architecture, Automotive, Rail, Aerospace &amp; Robotics</h2>
+      </div>
+      <button class="close-x" data-close="modal-spec">✕</button>
+    </div>
+    <div class="grid-2">
+      <div class="stat-box">
+        <b style="color:var(--gold-bright);">1997 Fifth Element Research Applied:</b><br>
+        • <b>Luc Besson, Moebius (Jean Giraud), Jean-Claude Mézières &amp; Dan Weil:</b> Bottomless vertical New York canyon stratification, distinct upper palatial vs. mid-level transit districts, and curved sky-bridges.<br>
+        • <b>Digital Domain (Mark Stetson &amp; Karen Goulekas):</b> Monumental scale towers paired with 5 stacked multi-altitude flying-car particle streams (90 banking sky-cabs, coupes, police cruisers &amp; market barges).
+      </div>
+      <div class="stat-box">
+        <b style="color:var(--cyan);">PROVADIA Mega-Suites Running Live in Scene:</b><br>
+        • <b>Architecture (#222-#225 &amp; G-A1-01):</b> 68 full-scale Art-Deco × Corinthian high-rises, walkable boulevards, roads, and landable +84m &amp; +62m sky-pads.<br>
+        • <b>Automotive &amp; Rail (#226-#230):</b> Flyable Golden Sky-Car (Press F) + 3 elevated Maglev Monorail loops with 6 articulated 4-car bullet trains.<br>
+        • <b>Aerospace (#231) &amp; Robotics (#334):</b> Active Orbital Shuttle dock + Bronze Talos 7-DOF &amp; RRT* boulevard patrol bots + Cyber-Hound Pets.
+      </div>
+    </div>
+  </div>
+</div>
 
-function islandVariant(v){
- const P=new Parts(),rnd=seeded(v+3),roof=['sapphire','teal','indigo','emerald','sapphire','teal'][v];
- P.add(v%2?'rock2':'rock',rockGeo(v+1),[0,-1.2,0]);
- P.add('marbleD',CYL(5.85,6.25,.6,26),[0,2.7,0]);                 /* terrace */
- P.add('gold',TOR(6.0,.10),[0,3.0,0],[Math.PI/2,0,0]);
- P.add('garden',CYL(5.5,5.7,.3,26),[0,2.95,0]);
- P.add('marble',CYL(4.15,4.4,.34,26),[0,2.95,0]);                   /* plaza */
- P.add('gold',TOR(4.28,.06),[0,3.14,0],[Math.PI/2,0,0]);
- for(let i=0;i<8;i++){const a=i/8*6.283+.39;                          /* lanterns on the rim */
-  P.add('obsidian',CYL(.05,.07,1.1,5),[Math.cos(a)*5.9,3.4,Math.sin(a)*5.9]);
-  P.add('winG',SPH(.15,8,6),[Math.cos(a)*5.9,4.05,Math.sin(a)*5.9]);}
- trees(P,rnd,v===3?4:8);
- const B=3.1;
- if(v===0){ /* domed sanctuary */
-  P.add('marble',CYL(2.55,2.85,2.6,22),[0,B+1.3,0]); windows(P,2.72,B+1.35,12);
-  columns(P,3.25,B,2.9,12,.12);
-  P.add('gold',CYL(3.5,3.5,.26,26),[0,B+3.05,0]);
-  P.add(roof,SPH(2.6,24,14),[0,B+3.1,0],[0,0,0],[1,.92,1]);
-  P.add('gold',TOR(2.62,.08),[0,B+3.35,0],[Math.PI/2,0,0]);
-  P.add('gold',CYL(.34,.5,.8,12),[0,B+5.7,0]); P.add(roof,CONE(.55,1.5,12),[0,B+6.7,0]);
-  P.add('goldB',SPH(.24,12,9),[0,B+7.65,0]);
-  tower(P,3.6,-2.2,3.6,.62,roof,B); tower(P,-3.6,-2.2,3.6,.62,roof,B); tower(P,0,4.1,2.4,.5,roof,B);
- }else if(v===1){ /* spire citadel */
-  P.add('obsidian',CYL(2.2,2.9,1.4,8),[0,B+.7,0]);
-  P.add('marble',CYL(1.05,1.75,7.6,8),[0,B+1.2+3.8,0]);
-  for(let i=0;i<4;i++)P.add('gold',TOR(1.72-i*.2,.09),[0,B+2.4+i*1.85,0],[Math.PI/2,0,0]);
-  windows(P,1.55,B+3.4,8,'win',.8); windows(P,1.25,B+6.2,8,'winG',.7);
-  P.add(roof,CONE(1.35,3.4,8),[0,B+10.4,0]);
-  P.add('crystal',new THREE.OctahedronGeometry(.62),[0,B+12.7,0],[0,.4,0],[1,1.7,1]);
-  tower(P,3.3,1.8,4.4,.6,roof,B); tower(P,-3.3,1.8,3.2,.55,roof,B); tower(P,-2.4,-3.2,2.6,.5,roof,B); tower(P,2.6,-3.1,3.8,.55,roof,B);
- }else if(v===2){ /* colonnade rotunda + astrolabe */
-  P.add('marbleD',CYL(3.5,3.8,.5,26),[0,B+.25,0]); P.add('marble',CYL(3.1,3.35,.45,26),[0,B+.7,0]);
-  columns(P,2.95,B+.9,3.4,14,.14);
-  P.add('marble',CYL(1.5,1.7,2.6,18),[0,B+2.2,0]); windows(P,1.62,B+2.2,10,'winG');
-  P.add('gold',CYL(3.45,3.45,.3,26),[0,B+4.55,0]);
-  P.add(roof,SPH(1.85,22,12),[0,B+4.6,0],[0,0,0],[1,.8,1]);
-  P.add('gold',TOR(2.5,.07),[0,B+7.6,0],[.5,.3,.2]);
-  P.add('gold',TOR(2.0,.06),[0,B+7.6,0],[1.2,-.4,.5]);
-  P.add('crystal',SPH(.55,16,12),[0,B+7.6,0]);
-  P.add('gold',CYL(.07,.07,1.6,6),[0,B+6.4,0]);
-  tower(P,4.0,-1.6,2.8,.5,roof,B); tower(P,-4.0,-1.6,2.8,.5,roof,B);
- }else if(v===3){ /* crystal sanctuary */
-  P.add('obsidian',CYL(2.6,3.3,1.1,10),[0,B+.55,0]);
-  P.add('gold',TOR(3.0,.1),[0,B+1.15,0],[Math.PI/2,0,0]);
-  const cr=[[0,0,5.6,1.05,0],[1.7,.6,3.6,.7,.3],[-1.6,.9,4.2,.78,-.28],[.7,-1.8,3.0,.6,.2],[-.9,-1.6,2.4,.5,-.2],[2.4,-.9,2.0,.45,.4]];
-  cr.forEach(([x,z,h,r,tilt])=>P.add('crystal',new THREE.OctahedronGeometry(r),[x,B+1+h/2,z],[tilt*.5,x,tilt],[1,h/(r*2),1]));
-  P.add('gold',TOR(2.2,.06),[0,B+4.6,0],[Math.PI/2+.35,0,.2]);
-  columns(P,3.6,B,2.0,10,.11);
-  windows(P,2.95,B+.6,10,'win',.5);
- }else if(v===4){ /* waterfall castle */
-  P.add('marble',BOX(3.4,3.2,2.6),[0,B+1.6,-.6]);
-  P.add(roof,CONE(2.5,1.9,4),[0,B+4.15,-.6],[0,Math.PI/4,0],[1.15,1,.9]);
-  P.add('goldB',SPH(.2,10,8),[0,B+5.3,-.6]);
-  tower(P,2.5,-1.9,5.6,.78,roof,B); tower(P,-2.5,-1.9,5.6,.78,roof,B);
-  tower(P,3.2,1.6,3.4,.6,roof,B); tower(P,-3.2,1.6,3.4,.6,roof,B);
-  P.add('marbleD',BOX(5.6,1.5,.5),[0,B+.75,2.2]);
-  for(let i=0;i<7;i++)P.add(i%2?'winG':'win',BOX(.2,.55,.09),[-1.4+i*.47,B+1.9,.73]);
-  P.add('gold',TOR(1.0,.08),[0,B+2.2,2.5]);                            /* gate of light */
-  P.add('water',new THREE.PlaneGeometry(1.5,5.4,1,6),[0,.4,4.6],[.22,0,0]);
-  P.add('water',new THREE.PlaneGeometry(.8,4.6),[1.7,.2,4.2],[.25,.3,0]);
- }else{ /* observatory temple */
-  P.add('marbleD',BOX(5.4,.6,4.2),[0,B+.3,0]);
-  columns(P,2.7,B+.6,3.0,10,.13);
-  P.add('marble',BOX(3.2,2.4,2.2),[0,B+1.8,-.3]); windows(P,1.75,B+1.9,8,'win');
-  P.add('gold',BOX(5.0,.3,3.8),[0,B+3.85,0]);
-  P.add(roof,SPH(1.7,20,12),[-1.1,B+3.95,0],[0,0,0],[1,.85,1]);
-  P.add('gold',CYL(.22,.3,2.6,10),[1.5,B+5.6,-.2],[0,0,-.7]);         /* telescope */
-  P.add('crystal',SPH(.34,12,9),[2.35,B+6.55,-.2]);
-  P.add('gold',TOR(1.7,.06),[0,B+7.4,0],[.9,.2,0]);
-  tower(P,3.7,2.0,3.0,.52,roof,B); tower(P,-3.7,2.0,4.2,.58,roof,B);
- }
- const o=P.build();
- for(const k in o)o[k].translate(0,(k==='rock'||k==='rock2')?1.7:2.2,0);
- return o;
-}
-const VARIANTS=[0,1,2,3,4,5].map(islandVariant);
-const haloGeo=new THREE.PlaneGeometry(1,1);
-const haloMats={};
-function halo(color,scale,op=.5){const k=color+op;
- haloMats[k]=haloMats[k]||new THREE.MeshBasicMaterial({map:GLOW,color,transparent:true,opacity:op,
-  blending:THREE.AdditiveBlending,depthWrite:false});
- const m=new THREE.Mesh(haloGeo,haloMats[k]);m.rotation.x=-Math.PI/2;m.scale.set(scale,scale,1);m.position.y=.14;return m;}
+<div class="modal-backdrop" id="modal-ivo">
+  <div class="modal-panel" style="max-width:680px;">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:10.5px;color:var(--cyan);font-weight:800;letter-spacing:0.08em;">PERSONAL CUSTOMER AI CYBORG AGENT · ALWAYS BESIDE YOUR AVATAR</div>
+        <h2 style="font-size:17px;color:var(--gold-bright);margin-top:3px;">IVO v44 — Hyper-3D City Concierge, Co-Pilot &amp; Physical World Operator</h2>
+      </div>
+      <button class="close-x" data-close="modal-ivo">✕</button>
+    </div>
+    <div class="stat-box" id="ivo-speech-box" style="color:var(--ivory);font-size:12.5px;margin-bottom:10px;">
+      "Greetings, explorer. Your Aurelian Solar Palace and Waterfall Sky-Islands are now fused directly into our full-scale Fifth-Element Hyper-City! Walk East onto the Grand Skyscraper Boulevard alongside citizens and pets, press F to pilot our Golden Flying Sky-Car up to the +84m High-Rise Penthouse Rooftop, or ride the Elevated Maglev Bullet Train."
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;">
+      <button class="gold-btn cyan" id="btn-ivo-fly-car">IVO: LAUNCH OUR FLYING SKY-CAR</button>
+      <button class="gold-btn emerald" id="btn-ivo-rooftop">IVO: TAKE US TO +84m HIGH-RISE ROOFTOP</button>
+      <button class="gold-btn" id="btn-ivo-fetch-tree">IVO: FETCH NEAREST 3D OBJECT</button>
+      <button class="gold-btn" id="btn-ivo-guide-island">IVO: WALK TO WATERFALL TEMPLE ISLAND</button>
+    </div>
+    <div style="display:flex;gap:7px;">
+      <input type="text" class="dock-input" id="inp-ivo-chat" placeholder="Command Ivo v44 (e.g. fly car, rooftop, boulevard, train, spawn mech)..." style="flex:1;padding:8px 10px;font-size:12px;">
+      <button class="gold-btn cyan" id="btn-ivo-send">SEND TO IVO v44</button>
+    </div>
+  </div>
+</div>
 
-const pickables=[],islandObjs=new Map(),labelSprites=[];
-const RING={1:{r:82,s:1.36,c:0xf5c85b},2:{r:138,s:1.06,c:0x2fd8f5},3:{r:198,s:1.08,c:0x7e9bff},4:{r:330,s:1,c:0xf5c85b}};
-function labelSprite(text,scale=15,sub=''){
- const c=document.createElement('canvas');c.width=512;c.height=sub?128:92;const g=c.getContext('2d');
- g.fillStyle='rgba(4,6,14,.72)';g.strokeStyle='rgba(212,175,55,.85)';g.lineWidth=2;
- const w=Math.min(500,60+text.length*19),x=(512-w)/2;
- g.beginPath();g.roundRect(x,10,w,c.height-20,26);g.fill();g.stroke();
- g.textAlign='center';g.fillStyle='#F6F1E3';g.font='34px Georgia';
- g.fillText(text,256,sub?56:60);
- if(sub){g.fillStyle='#F5C85B';g.font='21px Georgia';g.fillText(sub,256,94);}
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
- s.scale.set(scale,scale*c.height/512,1);return s;}
+<div class="modal-backdrop" id="modal-wa26">
+  <div class="modal-panel" style="max-width:760px;">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:10.5px;color:var(--emerald);font-weight:800;letter-spacing:0.08em;">WORLD 26 PROPERTY AUTHORITY · OWNERSHIP-ONLY CADASTRAL DEED</div>
+        <h2 style="font-size:17px;color:var(--gold-bright);margin-top:3px;">Aurelian Palace &amp; Apex Fifth-Element Penthouse Deeds — WA26-AUR-PALACE-001</h2>
+      </div>
+      <button class="close-x" data-close="modal-wa26">✕</button>
+    </div>
+    <div class="grid-2">
+      <div class="stat-box">
+        <div><b>Envoy on Site:</b> W15 Envoy Sera Vane (Advisory Only · Zero Wallet Control)</div>
+        <div><b>Cadastral Uniqueness:</b> Strict 1-of-1 Primary Key (<code>WA26-AUR-PALACE-001</code>)</div>
+        <div><b>USEE-001 Sightline &amp; Airspace Lock:</b> Protected Palace Terrace, Sky-Bridge &amp; Canyon Flight Lanes</div>
+        <div><b>Citizen Resale Protection:</b> No-Loss Floor · 80 / 15 / 5 Deed Split</div>
+        <div style="margin-top:6px;"><span class="rehearsal-pill">REHEARSAL · signAllowed: false · $0.00 Spend</span></div>
+      </div>
+      <div class="stat-box">
+        <div><b>Regime B Spatial Settlement Rails (File 195 Verified):</b></div>
+        <div style="margin-top:4px;font-size:10.5px;color:var(--muted);">
+          • Rail 1 (Solana PROVADIA Coin -20%): Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> (6 dec)<br>
+          • Rail 2 (Sovereign EVM Chain 777111 -20%): PRV <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code><br>
+          • Reference Valuation: <b>1,960 USD Equiv (-20% Coin/777111)</b>
+        </div>
+        <div style="margin-top:9px;display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="gold-btn emerald" id="btn-rehearse-claim">REHEARSE DEED CLAIM ($0 · NO SIGNING)</button>
+          <span id="wa26-status-readout" style="font-size:10.5px;color:var(--cyan);">State: FOR SALE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-function planetTex(pal,seed){const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');
- const rnd=seeded(seed);
- const gr=g.createLinearGradient(0,0,0,128);pal.forEach((p,i)=>gr.addColorStop(i/(pal.length-1),p));
- g.fillStyle=gr;g.fillRect(0,0,256,128);
- for(let i=0;i<340;i++){g.globalAlpha=.05+rnd()*.22;g.fillStyle=pal[Math.floor(rnd()*pal.length)];
-  g.beginPath();g.ellipse(rnd()*256,rnd()*128,4+rnd()*30,2+rnd()*7,(rnd()-.5)*.4,0,6.3);g.fill();}
- g.globalAlpha=.9;for(let i=0;i<70;i++){g.fillStyle=rnd()<.6?'#ffd98a':'#a8ecff';
-  g.globalAlpha=.25+rnd()*.75;g.fillRect(rnd()*256,rnd()*128,1.6,1.6);}   /* city lights */
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-const PAL=[['#0b3d2e','#127a5c','#37e6a0','#0a2a3a'],['#241019','#5a2c22','#a8765a','#180c12'],
- ['#22283a','#5a6a8a','#c8d4e8','#161c2c'],['#3a2a08','#a87d1e','#f0d27a','#4a340a'],
- ['#1c1430','#4a3a7a','#c8a86a','#120c22'],['#0e1c3a','#2a4a7a','#d8c49a','#0a1428'],
- ['#062a33','#0b6e7d','#7ee8f5','#04202a'],['#061633','#14509e','#4a9be8','#040e26'],
- ['#3a2404','#c98a12','#ffe0ae','#5a3806'],['#0a1428','#1b3a6b','#35c8ff','#060c1c']];
+<div class="modal-backdrop" id="modal-soft334">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:10.5px;color:var(--cyan);font-weight:800;letter-spacing:0.08em;">PROVADIA #334 · SUITE-OMNI-ROBOTICS-100 · $0.00/MO CLOUD BURN</div>
+        <h2 style="font-size:17px;color:var(--gold-bright);margin-top:2px;">VID-0045 · Bronze Talos 7-DOF Core + Autonomous City Robotics Fleet + MuJoCo Sidecar</h2>
+      </div>
+      <button class="close-x" data-close="modal-soft334">✕</button>
+    </div>
+    <div class="grid-3">
+      <div class="stat-box">
+        <div class="pillar-item"><b>01 3D Stereo LiDAR</b><span>120 FPS</span></div>
+        <div class="pillar-item"><b>02 RRT* Collision-Free</b><span>0.8 ms</span></div>
+        <div class="pillar-item"><b>03 Visual Servoing</b><span>TRACKING</span></div>
+        <div class="pillar-item"><b>04 Sim2Real Transfer</b><span>99.8%</span></div>
+        <div class="pillar-item"><b>05 MuJoCo Contact</b><span>1000 HZ</span></div>
+        <div class="pillar-item"><b>06 SimReady SPD Audit</b><span>PASS</span></div>
+        <div class="pillar-item"><b>07 City Fleet RobOps</b><span>12 ACTIVE</span></div>
+        <div class="pillar-item"><b>08 Aerospace Dock Sync</b><span>ONLINE</span></div>
+      </div>
+      <div class="stat-box">
+        <canvas id="ik-canvas" width="420" height="235"></canvas>
+        <div class="slider-row" style="margin-top:6px;">
+          <label><span>240-Frame Harmonic Disassembly</span><span id="lbl-talos-frame">Frame 0 / 240</span></label>
+          <input type="range" id="inp-talos-frame" min="0" max="240" step="1" value="0">
+        </div>
+        <button class="gold-btn emerald" id="btn-dispatch-talos-3d" style="margin-top:5px;">DISPATCH BRONZE TALOS IN 3D CITY (RRT* CARRY)</button>
+      </div>
+      <div class="stat-box">
+        <div class="slider-row">
+          <label><span>J1 Reach X</span><span id="lbl-ik-x">1.35 m</span></label>
+          <input type="range" id="inp-ik-x" min="0.45" max="1.85" step="0.01" value="1.35">
+        </div>
+        <div class="slider-row">
+          <label><span>J2-J4 Elevation Y</span><span id="lbl-ik-y">0.98 m</span></label>
+          <input type="range" id="inp-ik-y" min="0.20" max="1.65" step="0.01" value="0.98">
+        </div>
+        <div class="slider-row">
+          <label><span>Gripper Payload</span><span id="lbl-ik-mass">14.2 kg</span></label>
+          <input type="range" id="inp-ik-mass" min="1" max="45" step="0.2" value="14.2">
+        </div>
+        <div id="ik-telemetry" style="margin-top:6px;font-family:monospace;font-size:10px;color:var(--cyan);line-height:1.5;"></div>
+        <div style="margin-top:6px;"><span class="rehearsal-pill">REHEARSAL · signAllowed: false</span></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-/* place the archipelago */
-const byRing={1:[],2:[],3:[],4:[]}; ISLANDS.forEach(i=>byRing[i.ring].push(i));
-const bridgePts=[];
-function bridge(a,b,lift,col){const mid=a.clone().add(b).multiplyScalar(.5);mid.y=Math.max(a.y,b.y)+lift;
- const cur=new THREE.QuadraticBezierCurve3(a,mid,b),pts=cur.getPoints(26);
- for(let i=0;i<pts.length-1;i++){const f=Math.sin(i/(pts.length-1)*Math.PI);
-  bridgePts.push({p:pts[i],c:col,f:.25+.75*f},{p:pts[i+1],c:col,f:.25+.75*f});}}
+<div class="modal-backdrop" id="modal-dialogue">
+  <div class="modal-panel" style="max-width:540px;">
+    <div class="modal-header">
+      <h3 style="color:var(--gold-bright);font-size:15.5px;" id="dlg-speaker">City Comms</h3>
+      <button class="close-x" data-close="modal-dialogue">✕</button>
+    </div>
+    <p id="dlg-body" style="font-size:12.5px;line-height:1.6;color:var(--ivory);"></p>
+  </div>
+</div>
 
-for(const ring of [1,2,3,4]){
- const list=byRing[ring],R=RING[ring];
- list.forEach((isl,i)=>{
-  const a=i/list.length*Math.PI*2 + (ring===1?.32:ring===2?.05:ring===3?.19:1.885);
-  const jitter=ring===4?0:Math.sin(i*2.399+ring)*5.5;
-  const r=R.r+jitter, x=Math.cos(a)*r, z=Math.sin(a)*r;
-  const g=new THREE.Group(); isl.pos=new THREE.Vector3(x,0,z); isl.angle=a;
-  if(isl.planet){
-   const idx=i%10, rad=[10,7.5,6,7.5,12,11,7.5,8.5,11,7][idx], y=88+((i*37)%5)*16+(idx===8?26:0);
-   isl.pos.y=y; g.position.set(x,y,z);
-   const m=new THREE.Mesh(SPH(rad,36,24),new THREE.MeshStandardMaterial({map:planetTex(PAL[idx],i+5),
-     roughness:.42,metalness:.15,emissive:0x0a1428,emissiveIntensity:.5}));
-   m.rotation.z=.18; m.userData.island=isl; g.add(m); pickables.push(m); isl.spin=m;
-   const atm=glowSprite(idx===8?0xf5c85b:0x35b8f5,rad*3.4,.5); g.add(atm);
-   if(idx===5||idx===9||idx===2){ /* gold rings */
-    const ringM=new THREE.Mesh(new THREE.RingGeometry(rad*1.35,rad*2.05,64),
-      new THREE.MeshBasicMaterial({color:0xd4af37,transparent:true,opacity:.5,side:THREE.DoubleSide,
-       blending:THREE.AdditiveBlending,depthWrite:false}));
-    ringM.rotation.x=Math.PI/2.25; ringM.rotation.y=.25; g.add(ringM);
-    const r2=new THREE.Mesh(TOR(rad*1.7,.07),MAT.goldB); r2.rotation.copy(ringM.rotation); g.add(r2);}
-   if(idx===9){const scope=new THREE.Mesh(TOR(rad*1.25,.12),MAT.gold);scope.rotation.x=.7;g.add(scope);}
-   /* gold tether down to the sea */
-   bridge(new THREE.Vector3(x,y-rad*.8,z),new THREE.Vector3(x*.88,2,z*.88),-10,new THREE.Color(0x5a471c));
-   const h=halo(0x2a7ab8,rad*4.6,.35); h.position.set(x*.86,.16,z*.86); scene.add(h);
-  }else{
-   g.position.set(x,0,z); g.rotation.y=-a+Math.PI/2+Math.sin(i*7.3)*.35;
-   const s=R.s*(1+Math.sin(i*3.7+ring*2)*.10); g.scale.setScalar(s); isl.scale=s;
-   const variant=VARIANTS[(i*5+ring*2)%6];
-   for(const k in variant){const m=new THREE.Mesh(variant[k],MAT[k]);m.userData.island=isl;g.add(m);
-     if(k!=='water')pickables.push(m);}
-   const beacon=glowSprite(R.c,5.5,.5); beacon.position.y=12.5; g.add(beacon); isl.beacon=beacon;
-   const h=halo(ring===1?0xa87d1e:0x1a5a8a,34*s,ring===1?.65:.55); h.position.set(x,.15,z); scene.add(h);
-   if(ring===1){const l=labelSprite(isl.id,13);l.position.set(x,19.5,z);l.visible=false;
-     scene.add(l);labelSprites.push(l);}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function() {
+  const stage = document.getElementById('webgl-stage');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0xdac59e, 0.00145);
+
+  const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.3, 2400);
+
+  function makeMarbleTexture(baseHex, veinHex) {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = baseHex; g.fillRect(0, 0, 512, 512);
+    g.strokeStyle = veinHex;
+    for (let i = 0; i < 36; i++) {
+      g.lineWidth = 0.7 + (i % 3) * 0.6;
+      g.globalAlpha = 0.15 + (i % 4) * 0.05;
+      g.beginPath();
+      let x = (i * 43) % 512; g.moveTo(x, 0);
+      for (let s = 1; s <= 8; s++) { x += Math.sin(i * 1.7 + s * 0.9) * 30; g.lineTo(x, s * 64); }
+      g.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 3);
+    return tex;
   }
-  scene.add(g); isl.group=g; islandObjs.set(isl.id,isl);
- });
-}
-/* elegant gold bridges: heart to the Wonders, then sparse spokes outward */
-const GOLD_C=new THREE.Color(0xf5c85b),CYAN_C=new THREE.Color(0x2fd8f5);
-byRing[1].forEach(isl=>bridge(new THREE.Vector3(isl.pos.x*.30,7,isl.pos.z*.30),
-  new THREE.Vector3(isl.pos.x*.93,6.5,isl.pos.z*.93),7,GOLD_C));
-byRing[1].forEach((isl,i)=>{const n=byRing[1][(i+1)%byRing[1].length];
-  bridge(new THREE.Vector3(isl.pos.x,4,isl.pos.z),new THREE.Vector3(n.pos.x,4,n.pos.z),3.2,GOLD_C);});
-byRing[2].forEach((isl,i)=>{ if(i%2===0){const src=byRing[1][Math.round(i/byRing[2].length*byRing[1].length)%byRing[1].length];
-   bridge(new THREE.Vector3(src.pos.x,4,src.pos.z),new THREE.Vector3(isl.pos.x,3.6,isl.pos.z),6,CYAN_C);}
-  const n=byRing[2][(i+1)%byRing[2].length];
-  bridge(new THREE.Vector3(isl.pos.x,3.4,isl.pos.z),new THREE.Vector3(n.pos.x,3.4,n.pos.z),2.4,CYAN_C);});
-byRing[3].forEach((isl,i)=>{ if(i%3===0){const src=byRing[2][Math.round(i/byRing[3].length*byRing[2].length)%byRing[2].length];
-   bridge(new THREE.Vector3(src.pos.x,3.6,src.pos.z),new THREE.Vector3(isl.pos.x,3.4,isl.pos.z),6,new THREE.Color(0x7e9bff));}});
-{ const pos=new Float32Array(bridgePts.length*3),col=new Float32Array(bridgePts.length*3);
-  bridgePts.forEach((b,i)=>{pos.set([b.p.x,b.p.y,b.p.z],i*3);
-   col.set([b.c.r*b.f*.62,b.c.g*b.f*.62,b.c.b*b.f*.62],i*3);});
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,
-   opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}))); }
 
-/* ---------- ISLAND-00 : the sanctuary ---------- */
-{ const P=new Parts();
-  P.add('rock',rockGeo(42,27,9),[0,.5,0]);
-  [[26.5,4.6],[21.5,6.2],[16.5,7.8],[11.5,9.4]].forEach(([r,y],i)=>{
-    P.add(i%2?'marbleD':'obsidian',CYL(r,r+1.1,1.7,48),[0,y,0]);
-    P.add('gold',TOR(r+.35,.17),[0,y+.88,0],[Math.PI/2,0,0]);});
-  P.add('garden',CYL(24.2,24.8,.4,48),[0,5.55,0]);
-  columns(P,19,7.0,7.5,24,.34);
-  P.add('gold',TOR(19,.28),[0,14.9,0],[Math.PI/2,0,0]);
-  P.add('obsidian',TOR(19,.42),[0,15.35,0],[Math.PI/2,0,0]);
-  columns(P,13.5,8.6,5.5,16,.26);
-  P.add('gold',TOR(13.5,.2),[0,14.5,0],[Math.PI/2,0,0]);
-  P.add('obsidian',CYL(8.6,10.2,2.4,36),[0,11.2,0]);
-  P.add('gold',TOR(9.0,.18),[0,12.45,0],[Math.PI/2,0,0]);
-  for(let i=0;i<12;i++){const a=i/12*6.283;   /* twelve gold pylons with flames */
-    P.add('obsidian',CYL(.32,.55,9,6),[Math.cos(a)*23.5,10,Math.sin(a)*23.5]);
-    P.add('goldB',SPH(.52,12,9),[Math.cos(a)*23.5,15,Math.sin(a)*23.5]);
-    P.add('garden',SPH(1.5,9,7),[Math.cos(a+.26)*22,7.4,Math.sin(a+.26)*22],[0,0,0],[1,1.3,1]);}
-  for(let i=0;i<4;i++){const a=i/4*6.283+.78;  /* waterfalls off the sanctuary */
-    P.add('water',new THREE.PlaneGeometry(3.2,9),[Math.cos(a)*25.5,1.5,Math.sin(a)*25.5],[.18,-a+Math.PI/2,0]);}
-  windows(P,9.6,11.2,20,'win',1.1);
-  const built=P.build();
-  for(const k in built)scene.add(new THREE.Mesh(built[k],MAT[k]));
-  const pool=new THREE.Mesh(new THREE.CircleGeometry(8.4,40),
-    new THREE.MeshBasicMaterial({color:0x0a5a78,transparent:true,opacity:.9}));
-  pool.rotation.x=-Math.PI/2; pool.position.y=12.5; scene.add(pool);
-  const h=halo(0xa87d1e,120,.6); scene.add(h);
-  const h2=halo(0x0a5a78,190,.4); h2.position.y=.1; scene.add(h2);
-  const l=labelSprite('ISLAND-00',22,'THE NERVOUS SYSTEM'); l.position.set(0,7,34); scene.add(l);
-}
+  function makeCompassPlazaTexture() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = '#f0eadc'; g.fillRect(0, 0, 512, 512);
+    [235, 220, 175, 110, 58].forEach(function(r, idx) {
+      g.beginPath(); g.arc(256, 256, r, 0, Math.PI * 2);
+      g.lineWidth = idx % 2 === 0 ? 6 : 2.5;
+      g.strokeStyle = idx % 2 === 0 ? '#c89f44' : '#cfc4ae';
+      g.stroke();
+    });
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      g.beginPath();
+      g.moveTo(256 + Math.cos(a) * 58, 256 + Math.sin(a) * 58);
+      g.lineTo(256 + Math.cos(a) * 220, 256 + Math.sin(a) * 220);
+      g.lineWidth = i % 4 === 0 ? 4 : 1.5;
+      g.strokeStyle = '#c59c42';
+      g.stroke();
+    }
+    return new THREE.CanvasTexture(c);
+  }
 
-/* ---------- THE DNA : a real graph, drawn as a double helix ---------- */
-const NODES=[
- /* strand A — the citizen's own machine */
- {id:'canvas',s:'A',n:'240fps Canvas',d:'The living surface of every world — film, city and tool drawn in one continuous breath, no pages.',i:['wasm','sw'],o:['evolution','solnik','islands'],p:'Canvas 2D / WebGL · requestAnimationFrame'},
- {id:'wasm',s:'A',n:'SQLite-WASM',d:'The citizen’s own database, inside their own machine. Homes, deeds and memory that work with the cable pulled.',i:['uldc','vault'],o:['canvas','stories','software'],p:'SQLite compiled to WebAssembly · OPFS'},
- {id:'vault',s:'A',n:'Cold Vault',d:'Keys and treasures sealed on the citizen’s side. The house never holds a key, never touches the money.',i:['shield'],o:['wasm','coin','chain'],p:'Local encrypted storage · non-custodial'},
- {id:'sw',s:'A',n:'sw.js — Service Worker',d:'The offline keeper. PROVADIA opens in a cave, on a plane, after the storm.',i:['vps'],o:['canvas','doors'],p:'Service Worker cache · offline-first'},
- {id:'webxr',s:'A',n:'WebXR',d:'Step inside. The same worlds, worn on the eyes — walk the Piazza, stand under the telescope.',i:['canvas'],o:['islands','telescope'],p:'WebXR Device API · stereo'},
- {id:'doors',s:'A',n:'5 Native Doors',d:'Windows, macOS, Linux, Android, iOS — one civilization, five doors into it.',i:['sw'],o:['canvas'],p:'Native shells around one living core'},
- /* strand B — the sovereign spine */
- {id:'vps',s:'B',n:'The VPS Heart',d:'Our own server, our own ground. No landlord can switch the civilization off.',i:['shield'],o:['shards','sw','evolution'],p:'Self-hosted · HTTPS'},
- {id:'shards',s:'B',n:'wss Shards',d:'Live presence and voice, sharded by world — who is standing where, right now, honestly counted.',i:['vps'],o:['solnik','islands'],p:'Secure WebSockets (wss) · per-world shards'},
- {id:'uldc',s:'B',n:'ULDC',d:'One capsule format for every living thing — software, film, home and deed travel the same road.',i:['vps'],o:['wasm','software','forge'],p:'Universal Living Data Capsule'},
- {id:'coin',s:'B',n:'Solana Coin · File 195',d:'The PROVADIA coin on Solana, exactly as File 195 records it. Pay any way; the house converts at market, receipted.',i:['vault'],o:['nft','signs'],p:'Solana · File 195 of record'},
- {id:'nft',s:'B',n:'Living Coin NFT',d:'A coin that is also a creature — minted, dressed, alive in the worlds it owns.',i:['coin','chain'],o:['islands','signs'],p:'On-chain deed · living skin'},
- {id:'chain',s:'B',n:'Chain 777111 · 22 Contracts',d:'Our own chain and its twenty-two contracts — deeds, homes and treasury under our own law.',i:['vps','vault'],o:['nft','islands','shield'],p:'Sovereign EVM · chain id 777111'},
- {id:'shield',s:'B',n:'W29 Sovereign Shield',d:'The last wall. Guardian examination, zero known defect, nothing released unproven.',i:['chain'],o:['vps','vault'],p:'Examination · frozen-file law · receipts'},
- /* the eight rungs */
- {id:'evolution',s:'R',n:'EVOLUTION + Omni-Search + Factory',d:'Ask for anything; the Factory builds it, Omni-Search finds it, EVOLUTION keeps it growing.',i:['canvas','vps'],o:['software','forge'],p:'Omni-Search index · autofactory queue'},
- {id:'solnik',s:'R',n:'Solnik + 238 Agents + 10 Avatars',d:'Solnik the Keeper, his 238 agents, and ten free skins for every citizen who arrives.',i:['shards','canvas'],o:['stories','islands'],p:'Hosted brain · offline mind · citizen’s own key online'},
- {id:'stories',s:'R',n:'290 RPG + 101 Stories + 1,086 Films',d:'The living library — quests, stories and films woven through every island.',i:['wasm','solnik'],o:['islands'],p:'ULDC capsules · vault film strips'},
- {id:'software',s:'R',n:'139 Softwares + #501-X + HA-E01 + #137',d:'The tools themselves, each a world of its own — the Harmonic Atlas and Aeternum among them.',i:['uldc','evolution'],o:['islands','signs'],p:'Offline tools · AI optional, citizen’s key'},
- {id:'forge',s:'R',n:'File 318 + 40 Diamond Forge',d:'Where raw work is cut into diamonds — forty benches, one standard: finest variant, or it does not ship.',i:['evolution','uldc'],o:['software'],p:'Relay: builder → improver → critic → verifier'},
- {id:'telescope',s:'R',n:'CP-10 Telescope 1420.4058 MHz + AM-01..06',d:'The six-lens eye listening at the cosmic water hole, ringed by the ancient machines.',i:['webxr','shards'],o:['stories'],p:'1420.4058 MHz · six live lenses'},
- {id:'islands',s:'R',n:'154 Islands + 319 Interiors',d:'Everything you see around you — and a lit room behind every door.',i:['canvas','chain','solnik'],o:['signs'],p:'This ocean · bridged rings · live presence'},
- {id:'signs',s:'R',n:'WA26 Gold Signs + W19 Affiliate + SEO',d:'How the world finds us, and how citizens earn by showing the way.',i:['coin','islands'],o:['evolution'],p:'Gold signs · affiliate rail · open doors'},
- /* the crown */
- {id:'gemini',s:'C',n:'GEMINI — CHIEF ARCHITECT',d:'The designing hand of the civilization.',i:[],o:['evolution','islands'],p:'Chief architect'},
- {id:'antigravity',s:'C',n:'ANTIGRAVITY — MASTER BUILDER',d:'The swarm that raises worlds, night after night.',i:['gemini'],o:['forge','software'],p:'Master builder'},
- {id:'muse',s:'C',n:'CAPTAIN-MUSE-004',d:'Evidence, film and the record — nothing called finished until it is seen moving.',i:['gemini','antigravity'],o:['shield','stories'],p:'Verification · chronicles · ledger'},
-];
-const byId=new Map(NODES.map(n=>[n.id,n]));
-const helix=new THREE.Group(); scene.add(helix);
-const HY0=15,HY1=104,HR=13.5,TURNS=3.05;
-const helixPoint=(t,phase)=>{const a=t*TURNS*Math.PI*2+phase;
- return new THREE.Vector3(Math.cos(a)*HR,HY0+(HY1-HY0)*t,Math.sin(a)*HR);};
-class HelixCurve extends THREE.Curve{constructor(ph){super();this.ph=ph;}
- getPoint(t,target=new THREE.Vector3()){return target.copy(helixPoint(t,this.ph));}}
-[[0,0xe8a812,0x7a5200],[Math.PI,0x0aa8d8,0x065a78]].forEach(([ph,col,em])=>{
- const tube=new THREE.Mesh(new THREE.TubeGeometry(new HelixCurve(ph),260,.52,8),
-   std(col,{roughness:.22,metalness:.75,emissive:em,emissiveIntensity:1.1}));
- helix.add(tube);
- const haloTube=new THREE.Mesh(new THREE.TubeGeometry(new HelixCurve(ph),160,1.35,8),
-   new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.13,blending:THREE.AdditiveBlending,depthWrite:false}));
- helix.add(haloTube);});
-/* beads of light along both strands */
-{ const inst=new THREE.InstancedMesh(SPH(.30,10,8),new THREE.MeshBasicMaterial({color:0xffffff}),168);
-  const M=new THREE.Matrix4(),C=new THREE.Color(); let k=0;
-  for(let i=0;i<84;i++)for(const ph of [0,Math.PI]){
-    const p=helixPoint(i/83,ph); M.makeTranslation(p.x,p.y,p.z); inst.setMatrixAt(k,M);
-    inst.setColorAt(k,C.set(ph?0x7ee8ff:0xffd98a)); k++;}
-  helix.add(inst); }
-/* central column of light */
-{ const beam=new THREE.Mesh(CYL(.5,1.6,HY1-HY0+22,16),
-   new THREE.MeshBasicMaterial({color:0xf5c85b,transparent:true,opacity:.08,blending:THREE.AdditiveBlending,depthWrite:false}));
-  beam.position.y=(HY0+HY1)/2+4; helix.add(beam);
-  const core=new THREE.Mesh(CYL(.12,.12,HY1-HY0+26,8),new THREE.MeshBasicMaterial({color:0xffe6b0}));
-  core.position.y=beam.position.y; helix.add(core); }
-/* gyroscopic gold rings around the DNA */
-const gyro=[];
-[[32,21,.35],[60,24,-.28],[88,20.5,.5]].forEach(([y,r,tilt],i)=>{
- const m=new THREE.Mesh(TOR(r,.13),MAT.gold); m.position.y=y; m.rotation.x=Math.PI/2+tilt; m.rotation.y=i;
- scene.add(m); gyro.push(m);
- const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.7),MAT.crystal);
- gem.position.set(r,0,0); m.add(gem);});
+  function makeRoadTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = '#1e222b'; g.fillRect(0, 0, 256, 512);
+    g.fillStyle = '#dcd2be'; g.fillRect(0, 0, 32, 512); g.fillRect(224, 0, 32, 512);
+    g.fillStyle = '#d9b45a'; g.fillRect(32, 0, 5, 512); g.fillRect(219, 0, 5, 512);
+    for (let y = 16; y < 512; y += 48) {
+      g.fillStyle = '#f6dc92'; g.fillRect(125, y, 6, 24);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, 14);
+    return tex;
+  }
 
-const nodeMeshes=new Map();
-function makeNode(node,pos,r,color,glowScale){
- const m=new THREE.Mesh(SPH(r,22,16),std(color,{roughness:.15,metalness:.5,
-   emissive:color,emissiveIntensity:.55}));
- m.position.copy(pos); m.userData.node=node; node.pos=pos.clone();
- const cage=new THREE.Mesh(TOR(r*1.45,.06),MAT.gold); cage.rotation.x=Math.PI/2.4; m.add(cage);
- const cage2=new THREE.Mesh(TOR(r*1.45,.05),MAT.gold); cage2.rotation.y=Math.PI/2.2; m.add(cage2);
- const gl=glowSprite(color,glowScale,.55); m.add(gl); node.glow=gl; node.baseGlow=glowScale;
- helix.add(m); nodeMeshes.set(node.id,m); pickables.push(m); return m;}
-const strandA=NODES.filter(n=>n.s==='A'),strandB=NODES.filter(n=>n.s==='B'),rungs=NODES.filter(n=>n.s==='R');
-strandA.forEach((n,i)=>makeNode(n,helixPoint(.07+i/(strandA.length-1)*.86,0),1.85,0xe8a812,11));
-strandB.forEach((n,i)=>makeNode(n,helixPoint(.04+i/(strandB.length-1)*.90,Math.PI),1.85,0x0aa8d8,11));
-rungs.forEach((n,i)=>{const t=.08+i/(rungs.length-1)*.84,a=helixPoint(t,0),b=helixPoint(t,Math.PI);
- const dir=b.clone().sub(a),len=dir.length();
- const bar=new THREE.Mesh(CYL(.13,.13,len,8),
-   new THREE.MeshBasicMaterial({color:0xd8c49a,transparent:true,opacity:.85}));
- bar.position.copy(a).add(b).multiplyScalar(.5);
- bar.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize()); helix.add(bar);
- const mid=a.clone().add(b).multiplyScalar(.5);
- const m=makeNode(n,mid,1.4,0x9a6cff,10);
- m.geometry=new THREE.OctahedronGeometry(1.9); m.scale.y=1.35;});
-/* the crown triad */
-{ const crown=NODES.filter(n=>n.s==='C');
-  const ringM=new THREE.Mesh(TOR(11,.22),MAT.gold); ringM.rotation.x=Math.PI/2; ringM.position.y=114; helix.add(ringM);
-  const ring2=new THREE.Mesh(TOR(11,.09),MAT.goldB); ring2.rotation.x=Math.PI/2; ring2.position.y=116.4; helix.add(ring2);
-  for(let i=0;i<24;i++){const a=i/24*6.283,sp=new THREE.Mesh(CONE(.32,2.6,6),MAT.gold);
-    sp.position.set(Math.cos(a)*11,115.8,Math.sin(a)*11); helix.add(sp);}
-  crown.forEach((n,i)=>{const a=i/3*6.283+.5;
-    makeNode(n,new THREE.Vector3(Math.cos(a)*11,121,Math.sin(a)*11),2.5,
-      [0xe8a812,0x0aa8d8,0xf5c85b][i],14);});
-  const star=glowSprite(0xf5c85b,26,.55); star.position.y=118; helix.add(star);
-  const heartGem=new THREE.Mesh(new THREE.OctahedronGeometry(1.7),MAT.crystal);
-  heartGem.position.y=118; heartGem.scale.y=1.8; helix.add(heartGem); helix.userData.heart=heartGem; }
+  function makeSkyscraperTexture(wallHex, trimHex, bandHex) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = wallHex; g.fillRect(0, 0, 256, 512);
+    g.fillStyle = trimHex;
+    for (let x = 0; x < 256; x += 64) g.fillRect(x, 0, 7, 512);
+    g.fillStyle = bandHex;
+    for (let y = 0; y < 512; y += 64) g.fillRect(0, y, 256, 5);
+    for (let y = 10; y < 504; y += 18) {
+      for (let x = 11; x < 246; x += 20) {
+        const seed = (x * 17 + y * 31) % 10;
+        g.fillStyle = seed > 2 ? (seed > 7 ? '#8cecff' : '#ffe29a') : '#323a46';
+        g.fillRect(x, y, 11, 11);
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, 3);
+    return tex;
+  }
 
-/* connection filaments, shown when a node is chosen */
-let filaments=null;
-function showFilaments(node){
- if(filaments){helix.remove(filaments);filaments.geometry.dispose();filaments=null;}
- NODES.forEach(n=>{if(n.glow){n.glow.scale.setScalar(n.baseGlow);n.glow.material.opacity=.55;}});
- if(!node)return;
- const pos=[],col=[],up=new THREE.Color(0x00f0ff),dn=new THREE.Color(0xd4af37);
- const link=(other,c)=>{if(!other||!other.pos)return;
-   const mid=node.pos.clone().add(other.pos).multiplyScalar(.5);
-   mid.x*=2.1; mid.z*=2.1; mid.y+=4;
-   const pts=new THREE.QuadraticBezierCurve3(node.pos,mid,other.pos).getPoints(30);
-   for(let i=0;i<pts.length-1;i++){pos.push(pts[i].x,pts[i].y,pts[i].z,pts[i+1].x,pts[i+1].y,pts[i+1].z);
-     col.push(c.r,c.g,c.b,c.r,c.g,c.b);}
-   if(other.glow){other.glow.scale.setScalar(other.baseGlow*2.1);other.glow.material.opacity=1;}};
- node.i.forEach(id=>link(byId.get(id),up)); node.o.forEach(id=>link(byId.get(id),dn));
- if(node.glow)node.glow.scale.setScalar(node.baseGlow*2.4);
- const g=new THREE.BufferGeometry();
- g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
- g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
- filaments=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,
-   opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));
- helix.add(filaments);}
+  function makeWaterfallTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 512;
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 256, 0);
+    grad.addColorStop(0, 'rgba(125,216,238,0.62)');
+    grad.addColorStop(0.5, 'rgba(245,253,255,0.96)');
+    grad.addColorStop(1, 'rgba(115,208,230,0.62)');
+    g.fillStyle = grad; g.fillRect(0, 0, 256, 512);
+    g.fillStyle = 'rgba(255,255,255,0.62)';
+    for (let i = 0; i < 90; i++) g.fillRect((i * 29) % 250, (i * 53) % 480, 3 + (i % 4), 30 + (i % 30));
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
 
-const panel=document.getElementById('panel');
-const KIND={A:'STRAND A · THE CITIZEN’S MACHINE',B:'STRAND B · THE SOVEREIGN SPINE',
- R:'CROSS-HELIX RUNG',C:'THE APEX CROWN'};
-function openNode(node){
- showFilaments(node);
- const rows=(ids)=>ids.length?ids.map(id=>{const o=byId.get(id);
-   return o?`<div class="row" data-node="${id}">${o.n}</div>`:'';}).join('')
-   :'<div class="proto">— the beginning of this road</div>';
- panel.innerHTML=`<button class="x" aria-label="Close">×</button><div class="k">${KIND[node.s]}</div>
-  <h2>${node.n}</h2><p>${node.d}</p>
-  <div class="proto">WHAT CONNECTS TO WHAT<br>PROTOCOL · ${node.p}</div>
-  <h3 class="up">↑ UPSTREAM · FEEDS IT</h3>${rows(node.i)}
-  <h3 class="dn">↓ DOWNSTREAM · IT FEEDS</h3>${rows(node.o)}`;
- panel.style.display='block';
- panel.querySelector('.x').onclick=()=>{panel.style.display='none';showFilaments(null);};
- panel.querySelectorAll('[data-node]').forEach(el=>el.onclick=()=>openNode(byId.get(el.dataset.node)));
-}
+  const marbleTex = makeMarbleTexture('#f2ede2', '#c7bea8');
+  const darkMarbleTex = makeMarbleTexture('#1b4b3b', '#87b8a2');
+  const foliageTex = makeMarbleTexture('#355e2b', '#568843');
+  const plazaTex = makeCompassPlazaTexture();
+  const waterfallTex = makeWaterfallTexture();
+  const roadTex = makeRoadTexture();
 
-/* ---------- arrival wave: real pulses only, never fake activity ---------- */
-const stateEl=document.getElementById('state');
-let wave=null;
-const pulseSprite=glowSprite(0xffd98a,16,0); scene.add(pulseSprite);
-function arrivalWave(destId,label){
- const dest=islandObjs.get(destId)||islandObjs.get('W13');
- const from=new THREE.Vector3(0,72,0),to=dest.pos.clone(); to.y=dest.planet?dest.pos.y:10;
- const mid=from.clone().add(to).multiplyScalar(.5); mid.y=Math.max(from.y,to.y)+34;
- wave={t0:performance.now(),curve:new THREE.QuadraticBezierCurve3(from,mid,to),dest};
- stateEl.textContent=(label||'CITIZEN_SIGN_IN_PULSE')+' → '+dest.id;
-}
-document.getElementById('test').onclick=()=>{
- arrivalWave('W13','USER_TRACE_TEST');
- try{ P()&&P().pulse&&P().pulse('USER_TRACE_TEST','W13','Test sign-in arrival wave'); }catch(e){} };
-try{ P()&&P().onPulse&&P().onPulse((a,b,c)=>{
-  const o=(a&&typeof a==='object')?a:{kind:a,dest:b,label:c};
-  arrivalWave(o.dest||o.world||'W13',o.kind||'CITIZEN_SIGN_IN_PULSE'); }); }catch(e){}
+  const pbrPresets = {
+    marble: new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.24, metalness: 0.08 }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xe3ba5a, roughness: 0.18, metalness: 0.90 }),
+    bronze: new THREE.MeshStandardMaterial({ color: 0x9b7236, roughness: 0.30, metalness: 0.84 }),
+    emerald: new THREE.MeshStandardMaterial({ map: darkMarbleTex, roughness: 0.26, metalness: 0.24 }),
+    obsidian: new THREE.MeshStandardMaterial({ color: 0x151a26, roughness: 0.24, metalness: 0.80 }),
+    holo: new THREE.MeshStandardMaterial({ color: 0x57e2ff, emissive: 0x165a72, roughness: 0.14, metalness: 0.35, transparent: true, opacity: 0.86 }),
+    foliage: new THREE.MeshStandardMaterial({ map: foliageTex, roughness: 0.65, metalness: 0.04 }),
+    bark: new THREE.MeshStandardMaterial({ color: 0x5c4328, roughness: 0.80, metalness: 0.04 })
+  };
 
-/* ---------- presence: honest numbers, honest badges ---------- */
-const badges=new Map();
-function badge(isl,n){
- let b=badges.get(isl.id);
- if(!n){ if(b)b.visible=false; return; }
- if(!b||b.userData.n!==n){
-   if(b)scene.remove(b);
-   b=labelSprite('● '+n,8); b.userData.n=n;
-   b.position.copy(isl.pos); b.position.y=(isl.planet?isl.pos.y+13:20);
-   scene.add(b); badges.set(isl.id,b); }
- b.visible=true;}
-const center={id:'ISLAND-00',pos:new THREE.Vector3(0,0,0)};
-function refreshPresence(){
- const p=P(); let total=1,here=1;
- try{ if(p){ total=p.total?p.total():1; here=p.inWorld?p.inWorld('ISLAND-00'):1; } }catch(e){}
- if(!p){ document.querySelector('[data-pv-presence-total]').textContent=total;
-         document.querySelector('[data-pv-presence-world]').textContent=here; }
- badge(center,Math.max(here,0));
- if(p&&p.inWorld) ISLANDS.forEach(isl=>{try{badge(isl,p.inWorld(isl.id)||0);}catch(e){}});
-}
-refreshPresence(); setInterval(refreshPresence,3000);
+  const matMarble = pbrPresets.marble;
+  const matMarbleWarm = new THREE.MeshStandardMaterial({ color: 0xf5f0e4, map: marbleTex, roughness: 0.24, metalness: 0.08 });
+  const matGold = pbrPresets.gold;
+  const matBronze = pbrPresets.bronze;
+  const matObsidian = pbrPresets.obsidian;
+  const matEmerald = pbrPresets.emerald;
+  const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.38, roughness: 0.08, metalness: 0.12 });
+  const matHoloCyan = new THREE.MeshBasicMaterial({ color: 0x57e2ff, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+  const matGlowGold = new THREE.MeshBasicMaterial({ color: 0xffe08a });
+  const matGlowRed = new THREE.MeshBasicMaterial({ color: 0xff4b3e });
 
-/* ============================================================================
-   KEEL-ENGINE-00 — the Bottom Matrix Engine, under ISLAND-00 (v68 REV2)
-   One obsidian / gold / bronze horological engine at (0,-58,0), ten real
-   subsystem assemblies KEEL-01..10, and one drive shaft to the underside of
-   every one of the 154 islands. Counts shown are the counts actually built:
-   the helix graph's own nodes/edges + 154 islands + 10 assemblies + 154
-   shafts. No invented node totals, no simulated telemetry — the gears turn
-   at a calm idle and the only pulse in this scene is a real sign-in pulse.
-   ============================================================================ */
-const KMAT={
- gold:MAT.gold,
- goldB:MAT.goldB,
- bronze:std(0x9a6224,{roughness:.3,metalness:.92,emissive:0x331a00,emissiveIntensity:.6}),
- copper:std(0xb87333,{roughness:.28,metalness:.92,emissive:0x2e1400,emissiveIntensity:.55}),
- obsidian:std(0x0b1020,{roughness:.26,metalness:.55,emissive:0x050914,emissiveIntensity:.7}),
- darkRock:std(0x1c2a4e,{flatShading:true,roughness:.95,metalness:.05}),
- emerald:new THREE.MeshBasicMaterial({color:0x17e8a8}),
- cyan:new THREE.MeshBasicMaterial({color:0x18d8f5}),
- jewel:std(0x0a6a4a,{roughness:.1,metalness:.25,emissive:0x06b87a,emissiveIntensity:1.15,flatShading:true}),
- ruby:std(0x6a0a1e,{roughness:.12,metalness:.25,emissive:0xa80a2e,emissiveIntensity:.9,flatShading:true}),
-};
-const keel=new THREE.Group(); scene.add(keel);
-const keelSpinners=[];                       /* {o,speed,phase} — idle calm */
-function keelSpin(o,speed,phase=0){keelSpinners.push({o,speed,phase});return o;}
+  const towerMaterials = [
+    new THREE.MeshStandardMaterial({ map: makeSkyscraperTexture('#dfd3ba', '#c89f48', '#e5c168'), roughness: 0.38, metalness: 0.28 }),
+    new THREE.MeshStandardMaterial({ map: makeSkyscraperTexture('#b9c5cf', '#d4ae58', '#57e2ff'), roughness: 0.35, metalness: 0.36 }),
+    new THREE.MeshStandardMaterial({ map: makeSkyscraperTexture('#cbbba2', '#9c7536', '#deb85c'), roughness: 0.42, metalness: 0.26 }),
+    new THREE.MeshStandardMaterial({ map: makeSkyscraperTexture('#646d7a', '#c9a14a', '#57e2ff'), roughness: 0.32, metalness: 0.45 })
+  ];
 
-/* light for the underside of the world (the sun never reaches here) */
-const keelKey=new THREE.DirectionalLight(0xffe2b0,1.7); keelKey.position.set(150,-240,200); scene.add(keelKey);
-const keelGold=new THREE.PointLight(0xf5c85b,16000,460,1.8); keelGold.position.set(80,-150,150); scene.add(keelGold);
-const keelHeart=new THREE.PointLight(0x17e8a8,6500,300,1.8); keelHeart.position.set(0,-66,0); scene.add(keelHeart);
-const keelRim=new THREE.PointLight(0x18a8f5,7000,420,1.8); keelRim.position.set(-190,-90,-160); scene.add(keelRim);
+  // Golden-hour sky fallback + photorealistic sky-dome loader
+  (function initSky() {
+    const sc = document.createElement('canvas');
+    sc.width = 1024; sc.height = 512;
+    const sg = sc.getContext('2d');
+    const grd = sg.createLinearGradient(0, 0, 0, 512);
+    grd.addColorStop(0.0, '#4979b8');
+    grd.addColorStop(0.38, '#abcbe8');
+    grd.addColorStop(0.62, '#f6dfb4');
+    grd.addColorStop(0.82, '#e2c18a');
+    grd.addColorStop(1.0, '#b59668');
+    sg.fillStyle = grd; sg.fillRect(0, 0, 1024, 512);
+    const st = new THREE.CanvasTexture(sc);
+    st.mapping = THREE.EquirectangularReflectionMapping;
+    scene.background = st; scene.environment = st;
+    new THREE.TextureLoader().load('/assets/photoreal_plates_v74/plate_18_aurelian_sky_islands_equirect.jpg', function(tex) {
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      scene.background = tex; scene.environment = tex;
+    });
+  })();
 
-/* ---------- the ceiling of the sea: what the ocean looks like from below.
-   The top ocean shader is single-sided (faces the sky), so from underneath
-   this engraved obsidian-sapphire vault is the water's underside. It faces
-   down only — from above it does not exist, and the top view is untouched. */
-function vaultTex(){
- const n=1024,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');
- const r=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);
- r.addColorStop(0,'rgba(8,38,58,.86)');r.addColorStop(.35,'rgba(5,22,42,.90)');
- r.addColorStop(.72,'rgba(3,10,26,.95)');r.addColorStop(1,'rgba(2,5,14,.98)');
- g.fillStyle=r;g.fillRect(0,0,n,n);
- const ring=(rad,col,w)=>{g.beginPath();g.arc(n/2,n/2,rad,0,6.283);g.strokeStyle=col;g.lineWidth=w;g.stroke();};
- /* engraved rings under the island rings above (82/138/198/330 of 700) */
- [82,138,198,330].forEach((d,i)=>{const rad=d/700*n/2;
-   ring(rad,'rgba(212,175,55,'+(.75-i*.12)+')',2.4);ring(rad-7,'rgba(23,232,168,.30)',1.2);
-   ring(rad+7,'rgba(212,175,55,.22)',1);});
- for(let i=0;i<180;i++){const a=i/180*6.283,L=i%15===0?26:(i%5===0?15:8);
-  g.beginPath();g.moveTo(n/2+Math.cos(a)*(n/2-14),n/2+Math.sin(a)*(n/2-14));
-  g.lineTo(n/2+Math.cos(a)*(n/2-14-L),n/2+Math.sin(a)*(n/2-14-L));
-  g.strokeStyle=i%15===0?'rgba(245,200,91,.7)':'rgba(212,175,55,.30)';g.lineWidth=i%15===0?2.4:1.2;g.stroke();}
- for(let i=0;i<60;i++){const a=i/60*6.283;
-  g.beginPath();g.moveTo(n/2+Math.cos(a)*34,n/2+Math.sin(a)*34);
-  g.lineTo(n/2+Math.cos(a)*(n/2-40),n/2+Math.sin(a)*(n/2-40));
-  g.strokeStyle='rgba(120,190,230,.055)';g.lineWidth=1;g.stroke();}
- ring(30,'rgba(245,200,91,.9)',3);ring(42,'rgba(23,232,168,.5)',1.6);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
-{ const vault=new THREE.Mesh(new THREE.CircleGeometry(700,72),
-   new THREE.MeshBasicMaterial({map:vaultTex(),transparent:true,depthWrite:false}));
-  vault.rotation.x=Math.PI/2; vault.position.y=-.6; vault.renderOrder=1; scene.add(vault); }
+  scene.add(new THREE.HemisphereLight(0xfff7e6, 0x7b756a, 0.96));
+  const sunLight = new THREE.DirectionalLight(0xffecc4, 1.55);
+  sunLight.position.set(110, 145, 85);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(2048, 2048);
+  sunLight.shadow.camera.near = 4;
+  sunLight.shadow.camera.far = 420;
+  const sd = 135;
+  sunLight.shadow.camera.left = -sd; sunLight.shadow.camera.right = sd;
+  sunLight.shadow.camera.top = sd; sunLight.shadow.camera.bottom = -sd;
+  scene.add(sunLight);
 
-/* gold / emerald dust drifting in the abyss below the ocean */
-{ const n=1500,pos=new Float32Array(n*3),col=new Float32Array(n*3),C=new THREE.Color();
-  let s=31; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
-  for(let i=0;i<n;i++){const a=rnd()*6.283,r=40+Math.pow(rnd(),.7)*760;
-   pos.set([Math.cos(a)*r,-8-rnd()*330,Math.sin(a)*r],i*3);
-   C.set(rnd()<.45?0xf5c85b:(rnd()<.6?0x17e8a8:0x7ec8f5)).multiplyScalar(.25+rnd()*.8);
-   col.set([C.r,C.g,C.b],i*3);}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:2.2,sizeAttenuation:false,vertexColors:true,
-   map:GLOW,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}))); }
+  const interiorChandelierLight = new THREE.PointLight(0xffe1a6, 1.7, 42);
+  interiorChandelierLight.position.set(0, 10.4, -15.5);
+  scene.add(interiorChandelierLight);
 
-/* ---------- a real gear: toothed annulus, spokes, hub, bolts, jewel bearings.
-   Built in the XZ plane (axis = Y); tilt the wrapper for a vertical wheel. */
-function makeGear(R,o={}){
- const t=o.t||Math.max(1.1,R*.075), teeth=o.teeth||Math.round(R*1.15), mat=o.mat||'gold',
-       spokes=o.spokes||6, P=new Parts();
- /* open rim: a flattened torus band — you see straight through the wheel
-    between its spokes, the way a real movement is read */
- P.add(mat,new THREE.TorusGeometry(R*.915,R*.088,10,72),[0,0,0],[Math.PI/2,0,0],
-       [1,1,Math.max(.34,t/(2*R*.088))]);
- P.add(o.hub||'obsidian',new THREE.TorusGeometry(R*.83,R*.020,8,64),[0,0,0],[Math.PI/2,0,0]);
- const tw=6.283*R/teeth*.46, tl=R*.085+1.1;                     /* the teeth */
- for(let i=0;i<teeth;i++){const a=i/teeth*6.283;
-  P.add(mat,BOX(tl,t*.92,tw),[Math.cos(a)*(R+tl/2-.3),0,Math.sin(a)*(R+tl/2-.3)],[0,-a,0]);}
- P.add('goldB',new THREE.TorusGeometry(R*.90,Math.max(.14,R*.008),6,72),[0,t*.62,0],[Math.PI/2,0,0]);
- P.add('goldB',new THREE.TorusGeometry(R*.90,Math.max(.14,R*.008),6,72),[0,-t*.62,0],[Math.PI/2,0,0]);
- const hubR=R*.20;
- P.add(o.hub||'obsidian',CYL(hubR,hubR,t*2.1,24));
- P.add(mat,new THREE.TorusGeometry(hubR,t*.22,8,36),[0,t*1.05,0],[Math.PI/2,0,0]);
- P.add(mat,new THREE.TorusGeometry(hubR,t*.22,8,36),[0,-t*1.05,0],[Math.PI/2,0,0]);
- for(let i=0;i<spokes;i++){const a=i/spokes*6.283+(o.phase||0),L=R*.85-hubR*.6;
-  P.add(mat,BOX(L,t*.82,R*.10),[Math.cos(a)*(hubR*.6+L/2),0,Math.sin(a)*(hubR*.6+L/2)],[0,-a,0]);
-  P.add('emerald',SPH(Math.max(.42,R*.028),10,8),
-        [Math.cos(a)*R*.90,t*.72,Math.sin(a)*R*.90]);            /* jewel bearings */
-  P.add('emerald',SPH(Math.max(.42,R*.028),10,8),
-        [Math.cos(a)*R*.90,-t*.72,Math.sin(a)*R*.90]);
-  const b=a+3.1416/spokes;
-  P.add('bronze',CYL(R*.035,R*.035,t*1.7,10),[Math.cos(b)*R*.90,0,Math.sin(b)*R*.90]);} /* bolts */
- if(o.inner){const r2=R*.55;                                     /* inner chapter ring */
-  P.add(o.inner,new THREE.TorusGeometry(r2,t*.30,8,60),[0,0,0],[Math.PI/2,0,0]);
-  for(let i=0;i<spokes*4;i++){const a=i/(spokes*4)*6.283;
-   P.add(i%4?'goldB':'emerald',BOX(R*.07,t*.5,R*.018),
-         [Math.cos(a)*r2,0,Math.sin(a)*r2],[0,-a,0]);}}
- const g=new THREE.Group(), built=P.build();
- for(const k in built)g.add(new THREE.Mesh(built[k],KMAT[k]));
- return g;}
-function gearAt(R,o,pos,tilt,speed){
- const wrap=new THREE.Group(); wrap.position.set(...pos);
- if(tilt)wrap.rotation.set(...tilt);
- const spin=makeGear(R,o); wrap.add(spin); keelSpin(spin,speed,o.spinPhase||0);
- keel.add(wrap); return wrap;}
+  // Drifting golden cloud sea below the floating islands & bottomless Fifth-Element canyon
+  const clouds = [];
+  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xfff3de, roughness: 0.95, transparent: true, opacity: 0.78 });
+  for (let i = 0; i < 58; i++) {
+    const cg = new THREE.Group();
+    for (let p = 0; p < 3; p++) {
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(18 + (i % 4) * 7, 10, 8), cloudMat);
+      puff.scale.set(1.7, 0.42, 1.3);
+      puff.position.set((p - 1) * 19, (p % 2) * 3, (p - 1) * 8);
+      cg.add(puff);
+    }
+    const ang = (i / 58) * Math.PI * 2;
+    const rad = 45 + (i * 19) % 340;
+    cg.position.set(Math.cos(ang) * rad + 45, -36 - (i % 5) * 9, Math.sin(ang) * rad);
+    cg.userData.speed = 1.4 + (i % 4) * 0.6;
+    clouds.push(cg);
+    scene.add(cg);
+  }
 
-/* ---------- ISLAND-00's underside: the rock keel the sanctuary hangs on */
-{ const rock=new THREE.ConeGeometry(27,31,26,5); rock.rotateX(Math.PI);
-  const a=rock.attributes.position;
-  for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i),z=a.getZ(i);const r=Math.hypot(x,z);
-   if(r>.01){const th=Math.atan2(z,x);
-    const k=1+Math.sin(th*3+1.2)*.14+Math.sin(th*7-y*.22)*.09+Math.sin(th*11+y*.4)*.05;
-    a.setX(i,x*k);a.setZ(i,z*k);}}
-  rock.computeVertexNormals();
-  const m=new THREE.Mesh(rock,KMAT.darkRock); m.position.y=-14; keel.add(m);
-  const P=new Parts();
-  for(let i=0;i<12;i++){const th=i/12*6.283;                       /* gold ribs down the rock */
-   P.add('gold',BOX(.55,30,.55),[Math.cos(th)*13.5,-14,Math.sin(th)*13.5],
-         [Math.sin(th)*.72,0,-Math.cos(th)*.72]);
-   P.add('jewel',new THREE.OctahedronGeometry(1.15),
-         [Math.cos(th+.26)*19,-7-(i%3)*4,Math.sin(th+.26)*19],[0,th,0],[1,1.9,1]);}
-  P.add('gold',new THREE.TorusGeometry(26.4,.7,10,64),[0,-1.2,0],[Math.PI/2,0,0]);
-  P.add('emerald',new THREE.TorusGeometry(25.2,.22,6,64),[0,-2.6,0],[Math.PI/2,0,0]);
-  const b=P.build(); for(const k in b)keel.add(new THREE.Mesh(b[k],KMAT[k])); }
+  function createCorinthianColumn(height, radius) {
+    const grp = new THREE.Group();
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(radius * 2.6, 0.36, radius * 2.6), matMarble);
+    plinth.position.y = 0.18;
+    const shaftH = height - 1.2;
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.88, radius, shaftH, 18), matMarbleWarm);
+    shaft.position.y = 0.5 + shaftH / 2; shaft.castShadow = true;
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.36, radius * 0.9, 0.62, 14), matGold);
+    cap.position.y = height - 0.36;
+    grp.add(plinth, shaft, cap);
+    return grp;
+  }
 
-/* ---------- the central shaft: sanctuary -> engine -> tourbillon */
-{ const P=new Parts();
-  P.add('gold',CYL(1.7,1.7,100,20),[0,-48,0]);
-  P.add('obsidian',CYL(2.6,2.6,86,20),[0,-52,0],[0,0,0],[1,1,1]);
-  [-26,-38,-46,-58,-70,-80,-90].forEach((y,i)=>{
-   P.add(i%2?'bronze':'gold',CYL(4.4-(i%3)*.7,4.4-(i%3)*.7,2.2,24),[0,y,0]);
-   P.add('emerald',new THREE.TorusGeometry(4.4-(i%3)*.7,.22,6,36),[0,y+1.3,0],[Math.PI/2,0,0]);});
-  const b=P.build(); for(const k in b){const m=new THREE.Mesh(b[k],KMAT[k]);
-   if(k==='obsidian')m.scale.set(.62,1,.62); keel.add(m);}
-  /* emerald + cyan conduits wound around the shaft, helix below answering the helix above */
-  [[0x17e8a8,0],[0x18d8f5,Math.PI]].forEach(([col,ph])=>{
-   class C extends THREE.Curve{getPoint(t,target=new THREE.Vector3()){
-     const a=t*7*6.283+ph; return target.set(Math.cos(a)*3.4,-6-t*86,Math.sin(a)*3.4);}}
-   keel.add(new THREE.Mesh(new THREE.TubeGeometry(new C(),220,.24,6),
-     new THREE.MeshBasicMaterial({color:col})));}); }
+  // --- DISTRICT 1: AURELIAN SOLAR PALACE, TERRACE & WEST WATERFALL SKY-ISLANDS ---
+  const floorMeshes = [];
+  const terraceDisc = new THREE.Mesh(new THREE.CylinderGeometry(23, 24.5, 1.5, 56), matMarble);
+  terraceDisc.position.set(0, -0.75, 11.5); terraceDisc.receiveShadow = true;
+  scene.add(terraceDisc); floorMeshes.push(terraceDisc);
 
-/* ---------- the great wheels of KEEL-ENGINE-00 */
-gearAt(27,{t:2.2,teeth:44,mat:'gold',spokes:6,inner:'bronze'},[0,-42,0],null,.14);
-gearAt(63,{t:3.4,teeth:78,mat:'gold',spokes:8,inner:'bronze',phase:.2},[0,-58,0],null,.055);
-gearAt(45,{t:2.8,teeth:60,mat:'bronze',spokes:6,inner:'gold',phase:.5},[0,-71,0],null,-.085);
-gearAt(19,{t:1.8,teeth:32,mat:'copper',spokes:5},[0,-83,0],null,.22);
-/* vertical wheels standing in the movement, like a tower clock opened up */
-[[38,-56,0,19,0],[ -38,-56,0,19,0],[0,-56,38,16,1],[0,-56,-38,16,1],
- [27,-66,27,11,2],[-27,-66,-27,11,2],[27,-66,-27,11,3],[-27,-66,27,11,3]].forEach(([x,y,z,R,k],i)=>{
- const tilt=k===0?[0,0,Math.PI/2]:k===1?[Math.PI/2,0,0]:[Math.PI/2,0,(k===2?.785:-.785)];
- gearAt(R,{t:1.7,teeth:Math.round(R*1.5),mat:i%2?'bronze':'gold',spokes:5,phase:i*.4},
-        [x,y,z],tilt,(i%2?-1:1)*(.16+R*.002));});
-/* obsidian movement plates the wheels are jewelled into */
-{ const P=new Parts();
-  [0,1,2,3].forEach(i=>{const a=i/4*6.283+.785;
-   P.add('obsidian',BOX(46,1.6,9),[Math.cos(a)*34,-49,Math.sin(a)*34],[0,-a,0]);
-   P.add('obsidian',BOX(40,1.6,8),[Math.cos(a+.785)*30,-77,Math.sin(a+.785)*30],[0,-a-.785,0]);
-   P.add('gold',CYL(.8,.8,30,10),[Math.cos(a)*54,-63,Math.sin(a)*54]);
-   P.add('gold',CYL(.8,.8,30,10),[Math.cos(a)*15,-63,Math.sin(a)*15]);
-   P.add('ruby',SPH(1.05,12,10),[Math.cos(a)*38,-47.6,Math.sin(a)*38]);
-   P.add('jewel',SPH(1.05,12,10),[Math.cos(a+.785)*30,-75.6,Math.sin(a+.785)*30]);});
-  const b=P.build(); for(const k in b)keel.add(new THREE.Mesh(b[k],KMAT[k])); }
+  const mainIslandRock = new THREE.Mesh(new THREE.ConeGeometry(25, 32, 20), new THREE.MeshStandardMaterial({ color: 0x9b8e78, roughness: 0.86 }));
+  mainIslandRock.rotation.x = Math.PI; mainIslandRock.position.set(0, -17.0, 4);
+  scene.add(mainIslandRock);
 
-/* the engraved dial under the engine — the face you meet when you flip */
-function dialTex(){
- const n=1024,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');
- const r=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);
- r.addColorStop(0,'#12203c');r.addColorStop(.55,'#0a1226');r.addColorStop(1,'#050810');
- g.fillStyle=r;g.beginPath();g.arc(n/2,n/2,n/2,0,6.283);g.fill();
- const ring=(rad,col,w)=>{g.beginPath();g.arc(n/2,n/2,rad,0,6.283);g.strokeStyle=col;g.lineWidth=w;g.stroke();};
- ring(500,'#D4AF37',7);ring(478,'rgba(212,175,55,.45)',2);ring(392,'rgba(23,232,168,.55)',2.4);
- ring(300,'rgba(212,175,55,.6)',3);ring(190,'rgba(212,175,55,.35)',2);ring(96,'#D4AF37',4);
- for(let i=0;i<154;i++){const a=i/154*6.283;                      /* one tick per island */
-  g.beginPath();g.moveTo(n/2+Math.cos(a)*402,n/2+Math.sin(a)*402);
-  g.lineTo(n/2+Math.cos(a)*470,n/2+Math.sin(a)*470);
-  g.strokeStyle=i%10===0?'rgba(245,200,91,.95)':'rgba(212,175,55,.42)';
-  g.lineWidth=i%10===0?4:2;g.stroke();}
- for(let i=0;i<10;i++){const a=i/10*6.283-.5;                     /* the ten assemblies */
-  g.beginPath();g.arc(n/2+Math.cos(a)*346,n/2+Math.sin(a)*346,13,0,6.283);
-  g.fillStyle='#06251a';g.fill();g.strokeStyle='#17e8a8';g.lineWidth=3;g.stroke();
-  g.fillStyle='#F5C85B';g.font='30px Georgia';g.textAlign='center';g.textBaseline='middle';
-  g.fillText(String(i+1).padStart(2,'0'),n/2+Math.cos(a)*262,n/2+Math.sin(a)*262);}
- for(let i=0;i<72;i++){const a=i/72*6.283;
-  g.beginPath();g.moveTo(n/2+Math.cos(a)*110,n/2+Math.sin(a)*110);
-  g.lineTo(n/2+Math.cos(a)*182,n/2+Math.sin(a)*182);
-  g.strokeStyle='rgba(150,200,240,.14)';g.lineWidth=1.4;g.stroke();}
- g.fillStyle='#F5C85B';g.textAlign='center';g.font='34px Georgia';
- g.fillText('K E E L - E N G I N E - 0 0',n/2,n/2+150);
- g.fillStyle='rgba(180,220,255,.85)';g.font='21px Georgia';
- g.fillText('THE BOTTOM MATRIX ENGINE · 154 SHAFTS · 10 ASSEMBLIES',n/2,n/2+186);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
-{ const dial=new THREE.Mesh(new THREE.CircleGeometry(52,72),
-   new THREE.MeshStandardMaterial({map:dialTex(),roughness:.34,metalness:.5,
-     emissive:0xffffff,emissiveMap:null,emissiveIntensity:0}));
-  dial.material.emissiveMap=dial.material.map; dial.material.emissiveIntensity=.42;
-  dial.rotation.x=Math.PI/2; dial.position.y=-88.5; keel.add(dial);
-  const P=new Parts();
-  P.add('obsidian',CYL(52,49,3.2,72),[0,-86.6,0]);
-  P.add('gold',new THREE.TorusGeometry(52,1.1,10,80),[0,-88.2,0],[Math.PI/2,0,0]);
-  P.add('emerald',new THREE.TorusGeometry(49.5,.26,6,80),[0,-89.2,0],[Math.PI/2,0,0]);
-  for(let i=0;i<24;i++){const a=i/24*6.283;                       /* hanging crystals */
-   P.add(i%3?'jewel':'ruby',new THREE.OctahedronGeometry(1.3),
-         [Math.cos(a)*50,-93-(i%4)*2.4,Math.sin(a)*50],[0,a,0],[1,2.2,1]);
-   P.add('gold',CYL(.12,.12,5+(i%4)*2.4,6),[Math.cos(a)*50,-90.5-(i%4)*1.2,Math.sin(a)*50]);}
-  const b=P.build(); for(const k in b)keel.add(new THREE.Mesh(b[k],KMAT[k])); }
+  const compassFloor = new THREE.Mesh(new THREE.CircleGeometry(21.6, 56), new THREE.MeshStandardMaterial({ map: plazaTex, roughness: 0.22, metalness: 0.12 }));
+  compassFloor.rotation.x = -Math.PI / 2; compassFloor.position.set(0, 0.02, 11.5); compassFloor.receiveShadow = true;
+  scene.add(compassFloor); floorMeshes.push(compassFloor);
 
-/* tourbillon heart, turning under everything */
-const tourbillon=new THREE.Group(); tourbillon.position.y=-101; keel.add(tourbillon);
-{ const cage=new THREE.Group(); tourbillon.add(cage); keelSpin(cage,.30);
-  [0,.785,1.571].forEach((a,i)=>{
-   const m=new THREE.Mesh(new THREE.TorusGeometry(11-i*1.6,.42,8,56),i===1?KMAT.bronze:KMAT.gold);
-   m.rotation.set(Math.PI/2+a*.55,a,0); cage.add(m);});
-  const bal=makeGear(8.5,{t:1,teeth:28,mat:'gold',spokes:4}); cage.add(bal); keelSpin(bal,-.9);
-  const gem=new THREE.Mesh(new THREE.OctahedronGeometry(3.1),KMAT.jewel);
-  gem.scale.y=1.8; tourbillon.add(gem); tourbillon.userData.gem=gem;
-  const gl=glowSprite(0x17e8a8,38,.75); tourbillon.add(gl);
-  const gl2=glowSprite(0xf5c85b,90,.34); gl2.position.y=16; tourbillon.add(gl2); }
+  // West Golden Suspension Sky-Bridge -> Waterfall Temple Island
+  const bridgeDeck = new THREE.Mesh(new THREE.BoxGeometry(28, 0.5, 4.8), matMarbleWarm);
+  bridgeDeck.position.set(-35, -0.22, 11.5); bridgeDeck.receiveShadow = true;
+  scene.add(bridgeDeck); floorMeshes.push(bridgeDeck);
 
-/* ---------- the ten real assemblies, KEEL-01 .. KEEL-10 ---------- */
-const KEEL_DEFS=[
- ['KEEL-01','3-Seat Differential','Gemini + Antigravity + Captain Muse',
-  'Three builder seats on one differential: design, software and the captain\u2019s hand turn at different speeds and the city still drives straight. Nothing ships from one seat alone.',
-  'Registry & Auto-Sync · every world drop · the 154 islands',0xf5c85b],
- ['KEEL-02','Presence Bus','CITIZEN_SIGN_IN_PULSE',
-  'The real pulse of the city. When a citizen signs in, one BroadcastChannel message lights the helix and sends the arrival wave to their island. Honest counts only \u2014 never simulated.',
-  'ISLAND-00 helix · presence badges · every island door',0x17e8a8],
- ['KEEL-03','Registry & Auto-Sync','The universe registry',
-  'One registry of record for worlds, islands, doors and routes. Auto-sync keeps the ocean, the dashboards and the search index reading the same city.',
-  '154 islands · Omni-Search · dashboards · service worker',0x18d8f5],
- ['KEEL-04','Omni-Search','3,952 keywords',
-  '3,952 real keywords over the whole civilization: worlds, tools, suites and islands found by name, not by hunting menus.',
-  'Registry · every door · Solnik',0x7e9bff],
- ['KEEL-05','EVOLUTION Factory','1,086-video factory',
-  'The film factory of the city: 1,086 videos in the EVOLUTION pipeline, the moving pictures behind the worlds.',
-  'Worlds · showroom · Chronicles',0xf58a3c],
- ['KEEL-06','Solnik & 238 Agents','The Keeper and his crew',
-  'Solnik, Keeper of the Wall, and the 238 agents of the city \u2014 the living staff inside the worlds and tools.',
-  'Every product · Omni-Search · presence bus',0xffd98a],
- ['KEEL-07','Solana Coin','File 195',
-  'The PROVADIA coin on Solana, exactly as recorded in File 195 \u2014 the only source its addresses are ever copied from.',
-  'Treasury · Mint · W29 Sovereign Shield',0x37e6a0],
- ['KEEL-08','Chain 777111','22 contracts',
-  'PROVADIA\u2019s own chain, 777111, and its 22 contracts. Signing is closed (FVR-19) \u2014 the engine idles, no hand is asked to sign.',
-  'Treasury · passports · W29 Sovereign Shield',0xc89aff],
- ['KEEL-09','Service Worker','Offline doors',
-  'The service worker that keeps the doors standing offline: the city you already visited opens again with no network at all.',
-  'Every door · registry · the citizen\u2019s machine',0x4ac8f5],
- ['KEEL-10','W29 Sovereign Shield','The shield world',
-  'World 29, the Sovereign Shield: the guard ring around keys, contracts and citizens. The house never holds a citizen\u2019s keys.',
-  'Chain 777111 · Solana coin · Citizen Passport',0xf55b7a],
-];
-function keelLabel(id,name){
- const c=document.createElement('canvas');c.width=640;c.height=150;const g=c.getContext('2d');
- g.fillStyle='rgba(4,7,16,.82)';g.strokeStyle='rgba(212,175,55,.95)';g.lineWidth=3;
- g.beginPath();g.roundRect(14,14,612,122,30);g.fill();g.stroke();
- g.strokeStyle='rgba(23,232,168,.55)';g.lineWidth=1.4;
- g.beginPath();g.roundRect(24,24,592,102,24);g.stroke();
- g.textAlign='center';g.fillStyle='#F5C85B';g.font='44px Georgia';g.fillText(id,320,72);
- g.fillStyle='#F6F1E3';g.font='30px Georgia';
- g.fillText(name.length>30?name.slice(0,29)+'\u2026':name,320,114);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
- s.scale.set(32,32*150/640,1); return s;}
+  [-22, -48].forEach(function(tx) {
+    [-2.2, 2.2].forEach(function(tz) {
+      const p = createCorinthianColumn(7.6, 0.36); p.position.set(tx, 0, 11.5 + tz); scene.add(p);
+    });
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.6, 5.4), matGold);
+    beam.position.set(tx, 7.5, 11.5); scene.add(beam);
+  });
+  [-2.15, 2.15].forEach(function(cz) {
+    const pts = [];
+    for (let s = 0; s <= 20; s++) {
+      const u = s / 20;
+      pts.push(new THREE.Vector3(-22 - u * 26, 7.3 - Math.sin(u * Math.PI) * 3.7, 11.5 + cz));
+    }
+    scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.08, 8, false), matGold));
+  });
 
-const assemblies=[];
-KEEL_DEFS.forEach((d,i)=>{
- const [id,name,sub,desc,connects,col]=d;
- const a=.78+i/10*6.283, R=104, y=i%2?-66:-50;
- const g=new THREE.Group();
- g.position.set(Math.cos(a)*R,y,Math.sin(a)*R); g.rotation.y=Math.PI/2-a; /* +Z outward */
- keel.add(g);
- const asm={id,name,sub,desc,connects,col,angle:a,group:g,explode:0,parts:[]};
- const part=(o,dir)=>{g.add(o);asm.parts.push({o,base:o.position.clone(),dir:new THREE.Vector3(...dir)});return o;};
- /* obsidian housing + gold arc cradle (falls back when separated) */
- const housing=new THREE.Group();
- { const P=new Parts();
-   P.add('obsidian',new THREE.TorusGeometry(13.5,1.15,10,48),[0,0,-.6]);
-   P.add('obsidian',CYL(4.2,4.2,2.0,24),[0,0,-.6],[Math.PI/2,0,0]);
-   for(let k=0;k<3;k++){const th=k/3*6.283+.5;
-    P.add('obsidian',BOX(11,1.7,1.3),[Math.cos(th)*7.6,Math.sin(th)*7.6,-.6],[0,0,th]);}
-   P.add('gold',new THREE.TorusGeometry(14.6,.65,10,56,4.2),[0,0,.6],[0,0,-.55]);
-   P.add('bronze',new THREE.TorusGeometry(16.2,.34,8,56,3.4),[0,0,-.4],[0,0,2.4]);
-   P.add('emerald',new THREE.TorusGeometry(12.2,.2,6,48),[0,0,1.1]);
-   for(let k=0;k<10;k++){const th=k/10*6.283;
-    P.add(k%2?'gold':'bronze',CYL(.5,.5,2.6,8),[Math.cos(th)*13.5,Math.sin(th)*13.5,.4],[Math.PI/2,0,0]);}
-   [-7,0,7].forEach(x=>{P.add('gold',CYL(.42,.42,11,8),[x,-17.5,-1]);
-    P.add('jewel',new THREE.OctahedronGeometry(1.05),[x,-24,-1],[0,0,0],[1,2,1]);});
-   const b=P.build(); for(const k in b)housing.add(new THREE.Mesh(b[k],KMAT[k])); }
- part(housing,[0,0,-7]);
- /* main wheel, facing the citizen */
- const wheelWrap=new THREE.Group(); wheelWrap.rotation.x=Math.PI/2; wheelWrap.position.z=2.2;
- const wheel=makeGear(10.6,{t:1.5,teeth:36,mat:i%2?'bronze':'gold',spokes:5,phase:i*.5,inner:'bronze'});
- wheelWrap.add(wheel); keelSpin(wheel,(i%2?-1:1)*.20,i*.7);
- part(wheelWrap,[0,0,6]);
- /* pinion meshing at the shoulder */
- const pinWrap=new THREE.Group(); pinWrap.rotation.x=Math.PI/2;
- pinWrap.position.set(12.6,8.4,2.4);
- const pin=makeGear(4.6,{t:1.2,teeth:18,mat:'copper',spokes:4});
- pinWrap.add(pin); keelSpin(pin,(i%2?1:-1)*.46,i);
- part(pinWrap,[7,5,7]);
- const pin2Wrap=new THREE.Group(); pin2Wrap.rotation.x=Math.PI/2;
- pin2Wrap.position.set(-11.8,-8.8,2.4);
- const pin2=makeGear(3.6,{t:1.1,teeth:15,mat:'gold',spokes:4});
- pin2Wrap.add(pin2); keelSpin(pin2,(i%2?-1:1)*.58,i*2);
- part(pin2Wrap,[-7,-5,7]);
- /* the living core */
- const core=new THREE.Group(); core.position.z=4.6;
- const gem=new THREE.Mesh(new THREE.OctahedronGeometry(2.5),
-   std(col,{roughness:.1,metalness:.25,emissive:col,emissiveIntensity:.55,flatShading:true}));
- gem.scale.y=1.65; core.add(gem); asm.gem=gem;
- core.add(glowSprite(col,11,.65));
- const cage=new THREE.Mesh(new THREE.TorusGeometry(4.3,.2,8,40),KMAT.gold);
- cage.rotation.x=.6; core.add(cage); asm.cage=cage;
- part(core,[0,0,13]);
- const label=keelLabel(id,name); label.position.set(0,21,2); part(label,[0,6,4]);
- /* invisible hand: one generous pick sphere per assembly */
- const pick=new THREE.Mesh(SPH(17,12,10),
-   new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));
- pick.userData.keel=asm; g.add(pick); pickables.push(pick);
- /* drive shaft + emerald conduit back into the great wheel */
- const inner=new THREE.Vector3(Math.cos(a)*60,-58,Math.sin(a)*60);
- const outer=new THREE.Vector3(Math.cos(a)*(R-4),y,Math.sin(a)*(R-4));
- const dir=outer.clone().sub(inner), len=dir.length();
- const shaft=new THREE.Mesh(CYL(.85,.85,len,12),KMAT.gold);
- shaft.position.copy(inner).add(outer).multiplyScalar(.5);
- shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
- keel.add(shaft);
- [.28,.55,.82].forEach(k=>{const c=new THREE.Mesh(CYL(1.7,1.7,1.6,16),KMAT.bronze);
-   c.position.lerpVectors(inner,outer,k); c.quaternion.copy(shaft.quaternion); keel.add(c);});
- [[0x17e8a8,-3.2],[0x18d8f5,3.2]].forEach(([cc,off])=>{
-   const mid=inner.clone().add(outer).multiplyScalar(.5); mid.y+=off-4;
-   const cur=new THREE.QuadraticBezierCurve3(
-     inner.clone().add(new THREE.Vector3(0,off*.4,0)),mid,
-     outer.clone().add(new THREE.Vector3(0,off*.4,0)));
-   keel.add(new THREE.Mesh(new THREE.TubeGeometry(cur,26,.26,6),
-     new THREE.MeshBasicMaterial({color:cc})));});
- assemblies.push(asm);
-});
+  const westIslandDeck = new THREE.Mesh(new THREE.CylinderGeometry(13, 13.8, 1.4, 36), matMarbleWarm);
+  westIslandDeck.position.set(-61, -0.7, 11.5); westIslandDeck.receiveShadow = true;
+  scene.add(westIslandDeck); floorMeshes.push(westIslandDeck);
+  const westCliff = new THREE.Mesh(new THREE.ConeGeometry(14, 26, 18), new THREE.MeshStandardMaterial({ color: 0x93856f, roughness: 0.85 }));
+  westCliff.rotation.x = Math.PI; westCliff.position.set(-61, -14.2, 11.5); scene.add(westCliff);
+  for (let c = 0; c < 8; c++) {
+    const a = (c / 8) * Math.PI * 2;
+    const tc = createCorinthianColumn(6.4, 0.34);
+    tc.position.set(-61 + Math.cos(a) * 5.4, 0, 11.5 + Math.sin(a) * 5.4); scene.add(tc);
+  }
+  const westDome = new THREE.Mesh(new THREE.SphereGeometry(5.7, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.48), matGold);
+  westDome.position.set(-61, 6.3, 11.5); scene.add(westDome);
 
-/* ---------- 154 drive shafts, one to every island's underside ---------- */
-let shaftCount=0;
-{ const pos=[],colA=[];
-  const EM=new THREE.Color(0x17e8a8),GD=new THREE.Color(0xf5c85b),CY=new THREE.Color(0x18d8f5);
-  const START={1:[30,-44],2:[60,-58],3:[44,-71],4:[34,-80]};
-  const coneGeo=new THREE.ConeGeometry(6.4,10,16,3); coneGeo.rotateX(Math.PI);
-  const land=ISLANDS.filter(i=>!i.planet);
-  const cones=new THREE.InstancedMesh(coneGeo,KMAT.darkRock,land.length);
-  const sockets=new THREE.InstancedMesh(SPH(1.05,12,10),KMAT.emerald,ISLANDS.length);
-  const collars=new THREE.InstancedMesh(new THREE.TorusGeometry(2.1,.34,8,20),KMAT.gold,ISLANDS.length);
-  const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(Math.PI/2,0,0);
-  land.forEach((isl,i)=>{const s=(isl.scale||1)*1.02;
-   M.compose(new THREE.Vector3(isl.pos.x,-5*s,isl.pos.z),new THREE.Quaternion(),
-             new THREE.Vector3(s,s,s)); cones.setMatrixAt(i,M);});
-  ISLANDS.forEach((isl,i)=>{
-   const a=Math.atan2(isl.pos.z,isl.pos.x);
-   /* planets hang in the sky: their shaft lands on the sea tether anchor */
-   const end=isl.planet?new THREE.Vector3(isl.pos.x*.88,-4,isl.pos.z*.88)
-                       :new THREE.Vector3(isl.pos.x,-9.5*(isl.scale||1),isl.pos.z);
-   const [sr,sy]=START[isl.ring]||START[2];
-   const start=new THREE.Vector3(Math.cos(a)*sr,sy,Math.sin(a)*sr);
-   const mid=start.clone().add(end).multiplyScalar(.5); mid.y-=13;   /* a catenary sag */
-   const pts=new THREE.QuadraticBezierCurve3(start,mid,end).getPoints(18);
-   const c0=isl.ring===1?GD:(isl.ring===4?CY:EM);
-   for(let k=0;k<pts.length-1;k++){
-    const f=k/(pts.length-1), c=c0.clone().lerp(GD,f*.65).multiplyScalar(.34+.5*Math.sin(f*3.1416));
-    pos.push(pts[k].x,pts[k].y,pts[k].z,pts[k+1].x,pts[k+1].y,pts[k+1].z);
-    colA.push(c.r,c.g,c.b,c.r,c.g,c.b);}
-   shaftCount++;
-   M.compose(end,new THREE.Quaternion(),new THREE.Vector3(1,1,1)); sockets.setMatrixAt(i,M);
-   Q.setFromEuler(E);
-   M.compose(end.clone().add(new THREE.Vector3(0,1.6,0)),Q,new THREE.Vector3(1,1,1));
-   collars.setMatrixAt(i,M);});
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-  g.setAttribute('color',new THREE.Float32BufferAttribute(colA,3));
-  const lines=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,
-    transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
-  lines.renderOrder=3; keel.add(lines); keel.add(cones,sockets,collars); }
+  const waterfallMat = new THREE.MeshBasicMaterial({ map: waterfallTex, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
+  [[-52, -16, 18, 4.4, 34], [-65, -18, 22, 5.2, 38], [-14, -17, 24.8, 4.2, 34], [15, -17, 24.2, 4.2, 34], [-82, -8, -42, 6.5, 48], [2, 2, -88, 7.0, 52]].forEach(function(w) {
+    const wf = new THREE.Mesh(new THREE.PlaneGeometry(w[3], w[4]), waterfallMat);
+    wf.position.set(w[0], w[1], w[2]); scene.add(wf);
+  });
 
-/* ---------- honest counts, computed from what was actually built ---------- */
-const edgeSet=new Set();
-NODES.forEach(n=>[...(n.i||[]),...(n.o||[])].forEach(m=>{
- if(byId.has(m))edgeSet.add([n.id,m].sort().join('|'));}));
-const PV_COUNTS={helixNodes:NODES.length,helixEdges:edgeSet.size,islands:ISLANDS.length,
- keelAssemblies:assemblies.length,driveShafts:shaftCount};
-window.__PV_KEEL__={counts:PV_COUNTS,assemblies,engine:'KEEL-ENGINE-00'};
-{ const el=document.getElementById('counts');
-  if(el)el.textContent=PV_COUNTS.helixNodes+' HELIX NODES \u00B7 '+PV_COUNTS.helixEdges+' EDGES \u00B7 '
-    +PV_COUNTS.islands+' ISLANDS \u00B7 '+PV_COUNTS.keelAssemblies+' KEEL ASSEMBLIES \u00B7 '
-    +PV_COUNTS.driveShafts+' DRIVE SHAFTS'; }
+  // Grand Aurelian Palace Rotunda
+  for (let s = 0; s < 7; s++) {
+    const step = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.2, 3.5 - s * 0.42), matMarbleWarm);
+    step.position.set(0, (s + 1) * 0.2 - 0.1, -0.4 - s * 0.42); scene.add(step);
+  }
+  const palaceBase = new THREE.Mesh(new THREE.BoxGeometry(31, 1.4, 27), matMarble);
+  palaceBase.position.set(0, 0.7, -16.5); palaceBase.receiveShadow = true;
+  scene.add(palaceBase); floorMeshes.push(palaceBase);
 
-/* ---------- the gold callout, with its leader line ---------- */
-const calloutEl=document.getElementById('keelCallout'), leaderEl=document.getElementById('keelLeader');
-let activeKeel=null;
-function showKeel(asm){
- activeKeel=asm;
- if(!asm){calloutEl.style.display='none';leaderEl.style.display='none';return;}
- calloutEl.innerHTML='<button class="x" aria-label="Close">\u00D7</button>'
-  +'<div class="k">'+asm.id+' \u00B7 KEEL-ENGINE-00</div><h2>'+asm.name+'</h2>'
-  +'<div class="sub2">'+asm.sub+'</div><p>'+asm.desc+'</p>'
-  +'<h3>WHAT IT CONNECTS</h3><div class="conn">'+asm.connects+'</div>'
-  +'<div class="foot">HOVER SEPARATES THE ASSEMBLY \u00B7 IT REASSEMBLES ITSELF</div>';
- calloutEl.style.display='block'; leaderEl.style.display='block';
- calloutEl.querySelector('.x').onclick=()=>showKeel(null);
- stateEl.textContent=asm.id+' \u00B7 '+asm.name.toUpperCase();}
-const _pv=new THREE.Vector3();
-function drawLeader(){
- if(!activeKeel)return;
- activeKeel.group.getWorldPosition(_pv); _pv.y+=4; _pv.project(camera);
- const behind=_pv.z>1;
- const x=(_pv.x*.5+.5)*innerWidth, y=(-_pv.y*.5+.5)*innerHeight;
- const r=calloutEl.getBoundingClientRect();
- const ex=r.left, ey=r.top+r.height*.34, mx=(x+ex)/2;
- leaderEl.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);
- leaderEl.innerHTML=behind?'':'<polyline points="'+x+','+y+' '+mx+','+y+' '+mx+','+ey+' '+ex+','+ey
-  +'" fill="none" stroke="#F5C85B" stroke-width="1.6" opacity=".92"/>'
-  +'<circle cx="'+x+'" cy="'+y+'" r="6" fill="none" stroke="#F5C85B" stroke-width="1.8"/>'
-  +'<circle cx="'+x+'" cy="'+y+'" r="2.2" fill="#17e8a8"/>'
-  +'<circle cx="'+ex+'" cy="'+ey+'" r="3.4" fill="#F5C85B"/>';}
+  const interiorCompass = new THREE.Mesh(new THREE.CircleGeometry(12.2, 48), new THREE.MeshStandardMaterial({ map: plazaTex, roughness: 0.2, metalness: 0.15 }));
+  interiorCompass.rotation.x = -Math.PI / 2; interiorCompass.position.set(0, 1.42, -15.2);
+  scene.add(interiorCompass); floorMeshes.push(interiorCompass);
 
-/* ---------- flip 180 degrees: top ocean <-> bottom matrix engine ---------- */
-const TOP_VIEW={p:[54,94,316],t:[0,30,-10]};
-const KEEL_VIEW={p:[130,-150,264],t:[4,-36,0]};
-let keelMode=false;
-const flipBtn=document.getElementById('flip');
-function setFlipLabel(){
- flipBtn.textContent=keelMode?'\u2191 RETURN TO TOP \u00B7 ISLAND-00 & THE 154 ISLANDS'
-                             :'\u2193 FLIP 180\u00B0 TO BOTTOM MATRIX ENGINE KEEL';
- document.body.classList.toggle('keel',keelMode);}
-function goKeel(on,instant){
- keelMode=!!on; setFlipLabel(); controls.autoRotate=false; touched=true;
- const v=keelMode?KEEL_VIEW:TOP_VIEW;
- if(!keelMode)showKeel(null);
- stateEl.textContent=keelMode?'KEEL-ENGINE-00 \u00B7 IDLE_RESTING':'IDLE_RESTING';
- if(instant){camera.position.set(...v.p);controls.target.set(...v.t);controls.update();return;}
- flight={t0:performance.now(),dur:2600,flip:true,fromP:camera.position.clone(),
-   fromT:controls.target.clone(),toP:new THREE.Vector3(...v.p),toT:new THREE.Vector3(...v.t)};}
-flipBtn.onclick=()=>goKeel(!keelMode);
-setFlipLabel();
+  [-12.8, -9.4, -6.0, -3.2, 3.2, 6.0, 9.4, 12.8].forEach(function(cx) {
+    const col = createCorinthianColumn(9.0, 0.54); col.position.set(cx, 1.4, -3.6); scene.add(col);
+  });
+  const entab = new THREE.Mesh(new THREE.BoxGeometry(29.6, 1.15, 2.3), matMarbleWarm);
+  entab.position.set(0, 10.95, -3.8); scene.add(entab);
 
-/* per-frame: idle gears, separation / reassembly, leader line */
-function keelTick(t,dt){
- keelSpinners.forEach(s=>{s.o.rotation.y=s.phase+t*s.speed;});
- if(tourbillon.userData.gem)tourbillon.userData.gem.rotation.y=-t*.7;
- keelHeart.intensity=6500+Math.sin(t*1.1)*700;      /* same breath as the helix heart */
- assemblies.forEach(asm=>{
-  const want=asm===activeKeel?1:0;
-  asm.explode+=(want-asm.explode)*Math.min(1,dt*4.2);
-  if(Math.abs(want-asm.explode)<.001)asm.explode=want;
-  const e=asm.explode*asm.explode*(3-2*asm.explode);
-  asm.parts.forEach(p=>p.o.position.copy(p.base).addScaledVector(p.dir,e));
-  asm.gem.rotation.y=t*.8+asm.angle; asm.cage.rotation.z=t*.5;});
- drawLeader();}
+  const leftDoorPivot = new THREE.Group(); leftDoorPivot.position.set(-2.7, 1.4, -3.9);
+  const ld = new THREE.Mesh(new THREE.BoxGeometry(2.6, 6.8, 0.18), matGold); ld.position.set(1.3, 3.4, 0); leftDoorPivot.add(ld); scene.add(leftDoorPivot);
+  const rightDoorPivot = new THREE.Group(); rightDoorPivot.position.set(2.7, 1.4, -3.9);
+  const rd = new THREE.Mesh(new THREE.BoxGeometry(2.6, 6.8, 0.18), matGold); rd.position.set(-1.3, 3.4, 0); rightDoorPivot.add(rd); scene.add(rightDoorPivot);
 
-/* ?keel=1 starts flipped under the ocean; &callout=KEEL-01 opens that assembly.
-   ?still=1 holds the camera still (screenshots, kiosks). */
-{ const q=new URLSearchParams(location.search);
-  if(q.get('still')){controls.autoRotate=false;touched=true;}
-  if(q.get('keel')){ goKeel(true,true);
-    const want=(q.get('callout')||'').toUpperCase();
-    const asm=assemblies.find(a=>a.id===want);
-    if(asm){showKeel(asm); asm.explode=1;} } }
+  for (let i = 0; i < 12; i++) {
+    const ang = (i / 12) * Math.PI * 2;
+    if (Math.cos(ang) > 0.78) continue;
+    const icol = createCorinthianColumn(8.8, 0.48);
+    icol.position.set(Math.sin(ang) * 12.2, 1.4, -15.8 + Math.cos(ang) * 11.2);
+    scene.add(icol);
+  }
+  const domeRing = new THREE.Mesh(new THREE.TorusGeometry(12.2, 0.7, 14, 48), matGold);
+  domeRing.rotation.x = Math.PI / 2; domeRing.position.set(0, 10.45, -15.8);
+  const glassDome = new THREE.Mesh(new THREE.SphereGeometry(12.1, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.46), matGlass);
+  glassDome.position.set(0, 10.25, -15.8);
+  scene.add(domeRing, glassDome);
 
-/* ---------- entering a world ---------- */
-const worldEl=document.getElementById('world'),frame=document.getElementById('wframe'),
-      wload=document.getElementById('wload');
-let current=null;
-function enterIsland(isl){
- if(!entered()){
-   const open=(gate&&gate.openSignInGate)||window.PROVADIA_OPEN_SIGNIN;
-   if(open){ try{ open(isl.route); return; }catch(e){} }
-   panel.innerHTML=`<button class="x">×</button><div class="k">${isl.id} · ${isl.family.toUpperCase()}</div>
-    <h2>${isl.name}</h2><p>Citizens enter through the front door — one passport opens all 154 islands.</p>
-    <div class="row" id="gohome">→ &nbsp;ENTER PROVADIA</div>`;
-   panel.style.display='block';
-   panel.querySelector('.x').onclick=()=>panel.style.display='none';
-   panel.querySelector('#gohome').onclick=()=>location.href='/';
-   return; }
- current=isl;
- try{ P()&&P().setWorld&&P().setWorld(isl.id); }catch(e){}
- document.getElementById('wname').innerHTML=`<small>${isl.id} · ${isl.family.toUpperCase()}</small>${isl.name}`;
- document.getElementById('wfull').href=isl.route;
- let n=1; try{ n=(P()&&P().inWorld)?Math.max(1,P().inWorld(isl.id)):1; }catch(e){}
- document.querySelector('#wcount b').textContent=n;
- wload.style.opacity='1'; worldEl.style.display='flex';
- frame.src=isl.route;
-}
-frame.addEventListener('load',()=>{wload.style.opacity='0';});
-document.getElementById('back').onclick=()=>{
- worldEl.style.display='none'; frame.src='about:blank'; current=null;
- try{ P()&&P().setWorld&&P().setWorld('ISLAND-00'); }catch(e){} refreshPresence(); };
-addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(current)document.getElementById('back').click();
-  else {panel.style.display='none';showFilaments(null);showKeel(null);} }});
+  // WA26 Monument Sign
+  function makeSignTexture(owned) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 320;
+    const g = c.getContext('2d');
+    g.fillStyle = owned ? '#103b2d' : '#173829'; g.fillRect(0, 0, 512, 320);
+    g.strokeStyle = '#e5c168'; g.lineWidth = 14; g.strokeRect(14, 14, 484, 292);
+    g.fillStyle = '#f6dc92'; g.textAlign = 'center';
+    g.font = 'bold 68px Georgia, serif'; g.fillText('WA26', 256, 102);
+    g.font = 'bold 44px Georgia, serif'; g.fillText(owned ? 'DEED CLAIMED' : 'FOR SALE', 256, 162);
+    g.fillStyle = '#d7efe4'; g.font = 'bold 22px sans-serif'; g.fillText('CITIZEN RESALE · 80/15/5 · $0 REHEARSAL', 256, 226);
+    return new THREE.CanvasTexture(c);
+  }
+  const wa26SignMat = new THREE.MeshStandardMaterial({ map: makeSignTexture(false), roughness: 0.3 });
+  const wa26Grp = new THREE.Group(); wa26Grp.position.set(-6.2, 1.4, -10.8); wa26Grp.rotation.y = 0.35;
+  const wPed = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.2, 1.1), matEmerald); wPed.position.y = 0.6;
+  const wFrm = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.4, 0.16), matGold); wFrm.position.y = 1.95;
+  const wFac = new THREE.Mesh(new THREE.PlaneGeometry(1.92, 1.24), wa26SignMat); wFac.position.set(0, 1.95, 0.09);
+  wa26Grp.add(wPed, wFrm, wFac); scene.add(wa26Grp);
 
-/* ---------- picking & tooltip ---------- */
-const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=document.getElementById('tip');
-let downAt=null,hovered=null;
-function cast(e){ptr.set((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1);
- ray.setFromCamera(ptr,camera); const hit=ray.intersectObjects(pickables,false)[0];
- return hit?hit.object:null;}
-canvas.addEventListener('pointermove',e=>{
- const o=cast(e); hovered=o;
- if(!o){tip.style.opacity='0';canvas.style.cursor='grab';return;}
- canvas.style.cursor='pointer';
- const isl=o.userData.island,node=o.userData.node,asm=o.userData.keel;
- if(asm&&asm!==activeKeel)showKeel(asm);
- tip.innerHTML=asm?`<div class="id">${asm.id} · KEEL-ENGINE-00</div>
-   <div class="nm">${asm.name}</div><div class="go">${asm.sub.toUpperCase()}</div>`
-  :isl?`<div class="id">${isl.id} · ${isl.family.toUpperCase()}</div>
-   <div class="nm">${isl.name}</div><div class="go">CLICK TO ENTER →</div>`
-  :`<div class="id">${KIND[node.s]}</div><div class="nm">${node.n}</div>
-    <div class="go">CLICK · WHAT CONNECTS TO WHAT</div>`;
- tip.style.left=Math.min(innerWidth-340,e.clientX+18)+'px';
- tip.style.top=Math.min(innerHeight-140,e.clientY+16)+'px';
- tip.style.opacity='1';});
-canvas.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY]);
-canvas.addEventListener('pointerup',e=>{
- if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;
- const o=cast(e); if(!o)return;
- if(o.userData.keel)showKeel(o.userData.keel);
- else if(o.userData.node)openNode(o.userData.node);
- else if(o.userData.island)enterIsland(o.userData.island);});
+  // Floating background waterfall sky-islands framing the horizon
+  [[-84, 22, -52, 16], [0, 32, -102, 20], [-115, 34, 48, 17]].forEach(function(ic) {
+    const isl = new THREE.Group(); isl.position.set(ic[0], ic[1], ic[2]);
+    const rk = new THREE.Mesh(new THREE.ConeGeometry(ic[3], ic[3] * 1.5, 14), new THREE.MeshStandardMaterial({ color: 0x9b8d77, roughness: 0.86 }));
+    rk.rotation.x = Math.PI; rk.position.y = -ic[3] * 0.72;
+    const dk = new THREE.Mesh(new THREE.CylinderGeometry(ic[3], ic[3] * 0.94, 1.4, 20), matMarbleWarm);
+    const tp = new THREE.Mesh(new THREE.BoxGeometry(ic[3] * 0.7, ic[3] * 0.42, ic[3] * 0.55), matMarbleWarm); tp.position.y = ic[3] * 0.25;    const rf = new THREE.Mesh(new THREE.ConeGeometry(ic[3] * 0.54, ic[3] * 0.3, 4), matGold); rf.rotation.y = Math.PI / 4; rf.position.y = ic[3] * 0.58;
+    isl.add(rk, dk, tp, rf); scene.add(isl);
+  });
 
-/* ---------- camera flights ---------- */
-let flight=null;
-const VIEWS={all:[[54,94,316],[0,30,-10]],helix:[[64,74,104],[0,62,0]],
- wonders:[[30,86,196],[0,16,0]],sky:[[-150,120,238],[0,18,0]],
- emb:[[190,96,262],[0,14,0]],planets:[[60,210,560],[0,40,0]]};
-document.querySelectorAll('[data-fly]').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); b.classList.add('on');
- const [p,t]=VIEWS[b.dataset.fly]; controls.autoRotate=false; touched=true;
- keelMode=false; setFlipLabel(); showKeel(null);
- flight={t0:performance.now(),fromP:camera.position.clone(),fromT:controls.target.clone(),
-   toP:new THREE.Vector3(...p),toT:new THREE.Vector3(...t)};});
+  // --- DISTRICT 2, 3, 4, 5: FULL-SCALE FIFTH-ELEMENT HYPER-CITY METROPOLIS ---
+  // East Grand Viaduct connecting Solar Terrace (x=21) -> Fifth-Element Metropolis Deck (x=42..225, z=-110..135)
+  const eastBridge = new THREE.Mesh(new THREE.BoxGeometry(26, 0.8, 12), matMarbleWarm);
+  eastBridge.position.set(32, -0.4, 11.5); eastBridge.receiveShadow = true;
+  scene.add(eastBridge); floorMeshes.push(eastBridge);
 
-/* ---------- the living loop ---------- */
-const clock=new THREE.Clock(); let frames=0,fpsT=performance.now(),fpsN=0,born=performance.now();
-const fpsEl=document.getElementById('fps');
-function animate(){
- requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,now=performance.now();
- oceanU.uTime.value=t;
- helix.rotation.y=t*.07;
- if(helix.userData.heart)helix.userData.heart.rotation.y=-t*.6;
- gyro.forEach((m,i)=>{m.rotation.z=t*(.10+i*.05)*(i%2?-1:1);});
- ISLANDS.forEach(isl=>{ if(isl.spin)isl.spin.rotation.y=t*.05;
-   if(isl.beacon)isl.beacon.material.opacity=.5+Math.sin(t*1.3+isl.angle*5)*.14; });
- heart.intensity=9000+Math.sin(t*1.1)*900;
- /* damped harmonic ripple — only when somebody truly arrives */
- if(wave){
-   const e=(now-wave.t0)/1000;
-   const amp=Math.exp(-e*1.15)*Math.sin(e*9);
-   helix.scale.set(1+amp*.075,1+Math.abs(amp)*.02,1+amp*.075);
-   helix.rotation.y+=amp*.12;
-   const k=Math.min(1,e/2.4),ease=1-Math.pow(1-k,3);
-   pulseSprite.position.copy(wave.curve.getPoint(ease));
-   pulseSprite.material.opacity=e<2.4?1:Math.max(0,1-(e-2.4));
-   pulseSprite.scale.setScalar(13+Math.sin(e*14)*4);
-   if(e>3.6){wave=null;helix.scale.set(1,1,1);pulseSprite.material.opacity=0;stateEl.textContent='IDLE_RESTING';}
- }
- if(flight){
-   const k=Math.min(1,(now-flight.t0)/(flight.dur||1900)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-   camera.position.lerpVectors(flight.fromP,flight.toP,e);
-   controls.target.lerpVectors(flight.fromT,flight.toT,e);
-   if(flight.flip){ /* swing wide around the rim of the sea, never through the islands */
-     const h=Math.hypot(camera.position.x,camera.position.z)||1, push=Math.sin(e*Math.PI)*230;
-     camera.position.x+=camera.position.x/h*push; camera.position.z+=camera.position.z/h*push; }
-   if(k>=1)flight=null;
- }
- keelTick(t,dt);
- const dist=camera.position.distanceTo(controls.target);
- labelSprites.forEach(l=>l.visible=dist<250&&!keelMode);
- controls.update();
- renderer.render(scene,camera);
- frames++; fpsN++;
- if(frames===4){ window.__PV_READY__=true;
-   const v=document.getElementById('veil'); v.style.opacity='0'; setTimeout(()=>v.remove(),1000); }
- if(now-fpsT>1000){ /* real, measured, shown only once stable */
-   if(now-born>4000&&frames>150)fpsEl.textContent=Math.round(fpsN*1000/(now-fpsT))+' FPS · LIVE';
-   fpsT=now; fpsN=0; }
-}
-window.__PV__={ISLANDS,NODES,enterIsland,openNode,arrivalWave,goKeel,showKeel,assemblies,counts:PV_COUNTS,camera,controls};
-animate();
+  // Main Metropolis Multi-Block Street & Plaza Deck (with open Fifth-Element vertical canyon shafts around & between avenues!)
+  const cityMainRoadEW = new THREE.Mesh(new THREE.BoxGeometry(190, 1.2, 16), new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.55 }));
+  cityMainRoadEW.rotation.y = 0; cityMainRoadEW.position.set(136, -0.6, 11.5); cityMainRoadEW.receiveShadow = true;
+  scene.add(cityMainRoadEW); floorMeshes.push(cityMainRoadEW);
+
+  // Three North-South Cross-Avenues (District Boulevards) so citizens & players can walk entire city blocks!
+  [68, 128, 188].forEach(function(ax) {
+    const nsRoad = new THREE.Mesh(new THREE.BoxGeometry(16, 1.2, 210), new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.55 }));
+    nsRoad.position.set(ax, -0.6, 11.5); nsRoad.receiveShadow = true;
+    scene.add(nsRoad); floorMeshes.push(nsRoad);
+
+    // Streetlamps & boulevard trees along avenues
+    for (let sz = -78; sz <= 98; sz += 22) {
+      if (Math.abs(sz - 11.5) < 11) continue;
+      [-7.2, 7.2].forEach(function(ox) {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 4.6, 8), matGold);
+        pole.position.set(ax + ox, 2.3, sz);
+        const globe = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), matGlowGold);
+        globe.position.set(ax + ox, 4.75, sz);
+        scene.add(pole, globe);
+      });
+    }
+  });
+
+  // Elevated Maglev Station Platform (District 4: x=128, z=-44, y=0 -> ramp/stairs to y=8.5)
+  const stationPlaza = new THREE.Mesh(new THREE.BoxGeometry(34, 1.2, 28), matMarbleWarm);
+  stationPlaza.position.set(128, -0.6, -44); stationPlaza.receiveShadow = true;
+  scene.add(stationPlaza); floorMeshes.push(stationPlaza);
+
+  // Aerospace & Robotics Skyport Deck (District 5: x=188, z=-58, y=0)
+  const starportDeck = new THREE.Mesh(new THREE.CylinderGeometry(24, 26, 1.6, 36), matObsidian);
+  starportDeck.position.set(188, -0.8, -58); starportDeck.receiveShadow = true;
+  scene.add(starportDeck); floorMeshes.push(starportDeck);
+  const starportRing = new THREE.Mesh(new THREE.RingGeometry(12, 14.5, 40), matHoloCyan);
+  starportRing.rotation.x = -Math.PI / 2; starportRing.position.set(188, 0.05, -58);
+  scene.add(starportRing);
+
+  // Walkable High-Rise Rooftops Registry (allows landing Sky-Car OR taking instant Glass Sky-Elevator!)
+  const walkableRooftops = [];
+  function createFifthElementSkyscraper(x, z, w, d, bottomY, topY, styleIdx, hasWalkableRoof, roofTitle) {
+    const totalH = topY - bottomY;
+    const mat = towerMaterials[styleIdx % towerMaterials.length];
+    const grp = new THREE.Group();
+
+    // Main skyscraper shaft plunging deep into the Fifth-Element canyon (-115m) up to the sky!
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(w, totalH, d), mat);
+    shaft.position.set(x, bottomY + totalH * 0.5, z);
+    shaft.receiveShadow = true;
+    grp.add(shaft);
+
+    // Street-level golden Neo-Classical arcade trim at y = 0..7m
+    if (topY > 12 && bottomY <= 0) {
+      const podium = new THREE.Mesh(new THREE.BoxGeometry(w + 1.4, 0.7, d + 1.4), matGold);
+      podium.position.set(x, 6.2, z);
+      grp.add(podium);
+    }
+
+    if (hasWalkableRoof) {
+      // Flat landable & walkable penthouse rooftop deck with golden balustrade + cyan landing pad!
+      const roofDeck = new THREE.Mesh(new THREE.BoxGeometry(w + 1.6, 1.0, d + 1.6), matMarbleWarm);
+      roofDeck.position.set(x, topY - 0.5, z);
+      roofDeck.receiveShadow = true;
+      scene.add(roofDeck);
+      floorMeshes.push(roofDeck);
+
+      const padRing = new THREE.Mesh(new THREE.RingGeometry(3.8, 4.9, 32), matHoloCyan);
+      padRing.rotation.x = -Math.PI / 2;
+      padRing.position.set(x, topY + 0.05, z);
+      scene.add(padRing);
+
+      // Golden corner beacons on rooftop
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(c) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 2.2, 8), matGold);
+        post.position.set(x + c[0] * (w * 0.48), topY + 1.1, z + c[1] * (d * 0.48));
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.38, 10, 10), matHoloCyan);
+        orb.position.set(x + c[0] * (w * 0.48), topY + 2.35, z + c[1] * (d * 0.48));
+        scene.add(post, orb);
+      });
+
+      walkableRooftops.push({ x: x, z: z, halfW: (w + 1.2) * 0.5, halfD: (d + 1.2) * 0.5, y: topY, title: roofTitle });
+    } else {
+      // Art-Deco setback crown + golden dome or spire
+      const crownH = 14 + (styleIdx % 3) * 6;
+      const crown = new THREE.Mesh(new THREE.BoxGeometry(w * 0.68, crownH, d * 0.68), mat);
+      crown.position.set(x, topY + crownH * 0.5, z);
+      grp.add(crown);
+
+      if (styleIdx % 2 === 0) {
+        const spire = new THREE.Mesh(new THREE.ConeGeometry(w * 0.22, 22, 8), matGold);
+        spire.position.set(x, topY + crownH + 11, z);
+        grp.add(spire);
+      } else {
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(w * 0.30, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), matGold);
+        dome.position.set(x, topY + crownH, z);
+        grp.add(dome);
+      }
+    }
+
+    // Glowing horizontal neon/gold sky-trim band
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.5, 1.1, d + 0.5), styleIdx % 3 === 0 ? matHoloCyan : matGlowGold);
+    trim.position.set(x, topY - 1.2, z);
+    grp.add(trim);
+
+    scene.add(grp);
+  }
+
+  // Flagship Walkable Supertall High-Rise #1: Apex Fifth-Element Penthouse Tower (+84m Rooftop right beside Grand Boulevard!)
+  createFifthElementSkyscraper(96, 36, 24, 24, -115, 84, 0, true, 'APEX FIFTH-ELEMENT PENTHOUSE ROOFTOP (+84m)');
+  // Glass Sky-Elevator glowing pad at street level (x=82, z=24)
+  const elevatorPad = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.5, 0.3, 24), matHoloCyan);
+  elevatorPad.position.set(82, 0.15, 23); scene.add(elevatorPad);
+  const elevatorBeam = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 84, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0x57e2ff, transparent: true, opacity: 0.18, side: THREE.DoubleSide }));
+  elevatorBeam.position.set(82, 42, 23); scene.add(elevatorBeam);
+
+  // Walkable High-Rise #2: Sky-Garden Observatory Tower (+62m Rooftop)
+  createFifthElementSkyscraper(156, 36, 22, 22, -115, 62, 1, true, 'SKY-GARDEN OBSERVATORY HIGH-RISE ROOFTOP (+62m)');
+
+  // 66 Additional Full-Scale Skyscrapers filling the East Metropolis Grid & surrounding Canyon Horizon!
+  const blockLots = [
+    [96, -14, 20, 20, 108], [96, -68, 22, 22, 128], [96, 76, 22, 20, 96],
+    [156, -14, 20, 20, 118], [156, -72, 24, 22, 142], [156, 78, 22, 22, 112],
+    [48, -22, 18, 18, 76], [48, 44, 18, 18, 82], [48, 84, 20, 20, 104], [48, -68, 20, 20, 115],
+    [216, -14, 24, 24, 134], [216, 38, 24, 22, 124], [216, 84, 26, 24, 148], [216, -92, 26, 24, 156]
+  ];
+  blockLots.forEach(function(b, idx) {
+    createFifthElementSkyscraper(b[0], b[1], b[2], b[3], -115, b[4], idx + 2, false, '');
+  });
+
+  // Outer Fifth-Element Megacity Horizon Ring (52 massive skyscrapers framing the 360° skyline)
+  for (let i = 0; i < 52; i++) {
+    const ang = (i / 52) * Math.PI * 2;
+    // Keep West waterfall sunset corridor slightly open so golden god-rays shine across the islands
+    if (Math.cos(ang) < -0.78 && Math.abs(Math.sin(ang)) < 0.45) continue;
+    const rad = 250 + (i % 3) * 58;
+    const tx = 80 + Math.cos(ang) * rad;
+    const tz = 10 + Math.sin(ang) * rad;
+    const w = 22 + (i % 4) * 6;
+    const topH = 95 + ((i * 29) % 130);
+    createFifthElementSkyscraper(tx, tz, w, w, -135, topH, i, false, '');
+  }
+
+  // --- 3 ELEVATED MAGLEV MONORAIL RAIL LOOPS & 6 ARTICULATED SKY-TRAINS (#228) ---
+  const maglevTrains = [];
+  function buildMaglevLoop(ptsArray, trainCount, speed) {
+    const curve = new THREE.CatmullRomCurve3(ptsArray.map(function(p) { return new THREE.Vector3(p[0], p[1], p[2]); }), true);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 1.15, 10, true), matBronze);
+    const glowRail = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.34, 8, true), matHoloCyan);
+    glowRail.position.y = 0.95;
+    scene.add(tube, glowRail);
+
+    // Support viaduct arches along the rail loop
+    for (let p = 0; p < 14; p++) {
+      const pt = curve.getPointAt(p / 14);
+      if (pt.x > 35 && pt.x < 225) {
+        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 1.05, pt.y + 95, 10), matMarble);
+        pillar.position.set(pt.x, pt.y - (pt.y + 95) * 0.5, pt.z);
+        scene.add(pillar);
+      }
+    }
+
+    for (let t = 0; t < trainCount; t++) {
+      const trainCars = [];
+      for (let c = 0; c < 4; c++) {
+        const carGrp = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.3, 6.8), c === 0 ? matGold : matMarbleWarm);
+        const win = new THREE.Mesh(new THREE.BoxGeometry(2.72, 0.65, 5.6), matHoloCyan);
+        win.position.y = 0.35;
+        carGrp.add(body, win);
+        if (c === 0) {
+          const nose = new THREE.Mesh(new THREE.ConeGeometry(1.35, 2.6, 12), matGold);
+          nose.rotation.x = Math.PI / 2; nose.position.z = 4.6;
+          carGrp.add(nose);
+        }
+        scene.add(carGrp);
+        trainCars.push(carGrp);
+      }
+      maglevTrains.push({ curve: curve, u: t / trainCount, speed: speed, cars: trainCars });
+    }
+  }
+
+  // Loop 1: Inner Palace-to-Metropolis Scenic Maglev (passes Maglev Station at x=128, z=-44, y=14)
+  buildMaglevLoop([
+    [36, 16, -42], [128, 14, -44], [202, 18, -28], [206, 22, 56], [128, 20, 72], [40, 18, 52], [18, 15, 11.5]
+  ], 2, 0.024);
+
+  // Loop 2: Mid-Altitude Skyscraper Canyon Express (y = 42..54m)
+  buildMaglevLoop([
+    [-25, 42, -68], [85, 46, -88], [225, 50, -64], [235, 48, 88], [95, 44, 102], [-35, 40, 62]
+  ], 2, 0.019);
+
+  // Loop 3: High-Altitude Waterfall-to-Tower Sky-Ring (y = 74..88m)
+  buildMaglevLoop([
+    [-75, 74, -45], [55, 82, -110], [215, 86, -85], [240, 82, 95], [60, 78, 118], [-78, 72, 45]
+  ], 2, 0.016);
+
+  // --- 90 FIFTH-ELEMENT MULTI-TIER FLYING CARS & GOLDEN SKY-CABS (#226) ---
+  function buildFlyingSkyCar(hullColor, scale, isHero) {
+    const g = new THREE.Group();
+    const hullMat = new THREE.MeshStandardMaterial({ color: hullColor, roughness: 0.20, metalness: 0.84 });
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.82, 4.9), hullMat);
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.62, 2.35), matGlass);
+    cabin.position.set(0, 0.64, -0.15);
+    const nose = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.55, 1.1), matGold);
+    nose.position.set(0, -0.05, 2.65);
+    const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.14, 1.8), matGold);
+    wingL.position.set(-1.4, -0.1, -0.4);
+    const wingR = wingL.clone(); wingR.position.x = 1.4;
+    const headL = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 8), matGlowGold);
+    headL.position.set(-0.72, 0.05, 3.18);
+    const headR = headL.clone(); headR.position.x = 0.72;
+    const thrL = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.30, 0.35, 10), isHero ? matHoloCyan : matGlowRed);
+    thrL.rotation.x = Math.PI / 2; thrL.position.set(-0.68, 0.0, -2.55);
+    const thrR = thrL.clone(); thrR.position.x = 0.68;
+    g.add(chassis, cabin, nose, wingL, wingR, headL, headR, thrL, thrR);
+    g.scale.setScalar(scale);
+    return g;
+  }
+
+  const trafficCars = [];
+  const trafficTiers = [
+    { y: -18, rx: 105, rz: 78, cx: 125, cz: 12, count: 18, dir: 1 },
+    { y: 11,  rx: 86,  rz: 64, cx: 118, cz: 12, count: 20, dir: -1 },
+    { y: 34,  rx: 125, rz: 92, cx: 110, cz: 10, count: 20, dir: 1 },
+    { y: 62,  rx: 152, rz: 110, cx: 100, cz: 8, count: 16, dir: -1 },
+    { y: 94,  rx: 178, rz: 128, cx: 95,  cz: 8, count: 16, dir: 1 }
+  ];
+  const cabPalette = [0xe8b938, 0xdca32e, 0xf2efe6, 0x2b8da8, 0xa83832, 0x323b48];
+  trafficTiers.forEach(function(tier, tIdx) {
+    for (let i = 0; i < tier.count; i++) {
+      const car = buildFlyingSkyCar(cabPalette[(i + tIdx) % cabPalette.length], 0.95 + (i % 3) * 0.16, false);
+      car.userData = {
+        cx: tier.cx, cz: tier.cz,
+        rx: tier.rx + ((i * 13) % 26) - 13,
+        rz: tier.rz + ((i * 17) % 22) - 11,
+        y: tier.y + ((i % 5) - 2) * 2.4,
+        angle: (i / tier.count) * Math.PI * 2,
+        speed: (0.11 + (i % 4) * 0.03) * tier.dir,
+        phase: i * 0.7
+      };
+      trafficCars.push(car);
+      scene.add(car);
+    }
+  });
+
+  // Player's Own Flyable Golden Fifth-Element Sky-Car (parked ready on East Terrace Sky-Pad, or summoned anywhere with [F]!)
+  const playerSkyCar = buildFlyingSkyCar(0xf2c44e, 1.22, true);
+  playerSkyCar.position.set(17.5, 1.15, 11.5);
+  playerSkyCar.rotation.y = Math.PI / 2;
+  scene.add(playerSkyCar);
+
+  // Orbital Aerospace Shuttle at District 5 Starport (#231)
+  const orbitalShuttle = new THREE.Group();
+  const shBody = new THREE.Mesh(new THREE.ConeGeometry(3.4, 15, 16), matMarbleWarm);
+  const shGold = new THREE.Mesh(new THREE.CylinderGeometry(3.42, 3.8, 4.2, 16), matGold);
+  shGold.position.y = -5.5;
+  const shWing = new THREE.Mesh(new THREE.BoxGeometry(13.5, 0.35, 4.2), matGold);
+  shWing.position.y = -5.8;
+  const shGlow = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.8, 2.2, 14), matHoloCyan);
+  shGlow.position.y = -8.2;
+  orbitalShuttle.add(shBody, shGold, shWing, shGlow);
+  orbitalShuttle.position.set(188, 9, -58);
+  scene.add(orbitalShuttle);
+
+  // --- HYPER-3D MOVABLE OBJECTS (#266-#269) ---
+  const movableObjects = [];
+  let selectedObject = null;
+  let carryingWithAvatar = false;
+
+  const selectionGizmo = new THREE.Group();
+  const gizmoBox = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.2), new THREE.MeshBasicMaterial({ color: 0x57e2ff, wireframe: true, transparent: true, opacity: 0.72 }));
+  gizmoBox.position.y = 1.3;
+  selectionGizmo.add(gizmoBox);
+  scene.add(selectionGizmo);
+
+  function getSurfaceHeight(x, z, currentY) {
+    // Check walkable high-rise rooftops first if player is elevated
+    for (let i = 0; i < walkableRooftops.length; i++) {
+      const rf = walkableRooftops[i];
+      if (Math.abs(x - rf.x) <= rf.halfW && Math.abs(z - rf.z) <= rf.halfD) {
+        if (currentY === undefined || currentY > rf.y - 12) return rf.y;
+      }
+    }
+    if (x < -21.0 && Math.abs(z - 11.5) < 14.0) return 0.0;
+    if (x >= -15.5 && x <= 15.5 && z <= -3.3 && z >= -29.0) return 1.4;
+    if (x >= -6.5 && x <= 6.5 && z < 0.0 && z > -3.3) return ((0.0 - z) / 3.3) * 1.4;
+    return 0.0;
+  }
+
+  function registerMovableHyperObject(rootGroup, label, partsList) {
+    partsList.forEach(function(part) {
+      part.userData.restPos = part.position.clone();
+      const d = part.position.clone().sub(new THREE.Vector3(0, 1.0, 0));
+      if (d.lengthSq() < 0.01) d.set(0, 1, 0);
+      part.userData.explodeDir = d.normalize();
+      part.userData.hyperRoot = rootGroup;
+      part.castShadow = true;
+    });
+    rootGroup.userData = { isHyperMovable: true, label: label, parts: partsList, bangFactor: 0, yOffset: 0 };
+    scene.add(rootGroup);
+    movableObjects.push(rootGroup);
+    return rootGroup;
+  }
+
+  function createHyperOliveTree(x, z, yBase, label) {
+    const grp = new THREE.Group();
+    grp.position.set(x, yBase, z);
+    const planter = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.58, 0.82, 16), matMarble.clone()); planter.position.y = 0.41;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.77, 0.07, 10, 16), matGold.clone()); rim.rotation.x = Math.PI / 2; rim.position.y = 0.82;
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 1.45, 14), pbrPresets.bark.clone()); trunk.position.y = 1.45;
+    const c1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.92, 1), pbrPresets.foliage.clone()); c1.position.set(0, 2.45, 0);
+    const c2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.60, 1), pbrPresets.foliage.clone()); c2.position.set(0.5, 2.18, 0.25);
+    const parts = [planter, rim, trunk, c1, c2];
+    parts.forEach(function(p) { grp.add(p); });
+    return registerMovableHyperObject(grp, label, parts);
+  }
+
+  function createHyperAstrolabe(x, z, yBase, label) {
+    const grp = new THREE.Group(); grp.position.set(x, yBase, z);
+    const r0 = new THREE.Mesh(new THREE.RingGeometry(1.15, 1.95, 36), matHoloCyan.clone()); r0.rotation.x = -Math.PI / 2; r0.position.y = 0.04;
+    const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.06, 14, 40), matGold.clone()); r1.position.y = 2.05; r1.rotation.x = 0.45;
+    const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.05, 14, 40), matBronze.clone()); r2.position.y = 2.05; r2.rotation.y = 0.8;
+    const sun = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 1), pbrPresets.holo.clone()); sun.position.y = 2.05;
+    const parts = [r0, r1, r2, sun];
+    parts.forEach(function(p) { grp.add(p); });
+    return registerMovableHyperObject(grp, label, parts);
+  }
+
+  function createHyperCrateOrMech(x, z, yBase, label, isMech) {
+    const grp = new THREE.Group(); grp.position.set(x, yBase, z);
+    if (isMech) {
+      const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.85, 0.6, 8), matObsidian.clone()); b1.position.y = 0.3;
+      const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.68, 18, 16), matMarbleWarm.clone()); b2.position.y = 1.15;
+      const b3 = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 12, 24), pbrPresets.holo.clone()); b3.position.set(0, 1.15, 0.62);
+      const b4 = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.45, 0.55), matGold.clone()); b4.position.y = 1.22;
+      [b1, b2, b3, b4].forEach(function(p) { grp.add(p); });
+      return registerMovableHyperObject(grp, label, [b1, b2, b3, b4]);
+    }
+    const h = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.92, 1.15), matGold.clone()); h.position.y = 0.46;
+    const l = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.18, 1.22), matObsidian.clone()); l.position.y = 0.98;
+    const cL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.85, 1.24), matBronze.clone()); cL.position.set(-0.48, 0.5, 0);
+    const cR = cL.clone(); cR.position.x = 0.48;
+    [h, l, cL, cR].forEach(function(p) { grp.add(p); });
+    return registerMovableHyperObject(grp, label, [h, l, cL, cR]);
+  }
+
+  const tree1 = createHyperOliveTree(-8.5, -6.2, 1.4, 'Mediterranean Olive Tree #1 (Palace)');
+  createHyperOliveTree(8.5, -6.2, 1.4, 'Mediterranean Olive Tree #2 (Palace)');
+  createHyperOliveTree(62, 4.5, 0.0, 'Fifth-Element Boulevard Tree #3');
+  createHyperOliveTree(96, 36, 84.0, 'Apex Penthouse Rooftop Sky-Tree (+84m)');
+  const centerAstrolabe = createHyperAstrolabe(1.6, -12.6, 1.4, 'Golden Armillary Astrolabe (Palace)');
+  createHyperAstrolabe(96, 31, 84.0, 'Penthouse Rooftop Holo-Beacon (+84m)');
+  const crate1 = createHyperCrateOrMech(3.9, -15.8, 1.4, 'Hyper-3D Cargo Crate #1', false);
+  createHyperCrateOrMech(74, 16.5, 0.0, 'Boulevard Robotics Mech Pod', true);
+
+  function selectHyperObject(obj) {
+    selectedObject = obj;
+    document.getElementById('sel-obj-label').textContent = 'Selected: ' + obj.userData.label + ' (' + obj.userData.parts.length + ' Parts)';
+    document.getElementById('inp-bang').value = obj.userData.bangFactor || 0;
+    document.getElementById('lbl-bang-val').textContent = (obj.userData.bangFactor || 0).toFixed(2);
+  }
+  selectHyperObject(tree1);
+
+  // --- HUMANOID CAST, WALKING CITIZENS & ANIMATED 3D COMPANION PETS ---
+  function buildHyperHumanoid(cfg) {
+    const root = new THREE.Group();
+    const pMat = new THREE.MeshStandardMaterial({ color: cfg.armorColor, roughness: 0.25, metalness: 0.85 });
+    const tMat = new THREE.MeshStandardMaterial({ color: cfg.trimColor, roughness: 0.20, metalness: 0.92 });
+    const gMat = new THREE.MeshBasicMaterial({ color: cfg.coreColor });
+    const sMat = new THREE.MeshStandardMaterial({ color: cfg.skinColor || 0xd8a984, roughness: 0.55 });
+
+    const hips = new THREE.Group(); hips.position.y = 1.0; root.add(hips);
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.2, 0.64, 16), pMat); torso.position.y = 0.34;
+    const chest = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.35, 0.28), tMat); chest.position.set(0, 0.42, 0.05);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), gMat); core.position.set(0, 0.42, 0.21);
+    hips.add(torso, chest, core);
+
+    if (cfg.hasCape) {
+      const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.2), new THREE.MeshStandardMaterial({ color: cfg.capeColor, roughness: 0.6, side: THREE.DoubleSide }));
+      cape.position.set(0, 0.04, -0.22); cape.rotation.x = 0.14; hips.add(cape);
+    }
+
+    const headGroup = new THREE.Group(); headGroup.position.y = 0.81;
+    headGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), (cfg.isCyborg || cfg.isTalos) ? pMat : sMat));
+    if (cfg.isCyborg || cfg.isTalos) {
+      const v = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.055, 0.08), gMat);
+      v.position.set(0, 0.02, 0.13); headGroup.add(v);
+    }
+    hips.add(headGroup);
+
+    function limb(r1, r2, len) {
+      const p = new THREE.Group();
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, len, 10), pMat);
+      m.position.y = -len * 0.5; p.add(m); return p;
+    }
+    const armL = limb(0.075, 0.06, 0.62); armL.position.set(-0.33, 0.56, 0);
+    const armR = limb(0.075, 0.06, 0.62); armR.position.set(0.33, 0.56, 0);
+    const legL = limb(0.105, 0.075, 0.96); legL.position.set(-0.135, 0.02, 0);
+    const legR = limb(0.105, 0.075, 0.96); legR.position.set(0.135, 0.02, 0);
+    hips.add(armL, armR, legL, legR);
+
+    root.userData = { hips: hips, armL: armL, armR: armR, legL: legL, legR: legR };
+    return root;
+  }
+
+  function buildCompanionPet(bodyHex, glowHex) {
+    const pet = new THREE.Group();
+    const bMat = new THREE.MeshStandardMaterial({ color: bodyHex, roughness: 0.24, metalness: 0.86 });
+    const gMat = new THREE.MeshBasicMaterial({ color: glowHex });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.30, 0.72), bMat); body.position.y = 0.44;
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.26, 0.32), bMat); head.position.set(0, 0.64, 0.40);
+    const earL = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.16, 6), bMat); earL.position.set(-0.09, 0.82, 0.40);
+    const earR = earL.clone(); earR.position.x = 0.09;
+    const eyes = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.05, 0.06), gMat); eyes.position.set(0, 0.66, 0.55);
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.32, 6), gMat); tail.position.set(0, 0.60, -0.42); tail.rotation.x = -0.6;
+    const legs = [];
+    [[-0.13, 0.24], [0.13, 0.24], [-0.13, -0.24], [0.13, -0.24]].forEach(function(lp) {
+      const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.34, 8), bMat);
+      lg.position.set(lp[0], 0.17, lp[1]);
+      pet.add(lg); legs.push(lg);
+    });
+    pet.add(body, head, earL, earR, eyes, tail);
+    pet.userData = { legs: legs, tail: tail };
+    return pet;
+  }
+
+  const aurelian = buildHyperHumanoid({ armorColor: 0xc99b3b, trimColor: 0xf4d57e, coreColor: 0xffd269, hasCape: true, capeColor: 0x6b441b });
+  aurelian.position.set(0, 0, 8.5);
+  scene.add(aurelian);
+
+  // Loyal Golden Cyber-Hound Companion Pet walking with Aurelian & Ivo v44!
+  const playerPet = buildCompanionPet(0xe5be5e, 0x57e2ff);
+  playerPet.position.set(-1.3, 0, 9.2);
+  scene.add(playerPet);
+
+  const ivo = buildHyperHumanoid({ armorColor: 0xd8b35a, trimColor: 0x182232, coreColor: 0x57e2ff, isCyborg: true });
+  ivo.position.set(1.8, 0, 8.8);
+  scene.add(ivo);
+
+  const seraVane = buildHyperHumanoid({ armorColor: 0x1a5c44, trimColor: 0xd9b45a, coreColor: 0x34e0a1, hasCape: true, capeColor: 0x124231 });
+  seraVane.position.set(-4.1, 1.4, -10.8); seraVane.rotation.y = 0.35;
+  scene.add(seraVane);
+
+  const talos334 = buildHyperHumanoid({ armorColor: 0x9b7236, trimColor: 0xdcb458, coreColor: 0x57e2ff, isTalos: true });
+  talos334.scale.setScalar(1.16); talos334.position.set(4.5, 1.4, -13.6); talos334.rotation.y = -0.45;
+  scene.add(talos334);
+
+  const solnik = buildHyperHumanoid({ armorColor: 0xe3be63, trimColor: 0xf7df9c, coreColor: 0xffb830, hasCape: true, capeColor: 0x8c6d2e });
+  solnik.position.set(-3.2, 0, 10.8); solnik.rotation.y = 0.4;
+  scene.add(solnik);
+
+  // Walking Boulevard Citizens, RRT* Patrol Bots & Street Pets across the Fifth-Element avenues!
+  const streetStrollers = [];
+  const citizenColors = [0x36688d, 0x8c4a32, 0x3d7a5a, 0x9b7236, 0x6a4f8c, 0xc89f44];
+  [68, 128, 188].forEach(function(ax, aIdx) {
+    for (let k = 0; k < 4; k++) {
+      const isBot = k === 3;
+      const npc = buildHyperHumanoid({
+        armorColor: citizenColors[(aIdx * 4 + k) % citizenColors.length],
+        trimColor: 0xe5c168,
+        coreColor: isBot ? 0x57e2ff : 0xffdf91,
+        isTalos: isBot
+      });
+      const pet = k % 2 === 0 ? buildCompanionPet(0xc99c42, 0x34e0a1) : null;
+      if (pet) scene.add(pet);
+      scene.add(npc);
+      streetStrollers.push({
+        npc: npc, pet: pet,
+        x: ax + (k % 2 === 0 ? -5.6 : 5.6),
+        z: -60 + k * 38,
+        dir: k % 2 === 0 ? 1 : -1,
+        speed: 2.3 + (k % 3) * 0.5
+      });
+    }
+  });
+
+  // Floating Nameplates
+  const nameplateLayer = document.getElementById('nameplate-layer');
+  const charRoster = [
+    { mesh: aurelian, slot: 'CUSTOMER AVATAR', name: 'AURELIAN', role: 'WALK & SKY-CAR PILOT', onClick: function() { showDialogue('AURELIAN — HYPER-CITY EXPLORER', 'Walk any street, bridge, or palace rotunda, or press [F] / FLY SKY-CAR to lift off and fly straight between the Fifth-Element high-rises and land on the +84m Penthouse Rooftop!'); } },
+    { mesh: ivo, slot: 'CUSTOMER AI CYBORG', name: 'IVO v44', role: 'PERSONAL AI CO-PILOT', onClick: function() { openModal('modal-ivo'); } },
+    { mesh: seraVane, slot: 'W15 ENVOY', name: 'SERA VANE', role: 'WA26 PROPERTY AUTHORITY', onClick: function() { openModal('modal-wa26'); } },
+    { mesh: talos334, slot: 'SOFTWARE #334', name: 'BRONZE TALOS', role: '7-DOF MUJOCO ROBOTICS', onClick: function() { openModal('modal-soft334'); solveRoboticsIK(); } },
+    { mesh: solnik, slot: '#001 KEEPER', name: 'SOLNIK', role: 'SKY-ISLANDS & CITY GUIDE', onClick: function() { showDialogue('#001 SOLNIK — TWO WORLDS UNITED', 'West takes you across the 24k-Gold Suspension Sky-Bridge to the Waterfall Temple Islands; East takes you straight down Fifth-Element Grand Boulevard, Maglev Station, and High-Rise Towers!'); } }
+  ];
+  charRoster.forEach(function(item) {
+    const el = document.createElement('div');
+    el.className = 'char-tag';
+    el.innerHTML = '<div class="slot">' + item.slot + '</div><div class="name">' + item.name + '</div><div class="role">' + item.role + '</div>';
+    el.addEventListener('click', item.onClick);
+    nameplateLayer.appendChild(el);
+    item.el = el;
+  });
+
+  // --- MOVEMENT MODES: 'walk' | 'fly' | 'train' ---
+  let activeMode = 'walk';
+  let flySpeed = 0;
+  let camYaw = 0.0;
+  let camPitch = 0.18;
+  let camDist = 8.5;
+  let walkTarget = null;
+  let doorsOpenFactor = 1.0;
+  const keys = {};
+
+  const quest = { step1: false, step2: false, step3: false };
+  function syncHudBadge() {
+    const yNow = activeMode === 'fly' ? playerSkyCar.position.y : aurelian.position.y;
+    document.getElementById('quest-xp-badge').textContent = 'ALT: ' + Math.round(yNow) + 'm · ' + activeMode.toUpperCase();
+    const doneCount = (quest.step1 ? 1 : 0) + (quest.step2 ? 1 : 0) + (quest.step3 ? 1 : 0);
+    document.getElementById('quest-bar').style.width = (20 + doneCount * 26.6) + '%';
+    document.getElementById('q-step-1').className = 'quest-step ' + (quest.step1 ? 'done' : 'active');
+    document.getElementById('q-step-2').className = 'quest-step ' + (quest.step2 ? 'done' : 'active');
+    document.getElementById('q-step-3').className = 'quest-step ' + (quest.step3 ? 'done' : '');
+  }
+
+  function setActiveMode(nextMode) {
+    activeMode = nextMode;
+    const flyBtn = document.getElementById('btn-fly-toggle');
+    const trnBtn = document.getElementById('btn-ride-train');
+    const fltPad = document.getElementById('flight-pad');
+
+    flyBtn.classList.toggle('active-mode', activeMode === 'fly');
+    trnBtn.classList.toggle('active-mode', activeMode === 'train');
+    fltPad.classList.toggle('visible', activeMode === 'fly');
+
+    if (activeMode === 'fly') {
+
+      flyBtn.textContent = 'EXIT SKY-CAR (F)';
+      playerSkyCar.position.set(aurelian.position.x, Math.max(aurelian.position.y + 2.2, 3.0), aurelian.position.z);
+      playerSkyCar.rotation.y = camYaw + Math.PI;
+      aurelian.visible = false; ivo.visible = false; playerPet.visible = false;
+      flySpeed = 0;
+      quest.step2 = true;
+    } else if (activeMode === 'walk') {
+
+      flyBtn.textContent = 'FLY SKY-CAR (F)';
+      // Land cleanly on nearest rooftop, street, bridge, or terrace!
+      const lx = aurelian.visible ? aurelian.position.x : playerSkyCar.position.x;
+      const lz = aurelian.visible ? aurelian.position.z : playerSkyCar.position.z;
+      const ly = getSurfaceHeight(lx, lz, playerSkyCar.position.y);
+      aurelian.position.set(lx, ly, lz);
+      ivo.position.set(lx + 1.8, ly, lz + 0.6);
+      playerPet.position.set(lx - 1.3, ly, lz + 0.6);
+      playerSkyCar.position.set(lx + 3.8, ly + 1.05, lz - 1.5);
+      aurelian.visible = true; ivo.visible = true; playerPet.visible = true;
+    } else if (activeMode === 'train') {
+
+      flyBtn.textContent = 'FLY SKY-CAR (F)';
+      aurelian.visible = true; ivo.visible = true; playerPet.visible = true;
+      quest.step3 = true;
+    }
+    syncHudBadge();
+  }
+
+  document.getElementById('btn-fly-toggle').addEventListener('click', function() {
+    setActiveMode(activeMode === 'fly' ? 'walk' : 'fly');
+  });
+  document.getElementById('btn-ride-train').addEventListener('click', function() {
+    setActiveMode(activeMode === 'train' ? 'walk' : 'train');
+  });
+  document.getElementById('btn-city-spec').addEventListener('click', function() {
+    openModal('modal-spec');
+  });
+
+  // Walkable bounds across ALL 5 connected neighborhoods + high-rise rooftops!
+  function clampCityWalk(nx, nz, curY) {
+    // 1. Check if currently standing on a walkable high-rise rooftop
+    for (let i = 0; i < walkableRooftops.length; i++) {
+      const rf = walkableRooftops[i];
+      if (Math.abs(curY - rf.y) < 3.0) {
+        return [
+          Math.max(rf.x - rf.halfW + 0.8, Math.min(rf.x + rf.halfW - 0.8, nx)),
+          Math.max(rf.z - rf.halfD + 0.8, Math.min(rf.z + rf.halfD - 0.8, nz))
+        ];
+      }
+    }
+    // 2. West Sky-Bridge & West Waterfall Island
+    if (nx < -19.5 && Math.abs(nz - 11.5) < 2.5 && nx > -49.0) {
+      return [nx, Math.max(9.4, Math.min(13.6, nz))];
+    }
+    if (nx <= -48.5) {
+      const dx = nx + 61, dz = nz - 11.5, d = Math.hypot(dx, dz);
+      return d > 12.0 ? [-61 + (dx / d) * 12.0, 11.5 + (dz / d) * 12.0] : [nx, nz];
+    }
+    // 3. East Fifth-Element Grand Boulevard & Cross-Avenues + Plazas
+    if (nx > 19.5) {
+      const clX = Math.max(19.5, Math.min(226, nx));
+      const clZ = Math.max(-92, Math.min(112, nz));
+      return [clX, clZ];
+    }
+    // 4. Palace Rotunda & Central Solar Terrace
+    if (nz <= -3.5) {
+      return [Math.max(-13.8, Math.min(13.8, nx)), Math.max(-27.2, nz)];
+    }
+    const dist = Math.hypot(nx, nz - 11.5);
+    if (dist > 21.2 && nx < 19.5 && nx > -19.5) {
+      const s = 21.2 / dist;
+      return [nx * s, 11.5 + (nz - 11.5) * s];
+    }
+    return [nx, nz];
+  }
+
+  window.addEventListener('keydown', function(e) {
+    if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
+    keys[e.code] = true;
+    walkTarget = null;
+    if (e.code === 'KeyF') setActiveMode(activeMode === 'fly' ? 'walk' : 'fly');
+    if (e.code === 'KeyG') toggleCarrySelected();
+    if (e.code === 'KeyR' && selectedObject) selectedObject.rotation.y += Math.PI / 4;
+  });
+  window.addEventListener('keyup', function(e) { keys[e.code] = false; });
+
+  document.querySelectorAll('.pad-btn').forEach(function(btn) {
+    const k = btn.getAttribute('data-key');
+    btn.addEventListener('pointerdown', function(ev) { ev.preventDefault(); keys[k] = true; walkTarget = null; });
+    btn.addEventListener('pointerup', function() { keys[k] = false; });
+    btn.addEventListener('pointerleave', function() { keys[k] = false; });
+  });
+
+  const raycaster = new THREE.Raycaster();
+  let pointerMode = 'none', dragMoved = false, lastMX = 0, lastMY = 0;
+  function normMouse(e) {
+    return new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+  }
+
+  renderer.domElement.addEventListener('pointerdown', function(e) {
+    dragMoved = false; lastMX = e.clientX; lastMY = e.clientY;
+    raycaster.setFromCamera(normMouse(e), camera);
+    const parts = [];
+    movableObjects.forEach(function(g) { g.userData.parts.forEach(function(p) { parts.push(p); }); });
+    const hits = raycaster.intersectObjects(parts, false);
+    if (hits.length > 0 && hits[0].object.userData.hyperRoot) {
+      selectHyperObject(hits[0].object.userData.hyperRoot);
+      pointerMode = 'drag-object';
+      return;
+    }
+    pointerMode = 'orbit';
+  });
+
+  window.addEventListener('pointermove', function(e) {
+    if (pointerMode === 'none') return;
+    const dx = e.clientX - lastMX, dy = e.clientY - lastMY;
+    if (Math.hypot(dx, dy) > 4) dragMoved = true;
+    if (pointerMode === 'drag-object' && selectedObject) {
+      raycaster.setFromCamera(normMouse(e), camera);
+      const fh = raycaster.intersectObjects(floorMeshes, false);
+      if (fh.length > 0) {
+        selectedObject.position.set(fh[0].point.x, fh[0].point.y + (selectedObject.userData.yOffset || 0), fh[0].point.z);
+      }
+    } else if (pointerMode === 'orbit') {
+      camYaw -= dx * 0.0055;
+      camPitch = Math.max(-0.25, Math.min(1.25, camPitch + dy * 0.0045));
+    }
+    lastMX = e.clientX; lastMY = e.clientY;
+  });
+
+  window.addEventListener('pointerup', function(e) {
+    if (pointerMode === 'orbit' && !dragMoved && activeMode === 'walk' && e.target === renderer.domElement) {
+      raycaster.setFromCamera(normMouse(e), camera);
+      const fh = raycaster.intersectObjects(floorMeshes, false);
+      if (fh.length > 0) walkTarget = fh[0].point.clone();
+    }
+    pointerMode = 'none';
+  });
+
+  renderer.domElement.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    camDist = Math.max(4.0, Math.min(320, camDist + e.deltaY * 0.09));
+  }, { passive: false });
+
+  // Hyper-3D Dock Controls
+  function toggleCarrySelected() {
+    carryingWithAvatar = !carryingWithAvatar;
+    const btn = document.getElementById('btn-carry-toggle');
+    btn.textContent = carryingWithAvatar ? 'DROP (G)' : 'CARRY (G)';
+    btn.classList.toggle('active-mode', carryingWithAvatar);
+  }
+  document.getElementById('btn-carry-toggle').addEventListener('click', toggleCarrySelected);
+  document.getElementById('btn-lift-up').addEventListener('click', function() {
+    if (!selectedObject) return;
+    selectedObject.userData.yOffset = (selectedObject.userData.yOffset || 0) + 0.6;
+    selectedObject.position.y += 0.6;
+  });
+  document.getElementById('btn-drop-floor').addEventListener('click', function() {
+    if (!selectedObject) return;
+    carryingWithAvatar = false;
+    selectedObject.userData.yOffset = 0;
+    selectedObject.position.y = getSurfaceHeight(selectedObject.position.x, selectedObject.position.z, selectedObject.position.y);
+  });
+  document.getElementById('btn-rot-obj').addEventListener('click', function() {
+    if (selectedObject) selectedObject.rotation.y += Math.PI / 4;
+  });
+  document.getElementById('inp-bang').addEventListener('input', function(e) {
+    if (!selectedObject) return;
+    const val = parseFloat(e.target.value);
+    selectedObject.userData.bangFactor = val;
+    document.getElementById('lbl-bang-val').textContent = val.toFixed(2);
+    selectedObject.userData.parts.forEach(function(part) {
+      part.position.copy(part.userData.restPos).addScaledVector(part.userData.explodeDir, val);
+    });
+  });
+  document.getElementById('btn-apply-pbr').addEventListener('click', function() {
+    if (!selectedObject) return;
+    const preset = pbrPresets[document.getElementById('sel-pbr-mat').value] || pbrPresets.gold;
+    selectedObject.userData.parts.forEach(function(part) { part.material = preset.clone(); });
+  });
+  document.getElementById('btn-spawn-text3d').addEventListener('click', function() {
+    const txt = (document.getElementById('inp-text3d').value || 'Sky Mech').trim();
+    const sx = aurelian.position.x + 2.2, sz = aurelian.position.z + 1.8;
+    const sp = txt.toLowerCase().indexOf('tree') >= 0
+      ? createHyperOliveTree(sx, sz, aurelian.position.y, 'Spawned: ' + txt)
+      : createHyperCrateOrMech(sx, sz, aurelian.position.y, 'Spawned: ' + txt, true);
+    selectHyperObject(sp);
+  });
+
+  // District Quick-Teleport & Rooftop Sky-Elevator Buttons
+  function teleportWalk(x, y, z, yawVal) {
+    activeMode = 'walk';
+    aurelian.visible = true; ivo.visible = true; playerPet.visible = true;
+    document.getElementById('btn-fly-toggle').classList.remove('active-mode');
+
+    document.getElementById('btn-fly-toggle').textContent = 'FLY SKY-CAR (F)';
+    document.getElementById('btn-ride-train').classList.remove('active-mode');
+    document.getElementById('flight-pad').classList.remove('visible');
+    walkTarget = null;
+    aurelian.position.set(x, y, z);
+    ivo.position.set(x + 1.8, y, z + 0.6);
+    playerPet.position.set(x - 1.3, y, z + 0.6);
+    playerSkyCar.position.set(x + 4.0, y + 1.05, z - 1.8);
+    camYaw = yawVal; camDist = 9.0;
+    syncHudBadge();
+  }
+
+  document.getElementById('btn-go-palace').addEventListener('click', function() {
+    teleportWalk(0, 1.4, -12.0, 3.14);
+  });
+  document.getElementById('btn-go-city').addEventListener('click', function() {
+    quest.step1 = true;
+    teleportWalk(68, 0.0, 11.5, -1.57);
+  });
+  document.getElementById('btn-go-rooftop').addEventListener('click', function() {
+    quest.step2 = true;
+    teleportWalk(96, 84.0, 36, 0.8);
+  });
+  document.getElementById('btn-go-maglev').addEventListener('click', function() {
+    quest.step3 = true;
+    teleportWalk(128, 0.0, -40, 0.0);
+  });
+  document.getElementById('btn-go-starport').addEventListener('click', function() {
+    teleportWalk(188, 0.0, -42, 0.0);
+  });
+  document.getElementById('btn-go-bridge').addEventListener('click', function() {
+    quest.step1 = true;
+    teleportWalk(-58, 0.0, 11.5, 1.57);
+  });
+  document.getElementById('btn-zoom-miles').addEventListener('click', function() {
+    camDist = camDist > 45 ? 8.8 : 165;
+  });
+
+  // Ivo v44 & Talos #334 Actions
+  let ivoTask = null, talosTask = null, rrtArcLine = null;
+  document.getElementById('btn-ask-ivo').addEventListener('click', function() { openModal('modal-ivo'); });
+  document.getElementById('btn-ivo-fly-car').addEventListener('click', function() { closeModal('modal-ivo'); setActiveMode('fly'); });
+  document.getElementById('btn-ivo-rooftop').addEventListener('click', function() { closeModal('modal-ivo'); quest.step2 = true; teleportWalk(96, 84.0, 36, 0.8); });
+  document.getElementById('btn-ivo-fetch-tree').addEventListener('click', function() { closeModal('modal-ivo'); ivoTask = { phase: 'to-obj', obj: selectedObject || tree1 }; });
+  document.getElementById('btn-ivo-guide-island').addEventListener('click', function() { closeModal('modal-ivo'); teleportWalk(-58, 0, 11.5, 1.57); });
+  document.getElementById('btn-ivo-send').addEventListener('click', function() {
+    const q = (document.getElementById('inp-ivo-chat').value || '').trim().toLowerCase();
+    if (!q) return;
+    if (q.indexOf('fly') >= 0 || q.indexOf('car') >= 0) { closeModal('modal-ivo'); setActiveMode('fly'); }
+    else if (q.indexOf('roof') >= 0 || q.indexOf('high') >= 0) { closeModal('modal-ivo'); teleportWalk(96, 84.0, 36, 0.8); }
+    else if (q.indexOf('train') >= 0 || q.indexOf('rail') >= 0) { closeModal('modal-ivo'); setActiveMode('train'); }
+    else if (q.indexOf('city') >= 0 || q.indexOf('blvd') >= 0 || q.indexOf('street') >= 0) { closeModal('modal-ivo'); teleportWalk(68, 0, 11.5, -1.57); }
+    else {
+      document.getElementById('ivo-speech-box').textContent = '"Executed! We have 68 Fifth-Element high-rises, walkable +84m & +62m rooftops, 90 multi-tier flying cars, 6 elevated Maglev sky-trains, and your Golden Sky-Car ready whenever you press F."';
+    }
+    document.getElementById('inp-ivo-chat').value = '';
+  });
+
+  function dispatchTalos() {
+    const targetObj = selectedObject || crate1;
+    const dest = new THREE.Vector3(aurelian.position.x + 2.2, aurelian.position.y, aurelian.position.z - 1.2);
+    if (rrtArcLine) scene.remove(rrtArcLine);
+    const mid = new THREE.Vector3((targetObj.position.x + dest.x) * 0.5, Math.max(targetObj.position.y, dest.y) + 4.0, (targetObj.position.z + dest.z) * 0.5);
+    const curve = new THREE.QuadraticBezierCurve3(targetObj.position.clone().add(new THREE.Vector3(0, 0.8, 0)), mid, dest.clone().add(new THREE.Vector3(0, 0.8, 0)));
+    rrtArcLine = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.07, 8, false), new THREE.MeshBasicMaterial({ color: 0x34e0a1 }));
+    scene.add(rrtArcLine);
+    talosTask = { phase: 'arc-carry', obj: targetObj, dest: dest, progress: 0, curve: curve };
+    quest.step3 = true; syncHudBadge();
+  }
+  document.getElementById('btn-talos-carry').addEventListener('click', dispatchTalos);
+  document.getElementById('btn-dispatch-talos-3d').addEventListener('click', function() { closeModal('modal-soft334'); dispatchTalos(); });
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('[data-close]').forEach(function(b) { b.addEventListener('click', function() { closeModal(b.getAttribute('data-close')); }); });
+  function showDialogue(title, body) {
+    document.getElementById('dlg-speaker').textContent = title;
+    document.getElementById('dlg-body').textContent = body;
+    openModal('modal-dialogue');
+  }
+
+  document.getElementById('btn-open-wa26').addEventListener('click', function() { openModal('modal-wa26'); });
+  document.getElementById('btn-open-soft334').addEventListener('click', function() { openModal('modal-soft334'); solveRoboticsIK(); });
+  document.getElementById('btn-support').addEventListener('click', function() {
+    showDialogue('OFFICIAL PROVADIA CUSTOMER SUPPORT', 'Direct Citizen Support Channel: Telegram @OneJobKitsBot (Citizen Passport privacy protected · REHEARSAL $0 spend).');
+  });
+  document.getElementById('btn-rehearse-claim').addEventListener('click', function() {
+    wa26SignMat.map = makeSignTexture(true); wa26SignMat.needsUpdate = true;
+    document.getElementById('wa26-status-readout').textContent = 'REHEARSAL DEED ACTIVE ($0 spent)';
+  });
+
+  // MuJoCo 7-DOF IK Sidecar Canvas
+  const inpX = document.getElementById('inp-ik-x'), inpY = document.getElementById('inp-ik-y'), inpM = document.getElementById('inp-ik-mass'), inpFrame = document.getElementById('inp-talos-frame');
+  const ikCtx = document.getElementById('ik-canvas').getContext('2d');
+  function solveRoboticsIK() {
+    const tx = parseFloat(inpX.value), ty = parseFloat(inpY.value), mass = parseFloat(inpM.value), f240 = parseInt(inpFrame.value, 10) || 0;
+    const exp = (f240 / 240) * 40;
+    document.getElementById('lbl-ik-x').textContent = tx.toFixed(2) + ' m';
+    document.getElementById('lbl-ik-y').textContent = ty.toFixed(2) + ' m';
+    document.getElementById('lbl-ik-mass').textContent = mass.toFixed(1) + ' kg';
+    document.getElementById('lbl-talos-frame').textContent = 'Frame ' + f240 + ' / 240';
+    const L1 = 1.15, L2 = 1.05, r = Math.min(L1 + L2 - 0.02, Math.hypot(tx, ty));
+    const q2 = -Math.acos(Math.max(-1, Math.min(1, (r * r - L1 * L1 - L2 * L2) / (2 * L1 * L2))));
+    const q1 = Math.atan2(ty, tx) - Math.atan2(L2 * Math.sin(q2), L1 + L2 * Math.cos(q2));
+    const j1x = L1 * Math.cos(q1), j1y = L1 * Math.sin(q1), eex = j1x + L2 * Math.cos(q1 + q2), eey = j1y + L2 * Math.sin(q1 + q2);
+    ikCtx.clearRect(0, 0, 420, 235);
+    const cx = 130, cy = 190, sc = 88;
+    ikCtx.strokeStyle = '#d9b45a'; ikCtx.lineWidth = 6;
+    ikCtx.beginPath(); ikCtx.moveTo(cx, cy - 70); ikCtx.lineTo(cx + j1x * sc + exp * 0.5, cy - j1y * sc); ikCtx.stroke();
+    ikCtx.strokeStyle = '#57e2ff';
+    ikCtx.beginPath(); ikCtx.moveTo(cx + j1x * sc + exp * 0.5, cy - j1y * sc); ikCtx.lineTo(cx + eex * sc + exp, cy - eey * sc); ikCtx.stroke();
+    document.getElementById('ik-telemetry').innerHTML = 'J2: ' + (q1 * 180 / Math.PI).toFixed(1) + '° | J3: ' + (q2 * 180 / Math.PI).toFixed(1) + '°<br>Payload: ' + mass.toFixed(1) + ' kg · PGS 1000 Hz · SimReady PASS';
+  }
+  [inpX, inpY, inpM, inpFrame].forEach(function(el) { el.addEventListener('input', solveRoboticsIK); });
+
+  function animateStride(rig, moving, t) {
+    const u = rig.userData;
+    if (moving) {
+      const s = Math.sin(t * 9.5) * 0.55;
+      u.legL.rotation.x = s; u.legR.rotation.x = -s;
+      u.armL.rotation.x = -s * 0.7; u.armR.rotation.x = s * 0.7;
+    } else {
+      u.legL.rotation.x *= 0.85; u.legR.rotation.x *= 0.85;
+    }
+  }
+  function animatePet(pet, moving, t) {
+    const u = pet.userData;
+    u.tail.rotation.z = Math.sin(t * 10) * 0.35;
+    const s = moving ? Math.sin(t * 14) * 0.45 : 0;
+    u.legs[0].rotation.x = s; u.legs[1].rotation.x = -s;
+    u.legs[2].rotation.x = -s; u.legs[3].rotation.x = s;
+  }
+
+  const clock = new THREE.Clock();
+  const zoneBanner = document.getElementById('zone-banner');
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, clock.getDelta());
+    const t = clock.getElapsedTime();
+
+    waterfallTex.offset.y -= dt * 0.7;
+    if (centerAstrolabe && centerAstrolabe.userData.parts.length >= 4) {
+      centerAstrolabe.userData.parts[1].rotation.y = t * 0.7;
+      centerAstrolabe.userData.parts[2].rotation.x = t * 0.9;
+    }
+
+    // Cloud drift
+    for (let i = 0; i < clouds.length; i++) {
+      clouds[i].position.x += clouds[i].userData.speed * dt;
+      if (clouds[i].position.x > 420) clouds[i].position.x = -320;
+    }
+
+    // 90 Multi-Tier Flying Cars
+    for (let i = 0; i < trafficCars.length; i++) {
+      const car = trafficCars[i];
+      const u = car.userData;
+      u.angle += u.speed * dt;
+      const nx = u.cx + Math.cos(u.angle) * u.rx;
+      const nz = u.cz + Math.sin(u.angle) * u.rz;
+      const ny = u.y + Math.sin(t * 1.6 + u.phase) * 1.1;
+      car.position.set(nx, ny, nz);
+      const la = u.angle + (u.speed > 0 ? 0.06 : -0.06);
+      car.lookAt(u.cx + Math.cos(la) * u.rx, ny, u.cz + Math.sin(la) * u.rz);
+      car.rotation.z = u.speed > 0 ? -0.15 : 0.15;
+    }
+
+    // 6 Articulated 4-Car Maglev Sky-Trains
+    for (let i = 0; i < maglevTrains.length; i++) {
+      const tr = maglevTrains[i];
+      tr.u = (tr.u + tr.speed * dt) % 1;
+      for (let c = 0; c < tr.cars.length; c++) {
+        const cu = (tr.u - c * 0.015 + 1) % 1;
+        const ncu = (cu + 0.008) % 1;
+        const pt = tr.curve.getPointAt(cu);
+        const npt = tr.curve.getPointAt(ncu);
+        tr.cars[c].position.set(pt.x, pt.y + 2.2, pt.z);
+        tr.cars[c].lookAt(npt.x, npt.y + 2.2, npt.z);
+      }
+    }
+
+    // Aerospace Orbital Shuttle live vertical launch & docking cycle
+    const shCycle = (Math.sin(t * 0.28) + 1) * 0.5;
+    orbitalShuttle.position.y = 8.5 + Math.pow(shCycle, 2.2) * 135;
+    orbitalShuttle.rotation.y = t * 0.25;
+
+    // Boulevard Walking Citizens, RRT* Patrol Bots & Pets
+    for (let i = 0; i < streetStrollers.length; i++) {
+      const st = streetStrollers[i];
+      st.z += st.dir * st.speed * dt;
+      if (st.z > 98) st.dir = -1;
+      if (st.z < -78) st.dir = 1;
+      st.npc.position.set(st.x, 0, st.z);
+      st.npc.rotation.y = st.dir > 0 ? 0 : Math.PI;
+      animateStride(st.npc, true, t + i);
+      if (st.pet) {
+        st.pet.position.set(st.x + 0.85, 0, st.z - st.dir * 0.9);
+        st.pet.rotation.y = st.npc.rotation.y;
+        animatePet(st.pet, true, t + i);
+      }
+    }
+
+    // --- PLAYER ACTIVE MODE UPDATE ---
+    if (activeMode === 'walk') {
+      let mx = 0, mz = 0;
+      const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw);
+      const rx = Math.cos(camYaw), rz = -Math.sin(camYaw);
+      if (keys['KeyW'] || keys['ArrowUp']) { mx += fx; mz += fz; }
+      if (keys['KeyS'] || keys['ArrowDown']) { mx -= fx; mz -= fz; }
+      if (keys['KeyA'] || keys['ArrowLeft']) { mx -= rx; mz -= rz; }
+      if (keys['KeyD'] || keys['ArrowRight']) { mx += rx; mz += rz; }
+
+      let moving = false;
+      const spd = (keys['ShiftLeft'] || keys['ShiftRight']) ? 13.5 : 7.4;
+      if (Math.hypot(mx, mz) > 0.01) {
+        const l = Math.hypot(mx, mz); mx /= l; mz /= l;
+        const cl = clampCityWalk(aurelian.position.x + mx * spd * dt, aurelian.position.z + mz * spd * dt, aurelian.position.y);
+        aurelian.position.x = cl[0]; aurelian.position.z = cl[1];
+        aurelian.rotation.y = Math.atan2(mx, mz);
+        moving = true;
+      } else if (walkTarget) {
+        const dx = walkTarget.x - aurelian.position.x, dz = walkTarget.z - aurelian.position.z, d = Math.hypot(dx, dz);
+        if (d > 0.35) {
+          const step = Math.min(d, 8.2 * dt);
+          const cl = clampCityWalk(aurelian.position.x + (dx / d) * step, aurelian.position.z + (dz / d) * step, aurelian.position.y);
+          aurelian.position.x = cl[0]; aurelian.position.z = cl[1];
+          aurelian.rotation.y = Math.atan2(dx, dz);
+          moving = true;
+        } else { walkTarget = null; }
+      }
+      aurelian.position.y = getSurfaceHeight(aurelian.position.x, aurelian.position.z, aurelian.position.y);
+
+      // Instant Glass Sky-Elevator at (82, 23) -> lifts straight to +84m Apex Penthouse Rooftop!
+      if (aurelian.position.y < 5 && Math.hypot(aurelian.position.x - 82, aurelian.position.z - 23) < 2.3) {
+        quest.step2 = true;
+        teleportWalk(96, 84.0, 36, 0.8);
+      }
+      if (aurelian.position.x > 38 || aurelian.position.x < -24) quest.step1 = true;
+
+      if (carryingWithAvatar && selectedObject) {
+        selectedObject.position.set(
+          aurelian.position.x + Math.sin(aurelian.rotation.y) * 1.9,
+          aurelian.position.y + 0.35,
+          aurelian.position.z + Math.cos(aurelian.rotation.y) * 1.9
+        );
+      }
+
+      // Ivo v44 & Cyber-Hound Pet follow Aurelian
+      let ivoMoving = false;
+      if (ivoTask) {
+        const tp = ivoTask.phase === 'to-obj' ? ivoTask.obj.position : new THREE.Vector3(aurelian.position.x + 1.8, aurelian.position.y, aurelian.position.z + 1.2);
+        const dx = tp.x - ivo.position.x, dz = tp.z - ivo.position.z, d = Math.hypot(dx, dz);
+        if (d > 0.7) {
+          ivo.position.x += (dx / d) * 7.5 * dt; ivo.position.z += (dz / d) * 7.5 * dt;
+          ivo.position.y = aurelian.position.y; ivo.rotation.y = Math.atan2(dx, dz);
+          ivoMoving = true;
+          if (ivoTask.phase === 'bring-back') ivoTask.obj.position.set(ivo.position.x, ivo.position.y + 0.4, ivo.position.z);
+        } else if (ivoTask.phase === 'to-obj') { ivoTask.phase = 'bring-back'; }
+        else { ivoTask = null; }
+      } else {
+        const tx = aurelian.position.x + Math.cos(aurelian.rotation.y) * 1.85;
+        const tz = aurelian.position.z - Math.sin(aurelian.rotation.y) * 1.85;
+        if (Math.hypot(tx - ivo.position.x, tz - ivo.position.z) > 0.35) {
+          ivo.position.x += (tx - ivo.position.x) * Math.min(1, dt * 4.5);
+          ivo.position.z += (tz - ivo.position.z) * Math.min(1, dt * 4.5);
+          ivo.rotation.y = aurelian.rotation.y; ivoMoving = true;
+        }
+        ivo.position.y = aurelian.position.y;
+      }
+
+      const px = aurelian.position.x - Math.cos(aurelian.rotation.y) * 1.35;
+      const pz = aurelian.position.z + Math.sin(aurelian.rotation.y) * 1.35;
+      playerPet.position.x += (px - playerPet.position.x) * Math.min(1, dt * 5.2);
+      playerPet.position.z += (pz - playerPet.position.z) * Math.min(1, dt * 5.2);
+      playerPet.position.y = aurelian.position.y;
+      playerPet.rotation.y = aurelian.rotation.y;
+
+      animateStride(aurelian, moving, t);
+      animateStride(ivo, ivoMoving, t + 0.4);
+      animatePet(playerPet, moving, t);
+
+      if (aurelian.position.y > 50) {
+        zoneBanner.textContent = 'ON +84m HIGH-RISE PENTHOUSE ROOFTOP · OVERLOOKING 5 FLYING-CAR HIGHWAYS & MAGLEV RAILS · PRESS [F] TO FLY';
+      } else if (aurelian.position.x > 36) {
+        zoneBanner.textContent = 'FIFTH-ELEMENT GRAND BOULEVARD · FULL-SCALE HIGH-RISES, ROADS, CITIZENS & PETS · STEP ON CYAN BEAM FOR ROOFTOP';
+      } else if (aurelian.position.x < -20) {
+        zoneBanner.textContent = '24K-GOLD SUSPENSION SKY-BRIDGE & WATERFALL TEMPLE SKY-ISLANDS · PRESS [F] ANYTIME TO FLY';
+      } else {
+        zoneBanner.textContent = 'AURELIAN PALACE & SOLAR TERRACE · WALK EAST TO FIFTH-ELEMENT BOULEVARD OR PRESS [F] TO FLY SKY-CAR';
+      }
+
+      const fy = aurelian.position.y + 1.55;
+      camera.position.lerp(new THREE.Vector3(
+        aurelian.position.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist,
+        Math.max(aurelian.position.y + 0.9, fy + Math.sin(camPitch) * camDist),
+        aurelian.position.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist
+      ), 0.16);
+      camera.lookAt(aurelian.position.x, fy, aurelian.position.z);
+
+    } else if (activeMode === 'fly') {
+      const boost = (keys['ShiftLeft'] || keys['ShiftRight']) ? 2.1 : 1.0;
+      const thrust = ((keys['KeyW'] || keys['ArrowUp']) ? 1 : 0) - ((keys['KeyS'] || keys['ArrowDown']) ? 1 : 0);
+      const turn = ((keys['KeyA'] || keys['ArrowLeft']) ? 1 : 0) - ((keys['KeyD'] || keys['ArrowRight']) ? 1 : 0);
+      const climb = ((keys['Space'] || keys['KeyE']) ? 1 : 0) - ((keys['KeyC'] || keys['KeyQ']) ? 1 : 0);
+
+      camYaw += turn * dt * 1.55;
+      flySpeed += (thrust * 46 * boost - flySpeed) * dt * 3.4;
+
+      playerSkyCar.position.x -= Math.sin(camYaw) * flySpeed * dt;
+      playerSkyCar.position.z -= Math.cos(camYaw) * flySpeed * dt;
+      playerSkyCar.position.y = Math.max(-45, Math.min(210, playerSkyCar.position.y + climb * 30 * dt));
+
+      playerSkyCar.rotation.y = camYaw + Math.PI;
+      playerSkyCar.rotation.z = turn * 0.28;
+      playerSkyCar.rotation.x = -climb * 0.16;
+
+      zoneBanner.textContent = 'PILOTING GOLDEN FIFTH-ELEMENT SKY-CAR · W/S THRUST · A/D STEER · SPACE/C ALTITUDE · SHIFT BOOST · [F] LAND ON ROOFTOP/STREET';
+
+      camera.position.lerp(new THREE.Vector3(
+        playerSkyCar.position.x + Math.sin(camYaw) * 14.5,
+        playerSkyCar.position.y + 4.8 + Math.sin(camPitch) * 6.0,
+        playerSkyCar.position.z + Math.cos(camYaw) * 14.5
+      ), 0.14);
+      camera.lookAt(
+        playerSkyCar.position.x - Math.sin(camYaw) * 16,
+        playerSkyCar.position.y + 1.0,
+        playerSkyCar.position.z - Math.cos(camYaw) * 16
+      );
+
+    } else if (activeMode === 'train') {
+      const leadCar = maglevTrains[0].cars[0];
+      const tr = maglevTrains[0];
+      const ahead = tr.curve.getPointAt((tr.u + 0.03) % 1);
+      camera.position.set(leadCar.position.x, leadCar.position.y + 3.0, leadCar.position.z);
+      camera.lookAt(ahead.x, ahead.y + 2.4, ahead.z);
+      zoneBanner.textContent = 'ABOARD ELEVATED MAGLEV SKY-TRAIN EXPRESS · WEAVING THROUGH HIGH-RISES & WATERFALL ARCHES · CLICK [RIDE SKY-TRAIN] OR [F] TO EXIT';
+    }
+
+    // Talos RRT* arc carry
+    if (talosTask && talosTask.phase === 'arc-carry') {
+      talosTask.progress = Math.min(1, talosTask.progress + dt * 0.65);
+      const pt = talosTask.curve.getPoint(talosTask.progress);
+      talosTask.obj.position.set(pt.x, pt.y - 0.35, pt.z);
+      if (talosTask.progress >= 1) {
+        talosTask.obj.position.set(talosTask.dest.x, talosTask.dest.y, talosTask.dest.z);
+        talosTask = null;
+      }
+    }
+
+    if (selectedObject) {
+      selectionGizmo.visible = true;
+      selectionGizmo.position.copy(selectedObject.position);
+    }
+
+    const distToDoor = Math.hypot(aurelian.position.x, aurelian.position.z + 3.9);
+    doorsOpenFactor += (((distToDoor < 8.0 || aurelian.position.z < -3.5) ? 1.0 : 0.3) - doorsOpenFactor) * 0.08;
+    leftDoorPivot.rotation.y = -doorsOpenFactor * 1.65;
+    rightDoorPivot.rotation.y = doorsOpenFactor * 1.65;
+
+    syncHudBadge();
+    renderer.render(scene, camera);
+
+    charRoster.forEach(function(item) {
+      if (!item.mesh.visible) { item.el.style.display = 'none'; return; }
+      const p = new THREE.Vector3(item.mesh.position.x, item.mesh.position.y + 2.25, item.mesh.position.z);
+      p.project(camera);
+      if (p.z > 1 || camDist > 135) {
+        item.el.style.display = 'none';
+      } else {
+        item.el.style.display = 'block';
+        item.el.style.left = ((p.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+        item.el.style.top = ((-p.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+      }
+    });
+  }
+
+  window.addEventListener('resize', function() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  solveRoboticsIK();
+  animate();
+})();
 </script>
 </body>
 </html>
