@@ -1,413 +1,1899 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:," />
-  <title>PROVADIA v75.0 — World 01 Aurelian Fifth-Element Hyper-City &amp; Floating Waterfall Sky-Islands</title>
-  <style>
-    :root {
-      --obsidian: #050505;
-      --panel: rgba(9, 11, 16, 0.92);
-      --gold: #d4af37;
-      --gold-bright: #f6dc84;
-      --cyan: #38bdf8;
-      --emerald: #00e5a0;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: radial-gradient(circle at 50% 0%, #141108 0%, var(--obsidian) 56%);
-      color: #f4f7ff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      min-height: 100vh;
-    }
-    header {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-      padding: 18px 28px; border-bottom: 1px solid rgba(212, 175, 55, 0.45);
-      background: linear-gradient(180deg, rgba(18, 14, 7, 0.95), rgba(5, 5, 7, 0.96));
-    }
-    .brand { font-family: Georgia, serif; font-size: 19px; color: var(--gold-bright); letter-spacing: 0.08em; }
-    .sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #a5d8ff; margin-top: 5px; }
-    .btn {
-      cursor: pointer; text-decoration: none; display: inline-block; padding: 8px 13px; font-size: 12px; font-weight: 600;
-      color: var(--gold-bright); background: rgba(15, 17, 24, 0.94); border: 1px solid rgba(212, 175, 55, 0.48);
-      border-radius: 8px; transition: background 0.15s, border-color 0.15s;
-    }
-    .btn:hover, .btn.active-stage { background: rgba(212, 175, 55, 0.22); border-color: var(--gold-bright); }
-    .btn.emerald { border-color: rgba(0, 229, 160, 0.5); color: var(--emerald); }
-    .btn.cyan { border-color: rgba(56, 189, 248, 0.5); color: var(--cyan); }
-    main { max-width: 1480px; margin: 0 auto; padding: 22px 26px 56px; display: grid; grid-template-columns: 1.38fr 1fr; gap: 22px; }
-    @media (max-width: 1080px) { main { grid-template-columns: 1fr; } }
-    .panel { background: var(--panel); border: 1px solid rgba(212, 175, 55, 0.38); border-radius: 14px; padding: 18px; box-shadow: 0 0 28px rgba(212, 175, 55, 0.07); }
-    .full-span { grid-column: 1 / -1; }
-    h2 { font-family: Georgia, serif; font-size: 16px; color: var(--gold-bright); margin-bottom: 10px; letter-spacing: 0.03em; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROVADIA v75.0 — Aurelian Fifth-Element Hyper-City &amp; Floating Sky-Islands (Walk, Rooftops &amp; Fly Sky-Car)</title>
+<style>
+  :root {
+    --obsidian: rgba(8, 10, 16, 0.88);
+    --obsidian-solid: #050505;
+    --gold: #d9b45a;
+    --gold-bright: #f6dc92;
+    --gold-border: rgba(217, 180, 90, 0.58);
+    --ivory: #f5f1e6;
+    --muted: #b7c0cf;
+    --cyan: #57e2ff;
+    --emerald: #34e0a1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #050505; color: var(--ivory);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    user-select: none;
+  }
+  #webgl-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; }
+  #nameplate-layer { position: fixed; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
 
-    /* v75 sky-dome stage (vendored three.js + Plate 18 / 19 equirect worlds) */
-    #dome-stage {
-      position: relative; border-radius: 12px; overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, 0.5); background: #050505;
-      height: 74vh; min-height: 520px;
-    }
-    #dome-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
-    #dome-canvas:active { cursor: grabbing; }
-    .dome-pill {
-      position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 20;
-      padding: 7px 18px; border-radius: 999px; white-space: nowrap; max-width: 96%;
-      overflow: hidden; text-overflow: ellipsis;
-      background: linear-gradient(180deg, rgba(10,13,20,0.93), rgba(5,7,11,0.9));
-      border: 1.5px solid rgba(217, 180, 90, 0.58);
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; color: var(--gold-bright); text-align: center;
-    }
-    .dome-zone {
-      position: absolute; top: 46px; left: 50%; transform: translateX(-50%); z-index: 18;
-      padding: 5px 15px; border-radius: 999px; white-space: nowrap; max-width: 94%;
-      overflow: hidden; text-overflow: ellipsis;
-      background: rgba(5, 8, 14, 0.86); border: 1px solid rgba(87, 226, 255, 0.48);
-      font-size: 10.5px; color: #57e2ff; letter-spacing: 0.05em; text-align: center;
-    }
-    .dome-card {
-      position: absolute; top: 82px; z-index: 20; width: 330px; max-width: 42vw;
-      background: rgba(8, 10, 16, 0.88); backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(217, 180, 90, 0.58); border-radius: 10px;
-      padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.65);
-    }
-    .dome-card.left { left: 12px; }
-    .dome-card.right { right: 12px; }
-    @media (max-width: 900px) { .dome-card.right { display: none; } .dome-card.left { max-width: 78vw; } }
-    .dome-card .t { font-size: 11px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.06em; display: flex; justify-content: space-between; }
-    .dome-card .s { font-size: 9.8px; color: #b7c0cf; margin-top: 3px; line-height: 1.35; }
-    .dome-card .step { font-size: 10px; padding: 2.5px 0; color: #d8dee9; }
-    .dome-card .step b { color: var(--gold-bright); }
-    .dome-controls {
-      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 21;
-      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
-    }
-    .dome-caption {
-      position: absolute; bottom: 12px; left: 14px; z-index: 19;
-      font-family: ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.05em;
-      color: #f6dc84; background: rgba(5,5,5,0.72); border: 1px solid rgba(212,175,55,0.5);
-      padding: 5px 10px; border-radius: 7px;
-    }
+  #hud-top-center {
+    position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+    z-index: 20; padding: 7px 18px; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(10,13,20,0.93), rgba(5,7,11,0.9));
+    border: 1.5px solid var(--gold-border);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6), inset 0 0 14px rgba(217,180,90,0.18);
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em;
+    color: var(--gold-bright); text-align: center; white-space: nowrap; max-width: 96vw; overflow: hidden; text-overflow: ellipsis;
+  }
+  #hud-top-center .dots { display: inline-flex; gap: 5px; margin-left: 8px; vertical-align: middle; }
+  #hud-top-center .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
 
-    #surfer-canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #050505; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.28); display: block; }
-    .hud-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-family: ui-monospace, monospace; font-size: 11px; color: var(--emerald); }
-    #frame-scrubber { width: 100%; margin-top: 9px; accent-color: var(--gold); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .price-card { padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.36); background: rgba(212, 175, 55, 0.06); font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.45; }
-    .price-card.bundle { border-color: rgba(0, 229, 160, 0.42); background: rgba(0, 229, 160, 0.06); }
-    .readout-box { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.32); font-family: ui-monospace, monospace; font-size: 11px; color: #c5e8ff; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto; }
-    .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0; }
-    .field-lbl { display: flex; flex-direction: column; gap: 4px; font-family: ui-monospace, monospace; font-size: 11px; color: var(--gold-bright); }
-    .field-lbl input, .explorer-bar input, .explorer-bar select { padding: 8px 10px; border-radius: 7px; border: 1px solid rgba(212, 175, 55, 0.4); background: #07090e; color: #f8fafc; font-family: ui-monospace, monospace; font-size: 12px; }
-    .explorer-bar { display: grid; grid-template-columns: 240px 1fr auto auto; gap: 8px; align-items: center; margin-bottom: 12px; }
-    @media (max-width: 900px) { .explorer-bar { grid-template-columns: 1fr; } }
-    .parts-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
-    @media (max-width: 960px) { .parts-grid { grid-template-columns: repeat(2, 1fr); } }
-    .part-card { background: rgba(11, 13, 19, 0.94); border: 1px solid rgba(212, 175, 55, 0.30); border-radius: 10px; padding: 12px; font-size: 11px; line-height: 1.45; color: #dbe4f3; }
-    .part-card strong { display: block; color: var(--gold-bright); margin-bottom: 4px; font-family: ui-monospace, monospace; }
-    .plates-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .plate-card { border: 1px solid rgba(212, 175, 55, 0.36); border-radius: 10px; overflow: hidden; background: rgba(11, 13, 19, 0.94); }
-    .plate-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
-    .plate-card .cap { padding: 10px 12px; font-size: 11px; line-height: 1.5; color: #dbe4f3; }
-    .plate-card .cap strong { display: block; color: var(--gold-bright); font-family: ui-monospace, monospace; margin-bottom: 3px; }
-    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 11px; }
-    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-    th { color: var(--gold-bright); }
-    footer { text-align: center; padding: 18px; font-size: 11px; color: var(--muted); border-top: 1px solid rgba(212, 175, 55, 0.26); font-family: ui-monospace, monospace; }
-  </style>
+  #zone-banner {
+    position: fixed; top: 44px; left: 50%; transform: translateX(-50%);
+    z-index: 18; padding: 5px 15px; border-radius: 999px;
+    background: rgba(5, 8, 14, 0.86); border: 1px solid rgba(87, 226, 255, 0.48);
+    font-size: 10.5px; color: var(--cyan); letter-spacing: 0.05em; text-align: center;
+    max-width: 94vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  #hud-quest-card {
+    position: fixed; top: 76px; left: 12px; width: 318px; z-index: 20;
+    background: var(--obsidian); backdrop-filter: blur(10px);
+    border: 1.5px solid var(--gold-border); border-radius: 10px;
+    padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+  }
+  #hud-economy-card {
+    position: fixed; top: 76px; right: 12px; width: 334px; z-index: 20;
+    background: var(--obsidian); backdrop-filter: blur(10px);
+    border: 1.5px solid var(--gold-border); border-radius: 10px;
+    padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+  }
+  .hud-card-title {
+    font-size: 11px; font-weight: 800; color: var(--gold-bright);
+    letter-spacing: 0.06em; display: flex; justify-content: space-between; align-items: center;
+  }
+  .hud-card-sub { font-size: 9.8px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+  .quest-progress-track {
+    width: 100%; height: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 99px; overflow: hidden; margin: 7px 0 6px;
+  }
+  .quest-progress-fill {
+    height: 100%; width: 20%;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+    transition: width 0.35s ease;
+  }
+  .quest-step { font-size: 10px; padding: 2.5px 0; color: #d8dee9; display: flex; gap: 5px; }
+  .quest-step.done { color: var(--emerald); }
+  .quest-step.active { color: var(--gold-bright); font-weight: 600; }
+
+  .hud-mini-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+  .gold-btn {
+    cursor: pointer; padding: 5px 9px; border-radius: 6px;
+    border: 1px solid var(--gold-border);
+    background: linear-gradient(135deg, rgba(217,180,90,0.24), rgba(20,17,10,0.92));
+    color: var(--gold-bright); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.04em; transition: all 0.15s ease;
+  }
+  .gold-btn:hover { background: linear-gradient(135deg, #e5c168, #b58932); color: #050505; }
+  .gold-btn.emerald { border-color: rgba(52,224,161,0.6); color: var(--emerald); background: rgba(11, 38, 28, 0.9); }
+  .gold-btn.cyan { border-color: rgba(87,226,255,0.65); color: var(--cyan); background: rgba(9, 28, 40, 0.92); }
+  .gold-btn.active-mode { background: var(--cyan); color: #050505; border-color: #ffffff; box-shadow: 0 0 12px rgba(87,226,255,0.6); }
+
+  #hyper3d-dock {
+    position: fixed; bottom: 62px; right: 12px; width: 344px; z-index: 22;
+    background: linear-gradient(180deg, rgba(8,12,20,0.94), rgba(5,6,10,0.95));
+    border: 1.5px solid rgba(87, 226, 255, 0.55); border-radius: 11px;
+    padding: 9px 11px; box-shadow: 0 12px 34px rgba(0,0,0,0.78);
+  }
+  .dock-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; margin-top: 5px; }
+  .dock-input, .dock-select {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(217,180,90,0.4);
+    color: var(--ivory); border-radius: 5px; padding: 4px 6px; font-size: 10px;
+  }
+  .dock-slider { width: 100%; accent-color: #57e2ff; height: 13px; }
+
+  .char-tag {
+    position: absolute; transform: translate(-50%, -100%);
+    background: rgba(7, 9, 14, 0.9);
+    border: 1.2px solid rgba(217, 180, 90, 0.72);
+    border-radius: 6px; padding: 3px 8px; text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.7);
+    pointer-events: auto; cursor: pointer; white-space: nowrap;
+  }
+  .char-tag .slot { font-size: 7.5px; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .char-tag .name { font-size: 10px; font-weight: 800; color: #ffffff; letter-spacing: 0.05em; }
+  .char-tag .role { font-size: 7.5px; color: var(--cyan); letter-spacing: 0.06em; }
+
+  #touch-pad {
+    position: fixed; bottom: 68px; left: 12px; z-index: 20;
+    display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 35px);
+    gap: 4px;
+  }
+  #flight-pad {
+    position: fixed; bottom: 148px; left: 12px; z-index: 20;
+    display: none; gap: 4px;
+  }
+  #flight-pad.visible { display: flex; }
+  .pad-btn {
+    border-radius: 7px; border: 1px solid var(--gold-border);
+    background: rgba(8, 10, 16, 0.86); color: var(--gold-bright);
+    font-weight: 800; font-size: 12px; cursor: pointer; padding: 6px 8px;
+  }
+  .pad-btn:active { background: var(--gold); color: #050505; }
+
+  #hud-bottom-bar {
+    position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
+    z-index: 20; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    justify-content: center; padding: 6px 12px; border-radius: 12px;
+    background: linear-gradient(180deg, rgba(10,12,18,0.95), rgba(5,5,8,0.95));
+    border: 1.5px solid var(--gold-border);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.75); width: max-content; max-width: 98vw;
+  }
+  .bottom-meta { font-size: 10px; font-weight: 600; letter-spacing: 0.03em; color: var(--ivory); }
+  .bottom-meta .cyan { color: var(--cyan); }
+  .bottom-meta .gold { color: var(--gold-bright); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 40;
+    background: rgba(3, 5, 9, 0.78); backdrop-filter: blur(7px);
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-panel {
+    width: min(960px, 96vw); max-height: 90vh; overflow-y: auto;
+    background: linear-gradient(180deg, #0d111a 0%, #06080d 100%);
+    border: 1.5px solid var(--gold); border-radius: 14px;
+    padding: 18px 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.88);
+  }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 1px solid rgba(217,180,90,0.28); padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .close-x {
+    cursor: pointer; background: rgba(255,255,255,0.08); border: 1px solid var(--gold-border);
+    color: var(--ivory); border-radius: 6px; padding: 4px 10px; font-weight: 700;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 230px 1fr 260px; gap: 12px; }
+  @media (max-width: 900px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    #hud-quest-card { display: none; }
+    #hud-economy-card { top: 74px; right: 8px; width: 255px; }
+    #hyper3d-dock { width: 265px; bottom: 72px; right: 8px; }
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(217,180,90,0.25);
+    border-radius: 8px; padding: 10px 12px; font-size: 11px; line-height: 1.48;
+  }
+  .pillar-item {
+    padding: 4px 7px; border-radius: 6px; margin-bottom: 4px;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(87,226,255,0.22);
+    font-size: 9.8px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .pillar-item b { color: var(--gold-bright); }
+  .pillar-item span { color: var(--emerald); font-family: monospace; font-size: 9.5px; }
+  .slider-row { margin: 6px 0; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-bottom: 2px; }
+  .slider-row input[type=range] { width: 100%; accent-color: #d9b45a; }
+  #ik-canvas {
+    width: 100%; height: 235px; background: #05070c;
+    border: 1px solid rgba(87,226,255,0.38); border-radius: 8px; display: block;
+  }
+  .rehearsal-pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 9.5px; font-weight: 800; background: rgba(52,224,161,0.14);
+    border: 1px solid var(--emerald); color: var(--emerald);
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div>
-      <div class="brand">WORLD 01 · AURELIAN FIFTH-ELEMENT HYPER-CITY &amp; FLOATING WATERFALL SKY-ISLANDS — v75.0.0</div>
-      <div class="sub">
-        Release: PROVADIA_v75_0_WORLD_01_AURELIAN_FIFTH_ELEMENT_HYPERCITY_2026-12-22 ·
-        Engine: Lane 18 <code>v72_organism/lanes/lane18_hyper_3d4d_400</code> + house showroom engine + vendored <code>three/build/three.module.js</code> ·
-        World imagery: Plates 18 / 19 / 20 · Citizen Passport ·
-        <span id="active-skin-label">SKIN #292 · 79_THE_NEW_ENTRY_COIN_SEPARATION.mp4 (6.7 MB)</span>
+
+<div id="webgl-stage"></div>
+<div id="nameplate-layer"></div>
+
+<div id="hud-top-center">
+  PROVADIA v75.0 · AURELIAN FIFTH-ELEMENT HYPER-CITY · ARCH #222 · AUTO/RAIL #226 · AERO #231 · ROBOTICS #334 · HYPER-3D #266-#269
+  <span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+</div>
+
+<div id="zone-banner">FIFTH-ELEMENT HYPER-CITY LIVE · WALK STREETS &amp; BRIDGES, LAND ON HIGH-RISE ROOFTOPS, OR PRESS [F] TO FLY YOUR SKY-CAR</div>
+
+<div id="hud-quest-card">
+  <div class="hud-card-title">
+    <span>FIFTH-ELEMENT HYPER-CITY</span>
+    <span style="color:var(--cyan);font-size:10px;" id="quest-xp-badge">ALT: 0m · WALK</span>
+  </div>
+  <div class="hud-card-sub">5 Connected Districts · 68 High-Rises · 90 Flying Cars · 6 Maglev Sky-Trains · Pets &amp; Citizens</div>
+  <div class="quest-progress-track"><div class="quest-progress-fill" id="quest-bar"></div></div>
+  <div class="quest-step active" id="q-step-1"><span>1.</span><span>Walk East onto <b>Fifth-Element Grand Boulevard</b> (roads, towers, citizens &amp; pets) or West across the <b>Golden Sky-Bridge</b>.</span></div>
+  <div class="quest-step" id="q-step-2"><span>2.</span><span>Press <b>[F] / FLY SKY-CAR</b> to soar between skyscrapers &amp; land on the <b>+84m High-Rise Penthouse Rooftop</b>.</span></div>
+  <div class="quest-step" id="q-step-3"><span>3.</span><span>Ride the <b>Elevated Maglev Bullet Train</b> or command <b>#334 Bronze Talos</b> &amp; <b>Ivo v44</b>.</span></div>
+</div>
+
+<div id="hud-economy-card">
+  <div class="hud-card-title">
+    <span>CITY FLIGHT &amp; ENGINEERING STACK</span>
+    <span class="rehearsal-pill">REHEARSAL · $0</span>
+  </div>
+  <div class="hud-card-sub" style="color:var(--gold-bright);font-weight:700;margin-top:3px;">FREE CITIZEN BIRTHRIGHT: AVATAR AURELIAN + AI CYBORG IVO v44 + CYBER-HOUND PET + FLYING SKY-CAR</div>
+  <div class="hud-mini-actions">
+
+    <button class="gold-btn cyan" id="btn-fly-toggle">FLY SKY-CAR (F)</button>
+
+    <button class="gold-btn emerald" id="btn-ride-train">RIDE SKY-TRAIN</button>
+
+    <button class="gold-btn" id="btn-ask-ivo">AI CYBORG IVO v44</button>
+    <button class="gold-btn" id="btn-open-soft334">⚙ #334 ROBOTICS</button>
+
+    <button class="gold-btn emerald" id="btn-open-wa26">WA26 DEED</button>
+
+    <button class="gold-btn cyan" id="btn-city-spec">5TH ELEMENT STACK</button>
+  </div>
+</div>
+
+<div id="hyper3d-dock">
+  <div class="hud-card-title">
+    <span style="color:var(--cyan);">SUITE-HYPER-3D4D-400 (#266-#269)</span>
+    <span style="font-size:9px;color:var(--emerald);">CLICK ANY 3D OBJECT</span>
+  </div>
+  <div class="hud-card-sub" id="sel-obj-label" style="color:#fff;font-weight:700;margin-top:2px;">Selected: Mediterranean Olive Tree #1 (5 Parts)</div>
+  <div class="dock-row">
+    <button class="gold-btn cyan" id="btn-carry-toggle">CARRY (G)</button>
+    <button class="gold-btn" id="btn-lift-up">LIFT +Y</button>
+    <button class="gold-btn" id="btn-drop-floor">DROP</button>
+    <button class="gold-btn" id="btn-rot-obj">ROT 45°</button>
+    <button class="gold-btn" id="btn-talos-carry">TALOS CARRY</button>
+  </div>
+  <div style="margin-top:5px;">
+    <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);">
+      <span>BANG Part-Splitting (#266)</span>
+      <span id="lbl-bang-val">0.00</span>
+    </div>
+    <input type="range" class="dock-slider" id="inp-bang" min="0" max="1.35" step="0.01" value="0">
+  </div>
+  <div class="dock-row">
+    <select class="dock-select" id="sel-pbr-mat">
+      <option value="gold">24k Varna Gold</option>
+      <option value="marble">Carrara Marble</option>
+      <option value="bronze">Talos Bronze</option>
+      <option value="emerald">Aurelian Emerald</option>
+      <option value="obsidian">Obsidian Carbon</option>
+      <option value="holo">Cyan Holo-Crystal</option>
+    </select>
+    <button class="gold-btn" id="btn-apply-pbr">APPLY PBR</button>
+    <input type="text" class="dock-input" id="inp-text3d" value="Sky Mech" style="width:82px;">
+    <button class="gold-btn emerald" id="btn-spawn-text3d">+ SPAWN</button>
+  </div>
+</div>
+
+<div id="flight-pad">
+  <button class="pad-btn" data-key="Space">ASCEND ▲</button>
+  <button class="pad-btn" data-key="KeyC">DIVE ▼</button>
+  <button class="pad-btn" data-key="ShiftLeft" style="color:#57e2ff;">BOOST ⚡</button>
+</div>
+
+<div id="touch-pad" aria-label="Movement Controls">
+  <div></div>
+  <button class="pad-btn" data-key="KeyW">▲</button>
+  <div></div>
+  <button class="pad-btn" data-key="KeyA">◀</button>
+  <button class="pad-btn" data-key="KeyS">▼</button>
+  <button class="pad-btn" data-key="KeyD">▶</button>
+</div>
+
+<div id="hud-bottom-bar">
+  <div class="bottom-meta">
+    <span class="gold">CITIZEN PASSPORT</span> · <b>AURELIAN</b> + <b>IVO v44</b> + <b>PET</b> · A PROVADIA Production.
+  </div>
+  <button class="gold-btn" id="btn-go-palace">PALACE &amp; TERRACE</button>
+  <button class="gold-btn cyan" id="btn-go-city">5TH ELEMENT BLVD</button>
+  <button class="gold-btn emerald" id="btn-go-rooftop">+84m HIGH-RISE ROOFTOP</button>
+  <button class="gold-btn" id="btn-go-maglev">MAGLEV STATION</button>
+  <button class="gold-btn" id="btn-go-starport">AEROSPACE SKYPORT</button>
+  <button class="gold-btn" id="btn-go-bridge">WATERFALL ISLANDS</button>
+  <button class="gold-btn" id="btn-zoom-miles">AERIAL VIEW</button>
+  <button class="gold-btn" id="btn-support">@OneJobKitsBot</button>
+</div>
+
+<div class="modal-backdrop" id="modal-spec">
+  <div class="modal-panel" style="max-width:780px;">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:10.5px;color:var(--cyan);font-weight:800;letter-spacing:0.08em;">FIFTH ELEMENT (1997) PRODUCTION DESIGN × PROVADIA HIGH-END SOFTWARE STACK</div>
+        <h2 style="font-size:17px;color:var(--gold-bright);margin-top:3px;">Aurelian Fifth-Element Hyper-City — Unified Architecture, Automotive, Rail, Aerospace &amp; Robotics</h2>
+      </div>
+      <button class="close-x" data-close="modal-spec">✕</button>
+    </div>
+    <div class="grid-2">
+      <div class="stat-box">
+        <b style="color:var(--gold-bright);">1997 Fifth Element Research Applied:</b><br>
+        • <b>Luc Besson, Moebius (Jean Giraud), Jean-Claude Mézières &amp; Dan Weil:</b> Bottomless vertical New York canyon stratification, distinct upper palatial vs. mid-level transit districts, and curved sky-bridges.<br>
+        • <b>Digital Domain (Mark Stetson &amp; Karen Goulekas):</b> Monumental scale towers paired with 5 stacked multi-altitude flying-car particle streams (90 banking sky-cabs, coupes, police cruisers &amp; market barges).
+      </div>
+      <div class="stat-box">
+        <b style="color:var(--cyan);">PROVADIA Mega-Suites Running Live in Scene:</b><br>
+        • <b>Architecture (#222-#225 &amp; G-A1-01):</b> 68 full-scale Art-Deco × Corinthian high-rises, walkable boulevards, roads, and landable +84m &amp; +62m sky-pads.<br>
+        • <b>Automotive &amp; Rail (#226-#230):</b> Flyable Golden Sky-Car (Press F) + 3 elevated Maglev Monorail loops with 6 articulated 4-car bullet trains.<br>
+        • <b>Aerospace (#231) &amp; Robotics (#334):</b> Active Orbital Shuttle dock + Bronze Talos 7-DOF &amp; RRT* boulevard patrol bots + Cyber-Hound Pets.
       </div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="btn cyan" href="../v72_organism/showrooms/index.html">SUITE-HYPER-3D4D-400 Catalog</a>
-      <a class="btn" href="../v72_organism/showrooms/index.html">All 190 Showrooms</a>
-      <a class="btn" href="../gate00_supreme.html">GATE-00 SUPREME</a>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-ivo">
+  <div class="modal-panel" style="max-width:680px;">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:10.5px;color:var(--cyan);font-weight:800;letter-spacing:0.08em;">PERSONAL CUSTOMER AI CYBORG AGENT · ALWAYS BESIDE YOUR AVATAR</div>
+        <h2 style="font-size:17px;color:var(--gold-bright);margin-top:3px;">IVO v44 — Hyper-3D City Concierge, Co-Pilot &amp; Physical World Operator</h2>
+      </div>
+      <button class="close-x" data-close="modal-ivo">✕</button>
     </div>
-  </header>
+    <div class="stat-box" id="ivo-speech-box" style="color:var(--ivory);font-size:12.5px;margin-bottom:10px;">
+      "Greetings, explorer. Your Aurelian Solar Palace and Waterfall Sky-Islands are now fused directly into our full-scale Fifth-Element Hyper-City! Walk East onto the Grand Skyscraper Boulevard alongside citizens and pets, press F to pilot our Golden Flying Sky-Car up to the +84m High-Rise Penthouse Rooftop, or ride the Elevated Maglev Bullet Train."
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;">
+      <button class="gold-btn cyan" id="btn-ivo-fly-car">IVO: LAUNCH OUR FLYING SKY-CAR</button>
+      <button class="gold-btn emerald" id="btn-ivo-rooftop">IVO: TAKE US TO +84m HIGH-RISE ROOFTOP</button>
+      <button class="gold-btn" id="btn-ivo-fetch-tree">IVO: FETCH NEAREST 3D OBJECT</button>
+      <button class="gold-btn" id="btn-ivo-guide-island">IVO: WALK TO WATERFALL TEMPLE ISLAND</button>
+    </div>
+    <div style="display:flex;gap:7px;">
+      <input type="text" class="dock-input" id="inp-ivo-chat" placeholder="Command Ivo v44 (e.g. fly car, rooftop, boulevard, train, spawn mech)..." style="flex:1;padding:8px 10px;font-size:12px;">
+      <button class="gold-btn cyan" id="btn-ivo-send">SEND TO IVO v44</button>
+    </div>
+  </div>
+</div>
 
-  <main>
-    <section class="panel full-span">
-      <h2>World 01 Live · The Plate Sky-Dome — Stand Inside the Founder's Pictures (vendored three.js equirect dome)</h2>
-      <div id="dome-stage">
-        <canvas id="dome-canvas"></canvas>
-        <div class="dome-pill">PROVADIA v75.0 · AURELIAN FIFTH-ELEMENT HYPER-CITY · ARCH #222 · AUTO/RAIL #226 · AERO #231 · ROBOTICS #334 · HYPER-3D #266-#269</div>
-        <div class="dome-zone" id="dome-zone">FIFTH-ELEMENT HYPER-CITY LIVE · DRAG TO LOOK AROUND THE SKY-DOME · WALK INSIDE TO ENTER THE PALACE HALL</div>
-        <div class="dome-card left">
-          <div class="t"><span>FIFTH-ELEMENT HYPER-CITY</span><span style="color:#00e5a0;">REHEARSAL · $0</span></div>
-          <div class="s">v75 design: 5 Connected Districts · 68 High-Rises · 90 Flying Cars · 6 Maglev Sky-Trains · Pets &amp; Citizens</div>
-          <div class="step">1. Walk East onto <b>Fifth-Element Grand Boulevard</b> or West across the <b>Golden Sky-Bridge</b>.</div>
-          <div class="step">2. Fly the <b>Golden Sky-Car</b> between skyscrapers &amp; land on the +84m Penthouse Rooftop.</div>
-          <div class="step">3. Ride the <b>Elevated Maglev Bullet Train</b> or command <b>#334 Bronze Talos</b> &amp; <b>Ivo v44</b>.</div>
+<div class="modal-backdrop" id="modal-wa26">
+  <div class="modal-panel" style="max-width:760px;">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:10.5px;color:var(--emerald);font-weight:800;letter-spacing:0.08em;">WORLD 26 PROPERTY AUTHORITY · OWNERSHIP-ONLY CADASTRAL DEED</div>
+        <h2 style="font-size:17px;color:var(--gold-bright);margin-top:3px;">Aurelian Palace &amp; Apex Fifth-Element Penthouse Deeds — WA26-AUR-PALACE-001</h2>
+      </div>
+      <button class="close-x" data-close="modal-wa26">✕</button>
+    </div>
+    <div class="grid-2">
+      <div class="stat-box">
+        <div><b>Envoy on Site:</b> W15 Envoy Sera Vane (Advisory Only · Zero Wallet Control)</div>
+        <div><b>Cadastral Uniqueness:</b> Strict 1-of-1 Primary Key (<code>WA26-AUR-PALACE-001</code>)</div>
+        <div><b>USEE-001 Sightline &amp; Airspace Lock:</b> Protected Palace Terrace, Sky-Bridge &amp; Canyon Flight Lanes</div>
+        <div><b>Citizen Resale Protection:</b> No-Loss Floor · 80 / 15 / 5 Deed Split</div>
+        <div style="margin-top:6px;"><span class="rehearsal-pill">REHEARSAL · signAllowed: false · $0.00 Spend</span></div>
+      </div>
+      <div class="stat-box">
+        <div><b>Regime B Spatial Settlement Rails (File 195 Verified):</b></div>
+        <div style="margin-top:4px;font-size:10.5px;color:var(--muted);">
+          • Rail 1 (Solana PROVADIA Coin -20%): Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> (6 dec)<br>
+          • Rail 2 (Sovereign EVM Chain 777111 -20%): PRV <code>0x5FbDB2315678afecb367f032d93F642f64180aa3</code><br>
+          • Reference Valuation: <b>1,960 USD Equiv (-20% Coin/777111)</b>
         </div>
-        <div class="dome-card right">
-          <div class="t"><span>CITY FLIGHT &amp; ENGINEERING STACK</span><span style="color:#57e2ff;">v75</span></div>
-          <div class="s">FREE CITIZEN BIRTHRIGHT: AVATAR AURELIAN + AI CYBORG IVO v44 + CYBER-HOUND PET + FLYING SKY-CAR</div>
-          <div class="s" style="margin-top:5px;">SUITE-HYPER-3D4D-400 (#266-#269) · #334 OMNI-ROBOTICS · #222-#225 ARCH-CIVIL · #226-#230 AUTO-RAIL · #231-#235 AERO-SPACE</div>
-          <div class="s" style="margin-top:5px;">Checkout: REHEARSAL · signAllowed: false · $0.00 spend</div>
-        </div>
-        <span class="dome-caption" id="dome-caption">OUTDOOR SKY-DOME — PLATE 18 · AURELIAN SKY-ISLANDS EQUIRECT WORLD</span>
-        <div class="dome-controls">
-          <button class="btn emerald active-stage" id="btn-view-outdoor">OUTDOOR SKY-DOME · PLATE 18</button>
-          <button class="btn cyan" id="btn-view-inside">WALK INSIDE PALACE · PLATE 19</button>
-        </div>
-      </div>
-      <p style="font-size:12px;color:#cbd5e1;margin-top:10px;">The dome above is the v75 package's own Plate 18 (sky-islands equirect) rendered by the repo's vendored three.js as an equirectangular sky-dome — the usage the v75 manifest assigns it. Drag to look around. WALK INSIDE PALACE moves the dome to Plate 19, the palace rotunda interior plate. Below, the flagship Lane 18 hyper-3D engine deck runs the live solvers.</p>
-    </section>
-
-    <section class="panel full-span">
-      <h2>Hyper-City Engine Deck · Lane 18 SUITE-HYPER-3D4D-400 Live Solvers &amp; 7-Stage Surfer Choreography</h2>
-      <canvas id="surfer-canvas" width="1280" height="720"></canvas>
-      <div class="hud-row">
-        <span id="frame-label">FRAME 096 / 240 · 30 FPS HOROLOGICAL CANVAS</span>
-        <span id="stage-label">STAGE 4/7 · REVEAL</span>
-      </div>
-      <input id="frame-scrubber" type="range" min="1" max="240" value="96" />
-      <div class="btn-row">
-        <button class="btn emerald" id="btn-play">Play 30fps Awaken</button>
-        <button class="btn" id="btn-awaken-stage">Jump to REVEAL Stage</button>
-        <button class="btn" id="btn-reset">Reset Frame 001</button>
-        <button class="btn cyan" data-skin-idx="0">Vault Skin #292 (1080p MP4)</button>
-        <a class="btn" href="https://drive.google.com/file/d/1dkN6uVsbsokmz2JN9jQ0bYQEreoXpAJ6/view" target="_blank" rel="noopener noreferrer">Verify Drive Vault MP4 (1dkN6uVsbs…)</a>
-      </div>
-      <div class="btn-row">
-        <button class="btn stage-chip" data-surfer-stage="0">1. PRESENT</button>
-        <button class="btn stage-chip" data-surfer-stage="1">2. AWAKEN</button>
-        <button class="btn stage-chip" data-surfer-stage="2">3. SEPARATE</button>
-        <button class="btn stage-chip" data-surfer-stage="3">4. REVEAL</button>
-        <button class="btn stage-chip" data-surfer-stage="4">5. EXPLAIN</button>
-        <button class="btn stage-chip" data-surfer-stage="5">6. DEMONSTRATE</button>
-        <button class="btn stage-chip" data-surfer-stage="6">7. REASSEMBLE</button>
-      </div>
-      <div class="param-grid" style="margin-top:12px;">
-        <label class="field-lbl" for="rot-yaw-slider">3D Yaw Orbit (° — or drag canvas)<input id="rot-yaw-slider" type="range" min="0" max="360" step="1" value="34" /></label>
-        <label class="field-lbl" for="rot-pitch-slider">3D Pitch Elevation (°)<input id="rot-pitch-slider" type="range" min="-85" max="85" step="1" value="22" /></label>
-        <label class="field-lbl" for="explode-slider">BANG Part-Splitting Explode (0..1.4)<input id="explode-slider" type="range" min="0" max="1.4" step="0.02" value="0.36" /></label>
-        <label class="field-lbl" for="time4d-slider">4th-Dimension Time Scrub t (0..1)<input id="time4d-slider" type="range" min="0" max="1" step="0.005" value="0.25" /></label>
-      </div>
-      <div class="btn-row">
-        <button class="btn" id="btn-mode-wireframe">Wireframe Topology</button>
-        <button class="btn cyan" id="btn-mode-solid">Solid Manifold</button>
-        <button class="btn emerald active-stage" id="btn-mode-pbr">4-Channel PBR (GGX)</button>
-        <button class="btn" id="btn-toggle-4d">Toggle 4D Polychoron</button>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2>True Perpetual Retail &amp; SUITE-HYPER-3D4D-400 Bundle Pricing (Exact BigInt 4-Rail REHEARSAL)</h2>
-      <div class="price-grid">
-        <div class="price-card">
-          <div>Suite #266 Perpetual Deed</div>
-          <strong style="color:#f6dc84;font-size:17px;">$9,999.00</strong><br/>
-          <span style="color:#00e5a0;">-10% PRV Coin / 777111: <strong>$8,999.10</strong></span>
-        </div>
-        <div class="price-card bundle">
-          <div>SUITE-HYPER-3D4D-400 (400 Mods)</div>
-          <strong style="color:#f6dc84;font-size:17px;">$99,999.00</strong> <span style="color:#94a3b8;">(Saves $14,997.00)</span><br/>
-          <span style="color:#00e5a0;">-10% PRV Coin / 777111: <strong>$89,999.10</strong></span>
+        <div style="margin-top:9px;display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="gold-btn emerald" id="btn-rehearse-claim">REHEARSE DEED CLAIM ($0 · NO SIGNING)</button>
+          <span id="wa26-status-readout" style="font-size:10.5px;color:var(--cyan);">State: FOR SALE</span>
         </div>
       </div>
-      <div class="btn-row">
-        <button class="btn" id="btn-scope-suite">Select Single Suite #266</button>
-        <button class="btn emerald" id="btn-scope-bundle">Select SUITE-HYPER-3D4D-400 Bundle</button>
-        <span id="checkout-scope-badge" style="align-self:center;font-family:ui-monospace,monospace;font-size:11px;color:#f6dc84;">ACTIVE DEED: #266 SUITE-HYPER-3D-CREATOR-100</span>
-      </div>
-      <div class="btn-row">
-        <button class="btn" id="btn-quote-card">Quote Stripe/PayPal USD</button>
-        <button class="btn" id="btn-quote-bank">Quote Enterprise PO</button>
-        <button class="btn emerald" id="btn-quote-coin">Quote PRV Coin (-10%)</button>
-        <button class="btn cyan" id="btn-quote-777111">Quote Chain 777111 (-10%)</button>
-        <button class="btn" id="btn-verify-airgap">Verify Air-Gap Lock</button>
-      </div>
-      <div class="readout-box" id="quote-output">FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL · signAllowed: false · customBridgeFrozen: true</div>
-      <div class="btn-row" style="margin-top:12px;">
-        <button class="btn cyan" id="btn-test-boundary">Verify Car Steering-Wheel STRICT_MODULE_BOUNDARY Shield</button>
-      </div>
-      <div class="readout-box" id="boundary-output">Car Steering-Wheel single-suite isolation active (STRICT_MODULE_BOUNDARY: true). Click above to test live cross-suite refusal.</div>
-    </section>
+    </div>
+  </div>
+</div>
 
-    <section class="panel">
-      <h2>World 01 Plates · The Founder's World Imagery (photoreal_plates_v74)</h2>
-      <div class="plates-grid">
-        <div class="plate-card">
-          <img src="../assets/photoreal_plates_v74/plate_20_world01_hyper3d_movable_objects_and_talos334.jpg" alt="Plate 20 — World 01 Hyper-3D movable objects and Talos reference" />
-          <div class="cap"><strong>PLATE 20 · MOVABLE OBJECTS &amp; TALOS REFERENCE</strong>The v75 manifest's verification plate for the Hyper-3D movable scene objects, the 3D ControlNet gizmo, and the #334 Bronze Talos. On the engine deck above, the Lane 18 BANG part-splitting solver separates and reassembles the scene's parts — drive it with the Explode slider and the 7 stage chips.</div>
+<div class="modal-backdrop" id="modal-soft334">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:10.5px;color:var(--cyan);font-weight:800;letter-spacing:0.08em;">PROVADIA #334 · SUITE-OMNI-ROBOTICS-100 · $0.00/MO CLOUD BURN</div>
+        <h2 style="font-size:17px;color:var(--gold-bright);margin-top:2px;">VID-0045 · Bronze Talos 7-DOF Core + Autonomous City Robotics Fleet + MuJoCo Sidecar</h2>
+      </div>
+      <button class="close-x" data-close="modal-soft334">✕</button>
+    </div>
+    <div class="grid-3">
+      <div class="stat-box">
+        <div class="pillar-item"><b>01 3D Stereo LiDAR</b><span>120 FPS</span></div>
+        <div class="pillar-item"><b>02 RRT* Collision-Free</b><span>0.8 ms</span></div>
+        <div class="pillar-item"><b>03 Visual Servoing</b><span>TRACKING</span></div>
+        <div class="pillar-item"><b>04 Sim2Real Transfer</b><span>99.8%</span></div>
+        <div class="pillar-item"><b>05 MuJoCo Contact</b><span>1000 HZ</span></div>
+        <div class="pillar-item"><b>06 SimReady SPD Audit</b><span>PASS</span></div>
+        <div class="pillar-item"><b>07 City Fleet RobOps</b><span>12 ACTIVE</span></div>
+        <div class="pillar-item"><b>08 Aerospace Dock Sync</b><span>ONLINE</span></div>
+      </div>
+      <div class="stat-box">
+        <canvas id="ik-canvas" width="420" height="235"></canvas>
+        <div class="slider-row" style="margin-top:6px;">
+          <label><span>240-Frame Harmonic Disassembly</span><span id="lbl-talos-frame">Frame 0 / 240</span></label>
+          <input type="range" id="inp-talos-frame" min="0" max="240" step="1" value="0">
         </div>
+        <button class="gold-btn emerald" id="btn-dispatch-talos-3d" style="margin-top:5px;">DISPATCH BRONZE TALOS IN 3D CITY (RRT* CARRY)</button>
       </div>
-      <p style="font-size:12px;color:#cbd5e1;margin-top:10px;">Plate 18 (Aurelian sky-islands equirect) is the outdoor sky-dome world at the top of this page; Plate 19 is the palace interior dome — use WALK INSIDE PALACE to step into it.</p>
-    </section>
-
-    <section class="panel full-span" aria-label="v75 high-end software stack and cast">
-      <h2>v75 High-End Software Stack On-Site &amp; Hyper-City Cast (from the v75 package)</h2>
-      <div class="parts-grid">
-        <div class="part-card"><strong>SUITE-HYPER-3D4D-400 (#266-#269)</strong>Lane 18 flagship — watertight quad-mesh, BANG part-splitting, 4D SO(4) morph, glTF + OpenUSD serializers. Live on the engine deck above.</div>
-        <div class="part-card"><strong>#334 SUITE-OMNI-ROBOTICS-100</strong>Bronze Talos 7-DOF + autonomous RRT* fleet (Lane 30, per the v75 manifest).</div>
-        <div class="part-card"><strong>#222-#225 ARCH-CIVIL + G-A1-01</strong>Commercial/civil high-rise architecture — 68 full-scale high-rises &amp; walkable rooftops in the v75 design.</div>
-        <div class="part-card"><strong>#226-#230 AUTO-RAIL-100</strong>Automotive flying sky-car &amp; elevated maglev rail — 90 multi-tier flying vehicles, 3 maglev loops, 6 sky-trains in the v75 design.</div>
-        <div class="part-card"><strong>#231-#235 AERO-SPACE-100</strong>Orbital aerospace shuttle starport — ascent/descent in the v75 design.</div>
-        <div class="part-card"><strong>CAST · AURELIAN</strong>Customer Avatar Aurelian + loyal Golden Cyber-Hound pet.</div>
-        <div class="part-card"><strong>CAST · IVO v44</strong>Customer AI Cyborg Agent Ivo v44.</div>
-        <div class="part-card"><strong>CAST · SOLNIK #001</strong>Solnik, Keeper of the Wall.</div>
-        <div class="part-card"><strong>CAST · BRONZE TALOS</strong>#334 Bronze Talos 7-DOF robot.</div>
-        <div class="part-card"><strong>CAST · SERA VANE + CITIZENS</strong>W15 Envoy Sera Vane, walking boulevard citizens &amp; companion pets.</div>
+      <div class="stat-box">
+        <div class="slider-row">
+          <label><span>J1 Reach X</span><span id="lbl-ik-x">1.35 m</span></label>
+          <input type="range" id="inp-ik-x" min="0.45" max="1.85" step="0.01" value="1.35">
+        </div>
+        <div class="slider-row">
+          <label><span>J2-J4 Elevation Y</span><span id="lbl-ik-y">0.98 m</span></label>
+          <input type="range" id="inp-ik-y" min="0.20" max="1.65" step="0.01" value="0.98">
+        </div>
+        <div class="slider-row">
+          <label><span>Gripper Payload</span><span id="lbl-ik-mass">14.2 kg</span></label>
+          <input type="range" id="inp-ik-mass" min="1" max="45" step="0.2" value="14.2">
+        </div>
+        <div id="ik-telemetry" style="margin-top:6px;font-family:monospace;font-size:10px;color:var(--cyan);line-height:1.5;"></div>
+        <div style="margin-top:6px;"><span class="rehearsal-pill">REHEARSAL · signAllowed: false</span></div>
       </div>
-    </section>
+    </div>
+  </div>
+</div>
 
-    <section class="panel full-span">
-      <h2>Live Watertight Quad-Mesh + BANG Part-Splitting + SO(4) 4D Spatiotemporal + B-Rep/CSG + 3D Tiles + glTF 2.0 / OpenUSD Solvers</h2>
-      <p style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">
-        Wired directly to <code>../v72_organism/lanes/lane18_hyper_3d4d_400/index.mjs</code> (pure Node 22 / Browser ES module — zero stubs, zero pseudo-random calls, exact physical &amp; mathematical conservation invariants).
-      </p>
-      <div class="btn-row">
-        <button class="btn emerald" id="btn-run-primary-solver">Run Watertight Quad-Mesh + BANG PBR Rig + 4D SO(4) Octree</button>
-        <button class="btn cyan" id="btn-run-secondary-solver">Run B-Rep/CSG + GD&amp;T + City 3DTiles + glTF/OpenUSD Parity</button>
-        <button class="btn" id="btn-export-gltf">Preview Khronos glTF 2.0 JSON</button>
-        <button class="btn cyan" id="btn-export-usda">Preview Pixar OpenUSD (.usda 1.0)</button>
-        <button class="btn emerald" id="btn-download-export">Download Active .gltf / .usda</button>
-      </div>
-      <div class="readout-box" id="solver-live-output">Initializing live Node 22 ESM domain solver...</div>
-      <div class="readout-box" id="export-preview-output" style="margin-top:10px;">Generating live Khronos glTF 2.0 &amp; Pixar OpenUSD (.usda) scene export preview...</div>
-    </section>
+<div class="modal-backdrop" id="modal-dialogue">
+  <div class="modal-panel" style="max-width:540px;">
+    <div class="modal-header">
+      <h3 style="color:var(--gold-bright);font-size:15.5px;" id="dlg-speaker">City Comms</h3>
+      <button class="close-x" data-close="modal-dialogue">✕</button>
+    </div>
+    <p id="dlg-body" style="font-size:12.5px;line-height:1.6;color:var(--ivory);"></p>
+  </div>
+</div>
 
-    <section class="panel full-span" aria-label="10-Part Living Product Showroom Architecture">
-      <h2>10-Part PROVADIA Living Product Showroom Guarantee</h2>
-      <div class="parts-grid">
-        <div class="part-card"><strong>01. Horological Canvas</strong>240-frame 30fps #050505 Obsidian &amp; 24k-Gold blueprint canvas (0 boxed media tags).</div>
-        <div class="part-card"><strong>02. 7-Stage Choreography</strong>PRESENT → AWAKEN → SEPARATE → REVEAL → EXPLAIN → DEMONSTRATE → REASSEMBLE.</div>
-        <div class="part-card"><strong>03. Boundary Shield</strong>Car Steering-Wheel single-suite customer UI (<code>STRICT_MODULE_BOUNDARY: true</code>).</div>
-        <div class="part-card"><strong>04. True Perpetual Deeds</strong>Exact <code>BigInt</code> integer cents ($9,999.00 suite / $99,999.00 MEGA Bundle, $0.00/mo).</div>
-        <div class="part-card"><strong>05. 4-Rail Rehearsal</strong>Card, PO, Solana File 195 (-10%), Chain 777111 (-10%) under <code>REHEARSAL</code> lock.</div>
-        <div class="part-card"><strong>06. Live ESM Solvers</strong>All 100 deterministic modules (H3D1-01..100) callable live in browser &amp; MCP bus.</div>
-        <div class="part-card"><strong>07. 10,016-Bit HDC Brain</strong>Magnitude Apache-2.0 + sub-ms 10,016-bit continual HDC cortex + RFC-6962 replay journal.</div>
-        <div class="part-card"><strong>08. Multimodal Voice</strong>Proactive Coco (Apache-2.0) + Coco-Voice (MIT) + local Piper TTS ($0.00/mo egress).</div>
-        <div class="part-card"><strong>09. Citizen Passport</strong>Anonymous Citizen Passport public UI (zero personal names exposed).</div>
-        <div class="part-card"><strong>10. Dynasty Seal</strong>A PROVADIA Production. · Zero-overlap Vault Skin #292 (1dkN6uVsbsok…).</div>
-      </div>
-    </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function() {
+  const stage = document.getElementById('webgl-stage');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  stage.appendChild(renderer.domElement);
 
-    <section class="panel full-span">
-      <h2>All 100 Verified Deterministic Modules in Suite #266 (H3D1-01..100 · MOD-11677..MOD-11776)</h2>
-      <div class="explorer-bar">
-        <input id="module-search-input" type="search" placeholder="Filter 100 modules by ID, title, standard..." />
-        <select id="module-select" aria-label="Select deterministic module"></select>
-        <button class="btn cyan" id="btn-run-selected-module">Execute Selected Module</button>
-        <button class="btn emerald" id="btn-run-all-100-modules">Run All 100 Suite Modules Self-Test</button>
-      </div>
-      <div class="readout-box" id="module-live-output" style="margin-bottom:12px;">Select any module above or run all 100 suite modules live against the ESM solver.</div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr><th>Module ID</th><th>Global Seq ID</th><th>Engineering Module Title</th><th>Solver Engine</th><th>Standard</th><th>Conservation Invariant</th></tr>
-          </thead>
-          <tbody id="module-table-body"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0xdac59e, 0.00145);
 
-  <footer>
-    A PROVADIA Production. · Citizen Passport Anonymous Public UI · FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL · signAllowed: false · customBridgeFrozen: true
-  </footer>
+  const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.3, 2400);
 
-  <script type="module">
-    // v75 sky-dome — host wiring for the repo's vendored three.js only.
-    // The dome is the v75 manifest's assigned use for Plate 18 / Plate 19:
-    // an equirectangular sky-dome the visitor stands inside. No scene geometry
-    // of Muse's lives here; the Lane 18 engine deck below owns the solvers.
-    import * as THREE from '../three/build/three.module.js';
+  function makeMarbleTexture(baseHex, veinHex) {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = baseHex; g.fillRect(0, 0, 512, 512);
+    g.strokeStyle = veinHex;
+    for (let i = 0; i < 36; i++) {
+      g.lineWidth = 0.7 + (i % 3) * 0.6;
+      g.globalAlpha = 0.15 + (i % 4) * 0.05;
+      g.beginPath();
+      let x = (i * 43) % 512; g.moveTo(x, 0);
+      for (let s = 1; s <= 8; s++) { x += Math.sin(i * 1.7 + s * 0.9) * 30; g.lineTo(x, s * 64); }
+      g.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 3);
+    return tex;
+  }
 
-    const PLATES = {
-      outdoor: '../assets/photoreal_plates_v74/plate_18_aurelian_sky_islands_equirect.jpg',
-      inside: '../assets/photoreal_plates_v74/plate_19_aurelian_palace_interior_reference.jpg',
-    };
-    const stage = document.getElementById('dome-stage');
-    const canvas = document.getElementById('dome-canvas');
-    const caption = document.getElementById('dome-caption');
-    const zone = document.getElementById('dome-zone');
-    const btnOut = document.getElementById('btn-view-outdoor');
-    const btnIn = document.getElementById('btn-view-inside');
+  function makeCompassPlazaTexture() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = '#f0eadc'; g.fillRect(0, 0, 512, 512);
+    [235, 220, 175, 110, 58].forEach(function(r, idx) {
+      g.beginPath(); g.arc(256, 256, r, 0, Math.PI * 2);
+      g.lineWidth = idx % 2 === 0 ? 6 : 2.5;
+      g.strokeStyle = idx % 2 === 0 ? '#c89f44' : '#cfc4ae';
+      g.stroke();
+    });
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      g.beginPath();
+      g.moveTo(256 + Math.cos(a) * 58, 256 + Math.sin(a) * 58);
+      g.lineTo(256 + Math.cos(a) * 220, 256 + Math.sin(a) * 220);
+      g.lineWidth = i % 4 === 0 ? 4 : 1.5;
+      g.strokeStyle = '#c59c42';
+      g.stroke();
+    }
+    return new THREE.CanvasTexture(c);
+  }
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(58, 2, 0.1, 120);
-    camera.rotation.order = 'YXZ';
+  function makeRoadTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = '#1e222b'; g.fillRect(0, 0, 256, 512);
+    g.fillStyle = '#dcd2be'; g.fillRect(0, 0, 32, 512); g.fillRect(224, 0, 32, 512);
+    g.fillStyle = '#d9b45a'; g.fillRect(32, 0, 5, 512); g.fillRect(219, 0, 5, 512);
+    for (let y = 16; y < 512; y += 48) {
+      g.fillStyle = '#f6dc92'; g.fillRect(125, y, 6, 24);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, 14);
+    return tex;
+  }
 
-    const domeMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide });
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(50, 48, 32), domeMat);
-    scene.add(dome);
+  function makeSkyscraperTexture(wallHex, trimHex, bandHex) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = wallHex; g.fillRect(0, 0, 256, 512);
+    g.fillStyle = trimHex;
+    for (let x = 0; x < 256; x += 64) g.fillRect(x, 0, 7, 512);
+    g.fillStyle = bandHex;
+    for (let y = 0; y < 512; y += 64) g.fillRect(0, y, 256, 5);
+    for (let y = 10; y < 504; y += 18) {
+      for (let x = 11; x < 246; x += 20) {
+        const seed = (x * 17 + y * 31) % 10;
+        g.fillStyle = seed > 2 ? (seed > 7 ? '#8cecff' : '#ffe29a') : '#323a46';
+        g.fillRect(x, y, 11, 11);
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, 3);
+    return tex;
+  }
 
-    const loader = new THREE.TextureLoader();
-    let currentPlate = 'outdoor';
-    let plateLoaded = false;
-    function setPlate(name) {
-      currentPlate = name;
-      loader.load(PLATES[name], (tex) => {
-        tex.mapping = THREE.EquirectangularReflectionMapping;
-        tex.colorSpace = THREE.SRGBColorSpace;
-        if (domeMat.map) domeMat.map.dispose();
-        domeMat.map = tex;
-        domeMat.needsUpdate = true;
-        plateLoaded = true;
+  function makeWaterfallTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 512;
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 256, 0);
+    grad.addColorStop(0, 'rgba(125,216,238,0.62)');
+    grad.addColorStop(0.5, 'rgba(245,253,255,0.96)');
+    grad.addColorStop(1, 'rgba(115,208,230,0.62)');
+    g.fillStyle = grad; g.fillRect(0, 0, 256, 512);
+    g.fillStyle = 'rgba(255,255,255,0.62)';
+    for (let i = 0; i < 90; i++) g.fillRect((i * 29) % 250, (i * 53) % 480, 3 + (i % 4), 30 + (i % 30));
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+
+  const marbleTex = makeMarbleTexture('#f2ede2', '#c7bea8');
+  const darkMarbleTex = makeMarbleTexture('#1b4b3b', '#87b8a2');
+  const foliageTex = makeMarbleTexture('#355e2b', '#568843');
+  const plazaTex = makeCompassPlazaTexture();
+  const waterfallTex = makeWaterfallTexture();
+  const roadTex = makeRoadTexture();
+
+  const pbrPresets = {
+    marble: new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.24, metalness: 0.08 }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xe3ba5a, roughness: 0.18, metalness: 0.90 }),
+    bronze: new THREE.MeshStandardMaterial({ color: 0x9b7236, roughness: 0.30, metalness: 0.84 }),
+    emerald: new THREE.MeshStandardMaterial({ map: darkMarbleTex, roughness: 0.26, metalness: 0.24 }),
+    obsidian: new THREE.MeshStandardMaterial({ color: 0x151a26, roughness: 0.24, metalness: 0.80 }),
+    holo: new THREE.MeshStandardMaterial({ color: 0x57e2ff, emissive: 0x165a72, roughness: 0.14, metalness: 0.35, transparent: true, opacity: 0.86 }),
+    foliage: new THREE.MeshStandardMaterial({ map: foliageTex, roughness: 0.65, metalness: 0.04 }),
+    bark: new THREE.MeshStandardMaterial({ color: 0x5c4328, roughness: 0.80, metalness: 0.04 })
+  };
+
+  const matMarble = pbrPresets.marble;
+  const matMarbleWarm = new THREE.MeshStandardMaterial({ color: 0xf5f0e4, map: marbleTex, roughness: 0.24, metalness: 0.08 });
+  const matGold = pbrPresets.gold;
+  const matBronze = pbrPresets.bronze;
+  const matObsidian = pbrPresets.obsidian;
+  const matEmerald = pbrPresets.emerald;
+  const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.38, roughness: 0.08, metalness: 0.12 });
+  const matHoloCyan = new THREE.MeshBasicMaterial({ color: 0x57e2ff, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+  const matGlowGold = new THREE.MeshBasicMaterial({ color: 0xffe08a });
+  const matGlowRed = new THREE.MeshBasicMaterial({ color: 0xff4b3e });
+
+  const towerMaterials = [
+    new THREE.MeshStandardMaterial({ map: makeSkyscraperTexture('#dfd3ba', '#c89f48', '#e5c168'), roughness: 0.38, metalness: 0.28 }),
+    new THREE.MeshStandardMaterial({ map: makeSkyscraperTexture('#b9c5cf', '#d4ae58', '#57e2ff'), roughness: 0.35, metalness: 0.36 }),
+    new THREE.MeshStandardMaterial({ map: makeSkyscraperTexture('#cbbba2', '#9c7536', '#deb85c'), roughness: 0.42, metalness: 0.26 }),
+    new THREE.MeshStandardMaterial({ map: makeSkyscraperTexture('#646d7a', '#c9a14a', '#57e2ff'), roughness: 0.32, metalness: 0.45 })
+  ];
+
+  // Golden-hour sky fallback + photorealistic sky-dome loader
+  (function initSky() {
+    const sc = document.createElement('canvas');
+    sc.width = 1024; sc.height = 512;
+    const sg = sc.getContext('2d');
+    const grd = sg.createLinearGradient(0, 0, 0, 512);
+    grd.addColorStop(0.0, '#4979b8');
+    grd.addColorStop(0.38, '#abcbe8');
+    grd.addColorStop(0.62, '#f6dfb4');
+    grd.addColorStop(0.82, '#e2c18a');
+    grd.addColorStop(1.0, '#b59668');
+    sg.fillStyle = grd; sg.fillRect(0, 0, 1024, 512);
+    const st = new THREE.CanvasTexture(sc);
+    st.mapping = THREE.EquirectangularReflectionMapping;
+    scene.background = st; scene.environment = st;
+    new THREE.TextureLoader().load('/assets/photoreal_plates_v74/plate_18_aurelian_sky_islands_equirect.jpg', function(tex) {
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      scene.background = tex; scene.environment = tex;
+    });
+  })();
+
+  scene.add(new THREE.HemisphereLight(0xfff7e6, 0x7b756a, 0.96));
+  const sunLight = new THREE.DirectionalLight(0xffecc4, 1.55);
+  sunLight.position.set(110, 145, 85);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(2048, 2048);
+  sunLight.shadow.camera.near = 4;
+  sunLight.shadow.camera.far = 420;
+  const sd = 135;
+  sunLight.shadow.camera.left = -sd; sunLight.shadow.camera.right = sd;
+  sunLight.shadow.camera.top = sd; sunLight.shadow.camera.bottom = -sd;
+  scene.add(sunLight);
+
+  const interiorChandelierLight = new THREE.PointLight(0xffe1a6, 1.7, 42);
+  interiorChandelierLight.position.set(0, 10.4, -15.5);
+  scene.add(interiorChandelierLight);
+
+  // Drifting golden cloud sea below the floating islands & bottomless Fifth-Element canyon
+  const clouds = [];
+  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xfff3de, roughness: 0.95, transparent: true, opacity: 0.78 });
+  for (let i = 0; i < 58; i++) {
+    const cg = new THREE.Group();
+    for (let p = 0; p < 3; p++) {
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(18 + (i % 4) * 7, 10, 8), cloudMat);
+      puff.scale.set(1.7, 0.42, 1.3);
+      puff.position.set((p - 1) * 19, (p % 2) * 3, (p - 1) * 8);
+      cg.add(puff);
+    }
+    const ang = (i / 58) * Math.PI * 2;
+    const rad = 45 + (i * 19) % 340;
+    cg.position.set(Math.cos(ang) * rad + 45, -36 - (i % 5) * 9, Math.sin(ang) * rad);
+    cg.userData.speed = 1.4 + (i % 4) * 0.6;
+    clouds.push(cg);
+    scene.add(cg);
+  }
+
+  function createCorinthianColumn(height, radius) {
+    const grp = new THREE.Group();
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(radius * 2.6, 0.36, radius * 2.6), matMarble);
+    plinth.position.y = 0.18;
+    const shaftH = height - 1.2;
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.88, radius, shaftH, 18), matMarbleWarm);
+    shaft.position.y = 0.5 + shaftH / 2; shaft.castShadow = true;
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.36, radius * 0.9, 0.62, 14), matGold);
+    cap.position.y = height - 0.36;
+    grp.add(plinth, shaft, cap);
+    return grp;
+  }
+
+  // --- DISTRICT 1: AURELIAN SOLAR PALACE, TERRACE & WEST WATERFALL SKY-ISLANDS ---
+  const floorMeshes = [];
+  const terraceDisc = new THREE.Mesh(new THREE.CylinderGeometry(23, 24.5, 1.5, 56), matMarble);
+  terraceDisc.position.set(0, -0.75, 11.5); terraceDisc.receiveShadow = true;
+  scene.add(terraceDisc); floorMeshes.push(terraceDisc);
+
+  const mainIslandRock = new THREE.Mesh(new THREE.ConeGeometry(25, 32, 20), new THREE.MeshStandardMaterial({ color: 0x9b8e78, roughness: 0.86 }));
+  mainIslandRock.rotation.x = Math.PI; mainIslandRock.position.set(0, -17.0, 4);
+  scene.add(mainIslandRock);
+
+  const compassFloor = new THREE.Mesh(new THREE.CircleGeometry(21.6, 56), new THREE.MeshStandardMaterial({ map: plazaTex, roughness: 0.22, metalness: 0.12 }));
+  compassFloor.rotation.x = -Math.PI / 2; compassFloor.position.set(0, 0.02, 11.5); compassFloor.receiveShadow = true;
+  scene.add(compassFloor); floorMeshes.push(compassFloor);
+
+  // West Golden Suspension Sky-Bridge -> Waterfall Temple Island
+  const bridgeDeck = new THREE.Mesh(new THREE.BoxGeometry(28, 0.5, 4.8), matMarbleWarm);
+  bridgeDeck.position.set(-35, -0.22, 11.5); bridgeDeck.receiveShadow = true;
+  scene.add(bridgeDeck); floorMeshes.push(bridgeDeck);
+
+  [-22, -48].forEach(function(tx) {
+    [-2.2, 2.2].forEach(function(tz) {
+      const p = createCorinthianColumn(7.6, 0.36); p.position.set(tx, 0, 11.5 + tz); scene.add(p);
+    });
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.6, 5.4), matGold);
+    beam.position.set(tx, 7.5, 11.5); scene.add(beam);
+  });
+  [-2.15, 2.15].forEach(function(cz) {
+    const pts = [];
+    for (let s = 0; s <= 20; s++) {
+      const u = s / 20;
+      pts.push(new THREE.Vector3(-22 - u * 26, 7.3 - Math.sin(u * Math.PI) * 3.7, 11.5 + cz));
+    }
+    scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.08, 8, false), matGold));
+  });
+
+  const westIslandDeck = new THREE.Mesh(new THREE.CylinderGeometry(13, 13.8, 1.4, 36), matMarbleWarm);
+  westIslandDeck.position.set(-61, -0.7, 11.5); westIslandDeck.receiveShadow = true;
+  scene.add(westIslandDeck); floorMeshes.push(westIslandDeck);
+  const westCliff = new THREE.Mesh(new THREE.ConeGeometry(14, 26, 18), new THREE.MeshStandardMaterial({ color: 0x93856f, roughness: 0.85 }));
+  westCliff.rotation.x = Math.PI; westCliff.position.set(-61, -14.2, 11.5); scene.add(westCliff);
+  for (let c = 0; c < 8; c++) {
+    const a = (c / 8) * Math.PI * 2;
+    const tc = createCorinthianColumn(6.4, 0.34);
+    tc.position.set(-61 + Math.cos(a) * 5.4, 0, 11.5 + Math.sin(a) * 5.4); scene.add(tc);
+  }
+  const westDome = new THREE.Mesh(new THREE.SphereGeometry(5.7, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.48), matGold);
+  westDome.position.set(-61, 6.3, 11.5); scene.add(westDome);
+
+  const waterfallMat = new THREE.MeshBasicMaterial({ map: waterfallTex, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
+  [[-52, -16, 18, 4.4, 34], [-65, -18, 22, 5.2, 38], [-14, -17, 24.8, 4.2, 34], [15, -17, 24.2, 4.2, 34], [-82, -8, -42, 6.5, 48], [2, 2, -88, 7.0, 52]].forEach(function(w) {
+    const wf = new THREE.Mesh(new THREE.PlaneGeometry(w[3], w[4]), waterfallMat);
+    wf.position.set(w[0], w[1], w[2]); scene.add(wf);
+  });
+
+  // Grand Aurelian Palace Rotunda
+  for (let s = 0; s < 7; s++) {
+    const step = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.2, 3.5 - s * 0.42), matMarbleWarm);
+    step.position.set(0, (s + 1) * 0.2 - 0.1, -0.4 - s * 0.42); scene.add(step);
+  }
+  const palaceBase = new THREE.Mesh(new THREE.BoxGeometry(31, 1.4, 27), matMarble);
+  palaceBase.position.set(0, 0.7, -16.5); palaceBase.receiveShadow = true;
+  scene.add(palaceBase); floorMeshes.push(palaceBase);
+
+  const interiorCompass = new THREE.Mesh(new THREE.CircleGeometry(12.2, 48), new THREE.MeshStandardMaterial({ map: plazaTex, roughness: 0.2, metalness: 0.15 }));
+  interiorCompass.rotation.x = -Math.PI / 2; interiorCompass.position.set(0, 1.42, -15.2);
+  scene.add(interiorCompass); floorMeshes.push(interiorCompass);
+
+  [-12.8, -9.4, -6.0, -3.2, 3.2, 6.0, 9.4, 12.8].forEach(function(cx) {
+    const col = createCorinthianColumn(9.0, 0.54); col.position.set(cx, 1.4, -3.6); scene.add(col);
+  });
+  const entab = new THREE.Mesh(new THREE.BoxGeometry(29.6, 1.15, 2.3), matMarbleWarm);
+  entab.position.set(0, 10.95, -3.8); scene.add(entab);
+
+  const leftDoorPivot = new THREE.Group(); leftDoorPivot.position.set(-2.7, 1.4, -3.9);
+  const ld = new THREE.Mesh(new THREE.BoxGeometry(2.6, 6.8, 0.18), matGold); ld.position.set(1.3, 3.4, 0); leftDoorPivot.add(ld); scene.add(leftDoorPivot);
+  const rightDoorPivot = new THREE.Group(); rightDoorPivot.position.set(2.7, 1.4, -3.9);
+  const rd = new THREE.Mesh(new THREE.BoxGeometry(2.6, 6.8, 0.18), matGold); rd.position.set(-1.3, 3.4, 0); rightDoorPivot.add(rd); scene.add(rightDoorPivot);
+
+  for (let i = 0; i < 12; i++) {
+    const ang = (i / 12) * Math.PI * 2;
+    if (Math.cos(ang) > 0.78) continue;
+    const icol = createCorinthianColumn(8.8, 0.48);
+    icol.position.set(Math.sin(ang) * 12.2, 1.4, -15.8 + Math.cos(ang) * 11.2);
+    scene.add(icol);
+  }
+  const domeRing = new THREE.Mesh(new THREE.TorusGeometry(12.2, 0.7, 14, 48), matGold);
+  domeRing.rotation.x = Math.PI / 2; domeRing.position.set(0, 10.45, -15.8);
+  const glassDome = new THREE.Mesh(new THREE.SphereGeometry(12.1, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.46), matGlass);
+  glassDome.position.set(0, 10.25, -15.8);
+  scene.add(domeRing, glassDome);
+
+  // WA26 Monument Sign
+  function makeSignTexture(owned) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 320;
+    const g = c.getContext('2d');
+    g.fillStyle = owned ? '#103b2d' : '#173829'; g.fillRect(0, 0, 512, 320);
+    g.strokeStyle = '#e5c168'; g.lineWidth = 14; g.strokeRect(14, 14, 484, 292);
+    g.fillStyle = '#f6dc92'; g.textAlign = 'center';
+    g.font = 'bold 68px Georgia, serif'; g.fillText('WA26', 256, 102);
+    g.font = 'bold 44px Georgia, serif'; g.fillText(owned ? 'DEED CLAIMED' : 'FOR SALE', 256, 162);
+    g.fillStyle = '#d7efe4'; g.font = 'bold 22px sans-serif'; g.fillText('CITIZEN RESALE · 80/15/5 · $0 REHEARSAL', 256, 226);
+    return new THREE.CanvasTexture(c);
+  }
+  const wa26SignMat = new THREE.MeshStandardMaterial({ map: makeSignTexture(false), roughness: 0.3 });
+  const wa26Grp = new THREE.Group(); wa26Grp.position.set(-6.2, 1.4, -10.8); wa26Grp.rotation.y = 0.35;
+  const wPed = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.2, 1.1), matEmerald); wPed.position.y = 0.6;
+  const wFrm = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.4, 0.16), matGold); wFrm.position.y = 1.95;
+  const wFac = new THREE.Mesh(new THREE.PlaneGeometry(1.92, 1.24), wa26SignMat); wFac.position.set(0, 1.95, 0.09);
+  wa26Grp.add(wPed, wFrm, wFac); scene.add(wa26Grp);
+
+  // Floating background waterfall sky-islands framing the horizon
+  [[-84, 22, -52, 16], [0, 32, -102, 20], [-115, 34, 48, 17]].forEach(function(ic) {
+    const isl = new THREE.Group(); isl.position.set(ic[0], ic[1], ic[2]);
+    const rk = new THREE.Mesh(new THREE.ConeGeometry(ic[3], ic[3] * 1.5, 14), new THREE.MeshStandardMaterial({ color: 0x9b8d77, roughness: 0.86 }));
+    rk.rotation.x = Math.PI; rk.position.y = -ic[3] * 0.72;
+    const dk = new THREE.Mesh(new THREE.CylinderGeometry(ic[3], ic[3] * 0.94, 1.4, 20), matMarbleWarm);
+    const tp = new THREE.Mesh(new THREE.BoxGeometry(ic[3] * 0.7, ic[3] * 0.42, ic[3] * 0.55), matMarbleWarm); tp.position.y = ic[3] * 0.25;    const rf = new THREE.Mesh(new THREE.ConeGeometry(ic[3] * 0.54, ic[3] * 0.3, 4), matGold); rf.rotation.y = Math.PI / 4; rf.position.y = ic[3] * 0.58;
+    isl.add(rk, dk, tp, rf); scene.add(isl);
+  });
+
+  // --- DISTRICT 2, 3, 4, 5: FULL-SCALE FIFTH-ELEMENT HYPER-CITY METROPOLIS ---
+  // East Grand Viaduct connecting Solar Terrace (x=21) -> Fifth-Element Metropolis Deck (x=42..225, z=-110..135)
+  const eastBridge = new THREE.Mesh(new THREE.BoxGeometry(26, 0.8, 12), matMarbleWarm);
+  eastBridge.position.set(32, -0.4, 11.5); eastBridge.receiveShadow = true;
+  scene.add(eastBridge); floorMeshes.push(eastBridge);
+
+  // Main Metropolis Multi-Block Street & Plaza Deck (with open Fifth-Element vertical canyon shafts around & between avenues!)
+  const cityMainRoadEW = new THREE.Mesh(new THREE.BoxGeometry(190, 1.2, 16), new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.55 }));
+  cityMainRoadEW.rotation.y = 0; cityMainRoadEW.position.set(136, -0.6, 11.5); cityMainRoadEW.receiveShadow = true;
+  scene.add(cityMainRoadEW); floorMeshes.push(cityMainRoadEW);
+
+  // Three North-South Cross-Avenues (District Boulevards) so citizens & players can walk entire city blocks!
+  [68, 128, 188].forEach(function(ax) {
+    const nsRoad = new THREE.Mesh(new THREE.BoxGeometry(16, 1.2, 210), new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.55 }));
+    nsRoad.position.set(ax, -0.6, 11.5); nsRoad.receiveShadow = true;
+    scene.add(nsRoad); floorMeshes.push(nsRoad);
+
+    // Streetlamps & boulevard trees along avenues
+    for (let sz = -78; sz <= 98; sz += 22) {
+      if (Math.abs(sz - 11.5) < 11) continue;
+      [-7.2, 7.2].forEach(function(ox) {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 4.6, 8), matGold);
+        pole.position.set(ax + ox, 2.3, sz);
+        const globe = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), matGlowGold);
+        globe.position.set(ax + ox, 4.75, sz);
+        scene.add(pole, globe);
       });
-      caption.textContent = name === 'inside'
-        ? 'INSIDE PALACE HALL — PLATE 19 · AURELIAN PALACE ROTUNDA INTERIOR DOME'
-        : 'OUTDOOR SKY-DOME — PLATE 18 · AURELIAN SKY-ISLANDS EQUIRECT WORLD';
-      zone.textContent = name === 'inside'
-        ? 'INSIDE THE AURELIAN PALACE · GRAND ROTUNDA HALL · DRAG TO LOOK AROUND'
-        : 'FIFTH-ELEMENT HYPER-CITY LIVE · DRAG TO LOOK AROUND THE SKY-DOME · WALK INSIDE TO ENTER THE PALACE HALL';
-      btnOut.classList.toggle('active-stage', name === 'outdoor');
-      btnIn.classList.toggle('active-stage', name === 'inside');
     }
-    btnOut.addEventListener('click', () => setPlate('outdoor'));
-    btnIn.addEventListener('click', () => setPlate('inside'));
-    setPlate('outdoor');
+  });
 
-    let yaw = 0.6, pitch = 0.02, dragging = false, lastX = 0, lastY = 0, lastInteract = 0;
-    canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; lastInteract = performance.now(); canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      yaw -= (e.clientX - lastX) * 0.0028;
-      pitch = Math.max(-1.2, Math.min(1.2, pitch - (e.clientY - lastY) * 0.0028));
-      lastX = e.clientX; lastY = e.clientY; lastInteract = performance.now();
-    });
-    canvas.addEventListener('pointerup', () => { dragging = false; lastInteract = performance.now(); });
+  // Elevated Maglev Station Platform (District 4: x=128, z=-44, y=0 -> ramp/stairs to y=8.5)
+  const stationPlaza = new THREE.Mesh(new THREE.BoxGeometry(34, 1.2, 28), matMarbleWarm);
+  stationPlaza.position.set(128, -0.6, -44); stationPlaza.receiveShadow = true;
+  scene.add(stationPlaza); floorMeshes.push(stationPlaza);
 
-    function resize() {
-      const w = stage.clientWidth, h = stage.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+  // Aerospace & Robotics Skyport Deck (District 5: x=188, z=-58, y=0)
+  const starportDeck = new THREE.Mesh(new THREE.CylinderGeometry(24, 26, 1.6, 36), matObsidian);
+  starportDeck.position.set(188, -0.8, -58); starportDeck.receiveShadow = true;
+  scene.add(starportDeck); floorMeshes.push(starportDeck);
+  const starportRing = new THREE.Mesh(new THREE.RingGeometry(12, 14.5, 40), matHoloCyan);
+  starportRing.rotation.x = -Math.PI / 2; starportRing.position.set(188, 0.05, -58);
+  scene.add(starportRing);
+
+  // Walkable High-Rise Rooftops Registry (allows landing Sky-Car OR taking instant Glass Sky-Elevator!)
+  const walkableRooftops = [];
+  function createFifthElementSkyscraper(x, z, w, d, bottomY, topY, styleIdx, hasWalkableRoof, roofTitle) {
+    const totalH = topY - bottomY;
+    const mat = towerMaterials[styleIdx % towerMaterials.length];
+    const grp = new THREE.Group();
+
+    // Main skyscraper shaft plunging deep into the Fifth-Element canyon (-115m) up to the sky!
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(w, totalH, d), mat);
+    shaft.position.set(x, bottomY + totalH * 0.5, z);
+    shaft.receiveShadow = true;
+    grp.add(shaft);
+
+    // Street-level golden Neo-Classical arcade trim at y = 0..7m
+    if (topY > 12 && bottomY <= 0) {
+      const podium = new THREE.Mesh(new THREE.BoxGeometry(w + 1.4, 0.7, d + 1.4), matGold);
+      podium.position.set(x, 6.2, z);
+      grp.add(podium);
     }
-    window.addEventListener('resize', resize);
-    resize();
 
-    renderer.setAnimationLoop(() => {
-      if (!dragging && performance.now() - lastInteract > 2500) yaw -= 0.00045;
-      camera.rotation.set(pitch, yaw, 0);
-      renderer.render(scene, camera);
+    if (hasWalkableRoof) {
+      // Flat landable & walkable penthouse rooftop deck with golden balustrade + cyan landing pad!
+      const roofDeck = new THREE.Mesh(new THREE.BoxGeometry(w + 1.6, 1.0, d + 1.6), matMarbleWarm);
+      roofDeck.position.set(x, topY - 0.5, z);
+      roofDeck.receiveShadow = true;
+      scene.add(roofDeck);
+      floorMeshes.push(roofDeck);
+
+      const padRing = new THREE.Mesh(new THREE.RingGeometry(3.8, 4.9, 32), matHoloCyan);
+      padRing.rotation.x = -Math.PI / 2;
+      padRing.position.set(x, topY + 0.05, z);
+      scene.add(padRing);
+
+      // Golden corner beacons on rooftop
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(c) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 2.2, 8), matGold);
+        post.position.set(x + c[0] * (w * 0.48), topY + 1.1, z + c[1] * (d * 0.48));
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.38, 10, 10), matHoloCyan);
+        orb.position.set(x + c[0] * (w * 0.48), topY + 2.35, z + c[1] * (d * 0.48));
+        scene.add(post, orb);
+      });
+
+      walkableRooftops.push({ x: x, z: z, halfW: (w + 1.2) * 0.5, halfD: (d + 1.2) * 0.5, y: topY, title: roofTitle });
+    } else {
+      // Art-Deco setback crown + golden dome or spire
+      const crownH = 14 + (styleIdx % 3) * 6;
+      const crown = new THREE.Mesh(new THREE.BoxGeometry(w * 0.68, crownH, d * 0.68), mat);
+      crown.position.set(x, topY + crownH * 0.5, z);
+      grp.add(crown);
+
+      if (styleIdx % 2 === 0) {
+        const spire = new THREE.Mesh(new THREE.ConeGeometry(w * 0.22, 22, 8), matGold);
+        spire.position.set(x, topY + crownH + 11, z);
+        grp.add(spire);
+      } else {
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(w * 0.30, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), matGold);
+        dome.position.set(x, topY + crownH, z);
+        grp.add(dome);
+      }
+    }
+
+    // Glowing horizontal neon/gold sky-trim band
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.5, 1.1, d + 0.5), styleIdx % 3 === 0 ? matHoloCyan : matGlowGold);
+    trim.position.set(x, topY - 1.2, z);
+    grp.add(trim);
+
+    scene.add(grp);
+  }
+
+  // Flagship Walkable Supertall High-Rise #1: Apex Fifth-Element Penthouse Tower (+84m Rooftop right beside Grand Boulevard!)
+  createFifthElementSkyscraper(96, 36, 24, 24, -115, 84, 0, true, 'APEX FIFTH-ELEMENT PENTHOUSE ROOFTOP (+84m)');
+  // Glass Sky-Elevator glowing pad at street level (x=82, z=24)
+  const elevatorPad = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.5, 0.3, 24), matHoloCyan);
+  elevatorPad.position.set(82, 0.15, 23); scene.add(elevatorPad);
+  const elevatorBeam = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 84, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0x57e2ff, transparent: true, opacity: 0.18, side: THREE.DoubleSide }));
+  elevatorBeam.position.set(82, 42, 23); scene.add(elevatorBeam);
+
+  // Walkable High-Rise #2: Sky-Garden Observatory Tower (+62m Rooftop)
+  createFifthElementSkyscraper(156, 36, 22, 22, -115, 62, 1, true, 'SKY-GARDEN OBSERVATORY HIGH-RISE ROOFTOP (+62m)');
+
+  // 66 Additional Full-Scale Skyscrapers filling the East Metropolis Grid & surrounding Canyon Horizon!
+  const blockLots = [
+    [96, -14, 20, 20, 108], [96, -68, 22, 22, 128], [96, 76, 22, 20, 96],
+    [156, -14, 20, 20, 118], [156, -72, 24, 22, 142], [156, 78, 22, 22, 112],
+    [48, -22, 18, 18, 76], [48, 44, 18, 18, 82], [48, 84, 20, 20, 104], [48, -68, 20, 20, 115],
+    [216, -14, 24, 24, 134], [216, 38, 24, 22, 124], [216, 84, 26, 24, 148], [216, -92, 26, 24, 156]
+  ];
+  blockLots.forEach(function(b, idx) {
+    createFifthElementSkyscraper(b[0], b[1], b[2], b[3], -115, b[4], idx + 2, false, '');
+  });
+
+  // Outer Fifth-Element Megacity Horizon Ring (52 massive skyscrapers framing the 360° skyline)
+  for (let i = 0; i < 52; i++) {
+    const ang = (i / 52) * Math.PI * 2;
+    // Keep West waterfall sunset corridor slightly open so golden god-rays shine across the islands
+    if (Math.cos(ang) < -0.78 && Math.abs(Math.sin(ang)) < 0.45) continue;
+    const rad = 250 + (i % 3) * 58;
+    const tx = 80 + Math.cos(ang) * rad;
+    const tz = 10 + Math.sin(ang) * rad;
+    const w = 22 + (i % 4) * 6;
+    const topH = 95 + ((i * 29) % 130);
+    createFifthElementSkyscraper(tx, tz, w, w, -135, topH, i, false, '');
+  }
+
+  // --- 3 ELEVATED MAGLEV MONORAIL RAIL LOOPS & 6 ARTICULATED SKY-TRAINS (#228) ---
+  const maglevTrains = [];
+  function buildMaglevLoop(ptsArray, trainCount, speed) {
+    const curve = new THREE.CatmullRomCurve3(ptsArray.map(function(p) { return new THREE.Vector3(p[0], p[1], p[2]); }), true);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 1.15, 10, true), matBronze);
+    const glowRail = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.34, 8, true), matHoloCyan);
+    glowRail.position.y = 0.95;
+    scene.add(tube, glowRail);
+
+    // Support viaduct arches along the rail loop
+    for (let p = 0; p < 14; p++) {
+      const pt = curve.getPointAt(p / 14);
+      if (pt.x > 35 && pt.x < 225) {
+        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 1.05, pt.y + 95, 10), matMarble);
+        pillar.position.set(pt.x, pt.y - (pt.y + 95) * 0.5, pt.z);
+        scene.add(pillar);
+      }
+    }
+
+    for (let t = 0; t < trainCount; t++) {
+      const trainCars = [];
+      for (let c = 0; c < 4; c++) {
+        const carGrp = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.3, 6.8), c === 0 ? matGold : matMarbleWarm);
+        const win = new THREE.Mesh(new THREE.BoxGeometry(2.72, 0.65, 5.6), matHoloCyan);
+        win.position.y = 0.35;
+        carGrp.add(body, win);
+        if (c === 0) {
+          const nose = new THREE.Mesh(new THREE.ConeGeometry(1.35, 2.6, 12), matGold);
+          nose.rotation.x = Math.PI / 2; nose.position.z = 4.6;
+          carGrp.add(nose);
+        }
+        scene.add(carGrp);
+        trainCars.push(carGrp);
+      }
+      maglevTrains.push({ curve: curve, u: t / trainCount, speed: speed, cars: trainCars });
+    }
+  }
+
+  // Loop 1: Inner Palace-to-Metropolis Scenic Maglev (passes Maglev Station at x=128, z=-44, y=14)
+  buildMaglevLoop([
+    [36, 16, -42], [128, 14, -44], [202, 18, -28], [206, 22, 56], [128, 20, 72], [40, 18, 52], [18, 15, 11.5]
+  ], 2, 0.024);
+
+  // Loop 2: Mid-Altitude Skyscraper Canyon Express (y = 42..54m)
+  buildMaglevLoop([
+    [-25, 42, -68], [85, 46, -88], [225, 50, -64], [235, 48, 88], [95, 44, 102], [-35, 40, 62]
+  ], 2, 0.019);
+
+  // Loop 3: High-Altitude Waterfall-to-Tower Sky-Ring (y = 74..88m)
+  buildMaglevLoop([
+    [-75, 74, -45], [55, 82, -110], [215, 86, -85], [240, 82, 95], [60, 78, 118], [-78, 72, 45]
+  ], 2, 0.016);
+
+  // --- 90 FIFTH-ELEMENT MULTI-TIER FLYING CARS & GOLDEN SKY-CABS (#226) ---
+  function buildFlyingSkyCar(hullColor, scale, isHero) {
+    const g = new THREE.Group();
+    const hullMat = new THREE.MeshStandardMaterial({ color: hullColor, roughness: 0.20, metalness: 0.84 });
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.82, 4.9), hullMat);
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.62, 2.35), matGlass);
+    cabin.position.set(0, 0.64, -0.15);
+    const nose = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.55, 1.1), matGold);
+    nose.position.set(0, -0.05, 2.65);
+    const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.14, 1.8), matGold);
+    wingL.position.set(-1.4, -0.1, -0.4);
+    const wingR = wingL.clone(); wingR.position.x = 1.4;
+    const headL = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 8), matGlowGold);
+    headL.position.set(-0.72, 0.05, 3.18);
+    const headR = headL.clone(); headR.position.x = 0.72;
+    const thrL = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.30, 0.35, 10), isHero ? matHoloCyan : matGlowRed);
+    thrL.rotation.x = Math.PI / 2; thrL.position.set(-0.68, 0.0, -2.55);
+    const thrR = thrL.clone(); thrR.position.x = 0.68;
+    g.add(chassis, cabin, nose, wingL, wingR, headL, headR, thrL, thrR);
+    g.scale.setScalar(scale);
+    return g;
+  }
+
+  const trafficCars = [];
+  const trafficTiers = [
+    { y: -18, rx: 105, rz: 78, cx: 125, cz: 12, count: 18, dir: 1 },
+    { y: 11,  rx: 86,  rz: 64, cx: 118, cz: 12, count: 20, dir: -1 },
+    { y: 34,  rx: 125, rz: 92, cx: 110, cz: 10, count: 20, dir: 1 },
+    { y: 62,  rx: 152, rz: 110, cx: 100, cz: 8, count: 16, dir: -1 },
+    { y: 94,  rx: 178, rz: 128, cx: 95,  cz: 8, count: 16, dir: 1 }
+  ];
+  const cabPalette = [0xe8b938, 0xdca32e, 0xf2efe6, 0x2b8da8, 0xa83832, 0x323b48];
+  trafficTiers.forEach(function(tier, tIdx) {
+    for (let i = 0; i < tier.count; i++) {
+      const car = buildFlyingSkyCar(cabPalette[(i + tIdx) % cabPalette.length], 0.95 + (i % 3) * 0.16, false);
+      car.userData = {
+        cx: tier.cx, cz: tier.cz,
+        rx: tier.rx + ((i * 13) % 26) - 13,
+        rz: tier.rz + ((i * 17) % 22) - 11,
+        y: tier.y + ((i % 5) - 2) * 2.4,
+        angle: (i / tier.count) * Math.PI * 2,
+        speed: (0.11 + (i % 4) * 0.03) * tier.dir,
+        phase: i * 0.7
+      };
+      trafficCars.push(car);
+      scene.add(car);
+    }
+  });
+
+  // Player's Own Flyable Golden Fifth-Element Sky-Car (parked ready on East Terrace Sky-Pad, or summoned anywhere with [F]!)
+  const playerSkyCar = buildFlyingSkyCar(0xf2c44e, 1.22, true);
+  playerSkyCar.position.set(17.5, 1.15, 11.5);
+  playerSkyCar.rotation.y = Math.PI / 2;
+  scene.add(playerSkyCar);
+
+  // Orbital Aerospace Shuttle at District 5 Starport (#231)
+  const orbitalShuttle = new THREE.Group();
+  const shBody = new THREE.Mesh(new THREE.ConeGeometry(3.4, 15, 16), matMarbleWarm);
+  const shGold = new THREE.Mesh(new THREE.CylinderGeometry(3.42, 3.8, 4.2, 16), matGold);
+  shGold.position.y = -5.5;
+  const shWing = new THREE.Mesh(new THREE.BoxGeometry(13.5, 0.35, 4.2), matGold);
+  shWing.position.y = -5.8;
+  const shGlow = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.8, 2.2, 14), matHoloCyan);
+  shGlow.position.y = -8.2;
+  orbitalShuttle.add(shBody, shGold, shWing, shGlow);
+  orbitalShuttle.position.set(188, 9, -58);
+  scene.add(orbitalShuttle);
+
+  // --- HYPER-3D MOVABLE OBJECTS (#266-#269) ---
+  const movableObjects = [];
+  let selectedObject = null;
+  let carryingWithAvatar = false;
+
+  const selectionGizmo = new THREE.Group();
+  const gizmoBox = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.2), new THREE.MeshBasicMaterial({ color: 0x57e2ff, wireframe: true, transparent: true, opacity: 0.72 }));
+  gizmoBox.position.y = 1.3;
+  selectionGizmo.add(gizmoBox);
+  scene.add(selectionGizmo);
+
+  function getSurfaceHeight(x, z, currentY) {
+    // Check walkable high-rise rooftops first if player is elevated
+    for (let i = 0; i < walkableRooftops.length; i++) {
+      const rf = walkableRooftops[i];
+      if (Math.abs(x - rf.x) <= rf.halfW && Math.abs(z - rf.z) <= rf.halfD) {
+        if (currentY === undefined || currentY > rf.y - 12) return rf.y;
+      }
+    }
+    if (x < -21.0 && Math.abs(z - 11.5) < 14.0) return 0.0;
+    if (x >= -15.5 && x <= 15.5 && z <= -3.3 && z >= -29.0) return 1.4;
+    if (x >= -6.5 && x <= 6.5 && z < 0.0 && z > -3.3) return ((0.0 - z) / 3.3) * 1.4;
+    return 0.0;
+  }
+
+  function registerMovableHyperObject(rootGroup, label, partsList) {
+    partsList.forEach(function(part) {
+      part.userData.restPos = part.position.clone();
+      const d = part.position.clone().sub(new THREE.Vector3(0, 1.0, 0));
+      if (d.lengthSq() < 0.01) d.set(0, 1, 0);
+      part.userData.explodeDir = d.normalize();
+      part.userData.hyperRoot = rootGroup;
+      part.castShadow = true;
     });
+    rootGroup.userData = { isHyperMovable: true, label: label, parts: partsList, bangFactor: 0, yOffset: 0 };
+    scene.add(rootGroup);
+    movableObjects.push(rootGroup);
+    return rootGroup;
+  }
 
-    window.__WORLD01_DOME = {
-      getState() { return { plate: currentPlate, plateLoaded, yaw, pitch }; },
-      setPlate,
-    };
-  </script>
+  function createHyperOliveTree(x, z, yBase, label) {
+    const grp = new THREE.Group();
+    grp.position.set(x, yBase, z);
+    const planter = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.58, 0.82, 16), matMarble.clone()); planter.position.y = 0.41;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.77, 0.07, 10, 16), matGold.clone()); rim.rotation.x = Math.PI / 2; rim.position.y = 0.82;
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 1.45, 14), pbrPresets.bark.clone()); trunk.position.y = 1.45;
+    const c1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.92, 1), pbrPresets.foliage.clone()); c1.position.set(0, 2.45, 0);
+    const c2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.60, 1), pbrPresets.foliage.clone()); c2.position.set(0.5, 2.18, 0.25);
+    const parts = [planter, rim, trunk, c1, c2];
+    parts.forEach(function(p) { grp.add(p); });
+    return registerMovableHyperObject(grp, label, parts);
+  }
 
-  <script type="module">
-    import * as LaneModule from '../v72_organism/lanes/lane18_hyper_3d4d_400/index.mjs';
-    import { initHyper3d4dShowroom } from '../v72_organism/showrooms/hyper_3d4d_showroom_266_269_engine.mjs';
-    initHyper3d4dShowroom({"softwareId":266,"suiteCode":"SUITE-HYPER-3D-CREATOR-100","title":"SUITE-HYPER-3D-CREATOR-100 ($10M-$100M Pro Creator Hyper-3D Studio — Parametric Quad-Mesh, BANG Part-Splitting, 4-Channel PBR & Auto-Rigging)","family":"HYPER_3D4D","familySuiteCount":4,"megaBundleCode":"SUITE-HYPER-3D4D-400","retailUsdCents":"999900","coinPriceUsdCents":"899910","bundleRetailUsdCents":"9999900","bundleCoinUsdCents":"8999910","skinId":292,"defaultFrame":96,"driveVideoSkin":{"fileName":"79_THE_NEW_ENTRY_COIN_SEPARATION.mp4","driveFileId":"1dkN6uVsbsokmz2JN9jQ0bYQEreoXpAJ6","driveUrl":"https://drive.google.com/file/d/1dkN6uVsbsokmz2JN9jQ0bYQEreoXpAJ6/view","sizeLabel":"6.7 MB","resolution":"1080p MP4"},"solverDefaults":{"a":1,"b":1,"c":1,"d":1}}, LaneModule);
-  </script>
+  function createHyperAstrolabe(x, z, yBase, label) {
+    const grp = new THREE.Group(); grp.position.set(x, yBase, z);
+    const r0 = new THREE.Mesh(new THREE.RingGeometry(1.15, 1.95, 36), matHoloCyan.clone()); r0.rotation.x = -Math.PI / 2; r0.position.y = 0.04;
+    const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.06, 14, 40), matGold.clone()); r1.position.y = 2.05; r1.rotation.x = 0.45;
+    const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.05, 14, 40), matBronze.clone()); r2.position.y = 2.05; r2.rotation.y = 0.8;
+    const sun = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 1), pbrPresets.holo.clone()); sun.position.y = 2.05;
+    const parts = [r0, r1, r2, sun];
+    parts.forEach(function(p) { grp.add(p); });
+    return registerMovableHyperObject(grp, label, parts);
+  }
+
+  function createHyperCrateOrMech(x, z, yBase, label, isMech) {
+    const grp = new THREE.Group(); grp.position.set(x, yBase, z);
+    if (isMech) {
+      const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.85, 0.6, 8), matObsidian.clone()); b1.position.y = 0.3;
+      const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.68, 18, 16), matMarbleWarm.clone()); b2.position.y = 1.15;
+      const b3 = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 12, 24), pbrPresets.holo.clone()); b3.position.set(0, 1.15, 0.62);
+      const b4 = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.45, 0.55), matGold.clone()); b4.position.y = 1.22;
+      [b1, b2, b3, b4].forEach(function(p) { grp.add(p); });
+      return registerMovableHyperObject(grp, label, [b1, b2, b3, b4]);
+    }
+    const h = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.92, 1.15), matGold.clone()); h.position.y = 0.46;
+    const l = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.18, 1.22), matObsidian.clone()); l.position.y = 0.98;
+    const cL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.85, 1.24), matBronze.clone()); cL.position.set(-0.48, 0.5, 0);
+    const cR = cL.clone(); cR.position.x = 0.48;
+    [h, l, cL, cR].forEach(function(p) { grp.add(p); });
+    return registerMovableHyperObject(grp, label, [h, l, cL, cR]);
+  }
+
+  const tree1 = createHyperOliveTree(-8.5, -6.2, 1.4, 'Mediterranean Olive Tree #1 (Palace)');
+  createHyperOliveTree(8.5, -6.2, 1.4, 'Mediterranean Olive Tree #2 (Palace)');
+  createHyperOliveTree(62, 4.5, 0.0, 'Fifth-Element Boulevard Tree #3');
+  createHyperOliveTree(96, 36, 84.0, 'Apex Penthouse Rooftop Sky-Tree (+84m)');
+  const centerAstrolabe = createHyperAstrolabe(1.6, -12.6, 1.4, 'Golden Armillary Astrolabe (Palace)');
+  createHyperAstrolabe(96, 31, 84.0, 'Penthouse Rooftop Holo-Beacon (+84m)');
+  const crate1 = createHyperCrateOrMech(3.9, -15.8, 1.4, 'Hyper-3D Cargo Crate #1', false);
+  createHyperCrateOrMech(74, 16.5, 0.0, 'Boulevard Robotics Mech Pod', true);
+
+  function selectHyperObject(obj) {
+    selectedObject = obj;
+    document.getElementById('sel-obj-label').textContent = 'Selected: ' + obj.userData.label + ' (' + obj.userData.parts.length + ' Parts)';
+    document.getElementById('inp-bang').value = obj.userData.bangFactor || 0;
+    document.getElementById('lbl-bang-val').textContent = (obj.userData.bangFactor || 0).toFixed(2);
+  }
+  selectHyperObject(tree1);
+
+  // --- HUMANOID CAST, WALKING CITIZENS & ANIMATED 3D COMPANION PETS ---
+  function buildHyperHumanoid(cfg) {
+    const root = new THREE.Group();
+    const pMat = new THREE.MeshStandardMaterial({ color: cfg.armorColor, roughness: 0.25, metalness: 0.85 });
+    const tMat = new THREE.MeshStandardMaterial({ color: cfg.trimColor, roughness: 0.20, metalness: 0.92 });
+    const gMat = new THREE.MeshBasicMaterial({ color: cfg.coreColor });
+    const sMat = new THREE.MeshStandardMaterial({ color: cfg.skinColor || 0xd8a984, roughness: 0.55 });
+
+    const hips = new THREE.Group(); hips.position.y = 1.0; root.add(hips);
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.2, 0.64, 16), pMat); torso.position.y = 0.34;
+    const chest = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.35, 0.28), tMat); chest.position.set(0, 0.42, 0.05);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), gMat); core.position.set(0, 0.42, 0.21);
+    hips.add(torso, chest, core);
+
+    if (cfg.hasCape) {
+      const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.2), new THREE.MeshStandardMaterial({ color: cfg.capeColor, roughness: 0.6, side: THREE.DoubleSide }));
+      cape.position.set(0, 0.04, -0.22); cape.rotation.x = 0.14; hips.add(cape);
+    }
+
+    const headGroup = new THREE.Group(); headGroup.position.y = 0.81;
+    headGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), (cfg.isCyborg || cfg.isTalos) ? pMat : sMat));
+    if (cfg.isCyborg || cfg.isTalos) {
+      const v = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.055, 0.08), gMat);
+      v.position.set(0, 0.02, 0.13); headGroup.add(v);
+    }
+    hips.add(headGroup);
+
+    function limb(r1, r2, len) {
+      const p = new THREE.Group();
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, len, 10), pMat);
+      m.position.y = -len * 0.5; p.add(m); return p;
+    }
+    const armL = limb(0.075, 0.06, 0.62); armL.position.set(-0.33, 0.56, 0);
+    const armR = limb(0.075, 0.06, 0.62); armR.position.set(0.33, 0.56, 0);
+    const legL = limb(0.105, 0.075, 0.96); legL.position.set(-0.135, 0.02, 0);
+    const legR = limb(0.105, 0.075, 0.96); legR.position.set(0.135, 0.02, 0);
+    hips.add(armL, armR, legL, legR);
+
+    root.userData = { hips: hips, armL: armL, armR: armR, legL: legL, legR: legR };
+    return root;
+  }
+
+  function buildCompanionPet(bodyHex, glowHex) {
+    const pet = new THREE.Group();
+    const bMat = new THREE.MeshStandardMaterial({ color: bodyHex, roughness: 0.24, metalness: 0.86 });
+    const gMat = new THREE.MeshBasicMaterial({ color: glowHex });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.30, 0.72), bMat); body.position.y = 0.44;
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.26, 0.32), bMat); head.position.set(0, 0.64, 0.40);
+    const earL = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.16, 6), bMat); earL.position.set(-0.09, 0.82, 0.40);
+    const earR = earL.clone(); earR.position.x = 0.09;
+    const eyes = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.05, 0.06), gMat); eyes.position.set(0, 0.66, 0.55);
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.32, 6), gMat); tail.position.set(0, 0.60, -0.42); tail.rotation.x = -0.6;
+    const legs = [];
+    [[-0.13, 0.24], [0.13, 0.24], [-0.13, -0.24], [0.13, -0.24]].forEach(function(lp) {
+      const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.34, 8), bMat);
+      lg.position.set(lp[0], 0.17, lp[1]);
+      pet.add(lg); legs.push(lg);
+    });
+    pet.add(body, head, earL, earR, eyes, tail);
+    pet.userData = { legs: legs, tail: tail };
+    return pet;
+  }
+
+  const aurelian = buildHyperHumanoid({ armorColor: 0xc99b3b, trimColor: 0xf4d57e, coreColor: 0xffd269, hasCape: true, capeColor: 0x6b441b });
+  aurelian.position.set(0, 0, 8.5);
+  scene.add(aurelian);
+
+  // Loyal Golden Cyber-Hound Companion Pet walking with Aurelian & Ivo v44!
+  const playerPet = buildCompanionPet(0xe5be5e, 0x57e2ff);
+  playerPet.position.set(-1.3, 0, 9.2);
+  scene.add(playerPet);
+
+  const ivo = buildHyperHumanoid({ armorColor: 0xd8b35a, trimColor: 0x182232, coreColor: 0x57e2ff, isCyborg: true });
+  ivo.position.set(1.8, 0, 8.8);
+  scene.add(ivo);
+
+  const seraVane = buildHyperHumanoid({ armorColor: 0x1a5c44, trimColor: 0xd9b45a, coreColor: 0x34e0a1, hasCape: true, capeColor: 0x124231 });
+  seraVane.position.set(-4.1, 1.4, -10.8); seraVane.rotation.y = 0.35;
+  scene.add(seraVane);
+
+  const talos334 = buildHyperHumanoid({ armorColor: 0x9b7236, trimColor: 0xdcb458, coreColor: 0x57e2ff, isTalos: true });
+  talos334.scale.setScalar(1.16); talos334.position.set(4.5, 1.4, -13.6); talos334.rotation.y = -0.45;
+  scene.add(talos334);
+
+  const solnik = buildHyperHumanoid({ armorColor: 0xe3be63, trimColor: 0xf7df9c, coreColor: 0xffb830, hasCape: true, capeColor: 0x8c6d2e });
+  solnik.position.set(-3.2, 0, 10.8); solnik.rotation.y = 0.4;
+  scene.add(solnik);
+
+  // Walking Boulevard Citizens, RRT* Patrol Bots & Street Pets across the Fifth-Element avenues!
+  const streetStrollers = [];
+  const citizenColors = [0x36688d, 0x8c4a32, 0x3d7a5a, 0x9b7236, 0x6a4f8c, 0xc89f44];
+  [68, 128, 188].forEach(function(ax, aIdx) {
+    for (let k = 0; k < 4; k++) {
+      const isBot = k === 3;
+      const npc = buildHyperHumanoid({
+        armorColor: citizenColors[(aIdx * 4 + k) % citizenColors.length],
+        trimColor: 0xe5c168,
+        coreColor: isBot ? 0x57e2ff : 0xffdf91,
+        isTalos: isBot
+      });
+      const pet = k % 2 === 0 ? buildCompanionPet(0xc99c42, 0x34e0a1) : null;
+      if (pet) scene.add(pet);
+      scene.add(npc);
+      streetStrollers.push({
+        npc: npc, pet: pet,
+        x: ax + (k % 2 === 0 ? -5.6 : 5.6),
+        z: -60 + k * 38,
+        dir: k % 2 === 0 ? 1 : -1,
+        speed: 2.3 + (k % 3) * 0.5
+      });
+    }
+  });
+
+  // Floating Nameplates
+  const nameplateLayer = document.getElementById('nameplate-layer');
+  const charRoster = [
+    { mesh: aurelian, slot: 'CUSTOMER AVATAR', name: 'AURELIAN', role: 'WALK & SKY-CAR PILOT', onClick: function() { showDialogue('AURELIAN — HYPER-CITY EXPLORER', 'Walk any street, bridge, or palace rotunda, or press [F] / FLY SKY-CAR to lift off and fly straight between the Fifth-Element high-rises and land on the +84m Penthouse Rooftop!'); } },
+    { mesh: ivo, slot: 'CUSTOMER AI CYBORG', name: 'IVO v44', role: 'PERSONAL AI CO-PILOT', onClick: function() { openModal('modal-ivo'); } },
+    { mesh: seraVane, slot: 'W15 ENVOY', name: 'SERA VANE', role: 'WA26 PROPERTY AUTHORITY', onClick: function() { openModal('modal-wa26'); } },
+    { mesh: talos334, slot: 'SOFTWARE #334', name: 'BRONZE TALOS', role: '7-DOF MUJOCO ROBOTICS', onClick: function() { openModal('modal-soft334'); solveRoboticsIK(); } },
+    { mesh: solnik, slot: '#001 KEEPER', name: 'SOLNIK', role: 'SKY-ISLANDS & CITY GUIDE', onClick: function() { showDialogue('#001 SOLNIK — TWO WORLDS UNITED', 'West takes you across the 24k-Gold Suspension Sky-Bridge to the Waterfall Temple Islands; East takes you straight down Fifth-Element Grand Boulevard, Maglev Station, and High-Rise Towers!'); } }
+  ];
+  charRoster.forEach(function(item) {
+    const el = document.createElement('div');
+    el.className = 'char-tag';
+    el.innerHTML = '<div class="slot">' + item.slot + '</div><div class="name">' + item.name + '</div><div class="role">' + item.role + '</div>';
+    el.addEventListener('click', item.onClick);
+    nameplateLayer.appendChild(el);
+    item.el = el;
+  });
+
+  // --- MOVEMENT MODES: 'walk' | 'fly' | 'train' ---
+  let activeMode = 'walk';
+  let flySpeed = 0;
+  let camYaw = 0.0;
+  let camPitch = 0.18;
+  let camDist = 8.5;
+  let walkTarget = null;
+  let doorsOpenFactor = 1.0;
+  const keys = {};
+
+  const quest = { step1: false, step2: false, step3: false };
+  function syncHudBadge() {
+    const yNow = activeMode === 'fly' ? playerSkyCar.position.y : aurelian.position.y;
+    document.getElementById('quest-xp-badge').textContent = 'ALT: ' + Math.round(yNow) + 'm · ' + activeMode.toUpperCase();
+    const doneCount = (quest.step1 ? 1 : 0) + (quest.step2 ? 1 : 0) + (quest.step3 ? 1 : 0);
+    document.getElementById('quest-bar').style.width = (20 + doneCount * 26.6) + '%';
+    document.getElementById('q-step-1').className = 'quest-step ' + (quest.step1 ? 'done' : 'active');
+    document.getElementById('q-step-2').className = 'quest-step ' + (quest.step2 ? 'done' : 'active');
+    document.getElementById('q-step-3').className = 'quest-step ' + (quest.step3 ? 'done' : '');
+  }
+
+  function setActiveMode(nextMode) {
+    activeMode = nextMode;
+    const flyBtn = document.getElementById('btn-fly-toggle');
+    const trnBtn = document.getElementById('btn-ride-train');
+    const fltPad = document.getElementById('flight-pad');
+
+    flyBtn.classList.toggle('active-mode', activeMode === 'fly');
+    trnBtn.classList.toggle('active-mode', activeMode === 'train');
+    fltPad.classList.toggle('visible', activeMode === 'fly');
+
+    if (activeMode === 'fly') {
+
+      flyBtn.textContent = 'EXIT SKY-CAR (F)';
+      playerSkyCar.position.set(aurelian.position.x, Math.max(aurelian.position.y + 2.2, 3.0), aurelian.position.z);
+      playerSkyCar.rotation.y = camYaw + Math.PI;
+      aurelian.visible = false; ivo.visible = false; playerPet.visible = false;
+      flySpeed = 0;
+      quest.step2 = true;
+    } else if (activeMode === 'walk') {
+
+      flyBtn.textContent = 'FLY SKY-CAR (F)';
+      // Land cleanly on nearest rooftop, street, bridge, or terrace!
+      const lx = aurelian.visible ? aurelian.position.x : playerSkyCar.position.x;
+      const lz = aurelian.visible ? aurelian.position.z : playerSkyCar.position.z;
+      const ly = getSurfaceHeight(lx, lz, playerSkyCar.position.y);
+      aurelian.position.set(lx, ly, lz);
+      ivo.position.set(lx + 1.8, ly, lz + 0.6);
+      playerPet.position.set(lx - 1.3, ly, lz + 0.6);
+      playerSkyCar.position.set(lx + 3.8, ly + 1.05, lz - 1.5);
+      aurelian.visible = true; ivo.visible = true; playerPet.visible = true;
+    } else if (activeMode === 'train') {
+
+      flyBtn.textContent = 'FLY SKY-CAR (F)';
+      aurelian.visible = true; ivo.visible = true; playerPet.visible = true;
+      quest.step3 = true;
+    }
+    syncHudBadge();
+  }
+
+  document.getElementById('btn-fly-toggle').addEventListener('click', function() {
+    setActiveMode(activeMode === 'fly' ? 'walk' : 'fly');
+  });
+  document.getElementById('btn-ride-train').addEventListener('click', function() {
+    setActiveMode(activeMode === 'train' ? 'walk' : 'train');
+  });
+  document.getElementById('btn-city-spec').addEventListener('click', function() {
+    openModal('modal-spec');
+  });
+
+  // Walkable bounds across ALL 5 connected neighborhoods + high-rise rooftops!
+  function clampCityWalk(nx, nz, curY) {
+    // 1. Check if currently standing on a walkable high-rise rooftop
+    for (let i = 0; i < walkableRooftops.length; i++) {
+      const rf = walkableRooftops[i];
+      if (Math.abs(curY - rf.y) < 3.0) {
+        return [
+          Math.max(rf.x - rf.halfW + 0.8, Math.min(rf.x + rf.halfW - 0.8, nx)),
+          Math.max(rf.z - rf.halfD + 0.8, Math.min(rf.z + rf.halfD - 0.8, nz))
+        ];
+      }
+    }
+    // 2. West Sky-Bridge & West Waterfall Island
+    if (nx < -19.5 && Math.abs(nz - 11.5) < 2.5 && nx > -49.0) {
+      return [nx, Math.max(9.4, Math.min(13.6, nz))];
+    }
+    if (nx <= -48.5) {
+      const dx = nx + 61, dz = nz - 11.5, d = Math.hypot(dx, dz);
+      return d > 12.0 ? [-61 + (dx / d) * 12.0, 11.5 + (dz / d) * 12.0] : [nx, nz];
+    }
+    // 3. East Fifth-Element Grand Boulevard & Cross-Avenues + Plazas
+    if (nx > 19.5) {
+      const clX = Math.max(19.5, Math.min(226, nx));
+      const clZ = Math.max(-92, Math.min(112, nz));
+      return [clX, clZ];
+    }
+    // 4. Palace Rotunda & Central Solar Terrace
+    if (nz <= -3.5) {
+      return [Math.max(-13.8, Math.min(13.8, nx)), Math.max(-27.2, nz)];
+    }
+    const dist = Math.hypot(nx, nz - 11.5);
+    if (dist > 21.2 && nx < 19.5 && nx > -19.5) {
+      const s = 21.2 / dist;
+      return [nx * s, 11.5 + (nz - 11.5) * s];
+    }
+    return [nx, nz];
+  }
+
+  window.addEventListener('keydown', function(e) {
+    if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
+    keys[e.code] = true;
+    walkTarget = null;
+    if (e.code === 'KeyF') setActiveMode(activeMode === 'fly' ? 'walk' : 'fly');
+    if (e.code === 'KeyG') toggleCarrySelected();
+    if (e.code === 'KeyR' && selectedObject) selectedObject.rotation.y += Math.PI / 4;
+  });
+  window.addEventListener('keyup', function(e) { keys[e.code] = false; });
+
+  document.querySelectorAll('.pad-btn').forEach(function(btn) {
+    const k = btn.getAttribute('data-key');
+    btn.addEventListener('pointerdown', function(ev) { ev.preventDefault(); keys[k] = true; walkTarget = null; });
+    btn.addEventListener('pointerup', function() { keys[k] = false; });
+    btn.addEventListener('pointerleave', function() { keys[k] = false; });
+  });
+
+  const raycaster = new THREE.Raycaster();
+  let pointerMode = 'none', dragMoved = false, lastMX = 0, lastMY = 0;
+  function normMouse(e) {
+    return new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+  }
+
+  renderer.domElement.addEventListener('pointerdown', function(e) {
+    dragMoved = false; lastMX = e.clientX; lastMY = e.clientY;
+    raycaster.setFromCamera(normMouse(e), camera);
+    const parts = [];
+    movableObjects.forEach(function(g) { g.userData.parts.forEach(function(p) { parts.push(p); }); });
+    const hits = raycaster.intersectObjects(parts, false);
+    if (hits.length > 0 && hits[0].object.userData.hyperRoot) {
+      selectHyperObject(hits[0].object.userData.hyperRoot);
+      pointerMode = 'drag-object';
+      return;
+    }
+    pointerMode = 'orbit';
+  });
+
+  window.addEventListener('pointermove', function(e) {
+    if (pointerMode === 'none') return;
+    const dx = e.clientX - lastMX, dy = e.clientY - lastMY;
+    if (Math.hypot(dx, dy) > 4) dragMoved = true;
+    if (pointerMode === 'drag-object' && selectedObject) {
+      raycaster.setFromCamera(normMouse(e), camera);
+      const fh = raycaster.intersectObjects(floorMeshes, false);
+      if (fh.length > 0) {
+        selectedObject.position.set(fh[0].point.x, fh[0].point.y + (selectedObject.userData.yOffset || 0), fh[0].point.z);
+      }
+    } else if (pointerMode === 'orbit') {
+      camYaw -= dx * 0.0055;
+      camPitch = Math.max(-0.25, Math.min(1.25, camPitch + dy * 0.0045));
+    }
+    lastMX = e.clientX; lastMY = e.clientY;
+  });
+
+  window.addEventListener('pointerup', function(e) {
+    if (pointerMode === 'orbit' && !dragMoved && activeMode === 'walk' && e.target === renderer.domElement) {
+      raycaster.setFromCamera(normMouse(e), camera);
+      const fh = raycaster.intersectObjects(floorMeshes, false);
+      if (fh.length > 0) walkTarget = fh[0].point.clone();
+    }
+    pointerMode = 'none';
+  });
+
+  renderer.domElement.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    camDist = Math.max(4.0, Math.min(320, camDist + e.deltaY * 0.09));
+  }, { passive: false });
+
+  // Hyper-3D Dock Controls
+  function toggleCarrySelected() {
+    carryingWithAvatar = !carryingWithAvatar;
+    const btn = document.getElementById('btn-carry-toggle');
+    btn.textContent = carryingWithAvatar ? 'DROP (G)' : 'CARRY (G)';
+    btn.classList.toggle('active-mode', carryingWithAvatar);
+  }
+  document.getElementById('btn-carry-toggle').addEventListener('click', toggleCarrySelected);
+  document.getElementById('btn-lift-up').addEventListener('click', function() {
+    if (!selectedObject) return;
+    selectedObject.userData.yOffset = (selectedObject.userData.yOffset || 0) + 0.6;
+    selectedObject.position.y += 0.6;
+  });
+  document.getElementById('btn-drop-floor').addEventListener('click', function() {
+    if (!selectedObject) return;
+    carryingWithAvatar = false;
+    selectedObject.userData.yOffset = 0;
+    selectedObject.position.y = getSurfaceHeight(selectedObject.position.x, selectedObject.position.z, selectedObject.position.y);
+  });
+  document.getElementById('btn-rot-obj').addEventListener('click', function() {
+    if (selectedObject) selectedObject.rotation.y += Math.PI / 4;
+  });
+  document.getElementById('inp-bang').addEventListener('input', function(e) {
+    if (!selectedObject) return;
+    const val = parseFloat(e.target.value);
+    selectedObject.userData.bangFactor = val;
+    document.getElementById('lbl-bang-val').textContent = val.toFixed(2);
+    selectedObject.userData.parts.forEach(function(part) {
+      part.position.copy(part.userData.restPos).addScaledVector(part.userData.explodeDir, val);
+    });
+  });
+  document.getElementById('btn-apply-pbr').addEventListener('click', function() {
+    if (!selectedObject) return;
+    const preset = pbrPresets[document.getElementById('sel-pbr-mat').value] || pbrPresets.gold;
+    selectedObject.userData.parts.forEach(function(part) { part.material = preset.clone(); });
+  });
+  document.getElementById('btn-spawn-text3d').addEventListener('click', function() {
+    const txt = (document.getElementById('inp-text3d').value || 'Sky Mech').trim();
+    const sx = aurelian.position.x + 2.2, sz = aurelian.position.z + 1.8;
+    const sp = txt.toLowerCase().indexOf('tree') >= 0
+      ? createHyperOliveTree(sx, sz, aurelian.position.y, 'Spawned: ' + txt)
+      : createHyperCrateOrMech(sx, sz, aurelian.position.y, 'Spawned: ' + txt, true);
+    selectHyperObject(sp);
+  });
+
+  // District Quick-Teleport & Rooftop Sky-Elevator Buttons
+  function teleportWalk(x, y, z, yawVal) {
+    activeMode = 'walk';
+    aurelian.visible = true; ivo.visible = true; playerPet.visible = true;
+    document.getElementById('btn-fly-toggle').classList.remove('active-mode');
+
+    document.getElementById('btn-fly-toggle').textContent = 'FLY SKY-CAR (F)';
+    document.getElementById('btn-ride-train').classList.remove('active-mode');
+    document.getElementById('flight-pad').classList.remove('visible');
+    walkTarget = null;
+    aurelian.position.set(x, y, z);
+    ivo.position.set(x + 1.8, y, z + 0.6);
+    playerPet.position.set(x - 1.3, y, z + 0.6);
+    playerSkyCar.position.set(x + 4.0, y + 1.05, z - 1.8);
+    camYaw = yawVal; camDist = 9.0;
+    syncHudBadge();
+  }
+
+  document.getElementById('btn-go-palace').addEventListener('click', function() {
+    teleportWalk(0, 1.4, -12.0, 3.14);
+  });
+  document.getElementById('btn-go-city').addEventListener('click', function() {
+    quest.step1 = true;
+    teleportWalk(68, 0.0, 11.5, -1.57);
+  });
+  document.getElementById('btn-go-rooftop').addEventListener('click', function() {
+    quest.step2 = true;
+    teleportWalk(96, 84.0, 36, 0.8);
+  });
+  document.getElementById('btn-go-maglev').addEventListener('click', function() {
+    quest.step3 = true;
+    teleportWalk(128, 0.0, -40, 0.0);
+  });
+  document.getElementById('btn-go-starport').addEventListener('click', function() {
+    teleportWalk(188, 0.0, -42, 0.0);
+  });
+  document.getElementById('btn-go-bridge').addEventListener('click', function() {
+    quest.step1 = true;
+    teleportWalk(-58, 0.0, 11.5, 1.57);
+  });
+  document.getElementById('btn-zoom-miles').addEventListener('click', function() {
+    camDist = camDist > 45 ? 8.8 : 165;
+  });
+
+  // Ivo v44 & Talos #334 Actions
+  let ivoTask = null, talosTask = null, rrtArcLine = null;
+  document.getElementById('btn-ask-ivo').addEventListener('click', function() { openModal('modal-ivo'); });
+  document.getElementById('btn-ivo-fly-car').addEventListener('click', function() { closeModal('modal-ivo'); setActiveMode('fly'); });
+  document.getElementById('btn-ivo-rooftop').addEventListener('click', function() { closeModal('modal-ivo'); quest.step2 = true; teleportWalk(96, 84.0, 36, 0.8); });
+  document.getElementById('btn-ivo-fetch-tree').addEventListener('click', function() { closeModal('modal-ivo'); ivoTask = { phase: 'to-obj', obj: selectedObject || tree1 }; });
+  document.getElementById('btn-ivo-guide-island').addEventListener('click', function() { closeModal('modal-ivo'); teleportWalk(-58, 0, 11.5, 1.57); });
+  document.getElementById('btn-ivo-send').addEventListener('click', function() {
+    const q = (document.getElementById('inp-ivo-chat').value || '').trim().toLowerCase();
+    if (!q) return;
+    if (q.indexOf('fly') >= 0 || q.indexOf('car') >= 0) { closeModal('modal-ivo'); setActiveMode('fly'); }
+    else if (q.indexOf('roof') >= 0 || q.indexOf('high') >= 0) { closeModal('modal-ivo'); teleportWalk(96, 84.0, 36, 0.8); }
+    else if (q.indexOf('train') >= 0 || q.indexOf('rail') >= 0) { closeModal('modal-ivo'); setActiveMode('train'); }
+    else if (q.indexOf('city') >= 0 || q.indexOf('blvd') >= 0 || q.indexOf('street') >= 0) { closeModal('modal-ivo'); teleportWalk(68, 0, 11.5, -1.57); }
+    else {
+      document.getElementById('ivo-speech-box').textContent = '"Executed! We have 68 Fifth-Element high-rises, walkable +84m & +62m rooftops, 90 multi-tier flying cars, 6 elevated Maglev sky-trains, and your Golden Sky-Car ready whenever you press F."';
+    }
+    document.getElementById('inp-ivo-chat').value = '';
+  });
+
+  function dispatchTalos() {
+    const targetObj = selectedObject || crate1;
+    const dest = new THREE.Vector3(aurelian.position.x + 2.2, aurelian.position.y, aurelian.position.z - 1.2);
+    if (rrtArcLine) scene.remove(rrtArcLine);
+    const mid = new THREE.Vector3((targetObj.position.x + dest.x) * 0.5, Math.max(targetObj.position.y, dest.y) + 4.0, (targetObj.position.z + dest.z) * 0.5);
+    const curve = new THREE.QuadraticBezierCurve3(targetObj.position.clone().add(new THREE.Vector3(0, 0.8, 0)), mid, dest.clone().add(new THREE.Vector3(0, 0.8, 0)));
+    rrtArcLine = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.07, 8, false), new THREE.MeshBasicMaterial({ color: 0x34e0a1 }));
+    scene.add(rrtArcLine);
+    talosTask = { phase: 'arc-carry', obj: targetObj, dest: dest, progress: 0, curve: curve };
+    quest.step3 = true; syncHudBadge();
+  }
+  document.getElementById('btn-talos-carry').addEventListener('click', dispatchTalos);
+  document.getElementById('btn-dispatch-talos-3d').addEventListener('click', function() { closeModal('modal-soft334'); dispatchTalos(); });
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('[data-close]').forEach(function(b) { b.addEventListener('click', function() { closeModal(b.getAttribute('data-close')); }); });
+  function showDialogue(title, body) {
+    document.getElementById('dlg-speaker').textContent = title;
+    document.getElementById('dlg-body').textContent = body;
+    openModal('modal-dialogue');
+  }
+
+  document.getElementById('btn-open-wa26').addEventListener('click', function() { openModal('modal-wa26'); });
+  document.getElementById('btn-open-soft334').addEventListener('click', function() { openModal('modal-soft334'); solveRoboticsIK(); });
+  document.getElementById('btn-support').addEventListener('click', function() {
+    showDialogue('OFFICIAL PROVADIA CUSTOMER SUPPORT', 'Direct Citizen Support Channel: Telegram @OneJobKitsBot (Citizen Passport privacy protected · REHEARSAL $0 spend).');
+  });
+  document.getElementById('btn-rehearse-claim').addEventListener('click', function() {
+    wa26SignMat.map = makeSignTexture(true); wa26SignMat.needsUpdate = true;
+    document.getElementById('wa26-status-readout').textContent = 'REHEARSAL DEED ACTIVE ($0 spent)';
+  });
+
+  // MuJoCo 7-DOF IK Sidecar Canvas
+  const inpX = document.getElementById('inp-ik-x'), inpY = document.getElementById('inp-ik-y'), inpM = document.getElementById('inp-ik-mass'), inpFrame = document.getElementById('inp-talos-frame');
+  const ikCtx = document.getElementById('ik-canvas').getContext('2d');
+  function solveRoboticsIK() {
+    const tx = parseFloat(inpX.value), ty = parseFloat(inpY.value), mass = parseFloat(inpM.value), f240 = parseInt(inpFrame.value, 10) || 0;
+    const exp = (f240 / 240) * 40;
+    document.getElementById('lbl-ik-x').textContent = tx.toFixed(2) + ' m';
+    document.getElementById('lbl-ik-y').textContent = ty.toFixed(2) + ' m';
+    document.getElementById('lbl-ik-mass').textContent = mass.toFixed(1) + ' kg';
+    document.getElementById('lbl-talos-frame').textContent = 'Frame ' + f240 + ' / 240';
+    const L1 = 1.15, L2 = 1.05, r = Math.min(L1 + L2 - 0.02, Math.hypot(tx, ty));
+    const q2 = -Math.acos(Math.max(-1, Math.min(1, (r * r - L1 * L1 - L2 * L2) / (2 * L1 * L2))));
+    const q1 = Math.atan2(ty, tx) - Math.atan2(L2 * Math.sin(q2), L1 + L2 * Math.cos(q2));
+    const j1x = L1 * Math.cos(q1), j1y = L1 * Math.sin(q1), eex = j1x + L2 * Math.cos(q1 + q2), eey = j1y + L2 * Math.sin(q1 + q2);
+    ikCtx.clearRect(0, 0, 420, 235);
+    const cx = 130, cy = 190, sc = 88;
+    ikCtx.strokeStyle = '#d9b45a'; ikCtx.lineWidth = 6;
+    ikCtx.beginPath(); ikCtx.moveTo(cx, cy - 70); ikCtx.lineTo(cx + j1x * sc + exp * 0.5, cy - j1y * sc); ikCtx.stroke();
+    ikCtx.strokeStyle = '#57e2ff';
+    ikCtx.beginPath(); ikCtx.moveTo(cx + j1x * sc + exp * 0.5, cy - j1y * sc); ikCtx.lineTo(cx + eex * sc + exp, cy - eey * sc); ikCtx.stroke();
+    document.getElementById('ik-telemetry').innerHTML = 'J2: ' + (q1 * 180 / Math.PI).toFixed(1) + '° | J3: ' + (q2 * 180 / Math.PI).toFixed(1) + '°<br>Payload: ' + mass.toFixed(1) + ' kg · PGS 1000 Hz · SimReady PASS';
+  }
+  [inpX, inpY, inpM, inpFrame].forEach(function(el) { el.addEventListener('input', solveRoboticsIK); });
+
+  function animateStride(rig, moving, t) {
+    const u = rig.userData;
+    if (moving) {
+      const s = Math.sin(t * 9.5) * 0.55;
+      u.legL.rotation.x = s; u.legR.rotation.x = -s;
+      u.armL.rotation.x = -s * 0.7; u.armR.rotation.x = s * 0.7;
+    } else {
+      u.legL.rotation.x *= 0.85; u.legR.rotation.x *= 0.85;
+    }
+  }
+  function animatePet(pet, moving, t) {
+    const u = pet.userData;
+    u.tail.rotation.z = Math.sin(t * 10) * 0.35;
+    const s = moving ? Math.sin(t * 14) * 0.45 : 0;
+    u.legs[0].rotation.x = s; u.legs[1].rotation.x = -s;
+    u.legs[2].rotation.x = -s; u.legs[3].rotation.x = s;
+  }
+
+  const clock = new THREE.Clock();
+  const zoneBanner = document.getElementById('zone-banner');
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, clock.getDelta());
+    const t = clock.getElapsedTime();
+
+    waterfallTex.offset.y -= dt * 0.7;
+    if (centerAstrolabe && centerAstrolabe.userData.parts.length >= 4) {
+      centerAstrolabe.userData.parts[1].rotation.y = t * 0.7;
+      centerAstrolabe.userData.parts[2].rotation.x = t * 0.9;
+    }
+
+    // Cloud drift
+    for (let i = 0; i < clouds.length; i++) {
+      clouds[i].position.x += clouds[i].userData.speed * dt;
+      if (clouds[i].position.x > 420) clouds[i].position.x = -320;
+    }
+
+    // 90 Multi-Tier Flying Cars
+    for (let i = 0; i < trafficCars.length; i++) {
+      const car = trafficCars[i];
+      const u = car.userData;
+      u.angle += u.speed * dt;
+      const nx = u.cx + Math.cos(u.angle) * u.rx;
+      const nz = u.cz + Math.sin(u.angle) * u.rz;
+      const ny = u.y + Math.sin(t * 1.6 + u.phase) * 1.1;
+      car.position.set(nx, ny, nz);
+      const la = u.angle + (u.speed > 0 ? 0.06 : -0.06);
+      car.lookAt(u.cx + Math.cos(la) * u.rx, ny, u.cz + Math.sin(la) * u.rz);
+      car.rotation.z = u.speed > 0 ? -0.15 : 0.15;
+    }
+
+    // 6 Articulated 4-Car Maglev Sky-Trains
+    for (let i = 0; i < maglevTrains.length; i++) {
+      const tr = maglevTrains[i];
+      tr.u = (tr.u + tr.speed * dt) % 1;
+      for (let c = 0; c < tr.cars.length; c++) {
+        const cu = (tr.u - c * 0.015 + 1) % 1;
+        const ncu = (cu + 0.008) % 1;
+        const pt = tr.curve.getPointAt(cu);
+        const npt = tr.curve.getPointAt(ncu);
+        tr.cars[c].position.set(pt.x, pt.y + 2.2, pt.z);
+        tr.cars[c].lookAt(npt.x, npt.y + 2.2, npt.z);
+      }
+    }
+
+    // Aerospace Orbital Shuttle live vertical launch & docking cycle
+    const shCycle = (Math.sin(t * 0.28) + 1) * 0.5;
+    orbitalShuttle.position.y = 8.5 + Math.pow(shCycle, 2.2) * 135;
+    orbitalShuttle.rotation.y = t * 0.25;
+
+    // Boulevard Walking Citizens, RRT* Patrol Bots & Pets
+    for (let i = 0; i < streetStrollers.length; i++) {
+      const st = streetStrollers[i];
+      st.z += st.dir * st.speed * dt;
+      if (st.z > 98) st.dir = -1;
+      if (st.z < -78) st.dir = 1;
+      st.npc.position.set(st.x, 0, st.z);
+      st.npc.rotation.y = st.dir > 0 ? 0 : Math.PI;
+      animateStride(st.npc, true, t + i);
+      if (st.pet) {
+        st.pet.position.set(st.x + 0.85, 0, st.z - st.dir * 0.9);
+        st.pet.rotation.y = st.npc.rotation.y;
+        animatePet(st.pet, true, t + i);
+      }
+    }
+
+    // --- PLAYER ACTIVE MODE UPDATE ---
+    if (activeMode === 'walk') {
+      let mx = 0, mz = 0;
+      const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw);
+      const rx = Math.cos(camYaw), rz = -Math.sin(camYaw);
+      if (keys['KeyW'] || keys['ArrowUp']) { mx += fx; mz += fz; }
+      if (keys['KeyS'] || keys['ArrowDown']) { mx -= fx; mz -= fz; }
+      if (keys['KeyA'] || keys['ArrowLeft']) { mx -= rx; mz -= rz; }
+      if (keys['KeyD'] || keys['ArrowRight']) { mx += rx; mz += rz; }
+
+      let moving = false;
+      const spd = (keys['ShiftLeft'] || keys['ShiftRight']) ? 13.5 : 7.4;
+      if (Math.hypot(mx, mz) > 0.01) {
+        const l = Math.hypot(mx, mz); mx /= l; mz /= l;
+        const cl = clampCityWalk(aurelian.position.x + mx * spd * dt, aurelian.position.z + mz * spd * dt, aurelian.position.y);
+        aurelian.position.x = cl[0]; aurelian.position.z = cl[1];
+        aurelian.rotation.y = Math.atan2(mx, mz);
+        moving = true;
+      } else if (walkTarget) {
+        const dx = walkTarget.x - aurelian.position.x, dz = walkTarget.z - aurelian.position.z, d = Math.hypot(dx, dz);
+        if (d > 0.35) {
+          const step = Math.min(d, 8.2 * dt);
+          const cl = clampCityWalk(aurelian.position.x + (dx / d) * step, aurelian.position.z + (dz / d) * step, aurelian.position.y);
+          aurelian.position.x = cl[0]; aurelian.position.z = cl[1];
+          aurelian.rotation.y = Math.atan2(dx, dz);
+          moving = true;
+        } else { walkTarget = null; }
+      }
+      aurelian.position.y = getSurfaceHeight(aurelian.position.x, aurelian.position.z, aurelian.position.y);
+
+      // Instant Glass Sky-Elevator at (82, 23) -> lifts straight to +84m Apex Penthouse Rooftop!
+      if (aurelian.position.y < 5 && Math.hypot(aurelian.position.x - 82, aurelian.position.z - 23) < 2.3) {
+        quest.step2 = true;
+        teleportWalk(96, 84.0, 36, 0.8);
+      }
+      if (aurelian.position.x > 38 || aurelian.position.x < -24) quest.step1 = true;
+
+      if (carryingWithAvatar && selectedObject) {
+        selectedObject.position.set(
+          aurelian.position.x + Math.sin(aurelian.rotation.y) * 1.9,
+          aurelian.position.y + 0.35,
+          aurelian.position.z + Math.cos(aurelian.rotation.y) * 1.9
+        );
+      }
+
+      // Ivo v44 & Cyber-Hound Pet follow Aurelian
+      let ivoMoving = false;
+      if (ivoTask) {
+        const tp = ivoTask.phase === 'to-obj' ? ivoTask.obj.position : new THREE.Vector3(aurelian.position.x + 1.8, aurelian.position.y, aurelian.position.z + 1.2);
+        const dx = tp.x - ivo.position.x, dz = tp.z - ivo.position.z, d = Math.hypot(dx, dz);
+        if (d > 0.7) {
+          ivo.position.x += (dx / d) * 7.5 * dt; ivo.position.z += (dz / d) * 7.5 * dt;
+          ivo.position.y = aurelian.position.y; ivo.rotation.y = Math.atan2(dx, dz);
+          ivoMoving = true;
+          if (ivoTask.phase === 'bring-back') ivoTask.obj.position.set(ivo.position.x, ivo.position.y + 0.4, ivo.position.z);
+        } else if (ivoTask.phase === 'to-obj') { ivoTask.phase = 'bring-back'; }
+        else { ivoTask = null; }
+      } else {
+        const tx = aurelian.position.x + Math.cos(aurelian.rotation.y) * 1.85;
+        const tz = aurelian.position.z - Math.sin(aurelian.rotation.y) * 1.85;
+        if (Math.hypot(tx - ivo.position.x, tz - ivo.position.z) > 0.35) {
+          ivo.position.x += (tx - ivo.position.x) * Math.min(1, dt * 4.5);
+          ivo.position.z += (tz - ivo.position.z) * Math.min(1, dt * 4.5);
+          ivo.rotation.y = aurelian.rotation.y; ivoMoving = true;
+        }
+        ivo.position.y = aurelian.position.y;
+      }
+
+      const px = aurelian.position.x - Math.cos(aurelian.rotation.y) * 1.35;
+      const pz = aurelian.position.z + Math.sin(aurelian.rotation.y) * 1.35;
+      playerPet.position.x += (px - playerPet.position.x) * Math.min(1, dt * 5.2);
+      playerPet.position.z += (pz - playerPet.position.z) * Math.min(1, dt * 5.2);
+      playerPet.position.y = aurelian.position.y;
+      playerPet.rotation.y = aurelian.rotation.y;
+
+      animateStride(aurelian, moving, t);
+      animateStride(ivo, ivoMoving, t + 0.4);
+      animatePet(playerPet, moving, t);
+
+      if (aurelian.position.y > 50) {
+        zoneBanner.textContent = 'ON +84m HIGH-RISE PENTHOUSE ROOFTOP · OVERLOOKING 5 FLYING-CAR HIGHWAYS & MAGLEV RAILS · PRESS [F] TO FLY';
+      } else if (aurelian.position.x > 36) {
+        zoneBanner.textContent = 'FIFTH-ELEMENT GRAND BOULEVARD · FULL-SCALE HIGH-RISES, ROADS, CITIZENS & PETS · STEP ON CYAN BEAM FOR ROOFTOP';
+      } else if (aurelian.position.x < -20) {
+        zoneBanner.textContent = '24K-GOLD SUSPENSION SKY-BRIDGE & WATERFALL TEMPLE SKY-ISLANDS · PRESS [F] ANYTIME TO FLY';
+      } else {
+        zoneBanner.textContent = 'AURELIAN PALACE & SOLAR TERRACE · WALK EAST TO FIFTH-ELEMENT BOULEVARD OR PRESS [F] TO FLY SKY-CAR';
+      }
+
+      const fy = aurelian.position.y + 1.55;
+      camera.position.lerp(new THREE.Vector3(
+        aurelian.position.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist,
+        Math.max(aurelian.position.y + 0.9, fy + Math.sin(camPitch) * camDist),
+        aurelian.position.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist
+      ), 0.16);
+      camera.lookAt(aurelian.position.x, fy, aurelian.position.z);
+
+    } else if (activeMode === 'fly') {
+      const boost = (keys['ShiftLeft'] || keys['ShiftRight']) ? 2.1 : 1.0;
+      const thrust = ((keys['KeyW'] || keys['ArrowUp']) ? 1 : 0) - ((keys['KeyS'] || keys['ArrowDown']) ? 1 : 0);
+      const turn = ((keys['KeyA'] || keys['ArrowLeft']) ? 1 : 0) - ((keys['KeyD'] || keys['ArrowRight']) ? 1 : 0);
+      const climb = ((keys['Space'] || keys['KeyE']) ? 1 : 0) - ((keys['KeyC'] || keys['KeyQ']) ? 1 : 0);
+
+      camYaw += turn * dt * 1.55;
+      flySpeed += (thrust * 46 * boost - flySpeed) * dt * 3.4;
+
+      playerSkyCar.position.x -= Math.sin(camYaw) * flySpeed * dt;
+      playerSkyCar.position.z -= Math.cos(camYaw) * flySpeed * dt;
+      playerSkyCar.position.y = Math.max(-45, Math.min(210, playerSkyCar.position.y + climb * 30 * dt));
+
+      playerSkyCar.rotation.y = camYaw + Math.PI;
+      playerSkyCar.rotation.z = turn * 0.28;
+      playerSkyCar.rotation.x = -climb * 0.16;
+
+      zoneBanner.textContent = 'PILOTING GOLDEN FIFTH-ELEMENT SKY-CAR · W/S THRUST · A/D STEER · SPACE/C ALTITUDE · SHIFT BOOST · [F] LAND ON ROOFTOP/STREET';
+
+      camera.position.lerp(new THREE.Vector3(
+        playerSkyCar.position.x + Math.sin(camYaw) * 14.5,
+        playerSkyCar.position.y + 4.8 + Math.sin(camPitch) * 6.0,
+        playerSkyCar.position.z + Math.cos(camYaw) * 14.5
+      ), 0.14);
+      camera.lookAt(
+        playerSkyCar.position.x - Math.sin(camYaw) * 16,
+        playerSkyCar.position.y + 1.0,
+        playerSkyCar.position.z - Math.cos(camYaw) * 16
+      );
+
+    } else if (activeMode === 'train') {
+      const leadCar = maglevTrains[0].cars[0];
+      const tr = maglevTrains[0];
+      const ahead = tr.curve.getPointAt((tr.u + 0.03) % 1);
+      camera.position.set(leadCar.position.x, leadCar.position.y + 3.0, leadCar.position.z);
+      camera.lookAt(ahead.x, ahead.y + 2.4, ahead.z);
+      zoneBanner.textContent = 'ABOARD ELEVATED MAGLEV SKY-TRAIN EXPRESS · WEAVING THROUGH HIGH-RISES & WATERFALL ARCHES · CLICK [RIDE SKY-TRAIN] OR [F] TO EXIT';
+    }
+
+    // Talos RRT* arc carry
+    if (talosTask && talosTask.phase === 'arc-carry') {
+      talosTask.progress = Math.min(1, talosTask.progress + dt * 0.65);
+      const pt = talosTask.curve.getPoint(talosTask.progress);
+      talosTask.obj.position.set(pt.x, pt.y - 0.35, pt.z);
+      if (talosTask.progress >= 1) {
+        talosTask.obj.position.set(talosTask.dest.x, talosTask.dest.y, talosTask.dest.z);
+        talosTask = null;
+      }
+    }
+
+    if (selectedObject) {
+      selectionGizmo.visible = true;
+      selectionGizmo.position.copy(selectedObject.position);
+    }
+
+    const distToDoor = Math.hypot(aurelian.position.x, aurelian.position.z + 3.9);
+    doorsOpenFactor += (((distToDoor < 8.0 || aurelian.position.z < -3.5) ? 1.0 : 0.3) - doorsOpenFactor) * 0.08;
+    leftDoorPivot.rotation.y = -doorsOpenFactor * 1.65;
+    rightDoorPivot.rotation.y = doorsOpenFactor * 1.65;
+
+    syncHudBadge();
+    renderer.render(scene, camera);
+
+    charRoster.forEach(function(item) {
+      if (!item.mesh.visible) { item.el.style.display = 'none'; return; }
+      const p = new THREE.Vector3(item.mesh.position.x, item.mesh.position.y + 2.25, item.mesh.position.z);
+      p.project(camera);
+      if (p.z > 1 || camDist > 135) {
+        item.el.style.display = 'none';
+      } else {
+        item.el.style.display = 'block';
+        item.el.style.left = ((p.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+        item.el.style.top = ((-p.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+      }
+    });
+  }
+
+  window.addEventListener('resize', function() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  solveRoboticsIK();
+  animate();
+})();
+</script>
 </body>
 </html>
