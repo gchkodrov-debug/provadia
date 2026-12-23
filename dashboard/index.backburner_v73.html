@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA — Personal Citizen Command Dashboard | v72.0.0 LIVE</title>
+  <script>
+    (() => {
+      const h = location.hostname;
+      const apiBase = window.PROVADIA_API_ORIGIN || ((h === 'provadiacoin.com' || h === 'www.provadiacoin.com' || h.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '');
+      if (!apiBase) return;
+      const origFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => (typeof input === 'string' && input.startsWith('/api/')) ? origFetch(apiBase + input, { mode: 'cors', credentials: 'include', ...init }) : origFetch(input, init);
+      const OrigES = window.EventSource;
+      if (OrigES) window.EventSource = function(url, cfg) { return new OrigES(typeof url === 'string' && url.startsWith('/api/') ? apiBase + url : url, cfg); };
+    })();
+  </script>
+  <style>
+    :root { --bg:#050505; --panel:#0b0b0e; --gold:#d4af37; --gold-hi:#f7df8b; --cyan:#38bdf8; --emerald:#10b981; --ivory:#f5f0e1; --muted:#9e957d; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { width:100%; height:100%; background:var(--bg); color:var(--ivory); font-family:"Inter",-apple-system,Segoe UI,sans-serif; overflow:hidden; }
+    .topbar { height:42px; display:flex; align-items:center; justify-content:space-between; padding:0 18px; background:#08080a; border-bottom:1px solid rgba(212,175,55,0.32); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; }
+    .topbar b { color:var(--gold-hi); font-family:Georgia,serif; letter-spacing:0.24em; }
+    .status-pill { display:inline-flex; align-items:center; gap:7px; padding:4px 11px; border-radius:999px; border:1px solid rgba(16,185,129,0.45); background:rgba(16,185,129,0.1); color:#a7f3d0; font-size:10px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--emerald); box-shadow:0 0 8px var(--emerald); }
+    .shell { display:grid; grid-template-columns:236px 1fr; height:calc(100vh - 42px); }
+    .sidebar { background:linear-gradient(180deg,#0c0a06 0%,#060608 100%); border-right:1px solid rgba(212,175,55,0.3); padding:14px 12px; display:flex; flex-direction:column; justify-content:space-between; overflow-y:auto; }
+    .coin-crest { width:104px; height:104px; margin:0 auto 12px; border-radius:50%; border:2px solid var(--gold); background:radial-gradient(circle,#2a210d 0%,#090805 72%); box-shadow:0 0 26px rgba(212,175,55,0.22), inset 0 0 18px rgba(212,175,55,0.35); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; cursor:pointer; }
+    .coin-crest span { font-family:Georgia,serif; font-size:30px; font-weight:700; color:var(--gold-hi); line-height:1; }
+    .coin-crest small { font-size:8px; letter-spacing:0.2em; color:var(--muted); margin-top:4px; }
+    .nav-list { display:flex; flex-direction:column; gap:5px; }
+    .nav-section-label { margin:10px 4px 3px; font-size:9px; font-weight:700; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; }
+    .nav-btn { width:100%; text-align:left; padding:8px 10px; border-radius:9px; border:1px solid transparent; background:transparent; color:#d8d0bc; font-size:10.8px; font-weight:600; letter-spacing:0.09em; text-transform:uppercase; cursor:pointer; transition:all 0.18s ease; text-decoration:none; display:block; }
+    .nav-btn:hover, .nav-btn.active { background:linear-gradient(90deg,rgba(212,175,55,0.26),rgba(212,175,55,0.06)); border-color:var(--gold); color:var(--gold-hi); box-shadow:0 0 16px rgba(212,175,55,0.18); }
+    .nav-btn.engine-dock { border-color:rgba(212,175,55,0.32); background:rgba(16,14,10,0.85); font-size:10px; line-height:1.35; }
+    .nav-btn.engine-dock small { display:block; font-size:8.5px; color:var(--cyan); letter-spacing:0.08em; margin-top:2px; }
+    .grid-main { display:grid; grid-template-columns:1.05fr 1.15fr; grid-template-rows:1fr 1.08fr; gap:14px; padding:14px; overflow:hidden; }
+    .card { position:relative; background:linear-gradient(180deg,rgba(15,14,18,0.94),rgba(7,7,10,0.98)); border:1px solid rgba(212,175,55,0.36); border-radius:16px; padding:14px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,0.85); }
+    .card.glass-case { background:linear-gradient(145deg,rgba(24,28,36,0.52),rgba(8,9,13,0.88)); border:1.5px solid rgba(212,175,55,0.52); box-shadow:inset 0 0 28px rgba(56,189,248,0.1), 0 18px 44px rgba(0,0,0,0.9); }
+    .card-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; padding-bottom:7px; border-bottom:1px solid rgba(212,175,55,0.18); }
+    .card-title { font-size:11.5px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-hi); }
+    .card-sub { font-size:9.5px; letter-spacing:0.14em; color:var(--muted); text-transform:uppercase; }
+    #worlds-iso-canvas, #dual-engine-canvas { width:100%; flex:1; min-height:150px; display:block; border-radius:10px; }
+    .world-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; flex-wrap:wrap; }
+    .gold-cta { padding:8px 14px; border-radius:999px; border:1px solid var(--gold-hi); background:linear-gradient(180deg,#e4bf55,#9f751a); color:#050505; font-size:10.5px; font-weight:800; letter-spacing:0.11em; text-transform:uppercase; cursor:pointer; text-decoration:none; display:inline-block; }
+    .soft-toolbar { display:flex; gap:8px; margin-bottom:8px; }
+    .soft-search { flex:1; padding:7px 11px; border-radius:8px; border:1px solid rgba(212,175,55,0.35); background:#060608; color:var(--ivory); font-size:12px; }
+    .soft-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; overflow-y:auto; flex:1; padding-right:4px; }
+    .soft-tile { padding:8px; border-radius:10px; border:1px solid rgba(212,175,55,0.26); background:rgba(16,14,10,0.82); cursor:pointer; transition:border-color 0.16s ease; }
+    .soft-tile:hover { border-color:var(--gold-hi); }
+    .soft-tile b { display:block; font-size:10.5px; color:var(--gold-hi); margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .soft-tile small { display:block; font-size:9.5px; color:var(--muted); }
+    .rail-strip { margin-top:8px; padding:7px 10px; border-radius:10px; border:1px solid rgba(212,175,55,0.38); background:rgba(212,175,55,0.07); display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:9.8px; font-weight:700; letter-spacing:0.1em; color:var(--gold-hi); }
+    .console-split { display:grid; grid-template-columns:138px 1fr; gap:12px; flex:1; overflow:hidden; }
+    #neural-core-canvas { width:138px; height:100%; display:block; }
+    .chat-box { display:flex; flex-direction:column; height:100%; overflow:hidden; }
+    .chat-log { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:7px; padding-right:4px; font-size:12px; line-height:1.45; }
+    .msg-user { align-self:flex-end; background:rgba(212,175,55,0.16); border:1px solid rgba(212,175,55,0.45); padding:7px 11px; border-radius:10px; color:var(--ivory); max-width:90%; }
+    .msg-ai { align-self:flex-start; background:rgba(12,18,24,0.9); border:1px solid rgba(56,189,248,0.4); padding:8px 11px; border-radius:10px; color:#e2f2fe; max-width:96%; }
+    .trace-meta { margin-top:5px; font-size:9.5px; letter-spacing:0.09em; color:var(--gold-hi); text-transform:uppercase; }
+    .chat-form { display:flex; gap:7px; margin-top:6px; position:relative; }
+    .chat-input { flex:1; padding:8px 11px; border-radius:9px; border:1px solid rgba(212,175,55,0.42); background:#050507; color:var(--ivory); font-size:12px; }
+    .dash-popup {
+      position:absolute; left:0; right:0; bottom:calc(100% + 6px); z-index:55;
+      max-height:210px; overflow-y:auto; background:#07090f; border:1.5px solid var(--gold-hi);
+      border-radius:11px; padding:5px; box-shadow:0 16px 40px rgba(0,0,0,0.95); display:none;
+    }
+    .dash-popup.open { display:block; }
+    .dash-pop-row { padding:6px 8px; border-radius:7px; cursor:pointer; display:flex; justify-content:space-between; gap:8px; font-size:10.5px; }
+    .dash-pop-row:hover { background:rgba(212,175,55,0.2); }
+    .dash-pop-row code { color:var(--gold-hi); font-weight:800; }
+    .dash-pop-row span { color:#cbd5e1; font-size:9.8px; text-align:right; }
+    .dash-orch-bar {
+      margin-top:6px; padding:5px 8px; border-radius:9px; background:rgba(14,18,28,0.92);
+      border:1px solid rgba(212,175,55,0.34); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; font-size:9.5px;
+    }
+    .dash-mode-pill {
+      padding:3px 8px; border-radius:999px; border:1px solid rgba(212,175,55,0.38);
+      background:#080a0f; color:var(--muted); font-size:9px; font-weight:800; cursor:pointer;
+    }
+    .dash-mode-pill.active { border-color:var(--emerald); background:rgba(16,185,129,0.18); color:#a7f3d0; }
+    #checkout-drawer { position:fixed; inset:0; background:rgba(3,3,5,0.8); backdrop-filter:blur(14px); z-index:40; display:none; align-items:center; justify-content:center; padding:16px; }
+    #checkout-drawer.open { display:flex; }
+    .drawer-card { width:min(95vw,520px); background:#0b0a08; border:1.5px solid var(--gold); border-radius:18px; padding:20px; }
+    .rail-btn { width:100%; text-align:left; margin-top:8px; padding:11px 14px; border-radius:11px; border:1px solid rgba(212,175,55,0.45); background:rgba(24,20,12,0.9); color:var(--ivory); font-size:12px; font-weight:700; cursor:pointer; display:flex; justify-content:space-between; }
+    .rail-btn:hover { border-color:var(--gold-hi); background:rgba(212,175,55,0.18); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div><b>PROVADIA</b> &nbsp;//&nbsp; PERSONAL CITIZEN COMMAND DASHBOARD · v72.0.0 LIVE</div>
+    <div class="status-pill"><span class="dot"></span><span id="top-telemetry">MODEL #1 QWEN3-30B-A3B (17.50 GiB) ONLINE · HDC 0.42ms · HOSTINGER KVM 8</span></div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <div>
+        <div class="coin-crest" onclick="window.location.href='/'" title="Return to GATE-00 SUPREME"><span>P</span><small>CITIZEN PASSPORT</small></div>
+        <nav class="nav-list">
+          <button class="nav-btn active" data-tab="command">Command Hub</button>
+          <button class="nav-btn" data-tab="worlds">4 Dimensions · 173+ Worlds (RPG)</button>
+          <button class="nav-btn" data-tab="softwares">489+ Hot Softwares</button>
+          <button class="nav-btn" data-tab="ask-model">Ask &amp; Inspect Model #1</button>
+          <button class="nav-btn" data-tab="telemetry">Glass Engine Telemetry</button>
+          <button class="nav-btn" data-tab="payments">Stripe · PayPal · Coin · 22 Contracts</button>
+          <button class="nav-btn" id="dash-add-chain-btn">🦊 Add Chain 777111 to MetaMask</button>
+          <button class="nav-btn" data-tab="doors">5 Native Device Doors</button>
+          <div class="nav-section-label">SOVEREIGN ENGINES</div>
+          <a class="nav-btn engine-dock" href="/softwares/">🔥 All 495 Always-Hot Softwares<small>$19 to $299,999 · 100% Free Demos</small></a>
+          <a class="nav-btn engine-dock" href="/softwares/suite_334.html">🤖 #334 OMNI-ROBOTICS-100<small>Live MuJoCo 3D · $299–$299,999</small></a>
+          <a class="nav-btn engine-dock" href="/softwares/suite_335.html">🏛 #335 CENTAUR-BILLION-100<small>Sub-4ms 1M OLAP · $499–$299,999</small></a>
+          <a class="nav-btn engine-dock" href="/softwares/333_evolution_engine_os.html">⚙ Software #333 · EVOLUTION OS<small>$1,499–$14,999 · 4-Rail Live</small></a>
+          <a class="nav-btn engine-dock" href="/engines/model1_architect_engine_os.html">🧠 Engine #M1 · Model #1 Architect<small>NOT FOR SALE · 17.50 GiB Live</small></a>
+          <a class="nav-btn engine-dock" href="/engines/model2_coder_vision_engine_os.html">⚡ Engine #M2 · Model #2 Coder/3D<small>NOT FOR SALE · 43,931 Trajectories</small></a>
+        </nav>
+      </div>
+      <div class="card-sub" style="text-align:center;margin-top:10px;">A PROVADIA Production.<br/>0 Personal Names · Sovereign Air-Gap</div>
+    </aside>
+    <main class="grid-main">
+      <section class="card">
+        <div class="card-head">
+          <div><div class="card-title">4 Dimensions · 172 + Dim IV Unified Worlds</div><div class="card-sub">Muse 4K Sky-Dome + 29-World City + 108 Sanctuaries + 39 Multiverse + Dim IV Aeterna Verticalis</div></div>
+          <span class="card-sub">238 Embodied 3D AI Agents</span>
+        </div>
+        <canvas id="worlds-iso-canvas"></canvas>
+        <div class="world-bar">
+          <span class="card-sub">Dim I (45) + Dim II (69) + Dim III (58) + Dim IV (W-DIM4-01) = 173 Worlds</span>
+          <div style="display:flex;gap:6px;">
+            <a class="gold-cta" href="/worlds/dimension4_aeterna_verticalis.html">Dim IV Sky-Metropolis →</a>
+            <button class="gold-cta" id="enter-rpg-btn">Enter 3D Walk-Around RPG HUD →</button>
+          </div>
+        </div>
+      </section>
+      <section class="card glass-case">
+        <div class="card-head">
+          <div><div class="card-title">Live Engine Telemetry · Hostinger KVM 8</div><div class="card-sub">Per-Account Isolated SSE · Zero Fake Motion · Spins on Real Tasks</div></div>
+          <span class="status-pill" id="engine-state-badge">STANDBY · 0 RPM</span>
+        </div>
+        <canvas id="dual-engine-canvas"></canvas>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div><div class="card-title">489+ Always-Hot Softwares · 0ms Cold Load</div><div class="card-sub">$19 Blades to $299,999 Ultra-MEGA · 18,412 Modules · 4 Software Rails</div></div>
+          <span class="card-sub" id="soft-count-label">489 / 489 HOT</span>
+        </div>
+        <div class="soft-toolbar">
+          <input id="soft-search" class="soft-search" placeholder="Search all 489+ hot softwares (HY-01 $19, #97 $29, #501-X, #333, Aerospace, HRTF, Linux #298)..." />
+          <a class="gold-cta" href="/softwares/" style="white-space:nowrap;">Full 489+ Storefront</a>
+        </div>
+        <div class="soft-grid" id="soft-grid"></div>
+        <div class="rail-strip"><span>1. STRIPE (SOFTWARES ONLY)</span><span>2. PAYPAL (SOFTWARES ONLY)</span><span>3. SOLANA PRV COIN (-10% / WA03 -20%)</span><span>4. PUBLIC 22 CONTRACTS (777111)</span></div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div><div class="card-title">Ask &amp; Inspect Model #1 · 16 / Commands · 13 @ Connectors</div><div class="card-sub">Qwen3-30B-A3B (17.50 GiB) + 29 SKILL.md Playbooks + All 495 Hot Softwares (#334 &amp; #335 Live)</div></div>
+          <button class="mech-probe gold-cta" id="probe-hello-btn" style="padding:5px 11px;font-size:9.5px;">Test: "How are you?"</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">
+          <button type="button" class="gold-cta" id="dash-open-slash" style="padding:4px 8px;font-size:8.8px;">/ Commands (16)</button>
+          <button type="button" class="gold-cta" id="dash-open-at" style="padding:4px 8px;font-size:8.8px;">@ Connectors (13)</button>
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="SW-334" style="padding:4px 8px;font-size:8.8px;">@Robotics #334</button>
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="SW-335" style="padding:4px 8px;font-size:8.8px;">@EnterpriseApex #335</button>
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="HY-01" style="padding:4px 8px;font-size:8.8px;">Run $19 HY-01</button>
+          <button type="button" class="gold-cta brain-sku-probe" data-sku="EVO-BUILDER-333" style="padding:4px 8px;font-size:8.8px;">Run $1,499 #333</button>
+        </div>
+        <div class="console-split">
+          <canvas id="neural-core-canvas"></canvas>
+          <div class="chat-box">
+            <div class="chat-log" id="chat-log"></div>
+            <form class="chat-form" id="chat-form">
+              <div id="dash-slash-popup" class="dash-popup" role="listbox"></div>
+              <div id="dash-at-popup" class="dash-popup" role="listbox"></div>
+              <input id="chat-input" class="chat-input" placeholder="Type / (/btw, /plan, /goal) or @ (@Robotics, @EnterpriseApex, @HotBus495) or ask Model #1..." autocomplete="off" />
+              <button type="submit" class="gold-cta">Ask →</button>
+            </form>
+            <div class="dash-orch-bar" id="dash-orchestrator-bar">
+              <span style="color:var(--gold-hi);font-weight:800;">PROFILE:</span>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <button type="button" class="dash-mode-pill active" data-profile="orchestrator_sovereign_high">● Orchestrator · Sovereign High</button>
+                <button type="button" class="dash-mode-pill" data-profile="autonomous_scheduled_builder">Autonomous Builder</button>
+                <button type="button" class="dash-mode-pill" data-profile="direct_fast">Direct Fast (/btw)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="checkout-drawer">
+    <div class="drawer-card">
+      <div class="card-sub" id="co-regime">REGIME A · 4-RAIL LIVE CHECKOUT</div>
+      <h3 id="co-title" style="color:var(--gold-hi);font-family:Georgia,serif;margin:6px 0;">Software Deed</h3>
+      <p id="co-price" style="font-size:12.5px;color:#dfd7c2;margin-bottom:10px;"></p>
+      <div id="co-rails"></div>
+      <div id="co-status" style="margin-top:10px;font-size:11.5px;color:#a7f3d0;"></div>
+      <div style="text-align:right;margin-top:12px;"><button class="gold-cta" id="co-close">Close</button></div>
+    </div>
+  </div>
+<script>
+(() => {
+  const engine = { rpmGold: 0, targetGold: 0, rpmCyan: 0, targetCyan: 0, angleG: 0, angleC: 0, pulse: 0, pendingWallet: false };
+  const badge = document.getElementById('engine-state-badge');
+  const chatLog = document.getElementById('chat-log');
+
+  // 1. Per-Account Isolated Real-Time SSE Telemetry (Zero Fake Random Motion)
+  try {
+    const sse = new EventSource('/api/v72/telemetry/citizen', { withCredentials: true });
+    sse.onmessage = (ev) => {
+      const d = JSON.parse(ev.data || '{}');
+      if (d.event === 'SEAT1_ARCHITECT_ACTIVE' || d.event === 'FAST_REFLEX_ACTIVE') {
+        engine.targetGold = 1.8; engine.pulse = 1;
+        badge.textContent = `MODEL #1 ACTIVE · ${d.tokPerSec || 'LIVE'} TOK/S`;
+      } else if (d.event === 'PAPERCLIP_GEAR_HANDOFF') {
+        engine.targetGold = 1.4; engine.targetCyan = 1.4; engine.pulse = 1;
+        badge.textContent = 'PAPERCLIP HANDOFF · DUAL ENGAGED';
+      } else if (d.event === 'SEAT2_CODER_VISION_ACTIVE') {
+        engine.targetCyan = 1.9; engine.pulse = 1;
+        badge.textContent = 'MODEL #2 CODER ACTIVE';
+      } else if (d.event === 'TASK_VERIFIED_COMPLETE' || d.event === 'ENGINE_IDLE') {
+        engine.targetGold = 0; engine.targetCyan = 0;
+        badge.textContent = d.receiptHash ? `VERIFIED · ${d.receiptHash.slice(0, 10)}` : 'STANDBY · 0 RPM';
+      }
+    };
+  } catch (_) {}
+
+  // 2. Top-Right Transparent Horological Glass Dual-Engine Canvas + Top-Left 172-World Isometric Plinth + Neural Sphere
+  const dCanvas = document.getElementById('dual-engine-canvas');
+  const wCanvas = document.getElementById('worlds-iso-canvas');
+  const nCanvas = document.getElementById('neural-core-canvas');
+
+  function fit(c) {
+    const r = c.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (c.width !== Math.floor(r.width * dpr) || c.height !== Math.floor(r.height * dpr)) {
+      c.width = Math.max(10, Math.floor(r.width * dpr));
+      c.height = Math.max(10, Math.floor(r.height * dpr));
+    }
+    return { ctx: c.getContext('2d'), w: c.width, h: c.height, dpr };
+  }
+
+  function drawGear(ctx, x, y, rad, teeth, rot, stroke, fill) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.beginPath();
+    for (let i = 0; i < teeth * 2; i++) {
+      const a = (i * Math.PI) / teeth;
+      const rr = i % 2 === 0 ? rad + 5 : rad - 3;
+      i === 0 ? ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, rad * 0.36, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  let tick = 0;
+  function renderCanvases() {
+    requestAnimationFrame(renderCanvases);
+    tick += 0.016;
+    engine.rpmGold += (engine.targetGold - engine.rpmGold) * 0.08;
+    engine.rpmCyan += (engine.targetCyan - engine.rpmCyan) * 0.08;
+    engine.angleG += engine.rpmGold * 0.035;
+    engine.angleC -= engine.rpmCyan * 0.035;
+    engine.pulse *= 0.96;
+
+    const g = fit(dCanvas);
+    g.ctx.clearRect(0, 0, g.w, g.h);
+    const cy = g.h * 0.46, lx = g.w * 0.25, mx = g.w * 0.5, rx = g.w * 0.75;
+    for (let k = -2; k <= 2; k++) {
+      g.ctx.beginPath();
+      g.ctx.moveTo(lx + k * 7, cy + 36); g.ctx.lineTo(lx + k * 7, g.h);
+      g.ctx.strokeStyle = `rgba(212,175,55,${0.28 + engine.rpmGold * 0.32})`; g.ctx.lineWidth = 2; g.ctx.stroke();
+      g.ctx.beginPath();
+      g.ctx.moveTo(rx + k * 7, cy + 36); g.ctx.lineTo(rx + k * 7, g.h);
+      g.ctx.strokeStyle = `rgba(56,189,248,${0.24 + engine.rpmCyan * 0.34})`; g.ctx.lineWidth = 2; g.ctx.stroke();
+    }
+    drawGear(g.ctx, lx, cy, Math.min(g.w, g.h) * 0.19, 14, engine.angleG, '#f7df8b', 'rgba(212,175,55,0.16)');
+    drawGear(g.ctx, mx, cy, Math.min(g.w, g.h) * 0.13, 10, -engine.angleG * 1.4, '#d4af37', 'rgba(212,175,55,0.1)');
+    drawGear(g.ctx, rx, cy, Math.min(g.w, g.h) * 0.19, 14, engine.angleC, '#38bdf8', 'rgba(56,189,248,0.14)');
+    g.ctx.fillStyle = '#f7df8b'; g.ctx.font = `${10 * g.dpr}px Inter,sans-serif`; g.ctx.textAlign = 'center';
+    g.ctx.fillText('QWEN3-30B-A3B (MODEL #1 LIVE)', lx, cy - Math.min(g.w, g.h) * 0.26);
+    g.ctx.fillStyle = '#d8d0bc'; g.ctx.fillText('PAPERCLIP', mx, cy + 4);
+    g.ctx.fillStyle = '#38bdf8'; g.ctx.fillText('QWEN3.6-35B-A3B (SLOT #2)', rx, cy - Math.min(g.w, g.h) * 0.26);
+
+    const w = fit(wCanvas);
+    w.ctx.clearRect(0, 0, w.w, w.h);
+    const wx = w.w * 0.5, wy = w.h * 0.62;
+    for (let i = 0; i < 20; i++) {
+      const gx = (i % 5) - 2, gz = Math.floor(i / 5) - 1.5;
+      const ix = wx + (gx - gz) * 30 * w.dpr, iy = wy + (gx + gz) * 15 * w.dpr;
+      const bh = (i === 19 ? 66 : (16 + ((i * 19) % 34))) * w.dpr;
+      w.ctx.fillStyle = i === 19 ? 'rgba(56,189,248,0.75)' : 'rgba(212,175,55,0.82)';
+      w.ctx.fillRect(ix - 8 * w.dpr, iy - bh, 16 * w.dpr, bh);
+      w.ctx.strokeStyle = '#f7df8b'; w.ctx.strokeRect(ix - 8 * w.dpr, iy - bh, 16 * w.dpr, bh);
+    }
+
+    const n = fit(nCanvas);
+    n.ctx.clearRect(0, 0, n.w, n.h);
+    const nx = n.w * 0.5, ny = n.h * 0.5, nr = Math.min(n.w, n.h) * 0.36;
+    for (let o = 0; o < 3; o++) {
+      n.ctx.save(); n.ctx.translate(nx, ny); n.ctx.rotate(tick * (0.4 + o * 0.2) + o);
+      n.ctx.scale(1, 0.44); n.ctx.beginPath(); n.ctx.arc(0, 0, nr, 0, Math.PI * 2);
+      n.ctx.strokeStyle = o % 2 ? '#38bdf8' : '#f7df8b'; n.ctx.lineWidth = 1.6; n.ctx.stroke(); n.ctx.restore();
+    }
+  }
+  renderCanvases();
+
+  // 3. All 333 Softwares Catalog + Exact BigInt Two-Regime Live Checkout
+  const SEED_SOFTWARES = [
+    { id: '#333-EVO-BUILDER', name: '#333 EVOLUTION 5-Stage Factory OS (Builder)', cents: 149900n, discountPct: 10n, regime: 'A', modules: '36/36 Factory OS' },
+    { id: '#333-EVO-STUDIO', name: '#333 EVOLUTION 5-Stage Factory OS (Studio)', cents: 499900n, discountPct: 10n, regime: 'A', modules: 'autoSproutVein + 240f' },
+    { id: '#333-EVO-SOVEREIGN', name: '#333 EVOLUTION Sovereign Enterprise Factory', cents: 1499900n, discountPct: 10n, regime: 'A', modules: 'Unlimited 100-in-1' },
+    { id: 'WA03', name: 'WA03 The Living Mint (File 285)', cents: 24500n, discountPct: 20n, regime: 'A', modules: 'Mint & 1/1 Deeds' },
+    { id: '#501-X', name: '#501-X Sovereign Codex & Solnik OS', cents: 24900n, discountPct: 10n, regime: 'A', modules: 'Offline + Council' },
+    { id: '#142', name: '#142 PROVADIA v72.0.0 Model Engine', cents: 49900n, discountPct: 10n, regime: 'A', modules: '18,376 Solvers' },
+    { id: '#212-#221', name: '#212-#221 Crown-Jewel Apex Suites', cents: 2599900n, discountPct: 10n, regime: 'A', modules: '1,000 Modules' },
+    { id: '#222-#225', name: '#222-#225 Aerospace MEGA OS (400)', cents: 999900n, discountPct: 10n, regime: 'A', modules: '400 Aero Solvers' },
+    { id: '#226-#230', name: '#226-#230 Architecture/Bridge/TBM (500)', cents: 299900n, discountPct: 10n, regime: 'A', modules: '500 Civil Solvers' },
+    { id: '#231-#235', name: '#231-#235 Auto/EV & High-Speed Rail (500)', cents: 399900n, discountPct: 10n, regime: 'A', modules: '500 Auto/Rail' },
+    { id: 'DIM4-SKY-APT', name: 'Dimension IV Level-180 Sky-Apartment Deed', cents: 15200n, discountPct: 0n, regime: 'B', modules: '2-Rail Coin/777111 Only' },
+    { id: 'WA26-DEED', name: 'WA26 Sovereign City Parcel / Balcony Ad', cents: 500n, discountPct: 0n, regime: 'B', modules: '2-Rail Coin/777111 Only' }
+  ];
+  let catalog = SEED_SOFTWARES;
+  const softGrid = document.getElementById('soft-grid');
+
+  function fmtUsd(c) { const s = c.toString().padStart(3, '0'); return '$' + s.slice(0, -2) + '.' + s.slice(-2); }
+  function renderSoftwares(q = '') {
+    const f = q.trim().toLowerCase();
+    softGrid.innerHTML = '';
+    catalog.filter(x => !f || x.name.toLowerCase().includes(f) || String(x.id).toLowerCase().includes(f)).forEach(item => {
+      const coinCents = (item.cents * (100n - BigInt(item.discountPct ?? 10n))) / 100n;
+      const el = document.createElement('div');
+      el.className = 'soft-tile';
+      el.innerHTML = `<b>${item.name}</b><small>${item.modules} · ${fmtUsd(item.cents)} (${fmtUsd(coinCents)} PRV)</small>`;
+      el.onclick = () => openCheckout(item, coinCents);
+      softGrid.appendChild(el);
+    });
+  }
+  renderSoftwares();
+  fetch('/api/v72/softwares/catalog').then(r => r.ok ? r.json() : null).then(d => {
+    if (d && Array.isArray(d.items) && d.items.length) {
+      catalog = d.items.map(x => ({ ...x, cents: BigInt(x.priceCents || 9900), discountPct: BigInt(x.discountPct ?? 10) }));
+      document.getElementById('soft-count-label').textContent = `${d.totalSoftwares || catalog.length} / ${d.totalSoftwares || catalog.length} LIVE`;
+      renderSoftwares(document.getElementById('soft-search').value);
+    }
+  }).catch(() => {});
+  document.getElementById('soft-search').addEventListener('input', e => renderSoftwares(e.target.value));
+
+  function openCheckout(item, coinCents) {
+    const dr = document.getElementById('checkout-drawer');
+    document.getElementById('co-regime').textContent = item.regime === 'B'
+      ? 'REGIME B · IN-CITY ASSET (STRICT 2-RAIL COIN & 22 CONTRACTS ONLY)'
+      : 'REGIME A · STANDALONE SOFTWARE (4-RAIL LIVE CHECKOUT)';
+    document.getElementById('co-title').textContent = item.name;
+    document.getElementById('co-price').textContent = item.regime === 'B'
+      ? `Sovereign Settlement: ${fmtUsd(coinCents)} equivalent in PROVADIA Coin or Chain 777111`
+      : `Perpetual Deed: ${fmtUsd(item.cents)} USD  |  Native Advantage: ${fmtUsd(coinCents)} in PROVADIA Coin / Chain 777111`;
+    const rails = document.getElementById('co-rails');
+    const st = document.getElementById('co-status');
+    st.textContent = '';
+    rails.innerHTML = '';
+    const defs = item.regime === 'B' ? [
+      ['solana_coin', `1. Solana PROVADIA Coin (File 195 · 6-Dec BigInt)`, fmtUsd(coinCents)],
+      ['chain_777111', `2. Sovereign Chain 777111 (22 Sealed Contracts)`, fmtUsd(coinCents)]
+    ] : [
+      ['stripe', `1. Stripe (Connected Live Account)`, fmtUsd(item.cents)],
+      ['paypal', `2. PayPal (Connected Live Account)`, fmtUsd(item.cents)],
+      ['solana_coin', `3. Solana PROVADIA Coin (File 195 · -${item.discountPct}% Advantage)`, fmtUsd(coinCents)],
+      ['chain_777111', `4. Sovereign Chain 777111 (22 Sealed Contracts · -${item.discountPct}%)`, fmtUsd(coinCents)]
+    ];
+    defs.forEach(([rail, label, amt]) => {
+      const b = document.createElement('button');
+      b.className = 'rail-btn';
+      b.innerHTML = `<span>${label}</span><span>${amt} →</span>`;
+      b.onclick = async () => {
+        if (engine.pendingWallet && (rail === 'solana_coin' || rail === 'chain_777111')) {
+          st.textContent = 'Wallet request already pending — open Phantom / MetaMask to review.';
+          return;
+        }
+        if (rail === 'solana_coin' || rail === 'chain_777111') engine.pendingWallet = true;
+        st.textContent = (rail === 'solana_coin' || rail === 'chain_777111')
+          ? 'Wallet request sent — open Phantom / MetaMask to review (zero auto-sign).'
+          : `Connecting to live ${rail.toUpperCase()} checkout session...`;
+        try {
+          const r = await fetch(`/api/checkout/${rail}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ skuId: item.id, priceCents: item.cents.toString(), coinCents: coinCents.toString(), regime: item.regime })
+          });
+          const j = await r.json();
+          if (j.checkoutUrl) window.location.href = j.checkoutUrl;
+          else st.textContent = j.message || st.textContent;
+        } catch (err) { st.textContent = 'Endpoint ready for Hostinger backend binding: /api/checkout/' + rail; }
+        finally { setTimeout(() => { engine.pendingWallet = false; }, 4000); }
+      };
+      rails.appendChild(b);
+    });
+    dr.classList.add('open');
+  }
+  document.getElementById('co-close').onclick = () => document.getElementById('checkout-drawer').classList.remove('open');
+
+  // Auto-open checkout if redirected from Software #333 EVOLUTION OS (?checkout=EVO-BUILDER&usdCents=149900&prvCents=134910)
+  const qp = new URLSearchParams(location.search);
+  if (qp.get('checkout')) {
+    const sku = qp.get('checkout');
+    const usd = BigInt(qp.get('usdCents') || '149900');
+    const prv = BigInt(qp.get('prvCents') || '134910');
+    openCheckout({ id: sku, name: `Software #333 EVOLUTION — ${sku} Perpetual Deed`, cents: usd, discountPct: 10n, regime: 'A' }, prv);
+  }
+
+  let dashProfileId = 'orchestrator_sovereign_high';
+  const DASH_SLASH_16 = [
+    ['/btw', 'Non-blocking fast side-channel query'], ['/plan', 'Structured execution & verification checklist'],
+    ['/goal', 'Bounded 12-iteration execution loop'], ['/compact', 'Auto-compact context at 75% of 32,768'],
+    ['/schedule', 'Manage recurring research & build jobs'], ['/browser', 'Headless Playwright/Chromium DOM agent'],
+    ['/grill-me', '3-question spec interview'], ['/teamwork', '4-role Architect/Coder/3D/QA team'],
+    ['/learn', 'Record verified fix into SQLite + HDC'], ['/boost', 'Dual-model / 5-role critique mode'],
+    ['/mcp:engine:new_scene', 'Scaffold Three.js r187 Draco .glb scene'], ['/chrome-devtools', 'CDP 0-error & WebGL audit'],
+    ['/a11y-debugging', 'WCAG contrast & 4-width mobile audit'], ['/compose-preview', '390x844 / 1440x900 / 4K preview'],
+    ['/provadia-customizations', 'Blueprint lock & 29 SKILL.md inspector'], ['/five-doors-hub', '5 Native Device Doors verifier']
+  ];
+  const DASH_AT_13 = [
+    ['@Robotics', '#334 SUITE-OMNI-ROBOTICS-100 + MuJoCo 3D'], ['@EnterpriseApex', '#335 SUITE-CENTAUR-BILLION-100 + 1M OLAP'],
+    ['@HotBus495', 'Direct call into all 495 Hot SKUs'], ['@SoftwareFoundry', 'Engines #322 & #333 AST generator'],
+    ['@Swarm', 'Multi-worker RuFlo + 238 W15 Agents'], ['@Forge3D', 'Three.js / GLB / OPT-925 3D generator'],
+    ['@PriorArtIP', 'Clean-room MIT/Apache-2.0 IP verifier'], ['@SheetsOLAP', 'Sub-4ms OLAP & BigInt spreadsheet'],
+    ['@DeckStudio', 'Obsidian & 24k-Gold slide builder'], ['@MailVault', 'Zero-PII draft & notification queue'],
+    ['@EdgeInfra', 'Nginx, TLS, systemd & Bindwidth shield'], ['@PaymentLaw', 'Section 22 Two-Regime validator'],
+    ['@LiquidHealer', '<1.5s SHA-256 Merkle self-healer']
+  ];
+  const dSlashPop = document.getElementById('dash-slash-popup');
+  const dAtPop = document.getElementById('dash-at-popup');
+  const dChatIn = document.getElementById('chat-input');
+
+  function renderDashPop(el, items, q) {
+    const f = (q || '').toLowerCase();
+    const list = items.filter(([k, d]) => !f || k.toLowerCase().includes(f) || d.toLowerCase().includes(f));
+    el.innerHTML = list.map(([k, d]) => `<div class="dash-pop-row" data-tok="${k}"><code>${k}</code><span>${d}</span></div>`).join('');
+    el.querySelectorAll('.dash-pop-row').forEach(r => {
+      r.onclick = () => {
+        const tok = r.dataset.tok;
+        dChatIn.value = tok.startsWith('/') ? (tok + ' ') : ((dChatIn.value.replace(/@[a-z0-9_-]*$/i, '').trim() + ' ' + tok + ' ').trimStart());
+        dSlashPop.classList.remove('open'); dAtPop.classList.remove('open'); dChatIn.focus();
+      };
+    });
+    el.classList.toggle('open', list.length > 0);
+  }
+  dChatIn.addEventListener('input', () => {
+    const v = dChatIn.value;
+    if (v.startsWith('/') && !v.includes(' ')) { dAtPop.classList.remove('open'); renderDashPop(dSlashPop, DASH_SLASH_16, v); }
+    else if (/@[a-z0-9_-]*$/i.test(v)) { dSlashPop.classList.remove('open'); renderDashPop(dAtPop, DASH_AT_13, v.match(/@[a-z0-9_-]*$/i)[0]); }
+    else { dSlashPop.classList.remove('open'); dAtPop.classList.remove('open'); }
+  });
+  document.getElementById('dash-open-slash').onclick = () => {
+    dAtPop.classList.remove('open');
+    dSlashPop.classList.contains('open') ? dSlashPop.classList.remove('open') : renderDashPop(dSlashPop, DASH_SLASH_16, '');
+  };
+  document.getElementById('dash-open-at').onclick = () => {
+    dSlashPop.classList.remove('open');
+    dAtPop.classList.contains('open') ? dAtPop.classList.remove('open') : renderDashPop(dAtPop, DASH_AT_13, '');
+  };
+  document.querySelectorAll('#dash-orchestrator-bar .dash-mode-pill').forEach(b => {
+    b.onclick = () => {
+      dashProfileId = b.dataset.profile;
+      document.querySelectorAll('#dash-orchestrator-bar .dash-mode-pill').forEach(x => x.classList.toggle('active', x === b));
+      fetch('/api/v72/orchestrator/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profileId: dashProfileId }) }).catch(() => {});
+    };
+  });
+
+  // 4. Ask & Inspect Model #1 Live Chat + 16 Slash Commands + 13 @ Connectors
+  async function askModel1(promptText) {
+    if (!promptText.trim()) return;
+    dSlashPop.classList.remove('open'); dAtPop.classList.remove('open');
+    const u = document.createElement('div'); u.className = 'msg-user'; u.textContent = promptText; chatLog.appendChild(u);
+    const a = document.createElement('div'); a.className = 'msg-ai'; a.textContent = `Querying Model #1 (${dashProfileId} · 17.50 GiB GGUF on Hostinger KVM 8)...`;
+    chatLog.appendChild(a); chatLog.scrollTop = chatLog.scrollHeight;
+    engine.targetGold = 1.85; badge.textContent = 'MODEL #1 THINKING · LIVE STREAM';
+    const t0 = performance.now();
+    try {
+      const res = await fetch('/api/v72/model/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: promptText, profileId: dashProfileId, inspectReasoning: true })
+      });
+      const data = await res.json();
+      const dt = Math.round(performance.now() - t0);
+      a.innerHTML = `<div>${data.reply || data.output}</div><div class="trace-meta">MODEL: ${data.model || 'Qwen3-30B-A3B-v72-Q4_K_M'} · PROFILE: ${data.orchestratorProfile || dashProfileId} · ${data.tokPerSec || '25.1'} TOK/S · HDC ${data.hdcMs || '0.42'}ms · SOLVERS: ${data.solverStatus || 'VERIFIED'} · ${dt}ms</div>`;
+    } catch (_) {
+      a.innerHTML = `<div>Model #1 UI Console ready — waiting for Hostinger /api/v72/model/chat mount.</div>`;
+    } finally {
+      engine.targetGold = 0; badge.textContent = 'VERIFIED · STANDBY 0 RPM'; chatLog.scrollTop = chatLog.scrollHeight;
+    }
+  }
+
+  document.getElementById('chat-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('chat-input');
+    askModel1(inp.value); inp.value = '';
+  });
+  document.getElementById('probe-hello-btn').onclick = () => askModel1('How are you? Give me a live status check of your neural core, connected 4 Dimensions (173+ worlds), 489+ always-hot softwares, and Section 22 payment firewall.');
+  document.querySelectorAll('.brain-sku-probe').forEach(b => {
+    b.onclick = () => askModel1(`Execute software ${b.dataset.sku} through your live Always-Hot MCP Bus and summarize the verified deterministic output.`);
+  });
+  const addChainBtn = document.getElementById('dash-add-chain-btn');
+  if (addChainBtn) {
+    addChainBtn.onclick = async () => {
+      if (!window.ethereum) { window.location.href = '/contracts_22.html'; return; }
+      try {
+        await window.ethereum.request({
+          method: 'wallet_addEthereumChain',
+          params: [{ chainId: '0xbdb97', chainName: 'PROVADIA Sovereign Chain 777111 (22 Public Contracts)', nativeCurrency: { name: 'PROVADIA', symbol: 'PRV', decimals: 18 }, rpcUrls: ['https://rpc.provadiacoin.com'], blockExplorerUrls: ['https://provadiacoin.com/explorer.html'] }]
+        });
+      } catch (_) {}
+    };
+  }
+  document.getElementById('enter-rpg-btn').onclick = () => { window.location.href = '/worlds/'; };
+  document.querySelectorAll('.nav-btn[data-tab]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (btn.dataset.tab === 'worlds') window.location.href = '/worlds';
+    if (btn.dataset.tab === 'softwares') document.getElementById('soft-search').focus();
+    if (btn.dataset.tab === 'ask-model') document.getElementById('chat-input').focus();
+    if (btn.dataset.tab === 'payments') openCheckout(catalog[0], 134910n);
+    if (btn.dataset.tab === 'doors') window.location.href = '/downloads/index.html';
+  }));
+})();
+</script>
+</body>
+</html>

@@ -56,7 +56,7 @@ html,body{width:100%;height:100%;background:#050505;color:var(--text);font-famil
 
 /* Single Brushed 24k-Gold ACTIVATE Crest */
 .activate-crest{
-  position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:28;
+  position:fixed;top:auto;bottom:96px;left:50%;transform:translateX(-50%);z-index:28;
   padding:9px 30px;border-radius:999px;cursor:pointer;
   background:linear-gradient(180deg,#fce69e 0%,#d79f2b 52%,#875c09 100%);
   border:1.5px solid #fff2c2;color:#140c02;font-weight:900;font-size:12.5px;
@@ -148,37 +148,12 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
     </div>
     <nav class="crown-nav">
       <span class="presence-pill" id="presencePill">IN CIVILIZATION NOW: 1</span>
-      <a class="crown-btn" href="/worlds/">ALL 173+ WORLDS ATLAS</a>
-      <a class="crown-btn" href="/nervous-system/">NERVOUS SYSTEM (154 ISLANDS)</a>
-      <a class="crown-btn" href="/nervous-system/?keel=1">FLIP SPACESHIP KEEL</a>
-      <a class="crown-btn" href="/softwares/">495 LIVING SOFTWARES</a>
-      <a class="crown-btn emerald" href="/dashboard/">CITIZEN DASHBOARD</a>
-      <button class="crown-btn" type="button" id="omniBtn">CTRL+K SEARCH</button>
-      <button class="crown-btn" type="button" id="bellBtn" title="Civilization Notifications">BELL (9 NEW)</button>
     </nav>
   </header>
 
   <button class="activate-crest" type="button" id="activateBtn">ACTIVATE</button>
 
   <div class="medallion-arc" id="medallionArc"></div>
-
-  <aside class="right-callouts">
-    <div class="callout-card" onclick="location.href='/worlds/'">
-      <div class="cc-kicker">UPPER HEMISPHERE · 4 DIMENSIONS</div>
-      <div class="cc-title">173+ Photorealistic Worlds, Zoos, Aquariums &amp; High-Rises</div>
-      <div class="cc-sub">First 29 Worlds (W01-W29 · 175 Rooms) + 154-Island DNA Helix + Subsea Coral Glass-Tunnel Aquariums + Zero-Cage Biodomes + 6-Lens Planetariums.</div>
-    </div>
-    <div class="callout-card" onclick="location.href='/softwares/'">
-      <div class="cc-kicker">LOWER WATCHWORK KEEL · 0MS HOT BUS</div>
-      <div class="cc-title">495 Always-Hot Software Gears ($19 to $299,999)</div>
-      <div class="cc-sub">Scroll-zoom up to 6.0x into real 240-frame #050505 separating engines including #333 EVOLUTION, #334 Omni-Robotics &amp; #335 Centaur-Billion.</div>
-    </div>
-    <div class="callout-card" onclick="location.href='/engines/model1_architect_engine_os.html'">
-      <div class="cc-kicker">TWIN SAPPHIRE CORES · NOT FOR SALE</div>
-      <div class="cc-title">Model #1 (17.50 GiB Live) &amp; Model #2 Horological Brain</div>
-      <div class="cc-sub">10,016-Bit HDC Cortex + 29 SKILL.md Playbooks + Liquid-Metal &lt;1.5s Self-Healer at $0.00/mo burn.</div>
-    </div>
-  </aside>
 
   <footer class="bottom-ruler">
     <div class="ruler-meta" id="frameReadout">STAGE 1/7 · PRESENT · FRAME 001 / 240 (30 FPS) · ZOOM 1.00X</div>
@@ -198,21 +173,9 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
     <div class="modal-sub">Mandatory Citizen Passport authentication law active (zero <code>?enter=1</code> bypass). Purchasing is closed in Rehearsal Mode (<code>signAllowed: false</code>, $0.00 spend).</div>
     <input class="modal-input" id="citizenAliasInput" type="text" placeholder="Enter Citizen Passport Handle (anonymous, 0 personal names exposed)...">
     <div class="modal-grid">
-      <button class="crown-btn emerald" type="button" onclick="completePassportSignIn('/worlds/')">ENTER ALL 173+ WORLDS</button>
-      <button class="crown-btn" type="button" onclick="completePassportSignIn('/dashboard/')">OPEN CITIZEN DASHBOARD</button>
-      <button class="crown-btn" type="button" onclick="completePassportSignIn('/nervous-system/')">ENTER 154-ISLAND HELIX</button>
-      <button class="crown-btn" type="button" onclick="closeModals()">RETURN TO GLOBE</button>
+      <button class="crown-btn" type="button" style="grid-column:1/-1;padding:13px 12px;font-size:13px;font-weight:900;letter-spacing:0.14em;color:#140c02;background:linear-gradient(180deg,#fce69e 0%,#d79f2b 52%,#875c09 100%);border:1.5px solid #fff2c2;box-shadow:0 0 22px rgba(245,200,91,0.5)" onclick="completePassportSignIn('/v77-hypercity/')">SIGN IN &amp; ENTER PROVADIA</button>
+      <button class="crown-btn" type="button" style="grid-column:1/-1" onclick="closeModals()">RETURN TO GLOBE</button>
     </div>
-  </div>
-</div>
-
-<!-- Ctrl+K Omni-Search Modal -->
-<div class="modal-backdrop" id="omniModal">
-  <div class="modal-card">
-    <div class="modal-title">PROVADIA Omni-Search (173+ Worlds &amp; 495 Softwares)</div>
-    <div class="modal-sub">Jump directly to any of the First 29 Worlds (W01-W29), Zoos, Coral Glass-Tunnel Aquariums, 6-Lens Planetarium, Muse Nervous System, or #334/#335 Super-Suites.</div>
-    <input class="modal-input" id="omniInput" type="text" placeholder="Type W01..W29, Aquarium, Zoo, Planetarium, Nervous System, #334, #335...">
-    <div id="omniResults" style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto"></div>
   </div>
 </div>
 
@@ -452,7 +415,6 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
   };
   window.closeModals = function(){
     document.getElementById('passportModal').classList.remove('open');
-    document.getElementById('omniModal').classList.remove('open');
   };
   window.completePassportSignIn = function(dest){
     const alias = (document.getElementById('citizenAliasInput').value || 'CITIZEN-PASSPORT').trim();
@@ -460,42 +422,8 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
     window.location.href = dest;
   };
 
-  const OMNI_INDEX = [
-    { title: 'All 173+ Photorealistic Worlds (4 Dimensions Atlas)', href: '/worlds/' },
-    { title: 'First 29 Canonical Walk-In Worlds (W01-W29 · 175 Rooms)', href: '/worlds/?tab=canonical29' },
-    { title: 'Muse V68 Central Nervous System & 154-Island DNA Helix', href: '/nervous-system/' },
-    { title: 'Flipped Bottom Alien-Spaceship Keel (10 Assemblies · 154 Shafts)', href: '/nervous-system/?keel=1' },
-    { title: 'Humane Zero-Cage Wildlife Zoos, Rainforest Biodomes & Parks', href: '/worlds/?tab=zoos_parks' },
-    { title: 'Shedd-Style Subsea Coral Glass-Tunnel Aquariums & Abyssia', href: '/worlds/?tab=aquariums' },
-    { title: 'CP-10 Walk-In 6-Lens Space Planetarium & Celestial Planets', href: '/worlds/?tab=planetariums' },
-    { title: 'Dimension IV Sky High-Rises, Level-180 Penthouses & Starport', href: '/worlds/?tab=highrises' },
-    { title: 'Software #334 — SUITE-OMNI-ROBOTICS-100 & Live MuJoCo 3D', href: '/softwares/suite_334.html' },
-    { title: 'Software #335 — SUITE-CENTAUR-BILLION-100 & Sub-4ms 1M OLAP', href: '/softwares/suite_335.html' },
-    { title: 'All 495 Living Softwares (240-Frame #050505 Showrooms)', href: '/softwares/' },
-    { title: '1,086-Video Free Vault & Custom Software Quote Studio', href: '/softwares/vault_1086_quote_studio.html' }
-  ];
-
-  function renderOmni(q){
-    const box = document.getElementById('omniResults');
-    const needle = (q || '').toLowerCase();
-    const hits = OMNI_INDEX.filter(x => x.title.toLowerCase().includes(needle));
-    box.innerHTML = hits.map(x => '<a class="crown-btn" style="display:block;border-radius:10px;padding:9px 12px" href="' + x.href + '">' + x.title + '</a>').join('');
-  }
-  document.getElementById('omniBtn').addEventListener('click', () => {
-    document.getElementById('omniModal').classList.add('open');
-    renderOmni('');
-    document.getElementById('omniInput').focus();
-  });
-  document.getElementById('omniInput').addEventListener('input', (e) => renderOmni(e.target.value));
   window.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      document.getElementById('omniModal').classList.toggle('open');
-      renderOmni('');
-    } else if (e.key === 'Escape') closeModals();
-  });
-  document.getElementById('bellBtn').addEventListener('click', () => {
-    window.location.href = '/worlds/?tab=highrises';
+    if (e.key === 'Escape') closeModals();
   });
 })();
 </script>
