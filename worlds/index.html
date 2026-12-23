@@ -1,545 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROVADIA — Unified 4-Dimension 3D Civilization &amp; 2,880-Quest RPG HUD (173 Connected Worlds)</title>
-  <script>
-    (() => {
-      const h = location.hostname;
-      const apiBase = window.PROVADIA_API_ORIGIN || ((h === 'provadiacoin.com' || h === 'www.provadiacoin.com' || h.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '');
-      if (!apiBase) return;
-      const origFetch = window.fetch.bind(window);
-      window.fetch = (input, init) => (typeof input === 'string' && input.startsWith('/api/')) ? origFetch(apiBase + input, { mode: 'cors', credentials: 'include', ...init }) : origFetch(input, init);
-    })();
-  </script>
-  <style>
-    :root { --bg:#050505; --gold:#d4af37; --gold-hi:#f7df8b; --cyan:#38bdf8; --emerald:#10b981; --ivory:#f5f0e1; --muted:#a69d85; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    html, body { width:100%; height:100%; overflow:hidden; background:#050505; color:var(--ivory); font-family:"Inter",-apple-system,Segoe UI,sans-serif; }
-    #world-canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
-
-    /* Top Center Governor Banner (Master Plate 9) */
-    .gov-crest {
-      position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:10;
-      background:linear-gradient(180deg,rgba(14,15,20,0.94),rgba(7,8,12,0.96));
-      border:1.5px solid var(--gold-hi); border-radius:999px; padding:7px 22px;
-      font-size:10.5px; font-weight:800; letter-spacing:0.15em; text-transform:uppercase;
-      color:var(--gold-hi); box-shadow:0 12px 32px rgba(0,0,0,0.85); white-space:nowrap;
-    }
-
-    /* Top-Left Quest HUD Card & Top-Right Sovereign Economy Card (Master Plate 9) */
-    .hud-card {
-      position:fixed; top:60px; z-index:10; width:345px;
-      background:rgba(8,10,15,0.88); backdrop-filter:blur(16px);
-      border:1.5px solid rgba(212,175,55,0.58); border-radius:14px; padding:12px 14px;
-      box-shadow:0 16px 38px rgba(0,0,0,0.85);
-    }
-    .hud-card.left { left:16px; }
-    .hud-card.right { right:16px; width:365px; }
-    .hud-card h4 { font-size:11px; letter-spacing:0.15em; color:var(--gold-hi); text-transform:uppercase; margin-bottom:5px; }
-    .hud-card p { font-size:10.5px; line-height:1.45; color:#dfd7c3; }
-    .quest-bar { height:6px; border-radius:999px; background:rgba(212,175,55,0.18); margin:7px 0; overflow:hidden; }
-    .quest-fill { width:64%; height:100%; background:linear-gradient(90deg,#d4af37,#38bdf8); }
-    .chip-row { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
-    .chip {
-      padding:5px 9px; border-radius:7px; border:1px solid rgba(212,175,55,0.48);
-      background:rgba(18,15,9,0.92); color:var(--gold-hi); font-size:9.5px; font-weight:700;
-      letter-spacing:0.09em; text-transform:uppercase; cursor:pointer; text-decoration:none;
-    }
-    .chip:hover, .chip.active { background:linear-gradient(180deg,#e4bf55,#9e7519); color:#050505; border-color:var(--gold-hi); }
-
-    /* Dimension Switcher & Direct Preserved World Jump Strip */
-    .dim-dock {
-      position:fixed; bottom:62px; left:50%; transform:translateX(-50%); z-index:10;
-      display:flex; flex-wrap:wrap; justify-content:center; gap:7px;
-      background:rgba(7,8,12,0.88); backdrop-filter:blur(14px);
-      border:1px solid rgba(212,175,55,0.48); border-radius:12px; padding:8px 12px;
-    }
-
-    /* Bottom Multiplayer Proximity Chat & Party Voice Bar (Master Plate 9) */
-    .comms-bar {
-      position:fixed; bottom:12px; left:50%; transform:translateX(-50%); z-index:10;
-      background:rgba(7,9,14,0.94); border:1.5px solid rgba(212,175,55,0.62);
-      border-radius:999px; padding:8px 22px; display:flex; align-items:center; gap:14px;
-      font-size:10px; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; color:#a7f3d0;
-      white-space:nowrap; box-shadow:0 12px 30px rgba(0,0,0,0.9);
-    }
-    .voice-wave { color:var(--cyan); font-weight:900; letter-spacing:0.06em; }
-
-    /* Floating Modal for 6 Machine-Islands / 173-World Portal Directory / WA26 Resale */
-    #rpg-modal {
-      position:fixed; inset:0; z-index:30; background:rgba(3,4,7,0.82); backdrop-filter:blur(14px);
-      display:none; align-items:center; justify-content:center; padding:16px;
-    }
-    #rpg-modal.open { display:flex; }
-    .rpg-modal-card {
-      width:min(95vw,640px); max-height:84vh; overflow-y:auto;
-      background:#0b0a08; border:1.5px solid var(--gold-hi); border-radius:16px; padding:20px;
-    }
-    .portal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:10px; }
-    .portal-item {
-      padding:8px; border-radius:8px; border:1px solid rgba(212,175,55,0.34);
-      background:rgba(18,15,9,0.88); color:var(--ivory); text-decoration:none; font-size:10.5px; display:block;
-    }
-    .portal-item:hover { border-color:var(--gold-hi); background:rgba(212,175,55,0.16); }
-    .portal-item b { color:var(--gold-hi); display:block; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROVADIA — All 173+ Photorealistic Worlds Atlas (W01-W29 · Nervous System · Zoos · Aquariums · Planetariums · High-Rises)</title>
+<style>
+:root{
+  --void:#050505;--card:#090d16;--gold:#f5c85b;--gold-bright:#ffe7a0;--gold-dim:rgba(245,200,91,0.34);
+  --cyan:#00e5ff;--emerald:#2ee59d;--text:#f5f2e9;--muted:#9da8bc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050505;color:var(--text);font-family:"Inter",-apple-system,sans-serif;min-height:100vh}
+.topbar{
+  position:sticky;top:0;z-index:50;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;background:rgba(5,5,5,0.92);border-bottom:1px solid var(--gold-dim);backdrop-filter:blur(18px);flex-wrap:wrap;
+}
+.title-block h1{font-size:16px;font-weight:800;color:var(--gold-bright);letter-spacing:0.08em;text-transform:uppercase}
+.title-block p{font-size:11.5px;color:var(--muted);margin-top:2px}
+.nav-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill-btn{
+  padding:7px 13px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:0.05em;
+  text-decoration:none;color:var(--gold-bright);border:1px solid var(--gold-dim);background:#0c101a;cursor:pointer;
+}
+.pill-btn.active,.pill-btn:hover{border-color:var(--cyan);color:#fff;background:rgba(0,229,255,0.14)}
+.hero-banner{
+  max-width:1820px;margin:16px auto;padding:0 24px;
+}
+.hero-frame{
+  position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--gold);
+  background:#050505;box-shadow:0 20px 60px rgba(0,0,0,0.85);
+}
+.hero-frame img{width:100%;max-height:420px;object-fit:cover;display:block}
+.hero-caption{
+  padding:14px 20px;background:linear-gradient(90deg,#06080e,#101522);border-top:1px solid var(--gold-dim);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.filter-bar{
+  max-width:1820px;margin:0 auto 14px;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+}
+.search-input{
+  flex:1;min-width:260px;padding:9px 14px;border-radius:999px;border:1px solid var(--gold-dim);
+  background:#0a0e17;color:#fff;font-size:12.5px;outline:none;
+}
+.worlds-grid{
+  max-width:1820px;margin:0 auto;padding:0 24px 64px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:16px;
+}
+.world-card{
+  background:var(--card);border:1px solid var(--gold-dim);border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 14px 36px rgba(0,0,0,0.75);transition:transform 0.18s ease,border-color 0.18s ease;
+}
+.world-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.wc-thumb{position:relative;height:204px;background:#050505;overflow:hidden}
+.wc-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.wc-badge{
+  position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:800;
+  background:rgba(5,5,5,0.84);border:1px solid var(--gold);color:var(--gold-bright);letter-spacing:0.06em;
+}
+.wc-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wc-title{font-size:14.5px;font-weight:800;color:#fff}
+.wc-desc{font-size:12px;color:var(--muted);line-height:1.45;flex:1}
+.wc-meta{font-size:10.5px;color:var(--cyan);font-weight:700}
+.wc-actions{display:flex;gap:8px;margin-top:6px}
+.wc-actions a{flex:1;text-align:center}
+</style>
 </head>
 <body>
-  <canvas id="world-canvas"></canvas>
-
-  <div class="gov-crest" id="gov-crest-banner">MODEL #1 + EVOLUTION AUTONOMOUS CIVILIZATION GOVERNOR · 4 DIMENSIONS (173 WORLDS) · autoSproutVein SELF-CREATING ACTIVE</div>
-
-  <section class="hud-card left">
-    <h4>2,880 UNIFIED RPG QUESTS</h4>
-    <p>(290 CORE PBKDF2 + 2,560 MULTIVERSE + 30 DIM IV · CHRONICLES EP001–101 SYNC)</p>
-    <div class="quest-bar"><div class="quest-fill"></div></div>
-    <p id="active-quest-line" style="color:var(--cyan);">Active: <b>Q-001 The Torn Colophon</b> &amp; <b>AM-01 Antikythera 223-Tooth Saros</b></p>
-    <div class="chip-row">
-      <button class="chip" id="btn-machine-islands">6 Machine-Islands (AM-01..06)</button>
-      <button class="chip" id="btn-swap-partner">Swap Slot A/B Skins (10+5 Free)</button>
-      <button class="chip" id="btn-talk-solnik">Talk to #001 Solnik / Model #1</button>
-    </div>
-  </section>
-
-  <section class="hud-card right">
-    <h4>SOVEREIGN ECONOMY LEDGER</h4>
-    <p><b style="color:#a7f3d0;">KEPT SACRED &amp; FREE ($0):</b> 2 WA13 Homes + 10 Avatars + 4 FC-021 Partners + Engines #M1/#M2 + W01/W09/W14/W23–29/108 Zoos</p>
-    <p style="margin-top:4px;"><b style="color:var(--gold-hi);">BUY &amp; RESELL:</b> WA26 Homes ($99–$1,992 PRV · No-Loss 80/15/5), 94 Orbital Units, CP-01..09, Balcony Ads, 333 Softwares</p>
-    <div class="chip-row">
-      <button class="chip" id="btn-wa26-deed">WA26 Resale Sign (80/15/5)</button>
-      <a class="chip" href="/my_home.html">My 2 Free Homes</a>
-      <a class="chip" href="/contracts_22.html">22 Chain 777111 Contracts</a>
-      <a class="chip" href="/dashboard">Command Dashboard →</a>
-    </div>
-  </section>
-
-  <div class="dim-dock">
-    <button class="chip active" data-dim="ALL">All 4 Dimensions Plaza</button>
-    <button class="chip" data-dim="DIM1">Dim I · 45 Sky-Dome &amp; DNA Worlds</button>
-    <button class="chip" data-dim="DIM2">Dim II · 69 Cradle &amp; 29-World City</button>
-    <button class="chip" data-dim="DIM3">Dim III · 58 Earth Zoos &amp; 39 Multiverse</button>
-    <a class="chip" href="/worlds/dimension4_aeterna_verticalis.html">Dim IV · Aeterna Verticalis Sky-Metropolis →</a>
-    <button class="chip" id="btn-all-portals">Browse All 173 Walk-In Portals</button>
+<header class="topbar">
+  <div class="title-block">
+    <h1>PROVADIA 4-DIMENSION UNIFIED CIVILIZATION ATLAS — ALL 173+ PHOTOREALISTIC WORLDS</h1>
+    <p>Citizen Passport · A PROVADIA Production. · 17/17 Frozen 3D Locks Safe · Regime B 2-Rail Coin/777111 Rehearsal (`signAllowed: false`)</p>
   </div>
-
-  <div class="comms-bar">
-    <span class="voice-wave">ılılılı</span>
-    <span>25m PROXIMITY CHAT &amp; 2–4 PARTY COTURN VOICE (101 WSS SHARDS)</span>
-    <span>·</span>
-    <span>CITIZEN PASSPORT</span>
-    <span>·</span>
-    <span style="color:var(--gold-hi);">A PROVADIA Production.</span>
+  <div class="nav-row">
+    <a class="pill-btn" href="/">GATE-00 GLOBE</a>
+    <a class="pill-btn" href="/nervous-system/">MUSE 154-ISLAND HELIX</a>
+    <a class="pill-btn" href="/nervous-system/?keel=1">FLIP SPACESHIP KEEL</a>
+    <a class="pill-btn" href="/worlds/cities_29_worlds_cinema.html">10 CITIES &amp; 29 WORLDS CINEMA</a>
+    <a class="pill-btn" href="/worlds/living_earth_zoos_aquariums_castles.html">ZOOS · AQUARIUMS · CASTLES 60FPS</a>
+    <a class="pill-btn" href="/softwares/">495 LIVING SOFTWARES</a>
+    <a class="pill-btn" href="/dashboard/">COMMAND DASHBOARD</a>
   </div>
+</header>
 
-  <div id="rpg-modal">
-    <div class="rpg-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 id="modal-title" style="color:var(--gold-hi);font-family:Georgia,serif;">Portal Directory</h3>
-        <button class="chip" id="modal-close">Close ✕</button>
+<section class="hero-banner">
+  <div class="hero-frame">
+    <img src="/assets/photoreal_plates_v73/plate_16_unified_4d_worlds_atlas.jpg" alt="PROVADIA Unified 4-Dimension Photorealistic World Atlas">
+    <div class="hero-caption">
+      <div>
+        <strong style="color:var(--gold-bright);font-size:13.5px">EVERY SINGLE WORLD RESTORED &amp; DIRECTLY WALKABLE IN ONE PLACE:</strong>
+        <span style="font-size:12px;color:#d6deec;margin-left:8px">First 29 Canonical Worlds (W01-W29 · 175 Rooms) · Muse V68 154-Island DNA Helix &amp; Flipped Spaceship Keel · Zero-Cage Wildlife Zoos · Subsea Coral Glass-Tunnel Aquariums · 6-Lens Space Planetarium · Sky High-Rises.</span>
       </div>
-      <div id="modal-body" style="margin-top:10px;font-size:12px;line-height:1.5;color:#dfd7c3;"></div>
+      <a class="pill-btn active" href="/nervous-system/">LAUNCH 360° 154-ISLAND NERVOUS SYSTEM</a>
     </div>
   </div>
+</section>
 
-<script type="module">
-import * as THREE from '/vendor/three.module.js';
+<div class="filter-bar">
+  <button class="pill-btn active" data-tab="all">ALL WORLDS &amp; DIMENSIONS</button>
+  <button class="pill-btn" data-tab="canonical29">FIRST 29 WORLDS (W01–W29) &amp; 10 CITIES</button>
+  <button class="pill-btn" data-tab="muse_keel">MUSE NERVOUS SYSTEM &amp; FLIP KEEL (154 ISLANDS)</button>
+  <button class="pill-btn" data-tab="zoos_parks">ZOOS, BIODOMES &amp; WATERFALL PARKS</button>
+  <button class="pill-btn" data-tab="aquariums">SUBSEA GLASS-TUNNEL AQUARIUMS</button>
+  <button class="pill-btn" data-tab="planetariums">6-LENS PLANETARIUMS &amp; CELESTIAL PLANETS</button>
+  <button class="pill-btn" data-tab="highrises">SKY HIGH-RISES &amp; EMBASSIES</button>
+  <input class="search-input" id="worldSearch" type="text" placeholder="Search W01..W29, Atlantis, Solnitsata, Aquarium, Zoo, Planetarium, Keel, High-Rise...">
+</div>
 
-const canvas = document.getElementById('world-canvas');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.16;
+<main class="worlds-grid" id="worldsGrid"></main>
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x141d29);
-scene.fog = new THREE.FogExp2(0x1c2836, 0.0065);
+<script>
+(function(){
+  const PL = '/assets/photoreal_plates_v73/';
+  const FEATURED_REALMS = [
+    // Muse V68 Nervous System & 154-Island Flip Keel
+    { tab:'muse_keel', badge:'DIMENSION I · MUSE V68', title:'ISLAND-00 Central Nervous System & 154-Island 3D DNA Helix', desc:'Captain Muse V68 3D DNA Double-Helix Crown (24 Helix Nodes · 55 Edges · 154 Islands) with live sign-in vibration wave.', meta:'154 Islands · 0/17 Frozen Locks Touched', img:'/v68/plates/dna-island.jpg', href:'/nervous-system/' },
+    { tab:'muse_keel', badge:'360° FLIP UNDERBELLY', title:'Flipped Alien-Spaceship Transmission Keel (10 Assemblies · 154 Shafts)', desc:'Flip the archipelago 180° upside-down to inspect the telescoping 24k-gold & obsidian spaceship engine and hover callouts.', meta:'120 Hz Separation · Real Telemetry Callouts', img:'/v68/plates/keel-engine.jpg', href:'/nervous-system/?keel=1' },
 
-const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 600);
-camera.position.set(0, 4.2, 13.8);
+    // Shedd-Style Subsea Coral Glass-Tunnel Aquariums
+    { tab:'aquariums', badge:'SUBSEA GLASS-TUNNEL AQUARIUM', title:'Bioluminescent Coral Walk-Through Glass-Tunnel Marine Sanctuary', desc:'Curved 360-degree subsea crystal promenade surrounded by living bioluminescent coral reefs, manta rays, and open pelagic currents (zero tanks or cages).', meta:'Vault Portal VID-0140 · 2K Photoreal Plate', img:PL+'EARTH_PLATE_04_BIOLUMINESCENT_CORAL_GLASS_TUNNEL_AQUARIUM_2K.jpg', href:'/worlds/living_earth_zoos_aquariums_castles.html#SANCTUARY-02' },
+    { tab:'aquariums', badge:'ABYSSAL CATHEDRAL DOME', title:'Abyssal Pelagic Manta Dome & City 08 Abyssia (-1,200m Trench)', desc:'Deep-ocean geodesic sapphire-glass cathedral overlooking glowing manta light-streams and hydrothermal crystal spires.', meta:'Vault Portal VID-0172 · 2K Prism Trench Plate', img:PL+'CITY_PLATE_05_CRYSTALLIS_AND_ABYSSIA_PRISM_TRENCH_DOMES_2K.jpg', href:'/worlds/cities_29_worlds_cinema.html#CITY-08' },
 
-scene.add(new THREE.HemisphereLight(0xfff1cf, 0x1d2b3a, 1.45));
-const sun = new THREE.DirectionalLight(0xffe09e, 3.0);
-sun.position.set(18, 28, 16);
-scene.add(sun);
+    // Humane Zero-Cage Wildlife Zoos, Biodomes & Waterfall Parks
+    { tab:'zoos_parks', badge:'ZERO-CAGE WILDLIFE BIODOME', title:'Emerald Rainforest Geodesic Crystal Biodome & Canopy Zoo', desc:'100% humane zero-cage equatorial rainforest conservatory with elevated golden canopy skywalks, waterfalls, and free-flight sanctuary habitats.', meta:'Vault Portal VID-0039 · 2K Photoreal Biodome', img:PL+'EARTH_PLATE_03_ZERO_CAGE_CRYSTAL_BIODOME_WILDLIFE_SANCTUARY_2K.jpg', href:'/worlds/living_earth_zoos_aquariums_castles.html#SANCTUARY-01' },
+    { tab:'zoos_parks', badge:'BOTANICAL & WATERFALL PARKS', title:'Elysium Sunlit Waterfall Gardens, Golden Savanna & Sakura Park', desc:'Multi-tiered turquoise waterfall gardens, Sakura & Sacred Lotus conservatory, and open-horizon Golden Savanna skywalk.', meta:'17 Walk-In Garden Rooms · 2K Panorama', img:PL+'CITY_PLATE_03_CELESTIA_AND_ELYSIUM_CLOUD_WATERFALL_GARDENS_2K.jpg', href:'/worlds/living_earth_zoos_aquariums_castles.html#SANCTUARY-03' },
+    { tab:'zoos_parks', badge:'ROYAL WATERFALL CASTLES', title:'6 Royal Turquoise Waterfall Castles & Solnitsata Crown Citadel', desc:'Carrara marble and 24k Varna-gold cliffside castles perched above thunderous turquoise gorges (WA13 Free Home skins + WA26 2-Rail Rehearsal Deeds).', meta:'Vault Portal VID-0190 · 2-Rail Coin/777111 Only', img:PL+'EARTH_PLATE_05_ROYAL_TURQUOISE_WATERFALL_CASTLE_CITADEL_2K.jpg', href:'/worlds/living_earth_zoos_aquariums_castles.html#CASTLE-01' },
 
-const marbleMat = new THREE.MeshStandardMaterial({ color: 0xe6decb, roughness: 0.38, metalness: 0.08 });
-const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.22, metalness: 0.92 });
-const brightGoldMat = new THREE.MeshStandardMaterial({ color: 0xf7df8b, roughness: 0.16, metalness: 0.95, emissive: 0x4b3507, emissiveIntensity: 0.25 });
-const obsidianMat = new THREE.MeshStandardMaterial({ color: 0x0d121a, roughness: 0.26, metalness: 0.78 });
-const emeraldRobeMat = new THREE.MeshStandardMaterial({ color: 0x134e3a, roughness: 0.48, metalness: 0.18 });
-const glassDomeMat = new THREE.MeshPhysicalMaterial({ color: 0x7cc6ee, transmission: 0.65, transparent: true, opacity: 0.58, roughness: 0.08 });
-const waterMat = new THREE.MeshPhysicalMaterial({ color: 0x7ce7ff, emissive: 0x1e96c8, emissiveIntensity: 0.42, transparent: true, opacity: 0.82 });
+    // 6-Lens Space Planetariums & Celestial Worlds
+    { tab:'planetariums', badge:'6-LENS SPACE PLANETARIUM', title:'CP-10 The Grand Astrolabe Walk-In 6-Lens Space Planetarium', desc:'Monumental brushed-brass and 24k-gold astronomical dome housing the live 6-lens celestial telescope and deep-space nebula star-map.', meta:'CP-10 Walk-In Observatory · 2K Photoreal Plate', img:PL+'PLANET_PLATE_03_CP10_WALK_IN_6LENS_LIVE_SPACE_TELESCOPE_2K.jpg', href:'/worlds/living_earth_zoos_aquariums_castles.html#CASTLE-02' },
+    { tab:'planetariums', badge:'TERRAFORMED MARS BIODOME', title:'CP-02 Mars Terraformed 24k-Gold Geodesic Biodome & CP-01..09', desc:'Walk inside the pressurized 24k-gold Martian botanical dome, Kryptara Emerald-Obsidian Citadel, and 94 Celestial Orbital Realms.', meta:'CP-01..CP-09 · 2K Celestial Plates', img:PL+'PLANET_PLATE_02_CP02_MARS_TERRAFORMED_24K_GOLD_BIODOME_2K.jpg', href:'/worlds/cities_29_worlds_cinema.html#CITY-09' },
+    { tab:'planetariums', badge:'ALPINE & ANTIKYTHERA', title:'Alpine Horological Observatory & AM-01..06 Machine-Islands', desc:'High-altitude glacial astrolabe fortress and the 6 Ancient Machine-Islands (223-tooth Antikythera Saros, Lycurgus & 240Hz Cymatic).', meta:'Vault Portal VID-0212 · 2K Machine-Island Plate', img:PL+'MACHINE_ISLAND_PLATE_05_AM01_AM03_ANTIKYTHERA_AND_HALITE_FORGE_2K.jpg', href:'/worlds/living_earth_zoos_aquariums_castles.html#CASTLE-02' },
 
-// === 1. NEOCLASSICAL MARBLE & 24K-GOLD GRAND PLAZA COLONNADE (MASTER PLATE 9) ===
-const plazaFloor = new THREE.Mesh(new THREE.CylinderGeometry(16, 16.5, 0.6, 64), marbleMat);
-plazaFloor.position.y = -0.3;
-scene.add(plazaFloor);
-const compassInlay = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.1, 48), goldMat);
-compassInlay.rotation.x = -Math.PI / 2;
-compassInlay.position.y = 0.015;
-scene.add(compassInlay);
+    // Sky High-Rises, Level-180 Penthouses & Embassies
+    { tab:'highrises', badge:'DIMENSION IV · ULTRA-MEGA BUILT', title:'Aeterna Verticalis Supertall High-Rises, Level-180 Penthouses & Starport', desc:'Built by Ultra-MEGA Softwares #212 & #222–#235: illuminated glass-and-gold supertall towers, furnished Level-180 sky-apartments, 3 eVTOL sky-rivers, and 3,200m Shuttle Starport.', meta:'30 Dim-IV RPG Quests · WA26 2-Rail Rehearsal', img:PL+'plate_16_unified_4d_worlds_atlas.jpg', href:'/worlds/dimension4_aeterna_verticalis.html' },
+    { tab:'highrises', badge:'20 ENTERPRISE EMBASSIES & #137', title:'Grand Enterprise Embassy Row & #137 Aeternum Blue-Hologram Rotunda', desc:'20 classical-futuristic B2B sovereign showrooms paired with #334 Omni-Robotics & #335 Centaur-Billion enterprise suites.', meta:'20 Embassies · Rehearsal Safe ($0 Spend)', img:PL+'EMBASSY_PLATE_01_GRAND_ENTERPRISE_EMBASSY_ROW_COLONNADE_2K.jpg', href:'/softwares/suite_335.html' }
+  ];
 
-// Left Classical Colonnade Archway & Balustrade
-for (let i = 0; i < 5; i++) {
-  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 6.2, 16), marbleMat);
-  col.position.set(-7.5 + i * 0.4, 3.1, -2.5 - i * 2.2);
-  const cap = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.35, 0.95), goldMat);
-  cap.position.set(col.position.x, 6.3, col.position.z);
-  scene.add(col, cap);
-}
+  // Append all 3 Sovereign Homeland Cities + ALL 29 Canonical Walk-In Worlds (W01-W29)
+  const CANONICAL_29 = [
+    ['W01','The Eternal Archive & Grand Library','/w01_eternal_archive_world.html','CITY_PLATE_01_ATLANTIS_BIOLUMINESCENT_GOLDEN_HARBOR_2K.jpg','Levitating #501-X Book-Magic Grimoire & 8-chamber archive in 01 Atlantis.'],
+    ['W02','The Living Mint Cathedral (WA03)','/w02_living_die_world.html','CITY_PLATE_02_AURELIA_AND_SOLNITSATA_GOLD_CITADEL_2K.jpg','31-Layer Balancier Mint Press ($245 / $196 -20% Coin Rehearsal).'],
+    ['W03','Umbrella Galaxy Botanical Sanctuary','/w03_umbrella_galaxy_world.html','CITY_PLATE_03_CELESTIA_AND_ELYSIUM_CLOUD_WATERFALL_GARDENS_2K.jpg','Canopy Galaxy Orrery & cascading waterfall colonnades.'],
+    ['W04','The Living Agora (PROVADIA NEXUS)','/w04_living_agora_world.html','CITY_PLATE_01_ATLANTIS_BIOLUMINESCENT_GOLDEN_HARBOR_2K.jpg','Waterfront Carrara marble amphitheater & civic assembly.'],
+    ['W05','Chamber of Possibilities','/w05_chamber_of_possibilities_world.html','CITY_PLATE_03_CELESTIA_AND_ELYSIUM_CLOUD_WATERFALL_GARDENS_2K.jpg','Cloud-marble threshold portals & golden key astrolabes in Celestia.'],
+    ['W06','Software Factory & Chronicles Cinema','/w06_software_factory_world.html','CITY_PLATE_04_TITANIA_TOURBILLON_GANTRY_METROPOLIS_2K.jpg','EVOLUTION 5-Stage Mother Seam & 32-Citizen Watch-Party Theater.'],
+    ['W07','Harmonic Atlas & Golden Orchestra','/w07_observatory_intelligence_world.html','CITY_PLATE_01_ATLANTIS_BIOLUMINESCENT_GOLDEN_HARBOR_2K.jpg','6-Leaf Bronze HA-E01 v12 Conservatory & Inverted Ocean Sky.'],
+    ['W08','Antikythera Time Machine (Solnitsata)','/w08_time_machine_world.html','EARTH_PLATE_01_BULGARIAN_SOLNITSATA_PLOVDIV_VARNA_GOLD_CITADEL_2K.jpg','~5,600 BC Solnitsata Salt Tell, ~4,600 BC Varna Gold & epicyclic gears.'],
+    ['W09','Chamber of Trust (Civilization Guardian)','/w09_chamber_of_trust_world.html','CITY_PLATE_01_ATLANTIS_BIOLUMINESCENT_GOLDEN_HARBOR_2K.jpg','Cryptographic Aegis Vault & RFC-6962 Merkle transparency rotunda.'],
+    ['W10','Intelligence Universe','/w10_intelligence_universe_world.html','CITY_PLATE_05_CRYSTALLIS_AND_ABYSSIA_PRISM_TRENCH_DOMES_2K.jpg','Prismatic neural lattice spires & dual-model inspection arena.'],
+    ['W11','Ancient Subterranean Halite & Crystal Mine','/w11_underground_mine_world.html','MACHINE_ISLAND_PLATE_05_AM01_AM03_ANTIKYTHERA_AND_HALITE_FORGE_2K.jpg','Underground crystal caverns, railway carts, waterfalls & treasure vaults.'],
+    ['W12','Celestial Space Worlds & Orbital Harbor','/w12_space_worlds_world.html','PLANET_PLATE_04_CP03_TO_CP09_CELESTIAL_ORBITAL_WORLDS_2K.jpg','94 Celestial Citadel orbital units & star-forge rings.'],
+    ['W13','Aurelia Social Media Universe & Eye of Eternity','/w13_social_universe.html','CITY_PLATE_02_AURELIA_AND_SOLNITSATA_GOLD_CITADEL_2K.jpg','7 honest Jarvis hologram cards (per-citizen authenticated, 0 public aggregation).'],
+    ['W14','Software Hospital & Liquid-Metal Healer','/w14_software_hospital_world.html','CITY_PLATE_01_ATLANTIS_BIOLUMINESCENT_GOLDEN_HARBOR_2K.jpg','Sub-second (&lt;1.5s) SHA-256 self-healing diagnostic sanctuary.'],
+    ['W15','Embodied 238 AI Agents Workforce City','/w15_agents.html','CITY_PLATE_04_TITANIA_TOURBILLON_GANTRY_METROPOLIS_2K.jpg','238 walking W15 AI agents led by #001 Solnik, Ivo v44 & 4 Free FC-021 Partners.'],
+    ['W16','Web3 Services & Dual-Chain Bridge','/w16_web3_services_world.html','CITY_PLATE_05_CRYSTALLIS_AND_ABYSSIA_PRISM_TRENCH_DOMES_2K.jpg','Non-custodial File 195 Solana & Chain 777111 contract utilities.'],
+    ['W17','Idea Foundry Innovation Spire','/w17_idea_foundry_world.html','CITY_PLATE_03_CELESTIA_AND_ELYSIUM_CLOUD_WATERFALL_GARDENS_2K.jpg','Citizen co-creation observatory & deterministic prototype bench.'],
+    ['W18','Sovereign Estates & 2 Free Citizen Homes','/w18_sovereign_estates_world.html','EARTH_PLATE_05_ROYAL_TURQUOISE_WATERFALL_CASTLE_CITADEL_2K.jpg','WA13 2 Free Lifetime Citizen Homes (/my_home.html) & coastal villas.'],
+    ['W19','Global Merchant Alliance','/w19_global_merchant_alliance_world.html','EMBASSY_PLATE_02_WALK_IN_B2B_SOVEREIGN_SHOWROOM_INTERIOR_2K.jpg','Single-level creator/affiliate showroom (multi-tier MLM hard-blocked).'],
+    ['W20','Sovereign Wallet & Rehearsal Vault','/w20_wallet_exchange_world.html','CITY_PLATE_02_AURELIA_AND_SOLNITSATA_GOLD_CITADEL_2K.jpg','File 195 PRV Coin & Chain 777111 wallet inspector (signAllowed: false).'],
+    ['W21','Blockchain Nervous System (Chain 777111)','/w21_blockchain_world.html','CITY_PLATE_06_COSMOS_AND_SOVEREIGN_CAPITAL_ROTUNDA_CROWN_2K.jpg','All 22 Public Smart Contracts at Block #51 (/contracts_22.html).'],
+    ['W22','Eternal Gallery & 1/1 Living NFTs','/w22_eternal_gallery_nfts_world.html','AETERNUM_PLATE_05_137_AETERNUM_BLUE_HOLOGRAM_GRAND_ROTUNDA_2K.jpg','240-frame separating Living Coin & architectural realm NFTs (2-Rail Rehearsal).'],
+    ['W23','Eternal Builders Guild (WA31)','/w23_eternal_builders_world.html','CITY_PLATE_04_TITANIA_TOURBILLON_GANTRY_METROPOLIS_2K.jpg','Master engineering gantries & OPT-925 Draco 3D assembly hall.'],
+    ['W24','Infinite Academy & OneJobKits Sister House','/w24_infinite_academy_world.html','EARTH_PLATE_02_SEVEN_AUTHENTIC_HERITAGE_CITIES_COLONNADE_2K.jpg','Interactive study halls & OneJobKits deterministic workbenches.'],
+    ['W25','Eternal Spellforge & 70/30 Creator Foundry','/w25_eternal_spellforge_world.html','CITY_PLATE_06_COSMOS_AND_SOVEREIGN_CAPITAL_ROTUNDA_CROWN_2K.jpg','70% Creator / 30% House NET split autonomous software forge.'],
+    ['W26','Vault of Eternity & WA26 Property Authority','/w26_vault_of_eternity_world.html','EARTH_PLATE_05_ROYAL_TURQUOISE_WATERFALL_CASTLE_CITADEL_2K.jpg','Ownership-only deeds with Sera Vane (80/15/5 No-Loss Resale · 2-Rail Only).'],
+    ['W27','Crystal Dominion Prism Cathedral','/w27_crystal_dominion_world.html','CITY_PLATE_05_CRYSTALLIS_AND_ABYSSIA_PRISM_TRENCH_DOMES_2K.jpg','Emerald & sapphire optical refraction towers in Crystallis.'],
+    ['W28','Constellation of Minds','/w28_constellation_of_minds_world.html','PLANET_PLATE_01_CP01_KRYPTARA_EMERALD_OBSIDIAN_CITADEL_2K.jpg','Multi-agent Paperclip council & 2,880-quest RPG chronicle nexus.'],
+    ['W29','The Sovereign Shield (37th Wonder Crown)','/w29_sovereign_shield_world.html','CITY_PLATE_06_COSMOS_AND_SOVEREIGN_CAPITAL_ROTUNDA_CROWN_2K.jpg','Defensive SOC2, PlanFlip/Solid-Snake firewall & 17-file Blueprint Wall.']
+  ];
 
-// Background Floating Sky-Islands, Golden Suspension Bridge & Waterfall Botanical Biodome
-const bgBiodome = new THREE.Group();
-bgBiodome.position.set(9.5, 5.5, -26);
-const cliff = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 9.2, 9, 16), new THREE.MeshStandardMaterial({ color: 0x5c6458, roughness: 0.85 }));
-const dome = new THREE.Mesh(new THREE.SphereGeometry(6.8, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), glassDomeMat);
-dome.position.y = 4.5;
-const domeRibs = new THREE.LineSegments(new THREE.WireframeGeometry(dome.geometry), new THREE.LineBasicMaterial({ color: 0xf7df8b }));
-domeRibs.position.y = 4.5;
-bgBiodome.add(cliff, dome, domeRibs);
-for (let w = -2; w <= 2; w++) {
-  const wf = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 8.8), waterMat);
-  wf.position.set(w * 2.1, 0, 7.6);
-  bgBiodome.add(wf);
-}
-scene.add(bgBiodome);
-
-[[-12, 11, -30], [-2, 9.5, -22], [18, 12.5, -34]].forEach(([ix, iy, iz]) => {
-  const rock = new THREE.Mesh(new THREE.ConeGeometry(2.4, 3.4, 7), marbleMat);
-  rock.rotation.x = Math.PI;
-  rock.position.set(ix, iy, iz);
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.4, 0.5, 12), goldMat);
-  crown.position.set(ix, iy + 1.8, iz);
-  scene.add(rock, crown);
-});
-
-// === 2. WA26 FOR SALE / NO-LOSS RESALE 24K-GOLD SIGN & 30FPS HOLOGRAM SHOWROOM FRAME ===
-function makeLabelTex(header, sub, bg = '#0f1318') {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
-  const x = c.getContext('2d');
-  x.fillStyle = bg; x.fillRect(0, 0, 512, 256);
-  x.strokeStyle = '#f7df8b'; x.lineWidth = 8; x.strokeRect(8, 8, 496, 240);
-  x.fillStyle = '#f7df8b'; x.font = 'bold 48px Georgia, serif'; x.textAlign = 'center';
-  x.fillText(header, 256, 102);
-  x.fillStyle = '#d9f99d'; x.font = 'bold 25px Inter, sans-serif';
-  x.fillText(sub, 256, 168);
-  x.fillStyle = '#cbd5e1'; x.font = '20px Inter, sans-serif';
-  x.fillText('2-RAIL COIN & CHAIN 777111 ONLY', 256, 212);
-  return new THREE.CanvasTexture(c);
-}
-
-const pedestal = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.5, 1.2), marbleMat);
-pedestal.position.set(-5.2, 0.75, 2.2);
-const signBoard = new THREE.Mesh(
-  new THREE.BoxGeometry(2.3, 1.35, 0.16),
-  new THREE.MeshBasicMaterial({ map: makeLabelTex('WA26 FOR SALE', 'NO-LOSS 80/15/5 DEED') })
-);
-signBoard.position.set(-5.2, 2.25, 2.2);
-signBoard.rotation.y = 0.32;
-scene.add(pedestal, signBoard);
-
-const holoFrame = new THREE.Mesh(
-  new THREE.BoxGeometry(2.6, 1.55, 0.14),
-  new THREE.MeshBasicMaterial({ map: makeLabelTex('333 SOFTWARES', '240-FRAME SHOWROOM', '#08121c') })
-);
-holoFrame.position.set(5.6, 1.35, 2.4);
-holoFrame.rotation.y = -0.38;
-scene.add(holoFrame);
-
-// === 3. DUAL PHYSICAL 3D WALKING BODIES ([SLOT B] CITIZEN + [SLOT A] IVO v44 PARTNER) + CANONICAL YOUTHFUL 2,400-PARTICLE BOY #001 SOLNIK + SERA VANE ===
-function makeOverheadBadge(line1, line2) {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 140;
-  const x = c.getContext('2d');
-  x.fillStyle = 'rgba(8,10,15,0.88)'; x.fillRect(10, 10, 492, 120);
-  x.strokeStyle = '#d4af37'; x.lineWidth = 4; x.strokeRect(10, 10, 492, 120);
-  x.fillStyle = '#38bdf8'; x.font = 'bold 24px Inter, sans-serif'; x.textAlign = 'center';
-  x.fillText(line1, 256, 54);
-  x.fillStyle = '#f7df8b'; x.font = 'bold 30px Georgia, serif';
-  x.fillText(line2, 256, 102);
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
-  sp.scale.set(2.3, 0.64, 1);
-  return sp;
-}
-
-function buildArticulatedAvatar(bodyMat, trimMat, scale = 1.0) {
-  const g = new THREE.Group();
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.74, 8, 14), bodyMat);
-  torso.position.y = 1.32;
-  const chestSun = new THREE.Mesh(new THREE.SphereGeometry(0.10, 12, 12), brightGoldMat);
-  chestSun.position.set(0, 1.44, 0.25);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 14), trimMat);
-  head.position.y = 1.98;
-  const legL = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.72, 6, 10), bodyMat);
-  legL.position.set(-0.15, 0.54, 0);
-  const legR = legL.clone(); legR.position.x = 0.15;
-  const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.62, 6, 10), trimMat);
-  armL.position.set(-0.38, 1.32, 0);
-  const armR = armL.clone(); armR.position.x = 0.38;
-  g.add(torso, chestSun, head, legL, legR, armL, armR);
-  g.scale.setScalar(scale);
-  g.userData = { legL, legR, armL, armR, torsoMat: bodyMat };
-  return g;
-}
-
-const playerPair = new THREE.Group();
-// Slot B: Citizen Physical 3D Walking Body
-const slotBAvatar = buildArticulatedAvatar(goldMat, marbleMat, 1.05);
-slotBAvatar.position.set(-1.95, 0, 1.2);
-slotBAvatar.rotation.y = 0.35;
-const badgeB = makeOverheadBadge('[SLOT B] CITIZEN AVATAR', 'AURELIAN SOLAR KNIGHT');
-badgeB.position.set(0, 2.55, 0);
-slotBAvatar.add(badgeB);
-
-// Slot A: Personal AI Agent Partner (Ivo v44 / FC-021 Physical 3D Body)
-const slotAPartner = buildArticulatedAvatar(obsidianMat, brightGoldMat, 1.08);
-slotAPartner.position.set(-0.55, 0, 0.9);
-slotAPartner.rotation.y = 0.25;
-const badgeA = makeOverheadBadge('[SLOT A] AI PARTNER ($0)', 'IVO v44 · FC-021');
-badgeA.position.set(0, 2.55, 0);
-slotAPartner.add(badgeA);
-
-// Palm Holographic RPG Quest Scan Reticle Projected onto Plaza Floor
-const holoProjector = new THREE.Group();
-holoProjector.position.set(0.35, 0.05, 1.6);
-for (let h = 0; h < 3; h++) {
-  const hr = new THREE.Mesh(
-    new THREE.TorusGeometry(0.68 - h * 0.16, 0.02, 8, 40),
-    new THREE.MeshBasicMaterial({ color: h % 2 ? 0xf7df8b : 0x38bdf8 })
-  );
-  hr.rotation.x = Math.PI / 2;
-  hr.position.y = h * 0.45;
-  holoProjector.add(hr);
-}
-playerPair.add(slotBAvatar, slotAPartner, holoProjector);
-scene.add(playerPair);
-
-// CANONICAL CHARACTER LOCK: #001 Solnik (MCR-0150) — Strictly 2,400-Particle Warm-Golden Horological Boy (1.32m Child Scale, NEVER Elderly)
-const solnikBoyGroup = new THREE.Group();
-solnikBoyGroup.position.set(1.25, 0, 0.85);
-const solnikPts = new Float32Array(2400 * 3);
-for (let i = 0; i < 2400; i++) {
-  // Deterministic golden-ratio spiral distribution shaping a youthful 1.32m boy silhouette (head + torso + limbs)
-  const u = (i + 0.5) / 2400;
-  const phi = i * 2.39996323;
-  let rx, ry, rz;
-  if (u > 0.78) {
-    // Youthful child head (y: 1.04..1.34m)
-    const hu = (u - 0.78) / 0.22;
-    const rad = 0.16 * Math.sin(hu * Math.PI);
-    rx = Math.cos(phi) * rad;
-    ry = 1.04 + hu * 0.30;
-    rz = Math.sin(phi) * rad;
-  } else if (u > 0.32) {
-    // Boy tunic & horological chest heart (y: 0.48..1.04m)
-    const tu = (u - 0.32) / 0.46;
-    const rad = 0.21 * (1.0 - tu * 0.25);
-    rx = Math.cos(phi) * rad;
-    ry = 0.48 + tu * 0.56;
-    rz = Math.sin(phi) * rad * 0.82;
-  } else {
-    // Youthful legs (y: 0.02..0.48m)
-    const lu = u / 0.32;
-    const side = i % 2 === 0 ? -0.09 : 0.09;
-    rx = side + Math.cos(phi) * 0.065;
-    ry = 0.02 + lu * 0.46;
-    rz = Math.sin(phi) * 0.065;
-  }
-  solnikPts[i * 3] = rx;
-  solnikPts[i * 3 + 1] = ry;
-  solnikPts[i * 3 + 2] = rz;
-}
-const solnikGeo = new THREE.BufferGeometry();
-solnikGeo.setAttribute('position', new THREE.BufferAttribute(solnikPts, 3));
-const solnikParticles = new THREE.Points(solnikGeo, new THREE.PointsMaterial({
-  color: 0xffdf7e, size: 0.032, transparent: true, opacity: 0.94
-}));
-const solnikHeartGear = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.018, 8, 24), brightGoldMat);
-solnikHeartGear.position.set(0, 0.84, 0.14);
-const badgeSolnik = makeOverheadBadge('#001 SOLNIK (MCR-0150)', '2,400-PARTICLE GOLDEN BOY');
-badgeSolnik.position.set(0, 1.78, 0);
-solnikBoyGroup.add(solnikParticles, solnikHeartGear, badgeSolnik);
-scene.add(solnikBoyGroup);
-
-// W15 Envoy Sera Vane
-const seraVane = buildArticulatedAvatar(emeraldRobeMat, goldMat, 1.02);
-seraVane.position.set(2.65, 0, 1.25);
-seraVane.rotation.y = -0.38;
-const badgeSera = makeOverheadBadge('W15 ENVOY · WA26 TOURS', 'SERA VANE');
-badgeSera.position.set(0, 2.55, 0);
-seraVane.add(badgeSera);
-scene.add(seraVane);
-
-// Ambient Constellation of All 173 Connected Worlds Overhead
-const worldStarGroup = new THREE.Group();
-scene.add(worldStarGroup);
-fetch('/v72_organism/commerce/world_graph_4dimensions_173plus.json').then(r => r.ok ? r.json() : null).then(d => {
-  const nodes = d?.nodes || [];
-  nodes.forEach((n, idx) => {
-    const a = idx * 2.39996;
-    const rad = 14 + (idx % 12) * 1.8;
-    const orb = new THREE.Mesh(
-      new THREE.OctahedronGeometry(n.id === 'W-DIM4-01' ? 0.55 : 0.22),
-      n.id === 'W-DIM4-01' ? brightGoldMat : goldMat
-    );
-    orb.position.set(Math.cos(a) * rad, 8 + (idx % 7) * 1.4, -10 - Math.abs(Math.sin(a)) * rad);
-    worldStarGroup.add(orb);
-  });
-}).catch(() => {});
-
-// Load Persistent SQLite WAL Newly Built Structures (Section 24.4 Visible Day-to-Day Island Growth)
-fetch('/api/v72/world-evolution/structures').then(r => r.ok ? r.json() : null).then(d => {
-  if (d && Array.isArray(d.items) && d.items.length) {
-    const newest = d.items[0];
-    document.getElementById('gov-crest-banner').textContent = `NEWLY BUILT SINCE LAST VISIT: ${newest.title} (${newest.city_code}) · ${d.items.length} AUTONOMOUS STRUCTURES PERSISTED`;
-    d.items.slice(0, 6).forEach((st, idx) => {
-      const shrine = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 2.2, 8), brightGoldMat);
-      shrine.position.set(-9 + idx * 3.6, 1.1, -6.5);
-      const plaque = makeOverheadBadge('NEWLY BUILT BY AUTONOMOUS ENGINE', st.parcel_id.slice(0, 22));
-      plaque.position.set(0, 1.65, 0);
-      shrine.add(plaque);
-      scene.add(shrine);
+  CANONICAL_29.forEach(([code, name, href, plate, desc]) => {
+    FEATURED_REALMS.push({
+      tab: 'canonical29',
+      badge: 'CANONICAL WALK-IN · ' + code,
+      title: code + ' — ' + name,
+      desc: desc,
+      meta: '175 Walk-In Rooms · 48 Walkable Bridges · 2K Sky-Dome',
+      img: PL + plate,
+      href: href
     });
-  }
-}).catch(() => {});
-
-// Controls & Modals
-const modal = document.getElementById('rpg-modal');
-const modalTitle = document.getElementById('modal-title');
-const modalBody = document.getElementById('modal-body');
-document.getElementById('modal-close').onclick = () => modal.classList.remove('open');
-
-const CANONICAL_29_FILES = [
-  ['W01 Eternal Archive (Sacred Free)', '/w01_eternal_archive_world.html'],
-  ['W02 Living Die Foundry', '/w02_living_die_world.html'],
-  ['W03 Umbrella Galaxy', '/w03_umbrella_galaxy_world.html'],
-  ['W04 Living Agora', '/w04_living_agora_world.html'],
-  ['W06 Software Factory', '/w06_software_factory_world.html'],
-  ['W09 Chamber of Trust (Sacred Free)', '/w09_chamber_of_trust_world.html'],
-  ['W12 Space Worlds & Planets', '/w12_space_worlds_world.html'],
-  ['W13 Social Universe', '/w13_social_universe.html'],
-  ['W14 Software Hospital (Sacred Free)', '/w14_software_hospital_world.html'],
-  ['W15 238 Embodied AI Agents City', '/w15_agents.html'],
-  ['W18 Sovereign Estates & WA26', '/w18_sovereign_estates_world.html'],
-  ['W19 Global Merchant Alliance', '/w19_global_merchant_alliance_world.html'],
-  ['W21 Chain 777111 Nervous System', '/w21_blockchain_world.html'],
-  ['W29 Sovereign Shield (Sacred Free)', '/w29_sovereign_shield_world.html'],
-  ['One Land 30-Island Archipelago', '/archipelago/index.html'],
-  ['39-Realm Multiverse (2,560 Quests)', '/multiverse_v62_rev4.html'],
-  ['Dimension IV: Aeterna Verticalis', '/worlds/dimension4_aeterna_verticalis.html'],
-  ['Classic v59 Civilization Deck', '/v59_classic_civilization.html']
-];
-
-document.getElementById('btn-all-portals').onclick = () => {
-  modalTitle.textContent = '173 Preserved & Additive Walk-In 3D Worlds (4 Dimensions)';
-  modalBody.innerHTML = `<p>100% of Dimensions I (45), II (69), and III (58) are preserved intact alongside Additive Dimension IV (Aeterna Verticalis):</p>
-    <div class="portal-grid">${CANONICAL_29_FILES.map(([name, url]) => `<a class="portal-item" href="${url}"><b>${name}</b><span>Enter Walk-In 3D World →</span></a>`).join('')}</div>`;
-  modal.classList.add('open');
-};
-
-document.getElementById('btn-machine-islands').onclick = () => {
-  modalTitle.textContent = '6 Ancient Machine-Islands (AM-01..AM-06) — Live Deterministic Puzzle Locks';
-  modalBody.innerHTML = `<div class="portal-grid">
-    <div class="portal-item"><b>AM-01 Antikythera</b><span>223-tooth Saros Ratio 223/19 · Unlocks CP-01..02</span></div>
-    <div class="portal-item"><b>AM-02 Plimpton-322</b><span>Base-60 Rational Quadrance (119,120,169) · CP-03..04</span></div>
-    <div class="portal-item"><b>AM-03 Inca Khipu</b><span>7-Bit Cord Register 777111 · Unlocks CP-05..06</span></div>
-    <div class="portal-item"><b>AM-04 Banu Musa</b><span>24-Pin Waterfall Drum · Unlocks CP-07</span></div>
-    <div class="portal-item"><b>AM-05 Astrolabe</b><span>23.439° Ecliptic Stereographic Lock · CP-08..09</span></div>
-    <div class="portal-item"><b>AM-06 / CP-10 Telescope</b><span>6-Lens 1420.4058 MHz Hydrogen-Line (Sacred Free)</span></div>
-  </div>`;
-  modal.classList.add('open');
-};
-
-let skinIdx = 0;
-const SKIN_COLORS = [0xd4af37, 0x38bdf8, 0x10b981, 0xe879f9, 0xf97316];
-document.getElementById('btn-swap-partner').onclick = () => {
-  skinIdx = (skinIdx + 1) % SKIN_COLORS.length;
-  slotBAvatar.userData.torsoMat.color.setHex(SKIN_COLORS[skinIdx]);
-  document.getElementById('active-quest-line').innerHTML = `Slot B Free Avatar Skin #${skinIdx + 1}/10 Equipped ($0.00 Birthright) · Slot A Ivo v44 Synchronized`;
-};
-
-document.getElementById('btn-talk-solnik').onclick = async () => {
-  const line = document.getElementById('active-quest-line');
-  line.textContent = 'Asking #001 Solnik & Model #1 (Qwen3-30B-A3B 17.50 GiB)...';
-  try {
-    const r = await fetch('/api/v72/model/chat', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: 'Speak briefly as #001 Solnik welcoming a Citizen and their AI Partner to the 4 Connected Dimensions (173 Worlds) and 2,880 RPG Quests.' })
-    });
-    const j = await r.json();
-    line.textContent = (j.reply || j.output).slice(0, 185);
-  } catch (_) {
-    line.textContent = '#001 Solnik (2,400-Particle Boy): All 173 worlds, 4 Dimensions, and 2,880 quests stand open before you and your Partner.';
-  }
-};
-
-document.getElementById('btn-wa26-deed').onclick = () => {
-  modalTitle.textContent = 'WA26 Sovereign 3D Resale Sign — On-Chain No-Loss 80/15/5 Deed';
-  modalBody.innerHTML = `<p><b>Regime B Strict 2-Rail Law:</b> Settles exclusively in Solana File 195 PROVADIA Coin (6-dec BigInt) or Sovereign EVM Chain 777111 (22 Contracts). Zero fiat, zero rentals, zero principal loss (ResaleAsk &ge; Floor; atomic 80% Seller / 15% House / 5% W19 Affiliate).</p>
-  <div style="display:flex;gap:8px;margin-top:12px;">
-    <button class="chip" onclick="fetch('/api/checkout/solana_coin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({skuId:'WA26-VILLA-99',priceCents:'9900',coinCents:'9900',regime:'B'})}).then(()=>this.textContent='Wallet Request Sent (Phantom — 0 Auto-Sign)')">1. Solana PROVADIA Coin ($99 PRV)</button>
-    <button class="chip" onclick="fetch('/api/checkout/chain_777111',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({skuId:'WA26-VILLA-99',priceCents:'9900',coinCents:'9900',regime:'B'})}).then(()=>this.textContent='Wallet Request Sent (Chain 777111 — 0 Auto-Sign)')">2. Chain 777111 DeedTransferGate ($99 PRV)</button>
-  </div>`;
-  modal.classList.add('open');
-};
-
-document.querySelectorAll('[data-dim]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('[data-dim]').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  const d = b.dataset.dim;
-  if (d === 'DIM1') scene.background.setHex(0x091322);
-  else if (d === 'DIM2') scene.background.setHex(0x181c24);
-  else if (d === 'DIM3') scene.background.setHex(0x0f201b);
-  else scene.background.setHex(0x141d29);
-});
-
-const keys = {};
-let camYaw = 0, dragging = false, lx = 0;
-window.addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; });
-window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
-canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; });
-window.addEventListener('pointermove', e => { if (dragging) { camYaw -= (e.clientX - lx) * 0.005; lx = e.clientX; } });
-window.addEventListener('pointerup', () => { dragging = false; });
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-let t = 0;
-function animate() {
-  requestAnimationFrame(animate);
-  t += 0.016;
-
-  // WASD Walk for Dual Physical 3D Bodies (Slot B Citizen + Slot A Partner)
-  const dx = (keys['d'] ? 0.06 : 0) - (keys['a'] ? 0.06 : 0);
-  const dz = (keys['s'] ? 0.06 : 0) - (keys['w'] ? 0.06 : 0);
-  if (dx || dz) {
-    playerPair.position.x = Math.max(-8, Math.min(8, playerPair.position.x + dx));
-    playerPair.position.z = Math.max(-6, Math.min(6, playerPair.position.z + dz));
-  }
-  const swing = Math.sin(t * 3.4) * (dx || dz ? 0.42 : 0.12);
-  [slotBAvatar, slotAPartner].forEach((av, i) => {
-    const s = i === 0 ? swing : -swing;
-    av.userData.legL.rotation.x = s;
-    av.userData.legR.rotation.x = -s;
-    av.userData.armL.rotation.x = -s * 0.6;
-    av.userData.armR.rotation.x = s * 0.6;
   });
 
-  holoProjector.children.forEach((r, i) => { r.rotation.z += (i % 2 ? -1 : 1) * 0.025; });
-  solnikHeartGear.rotation.z += 0.03;
-  solnikParticles.rotation.y = Math.sin(t * 1.2) * 0.12;
-  worldStarGroup.rotation.y += 0.0012;
+  let activeTab = new URLSearchParams(window.location.search).get('tab') || 'all';
+  const grid = document.getElementById('worldsGrid');
+  const searchEl = document.getElementById('worldSearch');
 
-  camera.position.set(Math.sin(camYaw) * 13.8, 4.2, Math.cos(camYaw) * 13.8);
-  camera.lookAt(0, 1.8, -1.5);
-  renderer.render(scene, camera);
-}
-animate();
+  function render(){
+    const q = (searchEl.value || '').toLowerCase();
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+    const list = FEATURED_REALMS.filter(r => (activeTab === 'all' || r.tab === activeTab) &&
+      (r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q) || r.badge.toLowerCase().includes(q)));
+    grid.innerHTML = list.map(r => `
+      <article class="world-card">
+        <div class="wc-thumb">
+          <img src="${r.img}" alt="${r.title}" loading="lazy" onerror="this.src='/assets/photoreal_plates_v73/plate_16_unified_4d_worlds_atlas.jpg'">
+          <span class="wc-badge">${r.badge}</span>
+        </div>
+        <div class="wc-body">
+          <div class="wc-title">${r.title}</div>
+          <div class="wc-desc">${r.desc}</div>
+          <div class="wc-meta">${r.meta}</div>
+          <div class="wc-actions">
+            <a class="pill-btn active" href="${r.href}">ENTER WALK-IN WORLD</a>
+            <a class="pill-btn" href="/worlds/cities_29_worlds_cinema.html">2K SKY-DOME</a>
+          </div>
+        </div>
+      </article>`).join('');
+  }
+
+  document.querySelectorAll('[data-tab]').forEach(b => {
+    b.addEventListener('click', () => { activeTab = b.dataset.tab; render(); });
+  });
+  searchEl.addEventListener('input', render);
+  render();
+})();
 </script>
 </body>
 </html>

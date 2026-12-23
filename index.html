@@ -1,901 +1,503 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PROVADIA — GATE-00 SUPREME | Master Plate 11 Two-Hemisphere Living Globe &amp; 489+ Live Software Engines</title>
-  <script>
-    (() => {
-      const h = location.hostname;
-      const apiBase = window.PROVADIA_API_ORIGIN || ((h === 'provadiacoin.com' || h === 'www.provadiacoin.com' || h.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '');
-      window.__PROVADIA_MEDIA_BASE__ = apiBase || '';
-      if (!apiBase) return;
-      const origFetch = window.fetch.bind(window);
-      window.fetch = (input, init) => (typeof input === 'string' && input.startsWith('/api/')) ? origFetch(apiBase + input, { mode: 'cors', credentials: 'include', ...init }) : origFetch(input, init);
-      const OrigES = window.EventSource;
-      if (OrigES) window.EventSource = function(url, cfg) { return new OrigES(typeof url === 'string' && url.startsWith('/api/') ? apiBase + url : url, cfg); };
-    })();
-  </script>
-  <style>
-    :root {
-      --obsidian:#050505; --gold-bright:#f7df8b; --gold-main:#d4af37;
-      --cyan-matrix:#38bdf8; --emerald-matrix:#10b981; --text-ivory:#f5f0e1; --text-muted:#a69d85;
-    }
-    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
-    html, body { width:100%; height:100%; overflow:hidden; background:#050505; color:var(--text-ivory); font-family:"Inter",-apple-system,Segoe UI,sans-serif; }
-    #stage-wrap { position:fixed; inset:0; background:radial-gradient(circle at 50% 47%, #091019 0%, #050505 56%, #030303 100%); overflow:hidden; }
-    #globe-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none; z-index:1; }
-    #globe-canvas:active { cursor:grabbing; }
-    /* #050505 Radial-Feathered Seamless Edge Blending (Dallas Clounch Recipe) */
-    .vignette-feather { position:absolute; inset:0; pointer-events:none; z-index:2; background:radial-gradient(circle at 50% 48%, rgba(5,5,5,0) 44%, rgba(5,5,5,0.68) 80%, #050505 99%); }
-    .corner-reticle { position:absolute; width:40px; height:40px; pointer-events:none; z-index:3; border-color:rgba(212,175,55,0.32); border-style:solid; }
-    .corner-reticle.tl { top:20px; left:22px; border-width:1px 0 0 1px; }
-    .corner-reticle.tr { top:20px; right:22px; border-width:1px 1px 0 0; }
-    .corner-reticle.bl { bottom:20px; left:22px; border-width:0 0 1px 1px; }
-    .corner-reticle.br { bottom:20px; right:22px; border-width:0 1px 1px 0; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROVADIA — GATE-00 Living Civilization &amp; 495-Engine Horological Globe</title>
+<style>
+:root{
+  --void:#050505;
+  --gold:#f5c85b;
+  --gold-bright:#ffe7a0;
+  --gold-dim:rgba(245,200,91,0.32);
+  --cyan:#00e5ff;
+  --emerald:#2ee59d;
+  --glass:rgba(7,9,14,0.84);
+  --text:#f5f2e9;
+  --muted:#9da7ba;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#050505;color:var(--text);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden;user-select:none}
+#gateStage{position:fixed;inset:0;width:100vw;height:100vh;background:#050505;overflow:hidden}
+#globeCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;background:#050505}
+#globeCanvas:active{cursor:grabbing}
+#leaderSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 
-    #leader-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4; }
+/* Top Constitutional GATE-00 Passport Bar */
+.gate-topbar{
+  position:fixed;top:12px;left:16px;right:16px;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 16px;border-radius:14px;background:var(--glass);
+  border:1px solid var(--gold-dim);backdrop-filter:blur(18px);
+  box-shadow:0 14px 40px rgba(0,0,0,0.78);
+}
+.brand-cluster{display:flex;align-items:center;gap:11px}
+.coin-logo{
+  width:36px;height:36px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff6cc 0%,#f5c85b 48%,#6d4a08 100%);
+  border:1.5px solid var(--gold-bright);display:grid;place-items:center;
+  color:#140d02;font-weight:900;font-size:15px;letter-spacing:0.05em;
+  box-shadow:0 0 18px rgba(245,200,91,0.45);
+}
+.brand-name{font-size:13.5px;font-weight:800;letter-spacing:0.14em;color:var(--gold-bright);text-transform:uppercase}
+.brand-sub{font-size:10.5px;color:var(--muted);letter-spacing:0.05em}
+.crown-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.crown-btn{
+  padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.05em;
+  text-decoration:none;color:var(--gold-bright);border:1px solid var(--gold-dim);
+  background:rgba(16,14,10,0.88);cursor:pointer;transition:all 0.18s ease;
+}
+.crown-btn:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 16px rgba(0,229,255,0.28)}
+.crown-btn.emerald{border-color:rgba(46,229,157,0.45);color:var(--emerald)}
+.presence-pill{
+  padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:700;
+  background:rgba(8,20,16,0.85);border:1px solid rgba(46,229,157,0.38);color:var(--emerald);
+}
 
-    /* Interactive Gear / Hemisphere Live Telemetry Inspector Card (Supports 1-Click Live Hot-Bus Demo) */
-    #deck-callout {
-      position:absolute; z-index:14; width:320px; padding:13px 15px;
-      background:rgba(6,8,12,0.93); backdrop-filter:blur(18px);
-      border:1.5px solid rgba(212,175,55,0.68); border-radius:13px;
-      box-shadow:0 16px 42px rgba(0,0,0,0.92);
-      opacity:0; pointer-events:none; transform:translateY(6px) scale(0.97);
-      transition:opacity 0.2s ease, transform 0.2s ease;
-    }
-    #deck-callout.visible { opacity:1; pointer-events:auto; transform:translateY(0) scale(1); }
-    #deck-callout .callout-tag { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--cyan-matrix); margin-bottom:4px; }
-    #deck-callout .callout-title { font-size:12px; font-weight:800; color:var(--gold-bright); margin-bottom:6px; line-height:1.35; }
-    #deck-callout .callout-bullets { list-style:none; font-size:10.8px; line-height:1.45; color:#dfd8c5; margin-bottom:8px; }
-    #deck-callout .callout-bullets li::before { content:"◆ "; color:var(--gold-main); font-size:8.5px; }
-    .gear-demo-btn {
-      width:100%; padding:7px 10px; border-radius:8px; border:1px solid var(--gold-bright);
-      background:linear-gradient(180deg,#e4bf55,#9a7116); color:#050505;
-      font-size:10px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer;
-    }
-    #gear-demo-output { margin-top:7px; font-size:10px; color:#a7f3d0; font-family:ui-monospace,monospace; line-height:1.35; word-break:break-all; }
+/* Single Brushed 24k-Gold ACTIVATE Crest */
+.activate-crest{
+  position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:28;
+  padding:9px 30px;border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,#fce69e 0%,#d79f2b 52%,#875c09 100%);
+  border:1.5px solid #fff2c2;color:#140c02;font-weight:900;font-size:12.5px;
+  letter-spacing:0.22em;text-transform:uppercase;
+  box-shadow:0 0 28px rgba(245,200,91,0.52),inset 0 1px 0 rgba(255,255,255,0.65);
+  transition:transform 0.2s ease,box-shadow 0.2s ease;
+}
+.activate-crest:hover{transform:translateX(-50%) scale(1.04);box-shadow:0 0 38px rgba(245,200,91,0.8)}
 
-    /* Right-Side Telemetry Callouts (Visible ONLY After ACTIVATE) */
-    #activated-telemetry-labels {
-      position:absolute; right:clamp(24px,5vw,96px); top:26%;
-      z-index:6; display:flex; flex-direction:column; gap:28px;
-      pointer-events:none; opacity:0; transform:translateX(16px);
-      transition:opacity 0.45s ease, transform 0.45s ease;
-    }
-    body.is-activated:not(.is-coin-flipped) #activated-telemetry-labels { opacity:1; transform:translateX(0); }
-    .tele-node { position:relative; padding-left:38px; font-size:10.5px; font-weight:700; letter-spacing:0.18em; color:var(--gold-bright); text-transform:uppercase; }
-    .tele-node::before { content:""; position:absolute; left:0; top:50%; width:28px; height:1px; background:linear-gradient(90deg,#f7df8b,rgba(212,175,55,0.3)); }
-    .tele-node small { display:block; font-size:8.5px; letter-spacing:0.14em; color:var(--text-muted); margin-top:2px; }
+/* Staged Right Horological Telemetry Callouts (Hidden until State 2 or Zoom) */
+.right-callouts{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:24;
+  width:320px;display:flex;flex-direction:column;gap:10px;
+  opacity:0;pointer-events:none;transition:opacity 0.35s ease;
+}
+body.state-open .right-callouts{opacity:1;pointer-events:auto}
+.callout-card{
+  padding:11px 14px;border-radius:12px;background:rgba(8,10,16,0.84);
+  border:1px solid var(--gold-dim);backdrop-filter:blur(16px);cursor:pointer;
+  transition:border-color 0.18s ease,transform 0.18s ease;
+}
+.callout-card:hover{border-color:var(--cyan);transform:translateX(-4px)}
+.cc-kicker{font-size:10px;font-weight:800;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase}
+.cc-title{font-size:12.5px;font-weight:700;color:#fff;margin-top:3px}
+.cc-sub{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.35}
 
-    /* STATE 1 ARRIVAL: SINGLE [ ACTIVATE ] BUTTON ONLY (ZERO TOP NAVBAR CLUTTER) */
-    #activate-zone {
-      position:absolute; bottom:clamp(28px,5.5vh,56px); left:50%;
-      transform:translateX(-50%); z-index:12;
-      transition:all 0.55s cubic-bezier(0.16,1,0.3,1);
-    }
-    body.is-activated #activate-zone { bottom:auto; top:20px; transform:translateX(-50%) scale(0.85); }
-    .activate-bezel {
-      padding:5px; border-radius:999px;
-      background:linear-gradient(180deg,rgba(36,29,14,0.95),rgba(8,7,5,0.98));
-      border:1.5px solid rgba(212,175,55,0.75);
-      box-shadow:0 18px 46px rgba(0,0,0,0.95), 0 0 34px rgba(212,175,55,0.24);
-    }
-    #activate-btn {
-      display:inline-flex; align-items:center; justify-content:center;
-      padding:13px 48px; border-radius:999px;
-      background:linear-gradient(180deg,#dfbe63 0%,#b58928 48%,#886314 100%);
-      border:1px solid #fbe69c; color:#120d03; font-family:"Inter",Georgia,serif;
-      font-size:13.5px; font-weight:800; letter-spacing:0.32em; text-transform:uppercase; cursor:pointer;
-    }
+/* 10 Pop-Out 24k-Gold Sign-In Medallions Arc */
+.medallion-arc{
+  position:fixed;inset:0;pointer-events:none;z-index:25;
+}
+.medallion-btn{
+  position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff2bd 0%,#e5b243 52%,#593a06 100%);
+  border:1.5px solid #fff0b8;color:#160e02;font-weight:900;font-size:13px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;pointer-events:none;opacity:0;transform:scale(0.35);
+  box-shadow:0 0 22px rgba(245,200,91,0.48);
+  transition:opacity 0.38s ease,transform 0.42s cubic-bezier(0.22,1,0.36,1);
+}
+body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
+.medallion-btn:hover{transform:scale(1.13)!important;box-shadow:0 0 30px rgba(0,229,255,0.72)}
+.medallion-lbl{
+  position:absolute;top:58px;white-space:nowrap;font-size:9.5px;font-weight:800;
+  letter-spacing:0.08em;color:var(--gold-bright);text-shadow:0 2px 8px #000;
+}
 
-    /* STATE 2: 10 CIRCULAR 24K-GOLD SIGN-IN MEDALLIONS ON SEMICIRCULAR MECHANICAL ARMS */
-    #mechanical-signin-arc { position:absolute; left:50%; top:53%; width:0; height:0; z-index:10; pointer-events:none; }
-    .medallion-arm {
-      position:absolute; left:0; top:0;
-      transform:translate(-50%,-50%) translate(0px,0px) scale(0.22);
-      opacity:0; pointer-events:none; background:transparent; border:none; cursor:pointer;
-      display:flex; flex-direction:column; align-items:center; gap:7px;
-      transition:transform 0.62s cubic-bezier(0.18,1.18,0.32,1), opacity 0.42s ease;
-    }
-    body.is-activated .medallion-arm { opacity:1; pointer-events:auto; transform:translate(-50%,-50%) translate(var(--tx),var(--ty)) scale(1); }
-    .medallion-arm .strut {
-      position:absolute; left:50%; top:30px; width:var(--strut-len,145px); height:6px;
-      transform-origin:0% 50%; transform:rotate(var(--strut-angle,-90deg));
-      background:linear-gradient(90deg,rgba(212,175,55,0.92),rgba(140,103,24,0.52),rgba(212,175,55,0.16));
-      border-top:1px solid rgba(247,223,139,0.75); border-radius:4px; z-index:-1; pointer-events:none;
-    }
-    .medallion-arm .coin-disc {
-      width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-      background:radial-gradient(circle at 34% 28%,#f8e293 0%,#c99c33 48%,#6d4f10 88%,#3a2906 100%);
-      border:2px solid #fbe59b; color:#161003; font-size:20px; font-weight:800;
-      box-shadow:0 10px 26px rgba(0,0,0,0.92), 0 0 0 4px rgba(15,12,6,0.9), 0 0 0 5px rgba(212,175,55,0.55);
-    }
-    .medallion-arm small { font-size:9.2px; font-weight:700; letter-spacing:0.13em; color:var(--gold-bright); text-transform:uppercase; white-space:nowrap; text-shadow:0 2px 8px #000; }
+/* Bottom 240-Frame 30fps AI Surfer Scrubber & Flip Keel Controls */
+.bottom-ruler{
+  position:fixed;left:18px;right:18px;bottom:14px;z-index:28;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:9px 16px;border-radius:12px;background:var(--glass);
+  border:1px solid var(--gold-dim);backdrop-filter:blur(16px);
+}
+.ruler-meta{font-size:11px;font-weight:700;color:var(--gold-bright);letter-spacing:0.07em;white-space:nowrap}
+.ruler-slider{flex:1;accent-color:var(--gold);cursor:pointer}
+.ruler-actions{display:flex;align-items:center;gap:8px}
 
-    #flip-coin-btn {
-      position:absolute; right:clamp(20px,3vw,44px); bottom:66px; z-index:12;
-      display:inline-flex; align-items:center; gap:9px; padding:9px 18px; border-radius:999px;
-      background:linear-gradient(180deg,rgba(22,18,9,0.94),rgba(8,7,5,0.98));
-      border:1px solid rgba(212,175,55,0.68); color:var(--gold-bright);
-      font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; cursor:pointer;
-      opacity:0; pointer-events:none; transform:translateY(14px); transition:opacity 0.4s ease, transform 0.4s ease;
-    }
-    body.is-activated #flip-coin-btn, body.is-coin-flipped #flip-coin-btn { opacity:1; pointer-events:auto; transform:translateY(0); }
-    #flip-coin-btn .knob { width:9px; height:9px; border-radius:50%; background:var(--gold-bright); box-shadow:0 0 8px var(--gold-main); }
-
-    #surfer-scrubber-bar {
-      position:absolute; left:clamp(20px,3vw,44px); right:clamp(20px,3vw,44px); bottom:12px; z-index:11;
-      opacity:0; pointer-events:none; transform:translateY(18px); transition:opacity 0.45s ease, transform 0.45s ease;
-    }
-    body.is-activated #surfer-scrubber-bar, body.is-coin-flipped #surfer-scrubber-bar { opacity:1; pointer-events:auto; transform:translateY(0); }
-    .ruler-track {
-      width:100%; height:18px; display:flex; align-items:center;
-      background-image:repeating-linear-gradient(90deg,rgba(212,175,55,0.55) 0px,rgba(212,175,55,0.55) 1px,transparent 1px,transparent 12px);
-      border-top:1px solid rgba(212,175,55,0.36);
-    }
-    #surfer-range { width:100%; appearance:none; -webkit-appearance:none; background:transparent; cursor:pointer; height:18px; }
-    #surfer-range::-webkit-slider-thumb { -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:radial-gradient(circle,#f7df8b,#b88a24); border:2px solid #fff3c4; }
-    .scrubber-meta { margin-top:4px; display:flex; align-items:center; justify-content:space-between; font-size:9.8px; letter-spacing:0.17em; text-transform:uppercase; color:var(--text-muted); }
-    #stage-readout { color:var(--gold-bright); font-weight:700; text-align:center; flex:1; }
-
-    #auth-modal {
-      position:fixed; inset:0; z-index:30; background:rgba(3,3,4,0.84); backdrop-filter:blur(14px);
-      display:flex; align-items:center; justify-content:center; padding:16px;
-      opacity:0; pointer-events:none; transition:opacity 0.25s ease;
-    }
-    #auth-modal.open { opacity:1; pointer-events:auto; }
-    .auth-card { width:min(94vw,460px); background:linear-gradient(180deg,#12100a,#060607); border:1.5px solid var(--gold-main); border-radius:18px; padding:22px; }
-    .auth-card-tag { font-size:9.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--cyan-matrix); margin-bottom:6px; }
-    .auth-card h3 { font-family:Georgia,serif; font-size:19px; color:var(--gold-bright); margin-bottom:8px; }
-    .auth-card p { font-size:12.5px; line-height:1.5; color:#d6ceb8; margin-bottom:14px; }
-    .auth-input { width:100%; padding:11px 13px; border-radius:10px; border:1px solid rgba(212,175,55,0.42); background:#050506; color:var(--text-ivory); font-size:13px; margin-bottom:12px; user-select:text; }
-    .auth-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
-    .btn-secondary { padding:9px 13px; border-radius:10px; border:1px solid rgba(212,175,55,0.35); background:transparent; color:var(--text-ivory); font-size:11.5px; cursor:pointer; }
-    .btn-primary { padding:9px 15px; border-radius:10px; border:1px solid var(--gold-bright); background:linear-gradient(180deg,#e5c158,#a67c1e); color:#050505; font-size:11.5px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; }
-  </style>
+/* Citizen Passport Modal & Ctrl+K Omni-Search */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:60;background:rgba(5,5,5,0.82);backdrop-filter:blur(14px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.open{display:flex}
+.modal-card{
+  width:100%;max-width:540px;background:#090c12;border:1px solid var(--gold);
+  border-radius:16px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,0.92);
+}
+.modal-title{font-size:16px;font-weight:800;color:var(--gold-bright);letter-spacing:0.08em;text-transform:uppercase}
+.modal-sub{font-size:12px;color:var(--muted);margin:6px 0 14px;line-height:1.45}
+.modal-input{
+  width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--gold-dim);
+  background:#050505;color:#fff;font-size:13px;margin-bottom:12px;outline:none;
+}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+</style>
 </head>
 <body>
-  <div id="stage-wrap">
-    <canvas id="globe-canvas"></canvas>
-    <div class="vignette-feather"></div>
-    <div class="corner-reticle tl"></div><div class="corner-reticle tr"></div>
-    <div class="corner-reticle bl"></div><div class="corner-reticle br"></div>
+<div id="gateStage">
+  <canvas id="globeCanvas"></canvas>
+  <svg id="leaderSvg"></svg>
 
-    <svg id="leader-svg" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="goldLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#f7df8b" stop-opacity="0.95"/>
-          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.45"/>
-        </linearGradient>
-      </defs>
-      <polyline id="hover-leader-line" fill="none" stroke="url(#goldLineGrad)" stroke-width="1.6" points="" opacity="0" />
-      <circle id="hover-anchor-dot" cx="0" cy="0" r="3.8" fill="#f7df8b" opacity="0" />
-    </svg>
-
-    <div id="activated-telemetry-labels" aria-hidden="true">
-      <div class="tele-node">PAST · PRESENT · FUTURE 10 CITIES<small>01 Atlantis–03 Solnitsata · Dim IV Starport · Cities 04–10</small></div>
-      <div class="tele-node" id="live-gear-count-tele">489+ ALWAYS-HOT SOFTWARE GEARS<small>18,412 Modules · $19 to $299,999 · 0ms Cold Load</small></div>
-      <div class="tele-node">TWIN NEURAL MODEL CORES &amp; 712-DNA<small>Model #1 (17.50 GiB) + Model #2 · Tilt &amp; Scroll-Zoom Gears</small></div>
-    </div>
-
-    <div id="deck-callout">
-      <div class="callout-tag" id="callout-tag">LIVE ALWAYS-HOT SOFTWARE GEAR</div>
-      <div class="callout-title" id="callout-title">HY-01</div>
-      <ul class="callout-bullets" id="callout-bullets"></ul>
-      <button type="button" class="gear-demo-btn" id="callout-demo-btn">▶ Run 1-Click Live Hot-Bus Demo</button>
-      <div id="gear-demo-output"></div>
-    </div>
-
-    <!-- STATE 1 ARRIVAL: SINGLE [ ACTIVATE ] BUTTON ONLY -->
-    <div id="activate-zone">
-      <div class="activate-bezel">
-        <button id="activate-btn" type="button" aria-expanded="false">ACTIVATE</button>
+  <header class="gate-topbar">
+    <div class="brand-cluster">
+      <div class="coin-logo">P</div>
+      <div>
+        <div class="brand-name">PROVADIA</div>
+        <div class="brand-sub">Citizen Passport · A PROVADIA Production. · Rehearsal Safe ($0 Spend)</div>
       </div>
     </div>
+    <nav class="crown-nav">
+      <span class="presence-pill" id="presencePill">IN CIVILIZATION NOW: 1</span>
+      <a class="crown-btn" href="/worlds/">ALL 173+ WORLDS ATLAS</a>
+      <a class="crown-btn" href="/nervous-system/">NERVOUS SYSTEM (154 ISLANDS)</a>
+      <a class="crown-btn" href="/nervous-system/?keel=1">FLIP SPACESHIP KEEL</a>
+      <a class="crown-btn" href="/softwares/">495 LIVING SOFTWARES</a>
+      <a class="crown-btn emerald" href="/dashboard/">CITIZEN DASHBOARD</a>
+      <button class="crown-btn" type="button" id="omniBtn">CTRL+K SEARCH</button>
+      <button class="crown-btn" type="button" id="bellBtn" title="Civilization Notifications">BELL (9 NEW)</button>
+    </nav>
+  </header>
 
-    <!-- STATE 2: 10 CIRCULAR 24K-GOLD SIGN-IN MEDALLIONS -->
-    <div id="mechanical-signin-arc" role="group" aria-label="Citizen Passport 10-Door Mechanical Threshold"></div>
+  <button class="activate-crest" type="button" id="activateBtn">ACTIVATE</button>
 
-    <!-- STATE 3: 180° SOVEREIGN COIN ("P") FLIP -->
-    <button id="flip-coin-btn" type="button"><span class="knob"></span><span>FLIP 180° SOVEREIGN COIN (P)</span></button>
+  <div class="medallion-arc" id="medallionArc"></div>
 
-    <!-- 000–240 (30 FPS) SCRUBBER -->
-    <div id="surfer-scrubber-bar">
-      <div class="ruler-track">
-        <input id="surfer-range" type="range" min="0" max="240" value="0" aria-label="240-Frame 30 FPS Horological Separation Scrubber" />
-      </div>
-      <div class="scrubber-meta">
-        <span>000 · SCROLL TO DEEP-ZOOM GEARS</span>
-        <span id="stage-readout">STAGE 1/7 · PRESENT · FRAME 000 / 240 (30 FPS)</span>
-        <span>240 · A PROVADIA Production.</span>
-      </div>
+  <aside class="right-callouts">
+    <div class="callout-card" onclick="location.href='/worlds/'">
+      <div class="cc-kicker">UPPER HEMISPHERE · 4 DIMENSIONS</div>
+      <div class="cc-title">173+ Photorealistic Worlds, Zoos, Aquariums &amp; High-Rises</div>
+      <div class="cc-sub">First 29 Worlds (W01-W29 · 175 Rooms) + 154-Island DNA Helix + Subsea Coral Glass-Tunnel Aquariums + Zero-Cage Biodomes + 6-Lens Planetariums.</div>
     </div>
+    <div class="callout-card" onclick="location.href='/softwares/'">
+      <div class="cc-kicker">LOWER WATCHWORK KEEL · 0MS HOT BUS</div>
+      <div class="cc-title">495 Always-Hot Software Gears ($19 to $299,999)</div>
+      <div class="cc-sub">Scroll-zoom up to 6.0x into real 240-frame #050505 separating engines including #333 EVOLUTION, #334 Omni-Robotics &amp; #335 Centaur-Billion.</div>
+    </div>
+    <div class="callout-card" onclick="location.href='/engines/model1_architect_engine_os.html'">
+      <div class="cc-kicker">TWIN SAPPHIRE CORES · NOT FOR SALE</div>
+      <div class="cc-title">Model #1 (17.50 GiB Live) &amp; Model #2 Horological Brain</div>
+      <div class="cc-sub">10,016-Bit HDC Cortex + 29 SKILL.md Playbooks + Liquid-Metal &lt;1.5s Self-Healer at $0.00/mo burn.</div>
+    </div>
+  </aside>
 
-    <div id="auth-modal" role="dialog" aria-modal="true">
-      <div class="auth-card">
-        <div class="auth-card-tag">CITIZEN PASSPORT THRESHOLD · ANONYMOUS PUBLIC BADGE</div>
-        <h3 id="auth-modal-title">Citizen Passport Handshake</h3>
-        <p id="auth-modal-desc"></p>
-        <div id="auth-dynamic-fields"></div>
-        <div class="auth-actions">
-          <button type="button" class="btn-secondary" id="auth-cancel-btn">Back</button>
-          <button type="button" class="btn-secondary" id="auth-softwares-btn">489+ Softwares</button>
-          <button type="button" class="btn-secondary" id="auth-worlds-btn">Enter 4D Worlds (RPG)</button>
-          <button type="button" class="btn-primary" id="auth-confirm-btn">Citizen Dashboard →</button>
-        </div>
-      </div>
+  <footer class="bottom-ruler">
+    <div class="ruler-meta" id="frameReadout">STAGE 1/7 · PRESENT · FRAME 001 / 240 (30 FPS) · ZOOM 1.00X</div>
+    <input class="ruler-slider" id="frameSlider" type="range" min="1" max="240" value="1">
+    <div class="ruler-actions">
+      <button class="crown-btn" type="button" id="zoomGearsBtn">DEEP-ZOOM 495 GEARS</button>
+      <button class="crown-btn" type="button" id="flipCoinBtn">FLIP 180° SOVEREIGN COIN (P)</button>
+      <a class="crown-btn" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener">CUSTOMER SUPPORT</a>
+    </div>
+  </footer>
+</div>
+
+<!-- Citizen Passport Pop-Out Gate (Zero ?enter=1 Bypass) -->
+<div class="modal-backdrop" id="passportModal">
+  <div class="modal-card">
+    <div class="modal-title" id="passportModalTitle">Citizen Passport Entrance</div>
+    <div class="modal-sub">Mandatory Citizen Passport authentication law active (zero <code>?enter=1</code> bypass). Purchasing is closed in Rehearsal Mode (<code>signAllowed: false</code>, $0.00 spend).</div>
+    <input class="modal-input" id="citizenAliasInput" type="text" placeholder="Enter Citizen Passport Handle (anonymous, 0 personal names exposed)...">
+    <div class="modal-grid">
+      <button class="crown-btn emerald" type="button" onclick="completePassportSignIn('/worlds/')">ENTER ALL 173+ WORLDS</button>
+      <button class="crown-btn" type="button" onclick="completePassportSignIn('/dashboard/')">OPEN CITIZEN DASHBOARD</button>
+      <button class="crown-btn" type="button" onclick="completePassportSignIn('/nervous-system/')">ENTER 154-ISLAND HELIX</button>
+      <button class="crown-btn" type="button" onclick="closeModals()">RETURN TO GLOBE</button>
     </div>
   </div>
+</div>
 
-<script type="module">
-import * as THREE from '/vendor/three.module.js';
+<!-- Ctrl+K Omni-Search Modal -->
+<div class="modal-backdrop" id="omniModal">
+  <div class="modal-card">
+    <div class="modal-title">PROVADIA Omni-Search (173+ Worlds &amp; 495 Softwares)</div>
+    <div class="modal-sub">Jump directly to any of the First 29 Worlds (W01-W29), Zoos, Coral Glass-Tunnel Aquariums, 6-Lens Planetarium, Muse Nervous System, or #334/#335 Super-Suites.</div>
+    <input class="modal-input" id="omniInput" type="text" placeholder="Type W01..W29, Aquarium, Zoo, Planetarium, Nervous System, #334, #335...">
+    <div id="omniResults" style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto"></div>
+  </div>
+</div>
 
-const PROVIDERS = [
-  { id: 'google', label: 'GOOGLE', icon: 'G' },
-  { id: 'apple', label: 'APPLE', icon: '' },
-  { id: 'microsoft', label: 'MICROSOFT', icon: '⊞' },
-  { id: 'youtube', label: 'YOUTUBE', icon: '▶' },
-  { id: 'x_twitter', label: 'X / TWITTER', icon: '𝕏' },
-  { id: 'instagram', label: 'INSTAGRAM', icon: '◎' },
-  { id: 'tiktok', label: 'TIKTOK', icon: '♪' },
-  { id: 'wallet', label: 'WALLET', icon: '◈' },
-  { id: 'personal_email', label: 'PERSONAL EMAIL', icon: '✉' },
-  { id: 'citizen_passport', label: 'CITIZEN PASSPORT', icon: 'P' }
-];
+<script>
+(function(){
+  // Enforce Constitutional Zero ?enter=1 Bypass Law
+  if (window.location.search.indexOf('enter=1') !== -1) {
+    const cleanUrl = window.location.pathname + window.location.hash;
+    window.history.replaceState({}, document.title, cleanUrl);
+  }
+  window.FOUNDER_LIVE_CHECKOUT_GATE = 'REHEARSAL';
+  window.PROVADIA_SIGN_ALLOWED = false;
 
-const STAGES = [
-  [0, 24, 'STAGE 1/7 · PRESENT'],
-  [25, 60, 'STAGE 2/7 · AWAKEN'],
-  [61, 110, 'STAGE 3/7 · SEPARATE'],
-  [111, 150, 'STAGE 4/7 · REVEAL'],
-  [151, 190, 'STAGE 5/7 · EXPLAIN'],
-  [191, 220, 'STAGE 6/7 · DEMONSTRATE'],
-  [221, 240, 'STAGE 7/7 · REASSEMBLE']
-];
+  const canvas = document.getElementById('globeCanvas');
+  const ctx = canvas.getContext('2d');
+  const svg = document.getElementById('leaderSvg');
+  const slider = document.getElementById('frameSlider');
+  const readout = document.getElementById('frameReadout');
 
-const state = {
-  activated: false,
-  flippedCoin: false,
-  frame: 0,
-  targetFrame: 0,
-  rotX: 0.08,
-  rotY: 0.0,
-  targetRotX: 0.08,
-  targetRotY: 0.0,
-  camZoomZ: 6.55,
-  targetZoomZ: 6.55,
-  dragging: false,
-  lastX: 0,
-  lastY: 0,
-  dnaPulse: 0,
-  selectedProvider: null,
-  inspectedSku: null
-};
+  // Load real exported Master Plate 15 & fallback Master Plate 11 + 240-frame vault sequence
+  const heroPlate = new Image();
+  heroPlate.src = '/assets/photoreal_plates_v73/plate_15_gate00_photoreal_globe.jpg';
+  const fallbackPlate = new Image();
+  fallbackPlate.src = '/v72_organism/assets/gemini_master_plates/plate_11.jpg';
 
-// Build 10 Mechanical Pop-Out Sign-In Medallions
-const arcRoot = document.getElementById('mechanical-signin-arc');
-function layoutMedallionArc() {
-  const radX = Math.min(window.innerWidth * 0.43, 555);
-  const radY = Math.min(window.innerHeight * 0.34, 285);
-  arcRoot.querySelectorAll('.medallion-arm').forEach((arm, idx) => {
-    const t = idx / (PROVIDERS.length - 1);
-    const angle = Math.PI * (0.07 + 0.86 * t);
-    const rx = Math.cos(Math.PI - angle) * radX;
-    const ry = Math.sin(angle) * radY + 18;
-    const dist = Math.hypot(rx, ry);
-    const backAngleDeg = Math.atan2(-ry, -rx) * (180 / Math.PI);
-    arm.style.setProperty('--tx', `${rx.toFixed(1)}px`);
-    arm.style.setProperty('--ty', `${ry.toFixed(1)}px`);
-    arm.style.setProperty('--strut-len', `${Math.max(80, dist * 0.72).toFixed(1)}px`);
-    arm.style.setProperty('--strut-angle', `${backAngleDeg.toFixed(1)}deg`);
+  const vaultFrames = [];
+  for (let i = 1; i <= 48; i++) {
+    const im = new Image();
+    const idx = String(i).padStart(4, '0');
+    im.src = '/v72_organism/vault_skins/skin_vid_0016/f' + idx + '.webp';
+    vaultFrames.push(im);
+  }
+
+  let stateOpen = false;
+  let flippedCoin = false;
+  let currentFrame = 1;
+  let targetFrame = 1;
+  let zoom = 1.0;
+  let targetZoom = 1.0;
+  let tiltX = 0, tiltY = 0, targetTiltX = 0, targetTiltY = 0;
+  let dragging = false, lastX = 0, lastY = 0;
+
+  const MEDALLIONS = [
+    { code: 'G', label: 'GOOGLE' },
+    { code: 'A', label: 'APPLE' },
+    { code: 'M', label: 'MICROSOFT' },
+    { code: 'YT', label: 'YOUTUBE' },
+    { code: 'X', label: 'X / TWITTER' },
+    { code: 'IG', label: 'INSTAGRAM' },
+    { code: 'TT', label: 'TIKTOK' },
+    { code: 'W', label: 'WALLET (777111)' },
+    { code: '@', label: 'PERSONAL EMAIL' },
+    { code: 'P', label: 'CITIZEN PASSPORT' }
+  ];
+
+  const arcEl = document.getElementById('medallionArc');
+  const medEls = MEDALLIONS.map((m) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'medallion-btn';
+    b.innerHTML = '<span>' + m.code + '</span><span class="medallion-lbl">' + m.label + '</span><' + '/button>';
+    b.addEventListener('click', () => openPassportModal(m.label));
+    arcEl.appendChild(b);
+    return b;
   });
-}
-PROVIDERS.forEach((p, idx) => {
-  const arm = document.createElement('button');
-  arm.type = 'button';
-  arm.className = 'medallion-arm';
-  arm.dataset.provider = p.id;
-  arm.style.transitionDelay = `${idx * 34}ms`;
-  arm.innerHTML = `<span class="strut"></span><span class="coin-disc"><b>${p.icon}</b></span><small>${p.label}</small>`;
-  arm.addEventListener('click', () => openPassportHandshake(p));
-  arcRoot.appendChild(arm);
-});
-layoutMedallionArc();
 
-// === MASTER PLATE 11 TWO-HEMISPHERE LIVING GLOBE-CIVILIZATION ===
-const canvas = document.getElementById('globe-canvas');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.24;
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(37, window.innerWidth / window.innerHeight, 0.1, 120);
-camera.position.set(0, 0.12, state.camZoomZ);
-
-scene.add(new THREE.AmbientLight(0xfff5de, 0.85));
-const sunKey = new THREE.DirectionalLight(0xffe4a0, 3.1);
-sunKey.position.set(4.5, 6.5, 5.8);
-scene.add(sunKey);
-const cyanBack = new THREE.DirectionalLight(0x38bdf8, 1.8);
-cyanBack.position.set(-5.0, -2.0, 4.0);
-scene.add(cyanBack);
-const coreLightL = new THREE.PointLight(0x38bdf8, 3.4, 8);
-coreLightL.position.set(-0.42, -1.05, 0.55);
-const coreLightR = new THREE.PointLight(0x10f5c0, 3.4, 8);
-coreLightR.position.set(0.42, -1.05, 0.55);
-scene.add(coreLightL, coreLightR);
-
-const obsidianShellMat = new THREE.MeshStandardMaterial({ color: 0x0d1219, metalness: 0.82, roughness: 0.24, side: THREE.DoubleSide });
-const goldMat = new THREE.MeshStandardMaterial({ color: 0xd9b448, metalness: 0.90, roughness: 0.22 });
-const brightGoldMat = new THREE.MeshStandardMaterial({ color: 0xf9e398, metalness: 0.95, roughness: 0.15, emissive: 0x3b2905, emissiveIntensity: 0.24 });
-const bronzeMat = new THREE.MeshStandardMaterial({ color: 0x8f6b24, metalness: 0.84, roughness: 0.34 });
-const skyTowerGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x2f7ea8, emissive: 0x0c3452, emissiveIntensity: 0.35, metalness: 0.3, roughness: 0.12, transparent: true, opacity: 0.88 });
-const foliageMat = new THREE.MeshStandardMaterial({ color: 0x2c6e3b, roughness: 0.78 });
-const canalWaterMat = new THREE.MeshPhysicalMaterial({ color: 0x3cc8f0, emissive: 0x10759e, emissiveIntensity: 0.45, roughness: 0.08, transparent: true, opacity: 0.85 });
-const veinEmeraldMat = new THREE.MeshBasicMaterial({ color: 0x24ffbe });
-const veinCyanMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-
-function createInvoluteGear(radius, teeth, depth, mat) {
-  const s = new THREE.Shape();
-  const outer = radius + 0.032;
-  const root = Math.max(0.05, radius - 0.028);
-  const step = (Math.PI * 2) / teeth;
-  for (let i = 0; i < teeth; i++) {
-    const a0 = i * step;
-    if (i === 0) s.moveTo(Math.cos(a0) * root, Math.sin(a0) * root);
-    else s.lineTo(Math.cos(a0) * root, Math.sin(a0) * root);
-    s.lineTo(Math.cos(a0 + step * 0.22) * root, Math.sin(a0 + step * 0.22) * root);
-    s.lineTo(Math.cos(a0 + step * 0.35) * outer, Math.sin(a0 + step * 0.35) * outer);
-    s.lineTo(Math.cos(a0 + step * 0.65) * outer, Math.sin(a0 + step * 0.65) * outer);
-    s.lineTo(Math.cos(a0 + step * 0.78) * root, Math.sin(a0 + step * 0.78) * root);
+  function resize(){
+    canvas.width = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+    canvas.height = window.innerHeight * Math.min(window.devicePixelRatio || 1, 2);
   }
-  s.closePath();
-  if (radius > 0.14) {
-    const h = new THREE.Path();
-    h.absarc(0, 0, radius * 0.52, 0, Math.PI * 2, true);
-    s.holes.push(h);
-  }
-  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.007, bevelSegments: 1 });
-  g.center();
-  return new THREE.Mesh(g, mat);
-}
+  window.addEventListener('resize', resize);
+  resize();
 
-function createClassicalTemple(w, h, d) {
-  const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.BoxGeometry(w * 1.1, h * 0.18, d * 1.1), bronzeMat);
-  base.position.y = h * 0.09;
-  const cella = new THREE.Mesh(new THREE.BoxGeometry(w * 0.78, h * 0.6, d * 0.78), goldMat);
-  cella.position.y = h * 0.48;
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.68, h * 0.24, 4), brightGoldMat);
-  roof.rotation.y = Math.PI / 4;
-  roof.position.y = h * 0.90;
-  g.add(base, cella, roof);
-  return g;
-}
+  document.getElementById('activateBtn').addEventListener('click', () => {
+    stateOpen = !stateOpen;
+    document.body.classList.toggle('state-open', stateOpen);
+    targetFrame = stateOpen ? 120 : 1;
+  });
 
-const globeRoot = new THREE.Group();
-scene.add(globeRoot);
+  document.getElementById('zoomGearsBtn').addEventListener('click', () => {
+    stateOpen = true;
+    document.body.classList.add('state-open');
+    targetZoom = targetZoom > 1.8 ? 1.0 : 2.35;
+    targetTiltY = targetZoom > 1.8 ? -0.18 : 0;
+  });
 
-// === 1. CUTAWAY OUTER OBSIDIAN SPHERE SHELLS (MASTER PLATE 11 FRONT CUTAWAY WINDOW + GOLD RIMS) ===
-const upperShellGroup = new THREE.Group();
-// Back + Left/Right wraparound obsidian shell (phiStart = 0.72*PI, phiLength = 1.56*PI leaves wide front cutaway!)
-const upperOuterShell = new THREE.Mesh(
-  new THREE.SphereGeometry(1.86, 40, 24, Math.PI * 0.74, Math.PI * 1.52, 0.24, Math.PI * 0.74 - 0.24),
-  obsidianShellMat
-);
-const upperShellRim = new THREE.LineSegments(
-  new THREE.EdgesGeometry(upperOuterShell.geometry, 22),
-  new THREE.LineBasicMaterial({ color: 0xe6c35c })
-);
-upperShellGroup.add(upperOuterShell, upperShellRim);
+  document.getElementById('flipCoinBtn').addEventListener('click', () => {
+    flippedCoin = !flippedCoin;
+    targetFrame = flippedCoin ? 210 : (stateOpen ? 120 : 1);
+  });
 
-// Hanging cliffside botanical sky-gardens inside upper left/right shell arches (Master Plate 11)
-[[-1.36, 0.92, 0.38], [1.36, 0.92, 0.38]].forEach(([gx, gy, gz]) => {
-  const garden = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22, 1), foliageMat);
-  garden.position.set(gx, gy, gz);
-  upperShellGroup.add(garden);
-});
+  slider.addEventListener('input', (e) => {
+    targetFrame = Number(e.target.value);
+    if (targetFrame > 24 && !stateOpen) {
+      stateOpen = true;
+      document.body.classList.add('state-open');
+    }
+  });
 
-// === 2. TOP LIVING HEMISPHERE: PAST FOUNDING CITIES (01-03) + PRESENT DIM IV SKYSCRAPERS/TRAINS/SKY-CARS/STARPORT + FUTURE CITIES 04-10 SOCKETS ===
-const upperCivilization = new THREE.Group();
-const cityTerrace = new THREE.Mesh(new THREE.CylinderGeometry(1.78, 1.74, 0.08, 56, 1, false, Math.PI * 0.62, Math.PI * 1.76), bronzeMat);
-cityTerrace.position.y = 0.04;
-upperCivilization.add(cityTerrace);
-
-const canalBasin = new THREE.Mesh(new THREE.CylinderGeometry(1.68, 1.65, 0.09, 48), canalWaterMat);
-canalBasin.position.y = 0.045;
-upperCivilization.add(canalBasin);
-
-// Past Founding Classical Golden Temples & Amphitheater around Foreground Rim (01 Atlantis, 02 Aurelia, 03 Solnitsata)
-const classicalAngles = [-2.2, -1.75, -1.35, -0.92, 0.92, 1.35, 1.75, 2.2];
-classicalAngles.forEach((ang, idx) => {
-  const rad = 1.24 + (idx % 2) * 0.22;
-  const t = createClassicalTemple(0.24, 0.28, 0.22);
-  t.position.set(Math.sin(ang) * rad, 0.08, Math.cos(ang) * rad * 0.78);
-  t.rotation.y = -ang;
-  upperCivilization.add(t);
-  const tree = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), foliageMat);
-  tree.position.set(Math.sin(ang) * (rad - 0.18), 0.14, Math.cos(ang) * (rad - 0.18) * 0.78);
-  upperCivilization.add(tree);
-});
-// Classical Colosseum Amphitheater on Left Terrace (Master Plate 11)
-const colosseum = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.13, 24, 1, true), goldMat);
-colosseum.position.set(-0.62, 0.14, 0.62);
-upperCivilization.add(colosseum);
-
-// Curved Elevated Viaduct Bridge + Gliding White-and-Gold 420 km/h Bullet Trains (Master Plate 11)
-const viaductArc = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.025, 10, 56, Math.PI * 1.15), goldMat);
-viaductArc.rotation.x = Math.PI / 2;
-viaductArc.rotation.z = Math.PI * 0.92;
-viaductArc.position.y = 0.42;
-upperCivilization.add(viaductArc);
-
-const bulletTrainL = new THREE.Mesh(new THREE.CapsuleGeometry(0.026, 0.26, 6, 10), new THREE.MeshStandardMaterial({ color: 0xf4f7fb, roughness: 0.2 }));
-const bulletTrainR = bulletTrainL.clone();
-upperCivilization.add(bulletTrainL, bulletTrainR);
-
-// Background Skyline: Dimension IV Supertall Twisted/Tapered Glass & 24k-Gold Skyscrapers + Cities 04-10 Sockets
-const skyscraperSpecs = [
-  [-1.08, 0.98, -0.45, 0.15, false], [-0.82, 1.24, -0.58, 0.17, true],
-  [-0.54, 0.92, -0.72, 0.15, false], [-0.30, 1.12, -0.82, 0.14, true],
-  [0.30, 1.08, -0.82, 0.14, false],  [0.56, 1.18, -0.70, 0.16, true],
-  [0.84, 1.30, -0.56, 0.17, false],  [1.08, 1.02, -0.42, 0.15, true]
-];
-skyscraperSpecs.forEach(([sx, sh, sz, sw, twisted]) => {
-  const tw = new THREE.Group();
-  const geo = twisted
-    ? new THREE.CylinderGeometry(sw * 0.55, sw * 0.85, sh, 6, 8)
-    : new THREE.BoxGeometry(sw, sh, sw);
-  const mesh = new THREE.Mesh(geo, skyTowerGlassMat);
-  mesh.position.y = sh / 2 + 0.08;
-  const trim = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xf7df8b, transparent: true, opacity: 0.65 }));
-  trim.position.copy(mesh.position);
-  const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.018, 0.24, 6), brightGoldMat);
-  spire.position.y = sh + 0.18;
-  tw.add(mesh, trim, spire);
-  tw.position.set(sx, 0, sz);
-  upperCivilization.add(tw);
-});
-
-// 3 Stacked Glowing Cyan-Gold Flying Sky-Car Rings Orbiting Central DNA Helix (Master Plate 11)
-const skyCarRings = [];
-[0.66, 0.88, 1.10].forEach((ry, rIdx) => {
-  const ringGrp = new THREE.Group();
-  ringGrp.position.y = ry;
-  const track = new THREE.Mesh(new THREE.TorusGeometry(0.56 - rIdx * 0.04, 0.007, 8, 48), veinCyanMat);
-  track.rotation.x = Math.PI / 2;
-  ringGrp.add(track);
-  for (let c = 0; c < 5; c++) {
-    const a = (c / 5) * Math.PI * 2;
-    const rad = 0.56 - rIdx * 0.04;
-    const car = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.055, 4, 8), brightGoldMat);
-    car.rotation.z = Math.PI / 2;
-    car.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
-    car.rotation.y = -a;
-    ringGrp.add(car);
-  }
-  upperCivilization.add(ringGrp);
-  skyCarRings.push({ grp: ringGrp, speed: (rIdx % 2 === 0 ? 1 : -1.2) * 0.012 });
-});
-
-// +3,000m Apex Crown Orbital Space-Shuttle Starport Bridge + Vertical Shuttle + Ascending Spaceplane + Ringed Planet CP-01..10
-const starportCrown = new THREE.Group();
-starportCrown.position.y = 1.62;
-const crossBridge = new THREE.Mesh(new THREE.BoxGeometry(2.18, 0.055, 0.16), goldMat);
-const starPad = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.24, 0.14, 24), brightGoldMat);
-const gantryL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.52, 0.05), goldMat);
-gantryL.position.set(-0.22, 0.28, 0);
-const gantryR = gantryL.clone(); gantryR.position.x = 0.22;
-
-const verticalShuttle = new THREE.Group();
-const shBody = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.56, 14), brightGoldMat);
-shBody.position.y = 0.36;
-const shWings = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.28, 3), obsidianShellMat);
-shWings.position.y = 0.22; shWings.scale.z = 0.22;
-const shFlame = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.22, 10), new THREE.MeshBasicMaterial({ color: 0xfff0a8 }));
-shFlame.rotation.x = Math.PI; shFlame.position.y = 0.02;
-verticalShuttle.add(shBody, shWings, shFlame);
-starportCrown.add(crossBridge, starPad, gantryL, gantryR, verticalShuttle);
-upperCivilization.add(starportCrown);
-
-// Ringed Planet & Ascending Spaceplane above Crown (Master Plate 11)
-const ringedPlanet = new THREE.Group();
-ringedPlanet.position.set(-0.82, 2.02, -0.45);
-ringedPlanet.add(new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), bronzeMat));
-const pRing = new THREE.Mesh(new THREE.RingGeometry(0.15, 0.24, 32), goldMat);
-pRing.rotation.x = 1.15; pRing.rotation.y = 0.35;
-ringedPlanet.add(pRing);
-upperCivilization.add(ringedPlanet);
-
-const ascendingPlane = new THREE.Group();
-ascendingPlane.position.set(0.84, 2.06, -0.2);
-ascendingPlane.rotation.z = -0.55;
-const plHull = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.38, 10), brightGoldMat);
-plHull.rotation.z = -Math.PI / 2;
-ascendingPlane.add(plHull);
-upperCivilization.add(ascendingPlane);
-
-upperShellGroup.add(upperCivilization);
-globeRoot.add(upperShellGroup);
-
-// === 3. UNIFIED CENTRAL 712-NODE 3D GOLDEN DNA DOUBLE-HELIX SPINE (BRIDGING LOWER CORES -> UPPER STARPORT) ===
-const dnaSpine = new THREE.Group();
-for (let k = 0; k < 56; k++) {
-  const t = k / 55;
-  const y = -0.92 + t * 2.48;
-  const th = t * Math.PI * 7.0;
-  const rad = 0.14;
-  const n1 = new THREE.Mesh(new THREE.SphereGeometry(0.023, 8, 8), brightGoldMat);
-  n1.position.set(Math.cos(th) * rad, y, Math.sin(th) * rad);
-  const n2 = new THREE.Mesh(new THREE.SphereGeometry(0.023, 8, 8), brightGoldMat);
-  n2.position.set(Math.cos(th + Math.PI) * rad, y, Math.sin(th + Math.PI) * rad);
-  dnaSpine.add(n1, n2);
-  if (k % 2 === 0) {
-    const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, rad * 2, 6), t < 0.38 ? veinCyanMat : brightGoldMat);
-    rung.position.set(0, y, 0);
-    rung.rotation.z = Math.PI / 2;
-    rung.rotation.y = -th;
-    dnaSpine.add(rung);
-  }
-}
-globeRoot.add(dnaSpine);
-
-// Equatorial Knurled Bezel
-const eqRim = new THREE.Mesh(new THREE.TorusGeometry(1.86, 0.036, 14, 96), goldMat);
-eqRim.rotation.x = Math.PI / 2;
-globeRoot.add(eqRim);
-
-// === 4. LOWER CUTAWAY HEMISPHERE: TWIN GLOWING NEURAL MODEL CORES (MODEL #1 & MODEL #2) + EMERALD/CYAN VEINS + 489+ LIVE SOFTWARE GEARS ===
-const lowerKeelGroup = new THREE.Group();
-const lowerOuterShell = new THREE.Mesh(
-  new THREE.SphereGeometry(1.86, 40, 24, Math.PI * 0.74, Math.PI * 1.52, Math.PI * 0.52, Math.PI * 0.46),
-  obsidianShellMat
-);
-const lowerShellRim = new THREE.LineSegments(
-  new THREE.EdgesGeometry(lowerOuterShell.geometry, 22),
-  new THREE.LineBasicMaterial({ color: 0xd4af37 })
-);
-lowerKeelGroup.add(lowerOuterShell, lowerShellRim);
-
-// Twin Glowing Geodesic Neural Model Cores (Model #1 Left & Model #2 Right + Paperclip Synapse Bridge)
-function createNeuralCoreSphere(xPos, labelId, skuMeta) {
-  const g = new THREE.Group();
-  g.position.set(xPos, -1.12, 0.24);
-  const outerNet = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(0.31, 2),
-    new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.78 })
-  );
-  const innerGlass = new THREE.Mesh(
-    new THREE.SphereGeometry(0.26, 20, 20),
-    new THREE.MeshPhysicalMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.75, transparent: true, opacity: 0.48 })
-  );
-  const goldNucleus = new THREE.Mesh(
-    new THREE.SphereGeometry(0.095, 14, 14),
-    new THREE.MeshBasicMaterial({ color: 0xffe48f })
-  );
-  outerNet.userData = { isInteractiveGear: true, sku: skuMeta };
-  g.add(outerNet, innerGlass, goldNucleus);
-  return { group: g, outerNet };
-}
-
-const model1Core = createNeuralCoreSphere(-0.37, 'M1', {
-  skuId: 'ENGINE #M1 (MODEL #1)',
-  title: 'Model #1 — Qwen3-30B-A3B (17.50 GiB GGUF Live on :4681)',
-  priceFormattedUsd: 'NOT FOR SALE (Sovereign Core)',
-  priceFormattedCoin: '10,016-Bit HDC + 12 Skills',
-  category: 'SOVEREIGN_NEURAL_BRAIN',
-  gearTelemetry: { gearSlot: 'CORE-M1', callCounter: 'LIVE 24/7', lastHeartbeatUtc: 'ACTIVE' }
-});
-const model2Core = createNeuralCoreSphere(0.37, 'M2', {
-  skuId: 'ENGINE #M2 (MODEL #2)',
-  title: 'Model #2 — Qwen3.6-35B-A3B (43,931 Trajectories · Paperclip Slot #2 :4682)',
-  priceFormattedUsd: 'NOT FOR SALE (Sovereign Core)',
-  priceFormattedCoin: 'Inside-Out 3D & Code Turbine',
-  category: 'SOVEREIGN_NEURAL_BRAIN',
-  gearTelemetry: { gearSlot: 'CORE-M2', callCounter: 'HOT-PLUG READY', lastHeartbeatUtc: 'ACTIVE' }
-});
-const paperclipBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.36, 12), veinCyanMat);
-paperclipBridge.rotation.z = Math.PI / 2;
-paperclipBridge.position.set(0, -1.12, 0.24);
-lowerKeelGroup.add(model1Core.group, model2Core.group, paperclipBridge);
-
-// Branching Emerald-Green & Electric-Cyan Energy Veins/Roots from Twin Neural Cores to DNA Spine & Software Gears (Master Plate 11)
-const veinPaths = [
-  [[-0.35, -0.88, 0.24], [-0.14, -0.45, 0.12], [-0.04, -0.05, 0.0]],
-  [[0.35, -0.88, 0.24], [0.14, -0.45, 0.12], [0.04, -0.05, 0.0]],
-  [[-0.42, -0.95, 0.22], [-0.88, -0.56, 0.25], [-1.42, -0.12, 0.30]],
-  [[-0.45, -1.04, 0.20], [-1.05, -0.82, 0.22], [-1.48, -0.46, 0.25]],
-  [[0.42, -0.95, 0.22], [0.88, -0.56, 0.25], [1.42, -0.12, 0.30]],
-  [[0.45, -1.04, 0.20], [1.05, -0.82, 0.22], [1.48, -0.46, 0.25]],
-  [[-0.28, -0.90, 0.20], [-0.58, -0.32, 0.28], [-0.95, -0.06, 0.36]],
-  [[0.28, -0.90, 0.20], [0.58, -0.32, 0.28], [0.95, -0.06, 0.36]]
-];
-veinPaths.forEach((pts, idx) => {
-  const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
-  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.018, 8, false), idx % 2 === 0 ? veinEmeraldMat : veinCyanMat);
-  lowerKeelGroup.add(tube);
-});
-
-// Live 489+ Always-Hot Software Horological Gear Matrix (1-to-1 Bound to Real SKUs from /api/v72/hotbus/skus)
-const gearContainer = new THREE.Group();
-lowerKeelGroup.add(gearContainer);
-const pickableGearMeshes = [model1Core.outerNet, model2Core.outerNet];
-const animatedGears = [];
-
-function populateBottomSoftwareGears(skus) {
-  // Clear previous dynamic gears while preserving neural core pickables
-  while (gearContainer.children.length) gearContainer.remove(gearContainer.children[0]);
-  pickableGearMeshes.length = 2;
-  animatedGears.length = 0;
-
-  // Map representative multi-depth visible mechanical clusters + every single SKU in concentric 3D horological rings
-  skus.forEach((sku, idx) => {
-    // Distribute all 489+ gears cleanly inside the lower hemisphere bowl (y: -0.14..-1.48)
-    const u = (idx + 0.5) / skus.length;
-    const y = -0.14 - u * 1.28;
-    const maxBowlRad = Math.sqrt(Math.max(0.12, 1.72 * 1.72 - y * y));
-    // Place prominent front cutaway gears + full 360° internal gear rings so tilting any angle reveals real SKUs!
-    const phi = idx * 2.39996323;
-    const radialFrac = 0.42 + (idx % 5) * 0.13;
-    const gx = Math.cos(phi) * maxBowlRad * radialFrac;
-    const gz = Math.sin(phi) * maxBowlRad * radialFrac * 0.78;
-
-    // Prominent foreground/tier gears get full extruded involute teeth; dense inner sub-gears use lightweight toothed cylinders for 120fps
-    let gearMesh;
-    const isProminent = idx < 44 || sku.priceBand === 'TIER_10000_PLUS_MEGA' || sku.group === 'AUTONOMOUS_BIRTH';
-    if (isProminent && idx < 72) {
-      const r = 0.11 + (idx % 4) * 0.045;
-      gearMesh = createInvoluteGear(r, 12 + (idx % 4) * 2, 0.036, idx % 3 === 0 ? brightGoldMat : (idx % 2 === 0 ? goldMat : bronzeMat));
+  window.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.shiftKey) {
+      e.preventDefault();
+      targetZoom = Math.max(1.0, Math.min(4.5, targetZoom - e.deltaY * 0.0018));
     } else {
-      const r = 0.055 + (idx % 3) * 0.022;
-      gearMesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.028, 12), idx % 2 === 0 ? goldMat : bronzeMat);
-      gearMesh.rotation.x = Math.PI / 2;
+      targetFrame = Math.max(1, Math.min(240, targetFrame + (e.deltaY > 0 ? 5 : -5)));
+      if (targetFrame > 20 && !stateOpen) {
+        stateOpen = true;
+        document.body.classList.add('state-open');
+      }
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+  window.addEventListener('pointerup', () => { dragging = false; });
+  window.addEventListener('pointermove', (e) => {
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+    if (dragging) {
+      targetTiltX = Math.max(-0.5, Math.min(0.5, targetTiltX + (e.clientX - lastX) * 0.003));
+      targetTiltY = Math.max(-0.5, Math.min(0.5, targetTiltY + (e.clientY - lastY) * 0.003));
+      lastX = e.clientX; lastY = e.clientY;
+    } else {
+      targetTiltX = nx * 0.12;
+      targetTiltY = ny * 0.10;
+    }
+  });
+
+  function stageName(f){
+    if (f < 35) return 'STAGE 1/7 · PRESENT';
+    if (f < 75) return 'STAGE 2/7 · UNSEAL';
+    if (f < 115) return 'STAGE 3/7 · SEPARATE';
+    if (f < 155) return 'STAGE 4/7 · REVEAL 495 GEARS';
+    if (f < 190) return 'STAGE 5/7 · EXPLAIN';
+    if (f < 220) return 'STAGE 6/7 · DEMONSTRATE';
+    return 'STAGE 7/7 · REASSEMBLE';
+  }
+
+  function render(){
+    currentFrame += (targetFrame - currentFrame) * 0.12;
+    zoom += (targetZoom - zoom) * 0.10;
+    tiltX += (targetTiltX - tiltX) * 0.09;
+    tiltY += (targetTiltY - tiltY) * 0.09;
+
+    const fInt = Math.max(1, Math.min(240, Math.round(currentFrame)));
+    slider.value = String(fInt);
+    readout.textContent = stageName(fInt) + ' · FRAME ' + String(fInt).padStart(3,'0') + ' / 240 (30 FPS) · ZOOM ' + zoom.toFixed(2) + 'X';
+
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = '#050505';
+    ctx.fillRect(0, 0, w, h);
+
+    const activePlate = (heroPlate.complete && heroPlate.naturalWidth > 0) ? heroPlate :
+                        ((fallbackPlate.complete && fallbackPlate.naturalWidth > 0) ? fallbackPlate : null);
+
+    const cx = w * 0.5 + tiltX * w * 0.08;
+    const cy = h * 0.49 + tiltY * h * 0.08;
+
+    if (activePlate && !flippedCoin) {
+      const scale = Math.min(w / activePlate.naturalWidth, h / activePlate.naturalHeight) * 0.94 * zoom;
+      const dw = activePlate.naturalWidth * scale;
+      const dh = activePlate.naturalHeight * scale;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.drawImage(activePlate, -dw * 0.5, -dh * 0.5, dw, dh);
+
+      // Blend real #050505-feathered 4K epicyclic vault frame over lower horological keel on separation/zoom
+      const vf = vaultFrames[(fInt - 1) % vaultFrames.length];
+      if (vf && vf.complete && vf.naturalWidth > 0) {
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.24 + Math.min(0.42, (zoom - 1) * 0.25);
+        ctx.drawImage(vf, -dw * 0.34, dh * 0.02, dw * 0.68, dh * 0.42);
+      }
+      ctx.restore();
+
+      // Seamless #050505 radial vignette feather (0 rectangular image borders)
+      const grad = ctx.createRadialGradient(cx, cy, Math.min(w, h) * 0.26 * Math.min(zoom, 1.5), cx, cy, Math.max(w, h) * 0.56);
+      grad.addColorStop(0, 'rgba(5,5,5,0)');
+      grad.addColorStop(0.76, 'rgba(5,5,5,0.22)');
+      grad.addColorStop(1, '#050505');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      // Sculpted 180-Degree Sovereign "P" Coin Obverse Seal
+      const r = Math.min(w, h) * 0.29 * zoom;
+      const cg = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.08, cx, cy, r);
+      cg.addColorStop(0, '#fff4c4');
+      cg.addColorStop(0.45, '#d79e28');
+      cg.addColorStop(0.85, '#593905');
+      cg.addColorStop(1, '#1a1002');
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = cg;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#ffe7a0';
+      ctx.stroke();
+      ctx.fillStyle = '#140c02';
+      ctx.font = '900 ' + Math.round(r * 0.92) + 'px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('P', cx, cy + r * 0.04);
+      ctx.fillStyle = '#fff3c4';
+      ctx.font = '700 ' + Math.round(r * 0.09) + 'px Inter, sans-serif';
+      ctx.fillText('PROVADIA · CHAIN 777111 · FILE 195 SOVEREIGN SEAL', cx, cy + r * 0.68);
+      ctx.restore();
     }
 
-    gearMesh.position.set(gx, y, gz);
-    gearMesh.lookAt(0, y * 0.85, 1.8);
-    gearMesh.userData = { isInteractiveGear: true, sku };
-    gearContainer.add(gearMesh);
-    pickableGearMeshes.push(gearMesh);
-    animatedGears.push({ mesh: gearMesh, speed: (idx % 2 === 0 ? 1 : -1.2) * (0.006 + (idx % 5) * 0.002) });
-  });
-}
-
-// Seed initial representative gears immediately, then upgrade 1-to-1 from live /api/v72/hotbus/skus (489+ SKUs!)
-const FALLBACK_SKUS = [
-  { skuId: 'HY-01', title: 'HY-01 — Hyper-Creator Deterministic Blade #01', priceFormattedUsd: '$19.00', priceFormattedCoin: '$17.10', category: 'BLADE', priceBand: 'TIER_19_TO_99', gearTelemetry: { gearSlot: 1, callCounter: 1 } },
-  { skuId: '#97', title: 'Software #97 — The Living Book Chronicle Reader', priceFormattedUsd: '$29.00', priceFormattedCoin: '$26.10', category: 'FLAGSHIP', priceBand: 'TIER_19_TO_99', gearTelemetry: { gearSlot: 119, callCounter: 1 } },
-  { skuId: 'EVO-BUILDER-333', title: '#333 EVOLUTION 5-Stage Autonomous Factory OS', priceFormattedUsd: '$1,499.00', priceFormattedCoin: '$1,349.10', category: 'FACTORY_OS', priceBand: 'TIER_1000_TO_9999', gearTelemetry: { gearSlot: 338, callCounter: 2 } },
-  { skuId: 'SW-332', title: '#332 Planetary 8D WFS Spatial Audio Orchestrator', priceFormattedUsd: '$49,999.00', priceFormattedCoin: '$44,999.10', category: 'MEGA_SUITE', priceBand: 'TIER_10000_PLUS_MEGA', gearTelemetry: { gearSlot: 337, callCounter: 2 } },
-  { skuId: 'BUNDLE-SUITE-AI-FACTORY-700', title: 'SUITE-AI-FACTORY-700 Ultra-MEGA 700-Module Bundle', priceFormattedUsd: '$299,999.00', priceFormattedCoin: '$269,999.10', category: 'ULTRA_MEGA', priceBand: 'TIER_10000_PLUS_MEGA', gearTelemetry: { gearSlot: 360, callCounter: 2 } }
-];
-populateBottomSoftwareGears(FALLBACK_SKUS);
-
-fetch('/api/v72/hotbus/skus').then((r) => r.ok ? r.json() : null).then((d) => {
-  if (d && Array.isArray(d.items) && d.items.length) {
-    populateBottomSoftwareGears(d.items);
-    const lbl = document.getElementById('live-gear-count-tele');
-    if (lbl) lbl.innerHTML = `${d.items.length} ALWAYS-HOT SOFTWARE GEARS<small>18,412 Modules · $19 to $299,999 · 0ms Cold Load</small>`;
-  }
-}).catch(() => {});
-
-// === 5. 180-DEGREE SOVEREIGN COIN ("P") EMBLEM ON BOTTOM POLAR CAP ===
-const bottomCoinCrest = new THREE.Group();
-bottomCoinCrest.position.y = -1.78;
-bottomCoinCrest.rotation.x = Math.PI / 2;
-const pBezel = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.065, 16, 64), brightGoldMat);
-const pStem = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.82, 0.09), brightGoldMat);
-pStem.position.x = -0.14;
-const pBowl = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.075, 12, 28, Math.PI), brightGoldMat);
-pBowl.rotation.z = -Math.PI / 2;
-pBowl.position.set(-0.06, 0.17, 0);
-bottomCoinCrest.add(pBezel, pStem, pBowl);
-lowerKeelGroup.add(bottomCoinCrest);
-
-globeRoot.add(lowerKeelGroup);
-
-// === 6. CONTROLS: SINGLE ACTIVATE -> 10 MEDALLIONS + FULL 360° TILT/ORBIT + DEEP SCROLL-ZOOM + LIVE GEAR DEMO ===
-const activateBtn = document.getElementById('activate-btn');
-const frameSlider = document.getElementById('surfer-range');
-const stageReadout = document.getElementById('stage-readout');
-const flipBtn = document.getElementById('flip-coin-btn');
-const calloutEl = document.getElementById('deck-callout');
-const calloutTag = document.getElementById('callout-tag');
-const calloutTitle = document.getElementById('callout-title');
-const calloutBullets = document.getElementById('callout-bullets');
-const demoOutEl = document.getElementById('gear-demo-output');
-const leaderLine = document.getElementById('hover-leader-line');
-const leaderDot = document.getElementById('hover-anchor-dot');
-
-activateBtn.addEventListener('click', () => {
-  state.activated = !state.activated;
-  if (!state.activated && state.flippedCoin) {
-    state.flippedCoin = false;
-    document.body.classList.remove('is-coin-flipped');
-    state.targetRotX = 0.08;
-  }
-  document.body.classList.toggle('is-activated', state.activated);
-  activateBtn.setAttribute('aria-expanded', String(state.activated));
-  state.targetFrame = state.activated ? 96 : 0;
-  frameSlider.value = String(state.targetFrame);
-});
-
-flipBtn.addEventListener('click', () => {
-  state.flippedCoin = !state.flippedCoin;
-  document.body.classList.toggle('is-coin-flipped', state.flippedCoin);
-  state.targetRotX = state.flippedCoin ? -Math.PI * 0.5 : 0.08;
-  state.targetRotY = 0;
-});
-
-frameSlider.addEventListener('input', (e) => {
-  state.targetFrame = Number(e.target.value);
-});
-
-// Deep Scroll-Zoom into Bottom Software Gears & Upper Skyscrapers (z: 2.9 to 10.2)
-window.addEventListener('wheel', (e) => {
-  if (e.target.closest('.auth-card, #deck-callout')) return;
-  state.targetZoomZ = Math.max(2.9, Math.min(10.2, state.targetZoomZ + e.deltaY * 0.0032));
-}, { passive: true });
-
-const raycaster = new THREE.Raycaster();
-const pointerNDC = new THREE.Vector2();
-
-function showSkuCallout(sku, clientX, clientY) {
-  state.inspectedSku = sku;
-  demoOutEl.textContent = '';
-  calloutTag.textContent = `GEAR #${sku.gearTelemetry?.gearSlot || 1} · HOT 24/7 (CALLS: ${sku.gearTelemetry?.callCounter || 1})`;
-  calloutTitle.textContent = sku.title;
-  calloutBullets.innerHTML = [
-    `SKU: ${sku.skuId} (${sku.priceFormattedUsd} / ${sku.priceFormattedCoin} PRV)`,
-    `Heartbeat: ${sku.gearTelemetry?.lastHeartbeatUtc || 'LIVE'}`,
-    `Input/Output: 6-Dec BigInt & Deterministic ESM (0ms Cold Load)`
-  ].map((b) => `<li>${b}</li>`).join('');
-  const cx = Math.min(window.innerWidth - 335, Math.max(16, clientX + 22));
-  const cy = Math.max(20, Math.min(window.innerHeight - 210, clientY - 35));
-  calloutEl.style.left = `${cx}px`;
-  calloutEl.style.top = `${cy}px`;
-  calloutEl.classList.add('visible');
-  leaderLine.setAttribute('points', `${clientX},${clientY} ${clientX + 14},${cy + 16} ${cx},${cy + 16}`);
-  leaderLine.setAttribute('opacity', '1');
-  leaderDot.setAttribute('cx', String(clientX));
-  leaderDot.setAttribute('cy', String(clientY));
-  leaderDot.setAttribute('opacity', '1');
-}
-
-document.getElementById('callout-demo-btn').addEventListener('click', async () => {
-  const sku = state.inspectedSku;
-  if (!sku) return;
-  if (String(sku.skuId).startsWith('ENGINE #M')) {
-    window.location.href = sku.skuId.includes('M1') ? '/engines/model1_architect_engine_os.html' : '/engines/model2_coder_vision_engine_os.html';
-    return;
-  }
-  demoOutEl.textContent = `Executing ${sku.skuId} live on Hot-Bus...`;
-  try {
-    const r = await fetch('/api/v72/hotbus/execute', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ skuId: sku.skuId, input: { value: 512 } })
+    // Position 10 Pop-Out Medallions & Golden Light Tethers along bottom arc
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const scx = vw * 0.5 + tiltX * vw * 0.05;
+    const scy = vh * 0.50 + tiltY * vh * 0.05;
+    const rx = Math.min(vw * 0.38, 490);
+    const ry = Math.min(vh * 0.34, 290);
+    let linesHtml = '';
+    medEls.forEach((el, idx) => {
+      const t = idx / (MEDALLIONS.length - 1);
+      const ang = Math.PI * (0.92 - t * 0.84);
+      const mx = scx - Math.cos(ang) * rx;
+      const my = scy + Math.sin(ang) * ry;
+      el.style.left = mx + 'px';
+      el.style.top = my + 'px';
+      if (stateOpen) {
+        const ax = scx - Math.cos(ang) * (rx * 0.42);
+        const ay = scy + Math.sin(ang) * (ry * 0.36);
+        linesHtml += '<line x1="' + ax.toFixed(1) + '" y1="' + ay.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y2="' + my.toFixed(1) + '" stroke="rgba(245,200,91,0.58)" stroke-width="1.4"/>';
+      }
     });
-    const j = await r.json();
-    state.dnaPulse = 1.0;
-    demoOutEl.textContent = `PASS in ${j.executionElapsedMs}ms · Calls: ${j.sku?.gearTelemetry?.callCounter} · SHA256: ${j.receiptSha256?.slice(0, 18)}...`;
-  } catch (_) {
-    demoOutEl.textContent = 'Hot-Bus ready — opening /softwares/ demo...';
+    svg.innerHTML = linesHtml;
+    requestAnimationFrame(render);
   }
-});
+  requestAnimationFrame(render);
 
-window.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('button, input, .auth-card, #deck-callout')) return;
-  state.dragging = true;
-  state.lastX = e.clientX;
-  state.lastY = e.clientY;
-});
+  window.openPassportModal = function(provider){
+    document.getElementById('passportModalTitle').textContent = 'Citizen Passport · ' + provider + ' Entrance';
+    document.getElementById('passportModal').classList.add('open');
+  };
+  window.closeModals = function(){
+    document.getElementById('passportModal').classList.remove('open');
+    document.getElementById('omniModal').classList.remove('open');
+  };
+  window.completePassportSignIn = function(dest){
+    const alias = (document.getElementById('citizenAliasInput').value || 'CITIZEN-PASSPORT').trim();
+    sessionStorage.setItem('provadia_citizen_passport', alias);
+    window.location.href = dest;
+  };
 
-window.addEventListener('pointermove', (e) => {
-  if (state.dragging) {
-    state.targetRotY += (e.clientX - state.lastX) * 0.0075;
-    state.targetRotX += (e.clientY - state.lastY) * 0.0075;
-    state.lastX = e.clientX;
-    state.lastY = e.clientY;
-    return;
+  const OMNI_INDEX = [
+    { title: 'All 173+ Photorealistic Worlds (4 Dimensions Atlas)', href: '/worlds/' },
+    { title: 'First 29 Canonical Walk-In Worlds (W01-W29 · 175 Rooms)', href: '/worlds/?tab=canonical29' },
+    { title: 'Muse V68 Central Nervous System & 154-Island DNA Helix', href: '/nervous-system/' },
+    { title: 'Flipped Bottom Alien-Spaceship Keel (10 Assemblies · 154 Shafts)', href: '/nervous-system/?keel=1' },
+    { title: 'Humane Zero-Cage Wildlife Zoos, Rainforest Biodomes & Parks', href: '/worlds/?tab=zoos_parks' },
+    { title: 'Shedd-Style Subsea Coral Glass-Tunnel Aquariums & Abyssia', href: '/worlds/?tab=aquariums' },
+    { title: 'CP-10 Walk-In 6-Lens Space Planetarium & Celestial Planets', href: '/worlds/?tab=planetariums' },
+    { title: 'Dimension IV Sky High-Rises, Level-180 Penthouses & Starport', href: '/worlds/?tab=highrises' },
+    { title: 'Software #334 — SUITE-OMNI-ROBOTICS-100 & Live MuJoCo 3D', href: '/softwares/suite_334.html' },
+    { title: 'Software #335 — SUITE-CENTAUR-BILLION-100 & Sub-4ms 1M OLAP', href: '/softwares/suite_335.html' },
+    { title: 'All 495 Living Softwares (240-Frame #050505 Showrooms)', href: '/softwares/' },
+    { title: '1,086-Video Free Vault & Custom Software Quote Studio', href: '/softwares/vault_1086_quote_studio.html' }
+  ];
+
+  function renderOmni(q){
+    const box = document.getElementById('omniResults');
+    const needle = (q || '').toLowerCase();
+    const hits = OMNI_INDEX.filter(x => x.title.toLowerCase().includes(needle));
+    box.innerHTML = hits.map(x => '<a class="crown-btn" style="display:block;border-radius:10px;padding:9px 12px" href="' + x.href + '">' + x.title + '</a>').join('');
   }
-  if (e.target.closest('#deck-callout')) return;
-  pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
-  pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
-  raycaster.setFromCamera(pointerNDC, camera);
-  const hits = raycaster.intersectObjects(pickableGearMeshes, false);
-  if (hits.length > 0 && hits[0].object.userData?.sku) {
-    showSkuCallout(hits[0].object.userData.sku, e.clientX, e.clientY);
-  } else if (!e.target.closest('#deck-callout')) {
-    calloutEl.classList.remove('visible');
-    leaderLine.setAttribute('opacity', '0');
-    leaderDot.setAttribute('opacity', '0');
-  }
-});
-window.addEventListener('pointerup', () => { state.dragging = false; });
-
-// Citizen Passport Modal
-const authModal = document.getElementById('auth-modal');
-function openPassportHandshake(provider) {
-  state.selectedProvider = provider;
-  document.getElementById('auth-modal-title').textContent = `${provider.label} · Citizen Passport Key`;
-  document.getElementById('auth-modal-desc').textContent = `Authenticate via ${provider.label} into PROVADIA v72.0.0-LIVE. Issues your anonymous Citizen Passport badge (0 personal names on public UI) and unlocks the Citizen Command Dashboard, all 489+ Always-Hot Softwares, and all 4 Connected 3D Dimensions (173 Worlds).`;
-  document.getElementById('auth-dynamic-fields').innerHTML = `<input class="auth-input" value="Citizen Passport · Verified (${provider.label})" readonly aria-label="Citizen Passport Badge" />`;
-  authModal.classList.add('open');
-}
-
-function completeSignIn(dest) {
-  const provider = state.selectedProvider || PROVIDERS[9];
-  state.dnaPulse = 1.0;
-  const sessionObj = { badge: 'Citizen Passport', provider: provider.id, publicPersonalNames: 0, credit: 'A PROVADIA Production.' };
-  try { localStorage.setItem('provadia_citizen_passport_v72', JSON.stringify(sessionObj)); } catch (_) {}
-  window.dispatchEvent(new CustomEvent('CITIZEN_SIGN_IN_PULSE', { detail: sessionObj }));
-  authModal.classList.remove('open');
-  window.location.href = dest;
-}
-document.getElementById('auth-cancel-btn').onclick = () => authModal.classList.remove('open');
-document.getElementById('auth-confirm-btn').onclick = () => completeSignIn('/dashboard/');
-document.getElementById('auth-worlds-btn').onclick = () => completeSignIn('/worlds/');
-document.getElementById('auth-softwares-btn').onclick = () => completeSignIn('/softwares/');
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  layoutMedallionArc();
-});
-
-let tick = 0;
-function animate() {
-  requestAnimationFrame(animate);
-  tick += 0.016;
-  state.frame += (state.targetFrame - state.frame) * 0.09;
-  const f = Math.round(state.frame);
-  const sep = Math.sin(Math.min(state.frame / 120, 1) * Math.PI * 0.5);
-
-  upperShellGroup.position.y = sep * 0.28;
-  lowerKeelGroup.position.y = -sep * 0.28;
-
-  // Spin 489+ Always-Hot Software Gears & Twin Neural Cores
-  animatedGears.forEach((g) => { g.mesh.rotation.z += g.speed * (1 + state.dnaPulse * 2.5); });
-  model1Core.outerNet.rotation.y += 0.014;
-  model2Core.outerNet.rotation.y -= 0.014;
-  dnaSpine.rotation.y += 0.01 + state.dnaPulse * 0.07;
-  state.dnaPulse *= 0.94;
-
-  // Animate 3 flying sky-car rings & curved 420 km/h viaduct bullet trains
-  skyCarRings.forEach((r) => { r.grp.rotation.y += r.speed; });
-  const aL = -Math.PI * 0.72 + Math.sin(tick * 1.1) * 0.45;
-  const aR = -Math.PI * 0.28 - Math.sin(tick * 1.1) * 0.45;
-  bulletTrainL.position.set(Math.cos(aL) * 1.06, 0.46, Math.sin(aL) * 1.06);
-  bulletTrainL.rotation.set(Math.PI / 2, 0, aL + Math.PI / 2);
-  bulletTrainR.position.set(Math.cos(aR) * 1.06, 0.46, Math.sin(aR) * 1.06);
-  bulletTrainR.rotation.set(Math.PI / 2, 0, aR + Math.PI / 2);
-
-  if (!state.dragging && !state.flippedCoin) {
-    state.targetRotY += 0.0012;
-  }
-  state.rotX += (state.targetRotX - state.rotX) * 0.085;
-  state.rotY += (state.targetRotY - state.rotY) * 0.085;
-  state.camZoomZ += (state.targetZoomZ - state.camZoomZ) * 0.09;
-  camera.position.z = state.camZoomZ;
-
-  const targetScale = state.activated ? 0.86 : 1.0;
-  const targetY = state.activated ? 0.36 : 0.04;
-  globeRoot.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.08);
-  globeRoot.position.y += (targetY - globeRoot.position.y) * 0.08;
-  globeRoot.rotation.set(state.rotX, state.rotY, 0);
-
-  const st = STAGES.find(([a, b]) => f >= a && f <= b) || STAGES[0];
-  if (state.activated) {
-    stageReadout.textContent = `${st[2]} · FRAME ${String(f).padStart(3, '0')} / 240 (30 FPS) · ZOOM ${(6.55 / state.camZoomZ).toFixed(2)}x`;
-  }
-  renderer.render(scene, camera);
-}
-animate();
+  document.getElementById('omniBtn').addEventListener('click', () => {
+    document.getElementById('omniModal').classList.add('open');
+    renderOmni('');
+    document.getElementById('omniInput').focus();
+  });
+  document.getElementById('omniInput').addEventListener('input', (e) => renderOmni(e.target.value));
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      document.getElementById('omniModal').classList.toggle('open');
+      renderOmni('');
+    } else if (e.key === 'Escape') closeModals();
+  });
+  document.getElementById('bellBtn').addEventListener('click', () => {
+    window.location.href = '/worlds/?tab=highrises';
+  });
+})();
 </script>
 </body>
 </html>

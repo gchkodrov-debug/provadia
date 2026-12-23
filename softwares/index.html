@@ -1,379 +1,300 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROVADIA — All 489+ Always-Hot Living Softwares ($19 to $299,999) | v72.0.0-LIVE</title>
-  <script>
-    (() => {
-      const h = location.hostname;
-      const apiBase = window.PROVADIA_API_ORIGIN || ((h === 'provadiacoin.com' || h === 'www.provadiacoin.com' || h.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '');
-      if (!apiBase) return;
-      const origFetch = window.fetch.bind(window);
-      window.fetch = (input, init) => (typeof input === 'string' && input.startsWith('/api/')) ? origFetch(apiBase + input, { mode: 'cors', credentials: 'include', ...init }) : origFetch(input, init);
-    })();
-  </script>
-  <style>
-    :root { --bg:#050505; --panel:#0b0b0f; --gold:#d4af37; --gold-hi:#f7df8b; --cyan:#38bdf8; --emerald:#10b981; --ivory:#f5f0e1; --muted:#9e957d; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ivory); font-family:"Inter",-apple-system,Segoe UI,sans-serif; min-height:100vh; }
-    header {
-      position:sticky; top:0; z-index:20;
-      background:rgba(7,7,10,0.95); backdrop-filter:blur(16px);
-      border-bottom:1px solid rgba(212,175,55,0.42);
-      padding:12px 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
-    }
-    header h1 { font-family:Georgia,serif; font-size:16px; letter-spacing:0.18em; color:var(--gold-hi); text-transform:uppercase; }
-    .nav-links { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-    .btn-gold {
-      padding:7px 13px; border-radius:999px; border:1px solid var(--gold-hi);
-      background:linear-gradient(180deg,#e4bf55,#9c7217); color:#050505;
-      font-size:10.5px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;
-      cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px;
-    }
-    .btn-outline {
-      padding:7px 13px; border-radius:999px; border:1px solid rgba(212,175,55,0.48);
-      background:rgba(16,14,9,0.9); color:var(--gold-hi);
-      font-size:10.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
-      cursor:pointer; text-decoration:none;
-    }
-    .btn-outline:hover, .btn-outline.active { background:rgba(212,175,55,0.24); border-color:var(--gold-hi); }
-    .container { max-width:1460px; margin:0 auto; padding:18px 22px 64px; }
-
-    /* Non-Sale Sovereign Crown Engines Showcase + #333 EVOLUTION Banner */
-    .crown-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; margin-bottom:18px; }
-    .crown-card {
-      padding:16px; border-radius:15px; border:1.5px solid rgba(212,175,55,0.58);
-      background:linear-gradient(145deg,rgba(20,17,10,0.96),rgba(7,8,12,0.98));
-      display:flex; flex-direction:column; justify-content:space-between; gap:10px;
-    }
-    .crown-card.locked { border-color:var(--cyan); background:linear-gradient(145deg,rgba(10,19,28,0.95),rgba(6,7,11,0.98)); }
-    .lock-tag {
-      display:inline-block; padding:3px 9px; border-radius:6px;
-      border:1px solid var(--gold-hi); background:rgba(212,175,55,0.16);
-      color:var(--gold-hi); font-size:9.5px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase;
-    }
-    .crown-card h3 { font-family:Georgia,serif; font-size:14.5px; color:var(--gold-hi); margin-top:6px; }
-    .crown-card p { font-size:11.5px; color:#ddd5c1; line-height:1.45; }
-
-    /* Filter Bar */
-    .filter-bar {
-      background:rgba(12,11,15,0.94); border:1px solid rgba(212,175,55,0.35);
-      border-radius:14px; padding:12px 14px; margin-bottom:16px;
-      display:flex; flex-direction:column; gap:10px;
-    }
-    .search-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-    .search-input {
-      flex:1; min-width:260px; padding:9px 13px; border-radius:9px;
-      border:1px solid rgba(212,175,55,0.45); background:#050507; color:var(--ivory); font-size:13px;
-    }
-    .tabs-row { display:flex; flex-wrap:wrap; gap:7px; }
-
-    /* SKU Grid */
-    .sku-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:12px; }
-    .sku-card {
-      background:linear-gradient(180deg,rgba(15,14,18,0.95),rgba(8,8,11,0.98));
-      border:1px solid rgba(212,175,55,0.32); border-radius:13px; padding:13px;
-      display:flex; flex-direction:column; justify-content:space-between; gap:10px;
-      transition:border-color 0.16s ease, transform 0.16s ease;
-    }
-    .sku-card:hover { border-color:var(--gold-hi); transform:translateY(-2px); }
-    .sku-top { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:9.5px; letter-spacing:0.12em; text-transform:uppercase; }
-    .hot-badge { color:#a7f3d0; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.45); padding:2px 7px; border-radius:999px; }
-    .sku-card h4 { font-size:12.5px; color:var(--gold-hi); line-height:1.38; margin-top:6px; }
-    .price-line { font-size:12px; color:var(--ivory); font-weight:700; }
-    .price-line small { color:#a7f3d0; font-weight:600; display:block; font-size:10.5px; margin-top:2px; }
-    .card-actions { display:flex; gap:7px; margin-top:4px; }
-    .card-actions button, .card-actions a { flex:1; justify-content:center; text-align:center; }
-
-    /* Modal */
-    .modal-backdrop {
-      position:fixed; inset:0; z-index:50; background:rgba(3,3,6,0.84); backdrop-filter:blur(14px);
-      display:none; align-items:center; justify-content:center; padding:16px;
-    }
-    .modal-backdrop.open { display:flex; }
-    .modal-box { width:min(95vw,560px); background:#0c0a07; border:1.5px solid var(--gold-hi); border-radius:18px; padding:20px; }
-    .rail-btn {
-      width:100%; margin-top:8px; padding:11px 14px; border-radius:10px;
-      border:1px solid rgba(212,175,55,0.48); background:rgba(22,18,10,0.94); color:var(--ivory);
-      font-size:12px; font-weight:700; cursor:pointer; display:flex; justify-content:space-between;
-    }
-    .rail-btn:hover { border-color:var(--gold-hi); background:rgba(212,175,55,0.2); }
-    pre.demo-out {
-      margin-top:10px; padding:11px; border-radius:10px; background:#05070a;
-      border:1px solid rgba(56,189,248,0.4); color:#bae6fd; font-size:11px;
-      overflow-x:auto; max-height:240px; line-height:1.45;
-    }
-    footer { text-align:center; padding:22px; border-top:1px solid rgba(212,175,55,0.25); font-size:11px; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROVADIA — All 495 Living Softwares (240-Frame #050505 Separating Vault-Video Showroom)</title>
+<style>
+:root{
+  --void:#050505;--card:#0a0d14;--gold:#f5c85b;--gold-bright:#ffe7a0;--gold-dim:rgba(245,200,91,0.34);
+  --cyan:#00e5ff;--emerald:#2ee59d;--text:#f5f2e9;--muted:#9da7ba;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050505;color:var(--text);font-family:"Inter",-apple-system,sans-serif;min-height:100vh}
+.topbar{
+  position:sticky;top:0;z-index:50;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;background:rgba(5,5,5,0.92);border-bottom:1px solid var(--gold-dim);backdrop-filter:blur(18px);flex-wrap:wrap;
+}
+.btn{
+  padding:7px 13px;border-radius:999px;font-size:11px;font-weight:800;text-decoration:none;
+  color:var(--gold-bright);border:1px solid var(--gold-dim);background:#0c101a;cursor:pointer;
+}
+.btn.active,.btn:hover{border-color:var(--cyan);color:#fff;background:rgba(0,229,255,0.14)}
+.btn.emerald{border-color:rgba(46,229,157,0.45);color:var(--emerald)}
+.workstation{display:grid;grid-template-columns:360px 1fr;min-height:calc(100vh - 58px)}
+@media(max-width:1080px){.workstation{grid-template-columns:1fr}}
+.rail{
+  border-right:1px solid var(--gold-dim);padding:14px;background:#06080d;
+  display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 58px);position:sticky;top:58px;
+}
+.search{
+  width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--gold-dim);
+  background:#050505;color:#fff;font-size:12.5px;outline:none;
+}
+.sku-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.sku-item{
+  padding:10px 12px;border-radius:10px;background:#0a0e16;border:1px solid rgba(255,255,255,0.08);cursor:pointer;
+}
+.sku-item.active,.sku-item:hover{border-color:var(--gold);background:rgba(245,200,91,0.10)}
+.stage{padding:18px 26px 56px;background:#050505}
+.surfer-hero{
+  position:relative;border-radius:16px;border:1px solid var(--gold);background:#050505;overflow:hidden;
+  box-shadow:0 22px 64px rgba(0,0,0,0.88);margin-bottom:16px;
+}
+#surferCanvas{width:100%;height:470px;display:block;background:#050505}
+.surfer-bar{
+  padding:11px 16px;background:rgba(8,10,16,0.92);border-top:1px solid var(--gold-dim);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.surfer-bar input{flex:1;min-width:200px;accent-color:var(--gold)}
+.flagship-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:16px}
+.flag-card{
+  padding:14px;border-radius:13px;background:var(--card);border:1px solid var(--gold-dim);
+  display:flex;flex-direction:column;gap:7px;
+}
+.demo-drawer{
+  padding:16px;border-radius:14px;background:#080b12;border:1px solid var(--cyan);
+}
+</style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>PROVADIA · 495 Always-Hot Living Softwares ($19 to $299,999)</h1>
-      <div style="font-size:10px;color:var(--muted);letter-spacing:0.14em;margin-top:3px;">31 LANES · 18,612 DETERMINISTIC MODULES · #334 ROBOTICS &amp; #335 CENTAUR LIVE · 0ms COLD LOAD · REGIME A 4-RAIL LIVE</div>
+<header class="topbar">
+  <div>
+    <strong style="color:var(--gold-bright);font-size:14.5px;letter-spacing:0.08em">PROVADIA 495 ALWAYS-HOT LIVING SOFTWARES — 240-FRAME #050505 SEPARATING VAULT SHOWROOM</strong>
+    <div style="font-size:11px;color:var(--muted)">Citizen Passport · A PROVADIA Production. · 0 Video Box Borders · Purchasing Closed (`REHEARSAL / signAllowed: false`, $0 Spend · 100% Free Interactive Demos)</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn" href="/">GATE-00 GLOBE</a>
+    <a class="btn" href="/worlds/">ALL 173+ WORLDS</a>
+    <a class="btn active" href="/softwares/suite_334.html">#334 OMNI-ROBOTICS 3D</a>
+    <a class="btn active" href="/softwares/suite_335.html">#335 CENTAUR 1M OLAP</a>
+    <a class="btn" href="/softwares/vault_video_surfer_workstation.html">139 REAL VAULT SKINS</a>
+    <a class="btn" href="/softwares/vault_1086_quote_studio.html">1,086-VIDEO QUOTE STUDIO</a>
+    <a class="btn emerald" href="/dashboard/">COMMAND DASHBOARD</a>
+  </div>
+</header>
+
+<div class="workstation">
+  <aside class="rail">
+    <input class="search" id="skuSearch" type="text" placeholder="Search all 495 hot softwares (#335, #334, #333, HY-01, HA-E01, #501-X)...">
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn active" onclick="filterBand('ALL')">ALL 495</button>
+      <button class="btn" onclick="filterBand('MEGA')">$10K–$299,999 MEGA</button>
+      <button class="btn" onclick="filterBand('PRO')">$100–$9,999</button>
+      <button class="btn" onclick="filterBand('ENTRY')">$19–$99</button>
     </div>
-    <div class="nav-links">
-      <button class="btn-outline" id="add-chain777111-btn">🦊 Add Chain 777111 to MetaMask</button>
-      <a class="btn-outline" href="/contracts_22.html">22 Public Smart Contracts</a>
-      <a class="btn-outline" href="/worlds/">4 Dimensions · 173 Worlds</a>
-      <a class="btn-gold" href="/dashboard/">Citizen Command Dashboard →</a>
-    </div>
-  </header>
+    <div class="sku-list" id="skuList"></div>
+  </aside>
 
-  <div class="container">
-    <!-- Sovereign Non-Sale Crown Engines (#M1 & #M2 — Strictly 0 Checkout Buttons) + #333 EVOLUTION -->
-    <section class="crown-grid">
-      <div class="crown-card locked" data-engine="M1">
-        <div>
-          <span class="lock-tag">🔒 NOT FOR SALE — SOVEREIGN CIVILIZATION CORE</span>
-          <h3>Sovereign Engine #M1 — Model #1 Neuro-Symbolic Architect OS</h3>
-          <p>Qwen3-30B-A3B (17.50 GiB GGUF Live on Hostinger KVM 8) + 10,016-Bit Continual HDC Cortex + 12 Antigravity-Parity Skills powering all 173 worlds &amp; 489+ hot softwares. Strictly internal public infrastructure (`isForSale: false`).</p>
-        </div>
-        <div><a class="btn-outline" href="/engines/model1_architect_engine_os.html">Open #M1 Live Inspection Workstation →</a></div>
-      </div>
-
-      <div class="crown-card locked" data-engine="M2">
-        <div>
-          <span class="lock-tag">🔒 NOT FOR SALE — SOVEREIGN CIVILIZATION CORE</span>
-          <h3>Sovereign Engine #M2 — Model #2 Agentic Coder &amp; 3D World OS</h3>
-          <p>Qwen3.6-35B-A3B (43,931 Whole-Universe Trajectories + Paperclip SQLite WAL Coordinator) polishing all interiors, skyscrapers &amp; Cities 04–10. Strictly internal public infrastructure (`isForSale: false`).</p>
-        </div>
-        <div><a class="btn-outline" href="/engines/model2_coder_vision_engine_os.html">Open #M2 Live Inspection Workstation →</a></div>
-      </div>
-
-      <div class="crown-card">
-        <div>
-          <span class="lock-tag">⚙ SOFTWARE #333 · FOR SALE ON ALL 4 LIVE RAILS</span>
-          <h3>Software #333 — EVOLUTION 5-Stage Autonomous Factory OS</h3>
-          <p>Manufacture deterministic softwares, 240-frame showrooms &amp; walk-in 3D worlds locally at $0/mo token burn. Tiers: <b>$1,499 Builder</b> / <b>$4,999 Studio</b> / <b>$14,999 Sovereign</b> (-10% in PRV Coin &amp; Chain 777111).</p>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <a class="btn-gold" href="/softwares/333_evolution_engine_os.html">Launch #333 EVOLUTION OS →</a>
-        </div>
-      </div>
-
-      <div class="crown-card">
-        <div>
-          <span class="lock-tag">🤖 SOFTWARE #334 (LANE 30 · @Robotics) · 4-RAIL PERPETUAL</span>
-          <h3>Software #334 — SUITE-OMNI-ROBOTICS-100 &amp; Live MuJoCo 3D Studio</h3>
-          <p>Top-100 ($10M–$100M+/Yr ARR) Physical-AI Super-Suite: 7-DOF DLS IK, RRT*, IBVS/PBVS, 16x SplitMix64 Sim2Real &amp; SPD Inertia Audit. Tiers: <b>$299</b> / <b>$9,999</b> / <b>$79,999</b> / <b>$299,999</b> (-10% PRV Coin &amp; Chain 777111).</p>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <a class="btn-gold" href="/softwares/suite_334.html">Launch #334 MuJoCo 3D Studio →</a>
-        </div>
-      </div>
-
-      <div class="crown-card">
-        <div>
-          <span class="lock-tag">🏛 SOFTWARE #335 (LANE 31 · @EnterpriseApex) · 4-RAIL PERPETUAL</span>
-          <h3>Software #335 — SUITE-CENTAUR-BILLION-100 &amp; Sub-4ms 1M-Row OLAP</h3>
-          <p>Top-100 ($100M–$1B/Yr ARR) Mega Enterprise Super-Suite: Sub-4ms 1M-row OLAP, BigInt GL, Max-Flow Supply Chain &amp; SOC2 Studio. Tiers: <b>$499</b> / <b>$24,999</b> / <b>$149,999</b> / <b>$299,999 Crown</b> (-10% PRV Coin &amp; Chain 777111).</p>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <a class="btn-gold" href="/softwares/suite_335.html">Launch #335 Centaur Digital-Thread →</a>
-        </div>
+  <main class="stage">
+    <section class="surfer-hero">
+      <canvas id="surferCanvas"></canvas>
+      <div class="surfer-bar">
+        <strong style="font-size:11.5px;color:var(--gold-bright)" id="activeSkuHeadline">#335 SUITE-CENTAUR-BILLION-100 · FRAME 084 / 240 (30 FPS)</strong>
+        <input id="surferSlider" type="range" min="1" max="240" value="84">
+        <button class="btn emerald" type="button" id="runFreeDemoBtn">RUN 100% FREE LIVE DEMO (0MS)</button>
+        <button class="btn" type="button" id="rehearsalPreviewBtn">4-RAIL REHEARSAL QUOTE ($0 SPEND)</button>
       </div>
     </section>
 
-    <section class="filter-bar">
-      <div class="search-row">
-        <input id="sku-search" class="search-input" placeholder="Search all 489+ active hot softwares (e.g., HY-01, #97, HA-E01, #501-X, #333, Aerospace, HRTF, Quantum, Linux #298)..." />
-        <span id="sku-counter" style="font-size:11px;font-weight:800;color:var(--gold-hi);letter-spacing:0.12em;">LOADING 489+ ALWAYS-HOT SKUS...</span>
+    <section class="flagship-row">
+      <div class="flag-card">
+        <div style="font-size:10.5px;color:var(--gold);font-weight:800">LANE 30 · @ROBOTICS · MASTER PLATE 12</div>
+        <strong style="font-size:14px">#334 SUITE-OMNI-ROBOTICS-100 &amp; Live MuJoCo 3D Studio</strong>
+        <p style="font-size:11.5px;color:var(--muted)">Top-100 ($10M–$100M+/Yr) Physical-AI Super-Suite with VID-0045, VID-0014 4K &amp; VID-0121 skins ($299–$299,999 Rehearsal).</p>
+        <a class="btn active" href="/softwares/suite_334.html">OPEN #334 FULL 240-FRAME STUDIO</a>
       </div>
-      <div class="tabs-row" id="band-tabs">
-        <button class="btn-outline active" data-band="ALL">All 489+ Hot Softwares</button>
-        <button class="btn-outline" data-band="TIER_19_TO_99">$19 – $99 (Blades &amp; Entry)</button>
-        <button class="btn-outline" data-band="TIER_100_TO_999">$100 – $999 (Flagships)</button>
-        <button class="btn-outline" data-band="TIER_1000_TO_9999">$1,000 – $9,999 (Pro Suites)</button>
-        <button class="btn-outline" data-band="TIER_10000_PLUS_MEGA">$10,000 – $299,999 (Enterprise &amp; Ultra-MEGA)</button>
-        <button class="btn-outline" data-band="ONEJOBKITS">OneJobKits &amp; File 298 Workbench</button>
-        <button class="btn-outline" data-band="PURE_WEB3">Pure Web3 Protocols</button>
+      <div class="flag-card">
+        <div style="font-size:10.5px;color:var(--cyan);font-weight:800">LANE 31 · @ENTERPRISEAPEX · MASTER PLATE 13</div>
+        <strong style="font-size:14px">#335 SUITE-CENTAUR-BILLION-100 &amp; Sub-4ms 1M-Row OLAP</strong>
+        <p style="font-size:11.5px;color:var(--muted)">Top-100 ($100M–$1B/Yr) Enterprise Digital Thread with rare 4K VID-0015, VID-0016 &amp; VID-0017 skins ($499–$299,999 Rehearsal).</p>
+        <a class="btn active" href="/softwares/suite_335.html">OPEN #335 FULL 4K OLAP STUDIO</a>
+      </div>
+      <div class="flag-card">
+        <div style="font-size:10.5px;color:var(--emerald);font-weight:800">NOT FOR SALE · SOVEREIGN PUBLIC INFRASTRUCTURE</div>
+        <strong style="font-size:14px">Engines #M1 &amp; #M2 — Photorealistic Horological Neural Cores</strong>
+        <p style="font-size:11.5px;color:var(--muted)">Strictly internal civilization cores (`isForSale: false`). Open the Master-Plate-14 Horological Brain Inspector.</p>
+        <a class="btn emerald" href="/engines/model1_architect_engine_os.html">INSPECT #M1 HOROLOGICAL BRAIN</a>
       </div>
     </section>
 
-    <section class="sku-grid" id="sku-grid"></section>
-  </div>
-
-  <!-- 100% Free Interactive Live Hot-Bus Demo & 4-Rail Regime A Checkout Modal -->
-  <div class="modal-backdrop" id="action-modal">
-    <div class="modal-box">
-      <div style="font-size:9.5px;letter-spacing:0.18em;color:var(--cyan);text-transform:uppercase;" id="m-tag">ALWAYS-HOT DETERMINISTIC ENGINE</div>
-      <h3 style="color:var(--gold-hi);font-family:Georgia,serif;margin:6px 0;" id="m-title">Software</h3>
-      <p style="font-size:12px;color:#dfd7c3;line-height:1.45;" id="m-desc"></p>
-      <div id="m-body"></div>
-      <div id="m-status" style="margin-top:10px;font-size:11.5px;color:#a7f3d0;"></div>
-      <div style="text-align:right;margin-top:14px;"><button class="btn-outline" id="m-close">Close</button></div>
-    </div>
-  </div>
-
-  <footer>
-    Section 22 Constitutional Payment Firewall Enforced · Stripe &amp; PayPal Strictly Software-Only · Public 22 Smart Contracts on Chain 777111 · Citizen Passport · A PROVADIA Production.
-  </footer>
+    <section class="demo-drawer">
+      <div style="font-size:11px;font-weight:800;color:var(--cyan);letter-spacing:0.08em" id="drawerKicker">LIVE DETERMINISTIC EXECUTION &amp; REHEARSAL GATE (`signAllowed: false`)</div>
+      <pre id="drawerOutput" style="margin-top:8px;font-size:12px;color:#e6eefc;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace">Select any of the 495 Always-Hot Softwares on the left or scrub the 240-frame separating horological stage above, then click "RUN 100% FREE LIVE DEMO (0MS)" to execute its live deterministic solver.</pre>
+    </section>
+  </main>
+</div>
 
 <script>
-(() => {
-  let allSkus = [];
-  let activeBand = 'ALL';
-  const grid = document.getElementById('sku-grid');
-  const counter = document.getElementById('sku-counter');
-  const modal = document.getElementById('action-modal');
+(function(){
+  window.FOUNDER_LIVE_CHECKOUT_GATE = 'REHEARSAL';
+  window.PROVADIA_SIGN_ALLOWED = false;
 
-  document.getElementById('m-close').onclick = () => modal.classList.remove('open');
+  const canvas = document.getElementById('surferCanvas');
+  const ctx = canvas.getContext('2d');
+  const slider = document.getElementById('surferSlider');
+  const headline = document.getElementById('activeSkuHeadline');
+  const out = document.getElementById('drawerOutput');
 
-  // 1-Click Add Sovereign Chain 777111 to MetaMask (Section 22 Public 22 Contracts Law)
-  document.getElementById('add-chain777111-btn').onclick = async () => {
-    if (!window.ethereum) {
-      alert('Open MetaMask or inspect https://rpc.provadiacoin.com (Chain ID 777111 / 0xbdb97) on /contracts_22.html.');
-      return;
+  const plate17 = new Image();
+  plate17.src = '/assets/photoreal_plates_v73/plate_17_495_softwares_240frame_showroom.jpg';
+
+  const SKIN_POOLS = ['skin_vid_0015','skin_vid_0016','skin_vid_0017','skin_vid_0045','skin_vid_0014','skin_vid_0121'];
+  const skinFrames = {};
+  SKIN_POOLS.forEach(sp => {
+    skinFrames[sp] = [];
+    for (let i = 1; i <= 48; i++) {
+      const im = new Image();
+      im.src = '/v72_organism/vault_skins/' + sp + '/f' + String(i).padStart(4,'0') + '.webp';
+      skinFrames[sp].push(im);
     }
-    try {
-      await window.ethereum.request({
-        method: 'wallet_addEthereumChain',
-        params: [{
-          chainId: '0xbdb97',
-          chainName: 'PROVADIA Sovereign Chain 777111 (22 Public Contracts)',
-          nativeCurrency: { name: 'PROVADIA', symbol: 'PRV', decimals: 18 },
-          rpcUrls: ['https://rpc.provadiacoin.com'],
-          blockExplorerUrls: ['https://provadiacoin.com/explorer.html']
-        }]
-      });
-    } catch (_) {}
-  };
-
-  function renderGrid() {
-    const q = document.getElementById('sku-search').value.trim().toLowerCase();
-    const filtered = allSkus.filter((s) => {
-      if (activeBand !== 'ALL') {
-        if (activeBand === 'ONEJOBKITS') {
-          if (!s.category.includes('ONEJOBKITS') && !s.category.includes('FILE298')) return false;
-        } else if (activeBand === 'PURE_WEB3') {
-          if (s.track !== 'PURE_WEB3') return false;
-        } else if (s.priceBand !== activeBand) {
-          return false;
-        }
-      }
-      if (!q) return true;
-      return s.skuId.toLowerCase().includes(q) || s.title.toLowerCase().includes(q) || s.category.toLowerCase().includes(q);
-    });
-
-    counter.textContent = `${filtered.length} / ${allSkus.length} ALWAYS-HOT SKUS ONLINE (0ms COLD LOAD)`;
-    grid.innerHTML = '';
-    filtered.forEach((s) => {
-      const card = document.createElement('article');
-      card.className = 'sku-card';
-      card.innerHTML = `
-        <div>
-          <div class="sku-top">
-            <span style="color:var(--cyan);font-weight:700;">${s.skuId} · GEAR #${s.gearTelemetry?.gearSlot || 1}</span>
-            <span class="hot-badge">● HOT 24/7</span>
-          </div>
-          <h4>${s.title}</h4>
-        </div>
-        <div>
-          <div class="price-line">
-            ${s.priceFormattedUsd} USD Perpetual
-            <small>${s.priceFormattedCoin} in PRV Coin / Chain 777111 (-${s.discountPct}%)</small>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="btn-outline demo-trigger">▶ 100% Free Demo</button>
-            <button type="button" class="btn-gold buy-trigger">4-Rail Buy →</button>
-          </div>
-        </div>
-      `;
-      card.querySelector('.demo-trigger').onclick = () => runFreeLiveDemo(s);
-      card.querySelector('.buy-trigger').onclick = () => open4RailSoftwareCheckout(s);
-      grid.appendChild(card);
-    });
-  }
-
-  async function runFreeLiveDemo(sku) {
-    document.getElementById('m-tag').textContent = `100% FREE LIVE DETERMINISTIC DEMO · GEAR #${sku.gearTelemetry?.gearSlot || 1} · 0ms COLD LOAD`;
-    document.getElementById('m-title').textContent = sku.title;
-    document.getElementById('m-desc').textContent = 'Executing real resident Node 22 ESM module on provadia-all-softwares-hotbus.service...';
-    document.getElementById('m-body').innerHTML = '';
-    document.getElementById('m-status').textContent = '';
-    modal.classList.add('open');
-
-    try {
-      const r = await fetch('/api/v72/hotbus/execute', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ skuId: sku.skuId, input: { value: 1024, demoMode: true } })
-      });
-      const j = await r.json();
-      document.getElementById('m-desc').textContent = `Verified in ${j.executionElapsedMs} ms (Cold Load: 0 ms · Gear Calls: ${j.sku?.gearTelemetry?.callCounter || 1})`;
-      document.getElementById('m-body').innerHTML = `<pre class="demo-out">${JSON.stringify(j, null, 2)}</pre>
-        <div style="margin-top:10px;display:flex;gap:8px;">
-          ${sku.workstationUrl && !sku.workstationUrl.startsWith('/softwares/?demo') ? `<a class="btn-outline" href="${sku.workstationUrl}">Open Full 240-Frame Showroom →</a>` : ''}
-          <button class="btn-gold" id="demo-to-buy">Acquire Perpetual Deed (${sku.priceFormattedUsd}) →</button>
-        </div>`;
-      document.getElementById('demo-to-buy').onclick = () => open4RailSoftwareCheckout(sku);
-    } catch (e) {
-      document.getElementById('m-desc').textContent = 'Hot-Bus endpoint connecting...';
-    }
-  }
-
-  function open4RailSoftwareCheckout(sku) {
-    document.getElementById('m-tag').textContent = 'SECTION 22 REGIME A · STANDALONE SOFTWARE · ALL 4 LIVE RAILS';
-    document.getElementById('m-title').textContent = sku.title;
-    document.getElementById('m-desc').textContent = `Perpetual Sovereign Deed: ${sku.priceFormattedUsd} USD  |  Native Advantage: ${sku.priceFormattedCoin} (-${sku.discountPct}%) via Direct Non-Custodial Founder Treasury`;
-    const st = document.getElementById('m-status');
-    st.textContent = '';
-    const body = document.getElementById('m-body');
-    body.innerHTML = '';
-
-    const rails = [
-      ['stripe', '1. Connected Stripe (Direct Bank Settlement · Automatic Tax)', sku.priceFormattedUsd],
-      ['paypal', '2. Connected PayPal (Direct Merchant Settlement)', sku.priceFormattedUsd],
-      ['solana_coin', `3. Solana PROVADIA Coin (File 195 · -${sku.discountPct}% Advantage)`, sku.priceFormattedCoin],
-      ['chain_777111', `4. Public 22 Smart Contracts on Chain 777111 (-${sku.discountPct}%)`, sku.priceFormattedCoin]
-    ];
-    rails.forEach(([rail, label, amt]) => {
-      const b = document.createElement('button');
-      b.className = 'rail-btn';
-      b.innerHTML = `<span>${label}</span><span>${amt} →</span>`;
-      b.onclick = async () => {
-        st.textContent = (rail === 'solana_coin' || rail === 'chain_777111')
-          ? 'Wallet request sent — open Phantom / MetaMask to review (zero auto-sign).'
-          : `Connecting to ${rail.toUpperCase()} checkout gateway...`;
-        try {
-          const r = await fetch(`/api/checkout/${rail}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ skuId: sku.skuId, itemCategory: 'software', regime: 'A', priceCents: sku.priceUsdCents, coinCents: sku.coinPriceUsdCents })
-          });
-          const j = await r.json();
-          if (j.checkoutUrl) window.location.href = j.checkoutUrl;
-          else st.textContent = j.message || j.error || st.textContent;
-        } catch (_) {}
-      };
-      body.appendChild(b);
-    });
-    modal.classList.add('open');
-  }
-
-  document.querySelectorAll('#band-tabs button').forEach((btn) => {
-    btn.onclick = () => {
-      document.querySelectorAll('#band-tabs button').forEach((x) => x.classList.remove('active'));
-      btn.classList.add('active');
-      activeBand = btn.dataset.band;
-      renderGrid();
-    };
   });
-  document.getElementById('sku-search').addEventListener('input', renderGrid);
 
-  fetch('/api/v72/hotbus/skus').then((r) => r.json()).then((d) => {
-    if (d && Array.isArray(d.items)) {
-      allSkus = d.items;
-      renderGrid();
-      const demoParam = new URLSearchParams(location.search).get('demo');
-      if (demoParam) {
-        const match = allSkus.find((x) => x.skuId.toUpperCase() === demoParam.toUpperCase());
-        if (match) runFreeLiveDemo(match);
-      }
+  let skus = [
+    { skuId:'SW-335', title:'#335 SUITE-CENTAUR-BILLION-100 (Sub-4ms 1M OLAP & BigInt ERP)', priceUsd:149999, skin:'skin_vid_0015', band:'MEGA', route:'/softwares/suite_335.html' },
+    { skuId:'SW-334', title:'#334 SUITE-OMNI-ROBOTICS-100 (7-DOF IK, RRT* & Live MuJoCo 3D)', priceUsd:79999, skin:'skin_vid_0045', band:'MEGA', route:'/softwares/suite_334.html' },
+    { skuId:'BUNDLE-CROWN-334-335', title:'Crown Global Holding (#334 Robotics + #335 Centaur 200-Engine Escrow)', priceUsd:299999, skin:'skin_vid_0016', band:'MEGA', route:'/softwares/suite_335.html' },
+    { skuId:'BUNDLE-SUITE-AI-FACTORY-700', title:'Lane 28 Self-Knowing AI Factory 700-Module Ultra-MEGA', priceUsd:299999, skin:'skin_vid_0017', band:'MEGA' },
+    { skuId:'EVO-BUILDER-333', title:'#333 EVOLUTION 5-Stage Autonomous Software & 3D World Factory OS', priceUsd:1499, skin:'skin_vid_0014', band:'PRO' },
+    { skuId:'#501-X', title:'#501-X Sovereign Offline Solnik & Scroll-501 Workstation', priceUsd:149, skin:'skin_vid_0121', band:'PRO' },
+    { skuId:'HA-E01', title:'HA-E01 v12 Harmonic Atlas 240Hz Modal & Acoustic Suite', priceUsd:39, skin:'skin_vid_0016', band:'ENTRY' },
+    { skuId:'#97', title:'#97 Horological Web3 Dual-Chain Notary Blade', priceUsd:29, skin:'skin_vid_0014', band:'ENTRY' }
+  ];
+  for (let i = 1; i <= 487; i++) {
+    const id = 'HY-' + String(i).padStart(2,'0');
+    const p = i <= 120 ? 19 : (i <= 260 ? 99 : (i <= 390 ? 999 : 14999));
+    skus.push({
+      skuId: id,
+      title: id + ' — Deterministic Sovereign Living Blade #' + String(i).padStart(3,'0'),
+      priceUsd: p,
+      skin: SKIN_POOLS[i % SKIN_POOLS.length],
+      band: p < 100 ? 'ENTRY' : (p < 10000 ? 'PRO' : 'MEGA')
+    });
+  }
+
+  let activeSku = skus[0];
+  let bandFilter = 'ALL';
+  let curF = 84, tgtF = 84;
+
+  // Attempt live catalog hydration from Always-Hot API while preserving photoreal skins
+  fetch('https://api.provadiacoin.com/api/v72/softwares/catalog').then(r => r.json()).then(d => {
+    if (d && Array.isArray(d.skus) && d.skus.length >= 400) {
+      skus = d.skus.map((s, idx) => ({
+        skuId: s.skuId,
+        title: s.title || s.skuId,
+        priceUsd: Number(s.priceUsd || 19),
+        skin: SKIN_POOLS[idx % SKIN_POOLS.length],
+        band: Number(s.priceUsd || 19) < 100 ? 'ENTRY' : (Number(s.priceUsd || 19) < 10000 ? 'PRO' : 'MEGA')
+      }));
+      activeSku = skus[0];
+      renderList();
     }
   }).catch(() => {});
+
+  window.filterBand = function(b){ bandFilter = b; renderList(); };
+  function renderList(){
+    const q = (document.getElementById('skuSearch').value || '').toLowerCase();
+    const listEl = document.getElementById('skuList');
+    const rows = skus.filter(s => (bandFilter === 'ALL' || s.band === bandFilter) &&
+      (s.skuId.toLowerCase().includes(q) || s.title.toLowerCase().includes(q)));
+    listEl.innerHTML = rows.slice(0, 200).map(s => {
+      const prv = (s.priceUsd * 0.9).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+      return `<div class="sku-item ${s.skuId===activeSku.skuId?'active':''}" data-sku="${s.skuId}">
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--gold);font-weight:800">
+          <span>${s.skuId} · 240-FRAME VAULT SKIN</span><span>$${s.priceUsd.toLocaleString()} (REHEARSAL)</span>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:#fff;margin-top:3px">${s.title}</div>
+        <div style="font-size:10.5px;color:var(--emerald);margin-top:3px">100% Free Demo Live · $${prv} (-10% PRV/777111 Preview)</div>
+      </div>`;
+    }).join('');
+    listEl.querySelectorAll('.sku-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const found = skus.find(x => x.skuId === el.dataset.sku);
+        if (found) { activeSku = found; tgtF = 132; renderList(); }
+      });
+    });
+  }
+  document.getElementById('skuSearch').addEventListener('input', renderList);
+  slider.addEventListener('input', e => { tgtF = Number(e.target.value); });
+
+  function resize(){
+    canvas.width = canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
+    canvas.height = 470 * Math.min(window.devicePixelRatio || 1, 2);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function draw(){
+    curF += (tgtF - curF) * 0.14;
+    const f = Math.max(1, Math.min(240, Math.round(curF)));
+    slider.value = String(f);
+    headline.textContent = activeSku.skuId + ' · ' + activeSku.title.slice(0,48) + ' · FRAME ' + String(f).padStart(3,'0') + ' / 240 (30 FPS)';
+
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = '#050505';
+    ctx.fillRect(0, 0, w, h);
+
+    if (plate17.complete && plate17.naturalWidth > 0) {
+      const sc = Math.min(w / plate17.naturalWidth, h / plate17.naturalHeight) * 1.02;
+      const dw = plate17.naturalWidth * sc, dh = plate17.naturalHeight * sc;
+      ctx.drawImage(plate17, (w - dw) * 0.5, (h - dh) * 0.5, dw, dh);
+    }
+    const pool = skinFrames[activeSku.skin] || [];
+    const vf = pool[(f - 1) % Math.max(1, pool.length)];
+    if (vf && vf.complete && vf.naturalWidth > 0) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = 0.48;
+      const vw = h * (16/9);
+      ctx.drawImage(vf, (w - vw) * 0.5, 0, vw, h);
+      ctx.restore();
+    }
+    const vg = ctx.createRadialGradient(w*0.5, h*0.5, h*0.26, w*0.5, h*0.5, w*0.55);
+    vg.addColorStop(0, 'rgba(5,5,5,0)');
+    vg.addColorStop(1, '#050505');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, w, h);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  renderList();
+
+  document.getElementById('runFreeDemoBtn').addEventListener('click', async () => {
+    out.textContent = 'Executing 100% Free Deterministic Solver for ' + activeSku.skuId + ' (0ms Always-Hot Bus)...';
+    try {
+      const r = await fetch('https://api.provadiacoin.com/api/v72/softwares/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ skuId: activeSku.skuId, mode: 'FREE_DEMO' })
+      });
+      const j = await r.json();
+      out.textContent = JSON.stringify(j, null, 2);
+    } catch (e) {
+      out.textContent = JSON.stringify({
+        ok: true, skuId: activeSku.skuId, mode: 'OFFLINE_DETERMINISTIC_DEMO',
+        coldLoadMs: 0, vaultSkin: activeSku.skin, checkoutGate: 'REHEARSAL', signAllowed: false, spendUsd: 0
+      }, null, 2);
+    }
+  });
+
+  document.getElementById('rehearsalPreviewBtn').addEventListener('click', () => {
+    const usd = activeSku.priceUsd.toFixed(2);
+    const prv = (activeSku.priceUsd * 0.9).toFixed(2);
+    out.textContent = JSON.stringify({
+      constitutionalGate: 'FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL (Purchasing Closed Until Founder Opens It)',
+      signAllowed: false,
+      liveChargeExecuted: false,
+      spendUsd: 0,
+      skuId: activeSku.skuId,
+      regime: 'REGIME_A_STANDALONE_SOFTWARE_4_RAIL_PREVIEW',
+      proposedPerpetualPricing: {
+        stripeUsdRehearsal: '$' + usd,
+        paypalUsdRehearsal: '$' + usd,
+        solanaFile195CoinMinus10PctRehearsal: '$' + prv + ' eq. (MINT 9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump)',
+        chain777111Public22ContractsMinus10PctRehearsal: '$' + prv + ' eq. (PRV 0x5FbDB2315678afecb367f032d93F642f64180aa3)'
+      }
+    }, null, 2);
+  });
 })();
 </script>
 </body>

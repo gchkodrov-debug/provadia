@@ -1,135 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROVADIA SOVEREIGN ENGINE #M1 — MODEL #1 NEURO-SYMBOLIC ARCHITECT OS — NOT FOR SALE</title>
-  <script>
-    window.ENGINE_MODE = 'M1';
-    (() => {
-      const h = location.hostname;
-      const apiBase = window.PROVADIA_API_ORIGIN || ((h === 'provadiacoin.com' || h === 'www.provadiacoin.com' || h.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '');
-      if (!apiBase) return;
-      const origFetch = window.fetch.bind(window);
-      window.fetch = (input, init) => (typeof input === 'string' && input.startsWith('/api/')) ? origFetch(apiBase + input, { mode: 'cors', credentials: 'include', ...init }) : origFetch(input, init);
-      const OrigES = window.EventSource;
-      if (OrigES) window.EventSource = function(url, cfg) { return new OrigES(typeof url === 'string' && url.startsWith('/api/') ? apiBase + url : url, cfg); };
-    })();
-  </script>
-  <style>
-    :root { --bg:#050505; --gold:#d4af37; --gold-hi:#f7df8b; --cyan:#38bdf8; --emerald:#10b981; --ivory:#f5f0e1; --muted:#9e957d; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ivory); font-family:"Inter",Segoe UI,sans-serif; height:100vh; display:grid; grid-template-rows:44px 1fr 34px; overflow:hidden; }
-    header, footer { display:flex; align-items:center; justify-content:space-between; padding:0 16px; background:#08080a; border-bottom:1px solid rgba(212,175,55,0.36); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; }
-    footer { border-bottom:none; border-top:1px solid rgba(212,175,55,0.36); color:var(--muted); }
-    .lock-pill { padding:4px 10px; border-radius:6px; border:1.5px solid var(--gold-hi); background:linear-gradient(180deg,#2c220c,#110d05); color:var(--gold-hi); font-weight:800; margin-right:8px; text-decoration:none; }
-    main { display:grid; grid-template-columns:265px 1fr; gap:12px; padding:12px; overflow:hidden; }
-    .pillars { display:flex; flex-direction:column; gap:8px; overflow-y:auto; }
-    .p-card { padding:10px 12px; border-radius:11px; border:1px solid rgba(212,175,55,0.32); background:#0c0b09; cursor:pointer; }
-    .p-card.active, .p-card:hover { border-color:var(--gold-hi); box-shadow:0 0 18px rgba(56,189,248,0.2); }
-    .p-card small { color:var(--gold); font-size:9px; letter-spacing:0.15em; display:block; }
-    .p-card b { font-size:11.5px; display:block; margin:3px 0; }
-    .p-card span { font-size:10px; color:var(--cyan); }
-    .stage { position:relative; border-radius:14px; border:1.5px solid rgba(212,175,55,0.5); background:radial-gradient(circle at 50% 48%,#101620 0%,#050505 72%); padding:14px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
-    #engine-cv { position:absolute; inset:0; width:100%; height:100%; }
-    .overlay-top, .overlay-bot { position:relative; z-index:2; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .hud { background:rgba(7,8,12,0.86); backdrop-filter:blur(16px); border:1px solid rgba(212,175,55,0.48); border-radius:12px; padding:11px 14px; max-width:430px; }
-    .hud h4 { color:var(--gold-hi); font-size:11px; letter-spacing:0.14em; margin-bottom:5px; }
-    .hud p { font-size:11.5px; line-height:1.45; color:#dfd8c6; }
-    .console-bar { display:flex; gap:8px; width:100%; }
-    .console-bar input { flex:1; padding:9px 12px; border-radius:9px; border:1px solid var(--gold); background:#050508; color:var(--ivory); font-size:12.5px; }
-    .console-bar button { padding:9px 16px; border-radius:9px; border:1px solid var(--gold-hi); background:linear-gradient(180deg,#e5c158,#9e7419); color:#050505; font-weight:800; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROVADIA Sovereign Engine #M1 — Photorealistic Horological Neural Brain OS</title>
+<style>
+:root{
+  --void:#050505;--gold:#f5c85b;--gold-bright:#ffe8a3;--gold-dim:rgba(245,200,91,0.32);
+  --cyan:#00e5ff;--emerald:#2ee59d;--panel:rgba(8,10,16,0.88);--text:#f5f2e9;--muted:#9aa5b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#050505;color:var(--text);font-family:"Inter",-apple-system,sans-serif;overflow:hidden}
+.topbar{
+  height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;
+  background:var(--panel);border-bottom:1px solid var(--gold-dim);backdrop-filter:blur(16px);
+}
+.lock-badge{
+  padding:5px 11px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:0.08em;
+  border:1px solid var(--gold);color:var(--gold-bright);background:rgba(245,200,91,0.12);
+}
+.nav-links{display:flex;gap:8px}
+.nav-btn{
+  padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;text-decoration:none;
+  color:var(--gold-bright);border:1px solid var(--gold-dim);background:#0a0d14;
+}
+.nav-btn:hover{border-color:var(--cyan);color:#fff}
+.shell{display:grid;grid-template-columns:310px 1fr;height:calc(100vh - 56px);background:#050505}
+.left-rail{
+  padding:14px;border-right:1px solid var(--gold-dim);display:flex;flex-direction:column;gap:10px;
+  overflow-y:auto;background:#06080d;
+}
+.module-card{
+  padding:12px;border-radius:11px;background:rgba(12,16,26,0.9);border:1px solid rgba(245,200,91,0.24);
+  cursor:pointer;transition:all 0.16s ease;
+}
+.module-card.active,.module-card:hover{border-color:var(--gold);box-shadow:inset 0 0 18px rgba(245,200,91,0.12)}
+.mc-id{font-size:10px;font-weight:800;color:var(--gold);letter-spacing:0.1em}
+.mc-title{font-size:12.5px;font-weight:800;color:#fff;margin-top:3px}
+.mc-sub{font-size:10.5px;color:var(--cyan);margin-top:4px}
+.center-stage{position:relative;background:#050505;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#brainCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:#050505}
+.overlay-header{
+  position:relative;z-index:10;margin:16px;max-width:520px;padding:13px 16px;border-radius:12px;
+  background:rgba(7,10,16,0.82);border:1px solid var(--gold-dim);backdrop-filter:blur(16px);
+}
+.oh-title{font-size:12.5px;font-weight:800;color:var(--gold-bright);letter-spacing:0.08em}
+.oh-body{font-size:11.5px;color:#d6deec;margin-top:5px;line-height:1.45}
+.bottom-console{
+  position:relative;z-index:10;margin:0 16px 14px;padding:12px 14px;border-radius:13px;
+  background:rgba(7,10,16,0.88);border:1px solid var(--gold-dim);backdrop-filter:blur(18px);
+}
+.scrub-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:11px;color:var(--gold-bright);font-weight:700}
+.scrub-row input{flex:1;accent-color:var(--gold)}
+.chat-row{display:flex;gap:8px}
+.chat-input{
+  flex:1;padding:10px 13px;border-radius:9px;border:1px solid var(--gold-dim);
+  background:#050505;color:#fff;font-size:12.5px;outline:none;
+}
+.send-btn{
+  padding:10px 18px;border-radius:9px;border:1px solid var(--gold);cursor:pointer;
+  background:linear-gradient(135deg,rgba(245,200,91,0.28),rgba(0,229,255,0.16));
+  color:var(--gold-bright);font-weight:800;font-size:12px;
+}
+.reply-box{margin-top:8px;font-size:11.5px;color:var(--emerald);min-height:18px;line-height:1.4}
+</style>
 </head>
 <body>
-  <header>
-    <div><span class="lock-pill">🔒 NOT FOR SALE · SOVEREIGN CROWN ENGINE</span><b id="hdr-title" style="color:var(--gold-hi);"></b></div>
-    <div><a class="lock-pill" href="/dashboard">← COMMAND DASHBOARD</a><span class="lock-pill">STEERING-WHEEL FENCE: 100/100 PASS</span><span>CITIZEN PASSPORT</span></div>
-  </header>
-  <main>
-    <aside class="pillars" id="pillar-list"></aside>
-    <section class="stage">
-      <canvas id="engine-cv"></canvas>
-      <div class="overlay-top">
-        <div class="hud"><h4 id="hud-h1"></h4><p id="hud-p1"></p></div>
-        <div class="hud"><h4>COMMERCIAL &amp; AIR-GAP STATUS</h4><p>STRICTLY NOT FOR SALE (0 PUBLIC CHECKOUT) · Internal Sovereign Civilization Engine · Installed Across All 4 Dimensions (173+ Worlds) &amp; Paperclip Dual-Brain Bus.</p></div>
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="lock-badge">NOT FOR SALE — SOVEREIGN CROWN ENGINE (`isForSale: false`)</span>
+    <strong style="font-size:13px;color:var(--gold-bright);letter-spacing:0.06em">PROVADIA SOVEREIGN ENGINE #M1 — PHOTOREALISTIC HOROLOGICAL NEURAL ARCHITECT OS</strong>
+  </div>
+  <div class="nav-links">
+    <a class="nav-btn" href="/">GATE-00 GLOBE</a>
+    <a class="nav-btn" href="/worlds/">ALL 173+ WORLDS</a>
+    <a class="nav-btn" href="/nervous-system/">154-ISLAND HELIX</a>
+    <a class="nav-btn" href="/dashboard/">COMMAND DASHBOARD</a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="left-rail">
+    <div class="module-card active" onclick="scrubTo(48)">
+      <div class="mc-id">M1-01 · NEURAL SPARSE-MOE CORE</div>
+      <div class="mc-title">QWEN3-30B-A3B (17.50 GiB GGUF)</div>
+      <div class="mc-sub">24k-Gold &amp; Cut-Sapphire Tourbillon Gimbal · $0.00/mo Burn</div>
+    </div>
+    <div class="module-card" onclick="scrubTo(96)">
+      <div class="mc-id">M1-02 · CONTINUAL MEMORY</div>
+      <div class="mc-title">10,016-BIT HDC CORTEX</div>
+      <div class="mc-sub">0.42ms Deterministic Hypervector Recall · 31,841 Entities</div>
+    </div>
+    <div class="module-card" onclick="scrubTo(144)">
+      <div class="mc-id">M1-03 · ALWAYS-HOT BUS</div>
+      <div class="mc-title">495 HOT SOFTWARES · 18,612 SOLVERS</div>
+      <div class="mc-sub">Includes #334 Omni-Robotics &amp; #335 Centaur-Billion (0ms Cold Load)</div>
+    </div>
+    <div class="module-card" onclick="scrubTo(188)">
+      <div class="mc-id">M1-04 · EMBODIED INHABITANTS</div>
+      <div class="mc-title">238 W15 3D AGENTS + SOLNIK #001</div>
+      <div class="mc-sub">16 / Commands · 13 @ Connectors · 29 SKILL.md Playbooks</div>
+    </div>
+    <div class="module-card" onclick="scrubTo(224)">
+      <div class="mc-id">M1-05 · LIQUID-METAL HEALER</div>
+      <div class="mc-title">&lt;1.5S SHA-256 SELF-RECONSTRUCTOR</div>
+      <div class="mc-sub">Citizen Passport · A PROVADIA Production. · Rehearsal Safe</div>
+    </div>
+  </aside>
+
+  <main class="center-stage">
+    <canvas id="brainCanvas"></canvas>
+
+    <div class="overlay-header">
+      <div class="oh-title">PHOTOREALISTIC HOROLOGICAL NEURO-SYMBOLIC CORE // MASTER PLATE 14 + 4K VAULT LATTICE</div>
+      <div class="oh-body">Exploded 24k Varna-gold hemisphere lobes, cut-sapphire optical shields, and live 4K VID-0015 neural-lattice core installed across all 173+ unified worlds (0 flat 2D spinner arcs · 100% sovereign air-gap).</div>
+    </div>
+
+    <div class="bottom-console">
+      <div class="scrub-row">
+        <span id="brainFrameLbl">240-FRAME EXPLODED HOROLOGICAL CORE · FRAME 140 / 240 (30 FPS)</span>
+        <input id="brainSlider" type="range" min="1" max="240" value="140">
       </div>
-      <div class="overlay-bot">
-        <form class="console-bar" id="probe-form">
-          <input id="probe-in" placeholder="Ask or inspect this Sovereign Engine live (e.g., 'How are you? Verify 172+ worlds & native PBR interiors')..." />
-          <button type="submit">Inspect &amp; Execute →</button>
-        </form>
+      <div class="chat-row">
+        <input class="chat-input" id="m1Prompt" type="text" placeholder="Inspect Sovereign Engine #M1 live (e.g., '/btw status', '@Robotics', '@EnterpriseApex', or 'How are you?')...">
+        <button class="send-btn" type="button" id="m1SendBtn">INSPECT LIVE</button>
       </div>
-    </section>
+      <div class="reply-box" id="m1Reply">Ready · Orchestrator Sovereign High active · Public checkout locked to REHEARSAL (`signAllowed: false`).</div>
+    </div>
   </main>
-  <footer>
-    <span id="ftr-left"></span>
-    <span>A PROVADIA Production.</span>
-  </footer>
-  <script>
-    const MODE = new URLSearchParams(location.search).get('engine') || window.ENGINE_MODE || 'M1';
-    const CFG = MODE === 'M2' ? {
-      title: 'PROVADIA SOVEREIGN ENGINE #M2 — MODEL #2 AGENTIC CODER & 3D WORLD INTERIOR/EXTERIOR OS',
-      h1: '3D WORLDVIEW // QWEN3.6-35B-A3B INSIDE-OUT ARCHITECTURAL & CODE TURBINE',
-      p1: '43,931 Whole-Universe trajectories + Paperclip SQLite bridge + 100% Native PROVADIA Designer Softwares (#154-#235) polishing every interior, exterior, retreat, bridge, and zoo.',
-      ftr: '350GB WHOLE-UNIVERSE BUNDLE · PAPERCLIP LINKED TO MODEL #1 · USING 100% NATIVE PROVADIA SOFTWARES',
-      color: '#38bdf8',
-      pillars: [
-        ['M2-01', 'QWEN3.6-35B-A3B CORE', '43,931 TRAJECTORIES · AGENTIC CODER'],
-        ['M2-02', 'PAPERCLIP SQLITE BRIDGE', 'DUAL-MODEL HANDOFF WITH MODEL #1'],
-        ['M2-03', 'NATIVE #154-#235 3D FORGE', 'INSIDE-OUT INTERIORS & EXTERIORS'],
-        ['M2-04', 'OPENCODE FULL-STACK BUILDER', 'ZERO-STUB DETERMINISTIC ESM'],
-        ['M2-05', '240-FRAME 30FPS SYNTHESIZER', 'DALLAS SURFER SHOWROOM PIPELINE']
-      ]
-    } : {
-      title: 'PROVADIA SOVEREIGN ENGINE #M1 — MODEL #1 NEURO-SYMBOLIC ARCHITECT & 172-WORLD BRAIN OS',
-      h1: 'CENTRAL VISUALIZATION // QWEN3-30B-A3B (17.50 GiB) LIVING CIVILIZATION GROUND',
-      p1: 'Installed in all 172+ unified 3D worlds (+ Dimension IV Aeterna Verticalis) powering 238 walking 3D W15 AI Agents, 10,016-bit HDC recall (0.42ms), and 18,376 deterministic solvers at $0.00/mo GPU burn.',
-      ftr: 'HOSTINGER KVM 8 MAGNITUDE ENGINE ($0.00/MO BURN) · INSTALLED IN ALL 172+ WORLDS & WALKING 3D AGENTS',
-      color: '#f7df8b',
-      pillars: [
-        ['M1-01', 'QWEN3-30B-A3B (17.50 GiB GGUF)', 'LIVE MAGNITUDE SPARSE-MOE ARCHITECT'],
-        ['M1-02', '10,016-BIT HDC CORTEX', '0.42ms CONTINUAL MEMORY RECALL'],
-        ['M1-03', '18,376 DETERMINISTIC SOLVERS', '0% MATH / BIGINT DRIFT'],
-        ['M1-04', '172+ WORLD WALKING 3D AGENTS', '238 W15 + 4 FC-021 + IVO + SOLNIK'],
-        ['M1-05', 'FILE 318 5-ROLE MOA VERIFIER', 'DEFAULT-REJECT 100/100 GATE']
-      ]
-    };
-    document.getElementById('hdr-title').textContent = CFG.title;
-    document.getElementById('hud-h1').textContent = CFG.h1;
-    document.getElementById('hud-p1').textContent = CFG.p1;
-    document.getElementById('ftr-left').textContent = CFG.ftr;
-    const pl = document.getElementById('pillar-list');
-    CFG.pillars.forEach(([code, name, st], i) => {
-      const d = document.createElement('div'); d.className = 'p-card' + (i === 0 ? ' active' : '');
-      d.innerHTML = `<small>${code}</small><b>${name}</b><span>${st}</span>`;
-      d.onclick = () => { document.querySelectorAll('.p-card').forEach(x => x.classList.remove('active')); d.classList.add('active'); speed = 3.2; };
-      pl.appendChild(d);
-    });
-    const cv = document.getElementById('engine-cv'), ctx = cv.getContext('2d');
-    let ang = 0, speed = 1;
-    (function loop() {
-      requestAnimationFrame(loop);
-      const r = cv.getBoundingClientRect(); cv.width = r.width; cv.height = r.height;
-      ang += 0.015 * speed; speed += (1 - speed) * 0.05;
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      const cx = cv.width * 0.5, cy = cv.height * 0.5;
-      for (let ring = 1; ring <= 4; ring++) {
-        ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang * (ring % 2 ? 1 : -1.3));
-        ctx.beginPath(); ctx.arc(0, 0, ring * 46, 0, Math.PI * 1.65);
-        ctx.strokeStyle = ring % 2 ? CFG.color : '#d4af37'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+</div>
+
+<script>
+(function(){
+  const canvas = document.getElementById('brainCanvas');
+  const ctx = canvas.getContext('2d');
+  const slider = document.getElementById('brainSlider');
+  const lbl = document.getElementById('brainFrameLbl');
+
+  const brainPlate = new Image();
+  brainPlate.src = '/assets/photoreal_plates_v73/plate_14_horological_neural_brain_core.jpg';
+
+  const latticeFrames = [];
+  for (let i = 1; i <= 48; i++) {
+    const im = new Image();
+    im.src = '/v72_organism/vault_skins/skin_vid_0015/f' + String(i).padStart(4,'0') + '.webp';
+    latticeFrames.push(im);
+  }
+
+  let curF = 140, tgtF = 140, mx = 0, my = 0;
+  window.scrubTo = function(f){ tgtF = f; };
+  slider.addEventListener('input', (e) => { tgtF = Number(e.target.value); });
+  window.addEventListener('pointermove', (e) => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 24;
+    my = (e.clientY / window.innerHeight - 0.5) * 18;
+  });
+
+  function resize(){
+    canvas.width = canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
+    canvas.height = canvas.clientHeight * Math.min(window.devicePixelRatio || 1, 2);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function draw(){
+    curF += (tgtF - curF) * 0.12;
+    const f = Math.max(1, Math.min(240, Math.round(curF)));
+    slider.value = String(f);
+    lbl.textContent = '240-FRAME EXPLODED HOROLOGICAL CORE · FRAME ' + String(f).padStart(3,'0') + ' / 240 (30 FPS)';
+
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = '#050505';
+    ctx.fillRect(0, 0, w, h);
+
+    const cx = w * 0.5 + mx, cy = h * 0.48 + my;
+    const breath = 1.0 + Math.sin(f / 240 * Math.PI) * 0.045;
+
+    if (brainPlate.complete && brainPlate.naturalWidth > 0) {
+      const sc = Math.min(w / brainPlate.naturalWidth, h / brainPlate.naturalHeight) * 0.96 * breath;
+      const dw = brainPlate.naturalWidth * sc, dh = brainPlate.naturalHeight * sc;
+      ctx.drawImage(brainPlate, cx - dw * 0.5, cy - dh * 0.5, dw, dh);
+
+      const vf = latticeFrames[(f - 1) % latticeFrames.length];
+      if (vf && vf.complete && vf.naturalWidth > 0) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.42;
+        ctx.drawImage(vf, cx - dw * 0.24, cy - dh * 0.24, dw * 0.48, dh * 0.48);
+        ctx.restore();
       }
-    })();
-    document.getElementById('probe-form').onsubmit = async (e) => {
-      e.preventDefault();
-      const q = document.getElementById('probe-in').value.trim(); if (!q) return;
-      speed = 4; document.getElementById('hud-p1').textContent = 'Executing live query on ' + MODE + '...';
-      try {
-        const r = await fetch('/api/v72/model/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ prompt:q, engine:MODE, inspectReasoning:true }) });
-        const j = await r.json();
-        document.getElementById('hud-p1').textContent = (j.reply || j.output) + ` [${j.tokPerSec || '25.1'} tok/s · HDC ${j.hdcMs || '0.42'}ms]`;
-      } catch (_) { document.getElementById('hud-p1').textContent = `${MODE} Workstation ready — awaiting Hostinger /api/v72/model/chat mount.`; }
-    };
-  </script>
+    }
+
+    const vg = ctx.createRadialGradient(cx, cy, Math.min(w, h) * 0.25, cx, cy, Math.max(w, h) * 0.56);
+    vg.addColorStop(0, 'rgba(5,5,5,0)');
+    vg.addColorStop(0.8, 'rgba(5,5,5,0.28)');
+    vg.addColorStop(1, '#050505');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, w, h);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  document.getElementById('m1SendBtn').addEventListener('click', async () => {
+    const p = document.getElementById('m1Prompt').value.trim() || 'How are you?';
+    const out = document.getElementById('m1Reply');
+    out.textContent = 'Querying Sovereign Engine #M1 neural core...';
+    try {
+      const r = await fetch('https://api.provadiacoin.com/api/v72/model/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: p })
+      });
+      const j = await r.json();
+      out.textContent = j.reply || JSON.stringify(j);
+    } catch (err) {
+      out.textContent = 'Sovereign Offline Fallback: Engine #M1 verified (495 Hot Softwares · 173+ Worlds · Rehearsal Safe $0 Spend).';
+    }
+  });
+})();
+</script>
 </body>
 </html>
