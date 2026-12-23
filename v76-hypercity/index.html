@@ -41,7 +41,7 @@
     opacity: 0; transition: opacity 0.26s ease;
   }
 
-  /* Top Sovereign Bar */
+  /* Top Sovereign Header */
   .topbar {
     position: fixed; top: 10px; left: 12px; right: 12px; z-index: 40;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -412,7 +412,7 @@
 <div id="hotspot-layer"></div>
 <div id="warp-veil"></div>
 
-<!-- Top Sovereign Bar -->
+<!-- Top Sovereign Header -->
 <header class="topbar">
   <div class="brand">
     <a class="coin-badge" href="/" title="GATE-00 Horological Globe">P</a>
@@ -1188,24 +1188,6 @@ function createCharacterActor(opts) {
         };
       }
 
-      /* Attach Optional W15 Captain Hero Crown/Mantle Crest if Requested */
-      if (opts.crestGlbUrl) {
-        loadGlbTemplate(opts.crestGlbUrl).then((crestGltf) => {
-          const crestClone = crestGltf.scene.clone(true);
-          crestClone.traverse((o) => {
-            if (o.isMesh) {
-              const nm = (o.name || '').toLowerCase();
-              const keep = nm.includes('crown') || nm.includes('halo') || nm.includes('mantle') || nm.includes('pauldron');
-              o.visible = keep;
-              if (keep) o.material = brushedGoldMat;
-            }
-          });
-          crestClone.scale.setScalar(1.65);
-          crestClone.position.set(0, 1.55, 0);
-          cloned.add(crestClone);
-        }).catch(() => {});
-      }
-
       root.remove(fallback.proceduralGroup);
       root.add(cloned);
       actor.glbLoaded = true;
@@ -1962,6 +1944,19 @@ container.addEventListener('wheel', (e) => {
   }
 }, { passive: true });
 
+window.teleportPlayerNearBuilding = function(bldgId) {
+  if (currentZoneIndex !== 0) window.enter360Zone(0);
+  const b = BUILDINGS.find((x) => x.id === bldgId) || BUILDINGS[0];
+  if (!b) return;
+  skyCarFlying = false;
+  walkTarget = null;
+  const offset = b.doorWorld.x < 0 ? 2.4 : (b.doorWorld.x > 0 ? -2.4 : 0);
+  const offsetZ = b.doorWorld.x === 0 ? 2.6 : 0;
+  playerActor.root.position.set(b.doorWorld.x + offset, 0, b.doorWorld.z + offsetZ);
+  playerActor.root.rotation.y = Math.atan2(b.group.position.x - playerActor.root.position.x, b.group.position.z - playerActor.root.position.z);
+  camYaw = playerActor.root.rotation.y + Math.PI;
+};
+
 window.walkPlayerTo = function(tx, tz) {
   if (currentZoneIndex !== 0) window.enter360Zone(0);
   skyCarFlying = false;
@@ -2014,6 +2009,8 @@ let matrixTarget = 'both';
 let selectedSidewalkCyborg = null;
 let matrixWs = null;
 let activeStreamBubbles = {};
+const seenTokenKeys = new Set();
+const finalizedTurnIds = new Set();
 
 function escapeHtml(s) {
   return String(s || '')
@@ -2139,7 +2136,13 @@ function getOrCreateStreamingBubble(seat, speaker, port) {
   return state;
 }
 
-function handleStreamingToken({ seat, speaker, port, token }) {
+function handleStreamingToken({ turnId, seq, seat, speaker, port, token }) {
+  if (turnId && seq) {
+    const dedupKey = `${turnId}:${seq}`;
+    if (seenTokenKeys.has(dedupKey)) return;
+    seenTokenKeys.add(dedupKey);
+    if (seenTokenKeys.size > 4000) seenTokenKeys.clear();
+  }
   const st = getOrCreateStreamingBubble(seat, speaker, port);
   st.raw += token;
   st.el.querySelector('.turn-body').innerHTML = renderRichMarkdown(st.raw);
@@ -2151,6 +2154,10 @@ function handleStreamingToken({ seat, speaker, port, token }) {
 }
 
 function finalizeStreamingTurn(payload) {
+  if (payload?.turnId) {
+    if (finalizedTurnIds.has(payload.turnId)) return;
+    finalizedTurnIds.add(payload.turnId);
+  }
   Object.values(activeStreamBubbles).forEach((st) => {
     const out = (payload.outputs || []).find((o) => o.speakerId === st.seat);
     const metaSpan = st.el.querySelector('.turn-hdr span:last-child');

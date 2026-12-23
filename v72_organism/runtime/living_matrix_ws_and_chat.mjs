@@ -522,6 +522,8 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
   }
 
   async function executeMatrixChatTurn({ sessionId, target = 'both', agentId = null, prompt, context = {}, onAction, onToken }) {
+    const turnId = 't-' + Date.now().toString(36) + '-' + crypto.randomBytes(3).toString('hex');
+    let tokenSeq = 0;
     const session = getOrCreateSession(sessionId);
     if (typeof context.currentZone === 'number') session.worldState.currentZone = context.currentZone;
     if (context.locationName) session.worldState.nearestBuilding = context.locationName;
@@ -602,15 +604,17 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
           userPrompt: prompt,
           maxTokens: s.maxTokens || 135,
           onToken: (tok) => {
-            if (onToken) onToken({ seat: s.seat, speaker: s.speaker, port: s.port, token: tok });
-            broadcastToSessionWs(session, {
-              type: 'token',
-              sessionId: session.sessionId,
-              seat: s.seat,
-              speaker: s.speaker,
-              port: s.port,
-              token: tok,
-            });
+            const seq = ++tokenSeq;
+            const pkt = { turnId, seq, seat: s.seat, speaker: s.speaker, port: s.port, token: tok };
+            if (onToken) {
+              onToken(pkt);
+            } else {
+              broadcastToSessionWs(session, {
+                type: 'token',
+                sessionId: session.sessionId,
+                ...pkt,
+              });
+            }
           },
         });
         seatOutputs.push({ ...res, speaker: s.speaker, port: s.port });
@@ -637,6 +641,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
 
     const resultPayload = {
       ok: true,
+      turnId,
       release: '77.0.0-living-matrix',
       sessionId: session.sessionId,
       target: normTarget,
