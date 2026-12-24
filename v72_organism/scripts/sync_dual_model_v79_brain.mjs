@@ -3,7 +3,7 @@
 // File: /opt/provadia/v79/sync_dual_model_v79_brain.mjs
 // Indexes 100% of v78 Sections 1–10 and v79 Sections 1–32 (including all 495 Free In-City Softwares,
 // 7,276 deterministic v72 specification sub-modules #143–#221 + 6 exact-math alphabets, 80 60s Diamond
-// Commercials, 173+ Multi-Floor Worlds / 748+ levels B2..F5, 3,600 RPG quests, LIVE 4-Rail Open Purchasing
+// Commercials, 13 Macro-Districts / 206 Multi-Floor Realms / 1,041 Walkable Floor Slabs B2..F5, 3,600 RPG quests, LIVE 4-Rail Open Purchasing
 // signAllowed=true, 47-Brick Golden Wall Covenant & Salt-to-Gold Day-Book, 5 v79.0.0 Native Device Apps,
 // SSE Notification Center, @ProvadiaSupportBot, 30 SKILL.md playbooks, and Section 31 Sovereign Shield)
 // into provadia_knowledge_vault.sqlite, purging 100% of legacy $900/$19,999/$80,000/$299,999 software-access
@@ -67,7 +67,7 @@ ins.run(
   'PROVADIA-V79-OVERVIEW',
   'PROVADIA v79.0.0-LIVE — Unified 3D Multi-Floor Civilization, 495 Free In-City Softwares & LIVE 4-Rail Marketplace',
   brainTxt,
-  JSON.stringify({ version: '79.0.0-LIVE', signAllowed: true, checkoutMode: 'LIVE', all495SoftwaresFreeInCity: true, support: '@ProvadiaSupportBot', credit: 'A PROVADIA Production.' })
+  JSON.stringify({ version: '79.0.0-LIVE', checkoutGate: 'LIVE', signAllowed: true, checkoutMode: 'LIVE', all495SoftwaresFreeInCity: true, macroDistricts: 13, multiFloorRealms: 206, walkableFloorSlabs: 1041, support: 'https://t.me/ProvadiaSupportBot', credit: 'A PROVADIA Production.' })
 );
 
 ins.run(
@@ -97,7 +97,7 @@ ins.run(
   'solnik',
   'SOLNIK-501-AND-COMPANIONS',
   '#001 Solnik (MCR-0150), Ivo v44, Sera Vane & 4 Free FC-021 3D Companions',
-  '#001 Solnik (Product #501, MCR-0150, 2,400-particle golden clockwork boy) is PROVADIA\'s citizen companion and Chronicle guide alongside tactical cyborg Ivo v44 (Slot-A RPG Palm Floor Scanner), WA26 Property Envoy Sera Vane, 4 Free FC-021 3D Partners (Aria, Kael, Lyra, Orion), 10 Free Avatar/Companion Skins ($0.00), and 238 Embodied W15 District Agents riding 60 FPS Sapphire-Brass Glass Elevators across all 748+ floors.',
+  '#001 Solnik (Product #501, MCR-0150, 2,400-particle golden clockwork boy) is PROVADIA\'s citizen companion and Chronicle guide alongside tactical cyborg Ivo v44 (Slot-A RPG Palm Floor Scanner), WA26 Property Envoy Sera Vane, 4 Free FC-021 3D Partners (Aria, Kael, Lyra, Orion), 10 Free Avatar/Companion Skins ($0.00), and 238 Embodied W15 District Agents riding 60 FPS Sapphire-Brass Glass Elevators across all 13 Macro-Districts, 206 Multi-Floor Realms, and 1,041 Walkable Floor Slabs.',
   JSON.stringify({ product: '#501', freeSkins: 10, w15Agents: 238 })
 );
 
@@ -161,13 +161,13 @@ for (const ac of AT_CONNECTORS_CATALOG) {
   );
 }
 
-// 4. All 13 Macro-Districts & 173+ Multi-Floor Realms (748+ Walkable Floors B2..F5) + Recovered Landmarks
+// 4. All 13 Macro-Districts, 206 Multi-Floor Realms & 1,041 Walkable Floor Slabs (B2..F5) + Recovered Landmarks
 const macroDistrictDocs = [
   ['D01_METROPOLIS', '01. Fifth-Element Grand Boulevard, 10 Cities (CITY-01..10), W01–W29 (175 Rooms) & WA30–WA37 ({x:0, y:0, z:-240})', 'Floors B1 (-12m Shamir Crystal Vaults & WA03 Mint) -> F1 (0m Sunlit Calacatta Boulevard & 95° Auto-Doors) -> F2 (+10m Central Maglev Terminal & Dual-Brain 495-Software Hologram) -> F3 (+20m W01 Library, W06 EVOLUTION Factory, W13 7-Social Podium, W25 70/30 Foundry) -> F4 (+32m/Level-180 WA13 Free Homes & WA26 Crown Penthouse) -> F5 (+44m/+4000m eVTOL Sky-Pad & v53 94-Unit Orbital Gondola).'],
   ['D02_SHAOLIN_GREAT_WALL', '02. Mount Song Shaolin 5-Story Pagoda Sanctuary (HIST-01) & GW-01 8,851.8 km Walkable 3D Great Wall ({x:420, z:-260})', 'Sacred Ad-Free Interior (sacredAdFreeInterior: true). F1 Red Shanmen Gate, 1,500-Yr Ginkgo & Thousand-Buddha Hall (48 monk stamping depressions) + Timber-Brass Glass Lantern Elevator -> F2 (+8.5m) 36-Chamber 18 Wooden Dummies & Plum-Blossom Poles -> F3 (+17m) MOV_3933 Zen Sutra Library & 240-Stupa Overlook -> F4 (+25.5m) 4-Ton 108 Hz Cymatic Bronze Bell -> F5 (+34m) Great Wall Battlements & 240f Dynasty Time-Dial.'],
   ['D03_WORLD_MUSEUMS', '03. 5-Floor Grand World Museums (436+ CMA & 2.8M+ Smithsonian CC0) & B1 Varna 4,600 BC First-Gold Vault ({x:840, z:0})', 'B1 (-10m) Varna Chalcolithic ~4,600 BC Grave-43 Oldest-Worked-Gold Scepter Treasury (SHA-256 provenance) -> F1 Carrara Rotunda, Mammoth & Classical Colossi + Cylindrical Glass Elevator -> F2 (+10m) 436+ CC0 Sculptures & Maglev Bridge -> F3 (+20m) 7-Stage Separating Horological Instruments (223-tooth Antikythera, Zhang Heng Seismoscope, Banu Musa) -> F4 (+30m) CC0 Apollo 11 Command Module -> F5 (+38m) Oculus Sky-Pad.'],
   ['D04_SYMPHONY_CINEMA_THEATER', '04. W07 Golden Symphony Pipe-Organ Conservatory, HIST-02 Plovdiv Roman Theatre & W22 @PROVADIAChronicles 4K Cinema ({x:840, z:420})', 'B1 (-8m) Backstage Green Room & Working Hydraulic Stage Lift -> F1 1,200-Seat Velvet & 24k-Gold Auditorium, Movie #1 (GaAYgkmKNOs), 60s Trailer (hDwvNpN5fU4), Movie #2 (29:30), 80 60s Diamond Commercials & W06 Watch-Parties -> F2 (+9.5m) Royal Horseshoe Opera Boxes & Maglev -> F3 (+19m) HA-E01 v12.0 17-Station Acoustic Mastering (-20 LUFS, 48.62 dB Mass-Law STC, 240 Hz Measured/Simulated/Inferred, 0 medical claims) -> F4 (+28.5m) Plovdiv Starlight Marble Amphitheater.'],
-  ['D05_PLANETARIUM_TELESCOPE_CP10', '05. CP-10 Multi-Floor Planetarium, 6-Lens 1420.4058 MHz Space Telescope, #137 Aeternum Dome & 10 Celestial Planets CP-01..10 ({x:420, z:680})', 'F1 Bennu 5cm LiDAR & #137 / W-AET-01 Aeternum 4-Ring Sapphire Blue-Hologram Rotunda (educational non-custodial) -> F2 (+12m) Keyless NASA DSCOVR EPIC Earth, NOAA Aurora & 1420.4058 MHz SETI Waterfall + Maglev -> F3 (+24m) 28m 360° MIT WWT Planetarium Dome & 36-Screen EYE OF ETERNITY Live Satellite & City-Cam Showroom (<1.5s LiveSanctuaryStreamGuard) -> F4 (+38m) Revolving 24k-Brass 6-Lens Giant Refractor Telescope Bridge (JWST/Hubble lock) -> F5 (+52m) ORBIT-01 OV-103 Discovery Space Shuttle to CP-01..10 & WP-01..07.'],
+  ['D05_PLANETARIUM_TELESCOPE_CP10', '05. CP-10 Multi-Floor Planetarium, 6-Lens 1420.4058 MHz Space Telescope, #137 Aeternum Dome & Celestial Planets CP-01..11 ({x:420, z:680})', 'F1 Bennu 5cm LiDAR & #137 / W-AET-01 Aeternum 4-Ring Sapphire Blue-Hologram Rotunda (educational non-custodial) -> F2 (+12m) Keyless NASA DSCOVR EPIC Earth, NOAA Aurora & 1420.4058 MHz SETI Waterfall + Maglev -> F3 (+24m) 28m 360° MIT WWT Planetarium Dome & 36-Screen EYE OF ETERNITY Live Satellite & City-Cam Showroom (<1.5s LiveSanctuaryStreamGuard) -> F4 (+38m) Revolving 24k-Brass 6-Lens Giant Refractor Telescope Bridge (JWST/Hubble lock) -> F5 (+52m) ORBIT-01 OV-103 Discovery Space Shuttle to CP-01..11 & WP-01..07.'],
   ['D06_GRAND_PRIX_3D_STADIUM', '06. GP-01 31-Degree Banked Coastal Grand Prix Superspeedway & STADIUM-01 5-Tier 50,000-Seat 3D Colosseum ({x:-420, z:680})', 'B1 (-9m) Underwater Glass Harbor Race-Tunnel Viewer & Colosseum Hypogeum Stage Lift -> F1 Drivable Sovereign Electric Hypercar Pit Garages (320+ km/h manual WASD or [P] Autopilot across 31° banking & subsea tunnel) & 3D Stadium Pitch -> F2 (+11m) Bowl Concourse & Maglev -> F3 (+22m) Cantilevered Glass VIP Skyboxes -> F4 (+33m) 0.001s Race Control Spire -> F5 (+44m) Rim Halo Glass Skywalk.'],
   ['D07_BIODOME_SUBSEA_AQUARIUM', '07. Zero-Cage Rainforest Biodomes, -35m 360° Subsea Coral Glass-Tunnel Aquarium & -240m ABYSS-01 Submarine ({x:-840, z:420})', 'B2 (-48m/-240m scale) Walk-In Glass-Dome Submarine ABYSS-01, 65 NOAA 3D Shipwrecks & Sunken Poseidon Trident Colonnade -> B1 (-18m/-35m scale) 400m 360° Acrylic Bioluminescent Coral-Reef Tunnel -> F1 Lagoon Waterfall Plaza & Amphibious Glass-Tube Elevator -> F2 (+10m) Marine Holodeck & Maglev Pier -> F3 (+22m) Rainforest Canopy Skywalk.'],
   ['D08_CASTLES_BULGARIA_HERITAGE', '08. 6 Royal Turquoise Waterfall Castles & Homeland Bulgaria Heritage (Provadia-Solnitsata, Ovech Fortress, 8,000-Yr Plovdiv, Heraclea Sintica) ({x:-840, z:0})', 'B1 (-12m) 336-Column Basilica Cistern, ScanPyramids Void & Solnitsata Prehistoric Salt-Kiln Vault -> F1 Drawbridge Waterfall Courtyard, Provadia-Solnitsata Citadel, Ovech & Heraclea -> F2 (+11m) Royal Throne Hall, Alexandria 400k-Scroll Mezzanine & Maglev -> F3 (+22m) Free WA13 Home #2 & 3-Mode Dollhouse/Walk-In Villa -> F4 (+34m) Pharos Parabolic Mirror Ramparts.'],
@@ -201,9 +201,91 @@ ins.run(
 ins.run(
   'wonder',
   'V72-7276-MODULES-6-ALPHABETS-80-COMMERCIALS',
-  'Section 32.1 — All 7,276 Deterministic v72 Sub-Modules (#143–#221), 6 Exact-Math Alphabets (#143) & 80 60-Second Broadcast Diamond Commercials',
-  `All ${modules7276.length || 7276} deterministic v72 specification modules (3,626 Non-Web3 + 3,650 Pure Web3 across Suites #143–#221) are indexed and callable free ($0.00 in-city) through the 31-lane :4575 bus, including Suite #143's 6 Ancient & Scientific Exact-Math Alphabets (Ancient Greek Quadrance/Anthyphairesis, Babylonian Plimpton-322 Base-60, Egyptian Exact Unit-Fraction Ratio, Inca Khipu 7-bit Knot Ledger, Antikythera 223-tooth Saros Epicyclic Gear Train, Banu Musa Hydraulic State Machine, and Clifford Cl(3,0) Geometric Algebra) plus all 80 60-Second Broadcast Diamond Commercials (#1–#80) playing inside the Showroom & Premiere Cinema kiosks.`,
-  JSON.stringify({ modulesCount: modules7276.length || 7276, exactMathAlphabets: 6, diamondCommercials: 80 })
+  'Section 32.1 — COMPLETE_221 Indexed Engineering Specification Library (7,276 Modules #143–#221), 6 Exact-Math Alphabets (#143) & 80 60s Diamond Commercials',
+  `COMPLETE_221 (${modules7276.length || 7276} items across Suites #143–#221: 3,626 Non-Web3 + 3,650 Pure Web3) is the indexed Engineering Specification Library in provadia_knowledge_vault.sqlite — NOT 7,276 separate runtime solver binaries (the live :4575 Always-Hot runtime executes 495 distinct per-SKU .mjs solvers at $0.00 free in-city). Includes Suite #143's 6 Ancient & Scientific Exact-Math Alphabets (Ancient Greek Quadrance/Anthyphairesis, Babylonian Plimpton-322 Base-60, Egyptian Exact Unit-Fraction Ratio, Inca Khipu 7-bit Knot Ledger, Antikythera 223-tooth Saros Epicyclic Gear Train, Banu Musa Hydraulic State Machine, and Clifford Cl(3,0) Geometric Algebra) plus all 80 60-Second Broadcast Diamond Commercials (#1–#80) playing inside the Showroom & Premiere Cinema kiosks.`,
+  JSON.stringify({ archiveId: 'COMPLETE_221', indexedSpecLibraryCount: modules7276.length || 7276, liveRuntimeDistinctSkuSolvers: 495, notSeparateRuntimeBinaries: true, exactMathAlphabets: 6, diamondCommercials: 80 })
+);
+
+// Dedicated Section 32.1 Archive & P13/P14 Grounding Docs
+let ha17Titles = '';
+try {
+  const haPath = '/root/provadia-forge/harmonic-atlas/ha_e01_17_stations_manifest.json';
+  if (fs.existsSync(haPath)) {
+    const haJson = JSON.parse(fs.readFileSync(haPath, 'utf8'));
+    ha17Titles = (haJson.stations || []).map((st, idx) => st.title || st.name || st.id || `Station ${idx + 1}`).slice(0, 17).join('; ');
+  }
+} catch {}
+
+ins.run(
+  'archive_32_1',
+  'ARCHIVE-32-1-GOLDEN-WALL-47-BRICK',
+  'Section 32.1 Archive #1 — 47-Brick Golden Wall Covenant, Living Salt-to-Gold Day-Book & Receipt Verifier',
+  'Mount the walk-in Golden Wall (1..47 Serial-Numbered 1g Gold Bricks) & Salt-to-Gold Day-Book Verifier Monument (table golden_wall_daybook_47 in live_payment_receipts_v79.sqlite) inside W01 Solnitsata Heritage Hall & District 13 Blockchain Wall Street. Enforces the 2026-11-18..20 Founding Covenant: 20% Golden Wall covenant, two-document SHA-256 hash-chained brick verifier (grams/brick counter only; treasure, never backing or redeemable; holder vote at 47 bricks or 1st birthday between Provadia coordinates burial vs Varna Regional Museum donation), Giveback Statute (0 value airdrops), Surprise Honors Statute, Fee Card inspector, and "1 claim = 1 receipt, or it never happened".',
+  JSON.stringify({ bricks: 47, covenantPct: 20, table: 'golden_wall_daybook_47' })
+);
+
+ins.run(
+  'archive_32_1',
+  'ARCHIVE-32-1-HA-E01-V12-HARMONIC-ATLAS',
+  'Section 32.1 Archive #3 — HA-E01 v12.0 Harmonic Atlas (17-Station Acoustic/Modal/Cymatic Lab & Resonance Network)',
+  `HA-E01 v12.0 Harmonic Atlas (/root/provadia-forge/harmonic-atlas/) features the 17-Station Acoustic/Modal/Cymatic Lab + Resonance Network Prio3/RFC 6962 Log (-20 LUFS, 48.62 dB Mass-Law STC, 240 Hz Measured/Simulated/Inferred physics tiers, 66/66 PASS, strictly ZERO medical claims). Stations: ${ha17Titles || '17 harmonic acoustic/cymatic stations'}.`,
+  JSON.stringify({ sku: 'HA-E01', version: '12.0', stations: 17, medicalClaims: 0 })
+);
+
+ins.run(
+  'archive_32_1',
+  'ARCHIVE-32-1-AETERNUM-137-AND-DALLAS-CLOUNCH',
+  'Section 32.1 Archive #4 — #137 Aeternum 4-Ring Sapphire Blue-Hologram Rotunda & Dallas Clounch 7-Stage Living Instrument',
+  '#137 / W-AET-01 Aeternum 4-Ring Sapphire Blue-Hologram Rotunda (/root/provadia-forge/embassies-aeternum-v65/) with 7-Stage Exploded Chronometer (educational-only non-custodial notice) and Dallas Clounch 7-Stage Living Instrument choreography (Present -> Awaken -> Separate -> Reveal -> Explain -> Demonstrate -> Reassemble).',
+  JSON.stringify({ realm: '#137 Aeternum', stages: 7, educationalOnly: true })
+);
+
+ins.run(
+  'archive_32_1',
+  'ARCHIVE-32-1-WF01-WONDERFORGE',
+  'Section 32.1 Archive #5 — WF-01 WonderForge Kids 3D Creative & STEM Studio (W24)',
+  'WF-01 WonderForge Kids 3D Creative & STEM Studio located in W24 and District 12 Floor 3: interactive 3D STEM construction, safe child-friendly creation workshops, 100% free ($0.00) in-city access.',
+  JSON.stringify({ world: 'W24', code: 'WF-01', priceUsd: 0 })
+);
+
+ins.run(
+  'archive_32_1',
+  'ARCHIVE-32-1-ANCIENT-MACHINES-PLANETS-LIVING-COIN',
+  'Section 32.1 Archive #6/#7 — Ancient Machine-Islands AM-01..07, Celestial Planets CP-01..11 & 1/1 Living Coin MP4 NFT',
+  'Working Ancient Machine-Islands AM-01 through AM-07 (src/ancient_machine_islands_v57.mjs: Antikythera 223-tooth Saros, Base-60 Babylon Ziggurat, Inca Khipu, Banu Musa, Varna Gold Scales, Cymatic Dome, plus AM-07) and Celestial Planets Canopy CP-01 through CP-11 (src/celestial_planets_canopy_v57.mjs) alongside the 1/1 Living Coin MP4 NFT (7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV) in District 13.',
+  JSON.stringify({ ancientMachineIslands: 'AM-01..07', celestialPlanets: 'CP-01..11', livingCoinNft: '7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV' })
+);
+
+ins.run(
+  'archive_32_1',
+  'ARCHIVE-32-1-CR01-8LANG-ONEJOBKITS-BRIDGE',
+  'Section 32.1 Archive #8 — CR-01 3-Seat Devil\'s Advocate Stress Committee, 8-Language Citizen Fluency & OneJobKits Synergy Bridge',
+  'CR-01 3-Seat Devil\'s Advocate Stress Committee (Seat 1 Optimist, Seat 2 Bearish Skeptic, Seat 3 Risk Officer) inside the AI Dashboard + 8-Language Citizen Voice & Chat Fluency (EN, BG, ES, FR, DE, AR, ZH, JA) + OneJobKits Store Synergy Bridge (10 PDFs, Window #2 support strictly https://t.me/ProvadiaSupportBot @ProvadiaSupportBot, zero retired store bots, zero exposed emails).',
+  JSON.stringify({ committee: 'CR-01', seats: 3, languages: ['EN', 'BG', 'ES', 'FR', 'DE', 'AR', 'ZH', 'JA'], supportBot: 'https://t.me/ProvadiaSupportBot' })
+);
+
+ins.run(
+  'window3_social',
+  'WINDOW-3-SEVEN-SOCIAL-PLATFORMS-W19-WA25',
+  'Window #3 — Exactly 7 Social Platforms Copy-Paste Postcard Studio, W19 Single-Level Referrals (0% MLM) & WA25 70/30 Idea Foundry',
+  'Window #3 7-Platform Social Media & Zero-Screenshot Copy-Paste Postcard Studio has EXACTLY 7 social platforms: (1) YouTube, (2) TikTok, (3) Instagram, (4) Snapchat, (5) Pinterest, (6) Facebook, and (7) X — strictly 7 platforms (NEVER 4 social platforms, NEVER 8 social platforms). Supports ?dest=&sku=&ref= deep links, W19 single-level referrals (25%-30%, strictly 0% MLM allowed), and WA25 Idea Foundry 70/30 split (70% creator / 30% platform).',
+  JSON.stringify({ window: 3, socialPlatformCount: 7, platforms: ['YouTube', 'TikTok', 'Instagram', 'Snapchat', 'Pinterest', 'Facebook', 'X'], mlmAllowed: false, w19ReferralType: 'single-level', wa25Split: '70/30' })
+);
+
+ins.run(
+  'file275_party_cam',
+  'FILE-275-PARTY-CAM-MIC-OFF-BY-DEFAULT',
+  'File 275 — Above-Arrows Party Video Camera & Microphone (Strictly OFF by Default, 0 Server Recording) & Bot Co-Walking Pod',
+  'Above-Arrows File 275 Party Video Camera, Microphone & Bot Co-Walk Pod: BOTH the Party Video Camera and Microphone are strictly OFF by default (never ON by default), requiring explicit citizen opt-in consent before activation, with ZERO server recording (0 server recording; nothing is recorded or stored on PROVADIA servers).',
+  JSON.stringify({ file: 275, partyCameraDefault: 'OFF', partyMicDefault: 'OFF', offByDefault: true, serverRecording: 0 })
+);
+
+ins.run(
+  'checkout_and_support_truth',
+  'PROVADIA-V79-SUPPORT-AND-CHECKOUT-GATE-LIVE',
+  'Support Bot (https://t.me/ProvadiaSupportBot), $0.00 Free Softwares & LIVE Checkout Gate (signAllowed: true)',
+  'All 495 Living Softwares are 100% free ($0.00) for citizens inside /v77-hypercity/. Official customer support is strictly https://t.me/ProvadiaSupportBot (@ProvadiaSupportBot, 0 retired legacy store bots, 0 exposed emails). Checkout state is checkoutGate = "LIVE", signAllowed = true (reporting awaiting Founder live merchant keys truthfully when /opt/provadia/secrets/stripe.env and paypal.env are 0 bytes).',
+  JSON.stringify({ citizenPriceUsd: 0, supportUrl: 'https://t.me/ProvadiaSupportBot', checkoutGate: 'LIVE', signAllowed: true })
 );
 
 // Index grouped suite summaries for all 79 Sovereign Suites (#143..#221) covering all 7,276 modules for <1ms FTS5 lookup
@@ -231,7 +313,7 @@ ins.run(
   'commercials_80',
   'DIAMOND-COMMERCIALS-01-TO-80',
   'All 80 Official 60-Second Broadcast Diamond Commercials (#1–#80) — Mounted on #547 Portals, Eye of Eternity & W22 Cinema',
-  'All 80 60-Second Broadcast Diamond Commercials (DC-01 through DC-80, "A PROVADIA Production.", 0 Flow credit burn, silent-loop by default with 1-tap spatial audio unmute) run inside /v77-hypercity/ across #547 Folded-Crystal Portals, the 36-Screen EYE OF ETERNITY Showroom, and W22 Premiere Cinema kiosks covering all 495 Free In-City Softwares, 173+ Multi-Floor Worlds, 3,600 Quests, WA26 Real Estate, and Five Doors v79.0.0 Native Apps.',
+  'All 80 60-Second Broadcast Diamond Commercials (DC-01 through DC-80, "A PROVADIA Production.", 0 Flow credit burn, silent-loop by default with 1-tap spatial audio unmute) run inside /v77-hypercity/ across #547 Folded-Crystal Portals, the 36-Screen EYE OF ETERNITY Showroom, and W22 Premiere Cinema kiosks covering all 495 Free In-City Softwares, 13 Macro-Districts, 206 Multi-Floor Realms, 1,041 Walkable Floor Slabs, 3,600 Quests, WA26 Real Estate, and Five Doors v79.0.0 Native Apps.',
   JSON.stringify({ count: 80, flowCreditBurnUsd: 0, credit: 'A PROVADIA Production.' })
 );
 
@@ -239,17 +321,23 @@ db.exec("INSERT INTO docs_fts(docs_fts) VALUES('rebuild');");
 db.exec('COMMIT;');
 
 // Forensic Audit Verification on Vault
+const integrityCheck = db.prepare('PRAGMA integrity_check').get()?.integrity_check;
 const counts = db.prepare('SELECT category, COUNT(*) AS n FROM docs GROUP BY category ORDER BY category').all();
 const legacyBotHits = db.prepare("SELECT COUNT(*) AS n FROM docs WHERE body LIKE '%OneJobKitsBot%' OR title LIKE '%OneJobKitsBot%'").get().n;
 const rawEmailHits = db.prepare("SELECT COUNT(*) AS n FROM docs WHERE body LIKE '%@gmail.com%' OR body LIKE '%@onejobkits.com%'").get().n;
 const staleRehearsalHits = db.prepare("SELECT COUNT(*) AS n FROM docs WHERE body LIKE '%signAllowed: false%' OR body LIKE '%signAllowed = false%'").get().n;
+const staleFloorMismatchHits = db.prepare("SELECT COUNT(*) AS n FROM docs WHERE body LIKE '%742+%' OR body LIKE '%748+%' OR title LIKE '%742+%' OR title LIKE '%748+%'").get().n;
 db.close();
 
+const brainParity = fs.existsSync(BRAIN_TXT_DST) && fs.readFileSync(BRAIN_TXT_SRC, 'utf8') === fs.readFileSync(BRAIN_TXT_DST, 'utf8');
+
 const summary = {
-  ok: legacyBotHits === 0 && rawEmailHits === 0 && staleRehearsalHits === 0,
+  ok: integrityCheck === 'ok' && brainParity && legacyBotHits === 0 && rawEmailHits === 0 && staleRehearsalHits === 0 && staleFloorMismatchHits === 0,
   syncedAtUtc: new Date().toISOString(),
   vaultPath: VAULT_PATH,
+  sqliteIntegrityCheck: integrityCheck,
   brainPromptPath: BRAIN_TXT_DST,
+  brainPromptParityOk: brainParity,
   brainPromptSha256: crypto.createHash('sha256').update(brainTxt).digest('hex'),
   categoriesIndexed: counts,
   totalDocsIndexed: counts.reduce((acc, r) => acc + Number(r.n), 0),
@@ -258,9 +346,9 @@ const summary = {
     zeroOneJobKitsBotStrings: legacyBotHits === 0,
     zeroExposedRawEmails: rawEmailHits === 0,
     zeroStaleSignAllowedFalse: staleRehearsalHits === 0,
+    zeroStale742or748FloorStrings: staleFloorMismatchHits === 0,
     rawGgufWeightsTouched: 0,
   },
 };
-fs.copyFileSync('/opt/provadia/v79/sync_dual_model_v79_brain.mjs', '/root/provadia-forge/v72_organism/scripts/sync_dual_model_v79_brain.mjs');
 console.log(JSON.stringify(summary, null, 2));
 if (!summary.ok) process.exit(1);

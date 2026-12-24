@@ -100,7 +100,7 @@ export function mountV79FourRailLiveCheckout() {
           <button type="button" id="v79-chk-close" style="background:#172136;color:#f6f1e7;border:1px solid #f5c85b;border-radius:7px;padding:4px 10px;cursor:pointer;">✕</button>
         </div>
         <div style="background:rgba(16,185,129,0.14);border:1px solid #10b981;color:#a7f3d0;padding:10px;border-radius:10px;margin-bottom:10px;font-weight:700;">
-          ✓ All 495 Living Softwares, 173+ Multi-Floor Worlds &amp; 3,600 Quests are 100% Free &amp; Unlocked ($0.00) inside your Companion App.
+          ✓ All 495 Living Softwares, 206 Multi-Floor Realms (1,041 Walkable Floors) &amp; 3,600 Quests are 100% Free &amp; Unlocked ($0.00) inside your Companion App.
         </div>
         <p style="color:#cbd5e1;font-size:12px;">Per Apple App Store 3.1.1 / 3.1.5 Reader Companion guidelines, your existing Citizen Passport deeds sync automatically via Cloud Save without in-binary external checkout links.</p>
       `;
@@ -109,7 +109,36 @@ export function mountV79FourRailLiveCheckout() {
     }
 
     const passportId = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('provadia_citizen_passport')) || 'CITIZEN-PASSPORT';
-    const sessionTok = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('provadia_shield_session')) || `PRV-SESS-${passportId}`;
+    function isCanonicalSignedSessionToken(tok) {
+      if (typeof tok !== 'string' || !tok || tok.startsWith('PRV-SESS-')) return false;
+      if (tok.includes('.') && tok.split('.').length >= 2 && tok.length >= 32) return true;
+      try {
+        const b64 = tok.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((tok.length + 3) % 4);
+        const dec = atob(b64);
+        return dec.startsWith('v79.1|') && dec.split('|').length === 7;
+      } catch (_) { return false; }
+    }
+    async function ensureSignedShieldSession() {
+      try {
+        const existing = sessionStorage.getItem('provadia_shield_session') || '';
+        if (isCanonicalSignedSessionToken(existing)) return existing;
+        if (existing) sessionStorage.removeItem('provadia_shield_session');
+      } catch (_) {}
+      try {
+        const r = await fetch(API_BASE + '/api/security/sessions/issue', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Citizen-Passport': passportId },
+          body: JSON.stringify({ passportId, worldId: 'v77-hypercity' })
+        });
+        const d = await r.json();
+        if (d && d.ok && isCanonicalSignedSessionToken(d.sessionToken)) {
+          try { sessionStorage.setItem('provadia_shield_session', d.sessionToken); } catch (_) {}
+          return d.sessionToken;
+        }
+      } catch (_) {}
+      return '';
+    }
+    void ensureSignedShieldSession();
 
     const isMint = String(skuId).toUpperCase().includes('WA03');
     const coinDiscountLabel = isMint ? '-20% PROVADIA COIN ($196)' : '-10% PROVADIA COIN';
@@ -197,12 +226,15 @@ export function mountV79FourRailLiveCheckout() {
         statusBox.style.color = '#fde68a';
         statusBox.textContent = `Creating server-priced LIVE checkout session (${rail}) for ${skuId}...`;
         try {
+          const signedTok = await ensureSignedShieldSession();
+          const chkHeaders = {
+            'Content-Type': 'application/json',
+            'X-Citizen-Passport': passportId
+          };
+          if (signedTok) chkHeaders['X-Provadia-Session'] = signedTok;
           const resp = await fetch(API_BASE + '/api/checkout/live/create-session', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Provadia-Session': sessionTok
-            },
+            headers: chkHeaders,
             body: JSON.stringify({
               skuId,
               rail,

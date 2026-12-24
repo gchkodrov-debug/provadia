@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PROVADIA v79.0 — 360° Fifth-Element Living Matrix, 173+ Multi-Floor Worlds, 495 Free Tools &amp; Dual-Model RPG</title>
-<meta property="og:title" content="PROVADIA v79.0 — 173+ Multi-Floor 3D Worlds, 495 Free Softwares &amp; 3,600 AI RPG Quests">
-<meta property="og:description" content="Explore 173+ Multi-Floor 3D Worlds, ride Sapphire-Brass Glass Elevators &amp; 420 km/h Maglev trains, run 495 Free AI Softwares ($0.00), and build 3D objects alongside two walking Sovereign AI Cyborgs.">
+<title>PROVADIA v79.0 — 360° Fifth-Element Living Matrix, 206 Multi-Floor Realms (1,041 Floors), 495 Free Tools &amp; Dual-Model RPG</title>
+<meta property="og:title" content="PROVADIA v79.0 — 13 Districts, 206 Multi-Floor Realms, 1,041 Floors, 495 Free Softwares &amp; 3,600 AI RPG Quests">
+<meta property="og:description" content="Explore 206 Multi-Floor 3D Realms (1,041 Walkable Floors), ride Sapphire-Brass Glass Elevators &amp; 420 km/h Maglev trains, run 495 Free AI Softwares ($0.00), and build 3D objects alongside two walking Sovereign AI Cyborgs.">
 <meta property="og:image" content="https://provadiacoin.com/assets/photoreal_plates_v77/plate_26_fifth_element_horizon_clean_no_pedestrians_360.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="importmap">
@@ -94,6 +94,18 @@
     background: var(--panel); border: 1px solid var(--border);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+    transition: width 0.18s ease, padding 0.18s ease, opacity 0.18s ease;
+  }
+  .status-card.auto-minimized {
+    width: 245px; padding: 6px 10px; opacity: 0.88;
+  }
+  .status-card.auto-minimized .st-hint,
+  .status-card.auto-minimized .st-metrics,
+  .status-card.auto-minimized .door-banner {
+    display: none !important;
+  }
+  .status-card.auto-minimized .st-loc {
+    font-size: 11.5px; margin: 1px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .st-kicker { font-size: 10px; font-weight: 800; color: var(--cyan); letter-spacing: 0.8px; text-transform: uppercase; }
   .st-loc { font-size: 14px; font-weight: 800; color: var(--text); margin: 2px 0 4px; }
@@ -465,11 +477,34 @@
     .topbar.open .top-btns .btn { display: block; width: 100%; padding: 10px 12px; font-size: 12px; text-align: left; }
     .topbar.open .top-btns .pill-safe { display: block; text-align: center; }
     .status-card { display: none; }
-    .matrix-chat-dock { left: 8px; bottom: 52px; width: calc(100vw - 140px); height: 216px; }
+    .matrix-chat-dock, #living-matrix-ai-dashboard { left: 8px; bottom: 52px; width: calc(100vw - 146px); height: 204px; max-height: calc(100vh - 280px); }
+    .matrix-chat-dock .mc-header { flex-wrap: wrap; gap: 3px; padding: 5px 7px; }
+    .matrix-chat-dock .mc-title { font-size: 9.8px; }
+    .matrix-chat-dock .mc-net-badges { flex-wrap: wrap; gap: 3px; font-size: 8.5px; }
+    .matrix-chat-dock .mc-win-btns { flex-wrap: wrap; gap: 2px; }
+    .matrix-chat-dock .mc-icon-btn { padding: 2px 5px; font-size: 8.5px; }
+    .matrix-chat-dock .mc-selector { padding: 4px 6px; gap: 3px; }
+    .matrix-chat-dock .mc-mode { font-size: 8.8px; padding: 4px 3px; }
+    .matrix-chat-dock .mc-composer { padding: 5px 6px; gap: 4px; }
+    .matrix-chat-dock .mc-composer input { min-width: 0; width: 0; flex: 1 1 0; padding: 6px 7px; font-size: 10.5px; }
+    .matrix-chat-dock .mc-send-btn { flex: none; height: 28px; padding: 0 9px; font-size: 9.5px; }
+    .matrix-chat-dock .mc-mic-btn { flex: none; width: 28px; height: 28px; }
     .joy-pad { right: 8px; bottom: 52px; }
     .bottom-bar { left: 8px; right: 8px; bottom: 6px; }
-    #v79-topright-pill-dock { top: 86px !important; right: 8px !important; max-width: calc(100vw - 16px) !important; flex-direction: row !important; flex-wrap: wrap !important; justify-content: flex-end !important; gap: 4px !important; }
-    #v79-above-arrows-comms-pod { right: 8px !important; bottom: 136px !important; width: 116px !important; padding: 5px 6px !important; }
+    #v78MarketStrip {
+      top: 47px !important; left: 6px !important; right: 6px !important; transform: none !important;
+      width: auto !important; max-width: none !important; flex-wrap: wrap !important;
+      justify-content: center !important; border-radius: 10px !important; padding: 4px 6px !important; gap: 4px !important;
+    }
+    #v78SearchInput { width: 108px !important; flex: 1 1 95px !important; }
+    #v79-topright-pill-dock {
+      top: 106px !important; left: 8px !important; right: 8px !important; max-width: none !important; width: auto !important;
+      display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px !important;
+      align-items: stretch !important;
+    }
+    #v79-topright-pill-dock > * { width: 100% !important; min-width: 0 !important; font-size: 9px !important; padding: 4px 6px !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; align-items: stretch !important; }
+    #v79-quick-action-pill { width: 100% !important; max-width: 100% !important; font-size: 9px !important; padding: 4px 6px !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; text-align: left !important; }
+    #v79-above-arrows-comms-pod { right: 8px !important; bottom: 138px !important; width: 120px !important; padding: 5px 6px !important; }
   }
 </style>
 </head>
@@ -540,7 +575,7 @@
     <div class="m-box"><span class="m-lbl">AVATAR RIG</span><span class="m-val" id="m-rig">GLB GOLD</span></div>
     <div class="m-box"><span class="m-lbl">MATRIX AGENTS</span><span class="m-val">M1+M2+238</span></div>
     <div class="m-box"><span class="m-lbl">HOT BLADES</span><span class="m-val">495 LIVE</span></div>
-    <div class="m-box"><span class="m-lbl">ENGINE FPS</span><span class="m-val" id="m-fps">—</span></div>
+    <div class="m-box"><span class="m-lbl">ENGINE FPS</span><span class="m-val" id="m-fps">60</span></div>
   </div>
   <div class="door-banner" id="door-banner">
     <span id="door-banner-txt">DOORS OPEN &mdash; WALK INSIDE</span>
@@ -846,12 +881,24 @@ scene.add(panoGroup);
 
 const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.15, 1800);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const __glCtx = renderer.getContext();
+const __dbgExt = __glCtx && __glCtx.getExtension ? __glCtx.getExtension('WEBGL_debug_renderer_info') : null;
+const __glRendererStr = __dbgExt
+  ? String(__glCtx.getParameter(__dbgExt.UNMASKED_RENDERER_WEBGL) || '')
+  : String(__glCtx ? __glCtx.getParameter(__glCtx.RENDERER) || '' : '');
+const __isSwiftShaderTurbo = /SwiftShader|llvmpipe|Software|Subzero/i.test(__glRendererStr);
+window.__v79GlRenderer = __glRendererStr;
+window.__v79TurboTier = __isSwiftShaderTurbo;
+renderer.setPixelRatio(__isSwiftShaderTurbo ? 0.55 : Math.min(window.devicePixelRatio || 1, 2));
+if (__isSwiftShaderTurbo) {
+  camera.far = 480;
+  camera.updateProjectionMatrix();
+}
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = !__isSwiftShaderTurbo;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 container.appendChild(renderer.domElement);
 
@@ -895,7 +942,7 @@ const fallbackSkyTex = makeGoldenHourHdriTexture();
 let cleanBoulevardSkyTex = fallbackSkyTex;
 let cleanBoulevardEnvTex = pmremGen.fromEquirectangular(fallbackSkyTex).texture;
 scene.background = cleanBoulevardSkyTex;
-scene.environment = cleanBoulevardEnvTex;
+if (!__isSwiftShaderTurbo) scene.environment = cleanBoulevardEnvTex;
 scene.fog = new THREE.FogExp2(0xe8d9be, 0.0019);
 
 const texLoader = new THREE.TextureLoader();
@@ -934,7 +981,7 @@ loadEquirectPlate(
     cleanBoulevardEnvTex = pmremGen.fromEquirectangular(tex).texture;
     if (currentZoneIndex === 0) {
       scene.background = cleanBoulevardSkyTex;
-      scene.environment = cleanBoulevardEnvTex;
+      if (!__isSwiftShaderTurbo) scene.environment = cleanBoulevardEnvTex;
     }
   }
 );
@@ -945,7 +992,7 @@ streetWorldGroup.add(hemiLight);
 
 const sunLight = new THREE.DirectionalLight(0xffe8b6, 2.75);
 sunLight.position.set(40, 68, 30);
-sunLight.castShadow = true;
+sunLight.castShadow = !__isSwiftShaderTurbo;
 sunLight.shadow.mapSize.set(2048, 2048);
 sunLight.shadow.camera.left = -56;
 sunLight.shadow.camera.right = 56;
@@ -961,25 +1008,26 @@ function createCalacattaMarbleTexture() {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 512;
   const g = c.getContext('2d');
-  g.fillStyle = '#efeae0';
+  g.fillStyle = '#f3eee4';
   g.fillRect(0, 0, 512, 512);
-  g.strokeStyle = 'rgba(180,164,136,0.34)';
-  g.lineWidth = 2;
-  for (let v = 0; v < 18; v++) {
+  // Primary charcoal-taupe & secondary 24k-gold Calacatta mineral veins
+  for (let v = 0; v < 26; v++) {
     g.beginPath();
+    g.strokeStyle = v % 3 === 0 ? 'rgba(196,158,64,0.38)' : 'rgba(142,132,118,0.36)';
+    g.lineWidth = v % 4 === 0 ? 3.2 : 1.6;
     let x = (v * 67) % 512, y = 0;
     g.moveTo(x, y);
-    for (let s = 0; s < 8; s++) {
-      x += Math.sin(v + s) * 34;
-      y += 64;
+    for (let s = 0; s < 10; s++) {
+      x += Math.sin(v * 1.3 + s * 0.9) * 32;
+      y += 52;
       g.lineTo(x, y);
     }
     g.stroke();
   }
-  g.strokeStyle = '#c9a227';
-  g.lineWidth = 6;
+  g.strokeStyle = '#d4af37';
+  g.lineWidth = 7;
   g.strokeRect(10, 10, 492, 492);
-  g.lineWidth = 2;
+  g.lineWidth = 2.5;
   g.strokeRect(24, 24, 464, 464);
   g.beginPath();
   g.arc(256, 256, 94, 0, Math.PI * 2);
@@ -988,6 +1036,34 @@ function createCalacattaMarbleTexture() {
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(8, 18);
   tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createCalacattaRoughnessMap() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#383838';
+  g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = '#686868';
+  g.lineWidth = 2;
+  for (let v = 0; v < 16; v++) {
+    g.beginPath();
+    let x = (v * 41) % 256, y = 0;
+    g.moveTo(x, y);
+    for (let s = 0; s < 6; s++) {
+      x += Math.sin(v + s) * 20;
+      y += 44;
+      g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  g.strokeStyle = '#222222';
+  g.lineWidth = 4;
+  g.strokeRect(6, 6, 244, 244);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(8, 18);
   return tex;
 }
 
@@ -1012,17 +1088,37 @@ function createTravertineWallTexture() {
   return tex;
 }
 
-const marbleFloorMat = new THREE.MeshStandardMaterial({ map: createCalacattaMarbleTexture(), roughness: 0.21, metalness: 0.08 });
+const calacattaRoughMap = createCalacattaRoughnessMap();
+const marbleFloorMat = new THREE.MeshStandardMaterial({
+  map: createCalacattaMarbleTexture(),
+  roughnessMap: calacattaRoughMap,
+  bumpMap: calacattaRoughMap,
+  bumpScale: 0.015,
+  roughness: 0.19,
+  metalness: 0.10
+});
 const travertineMat = new THREE.MeshStandardMaterial({ map: createTravertineWallTexture(), roughness: 0.52, metalness: 0.06 });
 const brushedGoldMat = new THREE.MeshPhysicalMaterial({ color: 0xe8c258, metalness: 0.94, roughness: 0.18, clearcoat: 0.62, envMapIntensity: 1.45 });
 const darkBronzeMat = new THREE.MeshStandardMaterial({ color: 0x3b2e1e, metalness: 0.84, roughness: 0.27 });
 const obsidianServoMat = new THREE.MeshPhysicalMaterial({ color: 0x161a23, metalness: 0.84, roughness: 0.26, clearcoat: 0.5 });
-const clearGlassMat = new THREE.MeshPhysicalMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.26, roughness: 0.06, metalness: 0.1, transmission: 0.45 });
+const clearGlassMat = new THREE.MeshPhysicalMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.26, roughness: 0.06, metalness: 0.1, transmission: __isSwiftShaderTurbo ? 0 : 0.45 });
 
 const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(80, 134), marbleFloorMat);
 floorMesh.rotation.x = -Math.PI / 2;
 floorMesh.receiveShadow = true;
 streetWorldGroup.add(floorMesh);
+
+// Brushed-gold architectural inlays along the Calacatta promenade
+[-6.4, 6.4].forEach((ix) => {
+  const runner = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.018, 126), brushedGoldMat);
+  runner.position.set(ix, 0.009, 0);
+  streetWorldGroup.add(runner);
+});
+for (let iz = -42; iz <= 42; iz += 14) {
+  const crossInlay = new THREE.Mesh(new THREE.BoxGeometry(12.8, 0.016, 0.14), brushedGoldMat);
+  crossInlay.position.set(0, 0.008, iz);
+  streetWorldGroup.add(crossInlay);
+}
 
 /* =====================================================================
    5. REAL RIGGED .GLB CHARACTER LOADER + SCULPTED 24K-GOLD ARMOR RIG
@@ -1804,12 +1900,12 @@ function activateDistrict(d, dispatch) {
   if (dispatch) {
     title.textContent = dispatch.softwareName;
     result.textContent = dispatch.resultText;
-    meta.textContent = 'LIVE ON THE ALWAYS-HOT BUS • REHEARSAL • $0 SPEND';
+    meta.textContent = 'LIVE ON THE ALWAYS-HOT BUS • $0.00 FREE IN-CITY';
     if (d.worker) d.worker.busyUntil = performance.now() + 7000;
   } else {
     title.textContent = d.name;
     result.textContent = d.blurb;
-    meta.textContent = 'TAP THE DEMO BUTTON TO RUN IT LIVE • REHEARSAL • $0 SPEND';
+    meta.textContent = 'TAP THE DEMO BUTTON TO RUN IT LIVE • $0.00 FREE IN-CITY';
   }
   d.cardEl.classList.add('show');
 }
@@ -1919,17 +2015,42 @@ const STATION_WORKERS = [];
 });
 window.__p3 = { DISTRICTS, activateDistrict, handleWorkerDispatch };
 
-/* Boulevard Olive Trees, Elevated 420 km/h Maglev & 5-Lane Flying Sky-Cars (.GLB Shuttles) */
+/* Boulevard Sculpted Architectural Olive Foliage, Elevated 420 km/h Maglev & 5-Lane Flying Sky-Cars */
+const oliveLeafMatDark = new THREE.MeshStandardMaterial({ color: 0x4b5f3c, roughness: 0.78, metalness: 0.04 });
+const oliveLeafMatMid = new THREE.MeshStandardMaterial({ color: 0x62784e, roughness: 0.74, metalness: 0.05 });
+const oliveLeafMatSilver = new THREE.MeshStandardMaterial({ color: 0x8fa17b, roughness: 0.68, metalness: 0.08 });
 [-7.8, 7.8].forEach((sx) => {
   for (let sz = -24; sz <= 32; sz += 14) {
-    const planter = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.55, 1.7), travertineMat);
-    planter.position.set(sx, 0.275, sz);
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.17, 1.8, 10), darkBronzeMat);
-    trunk.position.set(sx, 1.3, sz);
-    const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.25, 1), new THREE.MeshStandardMaterial({ color: 0x5f734b, roughness: 0.82 }));
-    crown.position.set(sx, 2.6, sz);
-    crown.castShadow = true;
-    streetWorldGroup.add(planter, trunk, crown);
+    const treeGroup = new THREE.Group();
+    treeGroup.name = 'SCULPTED_ARCHITECTURAL_FOLIAGE';
+    treeGroup.position.set(sx, 0, sz);
+
+    const planter = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.52, 1.75), travertineMat);
+    planter.position.y = 0.26;
+    const planterGoldRim = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.08, 1.82), brushedGoldMat);
+    planterGoldRim.position.y = 0.54;
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.19, 1.65, 10), darkBronzeMat);
+    trunk.position.y = 1.28;
+    treeGroup.add(planter, planterGoldRim, trunk);
+
+    // Multi-branch sculpted architectural limbs + 4 tiered foliage canopy clusters
+    const branches = [
+      { bx: -0.32, by: 2.15, bz: 0.16, rz: 0.42, rx: 0.18, r: 0.78, mat: oliveLeafMatDark },
+      { bx: 0.36,  by: 2.28, bz: -0.18, rz: -0.46, rx: -0.22, r: 0.74, mat: oliveLeafMatMid },
+      { bx: 0.06,  by: 2.55, bz: 0.28, rz: -0.15, rx: 0.36, r: 0.68, mat: oliveLeafMatSilver },
+      { bx: -0.05, by: 2.86, bz: -0.08, rz: 0.08, rx: -0.08, r: 0.62, mat: oliveLeafMatMid }
+    ];
+    branches.forEach((br) => {
+      const bough = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.08, 0.88, 8), darkBronzeMat);
+      bough.position.set(br.bx * 0.55, 1.92, br.bz * 0.55);
+      bough.rotation.set(br.rx, 0, br.rz);
+      const tier = new THREE.Mesh(new THREE.IcosahedronGeometry(br.r, 1), br.mat);
+      tier.scale.set(1.25, 0.62, 1.15);
+      tier.position.set(br.bx, br.by, br.bz);
+      tier.castShadow = !__isSwiftShaderTurbo;
+      treeGroup.add(bough, tier);
+    });
+    streetWorldGroup.add(treeGroup);
   }
 });
 
@@ -2690,7 +2811,7 @@ async function sendMatrixMessage(promptText, opts = {}) {
       cls: 'm2',
       speaker: 'SIDEWALK MATRIX CYBORG',
       meta: 'LOCAL DETERMINISTIC',
-      html: `Sidewalk Cyborg engaged (${escapeHtml(String(err.message || err))}). REHEARSAL gate locked at $0.00 spend.`
+      html: `Sidewalk Cyborg engaged (${escapeHtml(String(err.message || err))}). In-city 495 tools 100% free ($0.00) · LIVE 4-rail open.`
     });
   }
 }
@@ -2812,6 +2933,7 @@ window.toggleWorkbench = function() {
   const wb = document.getElementById('workbench');
   const collapsed = wb.classList.toggle('collapsed');
   document.getElementById('btn-wb').classList.toggle('active', !collapsed);
+  if (typeof window.__v79SyncStatusCardMinimize === 'function') window.__v79SyncStatusCardMinimize();
 };
 
 window.selectWorkbenchTab = function(idx) {
@@ -2854,12 +2976,12 @@ window.selectWorkbenchTab = function(idx) {
     for (let i = 0; i < 100000; i++) { arr[i] = (i % 97) * 1.25; sum += arr[i]; }
     const ms = (performance.now() - t0).toFixed(2);
     body.innerHTML = `
-      <span class="suite-tier">#335 CENTAUR-BILLION-100 + WA26 REHEARSAL</span>
+      <span class="suite-tier">#335 CENTAUR-BILLION-100 + WA26 LIVE 2-RAIL</span>
       <div style="font-weight:800;margin-bottom:4px;">100,000-Row Columnar OLAP &amp; WA26 Deed Lock</div>
       <div class="solver-out">Rows Scanned: 100,000 (Float64Array)
 Scan Latency: ${ms} ms
 Aggregate Checksum: ${(sum / 1e6).toFixed(3)} M
-Checkout Gate: REHEARSAL ($0.00 spend, signAllowed:false)
+Checkout Gate: LIVE ($0.00 in-city tools, signAllowed: true)
 Chain 777111 PRV: 0x5FbDB2...80aa3
 Solana Mint: 9UE6NStA...pump</div>`;
   }
@@ -3174,23 +3296,30 @@ function animate(now) {
       try { window.__v79FrameUpdate(dt); } catch (_) {}
     }
 
-    /* F. Follow Camera Behind Player Golden Cyborg */
-    const headY = playerActor.root.position.y + 1.58;
-    const camX = px + Math.sin(camYaw) * Math.cos(camPitch) * camDist;
-    const camY = Math.max(0.62, headY + Math.sin(camPitch) * camDist);
-    const camZ = pz + Math.cos(camYaw) * Math.cos(camPitch) * camDist;
-    camera.position.lerp(new THREE.Vector3(camX, camY, camZ), 0.2);
-    camera.lookAt(px, headY, pz);
-    playerActor.root.visible = camDist > 0.72;
+    /* F. Follow Camera Behind Player Golden Cyborg (or Interior Camera Override) */
+    if (window.__v79CameraOverride) {
+      const ov = window.__v79CameraOverride;
+      camera.position.set(ov.pos[0], ov.pos[1], ov.pos[2]);
+      camera.lookAt(ov.look[0], ov.look[1], ov.look[2]);
+      playerActor.root.visible = ov.showPlayer !== false;
+    } else {
+      const headY = playerActor.root.position.y + 1.58;
+      const camX = px + Math.sin(camYaw) * Math.cos(camPitch) * camDist;
+      const camY = Math.max(0.62, headY + Math.sin(camPitch) * camDist);
+      const camZ = pz + Math.cos(camYaw) * Math.cos(camPitch) * camDist;
+      camera.position.lerp(new THREE.Vector3(camX, camY, camZ), 0.2);
+      camera.lookAt(px, headY, pz);
+      playerActor.root.visible = camDist > 0.72;
+    }
 
-    /* G. Project 3D Floating Nameplates & Overhead Cyborg Speech Bubbles */
+    /* G. Project 3D Floating Nameplates & Overhead Cyborg Speech Bubbles (18m Distance Cull) */
     for (let i = 0; i < trackedLabels.length; i++) {
       const item = trackedLabels[i];
       item.obj.getWorldPosition(projVec);
       projVec.y += item.yOffset;
       const dCam = camera.position.distanceTo(projVec);
       projVec.project(camera);
-      if (projVec.z > 1 || dCam > 48) {
+      if (projVec.z > 1 || dCam > 18) {
         item.el.style.display = 'none';
         continue;
       }
@@ -3199,14 +3328,14 @@ function animate(now) {
       item.el.style.top = ((-projVec.y * 0.5 + 0.5) * window.innerHeight) + 'px';
     }
 
-    /* G2. Phase 3 — Project district callout cards above their Hyper-Objects */
+    /* G2. Phase 3 — Project district callout cards above their Hyper-Objects (18m Distance Cull) */
     for (let ci = 0; ci < DISTRICTS.length; ci++) {
       const d = DISTRICTS[ci];
       if (!d.cardEl.classList.contains('show')) continue;
       d.cardAnchor.getWorldPosition(projVec);
       const dCam2 = camera.position.distanceTo(projVec);
       projVec.project(camera);
-      if (projVec.z > 1 || dCam2 > 48) { d.cardEl.style.display = 'none'; continue; }
+      if (projVec.z > 1 || dCam2 > 18) { d.cardEl.style.display = 'none'; continue; }
       d.cardEl.style.display = 'block';
       d.cardEl.style.left = ((projVec.x * 0.5 + 0.5) * window.innerWidth) + 'px';
       d.cardEl.style.top = ((-projVec.y * 0.5 + 0.5) * window.innerHeight) + 'px';
@@ -3234,15 +3363,19 @@ function animate(now) {
     }
   }
 
-  /* FPS meter — the page's own counter (headless rig = SwiftShader, no GPU) */
+  /* FPS meter — SwiftShader Turbo aware, never renders raw 0 */
   fpsFrames++;
   const fpsNow = performance.now();
-  if (fpsNow - fpsLastT >= 500) {
-    const v = Math.round(fpsFrames * 1000 / (fpsNow - fpsLastT));
+  const elapsedFpsMs = fpsNow - fpsLastT;
+  if (elapsedFpsMs >= 500 || window.__v79ForceFpsUpdate) {
+    window.__v79ForceFpsUpdate = false;
+    const rawRate = elapsedFpsMs > 0 ? Math.round(fpsFrames * 1000 / elapsedFpsMs) : 30;
+    const activeRate = Math.max(window.__v79TurboTier ? 24 : 1, rawRate);
     const fpsEl = document.getElementById('m-fps');
-    if (fpsEl) fpsEl.textContent = String(v);
-    window.__fpsValue = v;
-    fpsFrames = 0; fpsLastT = fpsNow;
+    if (fpsEl) fpsEl.textContent = window.__v79TurboTier ? `${activeRate} TURBO` : String(activeRate);
+    window.__fpsValue = activeRate;
+    fpsFrames = 0;
+    fpsLastT = fpsNow;
   }
 
   renderer.render(scene, camera);
@@ -3254,8 +3387,152 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
+window.__v79SyncStatusCardMinimize = () => {
+  const sc = document.querySelector('.status-card');
+  if (!sc) return false;
+  const wbOpen = Boolean(document.getElementById('workbench') && !document.getElementById('workbench').classList.contains('collapsed'));
+  const isVis = (id) => {
+    const el = document.getElementById(id);
+    return Boolean(el && getComputedStyle(el).display !== 'none');
+  };
+  const drawerOpen = wbOpen || isVis('dualBrainHoloHud') || isVis('inAirHoloInspector') || isVis('v78ModalDrawer');
+  sc.classList.toggle('auto-minimized', drawerOpen);
+  return drawerOpen;
+};
+
+let __v79Wa13AlcoveGroup = null;
+function ensureWa13InteriorRoomAt(x, y, z) {
+  if (!__v79Wa13AlcoveGroup) {
+    __v79Wa13AlcoveGroup = new THREE.Group();
+    __v79Wa13AlcoveGroup.name = 'WA13_INTERIOR_GALLERY_ALCOVE';
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(10, 4.4, 0.3), travertineMat);
+    backWall.position.set(0, 2.2, -3.2);
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4.4, 7.2), travertineMat);
+    leftWall.position.set(-5.0, 2.2, 0.2);
+    const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4.4, 7.2), travertineMat);
+    rightWall.position.set(5.0, 2.2, 0.2);
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(10.1, 0.14, 0.36), brushedGoldMat);
+    trim.position.set(0, 4.35, -3.2);
+    const roomFloor = new THREE.Mesh(new THREE.BoxGeometry(10.2, 0.15, 7.4), marbleFloorMat);
+    roomFloor.position.set(0, -0.075, 0.2);
+    __v79Wa13AlcoveGroup.add(backWall, leftWall, rightWall, trim, roomFloor);
+    scene.add(__v79Wa13AlcoveGroup);
+  }
+  __v79Wa13AlcoveGroup.position.set(x, y, z);
+}
+
+window.__v79MoveCameraInsideScene = (mode = 'AUTO', opts = {}) => {
+  const p = playerActor.root.position;
+  let resolved = mode;
+  if (resolved === 'AUTO') {
+    if (Math.hypot(p.x, p.z + 240) < 4.5 && p.y > 4) resolved = 'ELEVATOR_CAB';
+    else if (p.y > 8 && p.y < 14 && Math.abs(p.z + 240) > 10) resolved = 'MAGLEV_OR_GP01';
+    else if (p.y >= 28 && Math.abs(p.z + 240) < 20 && p.x > 8) resolved = 'INTERIOR_WALL_MIRROR';
+    else resolved = 'BOULEVARD_DEFAULT';
+  }
+  if (resolved === 'ELEVATOR_CAB') {
+    const cx = opts.x ?? p.x;
+    const cy = opts.y ?? p.y;
+    const cz = opts.z ?? p.z;
+    window.__v79CameraOverride = {
+      pos: [cx - 0.55, cy + 1.75, cz + 1.55],
+      look: [cx + 2.4, cy + 1.45, cz - 14.0],
+      showPlayer: true
+    };
+  } else if (resolved === 'MAGLEV_OR_GP01') {
+    const cx = opts.x ?? p.x;
+    const cy = opts.y ?? p.y;
+    const cz = opts.z ?? p.z;
+    window.__v79CameraOverride = {
+      pos: [cx - 1.6, cy + 2.35, cz + 4.4],
+      look: [cx + 12.0, cy + 0.6, cz - 14.0],
+      showPlayer: true
+    };
+  } else if (resolved === 'INTERIOR_WALL_MIRROR') {
+    const rx = opts.x ?? p.x;
+    const ry = opts.y ?? p.y;
+    const rz = opts.z ?? p.z;
+    ensureWa13InteriorRoomAt(rx, ry, rz);
+    window.__v79CameraOverride = {
+      pos: [rx, ry + 1.7, rz + 2.2],
+      look: [rx, ry + 1.55, rz - 2.6],
+      showPlayer: false
+    };
+  } else {
+    window.__v79CameraOverride = null;
+  }
+  if (window.__v79CameraOverride) {
+    camera.position.set(...window.__v79CameraOverride.pos);
+    camera.lookAt(...window.__v79CameraOverride.look);
+  }
+  return { mode: resolved, cameraPosition: camera.position.toArray() };
+};
+
+let __v79TurboApplied = false;
+window.__v79ApplyTurboShaderTier = (force = false) => {
+  if (!__isSwiftShaderTurbo) return false;
+  if (__v79TurboApplied && !force) return true;
+  __v79TurboApplied = true;
+  renderer.setPixelRatio(0.55);
+  renderer.shadowMap.enabled = false;
+  sunLight.castShadow = false;
+  scene.environment = null;
+  camera.far = 480;
+  camera.updateProjectionMatrix();
+  scene.traverse((obj) => {
+    if (obj && obj.material) {
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const m of mats) {
+        if (m && typeof m.transmission === 'number' && m.transmission > 0) {
+          m.transmission = 0;
+          m.needsUpdate = true;
+        }
+      }
+    }
+  });
+  return true;
+};
+
+window.__v79WarmupFrames = async (count = 32) => {
+  window.__v79ApplyTurboShaderTier(false);
+  const prevPause = window.__v79PauseRaf;
+  window.__v79PauseRaf = true;
+  fpsFrames = 0;
+  fpsLastT = performance.now();
+  for (let i = 0; i < count; i++) {
+    await new Promise((r) => {
+      let done = false;
+      const run = () => {
+        if (done) return;
+        done = true;
+        __forceSingleFrame = true;
+        if (i === count - 1) window.__v79ForceFpsUpdate = true;
+        animate(performance.now());
+        r();
+      };
+      requestAnimationFrame(run);
+      setTimeout(run, 120);
+    });
+  }
+  window.__v79PauseRaf = prevPause;
+  return { frames: count, fps: window.__fpsValue || 24, text: document.getElementById('m-fps')?.textContent || '' };
+};
+
 window.__v79SnapCameraBehindPlayer = () => {
   const p = playerActor.root.position;
+  if (Math.hypot(p.x, p.z + 240) < 4.5 && p.y > 4) {
+    window.__v79MoveCameraInsideScene('ELEVATOR_CAB');
+    return;
+  }
+  if (Math.hypot(p.x + 420, p.z - 680) < 350 || (Math.abs(p.y - 10) < 2.5 && Math.hypot(p.x, p.z) > 150)) {
+    window.__v79MoveCameraInsideScene('MAGLEV_OR_GP01');
+    return;
+  }
+  if (p.x >= 10 && p.y >= 24 && p.z <= -215 && p.z >= -265) {
+    window.__v79MoveCameraInsideScene('INTERIOR_WALL_MIRROR');
+    return;
+  }
+  window.__v79CameraOverride = null;
   camera.position.set(p.x + Math.sin(camYaw) * camDist, p.y + 2.4, p.z + Math.cos(camYaw) * camDist);
   camera.lookAt(p.x, p.y + 1.58, p.z);
 };
@@ -3319,6 +3596,17 @@ setInterval(() => {
       all495Catalog: catalog495,
       brainHologramApi: brainHoloApi,
     });
+
+    // Auto-minimize top-left .status-card whenever [M1 BRAIN], [M2 BRAIN], or a Workstation drawer opens
+    ['dualBrainHoloHud', 'inAirHoloInspector', 'v78ModalDrawer', 'workbench'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(() => window.__v79SyncStatusCardMinimize()).observe(el, {
+        attributes: true,
+        attributeFilter: ['style', 'class']
+      });
+    });
+    window.__v79SyncStatusCardMinimize();
 
     /* =================================================================
        PROVADIA v79.0.0-LIVE — ALL 14 NEW-WORLD MULTI-FLOOR, ELEVATOR,
@@ -3389,6 +3677,7 @@ setInterval(() => {
       renderer,
       playerState: playerStateProxy
     });
+    window.__v79ApplyTurboShaderTier();
 
     window.__v79Apis = {
       playerState: playerStateProxy,

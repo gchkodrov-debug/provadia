@@ -10,7 +10,7 @@
   .brass-latch{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:linear-gradient(180deg,rgba(36,29,13,.95),rgba(15,12,6,.98));color:var(--gold-bright);border:1px solid rgba(228,198,91,.48);clip-path:polygon(7px 0%,calc(100% - 7px) 0%,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0% calc(100% - 7px),0% 7px);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;}
   .brass-latch.active,.brass-latch:hover{background:linear-gradient(180deg,#E4C65B,#B78E1A);color:#060503;}
   #app{display:grid;grid-template-rows:auto 1fr auto;width:100vw;height:100vh;background:#050505;}
-  header,footer{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--gold-line);background:#070709;}
+  header,footer{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--gold-line);background:#070709;gap:10px;}
   footer{border-bottom:none;border-top:1px solid var(--gold-line);}
   main{display:grid;grid-template-columns:300px 1fr 350px;height:100%;overflow:hidden;}
   .pane{padding:14px;overflow-y:auto;border-right:1px solid rgba(228,198,91,.16);}
@@ -26,17 +26,20 @@
     <div style="display:flex;align-items:center;gap:10px;">
       <a class="brass-latch" id="returnMetropolisBtn" href="/v77-hypercity/">← RETURN TO METROPOLIS</a>
       <div>
-        <div style="font-size:9.5px;letter-spacing:.15em;color:var(--gold-24k);font-weight:700;">M1_ARCHITECT_BRAIN • LANE_13_PLANETARY_INFRA_NONWEB3 • CITIZEN PASSPORT</div>
+        <div style="font-size:9.5px;letter-spacing:.15em;color:var(--gold-24k);font-weight:700;">M1_ARCHITECT_BRAIN • LANE_13_PLANETARY_INFRA_NONWEB3 • PLANETARY_ENTERPRISE_INFRA_214 • CITIZEN PASSPORT</div>
         <div style="font-family:Cinzel,Georgia,serif;font-size:15px;font-weight:700;">SW-214 — #214 — PROVADIA Software #214 — SUITE-NWA2-100: $600B–$700B/Yr Planetary Omnichannel Retail Supply-Chain, Cold-Chain FEFO & Warehouse Robotics 100</div>
       </div>
     </div>
-    <span class="brass-latch" style="color:var(--emerald);border-color:rgba(44,230,155,.45);">100% FREE &amp; UNLOCKED FOR ALL CITIZENS ($0.00/MO FOREVER) • 1-OF-1 SKIN VID-0820</span>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="brass-latch" style="color:var(--emerald);border-color:rgba(44,230,155,.45);">100% FREE &amp; UNLOCKED FOR ALL CITIZENS ($0.00/MO FOREVER) • VID-0820</span>
+      <a class="brass-latch" href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener">24/7 SUPPORT</a>
+    </div>
   </header>
   <main>
     <aside class="pane">
-      <div style="font-size:10px;letter-spacing:.14em;color:var(--gold-24k);font-weight:700;margin-bottom:10px;">LIVE DETERMINISTIC PARAMETERS</div>
-      <label style="font-size:11.5px;display:block;margin-bottom:6px;">Enterprise Annual Infra Spend (USD)<input id="v1" data-key="replacedAnnualSaasUsd" type="number" step="any" value="125000" style="width:100%;padding:7px;margin-top:4px;background:#0b0b0f;color:#fff;border:1px solid var(--gold-line);"></label>
-      <label style="font-size:11.5px;display:block;margin-bottom:10px;">Sovereign Perpetual License (USD)<input id="v2" data-key="perpetualPriceUsd" type="number" step="any" value="1499" style="width:100%;padding:7px;margin-top:4px;background:#0b0b0f;color:#fff;border:1px solid var(--gold-line);"></label>
+      <div style="font-size:10px;letter-spacing:.14em;color:var(--gold-24k);font-weight:700;margin-bottom:10px;">TYPED SW-214 DOMAIN PARAMETERS</div>
+      <label style="font-size:11.5px;display:block;margin-bottom:6px;">Annual Cloud/ERP Spend (USD)<input id="v1" name="annualSpendUsd" data-key="annualSpendUsd" type="number" step="any" value="960000" style="width:100%;padding:7px;margin-top:4px;background:#0b0b0f;color:#fff;border:1px solid var(--gold-line);"></label>
+      <label style="font-size:11.5px;display:block;margin-bottom:10px;">Sovereign Suite Deed (USD)<input id="v2" name="perpetualUsd" data-key="perpetualUsd" type="number" step="any" value="28999" style="width:100%;padding:7px;margin-top:4px;background:#0b0b0f;color:#fff;border:1px solid var(--gold-line);"></label>
       <button class="brass-latch active" id="runBtn" style="width:100%;justify-content:center;padding:10px;">RUN LIVE SW-214 SOLVER</button>
       <div style="margin-top:12px;padding:9px;border:1px solid rgba(228,198,91,.22);font-size:11px;line-height:1.5;color:#A9A393;">
         <strong style="color:var(--gold-24k);display:block;margin-bottom:4px;">DOMAIN PRESETS</strong>
@@ -49,13 +52,13 @@
     </aside>
     <section id="stage">
       <canvas id="surferCanvas" width="960" height="600"></canvas>
-      <div class="callout" style="top:8%;left:3%;"><strong style="color:var(--gold-24k);">STRATUM I [KEY 1]</strong><br>100M-SKU CATALOG GRAPH</div>
-      <div class="callout" style="top:8%;right:3%;"><strong style="color:var(--gold-24k);">STRATUM II [KEY 2]</strong><br>SUB-MS GSP AD AUCTION</div>
-      <div class="callout" style="bottom:10%;left:3%;"><strong style="color:var(--gold-24k);">STRATUM III [KEY 3]</strong><br>CLARK-SCARF & FEFO COLD-CHAIN</div>
-      <div class="callout" style="bottom:10%;right:3%;"><strong style="color:var(--gold-24k);">STRATUM IV [KEY 4]</strong><br>PID BUDGET PACER SEAL</div>
+      <div class="callout" style="top:8%;left:3%;"><strong style="color:var(--gold-24k);">STRATUM I [KEY 1]</strong><br>CATALOG/FLOW GRAPH</div>
+      <div class="callout" style="top:8%;right:3%;"><strong style="color:var(--gold-24k);">STRATUM II [KEY 2]</strong><br>SUB-MS AUCTION/OPF</div>
+      <div class="callout" style="bottom:10%;left:3%;"><strong style="color:var(--gold-24k);">STRATUM III [KEY 3]</strong><br>COLD-CHAIN/LEDGER</div>
+      <div class="callout" style="bottom:10%;right:3%;"><strong style="color:var(--gold-24k);">STRATUM IV [KEY 4]</strong><br>3-YR PLANETARY TCO</div>
     </section>
     <aside class="pane right">
-      <div style="font-size:10px;letter-spacing:.14em;color:var(--gold-24k);font-weight:700;margin-bottom:8px;">VERIFIED SOLVER OUTPUT (ZERO INVENTED NUMBERS)</div>
+      <div style="font-size:10px;letter-spacing:.14em;color:var(--gold-24k);font-weight:700;margin-bottom:8px;">VERIFIED SW-214 SOLVER OUTPUT</div>
       <div id="outBox" style="font-family:monospace;font-size:11.5px;line-height:1.55;margin-bottom:12px;">Executing deterministic solver...</div>
       <div style="padding:10px;border:1px solid rgba(0,229,255,.35);margin-bottom:10px;">
         <div style="font-size:10px;letter-spacing:.12em;color:var(--sapphire);font-weight:700;margin-bottom:6px;">DUAL-MODEL LIVE CO-PILOT (:4681 & :4682)</div>
@@ -71,8 +74,8 @@
       </div>
       <div style="padding:10px;border:1px solid var(--gold-line);font-family:monospace;font-size:11px;line-height:1.55;">
         Optional Offline Commercial Ownership Deed (LIVE 4-Rail):<br>
-        Stripe / PayPal (LIVE): $28999.00 USD<br>
-        PROVADIA Coin (-10%): $26099.10 • Chain 777111 (-10%): $26099.10
+        Stripe / PayPal (LIVE): USD 28999.00<br>
+        PROVADIA Coin (-10%): USD 26099.10 • Chain 777111 (-10%): USD 26099.10
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px;">
           <button class="brass-latch active" type="button" onclick="launchLiveDeedCheckout('stripe')" style="justify-content:center;font-size:10px;">BUY DEED (STRIPE)</button>
           <button class="brass-latch" type="button" onclick="launchLiveDeedCheckout('paypal')" style="justify-content:center;font-size:10px;">BUY DEED (PAYPAL)</button>
@@ -129,14 +132,14 @@ c.addEventListener('wheel', (ev) => {
 document.getElementById('awakenBtn').onclick = () => { scrub.value = 28; draw(28); };
 document.getElementById('sealBtn').onclick = () => { scrub.value = 2; draw(2); };
 window.applyPreset = (mult) => {
-  document.getElementById('v1').value = +(Number(125000) * mult).toFixed(2);
-  document.getElementById('v2').value = +(Number(1499) * mult).toFixed(2);
+  document.getElementById('v1').value = +(Number(960000) * mult).toFixed(2);
+  document.getElementById('v2').value = +(Number(28999) * mult).toFixed(2);
   runSolver();
 };
 async function runSolver() {
   const el1 = document.getElementById('v1'), el2 = document.getElementById('v2');
   const v1 = Number(el1.value), v2 = Number(el2.value);
-  const payload = { [el1.dataset.key]: v1, [el2.dataset.key]: v2, orbit1Km: v1, orbit2Km: v2, targetX: v1, targetZ: v2, value: v1 };
+  const payload = { [el1.dataset.key]: v1, [el2.dataset.key]: v2 };
   const res = await fetch(API_BASE + '/api/all-softwares/execute', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ sku: 'SW-214', input: payload })

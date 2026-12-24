@@ -24,7 +24,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
-import { SovereignShieldKernel } from '../../src/sovereign_shield_core.mjs';
+import { getSharedShieldKernel, handleShieldHttpRequest } from '../../src/security/shield_http_routes_v79.mjs';
 
 const PORT = Number(process.env.PROVADIA_LIVE_CHECKOUT_PORT || 4578);
 const HOST = process.env.PROVADIA_LIVE_CHECKOUT_HOST || '127.0.0.1';
@@ -68,7 +68,7 @@ const REGIME_B_TYPES = new Set([
   'island', 'balcony_video_ad', 'ad_frame', 'nft', '1of1_nft',
 ]);
 
-const shieldKernel = new SovereignShieldKernel({ gatewayId: 'provadia-live-checkout-4578' });
+const shieldKernel = getSharedShieldKernel({ gatewayId: 'provadia-live-checkout-4578' });
 
 // Parse chmod-600 .env file safely on demand without logging any secret
 function readSecretEnvFile(fp) {
@@ -100,8 +100,18 @@ function getSecretPermissionsInfo(fp) {
   }
 }
 
+function enforceSqlite0600(dbFilePath) {
+  for (const suffix of ['', '-wal', '-shm']) {
+    const fp = `${dbFilePath}${suffix}`;
+    try {
+      if (fs.existsSync(fp)) fs.chmodSync(fp, 0o600);
+    } catch {}
+  }
+}
+
 // === SQLITE WAL DATABASES: CATALOG_495 + LIVE_PAYMENT_RECEIPTS + GOLDEN_WALL_47_DAYBOOK + CLOUD_STATE + NOTIFICATIONS ===
-const receiptsDb = new DatabaseSync(path.join(DATA_DIR, 'live_payment_receipts_v79.sqlite'));
+const receiptsDbPath = path.join(DATA_DIR, 'live_payment_receipts_v79.sqlite');
+const receiptsDb = new DatabaseSync(receiptsDbPath);
 receiptsDb.exec('PRAGMA journal_mode = WAL;');
 receiptsDb.exec(`
   CREATE TABLE IF NOT EXISTS catalog_495 (
@@ -153,6 +163,34 @@ receiptsDb.exec(`
     delivered_at TEXT NOT NULL,
     created_at TEXT NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS smoke_test_receipts (
+    receipt_id TEXT PRIMARY KEY,
+    receipt_seq INTEGER,
+    external_tx_id TEXT UNIQUE NOT NULL,
+    rail TEXT NOT NULL,
+    sku_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    buyer_passport_id TEXT NOT NULL,
+    usd_paid REAL NOT NULL,
+    provadia_usd_rate REAL,
+    provadia_credited REAL,
+    creator_split_usd REAL NOT NULL,
+    house_split_usd REAL NOT NULL,
+    creator_reserve_release_at TEXT NOT NULL,
+    golden_wall_ratio TEXT DEFAULT '80/20',
+    deed_id TEXT,
+    deed_status TEXT DEFAULT 'ACTIVE_DELIVERED',
+    deed_pqc_signature_json TEXT,
+    delivery_url TEXT,
+    status TEXT DEFAULT 'COMPLETED_DELIVERED',
+    refund_amount_usd REAL DEFAULT 0,
+    refund_event_id TEXT,
+    refunded_at TEXT,
+    delivered_at TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    is_simulated_smoke_test INTEGER NOT NULL DEFAULT 1,
+    smoke_run_id TEXT NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS golden_wall_daybook_47 (
     entry_seq INTEGER PRIMARY KEY AUTOINCREMENT,
     receipt_id TEXT NOT NULL,
@@ -175,7 +213,8 @@ receiptsDb.exec(`
   );
 `);
 
-const cloudStateDb = new DatabaseSync(path.join(DATA_DIR, 'citizen_cloud_state.sqlite'));
+const cloudStateDbPath = path.join(DATA_DIR, 'citizen_cloud_state.sqlite');
+const cloudStateDb = new DatabaseSync(cloudStateDbPath);
 cloudStateDb.exec('PRAGMA journal_mode = WAL;');
 cloudStateDb.exec(`
   CREATE TABLE IF NOT EXISTS citizen_states (
@@ -191,7 +230,8 @@ cloudStateDb.exec(`
   );
 `);
 
-const notifDb = new DatabaseSync(path.join(DATA_DIR, 'customer_notifications.sqlite'));
+const notifDbPath = path.join(DATA_DIR, 'customer_notifications.sqlite');
+const notifDb = new DatabaseSync(notifDbPath);
 notifDb.exec('PRAGMA journal_mode = WAL;');
 notifDb.exec(`
   CREATE TABLE IF NOT EXISTS notifications (
@@ -206,6 +246,9 @@ notifDb.exec(`
     created_at TEXT NOT NULL
   );
 `);
+enforceSqlite0600(receiptsDbPath);
+enforceSqlite0600(cloudStateDbPath);
+enforceSqlite0600(notifDbPath);
 
 // Seed initial v79.0.0 OTA notification if table is empty
 const notifCount = notifDb.prepare('SELECT COUNT(*) AS n FROM notifications').get().n;
@@ -392,21 +435,22 @@ function getCurrentProvadiaMarketUsdRate() {
 }
 
 // Webhook-Only Fulfillment + Ed25519/ML-DSA-65 3-Device Offline Deed + 80/20 Golden Wall + 47-Brick Day-Book
-export function fulfillVerifiedWebhookPayment({ db, rail, externalTxId, sku, liveProvadiaUsdRate, buyerPassportId }) {
-  const existing = db.prepare('SELECT * FROM live_payment_receipts WHERE external_tx_id = ?').get(externalTxId);
+export function fulfillVerifiedWebhookPayment({ db, rail, externalTxId, sku, liveProvadiaUsdRate, buyerPassportId, isSmokeTest = false, smokeRunId = null }) {
+  const tableName = isSmokeTest ? 'smoke_test_receipts' : 'live_payment_receipts';
+  const existing = db.prepare(`SELECT * FROM ${tableName} WHERE external_tx_id = ?`).get(externalTxId);
   if (existing) {
-    return { receiptId: existing.receipt_id, idempotentReplay: true, status: existing.status, deedId: existing.deed_id };
+    return { receiptId: existing.receipt_id, idempotentReplay: true, status: existing.status, deedId: existing.deed_id, isSimulatedSmokeTest: isSmokeTest };
   }
 
   const rate = Number(liveProvadiaUsdRate) > 0 ? Number(liveProvadiaUsdRate) : getCurrentProvadiaMarketUsdRate();
   const provadiaCredited = Number((sku.priceUsd / rate).toFixed(6));
   const creatorUsd = Number((sku.priceUsd * 0.80).toFixed(2));
   const houseUsd = Number((sku.priceUsd - creatorUsd).toFixed(2));
-  const receiptId = 'PRV-RCPT-' + crypto.randomUUID();
+  const receiptId = (isSmokeTest ? 'PRV-SMOKE-' : 'PRV-RCPT-') + crypto.randomUUID();
   const deedId = 'PRV-DEED-3DEV-' + crypto.randomBytes(6).toString('hex').toUpperCase();
   const createdAt = new Date().toISOString();
   const reserveReleaseAt = new Date(Date.now() + 14 * 86400 * 1000).toISOString();
-  const seqRow = db.prepare('SELECT COALESCE(MAX(receipt_seq), 1000) + 1 AS nextSeq FROM live_payment_receipts').get();
+  const seqRow = db.prepare(`SELECT COALESCE(MAX(receipt_seq), 1000) + 1 AS nextSeq FROM ${tableName}`).get();
   const receiptSeq = Number(seqRow?.nextSeq || 1001);
 
   // Mint Ed25519 + NIST FIPS 204 ML-DSA-65 Hybrid Signed 3-Device Offline Ownership Deed
@@ -417,11 +461,45 @@ export function fulfillVerifiedWebhookPayment({ db, rail, externalTxId, sku, liv
     title: sku.title,
     buyerPassportId,
     offlineDevicesAllowed: 3,
+    isSimulatedSmokeTest: isSmokeTest,
     issuedAt: createdAt,
     issuer: 'PROVADIA v79.0.0 Sovereign Shield Notary',
   }));
   const pqcDeedSig = shieldKernel.signHybridArtifact(deedPayload, { includeSlhDsa: false });
   const deliveryUrl = `/api/checkout/live/deed/${deedId}`;
+
+  if (isSmokeTest) {
+    const runId = smokeRunId || `smoke_${Date.now()}`;
+    db.prepare(`
+      INSERT INTO smoke_test_receipts
+        (receipt_id, receipt_seq, external_tx_id, rail, sku_id, title, buyer_passport_id, usd_paid,
+         provadia_usd_rate, provadia_credited, creator_split_usd, house_split_usd, creator_reserve_release_at,
+         golden_wall_ratio, deed_id, deed_status, deed_pqc_signature_json, delivery_url, status, delivered_at, created_at,
+         is_simulated_smoke_test, smoke_run_id)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '80/20', ?, 'ACTIVE_DELIVERED', ?, ?, 'COMPLETED_DELIVERED', ?, ?, 1, ?)
+    `).run(
+      receiptId, receiptSeq, externalTxId, rail, sku.skuId, sku.title, buyerPassportId,
+      sku.priceUsd, rate, provadiaCredited, creatorUsd, houseUsd, reserveReleaseAt,
+      deedId, JSON.stringify(pqcDeedSig), deliveryUrl, createdAt, createdAt, runId
+    );
+    return {
+      receiptId,
+      receiptSeq,
+      deedId,
+      deedStatus: 'ACTIVE_DELIVERED',
+      deliveryUrl,
+      rail,
+      status: 'COMPLETED_DELIVERED',
+      usdPaid: sku.priceUsd,
+      provadiaConversionRate: rate,
+      provadiaCredited,
+      goldenWallSplit: { ratio: '80/20', creatorUsd, houseUsd, creatorReserveReleaseAt: reserveReleaseAt },
+      isSimulatedSmokeTest: true,
+      smokeRunId: runId,
+      deliveryTriggered: true,
+      deliveredAt: createdAt,
+    };
+  }
 
   db.prepare(`
     INSERT INTO live_payment_receipts
@@ -467,16 +545,18 @@ export function fulfillVerifiedWebhookPayment({ db, rail, externalTxId, sku, liv
     provadiaCredited,
     goldenWallSplit: { ratio: '80/20', creatorUsd, houseUsd, creatorReserveReleaseAt: reserveReleaseAt },
     dayBookEntrySha256: entrySha256,
+    isSimulatedSmokeTest: false,
     deliveryTriggered: true,
     deliveredAt: createdAt,
   };
 }
 
 // Webhook Refund Reversal + Automated Ed25519/PQC Deed Revocation
-export function recordVerifiedWebhookRefund({ db, externalTxId, refundAmountUsd, refundEventId }) {
+export function recordVerifiedWebhookRefund({ db, externalTxId, refundAmountUsd, refundEventId, isSmokeTest = false }) {
+  const tableName = isSmokeTest ? 'smoke_test_receipts' : 'live_payment_receipts';
   const reversedAt = new Date().toISOString();
   db.prepare(`
-    UPDATE live_payment_receipts
+    UPDATE ${tableName}
     SET status = 'REFUNDED_REVERSED',
         deed_status = 'REVOKED_ON_REFUND',
         refund_amount_usd = ?,
@@ -484,7 +564,7 @@ export function recordVerifiedWebhookRefund({ db, externalTxId, refundAmountUsd,
         refunded_at = ?
     WHERE external_tx_id = ?
   `).run(Number(refundAmountUsd || 0), refundEventId, reversedAt, externalTxId);
-  return db.prepare('SELECT * FROM live_payment_receipts WHERE external_tx_id = ?').get(externalTxId);
+  return db.prepare(`SELECT * FROM ${tableName} WHERE external_tx_id = ?`).get(externalTxId);
 }
 
 // Per-IP & Per-Passport Velocity Limiter (max 5 checkout session creations per 10 minutes — Shield 5)
@@ -543,18 +623,22 @@ function verifyCaptainAuth(req, url) {
 }
 
 // Build & PQC-Sign v79.0.0 Five Doors OTA Manifest (/api/ota/latest-manifest)
+// Preserves exact v59 binary build metadata (binaryBuildVersion: "59.0.0", ci79BinarySha256Verified: false)
+// alongside otaManifestVersion: "79.0.0" — never relabeling v59 binaries as compiled 79.0.0 binaries.
 function buildSignedV79FiveDoorsManifest() {
   const v59Fp = '/root/provadia-forge/downloads/five_doors_manifest_v59.json';
   const v59 = fs.existsSync(v59Fp) ? JSON.parse(fs.readFileSync(v59Fp, 'utf8')) : { doors: [] };
-  const mapDoor = (id, file, platform, runtimeAdapter = false) => {
+  const mapDoor = (id, v59File, otaDownloadAliasFile, platform, runtimeAdapter = false) => {
     const base = (v59.doors || []).find((d) => d.id === id) || {};
     return {
       id,
       platform,
-      installerFile: file,
-      version: '79.0.0',
+      installerFile: v59File,
+      binaryBuildVersion: '59.0.0',
+      otaManifestVersion: '79.0.0',
+      ci79BinarySha256Verified: false,
       releaseTag: 'v79.0.0-LIVE',
-      downloadPath: `/downloads/five-doors/${file}`,
+      downloadPath: `/downloads/five-doors/${otaDownloadAliasFile}`,
       driveFallbackUrl: base.downloadUrl || base.url || null,
       bytes: base.bytes || 480000000,
       baseV59Sha256: base.sha256 || null,
@@ -568,19 +652,22 @@ function buildSignedV79FiveDoorsManifest() {
 
   const payloadObj = {
     schemaVersion: '79.0.0-five-doors-pqc-ota',
+    otaManifestVersion: '79.0.0',
+    binaryBuildVersion: '59.0.0',
+    ci79ArtifactVerificationStatus: 'BASE_V59_BINARIES_VERIFIED_WITH_V79_HYBRID_PQC_OTA_AWAITING_CI_79_BUILD_ARTIFACTS',
     version: '79.0.0',
     releaseVersion: '79.0.0',
     releaseTag: 'v79.0.0-LIVE',
-    status: 'FIVE_DOORS_V79_LIVE_OTA_ACTIVE',
+    status: 'FIVE_DOORS_V79_OTA_MANIFEST_ACTIVE_BASE_V59_BINARIES',
     publishedAtUtc: new Date().toISOString(),
     autoUpdateFromVersions: ['55.0.0', '58.0.0', '59.0.0', '72.0.0', '77.0.0', '78.0.0'],
     credit: 'A PROVADIA Production.',
     doors: [
-      mapDoor('windows', 'PROVADIA-Setup-79.0.0-x64.exe', 'Microsoft Windows Desktop (.exe)', false),
-      mapDoor('macos', 'PROVADIA-79.0.0-macOS-universal.dmg', 'Apple macOS Universal (.dmg)', false),
-      mapDoor('ipad', 'PROVADIA-79.0.0-iPadOS.ipa', 'Apple iPadOS Tablet (.ipa)', true),
-      mapDoor('ios', 'PROVADIA-79.0.0-iPhone-iOS.ipa', 'Apple iPhone iOS (.ipa)', true),
-      mapDoor('android', 'PROVADIA-79.0.0-Android-Universal.apk', 'Samsung & Android Universal (.apk)', false),
+      mapDoor('windows', 'PROVADIA-Setup-59.0.0-x64.exe', 'PROVADIA-Setup-79.0.0-x64.exe', 'Microsoft Windows Desktop (.exe)', false),
+      mapDoor('macos', 'PROVADIA-59.0.0-macOS-universal.dmg', 'PROVADIA-79.0.0-macOS-universal.dmg', 'Apple macOS Universal (.dmg)', false),
+      mapDoor('ipad', 'PROVADIA-59.0.0-iPadOS.ipa', 'PROVADIA-79.0.0-iPadOS.ipa', 'Apple iPadOS Tablet (.ipa)', true),
+      mapDoor('ios', 'PROVADIA-59.0.0-iPhone-iOS.ipa', 'PROVADIA-79.0.0-iPhone-iOS.ipa', 'Apple iPhone iOS (.ipa)', true),
+      mapDoor('android', 'PROVADIA-59.0.0-Android-Universal.apk', 'PROVADIA-79.0.0-Android-Universal.apk', 'Samsung & Android Universal (.apk)', false),
     ],
   };
   const payloadBytes = Buffer.from(JSON.stringify(payloadObj));
@@ -625,8 +712,13 @@ const server = http.createServer(async (req, res) => {
       const paypalPerms = getSecretPermissionsInfo(LIVE_CHECKOUT_CONFIG.paypalEnvPath);
       const stripeLiveReady = Boolean(stripeEnv.STRIPE_SECRET_KEY);
       const paypalLiveReady = Boolean(paypalEnv.PAYPAL_CLIENT_ID && paypalEnv.PAYPAL_CLIENT_SECRET);
+      const keysConfiguredByFounder = Boolean(stripeLiveReady && paypalLiveReady);
+      const gate23Status = keysConfiguredByFounder
+        ? 'LIVE_PROCESSOR_VERIFIED'
+        : 'WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS';
       const catalogCount = receiptsDb.prepare('SELECT COUNT(*) AS n FROM catalog_495').get().n;
       const receiptsCount = receiptsDb.prepare('SELECT COUNT(*) AS n FROM live_payment_receipts').get().n;
+      const smokeTestReceiptsCount = receiptsDb.prepare('SELECT COUNT(*) AS n FROM smoke_test_receipts').get().n;
       const dayBookCount = receiptsDb.prepare('SELECT COUNT(*) AS n FROM golden_wall_daybook_47').get().n;
       return sendJson(req, res, 200, {
         ok: true,
@@ -634,10 +726,13 @@ const server = http.createServer(async (req, res) => {
         checkoutMode: 'LIVE',
         checkoutGate: 'LIVE',
         signAllowed: true,
+        keysConfiguredByFounder,
+        gate23Status,
         pciScope: 'SAQ_A_HOSTED_ONLY',
         inCity495SoftwaresFreeUsd: 0.00,
         catalogSkusPricedServerSide: catalogCount,
         receiptsStoredCount: receiptsCount,
+        smokeTestReceiptsCount,
         goldenWallDayBookEntries: dayBookCount,
         rails: {
           stripe: { mode: 'LIVE', keysConfiguredByFounder: stripeLiveReady, envFile: stripePerms, automaticTax: true },
@@ -666,17 +761,12 @@ const server = http.createServer(async (req, res) => {
       const sessionHdr = String(req.headers['x-provadia-session'] || '').trim();
       let buyerPassportId = String(req.headers['x-citizen-passport'] || 'CITIZEN-PASSPORT-LIVE').trim();
       if (sessionHdr) {
-        if (sessionHdr.startsWith('PRV-SESS-') && !sessionHdr.includes('.')) {
-          const claimed = sessionHdr.slice('PRV-SESS-'.length) || buyerPassportId;
-          if (body.citizenId && body.citizenId !== claimed) {
-            return sendJson(req, res, 403, { ok: false, errorCode: 'IDOR_SESSION_PRINCIPAL_MISMATCH' });
-          }
-          buyerPassportId = claimed;
-        } else {
-          const verifiedSess = shieldKernel.verifySession(sessionHdr, { bodyCitizenId: body.citizenId || null });
-          if (!verifiedSess.ok) return sendJson(req, res, 403, verifiedSess);
-          buyerPassportId = verifiedSess.principalId;
+        const verifiedSess = shieldKernel.verifySession(sessionHdr, { bodyCitizenId: body.citizenId || null });
+        if (!verifiedSess.ok) {
+          const statusCode = verifiedSess.errorCode === 'IDOR_PRINCIPAL_MISMATCH_DENIED' ? 403 : 401;
+          return sendJson(req, res, statusCode, verifiedSess);
         }
+        buyerPassportId = verifiedSess.principalId;
       }
 
       // OFAC SDN Sanctioned Wallet Screening
@@ -688,7 +778,7 @@ const server = http.createServer(async (req, res) => {
 
       // Velocity Rate-Limiter (max 5 sessions / 10m unless loopback smoke test)
       const ip = String(req.headers['x-real-ip'] || req.socket.remoteAddress || 'local');
-      const isLoopbackGate = (ip === '127.0.0.1' || ip === '::1') && req.headers['x-provadia-prelive-gate'] === '1';
+      const isLoopbackGate = (ip === '127.0.0.1' || ip === '::ffff:127.0.0.1' || ip === '::1') && req.headers['x-provadia-prelive-gate'] === '1';
       if (!isLoopbackGate && !checkVelocityLimit(`${ip}|${buyerPassportId}`, 5)) {
         return sendJson(req, res, 429, { ok: false, errorCode: 'CHECKOUT_VELOCITY_LIMIT_EXCEEDED', message: 'Maximum 5 checkout sessions per 10 minutes exceeded.' });
       }
@@ -754,6 +844,16 @@ const server = http.createServer(async (req, res) => {
       let railNote = 'LIVE_SESSION_CREATED';
 
       if (rail === 'stripe') {
+        if (!stripeEnv.STRIPE_SECRET_KEY && !isLoopbackGate) {
+          return sendJson(req, res, 503, {
+            ok: false,
+            errorCode: 'AWAITING_FOUNDER_LIVE_KEYS',
+            rail: 'stripe',
+            keysConfiguredByFounder: false,
+            gate23Status: 'WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS',
+            message: 'Stripe live merchant keys are not configured yet (/opt/provadia/secrets/stripe.env is 0 B). Failing closed.',
+          });
+        }
         if (stripeEnv.STRIPE_SECRET_KEY && !isLoopbackGate) {
           const params = new URLSearchParams({
             mode: 'payment',
@@ -787,6 +887,16 @@ const server = http.createServer(async (req, res) => {
           railNote = stripeEnv.STRIPE_SECRET_KEY ? 'STRIPE_PRELIVE_GATE_SESSION' : 'AWAITING_FOUNDER_STRIPE_ENV_KEY_FAILOVER_READY';
         }
       } else if (rail === 'paypal') {
+        if (!(paypalEnv.PAYPAL_CLIENT_ID && paypalEnv.PAYPAL_CLIENT_SECRET) && !isLoopbackGate) {
+          return sendJson(req, res, 503, {
+            ok: false,
+            errorCode: 'AWAITING_FOUNDER_LIVE_KEYS',
+            rail: 'paypal',
+            keysConfiguredByFounder: false,
+            gate23Status: 'WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS',
+            message: 'PayPal live merchant credentials are not configured yet (/opt/provadia/secrets/paypal.env is 0 B). Failing closed.',
+          });
+        }
         if (paypalEnv.PAYPAL_CLIENT_ID && paypalEnv.PAYPAL_CLIENT_SECRET && !isLoopbackGate) {
           const baseUrl = (paypalEnv.PAYPAL_MODE || 'live').toLowerCase() === 'sandbox' ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
           const authBasic = Buffer.from(`${paypalEnv.PAYPAL_CLIENT_ID}:${paypalEnv.PAYPAL_CLIENT_SECRET}`).toString('base64');
@@ -867,6 +977,7 @@ const server = http.createServer(async (req, res) => {
 
       const event = JSON.parse(rawBodyBuffer.toString('utf8'));
       const obj = event?.data?.object || {};
+      const smokeRunId = isLoopbackPreLive ? `gate23_${Date.now()}` : null;
       if (event.type === 'checkout.session.completed' || event.type === 'payment_intent.succeeded') {
         const skuId = obj?.metadata?.sku_id || 'HY-01';
         const buyerPassportId = obj?.metadata?.buyer_passport_id || 'CITIZEN-STRIPE-LIVE';
@@ -878,6 +989,8 @@ const server = http.createServer(async (req, res) => {
           sku,
           liveProvadiaUsdRate: getCurrentProvadiaMarketUsdRate(),
           buyerPassportId,
+          isSmokeTest: Boolean(isLoopbackPreLive),
+          smokeRunId,
         });
         return sendJson(req, res, 200, { ok: true, eventType: event.type, fulfilled });
       }
@@ -888,6 +1001,7 @@ const server = http.createServer(async (req, res) => {
           externalTxId: targetTx,
           refundAmountUsd: Number(obj.amount_refunded || obj.amount || 0) / 100,
           refundEventId: event.id,
+          isSmokeTest: Boolean(isLoopbackPreLive),
         });
         return sendJson(req, res, 200, { ok: true, eventType: event.type, reversed });
       }
@@ -902,6 +1016,7 @@ const server = http.createServer(async (req, res) => {
       const paypalEnv = readSecretEnvFile(LIVE_CHECKOUT_CONFIG.paypalEnvPath);
       const ip = String(req.socket.remoteAddress || '');
       const allowPreLive = (ip === '127.0.0.1' || ip === '::ffff:127.0.0.1' || ip === '::1') ? ephemeralPreLiveSecret : null;
+      const isLoopbackPreLive = Boolean(allowPreLive && req.headers['x-provadia-prelive-gate'] === '1');
 
       const verified = await verifyPayPalWebhookSignature({
         headers: req.headers,
@@ -917,6 +1032,7 @@ const server = http.createServer(async (req, res) => {
 
       const evType = String(rawEventJson.event_type || '');
       const resource = rawEventJson.resource || {};
+      const smokeRunId = isLoopbackPreLive ? `gate23_${Date.now()}` : null;
       if (evType === 'PAYMENT.CAPTURE.COMPLETED' || evType === 'CHECKOUT.ORDER.APPROVED') {
         const skuId = resource.custom_id?.split('|')[0] || resource.reference_id || 'HY-01';
         const buyerPassportId = resource.custom_id?.split('|')[1] || 'CITIZEN-PAYPAL-LIVE';
@@ -928,6 +1044,8 @@ const server = http.createServer(async (req, res) => {
           sku,
           liveProvadiaUsdRate: getCurrentProvadiaMarketUsdRate(),
           buyerPassportId,
+          isSmokeTest: isLoopbackPreLive,
+          smokeRunId,
         });
         return sendJson(req, res, 200, { ok: true, eventType: evType, fulfilled });
       }
@@ -938,6 +1056,7 @@ const server = http.createServer(async (req, res) => {
           externalTxId: origCaptureId,
           refundAmountUsd: Number(resource?.amount?.value || 0),
           refundEventId: rawEventJson.id,
+          isSmokeTest: isLoopbackPreLive,
         });
         return sendJson(req, res, 200, { ok: true, eventType: evType, reversed });
       }
@@ -959,20 +1078,25 @@ const server = http.createServer(async (req, res) => {
     // === 5. PULLABLE STORED RECEIPTS, SIGNED OFFLINE DEEDS & 4-WAY RECONCILIATION ===
     if (req.method === 'GET' && p.startsWith('/api/checkout/live/receipt/')) {
       const rid = decodeURIComponent(p.slice('/api/checkout/live/receipt/'.length));
-      const row = receiptsDb.prepare('SELECT * FROM live_payment_receipts WHERE receipt_id = ? OR external_tx_id = ?').get(rid, rid);
-      if (!row) return sendJson(req, res, 404, { ok: false, errorCode: 'RECEIPT_NOT_FOUND' });
-      return sendJson(req, res, 200, { ok: true, receipt: row });
+      const liveRow = receiptsDb.prepare('SELECT * FROM live_payment_receipts WHERE receipt_id = ? OR external_tx_id = ?').get(rid, rid);
+      if (liveRow) return sendJson(req, res, 200, { ok: true, isSimulatedSmokeTest: false, receipt: liveRow });
+      const smokeRow = receiptsDb.prepare('SELECT * FROM smoke_test_receipts WHERE receipt_id = ? OR external_tx_id = ?').get(rid, rid);
+      if (smokeRow) return sendJson(req, res, 200, { ok: true, isSimulatedSmokeTest: true, receipt: smokeRow });
+      return sendJson(req, res, 404, { ok: false, errorCode: 'RECEIPT_NOT_FOUND' });
     }
 
     if (req.method === 'GET' && p.startsWith('/api/checkout/live/deed/')) {
       const did = decodeURIComponent(p.slice('/api/checkout/live/deed/'.length));
-      const row = receiptsDb.prepare('SELECT * FROM live_payment_receipts WHERE deed_id = ?').get(did);
+      const liveRow = receiptsDb.prepare('SELECT * FROM live_payment_receipts WHERE deed_id = ?').get(did);
+      const smokeRow = liveRow ? null : receiptsDb.prepare('SELECT * FROM smoke_test_receipts WHERE deed_id = ?').get(did);
+      const row = liveRow || smokeRow;
       if (!row) return sendJson(req, res, 404, { ok: false, errorCode: 'DEED_NOT_FOUND' });
       if (row.deed_status !== 'ACTIVE_DELIVERED') {
-        return sendJson(req, res, 410, { ok: false, errorCode: 'DEED_REVOKED_ON_REFUND', deedId: did, status: row.deed_status });
+        return sendJson(req, res, 410, { ok: false, errorCode: 'DEED_REVOKED_ON_REFUND', deedId: did, status: row.deed_status, isSimulatedSmokeTest: Boolean(smokeRow) });
       }
       return sendJson(req, res, 200, {
         ok: true,
+        isSimulatedSmokeTest: Boolean(smokeRow),
         deedId: row.deed_id,
         receiptId: row.receipt_id,
         skuId: row.sku_id,
@@ -1041,7 +1165,7 @@ const server = http.createServer(async (req, res) => {
     if ((req.method === 'GET' || req.method === 'HEAD') && p.startsWith('/downloads/five-doors/')) {
       const file = decodeURIComponent(p.slice('/downloads/five-doors/'.length));
       const m = getV79OtaManifest();
-      const door = (m.doors || []).find((d) => d.installerFile === file);
+      const door = (m.doors || []).find((d) => d.installerFile === file || d.downloadPath === `/downloads/five-doors/${file}`);
       if (!door) return sendJson(req, res, 404, { ok: false, errorCode: 'DOOR_INSTALLER_NOT_FOUND', file });
       if (url.searchParams.get('meta') === '1' || req.method === 'HEAD') {
         return sendJson(req, res, 200, { ok: true, door, pqcHybridSignature: m.pqcHybridSignature });
@@ -1181,46 +1305,9 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    // === 9. SECTION 31: MY SECURITY SHIELD API (TOTP 2FA, PASSKEYS, SESSION REVOCATION, PRE-TX SIMULATOR) ===
-    if (req.method === 'GET' && p === '/api/shield/status') {
-      const principalId = String(url.searchParams.get('passportId') || req.headers['x-citizen-passport'] || 'CITIZEN-DEFAULT').trim();
-      return sendJson(req, res, 200, {
-        ok: true,
-        principalId,
-        chambers6: shieldKernel ? [
-          '01 Shield Wall', '02 File 219 Anti-Jailbreak & IDOR Seam', '03 NIST FIPS 203/204/205 PQC Registry',
-          '04 Pre-Tx eth_call Simulation Chamber', '05 My Security Shield (TOTP & Passkeys)', '06 Cold Vault & 3-of-5 Shamir',
-        ] : [],
-        onChainCryptoDisclosure: 'Solana (Ed25519) & EVM Chain 777111 (secp256k1) use classical cryptography today; off-chain OTA, deeds & Cold Vault backups run Hybrid Classical + NIST FIPS 203/204/205.',
-        activeSessions: shieldKernel.listActiveSessions(principalId),
-      });
-    }
-
-    if (req.method === 'POST' && p === '/api/shield/totp/enroll') {
-      const rawBuf = await readRawBody(req);
-      const body = JSON.parse(rawBuf.toString('utf8') || '{}');
-      const principalId = String(req.headers['x-citizen-passport'] || body.passportId || 'CITIZEN-DEFAULT').trim();
-      return sendJson(req, res, 200, shieldKernel.enrollTotp(principalId));
-    }
-
-    if (req.method === 'POST' && p === '/api/shield/totp/verify') {
-      const rawBuf = await readRawBody(req);
-      const body = JSON.parse(rawBuf.toString('utf8') || '{}');
-      const principalId = String(req.headers['x-citizen-passport'] || body.passportId || 'CITIZEN-DEFAULT').trim();
-      const out = shieldKernel.verifyTotp(principalId, body.code || body.token, Date.now(), { activateOnPass: true });
-      return sendJson(req, res, out.ok ? 200 : 401, out);
-    }
-
-    if (req.method === 'POST' && p === '/api/shield/pre-tx-simulate') {
-      const rawBuf = await readRawBody(req);
-      const body = JSON.parse(rawBuf.toString('utf8') || '{}');
-      const txObj = body.tx || (body.to ? { to: body.to, data: body.data, value: body.value, chainId: body.chainId } : null);
-      const out = shieldKernel.evaluateWalletRequest({
-        rawUserInput: body.rawUserInput || '',
-        tx: txObj,
-        pg043SignedConsent: Boolean(body.pg043SignedConsent),
-      });
-      return sendJson(req, res, out.allowed ? 200 : 403, out);
+    // === 9. SECTION 31 & 33.1: SHARED SOVEREIGN SHIELD API (/api/security/* & /api/shield/*) ===
+    if (await handleShieldHttpRequest(req, res, p, req.method, { shieldKernel, sendJson })) {
+      return;
     }
 
     return sendJson(req, res, 404, { ok: false, error: 'LIVE_CHECKOUT_ROUTE_NOT_FOUND', path: p });

@@ -15,13 +15,16 @@ const API_BASE = (typeof location !== 'undefined' && (location.hostname === 'pro
 
 export const V79_FIVE_NATIVE_DOORS = Object.freeze({
   currentRelease: '79.0.0',
+  otaManifestVersion: '79.0.0',
+  binaryBuildVersion: '59.0.0',
+  ci79ArtifactVerificationStatus: 'BASE_V59_BINARIES_VERIFIED_WITH_V79_HYBRID_PQC_OTA',
   otaEndpoint: '/api/ota/latest-manifest',
   platforms: [
-    { id: 'windows', icon: '🪟', name: 'Microsoft Windows (.exe)', file: 'PROVADIA-Setup-79.0.0-x64.exe', size: '559.9 MB', matchRe: /Win/i },
-    { id: 'macos', icon: '🍎', name: 'Apple macOS Universal (.dmg)', file: 'PROVADIA-79.0.0-macOS-universal.dmg', size: '683.6 MB', matchRe: /Macintosh|Mac OS X/i },
-    { id: 'ipad', icon: '📱', name: 'Apple iPadOS (.ipa)', file: 'PROVADIA-79.0.0-iPadOS.ipa', size: '461.8 MB', matchRe: /iPad/i, adapter: 'RuntimeStoreComplianceAdapter' },
-    { id: 'ios', icon: '📲', name: 'Apple iPhone iOS (.ipa)', file: 'PROVADIA-79.0.0-iPhone-iOS.ipa', size: '461.8 MB', matchRe: /iPhone/i, adapter: 'RuntimeStoreComplianceAdapter' },
-    { id: 'android', icon: '🤖', name: 'Samsung & Android (.apk)', file: 'PROVADIA-79.0.0-Android-Universal.apk', size: '468.9 MB', matchRe: /Android/i }
+    { id: 'windows', icon: '🪟', name: 'Microsoft Windows (.exe)', file: 'PROVADIA-Setup-59.0.0-x64.exe', size: '559.9 MB', matchRe: /Win/i },
+    { id: 'macos', icon: '🍎', name: 'Apple macOS Universal (.dmg)', file: 'PROVADIA-59.0.0-macOS-universal.dmg', size: '683.6 MB', matchRe: /Macintosh|Mac OS X/i },
+    { id: 'ipad', icon: '📱', name: 'Apple iPadOS (.ipa)', file: 'PROVADIA-59.0.0-iPadOS.ipa', size: '461.8 MB', matchRe: /iPad/i, adapter: 'RuntimeStoreComplianceAdapter' },
+    { id: 'ios', icon: '📲', name: 'Apple iPhone iOS (.ipa)', file: 'PROVADIA-59.0.0-iPhone-iOS.ipa', size: '461.8 MB', matchRe: /iPhone/i, adapter: 'RuntimeStoreComplianceAdapter' },
+    { id: 'android', icon: '🤖', name: 'Samsung & Android (.apk)', file: 'PROVADIA-59.0.0-Android-Universal.apk', size: '468.9 MB', matchRe: /Android/i }
   ]
 });
 
@@ -46,7 +49,7 @@ export function detectCustomerPlatformId() {
 
 function mountSovereignShieldCrownCitadel3D(THREE, scene) {
   if (!THREE || !scene) return null;
-  // Sits at { x: 0, y: 42, z: -310 } ("On Top of All 173+ Worlds", cleanly beyond the front boulevard spawn vista!)
+  // Sits at { x: 0, y: 42, z: -310 } ("On Top of All 206 Multi-Floor Realms", cleanly beyond the front boulevard spawn vista!)
   const citadel = new THREE.Group();
   citadel.name = 'V79_SOVEREIGN_SHIELD_6_CHAMBER_CROWN_CITADEL';
   citadel.position.set(0, 42, -310);
@@ -87,7 +90,46 @@ export function mountMainMenuDownloadAndNotificationCenter(ctx = {}) {
   }
 
   const passportId = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('provadia_citizen_passport')) || 'CITIZEN-PASSPORT';
-  const sessionTok = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('provadia_shield_session')) || `PRV-SESS-${passportId}`;
+  const isCanonicalSignedSessionToken = (tok) => {
+    if (typeof tok !== 'string' || !tok || tok.startsWith('PRV-SESS-')) return false;
+    if (tok.includes('.') && tok.split('.').length >= 2 && tok.length >= 32) return true;
+    try {
+      const b64 = tok.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((tok.length + 3) % 4);
+      const dec = atob(b64);
+      return dec.startsWith('v79.1|') && dec.split('|').length === 7;
+    } catch (_) { return false; }
+  };
+  const getValidSessionTok = () => {
+    try {
+      const tok = sessionStorage.getItem('provadia_shield_session') || '';
+      if (isCanonicalSignedSessionToken(tok)) return tok;
+      if (tok) sessionStorage.removeItem('provadia_shield_session');
+    } catch (_) {}
+    return '';
+  };
+  async function ensureSignedShieldSession(worldId = 'v77-hypercity') {
+    const cached = getValidSessionTok();
+    if (cached) return cached;
+    try {
+      const r = await fetch(API_BASE + '/api/security/sessions/issue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Citizen-Passport': passportId },
+        body: JSON.stringify({ passportId, worldId })
+      });
+      const d = await r.json();
+      if (d && d.ok && isCanonicalSignedSessionToken(d.sessionToken)) {
+        try { sessionStorage.setItem('provadia_shield_session', d.sessionToken); } catch (_) {}
+        return d.sessionToken;
+      }
+    } catch (_) {}
+    return '';
+  }
+  async function getSecHeaders() {
+    const tok = await ensureSignedShieldSession('v77-hypercity');
+    const hdrs = { 'Content-Type': 'application/json', 'X-Citizen-Passport': passportId };
+    if (tok) hdrs['X-Provadia-Session'] = tok;
+    return hdrs;
+  }
 
   // 1. Inject prominent buttons directly into .topbar .top-btns (auto-collapses into CONTROLS ▾ on mobile — 0px overlap!)
   const topBtns = document.querySelector('.topbar .top-btns');
@@ -167,7 +209,7 @@ export function mountMainMenuDownloadAndNotificationCenter(ctx = {}) {
         <strong style="color:#6ee7b7;">🔄 ALWAYS-ON AUTO-UPDATER (HYBRID PQC OTA)</strong>
         <span id="v79-ota-version-tag" style="color:#a7f3d0;font-weight:700;">v79.0.0 LIVE</span>
       </div>
-      <div id="v79-ota-status-line" style="color:#d1fae5;margin-bottom:8px;">All 173+ Multi-Floor Worlds, 495 Free Softwares, 3,600 Quests &amp; Live Checkout synced.</div>
+      <div id="v79-ota-status-line" style="color:#d1fae5;margin-bottom:8px;">13 Districts · 206 Multi-Floor Realms · 1,041 Walkable Floors · 495 Free Softwares · 3,600 Quests &amp; Live Checkout synced.</div>
       <button id="v79-check-ota-btn" type="button" style="width:100%;padding:8px;border-radius:8px;border:1px solid #10b981;background:#064e3b;color:#ecfdf5;font-weight:700;cursor:pointer;">⚡ Check / Install Latest Update Now</button>
     </div>
   `;
@@ -181,7 +223,7 @@ export function mountMainMenuDownloadAndNotificationCenter(ctx = {}) {
     row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:#fff6d6;border:1px solid ' + (isRecommended ? '#f5d061' : 'rgba(212,175,55,0.35)') + ';background:' + (isRecommended ? 'linear-gradient(135deg,#2a200a,#3c2e0e)' : '#120f08') + ';';
     row.innerHTML =
       '<div><div style="font-weight:700;font-size:12px;">' + p.icon + ' ' + p.name + (isRecommended ? ' <span style="color:#10b981;font-size:10px;">(YOUR DEVICE)</span>' : '') + '</div>' +
-      '<div style="font-size:10.5px;color:#cbd5e1;">' + p.size + ' • ED25519 + ML-DSA-65 Signed v79.0.0</div></div>' +
+      '<div style="font-size:10.5px;color:#cbd5e1;">' + p.size + ' • Base v' + V79_FIVE_NATIVE_DOORS.binaryBuildVersion + ' + Hybrid PQC OTA v' + V79_FIVE_NATIVE_DOORS.otaManifestVersion + '</div></div>' +
       '<span style="padding:5px 9px;border-radius:8px;background:#d4af37;color:#050505;font-weight:800;font-size:10.5px;">DOWNLOAD</span>';
     cardsHost.appendChild(row);
   });
@@ -216,7 +258,7 @@ export function mountMainMenuDownloadAndNotificationCenter(ctx = {}) {
       read: false,
       title: '🚀 PROVADIA v79.0.0 Update Live Across All 5 Devices',
       time: 'Just now',
-      body: '173+ Multi-Floor Worlds, Glass Elevators, 495 Free In-City Softwares ($0.00), 3,600 Quests & Live 4-Rail Checkout are live on Windows, Mac, iPad, iPhone & Android.',
+      body: '13 Macro-Districts, 206 Multi-Floor Realms, 1,041 Walkable Floors, Glass Elevators, 495 Free In-City Softwares ($0.00), 3,600 Quests & Live 4-Rail Checkout are live on Windows, Mac, iPad, iPhone & Android.',
       actionLabel: '⚡ Update My App Now',
       actionType: 'OPEN_DOWNLOADS'
     },
@@ -353,10 +395,12 @@ export function mountMainMenuDownloadAndNotificationCenter(ctx = {}) {
 
         <div style="background:#0c1424;border:1px solid rgba(0,229,255,0.38);border-radius:10px;padding:10px;">
           <strong style="color:#00e5ff;">2. WEBAUTHN PASSKEY &amp; PRE-TX DRAINER GUARD</strong>
-          <div style="font-size:11px;color:#cbd5e1;margin:4px 0 7px;">Monotonic signCount clone detection (0 biometrics transmitted) + static eth_call simulation.</div>
+          <div style="font-size:11px;color:#cbd5e1;margin:4px 0 7px;">Monotonic signCount clone detection (0 biometrics transmitted) + Chain 777111 eth_call simulation.</div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
             <button type="button" id="v79-passkey-btn" style="background:#10253d;color:#7eeeff;border:1px solid #00e5ff;border-radius:7px;padding:5px 9px;font-weight:700;cursor:pointer;font-size:11px;">Register FIDO2 Passkey</button>
+            <button type="button" id="v79-passkey-verify-btn" style="background:#0b2b27;color:#6ee7b7;border:1px solid #10b981;border-radius:7px;padding:5px 9px;font-weight:700;cursor:pointer;font-size:11px;">Verify Passkey</button>
             <button type="button" id="v79-pretx-test-btn" style="background:#261a08;color:#fde68a;border:1px solid #f5c85b;border-radius:7px;padding:5px 9px;font-weight:700;cursor:pointer;font-size:11px;">Test Drainer Block</button>
+            <button type="button" id="v79-sessions-list-btn" style="background:#171e30;color:#e2e8f0;border:1px solid rgba(245,200,91,0.4);border-radius:7px;padding:5px 9px;font-weight:700;cursor:pointer;font-size:11px;">Sessions</button>
           </div>
           <div id="v79-passkey-msg" style="font-size:10.5px;color:#bfefff;margin-top:6px;"></div>
         </div>
@@ -386,53 +430,163 @@ export function mountMainMenuDownloadAndNotificationCenter(ctx = {}) {
       sm.remove();
       if (ctx.playerState?.position?.set) ctx.playerState.position.set(0, 42, -296);
     };
+    const b64uToBytes = (b64u) => {
+      const pad = b64u.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64u.length + 3) % 4);
+      const bin = atob(pad);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    };
+    const bytesToB64u = (buf) => {
+      const u8 = new Uint8Array(buf);
+      let s = '';
+      for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    };
+    void ensureSignedShieldSession('v77-hypercity');
+
     sm.querySelector('#v79-totp-enroll-btn').onclick = async () => {
       const msg = sm.querySelector('#v79-totp-msg');
       try {
-        const r = await fetch(API_BASE + '/api/shield/totp/enroll', {
+        const r = await fetch(API_BASE + '/api/security/totp/enroll', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Provadia-Session': sessionTok },
-          body: JSON.stringify({})
+          headers: await getSecHeaders(),
+          body: JSON.stringify({ passportId })
         });
         const d = await r.json();
         msg.textContent = d.otpauthUri ? `Secret Enrolled (AES-256-GCM) · Recovery Codes: ${(d.recoveryCodes || []).slice(0, 2).join(', ')}...` : 'TOTP Enrollment Ready.';
       } catch (_) {
-        msg.textContent = 'TOTP Vault Armed on api.provadiacoin.com.';
+        msg.textContent = 'TOTP Vault Armed on /api/security/totp/enroll.';
       }
     };
     sm.querySelector('#v79-totp-verify-btn').onclick = async () => {
       const code = sm.querySelector('#v79-totp-code-in').value.trim();
       const msg = sm.querySelector('#v79-totp-msg');
       try {
-        const r = await fetch(API_BASE + '/api/shield/totp/verify', {
+        const r = await fetch(API_BASE + '/api/security/totp/verify', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Provadia-Session': sessionTok },
-          body: JSON.stringify({ token: code })
+          headers: await getSecHeaders(),
+          body: JSON.stringify({ passportId, code, token: code })
         });
         const d = await r.json();
-        msg.textContent = d.ok ? '✓ TOTP 2FA Verified & Step-Up Unlocked!' : `Guard: ${d.error || 'Invalid code'}`;
+        msg.textContent = d.ok ? '✓ TOTP 2FA Verified & Step-Up Unlocked!' : `Guard: ${d.errorCode || d.error || 'Invalid code'}`;
       } catch (_) {}
     };
     sm.querySelector('#v79-passkey-btn').onclick = async () => {
       const msg = sm.querySelector('#v79-passkey-msg');
-      if (window.PublicKeyCredential && navigator.credentials?.create) {
-        msg.textContent = 'FIDO2 / WebAuthn Hardware Passkey Ceremony Ready (Device-Local Biometrics · 0 Templates Sent).';
-      } else {
-        msg.textContent = 'WebAuthn Passkey Guard Active (Monotonic signCount Clone Detection Enabled).';
+      msg.textContent = 'Requesting WebAuthn challenge (/api/security/webauthn/challenge)...';
+      try {
+        const hdrs = await getSecHeaders();
+        const chRes = await fetch(API_BASE + '/api/security/webauthn/challenge', {
+          method: 'POST',
+          headers: hdrs,
+          body: JSON.stringify({ passportId, ceremony: 'registration' })
+        });
+        const chData = await chRes.json();
+        if (window.PublicKeyCredential && navigator.credentials?.create && window.isSecureContext) {
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              challenge: b64uToBytes(chData.challenge),
+              rp: { name: 'PROVADIA Sovereign Shield', id: location.hostname },
+              user: { id: new TextEncoder().encode(passportId), name: passportId, displayName: passportId },
+              pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+              authenticatorSelection: { residentKey: 'preferred', userVerification: 'preferred' },
+              timeout: 60000
+            }
+          });
+          const regRes = await fetch(API_BASE + '/api/security/webauthn/register', {
+            method: 'POST',
+            headers: hdrs,
+            body: JSON.stringify({
+              passportId,
+              credentialId: cred.id,
+              algorithm: 'ES256',
+              clientDataJSONBase64Url: bytesToB64u(cred.response.clientDataJSON),
+              attestationObjectBase64Url: cred.response.attestationObject ? bytesToB64u(cred.response.attestationObject) : undefined,
+              expectedOrigin: location.origin
+            })
+          });
+          const regData = await regRes.json();
+          if (regData.credentialId || regData.ok) localStorage.setItem('provadia_webauthn_cred_id', cred.id);
+          msg.textContent = regData.ok
+            ? `✓ FIDO2 Passkey Registered (${cred.id.slice(0, 14)}...)`
+            : `Passkey challenge ready (${chData.challenge?.slice(0, 10)}...) · ${regData.errorCode || 'registration pending'}`;
+        } else {
+          msg.textContent = `WebAuthn Challenge Armed (${String(chData.challenge || '').slice(0, 12)}...) — use HTTPS browser authenticator to complete hardware ceremony.`;
+        }
+      } catch (e) {
+        msg.textContent = `WebAuthn Passkey Guard Active (/api/security/webauthn/*): ${e.message || 'ready'}`;
+      }
+    };
+    sm.querySelector('#v79-passkey-verify-btn').onclick = async () => {
+      const msg = sm.querySelector('#v79-passkey-msg');
+      msg.textContent = 'Requesting WebAuthn assertion challenge (/api/security/webauthn/challenge)...';
+      try {
+        const hdrs = await getSecHeaders();
+        const chRes = await fetch(API_BASE + '/api/security/webauthn/challenge', {
+          method: 'POST',
+          headers: hdrs,
+          body: JSON.stringify({ passportId, ceremony: 'authentication' })
+        });
+        const chData = await chRes.json();
+        const storedId = localStorage.getItem('provadia_webauthn_cred_id');
+        if (window.PublicKeyCredential && navigator.credentials?.get && window.isSecureContext) {
+          const assertion = await navigator.credentials.get({
+            publicKey: {
+              challenge: b64uToBytes(chData.challenge),
+              rpId: location.hostname,
+              allowCredentials: storedId ? [{ type: 'public-key', id: b64uToBytes(storedId) }] : undefined,
+              userVerification: 'preferred',
+              timeout: 60000
+            }
+          });
+          const verRes = await fetch(API_BASE + '/api/security/webauthn/verify', {
+            method: 'POST',
+            headers: hdrs,
+            body: JSON.stringify({
+              passportId,
+              credentialId: assertion.id,
+              authenticatorDataBase64Url: bytesToB64u(assertion.response.authenticatorData),
+              clientDataJSONBase64Url: bytesToB64u(assertion.response.clientDataJSON),
+              signatureBase64Url: bytesToB64u(assertion.response.signature),
+              expectedChallenge: chData.challenge,
+              expectedOrigin: location.origin,
+              rpId: location.hostname
+            })
+          });
+          const verData = await verRes.json();
+          msg.textContent = verData.ok
+            ? `✓ Hardware Passkey Assertion Verified (signCount=${verData.signCount ?? 'ok'})!`
+            : `WebAuthn Verify Guard: ${verData.errorCode || verData.error || 'unregistered'}`;
+        } else {
+          msg.textContent = `WebAuthn Assertion Challenge Armed (${String(chData.challenge || '').slice(0, 12)}...) via /api/security/webauthn/verify.`;
+        }
+      } catch (e) {
+        msg.textContent = `WebAuthn Assertion Guard: ${e.message || 'ready'}`;
       }
     };
     sm.querySelector('#v79-pretx-test-btn').onclick = async () => {
       const msg = sm.querySelector('#v79-passkey-msg');
       try {
-        const r = await fetch(API_BASE + '/api/shield/pre-tx-simulate', {
+        const r = await fetch(API_BASE + '/api/security/pre-tx-simulate', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Provadia-Session': sessionTok },
+          headers: await getSecHeaders(),
           body: JSON.stringify({ to: '0x000000000000000000000000000000000000dead', data: '0x095ea7b3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', chainId: 777111 })
         });
         const d = await r.json();
-        msg.textContent = `${d.verdict || 'BLOCKED_BY_SECURITY_CHAMBER'}: Unlimited approval / drainer pattern intercepted!`;
+        msg.textContent = `${d.verdict || d.errorCode || 'BLOCKED_BY_SECURITY_CHAMBER'}: Unlimited approval / drainer pattern intercepted!`;
       } catch (_) {
         msg.textContent = 'BLOCKED_BY_SECURITY_CHAMBER: Unlimited token approval intercepted pre-wallet!';
+      }
+    };
+    sm.querySelector('#v79-sessions-list-btn').onclick = async () => {
+      const msg = sm.querySelector('#v79-passkey-msg');
+      try {
+        const r = await fetch(API_BASE + '/api/security/sessions/list?passportId=' + encodeURIComponent(passportId), { headers: await getSecHeaders() });
+        const d = await r.json();
+        msg.textContent = d.ok ? `Active Persistent Sessions: ${d.count ?? (d.sessions || []).length}` : `Sessions: ${d.errorCode || 'checked'}`;
+      } catch (e) {
+        msg.textContent = 'Sessions endpoint reachable at /api/security/sessions/list.';
       }
     };
     sm.querySelector('#v79-export-passport-btn').onclick = () => {
@@ -451,9 +605,18 @@ export function mountMainMenuDownloadAndNotificationCenter(ctx = {}) {
       a.download = `${passportId.toLowerCase()}.provadia-passport.json`;
       a.click();
     };
-    sm.querySelector('#v79-revoke-sess-btn').onclick = () => {
+    sm.querySelector('#v79-revoke-sess-btn').onclick = async () => {
+      try {
+        const tok = getValidSessionTok();
+        const hdrs = await getSecHeaders();
+        await fetch(API_BASE + '/api/security/sessions/revoke', {
+          method: 'POST',
+          headers: hdrs,
+          body: JSON.stringify({ passportId, sessionNonce: tok })
+        });
+      } catch (_) {}
       sessionStorage.removeItem('provadia_shield_session');
-      sm.querySelector('#v79-passkey-msg').textContent = 'Active session token rotated & queued frames purged.';
+      sm.querySelector('#v79-passkey-msg').textContent = 'Active session token revoked & queued frames purged.';
     };
   }
 
@@ -527,9 +690,10 @@ export function mountMainMenuDownloadAndNotificationCenter(ctx = {}) {
       const priceUsd = Number(m.querySelector('#v79-s60-price').value || 49);
       const out = m.querySelector('#v79-s60-out');
       try {
+        const hdrs = await getSecHeaders();
         const r = await fetch(API_BASE + '/api/marketplace/seller-60s-onboard', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Provadia-Session': sessionTok },
+          headers: hdrs,
           body: JSON.stringify({ category, title, pricesUsd: [priceUsd], districtId: 'D01_METROPOLIS' })
         });
         const d = await r.json();

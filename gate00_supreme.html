@@ -200,7 +200,7 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
       <div class="coin-logo">P</div>
       <div>
         <div class="brand-name">PROVADIA</div>
-        <div class="brand-sub">Citizen Passport · A PROVADIA Production. · Rehearsal Safe ($0 Spend)</div>
+        <div class="brand-sub">Citizen Passport · A PROVADIA Production. · LIVE 4-Rail · $0.00 Citizen Tools</div>
       </div>
     </div>
     <nav class="crown-nav">
@@ -228,7 +228,7 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
 <div class="modal-backdrop" id="passportModal">
   <div class="modal-card">
     <div class="modal-title" id="passportModalTitle">Citizen Passport Entrance</div>
-    <div class="modal-sub">Mandatory Citizen Passport authentication law active (zero <code>?enter=1</code> bypass). All 495 in-city softwares &amp; 173+ multi-floor worlds are 100% Free &amp; Unlocked ($0.00). Optional ownership checkout is LIVE (<code>signAllowed: true</code>).</div>
+    <div class="modal-sub">Mandatory Citizen Passport authentication law active (zero <code>?enter=1</code> bypass). All 495 in-city softwares &amp; 206 multi-floor realms (1,041 walkable floors) are 100% Free &amp; Unlocked ($0.00). Optional ownership checkout is LIVE (<code>signAllowed: true</code>).</div>
     <input class="modal-input" id="citizenAliasInput" type="text" placeholder="Enter Citizen Passport Handle (anonymous, 0 personal names exposed)...">
     <label style="display:flex;gap:8px;align-items:center;font-size:11px;color:#d8d0be;margin:6px 0 10px;cursor:pointer;justify-content:center;">
       <input type="checkbox" id="ageTermsAck" checked style="accent-color:#f5c85b;">
@@ -609,12 +609,51 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
   window.closeModals = function(){
     document.getElementById('passportModal').classList.remove('open');
   };
-  window.completePassportSignIn = function(dest){
+  const _GATE00_API_BASE = (window.location.hostname === 'provadiacoin.com' || window.location.hostname.endsWith('.github.io'))
+    ? 'https://api.provadiacoin.com'
+    : '';
+  function isCanonicalSignedSessionToken(tok) {
+    if (typeof tok !== 'string' || !tok || tok.startsWith('PRV-SESS-')) return false;
+    if (tok.includes('.') && tok.split('.').length >= 2 && tok.length >= 32) return true;
+    try {
+      const b64 = tok.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((tok.length + 3) % 4);
+      const dec = atob(b64);
+      return dec.startsWith('v79.1|') && dec.split('|').length === 7;
+    } catch (_) { return false; }
+  }
+  async function ensureSignedShieldSession(passportId, worldId = 'gate00') {
+    try {
+      const existing = sessionStorage.getItem('provadia_shield_session') || '';
+      if (isCanonicalSignedSessionToken(existing)) {
+        return existing;
+      }
+      if (existing) sessionStorage.removeItem('provadia_shield_session');
+    } catch (_) {}
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
+      const r = await fetch(_GATE00_API_BASE + '/api/security/sessions/issue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Citizen-Passport': passportId },
+        body: JSON.stringify({ passportId, worldId }),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (timer) clearTimeout(timer);
+      const d = await r.json();
+      if (d && d.ok && isCanonicalSignedSessionToken(d.sessionToken)) {
+        sessionStorage.setItem('provadia_shield_session', d.sessionToken);
+        return d.sessionToken;
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  window.completePassportSignIn = async function(dest){
     const ackEl = document.getElementById('ageTermsAck');
     if (ackEl && !ackEl.checked) { ackEl.focus(); return; }
     const alias = (document.getElementById('citizenAliasInput').value || 'CITIZEN-PASSPORT').trim();
     sessionStorage.setItem('provadia_citizen_passport', alias);
-    sessionStorage.setItem('provadia_shield_session', 'PRV-SESS-' + alias);
+    await ensureSignedShieldSession(alias, 'gate00');
     let finalDest = dest;
     try {
       const qs = new URLSearchParams(window.location.search);

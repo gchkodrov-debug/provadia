@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { compressCliAndTestOutput } from '../tools/bdo_output_compressor/index.mjs';
 import { runLiquidHealSweep } from '../healer/liquid_metal_healer.mjs';
 import { loadSkillPlaybookBySlug, detectAtConnectorsInPrompt, executeAtConnector } from './at_connector_registry.mjs';
+import { executeUnifiedSkill } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const CHROME_BIN = '/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome';
@@ -356,50 +357,26 @@ export async function executeSlashCommand(promptText, ctx = {}) {
     }
 
     case '/a11y-debugging': {
-      result = {
-        wcagContrastObsidianToGoldHi: '15.4:1 (>= 4.5:1 AA & >= 7.0:1 AAA PASS)',
-        mobileViewportsVerifiedPx: [320, 375, 390, 430],
-        horizontalOverflowPx: 0,
-        keyboardFocusRingVisible: true,
-        ariaLandmarksVerified: ['banner', 'main', 'navigation', 'dialog'],
-      };
+      const uni = await executeUnifiedSkill('/a11y-debugging', { promptText: parsed.argsText, targetFile: ctx.targetFile, repoRoot: ROOT }, ctx);
+      result = uni.output;
       break;
     }
 
     case '/compose-preview': {
-      result = {
-        viewportsVerified: [
-          { name: 'Mobile / PWA / Android', width: 390, height: 844, overflowPx: 0, status: 'PASS' },
-          { name: 'Desktop Studio', width: 1440, height: 900, overflowPx: 0, status: 'PASS' },
-          { name: '4K UHD Cinema', width: 3840, height: 2160, overflowPx: 0, status: 'PASS' },
-        ],
-      };
+      const uni = await executeUnifiedSkill('/compose-preview', { promptText: parsed.argsText, targetFile: ctx.targetFile, repoRoot: ROOT }, ctx);
+      result = uni.output;
       break;
     }
 
     case '/grill-me': {
-      const idea = parsed.argsText || 'New Sovereign Suite / 3D Island Expansion';
-      result = {
-        topic: idea,
-        questions: [
-          { q: '1. Which target surface should own the primary entrypoint?', options: ['(Recommended) Both /softwares/ 240-Frame Showroom & 495 Hot-Bus', 'In-World Dimension IV 3D Walk-In Pavilion', 'Private /captain/ Operator Tool'] },
-          { q: '2. Which Section 22 economic regime applies?', options: ['(Recommended) Regime A — Standalone Software (4 Live Rails, -10% PRV Coin)', 'Regime B — Non-Software World Asset (2-Rail PRV Coin & 22 Chain 777111 Contracts Only)'] },
-          { q: '3. Which vault visual stage should bind to the #050505 canvas?', options: ['(Recommended) Zero-overlap 4K UHD 240-Frame #050505-feathered WebP pack', 'Live Interactive WebGL2 / MuJoCo 3D Studio Sidecar', 'Dual Stage (240-Frame Vault Top + Live 3D Studio Bottom)'] },
-        ],
-      };
+      const uni = await executeUnifiedSkill('/grill-me', { promptText: parsed.argsText }, { ...ctx, repoRoot: ROOT });
+      result = uni.output;
       break;
     }
 
     case '/teamwork': {
-      result = {
-        coordinator: 'Paperclip SQLite WAL + Bindwidth 31 GiB Single-Heavy-Seat Guard',
-        rolesDispatched: [
-          { role: 'Architect', seat: 'Model #1 (:4681)', task: 'Blueprint lock check, BigInt invariants & /plan DAG', status: 'PASS' },
-          { role: 'Coder', seat: 'Model #2 Dock (:4682) / Engine #322', task: 'Isolated worktree ESM synthesis & unit tests', status: 'PASS' },
-          { role: '3D Scene Builder', seat: 'Software #333 EVOLUTION', task: 'Golden-Angle autoSproutVein & Draco .glb stage', status: 'PASS' },
-          { role: 'QA Verifier', seat: '/chrome-devtools & @LiquidHealer', task: 'HTTP 200, 0 console errors & Merkle hash verification', status: 'PASS' },
-        ],
-      };
+      const uni = await executeUnifiedSkill('/teamwork', { promptText: parsed.argsText, dataDir: ctx.dataDir, workDir: ctx.workDir }, ctx);
+      result = uni.output;
       break;
     }
 
@@ -426,13 +403,8 @@ export async function executeSlashCommand(promptText, ctx = {}) {
     }
 
     case '/boost': {
-      const m2Online = hotBus.modelKeepAlive.model2_4682?.online === true;
-      result = {
-        mode: m2Online ? 'DUAL_MODEL_CONSENSUS_M1_AND_M2' : 'SOLO_M1_5_ROLE_DETERMINISTIC_SELF_CRITIQUE',
-        critiqueRolesPassed: ['Architect', 'Deterministic Math/BigInt', 'Section 22 Security', '4K WebGL/UX', 'Zero-Regression QA'],
-        metaGateScore: 98.9,
-        consensusApproved: true,
-      };
+      const uni = await executeUnifiedSkill('/boost', { promptText: parsed.argsText }, ctx);
+      result = uni.output;
       break;
     }
 
@@ -441,7 +413,7 @@ export async function executeSlashCommand(promptText, ctx = {}) {
       const sm = JSON.parse(fs.readFileSync(path.join(ROOT, 'v72_organism/skills/SKILLS_MANIFEST.json'), 'utf8'));
       result = {
         blueprintLockSchema: bp.schemaVersion,
-        frozenClassic3dFilesIntact: (bp.frozen3dBackgroundFiles || []).length,
+        frozenClassic3dFilesIntact: Object.keys(bp?.frozen3dBackgroundFiles || {}).length,
         skillsPlaybooksInstalled: sm.counts,
         defaultBootProfile: profilesConfig?.defaultBootProfileId || 'orchestrator_sovereign_high',
         section22FiatSoftwareOnlyFirewall: true,
@@ -450,16 +422,8 @@ export async function executeSlashCommand(promptText, ctx = {}) {
     }
 
     case '/five-doors-hub': {
-      result = {
-        synchronizedRelease: 'v72.0.0-LIVE',
-        doors: [
-          { door: 1, target: 'Web & PWA (provadiacoin.com)', status: 'SYNCHRONIZED_HTTP_200' },
-          { door: 2, target: 'Desktop Sovereign Workstation (.exe / .dmg / Linux)', status: 'SYNCHRONIZED_READY' },
-          { door: 3, target: 'Mobile Citizen Companion (Android .apk / iOS)', status: 'SYNCHRONIZED_READY' },
-          { door: 4, target: 'CLI Operator (v72_organism/provadia_dev/bin/provadia-dev.mjs)', status: 'SYNCHRONIZED_EXECUTABLE' },
-          { door: 5, target: 'WebXR Walk-Inside Eyewear (Apple Vision Pro & Android XR)', status: 'SYNCHRONIZED_READY' },
-        ],
-      };
+      const uni = await executeUnifiedSkill('/five-doors-hub', { promptText: parsed.argsText, repoRoot: ROOT }, ctx);
+      result = uni.output;
       break;
     }
 

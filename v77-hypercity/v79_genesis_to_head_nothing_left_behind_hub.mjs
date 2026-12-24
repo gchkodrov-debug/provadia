@@ -97,13 +97,13 @@ export const V79_CAPSTONE_MANIFEST = Object.freeze({
   }
 });
 
-// Pre-build <40ms Omni-Search Corpus covering 173+ worlds, 748+ floors, 495 softwares, 3,600 quests, & 22 contracts
+// Pre-build <40ms Omni-Search Corpus covering 13 districts, 206 multi-floor realms, 1,041 walkable floors, 495 softwares, 3,600 quests, & 22 contracts
 let OMNI_CORPUS_CACHE = null;
 export function buildOrGetOmniSearchIndex(catalog495 = []) {
   if (OMNI_CORPUS_CACHE && (!catalog495.length || OMNI_CORPUS_CACHE._has495)) return OMNI_CORPUS_CACHE;
   const entries = [];
 
-  // 1. All 173+ Worlds & 748+ Floors
+  // 1. All 206 Multi-Floor Realms & 1,041 Walkable Floors
   const worldManifest = buildComplete173WorldMultiFloorManifest();
   for (const r of worldManifest.realms) {
     for (const fl of (r.floors || [])) {
@@ -321,10 +321,10 @@ export function mountNothingLeftBehindHub(sceneContext = {}) {
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
       <div>
         <h2 style="margin:0;font-size:16.5px;color:#f5d061;">🏛️ PROVADIA NEW-WORLD OMNI-HUB (Ctrl+K) • ALL GENESIS-TO-V79 PILLARS LIVE</h2>
-        <div style="font-size:11px;color:#7ef29d;">173+ Multi-Floor Worlds · 748+ Floors · 495 Free Tools ($0.00) · 7,276 v72 Modules · 3,600 Quests · 22 Contracts · 47-Brick Golden Wall</div>
+        <div style="font-size:11px;color:#7ef29d;">13 Macro-Districts · 206 Multi-Floor Realms · 1,041 Walkable Floors · 495 Free Tools ($0.00) · 7,276 Spec Modules · 3,600 Quests · 22 Contracts · 47-Brick Golden Wall</div>
       </div>
       <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
-        <input id="v79-omni-search" type="search" placeholder="Search 173+ worlds, 748+ floors, 495 tools, 3,600 quests, 22 contracts (<40ms)..." style="width:330px;max-width:72vw;padding:7px 11px;border-radius:10px;border:1px solid #d4af37;background:#111;color:#fff;font-size:12px;" />
+        <input id="v79-omni-search" type="search" placeholder="Search 206 realms, 1,041 floors, 495 tools, 3,600 quests, 22 contracts (<40ms)..." style="width:330px;max-width:72vw;padding:7px 11px;border-radius:10px;border:1px solid #d4af37;background:#111;color:#fff;font-size:12px;" />
         <button type="button" id="v79-voice-cut-btn" style="padding:7px 11px;border-radius:10px;border:1px solid #ef4444;background:#2a0a0a;color:#fecaca;font-weight:700;cursor:pointer;font-size:11.5px;">🔇 MUTE (&lt;50ms)</button>
         <button type="button" id="v79-capstone-close" style="padding:7px 11px;border-radius:10px;border:1px solid #d4af37;background:#1a1508;color:#f5d061;font-weight:800;cursor:pointer;">✕</button>
       </div>

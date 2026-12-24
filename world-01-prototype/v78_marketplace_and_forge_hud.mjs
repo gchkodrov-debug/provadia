@@ -1,9 +1,9 @@
 // PROVADIA V78.0 — Additive Spatial AI-Agent Marketplace, <25ms FTS5 Buyer Search,
 // 500ms Hover Prefetch + <1s Walk-In Teleport, 60s Seller Onboarding Wizard,
-// 2-Tap QR/PIN Local Pickup Rehearsal, Student Builder Forge (.edu) & 3D Earned RPG Plaques
-// File: /v77-hypercity/v78_marketplace_and_forge_hud.mjs
+// 2-Tap QR/PIN Local Pickup Settlement, Student Builder Forge (.edu) & 3D Earned RPG Plaques
+// File: /world-01-prototype/v78_marketplace_and_forge_hud.mjs
 // Strictly Additive: Preserves 100% of Captain Muse's Phase 3 PBR Metropolis & Dual-Model Dashboard.
-// Zero HUD overlap on 1920x1080 Desktop and 390x844 Mobile | REHEARSAL ($0.00 spend, signAllowed: false).
+// Zero HUD overlap on 1920x1080 Desktop and 390x844 Mobile | LIVE ($0.00 Free Tools in-city).
 // A PROVADIA Production.
 
 export function attachV78SpatialMarketplaceAndForge({
@@ -212,7 +212,7 @@ export function attachV78SpatialMarketplaceAndForge({
     if (locEl) locEl.textContent = `${storeTitle} (Teleported in ${(performance.now() - t0).toFixed(0)} ms)`;
     drawer.style.display = 'none';
 
-    // Open interactive Storefront Clerk + Rehearsal Escrow view
+    // Open interactive Storefront Clerk + 2-Tap Escrow view
     openStorefrontClerkView(sfId);
   }
 
@@ -245,7 +245,7 @@ export function attachV78SpatialMarketplaceAndForge({
               <div style="font-size:11px;color:#cbd5e1;">${l.description}</div>
               <div style="font-size:10px;color:#7df9c6;margin-top:3px;">Mode: ${l.fulfillment_mode} • Fiat $${(l.price_cents / 100).toFixed(2)} • PRV/777111 $${(l.prv_coin_price_cents / 100).toFixed(2)} (-10%)</div>
             </div>
-            <button class="v78-pill-btn emerald btn-rehearsal-order" data-lid="${l.listing_id}">REHEARSAL ORDER ($0)</button>
+            <button class="v78-pill-btn emerald btn-rehearsal-order" data-lid="${l.listing_id}">START 2-TAP ORDER</button>
           </div>
         `).join('')}
       </div>
@@ -283,11 +283,11 @@ export function attachV78SpatialMarketplaceAndForge({
         const box = drawer.querySelector('#v78OrderEscrowBox');
         box.innerHTML = `
           <div style="padding:10px;border-radius:10px;border:1px solid #2ee59d;background:rgba(16,42,30,0.9);font-size:11px;line-height:1.5;">
-            <strong style="color:#7df9c6;">2-TAP LOCAL PICKUP / REHEARSAL ESCROW LOCKED ($0.00 CHARGED • signAllowed: false)</strong><br>
+            <strong style="color:#7df9c6;">2-TAP LOCAL PICKUP / SETTLEMENT ESCROW LOCKED (NON-CUSTODIAL)</strong><br>
             Order: <code>${ord.orderId}</code> • State: <strong id="escState">${ord.escrowState}</strong><br>
             Rotating QR Payload: <code>${ord.pickupVerificationHandshake.qrPayload}</code><br>
             6-Digit Buyer PIN: <strong>${ord.pickupVerificationHandshake.buyerPickupPin6}</strong><br>
-            <button class="v78-pill-btn active" id="btnComplete2TapPickup" style="margin-top:6px;">TAP 2: SCAN QR + VERIFY 6-DIGIT PIN TO RELEASE REHEARSAL ESCROW</button>
+            <button class="v78-pill-btn active" id="btnComplete2TapPickup" style="margin-top:6px;">TAP 2: SCAN QR + VERIFY 6-DIGIT PIN TO RELEASE ESCROW</button>
           </div>
         `;
         box.querySelector('#btnComplete2TapPickup').onclick = async () => {
@@ -372,7 +372,7 @@ export function attachV78SpatialMarketplaceAndForge({
           <label>Fulfillment<select id="wizFulfill" style="width:100%;padding:7px;margin-top:3px;background:#0c0e15;color:#fff;border:1px solid rgba(228,198,91,0.35);border-radius:7px;"><option value="instant_digital">Instant Digital</option><option value="local_pickup">Local QR Pickup</option><option value="shipped_goods">Shipped Goods</option></select></label>
         </div>
         <div style="padding:8px;border-radius:8px;background:rgba(228,198,91,0.08);border:1px solid rgba(228,198,91,0.3);font-size:10.5px;color:#d6d0c0;">
-          Step 4 — Auto-generates your 10s 720p Hologram Loop (<em>"A PROVADIA Production."</em>) + grounds your dedicated <code>:4680</code> AI Store Clerk in REHEARSAL mode (<code>signAllowed: false</code>, $0.00 spend).
+          Step 4 — Auto-generates your 10s 720p Hologram Loop (<em>"A PROVADIA Production."</em>) + grounds your dedicated <code>:4680</code> AI Store Clerk in LIVE 4-rail mode ($0.00 listing fee).
         </div>
         <button type="submit" class="v78-pill-btn emerald" style="padding:10px;font-size:11.5px;justify-content:center;">LAUNCH MY 3D STOREFRONT IN <60 SECONDS →</button>
       </form>
@@ -388,7 +388,7 @@ export function attachV78SpatialMarketplaceAndForge({
           title: drawer.querySelector('#wizItemTitle').value.trim(),
           priceUsd: Number(drawer.querySelector('#wizItemUsd').value || 49),
           fulfillmentMode: drawer.querySelector('#wizFulfill').value,
-          description: 'Created via 60-Second Conversational 3D Storefront Wizard (REHEARSAL).',
+          description: 'Created via 60-Second Conversational 3D Storefront Wizard (LIVE).',
         }],
       };
       const r = await fetch(`${API_BASE}/api/v78/marketplace/storefront`, {

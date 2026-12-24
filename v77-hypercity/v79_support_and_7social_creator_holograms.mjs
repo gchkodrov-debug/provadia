@@ -125,7 +125,7 @@ export function mountV79SupportAnd7SocialHolograms(rendererGetter) {
   function updateViralDraft() {
     const shareTarget = getViralDeepLink(pickSel.value);
     const templates = {
-      CITY: `Walking inside PROVADIA's real-time 3D Multi-Floor Metropolis — riding glass elevators, 420 km/h Maglev trains, and exploring 173+ connected worlds for $0.00! ${shareTarget} #PROVADIA #3DWorld #WebGL`,
+      CITY: `Walking inside PROVADIA's real-time 3D Multi-Floor Metropolis — riding glass elevators, 420 km/h Maglev trains, and exploring 206 multi-floor realms (1,041 walkable floors) across 13 districts for $0.00! ${shareTarget} #PROVADIA #3DWorld #WebGL`,
       SOFT495: `Just ran PROVADIA's 495 Always-Hot Living-Book AI & Engineering Softwares inside a walkable 3D city — 100% free & unlocked ($0.00)! ${shareTarget} #PROVADIA #FreeSoftware #AI`,
       RPG3600: `Playing the world's first Dual-AI-Model 3,600-Quest Multi-Floor 3D RPG inside PROVADIA with my walking Golden AI Cyborg partner! ${shareTarget} #PROVADIA #AIRPG #Gaming`,
       RACING: `Driving a 320 km/h electric hypercar around PROVADIA's 31-degree banked coastal Grand Prix & underwater glass race tunnel! ${shareTarget} #PROVADIA #GrandPrix #3D`,

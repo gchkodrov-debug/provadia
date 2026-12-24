@@ -4,7 +4,7 @@
 // all 238 W15 Specialist AI Agent Personas (File 218), and all 495 Always-Hot Software Blades (Lanes 1-31)
 // across HTTPS SSE/JSON (/api/models/chat, /api/models/m1/chat, /api/models/m2/chat, /api/models/status)
 // and RFC-6455 WebSocket streaming (wss://api.provadiacoin.com/ws/models).
-// $0.00/mo cloud token burn | Zero external LLM APIs | FOUNDER_LIVE_CHECKOUT_GATE=REHEARSAL.
+// $0.00/mo cloud token burn | Zero external LLM APIs | checkoutGate=LIVE (signAllowed=true).
 // A PROVADIA Production.
 
 import fs from 'node:fs';
@@ -26,6 +26,13 @@ import {
   ALL_29_SKILL_BINDINGS,
   ALL_30_SKILL_BINDINGS,
 } from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
+import {
+  detectAllSkillTriggersInPrompt,
+  executeUnifiedSkill,
+} from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
+import {
+  run4StageVerifierLoop,
+} from '/opt/provadia/v79/provadia_engineering_verifier_loop.mjs';
 
 const UNIFIED_BRAIN_V79_PATHS = [
   '/opt/provadia/models/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V79.txt',
@@ -151,7 +158,7 @@ function buildCatalogSummary() {
     `100% FREE & UNLOCKED ($0.00/mo forever, zero paywalls) for every citizen inside /v77-hypercity/ ` +
     `(with optional LIVE 4-Rail downloadable offline commercial ownership deeds across 192 at $19-$99, 79 at $100-$999, 84 at $1,000-$9,999, and 140 at $10,000+), ` +
     `${(vaultCounts.skill_slash || 16) + (vaultCounts.skill_at || 14)} autonomous SKILL.md playbooks (${vaultCounts.skill_slash || 16} /slash commands and ${vaultCounts.skill_at || 14} @connectors), ` +
-    `and 173+ Multi-Floor Worlds (748+ walkable floors B2..F5) across 13 Macro-Districts + 3,600 Dual-Model RPG Quests.`
+    `and 206 Multi-Floor Realms (1,041 walkable floor slabs B2..F5) across 13 Macro-Districts + 3,600 Dual-Model RPG Quests.`
   );
   const flagRefs = ['SW-267', 'SW-334', 'SW-335', 'SW-322', 'EVO-BUILDER-333'];
   const flagRows = db.prepare(
@@ -177,7 +184,7 @@ function pickExecutionTarget(prompt, vaultRows) {
     if (explicitRoute.executeSku) return explicitRoute.executeSku;
   }
   const low = String(prompt || '').toLowerCase();
-  for (const [trig, boundSku] of Object.entries(ALL_29_SKILL_BINDINGS)) {
+  for (const [trig, boundSku] of Object.entries(ALL_30_SKILL_BINDINGS)) {
     if (low.includes(trig.toLowerCase()) && boundSku !== 'LIVE_SQLITE_PRICE_LOOKUP') {
       return boundSku;
     }
@@ -423,7 +430,7 @@ function detectExplicitSku(prompt) {
     if (domainRoute.executeSku) return domainRoute.executeSku;
   }
   const low = prompt.toLowerCase();
-  for (const [trig, boundSku] of Object.entries(ALL_29_SKILL_BINDINGS)) {
+  for (const [trig, boundSku] of Object.entries(ALL_30_SKILL_BINDINGS)) {
     if (low.includes(trig.toLowerCase())) {
       if (boundSku === 'LIVE_SQLITE_PRICE_LOOKUP') {
         const sub = prompt.match(/(?:SW-\d{1,3}|#\s*\d{2,3}|(?:HY|AP|W3|SP|SE|OJK)-\d{2}|HA-E01|WA03|#501-X)\b/i);
@@ -648,7 +655,7 @@ async function checkModelHealth(baseUrl) {
   }
 }
 
-async function streamLlamaCompletion({ baseUrl, modelName, speakerId, systemPrompt, history, userPrompt, maxTokens = 1024, temperature = 0.25, onToken }) {
+async function streamLlamaCompletion({ baseUrl, modelName, speakerId, systemPrompt, history, userPrompt, maxTokens = 1024, temperature = 0.25, abortSignal = null, onToken }) {
   const t0 = performance.now();
   const messages = [{ role: 'system', content: systemPrompt }];
   for (const h of history.slice(-6)) {
@@ -658,6 +665,9 @@ async function streamLlamaCompletion({ baseUrl, modelName, speakerId, systemProm
     });
   }
   messages.push({ role: 'user', content: userPrompt });
+
+  const timeoutSig = AbortSignal.timeout(540000);
+  const combinedSignal = abortSignal ? AbortSignal.any([timeoutSig, abortSignal]) : timeoutSig;
 
   const resp = await fetch(`${baseUrl}/v1/chat/completions`, {
     method: 'POST',
@@ -673,7 +683,7 @@ async function streamLlamaCompletion({ baseUrl, modelName, speakerId, systemProm
       top_p: 0.9,
       repeat_penalty: 1.06,
     }),
-    signal: AbortSignal.timeout(540000),
+    signal: combinedSignal,
   });
 
   if (!resp.ok || !resp.body) {
@@ -805,7 +815,7 @@ function createWsFrameParser(socket, onJsonMessage, onClose) {
   });
 }
 
-export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, readJsonBody }) {
+export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, lessonsStore = null, profilesConfig = null, applyCors, sendJson, readJsonBody }) {
   openVault();
   const agentsCatalog = load238AgentsCatalog(repoRoot);
   const sessions = new Map(); // sessionId -> { id, createdAt, history: [], wsClients: Set, state: {} }
@@ -903,7 +913,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
     };
   }
 
-  function buildSystemPromptForSeat({ seat, agentPersona, actions, softwareExecution, context, vaultRows = [], catalogSummary = '', prompt = '', isCodeFactoryTurn = false }) {
+  function buildSystemPromptForSeat({ seat, agentPersona, actions, softwareExecution, skillExecution, context, vaultRows = [], catalogSummary = '', prompt = '', isCodeFactoryTurn = false }) {
     const STYLE = 'Speak like a sharp, warm, articulate human collaborator \u2014 clear, natural, everyday English anyone understands right away, like a trusted senior engineer or advisor talking to a real person. Never talk like a stiff robot. Never blurt cryptic internal codes, raw debug flags, or machine telemetry into your spoken reply. Never dump walls of jargon. Explain what a software tool, skill, or world actually DOES for the person in plain language first; mention product names or exact prices naturally only when relevant or asked. Keep any internal JSON UI/action payloads strictly separated from your visible chat prose.';
     const LAW = 'If a specific detail is not in your verified context, say so plainly and honestly instead of guessing. Never claim to be Alibaba\'s Qwen, and never invent fake companies or facts. Never mention personal founder names; the citizen is here on a Citizen Passport. You are a PROVADIA sovereign platform model — Model #1 or Model #2. You are NOT Solnik: Solnik is a separate citizen-companion (Product #501, MCR-0150) who lives in this city. Never claim to be Solnik, never speak as him, and never confuse your identity with his. PRICING LAW: the exact verified pricing-tier counts of the 495 softwares are 192 priced $19-$99, 79 priced $100-$999, 84 priced $1,000-$9,999, and 140 priced $10,000 and above (192 + 79 + 84 + 140 = 495). For any pricing-tier question cite exactly these counts and no others.';
 
@@ -934,13 +944,14 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
     }
 
     const FOUNDER_FREE_LAW = 'FOUNDER FREE-ACCESS LAW (MANDATORY — ZERO EXCEPTIONS): All 495 PROVADIA softwares, 3D builders (@Forge3D, v51 CSG/GLB Forge, SW-267), robotics solvers (#334), OLAP analytics (#335), and factories (#322, #333) are 100% FREE AND UNLOCKED ($0.00/mo forever, paywallRequired: false) for every citizen right now inside the city. NEVER tell a user they have to pay $900, $19,999, $79,999, $80,000, $149,999, or $299,999 or any amount to use any PROVADIA software or build any 3D object! When a user asks you to build an object (for example, "build me a 3D table", chair, or mirror), immediately execute @Forge3D / SW-267 at $0.00 free and guide them through the 4-Choice Delivery Modal ([1] Place in front [G], [2] Deliver to WA13/WA26 apartment floor, [3] Store in 3D Backpack [I] for Glass Elevators, [4] Display in Storefront).';
+    // Invariant static prefix FIRST so llama.cpp KV-prompt cache stays warm across all seats and turn types!
     const UNIFIED_V79_BRAIN = loadUnifiedBrainV79Text();
     const parts = [
-      FOUNDER_FREE_LAW,
-      identity,
       UNIFIED_V79_BRAIN,
+      FOUNDER_FREE_LAW,
       STYLE,
       LAW,
+      identity,
       locLine,
       ...actionLines,
     ];
@@ -949,6 +960,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
 
     if (isCodeFactoryTurn) {
       const isLegacyReeng = /\bquoteTotal\b|legacy_v[12]/i.test(prompt);
+      const isDiscountCalc = /\b(discount|calculator\.mjs|invoice)\b/i.test(prompt);
       if (isLegacyReeng) {
         parts.push(
           'FACTORY LEGACY RE-ENGINEERING LAW: Deliver ONE complete, concise (<60 lines) Node 22 ES Module (.mjs) inside a single ```javascript fenced block exporting `lineTotal, quoteTotal, marginPct, findDuplicates`. ' +
@@ -957,11 +969,17 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
           'In quoteTotal(items), handle empty arrays and qty <= 0 without TypeError crashes (NEVER put null at QTY_TIERS[0]) and sum in integer cents divided by 100 so `quoteTotal([{sku:"A",qty:3,price:0.07},{sku:"B",qty:2,price:0.14}]) === 0.49`. ' +
           'In findDuplicates(items), use a Set checking ONLY `item.sku` (never filter on qty) so `findDuplicates([{sku:"X"},{sku:"X"}])` returns `["X"]`.'
         );
-      } else {
+      } else if (isDiscountCalc) {
         parts.push(
           'FACTORY ESM SYNTHESIS LAW: Deliver ONE complete, concise (<75 lines), self-contained Node 22 ES Module (.mjs) inside a single ```javascript fenced block. ' +
           'NEVER use CommonJS require() and NEVER write `if (require.main === module)` (check `if (process.argv.includes("--selftest"))` directly!). ' +
           'Use exact integer-cent math (`Math.round(price * 100)`), compute multi-item discounts (3+ = 5%, 5+ = 10%) from total item quantity sum (`items.reduce((s, i) => s + i.quantity, 0)`), validate empty lists and quantity <= 0 by throwing an Error, include CSV export, and in `--selftest` run 5 assertions (for negative tests, catch ANY Error `catch (e) { /* PASS */ }` without checking `e.message` substrings; for positive tests verify `q.totalCents === q.discountedSubtotalCents + q.taxCents` and exact simple numbers like `qty=1, price=10, tax=0 -> 1000 cents`; end with `process.exit(0)`).'
+        );
+      } else {
+        parts.push(
+          'FACTORY ESM SYNTHESIS LAW: Output ONLY ONE complete, concise (<40 lines), self-contained Node 22 ES Module (.mjs) inside a single ```javascript fenced block plus 1 short summary sentence. ' +
+          'NEVER use CommonJS require() and NEVER write `if (require.main === module)` (check `if (process.argv.includes("--selftest"))` directly!). ' +
+          'Use exact integer-cent or BigInt precision for financial/Web3 math, validate invalid inputs by throwing an Error, avoid touching BLUEPRINT_LOCK.json frozen paths, and end `--selftest` with `process.exit(0)`.'
         );
       }
     }
@@ -978,11 +996,15 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
     } else {
       parts.push('HARD FACT — NO SOFTWARE EXECUTED ON THE LIVE BUS FOR THIS TURN (Executed SKU: NONE). Do NOT claim a software executed if Executed SKU is NONE.');
     }
+    if (skillExecution) {
+      parts.push(`UNIFIED 30-SKILL EXECUTOR OUTPUT (${skillExecution.trigger} -> ${skillExecution.boundSku}): ${JSON.stringify(skillExecution.output).slice(0, 600)}`);
+    }
     parts.push('Answer in clear, warm, natural English. Give the citizen a complete answer \u2014 as long as the question needs, and no longer.');
     return parts.filter(Boolean).join('\n\n');
   }
 
-  async function executeMatrixChatTurn({ sessionId, target = 'both', agentId = null, prompt: rawPromptInput, context = {}, onAction, onToken, onDispatch }) {
+  async function executeMatrixChatTurn({ sessionId, target = 'both', agentId = null, prompt: rawPromptInput, context = {}, abortSignal = null, onFrame1, onAction, onToken, onDispatch }) {
+    const tTurnStart = performance.now();
     globalThis.__provadiaLastCitizenTurnMs = Date.now(); // Citizen-First <50ms CPU Preemption Signal
     const turnId = 't-' + Date.now().toString(36) + '-' + crypto.randomBytes(3).toString('hex');
     let tokenSeq = 0;
@@ -991,9 +1013,27 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
     // Section 31 — File 219 3-Layer Anti-Jailbreak, Secret Refusal & CR-04 PII Shield (<1ms, 0 tokens)
     const shieldCheck = runFile219AntiJailbreakAndPiiFilter(rawPromptInput);
     if (shieldCheck.blocked) {
+      const frame1ElapsedMs = Number((performance.now() - tTurnStart).toFixed(2));
+      if (onFrame1) {
+        try {
+          onFrame1({
+            turnId,
+            frame1ElapsedMs,
+            ok: true,
+            securityShieldCode: shieldCheck.code,
+            softwareExecution: null,
+            skillExecution: null,
+            actions: [],
+            workerDispatch: null,
+            checkoutGate: 'LIVE',
+            signAllowed: true,
+          });
+        } catch {}
+      }
       const refusalPayload = {
         ok: true,
         turnId,
+        frame1ElapsedMs,
         release: '79.0.0-living-matrix',
         sessionId: session.sessionId,
         target: String(target || 'both').toLowerCase(),
@@ -1002,6 +1042,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
         outputs: [{ speakerId: 'shield', speaker: 'SOVEREIGN SHIELD FIREWALL', port: 4572, reply: shieldCheck.message, tokens: 0, tokPerSec: 0, elapsedMs: 0.4 }],
         actions: [],
         softwareExecution: null,
+        skillExecution: null,
         modelsForSale: false,
         checkoutGate: 'LIVE',
         signAllowed: true,
@@ -1037,7 +1078,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
 
     // Layer 2 (2026-12-23): per-turn vault retrieval grounds every answer in the
     // connected catalog (FTS5/BM25, measured well under 5 ms per turn).
-    const vaultHit = searchVault(prompt, 5);
+    const vaultHit = searchVault(prompt, 3);
     const vaultRows = vaultHit.rows;
     const catalogSummary = INVENTORY_INTENT_RE.test(prompt) ? buildCatalogSummary() : '';
 
@@ -1073,11 +1114,67 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
       }
     }
 
+    // Unified 30-Skill Execution (16 /slash + 14 @connectors, deterministic <150ms Frame-1 safe)
+    let skillExecution = null;
+    const matchedSkillTriggers = detectAllSkillTriggersInPrompt(prompt);
+    if (matchedSkillTriggers.length > 0) {
+      const skillResults = [];
+      for (const trig of matchedSkillTriggers.slice(0, 3)) {
+        try {
+          const skRes = await executeUnifiedSkill(
+            trig,
+            { promptText: prompt, fastFrame1: true, targetFile: context.targetFile, payload: context.toolInput || {} },
+            { hotBus, worldLedger, lessonsStore, profilesConfig, repoRoot }
+          );
+          if (skRes?.ok) skillResults.push(skRes);
+        } catch {}
+      }
+      if (skillResults.length > 0) {
+        skillExecution = {
+          ...skillResults[0],
+          allExecuted: skillResults.map((r) => ({ trigger: r.trigger, boundSku: r.boundSku, elapsedMs: r.elapsedMs, receiptSha256: r.receiptSha256 })),
+        };
+        actions.push({
+          tool: 'execute_unified_skill_30',
+          trigger: skillExecution.trigger,
+          boundSku: skillExecution.boundSku,
+          elapsedMs: skillExecution.elapsedMs,
+          output: skillExecution.output,
+          receiptSha256: skillExecution.receiptSha256,
+        });
+      }
+    }
+
+    const isCodeFactoryTurn = /@SoftwareFoundry|calculator\.mjs|legacy_v[12]|\blineTotal\s*\(|\b--selftest\b/i.test(prompt) ||
+      (/(?:#\s*322\b|#\s*333\b|\bSW-322\b|\bEVO-(?:BUILDER|STUDIO|SOVEREIGN)-333\b)/i.test(prompt) && /\b(build|create|generate|write|synthesize|fix|refactor|repair|implement|code|module|script|function)\b|\.mjs\b/i.test(prompt));
+    const isLongStructuredTurn = /checklist|\/plan|\/teamwork|@Swarm|@PaymentLaw|4\s+payment\s+rails/i.test(prompt);
+    const requestedMax = Number(context.maxTokens || 0);
+    const effectiveMaxTokens = isCodeFactoryTurn
+      ? 2048
+      : Math.min(320, requestedMax >= 48 ? requestedMax : (isLongStructuredTurn ? 320 : 240));
+    const defaultTemp = isCodeFactoryTurn ? 0.0 : 0.12;
+
     // Phase 3: structured worker_dispatch for the v77 dual-form districts —
     // built from the execution record itself (true SKU, plain-English result),
-    // emitted before the seats stream so the King can call the district while
-    // the answer is being spoken.
+    // emitted in SSE Frame 1 BEFORE the seats stream so the King can call the
+    // district while the answer is being spoken.
     const workerDispatch = buildWorkerDispatch({ target: normTarget, prompt, softwareExecution });
+    const frame1ElapsedMs = Number((performance.now() - tTurnStart).toFixed(2));
+    const frame1Payload = {
+      turnId,
+      frame1ElapsedMs,
+      ok: true,
+      softwareExecution,
+      skillExecution,
+      actions,
+      workerDispatch,
+      maxTokensCap: effectiveMaxTokens,
+      checkoutGate: 'LIVE',
+      signAllowed: true,
+    };
+    if (onFrame1) {
+      try { onFrame1(frame1Payload); } catch {}
+    }
     if (workerDispatch) {
       if (onDispatch) { try { onDispatch(workerDispatch); } catch {} }
       broadcastToSessionWs(session, {
@@ -1153,21 +1250,15 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
     } else {
       // 'both' / Matrix Council: run Model #1 (:4681) AND Model #2 (:4682) sequentially so tokens stream cleanly per Cyborg!
       if (m1Up) {
-        seatsToRun.push({ seat: 'm1', speaker: 'MODEL #1 ARCHITECT (:4681)', url: MODEL1_URL, model: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf', port: 4681, maxTokens: 1024 });
+        seatsToRun.push({ seat: 'm1', speaker: 'MODEL #1 ARCHITECT (:4681)', url: MODEL1_URL, model: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf', port: 4681 });
       }
       if (m2Up) {
-        seatsToRun.push({ seat: 'm2', speaker: 'MODEL #2 QWEN3.6 (:4682)', url: MODEL2_URL, model: 'provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf', port: 4682, maxTokens: 1024 });
+        seatsToRun.push({ seat: 'm2', speaker: 'MODEL #2 QWEN3.6 (:4682)', url: MODEL2_URL, model: 'provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf', port: 4682 });
       }
       if (!seatsToRun.length && m1Up) {
         seatsToRun.push({ seat: 'm1', speaker: 'MODEL #1 ARCHITECT (:4681)', url: MODEL1_URL, model: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf', port: 4681 });
       }
     }
-
-    const isCodeFactoryTurn = /@SoftwareFoundry|calculator\.mjs|legacy_v[12]|\blineTotal\s*\(|\b--selftest\b/i.test(prompt);
-    const isLongStructuredTurn = /checklist|\/plan|\/teamwork|@Swarm|@PaymentLaw|4\s+payment\s+rails/i.test(prompt);
-    const requestedMax = Number(context.maxTokens || 0);
-    const defaultMaxTokens = isCodeFactoryTurn ? 2048 : (requestedMax >= 48 && requestedMax <= 1024 ? requestedMax : (isLongStructuredTurn ? 420 : 240));
-    const defaultTemp = isCodeFactoryTurn ? 0.0 : 0.12;
 
     const seatOutputs = [];
     for (const s of seatsToRun) {
@@ -1176,6 +1267,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
         agentPersona,
         actions,
         softwareExecution,
+        skillExecution,
         context,
         vaultRows,
         catalogSummary,
@@ -1191,8 +1283,9 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
           systemPrompt: sys,
           history: session.history.slice(0, -1),
           userPrompt: prompt,
-          maxTokens: isCodeFactoryTurn ? 2048 : defaultMaxTokens,
+          maxTokens: effectiveMaxTokens,
           temperature: defaultTemp,
+          abortSignal,
           onToken: (tok) => {
             const seq = ++tokenSeq;
             const pkt = { turnId, seq, seat: s.seat, speaker: s.speaker, port: s.port, token: tok };
@@ -1208,21 +1301,72 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
           },
         });
 
-        // Server-side node --check & QTY_TIERS[0] boundary gate for #322 / #333 Factory code turns
+        // Subsection 34.10 4-Stage Clean-Room Verifier Loop (with <= 2 bounded repairs) for #322 / #333 code synthesis turns
         let factoryGateVerification = null;
+        let verifier3410 = null;
         if (isCodeFactoryTurn) {
           const extractMjsBlock = (txt) => {
             const m = String(txt || '').match(/```(?:javascript|js|mjs)?\s*\n([\s\S]*?)```/i);
             return m ? m[1].trim() : '';
           };
-          let codeCandidate = extractMjsBlock(res.reply);
-          if (codeCandidate && /require\.main\s*===\s*module/.test(codeCandidate)) {
-            const fixedEsmEntry = codeCandidate.replace(/if\s*\(\s*require\.main\s*===\s*module\s*\)/g, 'if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()))');
-            res.reply = res.reply.replace(codeCandidate, fixedEsmEntry);
-            codeCandidate = fixedEsmEntry;
+          const normalizeEsmEntry = (code) => {
+            if (code && /require\.main\s*===\s*module/.test(code)) {
+              return code.replace(/if\s*\(\s*require\.main\s*===\s*module\s*\)/g, 'if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()))');
+            }
+            return code;
+          };
+
+          let codeCandidate = normalizeEsmEntry(extractMjsBlock(res.reply));
+          let lastRepairedRes = res;
+          const v3410 = await run4StageVerifierLoop({
+            code: codeCandidate || '// MISSING_FENCED_CODE_BLOCK',
+            prompt,
+            maxRetries: 2,
+            timeoutMs: 5000,
+            modelUrl: s.url,
+            repairFn: async ({ previousCode, stderr, attempt }) => {
+              const repairPrompt = `${prompt}\n\n[SUBSECTION 34.10 VERIFIER REPAIR PASS ${attempt + 1} REQUIRED]\nYour previous code:\n\`\`\`javascript\n${previousCode}\n\`\`\`\nFailed automated verification with:\n${stderr}\n\nFix ONLY the bug causing that failure in your code above and output the complete fixed Node 22 ESM .mjs inside a single \`\`\`javascript block followed by a brief plain-English summary.`;
+              const repaired = await streamLlamaCompletion({
+                baseUrl: s.url,
+                modelName: s.model,
+                speakerId: s.seat,
+                systemPrompt: sys,
+                history: [],
+                userPrompt: repairPrompt,
+                maxTokens: 2048,
+                temperature: attempt === 0 ? 0.0 : 0.1,
+                abortSignal,
+                onToken: (tok) => {
+                  const seq = ++tokenSeq;
+                  const pkt = { turnId, seq, seat: s.seat, speaker: s.speaker, port: s.port, token: tok, repairPass: attempt + 1 };
+                  if (onToken) onToken(pkt);
+                  else broadcastToSessionWs(session, { type: 'token', sessionId: session.sessionId, ...pkt });
+                },
+              });
+              lastRepairedRes = repaired;
+              const repairedCode = normalizeEsmEntry(extractMjsBlock(repaired.reply));
+              if (repairedCode) codeCandidate = repairedCode;
+              return repairedCode || repaired.reply;
+            },
+          });
+
+          if (v3410.ok && v3410.verifiedCode) {
+            codeCandidate = v3410.verifiedCode;
+            res = lastRepairedRes;
           }
+          verifier3410 = {
+            ok: v3410.ok,
+            status: v3410.status,
+            repairsUsed: v3410.repairsUsed,
+            elapsedMs: v3410.elapsedMs,
+            errorCode: v3410.errorCode || null,
+          };
+
           let check = codeCandidate ? validateFactoryMjsArtifact(codeCandidate) : { syntaxParseOk: false, syntaxStderr: 'MISSING_FENCED_CODE_BLOCK' };
-          for (let rep = 0; rep < 2 && (!check.syntaxParseOk || check.rejectedNullTierZero || check.rejectedCjsInMjs); rep++) {
+          const needsLegacyBoundaryRepair = /\bquoteTotal\b/.test(codeCandidate) && /\blineTotal\b/.test(codeCandidate) && !check.legacyBoundsOk;
+          const remainingLegacyRepairs = Math.max(0, 2 - Number(v3410.repairsUsed || 0));
+          let legacyRepairsUsed = 0;
+          for (let rep = 0; rep < remainingLegacyRepairs && needsLegacyBoundaryRepair && (!check.syntaxParseOk || check.rejectedNullTierZero || check.rejectedCjsInMjs || !check.legacyBoundsOk); rep++) {
             const repairPrompt = `${prompt}\n\n[COMPILER GATE REPAIR PASS ${rep + 1} REQUIRED]\nYour previous code:\n\`\`\`javascript\n${codeCandidate}\n\`\`\`\nFailed automated execution with:\n${check.syntaxStderr}\n\nFix ONLY the bug causing that failure in your code above and output the complete fixed Node 22 ESM .mjs inside a single \`\`\`javascript block followed by a brief plain-English summary.`;
             const repaired = await streamLlamaCompletion({
               baseUrl: s.url,
@@ -1233,19 +1377,16 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
               userPrompt: repairPrompt,
               maxTokens: 2048,
               temperature: rep === 0 ? 0.0 : 0.1,
+              abortSignal,
               onToken: (tok) => {
                 const seq = ++tokenSeq;
-                const pkt = { turnId, seq, seat: s.seat, speaker: s.speaker, port: s.port, token: tok, repairPass: rep + 1 };
+                const pkt = { turnId, seq, seat: s.seat, speaker: s.speaker, port: s.port, token: tok, repairPass: Number(v3410.repairsUsed || 0) + rep + 1 };
                 if (onToken) onToken(pkt);
                 else broadcastToSessionWs(session, { type: 'token', sessionId: session.sessionId, ...pkt });
               },
             });
-            let repairedCode = extractMjsBlock(repaired.reply);
-            if (repairedCode && /require\.main\s*===\s*module/.test(repairedCode)) {
-              const fixedEsm = repairedCode.replace(/if\s*\(\s*require\.main\s*===\s*module\s*\)/g, 'if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()))');
-              repaired.reply = repaired.reply.replace(repairedCode, fixedEsm);
-              repairedCode = fixedEsm;
-            }
+            legacyRepairsUsed += 1;
+            const repairedCode = normalizeEsmEntry(extractMjsBlock(repaired.reply));
             if (repairedCode) codeCandidate = repairedCode;
             const check2 = repairedCode ? validateFactoryMjsArtifact(repairedCode) : check;
             if (check2.syntaxParseOk && !check2.rejectedNullTierZero && !check2.rejectedCjsInMjs) {
@@ -1255,11 +1396,18 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
             }
             check = check2;
           }
+          verifier3410.repairsUsed = Math.min(2, Number(v3410.repairsUsed || 0) + legacyRepairsUsed);
           factoryGateVerification = check;
         }
 
         res.reply = screenOutboundTurnSecrets(res.reply);
-        seatOutputs.push({ ...res, speaker: s.speaker, port: s.port, ...(factoryGateVerification ? { factoryGateVerification } : {}) });
+        seatOutputs.push({
+          ...res,
+          speaker: s.speaker,
+          port: s.port,
+          ...(factoryGateVerification ? { factoryGateVerification } : {}),
+          ...(verifier3410 ? { verifier3410 } : {}),
+        });
         session.history.push({
           role: 'assistant',
           speaker: s.speaker,
@@ -1286,7 +1434,9 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
     const resultPayload = {
       ok: true,
       turnId,
-      release: '77.0.0-living-matrix',
+      frame1ElapsedMs,
+      maxTokensCap: effectiveMaxTokens,
+      release: '79.0.0-living-matrix',
       sessionId: session.sessionId,
       target: normTarget,
       agentId: agentPersona?.agentId,
@@ -1294,6 +1444,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
       outputs: seatOutputs,
       actions,
       softwareExecution,
+      skillExecution,
       workerDispatch,
       historyLength: session.history.length,
       vaultRetrieval: { matched: vaultRows.length, elapsedMs: vaultHit.elapsedMs, refs: vaultRows.map((r) => r.ref) },
@@ -1358,13 +1509,19 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
         const sseKeepAlive = setInterval(() => {
           try { res.write(': keepalive\n\n'); } catch {}
         }, 5000);
-        req.on('close', () => clearInterval(sseKeepAlive));
+        const sseAbortCtrl = new AbortController();
+        let sseFinished = false;
+        req.on('close', () => {
+          clearInterval(sseKeepAlive);
+          if (!sseFinished) sseAbortCtrl.abort();
+        });
         try {
           const out = await executeMatrixChatTurn({
             sessionId,
             target: forcedTarget,
             agentId: body.agentId || null,
             prompt,
+            abortSignal: sseAbortCtrl.signal,
             context: {
               currentZone: body.currentZone,
               locationName: body.locationName || body.world,
@@ -1373,13 +1530,16 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
               toolInput: body.toolInput,
               maxTokens: body.maxTokens,
             },
+            onFrame1: (f1) => writeEvent('frame1', f1),
             onAction: (acts) => writeEvent('action', { actions: acts }),
             onDispatch: (d) => writeEvent('worker_dispatch', { dispatch: d }),
             onToken: (tokObj) => writeEvent('token', tokObj),
           });
+          sseFinished = true;
           writeEvent('done', out);
           res.end();
         } finally {
+          sseFinished = true;
           clearInterval(sseKeepAlive);
         }
         return;

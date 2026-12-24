@@ -11,6 +11,263 @@ const API_BASE = (typeof location !== 'undefined' && (location.hostname === 'pro
   ? 'https://api.provadiacoin.com'
   : '';
 
+// Procedural Binary glTF 2.0 (.glb 0x46546C67) Mesh Builder for the 12 Unique District Trophies
+function createGeometryAccumulator() {
+  const positions = [];
+  const normals = [];
+  const indices = [];
+
+  function addTriangle(a, b, c) {
+    const base = positions.length / 3;
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    let nx = uy * vz - uz * vy;
+    let ny = uz * vx - ux * vz;
+    let nz = ux * vy - uy * vx;
+    const len = Math.hypot(nx, ny, nz) || 1;
+    nx /= len; ny /= len; nz /= len;
+    positions.push(...a, ...b, ...c);
+    normals.push(nx, ny, nz, nx, ny, nz, nx, ny, nz);
+    indices.push(base, base + 1, base + 2);
+  }
+
+  function addBox(cx, cy, cz, sx, sy, sz) {
+    const hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+    const v = [
+      [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+      [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+      [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+      [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
+    ];
+    const quads = [
+      [0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4],
+      [2, 3, 7, 6], [0, 4, 7, 3], [1, 2, 6, 5]
+    ];
+    for (const [i0, i1, i2, i3] of quads) {
+      addTriangle(v[i0], v[i1], v[i2]);
+      addTriangle(v[i0], v[i2], v[i3]);
+    }
+  }
+
+  function addFrustum(cx, cy, cz, rBottom, rTop, height, segs = 12, tiltZ = 0) {
+    const y0 = cy - height * 0.5, y1 = cy + height * 0.5;
+    const cosT = Math.cos(tiltZ), sinT = Math.sin(tiltZ);
+    const rot = (x, y, z) => [cx + (x - cx) * cosT - (y - cy) * sinT, cy + (x - cx) * sinT + (y - cy) * cosT, z];
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2;
+      const a1 = ((i + 1) / segs) * Math.PI * 2;
+      const b0 = rot(cx + Math.cos(a0) * rBottom, y0, cz + Math.sin(a0) * rBottom);
+      const b1 = rot(cx + Math.cos(a1) * rBottom, y0, cz + Math.sin(a1) * rBottom);
+      const t0 = rot(cx + Math.cos(a0) * rTop, y1, cz + Math.sin(a0) * rTop);
+      const t1 = rot(cx + Math.cos(a1) * rTop, y1, cz + Math.sin(a1) * rTop);
+      addTriangle(b0, t0, t1);
+      addTriangle(b0, t1, b1);
+      addTriangle(rot(cx, y0, cz), b1, b0);
+      if (rTop > 0.001) addTriangle(rot(cx, y1, cz), t0, t1);
+    }
+  }
+
+  function addTorusRing(cx, cy, cz, R, r, majSegs = 20, minSegs = 8, tiltX = 0) {
+    const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+    const pt = (u, v) => {
+      const x = (R + r * Math.cos(v)) * Math.cos(u);
+      const y0 = r * Math.sin(v);
+      const z0 = (R + r * Math.cos(v)) * Math.sin(u);
+      return [cx + x, cy + y0 * cosX - z0 * sinX, cz + y0 * sinX + z0 * cosX];
+    };
+    for (let i = 0; i < majSegs; i++) {
+      const u0 = (i / majSegs) * Math.PI * 2;
+      const u1 = ((i + 1) / majSegs) * Math.PI * 2;
+      for (let j = 0; j < minSegs; j++) {
+        const v0 = (j / minSegs) * Math.PI * 2;
+        const v1 = ((j + 1) / minSegs) * Math.PI * 2;
+        const p00 = pt(u0, v0), p10 = pt(u1, v0), p11 = pt(u1, v1), p01 = pt(u0, v1);
+        addTriangle(p00, p10, p11);
+        addTriangle(p00, p11, p01);
+      }
+    }
+  }
+
+  return { positions, normals, indices, addBox, addFrustum, addTorusRing };
+}
+
+export function buildUniqueDistrictTrophyGlb(trophyName = 'Aurelian 7-DOF Chronometer Spire (.glb)') {
+  const nameLower = String(trophyName).toLowerCase();
+  const g = createGeometryAccumulator();
+  let specMeta = { kind: 'chronometer_spire', color: [0.96, 0.78, 0.36, 1.0], metallic: 0.92, roughness: 0.18 };
+
+  if (nameLower.includes('chronometer') || nameLower.includes('spire')) {
+    specMeta = { kind: 'chronometer_spire', color: [0.96, 0.79, 0.36, 1.0], metallic: 0.94, roughness: 0.16 };
+    g.addFrustum(0, 0.12, 0, 0.45, 0.36, 0.24, 16);
+    g.addFrustum(0, 0.95, 0, 0.18, 0.04, 1.45, 12);
+    g.addTorusRing(0, 0.75, 0, 0.34, 0.035, 24, 8, 0.4);
+    g.addTorusRing(0, 1.15, 0, 0.25, 0.03, 20, 8, -0.5);
+  } else if (nameLower.includes('cymatic') || nameLower.includes('bell')) {
+    specMeta = { kind: 'cymatic_bell', color: [0.83, 0.62, 0.25, 1.0], metallic: 0.90, roughness: 0.22 };
+    g.addBox(0, 0.08, 0, 0.72, 0.16, 0.72);
+    g.addFrustum(0, 0.34, 0, 0.48, 0.32, 0.36, 22);
+    g.addFrustum(0, 0.72, 0, 0.32, 0.22, 0.42, 22);
+    g.addTorusRing(0, 1.04, 0, 0.12, 0.035, 16, 8, Math.PI * 0.5);
+  } else if (nameLower.includes('varna') || nameLower.includes('scepter')) {
+    specMeta = { kind: 'varna_scepter', color: [0.98, 0.84, 0.32, 1.0], metallic: 0.96, roughness: 0.14 };
+    g.addFrustum(0, 0.65, 0, 0.07, 0.05, 1.3, 14);
+    g.addFrustum(0, 1.42, 0, 0.22, 0.08, 0.28, 10);
+    for (let k = 0; k < 4; k++) g.addBox(Math.cos(k * Math.PI * 0.5) * 0.2, 1.44, Math.sin(k * Math.PI * 0.5) * 0.2, 0.09, 0.24, 0.09);
+  } else if (nameLower.includes('lyre') || nameLower.includes('pipe-organ')) {
+    specMeta = { kind: 'plovdiv_pipe_lyre', color: [0.94, 0.91, 0.84, 1.0], metallic: 0.25, roughness: 0.24 };
+    g.addBox(0, 0.1, 0, 0.68, 0.2, 0.34);
+    g.addBox(-0.28, 0.65, 0, 0.08, 0.95, 0.08);
+    g.addBox(0.28, 0.65, 0, 0.08, 0.95, 0.08);
+    g.addBox(0, 1.15, 0, 0.68, 0.09, 0.1);
+    for (let p = -3; p <= 3; p++) g.addFrustum(p * 0.065, 0.58 + (3 - Math.abs(p)) * 0.06, 0, 0.022, 0.022, 0.72 + (3 - Math.abs(p)) * 0.1, 8);
+  } else if (nameLower.includes('astrolabe') || nameLower.includes('6-lens')) {
+    specMeta = { kind: 'astrolabe_6lens', color: [0.15, 0.82, 0.98, 1.0], metallic: 0.82, roughness: 0.16 };
+    g.addFrustum(0, 0.1, 0, 0.35, 0.26, 0.2, 14);
+    g.addTorusRing(0, 0.72, 0, 0.44, 0.04, 28, 10, 0.2);
+    g.addTorusRing(0, 0.72, 0, 0.35, 0.032, 24, 8, 1.1);
+    for (let l = 0; l < 6; l++) {
+      const a = (l / 6) * Math.PI * 2;
+      g.addFrustum(Math.cos(a) * 0.38, 0.72, Math.sin(a) * 0.38, 0.08, 0.08, 0.08, 10);
+    }
+  } else if (nameLower.includes('hypercar') || nameLower.includes('cup')) {
+    specMeta = { kind: 'gp01_hypercar_cup', color: [0.97, 0.76, 0.24, 1.0], metallic: 0.95, roughness: 0.12 };
+    g.addBox(0, 0.12, 0, 0.52, 0.24, 0.52);
+    g.addFrustum(0, 0.62, 0, 0.14, 0.38, 0.76, 20);
+    g.addBox(-0.42, 0.74, 0, 0.18, 0.38, 0.06);
+    g.addBox(0.42, 0.74, 0, 0.18, 0.38, 0.06);
+  } else if (nameLower.includes('trident') || nameLower.includes('abyssia')) {
+    specMeta = { kind: 'abyssia_trident', color: [0.06, 0.88, 0.78, 1.0], metallic: 0.88, roughness: 0.15 };
+    g.addFrustum(0, 0.58, 0, 0.07, 0.055, 1.16, 12);
+    g.addBox(0, 1.12, 0, 0.52, 0.07, 0.08);
+    g.addFrustum(0, 1.44, 0, 0.045, 0.005, 0.58, 8);
+    g.addFrustum(-0.22, 1.38, 0, 0.038, 0.005, 0.48, 8, -0.14);
+    g.addFrustum(0.22, 1.38, 0, 0.038, 0.005, 0.48, 8, 0.14);
+  } else if (nameLower.includes('crown') || nameLower.includes('solnitsata')) {
+    specMeta = { kind: 'solnitsata_crown', color: [0.95, 0.80, 0.35, 1.0], metallic: 0.94, roughness: 0.17 };
+    g.addTorusRing(0, 0.42, 0, 0.36, 0.065, 24, 10, 0);
+    for (let s = 0; s < 8; s++) {
+      const a = (s / 8) * Math.PI * 2;
+      g.addFrustum(Math.cos(a) * 0.36, 0.65, Math.sin(a) * 0.36, 0.06, 0.02, 0.36, 6);
+    }
+  } else if (nameLower.includes('antikythera') || nameLower.includes('gear') || nameLower.includes('saros')) {
+    specMeta = { kind: 'antikythera_saros_gear', color: [0.88, 0.68, 0.28, 1.0], metallic: 0.91, roughness: 0.20 };
+    g.addFrustum(0, 0.55, 0, 0.46, 0.46, 0.11, 24);
+    g.addTorusRing(0, 0.55, 0, 0.26, 0.035, 18, 8, 0);
+    for (let t = 0; t < 16; t++) {
+      const a = (t / 16) * Math.PI * 2;
+      g.addBox(Math.cos(a) * 0.51, 0.55, Math.sin(a) * 0.51, 0.09, 0.11, 0.06);
+    }
+  } else if (nameLower.includes('obelisk') || nameLower.includes('crystal')) {
+    specMeta = { kind: 'embassy_crystal_obelisk', color: [0.68, 0.88, 1.0, 1.0], metallic: 0.35, roughness: 0.08 };
+    g.addBox(0, 0.14, 0, 0.62, 0.28, 0.62);
+    g.addFrustum(0, 0.85, 0, 0.26, 0.14, 1.15, 4);
+    g.addFrustum(0, 1.56, 0, 0.14, 0.002, 0.28, 4);
+  } else if (nameLower.includes('portal') || nameLower.includes('continents')) {
+    specMeta = { kind: 'seven_continents_portal', color: [0.22, 0.78, 0.96, 1.0], metallic: 0.86, roughness: 0.14 };
+    g.addBox(0, 0.1, 0, 0.7, 0.2, 0.4);
+    g.addTorusRing(0, 0.76, 0, 0.48, 0.055, 30, 10, Math.PI * 0.5);
+    for (let c = 0; c < 7; c++) {
+      const a = (c / 7) * Math.PI * 2;
+      g.addFrustum(Math.cos(a) * 0.48, 0.76 + Math.sin(a) * 0.48, 0, 0.075, 0.075, 0.09, 6);
+    }
+  } else {
+    specMeta = { kind: 'vasilisa_firebird_reliquary', color: [0.98, 0.56, 0.18, 1.0], metallic: 0.89, roughness: 0.16 };
+    g.addFrustum(0, 0.32, 0, 0.36, 0.08, 0.44, 16);
+    g.addFrustum(0, 0.76, 0, 0.08, 0.36, 0.44, 16);
+    g.addBox(-0.4, 0.92, 0, 0.36, 0.14, 0.08);
+    g.addBox(0.4, 0.92, 0, 0.36, 0.14, 0.08);
+    g.addFrustum(0, 1.15, 0, 0.12, 0.01, 0.34, 8);
+  }
+
+  const posArr = new Float32Array(g.positions);
+  const normArr = new Float32Array(g.normals);
+  const idxArr = new Uint16Array(g.indices);
+  const posBytes = new Uint8Array(posArr.buffer);
+  const normBytes = new Uint8Array(normArr.buffer);
+  const idxBytes = new Uint8Array(idxArr.buffer);
+  const binRawLen = posBytes.byteLength + normBytes.byteLength + idxBytes.byteLength;
+  const binPadLen = Math.ceil(binRawLen / 4) * 4;
+  const binBuf = new Uint8Array(binPadLen);
+  binBuf.set(posBytes, 0);
+  binBuf.set(normBytes, posBytes.byteLength);
+  binBuf.set(idxBytes, posBytes.byteLength + normBytes.byteLength);
+
+  let minX = Infinity, minY = Infinity, minZ = Infinity;
+  let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+  for (let i = 0; i < posArr.length; i += 3) {
+    if (posArr[i] < minX) minX = posArr[i];
+    if (posArr[i] > maxX) maxX = posArr[i];
+    if (posArr[i + 1] < minY) minY = posArr[i + 1];
+    if (posArr[i + 1] > maxY) maxY = posArr[i + 1];
+    if (posArr[i + 2] < minZ) minZ = posArr[i + 2];
+    if (posArr[i + 2] > maxZ) maxZ = posArr[i + 2];
+  }
+
+  const vertCount = posArr.length / 3;
+  const triCount = idxArr.length / 3;
+  const gltf = {
+    asset: { version: '2.0', generator: `PROVADIA v79 Procedural Trophy Forge (${specMeta.kind})` },
+    scenes: [{ nodes: [0] }],
+    nodes: [{ name: trophyName, mesh: 0 }],
+    meshes: [{
+      name: specMeta.kind,
+      extras: { trophyName, vertices: vertCount, triangles: triCount },
+      primitives: [{ attributes: { POSITION: 0, NORMAL: 1 }, indices: 2, material: 0 }]
+    }],
+    materials: [{
+      name: `${specMeta.kind}_mat`,
+      pbrMetallicRoughness: {
+        baseColorFactor: specMeta.color,
+        metallicFactor: specMeta.metallic,
+        roughnessFactor: specMeta.roughness
+      }
+    }],
+    buffers: [{ byteLength: binBuf.byteLength }],
+    bufferViews: [
+      { buffer: 0, byteOffset: 0, byteLength: posBytes.byteLength, target: 34962 },
+      { buffer: 0, byteOffset: posBytes.byteLength, byteLength: normBytes.byteLength, target: 34962 },
+      { buffer: 0, byteOffset: posBytes.byteLength + normBytes.byteLength, byteLength: idxBytes.byteLength, target: 34963 }
+    ],
+    accessors: [
+      { bufferView: 0, componentType: 5126, count: vertCount, type: 'VEC3', min: [minX, minY, minZ], max: [maxX, maxY, maxZ] },
+      { bufferView: 1, componentType: 5126, count: vertCount, type: 'VEC3' },
+      { bufferView: 2, componentType: 5123, count: idxArr.length, type: 'SCALAR' }
+    ]
+  };
+
+  const jsonStr = JSON.stringify(gltf);
+  const jsonPad = jsonStr.padEnd(Math.ceil(jsonStr.length / 4) * 4, ' ');
+  const jsonBytes = new TextEncoder().encode(jsonPad);
+  const jsonAlignedLen = Math.ceil(jsonBytes.byteLength / 4) * 4;
+  const totalLen = 12 + 8 + jsonAlignedLen + 8 + binBuf.byteLength;
+  const glb = new Uint8Array(totalLen);
+  const dv = new DataView(glb.buffer);
+  dv.setUint32(0, 0x46546C67, true);
+  dv.setUint32(4, 2, true);
+  dv.setUint32(8, totalLen, true);
+  dv.setUint32(12, jsonAlignedLen, true);
+  dv.setUint32(16, 0x4E4F534A, true);
+  glb.set(jsonBytes, 20);
+  for (let i = jsonBytes.byteLength; i < jsonAlignedLen; i++) glb[20 + i] = 0x20;
+  const binHdrOff = 20 + jsonAlignedLen;
+  dv.setUint32(binHdrOff, binBuf.byteLength, true);
+  dv.setUint32(binHdrOff + 4, 0x004E4942, true);
+  glb.set(binBuf, binHdrOff + 8);
+
+  return {
+    forge: 'PROVADIA-V79-UNIQUE-TROPHY-GLB',
+    trophyName,
+    trophyKind: specMeta.kind,
+    glbMagicHex: '0x46546C67',
+    gltfVersion: 2,
+    totalVertices: vertCount,
+    totalTriangles: triCount,
+    byteLength: glb.byteLength,
+    citizenCostUsd: '0.00',
+    glbBytes: glb
+  };
+}
+
 export const DISTRICT_QUEST_ALLOCATIONS = [
   { districtId: 'D01_METROPOLIS',                  legacyCount: 320, multiFloorNew: 60, signatureSku: 'SW-334', trophyName: 'Aurelian 7-DOF Chronometer Spire (.glb)', chronicleEp: 'EP001-EP012' },
   { districtId: 'D02_SHAOLIN_GREAT_WALL',          legacyCount: 45,  multiFloorNew: 60, signatureSku: 'HA-E01', trophyName: 'Songshan 108 Hz Bronze Cymatic Bell (.glb)', chronicleEp: 'EP013-EP018' },

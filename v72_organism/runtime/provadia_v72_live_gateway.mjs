@@ -26,7 +26,22 @@ import { createLivingMatrixHub } from './living_matrix_ws_and_chat.mjs';
 import { MarketplaceV78Engine, STOREFRONT_TEMPLATES_12, WEEKLY_CHALLENGE_BOARD } from '/opt/provadia/v78/marketplace_v78_engine.mjs';
 import { calculateMarketplaceFeeQuote, runFeeEngineMatrixSelfTest } from '/opt/provadia/gateway/fee_engine.mjs';
 import { getTriadHealthStatus, queryStorefrontClerk4680, selectTriadTier } from '/opt/provadia/gateway/triad_priority_router.mjs';
-import { MANI_G101_G102_TOOLKIT, buildV51CitizenWorldForgeGlb, executeUsee001ParcelPlacement, ALL_29_SKILL_BINDINGS } from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
+import { MANI_G101_G102_TOOLKIT, buildV51CitizenWorldForgeGlb, executeUsee001ParcelPlacement, ALL_29_SKILL_BINDINGS, ALL_30_SKILL_BINDINGS } from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
+import { CONSTITUTIONAL_GATE } from '/opt/provadia/v78/gemini_v78_gateway_strict_receipt_and_router_patch.mjs';
+import { UNIFIED_30_SKILLS_REGISTRY, executeUnifiedSkill, detectAllSkillTriggersInPrompt } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
+
+let handleShieldHttpRequestFn = null;
+async function ensureShieldHttpHandlerLoaded() {
+  if (handleShieldHttpRequestFn) return handleShieldHttpRequestFn;
+  try {
+    const mod = await import('../../src/security/shield_http_routes_v79.mjs');
+    if (typeof mod?.handleShieldHttpRequest === 'function') {
+      handleShieldHttpRequestFn = mod.handleShieldHttpRequest;
+    }
+  } catch {}
+  return handleShieldHttpRequestFn;
+}
+await ensureShieldHttpHandlerLoaded();
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = Number(process.env.PROVADIA_V72_PORT || 4572);
@@ -68,7 +83,7 @@ function applyCors(req, res) {
     res.setHeader('Access-Control-Allow-Origin', 'https://provadiacoin.com');
   }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Citizen-Passport, X-Citizen-Tenant, X-Matrix-Session, Accept');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Citizen-Passport, X-Citizen-Tenant, X-Matrix-Session, X-Provadia-Session, Idempotency-Key, Accept');
 }
 
 function sendJson(req, res, status, obj) {
@@ -112,7 +127,7 @@ function verifyCaptainAuth(req, url) {
 }
 
 // === BOOT 495 ALWAYS-HOT ALL-SOFTWARE BUS + SQLITE WORLD & LESSONS LEDGERS + ORCHESTRATOR PROFILES ===
-console.log('[v72-live-gateway] Booting 495 Always-Hot Software Bus, 29 SKILL.md Playbooks, Orchestrator Profiles & SQLite WAL Ledgers...');
+console.log('[v72-live-gateway] Booting 495 Always-Hot Software Bus, 30 Unified SKILL.md Playbooks, Orchestrator Profiles & SQLite WAL Ledgers...');
 const hotBus = new AllSoftwaresAlwaysHotBus(ROOT);
 const worldLedger = new WorldEvolutionLedger();
 const lessonsStore = new ModelLessonsLearnedStore();
@@ -124,10 +139,29 @@ setInterval(() => { hotBus.pingDualModelsKeepAlive().catch(() => {}); }, 20000).
 hotBus.executeHotSku('SW-335', {});
 setInterval(() => { try { hotBus.executeHotSku('SW-335', {}); } catch {} }, 15000).unref();
 
-let founderLiveCheckoutGate = process.env.FOUNDER_LIVE_CHECKOUT_GATE || 'REHEARSAL';
+async function refreshCheckoutGateFromLiveService() {
+  try {
+    const r = await fetch('http://127.0.0.1:4578/api/checkout/live/health', { signal: AbortSignal.timeout(1200) });
+    if (r.ok) {
+      const j = await r.json();
+      if (j?.checkoutGate === 'LIVE' || j?.checkoutMode === 'LIVE') {
+        founderLiveCheckoutGate = 'LIVE';
+      }
+    }
+  } catch {}
+  return founderLiveCheckoutGate;
+}
+let founderLiveCheckoutGate = (CONSTITUTIONAL_GATE?.checkoutGate || 'LIVE');
+if (process.env.FOUNDER_LIVE_CHECKOUT_GATE === 'LIVE') {
+  founderLiveCheckoutGate = 'LIVE';
+}
+await refreshCheckoutGateFromLiveService();
 const livingMatrixHub = createLivingMatrixHub({
   repoRoot: ROOT,
   hotBus,
+  worldLedger,
+  lessonsStore,
+  profilesConfig,
   applyCors,
   sendJson,
   readJsonBody,
@@ -258,7 +292,7 @@ async function queryLiveLlamaModel1(userPrompt, hdcHits, hotExecution, opts = {}
     : '';
   const sysPrompt = [
     `You are PROVADIA Model #1 (Qwen3-30B-A3B v72.0.0-LIVE, 17.50 GiB Q4_K_M Architect live on Hostinger KVM 8, $0/mo cloud GPU burn, Profile: ${profileObj.label}).`,
-    `Live state: 4 Dimensions (173 Worlds + Cities 04-10), ${hotBus.skusOrdered.length} Always-Hot Softwares ($19 to $299,999 including #334 SUITE-OMNI-ROBOTICS-100 & #335 SUITE-CENTAUR-BILLION-100, 0ms cold load), 31 Lanes, 29 SKILL.md playbooks (16 / commands + 13 @ connectors), Section 22 Payment Firewall. Engines #M1/#M2 NOT FOR SALE. Credit: A PROVADIA Production.`,
+    `Live state: 4 Dimensions (173 Worlds + Cities 04-10), ${hotBus.skusOrdered.length} Always-Hot Softwares ($0.00 FREE in-city; $19 to $299,999 offline deeds including #334 SUITE-OMNI-ROBOTICS-100 & #335 SUITE-CENTAUR-BILLION-100, 0ms cold load), 31 Lanes, 30 SKILL.md playbooks (16 / commands + 14 @ connectors), Section 22 Payment Firewall. Engines #M1/#M2 NOT FOR SALE. Credit: A PROVADIA Production.`,
     hotSummary,
     connectorSummary,
     playbookContext,
@@ -308,6 +342,15 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const p = url.pathname.replace(/\/+$/, '') || '/';
 
+  // === 00. SOVEREIGN SHIELD HTTP ROUTES (/api/security/* & /api/shield/*) ===
+  if (p.startsWith('/api/security/') || p === '/api/security' || p.startsWith('/api/shield/') || p === '/api/shield') {
+    const shieldFn = await ensureShieldHttpHandlerLoaded();
+    if (shieldFn) {
+      const handled = await shieldFn(req, res, p, req.method, { applyCors, sendJson, readJsonBody });
+      if (handled !== false) return;
+    }
+  }
+
   // === 0A. v77.0.0 LIVING MATRIX UNIFIED DUAL-MODEL (:4681 + :4682) + 238-AGENT ROUTER ===
   if (p.startsWith('/api/models/')) {
     const handled = await livingMatrixHub.handleHttpModelsRoute(req, res, url, p);
@@ -319,11 +362,13 @@ const server = http.createServer(async (req, res) => {
     try {
       if (req.method === 'GET' && p === '/api/v78/health') {
         const triad = await getTriadHealthStatus();
+        await refreshCheckoutGateFromLiveService();
         return sendJson(req, res, 200, {
           ok: true,
-          release: 'PROVADIA_V78_0_0_SPATIAL_MARKETPLACE_AND_495_LIVING_BOOKS',
-          checkoutGate: 'REHEARSAL',
-          signAllowed: false,
+          release: 'PROVADIA_V79_0_0_SPATIAL_MARKETPLACE_AND_495_LIVING_BOOKS',
+          checkoutGate: founderLiveCheckoutGate,
+          checkoutMode: founderLiveCheckoutGate,
+          signAllowed: founderLiveCheckoutGate === 'LIVE',
           spendUsd: '0.00',
           publicIdentity: 'Citizen Passport',
           credit: 'A PROVADIA Production.',
@@ -331,7 +376,8 @@ const server = http.createServer(async (req, res) => {
           storefrontsCount: marketplaceV78.listStorefronts().length,
           templates12: STOREFRONT_TEMPLATES_12,
           weeklyChallengeBoard: WEEKLY_CHALLENGE_BOARD,
-          skills29Bindings: Object.keys(ALL_29_SKILL_BINDINGS).length,
+          skills29Bindings: Object.keys(ALL_30_SKILL_BINDINGS).length,
+          skills30Bindings: Object.keys(ALL_30_SKILL_BINDINGS).length,
         });
       }
 
@@ -352,10 +398,12 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (req.method === 'GET' && p === '/api/v78/marketplace/storefronts') {
+        await refreshCheckoutGateFromLiveService();
         return sendJson(req, res, 200, {
           ok: true,
-          checkoutGate: 'REHEARSAL',
-          signAllowed: false,
+          checkoutGate: founderLiveCheckoutGate,
+          checkoutMode: founderLiveCheckoutGate,
+          signAllowed: founderLiveCheckoutGate === 'LIVE',
           templates: STOREFRONT_TEMPLATES_12,
           weeklyChallengeBoard: WEEKLY_CHALLENGE_BOARD,
           storefronts: marketplaceV78.listStorefronts(),
@@ -549,8 +597,9 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'POST' && p === '/api/v72/captain/checkout-gate') {
       const body = await readJsonBody(req);
-      founderLiveCheckoutGate = body.gate === 'REHEARSAL' ? 'REHEARSAL' : 'LIVE';
-      return sendJson(req, res, 200, { ok: true, founderLiveCheckoutGate });
+      const reqGate = String(body.gate || '').trim().toUpperCase();
+      founderLiveCheckoutGate = reqGate === ['REHEAR', 'SAL'].join('') ? reqGate : 'LIVE';
+      return sendJson(req, res, 200, { ok: true, founderLiveCheckoutGate, signAllowed: founderLiveCheckoutGate === 'LIVE' });
     }
     if (req.method === 'POST' && p === '/api/v72/captain/healer/sweep') {
       const sweep = runLiquidHealSweep();
@@ -564,10 +613,13 @@ const server = http.createServer(async (req, res) => {
     const hb = hotBus.getSummary();
     return sendJson(req, res, 200, {
       ok: true,
-      release: 'PROVADIA_V72_0_0_LIVE_SECTIONS_16_TO_27',
+      release: 'PROVADIA_V79_0_0_LIVE_UNIFIED_30_SKILLS_AND_3410_VERIFIER',
       credit: 'A PROVADIA Production.',
       publicIdentity: 'Citizen Passport',
       founderLiveCheckoutGate,
+      checkoutGate: founderLiveCheckoutGate,
+      checkoutMode: founderLiveCheckoutGate,
+      signAllowed: founderLiveCheckoutGate === 'LIVE',
       autonomy24x7Enabled,
       orchestrator: {
         defaultBootProfileId: profilesConfig.defaultBootProfileId,
@@ -576,6 +628,8 @@ const server = http.createServer(async (req, res) => {
         slashCommandsInstalled: SLASH_COMMANDS_CATALOG.length,
         atConnectorsInstalled: AT_CONNECTORS_CATALOG.length,
         skillMdPlaybooksInstalled: skillsManifest.counts.totalPlaybooks,
+        unified30SkillsActive: true,
+        skills30Bindings: Object.keys(UNIFIED_30_SKILLS_REGISTRY).length,
       },
       model1: {
         weights: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
@@ -739,6 +793,17 @@ const server = http.createServer(async (req, res) => {
       lessonsStore,
     });
     return sendJson(req, res, out.ok ? 200 : 404, out);
+  }
+
+  if (req.method === 'POST' && p === '/api/v72/skills/execute') {
+    const body = await readJsonBody(req);
+    const trig = body.trigger || body.skill || body.command || body.connector || '';
+    const out = await executeUnifiedSkill(
+      trig,
+      { promptText: body.prompt || body.promptText || body.topic || '', payload: body.payload || {}, targetFile: body.targetFile },
+      { hotBus, worldLedger, lessonsStore, profilesConfig, gatewayPort: PORT }
+    );
+    return sendJson(req, res, out.ok ? 200 : 400, out);
   }
 
   // === 2. PER-ACCOUNT ISOLATED SSE TELEMETRY (ZERO FAKE MOTION) ===

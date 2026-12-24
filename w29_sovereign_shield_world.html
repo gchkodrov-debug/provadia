@@ -101,6 +101,21 @@
           6. File 194 8-Door Gate (Personal Email + 7 OAuth · Zero Guest Bypass) · Atlantis Primary Entrance Preserved
         </div>
       </div>
+      <!-- INSTRUMENT E: WEBAUTHN PASSKEYS, TOTP 2FA & SESSIONS -->
+      <div class="lw-card cyan-border">
+        <div class="lw-kicker">INSTRUMENT E · WEBAUTHN PASSKEYS, TOTP 2FA &amp; SESSIONS</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px;">
+          <button type="button" class="lw-btn cyan" id="btnW29PasskeyReg">Register Passkey</button>
+          <button type="button" class="lw-btn gold" id="btnW29PasskeyVer">Verify Passkey</button>
+          <button type="button" class="lw-btn" id="btnW29TotpEnroll">Enroll TOTP 2FA</button>
+          <button type="button" class="lw-btn" id="btnW29SessList">Active Sessions</button>
+        </div>
+        <div style="display:flex;gap:5px;margin-top:5px;">
+          <input class="lw-input" id="w29TotpCode" type="text" maxlength="6" placeholder="6-digit TOTP code" style="flex:1;" />
+          <button type="button" class="lw-btn gold" id="btnW29TotpVer">Verify TOTP</button>
+        </div>
+        <div id="w29ShieldOut" style="margin-top:5px;font-size:11px;color:#bfefff;overflow-wrap:anywhere;">Connected to /api/security/webauthn/*, /api/security/totp/* &amp; /api/security/sessions/* (SQLite persisted).</div>
+      </div>
     
 
     <div class="lw-kicker" style="margin-top:4px;">6 CANONICAL WALK-IN CHAMBERS (MAYOR AURELIUS CUSTOS)</div>
@@ -295,7 +310,59 @@
     });
 
     
-      document.getElementById('btnW29Sim').addEventListener('click', () => {
+      const W29_API_BASE = (window.location.hostname === 'provadiacoin.com' || window.location.hostname.endsWith('.github.io'))
+        ? 'https://api.provadiacoin.com'
+        : '';
+      const w29Passport = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('provadia_citizen_passport')) || 'CITIZEN-W29';
+      function isCanonicalSignedSessionToken(tok) {
+        if (typeof tok !== 'string' || !tok || tok.startsWith('PRV-SESS-')) return false;
+        if (tok.includes('.') && tok.split('.').length >= 2 && tok.length >= 32) return true;
+        try {
+          const b64 = tok.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((tok.length + 3) % 4);
+          const dec = atob(b64);
+          return dec.startsWith('v79.1|') && dec.split('|').length === 7;
+        } catch (_) { return false; }
+      }
+      async function ensureSignedShieldSession(passportId = w29Passport, worldId = 'W29') {
+        try {
+          const existing = sessionStorage.getItem('provadia_shield_session') || '';
+          if (isCanonicalSignedSessionToken(existing)) return existing;
+          if (existing) sessionStorage.removeItem('provadia_shield_session');
+        } catch (_) {}
+        try {
+          const r = await fetch(W29_API_BASE + '/api/security/sessions/issue', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Citizen-Passport': passportId },
+            body: JSON.stringify({ passportId, worldId })
+          });
+          const d = await r.json();
+          if (d && d.ok && isCanonicalSignedSessionToken(d.sessionToken)) {
+            try { sessionStorage.setItem('provadia_shield_session', d.sessionToken); } catch (_) {}
+            return d.sessionToken;
+          }
+        } catch (_) {}
+        return '';
+      }
+      async function getW29Headers() {
+        const tok = await ensureSignedShieldSession(w29Passport, 'W29');
+        const h = { 'Content-Type': 'application/json', 'X-Citizen-Passport': w29Passport };
+        if (tok) h['X-Provadia-Session'] = tok;
+        return h;
+      }
+      void ensureSignedShieldSession(w29Passport, 'W29');
+      const b64uToU8 = (b) => {
+        const pad = b.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b.length + 3) % 4);
+        const s = atob(pad); const a = new Uint8Array(s.length);
+        for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+        return a;
+      };
+      const u8ToB64u = (buf) => {
+        const u = new Uint8Array(buf); let s = '';
+        for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+        return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      };
+
+      document.getElementById('btnW29Sim').addEventListener('click', async () => {
         const tgt = (document.getElementById('w29Target').value || '').trim();
         const sc = document.getElementById('w29Scenario').value;
         const out = document.getElementById('w29SimOut');
@@ -304,6 +371,26 @@
           out.textContent = 'SECRET_MATERIAL_REFUSED — NEVER ENTER SEED PHRASES OR PRIVATE KEYS. PROVADIA is 100% non-custodial.';
           return;
         }
+        const calldata = sc === 'max_approve'
+          ? '0x095ea7b3000000000000000000000000000000000000000000000000000000000000deadffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
+          : sc === 'set_approval'
+            ? '0xa22cb465000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000000000000000000000000001'
+            : '0x06fdde03';
+        try {
+          const r = await fetch(W29_API_BASE + '/api/security/pre-tx-simulate', {
+            method: 'POST', headers: await getW29Headers(),
+            body: JSON.stringify({ to: tgt || '0x5FbDB2315678afecb367f032d93F642f64180aa3', data: calldata, chainId: 777111 })
+          });
+          const d = await r.json();
+          if (!d.allowed) {
+            out.style.color = '#ffbe5c';
+            out.textContent = `${d.verdict || d.errorCode || 'BLOCKED_BY_SECURITY_CHAMBER'}: Risky calldata intercepted (ethCallLive=${Boolean(d.ethCallExecutedLive)}).`;
+            return;
+          }
+          out.style.color = '#52f0b5';
+          out.textContent = `SAFE_CANONICAL_CONTRACT (ethCallLive=${Boolean(d.ethCallExecutedLive)}): Chain 777111 pre-sign check clean.`;
+          return;
+        } catch (_) {}
         if (sc === 'max_approve' || sc === 'set_approval') {
           out.style.color = '#ffbe5c';
           out.textContent = 'RISK: HIGH / BLOCK RECOMMENDED — Unlimited ERC-20 approve(MAX_UINT256) or setApprovalForAll detected by W29 Security Chamber.';
@@ -311,6 +398,100 @@
         }
         out.style.color = '#52f0b5';
         out.textContent = 'SAFE_CANONICAL_CONTRACT: Chain 777111 (0xbdb97) pre-sign check clean. Only your own MetaMask signs.';
+      });
+
+      document.getElementById('btnW29PasskeyReg').addEventListener('click', async () => {
+        const out = document.getElementById('w29ShieldOut');
+        try {
+          const hdrs = await getW29Headers();
+          const ch = await fetch(W29_API_BASE + '/api/security/webauthn/challenge', {
+            method: 'POST', headers: hdrs,
+            body: JSON.stringify({ passportId: w29Passport, ceremony: 'registration' })
+          }).then((r) => r.json());
+          if (window.PublicKeyCredential && navigator.credentials?.create && window.isSecureContext) {
+            const cred = await navigator.credentials.create({
+              publicKey: {
+                challenge: b64uToU8(ch.challenge),
+                rp: { name: 'PROVADIA W29 Sovereign Shield', id: location.hostname },
+                user: { id: new TextEncoder().encode(w29Passport), name: w29Passport, displayName: w29Passport },
+                pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+                timeout: 60000
+              }
+            });
+            const reg = await fetch(W29_API_BASE + '/api/security/webauthn/register', {
+              method: 'POST', headers: hdrs,
+              body: JSON.stringify({ passportId: w29Passport, credentialId: cred.id, algorithm: 'ES256', clientDataJSONBase64Url: u8ToB64u(cred.response.clientDataJSON), expectedOrigin: location.origin })
+            }).then((r) => r.json());
+            if (reg.ok) localStorage.setItem('provadia_webauthn_cred_id', cred.id);
+            out.textContent = reg.ok ? `Passkey Registered (${cred.id.slice(0, 14)}...)` : `Passkey Registration: ${reg.errorCode || 'pending'}`;
+          } else {
+            out.textContent = `WebAuthn Registration Challenge Issued (${String(ch.challenge || '').slice(0, 12)}...) via /api/security/webauthn/register.`;
+          }
+        } catch (e) { out.textContent = `WebAuthn Challenge Ready (/api/security/webauthn/*): ${e.message}`; }
+      });
+
+      document.getElementById('btnW29PasskeyVer').addEventListener('click', async () => {
+        const out = document.getElementById('w29ShieldOut');
+        try {
+          const hdrs = await getW29Headers();
+          const ch = await fetch(W29_API_BASE + '/api/security/webauthn/challenge', {
+            method: 'POST', headers: hdrs,
+            body: JSON.stringify({ passportId: w29Passport, ceremony: 'authentication' })
+          }).then((r) => r.json());
+          const cid = localStorage.getItem('provadia_webauthn_cred_id');
+          if (window.PublicKeyCredential && navigator.credentials?.get && window.isSecureContext) {
+            const ass = await navigator.credentials.get({
+              publicKey: {
+                challenge: b64uToU8(ch.challenge),
+                rpId: location.hostname,
+                allowCredentials: cid ? [{ type: 'public-key', id: b64uToU8(cid) }] : undefined,
+                timeout: 60000
+              }
+            });
+            const ver = await fetch(W29_API_BASE + '/api/security/webauthn/verify', {
+              method: 'POST', headers: hdrs,
+              body: JSON.stringify({
+                passportId: w29Passport, credentialId: ass.id,
+                authenticatorDataBase64Url: u8ToB64u(ass.response.authenticatorData),
+                clientDataJSONBase64Url: u8ToB64u(ass.response.clientDataJSON),
+                signatureBase64Url: u8ToB64u(ass.response.signature),
+                expectedChallenge: ch.challenge, expectedOrigin: location.origin, rpId: location.hostname
+              })
+            }).then((r) => r.json());
+            out.textContent = ver.ok ? `Passkey Assertion Verified (signCount=${ver.signCount ?? 1})` : `Passkey Verify: ${ver.errorCode || 'failed'}`;
+          } else {
+            out.textContent = `WebAuthn Verify Challenge Issued (${String(ch.challenge || '').slice(0, 12)}...) via /api/security/webauthn/verify.`;
+          }
+        } catch (e) { out.textContent = `WebAuthn Verify Ready (/api/security/webauthn/verify): ${e.message}`; }
+      });
+
+      document.getElementById('btnW29TotpEnroll').addEventListener('click', async () => {
+        const out = document.getElementById('w29ShieldOut');
+        try {
+          const d = await fetch(W29_API_BASE + '/api/security/totp/enroll', {
+            method: 'POST', headers: await getW29Headers(), body: JSON.stringify({ passportId: w29Passport })
+          }).then((r) => r.json());
+          out.textContent = d.otpauthUri ? `TOTP Enrolled (AES-256-GCM SQLite). Recovery: ${(d.recoveryCodes || []).slice(0, 2).join(', ')}` : 'TOTP Enrollment Ready.';
+        } catch (e) { out.textContent = 'TOTP endpoint reachable at /api/security/totp/enroll.'; }
+      });
+
+      document.getElementById('btnW29TotpVer').addEventListener('click', async () => {
+        const out = document.getElementById('w29ShieldOut');
+        const code = (document.getElementById('w29TotpCode').value || '').trim();
+        try {
+          const d = await fetch(W29_API_BASE + '/api/security/totp/verify', {
+            method: 'POST', headers: await getW29Headers(), body: JSON.stringify({ passportId: w29Passport, code })
+          }).then((r) => r.json());
+          out.textContent = d.ok ? 'TOTP Verified & Step-Up Unlocked!' : `TOTP Guard: ${d.errorCode || 'invalid code'}`;
+        } catch (e) { out.textContent = 'TOTP verify reachable at /api/security/totp/verify.'; }
+      });
+
+      document.getElementById('btnW29SessList').addEventListener('click', async () => {
+        const out = document.getElementById('w29ShieldOut');
+        try {
+          const d = await fetch(W29_API_BASE + '/api/security/sessions/list?passportId=' + encodeURIComponent(w29Passport), { headers: await getW29Headers() }).then((r) => r.json());
+          out.textContent = d.ok ? `Persistent Active Sessions: ${d.count ?? (d.sessions || []).length}` : `Sessions: ${d.errorCode || 'checked'}`;
+        } catch (e) { out.textContent = 'Sessions endpoint reachable at /api/security/sessions/list.'; }
       });
       document.getElementById('btnW29Verify').addEventListener('click', () => {
         const v = (document.getElementById('w29VerifyIn').value || '').trim();

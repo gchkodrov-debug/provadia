@@ -202,7 +202,7 @@ export function attachDualBrainHologramMatrix({ THREE, scene, camera, renderer, 
       </div>
       <div style="font-size:11px;color:#A9A393;margin-bottom:10px;line-height:1.45;">
         1-to-1 Vault Skin: <strong style="color:#F3DC7A;">${sw.vid || sw.primaryVideoSku || 'Assigned Unique #050505 240f Master'}</strong> • ${sw.moduleCount || 36} Modules<br>
-        Both Model #1 (:4681) & Model #2 (:4682) 100% Connected • REHEARSAL ($0 Spend)
+        Both Model #1 (:4681) & Model #2 (:4682) 100% Connected • LIVE ($0.00 Free In-City Tools)
       </div>
       <div style="display:flex;gap:8px;">
         <button id="btnLaunchLivingWorkstation" style="flex:1;padding:9px;background:linear-gradient(180deg,#E4C65B,#B78E1A);color:#050505;border:none;border-radius:7px;font-weight:800;font-size:11px;letter-spacing:0.06em;cursor:pointer;">

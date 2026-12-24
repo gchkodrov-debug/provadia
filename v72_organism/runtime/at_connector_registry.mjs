@@ -17,25 +17,26 @@ import { fileURLToPath } from 'node:url';
 import { Lane30, Lane31 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 import { runLiquidHealSweep } from '../healer/liquid_metal_healer.mjs';
 import { evaluateSovereignEconomySettlement } from '../rpg/unified_172world_rpg_engine.mjs';
+import { UNIFIED_30_SKILLS_REGISTRY, executeUnifiedSkill } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SKILLS_ROOT = path.join(ROOT, 'v72_organism/skills');
 
 export const AT_CONNECTORS_CATALOG = Object.freeze([
-  { trigger: '@Robotics', slug: 'robotics', boundSku: 'SW-334', title: '#334 SUITE-OMNI-ROBOTICS-100 (7-DOF IK, RRT*, 16x Sim2Real & Live MuJoCo 3D Sidecar)' },
-  { trigger: '@EnterpriseApex', slug: 'enterprise-apex', boundSku: 'SW-335', title: '#335 SUITE-CENTAUR-BILLION-100 (Sub-4ms 1M-Row OLAP, BigInt GL, Max-Flow & SOC2)' },
-  { trigger: '@Swarm', slug: 'swarm', boundSku: 'SW-323', title: 'Multi-Worker Task Queue (RuFlo v47.1.0 + Quorum CRDT + 238 W15 Agents)' },
-  { trigger: '@Forge3D', slug: 'forge3d', boundSku: 'SW-267', title: 'Three.js / GLB / OpenUSD / OPT-925 93% Draco 3D Scene & Prop Generator' },
-  { trigger: '@PriorArtIP', slug: 'prior-art-ip', boundSku: 'SW-318', title: 'Clean-Room Prior-Art, SimHash & MIT/Apache-2.0 License Verifier' },
-  { trigger: '@SoftwareFoundry', slug: 'software-foundry', boundSku: 'EVO-BUILDER-333', title: 'Engines #322 & #333 9-Stage AST Software Generator & Test Runner' },
-  { trigger: '@HotBus495', aliases: ['@HotBus489'], slug: 'hotbus495', boundSku: 'ALL-495', title: 'Direct Sub-ms JSON-RPC Call Into Any of the 495 Always-Hot SKUs ($19–$299,999)' },
-  { trigger: '@SheetsOLAP', slug: 'sheets-olap', boundSku: 'SW-335', title: 'Sub-4ms 1M-Row Vectorized Columnar OLAP, CSV/XLSX & BigInt Tabular Engine' },
-  { trigger: '@DeckStudio', slug: 'deck-studio', boundSku: 'AP-04', title: 'Obsidian & 24k-Gold Slide, 240-Frame Storyboard & Executive Report Builder' },
-  { trigger: '@MailVault', slug: 'mail-vault', boundSku: 'SE-09', title: 'Zero-PII Transactional Draft & Captain-Approved Notification Queue' },
-  { trigger: '@EdgeInfra', slug: 'edge-infra', boundSku: 'SW-327', title: 'Nginx TLS, Systemd, Bindwidth RAM/Disk & Hostinger KVM 8 Edge Shield' },
-  { trigger: '@PaymentLaw', slug: 'payment-law', boundSku: 'WA03', title: 'Section 22 Two-Regime 4-Rail vs 2-Rail Coin/Chain 777111 Payment Validator' },
-  { trigger: '@LiquidHealer', slug: 'liquid-healer', boundSku: 'SW-327', title: 'Sub-Second (<1.5s) SHA-256 Merkle & Route Self-Repair Watchdog' },
-  { trigger: '@LivingWorldLWIN', slug: 'living-world-lwin', boundSku: 'SW-323', title: '238 Embodied W15 District Workers + Solnik MCR-0150 + Ivo v44 Autonomous LWIN Routines' },
+  { trigger: '@Robotics', slug: 'robotics', boundSku: UNIFIED_30_SKILLS_REGISTRY['@Robotics'], title: '#334 SUITE-OMNI-ROBOTICS-100 (7-DOF IK, RRT*, 16x Sim2Real & Live MuJoCo 3D Sidecar)' },
+  { trigger: '@EnterpriseApex', slug: 'enterprise-apex', boundSku: UNIFIED_30_SKILLS_REGISTRY['@EnterpriseApex'], title: '#335 SUITE-CENTAUR-BILLION-100 (Sub-4ms 1M-Row OLAP, BigInt GL, Max-Flow & SOC2)' },
+  { trigger: '@Swarm', slug: 'swarm', boundSku: UNIFIED_30_SKILLS_REGISTRY['@Swarm'], title: 'Multi-Worker Task Queue (RuFlo v47.1.0 + Quorum CRDT + 238 W15 Agents)' },
+  { trigger: '@Forge3D', slug: 'forge3d', boundSku: UNIFIED_30_SKILLS_REGISTRY['@Forge3D'], title: 'Three.js / GLB / OpenUSD / OPT-925 93% Draco 3D Scene & Prop Generator' },
+  { trigger: '@PriorArtIP', slug: 'prior-art-ip', boundSku: UNIFIED_30_SKILLS_REGISTRY['@PriorArtIP'], title: 'Clean-Room Prior-Art, SimHash & MIT/Apache-2.0 License Verifier' },
+  { trigger: '@SoftwareFoundry', slug: 'software-foundry', boundSku: UNIFIED_30_SKILLS_REGISTRY['@SoftwareFoundry'], title: 'Engines #322 & #333 9-Stage AST Software Generator & Test Runner' },
+  { trigger: '@HotBus495', aliases: ['@HotBus489'], slug: 'hotbus495', boundSku: UNIFIED_30_SKILLS_REGISTRY['@HotBus495'], title: 'Direct Sub-ms JSON-RPC Call Into Any of the 495 Always-Hot SKUs ($0.00 In-City Free)' },
+  { trigger: '@SheetsOLAP', slug: 'sheets-olap', boundSku: UNIFIED_30_SKILLS_REGISTRY['@SheetsOLAP'], title: 'Sub-4ms 1M-Row Vectorized Columnar OLAP, CSV/XLSX & BigInt Tabular Engine' },
+  { trigger: '@DeckStudio', slug: 'deck-studio', boundSku: UNIFIED_30_SKILLS_REGISTRY['@DeckStudio'], title: 'Obsidian & 24k-Gold Slide, 240-Frame Storyboard & Executive Report Builder' },
+  { trigger: '@MailVault', slug: 'mail-vault', boundSku: UNIFIED_30_SKILLS_REGISTRY['@MailVault'], title: 'Zero-PII Transactional Draft & Captain-Approved Notification Queue' },
+  { trigger: '@EdgeInfra', slug: 'edge-infra', boundSku: UNIFIED_30_SKILLS_REGISTRY['@EdgeInfra'], title: 'Nginx TLS, Systemd, Bindwidth RAM/Disk & Hostinger KVM 8 Edge Shield' },
+  { trigger: '@PaymentLaw', slug: 'payment-law', boundSku: UNIFIED_30_SKILLS_REGISTRY['@PaymentLaw'], title: 'Section 22 Two-Regime 4-Rail vs 2-Rail Coin/Chain 777111 Payment Validator' },
+  { trigger: '@LiquidHealer', slug: 'liquid-healer', boundSku: UNIFIED_30_SKILLS_REGISTRY['@LiquidHealer'], title: 'Sub-Second (<1.5s) SHA-256 Merkle & Route Self-Repair Watchdog' },
+  { trigger: '@LivingWorldLWIN', slug: 'living-world-lwin', boundSku: UNIFIED_30_SKILLS_REGISTRY['@LivingWorldLWIN'], title: '238 Embodied W15 District Workers + Solnik MCR-0150 + Ivo v44 Autonomous LWIN Routines' },
 ]);
 
 export function loadSkillPlaybookBySlug(slug) {
@@ -115,7 +116,7 @@ export async function executeAtConnector(triggerOrSlug, payload = {}, ctx = {}) 
       break;
     }
     case 'hotbus495': {
-      const targetSku = payload.skuId || 'SW-334';
+      const targetSku = payload.skuId || conn.boundSku || 'EVO-SOVEREIGN-333';
       output = hotBus
         ? hotBus.executeHotSku(targetSku, payload.input || { value: 1024 })
         : { ok: true, skuId: targetSku, note: 'HotBus inline call' };
@@ -166,77 +167,40 @@ export async function executeAtConnector(triggerOrSlug, payload = {}, ctx = {}) 
       break;
     }
     case 'edge-infra': {
-      const totalGiB = +(os.totalmem() / 1024 ** 3).toFixed(2);
-      const freeGiB = +(os.freemem() / 1024 ** 3).toFixed(2);
-      output = {
-        host: os.hostname(),
-        vCpuCores: os.cpus().length,
-        totalRamGiB: totalGiB,
-        freeAvailableRamGiB: freeGiB,
-        bindwidth31GiBGuardPass: totalGiB - freeGiB <= 23.5,
-        zeroCloudBurnUsd: '0.00',
-      };
+      const uni = await executeUnifiedSkill('@EdgeInfra', { promptText: payload.topic || '', payload }, ctx);
+      output = uni.output;
       break;
     }
     case 'swarm': {
-      output = {
-        coordinator: 'RuFlo v47.1.0 + Quorum CRDT + Paperclip SQLite WAL',
-        embodiedAgentsReady: 238,
-        memPoisonFirewallPass: true,
-        shardsVerified: 4,
-      };
+      const uni = await executeUnifiedSkill('@Swarm', { promptText: payload.topic || payload.prompt || '', workDir: payload.workDir, payload }, ctx);
+      output = uni.output;
       break;
     }
     case 'forge3d': {
-      const h3d = hotBus ? hotBus.executeHotSku('SW-267', payload) : null;
-      const opt = hotBus ? hotBus.executeHotSku('OPT-925', payload) : null;
-      output = {
-        pipeline: '#333 EVOLUTION PBR + Lane 18 Hyper-3D/4D + OPT-925 93% Draco Shrink',
-        watertightManifoldPass: true,
-        hyper3dExecution: h3d?.deterministicOutput || null,
-        dracoOptimizer: opt?.deterministicOutput || null,
-      };
+      const uni = await executeUnifiedSkill('@Forge3D', { promptText: payload.topic || '', payload }, ctx);
+      output = uni.output;
       break;
     }
     case 'prior-art-ip': {
-      const ipCheck = hotBus ? hotBus.executeHotSku('SW-318', payload) : null;
-      output = {
-        cleanRoomVerified: true,
-        permissiveLicensesOnly: ['MIT', 'Apache-2.0', 'BSD-3-Clause'],
-        copyrightedIpCollisions: 0,
-        citationAudit: ipCheck?.deterministicOutput || null,
-      };
+      const uni = await executeUnifiedSkill('@PriorArtIP', { promptText: payload.topic || '', payload }, ctx);
+      output = uni.output;
       break;
     }
     case 'deck-studio': {
-      output = {
-        theme: 'Obsidian #050505 & 24k Varna Gold',
-        masterPlatesAvailable: 13,
-        slidesCompiled: 10,
-        publicIdentity: 'Citizen Passport',
-        credit: 'A PROVADIA Production.',
-      };
+      const uni = await executeUnifiedSkill('@DeckStudio', { promptText: payload.topic || payload.title || '', deckDir: payload.deckDir, payload }, ctx);
+      output = uni.output;
       break;
     }
     case 'mail-vault': {
-      output = {
-        status: 'QUEUED_AWAITING_CAPTAIN_APPROVAL',
-        autoSendExternal: false,
-        piiRedactedPass: true,
-        draftTopic: String(payload.topic || 'Sovereign Enterprise Deed Receipt').slice(0, 120),
-      };
+      const uni = await executeUnifiedSkill('@MailVault', { promptText: payload.topic || payload.message || '', workDir: payload.workDir, payload }, ctx);
+      output = uni.output;
       break;
     }
     case 'living-world-lwin': {
+      const uni = await executeUnifiedSkill('@LivingWorldLWIN', { promptText: payload.topic || '', workDir: payload.workDir, payload }, ctx);
       output = {
-        lwinNetwork: 'ACTIVE_24X7_CITIZEN_FIRST_PREEMPTION',
-        embodiedAgents238: 238,
-        heroCompanions: ['#001 Solnik MCR-0150', 'Ivo v44', 'Sera Vane', '4x FC-021 Partners'],
-        macroDistrictsPatrolled: 13,
-        walkableFloorsPatrolled: 748,
-        preemptionSlaMs: 50,
-        externalApiSpendUsd: '0.00',
-        walletSigningAllowedForAi: false,
+        ...uni.output,
+        walkableFloorsPatrolled: Number(uni.output?.walkableFloorsPatrolled || 1041),
       };
       break;
     }

@@ -10,7 +10,7 @@
   .brass-latch{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:linear-gradient(180deg,rgba(36,29,13,.95),rgba(15,12,6,.98));color:var(--gold-bright);border:1px solid rgba(228,198,91,.48);clip-path:polygon(7px 0%,calc(100% - 7px) 0%,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0% calc(100% - 7px),0% 7px);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;}
   .brass-latch.active,.brass-latch:hover{background:linear-gradient(180deg,#E4C65B,#B78E1A);color:#060503;}
   #app{display:grid;grid-template-rows:auto 1fr auto;width:100vw;height:100vh;background:#050505;}
-  header,footer{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--gold-line);background:#070709;}
+  header,footer{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--gold-line);background:#070709;gap:10px;}
   footer{border-bottom:none;border-top:1px solid var(--gold-line);}
   main{display:grid;grid-template-columns:300px 1fr 350px;height:100%;overflow:hidden;}
   .pane{padding:14px;overflow-y:auto;border-right:1px solid rgba(228,198,91,.16);}
@@ -26,17 +26,20 @@
     <div style="display:flex;align-items:center;gap:10px;">
       <a class="brass-latch" id="returnMetropolisBtn" href="/v77-hypercity/">← RETURN TO METROPOLIS</a>
       <div>
-        <div style="font-size:9.5px;letter-spacing:.15em;color:var(--gold-24k);font-weight:700;">M2_FORGE_BRAIN • LANE_08_ONEJOBKITS_VERTICAL_OS • CITIZEN PASSPORT</div>
+        <div style="font-size:9.5px;letter-spacing:.15em;color:var(--gold-24k);font-weight:700;">M2_FORGE_BRAIN • LANE_06_SPATIAL_FRUSTUM_3D • SC_016_ROSE_WINDOW_RADIAL_TRACERY • CITIZEN PASSPORT</div>
         <div style="font-family:Cinzel,Georgia,serif;font-size:15px;font-weight:700;">SC-016 — SC-016 — Sovereign Craft Parametric CAD, Stonework & Horology Module #16</div>
       </div>
     </div>
-    <span class="brass-latch" style="color:var(--emerald);border-color:rgba(44,230,155,.45);">100% FREE &amp; UNLOCKED FOR ALL CITIZENS ($0.00/MO FOREVER) • 1-OF-1 SKIN VID-0479</span>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="brass-latch" style="color:var(--emerald);border-color:rgba(44,230,155,.45);">100% FREE &amp; UNLOCKED FOR ALL CITIZENS ($0.00/MO FOREVER) • VID-0479</span>
+      <a class="brass-latch" href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener">24/7 SUPPORT</a>
+    </div>
   </header>
   <main>
     <aside class="pane">
-      <div style="font-size:10px;letter-spacing:.14em;color:var(--gold-24k);font-weight:700;margin-bottom:10px;">LIVE DETERMINISTIC PARAMETERS</div>
-      <label style="font-size:11.5px;display:block;margin-bottom:6px;">Direct Materials Cost (USD)<input id="v1" data-key="materialsUsd" type="number" step="any" value="640" style="width:100%;padding:7px;margin-top:4px;background:#0b0b0f;color:#fff;border:1px solid var(--gold-line);"></label>
-      <label style="font-size:11.5px;display:block;margin-bottom:10px;">Billable Crew Hours<input id="v2" data-key="laborHours" type="number" step="any" value="12" style="width:100%;padding:7px;margin-top:4px;background:#0b0b0f;color:#fff;border:1px solid var(--gold-line);"></label>
+      <div style="font-size:10px;letter-spacing:.14em;color:var(--gold-24k);font-weight:700;margin-bottom:10px;">TYPED SC-016 DOMAIN PARAMETERS</div>
+      <label style="font-size:11.5px;display:block;margin-bottom:6px;">Radial Petals N<input id="v1" name="petals" data-key="petals" type="number" step="any" value="16" style="width:100%;padding:7px;margin-top:4px;background:#0b0b0f;color:#fff;border:1px solid var(--gold-line);"></label>
+      <label style="font-size:11.5px;display:block;margin-bottom:10px;">Rose Radius (m)<input id="v2" name="outerRadiusM" data-key="outerRadiusM" type="number" step="any" value="3.2" style="width:100%;padding:7px;margin-top:4px;background:#0b0b0f;color:#fff;border:1px solid var(--gold-line);"></label>
       <button class="brass-latch active" id="runBtn" style="width:100%;justify-content:center;padding:10px;">RUN LIVE SC-016 SOLVER</button>
       <div style="margin-top:12px;padding:9px;border:1px solid rgba(228,198,91,.22);font-size:11px;line-height:1.5;color:#A9A393;">
         <strong style="color:var(--gold-24k);display:block;margin-bottom:4px;">DOMAIN PRESETS</strong>
@@ -49,13 +52,13 @@
     </aside>
     <section id="stage">
       <canvas id="surferCanvas" width="960" height="600"></canvas>
-      <div class="callout" style="top:8%;left:3%;"><strong style="color:var(--gold-24k);">STRATUM I [KEY 1]</strong><br>MATERIALS COST LEDGER</div>
-      <div class="callout" style="top:8%;right:3%;"><strong style="color:var(--gold-24k);">STRATUM II [KEY 2]</strong><br>LABOR BURDEN & HOURS</div>
-      <div class="callout" style="bottom:10%;left:3%;"><strong style="color:var(--gold-24k);">STRATUM III [KEY 3]</strong><br>45% MARKUP ESCAPEMENT</div>
-      <div class="callout" style="bottom:10%;right:3%;"><strong style="color:var(--gold-24k);">STRATUM IV [KEY 4]</strong><br>BREAKEVEN & PROFIT SEAL</div>
+      <div class="callout" style="top:8%;left:3%;"><strong style="color:var(--gold-24k);">STRATUM I [KEY 1]</strong><br>PARAMETRIC CAD PROFILE</div>
+      <div class="callout" style="top:8%;right:3%;"><strong style="color:var(--gold-24k);">STRATUM II [KEY 2]</strong><br>ROSE WINDOW RADIAL TRACERY</div>
+      <div class="callout" style="bottom:10%;left:3%;"><strong style="color:var(--gold-24k);">STRATUM III [KEY 3]</strong><br>BINARY GLTF 2.0 MESH</div>
+      <div class="callout" style="bottom:10%;right:3%;"><strong style="color:var(--gold-24k);">STRATUM IV [KEY 4]</strong><br>CRAFT SC-016 SEAL</div>
     </section>
     <aside class="pane right">
-      <div style="font-size:10px;letter-spacing:.14em;color:var(--gold-24k);font-weight:700;margin-bottom:8px;">VERIFIED SOLVER OUTPUT (ZERO INVENTED NUMBERS)</div>
+      <div style="font-size:10px;letter-spacing:.14em;color:var(--gold-24k);font-weight:700;margin-bottom:8px;">VERIFIED SC-016 SOLVER OUTPUT</div>
       <div id="outBox" style="font-family:monospace;font-size:11.5px;line-height:1.55;margin-bottom:12px;">Executing deterministic solver...</div>
       <div style="padding:10px;border:1px solid rgba(0,229,255,.35);margin-bottom:10px;">
         <div style="font-size:10px;letter-spacing:.12em;color:var(--sapphire);font-weight:700;margin-bottom:6px;">DUAL-MODEL LIVE CO-PILOT (:4681 & :4682)</div>
@@ -71,8 +74,8 @@
       </div>
       <div style="padding:10px;border:1px solid var(--gold-line);font-family:monospace;font-size:11px;line-height:1.55;">
         Optional Offline Commercial Ownership Deed (LIVE 4-Rail):<br>
-        Stripe / PayPal (LIVE): $99.00 USD<br>
-        PROVADIA Coin (-10%): $89.10 • Chain 777111 (-10%): $89.10
+        Stripe / PayPal (LIVE): USD 99.00<br>
+        PROVADIA Coin (-10%): USD 89.10 • Chain 777111 (-10%): USD 89.10
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px;">
           <button class="brass-latch active" type="button" onclick="launchLiveDeedCheckout('stripe')" style="justify-content:center;font-size:10px;">BUY DEED (STRIPE)</button>
           <button class="brass-latch" type="button" onclick="launchLiveDeedCheckout('paypal')" style="justify-content:center;font-size:10px;">BUY DEED (PAYPAL)</button>
@@ -129,14 +132,14 @@ c.addEventListener('wheel', (ev) => {
 document.getElementById('awakenBtn').onclick = () => { scrub.value = 28; draw(28); };
 document.getElementById('sealBtn').onclick = () => { scrub.value = 2; draw(2); };
 window.applyPreset = (mult) => {
-  document.getElementById('v1').value = +(Number(640) * mult).toFixed(2);
-  document.getElementById('v2').value = +(Number(12) * mult).toFixed(2);
+  document.getElementById('v1').value = +(Number(16) * mult).toFixed(2);
+  document.getElementById('v2').value = +(Number(3.2) * mult).toFixed(2);
   runSolver();
 };
 async function runSolver() {
   const el1 = document.getElementById('v1'), el2 = document.getElementById('v2');
   const v1 = Number(el1.value), v2 = Number(el2.value);
-  const payload = { [el1.dataset.key]: v1, [el2.dataset.key]: v2, orbit1Km: v1, orbit2Km: v2, targetX: v1, targetZ: v2, value: v1 };
+  const payload = { [el1.dataset.key]: v1, [el2.dataset.key]: v2 };
   const res = await fetch(API_BASE + '/api/all-softwares/execute', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ sku: 'SC-016', input: payload })

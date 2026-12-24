@@ -1,5 +1,5 @@
 // /v77-hypercity/v79_world_multifloor_registry_173.mjs
-// PROVADIA v79.0.0-LIVE — Complete 13-District, 173+ Multi-Floor World Procedural Registry (748+ Walkable Floors B2..F5)
+// PROVADIA v79.0.0-LIVE — Complete 13-District, 206 Multi-Floor Realms Procedural Registry (1,041 Walkable Floors B2..F5)
 // Enforces Section 12 Front-of-House Spawn Exclusion Offset (D01_METROPOLIS at {x: 0, y: 0, z: -240}),
 // Section 16 Macro-District 13 BLOCKCHAIN WALL STREET ({x: 260, y: 0, z: -240}),
 // Section 22 LIVE Open Purchasing (checkoutMode: 'LIVE', signAllowed: true),
