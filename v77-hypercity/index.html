@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PROVADIA v77.0 — 360° Fifth-Element Living Matrix, Walkable Golden AI Cyborgs &amp; Dual-Model Dashboard</title>
+<title>PROVADIA v79.0 — 360° Fifth-Element Living Matrix, 173+ Multi-Floor Worlds, 495 Free Tools &amp; Dual-Model RPG</title>
+<meta property="og:title" content="PROVADIA v79.0 — 173+ Multi-Floor 3D Worlds, 495 Free Softwares &amp; 3,600 AI RPG Quests">
+<meta property="og:description" content="Explore 173+ Multi-Floor 3D Worlds, ride Sapphire-Brass Glass Elevators &amp; 420 km/h Maglev trains, run 495 Free AI Softwares ($0.00), and build 3D objects alongside two walking Sovereign AI Cyborgs.">
+<meta property="og:image" content="https://provadiacoin.com/assets/photoreal_plates_v77/plate_26_fifth_element_horizon_clean_no_pedestrians_360.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script type="importmap">
 {
   "imports": {
@@ -43,14 +47,14 @@
 
   /* Top Sovereign Header */
   .topbar {
-    position: fixed; top: 10px; left: 12px; right: 12px; z-index: 40;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 8px 14px; border-radius: 13px;
+    position: fixed; top: 10px; left: 12px; right: 12px; height: 46px; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
+    padding: 6px 14px; border-radius: 13px;
     background: var(--panel); border: 1px solid var(--border);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     box-shadow: 0 12px 32px rgba(0,0,0,0.72);
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; overflow: hidden; }
   .coin-badge {
     width: 30px; height: 30px; border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #fff6c2, #d4af37 58%, #785a0a);
@@ -59,11 +63,13 @@
     box-shadow: 0 0 14px rgba(212,175,55,0.45);
     text-decoration: none;
   }
-  .brand-title { font-size: 12px; font-weight: 800; letter-spacing: 0.9px; color: var(--gold-bright); text-transform: uppercase; }
-  .brand-sub { font-size: 10.5px; color: var(--muted); }
-  .top-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .brand-title { font-size: 11.5px; font-weight: 800; letter-spacing: 0.8px; color: var(--gold-bright); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-btns { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 0 1 auto; }
+  .top-btns::-webkit-scrollbar { display: none; }
+  .topbar .btn { padding: 5px 8px; font-size: 9.8px; white-space: nowrap; flex: none; }
   .pill-safe {
-    padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 800;
+    padding: 4px 9px; border-radius: 999px; font-size: 9.8px; font-weight: 800; white-space: nowrap; flex: none;
     background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.48);
   }
   .btn {
@@ -459,7 +465,11 @@
     .topbar.open .top-btns .btn { display: block; width: 100%; padding: 10px 12px; font-size: 12px; text-align: left; }
     .topbar.open .top-btns .pill-safe { display: block; text-align: center; }
     .status-card { display: none; }
-    .matrix-chat-dock { width: calc(100vw - 16px); }
+    .matrix-chat-dock { left: 8px; bottom: 52px; width: calc(100vw - 140px); height: 216px; }
+    .joy-pad { right: 8px; bottom: 52px; }
+    .bottom-bar { left: 8px; right: 8px; bottom: 6px; }
+    #v79-topright-pill-dock { top: 86px !important; right: 8px !important; max-width: calc(100vw - 16px) !important; flex-direction: row !important; flex-wrap: wrap !important; justify-content: flex-end !important; gap: 4px !important; }
+    #v79-above-arrows-comms-pod { right: 8px !important; bottom: 136px !important; width: 116px !important; padding: 5px 6px !important; }
   }
 </style>
 </head>
@@ -469,6 +479,17 @@
      GATE-00 sign-in on the landing page. Zero ?enter=1 bypass: the parameter is
      stripped and never honored. No passport session -> back to GATE-00. */
   (function () {
+    try {
+      var qp = new URLSearchParams(window.location.search);
+      if (qp.get('ref')) sessionStorage.setItem('provadia_w19_ref', qp.get('ref'));
+      if (qp.get('dest') || qp.get('sku') || qp.get('ref')) {
+        sessionStorage.setItem('provadia_pending_deeplink', JSON.stringify({
+          dest: qp.get('dest') || '',
+          sku: qp.get('sku') || '',
+          ref: qp.get('ref') || ''
+        }));
+      }
+    } catch (e) {}
     if (window.location.search.indexOf('enter=1') !== -1) {
       window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
     }
@@ -497,7 +518,7 @@
     </div>
   </div>
   <div class="top-btns">
-    <span class="pill-safe">REHEARSAL &bull; $0 SPEND</span>
+    <span class="pill-safe">495 TOOLS FREE ($0) &bull; LIVE 4-RAIL</span>
     <button class="btn" id="btn-signout" onclick="provadiaSignOut()">SIGN OUT</button>
     <button class="btn" onclick="summonModelsToPlayer()">SUMMON CYBORGS</button>
     <button class="btn" onclick="toggleAllDoors()">OPEN ALL DOORS</button>
@@ -564,7 +585,7 @@
     <button class="mc-chip" onclick="sendQuickPrompt('Open the WA26 Penthouse door and take me inside the Level-180 360 tour')">Open WA26 Penthouse &amp; enter 360&deg;</button>
     <button class="mc-chip" onclick="sendQuickPrompt('Fly the Sky-Car to the +3,200m Orbital Shuttle Starport')">Fly Sky-Car to Starport</button>
     <button class="mc-chip" onclick="sendQuickPrompt('Test #334 7-DOF IK robotic solver and explain the joint torques')">Test #334 7-DOF IK</button>
-    <button class="mc-chip" onclick="sendQuickPrompt('Inspect WA26 Crown Penthouse deed under REHEARSAL $0 rules')">Inspect WA26 Deed</button>
+    <button class="mc-chip" onclick="sendQuickPrompt('Build me a 3D table right now')">Build Free 3D Table ($0)</button>
   </div>
 
   <form class="mc-composer" onsubmit="handleMatrixChatSubmit(event)">
@@ -613,7 +634,7 @@
     <button class="q-btn" id="zp-5" onclick="enter360Zone(5)">6. Waterfall Sky-Islands 360&deg;</button>
     <button class="q-btn" id="zp-6" onclick="enter360Zone(6)">7. Boulevard Panorama 360&deg;</button>
   </div>
-  <div class="credit-line">Citizen Passport &bull; A PROVADIA Production. &bull; <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener">@OneJobKitsBot</a></div>
+  <div class="credit-line">Citizen Passport &bull; A PROVADIA Production. &bull; <a href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener">Customer Support</a></div>
 </footer>
 
 <!-- 360° 6-Stratum Dollhouse Map Modal -->
@@ -640,10 +661,10 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
    1. CONSTITUTIONAL FIREWALL & FILE 195 CONSTANTS (LOCKED)
    ===================================================================== */
 window.PROVADIA_CONSTITUTION = Object.freeze({
-  release: '77.0.0-living-matrix-360-fifth-element-town',
-  FOUNDER_LIVE_CHECKOUT_GATE: 'REHEARSAL',
-  signAllowed: false,
-  spendUsd: 0,
+  release: '79.0.0-living-matrix-173worlds-495free-live4rail',
+  FOUNDER_LIVE_CHECKOUT_GATE: 'LIVE',
+  signAllowed: true,
+  inCity495SoftwaresPriceUsd: 0,
   modelsForSale: false,
   frozenFilesModified: 0,
   evmChainId: 777111,
@@ -654,7 +675,7 @@ window.PROVADIA_CONSTITUTION = Object.freeze({
   solanaPool: '2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY',
   publicIdentity: 'Citizen Passport',
   credit: 'A PROVADIA Production.',
-  support: '@OneJobKitsBot'
+  support: '@ProvadiaSupportBot'
 });
 
 const API_ORIGIN = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
@@ -716,11 +737,11 @@ const ZONES_360 = [
     altitudeM: 620,
     plate: '/assets/photoreal_plates_v76/plate_23_level180_crown_penthouse_realestate_360.jpg',
     fallbackPlate: '/assets/photoreal_plates_v74/plate_19_aurelian_palace_interior_reference.jpg',
-    desc: 'Matterport-class 360° interior real-estate tour of the WA26 Level-180 Crown Sky-Penthouse (REHEARSAL gate active • $0.00 spend).',
+    desc: 'Matterport-class 360° interior real-estate tour of the WA26 Level-180 Crown Sky-Penthouse (2-Rail Sovereign Coin / Chain 777111 Deeds).',
     hotspots: [
       { yaw: -145, pitch: -10, label: 'EXIT PENTHOUSE TO GRAND BOULEVARD', targetZone: 0, type: 'walk' },
       { yaw: 32, pitch: 6, label: 'WALK OUT TO +840m SKY-CAR PAD', targetZone: 3, type: 'walk' },
-      { yaw: -24, pitch: -4, label: 'INSPECT WA26 DEED (REHEARSAL $0)', prompt: 'Inspect WA26 Crown Penthouse deed under REHEARSAL $0 rules', type: 'info' }
+      { yaw: -24, pitch: -4, label: 'INSPECT WA26 DEED (COIN / CHAIN 777111)', prompt: 'Inspect WA26 Crown Penthouse deed and 80/15/5 no-loss resale rules', type: 'info' }
     ]
   },
   {
@@ -2449,6 +2470,14 @@ function executeDispatchedWorldActions(actions) {
       window.toggleSkyCarFlight(true);
     } else if (act.tool === 'enter_360_room' && typeof act.zoneIndex === 'number') {
       setTimeout(() => window.enter360Zone(act.zoneIndex), 650);
+    } else if (act.tool === 'open_3d_object_delivery_modal') {
+      if (window.__v79Apis?.hyperObjects?.openNewlyBuiltObjectDeliveryPrompt) {
+        window.__v79Apis.hyperObjects.openNewlyBuiltObjectDeliveryPrompt(act.glbSpec || {
+          skuId: act.skuId || 'SW-267',
+          objectType: act.objectType || 'TABLE',
+          title: act.title || 'Sovereign 24k-Gold & Calacatta 3D Object ($0.00)'
+        });
+      }
     } else if (act.tool === 'execute_software_blade') {
       if (act.skuId === 'SW-334') {
         document.getElementById('workbench').classList.remove('collapsed');
@@ -2889,9 +2918,18 @@ const doorBannerTxt = document.getElementById('door-banner-txt');
 const stBldg = document.getElementById('st-bldg');
 const stZone = document.getElementById('st-zone');
 
+let __rafRunning = false;
+let __forceSingleFrame = false;
 function animate(now) {
+  __rafRunning = false;
   lastAnimTick = performance.now();
-  requestAnimationFrame(animate);
+  if (window.__v79PauseRaf && !__forceSingleFrame) return;
+  const singleOnly = __forceSingleFrame;
+  __forceSingleFrame = false;
+  if (!singleOnly && !window.__v79PauseRaf) {
+    __rafRunning = true;
+    requestAnimationFrame(animate);
+  }
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
 
@@ -3132,6 +3170,10 @@ function animate(now) {
       p.line.material.opacity = 0.95 * (1 - p.t * 0.55);
     }
 
+    if (typeof window.__v79FrameUpdate === 'function') {
+      try { window.__v79FrameUpdate(dt); } catch (_) {}
+    }
+
     /* F. Follow Camera Behind Player Golden Cyborg */
     const headY = playerActor.root.position.y + 1.58;
     const camX = px + Math.sin(camYaw) * Math.cos(camPitch) * camDist;
@@ -3212,9 +3254,26 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
+window.__v79SnapCameraBehindPlayer = () => {
+  const p = playerActor.root.position;
+  camera.position.set(p.x + Math.sin(camYaw) * camDist, p.y + 2.4, p.z + Math.cos(camYaw) * camDist);
+  camera.lookAt(p.x, p.y + 1.58, p.z);
+};
+window.__v79StepOnce = () => {
+  __forceSingleFrame = true;
+  animate(performance.now() + 16.67);
+};
+window.__v79ResumeRaf = () => {
+  window.__v79PauseRaf = false;
+  if (!__rafRunning) { __rafRunning = true; requestAnimationFrame(animate); }
+};
+__rafRunning = true;
 requestAnimationFrame(animate);
 setInterval(() => {
-  if (performance.now() - lastAnimTick > 380) requestAnimationFrame(animate);
+  if (!window.__v79PauseRaf && !__rafRunning && performance.now() - lastAnimTick > 380) {
+    __rafRunning = true;
+    requestAnimationFrame(animate);
+  }
 }, 400);
 
 /* =====================================================================
@@ -3260,8 +3319,126 @@ setInterval(() => {
       all495Catalog: catalog495,
       brainHologramApi: brainHoloApi,
     });
+
+    /* =================================================================
+       PROVADIA v79.0.0-LIVE — ALL 14 NEW-WORLD MULTI-FLOOR, ELEVATOR,
+       MAGLEV, GP-01, 3,600-QUEST RPG, 3D OBJECT CARRY, WA26, WALL ST,
+       SUPPORT/7-SOCIAL, PARTY CAM, 36-SCREEN SATELLITE, LIVE 4-RAIL
+       CHECKOUT, CAPSTONE HUB, 5-DOORS/NOTIFICATIONS & SOVEREIGN SHIELD
+       ================================================================= */
+    const [
+      { mountV79MultiFloorUniverse },
+      { mountV79MaglevAndGrandPrix },
+      { mountV79DualModelMultiFloorRpg },
+      { mountV79ReliquaryRpgHud },
+      { mountV79HyperObjectPickupAndPlacement },
+      { mountV79Wa26MultiFloorRealEstateAndAds },
+      { mountV79BlockchainWallStreetAndRooftopHolograms },
+      { mountV79SupportAnd7SocialHolograms },
+      { mountV79MultiplayerCameraMicAndBotCoWalk },
+      { mountV79LiveCamerasAndSatelliteShowroom },
+      { mountV79FourRailLiveCheckout },
+      { mountNothingLeftBehindHub },
+      { mountMainMenuDownloadAndNotificationCenter }
+    ] = await Promise.all([
+      import('./v79_glass_elevator_and_multifloor_engine.mjs'),
+      import('./v79_seamless_transit_and_grand_prix_engine.mjs'),
+      import('./v79_dual_model_multifloor_rpg_engine.mjs'),
+      import('./v79_reliquary_rpg_hud_and_party_sync.mjs'),
+      import('./v79_hyper_object_pickup_and_placement_engine.mjs'),
+      import('./v79_wa26_multifloor_realestate_and_balcony_ads_engine.mjs'),
+      import('./v79_blockchain_wall_street_and_rooftop_holograms.mjs'),
+      import('./v79_support_and_7social_creator_holograms.mjs'),
+      import('./v79_multiplayer_camera_mic_and_ai_bot_cowalk.mjs'),
+      import('./v79_live_cameras_and_satellite_showroom.mjs'),
+      import('./v79_four_rail_stripe_paypal_coin_777111_checkout.mjs'),
+      import('./v79_genesis_to_head_nothing_left_behind_hub.mjs'),
+      import('./v79_main_menu_five_doors_and_notification_center.mjs')
+    ]);
+
+    const playerStateProxy = {
+      position: playerActor.root.position,
+      get rotationY() { return playerActor.root.rotation.y; },
+      set rotationY(v) { playerActor.root.rotation.y = v; }
+    };
+    const companionProxy = { current: m2Cyborg?.actor?.root || m1Cyborg?.actor?.root || null };
+
+    const checkoutApi = mountV79FourRailLiveCheckout();
+    const elevatorApi = mountV79MultiFloorUniverse(THREE, scene, playerStateProxy, companionProxy, renderer, camera);
+    if (elevatorApi?.updateElevatorsAndCulling) elevatorApi.updateElevatorsAndCulling(0.016);
+    const transitApi = mountV79MaglevAndGrandPrix(THREE, scene, playerStateProxy, elevatorApi);
+    const rpgApi = mountV79DualModelMultiFloorRpg(THREE, scene, playerStateProxy, companionProxy, elevatorApi, transitApi);
+    mountV79ReliquaryRpgHud(rpgApi);
+    const wa26Api = mountV79Wa26MultiFloorRealEstateAndAds(THREE, scene, playerStateProxy);
+    const hyperObjectsApi = mountV79HyperObjectPickupAndPlacement(THREE, scene, camera, playerStateProxy, wa26Api);
+    const blockchainApi = mountV79BlockchainWallStreetAndRooftopHolograms(THREE, scene, camera, renderer.domElement, playerStateProxy);
+    mountV79SupportAnd7SocialHolograms(() => renderer);
+    const multiplayerApi = mountV79MultiplayerCameraMicAndBotCoWalk(THREE, scene, playerStateProxy, companionProxy);
+    const satelliteApi = mountV79LiveCamerasAndSatelliteShowroom(THREE, scene, camera, renderer.domElement, playerStateProxy);
+    const capstoneManifest = mountNothingLeftBehindHub({
+      THREE,
+      scene,
+      worldGroup: streetWorldGroup,
+      playerState: playerStateProxy,
+      all495Catalog: catalog495
+    });
+    const mainMenuApi = mountMainMenuDownloadAndNotificationCenter({
+      THREE,
+      scene,
+      camera,
+      renderer,
+      playerState: playerStateProxy
+    });
+
+    window.__v79Apis = {
+      playerState: playerStateProxy,
+      companionMesh: companionProxy,
+      elevators: elevatorApi,
+      transit: transitApi,
+      rpg: rpgApi,
+      wa26: wa26Api,
+      hyperObjects: hyperObjectsApi,
+      blockchain: blockchainApi,
+      multiplayer: multiplayerApi,
+      satellites: satelliteApi,
+      checkout: checkoutApi,
+      capstone: capstoneManifest,
+      mainMenu: mainMenuApi
+    };
+
+    window.__v79FrameUpdate = (dt) => {
+      if (elevatorApi?.updateElevatorsAndCulling) elevatorApi.updateElevatorsAndCulling(dt);
+      if (transitApi?.updateTransitAndRacing) transitApi.updateTransitAndRacing(dt);
+      if (rpgApi?.updateRpgFrame) rpgApi.updateRpgFrame(dt);
+      if (hyperObjectsApi?.updateCarriedObjectFrame) hyperObjectsApi.updateCarriedObjectFrame(dt);
+      if (blockchainApi?.updateBlockchainHologramsFrame) blockchainApi.updateBlockchainHologramsFrame(dt);
+      if (multiplayerApi?.updateMultiplayerCoWalkFrame) multiplayerApi.updateMultiplayerCoWalkFrame(dt);
+    };
+
+    // Shield 4 — Honor Viral Deep-Link (?dest=...&sku=...&ref=...) After Sign-In!
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      let pending = null;
+      const rawPending = sessionStorage.getItem('provadia_pending_deeplink');
+      if (rawPending) {
+        pending = JSON.parse(rawPending);
+        sessionStorage.removeItem('provadia_pending_deeplink');
+      }
+      const destParam = qs.get('dest') || pending?.dest || '';
+      const skuParam = qs.get('sku') || pending?.sku || '';
+      if (destParam && window.provadiaOmniSearch) {
+        const hit = window.provadiaOmniSearch(destParam.replace(/:/g, ' '), 1);
+        if (hit?.results?.[0]?.coords) {
+          const c = hit.results[0].coords;
+          playerActor.root.position.set(c.x, c.y, c.z + 8);
+        }
+      }
+      if (skuParam && window.openProvadiaCheckout && skuParam.startsWith('BUY:')) {
+        window.openProvadiaCheckout({ skuId: skuParam.slice(4) });
+      }
+    } catch (_) {}
   } catch (err) {
-    console.warn('[v78-additive-mount]', err);
+    console.warn('[v78-v79-additive-mount]', err);
   }
 })();
 </script>

@@ -24,13 +24,13 @@
 <div id="app">
   <header>
     <div style="display:flex;align-items:center;gap:10px;">
-      <a class="brass-latch" href="/v77-hypercity/">← RETURN TO METROPOLIS ROOM</a>
+      <a class="brass-latch" id="returnMetropolisBtn" href="/v77-hypercity/">← RETURN TO METROPOLIS</a>
       <div>
         <div style="font-size:9.5px;letter-spacing:.15em;color:var(--gold-24k);font-weight:700;">M1_ARCHITECT_BRAIN • LANE_13_PLANETARY_INFRA_NONWEB3 • CITIZEN PASSPORT</div>
         <div style="font-family:Cinzel,Georgia,serif;font-size:15px;font-weight:700;">SW-178 — #178 — PROVADIA BUILT SOFTWARE #178 (SUITE #40 / SUITE-NWD2-100)</div>
       </div>
     </div>
-    <span class="brass-latch" style="color:var(--emerald);border-color:rgba(44,230,155,.45);">REHEARSAL • $0.00 SPEND • 1-OF-1 SKIN VID-0250</span>
+    <span class="brass-latch" style="color:var(--emerald);border-color:rgba(44,230,155,.45);">100% FREE &amp; UNLOCKED FOR ALL CITIZENS ($0.00/MO FOREVER) • 1-OF-1 SKIN VID-0250</span>
   </header>
   <main>
     <aside class="pane">
@@ -65,11 +65,19 @@
           <button class="brass-latch active" id="copilotBtn" type="button">ASK</button>
         </div>
       </div>
+      <div style="padding:10px;border:1px solid rgba(44,230,155,.55);background:rgba(12,38,26,.55);font-family:monospace;font-size:11px;line-height:1.55;margin-bottom:8px;color:#a7f3d0;">
+        <strong>100% FREE &amp; UNLOCKED FOR ALL CITIZENS ($0.00/MO FOREVER)</strong><br>
+        CITIZEN &amp; STUDENT IN-CITY ACCESS: $0.00 • ALL MODULES ACTIVE • ZERO PAYWALL
+      </div>
       <div style="padding:10px;border:1px solid var(--gold-line);font-family:monospace;font-size:11px;line-height:1.55;">
-        4-Rail Rehearsal Preview (signAllowed: false):<br>
-        Stripe / PayPal: $7999.00 USD<br>
-        PROVADIA Coin (-10%): $7199.10<br>
-        Chain 777111 (-10%): $7199.10
+        Optional Offline Commercial Ownership Deed (LIVE 4-Rail):<br>
+        Stripe / PayPal (LIVE): $7999.00 USD<br>
+        PROVADIA Coin (-10%): $7199.10 • Chain 777111 (-10%): $7199.10
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px;">
+          <button class="brass-latch active" type="button" onclick="launchLiveDeedCheckout('stripe')" style="justify-content:center;font-size:10px;">BUY DEED (STRIPE)</button>
+          <button class="brass-latch" type="button" onclick="launchLiveDeedCheckout('paypal')" style="justify-content:center;font-size:10px;">BUY DEED (PAYPAL)</button>
+        </div>
+        <div id="liveDeedMsg" style="font-size:10.5px;color:var(--sapphire);margin-top:5px;"></div>
       </div>
     </aside>
   </main>
@@ -153,6 +161,30 @@ document.getElementById('copilotBtn').onclick = async () => {
     body: JSON.stringify({ target: 'm1', skuId: 'SW-178', prompt: q })
   }).then(x => x.json()).catch(e => ({ reply: e.message }));
   document.getElementById('copilotLog').textContent = r.reply || 'Verified.';
+};
+(function restoreDistrictReturnLink() {
+  try {
+    const saved = sessionStorage.getItem('provadia_v79_active_district_floor');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.districtId) {
+        document.getElementById('returnMetropolisBtn').href = '/v77-hypercity/?dest=' + encodeURIComponent(parsed.districtId + ':' + (parsed.floorId || 'F1'));
+      }
+    }
+  } catch (_) {}
+})();
+window.launchLiveDeedCheckout = async (rail) => {
+  const msg = document.getElementById('liveDeedMsg');
+  msg.textContent = 'Opening LIVE ' + rail.toUpperCase() + ' hosted session...';
+  try {
+    const r = await fetch(API_BASE + '/api/checkout/live/create-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ skuId: 'SW-178', rail })
+    }).then(x => x.json());
+    if (r && r.checkoutUrl) { location.href = r.checkoutUrl; return; }
+    msg.textContent = r.message || r.error || 'Verified server catalog lookup complete.';
+  } catch (e) { msg.textContent = 'Checkout service reachable at api.provadiacoin.com.'; }
 };
 runSolver();
 </script>

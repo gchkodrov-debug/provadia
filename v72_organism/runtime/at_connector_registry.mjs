@@ -35,6 +35,7 @@ export const AT_CONNECTORS_CATALOG = Object.freeze([
   { trigger: '@EdgeInfra', slug: 'edge-infra', boundSku: 'SW-327', title: 'Nginx TLS, Systemd, Bindwidth RAM/Disk & Hostinger KVM 8 Edge Shield' },
   { trigger: '@PaymentLaw', slug: 'payment-law', boundSku: 'WA03', title: 'Section 22 Two-Regime 4-Rail vs 2-Rail Coin/Chain 777111 Payment Validator' },
   { trigger: '@LiquidHealer', slug: 'liquid-healer', boundSku: 'SW-327', title: 'Sub-Second (<1.5s) SHA-256 Merkle & Route Self-Repair Watchdog' },
+  { trigger: '@LivingWorldLWIN', slug: 'living-world-lwin', boundSku: 'SW-323', title: '238 Embodied W15 District Workers + Solnik MCR-0150 + Ivo v44 Autonomous LWIN Routines' },
 ]);
 
 export function loadSkillPlaybookBySlug(slug) {
@@ -223,6 +224,19 @@ export async function executeAtConnector(triggerOrSlug, payload = {}, ctx = {}) 
         autoSendExternal: false,
         piiRedactedPass: true,
         draftTopic: String(payload.topic || 'Sovereign Enterprise Deed Receipt').slice(0, 120),
+      };
+      break;
+    }
+    case 'living-world-lwin': {
+      output = {
+        lwinNetwork: 'ACTIVE_24X7_CITIZEN_FIRST_PREEMPTION',
+        embodiedAgents238: 238,
+        heroCompanions: ['#001 Solnik MCR-0150', 'Ivo v44', 'Sera Vane', '4x FC-021 Partners'],
+        macroDistrictsPatrolled: 13,
+        walkableFloorsPatrolled: 748,
+        preemptionSlaMs: 50,
+        externalApiSpendUsd: '0.00',
+        walletSigningAllowedForAi: false,
       };
       break;
     }

@@ -3,7 +3,7 @@
 // 2-Tap QR/PIN Local Pickup Rehearsal, Student Builder Forge (.edu) & 3D Earned RPG Plaques
 // File: /v77-hypercity/v78_marketplace_and_forge_hud.mjs
 // Strictly Additive: Preserves 100% of Captain Muse's Phase 3 PBR Metropolis & Dual-Model Dashboard.
-// Zero HUD overlap on 1920x1080 Desktop and 390x844 Mobile | REHEARSAL ($0.00 spend, signAllowed: false).
+// Zero HUD overlap on 1920x1080 Desktop and 390x844 Mobile | LIVE 4-Rail Open Purchasing (signAllowed: true).
 // A PROVADIA Production.
 
 export function attachV78SpatialMarketplaceAndForge({
@@ -38,7 +38,7 @@ export function attachV78SpatialMarketplaceAndForge({
   style.textContent = `
     #v78MarketStrip {
       position: fixed;
-      top: 58px;
+      top: 64px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 44;
@@ -118,8 +118,8 @@ export function attachV78SpatialMarketplaceAndForge({
     }
     @media (max-width: 900px) {
       #v78MarketStrip {
-        top: auto;
-        bottom: 6px;
+        top: 48px;
+        bottom: auto;
         left: 50%;
         padding: 4px 7px;
         gap: 4px;
@@ -245,7 +245,10 @@ export function attachV78SpatialMarketplaceAndForge({
               <div style="font-size:11px;color:#cbd5e1;">${l.description}</div>
               <div style="font-size:10px;color:#7df9c6;margin-top:3px;">Mode: ${l.fulfillment_mode} • Fiat $${(l.price_cents / 100).toFixed(2)} • PRV/777111 $${(l.prv_coin_price_cents / 100).toFixed(2)} (-10%)</div>
             </div>
-            <button class="v78-pill-btn emerald btn-rehearsal-order" data-lid="${l.listing_id}">REHEARSAL ORDER ($0)</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="v78-pill-btn active btn-live-4rail-buy" data-sku="${l.sku_id || 'SW-222'}" data-title="${l.title}" data-usd="${(l.price_cents / 100).toFixed(2)}">BUY LIVE ($${(l.price_cents / 100).toFixed(2)})</button>
+              <button class="v78-pill-btn emerald btn-rehearsal-order" data-lid="${l.listing_id}">2-TAP QR PICKUP</button>
+            </div>
           </div>
         `).join('')}
       </div>
@@ -271,6 +274,17 @@ export function attachV78SpatialMarketplaceAndForge({
       }).then((x) => x.json()).catch((e) => ({ reply: e.message }));
       drawer.querySelector('#v78ClerkReply').textContent = `${r.reply || 'Verified.'} (TTFT ${r.ttftMs || '—'} ms)`;
     };
+    drawer.querySelectorAll('.btn-live-4rail-buy').forEach((btn) => {
+      btn.onclick = () => {
+        if (typeof window.openProvadiaCheckout === 'function') {
+          window.openProvadiaCheckout({
+            skuId: btn.dataset.sku || 'SW-222',
+            title: btn.dataset.title || 'Marketplace Offering',
+            priceUsd: Number(btn.dataset.usd || 49)
+          });
+        }
+      };
+    });
     drawer.querySelectorAll('.btn-rehearsal-order').forEach((btn) => {
       btn.onclick = async () => {
         const lid = btn.dataset.lid;
@@ -283,11 +297,11 @@ export function attachV78SpatialMarketplaceAndForge({
         const box = drawer.querySelector('#v78OrderEscrowBox');
         box.innerHTML = `
           <div style="padding:10px;border-radius:10px;border:1px solid #2ee59d;background:rgba(16,42,30,0.9);font-size:11px;line-height:1.5;">
-            <strong style="color:#7df9c6;">2-TAP LOCAL PICKUP / REHEARSAL ESCROW LOCKED ($0.00 CHARGED • signAllowed: false)</strong><br>
+            <strong style="color:#7df9c6;">2-TAP LOCAL PICKUP ESCROW VERIFIED (signAllowed: true • 80/20 Golden Wall)</strong><br>
             Order: <code>${ord.orderId}</code> • State: <strong id="escState">${ord.escrowState}</strong><br>
             Rotating QR Payload: <code>${ord.pickupVerificationHandshake.qrPayload}</code><br>
             6-Digit Buyer PIN: <strong>${ord.pickupVerificationHandshake.buyerPickupPin6}</strong><br>
-            <button class="v78-pill-btn active" id="btnComplete2TapPickup" style="margin-top:6px;">TAP 2: SCAN QR + VERIFY 6-DIGIT PIN TO RELEASE REHEARSAL ESCROW</button>
+            <button class="v78-pill-btn active" id="btnComplete2TapPickup" style="margin-top:6px;">TAP 2: SCAN QR + VERIFY 6-DIGIT PIN TO RELEASE ESCROW</button>
           </div>
         `;
         box.querySelector('#btnComplete2TapPickup').onclick = async () => {
@@ -372,7 +386,7 @@ export function attachV78SpatialMarketplaceAndForge({
           <label>Fulfillment<select id="wizFulfill" style="width:100%;padding:7px;margin-top:3px;background:#0c0e15;color:#fff;border:1px solid rgba(228,198,91,0.35);border-radius:7px;"><option value="instant_digital">Instant Digital</option><option value="local_pickup">Local QR Pickup</option><option value="shipped_goods">Shipped Goods</option></select></label>
         </div>
         <div style="padding:8px;border-radius:8px;background:rgba(228,198,91,0.08);border:1px solid rgba(228,198,91,0.3);font-size:10.5px;color:#d6d0c0;">
-          Step 4 — Auto-generates your 10s 720p Hologram Loop (<em>"A PROVADIA Production."</em>) + grounds your dedicated <code>:4680</code> AI Store Clerk in REHEARSAL mode (<code>signAllowed: false</code>, $0.00 spend).
+          Step 4 — Auto-generates your 10s 720p Hologram Loop (<em>"A PROVADIA Production."</em>) + grounds your dedicated <code>:4680</code> AI Store Clerk in LIVE 4-Rail mode (<code>signAllowed: true</code>, Verified Webhook Receipt Badge).
         </div>
         <button type="submit" class="v78-pill-btn emerald" style="padding:10px;font-size:11.5px;justify-content:center;">LAUNCH MY 3D STOREFRONT IN <60 SECONDS →</button>
       </form>
@@ -388,7 +402,7 @@ export function attachV78SpatialMarketplaceAndForge({
           title: drawer.querySelector('#wizItemTitle').value.trim(),
           priceUsd: Number(drawer.querySelector('#wizItemUsd').value || 49),
           fulfillmentMode: drawer.querySelector('#wizFulfill').value,
-          description: 'Created via 60-Second Conversational 3D Storefront Wizard (REHEARSAL).',
+          description: 'Created via 60-Second Conversational 3D Storefront Wizard (LIVE 4-Rail).',
         }],
       };
       const r = await fetch(`${API_BASE}/api/v78/marketplace/storefront`, {

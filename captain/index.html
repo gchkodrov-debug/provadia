@@ -147,7 +147,8 @@
         <a class="btn-chip" href="/softwares/suite_334.html">#334 Robotics Studio</a>
         <a class="btn-chip" href="/softwares/suite_335.html">#335 Centaur 1M OLAP</a>
         <a class="btn-chip" href="/dashboard/">Citizen View</a>
-        <a class="btn-chip" href="/worlds/">4D Worlds</a>
+        <a class="btn-chip" href="/v77-hypercity/">3D Metropolis</a>
+        <a class="btn-chip" href="/status.html">Live Status</a>
       </div>
     </header>
 
@@ -174,14 +175,14 @@
           <div class="kv-box">Model #1 (Qwen3-30B-A3B)<b id="st-m1">17.50 GiB LIVE (:4681)</b></div>
           <div class="kv-box">Model #2 (Qwen3.6-35B-A3B)<b id="st-m2">DOCK READY (:4682)</b></div>
           <div class="kv-box">Always-Hot Softwares<b id="st-hot-count">495 SKUs (0 COLD)</b></div>
-          <div class="kv-box">29 SKILL.md Playbooks<b id="st-hdc">16 / CMD · 13 @ CONN</b></div>
+          <div class="kv-box">30 SKILL.md Playbooks<b id="st-hdc">16 / CMD · 14 @ CONN</b></div>
         </div>
         <div class="cmd-wrap">
           <div id="slash-popup-menu" class="popup-menu" role="listbox" aria-label="16 Slash Commands"></div>
           <div id="at-popup-menu" class="popup-menu" role="listbox" aria-label="13 Domain Connectors"></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn-chip" id="btn-open-slash">/ Commands (16)</button>
-            <button type="button" class="btn-chip" id="btn-open-at">@ Connectors (13)</button>
+            <button type="button" class="btn-chip" id="btn-open-at">@ Connectors (14)</button>
             <button type="button" class="btn-chip" id="btn-quick-btw">/btw Fast Side-Lane</button>
             <button type="button" class="btn-chip" id="btn-quick-rob">@Robotics (#334)</button>
             <button type="button" class="btn-chip" id="btn-quick-cent">@EnterpriseApex (#335)</button>
@@ -221,6 +222,8 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button class="btn-gold" id="toggle-checkout-gate-btn">Toggle FOUNDER_LIVE_CHECKOUT_GATE (REHEARSAL ↔ LIVE)</button>
           <button class="btn-chip" id="test-healer-btn">Run &lt;1.5s Liquid Healer Verification</button>
+          <button class="btn-chip" id="btn-run-reconcile">Run 4-Way Reconciliation</button>
+          <button class="btn-chip" id="btn-broadcast-notif">Broadcast SSE Update Alert</button>
         </div>
         <div class="ledger-list" id="cities-roadmap-list"></div>
       </section>
@@ -350,6 +353,18 @@
     const r = await apiCaptain('/api/v72/captain/healer/sweep', 'POST', {});
     document.getElementById('owner-chat-out').textContent = `Liquid-Metal Healer Sweep PASS in ${r.sweepElapsedMs} ms (< 1500 ms SLA) · Merkle Root: ${r.merkleRoot?.slice(0, 20)}...`;
   };
+  document.getElementById('btn-run-reconcile').onclick = async () => {
+    const r = await apiCaptain('/api/checkout/live/reconciliation', 'GET');
+    document.getElementById('owner-chat-out').textContent = `4-Way Reconciliation: ok=${r.ok} · Variance=$${r.discrepancyUsd} · 47-Brick Day-Book Entries=${r.goldenWall47BrickDayBook?.entries ?? 0}`;
+  };
+  document.getElementById('btn-broadcast-notif').onclick = async () => {
+    const r = await apiCaptain('/api/captain/broadcast-notification', 'POST', {
+      title: '🚀 Sovereign AI Live City Update',
+      body: 'New verified softwares & multi-floor amenities are live across /v77-hypercity/.',
+      type: 'UPDATE'
+    });
+    document.getElementById('owner-chat-out').textContent = `Broadcast SSE Notification Sent: ${r.broadcast?.notifId || 'OK'}`;
+  };
   let activeProfileId = 'orchestrator_sovereign_high';
   const SLASH_16 = [
     ['/btw', 'Non-blocking side-channel query (Direct Fast)'],
@@ -382,7 +397,8 @@
     ['@MailVault', 'Zero-PII transactional draft & Captain approval queue'],
     ['@EdgeInfra', 'Nginx TLS, systemd, DNS & Bindwidth RAM/disk shield'],
     ['@PaymentLaw', 'Section 22 Two-Regime 4-Rail vs 2-Rail validator'],
-    ['@LiquidHealer', 'Sub-second (<1.5s) SHA-256 Merkle & route self-healer']
+    ['@LiquidHealer', 'Sub-second (<1.5s) SHA-256 Merkle & route self-healer'],
+    ['@LivingWorldLWIN', '238 Embodied W15 Workers + Solnik + Ivo v44 LWIN Routines']
   ];
 
   const slashMenu = document.getElementById('slash-popup-menu');

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROVADIA — DMCA &amp; IP Notice-and-Takedown Desk (24-Hour SLA)</title>
+<style>
+  body { margin:0; padding:36px 20px; background:#050505; color:#f6f1e7; font:15px/1.65 Inter,system-ui,sans-serif; }
+  main { max-width:760px; margin:0 auto; background:#0b0e17; border:1.5px solid #d4af37; border-radius:16px; padding:28px; }
+  h1 { color:#f5c85b; font-family:Georgia,serif; }
+  input, textarea { width:100%; box-sizing:border-box; padding:10px; margin:6px 0 12px; border-radius:8px; border:1px solid rgba(245,200,91,0.4); background:#060911; color:#fff; font:14px Inter,system-ui,sans-serif; }
+  button { padding:11px 18px; border-radius:9px; border:0; background:linear-gradient(135deg,#f5c85b,#c9972b); color:#050505; font-weight:900; cursor:pointer; }
+  a { color:#00e5ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DMCA &amp; Intellectual Property Takedown Desk (24-Hour SLA)</h1>
+  <p>Submit a high-priority copyright or trademark takedown notice directly to our Support &amp; Compliance Desk (24-hour review SLA, zero exposed email harvesting).</p>
+  <form id="dmcaForm">
+    <label>Rights Holder / Authorized Agent Name
+      <input id="holder" required placeholder="Organization or authorized agent">
+    </label>
+    <label>Reply Contact (Encrypted Server-Side)
+      <input id="contact" type="email" required placeholder="Your contact email">
+    </label>
+    <label>Target Storefront / Balcony Ad / Asset URL or ID
+      <input id="targetUrl" required placeholder="https://provadiacoin.com/v77-hypercity/?storefront=...">
+    </label>
+    <label>Description of Original Work &amp; Good-Faith Perjury Attestation
+      <textarea id="statement" rows="4" required placeholder="Identify the copyrighted work and confirm under penalty of perjury that you are authorized to act on behalf of the owner..."></textarea>
+    </label>
+    <button type="submit">SUBMIT HIGH-PRIORITY 24H DMCA NOTICE</button>
+  </form>
+  <div id="out" style="margin-top:12px;color:#7ef29d;font-weight:700;"></div>
+  <p style="margin-top:18px;font-size:12px;color:#94a3b8;"><a href="/legal/terms.html">Terms</a> &middot; <a href="/legal/privacy.html">Privacy</a> &middot; <a href="/legal/aup.html">AUP</a> &bull; Citizen Passport &bull; A PROVADIA Production.</p>
+</main>
+<script>
+const API = (location.hostname === 'provadiacoin.com' || location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+document.getElementById('dmcaForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const out = document.getElementById('out');
+  out.textContent = 'Submitting priority DMCA ticket...';
+  try {
+    const r = await fetch(API + '/api/dmca/takedown', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        rightsHolder: document.getElementById('holder').value.trim(),
+        replyContact: document.getElementById('contact').value.trim(),
+        infringingTarget: document.getElementById('targetUrl').value.trim(),
+        goodFaithAttestation: true,
+        description: document.getElementById('statement').value.trim()
+      })
+    });
+    const d = await r.json();
+    out.textContent = r.ok ? ('✓ DMCA Ticket Registered (' + (d.ticketId || '24H-SLA') + ') — Queued for 24-Hour Priority Enforcement.') : ('Notice: ' + (d.error || 'Submitted'));
+  } catch (_) {
+    out.textContent = 'Reachable via Official Support (@ProvadiaSupportBot on Telegram).';
+  }
+};
+</script>
+</body>
+</html>

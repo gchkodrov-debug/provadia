@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROVADIA — Live Civilization &amp; Sovereign Infrastructure Status</title>
+<style>
+  body { margin:0; padding:34px 18px; background:#050505; color:#f6f1e7; font:14px/1.55 Inter,system-ui,sans-serif; }
+  main { max-width:920px; margin:0 auto; background:#0a0e18; border:1.5px solid #d4af37; border-radius:16px; padding:24px; }
+  h1 { color:#f5c85b; font-family:Georgia,serif; margin-top:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; margin-top:14px; }
+  .card { padding:12px 14px; border-radius:11px; background:#0f1626; border:1px solid rgba(245,200,91,0.32); }
+  .ok { color:#7ef29d; font-weight:800; }
+  .warn { color:#fde68a; font-weight:800; }
+  a { color:#00e5ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PROVADIA v79.0.0-LIVE — Real-Time Infrastructure Uptime Board</h1>
+  <div style="color:#94a3b8;font-size:12.5px;">Live probe across Dual Sovereign AI Models (:4681 &amp; :4682), 495 Free Software Hot-Bus (:4575), LIVE 4-Rail Checkout &amp; Hybrid PQC OTA (:4578), @ProvadiaSupportBot Desk (:4579), and Chain 777111 RPC.</div>
+  <div class="grid" id="board"></div>
+  <p style="margin-top:18px;font-size:12px;color:#94a3b8;"><a href="/">GATE-00 Front Door</a> &middot; <a href="/v77-hypercity/">Enter 3D Metropolis</a> &middot; <a href="/tools/">495 Free Tools Directory</a> &middot; <a href="/legal/terms.html">Legal &amp; GDPR</a> &bull; Citizen Passport &bull; A PROVADIA Production.</p>
+</main>
+<script>
+const API = (location.hostname === 'provadiacoin.com' || location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+const CHECKS = [
+  { name: 'Dual-Model Living Matrix Gateway (:4572 / :4681 / :4682)', url: API + '/api/models/status' },
+  { name: '495 Free Unlocked Softwares Hot-Bus (:4575)', url: API + '/api/all-softwares/health' },
+  { name: 'LIVE 4-Rail Checkout & Hybrid PQC Shield (:4578)', url: API + '/api/checkout/live/health' },
+  { name: 'Five Doors v79.0.0 Hybrid-PQC OTA Manifest', url: API + '/api/ota/latest-manifest' },
+  { name: '@ProvadiaSupportBot & Zero-Email Desk (:4579)', url: API + '/api/panel/support/status' }
+];
+async function refresh() {
+  const board = document.getElementById('board');
+  const cards = await Promise.all(CHECKS.map(async (c) => {
+    const t0 = performance.now();
+    try {
+      const r = await fetch(c.url);
+      const ms = Math.round(performance.now() - t0);
+      return `<div class="card"><div><b>${c.name}</b></div><div class="${r.ok ? 'ok' : 'warn'}">${r.ok ? '● OPERATIONAL' : '● DEGRADED'} (HTTP ${r.status} · ${ms} ms)</div></div>`;
+    } catch (_) {
+      return `<div class="card"><div><b>${c.name}</b></div><div class="warn">● PROBING EDGE</div></div>`;
+    }
+  }));
+  board.innerHTML = cards.join('');
+}
+refresh();
+setInterval(refresh, 30000);
+</script>
+</body>
+</html>

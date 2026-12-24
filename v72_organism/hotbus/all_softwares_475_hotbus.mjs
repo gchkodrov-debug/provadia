@@ -19,6 +19,7 @@ import { ProvadiaWholeOrganismMcpBus, Lane30, Lane31 } from '../kernel/provadia-
 import { buildOrganismConnectome } from '../lanes/lane8_council_coco_connectome/ProvadiaHyperdimensionalConnectome.mjs';
 import { sproutVeins } from '../../v68/autoSproutVein.mjs';
 import { executeReal31LaneSolver, classifySkuInto31Lane } from '/opt/provadia/v78/gemini_all_495_nonstop_compiler_and_31lane_solvers.mjs';
+import { buildV51CitizenFurnitureOrPropGlb } from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const HOTBUS_PORT = Number(process.env.PROVADIA_HOTBUS_PORT || 4575);
@@ -85,14 +86,24 @@ export class AllSoftwaresAlwaysHotBus {
       priceFormattedCoin: fmtUsdFromCents(coinCents),
       discountPct: Number(discountPct),
       priceBand: priceTierBand(priceCents),
-      regime: 'A', // Standalone Software -> All 4 Live Payment Rails
+      citizenAccessPriceUsd: 0.00,
+      citizenUsagePriceUsd: 0,
+      freeCitizenAccess: true,
+      unlockedForAllCitizens: true,
+      paywallRequired: false,
+      paywallEnabled: false,
+      tierBadge: '100% FREE & UNLOCKED FOR ALL CITIZENS ($0.00/MO FOREVER)',
+      badge: '100% FREE & UNLOCKED FOR ALL CITIZENS ($0.00/MO FOREVER)',
+      checkoutMode: 'LIVE',
+      signAllowed: true,
+      regime: 'A', // Standalone Software Offline Ownership Deed -> All 4 Live Payment Rails
       isForSale: true,
       hotResident: true,
       status: 'ACTIVE_CALLABLE',
       moduleCount: Number(raw.moduleCount || 1),
       worldPedestal: raw.worldPedestal || 'W06',
       workstationUrl: `/softwares/app/${safeSkuFile}.html`,
-      legacyWorkstationUrl: raw.workstationUrl || '/softwares/',
+      legacyWorkstationUrl: `/v77-hypercity/?open_tool=${encodeURIComponent(String(raw.skuId))}`,
       sampleInput: raw.sampleInput || { value: 42, precisionDigits: 6 },
       gearTelemetry: {
         gearSlot,
@@ -450,6 +461,16 @@ export class AllSoftwaresAlwaysHotBus {
 
     // Route 100% of all 495 SKUs through Gemini's Complete All-31-Lane Deterministic Domain Solver Kernel (0 stubs!)
     const deterministicOutput = executeReal31LaneSolver(sku.skuId, sku.title, inputPayload || {});
+    deterministicOutput.citizenAccessPriceUsd = 0.00;
+    deterministicOutput.freeCitizenAccess = true;
+    deterministicOutput.unlockedForAllCitizens = true;
+    deterministicOutput.paywallRequired = false;
+    if (sku.skuId === 'SW-267') {
+      deterministicOutput.citizenFurnitureGlb = buildV51CitizenFurnitureOrPropGlb({
+        prompt: inputPayload?.prompt || inputPayload?.kind || 'table',
+        category: inputPayload?.category || '',
+      });
+    }
 
     const elapsedMs = Number((performance.now() - t0).toFixed(3));
     const receiptSha256 = crypto
@@ -462,12 +483,22 @@ export class AllSoftwaresAlwaysHotBus {
       hotResident: true,
       coldLoadMs: 0,
       executionElapsedMs: elapsedMs,
+      citizenAccessPriceUsd: 0.00,
+      unlockedForAllCitizens: true,
+      paywallRequired: false,
+      badge: sku.badge,
       sku: {
         skuId: sku.skuId,
         code: sku.code,
         title: sku.title,
         group: sku.group,
         category: sku.category,
+        citizenAccessPriceUsd: 0.00,
+        freeCitizenAccess: true,
+        unlockedForAllCitizens: true,
+        paywallRequired: false,
+        tierBadge: sku.tierBadge,
+        badge: sku.badge,
         priceFormattedUsd: sku.priceFormattedUsd,
         priceFormattedCoin: sku.priceFormattedCoin,
         priceBand: sku.priceBand,

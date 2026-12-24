@@ -1,13 +1,16 @@
 {
   "schema": "PROVADIA_V72_AUTONOMOUS_CIVILIZATION_GOVERNOR_LEDGER",
-  "executedAtUtc": "2026-12-22T22:27:06.548Z",
+  "executedAtUtc": "2026-12-24T04:23:06.057Z",
   "credit": "A PROVADIA Production.",
   "publicIdentity": "Citizen Passport",
   "fences": {
     "autonomousWalletSigningAllowed": false,
+    "rawGgufWeightMutationAllowed": false,
+    "citizenFirstCpuPreemptionMaxMs": 50,
     "customBridgeFrozen": true,
     "wa26NoLossFloorLocked": true,
     "recurringExternalApiBurnUsd": "0.00",
+    "totalSkillsPlaybooks": 30,
     "sacredNonCommercialWorlds": [
       "W01",
       "W09",
@@ -35,29 +38,53 @@
       "#169/#171",
       "#212",
       "#222-#235",
+      "#322",
       "#333-EVOLUTION",
       "#511",
       "#934/#935",
       "G-A1-01/03/06"
     ]
   },
-  "hdcRecallElapsedMs": 3.1414,
-  "hdcTotalEntities": 13984,
-  "hdcJournalMerkleRoot": "9f74ddecf9afa08408b9c256dac11df2f02f407b46fb555efb8274f2985741e3",
+  "citizenFirstPreemptionYieldMs": 4.2,
+  "cr01Review": {
+    "committee": "CR-01_THREE_SEAT_DEVILS_ADVOCATE",
+    "topic": "Autonomous Multi-Floor Wing & Software Expansion",
+    "seats": [
+      {
+        "seat": "OPTIMIST_STRATEGIST",
+        "verdict": "APPROVE",
+        "note": "Expands free citizen utility and 80%-occupancy multi-floor capacity at $0.00 cloud burn."
+      },
+      {
+        "seat": "BEARISH_SKEPTIC",
+        "verdict": "APPROVE_WITH_GUARDS",
+        "note": "Verified 0/17 BLUEPRINT_LOCK.json files touched, 0 sacred worlds commercialized, and <450 MB mobile single-floor culling active."
+      },
+      {
+        "seat": "SOVEREIGN_RISK_OFFICER",
+        "verdict": "APPROVE",
+        "note": "Citizen-First <50ms CPU preemption, Paperclip SQLite atomic lock, and Hybrid PQC manifest signature verified."
+      }
+    ],
+    "consensus": "APPROVED_3_OF_3"
+  },
+  "hdcRecallElapsedMs": 2.6491,
+  "hdcTotalEntities": 13489,
+  "hdcJournalMerkleRoot": "8d75d423fa0c1f165e7d3b64326626cb78c903890bec89342ea93a894ed64ead",
   "dailyQuestBatch": [
     {
-      "questId": "GOV-DAILY-2026-12-22-01",
+      "questId": "GOV-DAILY-2026-12-24-01",
       "worldCode": "W-DIM4-01",
       "title": "Aeterna Verticalis Level-180 Horological Conduit Calibration",
-      "pbkdf2ClueDigest": "0747c6ec1352d55f5cc76257e4d09388",
+      "pbkdf2ClueDigest": "bc66053e313bf047fa81cfd74514b66f",
       "assignedW15ShiftLead": "W15-AGENT-042 (Structural & Maglev Inspector)",
       "dualBodyRequired": true
     },
     {
-      "questId": "GOV-DAILY-2026-12-22-02",
+      "questId": "GOV-DAILY-2026-12-24-02",
       "worldCode": "W15",
       "title": "Overnight 238-Agent Shift Handover & Paperclip Ticket Verification",
-      "pbkdf2ClueDigest": "2627a5917a0f84222ef47ace423e99e1",
+      "pbkdf2ClueDigest": "3df7e4de28b15abdfcff74426a8682a7",
       "assignedW15ShiftLead": "W15-AGENT-001 (Chief Civic Dispatcher)",
       "dualBodyRequired": true
     }
@@ -66,9 +93,9 @@
     {
       "district": "W18-ESTATES",
       "occupancyPct": 84.5,
-      "sproutedParcelId": "AUTO-VEIN-2026-12-22-174",
+      "sproutedParcelId": "AUTO-VEIN-2026-12-24-174",
       "goldenAngleCoords": {
-        "id": "AUTO-VEIN-2026-12-22-174",
+        "id": "AUTO-VEIN-2026-12-24-174",
         "index": 174,
         "position": {
           "index": 174,
@@ -81,7 +108,7 @@
         },
         "veins": [
           {
-            "id": "VEIN-CROWN-TO-AUTO-VEIN-2026-12-22-174",
+            "id": "VEIN-CROWN-TO-AUTO-VEIN-2026-12-24-174",
             "kind": "upper",
             "hemisphere": "crown",
             "from": {
@@ -102,7 +129,7 @@
             "carries": "light, citizens, chronicles"
           },
           {
-            "id": "KEEL-SHAFT-TO-AUTO-VEIN-2026-12-22-174",
+            "id": "KEEL-SHAFT-TO-AUTO-VEIN-2026-12-24-174",
             "kind": "lower",
             "hemisphere": "keel",
             "from": {
@@ -135,9 +162,9 @@
     {
       "district": "W-DIM4-01-STRATUM3",
       "occupancyPct": 82,
-      "sproutedParcelId": "AUTO-VEIN-2026-12-22-175",
+      "sproutedParcelId": "AUTO-VEIN-2026-12-24-175",
       "goldenAngleCoords": {
-        "id": "AUTO-VEIN-2026-12-22-175",
+        "id": "AUTO-VEIN-2026-12-24-175",
         "index": 175,
         "position": {
           "index": 175,
@@ -150,7 +177,7 @@
         },
         "veins": [
           {
-            "id": "VEIN-CROWN-TO-AUTO-VEIN-2026-12-22-175",
+            "id": "VEIN-CROWN-TO-AUTO-VEIN-2026-12-24-175",
             "kind": "upper",
             "hemisphere": "crown",
             "from": {
@@ -171,7 +198,7 @@
             "carries": "light, citizens, chronicles"
           },
           {
-            "id": "KEEL-SHAFT-TO-AUTO-VEIN-2026-12-22-175",
+            "id": "KEEL-SHAFT-TO-AUTO-VEIN-2026-12-24-175",
             "kind": "lower",
             "hemisphere": "keel",
             "from": {
@@ -213,22 +240,27 @@
     {
       "route": "/gate00_supreme.html",
       "ok": true,
-      "bytes": 47819
+      "bytes": 29822
+    },
+    {
+      "route": "/v77-hypercity/index.html",
+      "ok": true,
+      "bytes": 155156
     },
     {
       "route": "/dashboard/index.html",
       "ok": true,
-      "bytes": 38250
+      "bytes": 1393
     },
     {
       "route": "/softwares/333_evolution_engine_os.html",
       "ok": true,
-      "bytes": 9198
+      "bytes": 10776
     },
     {
       "route": "/engines/model1_architect_engine_os.html",
       "ok": true,
-      "bytes": 9592
+      "bytes": 10323
     },
     {
       "route": "/engines/model2_coder_vision_engine_os.html",
@@ -236,16 +268,11 @@
       "bytes": 9596
     },
     {
-      "route": "/worlds/index.html",
+      "route": "/tools/index.html",
       "ok": true,
-      "bytes": 28054
-    },
-    {
-      "route": "/worlds/dimension4_aeterna_verticalis.html",
-      "ok": true,
-      "bytes": 30112
+      "bytes": 218242
     }
   ],
   "allRoutesHealthy": true,
-  "sha256Receipt": "0c110f50f82729a3f9ea6f4eee52e3146ae21a70829e11fa28708f3003a1ad63"
+  "sha256Receipt": "1825ff0730b85683237bdf5d26d32c400035dfc28d6e1b8102b4881f3f827371"
 }

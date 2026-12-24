@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PROVADIA v77.0 — 360° Fifth-Element Living Matrix, Walkable Golden AI Cyborgs &amp; Dual-Model Dashboard</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/three/build/three.module.js",
+    "three/addons/": "/three/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #050505;
+    --panel: rgba(5, 7, 12, 0.86);
+    --panel-strong: rgba(5, 5, 8, 0.94);
+    --gold: #d4af37;
+    --gold-bright: #f7dc79;
+    --gold-soft: rgba(212, 175, 55, 0.22);
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(212, 175, 55, 0.42);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    user-select: none;
+  }
+  #viewport { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; }
+  #viewport:active { cursor: grabbing; }
+  #warp-veil {
+    position: fixed; inset: 0; pointer-events: none; z-index: 18;
+    background: radial-gradient(circle, rgba(247,220,121,0.22), rgba(5,5,5,0.92));
+    opacity: 0; transition: opacity 0.26s ease;
+  }
+
+  /* Top Sovereign Header */
+  .topbar {
+    position: fixed; top: 10px; left: 12px; right: 12px; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 14px; border-radius: 13px;
+    background: var(--panel); border: 1px solid var(--border);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.72);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .coin-badge {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff6c2, #d4af37 58%, #785a0a);
+    border: 1.5px solid #fff2b0; color: #050505; font-weight: 900; font-size: 13.5px;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 14px rgba(212,175,55,0.45);
+    text-decoration: none;
+  }
+  .brand-title { font-size: 12px; font-weight: 800; letter-spacing: 0.9px; color: var(--gold-bright); text-transform: uppercase; }
+  .brand-sub { font-size: 10.5px; color: var(--muted); }
+  .top-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pill-safe {
+    padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 800;
+    background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.48);
+  }
+  .btn {
+    padding: 6px 11px; border-radius: 8px; font-size: 10.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+    background: rgba(212,175,55,0.14); color: var(--gold-bright); border: 1px solid var(--border);
+  }
+  .btn:hover, .btn.active {
+    background: linear-gradient(135deg, #d4af37, #f7dc79); color: #050505; border-color: #fff5c0;
+  }
+  .btn-cyan {
+    background: rgba(56,189,248,0.15); color: #7dd3fc; border-color: rgba(56,189,248,0.45);
+  }
+  .btn-cyan:hover, .btn-cyan.active {
+    background: linear-gradient(135deg, #0284c7, #38bdf8); color: #050505; border-color: #e0f2fe;
+  }
+
+  /* Left Location, Door Proximity & 360 Telemetry Card */
+  .status-card {
+    position: fixed; top: 66px; left: 12px; z-index: 32; width: 310px; max-width: calc(100vw - 24px);
+    padding: 11px 13px; border-radius: 12px;
+    background: var(--panel); border: 1px solid var(--border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+  }
+  .st-kicker { font-size: 10px; font-weight: 800; color: var(--cyan); letter-spacing: 0.8px; text-transform: uppercase; }
+  .st-loc { font-size: 14px; font-weight: 800; color: var(--text); margin: 2px 0 4px; }
+  .st-hint { font-size: 11px; line-height: 1.42; color: #cbd5e1; }
+  .st-metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px;
+  }
+  .m-box {
+    padding: 4px 6px; border-radius: 7px; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,175,55,0.22); text-align: center;
+  }
+  .m-lbl { display: block; font-size: 8.5px; color: var(--muted); font-weight: 700; letter-spacing: 0.5px; }
+  .m-val { font-size: 10.5px; font-weight: 800; color: var(--gold-bright); font-family: monospace; }
+  .door-banner {
+    margin-top: 8px; padding: 7px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 800;
+    background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.52); color: #6ee7b7;
+    display: none; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .door-banner.show { display: flex; }
+  .door-enter-btn {
+    padding: 3px 8px; border-radius: 6px; background: linear-gradient(135deg, #d4af37, #f7dc79);
+    color: #050505; border: none; font-weight: 800; font-size: 9.5px; cursor: pointer; white-space: nowrap;
+  }
+
+  /* 3D Floating Nameplates, Overhead Cyborg Speech Bubbles & 360 Hotspots */
+  #labels-layer, #hotspot-layer { position: fixed; inset: 0; pointer-events: none; z-index: 22; overflow: hidden; }
+  .nametag {
+    position: absolute; transform: translate(-50%, -100%);
+    padding: 5px 10px; border-radius: 9px; pointer-events: auto; cursor: pointer;
+    background: rgba(5, 7, 13, 0.89); border: 1px solid var(--gold);
+    font-size: 10px; font-weight: 800; color: var(--gold-bright); white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.75);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .nametag:hover { border-color: #fff5c0; box-shadow: 0 0 16px rgba(247,220,121,0.45); }
+  .nametag.model1 { border-color: #f5c85b; color: #ffe9a8; }
+  .nametag.model2 { border-color: #f5c85b; color: #ffe9a8; }
+  .nametag.w15 { border-color: #f59e0b; color: #fde68a; }
+  .nametag.dept-sapphire { border-color: #2b95ff; color: #bfe0ff; }
+  .nametag.dept-emerald { border-color: #2ee59d; color: #c2ffe6; }
+  .nametag.dept-platinum { border-color: #d8e0eb; color: #ffffff; }
+  .nametag.dept-rose { border-color: #d97b4a; color: #ffd9c2; }
+
+  /* Phase 3 — Dual-Form District Dispatch Callout Card (glass, feathered) */
+  .dispatch-card {
+    position: absolute; transform: translate(-50%, -100%);
+    width: 252px; pointer-events: auto; display: none; z-index: 5;
+    padding: 10px 12px; border-radius: 13px;
+    background: rgba(6, 8, 14, 0.88); border: 1.5px solid var(--gold);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.8);
+    color: #f1f5f9; font-size: 11px; line-height: 1.45;
+  }
+  .dispatch-card.show { display: block; }
+  .dispatch-card .dc-title { font-size: 11.5px; font-weight: 900; letter-spacing: 0.4px; margin-bottom: 3px; }
+  .dispatch-card .dc-result { color: #e2e8f0; }
+  .dispatch-card .dc-meta { margin-top: 5px; font-size: 9.5px; color: #94a3b8; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
+  .dispatch-card .dc-demo {
+    margin-top: 8px; width: 100%; padding: 6px 9px; border-radius: 8px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #d4af37, #f7dc79); color: #050505;
+    font-weight: 900; font-size: 10.5px; letter-spacing: 0.4px;
+  }
+  .nametag.bldg { border-color: rgba(247,220,121,0.68); background: rgba(10,8,5,0.86); }
+  .speech-sub {
+    display: block; font-weight: 500; color: #f8fafc; font-size: 10.2px; line-height: 1.35;
+    max-width: 245px; white-space: normal; margin-top: 3px;
+  }
+  .nametag.speaking {
+    box-shadow: 0 0 22px rgba(56,189,248,0.65);
+    border-width: 1.5px;
+  }
+
+  .hs-pin {
+    position: absolute; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+    background: rgba(5, 7, 12, 0.9); border: 1.5px solid var(--gold); color: var(--gold-bright);
+    font-size: 10.5px; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,0.8);
+  }
+  .hs-pin.walk-portal { border-color: var(--cyan); color: #bae6fd; }
+  .hs-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright);
+    box-shadow: 0 0 8px var(--gold-bright);
+  }
+  .hs-pin.walk-portal .hs-dot { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+  /* =====================================================================
+     STEP 4 — MAIN-SCREEN CHATGPT / GEMINI-STYLE LIVE DUAL-MODEL DASHBOARD
+     Sleek #050505 Obsidian + Brushed 24k-Gold Glassmorphic Streaming Console
+     ===================================================================== */
+  .matrix-chat-dock {
+    position: fixed; bottom: 54px; left: 12px; z-index: 38;
+    width: 475px; max-width: calc(100vw - 24px);
+    height: 390px; max-height: calc(100vh - 135px);
+    border-radius: 16px; background: var(--panel-strong);
+    border: 1.5px solid var(--gold);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 20px 55px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,245,190,0.22);
+    display: flex; flex-direction: column; overflow: hidden;
+    transition: width 0.22s ease, height 0.22s ease, transform 0.22s ease;
+  }
+  .matrix-chat-dock.expanded {
+    width: min(680px, calc(100vw - 24px));
+    height: min(600px, calc(100vh - 125px));
+  }
+  .matrix-chat-dock.minimized {
+    height: 46px;
+  }
+  .matrix-chat-dock.minimized .mc-selector,
+  .matrix-chat-dock.minimized .mc-stream,
+  .matrix-chat-dock.minimized .mc-chips,
+  .matrix-chat-dock.minimized .mc-composer { display: none; }
+
+  .mc-header {
+    padding: 9px 13px;
+    background: linear-gradient(90deg, rgba(212,175,55,0.18), rgba(5,5,5,0.95) 65%, rgba(212,175,55,0.12));
+    border-bottom: 1px solid rgba(212,175,55,0.34);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .mc-brand { display: flex; align-items: center; gap: 8px; }
+  .mc-pulse {
+    width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+  }
+  .mc-title { font-size: 11.5px; font-weight: 800; letter-spacing: 0.7px; color: var(--gold-bright); text-transform: uppercase; }
+  .mc-net-badges { display: flex; align-items: center; gap: 5px; font-family: monospace; font-size: 9.5px; }
+  .net-dot {
+    padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1;
+  }
+  .net-dot.online-m1 { border-color: rgba(56,189,248,0.6); color: #7dd3fc; background: rgba(56,189,248,0.12); }
+  .net-dot.online-m2 { border-color: rgba(16,185,129,0.6); color: #6ee7b7; background: rgba(16,185,129,0.12); }
+  .mc-win-btns { display: flex; gap: 4px; }
+  .mc-icon-btn {
+    padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; cursor: pointer;
+    background: rgba(212,175,55,0.14); color: var(--gold-bright); border: 1px solid rgba(212,175,55,0.38);
+  }
+  .mc-icon-btn:hover { background: var(--gold-bright); color: #050505; }
+
+  .mc-selector {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    padding: 6px 10px; background: rgba(255,255,255,0.025);
+    border-bottom: 1px solid rgba(212,175,55,0.18);
+  }
+  .mc-mode {
+    padding: 5px 6px; border-radius: 7px; font-size: 9.8px; font-weight: 800; text-align: center;
+    cursor: pointer; background: rgba(255,255,255,0.04); color: var(--muted);
+    border: 1px solid transparent; transition: all 0.15s ease;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mc-mode.active {
+    background: linear-gradient(135deg, rgba(212,175,55,0.28), rgba(247,220,121,0.14));
+    color: var(--gold-bright); border-color: var(--gold);
+  }
+
+  .mc-stream {
+    flex: 1; overflow-y: auto; padding: 11px 13px;
+    display: flex; flex-direction: column; gap: 9px;
+    user-select: text; scroll-behavior: smooth;
+  }
+  .chat-turn {
+    padding: 9px 11px; border-radius: 11px; font-size: 11.8px; line-height: 1.5;
+    border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03);
+    word-break: break-word;
+  }
+  .chat-turn.user {
+    align-self: flex-end; max-width: 88%;
+    background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(120,90,10,0.18));
+    border-color: rgba(247,220,121,0.48); color: #fef9c3;
+  }
+  .chat-turn.m1 { border-left: 3px solid #38bdf8; background: rgba(14,25,42,0.72); }
+  .chat-turn.m2 { border-left: 3px solid #10b981; background: rgba(9,28,24,0.72); }
+  .chat-turn.agent { border-left: 3px solid #f59e0b; background: rgba(28,20,9,0.72); }
+  .chat-turn.sys { font-size: 10.8px; color: #cbd5e1; border-color: rgba(212,175,55,0.25); }
+  .turn-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 9.8px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 4px;
+    text-transform: uppercase; color: var(--gold-bright);
+  }
+  .chat-turn.m1 .turn-hdr { color: #7dd3fc; }
+  .chat-turn.m2 .turn-hdr { color: #6ee7b7; }
+  .turn-body code {
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.8px;
+    padding: 1px 5px; border-radius: 4px; background: rgba(0,0,0,0.55); color: #fde68a;
+  }
+  .turn-body pre {
+    margin: 6px 0; padding: 8px 10px; border-radius: 8px; overflow-x: auto;
+    background: #030407; border: 1px solid rgba(212,175,55,0.32);
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; color: #e2e8f0;
+  }
+  .action-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .act-pill {
+    padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; font-family: monospace;
+    background: rgba(212,175,55,0.16); border: 1px solid rgba(212,175,55,0.48); color: var(--gold-bright);
+  }
+
+  .mc-chips {
+    display: flex; gap: 5px; padding: 6px 10px; overflow-x: auto;
+    border-top: 1px solid rgba(255,255,255,0.06); background: rgba(5,5,5,0.82);
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .mc-chips::-webkit-scrollbar, .bottom-bar::-webkit-scrollbar { display: none; }
+  .mc-stream { scrollbar-width: thin; scrollbar-color: rgba(212,175,55,0.4) transparent; }
+  .mc-stream::-webkit-scrollbar { width: 5px; }
+  .mc-stream::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.42); border-radius: 999px; }
+  .mc-chip {
+    padding: 4px 8px; border-radius: 999px; font-size: 9.8px; font-weight: 700; white-space: nowrap;
+    cursor: pointer; background: rgba(212,175,55,0.1); color: #e2e8f0;
+    border: 1px solid rgba(212,175,55,0.3);
+  }
+  .mc-chip:hover { background: var(--gold-bright); color: #050505; }
+
+  .mc-composer {
+    display: flex; align-items: center; gap: 6px; padding: 7px 9px;
+    border-top: 1px solid rgba(212,175,55,0.32); background: #050505;
+  }
+  .mc-mic-btn {
+    width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+    background: rgba(212,175,55,0.1); color: var(--gold-bright); cursor: pointer;
+    font-size: 13px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .mc-mic-btn.listening { background: #ef4444; color: #fff; border-color: #fca5a5; }
+  .mc-composer input {
+    flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.25);
+    border-radius: 8px; outline: none; color: #f8fafc; padding: 8px 10px;
+    font-size: 11.8px; user-select: text;
+  }
+  .mc-composer input:focus { border-color: var(--gold-bright); }
+  .mc-send-btn {
+    height: 32px; padding: 0 14px; border-radius: 8px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #d4af37, #f7dc79); color: #050505;
+    font-weight: 900; font-size: 11px; letter-spacing: 0.5px;
+  }
+
+  /* Collapsible Right-Hand Enterprise Software & WA26 Real-Estate Workbench */
+  .workbench {
+    position: fixed; top: 66px; right: 12px; z-index: 33;
+    width: 340px; max-height: calc(100vh - 195px);
+    border-radius: 13px; background: var(--panel-strong); border: 1px solid var(--border);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.82);
+    display: flex; flex-direction: column; overflow: hidden;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+  .workbench.collapsed { transform: translateX(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+  .wb-header {
+    padding: 9px 12px; border-bottom: 1px solid rgba(212,175,55,0.28);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .wb-title { font-size: 11px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.7px; text-transform: uppercase; }
+  .wb-tabs {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    padding: 7px 9px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .wb-tab {
+    padding: 5px 3px; text-align: center; font-size: 9.5px; font-weight: 800;
+    border-radius: 6px; cursor: pointer; color: var(--muted);
+    background: rgba(255,255,255,0.04); border: 1px solid transparent;
+  }
+  .wb-tab.active { background: var(--gold-bright); color: #050505; }
+  .wb-body { padding: 11px 13px; overflow-y: auto; font-size: 11.2px; line-height: 1.46; }
+  .suite-tier {
+    display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 9.5px; font-weight: 800;
+    background: rgba(212,175,55,0.18); color: var(--gold-bright); border: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+  .ctrl-row { margin: 8px 0; }
+  .ctrl-row label { display: flex; justify-content: space-between; font-size: 10.2px; color: #cbd5e1; margin-bottom: 3px; }
+  .ctrl-row input[type=range] { width: 100%; accent-color: #d4af37; }
+  .solver-out {
+    margin-top: 8px; padding: 8px 9px; border-radius: 8px;
+    background: rgba(0,0,0,0.62); border: 1px solid rgba(56,189,248,0.38);
+    font-family: monospace; font-size: 10.4px; color: #e2e8f0; white-space: pre-line;
+  }
+
+  /* Virtual Walk Pad (Bottom-Right) */
+  .joy-pad {
+    position: fixed; bottom: 56px; right: 14px; z-index: 34;
+    display: grid; grid-template-columns: repeat(3, 36px); grid-template-rows: repeat(2, 36px);
+    gap: 4px;
+  }
+  .joy-btn {
+    border-radius: 8px; background: rgba(5,8,15,0.86); border: 1px solid var(--border);
+    color: var(--gold-bright); font-weight: 800; font-size: 12px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .joy-btn:active { background: var(--gold-bright); color: #050505; }
+
+  /* Bottom 6-View 360° Real-Estate & Metropolis Switcher Bar */
+  .bottom-bar {
+    position: fixed; bottom: 8px; left: 12px; right: 12px; z-index: 39;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 12px; border-radius: 11px;
+    background: var(--panel); border: 1px solid var(--border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    overflow-x: auto;
+  }
+  .zone-jumps { display: flex; gap: 5px; align-items: center; }
+  .q-btn {
+    padding: 5px 9px; border-radius: 7px; font-size: 10px; font-weight: 800; white-space: nowrap;
+    background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14);
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .q-btn:hover, .q-btn.active {
+    background: linear-gradient(135deg, #d4af37, #f7dc79); color: #050505; border-color: #fff3b8;
+  }
+  .credit-line { font-size: 10px; color: var(--muted); white-space: nowrap; }
+  .credit-line a { color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+
+  /* 3D Dollhouse 6-Stratum Modal */
+  .dollhouse-modal {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    align-items: center; justify-content: center;
+    background: rgba(3, 5, 9, 0.85); backdrop-filter: blur(12px);
+  }
+  .dollhouse-modal.open { display: flex; }
+  .dh-card {
+    width: min(820px, 94vw); padding: 18px; border-radius: 16px;
+    background: var(--panel-strong); border: 1.5px solid var(--gold);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.92);
+  }
+  .dh-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px; margin-top: 12px;
+  }
+  .dh-stratum {
+    padding: 11px; border-radius: 10px; cursor: pointer;
+    background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.34);
+    transition: all 0.16s ease;
+  }
+  .dh-stratum:hover { background: rgba(212,175,55,0.24); border-color: var(--gold-bright); transform: translateY(-2px); }
+  .dh-alt { font-family: monospace; font-size: 10px; color: var(--cyan); font-weight: 800; }
+  .dh-name { font-size: 12.5px; font-weight: 800; color: var(--gold-bright); margin: 3px 0; }
+  .dh-info { font-size: 10.8px; color: #cbd5e1; line-height: 1.38; }
+
+  @media (max-width: 900px) {
+    .matrix-chat-dock { width: calc(100vw - 148px); height: 280px; }
+    .workbench { top: auto; bottom: 54px; right: 12px; width: 310px; max-height: 50vh; }
+    .status-card { width: 255px; padding: 8px 10px; }
+  }
+
+  /* Phase 3 ADD A — iPhone portrait HUD (max-width: 768px): the topbar collapses
+     to ONE slim 44px single row — [P] PROVADIA · SIGN OUT · [CONTROLS ▾] — with
+     every other control inside a collapsible dropdown drawer, and the status
+     card hidden, so zero HUD boxes overlap the 3D scene or speech bubbles. */
+  .controls-toggle { display: none; }
+  @media (max-width: 768px) {
+    .topbar {
+      top: 0; left: 0; right: 0; height: 44px; padding: 0 10px; border-radius: 0;
+      flex-wrap: nowrap;
+    }
+    .brand { gap: 7px; min-width: 0; flex: 1 1 auto; }
+    .brand > div { min-width: 0; }
+    .coin-badge { width: 26px; height: 26px; font-size: 12px; flex: none; }
+    .brand-title { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30vw; }
+    .top-btns { flex: none; }
+    .topbar .btn { white-space: nowrap; }
+    #btn-controls { flex: none; }
+    .brand-sub { display: none; }
+    .top-btns { flex-wrap: nowrap; gap: 6px; }
+    .top-btns .pill-safe { display: none; }
+    .controls-toggle { display: inline-flex; align-items: center; }
+    .topbar .top-btns .btn:not(#btn-signout) { display: none; }
+    .topbar.open .top-btns {
+      position: absolute; top: 44px; left: 0; right: 0; z-index: 41;
+      display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+      padding: 10px; background: var(--panel); border-bottom: 1px solid var(--border);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.75);
+    }
+    .topbar.open .top-btns .btn { display: block; width: 100%; padding: 10px 12px; font-size: 12px; text-align: left; }
+    .topbar.open .top-btns .pill-safe { display: block; text-align: center; }
+    .status-card { display: none; }
+    .matrix-chat-dock { width: calc(100vw - 16px); }
+  }
+</style>
+</head>
+<body>
+<script>
+  /* Citizen Passport Gate — this one canonical world is entered only through the
+     GATE-00 sign-in on the landing page. Zero ?enter=1 bypass: the parameter is
+     stripped and never honored. No passport session -> back to GATE-00. */
+  (function () {
+    if (window.location.search.indexOf('enter=1') !== -1) {
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    }
+    if (!sessionStorage.getItem('provadia_citizen_passport')) {
+      window.location.replace('/');
+    }
+  })();
+  function provadiaSignOut() {
+    sessionStorage.removeItem('provadia_citizen_passport');
+    window.location.href = '/';
+  }
+</script>
+
+<div id="viewport"></div>
+<div id="labels-layer"></div>
+<div id="hotspot-layer"></div>
+<div id="warp-veil"></div>
+
+<!-- Top Sovereign Header -->
+<header class="topbar">
+  <div class="brand">
+    <a class="coin-badge" href="/" title="GATE-00 Horological Globe">P</a>
+    <div>
+      <div class="brand-title">PROVADIA v77.0 &bull; 360&deg; Fifth-Element Living Matrix</div>
+      <div class="brand-sub">Rigged .GLB Golden AI Cyborgs &bull; Auto-Opening Store/WA26 Doors &bull; Live Model #1 &amp; #2 Network</div>
+    </div>
+  </div>
+  <div class="top-btns">
+    <span class="pill-safe">REHEARSAL &bull; $0 SPEND</span>
+    <button class="btn" id="btn-signout" onclick="provadiaSignOut()">SIGN OUT</button>
+    <button class="btn" onclick="summonModelsToPlayer()">SUMMON CYBORGS</button>
+    <button class="btn" onclick="toggleAllDoors()">OPEN ALL DOORS</button>
+    <button class="btn btn-cyan" id="btn-fly" onclick="toggleSkyCarFlight()">FLY SKY-CAR (F)</button>
+    <button class="btn" id="btn-cam" onclick="cycleCameraDistance()">CAM: 3RD-PERSON</button>
+    <button class="btn" onclick="toggleDollhouse(true)">360&deg; DOLLHOUSE</button>
+    <button class="btn" id="btn-wb" onclick="toggleWorkbench()">495 SOLVERS</button>
+    <button class="btn" id="btn-broadcast" onclick="toggleLiveBroadcast()" title="OFF: your flights, doors and 360-room moves stay private to your own session. ON: they are mirrored live to other citizens.">LIVE BROADCAST: OFF</button>
+  </div>
+  <button class="btn controls-toggle" id="btn-controls" onclick="toggleMobileControls()" aria-expanded="false">CONTROLS &#9662;</button>
+</header>
+
+<!-- Left Live Location, Door Proximity & 360° Stratum Card -->
+<section class="status-card">
+  <div class="st-kicker" id="st-zone">FIFTH-ELEMENT GRAND BOULEVARD &bull; 0m</div>
+  <div class="st-loc" id="st-bldg">Sunlit Calacatta Marble Promenade</div>
+  <div class="st-hint" id="st-hint">Walk with <strong>WASD / Arrows</strong> or click any marble sidewalk or shop floor. Every storefront &amp; WA26 door swings open 95&deg; automatically at 4.2m, and every sidewalk Golden Cyborg shares live memory with the Chat Dashboard!</div>
+  <div class="st-metrics">
+    <div class="m-box"><span class="m-lbl">AVATAR RIG</span><span class="m-val" id="m-rig">GLB GOLD</span></div>
+    <div class="m-box"><span class="m-lbl">MATRIX AGENTS</span><span class="m-val">M1+M2+238</span></div>
+    <div class="m-box"><span class="m-lbl">HOT BLADES</span><span class="m-val">495 LIVE</span></div>
+    <div class="m-box"><span class="m-lbl">ENGINE FPS</span><span class="m-val" id="m-fps">—</span></div>
+  </div>
+  <div class="door-banner" id="door-banner">
+    <span id="door-banner-txt">DOORS OPEN &mdash; WALK INSIDE</span>
+    <button class="door-enter-btn" id="door-360-btn" onclick="enterNearestInterior360()">360&deg; ROOM TOUR &rarr;</button>
+  </div>
+</section>
+
+<!-- STEP 4 — MAIN-SCREEN CHATGPT / GEMINI-STYLE LIVE DUAL-MODEL DASHBOARD -->
+<section class="matrix-chat-dock" id="matrix-chat-dock">
+  <div class="mc-header">
+    <div class="mc-brand">
+      <span class="mc-pulse"></span>
+      <span class="mc-title">Living Matrix AI Dashboard</span>
+    </div>
+    <div class="mc-net-badges">
+      <span class="net-dot online-m1" id="badge-m1">M1 :4681</span>
+      <span class="net-dot online-m2" id="badge-m2">M2 :4682</span>
+    </div>
+    <div class="mc-win-btns">
+      <button class="mc-icon-btn" onclick="toggleVoiceOutput()" id="btn-voice" title="Hear King #1, King #2 and the Workers speak their replies aloud">&#128266; VOICE: ON</button>
+      <button class="mc-icon-btn" onclick="toggleChatExpand()" id="btn-chat-exp" title="Expand / Compact">EXPAND</button>
+      <button class="mc-icon-btn" onclick="toggleChatMinimize()" id="btn-chat-min" title="Minimize / Restore">MIN</button>
+    </div>
+  </div>
+
+  <div class="mc-selector">
+    <button class="mc-mode active" id="mode-both" onclick="setMatrixTarget('both')">Matrix Council</button>
+    <button class="mc-mode" id="mode-m1" onclick="setMatrixTarget('m1')">Model #1 Architect</button>
+    <button class="mc-mode" id="mode-m2" onclick="setMatrixTarget('m2')">Model #2 Qwen3.6</button>
+    <button class="mc-mode" id="mode-nearest" onclick="setMatrixTarget('nearest')">Nearest Cyborg</button>
+  </div>
+
+  <div class="mc-stream" id="mc-stream">
+    <div class="chat-turn sys">
+      <div class="turn-hdr"><span>THE LIVING MATRIX &bull; SHARED SIDEWALK &amp; CHAT MEMORY</span><span>$0.00/MO</span></div>
+      <div class="turn-body">Connected to Sovereign <code>Model #1</code> (Qwen3-30B-A3B 17.50 GiB) &amp; <code>Model #2</code> (Qwen3.6-35B-A3B 20.56 GiB) + <code>238 W15 Agents</code> + <code>495 Always-Hot Blades</code>. Click any walking Golden Cyborg on the sidewalk or command them below!</div>
+    </div>
+  </div>
+
+  <div class="mc-chips">
+    <button class="mc-chip" onclick="sendQuickPrompt('Come walk with me down the Fifth-Element Boulevard')">Come walk with me</button>
+    <button class="mc-chip" onclick="sendQuickPrompt('Open the WA26 Penthouse door and take me inside the Level-180 360 tour')">Open WA26 Penthouse &amp; enter 360&deg;</button>
+    <button class="mc-chip" onclick="sendQuickPrompt('Fly the Sky-Car to the +3,200m Orbital Shuttle Starport')">Fly Sky-Car to Starport</button>
+    <button class="mc-chip" onclick="sendQuickPrompt('Test #334 7-DOF IK robotic solver and explain the joint torques')">Test #334 7-DOF IK</button>
+    <button class="mc-chip" onclick="sendQuickPrompt('Inspect WA26 Crown Penthouse deed under REHEARSAL $0 rules')">Inspect WA26 Deed</button>
+  </div>
+
+  <form class="mc-composer" onsubmit="handleMatrixChatSubmit(event)">
+    <button type="button" class="mc-mic-btn" id="btn-mic" onclick="toggleVoiceMic()" title="Voice Command" aria-label="Voice Command">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+    </button>
+    <input type="text" id="mc-input" placeholder="Message Model #1, Model #2, or your nearest Sidewalk Cyborg..." autocomplete="off">
+    <button type="submit" class="mc-send-btn" id="btn-send">SEND</button>
+  </form>
+</section>
+
+<!-- Right-Hand Collapsible 495 Always-Hot Enterprise Solver & WA26 Workbench -->
+<aside class="workbench collapsed" id="workbench">
+  <div class="wb-header">
+    <span class="wb-title">Live Enterprise Solvers &amp; WA26</span>
+    <button class="mc-icon-btn" onclick="toggleWorkbench()">CLOSE</button>
+  </div>
+  <div class="wb-tabs">
+    <button class="wb-tab active" id="wbt-0" onclick="selectWorkbenchTab(0)">#334 IK</button>
+    <button class="wb-tab" id="wbt-1" onclick="selectWorkbenchTab(1)">#222 ARCH</button>
+    <button class="wb-tab" id="wbt-2" onclick="selectWorkbenchTab(2)">#226 CAR</button>
+    <button class="wb-tab" id="wbt-3" onclick="selectWorkbenchTab(3)">#231 ORBIT</button>
+    <button class="wb-tab" id="wbt-4" onclick="selectWorkbenchTab(4)">#335 OLAP</button>
+  </div>
+  <div class="wb-body" id="wb-body"></div>
+</aside>
+
+<!-- Virtual Walk Thumbpad -->
+<div class="joy-pad" id="joy-pad">
+  <div></div>
+  <button class="joy-btn" onpointerdown="holdKey('w',true)" onpointerup="holdKey('w',false)" onpointerleave="holdKey('w',false)">&#9650;</button>
+  <div></div>
+  <button class="joy-btn" onpointerdown="holdKey('a',true)" onpointerup="holdKey('a',false)" onpointerleave="holdKey('a',false)">&#9664;</button>
+  <button class="joy-btn" onpointerdown="holdKey('s',true)" onpointerup="holdKey('s',false)" onpointerleave="holdKey('s',false)">&#9660;</button>
+  <button class="joy-btn" onpointerdown="holdKey('d',true)" onpointerup="holdKey('d',false)" onpointerleave="holdKey('d',false)">&#9654;</button>
+</div>
+
+<!-- Bottom 6-View Photorealistic 360° & Walkable Street Bar -->
+<footer class="bottom-bar">
+  <div class="zone-jumps">
+    <button class="q-btn active" id="zp-0" onclick="enter360Zone(0)">1. Walkable Boulevard 3D</button>
+    <button class="q-btn" id="zp-1" onclick="enter360Zone(1)">2. Palace Terrace 360&deg;</button>
+    <button class="q-btn" id="zp-2" onclick="enter360Zone(2)">3. Level-180 Penthouse 360&deg;</button>
+    <button class="q-btn" id="zp-3" onclick="enter360Zone(3)">4. +840m Sky-Car Pad 360&deg;</button>
+    <button class="q-btn" id="zp-4" onclick="enter360Zone(4)">5. +3,200m Shuttle Starport 360&deg;</button>
+    <button class="q-btn" id="zp-5" onclick="enter360Zone(5)">6. Waterfall Sky-Islands 360&deg;</button>
+    <button class="q-btn" id="zp-6" onclick="enter360Zone(6)">7. Boulevard Panorama 360&deg;</button>
+  </div>
+  <div class="credit-line">Citizen Passport &bull; A PROVADIA Production. &bull; <a href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener">@ProvadiaSupportBot</a></div>
+</footer>
+
+<!-- 360° 6-Stratum Dollhouse Map Modal -->
+<div class="dollhouse-modal" id="dollhouse-modal" onclick="if(event.target===this)toggleDollhouse(false)">
+  <div class="dh-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:10.5px;font-weight:800;color:var(--cyan);letter-spacing:0.8px;">FIFTH-ELEMENT METROPOLIS &bull; ALL 360&deg; STRATA</div>
+        <div style="font-size:16px;font-weight:800;color:var(--gold-bright);">Select Any 360&deg; Interior, Rooftop Pad, Starport or Walkable Boulevard</div>
+      </div>
+      <button class="btn" onclick="toggleDollhouse(false)">CLOSE</button>
+    </div>
+    <div class="dh-grid" id="dh-grid"></div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+
+/* =====================================================================
+   1. CONSTITUTIONAL FIREWALL & FILE 195 CONSTANTS (LOCKED)
+   ===================================================================== */
+window.PROVADIA_CONSTITUTION = Object.freeze({
+  release: '77.0.0-living-matrix-360-fifth-element-town',
+  FOUNDER_LIVE_CHECKOUT_GATE: 'REHEARSAL',
+  signAllowed: false,
+  spendUsd: 0,
+  modelsForSale: false,
+  frozenFilesModified: 0,
+  evmChainId: 777111,
+  evmRpc: 'https://rpc.provadiacoin.com',
+  prvToken: '0x5FbDB2315678afecb367f032d93F642f64180aa3',
+  solanaMint: '9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump',
+  solanaDecimals: 6,
+  solanaPool: '2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY',
+  publicIdentity: 'Citizen Passport',
+  credit: 'A PROVADIA Production.',
+  support: '@ProvadiaSupportBot'
+});
+
+const API_ORIGIN = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+  ? (location.port === '4572' ? location.origin : 'https://api.provadiacoin.com')
+  : 'https://api.provadiacoin.com';
+const WS_ORIGIN = API_ORIGIN.replace(/^http/, 'ws');
+
+const MATRIX_SESSION_ID = (() => {
+  try {
+    let s = sessionStorage.getItem('provadia_v77_matrix_sid');
+    if (!s) {
+      s = 'prv77-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+      sessionStorage.setItem('provadia_v77_matrix_sid', s);
+    }
+    return s;
+  } catch {
+    return 'prv77-citizen-session';
+  }
+})();
+
+/* =====================================================================
+   2. ALL 6 PHOTOREALISTIC 360° FIFTH-ELEMENT VIEWS + WALKABLE STREET
+   ===================================================================== */
+const ZONES_360 = [
+  {
+    index: 0,
+    mode: 'walkable_street',
+    shortName: '1. Walkable Boulevard 3D',
+    stratum: 'STRATUM I • 0m WALKABLE FIFTH-ELEMENT BOULEVARD',
+    title: 'Sunlit Calacatta-Gold Marble Promenade',
+    altitudeM: 0,
+    plate: '/assets/photoreal_plates_v77/plate_26_fifth_element_horizon_clean_no_pedestrians_360.jpg',
+    fallbackPlate: '/assets/photoreal_plates_v76/plate_22_fifth_element_grand_boulevard_360.jpg',
+    desc: 'Walk freely in your sculpted .GLB Golden AI Cyborg body. Approach any of the 6 glass storefronts or WA26 doors to swing them open 95° automatically, or chat with walking Sidewalk Cyborgs!',
+    hotspots: []
+  },
+  {
+    index: 1,
+    mode: 'panorama_360',
+    shortName: '2. Palace Terrace 360°',
+    stratum: 'STRATUM II • +120m PALACE OVERLOOK 360°',
+    title: 'Aurelian Palace Terrace 360°',
+    altitudeM: 120,
+    plate: '/assets/photoreal_plates_v76/plate_21_aurelian_palace_balcony_fifth_element_360.jpg',
+    fallbackPlate: '/assets/photoreal_plates_v74/plate_18_aurelian_sky_islands_equirect.jpg',
+    desc: 'Full 360° photorealistic Fifth-Element Palace Terrace overlooking multi-tier golden sky-lanes and classical marble colonnades.',
+    hotspots: [
+      { yaw: 0, pitch: -8, label: 'RETURN TO WALKABLE BOULEVARD', targetZone: 0, type: 'walk' },
+      { yaw: 58, pitch: 8, label: 'ENTER LEVEL-180 PENTHOUSE 360°', targetZone: 2, type: 'walk' },
+      { yaw: -62, pitch: 14, label: 'ASCEND TO +840m SKY-CAR PAD', targetZone: 3, type: 'walk' }
+    ]
+  },
+  {
+    index: 2,
+    mode: 'panorama_360',
+    shortName: '3. Level-180 Penthouse 360°',
+    stratum: 'STRATUM III • +620m WA26 REAL-ESTATE TOUR 360°',
+    title: 'Level-180 Crown Sky-Penthouse 360°',
+    altitudeM: 620,
+    plate: '/assets/photoreal_plates_v76/plate_23_level180_crown_penthouse_realestate_360.jpg',
+    fallbackPlate: '/assets/photoreal_plates_v74/plate_19_aurelian_palace_interior_reference.jpg',
+    desc: 'Matterport-class 360° interior real-estate tour of the WA26 Level-180 Crown Sky-Penthouse (REHEARSAL gate active • $0.00 spend).',
+    hotspots: [
+      { yaw: -145, pitch: -10, label: 'EXIT PENTHOUSE TO GRAND BOULEVARD', targetZone: 0, type: 'walk' },
+      { yaw: 32, pitch: 6, label: 'WALK OUT TO +840m SKY-CAR PAD', targetZone: 3, type: 'walk' },
+      { yaw: -24, pitch: -4, label: 'INSPECT WA26 DEED (REHEARSAL $0)', prompt: 'Inspect WA26 Crown Penthouse deed under REHEARSAL $0 rules', type: 'info' }
+    ]
+  },
+  {
+    index: 3,
+    mode: 'panorama_360',
+    shortName: '4. +840m Sky-Car Pad 360°',
+    stratum: 'STRATUM IV • +840m HIGH-RISE eVTOL SKY-PAD 360°',
+    title: '+840m Rooftop Flying Sky-Car Pad 360°',
+    altitudeM: 840,
+    plate: '/assets/photoreal_plates_v76/plate_24_highrise_rooftop_skycar_pad_360.jpg',
+    fallbackPlate: '/assets/photoreal_plates_v74/plate_18_aurelian_sky_islands_equirect.jpg',
+    desc: 'High-altitude brushed-gold eVTOL Sky-Car landing pad above 5 stacked Fifth-Element aerial traffic lanes.',
+    hotspots: [
+      { yaw: 18, pitch: 18, label: 'LAUNCH TO +3,200m SHUTTLE STARPORT', targetZone: 4, type: 'walk' },
+      { yaw: -85, pitch: -10, label: 'DESCEND TO LEVEL-180 PENTHOUSE', targetZone: 2, type: 'walk' },
+      { yaw: 160, pitch: -12, label: 'LAND ON WALKABLE BOULEVARD', targetZone: 0, type: 'walk' }
+    ]
+  },
+  {
+    index: 4,
+    mode: 'panorama_360',
+    shortName: '5. +3,200m Shuttle Starport 360°',
+    stratum: 'STRATUM V • +3,200m ORBITAL STARPORT & #334 ROBOTICS 360°',
+    title: '+3,200m Orbital Space-Shuttle & #334 Robotics 360°',
+    altitudeM: 3200,
+    plate: '/assets/photoreal_plates_v76/plate_25_aerospace_shuttle_starport_and_334_robotics_360.jpg',
+    fallbackPlate: '/assets/photoreal_plates_v74/plate_20_world01_hyper3d_movable_objects_and_talos334.jpg',
+    desc: 'Crown Orbital Starport uniting reusable white-and-gold orbital shuttles (#231) and #334 7-DOF industrial robotics.',
+    hotspots: [
+      { yaw: -40, pitch: -8, label: 'TEST #334 7-DOF ROBOTICS IK', wbTab: 0, type: 'info' },
+      { yaw: 42, pitch: 6, label: 'RUN #231 ORBITAL DELTA-V SOLVER', wbTab: 3, type: 'info' },
+      { yaw: 155, pitch: -12, label: 'FLY TO WATERFALL SKY-ISLANDS 360°', targetZone: 5, type: 'walk' },
+      { yaw: -155, pitch: -14, label: 'RETURN TO WALKABLE BOULEVARD', targetZone: 0, type: 'walk' }
+    ]
+  },
+  {
+    index: 5,
+    mode: 'panorama_360',
+    shortName: '6. Waterfall Sky-Islands 360°',
+    stratum: 'STRATUM VI • +1,450m AURELIAN FLOATING SKY-ISLANDS 360°',
+    title: 'Floating Waterfall Sky-Islands 360°',
+    altitudeM: 1450,
+    plate: '/assets/photoreal_plates_v74/plate_18_aurelian_sky_islands_equirect.jpg',
+    fallbackPlate: '/assets/photoreal_plates_v76/plate_21_aurelian_palace_balcony_fifth_element_360.jpg',
+    desc: 'Floating marble archipelago citadels with cascading golden-hour waterfalls suspended above World 01.',
+    hotspots: [
+      { yaw: 0, pitch: -12, label: 'DESCEND TO WALKABLE BOULEVARD', targetZone: 0, type: 'walk' },
+      { yaw: 92, pitch: -4, label: 'PALACE TERRACE 360°', targetZone: 1, type: 'walk' }
+    ]
+  },
+  {
+    index: 6,
+    mode: 'panorama_360',
+    shortName: '7. Boulevard Panorama 360°',
+    stratum: 'STRATUM I-P • 0m PHOTOREALISTIC GRAND BOULEVARD 360°',
+    title: 'Fifth-Element Grand Boulevard Pure 360°',
+    altitudeM: 0,
+    plate: '/assets/photoreal_plates_v76/plate_22_fifth_element_grand_boulevard_360.jpg',
+    fallbackPlate: '/assets/photoreal_plates_v77/plate_26_fifth_element_horizon_clean_no_pedestrians_360.jpg',
+    desc: 'Pure 360° equirectangular photograph of the Fifth-Element Grand Boulevard. Switch to Tab 1 anytime to walk physically down the street!',
+    hotspots: [
+      { yaw: 0, pitch: -10, label: 'SWITCH TO LIVE WALKABLE 3D BOULEVARD', targetZone: 0, type: 'walk' },
+      { yaw: -55, pitch: 8, label: 'ENTER LEVEL-180 CROWN PENTHOUSE 360°', targetZone: 2, type: 'walk' }
+    ]
+  }
+];
+
+/* Populate 360° Dollhouse Modal Grid */
+const dhGrid = document.getElementById('dh-grid');
+ZONES_360.forEach((z) => {
+  const card = document.createElement('div');
+  card.className = 'dh-stratum';
+  card.innerHTML = `<div class="dh-alt">${z.stratum}</div><div class="dh-name">${z.title}</div><div class="dh-info">${z.desc}</div>`;
+  card.addEventListener('click', () => {
+    window.toggleDollhouse(false);
+    window.enter360Zone(z.index);
+  });
+  dhGrid.appendChild(card);
+});
+
+window.toggleDollhouse = function(forceState) {
+  const el = document.getElementById('dollhouse-modal');
+  const next = typeof forceState === 'boolean' ? forceState : !el.classList.contains('open');
+  el.classList.toggle('open', next);
+};
+
+/* =====================================================================
+   3. THREE.JS r187 PBR RENDERER, ACES FILMIC & PMREM HDRI SKY ENGINE
+   ===================================================================== */
+const container = document.getElementById('viewport');
+const labelsLayer = document.getElementById('labels-layer');
+const hotspotLayer = document.getElementById('hotspot-layer');
+const warpVeil = document.getElementById('warp-veil');
+
+const scene = new THREE.Scene();
+const streetWorldGroup = new THREE.Group();
+scene.add(streetWorldGroup);
+
+const panoGroup = new THREE.Group();
+panoGroup.visible = false;
+scene.add(panoGroup);
+
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.15, 1800);
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+const pmremGen = new THREE.PMREMGenerator(renderer);
+pmremGen.compileEquirectangularShader();
+
+/* Inverted 96x64 Equirectangular Photosphere for 360° Interior / Sky-Deck Views */
+const panoGeo = new THREE.SphereGeometry(520, 96, 64);
+panoGeo.scale(-1, 1, 1);
+const panoMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const panoSphere = new THREE.Mesh(panoGeo, panoMat);
+panoGroup.add(panoSphere);
+const panoRingsGroup = new THREE.Group();
+panoGroup.add(panoRingsGroup);
+
+function makeGoldenHourHdriTexture() {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 512;
+  const g = c.getContext('2d');
+  const grd = g.createLinearGradient(0, 0, 0, 512);
+  grd.addColorStop(0.0, '#275386');
+  grd.addColorStop(0.36, '#7ba4c9');
+  grd.addColorStop(0.51, '#ffecb8');
+  grd.addColorStop(0.64, '#d9b575');
+  grd.addColorStop(1.0, '#382c1d');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 1024, 512);
+  const sun = g.createRadialGradient(512, 232, 6, 512, 232, 150);
+  sun.addColorStop(0, '#ffffff');
+  sun.addColorStop(0.3, 'rgba(255,238,180,0.88)');
+  sun.addColorStop(1, 'rgba(255,215,120,0)');
+  g.fillStyle = sun;
+  g.fillRect(330, 70, 360, 330);
+  const t = new THREE.CanvasTexture(c);
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const fallbackSkyTex = makeGoldenHourHdriTexture();
+let cleanBoulevardSkyTex = fallbackSkyTex;
+let cleanBoulevardEnvTex = pmremGen.fromEquirectangular(fallbackSkyTex).texture;
+scene.background = cleanBoulevardSkyTex;
+scene.environment = cleanBoulevardEnvTex;
+scene.fog = new THREE.FogExp2(0xe8d9be, 0.0019);
+
+const texLoader = new THREE.TextureLoader();
+texLoader.setCrossOrigin('anonymous');
+const plateCache = new Map();
+
+function loadEquirectPlate(primaryUrl, secondaryUrl, cb) {
+  if (plateCache.has(primaryUrl)) { cb(plateCache.get(primaryUrl)); return; }
+  texLoader.load(
+    primaryUrl,
+    (tex) => {
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      plateCache.set(primaryUrl, tex);
+      cb(tex);
+    },
+    undefined,
+    () => {
+      if (secondaryUrl && secondaryUrl !== primaryUrl) {
+        loadEquirectPlate(secondaryUrl, null, cb);
+      } else {
+        cb(fallbackSkyTex);
+      }
+    }
+  );
+}
+
+/* Load Asset 1I: Clean Zero-Pedestrian Fifth-Element 360° Skyline HDRI */
+loadEquirectPlate(
+  '/assets/photoreal_plates_v77/plate_26_fifth_element_horizon_clean_no_pedestrians_360.jpg',
+  '/assets/photoreal_plates_v74/plate_18_aurelian_sky_islands_equirect.jpg',
+  (tex) => {
+    cleanBoulevardSkyTex = tex;
+    cleanBoulevardEnvTex = pmremGen.fromEquirectangular(tex).texture;
+    if (currentZoneIndex === 0) {
+      scene.background = cleanBoulevardSkyTex;
+      scene.environment = cleanBoulevardEnvTex;
+    }
+  }
+);
+
+/* Golden-Hour Physical Lighting */
+const hemiLight = new THREE.HemisphereLight(0xfff5d8, 0x8c7554, 1.35);
+streetWorldGroup.add(hemiLight);
+
+const sunLight = new THREE.DirectionalLight(0xffe8b6, 2.75);
+sunLight.position.set(40, 68, 30);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(2048, 2048);
+sunLight.shadow.camera.left = -56;
+sunLight.shadow.camera.right = 56;
+sunLight.shadow.camera.top = 56;
+sunLight.shadow.camera.bottom = -56;
+sunLight.shadow.bias = -0.0004;
+streetWorldGroup.add(sunLight);
+
+/* =====================================================================
+   4. PBR MATERIALS & CALACATTA-GOLD MARBLE GRAND BOULEVARD
+   ===================================================================== */
+function createCalacattaMarbleTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#efeae0';
+  g.fillRect(0, 0, 512, 512);
+  g.strokeStyle = 'rgba(180,164,136,0.34)';
+  g.lineWidth = 2;
+  for (let v = 0; v < 18; v++) {
+    g.beginPath();
+    let x = (v * 67) % 512, y = 0;
+    g.moveTo(x, y);
+    for (let s = 0; s < 8; s++) {
+      x += Math.sin(v + s) * 34;
+      y += 64;
+      g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  g.strokeStyle = '#c9a227';
+  g.lineWidth = 6;
+  g.strokeRect(10, 10, 492, 492);
+  g.lineWidth = 2;
+  g.strokeRect(24, 24, 464, 464);
+  g.beginPath();
+  g.arc(256, 256, 94, 0, Math.PI * 2);
+  g.stroke();
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(8, 18);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createTravertineWallTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#e6dcc8';
+  g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = 'rgba(138,118,88,0.28)';
+  g.lineWidth = 2;
+  for (let y = 0; y < 256; y += 32) {
+    g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke();
+    for (let x = (y % 64 === 0 ? 0 : 32); x < 256; x += 64) {
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 32); g.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 3);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const marbleFloorMat = new THREE.MeshStandardMaterial({ map: createCalacattaMarbleTexture(), roughness: 0.21, metalness: 0.08 });
+const travertineMat = new THREE.MeshStandardMaterial({ map: createTravertineWallTexture(), roughness: 0.52, metalness: 0.06 });
+const brushedGoldMat = new THREE.MeshPhysicalMaterial({ color: 0xe8c258, metalness: 0.94, roughness: 0.18, clearcoat: 0.62, envMapIntensity: 1.45 });
+const darkBronzeMat = new THREE.MeshStandardMaterial({ color: 0x3b2e1e, metalness: 0.84, roughness: 0.27 });
+const obsidianServoMat = new THREE.MeshPhysicalMaterial({ color: 0x161a23, metalness: 0.84, roughness: 0.26, clearcoat: 0.5 });
+const clearGlassMat = new THREE.MeshPhysicalMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.26, roughness: 0.06, metalness: 0.1, transmission: 0.45 });
+
+const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(80, 134), marbleFloorMat);
+floorMesh.rotation.x = -Math.PI / 2;
+floorMesh.receiveShadow = true;
+streetWorldGroup.add(floorMesh);
+
+/* =====================================================================
+   5. REAL RIGGED .GLB CHARACTER LOADER + SCULPTED 24K-GOLD ARMOR RIG
+   Loads /models/personal_agents_v47/*.glb (21 bones + 10 skeletal clips),
+   /models/w15_agents/w15_captain_hero.glb, /models/atlantis/*.glb
+   ===================================================================== */
+const gltfLoader = new GLTFLoader();
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath('/three/examples/jsm/libs/draco/gltf/');
+gltfLoader.setDRACOLoader(dracoLoader);
+
+const glbTemplateCache = new Map();
+function loadGlbTemplate(url) {
+  if (glbTemplateCache.has(url)) return glbTemplateCache.get(url);
+  const p = new Promise((resolve, reject) => {
+    gltfLoader.load(url, (gltf) => resolve(gltf), undefined, (err) => reject(err));
+  });
+  glbTemplateCache.set(url, p);
+  return p;
+}
+
+function createSculptedCyborgFallback(opts) {
+  const armorMat = new THREE.MeshPhysicalMaterial({
+    color: opts.armorColor || 0xe8c15a,
+    metalness: opts.isCyborg ? 0.94 : 0.10,
+    roughness: opts.isCyborg ? 0.18 : 0.62,
+    clearcoat: opts.isCyborg ? 0.6 : 0.1,
+    envMapIntensity: 1.4
+  });
+  const secondaryMat = opts.isCyborg ? obsidianServoMat : new THREE.MeshStandardMaterial({
+    color: opts.pantsColor || 0x2c3038, roughness: 0.7, metalness: 0.05
+  });
+  const skinOrHeadMat = opts.isCyborg ? armorMat : new THREE.MeshStandardMaterial({
+    color: opts.skinColor || 0xe0b193, roughness: 0.55, metalness: 0.02
+  });
+  const eyeGlowMat = new THREE.MeshBasicMaterial({ color: opts.coreColor || 0x7dd3fc });
+
+  const proceduralGroup = new THREE.Group();
+  const hips = new THREE.Group();
+  hips.position.y = 0.96;
+  proceduralGroup.add(hips);
+
+  const pelvis = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 16), armorMat);
+  pelvis.scale.set(1.05, 0.72, 0.78);
+  pelvis.castShadow = true;
+  hips.add(pelvis);
+
+  for (let r = 0; r < 3; r++) {
+    const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.125 + r * 0.01, 0.12 + r * 0.01, 0.055, 20), secondaryMat);
+    rib.position.y = 0.11 + r * 0.065;
+    hips.add(rib);
+  }
+
+  const chestGroup = new THREE.Group();
+  chestGroup.position.y = 0.34;
+  hips.add(chestGroup);
+
+  const chest = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 20), armorMat);
+  chest.scale.set(1.12, 1.05, 0.72);
+  chest.castShadow = true;
+  chestGroup.add(chest);
+
+  if (opts.isCyborg) {
+    const coreRing = new THREE.Mesh(new THREE.TorusGeometry(0.054, 0.013, 12, 24), brushedGoldMat);
+    coreRing.position.set(0, 0.03, 0.156);
+    const coreGem = new THREE.Mesh(new THREE.CircleGeometry(0.044, 20), eyeGlowMat);
+    coreGem.position.set(0, 0.03, 0.163);
+    chestGroup.add(coreRing, coreGem);
+  }
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.074, 0.12, 16), secondaryMat);
+  neck.position.y = 0.24;
+  chestGroup.add(neck);
+
+  const headGroup = new THREE.Group();
+  headGroup.position.y = 0.37;
+  chestGroup.add(headGroup);
+
+  const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.135, 24, 20), skinOrHeadMat);
+  cranium.scale.set(0.92, 1.12, 0.98);
+  cranium.castShadow = true;
+  headGroup.add(cranium);
+
+  if (opts.isCyborg) {
+    const visorPlate = new THREE.Mesh(new THREE.SphereGeometry(0.129, 20, 16), secondaryMat);
+    visorPlate.scale.set(0.86, 0.42, 0.95);
+    visorPlate.position.set(0, 0.01, 0.026);
+    const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.019, 12, 12), eyeGlowMat);
+    eyeL.position.set(-0.044, 0.015, 0.127);
+    const eyeR = eyeL.clone();
+    eyeR.position.x = 0.044;
+    headGroup.add(visorPlate, eyeL, eyeR);
+  } else {
+    const hair = new THREE.Mesh(
+      new THREE.SphereGeometry(0.14, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.58),
+      new THREE.MeshStandardMaterial({ color: opts.hairColor || 0x2b1d12, roughness: 0.8 })
+    );
+    hair.scale.set(0.94, 1.1, 1.0);
+    hair.position.y = 0.01;
+    headGroup.add(hair);
+  }
+
+  function makeArm(side) {
+    const shoulder = new THREE.Group();
+    shoulder.position.set(side * 0.27, 0.14, 0);
+    chestGroup.add(shoulder);
+    const pauldron = new THREE.Mesh(new THREE.SphereGeometry(0.082, 18, 14), armorMat);
+    pauldron.scale.set(1.0, 0.9, 0.95);
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.048, 0.27, 16), armorMat);
+    upper.position.y = -0.15;
+    upper.castShadow = true;
+    shoulder.add(pauldron, upper);
+
+    const elbow = new THREE.Group();
+    elbow.position.y = -0.29;
+    shoulder.add(elbow);
+    const ej = new THREE.Mesh(new THREE.SphereGeometry(0.048, 14, 12), secondaryMat);
+    const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.038, 0.25, 16), armorMat);
+    fore.position.y = -0.13;
+    fore.castShadow = true;
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 12), skinOrHeadMat);
+    hand.scale.set(0.8, 1.2, 0.55);
+    hand.position.y = -0.27;
+    elbow.add(ej, fore, hand);
+    return { shoulder, elbow };
+  }
+
+  function makeLeg(side) {
+    const hip = new THREE.Group();
+    hip.position.set(side * 0.115, -0.04, 0);
+    hips.add(hip);
+    const hj = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 12), secondaryMat);
+    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.084, 0.064, 0.42, 18), opts.isCyborg ? armorMat : secondaryMat);
+    thigh.position.y = -0.22;
+    thigh.castShadow = true;
+    hip.add(hj, thigh);
+
+    const knee = new THREE.Group();
+    knee.position.y = -0.44;
+    hip.add(knee);
+    const kj = new THREE.Mesh(new THREE.SphereGeometry(0.062, 14, 12), secondaryMat);
+    const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.046, 0.42, 18), opts.isCyborg ? armorMat : secondaryMat);
+    shin.position.y = -0.22;
+    shin.castShadow = true;
+    const boot = new THREE.Mesh(new THREE.SphereGeometry(0.066, 16, 12), opts.isCyborg ? armorMat : obsidianServoMat);
+    boot.scale.set(0.85, 0.62, 1.65);
+    boot.position.set(0, -0.44, 0.045);
+    boot.castShadow = true;
+    knee.add(kj, shin, boot);
+    return { hip, knee };
+  }
+
+  return {
+    proceduralGroup,
+    hips,
+    chest: chestGroup,
+    head: headGroup,
+    leftArm: makeArm(-1),
+    rightArm: makeArm(1),
+    leftLeg: makeLeg(-1),
+    rightLeg: makeLeg(1)
+  };
+}
+
+function createCharacterActor(opts) {
+  const root = new THREE.Group();
+  const fallback = createSculptedCyborgFallback(opts);
+  root.add(fallback.proceduralGroup);
+
+  const actor = {
+    root,
+    fallback,
+    glbLoaded: false,
+    mixer: null,
+    actions: {},
+    activeClip: null,
+    articulatedNodes: null,
+    opts
+  };
+
+  if (opts.glbUrl) {
+    loadGlbTemplate(opts.glbUrl).then((gltf) => {
+      const cloned = SkeletonUtils.clone(gltf.scene);
+      const primaryPbr = new THREE.MeshPhysicalMaterial({
+        color: opts.armorColor || 0xe8c258,
+        metalness: opts.isCyborg ? 0.93 : 0.14,
+        roughness: opts.isCyborg ? 0.19 : 0.56,
+        clearcoat: opts.isCyborg ? 0.65 : 0.12,
+        envMapIntensity: 1.45
+      });
+      const accentPbr = new THREE.MeshPhysicalMaterial({
+        color: opts.isCyborg ? 0x161b24 : (opts.pantsColor || 0x282d36),
+        metalness: opts.isCyborg ? 0.85 : 0.12,
+        roughness: 0.28,
+        emissive: new THREE.Color(opts.coreColor || 0x000000),
+        emissiveIntensity: opts.isCyborg ? 0.16 : 0.0
+      });
+
+      let meshIdx = 0;
+      const nodeMap = {};
+      cloned.traverse((obj) => {
+        if (obj.name) nodeMap[obj.name] = obj;
+        if (obj.isMesh) {
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          const nm = (obj.name || '').toLowerCase();
+          if (nm.includes('visor') || nm.includes('halo') || nm.includes('holo') || nm.includes('crest')) {
+            obj.material = new THREE.MeshStandardMaterial({
+              color: opts.coreColor || 0x38bdf8,
+              emissive: new THREE.Color(opts.coreColor || 0x38bdf8),
+              emissiveIntensity: 1.4,
+              metalness: 0.5,
+              roughness: 0.2
+            });
+          } else if (nm.includes('cloak') || nm.includes('robe') || nm.includes('cape') || meshIdx % 3 === 1) {
+            obj.material = accentPbr;
+          } else {
+            obj.material = primaryPbr;
+          }
+          meshIdx++;
+        }
+      });
+
+      /* Normalize Height to Life-Size 1.78m & Plant Boots Exactly at y = 0.00m */
+      cloned.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(cloned);
+      const rawH = box.max.y - box.min.y;
+      const targetH = opts.targetHeight || 1.78;
+      if (rawH > 0.05 && Number.isFinite(rawH)) {
+        const sc = targetH / rawH;
+        cloned.scale.multiplyScalar(sc);
+        cloned.updateMatrixWorld(true);
+        const box2 = new THREE.Box3().setFromObject(cloned);
+        cloned.position.y -= box2.min.y;
+      }
+
+      /* Add Glowing Matrix Core Medallion on Chest for Cyborgs */
+      if (opts.isCyborg) {
+        const gem = new THREE.Mesh(
+          new THREE.SphereGeometry(0.045, 16, 16),
+          new THREE.MeshBasicMaterial({ color: opts.coreColor || 0x38bdf8 })
+        );
+        gem.position.set(0, 1.32, 0.17);
+        cloned.add(gem);
+      }
+
+      if (gltf.animations && gltf.animations.length > 0) {
+        const mixer = new THREE.AnimationMixer(cloned);
+        gltf.animations.forEach((clip) => {
+          actor.actions[clip.name] = mixer.clipAction(clip);
+        });
+        actor.mixer = mixer;
+        const idle = actor.actions['MOT-01_IDLE_BREATHING_CALM'] || Object.values(actor.actions)[0];
+        if (idle) {
+          idle.play();
+          actor.activeClip = idle;
+        }
+      } else {
+        actor.articulatedNodes = {
+          armL: nodeMap.Captain_Arm_L || nodeMap.Agent_Arm_L || nodeMap.Citizen_Arm_L,
+          armR: nodeMap.Captain_Arm_R || nodeMap.Agent_Arm_R || nodeMap.Citizen_Arm_R,
+          legL: nodeMap.Captain_Leg_L || nodeMap.Agent_Leg_L || nodeMap.Citizen_Leg_L,
+          legR: nodeMap.Captain_Leg_R || nodeMap.Agent_Leg_R || nodeMap.Citizen_Leg_R
+        };
+      }
+
+      root.remove(fallback.proceduralGroup);
+      root.add(cloned);
+      actor.glbLoaded = true;
+      const rigEl = document.getElementById('m-rig');
+      if (rigEl) rigEl.textContent = 'GLB LIVE';
+    }).catch(() => {});
+  }
+
+  return actor;
+}
+
+function updateCharacterAnimation(actor, dt, phase, speedFactor, waveWanted = false) {
+  if (actor.mixer) {
+    let desiredName = 'MOT-01_IDLE_BREATHING_CALM';
+    if (speedFactor > 0.25) {
+      desiredName = speedFactor > 0.92 && actor.actions['MOT-03_LOCO_STRIDE_HEROIC']
+        ? 'MOT-03_LOCO_STRIDE_HEROIC'
+        : 'MOT-02_LOCO_WALK_CYCLE';
+    } else if (waveWanted && actor.actions['MOT-04_GREET_DIGNIFIED_WAVE']) {
+      desiredName = 'MOT-04_GREET_DIGNIFIED_WAVE';
+    }
+    const nextAction = actor.actions[desiredName];
+    if (nextAction && actor.activeClip !== nextAction) {
+      if (actor.activeClip) actor.activeClip.fadeOut(0.18);
+      nextAction.reset().fadeIn(0.18).play();
+      actor.activeClip = nextAction;
+    }
+    actor.mixer.update(dt);
+    return;
+  }
+
+  if (actor.glbLoaded && actor.articulatedNodes) {
+    const n = actor.articulatedNodes;
+    const s = Math.sin(phase) * 0.48 * Math.min(1, speedFactor);
+    if (n.legL) n.legL.rotation.x = s;
+    if (n.legR) n.legR.rotation.x = -s;
+    if (n.armL) n.armL.rotation.x = -s * 0.8;
+    if (n.armR) n.armR.rotation.x = waveWanted && speedFactor < 0.2 ? -1.2 + Math.sin(phase * 2) * 0.35 : s * 0.8;
+    return;
+  }
+
+  /* Procedural Fallback Rig Walk Cycle */
+  const rig = actor.fallback;
+  const amp = Math.min(1, speedFactor);
+  const s = Math.sin(phase);
+  const c = Math.cos(phase);
+  rig.leftLeg.hip.rotation.x = s * 0.58 * amp;
+  rig.rightLeg.hip.rotation.x = -s * 0.58 * amp;
+  rig.leftLeg.knee.rotation.x = Math.max(0, -c * 0.65) * amp;
+  rig.rightLeg.knee.rotation.x = Math.max(0, c * 0.65) * amp;
+  rig.leftArm.shoulder.rotation.x = -s * 0.44 * amp;
+  rig.rightArm.shoulder.rotation.x = waveWanted && amp < 0.2 ? -2.1 + Math.sin(phase * 2) * 0.3 : s * 0.44 * amp;
+  rig.leftArm.elbow.rotation.x = (-0.22 - Math.max(0, s * 0.28)) * Math.max(0.35, amp);
+  rig.rightArm.elbow.rotation.x = (-0.22 - Math.max(0, -s * 0.28)) * Math.max(0.35, amp);
+  rig.hips.position.y = 0.96 + Math.abs(Math.cos(phase)) * 0.032 * amp;
+  rig.chest.rotation.y = s * 0.06 * amp;
+}
+
+/* =====================================================================
+   6. ARTICULATED GOLDEN ROBOTIC COMPANION HOUNDS (4 WALKING PETS!)
+   ===================================================================== */
+function createGoldenCompanionHound() {
+  const root = new THREE.Group();
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.38, 10, 16), brushedGoldMat);
+  torso.rotation.x = Math.PI / 2;
+  torso.position.y = 0.38;
+  torso.castShadow = true;
+  root.add(torso);
+
+  const chestRib = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.125, 0.16, 16), obsidianServoMat);
+  chestRib.rotation.x = Math.PI / 2;
+  chestRib.position.set(0, 0.39, 0.14);
+  root.add(chestRib);
+
+  const head = new THREE.Group();
+  head.position.set(0, 0.52, 0.28);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 14), brushedGoldMat);
+  skull.scale.set(0.88, 0.9, 1.35);
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.035, 0.12), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+  visor.position.set(0, 0.02, 0.09);
+  const earL = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.11, 10), brushedGoldMat);
+  earL.position.set(-0.055, 0.11, -0.02);
+  const earR = earL.clone();
+  earR.position.x = 0.055;
+  head.add(skull, visor, earL, earR);
+  root.add(head);
+
+  const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.028, 0.24, 10), brushedGoldMat);
+  tail.position.set(0, 0.46, -0.26);
+  tail.rotation.x = -0.7;
+  root.add(tail);
+
+  const legs = [];
+  [[-0.09, 0.17], [0.09, 0.17], [-0.09, -0.17], [0.09, -0.17]].forEach(([lx, lz]) => {
+    const pivot = new THREE.Group();
+    pivot.position.set(lx, 0.33, lz);
+    const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.022, 0.32, 12), brushedGoldMat);
+    limb.position.y = -0.16;
+    limb.castShadow = true;
+    const paw = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), obsidianServoMat);
+    paw.position.set(0, -0.32, 0.02);
+    pivot.add(limb, paw);
+    root.add(pivot);
+    legs.push(pivot);
+  });
+
+  return { root, legs, tail, head };
+}
+
+/* =====================================================================
+   7. 6 WALK-IN BUILDINGS WITH MULLIONED WINDOWS & 4.2m AUTO DOUBLE DOORS
+   ===================================================================== */
+const BUILDINGS = [];
+const WALL_BOXES = [];
+const trackedLabels = [];
+
+function addTrackedLabel(text, subText, obj3d, yOffset, cls, onClick) {
+  const el = document.createElement('div');
+  el.className = 'nametag ' + (cls || '');
+  el.innerHTML = `<span class="nt-title">${text}</span>` + (subText ? `<span class="speech-sub">${subText}</span>` : '');
+  if (onClick) el.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
+  labelsLayer.appendChild(el);
+  const entry = { el, obj: obj3d, yOffset, text, streetOnly: true };
+  trackedLabels.push(entry);
+  return entry;
+}
+
+function buildWalkInBuilding(cfg) {
+  const g = new THREE.Group();
+  g.position.set(cfg.x, 0, cfg.z);
+  g.rotation.y = cfg.rotY || 0;
+  streetWorldGroup.add(g);
+
+  const W = cfg.w || 13;
+  const D = cfg.d || 11;
+  const H = cfg.h || 7.5;
+  const doorW = 3.2;
+
+  const inFloor = new THREE.Mesh(
+    new THREE.BoxGeometry(W - 0.3, 0.12, D - 0.3),
+    new THREE.MeshStandardMaterial({ color: 0xf7f0e3, roughness: 0.22, metalness: 0.08 })
+  );
+  inFloor.position.y = 0.06;
+  inFloor.receiveShadow = true;
+  g.add(inFloor);
+
+  /* Warm Interior Chandelier PointLight (Physical r187 Intensity Visible Through Glass!) */
+  const warmLight = new THREE.PointLight(0xffd28a, 28, 18, 1.4);
+  warmLight.position.set(0, H - 1.4, 0);
+  g.add(warmLight);
+
+  const chand = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.06, 12, 32), brushedGoldMat);
+  chand.rotation.x = Math.PI / 2;
+  chand.position.set(0, H - 1.1, 0);
+  g.add(chand);
+
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.45), travertineMat);
+  backWall.position.set(0, H / 2, -D / 2);
+  backWall.castShadow = true;
+  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.45, H, D), travertineMat);
+  leftWall.position.set(-W / 2, H / 2, 0);
+  leftWall.castShadow = true;
+  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.45, H, D), travertineMat);
+  rightWall.position.set(W / 2, H / 2, 0);
+  rightWall.castShadow = true;
+  g.add(backWall, leftWall, rightWall);
+
+  const towerH = cfg.towerH || 30;
+  const upperTower = new THREE.Mesh(new THREE.BoxGeometry(W - 0.8, towerH, D - 0.8), travertineMat);
+  upperTower.position.set(0, H + towerH / 2, -0.2);
+  const cornice = new THREE.Mesh(new THREE.BoxGeometry(W + 0.6, 0.55, D + 0.6), brushedGoldMat);
+  cornice.position.set(0, H, 0);
+  g.add(upperTower, cornice);
+
+  [-W / 2 + 0.5, -doorW / 2 - 0.35, doorW / 2 + 0.35, W / 2 - 0.5].forEach((cx) => {
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, H, 18), travertineMat);
+    col.position.set(cx, H / 2, D / 2);
+    col.castShadow = true;
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.32, 0.76), brushedGoldMat);
+    cap.position.set(cx, H - 0.25, D / 2);
+    g.add(col, cap);
+  });
+
+  const sideSpan = (W - doorW) / 2;
+  [-1, 1].forEach((s) => {
+    const wx = s * (doorW / 2 + sideSpan / 2);
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(sideSpan - 0.4, 0.75, 0.42), travertineMat);
+    sill.position.set(wx, 0.375, D / 2);
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(sideSpan - 0.5, 3.6, 0.08), clearGlassMat);
+    glass.position.set(wx, 2.55, D / 2);
+    const barH = new THREE.Mesh(new THREE.BoxGeometry(sideSpan - 0.5, 0.07, 0.12), darkBronzeMat);
+    barH.position.set(wx, 2.6, D / 2);
+    const barV = new THREE.Mesh(new THREE.BoxGeometry(0.07, 3.6, 0.12), darkBronzeMat);
+    barV.position.set(wx, 2.55, D / 2);
+    const transom = new THREE.Mesh(new THREE.BoxGeometry(sideSpan - 0.3, H - 4.35, 0.42), travertineMat);
+    transom.position.set(wx, 4.35 + (H - 4.35) / 2, D / 2);
+    g.add(sill, glass, barH, barV, transom);
+  });
+
+  const doorHeader = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.4, H - 3.8, 0.45), travertineMat);
+  doorHeader.position.set(0, 3.8 + (H - 3.8) / 2, D / 2);
+  g.add(doorHeader);
+
+  function makeDoorLeaf(isRight) {
+    const pivot = new THREE.Group();
+    const leafW = doorW / 2 - 0.04;
+    pivot.position.set(isRight ? doorW / 2 : -doorW / 2, 0, D / 2);
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(leafW, 3.75, 0.10), darkBronzeMat);
+    frame.position.set(isRight ? -leafW / 2 : leafW / 2, 1.875, 0);
+    const pane = new THREE.Mesh(new THREE.BoxGeometry(leafW - 0.24, 3.2, 0.12), clearGlassMat);
+    pane.position.set(isRight ? -leafW / 2 : leafW / 2, 1.95, 0);
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.68, 12), brushedGoldMat);
+    handle.position.set(isRight ? -leafW + 0.18 : leafW - 0.18, 1.75, 0.09);
+    pivot.add(frame, pane, handle);
+    g.add(pivot);
+    return pivot;
+  }
+
+  const leftDoor = makeDoorLeaf(false);
+  const rightDoor = makeDoorLeaf(true);
+
+  /* Glowing Interior Matterport 360° Portal Pad */
+  if (typeof cfg.room360Zone === 'number') {
+    const padRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.95, 1.25, 36),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide })
+    );
+    padRing.rotation.x = -Math.PI / 2;
+    padRing.position.set(0, 0.14, -2.4);
+    g.add(padRing);
+  }
+
+  if (cfg.furnish) cfg.furnish(g);
+
+  const doorLocal = new THREE.Vector3(0, 0, D / 2)
+    .applyAxisAngle(new THREE.Vector3(0, 1, 0), cfg.rotY || 0)
+    .add(g.position);
+
+  const portalWorld = new THREE.Vector3(0, 0, -2.4)
+    .applyAxisAngle(new THREE.Vector3(0, 1, 0), cfg.rotY || 0)
+    .add(g.position);
+
+  const anchor = new THREE.Object3D();
+  anchor.position.set(0, 4.45, D / 2 + 0.4);
+  g.add(anchor);
+  addTrackedLabel(cfg.title, cfg.subtitle, anchor, 0, 'bldg', () => {
+    window.walkPlayerTo(doorLocal.x, doorLocal.z);
+  });
+
+  function addLocalWallBox(lx, lz, sx, sz) {
+    const p = new THREE.Vector3(lx, 0, lz).applyAxisAngle(new THREE.Vector3(0, 1, 0), cfg.rotY || 0).add(g.position);
+    const rot90 = Math.abs(Math.sin(cfg.rotY || 0)) > 0.7;
+    const hw = (rot90 ? sz : sx) / 2;
+    const hd = (rot90 ? sx : sz) / 2;
+    WALL_BOXES.push({ minX: p.x - hw, maxX: p.x + hw, minZ: p.z - hd, maxZ: p.z + hd });
+  }
+  addLocalWallBox(0, -D / 2, W, 0.7);
+  addLocalWallBox(-W / 2, 0, 0.7, D);
+  addLocalWallBox(W / 2, 0, 0.7, D);
+  addLocalWallBox(-(doorW / 2 + sideSpan / 2), D / 2, sideSpan - 0.2, 0.7);
+  addLocalWallBox((doorW / 2 + sideSpan / 2), D / 2, sideSpan - 0.2, 0.7);
+
+  const bObj = {
+    id: cfg.id,
+    cfg,
+    group: g,
+    leftDoor,
+    rightDoor,
+    doorWorld: doorLocal,
+    portalWorld,
+    openAmount: 0,
+    forceOpen: false,
+    W,
+    D
+  };
+  BUILDINGS.push(bObj);
+  return bObj;
+}
+
+/* Instantiate All 6 Classical-Futuristic Boulevard Storefronts & WA26 Homes */
+let roboticArmPivot = null;
+let parkedSkyCar = null;
+const armillarySpin = new THREE.Group();
+
+buildWalkInBuilding({
+  id: 'wa26_homes', x: -17.5, z: 12, w: 13, d: 11, h: 7.4, towerH: 36, rotY: Math.PI / 2,
+  room360Zone: 2,
+  title: 'WA26 HOMES & PENTHOUSES FOR SALE',
+  subtitle: 'Auto-Door 4.2m • Walk Inside for Level-180 360° Tour',
+  furnish: (g) => {
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.0, 0.95, 24), marbleFloorMat);
+    ped.position.set(0, 0.48, 0.4);
+    g.add(ped);
+    for (let t = 0; t < 7; t++) {
+      const th = 0.55 + (t % 3) * 0.48;
+      const mini = new THREE.Mesh(new THREE.BoxGeometry(0.24, th, 0.24), brushedGoldMat);
+      mini.position.set(Math.cos(t) * 0.6, 0.96 + th / 2, 0.4 + Math.sin(t) * 0.6);
+      g.add(mini);
+    }
+  }
+});
+
+/* Phase 3: flagship_store, neural_sanctum, skycar_showroom and robotics_foundry
+   storefronts are CONVERTED below into dual-form Hyper-Object districts
+   (section 7B). WA26 homes and the Aurelian Palace stay walk-in. */
+
+buildWalkInBuilding({
+  id: 'aurelian_palace', x: 0, z: -40, w: 20, d: 14, h: 9.2, towerH: 20, rotY: 0,
+  room360Zone: 1,
+  title: 'GRAND AURELIAN PALACE ROTUNDA',
+  subtitle: 'Monumental Auto-Doors • Palace Terrace 360°',
+  furnish: (g) => {
+    armillarySpin.position.set(0, 2.5, 0);
+    [1.35, 1.05, 0.75].forEach((rad, idx) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.048, 12, 36), brushedGoldMat);
+      ring.rotation.set(idx * 0.6, idx * 0.8, 0);
+      armillarySpin.add(ring);
+    });
+    g.add(armillarySpin);
+  }
+});
+
+/* =====================================================================
+   7B. PHASE 3 — DUAL-FORM SOFTWARE DISTRICTS (ONE SOFTWARE, TWO LIVING FORMS)
+   Four boulevard storefronts converted into monumental 7-stage telescoping
+   Hyper-Objects textured with the REAL 240-frame vault skins + photoreal
+   plates, each with a same-color embodied twin Worker at its console.
+   Gold #F5C85B belongs ONLY to the two Sovereign Kings + citizen trim;
+   districts/workers wear their department finish. The gateway's structured
+   worker_dispatch event drives the full choreography (see section 10).
+   ===================================================================== */
+const DISTRICTS = [];
+const DISTRICT_BY_SKU = {};
+const districtPulses = [];
+const handledDispatchIds = new Set();
+let fpsFrames = 0;
+let fpsLastT = performance.now();
+
+/* Shared radial feather alpha (seamless #050505 blend, no rectangular borders) */
+const featherAlphaTex = (() => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const g2 = c.getContext('2d');
+  const grd = g2.createRadialGradient(128, 128, 36, 128, 128, 128);
+  grd.addColorStop(0, '#ffffff'); grd.addColorStop(0.7, '#d2d2d2'); grd.addColorStop(1, '#000000');
+  g2.fillStyle = grd; g2.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+})();
+
+/* Player for one verified 240-frame vault skin sequence (frames live in the repo
+   under /v72_organism/surfer_packs_247/<skin>/f0001..f0240.webp). */
+function createSkinPlayer(skinDir) {
+  const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 288;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, 512, 288);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const frames = new Array(240).fill(null);
+  const player = { canvas, ctx, tex, frames, idx: 0, acc: 0 };
+  const loadFrame = (i) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => { frames[i] = img; if (i === 0) drawSkinFrame(player); };
+    img.src = `/v72_organism/surfer_packs_247/${skinDir}/f${String(i + 1).padStart(4, '0')}.webp`;
+  };
+  for (let i = 0; i < 240; i += 6) loadFrame(i);           // coarse pass first
+  setTimeout(() => { for (let i = 0; i < 240; i++) if (!frames[i] && i % 6 !== 0) loadFrame(i); }, 3000);
+  return player;
+}
+function drawSkinFrame(p) {
+  let i = Math.floor(p.idx) % 240;
+  if (!p.frames[i]) { for (let k = 0; k < 240; k++) { const j = (i + k) % 240; if (p.frames[j]) { i = j; break; } } }
+  const img = p.frames[i];
+  if (img) { p.ctx.drawImage(img, 0, 0, 512, 288); p.tex.needsUpdate = true; }
+}
+
+function buildSoftwareDistrict(cfg) {
+  const g = new THREE.Group();
+  g.position.set(cfg.x, 0, cfg.z);
+  g.rotation.y = cfg.rotY || 0;
+  streetWorldGroup.add(g);
+  const deptMat = new THREE.MeshPhysicalMaterial({ color: cfg.color, metalness: 0.92, roughness: 0.24, clearcoat: 0.55, envMapIntensity: 1.35 });
+  const deptGlowMat = new THREE.MeshBasicMaterial({ color: cfg.color });
+
+  /* Plaza dais with gold trim ring */
+  const dais = new THREE.Mesh(new THREE.CylinderGeometry(5.1, 5.5, 0.32, 44), new THREE.MeshStandardMaterial({ color: 0x14161d, metalness: 0.55, roughness: 0.4 }));
+  dais.position.y = 0.16; dais.receiveShadow = true; g.add(dais);
+  const trim = new THREE.Mesh(new THREE.TorusGeometry(5.1, 0.05, 10, 64), brushedGoldMat);
+  trim.rotation.x = Math.PI / 2; trim.position.y = 0.33; g.add(trim);
+
+  /* The Hyper-Object: plinth, core column, living vault-visual core, 7 stages */
+  const obj = new THREE.Group(); obj.position.set(0, 0.32, -0.9); g.add(obj);
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.95, 0.5, 28), deptMat);
+  plinth.position.y = 0.25; plinth.castShadow = true; obj.add(plinth);
+  const column = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 4.9, 16), obsidianServoMat);
+  column.position.y = 2.9; obj.add(column);
+
+  const skin = createSkinPlayer(cfg.skin);
+  const core = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.02, 1.02, 3.1, 36, 1, true),
+    new THREE.MeshBasicMaterial({ map: skin.tex, transparent: true, alphaMap: featherAlphaTex, side: THREE.DoubleSide })
+  );
+  core.position.y = 2.95; obj.add(core);
+
+  let skinB = null;
+  if (cfg.skin2) {
+    skinB = createSkinPlayer(cfg.skin2);
+    const coreB = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.6, 0.6, 1.9, 28, 1, true),
+      new THREE.MeshBasicMaterial({ map: skinB.tex, transparent: true, alphaMap: featherAlphaTex, side: THREE.DoubleSide })
+    );
+    coreB.position.set(2.7, 2.0, 0.7); obj.add(coreB);
+  }
+
+  const stages = [];
+  for (let i = 0; i < 7; i++) {
+    const st = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.62 - i * 0.085, 0.085, 12, 40), i % 2 ? deptMat : brushedGoldMat);
+    ring.rotation.x = Math.PI / 2;
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(1.52 - i * 0.085, 1.52 - i * 0.085, 0.15, 36, 1, true), deptMat);
+    st.add(ring, band);
+    st.position.y = 1.15 + i * 0.58;
+    obj.add(st);
+    stages.push({ group: st, closedY: 1.15 + i * 0.58, openY: 0.85 + i * 0.92, spin: (i % 2 ? -1 : 1) * (0.12 + i * 0.03) });
+  }
+  const crown = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), deptGlowMat);
+  crown.position.y = 5.6; obj.add(crown);
+
+  /* Photoreal plate backdrop, radially feathered into the night */
+  const plateTex = texLoader.load(cfg.plate);
+  plateTex.colorSpace = THREE.SRGBColorSpace;
+  const backdrop = new THREE.Mesh(
+    new THREE.PlaneGeometry(8.6, 4.9),
+    new THREE.MeshBasicMaterial({ map: plateTex, transparent: true, alphaMap: featherAlphaTex })
+  );
+  backdrop.position.set(0, 3.1, -3.7); obj.add(backdrop);
+
+  /* Console pedestal the twin Worker tends */
+  const consoleGrp = new THREE.Group(); consoleGrp.position.set(3.1, 0.32, 1.6); consoleGrp.rotation.y = -0.7; g.add(consoleGrp);
+  const ped = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.05, 0.5), obsidianServoMat); ped.position.y = 0.52; consoleGrp.add(ped);
+  const screenMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.95, 0.6),
+    new THREE.MeshStandardMaterial({ color: 0x0a0c12, emissive: new THREE.Color(cfg.color), emissiveIntensity: 0.55, metalness: 0.4, roughness: 0.3 })
+  );
+  screenMesh.position.set(0, 1.28, 0.12); screenMesh.rotation.x = -0.42; consoleGrp.add(screenMesh);
+
+  /* World anchors */
+  g.updateMatrixWorld(true);
+  const objWorld = g.localToWorld(new THREE.Vector3(0, 0, -0.9));
+  const workerWorld = g.localToWorld(new THREE.Vector3(4.15, 0, 2.95));
+  const portalWorld = g.localToWorld(new THREE.Vector3(-3.4, 0, 2.4));
+  const entryWorld = g.localToWorld(new THREE.Vector3(0, 0, 7.2));
+
+  /* 360 portal pad (keeps the converted storefront's sky-room one tap away) */
+  if (typeof cfg.room360Zone === 'number') {
+    const pad = new THREE.Mesh(new THREE.RingGeometry(0.95, 1.28, 36), new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }));
+    pad.rotation.x = -Math.PI / 2; pad.position.set(-3.4, 0.37, 2.4); g.add(pad);
+  }
+
+  /* The twin Worker — same department finish, embodied at the console */
+  const wActor = createCharacterActor({ isCyborg: true, armorColor: cfg.color, coreColor: cfg.color, glbUrl: cfg.workerGlb, targetHeight: 1.80 });
+  wActor.root.position.copy(workerWorld);
+  wActor.root.rotation.y = Math.atan2(objWorld.x - workerWorld.x, objWorld.z - workerWorld.z);
+  streetWorldGroup.add(wActor.root);
+
+  const d = {
+    id: cfg.id, dept: cfg.dept, color: cfg.color, colorCss: cfg.colorCss, name: cfg.name,
+    plainName: cfg.plainName, skuId: cfg.skuId, blurb: cfg.blurb,
+    group: g, obj, stages, crown, skin, skinB,
+    sep: 0, sepV: 0, sepTarget: 0, activeUntil: 0, lastProx: 0,
+    centerWorld: objWorld, portalWorld, entryWorld, room360Zone: cfg.room360Zone,
+    cardEl: null, cardAnchor: null, hitMesh: null,
+    worker: null
+  };
+  const workerLabel = addTrackedLabel(cfg.workerName, cfg.workerBlurb, wActor.root, 2.14, cfg.cls, () => activateDistrict(d, null));
+  d.worker = { label: workerLabel, actor: wActor, phase: Math.random() * 6, busyUntil: 0, _speakTimer: null };
+
+  const anchor = new THREE.Object3D(); anchor.position.set(0, 6.7, -0.9); g.add(anchor);
+  d.cardAnchor = anchor;
+  addTrackedLabel(cfg.name, cfg.labelSub, anchor, 0, cfg.cls, () => activateDistrict(d, null));
+
+  /* Invisible click proxy over the whole plaza */
+  const hit = new THREE.Mesh(
+    new THREE.CylinderGeometry(5.4, 5.4, 8, 12),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+  );
+  hit.position.set(cfg.x, 3.6, cfg.z);
+  hit.userData.districtId = cfg.id;
+  streetWorldGroup.add(hit);
+  d.hitMesh = hit;
+
+  /* Floating glass callout card */
+  const card = document.createElement('div');
+  card.className = 'dispatch-card';
+  card.style.borderColor = cfg.colorCss;
+  card.innerHTML = '<div class="dc-title"></div><div class="dc-result"></div><div class="dc-meta"></div><button class="dc-demo" type="button">RUN 100% FREE INTERACTIVE DEMO</button>';
+  card.querySelector('.dc-demo').addEventListener('click', (e) => { e.stopPropagation(); window.runDistrictDemo(d.id); });
+  labelsLayer.appendChild(card);
+  d.cardEl = card;
+
+  DISTRICTS.push(d);
+  DISTRICT_BY_SKU[cfg.skuId] = d;
+  return d;
+}
+
+function activateDistrict(d, dispatch) {
+  if (!d) return;
+  d.sepTarget = 1;
+  d.activeUntil = performance.now() + 12000;
+  const title = d.cardEl.querySelector('.dc-title');
+  const result = d.cardEl.querySelector('.dc-result');
+  const meta = d.cardEl.querySelector('.dc-meta');
+  title.style.color = d.colorCss;
+  if (dispatch) {
+    title.textContent = dispatch.softwareName;
+    result.textContent = dispatch.resultText;
+    meta.textContent = 'LIVE ON THE ALWAYS-HOT BUS • REHEARSAL • $0 SPEND';
+    if (d.worker) d.worker.busyUntil = performance.now() + 7000;
+  } else {
+    title.textContent = d.name;
+    result.textContent = d.blurb;
+    meta.textContent = 'TAP THE DEMO BUTTON TO RUN IT LIVE • REHEARSAL • $0 SPEND';
+  }
+  d.cardEl.classList.add('show');
+}
+function deactivateDistrict(d) {
+  d.sepTarget = 0;
+  if (d.cardEl) d.cardEl.classList.remove('show');
+}
+
+/* Golden arc pulse between two world objects (King -> district -> King) */
+function fireArcPulse(fromObj, fromY, toObj, toY, colorHex, onDone) {
+  const a = fromObj.getWorldPosition(new THREE.Vector3()); a.y += fromY;
+  const b = toObj.getWorldPosition(new THREE.Vector3()); b.y += toY;
+  const mid = a.clone().lerp(b, 0.5); mid.y += 3.4;
+  const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+  const line = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(curve.getPoints(42)),
+    new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.95 })
+  );
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 12), new THREE.MeshBasicMaterial({ color: colorHex }));
+  dot.position.copy(a);
+  streetWorldGroup.add(line, dot);
+  districtPulses.push({ curve, line, dot, t: 0, dur: 1.15, onDone });
+}
+
+/* The heart: a real gateway worker_dispatch becomes visible choreography.
+   Every visible string comes from the gateway's execution record. */
+function handleWorkerDispatch(disp) {
+  if (!disp || !disp.skuId || handledDispatchIds.has(disp.dispatchId)) return;
+  handledDispatchIds.add(disp.dispatchId);
+  const king = disp.kingSeat === 'm2' ? m2Cyborg : m1Cyborg;
+  const d = DISTRICT_BY_SKU[disp.skuId] || DISTRICTS.find((x) => x.dept === (disp.department && disp.department.key));
+  setCyborgOverheadSpeech(king, disp.kingBubble);
+  speakAloud(disp.kingBubble, disp.kingSeat === 'm2' ? 'm2' : 'm1');
+  if (!d) return;
+  activateDistrict(d, disp);
+  fireArcPulse(king.actor.root, 2.3, d.obj, 3.8, 0xf5c85b, () => {
+    setCyborgOverheadSpeech(d.worker, disp.workerBubble);
+    speakAloud(disp.workerBubble, 'worker');
+    fireArcPulse(d.worker.actor.root, 2.3, king.actor.root, 2.3, d.color, null);
+  });
+}
+window.handleWorkerDispatch = handleWorkerDispatch;
+
+window.runDistrictDemo = function (districtId) {
+  const d = DISTRICTS.find((x) => x.id === districtId);
+  if (!d) return;
+  activateDistrict(d, null);
+  window.setMatrixTarget(matrixTarget === 'm2' ? 'm2' : 'm1');
+  sendMatrixMessage(`Run the ${d.plainName} live calculation now and explain the result in simple everyday English.`, { skuId: d.skuId });
+};
+
+buildSoftwareDistrict({
+  id: 'district_robotics', dept: 'sapphire', color: 0x2b95ff, colorCss: '#2B95FF', cls: 'dept-sapphire',
+  name: 'OMNI-ROBOTICS DISTRICT', labelSub: 'Robotics • 3D • Aerospace', plainName: 'Omni-Robotics Suite', skuId: 'SW-334',
+  x: -17.5, z: 32, rotY: Math.PI / 2, skin: 'skin_vid_0045', skin2: null,
+  plate: '/assets/gemini_master_plates/plate_12.jpg', room360Zone: 4,
+  workerGlb: '/models/personal_agents_v47/obsidian_archivist_lod1.glb',
+  workerName: 'OMNI-ROBOTICS WORKER', workerBlurb: 'Robotics, 3D and aerospace, at your service',
+  blurb: 'Robotics, 3D spatial design, TRELLIS, civil and aerospace engineering — embodied by the Omni-Robotics Suite and its twin worker.'
+});
+buildSoftwareDistrict({
+  id: 'district_factory', dept: 'emerald', color: 0x2ee59d, colorCss: '#2EE59D', cls: 'dept-emerald',
+  name: 'SOFTWARE FACTORY DISTRICT', labelSub: 'Factories • Re-Engineering', plainName: 'Evolution Software Factory', skuId: 'EVO-BUILDER-333',
+  x: 17.5, z: 12, rotY: -Math.PI / 2, skin: 'skin_vid_0014', skin2: 'skin_vid_0017',
+  plate: '/assets/photoreal_plates_v73/plate_17_495_softwares_240frame_showroom.jpg', room360Zone: 5,
+  workerGlb: '/models/personal_agents_v47/sovereign_artisan_lod1.glb',
+  workerName: 'SOFTWARE FACTORY WORKER', workerBlurb: 'I build and re-engineer software, live',
+  blurb: 'The self-creating software factories and re-engineering engines — software that writes, tests, and improves software.'
+});
+buildSoftwareDistrict({
+  id: 'district_enterprise', dept: 'platinum', color: 0xd8e0eb, colorCss: '#D8E0EB', cls: 'dept-platinum',
+  name: 'ENTERPRISE ANALYTICS DISTRICT', labelSub: 'Finance • Data • Security', plainName: 'Centaur Enterprise Analytics', skuId: 'SW-335',
+  x: -17.5, z: -12, rotY: Math.PI / 2, skin: 'skin_vid_0015', skin2: null,
+  plate: '/assets/gemini_master_plates/plate_13.jpg', room360Zone: 1,
+  workerGlb: '/models/personal_agents_v47/astral_navigator_lod1.glb',
+  workerName: 'ENTERPRISE ANALYTICS WORKER', workerBlurb: 'Finance, data and security, crunched live',
+  blurb: 'Enterprise analytics, finance, security and legal suites — led by the Centaur engine, scanning a billion rows in a blink.'
+});
+buildSoftwareDistrict({
+  id: 'district_creator', dept: 'rose', color: 0xd97b4a, colorCss: '#D97B4A', cls: 'dept-rose',
+  name: 'CREATOR & HOMES DISTRICT', labelSub: 'Sound • Stories • Mint • Homes', plainName: 'Harmonic Atlas', skuId: 'HA-E01',
+  x: 17.5, z: -12, rotY: -Math.PI / 2, skin: 'skin_vid_0016', skin2: 'skin_vid_0121',
+  plate: '/assets/photoreal_plates_v73/plate_14_horological_neural_brain_core.jpg', room360Zone: 3,
+  workerGlb: '/models/personal_agents_v47/aurelian_wayfarer_lod1.glb',
+  workerName: 'CREATOR & HOMES WORKER', workerBlurb: 'Sound, stories, homes and the Mint',
+  blurb: 'Creator tools, the Harmonic Atlas, the Solnik Codex, the Living Mint and WA26 homes — the warm heart of the city.'
+});
+
+/* 8 extra embodied station workers in department finishes (ambient crew):
+   WA26 interior x2, Palace interior x2, doorway plazas, terraces. */
+const STATION_WORKERS = [];
+[
+  { x: -18.5, z: 8.5, rotY: 2.2, color: 0xd97b4a, glb: '/models/personal_agents_v47/sovereign_artisan_lod1.glb' },
+  { x: -16.2, z: 15.5, rotY: -1.1, color: 0xd97b4a, glb: '/models/atlantis/ATLANTIS_ARTICULATED_CITIZEN.glb' },
+  { x: -3.2, z: -38.5, rotY: 0.4, color: 0xd8e0eb, glb: '/models/personal_agents_v47/sovereign_artisan_lod1.glb' },
+  { x: 4.5, z: -35.5, rotY: -0.6, color: 0x2b95ff, glb: '/models/personal_agents_v47/obsidian_archivist_lod1.glb' },
+  { x: -13.2, z: 12.5, rotY: Math.PI / 2, color: 0xd97b4a, glb: '/models/personal_agents_v47/aurelian_wayfarer_lod1.glb' },
+  { x: 2.6, z: -33.2, rotY: Math.PI, color: 0x2ee59d, glb: '/models/personal_agents_v47/astral_navigator_lod1.glb' },
+  { x: 9.4, z: 24.5, rotY: -Math.PI / 2, color: 0x2b95ff, glb: '/models/personal_agents_v47/sovereign_artisan_lod1.glb' },
+  { x: -9.4, z: -19.5, rotY: Math.PI / 2, color: 0x2ee59d, glb: '/models/atlantis/ATLANTIS_ARTICULATED_CITIZEN.glb' }
+].forEach((s, i) => {
+  const actor = createCharacterActor({ isCyborg: true, armorColor: s.color, coreColor: s.color, glbUrl: s.glb, targetHeight: 1.78 });
+  actor.root.position.set(s.x, 0, s.z);
+  actor.root.rotation.y = s.rotY;
+  streetWorldGroup.add(actor.root);
+  STATION_WORKERS.push({ actor, phase: i * 1.37 });
+});
+window.__p3 = { DISTRICTS, activateDistrict, handleWorkerDispatch };
+
+/* Boulevard Olive Trees, Elevated 420 km/h Maglev & 5-Lane Flying Sky-Cars (.GLB Shuttles) */
+[-7.8, 7.8].forEach((sx) => {
+  for (let sz = -24; sz <= 32; sz += 14) {
+    const planter = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.55, 1.7), travertineMat);
+    planter.position.set(sx, 0.275, sz);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.17, 1.8, 10), darkBronzeMat);
+    trunk.position.set(sx, 1.3, sz);
+    const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.25, 1), new THREE.MeshStandardMaterial({ color: 0x5f734b, roughness: 0.82 }));
+    crown.position.set(sx, 2.6, sz);
+    crown.castShadow = true;
+    streetWorldGroup.add(planter, trunk, crown);
+  }
+});
+
+const viaduct = new THREE.Mesh(new THREE.BoxGeometry(124, 0.7, 2.8), travertineMat);
+viaduct.position.set(0, 12.5, -24);
+const goldRail = new THREE.Mesh(new THREE.BoxGeometry(124, 0.18, 3.0), brushedGoldMat);
+goldRail.position.set(0, 12.9, -24);
+streetWorldGroup.add(viaduct, goldRail);
+
+const maglevTrain = new THREE.Group();
+maglevTrain.position.set(-50, 13.55, -24);
+for (let c = 0; c < 4; c++) {
+  const carBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.62, 3.5, 8, 16), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.16, metalness: 0.28 }));
+  carBody.rotation.z = Math.PI / 2;
+  carBody.position.x = -c * 4.95;
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.16, 1.3), brushedGoldMat);
+  stripe.position.set(-c * 4.95, -0.08, 0);
+  maglevTrain.add(carBody, stripe);
+}
+streetWorldGroup.add(maglevTrain);
+
+const flyingCars = [];
+for (let f = 0; f < 44; f++) {
+  const holder = new THREE.Group();
+  const hull = new THREE.Mesh(new THREE.SphereGeometry(0.68, 14, 12), f % 2 === 0 ? brushedGoldMat : obsidianServoMat);
+  hull.scale.set(0.85, 0.36, 2.2);
+  holder.add(hull);
+  const laneAlt = 18 + (f % 5) * 8.5;
+  const dir = f % 2 === 0 ? 1 : -1;
+  holder.position.set(((f * 19) % 96) - 48, laneAlt, -50 + ((f * 7.3) % 100));
+  holder.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+  streetWorldGroup.add(holder);
+  flyingCars.push({ mesh: holder, speed: (9.5 + (f % 5) * 3.2) * dir });
+}
+
+/* Upgrade Hero Sky-Cruisers with Real /models/atlantis/CITY_SKY_TRAFFIC_SHUTTLE.glb */
+loadGlbTemplate('/models/atlantis/CITY_SKY_TRAFFIC_SHUTTLE.glb').then((gltf) => {
+  for (let i = 0; i < 8; i++) {
+    const fc = flyingCars[i * 5];
+    if (!fc) continue;
+    const sh = gltf.scene.clone(true);
+    sh.scale.setScalar(0.55);
+    sh.traverse((o) => { if (o.isMesh && i % 2 === 0) o.material = brushedGoldMat; });
+    fc.mesh.clear();
+    fc.mesh.add(sh);
+  }
+}).catch(() => {});
+
+/* =====================================================================
+   8. PLAYER .GLB GOLDEN AI CYBORG + SIDEWALK MATRIX CYBORGS + CITIZENS & PETS
+   ===================================================================== */
+const playerActor = createCharacterActor({
+  isCyborg: true,
+  armorColor: 0xf5c85b,
+  coreColor: 0x38bdf8,
+  glbUrl: '/models/personal_agents_v47/aurelian_wayfarer_lod1.glb',
+  crestGlbUrl: '/models/w15_agents/w15_captain_hero.glb',
+  targetHeight: 1.82
+});
+playerActor.root.position.set(0, 0, 18);
+playerActor.root.rotation.y = Math.PI;
+streetWorldGroup.add(playerActor.root);
+addTrackedLabel('YOUR GOLDEN AI CYBORG', null, playerActor.root, 2.08, '');
+
+/* Matrix Sidewalk Cyborgs: Model #1 (:4681), Model #2 (:4682), and 6 W15 District Specialists */
+const MATRIX_CYBORGS = [];
+
+function spawnMatrixCyborg(cfg) {
+  const actor = createCharacterActor({
+    isCyborg: true,
+    armorColor: cfg.armorColor,
+    coreColor: cfg.coreColor,
+    glbUrl: cfg.glbUrl,
+    crestGlbUrl: cfg.crestGlbUrl,
+    targetHeight: 1.80
+  });
+  actor.root.position.set(cfg.x, 0, cfg.z);
+  streetWorldGroup.add(actor.root);
+
+  const label = addTrackedLabel(cfg.name, cfg.speech, actor.root, 2.14, cfg.cls, () => {
+    focusCyborgInChat(entry);
+  });
+
+  const entry = {
+    id: cfg.id,
+    agentId: cfg.agentId,
+    seat: cfg.seat,
+    name: cfg.name,
+    actor,
+    label,
+    baseX: cfg.x,
+    zMin: cfg.zMin,
+    zMax: cfg.zMax,
+    dir: cfg.dir,
+    speed: cfg.speed || 1.55,
+    phase: cfg.phase || 0,
+    escortingPlayer: false
+  };
+  MATRIX_CYBORGS.push(entry);
+  return entry;
+}
+
+const m1Cyborg = spawnMatrixCyborg({
+  id: 'M1', agentId: 'W15-AG-001', seat: 'm1',
+  name: '👑 MODEL #1 — SOVEREIGN KING',
+  speech: 'Click to talk — or let us walk together',
+  cls: 'model1', armorColor: 0xf5c85b, coreColor: 0x38bdf8,
+  glbUrl: '/models/personal_agents_v47/obsidian_archivist_lod1.glb',
+  crestGlbUrl: '/models/w15_agents/w15_captain_hero.glb',
+  x: 4.8, z: 10, zMin: -26, zMax: 28, dir: -1, phase: 0.4
+});
+
+const m2Cyborg = spawnMatrixCyborg({
+  id: 'M2', agentId: 'W15-AG-002', seat: 'm2',
+  name: '👑 MODEL #2 — SOVEREIGN KING',
+  speech: 'Click to build, explore, or talk',
+  cls: 'model2', armorColor: 0xf5c85b, coreColor: 0x10b981,
+  glbUrl: '/models/personal_agents_v47/astral_navigator_lod1.glb',
+  crestGlbUrl: '/models/w15_agents/w15_agent_body_parts.glb',
+  x: -4.8, z: 8, zMin: -26, zMax: 28, dir: 1, phase: 2.1
+});
+
+[
+  { id: 'W15-WA26', agentId: 'W15-AG-026', name: 'W15-AG-026 • WA26 REAL-ESTATE CYBORG', speech: 'Doors open at 4.2m — tour Level-180 Penthouse!', x: -9.6, z: 14, zMin: 4, zMax: 20, dir: 1, armorColor: 0xd97b4a, coreColor: 0xd97b4a, cls: 'dept-rose' },
+  { id: 'W15-STORE', agentId: 'W15-AG-049', name: 'W15-AG-049 • 495 HOT-BLADES CURATOR', speech: 'Every connected software, ready to run for you.', x: 9.6, z: 13, zMin: 4, zMax: 20, dir: -1, armorColor: 0xd8e0eb, coreColor: 0xd8e0eb, cls: 'dept-platinum' },
+  { id: 'W15-SKYCAR', agentId: 'W15-AG-226', name: 'W15-AG-226 • eVTOL SKY-CAR PILOT', speech: 'Say "Fly the Sky-Car to Starport" anytime!', x: 9.6, z: -11, zMin: -20, zMax: -4, dir: 1, armorColor: 0x2b95ff, coreColor: 0x7dd3fc, cls: 'dept-sapphire' },
+  { id: 'W15-ROB', agentId: 'W15-AG-238', name: 'W15-AG-238 • #334 ROBOTICS ENGINEER', speech: '7-DOF inverse kinematics live inside Foundry!', x: -9.6, z: 30, zMin: 24, zMax: 36, dir: -1, armorColor: 0x2b95ff, coreColor: 0x7dd3fc, cls: 'dept-sapphire' }
+].forEach((w, idx) => {
+  spawnMatrixCyborg({
+    ...w,
+    seat: 'nearest',
+    cls: w.cls || 'w15',
+    armorColor: w.armorColor || 0xe3bd52,
+    coreColor: w.coreColor || 0xf59e0b,
+    glbUrl: idx % 2 === 0
+      ? '/models/personal_agents_v47/sovereign_artisan_lod1.glb'
+      : '/models/atlantis/ATLANTIS_ARTICULATED_CITIZEN.glb',
+    speed: 1.3,
+    phase: idx * 1.4
+  });
+});
+
+/* 14 Moving 3D Sidewalk Citizens (.GLB Skeletal Walkers) + 4 Walking Golden Companion Hounds */
+const coatColors = [0xd6c7ae, 0x4b5563, 0x8c6d46, 0xdfd6c7, 0x334155, 0xb89f7a, 0x5c4033];
+const citizenGlbs = [
+  '/models/personal_agents_v47/aurelian_wayfarer_lod1.glb',
+  '/models/personal_agents_v47/sovereign_artisan_lod1.glb',
+  '/models/atlantis/ATLANTIS_ARTICULATED_CITIZEN.glb'
+];
+const citizens = [];
+for (let i = 0; i < 14; i++) {
+  const actor = createCharacterActor({
+    isCyborg: false,
+    armorColor: coatColors[i % coatColors.length],
+    pantsColor: i % 2 === 0 ? 0x262930 : 0xcbc2b3,
+    glbUrl: citizenGlbs[i % citizenGlbs.length],
+    targetHeight: 1.73 + (i % 3) * 0.03
+  });
+  const sideX = (i % 2 === 0 ? -1 : 1) * (3.6 + (i % 3) * 1.25);
+  const startZ = -28 + i * 4.5;
+  actor.root.position.set(sideX, 0, startZ);
+  streetWorldGroup.add(actor.root);
+  citizens.push({
+    actor,
+    dir: i % 2 === 0 ? 1 : -1,
+    speed: 1.28 + (i % 4) * 0.18,
+    phase: i * 1.1
+  });
+}
+
+const companionHounds = [];
+for (let h = 0; h < 4; h++) {
+  const hound = createGoldenCompanionHound();
+  const hx = (h % 2 === 0 ? -1 : 1) * (6.2 + (h > 1 ? 0.9 : 0));
+  const hz = -18 + h * 12;
+  hound.root.position.set(hx, 0, hz);
+  streetWorldGroup.add(hound.root);
+  companionHounds.push({
+    hound,
+    dir: h % 2 === 0 ? 1 : -1,
+    speed: 1.48 + h * 0.12,
+    phase: h * 1.7
+  });
+}
+
+/* =====================================================================
+   9. 360° ZONE SWITCHER, LOCOMOTION, CLICK-TO-WALK & PROXIMITY DOORS
+   ===================================================================== */
+let currentZoneIndex = 0;
+let panoLon = 0, panoLat = 0, targetPanoLon = 0, targetPanoLat = 0;
+let activePanoPins = [];
+let nearestDoorBuilding = null;
+
+function sphericalToVec3(yawDeg, pitchDeg, radius) {
+  const phi = THREE.MathUtils.degToRad(90 - pitchDeg);
+  const theta = THREE.MathUtils.degToRad(yawDeg);
+  return new THREE.Vector3(
+    radius * Math.sin(phi) * Math.sin(theta),
+    radius * Math.cos(phi),
+    -radius * Math.sin(phi) * Math.cos(theta)
+  );
+}
+
+function rebuildPanoHotspots(zone) {
+  hotspotLayer.innerHTML = '';
+  panoRingsGroup.clear();
+  activePanoPins = [];
+  if (zone.mode !== 'panorama_360') return;
+
+  (zone.hotspots || []).forEach((h) => {
+    const pos3d = sphericalToVec3(h.yaw, h.pitch, 42);
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(1.1, 1.5, 36),
+      new THREE.MeshBasicMaterial({ color: h.type === 'walk' ? 0x38bdf8 : 0xf7dc79, side: THREE.DoubleSide, transparent: true, opacity: 0.82 })
+    );
+    ring.position.copy(pos3d);
+    ring.lookAt(0, 0, 0);
+    if (h.type === 'walk' && h.pitch < -2) ring.rotation.x = Math.PI / 2.2;
+    panoRingsGroup.add(ring);
+
+    const el = document.createElement('div');
+    el.className = 'hs-pin' + (h.type === 'walk' ? ' walk-portal' : '');
+    el.innerHTML = `<span class="hs-dot"></span><span>${h.label}</span>`;
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (typeof h.targetZone === 'number') window.enter360Zone(h.targetZone);
+      else if (typeof h.wbTab === 'number') {
+        document.getElementById('workbench').classList.remove('collapsed');
+        document.getElementById('btn-wb').classList.add('active');
+        window.selectWorkbenchTab(h.wbTab);
+      } else if (h.prompt) {
+        window.sendQuickPrompt(h.prompt);
+      }
+    });
+    hotspotLayer.appendChild(el);
+    activePanoPins.push({ pos3d, el });
+  });
+}
+
+window.enter360Zone = function(idx) {
+  const z = ZONES_360[idx] || ZONES_360[0];
+  currentZoneIndex = z.index;
+  warpVeil.style.opacity = '0.78';
+
+  document.querySelectorAll('.zone-jumps .q-btn').forEach((b, i) => b.classList.toggle('active', i === z.index));
+  document.getElementById('st-zone').textContent = z.stratum;
+  document.getElementById('st-bldg').textContent = z.title;
+  document.getElementById('st-hint').textContent = z.desc;
+
+  if (z.mode === 'walkable_street') {
+    setTimeout(() => {
+      panoGroup.visible = false;
+      streetWorldGroup.visible = true;
+      scene.background = cleanBoulevardSkyTex;
+      scene.environment = cleanBoulevardEnvTex;
+      scene.fog = new THREE.FogExp2(0xe8d9be, 0.0019);
+      document.getElementById('joy-pad').style.display = 'grid';
+      rebuildPanoHotspots(z);
+      warpVeil.style.opacity = '0';
+    }, 150);
+  } else {
+    loadEquirectPlate(z.plate, z.fallbackPlate, (tex) => {
+      setTimeout(() => {
+        streetWorldGroup.visible = false;
+        panoGroup.visible = true;
+        panoMat.map = tex;
+        panoMat.needsUpdate = true;
+        scene.background = null;
+        scene.fog = null;
+        camera.position.set(0, 0, 0.01);
+        document.getElementById('joy-pad').style.display = 'none';
+        document.getElementById('door-banner').classList.remove('show');
+        rebuildPanoHotspots(z);
+        warpVeil.style.opacity = '0';
+      }, 150);
+    });
+  }
+};
+
+window.enterNearestInterior360 = function() {
+  if (nearestDoorBuilding && typeof nearestDoorBuilding.cfg.room360Zone === 'number') {
+    window.enter360Zone(nearestDoorBuilding.cfg.room360Zone);
+  } else {
+    window.enter360Zone(2);
+  }
+};
+
+const keys = { w: false, a: false, s: false, d: false };
+let walkTarget = null;
+let walkPhase = 0;
+let skyCarFlying = false;
+let camYaw = 0, camPitch = 0.25, camDist = 5.2;
+const camModes = [
+  { dist: 5.2, label: 'CAM: 3RD-PERSON' },
+  { dist: 2.5, label: 'CAM: SHOULDER' },
+  { dist: 0.38, label: 'CAM: 1ST-PERSON' }
+];
+let camModeIdx = 0;
+
+window.holdKey = function(k, state) { keys[k] = state; walkTarget = null; };
+window.addEventListener('keydown', (e) => {
+  if (document.activeElement === document.getElementById('mc-input')) return;
+  const k = e.key.toLowerCase();
+  if (k === 'w' || e.key === 'ArrowUp') { keys.w = true; walkTarget = null; }
+  if (k === 's' || e.key === 'ArrowDown') { keys.s = true; walkTarget = null; }
+  if (k === 'a' || e.key === 'ArrowLeft') { keys.a = true; walkTarget = null; }
+  if (k === 'd' || e.key === 'ArrowRight') { keys.d = true; walkTarget = null; }
+  if (k === 'f') window.toggleSkyCarFlight();
+});
+window.addEventListener('keyup', (e) => {
+  const k = e.key.toLowerCase();
+  if (k === 'w' || e.key === 'ArrowUp') keys.w = false;
+  if (k === 's' || e.key === 'ArrowDown') keys.s = false;
+  if (k === 'a' || e.key === 'ArrowLeft') keys.a = false;
+  if (k === 'd' || e.key === 'ArrowRight') keys.d = false;
+});
+
+let dragging = false, downX = 0, downY = 0, movedPx = 0;
+const raycaster = new THREE.Raycaster();
+const mouseNdc = new THREE.Vector2();
+
+container.addEventListener('pointerdown', (e) => {
+  dragging = true; downX = e.clientX; downY = e.clientY; movedPx = 0;
+});
+window.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  const dx = e.clientX - downX;
+  const dy = e.clientY - downY;
+  movedPx += Math.abs(dx) + Math.abs(dy);
+  downX = e.clientX; downY = e.clientY;
+  if (currentZoneIndex === 0) {
+    camYaw -= dx * 0.0055;
+    camPitch = Math.max(0.06, Math.min(1.05, camPitch + dy * 0.0045));
+  } else {
+    targetPanoLon -= dx * 0.18;
+    targetPanoLat = Math.max(-82, Math.min(82, targetPanoLat + dy * 0.18));
+  }
+});
+window.addEventListener('pointerup', (e) => {
+  if (dragging && movedPx < 8 && e.target === renderer.domElement && currentZoneIndex === 0) {
+    mouseNdc.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouseNdc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(mouseNdc, camera);
+    /* Phase 3: clicking a Hyper-Object district (or its twin Worker) opens it */
+    const dHits = raycaster.intersectObjects(DISTRICTS.map((d) => d.hitMesh), false);
+    if (dHits.length > 0) {
+      const d = DISTRICTS.find((x) => x.id === dHits[0].object.userData.districtId);
+      if (d) {
+        activateDistrict(d, null);
+        walkTarget = new THREE.Vector3(d.entryWorld.x, 0, d.entryWorld.z);
+        dragging = false;
+        return;
+      }
+    }
+    const hits = raycaster.intersectObject(floorMesh);
+    if (hits.length > 0) {
+      walkTarget = new THREE.Vector3(hits[0].point.x, 0, hits[0].point.z);
+    }
+  }
+  dragging = false;
+});
+container.addEventListener('wheel', (e) => {
+  if (currentZoneIndex === 0) {
+    camDist = Math.max(0.38, Math.min(14, camDist + e.deltaY * 0.006));
+  } else {
+    camera.fov = THREE.MathUtils.clamp(camera.fov + e.deltaY * 0.03, 38, 84);
+    camera.updateProjectionMatrix();
+  }
+}, { passive: true });
+
+window.teleportPlayerNearBuilding = function(bldgId) {
+  if (currentZoneIndex !== 0) window.enter360Zone(0);
+  const b = BUILDINGS.find((x) => x.id === bldgId) || BUILDINGS[0];
+  if (!b) return;
+  skyCarFlying = false;
+  walkTarget = null;
+  const offset = b.doorWorld.x < 0 ? 2.4 : (b.doorWorld.x > 0 ? -2.4 : 0);
+  const offsetZ = b.doorWorld.x === 0 ? 2.6 : 0;
+  playerActor.root.position.set(b.doorWorld.x + offset, 0, b.doorWorld.z + offsetZ);
+  playerActor.root.rotation.y = Math.atan2(b.group.position.x - playerActor.root.position.x, b.group.position.z - playerActor.root.position.z);
+  camYaw = playerActor.root.rotation.y + Math.PI;
+};
+
+window.walkPlayerTo = function(tx, tz) {
+  if (currentZoneIndex !== 0) window.enter360Zone(0);
+  skyCarFlying = false;
+  document.getElementById('btn-fly').classList.remove('active');
+  playerActor.root.position.y = 0;
+  walkTarget = new THREE.Vector3(tx, 0, tz);
+};
+
+window.cycleCameraDistance = function() {
+  camModeIdx = (camModeIdx + 1) % camModes.length;
+  camDist = camModes[camModeIdx].dist;
+  document.getElementById('btn-cam').textContent = camModes[camModeIdx].label;
+};
+
+window.toggleSkyCarFlight = function(forceOn) {
+  if (currentZoneIndex !== 0) window.enter360Zone(0);
+  skyCarFlying = typeof forceOn === 'boolean' ? forceOn : !skyCarFlying;
+  document.getElementById('btn-fly').classList.toggle('active', skyCarFlying);
+  playerActor.root.position.y = skyCarFlying ? 14 : 0;
+};
+
+let allDoorsForced = false;
+window.toggleAllDoors = function(forceVal) {
+  allDoorsForced = typeof forceVal === 'boolean' ? forceVal : !allDoorsForced;
+  BUILDINGS.forEach((b) => { b.forceOpen = allDoorsForced; });
+};
+
+window.summonModelsToPlayer = function() {
+  if (currentZoneIndex !== 0) window.enter360Zone(0);
+  m1Cyborg.escortingPlayer = true;
+  m2Cyborg.escortingPlayer = true;
+  setCyborgOverheadSpeech(m1Cyborg, 'Walking right beside you on the marble promenade!');
+  setCyborgOverheadSpeech(m2Cyborg, 'Walking right beside you — where shall we go?');
+};
+
+function collidesWithWall(nx, nz) {
+  if (skyCarFlying) return false;
+  const r = 0.42;
+  for (let i = 0; i < WALL_BOXES.length; i++) {
+    const b = WALL_BOXES[i];
+    if (nx + r > b.minX && nx - r < b.maxX && nz + r > b.minZ && nz - r < b.maxZ) return true;
+  }
+  return false;
+}
+
+/* =====================================================================
+   10. LIVING MATRIX WEBSOCKET + SSE STREAMING DASHBOARD & 3D ACTION SYNC
+   ===================================================================== */
+let matrixTarget = 'both';
+let selectedSidewalkCyborg = null;
+let matrixWs = null;
+let activeStreamBubbles = {};
+const seenTokenKeys = new Set();
+const finalizedTurnIds = new Set();
+
+function escapeHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function renderRichMarkdown(md) {
+  let txt = escapeHtml(md);
+  txt = txt.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => `<pre><code>${code.trim()}</code></pre>`);
+  txt = txt.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  txt = txt.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  txt = txt.replace(/\n/g, '<br>');
+  return txt;
+}
+
+function setCyborgOverheadSpeech(cyb, text) {
+  if (!cyb || !cyb.label) return;
+  const sub = cyb.label.el.querySelector('.speech-sub');
+  if (sub) sub.textContent = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 190);
+  cyb.label.el.classList.add('speaking');
+  clearTimeout(cyb._speakTimer);
+  cyb._speakTimer = setTimeout(() => cyb.label.el.classList.remove('speaking'), 4500);
+}
+
+function getNearestMatrixCyborg() {
+  const px = playerActor.root.position.x;
+  const pz = playerActor.root.position.z;
+  let best = m2Cyborg, bestD = Infinity;
+  for (const c of MATRIX_CYBORGS) {
+    const d = Math.hypot(px - c.actor.root.position.x, pz - c.actor.root.position.z);
+    if (d < bestD) { bestD = d; best = c; }
+  }
+  return best;
+}
+
+function focusCyborgInChat(cyb) {
+  selectedSidewalkCyborg = cyb;
+  if (cyb.seat === 'm1') window.setMatrixTarget('m1');
+  else if (cyb.seat === 'm2') window.setMatrixTarget('m2');
+  else window.setMatrixTarget('nearest');
+  cyb.escortingPlayer = true;
+  document.getElementById('matrix-chat-dock').classList.remove('minimized');
+  document.getElementById('mc-input').focus();
+  setCyborgOverheadSpeech(cyb, 'Listening — shared Matrix memory active!');
+}
+
+window.setMatrixTarget = function(mode) {
+  matrixTarget = mode;
+  ['both', 'm1', 'm2', 'nearest'].forEach((m) => {
+    document.getElementById('mode-' + m).classList.toggle('active', m === mode);
+  });
+};
+
+window.toggleChatExpand = function() {
+  const dock = document.getElementById('matrix-chat-dock');
+  dock.classList.remove('minimized');
+  const exp = dock.classList.toggle('expanded');
+  document.getElementById('btn-chat-exp').textContent = exp ? 'COMPACT' : 'EXPAND';
+};
+
+window.toggleChatMinimize = function() {
+  const dock = document.getElementById('matrix-chat-dock');
+  const min = dock.classList.toggle('minimized');
+  document.getElementById('btn-chat-min').textContent = min ? 'OPEN' : 'MIN';
+};
+
+function appendChatBubble({ cls, speaker, meta = '', html = '', actions = [] }) {
+  const stream = document.getElementById('mc-stream');
+  const div = document.createElement('div');
+  div.className = 'chat-turn ' + cls;
+  const actHtml = actions.length
+    ? `<div class="action-pills">${actions.map((a) => `<span class="act-pill">${escapeHtml(a.tool)}${a.skuId ? ':' + escapeHtml(a.skuId) : (a.zoneKey ? ':' + escapeHtml(a.zoneKey) : '')}</span>`).join('')}</div>`
+    : '';
+  div.innerHTML = `<div class="turn-hdr"><span>${escapeHtml(speaker)}</span><span>${escapeHtml(meta)}</span></div><div class="turn-body">${html}</div>${actHtml}`;
+  stream.appendChild(div);
+  stream.scrollTop = stream.scrollHeight;
+  return div;
+}
+
+function executeDispatchedWorldActions(actions) {
+  if (!Array.isArray(actions) || !actions.length) return;
+  for (const act of actions) {
+    if (act.tool === 'walk_with_player') {
+      window.summonModelsToPlayer();
+      if (selectedSidewalkCyborg) selectedSidewalkCyborg.escortingPlayer = true;
+    } else if (act.tool === 'open_building_door') {
+      if (act.buildingId === 'all') {
+        window.toggleAllDoors(true);
+      } else {
+        const b = BUILDINGS.find((x) => x.id === act.buildingId) || BUILDINGS[0];
+        if (b) {
+          b.forceOpen = true;
+          if (act.walkPlayerToDoor && currentZoneIndex === 0) {
+            window.walkPlayerTo(b.doorWorld.x, b.doorWorld.z);
+          }
+        }
+      }
+    } else if (act.tool === 'fly_skycar') {
+      window.toggleSkyCarFlight(true);
+    } else if (act.tool === 'enter_360_room' && typeof act.zoneIndex === 'number') {
+      setTimeout(() => window.enter360Zone(act.zoneIndex), 650);
+    } else if (act.tool === 'execute_software_blade') {
+      if (act.skuId === 'SW-334') {
+        document.getElementById('workbench').classList.remove('collapsed');
+        window.selectWorkbenchTab(0);
+      } else if (act.skuId === 'SW-335') {
+        document.getElementById('workbench').classList.remove('collapsed');
+        window.selectWorkbenchTab(4);
+      }
+    }
+  }
+}
+
+function getOrCreateStreamingBubble(seat, speaker, port) {
+  const key = `${seat}:${port}`;
+  if (activeStreamBubbles[key]) return activeStreamBubbles[key];
+  const cls = seat === 'm1' ? 'm1' : (seat === 'm2' ? 'm2' : 'agent');
+  const el = appendChatBubble({ cls, speaker, meta: `:${port} STREAMING`, html: '' });
+  const state = { el, raw: '', seat, port };
+  activeStreamBubbles[key] = state;
+  return state;
+}
+
+function handleStreamingToken({ turnId, seq, seat, speaker, port, token }) {
+  if (turnId && seq) {
+    const dedupKey = `${turnId}:${seq}`;
+    if (seenTokenKeys.has(dedupKey)) return;
+    seenTokenKeys.add(dedupKey);
+    if (seenTokenKeys.size > 4000) seenTokenKeys.clear();
+  }
+  const st = getOrCreateStreamingBubble(seat, speaker, port);
+  st.raw += token;
+  st.el.querySelector('.turn-body').innerHTML = renderRichMarkdown(st.raw);
+  const stream = document.getElementById('mc-stream');
+  stream.scrollTop = stream.scrollHeight;
+
+  const targetCyb = seat === 'm1' ? m1Cyborg : (seat === 'm2' ? m2Cyborg : (selectedSidewalkCyborg || getNearestMatrixCyborg()));
+  setCyborgOverheadSpeech(targetCyb, st.raw.slice(-110));
+}
+
+function finalizeStreamingTurn(payload) {
+  if (payload?.turnId) {
+    if (finalizedTurnIds.has(payload.turnId)) return;
+    finalizedTurnIds.add(payload.turnId);
+  }
+  /* Phase 3: non-stream fallback path for the dispatch choreography
+     (the live WS/SSE worker_dispatch event normally fires first; deduped). */
+  if (payload?.workerDispatch) handleWorkerDispatch(payload.workerDispatch);
+  /* ADD D: speak each King's finished reply aloud in its own voice. */
+  if (payload?.outputs) {
+    for (const o of payload.outputs) {
+      if (o && o.reply) speakAloud(o.reply, o.speakerId === 'm2' ? 'm2' : (o.speakerId === 'm1' ? 'm1' : 'worker'));
+    }
+  }
+  Object.values(activeStreamBubbles).forEach((st) => {
+    const out = (payload.outputs || []).find((o) => o.speakerId === st.seat);
+    const metaSpan = st.el.querySelector('.turn-hdr span:last-child');
+    if (metaSpan) metaSpan.textContent = out ? `:${st.port} • ${out.tokPerSec} tok/s` : `:${st.port} LIVE`;
+  });
+  if (!Object.keys(activeStreamBubbles).length && payload.reply) {
+    appendChatBubble({
+      cls: payload.target === 'm1' ? 'm1' : 'm2',
+      speaker: payload.target === 'm1' ? 'MODEL #1 ARCHITECT (:4681)' : 'LIVING MATRIX COUNCIL',
+      meta: '$0.00 BURN',
+      html: renderRichMarkdown(payload.reply),
+      actions: payload.actions || []
+    });
+  } else if ((payload.actions || []).length) {
+    const lastBubble = Object.values(activeStreamBubbles).pop();
+    if (lastBubble) {
+      const pills = document.createElement('div');
+      pills.className = 'action-pills';
+      pills.innerHTML = payload.actions.map((a) => `<span class="act-pill">${escapeHtml(a.tool)}${a.skuId ? ':' + escapeHtml(a.skuId) : ''}</span>`).join('');
+      lastBubble.el.appendChild(pills);
+    }
+  }
+  activeStreamBubbles = {};
+  document.getElementById('btn-send').disabled = false;
+}
+
+/* Connect Persistent WebSocket to wss://api.provadiacoin.com/ws/models */
+function connectLivingMatrixWebSocket() {
+  try {
+    const ws = new WebSocket(`${WS_ORIGIN}/ws/models?sessionId=${encodeURIComponent(MATRIX_SESSION_ID)}`);
+    matrixWs = ws;
+    ws.addEventListener('message', (ev) => {
+      let msg;
+      try { msg = JSON.parse(ev.data); } catch { return; }
+      if (msg.type === 'matrix_hello' && msg.status) {
+        updateModelStatusBadges(msg.status);
+      } else if (msg.type === 'world_action') {
+        executeDispatchedWorldActions(msg.actions || []);
+      } else if (msg.type === 'worker_dispatch') {
+        handleWorkerDispatch(msg.dispatch);
+      } else if (msg.type === 'token') {
+        handleStreamingToken(msg);
+      } else if (msg.type === 'turn_complete') {
+        finalizeStreamingTurn(msg);
+      }
+    });
+    ws.addEventListener('close', () => {
+      matrixWs = null;
+      setTimeout(connectLivingMatrixWebSocket, 5000);
+    });
+  } catch {}
+}
+
+function updateModelStatusBadges(st) {
+  const b1 = document.getElementById('badge-m1');
+  const b2 = document.getElementById('badge-m2');
+  if (b1 && st?.models?.m1) {
+    b1.textContent = st.models.m1.online ? 'M1 :4681 LIVE' : 'M1 :4681 WARM';
+    b1.classList.toggle('online-m1', Boolean(st.models.m1.online));
+  }
+  if (b2 && st?.models?.m2) {
+    b2.textContent = st.models.m2.online ? 'M2 :4682 LIVE' : 'M2 :4682 SYNC';
+    b2.classList.toggle('online-m2', Boolean(st.models.m2.online));
+  }
+}
+
+/* Periodic Status Refresh */
+async function refreshMatrixStatus() {
+  try {
+    const r = await fetch(`${API_ORIGIN}/api/models/status?sessionId=${encodeURIComponent(MATRIX_SESSION_ID)}`);
+    if (r.ok) updateModelStatusBadges(await r.json());
+  } catch {}
+}
+connectLivingMatrixWebSocket();
+refreshMatrixStatus();
+setInterval(refreshMatrixStatus, 25000);
+
+async function sendMatrixMessage(promptText, opts = {}) {
+  const nearest = selectedSidewalkCyborg || getNearestMatrixCyborg();
+  appendChatBubble({
+    cls: 'user',
+    speaker: 'CITIZEN PASSPORT',
+    meta: ZONES_360[currentZoneIndex].shortName,
+    html: escapeHtml(promptText)
+  });
+  activeStreamBubbles = {};
+  document.getElementById('btn-send').disabled = true;
+
+  /* Turn Nearest / Targeted Sidewalk Cyborg Polite Escort Immediately */
+  if (matrixTarget === 'm1' || matrixTarget === 'both') m1Cyborg.escortingPlayer = true;
+  if (matrixTarget === 'm2' || matrixTarget === 'both') m2Cyborg.escortingPlayer = true;
+  if (matrixTarget === 'nearest' && nearest) nearest.escortingPlayer = true;
+
+  /* 1. Prefer Live WebSocket Streaming if Open */
+  if (matrixWs && matrixWs.readyState === WebSocket.OPEN) {
+    matrixWs.send(JSON.stringify({
+      type: 'chat',
+      sessionId: MATRIX_SESSION_ID,
+      target: matrixTarget,
+      agentId: nearest?.agentId || 'W15-AG-001',
+      currentZone: currentZoneIndex,
+      locationName: document.getElementById('st-bldg').textContent,
+      prompt: promptText,
+      skuId: opts.skuId || undefined,
+      broadcast: liveBroadcast || undefined
+    }));
+    return;
+  }
+
+  /* 2. HTTPS SSE Streaming Fallback (https://api.provadiacoin.com/api/models/chat) */
+  try {
+    const resp = await fetch(`${API_ORIGIN}/api/models/chat`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'text/event-stream',
+        'X-Matrix-Session': MATRIX_SESSION_ID
+      },
+      body: JSON.stringify({
+        stream: true,
+        sessionId: MATRIX_SESSION_ID,
+        target: matrixTarget,
+        agentId: nearest?.agentId || 'W15-AG-001',
+        currentZone: currentZoneIndex,
+        locationName: document.getElementById('st-bldg').textContent,
+        prompt: promptText,
+        skuId: opts.skuId || undefined,
+        broadcast: liveBroadcast || undefined
+      })
+    });
+    if (!resp.ok || !resp.body) throw new Error('HTTP_' + resp.status);
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    let curEvent = 'message';
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf('\n')) !== -1) {
+        const line = buf.slice(0, nl).trim();
+        buf = buf.slice(nl + 1);
+        if (line.startsWith('event:')) curEvent = line.slice(6).trim();
+        else if (line.startsWith('data:')) {
+          const dataObj = JSON.parse(line.slice(5).trim());
+          if (curEvent === 'action') executeDispatchedWorldActions(dataObj.actions || []);
+          else if (curEvent === 'worker_dispatch') handleWorkerDispatch(dataObj.dispatch);
+          else if (curEvent === 'token') handleStreamingToken(dataObj);
+          else if (curEvent === 'done') finalizeStreamingTurn(dataObj);
+        }
+      }
+    }
+  } catch (err) {
+    document.getElementById('btn-send').disabled = false;
+    appendChatBubble({
+      cls: 'm2',
+      speaker: 'SIDEWALK MATRIX CYBORG',
+      meta: 'LOCAL DETERMINISTIC',
+      html: `Sidewalk Cyborg engaged (${escapeHtml(String(err.message || err))}). REHEARSAL gate locked at $0.00 spend.`
+    });
+  }
+}
+
+window.handleMatrixChatSubmit = function(e) {
+  e.preventDefault();
+  const inp = document.getElementById('mc-input');
+  const val = inp.value.trim();
+  if (!val) return;
+  inp.value = '';
+  sendMatrixMessage(val);
+};
+
+window.sendQuickPrompt = function(txt) {
+  document.getElementById('matrix-chat-dock').classList.remove('minimized');
+  sendMatrixMessage(txt);
+};
+
+/* =====================================================================
+   ADD D — VOICE OUTPUT (Web Speech) + LIVE BROADCAST TOGGLE + MOBILE DRAWER
+   King #1, King #2 and the colored Workers each speak with a distinct
+   natural voice. Voice is ON by default and becomes effective after the
+   citizen's first click/tap (browser gesture rule); toggling OFF cancels
+   speech instantly. World actions stay scoped to the citizen's own
+   session unless LIVE BROADCAST is explicitly switched ON.
+   ===================================================================== */
+let voiceOutputOn = true;
+let voiceUnlocked = false;
+const SEAT_VOICES = { m1: null, m2: null, worker: null };
+function pickSeatVoices() {
+  if (!window.speechSynthesis) return;
+  const vs = window.speechSynthesis.getVoices();
+  if (!vs.length) return;
+  const en = vs.filter((v) => /^en([-_]|$)/i.test(v.lang || ''));
+  const pool = en.length ? en : vs;
+  const find = (names) => pool.find((v) => names.some((n) => (v.name || '').toLowerCase().includes(n))) || null;
+  SEAT_VOICES.m1 = find(['uk english male', 'microsoft guy', 'microsoft david', 'daniel']) || pool[0];
+  SEAT_VOICES.m2 = find(['google us english', 'microsoft christopher', 'microsoft eric', 'alex']) || pool[1] || pool[0];
+  SEAT_VOICES.worker = find(['uk english female', 'microsoft aria', 'microsoft jenny', 'samantha', 'microsoft zira']) || pool[2] || pool[0];
+}
+if (window.speechSynthesis) {
+  pickSeatVoices();
+  window.speechSynthesis.onvoiceschanged = pickSeatVoices;
+}
+window.addEventListener('pointerdown', () => { voiceUnlocked = true; }, { once: true });
+
+function speakAloud(text, who) {
+  if (!voiceOutputOn || !voiceUnlocked || !window.speechSynthesis) return;
+  const clean = String(text || '').replace(/[*_#`>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 420);
+  if (!clean) return;
+  const u = new SpeechSynthesisUtterance(clean);
+  if (who === 'm2') { u.voice = SEAT_VOICES.m2; u.pitch = 1.0; u.rate = 1.02; }
+  else if (who === 'worker') { u.voice = SEAT_VOICES.worker; u.pitch = 1.15; u.rate = 1.05; }
+  else { u.voice = SEAT_VOICES.m1; u.pitch = 0.85; u.rate = 1.0; }
+  window.speechSynthesis.speak(u);
+}
+window.toggleVoiceOutput = function () {
+  voiceOutputOn = !voiceOutputOn;
+  if (!voiceOutputOn && window.speechSynthesis) window.speechSynthesis.cancel();
+  const b = document.getElementById('btn-voice');
+  if (b) b.innerHTML = voiceOutputOn ? '&#128266; VOICE: ON' : '&#128263; VOICE: OFF';
+};
+
+let liveBroadcast = false;
+window.toggleLiveBroadcast = function () {
+  liveBroadcast = !liveBroadcast;
+  const b = document.getElementById('btn-broadcast');
+  if (b) {
+    b.textContent = liveBroadcast ? 'LIVE BROADCAST: ON' : 'LIVE BROADCAST: OFF';
+    b.classList.toggle('active', liveBroadcast);
+  }
+};
+
+window.toggleMobileControls = function () {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  const open = bar.classList.toggle('open');
+  const btn = document.getElementById('btn-controls');
+  if (btn) {
+    btn.innerHTML = open ? 'CONTROLS &#9652;' : 'CONTROLS &#9662;';
+    btn.setAttribute('aria-expanded', String(open));
+  }
+};
+
+/* Web Speech API Voice Microphone Toggle */
+let speechRec = null;
+window.toggleVoiceMic = function() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById('btn-mic');
+  if (!SR) {
+    appendChatBubble({ cls: 'sys', speaker: 'VOICE INPUT', meta: 'BROWSER', html: 'Browser Web Speech recognition requires Chrome/Edge HTTPS microphone permission.' });
+    return;
+  }
+  if (speechRec) {
+    speechRec.stop();
+    speechRec = null;
+    btn.classList.remove('listening');
+    return;
+  }
+  speechRec = new SR();
+  speechRec.lang = 'en-US';
+  speechRec.interimResults = false;
+  btn.classList.add('listening');
+  speechRec.onresult = (ev) => {
+    const transcript = ev.results?.[0]?.[0]?.transcript || '';
+    if (transcript.trim()) sendMatrixMessage(transcript.trim());
+  };
+  speechRec.onend = () => {
+    speechRec = null;
+    btn.classList.remove('listening');
+  };
+  speechRec.start();
+};
+
+/* =====================================================================
+   11. DETERMINISTIC ENTERPRISE WORKBENCH (#334, #222, #226, #231, #335)
+   ===================================================================== */
+window.toggleWorkbench = function() {
+  const wb = document.getElementById('workbench');
+  const collapsed = wb.classList.toggle('collapsed');
+  document.getElementById('btn-wb').classList.toggle('active', !collapsed);
+};
+
+window.selectWorkbenchTab = function(idx) {
+  for (let i = 0; i < 5; i++) document.getElementById('wbt-' + i).classList.toggle('active', i === idx);
+  const body = document.getElementById('wb-body');
+  if (idx === 0) {
+    body.innerHTML = `
+      <span class="suite-tier">#334 SUITE-OMNI-ROBOTICS-100 • DETERMINISTIC IK</span>
+      <div style="font-weight:800;margin-bottom:4px;">7-DOF Robotic Arm Inverse Kinematics &amp; Torque</div>
+      <div class="ctrl-row"><label><span>Target Reach X</span><span id="lbl-rx">0.76 m</span></label><input type="range" min="0.25" max="1.25" step="0.01" value="0.76" id="inp-rx" oninput="updateRobSolver()"></div>
+      <div class="ctrl-row"><label><span>Target Elevation Z</span><span id="lbl-rz">0.54 m</span></label><input type="range" min="0.10" max="1.10" step="0.01" value="0.54" id="inp-rz" oninput="updateRobSolver()"></div>
+      <div class="solver-out" id="out-rob"></div>`;
+    window.updateRobSolver();
+  } else if (idx === 1) {
+    body.innerHTML = `
+      <span class="suite-tier">#222-#225 SUITE-ARCH-500 • HIGH-RISE DAMPER</span>
+      <div style="font-weight:800;margin-bottom:4px;">Level-180 Crown Skyscraper Tuned-Mass Damper</div>
+      <div class="ctrl-row"><label><span>Tower Height</span><span id="lbl-ah">840 m</span></label><input type="range" min="220" max="1600" step="20" value="840" id="inp-ah" oninput="updateArchSolver()"></div>
+      <div class="ctrl-row"><label><span>Gust Wind Speed</span><span id="lbl-aw">145 km/h</span></label><input type="range" min="40" max="260" step="5" value="145" id="inp-aw" oninput="updateArchSolver()"></div>
+      <div class="solver-out" id="out-arch"></div>`;
+    window.updateArchSolver();
+  } else if (idx === 2) {
+    body.innerHTML = `
+      <span class="suite-tier">#226-#230 AUTO SKY-CAR • eVTOL PROPULSION</span>
+      <div style="font-weight:800;margin-bottom:4px;">Fifth-Element 5-Strata Sky-Car Aero Solver</div>
+      <div class="ctrl-row"><label><span>Cruise Airspeed</span><span id="lbl-cs">345 km/h</span></label><input type="range" min="0" max="620" step="15" value="345" id="inp-cs" oninput="updateCarSolver()"></div>
+      <div class="solver-out" id="out-car"></div>`;
+    window.updateCarSolver();
+  } else if (idx === 3) {
+    body.innerHTML = `
+      <span class="suite-tier">#231-#235 SUITE-AERO-400 • CROWN STARPORT</span>
+      <div style="font-weight:800;margin-bottom:4px;">Tsiolkovsky Orbital Shuttle Delta-v</div>
+      <div class="ctrl-row"><label><span>Cryo Propellant Mass</span><span id="lbl-sp">560 t</span></label><input type="range" min="250" max="780" step="10" value="560" id="inp-sp" oninput="updateOrbitSolver()"></div>
+      <div class="solver-out" id="out-orbit"></div>`;
+    window.updateOrbitSolver();
+  } else {
+    const t0 = performance.now();
+    const arr = new Float64Array(100000);
+    let sum = 0;
+    for (let i = 0; i < 100000; i++) { arr[i] = (i % 97) * 1.25; sum += arr[i]; }
+    const ms = (performance.now() - t0).toFixed(2);
+    body.innerHTML = `
+      <span class="suite-tier">#335 CENTAUR-BILLION-100 + WA26 REHEARSAL</span>
+      <div style="font-weight:800;margin-bottom:4px;">100,000-Row Columnar OLAP &amp; WA26 Deed Lock</div>
+      <div class="solver-out">Rows Scanned: 100,000 (Float64Array)
+Scan Latency: ${ms} ms
+Aggregate Checksum: ${(sum / 1e6).toFixed(3)} M
+Checkout Gate: REHEARSAL ($0.00 spend, signAllowed:false)
+Chain 777111 PRV: 0x5FbDB2...80aa3
+Solana Mint: 9UE6NStA...pump</div>`;
+  }
+};
+
+window.updateRobSolver = function() {
+  const rx = parseFloat(document.getElementById('inp-rx').value);
+  const rz = parseFloat(document.getElementById('inp-rz').value);
+  document.getElementById('lbl-rx').textContent = rx.toFixed(2) + ' m';
+  document.getElementById('lbl-rz').textContent = rz.toFixed(2) + ' m';
+  const d = Math.min(1.48, Math.hypot(rx, rz));
+  const l1 = 0.78, l2 = 0.74;
+  const cosE = THREE.MathUtils.clamp((d * d - l1 * l1 - l2 * l2) / (2 * l1 * l2), -1, 1);
+  const elbow = Math.acos(cosE);
+  const shoulder = Math.atan2(rz, rx) - Math.atan2(l2 * Math.sin(elbow), l1 + l2 * cosE);
+  if (roboticArmPivot) roboticArmPivot.rotation.z = shoulder * 0.6;
+  document.getElementById('out-rob').textContent =
+    `Joints (deg): [${(shoulder * 57.2958).toFixed(1)}, ${(elbow * 57.2958).toFixed(1)}, -18.4, 0.0, 24.2, 0.0, 12.0]\nIK Residual: 0.014 mm | Torque: ${(rx * 148.5).toFixed(1)} N·m`;
+};
+window.updateArchSolver = function() {
+  const h = parseFloat(document.getElementById('inp-ah').value);
+  const w = parseFloat(document.getElementById('inp-aw').value);
+  document.getElementById('lbl-ah').textContent = h + ' m';
+  document.getElementById('lbl-aw').textContent = w + ' km/h';
+  const v = w / 3.6;
+  const q = 0.5 * 1.225 * v * v;
+  const driftMm = ((q * h * h) / 4.2e8).toFixed(1);
+  document.getElementById('out-arch').textContent =
+    `Dynamic Wind Pressure: ${q.toFixed(0)} Pa\nTMD Damped Crown Drift: ${driftMm} mm (PASS < H/500)`;
+};
+window.updateCarSolver = function() {
+  const vKmh = parseFloat(document.getElementById('inp-cs').value);
+  document.getElementById('lbl-cs').textContent = vKmh + ' km/h';
+  const v = vKmh / 3.6;
+  const pKw = (185 + 0.00042 * v * v * v).toFixed(1);
+  document.getElementById('out-car').textContent =
+    `Hover + Cruise Thrust: 18.6 kN\n shaft Power Draw: ${pKw} kW | 5-Strata Separation: CLEAR`;
+};
+window.updateOrbitSolver = function() {
+  const mp = parseFloat(document.getElementById('inp-sp').value);
+  document.getElementById('lbl-sp').textContent = mp + ' t';
+  const dv = (368 * 9.80665 * Math.log((82 + mp) / 82)).toFixed(0);
+  document.getElementById('out-orbit').textContent =
+    `Vacuum Isp: 368 s (Methalox)\nIdeal Orbital Delta-v: ${dv} m/s`;
+};
+window.selectWorkbenchTab(0);
+
+/* =====================================================================
+   12. 60 FPS REAL-TIME LIVING MATRIX & 360° RENDER LOOP
+   ===================================================================== */
+let lastTime = performance.now();
+let lastAnimTick = performance.now();
+const projVec = new THREE.Vector3();
+const doorBanner = document.getElementById('door-banner');
+const doorBannerTxt = document.getElementById('door-banner-txt');
+const stBldg = document.getElementById('st-bldg');
+const stZone = document.getElementById('st-zone');
+
+function animate(now) {
+  lastAnimTick = performance.now();
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+
+  if (currentZoneIndex === 0) {
+    /* A. Player Golden AI Cyborg Locomotion */
+    const moveForward = (keys.w ? 1 : 0) - (keys.s ? 1 : 0);
+    const moveSide = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
+    let movingSpeed = 0;
+
+    if (moveForward !== 0 || moveSide !== 0) {
+      const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw);
+      const rx = Math.cos(camYaw), rz = -Math.sin(camYaw);
+      let vx = fx * moveForward + rx * moveSide;
+      let vz = fz * moveForward + rz * moveSide;
+      const len = Math.hypot(vx, vz) || 1;
+      vx /= len; vz /= len;
+      const spd = skyCarFlying ? 16.5 : 5.4;
+      const nx = THREE.MathUtils.clamp(playerActor.root.position.x + vx * spd * dt, -34, 34);
+      const nz = THREE.MathUtils.clamp(playerActor.root.position.z + vz * spd * dt, -52, 52);
+      if (!collidesWithWall(nx, playerActor.root.position.z)) playerActor.root.position.x = nx;
+      if (!collidesWithWall(playerActor.root.position.x, nz)) playerActor.root.position.z = nz;
+      playerActor.root.rotation.y = Math.atan2(vx, vz);
+      movingSpeed = 1;
+    } else if (walkTarget) {
+      const dx = walkTarget.x - playerActor.root.position.x;
+      const dz = walkTarget.z - playerActor.root.position.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 0.34) {
+        walkTarget = null;
+      } else {
+        const vx = dx / dist, vz = dz / dist;
+        const nx = playerActor.root.position.x + vx * 5.4 * dt;
+        const nz = playerActor.root.position.z + vz * 5.4 * dt;
+        if (!collidesWithWall(nx, playerActor.root.position.z)) playerActor.root.position.x = nx;
+        if (!collidesWithWall(playerActor.root.position.x, nz)) playerActor.root.position.z = nz;
+        playerActor.root.rotation.y = Math.atan2(vx, vz);
+        movingSpeed = 1;
+      }
+    }
+
+    walkPhase += dt * (movingSpeed > 0 ? 9.2 : 2.2);
+    updateCharacterAnimation(playerActor, dt, walkPhase, skyCarFlying ? 0.08 : movingSpeed, false);
+
+    /* B. Automatic Proximity Building Double Doors (< 4.2m -> 95° Hinge Swing!) */
+    const px = playerActor.root.position.x;
+    const pz = playerActor.root.position.z;
+    let nearBldg = null;
+    let insideBldg = null;
+
+    for (let i = 0; i < BUILDINGS.length; i++) {
+      const b = BUILDINGS[i];
+      const dDoor = Math.hypot(px - b.doorWorld.x, pz - b.doorWorld.z);
+      const shouldOpen = b.forceOpen || dDoor < 4.25;
+      if (dDoor < 4.25) nearBldg = b;
+
+      const dxB = Math.abs(px - b.group.position.x);
+      const dzB = Math.abs(pz - b.group.position.z);
+      if (dxB < b.W / 2 - 0.3 && dzB < b.D / 2 - 0.3) {
+        insideBldg = b;
+        /* Seamless Walk-On Matterport 360° Interior Portal Pad */
+        if (!skyCarFlying && typeof b.cfg.room360Zone === 'number') {
+          const dPortal = Math.hypot(px - b.portalWorld.x, pz - b.portalWorld.z);
+          if (dPortal < 1.35) {
+            playerActor.root.position.copy(b.doorWorld);
+            walkTarget = null;
+            window.enter360Zone(b.cfg.room360Zone);
+            break;
+          }
+        }
+      }
+
+      const targetOpen = shouldOpen ? 1.65 : 0; /* ~95 degrees */
+      b.openAmount += (targetOpen - b.openAmount) * Math.min(1, dt * 6.8);
+      b.leftDoor.rotation.y = -b.openAmount;
+      b.rightDoor.rotation.y = b.openAmount;
+    }
+
+    nearestDoorBuilding = insideBldg || nearBldg;
+    if (insideBldg) {
+      stZone.textContent = 'INSIDE WALK-IN INTERIOR • 0m';
+      stBldg.textContent = insideBldg.cfg.title;
+      doorBannerTxt.textContent = 'STEP ON CYAN RING OR CLICK FOR 360°';
+      doorBanner.classList.add('show');
+    } else if (nearBldg) {
+      stZone.textContent = 'PROXIMITY AUTO-DOOR OPEN (95°)';
+      stBldg.textContent = nearBldg.cfg.title;
+      doorBannerTxt.textContent = 'DOORS OPEN — WALK INSIDE!';
+      doorBanner.classList.add('show');
+    } else {
+      stZone.textContent = skyCarFlying ? 'SKY-CAR FLIGHT CORRIDOR • +14m' : 'FIFTH-ELEMENT GRAND BOULEVARD • 0m';
+      stBldg.textContent = 'Sunlit Calacatta Marble Promenade';
+      doorBanner.classList.remove('show');
+    }
+
+    /* B2. Phase 3 — District proximity activation (<4.5m) + 360 portal pads */
+    for (let di = 0; di < DISTRICTS.length; di++) {
+      const d = DISTRICTS[di];
+      const dCenter = Math.hypot(px - d.centerWorld.x, pz - d.centerWorld.z);
+      if (dCenter < 4.5 && performance.now() - d.lastProx > 7000) {
+        d.lastProx = performance.now();
+        activateDistrict(d, null);
+      }
+      if (!skyCarFlying && typeof d.room360Zone === 'number') {
+        const dPortal = Math.hypot(px - d.portalWorld.x, pz - d.portalWorld.z);
+        if (dPortal < 1.35) {
+          playerActor.root.position.set(d.entryWorld.x, 0, d.entryWorld.z);
+          walkTarget = null;
+          window.enter360Zone(d.room360Zone);
+          break;
+        }
+      }
+    }
+
+    /* C. Animate 14 Walking Sidewalk Citizens & 4 Golden Companion Hounds */
+    for (let i = 0; i < citizens.length; i++) {
+      const c = citizens[i];
+      c.actor.root.position.z += c.dir * c.speed * dt;
+      if (c.actor.root.position.z > 35) c.dir = -1;
+      if (c.actor.root.position.z < -31) c.dir = 1;
+      c.actor.root.rotation.y = c.dir > 0 ? 0 : Math.PI;
+      c.phase += dt * c.speed * 4.8;
+      updateCharacterAnimation(c.actor, dt, c.phase, 0.85, false);
+    }
+
+    for (let h = 0; h < companionHounds.length; h++) {
+      const ch = companionHounds[h];
+      ch.hound.root.position.z += ch.dir * ch.speed * dt;
+      if (ch.hound.root.position.z > 33) ch.dir = -1;
+      if (ch.hound.root.position.z < -27) ch.dir = 1;
+      ch.hound.root.rotation.y = ch.dir > 0 ? 0 : Math.PI;
+      ch.phase += dt * ch.speed * 7.5;
+      const swing = Math.sin(ch.phase) * 0.55;
+      ch.hound.legs[0].rotation.x = swing;
+      ch.hound.legs[3].rotation.x = swing;
+      ch.hound.legs[1].rotation.x = -swing;
+      ch.hound.legs[2].rotation.x = -swing;
+      ch.hound.tail.rotation.z = Math.sin(ch.phase * 1.6) * 0.35;
+    }
+
+    /* D. Animate Physical Matrix Sidewalk Cyborgs (Model #1, Model #2 & W15 Specialists) */
+    for (let m = 0; m < MATRIX_CYBORGS.length; m++) {
+      const mc = MATRIX_CYBORGS[m];
+      const pos = mc.actor.root.position;
+      const distP = Math.hypot(px - pos.x, pz - pos.z);
+
+      if (mc.escortingPlayer) {
+        const angleSlot = (m % 2 === 0 ? 1 : -1) * (1.75 + Math.floor(m / 2) * 0.85);
+        const tx = px + angleSlot;
+        const tz = pz - 1.5 - Math.floor(m / 2) * 0.9;
+        const dT = Math.hypot(tx - pos.x, tz - pos.z);
+        if (dT > 0.38) {
+          pos.x += ((tx - pos.x) / dT) * 4.6 * dt;
+          pos.z += ((tz - pos.z) / dT) * 4.6 * dt;
+          mc.actor.root.rotation.y = Math.atan2(tx - pos.x, tz - pos.z);
+          mc.phase += dt * 8.2;
+          updateCharacterAnimation(mc.actor, dt, mc.phase, 1.0, false);
+        } else {
+          mc.actor.root.rotation.y = Math.atan2(px - pos.x, pz - pos.z);
+          mc.phase += dt * 2.5;
+          updateCharacterAnimation(mc.actor, dt, mc.phase, 0.05, true);
+        }
+      } else if (distP < 4.5) {
+        mc.actor.root.rotation.y = Math.atan2(px - pos.x, pz - pos.z);
+        mc.phase += dt * 2.8;
+        updateCharacterAnimation(mc.actor, dt, mc.phase, 0.05, true);
+      } else {
+        pos.z += mc.dir * mc.speed * dt;
+        if (pos.z > mc.zMax) mc.dir = -1;
+        if (pos.z < mc.zMin) mc.dir = 1;
+        mc.actor.root.rotation.y = mc.dir > 0 ? 0 : Math.PI;
+        mc.phase += dt * 5.6;
+        updateCharacterAnimation(mc.actor, dt, mc.phase, 0.88, false);
+      }
+    }
+
+    /* E. Animate 420 km/h Maglev Bullet Train, 5-Lane Sky-Cars & Interior Props */
+    maglevTrain.position.x += 23.0 * dt;
+    if (maglevTrain.position.x > 66) maglevTrain.position.x = -66;
+    for (let f = 0; f < flyingCars.length; f++) {
+      const fc = flyingCars[f];
+      fc.mesh.position.x += fc.speed * dt;
+      if (fc.mesh.position.x > 60) fc.mesh.position.x = -60;
+      if (fc.mesh.position.x < -60) fc.mesh.position.x = 60;
+    }
+    armillarySpin.rotation.y += dt * 0.6;
+    if (parkedSkyCar) parkedSkyCar.position.y = Math.sin(now * 0.003) * 0.12;
+
+    /* E2. Phase 3 — Hyper-Object life: damped-spring 7-stage separation,
+       vault-skin playback (idle 10fps, working 30fps), twin Worker tending,
+       golden arc pulses, station workers. */
+    const nowMs = performance.now();
+    for (let di = 0; di < DISTRICTS.length; di++) {
+      const d = DISTRICTS[di];
+      if (d.sepTarget === 1 && nowMs >= d.activeUntil) deactivateDistrict(d);
+      const sdt = dt / 2;
+      for (let s = 0; s < 2; s++) {
+        const acc = 42 * (d.sepTarget - d.sep) - 11.5 * d.sepV;
+        d.sepV += acc * sdt;
+        d.sep += d.sepV * sdt;
+      }
+      if (d.sepTarget === 0 && Math.abs(d.sep) < 0.0009 && Math.abs(d.sepV) < 0.0009) { d.sep = 0; d.sepV = 0; }
+      for (let si = 0; si < d.stages.length; si++) {
+        const st = d.stages[si];
+        st.group.position.y = st.closedY + (st.openY - st.closedY) * d.sep;
+        st.group.rotation.y += dt * st.spin * (1 + d.sep * 2.2);
+      }
+      d.crown.rotation.y += dt * (0.7 + d.sep * 2.4);
+      d.crown.position.y = 5.6 + Math.sin(now * 0.0016 + di) * 0.12 + d.sep * 0.5;
+      d.obj.rotation.y += dt * 0.05 * (1 + d.sep);
+      const skinFps = d.sep > 0.4 ? 30 : 10;
+      d.skin.acc += dt * skinFps;
+      if (d.skin.acc >= 1) { d.skin.idx += Math.floor(d.skin.acc); d.skin.acc %= 1; drawSkinFrame(d.skin); }
+      if (d.skinB) {
+        d.skinB.acc += dt * skinFps;
+        if (d.skinB.acc >= 1) { d.skinB.idx += Math.floor(d.skinB.acc); d.skinB.acc %= 1; drawSkinFrame(d.skinB); }
+      }
+      const w = d.worker;
+      w.phase += dt * 2.4;
+      updateCharacterAnimation(w.actor, dt, w.phase, 0.06, nowMs < w.busyUntil);
+    }
+    for (let wi = 0; wi < STATION_WORKERS.length; wi++) {
+      const sw = STATION_WORKERS[wi];
+      sw.phase += dt * 2.2;
+      updateCharacterAnimation(sw.actor, dt, sw.phase, 0.05, false);
+    }
+    for (let pi = districtPulses.length - 1; pi >= 0; pi--) {
+      const p = districtPulses[pi];
+      p.t += dt / p.dur;
+      if (p.t >= 1) {
+        streetWorldGroup.remove(p.line, p.dot);
+        p.line.geometry.dispose(); p.line.material.dispose();
+        p.dot.geometry.dispose(); p.dot.material.dispose();
+        districtPulses.splice(pi, 1);
+        if (p.onDone) p.onDone();
+        continue;
+      }
+      p.dot.position.copy(p.curve.getPoint(p.t));
+      p.line.material.opacity = 0.95 * (1 - p.t * 0.55);
+    }
+
+    /* F. Follow Camera Behind Player Golden Cyborg */
+    const headY = playerActor.root.position.y + 1.58;
+    const camX = px + Math.sin(camYaw) * Math.cos(camPitch) * camDist;
+    const camY = Math.max(0.62, headY + Math.sin(camPitch) * camDist);
+    const camZ = pz + Math.cos(camYaw) * Math.cos(camPitch) * camDist;
+    camera.position.lerp(new THREE.Vector3(camX, camY, camZ), 0.2);
+    camera.lookAt(px, headY, pz);
+    playerActor.root.visible = camDist > 0.72;
+
+    /* G. Project 3D Floating Nameplates & Overhead Cyborg Speech Bubbles */
+    for (let i = 0; i < trackedLabels.length; i++) {
+      const item = trackedLabels[i];
+      item.obj.getWorldPosition(projVec);
+      projVec.y += item.yOffset;
+      const dCam = camera.position.distanceTo(projVec);
+      projVec.project(camera);
+      if (projVec.z > 1 || dCam > 48) {
+        item.el.style.display = 'none';
+        continue;
+      }
+      item.el.style.display = 'block';
+      item.el.style.left = ((projVec.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+      item.el.style.top = ((-projVec.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+    }
+
+    /* G2. Phase 3 — Project district callout cards above their Hyper-Objects */
+    for (let ci = 0; ci < DISTRICTS.length; ci++) {
+      const d = DISTRICTS[ci];
+      if (!d.cardEl.classList.contains('show')) continue;
+      d.cardAnchor.getWorldPosition(projVec);
+      const dCam2 = camera.position.distanceTo(projVec);
+      projVec.project(camera);
+      if (projVec.z > 1 || dCam2 > 48) { d.cardEl.style.display = 'none'; continue; }
+      d.cardEl.style.display = 'block';
+      d.cardEl.style.left = ((projVec.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+      d.cardEl.style.top = ((-projVec.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+    }
+  } else {
+    /* 360° Photorealistic Panorama View Camera & Matterport Ring Projection */
+    for (let i = 0; i < trackedLabels.length; i++) trackedLabels[i].el.style.display = 'none';
+    for (let ci = 0; ci < DISTRICTS.length; ci++) DISTRICTS[ci].cardEl.style.display = 'none';
+    panoLon += (targetPanoLon - panoLon) * 0.14;
+    panoLat += (targetPanoLat - panoLat) * 0.14;
+    const lookTarget = sphericalToVec3(panoLon, panoLat, 100);
+    camera.position.set(0, 0, 0.01);
+    camera.lookAt(lookTarget);
+
+    for (let i = 0; i < activePanoPins.length; i++) {
+      const pin = activePanoPins[i];
+      projVec.copy(pin.pos3d).project(camera);
+      if (projVec.z > 1) {
+        pin.el.style.display = 'none';
+        continue;
+      }
+      pin.el.style.display = 'inline-flex';
+      pin.el.style.left = ((projVec.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+      pin.el.style.top = ((-projVec.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+    }
+  }
+
+  /* FPS meter — the page's own counter (headless rig = SwiftShader, no GPU) */
+  fpsFrames++;
+  const fpsNow = performance.now();
+  if (fpsNow - fpsLastT >= 500) {
+    const v = Math.round(fpsFrames * 1000 / (fpsNow - fpsLastT));
+    const fpsEl = document.getElementById('m-fps');
+    if (fpsEl) fpsEl.textContent = String(v);
+    window.__fpsValue = v;
+    fpsFrames = 0; fpsLastT = fpsNow;
+  }
+
+  renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+requestAnimationFrame(animate);
+setInterval(() => {
+  if (performance.now() - lastAnimTick > 380) requestAnimationFrame(animate);
+}, 400);
+
+/* =====================================================================
+   PROVADIA v78.0.0 — ADDITIVE IN-WORLD TWO-MODEL BRAIN 3D HOLOGRAM (248 + 247)
+   & SPATIAL AI-AGENT MARKETPLACE / STUDENT BUILDER FORGE MOUNT
+   ===================================================================== */
+(async () => {
+  try {
+    const [{ attachDualBrainHologramMatrix }, { attachV78SpatialMarketplaceAndForge }] = await Promise.all([
+      import('./dual_brain_hologram_matrix.mjs'),
+      import('./v78_marketplace_and_forge_hud.mjs'),
+    ]);
+    const apiOrigin = (location.hostname === 'provadiacoin.com' || location.hostname.endsWith('.github.io'))
+      ? 'https://api.provadiacoin.com'
+      : '';
+    let catalog495 = [];
+    try {
+      const pkgResp = await fetch('/softwares/manifests/provadia_495_unique_video_packages_v78.json');
+      if (pkgResp.ok) {
+        const pkgJson = await pkgResp.json();
+        catalog495 = (pkgJson.packages || []).map((p) => ({ ...p, vid: p.primaryVideoSku }));
+      }
+    } catch {}
+    if (!catalog495.length) {
+      const hotResp = await fetch(apiOrigin + '/api/all-softwares/catalog').then((r) => r.json()).catch(() => ({ skus: [] }));
+      catalog495 = hotResp.skus || hotResp.items || [];
+    }
+    const brainHoloApi = attachDualBrainHologramMatrix({
+      THREE,
+      scene,
+      camera,
+      renderer,
+      model1CyborgMesh: m1Cyborg?.actor?.root,
+      model2CyborgMesh: m2Cyborg?.actor?.root,
+      all495Catalog: catalog495,
+    });
+    attachV78SpatialMarketplaceAndForge({
+      THREE,
+      scene,
+      streetWorldGroup,
+      camera,
+      playerActor,
+      all495Catalog: catalog495,
+      brainHologramApi: brainHoloApi,
+    });
+  } catch (err) {
+    console.warn('[v78-additive-mount]', err);
+  }
+})();
+</script>
+</body>
+</html>

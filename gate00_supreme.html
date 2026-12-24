@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROVADIA — GATE-00 Living Civilization &amp; 495-Engine Horological Globe</title>
+<meta property="og:title" content="PROVADIA v79.0 — 173+ Multi-Floor 3D Worlds &amp; 495 Free AI Softwares">
+<meta property="og:description" content="Walk inside a sunlit Fifth-Element 3D Metropolis with Glass Elevators, 420 km/h Maglev, 495 Free Unlocked Softwares ($0.00), 3,600 AI RPG Quests, and 2 Walking Sovereign AI Models.">
+<meta property="og:image" content="https://provadiacoin.com/assets/photoreal_plates_v73/plate_15_gate00_photoreal_globe.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 /* DOOR HARDENING — earliest-possible tap buffer. This runs before the body
    parses, so even a tap that lands while the document is still arriving is
@@ -215,7 +219,7 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
     <div class="ruler-actions">
       <button class="crown-btn" type="button" id="zoomGearsBtn">DEEP-ZOOM 495 GEARS</button>
       <button class="crown-btn" type="button" id="flipCoinBtn">FLIP 180° SOVEREIGN COIN (P)</button>
-      <a class="crown-btn" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener">CUSTOMER SUPPORT</a>
+      <a class="crown-btn" href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener">CUSTOMER SUPPORT</a>
     </div>
   </footer>
 </div>
@@ -224,8 +228,12 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
 <div class="modal-backdrop" id="passportModal">
   <div class="modal-card">
     <div class="modal-title" id="passportModalTitle">Citizen Passport Entrance</div>
-    <div class="modal-sub">Mandatory Citizen Passport authentication law active (zero <code>?enter=1</code> bypass). Purchasing is closed in Rehearsal Mode (<code>signAllowed: false</code>, $0.00 spend).</div>
+    <div class="modal-sub">Mandatory Citizen Passport authentication law active (zero <code>?enter=1</code> bypass). All 495 in-city softwares &amp; 173+ multi-floor worlds are 100% Free &amp; Unlocked ($0.00). Optional ownership checkout is LIVE (<code>signAllowed: true</code>).</div>
     <input class="modal-input" id="citizenAliasInput" type="text" placeholder="Enter Citizen Passport Handle (anonymous, 0 personal names exposed)...">
+    <label style="display:flex;gap:8px;align-items:center;font-size:11px;color:#d8d0be;margin:6px 0 10px;cursor:pointer;justify-content:center;">
+      <input type="checkbox" id="ageTermsAck" checked style="accent-color:#f5c85b;">
+      <span>I confirm I am 13+ and accept <a href="/legal/terms.html" target="_blank" style="color:#f5c85b;">Terms</a> &amp; <a href="/legal/privacy.html" target="_blank" style="color:#f5c85b;">Privacy</a> (Essential Session Only).</span>
+    </label>
     <div class="modal-grid">
       <button class="crown-btn" type="button" style="grid-column:1/-1;padding:13px 12px;font-size:13px;font-weight:900;letter-spacing:0.14em;color:#140c02;background:linear-gradient(180deg,#fce69e 0%,#d79f2b 52%,#875c09 100%);border:1.5px solid #fff2c2;box-shadow:0 0 22px rgba(245,200,91,0.5)" onclick="completePassportSignIn('/v77-hypercity/')">SIGN IN &amp; ENTER PROVADIA</button>
       <button class="crown-btn" type="button" style="grid-column:1/-1" onclick="closeModals()">RETURN TO GLOBE</button>
@@ -240,8 +248,19 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
     const cleanUrl = window.location.pathname + window.location.hash;
     window.history.replaceState({}, document.title, cleanUrl);
   }
-  window.FOUNDER_LIVE_CHECKOUT_GATE = 'REHEARSAL';
-  window.PROVADIA_SIGN_ALLOWED = false;
+  window.FOUNDER_LIVE_CHECKOUT_GATE = 'LIVE';
+  window.PROVADIA_SIGN_ALLOWED = true;
+  try {
+    const qp0 = new URLSearchParams(window.location.search);
+    if (qp0.get('ref')) sessionStorage.setItem('provadia_w19_ref', qp0.get('ref'));
+    if (qp0.get('dest') || qp0.get('sku') || qp0.get('ref')) {
+      sessionStorage.setItem('provadia_pending_deeplink', JSON.stringify({
+        dest: qp0.get('dest') || '',
+        sku: qp0.get('sku') || '',
+        ref: qp0.get('ref') || ''
+      }));
+    }
+  } catch (e) {}
 
   const canvas = document.getElementById('globeCanvas');
   const ctx = canvas.getContext('2d');
@@ -591,12 +610,24 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
     document.getElementById('passportModal').classList.remove('open');
   };
   window.completePassportSignIn = function(dest){
+    const ackEl = document.getElementById('ageTermsAck');
+    if (ackEl && !ackEl.checked) { ackEl.focus(); return; }
     const alias = (document.getElementById('citizenAliasInput').value || 'CITIZEN-PASSPORT').trim();
     sessionStorage.setItem('provadia_citizen_passport', alias);
+    sessionStorage.setItem('provadia_shield_session', 'PRV-SESS-' + alias);
     let finalDest = dest;
     try {
-      const rt = new URLSearchParams(window.location.search).get('return_tool');
-      if (rt) finalDest = dest + (dest.indexOf('?') === -1 ? '?' : '&') + 'open_tool=' + encodeURIComponent(rt);
+      const qs = new URLSearchParams(window.location.search);
+      const fwd = new URLSearchParams();
+      if (qs.get('return_tool')) fwd.set('open_tool', qs.get('return_tool'));
+      if (qs.get('dest')) fwd.set('dest', qs.get('dest'));
+      if (qs.get('sku')) fwd.set('sku', qs.get('sku'));
+      if (qs.get('ref')) {
+        sessionStorage.setItem('provadia_w19_ref', qs.get('ref'));
+        fwd.set('ref', qs.get('ref'));
+      }
+      const fStr = fwd.toString();
+      if (fStr) finalDest = dest + (dest.indexOf('?') === -1 ? '?' : '&') + fStr;
     } catch (e) {}
     window.location.href = finalDest;
   };
