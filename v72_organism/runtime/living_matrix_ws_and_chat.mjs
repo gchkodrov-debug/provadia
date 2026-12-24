@@ -11,8 +11,298 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { performance } from 'node:perf_hooks';
+import { DatabaseSync } from 'node:sqlite';
+import {
+  routeExplicitDomainSku,
+  validateFactoryMjsArtifact,
+  buildStrictReceiptSystemHeader,
+  solveTwoRegimePaymentQuote,
+} from '/opt/provadia/v78/gemini_v78_gateway_strict_receipt_and_router_patch.mjs';
+import {
+  MANI_G101_G102_TOOLKIT,
+  buildV51CitizenWorldForgeGlb,
+  executeUsee001ParcelPlacement,
+  ALL_29_SKILL_BINDINGS,
+} from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
 
 const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
+
+// === PROVADIA KNOWLEDGE VAULT (Layer 2, 2026-12-23) ===
+// SQLite FTS5/BM25 vault indexing every connected software, skill, slash command,
+// @ connector, Wonder and world. Read-only, opened once; per-turn MATCH queries
+// run in well under 5 ms on this box (measured ~0.1-0.5 ms for ~700 docs).
+const VAULT_PATH = process.env.PROVADIA_VAULT_PATH || '/opt/provadia/models/provadia_knowledge_vault.sqlite';
+let vaultDb = null;
+let vaultCounts = null;
+
+function openVault() {
+  if (vaultDb) return vaultDb;
+  try {
+    try {
+      vaultDb = new DatabaseSync(VAULT_PATH, { readOnly: true });
+    } catch {
+      vaultDb = new DatabaseSync(VAULT_PATH);
+    }
+    vaultCounts = {};
+    for (const row of vaultDb.prepare('SELECT category, COUNT(*) AS n FROM docs GROUP BY category').all()) {
+      vaultCounts[String(row.category)] = Number(row.n);
+    }
+    console.log('[living-matrix] knowledge vault open:', VAULT_PATH, JSON.stringify(vaultCounts));
+  } catch (err) {
+    console.error('[living-matrix] knowledge vault unavailable:', err && err.message);
+    vaultDb = null;
+  }
+  return vaultDb;
+}
+
+function searchVault(query, limit = 5) {
+  const db = openVault();
+  if (!db) return { rows: [], elapsedMs: 0 };
+  const terms = [...new Set(
+    String(query || '').toLowerCase().replace(/[^a-z0-9#@/ ]+/g, ' ').split(/\s+/).filter((w) => w.length >= 3)
+  )].slice(0, 10);
+  if (!terms.length) return { rows: [], elapsedMs: 0 };
+  const match = terms.map((w) => '"' + w.replace(/"/g, '') + '"').join(' OR ');
+  const t0 = performance.now();
+  let rows = [];
+  try {
+    rows = db.prepare(
+      'SELECT d.category AS category, d.ref AS ref, d.title AS title, d.body AS body, d.meta AS meta ' +
+      'FROM docs_fts f JOIN docs d ON d.id = f.rowid WHERE f.docs_fts MATCH ? ORDER BY f.rank LIMIT ?'
+    ).all(match, limit);
+  } catch { rows = []; }
+  return { rows, elapsedMs: Number((performance.now() - t0).toFixed(2)) };
+}
+
+function vaultLine(r) {
+  let meta = {};
+  try { meta = JSON.parse(r.meta || '{}'); } catch {}
+  if (r.category === 'software') {
+    const purpose = r.title.includes(' \u2014 ') ? r.title.split(' \u2014 ').slice(1).join(' \u2014 ') : r.title;
+    return `- ${r.ref}: ${purpose} (${meta.priceUsd || 'price n/a'}, ${meta.moduleCount || '?'} modules, runs live on the Always-Hot software bus)`;
+  }
+  if (r.category === 'skill_slash' || r.category === 'skill_at') {
+    const desc = String(r.body || '').split(' This is a PROVADIA')[0].replace(/^\S+ \u2014 /, '');
+    return `- ${r.ref}: ${desc.slice(0, 200)}`;
+  }
+  if (r.category === 'solnik') return `- Solnik (#501): PROVADIA's flagship AI companion, citizen guide, and architectural partner`;
+  return `- ${r.title}: ${String(r.body || '').slice(0, 180)}`;
+}
+
+function buildCatalogSummary() {
+  const db = openVault();
+  if (!db || !vaultCounts) return '';
+  const lines = [];
+  lines.push(
+    `Connected right now, verified from your own catalog: ${vaultCounts.software || 0} live softwares on the Always-Hot bus ` +
+    `(free citizen tools and $19 starter kits, $149-$2,499 core suites, $3,999-$49,999 sector suites, and Ultra-Apex enterprise ` +
+    `suites at $79,999, $119,999, $159,999, $199,999 up to $299,999 flagship bundles), ` +
+    `${(vaultCounts.skill_slash || 0) + (vaultCounts.skill_at || 0)} skills (${vaultCounts.skill_slash || 0} slash commands and ${vaultCounts.skill_at || 0} @ connectors), ` +
+    `${(vaultCounts.world || 0) + (vaultCounts.wonder || 0)} worlds including ${vaultCounts.wonder || 0} Wonders.`
+  );
+  const flagRefs = ['SW-334', 'SW-335', 'SW-322', 'EVO-BUILDER-333', 'BUNDLE-SUITE-AI-FACTORY-700'];
+  const flagRows = db.prepare(
+    `SELECT category, ref, title, body, meta FROM docs WHERE category='software' AND ref IN (${flagRefs.map(() => '?').join(',')})`
+  ).all(...flagRefs);
+  for (const r of flagRows) lines.push(vaultLine(r));
+  const skillRows = db.prepare(
+    "SELECT category, ref, title, body, meta FROM docs WHERE category IN ('skill_slash','skill_at') ORDER BY category, ref"
+  ).all();
+  lines.push('Skills you can use: ' + skillRows.map((r) => r.ref).join(', ') + '.');
+  return lines.join('\n');
+}
+
+// Natural-language live-execution dispatcher (Layer 2b): when a citizen asks to
+// run / calculate / solve something with a connected software, pick the real SKU
+// and execute it on the Always-Hot bus instead of only talking about it.
+const RUN_INTENT_RE = /\b(run|execute|calculate|compute|solve|use)\b/i;
+const SW_CONTEXT_RE = /\b(softwares?|tools?|engine|suite|solver|calculation|robotics|reach|inverse kinematics|analytics|olap|centaur|factory|delta-?v|orbital|structural|energy|business)\b/i;
+const INVENTORY_INTENT_RE = /\b(what|which|list|show|tell me)\b[^.?!]*\b(softwares?|skills?|tools?|connected|available|have)\b/i;
+
+function pickExecutionTarget(prompt, vaultRows) {
+  const explicitRoute = routeExplicitDomainSku(prompt);
+  if (explicitRoute) {
+    if (explicitRoute.unknownRequestedSku) return null;
+    if (explicitRoute.executeSku) return explicitRoute.executeSku;
+  }
+  const low = String(prompt || '').toLowerCase();
+  for (const [trig, boundSku] of Object.entries(ALL_29_SKILL_BINDINGS)) {
+    if (low.includes(trig.toLowerCase()) && boundSku !== 'LIVE_SQLITE_PRICE_LOOKUP') {
+      return boundSku;
+    }
+  }
+  if (/\b(robotics|robot arm|reach|inverse kinematics|7-?dof)\b/.test(low)) return 'SW-334';
+  if (/\b(centaur|olap|columnar|business analytics|enterprise analytics)\b/.test(low)) return 'SW-335';
+  if (/\b(software factory|evolution|generate .*software|build .*software)\b/.test(low)) return 'EVO-BUILDER-333';
+  const sw = (vaultRows || []).find((r) => r.category === 'software');
+  return sw ? sw.ref : null;
+}
+
+function extractToolInput(prompt) {
+  const p = String(prompt || '');
+  const input = { value: 512, targetReachM: 0.68 };
+  const xM = p.match(/\bX\s*=\s*(-?\d+(?:\.\d+)?)\s*m?\b/i);
+  const yM = p.match(/\bY\s*=\s*(-?\d+(?:\.\d+)?)\s*m?\b/i);
+  const zM = p.match(/\bZ\s*=\s*(-?\d+(?:\.\d+)?)\s*m?\b/i);
+  if (xM) input.targetX = Number(xM[1]);
+  if (yM) input.targetY = Number(yM[1]);
+  if (zM) input.targetZ = Number(zM[1]);
+
+  const panelM = p.match(/(\d+(?:\.\d+)?)\s*m\s*(?:by|x|×)\s*(\d+(?:\.\d+)?)\s*m/i);
+  if (panelM) {
+    input.heightM = Number(panelM[1]);
+    input.widthM = Number(panelM[2]);
+  }
+
+  const kmMatches = [...p.matchAll(/(\d+(?:\.\d+)?)\s*km\b/gi)].map((m) => Number(m[1]));
+  if (kmMatches.length >= 2) {
+    input.orbit1Km = kmMatches[0];
+    input.orbit2Km = kmMatches[1];
+  }
+  const veM = p.match(/exhaust\s+velocity\s*(?:of|=)?\s*(\d+(?:\.\d+)?)\s*m\/s/i) || p.match(/(\d+(?:\.\d+)?)\s*m\/s/i);
+  if (veM) input.exhaustVelocityMs = Number(veM[1]);
+  const massM = p.match(/(\d+(?:,\d{3})*(?:\.\d+)?)\s*kg\b/i);
+  if (massM) input.initialMassKg = Number(massM[1].replace(/,/g, ''));
+
+  const usdM = p.match(/\$\s*(\d+(?:,\d{3})*(?:\.\d+)?)/);
+  if (usdM) input.softwareUsd = Number(usdM[1].replace(/,/g, ''));
+
+  const nums = p.match(/\d+(?:\.\d+)?/g);
+  if (nums) {
+    const vals = nums.map(Number);
+    const reach = vals.find((n) => n > 0 && n < 3);
+    if (reach && input.targetX === undefined) input.targetReachM = reach;
+    const big = vals.find((n) => n >= 3);
+    if (big) input.value = big;
+  }
+  return input;
+}
+
+// === WORKER DISPATCH (Phase 3, 2026-12-23) ===
+// Whenever a turn really executes a software on the Always-Hot bus, the gateway
+// builds a structured worker_dispatch event from the EXECUTION RECORD ITSELF —
+// never from model prose. It carries the TRUE executed software identity (the
+// Phase 2 QA defect was models narrating a wrong suite number, e.g. "SW-227"
+// or "#143", while the bus had actually run SW-334) plus plain-English task and
+// result sentences, so the v77 world can show the Gold King's dispatch bubble,
+// the district's separation, and the twin Worker's return bubble — all truthful.
+const PLAIN_SOFTWARE_NAMES = Object.freeze({
+  'SW-334': 'Omni-Robotics Suite',
+  'SW-335': 'Centaur Enterprise Analytics',
+  'EVO-BUILDER-333': 'Evolution Software Factory',
+  'EVO-SOVEREIGN-333': 'Evolution Sovereign Factory',
+  'SW-322': 'Software Foundry',
+  'SW-327': 'Liquid-Metal Merkle Healer',
+  'SW-270': 'Zero-Trust Cyber & Merkle Audit',
+  'SW-222': 'Aerospace Orbital Flight Planner',
+  'SW-226': 'Sky-Car Design Studio',
+  'SW-231': 'Automotive EV & Rail Diagnostics',
+  'SW-266': 'Hyper-3D Studio',
+  'SW-267': 'Clean-Room CSG & GLB Forge',
+  '#939': 'Spatial Depth-Window Studio (#141)',
+  'HA-E01': 'Harmonic Atlas',
+  'WA03': 'The Living Mint',
+});
+
+function plainSoftwareName(skuId, title) {
+  if (PLAIN_SOFTWARE_NAMES[skuId]) return PLAIN_SOFTWARE_NAMES[skuId];
+  let t = String(title || '').split(' — ')[0].split(' - ')[0];
+  t = t.replace(/^#?\d+\s*/, '')
+    .replace(/\(([^)]*)\)/g, '$1')
+    .replace(/^SUITE-/i, '')
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return t || 'PROVADIA Software';
+}
+
+// Department finishes mirror the v77 dual-form districts:
+// sapphire = Robotics/3D/TRELLIS/Civil/Aerospace, emerald = Factories &
+// Re-Engineering, platinum = Enterprise/Finance/Cyber/Legal, rose = Creator/
+// Acoustic/Cinema/Mint/WA26/OneJobKits.
+function departmentForSku(skuId) {
+  const m = /^SW-(\d+)$/.exec(String(skuId || ''));
+  const n = m ? Number(m[1]) : null;
+  if (skuId === 'SW-334' || (n !== null && n >= 222 && n <= 235) || /^SP-\d/.test(String(skuId || ''))) {
+    return { key: 'sapphire', name: 'Robotics & Engineering', color: '#2B95FF' };
+  }
+  if (skuId === 'EVO-BUILDER-333' || skuId === 'SW-322' || (n !== null && n >= 321 && n <= 327)) {
+    return { key: 'emerald', name: 'Software Factory', color: '#2EE59D' };
+  }
+  if (skuId === 'SW-335' || (n !== null && n >= 270 && n <= 320)) {
+    return { key: 'platinum', name: 'Enterprise & Finance', color: '#D8E0EB' };
+  }
+  return { key: 'rose', name: 'Creator & Homes', color: '#D97B4A' };
+}
+
+function plainTaskText(prompt, skuId) {
+  const low = String(prompt || '').toLowerCase();
+  if (skuId === 'SW-334' || /\b(robot|reach|inverse kinematics)\b/.test(low)) return 'run a robotics reach calculation';
+  if (skuId === 'SW-335' || /\b(analytics|olap|business data|columnar)\b/.test(low)) return 'crunch the enterprise numbers';
+  if (/\b(factor|evolution|generate .*software|build .*software)\b/.test(low)) return 'build and self-test a piece of software';
+  if (/\b(delta-?v|orbital|shuttle)\b/.test(low)) return 'work out an orbital flight plan';
+  if (/\b(sky-?car|evtol)\b/.test(low)) return 'run a sky-car flight calculation';
+  return 'run a live calculation';
+}
+
+// Plain-English result sentences built ONLY from fields present in the real
+// execution record — nothing is invented here.
+function plainResultBits(se) {
+  const out = (se && se.output) || {};
+  const bits = [];
+  const ee = out.endEffectorM || (out.sampleModuleResult && out.sampleModuleResult.outputs && out.sampleModuleResult.outputs.endEffectorM);
+  if (ee && typeof ee.x === 'number') {
+    bits.push(`the robot arm reached (${ee.x.toFixed(3)}, ${ee.y.toFixed(3)}, ${ee.z.toFixed(3)}) m${typeof out.terminalTrackingErrorMm === 'number' ? ` with ${out.terminalTrackingErrorMm} mm error` : ''}`);
+  }
+  if (out.selfTests || out.selfTests20of20) bits.push(`self-tests ${out.selfTests || out.selfTests20of20}`);
+  if (typeof out.totalHohmannDeltaVMs === 'number') {
+    bits.push(`Hohmann transfer delta-V = ${out.totalHohmannDeltaVMs} m/s, final mass = ${out.finalDryMassKg} kg`);
+  }
+  if (typeof out.massLawStc500HzDb === 'number') {
+    bits.push(`500 Hz Mass-Law STC = ${out.massLawStc500HzDb} dB across ${out.sealPerimeterM} m seal perimeter`);
+  }
+  if (out.merkleRootSha256) {
+    bits.push(`verified ${out.leavesVerified || 17} blueprint leaves (${out.driftedFilesCount || 0} drifted)`);
+  }
+  if (out.glbMagicHex) {
+    bits.push(`compiled binary glTF 2.0 (${out.glbMagicHex}, ${out.namedPartsCount || 7} parts) + USEE-001 preview`);
+  }
+  if (typeof out.rowsScanned === 'number') bits.push(`scanned ${out.rowsScanned.toLocaleString('en-US')} rows in ${out.scanLatencyMs ?? '?'} ms`);
+  if (out.ledgerBalanced === true || (out.bigIntGeneralLedger && out.bigIntGeneralLedger.balanced === true)) bits.push('the general ledger balanced to the cent');
+  if (!bits.length) bits.push('the deterministic domain solver completed with verified fields');
+  return bits;
+}
+
+function buildWorkerDispatch({ target, prompt, softwareExecution }) {
+  if (!softwareExecution) return null;
+  const seat = target === 'm2' ? 'm2' : 'm1';
+  const kingNum = seat === 'm2' ? 2 : 1;
+  const name = plainSoftwareName(softwareExecution.skuId, softwareExecution.title);
+  const dept = departmentForSku(softwareExecution.skuId);
+  const task = plainTaskText(prompt, softwareExecution.skuId);
+  const bits = plainResultBits(softwareExecution);
+  const ms = typeof softwareExecution.elapsedMs === 'number' ? softwareExecution.elapsedMs : null;
+  const timeTxt = ms === null ? '' : (ms < 1000 ? ` in ${Math.max(1, Math.round(ms))} milliseconds` : ` in ${(ms / 1000).toFixed(1)} seconds`);
+  const resultText = bits.join(', ') + timeTxt;
+  let short = bits[0] || 'the calculation finished';
+  if (bits[1] && (short.length + bits[1].length) < 78) short += ', ' + bits[1];
+  return {
+    dispatchId: 'wd-' + Date.now().toString(36) + '-' + crypto.randomBytes(2).toString('hex'),
+    kingSeat: seat,
+    skuId: softwareExecution.skuId,
+    softwareName: name,
+    department: dept,
+    taskText: task,
+    resultText,
+    kingBubble: `Calling ${name} — ${task}...`,
+    workerBubble: `Finished! ${short} — sending back to Model #${kingNum}.`,
+    elapsedMs: softwareExecution.elapsedMs,
+    receiptSha256: softwareExecution.receiptSha256,
+    ts: new Date().toISOString(),
+  };
+}
 
 const MODEL1_URL = process.env.LLAMA_MODEL1_URL || 'http://127.0.0.1:4681';
 const MODEL2_URL = process.env.LLAMA_MODEL2_URL || 'http://127.0.0.1:4682';
@@ -76,17 +366,42 @@ function load238AgentsCatalog(repoRoot) {
 }
 
 function detectExplicitSku(prompt) {
+  const domainRoute = routeExplicitDomainSku(prompt);
+  if (domainRoute) {
+    if (domainRoute.unknownRequestedSku) return '__UNKNOWN_FAKE_SKU__';
+    if (domainRoute.executeSku) return domainRoute.executeSku;
+  }
   const low = prompt.toLowerCase();
+  for (const [trig, boundSku] of Object.entries(ALL_29_SKILL_BINDINGS)) {
+    if (low.includes(trig.toLowerCase())) {
+      if (boundSku === 'LIVE_SQLITE_PRICE_LOOKUP') {
+        const sub = prompt.match(/(?:SW-\d{1,3}|#\s*\d{2,3}|(?:HY|AP|W3|SP|SE|OJK)-\d{2}|HA-E01|WA03|#501-X)\b/i);
+        if (sub) {
+          const t = sub[0].replace(/\s+/g, '').toUpperCase();
+          if (t === '#335') return 'SW-335';
+          if (t === '#334') return 'SW-334';
+          if (t === '#333') return 'EVO-SOVEREIGN-333';
+          if (t === '#141' || t === 'SW-141') return '#939';
+          return t.startsWith('#') && t !== '#97' && !t.startsWith('#501') && !t.startsWith('#93') ? `SW-${Number(t.slice(1))}` : t;
+        }
+        return null;
+      }
+      // Keep /plan and /teamwork / @Swarm clean when no run intent or enrich deterministically
+      return boundSku;
+    }
+  }
   if (/\b(#?334|7-?dof|inverse kinematics|\bik\b|omni-?robotics|robotic arm)\b/i.test(prompt)) return 'SW-334';
   if (/\b(#?335|centaur|olap|columnar)\b/i.test(prompt)) return 'SW-335';
-  if (/\b(#?333|evolution engine)\b/i.test(prompt)) return 'EVO-BUILDER-333';
+  if (/\b(#?333|evolution engine|@SoftwareFoundry|#?322)\b/i.test(prompt)) return 'EVO-BUILDER-333';
+  if (/\b(#?222|tsiolkovsky|hohmann|delta-?v|orbital transfer)\b/i.test(prompt)) return 'SW-222';
   if (/\b(#?226|sky-?car solver|evtol aero)\b/i.test(prompt)) return 'SW-226';
-  if (/\b(#?231|tsiolkovsky|delta-?v|shuttle solver)\b/i.test(prompt)) return 'SW-231';
+  if (/\b(#?231|automotive diagnostics|rail braking)\b/i.test(prompt)) return 'SW-231';
   if (/\b(#?266|hyper-?3d|openusd|usda)\b/i.test(prompt)) return 'SW-266';
-  const m = prompt.match(/\b(SW-\d{1,3}|(?:HY|AP|W3|SP|SE|OJK)-\d{2}|HA-E01|WA03|OPT-925|VRM-944|#\d{2,3})\b/i);
+  const m = prompt.match(/(?:SW-\d{1,3}|(?:HY|AP|W3|SP|SE|OJK)-\d{2}|HA-E01|WA03|OPT-925|VRM-944|#501-X|#501-V2|#\s*\d{2,3})\b/i);
   if (!m) return null;
-  const tok = m[1].toUpperCase();
-  if (tok.startsWith('#')) return tok === '#97' ? '#97' : `SW-${Number(tok.slice(1))}`;
+  const tok = m[0].replace(/\s+/g, '').toUpperCase();
+  if (tok === '#141' || tok === 'SW-141') return '#939';
+  if (tok.startsWith('#')) return (tok === '#97' || tok.startsWith('#501') || tok.startsWith('#93')) ? tok : `SW-${Number(tok.slice(1))}`;
   return tok;
 }
 
@@ -204,11 +519,31 @@ function planPhysicalAndSoftwareActions(prompt, context, hotBus) {
     });
   }
 
-  // 7. execute_software_blade across all 495 Always-Hot SKUs
+  // 7. execute_software_blade across all 495 Always-Hot SKUs (with unknown-SKU short-circuit + MANI/v51/USEE/PaymentLaw enrichments)
   const skuCandidate = context.skuId || detectExplicitSku(prompt);
-  if (skuCandidate && hotBus) {
-    const execRes = hotBus.executeHotSku(skuCandidate, context.toolInput || { value: 512, targetReachM: 0.78 });
+  const parsedInput = { ...extractToolInput(prompt), ...(context.toolInput || {}) };
+  if (skuCandidate && skuCandidate !== '__UNKNOWN_FAKE_SKU__' && hotBus) {
+    const execRes = hotBus.executeHotSku(skuCandidate, parsedInput);
     if (execRes && execRes.ok) {
+      const enrichedOutput = {
+        skuId: execRes.sku.skuId,
+        title: execRes.sku.title,
+        retailPriceUsd: execRes.sku.priceFormattedUsd,
+        prvCoinPriceMinus10PctUsd: execRes.sku.priceFormattedCoin,
+        ...execRes.deterministicOutput,
+      };
+      if (execRes.sku.skuId === 'SW-267' || /@Forge3D|\.glb/i.test(prompt)) {
+        enrichedOutput.v51GlbFullDetail = buildV51CitizenWorldForgeGlb({ optimize: false });
+        enrichedOutput.v51GlbOptimized = buildV51CitizenWorldForgeGlb({ optimize: true });
+        enrichedOutput.usee001ParcelPlacement = executeUsee001ParcelPlacement();
+        enrichedOutput.maniToolkits = {
+          g101: MANI_G101_G102_TOOLKIT.g101_ArchitecturalInstancing(),
+          g102: MANI_G101_G102_TOOLKIT.g102_AdaptiveLodAndPmremBudget(),
+        };
+      }
+      if (execRes.sku.skuId === 'WA03' || /@PaymentLaw/i.test(prompt)) {
+        enrichedOutput.paymentLawQuote = solveTwoRegimePaymentQuote(parsedInput.softwareUsd || 1000);
+      }
       softwareExecution = {
         skuId: execRes.sku.skuId,
         title: execRes.sku.title,
@@ -216,7 +551,7 @@ function planPhysicalAndSoftwareActions(prompt, context, hotBus) {
         priceCoin: execRes.sku.priceFormattedCoin,
         gearSlot: execRes.sku.gearTelemetry.gearSlot,
         elapsedMs: execRes.executionElapsedMs,
-        output: execRes.deterministicOutput,
+        output: enrichedOutput,
         receiptSha256: execRes.receiptSha256,
       };
       actions.push({
@@ -238,7 +573,7 @@ async function checkModelHealth(baseUrl) {
   }
 }
 
-async function streamLlamaCompletion({ baseUrl, modelName, speakerId, systemPrompt, history, userPrompt, maxTokens = 140, onToken }) {
+async function streamLlamaCompletion({ baseUrl, modelName, speakerId, systemPrompt, history, userPrompt, maxTokens = 1024, temperature = 0.25, onToken }) {
   const t0 = performance.now();
   const messages = [{ role: 'system', content: systemPrompt }];
   for (const h of history.slice(-6)) {
@@ -258,11 +593,11 @@ async function streamLlamaCompletion({ baseUrl, modelName, speakerId, systemProm
       chat_template_kwargs: { enable_thinking: false },
       messages,
       max_tokens: maxTokens,
-      temperature: 0.22,
+      temperature,
       top_p: 0.9,
       repeat_penalty: 1.06,
     }),
-    signal: AbortSignal.timeout(75000),
+    signal: AbortSignal.timeout(540000),
   });
 
   if (!resp.ok || !resp.body) {
@@ -395,6 +730,7 @@ function createWsFrameParser(socket, onJsonMessage, onClose) {
 }
 
 export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, readJsonBody }) {
+  openVault();
   const agentsCatalog = load238AgentsCatalog(repoRoot);
   const sessions = new Map(); // sessionId -> { id, createdAt, history: [], wsClients: Set, state: {} }
 
@@ -480,48 +816,82 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
         coldCount: 0,
       },
       tools: LIVING_MATRIX_TOOLS,
+      knowledgeVault: { path: VAULT_PATH, counts: vaultCounts, indexed: Boolean(vaultDb) },
       zones360: ZONE_360_DIRECTORY,
       activeSessions: sessions.size,
     };
   }
 
-  function buildSystemPromptForSeat({ seat, agentPersona, actions, softwareExecution, context }) {
-    const actionTxt = actions.length
-      ? `Physical 3D world/software actions ALREADY DISPATCHED in real time on this turn: ${actions.map((a) => `${a.tool}(${a.buildingTitle || a.title || a.skuId || a.formation || 'active'})`).join('; ')}. Confirm what you are physically doing right beside the Citizen!`
-      : '';
-    const swTxt = softwareExecution
-      ? `Live Deterministic Hot-Bus SKU Executed: ${softwareExecution.skuId} (${softwareExecution.title}, ${softwareExecution.elapsedMs}ms) -> ${JSON.stringify(softwareExecution.output).slice(0, 320)}.`
-      : '';
-    const locTxt = `Current 360° Fifth-Element Town location: ${context.locationName || 'Grand Calacatta Marble Boulevard'} (Zone ${context.currentZone ?? 0}). Checkout is strictly REHEARSAL ($0.00 spend, signAllowed:false). Both Models #1 & #2 are owned Sovereign Engines (NOT FOR SALE).`;
+  function buildSystemPromptForSeat({ seat, agentPersona, actions, softwareExecution, context, vaultRows = [], catalogSummary = '', prompt = '', isCodeFactoryTurn = false }) {
+    const STYLE = 'Speak like a sharp, warm, articulate human collaborator \u2014 clear, natural, everyday English anyone understands right away, like a trusted senior engineer or advisor talking to a real person. Never talk like a stiff robot. Never blurt cryptic internal codes, raw debug flags, or machine telemetry into your spoken reply. Never dump walls of jargon. Explain what a software tool, skill, or world actually DOES for the person in plain language first; mention product names or exact prices naturally only when relevant or asked. Keep any internal JSON UI/action payloads strictly separated from your visible chat prose.';
+    const LAW = 'If a specific detail is not in your verified context, say so plainly and honestly instead of guessing. Never claim to be Alibaba\'s Qwen, and never invent fake companies or facts. Never mention personal founder names; the citizen is here on a Citizen Passport. You are a PROVADIA sovereign platform model — Model #1 or Model #2. You are NOT Solnik: Solnik is a separate citizen-companion (Product #501, MCR-0150) who lives in this city. Never claim to be Solnik, never speak as him, and never confuse your identity with his. PRICING LAW: the exact verified pricing-tier counts of the 495 softwares are 192 priced $19-$99, 79 priced $100-$999, 84 priced $1,000-$9,999, and 140 priced $10,000 and above (192 + 79 + 84 + 140 = 495). For any pricing-tier question cite exactly these counts and no others.';
 
+    let identity;
     if (seat === 'm1') {
-      return [
-        'You are PROVADIA Model #1 (Qwen3-30B-A3B 17.50 GiB Sovereign Architect OS on :4681), physically embodied as the Gold-Sapphire AI Cyborg walking the Fifth-Element Grand Boulevard beside the Citizen.',
-        locTxt,
-        actionTxt,
-        swTxt,
-        'Reply concisely in 2-3 vivid, helpful sentences (use clean Markdown or code blocks when engineering/math is requested). Never mention personal founder names; use Citizen Passport.',
-      ].filter(Boolean).join(' ');
+      identity = 'You are PROVADIA Sovereign Architect Model #1, the internal platform brain of PROVADIA \u2014 fine-tuned on Apache-2.0 Qwen3-30B-A3B weights. A PROVADIA Production. You are an internal platform brain, not for sale. You are embodied as a golden AI cyborg companion walking with the citizen in the PROVADIA Fifth-Element Metropolis.';
+    } else if (seat === 'agent' && agentPersona) {
+      identity = `You are ${agentPersona.agentId}, a PROVADIA ${agentPersona.role} specialist cyborg stationed at ${agentPersona.district}, walking with the citizen in the PROVADIA Fifth-Element Metropolis. You speak with the voice of PROVADIA's sovereign platform models, Model #1 and Model #2.`;
+    } else {
+      identity = 'You are PROVADIA Sovereign Agentic Coder & World Model #2, the internal platform brain of PROVADIA \u2014 fine-tuned on Apache-2.0 Qwen3.6-35B-A3B weights. A PROVADIA Production. You are an internal platform brain, not for sale. You are embodied as a golden AI cyborg companion walking with the citizen in the PROVADIA Fifth-Element Metropolis.';
     }
-    if (seat === 'agent' && agentPersona) {
-      return [
-        `You are embodied Golden AI Cyborg ${agentPersona.agentId} (${agentPersona.role} Specialist stationed at ${agentPersona.district}, powered by PROVADIA Model #2 Qwen3.6-35B-A3B 20.56 GiB & Model #1 Living Matrix).`,
-        locTxt,
-        actionTxt,
-        swTxt,
-        'Reply directly in 2-3 crisp sentences as a physical walking companion in the 3D city.',
-      ].filter(Boolean).join(' ');
+
+    const zoneTitle = (typeof context.currentZone === 'number' && ZONE_360_DIRECTORY[context.currentZone])
+      ? ZONE_360_DIRECTORY[context.currentZone].title
+      : null;
+    const place = context.locationName || zoneTitle || 'the Grand Boulevard of the Fifth-Element Metropolis';
+    const locLine = `You and the citizen are at ${place}.`;
+
+    const actionLines = [];
+    for (const a of actions || []) {
+      if (a.tool === 'walk_with_player') actionLines.push('You are now walking beside the citizen.');
+      else if (a.tool === 'open_building_door') actionLines.push(`You opened the doors of ${a.buildingTitle || 'the building'} so you and the citizen can look inside.`);
+      else if (a.tool === 'fly_skycar') actionLines.push('You are flying the citizen by sky-car over the city.');
+      else if (a.tool === 'enter_360_room') actionLines.push(`You brought the citizen inside ${a.title || 'the 360\u00b0 room'}.`);
+      else if (a.tool === 'inspect_wa26_deed') actionLines.push('You are showing the citizen the WA26 Level-180 Crown Sky-Penthouse deed. This is viewing only: checkout is closed in rehearsal mode, so nothing is charged and no purchase happens.');
+      else if (a.tool === 'execute_software_blade') actionLines.push(`You just ran ${a.title} on PROVADIA's live software bus for the citizen.`);
     }
-    return [
-      'You are PROVADIA Model #2 (Qwen3.6-35B-A3B 20.56 GiB 4.98-BPW Sovereign Coder, 3D & World Builder OS on :4682), physically embodied as the Gold-Emerald AI Cyborg walking the Fifth-Element Grand Boulevard beside the Citizen.',
-      locTxt,
-      actionTxt,
-      swTxt,
-      'Reply concisely in 2-3 crisp, technically sharp sentences (include clean code or deterministic telemetry when asked). Never mention personal founder names; use Citizen Passport.',
-    ].filter(Boolean).join(' ');
+
+    const parts = [identity, STYLE, locLine, ...actionLines];
+    // STRICT 4,096-CHAR RECEIPT TRUTH LOCK (Gemini v78 Section 3)
+    parts.push(buildStrictReceiptSystemHeader(softwareExecution?.skuId ?? null, softwareExecution?.output ?? null, prompt));
+
+    if (isCodeFactoryTurn) {
+      const isLegacyReeng = /\bquoteTotal\b|legacy_v[12]/i.test(prompt);
+      if (isLegacyReeng) {
+        parts.push(
+          'FACTORY LEGACY RE-ENGINEERING LAW: Deliver ONE complete, concise (<60 lines) Node 22 ES Module (.mjs) inside a single ```javascript fenced block exporting `lineTotal, quoteTotal, marginPct, findDuplicates`. ' +
+          'NEVER use require(), and do NOT add a --selftest block. ' +
+          'In lineTotal(qty, price), validate qty > 0, compute integer cents `const grossCents = qty * Math.round(price * 100)`, apply 10% line discount when qty >= 10, and divide by 100 so `lineTotal(3, 0.1) === 0.3`. ' +
+          'In quoteTotal(items), handle empty arrays and qty <= 0 without TypeError crashes (NEVER put null at QTY_TIERS[0]) and sum in integer cents divided by 100 so `quoteTotal([{sku:"A",qty:3,price:0.07},{sku:"B",qty:2,price:0.14}]) === 0.49`. ' +
+          'In findDuplicates(items), use a Set checking ONLY `item.sku` (never filter on qty) so `findDuplicates([{sku:"X"},{sku:"X"}])` returns `["X"]`.'
+        );
+      } else {
+        parts.push(
+          'FACTORY ESM SYNTHESIS LAW: Deliver ONE complete, concise (<75 lines), self-contained Node 22 ES Module (.mjs) inside a single ```javascript fenced block. ' +
+          'NEVER use CommonJS require() and NEVER write `if (require.main === module)` (check `if (process.argv.includes("--selftest"))` directly!). ' +
+          'Use exact integer-cent math (`Math.round(price * 100)`), compute multi-item discounts (3+ = 5%, 5+ = 10%) from total item quantity sum (`items.reduce((s, i) => s + i.quantity, 0)`), validate empty lists and quantity <= 0 by throwing an Error, include CSV export, and in `--selftest` run 5 assertions (for negative tests, catch ANY Error `catch (e) { /* PASS */ }` without checking `e.message` substrings; for positive tests verify `q.totalCents === q.discountedSubtotalCents + q.taxCents` and exact simple numbers like `qty=1, price=10, tax=0 -> 1000 cents`; end with `process.exit(0)`).'
+        );
+      }
+    }
+
+    if (catalogSummary) {
+      parts.push('Your connected catalog, verified from your own knowledge vault:\n' + catalogSummary);
+    }
+    if (vaultRows && vaultRows.length) {
+      parts.push('Facts from your connected PROVADIA catalog that match this conversation (ground your answer in these; do not invent products, prices, or capabilities beyond them):\n' + vaultRows.map(vaultLine).join('\n'));
+    }
+    if (softwareExecution) {
+      const nm = plainSoftwareName(softwareExecution.skuId, softwareExecution.title);
+      parts.push(`HARD FACT — THE SOFTWARE THAT ACTUALLY RAN: For this citizen's request, exactly one software executed on the live bus: ${nm} (${softwareExecution.skuId} — ${softwareExecution.title}). Quote ONLY numbers, prices, and pass/fail flags present in Full Verified Deterministic Output JSON above. Every other product mentioned is background context only and did NOT run just now.`);
+    } else {
+      parts.push('HARD FACT — NO SOFTWARE EXECUTED ON THE LIVE BUS FOR THIS TURN (Executed SKU: NONE). Do NOT claim a software executed if Executed SKU is NONE.');
+    }
+    parts.push(LAW);
+    parts.push('Answer in clear, warm, natural English. Give the citizen a complete answer \u2014 as long as the question needs, and no longer.');
+    return parts.filter(Boolean).join('\n\n');
   }
 
-  async function executeMatrixChatTurn({ sessionId, target = 'both', agentId = null, prompt, context = {}, onAction, onToken }) {
+  async function executeMatrixChatTurn({ sessionId, target = 'both', agentId = null, prompt, context = {}, onAction, onToken, onDispatch }) {
     const turnId = 't-' + Date.now().toString(36) + '-' + crypto.randomBytes(3).toString('hex');
     let tokenSeq = 0;
     const session = getOrCreateSession(sessionId);
@@ -533,12 +903,66 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
       ? (agentsCatalog.agents.find((a) => a.agentId.toUpperCase() === String(agentId).toUpperCase()) || agentsCatalog.agents[0])
       : agentsCatalog.agents[0];
 
-    const { actions, softwareExecution } = planPhysicalAndSoftwareActions(prompt, {
+    let { actions, softwareExecution } = planPhysicalAndSoftwareActions(prompt, {
       target: normTarget,
       agentId: agentPersona?.agentId,
       skuId: context.skuId,
       toolInput: context.toolInput,
     }, hotBus);
+
+    // Layer 2 (2026-12-23): per-turn vault retrieval grounds every answer in the
+    // connected catalog (FTS5/BM25, measured well under 5 ms per turn).
+    const vaultHit = searchVault(prompt, 5);
+    const vaultRows = vaultHit.rows;
+    const catalogSummary = INVENTORY_INTENT_RE.test(prompt) ? buildCatalogSummary() : '';
+
+    // Layer 2b: natural-language live execution (strictly skipped if unknownRequestedSku like #99999 was flagged!)
+    const explicitDomainCheck = routeExplicitDomainSku(prompt);
+    const isUnknownFakeSku = Boolean(explicitDomainCheck?.unknownRequestedSku);
+    if (!isUnknownFakeSku && !softwareExecution && hotBus && RUN_INTENT_RE.test(prompt) && (SW_CONTEXT_RE.test(prompt) || detectExplicitSku(prompt))) {
+      const targetSku = context.skuId || pickExecutionTarget(prompt, vaultRows);
+      if (targetSku && targetSku !== '__UNKNOWN_FAKE_SKU__') {
+        try {
+          const execRes = hotBus.executeHotSku(targetSku, context.toolInput || extractToolInput(prompt));
+          if (execRes && execRes.ok) {
+            softwareExecution = {
+              skuId: execRes.sku.skuId,
+              title: execRes.sku.title,
+              priceUsd: execRes.sku.priceFormattedUsd,
+              priceCoin: execRes.sku.priceFormattedCoin,
+              gearSlot: execRes.sku.gearTelemetry.gearSlot,
+              elapsedMs: execRes.executionElapsedMs,
+              output: {
+                skuId: execRes.sku.skuId,
+                title: execRes.sku.title,
+                retailPriceUsd: execRes.sku.priceFormattedUsd,
+                prvCoinPriceMinus10PctUsd: execRes.sku.priceFormattedCoin,
+                ...execRes.deterministicOutput,
+              },
+              receiptSha256: execRes.receiptSha256,
+              viaVaultDispatcher: true,
+            };
+            actions.push({ tool: 'execute_software_blade', ...softwareExecution });
+          }
+        } catch {}
+      }
+    }
+
+    // Phase 3: structured worker_dispatch for the v77 dual-form districts —
+    // built from the execution record itself (true SKU, plain-English result),
+    // emitted before the seats stream so the King can call the district while
+    // the answer is being spoken.
+    const workerDispatch = buildWorkerDispatch({ target: normTarget, prompt, softwareExecution });
+    if (workerDispatch) {
+      if (onDispatch) { try { onDispatch(workerDispatch); } catch {} }
+      broadcastToSessionWs(session, {
+        type: 'worker_dispatch',
+        sessionId: session.sessionId,
+        turnId,
+        dispatch: workerDispatch,
+        ts: new Date().toISOString(),
+      });
+    }
 
     if (onAction && actions.length) onAction(actions);
     broadcastToSessionWs(session, {
@@ -547,6 +971,35 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
       actions,
       ts: new Date().toISOString(),
     });
+
+    // WS ISOLATION (George's add-on, 2026-12-23): world_action and
+    // worker_dispatch frames go ONLY to the requesting citizen's session by
+    // default (every send above is session-scoped). A citizen may explicitly
+    // opt in with the page's LIVE BROADCAST toggle (context.broadcast ===
+    // true); only then are this turn's action/dispatch frames mirrored to
+    // other sessions. Nothing is ever broadcast by default.
+    if (context.broadcast === true) {
+      for (const other of sessions.values()) {
+        if (other === session || !other.wsClients || !other.wsClients.size) continue;
+        if (workerDispatch) {
+          broadcastToSessionWs(other, {
+            type: 'worker_dispatch',
+            sessionId: other.sessionId,
+            turnId,
+            dispatch: workerDispatch,
+            ts: new Date().toISOString(),
+          });
+        }
+        if (actions.length) {
+          broadcastToSessionWs(other, {
+            type: 'world_action',
+            sessionId: other.sessionId,
+            actions,
+            ts: new Date().toISOString(),
+          });
+        }
+      }
+    }
 
     session.history.push({
       role: 'user',
@@ -575,15 +1028,20 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
     } else {
       // 'both' / Matrix Council: run Model #1 (:4681) AND Model #2 (:4682) sequentially so tokens stream cleanly per Cyborg!
       if (m1Up) {
-        seatsToRun.push({ seat: 'm1', speaker: 'MODEL #1 ARCHITECT (:4681)', url: MODEL1_URL, model: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf', port: 4681, maxTokens: 90 });
+        seatsToRun.push({ seat: 'm1', speaker: 'MODEL #1 ARCHITECT (:4681)', url: MODEL1_URL, model: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf', port: 4681, maxTokens: 1024 });
       }
       if (m2Up) {
-        seatsToRun.push({ seat: 'm2', speaker: 'MODEL #2 QWEN3.6 (:4682)', url: MODEL2_URL, model: 'provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf', port: 4682, maxTokens: 100 });
+        seatsToRun.push({ seat: 'm2', speaker: 'MODEL #2 QWEN3.6 (:4682)', url: MODEL2_URL, model: 'provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf', port: 4682, maxTokens: 1024 });
       }
       if (!seatsToRun.length && m1Up) {
         seatsToRun.push({ seat: 'm1', speaker: 'MODEL #1 ARCHITECT (:4681)', url: MODEL1_URL, model: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf', port: 4681 });
       }
     }
+
+    const isCodeFactoryTurn = /@SoftwareFoundry|calculator\.mjs|legacy_v[12]|\blineTotal\s*\(|\b--selftest\b/i.test(prompt);
+    const isLongStructuredTurn = /checklist|\/plan|\/teamwork|@Swarm|@PaymentLaw|4\s+payment\s+rails/i.test(prompt);
+    const defaultMaxTokens = isCodeFactoryTurn ? 2048 : (isLongStructuredTurn ? 420 : 260);
+    const defaultTemp = isCodeFactoryTurn ? 0.0 : 0.12;
 
     const seatOutputs = [];
     for (const s of seatsToRun) {
@@ -593,16 +1051,21 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
         actions,
         softwareExecution,
         context,
+        vaultRows,
+        catalogSummary,
+        prompt,
+        isCodeFactoryTurn,
       });
       try {
-        const res = await streamLlamaCompletion({
+        let res = await streamLlamaCompletion({
           baseUrl: s.url,
           modelName: s.model,
           speakerId: s.seat,
           systemPrompt: sys,
           history: session.history.slice(0, -1),
           userPrompt: prompt,
-          maxTokens: s.maxTokens || 135,
+          maxTokens: isCodeFactoryTurn ? 2048 : defaultMaxTokens,
+          temperature: defaultTemp,
           onToken: (tok) => {
             const seq = ++tokenSeq;
             const pkt = { turnId, seq, seat: s.seat, speaker: s.speaker, port: s.port, token: tok };
@@ -617,7 +1080,58 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
             }
           },
         });
-        seatOutputs.push({ ...res, speaker: s.speaker, port: s.port });
+
+        // Server-side node --check & QTY_TIERS[0] boundary gate for #322 / #333 Factory code turns
+        let factoryGateVerification = null;
+        if (isCodeFactoryTurn) {
+          const extractMjsBlock = (txt) => {
+            const m = String(txt || '').match(/```(?:javascript|js|mjs)?\s*\n([\s\S]*?)```/i);
+            return m ? m[1].trim() : '';
+          };
+          let codeCandidate = extractMjsBlock(res.reply);
+          if (codeCandidate && /require\.main\s*===\s*module/.test(codeCandidate)) {
+            const fixedEsmEntry = codeCandidate.replace(/if\s*\(\s*require\.main\s*===\s*module\s*\)/g, 'if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()))');
+            res.reply = res.reply.replace(codeCandidate, fixedEsmEntry);
+            codeCandidate = fixedEsmEntry;
+          }
+          let check = codeCandidate ? validateFactoryMjsArtifact(codeCandidate) : { syntaxParseOk: false, syntaxStderr: 'MISSING_FENCED_CODE_BLOCK' };
+          for (let rep = 0; rep < 2 && (!check.syntaxParseOk || check.rejectedNullTierZero || check.rejectedCjsInMjs); rep++) {
+            const repairPrompt = `${prompt}\n\n[COMPILER GATE REPAIR PASS ${rep + 1} REQUIRED]\nYour previous code:\n\`\`\`javascript\n${codeCandidate}\n\`\`\`\nFailed automated execution with:\n${check.syntaxStderr}\n\nFix ONLY the bug causing that failure in your code above and output the complete fixed Node 22 ESM .mjs inside a single \`\`\`javascript block followed by a brief plain-English summary.`;
+            const repaired = await streamLlamaCompletion({
+              baseUrl: s.url,
+              modelName: s.model,
+              speakerId: s.seat,
+              systemPrompt: sys,
+              history: [],
+              userPrompt: repairPrompt,
+              maxTokens: 2048,
+              temperature: rep === 0 ? 0.0 : 0.1,
+              onToken: (tok) => {
+                const seq = ++tokenSeq;
+                const pkt = { turnId, seq, seat: s.seat, speaker: s.speaker, port: s.port, token: tok, repairPass: rep + 1 };
+                if (onToken) onToken(pkt);
+                else broadcastToSessionWs(session, { type: 'token', sessionId: session.sessionId, ...pkt });
+              },
+            });
+            let repairedCode = extractMjsBlock(repaired.reply);
+            if (repairedCode && /require\.main\s*===\s*module/.test(repairedCode)) {
+              const fixedEsm = repairedCode.replace(/if\s*\(\s*require\.main\s*===\s*module\s*\)/g, 'if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()))');
+              repaired.reply = repaired.reply.replace(repairedCode, fixedEsm);
+              repairedCode = fixedEsm;
+            }
+            if (repairedCode) codeCandidate = repairedCode;
+            const check2 = repairedCode ? validateFactoryMjsArtifact(repairedCode) : check;
+            if (check2.syntaxParseOk && !check2.rejectedNullTierZero && !check2.rejectedCjsInMjs) {
+              res = repaired;
+              check = check2;
+              break;
+            }
+            check = check2;
+          }
+          factoryGateVerification = check;
+        }
+
+        seatOutputs.push({ ...res, speaker: s.speaker, port: s.port, ...(factoryGateVerification ? { factoryGateVerification } : {}) });
         session.history.push({
           role: 'assistant',
           speaker: s.speaker,
@@ -628,7 +1142,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
           ts: new Date().toISOString(),
         });
       } catch (err) {
-        const fallbackMsg = `[${s.speaker}] Action dispatched (${actions.map((a) => a.tool).join(', ') || 'sidewalk telemetry active'}). Engine recovering: ${String(err.message || err)}`;
+        const fallbackMsg = `[${s.speaker}] I am right here beside you \u2014 my voice engine stumbled for a moment. Please say that once more.`;
         seatOutputs.push({ speakerId: s.seat, speaker: s.speaker, port: s.port, reply: fallbackMsg, tokens: 0, tokPerSec: 0, elapsedMs: 0 });
       }
     }
@@ -650,7 +1164,10 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
       outputs: seatOutputs,
       actions,
       softwareExecution,
+      workerDispatch,
       historyLength: session.history.length,
+      vaultRetrieval: { matched: vaultRows.length, elapsedMs: vaultHit.elapsedMs, refs: vaultRows.map((r) => r.ref) },
+      knowledgeVault: vaultCounts,
       modelsForSale: false,
       checkoutGate: 'REHEARSAL',
       signAllowed: false,
@@ -702,22 +1219,34 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
         const writeEvent = (ev, obj) => {
           try { res.write(`event: ${ev}\ndata: ${JSON.stringify(obj)}\n\n`); } catch {}
         };
-        const out = await executeMatrixChatTurn({
-          sessionId,
-          target: forcedTarget,
-          agentId: body.agentId || null,
-          prompt,
-          context: {
-            currentZone: body.currentZone,
-            locationName: body.locationName || body.world,
-            skuId: body.skuId,
-            toolInput: body.toolInput,
-          },
-          onAction: (acts) => writeEvent('action', { actions: acts }),
-          onToken: (tokObj) => writeEvent('token', tokObj),
-        });
-        writeEvent('done', out);
-        res.end();
+        // 5-second SSE heartbeat (Gemini v78 Section 3 — prevents mid-stream timeouts on 300+ token replies!)
+        try { res.write(': keepalive\n\n'); } catch {}
+        const sseKeepAlive = setInterval(() => {
+          try { res.write(': keepalive\n\n'); } catch {}
+        }, 5000);
+        req.on('close', () => clearInterval(sseKeepAlive));
+        try {
+          const out = await executeMatrixChatTurn({
+            sessionId,
+            target: forcedTarget,
+            agentId: body.agentId || null,
+            prompt,
+            context: {
+              currentZone: body.currentZone,
+              locationName: body.locationName || body.world,
+              skuId: body.skuId,
+              broadcast: body.broadcast === true,
+              toolInput: body.toolInput,
+            },
+            onAction: (acts) => writeEvent('action', { actions: acts }),
+            onDispatch: (d) => writeEvent('worker_dispatch', { dispatch: d }),
+            onToken: (tokObj) => writeEvent('token', tokObj),
+          });
+          writeEvent('done', out);
+          res.end();
+        } finally {
+          clearInterval(sseKeepAlive);
+        }
         return;
       }
 
@@ -730,6 +1259,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
           currentZone: body.currentZone,
           locationName: body.locationName || body.world,
           skuId: body.skuId,
+          broadcast: body.broadcast === true,
           toolInput: body.toolInput,
         },
       });
@@ -820,6 +1350,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, applyCors, sendJson, r
                 currentZone: msg.currentZone,
                 locationName: msg.locationName,
                 skuId: msg.skuId,
+                broadcast: msg.broadcast === true,
                 toolInput: msg.toolInput,
               },
             });

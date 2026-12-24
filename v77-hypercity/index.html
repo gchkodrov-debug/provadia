@@ -3216,6 +3216,54 @@ requestAnimationFrame(animate);
 setInterval(() => {
   if (performance.now() - lastAnimTick > 380) requestAnimationFrame(animate);
 }, 400);
+
+/* =====================================================================
+   PROVADIA v78.0.0 — ADDITIVE IN-WORLD TWO-MODEL BRAIN 3D HOLOGRAM (248 + 247)
+   & SPATIAL AI-AGENT MARKETPLACE / STUDENT BUILDER FORGE MOUNT
+   ===================================================================== */
+(async () => {
+  try {
+    const [{ attachDualBrainHologramMatrix }, { attachV78SpatialMarketplaceAndForge }] = await Promise.all([
+      import('./dual_brain_hologram_matrix.mjs'),
+      import('./v78_marketplace_and_forge_hud.mjs'),
+    ]);
+    const apiOrigin = (location.hostname === 'provadiacoin.com' || location.hostname.endsWith('.github.io'))
+      ? 'https://api.provadiacoin.com'
+      : '';
+    let catalog495 = [];
+    try {
+      const pkgResp = await fetch('/softwares/manifests/provadia_495_unique_video_packages_v78.json');
+      if (pkgResp.ok) {
+        const pkgJson = await pkgResp.json();
+        catalog495 = (pkgJson.packages || []).map((p) => ({ ...p, vid: p.primaryVideoSku }));
+      }
+    } catch {}
+    if (!catalog495.length) {
+      const hotResp = await fetch(apiOrigin + '/api/all-softwares/catalog').then((r) => r.json()).catch(() => ({ skus: [] }));
+      catalog495 = hotResp.skus || hotResp.items || [];
+    }
+    const brainHoloApi = attachDualBrainHologramMatrix({
+      THREE,
+      scene,
+      camera,
+      renderer,
+      model1CyborgMesh: m1Cyborg?.actor?.root,
+      model2CyborgMesh: m2Cyborg?.actor?.root,
+      all495Catalog: catalog495,
+    });
+    attachV78SpatialMarketplaceAndForge({
+      THREE,
+      scene,
+      streetWorldGroup,
+      camera,
+      playerActor,
+      all495Catalog: catalog495,
+      brainHologramApi: brainHoloApi,
+    });
+  } catch (err) {
+    console.warn('[v78-additive-mount]', err);
+  }
+})();
 </script>
 </body>
 </html>

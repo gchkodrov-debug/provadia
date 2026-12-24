@@ -593,7 +593,12 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
   window.completePassportSignIn = function(dest){
     const alias = (document.getElementById('citizenAliasInput').value || 'CITIZEN-PASSPORT').trim();
     sessionStorage.setItem('provadia_citizen_passport', alias);
-    window.location.href = dest;
+    let finalDest = dest;
+    try {
+      const rt = new URLSearchParams(window.location.search).get('return_tool');
+      if (rt) finalDest = dest + (dest.indexOf('?') === -1 ? '?' : '&') + 'open_tool=' + encodeURIComponent(rt);
+    } catch (e) {}
+    window.location.href = finalDest;
   };
 
   window.addEventListener('keydown', (e) => {

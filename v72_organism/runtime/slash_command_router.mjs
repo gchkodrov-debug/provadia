@@ -178,8 +178,22 @@ export async function executeSlashCommand(promptText, ctx = {}) {
       // DEDICATED NON-BLOCKING SIDE-CHANNEL LANE: Never cancels, pauses, or mutates activeGoalJobs!
       const snapshotBefore = listActiveGoalJobs().map((g) => ({ jobId: g.jobId, status: g.status, iteration: g.iteration }));
       const hdc = hotBus.connectome.associativeQuery(parsed.argsText || 'v72 live status 495 hot softwares', 3);
-      let quickReply = `Side-Channel /btw (Direct Fast · Non-Blocking): ${hotBus.skusOrdered.length}/495 Always-Hot SKUs online (0ms cold load), ${snapshotBefore.length} background /goal job(s) untouched.`;
-      if (queryFastModel1Fn && parsed.argsText && !ctx.fastDeterministicOnly) {
+      // Pin exact HotBus SKU price lookup first so /btw NEVER misquotes SKU prices (e.g., SW-335 -> $149,999.00)!
+      let exactSkuMatch = null;
+      const skuTok = (parsed.argsText || '').match(/(?:SW-\d{1,3}|#\s*\d{2,3}|(?:HY|AP|W3|SP|SE|OJK|F298)-\d{2}|HA-E01|WA03|#501-X|EVO-(?:BUILDER|STUDIO|SOVEREIGN)-333)\b/i);
+      if (skuTok) {
+        let k = skuTok[0].replace(/\s+/g, '').toUpperCase();
+        if (k === '#335') k = 'SW-335';
+        else if (k === '#334') k = 'SW-334';
+        else if (k === '#333') k = 'EVO-SOVEREIGN-333';
+        else if (k === '#141' || k === 'SW-141') k = '#939';
+        else if (/^#\d{3}$/.test(k) && !k.startsWith('#501') && !k.startsWith('#93')) k = `SW-${Number(k.slice(1))}`;
+        exactSkuMatch = hotBus.skusById.get(k) || null;
+      }
+      let quickReply = exactSkuMatch
+        ? `Side-Channel /btw (Exact Live Catalog Lookup): ${exactSkuMatch.skuId} (${exactSkuMatch.title}) retail price is ${exactSkuMatch.priceFormattedUsd} USD (${exactSkuMatch.priceFormattedCoin} with -10% PROVADIA Coin / Chain 777111). ${snapshotBefore.length} background /goal job(s) untouched.`
+        : `Side-Channel /btw (Direct Fast · Non-Blocking): ${hotBus.skusOrdered.length}/495 Always-Hot SKUs online (0ms cold load), ${snapshotBefore.length} background /goal job(s) untouched.`;
+      if (!exactSkuMatch && queryFastModel1Fn && parsed.argsText && !ctx.fastDeterministicOnly) {
         try {
           const llm = await queryFastModel1Fn(parsed.argsText, hdc.results || [], null, { profileId: 'direct_fast', maxTokens: 70 });
           if (llm?.reply) quickReply = llm.reply;
@@ -190,6 +204,7 @@ export async function executeSlashCommand(promptText, ctx = {}) {
         sideChannelLane: 'NON_BLOCKING_FAST_BTW',
         inferenceProfile: 'direct_fast',
         interruptedActiveJobs: 0,
+        exactSkuLookup: exactSkuMatch ? { skuId: exactSkuMatch.skuId, priceFormattedUsd: exactSkuMatch.priceFormattedUsd, priceFormattedCoin: exactSkuMatch.priceFormattedCoin } : null,
         activeGoalJobsBefore: snapshotBefore,
         activeGoalJobsAfter: snapshotAfter,
         hdcRecallMs: Number(hdc.elapsedMs.toFixed(3)),

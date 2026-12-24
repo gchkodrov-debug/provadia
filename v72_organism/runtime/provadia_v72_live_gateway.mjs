@@ -23,6 +23,10 @@ import { ModelLessonsLearnedStore } from '../data/lessons_learned_store.mjs';
 import { AT_CONNECTORS_CATALOG, detectAtConnectorsInPrompt, executeAtConnector } from './at_connector_registry.mjs';
 import { SLASH_COMMANDS_CATALOG, parseSlashCommand, executeSlashCommand, listActiveGoalJobs } from './slash_command_router.mjs';
 import { createLivingMatrixHub } from './living_matrix_ws_and_chat.mjs';
+import { MarketplaceV78Engine, STOREFRONT_TEMPLATES_12, WEEKLY_CHALLENGE_BOARD } from '/opt/provadia/v78/marketplace_v78_engine.mjs';
+import { calculateMarketplaceFeeQuote, runFeeEngineMatrixSelfTest } from '/opt/provadia/gateway/fee_engine.mjs';
+import { getTriadHealthStatus, queryStorefrontClerk4680, selectTriadTier } from '/opt/provadia/gateway/triad_priority_router.mjs';
+import { MANI_G101_G102_TOOLKIT, buildV51CitizenWorldForgeGlb, executeUsee001ParcelPlacement, ALL_29_SKILL_BINDINGS } from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = Number(process.env.PROVADIA_V72_PORT || 4572);
@@ -64,7 +68,7 @@ function applyCors(req, res) {
     res.setHeader('Access-Control-Allow-Origin', 'https://provadiacoin.com');
   }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Citizen-Passport, X-Matrix-Session, Accept');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Citizen-Passport, X-Citizen-Tenant, X-Matrix-Session, Accept');
 }
 
 function sendJson(req, res, status, obj) {
@@ -116,6 +120,9 @@ const profilesConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'v72_organism/
 const skillsManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'v72_organism/skills/SKILLS_MANIFEST.json'), 'utf8'));
 await hotBus.pingDualModelsKeepAlive();
 setInterval(() => { hotBus.pingDualModelsKeepAlive().catch(() => {}); }, 20000).unref();
+// Keep 1M-row Int32Array OLAP buffer hot in DRAM (< 2 ms scanLatencyMs, sub4msTargetMet: true)
+hotBus.executeHotSku('SW-335', {});
+setInterval(() => { try { hotBus.executeHotSku('SW-335', {}); } catch {} }, 15000).unref();
 
 let founderLiveCheckoutGate = process.env.FOUNDER_LIVE_CHECKOUT_GATE || 'REHEARSAL';
 const livingMatrixHub = createLivingMatrixHub({
@@ -125,6 +132,17 @@ const livingMatrixHub = createLivingMatrixHub({
   sendJson,
   readJsonBody,
 });
+const marketplaceV78 = new MarketplaceV78Engine({
+  dbPath: '/opt/provadia/data/marketplace_v78.sqlite',
+  coreCatalog495: hotBus.skusOrdered,
+});
+
+function extractSessionTenantId(req, body = {}) {
+  const hdr = String(req.headers['x-citizen-tenant'] || req.headers['x-citizen-passport'] || '').trim();
+  if (hdr) return hdr;
+  if (body && body.sessionTenantId) return String(body.sessionTenantId).trim();
+  return 'TENANT-ANON-CITIZEN';
+}
 let autonomy24x7Enabled = true;
 // Profile A ("Orchestrator · Sovereign High") is strictly the DEFAULT ON BOOT without manual setup!
 let activeOrchestratorProfileId = profilesConfig.defaultBootProfileId || 'orchestrator_sovereign_high';
@@ -294,6 +312,166 @@ const server = http.createServer(async (req, res) => {
   if (p.startsWith('/api/models/')) {
     const handled = await livingMatrixHub.handleHttpModelsRoute(req, res, url, p);
     if (handled !== false) return;
+  }
+
+  // === 0B. PROVADIA v78.0.0 — MULTI-TENANT MARKETPLACE, ZERO-TRUST SANDBOX, TRIAD :4680 CLERK & MANI/V51/USEE API ===
+  if (p.startsWith('/api/v78/')) {
+    try {
+      if (req.method === 'GET' && p === '/api/v78/health') {
+        const triad = await getTriadHealthStatus();
+        return sendJson(req, res, 200, {
+          ok: true,
+          release: 'PROVADIA_V78_0_0_SPATIAL_MARKETPLACE_AND_495_LIVING_BOOKS',
+          checkoutGate: 'REHEARSAL',
+          signAllowed: false,
+          spendUsd: '0.00',
+          publicIdentity: 'Citizen Passport',
+          credit: 'A PROVADIA Production.',
+          triad,
+          storefrontsCount: marketplaceV78.listStorefronts().length,
+          templates12: STOREFRONT_TEMPLATES_12,
+          weeklyChallengeBoard: WEEKLY_CHALLENGE_BOARD,
+          skills29Bindings: Object.keys(ALL_29_SKILL_BINDINGS).length,
+        });
+      }
+
+      if (req.method === 'GET' && p === '/api/v78/toolkits/verify') {
+        return sendJson(req, res, 200, {
+          ok: true,
+          g101: MANI_G101_G102_TOOLKIT.g101_ArchitecturalInstancing(64, 4.5, 12.0),
+          g102: MANI_G101_G102_TOOLKIT.g102_AdaptiveLodAndPmremBudget(48000, 'MID_MOBILE'),
+          v51FullDetail: buildV51CitizenWorldForgeGlb({ optimize: false }),
+          v51Optimized: buildV51CitizenWorldForgeGlb({ optimize: true }),
+          usee001Preview: executeUsee001ParcelPlacement(),
+        });
+      }
+
+      if (req.method === 'POST' && p === '/api/v78/usee001/preview') {
+        const body = await readJsonBody(req);
+        return sendJson(req, res, 200, { ok: true, preview: executeUsee001ParcelPlacement(body || {}) });
+      }
+
+      if (req.method === 'GET' && p === '/api/v78/marketplace/storefronts') {
+        return sendJson(req, res, 200, {
+          ok: true,
+          checkoutGate: 'REHEARSAL',
+          signAllowed: false,
+          templates: STOREFRONT_TEMPLATES_12,
+          weeklyChallengeBoard: WEEKLY_CHALLENGE_BOARD,
+          storefronts: marketplaceV78.listStorefronts(),
+        });
+      }
+
+      if (req.method === 'GET' && p.startsWith('/api/v78/marketplace/storefront/')) {
+        const sfId = decodeURIComponent(p.slice('/api/v78/marketplace/storefront/'.length));
+        const detail = marketplaceV78.getStorefrontDetail(sfId);
+        if (!detail) return sendJson(req, res, 404, { ok: false, error: 'STOREFRONT_NOT_FOUND' });
+        return sendJson(req, res, 200, { ok: true, storefront: detail });
+      }
+
+      if (req.method === 'GET' && p === '/api/v78/marketplace/search') {
+        const out = marketplaceV78.searchListings({
+          q: url.searchParams.get('q') || '',
+          maxMiles: Number(url.searchParams.get('maxMiles') || 0),
+          buyerLat: Number(url.searchParams.get('lat') || 41.8781),
+          buyerLng: Number(url.searchParams.get('lng') || -87.6298),
+          category: url.searchParams.get('category') || '',
+          limit: Number(url.searchParams.get('limit') || 32),
+        });
+        return sendJson(req, res, 200, out);
+      }
+
+      if (req.method === 'POST' && p === '/api/v78/marketplace/storefront') {
+        const body = await readJsonBody(req, 524288);
+        const sessionTenant = extractSessionTenantId(req, body);
+        const created = marketplaceV78.createOrUpdateStorefront(sessionTenant, body);
+        return sendJson(req, res, 200, { ok: true, storefront: created });
+      }
+
+      if (req.method === 'POST' && p === '/api/v78/marketplace/listing') {
+        const body = await readJsonBody(req, 524288);
+        const sessionTenant = extractSessionTenantId(req, body);
+        const saved = marketplaceV78.createOrUpdateListing(sessionTenant, body);
+        return sendJson(req, res, 200, { ok: true, listing: saved });
+      }
+
+      if (req.method === 'POST' && p === '/api/v78/marketplace/clerk-chat') {
+        const body = await readJsonBody(req);
+        const sf = marketplaceV78.getStorefrontDetail(body.storefrontId || 'SF-FLAGSHIP-01');
+        const clerkOut = await queryStorefrontClerk4680({
+          storefront: sf,
+          listings: sf?.listings || [],
+          citizenQuestion: body.question || body.prompt || 'What items are available in this storefront?',
+        });
+        return sendJson(req, res, 200, clerkOut);
+      }
+
+      if (req.method === 'POST' && p === '/api/v78/marketplace/fee-quote') {
+        const body = await readJsonBody(req);
+        return sendJson(req, res, 200, calculateMarketplaceFeeQuote(body || {}));
+      }
+
+      if (req.method === 'GET' && p === '/api/v78/marketplace/fee-selftest') {
+        return sendJson(req, res, 200, runFeeEngineMatrixSelfTest());
+      }
+
+      if (req.method === 'POST' && p === '/api/v78/marketplace/order-rehearsal') {
+        const body = await readJsonBody(req);
+        const buyerTenant = extractSessionTenantId(req, body);
+        const ord = marketplaceV78.createRehearsalOrder({
+          buyerTenantId: buyerTenant,
+          listingId: body.listingId,
+          rail: body.rail || 'stripe',
+        });
+        return sendJson(req, res, 200, ord);
+      }
+
+      if (req.method === 'POST' && p === '/api/v78/marketplace/pickup-verify') {
+        const body = await readJsonBody(req);
+        const actorTenant = extractSessionTenantId(req, body);
+        const verified = marketplaceV78.verifyPickupQrAndPin({
+          actorTenantId: actorTenant,
+          orderId: body.orderId,
+          qrNonce: body.qrNonce,
+          pin6: body.pin6,
+        });
+        return sendJson(req, res, 200, verified);
+      }
+
+      if (req.method === 'POST' && p === '/api/v78/forge/submit') {
+        const body = await readJsonBody(req, 12 * 1024 * 1024); // up to 12 MB for base64 .glb testing
+        const sessionTenant = extractSessionTenantId(req, body);
+        const submitted = await marketplaceV78.submitBuilderExtension(sessionTenant, body);
+        return sendJson(req, res, submitted.ok ? 200 : 422, submitted);
+      }
+
+      if (req.method === 'POST' && p === '/api/v78/marketplace/flag') {
+        const body = await readJsonBody(req);
+        const reporterTenant = extractSessionTenantId(req, body);
+        const flagged = marketplaceV78.flagResourceByCitizen({
+          reporterTenantId: reporterTenant,
+          targetType: body.targetType || 'listing',
+          targetId: body.targetId,
+          reason: body.reason || 'citizen_flag',
+        });
+        return sendJson(req, res, 200, flagged);
+      }
+
+      if (req.method === 'GET' && p === '/api/v78/captain/quarantine') {
+        if (!verifyCaptainAuth(req, url)) {
+          return sendJson(req, res, 401, { ok: false, error: 'CAPTAIN_OWNER_AUTH_REQUIRED' });
+        }
+        return sendJson(req, res, 200, { ok: true, queue: marketplaceV78.getCaptainQuarantineQueue() });
+      }
+    } catch (err) {
+      const code = Number(err.httpStatus || 400);
+      return sendJson(req, res, code, {
+        ok: false,
+        status: code,
+        error: err.errorCode || 'V78_REQUEST_ERROR',
+        message: String(err.message || err),
+      });
+    }
   }
 
   // === 0. PRIVATE FOUNDER-ONLY /captain/ GATE (STRICT HTTP 401 WITHOUT VALID BEARER TOKEN) ===

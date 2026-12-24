@@ -28,6 +28,7 @@ export const PROTECTED_LIVE_ROUTES = [
   { src: 'softwares/333_evolution_engine_os.html', dst: 'softwares/333_evolution_engine_os.html', anchor: 'SUITE-EVO-500' },
   { src: 'softwares/suite_334.html', dst: 'softwares/suite_334.html', anchor: 'SUITE-OMNI-ROBOTICS-100' },
   { src: 'softwares/suite_335.html', dst: 'softwares/suite_335.html', anchor: 'SUITE-CENTAUR-BILLION-100' },
+  { src: 'tools/index.html', dst: 'tools/index.html', anchor: 'PROVADIA' },
   { src: 'engines/model1_architect_engine_os.html', dst: 'engines/model1_architect_engine_os.html', anchor: 'NOT FOR SALE' },
   { src: 'engines/model2_coder_vision_engine_os.html', dst: 'engines/model2_coder_vision_engine_os.html', anchor: 'NOT FOR SALE' },
   { src: 'worlds/index.html', dst: 'worlds/index.html', anchor: 'PROVADIA' },

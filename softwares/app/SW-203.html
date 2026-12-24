@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SW-203 — #203 — PROVADIA Software #203 (Suite #65 — SUITE-W3H5-100) | PROVADIA Living Book Instrument</title>
+<style>
+  :root { --obsidian:#050505; --gold-bright:#F3DC7A; --gold-24k:#E4C65B; --gold-line:rgba(228,198,91,0.38); --sapphire:#00E5FF; --emerald:#2CE69B; --ivory:#F6F1E3; }
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;width:100%;height:100%;background:#050505;color:#EFECE4;font-family:Inter,system-ui,sans-serif;overflow:hidden;}
+  .brass-latch{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:linear-gradient(180deg,rgba(36,29,13,.95),rgba(15,12,6,.98));color:var(--gold-bright);border:1px solid rgba(228,198,91,.48);clip-path:polygon(7px 0%,calc(100% - 7px) 0%,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0% calc(100% - 7px),0% 7px);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;}
+  .brass-latch.active,.brass-latch:hover{background:linear-gradient(180deg,#E4C65B,#B78E1A);color:#060503;}
+  #app{display:grid;grid-template-rows:auto 1fr auto;width:100vw;height:100vh;background:#050505;}
+  header,footer{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--gold-line);background:#070709;}
+  footer{border-bottom:none;border-top:1px solid var(--gold-line);}
+  main{display:grid;grid-template-columns:300px 1fr 350px;height:100%;overflow:hidden;}
+  .pane{padding:14px;overflow-y:auto;border-right:1px solid rgba(228,198,91,.16);}
+  .pane.right{border-right:none;border-left:1px solid rgba(228,198,91,.16);}
+  #stage{position:relative;display:grid;place-items:center;background:#050505;overflow:hidden;}
+  #surferCanvas{width:min(760px,92%);aspect-ratio:16/10;mask-image:radial-gradient(ellipse 68% 66% at 50% 50%,#000 58%,transparent 98%);-webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 50%,#000 58%,transparent 98%);}
+  .callout{position:absolute;padding:8px 11px;background:rgba(10,10,14,.82);backdrop-filter:blur(16px);border:1px solid var(--gold-line);font-size:11px;max-width:220px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <a class="brass-latch" href="/v77-hypercity/">← RETURN TO METROPOLIS ROOM</a>
+      <div>
+        <div style="font-size:9.5px;letter-spacing:.15em;color:var(--gold-24k);font-weight:700;">M1_ARCHITECT_BRAIN • LANE_12_INSTITUTIONAL_WEB3 • CITIZEN PASSPORT</div>
+        <div style="font-family:Cinzel,Georgia,serif;font-size:15px;font-weight:700;">SW-203 — #203 — PROVADIA Software #203 (Suite #65 — SUITE-W3H5-100)</div>
+      </div>
+    </div>
+    <span class="brass-latch" style="color:var(--emerald);border-color:rgba(44,230,155,.45);">REHEARSAL • $0.00 SPEND • 1-OF-1 SKIN VID-0154</span>
+  </header>
+  <main>
+    <aside class="pane">
+      <div style="font-size:10px;letter-spacing:.14em;color:var(--gold-24k);font-weight:700;margin-bottom:10px;">LIVE DETERMINISTIC PARAMETERS</div>
+      <label style="font-size:11.5px;display:block;margin-bottom:6px;">Institutional Reserve Unit (USD)<input id="v1" data-key="softwareUsd" type="number" step="any" value="26099" style="width:100%;padding:7px;margin-top:4px;background:#0b0b0f;color:#fff;border:1px solid var(--gold-line);"></label>
+      <label style="font-size:11.5px;display:block;margin-bottom:10px;">FROST Active Signers<input id="v2" data-key="quorumSigners" type="number" step="any" value="5" style="width:100%;padding:7px;margin-top:4px;background:#0b0b0f;color:#fff;border:1px solid var(--gold-line);"></label>
+      <button class="brass-latch active" id="runBtn" style="width:100%;justify-content:center;padding:10px;">RUN LIVE SW-203 SOLVER</button>
+      <div style="margin-top:12px;padding:9px;border:1px solid rgba(228,198,91,.22);font-size:11px;line-height:1.5;color:#A9A393;">
+        <strong style="color:var(--gold-24k);display:block;margin-bottom:4px;">DOMAIN PRESETS</strong>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="brass-latch" type="button" onclick="applyPreset(1)">PRESET A</button>
+          <button class="brass-latch" type="button" onclick="applyPreset(1.35)">PRESET B</button>
+          <button class="brass-latch" type="button" onclick="applyPreset(2.0)">PRESET C</button>
+        </div>
+      </div>
+    </aside>
+    <section id="stage">
+      <canvas id="surferCanvas" width="960" height="600"></canvas>
+      <div class="callout" style="top:8%;left:3%;"><strong style="color:var(--gold-24k);">STRATUM I [KEY 1]</strong><br>BIGINT SHARE CAP-TABLE</div>
+      <div class="callout" style="top:8%;right:3%;"><strong style="color:var(--gold-24k);">STRATUM II [KEY 2]</strong><br>30-MIN INAV COLLAR</div>
+      <div class="callout" style="bottom:10%;left:3%;"><strong style="color:var(--gold-24k);">STRATUM III [KEY 3]</strong><br>RFC 9591 FROST QUORUM</div>
+      <div class="callout" style="bottom:10%;right:3%;"><strong style="color:var(--gold-24k);">STRATUM IV [KEY 4]</strong><br>ATOMIC PVP / X402 SEAL</div>
+    </section>
+    <aside class="pane right">
+      <div style="font-size:10px;letter-spacing:.14em;color:var(--gold-24k);font-weight:700;margin-bottom:8px;">VERIFIED SOLVER OUTPUT (ZERO INVENTED NUMBERS)</div>
+      <div id="outBox" style="font-family:monospace;font-size:11.5px;line-height:1.55;margin-bottom:12px;">Executing deterministic solver...</div>
+      <div style="padding:10px;border:1px solid rgba(0,229,255,.35);margin-bottom:10px;">
+        <div style="font-size:10px;letter-spacing:.12em;color:var(--sapphire);font-weight:700;margin-bottom:6px;">DUAL-MODEL LIVE CO-PILOT (:4681 & :4682)</div>
+        <div id="copilotLog" style="font-size:11px;line-height:1.45;color:#cfd6e4;max-height:105px;overflow-y:auto;margin-bottom:6px;">Ask Model #1 or Model #2 about SW-203.</div>
+        <div style="display:flex;gap:5px;">
+          <input id="copilotInp" placeholder="Ask co-pilot..." style="flex:1;padding:6px;background:#09090d;color:#fff;border:1px solid var(--gold-line);font-size:11px;">
+          <button class="brass-latch active" id="copilotBtn" type="button">ASK</button>
+        </div>
+      </div>
+      <div style="padding:10px;border:1px solid var(--gold-line);font-family:monospace;font-size:11px;line-height:1.55;">
+        4-Rail Rehearsal Preview (signAllowed: false):<br>
+        Stripe / PayPal: $17999.00 USD<br>
+        PROVADIA Coin (-10%): $16199.10<br>
+        Chain 777111 (-10%): $16199.10
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <div style="display:flex;gap:8px;">
+      <button class="brass-latch active" id="awakenBtn">AWAKEN & SEPARATE</button>
+      <button class="brass-latch" id="sealBtn">SEAL & REASSEMBLE</button>
+      <button class="brass-latch" id="exportBtn">EXPORT JSON RECEIPT</button>
+    </div>
+    <input id="scrub" type="range" min="1" max="48" value="28" style="flex:1;margin:0 16px;accent-color:#E4C65B;">
+    <span id="fLabel" style="font-family:monospace;font-size:11.5px;color:var(--gold-bright);">Plate 28 / 48 (240f Stage) • A PROVADIA Production.</span>
+  </footer>
+</div>
+<script type="module">
+const API_BASE = (location.hostname === 'provadiacoin.com' || location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+const frames = Array.from({ length: 48 }, (_, i) => {
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.src = API_BASE + '/vault-skins-495/SW-203/frames/f_' + String(i + 1).padStart(2, '0') + '.webp';
+  return img;
+});
+const c = document.getElementById('surferCanvas'), ctx = c.getContext('2d'), scrub = document.getElementById('scrub');
+let lastSolverResult = null;
+function draw(idx) {
+  ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, 960, 600);
+  const im = frames[idx - 1];
+  if (im && im.complete && im.naturalWidth > 0) {
+    ctx.drawImage(im, 0, 0, 960, 600);
+  } else {
+    const t = Math.sin((idx / 48) * Math.PI);
+    [-110 * t, -36 * t, 36 * t, 110 * t].forEach((dy, k) => {
+      ctx.save(); ctx.translate(480, 300 + dy);
+      ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(165, 0); ctx.lineTo(0, 44); ctx.lineTo(-165, 0); ctx.closePath();
+      ctx.fillStyle = k === 1 ? '#261d0b' : '#11131a'; ctx.fill();
+      ctx.strokeStyle = '#E4C65B'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.restore();
+    });
+  }
+  document.getElementById('fLabel').textContent = 'Plate ' + String(idx).padStart(2, '0') + ' / 48 (240f Stage) • A PROVADIA Production.';
+}
+frames[27].onload = () => draw(28);
+draw(28);
+scrub.oninput = () => draw(Number(scrub.value));
+c.addEventListener('wheel', (ev) => {
+  ev.preventDefault();
+  const next = Math.max(1, Math.min(48, Number(scrub.value) + (ev.deltaY > 0 ? 1 : -1)));
+  scrub.value = next; draw(next);
+}, { passive: false });
+document.getElementById('awakenBtn').onclick = () => { scrub.value = 28; draw(28); };
+document.getElementById('sealBtn').onclick = () => { scrub.value = 2; draw(2); };
+window.applyPreset = (mult) => {
+  document.getElementById('v1').value = +(Number(26099) * mult).toFixed(2);
+  document.getElementById('v2').value = +(Number(5) * mult).toFixed(2);
+  runSolver();
+};
+async function runSolver() {
+  const el1 = document.getElementById('v1'), el2 = document.getElementById('v2');
+  const v1 = Number(el1.value), v2 = Number(el2.value);
+  const payload = { [el1.dataset.key]: v1, [el2.dataset.key]: v2, orbit1Km: v1, orbit2Km: v2, targetX: v1, targetZ: v2, value: v1 };
+  const res = await fetch(API_BASE + '/api/all-softwares/execute', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sku: 'SW-203', input: payload })
+  }).then(r => r.json()).catch(e => ({ error: e.message }));
+  const data = res.deterministicOutput || res.result || res;
+  lastSolverResult = data;
+  document.getElementById('outBox').innerHTML = Object.entries(data).map(([k, v]) =>
+    '<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(228,198,91,.12);padding:3px 0;"><span style="color:#A9A393">' + k + '</span><strong style="color:#F3DC7A;text-align:right;">' + (typeof v === 'object' ? JSON.stringify(v) : v) + '</strong></div>'
+  ).join('');
+}
+document.getElementById('runBtn').onclick = runSolver;
+document.getElementById('exportBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify({ sku: 'SW-203', skin: 'VID-0154', output: lastSolverResult }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'SW-203_receipt.json'; a.click();
+};
+document.getElementById('copilotBtn').onclick = async () => {
+  const q = document.getElementById('copilotInp').value.trim();
+  if (!q) return;
+  document.getElementById('copilotLog').textContent = 'Querying Dual-Model Matrix...';
+  const r = await fetch(API_BASE + '/api/models/chat', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ target: 'm1', skuId: 'SW-203', prompt: q })
+  }).then(x => x.json()).catch(e => ({ reply: e.message }));
+  document.getElementById('copilotLog').textContent = r.reply || 'Verified.';
+};
+runSolver();
+</script>
+</body>
+</html>

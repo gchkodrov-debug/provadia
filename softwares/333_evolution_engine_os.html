@@ -45,7 +45,7 @@
 <body>
   <header>
     <div><b style="color:var(--gold-hi);">PROVADIA SOFTWARE #333</b> — EVOLUTION 5-STAGE AUTONOMOUS FACTORY OS <span class="badge">SUITE-EVO-500</span><span class="badge">36/36 MODULES</span></div>
-    <div><a class="badge" href="/dashboard">← COMMAND DASHBOARD</a><span class="badge">STEERING-WHEEL FENCE: 100/100 PASS</span><span class="badge">CITIZEN PASSPORT</span></div>
+    <div><a class="badge" href="/v77-hypercity/">← RETURN TO METROPOLIS ROOM</a><span class="badge">REHEARSAL · $0.00 SPEND · SKIN VID-0018</span><span class="badge">STEERING-WHEEL FENCE: 100/100 PASS</span><span class="badge">CITIZEN PASSPORT</span></div>
   </header>
   <main>
     <aside class="pillars" id="pillars">
@@ -81,15 +81,33 @@
   </footer>
   <script>
     const cv = document.getElementById('evo-canvas'), ctx = cv.getContext('2d');
+    const apiBase = (location.hostname === 'provadiacoin.com' || location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+    const frames = Array.from({ length: 48 }, (_, i) => {
+      const im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.src = apiBase + '/vault-skins-495/EVO-SOVEREIGN-333/frames/f_' + String(i + 1).padStart(2, '0') + '.webp';
+      return im;
+    });
     let t = 0, activeStage = 1, boost = 1;
     function draw() {
       requestAnimationFrame(draw);
       const r = cv.getBoundingClientRect(); cv.width = r.width; cv.height = r.height;
       t += 0.02 * boost; boost += (1 - boost) * 0.04;
-      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      const frameIdx = Math.floor((t * 10) % 48);
+      const im = frames[frameIdx];
+      if (im && im.complete && im.naturalWidth > 0) {
+        const scale = Math.min(cv.width / 960, cv.height / 540) * 0.92;
+        const dw = 960 * scale, dh = 540 * scale;
+        ctx.save();
+        ctx.globalAlpha = 0.94;
+        ctx.drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+        ctx.restore();
+      }
       const cy = cv.height * 0.52;
       for (let i = 0; i < 5; i++) {
-        const x = cv.width * (0.16 + i * 0.17), rad = 42 + (i + 1 === activeStage ? 10 : 0);
+        const x = cv.width * (0.16 + i * 0.17), rad = 36 + (i + 1 === activeStage ? 10 : 0);
         ctx.save(); ctx.translate(x, cy); ctx.rotate(t * (i % 2 ? -1 : 1));
         ctx.beginPath();
         for (let k = 0; k < 24; k++) {
@@ -97,8 +115,8 @@
           k === 0 ? ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
         }
         ctx.closePath();
-        ctx.fillStyle = i + 1 === activeStage ? 'rgba(212,175,55,0.28)' : 'rgba(212,175,55,0.1)';
-        ctx.fill(); ctx.strokeStyle = i + 1 === activeStage ? '#f7df8b' : '#d4af37'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = i + 1 === activeStage ? 'rgba(212,175,55,0.22)' : 'rgba(212,175,55,0.06)';
+        ctx.fill(); ctx.strokeStyle = i + 1 === activeStage ? '#f7df8b' : 'rgba(212,175,55,0.55)'; ctx.lineWidth = 1.6; ctx.stroke();
         ctx.restore();
       }
     }
@@ -108,14 +126,22 @@
       c.classList.add('active'); activeStage = Number(c.dataset.stage); boost = 3.2;
       document.getElementById('hud-stage-title').textContent = 'ACTIVE PILLAR // ' + c.querySelector('b').textContent;
     });
-    document.getElementById('run-stage-btn').onclick = () => {
+    document.getElementById('run-stage-btn').onclick = async () => {
       boost = 4.5; activeStage = (activeStage % 5) + 1;
       document.querySelectorAll('.p-card')[activeStage - 1].click();
+      try {
+        const ex = await fetch(apiBase + '/api/all-softwares/execute', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sku: 'EVO-SOVEREIGN-333', input: { qty1: 5, price1: 149.99 } })
+        }).then(x => x.json());
+        if (ex && ex.deterministicOutput) {
+          document.getElementById('hud-stage-desc').textContent = 'Verified Deterministic Output (VID-0018): Quote Total $' + ex.deterministicOutput.totalQuoteUsd + ' · Discount ' + ex.deterministicOutput.discountAppliedPct + '% · Float Drift ' + ex.deterministicOutput.floatDrift;
+        }
+      } catch {}
     };
     document.querySelectorAll('.tier-bar .tier-btn').forEach(b => b.onclick = async () => {
       const sku = b.dataset.sku, usd = b.dataset.usd, prv = b.dataset.prv;
-      document.getElementById('checkout-readout').textContent = `Opening 4-Rail Live Checkout for ${sku} ($${(usd/100).toFixed(2)} USD / $${(prv/100).toFixed(2)} PRV)...`;
-      window.location.href = `/dashboard?checkout=${encodeURIComponent(sku)}&usdCents=${usd}&prvCents=${prv}`;
+      document.getElementById('checkout-readout').textContent = `REHEARSAL 4-Rail Preview (signAllowed: false, $0.00 charged) for ${sku}: Stripe/PayPal $${(usd/100).toFixed(2)} USD · PROVADIA Coin / Chain 777111 (-10%) $${(prv/100).toFixed(2)}.`;
     });
   </script>
 </body>

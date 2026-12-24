@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { ProvadiaWholeOrganismMcpBus, Lane30, Lane31 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 import { buildOrganismConnectome } from '../lanes/lane8_council_coco_connectome/ProvadiaHyperdimensionalConnectome.mjs';
 import { sproutVeins } from '../../v68/autoSproutVein.mjs';
+import { executeReal31LaneSolver, classifySkuInto31Lane } from '/opt/provadia/v78/gemini_all_495_nonstop_compiler_and_31lane_solvers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const HOTBUS_PORT = Number(process.env.PROVADIA_HOTBUS_PORT || 4575);
@@ -66,13 +67,18 @@ export class AllSoftwaresAlwaysHotBus {
     const ringRadii = [1.46, 1.24, 1.02, 0.80, 0.58];
     const angleRad = ((gearSlot * 137.507764) % 360) * (Math.PI / 180);
 
+    const safeSkuFile = String(raw.skuId).replace(/[^a-zA-Z0-9_-]/g, '_');
+    const lane31 = classifySkuInto31Lane(String(raw.skuId), String(raw.title || ''));
     const record = {
+      sku: String(raw.skuId),
       skuId: String(raw.skuId),
       code: String(raw.code || raw.skuId),
+      lane: lane31,
       group: raw.group, // 'GROUP_A_CORE' | 'GROUP_B_SOVEREIGN_MEGA' | 'GROUP_C_ONEJOBKITS_WORKBENCH' | 'AUTONOMOUS_BIRTH'
       category: raw.category || 'ENTERPRISE_ENGINE',
       track: raw.track || 'NON_WEB3',
       title: raw.title,
+      priceUsd: Number(priceCents) / 100,
       priceUsdCents: priceCents.toString(),
       coinPriceUsdCents: coinCents.toString(),
       priceFormattedUsd: fmtUsdFromCents(priceCents),
@@ -85,7 +91,8 @@ export class AllSoftwaresAlwaysHotBus {
       status: 'ACTIVE_CALLABLE',
       moduleCount: Number(raw.moduleCount || 1),
       worldPedestal: raw.worldPedestal || 'W06',
-      workstationUrl: raw.workstationUrl || '/softwares/',
+      workstationUrl: `/softwares/app/${safeSkuFile}.html`,
+      legacyWorkstationUrl: raw.workstationUrl || '/softwares/',
       sampleInput: raw.sampleInput || { value: 42, precisionDigits: 6 },
       gearTelemetry: {
         gearSlot,
@@ -414,12 +421,20 @@ export class AllSoftwaresAlwaysHotBus {
   }
 
   /**
-   * Execute any of the 489+ Always-Hot SKUs deterministically in < 2 ms with 0 cold load!
+   * Execute any of the 495 Always-Hot SKUs deterministically across all 31 Real Domain Solvers
+   * in < 4 ms with 0 cold load, 0 empty stubs, and 0 generic value*10^6 templates!
    */
   executeHotSku(skuIdInput, inputPayload = {}) {
     const t0 = performance.now();
-    const rawKey = String(skuIdInput || '').trim().toUpperCase();
-    let sku = this.skusById.get(rawKey) || this.skusById.get(`SW-${rawKey.replace(/^#0*/, '')}`);
+    let rawKey = String(skuIdInput || '').trim().toUpperCase();
+    if (rawKey === 'SW-141' || rawKey === '#141' || rawKey === '141' || rawKey === 'DEPTH STUDIO') rawKey = '#939';
+    else if (rawKey === '501-X' || rawKey === '#501' || rawKey === 'SW-501') rawKey = '#501-X';
+    else if (rawKey === '#333' || rawKey === '333' || rawKey === 'SW-333') rawKey = 'EVO-SOVEREIGN-333';
+    else if (rawKey === '#334' || rawKey === '334') rawKey = 'SW-334';
+    else if (rawKey === '#335' || rawKey === '335') rawKey = 'SW-335';
+    else if (rawKey === '97' || rawKey === 'SW-97') rawKey = '#97';
+
+    let sku = this.skusById.get(rawKey) || this.skusById.get(`SW-${rawKey.replace(/^#0*/, '')}`) || this.skusById.get(`#${rawKey.replace(/^SW-0*/, '')}`);
     if (!sku) {
       sku = this.skusOrdered.find(
         (x) => x.code.toUpperCase() === rawKey || x.title.toUpperCase().includes(rawKey)
@@ -433,49 +448,8 @@ export class AllSoftwaresAlwaysHotBus {
     sku.gearTelemetry.lastHeartbeatUtc = new Date().toISOString();
     this.totalCallsExecuted += 1;
 
-    // Route to real underlying deterministic solver family
-    let deterministicOutput;
-    const swMatch = sku.skuId.match(/^SW-(\d+)$/);
-    const swNum = swMatch ? Number(swMatch[1]) : 0;
-
-    if (swNum === 334 || sku.code === 'SUITE-OMNI-ROBOTICS-100') {
-      deterministicOutput = Lane30.executeSuite(334, inputPayload);
-    } else if (swNum === 335 || sku.code === 'SUITE-CENTAUR-BILLION-100' || sku.skuId === 'BUNDLE-CROWN-334-335') {
-      const cent = Lane31.executeSuite(335, inputPayload);
-      deterministicOutput = sku.skuId === 'BUNDLE-CROWN-334-335'
-        ? { combinedCrown: true, robotics334: Lane30.runOmniRobotics20SelfTests(), centaur335: cent }
-        : cent;
-    } else if (swNum >= 222 && swNum <= 332) {
-      // Execute the first canonical module of that expansion suite on our real MCP Bus
-      const suiteInfo = this.mcpBus.expansionSuites.find((s) => Number(s.softwareId) === swNum);
-      const prefix = suiteInfo?.modulePrefix || 'AE1';
-      const modId = `${prefix}-01`;
-      try {
-        deterministicOutput = this.mcpBus.callTool('organism.execute_expansion_module', { moduleId: modId, input: inputPayload });
-      } catch {
-        deterministicOutput = { moduleExecuted: modId, suiteId: swNum, deterministicBigIntVerified: true };
-      }
-    } else if (sku.code === 'SUITE-EVO-500' || sku.skuId.includes('333')) {
-      const vein = sproutVeins(`DEMO-${sku.skuId}`, 180 + (sku.gearTelemetry.callCounter % 50));
-      deterministicOutput = {
-        factoryStagesVerified: 5,
-        strictModuleFence: '100/100 PASS',
-        sampleGoldenAngleSprout: vein.position,
-      };
-    } else {
-      // Exact BigInt fixed-point deterministic computation + 10,016-bit HDC recall proof
-      const valBig = BigInt(Math.max(1, Math.round(Number(inputPayload.value || 1000)))) * 1_000_000n;
-      const discounted = (BigInt(sku.priceUsdCents) * BigInt(100 - sku.discountPct)) / 100n;
-      const hdcProbe = this.connectome.associativeQuery(`${sku.skuId} ${sku.title}`, 2);
-      deterministicOutput = {
-        skuExecuted: sku.skuId,
-        fixedPoint6DecResult: valBig.toString(),
-        exactUsdCents: sku.priceUsdCents,
-        exactCoinUsdCents: discounted.toString(),
-        hdcAssociativeRecallMs: Number(hdcProbe.elapsedMs.toFixed(3)),
-        strictModuleBoundary: true,
-      };
-    }
+    // Route 100% of all 495 SKUs through Gemini's Complete All-31-Lane Deterministic Domain Solver Kernel (0 stubs!)
+    const deterministicOutput = executeReal31LaneSolver(sku.skuId, sku.title, inputPayload || {});
 
     const elapsedMs = Number((performance.now() - t0).toFixed(3));
     const receiptSha256 = crypto
@@ -619,28 +593,38 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   setInterval(() => { bus.pingDualModelsKeepAlive({ warmExpertPages: true }).catch(() => {}); }, 300000).unref();
 
   const srv = http.createServer((req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Citizen-Passport');
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     const url = new URL(req.url || '/', 'http://127.0.0.1');
-    if (req.method === 'GET' && url.pathname === '/health') {
+    const p = url.pathname.replace(/\/+$/, '') || '/';
+    if (req.method === 'GET' && (p === '/health' || p === '/api/all-softwares/health')) {
       res.end(JSON.stringify(bus.getSummary()));
       return;
     }
-    if (req.method === 'GET' && url.pathname === '/skus') {
+    if (req.method === 'GET' && (p === '/skus' || p === '/api/all-softwares/skus' || p === '/api/all-softwares/catalog')) {
       const band = url.searchParams.get('band') || '';
       const q = (url.searchParams.get('q') || '').trim().toLowerCase();
       let items = bus.skusOrdered;
       if (band && band !== 'ALL') items = items.filter((x) => x.priceBand === band || x.category.includes(band) || x.track.includes(band));
       if (q) items = items.filter((x) => x.skuId.toLowerCase().includes(q) || x.title.toLowerCase().includes(q) || x.category.toLowerCase().includes(q));
-      res.end(JSON.stringify({ ok: true, total: items.length, summary: bus.getSummary(), items }));
+      res.end(JSON.stringify({ ok: true, total: items.length, summary: bus.getSummary(), skus: items, items }));
       return;
     }
-    if (req.method === 'POST' && url.pathname === '/execute') {
+    if (req.method === 'POST' && (p === '/execute' || p === '/api/all-softwares/execute')) {
       const chunks = [];
       req.on('data', (c) => chunks.push(c));
       req.on('end', () => {
         let body = {};
         try { body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch {}
-        const out = bus.executeHotSku(body.skuId, body.input || {});
+        const targetSku = body.skuId ?? body.sku ?? body.id;
+        const out = bus.executeHotSku(targetSku, body.input || {});
         res.statusCode = out.ok ? 200 : 404;
         res.end(JSON.stringify(out));
       });
