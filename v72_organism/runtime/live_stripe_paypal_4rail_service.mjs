@@ -618,7 +618,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     // === 1. HEALTH & RAIL FAILOVER STATUS ===
-    if (req.method === 'GET' && (p === '/health' || p === '/api/checkout/live/health')) {
+    if ((req.method === 'GET' || req.method === 'HEAD') && (p === '/health' || p === '/api/checkout/live/health')) {
       const stripeEnv = readSecretEnvFile(LIVE_CHECKOUT_CONFIG.stripeEnvPath);
       const paypalEnv = readSecretEnvFile(LIVE_CHECKOUT_CONFIG.paypalEnvPath);
       const stripePerms = getSecretPermissionsInfo(LIVE_CHECKOUT_CONFIG.stripeEnvPath);
@@ -1052,12 +1052,12 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    if (req.method === 'GET' && p === '/api/ota/latest-manifest') {
+    if ((req.method === 'GET' || req.method === 'HEAD') && p === '/api/ota/latest-manifest') {
       const m = getV79OtaManifest();
       return sendJson(req, res, 200, { ...m, signatureScheme: 'HYBRID-ED25519-FIPS204-ML-DSA-65-FIPS205-SLH-DSA-128F' });
     }
 
-    if (req.method === 'GET' && p === '/api/notifications/feed') {
+    if ((req.method === 'GET' || req.method === 'HEAD') && p === '/api/notifications/feed') {
       const passport = url.searchParams.get('passport') || req.headers['x-citizen-passport'] || 'ALL';
       const rows = notifDb.prepare(`
         SELECT * FROM notifications
