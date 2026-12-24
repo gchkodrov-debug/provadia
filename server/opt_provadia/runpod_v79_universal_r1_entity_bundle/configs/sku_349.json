@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_349",
+  "skuId": "BUNDLE-SUITE-ARCH-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_349.jsonl",
+  "datasetJsonlSha256": "9fe7a3398795363b333b29e9123b67eb3ad054945a6d30fc83337bae956af7a0",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_349_holdout.jsonl",
+  "holdoutJsonlSha256": "390de2ac7065ddcc36ae9ba3a2dad856a5a678019bdd9b133595ebb164c6b94e",
+  "holdoutRowCount": 30
+}

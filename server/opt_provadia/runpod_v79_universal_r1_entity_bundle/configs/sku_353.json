@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_353",
+  "skuId": "BUNDLE-SUITE-MARITIME-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_353.jsonl",
+  "datasetJsonlSha256": "3952e88a4ef1ff2f589a0ea9dc25533606f6021e591f49f4c3cf15005b010b6c",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_353_holdout.jsonl",
+  "holdoutJsonlSha256": "ab4bf3c00b43829ce71424925bd8f8f86422a79f9ec9841897abfc515cd1e0ac",
+  "holdoutRowCount": 30
+}

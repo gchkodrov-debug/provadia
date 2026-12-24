@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_future_dynamic_forge",
+  "skuId": "ENTITY_FUTURE_DYNAMIC_FORGE",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_future_dynamic_forge.jsonl",
+  "datasetJsonlSha256": "63a086b71b936177bccdb1ef723094527e82fa1da25634f0744022a21387a777",
+  "rowCount": 290,
+  "holdoutRelPath": "datasets/holdout/entity_future_dynamic_forge_holdout.jsonl",
+  "holdoutJsonlSha256": "dc73dd8a1a15fc154489bbe23a4836d98b63739302ed75e278ef2a1f46006928",
+  "holdoutRowCount": 30
+}

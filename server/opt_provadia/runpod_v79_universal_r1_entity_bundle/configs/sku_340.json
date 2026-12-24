@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_340",
+  "skuId": "EVO-SOVEREIGN-333",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_340.jsonl",
+  "datasetJsonlSha256": "c66e93aace6c9e09427405033d4b028ef474026a19a3e05493737a0f7b61d85d",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_340_holdout.jsonl",
+  "holdoutJsonlSha256": "47fe4e7bd90a1fe06895c67f0458fa7870901a6fa59547e1da85cad919749f9c",
+  "holdoutRowCount": 30
+}

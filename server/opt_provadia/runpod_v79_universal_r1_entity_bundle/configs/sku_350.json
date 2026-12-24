@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_350",
+  "skuId": "BUNDLE-SUITE-AUTO-RAIL-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_350.jsonl",
+  "datasetJsonlSha256": "f17fbef270bcac8f290fff7ff10e8c86f8b1728108efed1dacb397740cd52921",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_350_holdout.jsonl",
+  "holdoutJsonlSha256": "f99150aca6f74453e5d3305f10b6012a7d553ed134e64c5c3ca493dc6ff1aee1",
+  "holdoutRowCount": 30
+}

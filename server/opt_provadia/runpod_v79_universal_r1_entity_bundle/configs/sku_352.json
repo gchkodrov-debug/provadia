@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_352",
+  "skuId": "BUNDLE-SUITE-BIOTECH-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_352.jsonl",
+  "datasetJsonlSha256": "7e6033580ec2392d63a9cf7e8493649b415a8bb2cb8475fe71787094ed1a9674",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_352_holdout.jsonl",
+  "holdoutJsonlSha256": "24de1ec14c58db7a53e48f0690ea6baea1545079b22646fc59764bf57aeb81f2",
+  "holdoutRowCount": 30
+}

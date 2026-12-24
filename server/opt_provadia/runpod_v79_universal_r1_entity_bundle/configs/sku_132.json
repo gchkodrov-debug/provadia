@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_132",
+  "skuId": "PS-3D",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_132.jsonl",
+  "datasetJsonlSha256": "821623fcb9741fd132e4bdac822a2a1e1c4b07a8be5f9ce4f756706837246d8e",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_132_holdout.jsonl",
+  "holdoutJsonlSha256": "8ef3644f492667a403e48cb5954b8c51b1a37f81bd150d6a79a05d0d201bfca6",
+  "holdoutRowCount": 30
+}

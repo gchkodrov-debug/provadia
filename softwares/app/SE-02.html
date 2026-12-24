@@ -32,7 +32,7 @@
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <span class="brass-latch" style="color:var(--emerald);border-color:rgba(44,230,155,.45);">100% FREE &amp; UNLOCKED FOR ALL CITIZENS ($0.00/MO FOREVER) • VID-1045</span>
-      <a class="brass-latch" href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener">24/7 SUPPORT</a>
+      <a class="brass-latch" id="supportDeskBtn" href="https://provadiacoin.com/support_panel.html" target="_blank" rel="noopener">SUPPORT DESK</a><span class="brass-latch" id="supportBotStatusBadge" data-status-url="https://api.provadiacoin.com/api/panel/support/status" title="Live status from the support-bot health endpoint" style="color:#f5c85b;border-color:rgba(245,200,91,.45);font-size:10px;">Live Bot Standby &mdash; Offline Ticket Mode Until Founder Bot Key Armed</span><script>(function(){var b=document.getElementById('supportBotStatusBadge'),a=document.getElementById('supportDeskBtn');if(!b||!window.fetch)return;fetch(b.getAttribute('data-status-url'),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(s){if(s&&s.telegramLongPollingActive===true){b.textContent='Live Bot Online \u2014 @ProvadiaSupportBot';b.style.color='#2ce69b';b.style.borderColor='rgba(44,230,155,.45)';if(a&&s.officialTelegramUrl){a.href=s.officialTelegramUrl;}}}).catch(function(){});})();</script>
     </div>
   </header>
   <main>

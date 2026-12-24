@@ -29,6 +29,7 @@ import {
 import {
   detectAllSkillTriggersInPrompt,
   executeUnifiedSkill,
+  runHotSkuWithRealInput,
 } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
 import {
   run4StageVerifierLoop,
@@ -198,7 +199,7 @@ function pickExecutionTarget(prompt, vaultRows) {
 
 function extractToolInput(prompt) {
   const p = String(prompt || '');
-  const input = { value: 512, targetReachM: 0.68 };
+  const input = {}; // v80: only fields actually parsed from the prompt (no fake value/reach defaults)
   const xM = p.match(/\bX\s*=\s*(-?\d+(?:\.\d+)?)\s*m?\b/i);
   const yM = p.match(/\bY\s*=\s*(-?\d+(?:\.\d+)?)\s*m?\b/i);
   const zM = p.match(/\bZ\s*=\s*(-?\d+(?:\.\d+)?)\s*m?\b/i);
@@ -584,7 +585,7 @@ function planPhysicalAndSoftwareActions(prompt, context, hotBus) {
   const skuCandidate = context.skuId || detectExplicitSku(prompt);
   const parsedInput = { prompt, ...extractToolInput(prompt), ...(context.toolInput || {}) };
   if (skuCandidate && skuCandidate !== '__UNKNOWN_FAKE_SKU__' && hotBus) {
-    const execRes = hotBus.executeHotSku(skuCandidate, parsedInput);
+    const execRes = runHotSkuWithRealInput(hotBus, skuCandidate, { payload: parsedInput, promptText: prompt });
     if (execRes && execRes.ok) {
       const is3dPropTurn = execRes.sku.skuId === 'SW-267' || /@Forge3D|\.glb|\b(?:table|chair|mirror|furniture|throne|pedestal|hyper-?object)\b/i.test(prompt);
       const enrichedOutput = {
@@ -997,7 +998,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
       parts.push('HARD FACT — NO SOFTWARE EXECUTED ON THE LIVE BUS FOR THIS TURN (Executed SKU: NONE). Do NOT claim a software executed if Executed SKU is NONE.');
     }
     if (skillExecution) {
-      parts.push(`UNIFIED 30-SKILL EXECUTOR OUTPUT (${skillExecution.trigger} -> ${skillExecution.boundSku}): ${JSON.stringify(skillExecution.output).slice(0, 600)}`);
+      parts.push(`UNIFIED SKILL EXECUTOR OUTPUT (${skillExecution.trigger} -> ${skillExecution.boundSku}): ${JSON.stringify(skillExecution.output).slice(0, 600)}`);
     }
     parts.push('Answer in clear, warm, natural English. Give the citizen a complete answer \u2014 as long as the question needs, and no longer.');
     return parts.filter(Boolean).join('\n\n');
@@ -1089,7 +1090,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
       const targetSku = context.skuId || pickExecutionTarget(prompt, vaultRows);
       if (targetSku && targetSku !== '__UNKNOWN_FAKE_SKU__') {
         try {
-          const execRes = hotBus.executeHotSku(targetSku, context.toolInput || extractToolInput(prompt));
+          const execRes = runHotSkuWithRealInput(hotBus, targetSku, { payload: { ...extractToolInput(prompt), ...(context.toolInput || {}) }, promptText: prompt });
           if (execRes && execRes.ok) {
             softwareExecution = {
               skuId: execRes.sku.skuId,
@@ -1116,6 +1117,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
 
     // Unified 30-Skill Execution (16 /slash + 14 @connectors, deterministic <150ms Frame-1 safe)
     let skillExecution = null;
+    const skillPending = [];
     const matchedSkillTriggers = detectAllSkillTriggersInPrompt(prompt);
     if (matchedSkillTriggers.length > 0) {
       const skillResults = [];
@@ -1127,7 +1129,10 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
             { hotBus, worldLedger, lessonsStore, profilesConfig, repoRoot }
           );
           if (skRes?.ok) skillResults.push(skRes);
-        } catch {}
+          else if (skRes) skillPending.push({ trigger: skRes.trigger || trig, executor: skRes.executor || null, status: skRes.status || skRes.errorCode || 'NOT_OK' });
+        } catch (err) {
+          skillPending.push({ trigger: trig, status: 'EXECUTOR_THREW', error: String(err?.message || err).slice(0, 200) });
+        }
       }
       if (skillResults.length > 0) {
         skillExecution = {
@@ -1166,6 +1171,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
       ok: true,
       softwareExecution,
       skillExecution,
+      skillPending,
       actions,
       workerDispatch,
       maxTokensCap: effectiveMaxTokens,

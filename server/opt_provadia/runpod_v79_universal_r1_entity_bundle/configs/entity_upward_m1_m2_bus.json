@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_upward_m1_m2_bus",
+  "skuId": "ENTITY_UPWARD_M1_M2_BUS",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_upward_m1_m2_bus.jsonl",
+  "datasetJsonlSha256": "03a461c2fa80e78b110b6b43ee75edf8abafaad5090bfa5f4097f4c447c729dc",
+  "rowCount": 290,
+  "holdoutRelPath": "datasets/holdout/entity_upward_m1_m2_bus_holdout.jsonl",
+  "holdoutJsonlSha256": "707c3f0590f77640efc9a5b448d09c21b2f778a45da55c2d5c5f4a9e080c9b94",
+  "holdoutRowCount": 30
+}

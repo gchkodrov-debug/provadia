@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_355",
+  "skuId": "BUNDLE-SUITE-AGRI-WATER-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_355.jsonl",
+  "datasetJsonlSha256": "aa3c0e7b7081042c0f03c63ec26f9199a91e3b4e3ba236b22fb592b35a239ff8",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_355_holdout.jsonl",
+  "holdoutJsonlSha256": "f910c294b131bac784978670eda9230988e6909a9c6a5435f5a98a38c8dd8d84",
+  "holdoutRowCount": 30
+}

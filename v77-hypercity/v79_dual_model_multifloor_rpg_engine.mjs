@@ -268,19 +268,23 @@ export function buildUniqueDistrictTrophyGlb(trophyName = 'Aurelian 7-DOF Chrono
   };
 }
 
+// v80: the 12 trophies are persisted as real binary glTF 2.0 files (scripts/v80_build_trophy_glbs.mjs ->
+// /assets/trophies/*.glb, served as model/gltf-binary). buildUniqueDistrictTrophyGlb() above remains as an offline fallback.
+export const TROPHY_GLB_MANIFEST_URL = '/assets/trophies/trophies_manifest_v80.json';
+
 export const DISTRICT_QUEST_ALLOCATIONS = [
-  { districtId: 'D01_METROPOLIS',                  legacyCount: 320, multiFloorNew: 60, signatureSku: 'SW-334', trophyName: 'Aurelian 7-DOF Chronometer Spire (.glb)', chronicleEp: 'EP001-EP012' },
-  { districtId: 'D02_SHAOLIN_GREAT_WALL',          legacyCount: 45,  multiFloorNew: 60, signatureSku: 'HA-E01', trophyName: 'Songshan 108 Hz Bronze Cymatic Bell (.glb)', chronicleEp: 'EP013-EP018' },
-  { districtId: 'D03_WORLD_MUSEUMS',               legacyCount: 50,  multiFloorNew: 60, signatureSku: 'W3-16',  trophyName: 'Varna 4,600 BC Golden Scepter Seal (.glb)', chronicleEp: 'EP019-EP024' },
-  { districtId: 'D04_SYMPHONY_CINEMA_THEATER',     legacyCount: 40,  multiFloorNew: 60, signatureSku: 'HA-E01', trophyName: 'Plovdiv Marble Pipe-Organ Lyre (.glb)', chronicleEp: 'EP025-EP030' },
-  { districtId: 'D05_PLANETARIUM_TELESCOPE_CP10',  legacyCount: 190, multiFloorNew: 60, signatureSku: 'SW-222', trophyName: 'CP-10 6-Lens 1420 MHz Astrolabe (.glb)', chronicleEp: 'EP031-EP044' },
-  { districtId: 'D06_GRAND_PRIX_3D_STADIUM',       legacyCount: 50,  multiFloorNew: 60, signatureSku: 'SW-231', trophyName: 'GP-01 31-Degree Golden Hypercar Cup (.glb)', chronicleEp: 'EP045-EP050' },
-  { districtId: 'D07_BIODOME_SUBSEA_AQUARIUM',     legacyCount: 150, multiFloorNew: 60, signatureSku: 'SW-270', trophyName: 'Abyssia Bioluminescent Trident Crest (.glb)', chronicleEp: 'EP051-EP058' },
-  { districtId: 'D08_CASTLES_BULGARIA_HERITAGE',   legacyCount: 145, multiFloorNew: 60, signatureSku: 'SW-267', trophyName: 'Solnitsata & Ovech Royal Crown (.glb)', chronicleEp: 'EP059-EP068' },
-  { districtId: 'D09_ARCHIPELAGO_MACHINE_ISLANDS', legacyCount: 225, multiFloorNew: 60, signatureSku: 'SW-335', trophyName: 'Antikythera 223-Tooth Saros Gear (.glb)', chronicleEp: 'EP069-EP078' },
-  { districtId: 'D10_ENTERPRISE_EMBASSY_ROW',      legacyCount: 40,  multiFloorNew: 60, signatureSku: 'EVO-BUILDER-333', trophyName: 'Sovereign Embassy Crystal Obelisk (.glb)', chronicleEp: 'EP079-EP083' },
-  { districtId: 'D11_177_COUNTRY_3D_EARTH',        legacyCount: 207, multiFloorNew: 60, signatureSku: 'SP-20',  trophyName: 'Seven-Continents Folded Portal Ring (.glb)', chronicleEp: 'EP084-EP091' },
-  { districtId: 'D12_MULTIVERSE_39_RPG_REALMS',    legacyCount: 1418,multiFloorNew: 60, signatureSku: '#501-X', trophyName: 'Vasilisa Firebird & Chrono-Sand Reliquary (.glb)', chronicleEp: 'EP092-EP101' }
+  { districtId: 'D01_METROPOLIS',                  legacyCount: 320, multiFloorNew: 60, signatureSku: 'SW-334', trophyName: 'Aurelian 7-DOF Chronometer Spire (.glb)', chronicleEp: 'EP001-EP012', trophyGlbUrl: '/assets/trophies/trophy_01_chronometer_spire.glb' },
+  { districtId: 'D02_SHAOLIN_GREAT_WALL',          legacyCount: 45,  multiFloorNew: 60, signatureSku: 'HA-E01', trophyName: 'Songshan 108 Hz Bronze Cymatic Bell (.glb)', chronicleEp: 'EP013-EP018', trophyGlbUrl: '/assets/trophies/trophy_02_cymatic_bell.glb' },
+  { districtId: 'D03_WORLD_MUSEUMS',               legacyCount: 50,  multiFloorNew: 60, signatureSku: 'W3-16',  trophyName: 'Varna 4,600 BC Golden Scepter Seal (.glb)', chronicleEp: 'EP019-EP024', trophyGlbUrl: '/assets/trophies/trophy_03_varna_scepter.glb' },
+  { districtId: 'D04_SYMPHONY_CINEMA_THEATER',     legacyCount: 40,  multiFloorNew: 60, signatureSku: 'HA-E01', trophyName: 'Plovdiv Marble Pipe-Organ Lyre (.glb)', chronicleEp: 'EP025-EP030', trophyGlbUrl: '/assets/trophies/trophy_04_plovdiv_pipe_lyre.glb' },
+  { districtId: 'D05_PLANETARIUM_TELESCOPE_CP10',  legacyCount: 190, multiFloorNew: 60, signatureSku: 'SW-222', trophyName: 'CP-10 6-Lens 1420 MHz Astrolabe (.glb)', chronicleEp: 'EP031-EP044', trophyGlbUrl: '/assets/trophies/trophy_05_astrolabe_6lens.glb' },
+  { districtId: 'D06_GRAND_PRIX_3D_STADIUM',       legacyCount: 50,  multiFloorNew: 60, signatureSku: 'SW-231', trophyName: 'GP-01 31-Degree Golden Hypercar Cup (.glb)', chronicleEp: 'EP045-EP050', trophyGlbUrl: '/assets/trophies/trophy_06_gp01_hypercar_cup.glb' },
+  { districtId: 'D07_BIODOME_SUBSEA_AQUARIUM',     legacyCount: 150, multiFloorNew: 60, signatureSku: 'SW-270', trophyName: 'Abyssia Bioluminescent Trident Crest (.glb)', chronicleEp: 'EP051-EP058', trophyGlbUrl: '/assets/trophies/trophy_07_abyssia_trident.glb' },
+  { districtId: 'D08_CASTLES_BULGARIA_HERITAGE',   legacyCount: 145, multiFloorNew: 60, signatureSku: 'SW-267', trophyName: 'Solnitsata & Ovech Royal Crown (.glb)', chronicleEp: 'EP059-EP068', trophyGlbUrl: '/assets/trophies/trophy_08_solnitsata_crown.glb' },
+  { districtId: 'D09_ARCHIPELAGO_MACHINE_ISLANDS', legacyCount: 225, multiFloorNew: 60, signatureSku: 'SW-335', trophyName: 'Antikythera 223-Tooth Saros Gear (.glb)', chronicleEp: 'EP069-EP078', trophyGlbUrl: '/assets/trophies/trophy_09_antikythera_saros_gear.glb' },
+  { districtId: 'D10_ENTERPRISE_EMBASSY_ROW',      legacyCount: 40,  multiFloorNew: 60, signatureSku: 'EVO-BUILDER-333', trophyName: 'Sovereign Embassy Crystal Obelisk (.glb)', chronicleEp: 'EP079-EP083', trophyGlbUrl: '/assets/trophies/trophy_10_embassy_crystal_obelisk.glb' },
+  { districtId: 'D11_177_COUNTRY_3D_EARTH',        legacyCount: 207, multiFloorNew: 60, signatureSku: 'SP-20',  trophyName: 'Seven-Continents Folded Portal Ring (.glb)', chronicleEp: 'EP084-EP091', trophyGlbUrl: '/assets/trophies/trophy_11_seven_continents_portal.glb' },
+  { districtId: 'D12_MULTIVERSE_39_RPG_REALMS',    legacyCount: 1418,multiFloorNew: 60, signatureSku: '#501-X', trophyName: 'Vasilisa Firebird & Chrono-Sand Reliquary (.glb)', chronicleEp: 'EP092-EP101', trophyGlbUrl: '/assets/trophies/trophy_12_vasilisa_firebird_reliquary.glb' }
 ];
 
 export function buildUnified3600MultiFloorQuestGraph() {
@@ -319,6 +323,7 @@ export function buildUnified3600MultiFloorQuestGraph() {
         livingBookAnchor: 'MOV_3933_CH_' + ((q % 16) + 1),
         requiredSoftwareSku: alloc.signatureSku,
         rewardGlbTrophy: alloc.trophyName,
+        rewardGlbTrophyUrl: alloc.trophyGlbUrl,
         title: isVerticalChain
           ? `${district.stationName.split('. ')[1]} — Vertical Elevator-to-${crownFloor.id} Trial #${q - alloc.legacyCount}`
           : `${district.stationName.split('. ')[1]} — Chronicle & Floor ${targetFloor.id} Discovery #${q}`,
@@ -472,7 +477,7 @@ export function mountV79DualModelMultiFloorRpg(THREE, scene, playerState, compan
         saved.reputation.citizenTrust += q.reputationYield.citizenTrust;
         saved.reputation.builderSkill += q.reputationYield.builderSkill;
         saved.reputation.galacticExplorer += q.reputationYield.galacticExplorer;
-        saved.mintedGlbTrophies.push({ questId: q.questId, trophy: q.rewardGlbTrophy, proof: solverProofHash, ts: Date.now() });
+        saved.mintedGlbTrophies.push({ questId: q.questId, trophy: q.rewardGlbTrophy, url: q.rewardGlbTrophyUrl, proof: solverProofHash, ts: Date.now() });
       }
       const currIdx = questGraph.quests.findIndex((x) => x.questId === q.questId);
       const nextQ = questGraph.quests[(currIdx + 1) % questGraph.quests.length];

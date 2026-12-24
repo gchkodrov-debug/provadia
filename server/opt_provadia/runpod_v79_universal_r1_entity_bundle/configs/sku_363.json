@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_363",
+  "skuId": "BUNDLE-SUITE-SUPPLY-COLD-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_363.jsonl",
+  "datasetJsonlSha256": "1eded990ab57c14e3361719820080eaf19d18c6d78c051f9de78ddd2a3490950",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_363_holdout.jsonl",
+  "holdoutJsonlSha256": "225427f49d6a251345cfd3ef64834827776f73f8c6945f98b434542893bb7faf",
+  "holdoutRowCount": 30
+}

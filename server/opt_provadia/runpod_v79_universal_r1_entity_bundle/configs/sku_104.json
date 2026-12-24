@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_104",
+  "skuId": "SUITE-SP-20IN1",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_104.jsonl",
+  "datasetJsonlSha256": "42b15297f95ed527c379e8ad71be3cd8257884d5b4d10cae668d5aab70aa36c3",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_104_holdout.jsonl",
+  "holdoutJsonlSha256": "7ec9c120f679d11a89b3eb0a7635b1099ac8205ac482418a28d83383f767640b",
+  "holdoutRowCount": 30
+}

@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_345",
+  "skuId": "CENTAUR-GROWTH25-335",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_345.jsonl",
+  "datasetJsonlSha256": "43d0d47ce765f4697ccb36ed47741059d1e466485003f7fdee8f95ad1cbde4cc",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_345_holdout.jsonl",
+  "holdoutJsonlSha256": "051f10c7a92d945aaaa5d6d29ad5a9be07bf61f5e3d31eb89dc0bca3c7a6e009",
+  "holdoutRowCount": 30
+}

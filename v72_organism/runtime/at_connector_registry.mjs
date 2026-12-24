@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { Lane30, Lane31 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 import { runLiquidHealSweep } from '../healer/liquid_metal_healer.mjs';
 import { evaluateSovereignEconomySettlement } from '../rpg/unified_172world_rpg_engine.mjs';
-import { UNIFIED_30_SKILLS_REGISTRY, executeUnifiedSkill } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
+import { UNIFIED_30_SKILLS_REGISTRY, executeUnifiedSkill, runHotSkuWithRealInput } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SKILLS_ROOT = path.join(ROOT, 'v72_organism/skills');
@@ -85,7 +85,7 @@ export async function executeAtConnector(triggerOrSlug, payload = {}, ctx = {}) 
     case 'robotics': {
       const selfTests = Lane30.runOmniRobotics20SelfTests();
       const ik = Lane30.solve7DofDlsIkAndRrtStar(payload);
-      const hotExec = hotBus ? hotBus.executeHotSku('SW-334', payload) : null;
+      const hotExec = hotBus ? runHotSkuWithRealInput(hotBus, 'SW-334', { payload, promptText: payload.topic || '' }) : null;
       output = {
         suite: '#334 SUITE-OMNI-ROBOTICS-100',
         sidecarUrl: '/softwares/suite_334.html',
@@ -102,7 +102,7 @@ export async function executeAtConnector(triggerOrSlug, payload = {}, ctx = {}) 
       const gl = Lane31.runMultiEntityBigIntGeneralLedgerClose();
       const flow = Lane31.solveSupplyChainEdmondsKarpMaxFlow();
       const soc2 = Lane31.auditDefensiveZeroTrustSoc2();
-      const hotExec = hotBus ? hotBus.executeHotSku('SW-335', payload) : null;
+      const hotExec = hotBus ? runHotSkuWithRealInput(hotBus, 'SW-335', { payload, promptText: payload.topic || '' }) : null;
       output = {
         suite: '#335 SUITE-CENTAUR-BILLION-100',
         studioUrl: '/softwares/suite_335.html',
@@ -118,13 +118,13 @@ export async function executeAtConnector(triggerOrSlug, payload = {}, ctx = {}) 
     case 'hotbus495': {
       const targetSku = payload.skuId || conn.boundSku || 'EVO-SOVEREIGN-333';
       output = hotBus
-        ? hotBus.executeHotSku(targetSku, payload.input || { value: 1024 })
+        ? runHotSkuWithRealInput(hotBus, targetSku, { payload: payload.input || {}, promptText: payload.topic || '' })
         : { ok: true, skuId: targetSku, note: 'HotBus inline call' };
       break;
     }
     case 'software-foundry': {
-      const evo = hotBus ? hotBus.executeHotSku('EVO-BUILDER-333', payload) : null;
-      const foundry322 = hotBus ? hotBus.executeHotSku('SW-322', payload) : null;
+      const evo = hotBus ? runHotSkuWithRealInput(hotBus, 'EVO-BUILDER-333', { payload, promptText: payload.topic || '' }) : null;
+      const foundry322 = hotBus ? runHotSkuWithRealInput(hotBus, 'SW-322', { payload, promptText: payload.topic || '' }) : null;
       output = {
         engines: ['#322 9-Stage AST Software Foundry', '#333 EVOLUTION 5-Stage Factory OS'],
         evoBuilderExecution: evo,

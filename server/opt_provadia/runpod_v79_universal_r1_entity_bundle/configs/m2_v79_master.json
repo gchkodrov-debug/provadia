@@ -1,0 +1,24 @@
+{
+  "adapterId": "m2_v79_master",
+  "skuId": "M2_V79_MASTER",
+  "baseModel": "Qwen/Qwen3.6-35B-A3B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/m2_v79_master.jsonl",
+  "datasetJsonlSha256": "df7ad802d09985aeb74f5a469e0c4d2238e48c444e603c61848bfee0a410b050",
+  "rowCount": 3540,
+  "holdoutRelPath": "datasets/holdout/m2_v79_master_holdout.jsonl",
+  "holdoutJsonlSha256": "fbd093b400e563b91e39c32c388190005c691cc9bfe43bf0a049d5145671ff0b",
+  "holdoutRowCount": 30
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "PROVADIA_V79_60S_WATCHDOG_AND_PQC_BACKUP_STATUS",
+  "checkedAtUtc": "2026-12-24T15:52:15.168Z",
+  "allServicesHealthy": true,
+  "restartedUnits": [],
+  "serviceChecks": [
+    {
+      "unit": "provadia-model-agentd.service",
+      "url": "http://127.0.0.1:4572/api/models/status",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "unit": "provadia-all-softwares-hotbus.service",
+      "url": "http://127.0.0.1:4575/health",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "unit": "provadia-live-checkout.service",
+      "url": "http://127.0.0.1:4578/api/checkout/live/health",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "unit": "provadia-support-bot.service",
+      "url": "http://127.0.0.1:4579/api/panel/support/status",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "unit": "provadia-clerk-4680.service",
+      "url": "http://127.0.0.1:4680/health",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "unit": "provadia-model1-llama.service",
+      "url": "http://127.0.0.1:4681/health",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "unit": "provadia-model2-llama.service",
+      "url": "http://127.0.0.1:4682/health",
+      "ok": true,
+      "status": 200
+    }
+  ],
+  "dailyPqcBackups": [
+    {
+      "name": "live_payment_receipts_v79",
+      "cachedToday": true,
+      "integrityCheck": "ok",
+      "file": "/opt/provadia/backups/v79_pqc_daily/live_payment_receipts_v79_2026-12-24.pqc.json"
+    },
+    {
+      "name": "citizen_cloud_state",
+      "cachedToday": true,
+      "integrityCheck": "ok",
+      "file": "/opt/provadia/backups/v79_pqc_daily/citizen_cloud_state_2026-12-24.pqc.json"
+    }
+  ],
+  "credit": "A PROVADIA Production."
+}

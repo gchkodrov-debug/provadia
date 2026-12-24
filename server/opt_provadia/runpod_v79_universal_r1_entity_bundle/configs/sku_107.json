@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_107",
+  "skuId": "BUNDLE-PANTHEON-100",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_107.jsonl",
+  "datasetJsonlSha256": "de6bbcbe568a3f625a80d395ff0c25e1d24d7b64b6bf0bd4afbc27cf925c0e18",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_107_holdout.jsonl",
+  "holdoutJsonlSha256": "30842dd6e26b2061174bac3a3958ef0dde0d8401a1eb8b5d1130509f5d71ee5f",
+  "holdoutRowCount": 30
+}

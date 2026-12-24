@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_344",
+  "skuId": "CENTAUR-CITIZEN-335",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_344.jsonl",
+  "datasetJsonlSha256": "75624ad05bc72361c05c1f782b6c1a01187fb54dbb5fb8a93309f32875aab903",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_344_holdout.jsonl",
+  "holdoutJsonlSha256": "cb0e398b188ed07ed1c8e079d7f6a0640577e26951182e37cad5368f7989d618",
+  "holdoutRowCount": 30
+}

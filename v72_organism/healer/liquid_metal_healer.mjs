@@ -17,7 +17,10 @@ import { performance } from 'node:perf_hooks';
 
 const FORGE_ROOT = '/root/provadia-forge';
 const LIVE_WEBROOT = '/var/www/provadiacoin';
-const HEAL_LOG_PATH = path.join(FORGE_ROOT, 'v72_organism/daemons/ledgers/liquid_healer_status.json');
+// v80: live status is written to the untracked runtime ledger dir (rewritten every tick); the tracked
+// v72_organism/daemons/ledgers/liquid_healer_status.json is kept only as a static last snapshot so git stays clean.
+const RUNTIME_LEDGER_DIR = process.env.PROVADIA_RUNTIME_LEDGER_DIR || '/opt/provadia/runtime_state/ledgers';
+const HEAL_LOG_PATH = path.join(RUNTIME_LEDGER_DIR, 'liquid_healer_status.json');
 
 export const PROTECTED_LIVE_ROUTES = [
   { src: 'index.html', dst: 'index.html', anchor: 'GATE-00' },

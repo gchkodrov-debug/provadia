@@ -1,0 +1,49 @@
+{
+  "schema": "PROVADIA_V79_RUNPOD_495_SPECIALIST_PREFLIGHT_MANIFEST",
+  "generatedAtUtc": "2026-12-24T21:27:05.508Z",
+  "runpodSpendUsd": 0,
+  "podProvisioned": false,
+  "zeroProprietaryDistillation": true,
+  "cleanRoomSourcesOnly": [
+    "First-party PROVADIA .mjs/.html/.sql source ASTs",
+    "Deterministic Node.js solver & verifier execution traces",
+    "Apache-2.0 / MIT open-source specifications (davidondrej/cloudroom, DeepSeek-R1-Distill-Qwen-1.5B, Qwen3/3.6)"
+  ],
+  "trainHoldoutSplit": {
+    "splitManifest": "datasets/SPLIT_MANIFEST.json",
+    "splitManifestSha256": "5cd90201f75e16cdec311e4b07cbc314f1ace46a4983a6c307881aa710b6761c",
+    "trainingTargets": 513,
+    "totalTrainRows": 201122,
+    "totalHoldoutRows": 15390,
+    "minHoldoutRowsPerTarget": 30,
+    "overlapGate": "assert_zero_train_holdout_overlap.py (mandatory pre-gate in train_495_loras_peft.py and eval_496_loras_holdout.py)"
+  },
+  "totalTrainTrajectories": 201122,
+  "universal10ClassesRows": 122000,
+  "sku495DatasetRows": 61380,
+  "rpg3600AndMechanicsRows": 3652,
+  "m1DeltaRows": 3540,
+  "m2DeltaRows": 3540,
+  "lora509Rows": 1880,
+  "lora510Rows": 1660,
+  "totalLoras": 510,
+  "breakdownLoras": {
+    "skuSpecialists": 495,
+    "spatialEntityRpgSecurityUpward": 13,
+    "lora509DirectorProtocol": 1,
+    "lora510EntityEngineeringVerifier": 1,
+    "m1MasterV79LoraAddon": "model1_qwen3_30b_v79_master_lora.gguf",
+    "m2MasterV79LoraAddon": "model2_qwen36_35b_v79_master_lora.gguf"
+  },
+  "scriptsSha256": {
+    "train_495_loras_peft.py": "ae39f03a27b71ab972ee23808d02f89f9c6072c7417c899aa6cf38680294a437",
+    "convert_495_loras_to_gguf.sh": "0bb527f99c01581de0eae36d3aaaf7ac9c1e192b95eb89c926929dd8590e13c1",
+    "eval_496_loras_holdout.py": "e35b07575b3cfa0c345f785cf038374c6036c48bc0906d0d2b8c78f76825b02b",
+    "eval_495_loras_holdout.py": "df8edc35c2adc3cec00bd4d8300599f7a614b042798cddb964ff5b992490c80d",
+    "runpod_auto_backup_and_stop.sh": "fb1749cbff1bf1c77303200a7dbdb15c109586dcbc09386abef303fbe075a92c",
+    "assert_zero_train_holdout_overlap.py": "fc8078fb44a05b154c8861f960420b6d132991b575b5a91c65087b72ff4305b2",
+    "build_train_holdout_split_v80.mjs": "3f0eaa73348fffd3eb876c7ac2ea62580add3433f605bf969dc5738810783b85"
+  },
+  "stage1StampsSha256": "c6df632c0e46142a0841a846be54c55a28b903a94ace5822862cd24de275b0eb",
+  "credit": "A PROVADIA Production."
+}

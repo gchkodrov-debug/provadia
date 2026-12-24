@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_354",
+  "skuId": "BUNDLE-SUITE-QUANTUM-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_354.jsonl",
+  "datasetJsonlSha256": "0ef1a23a85c1e54cd72b8bd88192cca7f6de0028310092894f151ad959655d5f",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_354_holdout.jsonl",
+  "holdoutJsonlSha256": "70006d7d36b0515e87e821e320c24ad7008b70d59f4337ec2416ba46a8d18cbb",
+  "holdoutRowCount": 30
+}

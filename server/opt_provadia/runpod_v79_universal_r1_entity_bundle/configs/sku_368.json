@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_368",
+  "skuId": "BUNDLE-SUITE-SPATIAL-AUDIO-8D-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_368.jsonl",
+  "datasetJsonlSha256": "7f3446542428d99f9f355a87b557a5393f0078b5501fc75cf6c373909b082881",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_368_holdout.jsonl",
+  "holdoutJsonlSha256": "ad33d426c9e04bb024cd7803177a07a37d457be9668a4630920a66a09cb34c52",
+  "holdoutRowCount": 30
+}

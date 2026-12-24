@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_307",
+  "skuId": "SW-302",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_307.jsonl",
+  "datasetJsonlSha256": "f6128801b6789ec9042f26a0f7ed62ba86a8cc9e5ba70b340986ccd5926bca2f",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_307_holdout.jsonl",
+  "holdoutJsonlSha256": "3abf1d77e4e115b255f11785901caa2881b948c863d170060de0eb879cea0ceb",
+  "holdoutRowCount": 30
+}

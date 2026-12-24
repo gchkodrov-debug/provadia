@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { compressCliAndTestOutput } from '../tools/bdo_output_compressor/index.mjs';
 import { runLiquidHealSweep } from '../healer/liquid_metal_healer.mjs';
 import { loadSkillPlaybookBySlug, detectAtConnectorsInPrompt, executeAtConnector } from './at_connector_registry.mjs';
-import { executeUnifiedSkill } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
+import { executeUnifiedSkill, runHotSkuWithRealInput } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const CHROME_BIN = '/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome';
@@ -254,8 +254,8 @@ export async function executeSlashCommand(promptText, ctx = {}) {
       setTimeout(() => {
         try {
           job.iteration = 2;
-          const r334 = hotBus.executeHotSku('SW-334', { value: 334 });
-          const r335 = hotBus.executeHotSku('SW-335', { value: 335 });
+          const r334 = runHotSkuWithRealInput(hotBus, 'SW-334', { payload: ctx.toolInput || {}, promptText: parsed.argsText || '' });
+          const r335 = runHotSkuWithRealInput(hotBus, 'SW-335', { payload: ctx.toolInput || {}, promptText: parsed.argsText || '' });
           job.iteration = 3;
           job.exitCriteriaPassed = Boolean(r334.ok && r335.ok);
           job.status = job.exitCriteriaPassed ? 'COMPLETED_PASS' : 'FAILED_ROLLED_BACK';

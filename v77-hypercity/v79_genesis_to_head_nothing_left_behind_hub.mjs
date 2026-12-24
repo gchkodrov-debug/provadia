@@ -17,11 +17,11 @@ import { buildUnified3600MultiFloorQuestGraph } from './v79_dual_model_multifloo
 
 export const V79_CAPSTONE_MANIFEST = Object.freeze({
   fiveNativeDoors: [
-    { id: 'win-x64', label: 'Windows Desktop (.exe)', sizeMb: 559.9, otaSigned: 'HYBRID-ED25519-ML-DSA-65', path: '/downloads/five-doors/PROVADIA-Setup-79.0.0-x64.exe' },
-    { id: 'macos-universal', label: 'macOS Universal (.dmg)', sizeMb: 683.6, otaSigned: 'HYBRID-ED25519-ML-DSA-65', path: '/downloads/five-doors/PROVADIA-79.0.0-macOS-universal.dmg' },
-    { id: 'ipados-arm64', label: 'Apple iPadOS (.ipa)', sizeMb: 461.8, otaSigned: 'HYBRID-ED25519-ML-DSA-65', path: '/downloads/five-doors/PROVADIA-79.0.0-iPadOS.ipa', storeAdapter: 'RuntimeStoreComplianceAdapter' },
-    { id: 'ios-iphone', label: 'Apple iPhone iOS (.ipa)', sizeMb: 461.8, otaSigned: 'HYBRID-ED25519-ML-DSA-65', path: '/downloads/five-doors/PROVADIA-79.0.0-iPhone-iOS.ipa', storeAdapter: 'RuntimeStoreComplianceAdapter' },
-    { id: 'android-apk', label: 'Samsung & Android (.apk)', sizeMb: 468.9, otaSigned: 'HYBRID-ED25519-ML-DSA-65', path: '/downloads/five-doors/PROVADIA-79.0.0-Android-Universal.apk' }
+    { id: 'win-x64', label: 'Windows Desktop (.exe) · v59.0.0 binary', sizeMb: 559.9, otaSigned: 'HYBRID-ED25519-ML-DSA-65', path: '/downloads/five-doors/PROVADIA-Setup-59.0.0-x64.exe' },
+    { id: 'macos-universal', label: 'macOS Universal (.dmg) · v59.0.0 binary', sizeMb: 683.6, otaSigned: 'HYBRID-ED25519-ML-DSA-65', path: '/downloads/five-doors/PROVADIA-59.0.0-macOS-universal.dmg' },
+    { id: 'ipados-arm64', label: 'Apple iPadOS (.ipa) · shared iOS/iPadOS universal v59.0.0 .ipa', sizeMb: 461.8, otaSigned: 'HYBRID-ED25519-ML-DSA-65', path: '/downloads/five-doors/PROVADIA-59.0.0-iOS-iPadOS-Universal.ipa', storeAdapter: 'RuntimeStoreComplianceAdapter' },
+    { id: 'ios-iphone', label: 'Apple iPhone iOS (.ipa) · shared iOS/iPadOS universal v59.0.0 .ipa', sizeMb: 461.8, otaSigned: 'HYBRID-ED25519-ML-DSA-65', path: '/downloads/five-doors/PROVADIA-59.0.0-iOS-iPadOS-Universal.ipa', storeAdapter: 'RuntimeStoreComplianceAdapter' },
+    { id: 'android-apk', label: 'Samsung & Android (.apk) · v59.0.0 binary', sizeMb: 468.9, otaSigned: 'HYBRID-ED25519-ML-DSA-65', path: '/downloads/five-doors/PROVADIA-59.0.0-Android-Universal.apk' }
   ],
   livingBookAndCinema: {
     livingBookVideo: 'MOV_3933.mp4',
@@ -382,7 +382,8 @@ export function mountNothingLeftBehindHub(sceneContext = {}) {
   const doorsHost = document.getElementById('v79-five-doors-list');
   V79_CAPSTONE_MANIFEST.fiveNativeDoors.forEach((d) => {
     const row = document.createElement('a');
-    row.href = d.path;
+    // /downloads/five-doors/* is served by the :4578 OTA route behind api.provadiacoin.com (GitHub Pages has no such path)
+    row.href = (location.hostname === 'api.provadiacoin.com' ? '' : 'https://api.provadiacoin.com') + d.path;
     row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:#15120a;border:1px solid rgba(212,175,55,0.28);border-radius:8px;color:#fff6d6;text-decoration:none;';
     row.innerHTML = `<span>${d.label} (${d.sizeMb} MB)</span><span style="color:#10b981;font-weight:700;font-size:10.5px;">${d.otaSigned}</span>`;
     doorsHost.appendChild(row);

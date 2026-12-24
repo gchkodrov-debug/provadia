@@ -1,0 +1,24 @@
+{
+  "adapterId": "lora-510-entity-engineering-verifier",
+  "skuId": "LORA-510-ENTITY-ENGINEERING-VERIFIER",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/lora-510-entity-engineering-verifier.jsonl",
+  "datasetJsonlSha256": "de5e837b3f8153d17537a057e0c0eba9ee758a6afe9448dcf5c8cbc46bcb9ce8",
+  "rowCount": 1660,
+  "holdoutRelPath": "datasets/holdout/lora-510-entity-engineering-verifier_holdout.jsonl",
+  "holdoutJsonlSha256": "9128ab73896d3602aac362c46b49aa180151a9fad998d18576d4fd9dd40d4d35",
+  "holdoutRowCount": 30
+}

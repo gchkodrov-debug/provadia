@@ -1,0 +1,197 @@
+// PROVADIA v80 — Per-SKU Deterministic Domain Solver (input-validated, zero decorative filler)
+// SKU: F298-26 | Lane: LANE_09_POSIX_SYSTEMS | Algorithm: SYSTEMD_TIMER_JITTER_DISPERSION
+// Title: F298-26 — File 298 Sovereign Linux Computer Tool #26 (Hex & ELF Inspector)
+// Every output below is computed from the caller's validated input payload; malformed/missing inputs are rejected.
+// A PROVADIA Production.
+
+import { performance } from 'node:perf_hooks';
+
+export const SKU_META = Object.freeze({
+  "skuId": "F298-26",
+  "safeSku": "F298-26",
+  "title": "F298-26 — File 298 Sovereign Linux Computer Tool #26 (Hex & ELF Inspector)",
+  "lane": "LANE_09_POSIX_SYSTEMS",
+  "category": "FILE298_LINUX_WORKBENCH",
+  "track": "NON_WEB3",
+  "priceUsd": 39,
+  "domainAlgorithm": "SYSTEMD_TIMER_JITTER_DISPERSION",
+  "strata4": [
+    "UNIFORM JITTER ENVELOPE",
+    "PERIOD VARIANCE & DRIFT",
+    "FLEET THUNDERING HERD",
+    "SENSITIVITY DERIVATIVES"
+  ],
+  "schemaVersion": "v80",
+  "inputSchema": [
+    {
+      "k": "intervalSec",
+      "label": "Timer Cadence (s)",
+      "def": 60
+    },
+    {
+      "k": "jitterPct",
+      "label": "Max Jitter (%)",
+      "def": 12
+    }
+  ],
+  "inputConstraints": [
+    {
+      "k": "intervalSec",
+      "type": "number",
+      "min": 0.5,
+      "max": 86400,
+      "unit": "s",
+      "integer": false
+    },
+    {
+      "k": "jitterPct",
+      "type": "number",
+      "min": 0.1,
+      "max": 50,
+      "unit": "%",
+      "integer": false
+    }
+  ],
+  "optionalInputs": [
+    {
+      "k": "fleetNodes",
+      "label": "Nodes sharing cadence",
+      "def": 250,
+      "min": 1,
+      "max": 1000000,
+      "unit": "nodes",
+      "integer": true
+    },
+    {
+      "k": "taskDurationSec",
+      "label": "Mean timer job runtime",
+      "def": 1.8,
+      "min": 0.01,
+      "max": 3600,
+      "unit": "s",
+      "integer": false
+    },
+    {
+      "k": "clockDriftPpm",
+      "label": "Oscillator drift without NTP",
+      "def": 25,
+      "min": 0,
+      "max": 500,
+      "unit": "ppm",
+      "integer": false
+    }
+  ],
+  "outputUnits": {
+    "maxScheduleSkewSec": "s",
+    "jitterStdDevSec": "s",
+    "clockDriftPerTickMs": "ms"
+  },
+  "exampleInputs": [
+    {
+      "intervalSec": 60,
+      "jitterPct": 12
+    },
+    {
+      "intervalSec": 81,
+      "jitterPct": 9.6
+    },
+    {
+      "intervalSec": 42,
+      "jitterPct": 18
+    }
+  ],
+  "exampleInputsSource": "auto(defaults, k1*1.35/k2*0.8, k1*0.7/k2*1.5)"
+});
+
+const REQUIRED_INPUTS = SKU_META.inputConstraints.map((c, i) => ({ ...c, label: SKU_META.inputSchema[i].label, def: SKU_META.inputSchema[i].def }));
+const OPTIONAL_INPUTS = SKU_META.optionalInputs;
+
+function crossFieldCheck(v) {
+  return null;
+}
+
+function validateInputs(input) {
+  if (input === null || typeof input !== 'object' || Array.isArray(input)) {
+    return { ok: false, errors: [{ field: '*', reason: 'input payload must be a JSON object' }], values: {}, defaultsApplied: [] };
+  }
+  const errors = [], values = {}, defaultsApplied = [];
+  const readOne = (spec, required) => {
+    let raw = input[spec.k];
+    if (raw === undefined || raw === null || raw === '') {
+      if (!required) { values[spec.k] = spec.def; return; }
+      if (input.useSchemaDefaults === true) { values[spec.k] = spec.def; defaultsApplied.push(spec.k); return; }
+      errors.push({ field: spec.k, reason: 'missing required input', expected: spec.type === 'text' ? 'text or number id' : ('number in [' + spec.min + ', ' + spec.max + '] ' + spec.unit).trim() });
+      return;
+    }
+    if (spec.type === 'text') {
+      if ((typeof raw !== 'string' && typeof raw !== 'number') || String(raw).length > 256) { errors.push({ field: spec.k, reason: 'must be a string/number id (<=256 chars)' }); return; }
+      values[spec.k] = String(raw);
+      return;
+    }
+    if (typeof raw === 'string' && raw.trim() !== '' && Number.isFinite(Number(raw))) raw = Number(raw);
+    if (typeof raw !== 'number' || !Number.isFinite(raw)) { errors.push({ field: spec.k, reason: 'must be a finite number', received: String(raw).slice(0, 48) }); return; }
+    const x = spec.integer ? Math.round(raw) : raw;
+    if (x < spec.min || x > spec.max) { errors.push({ field: spec.k, reason: ('out of physical/domain range [' + spec.min + ', ' + spec.max + '] ' + spec.unit).trim(), received: raw }); return; }
+    values[spec.k] = x;
+  };
+  for (const spec of REQUIRED_INPUTS) readOne(spec, true);
+  for (const spec of OPTIONAL_INPUTS) readOne(spec, false);
+  if (!errors.length) { const msg = crossFieldCheck(values); if (msg) errors.push({ field: '*', reason: msg }); }
+  return { ok: errors.length === 0, errors, values, defaultsApplied };
+}
+function allFinite(o) {
+  if (typeof o === 'number') return Number.isFinite(o);
+  if (Array.isArray(o)) return o.every(allFinite);
+  if (o && typeof o === 'object') return Object.values(o).every(allFinite);
+  return true;
+}
+const r = (x, d = 4) => +Number(x).toFixed(d);
+const sig = (x, n = 6) => +Number(x).toPrecision(n);
+
+export function solve(input = {}) {
+  const t0 = performance.now();
+  const chk = validateInputs(input);
+  const head = { sku: SKU_META.skuId, lane: SKU_META.lane, domainAlgorithm: SKU_META.domainAlgorithm };
+  if (!chk.ok) {
+    return { ok: false, ...head, errorCode: 'INPUT_VALIDATION_FAILED', validationErrors: chk.errors, expectedInputs: SKU_META.inputConstraints, domainVerified: false };
+  }
+  const v = chk.values;
+  const domainResult = (() => {
+    /* <domain-body> */
+    const evalJit = (iv, jp) => {
+      const halfWidth = iv * (jp / 100);
+      const stdSec = halfWidth / Math.sqrt(3);
+      const spreadSec = Math.max(v.taskDurationSec, 2 * halfWidth);
+      const meanConc = (v.fleetNodes * v.taskDurationSec) / spreadSec;
+      const peakConc3Sigma = Math.min(v.fleetNodes, meanConc + 3 * Math.sqrt(Math.max(0.01, meanConc)));
+      return { halfWidth, stdSec, meanConc, peakConc3Sigma };
+    };
+    const j = evalJit(v.intervalSec, v.jitterPct);
+    const jPlus = evalJit(v.intervalSec, v.jitterPct + 1);
+    const firesPerDay = 86400 / v.intervalSec;
+    const dutyCyclePct = Math.min(100, (v.taskDurationSec / v.intervalSec) * 100);
+    const driftPerIntervalMs = v.intervalSec * v.clockDriftPpm * 1e-3;
+    const herdReductionX = v.fleetNodes / Math.max(1, j.peakConc3Sigma);
+    const minPeriod = v.intervalSec - j.halfWidth;
+    const maxPeriod = v.intervalSec + j.halfWidth;
+    return {
+      maxScheduleSkewSec: r(j.halfWidth, 3),
+      jitterStdDevSec: r(j.stdSec, 3),
+      effectivePeriodRangeSec: [r(minPeriod, 3), r(maxPeriod, 3)],
+      firesPerNodePerDay: r(firesPerDay, 2),
+      nodeDutyCyclePct: r(dutyCyclePct, 3),
+      clockDriftPerTickMs: r(driftPerIntervalMs, 4),
+      fleetMeanConcurrency: r(j.meanConc, 3),
+      fleetPeak3SigmaNodes: r(j.peakConc3Sigma, 2),
+      thunderingHerdReductionX: r(herdReductionX, 2),
+      dPeakNodesPer1PctJitter: r(jPlus.peakConc3Sigma - j.peakConc3Sigma, 3),
+      domainVerified: minPeriod > 0 && maxPeriod > minPeriod && j.peakConc3Sigma <= v.fleetNodes
+    };
+    /* </domain-body> */
+  })();
+  if (!domainResult || typeof domainResult !== 'object' || domainResult.__invalid || !allFinite(domainResult)) {
+    return { ok: false, ...head, errorCode: 'DOMAIN_INFEASIBLE_INPUT', validationErrors: [{ field: '*', reason: (domainResult && domainResult.__invalid) || 'non-finite result for these inputs' }], expectedInputs: SKU_META.inputConstraints, domainVerified: false };
+  }
+  const measuredLatencyMs = +(performance.now() - t0).toFixed(4);
+  return { ok: true, ...head, measuredLatencyMs, inputsUsed: v, ...(chk.defaultsApplied.length ? { defaultsApplied: chk.defaultsApplied } : {}), ...domainResult };
+}

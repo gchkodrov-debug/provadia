@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_106",
+  "skuId": "BUNDLE-DYNASTY-60",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_106.jsonl",
+  "datasetJsonlSha256": "6ddcc2da3da4e75281090b833b0f4fee79f258c3db51cc5fa4c86e0c404bd796",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_106_holdout.jsonl",
+  "holdoutJsonlSha256": "78274fa1fa4ad15dd3a946350055d02c48a4468eb7bc7919b4fd1144ab574527",
+  "holdoutRowCount": 30
+}

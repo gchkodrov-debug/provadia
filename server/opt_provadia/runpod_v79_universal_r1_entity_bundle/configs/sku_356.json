@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_356",
+  "skuId": "BUNDLE-SUITE-TELECOM-SAT-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_356.jsonl",
+  "datasetJsonlSha256": "1aba474598f5adb374ca43a76b633099362eac770652805713f1b8d8206a13a8",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_356_holdout.jsonl",
+  "holdoutJsonlSha256": "d8e08e8e4bb479e5abdfffb63e298c88c070d78009e9b1f331c12926e464bc62",
+  "holdoutRowCount": 30
+}

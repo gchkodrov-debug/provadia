@@ -3,8 +3,8 @@
   "version": "72.0.0",
   "credit": "A PROVADIA Production.",
   "publicIdentityBadge": "Citizen Passport",
-  "snapshotSha256": "ccff3367b948ab8ec8021919fdc73eb5bbc47ffe0dbac369e9616fc4cb2eaa0a",
-  "merkleRootHex": "970ccbd0ea6ec50b7a375ef3309a016e5c5ce13788a7e08c3f814a9a28a2462a",
+  "snapshotSha256": "bfe6ad87ecedf182745252ceeda1fc214bef2dab8fb21ceb6d303ad7a204c574",
+  "merkleRootHex": "dd717cae0ed2ef0c11c8716d04d143dc5d8279e36bd001af301cda8ad0d325a5",
   "counts": {
     "mountedLanes": 31,
     "totalLanes": 31,
@@ -15,7 +15,7 @@
     "callableModuleMcpTools": 18576,
     "totalCallableMcpSurface": 18960,
     "stagedShowroomHtmlFiles": 193,
-    "localGgufModels": 3,
+    "localGgufModels": 4,
     "hdcEntityCount": 31841,
     "sandboxGeneratedJobsCount": 1
   },
@@ -208,7 +208,7 @@
     "blockers": [
       "/dev/kvm device absent inside current VPS guest (nested KVM passthrough disabled by outer hypervisor)"
     ],
-    "probeSha256": "22368b5d2637910ef5f1ec1de77d3cde4f4533ff7d4da1f2de6c1f0a8895706d",
+    "probeSha256": "f6f2dd9820b0d33649490ecae9a6b9610d98624a8dc2e8e6d9a11e89e8bcab5b",
     "downloadedBytes": 0
   },
   "additiveUpgradeTools": {
@@ -228,11 +228,11 @@
   "diskHeadroom": {
     "bsize": 4096,
     "totalBytes": "415381426176",
-    "freeBytes": "349487218688",
-    "availableBytes": "349470441472",
+    "freeBytes": "301087473664",
+    "availableBytes": "301070696448",
     "totalGib": 386.854,
-    "freeGib": 325.485,
-    "availableGib": 325.47
+    "freeGib": 280.41,
+    "availableGib": 280.394
   },
   "hdcStatus": {
     "hdcDimensions": 10016,
@@ -243,6 +243,22 @@
     "merkleRootHex": "2ad15f4e7fb8e391d6bd3d0eda946de3f18ad4779d858415e897463af092d8da"
   },
   "ggufModels": [
+    {
+      "fileName": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+      "relativePath": "models/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+      "bytes": 1117320800,
+      "gib": 1.0406,
+      "sha256": "45334cb17efb7ef4e9e1e24daee3f4d213e754e78ea020931b0dff9a193c4f44",
+      "header4kSha256": "45334cb17efb7ef4e9e1e24daee3f4d213e754e78ea020931b0dff9a193c4f44",
+      "sha256Source": "HEADER_4K_ONLY",
+      "validGgufHeader": true,
+      "magic": "GGUF",
+      "version": 3,
+      "tensorCount": 339,
+      "metadataKvCount": 30,
+      "architecture": "qwen2",
+      "mergeMethod": null
+    },
     {
       "fileName": "provadia-v72-nano-q4_k_m.gguf",
       "relativePath": "models/provadia-v72-nano-q4_k_m.gguf",
@@ -252151,7 +252167,7 @@
       "sector": "CENTAUR_BILLION",
       "track": "NON_WEB3",
       "engineFamily": "CENT_BIL_P7_SUPPLY_CHAIN_MAX_FLOW",
-      "invariant": "maxThroughputUnitsPerHr === 235 && bottleneckCutVerified",
+      "invariant": "maxThroughputUnitsPerHr === 250 && bottleneckCutVerified",
       "sha256": "530fb586571e268bc4c5071486d4d8835e5f355b3625f0f495affcae6ba17a1f"
     },
     {
@@ -252164,7 +252180,7 @@
       "sector": "CENTAUR_BILLION",
       "track": "NON_WEB3",
       "engineFamily": "CENT_BIL_P7_SUPPLY_CHAIN_MAX_FLOW",
-      "invariant": "maxThroughputUnitsPerHr === 235 && bottleneckCutVerified",
+      "invariant": "maxThroughputUnitsPerHr === 250 && bottleneckCutVerified",
       "sha256": "54bcf31c11e4987b6b1ba47f158764075c5889c6c73f9cbffb1f3b294bc764b1"
     },
     {
@@ -252177,7 +252193,7 @@
       "sector": "CENTAUR_BILLION",
       "track": "NON_WEB3",
       "engineFamily": "CENT_BIL_P7_SUPPLY_CHAIN_MAX_FLOW",
-      "invariant": "maxThroughputUnitsPerHr === 235 && bottleneckCutVerified",
+      "invariant": "maxThroughputUnitsPerHr === 250 && bottleneckCutVerified",
       "sha256": "8aad67349ba93d37a458e2011c1c565656186c246221913e93a245d357c559e7"
     },
     {
@@ -252190,7 +252206,7 @@
       "sector": "CENTAUR_BILLION",
       "track": "NON_WEB3",
       "engineFamily": "CENT_BIL_P7_SUPPLY_CHAIN_MAX_FLOW",
-      "invariant": "maxThroughputUnitsPerHr === 235 && bottleneckCutVerified",
+      "invariant": "maxThroughputUnitsPerHr === 250 && bottleneckCutVerified",
       "sha256": "946e9098e0a0aa47f297a33ea82228b63da448fe203dd0724fdfb231446ab03a"
     },
     {
@@ -252203,7 +252219,7 @@
       "sector": "CENTAUR_BILLION",
       "track": "NON_WEB3",
       "engineFamily": "CENT_BIL_P7_SUPPLY_CHAIN_MAX_FLOW",
-      "invariant": "maxThroughputUnitsPerHr === 235 && bottleneckCutVerified",
+      "invariant": "maxThroughputUnitsPerHr === 250 && bottleneckCutVerified",
       "sha256": "d8e6474911933b7fd00d01888a330fe396dc4b688269b1cd4c1b9610734759a8"
     },
     {
@@ -252216,7 +252232,7 @@
       "sector": "CENTAUR_BILLION",
       "track": "NON_WEB3",
       "engineFamily": "CENT_BIL_P7_SUPPLY_CHAIN_MAX_FLOW",
-      "invariant": "maxThroughputUnitsPerHr === 235 && bottleneckCutVerified",
+      "invariant": "maxThroughputUnitsPerHr === 250 && bottleneckCutVerified",
       "sha256": "f8adf8556c57e736669062b527d900d8dea778fdaa3f6f6cd1edea0a21dcec0c"
     },
     {
@@ -252229,7 +252245,7 @@
       "sector": "CENTAUR_BILLION",
       "track": "NON_WEB3",
       "engineFamily": "CENT_BIL_P7_SUPPLY_CHAIN_MAX_FLOW",
-      "invariant": "maxThroughputUnitsPerHr === 235 && bottleneckCutVerified",
+      "invariant": "maxThroughputUnitsPerHr === 250 && bottleneckCutVerified",
       "sha256": "8ae55ad44c44b2863bc4f6d794b715511df27deef9e6bc569eb27a7a530ecd39"
     },
     {
@@ -252242,7 +252258,7 @@
       "sector": "CENTAUR_BILLION",
       "track": "NON_WEB3",
       "engineFamily": "CENT_BIL_P7_SUPPLY_CHAIN_MAX_FLOW",
-      "invariant": "maxThroughputUnitsPerHr === 235 && bottleneckCutVerified",
+      "invariant": "maxThroughputUnitsPerHr === 250 && bottleneckCutVerified",
       "sha256": "c42ef7171a3f8b8b7f240d51007dbda480868e169b853e8fa50646c48d7b5ab8"
     },
     {
@@ -252255,7 +252271,7 @@
       "sector": "CENTAUR_BILLION",
       "track": "NON_WEB3",
       "engineFamily": "CENT_BIL_P7_SUPPLY_CHAIN_MAX_FLOW",
-      "invariant": "maxThroughputUnitsPerHr === 235 && bottleneckCutVerified",
+      "invariant": "maxThroughputUnitsPerHr === 250 && bottleneckCutVerified",
       "sha256": "04f3f8e5f16ad76a06f2c1f60363cf39f695fc41e8499038cc908e51d0f961a9"
     },
     {
@@ -252268,7 +252284,7 @@
       "sector": "CENTAUR_BILLION",
       "track": "NON_WEB3",
       "engineFamily": "CENT_BIL_P7_SUPPLY_CHAIN_MAX_FLOW",
-      "invariant": "maxThroughputUnitsPerHr === 235 && bottleneckCutVerified",
+      "invariant": "maxThroughputUnitsPerHr === 250 && bottleneckCutVerified",
       "sha256": "cd3e47214fa9e5cd55b6e3e4e6beeda9f387b6cd38e378b02f4c5b9c477df5bf"
     },
     {

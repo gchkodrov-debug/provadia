@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_359",
+  "skuId": "BUNDLE-SUITE-SEMI-EDA-700",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_359.jsonl",
+  "datasetJsonlSha256": "6162df2ee180160e07cd32d1f21742fec0e321cca0cb385f4dee5bedb4632764",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_359_holdout.jsonl",
+  "holdoutJsonlSha256": "834d0e65a5ef1735bc9eff31822b27e2ac5e39eb882e94d545e5473667b59170",
+  "holdoutRowCount": 30
+}

@@ -1,0 +1,3923 @@
+{
+  "schema": "PROVADIA_FLAGSHIP_SOLVER_SCHEMAS",
+  "version": "v80",
+  "generatedUtc": "2026-12-24T21:21:48.307Z",
+  "purpose": "Input/output contract of the flagship solvers that drive live 3D showroom readouts.",
+  "invocation": {
+    "endpoint": "POST https://api.provadiacoin.com/api/all-softwares/execute (hotbus :4575 /api/all-softwares/execute)",
+    "body": "{ \"sku\": \"<skuId>\", \"input\": { \"<inputSchema[0].k>\": number, \"<inputSchema[1].k>\": number, ...optionalInputs } }",
+    "success": "HTTP 200 { ok:true, deterministicOutput:{ ok:true, sku, lane, domainAlgorithm, measuredLatencyMs, inputsUsed, ...outputs } }",
+    "rejection": "HTTP 400 { ok:false, errorCode:\"INPUT_VALIDATION_FAILED\"|\"DOMAIN_INFEASIBLE_INPUT\", validationErrors:[{field, reason, ...}], expectedInputs }",
+    "defaultsOptIn": "input.useSchemaDefaults === true fills missing REQUIRED fields from inputSchema[].def and reports them in deterministicOutput.defaultsApplied"
+  },
+  "groups": {
+    "HIGH_RISE_CIVIL_ARCHITECTURE": [
+      {
+        "skuId": "SW-226",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-226.mjs",
+        "title": "#226 (SUITE-ARCH-1M-10M) — SUITE-ARCH-1M-10M ($1M-$10M Residential, Custom Homes, Townhouses & Light Commercial BIM)",
+        "domainAlgorithm": "STEEL_FLOOR_BEAM_ULS_SLS_IPE_SELECTION_226",
+        "pipeline": [
+          "ULS LOAD COMBINATION",
+          "BENDING + SHEAR DEMAND",
+          "L/360 LIVE-LOAD DEFLECTION",
+          "IPE / PLATE-GIRDER SELECTION"
+        ],
+        "requiredInputs": [
+          {
+            "key": "spanM",
+            "formLabel": "Structural Span (m)",
+            "default": 12,
+            "k": "spanM",
+            "type": "number",
+            "min": 1,
+            "max": 60,
+            "unit": "m simply-supported span",
+            "integer": false
+          },
+          {
+            "key": "loadKnM",
+            "formLabel": "Uniform Load (kN/m)",
+            "default": 18.5,
+            "k": "loadKnM",
+            "type": "number",
+            "min": 0.5,
+            "max": 400,
+            "unit": "kN/m service UDL",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "fyMpa",
+            "label": "Steel yield strength",
+            "def": 275,
+            "min": 185,
+            "max": 690,
+            "unit": "MPa",
+            "integer": false
+          },
+          {
+            "k": "liveShare",
+            "label": "Live fraction of UDL",
+            "def": 0.4,
+            "min": 0,
+            "max": 1,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "deflLimitRatio",
+            "label": "Live deflection limit",
+            "def": 360,
+            "min": 120,
+            "max": 1000,
+            "unit": "L/x",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "spanM": 12,
+            "loadKnM": 18.5
+          },
+          {
+            "spanM": 16.2,
+            "loadKnM": 14.8
+          },
+          {
+            "spanM": 8.4,
+            "loadKnM": 27.75
+          }
+        ],
+        "outputs": {
+          "designUdlKnM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 27.286
+          },
+          "designMomentKnm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 491.15
+          },
+          "designShearKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 163.72
+          },
+          "requiredInertiaCm4": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 28542.9
+          },
+          "selectedSection": {
+            "type": "string",
+            "unit": null,
+            "exampleAtDefaults": "IPE500"
+          },
+          "sectionDepthMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 500
+          },
+          "bendingUtilization": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.9264
+          },
+          "liveDeflectionMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 19.74
+          },
+          "deflectionUtilization": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.5922
+          },
+          "floorNaturalFrequencyHz": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2.503
+          },
+          "steelMassKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1088.4
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-227",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-227.mjs",
+        "title": "#227 (SUITE-ARCH-10M-100M) — SUITE-ARCH-10M-100M ($10M-$100M Mid-Rise Commercial, Mixed-Use, Hospitals & Schools)",
+        "domainAlgorithm": "RC_TWO_SPAN_CONTINUOUS_BEAM_COLUMN_STACK_227",
+        "pipeline": [
+          "TWO-SPAN CONTINUITY MOMENTS",
+          "EC2 FLEXURAL REINFORCEMENT",
+          "INTERIOR REACTION STACK",
+          "COLUMN SQUASH SIZING"
+        ],
+        "requiredInputs": [
+          {
+            "key": "spanM",
+            "formLabel": "Structural Span (m)",
+            "default": 26,
+            "k": "spanM",
+            "type": "number",
+            "min": 2,
+            "max": 40,
+            "unit": "m each of two equal spans",
+            "integer": false
+          },
+          {
+            "key": "loadKnM",
+            "formLabel": "Uniform Load (kN/m)",
+            "default": 18.5,
+            "k": "loadKnM",
+            "type": "number",
+            "min": 1,
+            "max": 500,
+            "unit": "kN/m design UDL",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "storeys",
+            "label": "Storeys above the column",
+            "def": 8,
+            "min": 1,
+            "max": 60,
+            "unit": "storeys",
+            "integer": true
+          },
+          {
+            "k": "fckMpa",
+            "label": "Concrete strength",
+            "def": 30,
+            "min": 20,
+            "max": 90,
+            "unit": "MPa",
+            "integer": false
+          },
+          {
+            "k": "fykMpa",
+            "label": "Rebar yield",
+            "def": 500,
+            "min": 400,
+            "max": 600,
+            "unit": "MPa",
+            "integer": false
+          },
+          {
+            "k": "beamWidthMm",
+            "label": "Beam width",
+            "def": 400,
+            "min": 200,
+            "max": 1500,
+            "unit": "mm",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "spanM": 26,
+            "loadKnM": 18.5
+          },
+          {
+            "spanM": 35.1,
+            "loadKnM": 14.8
+          },
+          {
+            "spanM": 18.2,
+            "loadKnM": 27.75
+          }
+        ],
+        "outputs": {
+          "supportMomentKnm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1563.25
+          },
+          "spanMomentKnm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 879.33
+          },
+          "endReactionKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 180.38
+          },
+          "interiorReactionKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 601.25
+          },
+          "beamDepthMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1444
+          },
+          "supportRebarMm2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2773.3
+          },
+          "spanRebarMm2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1537
+          },
+          "supportBarsT25": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 6
+          },
+          "contraflexureFromInteriorM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 6.5
+          },
+          "columnAxialLoadKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 4810
+          },
+          "columnSideMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 435
+          },
+          "beamConcreteM3": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 30.044
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-228",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-228.mjs",
+        "title": "#228 (SUITE-ARCH-100M-500M) — SUITE-ARCH-100M-500M ($100M-$500M Supertall Skyscrapers, Stadiums & Wind/Seismic Core)",
+        "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+        "pipeline": [
+          "POWER-LAW WIND PROFILE INTEGRATION",
+          "ASCE 7 EQUIVALENT LATERAL FORCE",
+          "CORE + OUTRIGGER DRIFT",
+          "VORTEX-SHEDDING RESONANCE CHECK"
+        ],
+        "requiredInputs": [
+          {
+            "key": "spanM",
+            "formLabel": "Structural Span (m)",
+            "default": 40,
+            "k": "spanM",
+            "type": "number",
+            "min": 10,
+            "max": 120,
+            "unit": "m tower plan width (square)",
+            "integer": false
+          },
+          {
+            "key": "loadKnM",
+            "formLabel": "Uniform Load (kN/m)",
+            "default": 18.5,
+            "k": "loadKnM",
+            "type": "number",
+            "min": 1,
+            "max": 300,
+            "unit": "kN/m facade + perimeter line load per floor",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "slenderness",
+            "label": "Aspect ratio H/B",
+            "def": 8,
+            "min": 2,
+            "max": 15,
+            "unit": "H/B",
+            "integer": false
+          },
+          {
+            "k": "storeyHeightM",
+            "label": "Storey height",
+            "def": 3.9,
+            "min": 2.8,
+            "max": 6,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "slabKpa",
+            "label": "Floor dead + superimposed load",
+            "def": 7,
+            "min": 3,
+            "max": 15,
+            "unit": "kPa",
+            "integer": false
+          },
+          {
+            "k": "basicWindMs",
+            "label": "Reference wind speed at 10 m",
+            "def": 35,
+            "min": 20,
+            "max": 80,
+            "unit": "m/s",
+            "integer": false
+          },
+          {
+            "k": "sd1G",
+            "label": "ASCE 7 SD1",
+            "def": 0.4,
+            "min": 0.02,
+            "max": 2,
+            "unit": "g",
+            "integer": false
+          },
+          {
+            "k": "responseR",
+            "label": "Response modification R",
+            "def": 8,
+            "min": 1,
+            "max": 8,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "megaColumnAreaM2",
+            "label": "Outrigger mega-column area",
+            "def": 6,
+            "min": 0.5,
+            "max": 40,
+            "unit": "m2",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "spanM": 40,
+            "loadKnM": 18.5
+          },
+          {
+            "spanM": 54,
+            "loadKnM": 14.8
+          },
+          {
+            "spanM": 28,
+            "loadKnM": 27.75
+          }
+        ],
+        "outputs": {
+          "towerHeightM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 320
+          },
+          "storeys": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 82
+          },
+          "totalWeightMn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1161.12
+          },
+          "fundamentalPeriodS": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3.692
+          },
+          "windBaseShearMn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 26.354
+          },
+          "windOverturningMomentGnm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 4.719
+          },
+          "seismicCoefficientUncapped": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.013542
+          },
+          "seismicBaseShearMn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 15.724
+          },
+          "windToSeismicShearRatio": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1.676
+          },
+          "topDriftMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 526.4
+          },
+          "driftRatioHOverDelta": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 607.9
+          },
+          "driftUtilization": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.8225
+          },
+          "topWindSpeedMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 56.86
+          },
+          "vortexCriticalWindMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 77.38
+          },
+          "coreGravityStressMpa": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 13.744
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-229",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-229.mjs",
+        "title": "#229 (SUITE-ARCH-500M-1B) — SUITE-ARCH-500M-1B ($500M-$1B Long-Span Bridges, High-Speed Railways & TBM Deep Tunnels)",
+        "domainAlgorithm": "HSR_BOX_GIRDER_DYNAMIC_FACTOR_RESONANCE_229",
+        "pipeline": [
+          "BOX-GIRDER SECTION + SELF WEIGHT",
+          "FIRST BENDING FREQUENCY",
+          "EN 1991-2 DYNAMIC FACTOR",
+          "RESONANCE SPEED + L/600 DEFLECTION"
+        ],
+        "requiredInputs": [
+          {
+            "key": "spanM",
+            "formLabel": "Structural Span (m)",
+            "default": 54,
+            "k": "spanM",
+            "type": "number",
+            "min": 5,
+            "max": 150,
+            "unit": "m simply-supported span",
+            "integer": false
+          },
+          {
+            "key": "loadKnM",
+            "formLabel": "Uniform Load (kN/m)",
+            "default": 18.5,
+            "k": "loadKnM",
+            "type": "number",
+            "min": 1,
+            "max": 400,
+            "unit": "kN/m superimposed dead load (ballast, track, parapets)",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "depthRatio",
+            "label": "Span-to-depth ratio",
+            "def": 12,
+            "min": 6,
+            "max": 30,
+            "unit": "L/h",
+            "integer": false
+          },
+          {
+            "k": "flangeAreaM2",
+            "label": "Each flange area",
+            "def": 0.9,
+            "min": 0.1,
+            "max": 10,
+            "unit": "m2",
+            "integer": false
+          },
+          {
+            "k": "trainUdlKnM",
+            "label": "LM71 train UDL",
+            "def": 80,
+            "min": 10,
+            "max": 300,
+            "unit": "kN/m",
+            "integer": false
+          },
+          {
+            "k": "coachLengthM",
+            "label": "Coach length (resonance)",
+            "def": 25,
+            "min": 10,
+            "max": 30,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "lineSpeedKmh",
+            "label": "Line speed",
+            "def": 350,
+            "min": 50,
+            "max": 450,
+            "unit": "km/h",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "spanM": 54,
+            "loadKnM": 18.5
+          },
+          {
+            "spanM": 72.9,
+            "loadKnM": 14.8
+          },
+          {
+            "spanM": 37.8,
+            "loadKnM": 27.75
+          }
+        ],
+        "outputs": {
+          "girderDepthM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 4.5
+          },
+          "girderSelfWeightKnM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 146.25
+          },
+          "firstBendingFrequencyHz": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3.1495
+          },
+          "dynamicFactorPhi2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1.0214
+          },
+          "midspanMomentMnm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 89.837
+          },
+          "bearingReactionKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 6654.6
+          },
+          "trainDeflectionMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 15.76
+          },
+          "deflectionUtilizationL600": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.1751
+          },
+          "endRotationMrad": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.9339
+          },
+          "resonanceSpeedKmh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 283.5
+          },
+          "resonanceToLineSpeedRatio": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.8099
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-230",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-230.mjs",
+        "title": "#230 (SUITE-ARCH-1B-10B) — SUITE-ARCH-1B-10B ($1B-$10B Mega-Infrastructure, Smart Cities, Airports, Dams & Digital Twin Grids)",
+        "domainAlgorithm": "PARABOLIC_CABLE_ROOF_TENSION_THERMAL_SAG_230",
+        "pipeline": [
+          "PARABOLIC CABLE STATICS",
+          "CABLE AREA + MASS TAKE-OFF",
+          "ELASTIC + THERMAL SAG CHANGE",
+          "TAUT-CABLE MODAL CHECK"
+        ],
+        "requiredInputs": [
+          {
+            "key": "spanM",
+            "formLabel": "Structural Span (m)",
+            "default": 68,
+            "k": "spanM",
+            "type": "number",
+            "min": 5,
+            "max": 2000,
+            "unit": "m cable span (airport roof / suspension)",
+            "integer": false
+          },
+          {
+            "key": "loadKnM",
+            "formLabel": "Uniform Load (kN/m)",
+            "default": 18.5,
+            "k": "loadKnM",
+            "type": "number",
+            "min": 0.5,
+            "max": 500,
+            "unit": "kN/m vertical UDL on cable",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "sagRatio",
+            "label": "Sag-to-span ratio",
+            "def": 0.1,
+            "min": 0.02,
+            "max": 0.25,
+            "unit": "f/L",
+            "integer": false
+          },
+          {
+            "k": "allowableMpa",
+            "label": "Cable allowable stress",
+            "def": 700,
+            "min": 200,
+            "max": 1200,
+            "unit": "MPa",
+            "integer": false
+          },
+          {
+            "k": "cableEGpa",
+            "label": "Cable modulus",
+            "def": 195,
+            "min": 100,
+            "max": 210,
+            "unit": "GPa",
+            "integer": false
+          },
+          {
+            "k": "deltaTempC",
+            "label": "Temperature swing",
+            "def": 40,
+            "min": 0,
+            "max": 120,
+            "unit": "C",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "spanM": 68,
+            "loadKnM": 18.5
+          },
+          {
+            "spanM": 91.8,
+            "loadKnM": 14.8
+          },
+          {
+            "spanM": 47.6,
+            "loadKnM": 27.75
+          }
+        ],
+        "outputs": {
+          "sagM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 6.8
+          },
+          "horizontalTensionKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1572.5
+          },
+          "supportVerticalReactionKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 629
+          },
+          "maxCableTensionKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1693.6
+          },
+          "cableLengthM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 69.77
+          },
+          "requiredCableAreaMm2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2419.5
+          },
+          "cableSteelMassT": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1.325
+          },
+          "elasticStretchMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 238.73
+          },
+          "elasticSagIncreaseMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 447.62
+          },
+          "thermalSagChangeMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 62.79
+          },
+          "firstAntisymmetricModeHz": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.4247
+          },
+          "tensionSensitivityKnPerM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": -231.25
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "BUNDLE-SUITE-ARCH-500",
+        "solverFile": "/opt/provadia/v79/solvers_495/BUNDLE-SUITE-ARCH-500.mjs",
+        "title": "SUITE-ARCH-500 — SUITE-ARCH-500 All-5 Architecture, Structural, Bridge, TBM & Smart-City Mega-Infrastructure Bundle (#226-#230)",
+        "domainAlgorithm": "HIGH_RISE_PROGRAM_GRAVITY_VERTICAL_TRANSPORT_CARBON_500",
+        "pipeline": [
+          "GROSS AREA + OCCUPANT PROGRAM",
+          "GRAVITY TAKE-DOWN + RAFT",
+          "ELEVATOR ROUND-TRIP TRAFFIC",
+          "ENERGY + EMBODIED CARBON"
+        ],
+        "requiredInputs": [
+          {
+            "key": "workloadUnits",
+            "formLabel": "Enterprise Workload Units",
+            "default": 5000,
+            "k": "workloadUnits",
+            "type": "number",
+            "min": 100,
+            "max": 50000,
+            "unit": "m2 typical floor plate",
+            "integer": false
+          },
+          {
+            "key": "scaleMultiplier",
+            "formLabel": "Scale Multiplier",
+            "default": 80,
+            "k": "scaleMultiplier",
+            "type": "number",
+            "min": 1,
+            "max": 200,
+            "unit": "storeys",
+            "integer": true
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "storeyHeightM",
+            "label": "Storey height",
+            "def": 3.9,
+            "min": 2.8,
+            "max": 6,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "deadKpa",
+            "label": "Dead load",
+            "def": 9,
+            "min": 3,
+            "max": 20,
+            "unit": "kPa",
+            "integer": false
+          },
+          {
+            "k": "liveKpa",
+            "label": "Live load",
+            "def": 3,
+            "min": 1,
+            "max": 10,
+            "unit": "kPa",
+            "integer": false
+          },
+          {
+            "k": "bearingKpa",
+            "label": "Allowable raft bearing",
+            "def": 600,
+            "min": 50,
+            "max": 5000,
+            "unit": "kPa",
+            "integer": false
+          },
+          {
+            "k": "euiKwhM2",
+            "label": "Energy use intensity",
+            "def": 120,
+            "min": 20,
+            "max": 600,
+            "unit": "kWh/m2.yr",
+            "integer": false
+          },
+          {
+            "k": "embodiedKgco2M2",
+            "label": "Embodied carbon",
+            "def": 450,
+            "min": 50,
+            "max": 2000,
+            "unit": "kgCO2e/m2",
+            "integer": false
+          },
+          {
+            "k": "carSpeedMs",
+            "label": "Elevator rated speed",
+            "def": 6,
+            "min": 1,
+            "max": 20,
+            "unit": "m/s",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "workloadUnits": 5000,
+            "scaleMultiplier": 80
+          },
+          {
+            "workloadUnits": 6750,
+            "scaleMultiplier": 64
+          },
+          {
+            "workloadUnits": 3500,
+            "scaleMultiplier": 120
+          }
+        ],
+        "outputs": {
+          "buildingHeightM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 312
+          },
+          "slendernessHOverB": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 4.412
+          },
+          "grossFloorAreaM2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 400000
+          },
+          "occupantPopulation": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 32000
+          },
+          "serviceGravityLoadMn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 4800
+          },
+          "ultimateGravityLoadMn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 6660
+          },
+          "raftAreaM2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 8000
+          },
+          "raftOverhangM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 9.366
+          },
+          "elevatorRoundTripS": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 298.2
+          },
+          "elevatorCarsRequired": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 239
+          },
+          "annualEnergyMwh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 48000
+          },
+          "embodiedCarbonTco2e": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 180000
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "#511",
+        "solverFile": "/opt/provadia/v79/solvers_495/_511.mjs",
+        "title": "#511 — Classical Rotunda, Museum & Exhibition Hall Architect",
+        "domainAlgorithm": "HEMISPHERICAL_DOME_MEMBRANE_HOOP_COLUMN_RING_511",
+        "pipeline": [
+          "SELF-WEIGHT MEMBRANE LOAD",
+          "MERIDIONAL + HOOP FORCES",
+          "HOOP-TENSION ZONE CHECK",
+          "PERIMETER COLUMN SHARE"
+        ],
+        "requiredInputs": [
+          {
+            "key": "domeRadiusM",
+            "formLabel": "Rotunda Dome Radius (m)",
+            "default": 18,
+            "k": "domeRadiusM",
+            "type": "number",
+            "min": 2,
+            "max": 80,
+            "unit": "m dome radius",
+            "integer": false
+          },
+          {
+            "key": "columnsCount",
+            "formLabel": "Marble Columns",
+            "default": 24,
+            "k": "columnsCount",
+            "type": "number",
+            "min": 4,
+            "max": 200,
+            "unit": "columns",
+            "integer": true
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "shellThicknessM",
+            "label": "Shell thickness",
+            "def": 0.35,
+            "min": 0.05,
+            "max": 3,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "densityKgM3",
+            "label": "Shell material density",
+            "def": 2400,
+            "min": 500,
+            "max": 3000,
+            "unit": "kg/m3",
+            "integer": false
+          },
+          {
+            "k": "columnDiameterM",
+            "label": "Column diameter",
+            "def": 1.2,
+            "min": 0.2,
+            "max": 4,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "masonryTensionMpa",
+            "label": "Allowable shell tension",
+            "def": 0.5,
+            "min": 0.05,
+            "max": 5,
+            "unit": "MPa",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "domeRadiusM": 18,
+            "columnsCount": 24
+          },
+          {
+            "domeRadiusM": 24.3,
+            "columnsCount": 19
+          },
+          {
+            "domeRadiusM": 12.6,
+            "columnsCount": 36
+          }
+        ],
+        "outputs": {
+          "domeSurfaceAreaM2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2035.75
+          },
+          "domeWeightKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 16775.4
+          },
+          "crownMeridionalKnM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": -74.164
+          },
+          "baseMeridionalKnM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": -148.327
+          },
+          "baseHoopTensionKnM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 148.327
+          },
+          "tensionZoneSurfaceAreaM2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1258.16
+          },
+          "hoopTensionUtilization": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.8476
+          },
+          "loadPerColumnKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 698.98
+          },
+          "columnStressMpa": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.618
+          },
+          "columnClearSpacingM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3.512
+          },
+          "whisperingGalleryEchoMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 329.73
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "#934",
+        "solverFile": "/opt/provadia/v79/solvers_495/_934.mjs",
+        "title": "#934 — Classical Marble, Fluted Column & Pediment Generator",
+        "domainAlgorithm": "FLUTED_ENTASIS_COLUMN_SECTION_BUCKLING_CARVING_934",
+        "pipeline": [
+          "ORDER PROPORTIONS + ENTASIS",
+          "FLUTED NET SECTION",
+          "EULER BUCKLING + CRUSHING",
+          "MARBLE TAKE-OFF + CARVING HOURS"
+        ],
+        "requiredInputs": [
+          {
+            "key": "columnHeightM",
+            "formLabel": "Column Height (m)",
+            "default": 9.6,
+            "k": "columnHeightM",
+            "type": "number",
+            "min": 1,
+            "max": 40,
+            "unit": "m shaft height",
+            "integer": false
+          },
+          {
+            "key": "flutes",
+            "formLabel": "Flute Channels",
+            "default": 24,
+            "k": "flutes",
+            "type": "number",
+            "min": 4,
+            "max": 64,
+            "unit": "flute channels",
+            "integer": true
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "heightToDiameter",
+            "label": "Order proportion (Doric 7, Ionic 9)",
+            "def": 8,
+            "min": 5,
+            "max": 12,
+            "unit": "H/D",
+            "integer": false
+          },
+          {
+            "k": "entablatureLoadKn",
+            "label": "Entablature load on capital",
+            "def": 400,
+            "min": 0,
+            "max": 50000,
+            "unit": "kN",
+            "integer": false
+          },
+          {
+            "k": "marbleEGpa",
+            "label": "Marble modulus",
+            "def": 50,
+            "min": 20,
+            "max": 90,
+            "unit": "GPa",
+            "integer": false
+          },
+          {
+            "k": "carvingHoursPerM2",
+            "label": "Fluting carve rate",
+            "def": 0.8,
+            "min": 0.05,
+            "max": 20,
+            "unit": "h/m2",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "columnHeightM": 9.6,
+            "flutes": 24
+          },
+          {
+            "columnHeightM": 12.96,
+            "flutes": 19
+          },
+          {
+            "columnHeightM": 6.72,
+            "flutes": 36
+          }
+        ],
+        "outputs": {
+          "lowerDiameterM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1.2
+          },
+          "upperDiameterM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.996
+          },
+          "entasisBulgeMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 18
+          },
+          "fluteWidthMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 133.52
+          },
+          "netSectionAreaM2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.96296
+          },
+          "flutingAreaLossPct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 14.856
+          },
+          "marbleVolumeM3": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 7.7619
+          },
+          "shaftWeightKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 205.59
+          },
+          "slendernessRatio": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 34.55
+          },
+          "eulerBucklingLoadMn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 398.027
+          },
+          "bucklingSafetyFactor": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 657.26
+          },
+          "baseCompressiveStressMpa": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.6289
+          },
+          "carvingHours": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 35.4
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "#935",
+        "solverFile": "/opt/provadia/v79/solvers_495/_935.mjs",
+        "title": "#935 — Procedural City Block & Walk-In Furnished Interior Studio",
+        "domainAlgorithm": "CITY_BLOCK_IBC_EGRESS_ASHRAE62_INTERIOR_PROGRAM_935",
+        "pipeline": [
+          "GROSS AREA + FAR",
+          "IBC OCCUPANT LOAD + EGRESS",
+          "ASHRAE 62.1 OUTDOOR AIR",
+          "FURNISHED INTERIOR + SHADOW"
+        ],
+        "requiredInputs": [
+          {
+            "key": "floors",
+            "formLabel": "Building Floors",
+            "default": 5,
+            "k": "floors",
+            "type": "number",
+            "min": 1,
+            "max": 120,
+            "unit": "floors",
+            "integer": true
+          },
+          {
+            "key": "footprintM2",
+            "formLabel": "Floorplate (m2)",
+            "default": 620,
+            "k": "footprintM2",
+            "type": "number",
+            "min": 20,
+            "max": 50000,
+            "unit": "m2 floorplate",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "lotAreaM2",
+            "label": "Lot area",
+            "def": 900,
+            "min": 20,
+            "max": 500000,
+            "unit": "m2",
+            "integer": false
+          },
+          {
+            "k": "floorHeightM",
+            "label": "Floor-to-floor height",
+            "def": 3.6,
+            "min": 2.5,
+            "max": 6,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "m2PerOccupant",
+            "label": "IBC occupant load factor (business)",
+            "def": 9.3,
+            "min": 1.4,
+            "max": 50,
+            "unit": "m2/person",
+            "integer": false
+          },
+          {
+            "k": "m2PerDesk",
+            "label": "Workplace density",
+            "def": 8,
+            "min": 3,
+            "max": 30,
+            "unit": "m2/desk",
+            "integer": false
+          },
+          {
+            "k": "solarAltitudeDeg",
+            "label": "Design solar altitude",
+            "def": 30,
+            "min": 5,
+            "max": 89,
+            "unit": "deg",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "floors": 5,
+            "footprintM2": 620
+          },
+          {
+            "floors": 7,
+            "footprintM2": 496
+          },
+          {
+            "floors": 4,
+            "footprintM2": 930
+          }
+        ],
+        "outputs": {
+          "grossFloorAreaM2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3100
+          },
+          "floorAreaRatio": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3.444
+          },
+          "siteCoveragePct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 68.89
+          },
+          "occupantsPerFloor": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 67
+          },
+          "buildingOccupants": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 335
+          },
+          "occupantsPerExit": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 33.5
+          },
+          "stairCapacityUtilizationPct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 45.584
+          },
+          "doorCapacityUtilizationPct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 41.865
+          },
+          "outdoorAirLs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1767.5
+          },
+          "furnishedDesks": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 290
+          },
+          "buildingHeightM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 18
+          },
+          "shadowLengthM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 31.18
+          },
+          "dryStructuralDeadLoadMn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 21.7
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      }
+    ],
+    "AEROSPACE_ORBITAL_ENGINEERING": [
+      {
+        "skuId": "SW-222",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-222.mjs",
+        "title": "#222 (SUITE-AERO-100M-1B) — SUITE-AERO-100M-1B ($100M-$1B Airfoil, eVTOL & CubeSat Core)",
+        "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+        "pipeline": [
+          "CIRCULAR ORBIT STATE",
+          "HOHMANN TRANSFER ELLIPSE",
+          "TWO-BURN DELTA-V + TOF",
+          "TSIOLKOVSKY PROPELLANT SEAL"
+        ],
+        "requiredInputs": [
+          {
+            "key": "orbit1Km",
+            "formLabel": "Initial Orbit (km)",
+            "default": 300,
+            "k": "orbit1Km",
+            "type": "number",
+            "min": 160,
+            "max": 35786,
+            "unit": "km altitude",
+            "integer": false
+          },
+          {
+            "key": "orbit2Km",
+            "formLabel": "Target Orbit (km)",
+            "default": 600,
+            "k": "orbit2Km",
+            "type": "number",
+            "min": 160,
+            "max": 400000,
+            "unit": "km altitude",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "ispSec",
+            "label": "Thruster specific impulse",
+            "def": 220,
+            "min": 50,
+            "max": 4500,
+            "unit": "s",
+            "integer": false
+          },
+          {
+            "k": "wetMassKg",
+            "label": "Spacecraft wet mass",
+            "def": 12,
+            "min": 0.5,
+            "max": 50000,
+            "unit": "kg",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "orbit1Km": 300,
+            "orbit2Km": 600
+          },
+          {
+            "orbit1Km": 405,
+            "orbit2Km": 480
+          },
+          {
+            "orbit1Km": 210,
+            "orbit2Km": 900
+          }
+        ],
+        "outputs": {
+          "circularVelocity1Ms": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 7725.76
+          },
+          "circularVelocity2Ms": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 7557.87
+          },
+          "transferSemiMajorAxisKm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 6828.137
+          },
+          "transferEccentricity": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.021968
+          },
+          "burn1DeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 84.4
+          },
+          "burn2DeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 83.48
+          },
+          "totalDeltaVMs": {
+            "type": "number",
+            "unit": "m/s",
+            "exampleAtDefaults": 167.87
+          },
+          "transferTimeMin": {
+            "type": "number",
+            "unit": "min",
+            "exampleAtDefaults": 46.79
+          },
+          "orbitalPeriod1Min": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 90.52
+          },
+          "orbitalPeriod2Min": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 96.687
+          },
+          "synodicPeriodHours": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 23.651
+          },
+          "massRatio": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1.080919
+          },
+          "propellantMassKg": {
+            "type": "number",
+            "unit": "kg",
+            "exampleAtDefaults": 0.8983
+          },
+          "dryMassAfterBurnsKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 11.1017
+          },
+          "deltaVSensitivityMsPerKm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.54128
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-223",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-223.mjs",
+        "title": "#223 (SUITE-AERO-1B-10B) — SUITE-AERO-1B-10B ($1B-$10B Propulsion & Multiphysics Twins)",
+        "domainAlgorithm": "HOHMANN_VS_BIELLIPTIC_EDELBAUM_FINITE_BURN_223",
+        "pipeline": [
+          "IMPULSIVE HOHMANN BASELINE",
+          "BI-ELLIPTIC 3-BURN TRADE",
+          "EDELBAUM LOW-THRUST SPIRAL",
+          "FINITE-BURN DURATION LEDGER"
+        ],
+        "requiredInputs": [
+          {
+            "key": "orbit1Km",
+            "formLabel": "Initial Orbit (km)",
+            "default": 300,
+            "k": "orbit1Km",
+            "type": "number",
+            "min": 160,
+            "max": 35786,
+            "unit": "km altitude",
+            "integer": false
+          },
+          {
+            "key": "orbit2Km",
+            "formLabel": "Target Orbit (km)",
+            "default": 1050,
+            "k": "orbit2Km",
+            "type": "number",
+            "min": 160,
+            "max": 400000,
+            "unit": "km altitude",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "thrustN",
+            "label": "Engine thrust",
+            "def": 400,
+            "min": 0.001,
+            "max": 10000000,
+            "unit": "N",
+            "integer": false
+          },
+          {
+            "k": "ispSec",
+            "label": "Specific impulse",
+            "def": 320,
+            "min": 50,
+            "max": 10000,
+            "unit": "s",
+            "integer": false
+          },
+          {
+            "k": "wetMassKg",
+            "label": "Initial wet mass",
+            "def": 1500,
+            "min": 1,
+            "max": 1000000,
+            "unit": "kg",
+            "integer": false
+          },
+          {
+            "k": "biEllipticApoFactor",
+            "label": "Bi-elliptic intermediate apoapsis / target radius",
+            "def": 3,
+            "min": 1.01,
+            "max": 100,
+            "unit": "x r2",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "orbit1Km": 300,
+            "orbit2Km": 1050
+          },
+          {
+            "orbit1Km": 405,
+            "orbit2Km": 840
+          },
+          {
+            "orbit1Km": 210,
+            "orbit2Km": 1575
+          }
+        ],
+        "outputs": {
+          "hohmannDeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 400.12
+          },
+          "biEllipticDeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3622.9
+          },
+          "biEllipticSavingMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": -3222.79
+          },
+          "edelbaumSpiralDeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 400.4
+          },
+          "lowThrustPenaltyMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.28
+          },
+          "burn1DurationS": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 736.17
+          },
+          "burn2DurationS": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 672.55
+          },
+          "burn1ArcDeg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 48.796
+          },
+          "spiralBurnDurationHours": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.392
+          },
+          "propellantHohmannKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 179.563
+          },
+          "propellantSpiralKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 179.682
+          },
+          "finalAccelerationMs2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.30293
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-224",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-224.mjs",
+        "title": "#224 (SUITE-AERO-10B-100B) — SUITE-AERO-10B-100B ($10B-$100B Tier-1 PLM, Avionics & Launch GNC)",
+        "domainAlgorithm": "LAUNCH_ASCENT_ENERGY_DV_LAGRANGE_2STAGE_224",
+        "pipeline": [
+          "GROUND-TO-ORBIT ENERGY DELTA-V",
+          "EARTH-ROTATION + LOSS BUDGET",
+          "HOHMANN ORBIT RAISE",
+          "LAGRANGE-OPTIMAL 2-STAGE SIZING"
+        ],
+        "requiredInputs": [
+          {
+            "key": "orbit1Km",
+            "formLabel": "Initial Orbit (km)",
+            "default": 300,
+            "k": "orbit1Km",
+            "type": "number",
+            "min": 160,
+            "max": 2000,
+            "unit": "km parking altitude",
+            "integer": false
+          },
+          {
+            "key": "orbit2Km",
+            "formLabel": "Target Orbit (km)",
+            "default": 1500,
+            "k": "orbit2Km",
+            "type": "number",
+            "min": 160,
+            "max": 40000,
+            "unit": "km target altitude",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "launchLatitudeDeg",
+            "label": "Launch site latitude",
+            "def": 28.5,
+            "min": 0,
+            "max": 70,
+            "unit": "deg",
+            "integer": false
+          },
+          {
+            "k": "ascentLossesMs",
+            "label": "Gravity + drag + steering losses",
+            "def": 1500,
+            "min": 0,
+            "max": 4000,
+            "unit": "m/s",
+            "integer": false
+          },
+          {
+            "k": "payloadKg",
+            "label": "Payload mass",
+            "def": 5000,
+            "min": 1,
+            "max": 200000,
+            "unit": "kg",
+            "integer": false
+          },
+          {
+            "k": "stage1IspSec",
+            "label": "Stage 1 Isp",
+            "def": 282,
+            "min": 150,
+            "max": 470,
+            "unit": "s",
+            "integer": false
+          },
+          {
+            "k": "stage2IspSec",
+            "label": "Stage 2 Isp",
+            "def": 348,
+            "min": 150,
+            "max": 470,
+            "unit": "s",
+            "integer": false
+          },
+          {
+            "k": "structuralFraction",
+            "label": "Stage structural fraction",
+            "def": 0.08,
+            "min": 0.02,
+            "max": 0.3,
+            "unit": "-",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "orbit1Km": 300,
+            "orbit2Km": 1500
+          },
+          {
+            "orbit1Km": 405,
+            "orbit2Km": 1200
+          },
+          {
+            "orbit1Km": 210,
+            "orbit2Km": 2250
+          }
+        ],
+        "outputs": {
+          "idealAscentDeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 8080.98
+          },
+          "ascentDeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 9172.24
+          },
+          "orbitRaiseDeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 611.65
+          },
+          "totalMissionDeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 9783.89
+          },
+          "stage1MassRatio": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 4.0539
+          },
+          "stage2MassRatio": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 5.65574
+          },
+          "stage1MassKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 214752.9
+          },
+          "stage2MassKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 42515.1
+          },
+          "grossLiftoffMassKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 262268
+          },
+          "payloadFractionPct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1.9064
+          },
+          "liftoffThrustRequiredKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3343.6
+          },
+          "parkingOrbitPeriodMin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 90.52
+          },
+          "targetOrbitPeriodMin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 115.983
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-225",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-225.mjs",
+        "title": "#225 (SUITE-AERO-100B-1T) — SUITE-AERO-100B-1T ($100B-$1T Global Prime & Cislunar Grid)",
+        "domainAlgorithm": "CISLUNAR_SORTIE_LIFE_SUPPORT_DRAG_TLI_225",
+        "pipeline": [
+          "DEPOT DRAG + REBOOST LEDGER",
+          "HOHMANN LOGISTICS TRANSFER",
+          "TRANS-LUNAR INJECTION",
+          "ECLSS LIFE-SUPPORT BUDGET"
+        ],
+        "requiredInputs": [
+          {
+            "key": "orbit1Km",
+            "formLabel": "Initial Orbit (km)",
+            "default": 300,
+            "k": "orbit1Km",
+            "type": "number",
+            "min": 160,
+            "max": 2000,
+            "unit": "km depot altitude",
+            "integer": false
+          },
+          {
+            "key": "orbit2Km",
+            "formLabel": "Target Orbit (km)",
+            "default": 1950,
+            "k": "orbit2Km",
+            "type": "number",
+            "min": 160,
+            "max": 40000,
+            "unit": "km staging-station altitude",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "crew",
+            "label": "Crew size",
+            "def": 4,
+            "min": 1,
+            "max": 100,
+            "unit": "persons",
+            "integer": true
+          },
+          {
+            "k": "surfaceStayDays",
+            "label": "Lunar stay duration",
+            "def": 7,
+            "min": 0,
+            "max": 365,
+            "unit": "d",
+            "integer": false
+          },
+          {
+            "k": "eclssRecoveryPct",
+            "label": "ECLSS water/O2 recovery",
+            "def": 93,
+            "min": 0,
+            "max": 99.5,
+            "unit": "%",
+            "integer": false
+          },
+          {
+            "k": "vehicleIspSec",
+            "label": "Logistics vehicle Isp",
+            "def": 450,
+            "min": 200,
+            "max": 1000,
+            "unit": "s",
+            "integer": false
+          },
+          {
+            "k": "depotMassKg",
+            "label": "Depot mass",
+            "def": 120000,
+            "min": 1000,
+            "max": 2000000,
+            "unit": "kg",
+            "integer": false
+          },
+          {
+            "k": "depotBallisticCoefKgM2",
+            "label": "Depot ballistic coefficient",
+            "def": 150,
+            "min": 10,
+            "max": 2000,
+            "unit": "kg/m2",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "orbit1Km": 300,
+            "orbit2Km": 1950
+          },
+          {
+            "orbit1Km": 405,
+            "orbit2Km": 1560
+          },
+          {
+            "orbit1Km": 210,
+            "orbit2Km": 2925
+          }
+        ],
+        "outputs": {
+          "logisticsDeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 805.08
+          },
+          "logisticsTransferMin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 53.9
+          },
+          "tliDeltaVMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2761.33
+          },
+          "lunarTransferDays": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 5.0114
+          },
+          "sortieDurationDays": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 17.0603
+          },
+          "lifeSupportGrossKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 427.87
+          },
+          "eclssRecoveredKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 281.78
+          },
+          "resupplyMassKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 146.09
+          },
+          "co2ScrubbedKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 70.97
+          },
+          "logisticsPropellantKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 29.24
+          },
+          "depotDensityKgM3": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2.418e-11
+          },
+          "depotDragDeltaVPerYearMs": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 151.8174
+          },
+          "depotReboostPropellantPerYearKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 4058.08
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "BUNDLE-SUITE-AERO-400",
+        "solverFile": "/opt/provadia/v79/solvers_495/BUNDLE-SUITE-AERO-400.mjs",
+        "title": "SUITE-AERO-400 — SUITE-AERO-400 ($100M-$1T All-4 Aerospace, Propulsion, Avionics & Cislunar MEGA Bundle)",
+        "domainAlgorithm": "WALKER_CONSTELLATION_COVERAGE_DEORBIT_BUNDLE_400",
+        "pipeline": [
+          "CONSTELLATION MASS SPLIT",
+          "WALKER-DELTA GEOMETRY",
+          "COVERAGE + CROSSLINK",
+          "LAUNCH MANIFEST + DEORBIT"
+        ],
+        "requiredInputs": [
+          {
+            "key": "workloadUnits",
+            "formLabel": "Enterprise Workload Units",
+            "default": 4000,
+            "k": "workloadUnits",
+            "type": "number",
+            "min": 1,
+            "max": 10000000,
+            "unit": "kg total constellation launch mass",
+            "integer": false
+          },
+          {
+            "key": "scaleMultiplier",
+            "formLabel": "Scale Multiplier",
+            "default": 100,
+            "k": "scaleMultiplier",
+            "type": "number",
+            "min": 1,
+            "max": 50000,
+            "unit": "satellites in constellation",
+            "integer": true
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "altitudeKm",
+            "label": "Shell altitude",
+            "def": 550,
+            "min": 200,
+            "max": 36000,
+            "unit": "km",
+            "integer": false
+          },
+          {
+            "k": "minElevationDeg",
+            "label": "Minimum user elevation",
+            "def": 25,
+            "min": 0,
+            "max": 80,
+            "unit": "deg",
+            "integer": false
+          },
+          {
+            "k": "rideshareSlotKg",
+            "label": "Launch slot capacity",
+            "def": 830,
+            "min": 10,
+            "max": 30000,
+            "unit": "kg",
+            "integer": false
+          },
+          {
+            "k": "deorbitIspSec",
+            "label": "Deorbit thruster Isp",
+            "def": 220,
+            "min": 50,
+            "max": 3000,
+            "unit": "s",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "workloadUnits": 4000,
+            "scaleMultiplier": 100
+          },
+          {
+            "workloadUnits": 5400,
+            "scaleMultiplier": 64
+          },
+          {
+            "workloadUnits": 2800,
+            "scaleMultiplier": 150
+          }
+        ],
+        "outputs": {
+          "massPerSatelliteKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 40
+          },
+          "walkerPlanes": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 10
+          },
+          "satellitesPerPlane": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 10
+          },
+          "intraPlaneSpacingDeg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 36
+          },
+          "coverageMultiplicity": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.5429
+          },
+          "planeRevisitMin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 9.565
+          },
+          "crosslinkRangeKm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 4281.82
+          },
+          "launchesRequired": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 5
+          },
+          "deorbitPropellantPerSatKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2.57104
+          },
+          "fleetDeorbitPropellantKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 257.104
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "EYE-944-PRO",
+        "solverFile": "/opt/provadia/v79/solvers_495/EYE-944-PRO.mjs",
+        "title": "#944 Eye of Eternity — 4K Astrometric & Multi-Lens Ray-Tracing Observatory Pro",
+        "domainAlgorithm": "AIRY_DIFFRACTION_PLATE_SCALE_PHOTON_BUDGET_944",
+        "pipeline": [
+          "AIRY DIFFRACTION LIMIT",
+          "SEEING RATIO + DAWES",
+          "PLATE SCALE + NYQUIST PIXEL",
+          "PHOTON ENERGY + MAGNITUDE"
+        ],
+        "requiredInputs": [
+          {
+            "key": "apertureM",
+            "formLabel": "Telescope Aperture (m)",
+            "default": 2.4,
+            "k": "apertureM",
+            "type": "number",
+            "min": 0.01,
+            "max": 50,
+            "unit": "m aperture diameter",
+            "integer": false
+          },
+          {
+            "key": "radialVelKmS",
+            "formLabel": "Wavelength (nm)",
+            "default": 550,
+            "k": "radialVelKmS",
+            "type": "number",
+            "min": 100,
+            "max": 30000,
+            "unit": "nm observing wavelength (form label: Wavelength)",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "focalRatio",
+            "label": "Focal ratio",
+            "def": 8,
+            "min": 1,
+            "max": 100,
+            "unit": "f/#",
+            "integer": false
+          },
+          {
+            "k": "seeingArcsec",
+            "label": "Site seeing FWHM",
+            "def": 0.8,
+            "min": 0.05,
+            "max": 10,
+            "unit": "arcsec",
+            "integer": false
+          },
+          {
+            "k": "sensorPixels",
+            "label": "Sensor width (px)",
+            "def": 4096,
+            "min": 256,
+            "max": 20000,
+            "unit": "px",
+            "integer": true
+          }
+        ],
+        "exampleInputs": [
+          {
+            "apertureM": 2.4,
+            "radialVelKmS": 550
+          },
+          {
+            "apertureM": 3.24,
+            "radialVelKmS": 440
+          },
+          {
+            "apertureM": 1.68,
+            "radialVelKmS": 825
+          }
+        ],
+        "outputs": {
+          "airyAngularRadiusArcsec": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.0576682
+          },
+          "dawesLimitArcsec": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.0483333
+          },
+          "diffractionToSeeingRatio": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.0720853
+          },
+          "lightGraspVsEye": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 117551
+          },
+          "limitingVisualMagnitude": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 19.601
+          },
+          "focalLengthMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 19200
+          },
+          "plateScaleArcsecPerMm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 10.743
+          },
+          "airyDiskDiameterUm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 10.736
+          },
+          "nyquistPixelUm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2.684
+          },
+          "sensorFieldOfViewArcmin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1.96841
+          },
+          "photonEnergyEv": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2.25426
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "EYE-945-SOVEREIGN",
+        "solverFile": "/opt/provadia/v79/solvers_495/EYE-945-SOVEREIGN.mjs",
+        "title": "#945 Eye of Eternity Sovereign — Full 1420.4058 MHz Deep-Space Telemetry & Ephemeris OS",
+        "domainAlgorithm": "HI_1420MHZ_RELATIVISTIC_DOPPLER_RADIOMETER_945",
+        "pipeline": [
+          "RELATIVISTIC DOPPLER SHIFT",
+          "DISH BEAMWIDTH + GAIN",
+          "SEFD RADIOMETER SENSITIVITY",
+          "CHANNEL VELOCITY RESOLUTION"
+        ],
+        "requiredInputs": [
+          {
+            "key": "apertureM",
+            "formLabel": "Telescope Aperture (m)",
+            "default": 12,
+            "k": "apertureM",
+            "type": "number",
+            "min": 1,
+            "max": 600,
+            "unit": "m dish diameter",
+            "integer": false
+          },
+          {
+            "key": "radialVelKmS",
+            "formLabel": "Radial Velocity (km/s)",
+            "default": 145,
+            "k": "radialVelKmS",
+            "type": "number",
+            "min": -100000,
+            "max": 100000,
+            "unit": "km/s line-of-sight velocity (+ receding)",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "tsysK",
+            "label": "System temperature",
+            "def": 50,
+            "min": 3,
+            "max": 2000,
+            "unit": "K",
+            "integer": false
+          },
+          {
+            "k": "apertureEfficiency",
+            "label": "Aperture efficiency",
+            "def": 0.65,
+            "min": 0.05,
+            "max": 0.95,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "bandwidthMhz",
+            "label": "Backend bandwidth",
+            "def": 2.5,
+            "min": 0.001,
+            "max": 1000,
+            "unit": "MHz",
+            "integer": false
+          },
+          {
+            "k": "channels",
+            "label": "Spectrometer channels",
+            "def": 1024,
+            "min": 16,
+            "max": 1048576,
+            "unit": "ch",
+            "integer": true
+          },
+          {
+            "k": "integrationS",
+            "label": "Integration time",
+            "def": 600,
+            "min": 1,
+            "max": 1000000,
+            "unit": "s",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "apertureM": 12,
+            "radialVelKmS": 145
+          },
+          {
+            "apertureM": 16.2,
+            "radialVelKmS": 116
+          },
+          {
+            "apertureM": 8.4,
+            "radialVelKmS": 217.5
+          }
+        ],
+        "outputs": {
+          "observedFrequencyMhz": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1419.718913
+          },
+          "dopplerShiftKhz": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": -686.839
+          },
+          "redshiftZ": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.00048378496
+          },
+          "observedWavelengthCm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 21.11632
+          },
+          "halfPowerBeamwidthArcmin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 73.8025
+          },
+          "antennaGainDbi": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 43.163
+          },
+          "effectiveAreaM2": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 73.51
+          },
+          "sefdJy": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1878.09
+          },
+          "oneSigmaSensitivityMjy": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 48.4922
+          },
+          "channelVelocityResolutionKmS": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.515535
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      }
+    ],
+    "AUTOMOTIVE_RAIL_TRANSIT": [
+      {
+        "skuId": "SW-231",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-231.mjs",
+        "title": "#231 (SUITE-AUTO-1M-10M) — SUITE-AUTO-1M-10M ($1M-$10M Automotive Diagnostics, CAN/OBD-II, EV Battery Pack & Short-Line Rail Yard Tools)",
+        "domainAlgorithm": "EV_ROAD_LOAD_RANGE_OBD2_CAN_CRC15_231",
+        "pipeline": [
+          "AERO + ROLLING ROAD LOAD",
+          "BATTERY POWER + C-RATE",
+          "RANGE + SPEED SENSITIVITY",
+          "OBD-II PID 0x0D CAN CRC-15"
+        ],
+        "requiredInputs": [
+          {
+            "key": "packKwh",
+            "formLabel": "Battery Pack (kWh)",
+            "default": 75,
+            "k": "packKwh",
+            "type": "number",
+            "min": 1,
+            "max": 1000,
+            "unit": "kWh nominal pack",
+            "integer": false
+          },
+          {
+            "key": "speedKmh",
+            "formLabel": "Vehicle/Rail Speed (km/h)",
+            "default": 110,
+            "k": "speedKmh",
+            "type": "number",
+            "min": 5,
+            "max": 400,
+            "unit": "km/h steady cruise",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "massKg",
+            "label": "Vehicle test mass",
+            "def": 2100,
+            "min": 300,
+            "max": 60000,
+            "unit": "kg",
+            "integer": false
+          },
+          {
+            "k": "cd",
+            "label": "Drag coefficient",
+            "def": 0.28,
+            "min": 0.15,
+            "max": 1.2,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "frontalAreaM2",
+            "label": "Frontal area",
+            "def": 2.4,
+            "min": 1,
+            "max": 12,
+            "unit": "m2",
+            "integer": false
+          },
+          {
+            "k": "crr",
+            "label": "Rolling resistance coefficient",
+            "def": 0.009,
+            "min": 0.001,
+            "max": 0.05,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "drivetrainEff",
+            "label": "Battery-to-wheel efficiency",
+            "def": 0.88,
+            "min": 0.5,
+            "max": 0.99,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "usablePct",
+            "label": "Usable pack fraction",
+            "def": 92,
+            "min": 50,
+            "max": 100,
+            "unit": "%",
+            "integer": false
+          },
+          {
+            "k": "auxKw",
+            "label": "Auxiliary load",
+            "def": 0.8,
+            "min": 0,
+            "max": 30,
+            "unit": "kW",
+            "integer": false
+          },
+          {
+            "k": "packVoltage",
+            "label": "Pack nominal voltage",
+            "def": 400,
+            "min": 48,
+            "max": 1000,
+            "unit": "V",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "packKwh": 75,
+            "speedKmh": 110
+          },
+          {
+            "packKwh": 101.25,
+            "speedKmh": 88
+          },
+          {
+            "packKwh": 52.5,
+            "speedKmh": 165
+          }
+        ],
+        "outputs": {
+          "aeroDragN": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 376.44
+          },
+          "totalRoadLoadN": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 561.85
+          },
+          "batteryPowerKw": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 20.309
+          },
+          "consumptionWhPerKm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 184.63
+          },
+          "usableEnergyKwh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 69
+          },
+          "estimatedRangeKm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 373.7
+          },
+          "timeToEmptyH": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3.398
+          },
+          "dischargeCRate": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.2708
+          },
+          "packCurrentA": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 50.77
+          },
+          "rangeSensitivityKmPerKmh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": -4.2396
+          },
+          "obd2SpeedPidByte": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 110
+          },
+          "canFrameHex": {
+            "type": "string",
+            "unit": null,
+            "exampleAtDefaults": "07e804410d6e5beb"
+          },
+          "canCrc15Hex": {
+            "type": "string",
+            "unit": null,
+            "exampleAtDefaults": "0x23bb"
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-232",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-232.mjs",
+        "title": "#232 (SUITE-AUTO-10M-100M) — SUITE-AUTO-10M-100M ($10M-$100M Tier-2 Chassis, Suspension, Brake Dynamics, Powertrain & Regional Track Maintenance)",
+        "domainAlgorithm": "BRAKING_WEIGHT_TRANSFER_DISC_THERMAL_REGEN_232",
+        "pipeline": [
+          "REACTION + FRICTION STOP",
+          "DYNAMIC AXLE WEIGHT TRANSFER",
+          "DISC THERMAL RISE",
+          "REGEN CAPTURE INTO PACK"
+        ],
+        "requiredInputs": [
+          {
+            "key": "packKwh",
+            "formLabel": "Battery Pack (kWh)",
+            "default": 90,
+            "k": "packKwh",
+            "type": "number",
+            "min": 1,
+            "max": 1000,
+            "unit": "kWh pack",
+            "integer": false
+          },
+          {
+            "key": "speedKmh",
+            "formLabel": "Vehicle/Rail Speed (km/h)",
+            "default": 175,
+            "k": "speedKmh",
+            "type": "number",
+            "min": 5,
+            "max": 400,
+            "unit": "km/h initial speed",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "massKg",
+            "label": "Vehicle mass",
+            "def": 2300,
+            "min": 300,
+            "max": 60000,
+            "unit": "kg",
+            "integer": false
+          },
+          {
+            "k": "mu",
+            "label": "Tyre-road friction",
+            "def": 0.9,
+            "min": 0.05,
+            "max": 1.5,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "reactionS",
+            "label": "Driver/system reaction time",
+            "def": 1,
+            "min": 0,
+            "max": 3,
+            "unit": "s",
+            "integer": false
+          },
+          {
+            "k": "cgHeightM",
+            "label": "Centre of gravity height",
+            "def": 0.55,
+            "min": 0.2,
+            "max": 3,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "wheelbaseM",
+            "label": "Wheelbase",
+            "def": 2.9,
+            "min": 1.5,
+            "max": 8,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "frontStaticPct",
+            "label": "Static front axle share",
+            "def": 52,
+            "min": 30,
+            "max": 70,
+            "unit": "%",
+            "integer": false
+          },
+          {
+            "k": "regenMaxKw",
+            "label": "Regen power limit",
+            "def": 250,
+            "min": 0,
+            "max": 2000,
+            "unit": "kW",
+            "integer": false
+          },
+          {
+            "k": "discMassKg",
+            "label": "Mass per front disc",
+            "def": 8,
+            "min": 1,
+            "max": 60,
+            "unit": "kg",
+            "integer": false
+          },
+          {
+            "k": "cdA",
+            "label": "Drag area Cd*A",
+            "def": 0.67,
+            "min": 0.1,
+            "max": 10,
+            "unit": "m2",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "packKwh": 90,
+            "speedKmh": 175
+          },
+          {
+            "packKwh": 121.5,
+            "speedKmh": 140
+          },
+          {
+            "packKwh": 63,
+            "speedKmh": 262.5
+          }
+        ],
+        "outputs": {
+          "reactionDistanceM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 48.61
+          },
+          "brakingDistanceM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 130.79
+          },
+          "totalStoppingDistanceM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 179.4
+          },
+          "timeToStopS": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 6.422
+          },
+          "onsetDecelerationG": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.9421
+          },
+          "weightTransferKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 4.0314
+          },
+          "frontAxleDynamicKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 15.7642
+          },
+          "rearAxleDynamicKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 6.7988
+          },
+          "idealFrontBrakeBiasPct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 69.8674
+          },
+          "kineticEnergyKj": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2717.5
+          },
+          "peakBrakingPowerKw": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1033.3
+          },
+          "regenPowerCoveragePct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 24.19
+          },
+          "regenRecoveredKwh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.29598
+          },
+          "socGainPct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.32887
+          },
+          "frontDiscTempRiseC": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 156.82
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-233",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-233.mjs",
+        "title": "#233 (SUITE-AUTO-100M-1B) — SUITE-AUTO-100M-1B ($100M-$1B Tier-1 EV/ADAS, AUTOSAR, ISO 26262 ASIL-D, Crash/NVH & Freight/Commuter Rail)",
+        "domainAlgorithm": "ADAS_AEB_TTC_CRASH_PULSE_PACK_MOUNT_233",
+        "pipeline": [
+          "SENSOR TIME-TO-COLLISION",
+          "AEB STOPPING ENVELOPE",
+          "RESIDUAL IMPACT + CRASH PULSE",
+          "BATTERY MOUNT INERTIAL LOAD"
+        ],
+        "requiredInputs": [
+          {
+            "key": "packKwh",
+            "formLabel": "Battery Pack (kWh)",
+            "default": 105,
+            "k": "packKwh",
+            "type": "number",
+            "min": 1,
+            "max": 1000,
+            "unit": "kWh pack",
+            "integer": false
+          },
+          {
+            "key": "speedKmh",
+            "formLabel": "Vehicle/Rail Speed (km/h)",
+            "default": 240,
+            "k": "speedKmh",
+            "type": "number",
+            "min": 5,
+            "max": 400,
+            "unit": "km/h ego speed",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "sensorRangeM",
+            "label": "Radar/lidar detection range",
+            "def": 200,
+            "min": 10,
+            "max": 1000,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "latencyS",
+            "label": "Perception + actuation latency",
+            "def": 0.3,
+            "min": 0,
+            "max": 3,
+            "unit": "s",
+            "integer": false
+          },
+          {
+            "k": "aebDecelG",
+            "label": "AEB deceleration",
+            "def": 0.8,
+            "min": 0.1,
+            "max": 1.4,
+            "unit": "g",
+            "integer": false
+          },
+          {
+            "k": "massKg",
+            "label": "Vehicle mass",
+            "def": 2400,
+            "min": 300,
+            "max": 60000,
+            "unit": "kg",
+            "integer": false
+          },
+          {
+            "k": "crumpleM",
+            "label": "Crush zone length",
+            "def": 0.7,
+            "min": 0.1,
+            "max": 3,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "packKwhPerKg",
+            "label": "Pack gravimetric energy density",
+            "def": 0.18,
+            "min": 0.05,
+            "max": 0.5,
+            "unit": "kWh/kg",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "packKwh": 105,
+            "speedKmh": 240
+          },
+          {
+            "packKwh": 141.75,
+            "speedKmh": 192
+          },
+          {
+            "packKwh": 73.5,
+            "speedKmh": 360
+          }
+        ],
+        "outputs": {
+          "timeToCollisionS": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3
+          },
+          "latencyDistanceM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 20
+          },
+          "requiredDecelerationG": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1.2585
+          },
+          "aebMarginG": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": -0.4585
+          },
+          "speedMarginToSafeKmh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": -46.6
+          },
+          "residualImpactSpeedKmh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 144.86
+          },
+          "impactEnergyKj": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1943
+          },
+          "averageCrashPulseG": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 117.895
+          },
+          "packMassKg": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 583.3
+          },
+          "packMountLoadKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 674.652
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-234",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-234.mjs",
+        "title": "#234 (SUITE-AUTO-1B-10B) — SUITE-AUTO-1B-10B ($1B-$10B Full-Vehicle OEM Digital Factory, SDV OS, ETCS Level 2/3 & High-Speed Rail Signalling)",
+        "domainAlgorithm": "ETCS_L2_FIXED_BLOCK_VS_L3_MOVING_BLOCK_DAVIS_234",
+        "pipeline": [
+          "SERVICE BRAKING CURVE",
+          "ETCS L2 FIXED-BLOCK HEADWAY",
+          "ETCS L3 MOVING-BLOCK HEADWAY",
+          "DAVIS TRACTION + BATTERY RESCUE"
+        ],
+        "requiredInputs": [
+          {
+            "key": "packKwh",
+            "formLabel": "Battery Pack (kWh)",
+            "default": 120,
+            "k": "packKwh",
+            "type": "number",
+            "min": 1,
+            "max": 20000,
+            "unit": "kWh onboard rescue battery",
+            "integer": false
+          },
+          {
+            "key": "speedKmh",
+            "formLabel": "Vehicle/Rail Speed (km/h)",
+            "default": 305,
+            "k": "speedKmh",
+            "type": "number",
+            "min": 20,
+            "max": 450,
+            "unit": "km/h line speed",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "serviceDecelMs2",
+            "label": "Service brake deceleration",
+            "def": 0.7,
+            "min": 0.2,
+            "max": 1.5,
+            "unit": "m/s2",
+            "integer": false
+          },
+          {
+            "k": "reactionS",
+            "label": "Driver + system reaction",
+            "def": 3,
+            "min": 0,
+            "max": 15,
+            "unit": "s",
+            "integer": false
+          },
+          {
+            "k": "blockLengthM",
+            "label": "L2 block section length",
+            "def": 2500,
+            "min": 300,
+            "max": 10000,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "trainLengthM",
+            "label": "Train length",
+            "def": 400,
+            "min": 50,
+            "max": 1000,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "safetyMarginM",
+            "label": "Moving-block safety margin",
+            "def": 200,
+            "min": 0,
+            "max": 2000,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "trainMassT",
+            "label": "Train mass",
+            "def": 425,
+            "min": 50,
+            "max": 3000,
+            "unit": "t",
+            "integer": false
+          },
+          {
+            "k": "rescueSpeedKmh",
+            "label": "Battery rescue speed",
+            "def": 30,
+            "min": 5,
+            "max": 80,
+            "unit": "km/h",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "packKwh": 120,
+            "speedKmh": 305
+          },
+          {
+            "packKwh": 162,
+            "speedKmh": 244
+          },
+          {
+            "packKwh": 84,
+            "speedKmh": 450
+          }
+        ],
+        "outputs": {
+          "serviceBrakingDistanceM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 5381.2
+          },
+          "l2BlocksOccupied": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 4
+          },
+          "l2HeadwayS": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 122.8
+          },
+          "l2CapacityTrainsPerHour": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 29.33
+          },
+          "l3HeadwayS": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 70.6
+          },
+          "l3CapacityTrainsPerHour": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 50.99
+          },
+          "movingBlockCapacityGainPct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 73.88
+          },
+          "davisResistanceKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 87.281
+          },
+          "tractionPowerAtSpeedMw": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 7.3947
+          },
+          "batteryRescueRangeKm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 60.1
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "SW-235",
+        "solverFile": "/opt/provadia/v79/solvers_495/SW-235.mjs",
+        "title": "#235 (SUITE-AUTO-10B-100B) — SUITE-AUTO-10B-100B ($10B-$100B Global Automotive & Rail Prime Ecosystem, National Track Grid & Formal Safety Assurance)",
+        "domainAlgorithm": "MAGLEV_AERO_LEVITATION_CURVE_RADIUS_HOVER_RESERVE_235",
+        "pipeline": [
+          "AERODYNAMIC DRAG POWER",
+          "LEVITATION + PROPULSION LEDGER",
+          "CANT + LATERAL COMFORT RADIUS",
+          "ROUTE ENERGY + HOVER RESERVE"
+        ],
+        "requiredInputs": [
+          {
+            "key": "packKwh",
+            "formLabel": "Battery Pack (kWh)",
+            "default": 135,
+            "k": "packKwh",
+            "type": "number",
+            "min": 1,
+            "max": 50000,
+            "unit": "kWh onboard levitation backup battery",
+            "integer": false
+          },
+          {
+            "key": "speedKmh",
+            "formLabel": "Vehicle/Rail Speed (km/h)",
+            "default": 370,
+            "k": "speedKmh",
+            "type": "number",
+            "min": 50,
+            "max": 650,
+            "unit": "km/h cruise speed",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "sections",
+            "label": "Vehicle sections",
+            "def": 5,
+            "min": 1,
+            "max": 16,
+            "unit": "sections",
+            "integer": true
+          },
+          {
+            "k": "sectionMassT",
+            "label": "Mass per section",
+            "def": 60,
+            "min": 10,
+            "max": 120,
+            "unit": "t",
+            "integer": false
+          },
+          {
+            "k": "levitationKwPerT",
+            "label": "Levitation power per tonne",
+            "def": 1.7,
+            "min": 0.2,
+            "max": 5,
+            "unit": "kW/t",
+            "integer": false
+          },
+          {
+            "k": "cdaM2",
+            "label": "Lead drag area CdA",
+            "def": 1.6,
+            "min": 0.3,
+            "max": 6,
+            "unit": "m2",
+            "integer": false
+          },
+          {
+            "k": "maxCantDeg",
+            "label": "Max guideway cant",
+            "def": 12,
+            "min": 0,
+            "max": 16,
+            "unit": "deg",
+            "integer": false
+          },
+          {
+            "k": "lateralComfortMs2",
+            "label": "Uncompensated lateral acceleration",
+            "def": 1,
+            "min": 0.3,
+            "max": 2,
+            "unit": "m/s2",
+            "integer": false
+          },
+          {
+            "k": "routeKm",
+            "label": "Route length",
+            "def": 300,
+            "min": 5,
+            "max": 3000,
+            "unit": "km",
+            "integer": false
+          },
+          {
+            "k": "accelMs2",
+            "label": "Accel/decel rate",
+            "def": 1,
+            "min": 0.2,
+            "max": 2,
+            "unit": "m/s2",
+            "integer": false
+          },
+          {
+            "k": "seats",
+            "label": "Seats",
+            "def": 450,
+            "min": 20,
+            "max": 2000,
+            "unit": "seats",
+            "integer": true
+          }
+        ],
+        "exampleInputs": [
+          {
+            "packKwh": 135,
+            "speedKmh": 370
+          },
+          {
+            "packKwh": 182.25,
+            "speedKmh": 296
+          },
+          {
+            "packKwh": 94.5,
+            "speedKmh": 555
+          }
+        ],
+        "outputs": {
+          "aeroDragKn": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 18.253
+          },
+          "aeroPowerMw": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1.876
+          },
+          "levitationSharePct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 18.77
+          },
+          "totalTractionPowerMw": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2.7171
+          },
+          "minCurveRadiusKm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3.4239
+          },
+          "accelerationDistanceKm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 5.2816
+          },
+          "tripTimeMin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 50.362
+          },
+          "averageSpeedKmh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 357.42
+          },
+          "tripEnergyKwh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 2594.7
+          },
+          "energyPerSeatKwh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 5.7661
+          },
+          "hoverReserveMin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 15.882
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "BUNDLE-SUITE-AUTO-RAIL-500",
+        "solverFile": "/opt/provadia/v79/solvers_495/BUNDLE-SUITE-AUTO-RAIL-500.mjs",
+        "title": "SUITE-AUTO-RAIL-500 — SUITE-AUTO-RAIL-500 (All-5 Automotive, 800V EV, AUTOSAR, ISO 26262 ASIL-D & 420 km/h High-Speed Rail 500-Module MEGA Bundle)",
+        "domainAlgorithm": "HSR_CORRIDOR_RUNTIME_HEADWAY_FLEET_ENERGY_BUNDLE_500",
+        "pipeline": [
+          "TRAPEZOIDAL RUN-TIME PROFILE",
+          "PEAK DEMAND HEADWAY",
+          "CYCLE TIME + FLEET SIZE",
+          "DAVIS + KINETIC ENERGY LEDGER"
+        ],
+        "requiredInputs": [
+          {
+            "key": "workloadUnits",
+            "formLabel": "Enterprise Workload Units",
+            "default": 5000,
+            "k": "workloadUnits",
+            "type": "number",
+            "min": 100,
+            "max": 100000,
+            "unit": "peak-hour passengers per direction",
+            "integer": false
+          },
+          {
+            "key": "scaleMultiplier",
+            "formLabel": "Scale Multiplier",
+            "default": 100,
+            "k": "scaleMultiplier",
+            "type": "number",
+            "min": 5,
+            "max": 3000,
+            "unit": "km corridor length",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "topSpeedKmh",
+            "label": "Top service speed",
+            "def": 420,
+            "min": 80,
+            "max": 450,
+            "unit": "km/h",
+            "integer": false
+          },
+          {
+            "k": "accelMs2",
+            "label": "Mean acceleration",
+            "def": 0.45,
+            "min": 0.1,
+            "max": 1.2,
+            "unit": "m/s2",
+            "integer": false
+          },
+          {
+            "k": "decelMs2",
+            "label": "Service braking",
+            "def": 0.8,
+            "min": 0.2,
+            "max": 1.5,
+            "unit": "m/s2",
+            "integer": false
+          },
+          {
+            "k": "intermediateStops",
+            "label": "Intermediate stops",
+            "def": 2,
+            "min": 0,
+            "max": 40,
+            "unit": "stops",
+            "integer": true
+          },
+          {
+            "k": "dwellS",
+            "label": "Dwell per stop",
+            "def": 120,
+            "min": 20,
+            "max": 900,
+            "unit": "s",
+            "integer": false
+          },
+          {
+            "k": "seatsPerTrain",
+            "label": "Seats per train",
+            "def": 550,
+            "min": 50,
+            "max": 2000,
+            "unit": "seats",
+            "integer": true
+          },
+          {
+            "k": "loadFactor",
+            "label": "Design load factor",
+            "def": 0.85,
+            "min": 0.3,
+            "max": 1.2,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "turnaroundMin",
+            "label": "Terminal turnaround",
+            "def": 20,
+            "min": 5,
+            "max": 120,
+            "unit": "min",
+            "integer": false
+          },
+          {
+            "k": "trainMassT",
+            "label": "Train mass",
+            "def": 450,
+            "min": 50,
+            "max": 3000,
+            "unit": "t",
+            "integer": false
+          },
+          {
+            "k": "regenPct",
+            "label": "Braking energy regenerated",
+            "def": 30,
+            "min": 0,
+            "max": 90,
+            "unit": "%",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "workloadUnits": 5000,
+            "scaleMultiplier": 100
+          },
+          {
+            "workloadUnits": 6750,
+            "scaleMultiplier": 80
+          },
+          {
+            "workloadUnits": 3500,
+            "scaleMultiplier": 450
+          }
+        ],
+        "outputs": {
+          "segmentLengthKm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 33.333
+          },
+          "cruiseShareOfSegmentPct": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 29.109
+          },
+          "tripTimeMin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 28.41
+          },
+          "scheduledAverageSpeedKmh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 211.17
+          },
+          "trainsPerHourRequired": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 11
+          },
+          "headwayMin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 5.455
+          },
+          "cycleTimeMin": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 96.83
+          },
+          "fleetSizeTrainsets": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 20
+          },
+          "energyPerTripMwh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 3.0455
+          },
+          "energyPerSeatKmWh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 55.373
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      },
+      {
+        "skuId": "IVO-01",
+        "solverFile": "/opt/provadia/v79/solvers_495/IVO-01.mjs",
+        "title": "IVO-01 — Ivo v44 Kinematics & Halite Shunt Telemetry Workbench",
+        "domainAlgorithm": "ROVER_GRADE_TRACTION_DOWNHILL_STOP_SHUNT_TELEMETRY_IVO",
+        "pipeline": [
+          "GRADE + ROLLING RESISTANCE",
+          "WHEEL TORQUE + TRACTION MARGIN",
+          "DOWNHILL STOPPING ENVELOPE",
+          "SHUNT CURRENT TELEMETRY"
+        ],
+        "requiredInputs": [
+          {
+            "key": "velocityMs",
+            "formLabel": "Rover Speed (m/s)",
+            "default": 18,
+            "k": "velocityMs",
+            "type": "number",
+            "min": 0.1,
+            "max": 60,
+            "unit": "m/s rover speed",
+            "integer": false
+          },
+          {
+            "key": "inclineDeg",
+            "formLabel": "Halite Ramp Grade (deg)",
+            "default": 6.5,
+            "k": "inclineDeg",
+            "type": "number",
+            "min": -35,
+            "max": 35,
+            "unit": "deg ramp grade (+ uphill)",
+            "integer": false
+          }
+        ],
+        "optionalInputs": [
+          {
+            "k": "massKg",
+            "label": "Rover mass",
+            "def": 950,
+            "min": 20,
+            "max": 50000,
+            "unit": "kg",
+            "integer": false
+          },
+          {
+            "k": "crr",
+            "label": "Rolling resistance on halite",
+            "def": 0.035,
+            "min": 0.005,
+            "max": 0.3,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "muSalt",
+            "label": "Tyre-halite friction",
+            "def": 0.45,
+            "min": 0.05,
+            "max": 1.2,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "wheelRadiusM",
+            "label": "Wheel radius",
+            "def": 0.45,
+            "min": 0.05,
+            "max": 2,
+            "unit": "m",
+            "integer": false
+          },
+          {
+            "k": "motorEff",
+            "label": "Motor + gearbox efficiency",
+            "def": 0.85,
+            "min": 0.3,
+            "max": 0.99,
+            "unit": "-",
+            "integer": false
+          },
+          {
+            "k": "busVoltage",
+            "label": "Traction bus voltage",
+            "def": 48,
+            "min": 12,
+            "max": 1000,
+            "unit": "V",
+            "integer": false
+          },
+          {
+            "k": "shuntMilliOhm",
+            "label": "Current shunt resistance",
+            "def": 0.5,
+            "min": 0.01,
+            "max": 100,
+            "unit": "mOhm",
+            "integer": false
+          },
+          {
+            "k": "rampLengthM",
+            "label": "Ramp length",
+            "def": 120,
+            "min": 1,
+            "max": 10000,
+            "unit": "m",
+            "integer": false
+          }
+        ],
+        "exampleInputs": [
+          {
+            "velocityMs": 18,
+            "inclineDeg": 6.5
+          },
+          {
+            "velocityMs": 24.3,
+            "inclineDeg": 5.2
+          },
+          {
+            "velocityMs": 12.6,
+            "inclineDeg": 9.75
+          }
+        ],
+        "outputs": {
+          "gradeForceN": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1055
+          },
+          "rollingForceN": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 324.09
+          },
+          "tractiveForceN": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 1379.08
+          },
+          "wheelTorqueNm": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 155.147
+          },
+          "electricalPowerKw": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 29.2041
+          },
+          "tractionUtilization": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 0.331
+          },
+          "downhillStopDistanceM": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 49.457
+          },
+          "rampTraverseS": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 6.67
+          },
+          "rampEnergyWh": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 54.082
+          },
+          "busCurrentA": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 608.419
+          },
+          "shuntDropMv": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 304.2095
+          },
+          "shuntDissipationW": {
+            "type": "number",
+            "unit": null,
+            "exampleAtDefaults": 185.08685
+          },
+          "domainVerified": {
+            "type": "boolean",
+            "unit": null,
+            "exampleAtDefaults": true
+          }
+        }
+      }
+    ]
+  }
+}

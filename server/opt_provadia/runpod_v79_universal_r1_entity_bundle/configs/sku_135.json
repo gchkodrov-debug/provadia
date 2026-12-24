@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_135",
+  "skuId": "SIM-932",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_135.jsonl",
+  "datasetJsonlSha256": "0cf4d419fdf8bec864d31e1c7894751e48e081ea46c60dc64e41c4f854f99279",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_135_holdout.jsonl",
+  "holdoutJsonlSha256": "4ef60a0f003fda2ebfa260cb54fbae226787db45d6ec950f66880e4bed435a5e",
+  "holdoutRowCount": 30
+}

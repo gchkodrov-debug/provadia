@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_362",
+  "skuId": "BUNDLE-SUITE-ROBOT-MES-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_362.jsonl",
+  "datasetJsonlSha256": "f101a09e8a0ba9115193f070fb91e88cfa81fda76436a07d45acd43d320d96bb",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_362_holdout.jsonl",
+  "holdoutJsonlSha256": "d7a7103a8c173d615ec56bbe1c0f0a4af8c97c43b4f5968d33c2907890065481",
+  "holdoutRowCount": 30
+}

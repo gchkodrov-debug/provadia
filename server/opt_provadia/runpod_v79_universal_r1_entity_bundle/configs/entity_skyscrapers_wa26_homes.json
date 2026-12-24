@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_skyscrapers_wa26_homes",
+  "skuId": "ENTITY_SKYSCRAPERS_WA26_HOMES",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_skyscrapers_wa26_homes.jsonl",
+  "datasetJsonlSha256": "a149d3ba2164b7de86361be15cda8af6b728c75af915962b42331ad705ba5e20",
+  "rowCount": 290,
+  "holdoutRelPath": "datasets/holdout/entity_skyscrapers_wa26_homes_holdout.jsonl",
+  "holdoutJsonlSha256": "0e0819b5f609ce950ece17e18cf39e3f8858b5469f11e565cfd287878d93c16c",
+  "holdoutRowCount": 30
+}

@@ -1,0 +1,282 @@
+{
+  "schema": "provadia.v80.sovereign_shield_12gate_proof.v1",
+  "generatedAtUtc": "2026-12-24T21:20:44.797Z",
+  "fvr19": "signAllowed:false on every wallet evaluation (sync + live), enforced and asserted (S12 check 12, live 04b).",
+  "coreFile": {
+    "path": "/root/provadia-forge/src/security/sovereign_shield_core_v79.mjs",
+    "sha256": "dad0f54696d67439468f4fd8532890ef57dcb69b20f235d6e1f7531d7f553787"
+  },
+  "liveSuiteFile": {
+    "path": "/opt/provadia/v79/test_sovereign_shield_live.mjs",
+    "sha256": "08a7a22283f3cce5fe1289931c56d65c7f28f40f714c7c42b8664f24c4582f9c"
+  },
+  "s06DeltaDecoder": {
+    "selectors": {
+      "transfer": "0xa9059cbb",
+      "approve": "0x095ea7b3",
+      "transferFrom": "0x23b872dd"
+    },
+    "nativeValue": "tx.value (decimal / 0x-hex / safe integer / bigint) -> exact BigInt wei delta",
+    "arithmetic": "BigInt only (no float); strict ABI length; address high-12-byte cleanliness enforced",
+    "blocksBeforeVerdict": [
+      "CAP_EXCEEDED_NATIVE",
+      "CAP_EXCEEDED_TOKEN",
+      "UNLIMITED_APPROVAL_MAX_UINT256",
+      "UNLIMITED_APPROVAL_EFFECTIVE (>=2^255)",
+      "APPROVAL_EXCEEDS_CAP",
+      "MALFORMED_CALLDATA",
+      "DIRTY_ADDRESS_HIGH_BYTES",
+      "INVALID_VALUE"
+    ],
+    "errorCode": "S06_BALANCE_DELTA_GATE_BLOCKED",
+    "defaultCaps": {
+      "nativeWeiCap": "5000000000000000000",
+      "defaultTokenCap": "10000000000000000000000",
+      "approvalCap": "10000000000000000000000",
+      "unlimitedApprovalThreshold": "2^255"
+    }
+  },
+  "selfTest": {
+    "command": "node /root/provadia-forge/src/security/sovereign_shield_core_v79.mjs --selftest",
+    "exitCode": 0,
+    "wallMs": 835,
+    "ok": true,
+    "badge": "12/12 PASSED",
+    "passedCount": 12,
+    "totalGates": 12,
+    "gates": {
+      "S01_ScryptAndSingleUseRecoveryCodes": true,
+      "S02_TotpAesGcmReplayAnd5FailLockout": true,
+      "S03_PasskeyWebAuthnFullAuthDataAndCloneBlock": true,
+      "S04_SessionIdorStepUpPersistenceAnd1ClickRevoke": true,
+      "S05_SolnikAndAiNonPrivilegeFirewall": true,
+      "S06_PreTxDrainerAndSecretMaterialRefusal": true,
+      "S07_NistFips203MlKem768AndX25519EcdhHybridEnvelope": true,
+      "S08_NistFips204MlDsa65AndFips205SlhDsaTripleSig": true,
+      "S09_Shamir3of5Gf256Reconstruction": true,
+      "S10_PqcEncryptedSqliteWipeAndRestore": true,
+      "S11_HmacLogPseudonymizationZeroRawPii": true,
+      "S12_CalldataBalanceDeltaDecoderAndCapGate": true
+    },
+    "s12BalanceDeltaChecks": {
+      "total": 12,
+      "passed": 12,
+      "checks": [
+        {
+          "name": "transfer_exact_bigint_delta",
+          "pass": true,
+          "detail": {
+            "signerDelta": "-1234567890123456789012",
+            "recipientDelta": "1234567890123456789012"
+          }
+        },
+        {
+          "name": "transfer_over_cap_blocked",
+          "pass": true,
+          "detail": {
+            "errorCode": "S06_BALANCE_DELTA_GATE_BLOCKED",
+            "reasons": [
+              "CAP_EXCEEDED_TOKEN"
+            ]
+          }
+        },
+        {
+          "name": "approve_effectively_unlimited_blocked",
+          "pass": true,
+          "detail": {
+            "errorCode": "S06_BALANCE_DELTA_GATE_BLOCKED",
+            "reasons": [
+              "UNLIMITED_APPROVAL_EFFECTIVE"
+            ]
+          }
+        },
+        {
+          "name": "approve_max_uint256_flagged",
+          "pass": true,
+          "detail": {
+            "codes": [
+              "UNLIMITED_APPROVAL_MAX_UINT256"
+            ],
+            "syncErrorCode": "BLOCKED_BY_SECURITY_CHAMBER"
+          }
+        },
+        {
+          "name": "approve_finite_allowance_delta",
+          "pass": true,
+          "detail": {
+            "allowance": "500000000000000000000"
+          }
+        },
+        {
+          "name": "transferFrom_exact_deltas_and_flag",
+          "pass": true,
+          "detail": {
+            "victimDelta": "-7000000000000000000",
+            "flags": [
+              "THIRD_PARTY_TRANSFER_FROM_USES_ALLOWANCE"
+            ]
+          }
+        },
+        {
+          "name": "native_over_cap_blocked",
+          "pass": true,
+          "detail": {
+            "reasons": [
+              "CAP_EXCEEDED_NATIVE"
+            ]
+          }
+        },
+        {
+          "name": "native_hex_exact_wei_delta",
+          "pass": true,
+          "detail": {
+            "signerDeltaWei": "-2000000000000000001"
+          }
+        },
+        {
+          "name": "malformed_length_blocked",
+          "pass": true,
+          "detail": {
+            "reasons": [
+              "ERC20_CALLDATA_LENGTH_32_EXPECTED_64"
+            ]
+          }
+        },
+        {
+          "name": "dirty_address_blocked",
+          "pass": true,
+          "detail": {
+            "reasons": [
+              "DIRTY_ADDRESS_HIGH_BYTES"
+            ]
+          }
+        },
+        {
+          "name": "per_call_token_cap_enforced",
+          "pass": true,
+          "detail": {
+            "reasons": [
+              "CAP_EXCEEDED_TOKEN"
+            ]
+          }
+        },
+        {
+          "name": "fvr19_signAllowed_false_everywhere",
+          "pass": true,
+          "detail": {
+            "evaluations": 12
+          }
+        }
+      ]
+    },
+    "elapsedMs": 730.37
+  },
+  "liveSuite": {
+    "command": "node /opt/provadia/v79/test_sovereign_shield_live.mjs",
+    "exitCode": 0,
+    "wallMs": 1517,
+    "ok": true,
+    "passed": 7,
+    "total": 7,
+    "results": [
+      {
+        "name": "01_BackwardCompatibleExports",
+        "ok": true,
+        "count": 7
+      },
+      {
+        "name": "02_SovereignShield12GateSelfTest",
+        "ok": true,
+        "badge": "12/12 PASSED",
+        "elapsedMs": 742.46,
+        "s12SubChecks": "12/12"
+      },
+      {
+        "name": "03_SqlitePersistenceAndWebAuthnAndHybridKem",
+        "ok": true,
+        "persistedAcrossRestarts": 3,
+        "kemComponents": [
+          "X25519_ECDH",
+          "ML_KEM_768"
+        ],
+        "webauthnFlagsChecked": [
+          "rpIdHash",
+          "UP",
+          "UV",
+          "BE32_signCount",
+          "clientDataJSON",
+          "ES256"
+        ]
+      },
+      {
+        "name": "04_LiveChain777111EthCallAndDrainerBlock",
+        "ok": true,
+        "rpcEndpoint": "https://rpc.provadiacoin.com",
+        "chainIdHex": "0xbdb97",
+        "ethCallExecutedLive": true
+      },
+      {
+        "name": "04b_LiveS06BalanceDeltaGate",
+        "ok": true,
+        "overCapErrorCode": "S06_BALANCE_DELTA_GATE_BLOCKED",
+        "overCapReasons": [
+          "CAP_EXCEEDED_TOKEN"
+        ],
+        "overCapEthCallExecutedLive": false,
+        "liveApproveAllowed": true,
+        "liveApproveEthCallExecutedLive": true,
+        "liveApproveChainIdHex": "0xbdb97",
+        "liveApproveEthCallResult": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "allowanceUnits": "100000000000000000000",
+        "signAllowed": false
+      },
+      {
+        "name": "05_LiveHttp4578And4579Verification",
+        "ok": true,
+        "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+        "liveReceipts": 0,
+        "smokeReceipts": 14,
+        "ethCallExecutedLive": true
+      },
+      {
+        "name": "06_PermissionsAndPaymentSqliteHygiene",
+        "ok": true,
+        "secDirMode": "700",
+        "secDbMode": "600",
+        "dataSqliteModes": {
+          "live_payment_receipts_v79.sqlite": "600",
+          "live_payment_receipts_v79.sqlite-wal": "600",
+          "live_payment_receipts_v79.sqlite-shm": "600",
+          "citizen_cloud_state.sqlite": "600",
+          "citizen_cloud_state.sqlite-wal": "600",
+          "citizen_cloud_state.sqlite-shm": "600",
+          "support_desk_v79.sqlite": "600",
+          "support_desk_v79.sqlite-wal": "600",
+          "support_desk_v79.sqlite-shm": "600",
+          "customer_notifications.sqlite": "600",
+          "customer_notifications.sqlite-wal": "600",
+          "customer_notifications.sqlite-shm": "600",
+          "marketplace_v78.sqlite": "600",
+          "marketplace_v78.sqlite-wal": "600",
+          "marketplace_v78.sqlite-shm": "600",
+          "provadia_director_learnings.sqlite": "600",
+          "provadia_director_learnings.sqlite-shm": "600",
+          "provadia_director_learnings.sqlite-wal": "600",
+          "provadia_entity_scene_graph.sqlite": "600",
+          "provadia_entity_scene_graph.sqlite-shm": "600",
+          "provadia_entity_scene_graph.sqlite-wal": "600",
+          "teamwork_tasks_wal.sqlite": "600"
+        },
+        "live_payment_receipts": 0,
+        "smoke_test_receipts": 14,
+        "golden_wall_daybook_47": 0
+      }
+    ]
+  },
+  "caveats": [
+    "Self-test function name runSovereignShield11GateSelfTest kept for backward compatibility (alias runSovereignShield12GateSelfTest added); it now genuinely runs 12 gates.",
+    "/opt/provadia/v79/run_v79_full_civilization_verification.mjs (outside this worker scope) still asserts shield11.passedCount === 11 for gate G26 and must be updated to 12.",
+    "Only provadia-model-agentd (:4572) was restarted; other services importing the shield core (e.g. :4578 checkout) pick up the S06 decoder on their next restart."
+  ],
+  "credit": "A PROVADIA Production."
+}

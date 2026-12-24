@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_351",
+  "skuId": "BUNDLE-SUITE-ENERGY-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_351.jsonl",
+  "datasetJsonlSha256": "f42b57b8056392de0f15254b3f0ebe317a0f12ec764ce3d21872ef383c6e402d",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_351_holdout.jsonl",
+  "holdoutJsonlSha256": "2c67e0f81d75aae198fd8ae4f6c05f66358da642675cd13457ad969de2e950d8",
+  "holdoutRowCount": 30
+}

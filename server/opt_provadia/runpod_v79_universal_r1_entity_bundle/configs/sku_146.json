@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_146",
+  "skuId": "VRM-944",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_146.jsonl",
+  "datasetJsonlSha256": "f30ba7c127a21ca4531b030799c205b42a2a7eafe8ef518f0bfe99f258298ddd",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_146_holdout.jsonl",
+  "holdoutJsonlSha256": "63d3fa092d00321dfbc211e72532ec09f69dc4079dea76d1036baf39b6521285",
+  "holdoutRowCount": 30
+}

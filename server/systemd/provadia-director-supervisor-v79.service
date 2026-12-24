@@ -1,0 +1,34 @@
+[Unit]
+Description=PROVADIA v79 Sovereign Director Supervisor (LEARNING_DRY_RUN, 17/17 Constitutional Lock Guard, 0 tokens)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/provadia-forge
+Environment=NODE_ENV=production
+Environment=DIRECTOR_MODE=LEARNING_DRY_RUN
+Environment=DIRECTOR_POLL_MS=600000
+Environment=DIRECTOR_MAX_THREADS=20
+ExecStart=/usr/bin/node /root/provadia-forge/src/sovereign_director_supervisor_daemon_v79.mjs
+Restart=on-failure
+RestartSec=30
+Nice=19
+CPUWeight=10
+CPUQuota=25%
+IOSchedulingClass=idle
+MemoryHigh=192M
+MemoryMax=256M
+MemorySwapMax=0
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ReadOnlyPaths=/root/provadia-forge /var/www/provadiacoin
+InaccessiblePaths=-/opt/provadia/secrets
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=provadia-director-supervisor-v79
+
+[Install]
+WantedBy=multi-user.target

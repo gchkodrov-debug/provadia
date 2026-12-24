@@ -28,7 +28,7 @@ import { calculateMarketplaceFeeQuote, runFeeEngineMatrixSelfTest } from '/opt/p
 import { getTriadHealthStatus, queryStorefrontClerk4680, selectTriadTier } from '/opt/provadia/gateway/triad_priority_router.mjs';
 import { MANI_G101_G102_TOOLKIT, buildV51CitizenWorldForgeGlb, executeUsee001ParcelPlacement, ALL_29_SKILL_BINDINGS, ALL_30_SKILL_BINDINGS } from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
 import { CONSTITUTIONAL_GATE } from '/opt/provadia/v78/gemini_v78_gateway_strict_receipt_and_router_patch.mjs';
-import { UNIFIED_30_SKILLS_REGISTRY, executeUnifiedSkill, detectAllSkillTriggersInPrompt } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
+import { UNIFIED_30_SKILLS_REGISTRY, UNIFIED_SKILLS_REGISTRY, executeUnifiedSkill, detectAllSkillTriggersInPrompt, runHotSkuWithRealInput } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
 
 let handleShieldHttpRequestFn = null;
 async function ensureShieldHttpHandlerLoaded() {
@@ -136,8 +136,8 @@ const skillsManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'v72_organism/
 await hotBus.pingDualModelsKeepAlive();
 setInterval(() => { hotBus.pingDualModelsKeepAlive().catch(() => {}); }, 20000).unref();
 // Keep 1M-row Int32Array OLAP buffer hot in DRAM (< 2 ms scanLatencyMs, sub4msTargetMet: true)
-hotBus.executeHotSku('SW-335', {});
-setInterval(() => { try { hotBus.executeHotSku('SW-335', {}); } catch {} }, 15000).unref();
+runHotSkuWithRealInput(hotBus, 'SW-335', {}); // v80: explicit useSchemaDefaults opt-in (warm-up only)
+setInterval(() => { try { runHotSkuWithRealInput(hotBus, 'SW-335', {}); } catch {} }, 15000).unref();
 
 async function refreshCheckoutGateFromLiveService() {
   try {
@@ -630,6 +630,7 @@ const server = http.createServer(async (req, res) => {
         skillMdPlaybooksInstalled: skillsManifest.counts.totalPlaybooks,
         unified30SkillsActive: true,
         skills30Bindings: Object.keys(UNIFIED_30_SKILLS_REGISTRY).length,
+        unifiedSkillTriggersRegistered: Object.keys(UNIFIED_SKILLS_REGISTRY).length,
       },
       model1: {
         weights: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
@@ -880,7 +881,7 @@ const server = http.createServer(async (req, res) => {
 
     // Automatically execute any referenced $19..$299,999 software SKU on the Always-Hot Bus!
     const detectedSku = body.skuId || detectSkuMentionInPrompt(prompt) || connectorExecutions[0]?.boundSku || null;
-    const hotExec = (detectedSku && detectedSku !== 'ALL-495') ? hotBus.executeHotSku(detectedSku, body.toolInput || { value: 1024 }) : null;
+    const hotExec = (detectedSku && detectedSku !== 'ALL-495') ? runHotSkuWithRealInput(hotBus, detectedSku, { payload: body.toolInput || {}, promptText: prompt }) : null;
 
     const chosenProfile = body.profileId || activeOrchestratorProfileId;
     broadcastCitizenTelemetry(chKey, { event: 'SEAT1_ARCHITECT_ACTIVE', hdcMs, hotSku: hotExec?.sku?.skuId || null, profile: chosenProfile });

@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_342",
+  "skuId": "OMNI-ROB-LAB10-334",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_342.jsonl",
+  "datasetJsonlSha256": "cd3cd6d05b2d986067dbafae8a5aad2be76e04a57c9fd9b3253ec1cb9be6c9b3",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_342_holdout.jsonl",
+  "holdoutJsonlSha256": "2986dbb122a47acbe4237beacbfe64dae36594d92ca425e967423ab33bdf739c",
+  "holdoutRowCount": 30
+}

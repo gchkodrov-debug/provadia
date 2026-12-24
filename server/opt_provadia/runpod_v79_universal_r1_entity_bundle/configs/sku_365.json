@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_365",
+  "skuId": "BUNDLE-SUITE-HEALTH-OPS-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_365.jsonl",
+  "datasetJsonlSha256": "f81e9ae81d1689f5f10414ff265b08c49159a32996505a19efddf6787a3a02b9",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_365_holdout.jsonl",
+  "holdoutJsonlSha256": "32117ed8baf2c74727b29bef2d55f5da2b7bdeacc44eaae6cfa4ce971e2fb3fa",
+  "holdoutRowCount": 30
+}

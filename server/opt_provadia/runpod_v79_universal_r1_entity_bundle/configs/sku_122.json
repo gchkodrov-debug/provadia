@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_122",
+  "skuId": "IVO-01",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_122.jsonl",
+  "datasetJsonlSha256": "7418c822b8931e4661b166161b92dfd94054ab308e504e8c52d3a9bdc6229d60",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_122_holdout.jsonl",
+  "holdoutJsonlSha256": "e4df438ef404d3654a3ef4493426e94af615fa264a030d831b974d9a63b211a3",
+  "holdoutRowCount": 30
+}

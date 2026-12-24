@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_elevators_doors",
+  "skuId": "ENTITY_ELEVATORS_DOORS",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_elevators_doors.jsonl",
+  "datasetJsonlSha256": "ebc1d1f87ff61a4d6aadc842f2e16a79e1032256b83c829babb7a0c60d851390",
+  "rowCount": 290,
+  "holdoutRelPath": "datasets/holdout/entity_elevators_doors_holdout.jsonl",
+  "holdoutJsonlSha256": "2430eed1fceed44ee7cf8919b4d0572c296450580278878071be788513f537fc",
+  "holdoutRowCount": 30
+}

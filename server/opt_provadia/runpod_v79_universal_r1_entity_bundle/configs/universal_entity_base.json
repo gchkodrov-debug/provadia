@@ -1,0 +1,24 @@
+{
+  "adapterId": "universal_entity_base",
+  "skuId": "UNIVERSAL_ENTITY_BASE",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/universal_entity_base.jsonl",
+  "datasetJsonlSha256": "ddfa9302ea6d0c1be565c4ddd96fa5f01a3ed3089b7d5c32647303e1850ab9ac",
+  "rowCount": 122000,
+  "holdoutRelPath": "datasets/holdout/universal_entity_base_holdout.jsonl",
+  "holdoutJsonlSha256": "c86d9b7f142514f2bedffc241aac62bd48ed09ad968db887ed59b1531f9131fb",
+  "holdoutRowCount": 30
+}

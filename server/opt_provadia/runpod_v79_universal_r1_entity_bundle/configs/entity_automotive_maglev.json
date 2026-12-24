@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_automotive_maglev",
+  "skuId": "ENTITY_AUTOMOTIVE_MAGLEV",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_automotive_maglev.jsonl",
+  "datasetJsonlSha256": "eb6fbf16db42659a15ef93cdb7e9374781f4cf9c655fc41bed11a1da6c47de74",
+  "rowCount": 290,
+  "holdoutRelPath": "datasets/holdout/entity_automotive_maglev_holdout.jsonl",
+  "holdoutJsonlSha256": "208bb516d799f5e76d40356b7b60c917f2be18f0400a7a4d287b572c0411059e",
+  "holdoutRowCount": 30
+}

@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_rpg_3600_quest_master",
+  "skuId": "ENTITY_RPG_3600",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_rpg_3600_quest_master.jsonl",
+  "datasetJsonlSha256": "f57b132ff724c4cf03909e46f7a36e555623dc218feaa3824a80df69cdc05239",
+  "rowCount": 3652,
+  "holdoutRelPath": "datasets/holdout/entity_rpg_3600_quest_master_holdout.jsonl",
+  "holdoutJsonlSha256": "edb3706ae63412c714ea83ab89b8549a6e91cbaa5b296999e72b5bd887942f4a",
+  "holdoutRowCount": 30
+}

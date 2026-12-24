@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_358",
+  "skuId": "BUNDLE-SUITE-CYBER-SOC-700",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_358.jsonl",
+  "datasetJsonlSha256": "f8f82bd67ea0cf3b221f80b66d93a531c9a21383268f6f0e37d0ffbde4f9d210",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_358_holdout.jsonl",
+  "holdoutJsonlSha256": "961ede3ded5d58e3ee7934606b0b0916af99a6cae52edd09448ec5307af740fd",
+  "holdoutRowCount": 30
+}

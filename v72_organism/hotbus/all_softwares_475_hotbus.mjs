@@ -453,7 +453,19 @@ export class AllSoftwaresAlwaysHotBus {
     this.totalCallsExecuted += 1;
 
     // Route 100% of all 495 SKUs directly to its distinct per-SKU .mjs solver in /opt/provadia/v79/solvers_495/
-    const deterministicOutput = executeGenuine495Solver(sku.skuId, sku.title, inputPayload || {});
+    const deterministicOutput = executeGenuine495Solver(sku.skuId, sku.title, inputPayload ?? {});
+    if (deterministicOutput.ok === false) {
+      // v80: solvers validate their inputs; malformed/missing fields are rejected cleanly (HTTP 400, never a crash).
+      return {
+        ok: false,
+        httpStatus: deterministicOutput.errorCode === 'SOLVER_RUNTIME_ERROR' ? 500 : 400,
+        errorCode: deterministicOutput.errorCode,
+        validationErrors: deterministicOutput.validationErrors || [],
+        expectedInputs: deterministicOutput.expectedInputs || null,
+        sku: { skuId: sku.skuId, code: sku.code, title: sku.title, lane: deterministicOutput.lane || sku.lane },
+        deterministicOutput,
+      };
+    }
     deterministicOutput.citizenAccessPriceUsd = 0.00;
     deterministicOutput.freeCitizenAccess = true;
     deterministicOutput.unlockedForAllCitizens = true;
@@ -608,7 +620,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
   if (process.argv.includes('--self-test')) {
     const tests = ['HY-01', '#97', 'HA-E01', '#501-X', 'EVO-BUILDER-333', 'SW-329', 'SW-332', 'BUNDLE-SUITE-AI-FACTORY-700'];
-    const results = tests.map((id) => bus.executeHotSku(id, { value: 256 }));
+    const results = tests.map((id) => bus.executeHotSku(id, { useSchemaDefaults: true }));
     console.log(JSON.stringify({
       ok: results.every((r) => r.ok) && bus.skusOrdered.length >= 475,
       summary: bus.getSummary(),
@@ -658,8 +670,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         let body = {};
         try { body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch {}
         const targetSku = body.skuId ?? body.sku ?? body.id;
-        const out = bus.executeHotSku(targetSku, body.input || {});
-        res.statusCode = out.ok ? 200 : 404;
+        let out;
+        try {
+          out = bus.executeHotSku(targetSku, body.input ?? {});
+        } catch (err) {
+          out = { ok: false, httpStatus: 500, errorCode: 'HOTBUS_EXECUTION_ERROR', message: String(err?.message || err).slice(0, 300) };
+        }
+        res.statusCode = out.ok ? 200 : (out.httpStatus || 404);
         res.end(JSON.stringify(out));
       });
       return;

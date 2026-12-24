@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_security_shield",
+  "skuId": "ENTITY_SECURITY_SHIELD",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_security_shield.jsonl",
+  "datasetJsonlSha256": "3d594c72d9eccc1eb2b09b30c37de7d3e6c24b39348d26b95b764b875c625b3c",
+  "rowCount": 280,
+  "holdoutRelPath": "datasets/holdout/entity_security_shield_holdout.jsonl",
+  "holdoutJsonlSha256": "2c98cbcc2ca2b598818b5e0d1c378f662de446db282bfbdde66317196fb6c320",
+  "holdoutRowCount": 30
+}

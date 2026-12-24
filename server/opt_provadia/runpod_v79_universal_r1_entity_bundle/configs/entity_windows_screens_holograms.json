@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_windows_screens_holograms",
+  "skuId": "ENTITY_WINDOWS_SCREENS_HOLOGRAMS",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_windows_screens_holograms.jsonl",
+  "datasetJsonlSha256": "afdd083255a0bede6d7af73550d8dfad15bfc93a6c2b0718417ab1eda4394cb8",
+  "rowCount": 290,
+  "holdoutRelPath": "datasets/holdout/entity_windows_screens_holograms_holdout.jsonl",
+  "holdoutJsonlSha256": "8d69e77fe038da9b42c80d407f8035f323987161aba42f8968694d95df2d50d2",
+  "holdoutRowCount": 30
+}

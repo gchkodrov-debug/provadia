@@ -1,0 +1,251 @@
+{
+  "schema": "PROVADIA_V80_ZERO_TRAIN_HOLDOUT_OVERLAP_PROOF",
+  "generatedAtUtc": "2026-12-24T21:29:27.172524+00:00",
+  "verdict": "PASS",
+  "regenerateCommand": "node /opt/provadia/runpod_v79_universal_r1_entity_bundle/build_train_holdout_split_v80.mjs",
+  "assertCommand": "python3 /opt/provadia/runpod_v79_universal_r1_entity_bundle/assert_zero_train_holdout_overlap.py",
+  "realAssertRun": {
+    "exitCode": 0,
+    "reportPath": "/opt/provadia/runpod_v79_universal_r1_entity_bundle/reports/zero_train_holdout_overlap_report.json",
+    "reportCopy": "/root/provadia-forge/proofs/v80/ZERO_TRAIN_HOLDOUT_ASSERT_REPORT_2026-12-24.json",
+    "reportGeneratedAtUtc": "2026-12-24T21:27:25.232079+00:00",
+    "trainingTargets": 513,
+    "manifestLoras": 510,
+    "extraTrainingTargets": 3,
+    "trainFiles": 513,
+    "holdoutFiles": 513,
+    "trainRows": 201122,
+    "holdoutRows": 15390,
+    "minHoldoutRowsPerAdapter": 30,
+    "maxHoldoutRowsPerAdapter": 30,
+    "overlapsFound": {
+      "exactInstruction": 0,
+      "normalizedInstruction": 0,
+      "canonicalInputVector": 0,
+      "normalizedFullPrompt": 0
+    },
+    "overlapsFoundTotal": 0,
+    "leakedHoldoutRows": 0,
+    "proprietaryNameRows": {
+      "train": 0,
+      "holdout": 0
+    },
+    "missingZeroProprietaryDistillationRows": {
+      "train": 0,
+      "holdout": 0
+    },
+    "zeroProprietaryDistillationPct": 100.0,
+    "totalLeakedOrInvalidRows": 0,
+    "structuralErrors": []
+  },
+  "negativeTests": {
+    "injectedTrainRowIntoHoldout": {
+      "injected": "datasets/train/sku_001.jsonl line 1 -> holdout/sku_001_holdout.jsonl",
+      "exitCode": 1,
+      "leakedHoldoutRows": 1,
+      "overlapsFound": {
+        "exactInstruction": 1,
+        "normalizedInstruction": 1,
+        "canonicalInputVector": 1,
+        "normalizedFullPrompt": 1
+      },
+      "ok": false
+    },
+    "proprietaryNameInOneRow": {
+      "exitCode": 1,
+      "proprietaryNameRows": {
+        "train": 0,
+        "holdout": 1
+      },
+      "ok": false
+    },
+    "missingZeroProprietaryDistillationFlag": {
+      "exitCode": 1,
+      "missingRows": {
+        "train": 0,
+        "holdout": 1
+      },
+      "ok": false
+    },
+    "hardNegativeContainingHoldoutRow_verifyMode": {
+      "exitCode": 1,
+      "extraTrainLeakedOrInvalidRows": 1,
+      "ok": false
+    },
+    "hardNegativeFromTrainSplit_verifyMode_control": {
+      "exitCode": 0
+    }
+  },
+  "positiveControlUnmodifiedTempCopy": {
+    "exitCode": 0,
+    "ok": true,
+    "leakedHoldoutRows": 0,
+    "holdoutRows": 15390
+  },
+  "simulatePreflightRemoved": {
+    "grepCommand": "grep -rIn --exclude-dir=datasets 'simulate-preflight|simulate_preflight' /root/provadia-forge/server/opt_provadia/runpod_v79_universal_r1_entity_bundle",
+    "grepHits": 0,
+    "grepHitLines": [],
+    "tarballMemberHits": 0,
+    "tarballMembers": [
+      "train_495_loras_peft.py",
+      "convert_495_loras_to_gguf.sh",
+      "eval_496_loras_holdout.py",
+      "eval_495_loras_holdout.py",
+      "runpod_auto_backup_and_stop.sh",
+      "assert_zero_train_holdout_overlap.py",
+      "build_train_holdout_split_v80.mjs",
+      "adapters_manifest_510.json",
+      "RUNPOD_495_SPECIALIST_PREFLIGHT_MANIFEST_2026-12-23.json",
+      "datasets_samples/",
+      "datasets_samples/holdout/",
+      "datasets_samples/holdout/entity_security_shield_holdout.jsonl",
+      "datasets_samples/holdout/sku_334_holdout.jsonl",
+      "datasets_samples/holdout/entity_rpg_3600_quest_master_holdout.jsonl",
+      "datasets_samples/holdout/lora-510-entity-engineering-verifier_holdout.jsonl",
+      "datasets_samples/holdout/universal_entity_base_holdout.jsonl",
+      "datasets_samples/holdout/sku_001_holdout.jsonl",
+      "datasets_samples/holdout/m1_v79_master_holdout.jsonl",
+      "datasets_samples/holdout/sku_335_holdout.jsonl",
+      "datasets_samples/holdout/sku_222_holdout.jsonl",
+      "datasets_samples/holdout/lora-509-director-protocol_holdout.jsonl",
+      "datasets_samples/train/",
+      "datasets_samples/train/lora-510-entity-engineering-verifier.jsonl",
+      "datasets_samples/train/entity_rpg_3600_quest_master.jsonl",
+      "datasets_samples/train/sku_334.jsonl",
+      "datasets_samples/train/sku_335.jsonl",
+      "datasets_samples/train/sku_001.jsonl",
+      "datasets_samples/train/lora-509-director-protocol.jsonl",
+      "datasets_samples/train/universal_entity_base.jsonl",
+      "datasets_samples/train/entity_security_shield.jsonl",
+      "datasets_samples/train/m1_v79_master.jsonl",
+      "datasets_samples/train/sku_222.jsonl",
+      "SPLIT_MANIFEST.json"
+    ]
+  },
+  "dryRunSyntaxChecks": {
+    "trainDryRunSyntax": {
+      "exitCode": 0,
+      "certifiedForRunPod": false,
+      "dryRunOnly": true,
+      "adaptersTrained": 510,
+      "trainingMetaFilesWritten": 513,
+      "allMetaDryRunOnly": true
+    },
+    "trainDryRunSyntaxWithCertify": {
+      "exitCode": 3,
+      "stderr": "{\"ok\": false, \"error\": \"DRY_RUN_SYNTAX_CANNOT_BE_COMBINED_WITH_CERTIFY\", \"certifiedForRunPod\": false, \"dryRunOnly\": true}"
+    },
+    "evalDryRunSyntax": {
+      "exitCode": 0,
+      "certifiedForRunPod": false,
+      "dryRunOnly": true,
+      "adaptersChecked": 510,
+      "minHoldoutCases": 30,
+      "totalHoldoutCases": 15300,
+      "holdoutSource": "datasets/holdout/<adapterId>_holdout.jsonl"
+    },
+    "evalDryRunSyntaxWithCertify": {
+      "exitCode": 3,
+      "stderr": "{\"ok\": false, \"error\": \"DRY_RUN_SYNTAX_CANNOT_BE_COMBINED_WITH_CERTIFY\", \"certifiedForRunPod\": false, \"dryRunOnly\": true}"
+    },
+    "eval495WrapperDryRunSyntaxWithCertify": {
+      "exitCode": 3
+    },
+    "evalSimulatePreflightFlagRejectedByArgparse": {
+      "exitCode": 2,
+      "stderr": "                              [--ed25519-key ED25519_KEY] [--certify]\n                                 [--dry-run-syntax]\neval_496_loras_holdout.py: error: unrecognized arguments: --simulate-preflight"
+    },
+    "torchInstalledOnHost": false,
+    "peftInstalledOnHost": false
+  },
+  "generationStats": {
+    "holdoutCandidateRejects": {
+      "trainCollision": 0,
+      "duplicateInHoldout": 0,
+      "solverThrew": 0,
+      "nonDeterministic": 0,
+      "notBlockedByRealGuard": 0
+    },
+    "skuSolverExecutions": 79200,
+    "skusWithVolatileTimingFieldsExcluded": 4,
+    "directorDecisionHistogram": {
+      "UNBLOCKED": 15,
+      "PROPOSED_UNBLOCK": 63,
+      "HOLD_FOR_FOUNDER": 233,
+      "SWARM_VERIFIED": 19,
+      "SKIPPED_NO_CHANGE": 90
+    },
+    "verifierVerdictHistogram": {
+      "VERIFIED_PASS:OK": 52,
+      "FAILED_CLOSED:SYNTAX_CHECK_FAILED": 30,
+      "FAILED_CLOSED:SELFTEST_EXIT_NONZERO": 38,
+      "FAILED_CLOSED:FAKE_RECEIPT_DETECTED": 30,
+      "FAILED_CLOSED:BLUEPRINT_LOCK_BOUNDARY_VIOLATION": 30,
+      "FAILED_CLOSED:STAGE1_AST_FAILED": 60
+    },
+    "rpgHeldOutQuestCount": 100
+  },
+  "volatileTimingFieldsExcludedBySku": {
+    "CENTAUR-CITIZEN-335": [
+      "scanPlusHistogramMs",
+      "slaHeadroomMs"
+    ],
+    "CENTAUR-GROWTH25-335": [
+      "scanLatencyMs"
+    ],
+    "SW-335": [
+      "memoryBandwidthGBs",
+      "scanLatencyMs",
+      "slaHeadroomMs"
+    ],
+    "BUNDLE-CROWN-334-335": [
+      "sw335Ledger.rowsPerMs",
+      "sw335Ledger.scanLatencyMs"
+    ]
+  },
+  "groundTruthSources": {
+    "sku495": "executeGenuine495Solver() over /opt/provadia/v79/solvers_495/*.mjs (each holdout input executed twice; non-deterministic outputs rejected)",
+    "lora509AndM1M2Director": "SovereignDirectorSupervisor.pollThreads() in temp SQLite/audit dirs + evaluateConstitutionalFirewall() for boundary rows",
+    "lora510AndM1M2Verifier": "run4StageVerifierLoop({maxRetries:0}) incl. real node --check / --selftest subprocesses; runStage1AstAndBoundaryCheck() for boundary rows",
+    "securityShield": "computeTotpCode() and runFile219AntiJailbreakAndPiiFilter() from sovereign_shield_core_v79.mjs",
+    "entityAdaptersAndUniversalBase": "scene-graph contract resolution over /opt/provadia/data/provadia_entity_scene_graph.sqlite (deterministic_actions_json, parent_coordinator_json) \u2014 no executable per-entity server solver exists",
+    "rpg3600": "v79_3600_multifloor_quests_manifest.json quest records (held-out quests never appear in train)"
+  },
+  "splitPolicy": {
+    "trainSeedNamespaces": [
+      "PROVADIA-V79-STAMP-<sku>",
+      "PROVADIA-V80-TRAIN-*"
+    ],
+    "holdoutSeedNamespaces": [
+      "PROVADIA-V80-HOLDOUT-*"
+    ],
+    "skuTrainRanges": "valid factor 0.35..2.75 x def (def=0: 1..51), boundary {0,0.001,1,10b,0.01b,-b}, malformed {null,\"\",\"NaN_STR\",undefined,-999999,Infinity}",
+    "skuHoldoutRanges": "OOD-high factor 3.2..11.0 x def (def=0: 75..750), OOD-low 0.04..0.30 x def (def=0: 0.0101..0.95), edges {1000b, 1e-6, -0.37|b|, numeric-string 4.2b, 2147483647, 0.3333b, 1e15}, boundary handoffs to SKUs never used in that adapter's train rows",
+    "entityTrainStepRange": "0..99 (universal base 0..48)",
+    "entityHoldoutStepRange": "10,000..9,999,999 plus edges {-1, 2147483647, -2147483648, 1e12, 49/50, 100/101}",
+    "directorTrainIdleSec": "idle 200..3600, not-idle 0..170, task numbers 1..4999",
+    "directorHoldoutIdleSec": "idle 181..199 or 3601..2,000,000, not-idle edges {171,175,179,180}, task numbers 5000..999999, status \"error\"/failed only in holdout",
+    "verifierTrainOperands": "a,b in 1..999",
+    "verifierHoldoutOperands": "a in {100000..999999999, 0, -1..-50}, b in 100000..999999999999",
+    "rpgHeldOutQuests": "quests with sha256(\"PROVADIA-V80-RPG-HOLDOUT:\"+questId)[0] < 6 are excluded from train",
+    "shieldTotpTrainUnixMs": "1.70e12..1.80e12",
+    "shieldTotpHoldoutUnixMs": "2.0e12..4.0e12 plus edges {0,1,29999,30000,59999,2147483647000}",
+    "rejectionRule": "holdout candidate rejected if its raw instruction, normalized instruction, or canonical input JSON appears in ANY train file"
+  },
+  "sha256": {
+    "assert_zero_train_holdout_overlap.py": "fc8078fb44a05b154c8861f960420b6d132991b575b5a91c65087b72ff4305b2",
+    "build_train_holdout_split_v80.mjs": "3f0eaa73348fffd3eb876c7ac2ea62580add3433f605bf969dc5738810783b85",
+    "train_495_loras_peft.py": "ae39f03a27b71ab972ee23808d02f89f9c6072c7417c899aa6cf38680294a437",
+    "eval_496_loras_holdout.py": "e35b07575b3cfa0c345f785cf038374c6036c48bc0906d0d2b8c78f76825b02b",
+    "eval_495_loras_holdout.py": "df8edc35c2adc3cec00bd4d8300599f7a614b042798cddb964ff5b992490c80d",
+    "adapters_manifest_510.json": "8d80eff2b794ad8c91b5ccf55b72adc50d5ef3c4573978db7bdffdb8268fa632",
+    "datasets/SPLIT_MANIFEST.json": "5cd90201f75e16cdec311e4b07cbc314f1ace46a4983a6c307881aa710b6761c",
+    "assertReportFileHashManifestSha256": "f8e1bfe3a1c773fbbaabfd3482a79f30d294c71e2acc78bf41086af5d54e6fda",
+    "ZERO_TRAIN_HOLDOUT_SPLIT_FILE_HASHES_2026-12-24.json": "290d91771601a8de35c874ec863315afe3cb11df6487651a97f5db38eba2c57b",
+    "solverRegistryFingerprintSha256": "93357ccaab09755960e3a2bdf7107ad83e9a3e6f2f0cfb2c6b380838b7b5deac"
+  },
+  "assertScriptSha256MatchesReport": true,
+  "runpodSpendUsd": 0,
+  "credit": "A PROVADIA Production."
+}

@@ -80,6 +80,37 @@ export const SHARED_SYNC_DESK_FOLDER_ID = '1kDCVhI1_Ar4Lxsk0IHLHlxKHVtGigKua';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SELF_LOCK_FILE = '/tmp/provadia_v72_self_improve.lock';
+
+// v80: learned-data outputs (RFC-6962 journal, master corpus, corpus manifest, Self-Atlas, daily/latest ledgers) live in
+// an untracked runtime state dir so hourly cycles never dirty git. The tracked repo copies are the last snapshot; run
+// `node scripts/snapshot_runtime_learning_into_repo.mjs` right before a milestone commit to version the current state.
+export const SELF_IMPROVE_STATE_DIR = process.env.PROVADIA_SELF_IMPROVE_STATE_DIR || '/opt/provadia/runtime_state/self_improve';
+export const SELF_IMPROVE_LEARNED_FILES = Object.freeze([
+  { key: 'journal', rel: 'v72_organism/memory/verified_episodes_rfc6962_journal.jsonl', runtime: 'memory/verified_episodes_rfc6962_journal.jsonl' },
+  { key: 'corpus', rel: 'v72_organism/training/provadia_living_organism_master_corpus.jsonl', runtime: 'training/provadia_living_organism_master_corpus.jsonl' },
+  { key: 'corpusManifest', rel: 'v72_organism/training/corpus_manifest.json', runtime: 'training/corpus_manifest.json' },
+  { key: 'selfAtlas', rel: 'v72_organism/brain_atlas/self_atlas.json', runtime: 'brain_atlas/self_atlas.json' },
+]);
+export const SELF_IMPROVE_LEDGER_RUNTIME_DIR = 'ledgers';
+
+// Resolve where each learned-data file is read/written this cycle. Live cycles seed the runtime copy from the tracked
+// snapshot on first use; dry runs never write anything and read the runtime copy if present, else the snapshot.
+function resolveLearnedDataPaths(repoRoot, dryRun) {
+  const out = {};
+  for (const f of SELF_IMPROVE_LEARNED_FILES) {
+    const runtimePath = path.join(SELF_IMPROVE_STATE_DIR, f.runtime);
+    const trackedPath = path.join(repoRoot, f.rel);
+    if (!fs.existsSync(runtimePath) && !dryRun) {
+      fs.mkdirSync(path.dirname(runtimePath), { recursive: true });
+      if (fs.existsSync(trackedPath)) fs.copyFileSync(trackedPath, runtimePath);
+    }
+    out[f.key] = fs.existsSync(runtimePath) || !dryRun ? runtimePath : trackedPath;
+  }
+  out.ledgerDir = dryRun && !fs.existsSync(path.join(SELF_IMPROVE_STATE_DIR, SELF_IMPROVE_LEDGER_RUNTIME_DIR))
+    ? path.join(repoRoot, 'v72_organism/daemons/ledgers')
+    : path.join(SELF_IMPROVE_STATE_DIR, SELF_IMPROVE_LEDGER_RUNTIME_DIR);
+  return out;
+}
 const FORGE_BUILD_LOCK_FILE = '/tmp/provadia_forge_build.lock';
 
 // Runtime-assembled regex for forbidden legacy substrings without literal banned words in source
@@ -1032,6 +1063,9 @@ async function syncDailyLedgerToSharedSyncDesk(localLedgerPath, ledgerFileName, 
   };
 }
 
+// Number of lanes that have a verified-episode generator in this daemon (Lane 1 .. Lane 29).
+const LANE_EPISODE_GENERATOR_COUNT = 29;
+
 /**
  * Execute one complete 11-Lane Self-Improvement Cycle (dry-run or live).
  */
@@ -1088,18 +1122,30 @@ export async function runSelfImprovementCycle({
 
     const bus = new ProvadiaWholeOrganismMcpBus(repoRoot);
     const summary = bus.getOrganismSummary();
-    assert.equal(summary.totalSoftwaresExpanded, 332);
-    assert.equal(summary.totalModulesExpanded, 18376);
-    assert.equal(summary.lanesMounted, 29);
+    const learned = resolveLearnedDataPaths(repoRoot, dryRun);
+    // v80: expected counts are DERIVED from the live registries instead of hardcoded literals (the stale
+    // `332` literal broke the unit once #333-#335 were mounted: "334 !== 332"). These remain real consistency
+    // checks: the summary's declared totals must equal the distinct software IDs / module entries actually loaded.
+    const expectedSoftwaresExpanded = bus.softwareMap.size;
+    const expectedModulesExpanded = bus.modulesReg.modules.length + bus.expansionModules.length;
+    assert.equal(summary.totalSoftwaresExpanded, expectedSoftwaresExpanded, 'totalSoftwaresExpanded must equal distinct registry software IDs');
+    assert.equal(summary.totalModulesExpanded, expectedModulesExpanded, 'totalModulesExpanded must equal loaded module entries');
+    assert.ok(summary.lanesMounted >= LANE_EPISODE_GENERATOR_COUNT, `lanesMounted (${summary.lanesMounted}) must cover the ${LANE_EPISODE_GENERATOR_COUNT} lane episode generators`);
     assert.equal(summary.checkoutGate, 'REHEARSAL');
     assert.equal(summary.signAllowed, false);
     assert.equal(summary.customBridgeFrozen, true);
 
     // Refresh Self-Atlas SHA-256 hash (skipping disk write in dryRun mode so 0 bytes mutate on disk!)
-    const refreshedAtlas = bus.refreshSelfAtlas({ skipWrite: dryRun });
-    assert.equal(refreshedAtlas.counts.mountedLanes, 29);
-    assert.equal(refreshedAtlas.counts.totalSoftwares, 332);
-    assert.equal(refreshedAtlas.counts.totalModules, 18376);
+    // (the Lane-28 writer refuses /opt/provadia paths, so build in memory and persist to the runtime state dir here)
+    const refreshedAtlas = bus.refreshSelfAtlas({ skipWrite: true });
+    if (!dryRun) {
+      fs.mkdirSync(path.dirname(learned.selfAtlas), { recursive: true });
+      fs.writeFileSync(`${learned.selfAtlas}.tmp`, JSON.stringify(refreshedAtlas.data, null, 2), 'utf8');
+      fs.renameSync(`${learned.selfAtlas}.tmp`, learned.selfAtlas);
+    }
+    assert.equal(refreshedAtlas.counts.mountedLanes, summary.lanesMounted);
+    assert.equal(refreshedAtlas.counts.totalSoftwares, summary.totalSoftwaresExpanded);
+    assert.equal(refreshedAtlas.counts.totalModules, summary.totalModulesExpanded);
 
     // Run 1 isolated dry-run sandbox software-generation-and-test check (cleaned up after check)
     const tmpSandboxRoot = `/tmp/provadia_s15_sandbox_probe_${process.pid}`;
@@ -1134,9 +1180,7 @@ export async function runSelfImprovementCycle({
     }
 
     // For dryRun, build an isolated non-persisting connectome copy so disk journal is 0% touched!
-    const activeConnectome = dryRun
-      ? Lane8.buildOrganismConnectome(repoRoot, { autoReplayJournal: true })
-      : bus.connectome;
+    const activeConnectome = Lane8.buildOrganismConnectome(repoRoot, { journalPath: learned.journal, autoReplayJournal: true });
 
     const merkleBefore = activeConnectome.journalMerkleRoot;
     const episodesBefore = activeConnectome.continualEpisodeCount;
@@ -1152,7 +1196,7 @@ export async function runSelfImprovementCycle({
     const candidatesPassedByLane = {};
     let rejectedCandidates = 0;
 
-    for (let laneId = 1; laneId <= 29; laneId += 1) {
+    for (let laneId = 1; laneId <= LANE_EPISODE_GENERATOR_COUNT; laneId += 1) {
       candidatesAttemptedByLane[`lane_${laneId}`] = 0;
       candidatesPassedByLane[`lane_${laneId}`] = 0;
       let laneAccepted = 0;
@@ -1245,21 +1289,21 @@ export async function runSelfImprovementCycle({
     let merkleReplayVerified = false;
     if (dryRun) {
       // Verify existing disk journal replays cleanly and remained untouched!
-      const checkConnectome = Lane8.buildOrganismConnectome(repoRoot, { autoReplayJournal: true });
+      const checkConnectome = Lane8.buildOrganismConnectome(repoRoot, { journalPath: learned.journal, autoReplayJournal: true });
       assert.equal(checkConnectome.journalMerkleRoot, merkleBefore, 'Dry-run must not mutate disk journal Merkle root');
       assert.equal(checkConnectome.continualEpisodeCount, episodesBefore, 'Dry-run must not mutate disk journal count');
       merkleReplayVerified = true;
     } else {
       // Cold-boot a fresh connectome from disk to cryptographically verify every RFC-6962 leaf & cumulative Merkle root!
-      const coldConnectome = Lane8.buildOrganismConnectome(repoRoot, { autoReplayJournal: true });
+      const coldConnectome = Lane8.buildOrganismConnectome(repoRoot, { journalPath: learned.journal, autoReplayJournal: true });
       assert.equal(coldConnectome.journalMerkleRoot, writeRes.journalMerkleRoot);
       assert.equal(coldConnectome.continualEpisodeCount, writeRes.continualEpisodeCount);
       merkleReplayVerified = true;
     }
 
     // 5. Deduplicate & append verified trajectories into provadia_living_organism_master_corpus.jsonl
-    const corpusPath = path.join(repoRoot, 'v72_organism/training/provadia_living_organism_master_corpus.jsonl');
-    const manifestPath = path.join(repoRoot, 'v72_organism/training/corpus_manifest.json');
+    const corpusPath = learned.corpus;
+    const manifestPath = learned.corpusManifest;
     const existingIds = new Set();
     const existingPromptHashes = new Set();
     let existingCorpusCount = 0;
@@ -1323,7 +1367,7 @@ export async function runSelfImprovementCycle({
     }
 
     // 6. Emit compact daily JSON status ledger & sync to Shared Sync Desk (1kDCVhI1_Ar4Lxsk0IHLHlxKHVtGigKua)
-    const ledgerDir = path.join(repoRoot, 'v72_organism/daemons/ledgers');
+    const ledgerDir = learned.ledgerDir;
     const ledgerFileName = `provadia_v72_self_improvement_daily_${dateUtc}.json`;
     const dailyLedgerPath = path.join(ledgerDir, ledgerFileName);
     const latestLedgerPath = path.join(ledgerDir, 'self_improvement_latest.json');
@@ -1347,9 +1391,9 @@ export async function runSelfImprovementCycle({
       cyclesCompletedToday: dryRun
         ? (prevDaily?.cyclesCompletedToday || 0)
         : (prevDaily?.cyclesCompletedToday || 0) + 1,
-      lanesCoveredCount: 29,
-      softwaresCovered: 332,
-      modulesCovered: 18376,
+      lanesCoveredCount: LANE_EPISODE_GENERATOR_COUNT,
+      softwaresCovered: summary.totalSoftwaresExpanded,
+      modulesCovered: summary.totalModulesExpanded,
       selfAtlasSnapshotSha256: refreshedAtlas.snapshotSha256,
       selfAtlasMerkleRootHex: refreshedAtlas.merkleRootHex,
       sandboxSoftwareCodegenDryRunCheck: sandboxCodegenCheck,

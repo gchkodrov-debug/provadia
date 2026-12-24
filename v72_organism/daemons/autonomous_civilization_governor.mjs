@@ -153,7 +153,9 @@ export function runAutonomousGovernorCycle({
   };
   ledger.sha256Receipt = crypto.createHash('sha256').update(JSON.stringify(ledger)).digest('hex');
 
-  const ledgerDir = path.join(repoRoot, 'v72_organism/daemons/ledgers');
+  // v80: live status goes to the untracked runtime ledger dir; the tracked
+  // v72_organism/daemons/ledgers/autonomous_governor_live_status.json stays a static last snapshot (clean git).
+  const ledgerDir = process.env.PROVADIA_RUNTIME_LEDGER_DIR || '/opt/provadia/runtime_state/ledgers';
   fs.mkdirSync(ledgerDir, { recursive: true });
   fs.writeFileSync(
     path.join(ledgerDir, 'autonomous_governor_live_status.json'),

@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_495",
+  "skuId": "WA06-QUOTE-APEX",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_495.jsonl",
+  "datasetJsonlSha256": "6fe38ec0fd4ad79802e32baad383fd2661033862ada0e4d753daae9a3df875ee",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_495_holdout.jsonl",
+  "holdoutJsonlSha256": "d688a513fc43f4b47e4b03f8ff80ce9b5908611e9b094390073021a0d3a3e7dc",
+  "holdoutRowCount": 30
+}

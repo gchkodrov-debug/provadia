@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_360",
+  "skuId": "BUNDLE-SUITE-ERP-CRM-BI-700",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_360.jsonl",
+  "datasetJsonlSha256": "703914dbc0256fac6a08ed467fae5329223f146a5153dac4014bf298b363beb5",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_360_holdout.jsonl",
+  "holdoutJsonlSha256": "093fd80c09aa1e91a911778f6d1b3a38d3be985e7127e460d4df9dc9f31b3ffe",
+  "holdoutRowCount": 30
+}

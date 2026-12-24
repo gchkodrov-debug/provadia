@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_364",
+  "skuId": "BUNDLE-SUITE-MINING-GEO-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_364.jsonl",
+  "datasetJsonlSha256": "cb6fb0629617322da2304fd5f35f3b9dfb004db6b30835dd46b52c5e804eb666",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_364_holdout.jsonl",
+  "holdoutJsonlSha256": "08c716d796436daf507479fd199996fa218601121bfb5e727d26f0b2c6baa5a9",
+  "holdoutRowCount": 30
+}

@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_133",
+  "skuId": "EVO-PRO",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_133.jsonl",
+  "datasetJsonlSha256": "fc81fce5b5b79c2e32bdaf1d13f1fca3d22484766bbc0da8c7f511a851ae69b8",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_133_holdout.jsonl",
+  "holdoutJsonlSha256": "1c6536722466bf976e27d2fd698bd45d2a5f144d9ed0fc1241a9d6dd2c08dbc1",
+  "holdoutRowCount": 30
+}

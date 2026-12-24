@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_367",
+  "skuId": "BUNDLE-SUITE-AI-FACTORY-700",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_367.jsonl",
+  "datasetJsonlSha256": "32aa680d78eacbb80659456f85d1ada5ab09ca4630982a45f498e614e05b02a5",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_367_holdout.jsonl",
+  "holdoutJsonlSha256": "32fb6b0b98cbe770b0623cf2b2bdc1b1a5df123ff2b1f20c91862a02ae77853b",
+  "holdoutRowCount": 30
+}

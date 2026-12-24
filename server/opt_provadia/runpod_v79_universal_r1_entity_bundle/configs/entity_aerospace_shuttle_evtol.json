@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_aerospace_shuttle_evtol",
+  "skuId": "ENTITY_AEROSPACE_SHUTTLE_EVTOL",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_aerospace_shuttle_evtol.jsonl",
+  "datasetJsonlSha256": "0af41cd7dbc0eec487232d9cce5f4ab7322444306cd25365b6292f8bdab55e9a",
+  "rowCount": 290,
+  "holdoutRelPath": "datasets/holdout/entity_aerospace_shuttle_evtol_holdout.jsonl",
+  "holdoutJsonlSha256": "df431f4272ecc7fcc75eae0e8a315b0424ce3a79672c849a617115a91ed3145d",
+  "holdoutRowCount": 30
+}

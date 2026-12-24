@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_339",
+  "skuId": "EVO-STUDIO-333",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_339.jsonl",
+  "datasetJsonlSha256": "c7179a0a7eb92eff1979692182f77a8ce023884b68d658d6aa82a5b926cfc46a",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_339_holdout.jsonl",
+  "holdoutJsonlSha256": "1aa8afc389f4a4f5fe6cac87b61959808972ed9a33c9037933a79a3e2e361469",
+  "holdoutRowCount": 30
+}

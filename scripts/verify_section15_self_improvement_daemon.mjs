@@ -61,7 +61,9 @@ async function main() {
   assert.ok(tmrTxt.includes('OnCalendar=hourly'), 'Timer must run hourly');
 
   // 3. Verify latest daily ledger if a live cycle has already executed
-  const latestLedgerPath = path.join(ROOT, 'v72_organism/daemons/ledgers/self_improvement_latest.json');
+  // v80: live ledgers are in the untracked runtime state dir; fall back to the tracked snapshot
+  const runtimeLatest = path.join(process.env.PROVADIA_SELF_IMPROVE_STATE_DIR || '/opt/provadia/runtime_state/self_improve', 'ledgers/self_improvement_latest.json');
+  const latestLedgerPath = fs.existsSync(runtimeLatest) ? runtimeLatest : path.join(ROOT, 'v72_organism/daemons/ledgers/self_improvement_latest.json');
   let latestLedgerSummary = null;
   if (fs.existsSync(latestLedgerPath)) {
     const ledger = JSON.parse(fs.readFileSync(latestLedgerPath, 'utf8'));

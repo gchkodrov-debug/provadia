@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_494",
+  "skuId": "WA06-QUOTE-GROWTH",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_494.jsonl",
+  "datasetJsonlSha256": "fb232b66a41508eaf7e20aefa1bcc8042026b4f5e314474da59c9bee3d1e05b4",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_494_holdout.jsonl",
+  "holdoutJsonlSha256": "d01c7feef8978e376214df7edf74bbfd3547f6a955dc4e492d0667045b0c7815",
+  "holdoutRowCount": 30
+}

@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_361",
+  "skuId": "BUNDLE-SUITE-INSURE-CAT-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_361.jsonl",
+  "datasetJsonlSha256": "309e72c68f09cd5003d5ea12efe8a48c3e84b97c7a5233fbcdeda47698103127",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_361_holdout.jsonl",
+  "holdoutJsonlSha256": "e8ad7a30f0f00a5d42e2f433e51a5436e12f479297f71987732ffe0ba7c2486d",
+  "holdoutRowCount": 30
+}

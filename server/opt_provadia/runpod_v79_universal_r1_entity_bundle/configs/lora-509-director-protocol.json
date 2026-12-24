@@ -1,0 +1,24 @@
+{
+  "adapterId": "lora-509-director-protocol",
+  "skuId": "LORA-509-DIRECTOR-PROTOCOL",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/lora-509-director-protocol.jsonl",
+  "datasetJsonlSha256": "20ef30cb4709f73d8371965dfea50329bb3ec06dea9886780ddf710d76add31f",
+  "rowCount": 1880,
+  "holdoutRelPath": "datasets/holdout/lora-509-director-protocol_holdout.jsonl",
+  "holdoutJsonlSha256": "4358071e4452816623c9790519155d473407b9b25be5a870de8e597b08ba6d87",
+  "holdoutRowCount": 30
+}

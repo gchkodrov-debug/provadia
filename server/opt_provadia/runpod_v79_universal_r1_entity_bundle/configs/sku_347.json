@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_347",
+  "skuId": "BUNDLE-CROWN-334-335",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_347.jsonl",
+  "datasetJsonlSha256": "8a6dbed397f5218a8728fd3bd4d1b3f633b580fb19d75ea808399c3fd77e9ac5",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_347_holdout.jsonl",
+  "holdoutJsonlSha256": "52ca3a2d6b0d429122bdbc88597d7d8133264febdfd279982aaa337aa9e27233",
+  "holdoutRowCount": 30
+}

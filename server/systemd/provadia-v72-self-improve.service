@@ -1,0 +1,27 @@
+[Unit]
+Description=PROVADIA v72.0.0 — Section 15 24/7 CPU Self-Improvement Cycle (Isolated v72_organism Track, $0.00/mo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/provadia-forge
+Environment="NODE_ENV=production"
+Environment="PATH=/root/.gemini/antigravity-cli/plugin_cli_shims:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Nice=19
+CPUSchedulingPolicy=idle
+CPUWeight=10
+CPUQuota=100%
+IOSchedulingClass=idle
+IOSchedulingPriority=7
+MemoryHigh=1024M
+MemoryMax=1536M
+ReadOnlyPaths=-/opt/provadia -/opt/provadia-computer -/opt/provadia-gatehouse -/srv/provadia -/var/www/provadiacoin
+ReadWritePaths=/opt/provadia/runtime_state/self_improve
+Environment="PROVADIA_SELF_IMPROVE_STATE_DIR=/opt/provadia/runtime_state/self_improve"
+ExecStart=/usr/bin/node /root/provadia-forge/v72_organism/daemons/self_improvement_daemon.mjs --once --episodes-per-lane 2
+TimeoutStartSec=300
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=provadia-v72-self-improve

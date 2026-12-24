@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_district13_contracts",
+  "skuId": "ENTITY_DISTRICT13_CONTRACTS",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_district13_contracts.jsonl",
+  "datasetJsonlSha256": "2bcc55ce319b5c23818a90c37c159e885977d3673c1ae2a45d3c717b4ef5473e",
+  "rowCount": 290,
+  "holdoutRelPath": "datasets/holdout/entity_district13_contracts_holdout.jsonl",
+  "holdoutJsonlSha256": "29dd61b12f0e6d101559a904e3abc2a5a696771561edd88f4fa4f6fdc6da7cd2",
+  "holdoutRowCount": 30
+}

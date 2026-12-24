@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_103",
+  "skuId": "SUITE-W3-20IN1",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_103.jsonl",
+  "datasetJsonlSha256": "4d087438742518f6517313cdc9097ea7fb4f613986651e4f8f795803e748cb72",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_103_holdout.jsonl",
+  "holdoutJsonlSha256": "156cf2a96dc4729c798c9a02b949e115cae6406804fca577a87c22241cefe20d",
+  "holdoutRowCount": 30
+}

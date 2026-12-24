@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_subsea_aquarium",
+  "skuId": "ENTITY_SUBSEA_AQUARIUM",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_subsea_aquarium.jsonl",
+  "datasetJsonlSha256": "a6431907d14d6f31f06dba6480032a1b1d87fb65609f3440d2c4389771ecb5cb",
+  "rowCount": 290,
+  "holdoutRelPath": "datasets/holdout/entity_subsea_aquarium_holdout.jsonl",
+  "holdoutJsonlSha256": "8ef9abedcb2dd1b4fb3730a6ac69d28ecf73ee0d667ee0c87280d96ddee79ad1",
+  "holdoutRowCount": 30
+}

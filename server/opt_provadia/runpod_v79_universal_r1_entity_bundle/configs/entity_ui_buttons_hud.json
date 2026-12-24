@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_ui_buttons_hud",
+  "skuId": "ENTITY_UI_BUTTONS_HUD",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_ui_buttons_hud.jsonl",
+  "datasetJsonlSha256": "6fd78a38dd05c52b90a25bb73b5d084c13a52a45abb5f4b1e305dd258101843b",
+  "rowCount": 290,
+  "holdoutRelPath": "datasets/holdout/entity_ui_buttons_hud_holdout.jsonl",
+  "holdoutJsonlSha256": "fa6a571af0bef624cd5a0abbb68fba971694eec233e81fdc07f8f935e57a77fa",
+  "holdoutRowCount": 30
+}

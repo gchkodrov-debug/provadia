@@ -67,7 +67,7 @@ export function mountV79ReliquaryRpgHud(rpgApi) {
       <div style="color:#f5c85b;font-weight:700;margin-bottom:2px;">${snap.activeQuest.questId} · Floor ${snap.activeStep.floorId} (${snap.activeStep.targetY >= 0 ? '+' : ''}${snap.activeStep.targetY}m)</div>
       <div style="color:#ffffff;margin-bottom:3px;">${snap.activeQuest.title}</div>
       <div style="color:#cbd5e1;font-size:10.5px;">Step ${snap.activeStep.stepId}/4: ${snap.activeStep.instruction}</div>
-      <div style="color:#7ef29d;font-size:10px;margin-top:3px;">Solver: ${snap.activeQuest.requiredSoftwareSku} &rarr; ${snap.activeQuest.rewardGlbTrophy}</div>
+      <div style="color:#7ef29d;font-size:10px;margin-top:3px;">Solver: ${snap.activeQuest.requiredSoftwareSku} &rarr; ${snap.activeQuest.rewardGlbTrophyUrl ? `<a href="${snap.activeQuest.rewardGlbTrophyUrl}" target="_blank" rel="noopener" type="model/gltf-binary" style="color:#f5c85b;">${snap.activeQuest.rewardGlbTrophy}</a>` : snap.activeQuest.rewardGlbTrophy}</div>
     `;
   }
 

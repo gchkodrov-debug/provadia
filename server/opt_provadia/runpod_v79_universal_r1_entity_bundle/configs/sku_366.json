@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_366",
+  "skuId": "BUNDLE-SUITE-LEGAL-TAX-500",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_366.jsonl",
+  "datasetJsonlSha256": "36c1530daec4affa3902f6cdfacbf69dae3e23c1b1979f63e7d8d47994e4d9be",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_366_holdout.jsonl",
+  "holdoutJsonlSha256": "2eb7030e5c9937e80a670d352f0b23f564deff21aa1739d06b2ad8f624d9dc53",
+  "holdoutRowCount": 30
+}

@@ -1,0 +1,24 @@
+{
+  "adapterId": "sku_410",
+  "skuId": "OJK-INST-566",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/sku_410.jsonl",
+  "datasetJsonlSha256": "0e43cd5eb471b5517300c4cae39a1358591f264e03ac7699ace2ffa705678687",
+  "rowCount": 124,
+  "holdoutRelPath": "datasets/holdout/sku_410_holdout.jsonl",
+  "holdoutJsonlSha256": "c364d735ea7e72d1a3db813086787ba06d72332e26936bc80019d4efb0ee6938",
+  "holdoutRowCount": 30
+}

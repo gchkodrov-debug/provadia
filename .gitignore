@@ -42,3 +42,28 @@ v72_organism/data/*.db-shm
 *.tmp
 *.bak
 **/local_cache_*
+
+# v79.1 server layer tracked in-repo (/opt/provadia/{v79,v78,runpod...} symlink here); keep runtime/binary state out
+server/opt_provadia/**/node_modules/
+server/opt_provadia/**/__pycache__/
+server/opt_provadia/**/*.tar.gz
+server/opt_provadia/**/*.tar.zst
+server/opt_provadia/**/*.pyc
+server/opt_provadia/runpod_v79_universal_r1_entity_bundle/datasets/**/*.jsonl
+# v80 split: keep datasets/SPLIT_MANIFEST.json tracked; per-run assert reports + generator staging stay local
+server/opt_provadia/runpod_v79_universal_r1_entity_bundle/reports/
+server/opt_provadia/runpod_v79_universal_r1_entity_bundle/datasets/.staging_v80_*/
+server/opt_provadia/v79/proof_screenshots/
+server/opt_provadia/**/*.gguf
+server/opt_provadia/**/*.safetensors
+server/opt_provadia/**/*.mp4
+
+# local voice stack build trees & models (v80)
+models/whisper_cpp_src/
+models/whisper*/
+models/kokoro*/
+models/*.bin
+models/*.onnx
+models/voice_kokoro/node_modules/
+models/voice_kokoro/hf/
+models/whisper_models/

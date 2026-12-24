@@ -1,0 +1,555 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* NEXUS — Theme                                                       */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Void */
+  --color-void-abyss: #04040c;
+  --color-void-deep: #070813;
+  --color-void-base: #0a0b1a;
+  --color-void-raised: #0f1124;
+  --color-void-elevated: #16182f;
+
+  /* Holographic blue — the primary expressive channel */
+  --color-holo-core: #fdf6ef;
+  --color-holo-bright: #bfdcff;
+  --color-holo: #5aa9ff;
+  --color-holo-mid: #2f7fe0;
+  --color-holo-deep: #1a4c9c;
+  --color-holo-shadow: #0d2347;
+
+  /* Umbra — violet shadow channel. Depth, never text. */
+  --color-umbra-deep: #140c33;
+  --color-umbra: #21174d;
+  --color-umbra-soft: #31256b;
+
+  /* Cyan — tracking + live data */
+  --color-flux-bright: #b8f4ff;
+  --color-flux: #4fd6e8;
+  --color-flux-deep: #1a8496;
+
+  /* Warning ONLY */
+  --color-alert-bright: #ffc48a;
+  --color-alert: #ff8b3d;
+  --color-alert-deep: #b8501a;
+
+  /* Gold — the card at the centre of the ring. Attention, not alarm.
+     Kept 18° of hue away from alert so bloom cannot blur the two together. */
+  --color-gold-bright: #fff0c4;
+  --color-gold: #ffd166;
+  --color-gold-deep: #c9982e;
+
+  /* Chrome */
+  --color-chrome-white: #f4f8ff;
+  --color-chrome-1: #c3cede;
+  --color-chrome-2: #8b98ad;
+  --color-chrome-3: #5b687d;
+  --color-chrome-4: #39434f;
+  --color-chrome-5: #222a35;
+
+  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, 'SF Mono', monospace;
+
+  --text-nano: 0.5625rem;
+  --text-micro: 0.625rem;
+  --text-tiny: 0.6875rem;
+
+  --animate-scan: scan 7s linear infinite;
+  --animate-breathe: breathe 4.5s ease-in-out infinite;
+  --animate-blink: blink 2.4s steps(1) infinite;
+  --animate-drift: drift 22s linear infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.34; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+@keyframes drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 -800px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-void-abyss);
+  color: var(--color-chrome-1);
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'tnum', 'cv01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+body {
+  /* The room is dark. Never pure black — there is always air in the void.
+     Three layers, because a single gradient reads as a backdrop and three read
+     as atmosphere: a violet pool overhead, a blue bounce off the floor, and a
+     faint warm core where the light source would be. */
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -10%, var(--color-umbra-deep) 0%, transparent 62%),
+    radial-gradient(ellipse 120% 80% at 50% 120%, #0b1730 0%, transparent 60%),
+    radial-gradient(circle 40% at 50% 46%, color-mix(in srgb, var(--color-holo-deep) 16%, transparent) 0%, transparent 70%),
+    var(--color-void-abyss);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-holo) 32%, transparent);
+  color: var(--color-chrome-white);
+}
+
+canvas {
+  display: block;
+  outline: none;
+  touch-action: none;
+}
+
+/* Scrollbars — industrial, minimal */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-chrome-5);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-chrome-4);
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+
+@utility hud-panel {
+  /* Glass has to sit clearly forward of the void behind it, which means the
+     panel is lighter AND more saturated than the room, not just lighter.
+     The violet in the lower stop is what stops it reading as grey plastic. */
+  position: relative;
+  background: linear-gradient(
+    148deg,
+    color-mix(in srgb, var(--color-void-elevated) 86%, transparent),
+    color-mix(in srgb, var(--color-umbra-deep) 30%, transparent) 48%,
+    color-mix(in srgb, var(--color-void-deep) 74%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--color-holo) 17%, transparent);
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  box-shadow:
+    /* Warm top edge — a single specular line where the key light grazes. */
+    0 1px 0 0 color-mix(in srgb, var(--color-holo-core) 11%, transparent) inset,
+    0 0 0 0.5px color-mix(in srgb, var(--color-holo-core) 6%, transparent) inset,
+    /* Violet interior falloff. */
+    0 -20px 40px -30px var(--color-umbra) inset,
+    0 20px 54px -22px rgb(0 0 0 / 0.9),
+    0 0 70px -32px color-mix(in srgb, var(--color-holo) 62%, transparent);
+}
+
+@utility label-micro {
+  font-family: var(--font-mono);
+  font-size: var(--text-nano);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-chrome-3);
+  line-height: 1;
+}
+
+@utility value-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Fine engineered rule used to separate HUD groups */
+@utility hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-holo) 26%, transparent) 18%,
+    color-mix(in srgb, var(--color-holo) 26%, transparent) 82%,
+    transparent
+  );
+}
+
+/* A value that should read as emitted rather than printed. Used for live
+   figures the eye should track — never for labels. */
+@utility text-emit {
+  color: var(--color-holo-core);
+  text-shadow:
+    0 0 1px color-mix(in srgb, var(--color-holo-bright) 90%, transparent),
+    0 0 12px color-mix(in srgb, var(--color-holo) 55%, transparent),
+    0 0 30px color-mix(in srgb, var(--color-holo) 26%, transparent);
+}
+
+@utility text-glow {
+  text-shadow: 0 0 14px color-mix(in srgb, currentColor 55%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Assistant mode effects (components/assistant/AssistantFX.tsx)       */
+/*                                                                     */
+/* Every loop below animates transform or opacity only, so it runs on  */
+/* the compositor. `.fx-loop` marks them; the Saver profile stops them. */
+/* ------------------------------------------------------------------ */
+
+[data-calm] .fx-loop,
+[data-calm] .fx-rule::after,
+[data-calm] .fx-caret {
+  animation: none !important;
+}
+
+@keyframes fx-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fx-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* ---- Backdrop ---- */
+
+.fx-aurora {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(ellipse 36% 28% at 30% 42%, color-mix(in srgb, var(--color-holo-mid) 17%, transparent), transparent 70%),
+    radial-gradient(ellipse 32% 26% at 72% 60%, rgba(99, 70, 200, 0.14), transparent 70%),
+    radial-gradient(ellipse 24% 20% at 56% 30%, color-mix(in srgb, var(--color-holo) 10%, transparent), transparent 70%);
+  animation: fx-aurora 120s linear infinite;
+  will-change: transform;
+}
+
+@keyframes fx-aurora {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.12); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.fx-stars {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.fx-stars-far {
+  width: 1px;
+  height: 1px;
+  animation: fx-stars 260s linear infinite;
+}
+
+.fx-stars-near {
+  animation: fx-stars 150s linear infinite;
+}
+
+/* One tile height (TILE_H in AssistantFX.tsx): the shadows repeat there. */
+@keyframes fx-stars {
+  to { transform: translateY(-1400px); }
+}
+
+/* A grid floor receding to a horizon, its lines flowing toward the viewer. */
+.fx-floor {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: 0;
+  height: 42%;
+  overflow: hidden;
+  perspective: 360px;
+  perspective-origin: 50% 0%;
+  mask-image: linear-gradient(to top, rgb(0 0 0 / 0.85), transparent 88%);
+  -webkit-mask-image: linear-gradient(to top, rgb(0 0 0 / 0.85), transparent 88%);
+}
+
+.fx-floor-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -64px;
+  height: 320%;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-holo) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-holo) 20%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform-origin: 50% 100%;
+  transform: rotateX(72deg);
+  animation: fx-floor 5s linear infinite;
+  will-change: transform;
+}
+
+/* One grid cell along the tilted plane, so the loop is seamless. */
+@keyframes fx-floor {
+  from { transform: rotateX(72deg) translateY(0); }
+  to { transform: rotateX(72deg) translateY(64px); }
+}
+
+.fx-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 140px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--color-holo) 5%, transparent) 82%,
+    color-mix(in srgb, var(--color-holo-bright) 22%, transparent) 99%,
+    transparent
+  );
+  animation: fx-scan 12s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes fx-scan {
+  0% { transform: translateY(-150px); opacity: 0; }
+  10% { opacity: 1; }
+  75% { opacity: 0.7; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.fx-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgb(2 2 8 / 0.75));
+}
+
+/* ---- Header rule with a travelling glint ---- */
+
+.fx-rule {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: -12px;
+  height: 1px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-holo) 26%, transparent) 15%,
+    color-mix(in srgb, var(--color-holo) 26%, transparent) 85%,
+    transparent
+  );
+}
+
+.fx-rule::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 16%;
+  background: linear-gradient(90deg, transparent, var(--color-holo-bright), transparent);
+  animation: fx-glint 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes fx-glint {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  60% { transform: translateX(625%); opacity: 1; }
+  61%, 100% { transform: translateX(625%); opacity: 0; }
+}
+
+/* ---- Reactor ---- */
+
+.fx-reactor {
+  --fx-tone: var(--color-holo);
+  --fx-tone-glow: color-mix(in srgb, var(--fx-tone) 45%, transparent);
+}
+.fx-reactor[data-state='listening'] { --fx-tone: #7fe8ff; }
+.fx-reactor[data-state='thinking'] { --fx-tone: var(--color-gold); }
+.fx-reactor[data-state='speaking'] { --fx-tone: var(--color-holo-bright); }
+
+/* Rings arrive once, scaling out from the core. */
+.fx-boot {
+  animation: fx-boot 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fx-boot {
+  from { transform: scale(0.55) rotate(-40deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Radii live in each ring's SVG viewBox, so every layer spans the reactor.
+   No filters here: a filtered layer that rotates is re-filtered every frame. */
+.fx-ring {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.fx-ring-ticks { animation: fx-spin 90s linear infinite; }
+.fx-ring-segments { animation: fx-spin 40s linear infinite reverse; }
+.fx-ring-arcs { animation: fx-spin 14s linear infinite; }
+.fx-ring-orbit { animation: fx-spin 10s linear infinite; }
+
+.fx-reactor[data-state='listening'] .fx-ring-arcs { animation-duration: 5s; }
+.fx-reactor[data-state='thinking'] .fx-ring-arcs { animation-duration: 1.4s; }
+.fx-reactor[data-state='thinking'] .fx-ring-segments { animation-duration: 7s; }
+.fx-reactor[data-state='thinking'] .fx-ring-orbit { animation-duration: 2.4s; }
+.fx-reactor[data-state='speaking'] .fx-ring-arcs { animation-duration: 8s; }
+
+.fx-sweep {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 290deg, color-mix(in srgb, var(--fx-tone) 45%, transparent) 358deg, transparent 360deg);
+  mask-image: radial-gradient(circle, transparent 50%, black 51%, black 69%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, transparent 50%, black 51%, black 69%, transparent 70%);
+  opacity: 0;
+  transition: opacity 600ms;
+  animation: fx-spin 2.6s linear infinite paused;
+  will-change: transform;
+}
+
+.fx-reactor[data-state='listening'] .fx-sweep,
+.fx-reactor[data-state='thinking'] .fx-sweep {
+  opacity: 0.9;
+  animation-play-state: running;
+}
+
+.fx-voice-ring {
+  position: absolute;
+  inset: 17%;
+  border-radius: 50%;
+  border: 1px solid var(--fx-tone);
+  box-shadow: 0 0 18px var(--fx-tone-glow), inset 0 0 18px var(--fx-tone-glow);
+  transform: scale(calc(0.9 + var(--lvl, 0) * 0.32));
+  opacity: calc(0.22 + var(--lvl, 0) * 0.78);
+  transition: transform 90ms linear, opacity 90ms linear;
+}
+
+.fx-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fx-tone);
+  opacity: 0.35;
+}
+
+.fx-led-on {
+  box-shadow: 0 0 8px var(--fx-tone);
+  animation: fx-pulse 1.1s ease-in-out infinite;
+}
+
+/* ---- Cards ---- */
+
+.fx-card {
+  position: relative;
+  overflow: hidden;
+  animation: fx-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 200ms);
+}
+
+@keyframes fx-rise {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* HUD corner brackets: top-left and bottom-right. */
+.fx-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --c: color-mix(in srgb, var(--color-holo) 70%, transparent);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 14px no-repeat;
+  border-radius: inherit;
+  opacity: 0.7;
+  transition: opacity 300ms;
+}
+
+/* A sheen that crosses the card on hover. */
+.fx-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--color-holo-bright) 9%, transparent) 50%, transparent 65%);
+  transform: translateX(-110%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fx-card:hover::before { opacity: 1; }
+.fx-card:hover::after { transform: translateX(110%); }
+
+/* ---- Conversation ---- */
+
+.fx-reply {
+  position: relative;
+}
+
+.fx-reply::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--color-holo-bright), transparent);
+  box-shadow: 0 0 8px var(--color-holo);
+}
+
+.fx-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--color-holo-bright);
+  box-shadow: 0 0 8px var(--color-holo);
+  animation: blink 0.9s steps(1) infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Accessibility                                                       */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.focus-ring:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--color-holo) 70%, transparent);
+  outline-offset: 3px;
+}

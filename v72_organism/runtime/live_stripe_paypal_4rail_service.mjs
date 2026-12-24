@@ -625,23 +625,56 @@ function verifyCaptainAuth(req, url) {
 // Build & PQC-Sign v79.0.0 Five Doors OTA Manifest (/api/ota/latest-manifest)
 // Preserves exact v59 binary build metadata (binaryBuildVersion: "59.0.0", ci79BinarySha256Verified: false)
 // alongside otaManifestVersion: "79.0.0" — never relabeling v59 binaries as compiled 79.0.0 binaries.
+// v80 honesty: downloadPath uses the real v59 installer filename (no 79.0.0-named aliases for v59 binaries);
+// iPadOS + iPhone share ONE universal .ipa (identical v59 SHA-256), declared explicitly.
+// v80 determinism: publishedAtUtc + signature are only regenerated when the signed content actually changes
+// (contentSha256 over the manifest minus publishedAtUtc); otherwise the on-disk manifest is reused byte-for-byte
+// so service restarts never dirty git.
+const FIVE_DOORS_V79_REPO_PATH = '/root/provadia-forge/downloads/five_doors_manifest_v79.json';
+const FIVE_DOORS_V79_WEB_PATH = '/var/www/provadiacoin/downloads/five_doors_manifest_v79.json';
+const UNIVERSAL_IPA_V59_FILE = 'PROVADIA-59.0.0-iOS-iPadOS-Universal.ipa';
+// Legacy 79.0.0-named URLs (published before v80) -> honest v59 filenames (301 redirect, never served as 79.0.0).
+const LEGACY_V79_ALIAS_TO_V59_FILE = Object.freeze({
+  'PROVADIA-Setup-79.0.0-x64.exe': 'PROVADIA-Setup-59.0.0-x64.exe',
+  'PROVADIA-79.0.0-macOS-universal.dmg': 'PROVADIA-59.0.0-macOS-universal.dmg',
+  'PROVADIA-79.0.0-iPadOS.ipa': UNIVERSAL_IPA_V59_FILE,
+  'PROVADIA-79.0.0-iPhone-iOS.ipa': UNIVERSAL_IPA_V59_FILE,
+  'PROVADIA-79.0.0-Android-Universal.apk': 'PROVADIA-59.0.0-Android-Universal.apk',
+  'PROVADIA-59.0.0-iPadOS.ipa': UNIVERSAL_IPA_V59_FILE,
+  'PROVADIA-59.0.0-iPhone-iOS.ipa': UNIVERSAL_IPA_V59_FILE,
+});
+
+function canonicalJson(value) {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
+  if (value && typeof value === 'object') return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`).join(',')}}`;
+  return JSON.stringify(value);
+}
+
 function buildSignedV79FiveDoorsManifest() {
   const v59Fp = '/root/provadia-forge/downloads/five_doors_manifest_v59.json';
   const v59 = fs.existsSync(v59Fp) ? JSON.parse(fs.readFileSync(v59Fp, 'utf8')) : { doors: [] };
-  const mapDoor = (id, v59File, otaDownloadAliasFile, platform, runtimeAdapter = false) => {
-    const base = (v59.doors || []).find((d) => d.id === id) || {};
+  const v59Door = (id) => (v59.doors || []).find((d) => d.id === id) || {};
+  const ipadSha = v59Door('ipad').sha256 || null;
+  const iosSha = v59Door('ios').sha256 || null;
+  const ipaIsShared = Boolean(ipadSha && ipadSha === iosSha);
+  const mapDoor = (id, v59File, platform, runtimeAdapter = false) => {
+    const base = v59Door(id);
+    const isIpa = id === 'ipad' || id === 'ios';
+    const installerFile = isIpa && ipaIsShared ? UNIVERSAL_IPA_V59_FILE : v59File;
     return {
       id,
       platform,
-      installerFile: v59File,
+      installerFile,
       binaryBuildVersion: '59.0.0',
       otaManifestVersion: '79.0.0',
       ci79BinarySha256Verified: false,
       releaseTag: 'v79.0.0-LIVE',
-      downloadPath: `/downloads/five-doors/${otaDownloadAliasFile}`,
+      binaryReleaseTag: 'v59.0.0-LIVE',
+      downloadPath: `/downloads/five-doors/${installerFile}`,
       driveFallbackUrl: base.downloadUrl || base.url || null,
-      bytes: base.bytes || 480000000,
+      bytes: base.bytes || null,
       baseV59Sha256: base.sha256 || null,
+      ...(isIpa && ipaIsShared ? { sharedUniversalIpa: { shared: true, sharedByDoorIds: ['ipad', 'ios'], sameBaseV59Sha256: true } } : {}),
       otaDeltaSyncEndpoint: 'https://api.provadiacoin.com/api/ota/latest-manifest',
       otaWorldEntryUrl: 'https://provadiacoin.com/v77-hypercity/',
       runtimeStoreComplianceAdapter: runtimeAdapter
@@ -650,7 +683,8 @@ function buildSignedV79FiveDoorsManifest() {
     };
   };
 
-  const payloadObj = {
+  const ipaLabel = ipaIsShared ? ' — one shared iOS/iPadOS universal .ipa' : '';
+  const content = {
     schemaVersion: '79.0.0-five-doors-pqc-ota',
     otaManifestVersion: '79.0.0',
     binaryBuildVersion: '59.0.0',
@@ -659,32 +693,59 @@ function buildSignedV79FiveDoorsManifest() {
     releaseVersion: '79.0.0',
     releaseTag: 'v79.0.0-LIVE',
     status: 'FIVE_DOORS_V79_OTA_MANIFEST_ACTIVE_BASE_V59_BINARIES',
-    publishedAtUtc: new Date().toISOString(),
+    honestyNote: 'Installers are the v59.0.0 binaries under their real v59 filenames; the v79 layer is the signed OTA manifest + live web world. iPadOS and iPhone share one universal .ipa.',
+    universalIpaShared: ipaIsShared,
     autoUpdateFromVersions: ['55.0.0', '58.0.0', '59.0.0', '72.0.0', '77.0.0', '78.0.0'],
     credit: 'A PROVADIA Production.',
     doors: [
-      mapDoor('windows', 'PROVADIA-Setup-59.0.0-x64.exe', 'PROVADIA-Setup-79.0.0-x64.exe', 'Microsoft Windows Desktop (.exe)', false),
-      mapDoor('macos', 'PROVADIA-59.0.0-macOS-universal.dmg', 'PROVADIA-79.0.0-macOS-universal.dmg', 'Apple macOS Universal (.dmg)', false),
-      mapDoor('ipad', 'PROVADIA-59.0.0-iPadOS.ipa', 'PROVADIA-79.0.0-iPadOS.ipa', 'Apple iPadOS Tablet (.ipa)', true),
-      mapDoor('ios', 'PROVADIA-59.0.0-iPhone-iOS.ipa', 'PROVADIA-79.0.0-iPhone-iOS.ipa', 'Apple iPhone iOS (.ipa)', true),
-      mapDoor('android', 'PROVADIA-59.0.0-Android-Universal.apk', 'PROVADIA-79.0.0-Android-Universal.apk', 'Samsung & Android Universal (.apk)', false),
+      mapDoor('windows', 'PROVADIA-Setup-59.0.0-x64.exe', 'Microsoft Windows Desktop (.exe)', false),
+      mapDoor('macos', 'PROVADIA-59.0.0-macOS-universal.dmg', 'Apple macOS Universal (.dmg)', false),
+      mapDoor('ipad', 'PROVADIA-59.0.0-iPadOS.ipa', `Apple iPadOS Tablet (.ipa)${ipaLabel}`, true),
+      mapDoor('ios', 'PROVADIA-59.0.0-iPhone-iOS.ipa', `Apple iPhone iOS (.ipa)${ipaLabel}`, true),
+      mapDoor('android', 'PROVADIA-59.0.0-Android-Universal.apk', 'Samsung & Android Universal (.apk)', false),
     ],
   };
+  const contentSha256 = crypto.createHash('sha256').update(canonicalJson(content)).digest('hex');
+
+  // Reuse the previously published manifest verbatim when the signed content is unchanged and its signature
+  // still verifies under this kernel's current public keys.
+  try {
+    if (fs.existsSync(FIVE_DOORS_V79_REPO_PATH)) {
+      const prev = JSON.parse(fs.readFileSync(FIVE_DOORS_V79_REPO_PATH, 'utf8'));
+      if (prev && prev.contentSha256 === contentSha256 && prev.publishedAtUtc && prev.pqcHybridSignature) {
+        const { pqcHybridSignature: prevSig, ...prevPayload } = prev;
+        const probe = shieldKernel.signHybridArtifact(Buffer.from('five-doors-key-probe'), { includeSlhDsa: true });
+        const sameKeys = prevSig.publicKeys
+          && prevSig.publicKeys.ed25519SpkiDerHex === probe.publicKeys.ed25519SpkiDerHex
+          && prevSig.publicKeys.mlDsa65PubHex === probe.publicKeys.mlDsa65PubHex
+          && prevSig.publicKeys.slhDsa128fPubHex === probe.publicKeys.slhDsa128fPubHex;
+        if (sameKeys && shieldKernel.verifyHybridArtifact(Buffer.from(JSON.stringify(prevPayload)), prevSig)) return prev;
+      }
+    }
+  } catch { /* fall through to a fresh signature */ }
+
+  const { doors, ...head } = content;
+  const payloadObj = { ...head, publishedAtUtc: new Date().toISOString(), contentSha256, doors };
   const payloadBytes = Buffer.from(JSON.stringify(payloadObj));
   const hybridSignature = shieldKernel.signHybridArtifact(payloadBytes, { includeSlhDsa: true });
   return { ...payloadObj, pqcHybridSignature: hybridSignature };
+}
+
+function writeIfChanged(fp, text) {
+  try {
+    if (fs.existsSync(fp) && fs.readFileSync(fp, 'utf8') === text) return false;
+    fs.writeFileSync(fp, text);
+    return true;
+  } catch { return false; }
 }
 
 let cachedV79OtaManifest = null;
 function getV79OtaManifest() {
   if (!cachedV79OtaManifest) {
     cachedV79OtaManifest = buildSignedV79FiveDoorsManifest();
-    try {
-      fs.writeFileSync('/root/provadia-forge/downloads/five_doors_manifest_v79.json', JSON.stringify(cachedV79OtaManifest, null, 2));
-      if (fs.existsSync('/var/www/provadiacoin/downloads')) {
-        fs.writeFileSync('/var/www/provadiacoin/downloads/five_doors_manifest_v79.json', JSON.stringify(cachedV79OtaManifest, null, 2));
-      }
-    } catch {}
+    const text = JSON.stringify(cachedV79OtaManifest, null, 2);
+    writeIfChanged(FIVE_DOORS_V79_REPO_PATH, text);
+    if (fs.existsSync('/var/www/provadiacoin/downloads')) writeIfChanged(FIVE_DOORS_V79_WEB_PATH, text);
   }
   return cachedV79OtaManifest;
 }
@@ -1165,6 +1226,13 @@ const server = http.createServer(async (req, res) => {
     if ((req.method === 'GET' || req.method === 'HEAD') && p.startsWith('/downloads/five-doors/')) {
       const file = decodeURIComponent(p.slice('/downloads/five-doors/'.length));
       const m = getV79OtaManifest();
+      const honestFile = LEGACY_V79_ALIAS_TO_V59_FILE[file];
+      if (honestFile) {
+        applySecurityAndCorsHeaders(req, res);
+        res.writeHead(301, { Location: `/downloads/five-doors/${encodeURIComponent(honestFile)}${url.search || ''}`, 'Cache-Control': 'no-store' });
+        res.end();
+        return;
+      }
       const door = (m.doors || []).find((d) => d.installerFile === file || d.downloadPath === `/downloads/five-doors/${file}`);
       if (!door) return sendJson(req, res, 404, { ok: false, errorCode: 'DOOR_INSTALLER_NOT_FOUND', file });
       if (url.searchParams.get('meta') === '1' || req.method === 'HEAD') {
