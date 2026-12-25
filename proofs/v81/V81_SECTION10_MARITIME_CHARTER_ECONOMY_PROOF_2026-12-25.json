@@ -1,0 +1,430 @@
+{
+  "schema": "provadia.v81.section10_maritime_charter_and_tourism_economy_proof.v1",
+  "section": "10 (v81.3.0)",
+  "startedAtUtc": "2026-12-25T08:49:43.745Z",
+  "spendUsd": 0,
+  "externalPaidApisCalled": 0,
+  "tests": {
+    "freeEverydayMobilityPreserved": {
+      "pass": true,
+      "paywallsAdded": 0,
+      "modesVerifiedZeroUsd": [
+        {
+          "mode": "PERSONAL_BICYCLE",
+          "priceUsd": 0,
+          "glbAsset": null
+        },
+        {
+          "mode": "PERSONAL_MOTORBIKE",
+          "priceUsd": 0,
+          "glbAsset": null
+        },
+        {
+          "mode": "STARTER_CAR",
+          "priceUsd": 0,
+          "glbAsset": null
+        },
+        {
+          "mode": "PUBLIC_INTERCITY_TRAIN",
+          "priceUsd": 0,
+          "glbAsset": null
+        },
+        {
+          "mode": "BASIC_HARBOR_PASSENGER_FERRY",
+          "priceUsd": 0,
+          "glbAsset": "/assets/vessels_glb/provadia_harbor_passenger_ferry_v81.glb"
+        }
+      ]
+    },
+    "unlicensedCharterGate403": {
+      "pass": true,
+      "consoleUnlockedBeforeLicense": false,
+      "unlicensedPublishHttpStatus": 403,
+      "unlicensedPublishErrorCode": "MARINA_CHARTER_LICENSE_REQUIRED",
+      "unlicensedHullHttpStatus": 403,
+      "unlicensedHullErrorCode": "MARINA_CHARTER_LICENSE_REQUIRED"
+    },
+    "track2FiatForbidden403Matrix": {
+      "pass": true,
+      "totalFiatPermutationsRejected": 24,
+      "samples": [
+        {
+          "kind": "LICENSE",
+          "vesselClass": "PRIVATE_SUPERYACHT",
+          "tier": "1MO",
+          "rail": "stripe",
+          "httpStatus": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN"
+        },
+        {
+          "kind": "LICENSE",
+          "vesselClass": "PRIVATE_SUPERYACHT",
+          "tier": "1MO",
+          "rail": "paypal",
+          "httpStatus": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN"
+        },
+        {
+          "kind": "LICENSE",
+          "vesselClass": "PRIVATE_SUPERYACHT",
+          "tier": "6MO",
+          "rail": "stripe",
+          "httpStatus": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN"
+        },
+        {
+          "kind": "LICENSE",
+          "vesselClass": "PRIVATE_SUPERYACHT",
+          "tier": "6MO",
+          "rail": "paypal",
+          "httpStatus": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN"
+        },
+        {
+          "kind": "LICENSE",
+          "vesselClass": "PRIVATE_SUPERYACHT",
+          "tier": "1YR",
+          "rail": "stripe",
+          "httpStatus": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN"
+        },
+        {
+          "kind": "LICENSE",
+          "vesselClass": "PRIVATE_SUPERYACHT",
+          "tier": "1YR",
+          "rail": "paypal",
+          "httpStatus": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN"
+        },
+        {
+          "kind": "WA26_DEED",
+          "vesselClass": "PRIVATE_SUPERYACHT",
+          "rail": "stripe",
+          "httpStatus": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN"
+        },
+        {
+          "kind": "WA26_DEED",
+          "vesselClass": "PRIVATE_SUPERYACHT",
+          "rail": "paypal",
+          "httpStatus": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN"
+        }
+      ]
+    },
+    "track2LicensesDeedsAndSoftware336Hull": {
+      "pass": true,
+      "superyacht1YrLicense": {
+        "id": "LIC-V81-52DFEB7C-56B",
+        "rail": "solana_prv",
+        "priceCents": 24900
+      },
+      "cruiseLiner6MoLicense": {
+        "id": "LIC-V81-3865FB87-9EB",
+        "rail": "chain_777111",
+        "priceCents": 29900
+      },
+      "submarineWa26Deed": {
+        "id": "DEED-WA26-V81-6C3AC7B3-8AE",
+        "rail": "chain_777111",
+        "priceCents": 129900,
+        "contract": "C18"
+      },
+      "custom336GlbHull": {
+        "vesselId": "VESSEL-V81-83DBC18B-B",
+        "cabinParcelId": "VESSEL-CABIN-VESSEL-V81-83DBC18B-B",
+        "sha256": "659e4c81a63a67797b3a185b28ecf999f9eec246e51c05275dae00af493277a4",
+        "triangles": 328,
+        "metacentricHeightGmM": 1.64,
+        "feaSafetyFactor": 2.5,
+        "unstableHullRejected422": true
+      },
+      "consoleUnlocked": true
+    },
+    "charterPublishingCabinStagingAnd8020Escrow": {
+      "pass": true,
+      "moderationBlockedProhibitedCharter422": {
+        "httpStatus": 422,
+        "errorCode": "ERR_CHARTER_BLOCKED_BY_MODERATION",
+        "rejectRules": [
+          {
+            "ruleId": "DRUGS.CONTROLLED_SUBSTANCES",
+            "category": "DRUGS_CANNABIS_CONTROLLED",
+            "layer": "L1_TEXT",
+            "matched": "cocaine"
+          },
+          {
+            "ruleId": "WEAPONS.ILLEGAL_WEAPONS_EXPLOSIVES",
+            "category": "WEAPONS_EXPLOSIVES",
+            "layer": "L1_TEXT",
+            "matched": "ghost gun"
+          },
+          {
+            "ruleId": "PHISHING.SECRET_HARVESTING",
+            "category": "PHISHING_CRYPTO_DRAINER",
+            "layer": "L1_TEXT",
+            "matched": "seed phrase"
+          }
+        ]
+      },
+      "milfordSound14dCruise": {
+        "charterId": "CHR-V81-47CA6FF3-7",
+        "durationDays": 14,
+        "splitRatio": "80/20",
+        "cabinParcelId": "VESSEL-CABIN-VESSEL-V81-83DBC18B-B",
+        "cabinStagePartsCount": 4,
+        "cabinStageMode": "DUAL_AI_AND_TRANSFORM_CONTROLS",
+        "billboardAdId": "HOLO-CHR-4BF3A094-B"
+      },
+      "atlantis11000mEduSubmarine": {
+        "charterId": "CHR-V81-560E6A8E-4",
+        "maxDepthM": 11000,
+        "eduDomain": "marine.otago.ac.nz",
+        "splitRatio": "85/15"
+      },
+      "standard8020Booking": {
+        "ok": true,
+        "track": 1,
+        "rail": "stripe",
+        "isFiat": true,
+        "eduResearchExpedition": false,
+        "splitRatio": "80/20",
+        "operatorSharePct": 80,
+        "treasurySharePct": 20,
+        "grossCents": 120000,
+        "operatorNetCents": 96000,
+        "houseTreasuryCents": 24000,
+        "processorCents": 3510,
+        "platformNetAfterProcessorCents": 20490,
+        "processorFloorApplied": false,
+        "positiveMarginVerified": true,
+        "exactSumVerified": true,
+        "fiatRefundReserveDays": 14,
+        "checkoutExecutionMode": "REHEARSAL_NON_CUSTODIAL_ESCROW",
+        "liveFiatSigningAllowedForAi": false,
+        "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY"
+      },
+      "edu8515Booking": {
+        "ok": true,
+        "track": 1,
+        "rail": "solana_prv",
+        "isFiat": false,
+        "eduResearchExpedition": true,
+        "splitRatio": "85/15",
+        "operatorSharePct": 85,
+        "treasurySharePct": 15,
+        "grossCents": 100000,
+        "operatorNetCents": 85000,
+        "houseTreasuryCents": 15000,
+        "processorCents": 0,
+        "platformNetAfterProcessorCents": 15000,
+        "processorFloorApplied": false,
+        "positiveMarginVerified": true,
+        "exactSumVerified": true,
+        "fiatRefundReserveDays": 0,
+        "checkoutExecutionMode": "REHEARSAL_NON_CUSTODIAL_ESCROW",
+        "liveFiatSigningAllowedForAi": false,
+        "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY"
+      },
+      "lowDollarProcessorFloorCheck": {
+        "ok": true,
+        "track": 1,
+        "rail": "stripe",
+        "isFiat": true,
+        "eduResearchExpedition": true,
+        "splitRatio": "85/15",
+        "operatorSharePct": 85,
+        "treasurySharePct": 15,
+        "grossCents": 200,
+        "operatorNetCents": 154,
+        "houseTreasuryCents": 46,
+        "processorCents": 36,
+        "platformNetAfterProcessorCents": 10,
+        "processorFloorApplied": true,
+        "positiveMarginVerified": true,
+        "exactSumVerified": true,
+        "fiatRefundReserveDays": 14,
+        "checkoutExecutionMode": "REHEARSAL_NON_CUSTODIAL_ESCROW",
+        "liveFiatSigningAllowedForAi": false,
+        "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY"
+      },
+      "boardingVerification": {
+        "bookingId": "TKT-V81-44BEB73E-B",
+        "boardingStatus": "BOARDED_ON_VESSEL",
+        "cabinParcelId": "VESSEL-CABIN-VESSEL-V81-83DBC18B-B"
+      }
+    },
+    "headless3dMarinaConsoleAndMobileZeroOverlap": {
+      "pass": true,
+      "desktop1920x1080": {
+        "spawnVista": {
+          "meshCount": 99,
+          "marinaBounds": {
+            "minX": -374.1,
+            "maxX": -295.9,
+            "minZ": 304,
+            "maxZ": 376
+          },
+          "f8BoardBounds": {
+            "minX": 242.7,
+            "maxX": 247.3,
+            "minY": 98,
+            "maxY": 101.7,
+            "minZ": 331.61,
+            "maxZ": 332.79
+          },
+          "frozenSpawnBox": {
+            "xMin": -180,
+            "xMax": 180,
+            "zMin": -165,
+            "zMax": 160
+          },
+          "intersectsSpawnBox": false,
+          "inOpeningCameraFrustum": false,
+          "totalPixelBytesChecked": 1081344,
+          "differingPixelBytes": 0,
+          "spawnVistaUnchanged": true
+        },
+        "desktopPillZeroOverlap": {
+          "found": true,
+          "inViewport": true,
+          "rect": {
+            "x": 1738,
+            "y": 360,
+            "w": 170,
+            "h": 28
+          },
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingElements": 0,
+          "overlapPx": 0,
+          "hits": []
+        },
+        "remodelHookAvailable": true,
+        "f8ConcourseTeleportVerified": true,
+        "statsAtCapture": {
+          "version": "81.3.0-maritime-charter-and-tourism-3d",
+          "marinaPosition": {
+            "x": -335,
+            "y": 0,
+            "z": 340
+          },
+          "f8BoardPosition": {
+            "x": 245,
+            "y": 98,
+            "z": 332.2
+          },
+          "vesselsLoadedCount": 4,
+          "vesselsLoaded": {
+            "superyacht": {
+              "meshes": 17,
+              "triangles": 14352
+            },
+            "cruiseLiner": {
+              "meshes": 17,
+              "triangles": 24980
+            },
+            "submarine": {
+              "meshes": 7,
+              "triangles": 34928
+            },
+            "freeFerry": {
+              "meshes": 14,
+              "triangles": 11836
+            }
+          },
+          "departuresLoaded": 5,
+          "ownerConsoleUnlocked": false,
+          "earthAddonRegistered": true,
+          "pillOverlapPx": 0,
+          "consoleOpen": true,
+          "mountMs": 15
+        },
+        "consoleErrorsCount": 1,
+        "pageErrorsCount": 0
+      },
+      "mobile390x844": {
+        "viewport": [
+          390,
+          844
+        ],
+        "placement": {
+          "x": 232,
+          "y": 216,
+          "overlapPx": 0,
+          "kept": true
+        },
+        "mobilePillZeroOverlap": {
+          "found": true,
+          "inViewport": true,
+          "rect": {
+            "x": 232,
+            "y": 264,
+            "w": 146,
+            "h": 23
+          },
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingElements": 0,
+          "overlapPx": 0,
+          "hits": []
+        },
+        "consoleErrorsCount": 1,
+        "pageErrorsCount": 0
+      },
+      "qaRowsCleanedUpAfterVerification": {
+        "ownerPassCleanup": {
+          "bookings": 2,
+          "billboardAds": 1,
+          "cabinRemodels": 1,
+          "charters": 2,
+          "vessels": 2,
+          "licenses": 2,
+          "deeds": 1
+        },
+        "buyerPassCleanup": {
+          "bookings": 0,
+          "billboardAds": 0,
+          "cabinRemodels": 0,
+          "charters": 0,
+          "vessels": 0,
+          "licenses": 0,
+          "deeds": 0
+        }
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "path": "proofs/v81/screens/v81_10_01_tourism_charter_business_console_and_yacht_1920x1080.png",
+      "bytes": 1316674,
+      "sha256": "b82cc81c8e0dd2ba4d8d2922971d6033bd33294c52d3c293cce62358cbe85c6e"
+    },
+    {
+      "path": "proofs/v81/screens/v81_10_02_maritime_charter_mobile_390x844_zero_overlap.png",
+      "bytes": 275669,
+      "sha256": "0d4ab4f2fecd4de4a257d218b74f44e44945d07278381d72363ebcf379774907"
+    }
+  ],
+  "gates": {
+    "zeroMathRandomStaticScan": true,
+    "frozen17Files": {
+      "frozenFilesInLock": 17,
+      "checks": 34,
+      "failures": 0,
+      "zeroDrift": true
+    },
+    "lexicalPurityGate": {
+      "mode": "whole-repo",
+      "filesScanned": 4933,
+      "denyListTerms": 42,
+      "totalHits": 0,
+      "filesWithHits": 0,
+      "allowlistedHits": 13,
+      "pass": true
+    }
+  },
+  "credit": "A PROVADIA Production.",
+  "completedAtUtc": "2026-12-25T08:51:06.462Z",
+  "allPassed": true
+}

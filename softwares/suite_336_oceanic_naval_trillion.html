@@ -177,6 +177,7 @@ body.presentMode #drawerBtn,body.presentMode #drawer{display:none}
   </div>
   <div class="dockMeta">
     <button class="brass-latch" id="glbBtn" type="button">↓ EXPORT HULL .GLB</button>
+    <button class="brass-latch" id="launchOceanBtn" type="button" style="background:linear-gradient(180deg,#151108,#050505);color:#f5c85b;border:1.5px solid #d4af37;box-shadow:0 0 14px rgba(212,175,55,.32)">🚀 LAUNCH CUSTOM HULL IN OCEAN</button>
     <span id="glbInfo">.GLB —</span>
     <button class="brass-latch" id="shareBtn" type="button">PRESENT IN 3D</button>
     <input id="shareOut" readonly aria-label="present link" placeholder="?present= link">
@@ -184,5 +185,82 @@ body.presentMode #drawerBtn,body.presentMode #drawer{display:none}
   </div>
 </nav>
 <script type="module" src="/softwares/app/sw336/sw336_workstation.mjs"></script>
+<script type="module">
+  /* v81.0.0 Section 7.3 — 1-Click [LAUNCH CUSTOM HULL IN OCEAN] handoff to /v77-hypercity/?earth=harbor&launch=sw336 */
+  const btn = document.getElementById('launchOceanBtn');
+  const SW336_API_BASE = (location.hostname === 'provadiacoin.com' || location.hostname === 'www.provadiacoin.com' || location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+  function collectSw336Inputs() {
+    const inp = {};
+    document.querySelectorAll('[data-key],[data-opt]').forEach((el) => {
+      const k = el.dataset.key || el.dataset.opt;
+      if (!k || el.value === '') return;
+      inp[k] = el.tagName === 'SELECT' ? el.value : Number(el.value);
+    });
+    return inp;
+  }
+  async function ensureSolvedHull() {
+    for (let i = 0; i < 12; i++) {
+      const cur = window.__sw336 && window.__sw336.out;
+      if (cur && cur.pillar1_hullForm && cur.pillar1_hullForm.glb && cur.pillar1_hullForm.glb.base64) return cur;
+      await new Promise((r) => setTimeout(r, 125));
+    }
+    const input = { ...(window.__sw336 && window.__sw336.lastInputs || {}), ...collectSw336Inputs(), includeGlb: 1, mode: 'full' };
+    const r = await fetch(SW336_API_BASE + '/api/all-softwares/execute', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sku: 'SW-336', input })
+    });
+    const j = await r.json();
+    if (!r.ok || !j || !j.ok || !j.deterministicOutput) throw new Error('SW-336 solver unavailable');
+    if (window.__sw336) window.__sw336.out = j.deterministicOutput;
+    return j.deterministicOutput;
+  }
+  if (btn) {
+    btn.addEventListener('click', async () => {
+      if (btn.disabled) return;
+      btn.disabled = true;
+      const orig = btn.textContent;
+      btn.textContent = '🚀 PREPARING HULL .GLB…';
+      try {
+        const o = await ensureSolvedHull();
+        const p1 = o.pillar1_hullForm || {}, p3 = o.pillar3_stability || {}, p4 = o.pillar4_pressureHull || {}, s = o.summary || {};
+        const sp = p4.sphere || {};
+        const sf = +(Math.min(sp.yieldSafetyFactor || s.sphereYieldSf || 1.5, sp.bucklingSafetyFactor || 99)).toFixed(3);
+        const payload = {
+          ts: Date.now(),
+          source: 'SW-336',
+          hullFamily: (o.inputsUsed && o.inputsUsed.shipType) || (o.pillar9_decarbonization && o.pillar9_decarbonization.cii && o.pillar9_decarbonization.cii.shipType) || 'superyacht',
+          lengthM: p1.lengthM,
+          beamM: p1.beamM,
+          draftM: p1.draftM,
+          depthM: p1.depthM,
+          displacementT: s.displacementSaltT,
+          gmM: s.gmFluidM,
+          gzCurve: (p3.gzCurve || []).map((g) => [g.heelDeg, g.gzM]),
+          maxGzM: s.gzMaxM,
+          maxSpeedKn: +(Number(s.designSpeedKn || 14.15) * 1.25).toFixed(2),
+          designSpeedKn: s.designSpeedKn,
+          imoIntactPass: s.imoIntactPass,
+          ciiRating: s.ciiRating || (o.pillar9_decarbonization && o.pillar9_decarbonization.cii && o.pillar9_decarbonization.cii.rating) || 'A',
+          pressureHullFeaMpa: sp.vonMisesMPa || null,
+          safetyFactor: sf,
+          subDepthM: s.subDepthM || p4.depthM || 11000,
+          subMaterial: sp.material || 'Ti-6Al-4V',
+          collapseDepthM: s.collapseDepthM || p4.estimatedCollapseDepthM || null,
+          totalResistanceKN: s.totalResistanceKN,
+          brakePowerKW: s.brakePowerKW,
+          inputs: o.inputsUsed || collectSw336Inputs(),
+          glbBase64: p1.glb.base64
+        };
+        localStorage.setItem('provadia_v81_launch_hull', JSON.stringify(payload));
+        window.location.href = '/v77-hypercity/?earth=harbor&launch=sw336';
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = orig;
+        const st = document.getElementById('solverStatus');
+        if (st) { st.textContent = 'LAUNCH FAILED — ' + String(err && err.message || err); st.className = 'status bad'; }
+      }
+    });
+  }
+</script>
 </body>
 </html>

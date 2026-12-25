@@ -1,0 +1,186 @@
+{
+  "id": "provadia_custom_harmonic_chronometer",
+  "title": "PROVADIA Sovereign Harmonic Chronometer (Proof A Custom Commission)",
+  "subtitle": "Bespoke W06 Software Factory Custom Commission — Triple-Axis Escapement & 29-Tooth Harmonic Ring",
+  "archetype": "harmonic_chronometer",
+  "bloom": { "strength": 0.62, "radius": 0.42, "threshold": 0.72 },
+  "hologram": { "beamHeight": 2.6, "beamRadiusTop": 1.05, "beamRadiusBottom": 0.18, "reticleRadius": 1.52 },
+  "cameraPreset": { "pos": [0.35, 1.38, 3.85], "target": [0.20, 0.35, 0.0] },
+  "functionalBindings": [
+    {
+      "id": "fn_chron_calibrator",
+      "semioticCode": "CAL-06",
+      "title": "SymPy Dimensional Tolerance Calibrator",
+      "subtitle": "Verified Offline Scientific Calibration",
+      "dataSource": "orbitalCalculator",
+      "semiMajorAxisAU": 1.0
+    },
+    {
+      "id": "fn_chron_archive",
+      "semioticCode": "PRV-07",
+      "title": "Four-Lives SHA-256 Provenance Seal",
+      "subtitle": "PCN-0122 Distinct Edition Registry",
+      "dataSource": "researchArchive"
+    },
+    {
+      "id": "fn_chron_shield",
+      "semioticCode": "SHD-08",
+      "title": "World 29 Sovereign Shield Telemetry Node",
+      "subtitle": "Live Isolated Security Verification",
+      "dataSource": "examinationAndInference"
+    },
+    {
+      "id": "fn_chron_heart",
+      "semioticCode": "HRT-09",
+      "title": "Living Heart Pulse Synchronization Coupler",
+      "subtitle": "Verified Hash-Chained Event Stream",
+      "dataSource": "orbitalCalculator",
+      "semiMajorAxisAU": 2.767
+    }
+  ],
+  "parts": [
+    {
+      "name": "chron_polar_crown_latch",
+      "label": "Zenith Harmonic Activation Latch",
+      "semioticCode": "CHR-05",
+      "role": "activation_latch",
+      "shape": "octa_prism",
+      "materialIndex": 0,
+      "params": { "radius": 0.22, "height": 0.42 },
+      "restPos": [0, 0.94, 0],
+      "sepOffset": [0, 0.56, 0],
+      "sepRotEuler": [0, 1.57, 0],
+      "spinSpeed": [0, 0.72, 0]
+    },
+    {
+      "name": "chron_outer_gimbal",
+      "label": "Outer Sovereign Meridian Gimbal",
+      "semioticCode": "CHR-03",
+      "role": "mechanism",
+      "shape": "torus_gimbal",
+      "materialIndex": 0,
+      "params": { "majorR": 0.92, "minorR": 0.040, "segs": 56, "axis": "z" },
+      "restPos": [0, 0.26, 0],
+      "sepOffset": [0, 0.28, 0],
+      "sepRotEuler": [0.28, 0.48, 0],
+      "spinSpeed": [0.18, 0.40, 0]
+    },
+    {
+      "name": "chron_inner_gimbal",
+      "label": "Inner Equatorial Escapement Ring",
+      "semioticCode": "CHR-04",
+      "role": "mechanism",
+      "shape": "torus_gimbal",
+      "materialIndex": 1,
+      "params": { "majorR": 0.74, "minorR": 0.036, "segs": 48, "axis": "x" },
+      "restPos": [0, 0.26, 0],
+      "sepOffset": [0, 0.20, 0],
+      "sepRotEuler": [0, -0.58, 0.36],
+      "spinSpeed": [0, -0.48, 0.26]
+    },
+    {
+      "name": "chron_diagonal_pendulum_ring",
+      "label": "Harmonic Phase Pendulum Ring",
+      "semioticCode": "CHR-04B",
+      "role": "mechanism",
+      "shape": "torus_gimbal",
+      "materialIndex": 0,
+      "params": { "majorR": 0.56, "minorR": 0.028, "segs": 44, "axis": "y" },
+      "restPos": [0, 0.26, 0],
+      "sepOffset": [0, 0.10, 0],
+      "sepRotEuler": [0.45, 0.25, -0.35],
+      "spinSpeed": [0.35, 0.22, -0.20]
+    },
+    {
+      "name": "chron_ecliptic_gear_ring",
+      "label": "29-Tooth Civilization Harmonic Gear",
+      "semioticCode": "CHR-02",
+      "role": "mechanism",
+      "shape": "toothed_ring",
+      "materialIndex": 0,
+      "params": { "innerR": 0.76, "outerR": 0.94, "teeth": 29, "thickness": 0.075 },
+      "restPos": [0, 0.02, 0],
+      "sepOffset": [0, -0.18, 0],
+      "sepRotEuler": [0, 0.52, 0],
+      "spinSpeed": [0, 0.30, 0]
+    },
+    {
+      "name": "chron_crystal_core",
+      "label": "Luminous Electric-Cyan Quartz Resonator Core",
+      "semioticCode": "CHR-00",
+      "role": "core",
+      "shape": "octa_prism",
+      "materialIndex": 3,
+      "params": { "radius": 0.26, "height": 0.52 },
+      "restPos": [0, 0.26, 0],
+      "sepOffset": [0, 0.04, 0],
+      "sepRotEuler": [0, 0.78, 0],
+      "spinSpeed": [0, -0.85, 0],
+      "functionBinding": "fn_chron_calibrator"
+    },
+    {
+      "name": "chron_sat_precision",
+      "label": "SymPy Dimensional Tolerance Calibrator",
+      "semioticCode": "CAL-06",
+      "role": "satellite",
+      "shape": "petal_prism",
+      "materialIndex": 0,
+      "params": { "width": 0.20, "height": 0.28, "depth": 0.14 },
+      "restPos": [0.58, 0.26, 0.34],
+      "sepOffset": [0.56, 0.22, 0.32],
+      "sepRotEuler": [0.15, 0.40, 0],
+      "functionBinding": "fn_chron_calibrator"
+    },
+    {
+      "name": "chron_sat_provenance",
+      "label": "Four-Lives SHA-256 Provenance Seal",
+      "semioticCode": "PRV-07",
+      "role": "satellite",
+      "shape": "petal_prism",
+      "materialIndex": 1,
+      "params": { "width": 0.20, "height": 0.28, "depth": 0.14 },
+      "restPos": [-0.58, 0.26, 0.34],
+      "sepOffset": [-0.56, 0.22, 0.32],
+      "sepRotEuler": [-0.15, -0.40, 0],
+      "functionBinding": "fn_chron_archive"
+    },
+    {
+      "name": "chron_sat_shield",
+      "label": "World 29 Sovereign Shield Telemetry Node",
+      "semioticCode": "SHD-08",
+      "role": "satellite",
+      "shape": "petal_prism",
+      "materialIndex": 0,
+      "params": { "width": 0.20, "height": 0.28, "depth": 0.14 },
+      "restPos": [0.52, 0.26, -0.46],
+      "sepOffset": [0.50, 0.16, -0.42],
+      "sepRotEuler": [0.18, -0.35, 0],
+      "functionBinding": "fn_chron_shield"
+    },
+    {
+      "name": "chron_sat_heart",
+      "label": "Living Heart Pulse Synchronization Coupler",
+      "semioticCode": "HRT-09",
+      "role": "satellite",
+      "shape": "petal_prism",
+      "materialIndex": 1,
+      "params": { "width": 0.20, "height": 0.28, "depth": 0.14 },
+      "restPos": [-0.52, 0.26, -0.46],
+      "sepOffset": [-0.50, 0.16, -0.42],
+      "sepRotEuler": [-0.18, 0.35, 0],
+      "functionBinding": "fn_chron_heart"
+    },
+    {
+      "name": "chron_base_pedestal",
+      "label": "Obsidian Harmonic Stabilizer Base",
+      "semioticCode": "CHR-01",
+      "role": "base",
+      "shape": "pedestal_disc",
+      "materialIndex": 2,
+      "params": { "radius": 0.78, "height": 0.16 },
+      "restPos": [0, -0.58, 0],
+      "sepOffset": [0, -0.42, 0],
+      "sepRotEuler": [0, 0, 0]
+    }
+  ]
+}

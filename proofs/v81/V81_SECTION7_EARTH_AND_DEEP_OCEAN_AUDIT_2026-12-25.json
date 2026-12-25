@@ -1,0 +1,652 @@
+{
+  "schema": "provadia.v81.section7_earth_and_deep_ocean_audit.v1",
+  "version": "81.0.0",
+  "generatedAtUtc": "2026-12-25T07:46:32.543Z",
+  "spendUsd": 0,
+  "paidMapApisUsed": 0,
+  "checks": [
+    {
+      "name": "v81_earth_dimension_html_rejects_forged_session_401_to_gate00",
+      "pass": true,
+      "finalPath": "/",
+      "saw401": true
+    },
+    {
+      "name": "shot1_globe_orbit_nonblank_and_attributed",
+      "pass": true,
+      "bytes": 504036,
+      "fps": 2.6,
+      "globeLoaded": 16,
+      "attrOk": true,
+      "overlapPx2": 0
+    },
+    {
+      "name": "programmatic_hooks_exposed_and_live",
+      "pass": true,
+      "hooksOk": true,
+      "addonMounted": true,
+      "addonTicks": 15
+    },
+    {
+      "name": "shot2_walkable_street_avatar_agents_buildings_vehicles",
+      "pass": true,
+      "bytes": 535876,
+      "fps": 0.3,
+      "buildings": 25258,
+      "vehicles": 70,
+      "agents": 6,
+      "cohorts": [
+        "FC-021",
+        "W15"
+      ],
+      "interiorVisited": "CAFÉ",
+      "kineticRooftops": 3,
+      "parcels": 3,
+      "billboards": 4,
+      "towerHookCalls": 1
+    },
+    {
+      "name": "shot4_underwater_dive_submersibles_fea_marinelife_atlantis",
+      "pass": true,
+      "bytes": 266609,
+      "fps": 1,
+      "atlantisSlots": 49,
+      "atlantisLoaded": 8,
+      "visibleSpecies": [
+        "fishSchools",
+        "reefFish",
+        "dolphins",
+        "mantaRays",
+        "whales"
+      ],
+      "feaVonMisesMPa": 1.088,
+      "trenchDepthM": 9800,
+      "trenchZone": "HADOPELAGIC",
+      "diveZonesVisited": {
+        "sunlit": {
+          "ok": true,
+          "depthM": 24,
+          "zone": {
+            "id": "EPIPELAGIC",
+            "label": "SUNLIT ZONE · REEF & KELP",
+            "range": "0–200 m"
+          },
+          "pressureHull": {
+            "depthM": 24,
+            "pressureMPa": 0.2412,
+            "sphereVonMisesMPa": 1.305,
+            "sphereYieldSF": 674.1387,
+            "sphereBucklingSF": 2032.3778,
+            "collapseDepthM": 15444.3,
+            "material": "Ti-6Al-4V",
+            "source": "SW-336 pillar4 (live POST)"
+          }
+        }
+      }
+    },
+    {
+      "name": "desktop_earth_zero_page_and_console_errors",
+      "pass": true,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "name": "shot3_sw336_1click_launch_harbor_ships_and_telemetry",
+      "pass": true,
+      "landedPath": "/v77-hypercity/?earth=harbor&launch=sw336",
+      "bytes": 442086,
+      "fps": 1.5,
+      "fleetVessels": 16,
+      "customGlbBytes": 99076,
+      "telOk": true
+    },
+    {
+      "name": "sw336_to_harbor_zero_page_and_console_errors",
+      "pass": true,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "name": "shot5_mobile_390x844_zero_hud_overlap_and_nonblank",
+      "pass": true,
+      "bytes": 273991,
+      "fps": 1.3,
+      "overlapAreaPx2": 0,
+      "visiblePanels": [
+        "v81e-title",
+        "v81e-bar",
+        "v81e-tel",
+        "v81e-depth",
+        "v81e-attr",
+        "v81e-toast",
+        "v81e-pad"
+      ],
+      "overlaps": []
+    },
+    {
+      "name": "mobile_390x844_zero_page_and_console_errors",
+      "pass": true,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "name": "frozen_17_files_zero_drift",
+      "pass": true,
+      "frozenFilesInLock": 17,
+      "checks": 34,
+      "failures": 0,
+      "zeroDrift": true
+    },
+    {
+      "name": "lexical_purity_zero_hits",
+      "pass": true,
+      "mode": "whole-repo",
+      "filesScanned": 4810,
+      "denyListTerms": 42,
+      "totalHits": 0,
+      "filesWithHits": 0,
+      "allowlistedHits": 13
+    },
+    {
+      "name": "sw336_synced_to_webroot",
+      "pass": true,
+      "sha256": "559158d6f794f94dfd8eea26772ed2ad8edcde3469c56566198d026101fc217f"
+    }
+  ],
+  "screenshots": {
+    "s1_orbit_globe": {
+      "file": "proofs/v81/screens/v81_01_animated_earth_globe_orbit_1920x1080.png",
+      "bytes": 504036,
+      "sha256": "0a05cffd80cc63f0bb18fc63d014d5e2c42b3117ed56f3c784f4c115b5f156c5",
+      "canvas": {
+        "width": 1440,
+        "height": 810,
+        "nonBlank": true,
+        "uniqueColorBuckets": 215,
+        "meanLuma": 7.7,
+        "stdLuma": 25.43
+      },
+      "fps": 2.6
+    },
+    "s2_walkable_street": {
+      "file": "proofs/v81/screens/v81_02_walkable_street_city_avatar_agents_vehicles_1920x1080.png",
+      "bytes": 535876,
+      "sha256": "62624d914a4039654c07b41274205db2accb85fdc7d0c7cbfc7da163c02e5f0f",
+      "canvas": {
+        "width": 1440,
+        "height": 810,
+        "nonBlank": true,
+        "uniqueColorBuckets": 293,
+        "meanLuma": 132.06,
+        "stdLuma": 55.47
+      },
+      "fps": 0.3
+    },
+    "s4_underwater_dive": {
+      "file": "proofs/v81/screens/v81_04_underwater_dive_submarines_marine_life_atlantis_1920x1080.png",
+      "bytes": 266609,
+      "sha256": "b532f66fc4c65f78442c5ee6eb7c4baf4bc39f90047b3ae9e39dd911ce440d83",
+      "canvas": {
+        "width": 1440,
+        "height": 810,
+        "nonBlank": true,
+        "uniqueColorBuckets": 14,
+        "meanLuma": 42.4,
+        "stdLuma": 3.32
+      },
+      "fps": 1
+    },
+    "s3_harbor_sw336_custom_hull": {
+      "file": "proofs/v81/screens/v81_03_ocean_harbor_ships_and_sw336_custom_hull_1920x1080.png",
+      "bytes": 442086,
+      "sha256": "7ff52a03612e8138d4a9ab014fe77c81350b24299a63f605aad2a6a11d3c521c",
+      "canvas": {
+        "width": 1440,
+        "height": 810,
+        "nonBlank": true,
+        "uniqueColorBuckets": 158,
+        "meanLuma": 153.19,
+        "stdLuma": 34.23
+      },
+      "fps": 1.5
+    },
+    "s5_mobile_390x844": {
+      "file": "proofs/v81/screens/v81_05_earth_mobile_390x844_zero_overlap.png",
+      "bytes": 273991,
+      "sha256": "db344d9c21745c72e8c213d9e5276de06873f79eca3cecc3e9206feeb8d37904",
+      "canvas": {
+        "width": 292,
+        "height": 633,
+        "nonBlank": true,
+        "uniqueColorBuckets": 9,
+        "meanLuma": 45.43,
+        "stdLuma": 3.55
+      },
+      "fps": 1.3
+    }
+  },
+  "metrics": {
+    "orbit": {
+      "fps": 2.6,
+      "globeTilesLoaded": 16,
+      "globeTilesVisible": 16,
+      "regionStylesCount": 8,
+      "regionIds": [
+        "EU_STONE",
+        "EU_EAST",
+        "ASIA_TOWERS",
+        "NA_SKYLINE",
+        "POLAR",
+        "LATAM",
+        "AFRICA_MIDEAST",
+        "OCEANIA"
+      ],
+      "worker": {
+        "ofmFetched": 8,
+        "ofmBytes": 7359298,
+        "ofmMs": 1630.199999988079,
+        "ofmErrors": 0,
+        "demFetched": 8,
+        "demBytes": 683567,
+        "demMs": 3939.3000000715256,
+        "demErrors": 0,
+        "overtureTiles": 0,
+        "overtureBytes": 0,
+        "overtureMs": 0,
+        "overtureErrors": 0,
+        "globeJobs": 8,
+        "streetJobs": 0,
+        "fallbackDemTiles": 0,
+        "fallbackStreetTiles": 0,
+        "lastError": null,
+        "ofmTileJsonMs": 39,
+        "ofmVersion": "3.16.0",
+        "ofmMaxZoom": 14,
+        "overtureUrl": null,
+        "ofmTiles": "https://tiles.openfreemap.org/planet/20261220_080001_pt/{z}/{x}/{y}.pbf"
+      },
+      "hudOverlapPx2": 0
+    },
+    "street": {
+      "fps": 0.3,
+      "region": "EU_STONE",
+      "streetSnap": {
+        "requested": 9,
+        "built": 9,
+        "failed": 0,
+        "loading": 0,
+        "buildings": 25258,
+        "buildingParts": 2280,
+        "roads": 6352,
+        "bridges": 115,
+        "trees": 4878,
+        "sources": {
+          "overture": 9
+        },
+        "avgLatencyMs": 6255,
+        "maxLatencyMs": 7130,
+        "avgWorkerMs": 2501,
+        "vehicles": 70,
+        "vehicleLines": 2564,
+        "kineticRooftops": 3,
+        "kineticStages": [
+          "PRESENT",
+          "PRESENT",
+          "PRESENT"
+        ],
+        "parcels": 3,
+        "billboards": 4,
+        "storefronts": 3,
+        "radius": 1,
+        "lastError": null
+      },
+      "characters": {
+        "avatarLoaded": true,
+        "avatarMs": 608,
+        "agentTemplates": 5,
+        "agents": 6,
+        "rosterAgents": 286,
+        "rosterSha256": "e980032d2174b3ce084c4e689c3ef6b3abf50afbe693db1ffa1cf164f0618d02",
+        "morphToggles": 1,
+        "morphStage": "AWAKEN",
+        "errors": [],
+        "agentNames": [
+          "Aurelian Wayfarer Sentinel",
+          "Obsidian Archivist Automaton",
+          "Solnik MCR-0150",
+          "Hermes",
+          "OpenClaw",
+          "Muse"
+        ],
+        "cohorts": [
+          "FC-021",
+          "W15"
+        ],
+        "companions": [
+          "Aurelian Wayfarer Sentinel",
+          "Obsidian Archivist Automaton"
+        ]
+      },
+      "features": {
+        "interiorVisited": "CAFÉ",
+        "backOnStreet": true,
+        "boulevardFramed": true,
+        "kineticTriggered": false,
+        "morphTriggered": true,
+        "towerHookCalls": 1,
+        "towerRegion": "EU_STONE"
+      },
+      "hudOverlapPx2": 0
+    },
+    "underwater": {
+      "fps": 1,
+      "depthM": 16.90074034660984,
+      "underwater": true,
+      "subHelm": {
+        "board": {
+          "ok": true,
+          "vesselId": "GLASS_DOME_SUBMERSIBLE-1",
+          "kind": "GLASS_DOME_SUBMERSIBLE",
+          "name": "GLASS_DOME_SUBMERSIBLE",
+          "subsea": true
+        },
+        "telemetry": {
+          "vessel": "GLASS_DOME_SUBMERSIBLE",
+          "kind": "GLASS_DOME_SUBMERSIBLE",
+          "speedKn": 1.6,
+          "headingDeg": 2,
+          "heelDeg": 0,
+          "pitchDeg": 0,
+          "depthM": 20,
+          "pressureBar": 3,
+          "pressureMPa": 0.3,
+          "pressureHull": {
+            "depthM": 20,
+            "pressureMPa": 0.201,
+            "sphereVonMisesMPa": 1.088,
+            "sphereYieldSF": 808.9665,
+            "sphereBucklingSF": 2438.8533,
+            "collapseDepthM": 15444.3,
+            "material": "Ti-6Al-4V",
+            "source": "SW-336 pillar4 (live POST)"
+          }
+        }
+      },
+      "life": {
+        "species": [
+          {
+            "id": "fishSchools",
+            "instances": 405,
+            "visible": true
+          },
+          {
+            "id": "reefFish",
+            "instances": 225,
+            "visible": true
+          },
+          {
+            "id": "dolphins",
+            "instances": 10,
+            "visible": true
+          },
+          {
+            "id": "mantaRays",
+            "instances": 6,
+            "visible": true
+          },
+          {
+            "id": "whales",
+            "instances": 3,
+            "visible": true
+          },
+          {
+            "id": "bioluminescentJellies",
+            "instances": 63,
+            "visible": false
+          },
+          {
+            "id": "abyssalFauna",
+            "instances": 72,
+            "visible": false
+          }
+        ],
+        "instancesTotal": 784,
+        "visibleSpecies": [
+          "fishSchools",
+          "reefFish",
+          "dolphins",
+          "mantaRays",
+          "whales"
+        ],
+        "kelp": 500,
+        "coralClusters": 242,
+        "vents": false,
+        "station": {
+          "domes": 4,
+          "tubes": 3
+        },
+        "atlantis": {
+          "slots": 49,
+          "loaded": 8,
+          "failed": 0,
+          "inflight": 2,
+          "maxLoaded": 12,
+          "loadedNames": [
+            {
+              "name": "00_LIVING_HEART_MONUMENT",
+              "ms": 172
+            },
+            {
+              "name": "ATLANTIS_AERIAL_STARBARK",
+              "ms": 35
+            },
+            {
+              "name": "ATLANTIS_ARCHED_BRIDGE",
+              "ms": 122
+            },
+            {
+              "name": "ATLANTIS_ARTICULATED_CITIZEN",
+              "ms": 118
+            },
+            {
+              "name": "ATLANTIS_CANAL_GONDOLA",
+              "ms": 1833
+            },
+            {
+              "name": "ATL_UPGRADE_W07_OBSERVATORY_ASTROLABE",
+              "ms": 26
+            },
+            {
+              "name": "ATL_UPGRADE_W14_SUTURE_CATHEDRAL",
+              "ms": 13
+            },
+            {
+              "name": "ATL_UPGRADE_W25_SPELLFORGE_ORRERY",
+              "ms": 20
+            }
+          ],
+          "errors": []
+        }
+      },
+      "trenchProbe": {
+        "ok": true,
+        "depthM": 9800,
+        "zone": {
+          "id": "HADOPELAGIC",
+          "label": "HADAL TRENCH",
+          "range": "6,000–11,000 m"
+        },
+        "pressureHull": {
+          "depthM": 9800,
+          "pressureMPa": 98.5078,
+          "sphereVonMisesMPa": 533.026,
+          "sphereYieldSF": 1.651,
+          "sphereBucklingSF": 4.9773,
+          "collapseDepthM": 15444.3,
+          "material": "Ti-6Al-4V",
+          "source": "SW-336 pillar4 (live POST)"
+        }
+      },
+      "hudOverlapPx2": 0
+    },
+    "harborSw336": {
+      "landedPath": "/v77-hypercity/?earth=harbor&launch=sw336",
+      "fps": 1.5,
+      "fleetCount": 16,
+      "customHull": {
+        "source": "SW-336",
+        "glbBytes": 99076,
+        "glbMagic": "glTF",
+        "parsedMeshes": 1,
+        "lengthM": 60,
+        "live": {
+          "atSpeedKn": 4.5,
+          "totalResistanceKN": 5.52,
+          "brakePowerKW": 16.9,
+          "propEta0": 0.7339,
+          "latencyMs": 52,
+          "receiptSha256": "20217278267579c7"
+        }
+      },
+      "telemetry": {
+        "vessel": "SW-336 Custom Hull",
+        "kind": "SW336_CUSTOM_HULL",
+        "speedKn": 4.5,
+        "headingDeg": 90,
+        "heelDeg": 1.74,
+        "pitchDeg": -0.39,
+        "sw336": true,
+        "hullFamily": "cruise_passenger",
+        "gzAtHeelM": 0.0312,
+        "gmM": 1.0015,
+        "displacementT": 1071.58,
+        "designSpeedKn": 14.15,
+        "maxSpeedKn": 17.69,
+        "imoIntactPass": true,
+        "gzMaxM": 0.6772,
+        "ciiRating": "A",
+        "pressureHullFeaMpa": 598.294,
+        "safetyFactor": 1.471,
+        "subDepthM": 11000,
+        "live": {
+          "atSpeedKn": 4.5,
+          "totalResistanceKN": 5.52,
+          "brakePowerKW": 16.9,
+          "propEta0": 0.7339,
+          "latencyMs": 52,
+          "receiptSha256": "20217278267579c7"
+        }
+      },
+      "telHudText": "SW-336 Custom Hull · SW336_CUSTOM_HULLSpeed 4.5 kn · Hdg 90° · Heel 1.4° · Pitch -0.32°SW-336 LIVE · GZ@heel 0.0252 m · GM 1.0015 m · Δ 1071.58 tDesign 14.15 kn · GZmax 0.6772 m · IMO PASS · CII A#336 PRESSURE-HULL FEA · σvm 598.294 MPa · SF 1.471×RT 5.52 kN · PB 16.9 kW @ 4.5 kn",
+      "hudOverlapPx2": 0
+    },
+    "mobile390x844": {
+      "viewport": "390x844",
+      "fps": 1.3,
+      "visibleHudPanels": [
+        "v81e-title",
+        "v81e-bar",
+        "v81e-tel",
+        "v81e-depth",
+        "v81e-attr",
+        "v81e-toast",
+        "v81e-pad"
+      ],
+      "hudRects": [
+        {
+          "id": "v81e-title",
+          "left": 8,
+          "top": 8,
+          "right": 382,
+          "bottom": 67.7,
+          "width": 374,
+          "height": 59.7
+        },
+        {
+          "id": "v81e-bar",
+          "left": 8,
+          "top": 68,
+          "right": 382,
+          "bottom": 124,
+          "width": 374,
+          "height": 56
+        },
+        {
+          "id": "v81e-tel",
+          "left": 8,
+          "top": 132,
+          "right": 220,
+          "bottom": 261.3,
+          "width": 212,
+          "height": 129.3
+        },
+        {
+          "id": "v81e-depth",
+          "left": 224,
+          "top": 522,
+          "right": 382,
+          "bottom": 788,
+          "width": 158,
+          "height": 266
+        },
+        {
+          "id": "v81e-attr",
+          "left": 8,
+          "top": 796.1,
+          "right": 382,
+          "bottom": 838,
+          "width": 374,
+          "height": 41.9
+        },
+        {
+          "id": "v81e-toast",
+          "left": 97.5,
+          "top": 369.2,
+          "right": 292.5,
+          "bottom": 407.2,
+          "width": 195,
+          "height": 38
+        },
+        {
+          "id": "v81e-pad",
+          "left": 8,
+          "top": 662,
+          "right": 134,
+          "bottom": 788,
+          "width": 126,
+          "height": 126
+        }
+      ],
+      "overlapAreaPx2": 0,
+      "overlaps": []
+    }
+  },
+  "constitutionalGates": {
+    "frozen17": {
+      "frozenFilesInLock": 17,
+      "checks": 34,
+      "failures": 0,
+      "zeroDrift": true
+    },
+    "lexicalPurity": {
+      "mode": "whole-repo",
+      "filesScanned": 4810,
+      "denyListTerms": 42,
+      "totalHits": 0,
+      "filesWithHits": 0,
+      "allowlistedHits": 13,
+      "pass": true
+    },
+    "webrootSw336Synced": true
+  },
+  "apiProxySummary": {
+    "totalCalls": 32,
+    "byStatus": {
+      "200": 31,
+      "401": 1
+    }
+  },
+  "passCount": 13,
+  "failCount": 0,
+  "ok": true
+}

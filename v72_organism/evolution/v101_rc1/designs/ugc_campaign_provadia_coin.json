@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "campaignId": "provadia_coin_launch_ugc_v1",
+  "title": "PROVADIA — The Civilization in One Coin (Optional UGC Marketing Suite)",
+  "websitePolicyNotice": "Optional marketing export only. The PROVADIA website remains 100% native interactive 3D.",
+  "avatar": {
+    "id": "solnik_hologram_envoy_v1",
+    "name": "Solnik Envoy (Original House 3D Presenter)",
+    "authorization": "100% original procedural Three.js house avatar — zero third-party likenesses",
+    "style": "aged_gold_and_electric_cyan_hologram",
+    "enabledByDefault": true
+  },
+  "ttsBackend": {
+    "engine": "windows_system_speech_sapi_offline",
+    "pluggableOpenSourceAlternatives": [
+      { "name": "Kokoro-82M", "license": "Apache 2.0", "commercialSafe": true },
+      { "name": "Piper TTS", "license": "GPL-3.0-or-later", "commercialSafe": "copyleft_notice_required" }
+    ]
+  },
+  "platforms": [
+    { "id": "youtube_16x9", "label": "YouTube Widescreen (16:9)", "width": 1280, "height": 720, "fps": 30 },
+    { "id": "tiktok_reels_9x16", "label": "TikTok / Reels / Shorts (9:16)", "width": 540, "height": 960, "fps": 30 },
+    { "id": "instagram_1x1", "label": "Instagram Square (1:1)", "width": 720, "height": 720, "fps": 30 }
+  ],
+  "beats": [
+    {
+      "id": "beat_01_present",
+      "startSec": 0.0,
+      "endSec": 3.4,
+      "coinProgressStart": 0.0,
+      "coinProgressEnd": 0.12,
+      "localOpenLayerId": null,
+      "camera": { "from": [0.45, 2.55, 1.55], "to": [1.25, 1.85, 3.65], "target": [0, 0.08, 0] },
+      "avatarGesture": "welcome_sweep",
+      "lines": {
+        "en-US": "Behold PROVADIA. One weathered bronze coin holding an entire living civilization.",
+        "es-ES": "Contempla PROVADIA. Una sola moneda de bronce que alberga toda una civilizacion viva.",
+        "fr-FR": "Voici PROVADIA. Une seule piece de bronze renfermant toute une civilisation vivante."
+      }
+    },
+    {
+      "id": "beat_02_unfold",
+      "startSec": 3.4,
+      "endSec": 7.2,
+      "coinProgressStart": 0.12,
+      "coinProgressEnd": 1.0,
+      "localOpenLayerId": null,
+      "camera": { "from": [1.25, 1.85, 3.65], "to": [1.55, 0.35, 9.65], "target": [0, 0, 0] },
+      "avatarGesture": "present_stack",
+      "lines": {
+        "en-US": "With a single scroll, thirty one precision instruments unfold in true interactive three D.",
+        "es-ES": "Con un solo desplazamiento, treinta y un instrumentos de precision se despliegan en tres D interactivo.",
+        "fr-FR": "D un simple defilement, trente et un instruments de precision se deploient en trois D interactive."
+      }
+    },
+    {
+      "id": "beat_03_inspect",
+      "startSec": 7.2,
+      "endSec": 10.6,
+      "coinProgressStart": 1.0,
+      "coinProgressEnd": 1.0,
+      "localOpenLayerId": "layer_30_black_keel",
+      "camera": { "from": [1.55, 0.35, 9.65], "to": [0.85, 3.55, 3.45], "target": [0, 2.0, 1.35] },
+      "avatarGesture": "point_instrument",
+      "lines": {
+        "en-US": "Open any world on demand, from the Eternal Archive to the Black Keel, while every neighbor holds still.",
+        "es-ES": "Abre cualquier mundo al instante, desde el Archivo Eterno hasta la Quilla Negra, sin mover los vecinos.",
+        "fr-FR": "Ouvrez chaque monde a la demande, de l Archive Eternelle a la Quille Noire, sans bouger ses voisins."
+      }
+    },
+    {
+      "id": "beat_04_reassemble",
+      "startSec": 10.6,
+      "endSec": 13.8,
+      "coinProgressStart": 1.0,
+      "coinProgressEnd": 0.0,
+      "localOpenLayerId": null,
+      "camera": { "from": [0.85, 3.55, 3.45], "to": [0.35, 2.45, 1.55], "target": [0, 0.12, 0] },
+      "avatarGesture": "close_bow",
+      "lines": {
+        "en-US": "Reversible to the millimeter. Built in house with EVOLUTION. Explore PROVADIA yourself.",
+        "es-ES": "Reversible al milimetro. Construido en casa con EVOLUTION. Explora PROVADIA tu mismo.",
+        "fr-FR": "Reversible au millimetre pres. Cree en interne avec EVOLUTION. Explorez PROVADIA par vous meme."
+      }
+    }
+  ]
+}

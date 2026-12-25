@@ -1,0 +1,177 @@
+{
+  "id": "provadia_observatory_celestial_orrery",
+  "title": "10 Observatory Intelligence · Celestial Astrolabe Orrery",
+  "subtitle": "Reusable Procedural Armillary Instrument & Spatial Telemetry Matrix",
+  "archetype": "celestial_astrolabe_orrery",
+  "bloom": { "strength": 0.58, "radius": 0.40, "threshold": 0.74 },
+  "hologram": { "beamHeight": 2.6, "beamRadiusTop": 1.05, "beamRadiusBottom": 0.18, "reticleRadius": 1.52 },
+  "cameraPreset": { "pos": [0.35, 1.38, 3.85], "target": [0.20, 0.35, 0.0] },
+  "functionalBindings": [
+    {
+      "id": "fn_orbital_kepler",
+      "semioticCode": "ORB-10",
+      "title": "Keplerian Astrolabe Solver (Mars Orbit)",
+      "subtitle": "Live Semi-Major Axis Period & Velocity Computation",
+      "dataSource": "orbitalCalculator",
+      "semiMajorAxisAU": 1.524
+    },
+    {
+      "id": "fn_observatory_research",
+      "semioticCode": "OBS-11",
+      "title": "Observatory Research & Contradiction Radar",
+      "subtitle": "Live PROVADIA SQLite FTS5 Corpus Diagnostics",
+      "dataSource": "researchArchive"
+    },
+    {
+      "id": "fn_observatory_inference",
+      "semioticCode": "AI-12",
+      "title": "Local CPU Inference & Runtime Telemetry",
+      "subtitle": "Live Verified Bench Hardware Measurements",
+      "dataSource": "examinationAndInference"
+    },
+    {
+      "id": "fn_observatory_kepler_outer",
+      "semioticCode": "JUP-13",
+      "title": "Outer Ring Orbital Solver (Jupiter Orbit)",
+      "subtitle": "Live Outer System Harmonic Computation",
+      "dataSource": "orbitalCalculator",
+      "semiMajorAxisAU": 5.204
+    }
+  ],
+  "parts": [
+    {
+      "name": "orrery_polar_crown_latch",
+      "label": "Polar Zenith Lock (Click to Unfold / Reassemble Orrery)",
+      "semioticCode": "ZEN-10",
+      "role": "activation_latch",
+      "shape": "octa_prism",
+      "materialIndex": 0,
+      "params": { "radius": 0.24, "height": 0.36 },
+      "restPos": [0, 0.88, 0],
+      "sepOffset": [0, 0.58, 0],
+      "sepRotEuler": [0, 1.57, 0],
+      "spinSpeed": [0, 0.65, 0]
+    },
+    {
+      "name": "orrery_gimbal_meridian_gold",
+      "label": "Primary Molten-Gold Meridian Gimbal",
+      "semioticCode": "GMB-X",
+      "role": "mechanism",
+      "shape": "torus_gimbal",
+      "materialIndex": 0,
+      "params": { "majorR": 0.88, "minorR": 0.036, "segs": 52, "axis": "z" },
+      "restPos": [0, 0.25, 0],
+      "sepOffset": [0, 0.28, 0],
+      "sepRotEuler": [0.32, 0.55, 0],
+      "spinSpeed": [0.22, 0.45, 0]
+    },
+    {
+      "name": "orrery_gimbal_ecliptic_bronze",
+      "label": "Aged Bronze Ecliptic Gimbal Ring",
+      "semioticCode": "GMB-Y",
+      "role": "mechanism",
+      "shape": "torus_gimbal",
+      "materialIndex": 1,
+      "params": { "majorR": 0.72, "minorR": 0.032, "segs": 48, "axis": "x" },
+      "restPos": [0, 0.25, 0],
+      "sepOffset": [0, 0.22, 0],
+      "sepRotEuler": [0, -0.65, 0.42],
+      "spinSpeed": [0, -0.52, 0.30]
+    },
+    {
+      "name": "orrery_equatorial_gear_ring",
+      "label": "Equatorial Celestial Index Gear",
+      "semioticCode": "EQ-24",
+      "role": "mechanism",
+      "shape": "gear_ring",
+      "materialIndex": 4,
+      "params": { "majorR": 0.96, "innerR": 0.84, "height": 0.06, "teeth": 36, "toothDepth": 0.045 },
+      "restPos": [0, 0.25, 0],
+      "sepOffset": [0, 0.05, 0],
+      "sepRotEuler": [0.15, 0.4, 0],
+      "spinSpeed": [0, 0.34, 0]
+    },
+    {
+      "name": "orrery_cyan_singularity_core",
+      "label": "Electric-Cyan Celestial Telemetry Core",
+      "semioticCode": "STAR-00",
+      "role": "core",
+      "shape": "octa_prism",
+      "materialIndex": 3,
+      "params": { "radius": 0.20, "height": 0.48 },
+      "restPos": [0, 0.25, 0],
+      "sepOffset": [0, 0.35, 0],
+      "sepRotEuler": [0, 3.14, 0],
+      "spinSpeed": [0, 1.15, 0]
+    },
+    {
+      "name": "petal_01_kepler_mars",
+      "label": "Inner Orbit Spectrometer Petal (Mars Kepler)",
+      "semioticCode": "ORB-10",
+      "role": "function_chamber",
+      "functionBinding": "fn_orbital_kepler",
+      "shape": "chamber_pod",
+      "materialIndex": 0,
+      "params": { "sx": 0.24, "sy": 0.32, "sz": 0.16 },
+      "restPos": [0.56, 0.25, 0.32],
+      "sepOffset": [0.65, 0.35, 0.32],
+      "sepRotEuler": [0.22, -0.45, 0.25],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "petal_02_research_radar",
+      "label": "Observatory Research Radar Lens",
+      "semioticCode": "OBS-11",
+      "role": "function_chamber",
+      "functionBinding": "fn_observatory_research",
+      "shape": "chamber_pod",
+      "materialIndex": 1,
+      "params": { "sx": 0.24, "sy": 0.32, "sz": 0.16 },
+      "restPos": [-0.56, 0.25, 0.32],
+      "sepOffset": [-0.65, 0.35, 0.32],
+      "sepRotEuler": [0.22, 0.45, -0.25],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "petal_03_local_ai_lens",
+      "label": "Local CPU Inference Telemetry Lens",
+      "semioticCode": "AI-12",
+      "role": "function_chamber",
+      "functionBinding": "fn_observatory_inference",
+      "shape": "chamber_pod",
+      "materialIndex": 4,
+      "params": { "sx": 0.24, "sy": 0.32, "sz": 0.16 },
+      "restPos": [0.56, 0.25, -0.32],
+      "sepOffset": [0.65, 0.22, -0.42],
+      "sepRotEuler": [-0.22, 0.45, 0.25],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "petal_04_kepler_jupiter",
+      "label": "Outer Orbit Harmonic Petal (Jupiter Kepler)",
+      "semioticCode": "JUP-13",
+      "role": "function_chamber",
+      "functionBinding": "fn_observatory_kepler_outer",
+      "shape": "chamber_pod",
+      "materialIndex": 0,
+      "params": { "sx": 0.24, "sy": 0.32, "sz": 0.16 },
+      "restPos": [-0.56, 0.25, -0.32],
+      "sepOffset": [-0.65, 0.22, -0.42],
+      "sepRotEuler": [-0.22, -0.45, -0.25],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "orrery_obsidian_pedestal",
+      "label": "Obsidian Equatorial Base Plinth",
+      "semioticCode": "BASE-10",
+      "role": "base",
+      "shape": "beveled_disc",
+      "materialIndex": 2,
+      "params": { "radius": 0.86, "height": 0.14, "segs": 48, "bevel": 0.04 },
+      "restPos": [0, -0.48, 0],
+      "sepOffset": [0, -0.26, 0],
+      "sepRotEuler": [0, 0.4, 0],
+      "spinSpeed": [0, 0, 0]
+    }
+  ]
+}

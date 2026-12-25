@@ -1,0 +1,309 @@
+{
+  "schema": "provadia.v81.section8_worldwide_property_and_ocean_rpg_proof.v1",
+  "section": "8 (v81.1.0)",
+  "startedAtUtc": "2026-12-25T08:13:26.419Z",
+  "spendUsd": 0,
+  "externalPaidApisCalled": 0,
+  "tests": {
+    "canonicalSpinePreservation": {
+      "pass": true,
+      "zeroDiffOnCanonicalJsonFiles": true,
+      "authored290Count": 290,
+      "authored290Sha256": "016feb1c4dd5750eb5ff5fdf3c9ef54ae92c81fa4b9f2c5dc0cfbd5a87a40997",
+      "multifloor3600Count": 3600,
+      "distinctHotbusSolversVerified": 11,
+      "distinctTrophyFamiliesVerified": 12,
+      "noteOnLegacyV79Script": "server/opt_provadia/v79/verify_all_3600_quests_e2e.mjs (outside Section 8 write scope) sends legacy v79 {value:512,targetReachM:0.68} to SW-334 whereas v80 solvers_495/SW-334.mjs validates typed {targetX,targetZ}; all distinct SKUs verified HTTP 200 ok:true on :4575 with typed schema inputs above."
+    },
+    "healthCatalogAndShieldGate": {
+      "pass": true,
+      "zeroMathRandomAcrossAllSection8Modules": true,
+      "unauthenticatedMutationHttpStatus": 401,
+      "worldwideQuestsInCatalog": 17,
+      "categoriesInCatalog": [
+        "RETAIL_COMMERCIAL",
+        "APARTMENTS_WA13_HOMES",
+        "VILLAS_ISLANDS_WORLDS",
+        "EARTH_WORLDWIDE_CITIES",
+        "OCEAN_SUBSEA_EXPEDITIONS"
+      ],
+      "earthRegionsInCatalog": [
+        "ASIA",
+        "EASTERN_EUROPE",
+        "WESTERN_EUROPE",
+        "NORTH_SOUTH_AMERICA",
+        "AFRICA",
+        "OCEANIA",
+        "ARCTIC_ANTARCTIC_POLAR"
+      ]
+    },
+    "e2eAll5CategoriesAndSqlitePersistence": {
+      "pass": true,
+      "retail4680ClerkSource": "CLERK_NANO_4680_LIVE",
+      "pbkdf2HearthMs": 20.6,
+      "pbkdf2IslandSarosMs": 16.33,
+      "earth7RegionsCompleted": [
+        {
+          "questId": "V81-RPG-EARTH-ASIA",
+          "xpEarned": 300,
+          "title": "Pacific Rim Master Engineer"
+        },
+        {
+          "questId": "V81-RPG-EARTH-EEUR",
+          "xpEarned": 310,
+          "title": "Guardian of Solnitsata"
+        },
+        {
+          "questId": "V81-RPG-EARTH-WEUR",
+          "xpEarned": 290,
+          "title": "Continental Boulevard Laureate"
+        },
+        {
+          "questId": "V81-RPG-EARTH-AMER",
+          "xpEarned": 300,
+          "title": "Pan-American Skyline Pioneer"
+        },
+        {
+          "questId": "V81-RPG-EARTH-AFRI",
+          "xpEarned": 300,
+          "title": "Meridian Beacon Keeper"
+        },
+        {
+          "questId": "V81-RPG-EARTH-OCEA",
+          "xpEarned": 300,
+          "title": "Southern Cross Navigator"
+        },
+        {
+          "questId": "V81-RPG-EARTH-POLAR",
+          "xpEarned": 340,
+          "title": "Polar Horizon Sentinel"
+        }
+      ],
+      "oceanSw336And11000mAtlantis": {
+        "surfaceTitle": "Sovereign #336 Fleet Captain",
+        "subseaTitle": "Abyssal 11,000m Atlantis Explorer",
+        "subseaTrophyGlb": "/assets/trophies/trophy_07_abyssia_trident.glb"
+      },
+      "wa26Track2Enforcement": {
+        "stripeStatus": 403,
+        "paypalStatus": 403,
+        "provadiaCoinStatus": 200
+      },
+      "freshSqliteVerification": {
+        "sqlitePath": "/opt/provadia/data/citizen_cloud_state.sqlite",
+        "totalXp": 3880,
+        "level": 13,
+        "completedQuestsCount": 12,
+        "unlockedTitlesCount": 13,
+        "unlockedTrophiesCount": 11,
+        "verifiedPbkdf2CluesCount": 2,
+        "placedTrophiesInSqlite": [
+          {
+            "placement_id": "TRPL-F64EDA14AC04B565",
+            "trophy_id": "antikythera_saros_gear",
+            "glb_path": "/assets/trophies/trophy_09_antikythera_saros_gear.glb",
+            "space_id": "WA13-FREE-HOME-01"
+          },
+          {
+            "placement_id": "TRPL-3231CB10604A262B",
+            "trophy_id": "solnitsata_crown",
+            "glb_path": "/assets/trophies/trophy_08_solnitsata_crown.glb",
+            "space_id": "WA13-FREE-HOME-01"
+          }
+        ]
+      }
+    },
+    "headless3dMarkersTrophiesAndMobileZeroOverlap": {
+      "pass": true,
+      "hypercityDesktop1920x1080": {
+        "spawnVista": {
+          "meshCount": 221,
+          "bounds": {
+            "minX": -286.1,
+            "maxX": 404.1,
+            "minY": 0,
+            "maxY": 164.4,
+            "minZ": 231.9,
+            "maxZ": 444.1
+          },
+          "frozenSpawnBox": {
+            "xMin": -180,
+            "xMax": 180,
+            "zMin": -165,
+            "zMax": 160
+          },
+          "intersectsSpawnBox": false,
+          "inOpeningCameraFrustum": false,
+          "totalPixelBytesChecked": 1081344,
+          "differingPixelBytes": 0,
+          "spawnVistaUnchanged": true
+        },
+        "pillOverlap": {
+          "found": true,
+          "inViewport": true,
+          "rect": {
+            "x": 1695,
+            "y": 640,
+            "w": 213,
+            "h": 28
+          },
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingElements": 0,
+          "overlapPx": 0,
+          "hits": []
+        },
+        "earthAddonRegistered": true,
+        "activeWaypointBeams": 1,
+        "markersMounted": 17,
+        "pageErrorsCount": 0
+      },
+      "myHomeDesktop1920x1080": {
+        "pillOverlap": {
+          "found": true,
+          "inViewport": true,
+          "rect": {
+            "x": 854,
+            "y": 124,
+            "w": 213,
+            "h": 28
+          },
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingElements": 0,
+          "overlapPx": 0,
+          "hits": []
+        },
+        "openDockOverlap": {
+          "found": true,
+          "inViewport": true,
+          "rect": {
+            "x": 1540,
+            "y": 120,
+            "w": 364,
+            "h": 654
+          },
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingElements": 0,
+          "overlapPx": 0,
+          "hits": []
+        },
+        "homeRpgStats": {
+          "spaceId": "WA13-FREE-HOME-01",
+          "isTourMode": true,
+          "loadedTrophiesCount": 2,
+          "loadedTrophies": [
+            {
+              "trophyId": "solnitsata_crown",
+              "trophyName": "Solnitsata & Ovech Royal Crown (.glb)",
+              "glbPath": "/assets/trophies/trophy_08_solnitsata_crown.glb",
+              "meshCount": 31,
+              "vertexCount": 7694,
+              "spaceId": "WA13-FREE-HOME-01"
+            },
+            {
+              "trophyId": "antikythera_saros_gear",
+              "trophyName": "Antikythera 223-Tooth Saros Gear (.glb)",
+              "glbPath": "/assets/trophies/trophy_09_antikythera_saros_gear.glb",
+              "meshCount": 13,
+              "vertexCount": 3757,
+              "spaceId": "WA13-FREE-HOME-01"
+            }
+          ],
+          "kineticState": {
+            "engaged": true,
+            "targetDeg": 108,
+            "currentDeg": 108,
+            "harmonicLocked": true
+          },
+          "pillOverlapPx": 0
+        },
+        "pageErrorsCount": 0
+      },
+      "mobile390x844": {
+        "viewport": [
+          390,
+          844
+        ],
+        "myHomeMobileOverlap": {
+          "found": true,
+          "inViewport": true,
+          "rect": {
+            "x": 187,
+            "y": 382,
+            "w": 191,
+            "h": 44
+          },
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingElements": 0,
+          "overlapPx": 0,
+          "hits": []
+        },
+        "hypercityMobileOverlap": {
+          "found": true,
+          "inViewport": true,
+          "rect": {
+            "x": 206,
+            "y": 334,
+            "w": 172,
+            "h": 23
+          },
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingElements": 0,
+          "overlapPx": 0,
+          "hits": []
+        },
+        "pageErrorsCount": 0
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "path": "proofs/v81/screens/v81_08_01_world_rpg_hud_and_gold_waypoint_beam_1920x1080.png",
+      "bytes": 1336385,
+      "sha256": "c3769cb2d68eaaca6c0d93d4eca82d21efd15ed4bdccf71d644f449da7627eaa"
+    },
+    {
+      "path": "proofs/v81/screens/v81_08_02_my_home_interior_quest_and_3d_trophy_1920x1080.png",
+      "bytes": 984303,
+      "sha256": "0d8b4407345d86e8695e6c48f7d5f58f66420996f925380912d82484f85e9b67"
+    },
+    {
+      "path": "proofs/v81/screens/v81_08_03_rpg_mobile_390x844_zero_overlap.png",
+      "bytes": 274329,
+      "sha256": "5c3dc6ee692f4c6d9168f7022246f1f96b8a54b1c90932c2bb3915be97ac9025"
+    }
+  ],
+  "gates": {
+    "frozen17Files": {
+      "frozenFilesInLock": 17,
+      "checks": 34,
+      "failures": 0,
+      "zeroDrift": true
+    },
+    "lexicalPurityGate": {
+      "mode": "whole-repo",
+      "filesScanned": 4920,
+      "denyListTerms": 42,
+      "totalHits": 0,
+      "filesWithHits": 0,
+      "allowlistedHits": 13,
+      "pass": true
+    }
+  },
+  "credit": "A PROVADIA Production.",
+  "qaCleanup": {
+    "ok": true,
+    "passportId": "QA-LOOPBACK-V81-SEC8-WORLDWIDE-RPG-05C410E8",
+    "cleaned": {
+      "deletedQuests": 12,
+      "deletedTrophies": 2,
+      "deletedProfile": 1
+    }
+  },
+  "completedAtUtc": "2026-12-25T08:15:38.827Z",
+  "allPassed": true
+}

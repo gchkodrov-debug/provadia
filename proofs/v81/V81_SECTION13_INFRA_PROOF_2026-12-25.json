@@ -1,0 +1,737 @@
+{
+  "schema": "provadia.v81.section13.infrastructure_backbone_proof.v1",
+  "release": "v81.6.0",
+  "startedAtUtc": "2026-12-25T08:27:45.691Z",
+  "completedAtUtc": "2026-12-25T08:28:11.582Z",
+  "totalElapsedMs": 25890.64,
+  "allChecksPassed": true,
+  "spendUsd": "0.00",
+  "publicIdentity": "Citizen Passport",
+  "credit": "A PROVADIA Production.",
+  "constitutionalGates": {
+    "frozen17Files": {
+      "frozenFilesInLock": 17,
+      "checks": 34,
+      "failures": 0,
+      "zeroDrift": true
+    },
+    "lexicalPurity": {
+      "mode": "whole-repo",
+      "filesScanned": 4924,
+      "denyListTerms": 42,
+      "totalHits": 0,
+      "filesWithHits": 0,
+      "allowlistedHits": 13,
+      "pass": true
+    },
+    "model1AndModel2NeverRestarted": true,
+    "publicSandboxIngressHttpStatus": 403
+  },
+  "pillarA_privateSandboxComputer": {
+    "systemdUnit": "provadia-autonomous-governor.service",
+    "activeState": "active",
+    "bindAddress": "127.0.0.1:4596",
+    "sandboxUser": {
+      "username": "provadia",
+      "uid": 999,
+      "gid": 986
+    },
+    "systemdLimits": {
+      "memoryMax": "4G",
+      "cpuQuota": "150%",
+      "restartPolicy": "on-failure"
+    },
+    "modelsOnline": {
+      "router_4680": {
+        "online": true,
+        "status": 200,
+        "latencyMs": 2.3
+      },
+      "model1_4681": {
+        "online": true,
+        "status": 200,
+        "latencyMs": 2.4
+      },
+      "model2_4682": {
+        "online": true,
+        "status": 200,
+        "latencyMs": 2.6
+      },
+      "model3_4683_residentDispatcher": {
+        "online": true,
+        "status": 200,
+        "latencyMs": 2.9
+      }
+    },
+    "tools6Verified": {
+      "exec_python_via_4683": {
+        "ok": true,
+        "uid": 999,
+        "cwd": "/opt/provadia/runtime_state/private_sandbox_computer/workspace",
+        "llmNote": "",
+        "seal": "0e89cd8bff79a3083d70385aca4ff9712ca80ab7d98dab424163843ad2240dd6"
+      },
+      "exec_node_via_4680": {
+        "ok": true,
+        "uid": 999,
+        "exactBigInt": "134910",
+        "seal": "73104d89de8ee65fd4a8e1d0f4010f253f630cdcc3416c9d74aaa0102ae5b9ce"
+      },
+      "exec_bash_allowlisted_via_4681": {
+        "ok": true,
+        "stdout": "Linux x86_64",
+        "paperclipTicketId": "PC-1958D8CAAD90"
+      },
+      "read_write_workspace_via_4682": {
+        "ok": true,
+        "sha256": "8a04580b95b474e64d6c98bbbcfddd9e1853bb59a7a2b9e9558b732ed349a6a9",
+        "paperclipTicketId": "PC-986B213D8260"
+      },
+      "run_evolution_stage": {
+        "ok": true,
+        "verifierScore": "100/100"
+      },
+      "verify_playwright": {
+        "ok": true,
+        "httpStatus": 200
+      }
+    },
+    "firewallBlocksVerified": {
+      "frozenFile17Blocked": "FIREWALL_BLUEPRINT_LOCK_17_FROZEN",
+      "secretsPathBlocked": "FIREWALL_SECRETS_ACCESS_FORBIDDEN"
+    },
+    "captainEmergencyControlsVerified": {
+      "unauthenticatedHttpStatus": 401,
+      "pauseTested": true,
+      "killSwitchTested": true,
+      "resumedHandsOff24x7": true
+    }
+  },
+  "pillarB_software333Evolution": {
+    "verifiedModulesCount": 36,
+    "requiredModulesCount": 36,
+    "masterPlate6Path": "assets/master_plates/master_plate_06_sw333.png",
+    "masterPlate6Sha256": "732dcac283ce2155fed280204cbf7cb4291bd1550439830049ed72c63b074841",
+    "sourceDoc221Plate06JpgSha256": "30dae58ce8662ba419a3602a7f441e7b1786af24e9dc9b745f56d30807098b66",
+    "fullJob": {
+      "jobId": "EVO-MY2Q9S1L-B4B2",
+      "verifierScore": "100/100",
+      "verifierVerdict": "APPROVED_100_OF_100",
+      "receiptSha256": "101570e218bb51eb1150c568bbd427bcafde1b9d4cd092881e3f85656ef857f3",
+      "totalElapsedMs": 86.6,
+      "sseStreamVerified": true
+    },
+    "individualStages": {
+      "stage1": {
+        "status": 200,
+        "stageCode": "STAGE_1_RESEARCH_AND_SPEC",
+        "score": "OK",
+        "elapsedMs": 5.92
+      },
+      "stage2": {
+        "status": 200,
+        "stageCode": "STAGE_2_ARCHITECTURE_FACTORY",
+        "score": "OK",
+        "elapsedMs": 0.1
+      },
+      "stage3": {
+        "status": 200,
+        "stageCode": "STAGE_3_CIVILIZATION_AND_PARCEL_FORGE",
+        "score": "OK",
+        "elapsedMs": 0.39
+      },
+      "stage4": {
+        "status": 200,
+        "stageCode": "STAGE_4_APP_FACTORY_240FRAME_AND_UGC",
+        "score": "OK",
+        "elapsedMs": 0.4
+      },
+      "stage5": {
+        "status": 200,
+        "stageCode": "STAGE_5_DEFAULT_REJECT_100_VERIFIER",
+        "score": "100/100",
+        "elapsedMs": 50.39
+      }
+    }
+  },
+  "pillarC_all12Subsystems": {
+    "subsystemsPassing": 12,
+    "subsystemsTotal": 12,
+    "subsystemsHealth": {
+      "01_paperclip_and_4680_ram_guard": {
+        "ok": true,
+        "sqliteWalPath": "/opt/provadia/runtime_state/paperclip_council_v81.sqlite",
+        "walExists": true,
+        "maxAllowedHostRssGiB": 23.5,
+        "simultaneousHeavyModelsLoaded": 1,
+        "hostTotalRamGiB": 31.34,
+        "hostFreeRamGiB": 23.87,
+        "models": {
+          "router_4680": {
+            "online": true,
+            "status": 200,
+            "latencyMs": 1.6
+          },
+          "model1_4681": {
+            "online": true,
+            "status": 200,
+            "latencyMs": 2
+          },
+          "model2_4682": {
+            "online": true,
+            "status": 200,
+            "latencyMs": 1.5
+          },
+          "model3_4683_residentDispatcher": {
+            "online": true,
+            "status": 200,
+            "latencyMs": 2.1
+          }
+        }
+      },
+      "02_liquid_metal_self_healer": {
+        "ok": true,
+        "systemdActive": true,
+        "pid": 1407539,
+        "sweepElapsedMs": 24.825,
+        "subSecondGuaranteeMet": true,
+        "protectedRoutesVerified": 19,
+        "reapedStalledWorkersCount": 0,
+        "merkleRoot": "366ba97f791df459617ea63ee378cc6ab3f722affc8791543684533e55ed2668"
+      },
+      "03_hdc_10016_and_world_ledger": {
+        "ok": true,
+        "hdcDimensions": 10016,
+        "hdcEntitiesCount": 14333,
+        "measuredRecallMs": 1.365,
+        "subMillisecondTargetMet": false,
+        "journalMerkleRoot": "2760b00128eb3de65e0d98b33d83d564a92dbccce88a1afb32e5fad95a90dcc6",
+        "worldLedgerDbPath": "/opt/provadia/runtime_state/world_evolution_ledger.db",
+        "persistedStructures": 4,
+        "persistedSandboxJobs": 70,
+        "sampleHitsCount": 3
+      },
+      "04_local_search_qa_and_voice_4570": {
+        "ok": true,
+        "localSearch": {
+          "searxngClientWired": true,
+          "searxngDaemonLive": false,
+          "localFts5KnowledgeVaultActive": true,
+          "externalPaidSearchCalls": 0
+        },
+        "magnitudeDomQaRunner": {
+          "wiredViaHeadlessLock": true,
+          "legacyOllama11434Calls": 0,
+          "legacyOpenRouterCalls": 0
+        },
+        "voice4570": {
+          "ok": true,
+          "sttWhisperLoaded": true,
+          "sttModel": "ggml-base.en.bin",
+          "ttsKokoroLoaded": true,
+          "ttsEngine": "Kokoro-82M v1.0 ONNX (Apache-2.0) via kokoro-js",
+          "piperLocalDirPresent": true
+        }
+      },
+      "05_lwin_async_event_bus_wa01_wa30": {
+        "ok": true,
+        "envelopeSchema": "LwinEnvelopeV1",
+        "districtsRegistered": 30,
+        "districtRange": "WA01..WA30",
+        "quietWhenIdle": true,
+        "activePollingTimers": 0,
+        "envelopesProcessedInSession": 0,
+        "activeSseSubscribers": 0,
+        "walletSigningAllowedForAi": false
+      },
+      "06_nexus_registry_and_hostinger_services": {
+        "ok": true,
+        "totalSupervised": 25,
+        "healthyCount": 25,
+        "allHealthy": true,
+        "services": [
+          {
+            "id": "nexus",
+            "unit": "provadia-nexus.service",
+            "role": "NEXUS Registry & UI",
+            "port": 3000,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407868,
+            "memoryMiB": 13.9,
+            "healthy": true
+          },
+          {
+            "id": "api_v12",
+            "unit": "provadia-api-v12.service",
+            "role": "Civilization API v12 & File 218 Agents",
+            "port": 4535,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407673,
+            "memoryMiB": 108.3,
+            "healthy": true
+          },
+          {
+            "id": "room_v21",
+            "unit": "provadia-room-adapter.service",
+            "role": "Room v21 Switch Adapter",
+            "port": 4539,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407680,
+            "memoryMiB": 2.2,
+            "healthy": true
+          },
+          {
+            "id": "voice_4570",
+            "unit": "provadia-voice-4570.service",
+            "role": "Local Voice Hub (whisper.cpp + Kokoro-82M)",
+            "port": 4570,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407783,
+            "memoryMiB": 23.6,
+            "healthy": true
+          },
+          {
+            "id": "gateway_4572",
+            "unit": "provadia-model-agentd.service",
+            "role": "v72/v81 Live Gateway & WS Shards",
+            "port": 4572,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1436244,
+            "memoryMiB": 468.5,
+            "healthy": true
+          },
+          {
+            "id": "hotbus_4575",
+            "unit": "provadia-all-softwares-hotbus.service",
+            "role": "495 Always-Hot Software Bus",
+            "port": 4575,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1408132,
+            "memoryMiB": 395.3,
+            "healthy": true
+          },
+          {
+            "id": "checkout_4578",
+            "unit": "provadia-live-checkout.service",
+            "role": "Two-Regime Checkout, Shield & 5-Doors OTA",
+            "port": 4578,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1436283,
+            "memoryMiB": 32.2,
+            "healthy": true
+          },
+          {
+            "id": "support_bot_4579",
+            "unit": "provadia-support-bot.service",
+            "role": "@ProvadiaSupportBot Desk",
+            "port": 4579,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407592,
+            "memoryMiB": 16.1,
+            "healthy": true
+          },
+          {
+            "id": "computer_4595",
+            "unit": "provadia-computer.service",
+            "role": "Citizen Computer Service",
+            "port": 4595,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407593,
+            "memoryMiB": 11.7,
+            "healthy": true
+          },
+          {
+            "id": "autonomous_governor_4596",
+            "unit": "provadia-autonomous-governor.service",
+            "role": "Private Sandbox Computer for 3 Models",
+            "port": 4596,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1434796,
+            "memoryMiB": 246.9,
+            "healthy": true
+          },
+          {
+            "id": "clerk_4680",
+            "unit": "provadia-clerk-4680.service",
+            "role": "Storefront Clerk & Bindwidth Router",
+            "port": 4680,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1408170,
+            "memoryMiB": 3698.7,
+            "healthy": true
+          },
+          {
+            "id": "model1_4681",
+            "unit": "provadia-model1-llama.service",
+            "role": "Model #1 Qwen3-30B-A3B Architect",
+            "port": 4681,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1408007,
+            "memoryMiB": 9736,
+            "healthy": true
+          },
+          {
+            "id": "model2_4682",
+            "unit": "provadia-model2-llama.service",
+            "role": "Model #2 Qwen3.6-35B-A3B Agentic Coder",
+            "port": 4682,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1408055,
+            "memoryMiB": 10057.5,
+            "healthy": true
+          },
+          {
+            "id": "model3_4683",
+            "unit": "provadia-model3-llama.service",
+            "role": "Model #3 DeepSeek-R1-Distill-Qwen-1.5B 24/7 Dispatcher",
+            "port": 4683,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407975,
+            "memoryMiB": 1001.6,
+            "healthy": true
+          },
+          {
+            "id": "chain777111_8577",
+            "unit": "provadia-chain-777111.service",
+            "role": "Sovereign EVM Chain 777111 RPC",
+            "port": 8577,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407669,
+            "memoryMiB": 84.6,
+            "healthy": true
+          },
+          {
+            "id": "solnik_8730",
+            "unit": "provadia-solnik.service",
+            "role": "Solnik MCR-0150 Core",
+            "port": 8730,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407693,
+            "memoryMiB": 7.8,
+            "healthy": true
+          },
+          {
+            "id": "members_8731",
+            "unit": "provadia-members.service",
+            "role": "Members Service",
+            "port": 8731,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407633,
+            "memoryMiB": 4,
+            "healthy": true
+          },
+          {
+            "id": "gatehouse_mainnet_8740",
+            "unit": "provadia-gatehouse-mainnet.service",
+            "role": "Gatehouse Mainnet",
+            "port": 8740,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407591,
+            "memoryMiB": 5.1,
+            "healthy": true
+          },
+          {
+            "id": "gatehouse_devnet_8742",
+            "unit": "provadia-gatehouse-devnet.service",
+            "role": "Gatehouse Devnet",
+            "port": 8742,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407561,
+            "memoryMiB": 4.8,
+            "healthy": true
+          },
+          {
+            "id": "solnik_brain_8750",
+            "unit": "provadia-solnik-brain.service",
+            "role": "Solnik Brain Host",
+            "port": 8750,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407817,
+            "memoryMiB": 14.6,
+            "healthy": true
+          },
+          {
+            "id": "army_mcp_8760",
+            "unit": "provadia-army-mcp.service",
+            "role": "Army MCP Server",
+            "port": 8760,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407532,
+            "memoryMiB": 5.4,
+            "healthy": true
+          },
+          {
+            "id": "shim_11435",
+            "unit": "provadia-shim.service",
+            "role": "Solnik Shim",
+            "port": 11435,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407699,
+            "memoryMiB": 5.7,
+            "healthy": true
+          },
+          {
+            "id": "liquid_healer",
+            "unit": "provadia-liquid-healer.service",
+            "role": "<1.5s SHA-256 Liquid-Metal Healer",
+            "port": null,
+            "portListening": null,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407539,
+            "memoryMiB": 27.2,
+            "healthy": true
+          },
+          {
+            "id": "director_supervisor_v79",
+            "unit": "provadia-director-supervisor-v79.service",
+            "role": "Sovereign Director Supervisor (LEARNING_DRY_RUN)",
+            "port": null,
+            "portListening": null,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1431316,
+            "memoryMiB": 14.6,
+            "healthy": true
+          },
+          {
+            "id": "coturn_3478",
+            "unit": "coturn.service",
+            "role": "RFC 5766 STUN/TURN Spatial WebRTC Relay",
+            "port": 3478,
+            "portListening": true,
+            "activeState": "active",
+            "subState": "running",
+            "pid": 1407536,
+            "memoryMiB": 5.5,
+            "healthy": true
+          }
+        ]
+      },
+      "07_multiplayer_101_ws_rooms_and_coturn_webrtc": {
+        "ok": true,
+        "wsRoomShardsConfigured": 101,
+        "wsRoomRange": "ROOM-001..ROOM-101",
+        "wsUpgradePath": "/ws/rooms/:roomId",
+        "activeRoomsOccupied": 0,
+        "activeConnectedPeers": 0,
+        "coturnServiceActive": true,
+        "coturnStunUdp3478Probe": {
+          "ok": true,
+          "responseTypeHex": "0x101",
+          "responseBytes": 100,
+          "latencyMs": 4.67
+        },
+        "webrtcPrivacyLaw": {
+          "version": "21.1.0-rc1",
+          "maxPartySeats": 4,
+          "micDefaultOff": true,
+          "cameraDefaultOff": true,
+          "voiceRecordingEnabled": false,
+          "serverSideRecordingEnabled": false,
+          "serverSideRecordingBytes": 0
+        }
+      },
+      "08_usee001_spatial_parcel_cadastre": {
+        "ok": true,
+        "remodelParcelsConnected": 18,
+        "wa26CadastreConnected": true,
+        "sampleLotAreaSqm": 576,
+        "sampleBuildableAreaSqm": 361
+      },
+      "09_ome001_omniforge_v8_and_ugc_engine": {
+        "ok": true,
+        "orderId": "OME-001",
+        "version": "8.0.0-rc1",
+        "renderClass": "CLASS_A_PROCEDURAL_3D",
+        "cudaVideoWorkerAttached": false,
+        "fakeGpuRenderBadges": 0,
+        "projectsLoaded": 3,
+        "continuityEntitiesLocked": 7
+      },
+      "10_oauth_6platform_and_w19_529sku_scheduler": {
+        "ok": true,
+        "platformsCount": 6,
+        "platforms": [
+          "YOUTUBE",
+          "TIKTOK",
+          "INSTAGRAM",
+          "FACEBOOK",
+          "THREADS",
+          "X"
+        ],
+        "w19CatalogSkusCount": 529,
+        "watchdogMaxStrikesAutoPause": 3,
+        "publishingGate": "REHEARSAL",
+        "oauthKeysConfigured": false,
+        "livePublishingArmed": false,
+        "exactBigIntCommissionConservation": true
+      },
+      "11_chain777111_rpc_and_solana_file195_quote": {
+        "ok": true,
+        "chain777111": {
+          "ok": true,
+          "chainIdHex": "0xbdb97",
+          "chainIdDec": 777111,
+          "blockNumber": 51,
+          "publicContractsReady": 22,
+          "customBridgeFrozen": true,
+          "walletSigningAllowedForAi": false
+        },
+        "solanaFile195QuoteProbe": {
+          "provadiaMint": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
+          "poolAddress": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
+          "pointOneSolLamportsExact": "100000000",
+          "quotedPrvAtomicUnits": "19933430336",
+          "customBridgeFrozen": true,
+          "signAllowed": false
+        }
+      },
+      "12_five_doors_hybrid_pqc_ota_updater": {
+        "ok": true,
+        "otaManifestVersion": "81.6.0",
+        "signatureScheme": "HYBRID-ED25519-FIPS204-ML-DSA-65-FIPS205-SLH-DSA-128F",
+        "doorsCount": 5,
+        "all5NativeDoorsPresent": true,
+        "ed25519Verified": true,
+        "mlDsa65Present": true,
+        "doorsMerkleRootSha256": "ab8459f8ea6ee73cd41d9a978c6f246696fa50ef9623fa7e9b2330b5fcfd74c9"
+      }
+    },
+    "ws101RoomsAndWebrtcProof": {
+      "room001LocalAndPublicWssVerified": true,
+      "room101Verified": true,
+      "outOfRangeRoom102Rejected404": true,
+      "webrtcPeerSignalRelayed": true,
+      "coturnStunUdp3478": {
+        "ok": true,
+        "responseTypeHex": "0x101",
+        "responseBytes": 100,
+        "latencyMs": 0.86
+      },
+      "serverSideRecordingBytes": 0
+    },
+    "usee001ValidationProof": {
+      "validParcelHttp200": 200,
+      "overHeightRejectedHttp422": 422
+    },
+    "omniforgeProof": {
+      "renderClass": "CLASS_A_PROCEDURAL_3D",
+      "fakeGpuRenderBadges": 0,
+      "surgicalEditPreservedShots": 3,
+      "ugcPackageSha256": "638e722e1afc52c4b0d1c8513b4dc666a0a5f1539a0229943631a3be6115c51e"
+    },
+    "solanaAndChain777111Proof": {
+      "chainIdHex": "0xbdb97",
+      "pointOneSolLamports": "100000000",
+      "quotedPrvAtomicUnits": "19933430336",
+      "crossChainBridgeRejectedHttp403": 403
+    },
+    "fiveDoorsHybridPqcOtaProof": {
+      "otaManifestVersion": "81.6.0",
+      "doorsCount": 5,
+      "ed25519Verified": true,
+      "mlDsa65UpstreamPresent": true,
+      "doorsMerkleRootSha256": "ab8459f8ea6ee73cd41d9a978c6f246696fa50ef9623fa7e9b2330b5fcfd74c9"
+    }
+  },
+  "screenshots": {
+    "shot1_software333": {
+      "path": "proofs/v81/screens/v81_13_01_software_333_evolution_master_plate6_1920x1080.png",
+      "bytes": 1955525,
+      "sha256": "124eb2d50c04d92b3683b7ef65adaf5d8d4ef9248748342510bb181bb278b4b0",
+      "consoleErrorsCount": 0,
+      "domAudit": {
+        "title": "PROVADIA SOFTWARE #333 — EVOLUTION 5-STAGE AUTONOMOUS FACTORY OS",
+        "plateNaturalWidth": 1344,
+        "plateNaturalHeight": 756,
+        "modulesBadge": "36/36 MODULES",
+        "verifierBadge": "STEERING-WHEEL FENCE: 100/100 PASS",
+        "jobHeadline": "JOB EVO-MY2Q9TWK-4013 · APPROVED_100_OF_100 (100/100) · 98.53 ms · $0.00 FREE",
+        "jobScore": "100/100",
+        "jobId": "EVO-MY2Q9TWK-4013"
+      }
+    },
+    "shot2_computer35": {
+      "path": "proofs/v81/screens/v81_13_02_computer_35_offline_wasm_assets_1920x1080.png",
+      "bytes": 442060,
+      "sha256": "9877002528c35af5786710c5d49b7832c07a627ba64004aaa072517f9a8ff8a1",
+      "failedAssetsCount": 0,
+      "consoleErrorsCount": 0,
+      "domAudit": {
+        "title": "PROVADIA v23.0 — The Computer Inside the Website (/computer/)",
+        "badgeText": "OFFLINE CACHE READY (35/35)",
+        "offlineReadyAttr": "true",
+        "audit": {
+          "offlineReady": true,
+          "requiredTotal": 35,
+          "requiredCached": 35,
+          "missingRequired": [],
+          "optionalTotal": 12,
+          "optionalCached": 12,
+          "missingOptional": []
+        }
+      }
+    },
+    "shot3_captainSandbox": {
+      "path": "proofs/v81/screens/v81_13_03_captain_autonomous_governor_feed_and_killswitch_1920x1080.png",
+      "bytes": 404130,
+      "sha256": "158d42b2369e9c515eda6c7d9d6ff44916690ddd2983d34bb70cc14fdef75a15",
+      "consoleErrorsCount": 0,
+      "domAudit": {
+        "title": "PROVADIA — CAPTAIN ENTRANCE & SUPREME OWNER COCKPIT | RESTRICTED",
+        "cockpitUnlocked": true,
+        "handsOffMode": "AUTONOMOUS 24/7",
+        "model3Status": "24/7 HOT (:4683)",
+        "ramGuardStatus": "MAX 1 HEAVY (:4680)",
+        "jobsWalStatus": "33 IN WAL",
+        "feedRowsRendered": 10,
+        "hasKillSwitchBtn": true
+      }
+    }
+  }
+}

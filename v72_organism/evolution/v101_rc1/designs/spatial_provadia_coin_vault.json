@@ -1,0 +1,175 @@
+{
+  "id": "provadia_coin_eternal_archive_vault",
+  "title": "PROVADIA Coin · 01 The Eternal Archive",
+  "subtitle": "Golden Mechanical Vault & Electric-Cyan Spatial Intelligence",
+  "archetype": "sovereign_coin_vault",
+  "bloom": { "strength": 0.56, "radius": 0.38, "threshold": 0.74 },
+  "hologram": { "beamHeight": 2.35, "beamRadiusTop": 0.92, "beamRadiusBottom": 0.22, "reticleRadius": 1.38 },
+  "cameraPreset": { "pos": [0.0, 1.42, 3.65], "target": [0.15, 0.25, 0.0] },
+  "functionalBindings": [
+    {
+      "id": "fn_archive_kb",
+      "semioticCode": "ARC-01",
+      "title": "The Eternal Archive · FTS5 Knowledge Base",
+      "subtitle": "Live Indexed PROVADIA Research & Contradiction Ledger",
+      "dataSource": "researchArchive"
+    },
+    {
+      "id": "fn_physics_validation",
+      "semioticCode": "PHY-02",
+      "title": "SymPy + Pint Mechanical Validation",
+      "subtitle": "45mm Pocket Mass & Cantilever Beam Safety Audit",
+      "dataSource": "physics"
+    },
+    {
+      "id": "fn_delivery_ledger",
+      "semioticCode": "LDG-03",
+      "title": "AI Army & MIOS Delivery Ledger",
+      "subtitle": "Solnik MCR-0150 SHA-256 Hash-Chained Seal",
+      "dataSource": "coordinationLedger"
+    },
+    {
+      "id": "fn_bench_inference",
+      "semioticCode": "CPU-04",
+      "title": "Offline Examination & Local CPU AI",
+      "subtitle": "Playwright Runtime Probes & MIT llama.cpp Q4_K_M",
+      "dataSource": "examinationAndInference"
+    }
+  ],
+  "parts": [
+    {
+      "name": "coin_sovereign_latch_face",
+      "label": "PROVADIA Sovereign Face Seal (Click to Unfold / Reassemble)",
+      "semioticCode": "SEAL-31",
+      "role": "activation_latch",
+      "shape": "beveled_disc",
+      "materialIndex": 0,
+      "params": { "radius": 0.62, "height": 0.085, "segs": 48, "bevel": 0.025 },
+      "restPos": [0, 0.28, 0],
+      "sepOffset": [0, 0.96, 0],
+      "sepRotEuler": [0, 0.785, 0],
+      "spinSpeed": [0, 0.22, 0]
+    },
+    {
+      "name": "coin_outer_crown_gear",
+      "label": "Outer Sovereign Chronometer Gear Ring",
+      "semioticCode": "G-01",
+      "role": "mechanism",
+      "shape": "gear_ring",
+      "materialIndex": 0,
+      "params": { "majorR": 0.88, "innerR": 0.72, "height": 0.075, "teeth": 32, "toothDepth": 0.055 },
+      "restPos": [0, 0.14, 0],
+      "sepOffset": [0, 0.56, 0],
+      "sepRotEuler": [0, -0.5, 0],
+      "spinSpeed": [0, -0.35, 0]
+    },
+    {
+      "name": "coin_bronze_escapement_gear",
+      "label": "Dark Bronze Escapement Ring",
+      "semioticCode": "G-02",
+      "role": "mechanism",
+      "shape": "gear_ring",
+      "materialIndex": 1,
+      "params": { "majorR": 0.74, "innerR": 0.56, "height": 0.065, "teeth": 24, "toothDepth": 0.048 },
+      "restPos": [0, 0.04, 0],
+      "sepOffset": [0, 0.28, 0],
+      "sepRotEuler": [0, 0.6, 0],
+      "spinSpeed": [0, 0.48, 0]
+    },
+    {
+      "name": "coin_electrum_vernier_ring",
+      "label": "Electrum Astrolabe Vernier Ring",
+      "semioticCode": "G-03",
+      "role": "mechanism",
+      "shape": "torus_gimbal",
+      "materialIndex": 4,
+      "params": { "majorR": 0.98, "minorR": 0.028, "segs": 48, "axis": "y" },
+      "restPos": [0, -0.02, 0],
+      "sepOffset": [0, 0.06, 0],
+      "sepRotEuler": [0.18, 0, -0.14],
+      "spinSpeed": [0, 0.30, 0]
+    },
+    {
+      "name": "coin_cyan_archive_core",
+      "label": "Eternal Archive Electric-Cyan Hologram Emitter",
+      "semioticCode": "CORE-01",
+      "role": "core",
+      "shape": "octa_prism",
+      "materialIndex": 3,
+      "params": { "radius": 0.22, "height": 0.44 },
+      "restPos": [0, 0.08, 0],
+      "sepOffset": [0, 0.40, 0],
+      "sepRotEuler": [0, 1.57, 0],
+      "spinSpeed": [0, 0.95, 0]
+    },
+    {
+      "name": "chamber_01_eternal_archive",
+      "label": "01 The Eternal Archive Chamber (Knowledge Graph)",
+      "semioticCode": "ARC-01",
+      "role": "function_chamber",
+      "functionBinding": "fn_archive_kb",
+      "shape": "chamber_pod",
+      "materialIndex": 0,
+      "params": { "sx": 0.28, "sy": 0.14, "sz": 0.32 },
+      "restPos": [0.58, 0.04, 0.0],
+      "sepOffset": [0.58, 0.36, 0.18],
+      "sepRotEuler": [0, -0.3, 0.12],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "chamber_02_physics_forge",
+      "label": "SymPy + Pint Structural Physics Chamber",
+      "semioticCode": "PHY-02",
+      "role": "function_chamber",
+      "functionBinding": "fn_physics_validation",
+      "shape": "chamber_pod",
+      "materialIndex": 1,
+      "params": { "sx": 0.28, "sy": 0.14, "sz": 0.32 },
+      "restPos": [-0.58, 0.04, 0.0],
+      "sepOffset": [-0.58, 0.36, 0.18],
+      "sepRotEuler": [0, 0.3, -0.12],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "chamber_03_delivery_seal",
+      "label": "MIOS Delivery Ledger Seal Chamber",
+      "semioticCode": "LDG-03",
+      "role": "function_chamber",
+      "functionBinding": "fn_delivery_ledger",
+      "shape": "chamber_pod",
+      "materialIndex": 0,
+      "params": { "sx": 0.28, "sy": 0.14, "sz": 0.32 },
+      "restPos": [0.0, 0.04, 0.58],
+      "sepOffset": [0.0, 0.22, 0.62],
+      "sepRotEuler": [0.16, 0, 0],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "chamber_04_local_inference",
+      "label": "Playwright & Local CPU AI Chamber",
+      "semioticCode": "CPU-04",
+      "role": "function_chamber",
+      "functionBinding": "fn_bench_inference",
+      "shape": "chamber_pod",
+      "materialIndex": 1,
+      "params": { "sx": 0.28, "sy": 0.14, "sz": 0.32 },
+      "restPos": [0.0, 0.04, -0.58],
+      "sepOffset": [0.0, 0.22, -0.62],
+      "sepRotEuler": [-0.16, 0, 0],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "coin_black_keel_base",
+      "label": "Layer 30 Obsidian Black Keel Base",
+      "semioticCode": "KEEL-30",
+      "role": "base",
+      "shape": "beveled_disc",
+      "materialIndex": 2,
+      "params": { "radius": 0.94, "height": 0.11, "segs": 48, "bevel": 0.03 },
+      "restPos": [0, -0.14, 0],
+      "sepOffset": [0, -0.42, 0],
+      "sepRotEuler": [0, -0.35, 0],
+      "spinSpeed": [0, 0, 0]
+    }
+  ]
+}

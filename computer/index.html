@@ -681,12 +681,37 @@
       }
     }
 
+    async function ensureAll35ComputerAssetsCached() {
+      if (typeof caches === 'undefined') return false;
+      try {
+        const cache = await caches.open(COMPUTER_CACHE_NAME);
+        const existingKeys = await cache.keys();
+        const existingPaths = new Set(existingKeys.map((r) => {
+          try { return new URL(r.url).pathname; } catch (_) { return r.url; }
+        }));
+        const allTargets = [...REQUIRED_PATHS, ...OPTIONAL_PATHS].filter((u) => !existingPaths.has(u));
+        const BATCH = 8;
+        for (let i = 0; i < allTargets.length; i += BATCH) {
+          const slice = allTargets.slice(i, i + BATCH);
+          await Promise.all(slice.map(async (u) => {
+            try {
+              const resp = await fetch(u, { cache: 'no-cache' });
+              if (resp && resp.ok && resp.status === 200) {
+                await cache.put(u, resp.clone());
+              }
+            } catch (_) {}
+          }));
+        }
+      } catch (_) {}
+      return checkOfflineCacheStatus();
+    }
+
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      navigator.serviceWorker.register('/sw.js').then(() => {
+      navigator.serviceWorker.register('/computer/sw_computer.js', { scope: '/computer/' }).then(() => {
         checkOfflineCacheStatus();
       }).catch(() => {});
     }
-    checkOfflineCacheStatus();
+    ensureAll35ComputerAssetsCached();
     setInterval(checkOfflineCacheStatus, 2500);
 
     // 3. Strict Sign-In Gate Check (works Online AND Offline in Airplane Mode using localStorage session!)

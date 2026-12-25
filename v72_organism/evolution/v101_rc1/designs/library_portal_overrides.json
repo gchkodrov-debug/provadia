@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "targetObject": "house_object_library_portal",
+  "operator": "Citizen / House Bench Correction Pass",
+  "notes": "Demonstrates Stage 3 operator override workflow: renames auto-detected panels to architectural names and converts twin timber doors from linear slide to outward hinge swing around their bronze strap hinges.",
+  "parts": [
+    {
+      "id": "part_01_crown_arch",
+      "label": "Carved Stone Arch & Transom Window",
+      "reason": "Named upper masonry arch and backlit library scroll transom"
+    },
+    {
+      "id": "part_02_left_panel",
+      "label": "Left Bronze-Hinged Timber Door",
+      "pivot": [-0.36, 0, 0.04],
+      "allowedMovement": {
+        "axis": "hinge_Y",
+        "type": "hinge_swing",
+        "openVector": [-0.14, 0, 0.34],
+        "openEulerRad": [0, -1.15, 0]
+      },
+      "reason": "Corrected pivot to left bronze hinge edge and increased outward door swing angle"
+    },
+    {
+      "id": "part_03_right_panel",
+      "label": "Right Bronze-Hinged Timber Door",
+      "pivot": [0.36, 0, 0.04],
+      "allowedMovement": {
+        "axis": "hinge_Y",
+        "type": "hinge_swing",
+        "openVector": [0.14, 0, 0.34],
+        "openEulerRad": [0, 1.15, 0]
+      },
+      "reason": "Corrected pivot to right bronze hinge edge and mirrored outward swing angle"
+    },
+    {
+      "id": "part_06_base_threshold",
+      "label": "Stone Entrance Steps & Cobble Apron",
+      "allowedMovement": {
+        "axis": "+Z",
+        "type": "translate",
+        "openVector": [0, -0.06, 0.24]
+      },
+      "reason": "Kept entrance steps sliding gently forward rather than dropping vertically"
+    }
+  ]
+}

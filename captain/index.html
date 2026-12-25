@@ -144,6 +144,7 @@
         <button id="autonomy-toggle-btn" class="autonomy-master-btn">● FULL AUTONOMOUS 24/7: ON</button>
         <button id="instant-pause-btn" class="btn-chip">⏸ Instant Pause</button>
         <button id="trigger-build-btn" class="btn-gold">⚡ Build Next Hot Software (#336+) Now</button>
+        <a class="btn-chip" href="/softwares/333_evolution_engine_os.html">#333 EVOLUTION OS</a>
         <a class="btn-chip" href="/softwares/suite_334.html">#334 Robotics Studio</a>
         <a class="btn-chip" href="/softwares/suite_335.html">#335 Centaur 1M OLAP</a>
         <a class="btn-chip" href="/dashboard/">Citizen View</a>
@@ -240,6 +241,27 @@
         </div>
         <div class="ledger-list" id="ban-ledger-out" style="font-size:12px;white-space:pre-wrap;"></div>
       </section>
+
+      <!-- 6. v81.6.0 Section 13.2 — Private Sandbox Execution Computer (127.0.0.1:4596 · :4683 DeepSeek-R1 24/7 Dispatcher) -->
+      <section class="panel" id="sandbox-governor-panel">
+        <h3>6. Private Sandbox Execution Computer (:4683 R1 24/7 · 127.0.0.1:4596)</h3>
+        <div class="kv-grid">
+          <div class="kv-box">Hands-Off Mode<b id="st-sbx-mode">AUTONOMOUS 24/7</b></div>
+          <div class="kv-box">:4683 DeepSeek-R1<b id="st-sbx-m3">RESIDENT HOT</b></div>
+          <div class="kv-box">31 GiB RAM Guard<b id="st-sbx-ram">1 HEAVY SLOT MAX</b></div>
+          <div class="kv-box">Sandbox Jobs WAL<b id="st-sbx-jobs">0 SEALED</b></div>
+        </div>
+        <div style="font-size:10.8px;color:#d6ceb8;line-height:1.42;" id="sbx-status-line">
+          Unprivileged sandbox (`provadia` uid 999 · MemoryMax=4G · CPUQuota=150% · 127.0.0.1:4596 only · HTTP 403 on public ingress). Hands-off by default; use emergency controls below only if needed.
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <button type="button" class="btn-chip" id="btn-sbx-pause">⏸ Pause Sandbox</button>
+          <button type="button" class="btn-chip" id="btn-sbx-resume">▶ Resume 24/7</button>
+          <button type="button" class="btn-gold" id="btn-sbx-killswitch" style="background:linear-gradient(180deg,#ef4444,#991b1b);border-color:#fca5a5;color:#fff;">🛑 Emergency Kill-Switch</button>
+          <button type="button" class="btn-chip" id="btn-sbx-refresh">↻ Refresh Feed</button>
+        </div>
+        <div class="ledger-list" id="sbx-feed-list" style="max-height:210px;"></div>
+      </section>
     </main>
   </div>
 
@@ -330,7 +352,54 @@
         <span style="color:var(--cyan);font-size:9.5px;font-weight:700;">${c.status}</span>
       </div>
     `).join('');
+
+    await refreshSandboxGovernorFeed();
   }
+
+  async function refreshSandboxGovernorFeed() {
+    try {
+      const feed = await apiCaptain('/api/v81/infra/governor/feed?limit=10');
+      const modeEl = document.getElementById('st-sbx-mode');
+      if (feed.killSwitchEngaged) {
+        modeEl.textContent = 'KILL-SWITCH ENGAGED';
+        modeEl.style.color = 'var(--crimson)';
+      } else if (feed.paused) {
+        modeEl.textContent = 'PAUSED BY CAPTAIN';
+        modeEl.style.color = 'var(--gold-hi)';
+      } else {
+        modeEl.textContent = 'AUTONOMOUS 24/7';
+        modeEl.style.color = 'var(--emerald)';
+      }
+      const m3Online = feed.sandboxDaemon?.models?.model3_4683_residentDispatcher?.online;
+      document.getElementById('st-sbx-m3').textContent = m3Online ? '24/7 HOT (:4683)' : 'PROBING (:4683)';
+      document.getElementById('st-sbx-ram').textContent = `MAX ${feed.simultaneousHeavyModelsLoaded || 1} HEAVY (:4680)`;
+      document.getElementById('st-sbx-jobs').textContent = `${feed.totalJobsExecuted ?? (feed.recentJobs || []).length} IN WAL`;
+      const box = document.getElementById('sbx-feed-list');
+      box.innerHTML = (feed.recentJobs || []).map((j) => `
+        <div class="skill-item">
+          <div>
+            <b>${j.tool_name} · ${j.caller_model}</b>
+            <small>${j.job_id} · stdout sha256:${String(j.stdout_sha256 || '').slice(0, 14)}… · ${Number(j.elapsed_ms || 0).toFixed(1)}ms</small>
+          </div>
+          <span style="color:${j.passed ? 'var(--emerald)' : 'var(--crimson)'};font-size:10px;font-weight:800;">${j.passed ? 'PASS' : 'BLOCKED'}</span>
+        </div>
+      `).join('') || '<div class="skill-item"><small>Awaiting autonomous shift jobs…</small></div>';
+    } catch (_) {}
+  }
+
+  document.getElementById('btn-sbx-pause').onclick = async () => {
+    await apiCaptain('/api/v81/infra/governor/control', 'POST', { action: 'PAUSE' });
+    await refreshSandboxGovernorFeed();
+  };
+  document.getElementById('btn-sbx-resume').onclick = async () => {
+    await apiCaptain('/api/v81/infra/governor/control', 'POST', { action: 'RESUME' });
+    await refreshSandboxGovernorFeed();
+  };
+  document.getElementById('btn-sbx-killswitch').onclick = async () => {
+    await apiCaptain('/api/v81/infra/governor/control', 'POST', { action: 'KILL_SWITCH' });
+    await refreshSandboxGovernorFeed();
+  };
+  document.getElementById('btn-sbx-refresh').onclick = () => refreshSandboxGovernorFeed();
 
   document.getElementById('auth-form').onsubmit = async (e) => {
     e.preventDefault();

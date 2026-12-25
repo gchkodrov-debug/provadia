@@ -32,6 +32,18 @@ import {
 import { handleV80CommerceHttpRequest } from '../../src/commerce/v80_commerce_http_routes.mjs';
 import { AdAndUgcSafetyModerationGateV80, scanTextRules } from '../../src/security/ad_and_ugc_safety_moderation_gate_v80.mjs';
 import { createRemodelService } from '../../src/remodel/v80_remodel_http_routes.mjs';
+// v81.4.0 Section 11 — 10-Floor 3D World Marketplace Supertall High-Rise & Zero-Warehouse Global Shipping
+import { MarketplaceTowerAndShippingEngineV81 } from '../../src/commerce/v81_marketplace_tower_and_global_shipping.mjs';
+import { handleV81MarketplaceHttpRequest } from '../../src/commerce/v81_marketplace_http_routes.mjs';
+// v81.1.0 Section 8 — Worldwide & Every-Property RPG Quest Gaming Engine (citizen_cloud_state.sqlite)
+import { WorldwidePropertyAndOceanRpgEngineV81 } from '../../src/rpg/v81_worldwide_property_and_ocean_rpg.mjs';
+import { handleV81RpgHttpRequest } from '../../src/rpg/v81_rpg_http_routes.mjs';
+// v81.2.0 Section 9 — Universal Multi-Modal World Travel & Open-Road Driving Engine (citizen_cloud_state.sqlite)
+import { MultimodalWorldTravelEngineV81 } from '../../src/travel/v81_multimodal_world_travel.mjs';
+import { handleV81TravelHttpRequest } from '../../src/travel/v81_travel_http_routes.mjs';
+// v81.3.0 Section 10 — Paid Private Yacht & Cruise Liner Ownership + Citizen Maritime Tourism & Charter Business Economy
+import { MaritimeCharterAndTourismEngineV81 } from '../../src/commerce/v81_maritime_charter_and_tourism_economy.mjs';
+import { handleV81MaritimeHttpRequest } from '../../src/commerce/v81_maritime_http_routes.mjs';
 // v81.5.0 Section 12 — GATE-00 auth lock: verified-passport sessions, one-citizen binding, permanent bans + auto-ban hooks
 import { getGateAuthLockForKernel } from '../../src/security/gate00_auth_lock_v81.mjs';
 import { AsyncLocalStorage } from 'node:async_hooks';
@@ -777,6 +789,24 @@ const v80Commerce = new UnifiedCommerceEngineV80({
 });
 // === v80 SECTION 5 / 4.6: DUAL-MODE REMODEL STUDIO persistence (citizen_cloud_state.sqlite, USEE-001 envelope, moderation) ===
 const v80Remodel = createRemodelService({ db: cloudStateDb, commerce: v80Commerce, gate: v80ModerationGate, signer: v80ModerationGate.signer, shieldKernel });
+// === v81.4.0 SECTION 11: 10-FLOOR 3D WORLD MARKETPLACE SUPERTALL HIGH-RISE & GLOBAL SHIPPING ENGINE ===
+const v81Marketplace = new MarketplaceTowerAndShippingEngineV81({
+  dbPath: path.join(V80_COMMERCE_DIR, 'v81_marketplace_tower.sqlite'),
+  moderationGate: v80ModerationGate,
+  signer: v80ModerationGate.signer,
+  usdPerPrv: () => getCurrentProvadiaMarketUsdRate(),
+});
+// === v81.1.0 SECTION 8: WORLDWIDE & EVERY-PROPERTY RPG QUEST GAMING ENGINE (citizen_cloud_state.sqlite) ===
+const v81Rpg = new WorldwidePropertyAndOceanRpgEngineV81({ db: cloudStateDb });
+// === v81.2.0 SECTION 9: UNIVERSAL MULTI-MODAL WORLD TRAVEL & OPEN-ROAD DRIVING ENGINE (citizen_cloud_state.sqlite) ===
+const v81Travel = new MultimodalWorldTravelEngineV81({ db: cloudStateDb });
+// === v81.3.0 SECTION 10: PAID PRIVATE YACHT, CRUISE LINER & SUBMARINE OWNERSHIP + MARITIME CHARTER ECONOMY ===
+const v81Maritime = new MaritimeCharterAndTourismEngineV81({
+  dbPath: path.join(V80_COMMERCE_DIR, 'v81_maritime_charter.sqlite'),
+  moderationGate: v80ModerationGate,
+  signer: v80ModerationGate.signer,
+  usdPerPrv: () => getCurrentProvadiaMarketUsdRate(),
+});
 // === v81 Section 12: GATE-00 auth lock on the shared Shield SQLite ===
 const gateLock = getGateAuthLockForKernel(shieldKernel);
 gateLock.initQaLoopbackKey(); // ephemeral 0600 loopback-QA HMAC key, regenerated on every boot
@@ -1505,6 +1535,58 @@ const server = http.createServer(async (req, res) => {
     }
     if (await handleV80CommerceHttpRequest(req, res, p, req.method, { engine: v80Commerce, gate: v80ModerationGate, sendJson, readRawBody, url, resolvePassport: resolveV80Passport })) {
       return;
+    }
+
+    // === 8C. v81.4.0 SECTION 11: 10-FLOOR WORLD MARKETPLACE SUPERTALL & ZERO-WAREHOUSE SHIPPING (/api/v81/marketplace/* & /api/v81/shipping/*) ===
+    if (p.startsWith('/api/v81/marketplace') || p.startsWith('/api/v81/shipping')) {
+      const sessionHdr = String(req.headers['x-provadia-session'] || '').trim();
+      const mktBan = gateLock.checkoutBanGate({ sessionToken: sessionHdr, passportHeader: req.headers['x-citizen-passport'] || '', walletAddresses: [], req });
+      if (mktBan) {
+        const { httpStatus, ...payload } = mktBan;
+        return sendJson(req, res, httpStatus, payload);
+      }
+      if (await handleV81MarketplaceHttpRequest(req, res, p, req.method, { engine: v81Marketplace, sendJson, readRawBody, url, resolvePassport: resolveV80Passport })) {
+        return;
+      }
+    }
+
+    // === 8D. v81.1.0 SECTION 8: WORLDWIDE & EVERY-PROPERTY RPG QUEST ENGINE (/api/v81/rpg/*) ===
+    if (p.startsWith('/api/v81/rpg')) {
+      const sessionHdr = String(req.headers['x-provadia-session'] || '').trim();
+      const rpgBan = gateLock.checkoutBanGate({ sessionToken: sessionHdr, passportHeader: req.headers['x-citizen-passport'] || '', walletAddresses: [], req });
+      if (rpgBan) {
+        const { httpStatus, ...payload } = rpgBan;
+        return sendJson(req, res, httpStatus, payload);
+      }
+      if (await handleV81RpgHttpRequest(req, res, p, req.method, { engine: v81Rpg, gateLock, sendJson, readRawBody, url })) {
+        return;
+      }
+    }
+
+    // === 8E. v81.2.0 SECTION 9: UNIVERSAL MULTI-MODAL WORLD TRAVEL & OPEN-ROAD DRIVING ENGINE (/api/v81/travel/*) ===
+    if (p.startsWith('/api/v81/travel')) {
+      const sessionHdr = String(req.headers['x-provadia-session'] || '').trim();
+      const travelBan = gateLock.checkoutBanGate({ sessionToken: sessionHdr, passportHeader: req.headers['x-citizen-passport'] || '', walletAddresses: [], req });
+      if (travelBan) {
+        const { httpStatus, ...payload } = travelBan;
+        return sendJson(req, res, httpStatus, payload);
+      }
+      if (await handleV81TravelHttpRequest(req, res, p, req.method, { engine: v81Travel, gateLock, sendJson, readRawBody, url })) {
+        return;
+      }
+    }
+
+    // === 8F. v81.3.0 SECTION 10: PAID PRIVATE YACHT & CRUISE LINER OWNERSHIP + MARITIME TOURISM & CHARTER ECONOMY (/api/v81/maritime/*) ===
+    if (p.startsWith('/api/v81/maritime')) {
+      const sessionHdr = String(req.headers['x-provadia-session'] || '').trim();
+      const maritimeBan = gateLock.checkoutBanGate({ sessionToken: sessionHdr, passportHeader: req.headers['x-citizen-passport'] || '', walletAddresses: [], req });
+      if (maritimeBan) {
+        const { httpStatus, ...payload } = maritimeBan;
+        return sendJson(req, res, httpStatus, payload);
+      }
+      if (await handleV81MaritimeHttpRequest(req, res, p, req.method, { engine: v81Maritime, gateLock, sendJson, readRawBody, url, resolvePassport: resolveV80Passport })) {
+        return;
+      }
     }
 
     // === 9. SECTION 31 & 33.1: SHARED SOVEREIGN SHIELD API (/api/security/* & /api/shield/*) ===

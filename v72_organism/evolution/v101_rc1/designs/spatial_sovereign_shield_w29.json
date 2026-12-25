@@ -1,0 +1,175 @@
+{
+  "id": "world_29_the_sovereign_shield",
+  "title": "World 29 · The Sovereign Shield",
+  "subtitle": "Interlocking Armored Defense, NIST FIPS 203/204/205 PQC & Living Evidence Interface",
+  "archetype": "sovereign_shield_aegis",
+  "bloom": { "strength": 0.58, "radius": 0.40, "threshold": 0.72 },
+  "hologram": { "beamHeight": 2.50, "beamRadiusTop": 1.02, "beamRadiusBottom": 0.24, "reticleRadius": 1.48 },
+  "cameraPreset": { "pos": [0.20, 1.42, 3.75], "target": [0.18, 0.28, 0.0] },
+  "functionalBindings": [
+    {
+      "id": "fn_shield_identity",
+      "semioticCode": "SHD-01",
+      "title": "Identity, RFC 6238 2FA & Passkey Gate",
+      "subtitle": "Verified Live Synthetic Auth, Replay Block & Clone Defense",
+      "dataSource": "shieldIdentity"
+    },
+    {
+      "id": "fn_shield_pqc",
+      "semioticCode": "PQC-02",
+      "title": "NIST FIPS 203 / 204 / 205 PQC Core",
+      "subtitle": "Live Measured ML-KEM-768, ML-DSA-65 & SLH-DSA Benchmarks",
+      "dataSource": "shieldPqc"
+    },
+    {
+      "id": "fn_shield_isolation",
+      "semioticCode": "ISO-03",
+      "title": "29-World & Solnik Firewall + Wallet Guard",
+      "subtitle": "Verified Non-Privilege Solnik Lock & Non-Custodial Boundary",
+      "dataSource": "shieldIsolation"
+    },
+    {
+      "id": "fn_shield_backup",
+      "semioticCode": "DR-04",
+      "title": "PQ-Signed Backup Recovery & Supply Chain",
+      "subtitle": "Verified Wipe-Restore Drill, Dependencies & Zero-PII Logs",
+      "dataSource": "shieldBackupSupply"
+    }
+  ],
+  "parts": [
+    {
+      "name": "shield_sovereign_crest_latch",
+      "label": "World 29 Sovereign Aegis Seal (Click to Separate / Reassemble Shield)",
+      "semioticCode": "W29-SEAL",
+      "role": "activation_latch",
+      "shape": "beveled_disc",
+      "materialIndex": 0,
+      "params": { "radius": 0.54, "height": 0.11, "segs": 6, "bevel": 0.03 },
+      "restPos": [0, 0.42, 0],
+      "sepOffset": [0, 0.88, 0],
+      "sepRotEuler": [0, 1.047, 0],
+      "spinSpeed": [0, 0.25, 0]
+    },
+    {
+      "name": "shield_outer_obsidian_aegis",
+      "label": "Outer Interlocking Obsidian Defense Ring",
+      "semioticCode": "RNG-01",
+      "role": "mechanism",
+      "shape": "gear_ring",
+      "materialIndex": 2,
+      "params": { "majorR": 0.96, "innerR": 0.78, "height": 0.095, "teeth": 18, "toothDepth": 0.068 },
+      "restPos": [0, 0.16, 0],
+      "sepOffset": [0, 0.48, 0],
+      "sepRotEuler": [0, -0.52, 0],
+      "spinSpeed": [0, -0.32, 0]
+    },
+    {
+      "name": "shield_gold_bastion_ring",
+      "label": "Molten-Gold Sovereign Bastion Gear",
+      "semioticCode": "RNG-02",
+      "role": "mechanism",
+      "shape": "gear_ring",
+      "materialIndex": 0,
+      "params": { "majorR": 0.80, "innerR": 0.62, "height": 0.075, "teeth": 24, "toothDepth": 0.052 },
+      "restPos": [0, 0.04, 0],
+      "sepOffset": [0, 0.22, 0],
+      "sepRotEuler": [0, 0.62, 0],
+      "spinSpeed": [0, 0.42, 0]
+    },
+    {
+      "name": "shield_bronze_vertical_barrier",
+      "label": "Aged Bronze Meridian Containment Gimbal",
+      "semioticCode": "GMB-29",
+      "role": "mechanism",
+      "shape": "torus_gimbal",
+      "materialIndex": 1,
+      "params": { "majorR": 0.92, "minorR": 0.034, "segs": 48, "axis": "z" },
+      "restPos": [0, 0.14, 0],
+      "sepOffset": [0, 0.30, 0],
+      "sepRotEuler": [0.24, 0.48, 0],
+      "spinSpeed": [0, 0.36, 0.15]
+    },
+    {
+      "name": "shield_cyan_pqc_core",
+      "label": "Electric-Blue Post-Quantum Entropy Core",
+      "semioticCode": "CORE-29",
+      "role": "core",
+      "shape": "octa_prism",
+      "materialIndex": 3,
+      "params": { "radius": 0.24, "height": 0.50 },
+      "restPos": [0, 0.14, 0],
+      "sepOffset": [0, 0.40, 0],
+      "sepRotEuler": [0, 1.57, 0],
+      "spinSpeed": [0, 1.05, 0]
+    },
+    {
+      "name": "bastion_01_identity_gate",
+      "label": "Identity, 2FA & Passkey Bastion",
+      "semioticCode": "SHD-01",
+      "role": "function_chamber",
+      "functionBinding": "fn_shield_identity",
+      "shape": "chamber_pod",
+      "materialIndex": 0,
+      "params": { "sx": 0.30, "sy": 0.18, "sz": 0.30 },
+      "restPos": [0.64, 0.08, 0.0],
+      "sepOffset": [0.62, 0.34, 0.22],
+      "sepRotEuler": [0, -0.35, 0.14],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "bastion_02_pqc_vault",
+      "label": "NIST FIPS 203/204/205 PQC Bastion",
+      "semioticCode": "PQC-02",
+      "role": "function_chamber",
+      "functionBinding": "fn_shield_pqc",
+      "shape": "chamber_pod",
+      "materialIndex": 1,
+      "params": { "sx": 0.30, "sy": 0.18, "sz": 0.30 },
+      "restPos": [-0.64, 0.08, 0.0],
+      "sepOffset": [-0.62, 0.34, 0.22],
+      "sepRotEuler": [0, 0.35, -0.14],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "bastion_03_isolation_wall",
+      "label": "29-World & Solnik Firewall Bastion",
+      "semioticCode": "ISO-03",
+      "role": "function_chamber",
+      "functionBinding": "fn_shield_isolation",
+      "shape": "chamber_pod",
+      "materialIndex": 2,
+      "params": { "sx": 0.30, "sy": 0.18, "sz": 0.30 },
+      "restPos": [0.0, 0.08, 0.64],
+      "sepOffset": [0.0, 0.22, 0.64],
+      "sepRotEuler": [0.18, 0, 0],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "bastion_04_recovery_supply",
+      "label": "PQ Backup Recovery & Supply-Chain Bastion",
+      "semioticCode": "DR-04",
+      "role": "function_chamber",
+      "functionBinding": "fn_shield_backup",
+      "shape": "chamber_pod",
+      "materialIndex": 4,
+      "params": { "sx": 0.30, "sy": 0.18, "sz": 0.30 },
+      "restPos": [0.0, 0.08, -0.64],
+      "sepOffset": [0.0, 0.22, -0.64],
+      "sepRotEuler": [-0.18, 0, 0],
+      "spinSpeed": [0, 0, 0]
+    },
+    {
+      "name": "shield_obsidian_foundation",
+      "label": "World 29 Armored Obsidian Foundation Plinth",
+      "semioticCode": "BASE-29",
+      "role": "base",
+      "shape": "beveled_disc",
+      "materialIndex": 2,
+      "params": { "radius": 1.02, "height": 0.14, "segs": 12, "bevel": 0.04 },
+      "restPos": [0, -0.18, 0],
+      "sepOffset": [0, -0.44, 0],
+      "sepRotEuler": [0, -0.30, 0],
+      "spinSpeed": [0, 0, 0]
+    }
+  ]
+}

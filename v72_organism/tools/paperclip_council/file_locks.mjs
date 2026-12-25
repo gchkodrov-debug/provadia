@@ -19,7 +19,7 @@ export const DEFAULT_PAPERCLIP_DB_PATH = path.join(
 export function openPaperclipWalDb(dbPath = DEFAULT_PAPERCLIP_DB_PATH) {
   const resolved = path.resolve(dbPath);
   if (
-    resolved.startsWith('/opt/provadia') ||
+    (resolved.startsWith('/opt/provadia') && !resolved.startsWith('/opt/provadia/runtime_state/')) ||
     resolved.startsWith('/srv/provadia') ||
     resolved.startsWith('/var/www')
   ) {

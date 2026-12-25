@@ -29,6 +29,7 @@ import { getTriadHealthStatus, queryStorefrontClerk4680, selectTriadTier } from 
 import { MANI_G101_G102_TOOLKIT, buildV51CitizenWorldForgeGlb, executeUsee001ParcelPlacement, ALL_29_SKILL_BINDINGS, ALL_30_SKILL_BINDINGS } from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
 import { CONSTITUTIONAL_GATE } from '/opt/provadia/v78/gemini_v78_gateway_strict_receipt_and_router_patch.mjs';
 import { UNIFIED_30_SKILLS_REGISTRY, UNIFIED_SKILLS_REGISTRY, executeUnifiedSkill, detectAllSkillTriggersInPrompt, runHotSkuWithRealInput } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
+import { createV81InfraBackboneHub } from '../../src/infra/v81_infra_backbone_routes.mjs';
 
 let handleShieldHttpRequestFn = null;
 async function ensureShieldHttpHandlerLoaded() {
@@ -183,6 +184,17 @@ let activeOrchestratorProfileId = profilesConfig.defaultBootProfileId || 'orches
 let nextAutonomousSoftwareNum = 336;
 let nextAutonomousGoldenIndex = 180;
 let latestGovernorStatus = runAutonomousGovernorCycle({ repoRoot: ROOT, connectome: hotBus.connectome });
+const v81InfraHub = createV81InfraBackboneHub({
+  repoRoot: ROOT,
+  hotBus,
+  worldLedger,
+  verifyCaptainAuth,
+  getAutonomy24x7Enabled: () => autonomy24x7Enabled,
+  setAutonomy24x7Enabled: (val) => { autonomy24x7Enabled = Boolean(val); },
+  applyCors,
+  sendJson,
+  readJsonBody,
+});
 
 async function runSingleAutonomousResearchAndBuildStep() {
   const radar = await executeModelSkill('skill.deep_research_trend_radar');
@@ -341,6 +353,12 @@ const server = http.createServer(async (req, res) => {
 
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const p = url.pathname.replace(/\/+$/, '') || '/';
+
+  // === 00A. PROVADIA v81.6.0 SECTION 13 INFRASTRUCTURE BACKBONE (/api/v81/infra/*, /api/v81/evolution/*, /api/v81/omniforge/*, /api/v81/ota/*, /api/coin/solana/quote) ===
+  if (p.startsWith('/api/v81/') || p === '/api/coin/solana/quote') {
+    const handledV81 = await v81InfraHub.handleHttpRequest(req, res, url, p);
+    if (handledV81 !== false) return;
+  }
 
   // === 00. SOVEREIGN SHIELD HTTP ROUTES (/api/security/* & /api/shield/*) ===
   if (p.startsWith('/api/security/') || p === '/api/security' || p.startsWith('/api/shield/') || p === '/api/shield') {
@@ -1055,7 +1073,18 @@ const server = http.createServer(async (req, res) => {
   return sendJson(req, res, 404, { ok: false, error: 'V72_ROUTE_NOT_FOUND', path: p });
 });
 
+const origServerOn = server.on.bind(server);
+server.on = (event, listener) => {
+  if (event === 'upgrade') {
+    return origServerOn('upgrade', (req, socket, head) => {
+      if (v81InfraHub.handleRoomWebSocketUpgrade(req, socket)) return;
+      return listener(req, socket, head);
+    });
+  }
+  return origServerOn(event, listener);
+};
 livingMatrixHub.attachWebSocketUpgrade(server);
+server.on = origServerOn;
 
 server.listen(PORT, HOST, () => {
   console.log(`[v72-live-gateway] ${hotBus.skusOrdered.length} Always-Hot Softwares, Living Matrix WS/SSE & 12 Skills LIVE on http://${HOST}:${PORT}`);

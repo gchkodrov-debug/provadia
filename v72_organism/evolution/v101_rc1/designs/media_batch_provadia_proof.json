@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "PROVADIA EVOLUTION Universal File & Media Processing Proof Batch",
+  "reportPath": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/batch_report.json",
+  "jobs": [
+    {
+      "op": "img-remove-bg",
+      "input": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/inputs/105_coin_closed.png",
+      "output": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/105_coin_nobg.png"
+    },
+    {
+      "op": "img-compress",
+      "input": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/inputs/105_coin_closed.png",
+      "output": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/105_coin_compressed.webp",
+      "width": 1280,
+      "quality": 84
+    },
+    {
+      "op": "marketing-pack",
+      "input": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/provadia_coin/renders/02_full_31_layer_stack_30_gaps.png",
+      "outputDir": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/marketing_pack"
+    },
+    {
+      "op": "video-extract-frames",
+      "input": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/ugc_provadia_coin/exports/provadia_coin_youtube_16x9_en-US.webm",
+      "outputDir": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/video_frames",
+      "maxFrames": 8,
+      "makeGif": true
+    },
+    {
+      "op": "audio-normalize",
+      "input": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/ugc_provadia_coin/audio/voice_en-US.wav",
+      "output": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/voice_en-US_normalized_16dbfs.wav",
+      "targetRmsDbfs": -16.0,
+      "fadeMs": 80
+    },
+    {
+      "op": "pdf-create-from-images",
+      "title": "PROVADIA EVOLUTION — 31-Layer Coin & Solnik Genie Proof Dossier",
+      "inputs": [
+        "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/provadia_coin/renders/01_assembled_beside_105.png",
+        "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/provadia_coin/renders/02_full_31_layer_stack_30_gaps.png",
+        "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/provadia_coin/renders/04_closeup_black_keel_layer30.png",
+        "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/solnik_genie_sessions/solnik_genie_live_3d_proof.png"
+      ],
+      "output": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/PROVADIA_EVOLUTION_Visual_Proof.pdf"
+    },
+    {
+      "op": "pdf-split",
+      "input": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/PROVADIA_EVOLUTION_Visual_Proof.pdf",
+      "output": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/PROVADIA_EVOLUTION_Executive_2pg.pdf",
+      "startPage": 1,
+      "endPage": 2
+    },
+    {
+      "op": "pdf-merge",
+      "inputs": [
+        "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/PROVADIA_EVOLUTION_Executive_2pg.pdf",
+        "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/PROVADIA_EVOLUTION_Visual_Proof.pdf"
+      ],
+      "output": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/PROVADIA_EVOLUTION_Merged.pdf"
+    },
+    {
+      "op": "pdf-compress",
+      "input": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/PROVADIA_EVOLUTION_Visual_Proof.pdf",
+      "output": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/PROVADIA_EVOLUTION_Compressed.pdf"
+    },
+    {
+      "op": "pdf-extract-text",
+      "input": "C:/Users/User/Downloads/PROVADIA-29-Instrument-Designs.pdf",
+      "output": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/dossier_29_extracted_text.json"
+    },
+    {
+      "op": "data-convert",
+      "mode": "json-to-csv",
+      "input": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/provadia_coin/scientific_validation.json",
+      "output": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/provadia_31_layers_mechanics.csv"
+    },
+    {
+      "op": "data-convert",
+      "mode": "md-to-html",
+      "input": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/VERIFICATION_REPORT.md",
+      "output": "C:/Users/User/EngineMCP/deliveries/PROVADIA_EVOLUTION_v1_0_0/out/media_proof/VERIFICATION_REPORT.html"
+    }
+  ]
+}

@@ -10,19 +10,26 @@
 export const V80_LOADER_VERSION = '80.0.0-overhaul-loader';
 
 export const V80_SLOTS = [
-  { slot: 'pbr',          file: './v80_pbr_materials_and_atmosphere.mjs',                 owner: 'WORLD_A', enabled: true },
-  { slot: 'architecture', file: './v80_architecture_facades_highrises_and_interiors.mjs', owner: 'WORLD_A', enabled: true },
-  { slot: 'characters',   file: './v80_rigged_characters_286.mjs',                         owner: 'WORLD_A', enabled: true },
-  { slot: 'vehicles',     file: './v80_vehicles_transit_and_drive_controller.mjs',         owner: 'WORLD_B', enabled: true },
-  { slot: 'starport',     file: './v80_starport_shuttle_and_orbital_city.mjs',             owner: 'WORLD_B', enabled: true },
-  { slot: 'kinetic',      file: './v80_kinetic_living_signature.mjs',                      owner: 'KINETIC', enabled: true },
-  { slot: 'remodel',      file: './v80_dual_mode_remodel_studio.mjs',                      owner: 'REMODEL_4_6', enabled: true },
-  { slot: 'commerce',     file: './v80_unified_commerce_ui.mjs',                           owner: 'COMMERCE_4_3', enabled: true },
-  { slot: 'vaultPortals', file: './v80_vault_video_portals.mjs',                           owner: 'VAULT_6_2', enabled: true }
+  { slot: 'earthGate',        file: './v81_earth_input_gate.mjs',                              owner: 'V81_EARTH',       enabled: true },
+  { slot: 'pbr',              file: './v80_pbr_materials_and_atmosphere.mjs',                  owner: 'WORLD_A',         enabled: true },
+  { slot: 'architecture',     file: './v80_architecture_facades_highrises_and_interiors.mjs',  owner: 'WORLD_A',         enabled: true },
+  { slot: 'characters',       file: './v80_rigged_characters_286.mjs',                          owner: 'WORLD_A',         enabled: true },
+  { slot: 'vehicles',         file: './v80_vehicles_transit_and_drive_controller.mjs',          owner: 'WORLD_B',         enabled: true },
+  { slot: 'starport',         file: './v80_starport_shuttle_and_orbital_city.mjs',              owner: 'WORLD_B',         enabled: true },
+  { slot: 'kinetic',          file: './v80_kinetic_living_signature.mjs',                       owner: 'KINETIC',         enabled: true },
+  { slot: 'remodel',          file: './v80_dual_mode_remodel_studio.mjs',                       owner: 'REMODEL_4_6',     enabled: true },
+  { slot: 'commerce',         file: './v80_unified_commerce_ui.mjs',                            owner: 'COMMERCE_4_3',    enabled: true },
+  { slot: 'vaultPortals',     file: './v80_vault_video_portals.mjs',                            owner: 'VAULT_6_2',       enabled: true },
+  { slot: 'earth',            file: './v81_animated_earth_and_deep_ocean_engine.mjs',          owner: 'V81_EARTH',       enabled: true },
+  { slot: 'marketplaceTower', file: './v81_world_marketplace_highrise_and_global_shipping.mjs',owner: 'V81_MARKETPLACE', enabled: true },
+  { slot: 'worldRpg',         file: './v81_worldwide_property_and_ocean_rpg_engine.mjs',       owner: 'V81_RPG',         enabled: true },
+  { slot: 'multimodalTravel', file: './v81_multimodal_world_travel_engine.mjs',                owner: 'V81_TRAVEL',      enabled: true },
+  { slot: 'maritimeCharter',  file: './v81_maritime_charter_and_tourism_economy.mjs',          owner: 'V81_MARITIME',    enabled: true }
 ];
 
 export async function mountV80Overhaul(baseCtx = {}) {
   const apis = (window.__v80Apis = window.__v80Apis || {});
+  window.__v81Apis = apis;
   const stats = (window.__v80Stats = window.__v80Stats || {});
   stats.loaderVersion = V80_LOADER_VERSION;
   stats.ready = false;

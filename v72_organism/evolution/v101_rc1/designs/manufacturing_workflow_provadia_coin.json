@@ -1,0 +1,96 @@
+{
+  "name": "PROVADIA Coin 31-Layer Multi-Worker Certification & Delivery Pipeline",
+  "assetLabel": "31-Layer PROVADIA Coin (EVOLUTION v1.0.0)",
+  "description": "Coordinated by Solnik (MCR-0150) across MIOS bench workers and PROVADIA AI Army roles: verifies GLB assets, SymPy+Pint physics, Playwright 10-probe runtime examination, SQLite FTS5 research knowledge base, universal media proof batch, and seals a tamper-evident SHA-256 delivery ledger receipt.",
+  "jobs": [
+    {
+      "id": "job_01_fabricator_glb_audit",
+      "workerId": "mios_fabricator",
+      "capability": "glb_audit",
+      "priority": 10,
+      "dependsOn": [],
+      "description": "Audit master, desktop, and mobile GLB integrity and SHA-256 digests for the 31-layer PROVADIA coin",
+      "task": {
+        "assetDir": "out/provadia_coin"
+      }
+    },
+    {
+      "id": "job_02_physicist_science_check",
+      "workerId": "mios_physicist",
+      "capability": "science",
+      "priority": 20,
+      "dependsOn": ["job_01_fabricator_glb_audit"],
+      "description": "Execute offline SymPy + Pint symbolic calculus, mass/inertia budget, cantilever beam, and gear train verification",
+      "task": {
+        "assetDir": "out/provadia_coin"
+      }
+    },
+    {
+      "id": "job_03_examiner_playwright_probes",
+      "workerId": "mios_examiner",
+      "capability": "examine",
+      "priority": 30,
+      "dependsOn": ["job_01_fabricator_glb_audit"],
+      "description": "Execute reproducible 10-probe Playwright browser examination (zero external network, 100% reassembly match, FPS)",
+      "task": {
+        "assetDir": "out/provadia_coin"
+      }
+    },
+    {
+      "id": "job_04_archivist_knowledge_check",
+      "workerId": "mios_archivist",
+      "capability": "research",
+      "priority": 40,
+      "dependsOn": ["job_02_physicist_science_check"],
+      "description": "Query offline SQLite FTS5 PROVADIA knowledge base to confirm Black Keel mint seal & dossier alignment",
+      "task": {
+        "args": [
+          "query",
+          "--db",
+          "out/research_kb/provadia_knowledge.sqlite",
+          "--q",
+          "Black Keel mint seal PROVADIA"
+        ]
+      }
+    },
+    {
+      "id": "job_05_media_smith_batch_audit",
+      "workerId": "mios_media_smith",
+      "capability": "media_audit",
+      "priority": 45,
+      "dependsOn": ["job_01_fabricator_glb_audit"],
+      "description": "Verify Universal File & Media Processing 12-job offline proof report",
+      "task": {
+        "batchReportPath": "out/media_proof/batch_report.json"
+      }
+    },
+    {
+      "id": "job_06_delivery_clerk_seal_ledger",
+      "workerId": "mios_delivery_clerk",
+      "capability": "seal_delivery",
+      "priority": 90,
+      "dependsOn": [
+        "job_02_physicist_science_check",
+        "job_03_examiner_playwright_probes",
+        "job_04_archivist_knowledge_check",
+        "job_05_media_smith_batch_audit"
+      ],
+      "description": "Seal SHA-256 hash-chained delivery record covering 3D GLBs, kinematics, SymPy+Pint science, Playwright exam, research intelligence, and media batch",
+      "task": {
+        "artifacts": [
+          "out/provadia_coin/model.glb",
+          "out/provadia_coin/model.desktop.glb",
+          "out/provadia_coin/model.mobile.glb",
+          "out/provadia_coin/parts.json",
+          "out/provadia_coin/motion.json",
+          "out/provadia_coin/motion_graphics.json",
+          "out/provadia_coin/kinematics_and_collision.json",
+          "out/provadia_coin/scientific_validation.json",
+          "out/provadia_coin/examination_report.json",
+          "out/research_kb/research_intelligence_report.json",
+          "out/media_proof/batch_report.json"
+        ]
+      }
+    }
+  ]
+}

@@ -615,6 +615,27 @@ export class SovereignDirectorSupervisor extends EventEmitter {
   close() {
     try { this.db.close(); } catch {}
   }
+
+  /**
+   * Section 13.2 (v81.6.0): Deterministic Constitutional Guard for Private Sandbox Execution Computer
+   * invoked before any tool call from Model #1 (:4681), Model #2 (:4682), or Model #3 (:4683 DeepSeek-R1).
+   */
+  evaluatePrivateSandboxToolGuard({ toolName = '', callerModel = '', params = {} } = {}) {
+    const serialized = typeof params === 'string' ? params : JSON.stringify(params || {});
+    return this.evaluateConstitutionalFirewall({
+      threadId: `sandbox:${callerModel}:${toolName}`,
+      title: `${callerModel} -> ${toolName}`,
+      proposedCommand: serialized,
+      targetPath: String(params?.path || params?.relPath || params?.targetPath || ''),
+    });
+  }
+}
+
+export function createSandboxFirewallGuard(blueprintLockPath = DEFAULT_BLUEPRINT_LOCK_PATH) {
+  const frozenFiles = loadBlueprintFrozenFiles(blueprintLockPath);
+  const stub = Object.create(SovereignDirectorSupervisor.prototype);
+  stub.frozenFiles = frozenFiles;
+  return (req) => stub.evaluatePrivateSandboxToolGuard(req);
 }
 
 export default SovereignDirectorSupervisor;

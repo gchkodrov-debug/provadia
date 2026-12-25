@@ -1,0 +1,510 @@
+{
+  "schemaVersion": "1.0.0",
+  "designId": "provadia_coin_31_layers_v1",
+  "title": "PROVADIA — The Civilization in One Coin (31-Layer Vertical Instrument)",
+  "axis": "+Y",
+  "units": "meters",
+  "provenanceSummary": {
+    "soleReconstructionInput": {
+      "fileRef": "file 105",
+      "role": "sole_image_input_to_reconstruction",
+      "localPath": "inputs/105_coin_closed.png"
+    },
+    "historicalAlignmentReference": {
+      "fileRef": "file 106",
+      "role": "six_layer_historical_reference_for_vertical_alignment_not_fed_to_generator",
+      "localPath": "inputs/106_historical_6layer_ref.png"
+    },
+    "visualComparisons": [
+      {
+        "fileRef": "file 120",
+        "role": "visual_comparison_reference_not_fed_to_generator",
+        "driveFolder": "https://drive.google.com/drive/folders/1kDCVhI1_Ar4Lxsk0IHLHlxKHVtGigKua"
+      },
+      {
+        "fileRef": "file 121",
+        "role": "visual_comparison_reference_not_fed_to_generator",
+        "driveFolder": "https://drive.google.com/drive/folders/1kDCVhI1_Ar4Lxsk0IHLHlxKHVtGigKua"
+      }
+    ],
+    "constructionBrief": {
+      "title": "PROVADIA-29-Instrument-Designs.pdf (7 December 2026) + Founder 31-Layer Assembly Order",
+      "driveUrl": "https://drive.google.com/file/d/1yJCUt-bXVsFVEc5Xwq3W80M5h0O9ijzY/view",
+      "localSource": "C:/Users/User/Downloads/PROVADIA-29-Instrument-Designs.pdf"
+    }
+  },
+  "geometrySpec": {
+    "coinRadiusMeters": 1.0,
+    "closedLayerPitchMeters": 0.0145,
+    "openLayerGapMeters": 0.145,
+    "layerThicknessMeters": 0.0125,
+    "brokenStairAngleRad": 0.55,
+    "totalLayers": 31,
+    "totalGapsAtFullSeparation": 30
+  },
+  "layers": [
+    {
+      "index": 1,
+      "id": "layer_01_eternal_archive",
+      "worldName": "The Eternal Archive",
+      "instrumentName": "The Unending Leaf",
+      "instrumentType": "unending_leaf",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Splayed black stone leaves unfolding past coin diameter",
+      "summary": "A fault through the bronze exposes black stone leaves; drawing one forward reveals the original product in relief and the Living Scroll on its reverse.",
+      "accentHex": "#38e8ff",
+      "subparts": [
+        { "id": "layer_01_leaf_left", "role": "hinged_stone_leaf", "motion": { "type": "swingY", "angle": -0.68, "slideX": -0.22 } },
+        { "id": "layer_01_leaf_right", "role": "hinged_scroll_leaf", "motion": { "type": "swingY", "angle": 0.68, "slideX": 0.22 } }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "layer_02_living_mint",
+      "worldName": "Living Mint",
+      "instrumentName": "The Hollow Die",
+      "instrumentType": "hollow_die",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Black crescent and broad gold cheek framing a coin-shaped void",
+      "summary": "A black crescent and gold cheek part around a coin-shaped void while a struck blank peels free, leaving its matching impression.",
+      "accentHex": "#f5c451",
+      "subparts": [
+        { "id": "layer_02_die_cheek_gold", "role": "parting_gold_cheek", "motion": { "type": "slideX", "distance": 0.24 } },
+        { "id": "layer_02_struck_blank", "role": "peeling_coin_blank", "motion": { "type": "liftAndTilt", "liftY": 0.055, "tiltX": 0.35 } }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "layer_03_umbrella_galaxy",
+      "worldName": "Umbrella Galaxy",
+      "instrumentName": "The Common Vault",
+      "instrumentType": "common_vault",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Overlapping bronze sails lifting around a floating keystone",
+      "summary": "Bronze sails lift in sequence over radiating streets while one suspended keystone hangs clear above every support.",
+      "accentHex": "#42d8ff",
+      "subparts": [
+        { "id": "layer_03_vault_sails", "role": "lifting_bronze_sails", "motion": { "type": "liftAndSpin", "liftY": 0.04, "spinY": 0.55 } },
+        { "id": "layer_03_floating_keystone", "role": "suspended_keystone", "motion": { "type": "liftY", "distance": 0.075 } }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "layer_04_living_agora",
+      "worldName": "Living Agora",
+      "instrumentName": "The Many-Mouthed Stone",
+      "instrumentType": "many_mouthed_stone",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Flared acoustic mouths encircling a sunken public square",
+      "summary": "Two-way civic acoustic square where flared mouths launch opposing wave crests that meet and hold a central ridge.",
+      "accentHex": "#54e0ff",
+      "subparts": [
+        { "id": "layer_04_crest_ring", "role": "acoustic_wave_crest", "motion": { "type": "pulseScale", "scaleXZ": 1.18, "liftY": 0.03 } }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "layer_05_chamber_of_possibilities",
+      "worldName": "Chamber of Possibilities",
+      "instrumentName": "The Third Threshold",
+      "instrumentType": "third_threshold",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Three stepped lintels walking apart on slanted tracks",
+      "summary": "Three slanted lintels walk apart from a single light-sliver aperture to expose three distinct future depths.",
+      "accentHex": "#66e8ff",
+      "subparts": [
+        { "id": "layer_05_lintel_1", "role": "slanted_lintel_inner", "motion": { "type": "slideZ", "distance": 0.16 } },
+        { "id": "layer_05_lintel_2", "role": "slanted_lintel_outer", "motion": { "type": "slideX", "distance": 0.19 } }
+      ]
+    },
+    {
+      "index": 6,
+      "id": "layer_06_software_factory",
+      "worldName": "Software Factory",
+      "instrumentName": "The Mother Seam",
+      "instrumentType": "mother_seam",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Dark molding bed feeding a ridged strip into an exit gauge",
+      "summary": "A ridged strip feeds beneath a dark molding bed; finished castings detach along a hairline seam and seat in the exit gauge.",
+      "accentHex": "#f0b44c",
+      "subparts": [
+        { "id": "layer_06_molding_bed", "role": "lifting_master_bed", "motion": { "type": "liftY", "distance": 0.055 } },
+        { "id": "layer_06_cast_twin", "role": "detaching_casting", "motion": { "type": "slideZ", "distance": 0.24 } }
+      ]
+    },
+    {
+      "index": 7,
+      "id": "layer_07_observatory_intelligence",
+      "worldName": "Observatory Intelligence",
+      "instrumentName": "The Eclipse Well",
+      "instrumentType": "eclipse_well",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Polished sunken basin with stepped shadow lip",
+      "summary": "An off-center black bead sweeps across a polished rim basin, measuring subtle signal change via its second shadow.",
+      "accentHex": "#33d6ff",
+      "subparts": [
+        { "id": "layer_07_eclipse_bead", "role": "sweeping_occultation_bead", "motion": { "type": "spinY", "angle": 2.4 } }
+      ]
+    },
+    {
+      "index": 8,
+      "id": "layer_08_time_machine",
+      "worldName": "Time Machine",
+      "instrumentName": "The Returning Fault",
+      "instrumentType": "returning_fault",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Rolling metal wave crest over a horizontal temporal fault",
+      "summary": "Rolling the metal crest backwards reveals yesterday's worn surface nick for nick; returning it restores the present in register.",
+      "accentHex": "#58d4ff",
+      "subparts": [
+        { "id": "layer_08_wave_crest", "role": "rolling_fault_crest", "motion": { "type": "slideX", "distance": -0.22 } }
+      ]
+    },
+    {
+      "index": 9,
+      "id": "layer_09_chamber_of_trust",
+      "worldName": "Chamber of Trust",
+      "instrumentName": "The Witness Fracture",
+      "instrumentType": "witness_fracture",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Twin fractured stone halves on bronze shoes with crooked gold vein",
+      "summary": "Two fractured stone halves converge on bronze shoes; only the true mate continues the crooked gold vein without a daylight gap.",
+      "accentHex": "#ffd166",
+      "subparts": [
+        { "id": "layer_09_fracture_left", "role": "witness_half_left", "motion": { "type": "slideX", "distance": -0.16 } },
+        { "id": "layer_09_fracture_right", "role": "witness_half_right", "motion": { "type": "slideX", "distance": 0.16 } }
+      ]
+    },
+    {
+      "index": 10,
+      "id": "layer_10_intelligence_universe",
+      "worldName": "Intelligence Universe",
+      "instrumentName": "The Hollow Knot",
+      "instrumentType": "hollow_knot",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Continuous dark-metal trefoil knot with three peepholes",
+      "summary": "Three independent peepholes pass through a continuous dark-metal knot; twisting it aligns all three fragments into a fourth inference opening.",
+      "accentHex": "#2ce6ff",
+      "subparts": [
+        { "id": "layer_10_trefoil_knot", "role": "twisting_inference_knot", "motion": { "type": "spinY", "angle": 1.57 } }
+      ]
+    },
+    {
+      "index": 11,
+      "id": "layer_11_underground_mine",
+      "worldName": "Underground Mine",
+      "instrumentName": "The Vein Eater",
+      "instrumentType": "vein_eater",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Undercut cliff edge with interleaved walking teeth",
+      "summary": "A blunt row of interleaved teeth walks sideways beneath a branching metallic vein, freeing one intact specimen while leaving its negative.",
+      "accentHex": "#eab64d",
+      "subparts": [
+        { "id": "layer_11_vein_teeth", "role": "walking_extractor_teeth", "motion": { "type": "slideX", "distance": 0.18 } },
+        { "id": "layer_11_gold_specimen", "role": "freed_vein_specimen", "motion": { "type": "slideZ", "distance": 0.22 } }
+      ]
+    },
+    {
+      "index": 12,
+      "id": "layer_12_space_worlds",
+      "worldName": "Space Worlds",
+      "instrumentName": "The Far Shore",
+      "instrumentType": "far_shore",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Interrupted rim gap bridged by telescoping starlight gangway",
+      "summary": "Two blunt bronze shores frame a clean rim break as a narrow gangway uncoils across pinpricks of cold receding light.",
+      "accentHex": "#47e6ff",
+      "subparts": [
+        { "id": "layer_12_gangway_bridge", "role": "uncoiling_gangway", "motion": { "type": "slideZ", "distance": 0.28 } }
+      ]
+    },
+    {
+      "index": 13,
+      "id": "layer_13_social_media_universe",
+      "worldName": "Social Media Universe",
+      "instrumentName": "The Bronze Murmuration",
+      "instrumentType": "bronze_murmuration",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Swept fan of staggered bronze quills flexing outward",
+      "summary": "A scribed root mark launches staggered waves across a fan of swept metal quills broadcasting one attributable message outward.",
+      "accentHex": "#5ce1ff",
+      "subparts": [
+        { "id": "layer_13_quill_fan_left", "role": "swept_quills_port", "motion": { "type": "swingY", "angle": -0.45, "slideX": -0.08 } },
+        { "id": "layer_13_quill_fan_right", "role": "swept_quills_starboard", "motion": { "type": "swingY", "angle": 0.45, "slideX": 0.08 } }
+      ]
+    },
+    {
+      "index": 14,
+      "id": "layer_14_software_hospital",
+      "worldName": "Software Hospital",
+      "instrumentName": "The Suture Engine",
+      "instrumentType": "suture_engine",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Single heavy ribbed suture spanning a broken metal trace",
+      "summary": "A heavy ribbed suture lifts a damaged trace segment, seats its replacement, closes, and tests continuity with a traversing diagnostic bead.",
+      "accentHex": "#2ee8c5",
+      "subparts": [
+        { "id": "layer_14_suture_rib", "role": "closing_suture_clamp", "motion": { "type": "liftAndTilt", "liftY": 0.045, "tiltX": -0.25 } },
+        { "id": "layer_14_diagnostic_bead", "role": "trace_test_bead", "motion": { "type": "slideX", "distance": 0.36 } }
+      ]
+    },
+    {
+      "index": 15,
+      "id": "layer_15_ai_workforce",
+      "worldName": "AI Workforce",
+      "instrumentName": "The Walking Mandate",
+      "instrumentType": "walking_mandate",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Row of unequal bronze stamping feet over a moving task tablet",
+      "summary": "A task tablet passes along unequal bronze feet, each embossing one bounded commission mark before turning over to display the ordered chain.",
+      "accentHex": "#3ad7ff",
+      "subparts": [
+        { "id": "layer_15_task_tablet", "role": "travelling_mandate_tablet", "motion": { "type": "slideX", "distance": 0.3 } },
+        { "id": "layer_15_stamping_feet", "role": "unequal_agent_feet", "motion": { "type": "liftY", "distance": 0.035 } }
+      ]
+    },
+    {
+      "index": 16,
+      "id": "layer_16_web3_services",
+      "worldName": "Web3 Services",
+      "instrumentName": "The Passage Stone",
+      "instrumentType": "passage_stone",
+      "provenance": "specified_by_house",
+      "edgeProfile": "High bifurcated rim fork with counterfoil receipt mouth",
+      "summary": "A marked shard enters a forked rim channel: one branch holds permission, the other carries authorized execution, dropping a stamped counterfoil.",
+      "accentHex": "#42f0ff",
+      "subparts": [
+        { "id": "layer_16_marked_shard", "role": "authorized_request_shard", "motion": { "type": "slideZ", "distance": 0.24 } }
+      ]
+    },
+    {
+      "index": 17,
+      "id": "layer_17_idea_foundry",
+      "worldName": "Idea Foundry",
+      "instrumentName": "The Seed of Arguments",
+      "instrumentType": "seed_of_arguments",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Split bronze husk with five radial probing vanes and rising bud",
+      "summary": "A lengthwise bronze husk opens as five vanes test demand, usefulness, feasibility, originality, and economics, raising a glowing candidate bud.",
+      "accentHex": "#ffd466",
+      "subparts": [
+        { "id": "layer_17_five_vanes", "role": "five_argument_vanes", "motion": { "type": "spinY", "angle": 0.78 } },
+        { "id": "layer_17_working_bud", "role": "verified_candidate_bud", "motion": { "type": "liftY", "distance": 0.08 } }
+      ]
+    },
+    {
+      "index": 18,
+      "id": "layer_18_sovereign_estates_digital_city",
+      "worldName": "Sovereign Estates and Digital City",
+      "instrumentName": "The Folded Acre",
+      "instrumentType": "folded_acre",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Hinged city parcel lifting over a sunken domestic courtyard well",
+      "summary": "One bounded parcel lifts on its own hinge exposing inward-facing rooms around a domestic well while adjacent city plots remain completely still.",
+      "accentHex": "#e6b85c",
+      "subparts": [
+        { "id": "layer_18_parcel_lid", "role": "hinged_mapskin_parcel", "motion": { "type": "liftAndTilt", "liftY": 0.05, "tiltX": -0.62 } }
+      ]
+    },
+    {
+      "index": 19,
+      "id": "layer_19_global_merchant_alliance",
+      "worldName": "Global Merchant Alliance",
+      "instrumentName": "The Covenant Hem",
+      "instrumentType": "covenant_hem",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Woven bronze edge and knotted silver edge laced by asymmetric clasp",
+      "summary": "Woven bronze and knotted silver edges meet under an asymmetric trading clasp that unfastens while keeping both merchants' marks intact.",
+      "accentHex": "#d8e6f2",
+      "subparts": [
+        { "id": "layer_19_asymmetric_clasp", "role": "sliding_covenant_clasp", "motion": { "type": "slideZ", "distance": 0.2 } }
+      ]
+    },
+    {
+      "index": 20,
+      "id": "layer_20_wallet_exchange_defi",
+      "worldName": "Wallet, Exchange and DeFi Universe",
+      "instrumentName": "The Divided Tide",
+      "instrumentType": "divided_tide",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Two low smoked-glass domes bridged by a thumb-shaped metering gate",
+      "summary": "Twin smoked-glass domes hold unequal silver fluid levels bridged by a visitor-controlled thumb gate recording old and new custody marks.",
+      "accentHex": "#5ceeff",
+      "subparts": [
+        { "id": "layer_20_thumb_gate", "role": "metering_thumb_gate", "motion": { "type": "liftY", "distance": 0.05 } }
+      ]
+    },
+    {
+      "index": 21,
+      "id": "layer_21_blockchain_nervous_system",
+      "worldName": "Blockchain Nervous System",
+      "instrumentName": "The Root of Echoes",
+      "instrumentType": "root_of_echoes",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Branching knotted neural trunk carrying selective cyan pulses",
+      "summary": "A verified pulse enters a blunt root and brightens only the knotted branches belonging to that chain event, leaving a legible trace.",
+      "accentHex": "#00f0ff",
+      "subparts": [
+        { "id": "layer_21_pulse_nodes", "role": "echo_knot_conduits", "motion": { "type": "pulseScale", "scaleXZ": 1.12, "liftY": 0.025 } }
+      ]
+    },
+    {
+      "index": 22,
+      "id": "layer_22_eternal_gallery_nfts",
+      "worldName": "Eternal Gallery of NFTs",
+      "instrumentName": "The Portrait in Air",
+      "instrumentType": "portrait_in_air",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Opposing unequal metal slivers resolving a suspended oval relief",
+      "summary": "Unequal metal slivers slide from opposite edges of a dark oval to resolve a complete suspended relief with a separate rim edition stamp.",
+      "accentHex": "#f2c15a",
+      "subparts": [
+        { "id": "layer_22_slivers_left", "role": "parallax_slivers_port", "motion": { "type": "slideX", "distance": -0.18 } },
+        { "id": "layer_22_slivers_right", "role": "parallax_slivers_starboard", "motion": { "type": "slideX", "distance": 0.18 } }
+      ]
+    },
+    {
+      "index": 23,
+      "id": "layer_23_eternal_builders",
+      "worldName": "The Eternal Builders",
+      "instrumentName": "The Bridge That Walks",
+      "instrumentType": "bridge_that_walks",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Stepped half-arch whose rear supporting shoe swings forward to set a voussoir",
+      "summary": "A low half-arch builds the street it stands on: its rear shoe swings forward to place the next voussoir before the older support lifts.",
+      "accentHex": "#e8a848",
+      "subparts": [
+        { "id": "layer_23_voussoir_shoe", "role": "advancing_voussoir_arm", "motion": { "type": "swingY", "angle": 0.82, "slideX": 0.1 } }
+      ]
+    },
+    {
+      "index": 24,
+      "id": "layer_24_infinite_academy",
+      "worldName": "The Infinite Academy",
+      "instrumentName": "The Twin Rain",
+      "instrumentType": "twin_rain",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Suspended split droplet over twin experiment and control wells",
+      "summary": "One suspended drop divides over paired experiment and control wells, raising twin comparable impressions at the rim for independent replication.",
+      "accentHex": "#4de2ff",
+      "subparts": [
+        { "id": "layer_24_twin_impressions", "role": "rising_replication_plates", "motion": { "type": "liftY", "distance": 0.06 } }
+      ]
+    },
+    {
+      "index": 25,
+      "id": "layer_25_eternal_spellforge",
+      "worldName": "The Eternal Spellforge",
+      "instrumentName": "The Verb Comb",
+      "instrumentType": "verb_comb",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Irregular toothed comb engaging a slotted notched bronze bar",
+      "summary": "A comb of irregular teeth descends into a notched bronze bar; only matching cuts pass through to lift the reviewed capability underneath.",
+      "accentHex": "#3ae8ff",
+      "subparts": [
+        { "id": "layer_25_irregular_comb", "role": "descending_verb_comb", "motion": { "type": "liftY", "distance": 0.065 } }
+      ]
+    },
+    {
+      "index": 26,
+      "id": "layer_26_vault_of_eternity",
+      "worldName": "The Vault of Eternity",
+      "instrumentName": "The Strata Seal",
+      "instrumentType": "strata_seal",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Stepped stone plug retracting over ordered dated revision seals",
+      "summary": "A stepped stone plug withdraws linearly to expose the authorized dated seal while older revision seals remain seated in chronological order.",
+      "accentHex": "#d4af5a",
+      "subparts": [
+        { "id": "layer_26_strata_plug", "role": "retracting_stone_plug", "motion": { "type": "slideZ", "distance": 0.25 } }
+      ]
+    },
+    {
+      "index": 27,
+      "id": "layer_27_crystal_dominion",
+      "worldName": "Crystal Dominion",
+      "instrumentName": "The Crystal Grammar",
+      "instrumentType": "crystal_grammar",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Three canted prism planes transforming an etched pattern",
+      "summary": "Three crystal planes rotate through incompatible orientations, passing authorized work cleanly across tools while preserving its source mark.",
+      "accentHex": "#6ef5ff",
+      "subparts": [
+        { "id": "layer_27_crystal_prisms", "role": "tri_plane_crystal_array", "motion": { "type": "spinY", "angle": 2.094 } }
+      ]
+    },
+    {
+      "index": 28,
+      "id": "layer_28_constellation_of_minds",
+      "worldName": "Constellation of Minds",
+      "instrumentName": "The Listening Harp",
+      "instrumentType": "listening_harp",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Tensioned yoke with pitched resonant filaments and sliding selector",
+      "summary": "A tensioned yoke holds pitched agent filaments while a sliding selector damps all but the eligible free-model strand and traces its return path.",
+      "accentHex": "#42e4ff",
+      "subparts": [
+        { "id": "layer_28_selector_damper", "role": "sliding_strand_selector", "motion": { "type": "slideX", "distance": 0.26 } }
+      ]
+    },
+    {
+      "index": 29,
+      "id": "layer_29_sovereign_shield",
+      "worldName": "The Sovereign Shield",
+      "instrumentName": "The Unbroken Brow",
+      "instrumentType": "unbroken_brow",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Armored brow with seven overlapping defense leaves across the seam",
+      "summary": "Seven overlapping armored defense leaves seat successively across the crown seam, individually testable to protect all 29 worlds continuously.",
+      "accentHex": "#ffbe4f",
+      "subparts": [
+        { "id": "layer_29_defense_leaves", "role": "seven_overlapping_leaves", "motion": { "type": "liftAndSpin", "liftY": 0.045, "spinY": 0.42 } }
+      ]
+    },
+    {
+      "index": 30,
+      "id": "layer_30_black_keel",
+      "worldName": "The Black Keel",
+      "instrumentName": "Market & Mint Instrument",
+      "instrumentType": "black_keel",
+      "provenance": "specified_by_house",
+      "edgeProfile": "Obsidian-bronze keel hull with mint seal, price tongue, and pool comb",
+      "summary": "The coin's Black Keel housing the mint seal, telescoping price tongue, pool comb, and named attachment sockets for coin, mint, pool, price, and activity readings.",
+      "accentHex": "#00e5ff",
+      "attachmentPoints": [
+        { "id": "keel_attach_coin", "reading": "coin", "localPosition": [-0.56, 0.025, 0.48], "productionStatus": "unbound_requires_house_feed" },
+        { "id": "keel_attach_mint", "reading": "mint", "localPosition": [-0.28, 0.032, 0.62], "productionStatus": "unbound_requires_house_feed" },
+        { "id": "keel_attach_pool", "reading": "pool", "localPosition": [0.0, 0.028, 0.68], "productionStatus": "unbound_requires_house_feed" },
+        { "id": "keel_attach_price", "reading": "price", "localPosition": [0.28, 0.032, 0.62], "productionStatus": "unbound_requires_house_feed" },
+        { "id": "keel_attach_activity", "reading": "activity", "localPosition": [0.56, 0.025, 0.48], "productionStatus": "unbound_requires_house_feed" }
+      ],
+      "subparts": [
+        { "id": "layer_30_mint_seal", "role": "rotating_mint_seal", "motion": { "type": "spinY", "angle": 3.14159 } },
+        { "id": "layer_30_price_tongue", "role": "telescoping_price_tongue", "motion": { "type": "slideZ", "distance": 0.32 } },
+        { "id": "layer_30_pool_comb", "role": "stepping_pool_comb", "motion": { "type": "slideX", "distance": 0.22 } }
+      ]
+    },
+    {
+      "index": 31,
+      "id": "layer_31_provadia_face",
+      "worldName": "The PROVADIA Face",
+      "instrumentName": "Sovereign Entry & 5-Key Sign-In Plate",
+      "instrumentType": "provadia_face",
+      "provenance": "observed",
+      "edgeProfile": "Weathered gold PROVADIA nameplate, segmented bronze rim, hinge barrels, and five pressable sign-in keys",
+      "summary": "Observed exterior relief from file 105 preserving the weathered gold PROVADIA nameplate and segmented bronze rim, carrying five physical 3D sign-in keys for Google, YouTube, Instagram, TikTok, and personal email.",
+      "accentHex": "#ffd36a",
+      "attachmentPoints": [
+        { "id": "signin_key_google", "provider": "Google", "localPosition": [-0.52, 0.084, 0.58], "productionStatus": "unbound_requires_house_oauth" },
+        { "id": "signin_key_youtube", "provider": "YouTube", "localPosition": [-0.27, 0.084, 0.72], "productionStatus": "unbound_requires_house_oauth" },
+        { "id": "signin_key_instagram", "provider": "Instagram", "localPosition": [0.0, 0.084, 0.77], "productionStatus": "unbound_requires_house_oauth" },
+        { "id": "signin_key_tiktok", "provider": "TikTok", "localPosition": [0.27, 0.084, 0.72], "productionStatus": "unbound_requires_house_oauth" },
+        { "id": "signin_key_email", "provider": "personal email", "localPosition": [0.52, 0.084, 0.58], "productionStatus": "unbound_requires_house_oauth" }
+      ],
+      "subparts": [
+        { "id": "layer_31_signin_tray", "role": "deploying_five_key_carrier", "motion": { "type": "slideZ", "distance": 0.16 } },
+        { "id": "layer_31_hinge_crown", "role": "perimeter_latch_barrels", "motion": { "type": "spinY", "angle": 0.35 } }
+      ]
+    }
+  ]
+}

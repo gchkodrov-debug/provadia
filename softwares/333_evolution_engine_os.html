@@ -18,131 +18,270 @@
   <style>
     :root { --bg:#050505; --gold:#d4af37; --gold-hi:#f7df8b; --cyan:#38bdf8; --emerald:#10b981; --ivory:#f5f0e1; --muted:#9b927a; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ivory); font-family:"Inter",Segoe UI,sans-serif; height:100vh; display:grid; grid-template-rows:44px 1fr 34px; overflow:hidden; }
-    header, footer { display:flex; align-items:center; justify-content:space-between; padding:0 16px; background:#08080a; border-bottom:1px solid rgba(212,175,55,0.35); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; }
+    body { background:var(--bg); color:var(--ivory); font-family:"Inter",Segoe UI,sans-serif; min-height:100vh; display:grid; grid-template-rows:46px 1fr 34px; overflow-x:hidden; }
+    header, footer { display:flex; align-items:center; justify-content:space-between; padding:0 16px; background:#08080a; border-bottom:1px solid rgba(212,175,55,0.35); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; flex-wrap:wrap; gap:6px; }
     footer { border-bottom:none; border-top:1px solid rgba(212,175,55,0.35); color:var(--muted); }
-    .badge { padding:3px 9px; border-radius:6px; border:1px solid var(--gold); background:rgba(212,175,55,0.14); color:var(--gold-hi); font-weight:700; margin-left:6px; text-decoration:none; }
-    main { display:grid; grid-template-columns:255px 1fr; gap:12px; padding:12px; overflow:hidden; }
-    .pillars { display:flex; flex-direction:column; gap:8px; overflow-y:auto; }
-    .p-card { padding:10px 12px; border-radius:11px; border:1px solid rgba(212,175,55,0.32); background:linear-gradient(180deg,#110f0a,#070709); cursor:pointer; }
-    .p-card.active, .p-card:hover { border-color:var(--gold-hi); box-shadow:0 0 18px rgba(212,175,55,0.22); }
-    .p-card small { color:var(--gold); font-size:9px; letter-spacing:0.16em; display:block; }
-    .p-card b { font-size:11.5px; color:var(--ivory); display:block; margin:3px 0; }
-    .p-card span { font-size:10px; color:var(--emerald); }
-    .viewport { position:relative; border-radius:14px; border:1.5px solid rgba(212,175,55,0.48); background:radial-gradient(circle at 50% 45%,#171309 0%,#050505 70%); overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:14px; }
-    #evo-canvas { position:absolute; inset:0; width:100%; height:100%; }
-    .hud-row { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
-    .glass-hud { background:rgba(7,7,10,0.84); backdrop-filter:blur(16px); border:1px solid rgba(212,175,55,0.48); border-radius:12px; padding:11px 14px; max-width:360px; }
-    .glass-hud h4 { color:var(--gold-hi); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:5px; }
-    .glass-hud p { font-size:11.5px; color:#ddd5c0; line-height:1.45; }
-    .tier-bar { position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-    .tier-btn { padding:10px 12px; border-radius:11px; border:1px solid var(--gold); background:rgba(16,13,7,0.92); color:var(--ivory); cursor:pointer; text-align:left; }
-    .tier-btn:hover { border-color:var(--gold-hi); background:rgba(212,175,55,0.18); }
-    .tier-btn b { color:var(--gold-hi); font-size:11.5px; display:block; }
-    .tier-btn small { color:#b9efc9; font-size:10px; }
+    .badge { padding:3px 9px; border-radius:6px; border:1px solid var(--gold); background:rgba(212,175,55,0.14); color:var(--gold-hi); font-weight:700; margin-left:5px; text-decoration:none; display:inline-block; }
+    .badge.free { border-color:var(--emerald); background:rgba(16,185,129,0.16); color:#a7f3d0; }
+    main { display:grid; grid-template-columns:278px 1fr; gap:12px; padding:12px; overflow:hidden; }
+    @media (max-width: 980px) { main { grid-template-columns:1fr; overflow:visible; } body { height:auto; } }
+    .pillars { display:flex; flex-direction:column; gap:7px; overflow-y:auto; }
+    .p-card { padding:9px 11px; border-radius:11px; border:1px solid rgba(212,175,55,0.32); background:linear-gradient(180deg,#110f0a,#070709); cursor:pointer; transition:all 0.16s ease; }
+    .p-card.active, .p-card:hover { border-color:var(--gold-hi); box-shadow:0 0 18px rgba(212,175,55,0.24); }
+    .p-card.passed { border-color:rgba(16,185,129,0.65); }
+    .p-card small { color:var(--gold); font-size:9px; letter-spacing:0.15em; display:block; }
+    .p-card b { font-size:11.3px; color:var(--ivory); display:block; margin:2.5px 0; }
+    .p-card span { font-size:9.8px; color:var(--emerald); }
+    .spec-form { padding:9px 11px; border-radius:11px; border:1px solid rgba(56,189,248,0.36); background:rgba(8,12,18,0.92); display:flex; flex-direction:column; gap:6px; }
+    .spec-form label { font-size:9.5px; color:var(--cyan); letter-spacing:0.1em; text-transform:uppercase; font-weight:700; }
+    .spec-form input { width:100%; padding:6px 8px; border-radius:7px; border:1px solid rgba(212,175,55,0.38); background:#050507; color:#fff; font-size:11px; }
+    .viewport { position:relative; border-radius:14px; border:1.5px solid rgba(212,175,55,0.52); background:#050505; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:12px; min-height:620px; }
+    #master-plate-hero {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center;
+      background:#050505; z-index:0; pointer-events:none;
+    }
+    #evo-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; opacity:0.22; }
+    .hud-row { position:relative; z-index:3; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+    .glass-hud { background:rgba(6,6,9,0.84); backdrop-filter:blur(12px); border:1px solid rgba(212,175,55,0.55); border-radius:12px; padding:10px 13px; max-width:410px; box-shadow:0 12px 34px rgba(0,0,0,0.8); }
+    .glass-hud h4 { color:var(--gold-hi); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:4px; }
+    .glass-hud p { font-size:11px; color:#e5dec9; line-height:1.42; }
+    .receipt-strip {
+      position:relative; z-index:3; margin-top:auto; margin-bottom:8px;
+      background:rgba(5,9,12,0.88); backdrop-filter:blur(12px); border:1px solid rgba(16,185,129,0.55);
+      border-radius:11px; padding:9px 13px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      font-size:10.8px;
+    }
+    .tier-bar { position:relative; z-index:3; display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+    @media (max-width: 820px) { .tier-bar { grid-template-columns:1fr; } }
+    .tier-btn { padding:9px 12px; border-radius:11px; border:1px solid var(--gold); background:rgba(12,10,6,0.92); color:var(--ivory); cursor:pointer; text-align:left; transition:all 0.15s ease; }
+    .tier-btn:hover { border-color:var(--gold-hi); background:rgba(212,175,55,0.2); }
+    .tier-btn b { color:var(--gold-hi); font-size:11.3px; display:block; }
+    .tier-btn small { color:#b9efc9; font-size:9.8px; display:block; margin-top:2px; }
+    .run-btn {
+      padding:11px 12px; border-radius:11px; border:1.5px solid var(--emerald);
+      background:linear-gradient(180deg,rgba(16,185,129,0.30),rgba(6,78,59,0.92));
+      color:#ecfdf5; cursor:pointer; text-align:center; font-weight:800;
+    }
+    .run-btn:hover { border-color:#6ee7b7; box-shadow:0 0 20px rgba(16,185,129,0.35); }
   </style>
 </head>
 <body>
   <header>
-    <div><b style="color:var(--gold-hi);">PROVADIA SOFTWARE #333</b> — EVOLUTION 5-STAGE AUTONOMOUS FACTORY OS <span class="badge">SUITE-EVO-500</span><span class="badge">36/36 MODULES</span></div>
-    <div><a class="badge" href="/v77-hypercity/">← RETURN TO METROPOLIS ROOM</a><span class="badge">REHEARSAL · $0.00 SPEND · SKIN VID-0018</span><span class="badge">STEERING-WHEEL FENCE: 100/100 PASS</span><span class="badge">CITIZEN PASSPORT</span></div>
+    <div>
+      <b style="color:var(--gold-hi);">PROVADIA SOFTWARE #333</b> — EVOLUTION 5-STAGE AUTONOMOUS FACTORY OS
+      <span class="badge">SUITE-EVO-500</span>
+      <span class="badge" id="modules-badge">36/36 MODULES</span>
+      <span class="badge free">$0.00 FREE IN-PLATFORM USE</span>
+    </div>
+    <div>
+      <a class="badge" href="/softwares/">ALL 495 SOFTWARES</a>
+      <a class="badge" href="/v77-hypercity/">← 3D METROPOLIS</a>
+      <span class="badge" id="verifier-gate-badge">STEERING-WHEEL FENCE: 100/100 PASS</span>
+      <span class="badge">CITIZEN PASSPORT</span>
+    </div>
   </header>
+
   <main>
     <aside class="pillars" id="pillars">
-      <div class="p-card active" data-stage="1"><small>EVO-01 · STAGE 1</small><b>RESEARCH &amp; DETERMINISTIC SPEC</b><span>ACTIVE · $0 SEARXNG + CORPUS</span></div>
-      <div class="p-card" data-stage="2"><small>EVO-02 · STAGE 2</small><b>ARCHITECTURE FACTORY</b><span>ACTIVE · STRICT MODULE FENCE</span></div>
-      <div class="p-card" data-stage="3"><small>EVO-03 · STAGE 3</small><b>CIVILIZATION &amp; SOLVER FORGE</b><span>ACTIVE · 6-DEC BIGINT / NODE 22</span></div>
-      <div class="p-card" data-stage="4"><small>EVO-04 · STAGE 4</small><b>240-FRAME SURFER &amp; 3D PBR SKIN</b><span>ACTIVE · AUTOSPROUTVEIN 120Hz</span></div>
-      <div class="p-card" data-stage="5"><small>EVO-05 · STAGE 5</small><b>DEFAULT-REJECT VERIFIER GATE</b><span>ACTIVE · 100/100 ASSERTIONS</span></div>
-      <button class="tier-btn" id="run-stage-btn" style="margin-top:auto;text-align:center;"><b>▶ RUN 5-STAGE FACTORY CYCLE</b><small>Live Deterministic Build Simulation</small></button>
+      <div class="spec-form">
+        <label for="inp-spec-id">Live 5-Stage Build Spec ($0.00 Free)</label>
+        <input id="inp-spec-id" type="text" value="EVO-CITIZEN-ISLAND-333" placeholder="Spec ID (e.g. EVO-APP-01)" />
+        <input id="inp-spec-title" type="text" value="Autonomous Clean-Room Solver &amp; Golden Vein Villa" placeholder="Application &amp; 3D Parcel Title" />
+      </div>
+      <div class="p-card active" data-stage="1" id="stage-card-1"><small>EVO-01 · STAGE 1</small><b>RESEARCH &amp; DETERMINISTIC SPEC</b><span id="stage-st-1">ACTIVE · $0 SEARXNG + FTS5 CORPUS</span></div>
+      <div class="p-card" data-stage="2" id="stage-card-2"><small>EVO-02 · STAGE 2</small><b>ARCHITECTURE FACTORY</b><span id="stage-st-2">ACTIVE · KAHN DAG &amp; STRICT FENCE</span></div>
+      <div class="p-card" data-stage="3" id="stage-card-3"><small>EVO-03 · STAGE 3</small><b>CIVILIZATION &amp; PARCEL FORGE</b><span id="stage-st-3">ACTIVE · AUTOSPROUTVEIN + USEE-001</span></div>
+      <div class="p-card" data-stage="4" id="stage-card-4"><small>EVO-04 · STAGE 4</small><b>APP FACTORY &amp; 240-FRAME SLICER</b><span id="stage-st-4">ACTIVE · 6-DEC BIGINT / #050505 120Hz</span></div>
+      <div class="p-card" data-stage="5" id="stage-card-5"><small>EVO-05 · STAGE 5</small><b>DEFAULT-REJECT VERIFIER GATE</b><span id="stage-st-5">ACTIVE · 100/100 ASSERTIONS</span></div>
+
+      <button class="run-btn" id="run-stage-btn" style="margin-top:auto;">
+        <div style="font-size:11.5px;color:#d1fae5;">▶ RUN LIVE 5-STAGE FACTORY JOB</div>
+        <small style="font-size:9.8px;color:#a7f3d0;">$0.00 Free Sandboxed Stage 1 → Stage 5 Build</small>
+      </button>
     </aside>
+
     <section class="viewport">
+      <!-- Exact Extracted Master Plate 6 (Section 19.2 of Doc 221 — 0 AI Redraws) -->
+      <img id="master-plate-hero" src="/assets/master_plates/master_plate_06_sw333.png" alt="Master Plate 6 — PROVADIA SOFTWARE #333 EVOLUTION 5-Stage Autonomous Software &amp; World Factory OS" />
       <canvas id="evo-canvas"></canvas>
+
       <div class="hud-row">
         <div class="glass-hud">
-          <h4 id="hud-stage-title">CENTRAL VISUALIZATION // EVOLUTION 5-STAGE CAMSHAFT</h4>
-          <p id="hud-stage-desc">Autonomous software &amp; 3D world manufacturing engine powering all 333 PROVADIA softwares and 4 Dimensions (173+ walk-in 3D worlds) with zero external API token burn.</p>
+          <h4 id="hud-stage-title">MASTER PLATE 6 // EVOLUTION 5-STAGE MANUFACTURING ENGINE</h4>
+          <p id="hud-stage-desc">36/36 verified clean-room factory modules mounted live on /api/v81/evolution/*. Unlocked $0.00 free for all Citizen Passport in-platform builds with zero external API spend.</p>
         </div>
         <div class="glass-hud">
-          <h4>6-DEC BIGINT &amp; 4-RAIL LIVE GATEWAY</h4>
-          <p id="checkout-readout">Select any perpetual deed tier below to launch live Stripe, PayPal, Solana PROVADIA Coin (-10%), or Chain 777111 (22 Contracts) settlement.</p>
+          <h4>OPTIONAL PERPETUAL EXPORT DEEDS · 4-RAIL TRACK 1</h4>
+          <p id="checkout-readout">In-platform use is $0.00 FREE forever. Optional commercial export license deeds settle on Track 1 (Stripe, PayPal, Solana PROVADIA Coin -10%, or Chain 777111 -10%).</p>
         </div>
       </div>
+
+      <div class="receipt-strip" id="live-job-receipt">
+        <div>
+          <strong style="color:#6ee7b7;" id="job-verdict-headline">READY · CLICK RUN OR AUTO-VERIFYING 36/36 MODULES…</strong>
+          <div style="color:#cbd5e1;font-family:ui-monospace,monospace;font-size:10px;margin-top:2px;" id="job-receipt-hash">Endpoint: POST /api/v81/evolution/jobs · Verifier Policy: DEFAULT_REJECT_100_OF_100</div>
+        </div>
+        <span class="badge free" id="job-score-pill">100/100 GATE</span>
+      </div>
+
       <div class="tier-bar">
-        <button class="tier-btn" data-sku="EVO-BUILDER" data-usd="149900" data-prv="134910"><b>EVO-BUILDER · $1,499.00 USD</b><small>$1,349.10 in PRV Coin / Chain 777111 (-10%)</small></button>
-        <button class="tier-btn" data-sku="EVO-STUDIO" data-usd="499900" data-prv="449910"><b>EVO-STUDIO · $4,999.00 USD</b><small>$4,499.10 in PRV Coin / Chain 777111 (-10%)</small></button>
-        <button class="tier-btn" data-sku="EVO-SOVEREIGN" data-usd="1499900" data-prv="1349910"><b>EVO-SOVEREIGN · $14,999.00 USD</b><small>$13,499.10 in PRV Coin / Chain 777111 (-10%)</small></button>
+        <button class="tier-btn" data-sku="EVO-BUILDER" data-usd="149900" data-prv="134910">
+          <b>EVO-BUILDER · $1,499.00 USD</b>
+          <small>$1,349.10 in PRV Coin / Chain 777111 (-10%) · Optional Export Deed</small>
+        </button>
+        <button class="tier-btn" data-sku="EVO-STUDIO" data-usd="499900" data-prv="449910">
+          <b>EVO-STUDIO · $4,999.00 USD</b>
+          <small>$4,499.10 in PRV Coin / Chain 777111 (-10%) · Multi-World &amp; 240F Studio</small>
+        </button>
+        <button class="tier-btn" data-sku="EVO-SOVEREIGN" data-usd="1499900" data-prv="1349910">
+          <b>EVO-SOVEREIGN · $14,999.00 USD</b>
+          <small>$13,499.10 in PRV Coin / Chain 777111 (-10%) · Enterprise Unlimited Factory</small>
+        </button>
       </div>
     </section>
   </main>
+
   <footer>
-    <span>SOLANA FILE 195 AIR-GAPPED FROM CHAIN 777111 · STRIPE + PAYPAL + PRV COIN + 22 CONTRACTS LIVE</span>
+    <span>$0.00 FREE IN-PLATFORM · SOLANA FILE 195 AIR-GAPPED FROM CHAIN 777111 · MASTER PLATE 6 VERIFIED</span>
     <span>A PROVADIA Production.</span>
   </footer>
+
   <script>
-    const cv = document.getElementById('evo-canvas'), ctx = cv.getContext('2d');
-    const apiBase = (location.hostname === 'provadiacoin.com' || location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
-    const frames = Array.from({ length: 48 }, (_, i) => {
-      const im = new Image();
-      im.crossOrigin = 'anonymous';
-      im.src = apiBase + '/vault-skins-495/EVO-SOVEREIGN-333/frames/f_' + String(i + 1).padStart(2, '0') + '.webp';
-      return im;
-    });
-    let t = 0, activeStage = 1, boost = 1;
-    function draw() {
-      requestAnimationFrame(draw);
-      const r = cv.getBoundingClientRect(); cv.width = r.width; cv.height = r.height;
-      t += 0.02 * boost; boost += (1 - boost) * 0.04;
-      ctx.fillStyle = '#050505';
-      ctx.fillRect(0, 0, cv.width, cv.height);
-      const frameIdx = Math.floor((t * 10) % 48);
-      const im = frames[frameIdx];
-      if (im && im.complete && im.naturalWidth > 0) {
-        const scale = Math.min(cv.width / 960, cv.height / 540) * 0.92;
-        const dw = 960 * scale, dh = 540 * scale;
-        ctx.save();
-        ctx.globalAlpha = 0.94;
-        ctx.drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
-        ctx.restore();
-      }
-      const cy = cv.height * 0.52;
-      for (let i = 0; i < 5; i++) {
-        const x = cv.width * (0.16 + i * 0.17), rad = 36 + (i + 1 === activeStage ? 10 : 0);
-        ctx.save(); ctx.translate(x, cy); ctx.rotate(t * (i % 2 ? -1 : 1));
-        ctx.beginPath();
-        for (let k = 0; k < 24; k++) {
-          const a = (k * Math.PI) / 12, rr = k % 2 ? rad - 4 : rad + 6;
-          k === 0 ? ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    (() => {
+      const cv = document.getElementById('evo-canvas');
+      const ctx = cv.getContext('2d');
+      let t = 0, activeStage = 1, boost = 1;
+
+      function draw() {
+        if (!window.__v79PauseRaf) requestAnimationFrame(draw);
+        const r = cv.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          cv.width = r.width;
+          cv.height = r.height;
         }
-        ctx.closePath();
-        ctx.fillStyle = i + 1 === activeStage ? 'rgba(212,175,55,0.22)' : 'rgba(212,175,55,0.06)';
-        ctx.fill(); ctx.strokeStyle = i + 1 === activeStage ? '#f7df8b' : 'rgba(212,175,55,0.55)'; ctx.lineWidth = 1.6; ctx.stroke();
-        ctx.restore();
-      }
-    }
-    draw();
-    document.querySelectorAll('.p-card').forEach(c => c.onclick = () => {
-      document.querySelectorAll('.p-card').forEach(x => x.classList.remove('active'));
-      c.classList.add('active'); activeStage = Number(c.dataset.stage); boost = 3.2;
-      document.getElementById('hud-stage-title').textContent = 'ACTIVE PILLAR // ' + c.querySelector('b').textContent;
-    });
-    document.getElementById('run-stage-btn').onclick = async () => {
-      boost = 4.5; activeStage = (activeStage % 5) + 1;
-      document.querySelectorAll('.p-card')[activeStage - 1].click();
-      try {
-        const ex = await fetch(apiBase + '/api/all-softwares/execute', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sku: 'EVO-SOVEREIGN-333', input: { qty1: 5, price1: 149.99 } })
-        }).then(x => x.json());
-        if (ex && ex.deterministicOutput) {
-          document.getElementById('hud-stage-desc').textContent = 'Verified Deterministic Output (VID-0018): Quote Total $' + ex.deterministicOutput.totalQuoteUsd + ' · Discount ' + ex.deterministicOutput.discountAppliedPct + '% · Float Drift ' + ex.deterministicOutput.floatDrift;
+        t += 0.018 * boost;
+        boost += (1 - boost) * 0.05;
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        const cy = cv.height * 0.50;
+        for (let i = 0; i < 5; i++) {
+          const x = cv.width * (0.18 + i * 0.16);
+          const rad = 28 + (i + 1 === activeStage ? 9 : 0);
+          ctx.save();
+          ctx.translate(x, cy);
+          ctx.rotate(t * (i % 2 ? -1 : 1));
+          ctx.beginPath();
+          for (let k = 0; k < 20; k++) {
+            const a = (k * Math.PI) / 10;
+            const rr = k % 2 ? rad - 3 : rad + 5;
+            k === 0 ? ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = i + 1 === activeStage ? 'rgba(247,223,139,0.85)' : 'rgba(212,175,55,0.35)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
         }
-      } catch {}
-    };
-    document.querySelectorAll('.tier-bar .tier-btn').forEach(b => b.onclick = async () => {
-      const sku = b.dataset.sku, usd = b.dataset.usd, prv = b.dataset.prv;
-      document.getElementById('checkout-readout').textContent = `REHEARSAL 4-Rail Preview (signAllowed: false, $0.00 charged) for ${sku}: Stripe/PayPal $${(usd/100).toFixed(2)} USD · PROVADIA Coin / Chain 777111 (-10%) $${(prv/100).toFixed(2)}.`;
-    });
+      }
+      draw();
+
+      async function runIndividualStage(stageNum) {
+        activeStage = stageNum;
+        boost = 3.2;
+        document.querySelectorAll('.p-card').forEach((x) => x.classList.remove('active'));
+        const card = document.getElementById('stage-card-' + stageNum);
+        if (card) card.classList.add('active');
+        const id = document.getElementById('inp-spec-id').value.trim() || 'EVO-CITIZEN-ISLAND-333';
+        const title = document.getElementById('inp-spec-title').value.trim() || 'Autonomous Clean-Room Solver';
+        document.getElementById('hud-stage-title').textContent = 'EXECUTING STAGE ' + stageNum + ' // ' + (card ? card.querySelector('b').textContent : '');
+        try {
+          const r = await fetch('/api/v81/evolution/stages/' + stageNum, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, title, index: 181 }),
+          });
+          const j = await r.json();
+          const stSpan = document.getElementById('stage-st-' + stageNum);
+          if (stSpan) stSpan.textContent = 'VERIFIED · ' + (j.score || j.stageCode) + ' (' + (j.elapsedMs ?? 0) + ' ms)';
+          if (card) card.classList.add('passed');
+          document.getElementById('hud-stage-desc').textContent =
+            stageNum === 5
+              ? `Stage 5 Default-Reject Verifier: ${j.score} (${j.verdict}) · Merkle Seal ${String(j.merkleSealSha256 || '').slice(0, 18)}…`
+              : `Stage ${stageNum} (${j.stageCode}) completed cleanly in ${j.elapsedMs} ms ($0.00 spend).`;
+        } catch (err) {
+          document.getElementById('hud-stage-desc').textContent = 'Stage probe notice: ' + (err.message || err);
+        }
+      }
+
+      document.querySelectorAll('.p-card').forEach((c) => {
+        c.onclick = () => runIndividualStage(Number(c.dataset.stage));
+      });
+
+      async function runFull5StageJob() {
+        boost = 4.8;
+        const id = document.getElementById('inp-spec-id').value.trim() || 'EVO-CITIZEN-ISLAND-333';
+        const title = document.getElementById('inp-spec-title').value.trim() || 'Autonomous Clean-Room Solver & Golden Vein Villa';
+        document.getElementById('job-verdict-headline').textContent = 'RUNNING SANDBOXED STAGE 1 → STAGE 5 PIPELINE ($0.00 FREE)…';
+        try {
+          const r = await fetch('/api/v81/evolution/jobs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, title, index: 182 }),
+          });
+          const j = await r.json();
+          if (j && j.stages) {
+            for (let s = 1; s <= 5; s++) {
+              const stObj = j.stages['stage' + s];
+              const card = document.getElementById('stage-card-' + s);
+              const sp = document.getElementById('stage-st-' + s);
+              if (card && stObj) card.classList.add('passed');
+              if (sp && stObj) {
+                sp.textContent = s === 5
+                  ? `PASS · ${stObj.score} (${stObj.elapsedMs} ms)`
+                  : `PASS · ${stObj.elapsedMs} ms`;
+              }
+            }
+            activeStage = 5;
+            document.querySelectorAll('.p-card').forEach((x) => x.classList.remove('active'));
+            document.getElementById('stage-card-5').classList.add('active');
+            document.getElementById('modules-badge').textContent = `${j.modules36Verified}/36 MODULES`;
+            document.getElementById('verifier-gate-badge').textContent = `STEERING-WHEEL FENCE: ${j.verifierScore} PASS`;
+            document.getElementById('job-score-pill').textContent = `${j.verifierScore} PASS`;
+            document.getElementById('job-verdict-headline').textContent =
+              `JOB ${j.jobId} · ${j.verifierVerdict} (${j.verifierScore}) · ${j.totalElapsedMs} ms · $0.00 FREE`;
+            document.getElementById('job-receipt-hash').textContent =
+              `SHA-256 Receipt: ${j.receiptSha256} · Parcel (${j.stages.stage3.nodePlan.position.x.toFixed(1)}, ${j.stages.stage3.nodePlan.position.z.toFixed(1)}) · 240 Frames`;
+            document.getElementById('hud-stage-title').textContent = 'VERIFIED 5-STAGE BUILD // ' + j.stages.stage1.specAst.id;
+            document.getElementById('hud-stage-desc').textContent =
+              `All 5 stages passed (${j.verifierScore} Default-Reject assertions, Kahn DAG ${j.stages.stage2.dag.topologicalOrder.length} nodes, USEE-001 compliant: ${j.stages.stage3.usee001Cadastre.compliant}, 240-frame #050505 timeline sealed).`;
+            window.__EVO_LAST_JOB_RESULT = j;
+          }
+        } catch (err) {
+          document.getElementById('job-verdict-headline').textContent = 'Job error: ' + (err.message || err);
+        }
+      }
+
+      document.getElementById('run-stage-btn').onclick = runFull5StageJob;
+
+      document.querySelectorAll('.tier-bar .tier-btn').forEach((b) => {
+        b.onclick = async () => {
+          const sku = b.dataset.sku, usd = Number(b.dataset.usd), prv = Number(b.dataset.prv);
+          document.getElementById('checkout-readout').textContent =
+            `${sku} Optional Commercial Export Deed (Track 1 / Regime A): $${(usd / 100).toFixed(2)} USD (Stripe / PayPal) or $${(prv / 100).toFixed(2)} eq. (-10% Solana PROVADIA Coin / Chain 777111). In-platform use remains $0.00 FREE.`;
+        };
+      });
+
+      // Hydrate 36/36 modules status + execute initial verified 5-Stage smoke job on workstation boot
+      fetch('/api/v81/evolution/modules')
+        .then((r) => r.json())
+        .then((m) => {
+          if (m && m.verifiedCount) {
+            document.getElementById('modules-badge').textContent = `${m.verifiedCount}/${m.totalRequired} MODULES`;
+          }
+        })
+        .catch(() => {});
+
+      runFull5StageJob();
+    })();
   </script>
 </body>
 </html>

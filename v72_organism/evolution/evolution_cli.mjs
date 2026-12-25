@@ -5,6 +5,13 @@
 import { planArchitecture } from './architecture_factory.mjs';
 import { planCivilizationNode } from './civilization_generator.mjs';
 import { synthesizeAppScaffold } from './app_factory.mjs';
+export {
+  EVOLUTION_36_CANONICAL_MODULES,
+  EVOLUTION_COMMERCIAL_TIERS,
+  verifyAll36EvolutionModules,
+  runSingleEvolutionStage,
+  runFullEvolution5StageJob,
+} from './v81_evolution_pipeline_36.mjs';
 
 export function runEvolutionFiveStages({ id, title, kind = 'SOFTWARE', index = 172, regime = 'REGIME_A_4RAIL' }) {
   const stage1Spec = { id, title, kind, regime, strictModuleBoundary: true, showroomParts: 10 };

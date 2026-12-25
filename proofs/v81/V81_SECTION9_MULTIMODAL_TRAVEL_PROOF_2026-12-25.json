@@ -1,0 +1,378 @@
+{
+  "schema": "provadia.v81.section9_multimodal_world_travel_proof.v1",
+  "section": "9 (v81.2.0)",
+  "startedAtUtc": "2026-12-25T08:41:32.187Z",
+  "spendUsd": 0,
+  "externalPaidRoutingApisCalled": 0,
+  "tests": {
+    "firstPartyGlbsAndZeroRandom": {
+      "pass": true,
+      "zeroMathRandomAcrossAllSection9Files": true,
+      "verifiedGlbCount": 11,
+      "newV81Glbs": [
+        {
+          "file": "assets/vehicles_glb/provadia_road_bicycle_v81.glb",
+          "bytes": 285104,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "8e67c4e786605a3efb7fabb025efe7f848d81476c6d0c399fe633315959f0870"
+        },
+        {
+          "file": "assets/vehicles_glb/provadia_cruiser_motorbike_v81.glb",
+          "bytes": 580100,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "1e0234a38e54aa6ea90ae927bea1cf879f6ead1b955fbc458f1978291554de6d"
+        },
+        {
+          "file": "assets/vehicles_glb/provadia_offroad_suv_v81.glb",
+          "bytes": 390560,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "7d3ec375cfdb879aea20134dc671606cd6ebf8821a72f00abab2be625f3a5e97"
+        },
+        {
+          "file": "assets/vessels_glb/provadia_mega_cruise_liner_v81.glb",
+          "bytes": 488308,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "fb1be4df01f20d6f8ea39a611cdcb44e17bdc65710b7f05ca298bdcd0b01276f"
+        }
+      ],
+      "reusedV80V81Glbs": [
+        {
+          "file": "assets/vehicles_glb/provadia_aurelian_gt_coupe_v80.glb",
+          "bytes": 1330936,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "d83f8a4c8b1d9ab70e13cd3b97ce7fe788abc411e7b1eed01b86f455ac518262"
+        },
+        {
+          "file": "assets/vehicles_glb/provadia_sovereign_luxury_sedan_v80.glb",
+          "bytes": 1401240,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "41009dbaae80fdd8e900a5a9fd17d9d409025b85c2b4c04c6365895c34634e89"
+        },
+        {
+          "file": "assets/vehicles_glb/provadia_maglev_firstclass_carriage_v80.glb",
+          "bytes": 2095464,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "0c952cdf903bf0e879ad56c56805e401e354d72f1aa9faf3655975c67a7d85dd"
+        },
+        {
+          "file": "assets/vehicles_glb/provadia_sovereign_passenger_space_shuttle_v80.glb",
+          "bytes": 5223228,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "171ad64742788a6e3119926a3deeb636177ee4b6c41b3d2cb6a34ba889c51e75"
+        },
+        {
+          "file": "assets/vessels_glb/provadia_touring_submarine_v81.glb",
+          "bytes": 723064,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "fbe75e1c0d9ca3af55fe8e7f982b8e8e8fe1adbf79f5e6915373422d0b192ca9"
+        },
+        {
+          "file": "assets/vessels_glb/provadia_glass_dome_research_submersible_v81.glb",
+          "bytes": 194048,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "442104e17739f5972f9b7250cc287ac1f21d2fbdec5e8f9183d53b1439afeb77"
+        },
+        {
+          "file": "assets/vessels_glb/provadia_harbor_passenger_ferry_v81.glb",
+          "bytes": 248536,
+          "glbMagicHex": "0x46546c67",
+          "gltfVersion": 2,
+          "sha256": "2f1621430ebb6a6869dfecba666a779a514a4d294b252cd66380fb5c465bd067"
+        }
+      ]
+    },
+    "healthCatalogAndShieldAuthGate": {
+      "pass": true,
+      "health4578AllFourServicesOk": true,
+      "unauthenticatedMutationsBlockedHttp401": 6,
+      "freeVehiclesCount": 5,
+      "osmCorridorsCount": 8,
+      "cruiseSchedulesCount": 4,
+      "submarineRoutesCount": 4,
+      "railCorridorsCount": 6,
+      "spaceportsCount": 5,
+      "spaceWorldsCount": 17
+    },
+    "e2eApiAndSqlitePersistence": {
+      "pass": true,
+      "cookStraitCarFerrySample": {
+        "routeId": "OSM-NZ-NORTH-SOUTH-GRAND",
+        "routeTitle": "New Zealand North & South Island SH1 Coastal, Alpine & Cook Strait Car-Ferry Traverse",
+        "region": "OCEANIA",
+        "sceneryTheme": "NZ_COASTAL_ALPS",
+        "progressKm": 685,
+        "totalRouteKm": 1571.32,
+        "completionPct": 43.59,
+        "lat": -41.283823,
+        "lon": 174.211888,
+        "elevationM": 3.3,
+        "headingDeg": 267.24,
+        "curvatureKappa": -0.000599,
+        "segmentId": "OSM-NZ-NORTH-SOUTH-GRAND-SEG-05",
+        "fromMilestone": "Wellington Ferry Terminal (North Island)",
+        "nextMilestone": "Cook Strait Car-Ferry Crossing -> Picton Marlborough Sounds",
+        "kmToNextMilestone": 18.14,
+        "infra": "CAR_FERRY",
+        "ferryAboard": true,
+        "isBridge": false,
+        "isTunnel": false,
+        "speedLimitKmh": 36
+      },
+      "cruise21DayUtcPortAdvance": {
+        "initialElapsedDays": 4.25,
+        "afterPortAdvanceDays": 8.5,
+        "gibraltarCoords": [
+          36.1408,
+          -5.3536
+        ],
+        "sw336Hydrostatics": {
+          "suiteSku": "SW-336",
+          "displacementTonnes": 148500,
+          "lengthOverallM": 318,
+          "beamM": 38,
+          "draftM": 8.8,
+          "metacentricHeightGmM": 2.84,
+          "gzRightingArmM": 0.0074,
+          "heelDeg": 0.15,
+          "pitchDeg": -0.06,
+          "gerstnerWaveHeightM": 2.47,
+          "imoIntactStabilityPass": true
+        }
+      },
+      "submarine10984mMarianaHull": {
+        "depthM": 10984,
+        "zone": "HADOPELAGIC_11000M_TRENCH",
+        "pressureBar": 1107.98,
+        "pressureMpa": 110.798,
+        "ti6Al4vVonMisesMpa": 425.42,
+        "yieldSafetyFactor": 2.16,
+        "collapseDepthMarginM": 16500
+      },
+      "mahiaSpaceport6Phases": [
+        {
+          "action": "BOARD_SHUTTLE",
+          "phase": "PAD_PREFLIGHT",
+          "altitudeKm": 0,
+          "velocityKms": 0,
+          "dockedStation": null,
+          "landingRunway": null
+        },
+        {
+          "action": "LAUNCH_ASCENT",
+          "phase": "CLOUD_ASCENT",
+          "altitudeKm": 18.4,
+          "velocityKms": 1.42,
+          "dockedStation": null,
+          "landingRunway": null
+        },
+        {
+          "action": "DOCK_LEO",
+          "phase": "LEO_ORBIT_DOCKED",
+          "altitudeKm": 408,
+          "velocityKms": 7.66,
+          "dockedStation": "PROVADIA-LEO-ORBITAL-STATION-408KM",
+          "landingRunway": null
+        },
+        {
+          "action": "TRANSIT_SPACE_WORLD",
+          "phase": "SPACE_WORLD_TRANSIT",
+          "altitudeKm": 38400,
+          "velocityKms": 11.18,
+          "dockedStation": "04_CELESTIA",
+          "landingRunway": null
+        },
+        {
+          "action": "PLASMA_REENTRY",
+          "phase": "PLASMA_REENTRY",
+          "altitudeKm": 72,
+          "velocityKms": 6.84,
+          "dockedStation": null,
+          "landingRunway": null
+        },
+        {
+          "action": "RUNWAY_TOUCHDOWN",
+          "phase": "RUNWAY_TOUCHDOWN",
+          "altitudeKm": 0,
+          "velocityKms": 0,
+          "dockedStation": null,
+          "landingRunway": "MAHIA-GISBORNE-4500M-STRIP"
+        }
+      ],
+      "freshReadOnlySqlite": {
+        "sqlitePath": "/opt/provadia/data/citizen_cloud_state.sqlite",
+        "garageVehicle": "V81-MOTO-CRUISER",
+        "paintHex": "#8b1422",
+        "gpsRouteId": "OSM-NZ-NORTH-SOUTH-GRAND",
+        "gpsProgressKm": 818.4,
+        "gpsLatLon": [
+          -42.094131,
+          173.771987
+        ],
+        "cruiseVoyageId": "V81-CRZ-BBE2E095A7B39EAB",
+        "cruiseVirtualOffsetSec": 367200,
+        "submarineVoyageId": "V81-SUB-33949FFC0AAA5293",
+        "submarineDockedAirlock": "GU-APRA-AIRLOCK",
+        "railJourneyId": "V81-RAIL-790845A331DE818D",
+        "spaceFlightId": "V81-SPC-A0C151E753576C21",
+        "spaceLandingRunway": "MAHIA-GISBORNE-4500M-STRIP"
+      }
+    },
+    "headless3dAndMobileZeroOverlap": {
+      "pass": true,
+      "desktop1920x1080": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "spawnVista": {
+          "theaterOrigin": {
+            "x": -3800,
+            "y": 0,
+            "z": 2800
+          },
+          "theaterVisibleAtSpawn": false,
+          "meshCount": 0,
+          "frozenSpawnBox": {
+            "xMin": -180,
+            "xMax": 180,
+            "zMin": -165,
+            "zMax": 160
+          },
+          "intersectsSpawnBox": false,
+          "inOpeningCameraFrustum": false,
+          "totalPixelBytesChecked": 1081344,
+          "differingPixelBytes": 0,
+          "spawnVistaUnchanged": true
+        },
+        "travelPillOverlap": {
+          "found": true,
+          "inViewport": true,
+          "rect": {
+            "x": 12,
+            "y": 290,
+            "w": 184,
+            "h": 27
+          },
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingElements": 0,
+          "overlapPx": 0,
+          "hits": []
+        },
+        "v79FastIntercityMaglevCheck": {
+          "ok": true,
+          "v79Aboard": true,
+          "targetStationId": "D03_WORLD_MUSEUMS",
+          "tBefore": 0.013499999999999998,
+          "tAfter": 0.01775,
+          "moved": true
+        },
+        "physicsProfilesCheck": {
+          "bikeCadenceRpm": 118,
+          "suvSpeedKmh": 108,
+          "glbLoadedCount": 4
+        },
+        "earthAddonRegistered": true,
+        "pageErrorsCount": 0,
+        "pageErrors": []
+      },
+      "mobile390x844": {
+        "viewport": [
+          390,
+          844
+        ],
+        "travelPillOverlap": {
+          "found": true,
+          "inViewport": true,
+          "rect": {
+            "x": 12,
+            "y": 218,
+            "w": 184,
+            "h": 27
+          },
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingElements": 0,
+          "overlapPx": 0,
+          "hits": []
+        },
+        "pageErrorsCount": 0,
+        "pageErrors": []
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "path": "proofs/v81/screens/v81_09_01_nz_coastal_highway_car_motorbike_drive_1920x1080.png",
+      "bytes": 658659,
+      "sha256": "d547d39fc951b6102e53c7c35115bd436d5e71b8d8028da5ffb8f14179289f31"
+    },
+    {
+      "path": "proofs/v81/screens/v81_09_02_cruise_liner_walkin_sleeping_cabin_voyage_1920x1080.png",
+      "bytes": 647585,
+      "sha256": "05f7884618357c42ec17972ae1f20526406f925444a5384e4fc26cfc4aa11996"
+    },
+    {
+      "path": "proofs/v81/screens/v81_09_03_fast_intercity_and_worldwide_train_carriage_1920x1080.png",
+      "bytes": 756448,
+      "sha256": "0d054467745c0b04c7902380a8df52d4d25a20a8d9d804a09349f1f7a1026d95"
+    },
+    {
+      "path": "proofs/v81/screens/v81_09_04_intercontinental_underwater_submarine_viewport_1920x1080.png",
+      "bytes": 742271,
+      "sha256": "cf24cc580d5a12b926028e106b10da57770071ea17a9610561247b025b0f842d"
+    },
+    {
+      "path": "proofs/v81/screens/v81_09_05_mahia_spaceport_shuttle_launch_to_space_worlds_1920x1080.png",
+      "bytes": 645217,
+      "sha256": "1d3683d29865fbcc03b68c8ac98fe44e4a6db403c3c24f5d9fe2b8dc01711edf"
+    },
+    {
+      "path": "proofs/v81/screens/v81_09_06_travel_mobile_390x844_zero_overlap.png",
+      "bytes": 195306,
+      "sha256": "85ddc2134d62d7e1a84822e98dd3b1bc3f7ee9b5bd743b8e39508b9b2bf35004"
+    }
+  ],
+  "gates": {
+    "frozen17Files": {
+      "frozenFilesInLock": 17,
+      "checks": 34,
+      "failures": 0,
+      "zeroDrift": true
+    },
+    "lexicalPurityGate": {
+      "mode": "whole-repo",
+      "filesScanned": 4931,
+      "denyListTerms": 42,
+      "totalHits": 0,
+      "filesWithHits": 0,
+      "allowlistedHits": 13,
+      "pass": true
+    }
+  },
+  "credit": "A PROVADIA Production.",
+  "qaCleanup": {
+    "ok": true,
+    "passportId": "QA-LOOPBACK-V81-SEC9-MULTIMODAL-TRAV-B3015B3E",
+    "cleaned": {
+      "v81_travel_citizen_garage": 1,
+      "v81_travel_citizen_gps": 1,
+      "v81_travel_cruise_voyages": 1,
+      "v81_travel_submarine_voyages": 2,
+      "v81_travel_rail_journeys": 2,
+      "v81_travel_space_flights": 1
+    }
+  },
+  "completedAtUtc": "2026-12-25T08:43:52.475Z",
+  "allPassed": true
+}

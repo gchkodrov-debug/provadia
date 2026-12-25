@@ -175,6 +175,7 @@ export function attachDualBrainHologramMatrix({ THREE, scene, camera, renderer, 
       </div>
       <div style="font-size:9.5px;letter-spacing:0.14em;color:${accent};font-weight:800;">${BRAIN_TITLE[brainKey]}</div>
       <div style="font-size:12px;font-weight:800;margin:2px 0 7px;">Click any tool → live working console ($0.00)</div>
+      <a href="/softwares/333_evolution_engine_os.html" style="display:block;margin-bottom:7px;padding:6px 9px;border-radius:7px;background:rgba(212,175,55,0.13);border:1px solid rgba(247,223,139,0.55);color:#f7df8b;font-size:10px;font-weight:800;text-decoration:none;">⚙ #333 EVOLUTION 5-STAGE FACTORY OS (36/36 MODULES · $0.00 FREE) ↗</a>
       <input id="inpHoloFilter" value="${esc(query)}" placeholder="Filter ${list.length} tools by SKU, name or domain..." style="width:100%;box-sizing:border-box;padding:7px 9px;background:#0a0b10;color:#fff;border:1px solid rgba(228,198,91,0.35);border-radius:7px;font-size:11px;margin-bottom:7px;">
       ${ringTabs}
       <div style="font-size:9.5px;color:#94a3b8;margin-bottom:4px;">${filtered.length} match${filtered.length === 1 ? '' : 'es'}${filtered.length > shown.length ? ` • showing first ${shown.length} — type to narrow` : ''}</div>
@@ -388,6 +389,9 @@ export function attachDualBrainHologramMatrix({ THREE, scene, camera, renderer, 
     if (isMobile()) browserHud.style.display = 'none';
     const brainLabel = brainKey === 'M1' ? `MODEL #1 ARCHITECT BRAIN (${m1Softwares.length})` : brainKey === 'M2' ? `MODEL #2 FORGE BRAIN (${m2Softwares.length})` : `ALL ${TOTAL} TOOLS`;
     const presentProfile = /^SW-?336$/i.test(sku) ? 'NAVAL_SUBMERSIBLE' : 'SOFTWARE_CS';
+    const workstationHref = /^(?:EVO-(?:BUILDER|STUDIO|SOVEREIGN)(?:-333)?|EVO-PRO|SW-?333)$/i.test(sku)
+      ? '/softwares/333_evolution_engine_os.html'
+      : `/softwares/app/${safeSku}.html`;
     card.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
         <div style="min-width:0;">
@@ -410,7 +414,7 @@ export function attachDualBrainHologramMatrix({ THREE, scene, camera, renderer, 
       <div id="hcStatus" style="font-size:10.5px;color:#94a3b8;margin-top:7px;min-height:14px;"></div>
       <div id="hcResults" style="margin-top:6px;"></div>
       <div style="display:flex;gap:6px;margin-top:10px;">
-        <a id="btnLaunchLivingWorkstation" href="/softwares/app/${safeSku}.html" style="flex:1;text-align:center;padding:8px;background:linear-gradient(180deg,#E4C65B,#B78E1A);color:#050505;border-radius:7px;font-weight:800;font-size:10.5px;text-decoration:none;">⤢ FULL WORKSTATION</a>
+        <a id="btnLaunchLivingWorkstation" href="${workstationHref}" style="flex:1;text-align:center;padding:8px;background:linear-gradient(180deg,#E4C65B,#B78E1A);color:#050505;border-radius:7px;font-weight:800;font-size:10.5px;text-decoration:none;">⤢ FULL WORKSTATION</a>
         <a id="btnPresentIn3d" href="/v77-hypercity/?present=${encodeURIComponent(presentProfile + ':' + safeSku)}" style="flex:1;text-align:center;padding:8px;background:#0c1626;color:#bae6fd;border:1px solid #38bdf8;border-radius:7px;font-weight:800;font-size:10.5px;text-decoration:none;">🎓 PRESENT IN 3D</a>
       </div>
     `;

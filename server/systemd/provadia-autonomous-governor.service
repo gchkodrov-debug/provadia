@@ -1,10 +1,25 @@
 [Unit]
-Description=PROVADIA v72.0.0-LIVE 24/7 Autonomous Demand-Research & World Construction Governor
-After=network-online.target provadia-model-agentd.service
+Description=PROVADIA v81.6.0 Private Sandbox Execution Computer & 24/7 :4683 DeepSeek-R1 Autonomous Governor (127.0.0.1:4596)
+After=network-online.target provadia-model3-llama.service provadia-clerk-4680.service
+Wants=network-online.target
 
 [Service]
-Type=oneshot
+Type=simple
 WorkingDirectory=/root/provadia-forge
-ExecStart=/usr/bin/node /root/provadia-forge/v72_organism/daemons/autonomous_civilization_governor.mjs
-Nice=15
-MemoryMax=1200M
+Environment=NODE_ENV=production
+Environment=PROVADIA_SANDBOX_HOST=127.0.0.1
+Environment=PROVADIA_SANDBOX_PORT=4596
+Environment=PROVADIA_SANDBOX_DIR=/opt/provadia/runtime_state/private_sandbox_computer
+Environment=PROVADIA_WORLD_LEDGER_DB_PATH=/opt/provadia/runtime_state/world_evolution_ledger.db
+Environment=PROVADIA_PAPERCLIP_DB_PATH=/opt/provadia/runtime_state/paperclip_council_v81.sqlite
+ExecStart=/usr/bin/node /root/provadia-forge/src/infra/v81_private_sandbox_computer_daemon.mjs
+Nice=10
+MemoryMax=4G
+CPUQuota=150%
+TasksMax=256
+KillMode=control-group
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

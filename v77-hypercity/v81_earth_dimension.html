@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PROVADIA v81 — Animated Earth Dimension · Orbit → Street · Harbours · Deep Ocean</title>
+<meta name="description" content="Spin a stylized animated 3D Earth, zoom from orbit to 1.7 m street level in any city, walk real streets, board ships in real harbours and dive to the 11,000 m Challenger Deep — built on keyless open data (© OpenStreetMap contributors, Overture Maps Foundation). A PROVADIA Production.">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/three/build/three.module.js",
+    "three/addons/": "/three/examples/jsm/"
+  }
+}
+</script>
+<style>html,body{margin:0;height:100%;background:#050505;overflow:hidden;color:#f7dc79;font-family:Inter,system-ui,sans-serif}#v81-boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.12em}</style>
+<script>
+  (function () {
+    /* v81.5.0 Section 12 — server-validated Sovereign Shield entry gate (identical contract to /v77-hypercity/index.html). */
+    var V81_API = (/(^|\.)provadiacoin\.com$/.test(window.location.hostname) || window.location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+    function v81Eject(reason) {
+      try {
+        sessionStorage.setItem('provadia_pending_deeplink', JSON.stringify({ dest: '', sku: '', v81: location.pathname + location.search }));
+        sessionStorage.removeItem('provadia_citizen_passport');
+        sessionStorage.removeItem('provadia_shield_session');
+      } catch (e) {}
+      window.location.replace('/' + (reason ? '#prv_auth_error=' + encodeURIComponent(reason) : ''));
+    }
+    var v81Tok = '', v81Pp = '';
+    try {
+      v81Tok = sessionStorage.getItem('provadia_shield_session') || '';
+      v81Pp = sessionStorage.getItem('provadia_citizen_passport') || '';
+    } catch (e) {}
+    window.__v81PassportVerified = false;
+    if (!v81Tok || !v81Pp) {
+      window.__v81PassportVerifyPromise = Promise.resolve(false);
+      v81Eject('');
+      return;
+    }
+    var veil = document.createElement('div');
+    veil.id = 'v81-passport-verify-veil';
+    veil.setAttribute('style', 'position:fixed;inset:0;z-index:2147483647;background:#050505;color:#f5c85b;display:flex;align-items:center;justify-content:center;font:600 13px/1.5 Georgia,serif;letter-spacing:0.18em;text-align:center');
+    veil.textContent = 'VERIFYING CITIZEN PASSPORT…';
+    (document.body || document.documentElement).appendChild(veil);
+    window.__v81PassportVerifyPromise = new Promise(function (resolve) {
+      function v81Validate(attempt) {
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+        fetch(V81_API + '/api/security/sessions/validate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Provadia-Session': v81Tok },
+          body: JSON.stringify({ sessionToken: v81Tok }),
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }); })
+          .then(function (res) {
+            clearTimeout(timer);
+            if (res.status === 200 && res.d && res.d.ok && res.d.passportId) {
+              try { sessionStorage.setItem('provadia_citizen_passport', res.d.passportId); } catch (e) {}
+              window.__v81PassportVerified = true;
+              var v = document.getElementById('v81-passport-verify-veil');
+              if (v) v.remove();
+              resolve(true);
+              return;
+            }
+            resolve(false);
+            v81Eject((res.d && res.d.errorCode) || ('HTTP_' + res.status));
+          })
+          .catch(function () {
+            clearTimeout(timer);
+            if (attempt < 2) { setTimeout(function () { v81Validate(attempt + 1); }, 1500); return; }
+            resolve(false);
+            v81Eject('SESSION_VALIDATION_UNREACHABLE');
+          });
+      }
+      v81Validate(1);
+    });
+  })();
+</script>
+</head>
+<body>
+<div id="v81-boot">🌍 PROVADIA ANIMATED EARTH · LOADING… · A PROVADIA Production.</div>
+<script type="module">
+  import * as THREE from 'three';
+  const verified = await (window.__v81PassportVerifyPromise || Promise.resolve(false));
+  if (verified) {
+    const m = await import('/v77-hypercity/v81_animated_earth_and_deep_ocean_engine.mjs');
+    const api = await (await m.mount({ THREE, standalone: true })).api;
+    const bootEl = document.getElementById('v81-boot');
+    if (bootEl) bootEl.remove();
+    if (!new URLSearchParams(location.search).get('earth')) api.enter({ mode: 'orbit' }).catch((e) => console.warn('[v81-earth]', e && e.message));
+  }
+</script>
+</body>
+</html>

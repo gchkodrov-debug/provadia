@@ -14,7 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { sproutVeins } from '../../v68/autoSproutVein.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const DEFAULT_DB_PATH = path.join(ROOT, 'v72_organism/ledger/world_evolution_ledger.db');
+const SEED_TRACKED_DB_PATH = path.join(ROOT, 'v72_organism/ledger/world_evolution_ledger.db');
+const DEFAULT_DB_PATH = process.env.PROVADIA_WORLD_LEDGER_DB_PATH || '/opt/provadia/runtime_state/world_evolution_ledger.db';
 
 export const TEN_SOVEREIGN_CITIES_ROADMAP = Object.freeze([
   { cityNumber: 1, code: 'CITY_01_ATLANTIS', name: '01 Atlantis', era: 'PAST_FOUNDING', status: 'LIVE_PRESERVED', theme: 'Monumental Waterfront & Classical Canals' },
@@ -32,11 +33,15 @@ export const TEN_SOVEREIGN_CITIES_ROADMAP = Object.freeze([
 export class WorldEvolutionLedger {
   constructor(dbPath = DEFAULT_DB_PATH) {
     fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+    if (dbPath !== SEED_TRACKED_DB_PATH && !fs.existsSync(dbPath) && fs.existsSync(SEED_TRACKED_DB_PATH)) {
+      try { fs.copyFileSync(SEED_TRACKED_DB_PATH, dbPath); } catch {}
+    }
     this.dbPath = dbPath;
     this.db = new DatabaseSync(dbPath);
     this.db.exec(`
       PRAGMA journal_mode = WAL;
       PRAGMA synchronous = NORMAL;
+      PRAGMA busy_timeout = 5000;
       CREATE TABLE IF NOT EXISTS world_structures (
         parcel_id TEXT PRIMARY KEY,
         city_code TEXT NOT NULL,
@@ -66,6 +71,22 @@ export class WorldEvolutionLedger {
         globe_gear_slot INTEGER NOT NULL,
         meta_gate_score REAL NOT NULL,
         built_at_utc TEXT NOT NULL,
+        sha256_seal TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS autonomous_sandbox_jobs (
+        job_id TEXT PRIMARY KEY,
+        caller_model TEXT NOT NULL,
+        tool_name TEXT NOT NULL,
+        input_json TEXT NOT NULL,
+        input_sha256 TEXT NOT NULL,
+        stdout_sha256 TEXT NOT NULL,
+        stderr_sha256 TEXT NOT NULL,
+        exit_code INTEGER NOT NULL,
+        passed INTEGER NOT NULL,
+        elapsed_ms REAL NOT NULL,
+        paperclip_ticket_id TEXT,
+        result_summary TEXT NOT NULL,
+        executed_at_utc TEXT NOT NULL,
         sha256_seal TEXT NOT NULL
       );
     `);
@@ -236,17 +257,91 @@ export class WorldEvolutionLedger {
       .all(Math.min(200, Math.max(1, Number(limit) || 50)));
   }
 
+  recordAutonomousSandboxJob({
+    jobId,
+    callerModel = 'model3-4683-deepseek-r1',
+    toolName,
+    input = {},
+    stdout = '',
+    stderr = '',
+    stdoutSha256 = null,
+    stderrSha256 = null,
+    exitCode = 0,
+    passed = true,
+    elapsedMs = 0,
+    paperclipTicketId = null,
+    resultSummary = '',
+  }) {
+    const nowUtc = new Date().toISOString();
+    const id = String(jobId || `SBX-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`);
+    const inputJson = typeof input === 'string' ? input : JSON.stringify(input ?? {});
+    const inSha = crypto.createHash('sha256').update(inputJson).digest('hex');
+    const outSha = stdoutSha256 || crypto.createHash('sha256').update(String(stdout ?? '')).digest('hex');
+    const errSha = stderrSha256 || crypto.createHash('sha256').update(String(stderr ?? '')).digest('hex');
+    const seal = crypto
+      .createHash('sha256')
+      .update(`${id}|${callerModel}|${toolName}|${inSha}|${outSha}|${errSha}|${exitCode}|${passed ? 1 : 0}|${nowUtc}`)
+      .digest('hex');
+
+    this.db.prepare(`
+      INSERT OR REPLACE INTO autonomous_sandbox_jobs (
+        job_id, caller_model, tool_name, input_json, input_sha256,
+        stdout_sha256, stderr_sha256, exit_code, passed, elapsed_ms,
+        paperclip_ticket_id, result_summary, executed_at_utc, sha256_seal
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      id,
+      String(callerModel),
+      String(toolName),
+      inputJson.slice(0, 8192),
+      inSha,
+      outSha,
+      errSha,
+      Number(exitCode ?? 0),
+      passed ? 1 : 0,
+      Number(elapsedMs || 0),
+      paperclipTicketId ? String(paperclipTicketId) : null,
+      String(resultSummary || '').slice(0, 1024),
+      nowUtc,
+      seal
+    );
+
+    return {
+      jobId: id,
+      callerModel,
+      toolName,
+      inputSha256: inSha,
+      stdoutSha256: outSha,
+      stderrSha256: errSha,
+      exitCode: Number(exitCode ?? 0),
+      passed: Boolean(passed),
+      elapsedMs: Number(elapsedMs || 0),
+      paperclipTicketId: paperclipTicketId || null,
+      executedAtUtc: nowUtc,
+      sha256Seal: seal,
+    };
+  }
+
+  listAutonomousSandboxJobs(limit = 50) {
+    return this.db
+      .prepare('SELECT * FROM autonomous_sandbox_jobs ORDER BY executed_at_utc DESC LIMIT ?')
+      .all(Math.min(200, Math.max(1, Number(limit) || 50)));
+  }
+
   getSummary() {
     const stCount = Number(this.db.prepare('SELECT COUNT(*) AS c FROM world_structures').get()?.c || 0);
     const swCount = Number(this.db.prepare('SELECT COUNT(*) AS c FROM autonomous_software_births').get()?.c || 0);
+    const jobCount = Number(this.db.prepare('SELECT COUNT(*) AS c FROM autonomous_sandbox_jobs').get()?.c || 0);
     return {
       dbPath: this.dbPath,
       walMode: true,
       totalPersistedStructures: stCount,
       totalAutonomousSoftwareBirths: swCount,
+      totalAutonomousSandboxJobs: jobCount,
       tenCitiesRoadmap: TEN_SOVEREIGN_CITIES_ROADMAP,
       recentStructures: this.listStructures({ limit: 12 }),
       recentSoftwareBirths: this.listSoftwareBirths(12),
+      recentSandboxJobs: this.listAutonomousSandboxJobs(12),
     };
   }
 }
