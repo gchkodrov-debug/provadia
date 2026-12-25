@@ -1,7 +1,7 @@
 /**
  * PROVADIA v55.0.0 — Universal <ProvadiaSurferCanvas240 /> Engine
  * ===============================================================
- * Exact Dallas Clounch ("The AI Surfer") 5-Step HTML5 Canvas Scrollytelling Engine:
+ * Exact PROVADIA Living Signature ("The AI Surfer") 5-Step HTML5 Canvas Scrollytelling Engine:
  *   1. Real 240-frame 30fps photorealistic WebP packs (1920w desktop / 120-frame 960w mobile)
  *      served with CORS headers from https://api.provadiacoin.com/media/surfer240_v55/<packId>/
  *   2. Automatic Frame 0001 outer-perimeter eyedropper pixel sampling + #050505 seamless blending

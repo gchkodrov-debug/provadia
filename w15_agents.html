@@ -495,6 +495,29 @@
   <link rel="stylesheet" href="/css/provadia_mobile_touch44_v45.css" />
   <link rel="stylesheet" href="/css/provadia_ipad_tablet_v48.css" />
   <link rel="stylesheet" href="/css/provadia_surfer_horology_v55.css" />
+  <!-- v80 Phase F: zero-overlap HUD layout (legacy v47–v58 docks were all pinned bottom-left/bottom-right on top of each other) -->
+  <style id="v80-w15-hud-layout">
+    @media (min-width: 901px) {
+      #v51-multiplayer-shard-hud { left: 14px !important; bottom: 14px !important; }
+      #provadia-multiverse-dock-v58 { left: 792px !important; right: auto !important; bottom: 14px !important; width: auto !important; max-width: calc(100vw - 792px - 412px) !important; }
+      #v54-world-software-dock { left: 14px !important; bottom: 60px !important; }
+      #v47-personal-agent-dock { left: 14px !important; bottom: 196px !important; }
+      nav.presets-dock { left: 418px !important; right: auto !important; top: auto !important; bottom: 118px !important; }
+      #provadia-alien-hologram-dock { top: 74px !important; }
+      #v49-world-trilogy-pedestal { right: 14px !important; bottom: 66px !important; }
+      #boardPanel { bottom: 312px !important; }
+      #w15p-open { right: auto !important; bottom: auto !important; left: 380px !important; top: 74px !important; }
+    }
+    /* Phones/tablets: the six legacy desktop docks cannot share a 390 px screen; the 286-agent Plaza (top-left button)
+       carries the roster, talk and voice on mobile, so the desktop-only docks are parked here instead of stacked. */
+    @media (max-width: 900px) {
+      #boardPanel, #v49-world-trilogy-pedestal, #v54-world-software-dock, #v47-personal-agent-dock,
+      #provadia-multiverse-dock-v58, #v51-multiplayer-shard-hud, #provadia-alien-hologram-dock { display: none !important; }
+      nav.presets-dock { left: 8px !important; right: 8px !important; top: auto !important; bottom: 76px !important; max-height: 34vh !important; overflow-y: auto !important; }
+      #provadia-muse-support-orb { right: 8px !important; bottom: 8px !important; }
+      #w15p-open { right: auto !important; top: auto !important; left: 8px !important; bottom: 8px !important; max-width: calc(100vw - 290px) !important; white-space: normal !important; line-height: 1.2 !important; font-size: 10.5px !important; padding: 6px 10px !important; text-align: left !important; }
+    }
+  </style>
 </head>
 <body>
   <canvas id="w15Canvas" aria-label="PROVADIA W15 Agents' City — 238 Living Sculpted Bodies"></canvas>
@@ -1275,5 +1298,7 @@
   <script type="module" src="/js/provadia_world_diamond_accelerator_v52.mjs"></script>
   <script type="module" src="/js/provadia_world_deep_links_v54.mjs"></script>
   <script type="module" src="/js/provadia_celestial_multiverse_dock_v58.mjs"></script>
+  <!-- v80: 286-agent Plaza, RuFlo 98-role swarm console and local voice in/out -->
+  <script type="module" src="/js/provadia_w15_plaza_286_and_ruflo_v80.mjs"></script>
 </body>
 </html>

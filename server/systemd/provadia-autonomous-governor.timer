@@ -1,0 +1,10 @@
+[Unit]
+Description=Hourly 24/7 Autonomous Research & Construction Cycle ($0.00/mo Cloud Burn)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

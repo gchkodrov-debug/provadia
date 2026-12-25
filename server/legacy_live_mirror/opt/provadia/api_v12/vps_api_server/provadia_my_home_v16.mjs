@@ -10,7 +10,7 @@
  *   - 2026-11-29: Solnik Memory-Consent controls (5 explicit toggles, privacy-first defaults).
  *   - File 224:   Place, not dashboard; NO store inside the home, NO streaks, NO login punishments,
  *                 NO neighbor comparisons; private single-owner by default; showcase view strips all PII/wallet/support.
- *   - File 225:   4 Real 3D Articulated Home Instruments (TRELLIS.2 + Blender #501 mechanism, Dallas Clounch 5-phase
+ *   - File 225:   4 Real 3D Articulated Home Instruments (TRELLIS.2 + Blender #501 mechanism, PROVADIA Living Signature 5-phase
  *                 PRESENT -> SEPARATE -> EXPLAIN -> OPERATE -> REASSEMBLE choreography) with real live computation
  *                 + SOLNIK INSIDE (Offline Deterministic mind + Free VPS Wake via callFastSyncModel with
  *                 openrouterSyncCalls === 0 + Optional Ephemeral BYO Key never persisted or logged).
@@ -61,7 +61,7 @@ const DEFAULT_CONSENT = Object.freeze({
   rememberWhereLeftOff: true,
 });
 
-const DALLAS_5_PHASES = Object.freeze([
+const LIVING_SIGNATURE_5_PHASES = Object.freeze([
   { id: 'PRESENT', label: '01 · PRESENT', rangePct: [0, 20], note: 'Whole sculpted instrument rests weightlessly on its marble plinth.' },
   { id: 'SEPARATE', label: '02 · SEPARATE', rangePct: [20, 55], note: 'Articulated 3D sub-parts glide outward along precision vectors in slow motion.' },
   { id: 'EXPLAIN', label: '03 · EXPLAIN', rangePct: [55, 75], note: 'Named mechanism callouts reveal the live craft function inside each part.' },
@@ -90,7 +90,7 @@ const BUILTIN_HOME_INSTRUMENTS_V16 = Object.freeze([
       { nodeName: 'PART_CLOCKWORK_CORE', label: 'Hollow Die Assay Core', explodeVec: [-0.42, 0.28, 0], role: 'Hashes verified contract spine & DEX reserve proofs.' },
       { nodeName: 'PART_SOLNIK_CRYSTAL', label: 'Solnik Assay Conduit', explodeVec: [0, 0.45, 0], role: 'Houses Solnik MCR-0150 inside the instrument.' },
     ],
-    choreography: DALLAS_5_PHASES,
+    choreography: LIVING_SIGNATURE_5_PHASES,
   },
   {
     instrumentId: 'INST-HOME-02',
@@ -112,7 +112,7 @@ const BUILTIN_HOME_INSTRUMENTS_V16 = Object.freeze([
       { nodeName: 'PART_CLOCKWORK_CORE', label: 'Eclipse Well Oscillator', explodeVec: [0, 0.34, -0.44], role: 'Computes deterministic spectral signatures.' },
       { nodeName: 'PART_SOLNIK_CRYSTAL', label: 'Solnik Harmonic Mind', explodeVec: [0, 0.48, 0], role: 'Interprets live FFT & civilization telemetry.' },
     ],
-    choreography: DALLAS_5_PHASES,
+    choreography: LIVING_SIGNATURE_5_PHASES,
   },
   {
     instrumentId: 'INST-HOME-03',
@@ -134,7 +134,7 @@ const BUILTIN_HOME_INSTRUMENTS_V16 = Object.freeze([
       { nodeName: 'PART_CLOCKWORK_CORE', label: 'Returning Fault Escapement', explodeVec: [-0.46, 0.3, 0], role: 'Synchronizes W08 chronology with W15.' },
       { nodeName: 'PART_SOLNIK_CRYSTAL', label: 'Solnik Chronology Core', explodeVec: [0, 0.46, 0], role: 'Summarizes your quest & partner timeline.' },
     ],
-    choreography: DALLAS_5_PHASES,
+    choreography: LIVING_SIGNATURE_5_PHASES,
   },
   {
     instrumentId: 'INST-HOME-04',
@@ -156,7 +156,7 @@ const BUILTIN_HOME_INSTRUMENTS_V16 = Object.freeze([
       { nodeName: 'PART_CLOCKWORK_CORE', label: 'Archival SHA-256 Loom', explodeVec: [0, 0.32, 0.44], role: 'Verifies personal home ledger integrity.' },
       { nodeName: 'PART_SOLNIK_CRYSTAL', label: 'Solnik Memory Keeper', explodeVec: [0, 0.46, 0], role: 'Respects every memory-consent boundary you set.' },
     ],
-    choreography: DALLAS_5_PHASES,
+    choreography: LIVING_SIGNATURE_5_PHASES,
   },
 ]);
 
@@ -590,7 +590,7 @@ export function createMyHomeV16Engine({
       schemaVersion: meta?.schemaVersion || '16.0.0-file225',
       loadedFromDisk,
       mechanismStandard: 'PRODUCT_501_TRELLIS_BLENDER_ARTICULATED_GLB',
-      presentationRecipe: 'DALLAS_CLOUNCH_5_PHASE_SLOW_MOTION',
+      presentationRecipe: 'PROVADIA_LIVING_SIGNATURE_5_PHASE_SLOW_MOTION',
       solnikInsideSupportedModes: ['OFFLINE_DETERMINISTIC', 'FREE_VPS_WAKE', 'BYO_KEY'],
       count: instruments.length,
       instruments,
@@ -791,7 +791,7 @@ export function createMyHomeV16Engine({
         partsCount: Array.isArray(inst.parts) ? inst.parts.length : 7,
         parts: inst.parts,
       },
-      choreography: inst.choreography || DALLAS_5_PHASES,
+      choreography: inst.choreography || LIVING_SIGNATURE_5_PHASES,
       liveComputation,
       solnikInside: {
         speaker: 'SOLNIK MCR-0150',

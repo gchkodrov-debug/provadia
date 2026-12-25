@@ -1,0 +1,38 @@
+[Unit]
+Description=PROVADIA Own Computer — Bounded Server Workbench (File 293 / 294 / 295 / 296)
+After=network.target local-fs.target
+
+[Service]
+Type=simple
+User=provadia-computer
+Group=provadia-computer
+WorkingDirectory=/srv/provadia/work
+Environment=PROVADIA_COMPUTER_PORT=4595
+ExecStart=/usr/bin/node /opt/provadia-computer/provadia_computer_service.mjs
+Restart=always
+RestartSec=2
+# Hard cgroup v2 caps (DeepSeek File 295: never starve city API, chain 777111, mesh, coturn, or Mint)
+CPUQuota=40%
+CPUWeight=20
+MemoryHigh=384M
+MemoryMax=512M
+OOMScoreAdjust=900
+TasksMax=64
+# Kernel filesystem & network jail (Grok File 294)
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ReadWritePaths=/srv/provadia/home /srv/provadia/work /srv/provadia/logs /srv/provadia/state /srv/provadia/jobs /srv/provadia/public-watch
+InaccessiblePaths=/opt/provadia /etc/provadia /etc/credstore /etc/credstore.encrypted /root /srv/provadia/quarantine
+IPAddressDeny=any
+IPAddressAllow=localhost
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=provadia-computer
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}#fps{position:fixed;left:8px;top:8px;color:#0f0;font:12px monospace;z-index:99}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script></head><body><div id="fps"></div><div id="v79-topright-pill-dock" style="position:fixed;right:14px;top:66px;z-index:35;display:flex;flex-direction:column;gap:6px;width:300px"></div>
+<script type="module">
+import * as THREE from 'three';
+const qs = new URLSearchParams(location.search);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const gl = renderer.getContext(); const ext = gl.getExtension('WEBGL_debug_renderer_info'); window.__v79GlRenderer = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+window.__v79TurboTier = /SwiftShader|llvmpipe/i.test(window.__v79GlRenderer);
+renderer.setPixelRatio(window.__v79TurboTier ? 0.55 : 1); renderer.setSize(innerWidth, innerHeight); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
+const grd = g.createLinearGradient(0, 0, 0, 512); grd.addColorStop(0, '#275386'); grd.addColorStop(0.36, '#7ba4c9'); grd.addColorStop(0.51, '#ffecb8'); grd.addColorStop(0.64, '#d9b575'); grd.addColorStop(1, '#382c1d'); g.fillStyle = grd; g.fillRect(0, 0, 1024, 512);
+const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
+if (!window.__v79TurboTier) scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(t).texture;
+scene.fog = new THREE.FogExp2(0xe8d9be, 0.0019);
+scene.add(new THREE.HemisphereLight(0xfff5d8, 0x8c7554, 1.35));
+const sun = new THREE.DirectionalLight(0xffe8b6, 2.75); sun.position.set(40, 80, 30); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.15, window.__v79TurboTier ? 480 : 1800);
+const actor = new THREE.Group(); actor.add(new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 1.1), new THREE.MeshStandardMaterial({ color: 0xf5c85b, metalness: 1, roughness: 0.3 }))); actor.children[0].position.y = 0.85; scene.add(actor);
+const playerState = { position: actor.position, get rotationY() { return actor.rotation.y; }, set rotationY(v) { actor.rotation.y = v; } };
+window.__v80Apis = {};
+window.__errs = [];
+const mods = (qs.get('m') || 'vehicles').split(',');
+const mounted = [];
+for (const m of mods) {
+  const file = m === 'vehicles' ? '/v77-hypercity/v80_vehicles_transit_and_drive_controller.mjs' : '/v77-hypercity/v80_starport_shuttle_and_orbital_city.mjs';
+  try { const t0 = performance.now(); const mod = await import(file); const tI = performance.now(); const api = await mod.mount({ THREE, scene, camera, renderer, playerState, playerActor: { root: actor }, apis: {}, v80: window.__v80Apis }); window.__v80Apis[m === 'vehicles' ? 'vehicles' : 'starport'] = api; mounted.push(api); (window.__mountMs ||= {})[m] = { importMs: Math.round(tI - t0), mountMs: Math.round(performance.now() - tI) }; } catch (e) { window.__errs.push(String(e && e.stack || e)); console.error(e); }
+}
+let last = performance.now(), frames = 0, fpsT = last; window.__frames = 0;
+camera.position.set(0, 2, 30); camera.lookAt(0, 1, 0);
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  for (const a of mounted) a.update(dt);
+  const ov = window.__v79CameraOverride; if (ov) { camera.position.set(...ov.pos); camera.lookAt(...ov.look); actor.visible = ov.showPlayer !== false; }
+  renderer.render(scene, camera); frames++; window.__frames++;
+  if (now - fpsT > 1000) { window.__fps = Math.round(frames * 1000 / (now - fpsT)); document.getElementById('fps').textContent = 'FPS ' + window.__fps; frames = 0; fpsT = now; }
+}
+requestAnimationFrame(loop);
+window.__harnessReady = true;
+</script></body></html>

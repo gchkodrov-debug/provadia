@@ -45,7 +45,7 @@ PROVADIA SOFTWARE \#150 (SUITE \#12): SOVEREIGN WEB3 TITAN-50M 50-IN-1 INSTITUTI
 ## PART 1: MANDATORY 10-PART LIVING PRODUCT SHOWROOM & ZERO-OVERLAP CERTIFICATION
 
 1. **Hero 4K Non-Gear Vault Video Canvas**: 3 switchable Founder 4K/HD films (`SKIN-W3T-01` 42s 4K `WA03` 31-Layer Living Mint Sanctuary, `SKIN-W3T-02` Submerged Atlantis Crystal Archipelago & Web3 Treasury, `SKIN-W3T-03` 42s 4K Sixteen-World & `W29` Crown Citadel Flyover) backed by a 60fps procedural HTML5 <canvas> renderer for air-gapped operation.
-1. **Dallas Clounch Telescoping Hover-Callout Keel**: Emerald-gold and sapphire-cyan telemetry callouts across all 5 Institutional Web3 Rings.
+1. **PROVADIA Living Signature Telescoping Hover-Callout Keel**: Emerald-gold and sapphire-cyan telemetry callouts across all 5 Institutional Web3 Rings.
 1. **360-Degree Alien-Spaceship Bottom Matrix Flip**: Toggles cleanly between the 50-Engine Institutional Workbench and the 50-Row Permissive SBOM + Zero-Overlap Proof Matrix.
 1. **Triple Zero-Overlap Certification**:
     - `0/50` overlap with `v55.0.0Suite #4` (`W3-01..W3-20` personal citizen wallet tools).

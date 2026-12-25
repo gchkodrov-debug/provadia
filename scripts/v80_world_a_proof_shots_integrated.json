@@ -1,0 +1,8 @@
+[
+ {
+  "name": "v80_B_integrated_all_lanes_spawn_console_check_1920x1080.png",
+  "setup": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const settle=async(ms=6500)=>{const dl=performance.now()+ms;await raf2();while(performance.now()<dl){const r=A.characters?A.characters.refresh():{loading:0};if(!r.loading)break;await sl(200);}await raf2();};await settle();return {modules:window.__v80Stats.modules,prims:A.characters&&A.characters.countPrimitiveHumanoidsVisible()};}",
+  "settleMs": 300,
+  "after": "async()=>{const A=window.__v80Apis;return {chars:A.characters&&A.characters.stats(),arch:A.architecture&&A.architecture.stats(),pbr:A.pbr&&A.pbr.stats(),loader:window.__v80Stats.modules,frameErrors:window.__v80Stats.frameErrors}}"
+ }
+]

@@ -1,0 +1,6 @@
+[Unit]
+Description=PROVADIA Karpathy 24/7 Website Self-Healer AI Cycle ($0.00)
+After=network.target provadia-api-v12.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env node /opt/provadia/api_v12/vps_api_server/autonomy/karpathy_website_self_healer_service_v54.mjs

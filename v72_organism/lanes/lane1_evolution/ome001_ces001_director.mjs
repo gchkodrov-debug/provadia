@@ -1,6 +1,6 @@
 // PROVADIA v72 — Lane 1: OME-001 Omniforge Choreography Compiler & CES-001 Scene Director
 // Features:
-//   - .omniforge.json 240-frame 30fps 7-stage Dallas Clounch choreography timeline compiler
+//   - .omniforge.json 240-frame 30fps 7-stage PROVADIA Living Signature choreography timeline compiler
 //     (PRESENT -> AWAKEN -> SEPARATE -> REVEAL -> EXPLAIN -> DEMONSTRATE -> REASSEMBLE)
 //   - Barry-Goldman Centripetal Catmull-Rom (alpha=0.5) 3D camera spline & Quaternion SLERP
 //   - CES-001 hierarchical scene-graph TRS world-matrix compiler & deterministic SHA-256 Merkle digest
@@ -12,7 +12,7 @@ export const OMNIFORGE_TOTAL_FRAMES = 240;
 export const OMNIFORGE_FPS = 30;
 export const OMNIFORGE_DURATION_SEC = OMNIFORGE_TOTAL_FRAMES / OMNIFORGE_FPS;
 
-export const DALLAS_CLOUNCH_7_STAGES = Object.freeze([
+export const PROVADIA_LIVING_SIGNATURE_7_STAGES = Object.freeze([
   'PRESENT',
   'AWAKEN',
   'SEPARATE',
@@ -292,7 +292,7 @@ function defaultCameraKeyframes(radius = 22, elevation = 8) {
 }
 
 /**
- * OME-001 Compiler: Builds a complete 240-frame 30fps 7-stage Dallas Clounch `.omniforge.json` timeline.
+ * OME-001 Compiler: Builds a complete 240-frame 30fps 7-stage PROVADIA Living Signature `.omniforge.json` timeline.
  */
 export function compileOmniforgeTimeline(spec = {}) {
   const projectId = String(spec.projectId || 'OME-SHOWROOM-001').trim();
@@ -343,8 +343,8 @@ export function compileOmniforgeTimeline(spec = {}) {
     fps: OMNIFORGE_FPS,
     totalFrames: OMNIFORGE_TOTAL_FRAMES,
     durationSec: OMNIFORGE_DURATION_SEC,
-    choreographer: 'DALLAS_CLOUNCH_7STAGE',
-    stageOrder: [...DALLAS_CLOUNCH_7_STAGES],
+    choreographer: 'PROVADIA_LIVING_SIGNATURE_7STAGE',
+    stageOrder: [...PROVADIA_LIVING_SIGNATURE_7_STAGES],
     palette: { background: '#050505', gold: '#D4AF37' },
     skins,
     stages,
@@ -760,7 +760,7 @@ export default {
   OMNIFORGE_TOTAL_FRAMES,
   OMNIFORGE_FPS,
   OMNIFORGE_DURATION_SEC,
-  DALLAS_CLOUNCH_7_STAGES,
+  PROVADIA_LIVING_SIGNATURE_7_STAGES,
   normalizeQuaternion,
   quaternionNorm,
   lookAtQuaternion,

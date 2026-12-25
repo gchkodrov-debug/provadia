@@ -12,7 +12,7 @@ export function computeSpatialDeskMatrix(stageIdx = 2, handPinchActive = false) 
   return {
     deskElevationMeters: elevationM,
     ringRadiusMeters: radiusM,
-    dallasClounchStage: stageIdx + 1,
+    livingSignatureStage: stageIdx + 1,
     handPinchOpenTriggered: Boolean(handPinchActive),
     palette: { gold: '#f5c85b', cyan: '#00e5ff', obsidian: '#070b14' },
     transformMatrixColMajor: [
@@ -125,7 +125,7 @@ export function openWebXRSpatialDeskModal({ suiteLabel = 'SOVEREIGN EMPIRE 20-IN
 
   modal.querySelector('#xr-pinch-sim-btn').onclick = () => {
     const m = computeSpatialDeskMatrix(5, true);
-    modal.querySelector('#xr-matrix-readout').textContent = `XRHand PINCH=TRUE · stage=${m.dallasClounchStage} · offset=[0, ${m.deskElevationMeters}m, -0.95m]`;
+    modal.querySelector('#xr-matrix-readout').textContent = `XRHand PINCH=TRUE · stage=${m.livingSignatureStage} · offset=[0, ${m.deskElevationMeters}m, -0.95m]`;
     if (typeof onSelectBlade === 'function') onSelectBlade();
   };
   return modal;

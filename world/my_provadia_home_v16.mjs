@@ -1,7 +1,7 @@
 /**
  * PROVADIA v16.0 (Files 224 + 225) — MY PROVADIA: THE CITIZEN'S WA13 SKY-SANCTUARY
  * + OPEN BALCONY OVERLOOKING THE LIVING CITY + WALKABLE SKY-BRIDGE + 4 ARTICULATED
- *   TRELLIS.2 / BLENDER #501 LIVING INSTRUMENTS WITH DALLAS CLOUNCH ACTIVATE CHOREOGRAPHY
+ *   TRELLIS.2 / BLENDER #501 LIVING INSTRUMENTS WITH PROVADIA LIVING SIGNATURE ACTIVATE CHOREOGRAPHY
  *
  * Pure Browser + Node-safe Three.js ES module.
  * - Elevated WA13 Sky-Sanctuary at y = +24.0m overlooking the living 3D Atlantis &
@@ -16,7 +16,7 @@
  *     3. Partner & Shift Console with Sworn Partner 3D sculpted humanoid figure.
  *     4. Vault Corner Pedestal (Citizenship, Solnik Memory-Consent, quiet Read-Only Wallet).
  *     5. Warm Support Hearth Alcove (support as a welcoming place, not an inbox).
- * - Genuine 3D Dallas Clounch ACTIVATE Choreography (0-100%):
+ * - Genuine 3D PROVADIA Living Signature ACTIVATE Choreography (0-100%):
  *     0-20% PRESENT -> 20-55% SEPARATE -> 55-75% EXPLAIN -> 75-88% OPERATE -> 88-100% REASSEMBLE
  *     with manual progress scrubber (`setActivateProgress(u)`) + part highlight.
  * - Instant 1-Click Interior Theme Swap (ATLANTEAN_SKY_SANCTUARY, OBSIDIAN_HORIZON_VILLA,
@@ -189,7 +189,7 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
-function getDallasPhase(u) {
+function getLivingSignaturePhase(u) {
   const p = clamp(Number(u) || 0, 0, 1);
   if (p < 0.20) return { phase: 'PRESENT', label: '01 · PRESENT', localU: p / 0.20 };
   if (p < 0.55) return { phase: 'SEPARATE', label: '02 · SEPARATE', localU: (p - 0.20) / 0.35 };
@@ -1276,7 +1276,7 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
     }
   }
 
-  // --- Camera Glide, Dallas Choreography & Walk Locomotion ---
+  // --- Camera Glide, Living Signature Choreography & Walk Locomotion ---
   const camPosCurrent = new THREE.Vector3(0, HOME_Y + 3.6, -7.8);
   const camTargetCurrent = new THREE.Vector3(0, HOME_Y + 1.5, 4.8);
   let camGlide = null;
@@ -1655,7 +1655,7 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
     // 2. Update walk locomotion
     updateWalkLocomotion(safeDt);
 
-    // 3. Update Dallas Clounch ACTIVATE Choreography playback
+    // 3. Update PROVADIA Living Signature ACTIVATE Choreography playback
     if (state.activeInstrumentId) {
       if (state.activatePlaying) {
         state.activateProgress += safeDt / Math.max(2.0, state.activateDurationSec);
@@ -1831,7 +1831,7 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
   }
 
   function getState() {
-    const dallas = getDallasPhase(state.activateProgress);
+    const livingSig = getLivingSignaturePhase(state.activateProgress);
     const activeCtrl = state.activeInstrumentId ? instrumentControllers.get(state.activeInstrumentId) : null;
     return {
       mounted: state.mounted,
@@ -1844,8 +1844,8 @@ export function createMyProvadiaHomeV16(THREE, opts = {}) {
       activeInstrumentName: activeCtrl ? activeCtrl.spec.name : null,
       activateProgress: Number(state.activateProgress.toFixed(4)),
       activatePlaying: state.activatePlaying,
-      dallasPhase: dallas.phase,
-      dallasPhaseLabel: dallas.label,
+      livingSignaturePhase: livingSig.phase,
+      livingSignaturePhaseLabel: livingSig.label,
       highlightedPartName: state.highlightedPartName,
       activeInstrumentParts: activeCtrl
         ? activeCtrl.parts.map((p) => ({ name: p.name, label: p.label }))

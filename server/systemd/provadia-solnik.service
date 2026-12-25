@@ -1,0 +1,20 @@
+[Unit]
+Description=Solnik — the Keeper's seat (PROVADIA town host)
+After=network.target
+
+[Service]
+Type=simple
+User=provadia
+Group=provadia
+WorkingDirectory=/opt/provadia/solnik
+EnvironmentFile=/etc/provadia/solnik.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/solnik
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

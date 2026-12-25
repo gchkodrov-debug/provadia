@@ -174,7 +174,7 @@ def main():
 
     <section class="parts-grid" aria-label="10-Part Living Product Showroom">
       <div class="part-card"><strong>01. Hero Canvas</strong>240-frame 30fps radial-feathered #050505 WebP canvas.</div>
-      <div class="part-card"><strong>02. 7-Stage Scrubber</strong>Dallas Clounch PRESENT → REASSEMBLE choreography.</div>
+      <div class="part-card"><strong>02. 7-Stage Scrubber</strong>PROVADIA Living Signature PRESENT → REASSEMBLE choreography.</div>
       <div class="part-card"><strong>03. Boundary Shield</strong>Car Steering-Wheel isolated customer UI.</div>
       <div class="part-card"><strong>04. Exact Pricing</strong>BigInt USD cents + 6-dec Solana Coin math.</div>
       <div class="part-card"><strong>05. 4-Rail Rehearsal</strong>Card, Bank, Coin (-10%), Chain 777111 quote.</div>

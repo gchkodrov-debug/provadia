@@ -7,7 +7,7 @@ export function planArchitecture(spec) {
     moduleId: spec.id,
     title: spec.title,
     strictModuleBoundary: true,
-    dallasClounchStages: [
+    livingSignatureStages: [
       'PRESENT', 'AWAKEN', 'SEPARATE', 'REVEAL', 'EXPLAIN', 'DEMONSTRATE', 'REASSEMBLE',
     ],
     frameMechanics: { frames: 240, fps: 30, targetHz: 120 },

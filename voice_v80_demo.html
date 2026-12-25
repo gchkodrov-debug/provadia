@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROVADIA · Voice in · Voice out — v80 local voice demo</title>
+<meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;background:#050505;color:#f3e2a9;font-family:"Inter","Segoe UI",system-ui,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:20px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;
+     background:linear-gradient(180deg,#fff1b8,#f5d77a 40%,#d4af37 65%,#a67c1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p.sub{margin:0 0 22px;color:#b8a25e;font-size:13px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  select,input,button{background:#0d0b07;color:#f3e2a9;border:1px solid rgba(212,175,55,.55);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px}
+  input{flex:1;min-width:200px}
+  button{cursor:pointer;background:linear-gradient(180deg,#fbe7a1,#d4af37 55%,#a67c1a);color:#050505;font-weight:600}
+  pre{background:#0a0906;border:1px solid rgba(212,175,55,.25);border-radius:10px;padding:12px;font-size:11.5px;white-space:pre-wrap;max-height:300px;overflow:auto}
+  footer{margin-top:28px;color:#7d6c3a;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Voice in · Voice out</h1>
+  <p class="sub">100% local voice — whisper.cpp (MIT) speech-to-text + Kokoro-82M (Apache-2.0) text-to-speech on the PROVADIA server. Esc or SE10 · Mute stops playback instantly.</p>
+  <div id="voicebar"></div>
+  <div class="row">
+    <select id="voice" aria-label="Voice">
+      <option value="model1">model1</option><option value="model2" selected>model2</option><option value="model3">model3</option>
+      <option value="ivo">ivo</option><option value="sera_vane">sera_vane</option><option value="solnik">solnik</option>
+      <option value="envoy_male">envoy_male</option><option value="envoy_female">envoy_female</option><option value="store_clerk">store_clerk</option>
+    </select>
+    <input id="text" value="Welcome, citizen. The sovereign city is open, and every gate is glowing gold tonight." aria-label="Text to speak">
+    <button id="say">Speak</button>
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px"><input type="checkbox" id="echo" style="flex:none;min-width:0"> Echo transcripts back</label>
+  </div>
+  <pre id="log">booting…</pre>
+  <footer>A PROVADIA Production.</footer>
+</main>
+<script type="module">
+  import { mountProvadiaVoiceBar } from './js/provadia_voice_bar_v80.mjs';
+  const qs = new URLSearchParams(location.search);
+  const apiBase = qs.get('api') || 'https://api.provadiacoin.com/api/models/voice';
+  const log = (o) => { const el = document.getElementById('log'); el.textContent = (typeof o === 'string' ? o : JSON.stringify(o, null, 2)) + '\n' + el.textContent.slice(0, 6000); };
+  const echo = document.getElementById('echo');
+  const bar = mountProvadiaVoiceBar(document.getElementById('voicebar'), {
+    voiceId: document.getElementById('voice').value,
+    apiBase,
+    onTranscript: (text, meta) => log({ transcript: text, sttMs: meta.timing, roundTripMs: Math.round(meta.roundTripMs) }),
+    speak: (text) => (echo.checked ? `You said: ${text}` : null),
+  });
+  window.__provadiaVoiceBar = bar;
+  document.getElementById('voice').onchange = (e) => bar.setVoice(e.target.value);
+  document.getElementById('say').onclick = async () => { const r = await bar.speak(document.getElementById('text').value); log({ tts: r }); };
+  log(`apiBase = ${apiBase}`);
+</script>
+</body>
+</html>

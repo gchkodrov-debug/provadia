@@ -746,7 +746,7 @@ export function initSpatialAudio8dShowroom(config, laneMod) {
     );
     ctx.restore();
 
-    // 8. Dallas Clounch #050505 Seamless Radial Alpha-Feather Edge Vignette
+    // 8. PROVADIA Living Signature #050505 Seamless Radial Alpha-Feather Edge Vignette
     const feather = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.34, w * 0.5, h * 0.5, Math.max(w, h) * 0.60);
     feather.addColorStop(0.0, 'rgba(5, 5, 5, 0.0)');
     feather.addColorStop(0.78, 'rgba(5, 5, 5, 0.12)');

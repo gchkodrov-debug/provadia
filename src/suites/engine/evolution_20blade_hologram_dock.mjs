@@ -3,7 +3,7 @@
  * ===================================================================================================
  * Retires procedural Three.js wireframe rings and flat dark-mode SaaS cards.
  * Wraps all 80 Super-Suite blades (HY-01..20, AP-01..20, SE-01..20, W3-01..20) in the
- * Dallas Clounch 240-frame 30fps seamless #050505 HTML5 Canvas horological studio:
+ * PROVADIA Living Signature 240-frame 30fps seamless #050505 HTML5 Canvas horological studio:
  *   - Frames 001-025 (PRESENT): Sealed photorealistic artifact on #050505 (0 form grids)
  *   - Frames 075-175 (REVEAL/EXPLAIN): 24k gold SVG leader lines (#f5c84c) to floating gears/components
  *   - Frame 140 (DEMONSTRATE): Translucent smoked-glass drawer (rgba(10,12,18,0.72), blur(22px))

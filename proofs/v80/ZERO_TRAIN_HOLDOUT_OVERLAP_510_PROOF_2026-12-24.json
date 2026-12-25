@@ -1,6 +1,6 @@
 {
   "schema": "PROVADIA_V80_ZERO_TRAIN_HOLDOUT_OVERLAP_PROOF",
-  "generatedAtUtc": "2026-12-24T21:29:27.172524+00:00",
+  "generatedAtUtc": "2026-12-25T00:35:14.992374+00:00",
   "verdict": "PASS",
   "regenerateCommand": "node /opt/provadia/runpod_v79_universal_r1_entity_bundle/build_train_holdout_split_v80.mjs",
   "assertCommand": "python3 /opt/provadia/runpod_v79_universal_r1_entity_bundle/assert_zero_train_holdout_overlap.py",
@@ -8,16 +8,16 @@
     "exitCode": 0,
     "reportPath": "/opt/provadia/runpod_v79_universal_r1_entity_bundle/reports/zero_train_holdout_overlap_report.json",
     "reportCopy": "/root/provadia-forge/proofs/v80/ZERO_TRAIN_HOLDOUT_ASSERT_REPORT_2026-12-24.json",
-    "reportGeneratedAtUtc": "2026-12-24T21:27:25.232079+00:00",
-    "trainingTargets": 513,
-    "manifestLoras": 510,
-    "extraTrainingTargets": 3,
-    "trainFiles": 513,
-    "holdoutFiles": 513,
-    "trainRows": 201122,
-    "holdoutRows": 15390,
+    "reportGeneratedAtUtc": "2026-12-25T00:32:24.255023+00:00",
+    "trainingTargets": 515,
+    "manifestLoras": 511,
+    "extraTrainingTargets": 4,
+    "trainFiles": 515,
+    "holdoutFiles": 515,
+    "trainRows": 202206,
+    "holdoutRows": 15461,
     "minHoldoutRowsPerAdapter": 30,
-    "maxHoldoutRowsPerAdapter": 30,
+    "maxHoldoutRowsPerAdapter": 41,
     "overlapsFound": {
       "exactInstruction": 0,
       "normalizedInstruction": 0,
@@ -80,7 +80,7 @@
     "exitCode": 0,
     "ok": true,
     "leakedHoldoutRows": 0,
-    "holdoutRows": 15390
+    "holdoutRows": 15461
   },
   "simulatePreflightRemoved": {
     "grepCommand": "grep -rIn --exclude-dir=datasets 'simulate-preflight|simulate_preflight' /root/provadia-forge/server/opt_provadia/runpod_v79_universal_r1_entity_bundle",
@@ -128,8 +128,8 @@
       "exitCode": 0,
       "certifiedForRunPod": false,
       "dryRunOnly": true,
-      "adaptersTrained": 510,
-      "trainingMetaFilesWritten": 513,
+      "adaptersTrained": 511,
+      "trainingMetaFilesWritten": 514,
       "allMetaDryRunOnly": true
     },
     "trainDryRunSyntaxWithCertify": {
@@ -140,9 +140,9 @@
       "exitCode": 0,
       "certifiedForRunPod": false,
       "dryRunOnly": true,
-      "adaptersChecked": 510,
+      "adaptersChecked": 511,
       "minHoldoutCases": 30,
-      "totalHoldoutCases": 15300,
+      "totalHoldoutCases": 15330,
       "holdoutSource": "datasets/holdout/<adapterId>_holdout.jsonl"
     },
     "evalDryRunSyntaxWithCertify": {
@@ -162,12 +162,12 @@
   "generationStats": {
     "holdoutCandidateRejects": {
       "trainCollision": 0,
-      "duplicateInHoldout": 0,
+      "duplicateInHoldout": 103,
       "solverThrew": 0,
       "nonDeterministic": 0,
       "notBlockedByRealGuard": 0
     },
-    "skuSolverExecutions": 79200,
+    "skuSolverExecutions": 79360,
     "skusWithVolatileTimingFieldsExcluded": 4,
     "directorDecisionHistogram": {
       "UNBLOCKED": 15,
@@ -235,15 +235,15 @@
   },
   "sha256": {
     "assert_zero_train_holdout_overlap.py": "fc8078fb44a05b154c8861f960420b6d132991b575b5a91c65087b72ff4305b2",
-    "build_train_holdout_split_v80.mjs": "3f0eaa73348fffd3eb876c7ac2ea62580add3433f605bf969dc5738810783b85",
+    "build_train_holdout_split_v80.mjs": "2fd055dc17e5bf33872188d79a179d1d1206afb9fa488f330c2fc02fd4e8a989",
     "train_495_loras_peft.py": "ae39f03a27b71ab972ee23808d02f89f9c6072c7417c899aa6cf38680294a437",
     "eval_496_loras_holdout.py": "e35b07575b3cfa0c345f785cf038374c6036c48bc0906d0d2b8c78f76825b02b",
     "eval_495_loras_holdout.py": "df8edc35c2adc3cec00bd4d8300599f7a614b042798cddb964ff5b992490c80d",
-    "adapters_manifest_510.json": "8d80eff2b794ad8c91b5ccf55b72adc50d5ef3c4573978db7bdffdb8268fa632",
-    "datasets/SPLIT_MANIFEST.json": "5cd90201f75e16cdec311e4b07cbc314f1ace46a4983a6c307881aa710b6761c",
-    "assertReportFileHashManifestSha256": "f8e1bfe3a1c773fbbaabfd3482a79f30d294c71e2acc78bf41086af5d54e6fda",
-    "ZERO_TRAIN_HOLDOUT_SPLIT_FILE_HASHES_2026-12-24.json": "290d91771601a8de35c874ec863315afe3cb11df6487651a97f5db38eba2c57b",
-    "solverRegistryFingerprintSha256": "93357ccaab09755960e3a2bdf7107ad83e9a3e6f2f0cfb2c6b380838b7b5deac"
+    "adapters_manifest_510.json": "bd54496a326376e1445eeff2183a979538e6c2029e4afa4cb1a884fa7b04cd32",
+    "datasets/SPLIT_MANIFEST.json": "47252c7658ffdd23bc852fc278999f156125265f022c889114a662612347d1f9",
+    "assertReportFileHashManifestSha256": "c90051febd7a9efefdbbc3aaacf72ab85ca8b0acc1672eac4242fd28769a01c6",
+    "ZERO_TRAIN_HOLDOUT_SPLIT_FILE_HASHES_2026-12-24.json": "568eb2cfe4e4128f9a6dfa378328da68b1682f793f3571dfa0ffd0b022375407",
+    "solverRegistryFingerprintSha256": "c0a371c8c10be76a47a5927c4e276498202b65123127c9370b23165f19ad2d78"
   },
   "assertScriptSha256MatchesReport": true,
   "runpodSpendUsd": 0,

@@ -1,0 +1,17 @@
+[Unit]
+Description=PROVADIA v72.0.0-LIVE 24/7 Always-Hot All-Software DNA Bus (489+ SKUs, 0ms Cold Load)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/provadia-forge
+Environment=PROVADIA_HOTBUS_HOST=127.0.0.1
+Environment=PROVADIA_HOTBUS_PORT=4575
+ExecStart=/usr/bin/node /root/provadia-forge/v72_organism/hotbus/all_softwares_475_hotbus.mjs
+MemoryMax=900M
+MemorySwapMax=0
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

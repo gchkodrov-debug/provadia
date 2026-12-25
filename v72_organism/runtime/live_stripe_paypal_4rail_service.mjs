@@ -25,6 +25,13 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { getSharedShieldKernel, handleShieldHttpRequest } from '../../src/security/shield_http_routes_v79.mjs';
+// v80 Section 4.3 — ONE authoritative Two-Track table (Track 1 = 4 rails, Track 2 = PROVADIA Coin + Chain 777111 only)
+import {
+  UnifiedCommerceEngineV80, classifyAsset, TRACK2_SKU_PREFIX_RE, TRACK2_TYPE_SET,
+} from '../../src/commerce/provadia_unified_treasury_ads_leases_and_resale_v80.mjs';
+import { handleV80CommerceHttpRequest } from '../../src/commerce/v80_commerce_http_routes.mjs';
+import { AdAndUgcSafetyModerationGateV80, scanTextRules } from '../../src/security/ad_and_ugc_safety_moderation_gate_v80.mjs';
+import { createRemodelService } from '../../src/remodel/v80_remodel_http_routes.mjs';
 
 const PORT = Number(process.env.PROVADIA_LIVE_CHECKOUT_PORT || 4578);
 const HOST = process.env.PROVADIA_LIVE_CHECKOUT_HOST || '127.0.0.1';
@@ -61,12 +68,10 @@ const OFAC_SDN_SANCTIONED_WALLETS = new Set([
   'ofac_sanctioned_test_wallet_blocked',
 ]);
 
-const REGIME_B_PREFIXES = /^(WA26|WA13|DIM4-|ORBIT-|CP-0|PARCEL-|AUTO-PARCEL|AD-FRAME|BALCONY-AD|WA30|NFT-|VILLA-|HOUSE-|SKY-APT|ISLAND-|IA-\d)/i;
-const REGIME_B_TYPES = new Set([
-  'property', 'property_deed', 'resale_deed', 'house', 'villa', 'townhouse',
-  'skyscraper', 'sky_apartment', 'penthouse', 'orbital_unit', 'planet',
-  'island', 'balcony_video_ad', 'ad_frame', 'nft', '1of1_nft',
-]);
+// v80: REGIME_B_* now derive from the unified engine's asset-type table (adds the vehicle / vessel / aircraft /
+// shuttle-berth / naval rule — forensic gap #10 — plus store leases/deeds and hologram/elevator/billboard ads).
+const REGIME_B_PREFIXES = TRACK2_SKU_PREFIX_RE;
+const REGIME_B_TYPES = TRACK2_TYPE_SET;
 
 const shieldKernel = getSharedShieldKernel({ gatewayId: 'provadia-live-checkout-4578' });
 
@@ -587,7 +592,7 @@ function applySecurityAndCorsHeaders(req, res) {
   res.setHeader('Access-Control-Allow-Origin', origin);
   res.setHeader('Access-Control-Allow-Credentials', 'true');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Citizen-Passport, X-Provadia-Session, Idempotency-Key, Stripe-Signature');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Citizen-Passport, X-Provadia-Session, Idempotency-Key, Stripe-Signature, X-Remodel-Owner-Key');
   res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -753,6 +758,32 @@ function getV79OtaManifest() {
 await syncAuthoritative495Catalog();
 getV79OtaManifest();
 
+// === v80 SECTION 4.3: UNIFIED TWO-TRACK COMMERCE ENGINE + LOCAL $0 AD/UGC MODERATION GATE ===
+const V80_COMMERCE_DIR = path.join(DATA_DIR, 'v80_commerce');
+const v80ModerationGate = new AdAndUgcSafetyModerationGateV80({ keyDir: V80_COMMERCE_DIR });
+const v80Commerce = new UnifiedCommerceEngineV80({
+  dbPath: path.join(V80_COMMERCE_DIR, 'unified_commerce_v80.sqlite'),
+  signer: v80ModerationGate.signer,
+  moderationGate: v80ModerationGate,
+  usdPerPrv: () => getCurrentProvadiaMarketUsdRate(),
+  fiatKeysConfigured: (rail) => (rail === 'stripe'
+    ? Boolean(readSecretEnvFile(LIVE_CHECKOUT_CONFIG.stripeEnvPath).STRIPE_SECRET_KEY)
+    : rail === 'paypal'
+      ? Boolean(readSecretEnvFile(LIVE_CHECKOUT_CONFIG.paypalEnvPath).PAYPAL_CLIENT_ID && readSecretEnvFile(LIVE_CHECKOUT_CONFIG.paypalEnvPath).PAYPAL_CLIENT_SECRET)
+      : false),
+});
+// === v80 SECTION 5 / 4.6: DUAL-MODE REMODEL STUDIO persistence (citizen_cloud_state.sqlite, USEE-001 envelope, moderation) ===
+const v80Remodel = createRemodelService({ db: cloudStateDb, commerce: v80Commerce, gate: v80ModerationGate, signer: v80ModerationGate.signer, shieldKernel });
+setInterval(() => { try { v80Commerce.sweepExpirations(); } catch (err) { console.warn('[v80-commerce] sweep failed:', err.message); } }, 60_000).unref();
+function resolveV80Passport(req) {
+  const sessionHdr = String(req.headers['x-provadia-session'] || '').trim();
+  if (sessionHdr) {
+    const v = shieldKernel.verifySession(sessionHdr, {});
+    if (v.ok) return v.principalId;
+  }
+  return String(req.headers['x-citizen-passport'] || '').trim().slice(0, 96);
+}
+
 const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') {
     applySecurityAndCorsHeaders(req, res);
@@ -848,12 +879,13 @@ const server = http.createServer(async (req, res) => {
       const isRegimeB =
         String(body.regime || '').toUpperCase() === 'B' ||
         REGIME_B_TYPES.has(String(body.itemCategory || body.itemType || '').toLowerCase()) ||
-        REGIME_B_PREFIXES.test(rawSkuId);
+        REGIME_B_PREFIXES.test(rawSkuId) ||
+        classifyAsset({ assetType: body.assetType, skuId: rawSkuId, itemCategory: body.itemCategory || body.itemType, regime: body.regime }).track === 2;
       if (isRegimeB && (rail === 'stripe' || rail === 'paypal')) {
         return sendJson(req, res, 403, {
           ok: false,
           errorCode: 'ERR_REGIME_B_FIAT_FORBIDDEN',
-          message: 'Regime B digital real estate, resales, 1/1 NFTs, and Balcony Video Ads settle strictly on Solana PROVADIA Coin or Sovereign Chain 777111.',
+          message: 'Track 2 / Regime B (virtual real estate, store leases & deeds, hologram/balcony/elevator/billboard ads, resales, 1/1 NFTs, vehicles, vessels, aircraft, shuttle berths) settles strictly on Solana PROVADIA Coin or Sovereign Chain 777111.',
         });
       }
 
@@ -1198,9 +1230,11 @@ const server = http.createServer(async (req, res) => {
       const ownerPassport = String(req.headers['x-citizen-passport'] || body.ownerPassportId || 'CITIZEN-MERCHANT').trim();
       const title = String(body.businessTitle || body.title || '').trim().slice(0, 96);
       if (!title) return sendJson(req, res, 400, { ok: false, errorCode: 'MISSING_BUSINESS_TITLE' });
-      // Shield 7 UGC Pre-Publish Safety Scan
-      if (/\b(phishing|seed phrase|drainer|nsfw|casino scam)\b/i.test(JSON.stringify(body))) {
-        return sendJson(req, res, 422, { ok: false, errorCode: 'UGC_SAFETY_QUARANTINED' });
+      // Shield 7 UGC Pre-Publish Safety Scan — v80: unified Ad/UGC moderation gate (L1 text + L2 URL rules)
+      const sellerScanText = [title, body.category, body.mediaClip, ...(Array.isArray(body.prices) ? body.prices.map((t) => t && t.label) : [])].filter(Boolean).join('\n');
+      const sellerScan = await v80ModerationGate.evaluate({ context: 'SELLER_60S_STOREFRONT', text: sellerScanText });
+      if (sellerScan.verdict !== 'APPROVED' || scanTextRules(JSON.stringify(body)).hits.length) {
+        return sendJson(req, res, 422, { ok: false, errorCode: 'UGC_SAFETY_QUARANTINED', verdict: sellerScan.verdict, rule: sellerScan.rule, moderationReceiptId: sellerScan.receiptId });
       }
       const sfId = 'SF60S-' + Date.now().toString(36).toUpperCase();
       const tiers = Array.isArray(body.prices) ? body.prices.slice(0, 3) : [{ label: 'Standard Service / Product', priceUsd: Number(body.priceUsd || 49) }];
@@ -1371,6 +1405,16 @@ const server = http.createServer(async (req, res) => {
         statutoryTaxReceiptsRetainedAnonymized: true,
         completedAtUtc: new Date().toISOString(),
       });
+    }
+
+    // === 8A. v80 SECTION 5 / 4.6: REMODEL STUDIO (/api/citizen/cloud-state/remodel/*) ===
+    if (p.startsWith('/api/citizen/cloud-state/remodel') && await v80Remodel.handle(req, res, p, req.method, { sendJson, readRawBody, url })) {
+      return;
+    }
+
+    // === 8B. v80 SECTION 4.3: TWO-TRACK COMMERCE (/api/v80/commerce/*) + AD/UGC MODERATION (/api/v80/moderation/*) ===
+    if (await handleV80CommerceHttpRequest(req, res, p, req.method, { engine: v80Commerce, gate: v80ModerationGate, sendJson, readRawBody, url, resolvePassport: resolveV80Passport })) {
+      return;
     }
 
     // === 9. SECTION 31 & 33.1: SHARED SOVEREIGN SHIELD API (/api/security/* & /api/shield/*) ===

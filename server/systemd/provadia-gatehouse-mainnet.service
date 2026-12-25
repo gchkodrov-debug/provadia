@@ -1,0 +1,19 @@
+[Unit]
+Description=PROVADIA Gatehouse (RPC policy proxy — mainnet)
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/provadia-gatehouse
+EnvironmentFile=/etc/provadia-gatehouse/gatehouse-mainnet.env
+ExecStart=/usr/bin/node /opt/provadia-gatehouse/gatehouse.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/provadia-gatehouse
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

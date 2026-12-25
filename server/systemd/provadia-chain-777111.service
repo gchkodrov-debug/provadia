@@ -1,0 +1,61 @@
+# PROVADIA Sovereign Network — Chain ID 777111 (0xbdb97) systemd service
+#
+# Runs scripts/launch_provadia_mainnet_777111.mjs:
+#   - Internal Hardhat EDR node (Chain ID 777111):  127.0.0.1:8576 (PRIVATE — NEVER proxy directly!)
+#   - Public MetaMask-safe CORS JSON-RPC gateway:   127.0.0.1:8577 (PROXY behind https://rpc.provadiacoin.com)
+#       Blocks unsafe RPCs (hardhat_impersonateAccount, hardhat_setBalance, hardhat_setCode,
+#       hardhat_setStorageAt, hardhat_reset, evm_setNextBlockTimestamp, anvil_*, eth_sendTransaction) with HTTP 403.
+#   - Live Public Explorer + /api/genesis + /api/explorer: 127.0.0.1:4532
+#   - Sealed On-Chain Owner (22/22 contracts + 100,000,000 native PRV): 0x5933291c711e2AdB22e0226E1077f7c3554A9796
+#
+# Install:
+#   sudo cp provadia-chain-777111.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now provadia-chain-777111
+
+[Unit]
+Description=PROVADIA Sovereign EVM Network — Chain ID 777111 (0xbdb97)
+Documentation=file:/opt/provadia/chain777111/vps_server_package/README_CHAIN_777111_VPS.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=provadia
+Group=provadia
+WorkingDirectory=/opt/provadia/chain777111
+
+Environment=NODE_ENV=production
+Environment=PROVADIA_INTERNAL_RPC_PORT=8576
+Environment=PROVADIA_PUBLIC_RPC_PORT=8577
+Environment=PROVADIA_EXPLORER_PORT=4532
+Environment=PROVADIA_EVM_STACK_DIR=/opt/provadia/evm_stack
+Environment=HARDHAT_DISABLE_TELEMETRY_PROMPT=true
+Environment=HOME=/var/lib/provadia
+
+ExecStart=/usr/bin/node /opt/provadia/chain777111/scripts/launch_provadia_mainnet_777111.mjs
+
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=180
+TimeoutStopSec=30
+KillMode=control-group
+
+MemoryMax=3G
+TasksMax=512
+LimitNOFILE=65536
+
+StateDirectory=provadia
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/provadia/chain777111/evidence /opt/provadia/chain777111/blockchain /var/lib/provadia
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=provadia-chain-777111
+
+[Install]
+WantedBy=multi-user.target

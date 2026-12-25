@@ -1,0 +1,8 @@
+[Unit]
+Description=PROVADIA v79 60s Service Watchdog & Daily Hybrid-PQC SQLite Backup
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/node /opt/provadia/v79/watchdog_and_daily_pqc_backup.mjs
+Nice=15

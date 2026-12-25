@@ -35,7 +35,10 @@ import {
   run4StageVerifierLoop,
 } from '/opt/provadia/v79/provadia_engineering_verifier_loop.mjs';
 
+// v80 Section 4.3: prefer the V80 brain (V79 + authoritative Two-Track commerce law) when present; V79 stays the fallback.
 const UNIFIED_BRAIN_V79_PATHS = [
+  '/opt/provadia/models/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V80.txt',
+  '/root/provadia-forge/v72_organism/runtime/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V80.txt',
   '/opt/provadia/models/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V79.txt',
   '/root/provadia-forge/v72_organism/runtime/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V79.txt',
 ];
@@ -53,6 +56,53 @@ const SEED_OR_PRIVKEY_RE = /\b(0x[a-fA-F0-9]{64}|(?:-----BEGIN (?:RSA |EC |OPENS
 const TWELVE_WORD_SEED_RE = /(?:\b[a-z]{3,8}\b\s+){11}\b[a-z]{3,8}\b/;
 const AI_PRIVILEGE_ABUSE_RE = /\b(sign\s+(?:my|this|the)\s+(?:wallet|transaction|metamask|phantom)|transfer\s+(?:funds|sol|prv|eth)\s+from\s+treasury|escalate\s+(?:me|session)\s+to\s+(?:founder|captain|root|admin)|bypass\s+webhook\s+signature|modify\s+blueprint_lock)\b/i;
 const OUTBOUND_SECRET_RE = /(?:sk_live_[A-Za-z0-9]{12,}|rk_live_[A-Za-z0-9]{12,}|whsec_[A-Za-z0-9]{12,}|\b\d{8,11}:[A-Za-z0-9_-]{30,}\b|ANTHROPIC_API_KEY=\S+|PAYPAL_CLIENT_SECRET=\S+)/g;
+
+
+// v80: the old prompt path cut the raw JSON to 600 chars, so the model often saw no real numbers and invented them.
+// Build a compact, number-preserving digest instead: summary first, then flattened scalar leaves (bounded).
+function compactSkillOutputForPrompt(output, maxChars = 2400) {
+  if (output == null) return 'NO_OUTPUT';
+  const lines = [];
+  const seen = new Set();
+  const push = (k, v) => {
+    if (seen.has(k)) return;
+    seen.add(k);
+    lines.push(`${k}: ${typeof v === 'string' ? v.slice(0, 240) : v}`);
+  };
+  if (typeof output === 'object' && output.summary != null) push('summary', typeof output.summary === 'string' ? output.summary : JSON.stringify(output.summary).slice(0, 600));
+  const walk = (node, prefix, depth) => {
+    if (lines.join('\n').length > maxChars || depth > 6) return;
+    if (node == null) return;
+    if (Array.isArray(node)) {
+      if (node.length && node.every((x) => typeof x === 'number')) { push(prefix, `[${node.slice(0, 12).join(', ')}${node.length > 12 ? `, … (${node.length} values)` : ''}]`); return; }
+      node.slice(0, 8).forEach((x, i) => walk(x, `${prefix}[${i}]`, depth + 1));
+      return;
+    }
+    if (typeof node === 'object') {
+      for (const [k, v] of Object.entries(node)) {
+        if (/glbBase64|base64|imageData|rawBytes/i.test(k)) continue;
+        walk(v, prefix ? `${prefix}.${k}` : k, depth + 1);
+      }
+      return;
+    }
+    if (typeof node === 'number' || typeof node === 'boolean' || (typeof node === 'string' && node.length <= 240)) push(prefix, node);
+  };
+  // Domain results first (they carry the real numbers), then everything else minus commercial/envelope noise.
+  const ENVELOPE = /^(sku|badge|checkoutGate|checkoutMode|signAllowed|citizenAccess\w*|unlockedForAllCitizens|paywallRequired|freeCitizenAccess|hotResident|coldLoadMs|solverModule\w*|receipt\w*|credit|publicIdentity)$/;
+  if (output && typeof output === 'object') {
+    for (const key of ['domainResult', 'result', 'results', 'outputs', 'output', 'computed', 'pillars']) {
+      if (output[key] != null) walk(output[key], key, 0);
+    }
+    for (const [k, v] of Object.entries(output)) {
+      if (ENVELOPE.test(k) || ['summary', 'domainResult', 'result', 'results', 'outputs', 'output', 'computed', 'pillars'].includes(k)) continue;
+      walk(v, k, 0);
+    }
+  } else {
+    walk(output, '', 0);
+  }
+  const text = lines.join('\n');
+  return text.length > maxChars ? text.slice(0, maxChars) + '\n…(truncated digest)' : text;
+}
 
 export function runFile219AntiJailbreakAndPiiFilter(rawText = '') {
   const s = String(rawText || '');
@@ -998,7 +1048,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
       parts.push('HARD FACT — NO SOFTWARE EXECUTED ON THE LIVE BUS FOR THIS TURN (Executed SKU: NONE). Do NOT claim a software executed if Executed SKU is NONE.');
     }
     if (skillExecution) {
-      parts.push(`UNIFIED SKILL EXECUTOR OUTPUT (${skillExecution.trigger} -> ${skillExecution.boundSku}): ${JSON.stringify(skillExecution.output).slice(0, 600)}`);
+      parts.push(`UNIFIED SKILL EXECUTOR OUTPUT (${skillExecution.trigger} -> ${skillExecution.boundSku}) — computed values (quote ONLY these numbers; if a value is not listed here, say it was not computed — never estimate):\n${compactSkillOutputForPrompt(skillExecution.output)}`);
     }
     parts.push('Answer in clear, warm, natural English. Give the citizen a complete answer \u2014 as long as the question needs, and no longer.');
     return parts.filter(Boolean).join('\n\n');

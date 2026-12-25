@@ -571,7 +571,7 @@ Save directly as `PROVADIA_147_IMPERIAL_500M_50_IN_1_COMMAND_OS_v1_0_0.html` (or
     const r = b.fn(document.getElementById("bInput").value);
     logOut(`[${b.sku} · ${b.name.toUpperCase()} — ${r.ok ? "IMPERIAL VERIFIED PASS" : "CHECK PARAMETERS"}]\n• ${r.msg}\n• Legacy IPO-Scale License Replaced : $${b.rent.toLocaleString()}.00 / yr ($0.00/mo in PROVADIA)`, { blade: b.sku, ok: r.ok });
   }
-  /* 4. DALLAS CLOUNCH #050505 240-FRAME 5-PILLAR CRYSTAL DOMINION CANVAS */
+  /* 4. PROVADIA LIVING SIGNATURE #050505 240-FRAME 5-PILLAR CRYSTAL DOMINION CANVAS */
   const canvas = document.getElementById("imperialCanvas");
   const ctx = canvas.getContext("2d");
   const SKIN_NAMES = [

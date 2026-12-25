@@ -1,0 +1,237 @@
+{
+  "phase": "mobile",
+  "generatedAt": "2026-12-25T00:13:23.184Z",
+  "chrome": "/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome",
+  "base": "http://127.0.0.1:8913",
+  "steps": [
+    {
+      "name": "open world 390x844",
+      "ok": true,
+      "ms": 24317,
+      "out": {
+        "remodelSlot": {
+          "status": "mounted",
+          "file": "./v80_dual_mode_remodel_studio.mjs",
+          "owner": "REMODEL_4_6",
+          "mountMs": 1635
+        },
+        "stats": {
+          "version": "80.0.0-dual-mode-remodel-studio",
+          "opened": 0,
+          "aiCommands": 0,
+          "aiOps": 0,
+          "manualEdits": 0,
+          "saves": 0,
+          "saveErrors": 0,
+          "lastSave": null,
+          "lastError": null,
+          "sharedRemodelsRendered": 0,
+          "pollCount": 1,
+          "glbExports": 0,
+          "lastExportBytes": 0,
+          "glbImports": 0,
+          "launchers": [
+            "LIVING_MATRIX"
+          ],
+          "triMismatch": [],
+          "modelAssistCalls": 0,
+          "studioOpen": false,
+          "apiBase": "https://api.provadiacoin.com",
+          "coreVersion": "80.0.0-remodel-core"
+        }
+      }
+    },
+    {
+      "name": "launcher overlap 390x844 (LIVING_MATRIX)",
+      "ok": true,
+      "ms": 10,
+      "out": {
+        "found": true,
+        "rect": {
+          "x": 12,
+          "y": 192,
+          "w": 200,
+          "h": 42
+        },
+        "inViewport": true,
+        "coveredSamples": 0,
+        "covered": [],
+        "overlappingInteractive": 0,
+        "overlapPx": 0,
+        "hits": [],
+        "ignoredFullscreenLayers": [
+          "#viewport",
+          "#v80KineticCallouts"
+        ],
+        "ignoredMovingWorldLabels": 27,
+        "auditScope": "all visible fixed/absolute/sticky elements + interactive controls (excluding layers > 50% of viewport)"
+      }
+    },
+    {
+      "name": "launcher overlap with Student Forge drawer OPEN (status-card minimised state)",
+      "ok": true,
+      "ms": 10142,
+      "out": {
+        "drawerOpen": {
+          "found": true,
+          "rect": {
+            "x": 12,
+            "y": 498,
+            "w": 200,
+            "h": 42
+          },
+          "inViewport": true,
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingInteractive": 0,
+          "overlapPx": 0,
+          "hits": [],
+          "ignoredFullscreenLayers": [
+            "#viewport",
+            "#v80KineticCallouts"
+          ],
+          "ignoredMovingWorldLabels": 27,
+          "auditScope": "all visible fixed/absolute/sticky elements + interactive controls (excluding layers > 50% of viewport)"
+        },
+        "afterClose": {
+          "found": true,
+          "rect": {
+            "x": 12,
+            "y": 498,
+            "w": 200,
+            "h": 42
+          },
+          "inViewport": true,
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingInteractive": 0,
+          "overlapPx": 0,
+          "hits": [],
+          "ignoredFullscreenLayers": [
+            "#viewport",
+            "#v80KineticCallouts"
+          ],
+          "ignoredMovingWorldLabels": 27,
+          "auditScope": "all visible fixed/absolute/sticky elements + interactive controls (excluding layers > 50% of viewport)"
+        }
+      }
+    },
+    {
+      "name": "open studio on Harbor bay + SW-336 hull .glb import",
+      "ok": true,
+      "ms": 1299,
+      "out": {
+        "parcelId": "BAY-YACHT",
+        "hull": {
+          "sha256": "d72d92a7224492ae9b6af720738bbfe40cc515c786e17ef2991289be8eabec70",
+          "triangles": 5200,
+          "bytes": 99064
+        },
+        "parts": [
+          "glb_import",
+          "dome_skylight"
+        ],
+        "envelope": {
+          "ok": true,
+          "violations": [],
+          "triangles": 5752,
+          "maxY": 2.625
+        }
+      }
+    },
+    {
+      "name": "screenshot mobile studio",
+      "ok": true,
+      "ms": 676,
+      "out": "v80_remodel_mobile_390x844.png"
+    },
+    {
+      "name": "studio self-overlap 390x844",
+      "ok": true,
+      "ms": 9,
+      "out": {
+        "controls": 63,
+        "overlappingPairs": 0,
+        "examples": []
+      }
+    },
+    {
+      "name": "mobile save private interior (instanced bay)",
+      "ok": true,
+      "ms": 34,
+      "out": {
+        "status": 200,
+        "visibility": "PRIVATE_INTERIOR",
+        "deltaSha256": "e4eb175edf9a1e9a96b083d37859e4d2209254f812c7706e0f4f1f3402cb4b60"
+      }
+    },
+    {
+      "name": "dashboard /my_home.html launcher overlap 390x844",
+      "ok": true,
+      "ms": 10226,
+      "out": {
+        "count": 1,
+        "found": true,
+        "yieldedHiddenNoFreeSlot": true,
+        "overlapPx": 0,
+        "coveredSamples": 0,
+        "overlappingInteractive": 0,
+        "hits": [],
+        "rect": {
+          "x": 12,
+          "y": 420,
+          "w": 284,
+          "h": 44
+        },
+        "note": "launcher yields (visibility:hidden) because every candidate slot is occupied by a full-screen modal; it reappears when a 0-px slot frees"
+      }
+    },
+    {
+      "name": "dashboard /softwares/app/SW-336.html launcher overlap 390x844",
+      "ok": true,
+      "ms": 9210,
+      "out": {
+        "count": 1,
+        "found": true,
+        "rect": {
+          "x": 12,
+          "y": 144,
+          "w": 200,
+          "h": 42
+        },
+        "inViewport": true,
+        "coveredSamples": 0,
+        "covered": [],
+        "overlappingInteractive": 0,
+        "overlapPx": 0,
+        "hits": [],
+        "ignoredFullscreenLayers": [
+          "#skinCanvas",
+          "#sw336Canvas",
+          "#leaders",
+          "#drawer"
+        ],
+        "ignoredMovingWorldLabels": 0,
+        "auditScope": "all visible fixed/absolute/sticky elements + interactive controls (excluding layers > 50% of viewport)"
+      }
+    }
+  ],
+  "consoleErrors": [
+    "Access to fetch at 'https://api.provadiacoin.com/api/models/status?sessionId=prv77-h37r8pje-my28lyrj' from origin 'http://127.0.0.1:8913' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8913/v77-hypercity/",
+    "Failed to load resource: net::ERR_FAILED @ https://api.provadiacoin.com/api/models/status?sessionId=prv77-h37r8pje-my28lyrj",
+    "WebSocket connection to 'wss://api.provadiacoin.com/ws/models?sessionId=prv77-h37r8pje-my28lyrj' failed: Error during WebSocket handshake: Unexpected response code: 502 @ http://127.0.0.1:8913/v77-hypercity/"
+  ],
+  "moduleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [
+    "https://api.provadiacoin.com/api/models/status?sessionId=prv77-h37r8pje-my28lyrj net::ERR_FAILED"
+  ],
+  "passportSeed": "headless-remodel-mobile-my28lymn",
+  "summary": {
+    "steps": 9,
+    "stepsOk": 9,
+    "consoleErrorsTotal": 3,
+    "moduleErrors": 0,
+    "pageErrors": 0
+  }
+}

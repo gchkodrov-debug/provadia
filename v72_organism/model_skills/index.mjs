@@ -90,7 +90,7 @@ export const MODEL_SKILLS_12_REGISTRY = [
     id: 'skill.surfer_240frame_canvas_slicer',
     number: 7,
     title: '240-Frame 30fps #050505 Radial-Feathered Surfer Canvas Slicer',
-    engineBinding: 'ffmpeg WebP slicer + Dallas Clounch 7-Stage HTML5 <canvas> Scrollytelling Pipeline',
+    engineBinding: 'ffmpeg WebP slicer + PROVADIA Living Signature 7-Stage HTML5 <canvas> Scrollytelling Pipeline',
     modelsAssigned: ['MODEL_1_QWEN3_30B_A3B', 'MODEL_2_QWEN36_35B_A3B'],
     timeoutMs: 30000,
     enabled: true,

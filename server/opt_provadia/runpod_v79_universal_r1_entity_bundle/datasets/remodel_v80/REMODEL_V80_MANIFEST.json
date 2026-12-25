@@ -1,0 +1,42 @@
+{
+  "schema": "PROVADIA_V80_REMODEL_TRAJECTORY_MANIFEST",
+  "adapterId": "entity_remodel_studio_v80",
+  "coreVersion": "80.0.0-remodel-core",
+  "generatedAtUtc": "2026-12-24T23:41:33.840Z",
+  "files": [
+    {
+      "file": "remodel_v80_train.jsonl",
+      "rows": 960,
+      "sha256": "c9ec00fdbff53666cd5064b8f1f64d40b21525f458f359ef08387beee2d7bda5",
+      "verified": 848,
+      "refusals": 112
+    },
+    {
+      "file": "remodel_v80_holdout.jsonl",
+      "rows": 144,
+      "sha256": "2eb066f3a25a2949541af49c57ba344f9d80c80a6150ecba4757fce6b1fb0629",
+      "verified": 144,
+      "refusals": 0
+    }
+  ],
+  "disjointness": {
+    "holdoutInstructionOverlapWithTrain": 0,
+    "holdoutParcels": [
+      "USEE-PLOT-R3C3",
+      "USEE-PLOT-R3C4",
+      "WA13-FREE-HOME-02"
+    ],
+    "trainParcels": [
+      "USEE-PLOT-R1C1",
+      "USEE-PLOT-R1C2",
+      "USEE-PLOT-R2C1",
+      "WA13-FREE-HOME-01",
+      "BAY-YACHT",
+      "BAY-AIRCRAFT",
+      "BAY-HYPERCAR",
+      "BAY-ORBITAL"
+    ]
+  },
+  "integration": "NOT yet wired into build_train_holdout_split_v80.mjs (coordinator step): copy remodel_v80_train.jsonl → datasets/train/entity_remodel_studio_v80.jsonl and remodel_v80_holdout.jsonl → datasets/holdout/entity_remodel_studio_v80_holdout.jsonl via an extraAdapters entry that re-runs scripts/build_v80_remodel_trajectories.mjs, then re-run assert_zero_train_holdout_overlap.py.",
+  "credit": "A PROVADIA Production."
+}

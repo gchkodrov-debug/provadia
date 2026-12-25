@@ -1,0 +1,9 @@
+[Unit]
+Description=PROVADIA File 316 Public API Front-Door Watchdog Check ($0.00, read-only 3x/30s confirmation)
+After=network-online.target nginx.service provadia-api-v12.service
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/bin/api-gate-check.sh --watchdog
+TimeoutStartSec=75

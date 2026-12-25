@@ -9,6 +9,9 @@
  * 290-quest RPG progression, Payment Law engine, and resident civilization records.
  */
 
+// v80 (2026-12-25) Founder decision: imported FIRST so the process-wide external-LLM-road fetch guard is live before any
+// other module loads. EXTERNAL_LLM_ROADS_DISABLED = true -> 0 calls to hosted Ollama / OpenRouter / NVIDIA NIM / Hugging Face.
+import { getLocalLlmGuardStatus } from './provadia_local_sovereign_llm_v80.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1697,6 +1700,9 @@ export function createCivilizationApiServer(options = {}) {
           spendUsd: 0,
           houseHoldsUserKeys: false,
           activeRoadsCount: plantStatus.activeRoadsCount,
+          externalLlmRoadsDisabled: plantStatus.externalLlmRoadsDisabled === true,
+          externalRoadsStatus: plantStatus.externalRoadsStatus || null,
+          localSovereignLlm: getLocalLlmGuardStatus(),
           totalCallableModels: plantStatus.totalCallableModels,
           archipelagoAgentsCount: archipelagoCrew.totalAgents,
           archipelagoIslandsCovered: archipelagoCrew.islandsCovered,

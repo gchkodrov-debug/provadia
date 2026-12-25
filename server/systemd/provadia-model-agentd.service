@@ -1,0 +1,21 @@
+[Unit]
+Description=PROVADIA v72.0.0 Model Agent Gateway, 10,016-Bit HDC, Autonomous Governor & 4-Rail Checkout
+After=network-online.target provadia-model1-llama.service
+Wants=provadia-model1-llama.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root/provadia-forge
+EnvironmentFile=-/etc/provadia/payments.env
+Environment=PROVADIA_V72_HOST=127.0.0.1
+Environment=PROVADIA_V72_PORT=4572
+Environment=LLAMA_MODEL1_URL=http://127.0.0.1:4681
+Environment=CHAIN_777111_RPC=http://127.0.0.1:8577
+ExecStart=/usr/bin/node /root/provadia-forge/v72_organism/runtime/provadia_v72_live_gateway.mjs
+MemoryMax=2500M
+MemorySwapMax=0
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

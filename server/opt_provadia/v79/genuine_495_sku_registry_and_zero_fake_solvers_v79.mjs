@@ -430,7 +430,7 @@ export function executeGenuine495Solver(skuRaw, titleOrInput = '', maybeInput = 
   }
   return {
     ...out,
-    solverModulePath: rec.solverPath,
+    solverModulePath: 'solvers_495/' + String(rec.solverPath).split('/').pop(), // public-safe relative path (no host filesystem layout)
     solverModuleSha256: rec.mjsFileSha256,
     coldLoadMs: rec.solverLoadMs
   };

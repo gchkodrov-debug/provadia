@@ -21,7 +21,7 @@
 
 ## 2. Mandatory 10-Part Living Product Showroom & Two-Realm Keel Coupling
 
-- **1. Obsidian `#050505` & 24k-Gold 240-Frame Hero Stage**: Dallas Clounch 5-step HTML5 Canvas frame scrubbing across `Skin #181` with sub-micron mechanical reassembly precision.
+- **1. Obsidian `#050505` & 24k-Gold 240-Frame Hero Stage**: PROVADIA Living Signature 5-step HTML5 Canvas frame scrubbing across `Skin #181` with sub-micron mechanical reassembly precision.
 - **2. Citizen Passport Pseudonymous Gate**: Zero-PII W3C-style session signature firing `CITIZEN_SIGN_IN_PULSE` without writing personal names or emails on-chain.
 - **3. Two-Realm Air-Gap & `STRICT_MODULE_BOUNDARY` HUD**: Visual air-gap bar confirming Solana `6`-decimal `BigInt` isolation from Chain `777111` (`22` contracts), `customBridgeFrozen: true`, and `100/100` domain-boundary enforcement.
 - **4. Interactive 10-Pod Planetary Reserve & Capital-Markets Selector**: Instant inspection of Sovereign Proof-of-Reserve, Wholesale wCBDC/Deposit-Token DvP, Global Repo & Collateral Mobility, Fixed-Income Coupon & Bond Lifecycle, Global Equity & Fund Registry, Cross-Jurisdiction Regulatory ZK Compliance, Post-Quantum Threshold Custody, Oracle & Continuous vRWA Attestation, Formal Lean 4 Invariant Prover, and the `5,476`-Module Dynasty Capstone Seal.

@@ -18,7 +18,7 @@ PROVADIA Software \#202 (Suite \#64 — SUITE-NWH5-100)
 
 ## 2. Mandatory 10-Part Living Product Showroom & 360-Degree Keel Telemetry
 
-- **1. Obsidian `#050505` & 24k-Gold 240-Frame Hero Stage:** Dallas Clounch 5-step HTML5 Canvas frame sequence synced to scroll position with `< 1e-6 m` mechanical reassembly tolerance.
+- **1. Obsidian `#050505` & 24k-Gold 240-Frame Hero Stage:** PROVADIA Living Signature 5-step HTML5 Canvas frame sequence synced to scroll position with `< 1e-6 m` mechanical reassembly tolerance.
 - **2. Citizen Passport Gate:** Pseudonymous session elevation firing `CITIZEN_SIGN_IN_PULSE` to `ISLAND-00` DNA Helix.
 - **3. Car Steering-Wheel Domain-Boundary HUD:** Live badge displaying `SUITE-NWH5-100` active lane (`NWH5-01..100`) and deterministic `ERR_STEERING_WHEEL_DOMAIN_BOUNDARY` rejection counter for out-of-lane queries.
 - **4. Interactive 10-Pod Hyperscaler Architecture Selector:** Instant switching across Bare-Metal Hypervisor, Kubernetes Control Plane, Serverless MicroVM, Software-Defined WAN, Block/Object Storage, TrueTime Distributed SQL, Petabyte Lakehouse, AI Accelerator Fabric, Multi-Region SRE FinOps, and Confidential Attestation pods.

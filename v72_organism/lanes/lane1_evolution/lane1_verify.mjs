@@ -36,7 +36,7 @@ import {
 } from './usee001_bvh_solver.mjs';
 
 import {
-  DALLAS_CLOUNCH_7_STAGES,
+  PROVADIA_LIVING_SIGNATURE_7_STAGES,
   compileOmniforgeTimeline,
   evaluateShotAtFrame,
   serializeCesSceneGraph,
@@ -284,7 +284,7 @@ function verifyUsee001BvhAndZoning() {
 function verifyOme001AndCes001() {
   const timeline = compileOmniforgeTimeline({
     projectId: 'OME-VERIFY-240',
-    title: 'Dallas Clounch 7-Stage Verification Choreography',
+    title: 'PROVADIA Living Signature 7-Stage Verification Choreography',
   });
 
   assert.equal(timeline.totalFrames, 240);
@@ -323,7 +323,7 @@ function verifyOme001AndCes001() {
     assert.ok(Math.abs(subShot.quaternionNorm - 1.0) < 1e-12);
   }
 
-  assert.deepEqual(visitedStages, [...DALLAS_CLOUNCH_7_STAGES]);
+  assert.deepEqual(visitedStages, [...PROVADIA_LIVING_SIGNATURE_7_STAGES]);
 
   // Verify exact keyframe interpolation on Centripetal Catmull-Rom spline
   for (const kf of timeline.cameraKeyframes) {
@@ -555,7 +555,7 @@ function verifyIndexRouterAndHygiene() {
       moduleId: 'MOD-0010',
       softwareId: 143,
       slot: 10,
-      title: 'DALLAS CLOUNCH #050505 240-FRAME 30FPS 3-SKIN CANVAS RENDERER',
+      title: 'PROVADIA LIVING SIGNATURE #050505 240-FRAME 30FPS 3-SKIN CANVAS RENDERER',
       testVector: { a: '10010', b: '510' },
     },
     {}

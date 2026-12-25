@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { ProvadiaWholeOrganismMcpBus, Lane30, Lane31 } from '../kernel/provadia-whole-organism-mcp-bus.mjs';
 import { buildOrganismConnectome } from '../lanes/lane8_council_coco_connectome/ProvadiaHyperdimensionalConnectome.mjs';
 import { sproutVeins } from '../../v68/autoSproutVein.mjs';
-import { executeGenuine495Solver, classifySkuInto31Lane, resolveCanonicalSkuId } from '/opt/provadia/v79/genuine_495_sku_registry_and_zero_fake_solvers_v79.mjs';
+import { executeGenuine495Solver, classifySkuInto31Lane, resolveCanonicalSkuId, getSolverInputSchema } from '/opt/provadia/v79/genuine_495_sku_registry_and_zero_fake_solvers_v79.mjs';
 import { buildV51CitizenFurnitureOrPropGlb } from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -331,6 +331,24 @@ export class AllSoftwaresAlwaysHotBus {
         worldPedestal: 'W-DIM4-01',
         workstationUrl: url,
       });
+    }
+
+    // v80: data-driven MEGA suites #336+ (SW-336 SUITE-OCEANIC-TRILLION-100 = catalog SKU #496). Each entry needs a solver
+    // module at /opt/provadia/v79/solvers_495/<skuId>.mjs (auto-loaded by the genuine registry). $0.00 citizen access.
+    const megaPlusPath = path.join(this.repoRoot, 'v72_organism/catalog/mega_suites_336_plus_catalog.json');
+    if (fs.existsSync(megaPlusPath)) {
+      const megaPlus = JSON.parse(fs.readFileSync(megaPlusPath, 'utf8'));
+      for (const s of megaPlus.softwares || []) {
+        if (!s?.skuId || this.skusById.has(String(s.skuId).toUpperCase())) continue;
+        this._registerHotSku({
+          skuId: s.skuId, code: s.code || s.skuId, group: s.group || 'GROUP_B_SOVEREIGN_MEGA', category: s.category || 'SECTOR_MEGA_SUITE',
+          track: s.track || 'NON_WEB3', title: s.title, priceUsdCents: String(s.priceUsdCents ?? '0'), discountPct: Number(s.discountPct ?? 0),
+          moduleCount: Number(s.moduleCount || 100), worldPedestal: s.worldPedestal || 'W06', workstationUrl: s.workstationUrl || `/softwares/app/${s.skuId}.html`,
+        });
+        const rec = this.skusById.get(String(s.skuId).toUpperCase());
+        if (rec && s.lane) rec.lane = s.lane;
+        if (rec && s.suiteUrl) rec.suiteUrl = s.suiteUrl;
+      }
     }
 
     // All 21 MEGA & 700-Module Ultra-MEGA Bundles ($79,999 up to $299,999!)
@@ -661,6 +679,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       if (band && band !== 'ALL') items = items.filter((x) => x.priceBand === band || x.category.includes(band) || x.track.includes(band));
       if (q) items = items.filter((x) => x.skuId.toLowerCase().includes(q) || x.title.toLowerCase().includes(q) || x.category.toLowerCase().includes(q));
       res.end(JSON.stringify({ ok: true, total: items.length, summary: bus.getSummary(), skus: items, items }));
+      return;
+    }
+    // v80 (Section 3): read-only solver input schema for the in-world live tool console. GET only, no side effects.
+    // GET /api/all-softwares/schema?sku=HY-01   or   /api/all-softwares/schema/HY-01
+    if (req.method === 'GET' && (p === '/schema' || p === '/api/all-softwares/schema' || p.startsWith('/api/all-softwares/schema/'))) {
+      const skuParam = p.startsWith('/api/all-softwares/schema/') ? decodeURIComponent(p.slice('/api/all-softwares/schema/'.length)) : (url.searchParams.get('sku') || '');
+      let schema = null;
+      try { schema = skuParam ? getSolverInputSchema(String(skuParam).slice(0, 64)) : null; } catch {}
+      res.statusCode = schema ? 200 : 404;
+      if (schema) res.setHeader('Cache-Control', 'public, max-age=300');
+      res.end(JSON.stringify(schema ? { ok: true, citizenAccessPriceUsd: 0, ...schema } : { ok: false, errorCode: 'UNKNOWN_SKU_SCHEMA', requested: String(skuParam).slice(0, 64) }));
       return;
     }
     if (req.method === 'POST' && (p === '/execute' || p === '/api/all-softwares/execute')) {

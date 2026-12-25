@@ -76,7 +76,7 @@ export const CANONICAL_TOPOLOGY_NODES = Object.freeze([
   { id: 'clip-formatter', label: 'Clip Formatter', ring: 'Specialists', kind: 'specialist' },
   { id: 'owner-approval-gate', label: 'Owner-Approval Gate', ring: 'Specialists', kind: 'gate' },
   { id: 'entitlement-check', label: 'Entitlement Check', ring: 'Specialists', kind: 'specialist' },
-  { id: 'telegram-bot-agent', label: 'Telegram @OneJobKitsBot', ring: 'Specialists', kind: 'panel_agent' },
+  { id: 'telegram-bot-agent', label: 'Telegram @ProvadiaSupportBot', ring: 'Specialists', kind: 'panel_agent' },
   { id: 'support-seat-agent', label: 'Support Seat (5m)', ring: 'Specialists', kind: 'panel_agent' },
   // Ring 4: Worlds & Destinations
   { id: 'W13_SOCIAL_UNIVERSE', label: 'W13 · 7 Social Cards', ring: 'Worlds', kind: 'world' },

@@ -1616,11 +1616,26 @@ fs.rmSync(TMP_ROOT, { recursive: true, force: true });
 // ===============================================================================================================
 // 5. Completeness checks, atomic swap into datasets/train + datasets/holdout, manifests
 // ===============================================================================================================
+// v80 Section 4.6 Remodel Studio: file-sourced extra target (rows produced and verified by
+// scripts/build_v80_remodel_trajectories.mjs; train/holdout already parcel- and phrasing-disjoint).
+// Train rows are indexed and holdout rows pass through the same global collision filter as every other target.
+const REMODEL_DIR = path.join(DATASETS_DIR, 'remodel_v80');
+const REMODEL_TRAIN_SRC = path.join(REMODEL_DIR, 'remodel_v80_train.jsonl');
+const REMODEL_HOLDOUT_SRC = path.join(REMODEL_DIR, 'remodel_v80_holdout.jsonl');
+const REMODEL_PRESENT = fs.existsSync(REMODEL_TRAIN_SRC) && fs.existsSync(REMODEL_HOLDOUT_SRC);
+if (REMODEL_PRESENT) {
+  const readRows = (fp) => fs.readFileSync(fp, 'utf8').split('\n').filter(Boolean).map((l) => { const r = JSON.parse(l); delete r.split; delete r.adapterId; r.input = { ...(r.input || {}), citizenRequest: r.instruction }; return r; });
+  writeTrain('entity_remodel_studio_v80', readRows(REMODEL_TRAIN_SRC));
+  const rcol = new HoldoutCollector('entity_remodel_studio_v80');
+  for (const r of readRows(REMODEL_HOLDOUT_SRC)) rcol.tryAdd(r, r.category || 'REMODEL_HOLDOUT');
+  rcol.write();
+}
 const EXTRA_TARGETS = [
   { adapterId: 'universal_entity_base', tier: 'UNIVERSAL_ENTITY_BASE', baseModel: 'deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B', outputSubdir: 'universal_entity_base_lora' },
   { adapterId: 'm1_v79_master', tier: 'M1_MASTER_LORA', baseModel: 'Qwen/Qwen3-30B-A3B', outputSubdir: 'm1_v79_master_lora', ggufName: 'model1_qwen3_30b_v79_master_lora.gguf' },
   { adapterId: 'm2_v79_master', tier: 'M2_MASTER_LORA', baseModel: 'Qwen/Qwen3.6-35B-A3B', outputSubdir: 'm2_v79_master_lora', ggufName: 'model2_qwen36_35b_v79_master_lora.gguf' },
 ];
+if (REMODEL_PRESENT) EXTRA_TARGETS.push({ adapterId: 'entity_remodel_studio_v80', tier: 'REMODEL_STUDIO_V80', baseModel: 'deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B', outputSubdir: 'entity_remodel_studio_v80_lora' });
 const allTargetIds = [...manifestAdapters.map((a) => a.adapterId), ...EXTRA_TARGETS.map((e) => e.adapterId)];
 assert.equal(new Set(allTargetIds).size, manifestAdapters.length + EXTRA_TARGETS.length, 'adapter ids must be unique');
 for (const id of allTargetIds) {

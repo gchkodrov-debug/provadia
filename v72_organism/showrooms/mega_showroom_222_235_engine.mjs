@@ -729,7 +729,7 @@ export function initMegaShowroom(config, laneMod) {
       ctx.strokeRect(cx - 120, cy - 60, 240, 120);
     }
 
-    // 5. Dallas Clounch #050505 Seamless Radial Alpha-Feather Edge Vignette
+    // 5. PROVADIA Living Signature #050505 Seamless Radial Alpha-Feather Edge Vignette
     const feather = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.30, w * 0.5, h * 0.5, Math.max(w, h) * 0.58);
     feather.addColorStop(0.0, 'rgba(5, 5, 5, 0.0)');
     feather.addColorStop(0.72, 'rgba(5, 5, 5, 0.16)');

@@ -7,7 +7,7 @@
  *   1. LivingVideoSoftwareChassis custom element & helper: molten gold/cyan procedural frame renderer
  *      with deterministic timeline scrubbing (zero video-tag elements).
  *   2. Floating Alien-Ship Touch-Hologram Store dock mounted across all 29 Cities (W01..W29).
- *   3. AWAKEN -> 7-Stage Dallas Clounch Living Signature choreography:
+ *   3. AWAKEN -> 7-Stage PROVADIA Living Signature Living Signature choreography:
  *        PRESENT -> AWAKEN -> SEPARATE -> REVEAL -> EXPLAIN -> DEMONSTRATE -> REASSEMBLE
  *      Guarantees maxReturnDrift === 0.0000 after REASSEMBLE.
  *   4. Live Solnik MCR-0150 + Free 3D Personal Agent FC-021 assist + real downloadable export (.json/.svg/.prv.html).
@@ -37,7 +37,7 @@ export const LIVING_SIGNATURE_STAGES_7 = Object.freeze([
 /**
  * Deterministic 7-stage exploded choreography controller with exact 0.0000 return drift.
  */
-export class DallasClounchChoreography {
+export class LivingSignatureChoreography {
   constructor() {
     this.stageIndex = 0;
     this.layerOffsets = [0, 0, 0, 0, 0, 0];
@@ -130,7 +130,7 @@ export function renderChassisCanvasFrame(canvas, stageSnap, tick = 0, storeTitle
   ctx.closePath();
   ctx.fill();
 
-  // 6 Living Layers reacting to Dallas Clounch offsets
+  // 6 Living Layers reacting to PROVADIA Living Signature offsets
   const offsets = stageSnap?.layerOffsets || [0, 0, 0, 0, 0, 0];
   for (let i = 0; i < 6; i += 1) {
     const cx = w / 2 + offsets[i] * 78;
@@ -154,7 +154,7 @@ export function mountAlienTouchHologramStore(worldCode = detectWorldCodeFromPath
 
   const cfg = getWorldHologramStoreConfig(worldCode);
   const featuredSoft = cfg.featuredSoftwares[0] || CERTIFIED_LIVING_SOFTWARES_25[0];
-  const choreography = new DallasClounchChoreography();
+  const choreography = new LivingSignatureChoreography();
 
   const dock = document.createElement('section');
   dock.id = 'provadia-alien-hologram-dock';

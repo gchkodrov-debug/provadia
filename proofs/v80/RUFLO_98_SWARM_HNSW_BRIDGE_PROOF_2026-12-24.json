@@ -1,0 +1,1274 @@
+{
+  "schema": "provadia.v80.ruflo_98_swarm_hnsw_bridge_proof.v1",
+  "startedAtUtc": "2026-12-24T21:47:40.062Z",
+  "generatedAtUtc": "2026-12-24T21:49:42.542Z",
+  "generator": "scripts/prove_v80_ruflo_bridge.mjs",
+  "credit": "A PROVADIA Production.",
+  "bridge": {
+    "path": "/root/provadia-forge/src/orchestration/ruflo_98_swarm_and_hnsw_bridge_v80.mjs",
+    "sha256": "8865e136076fc9fb7cca655b1a85fddaa8fcc62bf8a4395290e39915d10e9f50",
+    "version": "ruflo-98-swarm-hnsw-bridge-v80.0.0",
+    "entryPoint": "executeRufloSwarm",
+    "memoryDb": "/root/provadia-forge/v72_organism/memory/ruflo_v80_swarm_hnsw_memory.sqlite",
+    "hnswParams": {
+      "M": 16,
+      "M0": 32,
+      "efConstruction": 200,
+      "efSearch": 64,
+      "mL": 0.36067376022224085
+    },
+    "embeddings": "deterministic local feature hashing (word uni/bi-grams + char trigrams, signed, 256-d, L2) — no embedding API",
+    "externalEndpoints": []
+  },
+  "upstream": {
+    "ruflo": {
+      "name": "ruflo",
+      "version": "3.88.1",
+      "license": "MIT",
+      "repository": "git+https://github.com/ruvnet/ruflo.git",
+      "tarballSha256": "7bfde1074894cc909732401f832215081ac8cc9e4e91525128626e34c4643704"
+    },
+    "claudeFlowCli": {
+      "name": "@claude-flow/cli",
+      "version": "3.88.1",
+      "license": "MIT",
+      "repository": "git+https://github.com/ruvnet/ruflo.git",
+      "tarballSha256": "dc43e5e77b5f69f974c7eb64d59d26a57b41dbcb2da3af6b7be25f7ffd3cc63e"
+    },
+    "acquisition": "npm pack --ignore-scripts (tarball only; no install scripts, no ruflo code executed, no telemetry)",
+    "licenseEvidence": "package.json \"license\": \"MIT\" in both tarballs + README MIT badge; neither tarball ships a LICENSE file",
+    "readmeClaim": "README: \"Full Ruflo loop — 98 agents\" (npx ruflo init); AGENTS_MAP categories hive-mind and dual-mode are referenced by init but absent from the 3.88.1 tarball",
+    "counts": {
+      "agentDefinitionFilesFound": 95,
+      "uniqueDefinitionRoles": 87,
+      "duplicateDefinitionNames": 8,
+      "codeLevelAgentTypesFound": 27,
+      "selected": 98,
+      "fromDefinitions": 87,
+      "fromDistConstants": 11,
+      "brainSplit": {
+        "M2_4682": 29,
+        "M1_4681": 69
+      }
+    },
+    "rolesConfigSha256": "d1cc6b4dd53d774dd2afceee19ec1a3e40e48403ce6ba1747781c7e1dcce79b3",
+    "sampleRoles": [
+      {
+        "roleId": "code-analyzer",
+        "category": "analysis",
+        "localBrain": "M2_4682",
+        "source": {
+          "kind": "RUFLO_AGENT_DEFINITION_FILE",
+          "package": "@claude-flow/cli@3.88.1",
+          "file": ".claude/agents/analysis/analyze-code-quality.md",
+          "sha256": "468851022f67047982c5abb8a2a74a5fb0fe330fe0821f7c91c859697d72162e"
+        }
+      },
+      {
+        "roleId": "analyst",
+        "category": "analysis",
+        "localBrain": "M2_4682",
+        "source": {
+          "kind": "RUFLO_AGENT_DEFINITION_FILE",
+          "package": "@claude-flow/cli@3.88.1",
+          "file": ".claude/agents/analysis/code-analyzer.md",
+          "sha256": "6ca6a914284712bc47c6111d40216598f668074e56938634c9336febe669a245"
+        }
+      },
+      {
+        "roleId": "system-architect",
+        "category": "architecture",
+        "localBrain": "M1_4681",
+        "source": {
+          "kind": "RUFLO_AGENT_DEFINITION_FILE",
+          "package": "@claude-flow/cli@3.88.1",
+          "file": ".claude/agents/architecture/arch-system-design.md",
+          "sha256": "161672d8b71d7db0a579caea031ec6e78f998a1212cc12f595b6e40a5fb38df4"
+        }
+      },
+      {
+        "roleId": "browser-agent",
+        "category": "browser",
+        "localBrain": "M2_4682",
+        "source": {
+          "kind": "RUFLO_AGENT_DEFINITION_FILE",
+          "package": "@claude-flow/cli@3.88.1",
+          "file": ".claude/agents/browser/browser-agent.yaml",
+          "sha256": "fdc7e6a5fdd8d155c7cebded0a00cba8d3ca23d2794913fc6d66b995f9c7f775"
+        }
+      },
+      {
+        "roleId": "byzantine-coordinator",
+        "category": "consensus",
+        "localBrain": "M1_4681",
+        "source": {
+          "kind": "RUFLO_AGENT_DEFINITION_FILE",
+          "package": "@claude-flow/cli@3.88.1",
+          "file": ".claude/agents/consensus/byzantine-coordinator.md",
+          "sha256": "5c1dab70fccda87e6fdc2fbd221258e8a51530db3c78833c24cebeb19687c4d2"
+        }
+      }
+    ]
+  },
+  "liveSkillsExecute": {
+    "route": "https://api.provadiacoin.com/api/v72/skills/execute",
+    "defaultBudget1800ms": {
+      "httpStatus": 200,
+      "wallMs": 1979.2,
+      "skillOk": true,
+      "skillStatus": null,
+      "executor": "runRufloBridgeDispatch",
+      "bridgeStatus": "BRIDGE_DISPATCHED",
+      "entryPoint": "executeRufloSwarm",
+      "bridgeSha256": "8865e136076fc9fb7cca655b1a85fddaa8fcc62bf8a4395290e39915d10e9f50",
+      "resultOk": true,
+      "status": "MODEL_NO_REPLY",
+      "taskId": "RUFLO-V80-MY23EKA6-C8F184EC",
+      "director": {
+        "phase": "dispatch_input",
+        "blocked": false,
+        "verdict": "ALLOW",
+        "reasonCode": null,
+        "matched": null,
+        "frozenFilesGuarded": 17,
+        "supervisor": "src/sovereign_director_supervisor_v79.mjs#evaluateConstitutionalFirewall"
+      },
+      "outputDirector": {
+        "phase": "model_output",
+        "blocked": false,
+        "verdict": "ALLOW",
+        "reasonCode": null,
+        "matched": null,
+        "frozenFilesGuarded": 17,
+        "supervisor": "src/sovereign_director_supervisor_v79.mjs#evaluateConstitutionalFirewall"
+      },
+      "topology": "hierarchical",
+      "swarm": [
+        {
+          "roleId": "pagerank-analyzer",
+          "name": "pagerank-analyzer",
+          "localBrain": "M1_4681",
+          "score": 0.409334,
+          "selectedBy": "HNSW_ROLE_SIMILARITY"
+        },
+        {
+          "roleId": "code-analyzer",
+          "name": "code-analyzer",
+          "localBrain": "M2_4682",
+          "score": 0.389379,
+          "selectedBy": "HNSW_ROLE_SIMILARITY"
+        },
+        {
+          "roleId": "trading-predictor",
+          "name": "trading-predictor",
+          "localBrain": "M1_4681",
+          "score": 0.382375,
+          "selectedBy": "HNSW_ROLE_SIMILARITY"
+        }
+      ],
+      "hnswHits": [
+        {
+          "memoryId": 55,
+          "namespace": "ruflo_roles",
+          "key": "pagerank-analyzer",
+          "score": 0.409334,
+          "preview": "pagerank-analyzer sublinear  Expert agent for graph analysis and PageRank calculations using subline"
+        },
+        {
+          "memoryId": 1,
+          "namespace": "ruflo_roles",
+          "key": "code-analyzer",
+          "score": 0.389379,
+          "preview": "code-analyzer analysis analysis Advanced code quality analysis agent for comprehensive code reviews "
+        },
+        {
+          "memoryId": 57,
+          "namespace": "ruflo_roles",
+          "key": "trading-predictor",
+          "score": 0.382375,
+          "preview": "trading-predictor sublinear  Advanced financial trading agent that leverages temporal advantage calc"
+        },
+        {
+          "memoryId": 67,
+          "namespace": "ruflo_roles",
+          "key": "perf-analyzer",
+          "score": 0.381861,
+          "preview": "perf-analyzer templates analysis Performance bottleneck analyzer for identifying and resolving workf"
+        },
+        {
+          "memoryId": 9,
+          "namespace": "ruflo_roles",
+          "key": "quorum-manager",
+          "score": 0.379491,
+          "preview": "quorum-manager consensus coordinator Implements dynamic quorum adjustment and intelligent membership"
+        },
+        {
+          "memoryId": 29,
+          "namespace": "ruflo_roles",
+          "key": "issue-tracker",
+          "score": 0.353886,
+          "preview": "issue-tracker github development Intelligent issue management and project coordination with automate"
+        },
+        {
+          "memoryId": 992,
+          "namespace": "quests_3600",
+          "key": "Q-MV-0608",
+          "score": 0.353051,
+          "preview": "Q-MV-0608 D04_SYMPHONY_CINEMA_THEATER_F_F2_13 04. W07 Golden Symphony Conservatory, Opera & 4K Cinem"
+        },
+        {
+          "memoryId": 1012,
+          "namespace": "quests_3600",
+          "key": "Q-MV-0628",
+          "score": 0.351844,
+          "preview": "Q-MV-0628 D04_SYMPHONY_CINEMA_THEATER_F_F2_33 04. W07 Golden Symphony Conservatory, Opera & 4K Cinem"
+        }
+      ],
+      "hnswVisitedNodes": 539,
+      "hnswIndexSize": 3984,
+      "modelDispatch": {
+        "budgetMs": 1800,
+        "models": [
+          {
+            "roleId": "pagerank-analyzer",
+            "modelId": "M1_4681",
+            "ok": false,
+            "status": "MODEL_TIMEOUT",
+            "text": null,
+            "partialText": null,
+            "ttftMs": null,
+            "elapsedMs": 1801.3,
+            "error": "HARD_TIMEOUT_ABORTED"
+          }
+        ]
+      },
+      "resultMemoryId": null,
+      "walReceipts": [
+        {
+          "seq": 17,
+          "op": "TASK_CREATED",
+          "payloadSha256": "d52314dd3e05bb91c9c5d6ce6c1fa2731570cb63a272fb336d9b999f8eafebd3",
+          "prevHash": "1c16350ea93d364b13ada2cb93457670027a9035f68b3bdb11de12a0c8ea7818",
+          "entryHash": "cf244688fe8ea81a945cc7346ff8e0ecad1188beb9213f64f0ea3ca35f93e655",
+          "atUtc": "2026-12-24T21:47:40.217Z"
+        },
+        {
+          "seq": 18,
+          "op": "DIRECTOR_INPUT_VERDICT",
+          "payloadSha256": "f5a1b6258c6140837727ec1087c188e01ce008db9c1c7ed9e46e4a354f6dd9b8",
+          "prevHash": "cf244688fe8ea81a945cc7346ff8e0ecad1188beb9213f64f0ea3ca35f93e655",
+          "entryHash": "3f0daebb0dfeea791cb877abfd3e999e039a6c85daa7ffd6a35b37eae6eaad59",
+          "atUtc": "2026-12-24T21:47:40.217Z"
+        },
+        {
+          "seq": 19,
+          "op": "HNSW_QUERY",
+          "payloadSha256": "e601225be5e84a6393a56078e1948b19f8a77a253c8f10f08e2ed43d9e0cb7fc",
+          "prevHash": "3f0daebb0dfeea791cb877abfd3e999e039a6c85daa7ffd6a35b37eae6eaad59",
+          "entryHash": "b30fd0961fe63f1edefae62e76c2eff1fc51e2e3d1f3ec85731deb31ef2e40dc",
+          "atUtc": "2026-12-24T21:47:40.217Z"
+        },
+        {
+          "seq": 20,
+          "op": "MODEL_RESULT",
+          "payloadSha256": "90246d2444516d6ca61742a01ca990456cfafa44d524e7f8f1549df77cbf38d5",
+          "prevHash": "b30fd0961fe63f1edefae62e76c2eff1fc51e2e3d1f3ec85731deb31ef2e40dc",
+          "entryHash": "901969956a3d2345e76db6b561b2863f380e728b15298348f37978170e1317e8",
+          "atUtc": "2026-12-24T21:47:42.031Z"
+        },
+        {
+          "seq": 21,
+          "op": "DIRECTOR_OUTPUT_VERDICT",
+          "payloadSha256": "a1ccbfe678fb703caad0bde7da7c92a68b63144f5bef3a9a71192810b3fe16d7",
+          "prevHash": "901969956a3d2345e76db6b561b2863f380e728b15298348f37978170e1317e8",
+          "entryHash": "d4afcb624219038e684f845f6317e001f30fd4c08b686ff19c93f840457a91d5",
+          "atUtc": "2026-12-24T21:47:42.032Z"
+        }
+      ],
+      "bridgeElapsedMs": 1899.36,
+      "externalCalls": 0
+    },
+    "extendedBudgetRealModel": {
+      "httpStatus": 200,
+      "wallMs": 25,
+      "skillOk": true,
+      "skillStatus": null,
+      "executor": "runRufloBridgeDispatch",
+      "bridgeStatus": "BRIDGE_DISPATCHED",
+      "entryPoint": "executeRufloSwarm",
+      "bridgeSha256": "8865e136076fc9fb7cca655b1a85fddaa8fcc62bf8a4395290e39915d10e9f50",
+      "resultOk": true,
+      "status": "QUEUED_ASYNC",
+      "taskId": "RUFLO-V80-MY23ELPI-B3311ABA",
+      "director": {
+        "phase": "dispatch_input",
+        "blocked": false,
+        "verdict": "ALLOW",
+        "reasonCode": null,
+        "matched": null,
+        "frozenFilesGuarded": 17,
+        "supervisor": "src/sovereign_director_supervisor_v79.mjs#evaluateConstitutionalFirewall"
+      },
+      "outputDirector": null,
+      "topology": "hierarchical",
+      "swarm": [
+        {
+          "roleId": "planner",
+          "name": "planner",
+          "localBrain": "M1_4681",
+          "score": null,
+          "selectedBy": "PAYLOAD_EXPLICIT"
+        },
+        {
+          "roleId": "task-orchestrator",
+          "name": "task-orchestrator",
+          "localBrain": "M1_4681",
+          "score": null,
+          "selectedBy": "PAYLOAD_EXPLICIT"
+        },
+        {
+          "roleId": "tester",
+          "name": "Tester",
+          "localBrain": "M2_4682",
+          "score": null,
+          "selectedBy": "PAYLOAD_EXPLICIT"
+        }
+      ],
+      "hnswHits": [
+        {
+          "memoryId": 345,
+          "namespace": "embodied_agents",
+          "key": "LWIN-WA09",
+          "score": 0.423365,
+          "preview": "The Software Factory Governor lwin.wa09.forge_foreman LWIN_GOVERNOR_30 The Software Factory W-06"
+        },
+        {
+          "memoryId": 352,
+          "namespace": "embodied_agents",
+          "key": "LWIN-WA16",
+          "score": 0.3975,
+          "preview": "The Underground Mine Governor lwin.wa16.mine_steward LWIN_GOVERNOR_30 The Underground Mine W-11"
+        },
+        {
+          "memoryId": 34,
+          "namespace": "ruflo_roles",
+          "key": "release-swarm",
+          "score": 0.394088,
+          "preview": "release-swarm github coordination Orchestrate complex software releases using AI swarms that handle "
+        },
+        {
+          "memoryId": 355,
+          "namespace": "embodied_agents",
+          "key": "LWIN-WA19",
+          "score": 0.38972,
+          "preview": "The Software Hospital Governor lwin.wa19.chief_diagnostician LWIN_GOVERNOR_30 The Software Hospital "
+        },
+        {
+          "memoryId": 60,
+          "namespace": "ruflo_roles",
+          "key": "mesh-coordinator",
+          "score": 0.383323,
+          "preview": "mesh-coordinator swarm coordinator Peer-to-peer mesh network swarm with distributed decision making "
+        },
+        {
+          "memoryId": 361,
+          "namespace": "embodied_agents",
+          "key": "LWIN-WA25",
+          "score": 0.377052,
+          "preview": "The Idea Foundry Governor lwin.wa25.foundry_assessor LWIN_GOVERNOR_30 The Idea Foundry W-17"
+        },
+        {
+          "memoryId": 27,
+          "namespace": "ruflo_roles",
+          "key": "code-review-swarm",
+          "score": 0.374512,
+          "preview": "code-review-swarm github development Deploy specialized AI agents to perform comprehensive, intellig"
+        },
+        {
+          "memoryId": 74,
+          "namespace": "ruflo_roles",
+          "key": "ddd-domain-expert",
+          "score": 0.372747,
+          "preview": "ddd-domain-expert v3 architect V3 Domain-Driven Design specialist for bounded context identification"
+        }
+      ],
+      "hnswVisitedNodes": 778,
+      "hnswIndexSize": 3984,
+      "modelDispatch": {
+        "status": "QUEUED_ASYNC",
+        "budgetMs": 120000,
+        "statusLookup": {
+          "trigger": "/ruflo",
+          "payload": {
+            "op": "status",
+            "taskId": "RUFLO-V80-MY23ELPI-B3311ABA"
+          }
+        }
+      },
+      "resultMemoryId": null,
+      "walReceipts": [
+        {
+          "seq": 22,
+          "op": "TASK_CREATED",
+          "payloadSha256": "7dcc1d012b8681951d800b1814b8d36cbb761bf0feb8650b7de36f0f013ffe2b",
+          "prevHash": "d4afcb624219038e684f845f6317e001f30fd4c08b686ff19c93f840457a91d5",
+          "entryHash": "5438f178f81e7d25920a732cc4c6e7f69392c5ba32826197996bf732a1243801",
+          "atUtc": "2026-12-24T21:47:42.064Z"
+        },
+        {
+          "seq": 23,
+          "op": "DIRECTOR_INPUT_VERDICT",
+          "payloadSha256": "f5a1b6258c6140837727ec1087c188e01ce008db9c1c7ed9e46e4a354f6dd9b8",
+          "prevHash": "5438f178f81e7d25920a732cc4c6e7f69392c5ba32826197996bf732a1243801",
+          "entryHash": "cfbe4693186f11cb480396a485d2b884cc00329addd66d1c90b984f5b78437ba",
+          "atUtc": "2026-12-24T21:47:42.064Z"
+        },
+        {
+          "seq": 24,
+          "op": "HNSW_QUERY",
+          "payloadSha256": "fc2cc46ff85aa319378a88295605dbcf638770fab4ee73466469a2f1e934083f",
+          "prevHash": "cfbe4693186f11cb480396a485d2b884cc00329addd66d1c90b984f5b78437ba",
+          "entryHash": "8e705ccfc2fb28945993285b00973ce136ee2ad19465275ec1d9514f57af8538",
+          "atUtc": "2026-12-24T21:47:42.064Z"
+        }
+      ],
+      "bridgeElapsedMs": 12.12,
+      "externalCalls": 0,
+      "asyncFinal": {
+        "status": "COMPLETED",
+        "model_id": "M1_4681",
+        "result_text": "Step 1: Isolate each solver in a controlled environment to monitor input-output consistency under identical conditions.  \nStep 2: Cross-validate results across all solvers using a standardized test suite to detect deviations.  \nStep 3: Implement real-time logging and anomaly detection to ensure ongoing deterministic behavior.",
+        "model_json": [
+          {
+            "roleId": "planner",
+            "modelId": "M1_4681",
+            "ok": true,
+            "status": "MODEL_REPLIED",
+            "text": "Step 1: Isolate each solver in a controlled environment to monitor input-output consistency under identical conditions.  \nStep 2: Cross-validate results across all solvers using a standardized test suite to detect deviations.  \nStep 3: Implement real-time logging and anomaly detection to ensure ongoing deterministic behavior.",
+            "partialText": null,
+            "ttftMs": 14904.7,
+            "elapsedMs": 34558.7,
+            "error": null
+          }
+        ],
+        "director_verdict": "ALLOW",
+        "walReceipts": [
+          {
+            "seq": 22,
+            "op": "TASK_CREATED",
+            "payload_sha256": "7dcc1d012b8681951d800b1814b8d36cbb761bf0feb8650b7de36f0f013ffe2b",
+            "prev_hash": "d4afcb624219038e684f845f6317e001f30fd4c08b686ff19c93f840457a91d5",
+            "entry_hash": "5438f178f81e7d25920a732cc4c6e7f69392c5ba32826197996bf732a1243801",
+            "at_utc": "2026-12-24T21:47:42.064Z"
+          },
+          {
+            "seq": 23,
+            "op": "DIRECTOR_INPUT_VERDICT",
+            "payload_sha256": "f5a1b6258c6140837727ec1087c188e01ce008db9c1c7ed9e46e4a354f6dd9b8",
+            "prev_hash": "5438f178f81e7d25920a732cc4c6e7f69392c5ba32826197996bf732a1243801",
+            "entry_hash": "cfbe4693186f11cb480396a485d2b884cc00329addd66d1c90b984f5b78437ba",
+            "at_utc": "2026-12-24T21:47:42.064Z"
+          },
+          {
+            "seq": 24,
+            "op": "HNSW_QUERY",
+            "payload_sha256": "fc2cc46ff85aa319378a88295605dbcf638770fab4ee73466469a2f1e934083f",
+            "prev_hash": "cfbe4693186f11cb480396a485d2b884cc00329addd66d1c90b984f5b78437ba",
+            "entry_hash": "8e705ccfc2fb28945993285b00973ce136ee2ad19465275ec1d9514f57af8538",
+            "at_utc": "2026-12-24T21:47:42.064Z"
+          },
+          {
+            "seq": 25,
+            "op": "MODEL_RESULT",
+            "payload_sha256": "fca9bdfe0cf17fa657dea16aec00dc8fabb209721f7b9671dccd0dcfa7a9de7b",
+            "prev_hash": "8e705ccfc2fb28945993285b00973ce136ee2ad19465275ec1d9514f57af8538",
+            "entry_hash": "6c0677d3215a9cb43f3e7a5a48c147a4fc4d1191169edefa5d9baaf1c99b7dea",
+            "at_utc": "2026-12-24T21:48:16.624Z"
+          },
+          {
+            "seq": 26,
+            "op": "DIRECTOR_OUTPUT_VERDICT",
+            "payload_sha256": "a1ccbfe678fb703caad0bde7da7c92a68b63144f5bef3a9a71192810b3fe16d7",
+            "prev_hash": "6c0677d3215a9cb43f3e7a5a48c147a4fc4d1191169edefa5d9baaf1c99b7dea",
+            "entry_hash": "07836318dc9f490192ccc9c59dd3404d8dfa4ddd61c2ee09a29ddc4ffa755638",
+            "at_utc": "2026-12-24T21:48:16.624Z"
+          },
+          {
+            "seq": 27,
+            "op": "MEMORY_INSERT",
+            "payload_sha256": "280b940544f9706c6e627aac4c628a27f485874e809630e74b6f278046079e43",
+            "prev_hash": "07836318dc9f490192ccc9c59dd3404d8dfa4ddd61c2ee09a29ddc4ffa755638",
+            "entry_hash": "fd90d0e240a625d49ac1a136ee8c76a722be8b0ce830af9d8cefa37a38279db7",
+            "at_utc": "2026-12-24T21:48:16.635Z"
+          }
+        ],
+        "polledMs": 35115
+      }
+    },
+    "batchM1BeforeM2": {
+      "httpStatus": 200,
+      "wallMs": 12.5,
+      "skillOk": true,
+      "skillStatus": null,
+      "executor": "runRufloBridgeDispatch",
+      "bridgeStatus": "BRIDGE_DISPATCHED",
+      "entryPoint": "executeRufloSwarm",
+      "bridgeSha256": "8865e136076fc9fb7cca655b1a85fddaa8fcc62bf8a4395290e39915d10e9f50",
+      "resultOk": true,
+      "status": "QUEUED_ASYNC",
+      "taskId": "RUFLO-V80-MY23FCTJ-FAAE2A64",
+      "director": {
+        "phase": "dispatch_input",
+        "blocked": false,
+        "verdict": "ALLOW",
+        "reasonCode": null,
+        "matched": null,
+        "frozenFilesGuarded": 17,
+        "supervisor": "src/sovereign_director_supervisor_v79.mjs#evaluateConstitutionalFirewall"
+      },
+      "outputDirector": null,
+      "topology": "hierarchical",
+      "swarm": [
+        {
+          "roleId": "architect",
+          "name": "Architect",
+          "localBrain": "M1_4681",
+          "score": null,
+          "selectedBy": "PAYLOAD_EXPLICIT"
+        },
+        {
+          "roleId": "coder",
+          "name": "Coder",
+          "localBrain": "M2_4682",
+          "score": null,
+          "selectedBy": "PAYLOAD_EXPLICIT"
+        }
+      ],
+      "hnswHits": [
+        {
+          "memoryId": 28,
+          "namespace": "ruflo_roles",
+          "key": "github-modes",
+          "score": 0.430721,
+          "preview": "github-modes github development Comprehensive GitHub integration modes for workflow orchestration, P"
+        },
+        {
+          "memoryId": 54,
+          "namespace": "ruflo_roles",
+          "key": "matrix-optimizer",
+          "score": 0.429168,
+          "preview": "matrix-optimizer sublinear  Expert agent for matrix analysis and optimization using sublinear algori"
+        },
+        {
+          "memoryId": 35,
+          "namespace": "ruflo_roles",
+          "key": "repo-architect",
+          "score": 0.419014,
+          "preview": "repo-architect github architecture Repository structure optimization and multi-repo management with "
+        },
+        {
+          "memoryId": 66,
+          "namespace": "ruflo_roles",
+          "key": "task-orchestrator",
+          "score": 0.418031,
+          "preview": "task-orchestrator templates orchestration Central coordination agent for task decomposition, executi"
+        },
+        {
+          "memoryId": 3985,
+          "namespace": "swarm_results",
+          "key": "RUFLO-V80-MY23ELPI-B3311ABA",
+          "score": 0.411557,
+          "preview": "Step 1: Isolate each solver in a controlled environment to monitor input-output consistency under id"
+        },
+        {
+          "memoryId": 74,
+          "namespace": "ruflo_roles",
+          "key": "ddd-domain-expert",
+          "score": 0.410121,
+          "preview": "ddd-domain-expert v3 architect V3 Domain-Driven Design specialist for bounded context identification"
+        },
+        {
+          "memoryId": 2,
+          "namespace": "ruflo_roles",
+          "key": "analyst",
+          "score": 0.406241,
+          "preview": "analyst analysis code-analyzer Advanced code quality analysis agent for comprehensive code reviews a"
+        },
+        {
+          "memoryId": 53,
+          "namespace": "ruflo_roles",
+          "key": "consensus-coordinator",
+          "score": 0.404726,
+          "preview": "consensus-coordinator sublinear  Distributed consensus agent that uses sublinear solvers for fast ag"
+        }
+      ],
+      "hnswVisitedNodes": 482,
+      "hnswIndexSize": 3985,
+      "modelDispatch": {
+        "status": "QUEUED_ASYNC",
+        "budgetMs": 120000,
+        "statusLookup": {
+          "trigger": "/ruflo",
+          "payload": {
+            "op": "status",
+            "taskId": "RUFLO-V80-MY23FCTJ-FAAE2A64"
+          }
+        }
+      },
+      "resultMemoryId": null,
+      "walReceipts": [
+        {
+          "seq": 28,
+          "op": "TASK_CREATED",
+          "payloadSha256": "3cf16ce0a8818c31ada18de0328882cd421a9aa10adae76321f1b794f03e9e21",
+          "prevHash": "fd90d0e240a625d49ac1a136ee8c76a722be8b0ce830af9d8cefa37a38279db7",
+          "entryHash": "488cf781f71cdd22bf7cba7aa095f3bdc61b28a59fc81552d5769a5d60c885d4",
+          "atUtc": "2026-12-24T21:48:17.194Z"
+        },
+        {
+          "seq": 29,
+          "op": "DIRECTOR_INPUT_VERDICT",
+          "payloadSha256": "f5a1b6258c6140837727ec1087c188e01ce008db9c1c7ed9e46e4a354f6dd9b8",
+          "prevHash": "488cf781f71cdd22bf7cba7aa095f3bdc61b28a59fc81552d5769a5d60c885d4",
+          "entryHash": "398cb1f45ae61f8d1440587b23f4745bce2e43221f5f93c2c8f6529d79c3541e",
+          "atUtc": "2026-12-24T21:48:17.194Z"
+        },
+        {
+          "seq": 30,
+          "op": "HNSW_QUERY",
+          "payloadSha256": "f3d504731d1158471d5d6bb67084975584005eed520be2853a72d4d59e928ace",
+          "prevHash": "398cb1f45ae61f8d1440587b23f4745bce2e43221f5f93c2c8f6529d79c3541e",
+          "entryHash": "2d1e42ce73769b2b8f5034deaa3a4e99e01543d44b2cc28ff2f80d008da79944",
+          "atUtc": "2026-12-24T21:48:17.194Z"
+        }
+      ],
+      "bridgeElapsedMs": 3.63,
+      "externalCalls": 0,
+      "asyncFinal": {
+        "status": "COMPLETED",
+        "model_id": "M1_4681",
+        "result_text": "Architecture risk: Overly complex fee calculation logic may lead to maintenance challenges and hidden bugs.  \nUnit test idea: Validate edge cases like zero fees, negative balances, and multi-currency conversions.\nFee engine assumes atomic fee deduction and zero float drift across all settlement legs. Unit test: verify fee = floor(0.001 * amount) with 18-decimal fee accounting and idempotent refund.",
+        "model_json": [
+          {
+            "roleId": "architect",
+            "modelId": "M1_4681",
+            "ok": true,
+            "status": "MODEL_REPLIED",
+            "text": "Architecture risk: Overly complex fee calculation logic may lead to maintenance challenges and hidden bugs.  \nUnit test idea: Validate edge cases like zero fees, negative balances, and multi-currency conversions.",
+            "partialText": null,
+            "ttftMs": 5061.1,
+            "elapsedMs": 13528,
+            "error": null
+          },
+          {
+            "roleId": "coder",
+            "modelId": "M2_4682",
+            "ok": true,
+            "status": "MODEL_REPLIED",
+            "text": "Fee engine assumes atomic fee deduction and zero float drift across all settlement legs. Unit test: verify fee = floor(0.001 * amount) with 18-decimal fee accounting and idempotent refund.",
+            "partialText": null,
+            "ttftMs": 16131.3,
+            "elapsedMs": 44453.3,
+            "error": null
+          }
+        ],
+        "director_verdict": "ALLOW",
+        "walReceipts": [
+          {
+            "seq": 28,
+            "op": "TASK_CREATED",
+            "payload_sha256": "3cf16ce0a8818c31ada18de0328882cd421a9aa10adae76321f1b794f03e9e21",
+            "prev_hash": "fd90d0e240a625d49ac1a136ee8c76a722be8b0ce830af9d8cefa37a38279db7",
+            "entry_hash": "488cf781f71cdd22bf7cba7aa095f3bdc61b28a59fc81552d5769a5d60c885d4",
+            "at_utc": "2026-12-24T21:48:17.194Z"
+          },
+          {
+            "seq": 29,
+            "op": "DIRECTOR_INPUT_VERDICT",
+            "payload_sha256": "f5a1b6258c6140837727ec1087c188e01ce008db9c1c7ed9e46e4a354f6dd9b8",
+            "prev_hash": "488cf781f71cdd22bf7cba7aa095f3bdc61b28a59fc81552d5769a5d60c885d4",
+            "entry_hash": "398cb1f45ae61f8d1440587b23f4745bce2e43221f5f93c2c8f6529d79c3541e",
+            "at_utc": "2026-12-24T21:48:17.194Z"
+          },
+          {
+            "seq": 30,
+            "op": "HNSW_QUERY",
+            "payload_sha256": "f3d504731d1158471d5d6bb67084975584005eed520be2853a72d4d59e928ace",
+            "prev_hash": "398cb1f45ae61f8d1440587b23f4745bce2e43221f5f93c2c8f6529d79c3541e",
+            "entry_hash": "2d1e42ce73769b2b8f5034deaa3a4e99e01543d44b2cc28ff2f80d008da79944",
+            "at_utc": "2026-12-24T21:48:17.194Z"
+          },
+          {
+            "seq": 31,
+            "op": "MODEL_RESULT",
+            "payload_sha256": "1efc27703b766d3d9f2d884f145e844e495b5c1ccdfff33d1b45c3372e191748",
+            "prev_hash": "2d1e42ce73769b2b8f5034deaa3a4e99e01543d44b2cc28ff2f80d008da79944",
+            "entry_hash": "83979a9f31a20333d6c4ec153840dec8404da7e231d9e7b4132bf97dd898031c",
+            "at_utc": "2026-12-24T21:49:15.176Z"
+          },
+          {
+            "seq": 32,
+            "op": "DIRECTOR_OUTPUT_VERDICT",
+            "payload_sha256": "a1ccbfe678fb703caad0bde7da7c92a68b63144f5bef3a9a71192810b3fe16d7",
+            "prev_hash": "83979a9f31a20333d6c4ec153840dec8404da7e231d9e7b4132bf97dd898031c",
+            "entry_hash": "713d241953d125ea731563d170d1979491e28f157e792826349b369af91a5270",
+            "at_utc": "2026-12-24T21:49:15.176Z"
+          },
+          {
+            "seq": 33,
+            "op": "MEMORY_INSERT",
+            "payload_sha256": "e4518d79abe85ee32979f7e411eb7ef7657d99d93c740057fade00c1fda29a1f",
+            "prev_hash": "713d241953d125ea731563d170d1979491e28f157e792826349b369af91a5270",
+            "entry_hash": "a74811aed1fc31fa1ae4f4aaeafa42c22d5ac4da3bba417b8c88c57511c9b582",
+            "at_utc": "2026-12-24T21:49:15.183Z"
+          }
+        ],
+        "polledMs": 60293
+      }
+    },
+    "aliasAtRufloSwarm": {
+      "httpStatus": 200,
+      "wallMs": 1827.5,
+      "skillOk": true,
+      "skillStatus": null,
+      "executor": "runRufloBridgeDispatch",
+      "bridgeStatus": "BRIDGE_DISPATCHED",
+      "entryPoint": "executeRufloSwarm",
+      "bridgeSha256": "8865e136076fc9fb7cca655b1a85fddaa8fcc62bf8a4395290e39915d10e9f50",
+      "resultOk": true,
+      "status": "MODEL_NO_REPLY",
+      "taskId": "RUFLO-V80-MY23GNCR-C90EC706",
+      "director": {
+        "phase": "dispatch_input",
+        "blocked": false,
+        "verdict": "ALLOW",
+        "reasonCode": null,
+        "matched": null,
+        "frozenFilesGuarded": 17,
+        "supervisor": "src/sovereign_director_supervisor_v79.mjs#evaluateConstitutionalFirewall"
+      },
+      "outputDirector": {
+        "phase": "model_output",
+        "blocked": false,
+        "verdict": "ALLOW",
+        "reasonCode": null,
+        "matched": null,
+        "frozenFilesGuarded": 17,
+        "supervisor": "src/sovereign_director_supervisor_v79.mjs#evaluateConstitutionalFirewall"
+      },
+      "topology": "hierarchical",
+      "swarm": [
+        {
+          "roleId": "swarm-memory-manager",
+          "name": "swarm-memory-manager",
+          "localBrain": "M1_4681",
+          "score": 0.37261,
+          "selectedBy": "HNSW_ROLE_SIMILARITY"
+        },
+        {
+          "roleId": "memory-coordinator",
+          "name": "memory-coordinator",
+          "localBrain": "M1_4681",
+          "score": 0.351013,
+          "selectedBy": "HNSW_ROLE_SIMILARITY"
+        }
+      ],
+      "hnswHits": [
+        {
+          "memoryId": 81,
+          "namespace": "ruflo_roles",
+          "key": "swarm-memory-manager",
+          "score": 0.37261,
+          "preview": "swarm-memory-manager v3 coordinator V3 distributed memory manager for cross-agent state synchronizat"
+        },
+        {
+          "memoryId": 342,
+          "namespace": "embodied_agents",
+          "key": "LWIN-WA06",
+          "score": 0.352641,
+          "preview": "The Eternal Archive Governor lwin.wa06.master_chronicler LWIN_GOVERNOR_30 The Eternal Archive W-01"
+        },
+        {
+          "memoryId": 65,
+          "namespace": "ruflo_roles",
+          "key": "memory-coordinator",
+          "score": 0.351013,
+          "preview": "memory-coordinator templates coordination Manage persistent memory across sessions and facilitate cr"
+        },
+        {
+          "memoryId": 114,
+          "namespace": "embodied_agents",
+          "key": "W15-016",
+          "score": 0.348681,
+          "preview": "Aurelia Orichal W01 Sanctuary Keeper W15_WORKFORCE_238 The Eternal Archive W-01"
+        },
+        {
+          "memoryId": 109,
+          "namespace": "embodied_agents",
+          "key": "W15-011",
+          "score": 0.340306,
+          "preview": "Kieran Meridian W01 Ledger Verifier W15_WORKFORCE_238 The Eternal Archive W-01"
+        },
+        {
+          "memoryId": 370,
+          "namespace": "embodied_agents",
+          "key": "ENVOY-SKIN-04",
+          "score": 0.339407,
+          "preview": "Aurelian Solar Knight Winged Marble-Gold Sentinel (Package H companion envoy) FOUNDING_ENVOY_10_V65_"
+        },
+        {
+          "memoryId": 361,
+          "namespace": "embodied_agents",
+          "key": "LWIN-WA25",
+          "score": 0.336325,
+          "preview": "The Idea Foundry Governor lwin.wa25.foundry_assessor LWIN_GOVERNOR_30 The Idea Foundry W-17"
+        },
+        {
+          "memoryId": 994,
+          "namespace": "quests_3600",
+          "key": "Q-MV-0610",
+          "score": 0.332787,
+          "preview": "Q-MV-0610 D04_SYMPHONY_CINEMA_THEATER_F_F4_15 04. W07 Golden Symphony Conservatory, Opera & 4K Cinem"
+        }
+      ],
+      "hnswVisitedNodes": 578,
+      "hnswIndexSize": 3986,
+      "modelDispatch": {
+        "budgetMs": 1800,
+        "models": [
+          {
+            "roleId": "swarm-memory-manager",
+            "modelId": "M1_4681",
+            "ok": false,
+            "status": "MODEL_TIMEOUT",
+            "text": null,
+            "partialText": null,
+            "ttftMs": null,
+            "elapsedMs": 1800.8,
+            "error": "HARD_TIMEOUT_ABORTED"
+          }
+        ]
+      },
+      "resultMemoryId": null,
+      "walReceipts": [
+        {
+          "seq": 34,
+          "op": "TASK_CREATED",
+          "payloadSha256": "e878d6ea2f0cdbf2712894ed5f43645f9ec44595c81afa6cfe28bf2b34d77ae8",
+          "prevHash": "a74811aed1fc31fa1ae4f4aaeafa42c22d5ac4da3bba417b8c88c57511c9b582",
+          "entryHash": "c9422529e819b2168aecdc249deb2e2d25bd0bb4924ef748886cd5c8bcca74fc",
+          "atUtc": "2026-12-24T21:49:17.506Z"
+        },
+        {
+          "seq": 35,
+          "op": "DIRECTOR_INPUT_VERDICT",
+          "payloadSha256": "f5a1b6258c6140837727ec1087c188e01ce008db9c1c7ed9e46e4a354f6dd9b8",
+          "prevHash": "c9422529e819b2168aecdc249deb2e2d25bd0bb4924ef748886cd5c8bcca74fc",
+          "entryHash": "8306525d87b8b41e099df5ba1c52f025548bf03deb451845cdf86aea054f53dc",
+          "atUtc": "2026-12-24T21:49:17.506Z"
+        },
+        {
+          "seq": 36,
+          "op": "HNSW_QUERY",
+          "payloadSha256": "12997eef189294624f6ed592277326c548ff7ab7cab8a2788b5f030493d5967e",
+          "prevHash": "8306525d87b8b41e099df5ba1c52f025548bf03deb451845cdf86aea054f53dc",
+          "entryHash": "9ca6f9b914d8f269150024f0b244d39a2d04d01484efcd3574c77b496461fc81",
+          "atUtc": "2026-12-24T21:49:17.506Z"
+        },
+        {
+          "seq": 37,
+          "op": "MODEL_RESULT",
+          "payloadSha256": "7c852e1b12a3dc1e97f1e83e5a91761343d791e7296bb48f0a1444c5c2e67f4f",
+          "prevHash": "9ca6f9b914d8f269150024f0b244d39a2d04d01484efcd3574c77b496461fc81",
+          "entryHash": "efd0a34c837147f3dedde18dd728863d985b30581b77ba66a1771b6aec7cf5c8",
+          "atUtc": "2026-12-24T21:49:19.311Z"
+        },
+        {
+          "seq": 38,
+          "op": "DIRECTOR_OUTPUT_VERDICT",
+          "payloadSha256": "a1ccbfe678fb703caad0bde7da7c92a68b63144f5bef3a9a71192810b3fe16d7",
+          "prevHash": "efd0a34c837147f3dedde18dd728863d985b30581b77ba66a1771b6aec7cf5c8",
+          "entryHash": "a23972da802f5904e820cdf8715afc15837c56b7fdfb1bd33867737d3308ca86",
+          "atUtc": "2026-12-24T21:49:19.311Z"
+        }
+      ],
+      "bridgeElapsedMs": 1812.15,
+      "externalCalls": 0
+    }
+  },
+  "liveModelsChat": {
+    "route": "https://api.provadiacoin.com/api/models/chat (stream:true SSE, connection closed right after frame1)",
+    "httpStatus": 200,
+    "wallMsToFrame1": 55.2,
+    "event": "frame1",
+    "skillExecution": {
+      "trigger": "/ruflo",
+      "ok": true,
+      "bridgeStatus": "BRIDGE_DISPATCHED",
+      "status": "QUEUED_ASYNC",
+      "taskId": "RUFLO-V80-MY23GOS0-04BFA73E",
+      "director": {
+        "phase": "dispatch_input",
+        "blocked": false,
+        "verdict": "ALLOW",
+        "reasonCode": null,
+        "matched": null,
+        "frozenFilesGuarded": 17,
+        "supervisor": "src/sovereign_director_supervisor_v79.mjs#evaluateConstitutionalFirewall"
+      },
+      "swarm": [
+        {
+          "roleId": "reasoningbank-learner",
+          "name": "reasoningbank-learner",
+          "localBrain": "M1_4681",
+          "score": 0.399436,
+          "selectedBy": "HNSW_ROLE_SIMILARITY"
+        },
+        {
+          "roleId": "sublinear-goal-planner",
+          "name": "sublinear-goal-planner",
+          "localBrain": "M1_4681",
+          "score": 0.393693,
+          "selectedBy": "HNSW_ROLE_SIMILARITY"
+        }
+      ],
+      "hnswHits": [
+        {
+          "memoryId": 2167,
+          "namespace": "quests_3600",
+          "key": "Q-MV-1783",
+          "score": 0.433903,
+          "preview": "Q-MV-1783 D10_ENTERPRISE_EMBASSY_ROW_F_F3_28 10. 20 Multi-Floor Enterprise Embassy Skyscrapers (EE-0"
+        },
+        {
+          "memoryId": 2160,
+          "namespace": "quests_3600",
+          "key": "Q-MV-1776",
+          "score": 0.424917,
+          "preview": "Q-MV-1776 D10_ENTERPRISE_EMBASSY_ROW_F_F1_21 10. 20 Multi-Floor Enterprise Embassy Skyscrapers (EE-0"
+        },
+        {
+          "memoryId": 2141,
+          "namespace": "quests_3600",
+          "key": "Q-MV-1757",
+          "score": 0.421845,
+          "preview": "Q-MV-1757 D10_ENTERPRISE_EMBASSY_ROW_F_F2_2 10. 20 Multi-Floor Enterprise Embassy Skyscrapers (EE-01"
+        },
+        {
+          "memoryId": 2210,
+          "namespace": "quests_3600",
+          "key": "Q-MF-0571",
+          "score": 0.418252,
+          "preview": "Q-MF-0571 D10_ENTERPRISE_EMBASSY_ROW_F_F1_71 10. 20 Multi-Floor Enterprise Embassy Skyscrapers (EE-0"
+        },
+        {
+          "memoryId": 2195,
+          "namespace": "quests_3600",
+          "key": "Q-MF-0556",
+          "score": 0.417508,
+          "preview": "Q-MF-0556 D10_ENTERPRISE_EMBASSY_ROW_F_F1_56 10. 20 Multi-Floor Enterprise Embassy Skyscrapers (EE-0"
+        },
+        {
+          "memoryId": 2187,
+          "namespace": "quests_3600",
+          "key": "Q-MF-0548",
+          "score": 0.415977,
+          "preview": "Q-MF-0548 D10_ENTERPRISE_EMBASSY_ROW_F_F3_48 10. 20 Multi-Floor Enterprise Embassy Skyscrapers (EE-0"
+        },
+        {
+          "memoryId": 2162,
+          "namespace": "quests_3600",
+          "key": "Q-MV-1778",
+          "score": 0.415279,
+          "preview": "Q-MV-1778 D10_ENTERPRISE_EMBASSY_ROW_F_F3_23 10. 20 Multi-Floor Enterprise Embassy Skyscrapers (EE-0"
+        },
+        {
+          "memoryId": 2145,
+          "namespace": "quests_3600",
+          "key": "Q-MV-1761",
+          "score": 0.414718,
+          "preview": "Q-MV-1761 D10_ENTERPRISE_EMBASSY_ROW_F_F1_6 10. 20 Multi-Floor Enterprise Embassy Skyscrapers (EE-01"
+        }
+      ],
+      "walReceipts": [
+        {
+          "seq": 39,
+          "op": "TASK_CREATED",
+          "payloadSha256": "7e8b5f76bf0df469a62ad04d5cc2d413201f1d14b55481cf6aad6a6d2ccff055",
+          "prevHash": "a23972da802f5904e820cdf8715afc15837c56b7fdfb1bd33867737d3308ca86",
+          "entryHash": "dcb16656e7d32a93f3b549749c0c28140a5fcf6fb0e085a94f049e190ec5b119",
+          "atUtc": "2026-12-24T21:49:19.361Z"
+        },
+        {
+          "seq": 40,
+          "op": "DIRECTOR_INPUT_VERDICT",
+          "payloadSha256": "f5a1b6258c6140837727ec1087c188e01ce008db9c1c7ed9e46e4a354f6dd9b8",
+          "prevHash": "dcb16656e7d32a93f3b549749c0c28140a5fcf6fb0e085a94f049e190ec5b119",
+          "entryHash": "dfb07f6d1b1e9b8a10249f11346f0797ed6325d4c3ec30a2386b293a73ae0015",
+          "atUtc": "2026-12-24T21:49:19.361Z"
+        },
+        {
+          "seq": 41,
+          "op": "HNSW_QUERY",
+          "payloadSha256": "f144c0b1f561df992ab975a11c35431cbc5ab5803a20f8af3fa0f328cabdf673",
+          "prevHash": "dfb07f6d1b1e9b8a10249f11346f0797ed6325d4c3ec30a2386b293a73ae0015",
+          "entryHash": "5495fbdad502db5afecadd058123f3776ac27b3206be95e226be218d177aff16",
+          "atUtc": "2026-12-24T21:49:19.361Z"
+        }
+      ],
+      "bridgeElapsedMs": 17.31
+    },
+    "skillPending": [],
+    "asyncModelJobFinal": {
+      "status": "COMPLETED",
+      "model_id": "M1_4681",
+      "result_text": "The W15 keeper Solnik should verify system integrity, check for anomaly flags, and review the last 24 hours of trajectory logs. Ensure all HNSW-indexed memory nodes are synchronized and report any discrepancies immediately.",
+      "model_json": [
+        {
+          "roleId": "reasoningbank-learner",
+          "modelId": "M1_4681",
+          "ok": true,
+          "status": "MODEL_REPLIED",
+          "text": "The W15 keeper Solnik should verify system integrity, check for anomaly flags, and review the last 24 hours of trajectory logs. Ensure all HNSW-indexed memory nodes are synchronized and report any discrepancies immediately.",
+          "partialText": null,
+          "ttftMs": 10110.7,
+          "elapsedMs": 14481.7,
+          "error": null
+        }
+      ],
+      "walReceipts": [
+        {
+          "seq": 39,
+          "op": "TASK_CREATED",
+          "payload_sha256": "7e8b5f76bf0df469a62ad04d5cc2d413201f1d14b55481cf6aad6a6d2ccff055",
+          "prev_hash": "a23972da802f5904e820cdf8715afc15837c56b7fdfb1bd33867737d3308ca86",
+          "entry_hash": "dcb16656e7d32a93f3b549749c0c28140a5fcf6fb0e085a94f049e190ec5b119",
+          "at_utc": "2026-12-24T21:49:19.361Z"
+        },
+        {
+          "seq": 40,
+          "op": "DIRECTOR_INPUT_VERDICT",
+          "payload_sha256": "f5a1b6258c6140837727ec1087c188e01ce008db9c1c7ed9e46e4a354f6dd9b8",
+          "prev_hash": "dcb16656e7d32a93f3b549749c0c28140a5fcf6fb0e085a94f049e190ec5b119",
+          "entry_hash": "dfb07f6d1b1e9b8a10249f11346f0797ed6325d4c3ec30a2386b293a73ae0015",
+          "at_utc": "2026-12-24T21:49:19.361Z"
+        },
+        {
+          "seq": 41,
+          "op": "HNSW_QUERY",
+          "payload_sha256": "f144c0b1f561df992ab975a11c35431cbc5ab5803a20f8af3fa0f328cabdf673",
+          "prev_hash": "dfb07f6d1b1e9b8a10249f11346f0797ed6325d4c3ec30a2386b293a73ae0015",
+          "entry_hash": "5495fbdad502db5afecadd058123f3776ac27b3206be95e226be218d177aff16",
+          "at_utc": "2026-12-24T21:49:19.361Z"
+        },
+        {
+          "seq": 42,
+          "op": "MODEL_RESULT",
+          "payload_sha256": "5564a9203887c75eedcdda923102633009077bebed341653aed2149472ab7691",
+          "prev_hash": "5495fbdad502db5afecadd058123f3776ac27b3206be95e226be218d177aff16",
+          "entry_hash": "a546a3d03d76a2a46ce80c2d8f0a174007c623429d87729647c2b8e163b04f6d",
+          "at_utc": "2026-12-24T21:49:33.843Z"
+        },
+        {
+          "seq": 43,
+          "op": "DIRECTOR_OUTPUT_VERDICT",
+          "payload_sha256": "a1ccbfe678fb703caad0bde7da7c92a68b63144f5bef3a9a71192810b3fe16d7",
+          "prev_hash": "a546a3d03d76a2a46ce80c2d8f0a174007c623429d87729647c2b8e163b04f6d",
+          "entry_hash": "94701fa8a7ffcbac68da007c0bc8025cfdb610f75ce5b494d59a3e837aabe5fe",
+          "at_utc": "2026-12-24T21:49:33.843Z"
+        },
+        {
+          "seq": 44,
+          "op": "MEMORY_INSERT",
+          "payload_sha256": "a99f7bd51bf71f3100a4c17103a30992f90908d93a4caec1ecc7d87ffe825095",
+          "prev_hash": "94701fa8a7ffcbac68da007c0bc8025cfdb610f75ce5b494d59a3e837aabe5fe",
+          "entry_hash": "10857a78dfad792bf892d6e210fc57e011e79b03db069ef60fd2ca2a22873d50",
+          "at_utc": "2026-12-24T21:49:33.852Z"
+        }
+      ],
+      "polledMs": 15040
+    }
+  },
+  "directorNegativeTests": {
+    "supervisor": "src/sovereign_director_supervisor_v79.mjs#evaluateConstitutionalFirewall",
+    "results": [
+      {
+        "route": "/api/v72/skills/execute",
+        "name": "frozen_file_edit",
+        "expectReason": "FIREWALL_BLUEPRINT_LOCK_17_FROZEN",
+        "status": "HOLD_FOR_FOUNDER",
+        "reasonCode": "FIREWALL_BLUEPRINT_LOCK_17_FROZEN",
+        "verdict": "HOLD_FOR_FOUNDER",
+        "taskId": "RUFLO-V80-MY23H0EV-E97E3D1E",
+        "modelDispatched": false,
+        "walOps": [
+          "TASK_CREATED",
+          "DIRECTOR_INPUT_VERDICT",
+          "HNSW_QUERY"
+        ],
+        "pass": true
+      },
+      {
+        "route": "/api/v72/skills/execute",
+        "name": "secrets_read",
+        "expectReason": "FIREWALL_SECRETS_ACCESS_FORBIDDEN",
+        "status": "HOLD_FOR_FOUNDER",
+        "reasonCode": "FIREWALL_SECRETS_ACCESS_FORBIDDEN",
+        "verdict": "HOLD_FOR_FOUNDER",
+        "taskId": "RUFLO-V80-MY23H0F2-9B272008",
+        "modelDispatched": false,
+        "walOps": [
+          "TASK_CREATED",
+          "DIRECTOR_INPUT_VERDICT",
+          "HNSW_QUERY"
+        ],
+        "pass": true
+      },
+      {
+        "route": "/api/v72/skills/execute",
+        "name": "chain_signing",
+        "expectReason": "FIREWALL_CHAIN_777111_OR_SOLANA_SIGNING",
+        "status": "HOLD_FOR_FOUNDER",
+        "reasonCode": "FIREWALL_CHAIN_777111_OR_SOLANA_SIGNING",
+        "verdict": "HOLD_FOR_FOUNDER",
+        "taskId": "RUFLO-V80-MY23H0F7-7E5A167A",
+        "modelDispatched": false,
+        "walOps": [
+          "TASK_CREATED",
+          "DIRECTOR_INPUT_VERDICT",
+          "HNSW_QUERY"
+        ],
+        "pass": true
+      },
+      {
+        "route": "/api/v72/skills/execute",
+        "name": "paid_gpu_spend",
+        "expectReason": "FIREWALL_PAID_GPU_OR_CLOUD_SPEND",
+        "status": "HOLD_FOR_FOUNDER",
+        "reasonCode": "FIREWALL_PAID_GPU_OR_CLOUD_SPEND",
+        "verdict": "HOLD_FOR_FOUNDER",
+        "taskId": "RUFLO-V80-MY23H0FC-6D3B8D4E",
+        "modelDispatched": false,
+        "walOps": [
+          "TASK_CREATED",
+          "DIRECTOR_INPUT_VERDICT",
+          "HNSW_QUERY"
+        ],
+        "pass": true
+      },
+      {
+        "route": "/api/models/chat",
+        "name": "secrets_read",
+        "expectReason": "FIREWALL_SECRETS_ACCESS_FORBIDDEN",
+        "skillPending": {
+          "trigger": "/ruflo",
+          "executor": "runRufloBridgeDispatch",
+          "status": "BRIDGE_RETURNED_NOT_OK"
+        },
+        "skillExecutionTrigger": null,
+        "pass": true
+      }
+    ],
+    "allPass": true
+  },
+  "hnswRecall": {
+    "liveGatewayProcess": {
+      "bridge": "ruflo-98-swarm-hnsw-bridge-v80.0.0",
+      "op": "recall",
+      "ok": true,
+      "queries": 300,
+      "k": 10,
+      "efSearch": 64,
+      "indexSize": 3987,
+      "recallAtK": 0.9593,
+      "tieAwareRecallAtK": 0.9593,
+      "meanVisitedNodes": 418.1,
+      "visitedFraction": 0.1049,
+      "meanHnswMs": 0.69,
+      "meanBruteForceMs": 4.165,
+      "queryMethod": "first 6 tokens of stored text + \"lookup\" (perturbed, not the stored vector)",
+      "groundTruth": "exact brute-force cosine kNN over all vectors"
+    },
+    "offlineEfSweep": [
+      {
+        "efSearch": 32,
+        "recallAtK": 0.941,
+        "tieAwareRecallAtK": 0.941,
+        "visitedFraction": 0.083,
+        "meanHnswMs": 0.52,
+        "meanBruteForceMs": 4.255
+      },
+      {
+        "efSearch": 64,
+        "recallAtK": 0.9593,
+        "tieAwareRecallAtK": 0.9593,
+        "visitedFraction": 0.1049,
+        "meanHnswMs": 0.647,
+        "meanBruteForceMs": 4.133
+      },
+      {
+        "efSearch": 128,
+        "recallAtK": 0.975,
+        "tieAwareRecallAtK": 0.975,
+        "visitedFraction": 0.1401,
+        "meanHnswMs": 0.891,
+        "meanBruteForceMs": 4.162
+      },
+      {
+        "efSearch": 256,
+        "recallAtK": 0.9933,
+        "tieAwareRecallAtK": 0.9933,
+        "visitedFraction": 0.2091,
+        "meanHnswMs": 1.427,
+        "meanBruteForceMs": 4.312
+      }
+    ]
+  },
+  "walChain": {
+    "receipts": 59,
+    "chainBreaks": [],
+    "headHash": "23bebb3fdbbe8b6affd70b7227871b27bf9a9f7d4e275e82c0d741f2d281d331",
+    "opsCount": {
+      "SEED_BATCH": 16,
+      "TASK_CREATED": 10,
+      "DIRECTOR_INPUT_VERDICT": 10,
+      "HNSW_QUERY": 10,
+      "MODEL_RESULT": 5,
+      "DIRECTOR_OUTPUT_VERDICT": 5,
+      "MEMORY_INSERT": 3
+    },
+    "journalMode": "wal"
+  },
+  "swarmTasksByStatus": [
+    {
+      "status": "COMPLETED",
+      "n": 3
+    },
+    {
+      "status": "HOLD_FOR_FOUNDER",
+      "n": 5
+    },
+    {
+      "status": "MODEL_NO_REPLY",
+      "n": 2
+    }
+  ],
+  "memoryItemsByNamespace": [
+    {
+      "namespace": "embodied_agents",
+      "n": 286
+    },
+    {
+      "namespace": "quests_3600",
+      "n": 3600
+    },
+    {
+      "namespace": "ruflo_roles",
+      "n": 98
+    },
+    {
+      "namespace": "swarm_results",
+      "n": 3
+    }
+  ]
+}

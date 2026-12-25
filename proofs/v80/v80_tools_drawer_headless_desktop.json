@@ -1,0 +1,892 @@
+{
+  "generatedAt": "2026-12-24T23:41:19.535Z",
+  "mode": "desktop",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/panel/support/status",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/notifications/feed",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/notifications/stream"
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    "404 /api/panel/support/status",
+    "404 /api/notifications/feed",
+    "404 /api/notifications/stream"
+  ],
+  "shots": [
+    "v80_brain_drawer_no_youtube_1920x1080.png",
+    "v80_tools_drawer_live_console_1920x1080.png",
+    "v80_vault_portals_1920x1080.png",
+    "v80_vault_portals_oculus_1920x1080.png"
+  ],
+  "steps": {
+    "counts": {
+      "total": 496,
+      "m1": 248,
+      "m2": 248,
+      "m3": {
+        "label": "MODEL #3 R1 BRAIN",
+        "baseModel": "DeepSeek-R1-Distill-Qwen-1.5B (Q4_K_M GGUF)",
+        "localPort": 4683,
+        "trainingStatus": "UNTRAINED BASE MODEL",
+        "plannedLoras": 511,
+        "loraStatus": "Awaiting RunPod — not started, $0.00 spent"
+      },
+      "pills": [
+        "M1 BRAIN (248)",
+        "M2 BRAIN (248)",
+        "M3 R1 BRAIN",
+        "TOOLS"
+      ]
+    },
+    "v80Loader": {
+      "ready": true,
+      "modules": {
+        "pbr": {
+          "status": "mounted",
+          "file": "./v80_pbr_materials_and_atmosphere.mjs",
+          "owner": "WORLD_A",
+          "mountMs": 1288
+        },
+        "architecture": {
+          "status": "mounted",
+          "file": "./v80_architecture_facades_highrises_and_interiors.mjs",
+          "owner": "WORLD_A",
+          "mountMs": 1279
+        },
+        "characters": {
+          "status": "mounted",
+          "file": "./v80_rigged_characters_286.mjs",
+          "owner": "WORLD_A",
+          "mountMs": 68
+        },
+        "vehicles": {
+          "status": "mounted",
+          "file": "./v80_vehicles_transit_and_drive_controller.mjs",
+          "owner": "WORLD_B",
+          "mountMs": 1504
+        },
+        "starport": {
+          "status": "mounted",
+          "file": "./v80_starport_shuttle_and_orbital_city.mjs",
+          "owner": "WORLD_B",
+          "mountMs": 4533
+        },
+        "kinetic": {
+          "status": "mounted",
+          "file": "./v80_kinetic_living_signature.mjs",
+          "owner": "KINETIC",
+          "mountMs": 299
+        },
+        "remodel": {
+          "status": "mounted",
+          "file": "./v80_dual_mode_remodel_studio.mjs",
+          "owner": "REMODEL_4_6",
+          "mountMs": 31
+        },
+        "commerce": {
+          "status": "mounted",
+          "file": "./v80_unified_commerce_ui.mjs",
+          "owner": "COMMERCE_4_3",
+          "mountMs": 62
+        },
+        "vaultPortals": {
+          "status": "mounted",
+          "file": "./v80_vault_video_portals.mjs",
+          "owner": "VAULT_6_2",
+          "mountMs": 1767
+        }
+      }
+    },
+    "m1Drawer": {
+      "iframes": 0,
+      "videos": 0,
+      "youtubeMentions": 0,
+      "price149": 0,
+      "paywallPrices": 0,
+      "freeBadges": 62,
+      "headline": "M1 (248) | M2 (248) | M3 (R1)"
+    },
+    "m2Drawer": {
+      "iframes": 0,
+      "videos": 0,
+      "youtubeMentions": 0,
+      "price149": 0,
+      "paywallPrices": 122,
+      "freeBadges": 62,
+      "headline": "M1 (248) | M2 (248) | M3 (R1)"
+    },
+    "m3Drawer": {
+      "text": "Status: UNTRAINED BASE MODEL — runs on the local CPU llama-server (:4683), not exposed publicly.\nSpecialist LoRAs: 511 planned • Awaiting RunPod — not started, $0.00 spent.\nWhat it does today: nothing domain-specific; it is a general reasoning base model.",
+      "consoleHidden": true
+    },
+    "toolsHudHeadline": "M1 (248) | M2 (248) | M3 (R1)",
+    "consoleForm": {
+      "title": "ALL 496 TOOLS • LIVE WORKING CONSOLE | HY-01 — Hyper-Creator Deterministic Blade #01",
+      "fields": [
+        {
+          "k": "arpuMonthlyUsd",
+          "kind": "number",
+          "optional": false,
+          "value": "79"
+        },
+        {
+          "k": "cacUsd",
+          "kind": "number",
+          "optional": false,
+          "value": "420"
+        },
+        {
+          "k": "grossMarginPct",
+          "kind": "number",
+          "optional": true,
+          "value": "82"
+        },
+        {
+          "k": "monthlyChurnPct",
+          "kind": "number",
+          "optional": true,
+          "value": "2.5"
+        },
+        {
+          "k": "expansionRatePct",
+          "kind": "number",
+          "optional": true,
+          "value": "0.6"
+        },
+        {
+          "k": "monthlyDiscountPct",
+          "kind": "number",
+          "optional": true,
+          "value": "0.8"
+        },
+        {
+          "k": "onboardingCostUsd",
+          "kind": "number",
+          "optional": true,
+          "value": "35"
+        }
+      ]
+    },
+    "liveRuns": [
+      {
+        "sku": "HY-01",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 15,
+        "serverExecutionMs": 0.213,
+        "solverMs": 0.1625,
+        "receiptSha256": "560682629246aca4a579798b1b462e01a18eb0900373ddd07bea1e4c3f147cd6",
+        "input": {
+          "arpuMonthlyUsd": 79,
+          "cacUsd": 420
+        },
+        "rows": 17,
+        "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+        "status": "✓ COMPUTED • server execution 0.213 ms (solver 0.1625 ms) • round-trip 15 ms • receipt 560682629246…"
+      },
+      {
+        "sku": "HY-01",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 6,
+        "serverExecutionMs": 0.102,
+        "solverMs": 0.0621,
+        "receiptSha256": "aa377696a3206ef32a2269532cc03a034b04a781b1fa1efbfeeaaff88cdcc205",
+        "input": {
+          "arpuMonthlyUsd": 79,
+          "cacUsd": 420
+        },
+        "rows": 17,
+        "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+        "status": "✓ COMPUTED • server execution 0.102 ms (solver 0.0621 ms) • round-trip 6 ms • receipt aa377696a320…"
+      },
+      {
+        "sku": "HY-01",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 12,
+        "serverExecutionMs": 0.107,
+        "solverMs": 0.059,
+        "receiptSha256": "3bd308d954ce8394d8f530cac2c03f27a64849fdcc56c23603632a0602769846",
+        "input": {
+          "arpuMonthlyUsd": 79,
+          "cacUsd": 420
+        },
+        "rows": 17,
+        "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+        "status": "✓ COMPUTED • server execution 0.107 ms (solver 0.059 ms) • round-trip 12 ms • receipt 3bd308d954ce…"
+      }
+    ],
+    "resultRows": [
+      "domainAlgorithm COHORT_LTV_CAC_DCF_PAYBACK",
+      "measuredLatencyMs 0.059",
+      "effectiveCacUsd 455",
+      "monthlyGrossMarginUsd 64.78",
+      "undiscountedLtvUsd 3,409.47",
+      "discounted24MoMarginUsd 1,156.15",
+      "discounted120MoLtvUsd 2,295.9 USD",
+      "closedFormDcfLtvUsd 2,405.09",
+      "ltvToCacRatio 5.046",
+      "ltvHeadroomOver3xCacUsd 930.9",
+      "simplePaybackMonths 7.02",
+      "discountedPaybackMonths 7.75 months"
+    ],
+    "toolsDrawer": {
+      "iframes": 0,
+      "videos": 0,
+      "youtubeMentions": 0,
+      "price149": 0,
+      "paywallPrices": 0,
+      "freeBadges": 4
+    },
+    "vaultPortalsMounted": true,
+    "vaultPortalsWaitMs": 8504,
+    "vaultPortalsLobby": {
+      "version": "80.0.0-vault-video-portals",
+      "tier": "TURBO_SWIFTSHADER",
+      "maxDecoding": 1,
+      "activeDistM": 40,
+      "posterDistM": 160,
+      "vaultOrigin": "https://api.provadiacoin.com",
+      "portals": [
+        {
+          "id": "OCULUS-1",
+          "dir": "SE-12",
+          "active": true,
+          "poster": "ready",
+          "dist": 18.4,
+          "video": {
+            "paused": false,
+            "readyState": 4,
+            "currentTime": 2.53,
+            "videoWidth": 480
+          },
+          "showing": "video"
+        },
+        {
+          "id": "OCULUS-2",
+          "dir": "W3-20",
+          "active": false,
+          "poster": "ready",
+          "dist": 18.4,
+          "video": null,
+          "showing": "poster"
+        },
+        {
+          "id": "LOBBY-1",
+          "dir": "SE-04",
+          "active": false,
+          "poster": "ready",
+          "dist": 34.3,
+          "video": null,
+          "showing": "poster"
+        },
+        {
+          "id": "LOBBY-2",
+          "dir": "SW-231",
+          "active": false,
+          "poster": "ready",
+          "dist": 32.8,
+          "video": null,
+          "showing": "poster"
+        },
+        {
+          "id": "LOBBY-3",
+          "dir": "SW-319",
+          "active": false,
+          "poster": "ready",
+          "dist": 34.3,
+          "video": null,
+          "showing": "poster"
+        },
+        {
+          "id": "LOBBY-4",
+          "dir": "SW-287",
+          "active": false,
+          "poster": "ready",
+          "dist": 27.5,
+          "video": null,
+          "showing": "poster"
+        },
+        {
+          "id": "LOBBY-5",
+          "dir": "SW-191",
+          "active": false,
+          "poster": "ready",
+          "dist": 27.5,
+          "video": null,
+          "showing": "poster"
+        },
+        {
+          "id": "ELEV-1",
+          "dir": "W3-04",
+          "active": false,
+          "poster": "ready",
+          "dist": 40.5,
+          "video": null,
+          "showing": "poster"
+        },
+        {
+          "id": "ELEV-2",
+          "dir": "SP-08",
+          "active": false,
+          "poster": "ready",
+          "dist": 108.8,
+          "video": null,
+          "showing": "poster"
+        },
+        {
+          "id": "ELEV-3",
+          "dir": "OJK-INST-536",
+          "active": false,
+          "poster": "none",
+          "dist": 192.3,
+          "video": null,
+          "showing": "void-shimmer"
+        },
+        {
+          "id": "CORAL-1",
+          "dir": "SW-336",
+          "active": false,
+          "poster": "none",
+          "dist": 831.1,
+          "video": null,
+          "showing": "void-shimmer"
+        },
+        {
+          "id": "CORAL-2",
+          "dir": "SW-247",
+          "active": false,
+          "poster": "none",
+          "dist": 851.2,
+          "video": null,
+          "showing": "void-shimmer"
+        },
+        {
+          "id": "ORBIT-1",
+          "dir": "_938",
+          "active": false,
+          "poster": "none",
+          "dist": 26044.5,
+          "video": null,
+          "showing": "void-shimmer"
+        },
+        {
+          "id": "ORBIT-2",
+          "dir": "OJK-08",
+          "active": false,
+          "poster": "none",
+          "dist": 26044.5,
+          "video": null,
+          "showing": "void-shimmer"
+        },
+        {
+          "id": "ORBIT-3",
+          "dir": "SW-151",
+          "active": false,
+          "poster": "none",
+          "dist": 26046.5,
+          "video": null,
+          "showing": "void-shimmer"
+        },
+        {
+          "id": "ORBIT-4",
+          "dir": "OJK-INST-592",
+          "active": false,
+          "poster": "none",
+          "dist": 26046.5,
+          "video": null,
+          "showing": "void-shimmer"
+        }
+      ],
+      "placedInsideSpawnBox": 0,
+      "postersRequested": 9,
+      "postersLoaded": 9,
+      "posterErrors": 0,
+      "videosCreated": 1,
+      "videosReleased": 0,
+      "decodingNow": 1,
+      "peakDecoding": 1,
+      "playErrors": 0,
+      "videoErrors": 0,
+      "orbitalAttached": true,
+      "errors": [],
+      "mountMs": 3
+    },
+    "vaultVideoPlaying": [],
+    "vaultPortalsOculus": [
+      {
+        "id": "OCULUS-1",
+        "dir": "SE-12",
+        "active": true,
+        "poster": "ready",
+        "dist": 17.8,
+        "video": {
+          "paused": false,
+          "readyState": 4,
+          "currentTime": 1.7,
+          "videoWidth": 480
+        },
+        "showing": "video"
+      },
+      {
+        "id": "OCULUS-2",
+        "dir": "W3-20",
+        "active": false,
+        "poster": "ready",
+        "dist": 17.8,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-1",
+        "dir": "SE-04",
+        "active": false,
+        "poster": "ready",
+        "dist": 32.6,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-2",
+        "dir": "SW-231",
+        "active": false,
+        "poster": "ready",
+        "dist": 31.1,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-3",
+        "dir": "SW-319",
+        "active": false,
+        "poster": "ready",
+        "dist": 32.6,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-4",
+        "dir": "SW-287",
+        "active": false,
+        "poster": "ready",
+        "dist": 26.4,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-5",
+        "dir": "SW-191",
+        "active": false,
+        "poster": "ready",
+        "dist": 26.4,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "ELEV-1",
+        "dir": "W3-04",
+        "active": false,
+        "poster": "ready",
+        "dist": 43.1,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "ELEV-2",
+        "dir": "SP-08",
+        "active": false,
+        "poster": "ready",
+        "dist": 111.3,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "ELEV-3",
+        "dir": "OJK-INST-536",
+        "active": false,
+        "poster": "none",
+        "dist": 194.8,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "CORAL-1",
+        "dir": "SW-336",
+        "active": false,
+        "poster": "none",
+        "dist": 831,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "CORAL-2",
+        "dir": "SW-247",
+        "active": false,
+        "poster": "none",
+        "dist": 851.1,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-1",
+        "dir": "_938",
+        "active": false,
+        "poster": "none",
+        "dist": 26046.9,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-2",
+        "dir": "OJK-08",
+        "active": false,
+        "poster": "none",
+        "dist": 26046.9,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-3",
+        "dir": "SW-151",
+        "active": false,
+        "poster": "none",
+        "dist": 26048.9,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-4",
+        "dir": "OJK-INST-592",
+        "active": false,
+        "poster": "none",
+        "dist": 26048.9,
+        "video": null,
+        "showing": "void-shimmer"
+      }
+    ],
+    "vaultPortalsPlacements": [
+      {
+        "id": "OCULUS-1",
+        "group": "atriumOculus",
+        "skinDir": "SE-12",
+        "vid": "VID-0030",
+        "look": "glowing golden armillary sphere",
+        "shape": "circle",
+        "size": [
+          3
+        ],
+        "world": [
+          -6,
+          11,
+          412
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/SE-12/holo_preview.webm"
+      },
+      {
+        "id": "OCULUS-2",
+        "group": "atriumOculus",
+        "skinDir": "W3-20",
+        "vid": "VID-1062",
+        "look": "golden astrolabe rings",
+        "shape": "circle",
+        "size": [
+          3
+        ],
+        "world": [
+          6,
+          11,
+          412
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/W3-20/holo_preview.webm"
+      },
+      {
+        "id": "LOBBY-1",
+        "group": "lobbyLightWall",
+        "skinDir": "SE-04",
+        "vid": "VID-1057",
+        "look": "golden filigree fan",
+        "shape": "rect",
+        "size": [
+          7.6,
+          4.28
+        ],
+        "world": [
+          -10,
+          6.2,
+          428.75
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/SE-04/holo_preview.webm"
+      },
+      {
+        "id": "LOBBY-2",
+        "group": "lobbyLightWall",
+        "skinDir": "SW-231",
+        "vid": "VID-0187",
+        "look": "winged golden orb",
+        "shape": "rect",
+        "size": [
+          7.6,
+          4.28
+        ],
+        "world": [
+          0,
+          6.2,
+          428.75
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/SW-231/holo_preview.webm"
+      },
+      {
+        "id": "LOBBY-3",
+        "group": "lobbyLightWall",
+        "skinDir": "SW-319",
+        "vid": "VID-0111",
+        "look": "golden tree of life",
+        "shape": "rect",
+        "size": [
+          7.6,
+          4.28
+        ],
+        "world": [
+          10,
+          6.2,
+          428.75
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/SW-319/holo_preview.webm"
+      },
+      {
+        "id": "LOBBY-4",
+        "group": "lobbyLightWall",
+        "skinDir": "SW-287",
+        "vid": "VID-0234",
+        "look": "golden chandelier reliquary",
+        "shape": "rect",
+        "size": [
+          7.6,
+          4.28
+        ],
+        "world": [
+          -18.75,
+          6.2,
+          416
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/SW-287/holo_preview.webm"
+      },
+      {
+        "id": "LOBBY-5",
+        "group": "lobbyLightWall",
+        "skinDir": "SW-191",
+        "vid": "VID-0120",
+        "look": "ornate golden automaton",
+        "shape": "rect",
+        "size": [
+          7.6,
+          4.28
+        ],
+        "world": [
+          18.75,
+          6.2,
+          416
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/SW-191/holo_preview.webm"
+      },
+      {
+        "id": "ELEV-1",
+        "group": "elevatorScenic",
+        "skinDir": "W3-04",
+        "vid": "VID-0815",
+        "look": "floating sky-island castle with waterfalls",
+        "shape": "rect",
+        "size": [
+          7.2,
+          4.05
+        ],
+        "world": [
+          13,
+          42,
+          389.65
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/W3-04/holo_preview.webm"
+      },
+      {
+        "id": "ELEV-2",
+        "group": "elevatorScenic",
+        "skinDir": "SP-08",
+        "vid": "VID-0814",
+        "look": "golden airship",
+        "shape": "rect",
+        "size": [
+          7.2,
+          4.05
+        ],
+        "world": [
+          13,
+          112,
+          389.65
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/SP-08/holo_preview.webm"
+      },
+      {
+        "id": "ELEV-3",
+        "group": "elevatorScenic",
+        "skinDir": "OJK-INST-536",
+        "vid": "VID-0241",
+        "look": "golden sailing ship",
+        "shape": "rect",
+        "size": [
+          7.2,
+          4.05
+        ],
+        "world": [
+          13,
+          196,
+          389.65
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/OJK-INST-536/holo_preview.webm"
+      },
+      {
+        "id": "CORAL-1",
+        "group": "coralPortal",
+        "skinDir": "SW-336",
+        "vid": "VID-0161",
+        "look": "golden geodesic sphere over a teal water chamber",
+        "shape": "circle",
+        "size": [
+          3.2
+        ],
+        "world": [
+          -830.5,
+          -14.6,
+          420
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/SW-336/holo_preview.webm"
+      },
+      {
+        "id": "CORAL-2",
+        "group": "coralPortal",
+        "skinDir": "SW-247",
+        "vid": "VID-0738",
+        "look": "dark teal shell relic",
+        "shape": "circle",
+        "size": [
+          3.2
+        ],
+        "world": [
+          -849.5,
+          -44.6,
+          420
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/SW-247/holo_preview.webm"
+      },
+      {
+        "id": "ORBIT-1",
+        "group": "orbitalEarthView",
+        "skinDir": "_938",
+        "vid": "VID-0118",
+        "look": "armillary sphere in a starfield",
+        "shape": "circle",
+        "size": [
+          3
+        ],
+        "world": [
+          65.55,
+          26046.5,
+          65.55
+        ],
+        "frame": "PROVADIA_ORBITAL_HABITAT_ARK",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/_938/holo_preview.webm"
+      },
+      {
+        "id": "ORBIT-2",
+        "group": "orbitalEarthView",
+        "skinDir": "OJK-08",
+        "vid": "VID-1043",
+        "look": "brass telescope among stars",
+        "shape": "circle",
+        "size": [
+          3
+        ],
+        "world": [
+          -65.55,
+          26046.5,
+          65.55
+        ],
+        "frame": "PROVADIA_ORBITAL_HABITAT_ARK",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/OJK-08/holo_preview.webm"
+      },
+      {
+        "id": "ORBIT-3",
+        "group": "orbitalEarthView",
+        "skinDir": "SW-151",
+        "vid": "VID-0031",
+        "look": "blue-lit orbital machine bay",
+        "shape": "circle",
+        "size": [
+          3
+        ],
+        "world": [
+          -65.55,
+          26046.5,
+          -65.55
+        ],
+        "frame": "PROVADIA_ORBITAL_HABITAT_ARK",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/SW-151/holo_preview.webm"
+      },
+      {
+        "id": "ORBIT-4",
+        "group": "orbitalEarthView",
+        "skinDir": "OJK-INST-592",
+        "vid": "VID-0288",
+        "look": "golden astrolabe compass",
+        "shape": "circle",
+        "size": [
+          3
+        ],
+        "world": [
+          65.55,
+          26046.5,
+          -65.55
+        ],
+        "frame": "PROVADIA_ORBITAL_HABITAT_ARK",
+        "insideSpawnBox": false,
+        "holoUrl": "https://api.provadiacoin.com/vault-skins-495/OJK-INST-592/holo_preview.webm"
+      }
+    ]
+  },
+  "lastPhase": "done",
+  "elapsedMs": 61188,
+  "consoleErrorsFromMyModules": [],
+  "pageErrorsFromMyModules": [],
+  "failedRequestsFromMyModules": []
+}

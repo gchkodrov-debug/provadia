@@ -8,7 +8,7 @@
  *       1. web_city_hologram  (Front Website & W01-W29 Alien Kiosks)
  *       2. in_software_drawer (3x 20-in-1 Super-Suites, 25 Softwares, 5 Native Apps)
  *       3. youtube_comments   (YouTube commentThreads API bridge)
- *       4. telegram           (@OneJobKitsBot / @ProvadiaSupport)
+ *       4. telegram           (@ProvadiaSupportBot)
  *       5. discord            (#live-support-24-7)
  *       6. email              (private support mailbox bridge — addresses in config_local, not in source)
  *       7. x                  (@provadiacoin mentions/DMs)

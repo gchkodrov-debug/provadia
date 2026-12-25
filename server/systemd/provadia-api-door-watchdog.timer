@@ -1,0 +1,11 @@
+[Unit]
+Description=Run PROVADIA Public API Front-Door Watchdog Every 5 Minutes (File 316)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

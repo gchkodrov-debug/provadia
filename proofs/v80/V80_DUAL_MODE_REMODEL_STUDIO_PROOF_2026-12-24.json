@@ -1,0 +1,591 @@
+{
+  "schema": "PROVADIA_V80_DUAL_MODE_REMODEL_STUDIO_PROOF",
+  "section": "5 / 4.6",
+  "generatedAtUtc": "2026-12-25T00:16:48.997Z",
+  "files": {
+    "v77-hypercity/v80_dual_mode_remodel_studio.mjs": "1f388dde6d1aadc9c63db144464d6cdbc948fad63aa0dd26db67cca8b8212689",
+    "v77-hypercity/v80_remodel_core.mjs": "bea12cb453899b384c6948fa5538b9f4ca459220ebc2759d3a2d4fdafbd9ccd3",
+    "src/remodel/v80_remodel_http_routes.mjs": "ea5fc69a0e895746c05a18dc4bab988b19b53f92e4dc5df6384d3e522eb9cc1a",
+    "v72_organism/runtime/live_stripe_paypal_4rail_service.mjs": "80b5b46908cb8e28becc18582ccbfbdd630f9ce1c64a4f60fbef437bf4f289e4",
+    "v77-hypercity/v80_overhaul_loader.mjs": "f76d956ddba57ea5b69879a6c2d8d2460e5bae7942de12da90f5136e33179dad",
+    "three/examples/jsm/controls/TransformControls.js": "151befe25bb0d68626f9a6b033625b7b0cf6848e39ba71623b7bed8e3df565d6",
+    "three/examples/jsm/exporters/GLTFExporter.js": "569793baeba62baeb4ab0b3619b6b1495b45d4b2ba9690430497adb58307bdf2",
+    "my_home.html": "320240ce82ff2d56fb8a82847df6cb4641fc6dd0acb7e704966f8bb34f6a4301",
+    "softwares/app/SW-336.html": "81b8c04cf6d53e2c1e6ce0cb174da7005f2d56267bfddd13f62f1d42b256fe40",
+    "scripts/test_v80_remodel_studio.mjs": "59928592dedffb070a000d401d1fe34b22ed7b1b887924c125966991c60b1c13",
+    "scripts/v80_remodel_headless_proof.mjs": "49972a178f7fa10ed97d08e2f3cead4116d8fc287bbb2214a7763588e819b775",
+    "scripts/build_v80_remodel_trajectories.mjs": "54ab097c9302a7ad83665cee51a7f1f26cc96f6b55dfb268df0cdfc220f3df68"
+  },
+  "vendoredR187ByteIdentical": {
+    "TransformControls": true,
+    "GLTFExporter": true,
+    "source": "npm three@0.187.0 tarball /tmp/three187/three-0.187.0.tgz"
+  },
+  "liveService": {
+    "unit": "provadia-live-checkout",
+    "active": "active",
+    "remodelRoutesVersion": "80.0.0-remodel-routes",
+    "routes": "/api/citizen/cloud-state/remodel/{parcels,claim,mine,save,nearby,tour,asset/<sha>} (nginx already proxies /api/citizen/cloud-state/ → :4578)"
+  },
+  "unitTests": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "parcelEnvelope": [
+      {
+        "test": "envelope rejects overhang onto street / neighbour",
+        "pass": true,
+        "detail": [
+          "OVERHANG_BEYOND_LOT"
+        ]
+      },
+      {
+        "test": "envelope rejects rotated overhang (45° wall near corner)",
+        "pass": true,
+        "detail": [
+          "SETBACK_VIOLATION"
+        ]
+      },
+      {
+        "test": "envelope accepts a valid in-setback build",
+        "pass": true,
+        "detail": {
+          "triangles": 960,
+          "maxY": 4
+        }
+      },
+      {
+        "test": "envelope rejects maxHeightM",
+        "pass": true,
+        "detail": [
+          "MAX_HEIGHT_EXCEEDED"
+        ]
+      },
+      {
+        "test": "envelope rejects > 50,000 triangles per parcel",
+        "pass": true,
+        "detail": {
+          "triangles": 58368
+        }
+      }
+    ],
+    "undoRedo50": {
+      "name": "undo/redo history holds exactly 50 steps",
+      "pass": true,
+      "detail": {
+        "undoSteps": 50,
+        "redoSteps": 50,
+        "floorKelvin": 2090,
+        "topStateSha256": "01943d0be15e25dfcd057da109169a18308d89c5b90275a07216c3b0006b1851"
+      }
+    },
+    "canonicalDeltaHash": {
+      "name": "RFC 8785 canonical JSON + stable delta hash",
+      "pass": true,
+      "detail": {
+        "deltaSha256": "ee55777101aa44bf8f5ed0881c374a69d3366ab13a8a2dbc161767cff9a39912",
+        "resultStateSha256": "fa97b295411b3f9205a2ca6ec59a9b33b3613a4cce35dbce46193673263c2ef8",
+        "ops": 6
+      }
+    },
+    "moderationBlocksForbiddenTitle": {
+      "name": "route: moderation gate blocks a forbidden public title",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "verdict": "REJECTED_POLICY_VIOLATION",
+        "rule": "DRUGS.CANNABIS_MARIJUANA"
+      }
+    },
+    "file": "proofs/v80/V80_REMODEL_UNIT_TESTS_2026-12-24.json"
+  },
+  "headless": {
+    "clientA": {
+      "summary": {
+        "steps": 14,
+        "stepsOk": 14,
+        "consoleErrorsTotal": 1,
+        "moduleErrors": 1,
+        "pageErrors": 0
+      },
+      "manual": {
+        "parts": [
+          "wall",
+          "window_mullion",
+          "column_corinthian",
+          "stair_spiral"
+        ],
+        "columnBefore": [
+          0,
+          0,
+          9.74
+        ],
+        "columnAfterMoveSnap": [
+          1,
+          0,
+          9.74
+        ],
+        "floorSnapY": 0,
+        "windowPos": [
+          -9,
+          0.9,
+          -10.215
+        ],
+        "wallPos": [
+          -8.5,
+          0,
+          -10.39
+        ],
+        "gizmoAttached": true,
+        "sceneTriangles": 1264,
+        "envelope": {
+          "ok": true,
+          "violations": [],
+          "triangles": 1264,
+          "maxY": 4
+        }
+      },
+      "ai": {
+        "cmd": "add 4 corinthian columns marble, a sunken glass floor over golden gears and an ocean-view terrace, warm 2700K",
+        "clauses": [
+          {
+            "text": "add 4 corinthian columns marble",
+            "rule": "ADD_PART:column_corinthian",
+            "ops": 4,
+            "errors": []
+          },
+          {
+            "text": "a sunken glass floor over golden gears",
+            "rule": "ADD_PART:floor_glass_gears",
+            "ops": 1,
+            "errors": []
+          },
+          {
+            "text": "an ocean-view terrace",
+            "rule": "ADD_PART:terrace",
+            "ops": 1,
+            "errors": []
+          },
+          {
+            "text": "warm 2700k",
+            "rule": "LIGHT_KELVIN",
+            "ops": 1,
+            "errors": []
+          }
+        ],
+        "unparsed": [],
+        "opsFromAi": 7,
+        "partsBefore": 4,
+        "partsAfter": 10,
+        "afterUndo": 4,
+        "afterRedo": 10,
+        "kelvin": 2700,
+        "history": [
+          {
+            "label": "add Wall 4 × 3 m",
+            "source": "MANUAL",
+            "ops": 1
+          },
+          {
+            "label": "add Mullioned glass window",
+            "source": "MANUAL",
+            "ops": 1
+          },
+          {
+            "label": "add Corinthian column",
+            "source": "MANUAL",
+            "ops": 1
+          },
+          {
+            "label": "add Spiral staircase",
+            "source": "MANUAL",
+            "ops": 1
+          },
+          {
+            "label": "translate p3",
+            "source": "MANUAL",
+            "ops": 1
+          },
+          {
+            "label": "🤖 add 4 corinthian columns marble, a sunken glass ",
+            "source": "AI",
+            "ops": 7
+          }
+        ],
+        "envelope": {
+          "ok": true,
+          "violations": [],
+          "triangles": 5260,
+          "maxY": 4
+        },
+        "sceneTriangles": 5260
+      },
+      "glbExport": {
+        "bytes": 192520,
+        "triangles": 5260,
+        "valid": true
+      },
+      "forbiddenTitleLive": {
+        "status": 422,
+        "errorCode": "UGC_SAFETY_BLOCKED",
+        "rule": "DRUGS.CANNABIS_MARIJUANA"
+      },
+      "publish": {
+        "status": 200,
+        "deltaId": "RMD-769CB1C24172D549",
+        "deltaSha256": "a2f6a05384fb77c6c29101d06bbb3cb8e19eb789df7e259a7b507645e4b9fc61",
+        "localDeltaSha256": "a2f6a05384fb77c6c29101d06bbb3cb8e19eb789df7e259a7b507645e4b9fc61",
+        "stateSha256": "a48510e09e14104dd9140428de0521cb203117850689e69f76245e1ff5811762",
+        "signature": {
+          "algorithm": "Ed25519",
+          "keyId": "fdd99aa0a9ea097c",
+          "sigHexPrefix": "3a56e730b08ca555331bd184",
+          "publicKeySpkiHex": "302a300506032b65700321003ec87ea36fb2f7ac3c0914a979f41b96895b05d998831d06720d8bbc23351382"
+        },
+        "envelope": {
+          "triangles": 5260,
+          "maxY": 4,
+          "maxHeightM": 36,
+          "setbackM": 1.5
+        },
+        "moderation": {
+          "verdict": "APPROVED",
+          "receiptId": "MOD-d11aa39f-7b0b-453d-b242-4757b9e6c838"
+        },
+        "broadcast": {
+          "mode": "SPATIAL_CHUNK",
+          "chunk": [
+            4,
+            0
+          ]
+        }
+      },
+      "overhangLive": {
+        "localEnvelopeOk": false,
+        "codes": [
+          "OVERHANG_BEYOND_LOT"
+        ],
+        "saveOk": false
+      },
+      "studioSelfOverlap1920": {
+        "controls": 63,
+        "overlappingPairs": 0,
+        "examples": []
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ https://api.provadiacoin.com/api/citizen/cloud-state/remodel/save"
+      ],
+      "moduleErrorsExcludingDeliberateNegativeTest": 0,
+      "deliberateNegativeTest422BrowserLogs": 1
+    },
+    "clientB": {
+      "summary": {
+        "steps": 8,
+        "stepsOk": 8,
+        "consoleErrorsTotal": 0,
+        "moduleErrors": 0,
+        "pageErrors": 0
+      },
+      "receivedPublishedRemodel": {
+        "myPassportDiffersFromA": true,
+        "passport": null,
+        "shared": [
+          {
+            "name": "V80_SHARED_REMODEL_USEE-PLOT-R2C4",
+            "deltaId": "RMD-769CB1C24172D549",
+            "stateSha256": "a48510e09e14104dd9140428de0521cb203117850689e69f76245e1ff5811762",
+            "title": "Corinthian Court & Golden Gear Atrium"
+          }
+        ]
+      },
+      "studentForgeLauncher": {
+        "present": true,
+        "launchers": 1
+      },
+      "merchantLauncher": {
+        "present": true,
+        "launchers": 1,
+        "claimBtn": true
+      },
+      "consoleErrors": []
+    },
+    "mobile": {
+      "summary": {
+        "steps": 9,
+        "stepsOk": 9,
+        "consoleErrorsTotal": 3,
+        "moduleErrors": 0,
+        "pageErrors": 0
+      },
+      "harborBaySw336Hull": {
+        "parcelId": "BAY-YACHT",
+        "hull": {
+          "sha256": "d72d92a7224492ae9b6af720738bbfe40cc515c786e17ef2991289be8eabec70",
+          "triangles": 5200,
+          "bytes": 99064
+        },
+        "parts": [
+          "glb_import",
+          "dome_skylight"
+        ],
+        "envelope": {
+          "ok": true,
+          "violations": [],
+          "triangles": 5752,
+          "maxY": 2.625
+        }
+      },
+      "studioSelfOverlap390": {
+        "controls": 63,
+        "overlappingPairs": 0,
+        "examples": []
+      },
+      "privateSave": {
+        "status": 200,
+        "visibility": "PRIVATE_INTERIOR",
+        "deltaSha256": "e4eb175edf9a1e9a96b083d37859e4d2209254f812c7706e0f4f1f3402cb4b60"
+      },
+      "consoleErrors": [
+        "Access to fetch at 'https://api.provadiacoin.com/api/models/status?sessionId=prv77-h37r8pje-my28lyrj' from origin 'http://127.0.0.1:8913' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:8913/v77-hypercity/",
+        "Failed to load resource: net::ERR_FAILED @ https://api.provadiacoin.com/api/models/status?sessionId=prv77-h37r8pje-my28lyrj",
+        "WebSocket connection to 'wss://api.provadiacoin.com/ws/models?sessionId=prv77-h37r8pje-my28lyrj' failed: Error during WebSocket handshake: Unexpected response code: 502 @ http://127.0.0.1:8913/v77-hypercity/"
+      ]
+    },
+    "desktopHud": {
+      "summary": {
+        "steps": 5,
+        "stepsOk": 5,
+        "consoleErrorsTotal": 0,
+        "moduleErrors": 0,
+        "pageErrors": 0
+      },
+      "consoleErrors": []
+    },
+    "launcherOverlapAudit": {
+      "totalOverlapPx": 0,
+      "totalCoveredSamples": 0,
+      "rows": [
+        {
+          "where": "world 1920x1080 drawers closed",
+          "yieldedHiddenNoFreeSlot": false,
+          "overlapPx": 0,
+          "coveredSamples": 0,
+          "rects": [
+            {
+              "x": 12,
+              "y": 246,
+              "w": 330,
+              "h": 33
+            }
+          ],
+          "hits": [],
+          "ignoredMovingWorldLabels": 27
+        },
+        {
+          "where": "world 1920x1080 Student Forge drawer open",
+          "yieldedHiddenNoFreeSlot": false,
+          "overlapPx": 0,
+          "coveredSamples": 0,
+          "rects": [
+            {
+              "x": 12,
+              "y": 246,
+              "w": 330,
+              "h": 33
+            },
+            {
+              "x": 12,
+              "y": 246,
+              "w": 330,
+              "h": 33
+            }
+          ],
+          "hits": [],
+          "ignoredMovingWorldLabels": 54
+        },
+        {
+          "where": "/my_home.html 1920x1080",
+          "yieldedHiddenNoFreeSlot": false,
+          "overlapPx": 0,
+          "coveredSamples": 0,
+          "rects": [
+            {
+              "x": 795,
+              "y": 120,
+              "w": 330,
+              "h": 33
+            }
+          ],
+          "hits": [],
+          "ignoredMovingWorldLabels": 0
+        },
+        {
+          "where": "/softwares/app/SW-336.html 1920x1080",
+          "yieldedHiddenNoFreeSlot": false,
+          "overlapPx": 0,
+          "coveredSamples": 0,
+          "rects": [
+            {
+              "x": 12,
+              "y": 66,
+              "w": 330,
+              "h": 33
+            }
+          ],
+          "hits": [],
+          "ignoredMovingWorldLabels": 0
+        },
+        {
+          "where": "world 390x844 drawers closed",
+          "yieldedHiddenNoFreeSlot": false,
+          "overlapPx": 0,
+          "coveredSamples": 0,
+          "rects": [
+            {
+              "x": 12,
+              "y": 192,
+              "w": 200,
+              "h": 42
+            }
+          ],
+          "hits": [],
+          "ignoredMovingWorldLabels": 27
+        },
+        {
+          "where": "world 390x844 Student Forge drawer open",
+          "yieldedHiddenNoFreeSlot": false,
+          "overlapPx": 0,
+          "coveredSamples": 0,
+          "rects": [
+            {
+              "x": 12,
+              "y": 498,
+              "w": 200,
+              "h": 42
+            },
+            {
+              "x": 12,
+              "y": 498,
+              "w": 200,
+              "h": 42
+            }
+          ],
+          "hits": [],
+          "ignoredMovingWorldLabels": 54
+        },
+        {
+          "where": "/my_home.html 390x844",
+          "yieldedHiddenNoFreeSlot": true,
+          "overlapPx": 0,
+          "coveredSamples": 0,
+          "rects": [
+            {
+              "x": 12,
+              "y": 420,
+              "w": 284,
+              "h": 44
+            }
+          ],
+          "hits": [],
+          "ignoredMovingWorldLabels": 0
+        },
+        {
+          "where": "/softwares/app/SW-336.html 390x844",
+          "yieldedHiddenNoFreeSlot": false,
+          "overlapPx": 0,
+          "coveredSamples": 0,
+          "rects": [
+            {
+              "x": 12,
+              "y": 144,
+              "w": 200,
+              "h": 42
+            }
+          ],
+          "hits": [],
+          "ignoredMovingWorldLabels": 0
+        }
+      ],
+      "scope": "all visible fixed/absolute/sticky elements + interactive controls; layers > 50% viewport (WebGL canvas, gate overlays) and world-projected moving 3D name tags (#labels-layer/#hotspot-layer) excluded and reported"
+    },
+    "screenshots": [
+      {
+        "file": "proofs/v80/screens/v80_remodel_manual_gizmo_1920x1080.png",
+        "sha256": "a14218b9973c2bc43cbc244ebd2c81a367bbce9e441d44afa8ced2464a744797",
+        "bytes": 349393
+      },
+      {
+        "file": "proofs/v80/screens/v80_remodel_ai_mode_1920x1080.png",
+        "sha256": "9fb09b3adbd460807bdbab5c5172c789ef070dee65536dca4e191baaa187fe74",
+        "bytes": 367887
+      },
+      {
+        "file": "proofs/v80/screens/v80_remodel_mobile_390x844.png",
+        "sha256": "60b10c46404867a43d206a7b3f74172492915d2b1ff8b7f3f17bd6d7b4d6aa84",
+        "bytes": 170812
+      },
+      {
+        "file": "proofs/v80/screens/v80_remodel_second_client_published_1920x1080.png",
+        "sha256": "720fc55423a726ddad7e33b0e223ac81bc2fd756786a2625d622689608e11e2a",
+        "bytes": 1762313
+      }
+    ]
+  },
+  "trainingTrajectories": {
+    "dir": "/opt/provadia/runpod_v79_universal_r1_entity_bundle/datasets/remodel_v80/",
+    "files": [
+      {
+        "file": "remodel_v80_train.jsonl",
+        "rows": 960,
+        "sha256": "c9ec00fdbff53666cd5064b8f1f64d40b21525f458f359ef08387beee2d7bda5",
+        "verified": 848,
+        "refusals": 112
+      },
+      {
+        "file": "remodel_v80_holdout.jsonl",
+        "rows": 144,
+        "sha256": "2eb066f3a25a2949541af49c57ba344f9d80c80a6150ecba4757fce6b1fb0629",
+        "verified": 144,
+        "refusals": 0
+      }
+    ],
+    "disjointness": {
+      "holdoutInstructionOverlapWithTrain": 0,
+      "holdoutParcels": [
+        "USEE-PLOT-R3C3",
+        "USEE-PLOT-R3C4",
+        "WA13-FREE-HOME-02"
+      ],
+      "trainParcels": [
+        "USEE-PLOT-R1C1",
+        "USEE-PLOT-R1C2",
+        "USEE-PLOT-R2C1",
+        "WA13-FREE-HOME-01",
+        "BAY-YACHT",
+        "BAY-AIRCRAFT",
+        "BAY-HYPERCAR",
+        "BAY-ORBITAL"
+      ]
+    },
+    "integration": "NOT yet wired into build_train_holdout_split_v80.mjs (coordinator step): copy remodel_v80_train.jsonl → datasets/train/entity_remodel_studio_v80.jsonl and remodel_v80_holdout.jsonl → datasets/holdout/entity_remodel_studio_v80_holdout.jsonl via an extraAdapters entry that re-runs scripts/build_v80_remodel_trajectories.mjs, then re-run assert_zero_train_holdout_overlap.py."
+  },
+  "verifiers": {
+    "frozen17": {
+      "frozenFilesInLock": 17,
+      "failures": 0,
+      "zeroDrift": true
+    },
+    "blueprintWall": {
+      "failures": []
+    }
+  },
+  "notDone": [
+    "Draco-compressed .glb chunks for broadcast: NOT DONE. Shared deltas are canonical parametric ops (a few KB) and imported GLBs up to 700 KB are stored raw. nginx caps /api/citizen/cloud-state/ bodies at 1 MB, so larger imports stay local to the client.",
+    "Indexing into provadia_knowledge_vault.sqlite and the :4681/:4682 models: NOT DONE. Only the :4683 pre-flight bundle JSONL was written, and the split generator was not re-run (that is the coordinator step).",
+    "Real-time push (SSE): NOT DONE. Shared-world visibility uses a 12 s chunk poll (64 m chunks, radius 3) with since-seq deltas.",
+    "Mode A local-model assist is wired (POST /api/models/m1/chat, 9 s timeout, opt-in checkbox) but was NOT exercised in headless runs, to avoid loading the CPU model.",
+    "my_home.html at 390x844: the page auto-opens its full-screen pv656 wardrobe modal, which leaves no 0-px slot. The launcher yields (visibility:hidden) while the modal is open and comes back when a slot frees up; the re-check runs every 4 s. The launcher was NOT shown to be visible over the modal on that viewport.",
+    "Founder policy flag: the 12 USEE-PLOT studio plots are free $0, 30-day, non-transferable TOFU studio leases with no deed. They are not Regime-B property. Founder sign-off is needed if they should become sellable."
+  ],
+  "credit": "A PROVADIA Production."
+}

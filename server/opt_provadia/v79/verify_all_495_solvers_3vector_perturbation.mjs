@@ -184,8 +184,9 @@ async function main() {
   const scan = scanAllMjsForFakeReceipts();
   const n = liveSkus.length;
   const gates = {
-    liveSkuCount495: n === 495 && health1.totalActivePurchasableSkus === 495,
-    solverModules495: bySku.size === 495 && liveSkus.every((s) => bySku.has(s)),
+    // v80: data-driven expected count = solver modules on disk (495 legacy + SW-336 #496); gate names kept for compatibility
+    liveSkuCount495: n === files.length && n >= 495 && health1.totalActivePurchasableSkus === n,
+    solverModules495: bySku.size === files.length && bySku.size === n && liveSkus.every((s) => bySku.has(s)),
     distinctDomainSkeletons: dupDomain.size === n && domainDupGroups.length === 0,
     distinctWholeFileSkeletons: dupFile.size === n && fileDupGroups.length === 0,
     allThreeVectorsAccepted: totals.threeValidAccepted === n,
@@ -213,6 +214,7 @@ async function main() {
     allGatesPass: Object.values(gates).every(Boolean),
     counts: {
       liveSkus: n,
+      expectedSkusFromSolverModulesOnDisk: files.length,
       solverModulesOnDisk: bySku.size,
       uniqueDomainSkeletons: dupDomain.size,
       duplicateDomainSkeletonGroups: domainDupGroups.length,

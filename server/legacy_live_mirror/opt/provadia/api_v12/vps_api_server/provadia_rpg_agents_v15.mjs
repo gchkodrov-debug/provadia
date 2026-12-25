@@ -33,6 +33,58 @@ const ALLOWED_INTENTS = new Set([
 ]);
 const ALLOWED_TONES = new Set(['focused', 'wry', 'urgent', 'proud', 'skeptical']);
 
+// v80 (2026-12-24): the player-lane sync turn is served ONLY by the local sovereign dual-model brain
+// (Model #1 127.0.0.1:4681 architect / Model #2 127.0.0.1:4682 coder) under the same hard 1,800 ms AbortController.
+// The previous external sync roads (nvidia nemotron / hosted ollama gpt-oss / HuggingFace) are no longer called here.
+const V80_LOCAL_MODEL_URLS = Object.freeze({ M1_4681: 'http://127.0.0.1:4681', M2_4682: 'http://127.0.0.1:4682' });
+const V80_BUILDER_ROLE_RE = /\b(architect|builder|engineer|coder|code|forge|forger|factory|foundry|hologram|robotics?|artisan|synthesi[sz]er)\b/i;
+function pickLocalModelV80({ tier = '', role = '', name = '' } = {}) {
+  if (tier === 'KEEPER' || tier === 'CAPTAIN') return 'M1_4681';
+  return V80_BUILDER_ROLE_RE.test(`${role} ${name}`) ? 'M2_4682' : 'M1_4681';
+}
+async function callLocalSovereignModelV80({ prompt = '', system = '', maxTokens = 160, timeoutMs = 1800, forceBlackout = false, tier, role, name } = {}) {
+  const t0 = Date.now();
+  const modelId = pickLocalModelV80({ tier, role, name });
+  const base = V80_LOCAL_MODEL_URLS[modelId];
+  if (forceBlackout) return { ok: false, roadMode: 'BLACKOUT_TEST_MODE', model: modelId, latencyMs: 0 };
+  try {
+    const sr = await fetch(`${base}/slots`, { signal: AbortSignal.timeout(150) });
+    const slots = sr.ok ? await sr.json() : [];
+    if (Array.isArray(slots) && slots.length > 0 && slots.every((s) => s.is_processing)) {
+      return { ok: false, roadMode: `LOCAL_${modelId}_SLOT_BUSY`, model: modelId, latencyMs: Date.now() - t0 };
+    }
+  } catch { /* slot probe is advisory */ }
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), Math.max(1, timeoutMs - (Date.now() - t0)));
+  let text = '';
+  let chunks = 0;
+  try {
+    const r = await fetch(`${base}/v1/chat/completions`, {
+      method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }], stream: true, max_tokens: maxTokens, temperature: 0.3, chat_template_kwargs: { enable_thinking: false } }),
+    });
+    if (!r.ok) return { ok: false, roadMode: `LOCAL_${modelId}_HTTP_${r.status}`, model: modelId, latencyMs: Date.now() - t0 };
+    const dec = new TextDecoder();
+    let buf = '';
+    outer: for await (const chunk of r.body) {
+      buf += dec.decode(chunk, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+        if (!line.startsWith('data:')) continue;
+        const payload = line.slice(5).trim();
+        if (payload === '[DONE]') break outer;
+        try { const d = JSON.parse(payload).choices?.[0]?.delta?.content; if (d) { text += d; chunks += 1; } } catch {}
+        if (text.includes('}') && extractJsonObject(text)) { ac.abort(); break outer; } // stop at first complete JSON envelope
+      }
+    }
+    return { ok: Boolean(text), text, roadMode: `LOCAL_${modelId}`, model: modelId, promptTokens: 0, completionTokens: chunks, latencyMs: Date.now() - t0 };
+  } catch (err) {
+    if (text && extractJsonObject(text)) return { ok: true, text, roadMode: `LOCAL_${modelId}`, model: modelId, promptTokens: 0, completionTokens: chunks, latencyMs: Date.now() - t0 };
+    return { ok: false, roadMode: ac.signal.aborted ? `LOCAL_${modelId}_TIMEOUT_1800MS` : `LOCAL_${modelId}_ERROR`, model: modelId, latencyMs: Date.now() - t0 };
+  } finally { clearTimeout(timer); }
+}
+
 const BANNED_FILLER_RE = /^(?:greetings[,\s]+traveler|ah,?\s+adventurer|certainly[,!.\s]|how\s+can\s+i\s+assist|hello\s+there,?\s+traveler|welcome,?\s+brave|as\s+an\s+ai)/i;
 const COT_LEAK_RE = /(?:<think>|let me think\b|the user wants me to\b|okay,?\s*let'?s think\b|chain of thought)/i;
 
@@ -751,7 +803,9 @@ export function createRpgAgentsV15Engine({
     return { text: trimToMaxWords(diegeticScrubUtterance(picked), 30, 210), source: meta.isPilot ? 'SHIFT_BARK_CACHE' : 'DUTY_CARD_OFFLINE', cachedAtTick: getCurrentServerTick().civilizationTick };
   }
 
-  // Async background Shift Bark refresher (never blocks live players; safe to use HF/Ollama/OpenRouter-async)
+  // Async background Shift Bark refresher (never blocks live players).
+  // v80 (2026-12-25) Founder decision: served ONLY by the local clerk :4680 via modelPlant (external roads DISABLED_BY_FOUNDER);
+  // busy/timeout -> barks stay on the deterministic SHIFT_BARK_CACHE / DUTY_CARD_OFFLINE text.
   let barkRefreshInFlight = false;
   async function refreshShiftBarkCacheAsync() {
     if (barkRefreshInFlight) return;
@@ -767,7 +821,7 @@ export function createRpgAgentsV15Engine({
       // Refresh 2 pilot agents per async cycle to keep background burn minimal
       const startIdx = (tick.civilizationTick % Math.max(1, cfg.pilotAgents.length));
       const slice = [cfg.pilotAgents[startIdx], cfg.pilotAgents[(startIdx + 1) % cfg.pilotAgents.length]].filter(Boolean);
-      const asyncRoad = configured.includes('huggingface') ? 'huggingface' : (configured.includes('ollama') ? 'ollama' : configured[0]);
+      const asyncRoad = 'local'; // v80: was HF/Ollama-first; external roads are DISABLED_BY_FOUNDER
 
       for (const pilot of slice) {
         const worldName = WORLD_DIEGETIC_NAMES[pilot.stationWorld] || pilot.stationWorld;
@@ -1134,7 +1188,10 @@ export function createRpgAgentsV15Engine({
           `Player says: "${effectiveQuery}". ` +
           `Respond strictly as JSON with referenced_tick_id=${tick.civilizationTick}.`;
 
-        const syncRes = await modelPlant.callFastSyncModel({
+        const syncRes = await callLocalSovereignModelV80({
+          tier: meta.tier,
+          role: meta.role,
+          name: meta.name,
           prompt: userPrompt,
           system: systemPrompt,
           maxTokens: 220,

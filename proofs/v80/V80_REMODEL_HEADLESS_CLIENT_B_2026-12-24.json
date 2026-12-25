@@ -1,0 +1,158 @@
+{
+  "phase": "clientB",
+  "generatedAt": "2026-12-24T23:49:30.990Z",
+  "chrome": "/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome",
+  "base": "http://127.0.0.1:8965",
+  "steps": [
+    {
+      "name": "open world as a DIFFERENT citizen session",
+      "ok": true,
+      "ms": 25438,
+      "out": {
+        "remodelSlot": {
+          "status": "mounted",
+          "file": "./v80_dual_mode_remodel_studio.mjs",
+          "owner": "REMODEL_4_6",
+          "mountMs": 53
+        },
+        "stats": {
+          "version": "80.0.0-dual-mode-remodel-studio",
+          "opened": 0,
+          "aiCommands": 0,
+          "aiOps": 0,
+          "manualEdits": 0,
+          "saves": 0,
+          "saveErrors": 0,
+          "lastSave": null,
+          "lastError": null,
+          "sharedRemodelsRendered": 0,
+          "pollCount": 1,
+          "glbExports": 0,
+          "lastExportBytes": 0,
+          "glbImports": 0,
+          "launchers": [
+            "LIVING_MATRIX"
+          ],
+          "triMismatch": [],
+          "modelAssistCalls": 0,
+          "studioOpen": false,
+          "apiBase": "https://api.provadiacoin.com",
+          "coreVersion": "80.0.0-remodel-core"
+        }
+      }
+    },
+    {
+      "name": "focus camera on published parcel (player moves into its chunk window)",
+      "ok": true,
+      "ms": 1639,
+      "out": true
+    },
+    {
+      "name": "second session receives the published remodel via chunk poll",
+      "ok": true,
+      "ms": 266,
+      "out": {
+        "myPassportDiffersFromA": true,
+        "passport": null,
+        "shared": [
+          {
+            "name": "V80_SHARED_REMODEL_USEE-PLOT-R2C4",
+            "deltaId": "RMD-769CB1C24172D549",
+            "stateSha256": "a48510e09e14104dd9140428de0521cb203117850689e69f76245e1ff5811762",
+            "title": "Corinthian Court & Golden Gear Atrium"
+          }
+        ]
+      }
+    },
+    {
+      "name": "screenshot second client",
+      "ok": true,
+      "ms": 5837,
+      "out": "v80_remodel_second_client_published_1920x1080.png"
+    },
+    {
+      "name": "dashboard: Student Forge drawer launcher injected (no duplicate)",
+      "ok": true,
+      "ms": 2134,
+      "out": {
+        "present": true,
+        "launchers": 1
+      }
+    },
+    {
+      "name": "dashboard: Merchant / real-estate tab launcher injected (no duplicate)",
+      "ok": true,
+      "ms": 3025,
+      "out": {
+        "present": true,
+        "launchers": 1,
+        "claimBtn": true
+      }
+    },
+    {
+      "name": "dashboard /my_home.html launcher overlap 1920x1080",
+      "ok": true,
+      "ms": 13673,
+      "out": {
+        "count": 1,
+        "found": true,
+        "rect": {
+          "x": 795,
+          "y": 120,
+          "w": 330,
+          "h": 33
+        },
+        "inViewport": true,
+        "coveredSamples": 0,
+        "covered": [],
+        "overlappingInteractive": 0,
+        "overlapPx": 0,
+        "hits": [],
+        "ignoredFullscreenLayers": [
+          "#myHomeCanvas",
+          "#provadia-v65-6-crown-hud"
+        ],
+        "auditScope": "all visible fixed/absolute/sticky elements + interactive controls (excluding layers > 50% of viewport)"
+      }
+    },
+    {
+      "name": "dashboard /softwares/app/SW-336.html launcher overlap 1920x1080",
+      "ok": true,
+      "ms": 11843,
+      "out": {
+        "count": 1,
+        "found": true,
+        "rect": {
+          "x": 12,
+          "y": 66,
+          "w": 330,
+          "h": 33
+        },
+        "inViewport": true,
+        "coveredSamples": 0,
+        "covered": [],
+        "overlappingInteractive": 0,
+        "overlapPx": 0,
+        "hits": [],
+        "ignoredFullscreenLayers": [
+          "#skinCanvas",
+          "#sw336Canvas",
+          "#leaders"
+        ],
+        "auditScope": "all visible fixed/absolute/sticky elements + interactive controls (excluding layers > 50% of viewport)"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "moduleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "passportSeed": "headless-remodel-clientB-my27r9j6",
+  "summary": {
+    "steps": 8,
+    "stepsOk": 8,
+    "consoleErrorsTotal": 0,
+    "moduleErrors": 0,
+    "pageErrors": 0
+  }
+}

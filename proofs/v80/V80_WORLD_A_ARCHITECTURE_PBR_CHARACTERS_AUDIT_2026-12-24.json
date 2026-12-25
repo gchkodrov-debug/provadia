@@ -1,0 +1,2394 @@
+{
+  "schema": "provadia.v80.world_a_audit.v1",
+  "generatedAtUtc": "2026-12-24T23:25:35.048Z",
+  "credit": "A PROVADIA Production.",
+  "scope": "WORLD A — architecture, PBR materials + G-A1-03 atmosphere, interiors, rigged characters",
+  "canon": {
+    "districts": 13,
+    "realms": 206,
+    "floors": 1041
+  },
+  "files": [
+    {
+      "file": "v77-hypercity/index.html (single v80 hook)",
+      "bytes": 168506,
+      "sha256": "1ce3de8c56b15924a7eaabc4a827b99f5a8f48c57bb21c7b42082e0fb243f425"
+    },
+    {
+      "file": "v77-hypercity/v80_overhaul_loader.mjs",
+      "bytes": 4895,
+      "sha256": "0cbf84b4d12404040110e68340cf3695e720496bdb669dcc1484d4ccf0e8ecb5"
+    },
+    {
+      "file": "v77-hypercity/v80_pbr_materials_and_atmosphere.mjs",
+      "bytes": 28293,
+      "sha256": "4fc7dcae58bd06779ecc4541d1893edcfac40b6ec2fcf07960e07a879fac7ea6"
+    },
+    {
+      "file": "v77-hypercity/v80_architecture_facades_highrises_and_interiors.mjs",
+      "bytes": 77397,
+      "sha256": "00bda09d7b0b752e800536d6c161c7f62696ab2442b0c0b3e86b9c6e4d5d7c49"
+    },
+    {
+      "file": "v77-hypercity/v80_rigged_characters_286.mjs",
+      "bytes": 37315,
+      "sha256": "58a1abb537c94b1d7896b48c6971931800239624f51ffa471be6ef57da2cb25a"
+    },
+    {
+      "file": "three/examples/jsm/objects/Reflector.js",
+      "bytes": 11156,
+      "sha256": "542861de2dea2e24729a1fa4962424214e1637368017bdd48d5f27eb64dda0fb"
+    },
+    {
+      "file": "three/examples/jsm/lights/RectAreaLightUniformsLib.js",
+      "bytes": 1014,
+      "sha256": "494fef2d731ff1689050cc6040ad78d927c22b9125a12f532beb0374c2811c6e"
+    },
+    {
+      "file": "three/examples/jsm/lights/RectAreaLightTexturesLib.js",
+      "bytes": 314764,
+      "sha256": "6dd4043bb052594357a5eeff13dc0519f0a80b100b97ec80c12808f887897bc1"
+    },
+    {
+      "file": "three/examples/jsm/geometries/RoundedBoxGeometry.js",
+      "bytes": 6470,
+      "sha256": "c5feab96123858ed8823c889b238dc8734adab7e760e3cfd21e7f3f2f3e348e3"
+    },
+    {
+      "file": "three/LICENSE",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "file": "assets/vault_pbr/g_a1_03/**"
+    },
+    {
+      "file": "config/v80_286_embodied_agents_placement.min.json",
+      "bytes": 90191,
+      "sha256": "9b8f55cd5d37c8d70520e87c5b8716b7af0ecd96dae8bdcfffad5ae27f340646"
+    }
+  ],
+  "vendoredThreeAddons": [
+    {
+      "file": "three/examples/jsm/objects/Reflector.js",
+      "sha256": "542861de2dea2e24729a1fa4962424214e1637368017bdd48d5f27eb64dda0fb",
+      "source": "npm three@0.187.0 (registry tarball), byte-identical; matches served r187 build (three.core.js identical to npm)"
+    },
+    {
+      "file": "three/examples/jsm/lights/RectAreaLightUniformsLib.js",
+      "sha256": "494fef2d731ff1689050cc6040ad78d927c22b9125a12f532beb0374c2811c6e",
+      "source": "npm three@0.187.0 (registry tarball), byte-identical; matches served r187 build (three.core.js identical to npm)"
+    },
+    {
+      "file": "three/examples/jsm/lights/RectAreaLightTexturesLib.js",
+      "sha256": "6dd4043bb052594357a5eeff13dc0519f0a80b100b97ec80c12808f887897bc1",
+      "source": "npm three@0.187.0 (registry tarball), byte-identical; matches served r187 build (three.core.js identical to npm)"
+    },
+    {
+      "file": "three/examples/jsm/geometries/RoundedBoxGeometry.js",
+      "sha256": "c5feab96123858ed8823c889b238dc8734adab7e760e3cfd21e7f3f2f3e348e3",
+      "source": "npm three@0.187.0 (registry tarball), byte-identical; matches served r187 build (three.core.js identical to npm)"
+    }
+  ],
+  "glbs": [
+    {
+      "path": "models/personal_agents_v47/astral_navigator_lod0.glb",
+      "bytes": 1177096,
+      "sha256": "3a134e00953d9c018641a24da938911c67ec6725d34fbae4324e73fdf46a38fd",
+      "vertexCount": 7369,
+      "boneCount": 20,
+      "morphTargets": 6,
+      "morphNames": [
+        "viseme_AA",
+        "viseme_OO",
+        "viseme_EE",
+        "expr_SmileWarm",
+        "expr_AttentiveBrow",
+        "expr_Blink"
+      ],
+      "animations": [
+        "MOT-01_IDLE_BREATHING_CALM",
+        "MOT-02_LOCO_WALK_CYCLE",
+        "MOT-03_LOCO_STRIDE_HEROIC",
+        "MOT-04_GREET_DIGNIFIED_WAVE",
+        "MOT-05_GESTURE_POINT_TARGET",
+        "MOT-06_GESTURE_EXPLAIN_OPEN",
+        "MOT-07_ATTENTIVE_LISTEN_NOD",
+        "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+        "MOT-09_DEFENSIVE_VIGILANCE",
+        "MOT-10_CEREMONIAL_BOW"
+      ],
+      "generator": "PROVADIA Genesis of Life v7.3.0-rc1 (ASTRAL_NAVIGATOR)",
+      "use": "FC-021 LOD0 (<13 m, HIGH tier; companions/Sera/player)",
+      "loadedInCaptureRuns": false,
+      "runtimeObserved": null,
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "a8739b53 PROVADIA v47.1.0-LIVE: XENOPHANTOM Front Gate, Free 3D Personal Agents & Clean-Room RUFLO v3.36 (86 overlay files, sw provadia-shel"
+    },
+    {
+      "path": "models/personal_agents_v47/astral_navigator_lod1.glb",
+      "bytes": 634036,
+      "sha256": "89adee203ef93ede25eb9a5dc725fae0621c94d48579c8a5b8727c28c3c464cb",
+      "vertexCount": 3755,
+      "boneCount": 20,
+      "morphTargets": 6,
+      "morphNames": [
+        "viseme_AA",
+        "viseme_OO",
+        "viseme_EE",
+        "expr_SmileWarm",
+        "expr_AttentiveBrow",
+        "expr_Blink"
+      ],
+      "animations": [
+        "MOT-01_IDLE_BREATHING_CALM",
+        "MOT-02_LOCO_WALK_CYCLE",
+        "MOT-03_LOCO_STRIDE_HEROIC",
+        "MOT-04_GREET_DIGNIFIED_WAVE",
+        "MOT-05_GESTURE_POINT_TARGET",
+        "MOT-06_GESTURE_EXPLAIN_OPEN",
+        "MOT-07_ATTENTIVE_LISTEN_NOD",
+        "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+        "MOT-09_DEFENSIVE_VIGILANCE",
+        "MOT-10_CEREMONIAL_BOW"
+      ],
+      "generator": "PROVADIA Genesis of Life v7.3.0-rc1 (ASTRAL_NAVIGATOR)",
+      "use": "FC-021 LOD1 base body (W15, governors, envoys, index actors; TURBO tier always)",
+      "loadedInCaptureRuns": true,
+      "runtimeObserved": {
+        "meshes": 4,
+        "vertexCountRuntime": 3755,
+        "boneCount": 20,
+        "morphTargets": 6,
+        "clips": [
+          "MOT-01_IDLE_BREATHING_CALM",
+          "MOT-02_LOCO_WALK_CYCLE",
+          "MOT-03_LOCO_STRIDE_HEROIC",
+          "MOT-04_GREET_DIGNIFIED_WAVE",
+          "MOT-05_GESTURE_POINT_TARGET",
+          "MOT-06_GESTURE_EXPLAIN_OPEN",
+          "MOT-07_ATTENTIVE_LISTEN_NOD",
+          "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+          "MOT-09_DEFENSIVE_VIGILANCE",
+          "MOT-10_CEREMONIAL_BOW"
+        ]
+      },
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "a8739b53 PROVADIA v47.1.0-LIVE: XENOPHANTOM Front Gate, Free 3D Personal Agents & Clean-Room RUFLO v3.36 (86 overlay files, sw provadia-shel"
+    },
+    {
+      "path": "models/personal_agents_v47/aurelian_wayfarer_lod0.glb",
+      "bytes": 1194540,
+      "sha256": "cc16e594358999f2a307a0864c97686109a4d52a7b038e7701c09a0e46e2e346",
+      "vertexCount": 7488,
+      "boneCount": 20,
+      "morphTargets": 6,
+      "morphNames": [
+        "viseme_AA",
+        "viseme_OO",
+        "viseme_EE",
+        "expr_SmileWarm",
+        "expr_AttentiveBrow",
+        "expr_Blink"
+      ],
+      "animations": [
+        "MOT-01_IDLE_BREATHING_CALM",
+        "MOT-02_LOCO_WALK_CYCLE",
+        "MOT-03_LOCO_STRIDE_HEROIC",
+        "MOT-04_GREET_DIGNIFIED_WAVE",
+        "MOT-05_GESTURE_POINT_TARGET",
+        "MOT-06_GESTURE_EXPLAIN_OPEN",
+        "MOT-07_ATTENTIVE_LISTEN_NOD",
+        "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+        "MOT-09_DEFENSIVE_VIGILANCE",
+        "MOT-10_CEREMONIAL_BOW"
+      ],
+      "generator": "PROVADIA Genesis of Life v7.3.0-rc1 (AURELIAN_WAYFARER)",
+      "use": "FC-021 LOD0 (<13 m, HIGH tier; companions/Sera/player)",
+      "loadedInCaptureRuns": false,
+      "runtimeObserved": null,
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "a8739b53 PROVADIA v47.1.0-LIVE: XENOPHANTOM Front Gate, Free 3D Personal Agents & Clean-Room RUFLO v3.36 (86 overlay files, sw provadia-shel"
+    },
+    {
+      "path": "models/personal_agents_v47/aurelian_wayfarer_lod1.glb",
+      "bytes": 645660,
+      "sha256": "507a9926d48b73acdcc00c3090260f489d7750ad527c9db9a5af1c62bc71c380",
+      "vertexCount": 3835,
+      "boneCount": 20,
+      "morphTargets": 6,
+      "morphNames": [
+        "viseme_AA",
+        "viseme_OO",
+        "viseme_EE",
+        "expr_SmileWarm",
+        "expr_AttentiveBrow",
+        "expr_Blink"
+      ],
+      "animations": [
+        "MOT-01_IDLE_BREATHING_CALM",
+        "MOT-02_LOCO_WALK_CYCLE",
+        "MOT-03_LOCO_STRIDE_HEROIC",
+        "MOT-04_GREET_DIGNIFIED_WAVE",
+        "MOT-05_GESTURE_POINT_TARGET",
+        "MOT-06_GESTURE_EXPLAIN_OPEN",
+        "MOT-07_ATTENTIVE_LISTEN_NOD",
+        "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+        "MOT-09_DEFENSIVE_VIGILANCE",
+        "MOT-10_CEREMONIAL_BOW"
+      ],
+      "generator": "PROVADIA Genesis of Life v7.3.0-rc1 (AURELIAN_WAYFARER)",
+      "use": "FC-021 LOD1 base body (W15, governors, envoys, index actors; TURBO tier always)",
+      "loadedInCaptureRuns": true,
+      "runtimeObserved": {
+        "meshes": 4,
+        "vertexCountRuntime": 3835,
+        "boneCount": 20,
+        "morphTargets": 6,
+        "clips": [
+          "MOT-01_IDLE_BREATHING_CALM",
+          "MOT-02_LOCO_WALK_CYCLE",
+          "MOT-03_LOCO_STRIDE_HEROIC",
+          "MOT-04_GREET_DIGNIFIED_WAVE",
+          "MOT-05_GESTURE_POINT_TARGET",
+          "MOT-06_GESTURE_EXPLAIN_OPEN",
+          "MOT-07_ATTENTIVE_LISTEN_NOD",
+          "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+          "MOT-09_DEFENSIVE_VIGILANCE",
+          "MOT-10_CEREMONIAL_BOW"
+        ]
+      },
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "a8739b53 PROVADIA v47.1.0-LIVE: XENOPHANTOM Front Gate, Free 3D Personal Agents & Clean-Room RUFLO v3.36 (86 overlay files, sw provadia-shel"
+    },
+    {
+      "path": "models/personal_agents_v47/obsidian_archivist_lod0.glb",
+      "bytes": 1171632,
+      "sha256": "322d2e0df5f8d1ffa0fa8dbd00893e56b73c3936a045fd04dddfcd52022751dc",
+      "vertexCount": 7343,
+      "boneCount": 20,
+      "morphTargets": 6,
+      "morphNames": [
+        "viseme_AA",
+        "viseme_OO",
+        "viseme_EE",
+        "expr_SmileWarm",
+        "expr_AttentiveBrow",
+        "expr_Blink"
+      ],
+      "animations": [
+        "MOT-01_IDLE_BREATHING_CALM",
+        "MOT-02_LOCO_WALK_CYCLE",
+        "MOT-03_LOCO_STRIDE_HEROIC",
+        "MOT-04_GREET_DIGNIFIED_WAVE",
+        "MOT-05_GESTURE_POINT_TARGET",
+        "MOT-06_GESTURE_EXPLAIN_OPEN",
+        "MOT-07_ATTENTIVE_LISTEN_NOD",
+        "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+        "MOT-09_DEFENSIVE_VIGILANCE",
+        "MOT-10_CEREMONIAL_BOW"
+      ],
+      "generator": "PROVADIA Genesis of Life v7.3.0-rc1 (OBSIDIAN_ARCHIVIST)",
+      "use": "FC-021 LOD0 (<13 m, HIGH tier; companions/Sera/player)",
+      "loadedInCaptureRuns": false,
+      "runtimeObserved": null,
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "a8739b53 PROVADIA v47.1.0-LIVE: XENOPHANTOM Front Gate, Free 3D Personal Agents & Clean-Room RUFLO v3.36 (86 overlay files, sw provadia-shel"
+    },
+    {
+      "path": "models/personal_agents_v47/obsidian_archivist_lod1.glb",
+      "bytes": 631136,
+      "sha256": "bd8a20717df1bf33c7c8de7154ddbacbacdc0a0ee0e4578e7c57ae65636024f6",
+      "vertexCount": 3746,
+      "boneCount": 20,
+      "morphTargets": 6,
+      "morphNames": [
+        "viseme_AA",
+        "viseme_OO",
+        "viseme_EE",
+        "expr_SmileWarm",
+        "expr_AttentiveBrow",
+        "expr_Blink"
+      ],
+      "animations": [
+        "MOT-01_IDLE_BREATHING_CALM",
+        "MOT-02_LOCO_WALK_CYCLE",
+        "MOT-03_LOCO_STRIDE_HEROIC",
+        "MOT-04_GREET_DIGNIFIED_WAVE",
+        "MOT-05_GESTURE_POINT_TARGET",
+        "MOT-06_GESTURE_EXPLAIN_OPEN",
+        "MOT-07_ATTENTIVE_LISTEN_NOD",
+        "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+        "MOT-09_DEFENSIVE_VIGILANCE",
+        "MOT-10_CEREMONIAL_BOW"
+      ],
+      "generator": "PROVADIA Genesis of Life v7.3.0-rc1 (OBSIDIAN_ARCHIVIST)",
+      "use": "FC-021 LOD1 base body (W15, governors, envoys, index actors; TURBO tier always)",
+      "loadedInCaptureRuns": true,
+      "runtimeObserved": {
+        "meshes": 4,
+        "vertexCountRuntime": 3746,
+        "boneCount": 20,
+        "morphTargets": 6,
+        "clips": [
+          "MOT-01_IDLE_BREATHING_CALM",
+          "MOT-02_LOCO_WALK_CYCLE",
+          "MOT-03_LOCO_STRIDE_HEROIC",
+          "MOT-04_GREET_DIGNIFIED_WAVE",
+          "MOT-05_GESTURE_POINT_TARGET",
+          "MOT-06_GESTURE_EXPLAIN_OPEN",
+          "MOT-07_ATTENTIVE_LISTEN_NOD",
+          "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+          "MOT-09_DEFENSIVE_VIGILANCE",
+          "MOT-10_CEREMONIAL_BOW"
+        ]
+      },
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "a8739b53 PROVADIA v47.1.0-LIVE: XENOPHANTOM Front Gate, Free 3D Personal Agents & Clean-Room RUFLO v3.36 (86 overlay files, sw provadia-shel"
+    },
+    {
+      "path": "models/personal_agents_v47/sovereign_artisan_lod0.glb",
+      "bytes": 1192076,
+      "sha256": "8b60bf553930cfde3b02afd3ae86dadf39a77551555793720d6402cda5661ca8",
+      "vertexCount": 7488,
+      "boneCount": 20,
+      "morphTargets": 6,
+      "morphNames": [
+        "viseme_AA",
+        "viseme_OO",
+        "viseme_EE",
+        "expr_SmileWarm",
+        "expr_AttentiveBrow",
+        "expr_Blink"
+      ],
+      "animations": [
+        "MOT-01_IDLE_BREATHING_CALM",
+        "MOT-02_LOCO_WALK_CYCLE",
+        "MOT-03_LOCO_STRIDE_HEROIC",
+        "MOT-04_GREET_DIGNIFIED_WAVE",
+        "MOT-05_GESTURE_POINT_TARGET",
+        "MOT-06_GESTURE_EXPLAIN_OPEN",
+        "MOT-07_ATTENTIVE_LISTEN_NOD",
+        "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+        "MOT-09_DEFENSIVE_VIGILANCE",
+        "MOT-10_CEREMONIAL_BOW"
+      ],
+      "generator": "PROVADIA Genesis of Life v7.3.0-rc1 (SOVEREIGN_ARTISAN)",
+      "use": "FC-021 LOD0 (<13 m, HIGH tier; companions/Sera/player)",
+      "loadedInCaptureRuns": false,
+      "runtimeObserved": null,
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "a8739b53 PROVADIA v47.1.0-LIVE: XENOPHANTOM Front Gate, Free 3D Personal Agents & Clean-Room RUFLO v3.36 (86 overlay files, sw provadia-shel"
+    },
+    {
+      "path": "models/personal_agents_v47/sovereign_artisan_lod1.glb",
+      "bytes": 643192,
+      "sha256": "bc04b67406bb963f10d06a15997491381b2a40ef7bb9d3aa091eb66846e77e35",
+      "vertexCount": 3835,
+      "boneCount": 20,
+      "morphTargets": 6,
+      "morphNames": [
+        "viseme_AA",
+        "viseme_OO",
+        "viseme_EE",
+        "expr_SmileWarm",
+        "expr_AttentiveBrow",
+        "expr_Blink"
+      ],
+      "animations": [
+        "MOT-01_IDLE_BREATHING_CALM",
+        "MOT-02_LOCO_WALK_CYCLE",
+        "MOT-03_LOCO_STRIDE_HEROIC",
+        "MOT-04_GREET_DIGNIFIED_WAVE",
+        "MOT-05_GESTURE_POINT_TARGET",
+        "MOT-06_GESTURE_EXPLAIN_OPEN",
+        "MOT-07_ATTENTIVE_LISTEN_NOD",
+        "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+        "MOT-09_DEFENSIVE_VIGILANCE",
+        "MOT-10_CEREMONIAL_BOW"
+      ],
+      "generator": "PROVADIA Genesis of Life v7.3.0-rc1 (SOVEREIGN_ARTISAN)",
+      "use": "FC-021 LOD1 base body (W15, governors, envoys, index actors; TURBO tier always)",
+      "loadedInCaptureRuns": true,
+      "runtimeObserved": {
+        "meshes": 4,
+        "vertexCountRuntime": 3835,
+        "boneCount": 20,
+        "morphTargets": 6,
+        "clips": [
+          "MOT-01_IDLE_BREATHING_CALM",
+          "MOT-02_LOCO_WALK_CYCLE",
+          "MOT-03_LOCO_STRIDE_HEROIC",
+          "MOT-04_GREET_DIGNIFIED_WAVE",
+          "MOT-05_GESTURE_POINT_TARGET",
+          "MOT-06_GESTURE_EXPLAIN_OPEN",
+          "MOT-07_ATTENTIVE_LISTEN_NOD",
+          "MOT-08_DEMO_ACTIVATE_ARTIFACT",
+          "MOT-09_DEFENSIVE_VIGILANCE",
+          "MOT-10_CEREMONIAL_BOW"
+        ]
+      },
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "a8739b53 PROVADIA v47.1.0-LIVE: XENOPHANTOM Front Gate, Free 3D Personal Agents & Clean-Room RUFLO v3.36 (86 overlay files, sw provadia-shel"
+    },
+    {
+      "path": "models/w15_agents/solnik_mcr0150_keeper.glb",
+      "bytes": 1793840,
+      "sha256": "40e7283a8d466bd5b713fb8b3f22be03c3dbaaf6d367ab726144ba0e622b11e3",
+      "vertexCount": 11802,
+      "boneCount": 20,
+      "morphTargets": 6,
+      "morphNames": [
+        "viseme_AA",
+        "viseme_OO",
+        "viseme_EE",
+        "expr_SmileWarm",
+        "expr_AttentiveBrow",
+        "expr_Blink"
+      ],
+      "animations": [],
+      "generator": "PROVADIA EVOLUTION Solnik Living Embodiment Engine v7.1.0-rc1 (MCR-0150)",
+      "use": "Solnik W15-001 + ENVOY-SKIN-01 (+2,400-particle stardust)",
+      "loadedInCaptureRuns": true,
+      "runtimeObserved": {
+        "meshes": 4,
+        "vertexCountRuntime": 11802,
+        "boneCount": 20,
+        "morphTargets": 6,
+        "clips": []
+      },
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "f802c496 PROVADIA v14.2 LIVE (File 213): W15 238 Sculpted 3D Agent Bodies (Solnik + 6 Captains + 231 Specialists) Walking, Working & Live VP"
+    },
+    {
+      "path": "models/w15_agents/w15_captain_hero.glb",
+      "bytes": 818368,
+      "sha256": "5ec69e2e755eb8436e415aa5450efa663e50e886e66b4d1194752b9b090b840c",
+      "vertexCount": 19637,
+      "boneCount": 0,
+      "morphTargets": 0,
+      "morphNames": [],
+      "animations": [],
+      "generator": "Khronos glTF Blender I/O v5.3.43",
+      "use": "mesh donor only: Captain_Crown_Halo attached to Head bone of CAPTAIN/GOVERNOR rigs (not a body)",
+      "loadedInCaptureRuns": true,
+      "runtimeObserved": {
+        "meshes": 18,
+        "vertexCountRuntime": 19637,
+        "boneCount": 0,
+        "morphTargets": 0,
+        "clips": []
+      },
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "f802c496 PROVADIA v14.2 LIVE (File 213): W15 238 Sculpted 3D Agent Bodies (Solnik + 6 Captains + 231 Specialists) Walking, Working & Live VP"
+    },
+    {
+      "path": "the_arch/assets/models/ivo_cyborg_master_v44.glb",
+      "bytes": 12534328,
+      "sha256": "f3628fcfcf493b1dce5bb97c7d1cd8c9e8a67192dbc45d5ca3d366488caed8cc",
+      "vertexCount": 12829,
+      "boneCount": 23,
+      "morphTargets": 16,
+      "morphNames": [
+        "blink_L",
+        "blink_R",
+        "eye_squint_L",
+        "eye_squint_R",
+        "brow_inner_up",
+        "brow_outer_up_L",
+        "brow_outer_up_R",
+        "brow_furrow",
+        "lip_press_hesitate",
+        "lip_part_breath",
+        "smile_warm",
+        "mouth_corner_down",
+        "jaw_open",
+        "mouth_viseme_aa",
+        "mouth_viseme_oh",
+        "mouth_viseme_ee"
+      ],
+      "animations": [
+        "gesture_cancel_return",
+        "idle_breathe",
+        "lantern_ignite_gesture",
+        "pivot_turn_left",
+        "pivot_turn_right",
+        "street_walk_cycle"
+      ],
+      "generator": "Khronos glTF Blender I/O v5.3.43",
+      "use": "Model #1 (brushed-gold variant), Model #2 (obsidian variant), Ivo v44 + ENVOY-SKIN-03 (original)",
+      "loadedInCaptureRuns": true,
+      "runtimeObserved": {
+        "meshes": 20,
+        "vertexCountRuntime": 12829,
+        "boneCount": 23,
+        "morphTargets": 16,
+        "clips": [
+          "gesture_cancel_return",
+          "idle_breathe",
+          "lantern_ignite_gesture",
+          "pivot_turn_left",
+          "pivot_turn_right",
+          "street_walk_cycle"
+        ]
+      },
+      "license": "PROVADIA first-party in-house asset (repo-tracked; generator recorded above); no third-party model, so no third-party license file applies",
+      "gitLastCommit": "e5862a2c PROVADIA v45.0.0 Total Deployment (223 staged files, sw provadia-shell-v45-0, Pass 1 verified)"
+    }
+  ],
+  "thirdPartyRiggedHumans": {
+    "added": 0,
+    "note": "No third-party glb was added; all bodies are existing PROVADIA repo assets."
+  },
+  "primitiveStickFigures": {
+    "perShot": [
+      {
+        "shot": "v80_A_spawn_vista_section12_after_overhaul_1920x1080.png",
+        "before": {
+          "counted": true,
+          "proceduralFallbackRigs": 0,
+          "atlantisNonRiggedCitizens": 8,
+          "capsulePeers": 0,
+          "flatRiggedIndexBodies": 33
+        },
+        "visibleNow": 0
+      },
+      {
+        "shot": "v80_01_grand_boulevard_golden_hour_facade_wraps_1920x1080.png",
+        "before": {
+          "counted": true,
+          "proceduralFallbackRigs": 0,
+          "atlantisNonRiggedCitizens": 8,
+          "capsulePeers": 0,
+          "flatRiggedIndexBodies": 33
+        },
+        "visibleNow": 0
+      },
+      {
+        "shot": "v80_02_supertall_highrise_exterior_and_refractive_glass_elevator_1920x1080.png",
+        "before": {
+          "counted": true,
+          "proceduralFallbackRigs": 0,
+          "atlantisNonRiggedCitizens": 8,
+          "capsulePeers": 0,
+          "flatRiggedIndexBodies": 33
+        },
+        "visibleNow": 0
+      },
+      {
+        "shot": "v80_03_supertall_highrise_penthouse_interior_and_reflector_mirror_1920x1080.png",
+        "before": {
+          "counted": true,
+          "proceduralFallbackRigs": 0,
+          "atlantisNonRiggedCitizens": 8,
+          "capsulePeers": 0,
+          "flatRiggedIndexBodies": 33
+        },
+        "visibleNow": 0
+      },
+      {
+        "shot": "v80_11_closeup_human_envoy_sera_vane_and_fc021_glb_faces_1920x1080.png",
+        "before": {
+          "counted": true,
+          "proceduralFallbackRigs": 0,
+          "atlantisNonRiggedCitizens": 8,
+          "capsulePeers": 0,
+          "flatRiggedIndexBodies": 33
+        },
+        "visibleNow": 0
+      },
+      {
+        "shot": "v80_12_closeup_golden_cyborg_ivo_v44_and_lwin_governors_1920x1080.png",
+        "before": {
+          "counted": true,
+          "proceduralFallbackRigs": 0,
+          "atlantisNonRiggedCitizens": 8,
+          "capsulePeers": 0,
+          "flatRiggedIndexBodies": 33
+        },
+        "visibleNow": 0
+      },
+      {
+        "shot": "v80_15_wa13_free_citizen_home_travertine_gold_salon_1920x1080.png",
+        "before": {
+          "counted": true,
+          "proceduralFallbackRigs": 0,
+          "atlantisNonRiggedCitizens": 8,
+          "capsulePeers": 0,
+          "flatRiggedIndexBodies": 33
+        },
+        "visibleNow": 0
+      },
+      {
+        "before": {
+          "counted": true,
+          "proceduralFallbackRigs": 0,
+          "atlantisNonRiggedCitizens": 8,
+          "capsulePeers": 0,
+          "flatRiggedIndexBodies": 33
+        },
+        "visibleNow": 0
+      },
+      {
+        "before": {
+          "counted": true,
+          "proceduralFallbackRigs": 0,
+          "atlantisNonRiggedCitizens": 8,
+          "capsulePeers": 0,
+          "flatRiggedIndexBodies": 33
+        },
+        "visibleNow": 0
+      }
+    ],
+    "maxVisibleAcrossShots": 0,
+    "targetZeroVisibleMet": true,
+    "method": "in-page scene traversal: index.html procedural fallback rigs (≥6 spheres + ≥6 cylinders under a hips group), ATLANTIS_ARTICULATED_CITIZEN (398-vertex non-rigged) roots, v79 single-capsule co-walk peers; counted only when every ancestor is visible",
+    "notCounted": "index.html 4 robotic companion hounds (quadruped pets built from primitives, not humanoid mannequins) are left unchanged"
+  },
+  "characters": {
+    "version": "80.0.0-world-a-rigged-characters-286",
+    "rosterSource": {
+      "file": "config/v80_286_embodied_agents_placement.min.json",
+      "derivedFrom": "config/v80_286_embodied_agents_roster.json",
+      "sourceSha256": "e980032d2174b3ce084c4e689c3ef6b3abf50afbe693db1ffa1cf164f0618d02",
+      "count": 286
+    },
+    "rosterAgentsPlaced": 286,
+    "rosterAgentsAttachedToIndexActors": [
+      "FLAGSHIP-M1-CYBORG→M1 (attached)",
+      "FLAGSHIP-M2-CYBORG→M2 (attached)"
+    ],
+    "bodyPlanCounts": {
+      "SOLNIK": 2,
+      "FC:SENTINEL": 31,
+      "FC:STEWARD": 26,
+      "FC:ARCHITECT": 30,
+      "FC:VERIFIER": 29,
+      "FC:AUDITOR": 29,
+      "FC:ARCHIVIST": 28,
+      "FC:WATCHER": 28,
+      "FC:CRITIC": 28,
+      "FC:KEEPER": 8,
+      "FC:GOVERNOR": 30,
+      "FC:ENVOY_CORAL": 1,
+      "IVO:ORIGINAL": 2,
+      "FC:ENVOY_SOLAR": 1,
+      "FC:ENVOY_EMERALD": 1,
+      "FC:ENVOY_DICHROIC": 1,
+      "FC:ENVOY_FROST": 1,
+      "FC:ENVOY_ABYSS": 1,
+      "FC:ENVOY_COSMIC": 1,
+      "FC:ENVOY_PHOENIX": 1,
+      "FC:ORIGINAL": 4,
+      "IVO:GOLD": 1,
+      "IVO:OBSIDIAN": 1,
+      "FC:ENVOY_IVORY_GOLD": 1
+    },
+    "bodiesInstantiated": 85,
+    "visibleRosterBodies": 22,
+    "selectedWithinCull": 22,
+    "cullDistanceM": 60,
+    "maxVisible": 22,
+    "lod0Switch": [
+      13,
+      18
+    ],
+    "tier": "TURBO",
+    "indexActorsReplaced": [
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "STEWARD",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "CRITIC",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "CRITIC",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "CRITIC",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "CRITIC",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "STEWARD",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "STEWARD",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "player",
+        "body": "FC",
+        "palette": "GOLD_SOVEREIGN",
+        "ready": true
+      },
+      {
+        "kind": "FLAGSHIP-M1-CYBORG",
+        "body": "IVO",
+        "palette": "GOLD",
+        "ready": true
+      },
+      {
+        "kind": "FLAGSHIP-M2-CYBORG",
+        "body": "IVO",
+        "palette": "OBSIDIAN",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "CRITIC",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "AUDITOR",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "AUDITOR",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "CRITIC",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "AUDITOR",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "ENVOY_CORAL",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "WATCHER",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "AUDITOR",
+        "ready": true
+      },
+      {
+        "kind": "index-actor",
+        "body": "FC",
+        "palette": "CRITIC",
+        "ready": true
+      }
+    ],
+    "primitiveBefore": {
+      "counted": true,
+      "proceduralFallbackRigs": 0,
+      "atlantisNonRiggedCitizens": 8,
+      "capsulePeers": 0,
+      "flatRiggedIndexBodies": 33
+    },
+    "primitiveHumanoidsVisibleNow": {
+      "proceduralRigs": 0,
+      "atlantisCitizens": 0,
+      "capsulePeers": 0,
+      "list": [],
+      "total": 0
+    },
+    "solnikStardust": [
+      {
+        "bodyMeshCount": 4,
+        "eyeMeshCount": 0,
+        "heartMeshCount": 0,
+        "hasSkinnedMesh": true,
+        "surfaceParticleCount": 2400,
+        "auraMoteCount": 180,
+        "energyColor": "#ffd978",
+        "reducedMotion": false,
+        "paused": false
+      },
+      {
+        "bodyMeshCount": 4,
+        "eyeMeshCount": 0,
+        "heartMeshCount": 0,
+        "hasSkinnedMesh": true,
+        "surfaceParticleCount": 2400,
+        "auraMoteCount": 180,
+        "energyColor": "#ffd978",
+        "reducedMotion": false,
+        "paused": false
+      }
+    ],
+    "mountMs": 41,
+    "notes": []
+  },
+  "materials": {
+    "version": "80.0.0-world-a-pbr-g104-ga103",
+    "tier": "TURBO_SWIFTSHADER",
+    "materialCount": 12,
+    "materials": [
+      {
+        "name": "V80_polishedGold",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 1,
+        "roughness": 0.14,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": [
+          "normalMap:procedural256",
+          "roughnessMap:procedural256"
+        ]
+      },
+      {
+        "name": "V80_brushedGold",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 1,
+        "roughness": 0.34,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": [
+          "normalMap:procedural256",
+          "roughnessMap:procedural256"
+        ]
+      },
+      {
+        "name": "V80_calacattaMarble",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 0,
+        "roughness": 0.2,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": [
+          "map:procedural256",
+          "normalMap:procedural256",
+          "roughnessMap:procedural256"
+        ]
+      },
+      {
+        "name": "V80_obsidianMarble",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 0,
+        "roughness": 0.16,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": [
+          "map:procedural256",
+          "roughnessMap:procedural256"
+        ]
+      },
+      {
+        "name": "V80_travertine",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 0,
+        "roughness": 0.62,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": [
+          "map:procedural256",
+          "normalMap:procedural256"
+        ]
+      },
+      {
+        "name": "V80_carvedSandstone",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 0,
+        "roughness": 0.85,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": [
+          "map:G-A1-03_png",
+          "normalMap:G-A1-03_png"
+        ]
+      },
+      {
+        "name": "V80_titaniumObsidianHull",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 0.92,
+        "roughness": 0.32,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": [
+          "normalMap:procedural256",
+          "roughnessMap:procedural256"
+        ]
+      },
+      {
+        "name": "V80_sapphireGlass",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 0.25,
+        "roughness": 0.04,
+        "transmission": 0,
+        "ior": 1.52,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": []
+      },
+      {
+        "name": "V80_lacquer",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 0,
+        "roughness": 0.38,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": []
+      },
+      {
+        "name": "V80_wetMosaic",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 0,
+        "roughness": 0.35,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": [
+          "map:G-A1-03_png",
+          "normalMap:G-A1-03_png"
+        ]
+      },
+      {
+        "name": "V80_walnut",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 0,
+        "roughness": 0.46,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": [
+          "map:procedural256",
+          "normalMap:procedural256"
+        ]
+      },
+      {
+        "name": "V80_brushedTitanium",
+        "type": "MeshPhysicalMaterial",
+        "metalness": 1,
+        "roughness": 0.3,
+        "transmission": 0,
+        "ior": 1.5,
+        "thickness": 0,
+        "clearcoat": 0,
+        "anisotropy": 0,
+        "maps": [
+          "normalMap:procedural256",
+          "roughnessMap:procedural256"
+        ]
+      }
+    ],
+    "proceduralMapResolution": 256,
+    "proceduralMapCount": 18,
+    "gA103Requested": true,
+    "gA103Policy": "G-A1-03 Pack01 is first-party (Founder-owned); staged under assets/vault_pbr/g_a1_03 (LICENSE.md not copied); procedural equivalents only if the folder is absent or __v80DisableGA103",
+    "gA103TextureSetsUsed": [
+      "mosaic_wet",
+      "sandstone_carved"
+    ],
+    "gA103Preset": "wa01_golden_hour_sanctuary_v2",
+    "gA103PresetSource": "assets/vault_pbr/g_a1_03/presets (G-A1-03 Pack01)",
+    "envSource": "G-A1-03 01_sky_atmosphere_hillaire.glsl ga103EvaluateAnalyticSkyGT730 (turbo)",
+    "aerialPerspective": "G-A1-03 02_atmospheric_perspective_aerial.glsl (v80 materials only)",
+    "aerialInjectedMaterials": 70,
+    "sceneBackgroundReplaced": false,
+    "sceneEnvironmentReplaced": false,
+    "reflectorAvailable": true,
+    "rectAreaLightReady": true,
+    "mountMs": 1007,
+    "timings": {
+      "addons": 48,
+      "fetchPresetGlsl": 64,
+      "envPmrem": 750,
+      "proceduralMaps": 947,
+      "gA103Textures": 1006
+    },
+    "notes": []
+  },
+  "architecture": {
+    "version": "80.0.0-world-a-architecture",
+    "canon": {
+      "districts": 13,
+      "realms": 206,
+      "floors": 1041,
+      "floorsLabel": "1,041"
+    },
+    "facadeWrapsApplied": 8,
+    "facadeWrapsOnPreExistingSceneBoxes": 0,
+    "facadeWrapsOnV80AvenueBoxes": 8,
+    "wrapSkippedInsideSpawnBox": 0,
+    "ornamentedBuildings": 8,
+    "towers": [
+      {
+        "id": "T1_SAPPHIRE_CROWN",
+        "planWidthM": 40,
+        "heightM": 320,
+        "storeysBySolverDefaults": 82,
+        "solverInputs": {
+          "spanM": 40,
+          "loadKnM": 18.5,
+          "slenderness": 8
+        },
+        "lobby": true,
+        "glassElevator": true,
+        "skyTerraceY": 180,
+        "penthouseY": 292
+      },
+      {
+        "id": "T2_OBSIDIAN_HELIX",
+        "planWidthM": 32,
+        "heightM": 256,
+        "solverInputs": {
+          "spanM": 32,
+          "loadKnM": 18.5,
+          "slenderness": 8
+        }
+      },
+      {
+        "id": "T3_AURELIAN_NEEDLE",
+        "diameterM": 28,
+        "heightM": 252,
+        "solverInputs": {
+          "spanM": 28,
+          "loadKnM": 27.75,
+          "slenderness": 9
+        }
+      }
+    ],
+    "interiors": [
+      {
+        "id": "V80_WA13_FREE_HOME_01_TRAVERTINE_GOLD_SALON",
+        "center": [
+          15.5,
+          32,
+          -247
+        ],
+        "sizeM": [
+          11,
+          10,
+          4.6
+        ],
+        "floor": "calacattaMarble",
+        "walls": "travertine",
+        "ceiling": "coffered polishedGold",
+        "columns": "fluted",
+        "mirror": "THREE.Reflector",
+        "plates": [
+          "INTERIOR_02_CITY_TOWNHOUSE_TWO_STORY_MARBLE_ATRIUM.jpg",
+          "INTERIOR_01_FREE_CITIZEN_HOME_TRAVERTINE_GOLD_SALON.jpg",
+          "INTERIOR_06_PRIVATE_NFT_TOOL_AND_HOUSE_DESIGN_WORKBENCH_STUDY.jpg"
+        ]
+      },
+      {
+        "id": "V80_WA26_LEVEL180_CROWN_PENTHOUSE_SERA_VANE",
+        "center": [
+          -50,
+          32,
+          -264
+        ],
+        "sizeM": [
+          16,
+          13,
+          5.2
+        ],
+        "floor": "obsidianMarble",
+        "walls": "travertine",
+        "ceiling": "coffered polishedGold",
+        "columns": "fluted",
+        "mirror": "THREE.Reflector",
+        "plates": [
+          "INTERIOR_03_ORBITAL_3850M_SKY_APARTMENT_SAPPHIRE_LOUNGE.jpg",
+          "INTERIOR_04_CROWN_PENTHOUSE_MASTER_SANCTUARY_AND_OBSERVATORY.jpg",
+          "INTERIOR_05_W01_W29_WALK_IN_WORLD_ROOM_GALLERY_SUITE.jpg"
+        ]
+      }
+    ],
+    "reflectorCount": 3,
+    "reflectors": [
+      {
+        "label": "T1_PENTHOUSE",
+        "size": [
+          5.6,
+          3.4
+        ],
+        "resolution": [
+          134,
+          81
+        ]
+      },
+      {
+        "label": "V80_WA13_FREE_HOME_01_TRAVERTINE_GOLD_SALON",
+        "size": [
+          2.4,
+          2.6
+        ],
+        "resolution": [
+          134,
+          145
+        ]
+      },
+      {
+        "label": "V80_WA26_LEVEL180_CROWN_PENTHOUSE_SERA_VANE",
+        "size": [
+          3.2,
+          2.8
+        ],
+        "resolution": [
+          134,
+          117
+        ]
+      }
+    ],
+    "rectAreaLights": 0,
+    "pointLights": 0,
+    "coveCardsTurbo": 5,
+    "tier": "TURBO_SWIFTSHADER (no added lights; emissive + light cards)",
+    "solverCalls": [
+      {
+        "sku": "SW-228",
+        "input": {
+          "spanM": 40,
+          "loadKnM": 18.5,
+          "slenderness": 8
+        },
+        "httpStatus": 200,
+        "ok": true,
+        "roundTripMs": 13.1,
+        "at": "2026-12-24T23:24:25.804Z"
+      },
+      {
+        "sku": "BUNDLE-SUITE-ARCH-500",
+        "input": {
+          "workloadUnits": 1600,
+          "scaleMultiplier": 82,
+          "storeyHeightM": 3.9
+        },
+        "httpStatus": 200,
+        "ok": true,
+        "roundTripMs": 16.5,
+        "at": "2026-12-24T23:24:25.810Z"
+      }
+    ],
+    "lastSolver": {
+      "sw228": {
+        "ok": true,
+        "sku": "SW-228",
+        "lane": "LANE_15_CIVIL_STRUCTURAL",
+        "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+        "measuredLatencyMs": 0.1106,
+        "inputsUsed": {
+          "spanM": 40,
+          "loadKnM": 18.5,
+          "slenderness": 8,
+          "storeyHeightM": 3.9,
+          "slabKpa": 7,
+          "basicWindMs": 35,
+          "sd1G": 0.4,
+          "responseR": 8,
+          "megaColumnAreaM2": 6
+        },
+        "towerHeightM": 320,
+        "storeys": 82,
+        "totalWeightMn": 1161.12,
+        "fundamentalPeriodS": 3.692,
+        "windBaseShearMn": 26.354,
+        "windOverturningMomentGnm": 4.719,
+        "seismicCoefficientUncapped": 0.013542,
+        "seismicBaseShearMn": 15.724,
+        "windToSeismicShearRatio": 1.676,
+        "topDriftMm": 526.4,
+        "driftRatioHOverDelta": 607.9,
+        "driftUtilization": 0.8225,
+        "topWindSpeedMs": 56.86,
+        "vortexCriticalWindMs": 77.38,
+        "coreGravityStressMpa": 13.744,
+        "domainVerified": true,
+        "solverModulePath": "/root/provadia-forge/server/opt_provadia/v79/solvers_495/SW-228.mjs",
+        "solverModuleSha256": "53704e4b9ad5f89a6e35fd0d271a2f510592d260873cd774187f7d3a9bca3135",
+        "coldLoadMs": 225.967,
+        "citizenAccessPriceUsd": 0,
+        "freeCitizenAccess": true,
+        "unlockedForAllCitizens": true,
+        "paywallRequired": false
+      },
+      "bundle": {
+        "ok": true,
+        "sku": "BUNDLE-SUITE-ARCH-500",
+        "lane": "LANE_15_CIVIL_STRUCTURAL",
+        "domainAlgorithm": "HIGH_RISE_PROGRAM_GRAVITY_VERTICAL_TRANSPORT_CARBON_500",
+        "measuredLatencyMs": 0.1266,
+        "inputsUsed": {
+          "workloadUnits": 1600,
+          "scaleMultiplier": 82,
+          "storeyHeightM": 3.9,
+          "deadKpa": 9,
+          "liveKpa": 3,
+          "bearingKpa": 600,
+          "euiKwhM2": 120,
+          "embodiedKgco2M2": 450,
+          "carSpeedMs": 6
+        },
+        "buildingHeightM": 319.8,
+        "slendernessHOverB": 7.995,
+        "grossFloorAreaM2": 131200,
+        "occupantPopulation": 10496,
+        "serviceGravityLoadMn": 1574.4,
+        "ultimateGravityLoadMn": 2184.48,
+        "raftAreaM2": 2624,
+        "raftOverhangM": 5.612,
+        "elevatorRoundTripS": 301.2,
+        "elevatorCarsRequired": 80,
+        "annualEnergyMwh": 15744,
+        "embodiedCarbonTco2e": 59040,
+        "domainVerified": true,
+        "solverModulePath": "/root/provadia-forge/server/opt_provadia/v79/solvers_495/BUNDLE-SUITE-ARCH-500.mjs",
+        "solverModuleSha256": "979a7a423a4383fdbc6ff99f6e8d4c18d57066e1e2baae8621b49c55346c9a82",
+        "coldLoadMs": 253.742,
+        "citizenAccessPriceUsd": 0,
+        "freeCitizenAccess": true,
+        "unlockedForAllCitizens": true,
+        "paywallRequired": false
+      },
+      "at": 1798154665810
+    },
+    "currentZone": null,
+    "elevator": {
+      "y": 0,
+      "target": 0,
+      "riding": false
+    },
+    "mountMs": 182,
+    "notes": [],
+    "facadeWraps": [
+      {
+        "name": "V80_AVENUE_BLOCK_01",
+        "wrapId": "WRAP-01-AURELIA-COLONNADE",
+        "sizeM": [
+          22,
+          30,
+          24
+        ],
+        "at": [
+          -30,
+          212
+        ],
+        "builtByV80": true
+      },
+      {
+        "name": "V80_AVENUE_BLOCK_03",
+        "wrapId": "WRAP-02-ATLANTIS-WATERFALL",
+        "sizeM": [
+          22,
+          45,
+          24
+        ],
+        "at": [
+          -30,
+          238
+        ],
+        "builtByV80": true
+      },
+      {
+        "name": "V80_AVENUE_BLOCK_05",
+        "wrapId": "WRAP-03-SOLNITSATA-VARNA-GOLD",
+        "sizeM": [
+          22,
+          36,
+          24
+        ],
+        "at": [
+          -30,
+          264
+        ],
+        "builtByV80": true
+      },
+      {
+        "name": "V80_AVENUE_BLOCK_07",
+        "wrapId": "WRAP-04-ORBITAL-ASTROLABE",
+        "sizeM": [
+          22,
+          51,
+          24
+        ],
+        "at": [
+          -30,
+          290
+        ],
+        "builtByV80": true
+      },
+      {
+        "name": "V80_AVENUE_BLOCK_02",
+        "wrapId": "WRAP-05-WORLD-PAVILION-MURAL",
+        "sizeM": [
+          22,
+          46,
+          24
+        ],
+        "at": [
+          30,
+          216
+        ],
+        "builtByV80": true
+      },
+      {
+        "name": "V80_AVENUE_BLOCK_04",
+        "wrapId": "WRAP-06-ISLAND-TOWNHOUSE-PALAZZO",
+        "sizeM": [
+          22,
+          38,
+          24
+        ],
+        "at": [
+          30,
+          242
+        ],
+        "builtByV80": true
+      },
+      {
+        "name": "V80_AVENUE_BLOCK_06",
+        "wrapId": "WRAP-01-AURELIA-COLONNADE",
+        "sizeM": [
+          22,
+          50,
+          24
+        ],
+        "at": [
+          30,
+          268
+        ],
+        "builtByV80": true
+      },
+      {
+        "name": "V80_AVENUE_BLOCK_08",
+        "wrapId": "WRAP-02-ATLANTIS-WATERFALL",
+        "sizeM": [
+          22,
+          42,
+          24
+        ],
+        "at": [
+          30,
+          294
+        ],
+        "builtByV80": true
+      }
+    ]
+  },
+  "reflectorCount": 3,
+  "frozenCheck": {
+    "command": "node scripts/verify_17_frozen_files.mjs",
+    "exitCode": 0,
+    "output": {
+      "frozenFilesInLock": 17,
+      "checks": 34,
+      "failures": 0,
+      "zeroDrift": true,
+      "verifiedAtUtc": "2026-12-24T23:25:34.807Z",
+      "rows": [
+        {
+          "rel": "world/celestial-citadel-orbit-v53.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 65611,
+          "expectedBytes": 65611,
+          "sha256": "dfdb73f1eee740a51b20eda62d7014306f6bb062c68251352fc89405a8cf859c",
+          "expectedSha256": "dfdb73f1eee740a51b20eda62d7014306f6bb062c68251352fc89405a8cf859c"
+        },
+        {
+          "rel": "world/celestial-citadel-orbit-v53.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/celestial_shaders_g_a1_03_v53.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 8984,
+          "expectedBytes": 8984,
+          "sha256": "83c3e1d3ba9caa528ee99079407d5e8ef1496102ed7523a110d209629aab070a",
+          "expectedSha256": "83c3e1d3ba9caa528ee99079407d5e8ef1496102ed7523a110d209629aab070a"
+        },
+        {
+          "rel": "world/celestial_shaders_g_a1_03_v53.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "shaders/v53/01_sky_atmosphere_hillaire.glsl",
+          "where": "repo",
+          "ok": true,
+          "bytes": 2029,
+          "expectedBytes": 2029,
+          "sha256": "07456c80568525f4033df4f51d28161384c34d4b0b040c548be090b896998e71",
+          "expectedSha256": "07456c80568525f4033df4f51d28161384c34d4b0b040c548be090b896998e71"
+        },
+        {
+          "rel": "shaders/v53/01_sky_atmosphere_hillaire.glsl",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "shaders/v53/02_atmospheric_perspective_aerial.glsl",
+          "where": "repo",
+          "ok": true,
+          "bytes": 1274,
+          "expectedBytes": 1274,
+          "sha256": "543f8cf7eb56823fbdf358dae6cee46fc87e778e21e207c9fb443281b7690ccb",
+          "expectedSha256": "543f8cf7eb56823fbdf358dae6cee46fc87e778e21e207c9fb443281b7690ccb"
+        },
+        {
+          "rel": "shaders/v53/02_atmospheric_perspective_aerial.glsl",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "shaders/v53/04_volumetric_mist_froxel_godrays.glsl",
+          "where": "repo",
+          "ok": true,
+          "bytes": 1639,
+          "expectedBytes": 1639,
+          "sha256": "df80cc5287d6d171bd7d81aa986428a628989e91b7d2e2849e0ab583d6468477",
+          "expectedSha256": "df80cc5287d6d171bd7d81aa986428a628989e91b7d2e2849e0ab583d6468477"
+        },
+        {
+          "rel": "shaders/v53/04_volumetric_mist_froxel_godrays.glsl",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "shaders/v53/06_magical_illumination_aether.glsl",
+          "where": "repo",
+          "ok": true,
+          "bytes": 887,
+          "expectedBytes": 887,
+          "sha256": "099760cc7ba6cbc964916479c8817c8a11a4ffb9649ae62767ca7ff8a7d6b8da",
+          "expectedSha256": "099760cc7ba6cbc964916479c8817c8a11a4ffb9649ae62767ca7ff8a7d6b8da"
+        },
+        {
+          "rel": "shaders/v53/06_magical_illumination_aether.glsl",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "config/celestial_orbit_real_estate_v53.json",
+          "where": "repo",
+          "ok": true,
+          "bytes": 97152,
+          "expectedBytes": 97152,
+          "sha256": "ae550a2a5a3331a5da7bddf7aba53a6158901b89c4c5795d4655891497edc3ba",
+          "expectedSha256": "ae550a2a5a3331a5da7bddf7aba53a6158901b89c4c5795d4655891497edc3ba"
+        },
+        {
+          "rel": "config/celestial_orbit_real_estate_v53.json",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/waterfront_architecture.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 108401,
+          "expectedBytes": 108401,
+          "sha256": "cfcda1377b14721862860596b241fa65c99f11f181974be435fe06f5991e9498",
+          "expectedSha256": "cfcda1377b14721862860596b241fa65c99f11f181974be435fe06f5991e9498"
+        },
+        {
+          "rel": "world/waterfront_architecture.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/waterfront_atmosphere_water.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 72529,
+          "expectedBytes": 72529,
+          "sha256": "74bd338a12f935b3de25a96632c3a6fee581e65a93f3715b4b633638d98d099d",
+          "expectedSha256": "74bd338a12f935b3de25a96632c3a6fee581e65a93f3715b4b633638d98d099d"
+        },
+        {
+          "rel": "world/waterfront_atmosphere_water.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/waterfront_citizens_transit.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 59340,
+          "expectedBytes": 59340,
+          "sha256": "963e61ce063616c7e8aacb28f8f1fd000e23e79d060259ea2d83421bf65c83bf",
+          "expectedSha256": "963e61ce063616c7e8aacb28f8f1fd000e23e79d060259ea2d83421bf65c83bf"
+        },
+        {
+          "rel": "world/waterfront_citizens_transit.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/waterfront_materials_pbr.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 32008,
+          "expectedBytes": 32008,
+          "sha256": "c043ea8ec4068d049fcd5b195340980d3e2a6feb3011f2034a51edd003bd840d",
+          "expectedSha256": "c043ea8ec4068d049fcd5b195340980d3e2a6feb3011f2034a51edd003bd840d"
+        },
+        {
+          "rel": "world/waterfront_materials_pbr.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/one_land_archipelago_v13.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 80582,
+          "expectedBytes": 80582,
+          "sha256": "ba6e9a1501d43306905dc09779c8fb4577430cce1bffff863d52157ce7635362",
+          "expectedSha256": "ba6e9a1501d43306905dc09779c8fb4577430cce1bffff863d52157ce7635362"
+        },
+        {
+          "rel": "world/one_land_archipelago_v13.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/one_land_atmosphere_v13.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 45515,
+          "expectedBytes": 45515,
+          "sha256": "54f5d72987ce3fffa74605fe4561a083c977b417eb550b6fbd997b383e099eb1",
+          "expectedSha256": "54f5d72987ce3fffa74605fe4561a083c977b417eb550b6fbd997b383e099eb1"
+        },
+        {
+          "rel": "world/one_land_atmosphere_v13.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/aurelia_golden_capital_v10.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 43909,
+          "expectedBytes": 43909,
+          "sha256": "d8dc26c011506a4bced2815917c2fc1e32237d2317873f8cd47a029c539807a2",
+          "expectedSha256": "d8dc26c011506a4bced2815917c2fc1e32237d2317873f8cd47a029c539807a2"
+        },
+        {
+          "rel": "world/aurelia_golden_capital_v10.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/solnitsata_birthplace_v10.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 14612,
+          "expectedBytes": 14612,
+          "sha256": "db4b4e3599cbbfb7aa2a57f083926d3552e6bee1a74ab3d8198ae12b3b666029",
+          "expectedSha256": "db4b4e3599cbbfb7aa2a57f083926d3552e6bee1a74ab3d8198ae12b3b666029"
+        },
+        {
+          "rel": "world/solnitsata_birthplace_v10.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/ai_city_w15_v11.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 36345,
+          "expectedBytes": 36345,
+          "sha256": "77965c4b2d24d8078b6e3716852ae155006abeb247d924b61f6104cbf0195cd4",
+          "expectedSha256": "77965c4b2d24d8078b6e3716852ae155006abeb247d924b61f6104cbf0195cd4"
+        },
+        {
+          "rel": "world/ai_city_w15_v11.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        },
+        {
+          "rel": "world/blockchain_city_w21_v11.mjs",
+          "where": "repo",
+          "ok": true,
+          "bytes": 37093,
+          "expectedBytes": 37093,
+          "sha256": "ded48f88002a2884e2672d80ccce01b9de68742f0d33e97211bd16ad57dd45ee",
+          "expectedSha256": "ded48f88002a2884e2672d80ccce01b9de68742f0d33e97211bd16ad57dd45ee"
+        },
+        {
+          "rel": "world/blockchain_city_w21_v11.mjs",
+          "where": "webroot",
+          "ok": true,
+          "deployed": false
+        }
+      ]
+    }
+  },
+  "blueprintWall": {
+    "command": "node /opt/provadia/verify_blueprint_wall.mjs",
+    "exitCode": 0,
+    "failures": []
+  },
+  "console": {
+    "desktopExtendedBudgetScreens": [
+      {
+        "shot": "v80_A_spawn_vista_section12_after_overhaul_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 26992,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 2.23,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_A_spawn_vista_section12_after_overhaul_1920x1080.png"
+      },
+      {
+        "shot": "v80_01_grand_boulevard_golden_hour_facade_wraps_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 26015,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 1.24,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_01_grand_boulevard_golden_hour_facade_wraps_1920x1080.png"
+      },
+      {
+        "shot": "v80_02_supertall_highrise_exterior_and_refractive_glass_elevator_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 24811,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 2.97,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_02_supertall_highrise_exterior_and_refractive_glass_elevator_1920x1080.png"
+      },
+      {
+        "shot": "v80_03_supertall_highrise_penthouse_interior_and_reflector_mirror_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 31350,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 1.33,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_03_supertall_highrise_penthouse_interior_and_reflector_mirror_1920x1080.png"
+      },
+      {
+        "shot": "v80_11_closeup_human_envoy_sera_vane_and_fc021_glb_faces_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 32237,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 2.1,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_11_closeup_human_envoy_sera_vane_and_fc021_glb_faces_1920x1080.png"
+      },
+      {
+        "shot": "v80_12_closeup_golden_cyborg_ivo_v44_and_lwin_governors_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 28593,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 2.36,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_12_closeup_golden_cyborg_ivo_v44_and_lwin_governors_1920x1080.png"
+      },
+      {
+        "shot": "v80_15_wa13_free_citizen_home_travertine_gold_salon_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 37282,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 1.3,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_15_wa13_free_citizen_home_travertine_gold_salon_1920x1080.png"
+      }
+    ],
+    "official30sPassDesktop": [
+      {
+        "shot": "v80_A_spawn_vista_section12_after_overhaul_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 28085,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 1.98,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/.gemini/antigravity-cli/brain/0c999212-314c-421e-a901-38812649bb6e/scratch/official30/v80_A_spawn_vista_section12_after_overhaul_1920x1080.png"
+      },
+      {
+        "shot": "v80_01_grand_boulevard_golden_hour_facade_wraps_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 26853,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 2.05,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/.gemini/antigravity-cli/brain/0c999212-314c-421e-a901-38812649bb6e/scratch/official30/v80_01_grand_boulevard_golden_hour_facade_wraps_1920x1080.png"
+      },
+      {
+        "shot": "v80_02_supertall_highrise_exterior_and_refractive_glass_elevator_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 27358,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 2.86,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/.gemini/antigravity-cli/brain/0c999212-314c-421e-a901-38812649bb6e/scratch/official30/v80_02_supertall_highrise_exterior_and_refractive_glass_elevator_1920x1080.png"
+      },
+      {
+        "shot": "v80_03_supertall_highrise_penthouse_interior_and_reflector_mirror_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 26901,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 1.55,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/.gemini/antigravity-cli/brain/0c999212-314c-421e-a901-38812649bb6e/scratch/official30/v80_03_supertall_highrise_penthouse_interior_and_reflector_mirror_1920x1080.png"
+      },
+      {
+        "shot": "v80_11_closeup_human_envoy_sera_vane_and_fc021_glb_faces_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 29617,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 2.35,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/.gemini/antigravity-cli/brain/0c999212-314c-421e-a901-38812649bb6e/scratch/official30/v80_11_closeup_human_envoy_sera_vane_and_fc021_glb_faces_1920x1080.png"
+      },
+      {
+        "shot": "v80_12_closeup_golden_cyborg_ivo_v44_and_lwin_governors_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 24210,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 2.98,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/.gemini/antigravity-cli/brain/0c999212-314c-421e-a901-38812649bb6e/scratch/official30/v80_12_closeup_golden_cyborg_ivo_v44_and_lwin_governors_1920x1080.png"
+      },
+      {
+        "shot": "v80_15_wa13_free_citizen_home_travertine_gold_salon_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 32253,
+        "timedOut": true,
+        "harnessError": null,
+        "rawRafFps": null,
+        "inPageFpsMeterText": null,
+        "glRenderer": null,
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/.gemini/antigravity-cli/brain/0c999212-314c-421e-a901-38812649bb6e/scratch/official30/v80_15_wa13_free_citizen_home_travertine_gold_salon_1920x1080.png"
+      }
+    ],
+    "mobile390x844": [
+      {
+        "shot": "v80_A_spawn_vista_section12_after_overhaul_1920x1080.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "elapsedMs": 22614,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 5.55,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_A_spawn_vista_section12_after_overhaul_mobile_390x844.png"
+      },
+      {
+        "shot": "v80_01_grand_boulevard_golden_hour_facade_wraps_1920x1080.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "elapsedMs": 19997,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 6.21,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_01_grand_boulevard_golden_hour_facade_wraps_mobile_390x844.png"
+      },
+      {
+        "shot": "v80_03_supertall_highrise_penthouse_interior_and_reflector_mirror_1920x1080.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "elapsedMs": 25882,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 5.01,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_03_supertall_highrise_penthouse_interior_and_reflector_mirror_mobile_390x844.png"
+      }
+    ],
+    "integratedAllLanes": [
+      {
+        "shot": "v80_B_integrated_all_lanes_spawn_console_check_1920x1080.png",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "elapsedMs": 33980,
+        "timedOut": false,
+        "harnessError": null,
+        "rawRafFps": 0.76,
+        "inPageFpsMeterText": "24 TURBO",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "consoleErrors": 0,
+        "consoleErrorTexts": [],
+        "v80AttributedConsoleErrors": 0,
+        "webglErrors": 0,
+        "pageErrors": [],
+        "localFailedRequests": [],
+        "png": "/root/provadia-forge/proofs/v80/screens/v80_B_integrated_all_lanes_spawn_console_check_1920x1080.png"
+      }
+    ]
+  },
+  "timing": {
+    "official30s": {
+      "pageBudgetMs": 30000,
+      "shots": 7,
+      "timedOut": 1,
+      "setupErrors": 0
+    },
+    "extendedScreens": {
+      "pageBudgetMs": 90000,
+      "shots": 7,
+      "timedOut": 0,
+      "setupErrors": 0
+    },
+    "note": "Screens are captured with lanes vehicles/starport/kinetic/commerce disabled via window.__v80DisableSlots (isolation of World A content); the integrated pass loads every enabled lane. Headless runs serialized with provadia-headless-lock."
+  },
+  "screenshots": [
+    {
+      "file": "proofs/v80/screens/v80_A_spawn_vista_section12_after_overhaul_1920x1080.png",
+      "bytes": 1251673,
+      "sha256": "a741ec3345212cbe9962db2e98a7458396fda7a82a72e9ec0092cacb0de9135a"
+    },
+    {
+      "file": "proofs/v80/screens/v80_01_grand_boulevard_golden_hour_facade_wraps_1920x1080.png",
+      "bytes": 2275231,
+      "sha256": "eb59125ab0a7f479befa78020218bc9a550ed3fcb0862b327827f5e7e64de35d"
+    },
+    {
+      "file": "proofs/v80/screens/v80_02_supertall_highrise_exterior_and_refractive_glass_elevator_1920x1080.png",
+      "bytes": 1990718,
+      "sha256": "c968b0d6958ef608f10764a8a75ab4c605e0cfe29292554f8e3e22dbe8b94dc4"
+    },
+    {
+      "file": "proofs/v80/screens/v80_03_supertall_highrise_penthouse_interior_and_reflector_mirror_1920x1080.png",
+      "bytes": 999356,
+      "sha256": "cd7d3cb55f7493322edf064527d30fe33f6722278f26606a675af85ca5c2cbec"
+    },
+    {
+      "file": "proofs/v80/screens/v80_11_closeup_human_envoy_sera_vane_and_fc021_glb_faces_1920x1080.png",
+      "bytes": 1459435,
+      "sha256": "7213eb1055f7ada5b87ed2b01902897deed958a332cf65705d3ab3af977f54d7"
+    },
+    {
+      "file": "proofs/v80/screens/v80_12_closeup_golden_cyborg_ivo_v44_and_lwin_governors_1920x1080.png",
+      "bytes": 1422354,
+      "sha256": "8ae17c8536fb6a4c2e12c7cfd6bee81f8ef8ef3f9d9b48b6b4d42c7c4bb302b7"
+    },
+    {
+      "file": "proofs/v80/screens/v80_15_wa13_free_citizen_home_travertine_gold_salon_1920x1080.png",
+      "bytes": 1205301,
+      "sha256": "19389bacacbcbab828c5397fde7183dc28bded803296d803cc38cdfcde66725d"
+    }
+  ],
+  "portraitRecapture": [
+    {
+      "shot": "v80_11_closeup_human_envoy_sera_vane_and_fc021_glb_faces_1920x1080.png",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "elapsedMs": 32858,
+      "timedOut": false,
+      "harnessError": null,
+      "rawRafFps": 1.74,
+      "inPageFpsMeterText": "24 TURBO",
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "consoleErrors": 0,
+      "consoleErrorTexts": [],
+      "v80AttributedConsoleErrors": 0,
+      "webglErrors": 0,
+      "pageErrors": [],
+      "localFailedRequests": [],
+      "png": "/root/provadia-forge/proofs/v80/screens/v80_11_closeup_human_envoy_sera_vane_and_fc021_glb_faces_1920x1080.png"
+    },
+    {
+      "shot": "v80_12_closeup_golden_cyborg_ivo_v44_and_lwin_governors_1920x1080.png",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "elapsedMs": 30653,
+      "timedOut": false,
+      "harnessError": null,
+      "rawRafFps": 3.24,
+      "inPageFpsMeterText": "24 TURBO",
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "consoleErrors": 0,
+      "consoleErrorTexts": [],
+      "v80AttributedConsoleErrors": 0,
+      "webglErrors": 0,
+      "pageErrors": [],
+      "localFailedRequests": [],
+      "png": "/root/provadia-forge/proofs/v80/screens/v80_12_closeup_golden_cyborg_ivo_v44_and_lwin_governors_1920x1080.png"
+    }
+  ],
+  "highRiseSolverInPage": {
+    "sw228": {
+      "ok": true,
+      "sku": "SW-228",
+      "lane": "LANE_15_CIVIL_STRUCTURAL",
+      "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+      "measuredLatencyMs": 0.1106,
+      "inputsUsed": {
+        "spanM": 40,
+        "loadKnM": 18.5,
+        "slenderness": 8,
+        "storeyHeightM": 3.9,
+        "slabKpa": 7,
+        "basicWindMs": 35,
+        "sd1G": 0.4,
+        "responseR": 8,
+        "megaColumnAreaM2": 6
+      },
+      "towerHeightM": 320,
+      "storeys": 82,
+      "totalWeightMn": 1161.12,
+      "fundamentalPeriodS": 3.692,
+      "windBaseShearMn": 26.354,
+      "windOverturningMomentGnm": 4.719,
+      "seismicCoefficientUncapped": 0.013542,
+      "seismicBaseShearMn": 15.724,
+      "windToSeismicShearRatio": 1.676,
+      "topDriftMm": 526.4,
+      "driftRatioHOverDelta": 607.9,
+      "driftUtilization": 0.8225,
+      "topWindSpeedMs": 56.86,
+      "vortexCriticalWindMs": 77.38,
+      "coreGravityStressMpa": 13.744,
+      "domainVerified": true,
+      "solverModulePath": "/root/provadia-forge/server/opt_provadia/v79/solvers_495/SW-228.mjs",
+      "solverModuleSha256": "53704e4b9ad5f89a6e35fd0d271a2f510592d260873cd774187f7d3a9bca3135",
+      "coldLoadMs": 225.967,
+      "citizenAccessPriceUsd": 0,
+      "freeCitizenAccess": true,
+      "unlockedForAllCitizens": true,
+      "paywallRequired": false
+    },
+    "bundle": {
+      "ok": true,
+      "sku": "BUNDLE-SUITE-ARCH-500",
+      "lane": "LANE_15_CIVIL_STRUCTURAL",
+      "domainAlgorithm": "HIGH_RISE_PROGRAM_GRAVITY_VERTICAL_TRANSPORT_CARBON_500",
+      "measuredLatencyMs": 0.1266,
+      "inputsUsed": {
+        "workloadUnits": 1600,
+        "scaleMultiplier": 82,
+        "storeyHeightM": 3.9,
+        "deadKpa": 9,
+        "liveKpa": 3,
+        "bearingKpa": 600,
+        "euiKwhM2": 120,
+        "embodiedKgco2M2": 450,
+        "carSpeedMs": 6
+      },
+      "buildingHeightM": 319.8,
+      "slendernessHOverB": 7.995,
+      "grossFloorAreaM2": 131200,
+      "occupantPopulation": 10496,
+      "serviceGravityLoadMn": 1574.4,
+      "ultimateGravityLoadMn": 2184.48,
+      "raftAreaM2": 2624,
+      "raftOverhangM": 5.612,
+      "elevatorRoundTripS": 301.2,
+      "elevatorCarsRequired": 80,
+      "annualEnergyMwh": 15744,
+      "embodiedCarbonTco2e": 59040,
+      "domainVerified": true,
+      "solverModulePath": "/root/provadia-forge/server/opt_provadia/v79/solvers_495/BUNDLE-SUITE-ARCH-500.mjs",
+      "solverModuleSha256": "979a7a423a4383fdbc6ff99f6e8d4c18d57066e1e2baae8621b49c55346c9a82",
+      "coldLoadMs": 253.742,
+      "citizenAccessPriceUsd": 0,
+      "freeCitizenAccess": true,
+      "unlockedForAllCitizens": true,
+      "paywallRequired": false
+    },
+    "at": 1798154665810
+  },
+  "honestNotes": [
+    "All captures ran on SwiftShader (CPU) → TURBO tier: no lights are added (any new light would recompile every lit material already in the scene on CPU); RectAreaLight coves, point fills, transmission 0.92 sapphire glass, clearcoat/anisotropy/iridescence exist only on the HIGH (GPU) tier and are NOT visible in these screenshots. Desktop-GPU FPS ≥24 was NOT measured (no GPU on host).",
+    "rawRafFps values are real requestAnimationFrame counts on SwiftShader at 1920×1080 (≈1–3 fps; baseline before v80 was 2.35–8.4 fps on the same host). The in-page meter text ('24 TURBO') is index.html's pre-existing floor of max(24, raw) and is not used as evidence.",
+    "Facade wraps: the scene graph had 0 bare BoxGeometry buildings outside the spawn box, and wraps inside the spawn box are deliberately skipped (Section 12 vista); all 8 wrapped boxes are the new v80 avenue blocks found by the same detector.",
+    "The 30 s/page official pass: 6/7 shots inside budget, 1 timed out at the post-screenshot FPS sample; the integrated all-lanes pass needed a 60 s budget. Host was shared with other workers' headless runs (serialized by provadia-headless-lock).",
+    "Sera Vane has no dedicated GLB in the repo (roster says so); she uses the FC-021 aurelian_wayfarer rig with an ivory/gold envoy attire — not a human face. The only rigged human face on the host is Ivo v44.",
+    "LWIN governors use FC-021 rigs + the real Captain_Crown_Halo mesh from w15_captain_hero.glb on the Head bone (w15_captain_hero / w15_agent_body_parts are not rigged, so they are not used as bodies).",
+    "Hidden (not deleted) at runtime: index.html ATLANTIS_ARTICULATED_CITIZEN clones (398-vertex, non-rigged) and flat-material personal-agent clones get visible=false and a rigged PBR body is parented to the same actor root; index.html / v79 files are untouched except the single v80 hook.",
+    "Interiors without real lights read flat/bright on TURBO; ceiling emissive and additive light cards are approximations.",
+    "G-A1-03 Pack01 staged under assets/vault_pbr/g_a1_03 (18 files byte-identical to the pack SHA256SUMS; LICENSE.md not copied because it contains a personal name; PROVENANCE.md written instead). Founder ruling 2026-12-24: first-party, may be committed and used publicly."
+  ]
+}

@@ -351,6 +351,34 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  // === 00B. v80 286 EMBODIED AGENTS: roster + local dual-model dialogue (zero external endpoints) ===
+  // nginx routes only /api/rpg/agents/roster[/telemetry] and /api/rpg/agents/<W15|LWIN|ENVOY|FC021|FLAGSHIP>-* here;
+  // numeric File 218 routes (/api/rpg/agents/:num/talk, /pilot, /telemetry, ...) stay on the legacy :4535 engine.
+  if (p === '/api/rpg/agents/roster' || p === '/api/rpg/agents/roster/telemetry' || /^\/api\/rpg\/agents\/[A-Za-z0-9-]+(\/talk)?$/.test(p)) {
+    try {
+      const agentsV80 = await import('../../src/agents/v80_embodied_agents_brain.mjs');
+      if (req.method === 'GET' && p === '/api/rpg/agents/roster') {
+        return sendJson(req, res, 200, agentsV80.getRosterResponse({ full: url.searchParams.get('full') === '1', cohort: url.searchParams.get('cohort'), world: url.searchParams.get('world') }));
+      }
+      if (req.method === 'GET' && p === '/api/rpg/agents/roster/telemetry') {
+        return sendJson(req, res, 200, agentsV80.getDialogueTelemetry());
+      }
+      const m = p.match(/^\/api\/rpg\/agents\/([A-Za-z0-9-]+)(\/talk)?$/);
+      if (req.method === 'POST' && m && m[2]) {
+        const body = await readJsonBody(req, 8192);
+        const out = await agentsV80.talkToEmbodiedAgent(m[1], { message: body.message || body.text || body.prompt || '', playerId: body.playerId || null, mode: body.mode || url.searchParams.get('mode') });
+        return sendJson(req, res, out.status, out.body);
+      }
+      if (req.method === 'GET' && m && !m[2]) {
+        const agent = agentsV80.resolveAgent(m[1]);
+        if (agent) return sendJson(req, res, 200, { ok: true, agent, credit: 'A PROVADIA Production.' });
+        return sendJson(req, res, 404, { ok: false, error: 'AGENT_NOT_FOUND', agentId: m[1] });
+      }
+    } catch (err) {
+      return sendJson(req, res, 500, { ok: false, error: 'AGENTS_V80_ROUTE_FAILED', detail: String(err?.message || err).slice(0, 200) });
+    }
+  }
+
   // === 0A. v77.0.0 LIVING MATRIX UNIFIED DUAL-MODEL (:4681 + :4682) + 238-AGENT ROUTER ===
   if (p.startsWith('/api/models/')) {
     const handled = await livingMatrixHub.handleHttpModelsRoute(req, res, url, p);

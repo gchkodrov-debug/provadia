@@ -37,7 +37,7 @@ Rainy Wabash Avenue under the Chicago L (2026 night) bridges through a glowing h
 - **Primary World & Island:** W02 / IA-04
 - **Clue Cipher:** EP006-W02-IA-04 // Resonance harmonic unlocked by citizen chronicle sync.
 
-## EPISODE 006 — THE SWALLOW'S BROKEN WING #### ---1. Header EPISODE 006 — THE SWALLOW'S BROKEN WING | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Human (Nora) × Disney/Ice Age-Craft Bioluminescent Wetland Creature Animation & Cold-Salt Micro-Metallurgy | Primary World & Island: W02 Outer Tidal Foundry / IA-04 Swallow's Reed Estuary. #### 2. Logline & Emotional Core In the singing silica-reed marshes of IA-04 Swallow's Reed Estuary,...
+## EPISODE 006 — THE SWALLOW'S BROKEN WING #### ---1. Header EPISODE 006 — THE SWALLOW'S BROKEN WING | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Human (Nora) × Fabled Glacial-Craft Bioluminescent Wetland Creature Animation & Cold-Salt Micro-Metallurgy | Primary World & Island: W02 Outer Tidal Foundry / IA-04 Swallow's Reed Estuary. #### 2. Logline & Emotional Core In the singing silica-reed marshes of IA-04 Swallow's Reed Estuary,...
 
 ### EP007 — SALT IN THE GEARS
 - **Primary World & Island:** W15 / IA-06
@@ -49,7 +49,7 @@ Rainy Wabash Avenue under the Chicago L (2026 night) bridges through a glowing h
 - **Primary World & Island:** W04 / IA-07
 - **Clue Cipher:** EP008-W04-IA-07 // Resonance harmonic unlocked by citizen chronicle sync.
 
-## EPISODE 008 — VOICES IN THE AGORA #### ---1. Header EPISODE 008 — VOICES IN THE AGORA | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Human (Nora) × Disney/Space Jam-Vibrant Animated Marketplace & Layer-5 Embodied Personal AI Agent Civilization | Primary World & Island: W04 Living Agora / IA-07 Mother-of-Pearl Sounding Cay. #### 2. Logline & Emotional Core Inside the bustling shell-carved amphitheater of W04 Living Agora atop IA-07...
+## EPISODE 008 — VOICES IN THE AGORA #### ---1. Header EPISODE 008 — VOICES IN THE AGORA | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Human (Nora) × Fabled Toon-Vibrant Animated Marketplace & Layer-5 Embodied Personal AI Agent Civilization | Primary World & Island: W04 Living Agora / IA-07 Mother-of-Pearl Sounding Cay. #### 2. Logline & Emotional Core Inside the bustling shell-carved amphitheater of W04 Living Agora atop IA-07...
 
 ### EP009 — THE OVERNIGHT SHIFT
 - **Primary World & Island:** W04 / IA-05
@@ -61,7 +61,7 @@ Rainy Wabash Avenue under the Chicago L (2026 night) bridges through a glowing h
 - **Primary World & Island:** W04 / IA-21
 - **Clue Cipher:** EP010-W04-IA-21 // Resonance harmonic unlocked by citizen chronicle sync.
 
-## EPISODE 010 — EMERALD CRYSTAL CITY #### ---1. Header EPISODE 010 — EMERALD CRYSTAL CITY | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Human (Nora) × Avatar-Scale Floating Prismatic Sky-Islands & Disney/Ice Age-Craft Crystalline Creature Animation | Primary World & Island: W04 High Sky-Pier / IA-21 Emerald Crystal City (Emerald Dominion). #### 2. Logline & Emotional Core Towed by translucent Prism-Manta Sky-Gliders onto the...
+## EPISODE 010 — EMERALD CRYSTAL CITY #### ---1. Header EPISODE 010 — EMERALD CRYSTAL CITY | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Human (Nora) × Avatar-Scale Floating Prismatic Sky-Islands & Fabled Glacial-Craft Crystalline Creature Animation | Primary World & Island: W04 High Sky-Pier / IA-21 Emerald Crystal City (Emerald Dominion). #### 2. Logline & Emotional Core Towed by translucent Prism-Manta Sky-Gliders onto the...
 
 ### EP011 — THE CHAMBER OF POSSIBILITIES
 - **Primary World & Island:** W05 / IA-21
@@ -97,7 +97,7 @@ Rainy Wabash Avenue under the Chicago L (2026 night) bridges through a glowing h
 - **Primary World & Island:** W06 / IA-22
 - **Clue Cipher:** EP016-W06-IA-22 // Resonance harmonic unlocked by citizen chronicle sync.
 
-## EPISODE 016 — CORAL KINGDOM OF THE PEARL ABYSS #### ---1. Header EPISODE 016 — CORAL KINGDOM OF THE PEARL ABYSS | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Human (Nora) × Disney/Avatar-Craft Bioluminescent Underwater Pearl Civilization & Nacreous Cyborg Lore | Primary World & Island: W06 Sub-Aquatic Terminus / IA-22 Coral Kingdom (Underwater Pearl Civilization). #### 2. Logline & Emotional Core Three hundred fathoms deep inside...
+## EPISODE 016 — CORAL KINGDOM OF THE PEARL ABYSS #### ---1. Header EPISODE 016 — CORAL KINGDOM OF THE PEARL ABYSS | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Human (Nora) × Fabled Luminous-Craft Bioluminescent Underwater Pearl Civilization & Nacreous Cyborg Lore | Primary World & Island: W06 Sub-Aquatic Terminus / IA-22 Coral Kingdom (Underwater Pearl Civilization). #### 2. Logline & Emotional Core Three hundred fathoms deep inside...
 
 ### EP017 — PEARLS OF FOURTEEN TIDES
 - **Primary World & Island:** W07 / IA-22
@@ -121,7 +121,7 @@ Rainy Wabash Avenue under the Chicago L (2026 night) bridges through a glowing h
 - **Primary World & Island:** W07 / IA-23
 - **Clue Cipher:** EP020-W07-IA-23 // Resonance harmonic unlocked by citizen chronicle sync.
 
-## EPISODE 020 — FROSTHEIM: AURORA OF FROZEN SALT #### ---1. Header EPISODE 020 — FROSTHEIM: AURORA OF FROZEN SALT | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Human (Nora) × Ice Age / Disney-Craft Polar Creature Animation & Touchable Aurora-Silk Fantasy | Primary World & Island: W07 Polar Terminus / IA-23 Frostheim (Frozen Aurora Kingdom). #### 2. Logline & Emotional Core On the singing blue-diamond brine glaciers of IA-23...
+## EPISODE 020 — FROSTHEIM: AURORA OF FROZEN SALT #### ---1. Header EPISODE 020 — FROSTHEIM: AURORA OF FROZEN SALT | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Human (Nora) × Fabled Glacial-Craft Polar Creature Animation & Touchable Aurora-Silk Fantasy | Primary World & Island: W07 Polar Terminus / IA-23 Frostheim (Frozen Aurora Kingdom). #### 2. Logline & Emotional Core On the singing blue-diamond brine glaciers of IA-23...
 
 ### EP021 — THE CHOIR BELOW ZERO
 - **Primary World & Island:** W08 / IA-23
@@ -165,19 +165,19 @@ Rainy Wabash Avenue under the Chicago L (2026 night) bridges through a glowing h
 - **Primary World & Island:** W10 / IA-24
 - **Clue Cipher:** EP027-W10-IA-24 // Resonance harmonic unlocked by citizen chronicle sync.
 
-EPISODE 027 — THE VINE-LADDERS OF CLOUDSPIRE ## 1. Header & Production Specification - Episode: EPISODE 027 — THE VINE-LADDERS OF CLOUDSPIRE - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Disney/Ice Age-Craft Lush 3D Animated Sky-Flora, Cloud-Capuchin Gliders & Weta-Grade 4-Element Cyborg Ivo - Primary World & Island: W10 Intelligence Universe / IA-24 Cloudspire (Tiered Sky-Giant Vine City & Waterfalls) ## 2....
+EPISODE 027 — THE VINE-LADDERS OF CLOUDSPIRE ## 1. Header & Production Specification - Episode: EPISODE 027 — THE VINE-LADDERS OF CLOUDSPIRE - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Fabled Glacial-Craft Lush 3D Animated Sky-Flora, Cloud-Capuchin Gliders & Weta-Grade 4-Element Cyborg Ivo - Primary World & Island: W10 Intelligence Universe / IA-24 Cloudspire (Tiered Sky-Giant Vine City & Waterfalls) ## 2....
 
 ### EP028 — LANTERNS OF THE ARABIAN MOON
 - **Primary World & Island:** W10 / IA-25
 - **Clue Cipher:** EP028-W10-IA-25 // Resonance harmonic unlocked by citizen chronicle sync.
 
-EPISODE 028 — LANTERNS OF THE ARABIAN MOON ## 1. Header & Production Specification - Episode: EPISODE 028 — LANTERNS OF THE ARABIAN MOON - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Disney-Craft Luminous Blue-Gold Oasis Animation, Clockwork Brass Djinn-Falcons & 4-Element Cyborg Ivo - Primary World & Island: W10 Intelligence Universe / IA-25 Arabian Moon (Blue-Gold Domes & Oasis Canals) ## 2. Logline &...
+EPISODE 028 — LANTERNS OF THE ARABIAN MOON ## 1. Header & Production Specification - Episode: EPISODE 028 — LANTERNS OF THE ARABIAN MOON - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Fabled-Craft Luminous Blue-Gold Oasis Animation, Clockwork Brass Djinn-Falcons & 4-Element Cyborg Ivo - Primary World & Island: W10 Intelligence Universe / IA-25 Arabian Moon (Blue-Gold Domes & Oasis Canals) ## 2. Logline &...
 
 ### EP029 — THE GOLDEN RIVER OF CONFITURENBURG
 - **Primary World & Island:** W19 / IA-26
 - **Clue Cipher:** EP029-W19-IA-26 // Resonance harmonic unlocked by citizen chronicle sync.
 
-EPISODE 029 — THE GOLDEN RIVER OF CONFITURENBURG ## 1. Header & Production Specification - Episode: EPISODE 029 — THE GOLDEN RIVER OF CONFITURENBURG - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Nutcracker/Disney-Craft Whimsical 3D Confectionery Kingdom, Marzipan Artisans & 4-Element Cyborg Ivo - Primary World & Island: W19 Global Merchant Alliance / IA-26 Sugarhaven / Confiturenburg (Kingdom of Sweets & Golden...
+EPISODE 029 — THE GOLDEN RIVER OF CONFITURENBURG ## 1. Header & Production Specification - Episode: EPISODE 029 — THE GOLDEN RIVER OF CONFITURENBURG - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Nutcracker Fabled-Craft Whimsical 3D Confectionery Kingdom, Marzipan Artisans & 4-Element Cyborg Ivo - Primary World & Island: W19 Global Merchant Alliance / IA-26 Sugarhaven / Confiturenburg (Kingdom of Sweets & Golden...
 
 ### EP030 — THE ARTICULATED BRIDGE OF CROWNFALL
 - **Primary World & Island:** W15 / IA-27
@@ -243,19 +243,19 @@ EPISODE 039 — CARAVANS OF THE MERCHANT ALLIANCE ## 1. Header & Production Spec
 - **Primary World & Island:** W17 / IA-24
 - **Clue Cipher:** EP040-W17-IA-24 // Resonance harmonic unlocked by citizen chronicle sync.
 
-EPISODE 040 — RETURN TO CLOUDSPIRE'S UPPER CANOPY ## 1. Header & Production Specification - Episode: EPISODE 040 — RETURN TO CLOUDSPIRE'S UPPER CANOPY - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + High-Altitude Disney/How-To-Train-Your-Dragon-Craft 3D Sky-Vine Observatory, Silk-Wing Gliders & 4-Element Cyborg Ivo - Primary World & Island: W17 Idea Foundry / IA-24 Cloudspire (Tier Four Stratosphere Blossom...
+EPISODE 040 — RETURN TO CLOUDSPIRE'S UPPER CANOPY ## 1. Header & Production Specification - Episode: EPISODE 040 — RETURN TO CLOUDSPIRE'S UPPER CANOPY - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + High-Altitude Fabled Sky-Dragon-Craft 3D Sky-Vine Observatory, Silk-Wing Gliders & 4-Element Cyborg Ivo - Primary World & Island: W17 Idea Foundry / IA-24 Cloudspire (Tier Four Stratosphere Blossom...
 
 ### EP041 — THE STAR-WEAVER'S MIRAGE CANAL
 - **Primary World & Island:** W11 / IA-25
 - **Clue Cipher:** EP041-W11-IA-25 // Resonance harmonic unlocked by citizen chronicle sync.
 
-EPISODE 041 — THE STAR-WEAVER'S MIRAGE CANAL ## 1. Header & Production Specification - Episode: EPISODE 041 — THE STAR-WEAVER'S MIRAGE CANAL - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Velvet-Nocturne Disney-Craft 3D Desert Mirage Canals, Glass-Scarab Weavers & 4-Element Cyborg Ivo - Primary World & Island: W11 Memory Observatory & W10 / IA-25 Arabian Moon (Outer Dune Mirage Aqueduct) ## 2. Logline & Emotional...
+EPISODE 041 — THE STAR-WEAVER'S MIRAGE CANAL ## 1. Header & Production Specification - Episode: EPISODE 041 — THE STAR-WEAVER'S MIRAGE CANAL - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Velvet-Nocturne Fabled-Craft 3D Desert Mirage Canals, Glass-Scarab Weavers & 4-Element Cyborg Ivo - Primary World & Island: W11 Memory Observatory & W10 / IA-25 Arabian Moon (Outer Dune Mirage Aqueduct) ## 2. Logline & Emotional...
 
 ### EP042 — THE BITTER-SALT BAKER OF SUGARHAVEN
 - **Primary World & Island:** W12 / IA-26
 - **Clue Cipher:** EP042-W12-IA-26 // Resonance harmonic unlocked by citizen chronicle sync.
 
-EPISODE 042 — THE BITTER-SALT BAKER OF SUGARHAVEN ## 1. Header & Production Specification - Episode: EPISODE 042 — THE BITTER-SALT BAKER OF SUGARHAVEN - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Whimsical Copper-Oven Disney-Craft 3D Pastry Quarter, Pretzel-Otter Bakers & 4-Element Cyborg Ivo - Primary World & Island: W12 Craft Guild Commons / IA-26 Sugarhaven / Confiturenburg (Bitter-Salt Oven Quarter) ## 2....
+EPISODE 042 — THE BITTER-SALT BAKER OF SUGARHAVEN ## 1. Header & Production Specification - Episode: EPISODE 042 — THE BITTER-SALT BAKER OF SUGARHAVEN - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Whimsical Copper-Oven Fabled-Craft 3D Pastry Quarter, Pretzel-Otter Bakers & 4-Element Cyborg Ivo - Primary World & Island: W12 Craft Guild Commons / IA-26 Sugarhaven / Confiturenburg (Bitter-Salt Oven Quarter) ## 2....
 
 ### EP043 — OATH OF THE LIMESTONE ROUND
 - **Primary World & Island:** W15 / IA-27
@@ -309,7 +309,7 @@ EPISODE 050 — SIEGE OF THE SOLID-SNAKE SHIELD ## 1. Header & Production Specif
 - **Primary World & Island:** W15 / IA-30
 - **Clue Cipher:** EP051-W15-IA-30 // Resonance harmonic unlocked by citizen chronicle sync.
 
-EPISODE 051 — THE GREAT FLOODGATE SYMPHONY OF KER-YS ## 1. Header & Production Specification - Episode: EPISODE 051 — THE GREAT FLOODGATE SYMPHONY OF KER-YS (SEASON 2 FINALE) - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Grand IMAX Disney/Weta-Craft Archipelago Crossover Animation, Stained-Glass Tidal Organ & 4-Element Cyborg Ivo - Primary World & Island: IA-30 Ocean Citadel / Ker-Ys + All Awakened Islands...
+EPISODE 051 — THE GREAT FLOODGATE SYMPHONY OF KER-YS ## 1. Header & Production Specification - Episode: EPISODE 051 — THE GREAT FLOODGATE SYMPHONY OF KER-YS (SEASON 2 FINALE) - Runtime & Format: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) - Hybrid Reality Style: 100% Photorealistic Live-Action Nora + Grand IMAX Fabled Epic-Craft Archipelago Crossover Animation, Stained-Glass Tidal Organ & 4-Element Cyborg Ivo - Primary World & Island: IA-30 Ocean Citadel / Ker-Ys + All Awakened Islands...
 
 ## Volume III (EP052–EP076): The Deep Rift & Cosmic Nebula
 
@@ -407,7 +407,7 @@ EPISODE 051 — THE GREAT FLOODGATE SYMPHONY OF KER-YS ## 1. Header & Production
 - **Primary World & Island:** W21 / IA-09
 - **Clue Cipher:** EP067-W21-IA-09 // Resonance harmonic unlocked by citizen chronicle sync.
 
-## EPISODE 067 — SYNAPSE STORM ON CHAIN 777111 1. Header: EPISODE 067 — SYNAPSE STORM ON CHAIN 777111 | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: 100% Photorealistic Live-Action Human Nora + Avengers/Doctor Strange-Scale Six-Captain Assembly Over Surging Golden Energy Rivers | Primary World & Island: W21 Blockchain Nervous System (Grand Confluence Core) / IA-09 Volt-Halite Archipelago. 1. Logline & Emotional Core: When the awakening of Aurelia's Sixth...
+## EPISODE 067 — SYNAPSE STORM ON CHAIN 777111 1. Header: EPISODE 067 — SYNAPSE STORM ON CHAIN 777111 | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: 100% Photorealistic Live-Action Human Nora + Ensemble-Epic-Scale Six-Captain Assembly Over Surging Golden Energy Rivers | Primary World & Island: W21 Blockchain Nervous System (Grand Confluence Core) / IA-09 Volt-Halite Archipelago. 1. Logline & Emotional Core: When the awakening of Aurelia's Sixth...
 
 ### EP068 — THE OVERNIGHT SHIFT ACROSS LIGHT-YEARS
 - **Primary World & Island:** W16 / IA-26
@@ -481,7 +481,7 @@ EPISODE 051 — THE GREAT FLOODGATE SYMPHONY OF KER-YS ## 1. Header & Production
 - **Primary World & Island:** W26 / IA-22
 - **Clue Cipher:** EP079-W26-IA-22 // Resonance harmonic unlocked by citizen chronicle sync.
 
-## EPISODE 079 — GOLD OF THE VARNA NECROPOLIS 1. Header: EPISODE 079 — GOLD OF THE VARNA NECROPOLIS | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Nora + 4550 BC Varna Chalcolithic Goldsmith Realism + Pixar/Disney-Craft Bioluminescent Coral Kingdom Animation | Primary World & Island: FVR-30 Varna Lake Coast (4550 BC) & W26 Vault of Eternity / IA-22 Coral Kingdom 1. Logline & Emotional Core: Following the ancient salt-trade river...
+## EPISODE 079 — GOLD OF THE VARNA NECROPOLIS 1. Header: EPISODE 079 — GOLD OF THE VARNA NECROPOLIS | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Nora + 4550 BC Varna Chalcolithic Goldsmith Realism + Fabled-Craft Bioluminescent Coral Kingdom Animation | Primary World & Island: FVR-30 Varna Lake Coast (4550 BC) & W26 Vault of Eternity / IA-22 Coral Kingdom 1. Logline & Emotional Core: Following the ancient salt-trade river...
 
 ### EP080 — THE SILVER SWALLOW OF SOLNITSATA
 - **Primary World & Island:** W26 / IA-22
@@ -499,7 +499,7 @@ EPISODE 051 — THE GREAT FLOODGATE SYMPHONY OF KER-YS ## 1. Header & Production
 - **Primary World & Island:** W27 / IA-23
 - **Clue Cipher:** EP082-W27-IA-23 // Resonance harmonic unlocked by citizen chronicle sync.
 
-## EPISODE 082 — FROSTHEIM AND THE CRYSTALLINE WEIGHT 1. Header: EPISODE 082 — FROSTHEIM AND THE CRYSTALLINE WEIGHT | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Nora + Ice Age / Disney-Craft Animated Glacial Citadel + 4650 BC Winter Solnitsata Kilns + W27 Astral Cryo-Optics | Primary World & Island: W27 Astral Observatory / IA-23 Frostheim & FVR-30 Winter Solnitsata 1. Logline & Emotional Core: Stepping from Wabash Avenue rain...
+## EPISODE 082 — FROSTHEIM AND THE CRYSTALLINE WEIGHT 1. Header: EPISODE 082 — FROSTHEIM AND THE CRYSTALLINE WEIGHT | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Nora + Fabled Glacial-Craft Animated Glacial Citadel + 4650 BC Winter Solnitsata Kilns + W27 Astral Cryo-Optics | Primary World & Island: W27 Astral Observatory / IA-23 Frostheim & FVR-30 Winter Solnitsata 1. Logline & Emotional Core: Stepping from Wabash Avenue rain...
 
 ### EP083 — CLOUDSPIRE AND THE BREATH OF SKY-SANCTUARIES
 - **Primary World & Island:** W27 / IA-24
@@ -517,7 +517,7 @@ EPISODE 051 — THE GREAT FLOODGATE SYMPHONY OF KER-YS ## 1. Header & Production
 - **Primary World & Island:** W15 / IA-26
 - **Clue Cipher:** EP085-W15-IA-26 // Resonance harmonic unlocked by citizen chronicle sync.
 
-## EPISODE 085 — CLOCKWORK SUGAR OF CONFITURENBURG 1. Header: EPISODE 085 — CLOCKWORK SUGAR OF CONFITURENBURG | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Nora + Whimsical Stop-Motion / Disney Nutcracker-Craft Animated Confectionery Clockwork Town + 4550 BC Honey-and-Salt Preserving Hearths | Primary World & Island: W15 Agent Guild Plaza / IA-26 Confiturenburg & FVR-30 Solnitsata Harvest Hearth 1. Logline & Emotional Core: Stepping...
+## EPISODE 085 — CLOCKWORK SUGAR OF CONFITURENBURG 1. Header: EPISODE 085 — CLOCKWORK SUGAR OF CONFITURENBURG | Runtime: 15:00 (900s · 9 Sequences · 90 Google Flow Shots @ 16:9, 24fps) | Hybrid Reality Style: Photorealistic Live-Action Nora + Whimsical Stop-Motion / Fabled Nutcracker-Craft Animated Confectionery Clockwork Town + 4550 BC Honey-and-Salt Preserving Hearths | Primary World & Island: W15 Agent Guild Plaza / IA-26 Confiturenburg & FVR-30 Solnitsata Harvest Hearth 1. Logline & Emotional Core: Stepping...
 
 ### EP086 — THE ROUND TABLE OF SWORN WORKING PARTNERS
 - **Primary World & Island:** W15 / IA-27

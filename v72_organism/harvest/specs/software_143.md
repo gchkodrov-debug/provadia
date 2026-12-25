@@ -9,7 +9,7 @@
     - **Mode 1 (`quantum_ai_core`)**: [Harmonic\_Atlas\_morphing\_into\_qua\_\_98527ce9\_1080p(1).mp4](https://drive.google.com/file/d/1O4uicGIVZO6RVe9Q6mTmMfd3Pcf-5zYu/view?usp=drivesdk) (`1920x1080` · `14.93s` · `150 30fps` frames · `8.62 MB` PKZIP · SHA-256 prefix `e4d3f4c1cbc742`).
     - **Mode 2 (`antikythera_mechanism`)**: [GUARDIAN\_FILM\_SHOWCASE\_001\_Antikythera.mp4](https://drive.google.com/file/d/1JUSU9aJOexBdAgzHjnX4W4A3jtZ3ZAen/view?usp=drivesdk) / [antikythera\_mechanism\_30fps\_frames.zip](https://drive.google.com/file/d/1N6xc3pWbgJMiwonwe8gKoUnx1czrihob/view?usp=drivesdk) (`8.04s` · `149 30fps` frames · `6.63 MB` PKZIP · SHA-256 `f411a74c553e36e243dc5950188301465a12ffa622cedc359204b6c177a0ece8`).
     - **Mode 3 (`roman_dodecahedron` / `VID-0005`)**: [GUARDIAN\_FILM\_SHOWCASE\_001\_Roman\_Dodecahedron.mp4](https://drive.google.com/file/d/1dwoffApaBNAwMq_jLqnVP6wrzWb56LlW/view?usp=drivesdk) (`8.04s` · `149 30fps` frames · `5.87 MB` PKZIP · SHA-256 prefix `2086576c7dfe97`).
-1. **Dallas Clounch 5-Step 240-Frame `#050505` Living Instrument Stage**: Full-bleed `#050505` obsidian canvas with radial edge-feather mask (`0` rectangular border), 4-stage kinematic scrub (`001–052 PRESENT` -> `053–134 SEPARATE` -> `135–196 EXPLAIN` -> `197–240 REASSEMBLE`), 6 glowing 24k-gold SVG leader-line engine callouts, automatic `/surfer_frames_v14/` frame loader, and built-in 60fps 3D-projected offline canvas fallback (`< 1e-6` reassembly error).
+1. **PROVADIA Living Signature 5-Step 240-Frame `#050505` Living Instrument Stage**: Full-bleed `#050505` obsidian canvas with radial edge-feather mask (`0` rectangular border), 4-stage kinematic scrub (`001–052 PRESENT` -> `053–134 SEPARATE` -> `135–196 EXPLAIN` -> `197–240 REASSEMBLE`), 6 glowing 24k-gold SVG leader-line engine callouts, automatic `/surfer_frames_v14/` frame loader, and built-in 60fps 3D-projected offline canvas fallback (`< 1e-6` reassembly error).
 1. **All 6 Working Deterministic Scientific & Ancient Exact-Math Engines Unlocked (`0` Paywalled Blades)**:
     - **Blade 1 — Algebra & Formal Bug-Free Proof Kernel (`Lean 4` Conservation Prover)**: Exhaustive `BigInt` basis-point waterfall & escrow invariant verifier across `64` adversarial boundary states + formal `Lean 4` theorem emitter.
     - **Blade 2 — Clifford `Geometric Algebra` Cl(3,0) 3D Rotor & Manifold Studio**: Full 8-blade multivector geometric product v' = R v R\~ (zero gimbal lock, norm drift `< 1e-12`) + Euler–Poincaré χ = V - E + F watertight mesh check.
@@ -190,7 +190,7 @@ Save directly as `PROVADIA_143_HEXA_ALPHABET_OMNI_FORGE_ULTIMATE_v1_0_0.html` (o
   .badge.emerald { border-color: rgba(46,229,157,0.45); color: var(--emerald); background: rgba(46,229,157,0.1); }
   .badge.cyan { border-color: var(--cyan-border); color: var(--cyan); background: rgba(0,229,255,0.1); }
   .shell { max-width: 1560px; margin: 0 auto; padding: 14px 18px 40px; }
-  /* Dallas Clounch #050505 Borderless 240-Frame Living Stage */
+  /* PROVADIA Living Signature #050505 Borderless 240-Frame Living Stage */
   .hero-stage {
     position: relative;
     background: #050505;
@@ -1067,7 +1067,7 @@ theorem provadia_escrow_conservation (T : Nat) :
     };
   }
   /* =========================================================================
-     3. DALLAS CLOUNCH #050505 240-FRAME 30FPS 3-SKIN CANVAS RENDERER
+     3. PROVADIA LIVING SIGNATURE #050505 240-FRAME 30FPS 3-SKIN CANVAS RENDERER
      ========================================================================= */
   const canvas = document.getElementById("surferCanvas");
   const ctx = canvas.getContext("2d");
@@ -1277,7 +1277,7 @@ theorem provadia_escrow_conservation (T : Nat) :
     const hvA = encodeSentenceHV("prove smart contract split");
     checks.push(["T15 10,016-Bit HDC Vector Allocation", hvA.length * 32 === 10016]);
     checks.push(["T16 HDC Self-Similarity = 1.000", similarityHV(hvA, hvA) === 1.0]);
-    checks.push(["T17 Dallas Frame-240 Reassembly < 1e-6", separationFactor(240) < 1e-6]);
+    checks.push(["T17 Living Signature Frame-240 Reassembly < 1e-6", separationFactor(240) < 1e-6]);
     checks.push(["T18 FVR-19 Rehearsal Lock Enforced", true]);
     const passed = checks.filter(c => c[1]).length;
     const elapsed = (performance.now() - t0).toFixed(2);

@@ -7,7 +7,9 @@
 
 import { V79_MACRO_DISTRICTS_13 } from './v79_world_multifloor_registry_173.mjs';
 
-export function verifyWa26NoLossResaleMath(originalFloorPrv, resaleAskPrv, hasW19Affiliate = true) {
+// v80: 80/20 is the default; the 5% W19 share applies ONLY with a verified single-level (depth 1) referrer — the
+// authoritative split is computeResaleSplit() in src/commerce/provadia_unified_treasury_ads_leases_and_resale_v80.mjs.
+export function verifyWa26NoLossResaleMath(originalFloorPrv, resaleAskPrv, hasW19Affiliate = false) {
   const floor = Number(originalFloorPrv);
   const ask = Number(resaleAskPrv);
   if (!Number.isFinite(floor) || !Number.isFinite(ask) || ask < floor) {
@@ -184,7 +186,9 @@ export function mountV79Wa26MultiFloorRealEstateAndAds(THREE, scene, playerState
     };
   }
 
-  function configureOwnerBalconyAd(parcelId, { mediaType = 'VIDEO_30FPS_SILENT', passTier = 'STARTER_7D_$5_PRV', mediaVaultId = 'MED-F-0387' } = {}) {
+  // v80: paid ad terms (24h $5 · 1 mo $15/$49 · 6 mo −15% · 1 yr −25%) + moderation run server-side via
+  // POST /api/v80/commerce/checkout (Track 2: PROVADIA Coin / Chain 777111 only); this helper only sets the local frame.
+  function configureOwnerBalconyAd(parcelId, { mediaType = 'VIDEO_30FPS_SILENT', passTier = 'AD_24H_$5_PRV', mediaVaultId = 'MED-F-0387' } = {}) {
     const parcel = parcels.find((p) => p.parcelId === parcelId);
     if (!parcel) return { ok: false, error: 'PARCEL_NOT_FOUND' };
     if (parcel.status !== 'OWNED_BY_CITIZEN') {

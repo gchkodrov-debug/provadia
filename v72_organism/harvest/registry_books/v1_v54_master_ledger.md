@@ -5,11 +5,11 @@ PROVADIA Master Encyclopedia — All Master Plans (V1–V54), Complete 1,000+ Vi
 # Executive Header & Archival Metadata
 
 - **Compiled Date:** 2026-12-16 (America/Chicago)
-- **Primary Account & Archive Owner:** onejobkits@gmail.com (legacy secondary account permanently retired)
+- **Primary Account & Archive Owner:** [private-mailbox-redacted] (legacy secondary account permanently retired)
 - **Master Backup Vault Folder:** [PROVADIA — Private PC Backup — 2026-12-14](https://drive.google.com/drive/folders/1watAatPAG11GjEKx4rcdj3WjVgogsLFo)
 - **Raw Markdown Companion in Same Folder:** PROVADIA\_COMPLETE\_1000\_VIDEOS\_MASTER\_PLANS\_V1\_TO\_V54\_AND\_PRODUCTS\_ENCYCLOPEDIA.md (74,267 UTF-8 bytes, SHA-256: 1b4a0188d66842944ab75a86b02f74b52e10a2f2716a51589688b8bd396881bc)
 - **Public Identity & Cinema Credit Law:** Citizen Passport only on public UI; "A PROVADIA Production." only on cinema/video slates; $0.00 recurring house cloud AI burn
-- **Live Production Endpoints:** [provadiacoin.com](https://provadiacoin.com/), [api.provadiacoin.com](https://api.provadiacoin.com), [rpc.provadiacoin.com](https://rpc.provadiacoin.com) (Chain 777111 / 0xbdb97), and [@PROVADIAChronicles](https://www.youtube.com/channel/UCRsqM4bEnA7j0dOkF15zXIA)
+- **Live Production Endpoints:** [provadiacoin.com](https://provadiacoin.com/), [api.provadiacoin.com](https://api.provadiacoin.com), [rpc.provadiacoin.com](https://rpc.provadiacoin.com) (Chain 777111 / 0xbdb97), and [@PROVADIAChronicles](https://www.youtube.com/@PROVADIAChronicles)
 
 ## Executive Verification Snapshot
 
@@ -41,7 +41,7 @@ The civilization is anchored by Four Permanent Foundations:
 
 - **Historical Soul:** Rooted in the salt civilization of Solnitsata (\~5,600 BC) and the necropolis goldsmithing of Varna (\~4,600 BC), reflecting primal resource sovereignty and timeless permanence.
 - **Artistic Soul:** Expressed through 24k Varna gold, obsidian glass, sapphire crystal, and TRELLIS.2 mechanical horology.
-- **Technological Foundation:** EVOLUTION engine with Dual Signature security = Dallas Clounch 7-Stage Living Signature (PRESENT -> AWAKEN -> SEPARATE -> REVEAL -> EXPLAIN -> DEMONSTRATE -> REASSEMBLE) + SOLNIK INSIDE MCR-0150 zero-burn client inference, BYOK execution, and PROVADIA OS FVR-29/PCN-0127.
+- **Technological Foundation:** EVOLUTION engine with Dual Signature security = PROVADIA Living Signature 7-Stage Living Signature (PRESENT -> AWAKEN -> SEPARATE -> REVEAL -> EXPLAIN -> DEMONSTRATE -> REASSEMBLE) + SOLNIK INSIDE MCR-0150 zero-burn client inference, BYOK execution, and PROVADIA OS FVR-29/PCN-0127.
 - **Economic Purpose:** Governed by One Design — Four Lives (PCN-0122), granting 2 Free Lifetime WA13 Homes and 4 Free FC-021 3D Citizen Partners to every sovereign citizen, funded purely by non-extractive, value-aligned commerce ($0.00 recurring house cloud burn).
 
 ### Chronological Master Plans Table (V1 Through V54)
@@ -237,7 +237,7 @@ All binaries built, validated via SHA-256 checksums, and hosted for instant dist
 
 1. **Chain 777111 Initialization:** Connect MetaMask founder wallet to RPC `rpc.provadiacoin.com` and broadcast contract state initialization for all 22 contracts.
 1. **OAuth Developer Keys:** Provide client secrets for Door sign-in integrations (Google, Apple, Microsoft, GitHub, Discord, X/Twitter).
-1. **Outbound Communications Desk:** Set Telegram Bot API Token for automated system notices and configure `onejobkits@onejobkits.com` SMTP/IMAP credentials.
+1. **Outbound Communications Desk:** Set Telegram Bot API Token for automated system notices and configure `[private-mailbox-redacted]` SMTP/IMAP credentials.
 1. **Checkout Gate Activation:** Switch `FOUNDER_LIVE_CHECKOUT_GATE` from `REHEARSAL` to `LIVE`; confirm uniform 10% vs. 20% discount structure for native coin holders; ratify W26 Basis B vs. Basis C 20% secondary resale royalty.
 
 #### Active Antigravity Deployment Queue

@@ -1,0 +1,7 @@
+[Unit]
+Description=PROVADIA v50.1.0 Self-Healing 60s API Watchdog Probe
+After=provadia-api-v12.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/provadia/provadia_self_heal_probe_v50.sh

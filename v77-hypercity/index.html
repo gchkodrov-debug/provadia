@@ -3704,6 +3704,18 @@ setInterval(() => {
       if (multiplayerApi?.updateMultiplayerCoWalkFrame) multiplayerApi.updateMultiplayerCoWalkFrame(dt);
     };
 
+    /* PROVADIA v80 — single additive overhaul hook (all v80 lanes mount through the loader). */
+    window.__v80Apis = window.__v80Apis || {};
+    import('/v77-hypercity/v80_overhaul_loader.mjs')
+      .then(({ mountV80Overhaul }) => mountV80Overhaul({
+        THREE, scene, camera, renderer, playerState: playerStateProxy, playerActor, streetWorldGroup, apis: window.__v79Apis
+      }))
+      .then((v80) => {
+        const prevFrame = window.__v79FrameUpdate;
+        window.__v79FrameUpdate = (dt) => { if (prevFrame) prevFrame(dt); if (v80 && v80.update) v80.update(dt); };
+      })
+      .catch((err) => console.warn('[v80-overhaul-mount]', err));
+
     // Shield 4 — Honor Viral Deep-Link (?dest=...&sku=...&ref=...) After Sign-In!
     try {
       const qs = new URLSearchParams(window.location.search);

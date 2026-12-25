@@ -1,5 +1,5 @@
 // PROVADIA v72.0.0 — Genuine 240-Frame 30fps HTML5 <canvas> Living Product Showroom Engine
-// Dallas Clounch 5-Step Seamless #050505 Radial Alpha-Feather Recipe (ZERO boxed <video> tags!)
+// PROVADIA Living Signature 5-Step Seamless #050505 Radial Alpha-Feather Recipe (ZERO boxed <video> tags!)
 // Preserves STRICT_MODULE_BOUNDARY, exact BigInt Two-Regime pricing, and 0 dead buttons.
 // A PROVADIA Production.
 
@@ -53,7 +53,7 @@ export function initLivingShowroom(config) {
     const dy = (h - dh) / 2;
     ctx.drawImage(img, dx, dy, dw, dh);
 
-    // #050505 seamless radial alpha-feather vignette (Dallas Clounch edge-melt recipe!)
+    // #050505 seamless radial alpha-feather vignette (PROVADIA Living Signature edge-melt recipe!)
     const grad = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.28, w / 2, h / 2, Math.max(w, h) * 0.56);
     grad.addColorStop(0.0, 'rgba(5, 5, 5, 0.0)');
     grad.addColorStop(0.68, 'rgba(5, 5, 5, 0.14)');

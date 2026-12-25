@@ -587,5 +587,8 @@
 <script type="module" src="/v65/provadia_auto_sync_registry_engine.mjs"></script>
 <script type="module" src="/v65/provadia_v65_2_home_and_room_interiors_dropin.mjs"></script>
   <script type="module">import { mountDoctorStrangeBalconyPortals } from '/src/multiverse_mandala_portals.mjs'; mountDoctorStrangeBalconyPortals({ sourceWorld: 'WA13_HOME' });</script>
+<script type="module">/* v80 Section 5 / 4.6 — Remodel / 3D CAD Studio launcher (A PROVADIA Production.) */ import('/v77-hypercity/v80_dual_mode_remodel_studio.mjs').then((m) => m.mountRemodelLauncher({ host: 'MY_HOME_WA13_WA26', parcelId: 'WA13-FREE-HOME-01', style: window.__v80RemodelLauncherStyle || null })).catch((e) => console.warn('[v80-remodel] launcher unavailable:', e && e.message));</script>
+<!-- v80 Phase F: zero-overlap HUD layout (desktop zones, phone "More panels" sheet) -->
+<script type="module" src="/js/provadia_my_home_hud_layout_v80.mjs"></script>
 </body>
 </html>

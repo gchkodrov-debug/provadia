@@ -1,0 +1,1716 @@
+{
+  "title": "PROVADIA v80 \u2014 Section 3 live in-drawer tool console + Section 6.2/4.7 vault skin audit & vault video portals",
+  "generatedAtUtc": "2026-12-25T00:35:15.574Z",
+  "builtBy": "scripts/v80_build_tools_drawer_proof.mjs",
+  "section3_toolsDrawer": {
+    "rootCauseFixed": "dual_brain_hologram_matrix.mjs inspector used to render only a passive <video> holo_preview loop + \"$\" + (priceUsd || 149) badge (manifest packages carry no price, so every row showed $149). Replaced with a live working console.",
+    "newReadOnlyRoute": {
+      "route": "GET /api/all-softwares/schema/<sku> (also ?sku=)",
+      "service": "provadia-all-softwares-hotbus :4575 (nginx /api/all-softwares/ prefix)",
+      "backup": "/opt/provadia/backups/code_history/all_softwares_475_hotbus.mjs.bak_20261224T232753Z",
+      "schemaCoverage": {
+        "total": 496,
+        "schemaOk": 496,
+        "missing": []
+      }
+    },
+    "counts": {
+      "total": 496,
+      "m1": 248,
+      "m2": 248,
+      "m3": {
+        "label": "MODEL #3 R1 BRAIN",
+        "baseModel": "DeepSeek-R1-Distill-Qwen-1.5B (Q4_K_M GGUF)",
+        "localPort": 4683,
+        "trainingStatus": "UNTRAINED BASE MODEL",
+        "plannedLoras": 511,
+        "loraStatus": "Awaiting RunPod \u2014 not started, $0.00 spent"
+      },
+      "pills": [
+        "M1 BRAIN (248)",
+        "M2 BRAIN (248)",
+        "M3 R1 BRAIN",
+        "TOOLS"
+      ]
+    },
+    "drawerDomAudit": {
+      "m1": {
+        "iframes": 0,
+        "videos": 0,
+        "youtubeMentions": 0,
+        "price149": 0,
+        "paywallPrices": 0,
+        "freeBadges": 62,
+        "headline": "M1 (248) | M2 (248) | M3 (R1)"
+      },
+      "m2": {
+        "iframes": 0,
+        "videos": 0,
+        "youtubeMentions": 0,
+        "price149": 0,
+        "paywallPrices": 122,
+        "freeBadges": 62,
+        "headline": "M1 (248) | M2 (248) | M3 (R1)"
+      },
+      "toolsDesktop": {
+        "iframes": 0,
+        "videos": 0,
+        "youtubeMentions": 0,
+        "price149": 0,
+        "paywallPrices": 0,
+        "freeBadges": 4
+      },
+      "toolsMobile": {
+        "iframes": 0,
+        "videos": 0,
+        "youtubeMentions": 0,
+        "price149": 0,
+        "paywallPrices": 4,
+        "freeBadges": 4
+      },
+      "noteOnDollarAmounts": "paywallPrices counts any \"$<digits>\" in drawer HTML; non-zero values come only from official software titles that embed market-scale descriptors (e.g. \"#222 (SUITE-AERO-100M-1B) \u2014 \u2026 ($100M-$1B Airfoil \u2026)\"). price149 = 0 and no price badge is rendered; every row/console shows \"$0.00 FREE\"."
+    },
+    "m3Drawer": {
+      "text": "Status: UNTRAINED BASE MODEL \u2014 runs on the local CPU llama-server (:4683), not exposed publicly.\nSpecialist LoRAs: 511 planned \u2022 Awaiting RunPod \u2014 not started, $0.00 spent.\nWhat it does today: nothing domain-specific; it is a general reasoning base model.",
+      "consoleHidden": true
+    },
+    "consoleFormDesktop": {
+      "title": "ALL 496 TOOLS \u2022 LIVE WORKING CONSOLE | HY-01 \u2014 Hyper-Creator Deterministic Blade #01",
+      "fields": [
+        {
+          "k": "arpuMonthlyUsd",
+          "kind": "number",
+          "optional": false,
+          "value": "79"
+        },
+        {
+          "k": "cacUsd",
+          "kind": "number",
+          "optional": false,
+          "value": "420"
+        },
+        {
+          "k": "grossMarginPct",
+          "kind": "number",
+          "optional": true,
+          "value": "82"
+        },
+        {
+          "k": "monthlyChurnPct",
+          "kind": "number",
+          "optional": true,
+          "value": "2.5"
+        },
+        {
+          "k": "expansionRatePct",
+          "kind": "number",
+          "optional": true,
+          "value": "0.6"
+        },
+        {
+          "k": "monthlyDiscountPct",
+          "kind": "number",
+          "optional": true,
+          "value": "0.8"
+        },
+        {
+          "k": "onboardingCostUsd",
+          "kind": "number",
+          "optional": true,
+          "value": "35"
+        }
+      ]
+    },
+    "liveRunsDesktop": [
+      {
+        "sku": "HY-01",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 15,
+        "serverExecutionMs": 0.213,
+        "solverMs": 0.1625,
+        "receiptSha256": "560682629246aca4a579798b1b462e01a18eb0900373ddd07bea1e4c3f147cd6",
+        "input": {
+          "arpuMonthlyUsd": 79,
+          "cacUsd": 420
+        },
+        "rows": 17,
+        "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+        "status": "\u2713 COMPUTED \u2022 server execution 0.213 ms (solver 0.1625 ms) \u2022 round-trip 15 ms \u2022 receipt 560682629246\u2026"
+      },
+      {
+        "sku": "HY-01",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 6,
+        "serverExecutionMs": 0.102,
+        "solverMs": 0.0621,
+        "receiptSha256": "aa377696a3206ef32a2269532cc03a034b04a781b1fa1efbfeeaaff88cdcc205",
+        "input": {
+          "arpuMonthlyUsd": 79,
+          "cacUsd": 420
+        },
+        "rows": 17,
+        "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+        "status": "\u2713 COMPUTED \u2022 server execution 0.102 ms (solver 0.0621 ms) \u2022 round-trip 6 ms \u2022 receipt aa377696a320\u2026"
+      },
+      {
+        "sku": "HY-01",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 12,
+        "serverExecutionMs": 0.107,
+        "solverMs": 0.059,
+        "receiptSha256": "3bd308d954ce8394d8f530cac2c03f27a64849fdcc56c23603632a0602769846",
+        "input": {
+          "arpuMonthlyUsd": 79,
+          "cacUsd": 420
+        },
+        "rows": 17,
+        "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+        "status": "\u2713 COMPUTED \u2022 server execution 0.107 ms (solver 0.059 ms) \u2022 round-trip 12 ms \u2022 receipt 3bd308d954ce\u2026"
+      }
+    ],
+    "liveRunsMobile": [
+      {
+        "sku": "SW-222",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 58,
+        "serverExecutionMs": 0.406,
+        "solverMs": 0.3379,
+        "receiptSha256": "8b5819a2e20d9ebe548471ce30fd894825d17649be2076b34a7185e944109c9e",
+        "input": {
+          "orbit1Km": 300,
+          "orbit2Km": 600
+        },
+        "rows": 18,
+        "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+        "status": "\u2713 COMPUTED \u2022 server execution 0.406 ms (solver 0.3379 ms) \u2022 round-trip 58 ms \u2022 receipt 8b5819a2e20d\u2026"
+      },
+      {
+        "sku": "SW-222",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 17,
+        "serverExecutionMs": 0.168,
+        "solverMs": 0.1066,
+        "receiptSha256": "c2c096d10337b32ca693345d06a58b3f763498926e4ded82444e757e20ad62a5",
+        "input": {
+          "orbit1Km": 300,
+          "orbit2Km": 600
+        },
+        "rows": 18,
+        "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+        "status": "\u2713 COMPUTED \u2022 server execution 0.168 ms (solver 0.1066 ms) \u2022 round-trip 17 ms \u2022 receipt c2c096d10337\u2026"
+      },
+      {
+        "sku": "SW-222",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 5,
+        "serverExecutionMs": 0.155,
+        "solverMs": 0.1048,
+        "receiptSha256": "9ba93c08449a2f9a4114a6a9016f07171d9b2061ffa838102bfe7cb8ea065fa0",
+        "input": {
+          "orbit1Km": 300,
+          "orbit2Km": 600
+        },
+        "rows": 18,
+        "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+        "status": "\u2713 COMPUTED \u2022 server execution 0.155 ms (solver 0.1048 ms) \u2022 round-trip 5 ms \u2022 receipt 9ba93c08449a\u2026"
+      }
+    ],
+    "resultRowsDesktop": [
+      "domainAlgorithm COHORT_LTV_CAC_DCF_PAYBACK",
+      "measuredLatencyMs 0.059",
+      "effectiveCacUsd 455",
+      "monthlyGrossMarginUsd 64.78",
+      "undiscountedLtvUsd 3,409.47",
+      "discounted24MoMarginUsd 1,156.15",
+      "discounted120MoLtvUsd 2,295.9 USD",
+      "closedFormDcfLtvUsd 2,405.09",
+      "ltvToCacRatio 5.046",
+      "ltvHeadroomOver3xCacUsd 930.9",
+      "simplePaybackMonths 7.02",
+      "discountedPaybackMonths 7.75 months"
+    ],
+    "resultRowsMobile": [
+      "domainAlgorithm HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+      "measuredLatencyMs 0.1048",
+      "circularVelocity1Ms 7,725.76",
+      "circularVelocity2Ms 7,557.87",
+      "transferSemiMajorAxisKm 6,828.137",
+      "transferEccentricity 0.021968",
+      "burn1DeltaVMs 84.4",
+      "burn2DeltaVMs 83.48",
+      "totalDeltaVMs 167.87 m/s",
+      "transferTimeMin 46.79 min",
+      "orbitalPeriod1Min 90.52",
+      "orbitalPeriod2Min 96.687"
+    ],
+    "publicApiLatency": {
+      "generatedAtUtc": "2026-12-24T23:43:06.073Z",
+      "api": "https://api.provadiacoin.com",
+      "note": "measured from the VPS itself through nginx (public TLS hostname); browser round-trips from other networks add their own RTT",
+      "rows": [
+        {
+          "sku": "HY-01",
+          "schemaHttp": 200,
+          "schemaMs": 86,
+          "schemaAcao": "*",
+          "requiredInputs": [
+            "arpuMonthlyUsd",
+            "cacUsd"
+          ],
+          "runs": [
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 11,
+              "serverExecutionMs": 0.114,
+              "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+              "receipt": "eb53304fc9484f7e"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 5.2,
+              "serverExecutionMs": 0.096,
+              "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+              "receipt": "a78c5287edf8699e"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 4.6,
+              "serverExecutionMs": 0.114,
+              "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+              "receipt": "c851cc96339ef363"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 4.3,
+              "serverExecutionMs": 0.121,
+              "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+              "receipt": "0639f790006b7e2f"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 5.4,
+              "serverExecutionMs": 0.092,
+              "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+              "receipt": "9d803713cbed12a6"
+            }
+          ],
+          "allOk": true,
+          "medianRoundTripMs": 5.2,
+          "medianServerExecutionMs": 0.114,
+          "serverUnder50ms": true
+        },
+        {
+          "sku": "SW-222",
+          "schemaHttp": 200,
+          "schemaMs": 7.7,
+          "schemaAcao": "*",
+          "requiredInputs": [
+            "orbit1Km",
+            "orbit2Km"
+          ],
+          "runs": [
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 4.7,
+              "serverExecutionMs": 0.924,
+              "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+              "receipt": "b40233a2798e6584"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 8.6,
+              "serverExecutionMs": 0.112,
+              "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+              "receipt": "a3a12f2798fd1240"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 3.4,
+              "serverExecutionMs": 0.093,
+              "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+              "receipt": "d5ccbe5fc01b9628"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 3.8,
+              "serverExecutionMs": 0.169,
+              "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+              "receipt": "26beec75cae02e05"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 5.9,
+              "serverExecutionMs": 0.088,
+              "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+              "receipt": "085869e61ef82e22"
+            }
+          ],
+          "allOk": true,
+          "medianRoundTripMs": 4.7,
+          "medianServerExecutionMs": 0.112,
+          "serverUnder50ms": true
+        },
+        {
+          "sku": "SW-228",
+          "schemaHttp": 200,
+          "schemaMs": 1.9,
+          "schemaAcao": "*",
+          "requiredInputs": [
+            "spanM",
+            "loadKnM"
+          ],
+          "runs": [
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 3,
+              "serverExecutionMs": 1.015,
+              "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+              "receipt": "8211e069e1749da8"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2.8,
+              "serverExecutionMs": 0.164,
+              "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+              "receipt": "e1ee076f1970cff3"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2,
+              "serverExecutionMs": 0.14,
+              "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+              "receipt": "56aa351d24bc664a"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 1.9,
+              "serverExecutionMs": 0.229,
+              "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+              "receipt": "c2b774c58dfc537b"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2.1,
+              "serverExecutionMs": 0.141,
+              "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+              "receipt": "4648b314d6d4004a"
+            }
+          ],
+          "allOk": true,
+          "medianRoundTripMs": 2.1,
+          "medianServerExecutionMs": 0.164,
+          "serverUnder50ms": true
+        },
+        {
+          "sku": "AP-01",
+          "schemaHttp": 200,
+          "schemaMs": 3.9,
+          "schemaAcao": "*",
+          "requiredInputs": [
+            "measuredLufs",
+            "durationSec"
+          ],
+          "runs": [
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 3.2,
+              "serverExecutionMs": 0.816,
+              "domainAlgorithm": "ITU_BS1770_LOUDNESS_TRIM_AND_MEZZANINE",
+              "receipt": "5deccfbc42dfcbde"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2,
+              "serverExecutionMs": 0.101,
+              "domainAlgorithm": "ITU_BS1770_LOUDNESS_TRIM_AND_MEZZANINE",
+              "receipt": "4ab8069376ddaac6"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2.1,
+              "serverExecutionMs": 0.097,
+              "domainAlgorithm": "ITU_BS1770_LOUDNESS_TRIM_AND_MEZZANINE",
+              "receipt": "3e5cf4102922fda9"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 1.8,
+              "serverExecutionMs": 0.231,
+              "domainAlgorithm": "ITU_BS1770_LOUDNESS_TRIM_AND_MEZZANINE",
+              "receipt": "141d4e575a8a3aff"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2,
+              "serverExecutionMs": 0.094,
+              "domainAlgorithm": "ITU_BS1770_LOUDNESS_TRIM_AND_MEZZANINE",
+              "receipt": "03432398137665cd"
+            }
+          ],
+          "allOk": true,
+          "medianRoundTripMs": 2,
+          "medianServerExecutionMs": 0.101,
+          "serverUnder50ms": true
+        },
+        {
+          "sku": "#97",
+          "schemaHttp": 200,
+          "schemaMs": 2,
+          "schemaAcao": "*",
+          "requiredInputs": [
+            "chapterCount",
+            "pbkdf2Iter"
+          ],
+          "runs": [
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 5.1,
+              "serverExecutionMs": 3.249,
+              "domainAlgorithm": "CHRONICLE_97_PBKDF2_SHA256_STRETCHING_READER",
+              "receipt": "0abea76b0ee6865d"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 6.1,
+              "serverExecutionMs": 1.576,
+              "domainAlgorithm": "CHRONICLE_97_PBKDF2_SHA256_STRETCHING_READER",
+              "receipt": "d5d43d4c07626fc7"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 4.3,
+              "serverExecutionMs": 1.861,
+              "domainAlgorithm": "CHRONICLE_97_PBKDF2_SHA256_STRETCHING_READER",
+              "receipt": "04598b492ffaf6f8"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 4,
+              "serverExecutionMs": 1.972,
+              "domainAlgorithm": "CHRONICLE_97_PBKDF2_SHA256_STRETCHING_READER",
+              "receipt": "0b121929479681ff"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 3.4,
+              "serverExecutionMs": 1.832,
+              "domainAlgorithm": "CHRONICLE_97_PBKDF2_SHA256_STRETCHING_READER",
+              "receipt": "1730f1222b5207a9"
+            }
+          ],
+          "allOk": true,
+          "medianRoundTripMs": 4.3,
+          "medianServerExecutionMs": 1.861,
+          "serverUnder50ms": true
+        },
+        {
+          "sku": "HA-E01",
+          "schemaHttp": 200,
+          "schemaMs": 2.5,
+          "schemaAcao": "*",
+          "requiredInputs": [
+            "heightM",
+            "widthM"
+          ],
+          "runs": [
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2.8,
+              "serverExecutionMs": 0.875,
+              "domainAlgorithm": "HARMONIC_ATLAS_PLATE_MODES_COINCIDENCE_STC",
+              "receipt": "805c84bed1208652"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 1.7,
+              "serverExecutionMs": 0.106,
+              "domainAlgorithm": "HARMONIC_ATLAS_PLATE_MODES_COINCIDENCE_STC",
+              "receipt": "ad3c8ef77a6330e1"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 1.4,
+              "serverExecutionMs": 0.114,
+              "domainAlgorithm": "HARMONIC_ATLAS_PLATE_MODES_COINCIDENCE_STC",
+              "receipt": "3bf3ff19bd0a0ce0"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2.5,
+              "serverExecutionMs": 0.289,
+              "domainAlgorithm": "HARMONIC_ATLAS_PLATE_MODES_COINCIDENCE_STC",
+              "receipt": "ada144832d12b190"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2.8,
+              "serverExecutionMs": 0.152,
+              "domainAlgorithm": "HARMONIC_ATLAS_PLATE_MODES_COINCIDENCE_STC",
+              "receipt": "da1406e57d5f84f9"
+            }
+          ],
+          "allOk": true,
+          "medianRoundTripMs": 2.5,
+          "medianServerExecutionMs": 0.152,
+          "serverUnder50ms": true
+        },
+        {
+          "sku": "SW-334",
+          "schemaHttp": 200,
+          "schemaMs": 1.7,
+          "schemaAcao": "*",
+          "requiredInputs": [
+            "targetX",
+            "targetZ"
+          ],
+          "runs": [
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 4.5,
+              "serverExecutionMs": 1.686,
+              "domainAlgorithm": "DLS_7DOF_IK_YOSHIKAWA_MANIPULABILITY_GRAVITY_TORQUE_334",
+              "receipt": "33b347f9e7347af1"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2.2,
+              "serverExecutionMs": 0.352,
+              "domainAlgorithm": "DLS_7DOF_IK_YOSHIKAWA_MANIPULABILITY_GRAVITY_TORQUE_334",
+              "receipt": "3e4d4d943dd03590"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 2.3,
+              "serverExecutionMs": 0.292,
+              "domainAlgorithm": "DLS_7DOF_IK_YOSHIKAWA_MANIPULABILITY_GRAVITY_TORQUE_334",
+              "receipt": "2ce3c65bb7e9c9a8"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 1.9,
+              "serverExecutionMs": 0.271,
+              "domainAlgorithm": "DLS_7DOF_IK_YOSHIKAWA_MANIPULABILITY_GRAVITY_TORQUE_334",
+              "receipt": "4b6074ba449b4428"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 4.5,
+              "serverExecutionMs": 1.017,
+              "domainAlgorithm": "DLS_7DOF_IK_YOSHIKAWA_MANIPULABILITY_GRAVITY_TORQUE_334",
+              "receipt": "c27320a86cdaca14"
+            }
+          ],
+          "allOk": true,
+          "medianRoundTripMs": 2.3,
+          "medianServerExecutionMs": 0.352,
+          "serverUnder50ms": true
+        },
+        {
+          "sku": "SW-335",
+          "schemaHttp": 200,
+          "schemaMs": 2.2,
+          "schemaAcao": "*",
+          "requiredInputs": [
+            "rowLimit",
+            "targetMs"
+          ],
+          "runs": [
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 47.4,
+              "serverExecutionMs": 44.615,
+              "domainAlgorithm": "SEEDED_INT32_COLUMNAR_SCAN_BIGINT_GL_INVARIANT_335",
+              "receipt": "7045f5c8ebfada51"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 28.1,
+              "serverExecutionMs": 25.419,
+              "domainAlgorithm": "SEEDED_INT32_COLUMNAR_SCAN_BIGINT_GL_INVARIANT_335",
+              "receipt": "69a9f837b94b0b8c"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 29.3,
+              "serverExecutionMs": 26.713,
+              "domainAlgorithm": "SEEDED_INT32_COLUMNAR_SCAN_BIGINT_GL_INVARIANT_335",
+              "receipt": "5b79f9ca0e86729c"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 31.2,
+              "serverExecutionMs": 28.503,
+              "domainAlgorithm": "SEEDED_INT32_COLUMNAR_SCAN_BIGINT_GL_INVARIANT_335",
+              "receipt": "2c16e0c4f3a673c6"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 33.3,
+              "serverExecutionMs": 30.661,
+              "domainAlgorithm": "SEEDED_INT32_COLUMNAR_SCAN_BIGINT_GL_INVARIANT_335",
+              "receipt": "5e47204dd91ec035"
+            }
+          ],
+          "allOk": true,
+          "medianRoundTripMs": 31.2,
+          "medianServerExecutionMs": 28.503,
+          "serverUnder50ms": true
+        },
+        {
+          "sku": "SW-336",
+          "schemaHttp": 200,
+          "schemaMs": 2.5,
+          "schemaAcao": "*",
+          "requiredInputs": [
+            "lengthM",
+            "beamM"
+          ],
+          "runs": [
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 175.6,
+              "serverExecutionMs": 168.328,
+              "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+              "receipt": "0b33303beba24dc4"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 67.2,
+              "serverExecutionMs": 61.491,
+              "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+              "receipt": "cc4940d0f538d8c4"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 54.2,
+              "serverExecutionMs": 45.301,
+              "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+              "receipt": "fbc2c6c30e6e9dbd"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 61.1,
+              "serverExecutionMs": 54.785,
+              "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+              "receipt": "ea0a4ba430b1f36b"
+            },
+            {
+              "http": 200,
+              "ok": true,
+              "roundTripMs": 51.8,
+              "serverExecutionMs": 46.05,
+              "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+              "receipt": "0f4a0d5576d9d6ed"
+            }
+          ],
+          "allOk": true,
+          "medianRoundTripMs": 61.1,
+          "medianServerExecutionMs": 54.785,
+          "serverUnder50ms": false
+        }
+      ]
+    },
+    "serverExecutionUnder50ms": {
+      "allConsoleRunsUnder50": true,
+      "publicSampleSkusUnder50": [
+        "HY-01",
+        "SW-222",
+        "SW-228",
+        "AP-01",
+        "#97",
+        "HA-E01",
+        "SW-334",
+        "SW-335"
+      ],
+      "publicSampleSkusOver50": [
+        {
+          "sku": "SW-336",
+          "medianServerExecutionMs": 54.785
+        }
+      ]
+    }
+  },
+  "grepProof": {
+    "youtubeEmbedOrIframeInLiveWorldV77Hypercity": 0,
+    "youtubeWordOrFilmIdsInDrawerFiles": 0,
+    "dollar149InDrawerFiles": 0,
+    "repoFilesWithYoutubeEmbeds": [
+      "infinity/js/infinity_15_platforms_registry_v34.mjs",
+      "infinity/js/infinity_app_v34.mjs",
+      "js/provadia_youtube_theater_v50.mjs"
+    ],
+    "repoEmbedNote": "js/provadia_youtube_theater_v50.mjs is the Premiere Cinema theater (kept). infinity/js/* are legacy v34 pages not loaded by /v77-hypercity/. The v79 capstone manifest keeps movie1YoutubeId / trailer60sYoutubeId as data for the cinema; its ALL PILLARS card #2 no longer prints the IDs next to the Living Book tools card."
+  },
+  "section6_vaultSkinAudit": {
+    "script": "scripts/v80_audit_496_vault_skins.mjs",
+    "totalPackages": 496,
+    "uniqueHoloSha256": 496,
+    "uniqueFrame28Sha256": 496,
+    "uniquePrimaryVideoSkus": 496,
+    "missingSkins": [],
+    "quarantinedPool6": [],
+    "notInCatalog": [],
+    "poolsUsed": {
+      "POOL_4_FILE_211_MINED_INSTRUMENTS": 121,
+      "POOL_2_GOLDEN_ARCHIVE_AND_MINT_4K": 93,
+      "POOL_5_MASTER_SHOWCASE_REELS": 13,
+      "POOL_1_GOOGLE_FLOW_VAULT": 218,
+      "POOL_3_CHRONICLES_V2_CANON": 51
+    },
+    "borderRule": "outer 6-px ring mean RGB of f_01.webp, f_28.webp and holo_preview.webm frame 0, each channel <= 8",
+    "borderFailures": 0,
+    "borderGlobalMaxChannel": 4.051,
+    "borderWorst5": [
+      {
+        "sku": "EVO-PRO",
+        "borderMaxChannel": 4.051
+      },
+      {
+        "sku": "SW-334",
+        "borderMaxChannel": 4.03
+      },
+      {
+        "sku": "SW-296",
+        "borderMaxChannel": 4.01
+      },
+      {
+        "sku": "SC-009",
+        "borderMaxChannel": 4.01
+      },
+      {
+        "sku": "F298-08",
+        "borderMaxChannel": 4.01
+      }
+    ],
+    "sw336": {
+      "vid": "VID-0161",
+      "pool": "POOL_1_GOOGLE_FLOW_VAULT",
+      "borderMaxChannel": 4.006,
+      "holoSha256": "eadb6fd14f6c2efed4f83fea8998e89edd4baf461208f23d3ed9f1948a518820"
+    },
+    "pass": true,
+    "fullReport": "proofs/v80/V80_VAULT_SKINS_496_AUDIT_2026-12-24.json",
+    "pool6Method": "Pool 6 (PC01_* / 82c0bada) is absent from the 1,086 catalog (pools 1\u20135 only); each package must resolve to a catalog VID and no sku/title/sourceArchive/provenance may match /PC01_|82c0bada/."
+  },
+  "section6_vaultPortals": {
+    "module": "v77-hypercity/v80_vault_video_portals.mjs",
+    "loaderSlot": "vaultPortals (enabled:true; backup /opt/provadia/backups/code_history/v80_overhaul_loader.mjs.bak_*)",
+    "loaderStatus": {
+      "status": "mounted",
+      "file": "./v80_vault_video_portals.mjs",
+      "owner": "VAULT_6_2",
+      "mountMs": 1767
+    },
+    "publicSkinOrigin": "https://api.provadiacoin.com/vault-skins-495/<sku>/ (Access-Control-Allow-Origin: *; GitHub Pages returns 404 for /vault-skins-495/), crossOrigin=\"anonymous\" on <video> and TextureLoader",
+    "runtimeStatsLobby": {
+      "version": "80.0.0-vault-video-portals",
+      "tier": "TURBO_SWIFTSHADER",
+      "maxDecoding": 1,
+      "activeDistM": 40,
+      "posterDistM": 160,
+      "vaultOrigin": "https://api.provadiacoin.com",
+      "placedInsideSpawnBox": 0,
+      "postersRequested": 9,
+      "postersLoaded": 9,
+      "posterErrors": 0,
+      "videosCreated": 1,
+      "videosReleased": 0,
+      "decodingNow": 1,
+      "peakDecoding": 1,
+      "playErrors": 0,
+      "videoErrors": 0,
+      "orbitalAttached": true,
+      "errors": [],
+      "mountMs": 3
+    },
+    "portalStatesLobby": [
+      {
+        "id": "OCULUS-1",
+        "dir": "SE-12",
+        "active": true,
+        "poster": "ready",
+        "dist": 18.4,
+        "video": {
+          "paused": false,
+          "readyState": 4,
+          "currentTime": 2.53,
+          "videoWidth": 480
+        },
+        "showing": "video"
+      },
+      {
+        "id": "OCULUS-2",
+        "dir": "W3-20",
+        "active": false,
+        "poster": "ready",
+        "dist": 18.4,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-1",
+        "dir": "SE-04",
+        "active": false,
+        "poster": "ready",
+        "dist": 34.3,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-2",
+        "dir": "SW-231",
+        "active": false,
+        "poster": "ready",
+        "dist": 32.8,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-3",
+        "dir": "SW-319",
+        "active": false,
+        "poster": "ready",
+        "dist": 34.3,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-4",
+        "dir": "SW-287",
+        "active": false,
+        "poster": "ready",
+        "dist": 27.5,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-5",
+        "dir": "SW-191",
+        "active": false,
+        "poster": "ready",
+        "dist": 27.5,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "ELEV-1",
+        "dir": "W3-04",
+        "active": false,
+        "poster": "ready",
+        "dist": 40.5,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "ELEV-2",
+        "dir": "SP-08",
+        "active": false,
+        "poster": "ready",
+        "dist": 108.8,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "ELEV-3",
+        "dir": "OJK-INST-536",
+        "active": false,
+        "poster": "none",
+        "dist": 192.3,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "CORAL-1",
+        "dir": "SW-336",
+        "active": false,
+        "poster": "none",
+        "dist": 831.1,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "CORAL-2",
+        "dir": "SW-247",
+        "active": false,
+        "poster": "none",
+        "dist": 851.2,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-1",
+        "dir": "_938",
+        "active": false,
+        "poster": "none",
+        "dist": 26044.5,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-2",
+        "dir": "OJK-08",
+        "active": false,
+        "poster": "none",
+        "dist": 26044.5,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-3",
+        "dir": "SW-151",
+        "active": false,
+        "poster": "none",
+        "dist": 26046.5,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-4",
+        "dir": "OJK-INST-592",
+        "active": false,
+        "poster": "none",
+        "dist": 26046.5,
+        "video": null,
+        "showing": "void-shimmer"
+      }
+    ],
+    "portalStatesOculus": [
+      {
+        "id": "OCULUS-1",
+        "dir": "SE-12",
+        "active": true,
+        "poster": "ready",
+        "dist": 17.8,
+        "video": {
+          "paused": false,
+          "readyState": 4,
+          "currentTime": 1.7,
+          "videoWidth": 480
+        },
+        "showing": "video"
+      },
+      {
+        "id": "OCULUS-2",
+        "dir": "W3-20",
+        "active": false,
+        "poster": "ready",
+        "dist": 17.8,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-1",
+        "dir": "SE-04",
+        "active": false,
+        "poster": "ready",
+        "dist": 32.6,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-2",
+        "dir": "SW-231",
+        "active": false,
+        "poster": "ready",
+        "dist": 31.1,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-3",
+        "dir": "SW-319",
+        "active": false,
+        "poster": "ready",
+        "dist": 32.6,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-4",
+        "dir": "SW-287",
+        "active": false,
+        "poster": "ready",
+        "dist": 26.4,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "LOBBY-5",
+        "dir": "SW-191",
+        "active": false,
+        "poster": "ready",
+        "dist": 26.4,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "ELEV-1",
+        "dir": "W3-04",
+        "active": false,
+        "poster": "ready",
+        "dist": 43.1,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "ELEV-2",
+        "dir": "SP-08",
+        "active": false,
+        "poster": "ready",
+        "dist": 111.3,
+        "video": null,
+        "showing": "poster"
+      },
+      {
+        "id": "ELEV-3",
+        "dir": "OJK-INST-536",
+        "active": false,
+        "poster": "none",
+        "dist": 194.8,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "CORAL-1",
+        "dir": "SW-336",
+        "active": false,
+        "poster": "none",
+        "dist": 831,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "CORAL-2",
+        "dir": "SW-247",
+        "active": false,
+        "poster": "none",
+        "dist": 851.1,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-1",
+        "dir": "_938",
+        "active": false,
+        "poster": "none",
+        "dist": 26046.9,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-2",
+        "dir": "OJK-08",
+        "active": false,
+        "poster": "none",
+        "dist": 26046.9,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-3",
+        "dir": "SW-151",
+        "active": false,
+        "poster": "none",
+        "dist": 26048.9,
+        "video": null,
+        "showing": "void-shimmer"
+      },
+      {
+        "id": "ORBIT-4",
+        "dir": "OJK-INST-592",
+        "active": false,
+        "poster": "none",
+        "dist": 26048.9,
+        "video": null,
+        "showing": "void-shimmer"
+      }
+    ],
+    "placements": [
+      {
+        "id": "OCULUS-1",
+        "group": "atriumOculus",
+        "skinDir": "SE-12",
+        "vid": "VID-0030",
+        "look": "glowing golden armillary sphere",
+        "world": [
+          -6,
+          11,
+          412
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_1_GOOGLE_FLOW_VAULT",
+        "pool6": false,
+        "holoSha256": "4f3cbe4d45b5e9260c0e864d3eca1c8019e733149fc89fd83df9926bc9d67e26"
+      },
+      {
+        "id": "OCULUS-2",
+        "group": "atriumOculus",
+        "skinDir": "W3-20",
+        "vid": "VID-1062",
+        "look": "golden astrolabe rings",
+        "world": [
+          6,
+          11,
+          412
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_2_GOLDEN_ARCHIVE_AND_MINT_4K",
+        "pool6": false,
+        "holoSha256": "6538e8aaf2176b279d48a155976a10ed5ab036e1e9a1a88475b694a63b9cc9f5"
+      },
+      {
+        "id": "LOBBY-1",
+        "group": "lobbyLightWall",
+        "skinDir": "SE-04",
+        "vid": "VID-1057",
+        "look": "golden filigree fan",
+        "world": [
+          -10,
+          6.2,
+          428.75
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_2_GOLDEN_ARCHIVE_AND_MINT_4K",
+        "pool6": false,
+        "holoSha256": "d088799a42728d02129af989f66d0cb46760574f7003e48555b9f36b1a5965e3"
+      },
+      {
+        "id": "LOBBY-2",
+        "group": "lobbyLightWall",
+        "skinDir": "SW-231",
+        "vid": "VID-0187",
+        "look": "winged golden orb",
+        "world": [
+          0,
+          6.2,
+          428.75
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_1_GOOGLE_FLOW_VAULT",
+        "pool6": false,
+        "holoSha256": "65e7f9a9b8837ecc01f7043d48ac759a3b63580ac0d1b041b8a7f5276c92c9a0"
+      },
+      {
+        "id": "LOBBY-3",
+        "group": "lobbyLightWall",
+        "skinDir": "SW-319",
+        "vid": "VID-0111",
+        "look": "golden tree of life",
+        "world": [
+          10,
+          6.2,
+          428.75
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_1_GOOGLE_FLOW_VAULT",
+        "pool6": false,
+        "holoSha256": "363b9266037dbdc5aa493e11181aa4ea1f94ae3af59a91e25733864d6bb8a2d2"
+      },
+      {
+        "id": "LOBBY-4",
+        "group": "lobbyLightWall",
+        "skinDir": "SW-287",
+        "vid": "VID-0234",
+        "look": "golden chandelier reliquary",
+        "world": [
+          -18.75,
+          6.2,
+          416
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_1_GOOGLE_FLOW_VAULT",
+        "pool6": false,
+        "holoSha256": "4e6b274f70bfa9902d74b7d79bd85db4e3d70321690017b545af87043923cc07"
+      },
+      {
+        "id": "LOBBY-5",
+        "group": "lobbyLightWall",
+        "skinDir": "SW-191",
+        "vid": "VID-0120",
+        "look": "ornate golden automaton",
+        "world": [
+          18.75,
+          6.2,
+          416
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_1_GOOGLE_FLOW_VAULT",
+        "pool6": false,
+        "holoSha256": "5338f28237886e847cc85aa59a95ca4dbb7774592460f68247e61049ac9b901f"
+      },
+      {
+        "id": "ELEV-1",
+        "group": "elevatorScenic",
+        "skinDir": "W3-04",
+        "vid": "VID-0815",
+        "look": "floating sky-island castle with waterfalls",
+        "world": [
+          13,
+          42,
+          389.65
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_4_FILE_211_MINED_INSTRUMENTS",
+        "pool6": false,
+        "holoSha256": "43c941fa286f9af96a540516de653507de0e49811cad3567fa7b20c2938fcafa"
+      },
+      {
+        "id": "ELEV-2",
+        "group": "elevatorScenic",
+        "skinDir": "SP-08",
+        "vid": "VID-0814",
+        "look": "golden airship",
+        "world": [
+          13,
+          112,
+          389.65
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_4_FILE_211_MINED_INSTRUMENTS",
+        "pool6": false,
+        "holoSha256": "c3f33f9a0f632681e50191f3ee6e929d7f71546c8d5ae150bc82e5aa48f7928b"
+      },
+      {
+        "id": "ELEV-3",
+        "group": "elevatorScenic",
+        "skinDir": "OJK-INST-536",
+        "vid": "VID-0241",
+        "look": "golden sailing ship",
+        "world": [
+          13,
+          196,
+          389.65
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_1_GOOGLE_FLOW_VAULT",
+        "pool6": false,
+        "holoSha256": "3183f0b0841cc58b2fc759970e060458151cf5d702784c43eefe95a320681895"
+      },
+      {
+        "id": "CORAL-1",
+        "group": "coralPortal",
+        "skinDir": "SW-336",
+        "vid": "VID-0161",
+        "look": "golden geodesic sphere over a teal water chamber",
+        "world": [
+          -830.5,
+          -14.6,
+          420
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_1_GOOGLE_FLOW_VAULT",
+        "pool6": false,
+        "holoSha256": "eadb6fd14f6c2efed4f83fea8998e89edd4baf461208f23d3ed9f1948a518820"
+      },
+      {
+        "id": "CORAL-2",
+        "group": "coralPortal",
+        "skinDir": "SW-247",
+        "vid": "VID-0738",
+        "look": "dark teal shell relic",
+        "world": [
+          -849.5,
+          -44.6,
+          420
+        ],
+        "frame": "scene",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_4_FILE_211_MINED_INSTRUMENTS",
+        "pool6": false,
+        "holoSha256": "cafe647f1a3c151ce14e7c6a7734b08e4782a9583129534647b5685a5a5e1937"
+      },
+      {
+        "id": "ORBIT-1",
+        "group": "orbitalEarthView",
+        "skinDir": "_938",
+        "vid": "VID-0118",
+        "look": "armillary sphere in a starfield",
+        "world": [
+          65.55,
+          26046.5,
+          65.55
+        ],
+        "frame": "PROVADIA_ORBITAL_HABITAT_ARK",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_1_GOOGLE_FLOW_VAULT",
+        "pool6": false,
+        "holoSha256": "36dedece353523455a293744ec54710bab5231920f6f347a83e5680120b00809"
+      },
+      {
+        "id": "ORBIT-2",
+        "group": "orbitalEarthView",
+        "skinDir": "OJK-08",
+        "vid": "VID-1043",
+        "look": "brass telescope among stars",
+        "world": [
+          -65.55,
+          26046.5,
+          65.55
+        ],
+        "frame": "PROVADIA_ORBITAL_HABITAT_ARK",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_2_GOLDEN_ARCHIVE_AND_MINT_4K",
+        "pool6": false,
+        "holoSha256": "c491848ca18547b51acbe53244c5026b0de3bdce0ce90ccf71e2179315dfb090"
+      },
+      {
+        "id": "ORBIT-3",
+        "group": "orbitalEarthView",
+        "skinDir": "SW-151",
+        "vid": "VID-0031",
+        "look": "blue-lit orbital machine bay",
+        "world": [
+          -65.55,
+          26046.5,
+          -65.55
+        ],
+        "frame": "PROVADIA_ORBITAL_HABITAT_ARK",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_1_GOOGLE_FLOW_VAULT",
+        "pool6": false,
+        "holoSha256": "eaa23be68887bf0fa3f0ad985e66ac30f74d4323f967a85ea37c33cb247269fb"
+      },
+      {
+        "id": "ORBIT-4",
+        "group": "orbitalEarthView",
+        "skinDir": "OJK-INST-592",
+        "vid": "VID-0288",
+        "look": "golden astrolabe compass",
+        "world": [
+          65.55,
+          26046.5,
+          -65.55
+        ],
+        "frame": "PROVADIA_ORBITAL_HABITAT_ARK",
+        "insideSpawnBox": false,
+        "inAudit": true,
+        "auditProblems": [],
+        "catalogPool": "POOL_1_GOOGLE_FLOW_VAULT",
+        "pool6": false,
+        "holoSha256": "29fbc565add177d19741f115eedf4ede73b9c29db33700c144ae751d6b9f3ff9"
+      }
+    ],
+    "uniqueClipDirs": 16,
+    "totalPlacements": 16,
+    "extraShots": {
+      "coralSubsea": {
+        "shot": "proofs/v80/screens/v80_vault_portals_coral_subsea_1920x1080.png",
+        "portals": [
+          {
+            "id": "CORAL-1",
+            "dir": "SW-336",
+            "active": true,
+            "poster": "ready",
+            "dist": 8.7,
+            "video": {
+              "paused": false,
+              "readyState": 4,
+              "currentTime": 3.41,
+              "videoWidth": 480
+            },
+            "showing": "video"
+          },
+          {
+            "id": "CORAL-2",
+            "dir": "SW-247",
+            "active": false,
+            "poster": "ready",
+            "dist": 31.5,
+            "video": null,
+            "showing": "poster"
+          }
+        ],
+        "errorsFromMyModules": []
+      },
+      "orbitalEarthView": {
+        "shot": "proofs/v80/screens/v80_vault_portals_orbital_earthview_1920x1080.png",
+        "framing": [
+          {
+            "yaw": -2.356194490192345,
+            "active": true,
+            "dist": 12.3,
+            "poster": "ready"
+          }
+        ],
+        "portals": [
+          {
+            "id": "ORBIT-1",
+            "dir": "_938",
+            "active": true,
+            "poster": "ready",
+            "dist": 12.3,
+            "video": {
+              "paused": false,
+              "readyState": 4,
+              "currentTime": 1.99,
+              "videoWidth": 480
+            },
+            "showing": "video"
+          },
+          {
+            "id": "ORBIT-2",
+            "dir": "OJK-08",
+            "active": false,
+            "poster": "ready",
+            "dist": 139.4,
+            "video": null,
+            "showing": "poster"
+          },
+          {
+            "id": "ORBIT-3",
+            "dir": "SW-151",
+            "active": false,
+            "poster": "none",
+            "dist": 196.8,
+            "video": null,
+            "showing": "void-shimmer"
+          },
+          {
+            "id": "ORBIT-4",
+            "dir": "OJK-INST-592",
+            "active": false,
+            "poster": "ready",
+            "dist": 139.4,
+            "video": null,
+            "showing": "poster"
+          }
+        ],
+        "errorsFromMyModules": []
+      },
+      "receipt": "proofs/v80/v80_vault_portals_extra_shots_headless.json"
+    },
+    "anyPool6": false,
+    "anyAuditProblem": false,
+    "anyInsideSpawnBox": false
+  },
+  "headless": {
+    "desktop": {
+      "consoleErrorsTotal": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/panel/support/status",
+        "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/notifications/feed",
+        "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/notifications/stream"
+      ],
+      "consoleErrorsFromMyModules": [],
+      "pageErrorsFromMyModules": [],
+      "failedRequestsFromMyModules": [],
+      "shots": [
+        "v80_brain_drawer_no_youtube_1920x1080.png",
+        "v80_tools_drawer_live_console_1920x1080.png",
+        "v80_vault_portals_1920x1080.png",
+        "v80_vault_portals_oculus_1920x1080.png"
+      ],
+      "elapsedMs": 61188
+    },
+    "mobile": {
+      "consoleErrorsTotal": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/panel/support/status",
+        "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/notifications/feed",
+        "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/notifications/stream"
+      ],
+      "consoleErrorsFromMyModules": [],
+      "pageErrorsFromMyModules": [],
+      "failedRequestsFromMyModules": [],
+      "shots": [
+        "v80_tools_drawer_390x844.png"
+      ],
+      "elapsedMs": 28566
+    },
+    "note": "The 3 remaining console errors are 404s of /api/panel/support/status and /api/notifications/{feed,stream} from the local test server proxy (those routes live on :4579/:4578, not proxied by this harness); they are pre-existing and unrelated to these modules."
+  },
+  "firewall": {
+    "frozen17": {
+      "frozenFilesInLock": 17,
+      "failures": 0,
+      "zeroDrift": true
+    },
+    "blueprintWall": {
+      "failures": []
+    }
+  },
+  "changedFiles": [
+    {
+      "file": "scripts/v80_vault_portals_extra_shots_headless.mjs",
+      "sha256": "95166a14744d7e3666f7a680513814078c4a717804df34c514ab7258abc5cf81"
+    },
+    {
+      "file": "v77-hypercity/dual_brain_hologram_matrix.mjs",
+      "sha256": "2a572d0ca571f1726352866e7e884c87b6a69505e52d54c6cd914a96325287fd"
+    },
+    {
+      "file": "v77-hypercity/v78_marketplace_and_forge_hud.mjs",
+      "sha256": "9d2c2501e802c5715d0fe0c6ae831d1e52fb4ff6043e66c71ba65fdde9d9104d"
+    },
+    {
+      "file": "v77-hypercity/v79_genesis_to_head_nothing_left_behind_hub.mjs",
+      "sha256": "328027f9bc566a51b2ea4c6f8879abde231ff507969cc00fd2c8d53a02f7efe4"
+    },
+    {
+      "file": "v77-hypercity/v80_vault_video_portals.mjs",
+      "sha256": "4bf2d76308eba9edc03f3572973a21f041341bb67b594559f9f96aa880bf6bd7"
+    },
+    {
+      "file": "v77-hypercity/v80_overhaul_loader.mjs",
+      "sha256": "f76d956ddba57ea5b69879a6c2d8d2460e5bae7942de12da90f5136e33179dad"
+    },
+    {
+      "file": "v72_organism/hotbus/all_softwares_475_hotbus.mjs",
+      "sha256": "d2c99ea448d35bd53c4426b8c72aa169be5f04a4a68b6847423ac8b5af5f5736"
+    },
+    {
+      "file": "tools/index.html",
+      "sha256": "d587b4b0137fc9a0b6bcbc020a60c807403335480d9d1fc17e7fe605c485817c"
+    },
+    {
+      "file": "scripts/v80_audit_496_vault_skins.mjs",
+      "sha256": "8de13a87000e5e64320993e16f243b3a587f55cd3b7617e49e4c0118d95fd4c0"
+    },
+    {
+      "file": "scripts/v80_tools_drawer_and_portals_headless.mjs",
+      "sha256": "349c40a928e7a4ebf9a01de5536b2c83e28fbbefd55b9a70456e48dcc9b4222e"
+    },
+    {
+      "file": "scripts/v80_tools_console_public_latency.mjs",
+      "sha256": "ae08509fb3563838a47593453500dac20755a8a6f778a254430300aacf1aea4c"
+    },
+    {
+      "file": "scripts/v80_build_tools_drawer_proof.mjs",
+      "sha256": "38c55b365da0382de79a818bc3f8a3daed923f4a0a5e38e079dfe62a5373b707"
+    }
+  ],
+  "webrootParity": [
+    {
+      "file": "v77-hypercity/dual_brain_hologram_matrix.mjs",
+      "repoSha256": "2a572d0ca571f1726352866e7e884c87b6a69505e52d54c6cd914a96325287fd",
+      "webrootSha256": "2a572d0ca571f1726352866e7e884c87b6a69505e52d54c6cd914a96325287fd",
+      "equal": true
+    },
+    {
+      "file": "v77-hypercity/v78_marketplace_and_forge_hud.mjs",
+      "repoSha256": "9d2c2501e802c5715d0fe0c6ae831d1e52fb4ff6043e66c71ba65fdde9d9104d",
+      "webrootSha256": "9d2c2501e802c5715d0fe0c6ae831d1e52fb4ff6043e66c71ba65fdde9d9104d",
+      "equal": true
+    },
+    {
+      "file": "v77-hypercity/v79_genesis_to_head_nothing_left_behind_hub.mjs",
+      "repoSha256": "328027f9bc566a51b2ea4c6f8879abde231ff507969cc00fd2c8d53a02f7efe4",
+      "webrootSha256": "328027f9bc566a51b2ea4c6f8879abde231ff507969cc00fd2c8d53a02f7efe4",
+      "equal": true
+    },
+    {
+      "file": "v77-hypercity/v80_vault_video_portals.mjs",
+      "repoSha256": "4bf2d76308eba9edc03f3572973a21f041341bb67b594559f9f96aa880bf6bd7",
+      "webrootSha256": "4bf2d76308eba9edc03f3572973a21f041341bb67b594559f9f96aa880bf6bd7",
+      "equal": true
+    },
+    {
+      "file": "v77-hypercity/v80_overhaul_loader.mjs",
+      "repoSha256": "f76d956ddba57ea5b69879a6c2d8d2460e5bae7942de12da90f5136e33179dad",
+      "webrootSha256": "f76d956ddba57ea5b69879a6c2d8d2460e5bae7942de12da90f5136e33179dad",
+      "equal": true
+    },
+    {
+      "file": "tools/index.html",
+      "repoSha256": "d587b4b0137fc9a0b6bcbc020a60c807403335480d9d1fc17e7fe605c485817c",
+      "webrootSha256": "d587b4b0137fc9a0b6bcbc020a60c807403335480d9d1fc17e7fe605c485817c",
+      "equal": true
+    }
+  ],
+  "notDone": [
+    "world-01-prototype/dual_brain_hologram_matrix.mjs left untouched: it is only referenced by the parked world-01-prototype/index.backburner_v78.html and by the v79 parity verifier (repo==webroot), so editing it would add no value.",
+    "SW-336 full 10-pillar solve: median server execution \u224855 ms on the public API sample (over the 50 ms target); all other sampled tools run in well under 1\u201330 ms.",
+    "SwiftShader tier decodes 1 video at a time by design (others show their f_28 poster); HIGH tier = 4, mobile = 2.",
+    "Not committed/pushed (coordinator commits); provadiacoin.com shows these changes only after the coordinator push."
+  ],
+  "webrootParityNote": "v79_genesis_to_head_nothing_left_behind_hub.mjs: webroot holds this worker's Premiere-Cinema text edit; the repo copy has since gained another lane's concurrent additions, which that lane owns and syncs. All other changed web files are byte-identical repo == webroot."
+}

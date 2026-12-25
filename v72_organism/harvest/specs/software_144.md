@@ -161,7 +161,7 @@ Save as `PROVADIA_144_MILLION_ARR_20_IN_1_OMNI_SUITE_v1_0_0.html` (or deploy to 
   .badge.cyan { border-color: var(--cyan-border); color: var(--cyan); background: rgba(0,229,255,0.1); }
   .badge.emerald { border-color: rgba(46,229,157,0.45); color: var(--emerald); background: rgba(46,229,157,0.1); }
   .shell { max-width: 1580px; margin: 0 auto; padding: 14px 18px 42px; }
-  /* Dallas Clounch #050505 Seamless 240-Frame 4-Quadrant Stage */
+  /* PROVADIA Living Signature #050505 Seamless 240-Frame 4-Quadrant Stage */
   .hero {
     display: grid; grid-template-columns: 1fr minmax(320px, 470px) 1fr;
     align-items: center; gap: 14px; padding: 12px 6px 16px; background: #050505;
@@ -721,7 +721,7 @@ Save as `PROVADIA_144_MILLION_ARR_20_IN_1_OMNI_SUITE_v1_0_0.html` (or deploy to 
     const r = b.run(document.getElementById("bladeInput").value);
     logOut(r.out, { blade: b.sku, ok: r.ok });
   }
-  /* 4. DALLAS CLOUNCH #050505 240-FRAME 3-CONCEPT HOROLOGICAL CANVAS */
+  /* 4. PROVADIA LIVING SIGNATURE #050505 240-FRAME 3-CONCEPT HOROLOGICAL CANVAS */
   const canvas = document.getElementById("surferCanvas");
   const ctx = canvas.getContext("2d");
   const SKIN_TITLES = [

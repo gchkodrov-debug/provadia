@@ -1,0 +1,7 @@
+[Unit]
+Description=PROVADIA Own Computer — Daily Forbidden-Pattern Scanner & Quarantine
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 /opt/provadia-computer/provadia_forbidden_scanner.py

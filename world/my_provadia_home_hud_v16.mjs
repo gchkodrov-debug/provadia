@@ -1,7 +1,7 @@
 /**
  * PROVADIA v16.0 (Files 224 + 225 — MY PROVADIA: The Citizen's Home + 4 TRELLIS.2/Blender #501 Living Instruments)
  * Dark-Luxury Glassmorphism Home HUD, Quick-Dock, Vault/Consent/Theme Drawer,
- * and Dallas Clounch 5-Phase ACTIVATE + SOLNIK INSIDE Instrument Console.
+ * and PROVADIA Living Signature 5-Phase ACTIVATE + SOLNIK INSIDE Instrument Console.
  *
  * Strict Laws Honored:
  *   - A PLACE, not a dashboard: calm, private, single-owner by default.
@@ -10,7 +10,7 @@
  *   - Native 4K scaling (@media (min-width: 2400px)) for Apple/Tesla-grade showcase clarity.
  *   - Unified authenticated playerId from File 194 provadia.authSession.v12 / PROVADIA_SIGNIN_GATE.
  *   - In ?cinema=1 mode: .mh16-hud chrome hides cleanly, while .mh16-activate-drawer stays
- *     controllable via API for Proof C (Instrument Mid-Separation + Dallas EXPLAIN + SOLNIK INSIDE).
+ *     controllable via API for Proof C (Instrument Mid-Separation + Living Signature EXPLAIN + SOLNIK INSIDE).
  */
 
 import { getAuthenticatedPlayerId } from './provadia_agent_hud_v15.mjs';
@@ -108,7 +108,7 @@ export const HOME_THEMES = Object.freeze([
   },
 ]);
 
-const DALLAS_PHASES = [
+const LIVING_SIGNATURE_PHASES = [
   { id: 'PRESENT', label: '1 · PRESENT', min: 0.0, max: 0.20, desc: 'The sculpted 3D instrument awakens on its WA13 pedestal.' },
   { id: 'SEPARATE', label: '2 · SEPARATE', min: 0.20, max: 0.55, desc: 'TRELLIS.2 + Blender articulated sub-parts glide outward in slow motion.' },
   { id: 'EXPLAIN', label: '3 · EXPLAIN', min: 0.55, max: 0.75, desc: 'Each real mechanical component illuminates with its live structural role.' },
@@ -129,7 +129,7 @@ function esc(s) {
 
 function getPhaseForProgress(p) {
   const v = Math.max(0, Math.min(1, Number(p) || 0));
-  return DALLAS_PHASES.find((ph) => v >= ph.min && v < ph.max) || DALLAS_PHASES[DALLAS_PHASES.length - 1];
+  return LIVING_SIGNATURE_PHASES.find((ph) => v >= ph.min && v < ph.max) || LIVING_SIGNATURE_PHASES[LIVING_SIGNATURE_PHASES.length - 1];
 }
 
 function getAuthHeaders() {
@@ -399,7 +399,7 @@ function injectHomeHudStyles() {
       box-shadow: 0 0 0 2px rgba(84, 232, 255, 0.16);
     }
 
-    /* 5-Phase Dallas Bar */
+    /* 5-Phase Living Signature Bar */
     .mh16-phase-bar {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -804,11 +804,11 @@ export function createMyProvadiaHomeHudV16(options = {}) {
       <div class="mh16-body">
         <div class="mh16-card is-cyan">
           <div class="mh16-card-head">
-            <span>DALLAS CLOUNCH 5-PHASE CHOREOGRAPHY</span>
+            <span>PROVADIA LIVING SIGNATURE 5-PHASE CHOREOGRAPHY</span>
             <span class="mh16-pill is-gold">${esc(phase.label)} · ${pct}%</span>
           </div>
           <div class="mh16-phase-bar">
-            ${DALLAS_PHASES.map((ph) => {
+            ${LIVING_SIGNATURE_PHASES.map((ph) => {
               const cls = ph.id === phase.id ? 'is-current' : (state.activateProgress >= ph.max ? 'is-done' : '');
               return `<div class="mh16-phase-step ${cls}">${esc(ph.id)}</div>`;
             }).join('')}

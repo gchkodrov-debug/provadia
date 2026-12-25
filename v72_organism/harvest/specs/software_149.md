@@ -44,8 +44,8 @@ PROVADIA SOFTWARE \#149 (SUITE \#11): SOVEREIGN WEB3 GENESIS-10M 50-IN-1 ON-CHAI
 
 ## PART 1: MANDATORY 10-PART LIVING PRODUCT SHOWROOM & ZERO-OVERLAP AUDIT
 
-1. **Hero 4K Non-Gear Vault Video Canvas**: 3 switchable Founder films (`SKIN-W3G-01` 4K Light-Globe City Transformation, `SKIN-W3G-02` Cyan-Activated Sovereign Living Coin, `SKIN-W3G-03` Three Igniting Blockchain Portals) with Dallas Clounch 240-frame HTML5 <canvas> procedural fallback so offline execution never drops a single frame at 60fps.
-1. **Dallas Clounch Telescoping Hover-Callout Keel**: Precision sapphire-cyan & 24k-gold SVG leader-lines locking onto active Web3 rings on hover.
+1. **Hero 4K Non-Gear Vault Video Canvas**: 3 switchable Founder films (`SKIN-W3G-01` 4K Light-Globe City Transformation, `SKIN-W3G-02` Cyan-Activated Sovereign Living Coin, `SKIN-W3G-03` Three Igniting Blockchain Portals) with PROVADIA Living Signature 240-frame HTML5 <canvas> procedural fallback so offline execution never drops a single frame at 60fps.
+1. **PROVADIA Living Signature Telescoping Hover-Callout Keel**: Precision sapphire-cyan & 24k-gold SVG leader-lines locking onto active Web3 rings on hover.
 1. **360-Degree Alien-Spaceship Bottom Matrix Flip**: Flips smoothly between the Interactive 50-Engine Web3 Workbench and the 50-Row SBOM, Zero-Overlap Proof vs. `W3-01..W3-20`, and Dual-Realm Constitutional Audit Ledger.
 1. **100% Zero-Overlap Certification Against v55.0.0 Suite \#4 (W3-01..W3-20)**:
     - `Suite #4` (`$299`) covers **retail citizen wallet defense & personal crypto basics** (personal 1099-DA FIFO tax, drainer shield, token revoker, basic swap route viewer, whale radar, bubble map, honeypot check, personal cliff viewer, retail DCA, basic LP calc, starter Solidity template, regex reentrancy check, free RPC list, simple invoice, QR signer, NFT IPFS viewer, Snapshot vote signer, personal net-worth tracker, Shamir inheritance, watchwork wallpaper).

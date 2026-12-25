@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { EXTERNAL_LLM_ROADS_DISABLED, EXTERNAL_LLM_ROADS_STATUS, callLocalLlmV80, getLocalLlmGuardStatus, isExternalLlmUrl } from './provadia_local_sovereign_llm_v80.mjs';
 
 const sha256 = (data) => crypto.createHash('sha256').update(data).digest('hex');
 const nowIso = () => new Date().toISOString();
@@ -104,6 +105,7 @@ function readJsonSafe(filePath, fallback) {
 }
 
 async function fetchJsonTimeout(url, options = {}, timeoutMs = 5500) {
+  if (EXTERNAL_LLM_ROADS_DISABLED && isExternalLlmUrl(url)) throw new Error(`EXTERNAL_LLM_ROAD_${EXTERNAL_LLM_ROADS_STATUS}`);
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -137,6 +139,25 @@ function formatUnits18(hex) {
 }
 
 export function getAuthorizedRoadsStatus() {
+  if (EXTERNAL_LLM_ROADS_DISABLED) {
+    // v80 (2026-12-25) Founder decision: external roads OFF; crew notes are served by local models only.
+    const off = (envVar) => ({ configured: false, mode: EXTERNAL_LLM_ROADS_STATUS, status: EXTERNAL_LLM_ROADS_STATUS, envVar });
+    return {
+      freeModelsOnlyEnforced: true,
+      zeroPaidApiCalls: true,
+      externalLlmRoadsDisabled: true,
+      activeExternalRoadsCount: 0,
+      fallbackMode: 'LOCAL_DETERMINISTIC_VERIFIER',
+      localSovereign: getLocalLlmGuardStatus(),
+      roads: {
+        local: { configured: true, mode: 'LOCAL_CLERK_4680', status: 'LIVE_LOCAL', endpoint: 'http://127.0.0.1:4680/v1/chat/completions' },
+        openrouter: off('OPENROUTER_API_KEY'),
+        nvidia: off('NVIDIA_API_KEY'),
+        ollama: off('OLLAMA_API_KEY'),
+        huggingface: off('HF_TOKEN'),
+      },
+    };
+  }
   const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY && process.env.OPENROUTER_API_KEY.trim());
   const hasNvidia = Boolean((process.env.NVIDIA_API_KEY || process.env.NVIDIA_BUILD_API_KEY || '').trim());
   const hasOllamaKey = Boolean((process.env.OLLAMA_API_KEY || '').trim());
@@ -185,6 +206,17 @@ export function getAuthorizedRoadsStatus() {
  * If absent or unreachable, returns `{ usedRoad: 'LOCAL_DETERMINISTIC_VERIFIER', note: null }`.
  */
 async function tryFreeRoadNote(preferredRoad, agentName, verifiedFactLine) {
+  if (EXTERNAL_LLM_ROADS_DISABLED) {
+    const r = await callLocalLlmV80({
+      system: `You are ${agentName} in PROVADIA W15 AI City. Write ONE factual 18-word operational log line summarizing ONLY the verified telemetry provided. Never invent numbers.`,
+      prompt: verifiedFactLine,
+      maxTokens: 90,
+      timeoutMs: 8000,
+      requestedRoad: preferredRoad,
+    });
+    if (r.ok && r.text) return { usedRoad: `${r.roadMode}:${r.model}`, note: r.text.slice(0, 220) };
+    return { usedRoad: 'LOCAL_DETERMINISTIC_VERIFIER', localStatus: r.status, note: null };
+  }
   const status = getAuthorizedRoadsStatus();
   const order = [preferredRoad, 'openrouter', 'nvidia', 'huggingface', 'ollama'];
   const seen = new Set();

@@ -1,0 +1,453 @@
+{
+  "schema": "provadia.proof.local_voice.v80",
+  "title": "PROVADIA v80 — 100% local Voice-In / Voice-Out (whisper.cpp + Kokoro-82M), $0.00",
+  "generatedAt": "2026-12-24T21:42:40.503Z",
+  "generator": "scripts/v80_voice_proof.mjs (live measurements against provadia-voice-4570)",
+  "service": {
+    "unit": "provadia-voice-4570.service",
+    "bind": "127.0.0.1:4570",
+    "publicUrl": "https://api.provadiacoin.com/api/models/voice/health",
+    "nice": 10,
+    "memoryMax": "1536M",
+    "file": "v72_organism/runtime/provadia_voice_hub_4570.mjs",
+    "worker": "v72_organism/runtime/provadia_voice_kokoro_worker_4570.mjs"
+  },
+  "hostContext": {
+    "loadavgBefore": [
+      2.07,
+      4.31,
+      5.32
+    ],
+    "loadavgAfter": [
+      3.95,
+      4.55,
+      5.37
+    ],
+    "note": "Shared 8-vCPU host: llama-server (Model #1, nice 5) and other services were running; the voice hub runs at Nice=10, so these latencies vary with host load (earlier contended runs on this box measured STT whisperMs ~0.75-2.4 s and TTS TTFA ~1.3-2.1 s)."
+  },
+  "roundTripNote": "The self-test sentence has no internal punctuation, so it is synthesized as one chunk (TTFA == total). Streamed TTFA for multi-clause text is in tts.streamedTimeToFirstAudio. Barge-in cancels between chunks; a chunk already generating finishes server-side (up to ~1-3 s CPU) before the next request is served.",
+  "stt": {
+    "engine": "whisper.cpp whisper-server (warm, persistent child on 127.0.0.1:4571)",
+    "whisperCppCommit": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+    "license": "MIT",
+    "model": {
+      "file": "models/whisper_models/ggml-base.en.bin",
+      "bytes": 147964211,
+      "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
+      "source": "https://huggingface.co/ggerganov/whisper.cpp (license: mit)"
+    },
+    "adaptiveAudioCtx": "audio_ctx = clamp(ceil(((sec+2)/30*1500)/64)*64, 384, 1500) for clips < 27 s",
+    "shortUtterance": {
+      "text": "Open the golden vault now.",
+      "wavSha256": "89f3cff6b4b995c2a7c6ba5b106f8ea6872471abed3e2e24939722f9440d1501",
+      "webmSha256": "e1978fb97c81c8772afc0986edc86e1fe786bc105d4e377df8d6e7484daf06f7",
+      "runs": [
+        {
+          "httpRoundTripMs": 367.2,
+          "ffmpegMs": 58.3,
+          "whisperMs": 303.2,
+          "totalMs": 361.6,
+          "realTimeFactor": 0.11,
+          "audioCtx": 384,
+          "text": "Open the golden vault now.",
+          "audioSeconds": 2.75
+        },
+        {
+          "httpRoundTripMs": 382.4,
+          "ffmpegMs": 67.6,
+          "whisperMs": 310.9,
+          "totalMs": 378.5,
+          "realTimeFactor": 0.113,
+          "audioCtx": 384,
+          "text": "Open the golden vault now.",
+          "audioSeconds": 2.75
+        },
+        {
+          "httpRoundTripMs": 357.5,
+          "ffmpegMs": 59.4,
+          "whisperMs": 294.3,
+          "totalMs": 353.8,
+          "realTimeFactor": 0.107,
+          "audioCtx": 384,
+          "text": "Open the golden vault now.",
+          "audioSeconds": 2.75
+        },
+        {
+          "httpRoundTripMs": 376.9,
+          "ffmpegMs": 52.5,
+          "whisperMs": 321.6,
+          "totalMs": 374.1,
+          "realTimeFactor": 0.117,
+          "audioCtx": 384,
+          "text": "Open the golden vault now.",
+          "audioSeconds": 2.75
+        },
+        {
+          "httpRoundTripMs": 424.3,
+          "ffmpegMs": 59.2,
+          "whisperMs": 361.7,
+          "totalMs": 421,
+          "realTimeFactor": 0.132,
+          "audioCtx": 384,
+          "text": "Open the golden vault now.",
+          "audioSeconds": 2.75
+        }
+      ],
+      "medianWhisperMs": 310.9,
+      "medianTotalServerMs": 374.1,
+      "medianHttpRoundTripMs": 376.9
+    }
+  },
+  "tts": {
+    "engine": "Kokoro-82M v1.0 ONNX fp32 on CPU via kokoro-js in an isolated child worker",
+    "license": "Apache-2.0",
+    "model": {
+      "file": "models/voice_kokoro/hf/onnx-community/Kokoro-82M-v1.0-ONNX/onnx/model.onnx",
+      "bytes": 325532232,
+      "sha256": "8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX (license: apache-2.0; base hexgrad/Kokoro-82M apache-2.0)"
+    },
+    "voiceMap": "config/provadia_voice_map_v80.json",
+    "streamedTimeToFirstAudio": {
+      "runs": [
+        {
+          "voiceId": "model1",
+          "ttfaMs": 962.3,
+          "totalMs": 3841.2,
+          "audioSeconds": 8.9,
+          "realTimeFactor": 0.432,
+          "streamBytes": 427244,
+          "streamSha256": "df49ebf1a9ee9d1e34447a86d4dbbd4905f8d1b186fcd9367788e0dff2564720"
+        },
+        {
+          "voiceId": "model2",
+          "ttfaMs": 690.2,
+          "totalMs": 2082.3,
+          "audioSeconds": 7.975,
+          "realTimeFactor": 0.261,
+          "streamBytes": 382844,
+          "streamSha256": "fe5c32c011f4ba2ca55b55f7fd693b6030e20442efeb0ede39daaa0ebeba445f"
+        },
+        {
+          "voiceId": "sera_vane",
+          "ttfaMs": 592.2,
+          "totalMs": 2063.4,
+          "audioSeconds": 7.925,
+          "realTimeFactor": 0.26,
+          "streamBytes": 380444,
+          "streamSha256": "70fc556d2926d4a857b3169374f22f2709e485a1a827a73fcdba477d8adabedf"
+        },
+        {
+          "voiceId": "solnik",
+          "ttfaMs": 469.7,
+          "totalMs": 1906.3,
+          "audioSeconds": 7.8,
+          "realTimeFactor": 0.244,
+          "streamBytes": 374444,
+          "streamSha256": "089209ac7c0626deca5a02b77cbeed2ebb620897eeaed6f4cf6f07ba5b2cc30a"
+        },
+        {
+          "voiceId": "store_clerk",
+          "ttfaMs": 619.3,
+          "totalMs": 2425.7,
+          "audioSeconds": 8.575,
+          "realTimeFactor": 0.283,
+          "streamBytes": 411644,
+          "streamSha256": "3533a0c1a4caf4f3677c3ef19f8e139e59229093b0600088670ee2093a1cc2ee"
+        }
+      ],
+      "medianTtfaMs": 619.3
+    }
+  },
+  "roundTrip": {
+    "sentence": "The golden gate of the sovereign city opens at dawn for every citizen.",
+    "voicesTested": 9,
+    "allOk": true,
+    "summary": {
+      "voices": 9,
+      "meanWer": 0,
+      "meanTtsTtfaMs": 1602.9,
+      "meanSttWhisperMs": 359.1
+    },
+    "results": [
+      {
+        "voiceId": "model1",
+        "kokoroVoice": "am_michael",
+        "wer": 0,
+        "transcript": "The Golden Gate of the Sovereign City opens at dawn for every citizen.",
+        "ttsTtfaMs": 2928.9,
+        "ttsTotalMs": 2929.1,
+        "audioSeconds": 5.625,
+        "sttWhisperMs": 404.1,
+        "sttTotalMs": 487.9,
+        "wavSha256": "b1ee5adb2dac118931fc49f02bed1607eaa35732d1dc4a1cdfc5721c1b59c651",
+        "wavBytes": 270044,
+        "diskSha256Verified": true
+      },
+      {
+        "voiceId": "model2",
+        "kokoroVoice": "af_heart",
+        "wer": 0,
+        "transcript": "The Golden Gate of the Sovereign City opens at dawn for every citizen.",
+        "ttsTtfaMs": 2328.6,
+        "ttsTotalMs": 2328.8,
+        "audioSeconds": 4.975,
+        "sttWhisperMs": 356.8,
+        "sttTotalMs": 435.6,
+        "wavSha256": "948ca633eeef3bb9d066b1a70922bacacb110bd5d6f1fd3229fe464de2e886f3",
+        "wavBytes": 238844,
+        "diskSha256Verified": true
+      },
+      {
+        "voiceId": "model3",
+        "kokoroVoice": "am_fenrir",
+        "wer": 0,
+        "transcript": "The Golden Gate of the Sovereign City opens at dawn for every citizen.",
+        "ttsTtfaMs": 1752,
+        "ttsTotalMs": 1752.4,
+        "audioSeconds": 4.9,
+        "sttWhisperMs": 356.3,
+        "sttTotalMs": 421.7,
+        "wavSha256": "ae00c3688ae7c3a5c44edd931dc65d251e379de2f1f07a272f788197448ad63b",
+        "wavBytes": 235244,
+        "diskSha256Verified": true
+      },
+      {
+        "voiceId": "ivo",
+        "kokoroVoice": "bm_george",
+        "wer": 0,
+        "transcript": "The Golden Gate of the Sovereign City opens at dawn for every citizen.",
+        "ttsTtfaMs": 1399.8,
+        "ttsTotalMs": 1400.4,
+        "audioSeconds": 5.6,
+        "sttWhisperMs": 348.3,
+        "sttTotalMs": 405.5,
+        "wavSha256": "7d584625694f08c37fa9e53ca6c17d7446a22f13cfe36fa1612a2ae8ff166a43",
+        "wavBytes": 268844,
+        "diskSha256Verified": true
+      },
+      {
+        "voiceId": "sera_vane",
+        "kokoroVoice": "bf_emma",
+        "wer": 0,
+        "transcript": "The Golden Gate of the Sovereign City opens at dawn for every citizen.",
+        "ttsTtfaMs": 1159.1,
+        "ttsTotalMs": 1159.4,
+        "audioSeconds": 4.95,
+        "sttWhisperMs": 337.8,
+        "sttTotalMs": 405,
+        "wavSha256": "615f7cb53581e97b4211a3e8873c3d89ee81563f32f7264afe15699a1f03300d",
+        "wavBytes": 237644,
+        "diskSha256Verified": true
+      },
+      {
+        "voiceId": "solnik",
+        "kokoroVoice": "am_puck",
+        "wer": 0,
+        "transcript": "The Golden Gate of the Sovereign City opens at dawn for every citizen.",
+        "ttsTtfaMs": 982.1,
+        "ttsTotalMs": 982.4,
+        "audioSeconds": 4.95,
+        "sttWhisperMs": 365.2,
+        "sttTotalMs": 427.8,
+        "wavSha256": "2046b287874269c73a8c294988ca6ed5560b442ca39e8a5547f71d0cb082e777",
+        "wavBytes": 237644,
+        "diskSha256Verified": true
+      },
+      {
+        "voiceId": "envoy_male",
+        "kokoroVoice": "bm_fable",
+        "wer": 0,
+        "transcript": "The Golden Gate of the Sovereign City opens at dawn for every citizen.",
+        "ttsTtfaMs": 1204.9,
+        "ttsTotalMs": 1205.3,
+        "audioSeconds": 5.175,
+        "sttWhisperMs": 338.5,
+        "sttTotalMs": 422.5,
+        "wavSha256": "429a92c338b07affe49f21aa6a425be9602ef9a7c79f87d310f1f39338dc8ff9",
+        "wavBytes": 248444,
+        "diskSha256Verified": true
+      },
+      {
+        "voiceId": "envoy_female",
+        "kokoroVoice": "af_bella",
+        "wer": 0,
+        "transcript": "The Golden Gate of the Sovereign City opens at dawn for every citizen.",
+        "ttsTtfaMs": 1344.5,
+        "ttsTotalMs": 1344.8,
+        "audioSeconds": 5.375,
+        "sttWhisperMs": 369.8,
+        "sttTotalMs": 440.7,
+        "wavSha256": "dd3b9b226a5bde9a99a7a450ac6b149c7ce18aca71cca1100ee8691036f3dcab",
+        "wavBytes": 258044,
+        "diskSha256Verified": true
+      },
+      {
+        "voiceId": "store_clerk",
+        "kokoroVoice": "af_sarah",
+        "wer": 0,
+        "transcript": "The Golden Gate of the Sovereign City opens at dawn for every citizen.",
+        "ttsTtfaMs": 1326.3,
+        "ttsTotalMs": 1326.5,
+        "audioSeconds": 5,
+        "sttWhisperMs": 354.7,
+        "sttTotalMs": 420.3,
+        "wavSha256": "0fc1259005ea3a0048f45bac693a0265e14282ac7e1a6a4bc8d2db72c8184683",
+        "wavBytes": 240044,
+        "diskSha256Verified": true
+      }
+    ]
+  },
+  "ram": {
+    "before": {
+      "hub": 58,
+      "whisper": 208.6,
+      "kokoro": 607.7,
+      "total": 874.3,
+      "budget": 1536
+    },
+    "after": {
+      "hub": 73.8,
+      "whisper": 212.8,
+      "kokoro": 872.5,
+      "total": 1159.2,
+      "budget": 1536
+    },
+    "cgroupMemoryCurrentMiB": 1073,
+    "budgetMiB": 1536,
+    "note": "RSS of hub + whisper-server + kokoro worker read from /proc/<pid>/status; cgroup figure includes page cache."
+  },
+  "browserBar": {
+    "module": "js/provadia_voice_bar_v80.mjs",
+    "demo": "voice_v80_demo.html",
+    "test": "scripts/v80_voice_bar_headless_test.mjs",
+    "chrome": "linux-157.0.8103.78",
+    "escBargeIn": {
+      "ok": true,
+      "outputPeakBeforeStop": 0.0959,
+      "reason": "esc",
+      "browserTtsFirstAudioMs": 1088.2,
+      "eventDispatchToHandlerMs": 0.9,
+      "handlerSyncStopMs": 0.3,
+      "handlerToExactSilenceMs": 12,
+      "eventToSilenceMs": 12.9,
+      "outputPeakAfterStop": 0,
+      "puppeteerCdpRoundTripMs": 4,
+      "mutedAfter": false
+    },
+    "se10MuteButton": {
+      "ok": true,
+      "outputPeakBeforeStop": 0.1398,
+      "reason": "mute",
+      "browserTtsFirstAudioMs": 7650.1,
+      "eventDispatchToHandlerMs": 0.7,
+      "handlerSyncStopMs": 0.2,
+      "handlerToExactSilenceMs": 10,
+      "eventToSilenceMs": 10.7,
+      "outputPeakAfterStop": 0,
+      "puppeteerCdpRoundTripMs": 39,
+      "mutedAfter": true
+    },
+    "pushToTalkStt": {
+      "text": "Open the golden vault now.",
+      "timing": {
+        "ffmpegMs": 61.2,
+        "whisperMs": 518.1,
+        "totalMs": 579.4,
+        "realTimeFactor": 0.163,
+        "audioCtx": 384
+      },
+      "roundTripMs": 586.1999999880791,
+      "blobType": "audio/webm;codecs=opus",
+      "blobBytes": 15617,
+      "audioSeconds": 3.18
+    },
+    "handsFreeVad": {
+      "ok": true,
+      "text": "Open the golden vault now.",
+      "heldMs": 1939,
+      "audioSeconds": 2.554,
+      "whisperMs": 413.1
+    },
+    "fallbackWhenUnreachable": {
+      "online": false,
+      "fallbackFlag": true,
+      "speakResult": {
+        "fallback": true,
+        "ok": true
+      },
+      "speechSynthesisSpeakCalled": true,
+      "ok": true
+    }
+  },
+  "externalApiCallsAtRuntime": {
+    "count": 0,
+    "enforcement": "kokoro worker replaces global fetch and refuses non-local URLs; transformers.js allowRemoteModels=false; whisper-server bound to 127.0.0.1",
+    "blockedAttemptsSinceBoot": 0
+  },
+  "licenses": [
+    {
+      "component": "whisper.cpp (source build)",
+      "license": "MIT",
+      "verified": "models/whisper_cpp_src/LICENSE"
+    },
+    {
+      "component": "ggml-base.en.bin (OpenAI Whisper weights, ggml conversion)",
+      "license": "MIT",
+      "verified": "HF API cardData.license=mit for ggerganov/whisper.cpp"
+    },
+    {
+      "component": "Kokoro-82M v1.0 weights / ONNX export",
+      "license": "Apache-2.0",
+      "verified": "HF API cardData.license=apache-2.0 for hexgrad/Kokoro-82M and onnx-community/Kokoro-82M-v1.0-ONNX"
+    },
+    {
+      "name": "kokoro-js",
+      "version": "1.2.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@huggingface/transformers",
+      "version": "3.8.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "onnxruntime-node",
+      "version": "1.21.0",
+      "license": "MIT"
+    },
+    {
+      "name": "onnxruntime-common",
+      "version": "1.21.0",
+      "license": "MIT"
+    },
+    {
+      "name": "onnxruntime-web",
+      "version": "1.22.0-dev.20250409-89f8206ba4",
+      "license": "MIT"
+    },
+    {
+      "name": "phonemizer",
+      "version": "1.2.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "sharp",
+      "version": "0.34.5",
+      "license": "Apache-2.0"
+    },
+    {
+      "component": "cmake / ninja (build-time only, pip venv models/voice_venv)",
+      "license": "BSD-3-Clause / Apache-2.0",
+      "verified": "build tooling, not shipped"
+    },
+    {
+      "component": "ffmpeg (system package, invoked as a separate process)",
+      "license": "LGPL-2.1+/GPL (Ubuntu build)",
+      "verified": "pre-installed system binary; used as an external tool, not linked"
+    }
+  ],
+  "licenseCaveat": "The npm package \"phonemizer\" (declared Apache-2.0) embeds a WASM build of eSpeak NG, whose upstream license is GPL-3.0-or-later. It runs server-side only and is not redistributed (gitignored under models/), but the stack is therefore not purely MIT/Apache at the phonemizer layer.",
+  "cost": "$0.00 — no paid API, no RunPod, no cloud audio egress.",
+  "credit": "A PROVADIA Production."
+}

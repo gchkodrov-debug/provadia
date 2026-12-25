@@ -3,7 +3,7 @@
 // Unifies Five Native Device Doors (v79.0.0 Hybrid-PQC/ED25519 OTA), Living Book (MOV_3933.mp4 240f, 101 stories, 7 agents)
 // + 10 OneJobKits PDFs + @PROVADIAChronicles Premiere Theater (GaAYgkmKNOs, hDwvNpN5fU4, Movie #2 29:30 & W06 Watch-Parties)
 // + 80 60s Diamond Commercials + 1,086-Video Custom Software Quote Studio ($149 / $399 / $1,250 / $0 Bespoke),
-// 360-Deg Flip Alien-Spaceship Matrix Underbelly Keel (24 nodes, 55 edges, 173 islands, Dallas Clounch 7-stage callouts),
+// 360-Deg Flip Alien-Spaceship Matrix Underbelly Keel (24 nodes, 55 edges, 173 islands, PROVADIA Living Signature 7-stage callouts),
 // File 298 Offline Alpine Linux VM + Whisper WASM Voice + WebXR Stereo Eyewear,
 // W19 Single-Level (Depth=1, 0% MLM, 529 SKUs) Affiliate Kit, WA25 70/30 Monthly Idea Foundry,
 // 10-Skin Free Wardrobe ($0.00), Section 32.1 47-Brick Golden Wall Day-Book + HA-E01 v12 + #137 Aeternum + WF-01 WonderForge
@@ -54,7 +54,7 @@ export const V79_CAPSTONE_MANIFEST = Object.freeze({
     coreEdges: 55,
     connectedIslands: 173,
     telescopingCallouts: true,
-    dallasClounch7Stages: ['PRESENT', 'AWAKEN', 'SEPARATE', 'REVEAL', 'EXPLAIN', 'DEMONSTRATE', 'REASSEMBLE']
+    livingSignature7Stages: ['PRESENT', 'AWAKEN', 'SEPARATE', 'REVEAL', 'EXPLAIN', 'DEMONSTRATE', 'REASSEMBLE']
   },
   offlineWorkbenchAndXr: {
     linuxEngine: 'File_298_v86_Alpine_WASM_SQLite_DuckDB_35Tools',
@@ -96,6 +96,50 @@ export const V79_CAPSTONE_MANIFEST = Object.freeze({
     ]
   }
 });
+
+// v80 — Nothing-Left-Behind route index: every built, live (HTTP 200) route that the canonical v77 world never linked
+// (forensic ledger U-W29 / U-V65 / U-LEG / U-PAG / U-QS). Each path was checked to exist in the repo when this list was written.
+// Parked cutover routes (nervous_system, dashboard, worlds, redirect stubs) and internal crew/founder consoles are intentionally omitted.
+export const V80_NOTHING_LEFT_BEHIND_ROUTES = Object.freeze([
+  { group: '29 Walk-In Worlds (W01–W29 · W13 · W15 · W-AET-01)', links: [
+    ['/w01_eternal_archive_world.html', 'W01 Eternal Archive'], ['/w02_living_die_world.html', 'W02 Living Mint'], ['/w03_umbrella_galaxy_world.html', 'W03 Umbrella Galaxy'],
+    ['/w04_living_agora_world.html', 'W04 Living Agora'], ['/w05_chamber_of_possibilities_world.html', 'W05 Chamber of Possibilities'], ['/w06_software_factory_world.html', 'W06 Software Factory'],
+    ['/w07_observatory_intelligence_world.html', 'W07 Observatory'], ['/w08_time_machine_world.html', 'W08 Time Machine'], ['/w09_chamber_of_trust_world.html', 'W09 Chamber of Trust'],
+    ['/w10_intelligence_universe_world.html', 'W10 Intelligence Universe'], ['/w11_underground_mine_world.html', 'W11 Underground Mine'], ['/w12_space_worlds_world.html', 'W12 Space Worlds'],
+    ['/w13_social_universe.html', 'W13 Social Universe'], ['/w14_software_hospital_world.html', 'W14 Software Hospital'], ['/w15_agents.html', 'W15 Agents · 286 Plaza & Ruflo 98'],
+    ['/w15_cinema_world.html', 'W15 Cinema Island'], ['/w16_web3_services_world.html', 'W16 Web3 Services'], ['/w17_idea_foundry_world.html', 'W17 Idea Foundry'],
+    ['/w18_sovereign_estates_world.html', 'W18 Sovereign Estates'], ['/w19_global_merchant_alliance_world.html', 'W19 Merchant Alliance'], ['/w20_wallet_exchange_world.html', 'W20 Wallet & Exchange'],
+    ['/w21_blockchain_world.html', 'W21 Blockchain Ledger Hall'], ['/w22_eternal_gallery_nfts_world.html', 'W22 Gallery of NFTs'], ['/w23_eternal_builders_world.html', 'W23 Eternal Builders'],
+    ['/w24_infinite_academy_world.html', 'W24 Infinite Academy'], ['/w25_eternal_spellforge_world.html', 'W25 Spellforge'], ['/w26_vault_of_eternity_world.html', 'W26 Vault of Eternity'],
+    ['/w27_crystal_dominion_world.html', 'W27 Crystal Dominion'], ['/w28_constellation_of_minds_world.html', 'W28 Constellation of Minds'], ['/w29_sovereign_shield_world.html', 'W29 Sovereign Shield'],
+    ['/w_aet_01_aeternum_dna.html', 'W-AET-01 Aeternum DNA']
+  ] },
+  { group: 'v65 Suites', links: [
+    ['/agents-v65/', 'Agents v65.3'], ['/interiors-v65/', 'Interiors v65.2'], ['/facades-v65/', 'Facades v65.2'], ['/treasury-v65/', 'Treasury v65.3'],
+    ['/living-earth-v65/', 'Living Earth v65.5'], ['/embassies-aeternum-v65/', 'Embassies & Aeternum v65.5'], ['/cities-v65/', 'Cities v65.1'], ['/islands-v65/', 'Islands v65.1'],
+    ['/planets-v65/', 'Planets v65.5'], ['/worlds-v65/', 'Worlds 4K v65.0'], ['/showroom-v65/', 'Showroom v65.0'], ['/avatars-v65/', 'Avatars v65.6'],
+    ['/avatar-wardrobe-v65/', 'Avatar Wardrobe v65.6'], ['/affiliate-seo-v65/', 'W19 Affiliate v65.6'], ['/omni-search-autofactory-v65/', 'Omni-Search Autofactory'], ['/codex-501x/', 'Codex #501-X']
+  ] },
+  { group: 'Legacy Hubs & Engines', links: [
+    ['/computer/', 'The Computer (File 298 Linux)'], ['/vault-quote/', '1,086-Video Quote Studio'], ['/living_solnik/', 'Living Solnik'], ['/living_canvas/', 'Living Canvas'],
+    ['/living-showroom/', 'Living Showroom'], ['/harmonic-atlas/', 'Harmonic Atlas HA-E01'], ['/orbital_hangar/', 'Orbital Hangar'], ['/walkin_estates/', 'Walk-In Estates'],
+    ['/sanctuaries/', 'Sanctuaries'], ['/museums/', 'Museum Islands'], ['/planets/', 'Celestial Planets'], ['/sea_cities/', 'Sea-Cities'],
+    ['/earth_cities/', 'Earth Twin Cities'], ['/embassy_row/', 'Embassy Row'], ['/heraclea_serdica/', 'Heraclea & Serdica'], ['/the_arch/', 'The Arch'], ['/abyss_trident/', 'Abyss Trident']
+  ] },
+  { group: 'Screens, Ledgers & Mega-OS Pages', links: [
+    ['/living_book.html', 'Living Book'], ['/passport.html', 'Civilization Passport'], ['/my_home.html', 'My Home'], ['/wallet.html', 'Wallet'], ['/coin.html', 'Coin'],
+    ['/blockchain.html', 'Blockchain'], ['/contracts_22.html', '22 Contracts'], ['/explorer.html', 'Explorer 777111'], ['/mint.html', 'WA03 Living Mint'], ['/badge_verifier.html', 'Badge Verifier'],
+    ['/status.html', 'Live Status'], ['/support_panel.html', 'Support Desk'], ['/rpg_comms.html', 'RPG Comms'], ['/globe_film.html', 'Globe Film'], ['/eye_of_eternity.html', 'Eye of Eternity'],
+    ['/surfer.html', 'AI Surfer'], ['/living_map.html', 'Living Map'], ['/house_panels.html', 'House Panels'], ['/crew_university.html', 'Crew University'],
+    ['/karpathy_self_healer_v54.html', 'Karpathy Self-Healer'], ['/karpathy_loop_proof.html', 'Karpathy Loop Proof'], ['/ai_capabilities_honesty_v26_1.html', 'AI Capability Honesty'],
+    ['/provadia_222_225_aerospace_mega_os.html', 'Aerospace Mega-OS #222–225'], ['/provadia_226_230_architecture_mega_os.html', 'Architecture Mega-OS #226–230'], ['/provadia_231_235_auto_rail_mega_os.html', 'Auto & Rail Mega-OS #231–235'],
+    ['/three_dimensions_v70.html', '3D Civilization v70'], ['/s141_spatial_depth_window.html', '#141 Depth-Window'], ['/v59_classic_civilization.html', 'Classic Civilization'],
+    ['/multiverse_v62_rev4.html', 'Multiverse v62'], ['/living_earth_v58_rev3.html', 'Living Earth v58'], ['/connected_empire_v63.html', 'Connected Empire v63'],
+    ['/ep01_threshold_arch.html', 'EP01 Threshold Arch'], ['/ep02_animated_kingdom.html', 'EP02 Animated Kingdom'], ['/ep03_cosmic_nebula.html', 'EP03 Cosmic Nebula'],
+    ['/ep04_ancient_origins.html', 'EP04 Ancient Origins'], ['/ep05_sky_megacity.html', 'EP05 Sky Megacity']
+  ] },
+  { group: 'Engines · Downloads · Legal', links: [['/engines/', 'Engines'], ['/downloads/', 'Downloads'], ['/legal/', 'Legal']] }
+]);
 
 // Pre-build <40ms Omni-Search Corpus covering 13 districts, 206 multi-floor realms, 1,041 walkable floors, 495 softwares, 3,600 quests, & 22 contracts
 let OMNI_CORPUS_CACHE = null;
@@ -284,17 +328,81 @@ function spawnBeyondArchwayRecoveredLandmarks(THREE, scene) {
   const keelGroup = new THREE.Group();
   keelGroup.name = 'MATRIX_KEEL_24_NODES_55_EDGES';
   keelGroup.position.set(0, -18, -240);
+  const keelNodes = [];
   for (let n = 0; n < 24; n++) {
     const ang = (n / 24) * Math.PI * 2;
     const rad = 42 + (n % 3) * 18;
     const nodeMesh = new THREE.Mesh(new THREE.OctahedronGeometry(1.6, 0), goldMat);
     nodeMesh.position.set(Math.cos(ang) * rad, -(n % 4) * 3.2, Math.sin(ang) * rad);
+    nodeMesh.userData.keelNode = n;
     keelGroup.add(nodeMesh);
+    keelNodes.push(nodeMesh);
   }
+  // v80: the 55 keel edges are real geometry — 24 ring links + 24 skip-3 chords + 7 diameters (24 + 24 + 7 = 55)
+  const keelEdges = [];
+  for (let n = 0; n < 24; n++) keelEdges.push([n, (n + 1) % 24]);
+  for (let n = 0; n < 24; n++) keelEdges.push([n, (n + 3) % 24]);
+  for (let n = 0; n < 7; n++) keelEdges.push([n, n + 12]);
+  const edgePos = new Float32Array(keelEdges.length * 6);
+  keelEdges.forEach(([a, b], i) => { const pa = keelNodes[a].position, pb = keelNodes[b].position; edgePos.set([pa.x, pa.y, pa.z, pb.x, pb.y, pb.z], i * 6); });
+  const edgeGeo = new THREE.BufferGeometry(); edgeGeo.setAttribute('position', new THREE.BufferAttribute(edgePos, 3));
+  const edgeLines = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.7 }));
+  edgeLines.name = 'MATRIX_KEEL_55_EDGES';
+  keelGroup.add(edgeLines);
+  keelGroup.userData.nodes = keelNodes;
+  keelGroup.userData.edges = keelEdges;
   group.add(keelGroup);
+  group.userData.keel = keelGroup;
 
   scene.add(group);
   return group;
+}
+
+// v80: hover callouts on the 24-node / 55-edge underbelly keel (Living Signature 7-stage telescoping labels).
+// Pointer-move raycast against the 24 node meshes only (cheap); callout lists the node's real degree and neighbours.
+function mountKeelHoverCallouts(sceneContext, keel) {
+  if (!keel || typeof document === 'undefined' || !sceneContext.THREE) return;
+  const THREE = sceneContext.THREE;
+  // the hub is not handed the camera: capture the one actually rendering via Scene.onBeforeRender (chained, no clobber)
+  let camera = sceneContext.camera || null;
+  if (sceneContext.scene) {
+    const prevBR = sceneContext.scene.onBeforeRender;
+    sceneContext.scene.onBeforeRender = function (r, s, cam, ...rest) { if (cam && cam.isCamera) camera = cam; return typeof prevBR === 'function' ? prevBR.call(this, r, s, cam, ...rest) : undefined; };
+  }
+  const nodes = keel.userData.nodes || [], edges = keel.userData.edges || [];
+  const stages = V79_CAPSTONE_MANIFEST.matrixKeel360.livingSignature7Stages;
+  const callout = document.createElement('div');
+  callout.id = 'v80-keel-callout';
+  callout.setAttribute('role', 'status');
+  callout.style.cssText = 'position:fixed;z-index:9600;display:none;pointer-events:none;max-width:300px;padding:9px 12px;border-radius:12px;background:#050505;border:1.5px solid #D4AF37;color:#F5F1E6;font:12px/1.45 Inter,system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.85)';
+  document.body.appendChild(callout);
+  const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2(); let hovered = null;
+  const matHi = new THREE.MeshStandardMaterial({ color: 0xfff1b8, emissive: 0xd4af37, emissiveIntensity: 0.9, metalness: 0.9, roughness: 0.2 });
+  function describe(n) {
+    const nb = edges.filter((e) => e[0] === n || e[1] === n).map((e) => (e[0] === n ? e[1] : e[0])).sort((a, b) => a - b);
+    const stage = stages[n % stages.length];
+    const p = nodes[n].getWorldPosition(new THREE.Vector3());
+    return `<div style="font-size:10.5px;letter-spacing:.14em;color:#F3D77A;font-weight:800">360° ALIEN ENGINE · MATRIX KEEL</div>
+      <div style="font-weight:800;font-size:13px;margin:2px 0">Keel node ${String(n + 1).padStart(2, '0')} / ${nodes.length}</div>
+      <div>Living Signature stage: <b style="color:#F3D77A">${stage}</b> (${(n % stages.length) + 1}/7)</div>
+      <div>Degree ${nb.length} of ${edges.length} edges · links → ${nb.map((x) => String(x + 1).padStart(2, '0')).join(', ')}</div>
+      <div style="color:#E8E1CF">World ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)} m · ${V79_CAPSTONE_MANIFEST.matrixKeel360.connectedIslands} connected islands</div>`;
+  }
+  function onMove(e) {
+    const cam = camera; if (!cam) return;
+    ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const hit = ray.intersectObjects(nodes, false)[0];
+    if (hovered && (!hit || hit.object !== hovered)) { hovered.material = hovered.userData.baseMat; hovered = null; }
+    if (!hit) { callout.style.display = 'none'; return; }
+    if (!hovered) { hovered = hit.object; hovered.userData.baseMat = hovered.userData.baseMat || hovered.material; hovered.material = matHi; }
+    callout.innerHTML = describe(hit.object.userData.keelNode);
+    callout.style.display = 'block';
+    const x = Math.min(innerWidth - 316, e.clientX + 18), y = Math.min(innerHeight - 150, e.clientY + 14);
+    callout.style.left = x + 'px'; callout.style.top = y + 'px';
+  }
+  window.addEventListener('pointermove', onMove, { passive: true });
+  window.__v80KeelCallouts = { nodes: nodes.length, edges: edges.length, describe: (n) => describe(n), hover: (n) => { const cam = camera; if (!cam) return null; const v = nodes[n].getWorldPosition(new THREE.Vector3()).project(cam); const ev = { clientX: (v.x * 0.5 + 0.5) * innerWidth, clientY: (-v.y * 0.5 + 0.5) * innerHeight }; onMove(ev); return { x: ev.clientX, y: ev.clientY, shown: callout.style.display === 'block' }; } };
 }
 
 export function mountNothingLeftBehindHub(sceneContext = {}) {
@@ -309,7 +417,15 @@ export function mountNothingLeftBehindHub(sceneContext = {}) {
   }
 
   if (sceneContext.THREE && sceneContext.scene) {
-    spawnBeyondArchwayRecoveredLandmarks(sceneContext.THREE, sceneContext.scene);
+    const landmarks = spawnBeyondArchwayRecoveredLandmarks(sceneContext.THREE, sceneContext.scene);
+    try { mountKeelHoverCallouts(sceneContext, landmarks && landmarks.userData.keel); } catch (err) { console.warn('[v80-keel-callouts]', err && err.message ? err.message : err); }
+  }
+
+  // v80: local voice in/out for the Living Matrix chat + embodied-agent dialogue HUD (isolated; never breaks the hub)
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    import('./v80_voice_and_agents_hud.mjs')
+      .then((m) => m.mountV80VoiceAndAgentsHud(sceneContext))
+      .catch((err) => console.warn('[v80-voice-hud]', err && err.message ? err.message : err));
   }
 
   if (typeof document === 'undefined' || document.getElementById('v79-capstone-modal')) return V79_CAPSTONE_MANIFEST;
@@ -339,7 +455,7 @@ export function mountNothingLeftBehindHub(sceneContext = {}) {
 
       <div style="border:1px solid rgba(212,175,55,0.45);border-radius:14px;padding:13px;background:#0d0b07;">
         <h3 style="margin:0 0 7px;color:#f5d061;font-size:13.5px;">2. LIVING BOOK (240F) + 10 PDFS + CHRONICLES CINEMA</h3>
-        <p style="font-size:11.5px;margin:0 0 8px;color:#d6d3cd;">MOV_3933.mp4 240-Frame Living Book (101 stories, 7 agents), 10 OneJobKits PDFs, @PROVADIAChronicles Theater (Movie #1 GaAYgkmKNOs, Trailer hDwvNpN5fU4, Movie #2 29:30, 80 Commercials) &amp; 1,086-Video Quote Studio.</p>
+        <p style="font-size:11.5px;margin:0 0 8px;color:#d6d3cd;">MOV_3933.mp4 240-Frame Living Book (101 stories, 7 agents), 10 OneJobKits PDFs, 1,086-Video Quote Studio. Films (Movie #1, trailer, Movie #2 29:30, 80 commercials) play only inside the Premiere Cinema theater — never in the tool drawers.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
           <button type="button" id="v79-open-ojk-pdf" style="padding:7px 8px;border-radius:8px;border:1px solid #10b981;background:#06281e;color:#a7f3d0;font-weight:700;cursor:pointer;font-size:11px;">Buy 10-in-1 PDF ($49)</button>
           <button type="button" id="v79-open-quote-studio" style="padding:7px 8px;border-radius:8px;border:1px solid #d4af37;background:#221a09;color:#fde68a;font-weight:700;cursor:pointer;font-size:11px;">Quote Studio ($399)</button>
@@ -375,9 +491,27 @@ export function mountNothingLeftBehindHub(sceneContext = {}) {
           <button type="button" id="v79-run-cr01-btn" style="padding:4px 10px;border-radius:999px;border:1px solid #f5d061;background:#d4af37;color:#050505;font-weight:800;cursor:pointer;">Invoke CR-01 3-Seat Review</button>
         </div>
       </div>
+
+      <div id="v80-nothing-left-behind-routes" style="border:1px solid rgba(212,175,55,0.45);border-radius:14px;padding:13px;background:#0d0b07;grid-column:1/-1;">
+        <h3 style="margin:0 0 4px;color:#f5d061;font-size:13.5px;">6. NOTHING LEFT BEHIND • EVERY LIVE ROUTE, GENESIS → v80</h3>
+        <p style="font-size:11.5px;margin:0 0 8px;color:#e8e1cf;">Every built page that is live on provadiacoin.com — worlds, suites, legacy hubs and screens. Opens in a new tab so your place in the city is kept.</p>
+        <div id="v80-nlb-groups" style="display:grid;gap:6px;"></div>
+      </div>
     </div>
   `;
   document.body.appendChild(modal);
+
+  const nlbHost = document.getElementById('v80-nlb-groups');
+  if (nlbHost) {
+    V80_NOTHING_LEFT_BEHIND_ROUTES.forEach((g, gi) => {
+      const det = document.createElement('details');
+      if (gi === 0) det.open = true;
+      det.style.cssText = 'border:1px solid rgba(212,175,55,0.28);border-radius:10px;padding:6px 9px;background:#0a0906;';
+      det.innerHTML = `<summary style="cursor:pointer;color:#f3d77a;font-weight:800;font-size:12px;">${g.group} <span style="color:#e8e1cf;font-weight:500;">(${g.links.length})</span></summary>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;">${g.links.map(([href, label]) => `<a href="${href}" target="_blank" rel="noopener" style="padding:4px 9px;border-radius:999px;border:1px solid rgba(212,175,55,0.55);background:#14110a;color:#f5f1e6;text-decoration:none;font-size:11px;">${label}</a>`).join('')}</div>`;
+      nlbHost.appendChild(det);
+    });
+  }
 
   const doorsHost = document.getElementById('v79-five-doors-list');
   V79_CAPSTONE_MANIFEST.fiveNativeDoors.forEach((d) => {

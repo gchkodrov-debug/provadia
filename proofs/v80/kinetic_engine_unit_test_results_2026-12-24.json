@@ -1,0 +1,288 @@
+{
+  "schema": "provadia.v80.kinetic_unit_tests.v1",
+  "threeRevision": "187",
+  "startedAtUtc": "2026-12-24T23:23:34.303Z",
+  "tests": [
+    {
+      "name": "quintic_6t5_15t4_10t3_endpoints_and_zero_velocity",
+      "pass": true,
+      "q0": 0,
+      "q05": 0.5,
+      "q1": 1,
+      "slopeAt0": 9.999985000005999e-12,
+      "slopeAt1": -1.7763568394002505e-9
+    },
+    {
+      "name": "reassembly_25_cycles_building",
+      "pass": true,
+      "parts": 24,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.4895,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    {
+      "name": "reassembly_25_cycles_interiorSanctum",
+      "pass": true,
+      "parts": 18,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.5437,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    {
+      "name": "reassembly_25_cycles_bridge9Voussoir",
+      "pass": true,
+      "parts": 9,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.8618,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    {
+      "name": "reassembly_25_cycles_floatingPlatform",
+      "pass": true,
+      "parts": 12,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.7104,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    {
+      "name": "reassembly_25_cycles_vehicleCutaway",
+      "pass": true,
+      "parts": 16,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.7203,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    {
+      "name": "reassembly_25_cycles_orbitalStation",
+      "pass": true,
+      "parts": 20,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.8829,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    {
+      "name": "reassembly_25_cycles_cyborgBones",
+      "pass": true,
+      "parts": 22,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.3278,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    {
+      "name": "reassembly_25_cycles_hyperObject",
+      "pass": true,
+      "parts": 7,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.4932,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    {
+      "name": "anti_pinch_single_tick_abort_and_auto_reopen",
+      "pass": true,
+      "tickAtEntry": 1800,
+      "abortTick": 1801,
+      "abortedWithinTicks": 1,
+      "opennessAtEntry": 0.9144148929587177,
+      "tAfterAbort": 5.571428571428606,
+      "tAfter1s": 6.5,
+      "reopened": true,
+      "pinchAborts": 1
+    },
+    {
+      "name": "anti_pinch_close_request_refused_while_occupied",
+      "pass": true,
+      "refused": "ANTI_PINCH_OCCUPIED"
+    },
+    {
+      "name": "anti_pinch_close_completes_after_volume_clears",
+      "pass": true,
+      "cycles": 1,
+      "errorAfter": {
+        "positionM": 0,
+        "quaternion": 0,
+        "scale": 0
+      }
+    },
+    {
+      "name": "reduced_motion_instant_open_and_exact_snap_close",
+      "pass": true,
+      "openAfterZeroTicks": 1,
+      "ticksUsed": 0,
+      "closeAfterZeroTicks": 0,
+      "errorAfterSnap": {
+        "positionM": 0,
+        "quaternion": 0,
+        "scale": 0
+      },
+      "occupiedCloseRefused": "ANTI_PINCH_OCCUPIED"
+    },
+    {
+      "name": "swept_capsule_substeps_le_0p08m_no_tunnel",
+      "pass": true,
+      "attemptedM": 6,
+      "stoppedAtX": 1.52,
+      "substeps": 75,
+      "maxSubstepM": 0.08
+    },
+    {
+      "name": "zero_slip_passenger_carry_10s_at_240hz",
+      "pass": true,
+      "ticks": 2400,
+      "maxSlipM": 2.1641376680332598e-14
+    },
+    {
+      "name": "resolve_safe_recovery_pose",
+      "pass": true,
+      "sealed": "SEALED_INTERIOR_ANTI_ENTRAPMENT_EVACUATED",
+      "open": "POSE_VERIFIED_SAFE",
+      "abyss": "RETRACTED_SPAN_ABYSS_EVACUATED",
+      "corrupt": "CORRUPT_OR_MISSING_POSE_RESET_TO_SAFE"
+    },
+    {
+      "name": "bridge_barrier_solid_until_0p98",
+      "pass": true,
+      "at0": true,
+      "at0_979999": true,
+      "at0_98": false
+    },
+    {
+      "name": "deterministic_replay_identical",
+      "pass": true,
+      "bytes": 1415
+    },
+    {
+      "name": "present_param_parse_and_link",
+      "pass": true,
+      "p1": {
+        "projectId": "AEROSPACE:shuttle-7",
+        "profileKey": "AEROSPACE",
+        "profile": {
+          "label": "Aerospace",
+          "sku": "SW-224",
+          "className": "vehicle"
+        },
+        "subject": "shuttle-7",
+        "readOnly": true
+      },
+      "p2": "NAVAL_SUBMERSIBLE",
+      "p3": "script",
+      "link": "https://provadiacoin.com/v77-hypercity/?present=NAVAL_SUBMERSIBLE%3ASW-336"
+    },
+    {
+      "name": "accordion_breathing_ccw",
+      "pass": true,
+      "spreadAt0": 0,
+      "spreadAtHalf": 1,
+      "yawAtHalfRad": 0.5235987755982988
+    }
+  ],
+  "reassemblyAfter25Cycles": {
+    "building": {
+      "parts": 24,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.4895,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    "interiorSanctum": {
+      "parts": 18,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.5437,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    "bridge9Voussoir": {
+      "parts": 9,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.8618,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    "floatingPlatform": {
+      "parts": 12,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.7104,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    "vehicleCutaway": {
+      "parts": 16,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.7203,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    "orbitalStation": {
+      "parts": 20,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.8829,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    "cyborgBones": {
+      "parts": 22,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.3278,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    },
+    "hyperObject": {
+      "parts": 7,
+      "cycles": 25,
+      "ticks": 81227,
+      "maxSeparationWhileOpenM": 3.4932,
+      "maxLocalErrorAfterSnap": 0,
+      "maxPreSnapAnalyticResidual": 0,
+      "maxWorldMatrixErrorAfter25Cycles": 0
+    }
+  },
+  "timing": {
+    "awakenEndS": 2.5,
+    "separateEndS": 4.9,
+    "revealEndS": 5.8,
+    "explainEndS": 6.5,
+    "reassembleDurationS": 7
+  },
+  "failures": 0,
+  "total": 20,
+  "passed": 20,
+  "finishedAtUtc": "2026-12-24T23:23:39.111Z"
+}

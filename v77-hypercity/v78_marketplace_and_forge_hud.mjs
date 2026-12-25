@@ -142,8 +142,9 @@ export function attachV78SpatialMarketplaceAndForge({
     b1.id = 'btn-m1-brain-holo';
     b1.className = 'mc-icon-btn';
     b1.style.cssText = 'border-color:#e4c65b;color:#f5dc82;font-weight:800;';
-    b1.textContent = 'M1 BRAIN (248)';
-    b1.title = 'Project Model #1 248-Software 3D Hologram Constellation in-room';
+    const brainCounts = brainHologramApi.counts || { m1: 248, m2: 248, total: 496 };
+    b1.textContent = `M1 BRAIN (${brainCounts.m1})`;
+    b1.title = `Project Model #1 ${brainCounts.m1}-tool constellation in-room (click any tool to run it live, $0.00)`;
     b1.onclick = () => brainHologramApi.projectBrainConstellation('M1');
 
     const b2 = document.createElement('button');
@@ -151,12 +152,23 @@ export function attachV78SpatialMarketplaceAndForge({
     b2.id = 'btn-m2-brain-holo';
     b2.className = 'mc-icon-btn';
     b2.style.cssText = 'border-color:#00e5ff;color:#7eeeff;font-weight:800;';
-    b2.textContent = 'M2 BRAIN (247)';
-    b2.title = 'Project Model #2 247-Software 3D Hologram Constellation in-room';
+    b2.textContent = `M2 BRAIN (${brainCounts.m2})`;
+    b2.title = `Project Model #2 ${brainCounts.m2}-tool constellation in-room (click any tool to run it live, $0.00)`;
     b2.onclick = () => brainHologramApi.projectBrainConstellation('M2');
+
+    // v80: Model #3 shown honestly (untrained DeepSeek-R1-Distill base on :4683; its LoRAs await RunPod)
+    const b3 = document.createElement('button');
+    b3.type = 'button';
+    b3.id = 'btn-m3-brain-holo';
+    b3.className = 'mc-icon-btn';
+    b3.style.cssText = 'border-color:#c084fc;color:#e9d5ff;font-weight:800;';
+    b3.textContent = 'M3 R1 BRAIN';
+    b3.title = 'Model #3 — untrained DeepSeek-R1-Distill base model (LoRAs await RunPod)';
+    b3.onclick = () => brainHologramApi.projectBrainConstellation('M3');
 
     mcBadges.appendChild(b1);
     mcBadges.appendChild(b2);
+    mcBadges.appendChild(b3);
   }
 
   // Top Floating Buyer Search + Near Me + [+ OPEN MY 3D STORE / SELL] + [STUDENT FORGE] Strip
@@ -173,9 +185,14 @@ export function attachV78SpatialMarketplaceAndForge({
     <button type="button" class="v78-pill-btn" id="btnV78Browse">STORES (4+)</button>
     <button type="button" class="v78-pill-btn emerald" id="btnV78OpenStore">+ OPEN MY 3D STORE / SELL</button>
     <button type="button" class="v78-pill-btn sapphire" id="btnV78StudentForge">STUDENT FORGE (.EDU)</button>
-    <a href="/tools/" class="v78-pill-btn" style="text-decoration:none;" title="495 Free Citizen Tools Directory">TOOLS</a>
+    <a href="/tools/" id="btnV80ToolsDrawer" class="v78-pill-btn" style="text-decoration:none;" title="All free citizen tools — opens the in-city live tool console">TOOLS</a>
   `;
   document.body.appendChild(strip);
+  // v80: [TOOLS] opens the in-city live working tool console (all tools, $0.00); the /tools/ link stays as the no-JS fallback.
+  const toolsPill = strip.querySelector('#btnV80ToolsDrawer');
+  if (toolsPill && brainHologramApi) {
+    toolsPill.addEventListener('click', (ev) => { ev.preventDefault(); brainHologramApi.projectBrainConstellation('ALL'); });
+  }
 
   const drawer = document.createElement('div');
   drawer.id = 'v78ModalDrawer';
@@ -505,7 +522,8 @@ export function attachV78SpatialMarketplaceAndForge({
     if (openToolSku && brainHologramApi && all495Catalog.length) {
       const idx = all495Catalog.findIndex((s) => String(s.sku || s.skuId).toUpperCase() === openToolSku.toUpperCase());
       if (idx >= 0) {
-        const brainKey = idx < 248 ? 'M1' : 'M2';
+        const sw0 = all495Catalog[idx];
+        const brainKey = sw0 && typeof sw0.brain === 'string' ? (/^M1/i.test(sw0.brain) ? 'M1' : 'M2') : (idx < 248 ? 'M1' : 'M2');
         brainHologramApi.projectBrainConstellation(brainKey);
         brainHologramApi.showSoftwareHologramCard(all495Catalog[idx], brainKey);
       }

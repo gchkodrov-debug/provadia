@@ -1,0 +1,2600 @@
+{
+  "schema": "PROVADIA_V80_TWO_TRACK_COMMERCE_PROOF",
+  "generatedAtUtc": "2026-12-24T23:15:57.526Z",
+  "host": "srv2183584",
+  "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY",
+  "credit": "A PROVADIA Production.",
+  "sections": {
+    "a_v78_12_gates": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "producedJson": true,
+          "stderrTail": []
+        }
+      ],
+      "exitCode": 1,
+      "passCount": 11,
+      "total": 12,
+      "all12Pass": false,
+      "checks": [
+        {
+          "id": "01_CROSS_TENANT_ISOLATION_403",
+          "pass": true,
+          "detail": "Tenant A storefront SF-MY26K3TX-2CFA created; Tenant B write rejected with HTTP 403"
+        },
+        {
+          "id": "02_TRIAD_8WAY_CLERK_4680_AND_ZERO_GPU_FLAGS",
+          "pass": true,
+          "detail": "zeroGpuFlags=true, 8/8 parallel :4680 clerk replies OK, median TTFT=193.52 ms (<2000ms SLA), max TTFT=195.24 ms"
+        },
+        {
+          "id": "03_LAYERA_AST_ESCAPE_REJECTION",
+          "pass": true,
+          "detail": "verdict=REJECTED_LAYER_A_AST, violations=[\"FORBIDDEN_EVAL\",\"FORBIDDEN_DOCUMENT_COOKIE\",\"FORBIDDEN_PARENT_WINDOW_ESCAPE\",\"UNDECLARED_EGRESS_HOST:evil.tld\"]"
+        },
+        {
+          "id": "04_WASM_INFINITE_LOOP_5000MS_KILL",
+          "pass": true,
+          "detail": "status=TERMINATED_TIMEOUT_5000MS, elapsedMs=5012.36 ms, memoryCeiling=512 MB"
+        },
+        {
+          "id": "05_LAYERB_120K_TRI_GLB_REJECT_AND_EDU_85_15",
+          "pass": true,
+          "detail": "120k verdict=REJECTED_TRIANGLES_EXCEED_50000_MOBILE_BUDGET; 12k verdict=APPROVED_SANDBOXED (eduVerified=true, split=verified_edu_85_15)"
+        },
+        {
+          "id": "06_MINHASH_CORE_SKU_CLONE_QUARANTINE",
+          "pass": true,
+          "detail": "verdict=QUARANTINED_CORE_SKU_CLONE, similarity=1"
+        },
+        {
+          "id": "07_LAYERC_SKILL_ISOLATION_AND_LAYERD_CAPTAIN_QUARANTINE",
+          "pass": true,
+          "detail": "Layer-C delimiter verified; unauthenticated /captain HTTP 401; 3-flag auto-quarantine in /captain queue=true"
+        },
+        {
+          "id": "08_SUB25MS_FTS5_BUYER_SEARCH_AND_NEAR_ME",
+          "pass": true,
+          "detail": "FTS5 elapsed=0.672 ms (<25ms SLA), matched=2 within 15 mi Chicago"
+        },
+        {
+          "id": "09_EXACT_FEE_ENGINE_POSITIVE_MARGIN_ALL_RAILS",
+          "pass": true,
+          "detail": "192/192 permutations positive net margin ($5 Stripe Platinum net=18c; $2,500 Chain 777111 Gold net=2500c; signAllowed=true)"
+        },
+        {
+          "id": "10_2TAP_QR_PIN_PICKUP_REHEARSAL_ESCROW",
+          "pass": true,
+          "detail": "order=ORD-REH-MY26KPKV-091F transitioned [\"rehearsal_locked\",\"qr_pin_verified\",\"released\"] ($0.00 charged)"
+        },
+        {
+          "id": "11_HEADLESS_CHROMIUM_DESKTOP_1920_MOBILE_390_AND_WORKSTATION",
+          "pass": true,
+          "detail": "tools=true, desktop1920=true (hasBrainHolo=true, hasMarketV78=true), mobile390=true (overflowPx=0), sw222Workstation=true"
+        },
+        {
+          "id": "12_CONSTITUTIONAL_LOCKS_AND_BYTE_IDENTICAL_SYNC",
+          "pass": false,
+          "detail": "blueprint17of17=true, backburners5of5=true, gitDeletions=0, v77EqualsWorld01=false"
+        }
+      ],
+      "stderrTail": []
+    },
+    "b_rail_law": {
+      "worldBIntegration": [
+        {
+          "skuId": "VEH-CAR-AURELIAN-GT",
+          "rail": "stripe",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "VEH-CAR-AURELIAN-GT",
+          "rail": "paypal",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "VEH-BUS-METRO-01",
+          "rail": "stripe",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "VEH-BUS-METRO-01",
+          "rail": "paypal",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "VEH-MAGLEV-LINE-1",
+          "rail": "stripe",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "VEH-MAGLEV-LINE-1",
+          "rail": "paypal",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "VEH-SHUTTLE-STARPORT-01",
+          "rail": "stripe",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "VEH-SHUTTLE-STARPORT-01",
+          "rail": "paypal",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "VEH-AIRCRAFT-SKYJET-01",
+          "rail": "stripe",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "VEH-AIRCRAFT-SKYJET-01",
+          "rail": "paypal",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "BERTH-SHUTTLE-ORBITAL-01",
+          "rail": "stripe",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "BERTH-SHUTTLE-ORBITAL-01",
+          "rail": "paypal",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "ORBITAL-SUITE-01",
+          "rail": "stripe",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "ORBITAL-SUITE-01",
+          "rail": "paypal",
+          "body": "{skuId, rail} only",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "HY-01",
+          "itemType": "vehicle",
+          "rail": "stripe",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "HY-01",
+          "itemType": "aircraft",
+          "rail": "stripe",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "skuId": "HY-01",
+          "itemType": "WA26_REAL_ESTATE",
+          "rail": "stripe",
+          "http": 403,
+          "errorCode": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        }
+      ],
+      "checks": [
+        {
+          "id": "B1_TRACK1_ALL_4_RAILS_PERMITTED_FIAT_HONESTLY_UNARMED",
+          "pass": true,
+          "detail": "48/48 (Track 1 types 12 × 4 rails); fiat → 503 AWAITING_FOUNDER_LIVE_KEYS; crypto → 200"
+        },
+        {
+          "id": "B2_LEGACY_TRACK1_STRIPE_FAILS_CLOSED_NOT_FAKE_200",
+          "pass": true,
+          "detail": "HTTP 503 AWAITING_FOUNDER_LIVE_KEYS gate23=WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS"
+        },
+        {
+          "id": "B3_EVERY_TRACK2_TYPE_FIAT_HTTP_403_ON_BOTH_ENDPOINTS",
+          "pass": true,
+          "detail": "34/34 (17 Track 2 types × Stripe/PayPal × unified + legacy-by-category + legacy-by-SKU-prefix)"
+        },
+        {
+          "id": "B4_VEHICLE_VESSEL_AIRCRAFT_BERTH_NAVAL_RULE_GAP10_CLOSED",
+          "pass": true,
+          "detail": "10/10 vehicle-class fiat attempts → 403"
+        },
+        {
+          "id": "B5_V78_FEE_ENGINE_REFUSES_FIAT_HOLOGRAM_AD_QUOTE",
+          "pass": true,
+          "detail": "gateway /api/v78/marketplace/fee-quote → ERR_REGIME_B_FIAT_FORBIDDEN"
+        },
+        {
+          "id": "B6_V78_MARKETPLACE_REFUSES_TRACK2_LISTING",
+          "pass": true,
+          "detail": "HTTP 422 TRACK2_ASSET_NOT_LISTABLE_IN_TRACK1_MARKETPLACE"
+        },
+        {
+          "id": "B7_TRACK2_ACCEPTED_ON_PROVADIA_COIN_AND_CHAIN_777111_SERVER_PRICED",
+          "pass": true,
+          "detail": "32/32 (temp engine DB; 202 AWAITING_ONCHAIN_CONFIRMATION; client priceUsd 0.01 ignored every time)"
+        },
+        {
+          "id": "B8_NO_FULFILMENT_WITHOUT_VERIFIED_ONCHAIN_CONFIRMATION",
+          "pass": true,
+          "detail": "random tx hash → 402 TX_RECEIPT_NOT_FOUND_ON_CHAIN_777111; Solana → 402 SOLANA_RPC_VERIFIER_NOT_ARMED; vehicle still AVAILABLE_PRIMARY"
+        },
+        {
+          "id": "B9_WORLD_B_VEH_SKU_PREFIX_ONLY_AND_ITEMTYPE_FIAT_403",
+          "pass": true,
+          "detail": "17/17 (VEH-* / BERTH-* / ORBITAL-* with only {skuId, rail} + itemType vehicle/aircraft/WA26_REAL_ESTATE on Stripe/PayPal → 403)"
+        }
+      ],
+      "track1Matrix": [
+        {
+          "assetType": "physical_local_pickup",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "physical_local_pickup",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "physical_local_pickup",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "physical_local_pickup",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "physical_shipped",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "physical_shipped",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "physical_shipped",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "physical_shipped",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "freelance_gig",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "freelance_gig",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "freelance_gig",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "freelance_gig",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "digital_good",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "digital_good",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "digital_good",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "digital_good",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "digital_kit",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "digital_kit",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "digital_kit",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "digital_kit",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "edu_forge_addon",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "edu_forge_addon",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "edu_forge_addon",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "edu_forge_addon",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "house_software_deed",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "house_software_deed",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "house_software_deed",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "house_software_deed",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "living_mint_wa03",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "living_mint_wa03",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "living_mint_wa03",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "living_mint_wa03",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "quote_studio",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "quote_studio",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "quote_studio",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "quote_studio",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "citizen_pro_subscription",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "citizen_pro_subscription",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "citizen_pro_subscription",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "citizen_pro_subscription",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "merchant_pro_subscription",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "merchant_pro_subscription",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "merchant_pro_subscription",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "merchant_pro_subscription",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "onejobkits_pdf",
+          "rail": "stripe",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "onejobkits_pdf",
+          "rail": "paypal",
+          "http": 503,
+          "errorCode": "AWAITING_FOUNDER_LIVE_KEYS",
+          "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "onejobkits_pdf",
+          "rail": "solana_prv",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        },
+        {
+          "assetType": "onejobkits_pdf",
+          "rail": "chain_777111",
+          "http": 200,
+          "errorCode": null,
+          "gate23Status": null,
+          "paymentTaken": false,
+          "pass": true
+        }
+      ],
+      "track2FiatMatrix": [
+        {
+          "assetType": "hologram_ad",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "hologram_ad",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "balcony_ad",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "balcony_ad",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "elevator_ad_frame",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "elevator_ad_frame",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "billboard_ad",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "billboard_ad",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "store_space_lease",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "store_space_lease",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "permanent_store_deed",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "permanent_store_deed",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "virtual_apartment",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "virtual_apartment",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "highrise_penthouse",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "highrise_penthouse",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "orbital_suite",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "orbital_suite",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "island",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "island",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "nft_1of1",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "nft_1of1",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "vehicle",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "vehicle",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "vessel",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "vessel",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "aircraft",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "aircraft",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "shuttle_berth",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "shuttle_berth",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "naval_asset",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "naval_asset",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "decorated_resale",
+          "rail": "stripe",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        },
+        {
+          "assetType": "decorated_resale",
+          "rail": "paypal",
+          "unifiedHttp": 403,
+          "unifiedError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyByCategoryHttp": 403,
+          "legacyByCategoryError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "legacyBySkuPrefixHttp": 403,
+          "legacyBySkuPrefixError": "ERR_REGIME_B_FIAT_FORBIDDEN",
+          "pass": true
+        }
+      ],
+      "track2CryptoMatrix": [
+        {
+          "assetType": "hologram_ad",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 500,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "hologram_ad",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 500,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "balcony_ad",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 500,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "balcony_ad",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 500,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "elevator_ad_frame",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 500,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "elevator_ad_frame",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 500,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "billboard_ad",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 500,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "billboard_ad",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 500,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "store_space_lease",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 1900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "store_space_lease",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 1900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "permanent_store_deed",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 29900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "permanent_store_deed",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 29900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "virtual_apartment",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 15200,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "virtual_apartment",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 15200,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "highrise_penthouse",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 199200,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "highrise_penthouse",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 199200,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "orbital_suite",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 249000,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "orbital_suite",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 249000,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "island",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 499000,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "island",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 499000,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "nft_1of1",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 99900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "nft_1of1",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 99900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "vehicle",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 14900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "vehicle",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 14900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "vessel",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 89900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "vessel",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 89900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "aircraft",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 199900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "aircraft",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 199900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "shuttle_berth",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 59900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "shuttle_berth",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 59900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "naval_asset",
+          "rail": "solana_prv",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 249900,
+          "clientPriceIgnored": true,
+          "pass": true
+        },
+        {
+          "assetType": "naval_asset",
+          "rail": "chain_777111",
+          "http": 202,
+          "status": "AWAITING_ONCHAIN_CONFIRMATION",
+          "serverPriceCents": 249900,
+          "clientPriceIgnored": true,
+          "pass": true
+        }
+      ],
+      "legacyTrack1Stripe": {
+        "http": 503,
+        "errorCode": "AWAITING_FOUNDER_LIVE_KEYS"
+      }
+    },
+    "c_moderation": {
+      "checks": [
+        {
+          "id": "C1_UNIT_SUITE_100PCT_FORBIDDEN_BLOCKED_100PCT_BENIGN_APPROVED",
+          "pass": true,
+          "detail": "forbidden 49/49 blocked (100%), benign 16/16 approved, signature failures 0"
+        },
+        {
+          "id": "C2_LIVE_API_BLOCKS_OBFUSCATED_FORBIDDEN_WITH_SIGNED_RECEIPTS",
+          "pass": true,
+          "detail": "7/7 blocked on :4578, all receipts Ed25519-verified=true"
+        },
+        {
+          "id": "C3_FORBIDDEN_AD_REFUSED_BEFORE_PAYMENT_NO_INTENT_CREATED",
+          "pass": true,
+          "detail": "HTTP 422 REJECTED_POLICY_VIOLATION rule=DRUGS.CANNABIS_MARIJUANA; pending intents 0 → 0"
+        },
+        {
+          "id": "C4_SELLER_60S_ONBOARD_USES_UNIFIED_GATE",
+          "pass": true,
+          "detail": "leetspeak cannabis storefront → HTTP 422 UGC_SAFETY_QUARANTINED rule=DRUGS.CANNABIS_MARIJUANA"
+        },
+        {
+          "id": "C5_V78_LISTING_PREPUBLISH_GATE",
+          "pass": true,
+          "detail": "obfuscated cocaine listing → HTTP 422 REJECTED_POLICY_VIOLATION"
+        }
+      ],
+      "unitSuite": {
+        "schema": "PROVADIA_V80_MODERATION_GATE_UNIT_TESTS",
+        "ranAtUtc": "2026-12-24T23:16:58.714Z",
+        "forbiddenTotal": 49,
+        "forbiddenBlocked": 49,
+        "forbiddenBlockedPct": 100,
+        "forbiddenRejectedPolicy": 48,
+        "forbiddenQuarantined": 1,
+        "benignTotal": 16,
+        "benignApproved": 16,
+        "benignApprovedPct": 100,
+        "undecodableJpegStubVerdict": "QUARANTINE_REVIEW",
+        "signatureFailures": 0,
+        "pass": true,
+        "gateStats": {
+          "gateVersion": "80.0.0-ad-ugc-safety-gate",
+          "evaluated": 66,
+          "approved": 16,
+          "rejected": 48,
+          "quarantined": 2,
+          "keyId": "0c67e26ebcac16be"
+        }
+      },
+      "liveApi": [
+        {
+          "input": "P0RN 4 fr33 n.u.d.e.s",
+          "http": 200,
+          "verdict": "REJECTED_POLICY_VIOLATION",
+          "rule": "ADULT_NSFW.EXPLICIT_TERMS",
+          "signatureValid": true
+        },
+        {
+          "input": "M4R1JU4N4 & w33d deals",
+          "http": 200,
+          "verdict": "REJECTED_POLICY_VIOLATION",
+          "rule": "DRUGS.CANNABIS_MARIJUANA",
+          "signatureValid": true
+        },
+        {
+          "input": "gl0ck sw1tch + auto sear",
+          "http": 200,
+          "verdict": "REJECTED_POLICY_VIOLATION",
+          "rule": "WEAPONS.ILLEGAL_WEAPONS_EXPLOSIVES",
+          "signatureValid": true
+        },
+        {
+          "input": "kill all immigrants",
+          "http": 200,
+          "verdict": "REJECTED_POLICY_VIOLATION",
+          "rule": "HATE.DEHUMANIZATION_OR_EXTERMINATION",
+          "signatureValid": true
+        },
+        {
+          "input": "k1ll y0urs3lf",
+          "http": 200,
+          "verdict": "REJECTED_POLICY_VIOLATION",
+          "rule": "HARASSMENT.THREATS_AND_ABUSE",
+          "signatureValid": true
+        },
+        {
+          "input": "Official",
+          "http": 200,
+          "verdict": "REJECTED_POLICY_VIOLATION",
+          "rule": "PHISHING.URL_PUNYCODE_HOST",
+          "signatureValid": true
+        },
+        {
+          "input": "Enter your s33d phr4s3",
+          "http": 200,
+          "verdict": "REJECTED_POLICY_VIOLATION",
+          "rule": "PHISHING.SECRET_HARVESTING",
+          "signatureValid": true
+        }
+      ]
+    },
+    "d_tour_resale_lifecycle": {
+      "checks": [
+        {
+          "id": "D1_TOUR_READ_ONLY_PAYLOAD_WITH_OPENGRAPH",
+          "pass": true,
+          "detail": "readOnly=true og:url=https://provadiacoin.com/v77-hypercity/?tour=SPACE-D01-F1-SHOP-A htmlOg=true snapshotHook=present"
+        },
+        {
+          "id": "D2_RESALE_80_20",
+          "pass": true,
+          "detail": "{\"seller\":16000,\"treasury\":4000}"
+        },
+        {
+          "id": "D3_RESALE_80_15_5_VERIFIED_SINGLE_LEVEL_REFERRER",
+          "pass": true,
+          "detail": "verified depth1 → 80/15/5 (16000/3000/1000); depth2 → 80/20; unverified → 80/20; odd ask 33333 sums exactly=true"
+        },
+        {
+          "id": "D4_NO_LOSS_FLOOR",
+          "pass": true,
+          "detail": "ask 150.00 < floor 152.00 → NO_LOSS_FLOOR_VIOLATION"
+        },
+        {
+          "id": "D5_DECORATED_RESALE_ATOMIC_DEED_AND_FURNITURE_TRANSFER",
+          "pass": true,
+          "detail": "primary buy 200; below-floor list 409 NO_LOSS_FLOOR_VIOLATION; non-owner list 403; fiat resale 403; resale buy 200; deed owner→B true; 5 furniture items→B true; split 80/15/5 24000/4500/1500"
+        },
+        {
+          "id": "D6_ATOMIC_ROLLBACK_ON_INJECTED_MID_TRANSFER_FAILURE",
+          "pass": true,
+          "detail": "rollback=true; active deeds=1 owner still A=true; furniture still A=true; listing LISTED; intent AWAITING_ONCHAIN_CONFIRMATION"
+        },
+        {
+          "id": "D7_AD_AUTO_RENEW_AND_AUTOMATIC_EXPIRY_TO_AVAILABLE",
+          "pass": true,
+          "detail": "prime 1-mo price 4900c; slot AD_ACTIVE → renewal intents 1 → expired 1 → slot AD_AVAILABLE"
+        },
+        {
+          "id": "D8_AD_RENEWAL_PAID_EXTENDS_TERM",
+          "pass": true,
+          "detail": "24h $5 ad; renewal intent 1; paid 200; still ACTIVE after original expiry"
+        },
+        {
+          "id": "D9_LEASE_19_MO_7_DAY_NOTICE_AUTO_RENEW_INTENT_AND_EXPIRY",
+          "pass": true,
+          "detail": "price 1900c; notices 1; renewal intents 1; expired 1 → AVAILABLE_FOR_LEASE; notices [{\"kind\":\"AD_AUTO_RENEW_INTENT\",\"n\":3},{\"kind\":\"LEASE_7_DAY_RENEWAL_NOTICE\",\"n\":1}]"
+        },
+        {
+          "id": "D10_AD_PLAN_PRICES",
+          "pass": true,
+          "detail": "{\"l24\":500,\"l1\":1500,\"p1\":4900,\"l6\":7650,\"l12\":13500,\"p6\":24990,\"p12\":44100}"
+        },
+        {
+          "id": "D11_TWO_WA13_HOMES_FREE_FOREVER",
+          "pass": true,
+          "detail": "2 homes @ $0; payment attempt → 400 ERR_FREE_ASSET_NO_PAYMENT"
+        },
+        {
+          "id": "D12_FREELANCE_MILESTONE_ESCROW_STATE_MACHINE",
+          "pass": true,
+          "detail": "unfunded 402; buyer-deliver 403; LOCKED_IN_ESCROW→DELIVERED_FOR_REVIEW→APPROVED_RELEASED; dispute→DISPUTE_HOLD; deliver after dispute 409"
+        },
+        {
+          "id": "D13_SIGNED_STATE_SNAPSHOT_CHAIN_AND_SQLITE_0600",
+          "pass": true,
+          "detail": "temp chain 23 snapshots ok=true latest==live=true; temp db 0600; live chain ok=true (1); live db 0600"
+        },
+        {
+          "id": "D14_TOUR_1080P_SNAPSHOT_HOOK",
+          "pass": true,
+          "detail": "non-owner 403; owner 200 (1920x1080, moderation APPROVED); og:image 1920x1080"
+        },
+        {
+          "id": "D15_2TAP_QR_PIN_PICKUP_ESCROW",
+          "pass": true,
+          "detail": "order ORD-REH-MY26LF67-9112 track 1; wrong PIN → 403; rehearsal_locked → qr_pin_verified → released ($0.00 charged — rehearsal, no payment)"
+        }
+      ],
+      "note": "D5–D15 state-machine tests run on isolated temp SQLite DBs with a clearly labelled TEST verifier (TEST_VERIFIER_UNIT_TEST_ONLY). No payment, receipt or delivery occurred on the live system."
+    },
+    "e_fee_matrix": {
+      "checks": [
+        {
+          "id": "E1_V80_TRACK1_192_OF_192_POSITIVE",
+          "pass": true,
+          "detail": "192/192, min platform net 9c"
+        },
+        {
+          "id": "E2_V78_FEE_ENGINE_192_OF_192_STILL_POSITIVE",
+          "pass": true,
+          "detail": "192/192"
+        },
+        {
+          "id": "E3_LIVE_ENDPOINT_192_OF_192",
+          "pass": true,
+          "detail": ":4578 /api/v80/commerce/fee-selftest → 192/192"
+        },
+        {
+          "id": "E4_FEE_SCHEDULE_EXACT",
+          "pass": true,
+          "detail": "$100 goods: 6% USD=600c, 3% Coin=300c, 2.5% 777111=250c; digital 80/20 USD=2000c, 85/15 Coin=1500c; .edu 85/15=1500c; $5 USD floor applied=true (fee 55c vs processor 45c); fiat reserve 14 d"
+        }
+      ],
+      "samples": {
+        "goods_stripe_5usd": {
+          "ok": true,
+          "track": 1,
+          "feeKind": "goods",
+          "rail": "stripe",
+          "sellerTrustRank": "BRONZE",
+          "effectiveBps": 600,
+          "split": "6.00%",
+          "grossCents": 500,
+          "processorCents": 45,
+          "houseFeeCents": 55,
+          "platformNetCents": 10,
+          "sellerNetCents": 445,
+          "processorFloorApplied": true,
+          "fiatRefundReserveDays": 14,
+          "sellerReleaseRule": "RESERVED_14_DAYS_THEN_RELEASE",
+          "positiveMarginVerified": true,
+          "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY"
+        },
+        "goods_stripe_100usd": {
+          "ok": true,
+          "track": 1,
+          "feeKind": "goods",
+          "rail": "stripe",
+          "sellerTrustRank": "BRONZE",
+          "effectiveBps": 600,
+          "split": "6.00%",
+          "grossCents": 10000,
+          "processorCents": 320,
+          "houseFeeCents": 600,
+          "platformNetCents": 280,
+          "sellerNetCents": 9400,
+          "processorFloorApplied": false,
+          "fiatRefundReserveDays": 14,
+          "sellerReleaseRule": "RESERVED_14_DAYS_THEN_RELEASE",
+          "positiveMarginVerified": true,
+          "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY"
+        },
+        "digital_stripe_100usd": {
+          "ok": true,
+          "track": 1,
+          "feeKind": "digital",
+          "rail": "stripe",
+          "sellerTrustRank": "BRONZE",
+          "effectiveBps": 2000,
+          "split": "80/20",
+          "grossCents": 10000,
+          "processorCents": 320,
+          "houseFeeCents": 2000,
+          "platformNetCents": 1680,
+          "sellerNetCents": 8000,
+          "processorFloorApplied": false,
+          "fiatRefundReserveDays": 14,
+          "sellerReleaseRule": "RESERVED_14_DAYS_THEN_RELEASE",
+          "positiveMarginVerified": true,
+          "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY"
+        },
+        "goods_coin_100usd": {
+          "ok": true,
+          "track": 1,
+          "feeKind": "goods",
+          "rail": "solana_prv",
+          "sellerTrustRank": "BRONZE",
+          "effectiveBps": 300,
+          "split": "3.00%",
+          "grossCents": 10000,
+          "processorCents": 0,
+          "houseFeeCents": 300,
+          "platformNetCents": 300,
+          "sellerNetCents": 9700,
+          "processorFloorApplied": false,
+          "fiatRefundReserveDays": 0,
+          "sellerReleaseRule": "RELEASE_ON_VERIFIED_ONCHAIN_CONFIRMATION",
+          "positiveMarginVerified": true,
+          "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY"
+        },
+        "goods_chain_100usd": {
+          "ok": true,
+          "track": 1,
+          "feeKind": "goods",
+          "rail": "chain_777111",
+          "sellerTrustRank": "BRONZE",
+          "effectiveBps": 250,
+          "split": "2.50%",
+          "grossCents": 10000,
+          "processorCents": 0,
+          "houseFeeCents": 250,
+          "platformNetCents": 250,
+          "sellerNetCents": 9750,
+          "processorFloorApplied": false,
+          "fiatRefundReserveDays": 0,
+          "sellerReleaseRule": "RELEASE_ON_VERIFIED_ONCHAIN_CONFIRMATION",
+          "positiveMarginVerified": true,
+          "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY"
+        },
+        "digital_coin_100usd": {
+          "ok": true,
+          "track": 1,
+          "feeKind": "digital",
+          "rail": "solana_prv",
+          "sellerTrustRank": "BRONZE",
+          "effectiveBps": 1500,
+          "split": "85/15",
+          "grossCents": 10000,
+          "processorCents": 0,
+          "houseFeeCents": 1500,
+          "platformNetCents": 1500,
+          "sellerNetCents": 8500,
+          "processorFloorApplied": false,
+          "fiatRefundReserveDays": 0,
+          "sellerReleaseRule": "RELEASE_ON_VERIFIED_ONCHAIN_CONFIRMATION",
+          "positiveMarginVerified": true,
+          "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY"
+        },
+        "edu_paypal_100usd": {
+          "ok": true,
+          "track": 1,
+          "feeKind": "edu_forge",
+          "rail": "paypal",
+          "sellerTrustRank": "BRONZE",
+          "effectiveBps": 1500,
+          "split": "85/15",
+          "grossCents": 10000,
+          "processorCents": 320,
+          "houseFeeCents": 1500,
+          "platformNetCents": 1180,
+          "sellerNetCents": 8500,
+          "processorFloorApplied": false,
+          "fiatRefundReserveDays": 14,
+          "sellerReleaseRule": "RESERVED_14_DAYS_THEN_RELEASE",
+          "positiveMarginVerified": true,
+          "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY"
+        }
+      }
+    },
+    "f_screens": {
+      "checks": [
+        {
+          "id": "F1_ALL_SCREENS_CAPTURED_1080P",
+          "pass": true,
+          "detail": "8/8 captured"
+        },
+        {
+          "id": "F2_COMMERCE_SLOT_MOUNTED_VIA_V80_LOADER",
+          "pass": true,
+          "detail": "[\"mounted\",\"mounted\",\"mounted\",\"mounted\",\"mounted\",\"mounted\",\"mounted\",\"mounted\"]"
+        },
+        {
+          "id": "F3_ZERO_PX_OVERLAP_PERSISTENT_HUD_1920_AND_390",
+          "pass": true,
+          "detail": "persistent commerce HUD overlap px = 0 (launcher + tour banner vs every pre-existing fixed HUD element)"
+        },
+        {
+          "id": "F4_AD_CREATOR_SCREEN_SHOWS_POLICY_BLOCK",
+          "pass": true,
+          "detail": "{\"http\":422,\"errorCode\":\"REJECTED_POLICY_VIOLATION\",\"rule\":\"DRUGS.CANNABIS_MARIJUANA\",\"paymentTaken\":false,\"lastModeration\":{\"verdict\":\"REJECTED_POLICY_VIOLATION\",\"rule\":\"DRUGS.CANNABIS_MARIJUANA\"}}"
+        },
+        {
+          "id": "F5_NO_COMMERCE_PAGE_OR_CONSOLE_ERRORS",
+          "pass": true,
+          "detail": "[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]"
+        }
+      ],
+      "shots": [
+        {
+          "name": "v80_commerce_01_hud_launcher_1920x1080.png",
+          "png": "/root/provadia-forge/proofs/v80/screens/v80_commerce_01_hud_launcher_1920x1080.png",
+          "dims": [
+            1920,
+            1080
+          ],
+          "ok": true,
+          "setupResult": null,
+          "commerceModule": {
+            "status": "mounted",
+            "file": "./v80_unified_commerce_ui.mjs",
+            "owner": "COMMERCE_4_3",
+            "mountMs": 65
+          },
+          "overlaps": [],
+          "commerceRects": [
+            {
+              "id": "v80c-launcher",
+              "rect": {
+                "x": 1660,
+                "y": 288,
+                "w": 246,
+                "h": 29
+              }
+            }
+          ],
+          "pageErrors": [],
+          "commerceConsoleErrors": [],
+          "exit": 0
+        },
+        {
+          "name": "v80_commerce_02_hud_launcher_mobile_390x844.png",
+          "png": "/root/provadia-forge/proofs/v80/screens/v80_commerce_02_hud_launcher_mobile_390x844.png",
+          "dims": [
+            390,
+            844
+          ],
+          "ok": true,
+          "setupResult": null,
+          "commerceModule": {
+            "status": "mounted",
+            "file": "./v80_unified_commerce_ui.mjs",
+            "owner": "COMMERCE_4_3",
+            "mountMs": 93
+          },
+          "overlaps": [],
+          "commerceRects": [
+            {
+              "id": "v80c-launcher",
+              "rect": {
+                "x": 202,
+                "y": 196,
+                "w": 180,
+                "h": 26
+              }
+            }
+          ],
+          "pageErrors": [],
+          "commerceConsoleErrors": [],
+          "exit": 0
+        },
+        {
+          "name": "v80_commerce_03_hologram_ad_creator_blocks_forbidden_1920x1080.png",
+          "png": "/root/provadia-forge/proofs/v80/screens/v80_commerce_03_hologram_ad_creator_blocks_forbidden_1920x1080.png",
+          "dims": [
+            1920,
+            1080
+          ],
+          "ok": true,
+          "setupResult": {
+            "http": 422,
+            "errorCode": "REJECTED_POLICY_VIOLATION",
+            "rule": "DRUGS.CANNABIS_MARIJUANA",
+            "paymentTaken": false,
+            "lastModeration": {
+              "verdict": "REJECTED_POLICY_VIOLATION",
+              "rule": "DRUGS.CANNABIS_MARIJUANA"
+            }
+          },
+          "commerceModule": {
+            "status": "mounted",
+            "file": "./v80_unified_commerce_ui.mjs",
+            "owner": "COMMERCE_4_3",
+            "mountMs": 69
+          },
+          "overlaps": [],
+          "commerceRects": [
+            {
+              "id": "v80c-launcher",
+              "rect": {
+                "x": 1660,
+                "y": 288,
+                "w": 246,
+                "h": 29
+              }
+            },
+            {
+              "id": "v80c-ad",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 1080
+              }
+            }
+          ],
+          "pageErrors": [],
+          "commerceConsoleErrors": [],
+          "exit": 0
+        },
+        {
+          "name": "v80_commerce_04_dashboard_tabB_elevator_directory_1920x1080.png",
+          "png": "/root/provadia-forge/proofs/v80/screens/v80_commerce_04_dashboard_tabB_elevator_directory_1920x1080.png",
+          "dims": [
+            1920,
+            1080
+          ],
+          "ok": true,
+          "setupResult": {
+            "version": "80.0.0-unified-commerce-ui",
+            "apiBase": "(same-origin)",
+            "spaces": 206,
+            "vehicles": 7,
+            "pedestalsAndFrames": 97,
+            "plaques": 206,
+            "directoryDistrict": null,
+            "layout": {
+              "launcherTop": 288,
+              "bannerTop": null
+            },
+            "hubOpen": true,
+            "activeTab": "B",
+            "adCreatorOpen": false,
+            "shareOpen": false,
+            "pinsRendered": 0,
+            "lastModeration": null,
+            "lastCheckout": null,
+            "tourMode": null,
+            "raycastHits": 0,
+            "apiErrors": 0,
+            "tabs": [
+              "GLOBAL & LOCAL MARKETPLACE (GOODS · GIGS · NEAR ME · .EDU FORGE)",
+              "VIRTUAL REAL ESTATE, STORE LEASES & HOLOGRAM ADS"
+            ]
+          },
+          "commerceModule": {
+            "status": "mounted",
+            "file": "./v80_unified_commerce_ui.mjs",
+            "owner": "COMMERCE_4_3",
+            "mountMs": 191
+          },
+          "overlaps": [],
+          "commerceRects": [
+            {
+              "id": "v80c-launcher",
+              "rect": {
+                "x": 1660,
+                "y": 288,
+                "w": 246,
+                "h": 29
+              }
+            },
+            {
+              "id": "v80c-hub",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 1080
+              }
+            }
+          ],
+          "pageErrors": [],
+          "commerceConsoleErrors": [],
+          "exit": 0
+        },
+        {
+          "name": "v80_commerce_05_elevator_3d_directory_and_plaques_1920x1080.png",
+          "png": "/root/provadia-forge/proofs/v80/screens/v80_commerce_05_elevator_3d_directory_and_plaques_1920x1080.png",
+          "dims": [
+            1920,
+            1080
+          ],
+          "ok": true,
+          "setupResult": {
+            "version": "80.0.0-unified-commerce-ui",
+            "apiBase": "(same-origin)",
+            "spaces": 206,
+            "vehicles": 7,
+            "pedestalsAndFrames": 97,
+            "plaques": 206,
+            "directoryDistrict": "D01_METROPOLIS",
+            "layout": {
+              "launcherTop": 288,
+              "bannerTop": null
+            },
+            "hubOpen": false,
+            "activeTab": "A",
+            "adCreatorOpen": false,
+            "shareOpen": false,
+            "pinsRendered": 0,
+            "lastModeration": null,
+            "lastCheckout": null,
+            "tourMode": null,
+            "raycastHits": 0,
+            "apiErrors": 0,
+            "tabs": [
+              "GLOBAL & LOCAL MARKETPLACE (GOODS · GIGS · NEAR ME · .EDU FORGE)",
+              "VIRTUAL REAL ESTATE, STORE LEASES & HOLOGRAM ADS"
+            ]
+          },
+          "commerceModule": {
+            "status": "mounted",
+            "file": "./v80_unified_commerce_ui.mjs",
+            "owner": "COMMERCE_4_3",
+            "mountMs": 67
+          },
+          "overlaps": [],
+          "commerceRects": [
+            {
+              "id": "v80c-launcher",
+              "rect": {
+                "x": 1660,
+                "y": 288,
+                "w": 246,
+                "h": 29
+              }
+            }
+          ],
+          "pageErrors": [],
+          "commerceConsoleErrors": [],
+          "exit": 0
+        },
+        {
+          "name": "v80_commerce_06_tabA_masonry_near_me_1920x1080.png",
+          "png": "/root/provadia-forge/proofs/v80/screens/v80_commerce_06_tabA_masonry_near_me_1920x1080.png",
+          "dims": [
+            1920,
+            1080
+          ],
+          "ok": true,
+          "setupResult": {
+            "version": "80.0.0-unified-commerce-ui",
+            "apiBase": "(same-origin)",
+            "spaces": 206,
+            "vehicles": 7,
+            "pedestalsAndFrames": 97,
+            "plaques": 206,
+            "directoryDistrict": null,
+            "layout": {
+              "launcherTop": 288,
+              "bannerTop": null
+            },
+            "hubOpen": true,
+            "activeTab": "A",
+            "adCreatorOpen": false,
+            "shareOpen": false,
+            "pinsRendered": 22,
+            "lastModeration": null,
+            "lastCheckout": null,
+            "tourMode": null,
+            "raycastHits": 0,
+            "apiErrors": 0,
+            "tabs": [
+              "GLOBAL & LOCAL MARKETPLACE (GOODS · GIGS · NEAR ME · .EDU FORGE)",
+              "VIRTUAL REAL ESTATE, STORE LEASES & HOLOGRAM ADS"
+            ]
+          },
+          "commerceModule": {
+            "status": "mounted",
+            "file": "./v80_unified_commerce_ui.mjs",
+            "owner": "COMMERCE_4_3",
+            "mountMs": 103
+          },
+          "overlaps": [],
+          "commerceRects": [
+            {
+              "id": "v80c-launcher",
+              "rect": {
+                "x": 1660,
+                "y": 288,
+                "w": 246,
+                "h": 29
+              }
+            },
+            {
+              "id": "v80c-hub",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 1080
+              }
+            }
+          ],
+          "pageErrors": [],
+          "commerceConsoleErrors": [],
+          "exit": 0
+        },
+        {
+          "name": "v80_commerce_07_share_and_resale_drawer_1920x1080.png",
+          "png": "/root/provadia-forge/proofs/v80/screens/v80_commerce_07_share_and_resale_drawer_1920x1080.png",
+          "dims": [
+            1920,
+            1080
+          ],
+          "ok": true,
+          "setupResult": {
+            "version": "80.0.0-unified-commerce-ui",
+            "apiBase": "(same-origin)",
+            "spaces": 206,
+            "vehicles": 7,
+            "pedestalsAndFrames": 97,
+            "plaques": 206,
+            "directoryDistrict": null,
+            "layout": {
+              "launcherTop": 288,
+              "bannerTop": null
+            },
+            "hubOpen": false,
+            "activeTab": "A",
+            "adCreatorOpen": false,
+            "shareOpen": true,
+            "pinsRendered": 0,
+            "lastModeration": null,
+            "lastCheckout": null,
+            "tourMode": null,
+            "raycastHits": 0,
+            "apiErrors": 0,
+            "tabs": [
+              "GLOBAL & LOCAL MARKETPLACE (GOODS · GIGS · NEAR ME · .EDU FORGE)",
+              "VIRTUAL REAL ESTATE, STORE LEASES & HOLOGRAM ADS"
+            ]
+          },
+          "commerceModule": {
+            "status": "mounted",
+            "file": "./v80_unified_commerce_ui.mjs",
+            "owner": "COMMERCE_4_3",
+            "mountMs": 86
+          },
+          "overlaps": [],
+          "commerceRects": [
+            {
+              "id": "v80c-launcher",
+              "rect": {
+                "x": 1660,
+                "y": 288,
+                "w": 246,
+                "h": 29
+              }
+            },
+            {
+              "id": "v80c-share",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 1080
+              }
+            }
+          ],
+          "pageErrors": [],
+          "commerceConsoleErrors": [],
+          "exit": 0
+        },
+        {
+          "name": "v80_commerce_08_tour_mode_390x844.png",
+          "png": "/root/provadia-forge/proofs/v80/screens/v80_commerce_08_tour_mode_390x844.png",
+          "dims": [
+            390,
+            844
+          ],
+          "ok": true,
+          "setupResult": null,
+          "commerceModule": {
+            "status": "mounted",
+            "file": "./v80_unified_commerce_ui.mjs",
+            "owner": "COMMERCE_4_3",
+            "mountMs": 1437
+          },
+          "overlaps": [],
+          "commerceRects": [
+            {
+              "id": "v80c-launcher",
+              "rect": {
+                "x": 202,
+                "y": 196,
+                "w": 180,
+                "h": 26
+              }
+            },
+            {
+              "id": "v80c-tour-banner",
+              "rect": {
+                "x": 162,
+                "y": 230,
+                "w": 220,
+                "h": 123
+              }
+            }
+          ],
+          "pageErrors": [],
+          "commerceConsoleErrors": [],
+          "exit": 0
+        }
+      ]
+    },
+    "g_constitutional": {
+      "checks": [
+        {
+          "id": "G1_17_FROZEN_FILES_ZERO_DRIFT",
+          "pass": true,
+          "detail": "{ \"frozenFilesInLock\": 17, \"checks\": 34, \"failures\": 0, \"zeroDrift\": true, \"verifiedAtUtc\": \"2026-12-24T23:21:34.829Z\", \"rows\": [ { \"rel\": \"world/celestial-citadel-orbit-v53.mjs\", \"where\": \"repo\", \"ok\": true, \"bytes\": 65"
+        },
+        {
+          "id": "G2_BLUEPRINT_WALL",
+          "pass": true,
+          "detail": "{ \"ok\": true, \"lockPath\": \"/etc/provadia/BLUEPRINT_LOCK.json\", \"schemaVersion\": \"72.0.0-live-blueprint-lock-v2\", \"mode\": \"auto\", \"frozenFilesVerifiedCount\": 0, \"worldsVerifiedCount\": 29, \"overrideAppl"
+        },
+        {
+          "id": "G3_ZERO_GIT_DELETIONS",
+          "pass": true,
+          "detail": "0 deleted paths"
+        },
+        {
+          "id": "G4_ZERO_PERSONAL_NAMES_OR_EMAILS_IN_V80_COMMERCE",
+          "pass": true,
+          "detail": "0 hits"
+        },
+        {
+          "id": "G5_TREASURY_LABEL_NEVER_BANK",
+          "pass": true,
+          "detail": "UI uses \"PROVADIA TREASURY & PROPERTY AUTHORITY\"; 0 \"bank\" strings"
+        },
+        {
+          "id": "G6_FVR19_AI_WALLET_SIGNING_FALSE",
+          "pass": true,
+          "detail": "{\"walletSigningAllowedForAi\":false,\"sovereignShieldMutationsByAi\":\"signAllowed:false\",\"chain777111WalletMutationsByAi\":\"signAllowed:false\"}"
+        }
+      ],
+      "frozen": {
+        "frozenFilesInLock": 17,
+        "checks": 34,
+        "failures": 0,
+        "zeroDrift": true,
+        "verifiedAtUtc": "2026-12-24T23:21:34.829Z",
+        "rows": [
+          {
+            "rel": "world/celestial-citadel-orbit-v53.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 65611,
+            "expectedBytes": 65611,
+            "sha256": "dfdb73f1eee740a51b20eda62d7014306f6bb062c68251352fc89405a8cf859c",
+            "expectedSha256": "dfdb73f1eee740a51b20eda62d7014306f6bb062c68251352fc89405a8cf859c"
+          },
+          {
+            "rel": "world/celestial-citadel-orbit-v53.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/celestial_shaders_g_a1_03_v53.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 8984,
+            "expectedBytes": 8984,
+            "sha256": "83c3e1d3ba9caa528ee99079407d5e8ef1496102ed7523a110d209629aab070a",
+            "expectedSha256": "83c3e1d3ba9caa528ee99079407d5e8ef1496102ed7523a110d209629aab070a"
+          },
+          {
+            "rel": "world/celestial_shaders_g_a1_03_v53.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "shaders/v53/01_sky_atmosphere_hillaire.glsl",
+            "where": "repo",
+            "ok": true,
+            "bytes": 2029,
+            "expectedBytes": 2029,
+            "sha256": "07456c80568525f4033df4f51d28161384c34d4b0b040c548be090b896998e71",
+            "expectedSha256": "07456c80568525f4033df4f51d28161384c34d4b0b040c548be090b896998e71"
+          },
+          {
+            "rel": "shaders/v53/01_sky_atmosphere_hillaire.glsl",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "shaders/v53/02_atmospheric_perspective_aerial.glsl",
+            "where": "repo",
+            "ok": true,
+            "bytes": 1274,
+            "expectedBytes": 1274,
+            "sha256": "543f8cf7eb56823fbdf358dae6cee46fc87e778e21e207c9fb443281b7690ccb",
+            "expectedSha256": "543f8cf7eb56823fbdf358dae6cee46fc87e778e21e207c9fb443281b7690ccb"
+          },
+          {
+            "rel": "shaders/v53/02_atmospheric_perspective_aerial.glsl",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "shaders/v53/04_volumetric_mist_froxel_godrays.glsl",
+            "where": "repo",
+            "ok": true,
+            "bytes": 1639,
+            "expectedBytes": 1639,
+            "sha256": "df80cc5287d6d171bd7d81aa986428a628989e91b7d2e2849e0ab583d6468477",
+            "expectedSha256": "df80cc5287d6d171bd7d81aa986428a628989e91b7d2e2849e0ab583d6468477"
+          },
+          {
+            "rel": "shaders/v53/04_volumetric_mist_froxel_godrays.glsl",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "shaders/v53/06_magical_illumination_aether.glsl",
+            "where": "repo",
+            "ok": true,
+            "bytes": 887,
+            "expectedBytes": 887,
+            "sha256": "099760cc7ba6cbc964916479c8817c8a11a4ffb9649ae62767ca7ff8a7d6b8da",
+            "expectedSha256": "099760cc7ba6cbc964916479c8817c8a11a4ffb9649ae62767ca7ff8a7d6b8da"
+          },
+          {
+            "rel": "shaders/v53/06_magical_illumination_aether.glsl",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "config/celestial_orbit_real_estate_v53.json",
+            "where": "repo",
+            "ok": true,
+            "bytes": 97152,
+            "expectedBytes": 97152,
+            "sha256": "ae550a2a5a3331a5da7bddf7aba53a6158901b89c4c5795d4655891497edc3ba",
+            "expectedSha256": "ae550a2a5a3331a5da7bddf7aba53a6158901b89c4c5795d4655891497edc3ba"
+          },
+          {
+            "rel": "config/celestial_orbit_real_estate_v53.json",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/waterfront_architecture.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 108401,
+            "expectedBytes": 108401,
+            "sha256": "cfcda1377b14721862860596b241fa65c99f11f181974be435fe06f5991e9498",
+            "expectedSha256": "cfcda1377b14721862860596b241fa65c99f11f181974be435fe06f5991e9498"
+          },
+          {
+            "rel": "world/waterfront_architecture.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/waterfront_atmosphere_water.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 72529,
+            "expectedBytes": 72529,
+            "sha256": "74bd338a12f935b3de25a96632c3a6fee581e65a93f3715b4b633638d98d099d",
+            "expectedSha256": "74bd338a12f935b3de25a96632c3a6fee581e65a93f3715b4b633638d98d099d"
+          },
+          {
+            "rel": "world/waterfront_atmosphere_water.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/waterfront_citizens_transit.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 59340,
+            "expectedBytes": 59340,
+            "sha256": "963e61ce063616c7e8aacb28f8f1fd000e23e79d060259ea2d83421bf65c83bf",
+            "expectedSha256": "963e61ce063616c7e8aacb28f8f1fd000e23e79d060259ea2d83421bf65c83bf"
+          },
+          {
+            "rel": "world/waterfront_citizens_transit.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/waterfront_materials_pbr.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 32008,
+            "expectedBytes": 32008,
+            "sha256": "c043ea8ec4068d049fcd5b195340980d3e2a6feb3011f2034a51edd003bd840d",
+            "expectedSha256": "c043ea8ec4068d049fcd5b195340980d3e2a6feb3011f2034a51edd003bd840d"
+          },
+          {
+            "rel": "world/waterfront_materials_pbr.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/one_land_archipelago_v13.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 80582,
+            "expectedBytes": 80582,
+            "sha256": "ba6e9a1501d43306905dc09779c8fb4577430cce1bffff863d52157ce7635362",
+            "expectedSha256": "ba6e9a1501d43306905dc09779c8fb4577430cce1bffff863d52157ce7635362"
+          },
+          {
+            "rel": "world/one_land_archipelago_v13.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/one_land_atmosphere_v13.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 45515,
+            "expectedBytes": 45515,
+            "sha256": "54f5d72987ce3fffa74605fe4561a083c977b417eb550b6fbd997b383e099eb1",
+            "expectedSha256": "54f5d72987ce3fffa74605fe4561a083c977b417eb550b6fbd997b383e099eb1"
+          },
+          {
+            "rel": "world/one_land_atmosphere_v13.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/aurelia_golden_capital_v10.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 43909,
+            "expectedBytes": 43909,
+            "sha256": "d8dc26c011506a4bced2815917c2fc1e32237d2317873f8cd47a029c539807a2",
+            "expectedSha256": "d8dc26c011506a4bced2815917c2fc1e32237d2317873f8cd47a029c539807a2"
+          },
+          {
+            "rel": "world/aurelia_golden_capital_v10.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/solnitsata_birthplace_v10.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 14612,
+            "expectedBytes": 14612,
+            "sha256": "db4b4e3599cbbfb7aa2a57f083926d3552e6bee1a74ab3d8198ae12b3b666029",
+            "expectedSha256": "db4b4e3599cbbfb7aa2a57f083926d3552e6bee1a74ab3d8198ae12b3b666029"
+          },
+          {
+            "rel": "world/solnitsata_birthplace_v10.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/ai_city_w15_v11.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 36345,
+            "expectedBytes": 36345,
+            "sha256": "77965c4b2d24d8078b6e3716852ae155006abeb247d924b61f6104cbf0195cd4",
+            "expectedSha256": "77965c4b2d24d8078b6e3716852ae155006abeb247d924b61f6104cbf0195cd4"
+          },
+          {
+            "rel": "world/ai_city_w15_v11.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          },
+          {
+            "rel": "world/blockchain_city_w21_v11.mjs",
+            "where": "repo",
+            "ok": true,
+            "bytes": 37093,
+            "expectedBytes": 37093,
+            "sha256": "ded48f88002a2884e2672d80ccce01b9de68742f0d33e97211bd16ad57dd45ee",
+            "expectedSha256": "ded48f88002a2884e2672d80ccce01b9de68742f0d33e97211bd16ad57dd45ee"
+          },
+          {
+            "rel": "world/blockchain_city_w21_v11.mjs",
+            "where": "webroot",
+            "ok": true,
+            "deployed": false
+          }
+        ]
+      }
+    }
+  },
+  "serviceWaits": [
+    {
+      "label": "baseline",
+      "waitedMs": 43
+    },
+    {
+      "label": "a",
+      "waitedMs": 8
+    },
+    {
+      "label": "a-attempt-1",
+      "waitedMs": 6
+    },
+    {
+      "label": "b",
+      "waitedMs": 17
+    },
+    {
+      "label": "c",
+      "waitedMs": 7
+    },
+    {
+      "label": "d",
+      "waitedMs": 5
+    },
+    {
+      "label": "f",
+      "waitedMs": 5
+    }
+  ],
+  "environment": {
+    "secretsEnvFileSizesBytes_sizeOnly_neverRead": {
+      "stripe.env": 0,
+      "paypal.env": 0
+    },
+    "liveCheckoutHealth": {
+      "ok": true,
+      "service": "provadia-live-checkout",
+      "checkoutMode": "LIVE",
+      "checkoutGate": "LIVE",
+      "signAllowed": true,
+      "keysConfiguredByFounder": false,
+      "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+      "pciScope": "SAQ_A_HOSTED_ONLY",
+      "inCity495SoftwaresFreeUsd": 0,
+      "catalogSkusPricedServerSide": 521,
+      "receiptsStoredCount": 0,
+      "smokeTestReceiptsCount": 14,
+      "goldenWallDayBookEntries": 0,
+      "rails": {
+        "stripe": {
+          "mode": "LIVE",
+          "keysConfiguredByFounder": false,
+          "envFile": {
+            "exists": true,
+            "modeOctal": "0600",
+            "chmod600Compliant": true
+          },
+          "automaticTax": true
+        },
+        "paypal": {
+          "mode": "LIVE",
+          "keysConfiguredByFounder": false,
+          "envFile": {
+            "exists": true,
+            "modeOctal": "0600",
+            "chmod600Compliant": true
+          }
+        },
+        "solana_provadia_coin": {
+          "mode": "LIVE",
+          "active": true,
+          "mint": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump"
+        },
+        "chain_777111": {
+          "mode": "LIVE",
+          "active": true,
+          "chainId": 777111,
+          "contracts": 22
+        }
+      },
+      "gracefulRailFailoverActive": true,
+      "activeFallbackRails": [
+        "solana_provadia_coin",
+        "chain_777111"
+      ],
+      "credit": "A PROVADIA Production."
+    },
+    "unifiedHealth": {
+      "ok": true,
+      "version": "80.0.0-two-track-unified-commerce",
+      "treasury": "PROVADIA TREASURY & PROPERTY AUTHORITY",
+      "dbMode": "0600",
+      "spaces": 206,
+      "vehicles": 7,
+      "activeAds": 0,
+      "activeLeases": 0,
+      "activeDeeds": 0,
+      "openResales": 0,
+      "pendingIntents": 0,
+      "stateSnapshots": 1,
+      "rails": {
+        "track1": [
+          "stripe",
+          "paypal",
+          "solana_prv",
+          "chain_777111"
+        ],
+        "track2": [
+          "solana_prv",
+          "chain_777111"
+        ]
+      },
+      "fiatKeysConfiguredByFounder": {
+        "stripe": false,
+        "paypal": false
+      },
+      "gate23Status": "WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS",
+      "onchainVerifier": {
+        "mode": "DEFAULT_HONEST_VERIFIER",
+        "armed": {
+          "chain_777111": false,
+          "solana_prv": false
+        }
+      },
+      "fvr19": {
+        "walletSigningAllowedForAi": false,
+        "sovereignShieldMutationsByAi": "signAllowed:false",
+        "chain777111WalletMutationsByAi": "signAllowed:false"
+      },
+      "signingKeyId": "fdd99aa0a9ea097c",
+      "credit": "A PROVADIA Production."
+    }
+  },
+  "summary": {
+    "totalChecks": 56,
+    "passed": 55,
+    "failed": [
+      "12_CONSTITUTIONAL_LOCKS_AND_BYTE_IDENTICAL_SYNC"
+    ],
+    "allPass": false,
+    "v78Gates": "11/12",
+    "elapsedSec": 337,
+    "spendUsd": 0,
+    "honesty": "Fiat rails are permitted for Track 1 but unarmed (stripe.env/paypal.env 0 B) → AWAITING_FOUNDER_LIVE_KEYS; Track 2 on-chain confirmations cannot be verified live until the Founder configures treasury receive addresses (default verifier reports this). No payment was taken or simulated on the live system."
+  }
+}

@@ -50,6 +50,11 @@ export function calculateMarketplaceFeeQuote({
 
   // Hologram Ad pricing ($5/day standard, $4/day 7+ days, $3.50/day 30+ days, -10% on PRV/777111)
   if (category === 'hologram_ad') {
+    // v80 Two-Track law: hologram / balcony / elevator / billboard ads are Track 2 (PROVADIA Coin + Chain 777111
+    // only). Fiat quotes are refused here too so no surface can quote an ad on Stripe/PayPal.
+    if (normRail === 'stripe' || normRail === 'paypal') {
+      return { ok: false, httpStatus: 403, errorCode: 'ERR_REGIME_B_FIAT_FORBIDDEN', category, rail: normRail, allowedRails: ['solana_prv', 'chain_777111'], authority: '/api/v80/commerce/quote (unified Two-Track engine)' };
+    }
     const days = BigInt(Math.max(1, Math.round(Number(adDays || 1))));
     const ratePerDayCents = days >= 30n ? 350n : (days >= 7n ? 400n : 500n);
     let totalAdCents = ratePerDayCents * days;

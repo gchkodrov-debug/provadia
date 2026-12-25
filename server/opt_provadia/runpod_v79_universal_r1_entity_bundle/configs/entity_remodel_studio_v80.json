@@ -1,0 +1,24 @@
+{
+  "adapterId": "entity_remodel_studio_v80",
+  "skuId": "ENTITY_REMODEL_STUDIO_V80",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/entity_remodel_studio_v80.jsonl",
+  "datasetJsonlSha256": "e89b5be190da2f68b946195e0f6206fc41284648ee4336100d06dadf6535815f",
+  "rowCount": 960,
+  "holdoutRelPath": "datasets/holdout/entity_remodel_studio_v80_holdout.jsonl",
+  "holdoutJsonlSha256": "689f276a0ed79d163af82b53af71b5095a30cb9ed8bb3f426cce6ad0b12f5f2a",
+  "holdoutRowCount": 41
+}

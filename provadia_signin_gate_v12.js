@@ -89,8 +89,14 @@
     }
   }
 
+  // v80: the anonymous GATE-00 Citizen Passport (sessionStorage 'provadia_citizen_passport') is the single identity;
+  // a passport holder is never asked for email/phone again on legacy world pages.
+  function hasCitizenPassport() {
+    try { return Boolean(window.sessionStorage.getItem('provadia_citizen_passport')); } catch (e) { return false; }
+  }
+
   function isSignedIn() {
-    return Boolean(session && session.sessionToken && (session.email || session.phoneMasked || session.citizenId || session.playerId));
+    return hasCitizenPassport() || Boolean(session && session.sessionToken && (session.email || session.phoneMasked || session.citizenId || session.playerId));
   }
 
   function setStatus(msg, isOk, isErr) {
@@ -261,7 +267,7 @@
       enterBtn.style.opacity = signed ? '1' : '0.45';
       enterBtn.style.cursor = signed ? 'pointer' : 'not-allowed';
       enterBtn.textContent = signed
-        ? ('ENTER THROUGH XENOPHANTOM (' + session.displayName + ')')
+        ? ('ENTER THROUGH XENOPHANTOM (' + (session ? session.displayName : 'Citizen Passport') + ')')
         : 'LOCKED — SIGN IN (9 DOORS) TO ENTER';
     }
     if (xenoEnterBtn) {
@@ -275,7 +281,7 @@
       if (signedBar) {
         signedBar.style.display = 'flex';
         var lbl = document.getElementById('door-signed-label');
-        if (lbl) lbl.textContent = 'Signed in via ' + findDoorLabel(session.provider) + ': ' + session.displayName + ' (' + (session.email || session.phoneMasked || session.citizenId || session.playerId) + ')';
+        if (lbl) lbl.textContent = session ? ('Signed in via ' + findDoorLabel(session.provider) + ': ' + session.displayName + ' (' + (session.email || session.phoneMasked || session.citizenId || session.playerId) + ')') : 'Signed in with your Citizen Passport';
       }
       setStatus('9-DOOR GATE UNLOCKED — Entering PROVADIA Civilization.', true);
     } else if (signedBar) {
@@ -283,7 +289,7 @@
     }
     if (topUser) {
       topUser.style.display = signed ? 'inline-flex' : 'none';
-      topUser.textContent = signed ? ('Resident: ' + session.displayName) : '';
+      topUser.textContent = signed ? ('Resident: ' + (session ? session.displayName : 'Citizen Passport')) : '';
     }
     if (topSignOut) {
       topSignOut.style.display = signed ? 'inline-block' : 'none';

@@ -1,0 +1,10 @@
+[Unit]
+Description=PROVADIA v72.0.0-LIVE 24/7 Autonomous Demand-Research & World Construction Governor
+After=network-online.target provadia-model-agentd.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/provadia-forge
+ExecStart=/usr/bin/node /root/provadia-forge/v72_organism/daemons/autonomous_civilization_governor.mjs
+Nice=15
+MemoryMax=1200M

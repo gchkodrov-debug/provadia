@@ -1,0 +1,511 @@
+{
+  "generatedAtUtc": "2026-12-24T23:43:06.073Z",
+  "api": "https://api.provadiacoin.com",
+  "note": "measured from the VPS itself through nginx (public TLS hostname); browser round-trips from other networks add their own RTT",
+  "rows": [
+    {
+      "sku": "HY-01",
+      "schemaHttp": 200,
+      "schemaMs": 86,
+      "schemaAcao": "*",
+      "requiredInputs": [
+        "arpuMonthlyUsd",
+        "cacUsd"
+      ],
+      "runs": [
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 11,
+          "serverExecutionMs": 0.114,
+          "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+          "receipt": "eb53304fc9484f7e"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 5.2,
+          "serverExecutionMs": 0.096,
+          "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+          "receipt": "a78c5287edf8699e"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 4.6,
+          "serverExecutionMs": 0.114,
+          "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+          "receipt": "c851cc96339ef363"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 4.3,
+          "serverExecutionMs": 0.121,
+          "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+          "receipt": "0639f790006b7e2f"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 5.4,
+          "serverExecutionMs": 0.092,
+          "domainAlgorithm": "COHORT_LTV_CAC_DCF_PAYBACK",
+          "receipt": "9d803713cbed12a6"
+        }
+      ],
+      "allOk": true,
+      "medianRoundTripMs": 5.2,
+      "medianServerExecutionMs": 0.114,
+      "serverUnder50ms": true
+    },
+    {
+      "sku": "SW-222",
+      "schemaHttp": 200,
+      "schemaMs": 7.7,
+      "schemaAcao": "*",
+      "requiredInputs": [
+        "orbit1Km",
+        "orbit2Km"
+      ],
+      "runs": [
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 4.7,
+          "serverExecutionMs": 0.924,
+          "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+          "receipt": "b40233a2798e6584"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 8.6,
+          "serverExecutionMs": 0.112,
+          "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+          "receipt": "a3a12f2798fd1240"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 3.4,
+          "serverExecutionMs": 0.093,
+          "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+          "receipt": "d5ccbe5fc01b9628"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 3.8,
+          "serverExecutionMs": 0.169,
+          "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+          "receipt": "26beec75cae02e05"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 5.9,
+          "serverExecutionMs": 0.088,
+          "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+          "receipt": "085869e61ef82e22"
+        }
+      ],
+      "allOk": true,
+      "medianRoundTripMs": 4.7,
+      "medianServerExecutionMs": 0.112,
+      "serverUnder50ms": true
+    },
+    {
+      "sku": "SW-228",
+      "schemaHttp": 200,
+      "schemaMs": 1.9,
+      "schemaAcao": "*",
+      "requiredInputs": [
+        "spanM",
+        "loadKnM"
+      ],
+      "runs": [
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 3,
+          "serverExecutionMs": 1.015,
+          "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+          "receipt": "8211e069e1749da8"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2.8,
+          "serverExecutionMs": 0.164,
+          "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+          "receipt": "e1ee076f1970cff3"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2,
+          "serverExecutionMs": 0.14,
+          "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+          "receipt": "56aa351d24bc664a"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 1.9,
+          "serverExecutionMs": 0.229,
+          "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+          "receipt": "c2b774c58dfc537b"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2.1,
+          "serverExecutionMs": 0.141,
+          "domainAlgorithm": "SUPERTALL_WIND_PROFILE_SEISMIC_OUTRIGGER_DRIFT_228",
+          "receipt": "4648b314d6d4004a"
+        }
+      ],
+      "allOk": true,
+      "medianRoundTripMs": 2.1,
+      "medianServerExecutionMs": 0.164,
+      "serverUnder50ms": true
+    },
+    {
+      "sku": "AP-01",
+      "schemaHttp": 200,
+      "schemaMs": 3.9,
+      "schemaAcao": "*",
+      "requiredInputs": [
+        "measuredLufs",
+        "durationSec"
+      ],
+      "runs": [
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 3.2,
+          "serverExecutionMs": 0.816,
+          "domainAlgorithm": "ITU_BS1770_LOUDNESS_TRIM_AND_MEZZANINE",
+          "receipt": "5deccfbc42dfcbde"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2,
+          "serverExecutionMs": 0.101,
+          "domainAlgorithm": "ITU_BS1770_LOUDNESS_TRIM_AND_MEZZANINE",
+          "receipt": "4ab8069376ddaac6"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2.1,
+          "serverExecutionMs": 0.097,
+          "domainAlgorithm": "ITU_BS1770_LOUDNESS_TRIM_AND_MEZZANINE",
+          "receipt": "3e5cf4102922fda9"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 1.8,
+          "serverExecutionMs": 0.231,
+          "domainAlgorithm": "ITU_BS1770_LOUDNESS_TRIM_AND_MEZZANINE",
+          "receipt": "141d4e575a8a3aff"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2,
+          "serverExecutionMs": 0.094,
+          "domainAlgorithm": "ITU_BS1770_LOUDNESS_TRIM_AND_MEZZANINE",
+          "receipt": "03432398137665cd"
+        }
+      ],
+      "allOk": true,
+      "medianRoundTripMs": 2,
+      "medianServerExecutionMs": 0.101,
+      "serverUnder50ms": true
+    },
+    {
+      "sku": "#97",
+      "schemaHttp": 200,
+      "schemaMs": 2,
+      "schemaAcao": "*",
+      "requiredInputs": [
+        "chapterCount",
+        "pbkdf2Iter"
+      ],
+      "runs": [
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 5.1,
+          "serverExecutionMs": 3.249,
+          "domainAlgorithm": "CHRONICLE_97_PBKDF2_SHA256_STRETCHING_READER",
+          "receipt": "0abea76b0ee6865d"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 6.1,
+          "serverExecutionMs": 1.576,
+          "domainAlgorithm": "CHRONICLE_97_PBKDF2_SHA256_STRETCHING_READER",
+          "receipt": "d5d43d4c07626fc7"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 4.3,
+          "serverExecutionMs": 1.861,
+          "domainAlgorithm": "CHRONICLE_97_PBKDF2_SHA256_STRETCHING_READER",
+          "receipt": "04598b492ffaf6f8"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 4,
+          "serverExecutionMs": 1.972,
+          "domainAlgorithm": "CHRONICLE_97_PBKDF2_SHA256_STRETCHING_READER",
+          "receipt": "0b121929479681ff"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 3.4,
+          "serverExecutionMs": 1.832,
+          "domainAlgorithm": "CHRONICLE_97_PBKDF2_SHA256_STRETCHING_READER",
+          "receipt": "1730f1222b5207a9"
+        }
+      ],
+      "allOk": true,
+      "medianRoundTripMs": 4.3,
+      "medianServerExecutionMs": 1.861,
+      "serverUnder50ms": true
+    },
+    {
+      "sku": "HA-E01",
+      "schemaHttp": 200,
+      "schemaMs": 2.5,
+      "schemaAcao": "*",
+      "requiredInputs": [
+        "heightM",
+        "widthM"
+      ],
+      "runs": [
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2.8,
+          "serverExecutionMs": 0.875,
+          "domainAlgorithm": "HARMONIC_ATLAS_PLATE_MODES_COINCIDENCE_STC",
+          "receipt": "805c84bed1208652"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 1.7,
+          "serverExecutionMs": 0.106,
+          "domainAlgorithm": "HARMONIC_ATLAS_PLATE_MODES_COINCIDENCE_STC",
+          "receipt": "ad3c8ef77a6330e1"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 1.4,
+          "serverExecutionMs": 0.114,
+          "domainAlgorithm": "HARMONIC_ATLAS_PLATE_MODES_COINCIDENCE_STC",
+          "receipt": "3bf3ff19bd0a0ce0"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2.5,
+          "serverExecutionMs": 0.289,
+          "domainAlgorithm": "HARMONIC_ATLAS_PLATE_MODES_COINCIDENCE_STC",
+          "receipt": "ada144832d12b190"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2.8,
+          "serverExecutionMs": 0.152,
+          "domainAlgorithm": "HARMONIC_ATLAS_PLATE_MODES_COINCIDENCE_STC",
+          "receipt": "da1406e57d5f84f9"
+        }
+      ],
+      "allOk": true,
+      "medianRoundTripMs": 2.5,
+      "medianServerExecutionMs": 0.152,
+      "serverUnder50ms": true
+    },
+    {
+      "sku": "SW-334",
+      "schemaHttp": 200,
+      "schemaMs": 1.7,
+      "schemaAcao": "*",
+      "requiredInputs": [
+        "targetX",
+        "targetZ"
+      ],
+      "runs": [
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 4.5,
+          "serverExecutionMs": 1.686,
+          "domainAlgorithm": "DLS_7DOF_IK_YOSHIKAWA_MANIPULABILITY_GRAVITY_TORQUE_334",
+          "receipt": "33b347f9e7347af1"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2.2,
+          "serverExecutionMs": 0.352,
+          "domainAlgorithm": "DLS_7DOF_IK_YOSHIKAWA_MANIPULABILITY_GRAVITY_TORQUE_334",
+          "receipt": "3e4d4d943dd03590"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 2.3,
+          "serverExecutionMs": 0.292,
+          "domainAlgorithm": "DLS_7DOF_IK_YOSHIKAWA_MANIPULABILITY_GRAVITY_TORQUE_334",
+          "receipt": "2ce3c65bb7e9c9a8"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 1.9,
+          "serverExecutionMs": 0.271,
+          "domainAlgorithm": "DLS_7DOF_IK_YOSHIKAWA_MANIPULABILITY_GRAVITY_TORQUE_334",
+          "receipt": "4b6074ba449b4428"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 4.5,
+          "serverExecutionMs": 1.017,
+          "domainAlgorithm": "DLS_7DOF_IK_YOSHIKAWA_MANIPULABILITY_GRAVITY_TORQUE_334",
+          "receipt": "c27320a86cdaca14"
+        }
+      ],
+      "allOk": true,
+      "medianRoundTripMs": 2.3,
+      "medianServerExecutionMs": 0.352,
+      "serverUnder50ms": true
+    },
+    {
+      "sku": "SW-335",
+      "schemaHttp": 200,
+      "schemaMs": 2.2,
+      "schemaAcao": "*",
+      "requiredInputs": [
+        "rowLimit",
+        "targetMs"
+      ],
+      "runs": [
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 47.4,
+          "serverExecutionMs": 44.615,
+          "domainAlgorithm": "SEEDED_INT32_COLUMNAR_SCAN_BIGINT_GL_INVARIANT_335",
+          "receipt": "7045f5c8ebfada51"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 28.1,
+          "serverExecutionMs": 25.419,
+          "domainAlgorithm": "SEEDED_INT32_COLUMNAR_SCAN_BIGINT_GL_INVARIANT_335",
+          "receipt": "69a9f837b94b0b8c"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 29.3,
+          "serverExecutionMs": 26.713,
+          "domainAlgorithm": "SEEDED_INT32_COLUMNAR_SCAN_BIGINT_GL_INVARIANT_335",
+          "receipt": "5b79f9ca0e86729c"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 31.2,
+          "serverExecutionMs": 28.503,
+          "domainAlgorithm": "SEEDED_INT32_COLUMNAR_SCAN_BIGINT_GL_INVARIANT_335",
+          "receipt": "2c16e0c4f3a673c6"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 33.3,
+          "serverExecutionMs": 30.661,
+          "domainAlgorithm": "SEEDED_INT32_COLUMNAR_SCAN_BIGINT_GL_INVARIANT_335",
+          "receipt": "5e47204dd91ec035"
+        }
+      ],
+      "allOk": true,
+      "medianRoundTripMs": 31.2,
+      "medianServerExecutionMs": 28.503,
+      "serverUnder50ms": true
+    },
+    {
+      "sku": "SW-336",
+      "schemaHttp": 200,
+      "schemaMs": 2.5,
+      "schemaAcao": "*",
+      "requiredInputs": [
+        "lengthM",
+        "beamM"
+      ],
+      "runs": [
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 175.6,
+          "serverExecutionMs": 168.328,
+          "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+          "receipt": "0b33303beba24dc4"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 67.2,
+          "serverExecutionMs": 61.491,
+          "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+          "receipt": "cc4940d0f538d8c4"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 54.2,
+          "serverExecutionMs": 45.301,
+          "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+          "receipt": "fbc2c6c30e6e9dbd"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 61.1,
+          "serverExecutionMs": 54.785,
+          "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+          "receipt": "ea0a4ba430b1f36b"
+        },
+        {
+          "http": 200,
+          "ok": true,
+          "roundTripMs": 51.8,
+          "serverExecutionMs": 46.05,
+          "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+          "receipt": "0f4a0d5576d9d6ed"
+        }
+      ],
+      "allOk": true,
+      "medianRoundTripMs": 61.1,
+      "medianServerExecutionMs": 54.785,
+      "serverUnder50ms": false
+    }
+  ]
+}

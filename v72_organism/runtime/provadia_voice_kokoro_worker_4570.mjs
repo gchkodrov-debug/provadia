@@ -10,6 +10,7 @@ const KOKORO_DIR = process.env.PROVADIA_KOKORO_DIR || '/root/provadia-forge/mode
 const KOKORO_DTYPE = process.env.PROVADIA_KOKORO_DTYPE || 'fp32';
 const MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
 const SAMPLE_RATE = 24000;
+const RECYCLE_MIB = Number(process.env.PROVADIA_KOKORO_RECYCLE_MIB || 1000);
 
 // ---- hard network guard: any attempt to reach a remote host is refused and counted ----
 let blockedExternalFetches = 0;
@@ -49,7 +50,7 @@ function chunkText(text) {
   const out = [];
   let buf = '';
   for (const p of parts) {
-    const target = out.length === 0 ? 40 : 220; // chars
+    const target = out.length === 0 ? 40 : out.length === 1 ? 110 : 220; // chars: progressive so playback never starves
     if ((buf + p).length > target && buf.trim()) { out.push(buf.trim()); buf = p; } else buf += p;
   }
   if (buf.trim()) out.push(buf.trim());
@@ -100,6 +101,9 @@ async function pump() {
     try { await synth(job); } catch (e) { send({ id: job.id, type: 'error', error: String(e && e.message || e).slice(0, 300) }); }
   }
   busy = false;
+  // RAM guard: onnxruntime's CPU arena can creep; recycle the idle worker (hub respawns it warm in ~2-3 s)
+  const rssMiB = process.memoryUsage().rss / 1048576;
+  if (rssMiB > RECYCLE_MIB && queue.length === 0) { send({ type: 'recycle', rssMiB: Math.round(rssMiB) }); setTimeout(() => process.exit(0), 50); }
 }
 
 process.on('message', (m) => {

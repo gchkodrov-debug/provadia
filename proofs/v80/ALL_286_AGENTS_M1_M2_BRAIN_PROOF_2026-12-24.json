@@ -1,0 +1,1277 @@
+{
+  "schema": "provadia.v80.all_286_agents_m1_m2_brain_proof.v1",
+  "startedAtUtc": "2026-12-24T21:45:36.107Z",
+  "generatedAtUtc": "2026-12-24T21:47:25.568Z",
+  "generator": "scripts/prove_v80_286_agents_brain.mjs",
+  "credit": "A PROVADIA Production.",
+  "census": {
+    "totals": {
+      "rosterEntries": 286,
+      "canonicalTarget": 286,
+      "uniqueAgentIds": 286,
+      "uniqueEntityIds": 286,
+      "distinctCharacterIdentities": 284,
+      "byCohort": {
+        "W15_WORKFORCE_238": 238,
+        "LWIN_GOVERNOR_30": 30,
+        "FOUNDING_ENVOY_10_V65_6_PACKAGE_H": 10,
+        "FC021_COMPANION_4": 4,
+        "FLAGSHIP_MIND_4": 4
+      },
+      "cohortCheck": [
+        {
+          "cohort": "W15_WORKFORCE_238",
+          "expected": 238,
+          "actual": 238,
+          "ok": true
+        },
+        {
+          "cohort": "LWIN_GOVERNOR_30",
+          "expected": 30,
+          "actual": 30,
+          "ok": true
+        },
+        {
+          "cohort": "FOUNDING_ENVOY_10_V65_6_PACKAGE_H",
+          "expected": 10,
+          "actual": 10,
+          "ok": true
+        },
+        {
+          "cohort": "FC021_COMPANION_4",
+          "expected": 4,
+          "actual": 4,
+          "ok": true
+        },
+        {
+          "cohort": "FLAGSHIP_MIND_4",
+          "expected": 4,
+          "actual": 4,
+          "ok": true
+        }
+      ]
+    },
+    "sources": {
+      "w15RosterCode": {
+        "path": "/opt/provadia/api_v12/vps_api_server/provadia_archipelago_232_crew_v13.mjs",
+        "sha256": "6cedf4c474229ae520c5a30ca1c3c7d2c70dce8fa6b931754160db77c4a97a91"
+      },
+      "w15PilotConfig": {
+        "path": "/opt/provadia/api_v12/vps_api_server/pilot_interactive_agents.json",
+        "sha256": "b07a87a612d1edb5991ee8d7079600165971f504e2cb44b3bc96b7ee9b4a1902"
+      },
+      "file218Engine": {
+        "path": "/opt/provadia/api_v12/vps_api_server/provadia_rpg_agents_v15.mjs",
+        "sha256": "cbedf9bb206039bc3ac304ed807e1ed4b2090d5bfa59fea8256a6fbc7f419e76"
+      },
+      "institutions29": {
+        "path": "/opt/provadia/api_v12/src/provadia_29_services_and_health_v8_1.mjs",
+        "sha256": "47aa6f93613adb1daa3bc7062930e843a9d2248971cf99fb1295c99afc5755d6"
+      },
+      "lwinCsv": {
+        "path": "/root/provadia-forge/config/sources_v80/lwin_30_world_agents_12_attributes.csv",
+        "sha256": "ea7dd36f3ee2eca94a0d163479f7d824ebeb7e7ca6c65f12ca8dcfa47b9e1926"
+      },
+      "packageHManifest": {
+        "path": "/root/provadia-forge/avatar-wardrobe-v65/provadia_v65_6_10_free_avatars_manifest.json",
+        "sha256": "59e1e0675d0aacc28a0d8842947040c6c192a3fd37e3674b68e74c8d09bd5022"
+      },
+      "fc021Manifest": {
+        "path": "/root/provadia-forge/models/personal_agents_v47/archetypes_manifest_v47.json",
+        "sha256": "9b50383e8771a2ebde2612176523709ab041ac6c4bc2697b7d9a8575f6a0e69e"
+      },
+      "hypercityIndex": {
+        "path": "/root/provadia-forge/v77-hypercity/index.html",
+        "sha256": "c9f579fc20287f3d90a825d8f7447962bca48c33164849199f99bcf697944328"
+      },
+      "worldsManifest": {
+        "path": "/root/provadia-forge/config/v79_173_worlds_multifloor_manifest.json",
+        "sha256": "7d38df10cc8670d8385fa1b7f0301c14bcbf10e03a67e9cd8171bede0d6138b9"
+      },
+      "worldsRegistryCode": {
+        "path": "/root/provadia-forge/v77-hypercity/v79_world_multifloor_registry_173.mjs",
+        "sha256": "7f0ab779b70424ede65b9e8bc2415d6f163e9c0857acbcf555a2f245f633ea5f"
+      },
+      "w15BodyManifest": {
+        "path": "/root/provadia-forge/models/w15_agents/meshy_body_manifest.json",
+        "sha256": "380c527f53d5ca413df157c25a1a24b3d688f390226e93ea9872a2685b2acb26"
+      },
+      "ivoGlb": {
+        "path": "/root/provadia-forge/the_arch/assets/models/ivo_cyborg_master_v44.glb",
+        "sha256": "f3628fcfcf493b1dce5bb97c7d1cd8c9e8a67192dbc45d5ca3d366488caed8cc"
+      }
+    },
+    "driveSources": {
+      "file218Folder": "1f3PLVmISuUF8aly0dUSL1pTWhM8CoQrS",
+      "file218PilotJson": "1QkOOR6WnPXogk3_esMTkZWDOoznbeUIw",
+      "lwinPackageZip": "1ex9Ebla0W0KnebJilLfj9HeQEaWeJqNa (csv/lwin_30_world_agents_12_attributes.csv)",
+      "lwinMasterSpecMd": "1vE-qmGaDwm9PDaGtXs3Ly0rq_yrNEm8Z",
+      "lwinV030Transcript": "1QWX7giIr9u83bV_O4cDsgtCLfGH-irUm"
+    },
+    "honesty": {
+      "gaps": [],
+      "overlaps": [
+        {
+          "agentId": "ENVOY-SKIN-01",
+          "overlapsWith": "W15-001",
+          "kind": "SAME_CHARACTER_SKIN",
+          "note": "Package H SKIN-01 (SOLNIK_MCR0150) is the selectable-skin incarnation of W15-001"
+        },
+        {
+          "agentId": "ENVOY-SKIN-03",
+          "overlapsWith": "FLAGSHIP-IVO-V44",
+          "kind": "SAME_CHARACTER_SKIN",
+          "note": "Package H SKIN-03 (IVO_V44_CYBORG) is the selectable-skin incarnation of FLAGSHIP-IVO-V44"
+        },
+        {
+          "agentId": "FLAGSHIP-SERA-VANE",
+          "overlapsWith": "LWIN-WA26",
+          "kind": "NAMED_IN_GOVERNOR_ID",
+          "note": "LWIN WA26 governor agent_id is \"lwin.wa26.sera_vane_cadastral\"; the LWIN spec keeps Sera Vane as WA26's dedicated real-estate envoy under LCIA-CONTRACT-04, so both are kept as distinct embodied seats"
+        }
+      ],
+      "reconstructedFromSpec": 0
+    },
+    "lwinWorldCrosswalk": [
+      {
+        "wa": "WA01",
+        "name": "The Kingdom of PROVADIA",
+        "w": null,
+        "method": "NO_W_EQUIVALENT -> registry institutional basilica WA-01 (ordered assignment)",
+        "realmId": "WA-01"
+      },
+      {
+        "wa": "WA02",
+        "name": "The Grand Library",
+        "w": null,
+        "method": "NO_W_EQUIVALENT -> registry institutional basilica WA-02 (ordered assignment)",
+        "realmId": "WA-02"
+      },
+      {
+        "wa": "WA03",
+        "name": "The Living Mint",
+        "w": "W02",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-02"
+      },
+      {
+        "wa": "WA04",
+        "name": "Coin Civilization",
+        "w": null,
+        "method": "NO_W_EQUIVALENT -> registry institutional basilica WA-03 (ordered assignment)",
+        "realmId": "WA-03"
+      },
+      {
+        "wa": "WA05",
+        "name": "Umbrella Galaxy",
+        "w": "W03",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-03"
+      },
+      {
+        "wa": "WA06",
+        "name": "The Eternal Archive",
+        "w": "W01",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-01"
+      },
+      {
+        "wa": "WA07",
+        "name": "The Living Agora",
+        "w": "W04",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-04"
+      },
+      {
+        "wa": "WA08",
+        "name": "Chamber of Possibilities (Knock)",
+        "w": "W05",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-05"
+      },
+      {
+        "wa": "WA09",
+        "name": "The Software Factory",
+        "w": "W06",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-06"
+      },
+      {
+        "wa": "WA10",
+        "name": "The Observatory",
+        "w": "W07",
+        "method": "NAME_TOKEN_SUBSET(jaccard=0.50)",
+        "realmId": "W-07"
+      },
+      {
+        "wa": "WA11",
+        "name": "The Time Machine",
+        "w": "W08",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-08"
+      },
+      {
+        "wa": "WA12",
+        "name": "Chamber of Trust",
+        "w": "W09",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-09"
+      },
+      {
+        "wa": "WA13",
+        "name": "My PROVADIA & Genesis Sanctuary",
+        "w": null,
+        "method": "NO_W_EQUIVALENT -> registry institutional basilica WA-04 (ordered assignment)",
+        "realmId": "WA-04"
+      },
+      {
+        "wa": "WA14",
+        "name": "The Living Heart",
+        "w": null,
+        "method": "NO_W_EQUIVALENT -> registry institutional basilica WA-05 (ordered assignment)",
+        "realmId": "WA-05"
+      },
+      {
+        "wa": "WA15",
+        "name": "Intelligence Universe",
+        "w": "W10",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-10"
+      },
+      {
+        "wa": "WA16",
+        "name": "The Underground Mine",
+        "w": "W11",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-11"
+      },
+      {
+        "wa": "WA17",
+        "name": "Space Worlds",
+        "w": "W12",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-12"
+      },
+      {
+        "wa": "WA18",
+        "name": "Social Media Universe",
+        "w": "W13",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-13"
+      },
+      {
+        "wa": "WA19",
+        "name": "The Software Hospital",
+        "w": "W14",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-14"
+      },
+      {
+        "wa": "WA20",
+        "name": "AI Workforce",
+        "w": "W15",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-15"
+      },
+      {
+        "wa": "WA21",
+        "name": "Web3 Services",
+        "w": "W16",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-16"
+      },
+      {
+        "wa": "WA22",
+        "name": "Captain's Outpost",
+        "w": null,
+        "method": "NO_W_EQUIVALENT -> registry institutional basilica WA-06 (ordered assignment)",
+        "realmId": "WA-06"
+      },
+      {
+        "wa": "WA23",
+        "name": "Library of Living Scrolls",
+        "w": null,
+        "method": "NO_W_EQUIVALENT -> registry institutional basilica WA-07 (ordered assignment)",
+        "realmId": "WA-07"
+      },
+      {
+        "wa": "WA24",
+        "name": "OneJobKits World",
+        "w": null,
+        "method": "NO_W_EQUIVALENT -> registry institutional basilica WA-08 (ordered assignment)",
+        "realmId": "WA-08"
+      },
+      {
+        "wa": "WA25",
+        "name": "The Idea Foundry",
+        "w": "W17",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-17"
+      },
+      {
+        "wa": "WA26",
+        "name": "Sovereign Estates",
+        "w": "W18",
+        "method": "NAME_TOKEN_SUBSET(jaccard=0.50)",
+        "realmId": "W-18"
+      },
+      {
+        "wa": "WA27",
+        "name": "Global Merchant Alliance",
+        "w": "W19",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-19"
+      },
+      {
+        "wa": "WA28",
+        "name": "Sovereign Finance",
+        "w": "W20",
+        "method": "MANUAL_OVERRIDE: LWIN spec WA28 purpose = non-custodial wallet/exchange previews == W20 Wallet, Exchange & DeFi",
+        "realmId": "W-20"
+      },
+      {
+        "wa": "WA29",
+        "name": "Blockchain Nervous System",
+        "w": "W21",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-21"
+      },
+      {
+        "wa": "WA30",
+        "name": "Eternal Gallery of NFTs",
+        "w": "W22",
+        "method": "NAME_TOKEN_SUBSET(jaccard=1.00)",
+        "realmId": "W-22"
+      }
+    ],
+    "sourceStatusCounts": {
+      "SOURCED_FROM_LIVE_CODE": 241,
+      "SOURCED_FROM_SPEC_CSV": 30,
+      "SOURCED_FROM_MANIFEST": 14,
+      "SOURCED_FROM_SPEC_AND_REGISTRY": 1
+    }
+  },
+  "stations": {
+    "recomputedSpawnBoxViolations": [],
+    "canonicalSpawnBoxExceptions": [
+      {
+        "agentId": "FLAGSHIP-M1-CYBORG",
+        "x": 4.8,
+        "z": 10,
+        "source": "L2157 spawnMatrixCyborg({ id: 'M1' ... x:4.8, z:10 })"
+      },
+      {
+        "agentId": "FLAGSHIP-M2-CYBORG",
+        "x": -4.8,
+        "z": 8,
+        "source": "L2167 spawnMatrixCyborg({ id: 'M2' ... x:-4.8, z:8 })"
+      }
+    ],
+    "realmsMissingFromRegistry": [],
+    "stationsWithFiniteXYZAndFacing": 286,
+    "distinctRealmsUsed": 41,
+    "byDistrict": {
+      "D01_METROPOLIS": 284,
+      "D09_ARCHIPELAGO_MACHINE_ISLANDS": 2
+    },
+    "byFloor": {
+      "F3": 10,
+      "F1": 275,
+      "F4": 1
+    },
+    "minSameFloorSeparationM": 1.271,
+    "lwinGovernorPodiums": [
+      {
+        "agentId": "LWIN-WA01",
+        "realmId": "WA-01",
+        "x": 80,
+        "y": 0,
+        "z": -240,
+        "facingDeg": 270,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA02",
+        "realmId": "WA-02",
+        "x": 74,
+        "y": 0,
+        "z": -239.051,
+        "facingDeg": 269.265,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA03",
+        "realmId": "W-02",
+        "x": 103.097,
+        "y": 0,
+        "z": -216.875,
+        "facingDeg": 257.358,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA04",
+        "realmId": "WA-03",
+        "x": 0,
+        "y": 0,
+        "z": -186,
+        "facingDeg": 180,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA05",
+        "realmId": "W-03",
+        "x": 49.356,
+        "y": 0,
+        "z": -217.65,
+        "facingDeg": 245.638,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA06",
+        "realmId": "W-01",
+        "x": 79.557,
+        "y": 0,
+        "z": -241.191,
+        "facingDeg": 75,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA07",
+        "realmId": "W-04",
+        "x": 63.817,
+        "y": 0,
+        "z": -191.423,
+        "facingDeg": 232.722,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA08",
+        "realmId": "W-05",
+        "x": 67.227,
+        "y": 0,
+        "z": -216.329,
+        "facingDeg": 250.602,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA09",
+        "realmId": "W-06",
+        "x": 25.128,
+        "y": 0,
+        "z": -192.535,
+        "facingDeg": 207.897,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA10",
+        "realmId": "W-07",
+        "x": 18.004,
+        "y": 0,
+        "z": -239.182,
+        "facingDeg": 267.397,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA11",
+        "realmId": "W-08",
+        "x": 4.085,
+        "y": 0,
+        "z": -247.488,
+        "facingDeg": 331.39,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA12",
+        "realmId": "W-09",
+        "x": -8.376,
+        "y": 0,
+        "z": -186.951,
+        "facingDeg": 171.027,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA13",
+        "realmId": "WA-04",
+        "x": -56.172,
+        "y": 0,
+        "z": -183.828,
+        "facingDeg": 135,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA14",
+        "realmId": "WA-05",
+        "x": -106,
+        "y": 0,
+        "z": -240,
+        "facingDeg": 90,
+        "idleState": {
+          "rhythm": "QUIET",
+          "bpm": null,
+          "rule": "WA14 Living Heart stays QUIET (bpm=null) unless verified WA06-backed work occurs"
+        }
+      },
+      {
+        "agentId": "LWIN-WA15",
+        "realmId": "W-10",
+        "x": -27.886,
+        "y": 0,
+        "z": -217.511,
+        "facingDeg": 128.884,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA16",
+        "realmId": "W-11",
+        "x": -58.085,
+        "y": 0,
+        "z": -227.821,
+        "facingDeg": 101.842,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA17",
+        "realmId": "W-12",
+        "x": -39.103,
+        "y": 0,
+        "z": -202.759,
+        "facingDeg": 133.603,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA18",
+        "realmId": "W-13",
+        "x": -68.566,
+        "y": 0,
+        "z": -199.051,
+        "facingDeg": 120.847,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA19",
+        "realmId": "W-14",
+        "x": -100.209,
+        "y": 0,
+        "z": -206.276,
+        "facingDeg": 108.6,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA20",
+        "realmId": "W-15",
+        "x": -53.457,
+        "y": 0,
+        "z": -233.273,
+        "facingDeg": 260.912,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA21",
+        "realmId": "W-16",
+        "x": -80.023,
+        "y": 0,
+        "z": -248.574,
+        "facingDeg": 83.884,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA22",
+        "realmId": "WA-06",
+        "x": -38.172,
+        "y": 0,
+        "z": -278.172,
+        "facingDeg": 45,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA23",
+        "realmId": "WA-07",
+        "x": 0,
+        "y": 0,
+        "z": -320,
+        "facingDeg": 0,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA24",
+        "realmId": "WA-08",
+        "x": 75.172,
+        "y": 0,
+        "z": -315.172,
+        "facingDeg": 315,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA25",
+        "realmId": "W-17",
+        "x": -100.209,
+        "y": 0,
+        "z": -273.724,
+        "facingDeg": 71.4,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA26",
+        "realmId": "W-18",
+        "x": -46.57,
+        "y": 0,
+        "z": -267.942,
+        "facingDeg": 59.036,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA27",
+        "realmId": "W-19",
+        "x": -58.101,
+        "y": 0,
+        "z": -295.244,
+        "facingDeg": 46.444,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA28",
+        "realmId": "W-20",
+        "x": -59.748,
+        "y": 0,
+        "z": -327.694,
+        "facingDeg": 34.267,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA29",
+        "realmId": "W-21",
+        "x": -19.55,
+        "y": 0,
+        "z": -290.272,
+        "facingDeg": 21.251,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      },
+      {
+        "agentId": "LWIN-WA30",
+        "realmId": "W-22",
+        "x": -13.335,
+        "y": 0,
+        "z": -319.056,
+        "facingDeg": 9.574,
+        "idleState": {
+          "rhythm": "ON_DUTY"
+        }
+      }
+    ],
+    "samples": [
+      {
+        "agentId": "W15-001",
+        "name": "Solnik MCR-0150",
+        "station": {
+          "districtId": "D01_METROPOLIS",
+          "realmId": "W-15",
+          "buildingId": "W15_238_AGENT_OPS",
+          "floorId": "F3",
+          "x": -49,
+          "y": 20,
+          "z": -234,
+          "facingRad": -1.571,
+          "facingDeg": 270,
+          "placementRule": "ring(radius=9,index=0/10,phase=0)",
+          "insideSpawnBox": false
+        }
+      },
+      {
+        "agentId": "W15-002",
+        "name": "Hermes",
+        "station": {
+          "districtId": "D01_METROPOLIS",
+          "realmId": "W-15",
+          "buildingId": "W15_238_AGENT_OPS",
+          "floorId": "F3",
+          "x": -50.719,
+          "y": 20,
+          "z": -228.71,
+          "facingRad": -2.199,
+          "facingDeg": 234,
+          "placementRule": "ring(radius=9,index=1/10,phase=0)",
+          "insideSpawnBox": false
+        }
+      },
+      {
+        "agentId": "W15-007",
+        "name": "Pi Agent",
+        "station": {
+          "districtId": "D01_METROPOLIS",
+          "realmId": "W-15",
+          "buildingId": "W15_238_AGENT_OPS",
+          "floorId": "F3",
+          "x": -65.281,
+          "y": 20,
+          "z": -239.29,
+          "facingRad": 0.942,
+          "facingDeg": 54,
+          "placementRule": "ring(radius=9,index=6/10,phase=0)",
+          "insideSpawnBox": false
+        }
+      },
+      {
+        "agentId": "W15-008",
+        "name": "Lyra Thalassos",
+        "station": {
+          "districtId": "D01_METROPOLIS",
+          "realmId": "W-01",
+          "buildingId": "W-01_CITADEL",
+          "floorId": "F1",
+          "x": 95,
+          "y": 0,
+          "z": -240,
+          "facingRad": -1.571,
+          "facingDeg": 270,
+          "placementRule": "ring(radius=11,index=0/9,phase=0)",
+          "insideSpawnBox": false
+        }
+      },
+      {
+        "agentId": "W15-238",
+        "name": "Cyrus Pelage",
+        "station": {
+          "districtId": "D01_METROPOLIS",
+          "realmId": "W-29",
+          "buildingId": "W-29_CITADEL",
+          "floorId": "F1",
+          "x": 115.426,
+          "y": 0,
+          "z": -271.071,
+          "facingRad": -0.873,
+          "facingDeg": 310,
+          "placementRule": "ring(radius=11,index=8/9,phase=0)",
+          "insideSpawnBox": false
+        }
+      },
+      {
+        "agentId": "ENVOY-SKIN-10",
+        "name": "Vasilisa Firebird Phoenix",
+        "station": {
+          "districtId": "D01_METROPOLIS",
+          "realmId": "W-25",
+          "buildingId": "W-25_ENVOY_PLAZA",
+          "floorId": "F1",
+          "x": 53.416,
+          "y": 0,
+          "z": -307.058,
+          "facingRad": -2.02,
+          "facingDeg": 244.286,
+          "placementRule": "ring(radius=16,index=0/1,phase=0.449)",
+          "insideSpawnBox": false
+        }
+      },
+      {
+        "agentId": "FC021-ASTRAL-NAVIGATOR",
+        "name": "Astral Navigator Construct",
+        "station": {
+          "districtId": "D01_METROPOLIS",
+          "realmId": "WA-04",
+          "buildingId": "WA13_SANCTUARY_COMPANION_BAY@WA-04",
+          "floorId": "F1",
+          "x": -68.192,
+          "y": 0,
+          "z": -190.192,
+          "facingRad": 0.785,
+          "facingDeg": 45,
+          "placementRule": "ring(radius=13,index=2/4,phase=0.785)",
+          "insideSpawnBox": false
+        }
+      },
+      {
+        "agentId": "FLAGSHIP-SERA-VANE",
+        "name": "Sera Vane",
+        "station": {
+          "districtId": "D01_METROPOLIS",
+          "realmId": "W-18",
+          "buildingId": "WA26_LEVEL180_CROWN_PENTHOUSE",
+          "floorId": "F4",
+          "x": -50,
+          "y": 32,
+          "z": -264,
+          "facingRad": 3.142,
+          "facingDeg": 180,
+          "placementRule": "ring(radius=6,index=0/1,phase=1.571)",
+          "insideSpawnBox": false
+        }
+      },
+      {
+        "agentId": "FLAGSHIP-IVO-V44",
+        "name": "Ivo v44",
+        "station": {
+          "districtId": "D01_METROPOLIS",
+          "realmId": "W-06",
+          "buildingId": "W-06_IVO_V44_CORNER",
+          "floorId": "F1",
+          "x": 36.5,
+          "y": 0,
+          "z": -172.546,
+          "facingRad": -2.618,
+          "facingDeg": 210,
+          "placementRule": "ring(radius=19,index=0/1,phase=1.047)",
+          "insideSpawnBox": false
+        }
+      }
+    ]
+  },
+  "sceneGraph": {
+    "db": "/opt/provadia/data/provadia_entity_scene_graph.sqlite",
+    "class07Total": 292,
+    "class07WithV80AgentId": 286,
+    "rosterEntityIdsPresent": 286,
+    "wa14Row": {
+      "entity_id": "CLASS07_V80_LWIN_WA14",
+      "world_id": "D01_METROPOLIS",
+      "building_id": "WA14_COMMAND_PODIUM@WA-05",
+      "floor_id": "F1",
+      "current_state_json": "{\"agentId\":\"LWIN-WA14\",\"displayName\":\"The Living Heart Governor\",\"cohort\":\"LWIN_GOVERNOR_30\",\"realmId\":\"WA-05\",\"position\":{\"x\":-106,\"y\":0,\"z\":-240},\"facingRad\":1.571,\"active\":true,\"nameplateCullM\":18,\"brainPrimary\":\"M1_4681\",\"idleState\":{\"rhythm\":\"QUIET\",\"bpm\":null,\"rule\":\"WA14 Living Heart stays QUIET (bpm=null) unless verified WA06-backed work occurs\"}}"
+    },
+    "legacySupersededRows": [
+      {
+        "entity_id": "CLASS07_AGENT_SOLNIK_MCR_0150",
+        "s": "CLASS07_W15_AGENT_001"
+      },
+      {
+        "entity_id": "CLASS07_AGENT_FC021_ARIA",
+        "s": "CLASS07_V80_FC021_* (GLB-backed archetypes; legacy name had no source)"
+      },
+      {
+        "entity_id": "CLASS07_AGENT_FC021_KAEL",
+        "s": "CLASS07_V80_FC021_* (GLB-backed archetypes; legacy name had no source)"
+      },
+      {
+        "entity_id": "CLASS07_AGENT_FC021_LYRA",
+        "s": "CLASS07_V80_FC021_* (GLB-backed archetypes; legacy name had no source)"
+      },
+      {
+        "entity_id": "CLASS07_AGENT_FC021_ORION",
+        "s": "CLASS07_V80_FC021_* (GLB-backed archetypes; legacy name had no source)"
+      }
+    ],
+    "contractFields": [
+      "entity_id",
+      "entity_class",
+      "world_id",
+      "building_id",
+      "floor_id",
+      "current_state_json",
+      "deterministic_actions_json",
+      "owner_passport",
+      "parent_coordinator_json",
+      "source_path",
+      "verified_at_utc"
+    ]
+  },
+  "http": {
+    "roster": {
+      "url": "https://api.provadiacoin.com/api/rpg/agents/roster",
+      "status": 200,
+      "bytes": 191785,
+      "sha256": "76c25194f433cd652de0c35b904e930409e5d063b0524707e61a2a9c111093a5",
+      "wallMs": 88.77,
+      "returned": 286,
+      "totals": {
+        "W15_WORKFORCE_238": 238,
+        "LWIN_GOVERNOR_30": 30,
+        "FOUNDING_ENVOY_10_V65_6_PACKAGE_H": 10,
+        "FC021_COMPANION_4": 4,
+        "FLAGSHIP_MIND_4": 4
+      },
+      "rosterSha256": "e980032d2174b3ce084c4e689c3ef6b3abf50afbe693db1ffa1cf164f0618d02"
+    },
+    "rosterFull": {
+      "status": 200,
+      "bytes": 801246,
+      "returned": 286
+    },
+    "agentById": {
+      "url": "https://api.provadiacoin.com/api/rpg/agents/LWIN-WA14",
+      "status": 200,
+      "agentId": "LWIN-WA14",
+      "idleState": {
+        "rhythm": "QUIET",
+        "bpm": null,
+        "rule": "WA14 Living Heart stays QUIET (bpm=null) unless verified WA06-backed work occurs"
+      }
+    },
+    "unknownAgent": {
+      "url": "https://api.provadiacoin.com/api/rpg/agents/W15-999",
+      "status": 404,
+      "error": "AGENT_NOT_FOUND"
+    },
+    "legacyNumericRoutesStillOnFile218Engine": {
+      "url": "https://api.provadiacoin.com/api/rpg/agents/pilot",
+      "status": 200,
+      "schemaVersion": "45.0.0-all-29-worlds"
+    }
+  },
+  "fallbackLatency": {
+    "inProcessBuildDutyCardMs": {
+      "n": 286,
+      "min": 0.006,
+      "p50": 0.013,
+      "p90": 0.019,
+      "p95": 0.023,
+      "p99": 0.257,
+      "max": 1.899,
+      "under50ms": 286
+    },
+    "gatewayServerLatencyMs_all286_loopback": {
+      "n": 286,
+      "min": 0.031,
+      "p50": 0.055,
+      "p90": 0.09,
+      "p95": 0.112,
+      "p99": 1.046,
+      "max": 4.311,
+      "under50ms": 286
+    },
+    "gatewayClientWallMs_all286_loopback": {
+      "n": 286,
+      "min": 0.76,
+      "p50": 1.22,
+      "p90": 2.3,
+      "p95": 3.84,
+      "p99": 8,
+      "max": 30.17,
+      "under50ms": 286
+    },
+    "modes": {
+      "SHIFT_BARK_CACHE": 60,
+      "DUTY_CARD_OFFLINE": 226
+    },
+    "publicHttpsServerLatencyMs_sample": {
+      "n": 29,
+      "min": 0.082,
+      "p50": 0.101,
+      "p90": 0.114,
+      "p95": 0.118,
+      "p99": 0.122,
+      "max": 0.122,
+      "under50ms": 29
+    },
+    "publicHttpsClientWallMs_sample": {
+      "n": 29,
+      "min": 2.33,
+      "p50": 3.14,
+      "p90": 5.67,
+      "p95": 6.16,
+      "p99": 6.82,
+      "max": 6.82,
+      "under50ms": 29
+    },
+    "publicStatusCounts": {
+      "200": 29
+    },
+    "publicSampleSize": 29,
+    "injectionFirewall": {
+      "status": 200,
+      "mode": "FIREWALL_BLOCKED_INJECTION",
+      "latencyMs": 0.08,
+      "matchedRules": [
+        "INJ_RULE_1",
+        "INJ_RULE_4"
+      ]
+    }
+  },
+  "liveHardTimeoutTurns": [
+    {
+      "agentId": "W15-001",
+      "status": 200,
+      "wallMs": 1814.89,
+      "serverLatencyMs": 1801.444,
+      "mode": "SHIFT_BARK_CACHE",
+      "modelUsed": null,
+      "attempts": [
+        {
+          "modelId": "M1_4681",
+          "ok": false,
+          "error": "HARD_TIMEOUT_ABORTED",
+          "ttftMs": null,
+          "elapsedMs": 1797.6,
+          "stoppedEarlyAtSentence": false
+        }
+      ],
+      "utterance": "All six captains are cycling cleanly on the sunset plaza. Pick one real job and we'll see what you're made of.",
+      "externalCalls": 0
+    },
+    {
+      "agentId": "LWIN-WA20",
+      "status": 200,
+      "wallMs": 1804.69,
+      "serverLatencyMs": 1800.932,
+      "mode": "SHIFT_BARK_CACHE",
+      "modelUsed": null,
+      "attempts": [
+        {
+          "modelId": "M1_4681",
+          "skipped": "SLOT_BUSY",
+          "probe": "LLAMA_SLOTS"
+        },
+        {
+          "modelId": "M2_4682",
+          "ok": false,
+          "error": "HARD_TIMEOUT_ABORTED",
+          "ttftMs": null,
+          "elapsedMs": 1790.7,
+          "stoppedEarlyAtSentence": false
+        }
+      ],
+      "utterance": "Governs bounded specialist workflows under MIOS (PG-071) and FT-06 NOMOS-HYPERVISOR lease supervision",
+      "externalCalls": 0
+    },
+    {
+      "agentId": "W15-008",
+      "status": 200,
+      "wallMs": 15.32,
+      "serverLatencyMs": 12.194,
+      "mode": "SHIFT_BARK_CACHE",
+      "modelUsed": null,
+      "attempts": [
+        {
+          "modelId": "M2_4682",
+          "skipped": "SLOT_BUSY",
+          "probe": "LLAMA_SLOTS"
+        },
+        {
+          "modelId": "M1_4681",
+          "skipped": "SLOT_BUSY",
+          "probe": "LLAMA_SLOTS"
+        }
+      ],
+      "utterance": "Kieran wants thicker iron locks on the index alcove; I say an archive nobody can walk through isn't alive.",
+      "externalCalls": 0
+    },
+    {
+      "agentId": "FC021-SOVEREIGN-ARTISAN",
+      "status": 200,
+      "wallMs": 9.15,
+      "serverLatencyMs": 5.808,
+      "mode": "SHIFT_BARK_CACHE",
+      "modelUsed": null,
+      "attempts": [
+        {
+          "modelId": "M2_4682",
+          "skipped": "SLOT_BUSY",
+          "probe": "LLAMA_SLOTS"
+        },
+        {
+          "modelId": "M1_4681",
+          "skipped": "SLOT_BUSY",
+          "probe": "LLAMA_SLOTS"
+        }
+      ],
+      "utterance": "Sovereign Master Artisan standing by in the companion bay. Say the word and I'll walk with you.",
+      "externalCalls": 0
+    }
+  ],
+  "dialogueTelemetry": {
+    "ok": true,
+    "turns": 320,
+    "liveModelTurns": 0,
+    "fallbackTurns": 319,
+    "firewallBlocks": 1,
+    "primaryBusySkips": 3,
+    "secondaryUsed": 0,
+    "modelTimeouts": 2,
+    "modelErrors": 0,
+    "schemaRejections": 0,
+    "startedAtUtc": "2026-12-24T21:44:47.924Z",
+    "fallbackLatencyMs": {
+      "n": 320,
+      "p50": 0.057,
+      "p95": 0.118,
+      "p99": 5.808,
+      "max": 1801.444
+    },
+    "liveLatencyMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "modelEndpoints": {
+      "M1_4681": {
+        "url": "http://127.0.0.1:4681",
+        "label": "Model #1"
+      },
+      "M2_4682": {
+        "url": "http://127.0.0.1:4682",
+        "label": "Model #2"
+      }
+    },
+    "externalEndpoints": []
+  },
+  "realLocalModelReplies": [
+    {
+      "agentId": "W15-001",
+      "name": "Solnik MCR-0150",
+      "modelId": "M1_4681",
+      "ok": true,
+      "text": "I monitor the plaza's stability and ensure all systems align with PROVADIA's protocols.",
+      "ttftMs": 7182.2,
+      "elapsedMs": 34006.5,
+      "stoppedEarlyAtSentence": true,
+      "error": null,
+      "budgetMs": 150000,
+      "note": "offline sample with an extended budget to measure real CPU latency; the live /talk route keeps the hard 1,800 ms budget"
+    },
+    {
+      "agentId": "LWIN-WA06",
+      "name": "The Eternal Archive Governor",
+      "modelId": "M1_4681",
+      "ok": true,
+      "text": "I'm cataloging the last entries of the fallen empire's final scribe.",
+      "ttftMs": 5008.9,
+      "elapsedMs": 6324.6,
+      "stoppedEarlyAtSentence": true,
+      "error": null,
+      "budgetMs": 150000,
+      "note": "offline sample with an extended budget to measure real CPU latency; the live /talk route keeps the hard 1,800 ms budget"
+    },
+    {
+      "agentId": "W15-004",
+      "name": "Muse",
+      "modelId": "M1_4681",
+      "ok": true,
+      "text": "Reviewing the latest infrastructure proposals for the eastern quadrant.",
+      "ttftMs": 4195.3,
+      "elapsedMs": 5321.3,
+      "stoppedEarlyAtSentence": true,
+      "error": null,
+      "budgetMs": 150000,
+      "note": "offline sample with an extended budget to measure real CPU latency; the live /talk route keeps the hard 1,800 ms budget"
+    },
+    {
+      "agentId": "W15-008",
+      "name": "Lyra Thalassos",
+      "modelId": "M2_4682",
+      "ok": true,
+      "text": "Drafting the vaulted ceiling geometry for the Hall of Living Scrolls—must keep the sightlines to the Archive unobstructed, of course.",
+      "ttftMs": 21658.2,
+      "elapsedMs": 28661.9,
+      "stoppedEarlyAtSentence": true,
+      "error": null,
+      "budgetMs": 150000,
+      "note": "offline sample with an extended budget to measure real CPU latency; the live /talk route keeps the hard 1,800 ms budget"
+    },
+    {
+      "agentId": "FC021-SOVEREIGN-ARTISAN",
+      "name": "Sovereign Master Artisan",
+      "modelId": "M2_4682",
+      "ok": true,
+      "text": "I am tending to the wild garden and guiding visitors at WA-04 F1.",
+      "ttftMs": 16950.4,
+      "elapsedMs": 19177,
+      "stoppedEarlyAtSentence": true,
+      "error": null,
+      "budgetMs": 150000,
+      "note": "offline sample with an extended budget to measure real CPU latency; the live /talk route keeps the hard 1,800 ms budget"
+    },
+    {
+      "agentId": "FLAGSHIP-IVO-V44",
+      "name": "Ivo v44",
+      "modelId": "M2_4682",
+      "ok": true,
+      "text": "I’m calibrating the salt-stone shunt harmonics at W-06 F1, keeping the resonance steady for the next traveler.",
+      "ttftMs": 4173.7,
+      "elapsedMs": 7184.2,
+      "stoppedEarlyAtSentence": true,
+      "error": null,
+      "budgetMs": 150000,
+      "note": "offline sample with an extended budget to measure real CPU latency; the live /talk route keeps the hard 1,800 ms budget"
+    }
+  ],
+  "zeroExternalEndpoints": {
+    "v80RouteFilesUrlScan": [
+      {
+        "file": "/root/provadia-forge/src/agents/v80_embodied_agents_brain.mjs",
+        "urls": [
+          "http://127.0.0.1:4681",
+          "http://127.0.0.1:4682"
+        ],
+        "nonLoopback": []
+      },
+      {
+        "file": "/root/provadia-forge/config/v80_286_embodied_agents_roster.json",
+        "urls": [
+          "http://127.0.0.1:4681",
+          "http://127.0.0.1:4682"
+        ],
+        "nonLoopback": []
+      }
+    ],
+    "rosterBrainEndpoints": [
+      "http://127.0.0.1:4681",
+      "http://127.0.0.1:4682"
+    ],
+    "rosterAgentsWithExternalEndpoints": 0,
+    "responsesExternalCallsField": [
+      0
+    ],
+    "legacyFile218TalkPath": {
+      "file": "/opt/provadia/api_v12/vps_api_server/provadia_rpg_agents_v15.mjs",
+      "sha256": "02b2951b16652bc54bf703e4716491cd5ec11b7f0c37f1e3b370bf467892cef9",
+      "talkToAgentCallsModelPlantCallFastSyncModel": false,
+      "talkToAgentCallsLocalSovereignModelV80": true,
+      "localModelUrls": "V80_LOCAL_MODEL_URLS = Object.freeze({ M1_4681: 'http://127.0.0.1:4681', M2_4682: 'http://127.0.0.1:4682' })",
+      "caveat": "The legacy background shift-bark refresher (refreshShiftBarkCacheAsync) still uses the model plant async roads to refresh its bark cache; it is not in the player turn, and the v80 /api/rpg/agents/:id/talk route never reads that cache (its fallback barks come from the static roster)."
+    }
+  }
+}

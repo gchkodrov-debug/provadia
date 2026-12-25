@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <title>PROVADIA — House Panels Workspace (Telegram · Customer Support · 4 Small Panels Row)</title>
-<meta name="description" content="PROVADIA House Panels Workspace: direct Telegram Customer Service (@OneJobKitsBot), Customer Support living-seat desk, and 4 official community &amp; review panels (Discord, Reddit, Trustpilot, Judge.me) with Citizen Arrangement Law." />
+<meta name="description" content="PROVADIA House Panels Workspace: direct Telegram Customer Service (@ProvadiaSupportBot), Customer Support living-seat desk, and 4 official community &amp; review panels (Discord, Reddit, Trustpilot, Judge.me) with Citizen Arrangement Law." />
 <link rel="stylesheet" href="/css/provadia_screens_v18.css" />
 <style>
   .hp-wrap { max-width: 1380px; margin: 0 auto; padding: 20px 18px 60px; }
@@ -137,11 +137,11 @@
       </div>
       <div>
         <h1>PROVADIA House Panels — Unified Citizen Workspace</h1>
-        <p>Direct Telegram Customer Service (<code>@OneJobKitsBot</code>), <strong>Customer Support</strong> (5-minute living-seat watch), and the <strong>4 Small Panels Row</strong> (Discord, Reddit, Trustpilot, Judge.me) — every panel works whole and is draggable, zoomable &amp; resizable via Citizen Arrangement Law.</p>
+        <p>Direct Telegram Customer Service (<code>@ProvadiaSupportBot</code>), <strong>Customer Support</strong> (5-minute living-seat watch), and the <strong>4 Small Panels Row</strong> (Discord, Reddit, Trustpilot, Judge.me) — every panel works whole and is draggable, zoomable &amp; resizable via Citizen Arrangement Law.</p>
       </div>
     </div>
     <div class="btn-row">
-      <a class="btn cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Talk to us on Telegram</a>
+      <a class="btn cyan" href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener noreferrer">Talk to us on Telegram</a>
       <a class="btn" href="/support_panel.html">Customer Support</a>
       <button class="btn mint" id="btn-refresh-house" type="button">Refresh All 6 Agents</button>
     </div>
@@ -157,16 +157,16 @@
         <h2>Item 9 · Telegram Direct Customer Service</h2>
         <div class="btn-row">
           <span class="badge" id="hp-tg-badge">READY</span>
-          <a class="btn sm cyan" href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">Talk to us on Telegram</a>
+          <a class="btn sm cyan" href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener noreferrer">Talk to us on Telegram</a>
         </div>
       </div>
-      <div class="kv"><strong>Direct Customer Line:</strong> <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">https://t.me/OneJobKitsBot</a> · <strong>House Desk:</strong> <code>AGENT_PANEL_TELEGRAM</code></div>
+      <div class="kv"><strong>Direct Customer Line:</strong> <a href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener noreferrer">https://t.me/ProvadiaSupportBot</a> · <strong>House Desk:</strong> <code>AGENT_PANEL_TELEGRAM</code></div>
       <form class="mini-form" id="hp-tg-form">
-        <input id="hp-tg-input" type="text" placeholder="Message @OneJobKitsBot directly..." required />
+        <input id="hp-tg-input" type="text" placeholder="Message @ProvadiaSupportBot directly..." required />
         <button class="btn sm cyan" type="submit">Send &rarr;</button>
       </form>
       <div class="mini-feed" id="hp-tg-feed">
-        <div class="mini-msg">Connected to @OneJobKitsBot &mdash; tap <strong>Talk to us on Telegram</strong> or send a message above.</div>
+        <div class="mini-msg">Connected to @ProvadiaSupportBot &mdash; tap <strong>Talk to us on Telegram</strong> or send a message above.</div>
       </div>
     </article>
 
@@ -296,14 +296,14 @@ async function refreshAllPanels() {
     const msgs = (hist.messages || hist.items || []).slice(-6);
     document.getElementById('hp-tg-feed').innerHTML = msgs.length
       ? msgs.map((m) => {
-          const isHouse = m.direction === 'outbound' || m.role === 'house' || m.role === 'assistant' || m.sender === '@OneJobKitsBot';
-          return `<div class="mini-msg ${isHouse ? 'house' : ''}"><strong>${escapeHtml(m.sender || m.from || (isHouse ? '@OneJobKitsBot' : 'Citizen'))}:</strong> ${escapeHtml(m.text || m.message || '')}</div>`;
+          const isHouse = m.direction === 'outbound' || m.role === 'house' || m.role === 'assistant' || m.sender === '@ProvadiaSupportBot';
+          return `<div class="mini-msg ${isHouse ? 'house' : ''}"><strong>${escapeHtml(m.sender || m.from || (isHouse ? '@ProvadiaSupportBot' : 'Citizen'))}:</strong> ${escapeHtml(m.text || m.message || '')}</div>`;
         }).join('')
-      : '<div class="mini-msg">Send a message above to test @OneJobKitsBot live!</div>';
+      : '<div class="mini-msg">Send a message above to test @ProvadiaSupportBot live!</div>';
   } catch (e) {
     document.getElementById('hp-tg-badge').textContent = 'DIRECT DOOR READY';
     document.getElementById('hp-tg-badge').className = 'badge cyan';
-    document.getElementById('hp-tg-feed').innerHTML = '<div class="mini-msg">Direct Telegram door active at <a href="https://t.me/OneJobKitsBot" target="_blank" rel="noopener noreferrer">t.me/OneJobKitsBot</a>.</div>';
+    document.getElementById('hp-tg-feed').innerHTML = '<div class="mini-msg">Direct Telegram door active at <a href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener noreferrer">t.me/ProvadiaSupportBot</a>.</div>';
   }
 
   // 2) Support
@@ -390,7 +390,7 @@ refreshAllPanels();
 </script>
 <noscript>
   <div class="prv-noscript-seo" style="max-width:1100px;margin:16px auto;padding:16px;color:#dcebf7;background:#08121f;border:1px solid #e2bc6b;border-radius:10px;">
-    <strong>PROVADIA House Panels Workspace:</strong> Direct Telegram Customer Service (@OneJobKitsBot), 5-minute living-seat Customer Support, and official Discord, Reddit, Trustpilot, and Judge.me doors.
+    <strong>PROVADIA House Panels Workspace:</strong> Direct Telegram Customer Service (@ProvadiaSupportBot), 5-minute living-seat Customer Support, and official Discord, Reddit, Trustpilot, and Judge.me doors.
   </div>
 </noscript>
 </body>

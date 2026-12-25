@@ -22,7 +22,7 @@
 - **12 / 12** read-only local `/opt/provadia/media/skins_v45/*.mp4` sliced into **240 WebP frames @ 30fps**.
 - **47** read-only existing `/opt/provadia/media/surfer240_v55` WebP packs indexed/symlinked.
 - Complete **247-skin zero-overlap manifest:** `v72_organism/surfer_packs_247/manifest_247_skins.json`.
-- Generated **79** standalone 10-Part Living Product Showroom HTML pages (`v72_organism/showrooms/suite_143.html` .. `suite_221.html` + `index.html`) using Dallas Clounch's 5-step HTML5 `<canvas>` `#050505` radial alpha-feather recipe (**0 `<video>` tags**, **0 dead buttons**, `STRICT_MODULE_BOUNDARY: true`, exact BigInt Two-Regime pricing, `FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL`).
+- Generated **79** standalone 10-Part Living Product Showroom HTML pages (`v72_organism/showrooms/suite_143.html` .. `suite_221.html` + `index.html`) using PROVADIA Living Signature's 5-step HTML5 `<canvas>` `#050505` radial alpha-feather recipe (**0 `<video>` tags**, **0 dead buttons**, `STRICT_MODULE_BOUNDARY: true`, exact BigInt Two-Regime pricing, `FOUNDER_LIVE_CHECKOUT_GATE = REHEARSAL`).
 
 ---
 

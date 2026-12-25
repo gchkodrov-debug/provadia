@@ -1,0 +1,135 @@
+{
+ "out": "/root/provadia-forge/proofs/v80/screens/v80_04_drivable_luxury_car_and_gp01_glb_racecars_exterior_1920x1080.png",
+ "ms": 29873,
+ "res": {
+  "mode": "cinematic",
+  "zone": null,
+  "bus": {
+   "s": 14578,
+   "v": 0,
+   "state": "drive",
+   "stop": "GP01_PADDOCK"
+  },
+  "maglev": {
+   "x": 0,
+   "kmh": 0,
+   "state": "dwell"
+  },
+  "ai": [
+   288,
+   295,
+   302,
+   308
+  ]
+ },
+ "info": {
+  "fpsHud": "24 TURBO",
+  "fpsValue": 24,
+  "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "v80Stats": {
+   "ready": true,
+   "modules": {
+    "pbr": "failed:makeNoise is not defined",
+    "architecture": "failed:v80 pbr library not mounted",
+    "characters": "failed:v80 pbr library not mounted",
+    "vehicles": "mounted",
+    "starport": "mounted",
+    "kinetic": "mounted",
+    "remodel": "disabled",
+    "commerce": "mounted",
+    "vaultPortals": "disabled"
+   }
+  },
+  "vehicles": {
+   "module": "v80_vehicles_transit_and_drive_controller",
+   "built": true,
+   "glbLoaded": 5,
+   "glbErrors": [],
+   "meshes": 263,
+   "cars": 3,
+   "aiCars": 4,
+   "bus": true,
+   "maglev": true,
+   "solverCalls": 0,
+   "solverLog": [],
+   "deedButtons": [],
+   "timings": {
+    "init": 0,
+    "env": 8,
+    "ownTex": 106,
+    "mat_gold": 0,
+    "mat_bgold": 0,
+    "mat_marble": 2319,
+    "mat_obsidian": 49,
+    "mat_glass": 0,
+    "tex": 2474,
+    "ground": 2507,
+    "asphalt": 2539,
+    "kerbs": 2547,
+    "barriers": 2630,
+    "pavilion": 2646,
+    "viaduct": 2662,
+    "busroute": 2718,
+    "zones": 2718,
+    "ai": 2720
+   },
+   "circuitLengthM": 2235,
+   "busRouteLengthM": 16965,
+   "turbo": true,
+   "errors": []
+  },
+  "starport": {
+   "module": "v80_starport_shuttle_and_orbital_city",
+   "built": true,
+   "shuttleGlb": true,
+   "flight": {
+    "phase": "docked-starport",
+    "t": 0,
+    "alt": 0,
+    "speed": 0
+   },
+   "launches": 0,
+   "returns": 0,
+   "solverCalls": 0,
+   "telemetryOk": {
+    "sw224": false,
+    "sw222": false,
+    "sw225": false,
+    "sw223": false
+   },
+   "mirror": {
+    "reflector": true,
+    "textureSize": 256
+   },
+   "rings": 3,
+   "weapons": 0,
+   "errors": []
+  },
+  "drawCalls": null
+ },
+ "fpsMeasured": {
+  "rafFrames": 4,
+  "seconds": 2.96,
+  "rafFps": 1.35,
+  "hudFps": "24 TURBO"
+ },
+ "consoleErrorsTotal": 6,
+ "worldBConsoleErrors": [],
+ "logs": [
+  "[http 404] http://127.0.0.1:8931/api/panel/support/status",
+  "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "[http 404] http://127.0.0.1:8931/api/notifications/feed",
+  "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "[http 404] http://127.0.0.1:8931/api/notifications/stream",
+  "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "[warn] [v80-loader] slot pbr not mounted: makeNoise is not defined",
+  "[warn] [v80-loader] slot architecture not mounted: v80 pbr library not mounted",
+  "[warn] [v80-loader] slot characters not mounted: v80 pbr library not mounted",
+  "[http 404] http://127.0.0.1:8931/api/v80/commerce/spaces?limit=600",
+  "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "[http 404] http://127.0.0.1:8931/api/v80/commerce/directory",
+  "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "[http 404] http://127.0.0.1:8931/api/v80/commerce/catalog?track=2",
+  "[error] Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

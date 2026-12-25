@@ -13,6 +13,35 @@ import { performance } from 'node:perf_hooks';
 import { DatabaseSync } from 'node:sqlite';
 
 import { calculateMarketplaceFeeQuote, resolveTrustRankTier } from '/opt/provadia/gateway/fee_engine.mjs';
+// v80 Section 4.3 — the ONE authoritative Two-Track table + local $0 moderation rules (pure, side-effect free imports)
+import { classifyAsset, assertRailPermitted } from '/root/provadia-forge/src/commerce/provadia_unified_treasury_ads_leases_and_resale_v80.mjs';
+import { scanTextRules, extractUrls, scoreUrl } from '/root/provadia-forge/src/security/ad_and_ugc_safety_moderation_gate_v80.mjs';
+
+// Synchronous L1 (text) + L2 (URL) pre-publish gate for v78 storefront / listing UGC.
+function assertUgcPublishable(context, ...parts) {
+  const text = parts.filter((x) => x != null).map(String).join('\n');
+  const hits = scanTextRules(text).hits;
+  const badUrls = extractUrls(text).map(scoreUrl).filter((u) => u.verdict !== 'APPROVED');
+  if (hits.length || badUrls.length) {
+    const err = new Error(`UGC_REJECTED_POLICY_VIOLATION: ${hits[0]?.ruleId || badUrls[0]?.findings?.[0]?.ruleId}`);
+    err.httpStatus = 422;
+    err.errorCode = 'REJECTED_POLICY_VIOLATION';
+    err.rule = hits[0]?.ruleId || badUrls[0]?.findings?.[0]?.ruleId || null;
+    err.context = context;
+    throw err;
+  }
+}
+// Non-mixing: Track 2 assets (real estate, leases, ads, NFTs, vehicles, vessels, aircraft, berths, resales) never
+// list in the Track 1 goods marketplace — they belong to Tab B (/api/v80/commerce/*, 2 rails only).
+function assertTrack1Category(category) {
+  const cls = classifyAsset({ itemCategory: String(category || '').toLowerCase() });
+  if (cls.track === 2) {
+    const err = new Error('TRACK2_ASSET_BELONGS_IN_TAB_B: list it via /api/v80/commerce (PROVADIA Coin + Chain 777111 only).');
+    err.httpStatus = 422;
+    err.errorCode = 'TRACK2_ASSET_NOT_LISTABLE_IN_TRACK1_MARKETPLACE';
+    throw err;
+  }
+}
 import {
   scanLayerAStaticAst,
   checkMinHashCoreSkuClone,
@@ -321,6 +350,7 @@ export class MarketplaceV78Engine {
     }
     const sfId = payload.storefrontId || `SF-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
     const title = String(payload.title || 'Citizen Sovereign Boutique').trim().slice(0, 96);
+    assertUgcPublishable('V78_STOREFRONT', title, payload.subtitle, payload.cityName, payload.hologramVideoUrl);
     const slug = String(payload.slug || `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${sfId.slice(-4).toLowerCase()}`);
     const tmpl = STOREFRONT_TEMPLATES_12.includes(payload.roomTemplate) ? payload.roomTemplate : STOREFRONT_TEMPLATES_12[0];
     const holoUrl = payload.hologramVideoUrl || this._generateStorefrontHologramVideo(sfId, title);
@@ -380,6 +410,8 @@ export class MarketplaceV78Engine {
     }
 
     const lid = payload.listingId || `LST-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
+    assertTrack1Category(payload.category || sf.category);
+    assertUgcPublishable('V78_LISTING', payload.title, payload.description, payload.glbPreviewUrl);
     const priceCents = Math.max(100, Math.round(Number(payload.priceCents ?? (Number(payload.priceUsd || 25) * 100))));
     const coinCents = Math.round(priceCents * 0.9);
     const now = new Date().toISOString();
@@ -537,6 +569,16 @@ export class MarketplaceV78Engine {
       throw e;
     }
     const seller = this.getCitizenProfile(listing.tenant_id);
+    // v80 Two-Track rail law (single authority): Track 1 goods accept all 4 rails; a Track 2 category can never
+    // settle on Stripe/PayPal here either.
+    const twoTrack = classifyAsset({ itemCategory: String(listing.category || '').toLowerCase() });
+    const railLaw = assertRailPermitted(twoTrack, rail);
+    if (!railLaw.ok) {
+      const e = new Error(railLaw.errorCode);
+      e.httpStatus = railLaw.httpStatus;
+      e.errorCode = railLaw.errorCode;
+      throw e;
+    }
     const feeQuote = calculateMarketplaceFeeQuote({
       category: listing.category,
       rail,
@@ -582,6 +624,7 @@ export class MarketplaceV78Engine {
       checkoutGate: 'LIVE',
       signAllowed: true,
       amountChargedUsd: '0.00',
+      twoTrack: { track: twoTrack.track, regime: twoTrack.regime, rail: railLaw.rail, allowedRails: twoTrack.rails, authority: 'src/commerce/provadia_unified_treasury_ads_leases_and_resale_v80.mjs' },
       pickupVerificationHandshake: {
         qrPayload: `provadia://pickup-rehearsal/${orderId}?nonce=${qrNonce}`,
         qrNonce,

@@ -566,7 +566,7 @@ Save directly as `PROVADIA_145_ENTERPRISE_TITAN_50_IN_1_PANTHEON_OS_v1_0_0.html`
     const r = b.fn(document.getElementById("bInput").value);
     writeTerminal(`[${b.sku} · ${b.name.toUpperCase()} — ${r.ok ? "DETERMINISTIC PASS" : "CHECK INPUT"}]\n• ${r.msg}\n• Enterprise Contract Replaced : $${b.rent.toLocaleString()}.00 / year ($0.00/mo in PROVADIA)`, { blade: b.sku, ok: r.ok });
   }
-  /* 4. DALLAS CLOUNCH #050505 240-FRAME 5-RING 50-GEAR CANVAS */
+  /* 4. PROVADIA LIVING SIGNATURE #050505 240-FRAME 5-RING 50-GEAR CANVAS */
   const canvas = document.getElementById("titanCanvas");
   const ctx = canvas.getContext("2d");
   const SKIN_LABELS = [

@@ -17,6 +17,8 @@
 
 import crypto from 'node:crypto';
 import { buildContextualSolnikReply } from './provadia_solnik_intelligence_v6.mjs';
+// v80 (2026-12-25) Founder decision: external roads DISABLED_BY_FOUNDER; SOLNIK chat answers from LOCAL models only.
+import { EXTERNAL_LLM_ROADS_DISABLED, EXTERNAL_LLM_ROADS_STATUS, callLocalLlmV80, getLocalLlmGuardStatus } from '../vps_api_server/provadia_local_sovereign_llm_v80.mjs';
 
 export const OPENROUTER_DAILY_FREE_LIMIT = 50;
 export const NVIDIA_REASONING_MIN_MAX_TOKENS = 800;
@@ -402,6 +404,24 @@ export function createFreeModelRouter({
     });
 
     const connectedRoadsCount = roads.filter((r) => r.connected).length;
+    if (EXTERNAL_LLM_ROADS_DISABLED) {
+      return {
+        routerVersion: '11.0.0-rc1+v80-local',
+        policy: 'LOCAL_SOVEREIGN_ONLY_EXTERNAL_ROADS_DISABLED_BY_FOUNDER',
+        externalLlmRoadsDisabled: true,
+        keysStoredInMemoryOnly: true,
+        keysWrittenToDisk: false,
+        connectedRoadsCount: 0,
+        paidModelsBlockedCount,
+        paidApiCallsMade: 0,
+        totalLiveCallsMade,
+        totalOfflineFallbackCalls,
+        lastRoadUsed,
+        lastModelUsed,
+        localSovereign: getLocalLlmGuardStatus(),
+        roads: roads.map((r) => ({ roadId: r.roadId, order: r.order, label: r.label, connected: false, status: EXTERNAL_LLM_ROADS_STATUS, endpoint: null, candidateModels: [] })),
+      };
+    }
     return {
       routerVersion: '11.0.0-rc1',
       policy: 'ZERO_PAID_API_CALLS_4_ROAD_FREE_ROTATION',
@@ -510,6 +530,57 @@ export function createFreeModelRouter({
     }
 
     // Build ordered road candidates (respecting optional preferredRoad first)
+    if (EXTERNAL_LLM_ROADS_DISABLED) {
+      // v80: LOCAL ONLY — clerk :4680 primary; honest resident fallback on LOCAL_SLOT_BUSY / LOCAL_TIMEOUT.
+      const local = await callLocalLlmV80({
+        messages: [
+          { role: 'system', content: buildSolnikSystemPrompt({ citizen, livingHeart, explorerSnap }) },
+          { role: 'user', content: cleanQuery },
+        ],
+        maxTokens: Math.min(256, Number(maxTokens) || 256),
+        timeoutMs: 15000,
+        requestedRoad: preferredRoad,
+      });
+      if (local.ok && local.text) {
+        totalLiveCallsMade += 1;
+        lastRoadUsed = local.roadMode;
+        lastModelUsed = local.model;
+        return {
+          ok: true,
+          speaker: 'SOLNIK MCR-0150',
+          canonicalIdentityPreserved: true,
+          mode: 'LOCAL_SOVEREIGN_MODEL',
+          roadUsed: local.roadMode,
+          modelUsed: local.model,
+          modelFamily: 'provadia_local',
+          latencyMs: local.latencyMs,
+          paidApiCallsMade: 0,
+          externalRoadsStatus: EXTERNAL_LLM_ROADS_STATUS,
+          response: local.text,
+          contextSnapshot: localBase.contextSnapshot,
+          routerStatusSummary: getStatus(),
+        };
+      }
+      totalOfflineFallbackCalls += 1;
+      lastRoadUsed = 'LOCAL_RESIDENT_OFFLINE';
+      lastModelUsed = 'deterministic_solnik_mcr_0150';
+      return {
+        ok: true,
+        speaker: 'SOLNIK MCR-0150',
+        canonicalIdentityPreserved: true,
+        mode: 'RESIDENT_OFFLINE_SOLNIK_LOCAL_FALLBACK',
+        localStatus: local.status,
+        localRoadMode: local.roadMode,
+        roadUsed: 'LOCAL_RESIDENT_OFFLINE',
+        modelUsed: 'deterministic_solnik_mcr_0150',
+        modelFamily: 'provadia_local',
+        paidApiCallsMade: 0,
+        externalRoadsStatus: EXTERNAL_LLM_ROADS_STATUS,
+        response: enrichedLocalText,
+        contextSnapshot: localBase.contextSnapshot,
+        routerStatusSummary: getStatus(),
+      };
+    }
     const prefId = preferredRoad ? normalizeProvider(preferredRoad) : null;
     const orderedRoads = [...FREE_MODEL_ROADS].sort((a, b) => {
       if (prefId && a.roadId === prefId) return -1;

@@ -1,0 +1,3832 @@
+{
+ "schema": "provadia.v80.forensic_gap_ledger.v1",
+ "title": "PROVADIA V1->V79 Complete Historical Forensic Audit & Gap Ledger",
+ "generatedAtUtc": "2026-12-24T21:32:44Z",
+ "generator": "proofs/v80/forensic/build_forensic_ledger_v80.py",
+ "gitHead": "903d8a9c0b6687f7894144c1cd5f5d4ee0504f5d",
+ "originMain": "903d8a9c0b6687f7894144c1cd5f5d4ee0504f5d",
+ "trackedFiles": 7191,
+ "publicHosting": {
+  "provadiacoin.com": "GitHub Pages (gchkodrov-debug/provadia main, CNAME) - live == pushed origin/main",
+  "api.provadiacoin.com": "Hostinger VPS nginx -> local daemons + selected webroot aliases",
+  "brain/nexus/rpc.provadiacoin.com": "Hostinger VPS nginx -> :8750 / :3000 / :8577"
+ },
+ "bucketCounts": {
+  "LIVE_AND_VERIFIED_IN_GIT": 15,
+  "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT": 17,
+  "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD": 11,
+  "MOUNTED_BUT_OUTDATED_OR_REGRESSED": 9,
+  "INTENTIONALLY_UNARMED_AWAITING_FOUNDER_KEYS_OR_RUNPOD_GO": 7
+ },
+ "itemCount": 59,
+ "httpChecks": 51,
+ "elapsedSec": 4.2,
+ "items": [
+  {
+   "id": "R-001",
+   "category": "route",
+   "title": "GATE-00 Citizen Passport landing (/)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": "v73->v79 cutover",
+   "evidence": "index.html tracked; provadiacoin.com resolves to GitHub Pages (185.199.108-111.153) and serves HEAD bytes (sha match verified during audit).",
+   "paths": [
+    "index.html",
+    "gate00_supreme.html"
+   ],
+   "urls": [
+    "https://provadiacoin.com/"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/index.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 31602,
+     "sha256": "e4f406bc12215e184dea2446643cb72731235ed8a294dbd509d4e22a06533fb2",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/gate00_supreme.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 31602,
+     "sha256": "e4f406bc12215e184dea2446643cb72731235ed8a294dbd509d4e22a06533fb2",
+     "gitTracked": true
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/",
+     "status": 200,
+     "bytesRead": 31602,
+     "ms": 88
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "R-002",
+   "category": "route",
+   "title": "Canonical v77 Hyper-City world + 17 v78/v79 drop-in modules",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": "v77-v79",
+   "evidence": "v77-hypercity/index.html (HEAD sha == GH Pages sha). NOTE 3 modules have uncommitted edits (rpg engine, reliquary HUD, genesis hub) -> public site still shows HEAD versions until coordinator commits+pushes.",
+   "paths": [
+    "v77-hypercity"
+   ],
+   "urls": [
+    "https://provadiacoin.com/v77-hypercity/"
+   ],
+   "units": [],
+   "v80Overlap": "Phase A git parity / hygiene (trophies wiring in rpg engine)",
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v77-hypercity",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 31,
+     "bytes": 489750,
+     "gitTrackedFiles": 31,
+     "treeSha256": "42bb00d12bf1d27e029793c3157f0b3805773cd97990a95c8d822230b61c421f",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/v77-hypercity/",
+     "status": 200,
+     "bytesRead": 167849,
+     "ms": 222
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "R-003",
+   "category": "software-suite",
+   "title": "495 Living-Book software workstations (/softwares/ + softwares/app/*.html)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": "v78-v79",
+   "evidence": "495 app pages tracked and served (sample AP-01 200). All 495 carry an UNCOMMITTED support-desk edit (Phase A hygiene) -> live = HEAD until push.",
+   "paths": [
+    "softwares/index.html",
+    "softwares/app",
+    "softwares/manifests"
+   ],
+   "urls": [
+    "https://provadiacoin.com/softwares/",
+    "https://provadiacoin.com/softwares/app/AP-01.html"
+   ],
+   "units": [],
+   "v80Overlap": "Phase A hygiene (support desk honesty)",
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/softwares/index.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 15840,
+     "sha256": "88b4f389673fbc246d638e8b8afa88e11ac2fc44dae49d30c43493fc64f3f8d7",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/softwares/app",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 495,
+     "bytes": 7200394,
+     "gitTrackedFiles": 495,
+     "treeSha256": "2cbe7cde96abb518fef2469cd81d699da3c7f3dbd1625001bb8c8ad1d61a0d10",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/softwares/manifests",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 289201,
+     "gitTrackedFiles": 1,
+     "treeSha256": "a3cbb65c144eb47ecb4524a2e46aa8af8e5b7a069fa4a2d5f33f8cbbb1f84686",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/softwares/",
+     "status": 200,
+     "bytesRead": 15840,
+     "ms": 121
+    },
+    {
+     "url": "https://provadiacoin.com/softwares/app/AP-01.html",
+     "status": 200,
+     "bytesRead": 13529,
+     "ms": 15
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "R-004",
+   "category": "route",
+   "title": "/tools/ free tools shelf",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "Referenced from v79 main menu (location.href=/tools/).",
+   "paths": [
+    "tools"
+   ],
+   "urls": [
+    "https://provadiacoin.com/tools/"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/tools",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 13,
+     "bytes": 342284,
+     "gitTrackedFiles": 13,
+     "treeSha256": "cf7439fc26ad4de43803b9f6c2437f1b7a617a1963d03a346fcda75ec632dbdf",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/tools/",
+     "status": 200,
+     "bytesRead": 218242,
+     "ms": 15
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "R-005",
+   "category": "route",
+   "title": "/captain/ founder gate (static shell on GH Pages; api.provadiacoin.com/captain -> :4572, 401 without token)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "Static page 200; API route returns 401 (auth gate working).",
+   "paths": [
+    "captain"
+   ],
+   "urls": [
+    "https://provadiacoin.com/captain/",
+    "https://api.provadiacoin.com/captain/"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/captain",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 29184,
+     "gitTrackedFiles": 1,
+     "treeSha256": "177490ccdb6ce23547b81e89cccc621258befb285703f0662bbdbb6a1b51dd46",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/captain/",
+     "status": 200,
+     "bytesRead": 29184,
+     "ms": 13
+    },
+    {
+     "url": "https://api.provadiacoin.com/captain/",
+     "status": 401,
+     "ms": 9
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "R-006",
+   "category": "route",
+   "title": "Referenced legacy destinations still linked from the v77 bundle (mint, book, suites, grand_prix, islands, archipelago, great_wall)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "String references found in index.html + v77-hypercity bundle (counts recorded in audit scratch); pages tracked and 200.",
+   "paths": [
+    "mint",
+    "book",
+    "suites",
+    "grand_prix",
+    "islands",
+    "archipelago",
+    "great_wall"
+   ],
+   "urls": [
+    "https://provadiacoin.com/mint/",
+    "https://provadiacoin.com/book/",
+    "https://provadiacoin.com/suites/",
+    "https://provadiacoin.com/grand_prix/",
+    "https://provadiacoin.com/islands/",
+    "https://provadiacoin.com/archipelago/",
+    "https://provadiacoin.com/great_wall/"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/mint",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 11,
+     "bytes": 7519866,
+     "gitTrackedFiles": 11,
+     "treeSha256": "03cee81f9c5e2d0ba4aec9f033b33caaf9a1b7e9f58cc69559afdf7d61a00a47",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/book",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 2051,
+     "gitTrackedFiles": 1,
+     "treeSha256": "1971d8c59cdb38b611e62e4580bf4f448b01ad96df2c311bdd8cdb197ea905e2",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/suites",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 3,
+     "bytes": 60888,
+     "gitTrackedFiles": 3,
+     "treeSha256": "93989fc50c1c9ef7e4a0c34162d682eae8946a71a6c914ad51d3a7c46216cc04",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/grand_prix",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 4544,
+     "gitTrackedFiles": 1,
+     "treeSha256": "47279f4ea8ecabb3dc30fa2ccbae5a1a4d410701a4dedcf1dbe04f0e33b9432a",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/islands",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 8,
+     "bytes": 27349,
+     "gitTrackedFiles": 8,
+     "treeSha256": "6fce937c8880dbb3e90194bd3d1af6ec04dcda1297e35aa96ba0feed1faeba63",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/archipelago",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 41,
+     "bytes": 9424132,
+     "gitTrackedFiles": 41,
+     "treeSha256": "ce6bbff437623da5b0cca9098d73888ecffd96c45f4bdad764865f5dc7c3f572",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/great_wall",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 3464,
+     "gitTrackedFiles": 1,
+     "treeSha256": "1f8e5fa74d348888e69820c68a04380f9070dc8bfb5b991278296c481c7730bc",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/mint/",
+     "status": 200,
+     "bytesRead": 23559,
+     "ms": 10
+    },
+    {
+     "url": "https://provadiacoin.com/book/",
+     "status": 200,
+     "bytesRead": 2051,
+     "ms": 12
+    },
+    {
+     "url": "https://provadiacoin.com/suites/",
+     "status": 200,
+     "bytesRead": 3562,
+     "ms": 13
+    },
+    {
+     "url": "https://provadiacoin.com/grand_prix/",
+     "status": 200,
+     "bytesRead": 4544,
+     "ms": 10
+    },
+    {
+     "url": "https://provadiacoin.com/islands/",
+     "status": 200,
+     "bytesRead": 5291,
+     "ms": 66
+    },
+    {
+     "url": "https://provadiacoin.com/archipelago/",
+     "status": 200,
+     "bytesRead": 13246,
+     "ms": 101
+    },
+    {
+     "url": "https://provadiacoin.com/great_wall/",
+     "status": 200,
+     "bytesRead": 3464,
+     "ms": 125
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "F-017",
+   "category": "firewall",
+   "title": "17/17 BLUEPRINT_LOCK frozen 3D background files",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "`node scripts/verify_17_frozen_files.mjs` -> frozenFilesInLock 17, checks 34, failures 0, zeroDrift true (run 2026-12-24T21:25Z). `node /opt/provadia/verify_blueprint_wall.mjs` -> failures [].",
+   "paths": [
+    "BLUEPRINT_LOCK.json",
+    "world/celestial-citadel-orbit-v53.mjs",
+    "world/celestial_shaders_g_a1_03_v53.mjs"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/BLUEPRINT_LOCK.json",
+     "exists": true,
+     "kind": "file",
+     "bytes": 9842,
+     "sha256": "01a1d04584aaaaff3655988f9e0a3b8dbf7da67af90608c128a07e657bf68e46",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/world/celestial-citadel-orbit-v53.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 65611,
+     "sha256": "dfdb73f1eee740a51b20eda62d7014306f6bb062c68251352fc89405a8cf859c",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/world/celestial_shaders_g_a1_03_v53.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 8984,
+     "sha256": "83c3e1d3ba9caa528ee99079407d5e8ef1496102ed7523a110d209629aab070a",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "D-001",
+   "category": "daemon",
+   "title": "All-softwares hotbus :4575 (495 SKUs hot, 18,612 inner modules per /health)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "ExecStart file tracked in git.",
+   "paths": [
+    "v72_organism/hotbus/all_softwares_475_hotbus.mjs"
+   ],
+   "urls": [
+    "https://api.provadiacoin.com/api/all-softwares/health"
+   ],
+   "units": [
+    "provadia-all-softwares-hotbus.service"
+   ],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v72_organism/hotbus/all_softwares_475_hotbus.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 35070,
+     "sha256": "c4ad745cce902c16e49d8387bb2057d74c90f556e2321f6831107c69e86fc3ce",
+     "gitTracked": true
+    }
+   ],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/api/all-softwares/health",
+     "status": 200,
+     "bytesRead": 862,
+     "ms": 45
+    }
+   ],
+   "systemd": [
+    {
+     "unit": "provadia-all-softwares-hotbus.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "D-002",
+   "category": "daemon",
+   "title": "Living-Matrix gateway + chat :4572 (Model #1/#2 router, 238 W15 agents)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "ExecStart tracked; /api/models/status 200 on api host.",
+   "paths": [
+    "v72_organism/runtime/provadia_v72_live_gateway.mjs",
+    "v72_organism/runtime/living_matrix_ws_and_chat.mjs"
+   ],
+   "urls": [
+    "https://api.provadiacoin.com/api/models/status"
+   ],
+   "units": [
+    "provadia-model-agentd.service"
+   ],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v72_organism/runtime/provadia_v72_live_gateway.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 47032,
+     "sha256": "2d9b48c2f94339103f0fa056f22d36a167390c877f15c86a977ee0845adbe036",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/v72_organism/runtime/living_matrix_ws_and_chat.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 79686,
+     "sha256": "171762fc1403208e230c3f67db7fa6613e135a47ec2eacf7340daf21a70b220e",
+     "gitTracked": true
+    }
+   ],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/api/models/status",
+     "status": 200,
+     "bytesRead": 4350,
+     "ms": 45
+    }
+   ],
+   "systemd": [
+    {
+     "unit": "provadia-model-agentd.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "D-003",
+   "category": "daemon",
+   "title": "4-rail checkout service :4578 (code; Two-Regime enforcement)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "Tracked. Regime B fiat block = REGIME_B_PREFIXES/REGIME_B_TYPES -> HTTP 403 on stripe/paypal. WA03 $245 Regime A tuple present. Arming status is item U-001.",
+   "paths": [
+    "v72_organism/runtime/live_stripe_paypal_4rail_service.mjs"
+   ],
+   "urls": [
+    "https://api.provadiacoin.com/api/checkout/live/health"
+   ],
+   "units": [
+    "provadia-live-checkout.service"
+   ],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v72_organism/runtime/live_stripe_paypal_4rail_service.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 71690,
+     "sha256": "16f08f52d014b05566a69970214666ec6ce0884d6f3cd580de0233e7caadea0e",
+     "gitTracked": true
+    }
+   ],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/api/checkout/live/health",
+     "status": 200,
+     "bytesRead": 988,
+     "ms": 42
+    }
+   ],
+   "systemd": [
+    {
+     "unit": "provadia-live-checkout.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "D-004",
+   "category": "daemon",
+   "title": "Liquid-metal healer (repo->webroot PROTECTED_LIVE_ROUTES every 1 s)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "Tracked.",
+   "paths": [
+    "v72_organism/healer/liquid_metal_healer.mjs"
+   ],
+   "urls": [],
+   "units": [
+    "provadia-liquid-healer.service"
+   ],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v72_organism/healer/liquid_metal_healer.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 7559,
+     "sha256": "0f2365cb06986d1110d79f12c2d8d22ccb705adb2aeacd0f98067e9682d1d3e4",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": [
+    {
+     "unit": "provadia-liquid-healer.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "D-005",
+   "category": "daemon",
+   "title": "Autonomous governor (30 min) + v72 self-improvement (hourly) timers",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "Tracked; last runs Result=success.",
+   "paths": [
+    "v72_organism/daemons/autonomous_civilization_governor.mjs",
+    "v72_organism/daemons/self_improvement_daemon.mjs"
+   ],
+   "urls": [],
+   "units": [
+    "provadia-autonomous-governor.timer",
+    "provadia-v72-self-improve.timer"
+   ],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v72_organism/daemons/autonomous_civilization_governor.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 8032,
+     "sha256": "34fc7d08e16dbdad5bb484e12fbe7595df4be90a08be1d4719753f5aacf405a0",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/v72_organism/daemons/self_improvement_daemon.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 74571,
+     "sha256": "8b79f230e9b1ecac8b1287fdaacbc66b9870249e628178c0c12f3eaefd6a5b76",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": [
+    {
+     "unit": "provadia-autonomous-governor.timer",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-v72-self-improve.timer",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "A-001",
+   "category": "asset-pack",
+   "title": "W15 agent GLBs + Atlantis GLBs (models/w15_agents, models/atlantis)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "Tracked; /models/w15_agents/w15_captain_hero.glb 200 on GH Pages.",
+   "paths": [
+    "models/w15_agents",
+    "models/atlantis"
+   ],
+   "urls": [
+    "https://provadiacoin.com/models/w15_agents/w15_captain_hero.glb"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/models/w15_agents",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 4,
+     "bytes": 3267263,
+     "gitTrackedFiles": 4,
+     "treeSha256": "b230ea79e54f67996f65e555429fe9e422be5738c246b967b02feab4bd2abfe4",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/models/atlantis",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 49,
+     "bytes": 66478912,
+     "gitTrackedFiles": 49,
+     "treeSha256": "a751776b92296e2c234987f478a9999b19bb5228a27fbf5ee7b8b9df02168340",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/models/w15_agents/w15_captain_hero.glb",
+     "status": 200,
+     "bytesRead": 818368,
+     "ms": 29
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "A-002",
+   "category": "asset-pack",
+   "title": "Gemini master plates (v72_organism/assets/gemini_master_plates) + 6 vault 240-frame skin sequences (1,440 WebP)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "Tracked (2a6d451a untracked 47 host-local symlinks only; real frames committed in 611c914a/eb861b96). Frame f0001 of skin_vid_0016 -> 200.",
+   "paths": [
+    "v72_organism/assets/gemini_master_plates",
+    "v72_organism/surfer_packs_247"
+   ],
+   "urls": [
+    "https://provadiacoin.com/v72_organism/assets/gemini_master_plates/plate_11.jpg",
+    "https://provadiacoin.com/v72_organism/surfer_packs_247/skin_vid_0016/f0001.webp"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v72_organism/assets/gemini_master_plates",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 16,
+     "bytes": 10281924,
+     "gitTrackedFiles": 16,
+     "treeSha256": "02216c5bbeda0fe8bf5be95f7b7e9ea131e3757a6d36405415e1848b3dae96fd",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/v72_organism/surfer_packs_247",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 6242,
+     "bytes": 210743386,
+     "gitTrackedFiles": 1442,
+     "treeSha256": "SKIPPED_TOO_LARGE_FOR_TREE_HASH"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/v72_organism/assets/gemini_master_plates/plate_11.jpg",
+     "status": 200,
+     "bytesRead": 651638,
+     "ms": 16
+    },
+    {
+     "url": "https://provadiacoin.com/v72_organism/surfer_packs_247/skin_vid_0016/f0001.webp",
+     "status": 200,
+     "bytesRead": 16266,
+     "ms": 113
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "A-003",
+   "category": "asset-pack",
+   "title": "Drive v65.0 vault-skin live overlay drop-in + 1,086-video quote-studio drop-in & catalog (code/data parts)",
+   "bucket": "LIVE_AND_VERIFIED_IN_GIT",
+   "era": null,
+   "evidence": "Drive<->local name+size: provadia_1086_video_software_quote_dropin_v65.mjs EXACT, catalog EXACT; provadia_v65_live_suites_dropin.mjs 116,341 B local vs 116,342 B Drive (1-byte sanitize drift).",
+   "paths": [
+    "v65_lamborghini_visuals/provadia_1086_video_software_quote_dropin_v65.mjs",
+    "v65_lamborghini_visuals/provadia_1086_videos_custom_software_catalog_v65.json",
+    "v65_lamborghini_visuals/provadia_v65_live_suites_dropin.mjs"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": null,
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v65_lamborghini_visuals/provadia_1086_video_software_quote_dropin_v65.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 8349,
+     "sha256": "c199b60c662744c316d76f977a1ef6e08a58f79db1639e52cfeef531afbae3e7",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/v65_lamborghini_visuals/provadia_1086_videos_custom_software_catalog_v65.json",
+     "exists": true,
+     "kind": "file",
+     "bytes": 1218690,
+     "sha256": "a9f57e8ec1f68896612e32cc6a615f7ab03d185119e435fb4f54c60187bd27c6",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/v65_lamborghini_visuals/provadia_v65_live_suites_dropin.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 116341,
+     "sha256": "bba62d8adf8bda4ec63f45faae2dbf7ef2ce054d452c7d8b1b81d94094c215f3",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "S-001",
+   "category": "server-layer",
+   "title": "server/opt_provadia/{v79,v78,runpod_v79_universal_r1_entity_bundle,forge,gateway} (targets of /opt/provadia symlinks)",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Whole server/ tree untracked (git ls-files server -> 0). Runs support bot :4579, v79 watchdog, real-skills executors, 495-SKU registry. Public repo: must pass scan_secrets_before_commit before commit.",
+   "paths": [
+    "server/opt_provadia/v79",
+    "server/opt_provadia/v78",
+    "server/opt_provadia/runpod_v79_universal_r1_entity_bundle"
+   ],
+   "urls": [],
+   "units": [
+    "provadia-support-bot.service",
+    "provadia-v79-watchdog.timer"
+   ],
+   "v80Overlap": "Phase A git parity",
+   "priority": "P0",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/server/opt_provadia/v79",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 543,
+     "bytes": 17457340,
+     "gitTrackedFiles": 534,
+     "treeSha256": "SKIPPED_TOO_LARGE_FOR_TREE_HASH"
+    },
+    {
+     "path": "/root/provadia-forge/server/opt_provadia/v78",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 18,
+     "bytes": 2542888,
+     "gitTrackedFiles": 18,
+     "treeSha256": "SKIPPED_TOO_LARGE_FOR_TREE_HASH"
+    },
+    {
+     "path": "/root/provadia-forge/server/opt_provadia/runpod_v79_universal_r1_entity_bundle",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 2065,
+     "bytes": 586232542,
+     "gitTrackedFiles": 524,
+     "treeSha256": "SKIPPED_TOO_LARGE_FOR_TREE_HASH"
+    }
+   ],
+   "http": [],
+   "systemd": [
+    {
+     "unit": "provadia-support-bot.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-v79-watchdog.timer",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "S-002",
+   "category": "daemon",
+   "title": "Sovereign Director Supervisor v79 daemon (running, file untracked)",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "provadia-director-supervisor-v79.service ExecStart=/root/provadia-forge/src/sovereign_director_supervisor_daemon_v79.mjs which is `??` in git status; 903d8a9c commit message claims \"Director Supervisor\".",
+   "paths": [
+    "src/sovereign_director_supervisor_daemon_v79.mjs",
+    "src/sovereign_director_supervisor_v79.mjs"
+   ],
+   "urls": [],
+   "units": [
+    "provadia-director-supervisor-v79.service"
+   ],
+   "v80Overlap": "Phase A git parity",
+   "priority": "P0",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/src/sovereign_director_supervisor_daemon_v79.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 6641,
+     "sha256": "8bd3cf8e918f1e64b956bd5633589f83583ef520a97dcb3bbf7b8bf54a3286a2",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/src/sovereign_director_supervisor_v79.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 25573,
+     "sha256": "8050dad9ead4789459a2520ddd4618e46b5f4fc54c1661a4780de626f20b6aa6",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": [
+    {
+     "unit": "provadia-director-supervisor-v79.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "S-003",
+   "category": "tooling",
+   "title": "v80 constitutional scripts (verify_17_frozen_files, verify_git_to_live_server_parity, scan_secrets_before_commit, sync_legacy_live_mirror, v80_*)",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Present in worktree, untracked (`??`).",
+   "paths": [
+    "scripts/verify_17_frozen_files.mjs",
+    "scripts/verify_git_to_live_server_parity.mjs",
+    "scripts/scan_secrets_before_commit.mjs",
+    "scripts/sync_legacy_live_mirror.mjs",
+    "scripts/v80_build_trophy_glbs.mjs",
+    "scripts/v80_support_desk_honesty.mjs",
+    "scripts/v80_vault_mp4_dedup.mjs"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": "Phase A git parity",
+   "priority": "P0",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/scripts/verify_17_frozen_files.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 1759,
+     "sha256": "c23a7a8836dd854940c5be21a0123bfaa7c1ba1fad9500f3eacd6591fed5f97b",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/scripts/verify_git_to_live_server_parity.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 9807,
+     "sha256": "7d721da7bf3aaf35777b2e0b3dbf27ed8aff3618b722775ad0fc4b3f30ed1dca",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/scripts/scan_secrets_before_commit.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 6048,
+     "sha256": "5e478bfc180a8cf1aad30108aae7d99778eda15941eda57ba45dc80d883c31b7",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/scripts/sync_legacy_live_mirror.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 3530,
+     "sha256": "f9c7e7eee9f8b829f807158293dc98ac813fb57a8d8fac28327cf1a0c160c89d",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/scripts/v80_build_trophy_glbs.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 41568,
+     "sha256": "ca36d64b44a01453a521b97d78edbdedd27718712ce007d7b499a3794434e3d2",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/scripts/v80_support_desk_honesty.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 3389,
+     "sha256": "c3695662102d14fa2500487333473ac4e806d6c5b515e1deee061c209c35f4f8",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/scripts/v80_vault_mp4_dedup.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 6088,
+     "sha256": "09a6d782a7b151fe910833b058b8b7e03af58a44f733666bc2a6b653a5f6390b",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "S-004",
+   "category": "server-layer",
+   "title": "Legacy live mirror (271 files: api_v12, nexus, chain777111, gatehouse, computer, army-mcp, members, solnik, shim, room_v21, self-heal probe, api-gate-check.sh)",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "server/legacy_live_mirror/LEGACY_LIVE_MIRROR_MANIFEST.json rows=271 all MIRRORED, untracked. Gaps: solnik-brain mirrors only solnik-brain.mjs (tts-*.mjs, stt_worker.py, tts_piper_worker.py missing); comms-engine (173 MB) and state_v12 not mirrored.",
+   "paths": [
+    "server/legacy_live_mirror"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": "Phase A git parity",
+   "priority": "P0",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/server/legacy_live_mirror",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 272,
+     "bytes": 3575664,
+     "gitTrackedFiles": 272,
+     "treeSha256": "d47ec7fc6b1a7e7a45c2c83ccf34c5c46a6ec181afea959b9996a7410001b91b",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "S-005",
+   "category": "git",
+   "title": "514 tracked files modified + 2 staged deletions, not committed/pushed (public GH Pages = HEAD 903d8a9c)",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "git status: 514 \" M\" (495 softwares/app, 3 v77 modules, 5 daemons, 3 runtime, config/v79_3600 quests manifest, downloads/five_doors_manifest_v79.json, .gitignore) + D v72_organism/memory/{paperclip_council_wal,ruflo_delta_reasoning_bank_wal}.sqlite + 12 untracked roots.",
+   "paths": [
+    ".gitignore",
+    "config/v79_3600_multifloor_quests_manifest.json",
+    "downloads/five_doors_manifest_v79.json"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": "Phase A (coordinator commit)",
+   "priority": "P0",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/.gitignore",
+     "exists": true,
+     "kind": "file",
+     "bytes": 2159,
+     "sha256": "62da05f58ad95d1b1eaaa3a6a97a192eef96a60e1a0790fa345fca6ce4c7538e",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/config/v79_3600_multifloor_quests_manifest.json",
+     "exists": true,
+     "kind": "file",
+     "bytes": 7608549,
+     "sha256": "82c9ca430c05e745426e9175af90197630a009d2c0d5153895d7e4ad51118c00",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/downloads/five_doors_manifest_v79.json",
+     "exists": true,
+     "kind": "file",
+     "bytes": 51542,
+     "sha256": "3c4da386be7f1f2acfa509f6ffa2700e9db02adec332f7efafaf35e3f1e8858f",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "S-006",
+   "category": "asset-pack",
+   "title": "v80 trophy GLBs (assets/trophies, 12 GLB + manifest) wired into v79 RPG engine",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Untracked; GH Pages /assets/trophies/* -> 404; api host alias /assets/trophies/ serves webroot copy. Modified rpg engine references them -> must commit trophies together with the engine edit or public world gets 404s.",
+   "paths": [
+    "assets/trophies",
+    "/var/www/provadiacoin/assets/trophies"
+   ],
+   "urls": [
+    "https://provadiacoin.com/assets/trophies/trophies_manifest_v80.json",
+    "https://api.provadiacoin.com/assets/trophies/trophies_manifest_v80.json"
+   ],
+   "units": [],
+   "v80Overlap": "Phase A hygiene (trophies)",
+   "priority": "P0",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/assets/trophies",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 13,
+     "bytes": 2255054,
+     "gitTrackedFiles": 13,
+     "treeSha256": "04930126e19af43c1bb90c392e041a83e01be3775520f0bec0c566ea9b43eef8",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/var/www/provadiacoin/assets/trophies",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 13,
+     "bytes": 2255054,
+     "treeSha256": "04930126e19af43c1bb90c392e041a83e01be3775520f0bec0c566ea9b43eef8",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/assets/trophies/trophies_manifest_v80.json",
+     "status": 404,
+     "ms": 13
+    },
+    {
+     "url": "https://api.provadiacoin.com/assets/trophies/trophies_manifest_v80.json",
+     "status": 200,
+     "bytesRead": 8270,
+     "ms": 14
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "S-007",
+   "category": "asset-pack",
+   "title": "vault-skins-495 (495 SKU 48-frame skins + holo previews) served from webroot via api.provadiacoin.com alias",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Intentionally outside git (size). softwares/app/*.html load API_BASE + /vault-skins-495/<SKU>/frames/f_NN.webp; CORS * verified; GH Pages path 404 (expected). Manifest softwares/manifests/provadia_495_unique_video_packages_v78.json is tracked.",
+   "paths": [
+    "/var/www/provadiacoin/vault-skins-495",
+    "softwares/manifests/provadia_495_unique_video_packages_v78.json"
+   ],
+   "urls": [
+    "https://api.provadiacoin.com/vault-skins-495/SW-164/frames/f_01.webp",
+    "https://provadiacoin.com/vault-skins-495/SW-164/frames/f_01.webp"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P2",
+   "measuredPaths": [
+    {
+     "path": "/var/www/provadiacoin/vault-skins-495",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 24264,
+     "bytes": 534025553,
+     "treeSha256": "SKIPPED_TOO_LARGE_FOR_TREE_HASH"
+    },
+    {
+     "path": "/root/provadia-forge/softwares/manifests/provadia_495_unique_video_packages_v78.json",
+     "exists": true,
+     "kind": "file",
+     "bytes": 289201,
+     "sha256": "67b5df5d5114ae5d18ea194c13454c9418ccbf0dbdd1f3ff3275d4e387951eb1",
+     "gitTracked": true
+    }
+   ],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/vault-skins-495/SW-164/frames/f_01.webp",
+     "status": 200,
+     "bytesRead": 21182,
+     "ms": 9
+    },
+    {
+     "url": "https://provadiacoin.com/vault-skins-495/SW-164/frames/f_01.webp",
+     "status": 404,
+     "ms": 90
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "S-008",
+   "category": "asset-pack",
+   "title": "/opt/provadia media stores (vault_mp4s 3.0 GB, media 1.3 GB, surfer_frames_v14 338 MB)",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Outside git by design (binary). /media/ and /surfer_frames_v14/ aliased on api host. Needs a hashed manifest committed instead of bytes.",
+   "paths": [
+    "/opt/provadia/vault_mp4s",
+    "/opt/provadia/media",
+    "/opt/provadia/surfer_frames_v14"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P2",
+   "measuredPaths": [
+    {
+     "path": "/opt/provadia/vault_mp4s",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 532,
+     "bytes": 3306962543,
+     "treeSha256": "SKIPPED_TOO_LARGE_FOR_TREE_HASH"
+    },
+    {
+     "path": "/opt/provadia/media",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 15211,
+     "bytes": 1352959702,
+     "treeSha256": "SKIPPED_TOO_LARGE_FOR_TREE_HASH"
+    },
+    {
+     "path": "/opt/provadia/surfer_frames_v14",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 6136,
+     "bytes": 353749984,
+     "treeSha256": "SKIPPED_TOO_LARGE_FOR_TREE_HASH"
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "S-009",
+   "category": "daemon",
+   "title": "Legacy civilization API v12 :4535 (File 218 provadia_rpg_agents_v15.mjs, nervous system v18, model plant v13, ruflo v47, living grid)",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Running (/opt/provadia/api_v12, outside repo; mirror untracked). POLICY FLAG: /api/models/router reports 4 ACTIVE external LLM roads (ollama.com default gpt-oss:20b callsOk=33,580; openrouter :free; NVIDIA NIM nemotron; HF router) with encrypted creds in /etc/credstore.encrypted (names only inspected). Contradicts v72 \"zero Ollama/OpenRouter\" lock (scripts/verify_zero_ollama_openrouter.mjs) and the sovereign dual-model claim.",
+   "paths": [
+    "/opt/provadia/api_v12/vps_api_server/provadia_civilization_api_server_v12.mjs",
+    "/opt/provadia/api_v12/vps_api_server/provadia_rpg_agents_v15.mjs",
+    "/opt/provadia/api_v12/vps_api_server/provadia_model_plant_v13.mjs",
+    "/opt/provadia/api_v12/src/ruflo_v47_cleanroom.mjs"
+   ],
+   "urls": [],
+   "units": [
+    "provadia-api-v12.service"
+   ],
+   "v80Overlap": null,
+   "priority": "P0",
+   "measuredPaths": [
+    {
+     "path": "/opt/provadia/api_v12/vps_api_server/provadia_civilization_api_server_v12.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 159177,
+     "sha256": "620ad2893646c6b2fadc0118535db68ed7f66654fa75bc1ffa4f6dbb3b02524c"
+    },
+    {
+     "path": "/opt/provadia/api_v12/vps_api_server/provadia_rpg_agents_v15.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 82915,
+     "sha256": "cbedf9bb206039bc3ac304ed807e1ed4b2090d5bfa59fea8256a6fbc7f419e76"
+    },
+    {
+     "path": "/opt/provadia/api_v12/vps_api_server/provadia_model_plant_v13.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 35492,
+     "sha256": "1b6d4638bc746e869b63f63669e4c208788f01851d2da1d8a26ed6cc8f867716"
+    },
+    {
+     "path": "/opt/provadia/api_v12/src/ruflo_v47_cleanroom.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 36751,
+     "sha256": "97508b0e56aa92c5d18f8f0e03b606221586fd1a52c063f9a806b3a315fc33fc"
+    }
+   ],
+   "http": [],
+   "systemd": [
+    {
+     "unit": "provadia-api-v12.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "S-010",
+   "category": "daemon",
+   "title": "Solnik keeper :8730 (api.provadiacoin.com /) + Solnik-brain :8750 (brain.provadiacoin.com)",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Outside repo. POLICY FLAG ($): /health on both reports model \"claude-sonnet-5-5\" (llm:true) and solnik-brain tts:\"gemini\" (generativelanguage.googleapis.com) -> external paid APIs reachable from public endpoints; conflicts with $0.00 law. stt: faster-whisper tiny.en local (CPU).",
+   "paths": [
+    "/opt/provadia/solnik/server.js",
+    "/opt/provadia/solnik-brain/solnik-brain.mjs",
+    "/opt/provadia/solnik-brain/tts-gemini.mjs",
+    "/opt/provadia/solnik-brain/tts-kokoro.mjs",
+    "/opt/provadia/solnik-brain/tts-piper.mjs",
+    "/opt/provadia/solnik-brain/stt_worker.py"
+   ],
+   "urls": [
+    "https://api.provadiacoin.com/"
+   ],
+   "units": [
+    "provadia-solnik.service",
+    "provadia-solnik-brain.service"
+   ],
+   "v80Overlap": null,
+   "priority": "P0",
+   "measuredPaths": [
+    {
+     "path": "/opt/provadia/solnik/server.js",
+     "exists": true,
+     "kind": "file",
+     "bytes": 12458,
+     "sha256": "a7cd8168fa3513b45e388869d495d2b7896279cbc030d4cd7f4bb9801c77d1ad"
+    },
+    {
+     "path": "/opt/provadia/solnik-brain/solnik-brain.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 23771,
+     "sha256": "befbf0adc4bed7a3e62cb055b14f887e20c6773f03352894ff4473cfe6319e90"
+    },
+    {
+     "path": "/opt/provadia/solnik-brain/tts-gemini.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 3722,
+     "sha256": "66e3228adaa23860b4223c1b562b7073c1ed482ac55bfc4883560ad27bf36bf5"
+    },
+    {
+     "path": "/opt/provadia/solnik-brain/tts-kokoro.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 1375,
+     "sha256": "465b716c72e1d3fff7b1620cdcb49177adbeaf4b23ab3249a91573436d8c8c8f"
+    },
+    {
+     "path": "/opt/provadia/solnik-brain/tts-piper.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 1274,
+     "sha256": "a6745e1e168855d22bce331d5f8cfc03b35f1736a9867e91298891b454c3f50c"
+    },
+    {
+     "path": "/opt/provadia/solnik-brain/stt_worker.py",
+     "exists": true,
+     "kind": "file",
+     "bytes": 1079,
+     "sha256": "370a5c76648a5abad343efb23278b430e5736dc742cd4eab13eaea6c0b19fcf0"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/",
+     "status": 200,
+     "bytesRead": 128,
+     "ms": 46
+    }
+   ],
+   "systemd": [
+    {
+     "unit": "provadia-solnik.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-solnik-brain.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "S-011",
+   "category": "daemon",
+   "title": "Chain 777111 mainnet (:8577 rpc proxy, :4532) + hardhat node :8576 + gatehouse mainnet :8740 / devnet :8742",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Outside repo (mirror has 3 chain777111 files + gatehouse.mjs). rpc.provadiacoin.com / -> 200 GET (502 on HEAD).",
+   "paths": [
+    "/opt/provadia/chain777111/scripts/launch_provadia_mainnet_777111.mjs",
+    "/opt/provadia-gatehouse/gatehouse.mjs"
+   ],
+   "urls": [
+    "https://rpc.provadiacoin.com/"
+   ],
+   "units": [
+    "provadia-chain-777111.service",
+    "provadia-gatehouse-mainnet.service",
+    "provadia-gatehouse-devnet.service"
+   ],
+   "v80Overlap": null,
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/opt/provadia/chain777111/scripts/launch_provadia_mainnet_777111.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 13887,
+     "sha256": "cc87d9d84eda51b5f7ecb4d8877ef3b435d0b03557f686b6265cb833bc5f5fd7"
+    },
+    {
+     "path": "/opt/provadia-gatehouse/gatehouse.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 80189,
+     "sha256": "c4010ed628ccd21f21d15ee0899b30b108d426878b329283a1daae688f86d07f"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://rpc.provadiacoin.com/",
+     "status": 200,
+     "bytesRead": 240,
+     "ms": 7
+    }
+   ],
+   "systemd": [
+    {
+     "unit": "provadia-chain-777111.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-gatehouse-mainnet.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-gatehouse-devnet.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "S-012",
+   "category": "daemon",
+   "title": "Misc legacy daemons: army-mcp :8760, members :8731, solnik-shim :11435, room adapter :4539, computer :4595, nexus (next-server) :3000",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "All active; code outside repo (mirrored, uncommitted).",
+   "paths": [
+    "/opt/provadia/army-mcp/server.py",
+    "/opt/provadia/members/server.js",
+    "/opt/provadia/shim/solnik-shim.js",
+    "/opt/provadia/room_v21/v18_switch_adapter.py",
+    "/opt/provadia-computer/provadia_computer_service.mjs"
+   ],
+   "urls": [
+    "https://nexus.provadiacoin.com/"
+   ],
+   "units": [
+    "provadia-army-mcp.service",
+    "provadia-members.service",
+    "provadia-shim.service",
+    "provadia-room-adapter.service",
+    "provadia-computer.service",
+    "provadia-nexus.service"
+   ],
+   "v80Overlap": null,
+   "priority": "P2",
+   "measuredPaths": [
+    {
+     "path": "/opt/provadia/army-mcp/server.py",
+     "exists": true,
+     "kind": "file",
+     "bytes": 61794,
+     "sha256": "56f06daec845b9a4e86d06bfeaafa647c73ead245fc62b61bd7bca31fe550e8f"
+    },
+    {
+     "path": "/opt/provadia/members/server.js",
+     "exists": true,
+     "kind": "file",
+     "bytes": 11531,
+     "sha256": "1134cb848cc67b4fd0ccf8a2f78784f3597242e2899797ebe39b874b79aba963"
+    },
+    {
+     "path": "/opt/provadia/shim/solnik-shim.js",
+     "exists": true,
+     "kind": "file",
+     "bytes": 6730,
+     "sha256": "84c3cced6bd636eb4fe73118b617c1c90539184ab3a98a1c81b500131f746273"
+    },
+    {
+     "path": "/opt/provadia/room_v21/v18_switch_adapter.py",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16599,
+     "sha256": "e89fca2e9b8bb60734decf3c03d3640a380b721cb616a24541ba60079bc733fa"
+    },
+    {
+     "path": "/opt/provadia-computer/provadia_computer_service.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 12727,
+     "sha256": "a96191c02387329c28700caf402e39f8220c179dd932eba68d7a2493eb0b0069"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://nexus.provadiacoin.com/",
+     "status": 200,
+     "bytesRead": 9418,
+     "ms": 36
+    }
+   ],
+   "systemd": [
+    {
+     "unit": "provadia-army-mcp.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-members.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-shim.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-room-adapter.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-computer.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-nexus.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "S-013",
+   "category": "infra",
+   "title": "systemd unit files (35 provadia* units on host; 4 in server/systemd)",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Only provadia-director-supervisor-v79, model3-llama, v72-self-improve(.service/.timer) are copied into server/systemd (untracked). 31 units (incl. checkout, hotbus, gateway, models, api-v12 + drop-in v50-autonomy.conf) exist only in /etc/systemd/system.",
+   "paths": [
+    "server/systemd",
+    "/etc/systemd/system/provadia-live-checkout.service",
+    "/etc/systemd/system/provadia-api-v12.service"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": "Phase A git parity",
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/server/systemd",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 5,
+     "bytes": 3401,
+     "gitTrackedFiles": 4,
+     "treeSha256": "0781495cfbe4c911d14903f01e047f81faf7f870c05ab7f2e599ebedd5fd7236",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/etc/systemd/system/provadia-live-checkout.service",
+     "exists": true,
+     "kind": "file",
+     "bytes": 737,
+     "sha256": "39082c4221e96a3f5bfa7cc9cfd1882eb65034f94b3982ef0dd6a00eeac35bba"
+    },
+    {
+     "path": "/etc/systemd/system/provadia-api-v12.service",
+     "exists": true,
+     "kind": "file",
+     "bytes": 4265,
+     "sha256": "2e7e27055a48af9ffeb4924de3c882e6128f05da653b11c84a2bdb52af5fbb63"
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "S-014",
+   "category": "infra",
+   "title": "nginx config for api.provadiacoin.com (+ provadia-v12-api-locations.conf, v12-zones) and brain/nexus/rpc vhosts",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Host-only; server/nginx holds only provadia-v80-gltf-mime.conf + provadia-v80-trophies-location.conf. brain vhost contains capability-style army-mcp URL paths -> redact before committing.",
+   "paths": [
+    "server/nginx",
+    "/etc/nginx/sites-enabled/api.provadiacoin.com",
+    "/etc/nginx/provadia-v12-api-locations.conf"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": "Phase A git parity",
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/server/nginx",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 3,
+     "bytes": 1485,
+     "gitTrackedFiles": 2,
+     "treeSha256": "c68a2867ffacffe2b3985751bfe3813004b141a41162e350d74245bc245b054b",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/etc/nginx/sites-enabled/api.provadiacoin.com",
+     "exists": true,
+     "symlinkTo": "/etc/nginx/sites-available/api.provadiacoin.com",
+     "kind": "file",
+     "bytes": 1936,
+     "sha256": "492ccf223bfc19ad38426a41be6e5344f01927f457b467272e991d411a9a5f64"
+    },
+    {
+     "path": "/etc/nginx/provadia-v12-api-locations.conf",
+     "exists": true,
+     "kind": "file",
+     "bytes": 14858,
+     "sha256": "604ff409225edf0c3c8082d53fe1b70dcefb3ba2de65cd4e9adfffc9fc2c850e"
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "S-015",
+   "category": "model",
+   "title": "llama.cpp model services: clerk :4680 (nano), Model #1 :4681, Model #2 :4682, Model #3 :4683 (DeepSeek-R1-Distill-Qwen-1.5B base, untrained)",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "GGUF weights intentionally outside git (frozen law: never touch). Unit files for 4680/4681/4682 not in repo.",
+   "paths": [],
+   "urls": [],
+   "units": [
+    "provadia-clerk-4680.service",
+    "provadia-model1-llama.service",
+    "provadia-model2-llama.service",
+    "provadia-model3-llama.service"
+   ],
+   "v80Overlap": null,
+   "priority": "P2",
+   "measuredPaths": [],
+   "http": [],
+   "systemd": [
+    {
+     "unit": "provadia-clerk-4680.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-model1-llama.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-model2-llama.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-model3-llama.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "S-016",
+   "category": "voice",
+   "title": "Local voice stack: piper TTS (/opt/provadia/piper, en_US-ryan high/medium), faster-whisper tiny.en STT venv, kokoro TTS shim",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "Outside git. kokoro: only solnik-brain/tts-kokoro.mjs + llama.cpp kokoro sources; no kokoro weights located. Live solnik-brain currently uses TTS_MODE=gemini (external).",
+   "paths": [
+    "/opt/provadia/piper/voices",
+    "/opt/provadia/solnik-brain/stt_worker.py"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": "later: local Whisper + Kokoro voice (v80 Prompt #2)",
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/opt/provadia/piper/voices",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 4,
+     "bytes": 184019324,
+     "treeSha256": "e6c2847dadec0026fa45a86d3d3c1d9d206987c58fb250b8137eb8994406f716",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/opt/provadia/solnik-brain/stt_worker.py",
+     "exists": true,
+     "kind": "file",
+     "bytes": 1079,
+     "sha256": "370a5c76648a5abad343efb23278b430e5736dc742cd4eab13eaea6c0b19fcf0"
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "S-017",
+   "category": "tooling",
+   "title": "RuFlo: no npm/global ruflo or claude-flow install on host; in-repo read-only bridge only",
+   "bucket": "LIVE_ON_SERVER_BUT_UNCOMMITTED_OR_OUTSIDE_GIT",
+   "era": null,
+   "evidence": "`npm ls -g` -> corepack, npm only; no ~/.npm/_npx; find / -iname \"*ruflo*|*claude-flow*\" -> only v72_organism/tools/ruflo_deltas/* (tracked) + /opt/provadia/api_v12/src/ruflo_v47_cleanroom.mjs (outside git) + backups. v80 blueprint asks for MIT ruvnet/ruflo 98-agent swarm.",
+   "paths": [
+    "v72_organism/tools/ruflo_deltas",
+    "/opt/provadia/api_v12/src/ruflo_v47_cleanroom.mjs"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": "Phase A skills/shield (/ruflo trigger pending)",
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v72_organism/tools/ruflo_deltas",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 4,
+     "bytes": 40167,
+     "gitTrackedFiles": 4,
+     "treeSha256": "09bfc4c80a4bf14865db9a29e62671ef61a6f8c894f9776b7788017521a5e372",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/opt/provadia/api_v12/src/ruflo_v47_cleanroom.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 36751,
+     "sha256": "97508b0e56aa92c5d18f8f0e03b606221586fd1a52c063f9a806b3a315fc33fc"
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "U-W29",
+   "category": "world",
+   "title": "29 World pages W01-W29 + W13 social + W15 agents + W-AET-01 Aeternum DNA",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": "v8-v54",
+   "evidence": "All tracked and HTTP 200 on GH Pages, but 0 string references from index.html or the v77-hypercity bundle (2-page cutover 4a08a07e made / -> passport -> v77 the only path). Reachable only by direct URL.",
+   "paths": [
+    "w01_eternal_archive_world.html",
+    "w02_living_die_world.html",
+    "w03_umbrella_galaxy_world.html",
+    "w04_living_agora_world.html",
+    "w05_chamber_of_possibilities_world.html",
+    "w06_software_factory_world.html",
+    "w07_observatory_intelligence_world.html",
+    "w08_time_machine_world.html",
+    "w09_chamber_of_trust_world.html",
+    "w10_intelligence_universe_world.html",
+    "w11_underground_mine_world.html",
+    "w12_space_worlds_world.html",
+    "w14_software_hospital_world.html",
+    "w15_cinema_world.html",
+    "w16_web3_services_world.html",
+    "w17_idea_foundry_world.html",
+    "w18_sovereign_estates_world.html",
+    "w19_global_merchant_alliance_world.html",
+    "w20_wallet_exchange_world.html",
+    "w21_blockchain_world.html",
+    "w22_eternal_gallery_nfts_world.html",
+    "w23_eternal_builders_world.html",
+    "w24_infinite_academy_world.html",
+    "w25_eternal_spellforge_world.html",
+    "w26_vault_of_eternity_world.html",
+    "w27_crystal_dominion_world.html",
+    "w28_constellation_of_minds_world.html",
+    "w29_sovereign_shield_world.html",
+    "w13_social_universe.html",
+    "w15_agents.html",
+    "w_aet_01_aeternum_dna.html"
+   ],
+   "urls": [
+    "https://provadiacoin.com/w01_eternal_archive_world.html",
+    "https://provadiacoin.com/w15_agents.html",
+    "https://provadiacoin.com/w29_sovereign_shield_world.html"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/w01_eternal_archive_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 18961,
+     "sha256": "ad5fbdeafda7e077d8b42b73bf6fb65b01be31dfa3dca2bdcd4d0b543edf56a4",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w02_living_die_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 20786,
+     "sha256": "cb53436d6254e60b2e5e802af4dfbcb2eaf8b0c5961aa37940c3fdb642b43b25",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w03_umbrella_galaxy_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 17572,
+     "sha256": "d035458fd0c4b27e85136d3291da2c12aa1cd924c3d8b57d6d3f516218ff6e19",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w04_living_agora_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 17657,
+     "sha256": "05ff1036f90b8c7e7a448f84fc1b9f7901532dbc78b9070dc2ba56536f3f86b1",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w05_chamber_of_possibilities_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16965,
+     "sha256": "67daff84fa95cde6546c05c5856b03ca4dc5305d017c245b5188bc1837cb1a5a",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w06_software_factory_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 18286,
+     "sha256": "dc38d8dd5b4e8a137ea4dca4f6fdb5440d1eb4e1ab865b70f4b8782a82907c45",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w07_observatory_intelligence_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 18080,
+     "sha256": "2eda5a27315cb8d4424f8860f7a3c846f3dabbd683dc4dc532bb0154acbd36b4",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w08_time_machine_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 19067,
+     "sha256": "b6de905885356d4829dfaeb49f27851e254691965db5593d938d067733ee94f6",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w09_chamber_of_trust_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 17403,
+     "sha256": "5cdc64ae7578a5459cc31524df1f2b2a82370cf6a741b5a3306311c9a1aad780",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w10_intelligence_universe_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 17315,
+     "sha256": "ab5de5d8d9a4c3558583f425476164b4d6baf9a9009f16dc311209479eb67cea",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w11_underground_mine_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16449,
+     "sha256": "4ef896f2a6ca0375fd10c178dd0e61e804c35ee09d7e737391a081ebed7859eb",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w12_space_worlds_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 17068,
+     "sha256": "ae1fda6619ad1c38efaf8149a13a3515d1eb001aa95c2ec2b1b3af163f14db99",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w14_software_hospital_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16612,
+     "sha256": "b0bedd002fe55d899241713a15e4025a437b660ba3e4a25ec6bb268c7cee08d6",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w15_cinema_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 26177,
+     "sha256": "36198349f66d99c50b9e98d66a48fc3170ad852d98c4b073f5f63402f37dfc47",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w16_web3_services_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16808,
+     "sha256": "49bd4bc8abeb581e5f9b1ddb52e83d0b552fed0b91b3188e325ca10a05e9cbef",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w17_idea_foundry_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16187,
+     "sha256": "32e814b0d94fdcba03389c3d253c535c0459d73df1b29dc7ae2068dfab6aa69f",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w18_sovereign_estates_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 20277,
+     "sha256": "b5e2baa05fd5219c794cc1857d7e14d24d29f986520ca10243de75401424b906",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w19_global_merchant_alliance_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 17741,
+     "sha256": "878c4cdbf5e1f225810c81f619dbec2cf3558bfa5584b0eafbf4f6e70c174e3c",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w20_wallet_exchange_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 21504,
+     "sha256": "0f5557323cfebef6c0888fd769f583fc2a44308ade569fadcbdf8ea9812f2a39",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w21_blockchain_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 24233,
+     "sha256": "35e24688e20f38b9d469a2acf3d9ae10f57a110f184dc347b22e1b7dde3edea2",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w22_eternal_gallery_nfts_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 17485,
+     "sha256": "c11a83c5f82fe71c812a4832f74fa2cffb231e7fe743c77b0c7e5c3bd46240a7",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w23_eternal_builders_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16330,
+     "sha256": "155aa92fff04f1b40fefd691d9e36cb54cf43cb54b60aa9ed18c68f2208f68df",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w24_infinite_academy_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 17182,
+     "sha256": "67216a8aa61a47dc022709282f6211fe77ec4743f2c23fe521b272b2144eb6a5",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w25_eternal_spellforge_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16264,
+     "sha256": "b3c983a2a0b1ddd6a7ba6eba27765e7e031a01a836d5fddf285b3d1ff9780695",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w26_vault_of_eternity_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16882,
+     "sha256": "0d4bf33c65d353e922fc9e45212e7c0c9a401cba1bbadd020a7635aa24d7b084",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w27_crystal_dominion_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16130,
+     "sha256": "7794967cf33fc0b5c9a04d48b84ce4e14e753aa2f8a04991e9b9a6f063195b23",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w28_constellation_of_minds_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 17251,
+     "sha256": "6d26c22f83770231a69e92ca8db3f152ee01b9e1b049c5330f59ecaa2eb73f8a",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w29_sovereign_shield_world.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 32624,
+     "sha256": "a74178710bb9e7e2419f11c4b74cde247e9ff5077be027bc843fcbff8e81bc1b",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w13_social_universe.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 38253,
+     "sha256": "52c98fbb6b563311859a161e2a2e0d1b6d3166431ec8ba188421f53155ec2e13",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w15_agents.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 54232,
+     "sha256": "0b3fcf78d56db70ff1c54cdbda44073ea7794e0f2d4edff7e390689af862532a",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/w_aet_01_aeternum_dna.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 4348,
+     "sha256": "f4334092d8f008f6802e1ef21be404072409497a1b487485d500e20210eff7d9",
+     "gitTracked": true
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/w01_eternal_archive_world.html",
+     "status": 200,
+     "bytesRead": 18961,
+     "ms": 88
+    },
+    {
+     "url": "https://provadiacoin.com/w15_agents.html",
+     "status": 200,
+     "bytesRead": 54232,
+     "ms": 113
+    },
+    {
+     "url": "https://provadiacoin.com/w29_sovereign_shield_world.html",
+     "status": 200,
+     "bytesRead": 32624,
+     "ms": 91
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "U-V65",
+   "category": "asset-pack",
+   "title": "v65.x suite routes (agents, interiors, facades, treasury, living-earth, embassies-aeternum, cities, islands, planets, worlds, showroom, avatars, wardrobe, affiliate-seo, omni-search, codex-501x)",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": "v65.0-v65.6",
+   "evidence": "Drive v65.2/v65.3/v65.5 packages match local files EXACT by name+size (interiors 13/15, facades 14/16, treasury 13/14, agents 10/13, living-earth 14/18, embassies 13/17). Routes 200 but 0 references from the canonical v77 bundle; drop-ins are loaded only by legacy hubs (e.g. living_book.html loads the Lamborghini autoloader).",
+   "paths": [
+    "affiliate-seo-v65",
+    "agents-v65",
+    "avatar-wardrobe-v65",
+    "avatars-v65",
+    "cities-v65",
+    "codex-501x",
+    "embassies-aeternum-v65",
+    "facades-v65",
+    "interiors-v65",
+    "islands-v65",
+    "living-earth-v65",
+    "omni-search-autofactory-v65",
+    "planets-v65",
+    "showroom-v65",
+    "treasury-v65",
+    "worlds-v65"
+   ],
+   "urls": [
+    "https://provadiacoin.com/interiors-v65/",
+    "https://provadiacoin.com/agents-v65/",
+    "https://provadiacoin.com/treasury-v65/"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/affiliate-seo-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 5,
+     "bytes": 2954412,
+     "gitTrackedFiles": 5,
+     "treeSha256": "de6554a1428e48356a543aabb75b03594041d986fb0f0f9f86738cd23fb117d2",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/agents-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 14,
+     "bytes": 13461665,
+     "gitTrackedFiles": 14,
+     "treeSha256": "8fb4dd833343a7266ce10c8f0daf90d9f7e649c17321182163aef4421864cacd",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/avatar-wardrobe-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 9,
+     "bytes": 9482747,
+     "gitTrackedFiles": 9,
+     "treeSha256": "137cd6eb2c38bcd827e5880bed1e63484db381a2ebd5c8347868bd06bcfeda5c",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/avatars-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 9,
+     "bytes": 9482747,
+     "gitTrackedFiles": 9,
+     "treeSha256": "137cd6eb2c38bcd827e5880bed1e63484db381a2ebd5c8347868bd06bcfeda5c",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/cities-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 8,
+     "bytes": 10871402,
+     "gitTrackedFiles": 8,
+     "treeSha256": "5adf46ea3646e8795816793901d76b8306be542871e267b05e86f240e88e6629",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/codex-501x",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 3880622,
+     "gitTrackedFiles": 1,
+     "treeSha256": "677b0bb8a5645742e1a0173d70fab5d23172522fa10f96958a9ac147d962abf5",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/embassies-aeternum-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 17,
+     "bytes": 16149131,
+     "gitTrackedFiles": 17,
+     "treeSha256": "0c04565265cda985d08f81d7d29aaa3711f47f673f940e91cdf803a03d466842",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/facades-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 17,
+     "bytes": 12562764,
+     "gitTrackedFiles": 17,
+     "treeSha256": "0f3f9c16b8417230f0c36192382a76cbf65b43d4c75176c80a7bb298e5c74b4c",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/interiors-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 16,
+     "bytes": 16502447,
+     "gitTrackedFiles": 16,
+     "treeSha256": "c982ab87e27c2765c25271f8d278f10588c63f4a0defb52c484e2a782645df22",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/islands-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 8,
+     "bytes": 15939571,
+     "gitTrackedFiles": 8,
+     "treeSha256": "22e9a2b71ac20431c29ff3e6fb1eb27a9292ed3142f7aac743a0fb101ba45cd5",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/living-earth-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 17,
+     "bytes": 22238744,
+     "gitTrackedFiles": 17,
+     "treeSha256": "60533721b9d0bc72fd7b3f6606210937c3b66efda06f22cc778fdc0e4fe390dc",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/omni-search-autofactory-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 5,
+     "bytes": 3743440,
+     "gitTrackedFiles": 5,
+     "treeSha256": "cb2acd6c97d6d8af32c82a974a8a58a3b1c6f984c6b517d32cac4494e4456cf6",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/planets-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 18,
+     "bytes": 21924857,
+     "gitTrackedFiles": 18,
+     "treeSha256": "451667f53eb12d0d8c85b5e1c3c9d5c435c9fba10364dfa67aa34f5b22b1f613",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/showroom-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 1114165,
+     "gitTrackedFiles": 1,
+     "treeSha256": "63c398cad6acca1bf2c572c02095d57ac382fe968fa60fde717a529b486b0748",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/treasury-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 15,
+     "bytes": 13173400,
+     "gitTrackedFiles": 15,
+     "treeSha256": "7c0e52b5355fbfba9451dcd53190b9772bc4f4decacbbe077c8e16b686c6e08b",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/worlds-v65",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 4399253,
+     "gitTrackedFiles": 1,
+     "treeSha256": "e65568b22fb28d611c05e83ed2f717a47562ad197f0be00a7695722fd5c6aa8e",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/interiors-v65/",
+     "status": 200,
+     "bytesRead": 2916418,
+     "ms": 252
+    },
+    {
+     "url": "https://provadiacoin.com/agents-v65/",
+     "status": 200,
+     "bytesRead": 1455116,
+     "ms": 321
+    },
+    {
+     "url": "https://provadiacoin.com/treasury-v65/",
+     "status": 200,
+     "bytesRead": 1323136,
+     "ms": 412
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "U-LEG",
+   "category": "route",
+   "title": "Legacy hubs & engines (orbital_hangar, walkin_estates, sanctuaries, museums, planets, sea/earth cities, embassy_row, heraclea_serdica, the_arch, abyss_trident, harmonic-atlas, living-showroom, living_solnik, living_canvas, computer (File 298 offline Linux workbench), vault-quote (1,086-video Quote Studio))",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": "v12-v63",
+   "evidence": "Tracked, 200, unreferenced from canonical world. v79 Master Drop Section 23 items 10-13 say these are \"folded into\" the v79 hub, but v79_genesis_to_head_nothing_left_behind_hub.mjs only renders descriptive panels + OJK PDF tiles; it never links/mounts these built pages.",
+   "paths": [
+    "orbital_hangar",
+    "walkin_estates",
+    "sanctuaries",
+    "museums",
+    "planets",
+    "sea_cities",
+    "earth_cities",
+    "embassy_row",
+    "heraclea_serdica",
+    "the_arch",
+    "abyss_trident",
+    "harmonic-atlas",
+    "living-showroom",
+    "living_solnik",
+    "living_canvas",
+    "computer",
+    "vault-quote"
+   ],
+   "urls": [
+    "https://provadiacoin.com/computer/",
+    "https://provadiacoin.com/vault-quote/",
+    "https://provadiacoin.com/living_solnik/"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/orbital_hangar",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 4725,
+     "gitTrackedFiles": 1,
+     "treeSha256": "d8335de836e7b75839ced445aede78f756c9d656253a11bc8051d884f9dda559",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/walkin_estates",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 3140,
+     "gitTrackedFiles": 1,
+     "treeSha256": "a0a3e1678d46c17f64159c7cd6a234dbd6e45c476a1803c2625f45fdebe2dc6b",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/sanctuaries",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 2,
+     "bytes": 7723,
+     "gitTrackedFiles": 2,
+     "treeSha256": "e30ac4c784d940866c270581fd58719bf4b35f0f6a72e5354f54875a0a8b4ebe",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/museums",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 4925,
+     "gitTrackedFiles": 1,
+     "treeSha256": "dae1e425aa1bf0fa7faa0076a4bd0c1eb98ad7471c339a5129df2fb17f3a2ab8",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/planets",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 13,
+     "bytes": 49851,
+     "gitTrackedFiles": 13,
+     "treeSha256": "6515378377957309e2dde60262e84fef7ad39e8953ff131eb496d8f418918144",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/sea_cities",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 4449,
+     "gitTrackedFiles": 1,
+     "treeSha256": "bb9a3068a333a733a5375556c14190313428d3e28eda552fbfa27330279332aa",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/earth_cities",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 7883,
+     "gitTrackedFiles": 1,
+     "treeSha256": "7f568e5d2413fdda4896360384d063b94e6ac42be335c04c7188beee8e545449",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/embassy_row",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 5648,
+     "gitTrackedFiles": 1,
+     "treeSha256": "5ec757934935ba2432161d667af6431e48d028c84c78a1d97eb067595a06f1a8",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/heraclea_serdica",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 4651,
+     "gitTrackedFiles": 1,
+     "treeSha256": "c10c77a6896dcee641793f9b72aecd04eb6a5865035db27e95cbb3ff595b44ff",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/the_arch",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 61,
+     "bytes": 48909758,
+     "gitTrackedFiles": 61,
+     "treeSha256": "8bbf483650b1d90625898c58340a6b1652ae2e71d4ebab9ee8d550755d1645b4",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/abyss_trident",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 4979,
+     "gitTrackedFiles": 1,
+     "treeSha256": "3f4158f8d4484c68c52ee5c9ab5f3fb39710e57f62e98c1743236d1db793b850",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/harmonic-atlas",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 56,
+     "bytes": 10751495,
+     "gitTrackedFiles": 56,
+     "treeSha256": "451787c31b1b4cd0442b1a120b2494cea605e22b6bbebf8718d9610dcdbc569a",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/living-showroom",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 3,
+     "bytes": 11782303,
+     "gitTrackedFiles": 3,
+     "treeSha256": "90ef8606a4b65fa92558a287381577205cf0b701881d6e3f00be74cbda3e0d6f",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/living_solnik",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 6,
+     "bytes": 1331975,
+     "gitTrackedFiles": 6,
+     "treeSha256": "ac6d61973ad234c67849bffb6b14ec56278b71f6ef39c9d4806c298ee8d0381d",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/living_canvas",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 9,
+     "bytes": 9125099,
+     "gitTrackedFiles": 9,
+     "treeSha256": "fde0365216c6237fc3dfca10566881aae8c6f9cbb753d189f107cbbe8bd120f4",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/computer",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 43,
+     "bytes": 32753163,
+     "gitTrackedFiles": 43,
+     "treeSha256": "6ee08d0cce0344f3bb96c14bae8301c79493b322358a5bbeb30d75297adcce0b",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/vault-quote",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 1,
+     "bytes": 1536940,
+     "gitTrackedFiles": 1,
+     "treeSha256": "dd0c37c3d56b557d30fa4fe5fa14ac11b09103fcecd5eb8996f99a274a68d0a8",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/computer/",
+     "status": 200,
+     "bytesRead": 40636,
+     "ms": 103
+    },
+    {
+     "url": "https://provadiacoin.com/vault-quote/",
+     "status": 200,
+     "bytesRead": 1536940,
+     "ms": 365
+    },
+    {
+     "url": "https://provadiacoin.com/living_solnik/",
+     "status": 200,
+     "bytesRead": 39702,
+     "ms": 80
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "U-PAG",
+   "category": "route",
+   "title": "Legacy single pages (my_home, living_book, passport, wallet, coin, contracts_22, rpg_comms, eye_of_eternity, globe_film, mega-OS 222-235, ep01-ep05, v59/v62/v63/v70 era pages ...)",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": null,
+   "evidence": "Tracked, 200, unreferenced from canonical world.",
+   "paths": [
+    "my_home.html",
+    "living_book.html",
+    "passport.html",
+    "wallet.html",
+    "coin.html",
+    "blockchain.html",
+    "contracts_22.html",
+    "support_panel.html",
+    "status.html",
+    "rpg_comms.html",
+    "globe_film.html",
+    "eye_of_eternity.html",
+    "founder-cockpit.html",
+    "command_wall_6platform.html",
+    "crew_room.html",
+    "crew_university.html",
+    "karpathy_self_healer_v54.html",
+    "karpathy_loop_proof.html",
+    "provadia_222_225_aerospace_mega_os.html",
+    "provadia_226_230_architecture_mega_os.html",
+    "provadia_231_235_auto_rail_mega_os.html",
+    "three_dimensions_v70.html",
+    "v59_classic_civilization.html",
+    "multiverse_v62_rev4.html",
+    "living_earth_v58_rev3.html",
+    "connected_empire_v63.html",
+    "ep01_threshold_arch.html",
+    "ep02_animated_kingdom.html",
+    "ep03_cosmic_nebula.html",
+    "ep04_ancient_origins.html",
+    "ep05_sky_megacity.html",
+    "surfer.html",
+    "telegram_panel.html",
+    "house_panels.html",
+    "living_map.html",
+    "harmonic_atlas.html",
+    "nervous_system.html",
+    "worlds.html",
+    "s141_spatial_depth_window.html",
+    "explorer.html",
+    "badge_verifier.html",
+    "mint.html",
+    "ai_capabilities_honesty_v26_1.html",
+    "dashboard.html",
+    "computer.html"
+   ],
+   "urls": [
+    "https://provadiacoin.com/my_home.html",
+    "https://provadiacoin.com/living_book.html"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P2",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/my_home.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 24827,
+     "sha256": "9d5919a9641445db293336f9de4381fd14e4c70c329ea9a05c55607797f47918",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/living_book.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 1965,
+     "sha256": "454aaf04bdaf72ded86e6c7c59b6d4fe4d77597ed2c3fb92598e29d1f02e3785",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/passport.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 28283,
+     "sha256": "6dc8a803d5c3476b14ff931fec4395396c8330c17f8b2256443acc81a39ff151",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/wallet.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 26748,
+     "sha256": "598e9cac531ab558f3f3a13c7594a3032af3450ff08ec53775a8336677279a88",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/coin.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 36194,
+     "sha256": "fe861e09ca30a897bb2fb9e98afba3fef0c0a19b87884da32de9b99a837e9f32",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/blockchain.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 26428,
+     "sha256": "23ad96d46ffd66b4eed5bc4e8e0f0e25073bdb39b3d07438546bc417e26db9cd",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/contracts_22.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 33673,
+     "sha256": "33979e0a24b0a9c1fc7f9a8ae9468f9f8619f7f3601cac2d7bfe382ef70cb5b9",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/support_panel.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 21408,
+     "sha256": "aa9c1e5714d945eaff2e64b718c34f8129ad0a418ad0d10e31da1c5fb7aa8aee",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/status.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 2969,
+     "sha256": "47b205cd2a48e0f12d714dd517243e180fbc793ccc655fde4fa3cd6bac8771eb",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/rpg_comms.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 80130,
+     "sha256": "11788ea58c0df0f39e59bd063415801ba84bc7d5da1954ccd1e7f674072584f3",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/globe_film.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 20374,
+     "sha256": "ec8e9af9824cdeb6cbd8f14c2725dac2676461b46a6745732dc8d777d3fd369d",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/eye_of_eternity.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 34615,
+     "sha256": "3591a72fbf1b5c9edf966e0f17863695775934c557e997f5ec328df4e5578cb7",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/founder-cockpit.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 21879,
+     "sha256": "8a65402f136cdc2ad45376e2fbdf3afabd9659e49a0d12308ec75416c177f888",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/command_wall_6platform.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 22776,
+     "sha256": "d52164130551c3d00346e4ce4762dff3a13e7aa0dbc4de03b08505f76e7ae0b4",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/crew_room.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 20257,
+     "sha256": "69076bbb03a42e18476a89c843cfc2cbbe96f1c6959a25c4d3c36b0342ba631b",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/crew_university.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 39134,
+     "sha256": "1ef28a8d65b7abdc163bf4880fd4f0eb9ad1413ce8cd7fdf6a79c7aa5196950a",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/karpathy_self_healer_v54.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 5575,
+     "sha256": "5265643f9500c56af901ac2783b23ea19ff7a5dd2f564022aed64956c6bb7fc6",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/karpathy_loop_proof.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 26044,
+     "sha256": "b1f72b86f1d934ec178108f99fd50df001d2a84d99bbc1942911bd84c4131b75",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/provadia_222_225_aerospace_mega_os.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 104518,
+     "sha256": "927ea9513c302981eea3db69c4eaea9f5233dfc5c900a670d662d85dd3cd2768",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/provadia_226_230_architecture_mega_os.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 116755,
+     "sha256": "e457e042a711349ede3a8b4d3877abe2498c1c4c5d1891eb0168ce98063c7347",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/provadia_231_235_auto_rail_mega_os.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 110774,
+     "sha256": "605e4e7e4a65f7d18a3205151c5235ab09df93fe4f5c775303a3e36c704d5091",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/three_dimensions_v70.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 28054,
+     "sha256": "8c5168eeee640cc5f66591bd5762fb423738d9318e11f9174237c4923d8d71ac",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/v59_classic_civilization.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 216851,
+     "sha256": "3e3830f3ab364e00741b90ad004f4b2a94efdcb309b9f62caeb6663b39605982",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/multiverse_v62_rev4.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 4372,
+     "sha256": "41d92fde8b986bce1846fd03ada1ed2501f3d6722013ba957e51f54a0da1a3e1",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/living_earth_v58_rev3.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 4324,
+     "sha256": "b69fe645c1dc90dacc4476fe6ddf9f929792e8544dae0cf79641d7ff58a67e57",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/connected_empire_v63.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 4341,
+     "sha256": "49c3e3baf0a8427a28c6d01eb973078b1ba103f38ec66b81f28362906509ffe8",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/ep01_threshold_arch.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 24869,
+     "sha256": "2016c7d0e24bbd5676d67f5b57c468aa5c41b73f937e560e64568ab926e13574",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/ep02_animated_kingdom.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 6972,
+     "sha256": "db52eaa51ab4697841ec987853cb17d89ebbd3a6c4b7dca21ac2994b1229c824",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/ep03_cosmic_nebula.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 5995,
+     "sha256": "829beb7f208cde98c859946df407ded7b086068e425a56298ad953f9ef70881b",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/ep04_ancient_origins.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 10478,
+     "sha256": "3f4b9ca90406008f62ff33b7bd9ad28cdbd5168b13bf103b70fca3b2e6786c65",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/ep05_sky_megacity.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 14940,
+     "sha256": "2451d7217cd38be9b8f049c705e6cbf11aacba7732ab1a35be4306235e0bbd03",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/surfer.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 21703,
+     "sha256": "2df34aebb36e340d9e01586b0925c8cf31dddbb59fce8a5d509b5ef6830bed97",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/telegram_panel.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 20820,
+     "sha256": "57185f49814615ee0bbf56fe78770d5104b66d313ac40d1a423a4d53de499834",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/house_panels.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 21414,
+     "sha256": "229d6bf07d57addebddd22991677487dc1aa36922688e4dd1c184d225bc7db77",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/living_map.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 8244,
+     "sha256": "0c9bf3f630eb07ae5243bc760414dd35482bc9094834a4bed1b314553be7d04a",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/harmonic_atlas.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 1115,
+     "sha256": "57d4e92814b4fd228952c15c07ec0ad496849db39e8738cd73ca3971ceca7074",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/nervous_system.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 37283,
+     "sha256": "616858d13f547df06f68ceef82a7762c72dfc09e5720ecf7f41c4bcdf481e279",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/worlds.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 28054,
+     "sha256": "8c5168eeee640cc5f66591bd5762fb423738d9318e11f9174237c4923d8d71ac",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/s141_spatial_depth_window.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 4344,
+     "sha256": "dcaedac35eb1370321752389840770012a838930c610eb9253c167e6c55e3862",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/explorer.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 17190,
+     "sha256": "bd41767156e9fbfa0271e05fc1e6b5dfe1d7e4ba35b701484b43c0e3fb68693a",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/badge_verifier.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 12251,
+     "sha256": "94819961e547864c2159cb3e2cd0b7336f06e87b64487ea76d85cd43d4e7e90a",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/mint.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 23087,
+     "sha256": "7967632dea7767cd01b025c557fac097c1263f5b1b63ced4470abfb97d0e3d82",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/ai_capabilities_honesty_v26_1.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 24377,
+     "sha256": "d0177330e7bf06a18ceba4bafd38bcdbd20e55f4af31a688fe70f6c701359481",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/dashboard.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 38250,
+     "sha256": "122ccb5002d54d8d781da3cbe8fecad10eb23c1b1d44eb9060fa8af16b4161bc",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/computer.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 966,
+     "sha256": "335fe43ebecfd4d97184b60f69a442858919fd7751f474a020e542cb518362bc",
+     "gitTracked": true
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/my_home.html",
+     "status": 200,
+     "bytesRead": 24827,
+     "ms": 53
+    },
+    {
+     "url": "https://provadiacoin.com/living_book.html",
+     "status": 200,
+     "bytesRead": 1965,
+     "ms": 103
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "U-GA106",
+   "category": "asset-pack",
+   "title": "Drive G-A1-06 Magical Mechanical Architecture Lab (8 MECH GLBs + lab HTML + test results)",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": "2026-12-05",
+   "evidence": "Drive folder 1GjtNw2b7evXYqMv4nu_K5Werj3oLEiss: 17 files, 0 found locally by name (ABSENT: G-A1-06-MECH-01..08 .glb, PROVADIA_G_A1_06_Magical_Mechanical_Architecture_Lab.html, test suite JSON).",
+   "paths": [],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P1",
+   "measuredPaths": [],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "U-GA103",
+   "category": "asset-pack",
+   "title": "Drive G-A1-03 Cinematic Atmosphere workbench/dossier (shader wrapper itself IS live & frozen)",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": "2026-12-05/v53",
+   "evidence": "Drive folder 16EjlZZpN5kIyL5qOzAuvtnTZbPmSFIdg: 16 files, 0 found locally by name; but world/celestial_shaders_g_a1_03_v53.mjs + shaders/v53/*.glsl are tracked & frozen (BLUEPRINT_LOCK). Workbench HTML + 6 4K plates unmounted.",
+   "paths": [
+    "world/celestial_shaders_g_a1_03_v53.mjs",
+    "shaders/v53"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P2",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/world/celestial_shaders_g_a1_03_v53.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 8984,
+     "sha256": "83c3e1d3ba9caa528ee99079407d5e8ef1496102ed7523a110d209629aab070a",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/shaders/v53",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 4,
+     "bytes": 5829,
+     "gitTrackedFiles": 4,
+     "treeSha256": "66c73f7f20e2a62245b47dda01b0f6eadf14025df15b1ffbd83ffffca166008f",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "U-V650",
+   "category": "asset-pack",
+   "title": "Drive v65.0 every-world 4K cinema engine HTML + 139-software vault-video surfer workstation HTML",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": "v65.0",
+   "evidence": "ABSENT locally: PROVADIA_EVERY_WORLD_4K_VIDEO_AND_ANIMATED_CINEMA_ENGINE_v65.html (4,399,253 B), PROVADIA_V65_ALL_139_SOFTWARES_REAL_VAULT_VIDEO_SURFER_WORKSTATION.html (4,503,741 B). Sky-dome drop-in + registry are EXACT in repo; 4 WORLD_PLATE jpgs present by name (sizes differ).",
+   "paths": [
+    "v65_lamborghini_visuals/provadia_4k_world_skydome_dropin_v65.mjs",
+    "v65_lamborghini_visuals/assets/worlds_4k_v65/plates"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P2",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v65_lamborghini_visuals/provadia_4k_world_skydome_dropin_v65.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 55866,
+     "sha256": "c44388f46623264692f439728a9454f7692632e6fe77cdfbe6e9697b04abb14b",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/v65_lamborghini_visuals/assets/worlds_4k_v65/plates",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 4,
+     "bytes": 1220724,
+     "gitTrackedFiles": 4,
+     "treeSha256": "fa74b184998c216e80852bfafaeb14f28d25f63dffd36ffe001a616147fe0b3f",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "U-QS",
+   "category": "software-suite",
+   "title": "1,086-video Free Vault & Custom Software Quote Studio (full HTML studio)",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": "v65.0",
+   "evidence": "Drive HTML PROVADIA_1086_VIDEOS_FREE_VAULT_AND_CUSTOM_SOFTWARE_QUOTE_STUDIO_v65.html (1,536,940 B) ABSENT; /vault-quote/index.html exists (route 200) but is unreferenced; checkout sells QUOTE-STUDIO-149/399/1250 (Regime A).",
+   "paths": [
+    "vault-quote/index.html"
+   ],
+   "urls": [
+    "https://provadiacoin.com/vault-quote/"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/vault-quote/index.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 1536940,
+     "sha256": "06e133e12af672ccfae6be9cb2ac96ac781a97fa3cb2670fe6cbcb8c518f69b9",
+     "gitTracked": true
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/vault-quote/",
+     "status": 200,
+     "bytesRead": 1536940,
+     "ms": 365
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "U-F218",
+   "category": "agent-cohort",
+   "title": "File 218 Agents-inside-RPG v15 pilot (W15 interactive agents)",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": "v15/File 218",
+   "evidence": "Module live inside api_v12 (:4535) outside git: provadia_rpg_agents_v15.mjs 82,915 B (sha recorded); lib/pilot_interactive_agents.json EXACT vs Drive; Drive dossier/proof JSONs (FILE_218_*) ABSENT locally; external roads = OpenRouter/NVIDIA/Ollama/HF (env NAMES: OPENROUTER_API_KEY, NVIDIA_API_KEY, OLLAMA_API_KEY, HF_TOKEN). v77 world does not call /api/rpg/* of v12.",
+   "paths": [
+    "/opt/provadia/api_v12/vps_api_server/provadia_rpg_agents_v15.mjs",
+    "lib/pilot_interactive_agents.json",
+    "vps-kit/PROVADIA_v12_2_API_BACKSERVER_VPS_KIT.zip"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/opt/provadia/api_v12/vps_api_server/provadia_rpg_agents_v15.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 82915,
+     "sha256": "cbedf9bb206039bc3ac304ed807e1ed4b2090d5bfa59fea8256a6fbc7f419e76"
+    },
+    {
+     "path": "/root/provadia-forge/lib/pilot_interactive_agents.json",
+     "exists": true,
+     "kind": "file",
+     "bytes": 37767,
+     "sha256": "b07a87a612d1edb5991ee8d7079600165971f504e2cb44b3bc96b7ee9b4a1902",
+     "gitTracked": true
+    },
+    {
+     "path": "/root/provadia-forge/vps-kit/PROVADIA_v12_2_API_BACKSERVER_VPS_KIT.zip",
+     "exists": true,
+     "kind": "file",
+     "bytes": 144,
+     "sha256": "f22d45f859b0ebfbd7918663971b043c42df1bc5701392fe6f923ac05e7377c4",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "U-ARCH",
+   "category": "git-history",
+   "title": "Pre-overhaul site (2,762 files deleted 2026-12-11 in 48574127: listings 1,679, grand-library 450, scroll-demo 241, knock 123, design 54, worlds 44, engines 20 ...)",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": "v1-v8",
+   "evidence": "Preserved on origin/archive/pre-overhaul-2026-12-11 (f2ba3e1b). Not live. Only 9 deletion commits in 4,286; other deletions: 47 host-local symlinks (2a6d451a), 2 orphaned v22 js modules (abd5a42f), 5 unused mint frames, gate-devnet temp page.",
+   "paths": [],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P3",
+   "measuredPaths": [],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "U-LWIN",
+   "category": "agent-cohort",
+   "title": "LWIN-001 World Wardens (WA01..WA30) - skill + patrol ticks exist, no embodied cohort module",
+   "bucket": "BUILT_IN_DRIVE_OR_REPO_BUT_UNMOUNTED_IN_LIVE_WORLD",
+   "era": null,
+   "evidence": "v72_organism/skills/living-world-lwin/SKILL.md (1,395 B) + /opt/provadia/runtime_state/lwin_patrol_ticks.jsonl; no \"v0.3.0\" string found; v80 target = 286 agents (246 CLASS_07 + 30 LWIN + 10 specialists) vs 238 live.",
+   "paths": [
+    "v72_organism/skills/living-world-lwin/SKILL.md",
+    "/opt/provadia/runtime_state/lwin_patrol_ticks.jsonl"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": "later: 286 agents",
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v72_organism/skills/living-world-lwin/SKILL.md",
+     "exists": true,
+     "kind": "file",
+     "bytes": 1395,
+     "sha256": "e1cadc4471677a1063c983ebd569197d3665b167b90d71d9638ff80aa0287599",
+     "gitTracked": true
+    },
+    {
+     "path": "/opt/provadia/runtime_state/lwin_patrol_ticks.jsonl",
+     "exists": true,
+     "kind": "file",
+     "bytes": 8173,
+     "sha256": "80fb4c66de299cf61dcd1430117bb457a63cc8880d9656254e4b1d7978d25f25"
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "M-HAE01",
+   "category": "world",
+   "title": "HA-E01 exhibition station: live v11.5, Drive has v12.0 RC1 Founder-complete",
+   "bucket": "MOUNTED_BUT_OUTDATED_OR_REGRESSED",
+   "era": "v11.5/v12",
+   "evidence": "/ha_e01/ (200) carries HA_E01_V11_5_* reports, last touched b0adf423 (v52). Drive FILE_330 (19 files) has v12.0 dossier/telemetry/soundscape - ABSENT locally except HA_E01_V12_0_COMPLETE_VERIFICATION_REPORT.json. V25 register: live promotion on Guardian HOLD -> Founder decision.",
+   "paths": [
+    "ha_e01",
+    "v65_lamborghini_visuals/HA_E01_V12_0_COMPLETE_VERIFICATION_REPORT.json"
+   ],
+   "urls": [
+    "https://provadiacoin.com/ha_e01/"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P2",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/ha_e01",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 32,
+     "bytes": 16665273,
+     "gitTrackedFiles": 32,
+     "treeSha256": "e8c5dba837ee06d39ae0385c66ca39d875db707a7bb4dcf47b2081432e46fb8b",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/v65_lamborghini_visuals/HA_E01_V12_0_COMPLETE_VERIFICATION_REPORT.json",
+     "exists": true,
+     "kind": "file",
+     "bytes": 16180,
+     "sha256": "4ed87b620f7c86e71632bc74f1f75086a403508983a21397be6f2644c3fd3a16",
+     "gitTracked": true
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/ha_e01/",
+     "status": 200,
+     "bytesRead": 3859,
+     "ms": 14
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "M-CUT",
+   "category": "route",
+   "title": "Cutover redirect stubs: /v75-hypercity/, /v76-hypercity/, /world-01-prototype/, /nervous-system/, /dashboard/, /worlds/",
+   "bucket": "MOUNTED_BUT_OUTDATED_OR_REGRESSED",
+   "era": null,
+   "evidence": "1,106-1,393 B location.replace stubs since 4a08a07e (Founder Section 12 cutover). Full pages preserved as index.backburner_v73/v78.html (unrouted). Intentional regression by order - listed so nothing is forgotten.",
+   "paths": [
+    "v75-hypercity",
+    "v76-hypercity",
+    "world-01-prototype",
+    "nervous-system",
+    "dashboard",
+    "worlds"
+   ],
+   "urls": [
+    "https://provadiacoin.com/v75-hypercity/",
+    "https://provadiacoin.com/v76-hypercity/",
+    "https://provadiacoin.com/world-01-prototype/",
+    "https://provadiacoin.com/nervous-system/",
+    "https://provadiacoin.com/worlds/"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P3",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v75-hypercity",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 2,
+     "bytes": 117326,
+     "gitTrackedFiles": 2,
+     "treeSha256": "89dd8816c034a12010580f935ceccbf1c025549ce6c2eef6ace6d759941fb631",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/v76-hypercity",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 2,
+     "bytes": 117326,
+     "gitTrackedFiles": 2,
+     "treeSha256": "89dd8816c034a12010580f935ceccbf1c025549ce6c2eef6ace6d759941fb631",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/world-01-prototype",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 4,
+     "bytes": 192264,
+     "gitTrackedFiles": 4,
+     "treeSha256": "21502be4d811731eef20463b239ff1c694f09310ef81a14f0ab85ed5aff85c71",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/nervous-system",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 2,
+     "bytes": 57945,
+     "gitTrackedFiles": 2,
+     "treeSha256": "5efbc4d329d4f7d76e9a3bbe992c5b268977f91e32bb0761c4713ba2f6f27dcd",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/dashboard",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 2,
+     "bytes": 39643,
+     "gitTrackedFiles": 2,
+     "treeSha256": "74849db6d740745d64c14a5ef7109e75a7ea5d356245ebd3003d58377647b257",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/worlds",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 66,
+     "bytes": 5565522,
+     "gitTrackedFiles": 66,
+     "treeSha256": "d0054ce17b9482e6aab87feb859bac40c3a8a3079ba1c8072bd270af25ea3d68",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/v75-hypercity/",
+     "status": 200,
+     "bytesRead": 1106,
+     "ms": 105
+    },
+    {
+     "url": "https://provadiacoin.com/v76-hypercity/",
+     "status": 200,
+     "bytesRead": 1106,
+     "ms": 40
+    },
+    {
+     "url": "https://provadiacoin.com/world-01-prototype/",
+     "status": 200,
+     "bytesRead": 1106,
+     "ms": 111
+    },
+    {
+     "url": "https://provadiacoin.com/nervous-system/",
+     "status": 200,
+     "bytesRead": 1349,
+     "ms": 229
+    },
+    {
+     "url": "https://provadiacoin.com/worlds/",
+     "status": 200,
+     "bytesRead": 361,
+     "ms": 101
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "M-IDX",
+   "category": "route",
+   "title": "Directory routes without index.html: /engines/, /downloads/, /legal/ (404) while their files are 200",
+   "bucket": "MOUNTED_BUT_OUTDATED_OR_REGRESSED",
+   "era": null,
+   "evidence": "GH Pages 404 on directory URL; legal/privacy.html, downloads/The_Book_of_PROVADIA_v54.pdf 200.",
+   "paths": [
+    "engines",
+    "downloads",
+    "legal"
+   ],
+   "urls": [
+    "https://provadiacoin.com/engines/",
+    "https://provadiacoin.com/downloads/",
+    "https://provadiacoin.com/legal/",
+    "https://provadiacoin.com/legal/privacy.html"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P2",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/engines",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 3,
+     "bytes": 30242,
+     "gitTrackedFiles": 3,
+     "treeSha256": "8d880c7f27026f1fb9067268f8abd98b0fae858fdfc77326099be4098f6d5622",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/downloads",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 14,
+     "bytes": 463841,
+     "gitTrackedFiles": 14,
+     "treeSha256": "63e934bfff1d7e49bd4bfb16f866b9119bb54eee3eb9f8272034690b4b7cd72e",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    },
+    {
+     "path": "/root/provadia-forge/legal",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 4,
+     "bytes": 11148,
+     "gitTrackedFiles": 4,
+     "treeSha256": "d6f2f509b3ba0a7d512ff9dcb4d35d53e65dc83c43ff6ae0866bf4e1d66e4c16",
+     "treeShaMethod": "sha256 over sorted \"relpath sha256(file)\" lines"
+    }
+   ],
+   "http": [
+    {
+     "url": "https://provadiacoin.com/engines/",
+     "status": 404,
+     "ms": 14
+    },
+    {
+     "url": "https://provadiacoin.com/downloads/",
+     "status": 404,
+     "ms": 15
+    },
+    {
+     "url": "https://provadiacoin.com/legal/",
+     "status": 404,
+     "ms": 11
+    },
+    {
+     "url": "https://provadiacoin.com/legal/privacy.html",
+     "status": 200,
+     "bytesRead": 2443,
+     "ms": 13
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "M-API",
+   "category": "route",
+   "title": "Broken client endpoint: v79 main menu calls /api/security/sessions/list (404 on api host)",
+   "bucket": "MOUNTED_BUT_OUTDATED_OR_REGRESSED",
+   "era": null,
+   "evidence": "v77-hypercity/v79_main_menu_five_doors_and_notification_center.mjs line ~585; GET returns 404 {\"ok\":false,...}.",
+   "paths": [
+    "v77-hypercity/v79_main_menu_five_doors_and_notification_center.mjs"
+   ],
+   "urls": [
+    "https://api.provadiacoin.com/api/security/sessions/list?passportId=audit"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v77-hypercity/v79_main_menu_five_doors_and_notification_center.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 50412,
+     "sha256": "79013cae191c4bd80bf8e15b31578c8019a528f83a3d1e5d3a0156e3d22499a2",
+     "gitTracked": true
+    }
+   ],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/api/security/sessions/list?passportId=audit",
+     "status": 404,
+     "ms": 17
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "M-5DR",
+   "category": "software-suite",
+   "title": "Five Native Doors: UI says v79, installers are v59.0.0 binaries (302 -> Google Drive)",
+   "bucket": "MOUNTED_BUT_OUTDATED_OR_REGRESSED",
+   "era": null,
+   "evidence": "/api/ota/latest-manifest -> binaryBuildVersion 59.0.0, status FIVE_DOORS_V79_OTA_MANIFEST_ACTIVE_BASE_V59_BINARIES (honest note present). /downloads/five-doors/*.exe -> 302 to drive.google.com.",
+   "paths": [],
+   "urls": [
+    "https://api.provadiacoin.com/api/ota/latest-manifest"
+   ],
+   "units": [],
+   "v80Overlap": "Phase A hygiene (five doors)",
+   "priority": "P2",
+   "measuredPaths": [],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/api/ota/latest-manifest",
+     "status": 200,
+     "bytesRead": 50428,
+     "ms": 14
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "M-REG",
+   "category": "commerce",
+   "title": "Two-Regime enforcement misses vehicles",
+   "bucket": "MOUNTED_BUT_OUTDATED_OR_REGRESSED",
+   "era": null,
+   "evidence": "REGIME_B_PREFIXES/REGIME_B_TYPES cover property, NFTs, ads, planets, islands - no vehicle/hypercar/eVTOL/vessel prefix or type; Founder law puts virtual vehicles in Regime B (Coin/Chain 777111 only). Must be added before v80 vehicles/#336 naval commerce.",
+   "paths": [
+    "v72_organism/runtime/live_stripe_paypal_4rail_service.mjs"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": "later: vehicles / #336 naval / commerce",
+   "priority": "P1",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v72_organism/runtime/live_stripe_paypal_4rail_service.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 71690,
+     "sha256": "16f08f52d014b05566a69970214666ec6ce0884d6f3cd580de0233e7caadea0e",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "M-WR",
+   "category": "infra",
+   "title": "Hostinger webroot mirror stale vs repo (8 files older; 98 vs 186 top-level entries)",
+   "bucket": "MOUNTED_BUT_OUTDATED_OR_REGRESSED",
+   "era": null,
+   "evidence": "Webroot is NOT the public site (GH Pages is). 2,388 shared files identical, 8 differ (webroot older: 404.html, css/provadia_mechanical_horology_v54.css, src/solnik_dual_brain_v56.mjs, src/suites/engine/evolution_20blade_hologram_dock.mjs, v59_classic_civilization.html, w28_constellation_of_minds_world.html, v75/v76 backburner). Only api-host aliases (vault-skins-495, softwares/app, softwares/manifests, assets/trophies) are publicly served from webroot.",
+   "paths": [
+    "/var/www/provadiacoin/404.html",
+    "404.html"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P3",
+   "measuredPaths": [
+    {
+     "path": "/var/www/provadiacoin/404.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 2169,
+     "sha256": "c015e0e97201c9088c9f0bc289fb65c7474e763e9b1bc0e62e2380cc95830ca9"
+    },
+    {
+     "path": "/root/provadia-forge/404.html",
+     "exists": true,
+     "kind": "file",
+     "bytes": 6783,
+     "sha256": "d591f8fd7ed438d61210e34c85680093996bff3e0670c1b8189cf3bfbc0fef26",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "M-WD",
+   "category": "daemon",
+   "title": "v79 watchdog intermittently exits 1 (servicesUp 6/7)",
+   "bucket": "MOUNTED_BUT_OUTDATED_OR_REGRESSED",
+   "era": null,
+   "evidence": "journalctl: 1 failure in last 15 min of 60 s cadence; probe timeout 4.5 s on model endpoints while workers restart gateway. Not a hard outage.",
+   "paths": [
+    "/opt/provadia/v79/watchdog_and_daily_pqc_backup.mjs"
+   ],
+   "urls": [],
+   "units": [
+    "provadia-v79-watchdog.timer",
+    "provadia-v79-watchdog.service"
+   ],
+   "v80Overlap": null,
+   "priority": "P2",
+   "measuredPaths": [
+    {
+     "path": "/opt/provadia/v79/watchdog_and_daily_pqc_backup.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 7059,
+     "sha256": "5a90ed9e76ece04bf2d69c43ace497e96243738eade1c3cba40841000df4c535",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": [
+    {
+     "unit": "provadia-v79-watchdog.timer",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    },
+    {
+     "unit": "provadia-v79-watchdog.service",
+     "active": "inactive",
+     "enabled": "static",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "M-AGT",
+   "category": "agent-cohort",
+   "title": "W15 embodied agents: 238 live vs v80 target 286 (+98 ruflo swarm)",
+   "bucket": "MOUNTED_BUT_OUTDATED_OR_REGRESSED",
+   "era": null,
+   "evidence": "/api/models/status w15Agents.totalEmbodiedAgents=238; v80 Master Blueprint Prompt #2 requires 286 (246 CLASS_07 + 30 LWIN-001 wardens + 10 specialists).",
+   "paths": [],
+   "urls": [
+    "https://api.provadiacoin.com/api/models/status"
+   ],
+   "units": [],
+   "v80Overlap": "later: 286 agents",
+   "priority": "P1",
+   "measuredPaths": [],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/api/models/status",
+     "status": 200,
+     "bytesRead": 4350,
+     "ms": 45
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "U-001",
+   "category": "commerce",
+   "title": "LIVE 4-rail checkout (Stripe/PayPal hosted + Solana PROVADIA Coin + Chain 777111)",
+   "bucket": "INTENTIONALLY_UNARMED_AWAITING_FOUNDER_KEYS_OR_RUNPOD_GO",
+   "era": null,
+   "evidence": "/api/checkout/live/health: checkoutMode LIVE, signAllowed true, keysConfiguredByFounder false, gate23Status WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS, receiptsStoredCount 0, activeFallbackRails [solana_provadia_coin, chain_777111].",
+   "paths": [],
+   "urls": [
+    "https://api.provadiacoin.com/api/checkout/live/health"
+   ],
+   "units": [
+    "provadia-live-checkout.service"
+   ],
+   "v80Overlap": null,
+   "priority": "FOUNDER",
+   "measuredPaths": [],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/api/checkout/live/health",
+     "status": 200,
+     "bytesRead": 988,
+     "ms": 42
+    }
+   ],
+   "systemd": [
+    {
+     "unit": "provadia-live-checkout.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "U-002",
+   "category": "commerce",
+   "title": "OneJobKits Living PDFs #01-#10 priced ($19/$49, Regime A) with NO deliverable files",
+   "bucket": "INTENTIONALLY_UNARMED_AWAITING_FOUNDER_KEYS_OR_RUNPOD_GO",
+   "era": null,
+   "evidence": "0 matching PDFs on host (only The_Book_of_PROVADIA_v54.pdf); Drive name search \"Living PDF\" -> 0 results. Must not arm these SKUs until real files exist (zero-fake-receipt law).",
+   "paths": [
+    "v77-hypercity/v79_genesis_to_head_nothing_left_behind_hub.mjs"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "P0-before-arming",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/v77-hypercity/v79_genesis_to_head_nothing_left_behind_hub.mjs",
+     "exists": true,
+     "kind": "file",
+     "bytes": 29632,
+     "sha256": "fe6d5c8261ca1249f71b3c595c55888e340db95462c1e985b06be41e0ce06977",
+     "gitTracked": true
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "U-003",
+   "category": "support",
+   "title": "@ProvadiaSupportBot Telegram long-polling",
+   "bucket": "INTENTIONALLY_UNARMED_AWAITING_FOUNDER_KEYS_OR_RUNPOD_GO",
+   "era": null,
+   "evidence": "/api/panel/support/status: telegramLongPollingActive false, emailDeskRelayActive true, envVaultStatus exists+chmod600, exposedPublicEmailCount 0.",
+   "paths": [],
+   "urls": [
+    "https://api.provadiacoin.com/api/panel/support/status"
+   ],
+   "units": [
+    "provadia-support-bot.service"
+   ],
+   "v80Overlap": null,
+   "priority": "FOUNDER",
+   "measuredPaths": [],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/api/panel/support/status",
+     "status": 200,
+     "bytesRead": 510,
+     "ms": 19
+    }
+   ],
+   "systemd": [
+    {
+     "unit": "provadia-support-bot.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  },
+  {
+   "id": "U-004",
+   "category": "model",
+   "title": "RunPod v79 universal R1 entity bundle (staged, never launched; $0.00)",
+   "bucket": "INTENTIONALLY_UNARMED_AWAITING_FOUNDER_KEYS_OR_RUNPOD_GO",
+   "era": null,
+   "evidence": "server/opt_provadia/runpod_v79_universal_r1_entity_bundle staged (untracked); no RunPod spend.",
+   "paths": [
+    "server/opt_provadia/runpod_v79_universal_r1_entity_bundle"
+   ],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "RUNPOD_GO",
+   "measuredPaths": [
+    {
+     "path": "/root/provadia-forge/server/opt_provadia/runpod_v79_universal_r1_entity_bundle",
+     "exists": true,
+     "kind": "dir",
+     "fileCount": 2065,
+     "bytes": 586232542,
+     "gitTrackedFiles": 524,
+     "treeSha256": "SKIPPED_TOO_LARGE_FOR_TREE_HASH"
+    }
+   ],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "U-005",
+   "category": "blockchain",
+   "title": "Golden Wall 0/47 bricks, Day-Book 0 entries, PMUSD pool seed / cross-chain bridge held; AI wallet signing disabled",
+   "bucket": "INTENTIONALLY_UNARMED_AWAITING_FOUNDER_KEYS_OR_RUNPOD_GO",
+   "era": null,
+   "evidence": "solnik /health wall.bricks 0 of 47; checkout goldenWallDayBookEntries 0; LWIN ticks walletSigningAllowedForAi false; V25 register item 10.",
+   "paths": [],
+   "urls": [
+    "https://api.provadiacoin.com/"
+   ],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "FOUNDER",
+   "measuredPaths": [],
+   "http": [
+    {
+     "url": "https://api.provadiacoin.com/",
+     "status": 200,
+     "bytesRead": 128,
+     "ms": 46
+    }
+   ],
+   "systemd": []
+  },
+  {
+   "id": "U-006",
+   "category": "auth",
+   "title": "OAuth doors 2-7 (Apple, Microsoft, X, YouTube, TikTok, Instagram)",
+   "bucket": "INTENTIONALLY_UNARMED_AWAITING_FOUNDER_KEYS_OR_RUNPOD_GO",
+   "era": null,
+   "evidence": "Encrypted creds present only for Google (+ model roads) in /etc/credstore.encrypted (names only). V25 register: doors 2-7 answer honest 503.",
+   "paths": [],
+   "urls": [],
+   "units": [],
+   "v80Overlap": null,
+   "priority": "FOUNDER",
+   "measuredPaths": [],
+   "http": [],
+   "systemd": []
+  },
+  {
+   "id": "U-007",
+   "category": "model",
+   "title": "Model #3 :4683 DeepSeek-R1-Distill-Qwen-1.5B base (untrained)",
+   "bucket": "INTENTIONALLY_UNARMED_AWAITING_FOUNDER_KEYS_OR_RUNPOD_GO",
+   "era": null,
+   "evidence": "Health 200; weights untrained base -> not to be presented as trained PROVADIA model until RunPod GO.",
+   "paths": [],
+   "urls": [],
+   "units": [
+    "provadia-model3-llama.service"
+   ],
+   "v80Overlap": null,
+   "priority": "RUNPOD_GO",
+   "measuredPaths": [],
+   "http": [],
+   "systemd": [
+    {
+     "unit": "provadia-model3-llama.service",
+     "active": "active",
+     "enabled": "enabled",
+     "lastResult": "success"
+    }
+   ]
+  }
+ ],
+ "credit": "A PROVADIA Production."
+}

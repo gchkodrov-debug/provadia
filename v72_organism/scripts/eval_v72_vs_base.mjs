@@ -907,7 +907,7 @@ export function buildHeldOutBenchmarkTasks() {
       expectedConcepts: [/so\(4\)|4d|stereographic|octree/i, /gltf\s*2\.0|usda|openusd|usdpreviewsurface/i],
       hdcRecallQuery: 'H3D2-01 procedural 4D geometry SO(4) octree glTF 2.0 OpenUSD usda',
       prompt:
-        'Select PROVADIA Suite #267 (SUITE-HYPER-4D-SPATIOTEMPORAL-100) and explain how SO(4) double-isoclinic 4D rotation preserves 4D Euclidean norm across time t before exporting native editable Khronos glTF 2.0 and Pixar OpenUSD (#usda 1.0) stages.',
+        'Select PROVADIA Suite #267 (SUITE-HYPER-4D-SPATIOTEMPORAL-100) and explain how SO(4) double-isoclinic 4D rotation preserves 4D Euclidean norm across time t before exporting native editable Khronos glTF 2.0 and OpenUSD (#usda 1.0) stages.',
       execDeterministic: () => {
         const s4 = Lane18.solveHyper4dSpatiotemporalMorphOctree({ time4dT: 0.35 });
         const ex = Lane18.serializeSceneGltf2AndOpenUsda({ time4dT: 0.35 });

@@ -8,7 +8,7 @@
  *   2. Strict JSON Schema + SSRF + Path-Traversal + Prompt-Injection Firewall (`inspectRequestIronSalt`)
  *   3. AI Worker Secret Isolation (scrubs all loaded env secret values before any prompt leaves process)
  *   4. On-Chain Watchdog & Emergency PAUSE Circuit Breaker (monitors RPC 777111 + ProvadiaScamAndAuditRegistry)
- *   5. Telegram Defender Alert Hook (`@OneJobKitsBot` when bot token + chat id are seated; silent safe no-op otherwise)
+ *   5. Telegram Defender Alert Hook (`@ProvadiaSupportBot` when bot token + chat id are seated; silent safe no-op otherwise)
  */
 
 import fs from 'node:fs';
@@ -190,7 +190,7 @@ export function createIronSaltCitadel({ stateDir, env = process.env, getExplorer
         }),
         signal: AbortSignal.timeout(5000),
       });
-      watchdogState.lastAlertChannel = resp.ok ? '@OneJobKitsBot' : 'LOCAL_AUDIT_LEDGER';
+      watchdogState.lastAlertChannel = resp.ok ? '@ProvadiaSupportBot' : 'LOCAL_AUDIT_LEDGER';
       return { sent: resp.ok, channel: watchdogState.lastAlertChannel };
     } catch {
       return { sent: false, channel: 'LOCAL_AUDIT_LEDGER' };

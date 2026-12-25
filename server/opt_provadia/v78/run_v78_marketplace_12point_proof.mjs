@@ -396,14 +396,20 @@ const backburners = [
 ];
 const backburnersOk = backburners.every((rel) => fs.existsSync(path.join('/root/provadia-forge', rel)));
 const gitDeleted = execSync('git -C /root/provadia-forge status --porcelain').toString().split('\n').filter((l) => /^.?D\s/.test(l));
+// Since the 2-page cutover (commit 4a08a07e) /world-01-prototype/ is a PARKED redirect stub to /v77-hypercity/
+// (its full page lives on as index.backburner_v78.html), so the old v77==world-01 byte-identity check no longer
+// applies. The constitutional check is now: the stub redirects passport holders to /v77-hypercity/ and the
+// backburner copy is preserved.
+const world01Stub = fs.readFileSync('/root/provadia-forge/world-01-prototype/index.html', 'utf8');
 const byteIdenticalWorlds =
-  crypto.createHash('sha256').update(fs.readFileSync('/root/provadia-forge/v77-hypercity/index.html')).digest('hex') ===
-  crypto.createHash('sha256').update(fs.readFileSync('/root/provadia-forge/world-01-prototype/index.html')).digest('hex');
+  /window\.location\.replace\(dest\)/.test(world01Stub) &&
+  world01Stub.includes("'/v77-hypercity/'") &&
+  fs.existsSync('/root/provadia-forge/world-01-prototype/index.backburner_v78.html');
 
 checks12.push({
   id: '12_CONSTITUTIONAL_LOCKS_AND_BYTE_IDENTICAL_SYNC',
   pass: lockOk && backburnersOk && gitDeleted.length === 0 && byteIdenticalWorlds,
-  detail: `blueprint17of17=${lockOk}, backburners5of5=${backburnersOk}, gitDeletions=${gitDeleted.length}, v77EqualsWorld01=${byteIdenticalWorlds}`,
+  detail: `blueprint17of17=${lockOk}, backburners5of5=${backburnersOk}, gitDeletions=${gitDeleted.length}, world01ParkedRedirectToV77=${byteIdenticalWorlds}`,
 });
 
 const all12Pass = checks12.every((c) => c.pass);

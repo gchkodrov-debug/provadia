@@ -8,7 +8,23 @@
  *   2. OpenRouter (`OPENROUTER_API_KEY` — STRICT `:free` / $0-pricing hard guard!)
  *   3. NVIDIA Build (`NVIDIA_API_KEY` — free NIM catalog & tools · skips HTTP 410 retired models)
  *   4. Hugging Face (`HF_TOKEN` — house Inference Router https://router.huggingface.co/v1/chat/completions)
+ *
+ * v80 (2026-12-25) FOUNDER DECISION: all 4 external roads above are DISABLED_BY_FOUNDER via the hard constant
+ * `EXTERNAL_LLM_ROADS_DISABLED = true` (provadia_local_sovereign_llm_v80.mjs). Every callModel / callFastSyncModel is now
+ * served by LOCAL models only (clerk :4680 primary, Model #1 :4681 / Model #2 :4682 for heavy), with honest
+ * LOCAL_SLOT_BUSY / LOCAL_TIMEOUT status. The external-road code below is kept (never deleted) but unreachable.
  */
+
+import {
+  EXTERNAL_LLM_ROADS_DISABLED,
+  EXTERNAL_LLM_ROADS_STATUS,
+  callLocalLlmV80,
+  getLocalLlmGuardStatus,
+  isExternalLlmUrl,
+  LOCAL_LLM_ENDPOINTS,
+} from './provadia_local_sovereign_llm_v80.mjs';
+
+export { EXTERNAL_LLM_ROADS_DISABLED };
 
 const CATALOG_TTL_MS = 15 * 60 * 1000;
 const REASONING_RE = /(deepseek-r1|qwq|reasoning|thinking|nemotron.*ultra|\bo1\b|\bo3\b|r1-distill)/i;
@@ -69,6 +85,9 @@ function utcDay() {
 }
 
 async function fetchJsonTimeout(url, options = {}, timeoutMs = 9000) {
+  if (EXTERNAL_LLM_ROADS_DISABLED && isExternalLlmUrl(url)) {
+    return { ok: false, status: 0, json: null, text: '', blocked: EXTERNAL_LLM_ROADS_STATUS };
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -101,7 +120,43 @@ export function createProvadiaModelPlant({ env = process.env } = {}) {
     openrouter: { lastProbeOk: null, lastProbeAtUtc: null, lastModel: null, lastLatencyMs: null, callsOk: 0, callsFailed: 0, recentLatenciesMs: [], totalTokens: 0 },
     nvidia: { lastProbeOk: null, lastProbeAtUtc: null, lastModel: null, lastLatencyMs: null, callsOk: 0, callsFailed: 0, recentLatenciesMs: [], totalTokens: 0 },
     huggingface: { lastProbeOk: null, lastProbeAtUtc: null, lastModel: null, lastLatencyMs: null, callsOk: 0, callsFailed: 0, recentLatenciesMs: [], totalTokens: 0 },
+    local: { lastProbeOk: null, lastProbeAtUtc: null, lastModel: null, lastLatencyMs: null, callsOk: 0, callsFailed: 0, recentLatenciesMs: [], totalTokens: 0 },
   };
+  if (EXTERNAL_LLM_ROADS_DISABLED) {
+    for (const r of ['ollama', 'openrouter', 'nvidia', 'huggingface']) {
+      catalogs[r] = { models: [], source: EXTERNAL_LLM_ROADS_STATUS, lastRefreshUtc: null, error: null };
+    }
+  }
+  catalogs.local = { models: Object.values(LOCAL_LLM_ENDPOINTS).map((e) => e.label), source: 'LOCAL_SOVEREIGN_127_0_0_1', lastRefreshUtc: null, error: null };
+
+  // v80: route any callModel through the local sovereign models (clerk :4680 primary).
+  async function callLocalViaPlant({ road = null, prompt = '', system, maxTokens = 160, timeoutMs = 12000, forceBlackout = false } = {}) {
+    const r = String(road || '').toLowerCase();
+    const heavy = r === 'm1' || r === 'm2' || r === 'heavy';
+    const out = await callLocalLlmV80({
+      prompt,
+      system,
+      maxTokens,
+      timeoutMs,
+      heavy,
+      road: r,
+      requestedRoad: road || null,
+      forceBlackout: isBlackoutForced(forceBlackout),
+    });
+    const h = liveHealth.local;
+    h.lastProbeAtUtc = new Date().toISOString();
+    h.lastModel = out.model;
+    h.lastLatencyMs = out.latencyMs;
+    if (out.ok) {
+      h.callsOk += 1;
+      h.lastProbeOk = true;
+      pushRolling(h.recentLatenciesMs, out.latencyMs);
+      if (typeof out.usage?.total_tokens === 'number') h.totalTokens += out.usage.total_tokens;
+    } else {
+      h.callsFailed += 1;
+    }
+    return out;
+  }
 
   // Phase 0 (File 218/219): Active-Player Load Governor + Sync Lane Telemetry
   let lastPlayerActivityMs = 0;
@@ -146,6 +201,7 @@ export function createProvadiaModelPlant({ env = process.env } = {}) {
   let refreshInFlight = null;
 
   function readKey(roadId) {
+    if (EXTERNAL_LLM_ROADS_DISABLED) return ''; // v80: external road keys are never read (DISABLED_BY_FOUNDER)
     if (roadId === 'ollama') return (env.OLLAMA_API_KEY || '').trim();
     if (roadId === 'openrouter') return (env.OPENROUTER_API_KEY || '').trim();
     if (roadId === 'nvidia') return (env.NVIDIA_API_KEY || env.NVIDIA_BUILD_API_KEY || env.NGC_API_KEY || '').trim();
@@ -154,10 +210,13 @@ export function createProvadiaModelPlant({ env = process.env } = {}) {
   }
 
   function isRoadConfigured(roadId) {
+    if (roadId === 'local') return true;
+    if (EXTERNAL_LLM_ROADS_DISABLED) return false;
     return readKey(roadId).length > 4;
   }
 
   function getConfiguredRoads() {
+    if (EXTERNAL_LLM_ROADS_DISABLED) return ['local'];
     return ['ollama', 'openrouter', 'nvidia', 'huggingface'].filter((r) => isRoadConfigured(r));
   }
 
@@ -167,6 +226,7 @@ export function createProvadiaModelPlant({ env = process.env } = {}) {
     if (k === 'openrouter' || k === 'open_router' || k === 'or') return 'openrouter';
     if (k === 'nvidia' || k === 'nvidia_build' || k === 'nim' || k === 'ngc') return 'nvidia';
     if (k === 'huggingface' || k === 'hugging_face' || k === 'hf') return 'huggingface';
+    if (k === 'local' || k === 'clerk' || k === 'm1' || k === 'm2' || k === 'heavy' || k === 'sovereign') return 'local';
     return null;
   }
 
@@ -320,6 +380,10 @@ export function createProvadiaModelPlant({ env = process.env } = {}) {
   }
 
   async function refreshCatalogs({ force = false } = {}) {
+    if (EXTERNAL_LLM_ROADS_DISABLED) {
+      lastCatalogRefreshMs = Date.now();
+      return getRouterStatus(); // v80: no external catalog fetches
+    }
     const now = Date.now();
     if (!force && lastCatalogRefreshMs > 0 && now - lastCatalogRefreshMs < CATALOG_TTL_MS) {
       return getRouterStatus();
@@ -486,6 +550,9 @@ export function createProvadiaModelPlant({ env = process.env } = {}) {
         error: 'FORCED_BLACKOUT_TEST',
         latencyMs: 0,
       };
+    }
+    if (EXTERNAL_LLM_ROADS_DISABLED) {
+      return callLocalViaPlant({ road, prompt, system, maxTokens, timeoutMs, forceBlackout });
     }
     const today = utcDay();
     if (today !== openRouterDay) {
@@ -735,6 +802,24 @@ export function createProvadiaModelPlant({ env = process.env } = {}) {
       };
     }
 
+    if (EXTERNAL_LLM_ROADS_DISABLED) {
+      // v80: live player lane -> local clerk :4680 under the same hard <= 1,800 ms budget; honest status on busy/timeout.
+      const res = await callLocalViaPlant({ road: 'clerk', prompt, system, maxTokens: Math.min(280, Math.max(64, Number(maxTokens) || 240)), timeoutMs: hardBudgetMs });
+      const totalMs = Date.now() - t0;
+      if (res.ok && res.text) {
+        syncTelemetry.syncCallsOk += 1;
+        pushRolling(syncTelemetry.recentSyncLatenciesMs, totalMs);
+        const pTok = res.usage?.prompt_tokens ?? Math.ceil((prompt.length + system.length) / 4);
+        const cTok = res.usage?.completion_tokens ?? Math.ceil(res.text.length / 4);
+        syncTelemetry.totalPromptTokens += pTok;
+        syncTelemetry.totalCompletionTokens += cTok;
+        return { ...res, totalSyncLatencyMs: totalMs, promptTokens: pTok, completionTokens: cTok, openrouterSyncCalls: 0 };
+      }
+      if (res.status === 'LOCAL_TIMEOUT') syncTelemetry.syncTimeouts += 1;
+      syncTelemetry.syncCallsFailed += 1;
+      return { ...res, openrouterSyncCalls: 0 };
+    }
+
     // Strict non-OpenRouter fast sync roster (never adds openrouter!)
     const fastSyncPlan = [
       { road: 'nvidia', model: 'nvidia/nemotron-3.5-bolt-e4b' },
@@ -815,12 +900,13 @@ export function createProvadiaModelPlant({ env = process.env } = {}) {
 
   function getSyncTelemetry() {
     const perRoad = {};
-    for (const rId of ['ollama', 'nvidia', 'huggingface', 'openrouter']) {
+    for (const rId of ['local', 'ollama', 'nvidia', 'huggingface', 'openrouter']) {
       const h = liveHealth[rId];
       const total = h.callsOk + h.callsFailed;
       perRoad[rId] = {
         configured: isRoadConfigured(rId),
-        syncEligible: rId !== 'openrouter',
+        status: rId === 'local' ? 'LOCAL_SOVEREIGN' : (EXTERNAL_LLM_ROADS_DISABLED ? EXTERNAL_LLM_ROADS_STATUS : 'EXTERNAL'),
+        syncEligible: rId === 'local' || (!EXTERNAL_LLM_ROADS_DISABLED && rId !== 'openrouter'),
         callsOk: h.callsOk,
         callsFailed: h.callsFailed,
         successPct: total > 0 ? Math.round((h.callsOk / total) * 1000) / 10 : null,
@@ -848,6 +934,35 @@ export function createProvadiaModelPlant({ env = process.env } = {}) {
   }
 
   async function probeAllConfiguredRoads() {
+    if (EXTERNAL_LLM_ROADS_DISABLED) {
+      // v80: probe local llama-server liveness via GET /health only (never a full completion as a health check).
+      const results = {};
+      let passedCount = 0;
+      await Promise.all(Object.entries(LOCAL_LLM_ENDPOINTS).map(async ([id, ep]) => {
+        const t = Date.now();
+        try {
+          const r = await fetch(`${ep.base}/health`, { signal: AbortSignal.timeout(3000) });
+          const ok = r.ok;
+          if (ok) passedCount += 1;
+          results[id] = { configured: true, probed: true, ok, status: ok ? 'LOCAL_HEALTH_OK' : `LOCAL_HTTP_${r.status}`, model: ep.label, latencyMs: Date.now() - t };
+        } catch (err) {
+          results[id] = { configured: true, probed: true, ok: false, status: 'LOCAL_UNREACHABLE', model: ep.label, latencyMs: Date.now() - t };
+        }
+      }));
+      for (const r of ['ollama', 'openrouter', 'nvidia', 'huggingface']) {
+        results[r] = { configured: false, probed: false, ok: false, status: EXTERNAL_LLM_ROADS_STATUS };
+      }
+      return {
+        ok: true,
+        zeroNewSpending: true,
+        externalLlmRoadsDisabled: true,
+        probedAtUtc: new Date().toISOString(),
+        probedCount: Object.keys(LOCAL_LLM_ENDPOINTS).length,
+        passedCount,
+        results,
+        routerStatus: getRouterStatus(),
+      };
+    }
     await refreshCatalogs();
     const roadsOrder = ['ollama', 'openrouter', 'nvidia', 'huggingface'];
     const results = {};
@@ -911,6 +1026,76 @@ export function createProvadiaModelPlant({ env = process.env } = {}) {
     const roadsList = [];
     let activeRoadsCount = 0;
     let totalCallableModels = 0;
+
+    if (EXTERNAL_LLM_ROADS_DISABLED) {
+      for (const def of roadDefs) {
+        const entry = {
+          roadId: def.id,
+          label: def.label,
+          configured: false,
+          active: false,
+          enabled: false,
+          status: EXTERNAL_LLM_ROADS_STATUS,
+          envVar: def.envVar,
+          endpoint: null,
+          roadMode: EXTERNAL_LLM_ROADS_STATUS,
+          modelCount: 0,
+          defaultModel: null,
+          sampleModels: [],
+          tools: [],
+          catalogSource: EXTERNAL_LLM_ROADS_STATUS,
+          lastCatalogRefreshUtc: null,
+          lastProbeOk: null,
+          lastProbeAtUtc: null,
+          lastLatencyMs: null,
+          callsOk: 0,
+          callsFailed: 0,
+        };
+        roadsObj[def.id] = entry;
+        roadsList.push(entry);
+      }
+      const h = liveHealth.local;
+      const localEntry = {
+        roadId: 'local',
+        label: 'LOCAL SOVEREIGN — clerk :4680 primary · Model #1 :4681 · Model #2 :4682',
+        configured: true,
+        active: true,
+        enabled: true,
+        status: 'LIVE_LOCAL',
+        envVar: null,
+        endpoint: 'http://127.0.0.1:4680/v1/chat/completions',
+        roadMode: 'LOCAL_CLERK_4680',
+        modelCount: catalogs.local.models.length,
+        defaultModel: LOCAL_LLM_ENDPOINTS.CLERK_4680.label,
+        sampleModels: catalogs.local.models,
+        tools: ['chat'],
+        catalogSource: catalogs.local.source,
+        lastCatalogRefreshUtc: null,
+        lastProbeOk: h.lastProbeOk,
+        lastProbeAtUtc: h.lastProbeAtUtc,
+        lastLatencyMs: h.lastLatencyMs,
+        callsOk: h.callsOk,
+        callsFailed: h.callsFailed,
+      };
+      roadsObj.local = localEntry;
+      roadsList.unshift(localEntry);
+      return {
+        ok: true,
+        freeModelsOnlyEnforced: true,
+        zeroNewSpending: true,
+        externalLlmRoadsDisabled: true,
+        externalRoadsStatus: EXTERNAL_LLM_ROADS_STATUS,
+        activeRoadsCount: 1,
+        configuredRoadsCount: 1,
+        activeExternalRoadsCount: 0,
+        totalCallableModels: catalogs.local.models.length,
+        lastCatalogRefreshUtc: lastCatalogRefreshMs ? new Date(lastCatalogRefreshMs).toISOString() : null,
+        fallbackMode: 'LOCAL_DETERMINISTIC_FILE218_FALLBACK',
+        localSovereign: getLocalLlmGuardStatus(),
+        roads: roadsObj,
+        roadsList,
+      };
+    }
 
     for (const def of roadDefs) {
       const configured = isRoadConfigured(def.id);

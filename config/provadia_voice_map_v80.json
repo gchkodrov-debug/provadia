@@ -1,0 +1,18 @@
+{
+  "schema": "provadia.voice.map.v80",
+  "engine": "Kokoro-82M v1.0 (Apache-2.0) via onnx-community/Kokoro-82M-v1.0-ONNX + kokoro-js (Apache-2.0), CPU onnxruntime-node (MIT)",
+  "sampleRateHz": 24000,
+  "note": "Kokoro voice ids and grades come from the kokoro-js 1.2.1 built-in voice table (hexgrad/Kokoro-82M VOICES.md). All voice style vectors are local files; no network at runtime.",
+  "voices": {
+    "model1":       { "kokoroVoice": "am_michael", "accent": "en-us", "gender": "male",   "speed": 1.0,  "role": "Model #1 (dual-model brain, primary)" },
+    "model2":       { "kokoroVoice": "af_heart",   "accent": "en-us", "gender": "female", "speed": 1.0,  "role": "Model #2 (dual-model brain, council)" },
+    "model3":       { "kokoroVoice": "am_fenrir",  "accent": "en-us", "gender": "male",   "speed": 1.0,  "role": "Model #3 (small local model)" },
+    "ivo":          { "kokoroVoice": "bm_george",  "accent": "en-gb", "gender": "male",   "speed": 1.0,  "role": "Ivo" },
+    "sera_vane":    { "kokoroVoice": "bf_emma",    "accent": "en-gb", "gender": "female", "speed": 1.0,  "role": "Sera Vane" },
+    "solnik":       { "kokoroVoice": "am_puck",    "accent": "en-us", "gender": "male",   "speed": 1.0,  "role": "#001 Solnik, the Keeper" },
+    "envoy_male":   { "kokoroVoice": "bm_fable",   "accent": "en-gb", "gender": "male",   "speed": 1.0,  "role": "Embassy envoy (male)" },
+    "envoy_female": { "kokoroVoice": "af_bella",   "accent": "en-us", "gender": "female", "speed": 1.0,  "role": "Embassy envoy (female)" },
+    "store_clerk":  { "kokoroVoice": "af_sarah",   "accent": "en-us", "gender": "female", "speed": 1.05, "role": "Store clerk (:4680)" }
+  },
+  "defaultVoiceId": "model2"
+}

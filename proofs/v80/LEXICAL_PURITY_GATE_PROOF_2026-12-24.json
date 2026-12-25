@@ -1,0 +1,968 @@
+{
+  "schema": "provadia.v80.lexical_purity_gate_proof.v1",
+  "gates": [
+    "PG-019",
+    "PG-029"
+  ],
+  "generatedAtUtc": "2026-12-24T23:33:46.276Z",
+  "encodingNote": "Denied strings never appear in plaintext here: term ids are the ROT13 forms used by the deny-list.",
+  "gateScript": {
+    "path": "scripts/v80_lexical_purity_gate.mjs",
+    "sha256": "01f6dcaa75295c7cea515a4a003813a176af23a6ebb60c783b0a8def40558f6d",
+    "change": "added data-driven allowlist (path regex + term ids + optional line regex); allowlisted hits reported separately as allowlistedHits/allowlisted"
+  },
+  "denyList": {
+    "path": "scripts/v80_lexical_purity_denylist.json",
+    "sha256": "cae436d3a84f2a45829f07cf8a4357b807322bc127d16ddf35d2e50c6d5cd94e",
+    "terms": 42
+  },
+  "before": {
+    "command": "node scripts/v80_lexical_purity_gate.mjs --out /tmp/lp/before.json",
+    "generatedAtUtc": "2026-12-24T23:23:08.171Z",
+    "totalHits": 666,
+    "filesWithHits": 184,
+    "filesScanned": 4728,
+    "hitsByTerm": {
+      "externalCreatorNames:Pybhapu": 550,
+      "thirdPartyFranchiseTrademarks:Niratref": 7,
+      "thirdPartyFranchiseTrademarks:Qvfarl": 62,
+      "thirdPartyFranchiseTrademarks:Cvkne": 22,
+      "thirdPartyFranchiseTrademarks:Cbxézba": 1,
+      "thirdPartyFranchiseTrademarks:Mryqn": 1,
+      "thirdPartyFranchiseTrademarks:Zvarpensg": 2,
+      "thirdPartyFranchiseTrademarks:Sbegavgr": 1,
+      "thirdPartyFranchiseTrademarks:Zneiry Fghqvbf": 1,
+      "externalCreatorNames:Puevfgre Revpfba": 5,
+      "thirdPartyFranchiseTrademarks:Ebyrk": 5,
+      "thirdPartyFranchiseTrademarks:Fgne Jnef": 6,
+      "youtubeHandlePatterns:lbhghor\\.pbz/punaary/": 1,
+      "thirdPartyFranchiseTrademarks:Nhgbobgf": 1,
+      "thirdPartyFranchiseTrademarks:Qrprcgvpbaf": 1
+    }
+  },
+  "after": {
+    "command": "node scripts/v80_lexical_purity_gate.mjs --out /tmp/lp/after.json",
+    "generatedAtUtc": "2026-12-24T23:33:00.592Z",
+    "totalHits": 2,
+    "filesWithHits": 1,
+    "filesScanned": 4738,
+    "allowlistedHits": 13,
+    "hitsByTerm": {
+      "externalCreatorNames:Pybhapu": 2
+    },
+    "remainingHitFiles": [
+      {
+        "file": "server/legacy_live_mirror/opt/provadia/api_v12/vps_api_server/provadia_my_home_v16.mjs",
+        "hits": 2
+      }
+    ],
+    "pass": false
+  },
+  "remainingHitsExplanation": "All remaining hits are in server/legacy_live_mirror/opt/provadia/api_v12/vps_api_server/provadia_my_home_v16.mjs, the byte-mirror of the LIVE file. The live file was fixed (backup taken, provadia-api-v12 restarted); the mirror was NOT touched per protocol and needs `node scripts/sync_legacy_live_mirror.mjs` by the coordinator, after which totalHits = 0.",
+  "substringScan": {
+    "note": "case-insensitive substring scan for the creator surname (catches camelCase identifiers the word-boundary gate misses)",
+    "filesBefore": 171,
+    "filesAfter": 1,
+    "filesAfterList": [
+      "server/legacy_live_mirror/opt/provadia/api_v12/vps_api_server/provadia_my_home_v16.mjs"
+    ]
+  },
+  "allowlist": [
+    {
+      "id": "AL-01-threejs-vendored-attribution-comments",
+      "pathRegex": "^(three|vendor/three|harmonic-atlas/vendor/three|the_arch/vendor/three)/build/three\\.(core|module|webgpu)(\\.min)?\\.js$",
+      "termIds": [
+        "externalCreatorNames:Puevfgre Revpfba",
+        "thirdPartyFranchiseTrademarks:Qvfarl"
+      ],
+      "lineMustMatch": "^\\s*(//|\\*)",
+      "justification": "Vendored MIT-licensed three.js builds (third-party code). The hits are upstream source-code attribution comments citing a computational-geometry textbook author and a published BRDF research paper. Modifying third-party code or its attribution text is not permitted; only comment lines (// or *) in these exact vendored build files are exempt.",
+      "hitsAllowlistedNow": 7,
+      "files": {
+        "harmonic-atlas/vendor/three/build/three.core.js": 1,
+        "the_arch/vendor/three/build/three.core.js": 1,
+        "three/build/three.core.js": 4,
+        "vendor/three/build/three.core.js": 1
+      }
+    },
+    {
+      "id": "AL-02-vendor-oss-coco-voice-testdata",
+      "pathRegex": "^v72_organism/vendor_oss/coco-voice/src-tauri/testdata/",
+      "termIds": [
+        "thirdPartyFranchiseTrademarks:Fgne Jnef"
+      ],
+      "justification": "Third-party vendored open-source project (vendor_oss/coco-voice) test fixture; upstream content is kept byte-identical and is never served or fed to PROVADIA models.",
+      "hitsAllowlistedNow": 1,
+      "files": {
+        "v72_organism/vendor_oss/coco-voice/src-tauri/testdata/r1f/adv/fresh-536-blind.jsonl": 1
+      }
+    },
+    {
+      "id": "AL-03-brand-shield-reserved-handle-blocklist",
+      "pathRegex": "^(src/enterprise_brand_shield_v59\\.mjs|server/legacy_live_mirror/opt/provadia/api_v12/vps_api_server/provadia_v59_routes_mount\\.mjs)$",
+      "termIds": [
+        "thirdPartyFranchiseTrademarks:Ebyrk"
+      ],
+      "lineMustMatch": "^\\s*'@[a-z]+': ",
+      "justification": "Protective anti-squatting table of the Enterprise Brand Shield: the mark appears only as a RESERVED handle/canonical-domain row so that no citizen can register it. Removing it would weaken third-party IP protection. Only the table rows (lines starting with a quoted @handle key) in these two files are exempt. Founder may revoke by ROT13-encoding the table instead.",
+      "hitsAllowlistedNow": 5,
+      "files": {
+        "server/legacy_live_mirror/opt/provadia/api_v12/vps_api_server/provadia_v59_routes_mount.mjs": 2,
+        "src/enterprise_brand_shield_v59.mjs": 3
+      }
+    }
+  ],
+  "frozenFiles": {
+    "frozenFilesInLock": 17,
+    "failures": 0,
+    "zeroDrift": true,
+    "hitsInFrozenFilesLeftUntouched": [],
+    "note": "No deny-list hit was located in any of the 17 frozen files; none were modified (verified before and after)."
+  },
+  "replacementVocabulary": {
+    "creatorNameFamily": "full name -> \"PROVADIA Living Signature\" (case/separator preserved: PROVADIA_LIVING_SIGNATURE_*, provadia-living-signature-*, livingSignature* camelCase); bare surname -> \"Living Signature\"; creator-first-name-derived identifiers (e.g. *_5_PHASES, *Stage, *Phase, *-stage-bar) -> LIVING_SIGNATURE_* / livingSignature* / living-signature-*",
+    "franchiseTerms": "studio names -> \"Major Animation Studio A/B\", \"Major Film Studio C\"; studio-craft styles -> \"Fabled-Craft\", \"Fabled Glacial-Craft\", etc.; ensemble franchise scale -> \"Ensemble-Epic-Scale\"; space-opera franchise -> \"third-party space-opera franchise IP\"; game prior-art names -> generic genre descriptions; OSS product prefix dropped (\"OpenUSD\", \"Principled BSDF\", \"BRDF Explorer\"); external channel URL -> https://www.youtube.com/@PROVADIAChronicles",
+    "pdf": "downloads/The_Book_of_PROVADIA_v54.pdf patched with same-length substitutions only (byte length unchanged, xref offsets and stream /Length stay valid)"
+  },
+  "filesChanged": {
+    "repoCount": 192,
+    "pass1": [
+      {
+        "file": "ORGANISM_GENESIS_TO_HEAD_GRAPH.json",
+        "replacementsPass1": 4
+      },
+      {
+        "file": "V72_PASS2_OVERNIGHT_4K_SCULPTURAL_PROOF.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "affiliate-seo-v65/index.html",
+        "replacementsPass1": 8
+      },
+      {
+        "file": "agents-v65/PROVADIA_V65_3_W15_238_AGENTS_LIVING_BOOK_AND_SELF_HEALER_CINEMA.html",
+        "replacementsPass1": 5
+      },
+      {
+        "file": "agents-v65/index.html",
+        "replacementsPass1": 5
+      },
+      {
+        "file": "codex-501x/index.html",
+        "replacementsPass1": 4
+      },
+      {
+        "file": "config/provadia_catalog_v54.json",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "config/provadia_catalog_v55.json",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "config/provadia_catalog_v58.json",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "config/provadia_catalog_v59.json",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "config/provadia_google_seo_jsonld_bundle_v65_6.json",
+        "replacementsPass1": 4
+      },
+      {
+        "file": "config/provadia_locked_story_bible_v54.json",
+        "replacementsPass1": 16
+      },
+      {
+        "file": "config/provadia_v65_6_omni_search_keywords_and_autofactory_schema.json",
+        "replacementsPass1": 12
+      },
+      {
+        "file": "config/provadia_w19_every_asset_529_sku_affiliate_registry_v65_6.json",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "css/provadia_surfer_horology_v55.css",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "data/gameplay_25_systems_reviewed_v4.json",
+        "replacementsPass1": 4
+      },
+      {
+        "file": "data/order03_global_hollywood_registry_v7.json",
+        "replacementsPass1": 10
+      },
+      {
+        "file": "data/universal_provider_registry_v5.json",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "downloads/The_Book_of_PROVADIA_v54.md",
+        "replacementsPass1": 16
+      },
+      {
+        "file": "downloads/The_Book_of_PROVADIA_v54.pdf",
+        "replacementsPass1": 5
+      },
+      {
+        "file": "embassies-aeternum-v65/PROVADIA_V65_5_EMBASSY_ROW_COMMERCE_AND_AETERNUM_DOME.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "embassies-aeternum-v65/index.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "islands-v65/index.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "js/provadia_surfer_canvas_240_v55.mjs",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "lib/home_instruments_v16.json",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "living-earth-v65/PROVADIA_V65_5_LIVING_EARTH_CITIES_SANCTUARIES_AND_CASTLES.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "living-earth-v65/index.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "omni-search-autofactory-v65/index.html",
+        "replacementsPass1": 14
+      },
+      {
+        "file": "planets-v65/PROVADIA_V65_5_CELESTIAL_PLANETS_TELESCOPE_AND_MACHINE_ISLANDS.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "planets-v65/index.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "provadia_api_bridge.js",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "scripts/build_79_suite_showrooms.py",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "scripts/build_and_verify_expansion_phase.mjs",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "scripts/harvest_whole_universe_qwen36_corpus_v72.mjs",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "server/opt_provadia/v79/sync_dual_model_v79_brain.mjs",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "showroom-v65/index.html",
+        "replacementsPass1": 6
+      },
+      {
+        "file": "softwares/vault_video_surfer_workstation.html",
+        "replacementsPass1": 147
+      },
+      {
+        "file": "src/suites/engine/evolution_20blade_hologram_dock.mjs",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "src/xr/WebXRHologramProjector.mjs",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "surfer.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v65_lamborghini_visuals/PROVADIA_501X_SOVEREIGN_CODEX_LIVING_BOOK_OS.html",
+        "replacementsPass1": 4
+      },
+      {
+        "file": "v65_lamborghini_visuals/PROVADIA_WHOLE_UNIVERSE_139_SOFTWARES_AND_ASSETS_SHOWROOM.html",
+        "replacementsPass1": 6
+      },
+      {
+        "file": "v65_lamborghini_visuals/founder_universe_master_price_and_showroom_v65.json",
+        "replacementsPass1": 5
+      },
+      {
+        "file": "v65_lamborghini_visuals/provadia_139_softwares_real_vault_video_skin_manifest_v65.json",
+        "replacementsPass1": 147
+      },
+      {
+        "file": "v65_lamborghini_visuals/provadia_v65_master_lamborghini_autoloader.mjs",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/brain_atlas/self_atlas.json",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/catalog/sovereign_model_candidates.json",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/datasets/held_out_20_whole_universe_eval.jsonl",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/evolution/architecture_factory.mjs",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/gate00/gate00_supreme.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/handoff_index.md",
+        "replacementsPass1": 4
+      },
+      {
+        "file": "v72_organism/harvest/registry_books/antigravity_master_order.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/registry_books/commercials_bible_1_80.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/registry_books/master_v70_v72_blueprint.md",
+        "replacementsPass1": 6
+      },
+      {
+        "file": "v72_organism/harvest/registry_books/tonight_finish_line_checklist.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/registry_books/v1_v54_master_ledger.md",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/harvest/registry_books/v55_v56_price_horology_ledger.md",
+        "replacementsPass1": 17
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_143.md",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_144.md",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_145.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_146.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_147.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_149.md",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_150.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_202.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_203.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_204.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_205.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_206.md",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_207.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_208.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_209.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_210.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/harvest/specs/software_211.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/lanes/lane1_evolution/index.mjs",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "v72_organism/lanes/lane1_evolution/lane1_verify.mjs",
+        "replacementsPass1": 4
+      },
+      {
+        "file": "v72_organism/lanes/lane1_evolution/ome001_ces001_director.mjs",
+        "replacementsPass1": 6
+      },
+      {
+        "file": "v72_organism/model_skills/index.mjs",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/modules/modules_7276_registry.json",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "v72_organism/modules/unified_modules_11676_catalog.json",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "v72_organism/modules/unified_modules_12076_catalog.json",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "v72_organism/modules/unified_modules_17876_catalog.json",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "v72_organism/modules/unified_modules_18376_catalog.json",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "v72_organism/modules/unified_modules_8676_catalog.json",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "v72_organism/proofs/PROVADIA_v72_SECTION19_HYPER_3D4D_400_REPORT_2026-12-21.md",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/runtime/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V79.txt",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/runtime/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V80.txt",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/scripts/eval_v72_vs_base.mjs",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/scripts/sync_dual_model_v79_brain.mjs",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "v72_organism/showrooms/hyper_3d4d_showroom_266_269_engine.mjs",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/showrooms/living_showroom_240_engine.js",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/showrooms/mega_showroom_222_235_engine.mjs",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/spatial_audio_8d_showroom_328_332_engine.mjs",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_143.html",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/showrooms/suite_144.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_145.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_146.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_147.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_148.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_149.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_150.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_151.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_152.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_153.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_154.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_155.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_156.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_157.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_158.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_159.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_160.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_161.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_162.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_163.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_164.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_165.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_166.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_167.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_168.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_169.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_170.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_171.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_172.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_173.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_174.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_175.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_176.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_177.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_178.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_179.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_180.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_181.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_182.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_183.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_184.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_185.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_186.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_187.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_188.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_189.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_190.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_191.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_192.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_193.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_194.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_195.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_196.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_197.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_198.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_199.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_200.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_201.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_202.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_203.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_204.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_205.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_206.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_207.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_208.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_209.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_210.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_211.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_212.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_213.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_214.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_215.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_216.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_217.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_218.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_219.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_220.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_221.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/showrooms/suite_266.html",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/showrooms/suite_267.html",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/showrooms/suite_268.html",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/showrooms/suite_269.html",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "v72_organism/tools/lazy_media_bridges/index.mjs",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "v72_organism/training/provadia_living_organism_master_corpus.jsonl",
+        "replacementsPass1": 23
+      },
+      {
+        "file": "v72_organism/training/provadia_v72_corpus.jsonl",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "v77-hypercity/v79_genesis_to_head_nothing_left_behind_hub.mjs",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "world/my_provadia_home_hud_v16.mjs",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "world/my_provadia_home_v16.mjs",
+        "replacementsPass1": 3
+      },
+      {
+        "file": "world/provadia_alien_touch_hologram_v48.mjs",
+        "replacementsPass1": 4
+      },
+      {
+        "file": "world/provadia_surfer_recipe_player_v14.mjs",
+        "replacementsPass1": 7
+      },
+      {
+        "file": "worlds/living_earth_zoos_aquariums_castles.html",
+        "replacementsPass1": 1
+      },
+      {
+        "file": "/opt/provadia/api_v12/vps_api_server/provadia_my_home_v16.mjs",
+        "replacementsPass1": 2
+      },
+      {
+        "file": "/opt/provadia/api_v12/vps_api_server/home_instruments_v16.json",
+        "replacementsPass1": 1
+      }
+    ],
+    "pass2FirstNameIdentifiers": [
+      "omni-search-autofactory-v65/index.html",
+      "world/my_provadia_home_v16.mjs",
+      "world/my_provadia_home_hud_v16.mjs",
+      "v72_organism/gate00/gate00_supreme.js",
+      "lib/home_instruments_v16.json",
+      "v72_organism/harvest/registry_books/v55_v56_price_horology_ledger.md",
+      "v72_organism/harvest/specs/software_143.md",
+      "v72_organism/engines/provadia_model2_coder_vision_engine_os.html",
+      "v72_organism/engines/provadia_model1_architect_engine_os.html",
+      "engines/model2_coder_vision_engine_os.html",
+      "embassies-aeternum-v65/index.html",
+      "embassies-aeternum-v65/PROVADIA_V65_5_EMBASSY_ROW_COMMERCE_AND_AETERNUM_DOME.html",
+      "/opt/provadia/api_v12/vps_api_server/provadia_my_home_v16.mjs"
+    ],
+    "liveLegacyFiles": [
+      "/opt/provadia/api_v12/vps_api_server/provadia_my_home_v16.mjs",
+      "/opt/provadia/api_v12/vps_api_server/home_instruments_v16.json"
+    ],
+    "toolingChanged": [
+      "scripts/v80_lexical_purity_gate.mjs",
+      "scripts/v80_lexical_purity_denylist.json",
+      "scripts/build_v80_unified_brain_text.mjs"
+    ],
+    "webrootSynced": [
+      "config/provadia_catalog_v54.json",
+      "config/provadia_catalog_v55.json",
+      "config/provadia_catalog_v58.json",
+      "config/provadia_catalog_v59.json",
+      "config/provadia_locked_story_bible_v54.json",
+      "css/provadia_surfer_horology_v55.css",
+      "downloads/The_Book_of_PROVADIA_v54.md",
+      "downloads/The_Book_of_PROVADIA_v54.pdf",
+      "engines/model2_coder_vision_engine_os.html",
+      "js/provadia_surfer_canvas_240_v55.mjs",
+      "src/suites/engine/evolution_20blade_hologram_dock.mjs",
+      "v77-hypercity/v79_genesis_to_head_nothing_left_behind_hub.mjs"
+    ]
+  },
+  "validation": {
+    "nodeCheckFailures": 0,
+    "jsonParseFailures": 0,
+    "jsonlLineParseFailures": 0,
+    "pyCompileFailures": 0,
+    "note": "node --check on every changed .mjs/.js (28 repo + 1 live), JSON.parse on every changed .json (24 repo + 1 live), per-line JSON.parse on 3 .jsonl, python3 -m py_compile on 1 .py"
+  },
+  "brain": {
+    "builder": "scripts/build_v80_unified_brain_text.mjs now appends PROVADIA_V80_KINETIC_LIVING_SIGNATURE_RULES.txt after the Two-Track commerce rules (was hand-appended)",
+    "sourceFixed": "v72_organism/runtime/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V79.txt line 15 + vault doc strings in server/opt_provadia/v79/sync_dual_model_v79_brain.mjs (and v72_organism/scripts copy)",
+    "v80Sha256": "73bb2ee3fc11bfe38ddb8fc49e6145aee595775cc0691404cc70a766960b5c18",
+    "builderCheckFresh": true,
+    "modelsCopyParity": true,
+    "vaultResync": {
+      "command": "node /opt/provadia/v79/sync_dual_model_v79_brain.mjs",
+      "ok": true,
+      "sqliteIntegrityCheck": "ok",
+      "brainPromptParityOk": true,
+      "brainPromptSha256": "73bb2ee3fc11bfe38ddb8fc49e6145aee595775cc0691404cc70a766960b5c18",
+      "totalDocsIndexed": 636,
+      "vaultDocsContainingSurnameAfter": 0
+    }
+  },
+  "services": [
+    {
+      "unit": "provadia-api-v12",
+      "reason": "live provadia_my_home_v16.mjs edited",
+      "restarted": true,
+      "port": 4535
+    },
+    {
+      "unit": "provadia-model-agentd",
+      "reason": "brain text + vault rebuilt (single restart at end)",
+      "restarted": true,
+      "port": 4572,
+      "health": "GET /health 200"
+    }
+  ],
+  "backups": {
+    "tar": "/opt/provadia/backups/code_history/lexical_purity_pre_20261224T232859Z.tar.zst",
+    "individual": "/opt/provadia/backups/code_history/*.bak_20261224T232859Z"
+  },
+  "notDoneOrOutOfScope": [
+    "server/legacy_live_mirror/.../provadia_my_home_v16.mjs still holds 2 hits until the coordinator re-syncs the legacy mirror.",
+    "External Drive artifact filenames containing the creator first name (e.g. Drive-desk entries 103/105/106/109 and two recipe archives) were left as-is in ORGANISM_GENESIS_TO_HEAD_GRAPH.json, v72_organism/harvest/drive/shared_sync_desk*.json and one ledger link, because they reference real external file names. The first name is a city name and is not on the deny-list; genuine city uses (freight route, Gemma circuit demo) were left untouched.",
+    "Non-repo runtime/state copies under /opt/provadia (comms-engine pending-assignments/state.json, runtime_state/self_improve/brain_atlas/self_atlas.json, api_v12/deliveries_out, api_v12.prev, surfer_frames_v14 manifests) still contain the surname; they are runtime data outside the gate scope and were not edited.",
+    "Franchise words NOT on the deny-list remain in legacy story/ledger text (ROT13: \"Vpr Ntr\", \"Zneiry\", \"Qbpgbe Fgenatr\", \"Zbnan\", \"Genafsbezref\", \"Ningne-Fpnyr\"); recommend adding to the deny-list in a follow-up pass.",
+    "Pre-existing RAW_EMAIL_ADDRESS findings by scan_secrets_before_commit.mjs in 3 changed files (ORGANISM_GENESIS_TO_HEAD_GRAPH.json, v1_v54_master_ledger.md, v55_v56_price_horology_ledger.md) are on lines this pass did not touch; not addressed here."
+  ],
+  "credit": "A PROVADIA Production."
+}

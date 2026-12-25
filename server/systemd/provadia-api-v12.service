@@ -1,0 +1,92 @@
+# PROVADIA Complete Civilization v12.2 — House VPS API Back-Server systemd unit (File 198 + File 200)
+# Release: PROVADIA_COMPLETE_CIVILIZATION_v12_0_0_rc1 (v12.2 Full Autonomy)
+#
+# Runs vps_api_server/provadia_civilization_api_server_v12.mjs on 127.0.0.1:4535
+# behind HTTPS reverse proxy https://api.provadiacoin.com (nginx_api_provadiacoin_v12.conf).
+# Connects read-only / non-custodial JSON-RPC to PROVADIA Chain 777111 (0xbdb97) at
+# https://rpc.provadiacoin.com — NEVER touches private keys, NEVER exposes internal chain ports.
+#
+# KEYS: ZERO secret values live in this file or in the release package (File 172 & File 200).
+# Optional credentials sealed to this VPS via `systemd-creds encrypt` under
+# /etc/credstore.encrypted/provadia.<ENV_NAME> are decrypted by systemd into RAM-only
+# $CREDENTIALS_DIRECTORY (0400) and exported into this process only:
+#   - 4 Free-Model Roads: OPENROUTER_API_KEY, NVIDIA_API_KEY, OLLAMA_API_KEY, HF_TOKEN
+#   - 7 OAuth Doors:      OAUTH_{GOOGLE,APPLE,MICROSOFT,X,YOUTUBE,TIKTOK,INSTAGRAM}_CLIENT_{ID,SECRET}
+#                         plus OAUTH_APPLE_TEAM_ID, OAUTH_APPLE_KEY_ID, OAUTH_APPLE_PRIVATE_KEY
+# Any absent credential is skipped cleanly (honest fallback / HTTP 503 for unregistered OAuth doors).
+#
+# Install:
+#   sudo bash /opt/provadia/api_v12/vps_api_server/deploy_vps_api.sh
+# Requires: systemd >= 254 (ImportCredential=). Ubuntu 24.04 LTS ships systemd 255.
+
+[Unit]
+Description=PROVADIA Complete Civilization v12.2 API Server (api.provadiacoin.com -> 127.0.0.1:4535)
+Documentation=file:/opt/provadia/api_v12/vps_api_server/README_API_VPS_V12.md
+After=network-online.target provadia-chain-777111.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=provadia
+Group=provadia
+WorkingDirectory=/opt/provadia/api_v12
+
+# Server binding, checksummed disk state, live Chain 777111 RPC, and universal OAuth callback
+Environment=NODE_ENV=production
+Environment=PROVADIA_API_HOST=127.0.0.1
+Environment=PROVADIA_API_PORT=4535
+Environment=PORT=4535
+Environment=PROVADIA_STATE_DIR=/opt/provadia/state_v12
+Environment=PROVADIA_RPC_URL=https://rpc.provadiacoin.com
+Environment=PROVADIA_OAUTH_REDIRECT_URI=https://api.provadiacoin.com/api/auth/oauth/callback
+Environment=HOME=/var/lib/provadia
+
+# Optional encrypted model & OAuth credentials sealed to this VPS (created via systemd-creds encrypt)
+ImportCredential=provadia.*
+
+# Export any present encrypted credentials into process env ($$ escapes literal $ for systemd),
+# preserving multiline PEM keys (OAUTH_APPLE_PRIVATE_KEY), then exec Node.js directly.
+ExecStart=/bin/sh -c 'for n in OPENROUTER_API_KEY NVIDIA_API_KEY OLLAMA_API_KEY HF_TOKEN OAUTH_GOOGLE_CLIENT_ID OAUTH_GOOGLE_CLIENT_SECRET OAUTH_APPLE_CLIENT_ID OAUTH_APPLE_CLIENT_SECRET OAUTH_APPLE_TEAM_ID OAUTH_APPLE_KEY_ID OAUTH_APPLE_PRIVATE_KEY OAUTH_MICROSOFT_CLIENT_ID OAUTH_MICROSOFT_CLIENT_SECRET OAUTH_X_CLIENT_ID OAUTH_X_CLIENT_SECRET OAUTH_YOUTUBE_CLIENT_ID OAUTH_YOUTUBE_CLIENT_SECRET OAUTH_TIKTOK_CLIENT_ID OAUTH_TIKTOK_CLIENT_SECRET OAUTH_INSTAGRAM_CLIENT_ID OAUTH_INSTAGRAM_CLIENT_SECRET; do f="$${CREDENTIALS_DIRECTORY:-/nonexistent}/provadia.$$n"; if [ -r "$$f" ]; then export "$$n=$$(cat "$$f")"; fi; done; exec /usr/bin/node /opt/provadia/api_v12/vps_api_server/provadia_civilization_api_server_v12.mjs'
+
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=60
+TimeoutStopSec=30
+KillMode=control-group
+
+# Resource ceilings
+MemoryMax=1G
+TasksMax=256
+LimitNOFILE=65536
+
+# Filesystem, privilege, and kernel hardening
+StateDirectory=provadia
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+# Application code under /opt/provadia/api_v12 stays strictly read-only;
+# only the persistent checksummed state directory and service HOME are writable.
+ReadWritePaths=/opt/provadia/state_v12 /var/lib/provadia
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=provadia-api-v12
+
+[Install]
+WantedBy=multi-user.target

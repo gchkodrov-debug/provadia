@@ -1,0 +1,3411 @@
+{
+  "proof": "SW336_NAVAL_MEGA_SUITE_PROOF",
+  "version": "v80",
+  "generatedUtc": "2026-12-24T22:26:18.177Z",
+  "sku": {
+    "skuId": "SW-336",
+    "catalogIndex": 496,
+    "code": "SUITE-OCEANIC-TRILLION-100",
+    "priceUsd": 0,
+    "scope": "Peaceful civilian, commercial, educational, yacht/boat, clean-shipping, offshore-energy and scientific deep-ocean research engineering only (0 weapons systems).",
+    "solverFile": "/opt/provadia/v79/solvers_495/SW-336.mjs",
+    "solverSha256": "5fd4da7b386aedb9327ac2a7e75b8c54b1283d4ee3c2b5aa5646aacd01bde4ed",
+    "schemaVersion": "v80",
+    "inputSchema": [
+      {
+        "k": "lengthM",
+        "label": "Waterline Length LWL (m)",
+        "def": 60
+      },
+      {
+        "k": "beamM",
+        "label": "Waterline Beam B (m)",
+        "def": 11
+      }
+    ],
+    "optionalInputCount": 54,
+    "outputUnits": {
+      "pillar1_hullForm.lengthM": "m",
+      "pillar1_hullForm.beamM": "m",
+      "pillar1_hullForm.draftM": "m",
+      "pillar1_hullForm.depthM": "m",
+      "pillar1_hullForm.halfBreadthOffsetsM": "m (rows = stations AP->FP, cols = waterlines keel->deck)",
+      "pillar1_hullForm.glb.byteLength": "bytes",
+      "pillar2_hydrostatics.volumeM3": "m3",
+      "pillar2_hydrostatics.displacementSaltT": "t",
+      "pillar2_hydrostatics.displacementFreshT": "t",
+      "pillar2_hydrostatics.lcbFromMidshipM": "m (+ forward)",
+      "pillar2_hydrostatics.kbM": "m",
+      "pillar2_hydrostatics.tpcTPerCm": "t/cm",
+      "pillar2_hydrostatics.mct1cmTmPerCm": "t·m/cm",
+      "pillar3_stability.gmFluidM": "m",
+      "pillar3_stability.gzCurve[].gzM": "m",
+      "pillar3_stability.area0to30MRad": "m·rad",
+      "pillar3_stability.angleOfVanishingStabilityDeg": "deg",
+      "pillar4_pressureHull.pressureMPa": "MPa",
+      "pillar4_pressureHull.sphere.vonMisesMPa": "MPa",
+      "pillar4_pressureHull.sphere.bucklingDesignMPa": "MPa",
+      "pillar4_pressureHull.ascent.terminalVelocityMps": "m/s",
+      "pillar5_resistance.design.totalResistanceKN": "kN",
+      "pillar5_resistance.design.effectivePowerKW": "kW",
+      "pillar6_propeller.optimum.eta0": "-",
+      "pillar6_propeller.optimum.rpm": "rev/min",
+      "pillar6_propeller.design.brakePowerKW": "kW",
+      "pillar7_seakeeping.heaveNaturalPeriodS": "s",
+      "pillar7_seakeeping.rmsVerticalAccelG": "g",
+      "pillar7_seakeeping.mooring.topTensionKN": "kN",
+      "pillar8_hullGirder.stillWaterHogKNm": "kN·m",
+      "pillar8_hullGirder.waveHogKNm": "kN·m",
+      "pillar8_hullGirder.sectionModulusDeckM3": "m3",
+      "pillar9_decarbonization.battery.rangeNm": "nmi",
+      "pillar9_decarbonization.rotor.netSavingKW": "kW",
+      "pillar9_decarbonization.cii.attainedGPerCapNm": "g CO2/(cap·nmi)",
+      "pillar10_weightsCg.lightshipT": "t",
+      "pillar10_weightsCg.kgM": "m",
+      "pillar10_weightsCg.lcgFromMidshipM": "m (+ forward)"
+    }
+  },
+  "gates": {
+    "solverAllExamplesOkAndDomainVerified": true,
+    "malformedRejected": true,
+    "glbIndependentValid": true,
+    "hotbusHealth496": true,
+    "hotbusSw336ListedFree": true,
+    "executeValid200": true,
+    "executeMalformed400": true,
+    "publicApiValid200Malformed400": true,
+    "grandLibraryCatalog496WithSw336": true,
+    "navalArchSkillRealResult": true,
+    "navalArchModelsChatRealResult": true,
+    "perturbationAllGatesPass": true,
+    "test496DistinctPass": true,
+    "assertZeroFakeReceipts": true,
+    "headlessAllPass": true,
+    "lora511Present": true,
+    "zeroTrainHoldoutOverlap": true,
+    "vaultSkinUnique496": true,
+    "blueprintWallIntact": true
+  },
+  "allGatesPass": true,
+  "pillarSamples": [
+    {
+      "input": {
+        "lengthM": 60,
+        "beamM": 11,
+        "draftToBeam": 0.3,
+        "depthToDraft": 1.75,
+        "blockCoeff": 0.48,
+        "midshipCoeff": 0.82,
+        "designFroude": 0.3,
+        "propellerCount": 2,
+        "subDepthM": 11000,
+        "subMaterial": "Ti-6Al-4V",
+        "sphereWallMm": 120,
+        "shipType": "cruise_passenger",
+        "significantWaveHeightM": 2.5,
+        "peakPeriodS": 8
+      },
+      "ok": true,
+      "domainVerified": true,
+      "solverLatencyMs": 77.6168,
+      "summary": {
+        "displacementSaltT": 1071.58,
+        "gmFluidM": 1.0015,
+        "gzMaxM": 0.6772,
+        "imoIntactPass": true,
+        "totalResistanceKN": 76.97,
+        "brakePowerKW": 768.3,
+        "propEta0": 0.7075,
+        "designSpeedKn": 14.15,
+        "cb": 0.48,
+        "cp": 0.5854,
+        "cwp": 0.6282,
+        "kgM": 3.533,
+        "subDepthM": 11000,
+        "sphereYieldSf": 1.471,
+        "collapseDepthM": 15444,
+        "heavePeriodS": 5.248,
+        "designHogKNm": 34577,
+        "ciiRating": "A",
+        "zeroEmissionRangeNm": 43.86,
+        "glbBytes": 99076,
+        "mode": "full"
+      },
+      "P1_hullForm": {
+        "lengthM": 60,
+        "beamM": 11,
+        "draftM": 3.3,
+        "depthM": 5.775,
+        "blockCoeffCb": 0.48,
+        "blockCoeffTarget": 0.48,
+        "prismaticCoeffCp": 0.5854,
+        "waterplaneCoeffCwp": 0.6282,
+        "midshipCoeffCm": 0.82,
+        "entranceHalfAngleDegGeometric": 16.44
+      },
+      "P1_offsetsTableShape": [
+        21,
+        14
+      ],
+      "P1_midshipOffsetsM": [
+        0,
+        2.097,
+        3.51,
+        4.417,
+        4.963,
+        5.266,
+        5.415,
+        5.477,
+        5.496,
+        5.5,
+        5.5,
+        5.5,
+        5.5,
+        5.5
+      ],
+      "P1_glb": {
+        "magicHex": "0x46546c67",
+        "byteLength": 99076,
+        "sha256": "ff2b426e0e2d198cc15fac66482c47c26ab5127179370a00d21b203baf0d4b87",
+        "vertexCount": 2788,
+        "triangleCount": 5200,
+        "indexComponentType": "UINT16 (5123)",
+        "validation": {
+          "valid": true,
+          "checks": {
+            "magicOk": true,
+            "versionOk": true,
+            "lengthOk": true,
+            "jsonChunkOk": true,
+            "jsonParses": true,
+            "binChunkOk": true,
+            "accessorBytesOk": true,
+            "indicesInRange": true
+          }
+        }
+      },
+      "P2_hydrostatics": {
+        "volumeM3": 1045.44,
+        "displacementSaltT": 1071.576,
+        "displacementFreshT": 1045.44,
+        "lcbFromMidshipM": -0.3151,
+        "kbM": 1.956,
+        "lcfFromMidshipM": -0.2824,
+        "tpcTPerCm": 4.2501,
+        "mct1cmTmPerCm": 11.906,
+        "wettedSurfaceNumericM2": 648.32
+      },
+      "P3_stability": {
+        "bmTransverseM": 2.5783,
+        "kgUsedM": 3.5328,
+        "gmFluidM": 1.0015,
+        "gmFromGzSlopeM": 1.0306,
+        "gzMaxM": 0.6772,
+        "angleOfGzMaxDeg": 40,
+        "area0to30MRad": 0.15832,
+        "area0to40MRad": 0.27424,
+        "area30to40MRad": 0.11592,
+        "angleOfVanishingStabilityDeg": 80.11,
+        "imoGeneralCriteriaAllPass": true,
+        "gzCurve": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            0.0898
+          ],
+          [
+            10,
+            0.1869
+          ],
+          [
+            15,
+            0.2934
+          ],
+          [
+            20,
+            0.4075
+          ],
+          [
+            25,
+            0.5247
+          ],
+          [
+            30,
+            0.6224
+          ],
+          [
+            35,
+            0.6714
+          ],
+          [
+            40,
+            0.6772
+          ],
+          [
+            45,
+            0.649
+          ],
+          [
+            50,
+            0.5953
+          ],
+          [
+            55,
+            0.5216
+          ],
+          [
+            60,
+            0.4331
+          ],
+          [
+            65,
+            0.3332
+          ],
+          [
+            70,
+            0.2259
+          ],
+          [
+            75,
+            0.1152
+          ],
+          [
+            80,
+            0.0024
+          ],
+          [
+            85,
+            -0.1094
+          ],
+          [
+            90,
+            -0.2173
+          ]
+        ],
+        "flooding": {
+          "compartment": "midship, length 7.2 m, permeability 0.95",
+          "floodedVolumeM3": 201.018,
+          "parallelSinkageM": 0.5909,
+          "floodedDraftM": 3.8909,
+          "floodedFreeboardM": 1.8841,
+          "kbFloodedM": 2.2812,
+          "bmFloodedM": 1.8751,
+          "gmFloodedM": 0.6235,
+          "survivesPositiveGm": true
+        }
+      },
+      "P4_pressureHull": {
+        "depthM": 11000,
+        "pressureMPa": 110.57,
+        "sphere": {
+          "material": "Ti-6Al-4V",
+          "materialNote": "Grade 5 titanium, annealed",
+          "innerRadiusM": 1.05,
+          "wallMm": 120,
+          "rOverT": 9.25,
+          "membraneStressMPa": 511.386,
+          "lameInnerHoopMPa": 598.294,
+          "vonMisesMPa": 598.294,
+          "yieldSafetyFactor": 1.4708,
+          "bucklingZoellyClassicalMPa": 1634.327,
+          "bucklingKnockdown": 0.3,
+          "bucklingDesignMPa": 490.298,
+          "bucklingSafetyFactor": 4.4343,
+          "yieldCollapsePressureMPa": 162.632,
+          "shellMassKg": 8238.8
+        },
+        "cylinder": {
+          "material": "Ti-6Al-4V",
+          "innerRadiusM": 0.45,
+          "wallMm": 90,
+          "lengthM": 2.4,
+          "frameSpacingM": 0.5,
+          "lameHoopInnerMPa": 723.731,
+          "axialMPa": 361.865,
+          "vonMisesMPa": 626.769,
+          "yieldSafetyFactor": 1.404,
+          "windenburgTrillingMPa": 2039.53,
+          "bucklingKnockdown": 0.75,
+          "bucklingDesignMPa": 1529.647,
+          "bucklingSafetyFactor": 13.8342,
+          "shellMassKg": 4207.1
+        },
+        "estimatedCollapseDepthM": 15444.3,
+        "ballastTrim": {
+          "vehicleMassKg": 17511.9,
+          "hardDisplacedVolumeM3": 9.6001,
+          "syntacticFoamVolumeM3": 18.4862,
+          "syntacticFoamMassKg": 11276.6,
+          "fixedLeadBallastKg": 0,
+          "vbtTrimAuthorityKg": 153.8,
+          "seawaterDensityAtDepth": 1073.433,
+          "netBuoyancyChangeAtDepthKg": 371.31,
+          "vbtCanCompensate": false
+        },
+        "ascent": {
+          "dropWeightKg": 260,
+          "netUpwardForceN": 2216.8,
+          "dragCoefficient": 0.8,
+          "planAreaM2": 7.8086,
+          "terminalVelocityMps": 0.8321,
+          "terminalVelocityMpm": 49.93,
+          "timeToSurfaceMin": 220.32
+        }
+      },
+      "P5_resistance": {
+        "designSpeedKn": 14.146,
+        "design": {
+          "froude": 0.3,
+          "reynolds": 367437000,
+          "cfIttc57": 0.00174007,
+          "formFactor1k1": 1.2079,
+          "correlationCa": 0.00061374,
+          "halfEntranceAngleIeDeg": 13.37,
+          "runLengthLrM": 24.053,
+          "frictionKN": 30.617,
+          "formFrictionKN": 36.984,
+          "waveMakingKN": 28.766,
+          "appendageKN": 0.421,
+          "correlationKN": 10.799,
+          "totalResistanceKN": 76.969,
+          "effectivePowerKW": 560.11,
+          "effectivePowerHP": 751.1,
+          "waveRegime": "Rw-a (Fn<=0.40)"
+        },
+        "speedSweep": [
+          {
+            "speedKn": 7.07,
+            "totalResistanceKN": 13.05,
+            "effectivePowerKW": 47.5,
+            "brakePowerKW": 63
+          },
+          {
+            "speedKn": 8.49,
+            "totalResistanceKN": 18.87,
+            "effectivePowerKW": 82.4,
+            "brakePowerKW": 109.4
+          },
+          {
+            "speedKn": 9.9,
+            "totalResistanceKN": 26.79,
+            "effectivePowerKW": 136.4,
+            "brakePowerKW": 181.5
+          },
+          {
+            "speedKn": 11.32,
+            "totalResistanceKN": 38.03,
+            "effectivePowerKW": 221.4,
+            "brakePowerKW": 296.3
+          },
+          {
+            "speedKn": 12.73,
+            "totalResistanceKN": 55.39,
+            "effectivePowerKW": 362.8,
+            "brakePowerKW": 491.3
+          },
+          {
+            "speedKn": 14.15,
+            "totalResistanceKN": 76.97,
+            "effectivePowerKW": 560.1,
+            "brakePowerKW": 768.3
+          },
+          {
+            "speedKn": 15.56,
+            "totalResistanceKN": 100.88,
+            "effectivePowerKW": 807.5,
+            "brakePowerKW": 1118.7
+          },
+          {
+            "speedKn": 16.97,
+            "totalResistanceKN": 140.6,
+            "effectivePowerKW": 1227.8,
+            "brakePowerKW": 1739.9
+          }
+        ]
+      },
+      "P6_propeller": {
+        "diameterM": 2.145,
+        "bladeCount": 5,
+        "bladeAreaRatio": 0.75,
+        "wakeFraction": 0.114,
+        "thrustDeduction": 0.0684,
+        "optimum": {
+          "pitchDiameterRatio": 1.3,
+          "J": 0.9854,
+          "KT": 0.20461,
+          "KQ": 0.045355,
+          "eta0": 0.7075,
+          "rpm": 183.02,
+          "torqueKNm": 19.642
+        },
+        "design": {
+          "deliveredPowerPerPropKW": 376.46,
+          "brakePowerKW": 768.29,
+          "quasiPropulsiveEtaD": 0.7439,
+          "mcrWithMarginsKW": 981.7
+        },
+        "cavitation": {
+          "shaftImmersionM": 2.12,
+          "sigma07R": 0.9491,
+          "thrustLoadingTauC": 0.1555,
+          "burrill5pctBackCavLimit": 0.2669,
+          "burrillMargin": 1.716,
+          "burrillPass": true,
+          "kellerMinAeA0": 0.3079,
+          "kellerPass": true
+        }
+      },
+      "P7_seakeeping": {
+        "spectrum": "JONSWAP gamma 3.3",
+        "hsInputM": 2.5,
+        "hsFromSpectrumM": 2.4991,
+        "heaveNaturalPeriodS": 5.2478,
+        "pitchNaturalPeriodS": 6.0717,
+        "rollNaturalPeriodS": 9.318,
+        "heaveSignificantAmplitudeM": 0.7207,
+        "rmsVerticalAccelG": 0.02287,
+        "rmsRollDeg": 5.5149,
+        "comfort": {
+          "nordforskFerryPassengers": {
+            "limitG": 0.05,
+            "pass": true
+          },
+          "nordforskCruiseLiner": {
+            "limitG": 0.02,
+            "pass": false
+          },
+          "rollFerryLimitDeg": 4,
+          "rollPass": false
+        },
+        "mooring": {
+          "model": "inextensible catenary, line resting on seabed beyond touchdown",
+          "horizontalTensionKN": 90,
+          "suspendedLengthM": 137.944,
+          "horizontalSpanM": 119.828,
+          "topTensionKN": 132,
+          "fairleadAngleFromHorizontalDeg": 47.014,
+          "safetyFactorVsMbl": 18.939,
+          "passSf18": true
+        }
+      },
+      "P8_hullGirder": {
+        "stillWaterHogKNm": 17414.6,
+        "waveHogKNm": 17161.9,
+        "waveSagKNm": 24425.7,
+        "designHogKNm": 34576.6,
+        "designSagKNm": 24443.6,
+        "sectionModulusDeckM3": 0.9068,
+        "requiredSectionModulusM3": 0.15411,
+        "iacsMinimumSectionModulusM3": 0.19081,
+        "sectionModulusPass": true,
+        "stresses": {
+          "deckSaggingCompressionMPa": 26.96,
+          "keelHoggingCompressionMPa": 33.3,
+          "deckHoggingTensionMPa": 38.13,
+          "keelSaggingTensionMPa": 23.54,
+          "shearAtNeutralAxisMPa": 20.4,
+          "permissibleShearMPa": 141.03
+        },
+        "plateBuckling": {
+          "deckEulerMPa": 245.16,
+          "deckCriticalMPa": 213.81,
+          "deckUtilization": 0.1261,
+          "bottomEulerMPa": 353.03,
+          "bottomCriticalMPa": 244.73,
+          "bottomUtilization": 0.1361,
+          "pass": true
+        }
+      },
+      "P9_decarbonization": {
+        "battery": {
+          "nameplateKWh": 2400,
+          "usableKWh": 1824,
+          "fuelCellKW": 300,
+          "hydrogenKg": 400,
+          "hydrogenElectricKWh": 6666,
+          "zeroEmissionEnduranceH": 3.1005,
+          "rangeNm": 43.859,
+          "speedKn": 14.146
+        },
+        "rotor": {
+          "count": 1,
+          "apparentWindMps": 10.5456,
+          "apparentWindAngleDeg": 57.19,
+          "spinRatio": 3,
+          "liftCoeff": 6.9,
+          "dragCoeff": 1.5,
+          "thrustKN": 11.888,
+          "spinPowerKW": 8.146,
+          "netSavingKW": 108.144,
+          "savingPctOfPropulsion": 14.076
+        },
+        "cii": {
+          "shipType": "cruise_passenger",
+          "capacityBasis": "GT",
+          "capacity": 822.3,
+          "fuel": "MGO",
+          "annualFuelT": 512.48,
+          "annualCo2T": 1643,
+          "annualDistanceNm": 54318.8,
+          "attainedGPerCapNm": 36.7829,
+          "referenceGPerCapNm": 71.125,
+          "reductionFactorZPct": 11,
+          "requiredGPerCapNm": 63.3013,
+          "attainedToRequired": 0.5811,
+          "rating": "A",
+          "ratingBoundaries": [
+            0.87,
+            0.95,
+            1.06,
+            1.16
+          ]
+        }
+      },
+      "P10_weightsCg": {
+        "bomSource": "parametric estimate",
+        "items": [
+          {
+            "name": "hull steel structure (Watson-Gilfillan)",
+            "massT": 348.132,
+            "lcgM": -0.9151,
+            "vcgM": 2.9206,
+            "momentLongTm": -318.56,
+            "momentVertTm": 1016.74
+          },
+          {
+            "name": "outfit & accommodation",
+            "massT": 184.8,
+            "lcgM": -3,
+            "vcgM": 6.775,
+            "momentLongTm": -554.4,
+            "momentVertTm": 1252.02
+          },
+          {
+            "name": "machinery & shafting",
+            "massT": 155.266,
+            "lcgM": -18,
+            "vcgM": 2.64,
+            "momentLongTm": -2794.78,
+            "momentVertTm": 409.9
+          },
+          {
+            "name": "deadweight: fuel, stores, cargo, crew (lumped)",
+            "massT": 383.379,
+            "lcgM": 8.6863,
+            "vcgM": 2.8875,
+            "momentLongTm": 3330.13,
+            "momentVertTm": 1107.01
+          }
+        ],
+        "lightshipT": 688.197,
+        "deadweightT": 383.379,
+        "kgM": 3.5328,
+        "lcgFromMidshipM": -0.3151,
+        "trimByStemCm": 0
+      }
+    },
+    {
+      "input": {
+        "lengthM": 120,
+        "beamM": 20,
+        "draftToBeam": 0.36,
+        "depthToDraft": 1.5,
+        "blockCoeff": 0.7,
+        "midshipCoeff": 0.975,
+        "aftFullness": 0.9,
+        "designFroude": 0.2,
+        "propellerCount": 1,
+        "propDiameterToDraft": 0.7,
+        "bladeCount": 4,
+        "bladeAreaRatio": 0.55,
+        "subDepthM": 900,
+        "subMaterial": "HY-100",
+        "sphereInnerRadiusM": 1,
+        "sphereWallMm": 40,
+        "cylWallMm": 30,
+        "deckThickMm": 16,
+        "bottomThickMm": 17,
+        "sideThickMm": 14,
+        "stiffenerSpacingMm": 750,
+        "batteryKWh": 6000,
+        "fuelCellKW": 0,
+        "hydrogenKg": 0,
+        "rotorCount": 2,
+        "rotorDiameterM": 5,
+        "rotorHeightM": 30,
+        "fuel": "HFO",
+        "shipType": "general_cargo",
+        "annualSeaDays": 250,
+        "significantWaveHeightM": 3.5,
+        "peakPeriodS": 10,
+        "jonswapGamma": 2,
+        "mooringDepthM": 120,
+        "mooringLineWeightNPerM": 1500,
+        "mooringHorizontalForceKN": 400,
+        "mooringMblKN": 6000
+      },
+      "ok": true,
+      "domainVerified": true,
+      "solverLatencyMs": 64.908,
+      "summary": {
+        "displacementSaltT": 12398.4,
+        "gmFluidM": 1.6362,
+        "gzMaxM": 1.1259,
+        "imoIntactPass": true,
+        "totalResistanceKN": 227.1,
+        "brakePowerKW": 2225.8,
+        "propEta0": 0.6235,
+        "designSpeedKn": 13.34,
+        "cb": 0.7,
+        "cp": 0.718,
+        "cwp": 0.7281,
+        "kgM": 5.7,
+        "subDepthM": 900,
+        "sphereYieldSf": 5.644,
+        "collapseDepthM": 4799,
+        "heavePeriodS": 7.713,
+        "designHogKNm": 567196,
+        "ciiRating": "A",
+        "zeroEmissionRangeNm": 25.93,
+        "glbBytes": 99076,
+        "mode": "full"
+      },
+      "P1_hullForm": {
+        "lengthM": 120,
+        "beamM": 20,
+        "draftM": 7.2,
+        "depthM": 10.8,
+        "blockCoeffCb": 0.7,
+        "blockCoeffTarget": 0.7,
+        "prismaticCoeffCp": 0.718,
+        "waterplaneCoeffCwp": 0.7281,
+        "midshipCoeffCm": 0.9749,
+        "entranceHalfAngleDegGeometric": 25.1
+      },
+      "P1_offsetsTableShape": [
+        21,
+        14
+      ],
+      "P1_midshipOffsetsM": [
+        0,
+        9.836,
+        9.998,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "P1_glb": {
+        "magicHex": "0x46546c67",
+        "byteLength": 99076,
+        "sha256": "8a695a9d9bfa2e26372d27a87f952fc80a6061263d4cdb4e74072dbd67061dab",
+        "vertexCount": 2788,
+        "triangleCount": 5200,
+        "indexComponentType": "UINT16 (5123)",
+        "validation": {
+          "valid": true,
+          "checks": {
+            "magicOk": true,
+            "versionOk": true,
+            "lengthOk": true,
+            "jsonChunkOk": true,
+            "jsonParses": true,
+            "binChunkOk": true,
+            "accessorBytesOk": true,
+            "indicesInRange": true
+          }
+        }
+      },
+      "P2_hydrostatics": {
+        "volumeM3": 12096,
+        "displacementSaltT": 12398.4,
+        "displacementFreshT": 12096,
+        "lcbFromMidshipM": 0.5578,
+        "kbM": 3.7277,
+        "lcfFromMidshipM": 0.5311,
+        "tpcTPerCm": 17.9102,
+        "mct1cmTmPerCm": 113.969,
+        "wettedSurfaceNumericM2": 3244.67
+      },
+      "P3_stability": {
+        "bmTransverseM": 3.6087,
+        "kgUsedM": 5.7002,
+        "gmFluidM": 1.6362,
+        "gmFromGzSlopeM": 1.6841,
+        "gzMaxM": 1.1259,
+        "angleOfGzMaxDeg": 40,
+        "area0to30MRad": 0.25747,
+        "area0to40MRad": 0.44492,
+        "area30to40MRad": 0.18745,
+        "angleOfVanishingStabilityDeg": 86.26,
+        "imoGeneralCriteriaAllPass": true,
+        "gzCurve": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            0.1468
+          ],
+          [
+            10,
+            0.3024
+          ],
+          [
+            15,
+            0.4741
+          ],
+          [
+            20,
+            0.6708
+          ],
+          [
+            25,
+            0.8578
+          ],
+          [
+            30,
+            0.9904
+          ],
+          [
+            35,
+            1.0819
+          ],
+          [
+            40,
+            1.1259
+          ],
+          [
+            45,
+            1.1157
+          ],
+          [
+            50,
+            1.0616
+          ],
+          [
+            55,
+            0.9727
+          ],
+          [
+            60,
+            0.856
+          ],
+          [
+            65,
+            0.7179
+          ],
+          [
+            70,
+            0.5638
+          ],
+          [
+            75,
+            0.3981
+          ],
+          [
+            80,
+            0.2243
+          ],
+          [
+            85,
+            0.0455
+          ],
+          [
+            90,
+            -0.1356
+          ]
+        ],
+        "flooding": {
+          "compartment": "midship, length 14.4 m, permeability 0.95",
+          "floodedVolumeM3": 1918.521,
+          "parallelSinkageM": 1.3016,
+          "floodedDraftM": 8.5016,
+          "floodedFreeboardM": 2.2984,
+          "kbFloodedM": 4.3879,
+          "bmFloodedM": 2.8569,
+          "gmFloodedM": 1.5446,
+          "survivesPositiveGm": true
+        }
+      },
+      "P4_pressureHull": {
+        "depthM": 900,
+        "pressureMPa": 9.0466,
+        "sphere": {
+          "material": "HY-100",
+          "materialNote": "HY-100 quenched & tempered steel",
+          "innerRadiusM": 1,
+          "wallMm": 40,
+          "rOverT": 25.5,
+          "membraneStressMPa": 115.345,
+          "lameInnerHoopMPa": 122.248,
+          "vonMisesMPa": 122.248,
+          "yieldSafetyFactor": 5.6443,
+          "bucklingZoellyClassicalMPa": 385.335,
+          "bucklingKnockdown": 0.3,
+          "bucklingDesignMPa": 115.601,
+          "bucklingSafetyFactor": 12.7783,
+          "yieldCollapsePressureMPa": 51.062,
+          "shellMassKg": 4105.8
+        },
+        "cylinder": {
+          "material": "HY-100",
+          "innerRadiusM": 0.45,
+          "wallMm": 30,
+          "lengthM": 2.4,
+          "frameSpacingM": 0.5,
+          "lameHoopInnerMPa": 149.415,
+          "axialMPa": 74.708,
+          "vonMisesMPa": 129.398,
+          "yieldSafetyFactor": 5.3324,
+          "windenburgTrillingMPa": 219.97,
+          "bucklingKnockdown": 0.75,
+          "bucklingDesignMPa": 164.977,
+          "bucklingSafetyFactor": 18.2363,
+          "shellMassKg": 2291.4
+        },
+        "estimatedCollapseDepthM": 4799.2,
+        "ballastTrim": {
+          "vehicleMassKg": 9346.3,
+          "hardDisplacedVolumeM3": 6.9454,
+          "syntacticFoamVolumeM3": 5.3669,
+          "syntacticFoamMassKg": 3273.8,
+          "fixedLeadBallastKg": 0,
+          "vbtTrimAuthorityKg": 153.8,
+          "seawaterDensityAtDepth": 1028.963,
+          "netBuoyancyChangeAtDepthKg": 18.94,
+          "vbtCanCompensate": true
+        },
+        "ascent": {
+          "dropWeightKg": 260,
+          "netUpwardForceN": 2216.8,
+          "dragCoefficient": 0.8,
+          "planAreaM2": 6.4258,
+          "terminalVelocityMps": 0.9173,
+          "terminalVelocityMpm": 55.04,
+          "timeToSurfaceMin": 16.35
+        }
+      },
+      "P5_resistance": {
+        "designSpeedKn": 13.337,
+        "design": {
+          "froude": 0.2,
+          "reynolds": 692845000,
+          "cfIttc57": 0.00160276,
+          "formFactor1k1": 1.2296,
+          "correlationCa": 0.00048142,
+          "halfEntranceAngleIeDeg": 22.28,
+          "runLengthLrM": 35.12,
+          "frictionKN": 125.457,
+          "formFrictionKN": 154.258,
+          "waveMakingKN": 34.406,
+          "appendageKN": 0.752,
+          "correlationKN": 37.683,
+          "totalResistanceKN": 227.099,
+          "effectivePowerKW": 1558.1,
+          "effectivePowerHP": 2089.4,
+          "waveRegime": "Rw-a (Fn<=0.40)"
+        },
+        "speedSweep": [
+          {
+            "speedKn": 6.67,
+            "totalResistanceKN": 51.84,
+            "effectivePowerKW": 177.8,
+            "brakePowerKW": 249.7
+          },
+          {
+            "speedKn": 8,
+            "totalResistanceKN": 73.34,
+            "effectivePowerKW": 301.9,
+            "brakePowerKW": 422.7
+          },
+          {
+            "speedKn": 9.34,
+            "totalResistanceKN": 99.08,
+            "effectivePowerKW": 475.8,
+            "brakePowerKW": 665.3
+          },
+          {
+            "speedKn": 10.67,
+            "totalResistanceKN": 130.74,
+            "effectivePowerKW": 717.6,
+            "brakePowerKW": 1005.2
+          },
+          {
+            "speedKn": 12,
+            "totalResistanceKN": 171.69,
+            "effectivePowerKW": 1060.1,
+            "brakePowerKW": 1494.9
+          },
+          {
+            "speedKn": 13.34,
+            "totalResistanceKN": 227.1,
+            "effectivePowerKW": 1558.1,
+            "brakePowerKW": 2225.8
+          },
+          {
+            "speedKn": 14.67,
+            "totalResistanceKN": 303.4,
+            "effectivePowerKW": 2289.8,
+            "brakePowerKW": 3336.7
+          },
+          {
+            "speedKn": 16,
+            "totalResistanceKN": 410.22,
+            "effectivePowerKW": 3377.4,
+            "brakePowerKW": 5060.1
+          }
+        ]
+      },
+      "P6_propeller": {
+        "diameterM": 5.04,
+        "bladeCount": 4,
+        "bladeAreaRatio": 0.55,
+        "wakeFraction": 0.3,
+        "thrustDeduction": 0.198,
+        "optimum": {
+          "pitchDiameterRatio": 0.95,
+          "J": 0.6305,
+          "KT": 0.18743,
+          "KQ": 0.030166,
+          "eta0": 0.6235,
+          "rpm": 90.68,
+          "torqueKNm": 229.692
+        },
+        "design": {
+          "deliveredPowerPerPropKW": 2181.24,
+          "brakePowerKW": 2225.76,
+          "quasiPropulsiveEtaD": 0.7143,
+          "mcrWithMarginsKW": 2844
+        },
+        "cavitation": {
+          "shaftImmersionM": 4.428,
+          "sigma07R": 0.9261,
+          "thrustLoadingTauC": 0.1952,
+          "burrill5pctBackCavLimit": 0.263,
+          "burrillMargin": 1.347,
+          "burrillPass": true,
+          "kellerMinAeA0": 0.3934,
+          "kellerPass": true
+        }
+      },
+      "P7_seakeeping": {
+        "spectrum": "JONSWAP gamma 2",
+        "hsInputM": 3.5,
+        "hsFromSpectrumM": 3.4934,
+        "heaveNaturalPeriodS": 7.7127,
+        "pitchNaturalPeriodS": 8.3732,
+        "rollNaturalPeriodS": 12.0483,
+        "heaveSignificantAmplitudeM": 0.6926,
+        "rmsVerticalAccelG": 0.01303,
+        "rmsRollDeg": 3.8187,
+        "comfort": {
+          "nordforskFerryPassengers": {
+            "limitG": 0.05,
+            "pass": true
+          },
+          "nordforskCruiseLiner": {
+            "limitG": 0.02,
+            "pass": true
+          },
+          "rollFerryLimitDeg": 4,
+          "rollPass": true
+        },
+        "mooring": {
+          "model": "inextensible catenary, line resting on seabed beyond touchdown",
+          "horizontalTensionKN": 400,
+          "suspendedLengthM": 280,
+          "horizontalSpanM": 244.344,
+          "topTensionKN": 580,
+          "fairleadAngleFromHorizontalDeg": 46.397,
+          "safetyFactorVsMbl": 10.345,
+          "passSf18": true
+        }
+      },
+      "P8_hullGirder": {
+        "stillWaterHogKNm": 247930.6,
+        "waveHogKNm": 319265.6,
+        "waveSagKNm": 369676,
+        "designHogKNm": 567196.2,
+        "designSagKNm": 370067.7,
+        "sectionModulusDeckM3": 4.88794,
+        "requiredSectionModulusM3": 2.52807,
+        "iacsMinimumSectionModulusM3": 2.62134,
+        "sectionModulusPass": true,
+        "stresses": {
+          "deckSaggingCompressionMPa": 75.71,
+          "keelHoggingCompressionMPa": 111.01,
+          "deckHoggingTensionMPa": 116.04,
+          "keelSaggingTensionMPa": 72.43,
+          "shearAtNeutralAxisMPa": 52.48,
+          "permissibleShearMPa": 141.03
+        },
+        "plateBuckling": {
+          "deckEulerMPa": 337.51,
+          "deckCriticalMPa": 241.5,
+          "deckUtilization": 0.3135,
+          "bottomEulerMPa": 381.02,
+          "bottomCriticalMPa": 249.89,
+          "bottomUtilization": 0.4442,
+          "pass": true
+        }
+      },
+      "P9_decarbonization": {
+        "battery": {
+          "nameplateKWh": 6000,
+          "usableKWh": 4560,
+          "fuelCellKW": 0,
+          "hydrogenKg": 0,
+          "hydrogenElectricKWh": 0,
+          "zeroEmissionEnduranceH": 1.9439,
+          "rangeNm": 25.925,
+          "speedKn": 13.337
+        },
+        "rotor": {
+          "count": 2,
+          "apparentWindMps": 10.326,
+          "apparentWindAngleDeg": 59.131,
+          "spinRatio": 3,
+          "liftCoeff": 6.9,
+          "dragCoeff": 1.5,
+          "thrustKN": 100.9601,
+          "spinPowerKW": 65.55,
+          "netSavingKW": 904.154,
+          "savingPctOfPropulsion": 40.622
+        },
+        "cii": {
+          "shipType": "general_cargo",
+          "capacityBasis": "DWT",
+          "capacity": 9125.8,
+          "fuel": "HFO",
+          "annualFuelT": 1351.73,
+          "annualCo2T": 4209.29,
+          "annualDistanceNm": 80019.2,
+          "attainedGPerCapNm": 5.7642,
+          "referenceGPerCapNm": 17.0142,
+          "reductionFactorZPct": 11,
+          "requiredGPerCapNm": 15.1426,
+          "attainedToRequired": 0.3807,
+          "rating": "A",
+          "ratingBoundaries": [
+            0.83,
+            0.94,
+            1.06,
+            1.19
+          ]
+        }
+      },
+      "P10_weightsCg": {
+        "bomSource": "parametric estimate",
+        "items": [
+          {
+            "name": "hull steel structure (Watson-Gilfillan)",
+            "massT": 2244.603,
+            "lcgM": -0.6422,
+            "vcgM": 5.1876,
+            "momentLongTm": -1441.46,
+            "momentVertTm": 11644.1
+          },
+          {
+            "name": "outfit & accommodation",
+            "massT": 672,
+            "lcgM": -6,
+            "vcgM": 11.8,
+            "momentLongTm": -4032,
+            "momentVertTm": 7929.6
+          },
+          {
+            "name": "machinery & shafting",
+            "massT": 355.959,
+            "lcgM": -36,
+            "vcgM": 5.112,
+            "momentLongTm": -12814.53,
+            "momentVertTm": 1819.66
+          },
+          {
+            "name": "deadweight: fuel, stores, cargo, crew (lumped)",
+            "massT": 9125.838,
+            "lcgM": 2.7618,
+            "vcgM": 5.4,
+            "momentLongTm": 25203.93,
+            "momentVertTm": 49279.52
+          }
+        ],
+        "lightshipT": 3272.562,
+        "deadweightT": 9125.838,
+        "kgM": 5.7002,
+        "lcgFromMidshipM": 0.5578,
+        "trimByStemCm": 0
+      }
+    },
+    {
+      "input": {
+        "lengthM": 85,
+        "beamM": 17,
+        "draftToBeam": 0.33,
+        "depthToDraft": 1.65,
+        "blockCoeff": 0.58,
+        "midshipCoeff": 0.93,
+        "aftFullness": 1.25,
+        "designFroude": 0.24,
+        "propellerCount": 2,
+        "propDiameterToDraft": 0.6,
+        "bladeCount": 4,
+        "bladeAreaRatio": 0.85,
+        "subDepthM": 300,
+        "subMaterial": "Acrylic",
+        "sphereInnerRadiusM": 0.8,
+        "sphereWallMm": 110,
+        "viewportRadiusM": 0.05,
+        "cylInnerRadiusM": 0.35,
+        "cylWallMm": 12,
+        "cylLengthM": 1.6,
+        "deckThickMm": 12,
+        "bottomThickMm": 14,
+        "sideThickMm": 11,
+        "stiffenerSpacingMm": 600,
+        "batteryKWh": 4200,
+        "fuelCellKW": 800,
+        "hydrogenKg": 1500,
+        "rotorCount": 0,
+        "fuel": "METHANOL",
+        "shipType": "ro_pax",
+        "annualSeaDays": 210,
+        "significantWaveHeightM": 1.8,
+        "peakPeriodS": 6.5,
+        "jonswapGamma": 1,
+        "mooringDepthM": 35,
+        "mooringLineWeightNPerM": 450,
+        "mooringHorizontalForceKN": 60,
+        "mooringMblKN": 1800
+      },
+      "ok": true,
+      "domainVerified": true,
+      "solverLatencyMs": 66.0042,
+      "summary": {
+        "displacementSaltT": 4819.28,
+        "gmFluidM": 1.2374,
+        "gzMaxM": 1.0606,
+        "imoIntactPass": true,
+        "totalResistanceKN": 136.6,
+        "brakePowerKW": 1282.6,
+        "propEta0": 0.7055,
+        "designSpeedKn": 13.47,
+        "cb": 0.58,
+        "cp": 0.6237,
+        "cwp": 0.65,
+        "kgM": 5.044,
+        "subDepthM": 300,
+        "sphereYieldSf": 7.3,
+        "collapseDepthM": 1292,
+        "heavePeriodS": 6.858,
+        "designHogKNm": 189890,
+        "ciiRating": "A",
+        "zeroEmissionRangeNm": 71.35,
+        "glbBytes": 99080,
+        "mode": "full"
+      },
+      "P1_hullForm": {
+        "lengthM": 85,
+        "beamM": 17,
+        "draftM": 5.61,
+        "depthM": 9.257,
+        "blockCoeffCb": 0.58,
+        "blockCoeffTarget": 0.58,
+        "prismaticCoeffCp": 0.6237,
+        "waterplaneCoeffCwp": 0.65,
+        "midshipCoeffCm": 0.93,
+        "entranceHalfAngleDegGeometric": 18.38
+      },
+      "P1_offsetsTableShape": [
+        21,
+        14
+      ],
+      "P1_midshipOffsetsM": [
+        0,
+        6.403,
+        8.062,
+        8.426,
+        8.49,
+        8.499,
+        8.5,
+        8.5,
+        8.5,
+        8.5,
+        8.5,
+        8.5,
+        8.5,
+        8.5
+      ],
+      "P1_glb": {
+        "magicHex": "0x46546c67",
+        "byteLength": 99080,
+        "sha256": "77165e428d7af6c174e486d195f54da1852edf602be849d21690e302f871e389",
+        "vertexCount": 2788,
+        "triangleCount": 5200,
+        "indexComponentType": "UINT16 (5123)",
+        "validation": {
+          "valid": true,
+          "checks": {
+            "magicOk": true,
+            "versionOk": true,
+            "lengthOk": true,
+            "jsonChunkOk": true,
+            "jsonParses": true,
+            "binChunkOk": true,
+            "accessorBytesOk": true,
+            "indicesInRange": true
+          }
+        }
+      },
+      "P2_hydrostatics": {
+        "volumeM3": 4701.741,
+        "displacementSaltT": 4819.285,
+        "displacementFreshT": 4701.741,
+        "lcbFromMidshipM": -0.9941,
+        "kbM": 3.0634,
+        "lcfFromMidshipM": -0.9098,
+        "tpcTPerCm": 9.627,
+        "mct1cmTmPerCm": 38.978,
+        "wettedSurfaceNumericM2": 1650.5
+      },
+      "P3_stability": {
+        "bmTransverseM": 3.2175,
+        "kgUsedM": 5.0435,
+        "gmFluidM": 1.2374,
+        "gmFromGzSlopeM": 1.2744,
+        "gzMaxM": 1.0606,
+        "angleOfGzMaxDeg": 40,
+        "area0to30MRad": 0.21022,
+        "area0to40MRad": 0.38509,
+        "area30to40MRad": 0.17487,
+        "angleOfVanishingStabilityDeg": 87.45,
+        "imoGeneralCriteriaAllPass": true,
+        "gzCurve": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            0.1111
+          ],
+          [
+            10,
+            0.2314
+          ],
+          [
+            15,
+            0.3679
+          ],
+          [
+            20,
+            0.529
+          ],
+          [
+            25,
+            0.7227
+          ],
+          [
+            30,
+            0.8996
+          ],
+          [
+            35,
+            1.0128
+          ],
+          [
+            40,
+            1.0606
+          ],
+          [
+            45,
+            1.0542
+          ],
+          [
+            50,
+            1.0053
+          ],
+          [
+            55,
+            0.9233
+          ],
+          [
+            60,
+            0.8162
+          ],
+          [
+            65,
+            0.6908
+          ],
+          [
+            70,
+            0.5506
+          ],
+          [
+            75,
+            0.3994
+          ],
+          [
+            80,
+            0.2411
+          ],
+          [
+            85,
+            0.0792
+          ],
+          [
+            90,
+            -0.0827
+          ]
+        ],
+        "flooding": {
+          "compartment": "midship, length 10.2 m, permeability 0.95",
+          "floodedVolumeM3": 852.387,
+          "parallelSinkageM": 1.0988,
+          "floodedDraftM": 6.7088,
+          "floodedFreeboardM": 2.5477,
+          "kbFloodedM": 3.638,
+          "bmFloodedM": 2.3924,
+          "gmFloodedM": 0.9868,
+          "survivesPositiveGm": true
+        }
+      },
+      "P4_pressureHull": {
+        "depthM": 300,
+        "pressureMPa": 3.0155,
+        "sphere": {
+          "material": "Acrylic",
+          "materialNote": "cast PMMA, short-term compressive yield",
+          "innerRadiusM": 0.8,
+          "wallMm": 110,
+          "rOverT": 7.773,
+          "membraneStressMPa": 11.72,
+          "lameInnerHoopMPa": 14.11,
+          "vonMisesMPa": 14.11,
+          "yieldSafetyFactor": 7.2996,
+          "bucklingZoellyClassicalMPa": 63.775,
+          "bucklingKnockdown": 0.3,
+          "bucklingDesignMPa": 19.133,
+          "bucklingSafetyFactor": 6.3447,
+          "yieldCollapsePressureMPa": 22.012,
+          "shellMassKg": 1204.1
+        },
+        "cylinder": {
+          "material": "Ti-6Al-4V",
+          "innerRadiusM": 0.35,
+          "wallMm": 12,
+          "lengthM": 1.6,
+          "frameSpacingM": 0.5,
+          "lameHoopInnerMPa": 92.502,
+          "axialMPa": 46.251,
+          "vonMisesMPa": 80.109,
+          "yieldSafetyFactor": 10.985,
+          "windenburgTrillingMPa": 17.316,
+          "bucklingKnockdown": 0.75,
+          "bucklingDesignMPa": 12.987,
+          "bucklingSafetyFactor": 4.3068,
+          "shellMassKg": 274.9
+        },
+        "estimatedCollapseDepthM": 1292,
+        "ballastTrim": {
+          "vehicleMassKg": 2706.8,
+          "hardDisplacedVolumeM3": 4.0471,
+          "syntacticFoamVolumeM3": 0,
+          "syntacticFoamMassKg": 0,
+          "fixedLeadBallastKg": 1441.5,
+          "vbtTrimAuthorityKg": 153.8,
+          "seawaterDensityAtDepth": 1026.321,
+          "netBuoyancyChangeAtDepthKg": -19.06,
+          "vbtCanCompensate": true
+        },
+        "ascent": {
+          "dropWeightKg": 260,
+          "netUpwardForceN": 2216.8,
+          "dragCoefficient": 0.8,
+          "planAreaM2": 4.1716,
+          "terminalVelocityMps": 1.1385,
+          "terminalVelocityMpm": 68.31,
+          "timeToSurfaceMin": 4.39
+        }
+      },
+      "P5_resistance": {
+        "designSpeedKn": 13.469,
+        "design": {
+          "froude": 0.24,
+          "reynolds": 495649000,
+          "cfIttc57": 0.00167316,
+          "formFactor1k1": 1.2328,
+          "correlationCa": 0.00055258,
+          "halfEntranceAngleIeDeg": 16.75,
+          "runLengthLrM": 29.5,
+          "frictionKN": 67.953,
+          "formFrictionKN": 83.774,
+          "waveMakingKN": 29.499,
+          "appendageKN": 0.883,
+          "correlationKN": 22.442,
+          "totalResistanceKN": 136.599,
+          "effectivePowerKW": 946.52,
+          "effectivePowerHP": 1269.3,
+          "waveRegime": "Rw-a (Fn<=0.40)"
+        },
+        "speedSweep": [
+          {
+            "speedKn": 6.73,
+            "totalResistanceKN": 28.83,
+            "effectivePowerKW": 99.9,
+            "brakePowerKW": 133
+          },
+          {
+            "speedKn": 8.08,
+            "totalResistanceKN": 40.86,
+            "effectivePowerKW": 169.9,
+            "brakePowerKW": 225.9
+          },
+          {
+            "speedKn": 9.43,
+            "totalResistanceKN": 55.54,
+            "effectivePowerKW": 269.4,
+            "brakePowerKW": 358.3
+          },
+          {
+            "speedKn": 10.78,
+            "totalResistanceKN": 74.39,
+            "effectivePowerKW": 412.4,
+            "brakePowerKW": 549.6
+          },
+          {
+            "speedKn": 12.12,
+            "totalResistanceKN": 100.23,
+            "effectivePowerKW": 625.1,
+            "brakePowerKW": 838.1
+          },
+          {
+            "speedKn": 13.47,
+            "totalResistanceKN": 136.6,
+            "effectivePowerKW": 946.5,
+            "brakePowerKW": 1282.6
+          },
+          {
+            "speedKn": 14.82,
+            "totalResistanceKN": 190.51,
+            "effectivePowerKW": 1452.1,
+            "brakePowerKW": 2003.6
+          },
+          {
+            "speedKn": 16.16,
+            "totalResistanceKN": 274.13,
+            "effectivePowerKW": 2279.4,
+            "brakePowerKW": 3237.3
+          }
+        ]
+      },
+      "P6_propeller": {
+        "diameterM": 3.366,
+        "bladeCount": 4,
+        "bladeAreaRatio": 0.85,
+        "wakeFraction": 0.144,
+        "thrustDeduction": 0.0864,
+        "optimum": {
+          "pitchDiameterRatio": 1.4,
+          "J": 1.0557,
+          "KT": 0.20394,
+          "KQ": 0.048566,
+          "eta0": 0.7055,
+          "rpm": 100.15,
+          "torqueKNm": 59.926
+        },
+        "design": {
+          "deliveredPowerPerPropKW": 628.48,
+          "brakePowerKW": 1282.61,
+          "quasiPropulsiveEtaD": 0.753,
+          "mcrWithMarginsKW": 1638.9
+        },
+        "cavitation": {
+          "shaftImmersionM": 3.759,
+          "sigma07R": 1.4273,
+          "thrustLoadingTauC": 0.1376,
+          "burrill5pctBackCavLimit": 0.3388,
+          "burrillMargin": 2.463,
+          "burrillPass": true,
+          "kellerMinAeA0": 0.2201,
+          "kellerPass": true
+        }
+      },
+      "P7_seakeeping": {
+        "spectrum": "Pierson-Moskowitz (JONSWAP gamma = 1)",
+        "hsInputM": 1.8,
+        "hsFromSpectrumM": 1.7901,
+        "heaveNaturalPeriodS": 6.8577,
+        "pitchNaturalPeriodS": 7.8553,
+        "rollNaturalPeriodS": 12.4139,
+        "heaveSignificantAmplitudeM": 0.1606,
+        "rmsVerticalAccelG": 0.00665,
+        "rmsRollDeg": 0.4468,
+        "comfort": {
+          "nordforskFerryPassengers": {
+            "limitG": 0.05,
+            "pass": true
+          },
+          "nordforskCruiseLiner": {
+            "limitG": 0.02,
+            "pass": true
+          },
+          "rollFerryLimitDeg": 4,
+          "rollPass": true
+        },
+        "mooring": {
+          "model": "inextensible catenary, line resting on seabed beyond touchdown",
+          "horizontalTensionKN": 60,
+          "suspendedLengthM": 102.754,
+          "horizontalSpanM": 94.612,
+          "topTensionKN": 75.75,
+          "fairleadAngleFromHorizontalDeg": 37.62,
+          "safetyFactorVsMbl": 23.762,
+          "passSf18": true
+        }
+      },
+      "P8_hullGirder": {
+        "stillWaterHogKNm": 98769.9,
+        "waveHogKNm": 91119.7,
+        "waveSagKNm": 116421.6,
+        "designHogKNm": 189889.7,
+        "designSagKNm": 116539.7,
+        "sectionModulusDeckM3": 2.70802,
+        "requiredSectionModulusM3": 0.84637,
+        "iacsMinimumSectionModulusM3": 0.83843,
+        "sectionModulusPass": true,
+        "stresses": {
+          "deckSaggingCompressionMPa": 43.04,
+          "keelHoggingCompressionMPa": 62.66,
+          "deckHoggingTensionMPa": 70.12,
+          "keelSaggingTensionMPa": 38.45,
+          "shearAtNeutralAxisMPa": 38.37,
+          "permissibleShearMPa": 141.03
+        },
+        "plateBuckling": {
+          "deckEulerMPa": 296.64,
+          "deckCriticalMPa": 231.38,
+          "deckUtilization": 0.186,
+          "bottomEulerMPa": 403.76,
+          "bottomCriticalMPa": 253.56,
+          "bottomUtilization": 0.2471,
+          "pass": true
+        }
+      },
+      "P9_decarbonization": {
+        "battery": {
+          "nameplateKWh": 4200,
+          "usableKWh": 3192,
+          "fuelCellKW": 800,
+          "hydrogenKg": 1500,
+          "hydrogenElectricKWh": 24997.5,
+          "zeroEmissionEnduranceH": 5.297,
+          "rangeNm": 71.346,
+          "speedKn": 13.469
+        },
+        "rotor": {
+          "count": 0,
+          "apparentWindMps": 10.3612,
+          "apparentWindAngleDeg": 58.807,
+          "spinRatio": 3,
+          "liftCoeff": 6.9,
+          "dragCoeff": 1.5,
+          "thrustKN": 0,
+          "spinPowerKW": 0,
+          "netSavingKW": 0,
+          "savingPctOfPropulsion": 0
+        },
+        "cii": {
+          "shipType": "ro_pax",
+          "capacityBasis": "GT",
+          "capacity": 3002.4,
+          "fuel": "METHANOL",
+          "annualFuelT": 2549.53,
+          "annualCo2T": 3505.61,
+          "annualDistanceNm": 67884.9,
+          "attainedGPerCapNm": 17.1995,
+          "referenceGPerCapNm": 50.8578,
+          "reductionFactorZPct": 11,
+          "requiredGPerCapNm": 45.2635,
+          "attainedToRequired": 0.38,
+          "rating": "A",
+          "ratingBoundaries": [
+            0.72,
+            0.9,
+            1.12,
+            1.41
+          ]
+        }
+      },
+      "P10_weightsCg": {
+        "bomSource": "parametric estimate",
+        "items": [
+          {
+            "name": "hull steel structure (Watson-Gilfillan)",
+            "massT": 1072.12,
+            "lcgM": -1.8441,
+            "vcgM": 4.4448,
+            "momentLongTm": -1977.14,
+            "momentVertTm": 4765.36
+          },
+          {
+            "name": "outfit & accommodation",
+            "massT": 404.6,
+            "lcgM": -4.25,
+            "vcgM": 10.2565,
+            "momentLongTm": -1719.55,
+            "momentVertTm": 4149.78
+          },
+          {
+            "name": "machinery & shafting",
+            "massT": 231.569,
+            "lcgM": -25.5,
+            "vcgM": 4.286,
+            "momentLongTm": -5905.02,
+            "momentVertTm": 992.52
+          },
+          {
+            "name": "deadweight: fuel, stores, cargo, crew (lumped)",
+            "massT": 3110.995,
+            "lcgM": 1.5463,
+            "vcgM": 4.6283,
+            "momentLongTm": 4810.68,
+            "momentVertTm": 14398.46
+          }
+        ],
+        "lightshipT": 1708.289,
+        "deadweightT": 3110.995,
+        "kgM": 5.0435,
+        "lcgFromMidshipM": -0.9941,
+        "trimByStemCm": 0
+      }
+    }
+  ],
+  "malformedSamples": [
+    {
+      "input": {
+        "lengthM": "not-a-number"
+      },
+      "ok": false,
+      "errorCode": "INPUT_VALIDATION_FAILED",
+      "validationErrors": [
+        {
+          "field": "lengthM",
+          "reason": "must be a finite number",
+          "received": "not-a-number"
+        },
+        {
+          "field": "beamM",
+          "reason": "missing required input",
+          "expected": "number in [2, 70] m waterline beam"
+        }
+      ]
+    },
+    {
+      "input": {},
+      "ok": false,
+      "errorCode": "INPUT_VALIDATION_FAILED",
+      "validationErrors": [
+        {
+          "field": "lengthM",
+          "reason": "missing required input",
+          "expected": "number in [8, 400] m waterline length"
+        },
+        {
+          "field": "beamM",
+          "reason": "missing required input",
+          "expected": "number in [2, 70] m waterline beam"
+        }
+      ]
+    },
+    {
+      "input": null,
+      "ok": false,
+      "errorCode": "INPUT_VALIDATION_FAILED",
+      "validationErrors": [
+        {
+          "field": "*",
+          "reason": "input payload must be a JSON object"
+        }
+      ]
+    },
+    {
+      "input": {
+        "lengthM": 60,
+        "beamM": 11,
+        "subMaterial": "unobtainium"
+      },
+      "ok": false,
+      "errorCode": "INPUT_VALIDATION_FAILED",
+      "validationErrors": [
+        {
+          "field": "subMaterial",
+          "reason": "must be one of Ti-6Al-4V|HY-100|Acrylic",
+          "received": "unobtainium"
+        }
+      ]
+    },
+    {
+      "input": {
+        "lengthM": 60,
+        "beamM": 11,
+        "blockCoeff": 0.8,
+        "midshipCoeff": 0.82
+      },
+      "ok": false,
+      "errorCode": "INPUT_VALIDATION_FAILED",
+      "validationErrors": [
+        {
+          "field": "*",
+          "reason": "blockCoeff must be at least 0.04 below midshipCoeff (Cp = Cb/Cm < 1)"
+        }
+      ]
+    }
+  ],
+  "glb": {
+    "file": "/root/provadia-forge/proofs/v80/SW336_hull_L60_B11.glb",
+    "bytes": 99076,
+    "sha256": "ff2b426e0e2d198cc15fac66482c47c26ab5127179370a00d21b203baf0d4b87",
+    "magicHex": "0x46546c67",
+    "version": 2,
+    "headerLengthMatches": true,
+    "jsonChunkType": "0x4e4f534a",
+    "binChunkType": "0x4e4942",
+    "gltfVersion": "2.0",
+    "positionAccessor": {
+      "componentType": 5126,
+      "count": 2788,
+      "min": [
+        -30,
+        0,
+        -5.5
+      ],
+      "max": [
+        30,
+        5.775000095367432,
+        5.5
+      ],
+      "finiteFloat32Values": 8364,
+      "expected": 8364
+    },
+    "normalAccessor": {
+      "componentType": 5126,
+      "count": 2788,
+      "unitLengthNormals": 2788
+    },
+    "indexAccessor": {
+      "componentType": 5123,
+      "count": 15600,
+      "triangles": 5200
+    },
+    "boundingBoxLengthM": 60,
+    "boundingBoxBeamM": 11,
+    "valid": true
+  },
+  "hotbus": {
+    "health": {
+      "totalActivePurchasableSkus": 496,
+      "totalCallsExecuted": 3979,
+      "rssMiB": 460.3,
+      "bootElapsedMs": 6514.67
+    },
+    "listing": [
+      {
+        "skuId": "SW-336",
+        "lane": "LANE_19_MARITIME_HYDROSTATICS",
+        "priceFormattedUsd": "$0.00",
+        "citizenAccessPriceUsd": 0,
+        "paywallRequired": false,
+        "workstationUrl": "/softwares/app/SW-336.html",
+        "suiteUrl": "/softwares/suite_336_oceanic_naval_trillion.html"
+      }
+    ],
+    "executeValid": {
+      "status": 200,
+      "ms": 48.9,
+      "receiptSha256": "f08c2446887427e9a596981314dd8c60a6c357a715b1ad8bcb9653880d9f2c6b",
+      "summary": {
+        "displacementSaltT": 1071.58,
+        "gmFluidM": 1.0015,
+        "gzMaxM": 0.6772,
+        "imoIntactPass": true,
+        "totalResistanceKN": 76.97,
+        "brakePowerKW": 768.3,
+        "propEta0": 0.7075,
+        "designSpeedKn": 14.15,
+        "cb": 0.48,
+        "cp": 0.5854,
+        "cwp": 0.6282,
+        "kgM": 3.533,
+        "subDepthM": 11000,
+        "sphereYieldSf": 1.471,
+        "collapseDepthM": 15444,
+        "heavePeriodS": 5.248,
+        "designHogKNm": 34577,
+        "ciiRating": "A",
+        "zeroEmissionRangeNm": 43.86,
+        "glbBytes": 99076,
+        "mode": "full"
+      }
+    },
+    "executeMalformed": {
+      "status": 400,
+      "errorCode": "INPUT_VALIDATION_FAILED",
+      "validationErrors": [
+        {
+          "field": "lengthM",
+          "reason": "must be a finite number",
+          "received": "not-a-number"
+        },
+        {
+          "field": "beamM",
+          "reason": "missing required input",
+          "expected": "number in [2, 70] m waterline beam"
+        }
+      ]
+    },
+    "executeEmpty": {
+      "status": 400,
+      "errorCode": "INPUT_VALIDATION_FAILED"
+    },
+    "publicApi": {
+      "url": "https://api.provadiacoin.com/api/all-softwares/execute",
+      "validStatus": 200,
+      "validBytes": 159715,
+      "validMs": 82.2,
+      "glbBase64Chars": 132108,
+      "malformedStatus": 400,
+      "malformedError": "INPUT_VALIDATION_FAILED"
+    },
+    "grandLibraryCatalog": {
+      "url": "https://api.provadiacoin.com/api/v72/softwares/catalog",
+      "totalSoftwares": 496,
+      "sw336": {
+        "id": "SW-336",
+        "name": "#336 (SUITE-OCEANIC-TRILLION-100) — Civilian Naval Architecture, Scientific Submersible, Yacht, Boat & Ship Engineering 100-in-1 OS",
+        "priceCents": "0",
+        "discountPct": 0,
+        "regime": "A",
+        "modules": "100 Modules · Gear #348",
+        "workstationUrl": "/softwares/app/SW-336.html"
+      }
+    }
+  },
+  "navalArch": {
+    "skillsExecute": {
+      "url": "https://api.provadiacoin.com/api/v72/skills/execute",
+      "status": 200,
+      "executor": "runNavalArchSw336Dispatch",
+      "dispatchStatus": "SW336_HOTBUS_DISPATCHED",
+      "receiptSha256": "43ae5436fb5132c5a05efb19b3bd46539a76e3feca474f9ee1a106b1a98b8b9b",
+      "resultSummary": {
+        "displacementSaltT": 1945.66,
+        "gmFluidM": 1.5707,
+        "gzMaxM": 1.0018,
+        "imoIntactPass": true,
+        "totalResistanceKN": 151.63,
+        "brakePowerKW": 1688.2,
+        "propEta0": 0.6908,
+        "designSpeedKn": 15.5,
+        "cb": 0.52,
+        "cp": 0.6341,
+        "cwp": 0.673,
+        "kgM": 3.967,
+        "subDepthM": 6000,
+        "sphereYieldSf": 2.697,
+        "collapseDepthM": 15444,
+        "heavePeriodS": 5.717,
+        "designHogKNm": 71095,
+        "ciiRating": "B",
+        "zeroEmissionRangeNm": 18.74,
+        "glbBytes": 99076,
+        "mode": "full"
+      },
+      "inputsParsedFromPrompt": {
+        "lengthM": 72,
+        "beamM": 13,
+        "blockCoeff": 0.52,
+        "subDepthM": 6000
+      }
+    },
+    "modelsChat": {
+      "url": "http://127.0.0.1:4572/api/models/chat (target m1, stream)",
+      "transcriptFile": "/root/provadia-forge/proofs/v80/sw336_navalarch_models_chat_stream.txt",
+      "frame1ElapsedMs": 137.96,
+      "skillTrigger": "@NavalArch",
+      "skillDispatchStatus": "SW336_HOTBUS_DISPATCHED",
+      "skillResultSummary": {
+        "displacementSaltT": 1945.66,
+        "gmFluidM": 1.5707,
+        "gzMaxM": 1.0018,
+        "imoIntactPass": true,
+        "totalResistanceKN": 151.63,
+        "brakePowerKW": 1688.2,
+        "propEta0": 0.6908,
+        "designSpeedKn": 15.5,
+        "cb": 0.52,
+        "cp": 0.6341,
+        "cwp": 0.673,
+        "kgM": 3.967,
+        "subDepthM": 6000,
+        "sphereYieldSf": 2.697,
+        "collapseDepthM": 15444,
+        "heavePeriodS": 5.717,
+        "designHogKNm": 71095,
+        "ciiRating": "B",
+        "zeroEmissionRangeNm": 18.74,
+        "glbBytes": 99076,
+        "mode": "full"
+      },
+      "modelTextStreamChars": 461,
+      "modelTextHead": "The naval architecture analysis for your vessel has been completed. Here are the key results:\\n\\n- **Displacement**: 1,945.66 metric tons\\n- **Metacentric Height (GM)**: 1.57 meters — this indicates a stable and safe roll behavior.\\n- **Propeller Efficiency (PropEta0)**: 69.08% — a strong performance for propulsion efficiency.\\n\\nThe vessel also has an impressive design depth of 6,000 meters, with a calculated collapse depth of 15,444 meters, showing robust",
+      "curlExit": "0"
+    }
+  },
+  "verifiers": {
+    "perturbation": {
+      "proofFile": "/root/provadia-forge/proofs/v80/ALL_495_SOLVERS_3VECTOR_PERTURBATION_PROOF_2026-12-24.json",
+      "allGatesPass": true,
+      "gates": {
+        "liveSkuCount495": true,
+        "solverModules495": true,
+        "distinctDomainSkeletons": true,
+        "distinctWholeFileSkeletons": true,
+        "allThreeVectorsAccepted": true,
+        "allThreeOutputsDistinct": true,
+        "zeroConstantOutputFields": true,
+        "malformedRejectedCleanly": true,
+        "zeroHttp500": true,
+        "hotbusDidNotCrash": true,
+        "zeroAssertZeroFakeReceiptHits": true
+      },
+      "counts": {
+        "liveSkus": 496,
+        "expectedSkusFromSolverModulesOnDisk": 496,
+        "solverModulesOnDisk": 496,
+        "uniqueDomainSkeletons": 496,
+        "duplicateDomainSkeletonGroups": 0,
+        "uniqueWholeFileSkeletons": 496,
+        "duplicateWholeFileSkeletonGroups": 0,
+        "skusWith3ValidAccepted": 496,
+        "skusWith3DistinctOutputs": 496,
+        "skusWithZeroConstantFields": 496,
+        "constantFieldsTotal": 0,
+        "skusWithConstantNestedLeaves_informational": 1,
+        "malformedRejectedHttp400": 496,
+        "emptyPayloadRejectedHttp400": 496,
+        "nullPayloadRejectedHttp400": 496,
+        "http5xxResponses": 0,
+        "skusUsingAuthorOverrideVectors": 47,
+        "httpRequestsIssued": 2976
+      },
+      "sw336": {
+        "skuId": "SW-336",
+        "lane": "LANE_19_MARITIME_HYDROSTATICS",
+        "domainAlgorithm": "NAVAL_SUBMERSIBLE_10PILLAR_OCEANIC_336",
+        "solverFile": "SW-336.mjs",
+        "solverSha256": "5fd4da7b386aedb9327ac2a7e75b8c54b1283d4ee3c2b5aa5646aacd01bde4ed",
+        "domainSkeletonSha256": "e87ca146ad68da43c07e8c17ca9a469094caa66ecf783c54aecfab5bf231b554",
+        "vectorSource": "override(author: 60 m twin-screw expedition superyacht + Ti 11,000 m sphere / 120 m short-sea general cargo + HY-100 900 m hull / 85 m zero-emission research ro-pax + acrylic 300 m sphere)",
+        "vectors": [
+          {
+            "lengthM": 60,
+            "beamM": 11,
+            "draftToBeam": 0.3,
+            "depthToDraft": 1.75,
+            "blockCoeff": 0.48,
+            "midshipCoeff": 0.82,
+            "designFroude": 0.3,
+            "propellerCount": 2,
+            "subDepthM": 11000,
+            "subMaterial": "Ti-6Al-4V",
+            "sphereWallMm": 120,
+            "shipType": "cruise_passenger",
+            "significantWaveHeightM": 2.5,
+            "peakPeriodS": 8
+          },
+          {
+            "lengthM": 120,
+            "beamM": 20,
+            "draftToBeam": 0.36,
+            "depthToDraft": 1.5,
+            "blockCoeff": 0.7,
+            "midshipCoeff": 0.975,
+            "aftFullness": 0.9,
+            "designFroude": 0.2,
+            "propellerCount": 1,
+            "propDiameterToDraft": 0.7,
+            "bladeCount": 4,
+            "bladeAreaRatio": 0.55,
+            "subDepthM": 900,
+            "subMaterial": "HY-100",
+            "sphereInnerRadiusM": 1,
+            "sphereWallMm": 40,
+            "cylWallMm": 30,
+            "deckThickMm": 16,
+            "bottomThickMm": 17,
+            "sideThickMm": 14,
+            "stiffenerSpacingMm": 750,
+            "batteryKWh": 6000,
+            "fuelCellKW": 0,
+            "hydrogenKg": 0,
+            "rotorCount": 2,
+            "rotorDiameterM": 5,
+            "rotorHeightM": 30,
+            "fuel": "HFO",
+            "shipType": "general_cargo",
+            "annualSeaDays": 250,
+            "significantWaveHeightM": 3.5,
+            "peakPeriodS": 10,
+            "jonswapGamma": 2,
+            "mooringDepthM": 120,
+            "mooringLineWeightNPerM": 1500,
+            "mooringHorizontalForceKN": 400,
+            "mooringMblKN": 6000
+          },
+          {
+            "lengthM": 85,
+            "beamM": 17,
+            "draftToBeam": 0.33,
+            "depthToDraft": 1.65,
+            "blockCoeff": 0.58,
+            "midshipCoeff": 0.93,
+            "aftFullness": 1.25,
+            "designFroude": 0.24,
+            "propellerCount": 2,
+            "propDiameterToDraft": 0.6,
+            "bladeCount": 4,
+            "bladeAreaRatio": 0.85,
+            "subDepthM": 300,
+            "subMaterial": "Acrylic",
+            "sphereInnerRadiusM": 0.8,
+            "sphereWallMm": 110,
+            "viewportRadiusM": 0.05,
+            "cylInnerRadiusM": 0.35,
+            "cylWallMm": 12,
+            "cylLengthM": 1.6,
+            "deckThickMm": 12,
+            "bottomThickMm": 14,
+            "sideThickMm": 11,
+            "stiffenerSpacingMm": 600,
+            "batteryKWh": 4200,
+            "fuelCellKW": 800,
+            "hydrogenKg": 1500,
+            "rotorCount": 0,
+            "fuel": "METHANOL",
+            "shipType": "ro_pax",
+            "annualSeaDays": 210,
+            "significantWaveHeightM": 1.8,
+            "peakPeriodS": 6.5,
+            "jonswapGamma": 1,
+            "mooringDepthM": 35,
+            "mooringLineWeightNPerM": 450,
+            "mooringHorizontalForceKN": 60,
+            "mooringMblKN": 1800
+          }
+        ],
+        "validHttpStatuses": [
+          200,
+          200,
+          200
+        ],
+        "distinctOutputs": 3,
+        "domainOutputFieldCount": 11,
+        "constantFields": [],
+        "constantNestedLeaves": 276,
+        "domainVerifiedPerVector": [
+          true,
+          true,
+          true
+        ],
+        "sampleOutputV1": {
+          "summary": {
+            "displacementSaltT": 1071.58,
+            "gmFluidM": 1.0015,
+            "gzMaxM": 0.6772,
+            "imoIntactPass": true,
+            "totalResistanceKN": 76.97,
+            "brakePowerKW": 768.3,
+            "propEta0": 0.7075,
+            "designSpeedKn": 14.15,
+            "cb": 0.48,
+            "cp": 0.5854,
+            "cwp": 0.6282,
+            "kgM": 3.533,
+            "subDepthM": 11000,
+            "sphereYieldSf": 1.471,
+            "collapseDepthM": 15444,
+            "heavePeriodS": 5.248,
+            "designHogKNm": 34577,
+            "ciiRating": "A",
+            "zeroEmissionRangeNm": 43.86,
+            "glbBytes": 99076,
+            "mode": "full"
+          },
+          "pillar1_hullForm": {
+            "lengthM": 60,
+            "beamM": 11,
+            "draftM": 3.3,
+            "depthM": 5.775,
+            "freeboardM": 2.475,
+            "lengthBeamRatio": 5.455,
+            "beamDraftRatio": 3.333,
+            "blockCoeffCb": 0.48,
+            "blockCoeffTarget": 0.48,
+            "prismaticCoeffCp": 0.5854,
+            "waterplaneCoeffCwp": 0.6282,
+            "midshipCoeffCm": 0.82,
+            "waterlineExponentFwd": 1.6118,
+            "waterlineExponentAft": 1.773,
+            "midshipSectionExponent": 4.5556,
+            "entranceHalfAngleDegGeometric": 16.44,
+            "stationsXiApToFp": [
+              -1,
+              -0.9,
+              -0.8,
+              -0.7,
+              -0.6,
+              -0.5,
+              -0.4,
+              -0.3,
+              -0.2,
+              -0.1,
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1
+            ],
+            "stationsXFromMidshipM": [
+              -30,
+              -27,
+              -24,
+              -21,
+              -18,
+              -15,
+              -12,
+              -9,
+              -6,
+              -3,
+              0,
+              3,
+              6,
+              9,
+              12,
+              15,
+              18,
+              21,
+              24,
+              27,
+              30
+            ],
+            "waterlinesZAboveKeelM": [
+              0,
+              0.33,
+              0.66,
+              0.99,
+              1.32,
+              1.65,
+              1.98,
+              2.31,
+              2.64,
+              2.97,
+              3.3,
+              4.125,
+              4.95,
+              5.775
+            ],
+            "halfBreadthOffsetsM": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0.116,
+                0.228,
+                0.337,
+                0.442,
+                0.543,
+                0.639,
+                0.729,
+                0.812,
+                0.884,
+                0.937,
+                1.262,
+                1.587,
+                1.912
+              ],
+              [
+                0,
+                0.289,
+                0.557,
+                0.804,
+                1.029,
+                1.23,
+                1.406,
+                1.555,
+                1.674,
+                1.758,
+                1.797,
+                2.182,
+                2.567,
+                2.953
+              ],
+              [
+                0,
+                0.521,
+                0.979,
+                1.376,
+                1.714,
+                1.993,
+                2.215,
+                2.382,
+                2.495,
+                2.559,
+                2.578,
+                2.922,
+                3.266,
+                3.61
+              ],
+              [
+                0,
+                0.794,
+                1.457,
+                1.996,
+                2.424,
+                2.749,
+                2.984,
+                3.139,
+                3.229,
+                3.269,
+                3.277,
+                3.55,
+                3.823,
+                4.096
+              ],
+              [
+                0,
+                1.089,
+                1.949,
+                2.61,
+                3.098,
+                3.442,
+                3.667,
+                3.799,
+                3.865,
+                3.888,
+                3.891,
+                4.091,
+                4.291,
+                4.492
+              ],
+              [
+                0,
+                1.381,
+                2.42,
+                3.175,
+                3.699,
+                4.042,
+                4.247,
+                4.356,
+                4.402,
+                4.415,
+                4.417,
+                4.552,
+                4.687,
+                4.823
+              ],
+              [
+                0,
+                1.649,
+                2.838,
+                3.661,
+                4.203,
+                4.534,
+                4.719,
+                4.807,
+                4.841,
+                4.849,
+                4.849,
+                4.931,
+                5.012,
+                5.093
+              ],
+              [
+                0,
+                1.872,
+                3.176,
+                4.046,
+                4.593,
+                4.911,
+                5.078,
+                5.152,
+                5.177,
+                5.183,
+                5.183,
+                5.223,
+                5.262,
+                5.302
+              ],
+              [
+                0,
+                2.03,
+                3.411,
+                4.308,
+                4.855,
+                5.163,
+                5.317,
+                5.382,
+                5.403,
+                5.407,
+                5.407,
+                5.419,
+                5.43,
+                5.442
+              ],
+              [
+                0,
+                2.097,
+                3.51,
+                4.417,
+                4.963,
+                5.266,
+                5.415,
+                5.477,
+                5.496,
+                5.5,
+                5.5,
+                5.5,
+                5.5,
+                5.5
+              ],
+              [
+                0,
+                2,
+                3.367,
+                4.259,
+                4.806,
+                5.116,
+                5.273,
+                5.34,
+                5.361,
+                5.365,
+                5.366,
+                5.382,
+                5.399,
+                5.416
+              ],
+              [
+                0,
+                1.808,
+                3.08,
+                3.937,
+                4.483,
+                4.805,
+                4.977,
+                5.055,
+                5.083,
+                5.089,
+                5.089,
+                5.14,
+                5.192,
+                5.243
+              ],
+              [
+                0,
+                1.56,
+                2.701,
+                3.503,
+                4.04,
+                4.376,
+                4.568,
+                4.663,
+                4.7,
+                4.709,
+                4.71,
+                4.809,
+                4.908,
+                5.006
+              ],
+              [
+                0,
+                1.281,
+                2.261,
+                2.986,
+                3.501,
+                3.845,
+                4.058,
+                4.174,
+                4.227,
+                4.242,
+                4.244,
+                4.401,
+                4.558,
+                4.715
+              ],
+              [
+                0,
+                0.992,
+                1.79,
+                2.414,
+                2.886,
+                3.226,
+                3.455,
+                3.596,
+                3.669,
+                3.696,
+                3.7,
+                3.925,
+                4.149,
+                4.373
+              ],
+              [
+                0,
+                0.713,
+                1.317,
+                1.818,
+                2.223,
+                2.538,
+                2.772,
+                2.933,
+                3.03,
+                3.076,
+                3.086,
+                3.382,
+                3.679,
+                3.976
+              ],
+              [
+                0,
+                0.463,
+                0.875,
+                1.238,
+                1.551,
+                1.815,
+                2.03,
+                2.196,
+                2.313,
+                2.382,
+                2.405,
+                2.769,
+                3.134,
+                3.499
+              ],
+              [
+                0,
+                0.256,
+                0.496,
+                0.719,
+                0.924,
+                1.11,
+                1.275,
+                1.417,
+                1.533,
+                1.619,
+                1.661,
+                2.061,
+                2.46,
+                2.859
+              ],
+              [
+                0,
+                0.104,
+                0.205,
+                0.303,
+                0.398,
+                0.49,
+                0.578,
+                0.661,
+                0.738,
+                0.807,
+                0.859,
+                1.189,
+                1.52,
+                1.85
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "buttocks": [
+              {
+                "offsetM": 1.375,
+                "heightsAboveKeelM": [
+                  null,
+                  4.412,
+                  1.918,
+                  0.989,
+                  0.616,
+                  0.431,
+                  0.328,
+                  0.268,
+                  0.231,
+                  0.21,
+                  0.202,
+                  0.214,
+                  0.24,
+                  0.285,
+                  0.358,
+                  0.479,
+                  0.695,
+                  1.128,
+                  2.207,
+                  4.588,
+                  null
+                ]
+              },
+              {
+                "offsetM": 2.75,
+                "heightsAboveKeelM": [
+                  null,
+                  null,
+                  5.341,
+                  3.713,
+                  1.651,
+                  1.074,
+                  0.791,
+                  0.631,
+                  0.538,
+                  0.485,
+                  0.466,
+                  0.495,
+                  0.562,
+                  0.677,
+                  0.87,
+                  1.214,
+                  1.944,
+                  4.081,
+                  5.549,
+                  null,
+                  null
+                ]
+              }
+            ],
+            "glb": {
+              "format": "binary glTF 2.0 (.glb)",
+              "magicHex": "0x46546c67",
+              "byteLength": 99076,
+              "sha256": "ff2b426e0e2d198cc15fac66482c47c26ab5127179370a00d21b203baf0d4b87",
+              "vertexCount": 2788,
+              "triangleCount": 5200,
+              "positionComponentType": "FLOAT32 (5126)",
+              "normalComponentType": "FLOAT32 (5126)",
+              "indexComponentType": "UINT16 (5123)",
+              "axes": "+X forward (FP), +Y up from keel, +Z starboard; metres",
+              "validation": {
+                "valid": true,
+                "checks": {
+                  "magicOk": true,
+                  "versionOk": true,
+                  "lengthOk": true,
+                  "jsonChunkOk": true,
+                  "jsonParses": true,
+                  "binChunkOk": true,
+                  "accessorBytesOk": true,
+                  "indicesInRange": true
+                }
+              }
+            },
+            "method": "Analytic parametric hull family; Cb hit by bisection on the waterline exponent with Simpson-integrated volume (41 stations x 41 waterlines).",
+            "assumptions": [
+              "Monohull, symmetric about centreplane, no bulb, no transom immersion, flat sheerless deck at depth D.",
+              "Topsides flare towards the ends above the design waterline; midship topsides wall-sided.",
+              "Not a NURBS fairing kernel: the surface is an analytic B-rep sampled on a structured grid, exported as triangles."
+            ]
+          },
+          "pillar2_hydrostatics": {
+            "volumeM3": 1045.44,
+            "displacementSaltT": 1071.576,
+            "displacementFreshT": 1045.44,
+            "lcbFromMidshipM": -0.3151,
+            "lcbPercentL": -0.525,
+            "kbM": 1.956,
+            "waterplaneAreaM2": 414.642,
+            "lcfFromMidshipM": -0.2824,
+            "iTransverseM4": 2695.51,
+            "iLongitudinalM4": 71341,
+            "bmLongitudinalM": 68.24,
+            "tpcTPerCm": 4.2501,
+            "mct1cmTmPerCm": 11.906,
+            "midshipAreaM2": 29.766,
+            "wettedSurfaceNumericM2": 648.32,
+            "wettedSurfaceHoltropM2": 622.86,
+            "sectionalAreaCurveM2": [
+              0,
+              3.436,
+              7.409,
+              11.596,
+              15.676,
+              19.439,
+              22.754,
+              25.532,
+              27.695,
+              29.159,
+              29.766,
+              28.886,
+              27.084,
+              24.634,
+              21.659,
+              18.259,
+              14.537,
+              10.63,
+              6.732,
+              3.115,
+              0
+            ],
+            "hydrostaticTable": [
+              {
+                "draftM": 1.65,
+                "volumeM3": 383.7,
+                "displacementSaltT": 393.29,
+                "lcbM": -0.344,
+                "kbM": 1.035,
+                "tpcTPerCm": 3.768,
+                "kmtM": 6.64
+              },
+              {
+                "draftM": 2.475,
+                "volumeM3": 705.88,
+                "displacementSaltT": 723.53,
+                "lcbM": -0.328,
+                "kbM": 1.507,
+                "tpcTPerCm": 4.159,
+                "kmtM": 5.239
+              },
+              {
+                "draftM": 3.3,
+                "volumeM3": 1045.44,
+                "displacementSaltT": 1071.58,
+                "lcbM": -0.315,
+                "kbM": 1.956,
+                "tpcTPerCm": 4.25,
+                "kmtM": 4.534
+              },
+              {
+                "draftM": 3.795,
+                "volumeM3": 1254.08,
+                "displacementSaltT": 1285.44,
+                "lcbM": -0.307,
+                "kbM": 2.221,
+                "tpcTPerCm": 4.391,
+                "kmtM": 4.466
+              }
+            ],
+            "method": "Composite Simpson's rule: 40 vertical intervals per station, 40 longitudinal intervals; seawater 1025 kg/m3, fresh water 1000 kg/m3."
+          },
+          "pillar3_stability": {
+            "kmtM": 4.5343,
+            "bmTransverseM": 2.5783,
+            "kgUsedM": 3.5328,
+            "kgSource": "weight-CG BOM (pillar 10)",
+            "freeSurfaceCorrectionM": 0,
+            "gmSolidM": 1.0015,
+            "gmFluidM": 1.0015,
+            "gmFromGzSlopeM": 1.0306,
+            "gzCurve": [
+              {
+                "heelDeg": 0,
+                "gzM": 0,
+                "wallSidedGzM": 0
+              },
+              {
+                "heelDeg": 5,
+                "gzM": 0.0898,
+                "wallSidedGzM": 0.0881
+              },
+              {
+                "heelDeg": 10,
+                "gzM": 0.1869,
+                "wallSidedGzM": 0.1809
+              },
+              {
+                "heelDeg": 15,
+                "gzM": 0.2934,
+                "wallSidedGzM": 0.2832
+              },
+              {
+                "heelDeg": 20,
+                "gzM": 0.4075,
+                "wallSidedGzM": 0.401
+              },
+              {
+                "heelDeg": 25,
+                "gzM": 0.5247,
+                "wallSidedGzM": 0.5417
+              },
+              {
+                "heelDeg": 30,
+                "gzM": 0.6224,
+                "wallSidedGzM": 0.7156
+              },
+              {
+                "heelDeg": 35,
+                "gzM": 0.6714,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 40,
+                "gzM": 0.6772,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 45,
+                "gzM": 0.649,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 50,
+                "gzM": 0.5953,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 55,
+                "gzM": 0.5216,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 60,
+                "gzM": 0.4331,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 65,
+                "gzM": 0.3332,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 70,
+                "gzM": 0.2259,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 75,
+                "gzM": 0.1152,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 80,
+                "gzM": 0.0024,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 85,
+                "gzM": -0.1094,
+                "wallSidedGzM": null
+              },
+              {
+                "heelDeg": 90,
+                "gzM": -0.2173,
+                "wallSidedGzM": null
+              }
+            ],
+            "gzMaxM": 0.6772,
+            "angleOfGzMaxDeg": 40,
+            "area0to30MRad": 0.15832,
+            "area0to40MRad": 0.27424,
+            "area30to40MRad": 0.11592,
+            "angleOfVanishingStabilityDeg": 80.11,
+            "deckEdgeImmersionAngleDeg": 24.23,
+            "imo2008IsCodeCriteria": [
+              {
+                "criterion": "Area under GZ 0-30 deg >= 0.055 m·rad",
+                "value": 0.1583,
+                "pass": true
+              },
+              {
+                "criterion": "Area under GZ 0-40 deg >= 0.090 m·rad",
+                "value": 0.2742,
+                "pass": true
+              },
+              {
+                "criterion": "Area under GZ 30-40 deg >= 0.030 m·rad",
+                "value": 0.1159,
+                "pass": true
+              },
+              {
+                "criterion": "GZ >= 0.20 m at an angle >= 30 deg",
+                "value": 0.6772,
+                "pass": true
+              },
+              {
+                "criterion": "Angle of maximum GZ >= 25 deg",
+                "value": 40,
+                "pass": true
+              },
+              {
+                "criterion": "Initial GM0 (fluid) >= 0.15 m",
+                "value": 1.0015,
+                "pass": true
+              }
+            ],
+            "imoGeneralCriteriaAllPass": true,
+            "flooding": {
+              "compartment": "midship, length 7.2 m, permeability 0.95",
+              "floodedVolumeM3": 201.018,
+              "parallelSinkageM": 0.5909,
+              "floodedDraftM": 3.8909,
+              "floodedFreeboardM": 1.8841,
+              "kbFloodedM": 2.2812,
+              "bmFloodedM": 1.8751,
+              "gmFloodedM": 0.6235,
+              "survivesPositiveGm": true
+            },
+            "method": "GZ by clipping 41 closed station polygons (keel to deck) with the heeled waterplane, waterline offset found by bisection so displaced volume stays equal to the upright volume; B from Simpson-integrated area moments; GZ = yB cos(phi) + (zB - KG) sin(phi).",
+            "assumptions": [
+              "Fixed (zero) trim while heeling; no superstructure or deckhouse buoyancy; watertight deck, downflooding openings not modelled.",
+              "IMO 2008 IS Code Part A 2.2 general criteria only; the severe wind & rolling (weather) criterion 2.3 is not evaluated.",
+              "Flooding by the lost-buoyancy method, parallel sinkage, intact waterplane reduced by the flooded compartment."
+            ]
+          },
+          "pillar4_pressureHull": {
+            "depthM": 11000,
+            "pressureMPa": 110.57,
+            "pressureBar": 1105.7,
+            "sphere": {
+              "material": "Ti-6Al-4V",
+              "materialNote": "Grade 5 titanium, annealed",
+              "innerRadiusM": 1.05,
+              "wallMm": 120,
+              "rOverT": 9.25,
+              "membraneStressMPa": 511.386,
+              "lameInnerHoopMPa": 598.294,
+              "vonMisesMPa": 598.294,
+              "yieldSafetyFactor": 1.4708,
+              "bucklingZoellyClassicalMPa": 1634.327,
+              "bucklingKnockdown": 0.3,
+              "bucklingDesignMPa": 490.298,
+              "bucklingSafetyFactor": 4.4343,
+              "yieldCollapsePressureMPa": 162.632,
+              "shellMassKg": 8238.8
+            },
+            "cylinder": {
+              "material": "Ti-6Al-4V",
+              "innerRadiusM": 0.45,
+              "wallMm": 90,
+              "lengthM": 2.4,
+              "frameSpacingM": 0.5,
+              "lameHoopInnerMPa": 723.731,
+              "axialMPa": 361.865,
+              "vonMisesMPa": 626.769,
+              "yieldSafetyFactor": 1.404,
+              "windenburgTrillingMPa": 2039.53,
+              "bucklingKnockdown": 0.75,
+              "bucklingDesignMPa": 1529.647,
+              "bucklingSafetyFactor": 13.8342,
+              "shellMassKg": 4207.1
+            },
+            "governingCollapsePressureMPa": 155.243,
+            "estimatedCollapseDepthM": 15444.3,
+            "depthSafetyFactor": 1.404,
+            "viewportStressField": {
+              "openingRadiusM": 0.1,
+              "method": "Kirsch small-hole solution in an equibiaxial membrane field: von Mises = sigma_m sqrt(1 + 3 (a/r)^4)",
+              "samples": [
+                {
+                  "rOverA": 1,
+                  "geodesicAngleDeg": 5.162,
+                  "vonMisesMPa": 1022.77,
+                  "utilization": 1.1622
+                },
+                {
+                  "rOverA": 1.25,
+                  "geodesicAngleDeg": 6.452,
+                  "vonMisesMPa": 763.46,
+                  "utilization": 0.8676
+                },
+                {
+                  "rOverA": 1.5,
+                  "geodesicAngleDeg": 7.743,
+                  "vonMisesMPa": 645.36,
+                  "utilization": 0.7334
+                },
+                {
+                  "rOverA": 2,
+                  "geodesicAngleDeg": 10.324,
+                  "vonMisesMPa": 557.27,
+                  "utilization": 0.6333
+                },
+                {
+                  "rOverA": 3,
+                  "geodesicAngleDeg": 15.485,
+                  "vonMisesMPa": 520.77,
+                  "utilization": 0.5918
+                },
+                {
+                  "rOverA": 5,
+                  "geodesicAngleDeg": 25.809,
+                  "vonMisesMPa": 512.61,
+                  "utilization": 0.5825
+                },
+                {
+                  "rOverA": 8,
+                  "geodesicAngleDeg": 41.294,
+                  "vonMisesMPa": 511.57,
+                  "utilization": 0.5813
+                }
+              ],
+              "edgeUtilization": 1.1622,
+              "edgeYieldSafetyFactor": 0.8604
+            },
+            "ballastTrim": {
+              "vehicleMassKg": 17511.9,
+              "hardDisplacedVolumeM3": 9.6001,
+              "syntacticFoamVolumeM3": 18.4862,
+              "syntacticFoamMassKg": 11276.6,
+              "fixedLeadBallastKg": 0,
+              "vbtTrimAuthorityKg": 153.8,
+              "seawaterDensityAtDepth": 1073.433,
+              "netBuoyancyChangeAtDepthKg": 371.31,
+              "vbtCanCompensate": false
+            },
+            "ascent": {
+              "dropWeightKg": 260,
+              "netUpwardForceN": 2216.8,
+              "dragCoefficient": 0.8,
+              "planAreaM2": 7.8086,
+              "terminalVelocityMps": 0.8321,
+              "terminalVelocityMpm": 49.93,
+              "timeToSurfaceMin": 220.32
+            },
+            "method": "p = rho g h; Lame thick-wall stresses at the inner fibre; Zoelly p_cr = 2E/sqrt(3(1-nu^2)) (t/R)^2; Windenburg-Trilling p_cr = 2.42E(t/D)^2.5 / ((1-nu^2)^0.75 (L/D - 0.45 sqrt(t/D))).",
+            "assumptions": [
+              "Sphere buckling knockdown 0.30 (imperfection-sensitive shells), cylinder 0.75; real hulls require class rules (e.g. ABS/DNV underwater vehicle rules) and testing.",
+              "Battery/ballast cylinder uses the same alloy as the personnel sphere.",
+              "Equipment/frame mass = 35% of shell mass; syntactic foam 610 kg/m3 assumed to compress like seawater (no net buoyancy change); seawater bulk modulus 2.34 GPa; ascent drag Cd 0.8 on plan area."
+            ]
+          },
+          "pillar5_resistance": {
+            "designSpeedKn": 14.146,
+            "design": {
+              "froude": 0.3,
+              "reynolds": 367437000,
+              "cfIttc57": 0.00174007,
+              "formFactor1k1": 1.2079,
+              "correlationCa": 0.00061374,
+              "halfEntranceAngleIeDeg": 13.37,
+              "runLengthLrM": 24.053,
+              "frictionKN": 30.617,
+              "formFrictionKN": 36.984,
+              "waveMakingKN": 28.766,
+              "appendageKN": 0.421,
+              "correlationKN": 10.799,
+              "totalResistanceKN": 76.969,
+              "effectivePowerKW": 560.11,
+              "effectivePowerHP": 751.1,
+              "waveRegime": "Rw-a (Fn<=0.40)"
+            },
+            "speedSweep": [
+              {
+                "speedKn": 7.07,
+                "froude": 0.15,
+                "reynolds": 183720000,
+                "cf": 0.0019113,
+                "frictionKN": 8.41,
+                "waveKN": 0.08,
+                "totalResistanceKN": 13.05,
+                "effectivePowerKW": 47.5,
+                "effectivePowerHP": 63.7,
+                "propJ": 1.0664,
+                "propEta0": 0.7312,
+                "rpm": 84.6,
+                "brakePowerKW": 63
+              },
+              {
+                "speedKn": 8.49,
+                "froude": 0.18,
+                "reynolds": 220460000,
+                "cf": 0.0018639,
+                "frictionKN": 11.81,
+                "waveKN": 0.56,
+                "totalResistanceKN": 18.87,
+                "effectivePowerKW": 82.4,
+                "effectivePowerHP": 110.5,
+                "propJ": 1.0656,
+                "propEta0": 0.7311,
+                "rpm": 101.6,
+                "brakePowerKW": 109.4
+              },
+              {
+                "speedKn": 9.9,
+                "froude": 0.21,
+                "reynolds": 257210000,
+                "cf": 0.0018252,
+                "frictionKN": 15.74,
+                "waveKN": 2.27,
+                "totalResistanceKN": 26.79,
+                "effectivePowerKW": 136.4,
+                "effectivePowerHP": 183,
+                "propJ": 1.0573,
+                "propEta0": 0.7294,
+                "rpm": 119.4,
+                "brakePowerKW": 181.5
+              },
+              {
+                "speedKn": 11.32,
+                "froude": 0.24,
+                "reynolds": 293950000,
+                "cf": 0.0017926,
+                "frictionKN": 20.19,
+                "waveKN": 6.46,
+                "totalResistanceKN": 38.03,
+                "effectivePowerKW": 221.4,
+                "effectivePowerHP": 296.9,
+                "propJ": 1.0404,
+                "propEta0": 0.7253,
+                "rpm": 138.7,
+                "brakePowerKW": 296.3
+              },
+              {
+                "speedKn": 12.73,
+                "froude": 0.27,
+                "reynolds": 330690000,
+                "cf": 0.0017646,
+                "frictionKN": 25.15,
+                "waveKN": 15.92,
+                "totalResistanceKN": 55.39,
+                "effectivePowerKW": 362.8,
+                "effectivePowerHP": 486.5,
+                "propJ": 1.011,
+                "propEta0": 0.7166,
+                "rpm": 160.5,
+                "brakePowerKW": 491.3
+              },
+              {
+                "speedKn": 14.15,
+                "froude": 0.3,
+                "reynolds": 367440000,
+                "cf": 0.0017401,
+                "frictionKN": 30.62,
+                "waveKN": 28.77,
+                "totalResistanceKN": 76.97,
+                "effectivePowerKW": 560.1,
+                "effectivePowerHP": 751.1,
+                "propJ": 0.9854,
+                "propEta0": 0.7075,
+                "rpm": 183,
+                "brakePowerKW": 768.3
+              },
+              {
+                "speedKn": 15.56,
+                "froude": 0.33,
+                "reynolds": 404180000,
+                "cf": 0.0017183,
+                "frictionKN": 36.58,
+                "waveKN": 43.12,
+                "totalResistanceKN": 100.88,
+                "effectivePowerKW": 807.5,
+                "effectivePowerHP": 1082.9,
+                "propJ": 0.9677,
+                "propEta0": 0.7005,
+                "rpm": 205,
+                "brakePowerKW": 1118.7
+              },
+              {
+                "speedKn": 16.97,
+                "froude": 0.36,
+                "reynolds": 440920000,
+                "cf": 0.0016988,
+                "frictionKN": 43.04,
+                "waveKN": 72.46,
+                "totalResistanceKN": 140.6,
+                "effectivePowerKW": 1227.8,
+                "effectivePowerHP": 1646.5,
+                "propJ": 0.9319,
+                "propEta0": 0.6848,
+                "rpm": 232.2,
+                "brakePowerKW": 1739.9
+              }
+            ],
+            "holtropRangeWarnings": [],
+            "method": "RT = RF(1+k1) + RAPP + RW + RA; CF = 0.075/(log10 Re - 2)^2 (ITTC-1957); 1+k1, RW (Rw-a / Rw-b with interpolation) and CA per Holtrop (1984).",
+            "assumptions": [
+              "Simplified Holtrop-Mennen: no bulbous bow (c2=1, RB=0), dry transom (c5=1, RTR=0), Cstern=0 (normal section stern).",
+              "Appendages = rudder(s) of area 1.5% L·T each with 1+k2 = 1.5; numeric wetted surface used for RF/RA.",
+              "Seawater 15 C: rho 1025 kg/m3, nu 1.1883e-6 m2/s; calm deep water, no wind/added wave resistance."
+            ]
+          }
+        },
+        "malformed": {
+          "input": {
+            "lengthM": "not-a-number"
+          },
+          "httpStatus": 400,
+          "errorCode": "INPUT_VALIDATION_FAILED",
+          "fieldsFlagged": [
+            "lengthM",
+            "beamM"
+          ]
+        },
+        "emptyPayload": {
+          "httpStatus": 400,
+          "errorCode": "INPUT_VALIDATION_FAILED"
+        },
+        "nullPayload": {
+          "httpStatus": 400,
+          "errorCode": "INPUT_VALIDATION_FAILED"
+        }
+      }
+    },
+    "test495DistinctSkuSolvers": {
+      "ok": true,
+      "solversLoaded": 496,
+      "uniqueNormalizedAsts": 496,
+      "activeLanes": 30,
+      "distinctIdenticalInputOutputs": 496,
+      "live4575DistinctOutputs": 496,
+      "live4575MissingFieldRejectedHttp400": 496,
+      "inProcessMalformedPayloadsRejected": 6944,
+      "blueprintLeavesVerified": 17,
+      "f6FailClosedVerified": true,
+      "ap01Lane": "LANE_03_APOLLO_BROADCAST",
+      "sw315Lane": "LANE_27_CLINICAL_TAX_WATERFALL",
+      "wa03LiveGate": "LIVE",
+      "exitCode": 0
+    },
+    "assertZeroFakeReceiptsInSource": {
+      "filesScanned": 2285,
+      "solverScopeFilesScanned": 497,
+      "violationsCount": 0
+    },
+    "blueprintWall": {
+      "failures": [],
+      "overrideApplied": false,
+      "verifiedAtUtc": "2026-12-24T22:26:18.101Z"
+    }
+  },
+  "pages": {
+    "files": [
+      {
+        "rel": "softwares/app/SW-336.html",
+        "sha256": "f172dc9648a204ee7cc3ee0cda122d2a8e4498e51e58e37bf81557a8c3fe6dbc",
+        "webrootIdentical": true
+      },
+      {
+        "rel": "softwares/suite_336_oceanic_naval_trillion.html",
+        "sha256": "b259965a6a8123676088b3225b3c2708cf0fdfedbfa89f78e1803510b17e630f",
+        "webrootIdentical": true
+      },
+      {
+        "rel": "softwares/app/sw336/sw336_workstation.mjs",
+        "sha256": "3edde6292a6c0471474ad480d229969e17748f14e51fa98ee0e62fd11e6047d6",
+        "webrootIdentical": true
+      }
+    ],
+    "headless": {
+      "allPass": true,
+      "chrome": "chrome-linux64 157.0.8103.78 (SwiftShader, --use-angle=swiftshader)",
+      "results": [
+        {
+          "page": "/softwares/app/SW-336.html",
+          "viewport": "1920x1080",
+          "pass": true,
+          "fps": 0.7938398031164603,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "http4xx5xx": [],
+          "failedRequests": [],
+          "status": "LIVE :4575 • SOLVER 74.4 ms • ROUND-TRIP 2,560 ms • RECEIPT 23787610bb76",
+          "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "glbParsedMeshes": 1,
+          "leaderPaths": 7,
+          "dockButtons": [
+            "NURBS HULL .GLB",
+            "BUOYANCY",
+            "GZ STABILITY",
+            "11,000M HULL FEA",
+            "CFD & PROPELLER",
+            "✨ AWAKEN 7-STAGE CUTAWAY"
+          ],
+          "credit": true,
+          "supportBadge": true,
+          "screenshot": "/root/provadia-forge/proofs/v80/screens/sw336_workstation_1920x1080.png",
+          "elapsedMs": 22573
+        },
+        {
+          "page": "/softwares/app/SW-336.html",
+          "viewport": "390x844",
+          "pass": true,
+          "fps": 4.130240242341321,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "http4xx5xx": [],
+          "failedRequests": [],
+          "status": "LIVE :4575 • SOLVER 59.2 ms • ROUND-TRIP 317 ms • RECEIPT f592288776ae",
+          "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "glbParsedMeshes": 1,
+          "leaderPaths": 0,
+          "dockButtons": [
+            "NURBS HULL .GLB",
+            "BUOYANCY",
+            "GZ STABILITY",
+            "11,000M HULL FEA",
+            "CFD & PROPELLER",
+            "✨ AWAKEN 7-STAGE CUTAWAY"
+          ],
+          "credit": true,
+          "supportBadge": true,
+          "screenshot": "/root/provadia-forge/proofs/v80/screens/sw336_workstation_390x844.png",
+          "elapsedMs": 12427
+        },
+        {
+          "page": "/softwares/suite_336_oceanic_naval_trillion.html",
+          "viewport": "1920x1080",
+          "pass": true,
+          "fps": 0.8172271483017891,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "http4xx5xx": [],
+          "failedRequests": [],
+          "status": "LIVE :4575 • SOLVER 49.1 ms • ROUND-TRIP 392 ms • RECEIPT c7d2c45ef59a",
+          "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "glbParsedMeshes": 1,
+          "leaderPaths": 7,
+          "dockButtons": [
+            "NURBS HULL .GLB",
+            "BUOYANCY",
+            "GZ STABILITY",
+            "11,000M HULL FEA",
+            "CFD & PROPELLER",
+            "✨ AWAKEN 7-STAGE CUTAWAY"
+          ],
+          "credit": true,
+          "supportBadge": true,
+          "screenshot": "/root/provadia-forge/proofs/v80/screens/sw336_suite_1920x1080.png",
+          "elapsedMs": 20805
+        },
+        {
+          "page": "/softwares/suite_336_oceanic_naval_trillion.html",
+          "viewport": "390x844",
+          "pass": true,
+          "fps": 2.339728591505141,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "http4xx5xx": [],
+          "failedRequests": [],
+          "status": "LIVE :4575 • SOLVER 51.9 ms • ROUND-TRIP 1,308 ms • RECEIPT e85aa9a3658e",
+          "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "glbParsedMeshes": 1,
+          "leaderPaths": 0,
+          "dockButtons": [
+            "NURBS HULL .GLB",
+            "BUOYANCY",
+            "GZ STABILITY",
+            "11,000M HULL FEA",
+            "CFD & PROPELLER",
+            "✨ AWAKEN 7-STAGE CUTAWAY"
+          ],
+          "credit": true,
+          "supportBadge": true,
+          "screenshot": "/root/provadia-forge/proofs/v80/screens/sw336_suite_390x844.png",
+          "elapsedMs": 8333
+        }
+      ]
+    },
+    "screenshots": {
+      "workstation1920": "/root/provadia-forge/proofs/v80/screens/sw336_workstation_1920x1080.png",
+      "sideBySideMasterPlate28": "/root/provadia-forge/proofs/v80/screens/sw336_vs_master_plate28_1920x1080.png",
+      "masterPlate28": "/root/provadia-forge/assets/master_plates/master_plate_28_sw336.png",
+      "masterPlate28Sha256": "0a69092f99299aa53e50edda837fa93f354963f889c0f7e5eee79b3b19182602"
+    }
+  },
+  "vaultSkin": {
+    "vid": "VID-0161",
+    "source": "/opt/provadia/vault_mp4s/by_vid/VID-0161.mp4",
+    "sourceSha256": "aca82d8e457574f88e483b79658276e37e460614b21aeb6a366c7dd8c70851af",
+    "frames": 48,
+    "frame28Sha256": "cd2c4f0e5b5e20f366501503e839e4412779c24b25b6dfda890e76152a702f14",
+    "holoPreviewSha256": "eadb6fd14f6c2efed4f83fea8998e89edd4baf461208f23d3ed9f1948a518820",
+    "topBorderMeanRgb": [
+      5,
+      5,
+      5
+    ],
+    "publicFrameStatus": 200,
+    "manifestCounts": {
+      "totalSkus": 496,
+      "uniquePrimaryVideos": 496,
+      "uniqueMp4Sha256": 496,
+      "uniqueHoloSha256": 496,
+      "uniqueFrame28Sha256": 496,
+      "zeroDuplicates": true
+    },
+    "note": "VID-0161 was not mapped to any of the 495 legacy SKUs; quarantined PC01_/82c0bada drafts not used. Catalog provenance UUID resolves on Drive to a different clip, so the staged by_vid file is recorded as source of record."
+  },
+  "lora511": {
+    "manifestAdapters": 511,
+    "totalLoras": 511,
+    "entry": {
+      "index": 511,
+      "adapterId": "sku_496_oceanic_naval_trillion",
+      "skuId": "SW-336",
+      "tier": "SOFTWARE_SPECIALIST_495",
+      "datasetRelPath": "datasets/train/sku_496_oceanic_naval_trillion.jsonl",
+      "holdoutRelPath": "datasets/holdout/sku_496_oceanic_naval_trillion_holdout.jsonl",
+      "mjsFileSha256": "5fd4da7b386aedb9327ac2a7e75b8c54b1283d4ee3c2b5aa5646aacd01bde4ed",
+      "datasetJsonlSha256": "82a928847b0b8314ed7324b6700a251ece3b1c9c0402facb4d0706ee13abd152",
+      "holdoutJsonlSha256": "c06e750650b7d92e2d15fb2a0dd295408ec8555ad11bcd909a533a794917a463",
+      "rowCount": 124,
+      "holdoutRowCount": 30,
+      "loraRank": 16,
+      "loraAlpha": 32
+    },
+    "trainRows": 124,
+    "holdoutRows": 30,
+    "overlapReport": {
+      "ok": true,
+      "trainingTargets": 514,
+      "trainRows": 201246,
+      "holdoutRows": 15420,
+      "minHoldoutRowsPerAdapter": 30,
+      "overlapsFoundTotal": 0,
+      "leakedHoldoutRows": 0,
+      "zeroProprietaryDistillationPct": 100
+    },
+    "overlapProofVerdict": "PASS"
+  },
+  "credit": "A PROVADIA Production."
+}

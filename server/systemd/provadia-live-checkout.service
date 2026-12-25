@@ -1,0 +1,21 @@
+[Unit]
+Description=PROVADIA v79.0.0 LIVE 4-Rail Open-Purchasing Checkout, Webhooks, OTA, Notifications & Sovereign Shield (:4578)
+After=network-online.target provadia-all-softwares-hotbus.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/provadia-forge
+EnvironmentFile=-/opt/provadia/secrets/payment_rails.env
+EnvironmentFile=-/opt/provadia/secrets/stripe.env
+EnvironmentFile=-/opt/provadia/secrets/paypal.env
+Environment=PROVADIA_LIVE_CHECKOUT_HOST=127.0.0.1
+Environment=PROVADIA_LIVE_CHECKOUT_PORT=4578
+ExecStart=/usr/bin/node /root/provadia-forge/v72_organism/runtime/live_stripe_paypal_4rail_service.mjs
+MemoryMax=768M
+MemorySwapMax=0
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

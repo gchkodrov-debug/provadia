@@ -1,0 +1,8 @@
+[Unit]
+Description=Run PROVADIA Karpathy Website Self-Healer AI every 15 minutes
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+Unit=provadia-karpathy-healer-v54.service
+[Install]
+WantedBy=timers.target

@@ -44,22 +44,27 @@ export const RuntimeStoreComplianceAdapter = Object.freeze({
   }
 });
 
+// v80 Two-Track mirror of the server authority (src/commerce/provadia_unified_treasury_ads_leases_and_resale_v80.mjs).
+// The server re-classifies every request and answers HTTP 403 ERR_REGIME_B_FIAT_FORBIDDEN regardless; this list only
+// keeps the drawer from ever showing fiat buttons for Track 2 items (incl. vehicles / vessels / aircraft / berths).
 const REGIME_B_ITEM_TYPES = new Set([
   'WA26_REAL_ESTATE',
   'WA26_RESALE',
   'BALCONY_VIDEO_AD',
   'PLAZA_VIDEO_AD',
-  'LIVING_COIN_1OF1_NFT'
+  'LIVING_COIN_1OF1_NFT',
+  'HOLOGRAM_AD', 'BALCONY_AD', 'ELEVATOR_AD_FRAME', 'BILLBOARD_AD', 'STORE_SPACE_LEASE', 'PERMANENT_STORE_DEED',
+  'VIRTUAL_APARTMENT', 'HIGHRISE_PENTHOUSE', 'ORBITAL_SUITE', 'ISLAND', 'NFT_1OF1', 'DECORATED_RESALE',
+  'VEHICLE', 'VESSEL', 'AIRCRAFT', 'SHUTTLE_BERTH', 'NAVAL_ASSET', 'YACHT', 'SKYCAR', 'JET', 'SUBMARINE'
 ]);
+const REGIME_B_SKU_PREFIX_RE = /^(WA26-|WA13-|BALCONY-AD-|NFT-1OF1|NFT-|SPACE-|AD-|HOLO-AD|ELEV-AD|BILLBOARD-AD|LEASE-|STORE-LEASE|STORE-DEED|RESALE-|ISLAND-|ORBIT|PENTHOUSE-|VEH-|VEHICLE-|CAR-|SKYCAR-|HYPERCAR-|VESSEL-|YACHT-|BOAT-|SUBMARINE-|AIRCRAFT-|JET-|HELI-|VTOL-|SHUTTLE-|BERTH-|NAVAL-)/;
 
 export function classifyCheckoutRegime(itemSpec = {}) {
-  const t = String(itemSpec.itemType || '').toUpperCase();
+  const t = String(itemSpec.itemType || itemSpec.assetType || '').toUpperCase();
   const sku = String(itemSpec.skuId || itemSpec.id || '').toUpperCase();
   if (
     REGIME_B_ITEM_TYPES.has(t) ||
-    sku.startsWith('WA26-') ||
-    sku.startsWith('BALCONY-AD-') ||
-    sku.startsWith('NFT-1OF1')
+    REGIME_B_SKU_PREFIX_RE.test(sku)
   ) {
     return 'REGIME_B_CRYPTO_ONLY';
   }

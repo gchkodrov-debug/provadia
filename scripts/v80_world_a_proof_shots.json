@@ -1,0 +1,51 @@
+[
+ {
+  "name": "v80_A_spawn_vista_section12_after_overhaul_1920x1080.png",
+  "setup": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const settle=async(ms=6500)=>{const dl=performance.now()+ms;await raf2();while(performance.now()<dl){const r=A.characters?A.characters.refresh():{loading:0};if(!r.loading)break;await sl(200);}await raf2();};await settle();return {modules:window.__v80Stats.modules,prims:A.characters&&A.characters.countPrimitiveHumanoidsVisible()};}",
+  "settleMs": 300,
+  "preInit": "window.__v80DisableSlots=['vehicles','starport','kinetic','commerce']",
+  "after": "async()=>{const A=window.__v80Apis;return {chars:A.characters&&A.characters.stats(),arch:A.architecture&&A.architecture.stats(),pbr:A.pbr&&A.pbr.stats(),loader:window.__v80Stats.modules,frameErrors:window.__v80Stats.frameErrors}}"
+ },
+ {
+  "name": "v80_01_grand_boulevard_golden_hour_facade_wraps_1920x1080.png",
+  "setup": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const settle=async(ms=6500)=>{const dl=performance.now()+ms;await raf2();while(performance.now()<dl){const r=A.characters?A.characters.refresh():{loading:0};if(!r.loading)break;await sl(200);}await raf2();};const t=A.worldA.teleports.boulevard();await settle();return {t,modules:window.__v80Stats.modules};}",
+  "settleMs": 300,
+  "preInit": "window.__v80DisableSlots=['vehicles','starport','kinetic','commerce']",
+  "after": "async()=>{const A=window.__v80Apis;return {chars:A.characters&&A.characters.stats(),arch:A.architecture&&A.architecture.stats(),pbr:A.pbr&&A.pbr.stats(),loader:window.__v80Stats.modules,frameErrors:window.__v80Stats.frameErrors}}"
+ },
+ {
+  "name": "v80_02_supertall_highrise_exterior_and_refractive_glass_elevator_1920x1080.png",
+  "setup": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const settle=async(ms=6500)=>{const dl=performance.now()+ms;await raf2();while(performance.now()<dl){const r=A.characters?A.characters.refresh():{loading:0};if(!r.loading)break;await sl(200);}await raf2();};const t=A.worldA.teleports.supertallExterior();await settle();return {t,modules:window.__v80Stats.modules};}",
+  "settleMs": 300,
+  "preInit": "window.__v80DisableSlots=['vehicles','starport','kinetic','commerce']",
+  "after": "async()=>{const A=window.__v80Apis;return {chars:A.characters&&A.characters.stats(),arch:A.architecture&&A.architecture.stats(),pbr:A.pbr&&A.pbr.stats(),loader:window.__v80Stats.modules,frameErrors:window.__v80Stats.frameErrors}}"
+ },
+ {
+  "name": "v80_03_supertall_highrise_penthouse_interior_and_reflector_mirror_1920x1080.png",
+  "setup": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const settle=async(ms=6500)=>{const dl=performance.now()+ms;await raf2();while(performance.now()<dl){const r=A.characters?A.characters.refresh():{loading:0};if(!r.loading)break;await sl(200);}await raf2();};const t=A.worldA.teleports.penthouse();await settle();return {t,modules:window.__v80Stats.modules,refl:A.architecture.stats().reflectorCount};}",
+  "settleMs": 300,
+  "preInit": "window.__v80DisableSlots=['vehicles','starport','kinetic','commerce']",
+  "after": "async()=>{const A=window.__v80Apis;return {chars:A.characters&&A.characters.stats(),arch:A.architecture&&A.architecture.stats(),pbr:A.pbr&&A.pbr.stats(),loader:window.__v80Stats.modules,frameErrors:window.__v80Stats.frameErrors}}"
+ },
+ {
+  "name": "v80_11_closeup_human_envoy_sera_vane_and_fc021_glb_faces_1920x1080.png",
+  "setup": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const settle=async(ms=6500)=>{const dl=performance.now()+ms;await raf2();while(performance.now()<dl){const r=A.characters?A.characters.refresh():{loading:0};if(!r.loading)break;await sl(200);}await raf2();};A.worldA.teleports.seraPenthouse();const p=A.characters.splitPortrait(['FLAGSHIP-SERA-VANE','FC021-AURELIAN-WAYFARER','FC021-ASTRAL-NAVIGATOR'],{dist:3.1,height:1.55,lookY:1.2,fov:34});await settle();return {p,modules:window.__v80Stats.modules};}",
+  "settleMs": 300,
+  "preInit": "window.__v80DisableSlots=['vehicles','starport','kinetic','commerce']",
+  "after": "async()=>{const A=window.__v80Apis;return {chars:A.characters&&A.characters.stats(),arch:A.architecture&&A.architecture.stats(),pbr:A.pbr&&A.pbr.stats(),loader:window.__v80Stats.modules,frameErrors:window.__v80Stats.frameErrors}}"
+ },
+ {
+  "name": "v80_12_closeup_golden_cyborg_ivo_v44_and_lwin_governors_1920x1080.png",
+  "setup": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const settle=async(ms=6500)=>{const dl=performance.now()+ms;await raf2();while(performance.now()<dl){const r=A.characters?A.characters.refresh():{loading:0};if(!r.loading)break;await sl(200);}await raf2();};window.__v79CameraOverride={pos:[36,30,-150],look:[36,0,-180],showPlayer:false};const p=A.characters.splitPortrait(['FLAGSHIP-IVO-V44','LWIN-WA09','LWIN-WA26'],{dist:3.1,height:1.58,lookY:1.22,fov:34});await settle(9000);return {p,modules:window.__v80Stats.modules};}",
+  "settleMs": 300,
+  "preInit": "window.__v80DisableSlots=['vehicles','starport','kinetic','commerce']",
+  "after": "async()=>{const A=window.__v80Apis;return {chars:A.characters&&A.characters.stats(),arch:A.architecture&&A.architecture.stats(),pbr:A.pbr&&A.pbr.stats(),loader:window.__v80Stats.modules,frameErrors:window.__v80Stats.frameErrors}}"
+ },
+ {
+  "name": "v80_15_wa13_free_citizen_home_travertine_gold_salon_1920x1080.png",
+  "setup": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const settle=async(ms=6500)=>{const dl=performance.now()+ms;await raf2();while(performance.now()<dl){const r=A.characters?A.characters.refresh():{loading:0};if(!r.loading)break;await sl(200);}await raf2();};const t=A.worldA.teleports.wa13Salon();await settle();return {t,modules:window.__v80Stats.modules};}",
+  "settleMs": 300,
+  "preInit": "window.__v80DisableSlots=['vehicles','starport','kinetic','commerce']",
+  "after": "async()=>{const A=window.__v80Apis;return {chars:A.characters&&A.characters.stats(),arch:A.architecture&&A.architecture.stats(),pbr:A.pbr&&A.pbr.stats(),loader:window.__v80Stats.modules,frameErrors:window.__v80Stats.frameErrors}}"
+ }
+]

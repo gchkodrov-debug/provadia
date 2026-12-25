@@ -664,7 +664,7 @@ function buildShowroomHtml(sw, bundle, totalShowrooms) {
         ${
           fam === 'HYPER_3D4D'
             ? `<button class="btn" id="btn-export-gltf">Preview Khronos glTF 2.0 JSON</button>
-        <button class="btn cyan" id="btn-export-usda">Preview Pixar OpenUSD (.usda 1.0)</button>
+        <button class="btn cyan" id="btn-export-usda">Preview OpenUSD (.usda 1.0)</button>
         <button class="btn emerald" id="btn-download-export">Download Active .gltf / .usda</button>`
             : fam === 'SPATIAL_AUDIO'
               ? `<button class="btn cyan" id="btn-export-wav">Synthesize Clean 16-Bit Stereo WAV</button>
@@ -675,7 +675,7 @@ function buildShowroomHtml(sw, bundle, totalShowrooms) {
       <div class="readout-box" id="solver-live-output">Initializing live Node 22 ESM domain solver...</div>
       ${
         fam === 'HYPER_3D4D'
-          ? `<div class="readout-box" id="export-preview-output" style="margin-top:10px;">Generating live Khronos glTF 2.0 &amp; Pixar OpenUSD (.usda) scene export preview...</div>`
+          ? `<div class="readout-box" id="export-preview-output" style="margin-top:10px;">Generating live Khronos glTF 2.0 &amp; OpenUSD (.usda) scene export preview...</div>`
           : fam === 'SPATIAL_AUDIO'
             ? `<div class="readout-box" id="export-preview-output" style="margin-top:10px;">Synthesizing clean 16-bit stereo RIFF/WAVE preview (0 copyrighted audio, 0 external downloads)...</div>`
             : ''

@@ -1,0 +1,18 @@
+[Unit]
+Description=PROVADIA v79.0.0 Official @ProvadiaSupportBot Long-Polling & Zero-Email-Exposure Support Relay (:4579)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/provadia/v79
+EnvironmentFile=-/opt/provadia/secrets/telegram_support_bot.env
+Environment=PROVADIA_SUPPORT_PORT=4579
+ExecStart=/usr/bin/node /opt/provadia/v79/provadia_support_bot_daemon.mjs
+MemoryMax=384M
+MemorySwapMax=0
+Restart=always
+RestartSec=4
+
+[Install]
+WantedBy=multi-user.target

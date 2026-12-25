@@ -1,0 +1,14 @@
+[Unit]
+Description=PROVADIA v72.0.0-LIVE Liquid-Metal Sub-Second (<1.5s) Self-Healing Daemon
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/provadia-forge
+ExecStart=/usr/bin/node /root/provadia-forge/v72_organism/healer/liquid_metal_healer.mjs
+MemoryMax=256M
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

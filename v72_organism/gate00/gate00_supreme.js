@@ -15,7 +15,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ProvadiaWebXREngine } from '../xr/webxr_walk_inside_v66.js';
 import { SpatialDepthWindowController } from '../spatial/spatial_depth_window_v71.js';
 
-const DALLAS_STAGES = [
+const LIVING_SIGNATURE_STAGES = [
   'PRESENT',
   'AWAKEN',
   'SEPARATE',
@@ -495,7 +495,7 @@ function buildColonnadeRing(radius, count, goldMat, obsidianMat) {
 export function initGate00Supreme() {
   const container = document.getElementById('canvas-host');
   const svgOverlay = document.getElementById('leader-svg');
-  const stageBadge = document.getElementById('dallas-stage');
+  const stageBadge = document.getElementById('living-signature-stage');
   const telemetryBox = document.getElementById('telemetry-readout');
   const authModal = document.getElementById('auth-modal');
   const authModalTitle = document.getElementById('auth-modal-title');
@@ -1247,8 +1247,8 @@ export function initGate00Supreme() {
     frame++;
     if (autoSpin) {
       globeRoot.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), dt * 0.12));
-      const stageIdx = Math.floor((frame / 180) % DALLAS_STAGES.length);
-      if (stageBadge) stageBadge.textContent = `STAGE ${stageIdx + 1}/7 · ${DALLAS_STAGES[stageIdx]} — 120 HZ PBR CLOCKWORK`;
+      const stageIdx = Math.floor((frame / 180) % LIVING_SIGNATURE_STAGES.length);
+      if (stageBadge) stageBadge.textContent = `STAGE ${stageIdx + 1}/7 · ${LIVING_SIGNATURE_STAGES[stageIdx]} — 120 HZ PBR CLOCKWORK`;
     } else if (targetQuat) {
       globeRoot.quaternion.slerp(targetQuat, Math.min(1, dt * 4.5));
     }

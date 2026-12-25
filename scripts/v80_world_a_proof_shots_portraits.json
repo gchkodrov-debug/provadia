@@ -1,0 +1,16 @@
+[
+ {
+  "name": "v80_11_closeup_human_envoy_sera_vane_and_fc021_glb_faces_1920x1080.png",
+  "setup": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const settle=async(ms=6500)=>{const dl=performance.now()+ms;await raf2();while(performance.now()<dl){const r=A.characters?A.characters.refresh():{loading:0};if(!r.loading)break;await sl(200);}await raf2();};A.worldA.teleports.seraPenthouse();const p=A.characters.splitPortrait(['FLAGSHIP-SERA-VANE','FC021-AURELIAN-WAYFARER','FC021-ASTRAL-NAVIGATOR'],{dist:3.1,height:1.55,lookY:1.2,fov:34});await settle();return {p,modules:window.__v80Stats.modules};}",
+  "settleMs": 300,
+  "preInit": "window.__v80DisableSlots=['vehicles','starport','kinetic','commerce']",
+  "after": "async()=>{const A=window.__v80Apis;return {chars:A.characters&&A.characters.stats(),arch:A.architecture&&A.architecture.stats(),pbr:A.pbr&&A.pbr.stats(),loader:window.__v80Stats.modules,frameErrors:window.__v80Stats.frameErrors}}"
+ },
+ {
+  "name": "v80_12_closeup_golden_cyborg_ivo_v44_and_lwin_governors_1920x1080.png",
+  "setup": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const settle=async(ms=6500)=>{const dl=performance.now()+ms;await raf2();while(performance.now()<dl){const r=A.characters?A.characters.refresh():{loading:0};if(!r.loading)break;await sl(200);}await raf2();};window.__v79CameraOverride={pos:[36,30,-150],look:[36,0,-180],showPlayer:false};const p=A.characters.splitPortrait(['FLAGSHIP-IVO-V44','LWIN-WA09','LWIN-WA26'],{dist:3.1,height:1.58,lookY:1.22,fov:34});await settle(9000);return {p,modules:window.__v80Stats.modules};}",
+  "settleMs": 300,
+  "preInit": "window.__v80DisableSlots=['vehicles','starport','kinetic','commerce']",
+  "after": "async()=>{const A=window.__v80Apis;const sl=(ms)=>new Promise(r=>setTimeout(r,ms));const solver=await A.architecture.runHighRiseSolvers();A.characters.splitPortrait(['W15-001'],{dist:2.4,height:1.2,lookY:0.8,fov:34});for(let i=0;i<40;i++){const r=A.characters.refresh();const st=A.characters.stats().solnikStardust;if(st.length)break;await sl(250);}await sl(800);return {solver,chars:A.characters.stats(),arch:A.architecture.stats(),pbr:A.pbr.stats(),loader:window.__v80Stats.modules,frameErrors:window.__v80Stats.frameErrors}}"
+ }
+]

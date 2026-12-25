@@ -1,0 +1,13 @@
+[Unit]
+Description=PROVADIA Army MCP — Guardian access to the Army Command Center (READ_ONLY rollout)
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/opt/provadia/army-mcp/env
+ExecStart=/usr/bin/python3 /opt/provadia/army-mcp/server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

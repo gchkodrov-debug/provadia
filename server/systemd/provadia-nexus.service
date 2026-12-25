@@ -1,0 +1,19 @@
+[Unit]
+Description=PROVADIA NEXUS room (bought template, Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=provadia
+Group=provadia
+WorkingDirectory=/opt/provadia/nexus
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/npm run start
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,57 @@
+{
+  "commissionId": "G-A1-06",
+  "gateSuite": "PROVADIA_G_A1_06_DELIVERY_GATES",
+  "totalGates": 5,
+  "passedGates": 5,
+  "failedGates": 0,
+  "gates": [
+    {
+      "id": "GATE-01",
+      "name": "All 8 Binary glTF 2.0 (.glb) Mechanism Models Present & Structurally Valid",
+      "status": "PASS",
+      "detail": {
+        "glbCount": 8,
+        "totalGlbBytes": 1663064,
+        "totalLod0Triangles": 45236
+      }
+    },
+    {
+      "id": "GATE-02",
+      "name": "Executable Test Suite Evidence Verified (62/62 PASS, 0 Failures)",
+      "status": "PASS",
+      "detail": {
+        "passedTests": 62,
+        "totalTests": 62
+      }
+    },
+    {
+      "id": "GATE-03",
+      "name": "PG-019 / PG-029 Shipped Runtime Purity Scan (Zero External URLs, Fetch, XHR, WS, or Eval)",
+      "status": "PASS",
+      "detail": {
+        "scannedRuntimeFiles": 9,
+        "violationsFound": 0
+      }
+    },
+    {
+      "id": "GATE-04",
+      "name": "PG-019 Adversarial Lexer Self-Test (Planted Violations Caught, Comment Literals Permitted)",
+      "status": "PASS",
+      "detail": {
+        "benignCommentPassed": true,
+        "plantedViolationsRejected": 3
+      }
+    },
+    {
+      "id": "GATE-05",
+      "name": "Standing Fences & Candidate Posture Verified (Purchasing: CLOSED, Mainnet: OFF, USD 0.00)",
+      "status": "PASS",
+      "detail": {
+        "status": "CANDIDATE",
+        "purchasing": "CLOSED",
+        "mainnet": "OFF",
+        "spendUsd": 0
+      }
+    }
+  ]
+}

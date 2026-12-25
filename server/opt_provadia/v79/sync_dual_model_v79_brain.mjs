@@ -23,9 +23,16 @@ import { AT_CONNECTORS_CATALOG } from '/root/provadia-forge/v72_organism/runtime
 const VAULT_PATH = process.env.PROVADIA_VAULT_PATH || '/opt/provadia/models/provadia_knowledge_vault.sqlite';
 const BRAIN_TXT_SRC = '/root/provadia-forge/v72_organism/runtime/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V79.txt';
 const BRAIN_TXT_DST = '/opt/provadia/models/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V79.txt';
+// v80 Section 4.3: when present, the V80 brain (V79 + authoritative Two-Track commerce law) is the overview brain,
+// and the concise Track 1 vs Track 2 rules document is indexed as its own 'commerce_law' vault doc.
+const BRAIN_V80_TXT_SRC = '/root/provadia-forge/v72_organism/runtime/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V80.txt';
+const BRAIN_V80_TXT_DST = '/opt/provadia/models/PROVADIA_DUAL_MODEL_UNIFIED_BRAIN_V80.txt';
+const TWO_TRACK_RULES_V80_SRC = '/root/provadia-forge/v72_organism/runtime/PROVADIA_V80_TWO_TRACK_COMMERCE_RULES.txt';
+const HAS_V80_BRAIN = fs.existsSync(BRAIN_V80_TXT_SRC);
 
 fs.mkdirSync('/opt/provadia/models', { recursive: true });
 fs.copyFileSync(BRAIN_TXT_SRC, BRAIN_TXT_DST);
+if (HAS_V80_BRAIN) fs.copyFileSync(BRAIN_V80_TXT_SRC, BRAIN_V80_TXT_DST);
 
 if (fs.existsSync(VAULT_PATH)) {
   const bak = `${VAULT_PATH}.bak_pre_v79_${new Date().toISOString().replace(/[:.]/g, '-')}`;
@@ -61,7 +68,7 @@ db.exec("INSERT INTO docs_fts(docs_fts) VALUES('delete-all');");
 const ins = db.prepare('INSERT INTO docs (category, ref, title, body, meta) VALUES (?, ?, ?, ?, ?)');
 
 // 1. Master Overview, Constants, Pricing & Free-Access Law, Golden Wall Covenant, & Sovereign Shield
-const brainTxt = fs.readFileSync(BRAIN_TXT_SRC, 'utf8');
+const brainTxt = fs.readFileSync(HAS_V80_BRAIN ? BRAIN_V80_TXT_SRC : BRAIN_TXT_SRC, 'utf8');
 ins.run(
   'overview',
   'PROVADIA-V79-OVERVIEW',
@@ -234,9 +241,9 @@ ins.run(
 
 ins.run(
   'archive_32_1',
-  'ARCHIVE-32-1-AETERNUM-137-AND-DALLAS-CLOUNCH',
-  'Section 32.1 Archive #4 — #137 Aeternum 4-Ring Sapphire Blue-Hologram Rotunda & Dallas Clounch 7-Stage Living Instrument',
-  '#137 / W-AET-01 Aeternum 4-Ring Sapphire Blue-Hologram Rotunda (/root/provadia-forge/embassies-aeternum-v65/) with 7-Stage Exploded Chronometer (educational-only non-custodial notice) and Dallas Clounch 7-Stage Living Instrument choreography (Present -> Awaken -> Separate -> Reveal -> Explain -> Demonstrate -> Reassemble).',
+  'ARCHIVE-32-1-AETERNUM-137-AND-PROVADIA-LIVING-SIGNATURE',
+  'Section 32.1 Archive #4 — #137 Aeternum 4-Ring Sapphire Blue-Hologram Rotunda & PROVADIA Living Signature 7-Stage Living Instrument',
+  '#137 / W-AET-01 Aeternum 4-Ring Sapphire Blue-Hologram Rotunda (/root/provadia-forge/embassies-aeternum-v65/) with 7-Stage Exploded Chronometer (educational-only non-custodial notice) and PROVADIA Living Signature 7-Stage Living Instrument choreography (Present -> Awaken -> Separate -> Reveal -> Explain -> Demonstrate -> Reassemble).',
   JSON.stringify({ realm: '#137 Aeternum', stages: 7, educationalOnly: true })
 );
 
@@ -308,6 +315,17 @@ for (const [sid, list] of bySuite.entries()) {
   );
 }
 
+// v80 Section 4.3 — authoritative Track 1 vs Track 2 commerce law (concise, model-facing)
+if (fs.existsSync(TWO_TRACK_RULES_V80_SRC)) {
+  ins.run(
+    'commerce_law',
+    'PROVADIA-V80-TWO-TRACK-COMMERCE-LAW',
+    'PROVADIA v80 Two-Track Commerce Law — Track 1 Marketplace (4 rails) vs Track 2 Real Estate, Leases, Ads & Vehicles (PROVADIA Coin + Chain 777111 only)',
+    fs.readFileSync(TWO_TRACK_RULES_V80_SRC, 'utf8').trim(),
+    JSON.stringify({ version: '80.0.0', authority: 'src/commerce/provadia_unified_treasury_ads_leases_and_resale_v80.mjs', track1Rails: ['stripe', 'paypal', 'solana_prv', 'chain_777111'], track2Rails: ['solana_prv', 'chain_777111'], track2FiatHttp: 403, treasury: 'PROVADIA TREASURY & PROPERTY AUTHORITY', credit: 'A PROVADIA Production.' })
+  );
+}
+
 // Index all 80 60-Second Broadcast Diamond Commercials (#1..#80)
 ins.run(
   'commercials_80',
@@ -329,14 +347,15 @@ const staleRehearsalHits = db.prepare("SELECT COUNT(*) AS n FROM docs WHERE body
 const staleFloorMismatchHits = db.prepare("SELECT COUNT(*) AS n FROM docs WHERE body LIKE '%742+%' OR body LIKE '%748+%' OR title LIKE '%742+%' OR title LIKE '%748+%'").get().n;
 db.close();
 
-const brainParity = fs.existsSync(BRAIN_TXT_DST) && fs.readFileSync(BRAIN_TXT_SRC, 'utf8') === fs.readFileSync(BRAIN_TXT_DST, 'utf8');
+const brainParity = fs.existsSync(BRAIN_TXT_DST) && fs.readFileSync(BRAIN_TXT_SRC, 'utf8') === fs.readFileSync(BRAIN_TXT_DST, 'utf8')
+  && (!HAS_V80_BRAIN || (fs.existsSync(BRAIN_V80_TXT_DST) && fs.readFileSync(BRAIN_V80_TXT_SRC, 'utf8') === fs.readFileSync(BRAIN_V80_TXT_DST, 'utf8')));
 
 const summary = {
   ok: integrityCheck === 'ok' && brainParity && legacyBotHits === 0 && rawEmailHits === 0 && staleRehearsalHits === 0 && staleFloorMismatchHits === 0,
   syncedAtUtc: new Date().toISOString(),
   vaultPath: VAULT_PATH,
   sqliteIntegrityCheck: integrityCheck,
-  brainPromptPath: BRAIN_TXT_DST,
+  brainPromptPath: HAS_V80_BRAIN ? BRAIN_V80_TXT_DST : BRAIN_TXT_DST,
   brainPromptParityOk: brainParity,
   brainPromptSha256: crypto.createHash('sha256').update(brainTxt).digest('hex'),
   categoriesIndexed: counts,

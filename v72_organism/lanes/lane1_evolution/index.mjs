@@ -37,7 +37,7 @@ import {
   OMNIFORGE_TOTAL_FRAMES,
   OMNIFORGE_FPS,
   OMNIFORGE_DURATION_SEC,
-  DALLAS_CLOUNCH_7_STAGES,
+  PROVADIA_LIVING_SIGNATURE_7_STAGES,
   normalizeQuaternion,
   quaternionNorm,
   lookAtQuaternion,
@@ -308,7 +308,7 @@ function selectEngineForModule(mod) {
   }
 
   const title = String(mod?.title || '').toUpperCase();
-  if (title.includes('CLOUNCH') || title.includes('240-FRAME') || title.includes('OMNIFORGE')) {
+  if (title.includes('LIVING SIGNATURE') || title.includes('240-FRAME') || title.includes('OMNIFORGE')) {
     return 'OME_001_DIRECTOR';
   }
   if (title.includes('SCENE') || title.includes('CES-001')) {
@@ -405,7 +405,7 @@ export {
   OMNIFORGE_TOTAL_FRAMES,
   OMNIFORGE_FPS,
   OMNIFORGE_DURATION_SEC,
-  DALLAS_CLOUNCH_7_STAGES,
+  PROVADIA_LIVING_SIGNATURE_7_STAGES,
   normalizeQuaternion,
   quaternionNorm,
   lookAtQuaternion,

@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-24T21:40:07.187Z",
+  "chrome": "linux-157.0.8103.78",
+  "apiBase": "http://127.0.0.1:4570/api/models/voice",
+  "tests": {
+    "health": {
+      "online": true,
+      "fallback": false
+    },
+    "escBargeIn": {
+      "ok": true,
+      "outputPeakBeforeStop": 0.0959,
+      "reason": "esc",
+      "browserTtsFirstAudioMs": 1088.2,
+      "eventDispatchToHandlerMs": 0.9,
+      "handlerSyncStopMs": 0.3,
+      "handlerToExactSilenceMs": 12,
+      "eventToSilenceMs": 12.9,
+      "outputPeakAfterStop": 0,
+      "puppeteerCdpRoundTripMs": 4,
+      "mutedAfter": false
+    },
+    "se10MuteButton": {
+      "ok": true,
+      "outputPeakBeforeStop": 0.1398,
+      "reason": "mute",
+      "browserTtsFirstAudioMs": 7650.1,
+      "eventDispatchToHandlerMs": 0.7,
+      "handlerSyncStopMs": 0.2,
+      "handlerToExactSilenceMs": 10,
+      "eventToSilenceMs": 10.7,
+      "outputPeakAfterStop": 0,
+      "puppeteerCdpRoundTripMs": 39,
+      "mutedAfter": true
+    },
+    "pushToTalkStt": {
+      "text": "Open the golden vault now.",
+      "timing": {
+        "ffmpegMs": 61.2,
+        "whisperMs": 518.1,
+        "totalMs": 579.4,
+        "realTimeFactor": 0.163,
+        "audioCtx": 384
+      },
+      "roundTripMs": 586.1999999880791,
+      "blobType": "audio/webm;codecs=opus",
+      "blobBytes": 15617,
+      "audioSeconds": 3.18
+    },
+    "handsFreeVad": {
+      "ok": true,
+      "text": "Open the golden vault now.",
+      "heldMs": 1939,
+      "audioSeconds": 2.554,
+      "whisperMs": 413.1
+    },
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "fallbackWhenUnreachable": {
+      "online": false,
+      "fallbackFlag": true,
+      "speakResult": {
+        "fallback": true,
+        "ok": true
+      },
+      "speechSynthesisSpeakCalled": true,
+      "ok": true
+    }
+  }
+}

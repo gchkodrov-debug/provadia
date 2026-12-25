@@ -57,7 +57,10 @@ function normalizeSolveBodyAst(codeText) {
 
 async function runSuite() {
   // 1. Registry completeness, structural AST uniqueness & 495 distinct .mjs files
-  assert.equal(SOLVER_495_REGISTRY.size, 495, 'Expected 495 per-SKU solver modules loaded');
+  // v80: expected count is data-driven = solver modules on disk (495 legacy + SW-336 SKU #496 = 496)
+  const EXPECTED_SKUS = fs.readdirSync('/opt/provadia/v79/solvers_495').filter((f) => f.endsWith('.mjs')).length;
+  assert.ok(EXPECTED_SKUS >= 495, `Expected >= 495 solver modules on disk, got ${EXPECTED_SKUS}`);
+  assert.equal(SOLVER_495_REGISTRY.size, EXPECTED_SKUS, `Expected ${EXPECTED_SKUS} per-SKU solver modules loaded`);
   const laneCounts = {};
   const identicalInputFingerprints = new Map();
   const normalizedAsts = new Map();
@@ -103,8 +106,8 @@ async function runSuite() {
     if (!identicalInputFingerprints.has(fp)) identicalInputFingerprints.set(fp, []);
     identicalInputFingerprints.get(fp).push(rec.skuId);
   }
-  assert.equal(normalizedAsts.size, 495, `Expected 495 unique normalized computation ASTs, got ${normalizedAsts.size}`);
-  assert.equal(identicalInputFingerprints.size, 495, `Expected 495 distinct default-vector outputs, got ${identicalInputFingerprints.size}`);
+  assert.equal(normalizedAsts.size, EXPECTED_SKUS, `Expected ${EXPECTED_SKUS} unique normalized computation ASTs, got ${normalizedAsts.size}`);
+  assert.equal(identicalInputFingerprints.size, EXPECTED_SKUS, `Expected ${EXPECTED_SKUS} distinct default-vector outputs, got ${identicalInputFingerprints.size}`);
   assert.ok((laneCounts.LANE_03_APOLLO_BROADCAST || 0) >= 20, 'LANE_03_APOLLO_BROADCAST must be active (>=20 SKUs)');
 
   // 1b. Router & strict receipt header alignment
@@ -193,11 +196,11 @@ async function runSuite() {
   // 4. Live :4575 Hotbus Sweep across ALL 495 SKUs
   const health = await fetch(`${HOTBUS_BASE}/health`).then((r) => r.json());
   assert.equal(health.ok, true);
-  assert.equal(health.totalActivePurchasableSkus, 495);
+  assert.equal(health.totalActivePurchasableSkus, EXPECTED_SKUS);
 
   const skusResp = await fetch(`${HOTBUS_BASE}/skus`).then((r) => r.json());
   const skus = skusResp.skus || skusResp.items || [];
-  assert.equal(skus.length, 495);
+  assert.equal(skus.length, EXPECTED_SKUS);
 
   const liveFingerprints = new Map();
   let liveRejected400 = 0;
@@ -241,7 +244,7 @@ async function runSuite() {
     // the official bot URL from the live support-bot status endpoint.
     assert.ok(html.includes('https://t.me/ProvadiaSupportBot') || (html.includes('support_panel.html') && html.includes('ProvadiaSupportBot')), `Missing support entry point in ${safeFile}`);
   }
-  assert.equal(liveFingerprints.size, 495, `Expected 495 distinct live outputs, got ${liveFingerprints.size}`);
+  assert.equal(liveFingerprints.size, EXPECTED_SKUS, `Expected ${EXPECTED_SKUS} distinct live outputs, got ${liveFingerprints.size}`);
 
   // Verify live WA03 envelope
   const wa03Live = await fetch(`${HOTBUS_BASE}/execute`, {

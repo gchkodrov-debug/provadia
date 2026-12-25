@@ -1,0 +1,17 @@
+[Unit]
+Description=PROVADIA Solnik shim (NEXUS room <-> Solnik translator)
+After=network.target provadia-solnik.service
+
+[Service]
+Type=simple
+User=provadia
+Group=provadia
+WorkingDirectory=/opt/provadia/shim
+Environment=SHIM_PORT=11435
+Environment=SOLNIK_URL=http://127.0.0.1:8730/chat
+ExecStart=/usr/bin/node /opt/provadia/shim/solnik-shim.js
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

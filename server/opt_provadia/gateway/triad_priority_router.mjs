@@ -58,7 +58,9 @@ export async function queryStorefrontClerk4680({ storefront, listings = [], citi
     (l) => `${l.title}: $${(Number(l.price_cents) / 100).toFixed(2)} (${l.fulfillment_mode})`
   ).join(' | ');
 
-  const systemPrompt = `24/7 Clerk at ${safeStore} (REHEARSAL $0, Citizen Passport). Items: ${catalogFacts || 'Open'}. Answer in 1 short sentence using ONLY listed items.`;
+  // v80 Two-Track rule (kept to one short line so the nano clerk's TTFT stays low): goods/gigs/digital use 4 rails;
+  // real estate, leases, ads, NFTs and vehicles are PROVADIA Coin / Chain 777111 only.
+  const systemPrompt = `24/7 Clerk at ${safeStore} (REHEARSAL $0, Citizen Passport). Items: ${catalogFacts || 'Open'}. Property, leases, ads, vehicles: PROVADIA Coin/Chain 777111 only. Answer in 1 short sentence using ONLY listed items.`;
 
   const resp = await fetch(`${TRIAD_ENDPOINTS.clerk_4680.url}/v1/chat/completions`, {
     method: 'POST',

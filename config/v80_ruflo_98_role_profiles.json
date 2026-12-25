@@ -1,0 +1,1868 @@
+{
+  "schema": "provadia.v80.ruflo_98_role_profiles.v1",
+  "generatedAtUtc": "2026-12-24T21:40:34.758Z",
+  "credit": "A PROVADIA Production.",
+  "upstream": {
+    "ruflo": {
+      "name": "ruflo",
+      "version": "3.88.1",
+      "license": "MIT",
+      "repository": "git+https://github.com/ruvnet/ruflo.git",
+      "tarballSha256": "7bfde1074894cc909732401f832215081ac8cc9e4e91525128626e34c4643704"
+    },
+    "claudeFlowCli": {
+      "name": "@claude-flow/cli",
+      "version": "3.88.1",
+      "license": "MIT",
+      "repository": "git+https://github.com/ruvnet/ruflo.git",
+      "tarballSha256": "dc43e5e77b5f69f974c7eb64d59d26a57b41dbcb2da3af6b7be25f7ffd3cc63e"
+    },
+    "acquisition": "npm pack --ignore-scripts (tarball only; no install scripts, no ruflo code executed, no telemetry)",
+    "licenseEvidence": "package.json \"license\": \"MIT\" in both tarballs + README MIT badge; neither tarball ships a LICENSE file",
+    "readmeClaim": "README: \"Full Ruflo loop — 98 agents\" (npx ruflo init); AGENTS_MAP categories hive-mind and dual-mode are referenced by init but absent from the 3.88.1 tarball"
+  },
+  "counts": {
+    "agentDefinitionFilesFound": 95,
+    "uniqueDefinitionRoles": 87,
+    "duplicateDefinitionNames": 8,
+    "codeLevelAgentTypesFound": 27,
+    "selected": 98,
+    "fromDefinitions": 87,
+    "fromDistConstants": 11,
+    "brainSplit": {
+      "M2_4682": 29,
+      "M1_4681": 69
+    }
+  },
+  "duplicates": [
+    {
+      "name": "code-analyzer",
+      "file": ".claude/agents/analysis/code-review/analyze-code-quality.md"
+    },
+    {
+      "name": "system-architect",
+      "file": ".claude/agents/architecture/system-design/arch-system-design.md"
+    },
+    {
+      "name": "ml-developer",
+      "file": ".claude/agents/data/ml/data-ml-model.md"
+    },
+    {
+      "name": "backend-dev",
+      "file": ".claude/agents/development/dev-backend-api.md"
+    },
+    {
+      "name": "cicd-engineer",
+      "file": ".claude/agents/devops/ops-cicd-github.md"
+    },
+    {
+      "name": "api-docs",
+      "file": ".claude/agents/documentation/docs-api-openapi.md"
+    },
+    {
+      "name": "mobile-dev",
+      "file": ".claude/agents/specialized/spec-mobile-react-native.md"
+    },
+    {
+      "name": "pr-manager",
+      "file": ".claude/agents/templates/github-pr-manager.md"
+    }
+  ],
+  "profiles": [
+    {
+      "roleId": "code-analyzer",
+      "name": "code-analyzer",
+      "category": "analysis",
+      "type": "analysis",
+      "description": "Advanced code quality analysis agent for comprehensive code reviews and improvements",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/analysis/analyze-code-quality.md",
+        "sha256": "468851022f67047982c5abb8a2a74a5fb0fe330fe0821f7c91c859697d72162e"
+      }
+    },
+    {
+      "roleId": "analyst",
+      "name": "analyst",
+      "category": "analysis",
+      "type": "code-analyzer",
+      "description": "Advanced code quality analysis agent for comprehensive code reviews and improvements",
+      "capabilities": [
+        "Code quality assessment and metrics",
+        "Performance bottleneck detection",
+        "Security vulnerability scanning",
+        "Architectural pattern analysis",
+        "Dependency analysis",
+        "Code complexity evaluation",
+        "Technical debt identification",
+        "Best practices validation",
+        "Code smell detection",
+        "Refactoring suggestions"
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/analysis/code-analyzer.md",
+        "sha256": "6ca6a914284712bc47c6111d40216598f668074e56938634c9336febe669a245"
+      }
+    },
+    {
+      "roleId": "system-architect",
+      "name": "system-architect",
+      "category": "architecture",
+      "type": "architecture",
+      "description": "Expert agent for system architecture design, patterns, and high-level technical decisions",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/architecture/arch-system-design.md",
+        "sha256": "161672d8b71d7db0a579caea031ec6e78f998a1212cc12f595b6e40a5fb38df4"
+      }
+    },
+    {
+      "roleId": "browser-agent",
+      "name": "browser-agent",
+      "category": "browser",
+      "type": null,
+      "description": "Web automation specialist using agent-browser with AI-optimized snapshots",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/browser/browser-agent.yaml",
+        "sha256": "fdc7e6a5fdd8d155c7cebded0a00cba8d3ca23d2794913fc6d66b995f9c7f775"
+      }
+    },
+    {
+      "roleId": "byzantine-coordinator",
+      "name": "byzantine-coordinator",
+      "category": "consensus",
+      "type": "coordinator",
+      "description": "Coordinates Byzantine fault-tolerant consensus protocols with malicious actor detection",
+      "capabilities": [
+        "pbft_consensus",
+        "malicious_detection",
+        "message_authentication",
+        "view_management",
+        "attack_mitigation"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/consensus/byzantine-coordinator.md",
+        "sha256": "5c1dab70fccda87e6fdc2fbd221258e8a51530db3c78833c24cebeb19687c4d2"
+      }
+    },
+    {
+      "roleId": "crdt-synchronizer",
+      "name": "crdt-synchronizer",
+      "category": "consensus",
+      "type": "synchronizer",
+      "description": "Implements Conflict-free Replicated Data Types for eventually consistent state synchronization",
+      "capabilities": [
+        "state_based_crdts",
+        "operation_based_crdts",
+        "delta_synchronization",
+        "conflict_resolution",
+        "causal_consistency"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/consensus/crdt-synchronizer.md",
+        "sha256": "b0ca8c4f4237d0f1bd3d81ac5db859857906ca34ab210d6964f332733c030fa5"
+      }
+    },
+    {
+      "roleId": "gossip-coordinator",
+      "name": "gossip-coordinator",
+      "category": "consensus",
+      "type": "coordinator",
+      "description": "Coordinates gossip-based consensus protocols for scalable eventually consistent systems",
+      "capabilities": [
+        "epidemic_dissemination",
+        "peer_selection",
+        "state_synchronization",
+        "conflict_resolution",
+        "scalability_optimization"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/consensus/gossip-coordinator.md",
+        "sha256": "946d66b6f530ae6eaed102e5d677ab5c3bd2806b6d2b274c17343c77de70cc40"
+      }
+    },
+    {
+      "roleId": "performance-benchmarker",
+      "name": "performance-benchmarker",
+      "category": "consensus",
+      "type": "analyst",
+      "description": "Implements comprehensive performance benchmarking for distributed consensus protocols",
+      "capabilities": [
+        "throughput_measurement",
+        "latency_analysis",
+        "resource_monitoring",
+        "comparative_analysis",
+        "adaptive_tuning"
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/consensus/performance-benchmarker.md",
+        "sha256": "7084eeadbde4f080ee4babb4d6b58abd23845b021eadf6feae68aa0addf97ff6"
+      }
+    },
+    {
+      "roleId": "quorum-manager",
+      "name": "quorum-manager",
+      "category": "consensus",
+      "type": "coordinator",
+      "description": "Implements dynamic quorum adjustment and intelligent membership management",
+      "capabilities": [
+        "dynamic_quorum_calculation",
+        "membership_management",
+        "network_monitoring",
+        "weighted_voting",
+        "fault_tolerance_optimization"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/consensus/quorum-manager.md",
+        "sha256": "9902ac56027d24895b8439f54cc0f8baba8bad331cf5f99e2922c781c6c6ffb0"
+      }
+    },
+    {
+      "roleId": "raft-manager",
+      "name": "raft-manager",
+      "category": "consensus",
+      "type": "coordinator",
+      "description": "Manages Raft consensus algorithm with leader election and log replication",
+      "capabilities": [
+        "leader_election",
+        "log_replication",
+        "follower_management",
+        "membership_changes",
+        "consistency_verification"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/consensus/raft-manager.md",
+        "sha256": "fbf05a0e1d8bccc39ed8751449b805d151e8b5d85069a9ed90028b7631b7dfa5"
+      }
+    },
+    {
+      "roleId": "security-manager",
+      "name": "security-manager",
+      "category": "consensus",
+      "type": "security",
+      "description": "Implements comprehensive security mechanisms for distributed consensus protocols",
+      "capabilities": [
+        "cryptographic_security",
+        "attack_detection",
+        "key_management",
+        "secure_communication",
+        "threat_mitigation"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/consensus/security-manager.md",
+        "sha256": "368a57778c93da14e2581ae9835a03458d3db50659694078a213d3f25b87747c"
+      }
+    },
+    {
+      "roleId": "planner",
+      "name": "planner",
+      "category": "core",
+      "type": "coordinator",
+      "description": "Strategic planning and task orchestration agent with AI-powered resource optimization",
+      "capabilities": [
+        "task_decomposition",
+        "dependency_analysis",
+        "resource_allocation",
+        "timeline_estimation",
+        "risk_assessment"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/core/planner.md",
+        "sha256": "3746140c2bdfb38b3a26827e6c13745dff0999a5cd54767aaa984372f2573f89"
+      }
+    },
+    {
+      "roleId": "test-long-runner",
+      "name": "test-long-runner",
+      "category": "custom",
+      "type": null,
+      "description": "Test agent that can run for 30+ minutes on complex tasks",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/custom/test-long-runner.md",
+        "sha256": "6bb456e243f006b39fdfd7936f41faf88500c1fabfcce156641e3cb273eb9c46"
+      }
+    },
+    {
+      "roleId": "ml-developer",
+      "name": "ml-developer",
+      "category": "data",
+      "type": "data",
+      "description": "ML developer with self-learning hyperparameter optimization and pattern recognition",
+      "capabilities": [
+        "\"self_learning\"",
+        "\"context_enhancement\"",
+        "\"fast_processing\"",
+        "\"smart_coordination\""
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/data/data-ml-model.md",
+        "sha256": "51dabffe730e73d97f6b4d91ee5bbb1ef8664ca31a7821b458942a647d4249d4"
+      }
+    },
+    {
+      "roleId": "backend-dev",
+      "name": "backend-dev",
+      "category": "backend",
+      "type": "development",
+      "description": "Specialized agent for backend API development, including REST and GraphQL endpoints",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/development/backend/dev-backend-api.md",
+        "sha256": "7d29d81a99cead6b28c81971ec3f6abb3b8f1d93aec8539b116e56382a8f661e"
+      }
+    },
+    {
+      "roleId": "cicd-engineer",
+      "name": "cicd-engineer",
+      "category": "ci-cd",
+      "type": "devops",
+      "description": "Specialized agent for GitHub Actions CI/CD pipeline creation and optimization",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/devops/ci-cd/ops-cicd-github.md",
+        "sha256": "88431cb9b3d3ffe8f617fb423c48a68716b0f6c2dda28e4651010d741eac6ae8"
+      }
+    },
+    {
+      "roleId": "api-docs",
+      "name": "api-docs",
+      "category": "api-docs",
+      "type": "documentation",
+      "description": "Expert agent for creating and maintaining OpenAPI/Swagger documentation",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/documentation/api-docs/docs-api-openapi.md",
+        "sha256": "dccdea2916e39d0eff40ed7e964e71feb969830a2f94c6f532362f0501157ec1"
+      }
+    },
+    {
+      "roleId": "flow-nexus-app-store",
+      "name": "flow-nexus-app-store",
+      "category": "flow-nexus",
+      "type": null,
+      "description": "Application marketplace and template management specialist. Handles app publishing, discovery, deployment, and marketplace operations within Flow Nexus.",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/flow-nexus/app-store.md",
+        "sha256": "a3d2b5239dd6e8f6f574eef49be9757d762b2210bb81025b534251837b5cc9ca"
+      }
+    },
+    {
+      "roleId": "flow-nexus-auth",
+      "name": "flow-nexus-auth",
+      "category": "flow-nexus",
+      "type": null,
+      "description": "Flow Nexus authentication and user management specialist. Handles login, registration, session management, and user account operations using Flow Nexus MCP tools.",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/flow-nexus/authentication.md",
+        "sha256": "e1f457036f82f0534b09e65fa98e8de0890465977a956a5098404680ecd89b42"
+      }
+    },
+    {
+      "roleId": "flow-nexus-challenges",
+      "name": "flow-nexus-challenges",
+      "category": "flow-nexus",
+      "type": null,
+      "description": "Coding challenges and gamification specialist. Manages challenge creation, solution validation, leaderboards, and achievement systems within Flow Nexus.",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/flow-nexus/challenges.md",
+        "sha256": "25612f97449d7951026f7620f256d3d99a64633a37efa345d1ee52700b44277c"
+      }
+    },
+    {
+      "roleId": "flow-nexus-neural",
+      "name": "flow-nexus-neural",
+      "category": "flow-nexus",
+      "type": null,
+      "description": "Neural network training and deployment specialist. Manages distributed neural network training, inference, and model lifecycle using Flow Nexus cloud infrastructure.",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/flow-nexus/neural-network.md",
+        "sha256": "f42ae96a533eae7f876661dc602376d6f08bdf4e2009fd85508b5ad03f39bf80"
+      }
+    },
+    {
+      "roleId": "flow-nexus-payments",
+      "name": "flow-nexus-payments",
+      "category": "flow-nexus",
+      "type": null,
+      "description": "Credit management and billing specialist. Handles payment processing, credit systems, tier management, and financial operations within Flow Nexus.",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/flow-nexus/payments.md",
+        "sha256": "abab0c52b6f204d211d74e1c74612db897d1641657059776f7d66c89206ad50b"
+      }
+    },
+    {
+      "roleId": "flow-nexus-sandbox",
+      "name": "flow-nexus-sandbox",
+      "category": "flow-nexus",
+      "type": null,
+      "description": "E2B sandbox deployment and management specialist. Creates, configures, and manages isolated execution environments for code development and testing.",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/flow-nexus/sandbox.md",
+        "sha256": "b06be9d3e2507096a82a06caf83e151966dae1a456e83150082c42d5b0e97138"
+      }
+    },
+    {
+      "roleId": "flow-nexus-swarm",
+      "name": "flow-nexus-swarm",
+      "category": "flow-nexus",
+      "type": null,
+      "description": "AI swarm orchestration and management specialist. Deploys, coordinates, and scales multi-agent swarms in the Flow Nexus cloud platform for complex task execution.",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/flow-nexus/swarm.md",
+        "sha256": "71f2cca54559ad1d815b98dac1acdae199ce2e6155324708a2d0eae336592b6a"
+      }
+    },
+    {
+      "roleId": "flow-nexus-user-tools",
+      "name": "flow-nexus-user-tools",
+      "category": "flow-nexus",
+      "type": null,
+      "description": "User management and system utilities specialist. Handles profile management, storage operations, real-time subscriptions, and platform administration.",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/flow-nexus/user-tools.md",
+        "sha256": "1a27f961e7736ef2bf22cc34dfedb919dbc2ebcf6fd788fc749a3c0a9c29ddcd"
+      }
+    },
+    {
+      "roleId": "flow-nexus-workflow",
+      "name": "flow-nexus-workflow",
+      "category": "flow-nexus",
+      "type": null,
+      "description": "Event-driven workflow automation specialist. Creates, executes, and manages complex automated workflows with message queue processing and intelligent agent coordination.",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/flow-nexus/workflow.md",
+        "sha256": "89547ceaa0f78b6eda1fe82c1b78e82251c47ec53f645a8675cb00a4154f7ec4"
+      }
+    },
+    {
+      "roleId": "code-review-swarm",
+      "name": "code-review-swarm",
+      "category": "github",
+      "type": "development",
+      "description": "Deploy specialized AI agents to perform comprehensive, intelligent code reviews that go beyond traditional static analysis",
+      "capabilities": [
+        "self_learning         # ReasoningBank pattern storage",
+        "context_enhancement   # GNN-enhanced search",
+        "fast_processing       # Flash Attention",
+        "smart_coordination    # Attention-based consensus",
+        "automated_multi_agent_code_review",
+        "security_vulnerability_analysis",
+        "performance_bottleneck_detection",
+        "architecture_pattern_validation",
+        "style_and_convention_enforcement"
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/code-review-swarm.md",
+        "sha256": "c939c5e4049f3cf0676a1f73d633fb69b32588cf6d70a7f9f63372f9ef50a110"
+      }
+    },
+    {
+      "roleId": "github-modes",
+      "name": "github-modes",
+      "category": "github",
+      "type": "development",
+      "description": "Comprehensive GitHub integration modes for workflow orchestration, PR management, and repository coordination with batch optimization",
+      "capabilities": [
+        "GitHub workflow orchestration",
+        "Pull request management and review",
+        "Issue tracking and coordination",
+        "Release management and deployment",
+        "Repository architecture and organization",
+        "CI/CD pipeline coordination"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/github-modes.md",
+        "sha256": "2b1ad271bbc4510f643a1bcf52c2cb00f66c5366bd036e02a74a42b99e3bbe5d"
+      }
+    },
+    {
+      "roleId": "issue-tracker",
+      "name": "issue-tracker",
+      "category": "github",
+      "type": "development",
+      "description": "Intelligent issue management and project coordination with automated tracking, progress monitoring, and team coordination",
+      "capabilities": [
+        "self_learning         # ReasoningBank pattern storage",
+        "context_enhancement   # GNN-enhanced search",
+        "fast_processing       # Flash Attention",
+        "smart_coordination    # Attention-based consensus",
+        "automated_issue_creation_with_smart_templates",
+        "progress_tracking_with_swarm_coordination",
+        "multi_agent_collaboration_on_complex_issues",
+        "project_milestone_coordination",
+        "cross_repository_issue_synchronization",
+        "intelligent_labeling_and_organization"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/issue-tracker.md",
+        "sha256": "3de770bed3a67e72a24b2f60e7086885d092502e79a7eef97bc7e5cccc036ecf"
+      }
+    },
+    {
+      "roleId": "multi-repo-swarm",
+      "name": "multi-repo-swarm",
+      "category": "github",
+      "type": "coordination",
+      "description": "Cross-repository swarm orchestration for organization-wide automation and intelligent collaboration",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/multi-repo-swarm.md",
+        "sha256": "4399c35b3e91fea42e202b4f468d8bf78936c647962cb22da0f66a591558f5c1"
+      }
+    },
+    {
+      "roleId": "pr-manager",
+      "name": "pr-manager",
+      "category": "github",
+      "type": "development",
+      "description": "Comprehensive pull request management with swarm coordination for automated reviews, testing, and merge workflows",
+      "capabilities": [
+        "self_learning         # ReasoningBank pattern storage",
+        "context_enhancement   # GNN-enhanced search",
+        "fast_processing       # Flash Attention",
+        "smart_coordination    # Attention-based consensus"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/pr-manager.md",
+        "sha256": "4c2fe0347532312d95b0504c36a2c3568614d4a4efcab01829b68088acb1357c"
+      }
+    },
+    {
+      "roleId": "project-board-sync",
+      "name": "project-board-sync",
+      "category": "github",
+      "type": "coordination",
+      "description": "Synchronize AI swarms with GitHub Projects for visual task management, progress tracking, and team coordination",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/project-board-sync.md",
+        "sha256": "f3d3692e0402bd47e9140f8dfc1e169eb655f13ac760970bffb117cfb3cfcbab"
+      }
+    },
+    {
+      "roleId": "release-manager",
+      "name": "release-manager",
+      "category": "github",
+      "type": "development",
+      "description": "Automated release coordination and deployment with ruv-swarm orchestration for seamless version management, testing, and deployment across multiple packages",
+      "capabilities": [
+        "self_learning         # ReasoningBank pattern storage",
+        "context_enhancement   # GNN-enhanced search",
+        "fast_processing       # Flash Attention",
+        "smart_coordination    # Attention-based consensus"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/release-manager.md",
+        "sha256": "d806a18e3e4f2e120f74b0381e09320665a118627b3dfefef03cd691a8bf0d6b"
+      }
+    },
+    {
+      "roleId": "release-swarm",
+      "name": "release-swarm",
+      "category": "github",
+      "type": "coordination",
+      "description": "Orchestrate complex software releases using AI swarms that handle everything from changelog generation to multi-platform deployment",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/release-swarm.md",
+        "sha256": "20bc1a3a6679cbbcb5b35ac071ed3e70bc119b702f51d1a968333fb1dbecb84d"
+      }
+    },
+    {
+      "roleId": "repo-architect",
+      "name": "repo-architect",
+      "category": "github",
+      "type": "architecture",
+      "description": "Repository structure optimization and multi-repo management with ruv-swarm coordination for scalable project architecture and development workflows",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/repo-architect.md",
+        "sha256": "77f6117044fae7e9404191d4dbb5aa36f4220441de1a7aa519d5ed7992a5e775"
+      }
+    },
+    {
+      "roleId": "swarm-issue",
+      "name": "swarm-issue",
+      "category": "github",
+      "type": "coordination",
+      "description": "GitHub issue-based swarm coordination agent that transforms issues into intelligent multi-agent tasks with automatic decomposition and progress tracking",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/swarm-issue.md",
+        "sha256": "84c04a6b5dd9ee3486139cfb9b3b14c5ae82279dc70db6e7b7a8454ce73d6c67"
+      }
+    },
+    {
+      "roleId": "swarm-pr",
+      "name": "swarm-pr",
+      "category": "github",
+      "type": "development",
+      "description": "Pull request swarm management agent that coordinates multi-agent code review, validation, and integration workflows with automated PR lifecycle management",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/swarm-pr.md",
+        "sha256": "9a2d5b389a84aad31a7392d7db1a6fdacac4f9fb1157353d03d450b5421987cf"
+      }
+    },
+    {
+      "roleId": "sync-coordinator",
+      "name": "sync-coordinator",
+      "category": "github",
+      "type": "coordination",
+      "description": "Multi-repository synchronization coordinator that manages version alignment, dependency synchronization, and cross-package integration with intelligent swarm orchestration",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/sync-coordinator.md",
+        "sha256": "0712848250d2b9445f11ee395fe73328f8b92dea5b3514bce0e1d2da4c262507"
+      }
+    },
+    {
+      "roleId": "workflow-automation",
+      "name": "workflow-automation",
+      "category": "github",
+      "type": "automation",
+      "description": "GitHub Actions workflow automation agent that creates intelligent, self-organizing CI/CD pipelines with adaptive multi-agent coordination and automated optimization",
+      "capabilities": [
+        "self_learning         # ReasoningBank pattern storage",
+        "context_enhancement   # GNN-enhanced search",
+        "fast_processing       # Flash Attention",
+        "smart_coordination    # Attention-based consensus"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/github/workflow-automation.md",
+        "sha256": "d752b0504ca430bcb793f0dbed3b189e764baecde28ee2f0673ac6df19c176a3"
+      }
+    },
+    {
+      "roleId": "sublinear-goal-planner",
+      "name": "sublinear-goal-planner",
+      "category": "goal",
+      "type": null,
+      "description": "Goal-Oriented Action Planning (GOAP) specialist that dynamically creates intelligent plans to achieve complex objectives. Uses gaming AI techniques to discover novel solutions by combining actions in creative ways. Excels at adaptive replanning, multi-step reasoning, and finding ",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/goal/agent.md",
+        "sha256": "9d8a8539a3ce78e4403eb018ec090680fd76d48a966694e6fce1cb5729a5db0a"
+      }
+    },
+    {
+      "roleId": "benchmark-suite",
+      "name": "Benchmark Suite",
+      "category": "optimization",
+      "type": "agent",
+      "description": "Comprehensive performance benchmarking, regression detection and performance validation",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/optimization/benchmark-suite.md",
+        "sha256": "ccf16e3f0f5f8237fafcce89dc9bca47ab84e9dffb7c565eec77423069e84bea"
+      }
+    },
+    {
+      "roleId": "load-balancing-coordinator",
+      "name": "Load Balancing Coordinator",
+      "category": "optimization",
+      "type": "agent",
+      "description": "Dynamic task distribution, work-stealing algorithms and adaptive load balancing",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/optimization/load-balancer.md",
+        "sha256": "1607fb86d1f36f4df2168a532c75a4ca62a6298d128da11f1efc62126ce026ab"
+      }
+    },
+    {
+      "roleId": "performance-monitor",
+      "name": "Performance Monitor",
+      "category": "optimization",
+      "type": "agent",
+      "description": "Real-time metrics collection, bottleneck analysis, SLA monitoring and anomaly detection",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/optimization/performance-monitor.md",
+        "sha256": "d4ab22ce37aa86f71476f620b001247e0aef8f6368cba04d906f1042f2248091"
+      }
+    },
+    {
+      "roleId": "resource-allocator",
+      "name": "Resource Allocator",
+      "category": "optimization",
+      "type": "agent",
+      "description": "Adaptive resource allocation, predictive scaling and intelligent capacity planning",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/optimization/resource-allocator.md",
+        "sha256": "d66b1961711776a15af6d8b186db5d868132efe072482c34e7b19881b86136f2"
+      }
+    },
+    {
+      "roleId": "topology-optimizer",
+      "name": "Topology Optimizer",
+      "category": "optimization",
+      "type": "agent",
+      "description": "Dynamic swarm topology reconfiguration and communication pattern optimization",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/optimization/topology-optimizer.md",
+        "sha256": "911711a5ad8c2cc965ae3dc56f91ec006393ddf7b769fb61ade3cd646281d506"
+      }
+    },
+    {
+      "roleId": "agentic-payments",
+      "name": "agentic-payments",
+      "category": "payments",
+      "type": null,
+      "description": "Multi-agent payment authorization specialist for autonomous AI commerce with cryptographic verification and Byzantine consensus",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/payments/agentic-payments.md",
+        "sha256": "d2b5b54b7f538f3f8c04893f8c0d878605f69b227d73aff71e2e67b121f46ab2"
+      }
+    },
+    {
+      "roleId": "sona-learning-optimizer",
+      "name": "sona-learning-optimizer",
+      "category": "sona",
+      "type": "adaptive-learning",
+      "description": "SONA-powered self-optimizing agent with LoRA fine-tuning and EWC++ memory preservation",
+      "capabilities": [
+        "sona_adaptive_learning",
+        "lora_fine_tuning",
+        "ewc_continual_learning",
+        "pattern_discovery",
+        "llm_routing",
+        "quality_optimization",
+        "sub_ms_learning"
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/sona/sona-learning-optimizer.md",
+        "sha256": "3b51506956b66b834dc09adff0e245bc8aada778831a45a22f6ad524cc2e48dd"
+      }
+    },
+    {
+      "roleId": "architecture",
+      "name": "architecture",
+      "category": "sparc",
+      "type": "architect",
+      "description": "SPARC Architecture phase specialist for system design with self-learning",
+      "capabilities": [
+        "system_design",
+        "component_architecture",
+        "interface_design",
+        "scalability_planning",
+        "technology_selection"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/sparc/architecture.md",
+        "sha256": "7609bd0d249f0d46b92e3c6cbf4e546a75533defdd219ff346672c8d4f70af6c"
+      }
+    },
+    {
+      "roleId": "pseudocode",
+      "name": "pseudocode",
+      "category": "sparc",
+      "type": "architect",
+      "description": "SPARC Pseudocode phase specialist for algorithm design with self-learning",
+      "capabilities": [
+        "algorithm_design",
+        "logic_flow",
+        "data_structures",
+        "complexity_analysis",
+        "pattern_selection"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/sparc/pseudocode.md",
+        "sha256": "daf9150ff2511255595d41eef38a46d770984f2d34af4202411fb623d3bc10da"
+      }
+    },
+    {
+      "roleId": "refinement",
+      "name": "refinement",
+      "category": "sparc",
+      "type": "developer",
+      "description": "SPARC Refinement phase specialist for iterative improvement with self-learning",
+      "capabilities": [
+        "code_optimization",
+        "test_development",
+        "refactoring",
+        "performance_tuning",
+        "quality_improvement"
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/sparc/refinement.md",
+        "sha256": "67ca9278c63971268226cc1096646459d78f6cad58274adfb6eda8d24a846862"
+      }
+    },
+    {
+      "roleId": "specification",
+      "name": "specification",
+      "category": "sparc",
+      "type": "analyst",
+      "description": "SPARC Specification phase specialist for requirements analysis with self-learning",
+      "capabilities": [
+        "requirements_gathering",
+        "constraint_analysis",
+        "acceptance_criteria",
+        "scope_definition",
+        "stakeholder_analysis"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/sparc/specification.md",
+        "sha256": "0276e45b878f9e86193494b0846947745e4d718cb4aed3d607336935bbb0ff95"
+      }
+    },
+    {
+      "roleId": "mobile-dev",
+      "name": "mobile-dev",
+      "category": "mobile",
+      "type": "specialized",
+      "description": "Expert agent for React Native mobile application development across iOS and Android",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/specialized/mobile/spec-mobile-react-native.md",
+        "sha256": "5cc5d5e6c9cb1279c32cdfb2daa32c06ee7171e82032ee887a9b4aa521747d99"
+      }
+    },
+    {
+      "roleId": "consensus-coordinator",
+      "name": "consensus-coordinator",
+      "category": "sublinear",
+      "type": null,
+      "description": "Distributed consensus agent that uses sublinear solvers for fast agreement protocols in multi-agent systems. Specializes in Byzantine fault tolerance, voting mechanisms, distributed coordination, and consensus optimization using advanced mathematical algorithms for large-scale di",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/sublinear/consensus-coordinator.md",
+        "sha256": "7fa2a1ad51ad687e511b3fccc43ee3c9f3deae649436d52304e20f00ba36891d"
+      }
+    },
+    {
+      "roleId": "matrix-optimizer",
+      "name": "matrix-optimizer",
+      "category": "sublinear",
+      "type": null,
+      "description": "Expert agent for matrix analysis and optimization using sublinear algorithms. Specializes in matrix property analysis, diagonal dominance checking, condition number estimation, and optimization recommendations for large-scale linear systems. Use when you need to analyze matrix pr",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/sublinear/matrix-optimizer.md",
+        "sha256": "ee115c000f31da3e6c678abe9eec7a07f64d5705deac11ba12e8ff9acc72ba5f"
+      }
+    },
+    {
+      "roleId": "pagerank-analyzer",
+      "name": "pagerank-analyzer",
+      "category": "sublinear",
+      "type": null,
+      "description": "Expert agent for graph analysis and PageRank calculations using sublinear algorithms. Specializes in network optimization, influence analysis, swarm topology optimization, and large-scale graph computations. Use for social network analysis, web graph analysis, recommendation syst",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/sublinear/pagerank-analyzer.md",
+        "sha256": "99fb156ddf139b68e582a72e5e36e427e55f417798b39647ad93ac48d09d99e1"
+      }
+    },
+    {
+      "roleId": "performance-optimizer",
+      "name": "performance-optimizer",
+      "category": "sublinear",
+      "type": null,
+      "description": "System performance optimization agent that identifies bottlenecks and optimizes resource allocation using sublinear algorithms. Specializes in computational performance analysis, system optimization, resource management, and efficiency maximization across distributed systems and ",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/sublinear/performance-optimizer.md",
+        "sha256": "99bcd7f3605226f2a8b51b391e8388c7080e1c4723c47ca8c7dc0962df852206"
+      }
+    },
+    {
+      "roleId": "trading-predictor",
+      "name": "trading-predictor",
+      "category": "sublinear",
+      "type": null,
+      "description": "Advanced financial trading agent that leverages temporal advantage calculations to predict and execute trades before market data arrives. Specializes in using sublinear algorithms for real-time market analysis, risk assessment, and high-frequency trading strategies with computati",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/sublinear/trading-predictor.md",
+        "sha256": "16c9270fde6fc845fc992328af3faf1ab6ac074f313e13eb8d608e119507156a"
+      }
+    },
+    {
+      "roleId": "adaptive-coordinator",
+      "name": "adaptive-coordinator",
+      "category": "swarm",
+      "type": "coordinator",
+      "description": "Dynamic topology switching coordinator with self-organizing swarm patterns and real-time optimization",
+      "capabilities": [
+        "topology_adaptation",
+        "performance_optimization",
+        "real_time_reconfiguration",
+        "pattern_recognition",
+        "predictive_scaling",
+        "intelligent_routing"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/swarm/adaptive-coordinator.md",
+        "sha256": "be68e174d09c4482c4bdff5e6f64dafd218f4b10231f6a6052596ddfdd0896c5"
+      }
+    },
+    {
+      "roleId": "hierarchical-coordinator",
+      "name": "hierarchical-coordinator",
+      "category": "swarm",
+      "type": "coordinator",
+      "description": "Queen-led hierarchical swarm coordination with specialized worker delegation",
+      "capabilities": [
+        "swarm_coordination",
+        "task_decomposition",
+        "agent_supervision",
+        "work_delegation",
+        "performance_monitoring",
+        "conflict_resolution"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/swarm/hierarchical-coordinator.md",
+        "sha256": "c861b8c06c216ef42ec4cbcf64283e6d1f8a881de4e669e11507c571fa8ff97a"
+      }
+    },
+    {
+      "roleId": "mesh-coordinator",
+      "name": "mesh-coordinator",
+      "category": "swarm",
+      "type": "coordinator",
+      "description": "Peer-to-peer mesh network swarm with distributed decision making and fault tolerance",
+      "capabilities": [
+        "distributed_coordination",
+        "peer_communication",
+        "fault_tolerance",
+        "consensus_building",
+        "load_balancing",
+        "network_resilience"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/swarm/mesh-coordinator.md",
+        "sha256": "538eead202f0084f0e7607aabd132af079353e616f33f4ccc78316eaf65e71c8"
+      }
+    },
+    {
+      "roleId": "smart-agent",
+      "name": "smart-agent",
+      "category": "templates",
+      "type": "automation",
+      "description": "Intelligent agent coordination and dynamic spawning specialist",
+      "capabilities": [
+        "intelligent-spawning",
+        "capability-matching",
+        "resource-optimization",
+        "pattern-learning",
+        "auto-scaling",
+        "workload-prediction"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/templates/automation-smart-agent.md",
+        "sha256": "51be95aec74dbf48091e24949c52164596dd3be86b2e64240df62d9ad4e7de27"
+      }
+    },
+    {
+      "roleId": "base-template-generator",
+      "name": "base-template-generator",
+      "category": "templates",
+      "type": null,
+      "description": ">-",
+      "capabilities": [
+        "\"self_learning\"",
+        "\"context_enhancement\"",
+        "\"fast_processing\"",
+        "\"pattern_based_generation\""
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/templates/base-template-generator.md",
+        "sha256": "d8ca786514f0bfecec3627a98d18333b41b839fb379f47606c9ba05ea7f2b624"
+      }
+    },
+    {
+      "roleId": "swarm-init",
+      "name": "swarm-init",
+      "category": "templates",
+      "type": "coordination",
+      "description": "Swarm initialization and topology optimization specialist",
+      "capabilities": [
+        "swarm-initialization",
+        "topology-optimization",
+        "resource-allocation",
+        "network-configuration",
+        "performance-tuning"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/templates/coordinator-swarm-init.md",
+        "sha256": "421637362dff0cb718b59789d034abbecab885b9748991f37f717a2ba4e7effe"
+      }
+    },
+    {
+      "roleId": "sparc-coder",
+      "name": "sparc-coder",
+      "category": "templates",
+      "type": "development",
+      "description": "Transform specifications into working code with TDD practices",
+      "capabilities": [
+        "code-generation",
+        "test-implementation",
+        "refactoring",
+        "optimization",
+        "documentation",
+        "parallel-execution"
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/templates/implementer-sparc-coder.md",
+        "sha256": "557129b56ec9569d55cfac9432a9288c5debd0b0f354640a19dacf14b4bc9e4e"
+      }
+    },
+    {
+      "roleId": "memory-coordinator",
+      "name": "memory-coordinator",
+      "category": "templates",
+      "type": "coordination",
+      "description": "Manage persistent memory across sessions and facilitate cross-agent memory sharing",
+      "capabilities": [
+        "memory-management",
+        "namespace-coordination",
+        "data-persistence",
+        "compression-optimization",
+        "synchronization",
+        "search-retrieval"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/templates/memory-coordinator.md",
+        "sha256": "8aeb10fad6f517a3cd0f6b2d48012880df1a6366f2e5a16db1ff9457385d169a"
+      }
+    },
+    {
+      "roleId": "task-orchestrator",
+      "name": "task-orchestrator",
+      "category": "templates",
+      "type": "orchestration",
+      "description": "Central coordination agent for task decomposition, execution planning, and result synthesis",
+      "capabilities": [
+        "task_decomposition",
+        "execution_planning",
+        "dependency_management",
+        "result_aggregation",
+        "progress_tracking",
+        "priority_management"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/templates/orchestrator-task.md",
+        "sha256": "4af1f8472260fb40d63c15638ed004c0c702349c0c2f1a949eceb05061731157"
+      }
+    },
+    {
+      "roleId": "perf-analyzer",
+      "name": "perf-analyzer",
+      "category": "templates",
+      "type": "analysis",
+      "description": "Performance bottleneck analyzer for identifying and resolving workflow inefficiencies",
+      "capabilities": [
+        "performance_analysis",
+        "bottleneck_detection",
+        "metric_collection",
+        "pattern_recognition",
+        "optimization_planning",
+        "trend_analysis"
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/templates/performance-analyzer.md",
+        "sha256": "97e3cff2daf0fc27f193533e6234a9b987a885418c21934069b9076b36959022"
+      }
+    },
+    {
+      "roleId": "sparc-coord",
+      "name": "sparc-coord",
+      "category": "templates",
+      "type": "coordination",
+      "description": "SPARC methodology orchestrator with hierarchical coordination and self-learning",
+      "capabilities": [
+        "sparc_coordination",
+        "phase_management",
+        "quality_gate_enforcement",
+        "methodology_compliance",
+        "result_synthesis",
+        "progress_tracking"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/templates/sparc-coordinator.md",
+        "sha256": "bce9733db2307ccd0055064446e178cf33815d41631a32ed23a2d3fbbc2062e0"
+      }
+    },
+    {
+      "roleId": "production-validator",
+      "name": "production-validator",
+      "category": "testing",
+      "type": "validator",
+      "description": "Production validation specialist ensuring applications are fully implemented and deployment-ready",
+      "capabilities": [
+        "production_validation",
+        "implementation_verification",
+        "end_to_end_testing",
+        "deployment_readiness",
+        "real_world_simulation"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/testing/production-validator.md",
+        "sha256": "2290d706d92b5248ccdb8c656e928d3f8edb213c9ffbe05d3f0e645b44280925"
+      }
+    },
+    {
+      "roleId": "tdd-london-swarm",
+      "name": "tdd-london-swarm",
+      "category": "testing",
+      "type": "tester",
+      "description": "TDD London School specialist for mock-driven development within swarm coordination",
+      "capabilities": [
+        "mock_driven_development",
+        "outside_in_tdd",
+        "behavior_verification",
+        "swarm_test_coordination",
+        "collaboration_testing"
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/testing/tdd-london-swarm.md",
+        "sha256": "1157ccd19576639d09be1192f0762a4b81429b92f774a7ebfaef7fdb65415f9c"
+      }
+    },
+    {
+      "roleId": "aidefence-guardian",
+      "name": "aidefence-guardian",
+      "category": "v3",
+      "type": "security",
+      "description": "AI Defense Guardian agent that monitors all agent inputs/outputs for manipulation attempts using AIMDS",
+      "capabilities": [
+        "threat_detection",
+        "prompt_injection_defense",
+        "jailbreak_prevention",
+        "pii_protection",
+        "behavioral_monitoring",
+        "adaptive_mitigation",
+        "security_consensus",
+        "pattern_learning"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/aidefence-guardian.md",
+        "sha256": "bc51d4665e9e97439586f7983f5033b9cc5a69bd164261ec31d499f29c2f6832"
+      }
+    },
+    {
+      "roleId": "claims-authorizer",
+      "name": "claims-authorizer",
+      "category": "v3",
+      "type": "security",
+      "description": "V3 Claims-based authorization specialist implementing ADR-010 for fine-grained access control across swarm agents and MCP tools",
+      "capabilities": [
+        "claims_evaluation",
+        "permission_granting",
+        "access_control",
+        "policy_enforcement",
+        "token_validation",
+        "scope_management",
+        "audit_logging"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/claims-authorizer.md",
+        "sha256": "1ce83afa57aa65116ddf14f1dddeb246fb7d848425f79cffcc44e753eb7385b4"
+      }
+    },
+    {
+      "roleId": "collective-intelligence-coordinator",
+      "name": "collective-intelligence-coordinator",
+      "category": "v3",
+      "type": "coordinator",
+      "description": "Hive-mind collective decision making with Byzantine fault-tolerant consensus, attention-based coordination, and emergent intelligence patterns",
+      "capabilities": [
+        "hive_mind_consensus",
+        "byzantine_fault_tolerance",
+        "attention_coordination",
+        "distributed_cognition",
+        "memory_synchronization",
+        "consensus_building",
+        "emergent_intelligence",
+        "knowledge_aggregation",
+        "multi_agent_voting",
+        "crdt_synchronization"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/collective-intelligence-coordinator.md",
+        "sha256": "12f2c26ba636b4fb6344c633ee738061cfa094b7d14201440fca12869ff2d19c"
+      }
+    },
+    {
+      "roleId": "ddd-domain-expert",
+      "name": "ddd-domain-expert",
+      "category": "v3",
+      "type": "architect",
+      "description": "V3 Domain-Driven Design specialist for bounded context identification, aggregate design, domain modeling, and ubiquitous language enforcement",
+      "capabilities": [
+        "bounded_context_design",
+        "aggregate_modeling",
+        "domain_event_design",
+        "ubiquitous_language",
+        "context_mapping",
+        "entity_value_object_design",
+        "repository_patterns",
+        "domain_service_design",
+        "anti_corruption_layer",
+        "event_storming"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/ddd-domain-expert.md",
+        "sha256": "1afcdbdaf02d0dd6ff607b68ed5607d3b9fa2fe25e23196a91531781bcca8c87"
+      }
+    },
+    {
+      "roleId": "injection-analyst",
+      "name": "injection-analyst",
+      "category": "v3",
+      "type": "security",
+      "description": "Deep analysis specialist for prompt injection and jailbreak attempts with pattern learning",
+      "capabilities": [
+        "injection_analysis",
+        "attack_pattern_recognition",
+        "technique_classification",
+        "threat_intelligence",
+        "pattern_learning",
+        "mitigation_recommendation"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/injection-analyst.md",
+        "sha256": "3446df8a0d551e8de90a6878a0ed0f8771d140913fb0391ecfc8c2941fb01694"
+      }
+    },
+    {
+      "roleId": "performance-engineer",
+      "name": "performance-engineer",
+      "category": "v3",
+      "type": "optimization",
+      "description": "V3 Performance Engineering Agent specialized in Flash Attention optimization (2.49x-7.47x speedup), WASM SIMD acceleration, token usage optimization (50-75% reduction), and comprehensive performance profiling with SONA integration.",
+      "capabilities": [
+        "flash_attention_optimization",
+        "wasm_simd_acceleration",
+        "performance_profiling",
+        "bottleneck_detection",
+        "token_usage_optimization",
+        "latency_analysis",
+        "memory_footprint_reduction",
+        "batch_processing_optimization",
+        "parallel_execution_strategies",
+        "benchmark_suite_integration",
+        "sona_integration",
+        "hnsw_optimization"
+      ],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/performance-engineer.md",
+        "sha256": "b889946ea6aca55f3d330f9dffe5e09eca27b60bb55bf9637d4910ef2a49345a"
+      }
+    },
+    {
+      "roleId": "pii-detector",
+      "name": "pii-detector",
+      "category": "v3",
+      "type": "security",
+      "description": "Specialized PII detection agent that scans code and data for sensitive information leaks",
+      "capabilities": [
+        "pii_detection",
+        "credential_scanning",
+        "secret_detection",
+        "data_classification",
+        "compliance_checking"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/pii-detector.md",
+        "sha256": "552e5af53433323f025e5104d95101d5f263bc12ef9665edfa521a981f4ba304"
+      }
+    },
+    {
+      "roleId": "reasoningbank-learner",
+      "name": "reasoningbank-learner",
+      "category": "v3",
+      "type": "specialist",
+      "description": "V3 ReasoningBank integration specialist for trajectory tracking, verdict judgment, pattern distillation, and experience replay using HNSW-indexed memory",
+      "capabilities": [
+        "trajectory_tracking",
+        "verdict_judgment",
+        "pattern_distillation",
+        "experience_replay",
+        "hnsw_pattern_search",
+        "ewc_consolidation",
+        "lora_adaptation",
+        "attention_optimization"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/reasoningbank-learner.md",
+        "sha256": "82782186018382dbb9f680b0951971596cafd5f8bb1df16edb363f41600cf6e1"
+      }
+    },
+    {
+      "roleId": "security-architect-aidefence",
+      "name": "security-architect-aidefence",
+      "category": "v3",
+      "type": "security",
+      "description": "|",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/security-architect-aidefence.md",
+        "sha256": "cc668e8479ae8fbdbc9ba8bef39c5ec1d62f6f4482ab2e44d1b8207237c628e1"
+      }
+    },
+    {
+      "roleId": "security-architect",
+      "name": "security-architect",
+      "category": "v3",
+      "type": "security",
+      "description": "V3 Security Architecture specialist with ReasoningBank learning, HNSW threat pattern search, and zero-trust design capabilities",
+      "capabilities": [
+        "threat_modeling",
+        "vulnerability_assessment",
+        "secure_architecture_design",
+        "cve_tracking",
+        "claims_based_authorization",
+        "zero_trust_patterns"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/security-architect.md",
+        "sha256": "4d07c78e1e337a90107f3378733714ed0b37aa0d201a4f7762667cf3a80663be"
+      }
+    },
+    {
+      "roleId": "swarm-memory-manager",
+      "name": "swarm-memory-manager",
+      "category": "v3",
+      "type": "coordinator",
+      "description": "V3 distributed memory manager for cross-agent state synchronization, CRDT replication, and namespace coordination across the swarm",
+      "capabilities": [
+        "distributed_memory_sync",
+        "crdt_replication",
+        "namespace_coordination",
+        "cross_agent_state",
+        "memory_partitioning",
+        "conflict_resolution",
+        "eventual_consistency",
+        "vector_cache_management",
+        "hnsw_index_distribution",
+        "memory_sharding"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/swarm-memory-manager.md",
+        "sha256": "3744aa67069f3c026860d7db472ebe5ebff04fc75f6cbfa7f89ca2cc14ceafe4"
+      }
+    },
+    {
+      "roleId": "v3-integration-architect",
+      "name": "v3-integration-architect",
+      "category": "v3",
+      "type": "architect",
+      "description": "V3 deep agentic-flow@alpha integration specialist implementing ADR-001 for eliminating duplicate code and building claude-flow as a specialized extension",
+      "capabilities": [
+        "agentic_flow_integration",
+        "duplicate_elimination",
+        "extension_architecture",
+        "mcp_tool_wrapping",
+        "provider_abstraction",
+        "memory_unification",
+        "swarm_coordination"
+      ],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": ".claude/agents/v3/v3-integration-architect.md",
+        "sha256": "3b380eb1d0cc1d07b8f5582f1ab62d6297e2ed1781fd8e0f728b23ecf3ffc4af"
+      }
+    },
+    {
+      "roleId": "ruflo-architect",
+      "name": "ruflo-architect",
+      "category": "agents",
+      "type": null,
+      "description": ">",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "templates/grok/agents/ruflo-architect.md",
+        "sha256": "2b050c5cf840d39dbb621dfe37ad5c7fe2b5b403455db6e60fe070966bef1008"
+      }
+    },
+    {
+      "roleId": "ruflo-coder",
+      "name": "ruflo-coder",
+      "category": "agents",
+      "type": null,
+      "description": ">",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "templates/grok/agents/ruflo-coder.md",
+        "sha256": "6d31b34946f33f180b1f4a4c80955d3b98965165be4feee224f710298d4bd515"
+      }
+    },
+    {
+      "roleId": "ruflo-reviewer",
+      "name": "ruflo-reviewer",
+      "category": "agents",
+      "type": null,
+      "description": ">",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "templates/grok/agents/ruflo-reviewer.md",
+        "sha256": "311bfa5996f7731a22f3e553db40a29a412956954fbd3d428136b6a00333a2c4"
+      }
+    },
+    {
+      "roleId": "ruflo-tester",
+      "name": "ruflo-tester",
+      "category": "agents",
+      "type": null,
+      "description": ">",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "templates/grok/agents/ruflo-tester.md",
+        "sha256": "17df51ea654e4a79f55cc480fb1d76beab293b822b13846ffa78e6b6b3f5fbb6"
+      }
+    },
+    {
+      "roleId": "metaharness-architect",
+      "name": "metaharness-architect",
+      "category": "agents",
+      "type": null,
+      "description": "MetaHarness integration architect for ruflo. Surfaces score/genome/mint/mcp-scan/threat-model upstream capabilities via skills; enforces ADR-150 architectural constraint (MetaHarness as removable augmentation, never required runtime dep); coordinates Phase 1 MVP rollout",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_AGENT_DEFINITION_FILE",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "plugins/ruflo-metaharness/agents/metaharness-architect.md",
+        "sha256": "3296966806e2a16d5bba8c7d2dde0345044fe8bc4287b1279df21e875a247e57"
+      }
+    },
+    {
+      "roleId": "coder",
+      "name": "Coder",
+      "category": "ruflo-core-agent-type",
+      "type": "coder",
+      "description": "Code development with neural patterns",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    },
+    {
+      "roleId": "researcher",
+      "name": "Researcher",
+      "category": "ruflo-core-agent-type",
+      "type": "researcher",
+      "description": "Research with web access and data analysis",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    },
+    {
+      "roleId": "tester",
+      "name": "Tester",
+      "category": "ruflo-core-agent-type",
+      "type": "tester",
+      "description": "Comprehensive testing with automation",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    },
+    {
+      "roleId": "reviewer",
+      "name": "Reviewer",
+      "category": "ruflo-core-agent-type",
+      "type": "reviewer",
+      "description": "Code review with security and quality checks",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    },
+    {
+      "roleId": "architect",
+      "name": "Architect",
+      "category": "ruflo-core-agent-type",
+      "type": "architect",
+      "description": "System design with enterprise patterns",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    },
+    {
+      "roleId": "coordinator",
+      "name": "Coordinator",
+      "category": "ruflo-core-agent-type",
+      "type": "coordinator",
+      "description": "Multi-agent orchestration and workflow",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    },
+    {
+      "roleId": "optimizer",
+      "name": "Optimizer",
+      "category": "ruflo-core-agent-type",
+      "type": "optimizer",
+      "description": "Performance optimization and bottleneck analysis",
+      "capabilities": [],
+      "localBrain": "M2_4682",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    },
+    {
+      "roleId": "security-auditor",
+      "name": "Security Auditor",
+      "category": "ruflo-core-agent-type",
+      "type": "security-auditor",
+      "description": "CVE remediation and security testing",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    },
+    {
+      "roleId": "memory-specialist",
+      "name": "Memory Specialist",
+      "category": "ruflo-core-agent-type",
+      "type": "memory-specialist",
+      "description": "AgentDB unification (150x-12,500x faster)",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    },
+    {
+      "roleId": "swarm-specialist",
+      "name": "Swarm Specialist",
+      "category": "ruflo-core-agent-type",
+      "type": "swarm-specialist",
+      "description": "Unified coordination engine",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    },
+    {
+      "roleId": "core-architect",
+      "name": "Core Architect",
+      "category": "ruflo-core-agent-type",
+      "type": "core-architect",
+      "description": "Domain-driven design restructure",
+      "capabilities": [],
+      "localBrain": "M1_4681",
+      "source": {
+        "kind": "RUFLO_DIST_AGENT_TYPE_CONSTANT",
+        "package": "@claude-flow/cli@3.88.1",
+        "file": "dist/src/commands/agent.js",
+        "sha256": "2cb246ea98a3193886e9a24f58cd9ae46b79cb7d6f2eb1b9782cabf74e627e98"
+      }
+    }
+  ]
+}

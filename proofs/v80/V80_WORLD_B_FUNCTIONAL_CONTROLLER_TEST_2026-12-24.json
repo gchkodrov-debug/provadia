@@ -1,0 +1,168 @@
+{
+ "schema": "PROVADIA_V80_WORLD_B_FUNCTIONAL_TEST",
+ "ranUtc": "2026-12-24T22:47Z",
+ "runner": "proofs/v80/worldB_test_scripts/functest.mjs (headless Chrome SwiftShader, harness.html importing the two World B modules + three r187)",
+ "note": "Raw output captured verbatim from the run; drive speeds are low because SwiftShader renders ~2-3 fps and the controller clamps dt to 50 ms (simulation time runs slower than wall time).",
+ "result": {
+  "driveAfterW": {
+   "hud": "AURELIAN GT COUPE \u00b7 360\u00b0 CHASE\nSPEED 5 km/h \u00b7 D\nACCEL 0.84 g \u00b7 STEER 0.0\u00b0 \u00b7 YAW 0.0\u00b0/s\nSW-231 solving\u2026",
+   "mode": "drive",
+   "cam": [
+    -55.028393518073685,
+    2.8734077571995607,
+    968
+   ]
+  },
+  "driveAfterSteer": {
+   "hud": "AURELIAN GT COUPE \u00b7 360\u00b0 CHASE\nSPEED 8 km/h \u00b7 D\nACCEL 0.84 g \u00b7 STEER 13.8\u00b0 \u00b7 YAW 11.3\u00b0/s\nSW-231 @10 km/h \u00b7 drag 3 N \u00b7 1.3 kW \u00b7 132 Wh/km \u00b7 range 660 km"
+  },
+  "camToggle": "DRIVE \u00b7 AURELIAN GT COUPE \u00b7 COCKPIT",
+  "afterExit": {
+   "mode": "walk",
+   "zone": "quarter",
+   "bus": {
+    "s": 14578,
+    "v": 0.94,
+    "state": "drive",
+    "stop": "GP01_PADDOCK"
+   },
+   "maglev": {
+    "x": 0,
+    "kmh": 0,
+    "state": "dwell"
+   },
+   "ai": [
+    245,
+    264,
+    284,
+    303
+   ]
+  },
+  "bus": {
+   "mode": "ride",
+   "zone": "bus",
+   "bus": {
+    "s": 14608,
+    "v": 0,
+    "state": "dwell",
+    "stop": "GP01_PADDOCK"
+   },
+   "maglev": {
+    "x": 0,
+    "kmh": 0,
+    "state": "dwell"
+   },
+   "ai": [
+    245,
+    264,
+    284,
+    303
+   ]
+  },
+  "busHud": "PROVADIA PANORAMIC SHUTTLE \u00b7 DOORS OPEN\nNOW: GP-01 Paddock\nNEXT STOP: W15 Agents' Plaza\n0.92 km \u00b7 0 km/h \u00b7 ETA 1.0 min\nSTOPS: Grand \u00b7 District \u00b7 Orbital \u00b7 GP-01 \u00b7 W15 \u00b7 High-Rise",
+  "mag": {
+   "state": {
+    "x": 2068,
+    "kmh": 420,
+    "state": "run"
+   },
+   "hud": "420 km/h GLASS-VIADUCT MAGLEV\nSPEED 420 km/h \u00b7 0.00 m/s\u00b2\nNEXT: ORBITAL STARPORT \u00b7 4.93 km\nSW-235 MAGLEV_AERO_LEVITATION_CURVE_RADIUS_HOVER_RESERVE_235\n@420 km/h: drag 13.1 kN \u00b7 aero 1.52 MW \u00b7 traction 1.90 MW \u00b7 levitation 5.4% \u00b7 min curve R 4.41 km \u00b7 3.68 kWh/seat \u00b7 hover reserve 79.4 min \u00b7 0.06 ms"
+  },
+  "deed": {
+   "skuId": "VEH-GT-AURELIAN-01",
+   "title": "PROVADIA Aurelian GT Coupe \u2014 Vehicle Ownership Deed",
+   "assetType": "VEHICLE_GT_COUPE",
+   "regime": "REGIME_B_CRYPTO_ONLY",
+   "rails": [
+    "SOLANA_PROVADIA_COIN",
+    "CHAIN_777111"
+   ],
+   "openedAtMs": 23243,
+   "via": "v80-fallback-2rail",
+   "fiatButtonsRendered": 0,
+   "cryptoButtonsRendered": 2
+  },
+  "launch0": true,
+  "launch1": {
+   "phase": "ascent",
+   "t": 7.18,
+   "alt": 53,
+   "speed": 32
+  },
+  "solverLog": [
+   {
+    "sku": "SW-235",
+    "ok": true,
+    "httpStatus": 200,
+    "roundTripMs": 10,
+    "domainAlgorithm": "MAGLEV_AERO_LEVITATION_CURVE_RADIUS_HOVER_RESERVE_235",
+    "atMs": 6315
+   },
+   {
+    "sku": "SW-231",
+    "ok": true,
+    "httpStatus": 200,
+    "roundTripMs": 1119,
+    "domainAlgorithm": "EV_ROAD_LOAD_RANGE_OBD2_CAN_CRC15_231",
+    "atMs": 7447
+   },
+   {
+    "sku": "SW-231",
+    "ok": true,
+    "httpStatus": 200,
+    "roundTripMs": 12,
+    "domainAlgorithm": "EV_ROAD_LOAD_RANGE_OBD2_CAN_CRC15_231",
+    "atMs": 11278
+   },
+   {
+    "sku": "SW-235",
+    "ok": true,
+    "httpStatus": 200,
+    "roundTripMs": 12,
+    "domainAlgorithm": "MAGLEV_AERO_LEVITATION_CURVE_RADIUS_HOVER_RESERVE_235",
+    "atMs": 19733
+   },
+   {
+    "sku": "SW-224",
+    "ok": true,
+    "httpStatus": 200,
+    "roundTripMs": 12,
+    "domainAlgorithm": "LAUNCH_ASCENT_ENERGY_DV_LAGRANGE_2STAGE_224",
+    "atMs": 23258
+   },
+   {
+    "sku": "SW-222",
+    "ok": true,
+    "httpStatus": 200,
+    "roundTripMs": 17,
+    "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+    "atMs": 23264
+   },
+   {
+    "sku": "SW-223",
+    "ok": true,
+    "httpStatus": 200,
+    "roundTripMs": 20,
+    "domainAlgorithm": "HOHMANN_VS_BIELLIPTIC_EDELBAUM_FINITE_BURN_223",
+    "atMs": 23268
+   },
+   {
+    "sku": "SW-225",
+    "ok": true,
+    "httpStatus": 200,
+    "roundTripMs": 20,
+    "domainAlgorithm": "CISLUNAR_SORTIE_LIFE_SUPPORT_DRAG_TLI_225",
+    "atMs": 23268
+   },
+   {
+    "sku": "BUNDLE-SUITE-AERO-400",
+    "ok": true,
+    "httpStatus": 200,
+    "roundTripMs": 20,
+    "domainAlgorithm": "WALKER_CONSTELLATION_COVERAGE_DEORBIT_BUNDLE_400",
+    "atMs": 23268
+   }
+  ],
+  "errors": []
+ }
+}

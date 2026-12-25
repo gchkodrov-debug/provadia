@@ -1,0 +1,396 @@
+{
+  "phase": "clientA",
+  "generatedAt": "2026-12-24T23:47:59.293Z",
+  "chrome": "/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome",
+  "base": "http://127.0.0.1:8946",
+  "steps": [
+    {
+      "name": "open world + loader slot",
+      "ok": true,
+      "ms": 28961,
+      "out": {
+        "remodelSlot": {
+          "status": "mounted",
+          "file": "./v80_dual_mode_remodel_studio.mjs",
+          "owner": "REMODEL_4_6",
+          "mountMs": 50
+        },
+        "stats": {
+          "version": "80.0.0-dual-mode-remodel-studio",
+          "opened": 0,
+          "aiCommands": 0,
+          "aiOps": 0,
+          "manualEdits": 0,
+          "saves": 0,
+          "saveErrors": 0,
+          "lastSave": null,
+          "lastError": null,
+          "sharedRemodelsRendered": 0,
+          "pollCount": 1,
+          "glbExports": 0,
+          "lastExportBytes": 0,
+          "glbImports": 0,
+          "launchers": [
+            "LIVING_MATRIX"
+          ],
+          "triMismatch": [],
+          "modelAssistCalls": 0,
+          "studioOpen": false,
+          "apiBase": "https://api.provadiacoin.com",
+          "coreVersion": "80.0.0-remodel-core"
+        }
+      }
+    },
+    {
+      "name": "launcher overlap 1920x1080 (LIVING_MATRIX)",
+      "ok": true,
+      "ms": 7,
+      "out": {
+        "found": true,
+        "rect": {
+          "x": 12,
+          "y": 246,
+          "w": 330,
+          "h": 33
+        },
+        "inViewport": true,
+        "coveredSamples": 0,
+        "covered": [],
+        "overlappingInteractive": 0,
+        "overlapPx": 0,
+        "hits": [],
+        "ignoredFullscreenLayers": [
+          "#viewport",
+          "#labels-layer",
+          "#hotspot-layer",
+          "#v80KineticCallouts"
+        ],
+        "auditScope": "all visible fixed/absolute/sticky elements + interactive controls (excluding layers > 50% of viewport)"
+      }
+    },
+    {
+      "name": "launcher overlap with Student Forge drawer OPEN (status-card minimised state)",
+      "ok": true,
+      "ms": 10119,
+      "out": {
+        "drawerOpen": {
+          "found": true,
+          "rect": {
+            "x": 12,
+            "y": 246,
+            "w": 330,
+            "h": 33
+          },
+          "inViewport": true,
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingInteractive": 0,
+          "overlapPx": 0,
+          "hits": [],
+          "ignoredFullscreenLayers": [
+            "#viewport",
+            "#labels-layer",
+            "#hotspot-layer",
+            "#v80KineticCallouts"
+          ],
+          "auditScope": "all visible fixed/absolute/sticky elements + interactive controls (excluding layers > 50% of viewport)"
+        },
+        "afterClose": {
+          "found": true,
+          "rect": {
+            "x": 12,
+            "y": 246,
+            "w": 330,
+            "h": 33
+          },
+          "inViewport": true,
+          "coveredSamples": 0,
+          "covered": [],
+          "overlappingInteractive": 0,
+          "overlapPx": 0,
+          "hits": [],
+          "ignoredFullscreenLayers": [
+            "#viewport",
+            "#labels-layer",
+            "#hotspot-layer",
+            "#v80KineticCallouts"
+          ],
+          "auditScope": "all visible fixed/absolute/sticky elements + interactive controls (excluding layers > 50% of viewport)"
+        }
+      }
+    },
+    {
+      "name": "open studio + claim parcel",
+      "ok": true,
+      "ms": 1856,
+      "out": {
+        "parcelId": "USEE-PLOT-R2C4",
+        "parts": 0
+      }
+    },
+    {
+      "name": "manual: wall + window (wall snap) + corinthian column + gizmo move",
+      "ok": true,
+      "ms": 14,
+      "out": {
+        "parts": [
+          "wall",
+          "window_mullion",
+          "column_corinthian",
+          "stair_spiral"
+        ],
+        "columnBefore": [
+          0,
+          0,
+          9.74
+        ],
+        "columnAfterMoveSnap": [
+          1,
+          0,
+          9.74
+        ],
+        "floorSnapY": 0,
+        "windowPos": [
+          -9,
+          0.9,
+          -10.215
+        ],
+        "wallPos": [
+          -8.5,
+          0,
+          -10.39
+        ],
+        "gizmoAttached": true,
+        "sceneTriangles": 1264,
+        "envelope": {
+          "ok": true,
+          "violations": [],
+          "triangles": 1264,
+          "maxY": 4
+        }
+      }
+    },
+    {
+      "name": "screenshot manual gizmo",
+      "ok": true,
+      "ms": 1020,
+      "out": "v80_remodel_manual_gizmo_1920x1080.png"
+    },
+    {
+      "name": "studio self-overlap 1920x1080",
+      "ok": true,
+      "ms": 4,
+      "out": {
+        "controls": 63,
+        "overlappingPairs": 0,
+        "examples": []
+      }
+    },
+    {
+      "name": "AI mode: Founder example → deterministic ops (one undoable entry)",
+      "ok": true,
+      "ms": 13,
+      "out": {
+        "cmd": "add 4 corinthian columns marble, a sunken glass floor over golden gears and an ocean-view terrace, warm 2700K",
+        "clauses": [
+          {
+            "text": "add 4 corinthian columns marble",
+            "rule": "ADD_PART:column_corinthian",
+            "ops": 4,
+            "errors": []
+          },
+          {
+            "text": "a sunken glass floor over golden gears",
+            "rule": "ADD_PART:floor_glass_gears",
+            "ops": 1,
+            "errors": []
+          },
+          {
+            "text": "an ocean-view terrace",
+            "rule": "ADD_PART:terrace",
+            "ops": 1,
+            "errors": []
+          },
+          {
+            "text": "warm 2700k",
+            "rule": "LIGHT_KELVIN",
+            "ops": 1,
+            "errors": []
+          }
+        ],
+        "unparsed": [],
+        "opsFromAi": 7,
+        "partsBefore": 4,
+        "partsAfter": 10,
+        "afterUndo": 4,
+        "afterRedo": 10,
+        "kelvin": 2700,
+        "history": [
+          {
+            "label": "add Wall 4 × 3 m",
+            "source": "MANUAL",
+            "ops": 1
+          },
+          {
+            "label": "add Mullioned glass window",
+            "source": "MANUAL",
+            "ops": 1
+          },
+          {
+            "label": "add Corinthian column",
+            "source": "MANUAL",
+            "ops": 1
+          },
+          {
+            "label": "add Spiral staircase",
+            "source": "MANUAL",
+            "ops": 1
+          },
+          {
+            "label": "translate p3",
+            "source": "MANUAL",
+            "ops": 1
+          },
+          {
+            "label": "🤖 add 4 corinthian columns marble, a sunken glass ",
+            "source": "AI",
+            "ops": 7
+          }
+        ],
+        "envelope": {
+          "ok": true,
+          "violations": [],
+          "triangles": 5260,
+          "maxY": 4
+        },
+        "sceneTriangles": 5260
+      }
+    },
+    {
+      "name": "screenshot AI mode",
+      "ok": true,
+      "ms": 523,
+      "out": "v80_remodel_ai_mode_1920x1080.png"
+    },
+    {
+      "name": "export .glb (GLTFExporter r187) + revalidate",
+      "ok": true,
+      "ms": 28,
+      "out": {
+        "bytes": 192520,
+        "triangles": 5260,
+        "valid": true
+      }
+    },
+    {
+      "name": "live save: forbidden public title is BLOCKED by moderation gate",
+      "ok": true,
+      "ms": 17,
+      "out": {
+        "status": 422,
+        "errorCode": "UGC_SAFETY_BLOCKED",
+        "rule": "DRUGS.CANNABIS_MARIJUANA"
+      }
+    },
+    {
+      "name": "live save: PUBLIC SHOWCASE signed delta",
+      "ok": true,
+      "ms": 19,
+      "out": {
+        "status": 200,
+        "deltaId": "RMD-769CB1C24172D549",
+        "deltaSha256": "a2f6a05384fb77c6c29101d06bbb3cb8e19eb789df7e259a7b507645e4b9fc61",
+        "localDeltaSha256": "a2f6a05384fb77c6c29101d06bbb3cb8e19eb789df7e259a7b507645e4b9fc61",
+        "stateSha256": "a48510e09e14104dd9140428de0521cb203117850689e69f76245e1ff5811762",
+        "signature": {
+          "algorithm": "Ed25519",
+          "keyId": "fdd99aa0a9ea097c",
+          "sigHexPrefix": "3a56e730b08ca555331bd184",
+          "publicKeySpkiHex": "302a300506032b65700321003ec87ea36fb2f7ac3c0914a979f41b96895b05d998831d06720d8bbc23351382"
+        },
+        "envelope": {
+          "triangles": 5260,
+          "maxY": 4,
+          "maxHeightM": 36,
+          "setbackM": 1.5
+        },
+        "moderation": {
+          "verdict": "APPROVED",
+          "receiptId": "MOD-d11aa39f-7b0b-453d-b242-4757b9e6c838"
+        },
+        "broadcast": {
+          "mode": "SPATIAL_CHUNK",
+          "chunk": [
+            4,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "live save: overhang edit rejected client-side AND server-side",
+      "ok": true,
+      "ms": 21,
+      "out": {
+        "localEnvelopeOk": false,
+        "codes": [
+          "OVERHANG_BEYOND_LOT"
+        ],
+        "saveOk": false
+      }
+    },
+    {
+      "name": "module stats",
+      "ok": true,
+      "ms": 2,
+      "out": {
+        "version": "80.0.0-dual-mode-remodel-studio",
+        "opened": 1,
+        "aiCommands": 1,
+        "aiOps": 7,
+        "manualEdits": 7,
+        "saves": 1,
+        "saveErrors": 1,
+        "lastSave": {
+          "parcelId": "USEE-PLOT-R2C4",
+          "deltaId": "RMD-769CB1C24172D549",
+          "deltaSha256": "a2f6a05384fb77c6c29101d06bbb3cb8e19eb789df7e259a7b507645e4b9fc61",
+          "stateSha256": "a48510e09e14104dd9140428de0521cb203117850689e69f76245e1ff5811762",
+          "visibility": "PUBLIC_SHOWCASE",
+          "sigHexPrefix": "3a56e730b08ca555"
+        },
+        "lastError": "UGC_SAFETY_BLOCKED",
+        "sharedRemodelsRendered": 0,
+        "pollCount": 4,
+        "glbExports": 1,
+        "lastExportBytes": 192520,
+        "glbImports": 0,
+        "launchers": [
+          "LIVING_MATRIX",
+          "STUDENT_FORGE"
+        ],
+        "triMismatch": [],
+        "modelAssistCalls": 0,
+        "studioOpen": true,
+        "apiBase": "https://api.provadiacoin.com",
+        "coreVersion": "80.0.0-remodel-core"
+      }
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ https://api.provadiacoin.com/api/citizen/cloud-state/remodel/save"
+  ],
+  "moduleErrors": [
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ https://api.provadiacoin.com/api/citizen/cloud-state/remodel/save"
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "passportSeed": "headless-remodel-clientA-my27parm",
+  "summary": {
+    "steps": 14,
+    "stepsOk": 14,
+    "consoleErrorsTotal": 1,
+    "moduleErrors": 1,
+    "pageErrors": 0
+  }
+}

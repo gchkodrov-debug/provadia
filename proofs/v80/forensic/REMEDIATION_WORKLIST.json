@@ -1,0 +1,123 @@
+{
+  "schema": "provadia.v80.forensic_remediation_worklist.v1",
+  "generatedAtUtc": "2026-12-24T21:45:00Z",
+  "source": "proofs/v80/forensic/PROVADIA_V1_TO_V79_COMPLETE_FORENSIC_AUDIT_AND_GAP_LEDGER_2026-12-24.json (item ids referenced below)",
+  "rules": [
+    "Lanes own disjoint file sets so independent workers can run in parallel; never edit a file owned by another lane.",
+    "0/17 frozen files: run `node scripts/verify_17_frozen_files.mjs` before and after every lane (expect failures 0).",
+    "Back up any hotbus/compiler/gateway/solver/checkout file to /opt/provadia/backups/code_history/<basename>.bak_<UTC> before editing.",
+    "Public site = GitHub Pages of origin/main. A repo change is only live on provadiacoin.com after the coordinator commits + pushes; api.provadiacoin.com changes are live after service restart / nginx reload.",
+    "Run `node scripts/scan_secrets_before_commit.mjs` before every commit (public repo). No secrets, *.env, credstore contents, tokens or personal emails in any file.",
+    "Zero fake receipts: every 'verify' step below must be executed and its real output recorded; if it cannot pass honestly, report NOT DONE."
+  ],
+  "lanes": [
+    {
+      "lane": "LANE-A_GIT_PARITY",
+      "owner": "coordinator / Phase A git-parity worker",
+      "v80Overlap": "Phase A: git parity + hygiene (in flight)",
+      "ownsFiles": ["server/**", "scripts/verify_17_frozen_files.mjs", "scripts/verify_git_to_live_server_parity.mjs", "scripts/scan_secrets_before_commit.mjs", "scripts/sync_legacy_live_mirror.mjs", "scripts/v80_*.mjs", "src/sovereign_director_supervisor_daemon_v79.mjs", "assets/trophies/**", ".gitignore", "softwares/app/*.html (commit only)", "v77-hypercity/* (commit only)"],
+      "items": [
+        {"prio": "P0", "ledgerIds": ["S-005", "S-006"], "action": "Commit + push the 514 modified tracked files together with assets/trophies/** (the modified v79_dual_model_multifloor_rpg_engine.mjs references /assets/trophies/*.glb which 404 on GitHub Pages today). Stage the 2 WAL sqlite deletions only if v72_organism/memory/*.sqlite-wal is in .gitignore.", "verify": ["node scripts/scan_secrets_before_commit.mjs  (expect 0 hits)", "git status --short | wc -l  (expect 0 after commit)", "curl -s -o /dev/null -w '%{http_code}' https://provadiacoin.com/assets/trophies/trophies_manifest_v80.json  (expect 200 after Pages deploy)"]},
+        {"prio": "P0", "ledgerIds": ["S-001", "S-002", "S-003"], "action": "Track server/opt_provadia/{v79,v78,forge,gateway,runpod_v79_universal_r1_entity_bundle} (respect new .gitignore excludes: node_modules, *.gguf, *.mp4, datasets jsonl, proof_screenshots), src/sovereign_director_supervisor_daemon_v79.mjs and the 7 untracked scripts.", "verify": ["git ls-files server | wc -l  (expect >0; currently 0)", "git ls-files --error-unmatch src/sovereign_director_supervisor_daemon_v79.mjs", "node scripts/verify_git_to_live_server_parity.mjs  (expect 0 drift for every systemd ExecStart under repo)"]},
+        {"prio": "P0", "ledgerIds": ["S-004"], "action": "Extend scripts/sync_legacy_live_mirror.mjs coverage to /opt/provadia/solnik-brain/{tts-gemini.mjs,tts-kokoro.mjs,tts-piper.mjs,tts_piper_worker.py,stt_worker.py,make-stt-msg.py,roundtrip.mjs} and /opt/provadia/api_v12/src/ruflo_v47_cleanroom.mjs; decide on comms-engine (173 MB) = mirror code only. Then commit server/legacy_live_mirror.", "verify": ["node scripts/sync_legacy_live_mirror.mjs && jq '.count' server/legacy_live_mirror/LEGACY_LIVE_MIRROR_MANIFEST.json  (expect >271)", "jq '[.rows[]|select(.secretHit==true)]|length' server/legacy_live_mirror/LEGACY_LIVE_MIRROR_MANIFEST.json  (expect 0)"]},
+        {"prio": "P1", "ledgerIds": ["S-013"], "action": "Copy all 35 /etc/systemd/system/provadia-* unit files (+ provadia-api-v12.service.d/v50-autonomy.conf) into server/systemd/. They contain env var NAMES only (verified for api-v12); re-check each with scan_secrets before commit.", "verify": ["ls server/systemd | wc -l  (expect >=36)", "for f in /etc/systemd/system/provadia-*; do cmp -s $f server/systemd/$(basename $f) || echo DRIFT $f; done  (expect no output)"]},
+        {"prio": "P1", "ledgerIds": ["S-014"], "action": "Copy /etc/nginx/sites-enabled/{api,brain,nexus,rpc}.provadiacoin.com, /etc/nginx/provadia-v12-api-locations.conf, /etc/nginx/conf.d/provadia-v12-zones.conf into server/nginx/. REDACT the capability-style /army-mcp/s/<hex>/ and /army-mcp/g/<hex>/ path segments in the brain vhost copy (they act as bearer URLs).", "verify": ["grep -c 'army-mcp/[sg]/[0-9a-f]\\{16,\\}' server/nginx/* (expect 0)", "nginx -t (unchanged host config)"]}
+      ]
+    },
+    {
+      "lane": "LANE-B_SOVEREIGN_LLM_AND_SPEND_POLICY",
+      "owner": "FOUNDER DECISION FIRST, then a single ops worker",
+      "v80Overlap": "later: local Whisper + Kokoro voice (v80 Prompt #2)",
+      "ownsFiles": ["/etc/systemd/system/provadia-solnik-brain.service (Environment)", "/etc/systemd/system/provadia-solnik.service (Environment)", "/etc/systemd/system/provadia-api-v12.service.d/*.conf", "/opt/provadia/solnik/server.js", "/opt/provadia/solnik-brain/solnik-brain.mjs"],
+      "items": [
+        {"prio": "P0", "ledgerIds": ["S-010"], "action": "Solnik :8730 and Solnik-brain :8750 report model claude-sonnet-5-5 (external paid LLM) and TTS_MODE=gemini (external). Propose: set TTS_MODE=piper (local /opt/provadia/piper, en_US-ryan) and route Solnik LLM to the local gateway http://127.0.0.1:4572/api/models/chat (Model #1). Do NOT read or move the API keys; only change mode env vars after Founder approval.", "verify": ["curl -s http://127.0.0.1:8750/health  (expect tts:\"piper\", no external model)", "curl -s http://127.0.0.1:8730/health  (expect local model id)"]},
+        {"prio": "P0", "ledgerIds": ["S-009", "U-F218"], "action": "api_v12 :4535 model plant has 4 ACTIVE external roads (ollama.com gpt-oss:20b default, OpenRouter :free, NVIDIA NIM nemotron, HF router; ollama callsOk=33,580). Contradicts scripts/verify_zero_ollama_openrouter.mjs law. Propose: add a systemd drop-in disabling road import (remove the 4 names from the ImportCredential export loop or set PROVADIA_MODEL_ROADS=off if supported) and point fallback to LOCAL_DETERMINISTIC_VERIFIER / :4572. Founder must confirm File 218 agents may lose external models.", "verify": ["curl -s http://127.0.0.1:4535/api/models/router | jq '.activeRoadsCount'  (expect 0)", "node scripts/verify_zero_ollama_openrouter.mjs"]}
+      ]
+    },
+    {
+      "lane": "LANE-C_CANONICAL_WORLD_MOUNTING",
+      "owner": "frontend worker #1",
+      "v80Overlap": "none in Phase A; touches v77-hypercity (coordinate with later PBR/remodel-studio workers)",
+      "ownsFiles": ["v77-hypercity/v80_archive_portal_registry.mjs (NEW)", "v77-hypercity/v79_genesis_to_head_nothing_left_behind_hub.mjs"],
+      "items": [
+        {"prio": "P1", "ledgerIds": ["U-W29", "U-V65", "U-LEG", "U-PAG", "U-QS"], "action": "Create v80_archive_portal_registry.mjs: data-only list of every built route that returns 200 on GitHub Pages but has 0 references from / and the v77 bundle (31 W-world pages, 16 v65 suite routes, 17 legacy hubs incl. /computer/ (File 298 workbench) and /vault-quote/ (1,086-video Quote Studio), 45 legacy single pages). Import it from the Nothing-Left-Behind hub and render a searchable 'Archive Portals' panel with real <a href> links (same-tab, Citizen Passport preserved). Do not modify frozen files or the front-of-house plate.", "verify": ["python3 <auditor>/scratch/refcrawl.py index.html v77-hypercity/index.html  -> re-run unreferenced-route count (expect 0 of the 200-status routes)", "headless Chrome: open /v77-hypercity/, open hub, click 3 random portals, expect HTTP 200 + no console errors", "node scripts/verify_17_frozen_files.mjs (failures 0)"]}
+      ]
+    },
+    {
+      "lane": "LANE-D_API_ROUTING_FIX",
+      "owner": "ops worker (nginx only)",
+      "v80Overlap": "Phase A skills/shield (shield routes)",
+      "ownsFiles": ["/etc/nginx/provadia-v12-api-locations.conf", "server/nginx/provadia-v12-api-locations.conf"],
+      "items": [
+        {"prio": "P1", "ledgerIds": ["M-API"], "action": "Client calls /api/security/sessions/list; src/security/shield_http_routes_v79.mjs serves /api/{security,shield}/* inside :4578, but nginx only proxies ^~ /api/shield/ to :4578 so /api/security/* falls through to legacy :4535 -> 404. Add `location ^~ /api/security/ { proxy_pass http://127.0.0.1:4578; ... }` mirroring the /api/shield/ block (same headers/CORS), nginx -t, reload.", "verify": ["curl -s https://api.provadiacoin.com/api/security/sessions/list?passportId=x  (expect 401/SHIELD_SESSION_REQUIRED JSON, not 404)"]}
+      ]
+    },
+    {
+      "lane": "LANE-E_COMMERCE_LAW",
+      "owner": "commerce worker (single owner of the checkout file)",
+      "v80Overlap": "later: vehicles / #336 naval / commerce",
+      "ownsFiles": ["v72_organism/runtime/live_stripe_paypal_4rail_service.mjs"],
+      "items": [
+        {"prio": "P1", "ledgerIds": ["M-REG"], "action": "Two-Regime law: virtual vehicles are Regime B (Coin / Chain 777111 only). Add vehicle prefixes (e.g. VEH-, GP-01, HYPERCAR-, EVTOL-, SKYCAR-, VESSEL-, YACHT-, SUB-, SHIP-, SW336-HULL-) to REGIME_B_PREFIXES and types ('vehicle','hypercar','evtol','skycar','vessel','yacht','submersible','aircraft') to REGIME_B_TYPES. Software licences (incl. #336 suite licence, WA03 $245/$196) stay Regime A.", "verify": ["POST /api/checkout/live/create-session {skuId:'VEH-TEST',rail:'stripe'} on 127.0.0.1:4578 (header x-provadia-prelive-gate:1 to bypass velocity limit) -> 403 ERR_REGIME_B_FIAT_FORBIDDEN", "same with rail 'chain_777111' -> not 403", "WA03-LIVING-MINT with rail stripe -> not 403"]},
+        {"prio": "P0-before-arming", "ledgerIds": ["U-002"], "action": "OJK-PDF-01..10 are priced Regime A SKUs but no PDF deliverable exists on host or in Drive (name search). Add purchasable:false / HTTP 409 OJK_DELIVERABLE_NOT_STAGED for these SKUs until real files are staged and hashed.", "verify": ["POST /api/checkout/live/create-session {skuId:'OJK-PDF-01',rail:'stripe'} -> 409", "find / -iname '*OJK*PDF*' (expect files present before flipping back)"]}
+      ]
+    },
+    {
+      "lane": "LANE-F_STATIC_ROUTE_HYGIENE",
+      "owner": "frontend worker #2 (new files only)",
+      "v80Overlap": "Phase A hygiene",
+      "ownsFiles": ["engines/index.html (NEW)", "downloads/index.html (NEW)", "legal/index.html (NEW)"],
+      "items": [
+        {"prio": "P2", "ledgerIds": ["M-IDX"], "action": "Add minimal index pages for /engines/, /downloads/, /legal/ listing the real files already in each directory (Citizen Passport UI, 'A PROVADIA Production.' credit). No invented links.", "verify": ["after push: curl -o /dev/null -w '%{http_code}' https://provadiacoin.com/{engines,downloads,legal}/  (expect 200 x3)"]}
+      ]
+    },
+    {
+      "lane": "LANE-G_DRIVE_IMPORTS",
+      "owner": "asset worker (new dirs only)",
+      "v80Overlap": "later: PBR / orbital / remodel studio may consume G-A1-06 GLBs",
+      "ownsFiles": ["assets/g_a1_06/** (NEW)", "assets/g_a1_03/** (NEW)", "v65_lamborghini_visuals/PROVADIA_EVERY_WORLD_4K_VIDEO_AND_ANIMATED_CINEMA_ENGINE_v65.html (NEW)", "v65_lamborghini_visuals/PROVADIA_V65_ALL_139_SOFTWARES_REAL_VAULT_VIDEO_SURFER_WORKSTATION.html (NEW)", "vault-quote/PROVADIA_1086_VIDEOS_FREE_VAULT_AND_CUSTOM_SOFTWARE_QUOTE_STUDIO_v65.html (NEW)", "docs/drive_archive/file218/** (NEW)"],
+      "items": [
+        {"prio": "P1", "ledgerIds": ["U-GA106"], "action": "gdrive readonly download the 8 G-A1-06-MECH-0N .glb (51-865 KB each), lab HTML (211,794 B), G_A1_06_SHA256SUMS.txt from folder 1GjtNw2b7evXYqMv4nu_K5Werj3oLEiss into assets/g_a1_06/; verify against SHA256SUMS; validate GLBs (Khronos validator as used for trophies).", "verify": ["sha256sum -c assets/g_a1_06/G_A1_06_SHA256SUMS.txt", "gltf validator 0 errors x8"]},
+        {"prio": "P2", "ledgerIds": ["U-V650", "U-QS", "U-GA103"], "action": "Download the 3 missing v65 HTML studios (4,399,253 B; 4,503,741 B; 1,536,940 B) + G-A1-03 workbench HTML (47,623 B) and their SHA256SUMS; verify; link them from LANE-C registry (coordinate: LANE-C adds entries after files land).", "verify": ["sha256sum -c against each package SHA256SUMS", "after push: each new URL 200 on GitHub Pages"]},
+        {"prio": "P3", "ledgerIds": ["U-F218"], "action": "Archive File 218 dossier/proof JSON + MD (FILE_218_*.json/.md, END-OF-DELIVERY_FILE_218.txt, SHA256SUMS_FILE_218.txt; all <25 KB) under docs/drive_archive/file218/ for provenance. Skip the 149 MB zip/mp4.", "verify": ["sha256sum -c SHA256SUMS_FILE_218.txt (for the files present)"]}
+      ]
+    },
+    {
+      "lane": "LANE-H_OBSERVABILITY",
+      "owner": "ops worker (after LANE-A commit lands, since file is under server/)",
+      "v80Overlap": "Phase A hygiene (systemd)",
+      "ownsFiles": ["server/opt_provadia/v79/watchdog_and_daily_pqc_backup.mjs"],
+      "items": [
+        {"prio": "P2", "ledgerIds": ["M-WD"], "action": "Watchdog exits 1 intermittently (servicesUp 6/7) from 4.5 s probe timeouts on CPU-bound model endpoints. Require 2 consecutive failures before marking a service down, and raise model probe timeout to 15 s (models are allowAutoRestart:false anyway).", "verify": ["journalctl -u provadia-v79-watchdog.service --since -30min | grep -c 'status=1/FAILURE'  (expect 0 while all ports healthy)"]},
+        {"prio": "P3", "ledgerIds": ["M-WR"], "action": "Document in CLAUDE.md that /var/www/provadiacoin is NOT the public site; optionally rsync the 8 stale webroot files from repo so api-host aliases never serve stale bytes.", "verify": ["re-run webroot-vs-repo sha comparison: diff count 0"]}
+      ]
+    },
+    {
+      "lane": "LANE-I_V80_LATER_PHASES",
+      "owner": "coordinator schedules (already in v80 plan)",
+      "v80Overlap": "PBR/vehicles/orbital/286 agents/voice/commerce/kinetic/#336 naval/remodel studio",
+      "ownsFiles": ["per v80 phase briefs"],
+      "items": [
+        {"prio": "P1", "ledgerIds": ["M-AGT", "U-LWIN"], "action": "Raise embodied agents 238 -> 286 (246 CLASS_07 + 30 LWIN-001 WA01..WA30 wardens + 10 specialists) per v80 Master Blueprint Prompt #2; LWIN has only SKILL.md + patrol ticks today.", "verify": ["/api/models/status w15Agents.totalEmbodiedAgents == 286"]},
+        {"prio": "P1", "ledgerIds": ["S-016"], "action": "Local Whisper + Kokoro voice: piper + faster-whisper exist; no Kokoro weights on host. Stage Kokoro-82M (Apache-2.0) only within $0.00 law.", "verify": ["solnik-brain /health tts:kokoro with local weights path"]},
+        {"prio": "P1", "ledgerIds": ["S-017"], "action": "RuFlo 98-agent swarm: not installed (no npm global, no vendor dir). Only the v72 read-only bridge + api_v12 ruflo_v47_cleanroom.mjs exist. /ruflo skill trigger pending (Phase A).", "verify": ["skills proof: /ruflo trigger realExecutorPass on both routes"]},
+        {"prio": "P1", "ledgerIds": ["M-REG"], "action": "#336 SUITE-OCEANIC-TRILLION-100: softwares/app/SW-336.html does not exist (404). Build after LANE-E vehicle/vessel Regime B rule lands.", "verify": ["https://provadiacoin.com/softwares/app/SW-336.html 200 after push; hotbus totalActivePurchasableSkus updated"]}
+      ]
+    },
+    {
+      "lane": "FOUNDER_ONLY",
+      "owner": "Founder (keys / RunPod GO / Guardian HOLD)",
+      "v80Overlap": "commerce, RunPod stop gate",
+      "ownsFiles": ["/opt/provadia/secrets/* (never touched by agents)"],
+      "items": [
+        {"prio": "FOUNDER", "ledgerIds": ["U-001"], "action": "Stripe + PayPal live keys (keysConfiguredByFounder=false; gate23 awaiting keys).", "verify": ["/api/checkout/live/health keysConfiguredByFounder true"]},
+        {"prio": "FOUNDER", "ledgerIds": ["U-003"], "action": "Telegram bot long-polling (telegramLongPollingActive=false).", "verify": ["/api/panel/support/status telegramLongPollingActive true"]},
+        {"prio": "FOUNDER", "ledgerIds": ["U-005", "U-006"], "action": "Golden Wall brick #1, PMUSD pool seed, OAuth doors 2-7 developer credentials.", "verify": ["solnik /health wall.bricks >= 1"]},
+        {"prio": "RUNPOD_GO", "ledgerIds": ["U-004", "U-007"], "action": "RunPod v79 universal R1 bundle + Model #3 training remain at $0.00 until explicit GO.", "verify": ["no RunPod API calls in logs"]},
+        {"prio": "FOUNDER", "ledgerIds": ["M-HAE01"], "action": "Decide whether HA-E01 v12.0 RC1 (Drive FILE_330) replaces live v11.5 (/ha_e01/) or stays on Guardian HOLD.", "verify": ["n/a until decision"]},
+        {"prio": "FOUNDER", "ledgerIds": ["S-009", "S-010"], "action": "Approve LANE-B (external LLM/TTS roads off).", "verify": ["see LANE-B"]}
+      ]
+    }
+  ],
+  "credit": "A PROVADIA Production."
+}

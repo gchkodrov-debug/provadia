@@ -1,0 +1,20 @@
+[Unit]
+Description=PROVADIA Members — Bricklayer registry front door
+After=network.target
+
+[Service]
+Type=simple
+User=provadia
+Group=provadia
+WorkingDirectory=/opt/provadia/members
+EnvironmentFile=/etc/provadia/members.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/provadia-members
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,209 @@
+{
+  "generatedAt": "2026-12-24T23:42:52.967Z",
+  "mode": "mobile",
+  "viewport": [
+    390,
+    844
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/panel/support/status",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/notifications/feed",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @/api/notifications/stream"
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    "404 /api/panel/support/status",
+    "404 /api/notifications/feed",
+    "404 /api/notifications/stream"
+  ],
+  "shots": [
+    "v80_tools_drawer_390x844.png"
+  ],
+  "steps": {
+    "counts": {
+      "total": 496,
+      "m1": 248,
+      "m2": 248,
+      "m3": {
+        "label": "MODEL #3 R1 BRAIN",
+        "baseModel": "DeepSeek-R1-Distill-Qwen-1.5B (Q4_K_M GGUF)",
+        "localPort": 4683,
+        "trainingStatus": "UNTRAINED BASE MODEL",
+        "plannedLoras": 511,
+        "loraStatus": "Awaiting RunPod — not started, $0.00 spent"
+      },
+      "pills": [
+        "M1 BRAIN (248)",
+        "M2 BRAIN (248)",
+        "M3 R1 BRAIN",
+        "TOOLS"
+      ]
+    },
+    "v80Loader": {
+      "ready": true,
+      "modules": {
+        "pbr": {
+          "status": "mounted",
+          "file": "./v80_pbr_materials_and_atmosphere.mjs",
+          "owner": "WORLD_A",
+          "mountMs": 1242
+        },
+        "architecture": {
+          "status": "mounted",
+          "file": "./v80_architecture_facades_highrises_and_interiors.mjs",
+          "owner": "WORLD_A",
+          "mountMs": 230
+        },
+        "characters": {
+          "status": "mounted",
+          "file": "./v80_rigged_characters_286.mjs",
+          "owner": "WORLD_A",
+          "mountMs": 117
+        },
+        "vehicles": {
+          "status": "mounted",
+          "file": "./v80_vehicles_transit_and_drive_controller.mjs",
+          "owner": "WORLD_B",
+          "mountMs": 1851
+        },
+        "starport": {
+          "status": "mounted",
+          "file": "./v80_starport_shuttle_and_orbital_city.mjs",
+          "owner": "WORLD_B",
+          "mountMs": 4844
+        },
+        "kinetic": {
+          "status": "mounted",
+          "file": "./v80_kinetic_living_signature.mjs",
+          "owner": "KINETIC",
+          "mountMs": 298
+        },
+        "remodel": {
+          "status": "mounted",
+          "file": "./v80_dual_mode_remodel_studio.mjs",
+          "owner": "REMODEL_4_6",
+          "mountMs": 1336
+        },
+        "commerce": {
+          "status": "mounted",
+          "file": "./v80_unified_commerce_ui.mjs",
+          "owner": "COMMERCE_4_3",
+          "mountMs": 48
+        },
+        "vaultPortals": {
+          "status": "mounted",
+          "file": "./v80_vault_video_portals.mjs",
+          "owner": "VAULT_6_2",
+          "mountMs": 7
+        }
+      }
+    },
+    "toolsHudHeadline": "M1 (248) | M2 (248) | M3 (R1)",
+    "consoleForm": {
+      "title": "ALL 496 TOOLS • LIVE WORKING CONSOLE | #222 (SUITE-AERO-100M-1B) — SUITE-AERO-100M-1B ($100M-$1B Airfoil, eVTOL & CubeSat Core)",
+      "fields": [
+        {
+          "k": "orbit1Km",
+          "kind": "number",
+          "optional": false,
+          "value": "300"
+        },
+        {
+          "k": "orbit2Km",
+          "kind": "number",
+          "optional": false,
+          "value": "600"
+        },
+        {
+          "k": "ispSec",
+          "kind": "number",
+          "optional": true,
+          "value": "220"
+        },
+        {
+          "k": "wetMassKg",
+          "kind": "number",
+          "optional": true,
+          "value": "12"
+        }
+      ]
+    },
+    "liveRuns": [
+      {
+        "sku": "SW-222",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 58,
+        "serverExecutionMs": 0.406,
+        "solverMs": 0.3379,
+        "receiptSha256": "8b5819a2e20d9ebe548471ce30fd894825d17649be2076b34a7185e944109c9e",
+        "input": {
+          "orbit1Km": 300,
+          "orbit2Km": 600
+        },
+        "rows": 18,
+        "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+        "status": "✓ COMPUTED • server execution 0.406 ms (solver 0.3379 ms) • round-trip 58 ms • receipt 8b5819a2e20d…"
+      },
+      {
+        "sku": "SW-222",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 17,
+        "serverExecutionMs": 0.168,
+        "solverMs": 0.1066,
+        "receiptSha256": "c2c096d10337b32ca693345d06a58b3f763498926e4ded82444e757e20ad62a5",
+        "input": {
+          "orbit1Km": 300,
+          "orbit2Km": 600
+        },
+        "rows": 18,
+        "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+        "status": "✓ COMPUTED • server execution 0.168 ms (solver 0.1066 ms) • round-trip 17 ms • receipt c2c096d10337…"
+      },
+      {
+        "sku": "SW-222",
+        "ok": true,
+        "httpStatus": 200,
+        "roundTripMs": 5,
+        "serverExecutionMs": 0.155,
+        "solverMs": 0.1048,
+        "receiptSha256": "9ba93c08449a2f9a4114a6a9016f07171d9b2061ffa838102bfe7cb8ea065fa0",
+        "input": {
+          "orbit1Km": 300,
+          "orbit2Km": 600
+        },
+        "rows": 18,
+        "domainAlgorithm": "HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+        "status": "✓ COMPUTED • server execution 0.155 ms (solver 0.1048 ms) • round-trip 5 ms • receipt 9ba93c08449a…"
+      }
+    ],
+    "resultRows": [
+      "domainAlgorithm HOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222",
+      "measuredLatencyMs 0.1048",
+      "circularVelocity1Ms 7,725.76",
+      "circularVelocity2Ms 7,557.87",
+      "transferSemiMajorAxisKm 6,828.137",
+      "transferEccentricity 0.021968",
+      "burn1DeltaVMs 84.4",
+      "burn2DeltaVMs 83.48",
+      "totalDeltaVMs 167.87 m/s",
+      "transferTimeMin 46.79 min",
+      "orbitalPeriod1Min 90.52",
+      "orbitalPeriod2Min 96.687"
+    ],
+    "toolsDrawer": {
+      "iframes": 0,
+      "videos": 0,
+      "youtubeMentions": 0,
+      "price149": 0,
+      "paywallPrices": 4,
+      "freeBadges": 4
+    }
+  },
+  "lastPhase": "done",
+  "elapsedMs": 28566,
+  "consoleErrorsFromMyModules": [],
+  "pageErrorsFromMyModules": [],
+  "failedRequestsFromMyModules": []
+}

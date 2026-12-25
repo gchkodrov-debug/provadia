@@ -1,0 +1,25 @@
+{
+  "schema": "provadia.sw336_cii_parameter_check.v1",
+  "checkedAtUtc": "2026-12-24T23:25:00Z",
+  "file": "server/opt_provadia/v79/solvers_495/SW-336.mjs (CII_REF, CII_Z)",
+  "references": [
+    "IMO MEPC.353(78) — 2022 Guidelines on the reference lines for use with operational carbon intensity indicators (CII Reference lines guidelines, G2)",
+    "IMO MEPC.354(78) — 2022 Guidelines on the operational carbon intensity rating of ships (CII rating guidelines, G4)",
+    "IMO MEPC.338(76) — reduction factors Z relative to the 2019 reference line"
+  ],
+  "method": "Coordinator compared every encoded value against the published IMO tables; ro-pax and cruise passenger values were additionally confirmed by web search against imo.org / imorules.com.",
+  "rows": [
+    {"shipType": "bulk_carrier", "encoded": {"a": 4745, "c": 0.622, "capacity": "DWT (capped at 279,000)", "dd": [0.86, 0.94, 1.06, 1.18]}, "matchesPublished": true},
+    {"shipType": "tanker", "encoded": {"a": 5247, "c": 0.610, "capacity": "DWT", "dd": [0.82, 0.93, 1.08, 1.28]}, "matchesPublished": true},
+    {"shipType": "container", "encoded": {"a": 1984, "c": 0.489, "capacity": "DWT", "dd": [0.83, 0.94, 1.07, 1.19]}, "matchesPublished": true},
+    {"shipType": "general_cargo", "encoded": {"a>=20000DWT": 31948, "c>=20000DWT": 0.792, "a<20000DWT": 588, "c<20000DWT": 0.3885, "dd": [0.83, 0.94, 1.06, 1.19]}, "matchesPublished": true},
+    {"shipType": "ro_pax", "encoded": {"a": 2023, "c": 0.460, "capacity": "GT", "dd": [0.72, 0.90, 1.12, 1.41]}, "matchesPublished": true, "webConfirmed": true},
+    {"shipType": "cruise_passenger", "encoded": {"a": 930, "c": 0.383, "capacity": "GT", "dd": [0.87, 0.95, 1.06, 1.16]}, "matchesPublished": true, "webConfirmed": true}
+  ],
+  "reductionFactorZ": {"encoded": {"2023": 5, "2024": 7, "2025": 9, "2026": 11}, "matchesPublished": true},
+  "verdict": "PASS — all encoded CII reference-line parameters, rating boundary vectors and Z factors match the published IMO values for the six offered ship types and years 2023-2026.",
+  "caveats": [
+    "Z factors for 2027-2030 were set by later IMO decisions and are outside the solver's accepted ciiYear range (2023-2026).",
+    "CII legally applies to ships >= 5,000 GT; the solver labels results for smaller craft as indicative, and approximates GT from moulded volume."
+  ]
+}

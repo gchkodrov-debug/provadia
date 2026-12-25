@@ -1701,7 +1701,7 @@
         live: false,
         mode: mode,
         mechanismStandard: 'PRODUCT_501_TRELLIS_BLENDER_ARTICULATED_GLB',
-        presentationRecipe: 'DALLAS_CLOUNCH_5_PHASE_SLOW_MOTION',
+        presentationRecipe: 'PROVADIA_LIVING_SIGNATURE_5_PHASE_SLOW_MOTION',
         count: 4,
         instruments: [
           { instrumentId: 'INST-HOME-01', name: 'Sovereign Coin Assayer', sourceFilmPack: 'coin_31_layers', glbPath: 'models/home_instruments/home_inst_01_sovereign_coin_assayer.glb' },
@@ -1922,8 +1922,8 @@
         live: false,
         mode: mode,
         agentId: 'AGENT_PANEL_TELEGRAM',
-        botHandle: '@OneJobKitsBot',
-        directUrl: 'https://t.me/OneJobKitsBot',
+        botHandle: '@ProvadiaSupportBot',
+        directUrl: 'https://t.me/ProvadiaSupportBot',
         messages: [],
       }, 200, mode));
     }
@@ -1932,8 +1932,8 @@
         ok: true,
         live: false,
         mode: mode,
-        botHandle: '@OneJobKitsBot',
-        reply: 'Offline preview — connect api.provadiacoin.com or open https://t.me/OneJobKitsBot directly.',
+        botHandle: '@ProvadiaSupportBot',
+        reply: 'Offline preview — connect api.provadiacoin.com or open https://t.me/ProvadiaSupportBot directly.',
       }, 200, mode));
     }
     if (method === 'GET' && (p === '/api/panel/support/status' || p === '/api/panel/support/tickets')) {

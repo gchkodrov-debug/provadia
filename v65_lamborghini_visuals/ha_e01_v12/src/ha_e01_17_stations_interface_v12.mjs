@@ -18,7 +18,7 @@ export const STATION_15_NINE_EXTERNAL_CHANNELS = Object.freeze([
   { id: 'ext-04-instagram', label: 'Instagram', handle: '@provadiacoin', url: 'https://www.instagram.com/provadiacoin' },
   { id: 'ext-05-pinterest', label: 'Pinterest', handle: '@provadiacoin', url: 'https://www.pinterest.com/provadiacoin' },
   { id: 'ext-06-reddit', label: 'Reddit', handle: 'r/provadia', url: 'https://www.reddit.com/r/provadia' },
-  { id: 'ext-07-telegram', label: 'Telegram Direct Message', handle: '@OneJobKitsBot', url: 'https://t.me/OneJobKitsBot' },
+  { id: 'ext-07-telegram', label: 'Telegram Direct Message', handle: '@ProvadiaSupportBot', url: 'https://t.me/ProvadiaSupportBot' },
   { id: 'ext-08-email', label: 'Support Email', handle: 'support@provadiacoin.com', url: 'mailto:support@provadiacoin.com' },
   { id: 'ext-09-trustpilot', label: 'Trustpilot Honest Reviews', handle: 'provadiacoin.com', url: 'https://www.trustpilot.com/review/provadiacoin.com' }
 ]);

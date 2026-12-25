@@ -1,0 +1,97 @@
+{
+  "schema": "provadia.v80.lexical_purity_denylist.v1",
+  "gates": [
+    "PG-019",
+    "PG-029"
+  ],
+  "encoding": "rot13",
+  "note": "Maintained deny-list for the PROVADIA lexical purity gate. Terms are ROT13-encoded so this file itself carries no plaintext external names. Add a term: rot13 it and append to the right category. Matching is case-insensitive on word boundaries. Allowed original PROVADIA terms are listed in allowedOriginalTerms (never flagged). A PROVADIA Production.",
+  "categories": {
+    "externalCreatorNames": [
+      "Pybhapu",
+      "Puevfgre Revpfba"
+    ],
+    "thirdPartyFranchiseTrademarks": [
+      "Bcgvzhf Cevzr",
+      "Nhgbobg",
+      "Nhgbobgf",
+      "Qrprcgvpba",
+      "Qrprcgvpbaf",
+      "Gbal Fgnex",
+      "Zneiry Fghqvbf",
+      "Zneiry Pbzvpf",
+      "Niratref",
+      "Jnxnaqn",
+      "Fcvqre-Zna",
+      "Fcvqrezna",
+      "Ongzna",
+      "Fgne Jnef",
+      "Wrqv",
+      "Zvyyraavhz Snypba",
+      "Uneel Cbggre",
+      "Ubtjnegf",
+      "Cbxrzba",
+      "Cbxézba",
+      "Avagraqb",
+      "Fhcre Znevb",
+      "Mryqn",
+      "Thaqnz",
+      "Fghqvb Tuvoyv",
+      "Ubjy'f Zbivat Pnfgyr",
+      "Qvfarl",
+      "Cvkne",
+      "Zvarpensg",
+      "Sbegavgr",
+      "Ubg Jurryf",
+      "Gaharqreoveqf",
+      "Cngrx Cuvyvccr",
+      "Nhqrznef Cvthrg",
+      "Ebyrk",
+      "Wnrtre-YrPbhygher"
+    ],
+    "youtubeHandlePatterns": [
+      "lbhghor\\.pbz/@(?!CEBINQVN)",
+      "lbhghor\\.pbz/p/",
+      "lbhghor\\.pbz/hfre/",
+      "lbhghor\\.pbz/punaary/"
+    ]
+  },
+  "allowedOriginalTerms": [
+    "PROVADIA Living Signature",
+    "Seven-Stage Horological Awakening",
+    "The Artifact Becomes the Architecture",
+    "AWAKEN SECRET SECOND LIFE",
+    "SOVEREIGN KINETIC MORPH",
+    "KINETIC CUTAWAY & WING MORPH",
+    "PRESENT PROJECT / PORTFOLIO IN 3D"
+  ],
+  "allowlist": [
+    {
+      "id": "AL-01-threejs-vendored-attribution-comments",
+      "pathRegex": "^(three|vendor/three|harmonic-atlas/vendor/three|the_arch/vendor/three)/build/three\\.(core|module|webgpu)(\\.min)?\\.js$",
+      "termIds": [
+        "externalCreatorNames:Puevfgre Revpfba",
+        "thirdPartyFranchiseTrademarks:Qvfarl"
+      ],
+      "lineMustMatch": "^\\s*(//|\\*)",
+      "justification": "Vendored MIT-licensed three.js builds (third-party code). The hits are upstream source-code attribution comments citing a computational-geometry textbook author and a published BRDF research paper. Modifying third-party code or its attribution text is not permitted; only comment lines (// or *) in these exact vendored build files are exempt."
+    },
+    {
+      "id": "AL-02-vendor-oss-coco-voice-testdata",
+      "pathRegex": "^v72_organism/vendor_oss/coco-voice/src-tauri/testdata/",
+      "termIds": [
+        "thirdPartyFranchiseTrademarks:Fgne Jnef"
+      ],
+      "justification": "Third-party vendored open-source project (vendor_oss/coco-voice) test fixture; upstream content is kept byte-identical and is never served or fed to PROVADIA models."
+    },
+    {
+      "id": "AL-03-brand-shield-reserved-handle-blocklist",
+      "pathRegex": "^(src/enterprise_brand_shield_v59\\.mjs|server/legacy_live_mirror/opt/provadia/api_v12/vps_api_server/provadia_v59_routes_mount\\.mjs)$",
+      "termIds": [
+        "thirdPartyFranchiseTrademarks:Ebyrk"
+      ],
+      "lineMustMatch": "^\\s*'@[a-z]+': ",
+      "justification": "Protective anti-squatting table of the Enterprise Brand Shield: the mark appears only as a RESERVED handle/canonical-domain row so that no citizen can register it. Removing it would weaken third-party IP protection. Only the table rows (lines starting with a quoted @handle key) in these two files are exempt. Founder may revoke by ROT13-encoding the table instead."
+    }
+  ]
+}

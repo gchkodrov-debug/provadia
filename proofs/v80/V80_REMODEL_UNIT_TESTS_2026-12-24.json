@@ -1,0 +1,158 @@
+{
+  "schema": "PROVADIA_V80_REMODEL_UNIT_TESTS",
+  "coreVersion": "80.0.0-remodel-core",
+  "ranAtUtc": "2026-12-25T00:07:59.177Z",
+  "node": "v22.23.5",
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "results": [
+    {
+      "name": "envelope accepts a valid in-setback build",
+      "pass": true,
+      "detail": {
+        "triangles": 960,
+        "maxY": 4
+      }
+    },
+    {
+      "name": "envelope rejects overhang onto street / neighbour",
+      "pass": true,
+      "detail": [
+        "OVERHANG_BEYOND_LOT"
+      ]
+    },
+    {
+      "name": "envelope rejects rotated overhang (45° wall near corner)",
+      "pass": true,
+      "detail": [
+        "SETBACK_VIOLATION"
+      ]
+    },
+    {
+      "name": "envelope rejects setback intrusion",
+      "pass": true,
+      "detail": [
+        "SETBACK_VIOLATION"
+      ]
+    },
+    {
+      "name": "envelope rejects maxHeightM",
+      "pass": true,
+      "detail": [
+        "MAX_HEIGHT_EXCEEDED"
+      ]
+    },
+    {
+      "name": "envelope rejects > 50,000 triangles per parcel",
+      "pass": true,
+      "detail": {
+        "triangles": 58368
+      }
+    },
+    {
+      "name": "undo/redo history holds exactly 50 steps",
+      "pass": true,
+      "detail": {
+        "undoSteps": 50,
+        "redoSteps": 50,
+        "floorKelvin": 2090,
+        "topStateSha256": "01943d0be15e25dfcd057da109169a18308d89c5b90275a07216c3b0006b1851"
+      }
+    },
+    {
+      "name": "RFC 8785 canonical JSON + stable delta hash",
+      "pass": true,
+      "detail": {
+        "deltaSha256": "ee55777101aa44bf8f5ed0881c374a69d3366ab13a8a2dbc161767cff9a39912",
+        "resultStateSha256": "fa97b295411b3f9205a2ca6ec59a9b33b3613a4cce35dbce46193673263c2ef8",
+        "ops": 6
+      }
+    },
+    {
+      "name": "GLB validator: accepts tiny glb, rejects script payload / oversize tris",
+      "pass": true,
+      "detail": {
+        "ok": 1,
+        "badErrors": [
+          "GLB_SCRIPT_PAYLOAD_FORBIDDEN"
+        ],
+        "bigTriangles": 50001
+      }
+    },
+    {
+      "name": "Mode A deterministic parse of the Founder example",
+      "pass": true,
+      "detail": [
+        "CONTEXT_ONLY",
+        "ADD_PART:column_corinthian",
+        "ADD_PART:floor_glass_gears",
+        "ADD_PART:terrace"
+      ]
+    },
+    {
+      "name": "route: claim plot (TOFU key once), second citizen blocked",
+      "pass": true,
+      "detail": {
+        "claimA": 200,
+        "reclaimWithoutKey": 401,
+        "claimB": 403
+      }
+    },
+    {
+      "name": "route: save signed canonical delta; Ed25519 verifies",
+      "pass": true,
+      "detail": {
+        "noKey": 401,
+        "status": 200,
+        "deltaSha256": "16ba3f6487d51be8913ae217fae86f51626c32aea883fa897e7d1d991460031c",
+        "stateSha256": "ae4208df04b8c42e18ce29a170307b78744c620a7104732fe74e920f717434ad",
+        "signatureVerified": true,
+        "moderation": "APPROVED",
+        "triangles": 3696
+      }
+    },
+    {
+      "name": "route: server rejects overhang delta (422 USEE001)",
+      "pass": true,
+      "detail": [
+        "OVERHANG_BEYOND_LOT"
+      ]
+    },
+    {
+      "name": "route: moderation gate blocks a forbidden public title",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "verdict": "REJECTED_POLICY_VIOLATION",
+        "rule": "DRUGS.CANNABIS_MARIJUANA"
+      }
+    },
+    {
+      "name": "route: nearby chunk stream returns the published remodel to another citizen",
+      "pass": true,
+      "detail": {
+        "chunk": [
+          3,
+          -1
+        ],
+        "remodels": 1,
+        "farRemodels": 0
+      }
+    },
+    {
+      "name": "route: WA13 free home is instanced per owner + deed-gated",
+      "pass": true,
+      "detail": {
+        "wa13": "INSTANCED_PER_OWNER",
+        "wa26WithoutDeed": "USEE001_NOT_DEED_OWNER"
+      }
+    },
+    {
+      "name": "route: base-state conflict detected (409)",
+      "pass": true,
+      "detail": "BASE_STATE_CONFLICT"
+    }
+  ],
+  "credit": "A PROVADIA Production."
+}

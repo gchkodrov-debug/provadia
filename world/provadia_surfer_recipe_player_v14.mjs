@@ -1,5 +1,5 @@
 /**
- * PROVADIA v14.0 (Files 209 & 210) — EXACT DALLAS CLOUNCH STEP-5 30FPS STILL-FRAME SURFER PLAYER + 29 LIVING TOOLS UI
+ * PROVADIA v14.0 (Files 209 & 210) — EXACT PROVADIA LIVING SIGNATURE STEP-5 30FPS STILL-FRAME SURFER PLAYER + 29 LIVING TOOLS UI
  *
  * Strictly obeys Files 109, 136, 209 & 210:
  * - ZERO video elements anywhere! Renders genuine Founder-rendered 30fps individual JPG still frames
@@ -52,7 +52,7 @@ export const SURFER_29_WORLDS_CANON = Object.freeze([
   { worldCode: 'W22', name: 'Eternal Gallery of NFTs', instrument: 'The Portrait in Air', packId: 'crystal_dominion', toolTitle: 'Provenance & Living Art Authenticator', defaultPrompt: 'Verify 1-of-1 Living Coin provenance metadata hash and archive permanence.' },
   { worldCode: 'W23', name: 'The Eternal Builders', instrument: 'The Bridge That Walks', packId: 'engineering_factory', toolTitle: 'Sky-Arch Structural Span Calculator', defaultPrompt: 'Compute parabolic arch tension for a 46m ocean span with 10m vertical rise.' },
   { worldCode: 'W24', name: 'The Infinite Academy', instrument: 'The Twin Rain', packId: 'eternal_archive_library', toolTitle: 'Socratic Civilization Tutor', defaultPrompt: 'Explain how Fourier harmonics and constant-product AMMs share conservation laws.' },
-  { worldCode: 'W25', name: 'The Eternal Spellforge', instrument: 'The Verb Comb', packId: 'crystal_dominion', toolTitle: 'Prompt Craft & Pipeline Compiler', defaultPrompt: 'Validate Dallas Clounch matched START/END prompt symmetry for a new instrument.' },
+  { worldCode: 'W25', name: 'The Eternal Spellforge', instrument: 'The Verb Comb', packId: 'crystal_dominion', toolTitle: 'Prompt Craft & Pipeline Compiler', defaultPrompt: 'Validate PROVADIA Living Signature matched START/END prompt symmetry for a new instrument.' },
   { worldCode: 'W26', name: 'The Vault of Eternity', instrument: 'The Strata Seal', packId: 'ancient_time_vault', toolTitle: 'SHA-256 Permanence & Checksum Sealer', defaultPrompt: 'Generate cryptographic seal integrity plan for multi-decade archive bundles.' },
   { worldCode: 'W27', name: 'The Crystal Dominion', instrument: 'The Crystal Grammar', packId: 'crystal_dominion', toolTitle: 'Crystalline Lattice & Photonic Modeler', defaultPrompt: 'Compute refractive dispersion across concentric obsidian-cyan optical rings.' },
   { worldCode: 'W28', name: 'Constellation of Minds', instrument: 'The Listening Harp', packId: 'harmonic_atlas_bronze', toolTitle: 'Collective Intelligence Resonance Map', defaultPrompt: 'Harmonize 6 named captains and 238 island specialists into one shared telemetry bus.' },
@@ -960,7 +960,7 @@ function injectSurferStyles() {
 }
 
 /**
- * Mounts the Dallas Clounch Step-5 30fps Still-Frame Canvas Surfer Stage + Live Living Tool Console
+ * Mounts the PROVADIA Living Signature Step-5 30fps Still-Frame Canvas Surfer Stage + Live Living Tool Console
  * inside any container element. NEVER creates a video element!
  */
 export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {}) {
@@ -997,7 +997,7 @@ export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {
   containerEl.innerHTML = '';
   const shell = document.createElement('div');
   shell.className = 'ps14-shell';
-  shell.setAttribute('data-surfer-recipe', 'dallas-clounch-30fps-canvas');
+  shell.setAttribute('data-surfer-recipe', 'provadia-living-signature-30fps-canvas');
   shell.setAttribute('data-video-tags', '0');
 
   shell.innerHTML = `
@@ -1007,7 +1007,7 @@ export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {
         <span class="ps14-badge ps14-badge-gold" data-el="worldBadge">W07 · OBSERVATORY</span>
         <div class="ps14-title-wrap">
           <div class="ps14-title" data-el="headerTitle">The Eclipse Well — Harmonic Atlas</div>
-          <div class="ps14-subtitle" data-el="headerSub">Dallas Clounch Exact Recipe · Zero &lt;video&gt; · Founder Google Flow 30fps JPG Frames</div>
+          <div class="ps14-subtitle" data-el="headerSub">PROVADIA Living Signature Exact Recipe · Zero &lt;video&gt; · Founder Google Flow 30fps JPG Frames</div>
         </div>
       </div>
       <div class="ps14-top-actions">
@@ -1634,7 +1634,7 @@ export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {
     headerTitle.textContent = switchOpts.overridePackId && pack.title
       ? `${pack.title} (${wCanon.worldCode})`
       : `${wCanon.instrument} — ${wCanon.toolTitle}`;
-    headerSub.textContent = `Dallas Clounch Exact Recipe · 30fps Still-Frame JPGs (${pack.packId}) · Pure Canvas Scrubbing`;
+    headerSub.textContent = `PROVADIA Living Signature Exact Recipe · 30fps Still-Frame JPGs (${pack.packId}) · Pure Canvas Scrubbing`;
     toolKicker.textContent = `FILE 209 · ${wCanon.worldCode} LIVING TOOL ALIVE`;
 
     worldsStrip.querySelectorAll('.ps14-world-chip').forEach((btn) => {
@@ -1840,7 +1840,7 @@ export function mountSurferStage(containerEl, initialWorldCode = 'W07', opts = {
 }
 
 /**
- * Opens the full dark-luxury Dallas Clounch 30fps Surfer + Living Tool modal directly inside One Land (/)!
+ * Opens the full dark-luxury PROVADIA Living Signature 30fps Surfer + Living Tool modal directly inside One Land (/)!
  */
 export function openSurferLivingToolModal(worldCode = 'W07', opts = {}) {
   if (typeof document === 'undefined') return null;

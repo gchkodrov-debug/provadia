@@ -1,0 +1,2158 @@
+{
+ "schema": "provadia.v80.every_page_polish_and_voice_hud.v1",
+ "generatedAtUtc": "2026-12-25T00:29:25Z",
+ "credit": "A PROVADIA Production.",
+ "spendUsd": "0.00",
+ "method": {
+  "harness": "puppeteer-core 25.18.1 + Chrome 157 headless (SwiftShader), one page at a time via provadia-headless-lock; scratch/audit_page.mjs",
+  "server": "local static server of the repo worktree (scratch/serve.mjs); /api/*, /surfer_frames_v14/*, /vault-skins-495/* proxied to https://api.provadiacoin.com exactly as the GitHub Pages copy calls them",
+  "session": "sessionStorage provadia_citizen_passport set (anonymous Citizen Passport) before navigation",
+  "overflow": "document.scrollingElement.scrollWidth - innerWidth",
+  "overlap": "pairwise intersection area of visible position:fixed/sticky HUD boxes (top-level; transparent click-through containers replaced by their painted children; boxes >= 50% of the viewport treated as modals/backdrops and excluded; world-anchored pointer-events:none labels excluded)",
+  "contrast": "WCAG 2.x ratio from getComputedStyle(color) vs alpha-blended ancestor background-color stack over #050505 (3D canvas/transparent layers assumed obsidian); gradient-backed and gradient-clipped text excluded"
+ },
+ "summary": {
+  "pagesMeasured": 34,
+  "pagesNotRun": 0,
+  "withConsoleOrPageErrors": [],
+  "withHorizontalOverflow": [],
+  "withFixedHudOverlap": [],
+  "bodyTextBelow7": [],
+  "hudTextBelow11_3": [
+   "/ 1920x1080: min 8.25 (85.7% >= 11.3)",
+   "/ 390x844: min 8.25 (75% >= 11.3)",
+   "/v77-hypercity/ 1920x1080: min 8.03 (94% >= 11.3)",
+   "/my_home.html 1920x1080: min 6.52 (56.3% >= 11.3)",
+   "/my_home.html 390x844: min 9.2 (77.8% >= 11.3)",
+   "/w15_agents.html 1920x1080: min 8.37 (77.8% >= 11.3)"
+  ]
+ },
+ "filesChanged": [
+  "v77-hypercity/v80_voice_and_agents_hud.mjs (new)",
+  "js/provadia_w15_plaza_286_and_ruflo_v80.mjs (new)",
+  "js/provadia_my_home_hud_layout_v80.mjs (new)",
+  "engines/index.html (new)",
+  "downloads/index.html (new)",
+  "legal/index.html (new)",
+  "v77-hypercity/v79_genesis_to_head_nothing_left_behind_hub.mjs",
+  "v77-hypercity/v80_kinetic_living_signature.mjs",
+  "v77-hypercity/v80_unified_commerce_ui.mjs",
+  "v77-hypercity/v80_vehicles_transit_and_drive_controller.mjs",
+  "w15_agents.html",
+  "my_home.html",
+  "softwares/app/SW-336.html",
+  "provadia_signin_gate_v12.js",
+  "20 repo files + 4 live /opt/provadia/api_v12 files: @OneJobKitsBot -> @ProvadiaSupportBot (see evidence.oneJobKitsBot)"
+ ],
+ "myHome": {
+  "before_original_page": {
+   "1920x1080": {
+    "viewport": "1920x1080",
+    "fixedHudOverlapPx2": 95638,
+    "overlapPairs": [
+     {
+      "a": "aside.fh19-drawer.mh16-hud",
+      "b": "#wa03-home-coin-pedestal",
+      "px2": 23107
+     },
+     {
+      "a": "div.fh19-launcher.mh16-hud",
+      "b": "aside.fh19-drawer.mh16-hud",
+      "px2": 16320
+     },
+     {
+      "a": "nav.mh16-dock.mh16-hud",
+      "b": "#provadia-balcony-portals-v58",
+      "px2": 14400
+     },
+     {
+      "a": "#wa03-home-coin-pedestal",
+      "b": "#v47-personal-agent-dock",
+      "px2": 10249
+     },
+     {
+      "a": "button.pv656-pill",
+      "b": "div.pv656-drawer.open",
+      "px2": 9323
+     },
+     {
+      "a": "#pv-v654-toggle",
+      "b": "div.pv656-drawer.open",
+      "px2": 9266
+     }
+    ],
+    "consoleErrors": 0,
+    "horizontalOverflowPx": 0,
+    "state": null,
+    "auditFile": "scratch/audit/home_rects_1920.json",
+    "measuredAtUtc": "2026-12-25T00:08:53.641Z"
+   },
+   "390x844": {
+    "viewport": "390x844",
+    "fixedHudOverlapPx2": 261161,
+    "overlapPairs": [
+     {
+      "a": "nav.mh16-dock.mh16-hud",
+      "b": "#provadia-balcony-portals-v58",
+      "px2": 46376
+     },
+     {
+      "a": "header.home-nav.mh16-hud",
+      "b": "div.fh19-launcher.mh16-hud",
+      "px2": 35156
+     },
+     {
+      "a": "nav.mh16-dock.mh16-hud",
+      "b": "#wa03-home-coin-pedestal",
+      "px2": 34408
+     },
+     {
+      "a": "#wa03-home-coin-pedestal",
+      "b": "#provadia-balcony-portals-v58",
+      "px2": 34408
+     },
+     {
+      "a": "nav.mh16-dock.mh16-hud",
+      "b": "#provadia-muse-support-orb",
+      "px2": 11465
+     },
+     {
+      "a": "nav.mh16-dock.mh16-hud",
+      "b": "button.pv656-pill",
+      "px2": 11395
+     }
+    ],
+    "consoleErrors": 0,
+    "horizontalOverflowPx": 0,
+    "state": null,
+    "auditFile": "scratch/audit/home_rects_390.json",
+    "measuredAtUtc": "2026-12-25T00:09:11.261Z"
+   }
+  },
+  "after": {
+   "1920x1080": {
+    "viewport": "1920x1080",
+    "fixedHudOverlapPx2": 0,
+    "overlapPairs": [],
+    "consoleErrors": 0,
+    "horizontalOverflowPx": 0,
+    "state": {
+     "moved": [],
+     "wardrobeClosedOnMobile": false,
+     "wardrobeOpen": true
+    },
+    "auditFile": "scratch/audit/my_home_1920.json",
+    "measuredAtUtc": "2026-12-25T00:28:25.497Z"
+   },
+   "390x844": {
+    "viewport": "390x844",
+    "fixedHudOverlapPx2": 0,
+    "overlapPairs": [],
+    "consoleErrors": 0,
+    "horizontalOverflowPx": 0,
+    "state": {
+     "moved": [
+      "wa03-home-coin-pedestal",
+      "provadia-balcony-portals-v58",
+      "pv-v654-toggle",
+      "pv656-pill",
+      "pv-v656-share",
+      "v47-personal-agent-dock",
+      "prv-inline-comms-toggle"
+     ],
+     "wardrobeClosedOnMobile": true,
+     "wardrobeOpen": false
+    },
+    "auditFile": "scratch/audit/my_home_390.json",
+    "measuredAtUtc": "2026-12-25T00:28:50.479Z"
+   },
+   "390x844_more_panels_sheet_open": {
+    "viewport": "390x844",
+    "fixedHudOverlapPx2": 0,
+    "overlapPairs": [],
+    "consoleErrors": 0,
+    "horizontalOverflowPx": 0,
+    "state": {
+     "moreOpen": true,
+     "moved": [
+      "wa03-home-coin-pedestal",
+      "provadia-balcony-portals-v58",
+      "pv-v654-toggle",
+      "pv-v656-share",
+      "pv656-pill",
+      "v47-personal-agent-dock",
+      "prv-inline-comms-toggle"
+     ]
+    },
+    "auditFile": "scratch/audit/my_home_390_more_open.json",
+    "measuredAtUtc": "2026-12-25T00:29:03.006Z"
+   },
+   "390x844_wardrobe_opened_by_user": {
+    "viewport": "390x844",
+    "fixedHudOverlapPx2": 0,
+    "overlapPairs": [],
+    "consoleErrors": 0,
+    "horizontalOverflowPx": 0,
+    "state": {
+     "wardrobeOpen": true
+    },
+    "auditFile": "scratch/audit/my_home_390_wardrobe_opened_by_user.json",
+    "measuredAtUtc": "2026-12-25T00:27:35.798Z"
+   },
+   "1920x1080_wardrobe_toggled": {
+    "viewport": "1920x1080",
+    "fixedHudOverlapPx2": 0,
+    "overlapPairs": [],
+    "consoleErrors": 0,
+    "horizontalOverflowPx": 0,
+    "state": {
+     "wardrobeOpen": false
+    },
+    "auditFile": "scratch/audit/my_home_1920_wardrobe_toggled.json",
+    "measuredAtUtc": "2026-12-25T00:27:48.133Z"
+   }
+  },
+  "change": "one <script type=module src=/js/provadia_my_home_hud_layout_v80.mjs> line before </body> (remodel launcher line kept); desktop: fixed panels stacked into non-overlapping zones (CSS only); phones: 7 lower-priority panels moved into a \"More panels\" sheet behind one toggle; v65.6 wardrobe drawer starts closed on phones (pill still opens it)"
+ },
+ "v77MobileLauncherFit": {
+  "v77_final_390": {
+   "#v80c-launcher": {
+    "scrollW": 178,
+    "clientW": 178,
+    "clipped": false,
+    "left": 202,
+    "right": 382,
+    "top": 243,
+    "bottom": 281,
+    "onScreen": true
+   },
+   "#v80-worldb-launcher": {
+    "scrollW": 183,
+    "clientW": 183,
+    "clipped": false,
+    "left": 197,
+    "right": 382,
+    "top": 160,
+    "bottom": 188,
+    "onScreen": true
+   },
+   "#v80-worldb-launcher [data-t] strong": {
+    "scrollW": 166,
+    "clientW": 166,
+    "clipped": false,
+    "left": 204,
+    "right": 370,
+    "top": 165,
+    "bottom": 175,
+    "onScreen": true
+   },
+   "#v79-quick-action-pill": {
+    "scrollW": 196,
+    "clientW": 171,
+    "clipped": true,
+    "left": 14,
+    "right": 187,
+    "top": 164,
+    "bottom": 184,
+    "onScreen": true
+   },
+   "#v80KineticHud": {
+    "scrollW": 202,
+    "clientW": 202,
+    "clipped": false,
+    "left": 178,
+    "right": 380,
+    "top": 388,
+    "bottom": 419,
+    "onScreen": true
+   },
+   "matrixVoiceBar": [
+    {
+     "el": "ptt",
+     "left": 34,
+     "right": 95,
+     "insideDock": true
+    },
+    {
+     "el": "CANVAS",
+     "left": 100,
+     "right": 145,
+     "insideDock": true
+    },
+    {
+     "el": "ghost mute",
+     "left": 150,
+     "right": 238,
+     "insideDock": true
+    }
+   ]
+  },
+  "v77_final_1920": {
+   "#v80c-launcher": {
+    "scrollW": 244,
+    "clientW": 244,
+    "clipped": false,
+    "left": 1660,
+    "right": 1906,
+    "top": 288,
+    "bottom": 317,
+    "onScreen": true
+   },
+   "#v80-worldb-launcher": {
+    "scrollW": 310,
+    "clientW": 310,
+    "clipped": false,
+    "left": 1594,
+    "right": 1906,
+    "top": 250,
+    "bottom": 280,
+    "onScreen": true
+   },
+   "#v80-worldb-launcher [data-t] strong": {
+    "scrollW": 229,
+    "clientW": 229,
+    "clipped": false,
+    "left": 1605,
+    "right": 1834,
+    "top": 257,
+    "bottom": 273,
+    "onScreen": true
+   },
+   "#v79-quick-action-pill": {
+    "scrollW": 236,
+    "clientW": 236,
+    "clipped": false,
+    "left": 1668,
+    "right": 1906,
+    "top": 220,
+    "bottom": 244,
+    "onScreen": true
+   },
+   "#v80KineticHud": {
+    "scrollW": 300,
+    "clientW": 300,
+    "clipped": false,
+    "left": 1610,
+    "right": 1910,
+    "top": 416,
+    "bottom": 649,
+    "onScreen": true
+   },
+   "matrixVoiceBar": [
+    {
+     "el": "ptt",
+     "left": 45,
+     "right": 109,
+     "insideDock": true
+    },
+    {
+     "el": "ghost vad",
+     "left": 115,
+     "right": 202,
+     "insideDock": true
+    },
+    {
+     "el": "CANVAS",
+     "left": 208,
+     "right": 254,
+     "insideDock": true
+    },
+    {
+     "el": "ghost mute",
+     "left": 374,
+     "right": 467,
+     "insideDock": true
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "page": "/",
+   "url": "/",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/root_1920.json",
+   "measuredAtUtc": "2026-12-25T00:01:20.012Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": null,
+    "bodyTextPctAtLeast7": null,
+    "bodyTextElements": 0,
+    "hudTextMin": 8.25,
+    "hudTextPctAtLeast7": 100,
+    "hudTextPctAtLeast11_3": 85.7,
+    "hudTextElements": 7,
+    "worstBody": [],
+    "worstHud": [
+     [
+      "div.brand-sub",
+      "Citizen Passport \u00b7 A PROVADIA Production",
+      8.25
+     ],
+     [
+      "#presencePill",
+      "IN CIVILIZATION NOW: 1",
+      11.59
+     ],
+     [
+      "#zoomGearsBtn",
+      "DEEP-ZOOM 495 GEARS",
+      15.86
+     ]
+    ]
+   },
+   "loadMs": 5364,
+   "error": null
+  },
+  {
+   "page": "/",
+   "url": "/",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/root_390.json",
+   "measuredAtUtc": "2026-12-25T00:02:40.068Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": null,
+    "bodyTextPctAtLeast7": null,
+    "bodyTextElements": 0,
+    "hudTextMin": 8.25,
+    "hudTextPctAtLeast7": 100,
+    "hudTextPctAtLeast11_3": 75,
+    "hudTextElements": 4,
+    "worstBody": [],
+    "worstHud": [
+     [
+      "div.brand-sub",
+      "Citizen Passport \u00b7 A PROVADIA Production",
+      8.25
+     ],
+     [
+      "#presencePill",
+      "IN CIVILIZATION NOW: 1",
+      11.59
+     ],
+     [
+      "div.brand-name",
+      "PROVADIA",
+      16.36
+     ]
+    ]
+   },
+   "loadMs": 4619,
+   "error": null
+  },
+  {
+   "page": "/v77-hypercity/",
+   "url": "/v77-hypercity/",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/v77_final_1920.json",
+   "measuredAtUtc": "2026-12-25T00:17:10.693Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 17,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": null,
+    "bodyTextPctAtLeast7": null,
+    "bodyTextElements": 0,
+    "hudTextMin": 8.03,
+    "hudTextPctAtLeast7": 100,
+    "hudTextPctAtLeast11_3": 94,
+    "hudTextElements": 84,
+    "worstBody": [],
+    "worstHud": [
+     [
+      "#v79-ota-dot",
+      "v79.0",
+      8.03
+     ],
+     [
+      "span.pill-safe",
+      "495 TOOLS FREE ($0) \u2022 LIVE 4-RAIL",
+      8.6
+     ],
+     [
+      "#st-zone",
+      "FIFTH-ELEMENT GRAND BOULEVARD \u2022 0m",
+      9.42
+     ]
+    ]
+   },
+   "loadMs": 34537,
+   "error": null
+  },
+  {
+   "page": "/v77-hypercity/",
+   "url": "/v77-hypercity/",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/v77_final_390.json",
+   "measuredAtUtc": "2026-12-25T00:16:41.269Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 15,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": null,
+    "bodyTextPctAtLeast7": null,
+    "bodyTextElements": 0,
+    "hudTextMin": 12.23,
+    "hudTextPctAtLeast7": 100,
+    "hudTextPctAtLeast11_3": 100,
+    "hudTextElements": 30,
+    "worstBody": [],
+    "worstHud": [
+     [
+      "#btn-signout",
+      "SIGN OUT",
+      12.23
+     ],
+     [
+      "#btn-controls",
+      "CONTROLS \u25be",
+      12.23
+     ],
+     [
+      "strong",
+      "\ud83d\uded7 ELEVATOR & 173 WORLDS MAGLEV [\u25be]",
+      12.5
+     ]
+    ]
+   },
+   "loadMs": 28097,
+   "error": null
+  },
+  {
+   "page": "/my_home.html (read-only check)",
+   "url": "/my_home.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/my_home_1920.json",
+   "measuredAtUtc": "2026-12-25T00:28:25.497Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 14,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 9.09,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 11,
+    "hudTextMin": 6.52,
+    "hudTextPctAtLeast7": 98.8,
+    "hudTextPctAtLeast11_3": 56.3,
+    "hudTextElements": 80,
+    "worstBody": [
+     [
+      "#lo-portal-resonance-status",
+      "Resonance ready: 432 Hz \u2192 528 Hz causali",
+      9.09
+     ],
+     [
+      "span",
+      "v65.1 LAMBORGHINI VISUALS",
+      9.72
+     ],
+     [
+      "span",
+      "LIVING ORGANISM PORTALS \u00b7 MY_HOME",
+      11.61
+     ]
+    ],
+    "worstHud": [
+     [
+      "div",
+      "A PROVADIA Production.",
+      6.52
+     ],
+     [
+      "div",
+      "2,400-Particle 24k-Gold & Sapphire Horol",
+      7.78
+     ],
+     [
+      "div",
+      "Stylized 3D Animated Chronicle Explorer ",
+      7.78
+     ]
+    ]
+   },
+   "loadMs": 22306,
+   "error": null
+  },
+  {
+   "page": "/my_home.html (read-only check)",
+   "url": "/my_home.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/my_home_390.json",
+   "measuredAtUtc": "2026-12-25T00:28:50.479Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 6,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 9.09,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 11,
+    "hudTextMin": 9.2,
+    "hudTextPctAtLeast7": 100,
+    "hudTextPctAtLeast11_3": 77.8,
+    "hudTextElements": 9,
+    "worstBody": [
+     [
+      "#lo-portal-resonance-status",
+      "Resonance ready: 432 Hz \u2192 528 Hz causali",
+      9.09
+     ],
+     [
+      "span",
+      "v65.1 LAMBORGHINI VISUALS",
+      9.72
+     ],
+     [
+      "span",
+      "LIVING ORGANISM PORTALS \u00b7 MY_HOME",
+      11.61
+     ]
+    ],
+    "worstHud": [
+     [
+      "span.pv656-kbd",
+      "Ctrl+K",
+      9.2
+     ],
+     [
+      "span",
+      "Bell",
+      10.67
+     ],
+     [
+      "span",
+      "CITIZEN PASSPORT",
+      12.89
+     ]
+    ]
+   },
+   "loadMs": 11739,
+   "error": null
+  },
+  {
+   "page": "/w15_agents.html",
+   "url": "/w15_agents.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/w15_final_1920.json",
+   "measuredAtUtc": "2026-12-25T00:05:53.671Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 12,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": null,
+    "bodyTextPctAtLeast7": null,
+    "bodyTextElements": 0,
+    "hudTextMin": 8.37,
+    "hudTextPctAtLeast7": 100,
+    "hudTextPctAtLeast11_3": 77.8,
+    "hudTextElements": 117,
+    "worstBody": [],
+    "worstHud": [
+     [
+      "div.census-key",
+      "Bodies",
+      8.37
+     ],
+     [
+      "div.census-key",
+      "Live Beams",
+      8.37
+     ],
+     [
+      "div.census-key",
+      "Exchanges",
+      8.37
+     ]
+    ]
+   },
+   "loadMs": 44398,
+   "error": null
+  },
+  {
+   "page": "/w15_agents.html",
+   "url": "/w15_agents.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/w15_final_390.json",
+   "measuredAtUtc": "2026-12-25T00:09:22.752Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 4,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": null,
+    "bodyTextPctAtLeast7": null,
+    "bodyTextElements": 0,
+    "hudTextMin": 11.74,
+    "hudTextPctAtLeast7": 100,
+    "hudTextPctAtLeast11_3": 100,
+    "hudTextElements": 7,
+    "worstBody": [],
+    "worstHud": [
+     [
+      "span.preset-label",
+      "CAMERA",
+      11.74
+     ],
+     [
+      "#muse-orb-mute-btn",
+      "\ud83d\udd07",
+      16.36
+     ],
+     [
+      "button.btn",
+      "Portal Arrival",
+      16.44
+     ]
+    ]
+   },
+   "loadMs": 18913,
+   "error": null
+  },
+  {
+   "page": "/softwares/app/SW-336.html",
+   "url": "/softwares/app/SW-336.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/sw336_1920.json",
+   "measuredAtUtc": "2026-12-25T00:08:29.031Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 10,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": null,
+    "bodyTextPctAtLeast7": null,
+    "bodyTextElements": 0,
+    "hudTextMin": 12.5,
+    "hudTextPctAtLeast7": 100,
+    "hudTextPctAtLeast11_3": 100,
+    "hudTextElements": 17,
+    "worstBody": [],
+    "worstHud": [
+     [
+      "b",
+      "HULL",
+      12.5
+     ],
+     [
+      "#fpsReadout",
+      "3 FPS",
+      12.5
+     ],
+     [
+      "#solverStatus",
+      "LIVE :4575 \u2022 SOLVER 55.2 ms \u2022 ROUND-TRIP",
+      12.52
+     ]
+    ]
+   },
+   "loadMs": 11854,
+   "error": null
+  },
+  {
+   "page": "/softwares/app/SW-336.html",
+   "url": "/softwares/app/SW-336.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/sw336_390.json",
+   "measuredAtUtc": "2026-12-25T00:08:42.171Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 6,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": null,
+    "bodyTextPctAtLeast7": null,
+    "bodyTextElements": 0,
+    "hudTextMin": 12.52,
+    "hudTextPctAtLeast7": 100,
+    "hudTextPctAtLeast11_3": 100,
+    "hudTextElements": 1,
+    "worstBody": [],
+    "worstHud": [
+     [
+      "#solverStatus",
+      "LIVE :4575 \u2022 SOLVER 51.5 ms \u2022 ROUND-TRIP",
+      12.52
+     ]
+    ]
+   },
+   "loadMs": 10394,
+   "error": null
+  },
+  {
+   "page": "/softwares/app/SW-222.html",
+   "url": "/softwares/app/SW-222.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/sw222_1920.json",
+   "measuredAtUtc": "2026-12-25T00:02:23.314Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 8.1,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 78,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "span",
+      "ok",
+      8.1
+     ],
+     [
+      "span",
+      "sku",
+      8.1
+     ],
+     [
+      "span",
+      "lane",
+      8.1
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 3451,
+   "error": null
+  },
+  {
+   "page": "/softwares/app/SW-222.html",
+   "url": "/softwares/app/SW-222.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/sw222_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:33.261Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 8.1,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 40,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "span",
+      "ok",
+      8.1
+     ],
+     [
+      "span",
+      "sku",
+      8.1
+     ],
+     [
+      "span",
+      "lane",
+      8.1
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 3218,
+   "error": null
+  },
+  {
+   "page": "/softwares/app/SW-226.html",
+   "url": "/softwares/app/SW-226.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/sw226_1920.json",
+   "measuredAtUtc": "2026-12-25T00:02:27.509Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 8.1,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 70,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "span",
+      "ok",
+      8.1
+     ],
+     [
+      "span",
+      "sku",
+      8.1
+     ],
+     [
+      "span",
+      "lane",
+      8.1
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 3459,
+   "error": null
+  },
+  {
+   "page": "/softwares/app/SW-226.html",
+   "url": "/softwares/app/SW-226.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/sw226_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:37.114Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 8.1,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 40,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "span",
+      "ok",
+      8.1
+     ],
+     [
+      "span",
+      "sku",
+      8.1
+     ],
+     [
+      "span",
+      "lane",
+      8.1
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 3386,
+   "error": null
+  },
+  {
+   "page": "/softwares/app/SW-250.html",
+   "url": "/softwares/app/SW-250.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/sw250_1920.json",
+   "measuredAtUtc": "2026-12-25T00:02:31.629Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 8.1,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 74,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "span",
+      "ok",
+      8.1
+     ],
+     [
+      "span",
+      "sku",
+      8.1
+     ],
+     [
+      "span",
+      "lane",
+      8.1
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 3455,
+   "error": null
+  },
+  {
+   "page": "/softwares/app/SW-250.html",
+   "url": "/softwares/app/SW-250.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/sw250_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:41.229Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 8.1,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 38,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "span",
+      "ok",
+      8.1
+     ],
+     [
+      "span",
+      "sku",
+      8.1
+     ],
+     [
+      "span",
+      "lane",
+      8.1
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 3701,
+   "error": null
+  },
+  {
+   "page": "/softwares/app/AP-01.html",
+   "url": "/softwares/app/AP-01.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/ap01_1920.json",
+   "measuredAtUtc": "2026-12-25T00:02:35.764Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 8.1,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 78,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "span",
+      "ok",
+      8.1
+     ],
+     [
+      "span",
+      "sku",
+      8.1
+     ],
+     [
+      "span",
+      "lane",
+      8.1
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 3411,
+   "error": null
+  },
+  {
+   "page": "/softwares/app/AP-01.html",
+   "url": "/softwares/app/AP-01.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/ap01_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:45.615Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 8.1,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 40,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "span",
+      "ok",
+      8.1
+     ],
+     [
+      "span",
+      "sku",
+      8.1
+     ],
+     [
+      "span",
+      "lane",
+      8.1
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 3239,
+   "error": null
+  },
+  {
+   "page": "/downloads/",
+   "url": "/downloads/",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/downloads_1920.json",
+   "measuredAtUtc": "2026-12-25T00:01:46.616Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 9.69,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 31,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "p.k",
+      "Downloads",
+      9.69
+     ],
+     [
+      "h2",
+      "The Book of PROVADIA",
+      9.69
+     ],
+     [
+      "h2",
+      "Native apps (v59.0.0 installers, v79 sig",
+      9.69
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1473,
+   "error": null
+  },
+  {
+   "page": "/downloads/",
+   "url": "/downloads/",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/downloads_390.json",
+   "measuredAtUtc": "2026-12-25T00:02:59.090Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 9.69,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 20,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "p.k",
+      "Downloads",
+      9.69
+     ],
+     [
+      "h2",
+      "The Book of PROVADIA",
+      9.69
+     ],
+     [
+      "h2",
+      "Native apps (v59.0.0 installers, v79 sig",
+      9.69
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1550,
+   "error": null
+  },
+  {
+   "page": "/engines/",
+   "url": "/engines/",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/engines_1920.json",
+   "measuredAtUtc": "2026-12-25T00:01:48.814Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 9.69,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 16,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "p.k",
+      "Engines",
+      9.69
+     ],
+     [
+      "a",
+      "PROVADIA",
+      14.38
+     ],
+     [
+      "a",
+      "Engines",
+      14.38
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1496,
+   "error": null
+  },
+  {
+   "page": "/engines/",
+   "url": "/engines/",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/engines_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:02.086Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 9.69,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 16,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "p.k",
+      "Engines",
+      9.69
+     ],
+     [
+      "a",
+      "PROVADIA",
+      14.38
+     ],
+     [
+      "a",
+      "Engines",
+      14.38
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1836,
+   "error": null
+  },
+  {
+   "page": "/legal/",
+   "url": "/legal/",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/legal_1920.json",
+   "measuredAtUtc": "2026-12-25T00:01:51.115Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 9.69,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 18,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "p.k",
+      "Legal",
+      9.69
+     ],
+     [
+      "a",
+      "PROVADIA",
+      14.38
+     ],
+     [
+      "a",
+      "Engines",
+      14.38
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1515,
+   "error": null
+  },
+  {
+   "page": "/legal/",
+   "url": "/legal/",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/legal_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:04.711Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 9.69,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 18,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "p.k",
+      "Legal",
+      9.69
+     ],
+     [
+      "a",
+      "PROVADIA",
+      14.38
+     ],
+     [
+      "a",
+      "Engines",
+      14.38
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1519,
+   "error": null
+  },
+  {
+   "page": "/legal/terms.html",
+   "url": "/legal/terms.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/legal_terms_1920.json",
+   "measuredAtUtc": "2026-12-25T00:01:53.384Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 7.52,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 23,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "p",
+      "Citizen Passport \u2022 A PROVADIA Production",
+      7.52
+     ],
+     [
+      "span.pill",
+      "EFFECTIVE: v79.0.0-LIVE \u2022 MINIMUM AGE: 1",
+      11.97
+     ],
+     [
+      "h1",
+      "PROVADIA Terms of Service",
+      12.2
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1525,
+   "error": null
+  },
+  {
+   "page": "/legal/terms.html",
+   "url": "/legal/terms.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/legal_terms_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:07.043Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 11.97,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 9,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "span.pill",
+      "EFFECTIVE: v79.0.0-LIVE \u2022 MINIMUM AGE: 1",
+      11.97
+     ],
+     [
+      "h1",
+      "PROVADIA Terms of Service",
+      12.2
+     ],
+     [
+      "h2",
+      "1. 100% Free In-City Access ($0.00)",
+      12.2
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1473,
+   "error": null
+  },
+  {
+   "page": "/legal/privacy.html",
+   "url": "/legal/privacy.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/legal_privacy_1920.json",
+   "measuredAtUtc": "2026-12-25T00:01:55.769Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 7.52,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 21,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "p",
+      "Citizen Passport \u2022 A PROVADIA Production",
+      7.52
+     ],
+     [
+      "h1",
+      "PROVADIA Privacy Policy & GDPR Data Righ",
+      12.2
+     ],
+     [
+      "h2",
+      "1. Essential Session Storage Only & Zero",
+      12.2
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1607,
+   "error": null
+  },
+  {
+   "page": "/legal/privacy.html",
+   "url": "/legal/privacy.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/legal_privacy_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:09.318Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 12.2,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 7,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "h1",
+      "PROVADIA Privacy Policy & GDPR Data Righ",
+      12.2
+     ],
+     [
+      "h2",
+      "1. Essential Session Storage Only & Zero",
+      12.2
+     ],
+     [
+      "h2",
+      "2. PCI SAQ-A Payment Privacy & Rotating ",
+      12.2
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1493,
+   "error": null
+  },
+  {
+   "page": "/legal/aup.html",
+   "url": "/legal/aup.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/legal_aup_1920.json",
+   "measuredAtUtc": "2026-12-25T00:01:58.277Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 7.52,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 13,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "p",
+      "Citizen Passport \u2022 A PROVADIA Production",
+      7.52
+     ],
+     [
+      "h1",
+      "PROVADIA Acceptable Use Policy (AUP)",
+      12.2
+     ],
+     [
+      "a",
+      "Terms",
+      12.53
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1564,
+   "error": null
+  },
+  {
+   "page": "/legal/aup.html",
+   "url": "/legal/aup.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/legal_aup_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:11.651Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 12.2,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 6,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "h1",
+      "PROVADIA Acceptable Use Policy (AUP)",
+      12.2
+     ],
+     [
+      "p",
+      "To keep PROVADIA safe for citizens, stud",
+      17.12
+     ],
+     [
+      "li",
+      "Phishing links, wallet drainers, seed-ph",
+      17.12
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1516,
+   "error": null
+  },
+  {
+   "page": "/legal/dmca.html",
+   "url": "/legal/dmca.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/legal_dmca_1920.json",
+   "measuredAtUtc": "2026-12-25T00:02:01.089Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 7.52,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 10,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "p",
+      "\u2022 Citizen Passport \u2022 A PROVADIA Producti",
+      7.52
+     ],
+     [
+      "h1",
+      "DMCA & Intellectual Property Takedown De",
+      12.2
+     ],
+     [
+      "a",
+      "Terms",
+      12.53
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 2681,
+   "error": null
+  },
+  {
+   "page": "/legal/dmca.html",
+   "url": "/legal/dmca.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/legal_dmca_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:14.152Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 12.2,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 6,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "h1",
+      "DMCA & Intellectual Property Takedown De",
+      12.2
+     ],
+     [
+      "p",
+      "Submit a high-priority copyright or trad",
+      17.12
+     ],
+     [
+      "label",
+      "Rights Holder / Authorized Agent Name",
+      17.12
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 1786,
+   "error": null
+  },
+  {
+   "page": "/status.html",
+   "url": "/status.html",
+   "viewport": "1920x1080",
+   "auditFile": "scratch/audit/status_1920.json",
+   "measuredAtUtc": "2026-12-25T00:02:04.844Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 7.52,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 17,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "div",
+      "Live probe across Dual Sovereign AI Mode",
+      7.52
+     ],
+     [
+      "p",
+      "\u2022 Citizen Passport \u2022 A PROVADIA Producti",
+      7.52
+     ],
+     [
+      "h1",
+      "PROVADIA v79.0.0-LIVE \u2014 Real-Time Infras",
+      12.21
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 3374,
+   "error": null
+  },
+  {
+   "page": "/status.html",
+   "url": "/status.html",
+   "viewport": "390x844",
+   "auditFile": "scratch/audit/status_390.json",
+   "measuredAtUtc": "2026-12-25T00:03:16.796Z",
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "consoleErrorSamples": [],
+   "httpErrors": [],
+   "horizontalOverflowPx": 0,
+   "fixedHudUnits": 0,
+   "fixedHudOverlapPx2": 0,
+   "overlapPairs": [],
+   "contrast": {
+    "bodyTextMin": 7.52,
+    "bodyTextPctAtLeast7": 100,
+    "bodyTextElements": 12,
+    "hudTextMin": null,
+    "hudTextPctAtLeast7": null,
+    "hudTextPctAtLeast11_3": null,
+    "hudTextElements": 0,
+    "worstBody": [
+     [
+      "div",
+      "Live probe across Dual Sovereign AI Mode",
+      7.52
+     ],
+     [
+      "h1",
+      "PROVADIA v79.0.0-LIVE \u2014 Real-Time Infras",
+      12.21
+     ],
+     [
+      "div.ok",
+      "\u25cf OPERATIONAL (HTTP 200 \u00b7 52 ms)",
+      12.96
+     ]
+    ],
+    "worstHud": []
+   },
+   "loadMs": 3382,
+   "error": null
+  }
+ ],
+ "beforeAfter": {
+  "v77_1920": {
+   "fixedHudOverlapPx2": 0,
+   "hudTextMin": 5.7,
+   "consoleErrors": 0,
+   "auditFile": "scratch/audit/v77_1920.json"
+  },
+  "w15_1920": {
+   "fixedHudOverlapPx2": 12780,
+   "hudTextMin": 8.37,
+   "consoleErrors": 0,
+   "auditFile": "scratch/audit/w15_1920.json"
+  },
+  "v77_390": {
+   "fixedHudOverlapPx2": 0,
+   "hudTextMin": 7.12,
+   "consoleErrors": 0,
+   "auditFile": "scratch/audit/v77_390.json"
+  },
+  "w15_390": {
+   "fixedHudOverlapPx2": 1078436,
+   "hudTextMin": 8.37,
+   "consoleErrors": 0,
+   "auditFile": "scratch/audit/w15_390.json"
+  },
+  "w15_1920_original_page_before_any_edit": {
+   "fixedHudOverlapPx2": 269769,
+   "consoleErrors": 12,
+   "note": "legacy v48 9-door email/phone sign-in modal shown to a Citizen Passport holder; 404s were local-test surfer frames (proxied to api host afterwards)"
+  }
+ },
+ "screenshots": [
+  {
+   "file": "proofs/v80/screens/v80_13_w15_286_agents_plaza_and_ruflo_98_swarm_console_1920x1080.png",
+   "exists": true,
+   "bytes": 432198,
+   "sha256": "b7b95100993a61297ec6fec99781c36447020c3d890ced680578bbf5a5a00ca4",
+   "auditFile": "scratch/audit/shot13_w15_plaza.json",
+   "capturedAtUtc": "2026-12-24T23:55:29.141Z",
+   "liveEvidence": {
+    "ruflo": {
+     "httpStatus": 200,
+     "ok": true,
+     "status": "BRIDGE_DISPATCHED",
+     "taskId": "RUFLO-V80-MY27ZC6U-A3FDAE2B",
+     "hnswHits": 8,
+     "directorIn": "ALLOW",
+     "directorOut": "ALLOW",
+     "swarm": [
+      "github-modes",
+      "trading-predictor",
+      "performance-optimizer"
+     ],
+     "modelStatus": [
+      "MODEL_TIMEOUT"
+     ],
+     "clientMs": 9384
+    },
+    "lastTalk": {
+     "agentId": "FLAGSHIP-IVO-V44",
+     "live": false,
+     "mode": "SHIFT_BARK_CACHE",
+     "fallbackReason": "HARD_TIMEOUT_ABORTED",
+     "latencyMs": 1805.487,
+     "voiceId": "ivo"
+    },
+    "agents": 286,
+    "roles": 98,
+    "voice": "ivo",
+    "voiceOnline": true
+   },
+   "consoleErrors": 0,
+   "fixedHudOverlapPx2": 0
+  },
+  {
+   "file": "proofs/v80/screens/v80_14_local_whisper_kokoro_voice_in_voice_out_gold_waveform_hud_1920x1080.png",
+   "exists": true,
+   "bytes": 1298056,
+   "sha256": "6bfc410b7ee84d87211f0f39c1f820dd944f52f163e938f8f29da7f62dd1dec8",
+   "auditFile": "scratch/audit/shot14_voice_hud_b.json",
+   "capturedAtUtc": "2026-12-25T00:03:49.550Z",
+   "liveEvidence": {
+    "stats": {
+     "version": "80.0.0-voice-and-agents-hud",
+     "matrixMounted": true,
+     "matrixVoice": "model2",
+     "matrixOnline": true,
+     "routedToKokoro": 0,
+     "passedToBrowserTts": 0,
+     "transcripts": 0,
+     "agentTalks": 1,
+     "agentDialogsOpened": 1,
+     "nearestAgent": null,
+     "lastAgentTalk": {
+      "agentId": "W15-001",
+      "live": false,
+      "mode": "SHIFT_BARK_CACHE",
+      "fallbackReason": "HARD_TIMEOUT_ABORTED",
+      "voiceId": "solnik"
+     },
+     "agentVoice": "solnik"
+    },
+    "agentBar": {
+     "online": true,
+     "speaking": true,
+     "voiceId": "solnik",
+     "firstAudioMs": 9289.300000011921,
+     "lastTts": {
+      "ok": true,
+      "firstAudioMs": 9289.300000011921,
+      "totalMs": 9307.699999988079,
+      "audioSeconds": 8.975,
+      "voiceId": "solnik"
+     },
+     "audioState": "running",
+     "outputPeak": 0.432891845703125
+    },
+    "matrixBarVoice": "model2"
+   },
+   "consoleErrors": 0,
+   "fixedHudOverlapPx2": 0
+  },
+  {
+   "file": "proofs/v80/screens/v80_16_bottom_keel_360_alien_engine_hover_callout_1920x1080.png",
+   "exists": true,
+   "bytes": 1765312,
+   "sha256": "8e42ed364431cf4fb4676a4ded586bbfcbd9b09f2e39708e500ddd6edfa67ab3",
+   "auditFile": "scratch/audit/shot16_keel.json",
+   "capturedAtUtc": "2026-12-24T23:57:10.878Z",
+   "liveEvidence": {
+    "hover": {
+     "x": 960,
+     "y": 500.3742980392733,
+     "shown": true,
+     "node": 18
+    },
+    "nodes": 24,
+    "edges": 55,
+    "text": "360\u00b0 ALIEN ENGINE \u00b7 MATRIX KEEL\nKeel node 19 / 24\nLiving Signature stage: EXPLAIN (5/7)\nDegree 5 of 55 edges \u00b7 links \u2192 07, 16, 18, 20, 22\nWorld -0.0, -24.4, -282.0 m \u00b7 173 connected islands"
+   },
+   "consoleErrors": 0,
+   "fixedHudOverlapPx2": 0
+  },
+  {
+   "file": "proofs/v80/screens/v80_17_flagship_aerospace_architecture_software_showroom_1920x1080.png",
+   "exists": true,
+   "bytes": 442708,
+   "sha256": "0c1c89c38329ef15876c46c06cc650bbbebe8de75f3101d61e6e7fa4c0a6ab58",
+   "auditFile": "scratch/audit/shot17_sw222.json",
+   "capturedAtUtc": "2026-12-24T23:57:35.909Z",
+   "liveEvidence": {
+    "outBox": "oktrueskuSW-222laneLANE_14_AEROSPACE_ORBITALdomainAlgorithmHOHMANN_TRANSFER_TSIOLKOVSKY_CUBESAT_222measuredLatencyMs0.0722inputsUsed{\"orbit1Km\":400,\"orbit2Km\":35786,\"ispSec\":220,\"wetMassKg\":12}circularVelocity1Ms7668.56circularVelocity2Ms3074.66transferSemiMajorAxisKm24471.137transferEccentricity0.723015burn1DeltaVMs2397.47burn2DeltaVMs1456.49totalDeltaVMs3853.96transferTimeMin317.48orbitalPeriod1Min92.56orbitalPeriod2Min1436.067synodicPeriodHours1.649massRatio5.967562propellantMassKg9.9891dryMassAfterBurnsKg2.0109deltaVSensitivityMsPerKm0.01579domainVerifiedtruesolverModulePath/root/provadia-",
+    "ms": 251
+   },
+   "consoleErrors": 0,
+   "fixedHudOverlapPx2": 0
+  },
+  {
+   "file": "proofs/v80/screens/v80_18_mobile_390x844_zero_overlap_portrait.png",
+   "exists": true,
+   "bytes": 243313,
+   "sha256": "b3f862ddcb5f711e607b507232158ee4aa87b90e39aca000ff18174cfc79cf52",
+   "auditFile": "scratch/audit/v77_final_390.json",
+   "capturedAtUtc": "2026-12-25T00:16:41.269Z",
+   "liveEvidence": {
+    "#v80c-launcher": {
+     "scrollW": 178,
+     "clientW": 178,
+     "clipped": false,
+     "left": 202,
+     "right": 382,
+     "top": 243,
+     "bottom": 281,
+     "onScreen": true
+    },
+    "#v80-worldb-launcher": {
+     "scrollW": 183,
+     "clientW": 183,
+     "clipped": false,
+     "left": 197,
+     "right": 382,
+     "top": 160,
+     "bottom": 188,
+     "onScreen": true
+    },
+    "#v80-worldb-launcher [data-t] strong": {
+     "scrollW": 166,
+     "clientW": 166,
+     "clipped": false,
+     "left": 204,
+     "right": 370,
+     "top": 165,
+     "bottom": 175,
+     "onScreen": true
+    },
+    "#v79-quick-action-pill": {
+     "scrollW": 196,
+     "clientW": 171,
+     "clipped": true,
+     "left": 14,
+     "right": 187,
+     "top": 164,
+     "bottom": 184,
+     "onScreen": true
+    },
+    "#v80KineticHud": {
+     "scrollW": 202,
+     "clientW": 202,
+     "clipped": false,
+     "left": 178,
+     "right": 380,
+     "top": 388,
+     "bottom": 419,
+     "onScreen": true
+    },
+    "matrixVoiceBar": [
+     {
+      "el": "ptt",
+      "left": 34,
+      "right": 95,
+      "insideDock": true
+     },
+     {
+      "el": "CANVAS",
+      "left": 100,
+      "right": 145,
+      "insideDock": true
+     },
+     {
+      "el": "ghost mute",
+      "left": 150,
+      "right": 238,
+      "insideDock": true
+     }
+    ]
+   },
+   "consoleErrors": 0,
+   "fixedHudOverlapPx2": 0
+  }
+ ],
+ "evidence": {
+  "oneJobKitsBot": {
+   "replacedOccurrences": 83,
+   "replacedNote": "counted by the replacement script (python str.count before replace) over 20 repo files + 4 live api_v12 files; @OneJobKitsBot -> @ProvadiaSupportBot, t.me/OneJobKitsBot -> t.me/ProvadiaSupportBot",
+   "remainingInNonProofRepoFiles": "server/opt_provadia/v79/run_v79_full_civilization_verification.mjs server/opt_provadia/v79/sync_dual_model_v79_brain.mjs server/opt_provadia/v79/test_495_distinct_sku_solvers.mjs server/opt_provadia/v79/test_v79_dual_model_brain_40.mjs server/opt_provadia/v79/verify_vault_videos_and_348_fixes.mjs v72_organism/scripts/sync_dual_model_v79_brain.mjs",
+   "remainingNote": "remaining hits are intentional: verifier/test scripts that ASSERT the string is absent (run_v79_full_civilization_verification.mjs, sync_dual_model_v79_brain.mjs sanitizer regex, test_495_distinct_sku_solvers.mjs, test_v79_dual_model_brain_40.mjs, verify_vault_videos_and_348_fixes.mjs) and historical proof receipts (not relabelled)",
+   "liveApiV12FilesRemaining": "/opt/provadia/api_v12/vps_api_server/provadia_iron_salt_citadel_v48.mjs:0\n/opt/provadia/api_v12/vps_api_server/provadia_living_map_log_v18.mjs:0\n/opt/provadia/api_v12/vps_api_server/autonomy/muse_support_concierge_v50.mjs:0\n/opt/provadia/api_v12/vps_api_server/official_social_channels.json:0",
+   "apiV12Restart": {
+    "unit": "provadia-api-v12",
+    "isActive": "active",
+    "port4535Listening": true,
+    "healthHttp": "200"
+   }
+  },
+  "verifiers": {
+   "verify_17_frozen_files": "\"frozenFilesInLock\":17,\"failures\":0,\"zeroDrift\":true,",
+   "verify_blueprint_wall": "\"failures\": []"
+  },
+  "liveEndpoints": {
+   "voiceHealth": true,
+   "rosterTotals": {
+    "W15_WORKFORCE_238": 238,
+    "LWIN_GOVERNOR_30": 30,
+    "FOUNDING_ENVOY_10_V65_6_PACKAGE_H": 10,
+    "FC021_COMPANION_4": 4,
+    "FLAGSHIP_MIND_4": 4
+   }
+  }
+ }
+}

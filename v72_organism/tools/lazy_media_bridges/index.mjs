@@ -22,7 +22,7 @@ export const LAZY_MEDIA_ADAPTER_MANIFESTS = Object.freeze({
     autoDownloadEnabled: false,
     paidApisAllowed: false,
     monthlyBurnUsd: '0.00',
-    pairedProvadiaEngine: 'EVOLUTION #8 ugc_engine + Dallas Clounch 240-Frame 30fps #050505 WebP Canvas',
+    pairedProvadiaEngine: 'EVOLUTION #8 ugc_engine + PROVADIA Living Signature 240-Frame 30fps #050505 WebP Canvas',
     capabilities: Object.freeze([
       'deterministic_html5_canvas_frame_pack_manifest',
       '240_frame_30fps_7stage_choreography_timing',

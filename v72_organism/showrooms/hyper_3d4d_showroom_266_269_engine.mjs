@@ -5,7 +5,7 @@
 //   - Explode / Separate (BANG hierarchical part-splitting 0.00..1.40 + 7-stage AI Surfer choreography)
 //   - Time-Scrub 4th Dimension t in [0.000, 1.000] (SO(4) double-isoclinic polychoron & morph state machine)
 //   - Render Mode Toggle: WIREFRAME | SOLID | PBR (4-channel Cook-Torrance GGX + Schlick Fresnel)
-//   - Live glTF 2.0 (.gltf JSON) & Pixar OpenUSD (.usda 1.0 ASCII) Scene Serializer Preview & Download
+//   - Live glTF 2.0 (.gltf JSON) & OpenUSD (.usda 1.0 ASCII) Scene Serializer Preview & Download
 // Zero stubs | Zero pseudo-random calls | Zero boxed media tags | Zero external 3D APIs | Zero dead buttons
 // FOUNDER_LIVE_CHECKOUT_GATE = 'REHEARSAL' | signAllowed: false | customBridgeFrozen: true
 // Citizen Passport Anonymous Public UI | Sole Credit: "A PROVADIA Production."
@@ -376,7 +376,7 @@ export function initHyper3d4dShowroom(config, laneMod) {
       }
     }
 
-    // 5. Dallas Clounch #050505 Seamless Radial Alpha-Feather Edge Vignette
+    // 5. PROVADIA Living Signature #050505 Seamless Radial Alpha-Feather Edge Vignette
     const feather = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.31, w * 0.5, h * 0.5, Math.max(w, h) * 0.58);
     feather.addColorStop(0.0, 'rgba(5, 5, 5, 0.0)');
     feather.addColorStop(0.74, 'rgba(5, 5, 5, 0.14)');

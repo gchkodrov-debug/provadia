@@ -1,0 +1,20 @@
+[Unit]
+Description=PROVADIA v21.0 Internal Crew Room Adapter (mentions_only, INTERNAL_CREW_ONLY)
+After=network.target provadia-api-v12.service
+
+[Service]
+Type=simple
+User=provadia
+Group=provadia
+WorkingDirectory=/opt/provadia/room_v21
+Environment=DECISION_DEFAULT_ROUTING=mentions_only
+Environment=PROVADIA_ROOM_MODE=mesh-native
+Environment=PROVADIA_LICENSE_SCOPE=INTERNAL_CREW_ONLY
+Environment=PROVADIA_API_BASE=http://127.0.0.1:4535
+ExecStart=/usr/bin/python3 /opt/provadia/room_v21/v18_switch_adapter.py --serve --host 127.0.0.1 --port 4539 --api-base http://127.0.0.1:4535
+Restart=on-failure
+RestartSec=5
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

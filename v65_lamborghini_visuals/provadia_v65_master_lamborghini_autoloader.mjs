@@ -242,7 +242,7 @@ export function resolveCanonicalV65Sku(candidateId, fallbackTitle = "") {
 /**
  * Draws crisp 24k-gold SVG leader lines + sapphire-cyan glass badges inside each
  * `.provadia-surfer-stage` SVG overlay so Stages 3..5 (SEPARATE / REVEAL / EXPLAIN)
- * display authentic Dallas Clounch horological callouts.
+ * display authentic PROVADIA Living Signature horological callouts.
  */
 function populateStageSvgHotspots(cardEl, hotspots = []) {
   const svg = cardEl.querySelector(".provadia-surfer-stage svg");
