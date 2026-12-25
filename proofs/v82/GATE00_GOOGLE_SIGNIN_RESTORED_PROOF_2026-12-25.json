@@ -1,0 +1,69 @@
+{
+  "schema": "provadia.v82.gate00_google_signin_restored_proof.v1",
+  "verifiedAtUtc": "2026-12-25T19:06:23.409Z",
+  "startedAtUtc": "2026-12-25T19:06:19.626Z",
+  "credit": "A PROVADIA Production.",
+  "publicIdentity": "Citizen Passport",
+  "spendUsd": 0,
+  "secretsPrintedOrCommitted": 0,
+  "gitHead": "870528ab2cf86425e17edc2726253a6c60e7bdc0",
+  "pagesDeploy": {
+    "settled": true,
+    "publicIndexSha256": "0009415c1891f78869c3dbf0c6974cdd2b14d751045365939243ec24279c7e2c",
+    "bytes": 44562
+  },
+  "publicProvidersStatus": {
+    "googleConfigured": true,
+    "googleStatus": "LIVE_JWKS_VERIFIED",
+    "googleClientIdMasked": "675204611984…laa.apps.googleusercontent.com",
+    "googleGisVerifyEndpoint": "/api/security/sessions/google-verify",
+    "googleRegisteredRedirectUri": "https://api.provadiacoin.com/api/auth/oauth/callback",
+    "appleConfigured": false,
+    "microsoftConfigured": false,
+    "passkeyAuthenticatorAttachment": "platform",
+    "passkeyHints": [
+      "client-device"
+    ]
+  },
+  "googleAccountsEndpointProbe": {
+    "httpStatus": 302,
+    "redirectTargetBase": "https://accounts.google.com/v3/signin/identifier",
+    "zeroRedirectUriMismatch": true
+  },
+  "isolatedCryptographicSelfTests": {
+    "gisPopupVerify200": true,
+    "gisReplayBlocked401": true,
+    "gisGmailAliasSybilBlocked409": true,
+    "pkceCallbackCodeExchange303Handoff200": true
+  },
+  "securityFirewallPreserved": {
+    "blankSessionsIssueHttpStatus": 401,
+    "blankSessionsIssueErrorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED",
+    "forgedGoogleVerifyHttpStatus": 401,
+    "forgedGoogleVerifyErrorCode": "OIDC_TOKEN_MALFORMED"
+  },
+  "publicBrowserVerification": {
+    "providerStatusText": "Live now: Google · Passkey (Built-In Device / WebAuthn) — Pending configuration: Apple · Microsoft",
+    "googleNoticeVisible": false,
+    "googleNoticeText": "",
+    "firstModalButtonText": "SIGN IN WITH GOOGLE",
+    "allModalButtons": [
+      "SIGN IN WITH GOOGLE",
+      "SIGN IN WITH DEVICE PASSKEY",
+      "CREATE DEVICE PASSKEY",
+      "APPLE (PENDING)",
+      "MICROSOFT (PENDING)",
+      "RETURN TO GLOBE"
+    ],
+    "googleBtnGridColumn": "1 / -1",
+    "applePendingNoticePreserved": "APPLE: Provider configuration pending — sign in with Google or Passkey",
+    "clickedGoogleNavigatedToHostname": "accounts.google.com",
+    "clickedGoogleNavigatedToPathname": "/v3/signin/identifier",
+    "zeroRedirectUriMismatchInBrowser": true,
+    "consoleErrorsCount": 0,
+    "consoleErrors": [],
+    "pageErrorsCount": 0,
+    "pageErrors": []
+  },
+  "ok": true
+}
