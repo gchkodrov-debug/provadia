@@ -641,13 +641,13 @@ export function createV81InfraBackboneHub({
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_chainId', params: [] }),
-          signal: AbortSignal.timeout(2500),
+          signal: AbortSignal.timeout(6000),
         }),
         fetch(CHAIN_777111_RPC_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'eth_blockNumber', params: [] }),
-          signal: AbortSignal.timeout(2500),
+          signal: AbortSignal.timeout(6000),
         }),
       ]);
       const cidJson = await cidResp.json();
@@ -680,8 +680,8 @@ export function createV81InfraBackboneHub({
       searxProbe,
     ] = await Promise.all([
       inspectAllHostingerServices(),
-      fetch(`${SANDBOX_DAEMON_URL}/health`, { signal: AbortSignal.timeout(3500) }).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e?.message || e) })),
-      fetch(`${VOICE_HUB_URL}/health`, { signal: AbortSignal.timeout(3500) }).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e?.message || e) })),
+      fetch(`${SANDBOX_DAEMON_URL}/health`, { signal: AbortSignal.timeout(8000) }).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e?.message || e) })),
+      fetch(`${VOICE_HUB_URL}/health`, { signal: AbortSignal.timeout(6000) }).then((r) => r.json()).catch((e) => ({ ok: false, error: String(e?.message || e) })),
       probeCoturnStunUdp('127.0.0.1', 3478, 2000),
       queryChain777111Rpc(),
       buildVerifiedV81OtaManifest().catch((e) => ({ ok: false, error: String(e?.message || e) })),

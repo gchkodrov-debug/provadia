@@ -41,6 +41,7 @@ function resolveUpstreamPort(p) {
     p.startsWith('/api/v81/rpg') || p.startsWith('/api/v81/travel') ||
     p.startsWith('/api/v81/maritime')
   ) return 4578;
+  if (p.startsWith('/api/panel/support/') || p.startsWith('/api/support/') || p.startsWith('/api/dmca/')) return 4579;
   if (p.startsWith('/api/voice/')) return 4570;
   return 4572;
 }

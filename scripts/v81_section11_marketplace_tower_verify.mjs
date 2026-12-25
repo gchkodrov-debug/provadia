@@ -51,6 +51,8 @@ const ROOT = '/root/provadia-forge';
 const API_4578 = 'http://127.0.0.1:4578';
 const API_4572 = 'http://127.0.0.1:4572';
 const API_4575 = 'http://127.0.0.1:4575';
+const API_4579 = 'http://127.0.0.1:4579';
+const API_4570 = 'http://127.0.0.1:4570';
 const SQLITE_PATH = '/opt/provadia/data/v80_commerce/v81_marketplace_tower.sqlite';
 
 const SCREEN_DIR = path.join(ROOT, 'proofs/v81/screens');
@@ -101,6 +103,9 @@ function startLocalWorldServer() {
       const target = (
         pn.startsWith('/api/v81/marketplace') ||
         pn.startsWith('/api/v81/shipping') ||
+        pn.startsWith('/api/v81/rpg') ||
+        pn.startsWith('/api/v81/travel') ||
+        pn.startsWith('/api/v81/maritime') ||
         pn.startsWith('/api/v80/') ||
         pn.startsWith('/api/checkout/') ||
         pn.startsWith('/api/security/') ||
@@ -108,7 +113,11 @@ function startLocalWorldServer() {
         pn.startsWith('/api/citizen/') ||
         pn.startsWith('/api/notifications/') ||
         pn.startsWith('/api/ota/')
-      ) ? API_4578 : (pn.startsWith('/api/all-softwares/') ? API_4575 : API_4572);
+      ) ? API_4578 : (
+        (pn.startsWith('/api/all-softwares/') || pn.startsWith('/api/softwares/')) ? API_4575 :
+        (pn.startsWith('/api/panel/support/') || pn.startsWith('/api/support/') || pn.startsWith('/api/dmca/')) ? API_4579 :
+        (pn.startsWith('/api/voice/')) ? API_4570 : API_4572
+      );
       try {
         const chunks = [];
         for await (const c of req) chunks.push(c);
@@ -138,8 +147,11 @@ function startLocalWorldServer() {
     }
     let rel = decodeURIComponent(pn);
     if (rel.endsWith('/')) rel += 'index.html';
-    const abs = path.join(ROOT, path.normalize(rel));
-    if (!abs.startsWith(ROOT) || abs.includes('/.git/') || /secrets|\.env$|captain_owner_token/.test(abs)) {
+    let abs = path.join(ROOT, path.normalize(rel));
+    if (!fs.existsSync(abs) && rel.startsWith('/vault-skins-495/')) {
+      abs = path.join('/var/www/provadiacoin', path.normalize(rel));
+    }
+    if ((!abs.startsWith(ROOT) && !abs.startsWith('/var/www/provadiacoin/vault-skins-495/')) || abs.includes('/.git/') || /secrets|\.env$|captain_owner_token/.test(abs)) {
       res.writeHead(403);
       res.end();
       return;

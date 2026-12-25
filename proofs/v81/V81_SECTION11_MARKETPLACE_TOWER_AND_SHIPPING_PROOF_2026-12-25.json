@@ -1,82 +1,82 @@
 {
   "schema": "provadia.v81.section11_marketplace_supertall_and_global_shipping_proof.v1",
   "section": "11 (v81.4.0)",
-  "startedAtUtc": "2026-12-25T07:38:55.988Z",
+  "startedAtUtc": "2026-12-25T16:20:15.240Z",
   "spendUsd": 0,
   "externalPaidApisCalled": 0,
   "tests": {
     "fts5InstantSearch10Floors": {
       "pass": true,
       "queriesTested": 10,
-      "maxFtsElapsedMs": 0.352,
+      "maxFtsElapsedMs": 10.548,
       "targetUnder25Ms": true,
       "samples": [
         {
           "query": "olive",
-          "ftsElapsedMs": 0.272,
+          "ftsElapsedMs": 10.548,
           "hits": 2,
           "topFloor": "F1",
           "topSku": "V81-F1-SKU-001"
         },
         {
           "query": "robotic",
-          "ftsElapsedMs": 0.306,
+          "ftsElapsedMs": 1.436,
           "hits": 4,
           "topFloor": "F2",
           "topSku": "V81-F2-SKU-001"
         },
         {
           "query": "cashmere",
-          "ftsElapsedMs": 0.315,
+          "ftsElapsedMs": 0.49,
           "hits": 2,
           "topFloor": "F3",
           "topSku": "V81-F3-SKU-001"
         },
         {
           "query": "walnut",
-          "ftsElapsedMs": 0.352,
-          "hits": 5,
+          "ftsElapsedMs": 1.33,
+          "hits": 6,
           "topFloor": "F4",
           "topSku": "V81-F4-SKU-001"
         },
         {
           "query": "solar",
-          "ftsElapsedMs": 0.286,
+          "ftsElapsedMs": 0.256,
           "hits": 2,
           "topFloor": "F5",
           "topSku": "V81-F5-SKU-ASIA-01"
         },
         {
           "query": "trimaran",
-          "ftsElapsedMs": 0.277,
+          "ftsElapsedMs": 0.217,
           "hits": 1,
           "topFloor": "F6",
           "topSku": "V81-F6-SKU-EDU-001"
         },
         {
           "query": "remodel",
-          "ftsElapsedMs": 0.278,
+          "ftsElapsedMs": 0.365,
           "hits": 2,
           "topFloor": "F7",
           "topSku": "V81-F7-SKU-001"
         },
         {
           "query": "superyacht",
-          "ftsElapsedMs": 0.322,
+          "ftsElapsedMs": 0.379,
           "hits": 1,
           "topFloor": "F8",
           "topSku": "V81-F8-SKU-001"
         },
         {
           "query": "lease",
-          "ftsElapsedMs": 0.295,
+          "ftsElapsedMs": 0.505,
           "hits": 5,
           "topFloor": "F9",
           "topSku": "STORE-LEASE-V81-1MO"
         },
         {
           "query": "armillary",
-          "ftsElapsedMs": 0.215,
+          "ftsElapsedMs": 0.309,
           "hits": 1,
           "topFloor": "F10",
           "topSku": "V81-F10-SKU-001"
@@ -85,11 +85,11 @@
     },
     "externalStorefront60sImportAndModeration": {
       "pass": true,
-      "jsonImportMs": 1.58,
-      "jsonStoreId": "V81-F4-EXT-FBBD07",
+      "jsonImportMs": 22.8,
+      "jsonStoreId": "V81-F4-EXT-DC0EB9",
       "jsonPedestalsCreated": 2,
-      "csvImportMs": 1.44,
-      "csvStoreId": "V81-F4-EXT-9BC7B6",
+      "csvImportMs": 10.43,
+      "csvStoreId": "V81-F4-EXT-7CCD6B",
       "prohibitedFeedsBlocked422": [
         {
           "categoryTested": "illegal_drugs",
@@ -160,23 +160,23 @@
     "storefrontAiClerk4680": {
       "pass": true,
       "source": "CLERK_NANO_4680_LIVE",
-      "ttftMs": 55.84,
-      "totalElapsedMs": 722.91,
+      "ttftMs": 1314.77,
+      "totalElapsedMs": 2261.72,
       "zeroExternalApis": true,
-      "storeId": "V81-F4-EXT-FBBD07",
-      "replyPreview": "I carry a Machined Solid-Brass Pour-Over Kettle (900 ml) priced at $128.00."
+      "storeId": "V81-F4-EXT-DC0EB9",
+      "replyPreview": "The brass kettle carried is a Machined Solid-Brass Pour-Over Kettle (900 ml) priced at $128.00."
     },
     "fourZeroWarehouseEscrowFlows": {
       "pass": true,
       "mode1LocalPickup2TapPin": {
-        "orderId": "V81-ORD-MY2OIY6U-74F112",
+        "orderId": "V81-ORD-MY375ENT-38C509",
         "shippingCents": 0,
         "finalState": "RELEASED_LOCAL_PICKUP_VERIFIED"
       },
       "mode2CarrierDeliveryHoldX25519": {
-        "orderId": "V81-ORD-MY2OIY71-388812",
+        "orderId": "V81-ORD-MY375EOC-B3DE38",
         "encryptionAlg": "X25519-HKDF-SHA256-AES-256-GCM",
-        "sqliteRawBytesScanned": 2348408,
+        "sqliteRawBytesScanned": 2570888,
         "plaintextAddressOccurrencesInSqlite": 0,
         "sellerPrivateKeyDecryptionVerified": true,
         "crossBorderDapNotice": "Buyer responsible for local import customs/duties (DAP — Delivered At Place, Incoterms 2020). Zero-warehouse direct seller dispatch.",
@@ -186,14 +186,14 @@
         "finalState": "RELEASED_DELIVERY_CONFIRMED"
       },
       "mode3B2bMilestone3070": {
-        "orderId": "V81-ORD-MY2OIY7H-61ADE6",
+        "orderId": "V81-ORD-MY375EPX-6805C1",
         "released30Cents": 92430,
         "released70Cents": 215670,
         "sellerNetCents": 308100,
         "finalState": "RELEASED_B2B_100PCT_COMPLETE"
       },
       "mode4InstantDigitalEdu8515": {
-        "orderId": "V81-ORD-MY2OIY7M-47E5E3",
+        "orderId": "V81-ORD-MY375EQB-E6648C",
         "creatorSharePct": 85,
         "treasurySharePct": 15,
         "sandboxLayer": "LAYER_A_D_WASM_GLB_ISOLATED"
@@ -229,12 +229,12 @@
         }
       ],
       "f9CoinQuote": {
-        "orderId": "V81-T2-MY2OIY83-B1AC55",
+        "orderId": "V81-T2-MY375EQS-3F8C91",
         "priceCents": 1900,
         "prvAmount": 155228.76
       },
       "f9Chain777111Quote": {
-        "orderId": "V81-T2-MY2OIY85-CF21D5",
+        "orderId": "V81-T2-MY375EQU-EEC4A6",
         "priceCents": 199200,
         "prvAmount": 16274509.8
       },
@@ -259,7 +259,7 @@
           "processorEstimatedCents": 486,
           "platformNetPositiveCents": 456,
           "sellerTransferNetCents": 14748,
-          "connectedSellerAccountRef": "acct_rehearsal_v81_f4_ext_fbbd07",
+          "connectedSellerAccountRef": "acct_rehearsal_v81_f4_ext_dc0eb9",
           "sellerKycTax1099AndChargebacksHandledByStripe": true,
           "automaticTaxEnabled": true,
           "fiatRefundReserveDays": 14
@@ -267,7 +267,7 @@
         "paypalMultiparty": {
           "armed": false,
           "partnerFeeCents": 942,
-          "sellerPayeeRef": "paypal_rehearsal_v81-f4-ext-fbbd07"
+          "sellerPayeeRef": "paypal_rehearsal_v81-f4-ext-dc0eb9"
         }
       }
     },
@@ -309,9 +309,9 @@
           },
           "outsideFrozenSpawnBox": true,
           "floorsBuilt": 10,
-          "boutiquesRendered": 28,
-          "pedestalsRendered": 51,
-          "riggedClerksLoaded": 28,
+          "boutiquesRendered": 30,
+          "pedestalsRendered": 55,
+          "riggedClerksLoaded": 30,
           "regionalTowersSpawned": 1,
           "elevatorTrips": 0,
           "teleportsExecuted": 0,
@@ -322,7 +322,7 @@
           "elevatorY": 0,
           "elevatorRiding": false,
           "pillOverlapPx": 0,
-          "mountMs": 65
+          "mountMs": 63
         },
         "elevatorTraversalF1F4F10": [
           {
@@ -347,9 +347,9 @@
           },
           "outsideFrozenSpawnBox": true,
           "floorsBuilt": 10,
-          "boutiquesRendered": 28,
-          "pedestalsRendered": 51,
-          "riggedClerksLoaded": 28,
+          "boutiquesRendered": 30,
+          "pedestalsRendered": 55,
+          "riggedClerksLoaded": 30,
           "regionalTowersSpawned": 1,
           "elevatorTrips": 3,
           "teleportsExecuted": 1,
@@ -360,13 +360,11 @@
           "elevatorY": 42,
           "elevatorRiding": false,
           "pillOverlapPx": 0,
-          "mountMs": 65
+          "mountMs": 63
         },
-        "consoleErrorsCount": 1,
+        "consoleErrorsCount": 0,
         "pageErrorsCount": 0,
-        "consoleErrors": [
-          "Failed to load resource: the server responded with a status of 404 (Not Found)"
-        ],
+        "consoleErrors": [],
         "pageErrors": []
       },
       "mobile390x844": {
@@ -376,19 +374,19 @@
         ],
         "placement": {
           "x": 202,
-          "y": 262,
+          "y": 422,
           "overlapPx": 0,
           "kept": true
         },
         "pillRect": {
           "x": 202,
-          "y": 262,
+          "y": 422,
           "w": 176,
           "h": 34
         },
         "overlapsCount": 0,
         "overlaps": [],
-        "consoleErrorsCount": 1,
+        "consoleErrorsCount": 0,
         "pageErrorsCount": 0
       }
     }
@@ -396,18 +394,18 @@
   "screenshots": [
     {
       "path": "proofs/v81/screens/v81_11_01_marketplace_supertall_exterior_1920x1080.png",
-      "bytes": 1457709,
-      "sha256": "7d59b8bf36242e041c6c75c3626685a4b7369c64f84b6a873fb98a567734c0cd"
+      "bytes": 1472454,
+      "sha256": "0f0d221452b1350660f2da1bc302eae0ed4d9df74800cbd6b9d53ecaae925a3b"
     },
     {
       "path": "proofs/v81/screens/v81_11_02_atrium_glass_elevator_and_boutiques_1920x1080.png",
-      "bytes": 1486237,
-      "sha256": "df2d012910182f9e3a27607f1b9a8552aaf29d8a23d4f6e24a1235287df9ce49"
+      "bytes": 1496652,
+      "sha256": "ea68a0c1356739c6e64cce225978f679373ea5f39334ec6889a201cf5a67facd"
     },
     {
       "path": "proofs/v81/screens/v81_11_03_mobile_390x844_zero_overlap.png",
-      "bytes": 284060,
-      "sha256": "ec26d7729a52b1970c7296e95e718026b7662223076ccb21a598803dd611a34c"
+      "bytes": 290909,
+      "sha256": "305d7b9a0ff4bd565f4e792e201455c1ac9e1babbb1c46e78a3a980a3617b31d"
     }
   ],
   "gates": {
@@ -419,7 +417,7 @@
     },
     "lexicalPurityGate": {
       "mode": "whole-repo",
-      "filesScanned": 4809,
+      "filesScanned": 5089,
       "denyListTerms": 42,
       "totalHits": 0,
       "filesWithHits": 0,
@@ -427,6 +425,6 @@
       "pass": true
     }
   },
-  "completedAtUtc": "2026-12-25T07:40:38.027Z",
+  "completedAtUtc": "2026-12-25T16:22:09.752Z",
   "allPassed": true
 }

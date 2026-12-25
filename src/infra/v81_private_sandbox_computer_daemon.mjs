@@ -291,7 +291,7 @@ function spawnUnprivilegedChild(binary, args, { timeoutMs = 15000, maxOutputByte
 async function probeModelHealth(url) {
   const t0 = performance.now();
   try {
-    const r = await fetch(`${url}/health`, { signal: AbortSignal.timeout(4500) });
+    const r = await fetch(`${url}/health`, { signal: AbortSignal.timeout(6500) });
     const j = await r.json().catch(() => ({}));
     return { online: r.ok && (j.status === 'ok' || j.ok === true), status: r.status, latencyMs: Number((performance.now() - t0).toFixed(1)) };
   } catch (e) {
