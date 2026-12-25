@@ -5,8 +5,8 @@ eval_495_loras_holdout.py).
 
 File: /opt/provadia/runpod_v79_universal_r1_entity_bundle/assert_zero_train_holdout_overlap.py
 
-Checks, across ALL training targets listed in adapters_manifest_510.json (`adapters` + `extraTrainingTargets`;
-the count is read from the manifest, never hardcoded):
+Checks, across ALL training targets listed in adapters_manifest_515.json (`adapters` + `extraTrainingTargets`;
+falls back to adapters_manifest_510.json if 515 is absent; the count is read from the manifest, never hardcoded):
   1. Every target has datasets/train/<adapterId>.jsonl and datasets/holdout/<adapterId>_holdout.jsonl,
      each holdout file has >= --min-holdout (default 20) rows, no orphan .jsonl files in train/ or holdout/.
   2. 0 holdout rows whose instruction (raw, exact) appears in ANY train file.
@@ -175,10 +175,15 @@ class Scanner:
         return bad
 
 
+def default_manifest_for(bundle: Path) -> Path:
+    m515 = bundle / "adapters_manifest_515.json"
+    return m515 if m515.is_file() else bundle / "adapters_manifest_510.json"
+
+
 def full_check(args) -> int:
     bundle = Path(args.bundle_dir)
     datasets_dir = Path(args.datasets_dir) if args.datasets_dir else bundle / "datasets"
-    manifest_path = Path(args.manifest) if args.manifest else bundle / "adapters_manifest_510.json"
+    manifest_path = Path(args.manifest) if args.manifest else default_manifest_for(bundle)
     structural = []
     _, targets = load_targets(bundle, manifest_path)
     if not targets:
@@ -312,6 +317,7 @@ def full_check(args) -> int:
         "overlapsFoundTotal": sum(overlaps.values()),
         "leakedHoldoutRows": leaked_holdout_rows,
         "proprietaryNameRows": sc.proprietary,
+        "proprietaryNameRowsTotal": sc.proprietary["train"] + sc.proprietary["holdout"],
         "missingZeroProprietaryDistillationRows": sc.missing_flag,
         "zeroProprietaryDistillationPct": round(100.0 * flagged_ok / total_rows, 6) if total_rows else 0.0,
         "jsonParseErrorRows": sc.parse_errors,
@@ -325,8 +331,10 @@ def full_check(args) -> int:
         "perTarget": per_target,
     }
     write_report(args, report)
-    print(json.dumps({k: report[k] for k in ("ok", "trainingTargets", "trainRows", "holdoutRows", "minHoldoutRowsPerAdapter",
-                                             "overlapsFoundTotal", "leakedHoldoutRows", "totalLeakedOrInvalidRows",
+    print(json.dumps({k: report[k] for k in ("ok", "trainingTargets", "manifestLoras", "extraTrainingTargets",
+                                             "trainRows", "holdoutRows", "minHoldoutRowsPerAdapter",
+                                             "overlapsFoundTotal", "leakedHoldoutRows", "proprietaryNameRowsTotal",
+                                             "totalLeakedOrInvalidRows",
                                              "zeroProprietaryDistillationPct", "fileHashManifestSha256")}
                      | {"structuralErrors": structural[:10], "reportOut": args.report_out}))
     return 0 if ok else 1
@@ -345,7 +353,7 @@ def verify_report(args) -> int:
         errors.append("PREVIOUS_REPORT_NOT_OK_FULL_CHECK")
     if prev.get("assertScriptSha256") != sha256_file(Path(__file__).resolve()):
         errors.append("ASSERT_SCRIPT_CHANGED_SINCE_REPORT")
-    manifest_path = Path(args.manifest) if args.manifest else bundle / "adapters_manifest_510.json"
+    manifest_path = Path(args.manifest) if args.manifest else default_manifest_for(bundle)
     _, targets = load_targets(bundle, manifest_path)
     listed = {f["adapterId"]: f for f in prev.get("fileHashes", [])}
     if set(listed) != {t.get("adapterId") for t in targets}:
@@ -408,7 +416,7 @@ def main() -> int:
     ap.add_argument("--datasets-dir", default=None, help="Override datasets/ root (e.g. a temp copy for negative tests)")
     ap.add_argument("--manifest", default=None, help="Override adapters manifest path")
     ap.add_argument("--report-out", default=None)
-    ap.add_argument("--min-holdout", type=int, default=20)
+    ap.add_argument("--min-holdout", type=int, default=30)
     ap.add_argument("--extra-train", action="append", default=[], help="Additional train-side .jsonl (e.g. hard negatives)")
     ap.add_argument("--verify-report", default=None, help="Fast mode: verify file hashes against an ok FULL_CHECK report")
     args = ap.parse_args()

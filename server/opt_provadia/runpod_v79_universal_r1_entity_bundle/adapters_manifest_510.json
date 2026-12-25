@@ -1,9 +1,16 @@
 {
-  "schema": "PROVADIA_V79_510_LORA_ADAPTERS_MANIFEST",
-  "splitSchema": "PROVADIA_V80_DISJOINT_TRAIN_HOLDOUT",
-  "generatedAtUtc": "2026-12-25T00:32:00.316Z",
+  "schema": "PROVADIA_V82_515_LORA_ADAPTERS_MANIFEST",
+  "splitSchema": "PROVADIA_V82_DISJOINT_TRAIN_HOLDOUT",
+  "version": "82.0.0",
+  "generatedAtUtc": "2026-12-25T18:57:32.650Z",
   "baseModelR1": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
-  "totalLoras": 511,
+  "totalLoras": 516,
+  "skuSpecialistsCount": 497,
+  "systemAndDomainLorasCount": 19,
+  "extraTrainingTargetsCount": 4,
+  "totalTrainingTargets": 520,
+  "minHoldoutRowsPerTarget": 30,
+  "honestCountNote": "516 manifest LoRAs (511 existing v79/v80/v81 LoRAs preserved with 0 deletions + 5 new v81/v82 LoRAs: sku_497 [SW-337] and lora_512..lora_515) + 4 extraTrainingTargets = 520 total targets covering all 497 SKUs and v80+v81+v82.",
   "adapters": [
     {
       "index": 1,
@@ -7654,6 +7661,77 @@
       "holdoutRowCount": 30,
       "loraRank": 16,
       "loraAlpha": 32
+    },
+    {
+      "index": 512,
+      "adapterId": "sku_497",
+      "skuId": "SW-337",
+      "tier": "SOFTWARE_SPECIALIST_495",
+      "datasetRelPath": "datasets/train/sku_497.jsonl",
+      "holdoutRelPath": "datasets/holdout/sku_497_holdout.jsonl",
+      "mjsFileSha256": "411698061e918c595481b092861e237aab4948c34b8f93f0e176186758ab1b33",
+      "datasetJsonlSha256": "e1a52186ce929a9144ad8b61d4e6131c8871df9d60ac4434c9ec4d6cc26bbd21",
+      "holdoutJsonlSha256": "9e04c57e8fb2de117831af0b68fc07a09e484e5b2d771976900ec0ce1d95db1e",
+      "rowCount": 244,
+      "holdoutRowCount": 42,
+      "loraRank": 16,
+      "loraAlpha": 32
+    },
+    {
+      "index": 513,
+      "adapterId": "lora_512_v81_earth_ocean_travel_charter",
+      "skuId": "LORA-512-V81-EARTH-OCEAN-TRAVEL-CHARTER",
+      "tier": "V81_DOMAIN_SPECIALIST_515",
+      "datasetRelPath": "datasets/train/lora_512_v81_earth_ocean_travel_charter.jsonl",
+      "holdoutRelPath": "datasets/holdout/lora_512_v81_earth_ocean_travel_charter_holdout.jsonl",
+      "datasetJsonlSha256": "2bd23b3fe8fba003e91a561dc53f5c954fe122e5d32c19f844491c3baee1f34f",
+      "holdoutJsonlSha256": "e3eba5a01e46c787eff7da8135ac5ece9a980e9bf139fe7367442133f3819920",
+      "rowCount": 260,
+      "holdoutRowCount": 36,
+      "loraRank": 16,
+      "loraAlpha": 32
+    },
+    {
+      "index": 514,
+      "adapterId": "lora_513_v81_marketplace_tower_and_x25519_escrow",
+      "skuId": "LORA-513-V81-MARKETPLACE-TOWER-AND-X25519-ESCROW",
+      "tier": "V81_DOMAIN_SPECIALIST_515",
+      "datasetRelPath": "datasets/train/lora_513_v81_marketplace_tower_and_x25519_escrow.jsonl",
+      "holdoutRelPath": "datasets/holdout/lora_513_v81_marketplace_tower_and_x25519_escrow_holdout.jsonl",
+      "datasetJsonlSha256": "1a5a5c2985b232913d64d6387a3ba38e3b5dc6605c0dce1108ddba41cae23b09",
+      "holdoutJsonlSha256": "83023fc3cd14ae1dd1cd6a22d48d90ec571467eba3790c416832cdee47f527a3",
+      "rowCount": 260,
+      "holdoutRowCount": 36,
+      "loraRank": 16,
+      "loraAlpha": 32
+    },
+    {
+      "index": 515,
+      "adapterId": "lora_514_v81_sandbox_4596_and_evolution_333",
+      "skuId": "LORA-514-V81-SANDBOX-4596-AND-EVOLUTION-333",
+      "tier": "V81_DOMAIN_SPECIALIST_515",
+      "datasetRelPath": "datasets/train/lora_514_v81_sandbox_4596_and_evolution_333.jsonl",
+      "holdoutRelPath": "datasets/holdout/lora_514_v81_sandbox_4596_and_evolution_333_holdout.jsonl",
+      "datasetJsonlSha256": "e2c3b17f5ecdb99678fffda43d97e03095be03d6714d9a08c0be3822ced814bd",
+      "holdoutJsonlSha256": "29c406b9ee0587a40e93ac2fc6ecfe49868a3c62d85219afba7181a3444ad6d1",
+      "rowCount": 260,
+      "holdoutRowCount": 36,
+      "loraRank": 16,
+      "loraAlpha": 32
+    },
+    {
+      "index": 516,
+      "adapterId": "lora_515_v81_v82_gate00_shield_and_120_open_seo",
+      "skuId": "LORA-515-V81-V82-GATE00-SHIELD-AND-120-OPEN-SEO",
+      "tier": "V82_SECURITY_AND_OPEN_SEO_SPECIALIST_515",
+      "datasetRelPath": "datasets/train/lora_515_v81_v82_gate00_shield_and_120_open_seo.jsonl",
+      "holdoutRelPath": "datasets/holdout/lora_515_v81_v82_gate00_shield_and_120_open_seo_holdout.jsonl",
+      "datasetJsonlSha256": "2e1ebf8088d8e31bec569f9fb2920d94f92e3778400ade9f40cca451b960a658",
+      "holdoutJsonlSha256": "759b36be17ffc60359730c670adae6278501773dde60f2b8abdbb3cbc32e1db8",
+      "rowCount": 260,
+      "holdoutRowCount": 36,
+      "loraRank": 16,
+      "loraAlpha": 32
     }
   ],
   "extraTrainingTargets": [
@@ -7677,10 +7755,10 @@
       "ggufName": "model1_qwen3_30b_v79_master_lora.gguf",
       "datasetRelPath": "datasets/train/m1_v79_master.jsonl",
       "holdoutRelPath": "datasets/holdout/m1_v79_master_holdout.jsonl",
-      "datasetJsonlSha256": "76fe9fee86229bfb576071ebcce415ea1c480a42b473555300008088cdf0e328",
-      "holdoutJsonlSha256": "cf698087acc1977ba91203d8baf7b1f8499c5fcad2358069dbb42aa5463cbd4e",
-      "rowCount": 3540,
-      "holdoutRowCount": 30
+      "datasetJsonlSha256": "ea13c5bce93be79783066b4e2d9675d9e8991623c1c4e1c2f74a912e0f444e6d",
+      "holdoutJsonlSha256": "47413bb1a56292b88d84b4c60027318021c59ce01a768be5128d5354c65cbefa",
+      "rowCount": 3667,
+      "holdoutRowCount": 36
     },
     {
       "adapterId": "m2_v79_master",
@@ -7690,10 +7768,10 @@
       "ggufName": "model2_qwen36_35b_v79_master_lora.gguf",
       "datasetRelPath": "datasets/train/m2_v79_master.jsonl",
       "holdoutRelPath": "datasets/holdout/m2_v79_master_holdout.jsonl",
-      "datasetJsonlSha256": "793933e53866545631e871aad22390621b0018deae33318a203c1354c573fb23",
-      "holdoutJsonlSha256": "fbd093b400e563b91e39c32c388190005c691cc9bfe43bf0a049d5145671ff0b",
-      "rowCount": 3540,
-      "holdoutRowCount": 30
+      "datasetJsonlSha256": "ffdd4214a762e929222a4d5ba292abf419beae5f809dde616391d24f3db5e09f",
+      "holdoutJsonlSha256": "617aeccd4f5d79611c3048e5b68f131d2f80d2f11cb0866adcbcb1e49e4291a9",
+      "rowCount": 3667,
+      "holdoutRowCount": 36
     },
     {
       "adapterId": "entity_remodel_studio_v80",
@@ -7702,10 +7780,10 @@
       "outputSubdir": "entity_remodel_studio_v80_lora",
       "datasetRelPath": "datasets/train/entity_remodel_studio_v80.jsonl",
       "holdoutRelPath": "datasets/holdout/entity_remodel_studio_v80_holdout.jsonl",
-      "datasetJsonlSha256": "e89b5be190da2f68b946195e0f6206fc41284648ee4336100d06dadf6535815f",
-      "holdoutJsonlSha256": "689f276a0ed79d163af82b53af71b5095a30cb9ed8bb3f426cce6ad0b12f5f2a",
-      "rowCount": 960,
-      "holdoutRowCount": 41
+      "datasetJsonlSha256": "d42a7331a9b165cae47f95fe5806c395c28ec2d99bc8f8bb0166b2497c11dd22",
+      "holdoutJsonlSha256": "6dfbdf499b649303f2076a2dca8fc05c69c6aab9a9d5445cf85ed53a85b397f7",
+      "rowCount": 968,
+      "holdoutRowCount": 47
     }
   ]
 }

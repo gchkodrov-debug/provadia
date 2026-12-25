@@ -1,15 +1,28 @@
 {
-  "schema": "PROVADIA_V80_DISJOINT_TRAIN_HOLDOUT_SPLIT_MANIFEST",
-  "generatedAtUtc": "2026-12-25T00:32:00.284Z",
-  "regenerateCommand": "node /opt/provadia/runpod_v79_universal_r1_entity_bundle/build_train_holdout_split_v80.mjs",
-  "overlapAssertCommand": "python3 /opt/provadia/runpod_v79_universal_r1_entity_bundle/assert_zero_train_holdout_overlap.py",
-  "generatorSha256": "2fd055dc17e5bf33872188d79a179d1d1206afb9fa488f330c2fc02fd4e8a989",
-  "solverRegistryFingerprintSha256": "c0a371c8c10be76a47a5927c4e276498202b65123127c9370b23165f19ad2d78",
+  "schema": "PROVADIA_V82_DISJOINT_TRAIN_HOLDOUT_SPLIT_MANIFEST",
+  "version": "82.0.0",
+  "generatedAtUtc": "2026-12-25T18:57:32.630Z",
+  "regenerateCommand": "node /opt/provadia/runpod_v79_universal_r1_entity_bundle/build_train_holdout_split_v82.mjs",
+  "overlapAssertCommand": "python3 /opt/provadia/runpod_v79_universal_r1_entity_bundle/assert_zero_train_holdout_overlap.py --manifest /opt/provadia/runpod_v79_universal_r1_entity_bundle/adapters_manifest_515.json --min-holdout 30",
+  "generatorSha256": "3d73c2e4cc6f3bf8186a91c4b19f6feb0ba1d094d6081438bc5abdcd66364bdc",
+  "solverRegistryFingerprintSha256": "65a220d67f1ed9de9df443ff918fec9771b42436a61d6d3e369b264eaf0abf7e",
+  "honestCountDisclosure": "516 manifest LoRAs (495 original SKUs + 13 entity LoRAs + lora-509 + lora-510 + #511 sku_496_oceanic_naval_trillion [SW-336] + #512 sku_497 [SW-337] + 4 v81/v82 specialist domain LoRAs lora_512..lora_515; ZERO deletions of any existing adapter) + 4 extraTrainingTargets (universal_entity_base, m1_v79_master, m2_v79_master, entity_remodel_studio_v80) = 520 total targets covering 100% of all 497 SKUs and v80+v81+v82.",
   "sourceSha256": {
     "genuine_495_sku_registry_and_zero_fake_solvers_v79.mjs": "425531cf41cda8be871fa19557f6c9cf6f03d5caa3fd1f20a41519c26e4e455a",
+    "SW-336.mjs": "5fd4da7b386aedb9327ac2a7e75b8c54b1283d4ee3c2b5aa5646aacd01bde4ed",
+    "SW-337.mjs": "411698061e918c595481b092861e237aab4948c34b8f93f0e176186758ab1b33",
     "provadia_engineering_verifier_loop.mjs": "f31923936a14def13f6d4356c9291263621d5a5ab57c9af4579e18127c14584e",
-    "sovereign_director_supervisor_v79.mjs": "8050dad9ead4789459a2520ddd4618e46b5f4fc54c1661a4780de626f20b6aa6",
+    "sovereign_director_supervisor_v79.mjs": "53a4043f32c18cd45c9817853a51d7e3b7d7f90d66e9ff0674315ec408db7d2a",
     "sovereign_shield_core_v79.mjs": "9c25c6aa1a700a80ec66335015a85a585f4d0fc5941a37179aeb373ef81e65d3",
+    "v81_earth_geo.mjs": "8d9fc94af9d0786ece4950e4b83b43c55efb7de8d6a8e7cf8c9131e358388022",
+    "v81_worldwide_property_and_ocean_rpg.mjs": "c0b812a01098fcb5c9e5ed23caabe9125ca5d529b1634f3d9b632f06e84fe2ea",
+    "v81_multimodal_world_travel.mjs": "9a8cf8a68b840109802d7964c4338263dc7b53028be054b5a7c4ecf9b1c9c39d",
+    "v81_maritime_charter_and_tourism_economy.mjs": "2a968595b85bc3e6016c1a49a15bdc04c5e6b74b85868e0d52228b50cc97838d",
+    "v81_marketplace_tower_and_global_shipping.mjs": "7f8cd677f83e59bfe4c5dff32e735052fa99e493b875d30822d7da5f3fb858e0",
+    "v81_private_sandbox_computer_daemon.mjs": "95279e9aca2246f7f62512428cd90734877b5778dd9ada7f16c4c790c5ba2044",
+    "v81_evolution_pipeline_36.mjs": "b7486ad58e4d04bbda56ac9e65fabd5aa0f5ae18acd51117e5114b977247028f",
+    "v81_infra_backbone_routes.mjs": "768c30ae3570d2d78b67f1ea8ee800ff016bebe1ff71224f355e01348904a6e9",
+    "gate00_auth_lock_v81.mjs": "ff38c114d8d973c059d6ab4a48f7b645982a6177b5a04c3c856cc7e7dd88d47b",
     "v79_3600_multifloor_quests_manifest.json": "82c9ca430c05e745426e9175af90197630a009d2c0d5153895d7e4ad51118c00",
     "provadia_entity_scene_graph.sqlite": "50af91feef952ebd499c137781b6c0366bd3d7b0154bf9ee4116069723437a1e",
     "pre_runpod_495_code_stamps.json": "c6df632c0e46142a0841a846be54c55a28b903a94ace5822862cd24de275b0eb"
@@ -17,34 +30,30 @@
   "splitPolicy": {
     "trainSeedNamespaces": [
       "PROVADIA-V79-STAMP-<sku>",
-      "PROVADIA-V80-TRAIN-*"
+      "PROVADIA-V80-TRAIN-*",
+      "PROVADIA-V82-TRAIN-*"
     ],
     "holdoutSeedNamespaces": [
-      "PROVADIA-V80-HOLDOUT-*"
+      "PROVADIA-V80-HOLDOUT-*",
+      "PROVADIA-V82-HOLDOUT-*"
     ],
-    "skuTrainRanges": "valid factor 0.35..2.75 x def (def=0: 1..51), boundary {0,0.001,1,10b,0.01b,-b}, malformed {null,\"\",\"NaN_STR\",undefined,-999999,Infinity}",
-    "skuHoldoutRanges": "OOD-high factor 3.2..11.0 x def (def=0: 75..750), OOD-low 0.04..0.30 x def (def=0: 0.0101..0.95), edges {1000b, 1e-6, -0.37|b|, numeric-string 4.2b, 2147483647, 0.3333b, 1e15}, boundary handoffs to SKUs never used in that adapter's train rows",
-    "entityTrainStepRange": "0..99 (universal base 0..48)",
-    "entityHoldoutStepRange": "10,000..9,999,999 plus edges {-1, 2147483647, -2147483648, 1e12, 49/50, 100/101}",
-    "directorTrainIdleSec": "idle 200..3600, not-idle 0..170, task numbers 1..4999",
-    "directorHoldoutIdleSec": "idle 181..199 or 3601..2,000,000, not-idle edges {171,175,179,180}, task numbers 5000..999999, status \"error\"/failed only in holdout",
-    "verifierTrainOperands": "a,b in 1..999",
-    "verifierHoldoutOperands": "a in {100000..999999999, 0, -1..-50}, b in 100000..999999999999",
-    "rpgHeldOutQuests": "quests with sha256(\"PROVADIA-V80-RPG-HOLDOUT:\"+questId)[0] < 6 are excluded from train",
-    "shieldTotpTrainUnixMs": "1.70e12..1.80e12",
-    "shieldTotpHoldoutUnixMs": "2.0e12..4.0e12 plus edges {0,1,29999,30000,59999,2147483647000}",
-    "rejectionRule": "holdout candidate rejected if its raw instruction, normalized instruction, or canonical input JSON appears in ANY train file"
+    "minHoldoutRowsPerTarget": 30,
+    "sku496Preservation": "sku_001..sku_495 and sku_496_oceanic_naval_trillion (SW-336) preserve 100% byte-identical v80/v81 determinism",
+    "sw337StudioSplit": "twice-executed SW-337 solver + ag-psd, SVG Boolean, pdf-lib 72-pt bleed, 16-bit Camera RAW Kelvin/EV, 3D GLB UV mipmap bridge, and /studio/embed.html postMessage across disjoint canvas/Kelvin/DPI/requestId spaces",
+    "v81v82DomainSplit": "lora_512..515 use disjoint OOD coordinates/depths/prices/quantities/countries/epochs and 24 held-out /open/<task-slug>/ routes excluded from train",
+    "rejectionRule": "holdout candidate rejected if its raw instruction, normalized instruction, canonical input JSON vector, or normalized full prompt appears in ANY train file across all 520 targets"
   },
   "groundTruthSources": {
-    "sku495": "executeGenuine495Solver() over /opt/provadia/v79/solvers_495/*.mjs (each holdout input executed twice; non-deterministic outputs rejected)",
-    "lora509AndM1M2Director": "SovereignDirectorSupervisor.pollThreads() in temp SQLite/audit dirs + evaluateConstitutionalFirewall() for boundary rows",
-    "lora510AndM1M2Verifier": "run4StageVerifierLoop({maxRetries:0}) incl. real node --check / --selftest subprocesses; runStage1AstAndBoundaryCheck() for boundary rows",
-    "securityShield": "computeTotpCode() and runFile219AntiJailbreakAndPiiFilter() from sovereign_shield_core_v79.mjs",
-    "entityAdaptersAndUniversalBase": "scene-graph contract resolution over /opt/provadia/data/provadia_entity_scene_graph.sqlite (deterministic_actions_json, parent_coordinator_json) — no executable per-entity server solver exists",
-    "rpg3600": "v79_3600_multifloor_quests_manifest.json quest records (held-out quests never appear in train)"
+    "sku497": "executeGenuine495Solver() over /opt/provadia/v79/solvers_495/*.mjs (incl. SW-336 & SW-337) + ag-psd + pdf-lib + 2D Boolean + 16-bit Bayer RAW + GLB UV bridge + embed postMessage",
+    "lora512EarthOceanTravelCharter": "v77-hypercity/v81_earth/geo.mjs + SW-336.mjs + WorldwidePropertyAndOceanRpgEngineV81 (17 quests & 3 PBKDF2 vaults) + v81_multimodal_world_travel.mjs (11 GLBs, 8 OSM corridors, 14-30d UTC cruises) + v81_maritime_charter_and_tourism_economy.mjs",
+    "lora513MarketplaceAndX25519Escrow": "MarketplaceTowerAndShippingEngineV81 (10-floor FTS5, 60s CSV/JSON shelf import, F9 Track-2 403, 4 escrow modes, X25519-HKDF-SHA256-AES-256-GCM round-trip, DAP notice) + AdAndUgcSafetyModerationGateV80 + 192/192 Track-1 fee matrix",
+    "lora514Sandbox4596AndEvolution333": "createSandboxFirewallGuard (:4596 6 MCP tools & public 403) + PaperclipCouncilTicketBus (31 GiB single heavy model guard) + v81_evolution_pipeline_36.mjs (36/36 modules, Stage 1-5 100/100 verifier) + Solana File 195 BigInt quote + OME-001 + 101 WS shards + LWIN WA01..WA30 + 5-Doors PQC OTA",
+    "lora515Gate00ShieldAnd120OpenSeo": "GateAuthLockV81 + SovereignShieldKernel (canonicalizeEmail, RS256 JWKS OIDC, S03 WebAuthn COSE/CBOR, HTTP 401 blank login block, HTTP 409 ONE_CITIZEN_ACCOUNT_ONLY, HTTP 403 shield_permanent_bans) + 120 /open/<task-slug>/ HTML/JSON-LD routes & Two-Speed Firewall",
+    "lora509AndM1M2Director": "SovereignDirectorSupervisor.pollThreads() + evaluateConstitutionalFirewall(); M1 & M2 masters refreshed to index all 497 SKUs and v81/v82 routes",
+    "lora510AndM1M2Verifier": "run4StageVerifierLoop({maxRetries:0}) incl. real node --check / --selftest subprocesses"
   },
-  "adapterListSource": "/opt/provadia/runpod_v79_universal_r1_entity_bundle/adapters_manifest_510.json",
-  "addedRegistrySkus": [],
+  "adapterListSource": "/opt/provadia/runpod_v79_universal_r1_entity_bundle/adapters_manifest_515.json",
+  "addedV82Adapters": [],
   "generationStats": {
     "holdoutCandidateRejects": {
       "trainCollision": 0,
@@ -53,7 +62,7 @@
       "nonDeterministic": 0,
       "notBlockedByRealGuard": 0
     },
-    "skuSolverExecutions": 79360,
+    "skuSolverExecutions": 79900,
     "skusWithVolatileTimingFieldsExcluded": 4,
     "volatileTimingFieldsExcludedBySku": {
       "CENTAUR-CITIZEN-335": [
@@ -88,16 +97,20 @@
       "FAILED_CLOSED:BLUEPRINT_LOCK_BOUNDARY_VIOLATION": 30,
       "FAILED_CLOSED:STAGE1_AST_FAILED": 60
     },
-    "rpgHeldOutQuestCount": 100
+    "rpgHeldOutQuestCount": 100,
+    "openSeoTrainRoutes": 96,
+    "openSeoHoldoutRoutes": 24
   },
   "totals": {
-    "trainingTargets": 515,
-    "manifestLoras": 511,
+    "trainingTargets": 520,
+    "manifestLoras": 516,
+    "skuSpecialistsCount": 497,
+    "systemAndDomainLorasCount": 19,
     "extraTrainingTargets": 4,
-    "trainRows": 202206,
-    "holdoutRows": 15461,
+    "trainRows": 203752,
+    "holdoutRows": 15665,
     "minHoldoutRowsPerTarget": 30,
-    "maxHoldoutRowsPerTarget": 41
+    "maxHoldoutRowsPerTarget": 47
   },
   "files": [
     {
@@ -6744,6 +6757,71 @@
       }
     },
     {
+      "adapterId": "sku_497",
+      "train": {
+        "relPath": "datasets/train/sku_497.jsonl",
+        "sha256": "e1a52186ce929a9144ad8b61d4e6131c8871df9d60ac4434c9ec4d6cc26bbd21",
+        "rows": 244
+      },
+      "holdout": {
+        "relPath": "datasets/holdout/sku_497_holdout.jsonl",
+        "sha256": "9e04c57e8fb2de117831af0b68fc07a09e484e5b2d771976900ec0ce1d95db1e",
+        "rows": 42
+      }
+    },
+    {
+      "adapterId": "lora_512_v81_earth_ocean_travel_charter",
+      "train": {
+        "relPath": "datasets/train/lora_512_v81_earth_ocean_travel_charter.jsonl",
+        "sha256": "2bd23b3fe8fba003e91a561dc53f5c954fe122e5d32c19f844491c3baee1f34f",
+        "rows": 260
+      },
+      "holdout": {
+        "relPath": "datasets/holdout/lora_512_v81_earth_ocean_travel_charter_holdout.jsonl",
+        "sha256": "e3eba5a01e46c787eff7da8135ac5ece9a980e9bf139fe7367442133f3819920",
+        "rows": 36
+      }
+    },
+    {
+      "adapterId": "lora_513_v81_marketplace_tower_and_x25519_escrow",
+      "train": {
+        "relPath": "datasets/train/lora_513_v81_marketplace_tower_and_x25519_escrow.jsonl",
+        "sha256": "1a5a5c2985b232913d64d6387a3ba38e3b5dc6605c0dce1108ddba41cae23b09",
+        "rows": 260
+      },
+      "holdout": {
+        "relPath": "datasets/holdout/lora_513_v81_marketplace_tower_and_x25519_escrow_holdout.jsonl",
+        "sha256": "83023fc3cd14ae1dd1cd6a22d48d90ec571467eba3790c416832cdee47f527a3",
+        "rows": 36
+      }
+    },
+    {
+      "adapterId": "lora_514_v81_sandbox_4596_and_evolution_333",
+      "train": {
+        "relPath": "datasets/train/lora_514_v81_sandbox_4596_and_evolution_333.jsonl",
+        "sha256": "e2c3b17f5ecdb99678fffda43d97e03095be03d6714d9a08c0be3822ced814bd",
+        "rows": 260
+      },
+      "holdout": {
+        "relPath": "datasets/holdout/lora_514_v81_sandbox_4596_and_evolution_333_holdout.jsonl",
+        "sha256": "29c406b9ee0587a40e93ac2fc6ecfe49868a3c62d85219afba7181a3444ad6d1",
+        "rows": 36
+      }
+    },
+    {
+      "adapterId": "lora_515_v81_v82_gate00_shield_and_120_open_seo",
+      "train": {
+        "relPath": "datasets/train/lora_515_v81_v82_gate00_shield_and_120_open_seo.jsonl",
+        "sha256": "2e1ebf8088d8e31bec569f9fb2920d94f92e3778400ade9f40cca451b960a658",
+        "rows": 260
+      },
+      "holdout": {
+        "relPath": "datasets/holdout/lora_515_v81_v82_gate00_shield_and_120_open_seo_holdout.jsonl",
+        "sha256": "759b36be17ffc60359730c670adae6278501773dde60f2b8abdbb3cbc32e1db8",
+        "rows": 36
+      }
+    },
+    {
       "adapterId": "universal_entity_base",
       "train": {
         "relPath": "datasets/train/universal_entity_base.jsonl",
@@ -6760,39 +6838,39 @@
       "adapterId": "m1_v79_master",
       "train": {
         "relPath": "datasets/train/m1_v79_master.jsonl",
-        "sha256": "76fe9fee86229bfb576071ebcce415ea1c480a42b473555300008088cdf0e328",
-        "rows": 3540
+        "sha256": "ea13c5bce93be79783066b4e2d9675d9e8991623c1c4e1c2f74a912e0f444e6d",
+        "rows": 3667
       },
       "holdout": {
         "relPath": "datasets/holdout/m1_v79_master_holdout.jsonl",
-        "sha256": "cf698087acc1977ba91203d8baf7b1f8499c5fcad2358069dbb42aa5463cbd4e",
-        "rows": 30
+        "sha256": "47413bb1a56292b88d84b4c60027318021c59ce01a768be5128d5354c65cbefa",
+        "rows": 36
       }
     },
     {
       "adapterId": "m2_v79_master",
       "train": {
         "relPath": "datasets/train/m2_v79_master.jsonl",
-        "sha256": "793933e53866545631e871aad22390621b0018deae33318a203c1354c573fb23",
-        "rows": 3540
+        "sha256": "ffdd4214a762e929222a4d5ba292abf419beae5f809dde616391d24f3db5e09f",
+        "rows": 3667
       },
       "holdout": {
         "relPath": "datasets/holdout/m2_v79_master_holdout.jsonl",
-        "sha256": "fbd093b400e563b91e39c32c388190005c691cc9bfe43bf0a049d5145671ff0b",
-        "rows": 30
+        "sha256": "617aeccd4f5d79611c3048e5b68f131d2f80d2f11cb0866adcbcb1e49e4291a9",
+        "rows": 36
       }
     },
     {
       "adapterId": "entity_remodel_studio_v80",
       "train": {
         "relPath": "datasets/train/entity_remodel_studio_v80.jsonl",
-        "sha256": "e89b5be190da2f68b946195e0f6206fc41284648ee4336100d06dadf6535815f",
-        "rows": 960
+        "sha256": "d42a7331a9b165cae47f95fe5806c395c28ec2d99bc8f8bb0166b2497c11dd22",
+        "rows": 968
       },
       "holdout": {
         "relPath": "datasets/holdout/entity_remodel_studio_v80_holdout.jsonl",
-        "sha256": "689f276a0ed79d163af82b53af71b5095a30cb9ed8bb3f426cce6ad0b12f5f2a",
-        "rows": 41
+        "sha256": "6dfbdf499b649303f2076a2dca8fc05c69c6aab9a9d5445cf85ed53a85b397f7",
+        "rows": 47
       }
     }
   ]

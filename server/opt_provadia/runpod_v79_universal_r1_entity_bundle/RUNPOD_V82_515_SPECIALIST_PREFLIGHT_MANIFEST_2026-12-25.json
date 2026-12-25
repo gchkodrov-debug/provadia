@@ -1,0 +1,66 @@
+{
+  "schema": "PROVADIA_V82_RUNPOD_515_SPECIALIST_PREFLIGHT_MANIFEST",
+  "version": "82.0.0",
+  "generatedAtUtc": "2026-12-25T18:57:32.689Z",
+  "runpodSpendUsd": 0,
+  "podProvisioned": false,
+  "zeroProprietaryDistillation": true,
+  "cleanRoomSourcesOnly": [
+    "First-party PROVADIA v79/v80/v81/v82 .mjs/.html/.sql source ASTs",
+    "Deterministic Node.js 22 solver, verifier, director, moderation, X25519, PBKDF2, BigInt & GATE-00 execution traces",
+    "Apache-2.0 / MIT open-source specifications (DeepSeek-R1-Distill-Qwen-1.5B, Qwen3-30B-A3B, Qwen3.6-35B-A3B, ag-psd, pdf-lib)"
+  ],
+  "trainHoldoutSplit": {
+    "splitManifest": "datasets/SPLIT_MANIFEST.json",
+    "splitManifestSha256": "0a381442892de5bd63fc80582d6fede57d61a55c4edbe1c563274620c38f3896",
+    "adaptersManifest": "adapters_manifest_515.json",
+    "adaptersManifestSha256": "ffa3e39ad00252b4159875a1ec506f37e24654986df1f0d1e566738c09002d4b",
+    "trainingTargets": 520,
+    "manifestLoras": 516,
+    "extraTrainingTargets": 4,
+    "totalTrainRows": 203752,
+    "totalHoldoutRows": 15665,
+    "minHoldoutRowsPerTarget": 30,
+    "overlapGate": "assert_zero_train_holdout_overlap.py --min-holdout 30 (mandatory pre-gate in train_515_loras_peft.py and eval_515_loras_holdout.py)"
+  },
+  "totalTrainTrajectories": 203752,
+  "universal10ClassesRows": 122000,
+  "sku497DatasetRows": 61748,
+  "v81v82Domain512To515Rows": 1040,
+  "remodelStudioV80Rows": 968,
+  "rpg3600AndMechanicsRows": 3652,
+  "m1DeltaRows": 3667,
+  "m2DeltaRows": 3667,
+  "lora509Rows": 1880,
+  "lora510Rows": 1660,
+  "totalLoras": 516,
+  "breakdownLoras": {
+    "skuSpecialists497": 497,
+    "spatialEntityRpgSecurityUpward13": 13,
+    "lora509DirectorProtocol": 1,
+    "lora510EntityEngineeringVerifier": 1,
+    "v81v82DomainSpecialists4": 4,
+    "extraTargets4": [
+      "universal_entity_base",
+      "m1_v79_master",
+      "m2_v79_master",
+      "entity_remodel_studio_v80"
+    ]
+  },
+  "scriptsSha256": {
+    "build_train_holdout_split_v82.mjs": "3d73c2e4cc6f3bf8186a91c4b19f6feb0ba1d094d6081438bc5abdcd66364bdc",
+    "assert_zero_train_holdout_overlap.py": "574592c3b5a16ab782cda05a47b737434e8732bfe30e6c15a93d669e311e8c1f",
+    "train_515_loras_peft.py": "63bbde812a4ed0ed533ae112bd7dd4da99709d73e91b3943ee9b0a8657d4c0c8",
+    "eval_515_loras_holdout.py": "8567f4d6a2efef08adac58273903752c752c0526a3fe4fe7019e5ad09421b32f",
+    "convert_515_loras_to_gguf.sh": "d9b8461ab920c76f7af5fce990c6e019e873d65c151375358c075cc1d5ffc145",
+    "runpod_auto_backup_and_stop.sh": "3d6ac6a99c4c60985acf8b373a096b147470e67bb03391ec05697e4bc6e3c736",
+    "build_train_holdout_split_v80.mjs": "2fd055dc17e5bf33872188d79a179d1d1206afb9fa488f330c2fc02fd4e8a989",
+    "build_cleanroom_bundle.mjs": "7237395d0836329340cedb9cff8fee233f00e1a460419440917af922ca577290",
+    "train_495_loras_peft.py": "ae39f03a27b71ab972ee23808d02f89f9c6072c7417c899aa6cf38680294a437",
+    "eval_496_loras_holdout.py": "e35b07575b3cfa0c345f785cf038374c6036c48bc0906d0d2b8c78f76825b02b",
+    "eval_495_loras_holdout.py": "df8edc35c2adc3cec00bd4d8300599f7a614b042798cddb964ff5b992490c80d",
+    "convert_495_loras_to_gguf.sh": "0bb527f99c01581de0eae36d3aaaf7ac9c1e192b95eb89c926929dd8590e13c1"
+  },
+  "stage1StampsSha256": "c6df632c0e46142a0841a846be54c55a28b903a94ace5822862cd24de275b0eb",
+  "credit": "A PROVADIA Production."
+}

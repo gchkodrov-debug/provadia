@@ -30,7 +30,8 @@ export const PROVIDER_PENDING_MESSAGE = 'Provider configuration pending — sign
 export const DEFAULT_OAUTH_ENV_PATH = '/opt/provadia/secrets/oauth_providers.env';
 export const DEFAULT_QA_KEY_PATH = process.env.PROVADIA_QA_LOOPBACK_HMAC_KEY_PATH || '/opt/provadia/security/qa_loopback_hmac.key';
 export const DEFAULT_CAPTAIN_TOKEN_PATH = '/root/provadia-forge/.captain_owner_token';
-export const DEFAULT_OIDC_CALLBACK_URL = 'https://api.provadiacoin.com/api/security/sessions/oidc/callback';
+export const DEFAULT_OIDC_CALLBACK_URL = process.env.PROVADIA_OAUTH_REDIRECT_URI || 'https://api.provadiacoin.com/api/auth/oauth/callback';
+export const LEGACY_API_V12_ORIGIN = 'http://127.0.0.1:4535';
 export const DEFAULT_RETURN_ORIGINS = Object.freeze(['https://provadiacoin.com', 'https://www.provadiacoin.com']);
 export const MS_CONSUMER_TENANT_ID = '9188040d-6c67-4c5b-b112-36a304b66dad';
 export const QA_TOKEN_MAX_SKEW_MS = 5 * 60 * 1000;
@@ -50,11 +51,15 @@ export const OIDC_PROVIDERS = Object.freeze({
     id: 'google',
     label: 'Google',
     authorizeEndpoint: 'https://accounts.google.com/o/oauth2/v2/auth',
+    tokenEndpoint: 'https://oauth2.googleapis.com/token',
+    tokenInfoEndpoint: 'https://oauth2.googleapis.com/tokeninfo',
+    userinfoEndpoint: 'https://openidconnect.googleapis.com/v1/userinfo',
     jwksUri: 'https://www.googleapis.com/oauth2/v3/certs',
     issuers: ['https://accounts.google.com', 'accounts.google.com'],
     responseType: 'id_token',
-    scope: 'openid email',
+    scope: 'openid email profile',
     envNames: ['GOOGLE_OIDC_CLIENT_ID', 'GOOGLE_CLIENT_ID', 'GOOGLE_OAUTH_CLIENT_ID', 'OAUTH_GOOGLE_CLIENT_ID'],
+    secretEnvNames: ['GOOGLE_OIDC_CLIENT_SECRET', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_OAUTH_CLIENT_SECRET', 'OAUTH_GOOGLE_CLIENT_SECRET'],
   }),
   apple: Object.freeze({
     id: 'apple',
@@ -352,6 +357,7 @@ export class GateAuthLockV81 {
     this.qaKey = null;
     this.qaIssuerActive = false;
     this.qaUsedNonces = new Map();
+    this.usedGisTokens = new Map();
     this.ipCreationBuckets = new Map();
     this._initSchema();
   }
@@ -401,6 +407,10 @@ export class GateAuthLockV81 {
         expires_at_ms INTEGER NOT NULL
       );
     `);
+    try {
+      const cols = this.db.prepare('PRAGMA table_info(shield_oidc_states)').all().map((c) => c.name);
+      if (!cols.includes('code_verifier')) this.db.exec('ALTER TABLE shield_oidc_states ADD COLUMN code_verifier TEXT');
+    } catch {}
   }
 
   // ---------------- S11 pseudonymous digests ----------------
@@ -430,22 +440,50 @@ export class GateAuthLockV81 {
     if (!base) return null;
     if (this.providerOverrides) {
       const ov = this.providerOverrides[base.id];
-      return { ...base, ...(ov || {}), clientId: ov?.clientId || '', configured: Boolean(ov?.clientId) };
+      const cid = String(ov?.clientId || '').trim();
+      const csec = String(ov?.clientSecret || '').trim();
+      return { ...base, ...(ov || {}), clientId: cid, clientSecret: csec, hasClientSecret: Boolean(csec), configured: Boolean(cid) };
     }
     const env = this._loadProviderEnv();
-    // env file first (Founder-managed, chmod 600), then the process environment (e.g. a systemd LoadCredential drop-in)
+    // env file first (Founder-managed, chmod 600), then the process environment (e.g. a systemd LoadCredential / ImportCredential)
     const clientId = base.envNames.map((n) => env[n]).find((v) => typeof v === 'string' && v.trim())
       || base.envNames.map((n) => process.env[n]).find((v) => typeof v === 'string' && v.trim()) || '';
-    return { ...base, clientId: clientId.trim(), configured: Boolean(clientId.trim()) };
+    const secretNames = base.secretEnvNames || [];
+    const clientSecret = secretNames.map((n) => env[n]).find((v) => typeof v === 'string' && v.trim())
+      || secretNames.map((n) => process.env[n]).find((v) => typeof v === 'string' && v.trim()) || '';
+    return {
+      ...base,
+      clientId: clientId.trim(),
+      clientSecret: clientSecret.trim(),
+      hasClientSecret: Boolean(clientSecret.trim()),
+      configured: Boolean(clientId.trim()),
+    };
   }
 
   providersStatus() {
     const providers = {};
     for (const id of Object.keys(OIDC_PROVIDERS)) {
       const cfg = this.getProviderConfig(id);
-      providers[id] = { label: cfg.label, configured: cfg.configured, status: cfg.configured ? 'LIVE_JWKS_VERIFIED' : 'PROVIDER_CONFIGURATION_PENDING' };
+      const entry = {
+        label: cfg.label,
+        configured: cfg.configured,
+        status: cfg.configured ? 'LIVE_JWKS_VERIFIED' : 'PROVIDER_CONFIGURATION_PENDING',
+      };
+      if (id === 'google' && cfg.configured) {
+        entry.gisEnabled = true;
+        entry.gisInitEndpoint = '/api/security/sessions/google-gis-init';
+        entry.gisVerifyEndpoint = '/api/security/sessions/google-verify';
+        entry.pkceRedirectEnabled = cfg.hasClientSecret;
+        entry.redirectUri = this.oidcCallbackUrl;
+      }
+      providers[id] = entry;
     }
-    providers.passkey = { label: 'Passkey (WebAuthn / FIDO2)', configured: true, status: 'LIVE_S03_WEBAUTHN' };
+    providers.passkey = {
+      label: 'Passkey (Built-In Device / WebAuthn)',
+      configured: true,
+      status: 'LIVE_S03_WEBAUTHN_PLATFORM_PREFERRED',
+      authenticatorAttachment: 'platform',
+    };
     const pending = Object.entries(providers).filter(([, v]) => !v.configured).map(([k]) => k);
     return {
       ok: true,
@@ -457,6 +495,22 @@ export class GateAuthLockV81 {
       blankEmailEntryAllowed: false,
       rpId: this.kernel.rpId,
       envFileNamesAccepted: Object.fromEntries(Object.values(OIDC_PROVIDERS).map((p) => [p.id, p.envNames])),
+    };
+  }
+
+  googleGisInit() {
+    const cfg = this.getProviderConfig('google');
+    if (!cfg || !cfg.configured) return ERR(503, 'OIDC_PROVIDER_CONFIGURATION_PENDING', { provider: 'google', message: PROVIDER_PENDING_MESSAGE, sessionIssued: false });
+    const ch = this._storeChallenge('google_gis', { ttlMs: 15 * 60 * 1000 });
+    return {
+      ok: true,
+      provider: 'google',
+      configured: true,
+      clientId: cfg.clientId,
+      challengeId: ch.challengeId,
+      nonce: ch.challenge,
+      verifyEndpoint: '/api/security/sessions/google-verify',
+      expiresAtMs: ch.expiresAtMs,
     };
   }
 
@@ -493,7 +547,7 @@ export class GateAuthLockV81 {
     return jwk || null;
   }
 
-  async verifyIdToken(providerId, idToken, { expectedNonce, nowMs = Date.now() } = {}) {
+  async verifyIdToken(providerId, idToken, { expectedNonce, allowMissingNonce = false, nowMs = Date.now() } = {}) {
     const cfg = this.getProviderConfig(providerId);
     if (!cfg) return ERR(400, 'OIDC_PROVIDER_UNKNOWN');
     if (!cfg.configured) return ERR(503, 'OIDC_PROVIDER_CONFIGURATION_PENDING', { provider: cfg.id, message: PROVIDER_PENDING_MESSAGE, sessionIssued: false });
@@ -527,7 +581,11 @@ export class GateAuthLockV81 {
     if (!Number.isFinite(Number(claims.exp)) || Number(claims.exp) < nowSec - skew) return ERR(401, 'OIDC_TOKEN_EXPIRED');
     if (Number.isFinite(Number(claims.iat)) && Number(claims.iat) > nowSec + skew) return ERR(401, 'OIDC_TOKEN_ISSUED_IN_FUTURE');
     if (Number.isFinite(Number(claims.nbf)) && Number(claims.nbf) > nowSec + skew) return ERR(401, 'OIDC_TOKEN_NOT_YET_VALID');
-    if (!expectedNonce || typeof claims.nonce !== 'string' || !safeEqualHex(claims.nonce, expectedNonce)) return ERR(401, 'OIDC_NONCE_MISMATCH');
+    if (expectedNonce) {
+      if (typeof claims.nonce !== 'string' || !safeEqualHex(claims.nonce, expectedNonce)) return ERR(401, 'OIDC_NONCE_MISMATCH');
+    } else if (!allowMissingNonce) {
+      return ERR(401, 'OIDC_NONCE_MISMATCH');
+    }
     const sub = String(claims.sub || '');
     if (!sub) return ERR(401, 'OIDC_SUBJECT_MISSING');
     let emailVerified = false;
@@ -756,22 +814,53 @@ export class GateAuthLockV81 {
     const cfg = this.getProviderConfig(provider);
     if (!cfg) return ERR(503, 'OIDC_PROVIDER_CONFIGURATION_PENDING', { provider: String(provider || ''), message: PROVIDER_PENDING_MESSAGE, sessionIssued: false });
     if (!cfg.configured) return ERR(503, 'OIDC_PROVIDER_CONFIGURATION_PENDING', { provider: cfg.id, message: PROVIDER_PENDING_MESSAGE, sessionIssued: false });
-    const state = crypto.randomBytes(32).toString('base64url');
+    const usePkceCodeFlow = Boolean(cfg.id === 'google' && cfg.hasClientSecret && cfg.tokenEndpoint);
+    const rawState = crypto.randomBytes(28).toString('base64url');
+    const state = usePkceCodeFlow ? `prv81_${rawState}` : rawState;
     const nonce = crypto.randomBytes(24).toString('base64url');
+    const codeVerifier = usePkceCodeFlow ? crypto.randomBytes(32).toString('base64url') : null;
     const now = Date.now();
     this.db.prepare('DELETE FROM shield_oidc_states WHERE expires_at_ms < ?').run(now);
-    this.db.prepare('INSERT INTO shield_oidc_states (state_hash, provider, nonce, link_passport_id, return_origin, created_at_ms, expires_at_ms) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .run(sha256Hex(state), cfg.id, nonce, linkPassportId, this._cleanReturnOrigin(returnTo), now, now + 10 * 60 * 1000);
+    this.db.prepare('INSERT INTO shield_oidc_states (state_hash, provider, nonce, link_passport_id, return_origin, code_verifier, created_at_ms, expires_at_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(sha256Hex(state), cfg.id, nonce, linkPassportId, this._cleanReturnOrigin(returnTo), codeVerifier, now, now + 10 * 60 * 1000);
     const u = new URL(cfg.authorizeEndpoint);
     u.searchParams.set('client_id', cfg.clientId);
     u.searchParams.set('redirect_uri', this.oidcCallbackUrl);
-    u.searchParams.set('response_type', cfg.responseType);
-    u.searchParams.set('response_mode', 'form_post');
-    u.searchParams.set('scope', cfg.scope);
-    u.searchParams.set('state', state);
-    u.searchParams.set('nonce', nonce);
-    if (cfg.id !== 'apple') u.searchParams.set('prompt', 'select_account');
-    return { ok: true, provider: cfg.id, authorizeUrl: u.toString(), state, expiresInSec: 600, linking: Boolean(linkPassportId) };
+    if (usePkceCodeFlow) {
+      const codeChallenge = crypto.createHash('sha256').update(codeVerifier).digest('base64url');
+      u.searchParams.set('response_type', 'code');
+      u.searchParams.set('scope', cfg.scope);
+      u.searchParams.set('state', state);
+      u.searchParams.set('nonce', nonce);
+      u.searchParams.set('code_challenge', codeChallenge);
+      u.searchParams.set('code_challenge_method', 'S256');
+      u.searchParams.set('access_type', 'online');
+      u.searchParams.set('prompt', 'select_account');
+    } else {
+      u.searchParams.set('response_type', cfg.responseType);
+      u.searchParams.set('response_mode', 'form_post');
+      u.searchParams.set('scope', cfg.scope);
+      u.searchParams.set('state', state);
+      u.searchParams.set('nonce', nonce);
+      if (cfg.id !== 'apple') u.searchParams.set('prompt', 'select_account');
+    }
+    return {
+      ok: true,
+      provider: cfg.id,
+      flow: usePkceCodeFlow ? 'authorization_code_pkce' : 'oidc_form_post',
+      redirectUri: this.oidcCallbackUrl,
+      authorizeUrl: u.toString(),
+      state,
+      expiresInSec: 600,
+      linking: Boolean(linkPassportId),
+    };
+  }
+
+  peekOidcStateExists(state) {
+    if (!state) return false;
+    const h = sha256Hex(String(state));
+    const row = this.db.prepare('SELECT expires_at_ms FROM shield_oidc_states WHERE state_hash = ?').get(h);
+    return Boolean(row && Date.now() <= Number(row.expires_at_ms));
   }
 
   _consumeOidcState(state) {
@@ -783,14 +872,47 @@ export class GateAuthLockV81 {
     return row;
   }
 
-  async completeOidc({ provider, idToken, state, req, worldId = 'v77-hypercity' }) {
+  async completeOidc({ provider, idToken, code = null, state, req, worldId = 'v77-hypercity' }) {
     const st = this._consumeOidcState(state);
     if (!st) return ERR(401, 'OIDC_STATE_INVALID_OR_EXPIRED');
     if (provider && String(provider).toLowerCase() !== st.provider) return ERR(401, 'OIDC_STATE_PROVIDER_MISMATCH');
-    const ver = await this.verifyIdToken(st.provider, idToken, { expectedNonce: st.nonce });
+    let resolvedIdToken = String(idToken || '').trim();
+    if (!resolvedIdToken && code) {
+      const cfg = this.getProviderConfig(st.provider);
+      if (!cfg || !cfg.configured || !cfg.hasClientSecret || !cfg.tokenEndpoint) {
+        return { ...ERR(503, 'OIDC_PROVIDER_CONFIGURATION_PENDING'), returnOrigin: st.return_origin };
+      }
+      try {
+        const form = new URLSearchParams();
+        form.set('grant_type', 'authorization_code');
+        form.set('code', String(code));
+        form.set('client_id', cfg.clientId);
+        form.set('client_secret', cfg.clientSecret);
+        form.set('redirect_uri', this.oidcCallbackUrl);
+        if (st.code_verifier) form.set('code_verifier', st.code_verifier);
+        const tr = await this.fetchImpl(cfg.tokenEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+          body: form.toString(),
+          signal: AbortSignal.timeout(8000),
+        });
+        const tj = await tr.json().catch(() => ({}));
+        if (!tr.ok || !tj.id_token) {
+          this.kernel.logSecurityEvent('OIDC_CODE_EXCHANGE_REJECTED', 'oidc', { provider: st.provider, status: tr.status });
+          return { ...ERR(401, 'OIDC_CODE_EXCHANGE_FAILED'), returnOrigin: st.return_origin };
+        }
+        resolvedIdToken = String(tj.id_token);
+      } catch {
+        return { ...ERR(503, 'OIDC_TOKEN_ENDPOINT_UNREACHABLE'), returnOrigin: st.return_origin };
+      }
+    }
+    const ver = await this.verifyIdToken(st.provider, resolvedIdToken, { expectedNonce: st.nonce });
     if (!ver.ok) {
       this.kernel.logSecurityEvent('OIDC_ID_TOKEN_REJECTED', 'oidc', { provider: st.provider, errorCode: ver.errorCode });
       return { ...ver, returnOrigin: st.return_origin };
+    }
+    if (st.provider === 'google' && (!ver.emailVerified || !ver.canonicalEmail)) {
+      return { ...ERR(401, 'GOOGLE_EMAIL_NOT_VERIFIED'), returnOrigin: st.return_origin };
     }
     const digests = [{ kind: 'oidc_sub', digest: this.digest('oidc_sub', `${ver.provider}|${ver.subjectKey}`) }];
     if (ver.canonicalEmail) digests.push({ kind: 'email', digest: this.digest('email', ver.canonicalEmail) });
@@ -802,6 +924,77 @@ export class GateAuthLockV81 {
     if (!sess.ok) return { ...sess, returnOrigin: st.return_origin };
     this.kernel.logSecurityEvent('OIDC_SIGN_IN_VERIFIED', res.passportId, { provider: ver.provider, created: res.created, linked: res.linked, emailBound: Boolean(ver.canonicalEmail) });
     return { ...sess, provider: ver.provider, created: res.created, linked: res.linked, emailDigestBound: Boolean(ver.canonicalEmail), returnOrigin: st.return_origin };
+  }
+
+  // Google Identity Services (accounts.google.com/gsi/client popup / One-Click) RS256 JWKS verification
+  async verifyGoogleGis({ idToken = null, credential = null, accessToken = null, challengeId = null, linkPassportId = null, req = null, worldId = 'v77-hypercity' } = {}) {
+    const cfg = this.getProviderConfig('google');
+    if (!cfg || !cfg.configured) return ERR(503, 'OIDC_PROVIDER_CONFIGURATION_PENDING', { provider: 'google', message: PROVIDER_PENDING_MESSAGE, sessionIssued: false });
+    const jwt = String(idToken || credential || '').trim();
+    const now = Date.now();
+    for (const [k, exp] of this.usedGisTokens) if (exp < now) this.usedGisTokens.delete(k);
+
+    let subjectKey = null;
+    let canonicalEmail = null;
+    let emailVerified = false;
+
+    if (jwt) {
+      let expectedNonce = null;
+      if (challengeId) {
+        const ch = this._consumeChallenge(challengeId, 'google_gis');
+        if (!ch) return ERR(401, 'GOOGLE_GIS_CHALLENGE_EXPIRED');
+        expectedNonce = ch.challenge;
+      }
+      const tokenHash = sha256Hex(jwt);
+      if (this.usedGisTokens.has(tokenHash)) return ERR(401, 'GOOGLE_ID_TOKEN_REPLAYED');
+      const ver = await this.verifyIdToken('google', jwt, { expectedNonce, allowMissingNonce: !expectedNonce });
+      if (!ver.ok) {
+        this.kernel.logSecurityEvent('GOOGLE_GIS_TOKEN_REJECTED', 'google_gis', { errorCode: ver.errorCode });
+        return ver;
+      }
+      if (!ver.emailVerified || !ver.canonicalEmail) return ERR(401, 'GOOGLE_EMAIL_NOT_VERIFIED');
+      this.usedGisTokens.set(tokenHash, now + 2 * 3600 * 1000);
+      subjectKey = ver.subjectKey;
+      canonicalEmail = ver.canonicalEmail;
+      emailVerified = true;
+    } else if (accessToken && cfg.tokenInfoEndpoint && cfg.userinfoEndpoint) {
+      const at = String(accessToken).trim();
+      const tokenHash = sha256Hex(`at:${at}`);
+      if (this.usedGisTokens.has(tokenHash)) return ERR(401, 'GOOGLE_ACCESS_TOKEN_REPLAYED');
+      try {
+        const [tiRes, uiRes] = await Promise.all([
+          this.fetchImpl(`${cfg.tokenInfoEndpoint}?access_token=${encodeURIComponent(at)}`, { signal: AbortSignal.timeout(6000) }),
+          this.fetchImpl(cfg.userinfoEndpoint, { headers: { Authorization: `Bearer ${at}`, Accept: 'application/json' }, signal: AbortSignal.timeout(6000) }),
+        ]);
+        const ti = await tiRes.json().catch(() => ({}));
+        const ui = await uiRes.json().catch(() => ({}));
+        if (!tiRes.ok || !uiRes.ok) return ERR(401, 'GOOGLE_TOKENINFO_INVALID');
+        if (String(ti.aud || '') !== cfg.clientId) return ERR(401, 'OIDC_AUDIENCE_INVALID');
+        if (!(Number(ti.expires_in) > 0)) return ERR(401, 'OIDC_TOKEN_EXPIRED');
+        if (ui.email_verified !== true || !ui.sub) return ERR(401, 'GOOGLE_EMAIL_NOT_VERIFIED');
+        canonicalEmail = canonicalizeEmail(ui.email);
+        if (!canonicalEmail) return ERR(401, 'GOOGLE_EMAIL_NOT_VERIFIED');
+        subjectKey = String(ui.sub);
+        emailVerified = true;
+        this.usedGisTokens.set(tokenHash, now + 3600 * 1000);
+      } catch {
+        return ERR(503, 'GOOGLE_VERIFICATION_UNREACHABLE');
+      }
+    } else {
+      return ERR(401, 'GOOGLE_CREDENTIAL_REQUIRED', { message: 'A real Google-signed RS256 credential is required.' });
+    }
+
+    const digests = [
+      { kind: 'oidc_sub', digest: this.digest('oidc_sub', `google|${subjectKey}`) },
+      { kind: 'email', digest: this.digest('email', canonicalEmail) },
+    ];
+    if (linkPassportId && this.isPassportBanned(linkPassportId)) return this.bannedResponse(this.findBan([this.passportDigest(linkPassportId)]), 'google-gis-link');
+    const res = this.resolvePassportForDigests({ digests, primaryKind: 'oidc_sub', linkPassportId, createdVia: 'oidc_google', mode: 'signin', req });
+    if (!res.ok) return res;
+    const sess = this.issueVerifiedSession(res.passportId, req, { worldId, deviceLabel: 'Google Sign-In' });
+    if (!sess.ok) return sess;
+    this.kernel.logSecurityEvent('GOOGLE_GIS_SIGN_IN_VERIFIED', res.passportId, { created: res.created, linked: res.linked, emailVerified });
+    return { ...sess, provider: 'google', created: res.created, linked: res.linked, emailDigestBound: true };
   }
 
   createHandoff(sessionResult) {
@@ -852,7 +1045,13 @@ export class GateAuthLockV81 {
         rp: { id: this.kernel.rpId, name: 'PROVADIA Citizen Passport' },
         user: { id: userHandle, name: 'citizen-passport', displayName: 'Citizen Passport' },
         pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -8 }, { type: 'public-key', alg: -257 }],
-        authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'preferred' },
+        authenticatorSelection: {
+          authenticatorAttachment: 'platform',
+          residentKey: 'preferred',
+          requireResidentKey: false,
+          userVerification: 'preferred',
+        },
+        hints: ['client-device'],
         attestation: 'none',
         timeout: 300000,
       },
@@ -915,7 +1114,12 @@ export class GateAuthLockV81 {
 
   passkeyLoginChallenge() {
     const ch = this._storeChallenge('passkey_login');
-    return { ok: true, challengeId: ch.challengeId, publicKey: { challenge: ch.challenge, rpId: this.kernel.rpId, userVerification: 'preferred', timeout: 300000 }, expiresAtMs: ch.expiresAtMs };
+    return {
+      ok: true,
+      challengeId: ch.challengeId,
+      publicKey: { challenge: ch.challenge, rpId: this.kernel.rpId, userVerification: 'preferred', hints: ['client-device'], timeout: 300000 },
+      expiresAtMs: ch.expiresAtMs,
+    };
   }
 
   // Strict assertion verification against a server-held challenge (client-supplied challenge/origin/rpId ignored)
@@ -1141,6 +1345,8 @@ export async function handleGateAuthRoute({ lock, req, res, subPath, method, bod
 
   if ((m === 'GET' || m === 'HEAD') && subPath === 'sessions/providers') return send(lock.providersStatus());
 
+  if ((m === 'POST' || m === 'GET') && subPath === 'sessions/google-gis-init') return send(lock.googleGisInit());
+
   if (m === 'POST' && subPath === 'sessions/oidc/start') {
     let linkPassportId = null;
     const tok = sessionTokenFrom(req, body);
@@ -1152,15 +1358,40 @@ export async function handleGateAuthRoute({ lock, req, res, subPath, method, bod
     return send(lock.startOidc({ provider: body.provider, returnTo: body.returnTo || req?.headers?.origin || '', linkPassportId }));
   }
 
-  if (m === 'POST' && subPath === 'sessions/oidc/callback') {
-    const params = new URLSearchParams(String(rawBody || ''));
+  if ((m === 'GET' || m === 'POST') && subPath === 'sessions/oidc/callback') {
+    const reqUrl = new URL(req?.url || '/', 'http://127.0.0.1');
+    const params = m === 'POST' ? new URLSearchParams(String(rawBody || '')) : reqUrl.searchParams;
     const state = params.get('state') || '';
+    const isLegacyCallbackPath = reqUrl.pathname.replace(/\/+$/, '') === '/api/auth/oauth/callback';
+    // If arrived on /api/auth/oauth/callback with a non-Shield state (e.g. legacy :4535 door), forward transparently to :4535
+    if (isLegacyCallbackPath && state && !state.startsWith('prv81_') && !lock.peekOidcStateExists(state)) {
+      try {
+        const up = await fetch(`${LEGACY_API_V12_ORIGIN}${req.url}`, {
+          method: m,
+          redirect: 'manual',
+          headers: m === 'POST' ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {},
+          body: m === 'POST' ? String(rawBody || '') : undefined,
+          signal: AbortSignal.timeout(10000),
+        });
+        const loc = up.headers.get('location');
+        if (loc) {
+          redirect(res, loc, applyHeaders);
+          return true;
+        }
+      } catch {}
+    }
     const fallbackOrigin = [...lock.returnOrigins][0] || 'https://provadiacoin.com';
     if (params.get('error')) {
       const st = lock._consumeOidcState(state);
       return redirect(res, `${st?.return_origin || fallbackOrigin}/#prv_auth_error=${encodeURIComponent(String(params.get('error')).slice(0, 64))}`, applyHeaders), true;
     }
-    const out = await lock.completeOidc({ provider: null, idToken: params.get('id_token') || '', state, req });
+    const out = await lock.completeOidc({
+      provider: null,
+      idToken: params.get('id_token') || '',
+      code: params.get('code') || null,
+      state,
+      req,
+    });
     const origin = out.returnOrigin || fallbackOrigin;
     if (!out.ok) {
       redirect(res, `${origin}/#prv_auth_error=${encodeURIComponent(out.errorCode)}`, applyHeaders);
@@ -1168,6 +1399,25 @@ export async function handleGateAuthRoute({ lock, req, res, subPath, method, bod
     }
     redirect(res, `${origin}/#prv_handoff=${lock.createHandoff(out)}`, applyHeaders);
     return true;
+  }
+
+  if (m === 'POST' && subPath === 'sessions/google-verify') {
+    let linkPassportId = null;
+    const tok = sessionTokenFrom(req, body);
+    if (tok) {
+      const v = lock.validateSession(tok, req);
+      if (!v.ok) return send(v);
+      linkPassportId = v.passportId;
+    }
+    return send(await lock.verifyGoogleGis({
+      idToken: body.idToken || null,
+      credential: body.credential || null,
+      accessToken: body.accessToken || null,
+      challengeId: body.challengeId || null,
+      linkPassportId,
+      req,
+      worldId: body.worldId || 'v77-hypercity',
+    }));
   }
 
   if (m === 'POST' && subPath === 'sessions/oidc/exchange') {

@@ -1,0 +1,24 @@
+{
+  "adapterId": "lora_512_v81_earth_ocean_travel_charter",
+  "skuId": "LORA-512-V81-EARTH-OCEAN-TRAVEL-CHARTER",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/lora_512_v81_earth_ocean_travel_charter.jsonl",
+  "datasetJsonlSha256": "2bd23b3fe8fba003e91a561dc53f5c954fe122e5d32c19f844491c3baee1f34f",
+  "rowCount": 260,
+  "holdoutRelPath": "datasets/holdout/lora_512_v81_earth_ocean_travel_charter_holdout.jsonl",
+  "holdoutJsonlSha256": "e3eba5a01e46c787eff7da8135ac5ece9a980e9bf139fe7367442133f3819920",
+  "holdoutRowCount": 36
+}

@@ -9,9 +9,12 @@ WorkingDirectory=/root/provadia-forge
 EnvironmentFile=-/opt/provadia/secrets/payment_rails.env
 EnvironmentFile=-/opt/provadia/secrets/stripe.env
 EnvironmentFile=-/opt/provadia/secrets/paypal.env
+EnvironmentFile=-/opt/provadia/secrets/oauth_providers.env
 Environment=PROVADIA_LIVE_CHECKOUT_HOST=127.0.0.1
 Environment=PROVADIA_LIVE_CHECKOUT_PORT=4578
-ExecStart=/usr/bin/node /root/provadia-forge/v72_organism/runtime/live_stripe_paypal_4rail_service.mjs
+Environment=PROVADIA_OAUTH_REDIRECT_URI=https://api.provadiacoin.com/api/auth/oauth/callback
+ImportCredential=provadia.*
+ExecStart=/bin/sh -c 'for n in OAUTH_GOOGLE_CLIENT_ID OAUTH_GOOGLE_CLIENT_SECRET OAUTH_APPLE_CLIENT_ID OAUTH_APPLE_CLIENT_SECRET OAUTH_APPLE_TEAM_ID OAUTH_APPLE_KEY_ID OAUTH_APPLE_PRIVATE_KEY OAUTH_MICROSOFT_CLIENT_ID OAUTH_MICROSOFT_CLIENT_SECRET; do f="$${CREDENTIALS_DIRECTORY:-/nonexistent}/provadia.$$n"; if [ -r "$$f" ]; then export "$$n=$$(cat "$$f")"; fi; done; exec /usr/bin/node /root/provadia-forge/v72_organism/runtime/live_stripe_paypal_4rail_service.mjs'
 MemoryMax=768M
 MemorySwapMax=0
 Restart=always

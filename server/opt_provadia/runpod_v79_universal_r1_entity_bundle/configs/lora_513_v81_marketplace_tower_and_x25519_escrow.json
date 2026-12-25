@@ -1,0 +1,24 @@
+{
+  "adapterId": "lora_513_v81_marketplace_tower_and_x25519_escrow",
+  "skuId": "LORA-513-V81-MARKETPLACE-TOWER-AND-X25519-ESCROW",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/lora_513_v81_marketplace_tower_and_x25519_escrow.jsonl",
+  "datasetJsonlSha256": "1a5a5c2985b232913d64d6387a3ba38e3b5dc6605c0dce1108ddba41cae23b09",
+  "rowCount": 260,
+  "holdoutRelPath": "datasets/holdout/lora_513_v81_marketplace_tower_and_x25519_escrow_holdout.jsonl",
+  "holdoutJsonlSha256": "83023fc3cd14ae1dd1cd6a22d48d90ec571467eba3790c416832cdee47f527a3",
+  "holdoutRowCount": 36
+}

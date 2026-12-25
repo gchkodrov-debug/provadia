@@ -1,0 +1,24 @@
+{
+  "adapterId": "lora_515_v81_v82_gate00_shield_and_120_open_seo",
+  "skuId": "LORA-515-V81-V82-GATE00-SHIELD-AND-120-OPEN-SEO",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/lora_515_v81_v82_gate00_shield_and_120_open_seo.jsonl",
+  "datasetJsonlSha256": "2e1ebf8088d8e31bec569f9fb2920d94f92e3778400ade9f40cca451b960a658",
+  "rowCount": 260,
+  "holdoutRelPath": "datasets/holdout/lora_515_v81_v82_gate00_shield_and_120_open_seo_holdout.jsonl",
+  "holdoutJsonlSha256": "759b36be17ffc60359730c670adae6278501773dde60f2b8abdbb3cbc32e1db8",
+  "holdoutRowCount": 36
+}

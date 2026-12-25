@@ -220,6 +220,8 @@ export async function handleShieldHttpRequest(req, res, pathname, method, deps =
     subPath = cleanPath.slice('/api/security'.length).replace(/^\/+/, '');
   } else if (cleanPath === '/api/shield' || cleanPath.startsWith('/api/shield/')) {
     subPath = cleanPath.slice('/api/shield'.length).replace(/^\/+/, '');
+  } else if (cleanPath === '/api/auth/oauth/callback') {
+    subPath = 'sessions/oidc/callback';
   } else {
     return false;
   }

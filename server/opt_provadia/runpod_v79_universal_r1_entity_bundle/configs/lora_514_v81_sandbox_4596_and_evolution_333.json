@@ -1,0 +1,24 @@
+{
+  "adapterId": "lora_514_v81_sandbox_4596_and_evolution_333",
+  "skuId": "LORA-514-V81-SANDBOX-4596-AND-EVOLUTION-333",
+  "baseModel": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "peftType": "LORA",
+  "r": 16,
+  "loraAlpha": 32,
+  "loraDropout": 0.05,
+  "targetModules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "datasetRelPath": "datasets/train/lora_514_v81_sandbox_4596_and_evolution_333.jsonl",
+  "datasetJsonlSha256": "e2c3b17f5ecdb99678fffda43d97e03095be03d6714d9a08c0be3822ced814bd",
+  "rowCount": 260,
+  "holdoutRelPath": "datasets/holdout/lora_514_v81_sandbox_4596_and_evolution_333_holdout.jsonl",
+  "holdoutJsonlSha256": "29c406b9ee0587a40e93ac2fc6ecfe49868a3c62d85219afba7181a3444ad6d1",
+  "holdoutRowCount": 36
+}

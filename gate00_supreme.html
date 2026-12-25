@@ -228,7 +228,7 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
 <div class="modal-backdrop" id="passportModal">
   <div class="modal-card">
     <div class="modal-title" id="passportModalTitle">Citizen Passport Entrance</div>
-    <div class="modal-sub">Real verification only: a server-verified Google / Apple / Microsoft sign-in (OIDC, JWKS-checked) or a device Passkey (WebAuthn). No guest, demo or blank-email entry. One person = one Citizen Passport. All 495 in-city softwares stay 100% Free &amp; Unlocked ($0.00).</div>
+    <div class="modal-sub">Real verification only: 1-click Google Sign-In (RS256 JWKS-verified) or a built-in device Passkey (Windows Hello / Touch ID / Face ID — no USB security key required). No guest, demo or blank-email entry. One person = one Citizen Passport. All 497 softwares stay 100% Free &amp; Unlocked ($0.00).</div>
     <div id="gate00AuthNotice" role="status" aria-live="polite" style="display:none;font-size:12px;line-height:1.45;color:#ffd27e;background:rgba(245,200,91,0.08);border:1px solid rgba(245,200,91,0.35);border-radius:8px;padding:8px 10px;margin:4px 0 8px;"></div>
     <div id="gate00ProviderStatus" style="font-size:10.5px;color:#9da7ba;margin:0 0 6px;letter-spacing:0.04em;">Checking sign-in providers…</div>
     <label style="display:flex;gap:8px;align-items:center;font-size:11px;color:#d8d0be;margin:6px 0 10px;cursor:pointer;justify-content:center;">
@@ -236,11 +236,12 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
       <span>I confirm I am 13+ and accept <a href="/legal/terms.html" target="_blank" style="color:#f5c85b;">Terms</a> &amp; <a href="/legal/privacy.html" target="_blank" style="color:#f5c85b;">Privacy</a> (Essential Session Only).</span>
     </label>
     <div class="modal-grid">
-      <button class="crown-btn" type="button" data-gate00-provider="google" onclick="gate00StartOidc('google')">SIGN IN WITH GOOGLE</button>
-      <button class="crown-btn" type="button" data-gate00-provider="apple" onclick="gate00StartOidc('apple')">SIGN IN WITH APPLE</button>
-      <button class="crown-btn" type="button" data-gate00-provider="microsoft" onclick="gate00StartOidc('microsoft')">SIGN IN WITH MICROSOFT</button>
-      <button class="crown-btn" type="button" id="gate00PasskeySignInBtn" onclick="gate00PasskeySignIn()">SIGN IN WITH PASSKEY</button>
-      <button class="crown-btn" type="button" id="gate00PasskeyCreateBtn" style="grid-column:1/-1;padding:13px 12px;font-size:13px;font-weight:900;letter-spacing:0.14em;color:#140c02;background:linear-gradient(180deg,#fce69e 0%,#d79f2b 52%,#875c09 100%);border:1.5px solid #fff2c2;box-shadow:0 0 22px rgba(245,200,91,0.5)" onclick="gate00PasskeyCreate()">CREATE CITIZEN PASSPORT WITH A PASSKEY</button>
+      <button class="crown-btn" type="button" id="gate00GooglePrimaryBtn" data-gate00-provider="google" style="grid-column:1/-1;padding:14px 12px;font-size:13.5px;font-weight:900;letter-spacing:0.14em;color:#140c02;background:linear-gradient(180deg,#fce69e 0%,#d79f2b 52%,#875c09 100%);border:1.5px solid #fff2c2;box-shadow:0 0 24px rgba(245,200,91,0.52)" onclick="gate00StartOidc('google')">SIGN IN WITH GOOGLE</button>
+      <div id="gate00GoogleGisSlot" style="grid-column:1/-1;display:none;justify-content:center;align-items:center;min-height:40px;margin:0 0 2px;"></div>
+      <button class="crown-btn" type="button" id="gate00PasskeySignInBtn" onclick="gate00PasskeySignIn()">SIGN IN WITH DEVICE PASSKEY</button>
+      <button class="crown-btn" type="button" id="gate00PasskeyCreateBtn" onclick="gate00PasskeyCreate()">CREATE DEVICE PASSKEY</button>
+      <button class="crown-btn" type="button" data-gate00-provider="apple" style="opacity:0.78" onclick="gate00StartOidc('apple')">APPLE (PENDING)</button>
+      <button class="crown-btn" type="button" data-gate00-provider="microsoft" style="opacity:0.78" onclick="gate00StartOidc('microsoft')">MICROSOFT (PENDING)</button>
       <button class="crown-btn" type="button" style="grid-column:1/-1" onclick="closeModals()">RETURN TO GLOBE</button>
     </div>
   </div>
@@ -258,6 +259,9 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
   try {
     const qp0 = new URLSearchParams(window.location.search);
     if (qp0.get('ref')) sessionStorage.setItem('provadia_w19_ref', qp0.get('ref'));
+    if (qp0.get('next') && /^\/(?!\/)/.test(qp0.get('next'))) {
+      sessionStorage.setItem('provadia_pending_next', qp0.get('next'));
+    }
     if (qp0.get('dest') || qp0.get('sku') || qp0.get('ref')) {
       sessionStorage.setItem('provadia_pending_deeplink', JSON.stringify({
         dest: qp0.get('dest') || '',
@@ -639,6 +643,76 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
     try { d = await r.json(); } catch (_) { d = { ok: false, errorCode: 'NON_JSON_RESPONSE' }; }
     return { status: r.status, data: d || {} };
   }
+  let gate00GisLoaded = false;
+  let gate00GisChallengeId = null;
+  window.gate00OnGoogleGisCredential = async function(resp) {
+    if (!resp || !resp.credential) return;
+    if (!gate00AckOk()) return;
+    gate00Busy(true);
+    gate00Notice('Verifying Google Sign-In with Sovereign Shield…', false);
+    try {
+      const { status, data } = await gate00Api('/api/security/sessions/google-verify', {
+        credential: resp.credential,
+        challengeId: gate00GisChallengeId || null,
+        worldId: 'v77-hypercity',
+      });
+      if (status === 200 && data && data.ok) {
+        gate00Finish(data);
+        return;
+      }
+      gate00Notice(gate00ErrorText(status, data), true);
+    } catch (_) {
+      gate00Notice('Sign-in service unreachable — entry stays locked.', true);
+    } finally {
+      gate00Busy(false);
+    }
+  };
+  async function gate00MountGoogleGis(gCfg) {
+    if (!gCfg || !gCfg.configured || gate00GisLoaded) return;
+    gate00GisLoaded = true;
+    let initData = null;
+    try {
+      const res = await gate00Api('/api/security/sessions/google-gis-init', {});
+      if (res.status === 200 && res.data && res.data.ok && res.data.clientId) initData = res.data;
+    } catch (_) {}
+    if (!initData) { gate00GisLoaded = false; return; }
+    gate00GisChallengeId = initData.challengeId || null;
+    const initGis = () => {
+      if (!window.google || !window.google.accounts || !window.google.accounts.id) return;
+      try {
+        window.google.accounts.id.initialize({
+          client_id: initData.clientId,
+          nonce: initData.nonce || undefined,
+          callback: window.gate00OnGoogleGisCredential,
+          ux_mode: 'popup',
+          auto_select: false,
+          cancel_on_tap_outside: true,
+        });
+        const slot = document.getElementById('gate00GoogleGisSlot');
+        if (slot) {
+          slot.style.display = 'flex';
+          window.google.accounts.id.renderButton(slot, {
+            theme: 'filled_black',
+            size: 'large',
+            shape: 'pill',
+            text: 'signin_with',
+            width: 280,
+          });
+        }
+      } catch (_) {}
+    };
+    if (window.google && window.google.accounts && window.google.accounts.id) {
+      initGis();
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true;
+    s.defer = true;
+    s.onload = initGis;
+    s.onerror = () => {}; // Redirect PKCE button remains 100% active if GIS script is blocked by browser privacy filter
+    document.head.appendChild(s);
+  }
   async function gate00LoadProviders() {
     const st = document.getElementById('gate00ProviderStatus');
     try {
@@ -650,8 +724,20 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
         st.textContent = 'Live now: ' + (live.join(' · ') || 'none') + (pend.length ? ' — Pending configuration: ' + pend.join(' · ') : '');
         document.querySelectorAll('[data-gate00-provider]').forEach((b) => {
           const pid = b.getAttribute('data-gate00-provider');
-          if (gate00Providers[pid] && !gate00Providers[pid].configured) b.title = GATE00_PENDING;
+          if (gate00Providers[pid]) {
+            if (gate00Providers[pid].configured) {
+              b.title = 'Live verified ' + gate00Providers[pid].label + ' Sign-In';
+              b.style.opacity = '1';
+              if (pid === 'apple') b.textContent = 'SIGN IN WITH APPLE';
+              if (pid === 'microsoft') b.textContent = 'SIGN IN WITH MICROSOFT';
+            } else {
+              b.title = GATE00_PENDING;
+            }
+          }
         });
+        if (gate00Providers.google && gate00Providers.google.configured) {
+          gate00MountGoogleGis(gate00Providers.google);
+        }
       }
     } catch (_) {
       if (st) st.textContent = 'Sign-in service unreachable — entry stays locked (no offline or guest fallback).';
@@ -665,6 +751,12 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
     } catch (_) {}
     let finalDest = '/v77-hypercity/';
     try {
+      const nextRel = sessionStorage.getItem('provadia_pending_next') || '';
+      if (nextRel && /^\/(?!\/)/.test(nextRel)) {
+        sessionStorage.removeItem('provadia_pending_next');
+        window.location.href = nextRel;
+        return;
+      }
       const pending = JSON.parse(sessionStorage.getItem('provadia_pending_deeplink') || 'null');
       const fwd = new URLSearchParams();
       if (pending && pending.dest) fwd.set('dest', pending.dest);
@@ -718,12 +810,15 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
       const ch = await gate00Api('/api/security/sessions/passkey/register-challenge', {});
       if (!ch.data.ok) { gate00Notice(gate00ErrorText(ch.status, ch.data), true); return; }
       const pk = ch.data.publicKey;
-      const cred = await navigator.credentials.create({ publicKey: {
+      const createOpts = {
         challenge: b64uToBuf(pk.challenge), rp: pk.rp,
         user: { id: b64uToBuf(pk.user.id), name: pk.user.name, displayName: pk.user.displayName },
-        pubKeyCredParams: pk.pubKeyCredParams, authenticatorSelection: pk.authenticatorSelection,
+        pubKeyCredParams: pk.pubKeyCredParams,
+        authenticatorSelection: Object.assign({ authenticatorAttachment: 'platform', residentKey: 'preferred', userVerification: 'preferred' }, pk.authenticatorSelection || {}),
         attestation: 'none', timeout: pk.timeout,
-      } });
+      };
+      if (Array.isArray(pk.hints)) createOpts.hints = pk.hints;
+      const cred = await navigator.credentials.create({ publicKey: createOpts });
       const reg = await gate00Api('/api/security/sessions/passkey/register', {
         challengeId: ch.data.challengeId,
         credentialId: bufToB64u(cred.rawId),
@@ -733,7 +828,11 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
       });
       if (reg.data.ok) gate00Finish(reg.data); else gate00Notice(gate00ErrorText(reg.status, reg.data), true);
     } catch (e) {
-      gate00Notice('Passkey creation was cancelled or failed (' + (e && e.name ? e.name : 'error') + '). Entry stays locked.', true);
+      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) {
+        gate00Notice('Built-in device Passkey prompt closed — click SIGN IN WITH GOOGLE above for instant sign-in (no USB security key required).', false);
+      } else {
+        gate00Notice('Device Passkey unavailable on this browser (' + (e && e.name ? e.name : 'error') + ') — click SIGN IN WITH GOOGLE above.', true);
+      }
     } finally { gate00Busy(false); }
   };
   window.gate00PasskeySignIn = async function(){
@@ -743,7 +842,9 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
       const ch = await gate00Api('/api/security/sessions/passkey/challenge', {});
       if (!ch.data.ok) { gate00Notice(gate00ErrorText(ch.status, ch.data), true); return; }
       const pk = ch.data.publicKey;
-      const cred = await navigator.credentials.get({ publicKey: { challenge: b64uToBuf(pk.challenge), rpId: pk.rpId, userVerification: pk.userVerification, timeout: pk.timeout } });
+      const getOpts = { challenge: b64uToBuf(pk.challenge), rpId: pk.rpId, userVerification: pk.userVerification, timeout: pk.timeout };
+      if (Array.isArray(pk.hints)) getOpts.hints = pk.hints;
+      const cred = await navigator.credentials.get({ publicKey: getOpts });
       const login = await gate00Api('/api/security/sessions/passkey/login', {
         challengeId: ch.data.challengeId,
         worldId: 'v77-hypercity',
@@ -756,7 +857,11 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
       });
       if (login.data.ok) gate00Finish(login.data); else gate00Notice(gate00ErrorText(login.status, login.data), true);
     } catch (e) {
-      gate00Notice('Passkey sign-in was cancelled or failed (' + (e && e.name ? e.name : 'error') + '). Entry stays locked.', true);
+      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) {
+        gate00Notice('Built-in device Passkey sign-in closed — click SIGN IN WITH GOOGLE above for instant sign-in (no USB security key required).', false);
+      } else {
+        gate00Notice('Passkey sign-in failed (' + (e && e.name ? e.name : 'error') + ') — click SIGN IN WITH GOOGLE above.', true);
+      }
     } finally { gate00Busy(false); }
   };
   // OIDC form_post callback lands on the API, which redirects back here with a one-time handoff code (URL fragment).
@@ -778,7 +883,14 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
         document.getElementById('passportModal').classList.add('open');
         gate00Notice(gate00ErrorText(status, data), true);
       } catch (_) { gate00Notice('Sign-in service unreachable — entry stays locked.', true); }
+      return;
     }
+    // Auto-open sign-in modal if visitor arrived from [Save to Cloud & Enter 3D World ->] (?next=...)
+    try {
+      if (new URLSearchParams(window.location.search).get('next')) {
+        window.openPassportModal('GOOGLE');
+      }
+    } catch (_) {}
   })();
 
   window.addEventListener('keydown', (e) => {
