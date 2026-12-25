@@ -14,6 +14,10 @@ import { spawn } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 import { SOLVER_495_REGISTRY } from '/opt/provadia/v79/genuine_495_sku_registry_and_zero_fake_solvers_v79.mjs';
 import { DIAMOND_COMMERCIALS_80 } from '/root/provadia-forge/v77-hypercity/v79_live_cameras_and_satellite_showroom.mjs';
+// v81.5.0 Section 12.1: /v77-hypercity/ needs a server-validated Shield session; headless QA uses a loopback-only HMAC QA session.
+import { mintLoopbackQaSession, qaSessionInitSource } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
+const __v81Qa = await mintLoopbackQaSession({ label: 'harvest_complete_entity_' });
+const __v81QaInit = qaSessionInitSource(__v81Qa);
 
 const CHROME_BIN = '/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome';
 const DB_PATH = '/opt/provadia/data/provadia_entity_scene_graph.sqlite';
@@ -187,8 +191,7 @@ async function harvestFromLiveChrome(port) {
     // 2. Harvest /v77-hypercity/ live Three.js APIs & DOM controls
     await send('Page.addScriptToEvaluateOnNewDocument', {
       source: `try {
-        sessionStorage.setItem('provadia_citizen_passport', 'CITIZEN-HARVEST-V79');
-        sessionStorage.setItem('provadia_shield_session', 'PRV-SESS-HARVEST-V79');
+        ${__v81QaInit}
         localStorage.setItem('provadia_v79_tour_seen', '1');
       } catch(e){}`,
     });

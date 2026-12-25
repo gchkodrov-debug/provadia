@@ -12,6 +12,10 @@ import { spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
 import { DatabaseSync } from 'node:sqlite';
 import { buildUniqueDistrictTrophyGlb, DISTRICT_QUEST_ALLOCATIONS } from '/root/provadia-forge/v77-hypercity/v79_dual_model_multifloor_rpg_engine.mjs';
+// v81.5.0 Section 12.1: /v77-hypercity/ needs a server-validated Shield session; headless QA uses a loopback-only HMAC QA session.
+import { mintLoopbackQaSession, qaSessionInitSource } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
+const __v81Qa = await mintLoopbackQaSession({ label: 'verify_every_page_button' });
+const __v81QaInit = qaSessionInitSource(__v81Qa);
 
 const CHROME_BIN = '/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome';
 const PKG_MANIFEST = '/var/www/provadiacoin/softwares/manifests/provadia_495_unique_video_packages_v78.json';
@@ -272,8 +276,7 @@ try {
   const cityDesktopAudit = await withChrome(1920, 1080, false, async ({ send, evalJs, consoleErrors, pageErrors, http4xx5xx }) => {
     await send('Page.addScriptToEvaluateOnNewDocument', {
       source: `try {
-        sessionStorage.setItem('provadia_citizen_passport', 'CITIZEN-CRAWL-V79');
-        sessionStorage.setItem('provadia_shield_session', 'PRV-SESS-CRAWL-V79');
+        ${__v81QaInit}
         localStorage.setItem('provadia_v79_tour_seen', '1');
       } catch(e){}`,
     });
@@ -367,8 +370,7 @@ try {
   const cityMobileAudit = await withChrome(390, 844, true, async ({ send, evalJs, consoleErrors, pageErrors, http4xx5xx }) => {
     await send('Page.addScriptToEvaluateOnNewDocument', {
       source: `try {
-        sessionStorage.setItem('provadia_citizen_passport', 'CITIZEN-CRAWL-MOB');
-        sessionStorage.setItem('provadia_shield_session', 'PRV-SESS-CRAWL-MOB');
+        ${__v81QaInit}
         localStorage.setItem('provadia_v79_tour_seen', '1');
       } catch(e){}`,
     });

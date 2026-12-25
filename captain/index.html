@@ -227,6 +227,19 @@
         </div>
         <div class="ledger-list" id="cities-roadmap-list"></div>
       </section>
+
+      <!-- 5. v81.5.0 Section 12.3 — Founder [PERMANENT BAN] (Sovereign Shield shield_permanent_bans) -->
+      <section class="panel">
+        <h3>5. [ PERMANENT BAN ] Zero-Return Anti-Ban-Evasion Ledger</h3>
+        <p style="font-size:12px;opacity:0.8;margin:0 0 8px;">Revokes every S04 session and blacklists every linked digest (OAuth subjects, canonical emails, passkeys, wallets, payment fingerprints). Irreversible. Owner token required (HTTP 401 otherwise).</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input id="ban-passport-id" class="token-input" style="margin:0;flex:1;min-width:220px;" placeholder="Citizen Passport ID (e.g. CP-…)" autocomplete="off" />
+          <input id="ban-reason" class="token-input" style="margin:0;flex:1;min-width:160px;" placeholder="Reason code (e.g. FOUNDER_PERMANENT_BAN)" autocomplete="off" />
+          <button class="btn-gold" id="btn-permanent-ban">[ PERMANENT BAN ]</button>
+          <button class="btn-chip" id="btn-list-bans">List Bans</button>
+        </div>
+        <div class="ledger-list" id="ban-ledger-out" style="font-size:12px;white-space:pre-wrap;"></div>
+      </section>
     </main>
   </div>
 
@@ -500,6 +513,25 @@
   document.getElementById('btn-quick-btw').onclick = () => { chatIn.value = '/btw Live status of 495 Hot SKUs and active /goal jobs?'; runCaptainPrompt(chatIn.value); };
   document.getElementById('btn-quick-rob').onclick = () => { chatIn.value = '@Robotics Run #334 7-DOF DLS IK, RRT* & 20/20 self-test check'; runCaptainPrompt(chatIn.value); };
   document.getElementById('btn-quick-cent').onclick = () => { chatIn.value = '@EnterpriseApex Run #335 1M-row sub-4ms OLAP & BigInt GL close'; runCaptainPrompt(chatIn.value); };
+
+  // v81.5.0 Section 12.3 — Founder [PERMANENT BAN] → Sovereign Shield (:4578 /api/shield/captain/*, owner token)
+  const banOut = document.getElementById('ban-ledger-out');
+  document.getElementById('btn-permanent-ban').onclick = async () => {
+    const passportId = document.getElementById('ban-passport-id').value.trim();
+    const reasonCode = document.getElementById('ban-reason').value.trim() || 'FOUNDER_PERMANENT_BAN';
+    if (!passportId) { banOut.textContent = 'Enter a Citizen Passport ID.'; return; }
+    if (!window.confirm('PERMANENT BAN ' + passportId + '? This revokes all sessions and blacklists every linked identity. Irreversible.')) return;
+    try {
+      const res = await apiCaptain('/api/shield/captain/permanent-ban', 'POST', { passportId, reasonCode, confirm: 'PERMANENT BAN' });
+      banOut.textContent = res.ok ? `BANNED ${res.passportId} · ${res.banId} · digests blacklisted ${res.digestsBlacklisted} · sessions revoked ${res.sessionsRevoked}` : `Ban failed: ${res.errorCode || 'UNKNOWN'}`;
+    } catch (e) { banOut.textContent = 'Ban failed: ' + e.message; }
+  };
+  document.getElementById('btn-list-bans').onclick = async () => {
+    try {
+      const res = await apiCaptain('/api/shield/captain/bans');
+      banOut.textContent = (res.bans || []).map((b) => `${new Date(b.bannedAtMs).toISOString()} · ${b.passportId} · ${b.reasonCode} · ${b.source} · ${b.digestsBlacklisted} digests`).join('\n') || 'No permanent bans recorded.';
+    } catch (e) { banOut.textContent = 'List failed: ' + e.message; }
+  };
 
   if (token) refreshState().catch(() => {});
 })();

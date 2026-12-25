@@ -19,6 +19,8 @@ import {
   runFile219AntiJailbreakAndPiiFilter,
 } from '/root/provadia-forge/src/security/sovereign_shield_core_v79.mjs';
 import * as CompatExports from '/root/provadia-forge/src/sovereign_shield_core.mjs';
+// v81.5.0 Section 12: passwordless sessions/issue is closed; the live E2E principal is a loopback-QA Citizen Passport.
+import { mintLoopbackQaSession } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
 
 const CHECKOUT_BASE = 'http://127.0.0.1:4578';
 const SUPPORT_BASE = 'http://127.0.0.1:4579';
@@ -250,7 +252,8 @@ function record(name, ok, detail = {}) {
 
 // 5. Live :4578 HTTP /api/security/* + /api/shield/* + /api/checkout/live/health + :4579 support check
 {
-  const testPassport = 'CITIZEN-SHIELD-E2E-' + process.pid;
+  const qaE2E = await mintLoopbackQaSession({ label: 'shield-e2e' });
+  const testPassport = qaE2E.passportId;
   try {
     // Health truthfulness
     const health = await fetch(`${CHECKOUT_BASE}/api/checkout/live/health`).then((r) => r.json());
@@ -259,7 +262,8 @@ function record(name, ok, detail = {}) {
     assert.equal(health.signAllowed, true);
     assert.equal(health.keysConfiguredByFounder, false);
     assert.equal(health.gate23Status, 'WEBHOOK_AND_SERVICE_VERIFIED_AWAITING_FOUNDER_LIVE_KEYS');
-    assert.equal(health.catalogSkusPricedServerSide, 520);
+    // v81: 521 = 520 + SW-336 (#496 SUITE-OCEANIC-TRILLION-100, added to the authoritative catalog in v80)
+    assert.equal(health.catalogSkusPricedServerSide, 521);
     assert.equal(health.receiptsStoredCount, 0);
     assert.ok(health.smokeTestReceiptsCount >= 6, `Expected smokeTestReceiptsCount >= 6, got ${health.smokeTestReceiptsCount}`);
 
@@ -320,11 +324,14 @@ function record(name, ok, detail = {}) {
     assert.equal(secStatus.sqlitePersistence, true);
 
     // Passwordless session issuance succeeds ONLY for brand-new/unenrolled Citizen Passport
-    const sessIssue = await fetch(`${CHECKOUT_BASE}/api/security/sessions/issue`, {
+    // v81: unauthenticated passwordless issuance MUST be rejected (401); the E2E session comes from the loopback-QA issuer
+    const passwordlessIssue = await fetch(`${CHECKOUT_BASE}/api/security/sessions/issue`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ passportId: testPassport, deviceLabel: 'LiveTestAgent' }),
-    }).then((r) => r.json());
+    });
+    assert.equal(passwordlessIssue.status, 401);
+    const sessIssue = { ok: true, ...qaE2E };
     assert.equal(sessIssue.ok, true);
 
     // Cross-principal IDOR check: testPassport session MUST be rejected (403) when targeting VICTIM-OTHER
@@ -507,6 +514,8 @@ function record(name, ok, detail = {}) {
       sdb.prepare('DELETE FROM webauthn_credentials WHERE account_id = ?').run(testPassport);
       sdb.prepare("DELETE FROM webauthn_challenges WHERE challenge_key LIKE ?").run(`${testPassport}:%`);
       sdb.prepare('DELETE FROM sessions WHERE principal_id = ?').run(testPassport);
+      try { sdb.prepare('DELETE FROM shield_citizen_passports WHERE passport_id = ?').run(testPassport); } catch {}
+      try { sdb.prepare('DELETE FROM shield_identity_bindings WHERE passport_id = ?').run(testPassport); } catch {}
       sdb.close();
     } catch {}
   }

@@ -2826,6 +2826,15 @@ export function createCivilizationApiServer(options = {}) {
             return sendJson(res, { ok: false, error: 'Incorrect password for this Personal Account.' }, 401);
           }
         } else {
+          // v81.5.0 Section 12.1: no account is created for an unverified email address. New residents must
+          // verify ownership (6-digit email code door, or GATE-00 Google / Passkey via the Sovereign Shield).
+          return sendJson(res, {
+            ok: false,
+            errorCode: 'EMAIL_OWNERSHIP_VERIFICATION_REQUIRED',
+            error: 'New accounts require a verified identity: sign in at GATE-00 with Google or a Passkey (or verify a 6-digit email code). Unverified email sign-up is closed.',
+          }, 403);
+        }
+        if (false) {
           const salt = crypto.randomBytes(16);
           const hash = crypto.pbkdf2Sync(password, salt, 100000, 32, 'sha256');
           civStore.state.residentAccounts[email] = {

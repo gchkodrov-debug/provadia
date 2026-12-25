@@ -1,0 +1,659 @@
+{
+  "schema": "PROVADIA_V81_SECTION12_GATE00_AUTH_LOCK_TESTS",
+  "ok": true,
+  "passed": 4,
+  "total": 4,
+  "tests": {
+    "01_BLANK_EMAIL_ENTER_REJECTED_401": {
+      "id": "01_BLANK_EMAIL_ENTER_REJECTED_401",
+      "assertions": [
+        {
+          "name": "live4578_issue_empty_body_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+        },
+        {
+          "name": "live4578_issue_blank_passport_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+        },
+        {
+          "name": "live4578_issue_old_default_alias_CITIZEN-PASSPORT_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+        },
+        {
+          "name": "live4578_issue_blank_email_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+        },
+        {
+          "name": "live4578_issue_guest_demo_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+        },
+        {
+          "name": "live4578_validate_without_token_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_SESSION_REQUIRED"
+        },
+        {
+          "name": "live4578_validate_forged_token_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SESSION_SIGNATURE_INVALID"
+        },
+        {
+          "name": "live4578_oidc_exchange_blank_token_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "OIDC_ID_TOKEN_REQUIRED"
+        },
+        {
+          "name": "public_issue_empty_body_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+        },
+        {
+          "name": "public_issue_blank_passport_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+        },
+        {
+          "name": "public_issue_old_default_alias_CITIZEN-PASSPORT_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+        },
+        {
+          "name": "public_issue_blank_email_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+        },
+        {
+          "name": "public_issue_guest_demo_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+        },
+        {
+          "name": "public_validate_without_token_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SHIELD_SESSION_REQUIRED"
+        },
+        {
+          "name": "public_validate_forged_token_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "SESSION_SIGNATURE_INVALID"
+        },
+        {
+          "name": "public_oidc_exchange_blank_token_401",
+          "pass": true,
+          "status": 401,
+          "errorCode": "OIDC_ID_TOKEN_REQUIRED"
+        },
+        {
+          "name": "legacy4535_unverified_email_signup_403",
+          "pass": true,
+          "status": 403,
+          "errorCode": "EMAIL_OWNERSHIP_VERIFICATION_REQUIRED"
+        },
+        {
+          "name": "legacy4535_blank_email_rejected",
+          "pass": true,
+          "status": 400
+        },
+        {
+          "name": "legacy4535_public_send_code_no_preview_code",
+          "pass": true,
+          "status": 503,
+          "deliveryMode": null,
+          "hasPreviewCode": false
+        },
+        {
+          "name": "iso_alg_none_token_401",
+          "pass": true,
+          "errorCode": "OIDC_ALG_NOT_ALLOWED"
+        },
+        {
+          "name": "iso_forged_signature_same_kid_401",
+          "pass": true,
+          "errorCode": "OIDC_SIGNATURE_INVALID"
+        },
+        {
+          "name": "iso_wrong_audience_401",
+          "pass": true,
+          "errorCode": "OIDC_AUDIENCE_INVALID"
+        },
+        {
+          "name": "iso_expired_token_401",
+          "pass": true,
+          "errorCode": "OIDC_TOKEN_EXPIRED"
+        },
+        {
+          "name": "iso_nonce_mismatch_401",
+          "pass": true,
+          "errorCode": "OIDC_NONCE_MISMATCH"
+        },
+        {
+          "name": "iso_state_single_use_replay_401",
+          "pass": true,
+          "errorCode": "OIDC_STATE_INVALID_OR_EXPIRED"
+        },
+        {
+          "name": "iso_issue_blank_email_401",
+          "pass": true,
+          "status": 401
+        },
+        {
+          "name": "iso_zero_sessions_minted_by_rejected_attempts",
+          "pass": true,
+          "sessionsBefore": 0,
+          "sessionsAfter": 0
+        },
+        {
+          "name": "ui_no_client_side_passport_mint",
+          "pass": true
+        },
+        {
+          "name": "ui_gate00_supreme_identical_to_index",
+          "pass": true
+        },
+        {
+          "name": "ui_v77_requires_server_validated_session",
+          "pass": true
+        }
+      ],
+      "failures": [],
+      "error": null,
+      "elapsedMs": 98.1,
+      "passed": true,
+      "assertionsPassed": 30,
+      "assertionsTotal": 30
+    },
+    "02_GMAIL_ALIAS_AND_SECOND_ACCOUNT_BLOCKED_409": {
+      "id": "02_GMAIL_ALIAS_AND_SECOND_ACCOUNT_BLOCKED_409",
+      "assertions": [
+        {
+          "name": "canonical_gmail_variants_collapse",
+          "pass": true,
+          "variantsTested": 3,
+          "collapsedToOneCanonical": true
+        },
+        {
+          "name": "canonical_outlook_plus_stripped_dots_kept",
+          "pass": true
+        },
+        {
+          "name": "canonical_unknown_domain_plus_kept",
+          "pass": true
+        },
+        {
+          "name": "canonical_blank_is_null",
+          "pass": true
+        },
+        {
+          "name": "first_google_account_creates_passport",
+          "pass": true,
+          "status": 200,
+          "created": true
+        },
+        {
+          "name": "same_google_subject_signs_back_into_same_passport",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "gmail_alias_second_account_409",
+          "pass": true,
+          "status": 409,
+          "errorCode": "ONE_CITIZEN_ACCOUNT_ONLY"
+        },
+        {
+          "name": "microsoft_login_reusing_canonical_gmail_409",
+          "pass": true,
+          "status": 409,
+          "errorCode": "ONE_CITIZEN_ACCOUNT_ONLY"
+        },
+        {
+          "name": "secondary_oauth_link_to_same_passport_allowed",
+          "pass": true,
+          "status": 200,
+          "linked": true
+        },
+        {
+          "name": "linked_microsoft_login_resolves_to_same_passport",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "passkey_bound_to_P1",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "same_passkey_new_account_409",
+          "pass": true,
+          "status": 409,
+          "errorCode": "ONE_CITIZEN_ACCOUNT_ONLY"
+        },
+        {
+          "name": "same_passkey_public_key_new_credential_id_409",
+          "pass": true,
+          "status": 409,
+          "errorCode": "ONE_CITIZEN_ACCOUNT_ONLY"
+        },
+        {
+          "name": "passkey_login_resolves_to_P1",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "wallet_signature_proven_and_bound_to_P1",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "same_wallet_second_passport_409",
+          "pass": true,
+          "status": 409,
+          "errorCode": "ONE_CITIZEN_ACCOUNT_ONLY"
+        },
+        {
+          "name": "payment_fingerprint_second_passport_409",
+          "pass": true,
+          "fp2": "ONE_CITIZEN_ACCOUNT_ONLY"
+        },
+        {
+          "name": "zero_raw_email_or_wallet_in_sqlite",
+          "pass": true,
+          "bindingRows": 10
+        }
+      ],
+      "failures": [],
+      "error": null,
+      "elapsedMs": 114.6,
+      "passed": true,
+      "assertionsPassed": 18,
+      "assertionsTotal": 18
+    },
+    "03_UNCONFIGURED_OAUTH_TRUTHFUL_NOTICE_NO_FAKE_LOGIN": {
+      "id": "03_UNCONFIGURED_OAUTH_TRUTHFUL_NOTICE_NO_FAKE_LOGIN",
+      "assertions": [
+        {
+          "name": "live4578_providers_endpoint_200",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "live4578_providers_expose_no_client_ids",
+          "pass": true
+        },
+        {
+          "name": "live4578_passkey_live",
+          "pass": true
+        },
+        {
+          "name": "live4578_google_truthfully_pending_env_absent",
+          "pass": true,
+          "configured": false
+        },
+        {
+          "name": "live4578_google_start_truthful_notice_503_no_session",
+          "pass": true,
+          "status": 503,
+          "message": "Provider configuration pending — sign in with Google or Passkey"
+        },
+        {
+          "name": "live4578_apple_truthfully_pending_env_absent",
+          "pass": true,
+          "configured": false
+        },
+        {
+          "name": "live4578_apple_start_truthful_notice_503_no_session",
+          "pass": true,
+          "status": 503,
+          "message": "Provider configuration pending — sign in with Google or Passkey"
+        },
+        {
+          "name": "live4578_microsoft_truthfully_pending_env_absent",
+          "pass": true,
+          "configured": false
+        },
+        {
+          "name": "live4578_microsoft_start_truthful_notice_503_no_session",
+          "pass": true,
+          "status": 503,
+          "message": "Provider configuration pending — sign in with Google or Passkey"
+        },
+        {
+          "name": "live4578_x_unsupported_provider_truthful_notice",
+          "pass": true,
+          "status": 503
+        },
+        {
+          "name": "live4578_tiktok_unsupported_provider_truthful_notice",
+          "pass": true,
+          "status": 503
+        },
+        {
+          "name": "live4578_instagram_unsupported_provider_truthful_notice",
+          "pass": true,
+          "status": 503
+        },
+        {
+          "name": "public_providers_endpoint_200",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "public_providers_expose_no_client_ids",
+          "pass": true
+        },
+        {
+          "name": "public_passkey_live",
+          "pass": true
+        },
+        {
+          "name": "public_google_truthfully_pending_env_absent",
+          "pass": true,
+          "configured": false
+        },
+        {
+          "name": "public_google_start_truthful_notice_503_no_session",
+          "pass": true,
+          "status": 503,
+          "message": "Provider configuration pending — sign in with Google or Passkey"
+        },
+        {
+          "name": "public_apple_truthfully_pending_env_absent",
+          "pass": true,
+          "configured": false
+        },
+        {
+          "name": "public_apple_start_truthful_notice_503_no_session",
+          "pass": true,
+          "status": 503,
+          "message": "Provider configuration pending — sign in with Google or Passkey"
+        },
+        {
+          "name": "public_microsoft_truthfully_pending_env_absent",
+          "pass": true,
+          "configured": false
+        },
+        {
+          "name": "public_microsoft_start_truthful_notice_503_no_session",
+          "pass": true,
+          "status": 503,
+          "message": "Provider configuration pending — sign in with Google or Passkey"
+        },
+        {
+          "name": "public_x_unsupported_provider_truthful_notice",
+          "pass": true,
+          "status": 503
+        },
+        {
+          "name": "public_tiktok_unsupported_provider_truthful_notice",
+          "pass": true,
+          "status": 503
+        },
+        {
+          "name": "public_instagram_unsupported_provider_truthful_notice",
+          "pass": true,
+          "status": 503
+        },
+        {
+          "name": "iso_google_live_apple_pending",
+          "pass": true
+        },
+        {
+          "name": "iso_apple_start_503_truthful",
+          "pass": true,
+          "status": 503
+        },
+        {
+          "name": "iso_signed_apple_token_still_pending_no_verification",
+          "pass": true,
+          "errorCode": "OIDC_PROVIDER_CONFIGURATION_PENDING"
+        },
+        {
+          "name": "iso_apple_exchange_no_session",
+          "pass": true,
+          "status": 401,
+          "errorCode": "OIDC_STATE_INVALID_OR_EXPIRED"
+        },
+        {
+          "name": "iso_no_simulated_session_or_passport_created",
+          "pass": true,
+          "before": {
+            "sessions": 7,
+            "passports": 2
+          },
+          "after": {
+            "sessions": 7,
+            "passports": 2
+          }
+        },
+        {
+          "name": "iso_configured_google_form_post_callback_303_handoff",
+          "pass": true,
+          "status": 303
+        },
+        {
+          "name": "iso_handoff_code_single_use",
+          "pass": true,
+          "status": 401
+        },
+        {
+          "name": "iso_jwks_fetched_from_local_test_endpoint",
+          "pass": true,
+          "jwksHits": 2
+        },
+        {
+          "name": "ui_contains_truthful_pending_notice",
+          "pass": true
+        }
+      ],
+      "failures": [],
+      "error": null,
+      "elapsedMs": 31.2,
+      "passed": true,
+      "assertionsPassed": 33,
+      "assertionsTotal": 33
+    },
+    "04_PERMANENT_BAN_BLOCKS_NEW_EMAIL_EVASION_403": {
+      "id": "04_PERMANENT_BAN_BLOCKS_NEW_EMAIL_EVASION_403",
+      "assertions": [
+        {
+          "name": "offender_passport_created",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "offender_linked_wallet_and_passkey",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "captain_ban_requires_owner_token_401",
+          "pass": true,
+          "noTok": 401,
+          "badTok": 401
+        },
+        {
+          "name": "captain_permanent_ban_applied",
+          "pass": true,
+          "digestsBlacklisted": {
+            "oidc_sub": 1,
+            "email": 1,
+            "wallet": 1,
+            "passkey_cred": 2,
+            "passkey_key": 2,
+            "payment_fp": 1,
+            "passport": 1
+          },
+          "sessionsRevoked": 2
+        },
+        {
+          "name": "all_offender_sessions_revoked",
+          "pass": true,
+          "activeSessionsAfterBan": 0
+        },
+        {
+          "name": "session_refresh_validate_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "session_issue_refresh_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "same_google_subject_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "new_gmail_alias_account_evasion_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "fresh_email_creates_new_passport_unlinked",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "banned_passkey_on_new_email_account_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "banned_passkey_key_passkey_first_signup_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "banned_passkey_sign_in_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "banned_wallet_connect_on_new_email_account_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "banned_wallet_shield_tooling_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "checkout_gate_banned_wallet_403",
+          "pass": true
+        },
+        {
+          "name": "checkout_gate_banned_payment_fingerprint_403",
+          "pass": true
+        },
+        {
+          "name": "checkout_gate_clean_identity_allowed",
+          "pass": true
+        },
+        {
+          "name": "auto_ban_ugc_adult_hard_block",
+          "pass": true,
+          "verdict": "REJECTED_POLICY_VIOLATION",
+          "category": "ADULT_NSFW"
+        },
+        {
+          "name": "auto_ban_ugc_drugs_hard_block",
+          "pass": true,
+          "category": "DRUGS_CANNABIS_CONTROLLED"
+        },
+        {
+          "name": "auto_ban_drainer_and_payment_fraud",
+          "pass": true
+        },
+        {
+          "name": "non_critical_category_not_auto_banned",
+          "pass": true
+        },
+        {
+          "name": "auto_banned_uploader_alias_return_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "live_qa_session_valid_before_ban",
+          "pass": true,
+          "status": 200
+        },
+        {
+          "name": "live_ban_written_to_shield_permanent_bans",
+          "pass": true,
+          "sessionsRevoked": 1
+        },
+        {
+          "name": "live_validate_banned_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "live_4578_checkout_banned_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "live_4578_checkout_banned_passport_header_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "live_v80_commerce_banned_403",
+          "pass": true,
+          "status": 403
+        },
+        {
+          "name": "live_and_public_captain_ban_without_owner_token_401",
+          "pass": true,
+          "live": 401,
+          "public": 401
+        }
+      ],
+      "failures": [],
+      "error": null,
+      "elapsedMs": 114.9,
+      "passed": true,
+      "assertionsPassed": 30,
+      "assertionsTotal": 30
+    }
+  },
+  "summary": {
+    "startedAtUtc": "2026-12-25T01:12:44.209Z",
+    "p1": "CP-E6A7542C084D6827B0",
+    "oauthEnvFile": {
+      "path": "/opt/provadia/secrets/oauth_providers.env",
+      "exists": false,
+      "bytes": 0
+    },
+    "liveCleanup": {
+      "qaPassport": "QA-LOOPBACK-V81-BAN-TEST-7D08259C",
+      "banRowsRemoved": 1
+    },
+    "finishedAtUtc": "2026-12-25T01:12:44.568Z"
+  },
+  "credit": "A PROVADIA Production."
+}

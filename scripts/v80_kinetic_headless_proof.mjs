@@ -9,6 +9,10 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+// v81.5.0 Section 12.1: /v77-hypercity/ needs a server-validated Shield session; headless QA uses a loopback-only HMAC QA session.
+import { mintLoopbackQaSession, qaSessionInitSource } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
+const __v81Qa = await mintLoopbackQaSession({ label: 'v80_kinetic_headless_pro' });
+const __v81QaInit = qaSessionInitSource(__v81Qa);
 
 const require = createRequire('/root/anchor-gate/rig/node_modules/');
 const puppeteer = require('puppeteer-core');
@@ -67,7 +71,7 @@ async function finish() {
 }
 try {
   const page = await browser.newPage();
-  await page.evaluateOnNewDocument(() => { try { sessionStorage.setItem('provadia_citizen_passport', JSON.stringify({ id: 'headless-kinetic-proof', anonymous: true })); } catch (_) { } });
+  await page.evaluateOnNewDocument(__v81QaInit);
   page.on('console', (m) => { const t = m.text(); if (m.type() === 'error') report.consoleErrors.push(t.slice(0, 300)); else if (m.type() === 'warning' && /kinetic/i.test(t)) report.consoleWarningsKinetic.push(t.slice(0, 300)); });
   page.on('pageerror', (e) => report.pageErrors.push(String(e.message || e).slice(0, 300)));
   page.on('requestfailed', (r) => report.failedRequests.push(r.url().replace(/^http:\/\/127\.0\.0\.1:\d+/, '').slice(0, 160)));

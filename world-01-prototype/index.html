@@ -10,7 +10,7 @@
     var qs = window.location.search || '';
     var dest = '/' + qs;
     try {
-      if (sessionStorage.getItem('provadia_citizen_passport')) {
+      if ((sessionStorage.getItem('provadia_citizen_passport')&&sessionStorage.getItem('provadia_shield_session'))) {
         dest = '/v77-hypercity/' + qs;
       }
     } catch (e) {}

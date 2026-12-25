@@ -224,18 +224,23 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
   </footer>
 </div>
 
-<!-- Citizen Passport Pop-Out Gate (Zero ?enter=1 Bypass) -->
+<!-- Citizen Passport Pop-Out Gate (Zero ?enter=1 Bypass) — v81.5.0 Section 12: real verification only -->
 <div class="modal-backdrop" id="passportModal">
   <div class="modal-card">
     <div class="modal-title" id="passportModalTitle">Citizen Passport Entrance</div>
-    <div class="modal-sub">Mandatory Citizen Passport authentication law active (zero <code>?enter=1</code> bypass). All 495 in-city softwares &amp; 206 multi-floor realms (1,041 walkable floors) are 100% Free &amp; Unlocked ($0.00). Optional ownership checkout is LIVE (<code>signAllowed: true</code>).</div>
-    <input class="modal-input" id="citizenAliasInput" type="text" placeholder="Enter Citizen Passport Handle (anonymous, 0 personal names exposed)...">
+    <div class="modal-sub">Real verification only: a server-verified Google / Apple / Microsoft sign-in (OIDC, JWKS-checked) or a device Passkey (WebAuthn). No guest, demo or blank-email entry. One person = one Citizen Passport. All 495 in-city softwares stay 100% Free &amp; Unlocked ($0.00).</div>
+    <div id="gate00AuthNotice" role="status" aria-live="polite" style="display:none;font-size:12px;line-height:1.45;color:#ffd27e;background:rgba(245,200,91,0.08);border:1px solid rgba(245,200,91,0.35);border-radius:8px;padding:8px 10px;margin:4px 0 8px;"></div>
+    <div id="gate00ProviderStatus" style="font-size:10.5px;color:#9da7ba;margin:0 0 6px;letter-spacing:0.04em;">Checking sign-in providers…</div>
     <label style="display:flex;gap:8px;align-items:center;font-size:11px;color:#d8d0be;margin:6px 0 10px;cursor:pointer;justify-content:center;">
       <input type="checkbox" id="ageTermsAck" checked style="accent-color:#f5c85b;">
       <span>I confirm I am 13+ and accept <a href="/legal/terms.html" target="_blank" style="color:#f5c85b;">Terms</a> &amp; <a href="/legal/privacy.html" target="_blank" style="color:#f5c85b;">Privacy</a> (Essential Session Only).</span>
     </label>
     <div class="modal-grid">
-      <button class="crown-btn" type="button" style="grid-column:1/-1;padding:13px 12px;font-size:13px;font-weight:900;letter-spacing:0.14em;color:#140c02;background:linear-gradient(180deg,#fce69e 0%,#d79f2b 52%,#875c09 100%);border:1.5px solid #fff2c2;box-shadow:0 0 22px rgba(245,200,91,0.5)" onclick="completePassportSignIn('/v77-hypercity/')">SIGN IN &amp; ENTER PROVADIA</button>
+      <button class="crown-btn" type="button" data-gate00-provider="google" onclick="gate00StartOidc('google')">SIGN IN WITH GOOGLE</button>
+      <button class="crown-btn" type="button" data-gate00-provider="apple" onclick="gate00StartOidc('apple')">SIGN IN WITH APPLE</button>
+      <button class="crown-btn" type="button" data-gate00-provider="microsoft" onclick="gate00StartOidc('microsoft')">SIGN IN WITH MICROSOFT</button>
+      <button class="crown-btn" type="button" id="gate00PasskeySignInBtn" onclick="gate00PasskeySignIn()">SIGN IN WITH PASSKEY</button>
+      <button class="crown-btn" type="button" id="gate00PasskeyCreateBtn" style="grid-column:1/-1;padding:13px 12px;font-size:13px;font-weight:900;letter-spacing:0.14em;color:#140c02;background:linear-gradient(180deg,#fce69e 0%,#d79f2b 52%,#875c09 100%);border:1.5px solid #fff2c2;box-shadow:0 0 22px rgba(245,200,91,0.5)" onclick="gate00PasskeyCreate()">CREATE CITIZEN PASSPORT WITH A PASSKEY</button>
       <button class="crown-btn" type="button" style="grid-column:1/-1" onclick="closeModals()">RETURN TO GLOBE</button>
     </div>
   </div>
@@ -602,74 +607,179 @@ body.state-open .medallion-btn{opacity:1;pointer-events:auto;transform:scale(1)}
   }
   requestAnimationFrame(render);
 
+  // ===== v81.5.0 Section 12 — GATE-00 sign-in: the server is the only source of truth =====
+  // A Citizen Passport + Shield session exist ONLY after the API verified a real OIDC ID token (JWKS) or a
+  // WebAuthn passkey. There is no client-side passport minting, no blank-email entry and no guest fallback.
+  const _GATE00_API_BASE = (/(^|\.)provadiacoin\.com$/.test(window.location.hostname) || window.location.hostname.endsWith('.github.io'))
+    ? 'https://api.provadiacoin.com'
+    : '';
+  const GATE00_PENDING = 'Provider configuration pending — sign in with Google or Passkey';
+  const MEDALLION_TO_PROVIDER = { 'GOOGLE': 'google', 'YOUTUBE': 'google', 'APPLE': 'apple', 'MICROSOFT': 'microsoft', 'CITIZEN PASSPORT': 'passkey' };
+  let gate00Providers = null;
+  function gate00Notice(msg, isErr) {
+    const el = document.getElementById('gate00AuthNotice');
+    if (!el) return;
+    el.style.display = msg ? 'block' : 'none';
+    el.style.color = isErr ? '#ff9b8a' : '#ffd27e';
+    el.textContent = msg || '';
+  }
+  function gate00Busy(on) {
+    document.querySelectorAll('#passportModal .modal-grid button').forEach((b) => { b.disabled = Boolean(on); b.style.opacity = on ? '0.6' : ''; });
+  }
+  function gate00AckOk() {
+    const ackEl = document.getElementById('ageTermsAck');
+    if (ackEl && !ackEl.checked) { ackEl.focus(); gate00Notice('Please confirm you are 13+ and accept the Terms & Privacy first.', true); return false; }
+    return true;
+  }
+  async function gate00Api(path, body, extraHeaders) {
+    const opts = { method: body === undefined ? 'GET' : 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, extraHeaders || {}) };
+    if (body !== undefined) opts.body = JSON.stringify(body);
+    const r = await fetch(_GATE00_API_BASE + path, opts);
+    let d = null;
+    try { d = await r.json(); } catch (_) { d = { ok: false, errorCode: 'NON_JSON_RESPONSE' }; }
+    return { status: r.status, data: d || {} };
+  }
+  async function gate00LoadProviders() {
+    const st = document.getElementById('gate00ProviderStatus');
+    try {
+      const { data } = await gate00Api('/api/security/sessions/providers');
+      gate00Providers = (data && data.providers) || null;
+      if (gate00Providers && st) {
+        const live = Object.keys(gate00Providers).filter((k) => gate00Providers[k].configured).map((k) => gate00Providers[k].label);
+        const pend = Object.keys(gate00Providers).filter((k) => !gate00Providers[k].configured).map((k) => gate00Providers[k].label);
+        st.textContent = 'Live now: ' + (live.join(' · ') || 'none') + (pend.length ? ' — Pending configuration: ' + pend.join(' · ') : '');
+        document.querySelectorAll('[data-gate00-provider]').forEach((b) => {
+          const pid = b.getAttribute('data-gate00-provider');
+          if (gate00Providers[pid] && !gate00Providers[pid].configured) b.title = GATE00_PENDING;
+        });
+      }
+    } catch (_) {
+      if (st) st.textContent = 'Sign-in service unreachable — entry stays locked (no offline or guest fallback).';
+    }
+  }
+  function gate00Finish(d) {
+    if (!d || !d.ok || !d.sessionToken || !d.passportId) { gate00Notice('Sign-in was not verified by the server. Entry stays locked.', true); return; }
+    try {
+      sessionStorage.setItem('provadia_shield_session', d.sessionToken);
+      sessionStorage.setItem('provadia_citizen_passport', d.passportId);
+    } catch (_) {}
+    let finalDest = '/v77-hypercity/';
+    try {
+      const pending = JSON.parse(sessionStorage.getItem('provadia_pending_deeplink') || 'null');
+      const fwd = new URLSearchParams();
+      if (pending && pending.dest) fwd.set('dest', pending.dest);
+      if (pending && pending.sku) fwd.set('sku', pending.sku);
+      if (pending && pending.ref) fwd.set('ref', pending.ref);
+      const fStr = fwd.toString();
+      if (fStr) finalDest += '?' + fStr;
+    } catch (e) {}
+    window.location.href = finalDest;
+  }
+  function gate00ErrorText(status, d) {
+    const code = (d && d.errorCode) || ('HTTP_' + status);
+    if (code === 'OIDC_PROVIDER_CONFIGURATION_PENDING') return GATE00_PENDING;
+    if (code === 'ONE_CITIZEN_ACCOUNT_ONLY') return 'One person = one account: this login, passkey or wallet is already bound to another Citizen Passport. Sign in with your original login instead (HTTP 409).';
+    if (code === 'ACCOUNT_PERMANENTLY_BANNED') return 'This identity is permanently banned from PROVADIA (HTTP 403).';
+    if (code === 'NEW_PASSPORT_RATE_LIMITED') return 'Too many new Citizen Passports from this network today. Try again tomorrow.';
+    return 'Sign-in rejected (' + code + '). Entry stays locked.';
+  }
   window.openPassportModal = function(provider){
     document.getElementById('passportModalTitle').textContent = 'Citizen Passport · ' + provider + ' Entrance';
     document.getElementById('passportModal').classList.add('open');
+    const mapped = MEDALLION_TO_PROVIDER[String(provider || '').toUpperCase()];
+    if (!mapped) gate00Notice(provider + ': ' + GATE00_PENDING, false);
+    else if (mapped !== 'passkey' && gate00Providers && gate00Providers[mapped] && !gate00Providers[mapped].configured) gate00Notice(provider + ': ' + GATE00_PENDING, false);
+    else gate00Notice('', false);
   };
   window.closeModals = function(){
     document.getElementById('passportModal').classList.remove('open');
   };
-  const _GATE00_API_BASE = (window.location.hostname === 'provadiacoin.com' || window.location.hostname.endsWith('.github.io'))
-    ? 'https://api.provadiacoin.com'
-    : '';
-  function isCanonicalSignedSessionToken(tok) {
-    if (typeof tok !== 'string' || !tok || tok.startsWith('PRV-SESS-')) return false;
-    if (tok.includes('.') && tok.split('.').length >= 2 && tok.length >= 32) return true;
+  window.gate00StartOidc = async function(provider){
+    if (!gate00AckOk()) return;
+    gate00Busy(true);
     try {
-      const b64 = tok.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((tok.length + 3) % 4);
-      const dec = atob(b64);
-      return dec.startsWith('v79.1|') && dec.split('|').length === 7;
-    } catch (_) { return false; }
-  }
-  async function ensureSignedShieldSession(passportId, worldId = 'gate00') {
-    try {
-      const existing = sessionStorage.getItem('provadia_shield_session') || '';
-      if (isCanonicalSignedSessionToken(existing)) {
-        return existing;
-      }
-      if (existing) sessionStorage.removeItem('provadia_shield_session');
-    } catch (_) {}
-    try {
-      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
-      const r = await fetch(_GATE00_API_BASE + '/api/security/sessions/issue', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Citizen-Passport': passportId },
-        body: JSON.stringify({ passportId, worldId }),
-        signal: ctrl ? ctrl.signal : undefined
-      });
-      if (timer) clearTimeout(timer);
-      const d = await r.json();
-      if (d && d.ok && isCanonicalSignedSessionToken(d.sessionToken)) {
-        sessionStorage.setItem('provadia_shield_session', d.sessionToken);
-        return d.sessionToken;
-      }
-    } catch (_) {}
-    return '';
-  }
-
-  window.completePassportSignIn = async function(dest){
-    const ackEl = document.getElementById('ageTermsAck');
-    if (ackEl && !ackEl.checked) { ackEl.focus(); return; }
-    const alias = (document.getElementById('citizenAliasInput').value || 'CITIZEN-PASSPORT').trim();
-    sessionStorage.setItem('provadia_citizen_passport', alias);
-    await ensureSignedShieldSession(alias, 'gate00');
-    let finalDest = dest;
-    try {
-      const qs = new URLSearchParams(window.location.search);
-      const fwd = new URLSearchParams();
-      if (qs.get('return_tool')) fwd.set('open_tool', qs.get('return_tool'));
-      if (qs.get('dest')) fwd.set('dest', qs.get('dest'));
-      if (qs.get('sku')) fwd.set('sku', qs.get('sku'));
-      if (qs.get('ref')) {
-        sessionStorage.setItem('provadia_w19_ref', qs.get('ref'));
-        fwd.set('ref', qs.get('ref'));
-      }
-      const fStr = fwd.toString();
-      if (fStr) finalDest = dest + (dest.indexOf('?') === -1 ? '?' : '&') + fStr;
-    } catch (e) {}
-    window.location.href = finalDest;
+      const { status, data } = await gate00Api('/api/security/sessions/oidc/start', { provider, returnTo: window.location.origin });
+      if (status === 200 && data.ok && data.authorizeUrl) { window.location.href = data.authorizeUrl; return; }
+      gate00Notice(gate00ErrorText(status, data), status !== 503);
+    } catch (_) {
+      gate00Notice('Sign-in service unreachable — entry stays locked.', true);
+    } finally { gate00Busy(false); }
   };
+  function b64uToBuf(s) { const b = atob(String(s).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(s).length + 3) % 4)); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
+  function bufToB64u(buf) { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function gate00PasskeySupported() {
+    if (!window.PublicKeyCredential || !navigator.credentials) { gate00Notice('This browser has no Passkey (WebAuthn) support. ' + GATE00_PENDING, true); return false; }
+    return true;
+  }
+  window.gate00PasskeyCreate = async function(){
+    if (!gate00AckOk() || !gate00PasskeySupported()) return;
+    gate00Busy(true);
+    try {
+      const ch = await gate00Api('/api/security/sessions/passkey/register-challenge', {});
+      if (!ch.data.ok) { gate00Notice(gate00ErrorText(ch.status, ch.data), true); return; }
+      const pk = ch.data.publicKey;
+      const cred = await navigator.credentials.create({ publicKey: {
+        challenge: b64uToBuf(pk.challenge), rp: pk.rp,
+        user: { id: b64uToBuf(pk.user.id), name: pk.user.name, displayName: pk.user.displayName },
+        pubKeyCredParams: pk.pubKeyCredParams, authenticatorSelection: pk.authenticatorSelection,
+        attestation: 'none', timeout: pk.timeout,
+      } });
+      const reg = await gate00Api('/api/security/sessions/passkey/register', {
+        challengeId: ch.data.challengeId,
+        credentialId: bufToB64u(cred.rawId),
+        attestationObjectBase64Url: bufToB64u(cred.response.attestationObject),
+        clientDataJSONBase64Url: bufToB64u(cred.response.clientDataJSON),
+        worldId: 'v77-hypercity',
+      });
+      if (reg.data.ok) gate00Finish(reg.data); else gate00Notice(gate00ErrorText(reg.status, reg.data), true);
+    } catch (e) {
+      gate00Notice('Passkey creation was cancelled or failed (' + (e && e.name ? e.name : 'error') + '). Entry stays locked.', true);
+    } finally { gate00Busy(false); }
+  };
+  window.gate00PasskeySignIn = async function(){
+    if (!gate00AckOk() || !gate00PasskeySupported()) return;
+    gate00Busy(true);
+    try {
+      const ch = await gate00Api('/api/security/sessions/passkey/challenge', {});
+      if (!ch.data.ok) { gate00Notice(gate00ErrorText(ch.status, ch.data), true); return; }
+      const pk = ch.data.publicKey;
+      const cred = await navigator.credentials.get({ publicKey: { challenge: b64uToBuf(pk.challenge), rpId: pk.rpId, userVerification: pk.userVerification, timeout: pk.timeout } });
+      const login = await gate00Api('/api/security/sessions/passkey/login', {
+        challengeId: ch.data.challengeId,
+        worldId: 'v77-hypercity',
+        assertion: {
+          credentialId: bufToB64u(cred.rawId),
+          authenticatorDataBase64Url: bufToB64u(cred.response.authenticatorData),
+          clientDataJSONBase64Url: bufToB64u(cred.response.clientDataJSON),
+          signatureBase64Url: bufToB64u(cred.response.signature),
+        },
+      });
+      if (login.data.ok) gate00Finish(login.data); else gate00Notice(gate00ErrorText(login.status, login.data), true);
+    } catch (e) {
+      gate00Notice('Passkey sign-in was cancelled or failed (' + (e && e.name ? e.name : 'error') + '). Entry stays locked.', true);
+    } finally { gate00Busy(false); }
+  };
+  // OIDC form_post callback lands on the API, which redirects back here with a one-time handoff code (URL fragment).
+  (async function gate00HandleReturn() {
+    const h = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+    const code = h.get('prv_handoff');
+    const err = h.get('prv_auth_error');
+    if (code || err) window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+    await gate00LoadProviders();
+    if (err) {
+      document.getElementById('passportModal').classList.add('open');
+      gate00Notice(gate00ErrorText(0, { errorCode: err }), true);
+      return;
+    }
+    if (code) {
+      try {
+        const { status, data } = await gate00Api('/api/security/sessions/handoff', { code });
+        if (data.ok) { gate00Finish(data); return; }
+        document.getElementById('passportModal').classList.add('open');
+        gate00Notice(gate00ErrorText(status, data), true);
+      } catch (_) { gate00Notice('Sign-in service unreachable — entry stays locked.', true); }
+    }
+  })();
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeModals();

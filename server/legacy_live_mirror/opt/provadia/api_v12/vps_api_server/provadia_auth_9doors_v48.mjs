@@ -52,16 +52,14 @@ function cleanText(raw, maxLen = 80) {
   return String(raw || '').replace(/[\r\n\t<>`]+/g, ' ').trim().slice(0, maxLen);
 }
 
+// v81.5.0 Section 12.1: behind nginx every request arrives from 127.0.0.1, so the socket address alone is NOT
+// proof of a local caller. Any proxy header (nginx always sets X-Real-IP + X-Forwarded-For) means public ingress,
+// and the spoofable Host header is no longer trusted. This closes the public rehearsalPreviewCode email-OTP bypass.
 function isLoopbackReq(req) {
-  const ip = String(req?.socket?.remoteAddress || req?.headers?.['x-real-ip'] || '');
-  const host = String(req?.headers?.host || '').toLowerCase();
-  return (
-    ip === '127.0.0.1' ||
-    ip === '::1' ||
-    ip === '::ffff:127.0.0.1' ||
-    host.startsWith('127.0.0.1:') ||
-    host.startsWith('localhost:')
-  );
+  const h = req?.headers || {};
+  if (h['x-forwarded-for'] || h['x-real-ip'] || h['forwarded'] || h['via'] || h['x-forwarded-host'] || h['x-forwarded-proto']) return false;
+  const ip = String(req?.socket?.remoteAddress || '');
+  return ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1';
 }
 
 function normalizePhone(raw) {
@@ -204,7 +202,7 @@ export async function handleAuth9DoorsRoutes(req, res, url, method, deps) {
         provider: 'email_code',
         configured: false,
         status: 'EMAIL_OTP_RELAY_NOT_CONFIGURED_USE_PASSWORD',
-        message: 'Email OTP relay credentials are not seated on this VPS yet. Sign in immediately using Personal Account (Email + Password) or choose a seated provider.',
+        message: 'Email OTP relay credentials are not seated on this VPS yet. New residents: sign in at GATE-00 with Google or a Passkey (existing Personal Accounts may still use Email + Password).',
       }, 503);
     }
     const code = String(crypto.randomInt(100000, 999999));

@@ -528,12 +528,59 @@
     if (window.location.search.indexOf('enter=1') !== -1) {
       window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
     }
-    if (!sessionStorage.getItem('provadia_citizen_passport')) {
-      window.location.replace('/');
+    /* v81.5.0 Section 12 — server-validated entry. A passport string in sessionStorage is NOT enough:
+       the Shield session token must validate on the server (signature, expiry, revocation, verified
+       OIDC/passkey passport, permanent-ban ledger) or the visitor is sent back to GATE-00. */
+    var V81_API = (/(^|\.)provadiacoin\.com$/.test(window.location.hostname) || window.location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+    function v81Eject(reason) {
+      try { sessionStorage.removeItem('provadia_citizen_passport'); sessionStorage.removeItem('provadia_shield_session'); } catch (e) {}
+      window.location.replace('/' + (reason ? '#prv_auth_error=' + encodeURIComponent(reason) : ''));
     }
+    var v81Tok = '', v81Pp = '';
+    try { v81Tok = sessionStorage.getItem('provadia_shield_session') || ''; v81Pp = sessionStorage.getItem('provadia_citizen_passport') || ''; } catch (e) {}
+    if (!v81Tok || !v81Pp) { v81Eject(''); return; }
+    var veil = document.createElement('div');
+    veil.id = 'v81-passport-verify-veil';
+    veil.setAttribute('style', 'position:fixed;inset:0;z-index:2147483647;background:#050505;color:#f5c85b;display:flex;align-items:center;justify-content:center;font:600 13px/1.5 Georgia,serif;letter-spacing:0.18em;text-align:center');
+    veil.textContent = 'VERIFYING CITIZEN PASSPORT…';
+    (document.body || document.documentElement).appendChild(veil);
+    window.__v81PassportVerified = false;
+    function v81Validate(attempt) {
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+      fetch(V81_API + '/api/security/sessions/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Provadia-Session': v81Tok },
+        body: JSON.stringify({ sessionToken: v81Tok }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }); })
+        .then(function (res) {
+          clearTimeout(timer);
+          if (res.status === 200 && res.d && res.d.ok && res.d.passportId) {
+            try { sessionStorage.setItem('provadia_citizen_passport', res.d.passportId); } catch (e) {}
+            window.__v81PassportVerified = true;
+            var v = document.getElementById('v81-passport-verify-veil');
+            if (v) v.remove();
+            return;
+          }
+          v81Eject((res.d && res.d.errorCode) || ('HTTP_' + res.status));
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          if (attempt < 2) { setTimeout(function () { v81Validate(attempt + 1); }, 1500); return; }
+          v81Eject('SESSION_VALIDATION_UNREACHABLE');
+        });
+    }
+    v81Validate(1);
   })();
   function provadiaSignOut() {
-    sessionStorage.removeItem('provadia_citizen_passport');
+    var tok = '';
+    try { tok = sessionStorage.getItem('provadia_shield_session') || ''; } catch (e) {}
+    var api = (/(^|\.)provadiacoin\.com$/.test(window.location.hostname) || window.location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+    try {
+      if (tok) fetch(api + '/api/security/sessions/sign-out', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Provadia-Session': tok }, body: JSON.stringify({ sessionToken: tok }), keepalive: true }).catch(function () {});
+    } catch (e) {}
+    try { sessionStorage.removeItem('provadia_citizen_passport'); sessionStorage.removeItem('provadia_shield_session'); } catch (e) {}
     window.location.href = '/';
   }
 </script>

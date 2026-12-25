@@ -8,6 +8,10 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+// v81.5.0 Section 12.1: /v77-hypercity/ needs a server-validated Shield session; headless QA uses a loopback-only HMAC QA session.
+import { mintLoopbackQaSession, qaSessionInitSource } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
+const __v81Qa = await mintLoopbackQaSession({ label: 'v80_commerce_hud_layout_' });
+const __v81QaInit = qaSessionInitSource(__v81Qa);
 
 const require = createRequire('/root/anchor-gate/rig/node_modules/');
 const puppeteer = require('puppeteer-core');
@@ -65,8 +69,9 @@ const browser = await puppeteer.launch({
 const hard = setTimeout(() => { report.timedOut = true; browser.close().catch(() => {}); }, 75000);
 try {
   const page = await browser.newPage();
+  await page.evaluateOnNewDocument(__v81QaInit); // v81: loopback-HMAC QA Shield session
   await page.evaluateOnNewDocument(() => {
-    try { sessionStorage.setItem('provadia_citizen_passport', JSON.stringify({ id: 'headless-proof', anonymous: true })); } catch (_) {}
+    /* v81: passport now comes from __v81QaInit */
   });
   page.on('console', (m) => { if (m.type() === 'error') report.consoleErrors.push(m.text().slice(0, 300)); });
   page.on('pageerror', (e) => report.pageErrors.push(String(e.message || e).slice(0, 300)));

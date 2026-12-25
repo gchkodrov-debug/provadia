@@ -10,6 +10,10 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+// v81.5.0 Section 12.1: /v77-hypercity/ needs a server-validated Shield session; headless QA uses a loopback-only HMAC QA session.
+import { mintLoopbackQaSession, qaSessionInitSource } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
+const __v81Qa = await mintLoopbackQaSession({ label: 'v80_vault_portals_extra_' });
+const __v81QaInit = qaSessionInitSource(__v81Qa);
 
 const require = createRequire('/root/anchor-gate/rig/node_modules/');
 const puppeteer = require('puppeteer-core');
@@ -69,7 +73,7 @@ const hard = setTimeout(() => { report.timedOut = true; finish(); }, 540000);
 try {
   const page = await browser.newPage();
   page.setDefaultTimeout(60000);
-  await page.evaluateOnNewDocument(() => { try { sessionStorage.setItem('provadia_citizen_passport', JSON.stringify({ id: 'headless-tools-drawer-proof', anonymous: true })); } catch (_) {} });
+  await page.evaluateOnNewDocument(__v81QaInit);
   page.on('console', (m) => { if (m.type() === 'error') report.consoleErrors.push(m.text().slice(0, 300) + (m.location()?.url ? ' @' + m.location().url.replace(/^http:\/\/127\.0\.0\.1:\d+/, '').slice(0, 100) : '')); });
   page.on('pageerror', (e) => report.pageErrors.push(String(e.message || e).slice(0, 300)));
   page.on('requestfailed', (r) => { const u = r.url(); if (!/\.webm$/.test(u) || !/ERR_ABORTED/.test(r.failure()?.errorText || '')) report.failedRequests.push(`FAILED ${u.replace(/^http:\/\/127\.0\.0\.1:\d+/, '').slice(0, 160)} ${r.failure()?.errorText || ''}`); });

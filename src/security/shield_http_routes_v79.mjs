@@ -4,10 +4,43 @@
 // Strict fail-closed session + step-up access control on credential & session mutations.
 // A PROVADIA Production.
 
+import crypto from 'node:crypto';
 import {
   SovereignShieldKernel,
   SOVEREIGN_SHIELD_CHAMBERS_6,
 } from './sovereign_shield_core_v79.mjs';
+// v81.5.0 Section 12 — GATE-00 auth lock (OIDC JWKS / S03 passkey only, one-citizen binding, permanent bans)
+import {
+  getGateAuthLockForKernel,
+  handleGateAuthRoute,
+  GATE_AUTH_RAW_BODY_ROUTES,
+} from './gate00_auth_lock_v81.mjs';
+
+// v81: only the strict FIDO2 path (server-held challenge, server origin + RP ID) is accepted over HTTP.
+function strictPasskeyAssertion(a) {
+  if (!a || typeof a !== 'object') return null;
+  return {
+    credentialId: a.credentialId,
+    authenticatorDataBase64Url: a.authenticatorDataBase64Url,
+    clientDataJSONBase64Url: a.clientDataJSONBase64Url,
+    signatureBase64Url: a.signatureBase64Url,
+    requireUserVerification: Boolean(a.requireUserVerification),
+  };
+}
+
+function readRawText(req, maxBytes = 65536) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let len = 0;
+    req.on('data', (c) => {
+      len += c.length;
+      if (len > maxBytes) { reject(new Error('PAYLOAD_TOO_LARGE')); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
 
 let sharedKernelSingleton = null;
 
@@ -131,6 +164,12 @@ function requireVerifiedSession(req, url, body, kernel) {
       requestedPrincipalId: explicitPrincipal,
     };
   }
+  // v81: the session must belong to a verified (OIDC / passkey / loopback-QA) Citizen Passport that is not banned.
+  const gateCheck = getGateAuthLockForKernel(kernel).validateSession(sessHdr, req, { bodyCitizenId: body.citizenId || null });
+  if (!gateCheck.ok) {
+    const { httpStatus, ...rest } = gateCheck;
+    return { httpStatus: httpStatus || 401, ...rest, ok: false };
+  }
   const sRow = kernel.db.prepare('SELECT step_up_verified_at_ms FROM sessions WHERE session_nonce = ?').get(ver.sessionNonce);
   return {
     ok: true,
@@ -150,7 +189,7 @@ function requireStepUpIfEnrolled(kernel, sessionAuth, body = {}) {
     return { ok: true };
   }
   if (body.passkeyAssertion && typeof body.passkeyAssertion === 'object') {
-    const pkRes = kernel.verifyPasskeyAssertion(sessionAuth.principalId, body.passkeyAssertion);
+    const pkRes = getGateAuthLockForKernel(kernel).verifyPasskeyAssertionStrict(sessionAuth.principalId, strictPasskeyAssertion(body.passkeyAssertion));
     if (pkRes.ok) {
       kernel.elevateSessionStepUp(sessionAuth.sessionNonce);
       return { ok: true };
@@ -199,6 +238,14 @@ export async function handleShieldHttpRequest(req, res, pathname, method, deps =
 
   const kernel = deps.shieldKernel || getSharedShieldKernel();
   const url = new URL(req.url || cleanPath, `http://${req.headers?.host || '127.0.0.1'}`);
+  const gateLock = getGateAuthLockForKernel(kernel);
+
+  // v81: OIDC form_post callback carries application/x-www-form-urlencoded (not JSON)
+  if (m === 'POST' && GATE_AUTH_RAW_BODY_ROUTES.has(subPath)) {
+    let rawBody = '';
+    try { rawBody = await readRawText(req); } catch (err) { reply(413, { ok: false, errorCode: err.message }); return true; }
+    return handleGateAuthRoute({ lock: gateLock, req, res, subPath, method: m, body: {}, rawBody, reply, applyHeaders: () => defaultApplyHeaders(req, res) });
+  }
 
   let body = deps.body && typeof deps.body === 'object' ? deps.body : null;
   if (body === null && (m === 'POST' || m === 'PUT' || m === 'PATCH')) {
@@ -210,6 +257,12 @@ export async function handleShieldHttpRequest(req, res, pathname, method, deps =
     }
   }
   body = body || {};
+
+  // v81 Section 12 routes: providers / OIDC start+callback+exchange / handoff / validate / passkey register+login /
+  // loopback QA / wallet link / captain permanent ban. Returns false when the route is not one of them.
+  if (await handleGateAuthRoute({ lock: gateLock, req, res, subPath, method: m, body, reply, applyHeaders: () => defaultApplyHeaders(req, res) })) {
+    return true;
+  }
 
   const principalId = resolvePrincipalId(req, url, body);
 
@@ -312,6 +365,20 @@ export async function handleShieldHttpRequest(req, res, pathname, method, deps =
       reply(httpStatus, payload);
       return true;
     }
+    // v81 12.2/12.3: a passkey credential may be bound to exactly one Citizen Passport and never to a banned identity
+    if (body.credentialId && body.publicKeyPem) {
+      const bindDigests = [{ kind: 'passkey_cred', digest: gateLock.digest('passkey_cred', String(body.credentialId)) }];
+      try {
+        const der = crypto.createPublicKey(String(body.publicKeyPem)).export({ type: 'spki', format: 'der' });
+        bindDigests.push({ kind: 'passkey_key', digest: gateLock.digest('passkey_key', crypto.createHash('sha256').update(der).digest('hex')) });
+      } catch {}
+      const bound = gateLock.resolvePassportForDigests({ digests: bindDigests, primaryKind: 'passkey_cred', linkPassportId: auth.principalId, createdVia: 'passkey_link', mode: 'register' });
+      if (!bound.ok) {
+        const { httpStatus, ...payload } = bound;
+        reply(httpStatus, payload);
+        return true;
+      }
+    }
     const out = kernel.registerPasskey(auth.principalId, {
       credentialId: body.credentialId,
       publicKeyPem: body.publicKeyPem,
@@ -327,19 +394,9 @@ export async function handleShieldHttpRequest(req, res, pathname, method, deps =
 
   // 6. POST /api/{security,shield}/webauthn/verify
   if (m === 'POST' && subPath === 'webauthn/verify') {
-    const out = kernel.verifyPasskeyAssertion(principalId, {
-      credentialId: body.credentialId,
-      authenticatorDataBase64Url: body.authenticatorDataBase64Url,
-      clientDataJSONBase64Url: body.clientDataJSONBase64Url,
-      signatureBase64Url: body.signatureBase64Url,
-      expectedChallenge: body.expectedChallenge,
-      expectedOrigin: body.expectedOrigin,
-      rpId: body.rpId,
-      requireUserVerification: Boolean(body.requireUserVerification),
-      challengeBuffer: body.challengeBase64 ? Buffer.from(body.challengeBase64, 'base64') : undefined,
-      newSignCount: body.newSignCount,
-      signatureBuffer: body.signatureBase64 ? Buffer.from(body.signatureBase64, 'base64') : undefined,
-    });
+    // v81: client-supplied expectedChallenge / expectedOrigin / rpId and the legacy compact path are no longer honoured.
+    const out = gateLock.verifyPasskeyAssertionStrict(principalId, strictPasskeyAssertion(body));
+    delete out.httpStatus;
     if (out.ok) {
       const sessHdr = String(req.headers?.['x-provadia-session'] || '').trim();
       if (sessHdr) {
@@ -355,75 +412,61 @@ export async function handleShieldHttpRequest(req, res, pathname, method, deps =
   }
 
   // 7. POST /api/{security,shield}/sessions/issue
-  // Passwordless Citizen Passport issuance is permitted ONLY for brand-new/unenrolled principals.
-  // Any account with enrolled credentials MUST prove possession via valid X-Provadia-Session, passkeyAssertion, totpCode, or recoveryCode.
+  // v81.5.0 Section 12.1: NO passwordless / blank-email / guest issuance. A session is issued ONLY for a verified,
+  // non-banned Citizen Passport (created via OIDC JWKS or S03 passkey) that proves possession with either
+  //   (a) a valid X-Provadia-Session for the same passport (session refresh), or
+  //   (b) a strict S03 passkeyAssertion against the server-held challenge (/webauthn/challenge).
+  // New identities sign in via /sessions/oidc/* or /sessions/passkey/*; headless QA via /sessions/qa-issue (loopback only).
   if (m === 'POST' && subPath === 'sessions/issue') {
-    const credStatus = getAccountCredentialStatus(kernel, principalId);
     const sessHdr = String(req.headers?.['x-provadia-session'] || '').trim();
-    let authenticatedStepUp = false;
-
-    if (credStatus.hasAny) {
-      let proven = false;
-      if (sessHdr) {
-        const ver = kernel.verifySession(sessHdr, {
-          bodyCitizenId: body.citizenId || null,
-          userAgent: req.headers?.['user-agent'] || '',
-        });
-        if (ver.ok && ver.principalId === principalId) {
-          proven = true;
-        }
-      }
-      if (!proven && body.passkeyAssertion && typeof body.passkeyAssertion === 'object') {
-        const pkRes = kernel.verifyPasskeyAssertion(principalId, body.passkeyAssertion);
-        if (pkRes.ok) {
-          proven = true;
-          authenticatedStepUp = true;
-        }
-      }
-      if (!proven && body.totpCode !== undefined) {
-        const totpRes = kernel.verifyTotp(principalId, body.totpCode, Date.now(), { activateOnPass: false });
-        if (totpRes.ok) {
-          proven = true;
-          authenticatedStepUp = true;
-        }
-      }
-      if (!proven && body.recoveryCode !== undefined) {
-        const recRes = kernel.consumeRecoveryCode(principalId, body.recoveryCode);
-        if (recRes.ok) {
-          proven = true;
-          authenticatedStepUp = true;
-        }
-      }
-      if (!proven) {
-        reply(401, {
-          ok: false,
-          errorCode: 'SHIELD_CREDENTIAL_PROOF_REQUIRED',
-          message: 'Principal has enrolled security credentials; provide a valid X-Provadia-Session, passkeyAssertion, totpCode, or recoveryCode.',
-        });
-        return true;
-      }
-    } else if (sessHdr) {
-      const ver = kernel.verifySession(sessHdr, {
-        bodyCitizenId: body.citizenId || null,
-        userAgent: req.headers?.['user-agent'] || '',
+    const explicit = getExplicitPrincipal(req, url, body);
+    const denied = (extra = {}) => {
+      reply(401, {
+        ok: false,
+        errorCode: 'SHIELD_CREDENTIAL_PROOF_REQUIRED',
+        gate00: 'VERIFIED_IDENTITY_REQUIRED',
+        sessionIssued: false,
+        message: 'Sign in with a verified provider (Google / Apple / Microsoft OIDC) or a Passkey. Blank email, guest and click-through entry are not accepted.',
+        ...extra,
       });
-      if (!ver.ok || ver.principalId !== principalId) {
-        reply(ver.ok ? 403 : 401, ver.ok ? { ok: false, errorCode: 'SHIELD_IDOR_FORBIDDEN' } : ver);
+      return true;
+    };
+    let passportId = null;
+    let stepUp = false;
+    if (sessHdr) {
+      const v = gateLock.validateSession(sessHdr, req, { bodyCitizenId: body.citizenId || null });
+      if (!v.ok) {
+        const { httpStatus, ...payload } = v;
+        reply(httpStatus || 401, { ...payload, sessionIssued: false });
         return true;
       }
+      if (explicit && explicit !== v.passportId) {
+        reply(403, { ok: false, errorCode: 'SHIELD_IDOR_FORBIDDEN', sessionIssued: false });
+        return true;
+      }
+      passportId = v.passportId;
+    } else if (explicit && body.passkeyAssertion && typeof body.passkeyAssertion === 'object') {
+      if (gateLock.isPassportBanned(explicit)) {
+        const { httpStatus, ...payload } = gateLock.bannedResponse(gateLock.findBan([gateLock.passportDigest(explicit)]), 'sessions/issue');
+        reply(httpStatus, payload);
+        return true;
+      }
+      if (!gateLock.getPassport(explicit)) return denied({ detail: 'PASSPORT_NOT_VERIFIED' });
+      const pkRes = gateLock.verifyPasskeyAssertionStrict(explicit, strictPasskeyAssertion(body.passkeyAssertion));
+      if (!pkRes.ok) return denied({ detail: pkRes.errorCode });
+      passportId = explicit;
+      stepUp = true;
+    } else {
+      return denied();
     }
-
-    const out = kernel.issueSession(principalId, {
+    const out = gateLock.issueVerifiedSession(passportId, req, {
       worldId: body.worldId || 'v77-hypercity',
       deviceLabel: body.deviceLabel || 'Web Browser',
-      userAgent: req.headers?.['user-agent'] || '',
       ttlMs: Number(body.ttlMs) > 0 ? Number(body.ttlMs) : 24 * 3600 * 1000,
+      stepUp,
     });
-    if (authenticatedStepUp) {
-      kernel.elevateSessionStepUp(out.sessionNonce);
-      out.stepUpVerified = true;
-    }
-    reply(200, out);
+    const { httpStatus, ...payload } = out;
+    reply(out.ok ? 200 : (httpStatus || 401), payload);
     return true;
   }
 
@@ -461,6 +504,13 @@ export async function handleShieldHttpRequest(req, res, pathname, method, deps =
   // 10. POST /api/{security,shield}/pre-tx-simulate or pre-tx-check
   if (m === 'POST' && (subPath === 'pre-tx-simulate' || subPath === 'pre-tx-check')) {
     const txObj = body.tx || (body.to ? { to: body.to, from: body.from, data: body.data, value: body.value, chainId: body.chainId } : null);
+    // v81 12.3: wallet-connect ban gate (a banned wallet cannot use Shield wallet tooling)
+    const bannedWallet = txObj?.from ? gateLock.checkWalletBan(txObj.from) : null;
+    if (bannedWallet) {
+      const { httpStatus, ...payload } = bannedWallet;
+      reply(httpStatus, { ...payload, signAllowed: false });
+      return true;
+    }
     const out = await kernel.evaluateWalletRequestLive({
       rawUserInput: body.rawUserInput || '',
       tx: txObj,

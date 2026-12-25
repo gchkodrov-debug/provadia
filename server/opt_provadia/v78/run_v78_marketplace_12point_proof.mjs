@@ -10,6 +10,10 @@ import path from 'node:path';
 import { execSync, spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
 import { buildSyntheticTestGlb, executeIsolatedSandboxRun } from '/opt/provadia/forge/sandbox_gatekeeper.mjs';
+// v81.5.0 Section 12.1: /v77-hypercity/ needs a server-validated Shield session; headless QA uses a loopback-only HMAC QA session.
+import { mintLoopbackQaSession, qaSessionInitSource } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
+const __v81Qa = await mintLoopbackQaSession({ label: 'run_v78_marketplace_12po' });
+const __v81QaInit = qaSessionInitSource(__v81Qa);
 
 const GATEWAY_URL = 'http://127.0.0.1:4572';
 const CHROME_BIN = '/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome';
@@ -94,7 +98,7 @@ async function captureViewportAudit(url, width, height, outPngPath, evalExpr = '
     await send('Runtime.enable');
     // Seed citizen passport in sessionStorage on origin before loading /v77-hypercity/
     await send('Page.addScriptToEvaluateOnNewDocument', {
-      source: `try { sessionStorage.setItem('provadia_citizen_passport', 'QA-CITIZEN-PASSPORT'); } catch(e){}`,
+      source: `try { ${__v81QaInit} } catch(e){}`,
     });
     await send('Page.navigate', { url });
     await new Promise((r) => setTimeout(r, 2200));

@@ -9,6 +9,10 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+// v81.5.0 Section 12.1: /v77-hypercity/ needs a server-validated Shield session; headless QA uses a loopback-only HMAC QA session.
+import { mintLoopbackQaSession, qaSessionInitSource } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
+const __v81Qa = await mintLoopbackQaSession({ label: 'v80_world_a_headless_cap' });
+const __v81QaInit = qaSessionInitSource(__v81Qa);
 
 const require = createRequire('/root/anchor-gate/rig/node_modules/');
 const puppeteer = require('puppeteer-core');
@@ -29,7 +33,7 @@ const srv = http.createServer(async (req, res) => {
     try {
       const chunks = []; for await (const c of req) chunks.push(c);
       const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 20000);
-      const r = await fetch('https://api.provadiacoin.com' + req.url, { method: req.method, headers: { 'Content-Type': req.headers['content-type'] || 'application/json', 'X-Citizen-Passport': req.headers['x-citizen-passport'] || '' }, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks), signal: ac.signal });
+      const r = await fetch((p.startsWith('/api/security/') ? 'http://127.0.0.1:4578' : 'https://api.provadiacoin.com') + req.url, { method: req.method, headers: { 'Content-Type': req.headers['content-type'] || 'application/json', 'X-Citizen-Passport': req.headers['x-citizen-passport'] || '' }, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks), signal: ac.signal });
       res.writeHead(r.status, { 'Content-Type': r.headers.get('content-type') || 'application/json' });
       if (r.body) { for await (const c of r.body) { res.write(c); } }
       clearTimeout(to);
@@ -64,9 +68,10 @@ for (const shot of shots) {
   const hard = setTimeout(() => { rec.timedOut = true; browser.close().catch(() => {}); }, PAGE_BUDGET_MS + 2000);
   try {
     const page = await browser.newPage();
+    await page.evaluateOnNewDocument(__v81QaInit); // v81: loopback-HMAC QA Shield session
     await page.evaluateOnNewDocument(() => {
       // Test harness: the anonymous Citizen Passport session that GATE-00 issues to any visitor.
-      try { sessionStorage.setItem('provadia_citizen_passport', JSON.stringify({ id: 'headless-proof', anonymous: true })); } catch (_) {}
+      /* v81: passport now comes from __v81QaInit */
     });
     if (shot.preInit) await page.evaluateOnNewDocument(shot.preInit);
     page.on('console', (m) => {

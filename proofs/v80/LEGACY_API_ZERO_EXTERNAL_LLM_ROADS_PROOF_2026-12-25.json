@@ -1,0 +1,653 @@
+{
+  "proof": "LEGACY_API_ZERO_EXTERNAL_LLM_ROADS_PROOF",
+  "date": "2026-12-25",
+  "service": "provadia-api-v12 (127.0.0.1:4535, user provadia)",
+  "founderDecision": "Route ALL legacy-API agent conversations to LOCAL models only; Hugging Face fallback and all external roads OFF.",
+  "hardConstant": {
+    "name": "EXTERNAL_LLM_ROADS_DISABLED",
+    "value": true,
+    "file": "/opt/provadia/api_v12/vps_api_server/provadia_local_sovereign_llm_v80.mjs"
+  },
+  "roadsDisabled": {
+    "ollama_hosted (ollama.com, gpt-oss:20b)": "DISABLED_BY_FOUNDER",
+    "openrouter (:free)": "DISABLED_BY_FOUNDER",
+    "nvidia_nim (integrate.api.nvidia.com, nemotron)": "DISABLED_BY_FOUNDER",
+    "huggingface_router (router.huggingface.co, Qwen2.5-72B)": "DISABLED_BY_FOUNDER",
+    "huggingface_hub_spaces_discovery (huggingface.co/api/spaces)": "DISABLED_BY_FOUNDER"
+  },
+  "localRouting": {
+    "primary": "CLERK_4680 http://127.0.0.1:4680/v1/chat/completions (provadia-v72-nano)",
+    "heavy": "M1_4681 / M2_4682 when road m1/m2/heavy is requested",
+    "liveFile218Turn": "unchanged v80 callLocalSovereignModelV80 (M1/M2, 1,800 ms)",
+    "honestStatuses": [
+      "LOCAL_OK",
+      "LOCAL_SLOT_BUSY",
+      "LOCAL_TIMEOUT",
+      "LOCAL_ERROR"
+    ],
+    "fallback": "deterministic File 218 / SHIFT_BARK_CACHE / LOCAL_DETERMINISTIC_STATE / RESIDENT_OFFLINE_SOLNIK text"
+  },
+  "filesChanged": [
+    {
+      "path": "/opt/provadia/api_v12/vps_api_server/provadia_local_sovereign_llm_v80.mjs",
+      "sha256": "8f4ddcf19701b48f01560338b94a716ded4c9f085090a3a7f636e927ada01873",
+      "change": "NEW: EXTERNAL_LLM_ROADS_DISABLED=true constant; process-wide fetch guard refusing ollama.com / openrouter.ai / NVIDIA NIM hosts / huggingface.co / hf.co; callLocalLlmV80 (clerk :4680 primary, M1 :4681 / M2 :4682 heavy); 2-call concurrency cap; 30 s cooldown after LOCAL_TIMEOUT; prompt clamp for the clerk 1,024-token slot",
+      "backup": "new file (pre-cooldown version backed up as provadia_local_sovereign_llm_v80.mjs.bak_20261225T0035*Z)"
+    },
+    {
+      "path": "/opt/provadia/api_v12/vps_api_server/provadia_model_plant_v13.mjs",
+      "sha256": "c9d1375ac12d5b66e11945332dcfaac32bc2a9972d60d0282b04ee013631fdde",
+      "change": "callModel/callFastSyncModel -> local; readKey returns \"\" (keys never read); getConfiguredRoads -> [\"local\"]; refreshCatalogs/probe make no external fetch; router status reports 4 roads DISABLED_BY_FOUNDER + local LIVE_LOCAL",
+      "backup": "/opt/provadia/backups/code_history/provadia_model_plant_v13.mjs.bak_20261225T002917Z"
+    },
+    {
+      "path": "/opt/provadia/api_v12/vps_api_server/provadia_nervous_system_v18.mjs",
+      "sha256": "3e278337a1b5b8d6f2e14c9b301b35d55c7144c89512cf93b8d0f9b1c6ed48d4",
+      "change": "fetchWithTimeout refuses external LLM hosts; refreshLiveRoadDetails skips Ollama/OpenRouter/NIM/HF catalog + HF Spaces fetches; routePrompt -> local only; platform-agent status DISABLED_BY_FOUNDER",
+      "backup": "/opt/provadia/backups/code_history/provadia_nervous_system_v18.mjs.bak_20261225T002917Z"
+    },
+    {
+      "path": "/opt/provadia/api_v12/vps_api_server/provadia_autonomous_crew_v12_2.mjs",
+      "sha256": "c3705ffdb82542879e5dc658dec10e36a92ebc703a1162be18e1885cd35895d2",
+      "change": "tryFreeRoadNote -> local clerk; getAuthorizedRoadsStatus reports DISABLED_BY_FOUNDER; fetchJsonTimeout refuses external LLM hosts",
+      "backup": "/opt/provadia/backups/code_history/provadia_autonomous_crew_v12_2.mjs.bak_20261225T002917Z"
+    },
+    {
+      "path": "/opt/provadia/api_v12/vps_api_server/provadia_rpg_agents_v15.mjs",
+      "sha256": "d5c8e8cbdf1d68bf0a52b820b3c04e31bf42e0bcb57cf22f8fbde0c609157540",
+      "change": "background shift-bark refresher road = local (was HF/Ollama-first); live turn unchanged (already callLocalSovereignModelV80)",
+      "backup": "/opt/provadia/backups/code_history/provadia_rpg_agents_v15.mjs.bak_20261225T002917Z"
+    },
+    {
+      "path": "/opt/provadia/api_v12/vps_api_server/provadia_civilization_api_server_v12.mjs",
+      "sha256": "7c8cd2b9f15267f7c4d9c348dbb1f1ca6728636d56490d2863e79b60586eca54",
+      "change": "imports guard module FIRST; /api/health adds externalLlmRoadsDisabled / externalRoadsStatus / localSovereignLlm",
+      "backup": "/opt/provadia/backups/code_history/provadia_civilization_api_server_v12.mjs.bak_20261225T002917Z"
+    },
+    {
+      "path": "/opt/provadia/api_v12/src/provadia_free_model_router_v11.mjs",
+      "sha256": "66482d5ce14e8ae3e5ea41fffb0195c9ff07a072e1109ef3f283087737dd6136",
+      "change": "SOLNIK askSolnik -> local clerk; honest RESIDENT_OFFLINE_SOLNIK_LOCAL_FALLBACK on busy/timeout; getStatus reports roads DISABLED_BY_FOUNDER",
+      "backup": "see /opt/provadia/backups/code_history/provadia_free_model_router_v11.mjs.bak_20261225T0031*Z"
+    }
+  ],
+  "filesNotDeleted": "All external-road code is kept in place, unreachable behind the constant and the fetch guard.",
+  "nodeCheck": "node --check passed on all 7 files",
+  "restart": {
+    "command": "systemctl restart provadia-api-v12",
+    "isActive": "active",
+    "finalPid": 1340519,
+    "healthHttp": 200
+  },
+  "sampleResponses": {
+    "run1_00:33-00:35_before_cooldown_patch": [
+      {
+        "name": "model-plant router status",
+        "httpStatus": 200,
+        "wallMs": 119,
+        "summary": {
+          "externalLlmRoadsDisabled": true,
+          "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+          "activeRoadsCount": 1,
+          "activeExternalRoadsCount": 0,
+          "roads": {
+            "ollama": {
+              "status": "DISABLED_BY_FOUNDER",
+              "configured": false,
+              "active": false,
+              "roadMode": "DISABLED_BY_FOUNDER"
+            },
+            "openrouter": {
+              "status": "DISABLED_BY_FOUNDER",
+              "configured": false,
+              "active": false,
+              "roadMode": "DISABLED_BY_FOUNDER"
+            },
+            "nvidia": {
+              "status": "DISABLED_BY_FOUNDER",
+              "configured": false,
+              "active": false,
+              "roadMode": "DISABLED_BY_FOUNDER"
+            },
+            "huggingface": {
+              "status": "DISABLED_BY_FOUNDER",
+              "configured": false,
+              "active": false,
+              "roadMode": "DISABLED_BY_FOUNDER"
+            },
+            "local": {
+              "status": "LIVE_LOCAL",
+              "configured": true,
+              "active": true,
+              "roadMode": "LOCAL_CLERK_4680"
+            }
+          }
+        }
+      },
+      {
+        "name": "model-plant call (requested road=huggingface)",
+        "httpStatus": 200,
+        "wallMs": 18023,
+        "summary": {
+          "ok": false,
+          "road": "local",
+          "roadMode": "LOCAL_CLERK_4680_TIMEOUT_17994MS",
+          "status": "LOCAL_TIMEOUT",
+          "model": "provadia-v72-nano (clerk router)",
+          "endpoint": "CLERK_4680",
+          "requestedRoad": "huggingface",
+          "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+          "latencyMs": 18002,
+          "error": "LOCAL_TIMEOUT"
+        }
+      },
+      {
+        "name": "File 218 live player turn",
+        "httpStatus": 200,
+        "wallMs": 1841,
+        "summary": {
+          "ok": true,
+          "keys": [
+            "ok",
+            "live",
+            "mode",
+            "aiRoad",
+            "aiModel",
+            "latencyMs",
+            "rateLimitedToChipMode",
+            "agentNumber",
+            "numberTag",
+            "name",
+            "stationWorld",
+            "stationWorldName",
+            "filmPackId",
+            "action",
+            "swornPartner",
+            "trustScore",
+            "turnsThisShift",
+            "injectionBlocked",
+            "echoLoopBlocked",
+            "questMutationAllowed",
+            "rewardPayoutAllowed",
+            "zeroNewSpending",
+            "openrouterSyncCalls",
+            "envelope",
+            "quickChips"
+          ]
+        }
+      },
+      {
+        "name": "nervous-system agent route (target=AGENT_PLATFORM_HUGGINGFACE)",
+        "httpStatus": 200,
+        "wallMs": 18006,
+        "summary": {
+          "ok": true,
+          "targetId": "AGENT_PLATFORM_HUGGINGFACE",
+          "answer": "LOCAL_TIMEOUT",
+          "evidence": {
+            "ok": false,
+            "road": "local",
+            "roadMode": "LOCAL_CLERK_4680_TIMEOUT_17988MS",
+            "status": "LOCAL_TIMEOUT",
+            "model": "provadia-v72-nano (clerk router)",
+            "endpoint": "CLERK_4680",
+            "requestedRoad": "huggingface",
+            "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+            "latencyMs": 18001,
+            "error": "LOCAL_TIMEOUT"
+          }
+        }
+      },
+      {
+        "name": "nervous-system agent route (target=AGENT_PLATFORM_NVIDIA)",
+        "httpStatus": 200,
+        "wallMs": 18008,
+        "summary": {
+          "ok": true,
+          "targetId": "AGENT_PLATFORM_NVIDIA",
+          "answer": "LOCAL_TIMEOUT",
+          "evidence": {
+            "ok": false,
+            "road": "local",
+            "roadMode": "LOCAL_CLERK_4680_TIMEOUT_17989MS",
+            "status": "LOCAL_TIMEOUT",
+            "model": "provadia-v72-nano (clerk router)",
+            "endpoint": "CLERK_4680",
+            "requestedRoad": "nvidia",
+            "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+            "latencyMs": 18001,
+            "error": "LOCAL_TIMEOUT"
+          }
+        }
+      },
+      {
+        "name": "W15 crew/board exchange (archipelago)",
+        "httpStatus": 200,
+        "wallMs": 14016,
+        "summary": {
+          "ok": true,
+          "keys": [
+            "ok",
+            "live",
+            "zeroNewSpending",
+            "freeModelsOnlyEnforced",
+            "exchange"
+          ],
+          "aiRoad": "LOCAL_DETERMINISTIC_STATE",
+          "aiRoadId": null,
+          "aiModel": "deterministic-verifier",
+          "liveAiGenerated": false,
+          "message": "W02 (8 rooms, 10/10 quests, 5 bridges, sha 8af387a70c4aa148) synced with W24 (6 rooms, sha 99d66854fa577e35) on sweep #29690: Bridge verification sync."
+        }
+      },
+      {
+        "name": "SOLNIK chat",
+        "httpStatus": 200,
+        "wallMs": 15049,
+        "summary": {
+          "ok": true,
+          "mode": "RESIDENT_OFFLINE_SOLNIK_LOCAL_FALLBACK",
+          "roadUsed": "LOCAL_RESIDENT_OFFLINE",
+          "modelUsed": "deterministic_solnik_mcr_0150",
+          "localStatus": "LOCAL_TIMEOUT",
+          "localRoadMode": "LOCAL_CLERK_4680_TIMEOUT_14994MS",
+          "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+          "response": "[SOLNIK MCR-0150 \u00b7 02 AURELIA \u00b7 Contextual Offline Intelligence]\nWelcome, citizen_elena. You are currently in AURELIA (The Golden Capital of Commerce & Illuminated Trading Palaces), administered by Aurelia Mercantile Chancellery (Subordinate to PROVADIA Economic Oversight) under George, Founder of PROVADIA.\nConnected live routes departing AURELIA: Aurelia Sun-Barge Liner (OCEAN_SHIP) from AUR_GATE_WEST -> CITY_01_ATLANTIS; Golden Caravan Ridge Rail (HIGH_SPEED_TRAIN) from AUR_GATE_NORTH -> CITY_03_SOLNITSATA. Compass gates are verified (North = -Z, South = +Z, East = +X, West = -X). Your identity, 1 possessions, and both residences follow you across every PROVADIA city.\nLocal landmark institutions in AURELIA: W02 Living Mint (Twin Golden Coin-Die Obelisk Towers), W13 Social Media Universe (Illuminated Broadcast Spire & Murmuration Hall), W19 Global Merchant Alliance (Stepped Golden Grand Exchange Ziggurat), W20 Wallet, Exchange & DeFi Universe (Golden Divided-Tide Treasury Arch), W22 Eternal Gallery of NFTs (Aurelia Hanging Arch Gallery Palace). Your profile shows 24 visited institutions, 0 completed optional quests, 1 inter-city trips, and remembered focus on \"architecture\".\n[Live Testnet Telemetry Snapshot: EVM Block #51 \u00b7 Mainnet Gate: LOCKED (TESTNET ONLY)]"
+        }
+      }
+    ],
+    "run3_00:39-00:40_final_code": [
+      {
+        "name": "model-plant router status",
+        "httpStatus": 200,
+        "wallMs": 56,
+        "summary": {
+          "externalLlmRoadsDisabled": true,
+          "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+          "activeRoadsCount": 1,
+          "activeExternalRoadsCount": 0,
+          "roads": {
+            "ollama": {
+              "status": "DISABLED_BY_FOUNDER",
+              "configured": false,
+              "active": false,
+              "roadMode": "DISABLED_BY_FOUNDER"
+            },
+            "openrouter": {
+              "status": "DISABLED_BY_FOUNDER",
+              "configured": false,
+              "active": false,
+              "roadMode": "DISABLED_BY_FOUNDER"
+            },
+            "nvidia": {
+              "status": "DISABLED_BY_FOUNDER",
+              "configured": false,
+              "active": false,
+              "roadMode": "DISABLED_BY_FOUNDER"
+            },
+            "huggingface": {
+              "status": "DISABLED_BY_FOUNDER",
+              "configured": false,
+              "active": false,
+              "roadMode": "DISABLED_BY_FOUNDER"
+            },
+            "local": {
+              "status": "LIVE_LOCAL",
+              "configured": true,
+              "active": true,
+              "roadMode": "LOCAL_CLERK_4680"
+            }
+          }
+        }
+      },
+      {
+        "name": "model-plant call (requested road=huggingface)",
+        "httpStatus": 200,
+        "wallMs": 12,
+        "summary": {
+          "ok": false,
+          "road": "local",
+          "roadMode": "LOCAL_CLERK_4680_COOLDOWN_AFTER_TIMEOUT",
+          "status": "LOCAL_SLOT_BUSY",
+          "model": "provadia-v72-nano (clerk router)",
+          "endpoint": "CLERK_4680",
+          "requestedRoad": "huggingface",
+          "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+          "latencyMs": 0,
+          "error": "LOCAL_SLOT_BUSY_COOLDOWN"
+        }
+      },
+      {
+        "name": "File 218 live player turn",
+        "httpStatus": 200,
+        "wallMs": 9,
+        "summary": {
+          "ok": true,
+          "keys": [
+            "ok",
+            "live",
+            "mode",
+            "latencyMs",
+            "agentNumber",
+            "numberTag",
+            "name",
+            "stationWorld",
+            "injectionBlocked",
+            "echoLoopBlocked",
+            "jaccardScore",
+            "questMutationAllowed",
+            "rewardPayoutAllowed",
+            "zeroNewSpending",
+            "openrouterSyncCalls",
+            "action",
+            "envelope",
+            "quickChips"
+          ]
+        }
+      },
+      {
+        "name": "nervous-system agent route (target=AGENT_PLATFORM_HUGGINGFACE)",
+        "httpStatus": 200,
+        "wallMs": 4,
+        "summary": {
+          "ok": true,
+          "targetId": "AGENT_PLATFORM_HUGGINGFACE",
+          "answer": "LOCAL_SLOT_BUSY_COOLDOWN",
+          "evidence": {
+            "ok": false,
+            "road": "local",
+            "roadMode": "LOCAL_CLERK_4680_COOLDOWN_AFTER_TIMEOUT",
+            "status": "LOCAL_SLOT_BUSY",
+            "model": "provadia-v72-nano (clerk router)",
+            "endpoint": "CLERK_4680",
+            "requestedRoad": "huggingface",
+            "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+            "latencyMs": 0,
+            "error": "LOCAL_SLOT_BUSY_COOLDOWN"
+          }
+        }
+      },
+      {
+        "name": "nervous-system agent route (target=AGENT_PLATFORM_NVIDIA)",
+        "httpStatus": 200,
+        "wallMs": 3,
+        "summary": {
+          "ok": true,
+          "targetId": "AGENT_PLATFORM_NVIDIA",
+          "answer": "LOCAL_SLOT_BUSY_COOLDOWN",
+          "evidence": {
+            "ok": false,
+            "road": "local",
+            "roadMode": "LOCAL_CLERK_4680_COOLDOWN_AFTER_TIMEOUT",
+            "status": "LOCAL_SLOT_BUSY",
+            "model": "provadia-v72-nano (clerk router)",
+            "endpoint": "CLERK_4680",
+            "requestedRoad": "nvidia",
+            "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+            "latencyMs": 0,
+            "error": "LOCAL_SLOT_BUSY_COOLDOWN"
+          }
+        }
+      },
+      {
+        "name": "W15 crew/board exchange (archipelago)",
+        "httpStatus": 200,
+        "wallMs": 4,
+        "summary": {
+          "ok": true,
+          "keys": [
+            "ok",
+            "live",
+            "zeroNewSpending",
+            "freeModelsOnlyEnforced",
+            "exchange"
+          ],
+          "aiRoad": "LOCAL_DETERMINISTIC_STATE",
+          "aiRoadId": null,
+          "aiModel": "deterministic-verifier",
+          "liveAiGenerated": false,
+          "message": "W02 (8 rooms, 10/10 quests, 5 bridges, sha 8af387a70c4aa148) synced with W24 (6 rooms, sha 99d66854fa577e35) on sweep #29700: Bridge verification sync."
+        }
+      },
+      {
+        "name": "SOLNIK chat",
+        "httpStatus": 200,
+        "wallMs": 5,
+        "summary": {
+          "ok": true,
+          "mode": "RESIDENT_OFFLINE_SOLNIK_LOCAL_FALLBACK",
+          "roadUsed": "LOCAL_RESIDENT_OFFLINE",
+          "modelUsed": "deterministic_solnik_mcr_0150",
+          "localStatus": "LOCAL_SLOT_BUSY",
+          "localRoadMode": "LOCAL_CLERK_4680_COOLDOWN_AFTER_TIMEOUT",
+          "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+          "response": "[SOLNIK MCR-0150 \u00b7 02 AURELIA \u00b7 Contextual Offline Intelligence]\nWelcome, citizen_elena. You are currently in AURELIA (The Golden Capital of Commerce & Illuminated Trading Palaces), administered by Aurelia Mercantile Chancellery (Subordinate to PROVADIA Economic Oversight) under George, Founder of PROVADIA.\nConnected live routes departing AURELIA: Aurelia Sun-Barge Liner (OCEAN_SHIP) from AUR_GATE_WEST -> CITY_01_ATLANTIS; Golden Caravan Ridge Rail (HIGH_SPEED_TRAIN) from AUR_GATE_NORTH -> CITY_03_SOLNITSATA. Compass gates are verified (North = -Z, South = +Z, East = +X, West = -X). Your identity, 1 possessions, and both residences follow you across every PROVADIA city.\nLocal landmark institutions in AURELIA: W02 Living Mint (Twin Golden Coin-Die Obelisk Towers), W13 Social Media Universe (Illuminated Broadcast Spire & Murmuration Hall), W19 Global Merchant Alliance (Stepped Golden Grand Exchange Ziggurat), W20 Wallet, Exchange & DeFi Universe (Golden Divided-Tide Treasury Arch), W22 Eternal Gallery of NFTs (Aurelia Hanging Arch Gallery Palace). Your profile shows 24 visited institutions, 0 completed optional quests, 1 inter-city trips, and remembered focus on \"architecture\".\n[Live Testnet Telemetry Snapshot: EVM Block #51 \u00b7 Mainnet Gate: LOCKED (TESTNET ONLY)]"
+        }
+      }
+    ],
+    "directLocalCalls_00:37-00:38": [
+      {
+        "road": "local",
+        "model": "provadia-v72-nano (clerk router)",
+        "endpoint": "CLERK_4680",
+        "requestedRoad": "local",
+        "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+        "spendUsd": 0,
+        "ok": false,
+        "status": "LOCAL_SLOT_BUSY",
+        "roadMode": "LOCAL_CLERK_4680_COOLDOWN_AFTER_TIMEOUT",
+        "error": "LOCAL_SLOT_BUSY_COOLDOWN",
+        "retryAfterMs": 5632,
+        "latencyMs": 0
+      },
+      {
+        "road": "local",
+        "model": "provadia-v72-nano (clerk router)",
+        "endpoint": "CLERK_4680",
+        "requestedRoad": "local",
+        "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+        "spendUsd": 0,
+        "ok": false,
+        "status": "LOCAL_SLOT_BUSY",
+        "roadMode": "LOCAL_CLERK_4680_COOLDOWN_AFTER_TIMEOUT",
+        "error": "LOCAL_SLOT_BUSY_COOLDOWN",
+        "retryAfterMs": 19611,
+        "latencyMs": 0
+      },
+      {
+        "road": "local",
+        "model": "provadia-v72-nano (clerk router)",
+        "endpoint": "CLERK_4680",
+        "requestedRoad": "local",
+        "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+        "spendUsd": 0,
+        "ok": true,
+        "status": "LOCAL_OK",
+        "roadMode": "LOCAL_CLERK_4680",
+        "text": "clear, strong, safe.",
+        "usage": {
+          "prompt_tokens": 28,
+          "completion_tokens": 7,
+          "total_tokens": 35
+        },
+        "latencyMs": 332
+      }
+    ]
+  },
+  "localGuardCountersAtEnd": {
+    "externalLlmRoadsDisabled": true,
+    "externalRoadsStatus": "DISABLED_BY_FOUNDER",
+    "externalRoads": {
+      "ollama": "DISABLED_BY_FOUNDER",
+      "openrouter": "DISABLED_BY_FOUNDER",
+      "nvidia": "DISABLED_BY_FOUNDER",
+      "huggingface": "DISABLED_BY_FOUNDER"
+    },
+    "fetchGuardInstalled": true,
+    "fetchGuardInstalledAtUtc": "2026-12-25T00:36:06.615Z",
+    "refusedExternalFetches": 0,
+    "refusedByRoad": {
+      "ollama": 0,
+      "openrouter": 0,
+      "nvidia": 0,
+      "huggingface": 0
+    },
+    "lastRefusedAtUtc": null,
+    "localEndpoints": {
+      "CLERK_4680": {
+        "base": "http://127.0.0.1:4680",
+        "label": "provadia-v72-nano (clerk router)"
+      },
+      "M1_4681": {
+        "base": "http://127.0.0.1:4681",
+        "label": "Model #1 Qwen3-30B-A3B (architect)"
+      },
+      "M2_4682": {
+        "base": "http://127.0.0.1:4682",
+        "label": "Model #2 Qwen3.6-35B-A3B (coder)"
+      }
+    },
+    "primaryLocalEndpoint": "CLERK_4680",
+    "maxConcurrentLocalCalls": 2,
+    "localCallsTotal": 140,
+    "localCallsOk": 24,
+    "localSlotBusy": 32,
+    "localTimeouts": 9,
+    "localErrors": 0,
+    "localCooldownFastFails": 75,
+    "timeoutCooldownMs": 30000,
+    "cooldownUntilUtc": {
+      "CLERK_4680": "2026-12-25T00:43:23.238Z",
+      "M1_4681": null,
+      "M2_4682": null
+    },
+    "localInFlight": 0,
+    "localCallsByEndpoint": {
+      "CLERK_4680": 33,
+      "M1_4681": 0,
+      "M2_4682": 0
+    },
+    "lastLocalOkAtUtc": "2026-12-25T00:42:54.494Z",
+    "lastLocalStatus": "LOCAL_SLOT_BUSY"
+  },
+  "outboundConnectionWatch": {
+    "method": "ss -tnpH filtered to the api_v12 MainPID every 2 s for 180 s; peers compared against getent-resolved IPv4/IPv6 addresses of the external hosts; journalctl -u provadia-api-v12 grep for the host names over the same window",
+    "watch1_pid1333705": {
+      "pid": 1333705,
+      "startUtc": "2026-12-25T00:32:57Z",
+      "stopUtc": "2026-12-25T00:35:59Z",
+      "durationSec": 180,
+      "sampleIntervalSec": 2,
+      "samples": 48,
+      "externalHostsWatched": "ollama.com openrouter.ai integrate.api.nvidia.com router.huggingface.co api-inference.huggingface.co huggingface.co",
+      "externalIpsResolved": "34.36.133.15 104.18.2.115 104.18.3.115 2606:4700::6812:273 2606:4700::6812:373 75.2.113.119 99.83.136.103 99.86.224.10 99.86.224.129 99.86.224.38 99.86.224.51 13.33.109.43 13.33.109.46 13.33.109.85 13.33.109.96 2600:9000:200b:1200:17:b174:6d00:93a1 2600:9000:200b:1a00:17:b174:6d00:93a1 2600:9000:200b:2800:17:b174:6d00:93a1 2600:9000:200b:2e00:17:b174:6d00:93a1 2600:9000:200b:9600:17:b174:6d00:93a1 2600:9000:200b:c200:17:b174:6d00:93a1 2600:9000:200b:da00:17:b174:6d00:93a1 2600:9000:200b:ea00:17:b174:6d00:93a1",
+      "connectionsToExternalLlmIps": 0,
+      "journalLinesMentioningExternalHosts": 0,
+      "journalGuardRefusalLines": 0,
+      "allPeersSeenForPid": [
+        {
+          "peer": "127.0.0.1",
+          "sampleCount": 176
+        },
+        {
+          "peer": "179.66.156.223",
+          "sampleCount": 28
+        },
+        {
+          "peer": "185.199.111.153",
+          "sampleCount": 3
+        },
+        {
+          "peer": "[2606:4700::6812:1e9]",
+          "sampleCount": 2
+        },
+        {
+          "peer": "[2606:4700:3035::6815:f9e]",
+          "sampleCount": 2
+        },
+        {
+          "peer": "64.130.37.142",
+          "sampleCount": 2
+        },
+        {
+          "peer": "[2606:4700:10::ac42:a72a]",
+          "sampleCount": 1
+        },
+        {
+          "peer": "[2606:4700:10::6814:1faa]",
+          "sampleCount": 1
+        }
+      ]
+    },
+    "watch2_pid1340519_final": {
+      "pid": 1340519,
+      "startUtc": "2026-12-25T00:39:32Z",
+      "stopUtc": "2026-12-25T00:42:33Z",
+      "durationSec": 180,
+      "sampleIntervalSec": 2,
+      "samples": 59,
+      "externalHostsWatched": "ollama.com openrouter.ai integrate.api.nvidia.com router.huggingface.co api-inference.huggingface.co huggingface.co",
+      "externalIpsResolved": "34.36.133.15 104.18.2.115 104.18.3.115 2606:4700::6812:273 2606:4700::6812:373 75.2.113.119 99.83.136.103 99.86.224.10 99.86.224.129 99.86.224.38 99.86.224.51 13.33.109.43 13.33.109.46 13.33.109.85 13.33.109.96 2600:9000:200b:2600:17:b174:6d00:93a1 2600:9000:200b:2e00:17:b174:6d00:93a1 2600:9000:200b:3000:17:b174:6d00:93a1 2600:9000:200b:4000:17:b174:6d00:93a1 2600:9000:200b:4600:17:b174:6d00:93a1 2600:9000:200b:aa00:17:b174:6d00:93a1 2600:9000:200b:dc00:17:b174:6d00:93a1 2600:9000:200b:e400:17:b174:6d00:93a1",
+      "connectionsToExternalLlmIps": 0,
+      "journalLinesMentioningExternalHosts": 0,
+      "journalGuardRefusalLines": 0,
+      "allPeersSeenForPid": [
+        {
+          "peer": "127.0.0.1",
+          "sampleCount": 35
+        },
+        {
+          "peer": "179.66.156.223",
+          "sampleCount": 31
+        },
+        {
+          "peer": "[2606:4700:10::6814:1faa]",
+          "sampleCount": 5
+        },
+        {
+          "peer": "64.130.37.142",
+          "sampleCount": 4
+        },
+        {
+          "peer": "[2606:4700::6812:1e9]",
+          "sampleCount": 3
+        },
+        {
+          "peer": "[2606:4700:3037::ac43:a31a]",
+          "sampleCount": 3
+        },
+        {
+          "peer": "185.199.110.153",
+          "sampleCount": 3
+        },
+        {
+          "peer": "[2606:4700:3035::6815:f9e]",
+          "sampleCount": 2
+        },
+        {
+          "peer": "185.199.111.153",
+          "sampleCount": 2
+        },
+        {
+          "peer": "[2606:4700::6812:e9]",
+          "sampleCount": 1
+        }
+      ]
+    },
+    "otherPeerNotes": "179.66.156.223 = srv2183584.hstgr.cloud (this VPS public IP); 185.199.110/111.153 = GitHub; 2606:4700:* = Cloudflare-fronted non-LLM APIs (none equal to the openrouter.ai IPs 2606:4700::6812:273/373); 64.130.37.142 unresolved, not an external-LLM IP."
+  },
+  "journalSinceFirstRestart_00:32:30": {
+    "linesMentioningExternalLlmHosts": 0,
+    "guardRefusalLines": 0
+  },
+  "honestNotes": [
+    "Other workers saturated the host CPU (load 8-16, one headless Chrome at ~680% CPU) during the first minutes. Most local clerk calls therefore returned LOCAL_TIMEOUT / LOCAL_SLOT_BUSY and callers served deterministic fallback text. Once load dropped, the clerk answered in 332 ms (LOCAL_OK), and background loops had logged 9 LOCAL_OK by 00:39.",
+    "A 30 s cooldown after a LOCAL_TIMEOUT and a 2-call concurrency cap were added so the legacy background loops (archipelago sweeps, living tools, crew cycles, shift barks) cannot pile onto the CPU-only clerk. During a cooldown, callers get LOCAL_SLOT_BUSY immediately.",
+    "The systemd unit still imports the env credential NAMES OLLAMA_API_KEY, OPENROUTER_API_KEY, NVIDIA_API_KEY and HF_TOKEN, but the code no longer reads them. Removing those ImportCredential lines from the unit is a Founder/coordinator decision and was NOT DONE here.",
+    "Not committed or pushed (worker rule)."
+  ],
+  "frozenFiles": "node scripts/verify_17_frozen_files.mjs -> frozenFilesInLock 17, failures 0, zeroDrift true",
+  "legacyMirror": "node scripts/sync_legacy_live_mirror.mjs -> MIRRORED 272; --check -> MATCH 272 (new module included)",
+  "spendUsd": 0,
+  "credit": "A PROVADIA Production."
+}

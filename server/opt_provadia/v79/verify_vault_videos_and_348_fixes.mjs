@@ -21,6 +21,10 @@ import { spawn, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { buildUniqueDistrictTrophyGlb, DISTRICT_QUEST_ALLOCATIONS } from '/root/provadia-forge/v77-hypercity/v79_dual_model_multifloor_rpg_engine.mjs';
 import { buildComplete173WorldMultiFloorManifest } from '/root/provadia-forge/v77-hypercity/v79_world_multifloor_registry_173.mjs';
+// v81.5.0 Section 12.1: /v77-hypercity/ needs a server-validated Shield session; headless QA uses a loopback-only HMAC QA session.
+import { mintLoopbackQaSession, qaSessionInitSource } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
+const __v81Qa = await mintLoopbackQaSession({ label: 'verify_vault_videos_and_' });
+const __v81QaInit = qaSessionInitSource(__v81Qa);
 
 const execFileAsync = promisify(execFile);
 const CHROME_BIN = '/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome';
@@ -267,7 +271,7 @@ async function runChromeCheck() {
     await send('Runtime.enable');
     await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
     await send('Page.addScriptToEvaluateOnNewDocument', {
-      source: `try{sessionStorage.setItem('provadia_citizen_passport','CITIZEN-M4-QA');localStorage.setItem('provadia_v79_tour_seen','1');}catch(e){}`,
+      source: `try{${__v81QaInit}localStorage.setItem('provadia_v79_tour_seen','1');}catch(e){}`,
     });
     console.error('[m4-verify] Navigating desktop...');
     await send('Page.navigate', { url: `http://127.0.0.1:${port}/v77-hypercity/` });
@@ -419,7 +423,7 @@ async function runMobileChromeCheck() {
     const shotTmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'provadia-348-'));
     try {
       await send('Page.addScriptToEvaluateOnNewDocument', {
-        source: `try{sessionStorage.setItem('provadia_citizen_passport','CITIZEN-M4-QA');localStorage.setItem('provadia_v79_tour_seen','1');}catch(e){}`,
+        source: `try{${__v81QaInit}localStorage.setItem('provadia_v79_tour_seen','1');}catch(e){}`,
       });
       await send('Page.navigate', { url: `http://127.0.0.1:${port}/v77-hypercity/` });
       await evalJs(`(async()=>{for(let i=0;i<60;i++){if(window.__v79Apis&&window.__v79Apis.mainMenu)return true;await new Promise(r=>setTimeout(r,150));}return false;})()`);

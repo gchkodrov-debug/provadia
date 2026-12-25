@@ -1,0 +1,100 @@
+{
+  "generatedAtUtc": "2026-12-25T01:10:04.017Z",
+  "base": "127.0.0.1 static + /api/security → live :4578",
+  "checks": [
+    {
+      "name": "no_credentials_v77_redirected_to_gate00",
+      "pass": true,
+      "finalUrl": "/"
+    },
+    {
+      "name": "forged_passport_token_rejected_401_and_redirected",
+      "pass": true,
+      "finalPath": "/",
+      "validateStatus": 401,
+      "validateErrorCode": "SESSION_CANONICAL_TUPLE_INVALID",
+      "hashOnLanding": "none"
+    },
+    {
+      "name": "gate00_blank_email_enter_401",
+      "pass": true,
+      "status": 401,
+      "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+    },
+    {
+      "name": "forged_storage_cleared_on_eject",
+      "pass": true,
+      "passport": null,
+      "session": null
+    },
+    {
+      "name": "google_click_shows_truthful_pending_notice_no_session",
+      "pass": true,
+      "notice": "Provider configuration pending — sign in with Google or Passkey",
+      "providerStatus": "Live now: Passkey (WebAuthn / FIDO2) — Pending configuration: Google · Apple · Microsoft",
+      "session": null,
+      "path": "/",
+      "aliasInputPresent": false
+    },
+    {
+      "name": "no_free_text_alias_entry_field",
+      "pass": true
+    },
+    {
+      "name": "screenshot_written",
+      "pass": true,
+      "path": "proofs/v81/screens/v81_gate00_auth_lock_401_1920x1080.png",
+      "bytes": 235586
+    },
+    {
+      "name": "redirect_stub_passport_without_session_goes_to_gate00",
+      "pass": true,
+      "finalPath": "/"
+    },
+    {
+      "name": "loopback_qa_session_enters_city_veil_removed",
+      "pass": true,
+      "verified": true,
+      "veil": false,
+      "path": "/v77-hypercity/"
+    }
+  ],
+  "apiCalls": [
+    {
+      "path": "/api/security/sessions/providers",
+      "status": 200,
+      "errorCode": null
+    },
+    {
+      "path": "/api/security/sessions/validate",
+      "status": 401,
+      "errorCode": "SESSION_CANONICAL_TUPLE_INVALID"
+    },
+    {
+      "path": "/api/security/sessions/providers",
+      "status": 200,
+      "errorCode": null
+    },
+    {
+      "path": "/api/security/sessions/issue",
+      "status": 401,
+      "errorCode": "SHIELD_CREDENTIAL_PROOF_REQUIRED"
+    },
+    {
+      "path": "/api/security/sessions/oidc/start",
+      "status": 503,
+      "errorCode": "OIDC_PROVIDER_CONFIGURATION_PENDING"
+    },
+    {
+      "path": "/api/security/sessions/providers",
+      "status": 200,
+      "errorCode": null
+    },
+    {
+      "path": "/api/security/sessions/validate",
+      "status": 200,
+      "errorCode": null
+    }
+  ],
+  "ok": true
+}

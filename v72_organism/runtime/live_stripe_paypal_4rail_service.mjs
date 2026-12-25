@@ -32,6 +32,9 @@ import {
 import { handleV80CommerceHttpRequest } from '../../src/commerce/v80_commerce_http_routes.mjs';
 import { AdAndUgcSafetyModerationGateV80, scanTextRules } from '../../src/security/ad_and_ugc_safety_moderation_gate_v80.mjs';
 import { createRemodelService } from '../../src/remodel/v80_remodel_http_routes.mjs';
+// v81.5.0 Section 12 — GATE-00 auth lock: verified-passport sessions, one-citizen binding, permanent bans + auto-ban hooks
+import { getGateAuthLockForKernel } from '../../src/security/gate00_auth_lock_v81.mjs';
+import { AsyncLocalStorage } from 'node:async_hooks';
 
 const PORT = Number(process.env.PROVADIA_LIVE_CHECKOUT_PORT || 4578);
 const HOST = process.env.PROVADIA_LIVE_CHECKOUT_HOST || '127.0.0.1';
@@ -774,12 +777,47 @@ const v80Commerce = new UnifiedCommerceEngineV80({
 });
 // === v80 SECTION 5 / 4.6: DUAL-MODE REMODEL STUDIO persistence (citizen_cloud_state.sqlite, USEE-001 envelope, moderation) ===
 const v80Remodel = createRemodelService({ db: cloudStateDb, commerce: v80Commerce, gate: v80ModerationGate, signer: v80ModerationGate.signer, shieldKernel });
+// === v81 Section 12: GATE-00 auth lock on the shared Shield SQLite ===
+const gateLock = getGateAuthLockForKernel(shieldKernel);
+gateLock.initQaLoopbackKey(); // ephemeral 0600 loopback-QA HMAC key, regenerated on every boot
+try {
+  const revoked = gateLock.revokeUnverifiedLegacySessions();
+  console.log(`[provadia-live-checkout] v81 GATE-00 auth lock active; legacy unverified sessions revoked at boot: ${revoked}`);
+} catch (err) { console.warn('[provadia-live-checkout] legacy session sweep failed:', err.message); }
+// 12.3 auto-ban hook: a VERIFIED citizen whose real commerce/UGC submission hits a hard-block category
+// (adult, drugs, crypto-drainer/phishing) is permanently banned. Preview checks (/api/v80/moderation/check)
+// never ban; only submissions made with a validated X-Provadia-Session inside /api/v80/commerce/* do.
+const v81SubmissionContext = new AsyncLocalStorage();
+{
+  const originalEvaluate = v80ModerationGate.evaluate.bind(v80ModerationGate);
+  v80ModerationGate.evaluate = async (payload) => {
+    const r = await originalEvaluate(payload);
+    try {
+      const ctx = v81SubmissionContext.getStore();
+      if (ctx && ctx.verifiedPassportId && r && r.verdict === 'REJECTED_POLICY_VIOLATION') {
+        const hit = (r.rejectRules || []).find((x) => ['ADULT_NSFW', 'DRUGS_CANNABIS_CONTROLLED', 'PHISHING_CRYPTO_DRAINER'].includes(x.category));
+        if (hit && !ctx.banned) {
+          ctx.banned = gateLock.autoBanForCriticalViolation({ passportId: ctx.verifiedPassportId, category: hit.category, source: 'ugc_moderation', evidence: { ruleId: hit.ruleId, receiptId: r.receiptId || null } });
+        }
+      }
+    } catch (err) { console.warn('[v81-autoban] hook failed:', err.message); }
+    return r;
+  };
+}
+function v81ExtractWalletFields(obj) {
+  const out = [];
+  if (!obj || typeof obj !== 'object') return out;
+  for (const k of ['walletAddress', 'wallet', 'payerWallet', 'buyerWallet', 'sellerWallet', 'fromAddress', 'from', 'solanaWallet', 'evmWallet']) {
+    if (typeof obj[k] === 'string' && obj[k].trim()) out.push(obj[k].trim());
+  }
+  return out;
+}
 setInterval(() => { try { v80Commerce.sweepExpirations(); } catch (err) { console.warn('[v80-commerce] sweep failed:', err.message); } }, 60_000).unref();
 function resolveV80Passport(req) {
   const sessionHdr = String(req.headers['x-provadia-session'] || '').trim();
   if (sessionHdr) {
-    const v = shieldKernel.verifySession(sessionHdr, {});
-    if (v.ok) return v.principalId;
+    const v = gateLock.validateSession(sessionHdr, req);
+    if (v.ok) return v.passportId;
   }
   return String(req.headers['x-citizen-passport'] || '').trim().slice(0, 96);
 }
@@ -852,13 +890,19 @@ const server = http.createServer(async (req, res) => {
       const rawSkuId = String(body.skuId || 'HY-01').trim();
       const sessionHdr = String(req.headers['x-provadia-session'] || '').trim();
       let buyerPassportId = String(req.headers['x-citizen-passport'] || 'CITIZEN-PASSPORT-LIVE').trim();
+      // v81 12.3: permanent-ban gate on every checkout attempt (session principal, passport header, wallet address)
+      const v81CheckoutBan = gateLock.checkoutBanGate({ sessionToken: sessionHdr, passportHeader: req.headers['x-citizen-passport'] || '', walletAddresses: v81ExtractWalletFields(body), req });
+      if (v81CheckoutBan) {
+        const { httpStatus, ...payload } = v81CheckoutBan;
+        return sendJson(req, res, httpStatus, payload);
+      }
       if (sessionHdr) {
-        const verifiedSess = shieldKernel.verifySession(sessionHdr, { bodyCitizenId: body.citizenId || null });
+        const verifiedSess = gateLock.validateSession(sessionHdr, req, { bodyCitizenId: body.citizenId || null });
         if (!verifiedSess.ok) {
-          const statusCode = verifiedSess.errorCode === 'IDOR_PRINCIPAL_MISMATCH_DENIED' ? 403 : 401;
-          return sendJson(req, res, statusCode, verifiedSess);
+          const { httpStatus, ...payload } = verifiedSess;
+          return sendJson(req, res, httpStatus || 401, payload);
         }
-        buyerPassportId = verifiedSess.principalId;
+        buyerPassportId = verifiedSess.passportId;
       }
 
       // OFAC SDN Sanctioned Wallet Screening
@@ -1071,6 +1115,29 @@ const server = http.createServer(async (req, res) => {
       const event = JSON.parse(rawBodyBuffer.toString('utf8'));
       const obj = event?.data?.object || {};
       const smokeRunId = isLoopbackPreLive ? `gate23_${Date.now()}` : null;
+      // v81 12.2/12.3: bind the card fingerprint (HMAC digest only) to the buyer's verified passport; a fingerprint
+      // already banned or bound to another passport is logged (fulfilment remains webhook-truthful).
+      try {
+        const cardFp = obj?.payment_method_details?.card?.fingerprint || null;
+        const fpPassport = obj?.metadata?.buyer_passport_id || null;
+        if (cardFp && fpPassport && !isLoopbackPreLive) {
+          const fpBan = gateLock.checkPaymentFingerprintBan(cardFp);
+          if (fpBan) shieldKernel.logSecurityEvent('BANNED_PAYMENT_FINGERPRINT_SEEN', fpPassport, { eventType: event.type });
+          else if (gateLock.getPassport(fpPassport)) gateLock.bindPaymentFingerprint(fpPassport, cardFp);
+        }
+      } catch (err) { console.warn('[v81] payment fingerprint bind failed:', err.message); }
+      // v81 12.3: CONFIRMED payment fraud = Stripe-signed dispute closed as LOST with reason "fraudulent" → permanent ban
+      if (event.type === 'charge.dispute.closed' && obj.status === 'lost' && obj.reason === 'fraudulent') {
+        const targetTx = obj.payment_intent || obj.charge || null;
+        let fraudPassport = obj?.metadata?.buyer_passport_id || null;
+        if (!fraudPassport && targetTx) {
+          try { fraudPassport = receiptsDb.prepare('SELECT buyer_passport_id FROM live_payment_receipts WHERE external_tx_id = ?').get(targetTx)?.buyer_passport_id || null; } catch {}
+        }
+        const banOut = (fraudPassport && !isLoopbackPreLive)
+          ? gateLock.autoBanForCriticalViolation({ passportId: fraudPassport, category: 'CONFIRMED_PAYMENT_FRAUD', source: 'stripe_dispute_lost_fraudulent', evidence: { eventId: event.id } })
+          : { ok: false, banned: false, errorCode: isLoopbackPreLive ? 'SMOKE_TEST_NO_BAN' : 'NO_PASSPORT_FOR_DISPUTE' };
+        return sendJson(req, res, 200, { ok: true, eventType: event.type, fraudBan: { banned: Boolean(banOut.banned), errorCode: banOut.errorCode || null } });
+      }
       if (event.type === 'checkout.session.completed' || event.type === 'payment_intent.succeeded') {
         const skuId = obj?.metadata?.sku_id || 'HY-01';
         const buyerPassportId = obj?.metadata?.buyer_passport_id || 'CITIZEN-STRIPE-LIVE';
@@ -1413,6 +1480,29 @@ const server = http.createServer(async (req, res) => {
     }
 
     // === 8B. v80 SECTION 4.3: TWO-TRACK COMMERCE (/api/v80/commerce/*) + AD/UGC MODERATION (/api/v80/moderation/*) ===
+    if (p.startsWith('/api/v80/commerce') || p.startsWith('/api/v80/moderation')) {
+      // v81 12.3: permanent-ban gate on every commerce request + verified-submission context for auto-ban hooks
+      let cachedRaw = null;
+      let parsedBody = null;
+      if (req.method === 'POST') {
+        cachedRaw = await readRawBody(req, 13 * 1024 * 1024);
+        if (String(req.headers['content-type'] || 'application/json').includes('json')) {
+          try { parsedBody = JSON.parse(cachedRaw.toString('utf8') || '{}'); } catch { parsedBody = null; }
+        }
+      }
+      const sessionHdr = String(req.headers['x-provadia-session'] || '').trim();
+      const commerceBan = gateLock.checkoutBanGate({ sessionToken: sessionHdr, passportHeader: req.headers['x-citizen-passport'] || '', walletAddresses: v81ExtractWalletFields(parsedBody), req });
+      if (commerceBan) {
+        const { httpStatus, ...payload } = commerceBan;
+        return sendJson(req, res, httpStatus, payload);
+      }
+      const verified = sessionHdr ? gateLock.validateSession(sessionHdr, req) : null;
+      const ctx = { verifiedPassportId: (verified && verified.ok && p.startsWith('/api/v80/commerce') && req.method === 'POST') ? verified.passportId : null, banned: null };
+      const cachedReadRawBody = async () => cachedRaw || Buffer.alloc(0);
+      const handled = await v81SubmissionContext.run(ctx, () => handleV80CommerceHttpRequest(req, res, p, req.method, { engine: v80Commerce, gate: v80ModerationGate, sendJson, readRawBody: cachedRaw ? cachedReadRawBody : readRawBody, url, resolvePassport: resolveV80Passport }));
+      if (ctx.banned && ctx.banned.banned) console.warn(`[v81-autoban] verified passport permanently banned (${ctx.banned.reasonCode}) via UGC hard-block`);
+      if (handled) return;
+    }
     if (await handleV80CommerceHttpRequest(req, res, p, req.method, { engine: v80Commerce, gate: v80ModerationGate, sendJson, readRawBody, url, resolvePassport: resolveV80Passport })) {
       return;
     }

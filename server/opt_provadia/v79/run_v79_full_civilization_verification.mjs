@@ -22,6 +22,10 @@ import { REALM1_SOLANA_FILE_195, REALM2_CHAIN_777111, computeExactSolToProvadiaB
 import { probeLiveSanctuaryStreamGuard, DIAMOND_COMMERCIALS_80 } from '/root/provadia-forge/v77-hypercity/v79_live_cameras_and_satellite_showroom.mjs';
 import { V79_CAPSTONE_MANIFEST, provadiaOmniSearch } from '/root/provadia-forge/v77-hypercity/v79_genesis_to_head_nothing_left_behind_hub.mjs';
 import { buildV51CitizenFurnitureOrPropGlb, ALL_30_SKILL_BINDINGS } from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
+// v81.5.0 Section 12.1: /v77-hypercity/ needs a server-validated Shield session; headless QA uses a loopback-only HMAC QA session.
+import { mintLoopbackQaSession, qaSessionInitSource } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
+const __v81Qa = await mintLoopbackQaSession({ label: 'run_v79_full_civilizatio' });
+const __v81QaInit = qaSessionInitSource(__v81Qa);
 
 const CHROME_BIN = '/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome';
 const SHOT_DIR = '/opt/provadia/v79/proof_screenshots';
@@ -138,8 +142,7 @@ async function withDesktopBrowser(portOffset, fn) {
     await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
     await send('Page.addScriptToEvaluateOnNewDocument', {
       source: `try {
-        sessionStorage.setItem('provadia_citizen_passport', 'CITIZEN-QA-V79');
-        sessionStorage.setItem('provadia_shield_session', 'PRV-SESS-CITIZEN-QA-V79');
+        ${__v81QaInit}
         localStorage.setItem('provadia_v79_tour_seen', '1');
       } catch(e){}`,
     });
@@ -424,8 +427,7 @@ async function runMobile390x844Audit() {
     await send('Runtime.enable');
     await send('Page.addScriptToEvaluateOnNewDocument', {
       source: `try {
-        sessionStorage.setItem('provadia_citizen_passport', 'CITIZEN-QA-V79');
-        sessionStorage.setItem('provadia_shield_session', 'PRV-SESS-CITIZEN-QA-V79');
+        ${__v81QaInit}
         localStorage.setItem('provadia_v79_tour_seen', '1');
       } catch(e){}`,
     });

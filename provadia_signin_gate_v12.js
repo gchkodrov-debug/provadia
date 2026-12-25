@@ -91,8 +91,10 @@
 
   // v80: the anonymous GATE-00 Citizen Passport (sessionStorage 'provadia_citizen_passport') is the single identity;
   // a passport holder is never asked for email/phone again on legacy world pages.
+  // v81.5.0: a passport counts only together with the server-issued Shield session minted after real
+  // OIDC/passkey verification (the city re-validates it server-side on entry).
   function hasCitizenPassport() {
-    try { return Boolean(window.sessionStorage.getItem('provadia_citizen_passport')); } catch (e) { return false; }
+    try { return Boolean(window.sessionStorage.getItem('provadia_citizen_passport') && window.sessionStorage.getItem('provadia_shield_session')); } catch (e) { return false; }
   }
 
   function isSignedIn() {

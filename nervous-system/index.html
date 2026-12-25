@@ -12,7 +12,7 @@
   // Zero ?enter=1 bypass.
   (function () {
     var dest = '/';
-    try { if (sessionStorage.getItem('provadia_citizen_passport')) dest = '/v77-hypercity/'; } catch (e) {}
+    try { if ((sessionStorage.getItem('provadia_citizen_passport')&&sessionStorage.getItem('provadia_shield_session'))) dest = '/v77-hypercity/'; } catch (e) {}
     window.location.replace(dest);
   })();
 </script>

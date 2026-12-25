@@ -8,6 +8,10 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+// v81.5.0 Section 12.1: /v77-hypercity/ needs a server-validated Shield session; headless QA uses a loopback-only HMAC QA session.
+import { mintLoopbackQaSession, qaSessionInitSource } from '/root/provadia-forge/scripts/lib/provadia_loopback_qa_session.mjs';
+const __v81Qa = await mintLoopbackQaSession({ label: 'v80_remodel_headless_pro' });
+const __v81QaInit = qaSessionInitSource(__v81Qa);
 
 const require = createRequire('/root/anchor-gate/rig/node_modules/');
 const puppeteer = require('puppeteer-core');
@@ -22,7 +26,7 @@ const srv = http.createServer(async (req, res) => {
   if (p.startsWith('/api/')) {
     try {
       const chunks = []; for await (const c of req) chunks.push(c);
-      const r = await fetch('https://api.provadiacoin.com' + req.url, { method: req.method, headers: { 'Content-Type': req.headers['content-type'] || 'application/json', 'X-Citizen-Passport': req.headers['x-citizen-passport'] || '' }, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks), signal: AbortSignal.timeout(20000) });
+      const r = await fetch((p.startsWith('/api/security/') ? 'http://127.0.0.1:4578' : 'https://api.provadiacoin.com') + req.url, { method: req.method, headers: { 'Content-Type': req.headers['content-type'] || 'application/json', 'X-Citizen-Passport': req.headers['x-citizen-passport'] || '' }, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks), signal: AbortSignal.timeout(20000) });
       res.writeHead(r.status, { 'Content-Type': r.headers.get('content-type') || 'application/json' }); res.end(Buffer.from(await r.arrayBuffer())); return;
     } catch { if (!res.headersSent) res.writeHead(504); return res.end(); }
   }
@@ -42,7 +46,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new'
 const page = await browser.newPage();
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1, isMobile: MOBILE, hasTouch: MOBILE });
 const PASSPORT_SEED = `headless-remodel-${phase}-${Date.now().toString(36)}`;
-await page.evaluateOnNewDocument((id) => { try { sessionStorage.setItem('provadia_citizen_passport', JSON.stringify({ id, anonymous: true })); } catch (_) {} }, PASSPORT_SEED);
+await page.evaluateOnNewDocument(__v81QaInit);
 report.passportSeed = PASSPORT_SEED;
 const isMine = (s) => /remodel|v80r-|USEE-001/i.test(String(s));
 page.on('console', (m) => { if (m.type() === 'error') { const t = m.text() + ' @ ' + ((m.location() && m.location().url) || ''); report.consoleErrors.push(t.slice(0, 400)); if (isMine(t)) report.moduleErrors.push(t.slice(0, 400)); } });
