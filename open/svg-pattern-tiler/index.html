@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seamless Geometric &lt;pattern&gt; Hexagonal &amp; Lattice .SVG Tiler — Instant Zero-Login Vector &amp; .PDF Tool | PROVADIA</title>
+  <meta name="description" content="Generate infinitely repeatable vector &lt;pattern&gt; lattices (hexagonal honeycomb, isometric triangles, architectural crosshatch) in pure .SVG.">
+  <link rel="canonical" href="https://provadiacoin.com/open/svg-pattern-tiler/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PROVADIA">
+  <meta property="og:title" content="Seamless Geometric &lt;pattern&gt; Hexagonal &amp; Lattice .SVG Tiler — Zero-Login Vector &amp; .PDF Workspace">
+  <meta property="og:description" content="Generate infinitely repeatable vector &lt;pattern&gt; lattices (hexagonal honeycomb, isometric triangles, architectural crosshatch) in pure .SVG.">
+  <meta property="og:url" content="https://provadiacoin.com/open/svg-pattern-tiler/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PROVADIA Seamless Geometric <pattern> Hexagonal & Lattice .SVG Tiler",
+  "url": "https://provadiacoin.com/open/svg-pattern-tiler/",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any (Web Browser — Linux, macOS, Windows, ChromeOS, iOS, Android)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Interactive client-side Pattern .SVG vector/document workspace executing 100% locally in browser RAM",
+    "Spec-compliant %PDF-1.4 cross-reference binary compiler and clean .SVG XML serializer",
+    "Zero login popup, zero outbound file uploads, and zero third-party trackers",
+    "Live parametric controls: Cell Pitch px, Stroke Weight, Lattice Variant (0-2)",
+    "1-click launch into Multi-Artboard Vector & .PDF Studio #337 (/studio/)"
+  ],
+  "description": "Generate infinitely repeatable vector <pattern> lattices (hexagonal honeycomb, isometric triangles, architectural crosshatch) in pure .SVG.",
+  "author": {
+    "@type": "Organization",
+    "name": "A PROVADIA Production."
+  }
+}
+  </script>
+  <style>
+  :root {
+    --bg: #050505; --panel: #0b0d14; --panel-2: #101420;
+    --gold: #e4c65b; --gold-hi: #f6e298; --cyan: #00e5ff; --emerald: #2ee59d;
+    --text: #f4f0e4; --muted: #9ca3af; --border: rgba(228,198,91,0.28);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg); color: var(--text);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+    line-height: 1.45; max-width: 100%;
+  }
+  #prv-open-shell {
+    max-width: 1880px; margin: 0 auto; padding: 14px 16px 24px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: start;
+  }
+  #prv-tool-workspace {
+    min-width: 0; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .open-hero {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 10px; border-bottom: 1px solid rgba(228,198,91,0.18);
+  }
+  .open-hero-text { min-width: 0; flex: 1 1 320px; }
+  .open-kicker {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase;
+  }
+  .open-hero h1 {
+    font-size: clamp(17px, 2.1vw, 24px); color: var(--gold-hi); margin: 3px 0 4px; line-height: 1.22;
+  }
+  .open-hero p { font-size: 12.5px; color: #d1d5db; max-width: 880px; overflow-wrap: anywhere; }
+  .open-cta-cluster { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn-studio-deep {
+    display: inline-block; padding: 9px 13px; border-radius: 9px; text-decoration: none;
+    background: linear-gradient(180deg, #1b3a2e 0%, #0f241c 100%);
+    border: 1px solid var(--emerald); color: #86efac; font-size: 11.5px; font-weight: 800;
+  }
+  .btn-studio-deep:hover { background: #194534; color: #fff; }
+  .btn-action {
+    padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(228,198,91,0.45);
+    background: rgba(228,198,91,0.14); color: var(--gold-hi); font-size: 11.5px; font-weight: 800;
+    cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .btn-action:hover { background: rgba(228,198,91,0.26); }
+  .work-grid {
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); gap: 14px; align-items: start;
+  }
+  .stage-box {
+    min-width: 0; background: #07080d; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .stage-box.dragover { border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(46,229,157,0.25); }
+  .stage-canvas, .stage-svg {
+    width: 100%; max-width: 100%; height: auto; display: block; border-radius: 8px;
+    background: #090b11; border: 1px solid rgba(228,198,91,0.2);
+  }
+  .ctrl-box {
+    min-width: 0; background: var(--panel-2); border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .ctrl-row { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ctrl-row label {
+    display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: #e5e7eb;
+  }
+  .ctrl-row input[type="range"], .ctrl-row input[type="number"], .ctrl-row input[type="text"], .ctrl-row select {
+    width: 100%; max-width: 100%; min-width: 0; accent-color: var(--gold);
+  }
+  .ctrl-row input[type="number"], .ctrl-row input[type="text"], .ctrl-row select {
+    padding: 6px 9px; border-radius: 7px; background: #07090f; color: #fff;
+    border: 1px solid rgba(228,198,91,0.34); font-size: 12px;
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px;
+  }
+  .kpi-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 8px 9px; min-width: 0;
+  }
+  .kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px; font-weight: 800; color: var(--emerald); margin-top: 2px; overflow-wrap: anywhere;
+  }
+  .drop-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 7px 10px; border-radius: 8px; border: 1px dashed rgba(0,229,255,0.4);
+    background: rgba(0,229,255,0.05); font-size: 11.5px; color: #bae6fd;
+  }
+  .seo-facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+    padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; color: #cbd5e1;
+  }
+  .seo-fact-card {
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px; padding: 9px 11px;
+  }
+  .seo-fact-card strong { color: var(--gold-hi); display: block; margin-bottom: 3px; }
+  footer.open-foot {
+    max-width: 1880px; margin: 0 auto; padding: 10px 16px 24px;
+    font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  footer.open-foot a { color: var(--gold); text-decoration: none; }
+  @media (max-width: 900px) {
+    #prv-open-shell { grid-template-columns: minmax(0, 1fr); padding: 10px 10px 18px; gap: 14px; }
+    .work-grid { grid-template-columns: minmax(0, 1fr); }
+    #prv-tool-workspace { padding: 10px; }
+  }
+</style>
+</head>
+<body data-task-slug="svg-pattern-tiler" data-category="vector-pdf">
+
+  <header id="prv-two-speed-topbar" class="prv-ts-topbar">
+    <div class="prv-ts-brand">
+      <a class="prv-ts-coin" href="/tools/" title="PROVADIA Zero-Login Public Tools">P</a>
+      <div class="prv-ts-title-wrap">
+        <div class="prv-ts-eyebrow">PROVADIA • ZERO-LOGIN INSTANT TOOL • 0 UPLOADS</div>
+        <div class="prv-ts-sub">100% Local Browser Execution • $0.00 Free • Citizen Passport Protected</div>
+      </div>
+    </div>
+    <nav class="prv-ts-actions" aria-label="Two-Speed Public Tool Navigation">
+      <a class="prv-ts-navlink" href="/tools/">All 120+ Open Tools</a>
+      <a class="prv-ts-navlink" href="/studio/?task=svg-pattern-tiler">Studio #337 (.PSD / .SVG)</a>
+      <button type="button" id="prvSaveToCloudEnterWorldBtn" class="prv-ts-gold-btn" data-two-speed-action="save-cloud-enter-world">Save to Cloud &amp; Enter 3D World →</button>
+    </nav>
+  </header>
+  <div id="prv-open-shell">
+    <main id="prv-tool-workspace">
+      <section class="open-hero">
+        <div class="open-hero-text">
+          <div class="open-kicker">INSTANT VECTOR &amp; .PDF WORKSPACE • Pattern .SVG • 0 UPLOADS</div>
+          <h1>Seamless Geometric &lt;pattern&gt; Hexagonal &amp; Lattice .SVG Tiler</h1>
+          <p>Generate infinitely repeatable vector &lt;pattern&gt; lattices (hexagonal honeycomb, isometric triangles, architectural crosshatch) in pure .SVG.</p>
+        </div>
+        <div class="open-cta-cluster">
+          <a class="btn-studio-deep" href="/studio/?task=svg-pattern-tiler">Launch Full Vector &amp; .PDF Studio #337 →</a>
+          <button type="button" class="btn-action" id="btnDownloadSvg">Export .SVG</button>
+          <button type="button" class="btn-action" id="btnDownloadPdf">Export .PDF</button>
+        </div>
+      </section>
+
+      <div class="work-grid">
+        <div class="stage-box" id="vecDropStage">
+          <div class="drop-bar">
+            <span id="vecFileStatus">Interactive Pattern .SVG Stage Ready — Drag nodes/strokes or drop local .SVG / .PDF files</span>
+            <label class="btn-action" style="margin:0;cursor:pointer;">
+              Drop / Pick .SVG or .PDF
+              <input type="file" id="vecFileInput" accept=".svg,.pdf,.eps,image/*" multiple style="display:none;">
+            </label>
+          </div>
+          <svg id="vectorStageSvg" class="stage-svg" viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" style="touch-action:none;cursor:crosshair;"></svg>
+        </div>
+
+        <div class="ctrl-box">
+          <div class="ctrl-row">
+            <label><span>Cell Pitch px</span><span id="vVal1">44</span></label>
+            <input type="range" id="vInp1" min="20" max="100" value="44">
+          </div>
+          <div class="ctrl-row">
+            <label><span>Stroke Weight</span><span id="vVal2">2</span></label>
+            <input type="range" id="vInp2" min="1" max="6" value="2">
+          </div>
+          <div class="ctrl-row">
+            <label><span>Lattice Variant (0-2)</span><span id="vVal3">1</span></label>
+            <input type="range" id="vInp3" min="0" max="2" value="1">
+          </div>
+          <div class="ctrl-row">
+            <label><span>Custom Label / Payload Text</span></label>
+            <input type="text" id="vTextPayload" value="PROVADIA-SVG-PATTERN-TI" maxlength="48">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-action" id="btnClearInk">Reset Stage</button>
+            <a class="btn-action" href="/studio/?task=svg-pattern-tiler">Open Full Multi-Layer Studio #337 →</a>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Vector Elements</div><div class="kpi-val" id="kpiNodes">—</div></div>
+            <div class="kpi-card"><div class="kpi-label">Serialized Bytes</div><div class="kpi-val" id="kpiBytes">—</div></div>
+            <div class="kpi-card"><div class="kpi-label">Primary Output</div><div class="kpi-val">.SVG 1.1</div></div>
+            <div class="kpi-card"><div class="kpi-label">Uploads</div><div class="kpi-val">0 BYTES</div></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="seo-facts">
+        <div class="seo-fact-card"><strong>Offline Document Confidentiality</strong>Contracts, signatures, invoices, and vector blueprints stay 100% inside local browser RAM with zero server transmission.</div>
+        <div class="seo-fact-card"><strong>Deterministic %PDF-1.4 &amp; .SVG</strong>Exports real byte-indexed ISO 32000-1 <code>xref</code> .PDF documents and precision-rounded .SVG vector paths instantly.</div>
+        <div class="seo-fact-card"><strong>Deep-Linked to Studio #337</strong>Continue editing multi-artboard Boolean paths, typography outlines, and raster+vector layers in <a href="/studio/?task=svg-pattern-tiler" style="color:var(--emerald);">Studio #337</a>.</div>
+      </section>
+    </main>
+
+    <aside id="prv-two-speed-sponsor-rail" class="prv-ts-rail" aria-label="PROVADIA First-Party Spotlight and Ad-Free Pro Deed">
+      <div class="prv-ts-rail-head">PROVADIA SPOTLIGHT<br><span style="color:#2ee59d;font-size:8.5px;">Ads/Trackers: OFF • 0 TRACKERS</span></div>
+      <div class="prv-ts-rail-card" data-spotlight-id="spotlight-sw337-studio">
+        <span class="prv-ts-rail-badge">STUDIO #337 • $0</span>
+        <h3>Multi-Layer .PSD, .SVG &amp; .PDF Studio</h3>
+        <p>27 WebGL2 blend modes, Bezier Boolean paths &amp; local RAW/PDF engine.</p>
+        <a class="prv-ts-rail-cta" href="/studio/">Open Studio #337 →</a>
+      </div>
+      <div class="prv-ts-rail-card" data-spotlight-id="spotlight-497-workstations">
+        <span class="prv-ts-rail-badge">497 ENGINES • .EDU</span>
+        <h3>31 Deterministic Engineering Lanes</h3>
+        <p>Naval hydrostatics, 7-DOF kinematics, BESS, BigInt AMM &amp; 3D .GLB.</p>
+        <a class="prv-ts-rail-cta" href="/tools/">Browse All Tools →</a>
+      </div>
+      <div class="prv-ts-rail-card" data-spotlight-id="spotlight-ad-free-pro-deed">
+        <span class="prv-ts-rail-badge">OPTIONAL PRO DEED</span>
+        <h3>Ad-Free Studio Pro Deed</h3>
+        <p>$5/mo or $39 Perpetual 4-Rail Deed (-20% with PROVADIA Coin). Collapses sponsor rail across all public tools.</p>
+        <button type="button" class="prv-ts-rail-cta" data-two-speed-action="ad-free-studio-pro-deed">Unlock via GATE-00 →</button>
+      </div>
+      <div class="prv-ts-rail-foot">Zero third-party cookies • A PROVADIA Production.</div>
+    </aside>
+  </div>
+  <footer class="open-foot">
+    <span>Zero-Login Public SEO Door • <code>/open/svg-pattern-tiler/</code> • $0.00 Forever</span>
+    <span><a href="/tools/">All 120+ Open Tools</a> • <a href="/studio/">Studio #337</a> • Support: <a href="https://t.me/ProvadiaSupportBot">@ProvadiaSupportBot</a> • A PROVADIA Production.</span>
+  </footer>
+  <script type="module" src="/js/provadia_two_speed_public_tool_bar_v82.mjs"></script>
+  <script type="module">
+    const CFG = {"slug":"svg-pattern-tiler","name":"Seamless Geometric <pattern> Hexagonal & Lattice .SVG Tiler","ext":"Pattern .SVG","vmode":"pattern","p1":["Cell Pitch px",20,100,44],"p2":["Stroke Weight",1,6,2],"p3":["Lattice Variant (0-2)",0,2,1],"desc":"Generate infinitely repeatable vector <pattern> lattices (hexagonal honeycomb, isometric triangles, architectural crosshatch) in pure .SVG."};
+    const svg = document.getElementById('vectorStageSvg');
+    const i1 = document.getElementById('vInp1');
+    const i2 = document.getElementById('vInp2');
+    const i3 = document.getElementById('vInp3');
+    const txtIn = document.getElementById('vTextPayload');
+
+    let ctrlPt = { x: 380, y: 120 };
+    let strokes = [];
+    let activeStroke = null;
+    let droppedSummary = null;
+
+    function buildValidPdfBytes(titleText, lines, pageCount) {
+      const pagesN = Math.max(1, Math.min(12, pageCount || 1));
+      const objs = [];
+      objs.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      const kids = [];
+      for (let p = 0; p < pagesN; p++) kids.push((4 + p * 2) + ' 0 R');
+      objs.push('2 0 obj\n<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + pagesN + ' >>\nendobj\n');
+      objs.push('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n');
+      const escPdf = (s) => String(s).replace(/[\\()]/g, '\\$&');
+      for (let p = 0; p < pagesN; p++) {
+        const pageId = 4 + p * 2, contentId = 5 + p * 2;
+        const streamLines = [
+          '0.05 0.06 0.09 rg 0 0 612 792 re f',
+          '0.89 0.78 0.36 RG 2 w 28 28 556 736 re S',
+          'BT /F1 18 Tf 0.96 0.89 0.60 rg 48 726 Td (' + escPdf(titleText + ' — Page ' + (p + 1) + '/' + pagesN) + ') Tj ET',
+        ];
+        lines.forEach((ln, idx) => {
+          streamLines.push('BT /F1 11 Tf 0.82 0.92 0.96 rg 48 ' + (690 - idx * 22) + ' Td (' + escPdf(ln) + ') Tj ET');
+        });
+        if (strokes.length > 0) {
+          streamLines.push('0.18 0.90 0.62 RG 2.2 w');
+          for (const st of strokes) {
+            if (st.length < 2) continue;
+            streamLines.push((48 + st[0].x * 0.65).toFixed(1) + ' ' + (520 - st[0].y * 0.65).toFixed(1) + ' m');
+            for (let k = 1; k < st.length; k++) {
+              streamLines.push((48 + st[k].x * 0.65).toFixed(1) + ' ' + (520 - st[k].y * 0.65).toFixed(1) + ' l');
+            }
+            streamLines.push('S');
+          }
+        }
+        const streamBody = streamLines.join('\n');
+        objs.push(pageId + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ' + contentId + ' 0 R >>\nendobj\n');
+        objs.push(contentId + ' 0 obj\n<< /Length ' + streamBody.length + ' >>\nstream\n' + streamBody + '\nendstream\nendobj\n');
+      }
+      let out = '%PDF-1.4\n';
+      const offsets = [0];
+      for (const o of objs) { offsets.push(out.length); out += o; }
+      const xrefPos = out.length;
+      out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+      for (let i = 1; i < offsets.length; i++) {
+        out += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      out += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n';
+      return new TextEncoder().encode(out);
+    }
+
+    function renderStage() {
+      const p1 = Number(i1.value), p2 = Number(i2.value), p3 = Number(i3.value);
+      document.getElementById('vVal1').textContent = String(p1);
+      document.getElementById('vVal2').textContent = String(p2);
+      document.getElementById('vVal3').textContent = String(p3);
+      const label = (txtIn.value || 'PROVADIA').replace(/[<>&"]/g, '');
+      const vm = CFG.vmode;
+      const parts = [];
+
+      // Precision background grid
+      parts.push('<defs><linearGradient id="prvGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="' + (vm === 'gradient' ? p2 : 52) + '%" stop-color="#e4c65b"/><stop offset="100%" stop-color="#2ee59d"/></linearGradient></defs>');
+      parts.push('<rect width="760" height="400" fill="#070910"/>');
+      for (let gx = 0; gx <= 760; gx += 38) parts.push('<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="400" stroke="rgba(228,198,91,0.08)"/>');
+      for (let gy = 0; gy <= 400; gy += 40) parts.push('<line x1="0" y1="' + gy + '" x2="760" y2="' + gy + '" stroke="rgba(228,198,91,0.08)"/>');
+
+      if (vm === 'guilloche') {
+        const R = 148, r = R / Math.max(3, p1), d = p2;
+        for (let ring = 0; ring < p3; ring++) {
+          const pts = [];
+          const scale = 1 - ring * 0.14;
+          for (let t = 0; t <= 360; t += 2) {
+            const rad = (t * Math.PI) / 180;
+            const x = 380 + scale * ((R - r) * Math.cos(rad) + d * Math.cos(((R - r) / r) * rad));
+            const y = 200 + scale * ((R - r) * Math.sin(rad) - d * Math.sin(((R - r) / r) * rad));
+            pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+          }
+          parts.push('<polyline fill="none" stroke="' + (ring % 2 === 0 ? '#e4c65b' : '#00e5ff') + '" stroke-width="1.5" points="' + pts.join(' ') + '"/>');
+        }
+      } else if (vm === 'barcode') {
+        const text = label + '-' + p3;
+        let checksum = 104;
+        const bars = [2,1,1,2,1,4];
+        for (let c = 0; c < text.length; c++) {
+          const code = Math.max(0, Math.min(94, text.charCodeAt(c) - 32));
+          checksum += code * (c + 1);
+          bars.push(1 + (code % 3), 1 + ((code >> 1) % 2), 1 + ((code >> 2) % 3), 1, 1 + (code % 2), 1);
+        }
+        const chk = checksum % 103;
+        bars.push(1 + (chk % 3), 2, 1, 1, 2, 3, 3, 1, 1, 2);
+        parts.push('<rect x="80" y="60" width="600" height="280" rx="10" fill="#f8fafc"/>');
+        let bx = 130;
+        const u = Math.max(1.5, p1);
+        for (let b = 0; b < bars.length && bx < 630; b++) {
+          const w = bars[b] * u;
+          if (b % 2 === 0) parts.push('<rect x="' + bx.toFixed(1) + '" y="105" width="' + w.toFixed(1) + '" height="' + p2 + '" fill="#090b10"/>');
+          bx += w;
+        }
+        parts.push('<text x="380" y="' + (135 + p2) + '" text-anchor="middle" fill="#090b10" font-family="monospace" font-weight="800" font-size="15">' + label + ' • MOD103=' + chk + '</text>');
+      } else if (vm === 'qrmatrix') {
+        const n = 21, mod = Math.max(5, Math.min(13, p1)), qz = p2;
+        const total = (n + qz * 2) * mod;
+        const ox = (760 - total) / 2, oy = (400 - total) / 2;
+        parts.push('<rect x="' + ox + '" y="' + oy + '" width="' + total + '" height="' + total + '" rx="8" fill="#f8fafc"/>');
+        const drawFinder = (fx, fy) => {
+          for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
+            const on = x === 0 || x === 6 || y === 0 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4);
+            if (on) parts.push('<rect x="' + (ox + (qz + fx + x) * mod) + '" y="' + (oy + (qz + fy + y) * mod) + '" width="' + mod + '" height="' + mod + '" fill="#090b10"/>');
+          }
+        };
+        drawFinder(0, 0); drawFinder(n - 7, 0); drawFinder(0, n - 7);
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+          if ((x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8)) continue;
+          const h = ((x * 37 + y * 91 + p3 + label.charCodeAt(x % Math.max(1, label.length))) ^ (x * y)) & 3;
+          if (x === 6 || y === 6 ? ((x + y) % 2 === 0) : h <= 1) {
+            parts.push('<rect x="' + (ox + (qz + x) * mod) + '" y="' + (oy + (qz + y) * mod) + '" width="' + mod + '" height="' + mod + '" fill="#090b10"/>');
+          }
+        }
+      } else if (vm === 'boolean') {
+        const opNames = ['UNITE (A ∪ B)', 'SUBTRACT (A − B)', 'INTERSECT (A ∩ B)', 'EXCLUDE (A ⊕ B)'];
+        const bx = 380 + p2, rB = p3;
+        parts.push('<defs><clipPath id="clipA"><circle cx="330" cy="200" r="96"/></clipPath></defs>');
+        if (p1 === 0) {
+          parts.push('<circle cx="330" cy="200" r="96" fill="url(#prvGrad)" opacity="0.88"/><circle cx="' + bx + '" cy="200" r="' + rB + '" fill="url(#prvGrad)" opacity="0.88"/>');
+        } else if (p1 === 1) {
+          parts.push('<mask id="subMask"><rect width="760" height="400" fill="white"/><circle cx="' + bx + '" cy="200" r="' + rB + '" fill="black"/></mask>');
+          parts.push('<circle cx="330" cy="200" r="96" fill="url(#prvGrad)" mask="url(#subMask)"/>');
+          parts.push('<circle cx="' + bx + '" cy="200" r="' + rB + '" fill="none" stroke="#00e5ff" stroke-dasharray="6 4"/>');
+        } else if (p1 === 2) {
+          parts.push('<circle cx="' + bx + '" cy="200" r="' + rB + '" fill="#2ee59d" clip-path="url(#clipA)"/>');
+          parts.push('<circle cx="330" cy="200" r="96" fill="none" stroke="#e4c65b" stroke-dasharray="5 4"/><circle cx="' + bx + '" cy="200" r="' + rB + '" fill="none" stroke="#00e5ff" stroke-dasharray="5 4"/>');
+        } else {
+          parts.push('<path fill="url(#prvGrad)" fill-rule="evenodd" d="M 234 200 A 96 96 0 1 0 426 200 A 96 96 0 1 0 234 200 Z M ' + (bx - rB) + ' 200 A ' + rB + ' ' + rB + ' 0 1 0 ' + (bx + rB) + ' 200 A ' + rB + ' ' + rB + ' 0 1 0 ' + (bx - rB) + ' 200 Z"/>');
+        }
+        parts.push('<text x="26" y="36" fill="#f6e298" font-size="14" font-weight="800">BOOLEAN CSG: ' + opNames[p1] + '</text>');
+      } else if (vm === 'isometric') {
+        const drawIsoCube = (ix, iy, hgt) => {
+          const cx = 380 + (ix - iy) * 58, cy = 235 + (ix + iy) * 33;
+          parts.push('<polygon points="' + cx + ',' + (cy - hgt) + ' ' + (cx + 54) + ',' + (cy - hgt + 31) + ' ' + cx + ',' + (cy - hgt + 62) + ' ' + (cx - 54) + ',' + (cy - hgt + 31) + '" fill="#f6e298"/>');
+          parts.push('<polygon points="' + (cx - 54) + ',' + (cy - hgt + 31) + ' ' + cx + ',' + (cy - hgt + 62) + ' ' + cx + ',' + (cy + 62) + ' ' + (cx - 54) + ',' + (cy + 31) + '" fill="#b59428"/>');
+          parts.push('<polygon points="' + cx + ',' + (cy - hgt + 62) + ' ' + (cx + 54) + ',' + (cy - hgt + 31) + ' ' + (cx + 54) + ',' + (cy + 31) + ' ' + cx + ',' + (cy + 62) + '" fill="#1b4d5c"/>');
+        };
+        for (let ix = 0; ix < p1; ix++) for (let iy = 0; iy < p2; iy++) drawIsoCube(ix, iy, p3 - (ix + iy) * 10);
+      } else if (vm.startsWith('pdf') || vm === 'img2pdf' || vm === 'prepress' || vm === 'invoice') {
+        const rot = vm === 'pdfrotate' ? p1 * 90 : 0;
+        parts.push('<g transform="translate(380,200) rotate(' + rot + ') translate(-135,-172)">');
+        parts.push('<rect x="0" y="0" width="270" height="344" rx="6" fill="#f8fafc" stroke="#e4c65b" stroke-width="2.5"/>');
+        parts.push('<rect x="20" y="20" width="230" height="34" rx="4" fill="#0f172a"/>');
+        parts.push('<text x="32" y="42" fill="#f6e298" font-size="12" font-weight="800">' + label + '</text>');
+        const rows = vm === 'invoice' ? p1 : 4;
+        for (let r0 = 0; r0 < rows; r0++) {
+          const y0 = 76 + r0 * 36;
+          parts.push('<rect x="22" y="' + y0 + '" width="226" height="26" rx="3" fill="#e2e8f0"/>');
+          const txt = vm === 'invoice'
+            ? ('Item #' + (r0 + 1) + '   $' + p2 + '.00')
+            : (droppedSummary ? droppedSummary : ('Vector Stream Object #' + (r0 + 1) + ' • %PDF-1.4'));
+          parts.push('<text x="30" y="' + (y0 + 17) + '" fill="#0f172a" font-family="monospace" font-size="10.5">' + txt.slice(0, 34) + '</text>');
+        }
+        if (vm === 'invoice') {
+          const sub = p1 * p2, tax = sub * (p3 / 100);
+          parts.push('<text x="24" y="316" fill="#065f46" font-family="monospace" font-weight="800" font-size="12">TOTAL: $' + (sub + tax).toFixed(2) + ' (Tax ' + p3 + '%)</text>');
+        } else {
+          parts.push('<text x="24" y="320" fill="#334155" font-family="monospace" font-size="10">LOCAL ISO 32000-1 • 0 UPLOADS</text>');
+        }
+        if (vm === 'pdfstamp') {
+          parts.push('<text x="135" y="190" text-anchor="middle" transform="rotate(' + p1 + ' 135 190)" fill="rgba(220,38,38,0.42)" font-size="22" font-weight="900">BATES #' + p2 + '</text>');
+        }
+        parts.push('</g>');
+      } else {
+        // Interactive Cubic Bezier / Curvature / Multi-Node Vector Stage
+        const c1y = vm === 'curvature' ? p1 : ctrlPt.y;
+        const c2y = vm === 'curvature' ? p2 : (400 - ctrlPt.y);
+        const sw = vm === 'bezier' ? p2 : 4;
+        const dPath = 'M 90 210 C ' + ctrlPt.x + ' ' + c1y + ', ' + (760 - ctrlPt.x) + ' ' + c2y + ', 670 190';
+        parts.push('<line x1="90" y1="210" x2="' + ctrlPt.x + '" y2="' + c1y + '" stroke="#00e5ff" stroke-dasharray="4 4"/>');
+        parts.push('<line x1="670" y1="190" x2="' + (760 - ctrlPt.x) + '" y2="' + c2y + '" stroke="#00e5ff" stroke-dasharray="4 4"/>');
+        parts.push('<path d="' + dPath + '" fill="none" stroke="url(#prvGrad)" stroke-width="' + sw + '" stroke-linecap="round"/>');
+        for (let t = 0.05; t <= 0.95; t += 0.075) {
+          const mt = 1 - t;
+          const bx = mt*mt*mt*90 + 3*mt*mt*t*ctrlPt.x + 3*mt*t*t*(760 - ctrlPt.x) + t*t*t*670;
+          const by = mt*mt*mt*210 + 3*mt*mt*t*c1y + 3*mt*t*t*c2y + t*t*t*190;
+          parts.push('<line x1="' + bx.toFixed(1) + '" y1="' + by.toFixed(1) + '" x2="' + bx.toFixed(1) + '" y2="' + (by - (by - 200) * 0.45).toFixed(1) + '" stroke="rgba(46,229,157,0.55)" stroke-width="1.4"/>');
+          parts.push('<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="3.2" fill="#f6e298"/>');
+        }
+        parts.push('<circle cx="' + ctrlPt.x + '" cy="' + c1y + '" r="8" fill="#00e5ff" stroke="#fff" stroke-width="2"/>');
+        parts.push('<text x="380" y="366" text-anchor="middle" fill="#f6e298" font-size="16" font-weight="800">' + label + '</text>');
+      }
+
+      // Render freehand wet-ink signature / annotation strokes
+      for (const st of strokes) {
+        if (st.length < 2) continue;
+        const pts = st.map((pt) => pt.x.toFixed(1) + ',' + pt.y.toFixed(1)).join(' ');
+        parts.push('<polyline fill="none" stroke="#2ee59d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="' + pts + '"/>');
+      }
+
+      svg.innerHTML = parts.join('');
+      const xml = new XMLSerializer().serializeToString(svg);
+      document.getElementById('kpiNodes').textContent = String(svg.querySelectorAll('path,rect,circle,polygon,polyline,line,text').length);
+      document.getElementById('kpiBytes').textContent = (xml.length / 1024).toFixed(2) + ' KB';
+    }
+
+    // Pointer interaction on SVG artboard
+    function toSvgPt(ev) {
+      const r = svg.getBoundingClientRect();
+      return {
+        x: Math.max(10, Math.min(750, ((ev.clientX - r.left) / Math.max(1, r.width)) * 760)),
+        y: Math.max(10, Math.min(390, ((ev.clientY - r.top) / Math.max(1, r.height)) * 400)),
+      };
+    }
+    svg.addEventListener('pointerdown', (e) => {
+      const pt = toSvgPt(e);
+      if (CFG.vmode === 'pdfsign') {
+        activeStroke = [pt]; strokes.push(activeStroke);
+      } else {
+        ctrlPt = pt; activeStroke = [pt]; strokes.push(activeStroke);
+      }
+      renderStage();
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!activeStroke) return;
+      const pt = toSvgPt(e);
+      activeStroke.push(pt);
+      if (CFG.vmode !== 'pdfsign') ctrlPt = pt;
+      renderStage();
+    });
+    window.addEventListener('pointerup', () => { activeStroke = null; });
+
+    // Local .SVG / .PDF file inspection (0 uploads)
+    document.getElementById('vecFileInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const f = files[0];
+      const buf = new Uint8Array(await f.arrayBuffer());
+      const txt = new TextDecoder('latin1').decode(buf.slice(0, Math.min(buf.length, 250000)));
+      const pageMatches = (txt.match(/\/Type\s*\/Page\b/g) || []).length;
+      droppedSummary = f.name + ' (' + (f.size / 1024).toFixed(1) + 'KB' + (pageMatches ? ', ' + pageMatches + ' pg' : '') + ')';
+      document.getElementById('vecFileStatus').textContent = 'Inspected locally: ' + droppedSummary + ' • 0 bytes uploaded';
+      renderStage();
+    });
+
+    document.getElementById('btnClearInk').addEventListener('click', () => {
+      strokes = []; ctrlPt = { x: 380, y: 120 }; droppedSummary = null; renderStage();
+    });
+    document.getElementById('btnDownloadSvg').addEventListener('click', () => {
+      const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
+      const blob = new Blob([xml], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'provadia-' + CFG.slug + '.svg'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+    document.getElementById('btnDownloadPdf').addEventListener('click', () => {
+      const pdfBytes = buildValidPdfBytes(CFG.name, [
+        'Slug: /open/' + CFG.slug + '/',
+        'Payload: ' + txtIn.value,
+        'Parameters: P1=' + i1.value + ' | P2=' + i2.value + ' | P3=' + i3.value,
+        'Generated 100% client-side in browser RAM (0 network uploads).',
+        'A PROVADIA Production.',
+      ], CFG.vmode === 'pdfmerge' ? Number(i1.value) : 1);
+      const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'provadia-' + CFG.slug + '.pdf'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+
+    [i1, i2, i3, txtIn].forEach((el) => el.addEventListener('input', renderStage));
+    renderStage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SW-337 — #337 SUITE-PIXEL-VECTOR-STUDIO-337 Multi-Layer .PSD, Vector .SVG/.PDF, RAW &amp; 3D Studio | PROVADIA</title>
+<meta name="description" content="Free ($0.00) 100% client-side multi-layer binary .PSD, WebGL2 27-blend-mode GPU compositor, Bezier .SVG/.PDF Boolean studio, 16-bit Camera RAW developer, and 3D .GLB texture bridge paired with the live SW-337 8-pillar deterministic solver and VID-0048 vault skin. A PROVADIA Production.">
+<meta name="theme-color" content="#050505">
+<link rel="manifest" href="/studio/manifest.webmanifest">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/studio/css/studio.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/three/build/three.module.js",
+    "three/addons/": "/three/examples/jsm/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SW-337 — #337 SUITE-PIXEL-VECTOR-STUDIO-337",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web Browser (WebGL2, WebAssembly, Offline Service Worker)",
+  "url": "https://provadiacoin.com/softwares/app/SW-337.html",
+  "isAccessibleForFree": true,
+  "creator": { "@type": "Organization", "name": "A PROVADIA Production." },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Binary .PSD Multi-Layer Read/Write & WebGL2 27-Blend-Mode GPU Compositing",
+    "Multi-Artboard .SVG Boolean Operations & Local .PDF Merge/Split/Sign",
+    "16-Bit Camera RAW Web Worker Demosaic & Split-Screen 3D .GLB Texture Bridge",
+    "Deterministic SW-337 8-Pillar Colorimetry, Bezier, SVD & Mipmap Solver (:4575)"
+  ]
+}
+</script>
+<style>
+  #sw337VaultDrawer {
+    position: fixed;
+    z-index: 40;
+    top: 48px;
+    left: 0;
+    bottom: 26px;
+    width: 340px;
+    background: rgba(7, 7, 11, 0.96);
+    border-right: 1px solid var(--gold-24k);
+    backdrop-filter: blur(14px);
+    padding: 12px;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+  }
+  body.sw337DrawerOpen #sw337VaultDrawer {
+    transform: translateX(0);
+  }
+  #sw337VaultCanvas {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050505;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 5px;
+    mask-image: radial-gradient(ellipse 70% 68% at 50% 50%, #000 58%, transparent 98%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 68% at 50% 50%, #000 58%, transparent 98%);
+  }
+</style>
+</head>
+<body>
+<div id="studioShell">
+  <header class="studio-topbar">
+    <div class="brand-cluster">
+      <a class="brand-badge" id="returnMetropolisBtn" href="/v77-hypercity/">← METROPOLIS</a>
+      <span class="brand-badge">SW-337 · #497</span>
+      <span class="brand-title">#337 SUITE-PIXEL-VECTOR-STUDIO-337</span>
+      <button class="studio-btn" id="toggleSw337SolverBtn" type="button" title="Toggle SW-337 Live Solver &amp; VID-0048 Vault Skin">⚙ SOLVER &amp; SKIN</button>
+    </div>
+
+    <nav class="mode-tabs" aria-label="Studio Modes">
+      <button class="mode-tab active" type="button" data-mode="raster">MODE 1: RASTER &amp; .PSD</button>
+      <button class="mode-tab" type="button" data-mode="vector">MODE 2: VECTOR .SVG &amp; .PDF</button>
+      <button class="mode-tab" type="button" data-mode="3d">MODE 3: 3D .GLB &amp; LOCAL AI</button>
+    </nav>
+
+    <div class="action-cluster">
+      <input id="fileOpenInput" type="file" accept=".psd,.png,.jpg,.jpeg,.webp,.avif,.tif,.tiff,.gif,.bmp,.ico,.svg,.pdf,.dng,.cr2,.nef,.arw,.rw2" hidden>
+      <button class="studio-btn" id="openFileBtn" type="button">OPEN</button>
+      <button class="studio-btn" id="exportPsdBtn" type="button">↓ .PSD</button>
+      <button class="studio-btn" id="exportPngBtn" type="button">↓ .PNG</button>
+      <button class="studio-btn" id="exportWebpBtn" type="button">↓ .WEBP</button>
+      <a class="studio-btn" id="supportDeskBtn" href="https://provadiacoin.com/support_panel.html" target="_blank" rel="noopener">SUPPORT</a>
+      <span class="studio-btn" id="supportBotStatusBadge" data-status-url="https://api.provadiacoin.com/api/panel/support/status" title="Live status from @ProvadiaSupportBot endpoint" style="font-size:9.5px;color:#f5c85b;">@ProvadiaSupportBot</span>
+      <button class="gold-cta-btn" id="saveCloudEnter3dBtn" type="button">Save to Cloud &amp; Enter 3D World →</button>
+    </div>
+  </header>
+
+  <div class="studio-optionsbar">
+    <div class="opt-group">
+      <span style="color:var(--gold);font-weight:700;" id="activeToolReadout">BRUSH [B]</span>
+      <label>Color <input id="toolColorInput" type="color" value="#f5c85b"></label>
+      <label>Size <input id="toolSizeInput" type="range" min="1" max="120" value="20"></label>
+      <label>Hard <input id="toolHardnessInput" type="range" min="0" max="100" value="78"></label>
+      <label>Flow <input id="toolFlowInput" type="range" min="5" max="100" value="92"></label>
+      <button class="studio-btn" id="undoBtn" type="button">↶ UNDO</button>
+      <button class="studio-btn" id="redoBtn" type="button">↷ REDO</button>
+    </div>
+    <div class="opt-group">
+      <button class="studio-btn sapphire" id="removeBgLocalBtn" type="button">✦ 1-CLICK LOCAL BG REMOVE</button>
+      <label>Export
+        <select id="exportFormatSelect" aria-label="Export file format">
+          <option value="psd">.PSD</option>
+          <option value="png">.PNG</option>
+          <option value="webp">.WebP</option>
+          <option value="jpg">.JPG</option>
+          <option value="avif">.AVIF</option>
+          <option value="tiff">.TIFF</option>
+          <option value="bmp">.BMP</option>
+          <option value="ico">.ICO</option>
+          <option value="svg">.SVG</option>
+          <option value="pdf">.PDF</option>
+        </select>
+      </label>
+      <button class="studio-btn" id="exportFormatRunBtn" type="button">EXPORT</button>
+    </div>
+  </div>
+
+  <!-- Collapsible SW-337 8-Pillar Live :4575 Solver & VID-0048 48-Frame #050505 Feathered Vault Skin Drawer -->
+  <aside id="sw337VaultDrawer" aria-label="SW-337 Typed Domain Solver and Vault Video Skin">
+    <div style="font:700 10.5px/1.3 ui-monospace,monospace;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">SW-337 • VID-0048 VAULT SKIN (48 FRAMES)</div>
+    <canvas id="sw337VaultCanvas" width="480" height="270"></canvas>
+    <input id="sw337SkinScrub" type="range" min="1" max="48" value="28" style="width:100%;accent-color:#d4af37;margin:6px 0;">
+    <div id="sw337FrameLabel" style="font:10px ui-monospace,monospace;color:var(--muted);margin-bottom:10px;">Plate 28 / 48 • VID-0048 (#050505 Feathered)</div>
+
+    <div style="font:700 10.5px/1.3 ui-monospace,monospace;color:var(--gold);letter-spacing:0.1em;margin-bottom:6px;">TYPED SW-337 DOMAIN PARAMETERS (:4575)</div>
+    <label style="display:block;font-size:11px;margin-bottom:6px;">Canvas Width (px)
+      <input id="v1" name="canvasWidthPx" data-key="canvasWidthPx" type="number" step="1" value="1920" style="width:100%;padding:5px;margin-top:3px;background:#101017;color:#fff;border:1px solid var(--gold-line);">
+    </label>
+    <label style="display:block;font-size:11px;margin-bottom:8px;">Canvas Height (px)
+      <input id="v2" name="canvasHeightPx" data-key="canvasHeightPx" type="number" step="1" value="1080" style="width:100%;padding:5px;margin-top:3px;background:#101017;color:#fff;border:1px solid var(--gold-line);">
+    </label>
+    <button class="gold-cta-btn" id="runSw337SolverBtn" type="button" style="width:100%;justify-content:center;">▶ RUN LIVE SW-337 SOLVER ($0.00)</button>
+    <div id="sw337SolverOut" style="margin-top:10px;font:10px/1.45 ui-monospace,monospace;color:#d6d1c4;">Ready ($0.00 Citizen Access).</div>
+  </aside>
+
+  <div id="studioWorkspace">
+    <aside id="toolDock24" aria-label="24-Tool Studio Dock"></aside>
+
+    <main id="viewportStage">
+      <section class="stage-pane active" id="rasterStage">
+        <div class="checker-frame">
+          <canvas id="glCompositeCanvas" width="960" height="600"></canvas>
+          <canvas id="toolOverlayCanvas" width="960" height="600"></canvas>
+        </div>
+      </section>
+
+      <section class="stage-pane" id="vectorStage">
+        <div class="vector-toolbar">
+          <button class="studio-btn" type="button" data-bool-op="unite">∪ UNITE</button>
+          <button class="studio-btn" type="button" data-bool-op="subtract">∖ SUBTRACT</button>
+          <button class="studio-btn" type="button" data-bool-op="intersect">∩ INTERSECT</button>
+          <button class="studio-btn" type="button" data-bool-op="exclude">⊕ EXCLUDE</button>
+          <button class="studio-btn" type="button" id="addArtboardBtn">+ ARTBOARD</button>
+          <button class="studio-btn" type="button" id="textToOutlineBtn">TEXT → BEZIER</button>
+          <button class="studio-btn" type="button" id="exportSvgBtn">↓ .SVG</button>
+          <button class="studio-btn" type="button" id="batchExport1x2x4xBtn">1x/2x/4x BATCH</button>
+          <button class="studio-btn sapphire" type="button" id="generateLocalPdfBtn">RENDER .PDF</button>
+          <button class="studio-btn sapphire" type="button" id="mergeSamplePdfsBtn">MERGE 2 .PDFs</button>
+          <button class="studio-btn sapphire" type="button" id="signLocalPdfBtn">SIGN .PDF</button>
+        </div>
+        <div id="vectorWorkspaceWrap">
+          <div id="svgArtboardHost"></div>
+          <div id="pdfPreviewHost">
+            <canvas id="pdfRenderCanvas" width="280" height="220"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage-pane" id="split3dStage">
+        <div class="split-card">
+          <div class="split-card-head">
+            <span>2D WEBGL2 LAYER COMPOSITE</span>
+            <button class="studio-btn" type="button" id="applyTo3dAssetBtn">Apply Layer Canvas to 3D World Asset →</button>
+          </div>
+          <div class="split-card-body">
+            <canvas id="split2dMirrorCanvas" width="960" height="600"></canvas>
+          </div>
+        </div>
+        <div class="split-card">
+          <div class="split-card-head">
+            <select id="world3dAssetSelect" aria-label="Select 3D World Asset" style="background:#0c0c12;color:var(--gold);border:1px solid var(--gold-line);padding:3px 6px;font:700 10px ui-monospace,monospace;">
+              <option value="gt-car">Aurelian GT Coupe Livery (.GLB)</option>
+              <option value="superyacht">Obsidian Superyacht Hull (.GLB)</option>
+              <option value="storefront-sign">Metropolis Storefront Sign</option>
+              <option value="avatar-suit">Citizen Avatar Jacket Suit</option>
+              <option value="interior-frame">24k Gold Gallery Wall Frame</option>
+            </select>
+            <button class="gold-cta-btn" type="button" id="publish3dWorldBtn" style="padding:4px 8px;font-size:10px;">Publish to 3D World (GATE-00) →</button>
+          </div>
+          <div class="split-card-body">
+            <canvas id="threeGlbCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside id="inspectorDock">
+      <div class="insp-section">
+        <div class="insp-title">
+          <span>LAYERS &amp; 27 BLEND MODES</span>
+          <span id="docDimReadout">960×600px</span>
+        </div>
+        <div class="layer-controls-grid">
+          <select id="layerBlendSelect" aria-label="Blend Mode"></select>
+          <input id="layerOpacityInput" type="number" min="0" max="100" value="100" aria-label="Opacity">
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px;">
+          <button class="studio-btn" type="button" id="addRasterLayerBtn">+ LAYER</button>
+          <button class="studio-btn" type="button" id="addGroupLayerBtn">+ GROUP</button>
+          <button class="studio-btn" type="button" id="toggleLayerMaskBtn">MASK</button>
+          <button class="studio-btn" type="button" id="toggleClipMaskBtn">CLIP</button>
+          <button class="studio-btn" type="button" id="toggleLockAlphaBtn">LOCK α</button>
+        </div>
+        <div id="layerList"></div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-title"><span>LAYER STYLES (GPU)</span></div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <button class="studio-btn" type="button" data-layer-style="dropShadow">SHADOW</button>
+          <button class="studio-btn" type="button" data-layer-style="outerGlow">O-GLOW</button>
+          <button class="studio-btn" type="button" data-layer-style="innerGlow">I-GLOW</button>
+          <button class="studio-btn" type="button" data-layer-style="stroke">STROKE</button>
+          <button class="studio-btn" type="button" data-layer-style="bevel">BEVEL</button>
+        </div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-title"><span>NON-DESTRUCTIVE ADJUSTMENTS</span></div>
+        <div class="adj-grid">
+          <button class="studio-btn" type="button" data-add-adj="levels">+ Levels</button>
+          <button class="studio-btn" type="button" data-add-adj="curves">+ RGB Curves</button>
+          <button class="studio-btn" type="button" data-add-adj="exposure">+ Exposure</button>
+          <button class="studio-btn" type="button" data-add-adj="vibrance">+ Vibrance</button>
+          <button class="studio-btn" type="button" data-add-adj="hue-saturation">+ Hue / Sat</button>
+          <button class="studio-btn" type="button" data-add-adj="color-balance">+ Color Bal</button>
+          <button class="studio-btn" type="button" data-add-adj="black-white">+ B &amp; W</button>
+          <button class="studio-btn" type="button" data-add-adj="unsharp-mask">+ Unsharp</button>
+        </div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-title"><span>TYPOGRAPHY (opentype.js OFL)</span></div>
+        <div style="display:grid;gap:5px;">
+          <input id="textLayerContentInput" type="text" value="PROVADIA #337 STUDIO" aria-label="Text Content" style="width:100%;padding:4px 6px;background:#111118;color:var(--ink);border:1px solid var(--gold-line);font:11px ui-monospace,monospace;">
+          <div style="display:grid;grid-template-columns:1fr 70px auto;gap:4px;">
+            <select id="textFontSelect" aria-label="Font">
+              <option value="Liberation Sans Bold">Liberation Sans Bold</option>
+              <option value="Liberation Sans">Liberation Sans</option>
+              <option value="Liberation Serif">Liberation Serif</option>
+              <option value="Liberation Mono">Liberation Mono</option>
+            </select>
+            <input id="textCurveInput" type="number" step="0.2" min="-3" max="3" value="0" aria-label="Arc">
+            <button class="studio-btn" type="button" id="applyTextEditBtn">SET</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-title"><span>60-STEP HISTORY &amp; MACROS</span></div>
+        <div style="display:flex;gap:4px;margin-bottom:6px;">
+          <select id="batchMacroSelect" aria-label="Macro" style="flex:1;background:#111118;color:var(--ink);border:1px solid var(--gold-line);font:10px ui-monospace,monospace;padding:3px;">
+            <option value="cinematic-gold-grade">Macro: 24k Gold Cinema Grade</option>
+            <option value="crisp-monochrome-plate">Macro: Crisp Monochrome Plate</option>
+            <option value="auto-web-optimize">Macro: Auto Web Sharp &amp; Vibrance</option>
+          </select>
+          <button class="studio-btn" type="button" id="runBatchMacroBtn">▶ RUN</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </aside>
+
+    <aside id="sponsorRail" aria-label="PROVADIA Creator Spotlight Rail">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="sponsor-kicker">PROVADIA SPOTLIGHT • 0 TRACKERS</div>
+        <div class="spotlight-card">
+          <strong>Full Standalone Studio Route</strong>
+          <p>Bookmark /studio/ for instant offline PWA launch &amp; deep-linked workflows.</p>
+          <a class="spotlight-link" href="/studio/">OPEN /STUDIO/ →</a>
+        </div>
+        <div class="spotlight-card">
+          <strong>B2B White-Label Embed API</strong>
+          <p>Cross-origin postMessage iframe integration ($0 for .edu embeds).</p>
+          <a class="spotlight-link" href="/studio/embed.html" target="_blank" rel="noopener">EMBED API →</a>
+        </div>
+      </div>
+      <div class="adfree-box">
+        <strong style="color:var(--emerald);display:block;margin-bottom:3px;">100% Free Citizen Access ($0.00)</strong>
+        Optional Ad-Free Studio Pro Deed ($5/mo or $39 perpetual).
+        <button class="spotlight-link" id="adFreeDeedBtn" type="button" style="width:100%;margin-top:5px;">PRO DEED ($5 / $39)</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="studio-statusbar">
+    <span class="status-pill" id="studioStatusText">SW-337 READY • 100% CLIENT-SIDE ($0.00 CITIZEN ACCESS)</span>
+    <span>
+      <a href="/legal/open-source-notices.txt" style="color:var(--muted);text-decoration:none;">OSS Notices</a> ·
+      <a href="https://t.me/ProvadiaSupportBot" target="_blank" rel="noopener" style="color:var(--sapphire);text-decoration:none;">https://t.me/ProvadiaSupportBot</a> ·
+      <span class="prod-credit-badge">A PROVADIA Production.</span>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="/studio/js/studio_app.mjs"></script>
+<script type="module">
+  const API_BASE = (location.hostname === 'provadiacoin.com' || location.hostname === 'www.provadiacoin.com' || location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+
+  // Support Bot live status check (triggered only on user drawer open or idle non-upload)
+  const drawerToggle = document.getElementById('toggleSw337SolverBtn');
+  const vc = document.getElementById('sw337VaultCanvas');
+  const vctx = vc.getContext('2d');
+  const scrub = document.getElementById('sw337SkinScrub');
+  let skinFrames = null;
+
+  function ensureVaultFrames() {
+    if (skinFrames) return;
+    skinFrames = Array.from({ length: 48 }, (_, i) => {
+      const im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.src = API_BASE + '/vault-skins-495/SW-337/frames/f_' + String(i + 1).padStart(2, '0') + '.webp';
+      return im;
+    });
+    skinFrames[27].onload = () => drawVaultFrame(28);
+  }
+
+  function drawVaultFrame(idx) {
+    vctx.fillStyle = '#050505';
+    vctx.fillRect(0, 0, vc.width, vc.height);
+    const im = skinFrames && skinFrames[idx - 1];
+    if (im && im.complete && im.naturalWidth > 0) {
+      vctx.drawImage(im, 0, 0, vc.width, vc.height);
+    }
+    const lbl = document.getElementById('sw337FrameLabel');
+    if (lbl) lbl.textContent = 'Plate ' + String(idx).padStart(2, '0') + ' / 48 • VID-0048 (#050505 Feathered)';
+  }
+
+  drawerToggle?.addEventListener('click', () => {
+    document.body.classList.toggle('sw337DrawerOpen');
+    if (document.body.classList.contains('sw337DrawerOpen')) {
+      ensureVaultFrames();
+      drawVaultFrame(Number(scrub.value || 28));
+    }
+  });
+
+  scrub?.addEventListener('input', () => {
+    ensureVaultFrames();
+    drawVaultFrame(Number(scrub.value));
+  });
+
+  document.getElementById('runSw337SolverBtn')?.addEventListener('click', async () => {
+    const w = Number(document.getElementById('v1').value || 1920);
+    const h = Number(document.getElementById('v2').value || 1080);
+    const outBox = document.getElementById('sw337SolverOut');
+    outBox.textContent = 'Executing SW-337 8-pillar deterministic solver...';
+    try {
+      const r = await fetch(API_BASE + '/api/all-softwares/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sku: 'SW-337', input: { canvasWidthPx: w, canvasHeightPx: h } })
+      });
+      const j = await r.json();
+      const s = j?.deterministicOutput?.summary || j;
+      outBox.innerHTML = Object.entries(s).map(([k, v]) =>
+        `<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(212,175,55,0.14);padding:2px 0;"><span>${k}</span><strong style="color:#f5c85b">${v}</strong></div>`
+      ).join('');
+    } catch (e) {
+      outBox.textContent = 'Solver endpoint: ' + e.message;
+    }
+  });
+</script>
+</body>
+</html>

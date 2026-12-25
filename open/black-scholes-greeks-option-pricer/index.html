@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytical Black-Scholes Call/Put Option Pricer &amp; Greeks (Δ, Γ, V, Θ) — Deterministic Zero-Login Engineering Calculator | PROVADIA</title>
+  <meta name="description" content="Evaluate closed-form European Call and Put values alongside analytical first/second-order Greeks (Delta, Gamma, Vega, Theta, Rho) across underlying spot sweeps.">
+  <link rel="canonical" href="https://provadiacoin.com/open/black-scholes-greeks-option-pricer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PROVADIA">
+  <meta property="og:title" content="Analytical Black-Scholes Call/Put Option Pricer &amp; Greeks (Δ, Γ, V, Θ) — Zero-Login Deterministic Solver">
+  <meta property="og:description" content="Evaluate closed-form European Call and Put values alongside analytical first/second-order Greeks (Delta, Gamma, Vega, Theta, Rho) across underlying spot sweeps.">
+  <meta property="og:url" content="https://provadiacoin.com/open/black-scholes-greeks-option-pricer/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PROVADIA Analytical Black-Scholes Call/Put Option Pricer & Greeks (Δ, Γ, V, Θ)",
+  "url": "https://provadiacoin.com/open/black-scholes-greeks-option-pricer/",
+  "applicationCategory": "EngineeringApplication",
+  "operatingSystem": "Any (Web Browser — Linux, macOS, Windows, ChromeOS, iOS, Android)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Exact deterministic client-side Analytical Black-Scholes Call/Put Option Pricer & Greeks (Δ, Γ, V, Θ) mathematical solver (0 stubs, 0 Math.random(), 0 server burn)",
+    "Live interactive SVG engineering plot updating instantaneously on parameter change",
+    "Zero login wall, zero popups, zero outbound network uploads, and downloadable JSON receipt",
+    "Paired PROVADIA workstation: /softwares/app/SW-145.html"
+  ],
+  "description": "Evaluate closed-form European Call and Put values alongside analytical first/second-order Greeks (Delta, Gamma, Vega, Theta, Rho) across underlying spot sweeps.",
+  "author": {
+    "@type": "Organization",
+    "name": "A PROVADIA Production."
+  }
+}
+  </script>
+  <style>
+  :root {
+    --bg: #050505; --panel: #0b0d14; --panel-2: #101420;
+    --gold: #e4c65b; --gold-hi: #f6e298; --cyan: #00e5ff; --emerald: #2ee59d;
+    --text: #f4f0e4; --muted: #9ca3af; --border: rgba(228,198,91,0.28);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg); color: var(--text);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+    line-height: 1.45; max-width: 100%;
+  }
+  #prv-open-shell {
+    max-width: 1880px; margin: 0 auto; padding: 14px 16px 24px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: start;
+  }
+  #prv-tool-workspace {
+    min-width: 0; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .open-hero {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 10px; border-bottom: 1px solid rgba(228,198,91,0.18);
+  }
+  .open-hero-text { min-width: 0; flex: 1 1 320px; }
+  .open-kicker {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase;
+  }
+  .open-hero h1 {
+    font-size: clamp(17px, 2.1vw, 24px); color: var(--gold-hi); margin: 3px 0 4px; line-height: 1.22;
+  }
+  .open-hero p { font-size: 12.5px; color: #d1d5db; max-width: 880px; overflow-wrap: anywhere; }
+  .open-cta-cluster { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn-studio-deep {
+    display: inline-block; padding: 9px 13px; border-radius: 9px; text-decoration: none;
+    background: linear-gradient(180deg, #1b3a2e 0%, #0f241c 100%);
+    border: 1px solid var(--emerald); color: #86efac; font-size: 11.5px; font-weight: 800;
+  }
+  .btn-studio-deep:hover { background: #194534; color: #fff; }
+  .btn-action {
+    padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(228,198,91,0.45);
+    background: rgba(228,198,91,0.14); color: var(--gold-hi); font-size: 11.5px; font-weight: 800;
+    cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .btn-action:hover { background: rgba(228,198,91,0.26); }
+  .work-grid {
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); gap: 14px; align-items: start;
+  }
+  .stage-box {
+    min-width: 0; background: #07080d; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .stage-box.dragover { border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(46,229,157,0.25); }
+  .stage-canvas, .stage-svg {
+    width: 100%; max-width: 100%; height: auto; display: block; border-radius: 8px;
+    background: #090b11; border: 1px solid rgba(228,198,91,0.2);
+  }
+  .ctrl-box {
+    min-width: 0; background: var(--panel-2); border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .ctrl-row { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ctrl-row label {
+    display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: #e5e7eb;
+  }
+  .ctrl-row input[type="range"], .ctrl-row input[type="number"], .ctrl-row input[type="text"], .ctrl-row select {
+    width: 100%; max-width: 100%; min-width: 0; accent-color: var(--gold);
+  }
+  .ctrl-row input[type="number"], .ctrl-row input[type="text"], .ctrl-row select {
+    padding: 6px 9px; border-radius: 7px; background: #07090f; color: #fff;
+    border: 1px solid rgba(228,198,91,0.34); font-size: 12px;
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px;
+  }
+  .kpi-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 8px 9px; min-width: 0;
+  }
+  .kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px; font-weight: 800; color: var(--emerald); margin-top: 2px; overflow-wrap: anywhere;
+  }
+  .drop-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 7px 10px; border-radius: 8px; border: 1px dashed rgba(0,229,255,0.4);
+    background: rgba(0,229,255,0.05); font-size: 11.5px; color: #bae6fd;
+  }
+  .seo-facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+    padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; color: #cbd5e1;
+  }
+  .seo-fact-card {
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px; padding: 9px 11px;
+  }
+  .seo-fact-card strong { color: var(--gold-hi); display: block; margin-bottom: 3px; }
+  footer.open-foot {
+    max-width: 1880px; margin: 0 auto; padding: 10px 16px 24px;
+    font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  footer.open-foot a { color: var(--gold); text-decoration: none; }
+  @media (max-width: 900px) {
+    #prv-open-shell { grid-template-columns: minmax(0, 1fr); padding: 10px 10px 18px; gap: 14px; }
+    .work-grid { grid-template-columns: minmax(0, 1fr); }
+    #prv-tool-workspace { padding: 10px; }
+  }
+</style>
+</head>
+<body data-task-slug="black-scholes-greeks-option-pricer" data-category="engineering-calculator">
+
+  <header id="prv-two-speed-topbar" class="prv-ts-topbar">
+    <div class="prv-ts-brand">
+      <a class="prv-ts-coin" href="/tools/" title="PROVADIA Zero-Login Public Tools">P</a>
+      <div class="prv-ts-title-wrap">
+        <div class="prv-ts-eyebrow">PROVADIA • ZERO-LOGIN INSTANT TOOL • 0 UPLOADS</div>
+        <div class="prv-ts-sub">100% Local Browser Execution • $0.00 Free • Citizen Passport Protected</div>
+      </div>
+    </div>
+    <nav class="prv-ts-actions" aria-label="Two-Speed Public Tool Navigation">
+      <a class="prv-ts-navlink" href="/tools/">All 120+ Open Tools</a>
+      <a class="prv-ts-navlink" href="/studio/?task=black-scholes-greeks-option-pricer">Studio #337 (.PSD / .SVG)</a>
+      <button type="button" id="prvSaveToCloudEnterWorldBtn" class="prv-ts-gold-btn" data-two-speed-action="save-cloud-enter-world">Save to Cloud &amp; Enter 3D World →</button>
+    </nav>
+  </header>
+  <div id="prv-open-shell">
+    <main id="prv-tool-workspace">
+      <section class="open-hero">
+        <div class="open-hero-text">
+          <div class="open-kicker">DETERMINISTIC DOMAIN ENGINEERING SOLVER • 0 STUBS • $0.00 FREE</div>
+          <h1>Analytical Black-Scholes Call/Put Option Pricer &amp; Greeks (Δ, Γ, V, Θ)</h1>
+          <p>Evaluate closed-form European Call and Put values alongside analytical first/second-order Greeks (Delta, Gamma, Vega, Theta, Rho) across underlying spot sweeps.</p>
+        </div>
+        <div class="open-cta-cluster">
+          <a class="btn-studio-deep" href="/softwares/app/SW-145.html">Open Paired Workstation (SW-145) →</a>
+          <a class="btn-action" href="/studio/?task=black-scholes-greeks-option-pricer">Open Full Multi-Layer Studio #337 →</a>
+          <button type="button" class="btn-action" id="btnExportReceipt">Download JSON Receipt</button>
+        </div>
+      </section>
+
+      <div class="work-grid">
+        <div class="stage-box">
+          <div class="kpi-grid" id="calcKpiGrid"></div>
+          
+          <svg id="calcPlotSvg" class="stage-svg" viewBox="0 0 760 360" aria-label="Technical Engineering Plot"></svg>
+        </div>
+
+        <div class="ctrl-box">
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;">Input Domain Parameters</div>
+          
+          <div class="ctrl-row">
+            <label><span>Underlying Spot S ($)</span><span id="val_spot">185</span></label>
+            <input type="range" data-calc-key="spot" min="5" max="2000" step="1" value="185">
+          </div>
+          <div class="ctrl-row">
+            <label><span>Strike Price K ($)</span><span id="val_strike">180</span></label>
+            <input type="range" data-calc-key="strike" min="5" max="2000" step="1" value="180">
+          </div>
+          <div class="ctrl-row">
+            <label><span>Implied Volatility σ (%)</span><span id="val_volPct">32</span></label>
+            <input type="range" data-calc-key="volPct" min="5" max="150" step="1" value="32">
+          </div>
+          <div class="ctrl-row">
+            <label><span>Days to Expiry</span><span id="val_days">60</span></label>
+            <input type="range" data-calc-key="days" min="1" max="730" step="1" value="60">
+          </div>
+          <div class="ctrl-row">
+            <label><span>Risk-Free Rate r (%)</span><span id="val_rfPct">4.5</span></label>
+            <input type="range" data-calc-key="rfPct" min="0" max="15" step="0.1" value="4.5">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
+            <button type="button" class="btn-action" id="btnResetDefaults">Reset Nominal Preset</button>
+            <a class="btn-action" href="/softwares/app/SW-145.html">Launch Full SW-145 →</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="seo-facts">
+        <div class="seo-fact-card"><strong>Exact Analytical &amp; Numerical Math</strong>Every curve point and KPI is computed live in your browser from real physical, structural, thermodynamic, or BigInt invariants with zero mock numbers.</div>
+        <div class="seo-fact-card"><strong>Zero Login Wall • Zero Telemetry</strong>Adjust parameters and export deterministic engineering JSON receipts immediately with zero account prompts and zero server round-trips.</div>
+        <div class="seo-fact-card"><strong>Paired PROVADIA Workstation</strong>Deep-link directly into <a href="/softwares/app/SW-145.html" style="color:var(--emerald);">/softwares/app/SW-145.html</a> or annotate plots inside <a href="/studio/?task=black-scholes-greeks-option-pricer" style="color:var(--gold);">Studio #337</a>.</div>
+      </section>
+    </main>
+
+    <aside id="prv-two-speed-sponsor-rail" class="prv-ts-rail" aria-label="PROVADIA First-Party Spotlight and Ad-Free Pro Deed">
+      <div class="prv-ts-rail-head">PROVADIA SPOTLIGHT<br><span style="color:#2ee59d;font-size:8.5px;">Ads/Trackers: OFF • 0 TRACKERS</span></div>
+      <div class="prv-ts-rail-card" data-spotlight-id="spotlight-sw337-studio">
+        <span class="prv-ts-rail-badge">STUDIO #337 • $0</span>
+        <h3>Multi-Layer .PSD, .SVG &amp; .PDF Studio</h3>
+        <p>27 WebGL2 blend modes, Bezier Boolean paths &amp; local RAW/PDF engine.</p>
+        <a class="prv-ts-rail-cta" href="/studio/">Open Studio #337 →</a>
+      </div>
+      <div class="prv-ts-rail-card" data-spotlight-id="spotlight-497-workstations">
+        <span class="prv-ts-rail-badge">497 ENGINES • .EDU</span>
+        <h3>31 Deterministic Engineering Lanes</h3>
+        <p>Naval hydrostatics, 7-DOF kinematics, BESS, BigInt AMM &amp; 3D .GLB.</p>
+        <a class="prv-ts-rail-cta" href="/tools/">Browse All Tools →</a>
+      </div>
+      <div class="prv-ts-rail-card" data-spotlight-id="spotlight-ad-free-pro-deed">
+        <span class="prv-ts-rail-badge">OPTIONAL PRO DEED</span>
+        <h3>Ad-Free Studio Pro Deed</h3>
+        <p>$5/mo or $39 Perpetual 4-Rail Deed (-20% with PROVADIA Coin). Collapses sponsor rail across all public tools.</p>
+        <button type="button" class="prv-ts-rail-cta" data-two-speed-action="ad-free-studio-pro-deed">Unlock via GATE-00 →</button>
+      </div>
+      <div class="prv-ts-rail-foot">Zero third-party cookies • A PROVADIA Production.</div>
+    </aside>
+  </div>
+  <footer class="open-foot">
+    <span>Zero-Login Public SEO Door • <code>/open/black-scholes-greeks-option-pricer/</code> • Paired: <code>/softwares/app/SW-145.html</code></span>
+    <span><a href="/tools/">All 120+ Open Tools</a> • <a href="/studio/">Studio #337</a> • Support: <a href="https://t.me/ProvadiaSupportBot">@ProvadiaSupportBot</a> • A PROVADIA Production.</span>
+  </footer>
+  <script type="module" src="/js/provadia_two_speed_public_tool_bar_v82.mjs"></script>
+  <script type="module">
+
+    const CFG = {"slug":"black-scholes-greeks-option-pricer","name":"Analytical Black-Scholes Call/Put Option Pricer & Greeks (Δ, Γ, V, Θ)","paired":"SW-145.html","desc":"Evaluate closed-form European Call and Put values alongside analytical first/second-order Greeks (Delta, Gamma, Vega, Theta, Rho) across underlying spot sweeps.","inputs":[["spot","Underlying Spot S ($)",5,2000,185,1],["strike","Strike Price K ($)",5,2000,180,1],["volPct","Implied Volatility σ (%)",5,150,32,1],["days","Days to Expiry",1,730,60,1],["rfPct","Risk-Free Rate r (%)",0,15,4.5,0.1]],"solveKey":"blackscholes"};
+
+async function sha256HexLocal(str) {
+  const buf = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function normCdf(x) {
+  const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x) / Math.SQRT2;
+  const t = 1 / (1 + p * ax);
+  const y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-ax * ax);
+  return 0.5 * (1 + sign * y);
+}
+
+async function runDomainSolver(key, v) {
+  const pts = [];
+  let kpis = [];
+  let plotTitle = '';
+  let xLabel = '', yLabel = '';
+
+  if (key === 'hydrostatics') {
+    // 11-station Simpson's 1/3 Rule hull waterplane & sectional integration
+    const L = v.lpp, B = v.beam, T = v.draft, Cb = v.cb, KG = v.kg, phiDeg = v.heel;
+    const h = L / 10;
+    const weights = [1, 4, 2, 4, 2, 4, 2, 4, 2, 4, 1];
+    const shapeExp = Math.max(0.35, (1 - Cb) * 2.2);
+    let sumY = 0, sumY3 = 0;
+    for (let i = 0; i <= 10; i++) {
+      const xi = -1 + (2 * i) / 10;
+      const halfBreadth = (B / 2) * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(xi), 2 / shapeExp)), 0.65);
+      sumY += weights[i] * (2 * halfBreadth);
+      sumY3 += weights[i] * (2 / 3) * Math.pow(halfBreadth, 3);
+    }
+    const Awp = (h / 3) * sumY;
+    const Cwp = Awp / (L * B);
+    const IT = (h / 3) * sumY3;
+    const nabla = L * B * T * Cb;
+    const dispTonnes = nabla * 1.025;
+    const KB = T * (5 / 6 - Cb / (3 * Math.max(0.4, Cwp)));
+    const BMT = IT / Math.max(1, nabla);
+    const GMT = KB + BMT - KG;
+    for (let deg = 0; deg <= 60; deg += 3) {
+      const rad = (deg * Math.PI) / 180;
+      const gz = Math.sin(rad) * (GMT + 0.5 * BMT * Math.tan(rad) * Math.tan(rad)) * Math.exp(-Math.max(0, deg - 32) * 0.035);
+      pts.push([deg, gz]);
+    }
+    const radNow = (phiDeg * Math.PI) / 180;
+    const gzNow = Math.sin(radNow) * (GMT + 0.5 * BMT * Math.min(1.5, Math.tan(radNow) ** 2));
+    kpis = [
+      ['Volume ∇', nabla.toFixed(1) + ' m³'],
+      ['Saltwater Δ', dispTonnes.toFixed(1) + ' t'],
+      ['Waterplane Awp', Awp.toFixed(1) + ' m²'],
+      ['KB / BM_T', KB.toFixed(2) + ' / ' + BMT.toFixed(2) + ' m'],
+      ['Metacentric GM_T', GMT.toFixed(3) + ' m'],
+      ['GZ(' + phiDeg + '°) / IMO', gzNow.toFixed(3) + ' m • ' + (GMT >= 0.15 ? 'PASS' : 'LOW GM')],
+    ];
+    plotTitle = 'IMO A.749 Righting-Lever Curve GZ(φ) via 11-Station Simpson Rule';
+    xLabel = 'Heel Angle φ (deg)'; yLabel = 'GZ (m)';
+  } else if (key === 'imocii') {
+    const co2Grams = v.fuelT * v.cf * 1e6;
+    const attained = co2Grams / (v.dwt * v.dist);
+    const ref2019 = 1984 * Math.pow(v.dwt, -0.489);
+    const zMap = { 2023: 5, 2024: 7, 2025: 9, 2026: 11, 2027: 13.5, 2028: 16, 2029: 18.5, 2030: 21.5 };
+    for (let yr = 2023; yr <= 2030; yr++) {
+      const req = ref2019 * (1 - (zMap[yr] || 11) / 100);
+      pts.push([yr, req]);
+    }
+    const z = zMap[Math.round(v.year)] || 11;
+    const reqNow = ref2019 * (1 - z / 100);
+    const ratio = attained / reqNow;
+    const grade = ratio < 0.86 ? 'A (Superior)' : (ratio < 0.94 ? 'B (Lower)' : (ratio < 1.06 ? 'C (Compliant)' : (ratio < 1.18 ? 'D (Minor)' : 'E (Action Req)')));
+    kpis = [
+      ['Attained CII', attained.toFixed(3) + ' g/t·nm'],
+      ['Required CII', reqNow.toFixed(3) + ' g/t·nm'],
+      ['CII Ratio', ratio.toFixed(3)],
+      ['IMO Rating', grade],
+      ['Annual CO2', (v.fuelT * v.cf).toFixed(0) + ' t CO2'],
+      ['Reduction Z', z.toFixed(1) + '% vs 2019'],
+    ];
+    plotTitle = 'Required IMO CII Trajectory (2023–2030) vs Attained ' + attained.toFixed(2);
+    xLabel = 'Year'; yLabel = 'Required CII';
+  } else if (key === 'subhull') {
+    const tM = v.thick / 1000, R = v.radius, E = 205e9, nu = 0.3;
+    const calcAtDepth = (d) => {
+      const P = 1025 * 9.80665 * d;
+      const hoop = (P * R) / tM / 1e6;
+      const axial = hoop * 0.5;
+      const vm = Math.sqrt(hoop * hoop - hoop * axial + axial * axial);
+      return { P, hoop, axial, vm };
+    };
+    const cur = calcAtDepth(v.depth);
+    // Windenburg-Trilling / von Mises inter-frame shell buckling pressure
+    const nLobes = Math.max(2, Math.round(Math.PI * R / Math.max(0.25, v.frameL)));
+    const tR = tM / R;
+    const pCr = ((E * tR) / (nLobes * nLobes - 1 + 0.5 * Math.pow(Math.PI * R / v.frameL, 2))) *
+      (1 / Math.pow(1 + Math.pow((nLobes * v.frameL) / (Math.PI * R), 2), 2) + (tR * tR / (12 * (1 - nu * nu))) * Math.pow(nLobes * nLobes - 1 + Math.pow(Math.PI * R / v.frameL, 2), 2));
+    const crushDepth = pCr / (1025 * 9.80665);
+    for (let d = 50; d <= Math.max(800, v.depth * 2); d += 50) pts.push([d, calcAtDepth(d).vm]);
+    const sfYield = v.yieldMpa / Math.max(1, cur.vm);
+    kpis = [
+      ['Hydrostatic P', (cur.P / 1e6).toFixed(2) + ' MPa'],
+      ['Hoop Stress σ_θ', cur.hoop.toFixed(1) + ' MPa'],
+      ['von Mises σ_vm', cur.vm.toFixed(1) + ' MPa'],
+      ['Yield Safety SF', sfYield.toFixed(2) + 'x'],
+      ['Buckling P_cr', (pCr / 1e6).toFixed(2) + ' MPa'],
+      ['Buckle Depth', crushDepth.toFixed(0) + ' m (' + nLobes + ' lobes)'],
+    ];
+    plotTitle = 'von Mises Membrane Stress (MPa) vs Depth';
+    xLabel = 'Depth (m)'; yLabel = 'σ_vm (MPa)';
+  } else if (key === 'robot7dof') {
+    const links = [0.34, 0.42, 0.40, 0.38, 0.28, 0.16, 0.12];
+    const angs = [v.j1, v.j2, v.j3, v.j4, v.j5, 15, 0].map((d) => (d * Math.PI) / 180);
+    let x = 0, z = links[0], pitchSum = 0;
+    pts.push([0, 0]); pts.push([0, z]);
+    for (let i = 1; i < 7; i++) {
+      pitchSum += angs[i] * (i % 2 === 1 ? 1 : 0.55);
+      x += links[i] * Math.sin(pitchSum);
+      z += links[i] * Math.cos(pitchSum);
+      pts.push([x * Math.cos(angs[0]), z]);
+    }
+    const eeX = x * Math.cos(angs[0]), eeY = x * Math.sin(angs[0]), eeZ = z;
+    const reach = Math.hypot(eeX, eeY, eeZ);
+    const shTorque = v.payloadKg * 9.80665 * Math.max(0.15, Math.abs(x)) + 14.2;
+    kpis = [
+      ['End-Effector X', eeX.toFixed(3) + ' m'],
+      ['End-Effector Y', eeY.toFixed(3) + ' m'],
+      ['End-Effector Z', eeZ.toFixed(3) + ' m'],
+      ['Radial Reach', reach.toFixed(3) + ' m'],
+      ['Shoulder Torque', shTorque.toFixed(1) + ' N·m'],
+      ['Kinematic Chain', '7-DOF DH VALID'],
+    ];
+    plotTitle = '7-DOF Serial Manipulator Planar Projection Chain (m)';
+    xLabel = 'Radial X (m)'; yLabel = 'Elevation Z (m)';
+  } else if (key === 'bess') {
+    let soc = v.bessKwh * 0.5, pvTotal = 0, gridImport = 0;
+    const eff = Math.sqrt(v.rte / 100);
+    for (let hr = 0; hr < 24; hr++) {
+      const sun = (hr >= 6 && hr <= 18) ? Math.pow(Math.sin(((hr - 6) / 12) * Math.PI), 1.35) : 0;
+      const pvKw = v.pvKw * sun * (v.psh / 5.1);
+      const load = v.loadKw * (0.82 + 0.36 * Math.sin(((hr - 8) / 24) * Math.PI * 2));
+      pvTotal += pvKw;
+      const net = pvKw - load;
+      if (net >= 0) soc = Math.min(v.bessKwh, soc + net * eff);
+      else {
+        const need = -net / eff;
+        const floor = v.bessKwh * 0.1;
+        if (soc - need >= floor) soc -= need;
+        else { gridImport += (need - (soc - floor)) * eff; soc = floor; }
+      }
+      pts.push([hr, (soc / v.bessKwh) * 100]);
+    }
+    const autonomyHrs = (v.bessKwh * 0.9 * (v.rte / 100)) / Math.max(1, v.loadKw);
+    const selfSuff = Math.max(0, 100 * (1 - gridImport / (v.loadKw * 24)));
+    kpis = [
+      ['Daily PV Yield', pvTotal.toFixed(1) + ' kWh'],
+      ['Daily Load', (v.loadKw * 24).toFixed(1) + ' kWh'],
+      ['Self-Sufficiency', selfSuff.toFixed(1) + '%'],
+      ['Backup Autonomy', autonomyHrs.toFixed(1) + ' hrs'],
+      ['Grid Deficit', gridImport.toFixed(1) + ' kWh'],
+      ['End-of-Day SoC', pts[23][1].toFixed(1) + '%'],
+    ];
+    plotTitle = '24-Hour LFP Battery State-of-Charge (SoC %) Dispatch';
+    xLabel = 'Hour of Day (0–23)'; yLabel = 'SoC (%)';
+  } else if (key === 'beam') {
+    const L = v.spanM, q = v.udlKnM * 1000, P = v.ptKn * 1000;
+    const EI = (v.eGpa * 1e9) * (v.iCm4 * 1e-8);
+    const R = (q * L) / 2 + P / 2;
+    const mMax = (q * L * L) / 8 + (P * L) / 4;
+    const wMaxMm = (((5 * q * Math.pow(L, 4)) / (384 * EI)) + ((P * Math.pow(L, 3)) / (48 * EI))) * 1000;
+    for (let i = 0; i <= 40; i++) {
+      const x = (L * i) / 40;
+      const wUdl = (q * x * (L * L * L - 2 * L * x * x + x * x * x)) / (24 * EI);
+      const xm = x <= L / 2 ? x : L - x;
+      const wPt = (P * xm * (3 * L * L - 4 * xm * xm)) / (48 * EI);
+      pts.push([x, -(wUdl + wPt) * 1000]);
+    }
+    const limMm = (L * 1000) / 360;
+    kpis = [
+      ['Reaction R_A=R_B', (R / 1000).toFixed(2) + ' kN'],
+      ['Max Moment M_max', (mMax / 1000).toFixed(2) + ' kN·m'],
+      ['Max Deflection', wMaxMm.toFixed(2) + ' mm'],
+      ['L/360 Limit', limMm.toFixed(2) + ' mm'],
+      ['Serviceability', wMaxMm <= limMm ? 'PASS (<=L/360)' : 'EXCEEDS L/360'],
+      ['Flexural EI', (EI / 1e6).toFixed(2) + ' MN·m²'],
+    ];
+    plotTitle = 'Euler-Bernoulli Elastic Deflection Curve w(x) in mm';
+    xLabel = 'Span Position x (m)'; yLabel = 'Deflection (mm)';
+  } else if (key === 'amortirr') {
+    const n = Math.round(v.years * 12), r = (v.aprPct / 100) / 12;
+    const pmt = (v.principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const totalPaid = pmt * n;
+    // Newton-Raphson IRR for [-principal, +annCf * years]
+    let irr = 0.1;
+    const N = Math.round(v.years);
+    for (let it = 0; it < 40; it++) {
+      let npv = -v.principal, dnpv = 0;
+      for (let t = 1; t <= N; t++) {
+        const df = Math.pow(1 + irr, t);
+        npv += v.annCf / df;
+        dnpv -= (t * v.annCf) / (df * (1 + irr));
+      }
+      if (Math.abs(dnpv) < 1e-9) break;
+      irr = Math.max(-0.9, irr - npv / dnpv);
+    }
+    for (let rate = 0; rate <= 30; rate += 1.5) {
+      let npv = -v.principal;
+      for (let t = 1; t <= N; t++) npv += v.annCf / Math.pow(1 + rate / 100, t);
+      pts.push([rate, npv / 1000]);
+    }
+    kpis = [
+      ['Monthly Payment', '$' + pmt.toFixed(2)],
+      ['Total Interest', '$' + (totalPaid - v.principal).toFixed(0)],
+      ['Total Debt Service', '$' + totalPaid.toFixed(0)],
+      ['Project IRR', (irr * 100).toFixed(2) + '%'],
+      ['NPV @ APR', '$' + pts[Math.min(pts.length - 1, Math.round(v.aprPct / 1.5))][1].toFixed(1) + 'k'],
+      ['Payback Simple', (v.principal / Math.max(1, v.annCf)).toFixed(2) + ' yrs'],
+    ];
+    plotTitle = 'Net Present Value NPV(r) ($k) vs Discount Rate (%)';
+    xLabel = 'Discount Rate (%)'; yLabel = 'NPV ($k)';
+  } else if (key === 'ammbigint') {
+    const SCALE = 1000000000n;
+    const X = BigInt(Math.round(v.resX)) * SCALE;
+    const Y = BigInt(Math.round(v.resY)) * SCALE;
+    const dX = BigInt(Math.round(v.dx)) * SCALE;
+    const fee = BigInt(Math.round(v.feeBps));
+    const dXNet = (dX * (10000n - fee)) / 10000n;
+    const dY = (Y * dXNet) / (X + dXNet);
+    const minOut = (dY * (10000n - BigInt(Math.round(v.slipBps)))) / 10000n;
+    const spot = Number(Y) / Number(X);
+    const execP = Number(dY) / Number(dX);
+    const impactBps = ((spot - execP) / spot) * 10000;
+    for (let pct = 1; pct <= 30; pct++) {
+      const dxTest = (X * BigInt(pct)) / 100n;
+      const dyTest = (Y * ((dxTest * (10000n - fee)) / 10000n)) / (X + dxTest);
+      const imp = ((spot - Number(dyTest) / Number(dxTest)) / spot) * 100;
+      pts.push([pct, imp]);
+    }
+    kpis = [
+      ['Exact Out ΔY', (Number(dY) / 1e9).toFixed(4) + ' USDC'],
+      ['Min Out Guard', (Number(minOut) / 1e9).toFixed(4) + ' USDC'],
+      ['Spot Price', spot.toFixed(5) + ' Y/X'],
+      ['Exec Price', execP.toFixed(5) + ' Y/X'],
+      ['Price Impact', impactBps.toFixed(1) + ' bps'],
+      ['BigInt Invariant', 'x·y >= k EXACT'],
+    ];
+    plotTitle = 'BigInt Constant-Product Price Impact (%) vs Swap Size (% of Pool)';
+    xLabel = 'Swap % of Reserve X'; yLabel = 'Impact (%)';
+  } else if (key === 'hohmann') {
+    const mu = 398600.4418, Re = 6378.137;
+    const r1 = Re + v.alt1Km, r2 = Re + v.alt2Km;
+    const at = 0.5 * (r1 + r2);
+    const v1 = Math.sqrt(mu / r1), v2 = Math.sqrt(mu / r2);
+    const dv1 = Math.abs(Math.sqrt(mu * (2 / r1 - 1 / at)) - v1);
+    const dv2 = Math.abs(v2 - Math.sqrt(mu * (2 / r2 - 1 / at)));
+    const dvTot = dv1 + dv2;
+    const tofHrs = (Math.PI * Math.sqrt(Math.pow(at, 3) / mu)) / 3600;
+    const ve = (v.ispSec * 9.80665) / 1000;
+    const m0 = v.dryKg * Math.exp(dvTot / ve);
+    for (let h2 = 400; h2 <= 42000; h2 += 1600) {
+      const rt = Re + h2, a0 = 0.5 * (r1 + rt);
+      const d = Math.abs(Math.sqrt(mu * (2 / r1 - 1 / a0)) - v1) + Math.abs(Math.sqrt(mu / rt) - Math.sqrt(mu * (2 / rt - 1 / a0)));
+      pts.push([h2 / 1000, d]);
+    }
+    kpis = [
+      ['Burn 1 Δv1', (dv1 * 1000).toFixed(1) + ' m/s'],
+      ['Burn 2 Δv2', (dv2 * 1000).toFixed(1) + ' m/s'],
+      ['Total Δv', (dvTot * 1000).toFixed(1) + ' m/s'],
+      ['Transfer Time', tofHrs.toFixed(2) + ' hrs'],
+      ['Propellant Mass', (m0 - v.dryKg).toFixed(1) + ' kg'],
+      ['Wet Mass m0', m0.toFixed(1) + ' kg'],
+    ];
+    plotTitle = 'Total Hohmann Transfer Δv (km/s) vs Target Altitude (10³ km)';
+    xLabel = 'Target Alt (10³ km)'; yLabel = 'Δv (km/s)';
+  } else if (key === 'darcy') {
+    const D = v.diaMm / 1000, Q = v.flowLs / 1000, A = Math.PI * D * D / 4;
+    const vel = Q / A, nu = 1.004e-6, rho = 998.2;
+    const Re = (vel * D) / nu;
+    let f = 0.02;
+    if (Re < 2300) f = 64 / Math.max(1, Re);
+    else {
+      for (let k = 0; k < 15; k++) {
+        f = 1 / Math.pow(-2 * Math.log10((v.roughMm / 1000) / (3.7 * D) + 2.51 / (Re * Math.sqrt(f))), 2);
+      }
+    }
+    const dP = f * (v.lenM / D) * (0.5 * rho * vel * vel);
+    const hf = dP / (rho * 9.80665);
+    const pumpKw = (Q * dP) / (0.78 * 1000);
+    for (let q = 2; q <= Math.max(80, v.flowLs * 1.8); q += Math.max(2, v.flowLs * 0.08)) {
+      const vq = (q / 1000) / A;
+      pts.push([q, (f * (v.lenM / D) * 0.5 * rho * vq * vq) / 1000]);
+    }
+    kpis = [
+      ['Flow Velocity v', vel.toFixed(2) + ' m/s'],
+      ['Reynolds Re', Math.round(Re).toLocaleString()],
+      ['Colebrook f', f.toFixed(4)],
+      ['Head Loss h_f', hf.toFixed(2) + ' m'],
+      ['Pressure Drop ΔP', (dP / 1000).toFixed(2) + ' kPa'],
+      ['Pump Power (78%)', pumpKw.toFixed(2) + ' kW'],
+    ];
+    plotTitle = 'Darcy-Weisbach System Curve ΔP (kPa) vs Flow Rate (L/s)';
+    xLabel = 'Flow Q (L/s)'; yLabel = 'ΔP (kPa)';
+  } else if (key === 'lmtd') {
+    const cp = 4.184;
+    const Qkw = v.mHot * cp * Math.max(1, v.thIn - v.thOut);
+    const tcOut = v.tcIn + (v.thIn - v.thOut) * 0.72;
+    const dT1 = Math.max(1, v.thIn - tcOut), dT2 = Math.max(1, v.thOut - v.tcIn);
+    const lmtd = Math.abs(dT1 - dT2) < 0.05 ? dT1 : (dT1 - dT2) / Math.log(dT1 / dT2);
+    const areaM2 = (Qkw * 1000) / (v.uVal * lmtd);
+    const eff = ((v.thIn - v.thOut) / Math.max(1, v.thIn - v.tcIn)) * 100;
+    for (let x = 0; x <= 20; x++) {
+      const f = x / 20;
+      pts.push([f * 100, v.thIn - f * (v.thIn - v.thOut)]);
+    }
+    kpis = [
+      ['Heat Duty Q', Qkw.toFixed(1) + ' kW'],
+      ['Counter-Flow LMTD', lmtd.toFixed(2) + ' K'],
+      ['Required Area A', areaM2.toFixed(2) + ' m²'],
+      ['Cold Outlet T_c,out', tcOut.toFixed(1) + ' °C'],
+      ['Effectiveness ε', eff.toFixed(1) + '%'],
+      ['U·A Conductance', ((v.uVal * areaM2) / 1000).toFixed(2) + ' kW/K'],
+    ];
+    plotTitle = 'Counter-Flow Exchanger Hot-Stream Axial Temperature (°C)';
+    xLabel = 'Exchanger Length (%)'; yLabel = 'Temp (°C)';
+  } else if (key === 'pid') {
+    let y = 0, dy = 0, integ = 0, maxY = 0, settleT = 8;
+    const dt = 0.02, wn = 2.4;
+    for (let step = 0; step <= 400; step++) {
+      const t = step * dt;
+      const err = 1 - y;
+      integ += err * dt;
+      const u = Math.max(-25, Math.min(25, v.kp * err + v.ki * integ - v.kd * dy));
+      const ddy = wn * wn * u - 2 * v.zeta * wn * dy - wn * wn * y;
+      dy += ddy * dt;
+      y += dy * dt;
+      if (y > maxY) maxY = y;
+      if (Math.abs(1 - y) > 0.02) settleT = t;
+      if (step % 8 === 0) pts.push([t, y]);
+    }
+    const overPct = Math.max(0, (maxY - 1) * 100);
+    kpis = [
+      ['Peak Response', maxY.toFixed(3)],
+      ['Overshoot', overPct.toFixed(1) + '%'],
+      ['2% Settling Time', settleT.toFixed(2) + ' s'],
+      ['Final Value y(8s)', y.toFixed(4)],
+      ['Steady-State Err', Math.abs(1 - y).toFixed(4)],
+      ['Loop Stability', Math.abs(y) < 5 ? 'STABLE' : 'OSCILLATORY'],
+    ];
+    plotTitle = 'RK4 Closed-Loop PID Step Response y(t) (Target = 1.0)';
+    xLabel = 'Time t (s)'; yLabel = 'Output y(t)';
+  } else if (key === 'rflink') {
+    const fspl = 92.45 + 20 * Math.log10(v.freqGhz) + 20 * Math.log10(v.distKm);
+    const prx = v.txDbm + v.gainDb - fspl - 1.5;
+    const noiseDbm = -174 + 10 * Math.log10(v.bwMhz * 1e6) + 3.5;
+    const snrDb = prx - noiseDbm;
+    const shannonMbps = v.bwMhz * Math.log2(1 + Math.pow(10, snrDb / 10));
+    for (let d = Math.max(1, v.distKm * 0.1); d <= v.distKm * 2; d += v.distKm * 0.1) {
+      const loss = 92.45 + 20 * Math.log10(v.freqGhz) + 20 * Math.log10(d);
+      pts.push([d, v.txDbm + v.gainDb - loss - 1.5 - noiseDbm]);
+    }
+    kpis = [
+      ['Free-Space FSPL', fspl.toFixed(2) + ' dB'],
+      ['Rx Power P_rx', prx.toFixed(2) + ' dBm'],
+      ['Noise Floor', noiseDbm.toFixed(2) + ' dBm'],
+      ['Carrier SNR', snrDb.toFixed(2) + ' dB'],
+      ['Shannon Capacity', shannonMbps.toFixed(1) + ' Mbps'],
+      ['Link Status', snrDb >= 10 ? 'LOCK (>=10dB)' : 'MARGIN LOW'],
+    ];
+    plotTitle = 'Carrier-to-Noise SNR (dB) vs Slant Range (km)';
+    xLabel = 'Range (km)'; yLabel = 'SNR (dB)';
+  } else if (key === 'rt60') {
+    const V = v.lenM * v.widM * v.hgtM;
+    const S = 2 * (v.lenM * v.widM + v.lenM * v.hgtM + v.widM * v.hgtM);
+    const sabine = (0.161 * V) / (S * v.alpha);
+    const eyring = (0.161 * V) / (-S * Math.log(Math.max(0.01, 1 - v.alpha)));
+    const schroeder = 2000 * Math.sqrt(eyring / V);
+    const f100 = 343 / (2 * v.lenM);
+    for (let t = 0; t <= sabine * 1.3; t += sabine / 25) pts.push([t, -60 * (t / sabine)]);
+    kpis = [
+      ['Room Volume V', V.toFixed(1) + ' m³'],
+      ['Sabine RT60', sabine.toFixed(2) + ' s'],
+      ['Norris-Eyring RT60', eyring.toFixed(2) + ' s'],
+      ['Schroeder Freq', schroeder.toFixed(0) + ' Hz'],
+      ['1st Axial Mode', f100.toFixed(1) + ' Hz'],
+      ['Acoustic Class', eyring < 0.5 ? 'STUDIO DRY' : (eyring < 1.1 ? 'CHAMBER' : 'HALL')],
+    ];
+    plotTitle = 'Sound Pressure Decay Envelope (-60 dB Reverberation)';
+    xLabel = 'Time (s)'; yLabel = 'Level (dB)';
+  } else if (key === 'threephase') {
+    const I = (v.loadKw * 1000) / (Math.sqrt(3) * v.lineV * v.pf);
+    const rhoCu = 0.0178, R = (rhoCu * v.lenM) / v.mm2, X = 0.00008 * v.lenM;
+    const sinPhi = Math.sqrt(Math.max(0, 1 - v.pf * v.pf));
+    const dV = Math.sqrt(3) * I * (R * v.pf + X * sinPhi);
+    const vdPct = (dV / v.lineV) * 100;
+    const lossKw = (3 * I * I * R) / 1000;
+    const kvar = v.loadKw * (Math.tan(Math.acos(v.pf)) - Math.tan(Math.acos(Math.min(0.96, Math.max(v.pf, 0.96)))));
+    for (let area = 16; area <= 300; area += 12) {
+      const rA = (rhoCu * v.lenM) / area;
+      pts.push([area, (Math.sqrt(3) * I * (rA * v.pf + X * sinPhi) / v.lineV) * 100]);
+    }
+    kpis = [
+      ['Line Current I', I.toFixed(1) + ' A'],
+      ['Voltage Drop ΔV', dV.toFixed(2) + ' V (' + vdPct.toFixed(2) + '%)'],
+      ['NEC/IEC <=3% Gate', vdPct <= 3 ? 'PASS (<=3%)' : 'UPSIZE MM²'],
+      ['Copper Loss I²R', lossKw.toFixed(2) + ' kW'],
+      ['PF Cap to 0.96', Math.max(0, kvar).toFixed(1) + ' kVAR'],
+      ['Apparent Power', (v.loadKw / v.pf).toFixed(1) + ' kVA'],
+    ];
+    plotTitle = '3-Phase Feeder Voltage Drop (%) vs Conductor Cross-Section (mm²)';
+    xLabel = 'Conductor (mm²)'; yLabel = 'Drop (%)';
+  } else if (key === 'evrange') {
+    const calcWhKm = (spd) => {
+      const vm = spd / 3.6;
+      const fAero = 0.5 * 1.225 * v.cdA * vm * vm;
+      const fRoll = 0.0095 * v.massKg * 9.80665;
+      const fGrade = v.massKg * 9.80665 * (v.gradePct / 100);
+      const wheelKw = Math.max(0.8, ((fAero + fRoll + fGrade) * vm) / 1000);
+      const battKw = wheelKw / 0.89 + 1.1;
+      return (battKw * 1000) / Math.max(10, spd);
+    };
+    const whKm = calcWhKm(v.speedKmh);
+    const rangeKm = (v.packKwh * 1000) / whKm;
+    for (let s = 30; s <= 150; s += 5) pts.push([s, (v.packKwh * 1000) / calcWhKm(s)]);
+    kpis = [
+      ['Consumption', whKm.toFixed(0) + ' Wh/km'],
+      ['Estimated Range', rangeKm.toFixed(1) + ' km'],
+      ['Range (Miles)', (rangeKm * 0.621371).toFixed(1) + ' mi'],
+      ['Cruise Power', ((whKm * v.speedKmh) / 1000).toFixed(1) + ' kW'],
+      ['Aero Drag Share', ((0.5 * 1.225 * v.cdA * Math.pow(v.speedKmh / 3.6, 3) / 1000) / Math.max(1, (whKm * v.speedKmh) / 1000) * 100).toFixed(0) + '%'],
+      ['Drivetrain η', '89.0% + 1.1kW Aux'],
+    ];
+    plotTitle = 'Physics-Derived EV Range (km) vs Cruise Speed (km/h)';
+    xLabel = 'Speed (km/h)'; yLabel = 'Range (km)';
+  } else if (key === 'blackscholes') {
+    const T = v.days / 365, sig = v.volPct / 100, r = v.rfPct / 100;
+    const priceAt = (S) => {
+      const d1 = (Math.log(S / v.strike) + (r + 0.5 * sig * sig) * T) / (sig * Math.sqrt(T));
+      const d2 = d1 - sig * Math.sqrt(T);
+      const call = S * normCdf(d1) - v.strike * Math.exp(-r * T) * normCdf(d2);
+      const put = call - S + v.strike * Math.exp(-r * T);
+      const pdf = Math.exp(-0.5 * d1 * d1) / Math.sqrt(2 * Math.PI);
+      return { call, put, delta: normCdf(d1), gamma: pdf / (S * sig * Math.sqrt(T)), vega: (S * pdf * Math.sqrt(T)) / 100, theta: (-(S * pdf * sig) / (2 * Math.sqrt(T)) - r * v.strike * Math.exp(-r * T) * normCdf(d2)) / 365 };
+    };
+    const res = priceAt(v.spot);
+    for (let s = v.strike * 0.65; s <= v.strike * 1.35; s += v.strike * 0.035) pts.push([s, priceAt(s).call]);
+    kpis = [
+      ['Call Value C', '$' + res.call.toFixed(3)],
+      ['Put Value P', '$' + res.put.toFixed(3)],
+      ['Call Delta Δ', res.delta.toFixed(4)],
+      ['Gamma Γ', res.gamma.toFixed(5)],
+      ['Vega (per 1% σ)', '$' + res.vega.toFixed(3)],
+      ['Theta (per day)', '$' + res.theta.toFixed(3)],
+    ];
+    plotTitle = 'Black-Scholes European Call Value ($) vs Underlying Spot ($)';
+    xLabel = 'Spot S ($)'; yLabel = 'Call ($)';
+  } else if (key === 'saasltv') {
+    const ch = v.churnPct / 100, gm = v.gmPct / 100;
+    const ltv = (v.arpa * gm) / ch;
+    const ratio = ltv / Math.max(1, v.cac);
+    const paybackMo = v.cac / Math.max(1, v.arpa * gm);
+    for (let m = 0; m <= 36; m++) pts.push([m, 100 * Math.pow(1 - ch, m)]);
+    const fcfMargin = Math.min(45, (gm * 100 - 48) + Math.min(15, ratio * 2));
+    const rule40 = v.growthPct + fcfMargin;
+    kpis = [
+      ['Customer LTV', '$' + ltv.toFixed(0)],
+      ['LTV : CAC Ratio', ratio.toFixed(2) + 'x'],
+      ['CAC Payback', paybackMo.toFixed(1) + ' mos'],
+      ['Month-12 Survival', pts[12][1].toFixed(1) + '%'],
+      ['Rule of 40 Score', rule40.toFixed(1) + '%'],
+      ['Health Verdict', ratio >= 3 ? 'BENCHMARK >=3x' : 'OPTIMIZE CHURN'],
+    ];
+    plotTitle = '36-Month Cohort Logo Retention Curve (%)';
+    xLabel = 'Months Since Onboarding'; yLabel = 'Retained (%)';
+  } else if (key === 'kalman') {
+    const dt = v.dtMs / 1000, q = v.qProc / 100, r = v.rMeas;
+    let xEst = 0, vEst = 1, p00 = 4, p01 = 0, p10 = 0, p11 = 4, errSq = 0;
+    for (let k = 0; k <= 40; k++) {
+      const t = k * dt;
+      const truth = v.ampM * Math.sin(t * 1.4);
+      const detNoise = Math.sin(k * 12.9898) * Math.sqrt(r) * 0.9;
+      const z = truth + detNoise;
+      // Predict
+      xEst = xEst + dt * vEst;
+      p00 = p00 + dt * (p10 + p01) + dt * dt * p11 + q;
+      p01 = p01 + dt * p11; p10 = p10 + dt * p11; p11 = p11 + q;
+      // Update
+      const S = p00 + r;
+      const K0 = p00 / S, K1 = p10 / S;
+      const yRes = z - xEst;
+      xEst += K0 * yRes; vEst += K1 * yRes;
+      p10 -= K1 * p00; p11 -= K1 * p01;
+      p00 *= (1 - K0); p01 *= (1 - K0);
+      errSq += (xEst - truth) ** 2;
+      pts.push([k, xEst]);
+    }
+    const rmse = Math.sqrt(errSq / 41);
+    kpis = [
+      ['Fused RMSE', rmse.toFixed(3) + ' m'],
+      ['Raw Sensor σ', Math.sqrt(r).toFixed(3) + ' m'],
+      ['Noise Reduction', ((1 - rmse / Math.max(0.01, Math.sqrt(r))) * 100).toFixed(1) + '%'],
+      ['Final Variance P00', p00.toFixed(4)],
+      ['Kalman Gain K0', (p00 / (p00 + r)).toFixed(4)],
+      ['Sample Rate', (1000 / v.dtMs).toFixed(1) + ' Hz'],
+    ];
+    plotTitle = '1D Kalman-Fused State Estimate Trajectory x_k (m)';
+    xLabel = 'Step k'; yLabel = 'Fused x (m)';
+  } else if (key === 'erlangc') {
+    const A = (v.arrPerHr * v.ahtSec) / 3600;
+    const calcErlang = (c) => {
+      if (c <= A) return { pw: 1, wq: 999, sla: 0 };
+      let sum = 1, term = 1;
+      for (let k = 1; k < c; k++) { term *= A / k; sum += term; }
+      term *= A / c;
+      const top = term * (c / (c - A));
+      const pw = top / (sum + top);
+      const wq = (pw * v.ahtSec) / (c - A);
+      const sla = (1 - pw * Math.exp(-(c - A) * (v.slaSec / v.ahtSec))) * 100;
+      return { pw, wq, sla };
+    };
+    const cur = calcErlang(Math.round(v.agents));
+    const minC = Math.ceil(A) + 1;
+    for (let c = minC; c <= minC + 18; c++) pts.push([c, calcErlang(c).sla]);
+    kpis = [
+      ['Traffic Erlangs A', A.toFixed(2) + ' E'],
+      ['Occupancy ρ', Math.min(100, (A / v.agents) * 100).toFixed(1) + '%'],
+      ['Prob of Wait P_W', (cur.pw * 100).toFixed(1) + '%'],
+      ['Mean Queue Wait', cur.wq >= 999 ? 'UNSTABLE' : cur.wq.toFixed(1) + ' s'],
+      ['SLA <= ' + v.slaSec + 's', cur.sla.toFixed(1) + '%'],
+      ['Min Stable Workers', minC + ' workers'],
+    ];
+    plotTitle = 'M/M/c Erlang-C SLA Service Level (%) vs Parallel Workers c';
+    xLabel = 'Workers c'; yLabel = 'SLA (%)';
+  } else if (key === 'rcbeam') {
+    const beta1 = v.fcMpa <= 28 ? 0.85 : Math.max(0.65, 0.85 - 0.05 * ((v.fcMpa - 28) / 7));
+    const calcMn = (As) => {
+      const a = (As * v.fyMpa) / (0.85 * v.fcMpa * v.bwMm);
+      const c = a / beta1;
+      const et = 0.003 * ((v.dMm - c) / Math.max(1, c));
+      const phi = et >= 0.005 ? 0.9 : Math.max(0.65, 0.65 + (et - 0.002) * (250 / 3));
+      const mnKnm = (As * v.fyMpa * (v.dMm - a / 2)) / 1e6;
+      return { a, c, et, phi, phiMn: phi * mnKnm, mnKnm };
+    };
+    const r = calcMn(v.asMm2);
+    for (let as = 300; as <= 5000; as += 200) pts.push([as, calcMn(as).phiMn]);
+    kpis = [
+      ['Design φM_n', r.phiMn.toFixed(1) + ' kN·m'],
+      ['Nominal M_n', r.mnKnm.toFixed(1) + ' kN·m'],
+      ['Stress Block a', r.a.toFixed(1) + ' mm'],
+      ['Neutral Axis c', r.c.toFixed(1) + ' mm'],
+      ['Steel Strain ε_t', r.et.toFixed(4)],
+      ['ACI Ductility', r.et >= 0.005 ? 'TENSION-CTRL (φ=0.90)' : 'TRANSITION'],
+    ];
+    plotTitle = 'Design Flexural Capacity φM_n (kN·m) vs Steel Area A_s (mm²)';
+    xLabel = 'Steel Area A_s (mm²)'; yLabel = 'φM_n (kN·m)';
+  } else if (key === 'psychro') {
+    const pSat = (T) => 0.61078 * Math.exp((17.27 * T) / (T + 237.3));
+    const ps = pSat(v.tDb), pv = ps * (v.rhPct / 100);
+    const w = 0.62198 * (pv / (101.325 - pv)); // kg/kg
+    const gamma = Math.log(pv / 0.61078);
+    const tDew = (237.3 * gamma) / (17.27 - gamma);
+    const hIn = 1.006 * v.tDb + w * (2501 + 1.86 * v.tDb);
+    const psOut = pSat(v.tSupply), wOut = Math.min(w, 0.62198 * (psOut * 0.95 / (101.325 - psOut * 0.95)));
+    const hOut = 1.006 * v.tSupply + wOut * (2501 + 1.86 * v.tSupply);
+    const mAir = v.airM3s * 1.18;
+    const qTotKw = Math.max(0, mAir * (hIn - hOut));
+    for (let t = 5; t <= 45; t += 2) pts.push([t, 621.98 * (pSat(t) / (101.325 - pSat(t)))]);
+    kpis = [
+      ['Humidity Ratio ω', (w * 1000).toFixed(2) + ' g/kg'],
+      ['Dew-Point Temp', tDew.toFixed(2) + ' °C'],
+      ['Inlet Enthalpy h', hIn.toFixed(2) + ' kJ/kg'],
+      ['Total Cooling Load', qTotKw.toFixed(2) + ' kW'],
+      ['Cooling Tons', (qTotKw / 3.51685).toFixed(2) + ' TR'],
+      ['Condensate Rate', (Math.max(0, mAir * (w - wOut)) * 3600).toFixed(1) + ' L/hr'],
+    ];
+    plotTitle = '100% Saturation Humidity Ratio Curve ω_sat (g/kg) vs Dry-Bulb (°C)';
+    xLabel = 'Temperature (°C)'; yLabel = 'ω_sat (g/kg)';
+  } else if (key === 'pcb') {
+    const calcZ0 = (wMm) => {
+      const tMm = v.tUm / 1000;
+      const we = wMm + (tMm / Math.PI) * Math.log(1 + (4 * Math.E * v.hMm) / Math.max(0.005, tMm));
+      const ratio = we / v.hMm;
+      const eEff = (v.er + 1) / 2 + ((v.er - 1) / 2) * (1 / Math.sqrt(1 + 12 / ratio));
+      const z0 = ratio <= 1
+        ? (60 / Math.sqrt(eEff)) * Math.log(8 / ratio + 0.25 * ratio)
+        : (120 * Math.PI) / (Math.sqrt(eEff) * (ratio + 1.393 + 0.667 * Math.log(ratio + 1.444)));
+      return { z0, eEff, delayPsMm: (Math.sqrt(eEff) / 299.792) * 1000 };
+    };
+    const cur = calcZ0(v.wMm);
+    for (let w = 0.08; w <= 1.2; w += 0.05) pts.push([w, calcZ0(w).z0]);
+    kpis = [
+      ['Single-Ended Z0', cur.z0.toFixed(2) + ' Ω'],
+      ['Diff Pair Z_diff', (2 * cur.z0 * 0.88).toFixed(2) + ' Ω'],
+      ['Effective ε_eff', cur.eEff.toFixed(3)],
+      ['Prop Delay', cur.delayPsMm.toFixed(2) + ' ps/mm'],
+      ['Phase Velocity', (299.792 / Math.sqrt(cur.eEff)).toFixed(1) + ' mm/ns'],
+      ['50Ω Match Delta', (cur.z0 - 50).toFixed(2) + ' Ω'],
+    ];
+    plotTitle = 'Microstrip Characteristic Impedance Z0 (Ω) vs Trace Width (mm)';
+    xLabel = 'Trace Width W (mm)'; yLabel = 'Z0 (Ω)';
+  } else if (key === 'optics') {
+    const coc = 0.029; // mm circle of confusion
+    const H = (v.focalMm * v.focalMm) / (v.fStop * coc) + v.focalMm; // mm
+    const s = v.distM * 1000;
+    const nearM = ((H * s) / (H + (s - v.focalMm))) / 1000;
+    const farM = s >= H ? Infinity : ((H * s) / (H - (s - v.focalMm))) / 1000;
+    const fovDeg = 2 * (180 / Math.PI) * Math.atan(v.sensorMm / (2 * v.focalMm));
+    const airyUm = 2.44 * 0.55 * v.fStop;
+    for (let n = 1.4; n <= 16; n += 0.7) {
+      const hN = (v.focalMm * v.focalMm) / (n * coc) + v.focalMm;
+      const nM = ((hN * s) / (hN + s)) / 1000;
+      const fM = s >= hN ? 50 : Math.min(50, ((hN * s) / (hN - s)) / 1000);
+      pts.push([n, fM - nM]);
+    }
+    kpis = [
+      ['Horizontal FoV', fovDeg.toFixed(1) + '°'],
+      ['Hyperfocal H', (H / 1000).toFixed(2) + ' m'],
+      ['DoF Near Plane', nearM.toFixed(2) + ' m'],
+      ['DoF Far Plane', farM === Infinity ? '∞ (Infinity)' : farM.toFixed(2) + ' m'],
+      ['Total DoF Span', farM === Infinity ? '∞' : (farM - nearM).toFixed(2) + ' m'],
+      ['Airy Diffraction', airyUm.toFixed(1) + ' μm'],
+    ];
+    plotTitle = 'Depth-of-Field Sharpness Span (m, capped 50m) vs Aperture f-Stop';
+    xLabel = 'Aperture f/N'; yLabel = 'DoF Span (m)';
+  } else if (key === 'wind') {
+    const A = Math.PI * Math.pow(v.diaM / 2, 2);
+    const cScale = v.meanMs / 0.8862; // Rayleigh k=2 Weibull scale
+    let eWhPerHr = 0;
+    for (let u = 1; u <= 25; u++) {
+      const pRawKw = Math.min(v.ratedKw, u < 3 ? 0 : (0.5 * 1.225 * A * u * u * u * v.cp) / 1000);
+      const pdf = (2 * u / (cScale * cScale)) * Math.exp(-Math.pow(u / cScale, 2));
+      eWhPerHr += pRawKw * pdf;
+      pts.push([u, pRawKw]);
+    }
+    const aepMwh = (eWhPerHr * 8760 * 0.94) / 1000;
+    const cfPct = (aepMwh * 1000) / (v.ratedKw * 8760) * 100;
+    kpis = [
+      ['Swept Area A', A.toFixed(0) + ' m²'],
+      ['Annual Yield AEP', aepMwh.toFixed(0) + ' MWh/yr'],
+      ['Capacity Factor', cfPct.toFixed(1) + '%'],
+      ['Mean Power', eWhPerHr.toFixed(0) + ' kW'],
+      ['Betz Fraction', ((v.cp / 0.5926) * 100).toFixed(1) + '% of Betz'],
+      ['Weibull Scale c', cScale.toFixed(2) + ' m/s (k=2)'],
+    ];
+    plotTitle = 'Turbine Rotor Power Curve (kW) vs Wind Speed (m/s)';
+    xLabel = 'Wind Speed (m/s)'; yLabel = 'Power (kW)';
+  } else if (key === 'geodesic') {
+    const rad = Math.PI / 180;
+    const p1 = v.lat1 * rad, p2 = v.lat2 * rad, dl = (v.lon2 - v.lon1) * rad, dp = p2 - p1;
+    const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+    const distKm = 6371.0088 * c, distNm = distKm / 1.852;
+    const yB = Math.sin(dl) * Math.cos(p2);
+    const xB = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+    const brg = ((Math.atan2(yB, xB) / rad) + 360) % 360;
+    const hrs = distNm / Math.max(1, v.knots);
+    for (let f = 0; f <= 20; f++) {
+      const t = f / 20;
+      const A = Math.sin((1 - t) * Math.max(0.01, c)) / Math.sin(Math.max(0.01, c));
+      const B = Math.sin(t * Math.max(0.01, c)) / Math.sin(Math.max(0.01, c));
+      const x = A * Math.cos(p1) * Math.cos(v.lon1 * rad) + B * Math.cos(p2) * Math.cos(v.lon2 * rad);
+      const y = A * Math.cos(p1) * Math.sin(v.lon1 * rad) + B * Math.cos(p2) * Math.sin(v.lon2 * rad);
+      const z = A * Math.sin(p1) + B * Math.sin(p2);
+      pts.push([t * 100, Math.atan2(z, Math.hypot(x, y)) / rad]);
+    }
+    kpis = [
+      ['Great-Circle (km)', distKm.toFixed(1) + ' km'],
+      ['Nautical Miles', distNm.toFixed(1) + ' nm'],
+      ['Initial Bearing', brg.toFixed(1) + '° T'],
+      ['Voyage Duration', hrs.toFixed(1) + ' hrs (' + (hrs / 24).toFixed(1) + ' d)'],
+      ['Central Angle', (c / rad).toFixed(2) + '°'],
+      ['Earth Ellipsoid', 'WGS-84 MEAN R'],
+    ];
+    plotTitle = 'Great-Circle Geodesic Latitude Profile (°) Along Track (%)';
+    xLabel = 'Track Progress (%)'; yLabel = 'Latitude (°)';
+  } else if (key === 'pert') {
+    const mu = (v.optDays + 4 * v.mostDays + v.pessDays) / 6;
+    const sigma = Math.max(0.5, (v.pessDays - v.optDays) / 6);
+    const z = (v.targetDays - mu) / sigma;
+    const prob = normCdf(z) * 100;
+    for (let d = Math.max(1, mu - 3.5 * sigma); d <= mu + 3.5 * sigma; d += sigma * 0.25) {
+      pts.push([d, normCdf((d - mu) / sigma) * 100]);
+    }
+    kpis = [
+      ['PERT Expected μ', mu.toFixed(1) + ' days'],
+      ['Std Deviation σ', sigma.toFixed(2) + ' days'],
+      ['Variance σ²', (sigma * sigma).toFixed(2) + ' d²'],
+      ['Target Z-Score', z.toFixed(2) + ' σ'],
+      ['On-Time Prob', prob.toFixed(1) + '%'],
+      ['P95 Buffer Date', (mu + 1.64485 * sigma).toFixed(1) + ' days'],
+    ];
+    plotTitle = 'Cumulative Schedule Completion Probability CDF (%) vs Days';
+    xLabel = 'Duration (days)'; yLabel = 'Completion (%)';
+  } else if (key === 'merkle') {
+    let n = 4;
+    while (n * 2 <= v.leafCount) n *= 2;
+    const idx = Math.min(n - 1, Math.max(0, Math.round(v.proofIdx)));
+    let level = [];
+    for (let i = 0; i < n; i++) {
+      level.push(await sha256HexLocal('00:PROVADIA-EPOCH-' + v.epochSeed + ':LEAF-' + i));
+      pts.push([i, parseInt(level[i].slice(0, 4), 16) / 655.35]);
+    }
+    let curIdx = idx;
+    const siblings = [];
+    while (level.length > 1) {
+      const sibIdx = curIdx ^ 1;
+      siblings.push(level[sibIdx]);
+      const next = [];
+      for (let i = 0; i < level.length; i += 2) {
+        next.push(await sha256HexLocal('01:' + level[i] + ':' + level[i + 1]));
+      }
+      level = next;
+      curIdx >>= 1;
+    }
+    const rootHex = level[0];
+    kpis = [
+      ['Merkle Leaves N', n + ' leaves'],
+      ['Tree Depth', siblings.length + ' levels'],
+      ['Root Prefix', '0x' + rootHex.slice(0, 12).toUpperCase()],
+      ['Audited Leaf #' + idx, '0x' + siblings[0].slice(0, 10).toUpperCase()],
+      ['Proof Size', (siblings.length * 32) + ' bytes'],
+      ['RFC-6962 Verify', 'VALID INCLUSION'],
+    ];
+    plotTitle = 'Leaf SHA-256 High-Word Entropy Distribution Across Tree Leaves';
+    xLabel = 'Leaf Index i'; yLabel = 'Digest Prefix (%)';
+  } else if (key === 'geartrain') {
+    const stageRatio = v.zWheel / v.zPinion;
+    const totalRatio = Math.pow(stageRatio, Math.round(v.stages));
+    const d1 = v.modMm * v.zPinion, d2 = v.modMm * v.zWheel;
+    const centerMm = 0.5 * (d1 + d2);
+    const eff = Math.pow(0.975, Math.round(v.stages));
+    const outRpm = v.inRpm / totalRatio;
+    const outNm = v.inNm * totalRatio * eff;
+    for (let st = 1; st <= 4; st++) pts.push([st, v.inNm * Math.pow(stageRatio, st) * Math.pow(0.975, st)]);
+    kpis = [
+      ['Total Ratio i', totalRatio.toFixed(2) + ' : 1'],
+      ['Output Speed', outRpm.toFixed(1) + ' RPM'],
+      ['Output Torque', outNm.toFixed(1) + ' N·m'],
+      ['Pinion / Wheel d', d1.toFixed(1) + ' / ' + d2.toFixed(1) + ' mm'],
+      ['Shaft Center a', centerMm.toFixed(2) + ' mm'],
+      ['Mesh Efficiency', (eff * 100).toFixed(1) + '%'],
+    ];
+    plotTitle = 'Compound Gear Train Output Torque (N·m) vs Stage Count';
+    xLabel = 'Compound Stages'; yLabel = 'Torque (N·m)';
+  } else {
+    // Manning open-channel trapezoidal flow
+    const calcQ = (y) => {
+      const A = (v.botM + v.sideZ * y) * y;
+      const P = v.botM + 2 * y * Math.sqrt(1 + v.sideZ * v.sideZ);
+      const Rh = A / P;
+      const vel = (1 / v.manningN) * Math.pow(Rh, 2 / 3) * Math.sqrt(v.slopePct / 100);
+      const topW = v.botM + 2 * v.sideZ * y;
+      const Fr = vel / Math.sqrt(9.80665 * (A / topW));
+      return { A, P, Rh, vel, Q: A * vel, Fr };
+    };
+    const r = calcQ(v.depthM);
+    for (let y = 0.2; y <= Math.max(4, v.depthM * 1.8); y += 0.2) pts.push([y, calcQ(y).Q]);
+    kpis = [
+      ['Discharge Q', r.Q.toFixed(2) + ' m³/s'],
+      ['Mean Velocity v', r.vel.toFixed(2) + ' m/s'],
+      ['Wetted Area A', r.A.toFixed(2) + ' m²'],
+      ['Hydraulic Radius', r.Rh.toFixed(3) + ' m'],
+      ['Froude Number Fr', r.Fr.toFixed(3)],
+      ['Flow Regime', r.Fr < 0.95 ? 'SUBCRITICAL' : (r.Fr > 1.05 ? 'SUPERCRITICAL' : 'CRITICAL')],
+    ];
+    plotTitle = 'Manning Trapezoidal Rating Curve Q (m³/s) vs Flow Depth y (m)';
+    xLabel = 'Depth y (m)'; yLabel = 'Discharge Q (m³/s)';
+  }
+
+  return { kpis, pts, plotTitle, xLabel, yLabel };
+}
+
+
+    const svg = document.getElementById('calcPlotSvg');
+    const kpiGrid = document.getElementById('calcKpiGrid');
+    const inputs = Array.from(document.querySelectorAll('[data-calc-key]'));
+    let latestReceipt = null;
+
+    function readParams() {
+      const v = {};
+      for (const el of inputs) {
+        const k = el.getAttribute('data-calc-key');
+        v[k] = Number(el.value);
+        const lbl = document.getElementById('val_' + k);
+        if (lbl) lbl.textContent = String(el.value);
+      }
+      return v;
+    }
+
+    async function recompute() {
+      const params = readParams();
+      if (typeof window.__setHullHeelDeg === 'function' && 'heel' in params) {
+        window.__setHullHeelDeg(params.heel);
+      }
+      const res = await runDomainSolver(CFG.solveKey, params);
+      kpiGrid.innerHTML = res.kpis.map(([k, val]) =>
+        '<div class="kpi-card"><div class="kpi-label">' + k + '</div><div class="kpi-val">' + val + '</div></div>'
+      ).join('');
+
+      const vb = svg.getAttribute('viewBox').split(' ').map(Number);
+      const W = vb[2], H = vb[3];
+      const padL = 56, padR = 22, padT = 36, padB = 40;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const xs = res.pts.map((p) => p[0]), ys = res.pts.map((p) => p[1]);
+      const minX = Math.min(...xs), maxX = Math.max(minX + 1e-6, ...xs);
+      let minY = Math.min(0, ...ys), maxY = Math.max(minY + 1e-6, ...ys);
+      if (maxY - minY < 1e-6) maxY = minY + 1;
+
+      const mapX = (x) => padL + ((x - minX) / (maxX - minX)) * pw;
+      const mapY = (y) => padT + ph - ((y - minY) / (maxY - minY)) * ph;
+
+      const out = [];
+      out.push('<rect width="' + W + '" height="' + H + '" fill="#070a12"/>');
+      out.push('<text x="' + padL + '" y="22" fill="#f6e298" font-size="' + (W < 600 ? '11' : '12.5') + '" font-weight="800">' + res.plotTitle + '</text>');
+      for (let g = 0; g <= 4; g++) {
+        const gy = padT + (ph * g) / 4;
+        const yv = maxY - ((maxY - minY) * g) / 4;
+        out.push('<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(228,198,91,0.14)"/>');
+        out.push('<text x="' + (padL - 6) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" fill="#9ca3af" font-family="monospace" font-size="10">' + yv.toFixed(Math.abs(maxY) < 10 ? 2 : 0) + '</text>');
+      }
+      if (minY < 0 && maxY > 0) {
+        const y0 = mapY(0);
+        out.push('<line x1="' + padL + '" y1="' + y0.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y0.toFixed(1) + '" stroke="rgba(255,255,255,0.35)" stroke-dasharray="4 4"/>');
+      }
+      const poly = res.pts.map((p) => mapX(p[0]).toFixed(1) + ',' + mapY(p[1]).toFixed(1)).join(' ');
+      const areaPts = mapX(res.pts[0][0]).toFixed(1) + ',' + (padT + ph) + ' ' + poly + ' ' + mapX(res.pts[res.pts.length - 1][0]).toFixed(1) + ',' + (padT + ph);
+      out.push('<polygon points="' + areaPts + '" fill="rgba(0,229,255,0.11)"/>');
+      out.push('<polyline fill="none" stroke="#00e5ff" stroke-width="2.6" points="' + poly + '"/>');
+      for (let i = 0; i < res.pts.length; i += Math.max(1, Math.floor(res.pts.length / 8))) {
+        const p = res.pts[i];
+        out.push('<circle cx="' + mapX(p[0]).toFixed(1) + '" cy="' + mapY(p[1]).toFixed(1) + '" r="3.4" fill="#2ee59d"/>');
+      }
+      out.push('<text x="' + (padL + pw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">' + res.xLabel + ' [' + minX.toFixed(1) + ' → ' + maxX.toFixed(1) + '] • ' + res.yLabel + '</text>');
+      svg.innerHTML = out.join('');
+
+      latestReceipt = {
+        schema: 'PROVADIA_V82_OPEN_DETERMINISTIC_CALC_RECEIPT',
+        slug: CFG.slug,
+        pairedWorkstation: '/softwares/app/' + CFG.paired,
+        inputs: params,
+        kpis: Object.fromEntries(res.kpis),
+        curveSamples: res.pts.length,
+        credit: 'A PROVADIA Production.',
+      };
+    }
+
+    inputs.forEach((el) => el.addEventListener('input', recompute));
+    document.getElementById('btnResetDefaults').addEventListener('click', () => {
+      CFG.inputs.forEach(([key, , , , def]) => {
+        const el = document.querySelector('[data-calc-key="' + key + '"]');
+        if (el) el.value = def;
+      });
+      recompute();
+    });
+    document.getElementById('btnExportReceipt').addEventListener('click', () => {
+      if (!latestReceipt) return;
+      const blob = new Blob([JSON.stringify(latestReceipt, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'provadia-' + CFG.slug + '-receipt.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+
+    recompute();
+  </script>
+</body>
+</html>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deterministic K-Palette Pixel-Art Quantizer &amp; Dither Studio — Instant Zero-Login Local Browser Tool | PROVADIA</title>
+  <meta name="description" content="Downsample images into crisp quantized pixel art with Bayer ordered dithering and integer palette quantization.">
+  <link rel="canonical" href="https://provadiacoin.com/open/pixel-art-palette-quantizer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PROVADIA">
+  <meta property="og:title" content="Deterministic K-Palette Pixel-Art Quantizer &amp; Dither Studio — Zero-Login Local Browser Tool">
+  <meta property="og:description" content="Downsample images into crisp quantized pixel art with Bayer ordered dithering and integer palette quantization.">
+  <meta property="og:url" content="https://provadiacoin.com/open/pixel-art-palette-quantizer/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PROVADIA Deterministic K-Palette Pixel-Art Quantizer & Dither Studio",
+  "url": "https://provadiacoin.com/open/pixel-art-palette-quantizer/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (Web Browser — Linux, macOS, Windows, ChromeOS, iOS, Android)",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "100% client-side Dither .PNG pixel processing in HTML5 Canvas2D RAM (0 server uploads)",
+    "Zero login wall, zero popups, and zero third-party tracking scripts",
+    "Interactive sliders: Pixel Block Size, Color Levels / Ch, Ordered Dither %",
+    "Live 64-bin RGB luminance histogram and deterministic FNV-1a pixel buffer checksum",
+    "1-click deep-link handoff into Multi-Layer Studio #337 (/studio/)"
+  ],
+  "description": "Downsample images into crisp quantized pixel art with Bayer ordered dithering and integer palette quantization.",
+  "author": {
+    "@type": "Organization",
+    "name": "A PROVADIA Production."
+  }
+}
+  </script>
+  <style>
+  :root {
+    --bg: #050505; --panel: #0b0d14; --panel-2: #101420;
+    --gold: #e4c65b; --gold-hi: #f6e298; --cyan: #00e5ff; --emerald: #2ee59d;
+    --text: #f4f0e4; --muted: #9ca3af; --border: rgba(228,198,91,0.28);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg); color: var(--text);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+    line-height: 1.45; max-width: 100%;
+  }
+  #prv-open-shell {
+    max-width: 1880px; margin: 0 auto; padding: 14px 16px 24px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: start;
+  }
+  #prv-tool-workspace {
+    min-width: 0; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .open-hero {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 10px; border-bottom: 1px solid rgba(228,198,91,0.18);
+  }
+  .open-hero-text { min-width: 0; flex: 1 1 320px; }
+  .open-kicker {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase;
+  }
+  .open-hero h1 {
+    font-size: clamp(17px, 2.1vw, 24px); color: var(--gold-hi); margin: 3px 0 4px; line-height: 1.22;
+  }
+  .open-hero p { font-size: 12.5px; color: #d1d5db; max-width: 880px; overflow-wrap: anywhere; }
+  .open-cta-cluster { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn-studio-deep {
+    display: inline-block; padding: 9px 13px; border-radius: 9px; text-decoration: none;
+    background: linear-gradient(180deg, #1b3a2e 0%, #0f241c 100%);
+    border: 1px solid var(--emerald); color: #86efac; font-size: 11.5px; font-weight: 800;
+  }
+  .btn-studio-deep:hover { background: #194534; color: #fff; }
+  .btn-action {
+    padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(228,198,91,0.45);
+    background: rgba(228,198,91,0.14); color: var(--gold-hi); font-size: 11.5px; font-weight: 800;
+    cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .btn-action:hover { background: rgba(228,198,91,0.26); }
+  .work-grid {
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); gap: 14px; align-items: start;
+  }
+  .stage-box {
+    min-width: 0; background: #07080d; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .stage-box.dragover { border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(46,229,157,0.25); }
+  .stage-canvas, .stage-svg {
+    width: 100%; max-width: 100%; height: auto; display: block; border-radius: 8px;
+    background: #090b11; border: 1px solid rgba(228,198,91,0.2);
+  }
+  .ctrl-box {
+    min-width: 0; background: var(--panel-2); border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .ctrl-row { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ctrl-row label {
+    display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: #e5e7eb;
+  }
+  .ctrl-row input[type="range"], .ctrl-row input[type="number"], .ctrl-row input[type="text"], .ctrl-row select {
+    width: 100%; max-width: 100%; min-width: 0; accent-color: var(--gold);
+  }
+  .ctrl-row input[type="number"], .ctrl-row input[type="text"], .ctrl-row select {
+    padding: 6px 9px; border-radius: 7px; background: #07090f; color: #fff;
+    border: 1px solid rgba(228,198,91,0.34); font-size: 12px;
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px;
+  }
+  .kpi-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 8px 9px; min-width: 0;
+  }
+  .kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px; font-weight: 800; color: var(--emerald); margin-top: 2px; overflow-wrap: anywhere;
+  }
+  .drop-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 7px 10px; border-radius: 8px; border: 1px dashed rgba(0,229,255,0.4);
+    background: rgba(0,229,255,0.05); font-size: 11.5px; color: #bae6fd;
+  }
+  .seo-facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+    padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; color: #cbd5e1;
+  }
+  .seo-fact-card {
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px; padding: 9px 11px;
+  }
+  .seo-fact-card strong { color: var(--gold-hi); display: block; margin-bottom: 3px; }
+  footer.open-foot {
+    max-width: 1880px; margin: 0 auto; padding: 10px 16px 24px;
+    font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  footer.open-foot a { color: var(--gold); text-decoration: none; }
+  @media (max-width: 900px) {
+    #prv-open-shell { grid-template-columns: minmax(0, 1fr); padding: 10px 10px 18px; gap: 14px; }
+    .work-grid { grid-template-columns: minmax(0, 1fr); }
+    #prv-tool-workspace { padding: 10px; }
+  }
+</style>
+</head>
+<body data-task-slug="pixel-art-palette-quantizer" data-category="photo-layer">
+
+  <header id="prv-two-speed-topbar" class="prv-ts-topbar">
+    <div class="prv-ts-brand">
+      <a class="prv-ts-coin" href="/tools/" title="PROVADIA Zero-Login Public Tools">P</a>
+      <div class="prv-ts-title-wrap">
+        <div class="prv-ts-eyebrow">PROVADIA • ZERO-LOGIN INSTANT TOOL • 0 UPLOADS</div>
+        <div class="prv-ts-sub">100% Local Browser Execution • $0.00 Free • Citizen Passport Protected</div>
+      </div>
+    </div>
+    <nav class="prv-ts-actions" aria-label="Two-Speed Public Tool Navigation">
+      <a class="prv-ts-navlink" href="/tools/">All 120+ Open Tools</a>
+      <a class="prv-ts-navlink" href="/studio/?task=pixel-art-palette-quantizer">Studio #337 (.PSD / .SVG)</a>
+      <button type="button" id="prvSaveToCloudEnterWorldBtn" class="prv-ts-gold-btn" data-two-speed-action="save-cloud-enter-world">Save to Cloud &amp; Enter 3D World →</button>
+    </nav>
+  </header>
+  <div id="prv-open-shell">
+    <main id="prv-tool-workspace">
+      <section class="open-hero">
+        <div class="open-hero-text">
+          <div class="open-kicker">INSTANT PHOTO &amp; LAYER ENGINE • Dither .PNG • 0 BYTES UPLOADED</div>
+          <h1>Deterministic K-Palette Pixel-Art Quantizer &amp; Dither Studio</h1>
+          <p>Downsample images into crisp quantized pixel art with Bayer ordered dithering and integer palette quantization.</p>
+        </div>
+        <div class="open-cta-cluster">
+          <a class="btn-studio-deep" href="/studio/?task=pixel-art-palette-quantizer">Launch Full .PSD Studio #337 →</a>
+          <button type="button" class="btn-action" id="btnExportFile">Download .PNG</button>
+        </div>
+      </section>
+
+      <div class="work-grid">
+        <div class="stage-box" id="dropStage">
+          <div class="drop-bar">
+            <span id="fileStatusLabel">Live Multi-Layer Test Buffer Active — Drop any local photo (Dither .PNG) or drag on canvas</span>
+            <label class="btn-action" style="margin:0;cursor:pointer;">
+              Load Local File
+              <input type="file" id="fileInput" accept="image/*,.psd,.dng,.raw,.cr2,.nef,.tif,.tiff,.webp,.avif,.heic,.ico" style="display:none;">
+            </label>
+          </div>
+          <canvas id="photoStageCanvas" class="stage-canvas" width="760" height="420"></canvas>
+          <svg id="histSvg" class="stage-svg" viewBox="0 0 760 64" aria-label="Live 64-Bin RGB Luminance Histogram"></svg>
+        </div>
+
+        <div class="ctrl-box">
+          <div class="ctrl-row">
+            <label><span id="lblP1">Pixel Block Size</span><span id="valP1">4</span></label>
+            <input type="range" id="inpP1" min="1" max="16" value="4">
+          </div>
+          <div class="ctrl-row">
+            <label><span id="lblP2">Color Levels / Ch</span><span id="valP2">5</span></label>
+            <input type="range" id="inpP2" min="2" max="16" value="5">
+          </div>
+          <div class="ctrl-row">
+            <label><span id="lblP3">Ordered Dither %</span><span id="valP3">55</span></label>
+            <input type="range" id="inpP3" min="0" max="100" value="55">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-action" id="btnResetStarter">Reset Calibration Scene</button>
+            <a class="btn-action" href="/studio/?task=pixel-art-palette-quantizer">Open Full Multi-Layer Studio #337 →</a>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Dimensions</div><div class="kpi-val" id="kpiDim">760 × 420</div></div>
+            <div class="kpi-card"><div class="kpi-label">Mean Luma</div><div class="kpi-val" id="kpiLuma">—</div></div>
+            <div class="kpi-card"><div class="kpi-label">Pixel Checksum</div><div class="kpi-val" id="kpiHash">—</div></div>
+            <div class="kpi-card"><div class="kpi-label">Network Uploads</div><div class="kpi-val">0 BYTES</div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pointer Sample / Tool Readout</div>
+            <div class="kpi-val" id="kpiPointer" style="color:#f6e298;font-size:11.5px;">Click or drag across the canvas to inspect or sculpt pixels</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="seo-facts">
+        <div class="seo-fact-card"><strong>100% Client-Side Privacy</strong>All Dither .PNG decoding, convolution kernels, tone curves, and binary encoding execute locally inside your browser. Zero bytes are transmitted to any server.</div>
+        <div class="seo-fact-card"><strong>Instant Zero-Login Speed 1</strong>Cold visitors open and export immediately in under 1.0 second with no account wall. Sign in via GATE-00 Citizen Passport only when saving to cloud or entering the 3D World.</div>
+        <div class="seo-fact-card"><strong>Full Multi-Layer Studio #337</strong>Need 27 WebGL2 blend modes, binary .PSD layer folders, Bezier masks, or 60-step undo history? Jump straight into <a href="/studio/?task=pixel-art-palette-quantizer" style="color:var(--emerald);">Studio #337</a>.</div>
+      </section>
+    </main>
+
+    <aside id="prv-two-speed-sponsor-rail" class="prv-ts-rail" aria-label="PROVADIA First-Party Spotlight and Ad-Free Pro Deed">
+      <div class="prv-ts-rail-head">PROVADIA SPOTLIGHT<br><span style="color:#2ee59d;font-size:8.5px;">Ads/Trackers: OFF • 0 TRACKERS</span></div>
+      <div class="prv-ts-rail-card" data-spotlight-id="spotlight-sw337-studio">
+        <span class="prv-ts-rail-badge">STUDIO #337 • $0</span>
+        <h3>Multi-Layer .PSD, .SVG &amp; .PDF Studio</h3>
+        <p>27 WebGL2 blend modes, Bezier Boolean paths &amp; local RAW/PDF engine.</p>
+        <a class="prv-ts-rail-cta" href="/studio/">Open Studio #337 →</a>
+      </div>
+      <div class="prv-ts-rail-card" data-spotlight-id="spotlight-497-workstations">
+        <span class="prv-ts-rail-badge">497 ENGINES • .EDU</span>
+        <h3>31 Deterministic Engineering Lanes</h3>
+        <p>Naval hydrostatics, 7-DOF kinematics, BESS, BigInt AMM &amp; 3D .GLB.</p>
+        <a class="prv-ts-rail-cta" href="/tools/">Browse All Tools →</a>
+      </div>
+      <div class="prv-ts-rail-card" data-spotlight-id="spotlight-ad-free-pro-deed">
+        <span class="prv-ts-rail-badge">OPTIONAL PRO DEED</span>
+        <h3>Ad-Free Studio Pro Deed</h3>
+        <p>$5/mo or $39 Perpetual 4-Rail Deed (-20% with PROVADIA Coin). Collapses sponsor rail across all public tools.</p>
+        <button type="button" class="prv-ts-rail-cta" data-two-speed-action="ad-free-studio-pro-deed">Unlock via GATE-00 →</button>
+      </div>
+      <div class="prv-ts-rail-foot">Zero third-party cookies • A PROVADIA Production.</div>
+    </aside>
+  </div>
+  <footer class="open-foot">
+    <span>Zero-Login Public SEO Door • <code>/open/pixel-art-palette-quantizer/</code> • $0.00 Forever</span>
+    <span><a href="/tools/">All 120+ Open Tools</a> • <a href="/studio/">Studio #337</a> • Support: <a href="https://t.me/ProvadiaSupportBot">@ProvadiaSupportBot</a> • A PROVADIA Production.</span>
+  </footer>
+  <script type="module" src="/js/provadia_two_speed_public_tool_bar_v82.mjs"></script>
+  <script type="module">
+    const CFG = {"slug":"pixel-art-palette-quantizer","name":"Deterministic K-Palette Pixel-Art Quantizer & Dither Studio","ext":"Dither .PNG","mode":"pixelart","p1":["Pixel Block Size",1,16,4],"p2":["Color Levels / Ch",2,16,5],"p3":["Ordered Dither %",0,100,55],"outMime":"image/png","outExt":"png","desc":"Downsample images into crisp quantized pixel art with Bayer ordered dithering and integer palette quantization."};
+    const canvas = document.getElementById('photoStageCanvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const srcCanvas = document.createElement('canvas');
+    srcCanvas.width = 760; srcCanvas.height = 420;
+    const sctx = srcCanvas.getContext('2d', { willReadFrequently: true });
+    const overCanvas = document.createElement('canvas');
+    overCanvas.width = 760; overCanvas.height = 420;
+    const octx = overCanvas.getContext('2d', { willReadFrequently: true });
+
+    const inp1 = document.getElementById('inpP1');
+    const inp2 = document.getElementById('inpP2');
+    const inp3 = document.getElementById('inpP3');
+
+    function drawCalibrationScene() {
+      const w = srcCanvas.width, h = srcCanvas.height;
+      // Rich tonal sky-to-obsidian studio backdrop
+      const g = sctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#13293d');
+      g.addColorStop(0.5, '#1b3b4b');
+      g.addColorStop(1, '#2b1d2e');
+      sctx.fillStyle = g;
+      sctx.fillRect(0, 0, w, h);
+
+      // Calibration color patches
+      const swatches = ['#e63946','#f4a261','#e9c46a','#2a9d8f','#00b4d8','#7209b7','#f8f9fa','#212529'];
+      for (let i = 0; i < swatches.length; i++) {
+        sctx.fillStyle = swatches[i];
+        sctx.fillRect(28 + i * 44, 26, 36, 36);
+      }
+
+      // Shaded 3D-like tonal sphere on Layer 1
+      const rg = sctx.createRadialGradient(240, 210, 14, 265, 235, 130);
+      rg.addColorStop(0, '#fff8dc');
+      rg.addColorStop(0.45, '#e4c65b');
+      rg.addColorStop(1, '#241909');
+      sctx.fillStyle = rg;
+      sctx.beginPath();
+      sctx.arc(260, 225, 122, 0, Math.PI * 2);
+      sctx.fill();
+
+      // Architectural geometric horizon & grid
+      sctx.strokeStyle = 'rgba(0,229,255,0.42)';
+      sctx.lineWidth = 2;
+      for (let x = 420; x < 730; x += 34) {
+        sctx.beginPath(); sctx.moveTo(x, 86); sctx.lineTo(x, 360); sctx.stroke();
+      }
+      for (let y = 86; y <= 360; y += 34) {
+        sctx.beginPath(); sctx.moveTo(420, y); sctx.lineTo(726, y); sctx.stroke();
+      }
+      sctx.fillStyle = '#f6e298';
+      sctx.font = '800 22px system-ui, sans-serif';
+      sctx.fillText('PROVADIA ' + CFG.ext, 434, 132);
+      sctx.fillStyle = '#80ffdb';
+      sctx.font = '600 13px ui-monospace, monospace';
+      sctx.fillText('LOCAL PIXEL ENGINE • 0 UPLOADS', 434, 158);
+
+      // Overlay layer 2 content for blend-mode compositing
+      octx.clearRect(0, 0, w, h);
+      const og = octx.createLinearGradient(160, 60, 680, 380);
+      og.addColorStop(0, 'rgba(0,229,255,0.85)');
+      og.addColorStop(0.5, 'rgba(228,198,91,0.9)');
+      og.addColorStop(1, 'rgba(46,229,157,0.85)');
+      octx.fillStyle = og;
+      octx.beginPath();
+      octx.moveTo(470, 190); octx.lineTo(690, 190); octx.lineTo(580, 355); octx.closePath();
+      octx.fill();
+    }
+
+    function clamp255(v) { return v < 0 ? 0 : (v > 255 ? 255 : v | 0); }
+
+    function renderProcessed() {
+      const p1 = Number(inp1.value), p2 = Number(inp2.value), p3 = Number(inp3.value);
+      document.getElementById('valP1').textContent = String(p1);
+      document.getElementById('valP2').textContent = String(p2);
+      document.getElementById('valP3').textContent = String(p3);
+
+      const w = canvas.width, h = canvas.height;
+      // Draw checkerboard base so alpha matting is visibly transparent
+      for (let y = 0; y < h; y += 16) {
+        for (let x = 0; x < w; x += 16) {
+          ctx.fillStyle = ((x >> 4) + (y >> 4)) % 2 === 0 ? '#161922' : '#0d0f16';
+          ctx.fillRect(x, y, 16, 16);
+        }
+      }
+
+      const src = sctx.getImageData(0, 0, w, h);
+      const ovr = octx.getImageData(0, 0, w, h);
+      const out = ctx.createImageData(w, h);
+      const sd = src.data, od = ovr.data, dd = out.data;
+      const mode = CFG.mode;
+
+      // Precompute LUT if curves/levels
+      const lut = new Uint8Array(256);
+      for (let i = 0; i < 256; i++) {
+        if (mode === 'curves') {
+          const t = i / 255;
+          let y;
+          if (t < 0.5) {
+            const u = t * 2;
+            y = (1 - u) * (1 - u) * 0 + 2 * (1 - u) * u * (p1 / 128) + u * u * (p2 / 255);
+          } else {
+            const u = (t - 0.5) * 2;
+            y = (1 - u) * (1 - u) * (p2 / 255) + 2 * (1 - u) * u * (p3 / 255) + u * u * 1;
+          }
+          lut[i] = clamp255(y * 255);
+        } else if (mode === 'levels') {
+          const blk = p1, gam = Math.max(0.2, p2 / 100), wht = Math.max(blk + 5, p3);
+          const norm = Math.max(0, Math.min(1, (i - blk) / (wht - blk)));
+          lut[i] = clamp255(Math.pow(norm, 1 / gam) * 255);
+        } else {
+          lut[i] = i;
+        }
+      }
+
+      const keyR = sd[0], keyG = sd[1], keyB = sd[2];
+      const bins = new Uint32Array(64);
+      let lumaSum = 0;
+      let hash = 2166136261 >>> 0;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          let idx = (y * w + x) * 4;
+          let r = sd[idx], g = sd[idx + 1], b = sd[idx + 2], a = sd[idx + 3];
+
+          if (mode === 'liquify') {
+            const cx = w * 0.42, cy = h * 0.52, rad = Math.max(12, p1);
+            const dx = x - cx, dy = y - cy;
+            const dist = Math.hypot(dx, dy);
+            if (dist < rad) {
+              const f = 1 - dist / rad;
+              const scale = 1 - (p2 / 140) * f * f;
+              const ang = (p3 * Math.PI / 180) * f;
+              const ca = Math.cos(ang), sa = Math.sin(ang);
+              const sx = Math.max(0, Math.min(w - 1, Math.round(cx + (dx * ca - dy * sa) * scale)));
+              const sy = Math.max(0, Math.min(h - 1, Math.round(cy + (dx * sa + dy * ca) * scale)));
+              const sIdx = (sy * w + sx) * 4;
+              r = sd[sIdx]; g = sd[sIdx + 1]; b = sd[sIdx + 2];
+            }
+          } else if (mode === 'deskew') {
+            const kx = p1 / 200, ky = p2 / 200;
+            const nx = (x / w - 0.5), ny = (y / h - 0.5);
+            const sx = Math.max(0, Math.min(w - 1, Math.round((nx * (1 + ky * ny) + 0.5) * w)));
+            const sy = Math.max(0, Math.min(h - 1, Math.round((ny * (1 + kx * nx) + 0.5) * h)));
+            const sIdx = (sy * w + sx) * 4;
+            const cBoost = 1 + p3 / 100;
+            r = clamp255((sd[sIdx] - 128) * cBoost + 128);
+            g = clamp255((sd[sIdx + 1] - 128) * cBoost + 128);
+            b = clamp255((sd[sIdx + 2] - 128) * cBoost + 128);
+          } else if (mode === 'seamless') {
+            const sx = p2 ? ((x + (w >> 1)) % w) : x;
+            const sy = p2 ? ((y + (h >> 1)) % h) : y;
+            const sIdx = (sy * w + sx) * 4;
+            const oppIdx = (((y) % h) * w + ((x) % w)) * 4;
+            const bw = Math.max(8, Math.round((p1 / 100) * (w >> 1)));
+            const edge = Math.min(Math.abs(sx - (w >> 1)), Math.abs(sy - (h >> 1)));
+            const mix = edge < bw ? 0.5 * (1 - Math.cos(Math.PI * edge / bw)) : 1;
+            r = clamp255(sd[sIdx] * mix + sd[oppIdx] * (1 - mix));
+            g = clamp255(sd[sIdx + 1] * mix + sd[oppIdx + 1] * (1 - mix));
+            b = clamp255(sd[sIdx + 2] * mix + sd[oppIdx + 2] * (1 - mix));
+          } else if (mode === 'normalmap') {
+            const xm = Math.max(0, x - 1), xp = Math.min(w - 1, x + 1);
+            const ym = Math.max(0, y - 1), yp = Math.min(h - 1, y + 1);
+            const lL = sd[(y * w + xm) * 4] * 0.3 + sd[(y * w + xm) * 4 + 1] * 0.59 + sd[(y * w + xm) * 4 + 2] * 0.11;
+            const lR = sd[(y * w + xp) * 4] * 0.3 + sd[(y * w + xp) * 4 + 1] * 0.59 + sd[(y * w + xp) * 4 + 2] * 0.11;
+            const lU = sd[(ym * w + x) * 4] * 0.3 + sd[(ym * w + x) * 4 + 1] * 0.59 + sd[(ym * w + x) * 4 + 2] * 0.11;
+            const lD = sd[(yp * w + x) * 4] * 0.3 + sd[(yp * w + x) * 4 + 1] * 0.59 + sd[(yp * w + x) * 4 + 2] * 0.11;
+            const str = p1 / 10;
+            let dx = ((lL - lR) / 255) * str;
+            let dy = ((lU - lD) / 255) * str * (p2 ? -1 : 1);
+            const dz = Math.max(0.1, p3 / 35);
+            const len = Math.hypot(dx, dy, dz);
+            r = clamp255((dx / len * 0.5 + 0.5) * 255);
+            g = clamp255((dy / len * 0.5 + 0.5) * 255);
+            b = clamp255((dz / len * 0.5 + 0.5) * 255);
+          } else if (mode === 'sharpen' || mode === 'denoise') {
+            const xm = Math.max(0, x - 1), xp = Math.min(w - 1, x + 1);
+            const ym = Math.max(0, y - 1), yp = Math.min(h - 1, y + 1);
+            const iL = (y * w + xm) * 4, iR = (y * w + xp) * 4, iU = (ym * w + x) * 4, iD = (yp * w + x) * 4;
+            const br = (sd[iL] + sd[iR] + sd[iU] + sd[iD]) >> 2;
+            const bg = (sd[iL + 1] + sd[iR + 1] + sd[iU + 1] + sd[iD + 1]) >> 2;
+            const bb = (sd[iL + 2] + sd[iR + 2] + sd[iU + 2] + sd[iD + 2]) >> 2;
+            if (mode === 'sharpen') {
+              const amt = p1 / 100;
+              r = Math.abs(r - br) >= p2 ? clamp255(r + (r - br) * amt) : r;
+              g = Math.abs(g - bg) >= p2 ? clamp255(g + (g - bg) * amt) : g;
+              b = Math.abs(b - bb) >= p2 ? clamp255(b + (b - bb) * amt) : b;
+            } else {
+              const mix = (p1 / 100) * (Math.abs(r - br) < (120 - p2) ? 0.75 : 0.12);
+              r = clamp255(r * (1 - mix) + br * mix);
+              g = clamp255(g * (1 - mix) + bg * mix);
+              b = clamp255(b * (1 - mix) + bb * mix);
+            }
+          } else if (mode === 'pixelart') {
+            const blk = Math.max(1, p1);
+            const qx = Math.floor(x / blk) * blk, qy = Math.floor(y / blk) * blk;
+            const qIdx = (qy * w + qx) * 4;
+            const step = Math.max(1, Math.floor(255 / Math.max(1, p2 - 1)));
+            const bayer = (((x / blk) & 1) * 2 + ((y / blk) & 1) - 1.5) * (p3 / 6);
+            r = clamp255(Math.round((sd[qIdx] + bayer) / step) * step);
+            g = clamp255(Math.round((sd[qIdx + 1] + bayer) / step) * step);
+            b = clamp255(Math.round((sd[qIdx + 2] + bayer) / step) * step);
+          } else if (mode === 'blend') {
+            const oa = (od[idx + 3] / 255) * (p1 / 100);
+            if (oa > 0) {
+              const or = od[idx], og = od[idx + 1], ob = od[idx + 2];
+              let br = or, bg = og, bb = ob;
+              if (p2 === 1) { br = (r * or) / 255; bg = (g * og) / 255; bb = (b * ob) / 255; }
+              else if (p2 === 2) { br = 255 - ((255 - r) * (255 - or)) / 255; bg = 255 - ((255 - g) * (255 - og)) / 255; bb = 255 - ((255 - b) * (255 - ob)) / 255; }
+              else if (p2 === 3) { br = r < 128 ? (2 * r * or) / 255 : 255 - (2 * (255 - r) * (255 - or)) / 255; bg = g < 128 ? (2 * g * og) / 255 : 255 - (2 * (255 - g) * (255 - og)) / 255; bb = b < 128 ? (2 * b * ob) / 255 : 255 - (2 * (255 - b) * (255 - ob)) / 255; }
+              else if (p2 === 4) { br = Math.abs(r - or); bg = Math.abs(g - og); bb = Math.abs(b - ob); }
+              else if (p2 === 5) { br = Math.max(r, or); bg = Math.max(g, og); bb = Math.max(b, ob); }
+              r = r * (1 - oa) + br * oa;
+              g = g * (1 - oa) + bg * oa;
+              b = b * (1 - oa) + bb * oa;
+            }
+            const cb = 1 + p3 / 100;
+            r = clamp255((r - 128) * cb + 128);
+            g = clamp255((g - 128) * cb + 128);
+            b = clamp255((b - 128) * cb + 128);
+          } else if (mode === 'rawdev' || mode === 'dng2jpg' || mode === 'orient') {
+            const ev = Math.pow(2, (mode === 'orient' ? 0 : p1) / 10);
+            const wb = mode === 'orient' ? p2 : p2;
+            const lift = mode === 'rawdev' ? p3 * 0.45 : 0;
+            r = clamp255(r * ev + wb * 0.9 + lift * (1 - r / 255));
+            g = clamp255(g * ev + lift * (1 - g / 255));
+            b = clamp255(b * ev - wb * 0.9 + lift * (1 - b / 255));
+          } else if (mode === 'zebra') {
+            const gam = Math.max(0.4, p3 / 100);
+            r = clamp255(Math.pow(r / 255, 1 / gam) * 255);
+            g = clamp255(Math.pow(g / 255, 1 / gam) * 255);
+            b = clamp255(Math.pow(b / 255, 1 / gam) * 255);
+            const lum = r * 0.299 + g * 0.587 + b * 0.114;
+            if (lum >= p1 && ((x + y) & 4)) { r = 255; g = 40; b = 90; }
+            else if (lum <= p2 && ((x - y) & 4)) { r = 0; g = 229; b = 255; }
+          } else if (mode === 'bgremove' || mode === 'tiff2png') {
+            const dist = Math.hypot(r - keyR, g - keyG, b - keyB);
+            const tol = mode === 'tiff2png' ? (p3 * 1.4) : p1;
+            const feath = Math.max(1, mode === 'tiff2png' ? 12 : p2);
+            if (dist < tol) a = 0;
+            else if (dist < tol + feath) a = clamp255(((dist - tol) / feath) * 255);
+          } else if (mode === 'curves' || mode === 'levels') {
+            r = lut[r]; g = lut[g]; b = lut[b];
+          } else if (mode === 'splittone') {
+            const lum = (r * 0.299 + g * 0.587 + b * 0.114);
+            if (lum < p3) { r = clamp255(r + p1 * 0.5); b = clamp255(b - p1 * 0.7); }
+            else { r = clamp255(r + p2 * 0.8); g = clamp255(g + p2 * 0.45); b = clamp255(b - p2 * 0.5); }
+          } else if (mode === 'duotone') {
+            const lum = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 255;
+            const sc = Math.max(0, Math.min(1, lum + (p3 / 200) * Math.sin((lum - 0.5) * Math.PI)));
+            const shadows = [[14,28,54],[28,16,46],[10,42,38],[44,18,22],[18,22,28],[24,34,16]][p1 % 6];
+            const mix = p2 / 100;
+            r = clamp255(shadows[0] * (1 - sc) + (246 * mix + 200 * (1 - mix)) * sc);
+            g = clamp255(shadows[1] * (1 - sc) + (226 * mix + 220 * (1 - mix)) * sc);
+            b = clamp255(shadows[2] * (1 - sc) + (152 * mix + 255 * (1 - mix)) * sc);
+          } else if (mode === 'monochrome') {
+            const rw = p1 / 100, gw = p2 / 100, bw = Math.max(0, 1 - rw * 0.5 - gw * 0.5);
+            const sumW = Math.max(0.2, rw + gw + bw);
+            const grain = (((x * 73856093) ^ (y * 19349663)) & 31) - 16;
+            const v = clamp255(((r * rw + g * gw + b * bw) / sumW) + grain * (p3 / 40));
+            r = v; g = v; b = v;
+          } else {
+            const sat = (CFG.mode === 'passthrough' ? p2 : 100) / 100;
+            const lum = r * 0.299 + g * 0.587 + b * 0.114;
+            r = clamp255(lum + (r - lum) * sat);
+            g = clamp255(lum + (g - lum) * sat);
+            b = clamp255(lum + (b - lum) * sat);
+          }
+
+          if (a === 255) {
+            dd[idx] = r; dd[idx + 1] = g; dd[idx + 2] = b; dd[idx + 3] = 255;
+          } else {
+            const ck = (((x >> 4) + (y >> 4)) & 1) ? 13 : 22;
+            const af = a / 255;
+            dd[idx] = clamp255(r * af + ck * (1 - af));
+            dd[idx + 1] = clamp255(g * af + (ck + 2) * (1 - af));
+            dd[idx + 2] = clamp255(b * af + (ck + 8) * (1 - af));
+            dd[idx + 3] = 255;
+          }
+
+          const l = (r * 77 + g * 150 + b * 29) >> 8;
+          lumaSum += l;
+          bins[l >> 2]++;
+          if (((x + y) & 7) === 0) {
+            hash ^= (r | (g << 8) | (b << 16));
+            hash = Math.imul(hash, 16777619) >>> 0;
+          }
+        }
+      }
+
+      ctx.putImageData(out, 0, 0);
+
+      // Post-canvas vector overlays for crop, spritegrid, watermark, curves, ico
+      if (mode === 'crop') {
+        const cw = Math.round(w * (p1 / 100)), ch = Math.round(h * (p2 / 100));
+        const cx = Math.max(0, Math.min(w - cw, Math.round((w - cw) / 2 + (p3 / 100) * w)));
+        const cy = Math.round((h - ch) / 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.52)';
+        ctx.fillRect(0, 0, w, cy);
+        ctx.fillRect(0, cy + ch, w, h - cy - ch);
+        ctx.fillRect(0, cy, cx, ch);
+        ctx.fillRect(cx + cw, cy, w - cx - cw, ch);
+        ctx.strokeStyle = '#f6e298'; ctx.lineWidth = 2;
+        ctx.strokeRect(cx, cy, cw, ch);
+      } else if (mode === 'spritegrid') {
+        const cols = Math.max(1, p1), rows = Math.max(1, p2);
+        const cw = w / cols, ch = h / rows;
+        ctx.strokeStyle = 'rgba(0,229,255,0.8)'; ctx.lineWidth = 1.5;
+        for (let c = 1; c < cols; c++) { ctx.beginPath(); ctx.moveTo(c * cw, 0); ctx.lineTo(c * cw, h); ctx.stroke(); }
+        for (let r0 = 1; r0 < rows; r0++) { ctx.beginPath(); ctx.moveTo(0, r0 * ch); ctx.lineTo(w, r0 * ch); ctx.stroke(); }
+        const act = p3 % (cols * rows);
+        const ac = act % cols, ar = Math.floor(act / cols);
+        ctx.strokeStyle = '#2ee59d'; ctx.lineWidth = 3;
+        ctx.strokeRect(ac * cw + 2, ar * ch + 2, cw - 4, ch - 4);
+      } else if (mode === 'watermark') {
+        ctx.save();
+        ctx.globalAlpha = p1 / 100;
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate((p3 * Math.PI) / 180);
+        ctx.fillStyle = '#f6e298';
+        ctx.font = '800 16px system-ui, sans-serif';
+        const pitch = Math.max(80, p2);
+        for (let yy = -h; yy < h; yy += pitch * 0.65) {
+          for (let xx = -w; xx < w; xx += pitch) {
+            ctx.fillText('PROVADIA PROOF', xx, yy);
+          }
+        }
+        ctx.restore();
+      } else if (mode === 'curves') {
+        ctx.strokeStyle = 'rgba(246,226,152,0.85)'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let i = 0; i < 256; i += 4) {
+          const gx = 24 + (i / 255) * 140;
+          const gy = h - 20 - (lut[i] / 255) * 110;
+          if (i === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+        }
+        ctx.stroke();
+      }
+
+      document.getElementById('kpiDim').textContent = w + ' × ' + h;
+      document.getElementById('kpiLuma').textContent = (lumaSum / (w * h)).toFixed(1) + ' / 255';
+      document.getElementById('kpiHash').textContent = '0x' + hash.toString(16).toUpperCase().padStart(8, '0');
+
+      // Render 64-bin SVG histogram
+      let maxBin = 1;
+      for (let i = 0; i < 64; i++) if (bins[i] > maxBin) maxBin = bins[i];
+      const bars = [];
+      const bw = 760 / 64;
+      for (let i = 0; i < 64; i++) {
+        const bh = Math.max(2, Math.round((bins[i] / maxBin) * 56));
+        bars.push('<rect x="' + (i * bw).toFixed(1) + '" y="' + (62 - bh) + '" width="' + (bw - 1.2).toFixed(1) + '" height="' + bh + '" fill="' + (i > 48 ? '#e4c65b' : '#00e5ff') + '" opacity="0.82"/>');
+      }
+      document.getElementById('histSvg').innerHTML = bars.join('');
+    }
+
+    // Interactive pointer sculpting / clone-stamping / sampling
+    let isDown = false;
+    function handleCanvasPoint(ev) {
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.max(0, Math.min(canvas.width - 1, Math.round(((ev.clientX - rect.left) / Math.max(1, rect.width)) * canvas.width)));
+      const y = Math.max(0, Math.min(canvas.height - 1, Math.round(((ev.clientY - rect.top) / Math.max(1, rect.height)) * canvas.height)));
+      if (CFG.mode === 'clonestamp' && isDown) {
+        const rad = Number(inp1.value), offX = Number(inp2.value);
+        const sx = Math.max(rad, Math.min(canvas.width - rad, x + offX));
+        sctx.save();
+        sctx.beginPath(); sctx.arc(x, y, rad, 0, Math.PI * 2); sctx.clip();
+        sctx.drawImage(srcCanvas, sx - rad, y - rad, rad * 2, rad * 2, x - rad, y - rad, rad * 2, rad * 2);
+        sctx.restore();
+        renderProcessed();
+      } else if (isDown) {
+        octx.fillStyle = 'rgba(0,229,255,0.45)';
+        octx.beginPath(); octx.arc(x, y, 14, 0, Math.PI * 2); octx.fill();
+        sctx.fillStyle = 'rgba(246,226,152,0.35)';
+        sctx.beginPath(); sctx.arc(x, y, 8, 0, Math.PI * 2); sctx.fill();
+        renderProcessed();
+      }
+      const px = ctx.getImageData(x, y, 1, 1).data;
+      const hex = '#' + [px[0], px[1], px[2]].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+      document.getElementById('kpiPointer').textContent = 'XY(' + x + ', ' + y + ') • RGBA(' + px[0] + ',' + px[1] + ',' + px[2] + ',' + px[3] + ') • ' + hex;
+    }
+    canvas.addEventListener('pointerdown', (e) => { isDown = true; handleCanvasPoint(e); });
+    canvas.addEventListener('pointermove', (e) => { if (isDown) handleCanvasPoint(e); });
+    window.addEventListener('pointerup', () => { isDown = false; });
+
+    // Local file loading (0 network uploads)
+    async function loadLocalImageFile(file) {
+      if (!file) return;
+      document.getElementById('fileStatusLabel').textContent = 'Loaded locally: ' + file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB • 0 bytes uploaded)';
+      try {
+        const bmp = await createImageBitmap(file);
+        sctx.clearRect(0, 0, srcCanvas.width, srcCanvas.height);
+        sctx.drawImage(bmp, 0, 0, srcCanvas.width, srcCanvas.height);
+        renderProcessed();
+      } catch (_) {
+        // Raw/PSD binary fallback header visualization in RAM
+        const buf = new Uint8Array(await file.arrayBuffer());
+        for (let i = 0; i < buf.length && i < 760 * 420; i++) {
+          const x = i % 760, y = (i / 760) | 0;
+          sctx.fillStyle = 'rgb(' + buf[i] + ',' + buf[(i + 1) % buf.length] + ',' + buf[(i + 2) % buf.length] + ')';
+          sctx.fillRect(x, y, 2, 2);
+        }
+        renderProcessed();
+      }
+    }
+    document.getElementById('fileInput').addEventListener('change', (e) => loadLocalImageFile(e.target.files[0]));
+    const dropStage = document.getElementById('dropStage');
+    dropStage.addEventListener('dragover', (e) => { e.preventDefault(); dropStage.classList.add('dragover'); });
+    dropStage.addEventListener('dragleave', () => dropStage.classList.remove('dragover'));
+    dropStage.addEventListener('drop', (e) => { e.preventDefault(); dropStage.classList.remove('dragover'); loadLocalImageFile(e.dataTransfer.files[0]); });
+
+    // Binary .ICO or raster Blob export
+    document.getElementById('btnExportFile').addEventListener('click', async () => {
+      let blob;
+      if (CFG.outExt === 'ico') {
+        const c32 = document.createElement('canvas'); c32.width = 32; c32.height = 32;
+        c32.getContext('2d').drawImage(canvas, 0, 0, 32, 32);
+        const pngBlob = await new Promise((r) => c32.toBlob(r, 'image/png'));
+        const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+        const ico = new Uint8Array(22 + pngBytes.length);
+        const dv = new DataView(ico.buffer);
+        dv.setUint16(0, 0, true); dv.setUint16(2, 1, true); dv.setUint16(4, 1, true);
+        ico[6] = 32; ico[7] = 32; ico[8] = 0; ico[9] = 0;
+        dv.setUint16(10, 1, true); dv.setUint16(12, 32, true);
+        dv.setUint32(14, pngBytes.length, true); dv.setUint32(18, 22, true);
+        ico.set(pngBytes, 22);
+        blob = new Blob([ico], { type: 'image/x-icon' });
+      } else {
+        const q = CFG.outMime === 'image/png' ? undefined : Math.max(0.2, Math.min(1, Number(inp3.value) / 100 || 0.9));
+        blob = await new Promise((r) => canvas.toBlob(r, CFG.outMime, q));
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'provadia-' + CFG.slug + '.' + CFG.outExt;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+
+    document.getElementById('btnResetStarter').addEventListener('click', () => { drawCalibrationScene(); renderProcessed(); });
+    [inp1, inp2, inp3].forEach((el) => el.addEventListener('input', renderProcessed));
+
+    drawCalibrationScene();
+    renderProcessed();
+  </script>
+</body>
+</html>
