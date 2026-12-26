@@ -747,7 +747,7 @@ con.close()
 
     return {
       ok: true,
-      version: '2.9.5',
+      version: '2.9.6',
       credit: CREDIT_CHRONICLE,
       retentionPolicy: 'FOREVER_APPEND_ONLY_HASH_CHAINED',
       syntheticDay0Purged: !days.some((d) => d.day_index === 0 || d.sol_usd_micro === '188400000' || d.provadia_pool_lamports === '85420000000'),

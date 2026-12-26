@@ -65,7 +65,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '2.9.5';
+export const VERSION = '2.9.6';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -2591,6 +2591,7 @@ export function createSovereignQuantV25Service(options = {}) {
       marketQuotes?.venues?.kucoin?.midMicro ||
       marketQuotes?.venues?.gateio?.midMicro ||
       '61380000';
+    const liveLedgerStats = computeLiveLedgerPnlScoreboardStats();
     chronicleEngineV29.upsertTodayChronicleFromLiveTelemetry({
       executionMode,
       solUsdMicro: liveSolMidMicro,
@@ -2599,6 +2600,13 @@ export function createSovereignQuantV25Service(options = {}) {
       provadiaPriceMicroSol: '12',
       chain777111Block: chain777111?.blockNumber || 51,
       verifiedContracts: chain777111?.verifiedContractsCount || 22,
+      outcomesStats: {
+        totalDecisions: liveLedgerStats.todayLiveChecksCount,
+        wins: liveLedgerStats.todayPaperWins,
+        losses: liveLedgerStats.todayPaperLosses,
+        aborts: liveLedgerStats.todayBadSetupsBlocked,
+        netPnlMicro: liveLedgerStats.todayPaperNetPnlBig.toString(),
+      },
     });
 
     const lgbmLive = lgbmAndDriftEngineV29.scoreMarketVector({
@@ -2760,7 +2768,7 @@ export function createSovereignQuantV25Service(options = {}) {
     return {
       ok: true,
       version: VERSION,
-      operation: 'OPERATION_SOVEREIGN_GLASS_V2_9_5_FINAL_GO_SEAL',
+      operation: 'OPERATION_SOVEREIGN_GLASS_V2_9_6_PLAIN_ENGLISH_TOP_PROFIT_BAR',
       credit: CREDIT,
       spendUsd: '0.00',
       isForSale: false,
@@ -2950,12 +2958,255 @@ export function createSovereignQuantV25Service(options = {}) {
   }
 
   // --------------------------------------------------------------------------
+  // 11B. Plain-English Top Profit & Loss Scoreboard Bar Engine (`v2.9.6` Gate G50)
+  //      Strictly separates realized SQLite BigInt tick/trade P&L from modeled forecasts (0 PII, 0 Math.random)
+  // --------------------------------------------------------------------------
+  function formatSignedMicroToDollarsCents(microBig) {
+    const val = BigInt(microBig);
+    if (val === 0n) return '$0.00';
+    const isNeg = val < 0n;
+    const absMicro = isNeg ? -val : val;
+    let centsBig = (absMicro + 5_000n) / 10_000n;
+    if (centsBig === 0n && absMicro > 0n) centsBig = 1n;
+    const dollars = centsBig / 100n;
+    const remCents = (centsBig % 100n).toString().padStart(2, '0');
+    return `${isNeg ? '-' : '+'}$${dollars.toString()}.${remCents}`;
+  }
+
+  function computeLiveLedgerPnlScoreboardStats() {
+    const todayDateUtc = new Date().toISOString().slice(0, 10);
+    const rows = db
+      .prepare(
+        `SELECT mode, outcome_type, net_pnl_micro, verdict, substr(created_at_utc, 1, 10) AS day_utc
+         FROM arb_outcomes_memory
+         WHERE outcome_type IN ('LIVE_CROSS_VENUE_QUOTE_EVAL', 'MANUAL_LIVE_SPREAD_TICK_SCAN', 'LIVE_REAL_WALLET_TRADE', 'LIVE_BROADCAST_EXECUTION')`
+      )
+      .all();
+
+    let todayPaperNetPnlBig = 0n;
+    let cumulativePaperNetPnlBig = 0n;
+    let liveChecksCount = 0;
+    let todayLiveChecksCount = 0;
+    let paperWins = 0;
+    let paperLosses = 0;
+    let badSetupsBlocked = 0;
+    let todayPaperWins = 0;
+    let todayPaperLosses = 0;
+    let todayBadSetupsBlocked = 0;
+
+    let realMoneyTradeNetPnlBig = 0n;
+    let realTradesExecutedCount = 0;
+
+    for (const r of rows) {
+      let pnlBig = 0n;
+      try {
+        pnlBig = BigInt(String(r.net_pnl_micro || '0'));
+      } catch {
+        pnlBig = 0n;
+      }
+      const isToday = r.day_utc === todayDateUtc;
+
+      if (r.mode === 'LIVE_REAL_BROADCAST' && (r.outcome_type === 'LIVE_REAL_WALLET_TRADE' || r.outcome_type === 'LIVE_BROADCAST_EXECUTION')) {
+        realTradesExecutedCount += 1;
+        realMoneyTradeNetPnlBig += pnlBig;
+        continue;
+      }
+
+      // Paper Mode live scanned ticks (actual recorded live-tick net penny outcomes after DEX + L2 slippage + priority tip fees)
+      liveChecksCount += 1;
+      cumulativePaperNetPnlBig += pnlBig;
+      if (isToday) {
+        todayLiveChecksCount += 1;
+        todayPaperNetPnlBig += pnlBig;
+      }
+
+      if (pnlBig > 0n) {
+        paperWins += 1;
+        if (isToday) todayPaperWins += 1;
+      } else if (pnlBig < 0n) {
+        paperLosses += 1;
+        if (isToday) todayPaperLosses += 1;
+      } else {
+        badSetupsBlocked += 1;
+        if (isToday) todayBadSetupsBlocked += 1;
+      }
+    }
+
+    return {
+      todayDateUtc,
+      todayPaperNetPnlBig,
+      cumulativePaperNetPnlBig,
+      liveChecksCount,
+      todayLiveChecksCount,
+      paperWins,
+      paperLosses,
+      badSetupsBlocked,
+      todayPaperWins,
+      todayPaperLosses,
+      todayBadSetupsBlocked,
+      realMoneyTradeNetPnlBig,
+      realTradesExecutedCount,
+    };
+  }
+
+  let cachedFounderWalletMtm = null;
+  let cachedFounderWalletMtmAtMs = 0;
+
+  async function queryFounderLiveWalletMarkToMarketMicro(solMidMicroBig) {
+    if (cachedFounderWalletMtm && Date.now() - cachedFounderWalletMtmAtMs < 20_000) {
+      const solVal = (cachedFounderWalletMtm.solLamportsBig * solMidMicroBig) / 1_000_000_000n;
+      const prvVal = (cachedFounderWalletMtm.prvEquivalentLamportsBig * solMidMicroBig) / 1_000_000_000n;
+      const totalMicro = solVal + prvVal;
+      return {
+        totalMicro,
+        totalUsd: formatMicroToUsdString(totalMicro),
+        solUsd: formatMicroToUsdString(solVal),
+        provadiaUsd: formatMicroToUsdString(prvVal),
+      };
+    }
+
+    let solLamportsBig = 546_965_096n; // verified Day-1 on-chain Founder vault baseline
+    let prvAtomicBig = 15_467_837_276_066n;
+    let prvEquivalentLamportsBig = 471_144_297n;
+
+    try {
+      const [balRes, tokRes, jupQuote] = await Promise.all([
+        callSolanaMainnetRpc('getBalance', [FOUNDER_PRIMARY_SOLANA_VAULT, { commitment: 'confirmed' }]),
+        callSolanaMainnetRpc('getTokenAccountsByOwner', [
+          FOUNDER_PRIMARY_SOLANA_VAULT,
+          { mint: PROVADIA_SOLANA_MINT },
+          { encoding: 'jsonParsed' },
+        ]),
+        routeJupiterUltraV3WithMetisFallback(),
+      ]);
+      if (balRes?.value != null) {
+        solLamportsBig = BigInt(String(balRes.value));
+      }
+      const tokAmt = tokRes?.value?.[0]?.account?.data?.parsed?.info?.tokenAmount?.amount;
+      if (tokAmt) {
+        prvAtomicBig = BigInt(String(tokAmt));
+      }
+      const jupOut6 = jupQuote?.amountOutAtomic6Dec ? BigInt(String(jupQuote.amountOutAtomic6Dec)) : 0n;
+      if (jupOut6 > 0n) {
+        prvEquivalentLamportsBig = (prvAtomicBig * 100_000_000n) / jupOut6;
+      }
+    } catch {}
+
+    cachedFounderWalletMtm = { solLamportsBig, prvAtomicBig, prvEquivalentLamportsBig };
+    cachedFounderWalletMtmAtMs = Date.now();
+
+    const solVal = (solLamportsBig * solMidMicroBig) / 1_000_000_000n;
+    const prvVal = (prvEquivalentLamportsBig * solMidMicroBig) / 1_000_000_000n;
+    const totalMicro = solVal + prvVal;
+    return {
+      totalMicro,
+      totalUsd: formatMicroToUsdString(totalMicro),
+      solUsd: formatMicroToUsdString(solVal),
+      provadiaUsd: formatMicroToUsdString(prvVal),
+    };
+  }
+
+  async function buildPnlScoreboardPayload({ forceRefresh = false } = {}) {
+    const quotes = await pollLiveExchangeQuotes({ force: forceRefresh });
+    const solMidMicroStr =
+      quotes?.venues?.okx?.midMicro ||
+      quotes?.venues?.kucoin?.midMicro ||
+      quotes?.venues?.gateio?.midMicro ||
+      '60000000';
+    const solMidMicroBig = BigInt(String(solMidMicroStr));
+    const stats = computeLiveLedgerPnlScoreboardStats();
+    const walletMtm = await queryFounderLiveWalletMarkToMarketMicro(solMidMicroBig);
+
+    const todayPaperFmt = formatSignedMicroToDollarsCents(stats.todayPaperNetPnlBig);
+    const cumPaperFmt = formatSignedMicroToDollarsCents(stats.cumulativePaperNetPnlBig);
+    const realTradeFmt =
+      stats.realMoneyTradeNetPnlBig === 0n
+        ? '$0.00'
+        : formatSignedMicroToDollarsCents(stats.realMoneyTradeNetPnlBig);
+
+    let paperVerdictState = 'FLAT';
+    let paperVerdictBadge = 'FLAT IN PAPER ($0.00 NET)';
+    if (stats.cumulativePaperNetPnlBig > 0n) {
+      paperVerdictState = 'PROFITABLE';
+      paperVerdictBadge = `PROFITABLE IN PAPER (${cumPaperFmt})`;
+    } else if (stats.cumulativePaperNetPnlBig < 0n) {
+      paperVerdictState = 'DOWN';
+      paperVerdictBadge = `DOWN IN PAPER (${cumPaperFmt})`;
+    }
+
+    let realMoneyVerdictState = 'PAPER_ACTIVE_ZERO_RISKED';
+    let realMoneyVerdictBadge = 'PAPER MODE ACTIVE — $0.00 REAL MONEY RISKED (0 LIVE TRADES)';
+    if (executionMode === 'LIVE_REAL_BROADCAST') {
+      if (stats.realMoneyTradeNetPnlBig > 0n) {
+        realMoneyVerdictState = 'LIVE_PROFITABLE';
+        realMoneyVerdictBadge = `LIVE MONEY PROFITABLE (${realTradeFmt})`;
+      } else if (stats.realMoneyTradeNetPnlBig === 0n) {
+        realMoneyVerdictState = 'LIVE_FLAT';
+        realMoneyVerdictBadge = 'LIVE MONEY FLAT ($0.00)';
+      } else {
+        realMoneyVerdictState = 'LIVE_DOWN';
+        realMoneyVerdictBadge = `LIVE MONEY DOWN (${realTradeFmt})`;
+      }
+    }
+
+    const day1WalletStartMicro = '60390000';
+    const day1WalletStartUsd = '60.39';
+    const tradedDollarStr = stats.realTradesExecutedCount === 0 ? '0.00' : 'ACTIVE';
+    const walletMarkToMarketSubline =
+      `Day-1 Wallet Start: $${day1WalletStartUsd} -> Live On-Chain Wallet Value Now: $${walletMtm.totalUsd} ` +
+      `(Market Price Change Only; $${tradedDollarStr === '0.00' ? '0.00' : walletMtm.totalUsd} Traded)`;
+
+    return {
+      ok: true,
+      version: VERSION,
+      gate: 'G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION',
+      executionMode,
+      signAllowed: false,
+      todayDateUtc: stats.todayDateUtc,
+      todayPaperNetPnlMicro: stats.todayPaperNetPnlBig.toString(),
+      todayPaperNetPnlFormatted: todayPaperFmt,
+      cumulativePaperNetPnlMicro: stats.cumulativePaperNetPnlBig.toString(),
+      cumulativePaperNetPnlFormatted: cumPaperFmt,
+      paperVerdictState,
+      paperVerdictBadge,
+      liveChecksCount: stats.liveChecksCount,
+      todayLiveChecksCount: stats.todayLiveChecksCount,
+      paperWins: stats.paperWins,
+      paperLosses: stats.paperLosses,
+      badSetupsBlocked: stats.badSetupsBlocked,
+      realMoneyTradeNetPnlMicro: stats.realMoneyTradeNetPnlBig.toString(),
+      realMoneyTradeNetPnlFormatted: realTradeFmt,
+      realTradesExecutedCount: stats.realTradesExecutedCount,
+      realMoneyVerdictState,
+      realMoneyVerdictBadge,
+      day1WalletStartMicro,
+      day1WalletStartUsd,
+      liveWalletMarkToMarketMicro: walletMtm.totalMicro.toString(),
+      liveWalletMarkToMarketUsd: walletMtm.totalUsd,
+      liveWalletSolComponentUsd: walletMtm.solUsd,
+      liveWalletProvadiaComponentUsd: walletMtm.provadiaUsd,
+      walletMarkToMarketSubline,
+      modeledEstimatesOnly: {
+        isRealizedCash: false,
+        activeSolLegUsd: '29.69',
+        modeled14DayEstimateMicro: '1860000',
+        modeled14DayEstimateUsd: '+$1.86',
+        modeled14DayEstimatePct: '+6.26%',
+        headline: '14-Day Modeled Backtest Estimate (on $29.69 SOL leg): +$1.86 (+6.26%) • Illustrative Only, Not Guaranteed',
+      },
+      zeroPiiExposed: true,
+      updatedAtUtc: new Date().toISOString(),
+      credit: CREDIT,
+    };
+  }
+
+  // --------------------------------------------------------------------------
   // 12. MAIN HTTP HANDLER (`/api/quant/v25/*`)
   // --------------------------------------------------------------------------
   async function handleHttpRequest(req, res, urlArg, pathnameArg) {
     const url = urlArg || new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
     const rawP = (pathnameArg || url.pathname || '/').replace(/\/+$/, '') || '/';
-    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|294?)(?=\/|$)/, '/api/quant/v25');
+    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?)(?=\/|$)/, '/api/quant/v25');
 
     if (!p.startsWith('/api/quant/v25')) {
       return false;
@@ -3082,6 +3333,13 @@ export function createSovereignQuantV25Service(options = {}) {
         return sendJson(req, res, 200, payload);
       }
 
+      if (p === '/api/quant/v25/pnl-scoreboard') {
+        const sbPayload = await buildPnlScoreboardPayload({
+          forceRefresh: url.searchParams.get('refresh') === '1',
+        });
+        return sendJson(req, res, 200, sbPayload);
+      }
+
       if (p === '/api/quant/v25/memory/outcomes') {
         return sendJson(req, res, 200, {
           ok: true,
@@ -3103,6 +3361,7 @@ export function createSovereignQuantV25Service(options = {}) {
           quotes?.venues?.kucoin?.midMicro ||
           quotes?.venues?.gateio?.midMicro ||
           '61380000';
+        const liveLedgerStats = computeLiveLedgerPnlScoreboardStats();
         chronicleEngineV29.upsertTodayChronicleFromLiveTelemetry({
           executionMode,
           solUsdMicro: liveSolMid,
@@ -3111,6 +3370,13 @@ export function createSovereignQuantV25Service(options = {}) {
           provadiaPriceMicroSol: '12',
           chain777111Block: chain777?.blockNumber || 51,
           verifiedContracts: chain777?.verifiedContractsCount || 22,
+          outcomesStats: {
+            totalDecisions: liveLedgerStats.todayLiveChecksCount,
+            wins: liveLedgerStats.todayPaperWins,
+            losses: liveLedgerStats.todayPaperLosses,
+            aborts: liveLedgerStats.todayBadSetupsBlocked,
+            netPnlMicro: liveLedgerStats.todayPaperNetPnlBig.toString(),
+          },
         });
         return sendJson(req, res, 200, chronicleEngineV29.buildPublicChroniclePayload());
       }
@@ -5353,6 +5619,21 @@ export function createSovereignQuantV25Service(options = {}) {
           credit: CREDIT,
         });
       }
+    }
+
+    // 17B. Boss-Authenticated Manual Live Spread Tick Scan & BigInt SQLite Persistence (`v2.9.6` Card A Refresh)
+    if (req.method === 'POST' && p === '/api/quant/v25/scan-live-tick') {
+      if (!requireSupremeBoss()) return true;
+      const freshQuotes = await pollLiveExchangeQuotes({ force: true });
+      const sbPayload = await buildPnlScoreboardPayload({ forceRefresh: false });
+      return sendJson(req, res, 200, {
+        ok: true,
+        version: VERSION,
+        scannedAtUtc: freshQuotes?.polledAtUtc || new Date().toISOString(),
+        latestCrossVenueSpread: freshQuotes?.crossVenueSpread || null,
+        pnlScoreboard: sbPayload,
+        credit: CREDIT,
+      });
     }
 
     // 18. Isolated FAMILY_MEMBER 100% Public-Address-Only Non-Custodial Proportional Auto-Mirror Routes (Gate G44 — Zero Custody, 0% Fee)

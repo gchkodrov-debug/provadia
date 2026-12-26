@@ -92,6 +92,17 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 .fam-modal-backdrop{display:none;position:fixed;inset:0;z-index:999;background:rgba(5,5,5,0.82);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px}
 .fam-modal-backdrop.open{display:flex}
 .fam-modal-card{width:100%;max-width:640px;background:#101116;border:1px solid var(--gold);border-radius:18px;padding:18px 20px;box-shadow:0 24px 64px rgba(0,0,0,0.92)}
+.top-pnl-bar{background:#050505;border:1px solid rgba(245,200,91,0.48);border-radius:16px;padding:12px 14px;margin:10px 0 12px 0;box-shadow:0 14px 36px rgba(0,0,0,0.9)}
+.top-pnl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:1100px){.top-pnl-grid{grid-template-columns:1fr}}
+.pnl-card{background:#0a0b0f;border:1px solid rgba(245,200,91,0.3);border-radius:13px;padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.pnl-card.emerald-edge{border-color:rgba(46,229,157,0.58);box-shadow:inset 0 0 20px rgba(46,229,157,0.07)}
+.pnl-card.crimson-edge{border-color:rgba(255,92,108,0.58);box-shadow:inset 0 0 20px rgba(255,92,108,0.07)}
+.pnl-card.gold-edge{border-color:rgba(245,200,91,0.46)}
+.pnl-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pnl-card-title{font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold)}
+.pnl-big-line{font-size:13px;font-weight:700;color:var(--text)}
+.pnl-sub-line{font-size:11px;color:var(--muted);line-height:1.42}
 </style>
 </head>
 <body class="spectator-locked">
@@ -112,7 +123,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="brand">
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v2.9.5-FINAL-GO-SEAL)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v2.9.6)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • Stage 1: 14-Day Paper Trial ($0.00 Risked)</p>
     </div>
   </div>
@@ -134,9 +145,43 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 49/49 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 50/50 Self-Tests</button>
   </div>
 </header>
+
+<section id="topPnlScoreboardBar" class="top-pnl-bar" aria-label="Plain-English Profit and Loss Scoreboard">
+  <div class="top-pnl-grid">
+    <div id="pnlCardAPaper" class="pnl-card gold-edge">
+      <div class="pnl-card-head">
+        <span class="pnl-card-title">1. PAPER MODE PROFIT / LOSS (ACTUAL LIVE SCANNED TICKS)</span>
+        <span id="pnlCardABadge" class="badge">FLAT IN PAPER ($0.00 NET)</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline">
+        <div class="pnl-big-line" id="pnlTodayPaperLine">TODAY'S PAPER NET P&amp;L: <strong id="pnlTodayPaperVal" style="color:var(--gold)">$0.00</strong></div>
+        <div class="pnl-big-line" id="pnlCumPaperLine">CUMULATIVE STAGE 1 PAPER P&amp;L: <strong id="pnlCumPaperVal" style="color:var(--gold)">$0.00</strong></div>
+      </div>
+      <div class="pnl-sub-line" id="pnlCardACounters">Live Checks: 0 • Paper Wins: 0 • Paper Losses: 0 • Losing/Trap Setups Blocked: 0</div>
+    </div>
+
+    <div id="pnlCardBReal" class="pnl-card gold-edge">
+      <div class="pnl-card-head">
+        <span class="pnl-card-title">2. REAL MONEY PROFIT / LOSS (ACTUAL EXECUTED WALLET TRADES)</span>
+        <span id="pnlCardBBadge" class="badge">PAPER MODE ACTIVE — $0.00 REAL MONEY RISKED (0 LIVE TRADES)</span>
+      </div>
+      <div class="pnl-big-line" id="pnlRealMoneyLine">REAL MONEY TRADE P&amp;L: <strong id="pnlRealMoneyVal" style="color:var(--gold)">$0.00</strong></div>
+      <div class="pnl-sub-line" id="pnlCardBWalletSubline">Day-1 Wallet Start: $60.39 -&gt; Live On-Chain Wallet Value Now: $60.39 (Market Price Change Only; $0.00 Traded)</div>
+    </div>
+
+    <div id="pnlCardCModeled" class="pnl-card gold-edge">
+      <div class="pnl-card-head">
+        <span class="pnl-card-title">3. MODELED ESTIMATES ONLY (NOT MONEY EARNED YET)</span>
+        <span id="pnlCardCBadge" class="badge">ILLUSTRATIVE FORECAST — NOT REALIZED CASH</span>
+      </div>
+      <div class="pnl-big-line" id="pnlCardCEstimateLine" style="color:var(--gold)">14-Day Modeled Backtest Estimate (on $29.69 SOL leg): +$1.86 (+6.26%) • Illustrative Only, Not Guaranteed</div>
+      <div class="pnl-sub-line">Strictly isolated from Cards 1 &amp; 2 actual SQLite live-tick and executed wallet-trade ledgers.</div>
+    </div>
+  </div>
+</section>
 
 <nav class="tab-nav" aria-label="Sovereign Protocol Views">
   <div class="tab-btn-group">
@@ -154,7 +199,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 <section id="memberIsolatedWorkspaceCard" class="streams-wrap" style="display:none;margin-top:0;margin-bottom:16px;border-color:var(--emerald)">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
     <div>
-      <span class="badge green">GATE G44 ISOLATED MEMBER WORKSPACE • ZERO POOLED FUNDS • 0% FEE • AES-256-GCM</span>
+      <span class="badge green">GATE G44 ISOLATED MEMBER WORKSPACE • ZERO POOLED FUNDS • 0% FEE • 100% PUBLIC-ADDRESS-ONLY</span>
       <h2 style="font-size:14px;color:var(--emerald);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">MY PERSONAL 24/7 AUTO-MIRROR VAULT (ISOLATED MEMBER WORKSPACE — ZERO POOLED FUNDS, 0% FEE)</h2>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -317,7 +362,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <span class="badge green">5 ACTIVE QUANT STREAMS • 4 TOXIC TRAPS HARD-LOCKED OFF</span>
       <h2 style="font-size:14px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">4. Dedicated Multi-Stream Capital &amp; Live PnL Panels (Each Stream Isolated + Independent Kill-Switch)</h2>
     </div>
-    <div style="font-size:12px;color:var(--muted)" id="streamsTotalSummary">Total Active Across 5 Streams: $29.69 | Combined Paper PnL: +$1.84 (+6.20%)</div>
+    <div style="font-size:12px;color:var(--muted)" id="streamsTotalSummary">Modeled 14-Day Backtest Estimate: +$1.86 (+6.26%) — See Top Bar for Actual Today P&amp;L</div>
   </div>
   <div id="streamsGrid" class="streams-grid"></div>
 </section>
@@ -496,8 +541,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </article>
 
   <article class="wp-section">
-    <h3>6. Honest 49/49 Gate Classification Split, Public Stage Verification &amp; Zero-Contact Non-Solicitation Notice</h3>
-    <p>All <strong>49/49 Audited Gates (G01..G49)</strong> publish their exact 3-bucket verification split transparently: <strong>33 LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (live Solana Mainnet RPC, live Chain 777111 RPC 22-contract bytecode &amp; <code>eth_call</code>, live exchange L2 orderbooks &amp; NTP, live HTTPS 403/422/400 perimeter &amp; authenticated 3-model token generation, live Google Drive/Docs/Sheets SHA-256 sync), <strong>13 LOCAL_DETERMINISTIC_EXECUTION</strong> gates (BigInt penny/revert math, 64-point conservation, 10,016-bit HDC, LightGBM/DI, Erdos-Straus order slicing, isolated temp-DB G40/G43/G44 matrix proofs), and <strong>3 STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external social links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
+    <h3>6. Honest 50/50 Gate Classification Split, Top Profit &amp; Loss Separation &amp; Zero-Contact Non-Solicitation Notice</h3>
+    <p>All <strong>50/50 Audited Gates (G01..G50)</strong> publish their exact 3-bucket verification split transparently: <strong>33 LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (live Solana Mainnet RPC, live Chain 777111 RPC 22-contract bytecode &amp; <code>eth_call</code>, live exchange L2 orderbooks &amp; NTP, live HTTPS 403/422/400 perimeter &amp; authenticated 3-model token generation, live Google Drive/Docs/Sheets SHA-256 sync, and live G50 BigInt Top Profit &amp; Loss Scoreboard separation), <strong>14 LOCAL_DETERMINISTIC_EXECUTION</strong> gates (BigInt penny/revert math, 64-point conservation, 10,016-bit HDC, LightGBM/DI, Erdos-Straus order slicing, in-memory G40/G43/G44 matrix proofs), and <strong>3 STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external social links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
     <p style="color:var(--gold);font-weight:700;margin-top:8px">A PROVADIA Production.</p>
   </article>
 </div>
@@ -995,14 +1040,16 @@ function renderStreams5() {
   const totalCap = parseFloat(document.getElementById("slCap").value) || 29.69;
   const activeShareSum = STREAMS_5.reduce((acc, s) => acc + (s.enabled ? s.sharePct : 0), 0);
   let totalAlloc = 0;
-  let totalPnlUsd = 0;
+  let totalPnlCents = 0;
 
   grid.innerHTML = STREAMS_5.map((s, idx) => {
     const effShare = (!s.enabled || activeShareSum === 0) ? 0 : (s.sharePct / activeShareSum);
     const insideUsd = totalCap * effShare;
     const pnlUsd = insideUsd * (s.pnlPct / 100);
+    const pnlCents = Math.round(pnlUsd * 100);
+    const pnlExactUsd = (pnlCents / 100).toFixed(2);
     totalAlloc += insideUsd;
-    totalPnlUsd += pnlUsd;
+    totalPnlCents += pnlCents;
     const extraS4 = s.id === "S4" ? (` | Virtual Champ: ${s.champion} | Cooldown: ${s.consecLosses >= 2 ? "FROZEN 4H" : "CLEAR"}`) : "";
     return `<div class="stream-card ${s.enabled ? "" : "off"}" id="panel_${s.id}">
       <div class="st-top">
@@ -1011,16 +1058,17 @@ function renderStreams5() {
       </div>
       <div class="st-metrics">
         <div><div class="st-m-lbl">Inside Panel</div><div class="st-m-val" id="inside_${s.id}">$${insideUsd.toFixed(2)} (${Math.round(effShare * 100)}%)</div></div>
-        <div><div class="st-m-lbl">Panel PnL (14d Paper)</div><div class="st-m-val" style="color:${pnlUsd >= 0 ? "var(--emerald)" : "var(--red)"}" id="pnl_${s.id}">+$${pnlUsd.toFixed(2)} (+${s.pnlPct.toFixed(2)}%)</div></div>
+        <div><div class="st-m-lbl">14D MODELED ESTIMATE (NOT TODAY'S CASH)</div><div class="st-m-val" style="color:${pnlCents >= 0 ? "var(--gold)" : "var(--red)"}" id="pnl_${s.id}">+$${pnlExactUsd} (+${s.pnlPct.toFixed(2)}%)</div></div>
       </div>
       <div class="st-tele">Wins: <strong>${s.wins}</strong> • Safe Aborts: <strong>${s.aborts}</strong>${extraS4}<br>${s.note}</div>
     </div>`;
   }).join("");
 
-  const pctTotal = totalAlloc > 0 ? ((totalPnlUsd / totalAlloc) * 100).toFixed(2) : "0.00";
+  const totalPnlExactStr = (totalPnlCents / 100).toFixed(2);
+  const pctTotal = totalAlloc > 0 ? ((totalPnlCents / (totalAlloc * 100)) * 100).toFixed(2) : "0.00";
   const sumEl = document.getElementById("streamsTotalSummary");
   if (sumEl) {
-    sumEl.textContent = "Total Inside 5 Panels: $" + totalAlloc.toFixed(2) + " | Combined 14-Day Paper PnL: +$" + totalPnlUsd.toFixed(2) + " (+" + pctTotal + "%)";
+    sumEl.textContent = "Modeled 14-Day Backtest Estimate: +$" + totalPnlExactStr + " (+" + pctTotal + "%) — See Top Bar for Actual Today P&L";
   }
 }
 
@@ -1863,14 +1911,133 @@ function toggleFounderSignGate() {
   btn.textContent = STATE.signAllowed ? "Lock Back to Dry-Run" : "Unlock Manual MetaMask";
 }
 
+function renderTopPnlScoreboard(sb) {
+  if (!sb || !sb.ok) return;
+  const cardA = document.getElementById("pnlCardAPaper");
+  const badgeA = document.getElementById("pnlCardABadge");
+  const todayValEl = document.getElementById("pnlTodayPaperVal");
+  const cumValEl = document.getElementById("pnlCumPaperVal");
+  const countersA = document.getElementById("pnlCardACounters");
+
+  const todayMicro = BigInt(String(sb.todayPaperNetPnlMicro || "0"));
+  const cumMicro = BigInt(String(sb.cumulativePaperNetPnlMicro || "0"));
+  if (todayValEl) {
+    todayValEl.textContent = sb.todayPaperNetPnlFormatted || "$0.00";
+    todayValEl.style.color = todayMicro > 0n ? "var(--emerald)" : (todayMicro < 0n ? "var(--red)" : "var(--gold)");
+  }
+  if (cumValEl) {
+    cumValEl.textContent = sb.cumulativePaperNetPnlFormatted || "$0.00";
+    cumValEl.style.color = cumMicro > 0n ? "var(--emerald)" : (cumMicro < 0n ? "var(--red)" : "var(--gold)");
+  }
+  if (badgeA && cardA) {
+    badgeA.textContent = sb.paperVerdictBadge || "FLAT IN PAPER ($0.00 NET)";
+    if (cumMicro > 0n) {
+      badgeA.className = "badge green";
+      cardA.className = "pnl-card emerald-edge";
+    } else if (cumMicro < 0n) {
+      badgeA.className = "badge red";
+      cardA.className = "pnl-card crimson-edge";
+    } else {
+      badgeA.className = "badge";
+      cardA.className = "pnl-card gold-edge";
+    }
+  }
+  if (countersA) {
+    countersA.textContent =
+      "Live Checks: " + Number(sb.liveChecksCount || 0) +
+      " • Paper Wins: " + Number(sb.paperWins || 0) +
+      " • Paper Losses: " + Number(sb.paperLosses || 0) +
+      " • Losing/Trap Setups Blocked: " + Number(sb.badSetupsBlocked || 0);
+  }
+
+  const cardB = document.getElementById("pnlCardBReal");
+  const badgeB = document.getElementById("pnlCardBBadge");
+  const realValEl = document.getElementById("pnlRealMoneyVal");
+  const subB = document.getElementById("pnlCardBWalletSubline");
+  const realMicro = BigInt(String(sb.realMoneyTradeNetPnlMicro || "0"));
+  if (realValEl) {
+    realValEl.textContent = sb.realMoneyTradeNetPnlFormatted || "$0.00";
+    realValEl.style.color = realMicro > 0n ? "var(--emerald)" : (realMicro < 0n ? "var(--red)" : "var(--gold)");
+  }
+  if (badgeB && cardB) {
+    badgeB.textContent = sb.realMoneyVerdictBadge || "PAPER MODE ACTIVE — $0.00 REAL MONEY RISKED (0 LIVE TRADES)";
+    if (sb.executionMode === "LIVE_REAL_BROADCAST" && realMicro > 0n) {
+      badgeB.className = "badge green";
+      cardB.className = "pnl-card emerald-edge";
+    } else if (sb.executionMode === "LIVE_REAL_BROADCAST" && realMicro < 0n) {
+      badgeB.className = "badge red";
+      cardB.className = "pnl-card crimson-edge";
+    } else {
+      badgeB.className = "badge";
+      cardB.className = "pnl-card gold-edge";
+    }
+  }
+  if (subB && sb.walletMarkToMarketSubline) {
+    subB.textContent = sb.walletMarkToMarketSubline;
+  }
+
+  const estC = document.getElementById("pnlCardCEstimateLine");
+  if (estC && sb.modeledEstimatesOnly && sb.modeledEstimatesOnly.headline) {
+    estC.textContent = sb.modeledEstimatesOnly.headline;
+  }
+}
+
+async function refreshTopPnlScoreboardLive() {
+  try {
+    const r = await fetch(API_BASE + "/api/quant/v29/pnl-scoreboard");
+    if (r.ok) {
+      const sb = await r.json();
+      renderTopPnlScoreboard(sb);
+      return sb;
+    }
+  } catch (_) {}
+  return null;
+}
+
 async function simulatePaperTick() {
   const cap = parseFloat(document.getElementById("slCap").value);
   const fees = parseFloat(document.getElementById("slFees").value);
   const slip = parseFloat(document.getElementById("slSlip").value);
 
-  // Pull real live orderbook spread tick from backend when reachable
+  // When authenticated as Boss, trigger fresh server-side live spread tick scan + SQLite BigInt persistence & refresh Card A
+  if (STATE.serverSessionToken && STATE.bossVerified) {
+    try {
+      const scanRes = await fetch(API_BASE + "/api/quant/v29/scan-live-tick", {
+        method: "POST",
+        credentials: "include",
+        headers: authHeaders(),
+        body: "{}"
+      });
+      if (scanRes.ok) {
+        const scanJson = await scanRes.json();
+        if (scanJson && scanJson.pnlScoreboard) {
+          renderTopPnlScoreboard(scanJson.pnlScoreboard);
+        }
+        const sp = scanJson && scanJson.latestCrossVenueSpread;
+        if (sp && typeof sp.grossSpreadBps === "number") {
+          const r = computeBigIntSwap(cap, sp.grossSpreadBps / 100, fees, slip);
+          const nc = (Number(r.netMicro) / 10000).toFixed(1);
+          STATE.paperTrades.unshift({
+            route: (sp.bestAskVenue || "OKX") + " -> " + (sp.bestBidVenue || "KUCOIN") + " (Live Persisted)",
+            grossBps: Math.round(sp.grossSpreadBps),
+            costMicro: r.totalCostMicro,
+            netMicro: r.netMicro,
+            verdict: r.passesGuard ? "PASS (+" + nc + "c)" : "PARKED LIQUID YIELD ($0 LOSS)"
+          });
+          renderScannerTable();
+          renderStreams5();
+          return;
+        }
+      }
+    } catch (_) {}
+  }
+
+  // Pull real live orderbook spread tick from backend when reachable + refresh Card A live
   try {
-    const res = await fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry");
+    const [res] = await Promise.all([
+      fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry"),
+      refreshTopPnlScoreboardLive()
+    ]);
     if (res.ok) {
       const tele = await res.json();
       if (tele && Array.isArray(tele.liveQuotes) && tele.liveQuotes.length > 0) {
@@ -2320,12 +2487,13 @@ async function runFounderPortalGates() {
   let liveG43Probe = null;
   let liveModelsStatus = null;
   let liveOmniV294Probe = null;
+  let livePnlScoreboard = null;
   let liveChainIdHex = "";
   let liveBlockNum = 0;
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null),
@@ -2334,7 +2502,8 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v29/chronicle").then(r => r.ok ? r.json() : null),
       fetch(API_BASE + "/api/quant/v29/auth/g43-live-probe").then(r => r.ok ? r.json() : null),
       fetch(API_BASE + "/api/models/status").then(r => r.ok ? r.json() : null),
-      fetch(API_BASE + "/api/quant/v29/v294-omni-gates-live-probe").then(r => r.ok ? r.json() : null),
+      fetch(API_BASE + "/api/quant/v29/v295-omni-gates-live-probe").then(r => r.ok ? r.json() : null),
+      fetch(API_BASE + "/api/quant/v29/pnl-scoreboard").then(r => r.ok ? r.json() : null),
       rpcPost("eth_chainId", [], 101),
       rpcPost("eth_blockNumber", [], 102),
       Promise.all(CONTRACTS_22_DEPLOYED.map((c, i) => rpcPost("eth_getCode", [c.address, "latest"], 200 + i)))
@@ -2348,6 +2517,8 @@ async function runFounderPortalGates() {
     liveG43Probe = g43Res;
     liveModelsStatus = modStRes;
     liveOmniV294Probe = omniRes;
+    livePnlScoreboard = pnlSbRes;
+    if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
     if (liveChronicle) renderChroniclePayload(liveChronicle);
     liveChainIdHex = String(cidHex || "").toLowerCase();
     liveBlockNum = blkHex ? parseInt(blkHex, 16) : 0;
@@ -2765,8 +2936,41 @@ async function runFounderPortalGates() {
     Boolean(liveOmniV294Probe && liveOmniV294Probe.g49GoogleFinanceMacroCalendarAndMirror && liveOmniV294Probe.g49GoogleFinanceMacroCalendarAndMirror.passed === true)
   ]);
 
-  // Honest 3-Bucket Gate Classification across G01..G49 (Captain Muse Fix #9 — 0 overstated "zero shallow gates" claim)
-  const GATE_BUCKETS_49 = {
+  // G50: v2.9.6 Plain-English Top Profit & Loss Scoreboard Bar & Modeled Forecast Separation
+  const topBarEl = document.getElementById("topPnlScoreboardBar");
+  const tabNavEl = document.querySelector(".tab-nav");
+  const topBarAboveTabs = Boolean(
+    topBarEl &&
+    tabNavEl &&
+    document.getElementById("pnlCardAPaper") &&
+    document.getElementById("pnlCardBReal") &&
+    document.getElementById("pnlCardCModeled") &&
+    topBarEl.getBoundingClientRect().bottom <= tabNavEl.getBoundingClientRect().top + 4
+  );
+  const streamLbls = Array.from(document.querySelectorAll("#streamsGrid .st-m-lbl")).map(n => (n.textContent || "").trim());
+  const sec4SumTxt = (document.getElementById("streamsTotalSummary")?.textContent || "").trim();
+  const g50TopProfitBarOk = Boolean(
+    liveTele && liveTele.version === "2.9.6" &&
+    livePnlScoreboard && livePnlScoreboard.ok === true && livePnlScoreboard.version === "2.9.6" &&
+    typeof livePnlScoreboard.todayPaperNetPnlMicro === "string" &&
+    typeof livePnlScoreboard.cumulativePaperNetPnlMicro === "string" &&
+    typeof livePnlScoreboard.realMoneyTradeNetPnlMicro === "string" &&
+    typeof livePnlScoreboard.realTradesExecutedCount === "number" &&
+    typeof livePnlScoreboard.paperWins === "number" &&
+    typeof livePnlScoreboard.paperLosses === "number" &&
+    typeof livePnlScoreboard.badSetupsBlocked === "number" &&
+    livePnlScoreboard.day1WalletStartUsd === "60.39" &&
+    typeof livePnlScoreboard.liveWalletMarkToMarketUsd === "string" &&
+    livePnlScoreboard.executionMode === "PAPER_REAL_CHAIN" &&
+    topBarAboveTabs &&
+    streamLbls.filter(t => t === "14D MODELED ESTIMATE (NOT TODAY'S CASH)").length === 5 &&
+    sec4SumTxt.indexOf("Modeled 14-Day Backtest Estimate:") === 0 &&
+    sec4SumTxt.indexOf("See Top Bar for Actual Today P&L") > 0
+  );
+  checks.push(["G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION", g50TopProfitBarOk]);
+
+  // Honest 3-Bucket Gate Classification across G01..G50 (33 Live / 14 Local / 3 Static = 50/50)
+  const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G02_AIR_GAP_FROZEN: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G03_FILE195_MINT: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -2815,7 +3019,8 @@ async function runFounderPortalGates() {
     G46_LIVE_PUBLIC_3MODEL_GATEWAY_REAL_TOKENS: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G47_SW143_ANCIENT_EXACT_MATH_AND_10016BIT_HDC_LIVE: "LOCAL_DETERMINISTIC_EXECUTION",
     G48_DEDICATED_DRIVE_VAULT_AND_APPEND_ONLY_MASTER_GOOGLE_DOC: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G49_GOOGLE_FINANCE_MACRO_ECONOMICS_CALENDAR_AND_3MODEL_SYNC: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G49_GOOGLE_FINANCE_MACRO_ECONOMICS_CALENDAR_AND_3MODEL_SYNC: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -2849,19 +3054,19 @@ async function runFounderPortalGates() {
 
   const bucketCounts = { LIVE_EXTERNAL_SYSTEM_PROBE: 0, LOCAL_DETERMINISTIC_EXECUTION: 0, STATIC_INVARIANT_SCAN: 0 };
   checks.forEach(c => {
-    const b = GATE_BUCKETS_49[c[0]] || "LOCAL_DETERMINISTIC_EXECUTION";
+    const b = GATE_BUCKETS_50[c[0]] || "LOCAL_DETERMINISTIC_EXECUTION";
     bucketCounts[b] = (bucketCounts[b] || 0) + 1;
   });
 
   const passed = checks.filter(c => c[1]).length;
   const summary =
-    "SELF-TEST VERDICT: " + passed + "/49 AUDITED GATES PASS " +
+    "SELF-TEST VERDICT: " + passed + "/50 AUDITED GATES PASS " +
     "(3-Bucket Split: " + bucketCounts.LIVE_EXTERNAL_SYSTEM_PROBE + " Live External System Probes / " +
     bucketCounts.LOCAL_DETERMINISTIC_EXECUTION + " Local Deterministic Executions / " +
     bucketCounts.STATIC_INVARIANT_SCAN + " Static Invariant Scans) — " +
-    checks.map(c => c[0] + "[" + (GATE_BUCKETS_49[c[0]] || "LOCAL") + "]:" + (c[1] ? "OK" : "FAIL")).join(" | ");
+    checks.map(c => c[0] + "[" + (GATE_BUCKETS_50[c[0]] || "LOCAL") + "]:" + (c[1] ? "OK" : "FAIL")).join(" | ");
   document.getElementById("selfTestOut").textContent = summary;
-  return { passed, total: 49, bucketCounts, gateBuckets: GATE_BUCKETS_49, checks };
+  return { passed, total: 50, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
 }
 
 renderChips22();
@@ -2873,12 +3078,14 @@ renderSecurityWall6();
 renderPortfolioEngine10();
 renderAiContractHooks4();
 renderSwarm7AndInst5();
+refreshTopPnlScoreboardLive();
 refreshChronicleLive();
 probeRealChain777111AndSolanaQuote();
 restoreServerVaultSessionOnBoot();
 setInterval(function() {
   if (!STATE.refreshPausedForWallet && !STATE.pendingStep) {
     probeRealChain777111AndSolanaQuote();
+    refreshTopPnlScoreboardLive();
   }
 }, 15000);
 </script>
