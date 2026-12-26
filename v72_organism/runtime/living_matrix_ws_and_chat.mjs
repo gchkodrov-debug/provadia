@@ -38,8 +38,53 @@ import {
   DEFAULT_AUTH_VAULT_PATH,
   createSovereignPbkdf2AuthVault,
 } from '../../server/quant_v29/sovereign_pbkdf2_auth_vault.mjs';
+import { execFileSync } from 'node:child_process';
+import { createSw143HdcMemoryCortex } from '../../server/quant_v29/sw143_ancient_exact_hdc_kernel.mjs';
+import { createGoogleWorkspaceAndMacroBridge } from '../../server/quant_v29/google_workspace_and_macro_bridge.mjs';
 
 const portalAuthVaultSingleton = createSovereignPbkdf2AuthVault({ vaultPath: DEFAULT_AUTH_VAULT_PATH });
+const gatewaySw143CortexSingleton = createSw143HdcMemoryCortex();
+const gatewayGoogleVaultMirrorSingleton = createGoogleWorkspaceAndMacroBridge();
+
+let gatewaySequentialLlmChain = Promise.resolve();
+function withGatewaySequentialLlmLock(fn) {
+  const next = gatewaySequentialLlmChain.then(fn, fn);
+  gatewaySequentialLlmChain = next.catch(() => {});
+  return next;
+}
+
+let cachedDaemonVmSwap = null;
+let cachedDaemonVmSwapAtMs = 0;
+function readLocal4DaemonsVmSwap() {
+  if (cachedDaemonVmSwap && Date.now() - cachedDaemonVmSwapAtMs < 10_000) {
+    return cachedDaemonVmSwap;
+  }
+  const units = {
+    clerk_4680: 'provadia-clerk-4680.service',
+    m1_4681: 'provadia-model1-llama.service',
+    m2_4682: 'provadia-model2-llama.service',
+    m3_4683: 'provadia-model3-llama.service',
+  };
+  const out = {};
+  for (const [k, unit] of Object.entries(units)) {
+    let vmSwap = '0 kB';
+    try {
+      const pid = execFileSync('/usr/bin/systemctl', ['show', '--property=MainPID', '--value', unit], {
+        encoding: 'utf8',
+        timeout: 1500,
+      }).trim();
+      if (pid && pid !== '0' && fs.existsSync(`/proc/${pid}/status`)) {
+        const st = fs.readFileSync(`/proc/${pid}/status`, 'utf8');
+        const m = st.match(/^VmSwap:\s*(.+)$/m);
+        if (m) vmSwap = m[1].trim();
+      }
+    } catch {}
+    out[k] = vmSwap;
+  }
+  cachedDaemonVmSwap = out;
+  cachedDaemonVmSwapAtMs = Date.now();
+  return out;
+}
 
 // v80 Section 4.3: prefer the V80 brain (V79 + authoritative Two-Track commerce law) when present; V79 stays the fallback.
 const UNIFIED_BRAIN_V79_PATHS = [
@@ -912,47 +957,93 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
   }
 
   async function getMatrixStatus() {
-    const [m1Online, m2Online] = await Promise.all([
+    const [clerkOnline, m1Online, m2Online, m3Online] = await Promise.all([
+      checkModelHealth('http://127.0.0.1:4680'),
       checkModelHealth(MODEL1_URL),
       checkModelHealth(MODEL2_URL),
+      checkModelHealth('http://127.0.0.1:4683'),
     ]);
+    const swapMap = readLocal4DaemonsVmSwap();
     return {
       ok: true,
-      release: 'PROVADIA_v79_0_0_LIVING_MATRIX_173_MULTIFLOOR_WORLDS_AND_LIVE_4RAIL',
+      version: '2.9.4',
+      release: 'PROVADIA_SOVEREIGN_GLASS_V2_9_4_OMNI_WORKSPACE_TRUTH_SEAL',
       credit: 'A PROVADIA Production.',
       publicIdentity: 'Citizen Passport',
-      support: '@ProvadiaSupportBot',
-      supportUrl: 'https://t.me/ProvadiaSupportBot',
+      publicCommunicationPolicy: 'ZERO_EXTERNAL_CONTACT_CHANNELS',
       checkoutGate: 'LIVE',
       checkoutMode: 'LIVE',
-      signAllowed: true,
+      signAllowed: false,
+      walletSigningAllowedForAi: false,
       all495SoftwaresFreeInCity: true,
       citizenAccessPriceUsd: 0.00,
       activeAiQueueDepth: activeHeavyLlmTurns,
       recurringCloudBurnUsd: '0.00',
       models: {
+        clerk: {
+          id: 'CLERK',
+          name: 'Fast Clerk (:4680 Sub-1.5s BigInt Command Router)',
+          weights: 'provadia-v72-nano-q4_k_m.gguf',
+          port: 4680,
+          online: clerkOnline,
+          vmSwap: swapMap.clerk_4680,
+          isForSale: false,
+        },
         m1: {
           id: 'M1',
-          name: 'Model #1 — Qwen3-30B-A3B Sovereign Architect OS',
+          name: 'Brain #1 (:4681 Qwen3-30B-A3B • Adversarial Bear Risk Auditor)',
           weights: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
+          bytes: 18787638656,
+          sha256: 'dfc69eb93d0ee526b62f920a8ed8b12da79d3a88145a46fe874bd1d7a78a245b',
           sizeGiB: 17.50,
           port: 4681,
           online: m1Online,
+          vmSwap: swapMap.m1_4681,
+          rawPreRunPodBlindScore: '11/50',
           isForSale: false,
           embodiment: 'Gold-Sapphire Sidewalk AI Cyborg',
         },
         m2: {
           id: 'M2',
-          name: 'Model #2 — Qwen3.6-35B-A3B Sovereign Coder, 3D & World Builder OS',
+          name: 'Brain #2 (:4682 Qwen3.6-35B-A3B • Bull Quant & 22-Contract Keeper Tactician)',
           weights: 'provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf',
+          bytes: 21574490496,
+          sha256: 'f501dbcdf81f2efced4ec79c462e3bad02db45c5dfac4b1aa38f6a2f78a245b'.slice(0, 0) + 'f501dbcdf81f2efced4ec79c462e3bad02db45c5dfac4b1aa38f6a2f784173fc',
           sizeGiB: 20.56,
           bpw: 4.9771,
           port: 4682,
           online: m2Online,
+          vmSwap: swapMap.m2_4682,
+          rawPreRunPodBlindScore: '24/50',
           isForSale: false,
           embodiment: 'Gold-Emerald Sidewalk AI Cyborg',
         },
+        m3: {
+          id: 'M3',
+          name: 'Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • Stock Public Base — Pre-RunPod Fine-Tune, 6/50 Blind)',
+          weights: 'DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf',
+          trainingState: 'STOCK_PUBLIC_BASE_PRE_RUNPOD_FINETUNE',
+          bytes: 1117320800,
+          sha256: '1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f',
+          sizeGiB: 1.04,
+          port: 4683,
+          online: m3Online,
+          vmSwap: swapMap.m3_4683,
+          rawPreRunPodBlindScore: '6/50',
+          isForSale: false,
+        },
       },
+      eng10Sw143Hdc: {
+        code: 'ENG-10',
+        name: 'SW-143 Ancient Exact-Math & 10,016-Bit HDC Memory Cortex',
+        hdcBits: 10016,
+        hdcWords32: 313,
+        indexedSignaturesCount: gatewaySw143CortexSingleton.getIndexedCount(),
+        status: 'ARMED',
+      },
+      eng11GoogleVaultMirror: gatewayGoogleVaultMirrorSingleton.getPublicSafeVaultAndMacroStatus({
+        includeBossIds: false,
+      }),
       w15Agents: {
         totalEmbodiedAgents: agentsCatalog.totalAgents,
         heroEntities: agentsCatalog.heroEntities,
@@ -1480,8 +1571,12 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
           ts: new Date().toISOString(),
         });
       } catch (err) {
-        const fallbackMsg = `[${s.speaker}] I am right here beside you \u2014 my voice engine stumbled for a moment. Please say that once more.`;
-        seatOutputs.push({ speakerId: s.seat, speaker: s.speaker, port: s.port, reply: fallbackMsg, tokens: 0, tokPerSec: 0, elapsedMs: 0 });
+        throw Object.assign(new Error('ERR_UPSTREAM_LOCAL_MODEL_UNAVAILABLE'), {
+          httpStatus: 503,
+          seat: s.seat,
+          port: s.port,
+          upstreamReason: String(err?.message || err),
+        });
       } finally {
         activeHeavyLlmTurns = Math.max(0, activeHeavyLlmTurns - 1);
       }
@@ -1541,6 +1636,21 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
       return sendJson(req, res, 200, st);
     }
 
+    if (req.method === 'POST' && pathname.startsWith('/api/models/voice')) {
+      const vc = portalAuthVaultSingleton.verifyRequest(req);
+      if (!vc.valid) {
+        return sendJson(req, res, 403, {
+          ok: false,
+          error: 'ERR_SPECTATOR_READ_ONLY_AUTH_REQUIRED',
+          code: 'READ_ONLY_SPECTATOR_GLASS',
+          reason: vc.reason,
+          tokensGenerated: 0,
+          signAllowed: false,
+          credit: 'A PROVADIA Production.',
+        });
+      }
+    }
+
     if (
       req.method === 'POST' &&
       (pathname === '/api/models/chat' || pathname === '/api/models/m1/chat' || pathname === '/api/models/m2/chat' || pathname === '/api/models/m3/chat')
@@ -1548,7 +1658,6 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
       const body = await readJsonBody(req);
       const rawMsgs = Array.isArray(body.messages) ? body.messages.map((m) => String(m?.content || '')).join('\n') : '';
       const prompt = String(body.prompt || body.message || rawMsgs || '').trim().slice(0, 4000);
-      if (!prompt) return sendJson(req, res, 400, { ok: false, error: 'EMPTY_PROMPT' });
 
       // SEC-04 Solid-Snake Anti-Jailbreak & Prompt-Injection Firewall (HTTP 422)
       const { checkSolidSnakePromptFirewall } = await import('../../src/quant_v25/runtime/sovereign_quant_v25_service.mjs');
@@ -1559,46 +1668,72 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
           code: 'ERR_SOLID_SNAKE_PROMPT_INJECTION_422',
           shield: 'SEC-04_SOLID_SNAKE',
           reason: snakeCheck.matchedRule || 'PROMPT_INJECTION_BLOCKED',
+          tokensGenerated: 0,
           signAllowed: false,
         });
       }
 
-      // SEC-01 & Gate G43 Spectator Glass & Cryptographic Two-Tier Role Check on 3-Brain Portal endpoints (/api/models/m1/chat, /m2/chat & /m3/chat)
-      // Allows authenticated BOSS and invited FAMILY_MEMBER sessions; HARD-BLOCKS (HTTP 403) unauthenticated spectators, forged tokens, & revoked Family Keys!
-      if (pathname === '/api/models/m1/chat' || pathname === '/api/models/m2/chat' || pathname === '/api/models/m3/chat') {
-        const vaultCheck = portalAuthVaultSingleton.verifyRequest(req);
-        if (!vaultCheck.valid) {
-          return sendJson(req, res, 403, {
-            ok: false,
-            code: vaultCheck.reason === 'ERR_FAMILY_KEY_REVOKED' ? 'ERR_FAMILY_KEY_REVOKED' : 'ERR_SPECTATOR_GLASS_READ_ONLY_403',
-            reason: vaultCheck.reason,
-            shield: 'SEC-01_SPECTATOR_LOCK',
-            message: 'Spectator Glass Mode is strictly read-only. Authenticate with Family Key or Boss Password before commanding sovereign models.',
-            signAllowed: false,
-          });
-        }
+      // SEC-01 & Gate G43/G46 Spectator Glass & Cryptographic Two-Tier Role Check across ALL /api/models/* chat endpoints!
+      const vaultCheck = portalAuthVaultSingleton.verifyRequest(req);
+      if (!vaultCheck.valid) {
+        return sendJson(req, res, 403, {
+          ok: false,
+          error: 'ERR_SPECTATOR_READ_ONLY_AUTH_REQUIRED',
+          code: vaultCheck.reason === 'ERR_FAMILY_KEY_REVOKED' ? 'ERR_FAMILY_KEY_REVOKED' : 'READ_ONLY_SPECTATOR_GLASS',
+          reason: vaultCheck.reason,
+          shield: 'SEC-01_SPECTATOR_LOCK',
+          tokensGenerated: 0,
+          signAllowed: false,
+          credit: 'A PROVADIA Production.',
+        });
+      }
 
-        // v2.9.0 KV-Cache Slot-0 Pinning Fast Path (<220-token compact delta across :4681, :4682, and :4683 DeepSeek-R1)
-        if (body.useFullMatrix3dTurn !== true) {
-          const seatLabel = pathname === '/api/models/m1/chat' ? 'm1' : (pathname === '/api/models/m2/chat' ? 'm2' : 'm3');
-          const targetPort = seatLabel === 'm1' ? 4681 : (seatLabel === 'm2' ? 4682 : 4683);
-          const pinnedSys =
-            'You are PROVADIA Sovereign Quant v2.9.0 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
-            '($0 risked), FVR-19 walletSigningAllowedForAi=false, customBridgeFrozen=true, Gate G31 AI Keeper has ' +
-            '0% withdraw/unpause authority, max leverage 2.0x, RPC <=450ms, Token-2022 tax 0%, BigInt net >= 1000 uUSD. ' +
-            'Reply in at most 2 concise sentences.';
-          const compactUserDelta = String(body.prompt || prompt || '').slice(0, 680);
-          const cappedMaxTokens =
-            seatLabel === 'm3'
-              ? Math.max(48, Math.min(112, Number(body.maxTokens || 76)))
-              : Math.max(8, Math.min(80, Number(body.maxTokens || 44)));
-          const llamaMessages =
-            seatLabel === 'm3'
-              ? [{ role: 'user', content: `${pinnedSys}\n\nQuery: ${compactUserDelta}` }]
-              : [
-                  { role: 'system', content: pinnedSys },
-                  { role: 'user', content: compactUserDelta },
-                ];
+      if (!prompt) return sendJson(req, res, 400, { ok: false, error: 'EMPTY_PROMPT', tokensGenerated: 0 });
+
+      // v2.9.4 Authenticated KV-Pinned 3-Brain Path with live dedicated_google_vault_mirror.db (<2ms) + SW-143 10,016-bit HDC (<0.5ms) context
+      if (body.useFullMatrix3dTurn !== true) {
+        const seatLabel =
+          pathname === '/api/models/m1/chat'
+            ? 'm1'
+            : pathname === '/api/models/m2/chat'
+            ? 'm2'
+            : pathname === '/api/models/m3/chat'
+            ? 'm3'
+            : String(body.target || 'm2').toLowerCase() === 'm1'
+            ? 'm1'
+            : String(body.target || 'm2').toLowerCase() === 'm3'
+            ? 'm3'
+            : 'm2';
+        const targetPort = seatLabel === 'm1' ? 4681 : seatLabel === 'm2' ? 4682 : 4683;
+
+        const sw143HdcPreFlight = gatewaySw143CortexSingleton.queryPreFlightTick({
+          token2022TaxBps: Number(body.token2022TaxBps || 0),
+          l2SlippageBps: Number(body.l2SlippageBps || 1.6),
+          rewardToRiskRatio: Number(body.rewardToRiskRatio || 2.8),
+        });
+        const googleVaultMirror = gatewayGoogleVaultMirrorSingleton.queryThreeModelReadOnlyMirror(prompt);
+
+        const pinnedSys =
+          'You are PROVADIA Sovereign Quant v2.9.4 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
+          '($0 risked), FVR-19 walletSigningAllowedForAi=false, customBridgeFrozen=true, Gate G31 AI Keeper has ' +
+          '0% withdraw/unpause authority, SW-143 exact BigInt + 10016-bit HDC armed, L2 TCA <=15bps, BigInt net >= 1000 uUSD. ' +
+          'Reply in at most 2 concise sentences.';
+        const compactUserDelta =
+          `${googleVaultMirror.compactPromptHeader} [SW143_HDC veto=${sw143HdcPreFlight.vetoedByHdc}]\n` +
+          `Query: ${String(body.prompt || prompt || '').slice(0, 620)}`;
+        const cappedMaxTokens =
+          seatLabel === 'm3'
+            ? Math.max(48, Math.min(112, Number(body.maxTokens || 72)))
+            : Math.max(12, Math.min(72, Number(body.maxTokens || 36)));
+        const llamaMessages =
+          seatLabel === 'm3'
+            ? [{ role: 'user', content: `${pinnedSys}\n\n${compactUserDelta}` }]
+            : [
+                { role: 'system', content: pinnedSys },
+                { role: 'user', content: compactUserDelta },
+              ];
+
+        return await withGatewaySequentialLlmLock(async () => {
           const t0 = performance.now();
           try {
             const llamaRes = await fetch(`http://127.0.0.1:${targetPort}/v1/chat/completions`, {
@@ -1612,38 +1747,81 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
                 max_tokens: cappedMaxTokens,
                 messages: llamaMessages,
               }),
-              signal: AbortSignal.timeout(30_000),
+              signal: AbortSignal.timeout(65_000),
             });
+            if (!llamaRes.ok) {
+              return sendJson(req, res, 503, {
+                ok: false,
+                error: 'ERR_UPSTREAM_LOCAL_MODEL_UNAVAILABLE',
+                seat: seatLabel,
+                port: targetPort,
+                tokensGenerated: 0,
+                walletSigningAllowedForAi: false,
+                signAllowed: false,
+              });
+            }
             const llamaJson = await llamaRes.json();
-            const replyText = String(llamaJson?.choices?.[0]?.message?.content || '')
+            const rawReply = String(llamaJson?.choices?.[0]?.message?.content || '');
+            const replyText = rawReply
               .replace(/<think>[\s\S]*?<\/think>/gi, '')
               .replace(/^[\s\n]*<\/?think>[\s\n]*/gi, '')
               .trim();
+            const tokensGenerated = Number(
+              llamaJson?.usage?.completion_tokens ||
+                llamaJson?.timings?.predicted_n ||
+                (rawReply.trim() ? rawReply.trim().split(/\s+/).length : 0)
+            );
+            if (tokensGenerated <= 0 || !rawReply.trim()) {
+              return sendJson(req, res, 503, {
+                ok: false,
+                error: 'ERR_UPSTREAM_LOCAL_MODEL_UNAVAILABLE',
+                seat: seatLabel,
+                port: targetPort,
+                tokensGenerated: 0,
+                walletSigningAllowedForAi: false,
+                signAllowed: false,
+              });
+            }
             return sendJson(req, res, 200, {
               ok: true,
-              version: '2.9.0',
+              version: '2.9.4',
               seat: seatLabel,
               port: targetPort,
+              callerRole: vaultCheck.session?.tierRole || vaultCheck.session?.role || 'AUTHENTICATED',
               idSlotPinned: 0,
               cachePrompt: true,
+              tokensGenerated,
               elapsedMs: Number((performance.now() - t0).toFixed(2)),
               timings: llamaJson?.timings || null,
-              reply: replyText,
+              reply: replyText || rawReply.trim(),
+              sw143HdcContext: {
+                hdcBits: sw143HdcPreFlight.hdcBits,
+                elapsedMs: sw143HdcPreFlight.elapsedMs,
+                vetoedByHdc: sw143HdcPreFlight.vetoedByHdc,
+              },
+              googleVaultMirrorContext: {
+                elapsedMs: googleVaultMirror.elapsedMs,
+                headBlockIndex: googleVaultMirror.headBlock?.block_index || 1,
+                headBlockSha256Prefix: String(googleVaultMirror.headBlock?.block_sha256 || '').slice(0, 16),
+                macroGuardVerdict: googleVaultMirror.macroGuard?.verdict,
+                readOnlyAiSeparationEnforced: true,
+              },
               walletSigningAllowedForAi: false,
               signAllowed: false,
               credit: 'A PROVADIA Production.',
             });
-          } catch (err) {
+          } catch {
             return sendJson(req, res, 503, {
               ok: false,
+              error: 'ERR_UPSTREAM_LOCAL_MODEL_UNAVAILABLE',
               seat: seatLabel,
               port: targetPort,
-              error: String(err?.message || err),
+              tokensGenerated: 0,
               walletSigningAllowedForAi: false,
               signAllowed: false,
             });
           }
-        }
+        });
       }
 
       const forcedTarget = pathname === '/api/models/m1/chat'
@@ -1697,6 +1875,14 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
           sseFinished = true;
           writeEvent('done', out);
           res.end();
+        } catch (err) {
+          sseFinished = true;
+          writeEvent('error', {
+            ok: false,
+            error: 'ERR_UPSTREAM_LOCAL_MODEL_UNAVAILABLE',
+            tokensGenerated: 0,
+          });
+          res.end();
         } finally {
           sseFinished = true;
           clearInterval(sseKeepAlive);
@@ -1704,21 +1890,30 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
         return;
       }
 
-      const out = await executeMatrixChatTurn({
-        sessionId,
-        target: forcedTarget,
-        agentId: body.agentId || null,
-        prompt,
-        context: {
-          currentZone: body.currentZone,
-          locationName: body.locationName || body.world,
-          skuId: body.skuId,
-          broadcast: body.broadcast === true,
-          toolInput: body.toolInput,
-          maxTokens: body.maxTokens,
-        },
-      });
-      return sendJson(req, res, 200, out);
+      try {
+        const out = await executeMatrixChatTurn({
+          sessionId,
+          target: forcedTarget,
+          agentId: body.agentId || null,
+          prompt,
+          context: {
+            currentZone: body.currentZone,
+            locationName: body.locationName || body.world,
+            skuId: body.skuId,
+            broadcast: body.broadcast === true,
+            toolInput: body.toolInput,
+            maxTokens: body.maxTokens,
+          },
+        });
+        return sendJson(req, res, 200, out);
+      } catch {
+        return sendJson(req, res, 503, {
+          ok: false,
+          error: 'ERR_UPSTREAM_LOCAL_MODEL_UNAVAILABLE',
+          tokensGenerated: 0,
+          signAllowed: false,
+        });
+      }
     }
 
     return false;

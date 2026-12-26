@@ -1,0 +1,12 @@
+[Unit]
+Description=PROVADIA Sovereign Glass v2.9.4 — Dedicated Google Vault, GOOGLEFINANCE/Macro & 3-Model Local Mirror Sync
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/provadia-forge
+Nice=15
+MemoryMax=512M
+ExecStart=/usr/bin/node /root/provadia-forge/scripts/sync_google_workspace_vault_v294.mjs

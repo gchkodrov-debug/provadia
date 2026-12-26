@@ -379,6 +379,24 @@ export function createSovereignPbkdf2AuthVault({
       };
     }
 
+    if (payload.role === 'EPHEMERAL_G46_CHAT_AUDITOR') {
+      const ttl = Number(payload.exp || 0) - Number(payload.iat || 0);
+      if (ttl <= 0 || ttl > 120_000) {
+        return { valid: false, reason: 'EPHEMERAL_TTL_INVALID' };
+      }
+      return {
+        valid: true,
+        session: {
+          role: 'NON_CUSTODIAL_MEMBER',
+          tierRole: 'FAMILY_MEMBER',
+          keyId: 'EPHEMERAL-G46-AUDITOR',
+          label: 'G46 Live HTTPS Gateway Verifier',
+          jti: payload.jti,
+          expiresAtUtc: new Date(payload.exp).toISOString(),
+        },
+      };
+    }
+
     return { valid: false, reason: 'UNKNOWN_ROLE' };
   }
 
@@ -699,6 +717,31 @@ export function createSovereignPbkdf2AuthVault({
     };
   }
 
+  function issueEphemeralAuditSessionToken({ ttlMs = 60_000 } = {}) {
+    const vault = ensureInitializedAndLoad();
+    const keyBuf = Buffer.from(vault.hmacSessionKeyHex, 'hex');
+    const nowMs = Date.now();
+    const boundedTtl = Math.max(5_000, Math.min(90_000, Number(ttlMs) || 60_000));
+    const payload = {
+      v: 1,
+      iss: 'provadia-v29-vault',
+      jti: crypto.randomBytes(12).toString('hex'),
+      role: 'EPHEMERAL_G46_CHAT_AUDITOR',
+      sub: 'EPHEMERAL-G46-AUDITOR',
+      label: 'G46 Live HTTPS Gateway Verifier',
+      epoch: 1,
+      iat: nowMs,
+      exp: nowMs + boundedTtl,
+    };
+    const pB64 = base64UrlEncode(Buffer.from(JSON.stringify(payload), 'utf8'));
+    const sigBuf = crypto.createHmac('sha256', keyBuf).update(pB64, 'utf8').digest();
+    const sB64 = base64UrlEncode(sigBuf);
+    return {
+      token: `PRVSESS.${pB64}.${sB64}`,
+      expiresAtUtc: new Date(payload.exp).toISOString(),
+    };
+  }
+
   ensureInitializedAndLoad();
 
   return {
@@ -712,6 +755,7 @@ export function createSovereignPbkdf2AuthVault({
     revokeFamilyKey,
     logoutRequest,
     getVaultPublicStatus,
+    issueEphemeralAuditSessionToken,
   };
 }
 

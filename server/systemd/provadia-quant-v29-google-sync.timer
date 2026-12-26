@@ -1,0 +1,11 @@
+[Unit]
+Description=PROVADIA Sovereign Glass v2.9.4 — 5-Minute Google Finance, Official US Macro & 3-Model Mirror Sync Timer
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=5min
+AccuracySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
