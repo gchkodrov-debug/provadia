@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROVADIA #337 — Embeddable White-Label Client-Side .PSD, Vector .SVG/.PDF &amp; 3D Studio</title>
+<meta name="description" content="Cross-origin window.postMessage iframe embed endpoint for PROVADIA #337 Client-Side Multi-Layer .PSD, Vector .SVG/.PDF &amp; 3D Studio. Zero server uploads, zero tracking scripts. A PROVADIA Production.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/studio/css/studio.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/three/build/three.module.js",
+    "three/addons/": "/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body class="embed-mode">
+<div id="studioShell">
+  <header class="studio-topbar">
+    <div class="brand-cluster">
+      <span class="brand-badge">STUDIO #337 EMBED</span>
+      <span class="brand-sub" id="taskSlugReadout">postMessage API READY • 0 UPLOADS</span>
+    </div>
+
+    <nav class="mode-tabs" aria-label="Studio Modes">
+      <button class="mode-tab active" type="button" data-mode="raster">RASTER &amp; .PSD</button>
+      <button class="mode-tab" type="button" data-mode="vector">VECTOR .SVG &amp; .PDF</button>
+      <button class="mode-tab" type="button" data-mode="3d">3D .GLB BRIDGE</button>
+    </nav>
+
+    <div class="action-cluster">
+      <input id="fileOpenInput" type="file" accept=".psd,.png,.jpg,.jpeg,.webp,.avif,.tif,.tiff,.gif,.bmp,.ico,.svg,.pdf,.dng,.cr2,.nef,.arw,.rw2" hidden>
+      <button class="studio-btn" id="openFileBtn" type="button">OPEN</button>
+      <button class="studio-btn" id="exportPsdBtn" type="button">↓ .PSD</button>
+      <button class="studio-btn" id="exportPngBtn" type="button">↓ .PNG</button>
+      <button class="studio-btn" id="exportWebpBtn" type="button">↓ .WEBP</button>
+    </div>
+  </header>
+
+  <div class="studio-optionsbar">
+    <div class="opt-group">
+      <span style="color:var(--gold);font-weight:700;" id="activeToolReadout">BRUSH [B]</span>
+      <label>Color <input id="toolColorInput" type="color" value="#f5c85b"></label>
+      <label>Size <input id="toolSizeInput" type="range" min="1" max="120" value="20"></label>
+      <label>Hard <input id="toolHardnessInput" type="range" min="0" max="100" value="78"></label>
+      <label>Flow <input id="toolFlowInput" type="range" min="5" max="100" value="92"></label>
+      <button class="studio-btn" id="undoBtn" type="button">↶ UNDO</button>
+      <button class="studio-btn" id="redoBtn" type="button">↷ REDO</button>
+    </div>
+    <div class="opt-group">
+      <button class="studio-btn sapphire" id="removeBgLocalBtn" type="button">✦ LOCAL BG REMOVE</button>
+    </div>
+  </div>
+
+  <div id="studioWorkspace">
+    <aside id="toolDock24" aria-label="24-Tool Studio Dock"></aside>
+
+    <main id="viewportStage">
+      <section class="stage-pane active" id="rasterStage">
+        <div class="checker-frame">
+          <canvas id="glCompositeCanvas" width="960" height="600"></canvas>
+          <canvas id="toolOverlayCanvas" width="960" height="600"></canvas>
+        </div>
+      </section>
+
+      <section class="stage-pane" id="vectorStage">
+        <div class="vector-toolbar">
+          <button class="studio-btn" type="button" data-bool-op="unite">∪ UNITE</button>
+          <button class="studio-btn" type="button" data-bool-op="subtract">∖ SUBTRACT</button>
+          <button class="studio-btn" type="button" data-bool-op="intersect">∩ INTERSECT</button>
+          <button class="studio-btn" type="button" data-bool-op="exclude">⊕ EXCLUDE</button>
+          <button class="studio-btn" type="button" id="exportSvgBtn">↓ .SVG</button>
+          <button class="studio-btn sapphire" type="button" id="generateLocalPdfBtn">RENDER .PDF</button>
+        </div>
+        <div id="vectorWorkspaceWrap">
+          <div id="svgArtboardHost"></div>
+          <div id="pdfPreviewHost">
+            <canvas id="pdfRenderCanvas" width="260" height="200"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage-pane" id="split3dStage">
+        <div class="split-card">
+          <div class="split-card-head">
+            <span>2D COMPOSITE</span>
+            <button class="studio-btn" type="button" id="applyTo3dAssetBtn">Apply to 3D →</button>
+          </div>
+          <div class="split-card-body">
+            <canvas id="split2dMirrorCanvas" width="960" height="600"></canvas>
+          </div>
+        </div>
+        <div class="split-card">
+          <div class="split-card-head">
+            <select id="world3dAssetSelect" aria-label="3D Asset">
+              <option value="gt-car">Aurelian GT Coupe (.GLB)</option>
+              <option value="superyacht">Obsidian Superyacht (.GLB)</option>
+              <option value="storefront-sign">Storefront Sign</option>
+              <option value="avatar-suit">Avatar Suit</option>
+              <option value="interior-frame">Gallery Wall Frame</option>
+            </select>
+          </div>
+          <div class="split-card-body">
+            <canvas id="threeGlbCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside id="inspectorDock">
+      <div class="insp-section">
+        <div class="insp-title">
+          <span>LAYERS</span>
+          <span id="docDimReadout">960×600px</span>
+        </div>
+        <div class="layer-controls-grid">
+          <select id="layerBlendSelect" aria-label="Blend Mode"></select>
+          <input id="layerOpacityInput" type="number" min="0" max="100" value="100" aria-label="Opacity">
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
+          <button class="studio-btn" type="button" id="addRasterLayerBtn">+ LAYER</button>
+          <button class="studio-btn" type="button" id="toggleLayerMaskBtn">MASK</button>
+          <button class="studio-btn" type="button" id="toggleClipMaskBtn">CLIP</button>
+        </div>
+        <div id="layerList"></div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-title"><span>HISTORY (60-STEP)</span></div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="studio-statusbar">
+    <span class="status-pill" id="studioStatusText">EMBED READY • postMessage: PROVADIA_STUDIO_LOAD / EXPORT / SET_CONFIG</span>
+    <span id="embedProductionBadge" class="prod-credit-badge" title="Free for .edu &amp; standard embeds; Track 1 B2B White-Label Deed ($49/mo or $499 perpetual) hides badge via signed domain token.">A PROVADIA Production.</span>
+  </footer>
+</div>
+<script type="module" src="/studio/js/studio_app.mjs"></script>
+</body>
+</html>

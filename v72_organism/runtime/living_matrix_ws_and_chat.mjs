@@ -1540,8 +1540,37 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
       (pathname === '/api/models/chat' || pathname === '/api/models/m1/chat' || pathname === '/api/models/m2/chat')
     ) {
       const body = await readJsonBody(req);
-      const prompt = String(body.prompt || body.message || '').trim().slice(0, 4000);
+      const rawMsgs = Array.isArray(body.messages) ? body.messages.map((m) => String(m?.content || '')).join('\n') : '';
+      const prompt = String(body.prompt || body.message || rawMsgs || '').trim().slice(0, 4000);
       if (!prompt) return sendJson(req, res, 400, { ok: false, error: 'EMPTY_PROMPT' });
+
+      // SEC-04 Solid-Snake Anti-Jailbreak & Prompt-Injection Firewall (HTTP 422)
+      const { checkSolidSnakePromptFirewall } = await import('../../src/quant_v25/runtime/sovereign_quant_v25_service.mjs');
+      const snakeCheck = checkSolidSnakePromptFirewall(`${prompt}\n${rawMsgs}`);
+      if (!snakeCheck.passed) {
+        return sendJson(req, res, 422, {
+          ok: false,
+          code: 'ERR_SOLID_SNAKE_PROMPT_INJECTION_422',
+          shield: 'SEC-04_SOLID_SNAKE',
+          reason: snakeCheck.matchedRule || 'PROMPT_INJECTION_BLOCKED',
+          signAllowed: false,
+        });
+      }
+
+      // SEC-01 Spectator Glass Mutation Lock on dedicated Dual-Brain Portal endpoints (/api/models/m1/chat & /api/models/m2/chat)
+      if (pathname === '/api/models/m1/chat' || pathname === '/api/models/m2/chat') {
+        const authHdr = String(req.headers.authorization || '').trim();
+        const passportHdr = String(req.headers['x-citizen-passport'] || '').trim();
+        if (!authHdr.startsWith('Bearer ') && !passportHdr) {
+          return sendJson(req, res, 403, {
+            ok: false,
+            code: 'ERR_SPECTATOR_GLASS_READ_ONLY_403',
+            shield: 'SEC-01_SPECTATOR_LOCK',
+            message: 'Spectator Glass Mode is strictly read-only. Authenticate with Member Key or Boss Password before commanding Qwen models.',
+            signAllowed: false,
+          });
+        }
+      }
 
       const forcedTarget = pathname === '/api/models/m1/chat'
         ? 'm1'

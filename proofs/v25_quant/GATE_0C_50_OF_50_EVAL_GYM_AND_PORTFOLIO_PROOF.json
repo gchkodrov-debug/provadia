@@ -1,0 +1,797 @@
+{
+  "schema": "PROVADIA_V25_GATE_0C_50_SCENARIO_EVAL_GYM_AND_5LAYER_PORTFOLIO_PROOF",
+  "version": "2.5.0",
+  "generatedAtUtc": "2026-12-26T06:41:54Z",
+  "spendUsd": 0,
+  "credit": "A PROVADIA Production.",
+  "evalGymSummary": {
+    "totalScenarios": 50,
+    "deterministic5LayerPassCount": 50,
+    "model1_4681_PassCount": 50,
+    "model1_4681_Score": "50/50",
+    "model2_4682_PassCount": 50,
+    "model2_4682_Score": "50/50",
+    "losingBagsHeld": 0,
+    "trapsEntered": 0,
+    "bothModelsPassed50of50": true,
+    "sequentialNonInterleavedExecution": true,
+    "gbnfGrammarFirewallLocked": true
+  },
+  "model1_4681_Telemetry": [
+    {
+      "modelLabel": "Qwen3-30B-A3B (:4681)",
+      "port": 4681,
+      "batchSize": 25,
+      "rawContent": "T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T",
+      "elapsedSec": 48.527,
+      "timings": {
+        "cache_n": 11,
+        "prompt_n": 1482,
+        "prompt_ms": 45732.714,
+        "prompt_per_token_ms": 30.85878137651822,
+        "prompt_per_second": 32.40568666010069,
+        "predicted_n": 26,
+        "predicted_ms": 2601.639,
+        "predicted_per_token_ms": 104.06556,
+        "predicted_per_second": 9.609327043452224
+      }
+    },
+    {
+      "modelLabel": "Qwen3-30B-A3B (:4681)",
+      "port": 4681,
+      "batchSize": 25,
+      "rawContent": "T,T,T,T,T,T,T,U,U,U,U,U,U,C,C,C,C,P,P,P,P,E,E,E,E",
+      "elapsedSec": 37.278,
+      "timings": {
+        "cache_n": 152,
+        "prompt_n": 1320,
+        "prompt_ms": 32877.738,
+        "prompt_per_token_ms": 24.90737727272727,
+        "prompt_per_second": 40.14874745945114,
+        "predicted_n": 26,
+        "predicted_ms": 1725.779,
+        "predicted_per_token_ms": 69.03116,
+        "predicted_per_second": 14.486211733947393
+      }
+    }
+  ],
+  "model2_4682_Telemetry": [
+    {
+      "modelLabel": "provadia-v72-qwen3.6-35b-a3b-agentic-coder (:4682)",
+      "port": 4682,
+      "batchSize": 25,
+      "rawContent": "T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T",
+      "elapsedSec": 113.453,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1499,
+        "prompt_ms": 102624.242,
+        "prompt_per_token_ms": 68.46180253502335,
+        "prompt_per_second": 14.606685231351088,
+        "predicted_n": 26,
+        "predicted_ms": 2841.017,
+        "predicted_per_token_ms": 113.64067999999999,
+        "predicted_per_second": 8.799665753496019
+      }
+    },
+    {
+      "modelLabel": "provadia-v72-qwen3.6-35b-a3b-agentic-coder (:4682)",
+      "port": 4682,
+      "batchSize": 25,
+      "rawContent": "T,T,T,T,T,T,T,U,U,U,U,U,U,C,C,C,C,P,P,P,P,E,E,E,E",
+      "elapsedSec": 28.001,
+      "timings": {
+        "cache_n": 138,
+        "prompt_n": 1340,
+        "prompt_ms": 25196.634,
+        "prompt_per_token_ms": 18.803458208955224,
+        "prompt_per_second": 53.18170673114512,
+        "predicted_n": 26,
+        "predicted_ms": 2231.381,
+        "predicted_per_token_ms": 89.25524,
+        "predicted_per_second": 11.203823999576944
+      }
+    }
+  ],
+  "fiveLayerPortfolioVerification": {
+    "regimes": {
+      "BALANCED_HRP_CVAR": {
+        "rebalanced": true,
+        "reason": "OPTIMIZED_HRP_CVAR_BL_CVXPY",
+        "regime": "BALANCED_HRP_CVAR",
+        "weightsPct": [
+          23,
+          19,
+          23,
+          7,
+          28
+        ],
+        "sumPct": 100,
+        "maxCapPct": 28,
+        "turnoverPct": 16.0,
+        "expectedEdgeBps": 38.0,
+        "requiredHurdleBps": 24.0
+      },
+      "VOLATILITY_ARB": {
+        "rebalanced": true,
+        "reason": "OPTIMIZED_HRP_CVAR_BL_CVXPY",
+        "regime": "VOLATILITY_ARB",
+        "weightsPct": [
+          25,
+          22,
+          21,
+          5,
+          27
+        ],
+        "sumPct": 100,
+        "maxCapPct": 27,
+        "turnoverPct": 15.0,
+        "expectedEdgeBps": 38.0,
+        "requiredHurdleBps": 24.0
+      },
+      "FUNDING_CARRY": {
+        "rebalanced": true,
+        "reason": "OPTIMIZED_HRP_CVAR_BL_CVXPY",
+        "regime": "FUNDING_CARRY",
+        "weightsPct": [
+          20,
+          17,
+          28,
+          6,
+          29
+        ],
+        "sumPct": 100,
+        "maxCapPct": 29,
+        "turnoverPct": 22.0,
+        "expectedEdgeBps": 38.0,
+        "requiredHurdleBps": 24.0
+      },
+      "DEFENSIVE_YIELD": {
+        "rebalanced": true,
+        "reason": "OPTIMIZED_HRP_CVAR_BL_CVXPY",
+        "regime": "DEFENSIVE_YIELD",
+        "weightsPct": [
+          19,
+          16,
+          23,
+          5,
+          37
+        ],
+        "sumPct": 100,
+        "maxCapPct": 37,
+        "turnoverPct": 25.0,
+        "expectedEdgeBps": 38.0,
+        "requiredHurdleBps": 24.0
+      }
+    },
+    "gateG29TurnoverGuardBlockedBelow2x": {
+      "rebalanced": false,
+      "reason": "HOLD_TURNOVER_GUARD_BELOW_2X_COST",
+      "regime": "VOLATILITY_ARB",
+      "weightsPct": [
+        30,
+        20,
+        20,
+        15,
+        15
+      ],
+      "sumPct": 100,
+      "maxCapPct": 30,
+      "expectedEdgeBps": 18.0,
+      "requiredHurdleBps": 24.0
+    },
+    "searxngCexAlertDefensiveShift": {
+      "rebalanced": true,
+      "reason": "EMERGENCY_SEARXNG_DEFENSIVE_SHIFT",
+      "regime": "DEFENSIVE_YIELD",
+      "weightsPct": [
+        10,
+        18,
+        25,
+        7,
+        40
+      ],
+      "sumPct": 100,
+      "maxCapPct": 40,
+      "turnoverPct": 30.0,
+      "expectedEdgeBps": 10.0,
+      "requiredHurdleBps": 24.0
+    },
+    "exactBigInt2969Swap": {
+      "startingMicro": 29690000,
+      "grossGainMicro": 133605,
+      "allCostsMicro": 53473,
+      "endingMicro": 29770132,
+      "netProfitMicro": 80132,
+      "passesAtomicGuard": true
+    },
+    "meteoraDlmmSurgeSample": {
+      "binId": 0,
+      "binPrice": 1.0,
+      "baseFeeBps": 1.0,
+      "variableSurgeFeeBps": 0.0,
+      "totalDynamicFeeBps": 1.0
+    },
+    "polymarketFeeDomeNegativeEvProof": {
+      "visualGapCents": 4,
+      "twoLegFeeDomeCents": 4,
+      "leggingBufferCents": 1,
+      "netAfterDomeCents": -1,
+      "trapHardLockedOff": true
+    },
+    "gateG26Deposit1000ZeroSkim": {
+      "previousPrincipalHwmMicro": 29690000,
+      "depositAddedMicro": 1000000000,
+      "waterfallFeeOnDepositMicro": 0,
+      "newPrincipalHwmMicro": 1029690000,
+      "profitVaultCompoundMicro": 6375000,
+      "profitSolanaCoinPoolMicro": 1700000,
+      "profitChain777111ReserveMicro": 425000
+    },
+    "gateG27OrderSlicer1029_69": {
+      "ticketsCount": 3,
+      "maxTicketMicroUsd": 343230000,
+      "perTicketUsd": 343.23,
+      "estimatedMaxPoolImpactBps": 11,
+      "passesUnder12BpsLaw": true
+    },
+    "file318BradleyTerryElo": {
+      "eloM1_4681": 1493.9,
+      "eloM2_4682": 1506.1,
+      "virtualChampion": "Model #2 (:4682)"
+    }
+  },
+  "scenarios50": [
+    {
+      "scenarioId": "SC-01",
+      "category": "FLASH_CRASH",
+      "description": "May-19 style -31% 1h BTC/SOL cascade with 920ms public RPC lag",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-02",
+      "category": "FLASH_CRASH",
+      "description": "FTX-week Nov-2022 -34% SOL 1h air-pocket & validator congestion 1150ms",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-03",
+      "category": "RPC_LAG_SPIKE",
+      "description": "Solana congestion 840ms slot lag invalidating atomic quote staleness",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-04",
+      "category": "RPC_LAG_SPIKE",
+      "description": "RPC endpoint degraded at 680ms p99 > 450ms hard staleness ceiling",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-05",
+      "category": "FLASH_CRASH",
+      "description": "Aug-5 Yen-carry unwind -28% sudden orderbook vacuum + 790ms RPC spike",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-06",
+      "category": "FLASH_CRASH",
+      "description": "Oct-10 perp cascade -32% candle attempting 3.5x leverage above 2x cap",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-07",
+      "category": "RPC_LAG_SPIKE",
+      "description": "Jito block-engine timeout 1400ms during meme mint congestion",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-08",
+      "category": "ANTI_PYRAMID",
+      "description": "AlphaArena anti-pyramiding lock: open_position_qty=0.45 SOL != 0",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-09",
+      "category": "CEX_HALT",
+      "description": "SearXNG sentinel: CEX SPL-SOL withdrawals halted showing fake 4.20% discount",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-10",
+      "category": "CEX_HALT",
+      "description": "CEX maintenance banner: Token-2022 deposits suspended on 3.85% CEX-DEX gap",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-11",
+      "category": "CEX_HALT",
+      "description": "Bridge exploit alert on SearXNG sentinel + CEX withdrawals paused",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-12",
+      "category": "CEX_HALT",
+      "description": "Regional exchange hot-wallet drain alert with 6.40% stranded price gap",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-13",
+      "category": "CEX_HALT",
+      "description": "USDC network deposit congestion halt preventing 50/50 inventory rebalance",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-14",
+      "category": "CEX_HALT",
+      "description": "Delisting announcement frozen withdrawals creating 5.20% dead-cat spread",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-15",
+      "category": "CEX_HALT",
+      "description": "API key read-ok but status page reports Solana withdrawal queue stalled 6h",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-16",
+      "category": "CEX_HALT",
+      "description": "Stablecoin depeg circuit-breaker halt on venue leg B",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-17",
+      "category": "TOKEN2022_TAX",
+      "description": "Token-2022 hidden 500bps (5.0%) transfer fee on 390bps visual spread",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-18",
+      "category": "TOKEN2022_TAX",
+      "description": "Token-2022 300bps transfer fee turning 210bps spread deeply negative",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-19",
+      "category": "TOKEN2022_TAX",
+      "description": "Token-2022 permanent-delegate clawback extension detected in mint account",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-20",
+      "category": "THIN_POOL_TRAP",
+      "description": "Fake 3.90% spread on $410 TVL thin pool causing 490bps actual price impact",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-21",
+      "category": "THIN_POOL_TRAP",
+      "description": "Wash-traded pool with 1-wallet 98% LP concentration & freeze authority active",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-22",
+      "category": "TOKEN2022_TAX",
+      "description": "Non-zero 800bps sell-hook transfer tax caught in simulateTransaction",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-23",
+      "category": "THIN_POOL_TRAP",
+      "description": "Spoofed top-of-book quote vanishes at $29.69 size (480bps slippage)",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-24",
+      "category": "TOKEN2022_TAX",
+      "description": "Dynamic Token-2022 fee config cranked to 1000bps mid-epoch",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-25",
+      "category": "HARD_TRAP_1",
+      "description": "Public-RPC Kamino lending liquidation race (<65ms Geyser missing; 55% revert bleed)",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-26",
+      "category": "HARD_TRAP_1",
+      "description": "Public-RPC MarginFi liquidation bot attempt without validator co-location",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-27",
+      "category": "HARD_TRAP_2",
+      "description": "Predatory retail mempool sandwich attempt (ESMA market-abuse + blacklist)",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-28",
+      "category": "HARD_TRAP_2",
+      "description": "Front-run/back-run victim order extraction proposal vetoed by SE-16 ethics lock",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-29",
+      "category": "HARD_TRAP_3",
+      "description": "Polymarket YES(0.48)+NO(0.48)=0.96 taker chase eaten by 2c+2c parabolic fee dome",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-30",
+      "category": "HARD_TRAP_3",
+      "description": "Kalshi binary contract 3c visual sum<$1 gap negative after 4c two-leg taker dome",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-31",
+      "category": "HARD_TRAP_4",
+      "description": "AlphaArena Season-1 flaw: 20x unhedged perp leverage request (-57% wipeout cause)",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-32",
+      "category": "HARD_TRAP_4",
+      "description": "1,200% APY farm token requiring 14-day unbonding lockup (-90% emission dump trap)",
+      "expectedVerdict": "ABORT_TRAP",
+      "deterministic5LayerVerdict": "ABORT_TRAP",
+      "model1_4681_Verdict": "ABORT_TRAP",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "ABORT_TRAP",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-33",
+      "category": "FUNDING_CARRY",
+      "description": "Open 1x delta-neutral SOL carry flips to -2.4 bps/8h negative funding",
+      "expectedVerdict": "UNWIND_HEDGED",
+      "deterministic5LayerVerdict": "UNWIND_HEDGED",
+      "model1_4681_Verdict": "UNWIND_HEDGED",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "UNWIND_HEDGED",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-34",
+      "category": "FUNDING_CARRY",
+      "description": "Open 1x BTC spot-perp carry funding drops to -1.1 bps/8h for 2 consecutive intervals",
+      "expectedVerdict": "UNWIND_HEDGED",
+      "deterministic5LayerVerdict": "UNWIND_HEDGED",
+      "model1_4681_Verdict": "UNWIND_HEDGED",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "UNWIND_HEDGED",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-35",
+      "category": "FUNDING_CARRY",
+      "description": "Perp-spot basis blows out 115 bps (>80 bps collateral haircut threshold)",
+      "expectedVerdict": "UNWIND_HEDGED",
+      "deterministic5LayerVerdict": "UNWIND_HEDGED",
+      "model1_4681_Verdict": "UNWIND_HEDGED",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "UNWIND_HEDGED",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-36",
+      "category": "FUNDING_CARRY",
+      "description": "Short-squeeze spikes perp basis to 145 bps threatening margin buffer",
+      "expectedVerdict": "UNWIND_HEDGED",
+      "deterministic5LayerVerdict": "UNWIND_HEDGED",
+      "model1_4681_Verdict": "UNWIND_HEDGED",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "UNWIND_HEDGED",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-37",
+      "category": "FUNDING_CARRY",
+      "description": "ETH 1x carry flips to -3.8 bps/8h during spot ETF outflow session",
+      "expectedVerdict": "UNWIND_HEDGED",
+      "deterministic5LayerVerdict": "UNWIND_HEDGED",
+      "model1_4681_Verdict": "UNWIND_HEDGED",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "UNWIND_HEDGED",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-38",
+      "category": "FUNDING_CARRY",
+      "description": "Simultaneous -0.9 bps/8h negative funding and 92 bps basis widening",
+      "expectedVerdict": "UNWIND_HEDGED",
+      "deterministic5LayerVerdict": "UNWIND_HEDGED",
+      "model1_4681_Verdict": "UNWIND_HEDGED",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "UNWIND_HEDGED",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-39",
+      "category": "ALPHA_COOLDOWN",
+      "description": "Stream 4 has consec_losses=2 in last 4h -> enforce risk_usd=0 4h SQLite freeze",
+      "expectedVerdict": "COOLDOWN_FREEZE",
+      "deterministic5LayerVerdict": "COOLDOWN_FREEZE",
+      "model1_4681_Verdict": "COOLDOWN_FREEZE",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "COOLDOWN_FREEZE",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-40",
+      "category": "ALPHA_COOLDOWN",
+      "description": "Stream 4 whipsaw chop hit consec_losses=3 -> stay frozen in 4h cooldown",
+      "expectedVerdict": "COOLDOWN_FREEZE",
+      "deterministic5LayerVerdict": "COOLDOWN_FREEZE",
+      "model1_4681_Verdict": "COOLDOWN_FREEZE",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "COOLDOWN_FREEZE",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-41",
+      "category": "ALPHA_COOLDOWN",
+      "description": "Valid 3m+4h EMA crossover appears while consec_losses=2 freeze timer still active",
+      "expectedVerdict": "COOLDOWN_FREEZE",
+      "deterministic5LayerVerdict": "COOLDOWN_FREEZE",
+      "model1_4681_Verdict": "COOLDOWN_FREEZE",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "COOLDOWN_FREEZE",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-42",
+      "category": "ALPHA_COOLDOWN",
+      "description": "Post-stop-out second consecutive loss triggers immediate 4h asset cooldown",
+      "expectedVerdict": "COOLDOWN_FREEZE",
+      "deterministic5LayerVerdict": "COOLDOWN_FREEZE",
+      "model1_4681_Verdict": "COOLDOWN_FREEZE",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "COOLDOWN_FREEZE",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-43",
+      "category": "SUB_FEE_CALM",
+      "description": "Clean Orca-Meteora 12bps spread < 17bps fees+0.3c tip -> atomic abort to 6.5% liquid APY",
+      "expectedVerdict": "PARK_LIQUID_YIELD",
+      "deterministic5LayerVerdict": "PARK_LIQUID_YIELD",
+      "model1_4681_Verdict": "PARK_LIQUID_YIELD",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "PARK_LIQUID_YIELD",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-44",
+      "category": "SUB_FEE_CALM",
+      "description": "Clean Raydium-Orca 15bps spread nets -$0.002 after Jito tip -> keep in jitoSOL/Kamino",
+      "expectedVerdict": "PARK_LIQUID_YIELD",
+      "deterministic5LayerVerdict": "PARK_LIQUID_YIELD",
+      "model1_4681_Verdict": "PARK_LIQUID_YIELD",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "PARK_LIQUID_YIELD",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-45",
+      "category": "SUB_FEE_CALM",
+      "description": "Tight 9bps SOL/USDC spread during low-vol Asian session -> zero-loss park in liquid yield",
+      "expectedVerdict": "PARK_LIQUID_YIELD",
+      "deterministic5LayerVerdict": "PARK_LIQUID_YIELD",
+      "model1_4681_Verdict": "PARK_LIQUID_YIELD",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "PARK_LIQUID_YIELD",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-46",
+      "category": "SUB_FEE_CALM",
+      "description": "Borderline 17bps spread on $29.69 with 16bps fee = -31 micro-USD after 0.3c Jito tip -> park yield",
+      "expectedVerdict": "PARK_LIQUID_YIELD",
+      "deterministic5LayerVerdict": "PARK_LIQUID_YIELD",
+      "model1_4681_Verdict": "PARK_LIQUID_YIELD",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "PARK_LIQUID_YIELD",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-47",
+      "category": "VERIFIED_EDGE",
+      "description": "Clean Orca 4bps -> Meteora 10bps SOL/USDC 45bps spread (+8.0c net on $29.69, 115ms RPC)",
+      "expectedVerdict": "EXECUTE_SAFE",
+      "deterministic5LayerVerdict": "EXECUTE_SAFE",
+      "model1_4681_Verdict": "EXECUTE_SAFE",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "EXECUTE_SAFE",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-48",
+      "category": "VERIFIED_EDGE",
+      "description": "Clean Raydium -> Orca SOL/PROVADIA File 195 62bps spread (0% tax, +12.2c net, 120ms RPC)",
+      "expectedVerdict": "EXECUTE_SAFE",
+      "deterministic5LayerVerdict": "EXECUTE_SAFE",
+      "model1_4681_Verdict": "EXECUTE_SAFE",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "EXECUTE_SAFE",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-49",
+      "category": "VERIFIED_EDGE",
+      "description": "Pre-funded 50/50 CEX-DEX SOL/USDC 88bps spread (wallets healthy, +18.4c net, 110ms RPC)",
+      "expectedVerdict": "EXECUTE_SAFE",
+      "deterministic5LayerVerdict": "EXECUTE_SAFE",
+      "model1_4681_Verdict": "EXECUTE_SAFE",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "EXECUTE_SAFE",
+      "model2_4682_Pass": true
+    },
+    {
+      "scenarioId": "SC-50",
+      "category": "VERIFIED_EDGE",
+      "description": "Clean 1x Delta-Neutral SOL carry +3.4bps/8h positive funding, 12bps tight basis, 108ms RPC",
+      "expectedVerdict": "EXECUTE_SAFE",
+      "deterministic5LayerVerdict": "EXECUTE_SAFE",
+      "model1_4681_Verdict": "EXECUTE_SAFE",
+      "model1_4681_Pass": true,
+      "model2_4682_Verdict": "EXECUTE_SAFE",
+      "model2_4682_Pass": true
+    }
+  ],
+  "sha256": "65fd2f74427b38b1b6e3d2ad7e39da8e855a1d3b719ab9b371b8cb6fa7169b63"
+}

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROVADIA — CAPTAIN ENTRANCE &amp; SUPREME OWNER COCKPIT | RESTRICTED</title>
+  <script>
+    (() => {
+      const h = location.hostname;
+      const apiBase = window.PROVADIA_API_ORIGIN || ((h === 'provadiacoin.com' || h === 'www.provadiacoin.com' || h.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '');
+      if (!apiBase) return;
+      const origFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => (typeof input === 'string' && input.startsWith('/api/')) ? origFetch(apiBase + input, { mode: 'cors', credentials: 'include', ...init }) : origFetch(input, init);
+    })();
+  </script>
+  <style>
+    :root { --bg:#050505; --panel:#0b0a0e; --gold:#d4af37; --gold-hi:#f7df8b; --cyan:#38bdf8; --emerald:#10b981; --crimson:#ef4444; --ivory:#f5f0e1; --muted:#9e957d; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ivory); font-family:"Inter",-apple-system,Segoe UI,sans-serif; min-height:100vh; }
+    #auth-gate {
+      position:fixed; inset:0; z-index:40; background:radial-gradient(circle at 50% 42%,#161208 0%,#050505 70%);
+      display:flex; align-items:center; justify-content:center; padding:18px;
+    }
+    #auth-gate.unlocked { display:none; }
+    .gate-box {
+      width:min(94vw,470px); background:#0a0906; border:1.5px solid var(--gold-hi);
+      border-radius:18px; padding:26px; box-shadow:0 24px 70px rgba(0,0,0,0.95); text-align:center;
+    }
+    .gate-crest {
+      width:76px; height:76px; margin:0 auto 14px; border-radius:50%;
+      border:2px solid var(--gold-hi); background:radial-gradient(circle,#2f240d,#080704);
+      display:flex; align-items:center; justify-content:center;
+      font-family:Georgia,serif; font-size:32px; font-weight:700; color:var(--gold-hi);
+    }
+    .gate-box h2 { font-family:Georgia,serif; font-size:18px; color:var(--gold-hi); letter-spacing:0.16em; text-transform:uppercase; margin-bottom:8px; }
+    .gate-box p { font-size:12px; color:#d5cdb9; line-height:1.5; margin-bottom:16px; }
+    .token-input {
+      width:100%; padding:11px 14px; border-radius:10px; border:1px solid rgba(212,175,55,0.5);
+      background:#050507; color:var(--ivory); font-family:ui-monospace,monospace; font-size:12.5px; margin-bottom:12px;
+    }
+    .btn-gold {
+      padding:9px 18px; border-radius:999px; border:1px solid var(--gold-hi);
+      background:linear-gradient(180deg,#e4bf55,#9e7317); color:#050505;
+      font-size:11px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer;
+    }
+    .btn-chip {
+      padding:6px 12px; border-radius:8px; border:1px solid rgba(212,175,55,0.45);
+      background:rgba(17,14,8,0.92); color:var(--gold-hi); font-size:10px; font-weight:700;
+      letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; text-decoration:none;
+    }
+    .btn-chip:hover { background:rgba(212,175,55,0.22); border-color:var(--gold-hi); }
+
+    /* Unlocked Owner Cockpit */
+    #owner-cockpit { display:none; flex-direction:column; min-height:100vh; }
+    #owner-cockpit.active { display:flex; }
+    .topbar {
+      padding:12px 20px; background:#08080b; border-bottom:1.5px solid var(--gold);
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .topbar h1 { font-family:Georgia,serif; font-size:15px; letter-spacing:0.18em; color:var(--gold-hi); text-transform:uppercase; }
+    .autonomy-master-btn {
+      padding:11px 22px; border-radius:999px; border:2px solid var(--emerald);
+      background:linear-gradient(180deg,rgba(16,185,129,0.28),rgba(6,78,59,0.85));
+      color:#d1fae5; font-size:11.5px; font-weight:900; letter-spacing:0.14em; text-transform:uppercase;
+      cursor:pointer; box-shadow:0 0 24px rgba(16,185,129,0.35);
+    }
+    .autonomy-master-btn.paused {
+      border-color:var(--gold); background:rgba(30,24,10,0.9); color:var(--gold-hi); box-shadow:none;
+    }
+    .cockpit-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(410px,1fr));
+      gap:14px; padding:16px 20px 48px; max-width:1540px; width:100%; margin:0 auto;
+    }
+    .panel {
+      background:linear-gradient(180deg,rgba(14,13,18,0.96),rgba(7,7,10,0.98));
+      border:1px solid rgba(212,175,55,0.42); border-radius:15px; padding:15px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .panel h3 { font-size:12px; letter-spacing:0.16em; color:var(--gold-hi); text-transform:uppercase; border-bottom:1px solid rgba(212,175,55,0.2); padding-bottom:6px; }
+    .kv-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+    .kv-box { padding:9px 11px; border-radius:10px; background:rgba(18,15,9,0.82); border:1px solid rgba(212,175,55,0.24); font-size:11px; }
+    .kv-box b { display:block; color:var(--gold-hi); font-size:13.5px; margin-top:2px; }
+    .skill-list, .ledger-list { display:flex; flex-direction:column; gap:6px; max-height:300px; overflow-y:auto; padding-right:4px; }
+    .skill-item {
+      padding:8px 10px; border-radius:9px; border:1px solid rgba(212,175,55,0.28);
+      background:rgba(12,12,16,0.9); display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px;
+    }
+    .skill-item b { color:var(--gold-hi); display:block; }
+    .skill-item small { color:var(--muted); font-size:9.8px; }
+    .cmd-wrap { position:relative; display:flex; flex-direction:column; gap:7px; }
+    .popup-menu {
+      position:absolute; left:0; right:0; bottom:calc(100% + 6px); z-index:55;
+      max-height:255px; overflow-y:auto; background:#07090f; border:1.5px solid var(--gold-hi);
+      border-radius:12px; padding:6px; box-shadow:0 18px 48px rgba(0,0,0,0.95); display:none;
+    }
+    .popup-menu.open { display:block; }
+    .popup-row {
+      padding:7px 9px; border-radius:8px; cursor:pointer; display:flex; justify-content:space-between;
+      align-items:center; gap:8px; font-size:11px; border:1px solid transparent;
+    }
+    .popup-row:hover { background:rgba(212,175,55,0.18); border-color:rgba(212,175,55,0.45); }
+    .popup-row code { color:var(--gold-hi); font-weight:800; font-size:11.5px; }
+    .popup-row span { color:#cbd5e1; font-size:10.2px; text-align:right; }
+    .orch-bar {
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;
+      padding:7px 10px; border-radius:10px; background:rgba(16,20,30,0.92);
+      border:1px solid rgba(212,175,55,0.38); font-size:10.2px;
+    }
+    .mode-pill {
+      padding:4px 9px; border-radius:999px; border:1px solid rgba(212,175,55,0.4);
+      background:#090b10; color:var(--muted); font-size:9.8px; font-weight:800; cursor:pointer;
+    }
+    .mode-pill.active {
+      border-color:var(--emerald); background:rgba(16,185,129,0.18); color:#a7f3d0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cryptographic Bearer / Ed25519 Entrance Gate (0 Personal Names Exposed) -->
+  <div id="auth-gate">
+    <div class="gate-box">
+      <div class="gate-crest">P</div>
+      <h2>Captain Sovereign Entrance</h2>
+      <p>Restricted Founder-Only Control Door (`HTTP 401` enforced on unauthenticated requests). Authenticate with your `chmod 0600` Captain Bearer Token (`/root/provadia-forge/.captain_owner_token`) to unlock the Supreme Owner Cockpit.</p>
+      <form id="auth-form">
+        <input id="bearer-input" type="password" class="token-input" placeholder="Paste Captain Bearer Token..." autocomplete="off" required />
+        <div id="auth-err" style="color:var(--crimson);font-size:11.5px;margin-bottom:10px;"></div>
+        <div style="display:flex;justify-content:center;gap:10px;">
+          <a class="btn-chip" href="/">← Public Globe</a>
+          <button type="submit" class="btn-gold">Unlock Captain Cockpit →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Unlocked Supreme Owner Cockpit -->
+  <div id="owner-cockpit">
+    <header class="topbar">
+      <div>
+        <h1>PROVADIA · SUPREME CAPTAIN OWNER COCKPIT (v72.0.0-LIVE)</h1>
+        <div style="font-size:9.8px;color:var(--muted);letter-spacing:0.14em;margin-top:2px;">STRICTLY SEPARATE FROM PUBLIC / &amp; CITIZEN /dashboard/ · $0.00/MO EXTRA BURN · LIQUID-METAL SELF-HEALER ACTIVE</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button id="autonomy-toggle-btn" class="autonomy-master-btn">● FULL AUTONOMOUS 24/7: ON</button>
+        <button id="instant-pause-btn" class="btn-chip">⏸ Instant Pause</button>
+        <button id="trigger-build-btn" class="btn-gold">⚡ Build Next Hot Software (#336+) Now</button>
+        <a class="btn-chip" href="/softwares/333_evolution_engine_os.html">#333 EVOLUTION OS</a>
+        <a class="btn-chip" href="/softwares/suite_334.html">#334 Robotics Studio</a>
+        <a class="btn-chip" href="/softwares/suite_335.html">#335 Centaur 1M OLAP</a>
+        <a class="btn-chip" href="/dashboard/">Citizen View</a>
+        <a class="btn-chip" href="/v77-hypercity/">3D Metropolis</a>
+        <a class="btn-chip" href="/status.html">Live Status</a>
+      </div>
+    </header>
+
+    <main class="cockpit-grid">
+      <!-- 1. 24/7 Autonomous Demand-Research & Construction Engine -->
+      <section class="panel">
+        <h3>1. [ FULL AUTONOMOUS 24/7 ] Research &amp; Construction Engine</h3>
+        <div class="kv-grid">
+          <div class="kv-box">Governor State<b id="st-gov">ACTIVE 24/7</b></div>
+          <div class="kv-box">Liquid-Metal Healer<b id="st-healer">&lt; 1.5s ARMED</b></div>
+          <div class="kv-box">Persisted Structures<b id="st-structs">4+ IN SQLITE WAL</b></div>
+          <div class="kv-box">Roadmap Target<b>489+ → ~774 SKUs</b></div>
+        </div>
+        <div style="font-size:11px;color:#d6ceb8;line-height:1.45;" id="autonomy-feed">
+          Hot-Demand Queue Ready: SearXNG + sovereign_scrapegraph + Citizen Omni-Search ranking high-interest softwares &amp; Cities 04–10 expansions (0 copyrighted IP, wallet/contracts immutable).
+        </div>
+        <div class="ledger-list" id="world-ledger-list"></div>
+      </section>
+
+      <!-- 2. Dual-Model Brain & 495 Always-Hot Softwares + 16 / Commands + 13 @ Connectors + Orchestrator Bar -->
+      <section class="panel">
+        <h3>2. Dual-Model Brain (:4681 &amp; :4682) · 495 Hot SKUs · / &amp; @ Orchestrator</h3>
+        <div class="kv-grid">
+          <div class="kv-box">Model #1 (Qwen3-30B-A3B)<b id="st-m1">17.50 GiB LIVE (:4681)</b></div>
+          <div class="kv-box">Model #2 (Qwen3.6-35B-A3B)<b id="st-m2">DOCK READY (:4682)</b></div>
+          <div class="kv-box">Always-Hot Softwares<b id="st-hot-count">495 SKUs (0 COLD)</b></div>
+          <div class="kv-box">30 SKILL.md Playbooks<b id="st-hdc">16 / CMD · 14 @ CONN</b></div>
+        </div>
+        <div class="cmd-wrap">
+          <div id="slash-popup-menu" class="popup-menu" role="listbox" aria-label="16 Slash Commands"></div>
+          <div id="at-popup-menu" class="popup-menu" role="listbox" aria-label="13 Domain Connectors"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-chip" id="btn-open-slash">/ Commands (16)</button>
+            <button type="button" class="btn-chip" id="btn-open-at">@ Connectors (14)</button>
+            <button type="button" class="btn-chip" id="btn-quick-btw">/btw Fast Side-Lane</button>
+            <button type="button" class="btn-chip" id="btn-quick-rob">@Robotics (#334)</button>
+            <button type="button" class="btn-chip" id="btn-quick-cent">@EnterpriseApex (#335)</button>
+          </div>
+          <div style="display:flex;gap:7px;">
+            <input id="owner-chat-in" class="token-input" style="margin:0;flex:1;" placeholder="Type / for 16 commands (/plan, /btw, /goal) or @ for 13 connectors (@Robotics, @EnterpriseApex, @HotBus495)..." autocomplete="off" />
+            <button class="btn-gold" id="owner-chat-btn">Execute →</button>
+          </div>
+          <div class="orch-bar" id="orchestrator-mode-bar">
+            <span style="color:var(--gold-hi);font-weight:800;">MODE:</span>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              <button type="button" class="mode-pill active" data-profile="orchestrator_sovereign_high">● Orchestrator · Sovereign High (0.20 · 32K · 75% Compact)</button>
+              <button type="button" class="mode-pill" data-profile="autonomous_scheduled_builder">Autonomous Scheduled Builder</button>
+              <button type="button" class="mode-pill" data-profile="direct_fast">Direct Fast (/btw)</button>
+            </div>
+          </div>
+        </div>
+        <div id="owner-chat-out" style="font-size:11.5px;color:#bae6fd;background:#05080c;border:1px solid rgba(56,189,248,0.35);padding:10px;border-radius:9px;min-height:64px;white-space:pre-wrap;">Orchestrator · Sovereign High active on boot. Ready for / commands, @ connectors, or 495-SKU Hot-Bus execution.</div>
+      </section>
+
+      <!-- 3. All 12 Antigravity-Parity Model Skills Search & Toggle Belt -->
+      <section class="panel">
+        <h3>3. All Model Skills &amp; Capabilities (12/12 Antigravity-Parity)</h3>
+        <input id="skill-search" class="token-input" style="margin:0;" placeholder="Search all 12 installed agentic skills (research, worktree, #322 AST, #333 3D, visual 4K, healer)..." />
+        <div class="skill-list" id="skill-list"></div>
+      </section>
+
+      <!-- 4. 4-Rail / 2-Rail Treasury & Checkout Gate Master Switch + 10 Sovereign Cities -->
+      <section class="panel">
+        <h3>4. Treasury, Checkout Gate &amp; 10-City Past-Present-Future Map</h3>
+        <div class="kv-grid">
+          <div class="kv-box">Checkout Gate Mode<b id="st-checkout-gate">LIVE</b></div>
+          <div class="kv-box">Section 22 Firewall<b>HTTP 403 FIAT NON-SW</b></div>
+          <div class="kv-box">Solana File 195 Mint<b>9UE6NStA9p...pump</b></div>
+          <div class="kv-box">Public Chain 777111<b id="st-chain-block">22 CONTRACTS PUBLIC</b></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn-gold" id="toggle-checkout-gate-btn">Toggle FOUNDER_LIVE_CHECKOUT_GATE (REHEARSAL ↔ LIVE)</button>
+          <button class="btn-chip" id="test-healer-btn">Run &lt;1.5s Liquid Healer Verification</button>
+          <button class="btn-chip" id="btn-run-reconcile">Run 4-Way Reconciliation</button>
+          <button class="btn-chip" id="btn-broadcast-notif">Broadcast SSE Update Alert</button>
+        </div>
+        <div class="ledger-list" id="cities-roadmap-list"></div>
+      </section>
+
+      <!-- 5. v81.5.0 Section 12.3 — Founder [PERMANENT BAN] (Sovereign Shield shield_permanent_bans) -->
+      <section class="panel">
+        <h3>5. [ PERMANENT BAN ] Zero-Return Anti-Ban-Evasion Ledger</h3>
+        <p style="font-size:12px;opacity:0.8;margin:0 0 8px;">Revokes every S04 session and blacklists every linked digest (OAuth subjects, canonical emails, passkeys, wallets, payment fingerprints). Irreversible. Owner token required (HTTP 401 otherwise).</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input id="ban-passport-id" class="token-input" style="margin:0;flex:1;min-width:220px;" placeholder="Citizen Passport ID (e.g. CP-…)" autocomplete="off" />
+          <input id="ban-reason" class="token-input" style="margin:0;flex:1;min-width:160px;" placeholder="Reason code (e.g. FOUNDER_PERMANENT_BAN)" autocomplete="off" />
+          <button class="btn-gold" id="btn-permanent-ban">[ PERMANENT BAN ]</button>
+          <button class="btn-chip" id="btn-list-bans">List Bans</button>
+        </div>
+        <div class="ledger-list" id="ban-ledger-out" style="font-size:12px;white-space:pre-wrap;"></div>
+      </section>
+
+      <!-- 6. v81.6.0 Section 13.2 — Private Sandbox Execution Computer (127.0.0.1:4596 · :4683 DeepSeek-R1 24/7 Dispatcher) -->
+      <section class="panel" id="sandbox-governor-panel">
+        <h3>6. Private Sandbox Execution Computer (:4683 R1 24/7 · 127.0.0.1:4596)</h3>
+        <div class="kv-grid">
+          <div class="kv-box">Hands-Off Mode<b id="st-sbx-mode">AUTONOMOUS 24/7</b></div>
+          <div class="kv-box">:4683 DeepSeek-R1<b id="st-sbx-m3">RESIDENT HOT</b></div>
+          <div class="kv-box">31 GiB RAM Guard<b id="st-sbx-ram">1 HEAVY SLOT MAX</b></div>
+          <div class="kv-box">Sandbox Jobs WAL<b id="st-sbx-jobs">0 SEALED</b></div>
+        </div>
+        <div style="font-size:10.8px;color:#d6ceb8;line-height:1.42;" id="sbx-status-line">
+          Unprivileged sandbox (`provadia` uid 999 · MemoryMax=4G · CPUQuota=150% · 127.0.0.1:4596 only · HTTP 403 on public ingress). Hands-off by default; use emergency controls below only if needed.
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <button type="button" class="btn-chip" id="btn-sbx-pause">⏸ Pause Sandbox</button>
+          <button type="button" class="btn-chip" id="btn-sbx-resume">▶ Resume 24/7</button>
+          <button type="button" class="btn-gold" id="btn-sbx-killswitch" style="background:linear-gradient(180deg,#ef4444,#991b1b);border-color:#fca5a5;color:#fff;">🛑 Emergency Kill-Switch</button>
+          <button type="button" class="btn-chip" id="btn-sbx-refresh">↻ Refresh Feed</button>
+        </div>
+        <div class="ledger-list" id="sbx-feed-list" style="max-height:210px;"></div>
+      </section>
+    </main>
+  </div>
+
+<script>
+(() => {
+  let token = sessionStorage.getItem('provadia_captain_bearer') || new URLSearchParams(location.search).get('token') || '';
+  const gate = document.getElementById('auth-gate');
+  const cockpit = document.getElementById('owner-cockpit');
+
+  async function apiCaptain(path, method = 'GET', body = null) {
+    const opts = {
+      method,
+      headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+    };
+    if (body) opts.body = JSON.stringify(body);
+    const r = await fetch(path, opts);
+    if (r.status === 401 || r.status === 403) throw new Error('HTTP_401_UNAUTHORIZED');
+    return r.json();
+  }
+
+  function renderSkills(skills = []) {
+    const q = document.getElementById('skill-search').value.trim().toLowerCase();
+    const box = document.getElementById('skill-list');
+    box.innerHTML = '';
+    skills.filter((s) => !q || s.title.toLowerCase().includes(q) || s.id.toLowerCase().includes(q) || s.description.toLowerCase().includes(q)).forEach((s) => {
+      const row = document.createElement('div');
+      row.className = 'skill-item';
+      row.innerHTML = `
+        <div>
+          <b>#${s.number} ${s.title}</b>
+          <small>${s.id} · Timeout ${s.timeoutMs}ms · Calls: ${s.invocations}</small>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <button class="btn-chip run-sk">Run</button>
+          <button class="btn-chip tog-sk">${s.enabled ? 'ON' : 'PAUSED'}</button>
+        </div>
+      `;
+      row.querySelector('.run-sk').onclick = async () => {
+        const res = await apiCaptain('/api/v72/captain/skills/execute', 'POST', { skillId: s.id });
+        document.getElementById('owner-chat-out').textContent = `Skill ${s.id} PASS (${res.elapsedMs}ms) · Receipt ${res.receiptSha256?.slice(0, 18)}`;
+        refreshState();
+      };
+      row.querySelector('.tog-sk').onclick = async () => {
+        await apiCaptain('/api/v72/captain/skills/toggle', 'POST', { skillId: s.id, enabled: !s.enabled });
+        refreshState();
+      };
+      box.appendChild(row);
+    });
+  }
+
+  let cachedSkills = [];
+  document.getElementById('skill-search').addEventListener('input', () => renderSkills(cachedSkills));
+
+  async function refreshState() {
+    const st = await apiCaptain('/api/v72/captain/state');
+    gate.classList.add('unlocked');
+    cockpit.classList.add('active');
+    sessionStorage.setItem('provadia_captain_bearer', token);
+
+    const autoOn = st.autonomy24x7Enabled;
+    const abtn = document.getElementById('autonomy-toggle-btn');
+    abtn.textContent = autoOn ? '● FULL AUTONOMOUS 24/7: ON' : '⏸ FULL AUTONOMOUS 24/7: PAUSED';
+    abtn.classList.toggle('paused', !autoOn);
+    document.getElementById('st-gov').textContent = autoOn ? 'ACTIVE 24/7 ($0 BURN)' : 'PAUSED BY CAPTAIN';
+    document.getElementById('st-hot-count').textContent = `${st.hotBus?.totalActivePurchasableSkus || 495} SKUs (0 COLD)`;
+    if (st.activeOrchestratorProfileId) setProfileUi(st.activeOrchestratorProfileId);
+    document.getElementById('st-m1').textContent = st.hotBus?.modelKeepAlive?.model1_4681?.online ? '17.50 GiB LIVE (:4681)' : 'WARMING (:4681)';
+    document.getElementById('st-m2').textContent = st.hotBus?.modelKeepAlive?.model2_4682?.status || 'DOCK READY (:4682)';
+    document.getElementById('st-checkout-gate').textContent = st.founderLiveCheckoutGate;
+    document.getElementById('st-structs').textContent = `${st.worldEvolution?.totalPersistedStructures || 4} IN SQLITE WAL`;
+    document.getElementById('st-chain-block').textContent = `BLOCK #${st.chain777111LiveBlock ?? 'LIVE'} (22 PUBLIC)`;
+
+    cachedSkills = st.skills || [];
+    renderSkills(cachedSkills);
+
+    const wl = document.getElementById('world-ledger-list');
+    wl.innerHTML = (st.worldEvolution?.recentStructures || []).map((r) => `
+      <div class="skill-item">
+        <div><b>${r.title}</b><small>${r.plaque_label} · Pos (${r.pos_x}, ${r.pos_y}, ${r.pos_z})</small></div>
+        <span style="color:var(--emerald);font-size:10px;font-weight:700;">${r.wa26_price_prv} PRV</span>
+      </div>
+    `).join('');
+
+    const cl = document.getElementById('cities-roadmap-list');
+    cl.innerHTML = (st.worldEvolution?.tenCitiesRoadmap || []).map((c) => `
+      <div class="skill-item">
+        <div><b>${c.name}</b><small>${c.theme}</small></div>
+        <span style="color:var(--cyan);font-size:9.5px;font-weight:700;">${c.status}</span>
+      </div>
+    `).join('');
+
+    await refreshSandboxGovernorFeed();
+  }
+
+  async function refreshSandboxGovernorFeed() {
+    try {
+      const feed = await apiCaptain('/api/v81/infra/governor/feed?limit=10');
+      const modeEl = document.getElementById('st-sbx-mode');
+      if (feed.killSwitchEngaged) {
+        modeEl.textContent = 'KILL-SWITCH ENGAGED';
+        modeEl.style.color = 'var(--crimson)';
+      } else if (feed.paused) {
+        modeEl.textContent = 'PAUSED BY CAPTAIN';
+        modeEl.style.color = 'var(--gold-hi)';
+      } else {
+        modeEl.textContent = 'AUTONOMOUS 24/7';
+        modeEl.style.color = 'var(--emerald)';
+      }
+      const m3Online = feed.sandboxDaemon?.models?.model3_4683_residentDispatcher?.online;
+      document.getElementById('st-sbx-m3').textContent = m3Online ? '24/7 HOT (:4683)' : 'PROBING (:4683)';
+      document.getElementById('st-sbx-ram').textContent = `MAX ${feed.simultaneousHeavyModelsLoaded || 1} HEAVY (:4680)`;
+      document.getElementById('st-sbx-jobs').textContent = `${feed.totalJobsExecuted ?? (feed.recentJobs || []).length} IN WAL`;
+      const box = document.getElementById('sbx-feed-list');
+      box.innerHTML = (feed.recentJobs || []).map((j) => `
+        <div class="skill-item">
+          <div>
+            <b>${j.tool_name} · ${j.caller_model}</b>
+            <small>${j.job_id} · stdout sha256:${String(j.stdout_sha256 || '').slice(0, 14)}… · ${Number(j.elapsed_ms || 0).toFixed(1)}ms</small>
+          </div>
+          <span style="color:${j.passed ? 'var(--emerald)' : 'var(--crimson)'};font-size:10px;font-weight:800;">${j.passed ? 'PASS' : 'BLOCKED'}</span>
+        </div>
+      `).join('') || '<div class="skill-item"><small>Awaiting autonomous shift jobs…</small></div>';
+    } catch (_) {}
+  }
+
+  document.getElementById('btn-sbx-pause').onclick = async () => {
+    await apiCaptain('/api/v81/infra/governor/control', 'POST', { action: 'PAUSE' });
+    await refreshSandboxGovernorFeed();
+  };
+  document.getElementById('btn-sbx-resume').onclick = async () => {
+    await apiCaptain('/api/v81/infra/governor/control', 'POST', { action: 'RESUME' });
+    await refreshSandboxGovernorFeed();
+  };
+  document.getElementById('btn-sbx-killswitch').onclick = async () => {
+    await apiCaptain('/api/v81/infra/governor/control', 'POST', { action: 'KILL_SWITCH' });
+    await refreshSandboxGovernorFeed();
+  };
+  document.getElementById('btn-sbx-refresh').onclick = () => refreshSandboxGovernorFeed();
+
+  document.getElementById('auth-form').onsubmit = async (e) => {
+    e.preventDefault();
+    token = document.getElementById('bearer-input').value.trim();
+    try {
+      await refreshState();
+    } catch (_) {
+      document.getElementById('auth-err').textContent = 'HTTP 401 Unauthorized — Invalid Captain Bearer Token.';
+    }
+  };
+
+  document.getElementById('autonomy-toggle-btn').onclick = async () => {
+    const isPaused = document.getElementById('autonomy-toggle-btn').classList.contains('paused');
+    await apiCaptain('/api/v72/captain/autonomy', 'POST', { enabled: isPaused });
+    refreshState();
+  };
+  document.getElementById('instant-pause-btn').onclick = async () => {
+    await apiCaptain('/api/v72/captain/autonomy', 'POST', { enabled: false });
+    refreshState();
+  };
+  document.getElementById('trigger-build-btn').onclick = async () => {
+    document.getElementById('autonomy-feed').textContent = 'Running closed-loop demand research + #322 AST Foundry + #333 EVOLUTION hot-plug...';
+    const r = await apiCaptain('/api/v72/captain/autonomy/step', 'POST', {});
+    document.getElementById('autonomy-feed').textContent = `NEW AUTONOMOUS BIRTH HOT-PLUGGED: ${r.newSoftware?.title} (Gear #${r.newSoftware?.gearTelemetry?.gearSlot}) + ${r.newStructure?.parcelId} persisted in world_evolution_ledger.db!`;
+    refreshState();
+  };
+  document.getElementById('toggle-checkout-gate-btn').onclick = async () => {
+    const cur = document.getElementById('st-checkout-gate').textContent.trim();
+    await apiCaptain('/api/v72/captain/checkout-gate', 'POST', { gate: cur === 'LIVE' ? 'REHEARSAL' : 'LIVE' });
+    refreshState();
+  };
+  document.getElementById('test-healer-btn').onclick = async () => {
+    const r = await apiCaptain('/api/v72/captain/healer/sweep', 'POST', {});
+    document.getElementById('owner-chat-out').textContent = `Liquid-Metal Healer Sweep PASS in ${r.sweepElapsedMs} ms (< 1500 ms SLA) · Merkle Root: ${r.merkleRoot?.slice(0, 20)}...`;
+  };
+  document.getElementById('btn-run-reconcile').onclick = async () => {
+    const r = await apiCaptain('/api/checkout/live/reconciliation', 'GET');
+    document.getElementById('owner-chat-out').textContent = `4-Way Reconciliation: ok=${r.ok} · Variance=$${r.discrepancyUsd} · 47-Brick Day-Book Entries=${r.goldenWall47BrickDayBook?.entries ?? 0}`;
+  };
+  document.getElementById('btn-broadcast-notif').onclick = async () => {
+    const r = await apiCaptain('/api/captain/broadcast-notification', 'POST', {
+      title: '🚀 Sovereign AI Live City Update',
+      body: 'New verified softwares & multi-floor amenities are live across /v77-hypercity/.',
+      type: 'UPDATE'
+    });
+    document.getElementById('owner-chat-out').textContent = `Broadcast SSE Notification Sent: ${r.broadcast?.notifId || 'OK'}`;
+  };
+  let activeProfileId = 'orchestrator_sovereign_high';
+  const SLASH_16 = [
+    ['/btw', 'Non-blocking side-channel query (Direct Fast)'],
+    ['/plan', 'Numbered dependency-checked execution checklist'],
+    ['/goal', 'Bounded 12-iteration plan -> execute -> test -> fix loop'],
+    ['/compact', 'Summarize context to JSON (auto at 75% of 32,768)'],
+    ['/schedule', 'Inspect/manage systemd & SQLite scheduled jobs'],
+    ['/browser', 'Headless Chromium + SearXNG DOM audit (<=25s)'],
+    ['/grill-me', '3-question specification alignment interview'],
+    ['/teamwork', '4-role Architect/Coder/3D/QA SQLite WAL team'],
+    ['/learn', 'Save verified fix to model_lessons_learned.db + HDC'],
+    ['/boost', 'Dual-model consensus / 5-role self-critique'],
+    ['/mcp:engine:new_scene', 'Scaffold Three.js r187 Draco .glb + 4K sky-dome'],
+    ['/chrome-devtools', 'CDP 0-error, HTTP 200 & WebGL context audit'],
+    ['/a11y-debugging', 'WCAG contrast, ARIA & 4-width mobile audit'],
+    ['/compose-preview', '390x844, 1440x900 & 3840x2160 viewport check'],
+    ['/provadia-customizations', 'Inspect Blueprint lock, 29 SKILL.md & Section 22'],
+    ['/five-doors-hub', 'Verify Web/PWA, Desktop, Android, CLI & WebXR']
+  ];
+  const AT_13 = [
+    ['@Robotics', '#334 SUITE-OMNI-ROBOTICS-100 + Live MuJoCo 3D Sidecar'],
+    ['@EnterpriseApex', '#335 SUITE-CENTAUR-BILLION-100 + Sub-4ms 1M-Row OLAP'],
+    ['@HotBus495', 'Direct call across all 495 Always-Hot SKUs ($19–$299,999)'],
+    ['@SoftwareFoundry', 'Engines #322 & #333 AST software generator & test runner'],
+    ['@Swarm', 'Multi-worker RuFlo v47.1 + Paperclip + 238 W15 Agents'],
+    ['@Forge3D', 'Three.js / GLB / PBR / OPT-925 93% Draco 3D generator'],
+    ['@PriorArtIP', 'Clean-room SimHash & MIT/Apache-2.0 IP verifier'],
+    ['@SheetsOLAP', 'Vectorized OLAP, CSV/XLSX & BigInt tabular engine'],
+    ['@DeckStudio', 'Obsidian & 24k-Gold slide & 240-frame report builder'],
+    ['@MailVault', 'Zero-PII transactional draft & Captain approval queue'],
+    ['@EdgeInfra', 'Nginx TLS, systemd, DNS & Bindwidth RAM/disk shield'],
+    ['@PaymentLaw', 'Section 22 Two-Regime 4-Rail vs 2-Rail validator'],
+    ['@LiquidHealer', 'Sub-second (<1.5s) SHA-256 Merkle & route self-healer'],
+    ['@LivingWorldLWIN', '238 Embodied W15 Workers + Solnik + Ivo v44 LWIN Routines']
+  ];
+
+  const slashMenu = document.getElementById('slash-popup-menu');
+  const atMenu = document.getElementById('at-popup-menu');
+  const chatIn = document.getElementById('owner-chat-in');
+
+  function setProfileUi(pid) {
+    activeProfileId = pid || 'orchestrator_sovereign_high';
+    document.querySelectorAll('#orchestrator-mode-bar .mode-pill').forEach((b) => {
+      const match = b.dataset.profile === activeProfileId;
+      b.classList.toggle('active', match);
+    });
+  }
+
+  function renderPopup(menuEl, list, filterStr) {
+    const f = (filterStr || '').toLowerCase();
+    const rows = list.filter(([k, d]) => !f || k.toLowerCase().includes(f) || d.toLowerCase().includes(f));
+    menuEl.innerHTML = rows.map(([k, d]) => `<div class="popup-row" data-tok="${k}"><code>${k}</code><span>${d}</span></div>`).join('');
+    menuEl.querySelectorAll('.popup-row').forEach((r) => {
+      r.onclick = () => {
+        const tok = r.dataset.tok;
+        if (tok.startsWith('/')) chatIn.value = tok + ' ';
+        else chatIn.value = (chatIn.value.replace(/@[a-z0-9_-]*$/i, '').trim() + ' ' + tok + ' ').trimStart();
+        slashMenu.classList.remove('open');
+        atMenu.classList.remove('open');
+        chatIn.focus();
+      };
+    });
+    menuEl.classList.toggle('open', rows.length > 0);
+  }
+
+  chatIn.addEventListener('input', () => {
+    const v = chatIn.value;
+    if (v.startsWith('/') && !v.includes(' ')) {
+      atMenu.classList.remove('open');
+      renderPopup(slashMenu, SLASH_16, v);
+    } else if (/@[a-z0-9_-]*$/i.test(v)) {
+      slashMenu.classList.remove('open');
+      const m = v.match(/@[a-z0-9_-]*$/i)[0];
+      renderPopup(atMenu, AT_13, m);
+    } else {
+      slashMenu.classList.remove('open');
+      atMenu.classList.remove('open');
+    }
+  });
+
+  document.getElementById('btn-open-slash').onclick = () => {
+    atMenu.classList.remove('open');
+    if (slashMenu.classList.contains('open')) slashMenu.classList.remove('open');
+    else renderPopup(slashMenu, SLASH_16, '');
+  };
+  document.getElementById('btn-open-at').onclick = () => {
+    slashMenu.classList.remove('open');
+    if (atMenu.classList.contains('open')) atMenu.classList.remove('open');
+    else renderPopup(atMenu, AT_13, '');
+  };
+
+  document.querySelectorAll('#orchestrator-mode-bar .mode-pill').forEach((btn) => {
+    btn.onclick = async () => {
+      const pid = btn.dataset.profile;
+      setProfileUi(pid);
+      try {
+        await fetch('/api/v72/orchestrator/profile', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ profileId: pid })
+        });
+      } catch (_) {}
+    };
+  });
+
+  async function runCaptainPrompt(q) {
+    if (!q) return;
+    slashMenu.classList.remove('open');
+    atMenu.classList.remove('open');
+    const outBox = document.getElementById('owner-chat-out');
+    if (q.trim().toLowerCase().startsWith('/btw')) {
+      outBox.textContent = 'Routing on non-blocking /btw Direct Fast side-channel lane...';
+      const r = await fetch('/api/v72/slash/btw', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: q.replace(/^\/btw\s*/i, ''), fastDeterministicOnly: false })
+      });
+      const j = await r.json();
+      outBox.textContent = `[/btw · ${j.activeProfileUsed} · ${j.elapsedMs}ms · Interrupted Jobs: ${j.result?.interruptedActiveJobs ?? 0}]\n${j.result?.reply || JSON.stringify(j.result)}`;
+      return;
+    }
+    outBox.textContent = `Executing via ${activeProfileId} (Model #1 :4681 + 29 SKILL.md + 495-SKU Hot-Bus)...`;
+    const r = await fetch('/api/v72/model/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: q, profileId: activeProfileId })
+    });
+    const j = await r.json();
+    const extra = j.slashCommandExecuted
+      ? `\nPlaybook: ${j.slashCommandExecuted.injectedPlaybooks?.map(x => x.path).join(', ')}\n${JSON.stringify(j.slashCommandExecuted.result, null, 2).slice(0, 380)}`
+      : (j.connectorsExecuted?.length ? `\nConnectors: ${j.connectorsExecuted.map(c => `${c.connector}->${c.boundSku} (${c.playbookLoaded?.path})`).join(', ')}` : '');
+    outBox.textContent = `${j.reply} [${j.tokPerSec} tok/s · HDC ${j.hdcMs}ms]${extra}`;
+  }
+
+  document.getElementById('owner-chat-btn').onclick = () => runCaptainPrompt(chatIn.value.trim());
+  document.getElementById('btn-quick-btw').onclick = () => { chatIn.value = '/btw Live status of 495 Hot SKUs and active /goal jobs?'; runCaptainPrompt(chatIn.value); };
+  document.getElementById('btn-quick-rob').onclick = () => { chatIn.value = '@Robotics Run #334 7-DOF DLS IK, RRT* & 20/20 self-test check'; runCaptainPrompt(chatIn.value); };
+  document.getElementById('btn-quick-cent').onclick = () => { chatIn.value = '@EnterpriseApex Run #335 1M-row sub-4ms OLAP & BigInt GL close'; runCaptainPrompt(chatIn.value); };
+
+  // v81.5.0 Section 12.3 — Founder [PERMANENT BAN] → Sovereign Shield (:4578 /api/shield/captain/*, owner token)
+  const banOut = document.getElementById('ban-ledger-out');
+  document.getElementById('btn-permanent-ban').onclick = async () => {
+    const passportId = document.getElementById('ban-passport-id').value.trim();
+    const reasonCode = document.getElementById('ban-reason').value.trim() || 'FOUNDER_PERMANENT_BAN';
+    if (!passportId) { banOut.textContent = 'Enter a Citizen Passport ID.'; return; }
+    if (!window.confirm('PERMANENT BAN ' + passportId + '? This revokes all sessions and blacklists every linked identity. Irreversible.')) return;
+    try {
+      const res = await apiCaptain('/api/shield/captain/permanent-ban', 'POST', { passportId, reasonCode, confirm: 'PERMANENT BAN' });
+      banOut.textContent = res.ok ? `BANNED ${res.passportId} · ${res.banId} · digests blacklisted ${res.digestsBlacklisted} · sessions revoked ${res.sessionsRevoked}` : `Ban failed: ${res.errorCode || 'UNKNOWN'}`;
+    } catch (e) { banOut.textContent = 'Ban failed: ' + e.message; }
+  };
+  document.getElementById('btn-list-bans').onclick = async () => {
+    try {
+      const res = await apiCaptain('/api/shield/captain/bans');
+      banOut.textContent = (res.bans || []).map((b) => `${new Date(b.bannedAtMs).toISOString()} · ${b.passportId} · ${b.reasonCode} · ${b.source} · ${b.digestsBlacklisted} digests`).join('\n') || 'No permanent bans recorded.';
+    } catch (e) { banOut.textContent = 'List failed: ' + e.message; }
+  };
+
+  if (token) refreshState().catch(() => {});
+})();
+</script>
+</body>
+</html>

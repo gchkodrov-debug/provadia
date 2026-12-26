@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROVADIA — One Canonical World</title>
+<!-- PERSONAL CITIZEN COMMAND DASHBOARD -->
+<script>
+  // Parked route (PROVADIA clean 2-page cutover, 2026-12-23). The full previous page is
+  // preserved intact alongside this file as index.backburner_v73.html — nothing was deleted.
+  // PROVADIA now has ONE canonical world: citizens who signed in at GATE-00 go straight to
+  // /v77-hypercity/; everyone else goes to the GATE-00 sign-in landing page first.
+  // Zero ?enter=1 bypass.
+  (function () {
+    var dest = '/';
+    try { if ((sessionStorage.getItem('provadia_citizen_passport')&&sessionStorage.getItem('provadia_shield_session'))) dest = '/v77-hypercity/'; } catch (e) {}
+    window.location.replace(dest);
+  })();
+</script>
+</head>
+<body style="margin:0;background:#050505;color:#f5c85b;font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center">
+  <div>
+    <div style="font-size:22px;letter-spacing:0.2em">PROVADIA</div>
+    <div style="margin-top:10px;font-size:13px;color:#9da7ba">Taking you to the one canonical world…</div>
+    <div style="margin-top:14px;font-size:13px"><a href="/" style="color:#f5c85b">GATE-00 Sign-In</a> &middot; <a href="/v77-hypercity/" style="color:#f5c85b">Enter PROVADIA</a></div>
+  </div>
+</body>
+</html>

@@ -30,6 +30,9 @@ import { MANI_G101_G102_TOOLKIT, buildV51CitizenWorldForgeGlb, executeUsee001Par
 import { CONSTITUTIONAL_GATE } from '/opt/provadia/v78/gemini_v78_gateway_strict_receipt_and_router_patch.mjs';
 import { UNIFIED_30_SKILLS_REGISTRY, UNIFIED_SKILLS_REGISTRY, executeUnifiedSkill, detectAllSkillTriggersInPrompt, runHotSkuWithRealInput } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
 import { createV81InfraBackboneHub } from '../../src/infra/v81_infra_backbone_routes.mjs';
+import { createSovereignQuantV25Service } from '../../src/quant_v25/runtime/sovereign_quant_v25_service.mjs';
+
+const sovereignQuantV25 = createSovereignQuantV25Service();
 
 let handleShieldHttpRequestFn = null;
 async function ensureShieldHttpHandlerLoaded() {
@@ -353,6 +356,12 @@ const server = http.createServer(async (req, res) => {
 
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const p = url.pathname.replace(/\/+$/, '') || '/';
+
+  // === 000. PROVADIA v2.5.0 SOVEREIGN QUANT, DUAL-CHAIN & 6-SHIELD PORTAL API (/api/quant/v25/*) ===
+  if (p === '/api/quant/v25' || p.startsWith('/api/quant/v25/')) {
+    const handledQ25 = await sovereignQuantV25.handleHttpRequest(req, res, url, p);
+    if (handledQ25 !== false) return;
+  }
 
   // === 00A. PROVADIA v81.6.0 SECTION 13 INFRASTRUCTURE BACKBONE (/api/v81/infra/*, /api/v81/evolution/*, /api/v81/omniforge/*, /api/v81/ota/*, /api/coin/solana/quote) ===
   if (p.startsWith('/api/v81/') || p === '/api/coin/solana/quote') {
