@@ -1,0 +1,9 @@
+[Unit]
+Description=PROVADIA v2.9.0 Forever Daily Chronicle Rollover & DeepSeek-R1 (:4683) Daily Synthesis
+After=network-online.target provadia-model-agentd.service provadia-model3-llama.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/provadia-forge
+ExecStart=/usr/bin/node /root/provadia-forge/scripts/trigger_daily_r1_chronicle_rollover.mjs
+Nice=15

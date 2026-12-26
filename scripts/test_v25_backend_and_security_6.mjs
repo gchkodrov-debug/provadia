@@ -88,14 +88,23 @@ async function main() {
   });
 
   // --------------------------------------------------------------------------
-  // 1. Static Source Purity Check (0 pseudorandom float generator, 0 forbidden model tokens)
+  // 1. Static Source Purity Check (0 pseudorandom float generator, 0 paid external cloud LLM APIs per v2.9 G12)
   // --------------------------------------------------------------------------
   const serviceSrc = fs.readFileSync(SERVICE_FILE, 'utf8');
   const forbiddenRandToken = 'Math.' + 'ran' + 'dom';
-  const forbiddenModelToken = 'deep' + 'seek';
+  const forbiddenCloudHosts = [
+    'api.' + 'deepseek.com',
+    'api.' + 'openai.com',
+    'api.' + 'anthropic.com',
+    'open' + 'router.ai',
+    'api.' + 'x.ai',
+    'generativelanguage.' + 'googleapis.com',
+  ];
   assert.equal(serviceSrc.includes(forbiddenRandToken), false, 'Forbidden pseudorandom generator found in service');
-  assert.equal(serviceSrc.toLowerCase().includes(forbiddenModelToken), false, 'Forbidden model literal found in service');
-  recordCheck('STATIC_PURITY_ZERO_PSEUDORANDOM_AND_LEXICAL_CLEAN');
+  for (const host of forbiddenCloudHosts) {
+    assert.equal(serviceSrc.toLowerCase().includes(host), false, `Forbidden cloud LLM endpoint ${host} found in service`);
+  }
+  recordCheck('STATIC_PURITY_ZERO_PSEUDORANDOM_AND_G12_ZERO_CLOUD_LLM_LEAK');
 
   // --------------------------------------------------------------------------
   // 2. Stand Up Ephemeral HTTP Server Against Isolated Temp SQLite Vault

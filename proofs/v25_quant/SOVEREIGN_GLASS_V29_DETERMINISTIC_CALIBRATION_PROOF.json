@@ -1,0 +1,124 @@
+{
+  "schema": "PROVADIA_SOVEREIGN_GLASS_V29_DETERMINISTIC_CALIBRATION_PROOF",
+  "version": "2.9.0",
+  "generatedAtUtc": "2026-12-26T19:23:27Z",
+  "elapsedSec": 1.394,
+  "spendUsd": 0,
+  "allInvariantsPass": true,
+  "credit": "A PROVADIA Production.",
+  "lightgbmAndDriftCalibration": {
+    "modelPath": "/opt/provadia/quant_v25/lgbm_v29_tabular_alpha_and_di.json",
+    "lightgbmVersion": "4.7.0",
+    "treesExported": 24,
+    "trainRows": 37500,
+    "valRows": 12500,
+    "singleRowInferenceMs": 0.1009,
+    "passesSub1MsSla": true,
+    "outOfSampleIc": 0.13655,
+    "outOfSampleRankIc": 0.25211,
+    "calibratedDiThreshold": 3.2
+  },
+  "bigInt10000BoundaryConservation": {
+    "boundaryTopUpsVerified": 10000,
+    "minTopUpUsd": "10.00",
+    "maxTopUpUsd": "25000.00",
+    "zeroSkimG26Violations": 0,
+    "sliceSumConservationDriftMicroUsd": 0,
+    "maxTicketCapUsd": "350.00"
+  },
+  "chain777111All22Contracts": {
+    "chainIdHex": "0xbdb97",
+    "blockNumber": 51,
+    "verifiedContractsCount": 22,
+    "all22InvariantsPass": true
+  },
+  "fiveLayerPortfolioCalibration": {
+    "regimes4": {
+      "BALANCED_HRP_CVAR": {
+        "rebalanced": true,
+        "reason": "OPTIMIZED_HRP_CVAR_BL_CVXPY",
+        "regime": "BALANCED_HRP_CVAR",
+        "weightsPct": [
+          23,
+          19,
+          23,
+          7,
+          28
+        ],
+        "sumPct": 100,
+        "maxCapPct": 28,
+        "turnoverPct": 16.0,
+        "expectedEdgeBps": 38.0,
+        "requiredHurdleBps": 24.0
+      },
+      "VOLATILITY_ARB": {
+        "rebalanced": true,
+        "reason": "OPTIMIZED_HRP_CVAR_BL_CVXPY",
+        "regime": "VOLATILITY_ARB",
+        "weightsPct": [
+          25,
+          22,
+          21,
+          5,
+          27
+        ],
+        "sumPct": 100,
+        "maxCapPct": 27,
+        "turnoverPct": 15.0,
+        "expectedEdgeBps": 38.0,
+        "requiredHurdleBps": 24.0
+      },
+      "FUNDING_CARRY": {
+        "rebalanced": true,
+        "reason": "OPTIMIZED_HRP_CVAR_BL_CVXPY",
+        "regime": "FUNDING_CARRY",
+        "weightsPct": [
+          20,
+          17,
+          28,
+          6,
+          29
+        ],
+        "sumPct": 100,
+        "maxCapPct": 29,
+        "turnoverPct": 22.0,
+        "expectedEdgeBps": 38.0,
+        "requiredHurdleBps": 24.0
+      },
+      "DEFENSIVE_YIELD": {
+        "rebalanced": true,
+        "reason": "OPTIMIZED_HRP_CVAR_BL_CVXPY",
+        "regime": "DEFENSIVE_YIELD",
+        "weightsPct": [
+          19,
+          16,
+          23,
+          5,
+          37
+        ],
+        "sumPct": 100,
+        "maxCapPct": 37,
+        "turnoverPct": 25.0,
+        "expectedEdgeBps": 38.0,
+        "requiredHurdleBps": 24.0
+      }
+    },
+    "g29Below2xBlocked": {
+      "rebalanced": false,
+      "reason": "HOLD_TURNOVER_GUARD_BELOW_2X_COST",
+      "regime": "VOLATILITY_ARB",
+      "weightsPct": [
+        30,
+        20,
+        20,
+        15,
+        15
+      ],
+      "sumPct": 100,
+      "maxCapPct": 30,
+      "expectedEdgeBps": 18.0,
+      "requiredHurdleBps": 24.0
+    }
+  },
+  "sha256": "b27303aebece940d470d8425816c840936fd516a424f001c757e3a2a83b98056"
+}

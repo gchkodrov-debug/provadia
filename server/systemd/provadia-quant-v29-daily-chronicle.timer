@@ -1,0 +1,10 @@
+[Unit]
+Description=PROVADIA v2.9.0 Forever Daily Chronicle Midnight & 6h Rollover Timer
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:02:00 UTC
+Persistent=true
+RandomizedDelaySec=20
+
+[Install]
+WantedBy=timers.target

@@ -1,15 +1,20 @@
 [Unit]
-Description=PROVADIA Model #3 — DeepSeek-R1-Distill-Qwen-1.5B base (MIT) Universal Entity Envoy on 127.0.0.1:4683 (CPU, untrained base until RunPod LoRAs are approved)
-After=network.target
+Description=PROVADIA v2.9.0 Brain #3 — DeepSeek-R1-Distill-Qwen-1.5B (MIT) Mistake-Learning & Daily Chronicle Core (mmap+mlock KV-Pinned Slot-0 on :4683)
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
 WorkingDirectory=/root/provadia-forge
-ExecStart=/root/provadia-forge/models/llama_cpp_bin/llama-server -m /root/provadia-forge/models/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf --no-warmup -np 2 -c 4096 -t 2 --host 127.0.0.1 --port 4683
-Nice=10
+Environment=LD_LIBRARY_PATH=/root/provadia-forge/models/llama_cpp_bin
+ExecStart=/root/provadia-forge/models/llama_cpp_bin/llama-server -m /root/provadia-forge/models/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf --no-repack --no-warmup --reasoning-budget 24 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m3 -np 1 -c 4096 -t 8 -tb 8 --host 127.0.0.1 --port 4683
+Nice=5
+CapabilityBoundingSet=~CAP_IPC_LOCK
+LimitMEMLOCK=2G
+MemorySwapMax=0
 MemoryMax=3G
-Restart=on-failure
-RestartSec=5
+Restart=always
+RestartSec=4
 
 [Install]
 WantedBy=multi-user.target

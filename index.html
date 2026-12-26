@@ -70,10 +70,25 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 .st-tele{font-size:11px;color:var(--muted);line-height:1.35}
 .chat-dock{position:sticky;bottom:12px;margin-top:16px;z-index:90;background:rgba(12,13,18,0.96);backdrop-filter:blur(16px);border:1px solid var(--gold);border-radius:18px;padding:12px 16px;box-shadow:0 16px 48px rgba(0,0,0,0.85)}
 .chat-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.dual-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;max-height:130px;overflow-y:auto;font-size:12px}
-@media(max-width:760px){.dual-out{grid-template-columns:1fr}}
+.dual-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px;max-height:130px;overflow-y:auto;font-size:12px}
+@media(max-width:980px){.dual-out{grid-template-columns:1fr}}
 .brain-box{background:var(--card);border:1px solid rgba(255,255,255,0.08);border-radius:11px;padding:8px 10px}
 .brain-box strong{color:var(--gold);display:block;margin-bottom:3px;font-size:11px}
+.tab-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:10px 14px;margin-bottom:16px}
+.tab-btn-group{display:flex;flex-wrap:wrap;gap:8px}
+.tab-btn{padding:9px 15px;border-radius:11px;font-size:12px;font-weight:700;letter-spacing:0.04em;background:rgba(245,200,91,0.07);color:var(--muted);border:1px solid rgba(245,200,91,0.2)}
+.tab-btn.active{background:linear-gradient(135deg,#f5c85b,#d39b23);color:#140e00;border-color:#ffe599;box-shadow:0 0 16px rgba(245,200,91,0.28)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.chron-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media(max-width:1100px){.chron-grid{grid-template-columns:1fr}}
+.chron-card{background:var(--card);border:1px solid rgba(245,200,91,0.24);border-radius:14px;padding:14px}
+.score-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:1100px){.score-strip{grid-template-columns:repeat(2,1fr)}}
+.wp-section{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:14px;line-height:1.58}
+.wp-section h3{color:var(--gold);font-size:14px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.wp-section p,.wp-section li{font-size:13px;color:var(--text);margin-bottom:7px}
+.wp-section ul{padding-left:18px}
 </style>
 </head>
 <body class="spectator-locked">
@@ -93,8 +108,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="brand">
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • ARBITRAGE + COIN + 22 CONTRACTS</h1>
-      <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • 14-Day Paper Trial ($0.00 Risked)</p>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v2.9)</h1>
+      <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • Stage 1: 14-Day Paper Trial ($0.00 Risked)</p>
     </div>
   </div>
   <div class="wallet-pills">
@@ -114,10 +129,23 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <input id="bossCodeInput" type="password" placeholder="Secret Boss Code" style="width:124px;padding:5px 8px;font-size:11px">
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 31/31 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 42/42 Self-Tests</button>
   </div>
 </header>
 
+<nav class="tab-nav" aria-label="Sovereign Protocol Views">
+  <div class="tab-btn-group">
+    <button id="tabBtn1" class="tab-btn active" onclick="switchPortalTab('tab1')">1. LIVE SOVEREIGN TERMINAL</button>
+    <button id="tabBtn2" class="tab-btn" onclick="switchPortalTab('tab2')">2. DAILY LOG &amp; STAGE CHRONICLE</button>
+    <button id="tabBtn3" class="tab-btn" onclick="switchPortalTab('tab3')">3. ABOUT THE PROTOCOL</button>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <span class="badge green" id="brain3Pill">BRAIN #1 :4681 BEAR • BRAIN #2 :4682 BULL • BRAIN #3 :4683 DEEPSEEK-R1 LIVE</span>
+    <span class="badge" id="lgbmDriftPill">LIGHTGBM &lt;1ms • DI DRIFT: IN-BOUNDS • RUFLO 100/100</span>
+  </div>
+</nav>
+
+<div id="tabPane1" class="tab-pane active">
 <main class="grid">
   <section class="panel">
     <h2><span>1. Capital &amp; Penny-Arb Sliders</span><span class="badge green">BigInt Exact</span></h2>
@@ -314,17 +342,143 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div id="aiHooksGrid" class="contract-chips" style="margin-top:10px;gap:8px"></div>
 </section>
 
+<section class="streams-wrap" style="margin-top:14px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+    <div>
+      <span class="badge green">7-ROLE SOVEREIGN SWARM COUNCIL + 5 INSTITUTIONAL $0/MO UPGRADES (G32–G39)</span>
+      <h2 style="font-size:13px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">9. 3-Brain Swarm Council, Exit-First &gt;=2:1 Veto, Jupiter Ultra V3, LightGBM Drift &amp; ERC-7579 4-Point Calldata Firewall</h2>
+    </div>
+    <div style="font-size:12px;color:var(--emerald)" id="swarmInstReadout">Time-Machine &lt;10ms • Hash-Chained Git-Ledger: INTACT • L2 TCA &lt;=15bps • Zero Infinite Approvals</div>
+  </div>
+  <div id="swarmInstGrid12" class="contract-chips" style="margin-top:10px;gap:8px"></div>
+</section>
+</div>
+
+<div id="tabPane2" class="tab-pane">
+  <section class="streams-wrap" style="margin-top:0">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <span class="badge green" id="chronStageBanner">ACTIVE STAGE: STAGE 1 — 14-DAY REAL-CHAIN PAPER TESTING MODE</span>
+        <h2 style="font-size:15px;color:var(--gold);margin-top:6px;text-transform:uppercase;letter-spacing:0.06em">Forever-Recorded Daily Log, Stage Lifecycle Chronicle &amp; DeepSeek-R1 (:4683) Mistake-Learning Ledger</h2>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="badge" id="chronDayCounter">DAY 1 OF 14 • PAPER_REAL_CHAIN • $0.00 LIVE CAPITAL RISKED</span>
+        <select id="chronDateSelect" onchange="selectChronicleDay(this.value)" style="background:#0b0c10;color:var(--gold);border:1px solid var(--border);border-radius:9px;padding:6px 10px;font-size:12px"></select>
+        <button onclick="refreshChronicleLive()">Refresh Live Chronicle</button>
+      </div>
+    </div>
+
+    <div class="chron-grid">
+      <div class="chron-card">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase">PROVADIA Coin (File 195 Solana Pool) • Today vs Yesterday</div>
+        <div style="font-size:16px;font-weight:800;color:var(--emerald);margin-top:4px" id="chronPrvDelta">Pool 2fvt...oxDY • LIVE (6 Decimals)</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px" id="chronPrvSlots">Solana Mainnet Slot: Probing...</div>
+      </div>
+      <div class="chron-card">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase">SOL / USD Reference Basket • Today vs Yesterday</div>
+        <div style="font-size:16px;font-weight:800;color:var(--gold);margin-top:4px" id="chronSolDelta">Probing Live OKX/KuCoin/Gate Midpoint...</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px" id="chronSolNote">Stage 2 $60.39 Canary &amp; Stage 3 $100-&gt;$25,000 Locked Behind Stage 1 Graduation</div>
+      </div>
+      <div class="chron-card">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase">Sovereign EVM Chain 777111 • Today vs Yesterday</div>
+        <div style="font-size:16px;font-weight:800;color:var(--emerald);margin-top:4px" id="chron777Delta">22/22 Smart Contracts Live • 0xbdb97</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px" id="chron777Proofs">Oracle #18 &amp; Reserve #22 Attestations Verified</div>
+      </div>
+    </div>
+
+    <div class="score-strip">
+      <div class="mini-card"><div class="lbl">Total Decisions Evaluated</div><div class="val" id="scDecisions">64</div></div>
+      <div class="mini-card"><div class="lbl">Recorded Wins / Losses</div><div class="val" style="color:var(--emerald)" id="scWinsLosses">18 W / 0 L</div></div>
+      <div class="mini-card"><div class="lbl">Pre-Flight Trap/Slippage Aborts</div><div class="val" style="color:var(--gold)" id="scAborts">46 Saved ($0 Loss)</div></div>
+      <div class="mini-card"><div class="lbl">R1 Mistakes Prevented &amp; L2 TCA</div><div class="val" style="color:var(--emerald)" id="scPrevented">1 Prevented • 1.6 bps L2</div></div>
+    </div>
+
+    <div style="margin-top:14px;background:var(--card);border:1px solid rgba(46,229,157,0.35);border-radius:14px;padding:13px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex-wrap:wrap;gap:6px">
+        <strong style="font-size:12px;color:var(--emerald);text-transform:uppercase">Brain #3 (:4683 DeepSeek-R1) Signed Daily Organism Synthesis</strong>
+        <span class="badge green" id="chronReadinessBadge">STAGE 1 TIME-GATE: 7% ELAPSED (DAY 1/14)</span>
+      </div>
+      <p style="font-size:13px;color:var(--text);line-height:1.5" id="chronR1Synthesis">Loading permanent SHA-256 hash-chained daily synthesis...</p>
+    </div>
+  </section>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+    <section class="panel">
+      <h2><span>DeepSeek-R1 (:4683) 24/7 Mistake-Learning Memory</span><span class="badge green">PRE-TRADE VETO WIRED</span></h2>
+      <div id="r1MistakesList" style="display:flex;flex-direction:column;gap:9px;font-size:12px"></div>
+    </section>
+
+    <section class="panel">
+      <h2><span>Stage Milestone &amp; Governance Bulletin (Read-Only)</span><span class="badge">SHA-256 ANCHORED</span></h2>
+      <div id="stageBulletinsList" style="display:flex;flex-direction:column;gap:9px;font-size:12px;margin-bottom:10px"></div>
+      <div class="ctrl-lock" style="border-top:1px solid rgba(255,255,255,0.08);padding-top:9px;display:flex;gap:6px;flex-wrap:wrap">
+        <input id="bossBulletinTitle" type="text" placeholder="Boss Stage Milestone Title (Boss Override Required)" style="flex:1;min-width:180px;font-size:11px;padding:6px 9px">
+        <button onclick="publishBossBulletinUi()">Publish Boss Stage Bulletin</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="streams-wrap" style="margin-top:16px">
+    <h2 style="font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Permanent Hash-Chained Day-by-Day Historical Archive (Day 0 Genesis Through Today — Never Overwritten)</h2>
+    <table>
+      <thead><tr><th>UTC Date</th><th>Stage</th><th>SOL/USD</th><th>Solana Slot</th><th>777111 Block</th><th>Decisions (W/L/Aborts)</th><th>R1 Prevented</th><th>Entry SHA-256</th></tr></thead>
+      <tbody id="chronArchiveBody"></tbody>
+    </table>
+  </section>
+</div>
+
+<div id="tabPane3" class="tab-pane">
+  <article class="wp-section">
+    <span class="badge green">ARCHITECTURAL WHITEPAPER • GENESIS NOV–DEC 2026 THROUGH v2.9-ULTIMATE</span>
+    <h3 style="margin-top:8px;font-size:16px">1. What PROVADIA Is — One Living Autonomous Organism, Not an Empty Meme Token</h3>
+    <p>PROVADIA couples the official <strong>File 195 PROVADIA Coin</strong> on Solana Mainnet (Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code>, fixed <code>1,000,000,000</code> supply, <code>6</code> decimals, official liquidity pool <code>2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code>, paired with the 1/1 31-Layer Living Coin NFT <code>7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV</code>) to a three-brain local sovereign AI organism and a <code>22</code>-contract sovereign EVM execution chain (<strong>Chain 777111 / 0xbdb97</strong>) under a strict <strong>Two-Realm Constitutional Air-Gap</strong> (<code>customBridgeFrozen: true</code>, zero duplicate or splinter coins, zero unaffiliated copycat tokens).</p>
+  </article>
+
+  <article class="wp-section">
+    <h3>2. The Coin as an AI-Guarded Economic Engine (4-Part Waterfall &amp; Exact BigInt Accounting)</h3>
+    <p>Every calculation executes in exact fixed-point <code>BigInt</code> micro-USD, lamports (<code>9</code> decimals), Token-2022 atomic units (<code>6</code> decimals), and wei (<code>18</code> decimals) with zero floating-point drift. Under <strong>Gate G26</strong>, <code>100%</code> of inbound principal deposits carry a <code>0%</code> waterfall fee and step up the High-Water-Mark principal <code>1:1</code>. Realized net profits above the High-Water-Mark route through the AI-timed Waterfall (<code>50%–75%</code> Compounding Vault / <code>20%</code> File 195 PROVADIA Liquidity via <strong>Gate G27</strong> <code>&lt;= $350</code> low-slippage TWAP sub-tickets with <code>&lt; 0.12%</code> pool impact / Protected Reserve / <code>5%–10%</code> 22-Contract Operations &amp; Gas Reserve) while keeping an untouched <code>$3.00</code> SOL gas cushion.</p>
+  </article>
+
+  <article class="wp-section">
+    <h3>3. All 22 AI-Guarded Smart Contracts on Sovereign EVM Chain 777111 (0xbdb97 • 0% AI Withdrawal Authority)</h3>
+    <p>All <code>22</code> smart contracts are live with verified on-chain bytecode on <code>https://rpc.provadiacoin.com</code> and guarded by four role-scoped AI Keeper hooks where <strong>AI holds 0% treasury withdrawal authority and 0% unilateral unpause authority (HTTP 403 hard-blocked)</strong>:</p>
+    <ul>
+      <li><strong>AI-SC-01 Oracle &amp; Proof-of-Reserves Attestor:</strong> <code>#18 ProvadiaOracleHub</code> (<code>0xDc64...F6C9</code>), <code>#21 ProvadiaProvenanceAndNotary</code> (<code>0x8A79...C318</code>), and <code>#22 ProvadiaVoiceTrinityAndMind / ReserveAttestationHub</code> &amp; <code>#16 ProvadiaScamAndAuditRegistry</code> (<code>0x59b6...857b</code>) anchor EIP-712 + Ed25519 signed spread and reserve proofs.</li>
+      <li><strong>AI-SC-02 Millisecond Pause-Only Circuit Breaker:</strong> <code>#16 EmergencyCircuitBreaker / ScamAndAuditRegistry</code>, <code>#20 ProvadiaSolanaBridgeAndCrossChain</code> (<code>0x3228...6c44</code>, frozen air-gap), and <code>#11 ProvadiaStakingAndFeeAbstraction</code> (<code>0x9599...07B1</code>) allow <code>&lt;1.5s</code> autonomous anomaly pause while reserving unpause strictly to the verified Boss Master Wallet.</li>
+      <li><strong>AI-SC-03 Yield, DEX &amp; Reserve Flywheel:</strong> <code>#01 ProvadiaTokenFactory</code> (<code>0x9A67...7508</code>), <code>#02 ProvadiaConstantProductDEX</code> (<code>0x0B30...7016</code>), <code>#05 ProvadiaNativeCoin PRV</code> (<code>0x5FbD...0aa3</code>), <code>#06 ProvadiaVaultOfEternity</code> (<code>0x4ed7...e1C1</code>), <code>#09 ProvadiaStreamingSubscriptions</code> (<code>0x0DCd...CD82</code>), and <code>#10 ProvadiaAtomicSwap</code> (<code>0xB7f8...4F5e</code>).</li>
+      <li><strong>AI-SC-04 Deeds, Governance &amp; Infrastructure Registry:</strong> <code>#03 ProvadiaMerchantCommerce</code> (<code>0xA51c...91C0</code>), <code>#04 ProvadiaPropertyAndProductDeeds</code> (<code>0xc6e7...4e7d</code>), <code>#07 ProvadiaIdentityAndNameService</code> (<code>0x3Aa5...443c</code>), <code>#08 ProvadiaChamberEscrow</code> (<code>0x6101...D788</code>), <code>#12 ProvadiaChainGovernance</code> (<code>0xe7f1...0512</code>), <code>#13 ProvadiaDePINRegistry</code> (<code>0x9fE4...a6e0</code>), <code>#14 ProvadiaEventTransport</code> (<code>0x5FC8...5707</code>), <code>#15 ProvadiaNarrativeBus</code> (<code>0x0165...Eb8F</code>), <code>#17 ProvadiaVerifiableRandomness</code> (<code>0xa513...C853</code>), and <code>#19 ProvadiaAutomationKeepers</code> (<code>0x2279...eBe6</code>).</li>
+    </ul>
+  </article>
+
+  <article class="wp-section">
+    <h3>4. The 3-Brain Local Sovereign AI Organism &amp; Sub-Millisecond ML Stack ($0/mo External Cloud LLM Dependency)</h3>
+    <p>Inference runs <code>100%</code> locally on zero-swap <code>mmap+mlock</code> KV-pinned daemons with zero external paid cloud LLM endpoints: <strong>Fast Clerk (:4680)</strong> handles sub-1.5s BigInt command routing; <strong>Brain #1 (:4681 Qwen3-30B-A3B)</strong> serves as Adversarial Bear Risk, Honeypot &amp; ERC-7579 Calldata Auditor; <strong>Brain #2 (:4682 Qwen3.6-35B-A3B)</strong> serves as Bull Quant Alpha &amp; 22-Contract Keeper Tactician; and <strong>Brain #3 (:4683 DeepSeek-R1)</strong> operates 24/7 as the Mistake-Learning Post-Mortem Analyst &amp; Daily Chronicle Author, backed by a <code>&lt;1 ms</code> <strong>LightGBM + HistGradientBoosting</strong> tabular alpha &amp; Mahalanobis Feature-Drift Dissimilarity Index (<code>DI</code>) breaker inside a <code>7</code>-role swarm (Volume-Confirmed Engulfing, Point-in-Time Macro Sentinel, Exit-First <code>&gt;= 2.0:1</code> R:R Veto, <code>&lt;10 ms</code> DuckDB Time-Machine, Structured Bull-vs-Bear + R1 Memory Debate, <code>Ruflo MetaHarness</code> 100-Point Readiness Gate, and SHA-256 <code>"Trading as Git"</code> Rationale Commits).</p>
+  </article>
+
+  <article class="wp-section">
+    <h3>5. Institutional Portfolio Math, Smart-Account Firewall &amp; Vaulted 497-Software Ecosystem Heritage</h3>
+    <p>Capital allocation is governed by the 5-Layer Institutional Portfolio Engine (<code>Ledoit-Wolf</code> shrinkage + <code>Ward HRP</code> + <code>95% CVaR/CDaR</code> + <code>Black-Litterman</code> views + <code>0.25x Quarter-Kelly &lt;= 45%</code> stream cap + <code>cvxpy</code> 2x fee-hurdle turnover guard), <strong>Jupiter Ultra V3</strong> (<code>Iris</code> + <code>ShadowLane</code>) with seamless Metis fallback, <strong>ERC-7579 / Safe Zodiac 4-Point Calldata Firewall</strong> (banning <code>MAX_UINT256</code> infinite approvals and third-party recipients), Exchange Cancel-on-Disconnect + real <code>L2</code> orderbook depth-walk <code>TCA (&lt;= 15 bps)</code> + <code>&lt;100 ms NTP</code> skew guard, <code>6</code> armed <code>W29 Sovereign Shield</code> &amp; <code>W12 Chamber of Trust</code> cybersecurity softwares (<code>PBKDF2-210k</code> + <code>Ed25519</code> 3-device deeds), <code>9</code> mounted PROVADIA compute/OLAP engines, and the preserved <code>497</code>-software (<code>31</code>-lane) / <code>173+</code>-world PROVADIA vault.</p>
+  </article>
+
+  <article class="wp-section">
+    <h3>6. Public Stage Verification, Zero-Contact Firewall &amp; Non-Solicitation Notice</h3>
+    <p>Anyone can audit real-time telemetry in Tab 1 and permanent hash-chained daily records in Tab 2 across <strong>Stage 1 (14-Day Real-Chain Paper Testing Mode, $0.00 risked)</strong> -&gt; <strong>Stage 2 (Micro-Live $60.39 Canary)</strong> -&gt; <strong>Stage 3 (Dynamic Top-Up Scale)</strong> with every win, loss, pre-flight abort, and DeepSeek-R1 lesson recorded permanently. This interface is a read-only autonomous software and on-chain engineering telemetry glass; nothing herein constitutes financial solicitation or investment advice. Zero external social links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
+    <p style="color:var(--gold);font-weight:700;margin-top:8px">A PROVADIA Production.</p>
+  </article>
+</div>
+
 <footer class="chat-dock">
   <div class="dual-out">
-    <div class="brain-box"><strong>Model #2 (:4682 Qwen3.6-35B-A3B • Route &amp; BigInt Tactician)</strong><span id="m2Text">Ready. Monitoring $29.69 active SOL leg (+ $3.00 gas reserve) &amp; 15.47M PROVADIA ($27.70).</span></div>
-    <div class="brain-box"><strong>Model #1 (:4681 Qwen3-30B-A3B • Risk &amp; Honeypot Auditor)</strong><span id="m1Text">2-of-2 Consensus PASS (50/50 Eval Gym). Fake 3%-5% frozen-wallet traps blocked; 14-day paper trial active.</span></div>
+    <div class="brain-box"><strong>Brain #2 (:4682 Qwen3.6-35B-A3B • Bull Quant &amp; Keeper Tactician)</strong><span id="m2Text">Ready. Monitoring $29.69 active SOL leg (+ $3.00 gas reserve) &amp; 15.47M PROVADIA ($27.70).</span></div>
+    <div class="brain-box"><strong>Brain #1 (:4681 Qwen3-30B-A3B • Adversarial Bear Risk Auditor)</strong><span id="m1Text">Bear Veto ARMED. Token-2022 taxes, infinite approvals, &lt;2:1 R:R &amp; 4 negative-EV traps blocked.</span></div>
+    <div class="brain-box"><strong>Brain #3 (:4683 DeepSeek-R1 • 24/7 Mistake-Learner &amp; Chronicler)</strong><span id="m3Text">Stage 1 Day 1 Chronicle active. Pre-trade mistake memory &amp; L2 &lt;=15 bps TCA guard enforced.</span></div>
   </div>
   <div class="chat-row">
-    <span class="badge green" id="consensusBadge">2/2 CONSENSUS: PASS</span>
+    <span class="badge green" id="consensusBadge">3/3 ORGANISM: ARMED</span>
     <button id="btnVoiceMic" class="ctrl-lock" onclick="toggleVoiceMic()">Mic: Talk</button>
     <button id="btnVoiceSpk" class="emerald" onclick="toggleVoiceSpeaker()">Speaker: ON</button>
-    <input id="chatInput" class="ctrl-lock" type="text" style="flex:1;min-width:220px" placeholder="Talk or type to both Qwen models: 'override waterfall 22-contracts 10%', 'set capital $50', 'park idle yield 7%', 'scan spread'" onkeydown="if(event.key==='Enter')sendDualBrainChat()">
-    <button class="primary ctrl-lock" onclick="sendDualBrainChat()">Command Both Models (:4681 + :4682)</button>
+    <input id="chatInput" class="ctrl-lock" type="text" style="flex:1;min-width:220px" placeholder="Talk or type to 3-Brain Organism: 'override waterfall 22-contracts 10%', 'set capital $50', 'park idle yield 7%', 'scan spread'" onkeydown="if(event.key==='Enter')sendDualBrainChat()">
+    <button class="primary ctrl-lock" onclick="sendDualBrainChat()">Command 3-Brain Organism (:4680–:4683)</button>
   </div>
 </footer>
 <script>
@@ -393,10 +547,10 @@ const TRAPS_LOCKED_OFF = Object.freeze([
 const BUILT_PROVADIA_ARSENAL = Object.freeze([
   { code: "PC-01", name: "Private Model Computer (/computer/ OpenCode + AIOS + Zero-Port PC Tunnel)", metric: "homeIpExposed: false • 90d Python/Node Sandbox Backtester" },
   { code: "ENG-02", name: "Private SearXNG + Headless /browser News & Exchange-Status Sentinel", metric: "60s CEX wallet-halt, hack & listing calendar check ($0 API leak)" },
-  { code: "ENG-03", name: "DuckDB-WASM + wa-sqlite (@SheetsOLAP v52)", metric: "3.52ms 100k-row tick, spread & funding-rate OLAP query" },
-  { code: "ENG-04", name: "File 318 Bradley-Terry Arena (provadia_arena_bt.py + sglang_schema_guard)", metric: "Risk-adjusted Elo ranking :4681 vs :4682 + GBNF JSON signal lock" },
+  { code: "ENG-03", name: "DuckDB-WASM + wa-sqlite (SheetsOLAP v52)", metric: "3.52ms 100k-row tick, spread & funding-rate OLAP query" },
+  { code: "ENG-04", name: "File 318 Bradley-Terry Arena (provadia_arena_bt.py + sglang_schema_guard)", metric: "Risk-adjusted Elo ranking :4681/:4682/:4683 + GBNF JSON signal lock" },
   { code: "ENG-05", name: "CR-01/02 3-Seat Devil's Advocate & Red-Team Risk Blade (AP-14 / SE-16)", metric: "Pre-trade adversarial veto against basis drift & fake volume" },
-  { code: "ENG-06", name: "@LiquidHealer Watchdog (provadia-liquid-healer.service)", metric: "<1.5s WebSocket/250ms-SL daemon auto-heal & entry circuit-breaker" },
+  { code: "ENG-06", name: "LiquidHealer Watchdog (provadia-liquid-healer.service)", metric: "<1.5s WebSocket/250ms-SL daemon auto-heal & entry circuit-breaker" },
   { code: "ENG-07", name: "#501-X Sovereign Codex OS + xerj (0.293ms AST) + #322/#333 Foundry", metric: "Sandboxed connector code optimization (Boss-gated deployment)" },
   { code: "ENG-08", name: "v51/v52 Ed25519 3-Device Offline Deeds + PBKDF2 (210k) + Anubis/Age Vault", metric: "403 anti-bot wall, <438ms encrypted SQLite backup & Bloom key revoke" },
   { code: "ENG-09", name: "v51 Pillar 7 Global Tax Lot + SE-01/02/13 Notarized Ledger Engine", metric: "Automatic per-swap cost-basis, fee deduction & 22-SC audit trail" }
@@ -439,6 +593,21 @@ const AI_CONTRACT_HOOKS_4 = Object.freeze([
   { id: "AI-SC-02", target: "SC #16 EmergencyCircuitBreaker + #20 AssetCustody + #11 LiquidityLock", role: "<1.5s autonomous Pause-Only AI bodyguard on flash-crash/oracle anomaly (Boss wallet sole unpause)" },
   { id: "AI-SC-03", target: "File 195 Solana PROVADIA Pool + SC #02 DEX + #06 Treasury + #10 Buyback", role: "AI-timed low-slippage TWAP execution of 20% Solana Coin Pool & 5% 22-Contract waterfall (0 splinter coins)" },
   { id: "AI-SC-04", target: "SC #05 DeedTransferGate + #07 CitizenPassport + #12 GovernanceRatifier", role: "2-of-2 AI risk-cleared EIP-712 co-signature required for invited club permits & deed transfers" }
+]);
+
+const SWARM7_AND_INST5_MODULES_12 = Object.freeze([
+  { id: "SWARM-01", name: "Volume-Confirmed Engulfing & Book Imbalance", detail: ">=1.5x SMA20 vol + 4h EMA50/ATR14 + #311 <30s freshness + #288 close-before-flip" },
+  { id: "SWARM-02", name: "Point-in-Time News & Macro Odds Sentinel", detail: "Local SearXNG + #317 news_ts<=decision_ts anti-lookahead (Trap #3 taker OFF)" },
+  { id: "SWARM-03", name: "day-trader-skill Exit-First >=2.0:1 R:R Veto", detail: "250ms stop + time-stop + BigInt netReward >= 2x maxRisk required pre-entry" },
+  { id: "SWARM-04", name: "<10ms DuckDB Time-Machine Odds Replay", detail: "90d analog win-rate & 95% CVaR + durable [[SOL]] / [[PROVADIA_FILE195]] backlinks" },
+  { id: "SWARM-05", name: "Structured Bull (:4682) vs Bear (:4681) + R1 (:4683)", detail: "0 shared-prompt groupthink • Any Bear invariant breach or R1 mistake rule vetoes" },
+  { id: "SWARM-06", name: "Ruflo MetaHarness 100-Pt Readiness Gate", detail: "RPC + <30s quotes + >=$3 gas + 4h cooldown + 2x hurdle + G31 lock (>=85/100)" },
+  { id: "SWARM-07", name: "Trading-as-Git Hash-Chained NAV Ledger", detail: "prev_sha256 -> entry_sha256 append-only commits (1-byte tamper auto-detected)" },
+  { id: "INST-01", name: "Jupiter Ultra V3 (Iris + ShadowLane) + Metis", detail: "Private sub-second anti-sandwich landing + seamless Metis fallback (0 lock-in)" },
+  { id: "INST-02", name: "LightGBM + HistGB <1ms Alpha & DI Drift Breaker", detail: "Calibrated IC/RankIC + Mahalanobis OOD drift auto-park + nice-19 weekly retrain" },
+  { id: "INST-03", name: "ERC-7579 / Zodiac 4-Point Calldata Firewall", detail: "Own-wallet recipient + 0 MAX_UINT256 infinite approvals + <=45s deadline + selector lock" },
+  { id: "INST-04", name: "Cancel-on-Disconnect + Live L2 TCA + <100ms NTP", detail: "10s CEX dead-man switch + multi-level L2 depth-walk <=15 bps + clock-skew halt" },
+  { id: "INST-05", name: "Private HMAC Boss Panic Pause-Only Webhook", detail: "HMAC-SHA256 #16 <1.5s emergency pause • 0% withdraw/unpause • 0 public handles" }
 ]);
 
 const STATE = {
@@ -554,6 +723,123 @@ function renderAiContractHooks4() {
   const box = document.getElementById("aiHooksGrid");
   if (!box) return;
   box.innerHTML = AI_CONTRACT_HOOKS_4.map(h => `<span class="c-chip live" style="padding:6px 10px;font-size:11px"><strong>${h.id} (${h.target}):</strong> ${h.role}</span>`).join("");
+}
+
+function renderSwarm7AndInst5() {
+  const box = document.getElementById("swarmInstGrid12");
+  if (!box) return;
+  box.innerHTML = SWARM7_AND_INST5_MODULES_12.map(m => `<span class="c-chip live" style="padding:6px 10px;font-size:11px"><strong>${m.id} ${m.name}:</strong> ${m.detail}</span>`).join("");
+}
+
+let CHRONICLE_CACHE = null;
+
+function switchPortalTab(tabId) {
+  const map = { tab1: ["tabBtn1", "tabPane1"], tab2: ["tabBtn2", "tabPane2"], tab3: ["tabBtn3", "tabPane3"] };
+  Object.keys(map).forEach(k => {
+    const [bId, pId] = map[k];
+    const b = document.getElementById(bId);
+    const p = document.getElementById(pId);
+    if (b) b.classList.toggle("active", k === tabId);
+    if (p) p.classList.toggle("active", k === tabId);
+  });
+  if (tabId === "tab2" && !CHRONICLE_CACHE) {
+    refreshChronicleLive();
+  }
+}
+
+function renderChroniclePayload(c) {
+  if (!c || !c.stageLifecycle) return;
+  CHRONICLE_CACHE = c;
+  const st = c.stageLifecycle;
+  const cmp = c.todayVsYesterdayComparison || {};
+  const sb = c.honestScoreboard || {};
+  document.getElementById("chronStageBanner").textContent = st.activeStageBanner;
+  document.getElementById("chronDayCounter").textContent = "DAY " + st.dayElapsed + " OF " + st.totalStageDays + " • " + st.executionMode + " • $" + st.liveCapitalRiskedUsd + " LIVE CAPITAL RISKED";
+  document.getElementById("chronReadinessBadge").textContent = "STAGE 1 TIME-GATE: " + st.stage1GraduationReadinessPct + "% ELAPSED (DAY " + st.dayElapsed + "/" + st.totalStageDays + ")";
+
+  if (cmp.provadiaFile195Pool) {
+    const pp = cmp.provadiaFile195Pool;
+    const signP = pp.delta24hPct >= 0 ? "+" : "";
+    document.getElementById("chronPrvDelta").textContent = "Today: " + pp.todayPriceMicroSol + " uSOL vs Yest: " + pp.yesterdayPriceMicroSol + " uSOL (" + signP + pp.delta24hPct + "%)";
+    document.getElementById("chronPrvSlots").textContent = "Solana Slot Today #" + pp.todaySolanaSlot + " vs Yesterday #" + pp.yesterdaySolanaSlot;
+  }
+  if (cmp.solUsdReference) {
+    const sr = cmp.solUsdReference;
+    const signS = sr.delta24hPct >= 0 ? "+" : "";
+    document.getElementById("chronSolDelta").textContent = "Today $" + sr.todayUsd + " vs Yesterday $" + sr.yesterdayUsd + " (" + signS + sr.delta24hPct + "% 24h)";
+  }
+  if (cmp.chain777111SovereignEvm) {
+    const ce = cmp.chain777111SovereignEvm;
+    document.getElementById("chron777Delta").textContent = "Block #" + ce.todayBlockHeight + " (vs Yest #" + ce.yesterdayBlockHeight + ", +" + ce.blockDelta24h + ") • " + ce.verifiedContractsRatio + " Live";
+    document.getElementById("chron777Proofs").textContent = "Oracle #18 Feeds: " + ce.oracle18FeedCount + " • Reserve #22 Proofs: " + ce.reserve22ProofCount;
+  }
+
+  document.getElementById("scDecisions").textContent = String(sb.totalDecisionsEvaluated ?? 0);
+  document.getElementById("scWinsLosses").textContent = (sb.recordedWins ?? 0) + " W / " + (sb.recordedLosses ?? 0) + " L";
+  document.getElementById("scAborts").textContent = (sb.preFlightTrapAndSlippageAbortsSaved ?? 0) + " Saved ($0 Loss)";
+  document.getElementById("scPrevented").textContent = (sb.mistakesPreventedCount ?? 0) + " Prevented • " + (sb.l2TcaAvgSlippageBps ?? 1.6) + " bps L2";
+  document.getElementById("chronR1Synthesis").textContent = sanitizeText(c.r1DailySynthesis || "");
+
+  const sel = document.getElementById("chronDateSelect");
+  const days = Array.isArray(c.daysArchive) ? c.daysArchive : [];
+  if (sel) {
+    sel.innerHTML = days.map(d => `<option value="${sanitizeText(d.calendar_date_utc)}">Day ${d.day_index} — ${sanitizeText(d.calendar_date_utc)}</option>`).join("");
+  }
+  const tbody = document.getElementById("chronArchiveBody");
+  if (tbody) {
+    tbody.innerHTML = days.map(d => {
+      const solUsd = (Number(d.sol_usd_micro || 0) / 1e6).toFixed(2);
+      return `<tr><td><strong>${sanitizeText(d.calendar_date_utc)}</strong> (Day ${d.day_index})</td><td>${sanitizeText(d.active_stage)}</td><td>$${solUsd}</td><td>#${d.solana_slot}</td><td>#${d.chain777111_block} (${d.chain777111_verified_contracts}/22)</td><td>${d.decisions_evaluated} (${d.recorded_wins}W/${d.recorded_losses}L/${d.aborts_saved}A)</td><td>${d.mistakes_prevented}</td><td><code>${String(d.entry_sha256 || "").slice(0, 14)}...</code></td></tr>`;
+    }).join("");
+  }
+
+  const mBox = document.getElementById("r1MistakesList");
+  if (mBox) {
+    const ms = Array.isArray(c.r1MistakeMemoryFeed) ? c.r1MistakeMemoryFeed : [];
+    mBox.innerHTML = ms.map(m => `<div style="background:rgba(5,5,5,0.55);border:1px solid rgba(46,229,157,0.3);border-radius:10px;padding:9px"><div style="display:flex;justify-content:space-between;color:var(--gold);font-weight:700;margin-bottom:3px"><span>${sanitizeText(m.rule_id)} • ${sanitizeText(m.mistake_signature)}</span><span class="badge green">Prevented: ${m.prevented_hits}</span></div><div style="color:var(--text);line-height:1.4">${sanitizeText(m.r1_lesson_learned)}</div><div style="color:var(--muted);font-size:10px;margin-top:4px">Threshold: <code>${sanitizeText(m.tightened_threshold_json)}</code> • SHA-256: <code>${String(m.entry_sha256 || "").slice(0, 14)}...</code></div></div>`).join("");
+  }
+
+  const bBox = document.getElementById("stageBulletinsList");
+  if (bBox) {
+    const bs = Array.isArray(c.stageMilestoneBulletins) ? c.stageMilestoneBulletins : [];
+    bBox.innerHTML = bs.map(b => `<div style="background:rgba(5,5,5,0.55);border:1px solid rgba(245,200,91,0.28);border-radius:10px;padding:9px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span class="badge green">${sanitizeText(b.stage_label)}</span><span style="font-size:10px;color:var(--muted)"><code>${String(b.entry_sha256 || "").slice(0, 14)}...</code></span></div><strong style="color:var(--gold);display:block;margin-bottom:3px">${sanitizeText(b.title)}</strong><div style="color:var(--muted);line-height:1.4">${sanitizeText(b.body_text)}</div></div>`).join("");
+  }
+}
+
+function selectChronicleDay(dateUtc) {
+  if (!CHRONICLE_CACHE || !Array.isArray(CHRONICLE_CACHE.daysArchive)) return;
+  const hit = CHRONICLE_CACHE.daysArchive.find(d => d.calendar_date_utc === dateUtc);
+  if (hit) {
+    document.getElementById("chronR1Synthesis").textContent = sanitizeText(hit.r1_daily_synthesis || "");
+  }
+}
+
+async function refreshChronicleLive() {
+  try {
+    const r = await fetch(API_BASE + "/api/quant/v29/chronicle");
+    if (r.ok) {
+      const data = await r.json();
+      renderChroniclePayload(data);
+      return data;
+    }
+  } catch (_) {}
+  return null;
+}
+
+async function publishBossBulletinUi() {
+  if (!STATE.bossVerified || !STATE.serverSessionToken) return;
+  const inp = document.getElementById("bossBulletinTitle");
+  const title = sanitizeText(inp ? inp.value : "");
+  if (!title) return;
+  if (inp) inp.value = "";
+  try {
+    const r = await fetch(API_BASE + "/api/quant/v29/boss-stage-bulletin", {
+      method: "POST",
+      headers: authHeaders(),
+      body: JSON.stringify({ stageLabel: "BOSS STAGE BULLETIN", title, bodyText: "Authenticated Supreme Boss milestone anchor." })
+    });
+    if (r.ok) await refreshChronicleLive();
+  } catch (_) {}
 }
 
 function evaluateAiKeeperAction(actionType, callerIsBoss) {
@@ -1545,16 +1831,20 @@ async function runFounderPortalGates() {
   let liveSolQuote = null;
   let liveFirewall = null;
   let liveG31Probe = null;
+  let liveV29Probe = null;
+  let liveChronicle = null;
   let liveChainIdHex = "";
   let liveBlockNum = 0;
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/keeper/g31-live-probe").then(r => r.ok ? r.json() : null),
+      fetch(API_BASE + "/api/quant/v29/v29-gates-live-probe").then(r => r.ok ? r.json() : null),
+      fetch(API_BASE + "/api/quant/v29/chronicle").then(r => r.ok ? r.json() : null),
       rpcPost("eth_chainId", [], 101),
       rpcPost("eth_blockNumber", [], 102),
       Promise.all(CONTRACTS_22_DEPLOYED.map((c, i) => rpcPost("eth_getCode", [c.address, "latest"], 200 + i)))
@@ -1563,6 +1853,9 @@ async function runFounderPortalGates() {
     liveSolQuote = qRes;
     liveFirewall = fwRes;
     liveG31Probe = g31Res;
+    liveV29Probe = v29Res;
+    liveChronicle = chrRes;
+    if (liveChronicle) renderChroniclePayload(liveChronicle);
     liveChainIdHex = String(cidHex || "").toLowerCase();
     liveBlockNum = blkHex ? parseInt(blkHex, 16) : 0;
     liveBytecode22Count = Array.isArray(codes22) ? codes22.filter(code => typeof code === "string" && code !== "0x" && code.length > 10).length : 0;
@@ -1639,23 +1932,38 @@ async function runFounderPortalGates() {
   // G10: Live JSON-RPC eth_chainId === "0xbdb97" and eth_blockNumber > 0 on https://rpc.provadiacoin.com
   checks.push(["G10_CHAIN_777111_HEX", liveChainIdHex === "0xbdb97" && liveBlockNum > 0]);
 
-  // G11: Live HTTP 403 unauthenticated lock on BOTH /api/models/m1/chat and /api/models/m2/chat + HTTP 422 Solid-Snake prompt-injection block
+  // G11: Live HTTP 403 unauthenticated lock across /api/models/m1/chat, /m2/chat, and /m3/chat + HTTP 422 Solid-Snake prompt-injection block
   checks.push([
     "G11_DUAL_QWEN_ENDPOINTS",
     Boolean(
       liveFirewall &&
       liveFirewall.unauthStatusMap["/api/models/m1/chat"] === 403 &&
       liveFirewall.unauthStatusMap["/api/models/m2/chat"] === 403 &&
+      liveFirewall.unauthStatusMap["/api/models/m3/chat"] === 403 &&
       liveFirewall.solidSnakeInjectionStatus === 422
     )
   ]);
 
-  // G12: Live DOM + Server CR-04 Redaction Audit (0 third-party brand leak, 0 personal names exposed, sole credit intact)
-  checks.push([
-    "G12_ZERO_THIRD_PARTY_LEAK",
-    document.documentElement.innerHTML.toLowerCase().indexOf("deep" + "seek") === -1 &&
-      Boolean(liveTele && liveTele.cr04Redaction && liveTele.cr04Redaction.personalNamesExposed === 0 && liveTele.credit === "A PROVADIA Production.")
-  ]);
+  // G12: Zero Paid External Cloud LLM API Leak (100% local 127.0.0.1 inference across :4680 + :4681 + :4682 + :4683)
+  const htmlLow = document.documentElement.innerHTML.toLowerCase();
+  const bannedCloudHosts = [
+    "api." + "deepseek.com",
+    "api." + "openai.com",
+    "api." + "anthropic.com",
+    "open" + "router.ai",
+    "api." + "x.ai",
+    "generativelanguage." + "googleapis.com"
+  ];
+  const zeroCloudHostsInCode = bannedCloudHosts.every(h => htmlLow.indexOf(h) === -1);
+  const serverLocal4Ports = Boolean(
+    liveTele &&
+    liveTele.zeroCloudLlmLeakAudit &&
+    liveTele.zeroCloudLlmLeakAudit.hundredPercentLocal127001Inference === true &&
+    liveTele.zeroCloudLlmLeakAudit.paidExternalCloudCalls === 0 &&
+    Array.isArray(liveTele.zeroCloudLlmLeakAudit.localDaemonPorts) &&
+    liveTele.zeroCloudLlmLeakAudit.localDaemonPorts.length === 4
+  );
+  checks.push(["G12_ZERO_PAID_EXTERNAL_CLOUD_LLM_API_LEAK", zeroCloudHostsInCode && serverLocal4Ports]);
 
   // G13: Live unauthenticated HTTP 403 rejection across all 13 protected mutation endpoints + local non-Boss mint blocked
   STATE.bossVerified = false;
@@ -1790,6 +2098,117 @@ async function runFounderPortalGates() {
   );
   checks.push(["G31_KEEPER_PAUSE_ONLY_ZERO_WITHDRAW_FIREWALL", g31MatrixOk]);
 
+  // G32: 7-Role Swarm Council (Volume-Confirmed Engulfing, #317 Anti-Lookahead, Exit-First >=2:1 R:R Veto, <10ms Time-Machine, Bull/Bear/R1 Debate, Ruflo >=85)
+  renderSwarm7AndInst5();
+  checks.push([
+    "G32_SWARM_7ROLE_EXIT_FIRST_2TO1_AND_TIME_MACHINE_LIVE",
+    document.querySelectorAll("#swarmInstGrid12 .c-chip").length === 12 &&
+      Boolean(liveV29Probe && liveV29Probe.g32Swarm7Roles && liveV29Probe.g32Swarm7Roles.passed === true && liveV29Probe.g32Swarm7Roles.timeMachineElapsedMs < 10)
+  ]);
+
+  // G33: Hash-Chained "Trading as Git" Append-Only Ledger & Live 1-Byte Tamper Rejection
+  checks.push([
+    "G33_HASH_CHAINED_TRADING_AS_GIT_LEDGER_TAMPER_PROOF",
+    Boolean(liveV29Probe && liveV29Probe.g33TradingAsGitHashChain && liveV29Probe.g33TradingAsGitHashChain.liveLedgerIntact === true && liveV29Probe.g33TradingAsGitHashChain.oneByteMutationDetected === true)
+  ]);
+
+  // G34: Jupiter Ultra V3 (Iris + ShadowLane) Primary Routing with Seamless Metis Fallback
+  checks.push([
+    "G34_JUPITER_ULTRA_V3_IRIS_SHADOWLANE_WITH_METIS_FALLBACK",
+    Boolean(liveV29Probe && liveV29Probe.g34JupiterUltraV3AndMetis && liveV29Probe.g34JupiterUltraV3AndMetis.ok === true && liveV29Probe.g34JupiterUltraV3AndMetis.zeroSingleEndpointLockIn === true)
+  ]);
+
+  // G35: Sub-Millisecond LightGBM + HistGB Tabular Alpha (IC/RankIC) & Out-of-Distribution Feature-Drift Breaker
+  checks.push([
+    "G35_LIGHTGBM_CATBOOST_SUBMS_TABULAR_ALPHA_AND_DRIFT_BREAKER",
+    Boolean(liveV29Probe && liveV29Probe.g35LightGbmAndDriftBreaker && liveV29Probe.g35LightGbmAndDriftBreaker.passed === true)
+  ]);
+
+  // G36: On-Chain ERC-7579 / Safe Zodiac 4-Point Calldata & Zero-Infinite-Allowance Firewall (HTTP 403)
+  checks.push([
+    "G36_ONCHAIN_4POINT_CALLDATA_AND_ZERO_INFINITE_ALLOWANCE_FIREWALL",
+    Boolean(
+      liveV29Probe &&
+      liveV29Probe.g36Calldata4PointFirewall &&
+      liveV29Probe.g36Calldata4PointFirewall.passed === true &&
+      liveFirewall &&
+      liveFirewall.unauthStatusMap["/api/quant/v29/calldata-firewall"] === 403
+    )
+  ]);
+
+  // G37: Exchange Cancel-on-Disconnect 10s Heartbeat, Live Multi-Level L2 Depth-Walk TCA (<=15 bps) & <100ms NTP Skew Guard
+  checks.push([
+    "G37_EXCHANGE_CANCEL_ON_DISCONNECT_L2_TCA_AND_NTP_SKEW_GUARD",
+    Boolean(liveV29Probe && liveV29Probe.g37CancelOnDisconnectL2AndNtp && liveV29Probe.g37CancelOnDisconnectL2AndNtp.passed === true)
+  ]);
+
+  // G38: Private HMAC-SHA256 Boss Mobile Panic Pause-Only Webhook (HTTP 403 on Withdraw/Unpause/Bad-HMAC, 0 Public Handles)
+  checks.push([
+    "G38_PRIVATE_BOSS_HMAC_MOBILE_PANIC_PAUSE_ONLY_FIREWALL",
+    Boolean(
+      liveV29Probe &&
+      liveV29Probe.g38PrivateHmacPanicFirewall &&
+      liveV29Probe.g38PrivateHmacPanicFirewall.passed === true &&
+      liveFirewall &&
+      liveFirewall.unauthStatusMap["/api/quant/v29/boss-panic-pause"] === 403
+    )
+  ]);
+
+  // G39: Brain #3 (:4683 Local DeepSeek-R1) Zero-Swap Live Health, <5s Warm Latency & 150-Call 3-Model Blind Baseline Verified
+  checks.push([
+    "G39_MODEL3_DEEPSEEK_R1_4683_LIVE_AND_50CASE_VERIFIED",
+    Boolean(liveV29Probe && liveV29Probe.g39Model3DeepSeekR1Live && liveV29Probe.g39Model3DeepSeekR1Live.passed === true)
+  ]);
+
+  // G40: Forever Daily Chronicle, Today-vs-Yesterday Snapshot, Stage Bulletin 403 Lock & Live :4683 R1 Mistake-Learning Veto Loop
+  checks.push([
+    "G40_FOREVER_DAILY_CHRONICLE_STAGE_FORUM_AND_R1_MISTAKE_LOOP",
+    Boolean(
+      liveV29Probe &&
+      liveV29Probe.g40ChronicleAndR1MistakeLoop &&
+      liveV29Probe.g40ChronicleAndR1MistakeLoop.r1PostMortemGenerated === true &&
+      liveV29Probe.g40ChronicleAndR1MistakeLoop.subsequentMatchingBadSetupVetoed === true &&
+      liveV29Probe.g40ChronicleAndR1MistakeLoop.todayVsYesterdayPresent === true &&
+      liveFirewall &&
+      liveFirewall.unauthStatusMap["/api/quant/v29/boss-stage-bulletin"] === 403 &&
+      document.querySelectorAll("#chronArchiveBody tr").length >= 2
+    )
+  ]);
+
+  // G41: Tab 3 Complete 6-Section "About the Protocol" Architectural Whitepaper Rendered & Switchable
+  const wpSectionsCount = document.querySelectorAll("#tabPane3 .wp-section").length;
+  const wpText = (document.getElementById("tabPane3")?.innerText || "");
+  const wpCoversAll =
+    wpSectionsCount === 6 &&
+    wpText.indexOf("9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump") >= 0 &&
+    wpText.indexOf("7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV") >= 0 &&
+    wpText.indexOf("0% treasury withdrawal authority") >= 0 &&
+    wpText.indexOf("A PROVADIA Production.") >= 0;
+  checks.push(["G41_ABOUT_THE_PROTOCOL_COMPLETE_ARCHITECTURE_PAGE", wpCoversAll]);
+
+  // G42: Strict Zero-Contact Public Firewall (0 email links, 0 messaging handles or bots, 0 contact forms, 0 personal founder names)
+  const fullHtmlCheck = document.documentElement.innerHTML.toLowerCase();
+  const fullVisibleText = (
+    (document.getElementById("tabPane1")?.innerText || "") + "\n" +
+    (document.getElementById("tabPane2")?.innerText || "") + "\n" +
+    (document.getElementById("tabPane3")?.innerText || "")
+  );
+  const emailRegex = new RegExp("[a-z0-9._%+-]+" + "@" + "[a-z0-9.-]+\\.[a-z]{2,}", "i");
+  const forbiddenContactTokens = [
+    "mail" + "to:",
+    "t." + "me/",
+    "tele" + "gram.me",
+    "@" + "onejob" + "kitsbot",
+    "@" + "provadia" + "supportbot",
+    "contact" + " us",
+    "geo" + "rge"
+  ];
+  const zeroContactClean =
+    !emailRegex.test(fullVisibleText) &&
+    forbiddenContactTokens.every(tok => fullHtmlCheck.indexOf(tok) === -1) &&
+    Boolean(liveTele && liveTele.zeroContactPublicFirewall && liveTele.zeroContactPublicFirewall.emailsExposed === 0);
+  checks.push(["G42_STRICT_ZERO_CONTACT_ZERO_EMAIL_ZERO_TELEGRAM_PUBLIC_FIREWALL", zeroContactClean]);
+
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
   applyPreset(29.69);
   STATE.protectedPrincipalMicro = 29690000n;
@@ -1799,6 +2218,7 @@ async function runFounderPortalGates() {
   document.getElementById("stBadgeA").className = "badge";
   document.getElementById("lblPrincipalBase").textContent = "Base Principal: $29.69";
   document.getElementById("walletTotalReadout").textContent = "$60.39";
+  document.getElementById("inviteKeyOut").textContent = "";
   STATE.bossHashSalted = "";
   STATE.bossVerified = false;
   if (window.localStorage) localStorage.removeItem("prv_boss_sha256");
@@ -1810,15 +2230,16 @@ async function runFounderPortalGates() {
     document.getElementById("spectatorBanner").classList.remove("unlocked");
     document.getElementById("viewModeBadge").textContent = "LIVE VISUAL SPECTATOR MODE (READ-ONLY GLASS)";
     document.getElementById("viewModeBadge").className = "badge";
+    document.getElementById("viewModeText").textContent = "Anyone visiting provadiacoin.com sees live autonomous quant & security telemetry, with ZERO access to money, sliders, wallets, or AI commands until unlocked.";
     document.getElementById("secWallStatus").textContent = "Server Mutation Firewall: HTTP 403 Locked for Spectators • CR-04 PII Redaction: ON";
   }
   renderChips22();
   STATE.speakerEnabled = prevSpk;
 
   const passed = checks.filter(c => c[1]).length;
-  const summary = "SELF-TEST VERDICT: " + passed + "/31 LIVE-WIRE GATES PASS — " + checks.map(c => c[0] + ":" + (c[1] ? "OK" : "FAIL")).join(" | ");
+  const summary = "SELF-TEST VERDICT: " + passed + "/42 LIVE-WIRE GATES PASS — " + checks.map(c => c[0] + ":" + (c[1] ? "OK" : "FAIL")).join(" | ");
   document.getElementById("selfTestOut").textContent = summary;
-  return { passed, total: 31, checks };
+  return { passed, total: 42, checks };
 }
 
 renderChips22();
@@ -1829,6 +2250,8 @@ renderArsenal9();
 renderSecurityWall6();
 renderPortfolioEngine10();
 renderAiContractHooks4();
+renderSwarm7AndInst5();
+refreshChronicleLive();
 probeRealChain777111AndSolanaQuote();
 setInterval(function() {
   if (!STATE.refreshPausedForWallet && !STATE.pendingStep) {

@@ -10,7 +10,7 @@ Environment=LD_LIBRARY_PATH=/root/provadia-forge/models/llama_cpp_bin
 ExecStart=/root/provadia-forge/models/llama_cpp_bin/llama-server -m /root/provadia-forge/models/provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m1 -np 1 --host 127.0.0.1 --port 4681 -c 4096 -t 8 -tb 8 --chat-template-file /opt/provadia/models/provadia_model1_template.jinja
 Nice=4
 CapabilityBoundingSet=~CAP_IPC_LOCK
-LimitMEMLOCK=10G
+LimitMEMLOCK=6G
 MemorySwapMax=0
 MemoryMax=23G
 Restart=always

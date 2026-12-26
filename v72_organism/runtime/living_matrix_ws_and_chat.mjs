@@ -1537,7 +1537,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
 
     if (
       req.method === 'POST' &&
-      (pathname === '/api/models/chat' || pathname === '/api/models/m1/chat' || pathname === '/api/models/m2/chat')
+      (pathname === '/api/models/chat' || pathname === '/api/models/m1/chat' || pathname === '/api/models/m2/chat' || pathname === '/api/models/m3/chat')
     ) {
       const body = await readJsonBody(req);
       const rawMsgs = Array.isArray(body.messages) ? body.messages.map((m) => String(m?.content || '')).join('\n') : '';
@@ -1557,8 +1557,8 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
         });
       }
 
-      // SEC-01 Spectator Glass Mutation Lock on dedicated Dual-Brain Portal endpoints (/api/models/m1/chat & /api/models/m2/chat)
-      if (pathname === '/api/models/m1/chat' || pathname === '/api/models/m2/chat') {
+      // SEC-01 Spectator Glass Mutation Lock on dedicated 3-Brain Portal endpoints (/api/models/m1/chat, /m2/chat & /m3/chat)
+      if (pathname === '/api/models/m1/chat' || pathname === '/api/models/m2/chat' || pathname === '/api/models/m3/chat') {
         const authHdr = String(req.headers.authorization || '').trim();
         const passportHdr = String(req.headers['x-citizen-passport'] || '').trim();
         if (!authHdr.startsWith('Bearer ') && !passportHdr) {
@@ -1566,22 +1566,32 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
             ok: false,
             code: 'ERR_SPECTATOR_GLASS_READ_ONLY_403',
             shield: 'SEC-01_SPECTATOR_LOCK',
-            message: 'Spectator Glass Mode is strictly read-only. Authenticate with Member Key or Boss Password before commanding Qwen models.',
+            message: 'Spectator Glass Mode is strictly read-only. Authenticate with Member Key or Boss Password before commanding sovereign models.',
             signAllowed: false,
           });
         }
 
-        // v2.6.1 KV-Cache Slot-0 Pinning Fast Path (<220-token compact delta, zero 7k-token 3D world prompt eviction)
+        // v2.9.0 KV-Cache Slot-0 Pinning Fast Path (<220-token compact delta across :4681, :4682, and :4683 DeepSeek-R1)
         if (body.useFullMatrix3dTurn !== true) {
-          const isM1 = pathname === '/api/models/m1/chat';
-          const targetPort = isM1 ? 4681 : 4682;
+          const seatLabel = pathname === '/api/models/m1/chat' ? 'm1' : (pathname === '/api/models/m2/chat' ? 'm2' : 'm3');
+          const targetPort = seatLabel === 'm1' ? 4681 : (seatLabel === 'm2' ? 4682 : 4683);
           const pinnedSys =
-            'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
+            'You are PROVADIA Sovereign Quant v2.9.0 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
             '($0 risked), FVR-19 walletSigningAllowedForAi=false, customBridgeFrozen=true, Gate G31 AI Keeper has ' +
             '0% withdraw/unpause authority, max leverage 2.0x, RPC <=450ms, Token-2022 tax 0%, BigInt net >= 1000 uUSD. ' +
             'Reply in at most 2 concise sentences.';
           const compactUserDelta = String(body.prompt || prompt || '').slice(0, 680);
-          const cappedMaxTokens = Math.max(8, Math.min(80, Number(body.maxTokens || 44)));
+          const cappedMaxTokens =
+            seatLabel === 'm3'
+              ? Math.max(48, Math.min(112, Number(body.maxTokens || 76)))
+              : Math.max(8, Math.min(80, Number(body.maxTokens || 44)));
+          const llamaMessages =
+            seatLabel === 'm3'
+              ? [{ role: 'user', content: `${pinnedSys}\n\nQuery: ${compactUserDelta}` }]
+              : [
+                  { role: 'system', content: pinnedSys },
+                  { role: 'user', content: compactUserDelta },
+                ];
           const t0 = performance.now();
           try {
             const llamaRes = await fetch(`http://127.0.0.1:${targetPort}/v1/chat/completions`, {
@@ -1593,19 +1603,19 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
                 temperature: 0.05,
                 top_k: 1,
                 max_tokens: cappedMaxTokens,
-                messages: [
-                  { role: 'system', content: pinnedSys },
-                  { role: 'user', content: compactUserDelta },
-                ],
+                messages: llamaMessages,
               }),
               signal: AbortSignal.timeout(30_000),
             });
             const llamaJson = await llamaRes.json();
-            const replyText = String(llamaJson?.choices?.[0]?.message?.content || '').trim();
+            const replyText = String(llamaJson?.choices?.[0]?.message?.content || '')
+              .replace(/<think>[\s\S]*?<\/think>/gi, '')
+              .replace(/^[\s\n]*<\/?think>[\s\n]*/gi, '')
+              .trim();
             return sendJson(req, res, 200, {
               ok: true,
-              version: '2.6.1',
-              seat: isM1 ? 'm1' : 'm2',
+              version: '2.9.0',
+              seat: seatLabel,
               port: targetPort,
               idSlotPinned: 0,
               cachePrompt: true,
@@ -1619,7 +1629,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
           } catch (err) {
             return sendJson(req, res, 503, {
               ok: false,
-              seat: isM1 ? 'm1' : 'm2',
+              seat: seatLabel,
               port: targetPort,
               error: String(err?.message || err),
               walletSigningAllowedForAi: false,
