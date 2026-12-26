@@ -34,6 +34,12 @@ import {
 import {
   run4StageVerifierLoop,
 } from '/opt/provadia/v79/provadia_engineering_verifier_loop.mjs';
+import {
+  DEFAULT_AUTH_VAULT_PATH,
+  createSovereignPbkdf2AuthVault,
+} from '../../server/quant_v29/sovereign_pbkdf2_auth_vault.mjs';
+
+const portalAuthVaultSingleton = createSovereignPbkdf2AuthVault({ vaultPath: DEFAULT_AUTH_VAULT_PATH });
 
 // v80 Section 4.3: prefer the V80 brain (V79 + authoritative Two-Track commerce law) when present; V79 stays the fallback.
 const UNIFIED_BRAIN_V79_PATHS = [
@@ -1557,16 +1563,17 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
         });
       }
 
-      // SEC-01 Spectator Glass Mutation Lock on dedicated 3-Brain Portal endpoints (/api/models/m1/chat, /m2/chat & /m3/chat)
+      // SEC-01 & Gate G43 Spectator Glass & Cryptographic Two-Tier Role Check on 3-Brain Portal endpoints (/api/models/m1/chat, /m2/chat & /m3/chat)
+      // Allows authenticated BOSS and invited FAMILY_MEMBER sessions; HARD-BLOCKS (HTTP 403) unauthenticated spectators, forged tokens, & revoked Family Keys!
       if (pathname === '/api/models/m1/chat' || pathname === '/api/models/m2/chat' || pathname === '/api/models/m3/chat') {
-        const authHdr = String(req.headers.authorization || '').trim();
-        const passportHdr = String(req.headers['x-citizen-passport'] || '').trim();
-        if (!authHdr.startsWith('Bearer ') && !passportHdr) {
+        const vaultCheck = portalAuthVaultSingleton.verifyRequest(req);
+        if (!vaultCheck.valid) {
           return sendJson(req, res, 403, {
             ok: false,
-            code: 'ERR_SPECTATOR_GLASS_READ_ONLY_403',
+            code: vaultCheck.reason === 'ERR_FAMILY_KEY_REVOKED' ? 'ERR_FAMILY_KEY_REVOKED' : 'ERR_SPECTATOR_GLASS_READ_ONLY_403',
+            reason: vaultCheck.reason,
             shield: 'SEC-01_SPECTATOR_LOCK',
-            message: 'Spectator Glass Mode is strictly read-only. Authenticate with Member Key or Boss Password before commanding sovereign models.',
+            message: 'Spectator Glass Mode is strictly read-only. Authenticate with Family Key or Boss Password before commanding sovereign models.',
             signAllowed: false,
           });
         }

@@ -1,0 +1,84 @@
+{
+  "schema": "PROVADIA_LIVING_COIN_1OF1_NFT_METADATA_AUDIT_V29",
+  "auditedAtUtc": "2026-12-26T19:45:16.651Z",
+  "spendUsd": 0,
+  "walletAutoSignAttempted": false,
+  "txBroadcasted": false,
+  "credit": "A PROVADIA Production.",
+  "onChainTruth": {
+    "cluster": "solana-mainnet-beta",
+    "mint": "7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV",
+    "metadataProgramId": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+    "metadataPda": "H4iJCS2ar3jieMP79etiVWZQjmywcvyKExrND6K5iToA",
+    "metadataPdaBump": 254,
+    "masterEditionPda": "82Mkmj9r9D2rQyphcB7Qq9jzF7Thi6c37oeFMsjYZuc7",
+    "mintTxSignature": "5mAvbTKDJtgo2kbxy6JAWnMjFe4CDFthWJF7qb6PGUUZ5Uxog7SCEgjSgN2922JJvVnvmK6MMND5URw5hYAjGg6E",
+    "mintedAtUtc": "2026-12-09T04:45:38.000Z",
+    "current1of1TokenHolderWallet": "32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt",
+    "current1of1AssociatedTokenAccount": "9GpcG5y31ufj1Z2Jut4KwdszDJ4atsyxvvffe1y7d848",
+    "isMutable": true,
+    "primarySaleHappened": false,
+    "updateAuthority": "9k8wx7Wr16g6cBwBPULZtNctwbXk8NqKTJ1bCqHtARrV",
+    "updateAuthorityMatchesFounder32jwWallet": false,
+    "updateAuthorityCurrentLamports": 0,
+    "founder32jwWalletCurrentLamports": 546965096,
+    "localDec8KeypairFoundInNonSecretServerDirs": false,
+    "name": "PROVADIA — The Living Coin",
+    "symbol": "PROVADIA",
+    "sellerFeeBasisPoints": 0,
+    "creators": [
+      {
+        "address": "9k8wx7Wr16g6cBwBPULZtNctwbXk8NqKTJ1bCqHtARrV",
+        "verified": true,
+        "share": 100
+      }
+    ],
+    "currentOnChainUri": "https://gateway.irys.xyz/FrCsf8heswiYBmKxbZGBP3nqVbrFEZCjFaRFAzgYmv3w",
+    "currentIrysJsonSha256": "353558b70cc687696eeeb276b1a68e91fe135df776ca5cd64066c73eb4641524",
+    "image": "https://gateway.irys.xyz/FazE3gdT7SvqV9QRyBfhJfK83C7q5ajRXL2hK8Qaeq2X?ext=png",
+    "imageCanonicalGatewayBase": "https://gateway.irys.xyz/FazE3gdT7SvqV9QRyBfhJfK83C7q5ajRXL2hK8Qaeq2X",
+    "imageHttpHeadStatus": 200,
+    "animation_url": "https://gateway.irys.xyz/CMSFgLLpmUwdMtujYyG44wKXa5aA3nfNsSzHNYvwpu9L?ext=mp4",
+    "animationCanonicalGatewayBase": "https://gateway.irys.xyz/CMSFgLLpmUwdMtujYyG44wKXa5aA3nfNsSzHNYvwpu9L",
+    "animationHttpHeadStatus": 200
+  },
+  "stagedProductionMetadata": {
+    "publicHttpsUri": "https://provadiacoin.com/nft/living-coin-1of1-v29-metadata.json",
+    "uriByteLength": 63,
+    "fitsMetaplex200ByteUriLimit": true,
+    "repoPaths": [
+      "public/nft/living-coin-1of1-v29-metadata.json",
+      "nft/living-coin-1of1-v29-metadata.json"
+    ],
+    "bytes": 2446,
+    "sha256": "d34097278b4846cf91fd8add9f7f5c9bf6ddd2bf9c834c048cad5a33846e4698",
+    "irysImagePreservedExact": true,
+    "irysAnimationPreservedExact": true,
+    "propertiesFilesPreservedExact": true,
+    "devnetStagingAttributeRemoved": true,
+    "removedAttributes": [
+      "Network Fence: Devnet Staging Only (Unsigned / Unminted)"
+    ],
+    "descriptionUpdatedToOfficialV29": true
+  },
+  "safeNonCustodialUpdatePath": {
+    "finding": "isMutable is TRUE on-chain. Current 1/1 NFT holder is Founder Phantom wallet 32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt, while on-chain Metaplex updateAuthority is the Dec 8/9 minting pubkey 9k8wx7Wr16g6cBwBPULZtNctwbXk8NqKTJ1bCqHtARrV (currently 0 lamports; no non-secret local keypair file exists on Hostinger).",
+    "wiredPortalAction": "Exposed Boss-gated, durable-pending-state 1-click button (\"Update 1/1 Living Coin NFT Description via Phantom\") in index.html constructing Metaplex UpdateMetadataAccountV2 (discriminator 15, uri -> https://provadiacoin.com/nft/living-coin-1of1-v29-metadata.json, isMutable: true). Zero private keys requested; verifies connected Phantom signer matches on-chain updateAuthority 9k8wx7Wr16g6cBwBPULZtNctwbXk8NqKTJ1bCqHtARrV (note: fund 9k8wx7Wr... with ~0.001 SOL for tx fee or co-sign feePayer with 32jwjnqg...).",
+    "solanaMainnetDryRunSimulation": {
+      "rpcEndpoint": "https://api.mainnet-beta.solana.com",
+      "instruction": "Metaplex Token Metadata UpdateMetadataAccountV2 (discriminator 15)",
+      "simulatedFeePayer": "32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt",
+      "simulatedUpdateAuthoritySigner": "9k8wx7Wr16g6cBwBPULZtNctwbXk8NqKTJ1bCqHtARrV",
+      "newUri": "https://provadiacoin.com/nft/living-coin-1of1-v29-metadata.json",
+      "keepsIsMutableTrue": true,
+      "err": null,
+      "unitsConsumed": 28791,
+      "logs": [
+        "Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s invoke [1]",
+        "Program log: IX: Update Metadata Accounts v2",
+        "Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s consumed 28791 of 200000 compute units",
+        "Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s success"
+      ]
+    }
+  }
+}

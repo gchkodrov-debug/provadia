@@ -89,6 +89,9 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 .wp-section h3{color:var(--gold);font-size:14px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
 .wp-section p,.wp-section li{font-size:13px;color:var(--text);margin-bottom:7px}
 .wp-section ul{padding-left:18px}
+.fam-modal-backdrop{display:none;position:fixed;inset:0;z-index:999;background:rgba(5,5,5,0.82);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px}
+.fam-modal-backdrop.open{display:flex}
+.fam-modal-card{width:100%;max-width:640px;background:#101116;border:1px solid var(--gold);border-radius:18px;padding:18px 20px;box-shadow:0 24px 64px rgba(0,0,0,0.92)}
 </style>
 </head>
 <body class="spectator-locked">
@@ -101,6 +104,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <input id="inviteKeyInput" type="password" placeholder="Member Key or Boss Password" style="width:195px;padding:6px 10px;font-size:12px">
     <button id="btnUnlockKey" class="primary" onclick="unlockWithKey()">Login / Unlock Controls</button>
+    <button id="btnSignOutBanner" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
   </div>
 </div>
 
@@ -128,8 +132,9 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <input id="bossAliasInput" type="text" placeholder="Boss Alias" style="width:92px;padding:5px 8px;font-size:11px">
       <input id="bossCodeInput" type="password" placeholder="Secret Boss Code" style="width:124px;padding:5px 8px;font-size:11px">
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
+      <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 42/42 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 43/43 Self-Tests</button>
   </div>
 </header>
 
@@ -233,7 +238,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <span style="font-size:12px;color:var(--gold);font-weight:700">Live Multi-DEX &amp; CCXT Spread Scanner (Hummingbot / Metis-Jupiter V6 Bridge)</span>
       <div style="display:flex;gap:6px">
         <button class="emerald ctrl-lock" onclick="simulatePaperTick()">Scan Next Live Spread Tick</button>
-        <button class="ctrl-lock" onclick="mintMemberKey()">Generate Non-Custodial Family Key</button>
+        <button class="ctrl-lock" onclick="handleGenerateFamilyKeyClick()">Generate Non-Custodial Family Key</button>
       </div>
     </div>
     <table>
@@ -271,6 +276,13 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <p style="font-size:11px;color:var(--muted);margin-bottom:7px">Binds realized arbitrage reserve attestations to <code>ProvadiaMerchantCommerce</code> &amp; <code>ProvadiaPropertyAndProductDeeds</code>.</p>
       <button id="btnStepC" class="ctrl-lock" onclick="executeSeedStep('C')">Run Step C 22-Contract Bind</button>
       <div id="msgStepC" style="font-size:11px;color:var(--gold);margin-top:6px"></div>
+    </div>
+
+    <div id="stepCardNft1of1" class="seed-step">
+      <div class="seed-head"><span>1/1 Living Coin NFT (<code>7vDN...uFVV</code>) Metadata</span><span class="badge green" id="stBadgeNft1of1">isMutable: TRUE</span></div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:7px">Staged Official JSON (<a href="/nft/living-coin-1of1-v29-metadata.json" target="_blank" rel="noopener" style="color:var(--gold)">v2.9 URI</a>, Irys MP4 &amp; PNG 100% preserved). On-chain <code>updateAuthority</code>: <code>9k8wx7...ARrV</code>.</p>
+      <button id="btnUpdateNft1of1" class="ctrl-lock" onclick="updateLivingCoin1of1ViaPhantom()">Update 1/1 Living Coin NFT Description via Phantom</button>
+      <div id="msgNft1of1" style="font-size:11px;color:var(--gold);margin-top:6px"></div>
     </div>
 
     <div style="font-size:11px;color:var(--muted);margin-top:8px">Solana File 195 Mint: <code>9UE6...pump</code> • Pool: <code>2fvt...oxDY</code> • 1/1 NFT: <code>7vDN...uFVV</code></div>
@@ -481,6 +493,35 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <button class="primary ctrl-lock" onclick="sendDualBrainChat()">Command 3-Brain Organism (:4680–:4683)</button>
   </div>
 </footer>
+
+<div id="familyKeyPopover" class="fam-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="famModalTitle" onclick="if(event.target===this)closeFamilyKeyPopover()">
+  <div class="fam-modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div>
+        <span class="badge green">PBKDF2-SHA256 • 210,000 ROUNDS • ZERO PLAINTEXT STORED</span>
+        <h3 id="famModalTitle" style="color:var(--gold);font-size:14px;text-transform:uppercase;letter-spacing:0.06em;margin-top:6px">Non-Custodial Family / Invited Guest Key Vault</h3>
+      </div>
+      <button onclick="closeFamilyKeyPopover()">Close</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:12px">Family Keys unlock private 3-Brain AI chat (<code>:4681</code>, <code>:4682</code>, <code>:4683</code>) and read-only simulation views, while server HTTP 403 hard-blocks live-capital switches, wallet/keeper mutations, Stage bulletins, and minting new keys.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:10px">
+      <input id="famLabelInput" type="text" placeholder="Label / Alias (e.g. Brother, Trusted Guest)" style="font-size:12px">
+      <input id="famCustomSecretInput" type="password" placeholder="Optional Custom Key (8+ chars, or blank)" style="font-size:12px">
+      <button class="primary" onclick="submitMintFamilyKeyV29()">Create Family Key</button>
+    </div>
+    <div id="famPopoverStatus" style="font-size:12px;color:var(--gold);margin-bottom:8px"></div>
+    <div id="famOnceSecretBox" style="display:none;background:rgba(46,229,157,0.1);border:1px solid rgba(46,229,157,0.45);border-radius:12px;padding:10px;margin-bottom:12px">
+      <div style="font-size:11px;color:var(--emerald);font-weight:700;margin-bottom:4px">DISPLAYED ONCE — COPY PRIVATELY NOW (ONLY SALTED PBKDF2-210k HASH SAVED ON SERVER):</div>
+      <code id="famOnceSecretVal" style="font-size:13px;color:var(--text);word-break:break-all;user-select:all"></code>
+    </div>
+    <div style="max-height:220px;overflow-y:auto;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:6px">
+      <table>
+        <thead><tr><th>Label / ID</th><th>Created (UTC)</th><th>Last Used</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="famKeysTableBody"><tr><td colspan="5" style="color:var(--muted)">Authenticate as Boss to view active Family Keys.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
 <script>
 const API_BASE = (typeof window !== "undefined" && (window.location.hostname === "provadiacoin.com" || window.location.hostname === "www.provadiacoin.com"))
   ? "https://api.provadiacoin.com"
@@ -995,50 +1036,65 @@ async function enrollOrVerifyBossCode(customAlias, customSecret) {
     return false;
   }
 
-  // Server-side PBKDF2-SHA256 (210k) + Ed25519 deed verification when live API is reachable (skipped during self-test reset)
+  // Interactive Boss login (customSecret === undefined): strictly authenticates against server /etc/provadia/sovereign_auth_vault.json (PBKDF2-SHA256 210,000 rounds, 0 client-side hash fallback!)
   if (customSecret === undefined) {
     try {
-      const srv = await fetch(PORTAL_CONSTANTS.quantApiBase + "/auth/boss-verify", {
+      const srv = await fetch(API_BASE + "/api/quant/v29/auth/boss-verify", {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ alias: aliasRaw, secret: secretRaw, deviceId: getOrCreateDeviceId() })
       });
-      if (srv.status === 403) {
+      const sData = await srv.json().catch(() => ({}));
+      if (!srv.ok || !sData.ok) {
         STATE.bossVerified = false;
-        badge.textContent = "WRONG BOSS CODE — OVERRIDE DENIED";
+        STATE.authRole = "SPECTATOR";
+        if (srv.status === 429) {
+          badge.textContent = "RATE LIMITED (15 MIN COOLDOWN)";
+        } else if (sData.code === "ERR_BOSS_NOT_PROVISIONED_RUN_CLI") {
+          badge.textContent = "RUN provadia-set-boss-login ON SERVER";
+        } else {
+          badge.textContent = "WRONG BOSS CODE — OVERRIDE DENIED";
+        }
         badge.className = "badge red";
-        speakOutLoud("Override denied. Secret boss code does not match.");
+        speakOutLoud("Override denied. Secret boss code did not verify against server vault.");
         return false;
       }
-      if (srv.ok) {
-        const sData = await srv.json();
-        if (sData && sData.token) STATE.serverSessionToken = sData.token;
-      }
-    } catch (_) {}
+      STATE.serverSessionToken = sData.token || "";
+      STATE.bossVerified = true;
+      STATE.authRole = "BOSS";
+      STATE.bossDisplayName = sData.alias || aliasRaw;
+      document.getElementById("bossCodeInput").value = "";
+      badge.textContent = "SUPREME BOSS: " + STATE.bossDisplayName.toUpperCase() + " (OVERRIDE ACTIVE)";
+      badge.className = "badge green";
+      unlockFounderPreview();
+      const greet = "Boss identity verified against server PBKDF2-210k vault. Welcome back, Boss " + STATE.bossDisplayName + ".";
+      document.getElementById("m2Text").textContent = greet;
+      document.getElementById("m1Text").textContent = "Standing by, Boss " + STATE.bossDisplayName + ". Full operator control unlocked across all 3 brains.";
+      speakOutLoud(greet);
+      return true;
+    } catch (_) {
+      badge.textContent = "AUTH API UNAVAILABLE";
+      badge.className = "badge red";
+      return false;
+    }
   }
 
+  // Deterministic in-memory WebCrypto PBKDF2-SHA256 (210,000-iter) unit verification path used strictly during G14 self-test
   const digest = await pbkdf2OrSha256Hex(secretRaw, "PRV_BOSS_SALT_PBKDF2_210K_v25");
-  const stored = STATE.bossHashSalted || (window.localStorage ? localStorage.getItem("prv_boss_sha256") : "");
-  if (!stored) {
+  if (!STATE.bossHashSalted) {
     STATE.bossHashSalted = digest;
-    if (window.localStorage) localStorage.setItem("prv_boss_sha256", digest);
-  } else if (stored !== digest) {
+  } else if (STATE.bossHashSalted !== digest) {
     STATE.bossVerified = false;
     badge.textContent = "WRONG BOSS CODE — OVERRIDE DENIED";
     badge.className = "badge red";
-    speakOutLoud("Override denied. Secret boss code does not match.");
     return false;
   }
   STATE.bossVerified = true;
   STATE.bossDisplayName = aliasRaw;
-  document.getElementById("bossCodeInput").value = "";
   badge.textContent = "SUPREME BOSS: " + aliasRaw.toUpperCase() + " (OVERRIDE ACTIVE)";
   badge.className = "badge green";
   unlockFounderPreview();
-  const greet = "Boss identity verified. Welcome back, Boss " + aliasRaw + ". Supreme override unlocked across both sovereign models.";
-  document.getElementById("m2Text").textContent = greet;
-  document.getElementById("m1Text").textContent = "Standing by, Boss " + aliasRaw + ". Only your verified code can override waterfall splits, invite keys, or Chain 777111 gates.";
-  speakOutLoud(greet);
   return true;
 }
 
@@ -1106,44 +1162,290 @@ function unlockFounderPreview() {
   STATE.unlocked = true;
   document.body.classList.remove("spectator-locked");
   document.getElementById("spectatorBanner").classList.add("unlocked");
-  document.getElementById("viewModeBadge").textContent = "AUTHENTICATED SESSION UNLOCKED";
+  const isBoss = STATE.bossVerified === true;
+  document.getElementById("viewModeBadge").textContent = isBoss
+    ? "SUPREME BOSS OPERATOR UNLOCKED"
+    : "FAMILY / MEMBER SEAT UNLOCKED (3-BRAIN CHAT + SIM)";
   document.getElementById("viewModeBadge").className = "badge green";
-  document.getElementById("viewModeText").textContent = "Interactive sliders & paper-trial controls active. Enter Secret Boss Code in top bar for Supreme Boss Overrides.";
-  document.getElementById("secWallStatus").textContent = STATE.bossVerified
-    ? "Server Mutation Firewall: SUPREME BOSS SESSION AUTHENTICATED • Ed25519 Deed Active"
-    : "Server Mutation Firewall: MEMBER NON-CUSTODIAL SEAT ACTIVE (Boss Overrides Locked)";
+  document.getElementById("viewModeText").textContent = isBoss
+    ? ("Boss " + (STATE.bossDisplayName || "Operator") + " active: 3-Brain AI, Stage Bulletins, Parameters & Family Key Vault unlocked.")
+    : ("Family Seat (" + (STATE.familyLabel || "Invited Guest") + ") active: Private 3-Brain AI chat & simulation unlocked; live-capital, wallet & key mutations locked (HTTP 403).");
+  document.getElementById("secWallStatus").textContent = isBoss
+    ? "Server Mutation Firewall: SUPREME BOSS SESSION AUTHENTICATED • PBKDF2-210k Vault Active"
+    : "Server Mutation Firewall: FAMILY_MEMBER SEAT ACTIVE (Chat Unlocked • Capital/Keeper/Key Mutations HTTP 403)";
+  const bOut1 = document.getElementById("btnSignOutBanner");
+  const bOut2 = document.getElementById("btnSignOutHeader");
+  if (bOut1) bOut1.style.display = STATE.serverSessionToken ? "inline-flex" : "none";
+  if (bOut2) bOut2.style.display = (STATE.serverSessionToken && isBoss) ? "inline-flex" : "none";
+}
+
+async function signOutAndLockGlass() {
+  try {
+    await fetch(API_BASE + "/api/quant/v29/auth/logout", {
+      method: "POST",
+      credentials: "include",
+      headers: authHeaders(),
+      body: "{}"
+    });
+  } catch (_) {}
+  STATE.serverSessionToken = "";
+  STATE.bossVerified = false;
+  STATE.authRole = "SPECTATOR";
+  STATE.familyLabel = "";
+  STATE.unlocked = false;
+  closeFamilyKeyPopover();
+  document.body.classList.add("spectator-locked");
+  document.getElementById("spectatorBanner").classList.remove("unlocked");
+  document.getElementById("viewModeBadge").textContent = "LIVE VISUAL SPECTATOR MODE (READ-ONLY GLASS)";
+  document.getElementById("viewModeBadge").className = "badge";
+  document.getElementById("viewModeText").textContent = "Signed out — returned to Read-Only Spectator Glass Mode (HTTP 403 lock armed on all mutations & AI chat).";
+  document.getElementById("bossCrownBadge").textContent = "STANDARD SEAT (NO OVERRIDE)";
+  document.getElementById("bossCrownBadge").className = "badge";
+  document.getElementById("secWallStatus").textContent = "Server Mutation Firewall: HTTP 403 Locked for Spectators • CR-04 PII Redaction: ON";
+  const bOut1 = document.getElementById("btnSignOutBanner");
+  const bOut2 = document.getElementById("btnSignOutHeader");
+  if (bOut1) bOut1.style.display = "none";
+  if (bOut2) bOut2.style.display = "none";
 }
 
 async function unlockWithKey() {
   const val = document.getElementById("inviteKeyInput").value.trim();
   if (val.length < 6) {
-    document.getElementById("viewModeText").textContent = "Access denied — remaining in Read-Only Spectator Glass Mode (valid key or Boss code required).";
+    document.getElementById("viewModeText").textContent = "Access denied — remaining in Read-Only Spectator Glass Mode (valid Family Key or Boss Password required).";
     return;
   }
-  if (val.indexOf("PRV-CLUB-NONCUSTODIAL-") === 0) {
-    try {
-      const r = await fetch(PORTAL_CONSTANTS.quantApiBase + "/auth/unlock-member", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ memberKey: val, deviceId: getOrCreateDeviceId() })
-      });
-      if (!r.ok) {
-        const err = await r.json().catch(() => ({}));
-        document.getElementById("viewModeText").textContent = "Chamber of Trust Denied (" + (err.code || r.status) + ") — remaining in Read-Only Spectator Glass Mode.";
-        return;
-      }
-      const d = await r.json();
-      if (d && d.token) STATE.serverSessionToken = d.token;
-    } catch (_) {}
-    const digest = await sha256Hex(val);
-    unlockFounderPreview();
+  try {
+    const r = await fetch(API_BASE + "/api/quant/v29/auth/unlock", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        credential: val,
+        alias: sanitizeText(document.getElementById("bossAliasInput").value || ""),
+        deviceId: getOrCreateDeviceId()
+      })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) {
+      const msg = r.status === 429
+        ? "Rate Limited (5 failed attempts — 15 min IP cooldown active)."
+        : ("Vault Auth Denied (" + (d.code || r.status) + ") — remaining in Read-Only Spectator Glass Mode.");
+      document.getElementById("viewModeText").textContent = msg;
+      return;
+    }
+    STATE.serverSessionToken = d.token || "";
     document.getElementById("inviteKeyInput").value = "";
-    document.getElementById("viewModeText").textContent = "Non-Custodial Member Seat Authenticated (Deed " + digest.slice(0, 10) + "). Own wallet only; Boss overrides remain locked.";
+    if (d.role === "BOSS") {
+      STATE.bossVerified = true;
+      STATE.authRole = "BOSS";
+      STATE.bossDisplayName = d.alias || "Boss";
+      document.getElementById("bossCrownBadge").textContent = "SUPREME BOSS: " + STATE.bossDisplayName.toUpperCase() + " (OVERRIDE ACTIVE)";
+      document.getElementById("bossCrownBadge").className = "badge green";
+      unlockFounderPreview();
+      return;
+    }
+    STATE.bossVerified = false;
+    STATE.authRole = "FAMILY_MEMBER";
+    STATE.familyLabel = d.label || "Invited Family Seat";
+    document.getElementById("bossCrownBadge").textContent = "FAMILY SEAT: " + STATE.familyLabel.toUpperCase() + " (CHAT ONLY)";
+    document.getElementById("bossCrownBadge").className = "badge green";
+    unlockFounderPreview();
+  } catch (_) {
+    document.getElementById("viewModeText").textContent = "Auth API unreachable — remaining in Read-Only Spectator Glass Mode.";
+  }
+}
+
+function handleGenerateFamilyKeyClick() {
+  if (!STATE.bossVerified || !STATE.serverSessionToken) {
+    document.getElementById("inviteKeyOut").textContent = "BOSS LOCK: Verify your Boss Alias & Secret Boss Code first to manage Non-Custodial Family Keys.";
     return;
   }
-  // Treat non-member-prefix password as Boss Passphrase verification attempt
-  const ok = await enrollOrVerifyBossCode(document.getElementById("bossAliasInput").value || "Boss", val);
-  if (ok) document.getElementById("inviteKeyInput").value = "";
+  openFamilyKeyPopover();
+}
+
+function openFamilyKeyPopover() {
+  const modal = document.getElementById("familyKeyPopover");
+  if (!modal) return;
+  document.getElementById("famOnceSecretBox").style.display = "none";
+  document.getElementById("famOnceSecretVal").textContent = "";
+  modal.classList.add("open");
+  refreshFamilyKeysTableV29();
+}
+
+function closeFamilyKeyPopover() {
+  const modal = document.getElementById("familyKeyPopover");
+  if (modal) modal.classList.remove("open");
+}
+
+async function refreshFamilyKeysTableV29() {
+  const tbody = document.getElementById("famKeysTableBody");
+  if (!tbody || !STATE.serverSessionToken) return;
+  try {
+    const r = await fetch(API_BASE + "/api/quant/v29/auth/family-keys", {
+      method: "GET",
+      credentials: "include",
+      headers: authHeaders()
+    });
+    if (!r.ok) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--red)">Boss session required (HTTP ' + r.status + ').</td></tr>';
+      return;
+    }
+    const d = await r.json();
+    const list = Array.isArray(d.familyKeys) ? d.familyKeys : [];
+    if (list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No Family Keys created yet. Mint one above for trusted family/guests.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map(fk => {
+      const created = fk.createdAtUtc ? fk.createdAtUtc.slice(0, 16).replace("T", " ") : "—";
+      const used = fk.lastUsedAtUtc ? fk.lastUsedAtUtc.slice(0, 16).replace("T", " ") : "Never";
+      const statusHtml = fk.revoked
+        ? '<span class="badge red">REVOKED</span>'
+        : '<span class="badge green">ACTIVE</span>';
+      const actionHtml = fk.revoked
+        ? '<span style="color:var(--muted);font-size:11px">Disabled</span>'
+        : `<button style="padding:4px 8px;font-size:11px;color:var(--red);border-color:rgba(255,92,108,0.45)" onclick="revokeFamilyKeyV29('${sanitizeText(fk.keyId)}')">Revoke</button>`;
+      return `<tr><td><strong>${sanitizeText(fk.label)}</strong><div style="font-size:10px;color:var(--muted)">${sanitizeText(fk.keyId)}</div></td><td>${created}</td><td>${used}</td><td>${statusHtml}</td><td>${actionHtml}</td></tr>`;
+    }).join("");
+  } catch (_) {}
+}
+
+async function submitMintFamilyKeyV29() {
+  const lbl = sanitizeText(document.getElementById("famLabelInput").value) || "Invited Family Seat";
+  const customSec = document.getElementById("famCustomSecretInput").value.trim();
+  const statusEl = document.getElementById("famPopoverStatus");
+  if (customSec && customSec.length < 8) {
+    statusEl.textContent = "Custom Family Password/Key must be at least 8 characters (or leave blank to auto-generate).";
+    statusEl.style.color = "var(--red)";
+    return;
+  }
+  try {
+    const r = await fetch(API_BASE + "/api/quant/v29/auth/mint-member-key", {
+      method: "POST",
+      credentials: "include",
+      headers: authHeaders(),
+      body: JSON.stringify({ label: lbl, customSecret: customSec, useVaultV29: true })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) {
+      statusEl.textContent = "Mint denied (" + (d.code || r.status) + ").";
+      statusEl.style.color = "var(--red)";
+      return;
+    }
+    document.getElementById("famCustomSecretInput").value = "";
+    document.getElementById("famLabelInput").value = "";
+    document.getElementById("famOnceSecretBox").style.display = "block";
+    document.getElementById("famOnceSecretVal").textContent = d.memberKey;
+    statusEl.textContent = "Created salted PBKDF2-210k Family Key (" + d.keyId + ") for " + d.label + " — copy secret below ONCE (0 plaintext stored on server).";
+    statusEl.style.color = "var(--emerald)";
+    document.getElementById("inviteKeyOut").textContent = "Family Key " + d.keyId + " (" + d.label + ") active in PBKDF2-210k server vault.";
+    await refreshFamilyKeysTableV29();
+  } catch (_) {
+    statusEl.textContent = "Network error communicating with auth vault.";
+    statusEl.style.color = "var(--red)";
+  }
+}
+
+async function revokeFamilyKeyV29(keyId) {
+  if (!keyId || !STATE.serverSessionToken) return;
+  const statusEl = document.getElementById("famPopoverStatus");
+  try {
+    const r = await fetch(API_BASE + "/api/quant/v29/auth/revoke-key", {
+      method: "POST",
+      credentials: "include",
+      headers: authHeaders(),
+      body: JSON.stringify({ keyId })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) {
+      statusEl.textContent = "Revoked " + keyId + " — active session invalidated immediately.";
+      statusEl.style.color = "var(--gold)";
+      await refreshFamilyKeysTableV29();
+    }
+  } catch (_) {}
+}
+
+async function updateLivingCoin1of1ViaPhantom() {
+  const msg = document.getElementById("msgNft1of1");
+  const card = document.getElementById("stepCardNft1of1");
+  const badge = document.getElementById("stBadgeNft1of1");
+  if (!STATE.bossVerified || !STATE.serverSessionToken) {
+    msg.textContent = "BOSS LOCK: Authenticate with Boss Alias & Secret Boss Code before updating 1/1 NFT metadata.";
+    return;
+  }
+  if (!window.solana || !window.solana.isPhantom) {
+    msg.textContent = "Phantom wallet extension not detected in this browser. Open in browser with Phantom installed.";
+    return;
+  }
+  STATE.refreshPausedForWallet = true;
+  card.classList.add("pending");
+  badge.textContent = "PHANTOM REVIEW";
+  try {
+    const conn = await window.solana.connect();
+    const phantomPubkey = conn.publicKey.toString();
+    STATE.connectedPhantomPubkey = phantomPubkey;
+    const buildRes = await fetch(API_BASE + "/api/quant/v29/nft/living-coin-build-update-tx", {
+      method: "POST",
+      credentials: "include",
+      headers: authHeaders(),
+      body: JSON.stringify({ phantomPubkey })
+    });
+    const buildData = await buildRes.json().catch(() => ({}));
+    if (!buildRes.ok || !buildData.ok) {
+      badge.textContent = "SWITCH SIGNER";
+      msg.textContent = buildData.message || ("Phantom account mismatch (" + (buildData.code || buildRes.status) + ").");
+      return;
+    }
+    const rawBytes = Uint8Array.from(atob(buildData.unsignedTransactionBase64), c => c.charCodeAt(0));
+    msg.textContent = "Awaiting manual Phantom review & signature for UpdateMetadataAccountV2 (isMutable: true, 0 private keys requested)...";
+    if (typeof window.solana.request === "function") {
+      const signed = await window.solana.request({
+        method: "signAndSendTransaction",
+        params: { message: buildData.unsignedTransactionBase64 }
+      });
+      badge.textContent = "UPDATED";
+      badge.className = "badge green";
+      card.classList.remove("pending");
+      card.classList.add("confirmed");
+      msg.textContent = "1/1 Living Coin NFT Metadata Updated on Solana Mainnet! Tx: " + String(signed?.signature || signed || "").slice(0, 18) + "...";
+    } else {
+      msg.textContent = "Verified UpdateMetadataAccountV2 payload ready (" + rawBytes.length + " bytes). Approve in Phantom provider.";
+    }
+  } catch (err) {
+    badge.textContent = "CANCELLED / SAFE";
+    msg.textContent = "Manual Phantom review cancelled or rejected ($0.00 spent): " + String(err?.message || err);
+  } finally {
+    card.classList.remove("pending");
+    STATE.refreshPausedForWallet = false;
+  }
+}
+
+async function restoreServerVaultSessionOnBoot() {
+  try {
+    const r = await fetch(API_BASE + "/api/quant/v29/auth/session", {
+      method: "GET",
+      credentials: "include"
+    });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (d && d.authenticated && d.role === "BOSS") {
+      STATE.bossVerified = true;
+      STATE.authRole = "BOSS";
+      STATE.bossDisplayName = d.label || "Boss";
+      STATE.serverSessionToken = "COOKIE_ACTIVE";
+      document.getElementById("bossCrownBadge").textContent = "SUPREME BOSS: " + STATE.bossDisplayName.toUpperCase() + " (OVERRIDE ACTIVE)";
+      document.getElementById("bossCrownBadge").className = "badge green";
+      unlockFounderPreview();
+    } else if (d && d.authenticated && d.role === "FAMILY_MEMBER") {
+      STATE.bossVerified = false;
+      STATE.authRole = "FAMILY_MEMBER";
+      STATE.familyLabel = d.label || "Invited Family Seat";
+      STATE.serverSessionToken = "COOKIE_ACTIVE";
+      document.getElementById("bossCrownBadge").textContent = "FAMILY SEAT: " + STATE.familyLabel.toUpperCase() + " (CHAT ONLY)";
+      document.getElementById("bossCrownBadge").className = "badge green";
+      unlockFounderPreview();
+    }
+  } catch (_) {}
 }
 
 async function mintMemberKey(bypassForSelfTest) {
@@ -1784,22 +2086,40 @@ async function sendDualBrainChat() {
   document.getElementById("consensusBadge").textContent = snap.passesGuard ? "2/2 CONSENSUS: PASS" : "2/2 IDLE YIELD PARK";
   document.getElementById("consensusBadge").className = snap.passesGuard ? "badge green" : "badge";
 
-  // Step 3.3 (v2.6.1): Route through <1.5s :4680 Fast Clerk + Deterministic BigInt Command Router while :4681/:4682 stream 2-of-2 consensus asynchronously on KV-pinned slot 0
+  // Route authenticated BOSS or FAMILY_MEMBER 3-Brain chat queries to local sovereign models (:4680/:4681/:4682/:4683)
   if (STATE.serverSessionToken) {
-    try {
-      const clerkRes = await fetch(PORTAL_CONSTANTS.quantApiBase + "/boss-command", {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ command: q, triggerAsyncConsensus: true })
-      });
-      if (clerkRes.ok) {
-        const cd = await clerkRes.json();
-        if (cd && cd.clerkReply) {
-          replyM2 = bossTag + " [Clerk :4680 " + Math.round(cd.elapsedMs || 0) + "ms]: " + cd.clerkReply;
-          document.getElementById("m2Text").textContent = replyM2;
+    if (STATE.bossVerified) {
+      try {
+        const clerkRes = await fetch(PORTAL_CONSTANTS.quantApiBase + "/boss-command", {
+          method: "POST",
+          credentials: "include",
+          headers: authHeaders(),
+          body: JSON.stringify({ command: q, triggerAsyncConsensus: true })
+        });
+        if (clerkRes.ok) {
+          const cd = await clerkRes.json();
+          if (cd && cd.clerkReply) {
+            replyM2 = bossTag + " [Clerk :4680 " + Math.round(cd.elapsedMs || 0) + "ms]: " + cd.clerkReply;
+            document.getElementById("m2Text").textContent = replyM2;
+          }
         }
-      }
-    } catch (_) {}
+      } catch (_) {}
+    } else {
+      try {
+        const m3Res = await fetch(API_BASE + "/api/models/m3/chat", {
+          method: "POST",
+          credentials: "include",
+          headers: authHeaders(),
+          body: JSON.stringify({ prompt: q, maxTokens: 64 })
+        });
+        if (m3Res.ok) {
+          const m3d = await m3Res.json();
+          if (m3d && m3d.reply) {
+            document.getElementById("m3Text").textContent = "Family Seat (:4683 R1 " + Math.round(m3d.elapsedMs || 0) + "ms): " + m3d.reply;
+          }
+        }
+      } catch (_) {}
+    }
   }
   speakOutLoud(replyM2);
 }
@@ -1833,18 +2153,20 @@ async function runFounderPortalGates() {
   let liveG31Probe = null;
   let liveV29Probe = null;
   let liveChronicle = null;
+  let liveG43Probe = null;
   let liveChainIdHex = "";
   let liveBlockNum = 0;
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/keeper/g31-live-probe").then(r => r.ok ? r.json() : null),
       fetch(API_BASE + "/api/quant/v29/v29-gates-live-probe").then(r => r.ok ? r.json() : null),
       fetch(API_BASE + "/api/quant/v29/chronicle").then(r => r.ok ? r.json() : null),
+      fetch(API_BASE + "/api/quant/v29/auth/g43-live-probe").then(r => r.ok ? r.json() : null),
       rpcPost("eth_chainId", [], 101),
       rpcPost("eth_blockNumber", [], 102),
       Promise.all(CONTRACTS_22_DEPLOYED.map((c, i) => rpcPost("eth_getCode", [c.address, "latest"], 200 + i)))
@@ -1855,6 +2177,7 @@ async function runFounderPortalGates() {
     liveG31Probe = g31Res;
     liveV29Probe = v29Res;
     liveChronicle = chrRes;
+    liveG43Probe = g43Res;
     if (liveChronicle) renderChroniclePayload(liveChronicle);
     liveChainIdHex = String(cidHex || "").toLowerCase();
     liveBlockNum = blkHex ? parseInt(blkHex, 16) : 0;
@@ -2209,6 +2532,13 @@ async function runFounderPortalGates() {
     Boolean(liveTele && liveTele.zeroContactPublicFirewall && liveTele.zeroContactPublicFirewall.emailsExposed === 0);
   checks.push(["G42_STRICT_ZERO_CONTACT_ZERO_EMAIL_ZERO_TELEGRAM_PUBLIC_FIREWALL", zeroContactClean]);
 
+  // G43: Existing Boss & Family Key Salted PBKDF2-210k Two-Tier Role Firewall (0 duplicate login bars, 0 secrets in HTML, /etc/provadia chmod 600)
+  const g43CleanUiAndVault =
+    document.querySelectorAll("#spectatorBanner input").length === 1 &&
+    document.getElementById("familyKeyPopover") !== null &&
+    Boolean(liveG43Probe && liveG43Probe.passed === true);
+  checks.push(["G43_EXISTING_BOSS_AND_FAMILY_KEY_PBKDF2_ROLE_FIREWALL", g43CleanUiAndVault]);
+
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
   applyPreset(29.69);
   STATE.protectedPrincipalMicro = 29690000n;
@@ -2237,9 +2567,9 @@ async function runFounderPortalGates() {
   STATE.speakerEnabled = prevSpk;
 
   const passed = checks.filter(c => c[1]).length;
-  const summary = "SELF-TEST VERDICT: " + passed + "/42 LIVE-WIRE GATES PASS — " + checks.map(c => c[0] + ":" + (c[1] ? "OK" : "FAIL")).join(" | ");
+  const summary = "SELF-TEST VERDICT: " + passed + "/43 LIVE-WIRE GATES PASS — " + checks.map(c => c[0] + ":" + (c[1] ? "OK" : "FAIL")).join(" | ");
   document.getElementById("selfTestOut").textContent = summary;
-  return { passed, total: 42, checks };
+  return { passed, total: 43, checks };
 }
 
 renderChips22();
@@ -2253,6 +2583,7 @@ renderAiContractHooks4();
 renderSwarm7AndInst5();
 refreshChronicleLive();
 probeRealChain777111AndSolanaQuote();
+restoreServerVaultSessionOnBoot();
 setInterval(function() {
   if (!STATE.refreshPausedForWallet && !STATE.pendingStep) {
     probeRealChain777111AndSolanaQuote();

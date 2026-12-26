@@ -87,7 +87,7 @@ function applyCors(req, res) {
     res.setHeader('Access-Control-Allow-Origin', 'https://provadiacoin.com');
   }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Citizen-Passport, X-Citizen-Tenant, X-Matrix-Session, X-Provadia-Session, Idempotency-Key, Accept');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Provadia-Deed-Token, X-Device-Id, X-Citizen-Passport, X-Citizen-Tenant, X-Matrix-Session, X-Provadia-Session, Idempotency-Key, Accept');
 }
 
 function sendJson(req, res, status, obj) {

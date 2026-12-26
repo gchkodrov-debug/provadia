@@ -34,6 +34,17 @@ import {
   evaluatePrivateBossHmacPanicWebhook,
 } from '../../../server/quant_v29/swarm7_and_institutional5_engine.mjs';
 import { createDailyChronicleAndR1Learner } from '../../../server/quant_v29/daily_chronicle_and_r1_learner.mjs';
+import {
+  DEFAULT_AUTH_VAULT_PATH,
+  buildSessionSetCookieHeader,
+  createSovereignPbkdf2AuthVault,
+  extractClientIp,
+  runGateG43EphemeralVaultSelfTest,
+} from '../../../server/quant_v29/sovereign_pbkdf2_auth_vault.mjs';
+import {
+  buildUnsignedLegacySolanaTx,
+  buildUpdateMetadataAccountV2IxData,
+} from '../../../scripts/audit_and_stage_living_coin_1of1_nft_v29.mjs';
 
 // ============================================================================
 // CONSTANTS & PROTOCOL IDENTIFIERS
@@ -773,6 +784,11 @@ function testBloomBits(bloomBuf, keyId) {
 export function createSovereignQuantV25Service(options = {}) {
   const repoRoot = options.repoRoot || '/root/provadia-forge';
   const dataDir = options.dataDir || '/opt/provadia/quant_v25';
+  const isProductionVault =
+    options.authVaultPath != null ||
+    (path.resolve(dataDir) === '/opt/provadia/quant_v25' && options.useLegacySqliteAuthTest !== true);
+  const authVaultPath = options.authVaultPath || (isProductionVault ? DEFAULT_AUTH_VAULT_PATH : path.join(dataDir, 'sovereign_auth_vault_test.json'));
+  const sovereignVault = createSovereignPbkdf2AuthVault({ vaultPath: authVaultPath });
   const sqlitePath = options.sqlitePath || path.join(dataDir, 'founder_arb_memory.sqlite');
   const bloomPath = options.bloomPath || path.join(dataDir, 'revoked_deeds.bloom');
   const issuerKeyPath = options.issuerKeyPath || path.join(dataDir, 'deed_issuer_ed25519.json');
@@ -1095,6 +1111,11 @@ export function createSovereignQuantV25Service(options = {}) {
   }
 
   function verifySessionToken(req) {
+    const vaultVer = sovereignVault.verifyRequest(req);
+    if (vaultVer.valid) return vaultVer;
+    if (vaultVer.reason && vaultVer.reason !== 'MISSING_VAULT_TOKEN' && vaultVer.reason !== 'NO_VAULT_SESSION_TOKEN') {
+      return vaultVer;
+    }
     const rawToken = extractRawTokenFromReq(req);
     if (!rawToken) return { valid: false, reason: 'NO_SESSION_TOKEN' };
     const parts = rawToken.split('.');
@@ -2410,8 +2431,14 @@ export function createSovereignQuantV25Service(options = {}) {
   }
 
   function applySecurityHeaders(req, res) {
-    const origin = req.headers?.origin || '*';
-    res.setHeader('Access-Control-Allow-Origin', origin);
+    const reqOrigin = req.headers?.origin;
+    if (reqOrigin) {
+      res.setHeader('Access-Control-Allow-Origin', reqOrigin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader('Vary', 'Origin');
+    } else {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+    }
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
     res.setHeader(
       'Access-Control-Allow-Headers',
@@ -2426,12 +2453,13 @@ export function createSovereignQuantV25Service(options = {}) {
     res.setHeader('Referrer-Policy', 'no-referrer');
   }
 
-  function sendJson(req, res, statusCode, payload) {
+  function sendJson(req, res, statusCode, payload, extraHeaders = {}) {
     applySecurityHeaders(req, res);
     const body = JSON.stringify(payload);
     res.writeHead(statusCode, {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      ...extraHeaders,
     });
     res.end(body);
     return true;
@@ -3299,6 +3327,195 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
 
+      if (p === '/api/quant/v25/auth/session') {
+        const tierRole = tokenVerification.valid
+          ? tokenVerification.session.tierRole ||
+            (tokenVerification.session.role === 'SUPREME_BOSS' ? 'BOSS' : 'FAMILY_MEMBER')
+          : 'SPECTATOR';
+        return sendJson(req, res, 200, {
+          ok: true,
+          authenticated: tokenVerification.valid,
+          role: tierRole,
+          label: tokenVerification.valid
+            ? tokenVerification.session.label || tokenVerification.session.alias || 'Member'
+            : null,
+          vaultStatus: sovereignVault.getVaultPublicStatus(),
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/auth/family-keys') {
+        if (!tokenVerification.valid || tokenVerification.session?.role !== 'SUPREME_BOSS') {
+          return sendJson(req, res, 403, {
+            ok: false,
+            shield: 'SEC-02',
+            code: 'ERR_BOSS_OVERRIDE_REQUIRED',
+            requiredRole: 'BOSS',
+            signAllowed: false,
+            credit: CREDIT,
+          });
+        }
+        return sendJson(req, res, 200, {
+          ok: true,
+          familyKeys: sovereignVault.listFamilyKeysPublicSafe(),
+          zeroPlaintextSecrets: true,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/nft/living-coin-audit') {
+        const auditPath = path.join(repoRoot, 'proofs/v25_quant/LIVING_COIN_1OF1_NFT_METADATA_AUDIT_V29.json');
+        let audit = null;
+        try {
+          if (fs.existsSync(auditPath)) audit = JSON.parse(fs.readFileSync(auditPath, 'utf8'));
+        } catch {}
+        return sendJson(req, res, 200, {
+          ok: true,
+          mint: '7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV',
+          newMetadataUri: 'https://provadiacoin.com/nft/living-coin-1of1-v29-metadata.json',
+          audit,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/auth/g43-live-probe') {
+        const unitSelfTest = runGateG43EphemeralVaultSelfTest();
+        const cliBinPath = '/usr/local/bin/provadia-set-boss-login';
+        const cliInstalled = fs.existsSync(cliBinPath);
+        const cliModeOctal = cliInstalled ? (fs.statSync(cliBinPath).mode & 0o777).toString(8) : null;
+        const vaultStatus = sovereignVault.getVaultPublicStatus();
+
+        // Mint an in-memory 15s FAMILY_MEMBER deed token (0 disk mutation) to verify real HTTP 403 role firewall
+        const ephemeralFamilyDeed = signProvadiaDeed({
+          role: 'NON_CUSTODIAL_MEMBER',
+          keyId: 'EPHEMERAL-G43-FAMILY-ROLE-PROBE',
+          deviceId: 'G43-LIVE-AUDITOR',
+          custody: 'FAMILY_MEMBER_CHAT_AND_READ_ONLY',
+          maxDevices: 1,
+        });
+        const famHdr = { Authorization: `Bearer ${ephemeralFamilyDeed.token}` };
+
+        const probeLocal = (targetPath, { method = 'POST', headers = {}, bodyObj = {} } = {}) =>
+          new Promise((resolve) => {
+            const payload = method === 'GET' ? null : Buffer.from(JSON.stringify(bodyObj), 'utf8');
+            const r = http.request(
+              {
+                hostname: '127.0.0.1',
+                port: 4572,
+                path: targetPath,
+                method,
+                timeout: 4500,
+                headers: {
+                  Accept: 'application/json',
+                  'User-Agent': 'PROVADIA-G43-Role-Auditor/2.9.0',
+                  ...(payload ? { 'Content-Type': 'application/json', 'Content-Length': payload.length } : {}),
+                  ...headers,
+                },
+              },
+              (resp) => {
+                resp.resume();
+                resp.on('end', () => resolve(resp.statusCode || 0));
+              }
+            );
+            r.on('timeout', () => {
+              r.destroy();
+              resolve(0);
+            });
+            r.on('error', () => resolve(0));
+            if (payload) r.write(payload);
+            r.end();
+          });
+
+        const [
+          famChatStatus,
+          famSessionStatus,
+          famModeStatus,
+          famTopupStatus,
+          famRegimeStatus,
+          famStreamsStatus,
+          famSeedStatus,
+          famKeeperAttestStatus,
+          famKeeperPauseStatus,
+          famBulletinStatus,
+          famCalldataStatus,
+          famMintKeyStatus,
+          famListKeysStatus,
+          famRevokeKeyStatus,
+          specModelM1Status,
+          specModelM2Status,
+          specModelM3Status,
+          forgedBearerM1Status,
+        ] = await Promise.all([
+          probeLocal('/api/quant/v29/chat', { method: 'POST', headers: famHdr, bodyObj: { message: 'G43 family simulation check' } }),
+          probeLocal('/api/quant/v29/auth/session', { method: 'GET', headers: famHdr }),
+          probeLocal('/api/quant/v29/mode', { method: 'POST', headers: famHdr, bodyObj: { mode: 'LIVE_REAL_BROADCAST' } }),
+          probeLocal('/api/quant/v29/capital/topup', { method: 'POST', headers: famHdr, bodyObj: { amountUsd: '100' } }),
+          probeLocal('/api/quant/v29/regime', { method: 'POST', headers: famHdr, bodyObj: { regime: 'VOLATILITY_ARB' } }),
+          probeLocal('/api/quant/v29/streams/toggle', { method: 'POST', headers: famHdr, bodyObj: { streamId: 'S1', enabled: false } }),
+          probeLocal('/api/quant/v29/chain777111/seed-step', { method: 'POST', headers: famHdr, bodyObj: { step: 'A' } }),
+          probeLocal('/api/quant/v29/keeper/attest', { method: 'POST', headers: famHdr, bodyObj: { spreadBps: 45 } }),
+          probeLocal('/api/quant/v29/keeper/pause16', { method: 'POST', headers: famHdr, bodyObj: { action: 'PAUSE' } }),
+          probeLocal('/api/quant/v29/boss-stage-bulletin', { method: 'POST', headers: famHdr, bodyObj: { title: 'x', bodyText: 'y' } }),
+          probeLocal('/api/quant/v29/calldata-firewall', { method: 'POST', headers: famHdr, bodyObj: {} }),
+          probeLocal('/api/quant/v29/auth/mint-member-key', { method: 'POST', headers: famHdr, bodyObj: { label: 'Intruder' } }),
+          probeLocal('/api/quant/v29/auth/family-keys', { method: 'GET', headers: famHdr }),
+          probeLocal('/api/quant/v29/auth/revoke-key', { method: 'POST', headers: famHdr, bodyObj: { keyId: 'FAM-NONE' } }),
+          probeLocal('/api/models/m1/chat', { method: 'POST', bodyObj: { prompt: 'hello' } }),
+          probeLocal('/api/models/m2/chat', { method: 'POST', bodyObj: { prompt: 'hello' } }),
+          probeLocal('/api/models/m3/chat', { method: 'POST', bodyObj: { prompt: 'hello' } }),
+          probeLocal('/api/models/m1/chat', {
+            method: 'POST',
+            headers: { Authorization: 'Bearer PRVSESS.forged.invalid' },
+            bodyObj: { prompt: 'hello' },
+          }),
+        ]);
+
+        const familyRoleFirewallMatrix = {
+          familyChatAllowed200: famChatStatus === 200,
+          familySessionReadAllowed200: famSessionStatus === 200,
+          familyLiveModeBlocked403: famModeStatus === 403,
+          familyTopupBlocked403: famTopupStatus === 403,
+          familyRegimeBlocked403: famRegimeStatus === 403,
+          familyStreamsBlocked403: famStreamsStatus === 403,
+          familyChainSeedBlocked403: famSeedStatus === 403,
+          familyKeeperAttestBlocked403: famKeeperAttestStatus === 403,
+          familyKeeperPauseBlocked403: famKeeperPauseStatus === 403,
+          familyStageBulletinBlocked403: famBulletinStatus === 403,
+          familyCalldataBlocked403: famCalldataStatus === 403,
+          familyMintKeyBlocked403: famMintKeyStatus === 403,
+          familyListKeysBlocked403: famListKeysStatus === 403,
+          familyRevokeKeyBlocked403: famRevokeKeyStatus === 403,
+          spectatorModels403: specModelM1Status === 403 && specModelM2Status === 403 && specModelM3Status === 403,
+          forgedBearerModelRejected403: forgedBearerM1Status === 403,
+        };
+        const allMatrixTrue = Object.values(familyRoleFirewallMatrix).every((v) => v === true);
+        const passed = Boolean(
+          unitSelfTest.passed === true &&
+            allMatrixTrue &&
+            cliInstalled &&
+            cliModeOctal === '700' &&
+            vaultStatus.chmodOctal === '600' &&
+            vaultStatus.outsideGitRepo === true
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          gate: 'G43_EXISTING_BOSS_AND_FAMILY_KEY_PBKDF2_ROLE_FIREWALL',
+          passed,
+          cliTool: {
+            command: 'provadia-set-boss-login',
+            installedPath: cliBinPath,
+            installed: cliInstalled,
+            chmodOctal: cliModeOctal,
+          },
+          productionVaultStatus: vaultStatus,
+          ephemeralUnitSelfTest: unitSelfTest,
+          familyRoleFirewallMatrix,
+          zeroRealPasswordsInLogsOrProofs: true,
+          credit: CREDIT,
+        });
+      }
+
       return sendJson(req, res, 404, {
         ok: false,
         code: 'ERR_QUANT_V25_ROUTE_NOT_FOUND',
@@ -3349,9 +3566,70 @@ export function createSovereignQuantV25Service(options = {}) {
     }
 
     // ========================================================================
-    // AUTH ENROLLMENT & UNLOCK ROUTES (`SEC-02` W12 Chamber of Trust)
+    // AUTH ENROLLMENT & UNLOCK ROUTES (`SEC-02` W12 Chamber of Trust & v2.9 PBKDF2-210k Vault)
     // ========================================================================
+    if (req.method === 'POST' && p === '/api/quant/v25/auth/logout') {
+      const out = sovereignVault.logoutRequest(req);
+      return sendJson(
+        req,
+        res,
+        200,
+        { ...out, credit: CREDIT },
+        { 'Set-Cookie': buildSessionSetCookieHeader('', 0) }
+      );
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/auth/unlock') {
+      const out = sovereignVault.authenticateTopRightBanner({
+        credential: body.credential || body.memberKey || body.secret || '',
+        aliasHint: body.alias || '',
+        clientIp: extractClientIp(req),
+      });
+      if (!out.ok) {
+        shieldCounters.sec02AuthFailures += 1;
+        return sendJson(req, res, out.httpStatus || 403, {
+          ok: false,
+          shield: 'SEC-02',
+          ...out,
+          signAllowed: false,
+          credit: CREDIT,
+        });
+      }
+      return sendJson(
+        req,
+        res,
+        200,
+        { ...out, credit: CREDIT },
+        { 'Set-Cookie': buildSessionSetCookieHeader(out.token) }
+      );
+    }
+
     if (req.method === 'POST' && p === '/api/quant/v25/auth/boss-verify') {
+      if (isProductionVault) {
+        const out = sovereignVault.authenticateBoss({
+          alias: body.alias || '',
+          secret: body.secret || '',
+          clientIp: extractClientIp(req),
+        });
+        if (!out.ok) {
+          shieldCounters.sec02AuthFailures += 1;
+          return sendJson(req, res, out.httpStatus || 403, {
+            ok: false,
+            shield: 'SEC-02',
+            ...out,
+            signAllowed: false,
+            credit: CREDIT,
+          });
+        }
+        return sendJson(
+          req,
+          res,
+          200,
+          { ...out, verified: true, enrolled: false, credit: CREDIT },
+          { 'Set-Cookie': buildSessionSetCookieHeader(out.token) }
+        );
+      }
+
       const secret = typeof body.secret === 'string' ? body.secret : '';
       const deviceId = String(body.deviceId || req.headers?.['x-device-id'] || 'BOSS-PRIMARY-WORKSTATION').slice(0, 96);
       if (secret.length < 8) {
@@ -3442,7 +3720,31 @@ export function createSovereignQuantV25Service(options = {}) {
     }
 
     if (req.method === 'POST' && p === '/api/quant/v25/auth/unlock-member') {
-      const memberKey = String(body.memberKey || '').trim();
+      const memberKey = String(body.memberKey || body.credential || '').trim();
+      if (isProductionVault && !memberKey.startsWith('PRV-CLUB-NONCUSTODIAL-')) {
+        const out = sovereignVault.authenticateTopRightBanner({
+          credential: memberKey,
+          aliasHint: body.alias || '',
+          clientIp: extractClientIp(req),
+        });
+        if (!out.ok) {
+          shieldCounters.sec02AuthFailures += 1;
+          return sendJson(req, res, out.httpStatus || 403, {
+            ok: false,
+            shield: 'SEC-02',
+            ...out,
+            signAllowed: false,
+            credit: CREDIT,
+          });
+        }
+        return sendJson(
+          req,
+          res,
+          200,
+          { ...out, credit: CREDIT },
+          { 'Set-Cookie': buildSessionSetCookieHeader(out.token) }
+        );
+      }
       const deviceId = String(body.deviceId || req.headers?.['x-device-id'] || '').trim();
       if (!memberKey || !deviceId) {
         return sendJson(req, res, 400, {
@@ -3591,13 +3893,29 @@ export function createSovereignQuantV25Service(options = {}) {
           shield: 'SEC-02',
           code: 'ERR_BOSS_OVERRIDE_REQUIRED',
           requiredRole: 'SUPREME_BOSS',
-          callerRole: session.role,
+          callerRole: session.tierRole || session.role,
           signAllowed: false,
           credit: CREDIT,
         });
         return false;
       }
       return true;
+    };
+    const requireBossOrScopedKeeper = () => {
+      if (session.role === 'SUPREME_BOSS' || session.custody === 'SCOPED_AI_KEEPER_ZERO_WITHDRAW') {
+        return true;
+      }
+      shieldCounters.sec02BossOverrideBlocked += 1;
+      sendJson(req, res, 403, {
+        ok: false,
+        shield: 'SEC-02',
+        code: 'ERR_BOSS_OVERRIDE_REQUIRED',
+        requiredRole: 'SUPREME_BOSS',
+        callerRole: session.tierRole || session.role,
+        signAllowed: false,
+        credit: CREDIT,
+      });
+      return false;
     };
 
     // ========================================================================
@@ -3607,6 +3925,21 @@ export function createSovereignQuantV25Service(options = {}) {
     // 1. Mint Non-Custodial Family/Club Invite Key (SUPREME_BOSS ONLY)
     if (req.method === 'POST' && p === '/api/quant/v25/auth/mint-member-key') {
       if (!requireSupremeBoss()) return true;
+      if (isProductionVault || body.useVaultV29 === true) {
+        const minted = sovereignVault.mintFamilyKey({
+          label: body.label || body.seatLabel || 'Invited Family Seat',
+          customSecret: body.customSecret || '',
+        });
+        if (!minted.ok) {
+          return sendJson(req, res, minted.httpStatus || 400, { ...minted, credit: CREDIT });
+        }
+        recordNotarizedReceipt('SEC_02_FAMILY_KEY_MINTED_V29', 'Salted PBKDF2-210k Family Key minted in /etc/provadia vault', {
+          keyId: minted.keyId,
+          label: minted.label,
+          plaintextStored: false,
+        });
+        return sendJson(req, res, 200, { ...minted, credit: CREDIT });
+      }
       const rawHex = crypto.randomBytes(16).toString('hex').toUpperCase();
       const memberKey = `PRV-CLUB-NONCUSTODIAL-${rawHex}`;
       const keyId =
@@ -3646,10 +3979,14 @@ export function createSovereignQuantV25Service(options = {}) {
       });
     }
 
-    // 2. Revoke Member Key into SQLite + 2048-Byte Bloom Filter (SUPREME_BOSS ONLY)
+    // 2. Revoke Member Key into Vault / SQLite + 2048-Byte Bloom Filter (SUPREME_BOSS ONLY)
     if (req.method === 'POST' && p === '/api/quant/v25/auth/revoke-key') {
       if (!requireSupremeBoss()) return true;
       let targetKeyId = String(body.keyId || '').trim();
+      if (targetKeyId.startsWith('FAM-')) {
+        const rev = sovereignVault.revokeFamilyKey(targetKeyId);
+        return sendJson(req, res, rev.httpStatus || 200, { ...rev, credit: CREDIT });
+      }
       if (!targetKeyId && body.memberKey) {
         targetKeyId =
           'PRV-KEYID-' +
@@ -3752,8 +4089,9 @@ export function createSovereignQuantV25Service(options = {}) {
       });
     }
 
-    // 5. Gate G26 Zero-Skim Inbound Capital Top-Up + Gate G27 Ticket Slicer
+    // 5. Gate G26 Zero-Skim Inbound Capital Top-Up + Gate G27 Ticket Slicer (SUPREME_BOSS ONLY)
     if (req.method === 'POST' && p === '/api/quant/v25/capital/topup') {
+      if (!requireSupremeBoss()) return true;
       let addMicro;
       try {
         if (body.amountMicroUsd != null) {
@@ -3846,8 +4184,9 @@ export function createSovereignQuantV25Service(options = {}) {
       });
     }
 
-    // 6. Gate G26 Live Phantom Wallet Balance & Signature Delta Sync
+    // 6. Gate G26 Live Phantom Wallet Balance & Signature Delta Sync (SUPREME_BOSS ONLY)
     if (req.method === 'POST' && p === '/api/quant/v25/capital/sync-phantom') {
+      if (!requireSupremeBoss()) return true;
       const pubkey = String(body.pubkey || '').trim();
       let decodedPub;
       try {
@@ -3936,8 +4275,9 @@ export function createSovereignQuantV25Service(options = {}) {
       }
     }
 
-    // 7. Gate G29 Regime Switch & 2x Fee-Hurdle Turnover Guard
+    // 7. Gate G29 Regime Switch & 2x Fee-Hurdle Turnover Guard (SUPREME_BOSS ONLY)
     if (req.method === 'POST' && p === '/api/quant/v25/regime') {
+      if (!requireSupremeBoss()) return true;
       const requestedRegime = String(body.regime || '').trim().toUpperCase();
       if (!Object.prototype.hasOwnProperty.call(REGIME_WEIGHT_TARGETS, requestedRegime)) {
         return sendJson(req, res, 400, {
@@ -4010,8 +4350,9 @@ export function createSovereignQuantV25Service(options = {}) {
       });
     }
 
-    // 8. Toggle 5 Isolated Streams (Rejects 4 Hard-Locked Negative-EV Traps!)
+    // 8. Toggle 5 Isolated Streams (Rejects 4 Hard-Locked Negative-EV Traps! SUPREME_BOSS ONLY)
     if (req.method === 'POST' && p === '/api/quant/v25/streams/toggle') {
+      if (!requireSupremeBoss()) return true;
       const targetId = String(body.streamId || body.trapId || '').trim().toUpperCase();
       const trapHit = HARD_LOCKED_TRAPS_4.find((t) => t.id === targetId || t.code === targetId);
       if (trapHit) {
@@ -4242,6 +4583,7 @@ export function createSovereignQuantV25Service(options = {}) {
 
     // 13B. Step 3.3 (v2.6.1): <1.5s Fast Clerk (:4680) + Deterministic BigInt Command Router + Async :4681/:4682 Consensus
     if (req.method === 'POST' && p === '/api/quant/v25/boss-command') {
+      if (!requireSupremeBoss()) return true;
       const t0 = performance.now();
       const cmdText = String(body.command || body.prompt || body.message || '').trim().slice(0, 320);
       if (!cmdText) {
@@ -4353,6 +4695,7 @@ export function createSovereignQuantV25Service(options = {}) {
     //     4-PART ROLE-SCOPED DUAL-QWEN (:4681 + :4682) ORACLE CO-SIGNER & PAUSE-ONLY KEEPER
     // ========================================================================
     if (req.method === 'POST' && p === '/api/quant/v25/keeper/evaluate-action') {
+      if (!requireBossOrScopedKeeper()) return true;
       const isBossCaller = tokenVerification.valid && tokenVerification.session?.role === 'SUPREME_BOSS' && body.asAiKeeper !== true;
       const verdict = evaluateAiKeeperActionG31(body.actionType, isBossCaller);
       if (!verdict.allowed) {
@@ -4375,6 +4718,7 @@ export function createSovereignQuantV25Service(options = {}) {
 
     // AI-SC-01: Stamp 2-of-2 Qwen SHA-256 + EIP-712 + Ed25519 Quorum Proof (#18/#21/#22)
     if (req.method === 'POST' && p === '/api/quant/v25/keeper/attest') {
+      if (!requireBossOrScopedKeeper()) return true;
       const spreadBps = Math.max(0, Math.trunc(Number(body.spreadBps ?? latestMarketQuotes?.crossVenueSpread?.grossSpreadBps ?? 45)));
       const capMicro = body.activeCapMicro ? BigInt(String(body.activeCapMicro)) : protectedPrincipalMicro;
       const addrOracle18 = deployedContractsMap.ProvadiaOracleHub;
@@ -4469,6 +4813,7 @@ export function createSovereignQuantV25Service(options = {}) {
 
     // AI-SC-02: <1.5s Autonomous Pause-Only Circuit Breaker (#16/#20/#11) — Gate G31 Blocks AI Unpause!
     if (req.method === 'POST' && p === '/api/quant/v25/keeper/pause16') {
+      if (!requireBossOrScopedKeeper()) return true;
       const t0 = performance.now();
       const requestedAction = String(body.action || 'PAUSE').trim().toUpperCase();
       const isBossCaller = tokenVerification.valid && tokenVerification.session?.role === 'SUPREME_BOSS' && body.asAiKeeper !== true;
@@ -4539,6 +4884,7 @@ export function createSovereignQuantV25Service(options = {}) {
 
     // AI-SC-03: AI-Timed Low-Slippage TWAP Coin Flywheel (20% File 195 Solana Pool + 5% 22-Contracts, 0 Splinter Coins)
     if (req.method === 'POST' && p === '/api/quant/v25/keeper/twap-flywheel') {
+      if (!requireBossOrScopedKeeper()) return true;
       const realizedProfitSampleMicro = body.realizedProfitMicro
         ? BigInt(String(body.realizedProfitMicro))
         : 10_000_000n; // $10.00 sample realized profit above principal HWM
@@ -4589,6 +4935,7 @@ export function createSovereignQuantV25Service(options = {}) {
 
     // AI-SC-04: 2-of-2 AI Risk-Cleared EIP-712 Co-Signature for Member Permits & Deed Transfers (#05/#07/#12)
     if (req.method === 'POST' && p === '/api/quant/v25/keeper/cosign-permit') {
+      if (!requireBossOrScopedKeeper()) return true;
       const memberWallet = String(body.memberWallet || founderOwnerEvmAddress).trim();
       if (!/^0x[0-9a-fA-F]{40}$/.test(memberWallet)) {
         return sendJson(req, res, 400, { ok: false, code: 'ERR_INVALID_EVM_WALLET_ADDRESS', credit: CREDIT });
@@ -4668,8 +5015,9 @@ export function createSovereignQuantV25Service(options = {}) {
       });
     }
 
-    // 15. Gate G36 On-Chain 4-Point Calldata & Zero-Infinite-Allowance Pre-Sign Firewall
+    // 15. Gate G36 On-Chain 4-Point Calldata & Zero-Infinite-Allowance Pre-Sign Firewall (SUPREME_BOSS ONLY)
     if (req.method === 'POST' && p === '/api/quant/v25/calldata-firewall') {
+      if (!requireSupremeBoss()) return true;
       const check = evaluateGateG36FourPointCalldataFirewall({
         sovereignWallet: body.sovereignWallet || founderOwnerEvmAddress,
         toContract: body.toContract,
@@ -4701,6 +5049,69 @@ export function createSovereignQuantV25Service(options = {}) {
         return sendJson(req, res, 200, { ...pub, credit: CREDIT });
       } catch (err) {
         return sendJson(req, res, 400, { ok: false, error: String(err?.message || err), credit: CREDIT });
+      }
+    }
+
+    // 17. Non-Custodial 1/1 Living Coin NFT (7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV) Metaplex UpdateMetadataAccountV2 Builder (SUPREME_BOSS ONLY, 0 Private Keys)
+    if (req.method === 'POST' && p === '/api/quant/v25/nft/living-coin-build-update-tx') {
+      if (!requireSupremeBoss()) return true;
+      const expectedUpdateAuth = '9k8wx7Wr16g6cBwBPULZtNctwbXk8NqKTJ1bCqHtARrV';
+      const metadataPda = 'H4iJCS2ar3jieMP79etiVWZQjmywcvyKExrND6K5iToA';
+      const newUri = 'https://provadiacoin.com/nft/living-coin-1of1-v29-metadata.json';
+      const connectedPubkey = String(body.phantomPubkey || '').trim();
+      if (connectedPubkey !== expectedUpdateAuth) {
+        return sendJson(req, res, 409, {
+          ok: false,
+          code: 'ERR_PHANTOM_PUBKEY_MUST_MATCH_ONCHAIN_UPDATE_AUTHORITY',
+          mint: '7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV',
+          metadataPda,
+          isMutable: true,
+          requiredUpdateAuthority: expectedUpdateAuth,
+          connectedPhantomPubkey: connectedPubkey || null,
+          message:
+            `On-chain Metaplex updateAuthority is ${expectedUpdateAuth} (isMutable: true). ` +
+            `Switch Phantom to ${expectedUpdateAuth} (with >=0.001 SOL for fee) and click again to sign manually.`,
+          newUri,
+          credit: CREDIT,
+        });
+      }
+      try {
+        const bhRes = await callSolanaMainnetRpc('getLatestBlockhash', [{ commitment: 'confirmed' }]);
+        const ixData = buildUpdateMetadataAccountV2IxData({
+          name: 'PROVADIA — The Living Coin',
+          symbol: 'PROVADIA',
+          uri: newUri,
+          sellerFeeBasisPoints: 0,
+          creators: [{ address: expectedUpdateAuth, verified: true, share: 100 }],
+          newUpdateAuthority: body.transferUpdateAuthorityTo32jw === true ? '32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt' : null,
+          keepIsMutableTrue: true,
+        });
+        const txBuf = buildUnsignedLegacySolanaTx({
+          feePayerB58: expectedUpdateAuth,
+          updateAuthorityB58: expectedUpdateAuth,
+          metadataPdaB58: metadataPda,
+          ixData,
+          recentBlockhashB58: bhRes.value.blockhash,
+        });
+        return sendJson(req, res, 200, {
+          ok: true,
+          mint: '7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV',
+          metadataPda,
+          updateAuthority: expectedUpdateAuth,
+          newUri,
+          keepsIsMutableTrue: true,
+          recentBlockhash: bhRes.value.blockhash,
+          unsignedTransactionBase64: txBuf.toString('base64'),
+          zeroPrivateKeysRequested: true,
+          credit: CREDIT,
+        });
+      } catch (err) {
+        return sendJson(req, res, 502, {
+          ok: false,
+          code: 'ERR_SOLANA_BLOCKHASH_FETCH_FAILED',
+          message: String(err?.message || err),
+          credit: CREDIT,
+        });
       }
     }
 

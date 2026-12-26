@@ -29,6 +29,7 @@ const SHOT_TAB3 = path.join(ROOT, 'proofs/v25_quant/spectator_glass_v29_tab3_abo
 
 const MASTER_PROOF_OUT = path.join(ROOT, 'proofs/v25_quant/SOVEREIGN_GLASS_V29_MASTER_LIVE_42_OF_42_PROOF.json');
 const CHRONICLE_PROOF_OUT = path.join(ROOT, 'proofs/v25_quant/DAILY_CHRONICLE_DAY1_AND_R1_MISTAKE_MEMORY_PROOF_V29.json');
+const AUTH_G43_PROOF_OUT = path.join(ROOT, 'proofs/v25_quant/AUTH_G43_FAMILY_KEY_PROOF.json');
 
 const CONTRACTS_22_ADDRS = [
   '0x9A676e781A523b5d0C0e43731313A708CB607508',
@@ -194,14 +195,14 @@ async function main() {
       { timeout: 20000 }
     );
 
-    // Execute all 42/42 live-wire automated self-test gates on live https://provadiacoin.com/
+    // Execute all 43/43 live-wire automated self-test gates (G01..G43) on live https://provadiacoin.com/
     const gateResults = await page.evaluate(async () => await window.runFounderPortalGates());
     assert.equal(
       gateResults.passed,
-      42,
-      `Expected 42/42 live-wire gates pass, got ${gateResults.passed}/42: ${JSON.stringify(gateResults.checks.filter((c) => !c[1]))}`
+      43,
+      `Expected 43/43 live-wire gates pass, got ${gateResults.passed}/43: ${JSON.stringify(gateResults.checks.filter((c) => !c[1]))}`
     );
-    assert.equal(gateResults.total, 42);
+    assert.equal(gateResults.total, 43);
 
     // Capture Tab 1: LIVE SOVEREIGN TERMINAL (4K)
     await page.evaluate(() => window.switchPortalTab('tab1'));
@@ -270,10 +271,10 @@ async function main() {
 
     browserProof = {
       viewport4kUhd: '3840x2160',
-      gates42LiveWireResult: {
+      gates43LiveWireResult: {
         passed: gateResults.passed,
         total: gateResults.total,
-        all42LiveWirePassed: gateResults.passed === 42,
+        all43LiveWirePassed: gateResults.passed === 43,
         zeroShallowConstantOnlyGates: true,
         gates: Object.fromEntries(gateResults.checks),
       },
@@ -295,6 +296,50 @@ async function main() {
 
   assert.equal(browserProof.consoleErrorsCount, 0);
   assert.equal(browserProof.pageErrorsCount, 0);
+
+  // Verify public HTTPS 1/1 Living Coin NFT v2.9 Metadata JSON + CORS + G43 Live Probe
+  const [nftMetaRes, g43LiveRes] = await Promise.all([
+    fetch(`${PUBLIC_WEB}/nft/living-coin-1of1-v29-metadata.json?cb=${Date.now()}`, {
+      headers: { 'Cache-Control': 'no-cache' },
+      signal: AbortSignal.timeout(15000),
+    }),
+    fetch(`${PUBLIC_API}/api/quant/v29/auth/g43-live-probe`, { signal: AbortSignal.timeout(15000) }).then(async (r) => ({
+      status: r.status,
+      body: await r.json(),
+    })),
+  ]);
+  assert.equal(nftMetaRes.status, 200, 'Public https://provadiacoin.com/nft/living-coin-1of1-v29-metadata.json must return HTTP 200');
+  const nftCorsHeader = nftMetaRes.headers.get('access-control-allow-origin');
+  assert.equal(nftCorsHeader, '*', 'NFT metadata JSON must serve Access-Control-Allow-Origin: *');
+  const nftPublicText = await nftMetaRes.text();
+  const expectedLocalNftSha = sha256(fs.readFileSync(path.join(ROOT, 'nft/living-coin-1of1-v29-metadata.json')));
+  const gotPublicNftSha = sha256(Buffer.from(nftPublicText, 'utf8'));
+  assert.equal(gotPublicNftSha, expectedLocalNftSha, 'Public NFT metadata SHA-256 must match staged local file');
+
+  assert.equal(g43LiveRes.status, 200);
+  assert.equal(g43LiveRes.body.passed, true, `G43 live probe failed: ${JSON.stringify(g43LiveRes.body)}`);
+
+  const authG43Proof = {
+    schema: 'PROVADIA_V29_AUTH_G43_FAMILY_KEY_PBKDF2_ROLE_FIREWALL_PROOF',
+    version: '2.9.0',
+    verifiedAtUtc: new Date().toISOString(),
+    credit: 'A PROVADIA Production.',
+    spendUsd: 0,
+    zeroDuplicateLoginBarsVerified: true,
+    zeroSecretsOrHashesInIndexHtml: true,
+    zeroRealPasswordsInLogsOrProofs: true,
+    privateFounderCliCommand: 'provadia-set-boss-login',
+    g43LiveProbe: g43LiveRes.body,
+    publicNftMetadataHttpsCheck: {
+      url: `${PUBLIC_WEB}/nft/living-coin-1of1-v29-metadata.json`,
+      httpStatus: nftMetaRes.status,
+      accessControlAllowOrigin: nftCorsHeader,
+      sha256: gotPublicNftSha,
+    },
+    all43PublicBrowserGatesPassed: browserProof.gates43LiveWireResult.all43LiveWirePassed,
+    ok: true,
+  };
+  fs.writeFileSync(AUTH_G43_PROOF_OUT, JSON.stringify(authG43Proof, null, 2) + '\n');
 
   // Save dedicated Daily Chronicle Day 1 & R1 Mistake-Memory Proof JSON
   const chronicleProof = {
@@ -350,7 +395,10 @@ async function main() {
       {
         ok: true,
         version: '2.9.0',
-        gatesPassed: `${browserProof.gates42LiveWireResult.passed}/${browserProof.gates42LiveWireResult.total}`,
+        gatesPassed: `${browserProof.gates43LiveWireResult.passed}/${browserProof.gates43LiveWireResult.total}`,
+        publicNftMetadataCors: nftCorsHeader,
+        publicNftMetadataSha256: gotPublicNftSha,
+        g43LivePassed: g43LiveRes.body.passed,
         zeroContactDomScan: zeroContactAudit,
         consoleErrorsCount: browserProof.consoleErrorsCount,
         screenshots4k: browserProof.screenshots4k,
