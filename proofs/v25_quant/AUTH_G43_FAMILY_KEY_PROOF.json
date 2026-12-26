@@ -1,0 +1,73 @@
+{
+  "schema": "PROVADIA_V29_AUTH_G43_FAMILY_KEY_PBKDF2_ROLE_FIREWALL_PROOF",
+  "version": "2.9.0",
+  "verifiedAtUtc": "2026-12-26T20:04:18.982Z",
+  "credit": "A PROVADIA Production.",
+  "spendUsd": 0,
+  "zeroDuplicateLoginBarsVerified": true,
+  "zeroSecretsOrHashesInIndexHtml": true,
+  "zeroRealPasswordsInLogsOrProofs": true,
+  "privateFounderCliCommand": "provadia-set-boss-login",
+  "g43LiveProbe": {
+    "ok": true,
+    "gate": "G43_EXISTING_BOSS_AND_FAMILY_KEY_PBKDF2_ROLE_FIREWALL",
+    "passed": true,
+    "cliTool": {
+      "command": "provadia-set-boss-login",
+      "installedPath": "/usr/local/bin/provadia-set-boss-login",
+      "installed": true,
+      "chmodOctal": "700"
+    },
+    "productionVaultStatus": {
+      "vaultPath": "/etc/provadia/sovereign_auth_vault.json",
+      "chmodOctal": "600",
+      "outsideGitRepo": true,
+      "pbkdf2Iterations": 210000,
+      "pbkdf2Digest": "sha256",
+      "bossProvisioned": false,
+      "activeFamilyKeysCount": 0,
+      "revokedFamilyKeysCount": 0,
+      "rateLimitPolicy": "5 failed attempts / 15 min IP cooldown",
+      "zeroSecretsInHtml": true
+    },
+    "ephemeralUnitSelfTest": {
+      "passed": true,
+      "chmod0600Verified": true,
+      "pbkdf2Iterations": 210000,
+      "zeroPlaintextOnDiskVerified": true,
+      "bossHeaderAndBannerLoginVerified": true,
+      "familyGeneratedAndCustomKeyVerified": true,
+      "instantRevokeSessionInvalidationVerified": true,
+      "ipRateLimit5Attempts15Min429Verified": true,
+      "ephemeralFixtureAutoDeleted": true
+    },
+    "familyRoleFirewallMatrix": {
+      "familyChatAllowed200": true,
+      "familySessionReadAllowed200": true,
+      "familyLiveModeBlocked403": true,
+      "familyTopupBlocked403": true,
+      "familyRegimeBlocked403": true,
+      "familyStreamsBlocked403": true,
+      "familyChainSeedBlocked403": true,
+      "familyKeeperAttestBlocked403": true,
+      "familyKeeperPauseBlocked403": true,
+      "familyStageBulletinBlocked403": true,
+      "familyCalldataBlocked403": true,
+      "familyMintKeyBlocked403": true,
+      "familyListKeysBlocked403": true,
+      "familyRevokeKeyBlocked403": true,
+      "spectatorModels403": true,
+      "forgedBearerModelRejected403": true
+    },
+    "zeroRealPasswordsInLogsOrProofs": true,
+    "credit": "A PROVADIA Production."
+  },
+  "publicNftMetadataHttpsCheck": {
+    "url": "https://provadiacoin.com/nft/living-coin-1of1-v29-metadata.json",
+    "httpStatus": 200,
+    "accessControlAllowOrigin": "*",
+    "sha256": "d34097278b4846cf91fd8add9f7f5c9bf6ddd2bf9c834c048cad5a33846e4698"
+  },
+  "all43PublicBrowserGatesPassed": true,
+  "ok": true
+}

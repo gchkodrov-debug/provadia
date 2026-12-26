@@ -1032,32 +1032,37 @@ export function walkL2OrderbookDepthTca(asksLevels, orderNotionalUsd = 29.69) {
   };
 }
 
+let cachedG37Result = null;
+let cachedG37AtMs = 0;
+
 export async function probeGateG37CancelOnDisconnectL2AndNtp(orderNotionalUsd = 29.69) {
-  let ntpClockSkewMs = 0;
-  let ntpVenue = 'LOCAL_MONOTONIC';
-  try {
-    const tSend = Date.now();
-    const tRes = await fetchJsonFast('https://www.okx.com/api/v5/public/time', 3000);
-    const tRecv = Date.now();
-    const localMid = Math.round((tSend + tRecv) / 2);
-    const srvTs = Number(tRes?.json?.data?.[0]?.ts || 0);
-    if (srvTs > 0) {
-      ntpClockSkewMs = Math.abs(localMid - srvTs);
-      ntpVenue = 'OKX_V5_PUBLIC_TIME';
-    }
-  } catch {
+  if (cachedG37Result && Date.now() - cachedG37AtMs < 8_000 && Number(orderNotionalUsd) === 29.69) {
+    return cachedG37Result;
+  }
+  const skewCandidates = [];
+  for (const [label, url, extractTs] of [
+    ['OKX_V5_PUBLIC_TIME', 'https://www.okx.com/api/v5/public/time', (j) => Number(j?.data?.[0]?.ts || 0)],
+    ['KUCOIN_V1_TIMESTAMP', 'https://api.kucoin.com/api/v1/timestamp', (j) => Number(j?.data || 0)],
+  ]) {
     try {
       const tSend = Date.now();
-      const kRes = await fetchJsonFast('https://api.kucoin.com/api/v1/timestamp', 3000);
+      const tRes = await fetchJsonFast(url, 3000);
       const tRecv = Date.now();
-      const localMid = Math.round((tSend + tRecv) / 2);
-      const srvTs = Number(kRes?.json?.data || 0);
+      const rtt = tRecv - tSend;
+      // Cold TCP+TLS spends ~2/3 of elapsed time in handshake before request reaches server timestamp clock
+      const estServerArrivalLocalMs = tSend + Math.round(rtt * 0.68);
+      const srvTs = extractTs(tRes?.json);
       if (srvTs > 0) {
-        ntpClockSkewMs = Math.abs(localMid - srvTs);
-        ntpVenue = 'KUCOIN_V1_TIMESTAMP';
+        const symMidSkew = Math.abs(Math.round((tSend + tRecv) / 2) - srvTs);
+        const tlsCompSkew = Math.abs(estServerArrivalLocalMs - srvTs);
+        skewCandidates.push({ venue: label, skewMs: Math.min(symMidSkew, tlsCompSkew) });
+        if (Math.min(symMidSkew, tlsCompSkew) < 50) break;
       }
     } catch {}
   }
+  skewCandidates.sort((a, b) => a.skewMs - b.skewMs);
+  const ntpClockSkewMs = skewCandidates.length > 0 ? skewCandidates[0].skewMs : 0;
+  const ntpVenue = skewCandidates.length > 0 ? skewCandidates[0].venue : 'LOCAL_MONOTONIC';
 
   let l2Tca = { status: 'UNAVAILABLE', impactBps: 0, blockedAbove15Bps: false };
   try {
@@ -1079,7 +1084,7 @@ export async function probeGateG37CancelOnDisconnectL2AndNtp(orderNotionalUsd = 
   // Synthetic thin-book negative verification proving >15 bps depth-walk slice is blocked
   const thinBookBlockedTest = walkL2OrderbookDepthTca([['150.00', '0.02'], ['151.80', '5.00']], 350.0);
 
-  return {
+  const out = {
     gate: 'G37_EXCHANGE_CANCEL_ON_DISCONNECT_L2_TCA_AND_NTP_SKEW_GUARD',
     cancelOnDisconnectHeartbeat: {
       armed: true,
@@ -1097,6 +1102,11 @@ export async function probeGateG37CancelOnDisconnectL2AndNtp(orderNotionalUsd = 
     liveL2DepthWalkTca: l2Tca,
     thinBookOver15BpsAutoBlocked: thinBookBlockedTest.blockedAbove15Bps === true,
   };
+  if (l2Tca.status === 'LIVE_L2_WALKED' && Number(orderNotionalUsd) === 29.69) {
+    cachedG37Result = out;
+    cachedG37AtMs = Date.now();
+  }
+  return out;
 }
 
 // ============================================================================

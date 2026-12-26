@@ -90,22 +90,19 @@ async function uploadAndReadBackVerify({ filename, localPath }) {
   let fileId = await findFileId(filename);
   let action = 'UPLOADED_NEW';
   if (fileId) {
-    await gdriveExec(['files', 'update', fileId, localPath]);
+    await gdriveExec(['mutate', 'update', fileId, localPath]);
     action = 'UPDATED_IN_PLACE';
   } else {
-    await gdriveExec(['files', 'upload', '--parent', SYNC_DESK_FOLDER_ID, localPath]);
+    await gdriveExec(['mutate', 'upload', localPath, '--parent', SYNC_DESK_FOLDER_ID]);
     fileId = await findFileId(filename);
   }
   assert.ok(fileId, `Failed to resolve Drive fileId for ${filename}`);
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'prv_nft_g43_rb_'));
   try {
-    await gdriveExec(['readonly', 'download', fileId, '--dest', tmpDir, '--overwrite']);
-    const dlPath = path.join(tmpDir, filename);
-    const actualFile = fs.existsSync(dlPath)
-      ? dlPath
-      : path.join(tmpDir, fs.readdirSync(tmpDir)[0]);
-    const readbackSha256 = sha256File(actualFile);
+    const readbackPath = path.join(tmpDir, `${filename}.readback`);
+    await gdriveExec(['readonly', 'download', fileId, '--out', readbackPath]);
+    const readbackSha256 = sha256File(readbackPath);
     assert.equal(readbackSha256, localSha256, `Read-back SHA-256 mismatch on ${filename}`);
     return {
       filename,
