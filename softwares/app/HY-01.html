@@ -1532,10 +1532,21 @@ I just ran **HY-01 — Hyper-Creator Deterministic Blade #01** on PROVADIA's liv
     guard.textContent = '';
     if (resetBtn) resetBtn.style.display = 'inline-block';
 
-    /* 4 — grounded model call: the model receives ONLY the solver's numbers */
-    var grounded = q + '\n\nSOLVER-VERIFIED NUMBERS (use ONLY these, invent nothing):\n' +
+    /* 4 — grounded model call: the model receives ONLY the solver's numbers.
+       When shocks were parsed, the question is sent as a one-line scenario summary, NOT
+       verbatim: the verbatim recompute-it-yourself wording trips the gateway's persona /
+       fallback routing (live-diagnosed 2026-12-25: verbatim+block fell back 5 of 5, the raw
+       question alone was persona-hijacked, while the summary+block shape generated clean,
+       fully-grounded answers). With no shocks, the user's own words go as-is. */
+    var sentQuestion = q;
+    if (parsed.shocks.length) {
+      sentQuestion = 'The studio user applies these shocks: ' + parsed.shocks.map(function (s) { return s.label; }).join(' · ') +
+        '. They ask: what are the new LTV, payback month, break-even month, NRR and LTV:CAC ratio, how do they compare with the defaults, and which single change recovers the most profit?';
+    }
+    var grounded = sentQuestion + '\n\nSOLVER-VERIFIED NUMBERS (use ONLY these, invent nothing):\n' +
       resultLine('Baseline', base) + '\n' + resultLine('Scenario', scen) + '\n' +
       'Answer in at most ~150 words: name what changed most, and the single change that recovers the most profit, using only the numbers above.';
+    window.hy01LastRun.sentPrompt = grounded;
 
     btn.disabled = true;
     out.style.display = 'block';
