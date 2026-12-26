@@ -1,0 +1,214 @@
+{
+  "schema": "PROVADIA_SOVEREIGN_GLASS_V261_MASTER_LIVE_31_OF_31_PROOF",
+  "version": "2.6.1",
+  "verifiedAtUtc": "2026-12-26T15:47:16.866Z",
+  "startedAtUtc": "2026-12-26T15:47:10.492Z",
+  "credit": "A PROVADIA Production.",
+  "spendUsd": 0,
+  "liveCapitalRiskedUsd": 0,
+  "defaultExecutionMode": "PAPER_REAL_CHAIN",
+  "gitHeadBeforeProofCommit": "18bcff8f7df066287801a7fdd8c4ddb5bc3e217e",
+  "pagesDeploy": {
+    "settled": true,
+    "publicIndexSha256": "ed35fa15ac6d063011af5cc468e3bab1f526816481f836fdf3f008b5d14529ee",
+    "bytes": 107459
+  },
+  "realChainAndMarketTelemetry": {
+    "chain777111ChainIdHex": "0xbdb97",
+    "chain777111BlockNumber": 51,
+    "chain777111LiveRpcEthGetCodeVerifiedContracts": 22,
+    "solanaFile195Mint": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
+    "solanaFile195Pool": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
+    "solanaFile195Supply": {
+      "amountAtomic": "1000000000000000",
+      "decimals": 6,
+      "uiAmountString": "1000000000"
+    },
+    "solanaMainnetStatus": "LIVE",
+    "solanaMainnetSlot": 486252261,
+    "solanaPreFlightSimulatedUnits": 12384,
+    "quoteAgeMs": 2,
+    "quotesUnder30sFresh": true,
+    "liveExchangeVenuesCount": 3,
+    "liveCrossVenueSpreadVerdict": "PARK_LIQUID_YIELD",
+    "liveOkxPerpFunding8hBps": -0.7388,
+    "stopLoss250msHeartbeats": 631,
+    "coldVaultBackupMs": 71.2,
+    "coldVaultOneBitTamperRejected": true,
+    "privateComputerAndTunnel": {
+      "status": "LIVE",
+      "homeIpExposed": false,
+      "inboundRouterPortsOpened": 0,
+      "lastWorkerPullUtc": null,
+      "residentialWorkerOnline": false
+    },
+    "llmSlotPinning": {
+      "pinnedSlotId": 0,
+      "cachePromptEnabled": true,
+      "maxUserDeltaTokens": 220,
+      "clerkPort": 4680,
+      "m1Port": 4681,
+      "m2Port": 4682,
+      "m1Prewarmed": true,
+      "m2Prewarmed": true,
+      "m1CachedTokens": 141,
+      "m2CachedTokens": 140,
+      "lastPrewarmAtUtc": "2026-12-26T15:45:04.888Z",
+      "latestAsyncConsensus": null
+    },
+    "aiKeeperSection8": {
+      "armed": true,
+      "gateG30HooksCount": 4,
+      "gateG31ZeroWithdrawFirewall": true,
+      "zeroDuplicateCoins": true,
+      "airGapFrozen": true,
+      "singleSolanaCoinMint": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
+      "singleSolanaPool": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
+      "keeperIssuerFingerprint": "86a7888b19afdc1dffa32110",
+      "permissions": {
+        "canAttestQuorum18_21_22": true,
+        "canPauseCircuitBreaker16": true,
+        "canTimeLowSlippageCoinPool20Pct": true,
+        "canCoSignEip712MemberPermits05_07": true,
+        "canWithdrawTreasury": false,
+        "canUnpauseWithoutBoss": false,
+        "canOverrideWaterfall": false,
+        "canMintDuplicateCoin": false
+      },
+      "hooks4": [
+        {
+          "id": "AI-SC-01",
+          "target": "SC #18 PriceOracleQuorum + #21 AuditProof + #22 ReserveAttestation",
+          "role": "2-of-2 Qwen (:4681+:4682) SHA-256 / EIP-712 signed spread, PnL & reserve proofs on Chain 777111"
+        },
+        {
+          "id": "AI-SC-02",
+          "target": "SC #16 EmergencyCircuitBreaker + #20 AssetCustody + #11 LiquidityLock",
+          "role": "<1.5s autonomous Pause-Only AI bodyguard on flash-crash/oracle anomaly (Boss wallet sole unpause)"
+        },
+        {
+          "id": "AI-SC-03",
+          "target": "File 195 Solana PROVADIA Pool + SC #02 DEX + #06 Treasury + #10 Buyback",
+          "role": "AI-timed low-slippage TWAP execution of 20% Solana Coin Pool & 5% 22-Contract waterfall (0 splinter coins)"
+        },
+        {
+          "id": "AI-SC-04",
+          "target": "SC #05 DeedTransferGate + #07 CitizenPassport + #12 GovernanceRatifier",
+          "role": "2-of-2 AI risk-cleared EIP-712 co-signature required for invited club permits & deed transfers"
+        }
+      ],
+      "attestationsCount": 0,
+      "latestAttestation": null
+    }
+  },
+  "securityFirewallAndNegativePrivilegeLiveChecks": {
+    "externalHttpsSpectator403Statuses": {
+      "/api/quant/v25/mode": 403,
+      "/api/quant/v26/mode": 403,
+      "/api/quant/v25/capital/topup": 403,
+      "/api/quant/v25/regime": 403,
+      "/api/quant/v25/streams/toggle": 403,
+      "/api/quant/v25/auth/mint-member-key": 403,
+      "/api/quant/v25/chain777111/seed-step": 403,
+      "/api/quant/v25/boss-command": 403,
+      "/api/quant/v25/keeper/attest": 403,
+      "/api/quant/v25/keeper/pause16": 403,
+      "/api/quant/v25/keeper/twap-flywheel": 403,
+      "/api/quant/v25/keeper/cosign-permit": 403,
+      "/api/quant/v25/keeper/evaluate-action": 403,
+      "/api/models/m1/chat": 403,
+      "/api/models/m2/chat": 403
+    },
+    "scraperSqlmapHttpStatus": 403,
+    "solidSnakePromptInjectionHttpStatus": 422,
+    "cspZeroEgressExfilHttpStatus": 400,
+    "keeperNegativePrivilegeHttp": {
+      "attestEvalStatus": 200,
+      "pauseDryRunStatus": 200,
+      "withdrawTreasuryStatus": 403,
+      "unpauseSc16Status": 403,
+      "overrideWaterfallStatus": 403,
+      "passesNegativePrivilegeFirewall": true
+    },
+    "keeperG31LiveMatrix": {
+      "probeElapsedMs": 15.84,
+      "passesUnder1500MsSla": true,
+      "keeperAttestAllowed": true,
+      "keeperPauseAllowed": true,
+      "keeperWithdrawRejected403": true,
+      "keeperUnpauseRejected403": true,
+      "keeperWaterfallRejected403": true,
+      "keeperDuplicateCoinRejected403": true,
+      "bossUnpauseAllowed": true,
+      "bossWithdrawAllowed": true
+    }
+  },
+  "publicBrowser31GatesAnd4kGlass": {
+    "viewport4kUhd": "3840x2160",
+    "spectatorGlassInitialAudit": {
+      "title": "PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin & Chain 777111 Seeding",
+      "spectatorLockedClass": true,
+      "ctrlPointerEvents": "none",
+      "noBlockingCurtain": true,
+      "viewModeBadge": "LIVE VISUAL SPECTATOR MODE (READ-ONLY GLASS)",
+      "phantomBadge": "SOLANA LIVE QUOTE CONNECTED",
+      "chain777111Badge": "CHAIN 777111 LIVE RPC • BLOCK #51",
+      "aiKeeperReadout": "AI Keeper: ARMED (Attest #18/#21/#22 + Pause #16 Only • Boss Sole Withdraw/Unpause)",
+      "streamPanelsCount": 5,
+      "contracts22ChipsCount": 22,
+      "arsenalChipsCount": 9,
+      "securityChipsCount": 6,
+      "githubChipsCount": 10,
+      "aiHooksChipsCount": 4,
+      "personalNameHitsOnPublicScreen": 0,
+      "soleCreditPresent": true
+    },
+    "gates31LiveWireResult": {
+      "passed": 31,
+      "total": 31,
+      "all31LiveWirePassed": true,
+      "zeroShallowConstantOnlyGates": true,
+      "gates": {
+        "G01_PRIVATE_NOT_FOR_SALE": true,
+        "G02_AIR_GAP_FROZEN": true,
+        "G03_FILE195_MINT": true,
+        "G04_FILE195_POOL": true,
+        "G05_PHANTOM_6039_BASELINE": true,
+        "G06_BIGINT_PENNY_PASS": true,
+        "G07_ATOMIC_REVERT_GUARD": true,
+        "G08_WATERFALL_100_SUM": true,
+        "G09_22_CONTRACTS_LOADED": true,
+        "G10_CHAIN_777111_HEX": true,
+        "G11_DUAL_QWEN_ENDPOINTS": true,
+        "G12_ZERO_THIRD_PARTY_LEAK": true,
+        "G13_NON_BOSS_OVERRIDE_BLOCKED": true,
+        "G14_BOSS_SHA256_VERIFY": true,
+        "G15_BOSS_KEY_MINT_ALLOWED": true,
+        "G16_IDLE_LIQUID_YIELD_ACTIVE": true,
+        "G17_DURABLE_SEED_STEPA": true,
+        "G18_FIVE_STREAM_PANELS_LIVE": true,
+        "G19_ALPHAARENA2_COOLDOWN_AND_2X_CAP": true,
+        "G20_PRIVATE_COMPUTER_WIRED": true,
+        "G21_BUILT_ARSENAL_9_MODULES": true,
+        "G22_ALWAYS_VISUAL_SPECTATOR_DEFAULT": true,
+        "G23_SIX_SECURITY_SOFTWARES_ARMED": true,
+        "G24_ZERO_MATH_RANDOM_NO_FAKE_STUBS": true,
+        "G25_DUAL_MODE_PAPER_AND_LIVE_REAL_WIRED": true,
+        "G26_DEPOSIT_0_WATERFALL_TAX": true,
+        "G27_AUTO_ORDER_SLICER_1000": true,
+        "G28_PORTFOLIO_HRP_CVAR_KELLY_AND_10_GITHUB": true,
+        "G29_TURNOVER_COST_2X_HURDLE_GUARD": true,
+        "G30_AI_COIN_AND_22SC_4_HOOKS_ATTESTED": true,
+        "G31_KEEPER_PAUSE_ONLY_ZERO_WITHDRAW_FIREWALL": true
+      }
+    },
+    "screenshotPath": "proofs/v25_quant/spectator_glass_v261_live_4k.png",
+    "screenshotBytes": 1392284,
+    "screenshotSha256": "f75473e1a14aa9883abccfcb324f8569abac7fc47b2b821b15a7cc0f9a83345e",
+    "consoleErrorsCount": 0,
+    "consoleErrors": [],
+    "pageErrorsCount": 0,
+    "pageErrors": []
+  },
+  "ok": true
+}

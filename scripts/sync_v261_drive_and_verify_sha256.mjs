@@ -53,17 +53,41 @@ const ARTIFACTS_TO_SYNC = [
 ];
 
 const sha256File = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function gdriveExec(args) {
-  return execFileSync('gdrive', args, {
-    cwd: ROOT,
-    encoding: 'utf8',
-    maxBuffer: 32 * 1024 * 1024,
-  }).trim();
+async function gdriveExecWithRetry(args, maxAttempts = 12) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const out = execFileSync('gdrive', args, {
+        cwd: ROOT,
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+      }).trim();
+      await sleep(2200); // gentle pacing against shared GCP per-minute quota
+      return out;
+    } catch (err) {
+      const stderr = String(err?.stderr || err?.message || '');
+      const isRateLimit =
+        stderr.includes('RATE_LIMIT_EXCEEDED') ||
+        stderr.includes('rateLimitExceeded') ||
+        stderr.includes('Quota exceeded') ||
+        stderr.includes('userRateLimitExceeded') ||
+        stderr.includes('503') ||
+        stderr.includes('500');
+      if (isRateLimit && attempt < maxAttempts) {
+        const waitMs = Math.min(65_000, 8_000 * attempt);
+        console.log(`  [gdrive quota backoff] attempt ${attempt}/${maxAttempts} waiting ${waitMs}ms...`);
+        await sleep(waitMs);
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw new Error(`Exhausted retries for gdrive ${args.join(' ')}`);
 }
 
-function findExistingFileIdInFolder(filename) {
-  const out = gdriveExec([
+async function findExistingFileIdInFolder(filename) {
+  const out = await gdriveExecWithRetry([
     'readonly',
     'search',
     '--parent-id',
@@ -79,21 +103,21 @@ function findExistingFileIdInFolder(filename) {
   return null;
 }
 
-function uploadOrUpdateAndVerifyReadback(localPath, filename, tmpDir) {
+async function uploadOrUpdateAndVerifyReadback(localPath, filename, tmpDir) {
   if (!fs.existsSync(localPath)) {
     throw new Error(`Missing local artifact required for Drive sync: ${localPath}`);
   }
   const localBytes = fs.statSync(localPath).size;
   const localSha256 = sha256File(localPath);
 
-  let fileId = findExistingFileIdInFolder(filename);
+  let fileId = await findExistingFileIdInFolder(filename);
   let action = 'UPLOADED_NEW';
   if (fileId) {
-    gdriveExec(['mutate', 'update', fileId, localPath]);
+    await gdriveExecWithRetry(['mutate', 'update', fileId, localPath]);
     action = 'UPDATED_IN_PLACE';
   } else {
-    gdriveExec(['mutate', 'upload', localPath, '--parent', SYNC_DESK_FOLDER_ID]);
-    fileId = findExistingFileIdInFolder(filename);
+    await gdriveExecWithRetry(['mutate', 'upload', localPath, '--parent', SYNC_DESK_FOLDER_ID]);
+    fileId = await findExistingFileIdInFolder(filename);
   }
   if (!fileId) {
     throw new Error(`Failed to resolve uploaded Google Drive File ID for ${filename}`);
@@ -101,7 +125,7 @@ function uploadOrUpdateAndVerifyReadback(localPath, filename, tmpDir) {
 
   const readbackPath = path.join(tmpDir, `${filename}.readback`);
   if (fs.existsSync(readbackPath)) fs.unlinkSync(readbackPath);
-  gdriveExec(['readonly', 'download', fileId, '--out', readbackPath]);
+  await gdriveExecWithRetry(['readonly', 'download', fileId, '--out', readbackPath]);
 
   const readbackBytes = fs.statSync(readbackPath).size;
   const readbackSha256 = sha256File(readbackPath);
@@ -131,13 +155,13 @@ function uploadOrUpdateAndVerifyReadback(localPath, filename, tmpDir) {
   };
 }
 
-function main() {
+async function main() {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'prv_v261_drive_verify_'));
   try {
     const records = [];
     for (const item of ARTIFACTS_TO_SYNC) {
       console.log(`[Drive Sync] Uploading & read-back verifying ${item.filename}...`);
-      const rec = uploadOrUpdateAndVerifyReadback(item.localPath, item.filename, tmpDir);
+      const rec = await uploadOrUpdateAndVerifyReadback(item.localPath, item.filename, tmpDir);
       console.log(`  -> OK id=${rec.driveFileId} bytes=${rec.bytes} sha256=${rec.localSha256.slice(0, 16)}... match=${rec.sha256Match}`);
       records.push(rec);
     }
@@ -158,7 +182,7 @@ function main() {
     fs.writeFileSync(MANIFEST_OUT, JSON.stringify(manifestPayload, null, 2) + '\n');
 
     console.log('[Drive Sync] Uploading & read-back verifying DRIVE_UPLOAD_AND_SHA256_MANIFEST_V261.json...');
-    const manifestRec = uploadOrUpdateAndVerifyReadback(
+    const manifestRec = await uploadOrUpdateAndVerifyReadback(
       MANIFEST_OUT,
       'DRIVE_UPLOAD_AND_SHA256_MANIFEST_V261.json',
       tmpDir
@@ -181,4 +205,7 @@ function main() {
   }
 }
 
-main();
+main().catch((err) => {
+  console.error('[drive-sync-v261-failed]', err);
+  process.exit(1);
+});

@@ -188,8 +188,8 @@ async function main() {
     executablePath: CHROME,
     headless: 'new',
     protocolTimeout: 60000,
-    args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--window-size=1920,1080'],
-    defaultViewport: { width: 1920, height: 1080, deviceScaleFactor: 2 }, // Exact 3840x2160 4K UHD viewport
+    args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--window-size=3840,2160'],
+    defaultViewport: { width: 3840, height: 2160, deviceScaleFactor: 1 }, // True 3840x2160 4K UHD viewport showing all 8 sections simultaneously
   });
 
   let browserProof = null;
@@ -245,13 +245,8 @@ async function main() {
     assert.equal(spectatorDom.personalNameHitsOnPublicScreen, 0);
     assert.equal(spectatorDom.soleCreditPresent, true);
 
-    // Capture exact 3840x2160 viewport 4K screenshot (1920x1080 @ 2x DPR = 3840x2160 pixels!)
-    await page.screenshot({ path: SCREENSHOT_OUT, fullPage: false });
-    if (fs.existsSync(path.dirname(ARTIFACT_SCREENSHOT_OUT))) {
-      fs.copyFileSync(SCREENSHOT_OUT, ARTIFACT_SCREENSHOT_OUT);
-    }
-
     // Execute all 31/31 live-wire automated self-test gates inside the live https://provadiacoin.com/ page
+    // (restores clean body.spectator-locked Always-Visual Spectator Glass state while displaying 31/31 PASS verdict)
     const gateResults = await page.evaluate(async () => await window.runFounderPortalGates());
     assert.equal(
       gateResults.passed,
@@ -259,6 +254,12 @@ async function main() {
       `Expected 31/31 live-wire gates pass, got ${gateResults.passed}/31: ${JSON.stringify(gateResults.checks.filter((c) => !c[1]))}`
     );
     assert.equal(gateResults.total, 31);
+
+    // Capture 3840px-wide 4K UHD full-glass screenshot with Section 8 AI Keeper Desk + 31/31 LIVE-WIRE GATES PASS unobstructed
+    await page.screenshot({ path: SCREENSHOT_OUT, fullPage: true });
+    if (fs.existsSync(path.dirname(ARTIFACT_SCREENSHOT_OUT))) {
+      fs.copyFileSync(SCREENSHOT_OUT, ARTIFACT_SCREENSHOT_OUT);
+    }
 
     browserProof = {
       viewport4kUhd: '3840x2160',

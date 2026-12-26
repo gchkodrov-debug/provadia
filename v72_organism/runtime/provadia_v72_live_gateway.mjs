@@ -357,8 +357,8 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const p = url.pathname.replace(/\/+$/, '') || '/';
 
-  // === 000. PROVADIA v2.5.0 SOVEREIGN QUANT, DUAL-CHAIN & 6-SHIELD PORTAL API (/api/quant/v25/*) ===
-  if (p === '/api/quant/v25' || p.startsWith('/api/quant/v25/')) {
+  // === 000. PROVADIA v2.6.1 SOVEREIGN QUANT, DUAL-CHAIN & 6-SHIELD PORTAL API (/api/quant/*) ===
+  if (p === '/api/quant' || p.startsWith('/api/quant/')) {
     const handledQ25 = await sovereignQuantV25.handleHttpRequest(req, res, url, p);
     if (handledQ25 !== false) return;
   }
