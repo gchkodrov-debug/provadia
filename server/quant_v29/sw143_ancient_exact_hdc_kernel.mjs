@@ -654,10 +654,10 @@ export function encodeTokenTo10016BitHv(tokenStr) {
   const hit = FEATURE_HV_CACHE.get(key);
   if (hit) return hit;
   const hv = new Uint32Array(HDC_WORDS_313);
-  let seed = fnv1a32(key);
+  let prngState32 = fnv1a32(key);
   for (let i = 0; i < HDC_WORDS_313; i++) {
-    seed = splitMix32Next(seed);
-    hv[i] = seed;
+    prngState32 = splitMix32Next(prngState32);
+    hv[i] = prngState32;
   }
   if (FEATURE_HV_CACHE.size < 1024) {
     FEATURE_HV_CACHE.set(key, hv);

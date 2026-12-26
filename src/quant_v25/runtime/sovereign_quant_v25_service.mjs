@@ -65,7 +65,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '2.9.4';
+export const VERSION = '2.9.5';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -2350,9 +2350,6 @@ export function createSovereignQuantV25Service(options = {}) {
   );
   const memberAutoMirrorEngineV294 = createMemberProportionalAutoMirrorEngine({
     db,
-    vaultDir: String(sqlitePath).startsWith('/tmp/')
-      ? path.join(path.dirname(sqlitePath), 'member_vaults_tmp')
-      : undefined,
     founderEvmOwnerAddress: founderOwnerEvmAddress,
     onAuditBlockAppended: (rec) => {
       googleVaultBridgeV294.appendVerificationBlock({
@@ -2763,7 +2760,7 @@ export function createSovereignQuantV25Service(options = {}) {
     return {
       ok: true,
       version: VERSION,
-      operation: 'OPERATION_SOVEREIGN_GLASS_V2_9_4_OMNI_WORKSPACE_TRUTH_SEAL',
+      operation: 'OPERATION_SOVEREIGN_GLASS_V2_9_5_FINAL_GO_SEAL',
       credit: CREDIT,
       spendUsd: '0.00',
       isForSale: false,
@@ -3143,8 +3140,8 @@ export function createSovereignQuantV25Service(options = {}) {
         return true;
       }
 
-      // Live-Wire End-to-End Verifier for Gates G44, G45, G47, G48, G49 (v2.9.4 Omni-Workspace Truth-Seal)
-      if (p === '/api/quant/v25/v294-omni-gates-live-probe') {
+      // Live-Wire End-to-End Verifier for Gates G44, G45, G47, G48, G49 (v2.9.5 Final Go-Seal)
+      if (p === '/api/quant/v25/v294-omni-gates-live-probe' || p === '/api/quant/v25/v295-omni-gates-live-probe') {
         const g44 = runGateG44EphemeralSelfTest();
         const g45 = chronicleEngineV29.runGateG45RealChainChronicleAnchorVerification();
         const g47 = runGateG47LiveVerification(sw143HdcCortexV294);
@@ -3759,44 +3756,7 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
 
-      // 18. Isolated FAMILY_MEMBER 24/7 Proportional Auto-Mirror Workspace Routes (Gate G44 — Zero Pooled Funds, 0% Fee)
-    if (req.method === 'POST' && p === '/api/quant/v25/member/bind-wallets') {
-      const out = memberAutoMirrorEngineV294.bindMemberNonCustodialWallets(session, body);
-      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
-    }
-    if (req.method === 'POST' && p === '/api/quant/v25/member/arm-cex-key') {
-      const out = memberAutoMirrorEngineV294.armMemberTradeOnlyCexKey(session, body);
-      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
-    }
-    if (req.method === 'POST' && p === '/api/quant/v25/member/pause') {
-      const out = memberAutoMirrorEngineV294.toggleMemberInstantKillSwitch(session, body);
-      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
-    }
-    if (req.method === 'POST' && p === '/api/quant/v25/member/verify-swap') {
-      const out = memberAutoMirrorEngineV294.verifyMemberSwapPayloadFirewall(session, body);
-      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
-    }
-    if (req.method === 'POST' && p === '/api/quant/v25/member/simulate-automirror') {
-      const authCheck = memberAutoMirrorEngineV294.getMemberWorkspaceSnapshot(session, body.memberKeyId || null);
-      if (!authCheck.ok) {
-        return sendJson(req, res, authCheck.httpStatus || 403, { ...authCheck, credit: CREDIT });
-      }
-      const quotes = latestMarketQuotes || (await pollLiveExchangeQuotes());
-      const spreadBps = Math.max(38, Number(quotes?.crossVenueSpread?.grossSpreadBps || 46));
-      const cycle = memberAutoMirrorEngineV294.executeProportionalMirrorCycle({
-        globalProtocolMode: executionMode,
-        globalStageNumber: 1,
-        signalRatioNum: BigInt(Number(body.signalRatioBps || 8500)),
-        signalRatioDen: 10000n,
-        grossSpreadBps: spreadBps,
-        venueFeesAndSlipBps: 17,
-        l2SlippageBps: 1.7,
-        targetMemberKeyIdOnly: authCheck.memberKeyId,
-      });
-      return sendJson(req, res, 200, { ...cycle, credit: CREDIT });
-    }
-
-    return sendJson(req, res, 404, {
+      return sendJson(req, res, 404, {
         ok: false,
         code: 'ERR_QUANT_V25_ROUTE_NOT_FOUND',
         pathname: p,
@@ -4646,44 +4606,7 @@ export function createSovereignQuantV25Service(options = {}) {
 
       const stream = streamsState.find((s) => s.id === targetId);
       if (!stream) {
-        // 18. Isolated FAMILY_MEMBER 24/7 Proportional Auto-Mirror Workspace Routes (Gate G44 — Zero Pooled Funds, 0% Fee)
-    if (req.method === 'POST' && p === '/api/quant/v25/member/bind-wallets') {
-      const out = memberAutoMirrorEngineV294.bindMemberNonCustodialWallets(session, body);
-      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
-    }
-    if (req.method === 'POST' && p === '/api/quant/v25/member/arm-cex-key') {
-      const out = memberAutoMirrorEngineV294.armMemberTradeOnlyCexKey(session, body);
-      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
-    }
-    if (req.method === 'POST' && p === '/api/quant/v25/member/pause') {
-      const out = memberAutoMirrorEngineV294.toggleMemberInstantKillSwitch(session, body);
-      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
-    }
-    if (req.method === 'POST' && p === '/api/quant/v25/member/verify-swap') {
-      const out = memberAutoMirrorEngineV294.verifyMemberSwapPayloadFirewall(session, body);
-      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
-    }
-    if (req.method === 'POST' && p === '/api/quant/v25/member/simulate-automirror') {
-      const authCheck = memberAutoMirrorEngineV294.getMemberWorkspaceSnapshot(session, body.memberKeyId || null);
-      if (!authCheck.ok) {
-        return sendJson(req, res, authCheck.httpStatus || 403, { ...authCheck, credit: CREDIT });
-      }
-      const quotes = latestMarketQuotes || (await pollLiveExchangeQuotes());
-      const spreadBps = Math.max(38, Number(quotes?.crossVenueSpread?.grossSpreadBps || 46));
-      const cycle = memberAutoMirrorEngineV294.executeProportionalMirrorCycle({
-        globalProtocolMode: executionMode,
-        globalStageNumber: 1,
-        signalRatioNum: BigInt(Number(body.signalRatioBps || 8500)),
-        signalRatioDen: 10000n,
-        grossSpreadBps: spreadBps,
-        venueFeesAndSlipBps: 17,
-        l2SlippageBps: 1.7,
-        targetMemberKeyIdOnly: authCheck.memberKeyId,
-      });
-      return sendJson(req, res, 200, { ...cycle, credit: CREDIT });
-    }
-
-    return sendJson(req, res, 404, {
+        return sendJson(req, res, 404, {
           ok: false,
           code: 'ERR_STREAM_NOT_FOUND',
           allowedStreams: streamsState.map((s) => s.id),
@@ -5432,14 +5355,14 @@ export function createSovereignQuantV25Service(options = {}) {
       }
     }
 
-    // 18. Isolated FAMILY_MEMBER 24/7 Proportional Auto-Mirror Workspace Routes (Gate G44 — Zero Pooled Funds, 0% Fee)
+    // 18. Isolated FAMILY_MEMBER 100% Public-Address-Only Non-Custodial Proportional Auto-Mirror Routes (Gate G44 — Zero Custody, 0% Fee)
     if (req.method === 'POST' && p === '/api/quant/v25/member/bind-wallets') {
       const out = memberAutoMirrorEngineV294.bindMemberNonCustodialWallets(session, body);
       return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
     }
     if (req.method === 'POST' && p === '/api/quant/v25/member/arm-cex-key') {
-      const out = memberAutoMirrorEngineV294.armMemberTradeOnlyCexKey(session, body);
-      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
+      const out = memberAutoMirrorEngineV294.rejectAnyCustodyEndpoint(session);
+      return sendJson(req, res, out.httpStatus || 400, { ...out, credit: CREDIT });
     }
     if (req.method === 'POST' && p === '/api/quant/v25/member/pause') {
       const out = memberAutoMirrorEngineV294.toggleMemberInstantKillSwitch(session, body);

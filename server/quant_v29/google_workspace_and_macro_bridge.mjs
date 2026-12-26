@@ -305,7 +305,7 @@ export function buildGoogleFinanceMacroWorkbookXlsxBuffer({ kpiSnapshot = {} } =
 
   const sheet3Rows = [
     ['KPI_Name', 'Value', 'Unit_Or_Status', 'Updated_UTC', 'Credit'],
-    ['Protocol_Release', 'v2.9.4-OMNI-WORKSPACE-TRUTH-SEAL', '49_OF_49_AUDITED_GATES', new Date().toISOString(), CREDIT_GOOGLE_VAULT],
+    ['Protocol_Release', 'v2.9.5-FINAL-GO-SEAL', '49_OF_49_AUDITED_GATES', new Date().toISOString(), CREDIT_GOOGLE_VAULT],
     ['Stage_1_Execution_Mode', 'PAPER_REAL_CHAIN', '0.00_USD_LIVE_CAPITAL_RISKED', new Date().toISOString(), CREDIT_GOOGLE_VAULT],
     ['Founder_Primary_Vault_Baseline', String(kpiSnapshot.founderVaultUsd || '60.39'), 'USD_VERIFIED_ONCHAIN', new Date().toISOString(), CREDIT_GOOGLE_VAULT],
     ['File195_Solana_Pool_Lamports', String(kpiSnapshot.poolLamports || '1056276626'), 'LAMPORTS_DAY1_GENESIS_ANCHOR', new Date().toISOString(), CREDIT_GOOGLE_VAULT],

@@ -112,7 +112,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="brand">
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v2.9.4-OMNI-WORKSPACE-TRUTH-SEAL)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v2.9.5-FINAL-GO-SEAL)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • Stage 1: 14-Day Paper Trial ($0.00 Risked)</p>
     </div>
   </div>
@@ -1229,8 +1229,10 @@ async function refreshMemberIsolatedWorkspaceUi() {
     if (!r.ok) return;
     const d = await r.json();
     if (!d || !d.ok) return;
-    const ph = d.whitelistedPhantomWallet ? (d.whitelistedPhantomWallet.slice(0, 5) + "..." + d.whitelistedPhantomWallet.slice(-4)) : "Unbound";
-    const ev = d.whitelistedEvmWallet ? (d.whitelistedEvmWallet.slice(0, 6) + "..." + d.whitelistedEvmWallet.slice(-4)) : "Unbound";
+    const solAddr = d.solanaPublicAddress || d.whitelistedPhantomWallet;
+    const evmAddr = d.evmPublicAddress || d.whitelistedEvmWallet;
+    const ph = solAddr ? (solAddr.slice(0, 5) + "..." + solAddr.slice(-4)) : "Unbound";
+    const ev = evmAddr ? (evmAddr.slice(0, 6) + "..." + evmAddr.slice(-4)) : "Unbound";
     document.getElementById("memBoundWalletsLbl").textContent = "SOL: " + ph + " | 777111: " + ev;
     document.getElementById("memBalanceLbl").textContent = "$" + d.capital.configuredBalanceUsd + " ($" + d.capital.deployableActiveUsd + " Active, $3 Gas)";
     document.getElementById("memMaxCapInput").value = d.capital.maxPerTradeCapUsd;
@@ -1273,7 +1275,7 @@ async function connectMemberOwnWalletsUi() {
     method: "POST",
     credentials: "include",
     headers: authHeaders(),
-    body: JSON.stringify({ phantomWallet: ph || null, evmWallet: ev || null })
+    body: JSON.stringify({ solanaPublicAddress: ph || null, evmPublicAddress: ev || null })
   });
   const d = await r.json().catch(() => ({}));
   msg.textContent = r.ok ? "Personal non-custodial wallet bound to your isolated Member Key ID (0 pooled funds, 0% fee)." : ("Rejected (" + (d.code || r.status) + ")");
