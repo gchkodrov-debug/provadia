@@ -299,6 +299,15 @@
   .m2-answer { white-space: pre-wrap; word-break: break-word; font-size: 0.80rem; line-height: 1.55; color: var(--ink); background: #050507; border: 1px solid rgba(245,200,91,0.25); border-radius: 8px; padding: 10px 12px; }
   .m2-ask textarea { width: 100%; min-height: 74px; background: #050507; border: 1px solid rgba(245,200,91,0.30); border-radius: 7px; padding: 8px 10px; font-size: 0.86rem; color: var(--ink); resize: vertical; }
   .m2-ask-out { margin-top: 10px; display: none; }
+  .m2-scenario-banner { display: none; margin-top: 10px; background: rgba(245,200,91,0.12); border: 1px solid rgba(245,200,91,0.55); border-radius: 8px; padding: 9px 12px; font-size: 0.78rem; font-weight: 700; color: var(--gold-hi); letter-spacing: 0.02em; line-height: 1.5; }
+  .m2-compare { display: none; margin-top: 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; overflow: hidden; }
+  .m2-compare table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+  .m2-compare th, .m2-compare td { padding: 6px 10px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.07); color: var(--ink); }
+  .m2-compare th:first-child, .m2-compare td:first-child { text-align: left; color: var(--muted); }
+  .m2-compare thead th { color: var(--gold-hi); background: #0a0a0e; }
+  .m2-guard { display: none; margin-top: 8px; font-size: 0.76rem; font-weight: 700; line-height: 1.5; }
+  .m2-guard.ok { color: #7dd87d; }
+  .m2-guard.warn { color: #ffb454; }
 </style>
 </head>
 <body>
@@ -504,7 +513,11 @@ I just ran **HY-01 — Hyper-Creator Deterministic Blade #01** on PROVADIA's liv
         <button type="button" class="btn-gold" id="m2AskBtn">ASK MODEL #2 (LIVE CALL)</button>
         <span class="m2-meta" id="m2AskStatus" style="margin:0;"></span>
       </div>
+      <div class="m2-scenario-banner" id="m2ScenarioBanner"></div>
+      <div class="m2-compare" id="m2Compare" aria-label="Solver-verified baseline versus scenario"></div>
       <div class="m2-answer m2-ask-out" id="m2AskOut"></div>
+      <div class="m2-guard" id="m2Guard"></div>
+      <div style="margin-top:8px;"><button type="button" class="btn-outline" id="m2ResetScenario" style="display:none;">BACK TO DEFAULTS</button></div>
     </div>
   </section>
 </main>
@@ -1318,6 +1331,28 @@ I just ran **HY-01 — Hyper-Creator Deterministic Blade #01** on PROVADIA's liv
   document.getElementById("btnCloseDeedModal").addEventListener("click", function() { document.getElementById("deedModal").classList.remove("open"); });
   window.addEventListener("resize", function() { recomputeAndRender(); });
 
+  /* Scenario Engine API — Founder's rebuild order 2026-12-25: solver truth first, page
+     rebuild second, grounded model call third. Exposed for the Ask Model #2 flow below. */
+  window.hy01ScenarioApi = {
+    inputKeys: ["arpuMonthlyUsd", "cacUsd", "grossMarginPct", "monthlyChurnPct", "expansionRatePct", "monthlyDiscountPct", "onboardingCostUsd", "monthlyNewCustomers"],
+    defaults: function() { return Object.assign({}, DEFAULTS); },
+    currentInputs: function() {
+      const o = {};
+      window.hy01ScenarioApi.inputKeys.forEach(function(k) { o[k] = state[k]; });
+      return o;
+    },
+    compute: function(inp) { return computeHy01(inp); },
+    applyInputs: function(inp) {
+      window.hy01ScenarioApi.inputKeys.forEach(function(k) {
+        if (typeof inp[k] === "number" && isFinite(inp[k])) state[k] = inp[k];
+      });
+      saveLocalState();
+      syncInputsFromState();
+      recomputeAndRender();
+    },
+    reset: function() { document.getElementById("btnResetDefaults").click(); }
+  };
+
   /* Boot HY-01 Workstation */
   syncInputsFromState();
   buildModuleTabs();
@@ -1332,11 +1367,176 @@ I just ran **HY-01 — Hyper-Creator Deterministic Blade #01** on PROVADIA's liv
   var btn = document.getElementById('m2AskBtn');
   if (!btn) return;
   var session = 'hy01-space-ask-' + Date.now();
+
+  function r2(v) { return Math.round(v * 100) / 100; }
+  function fmtAbs(v) { return Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function usd(v) { return '$' + fmtAbs(v); }
+  function susd(v) { return (v < 0 ? '-$' : '$') + fmtAbs(v); }
+  function usdSmart(v) { return (Math.round(v * 100) % 100 === 0) ? ('$' + Math.abs(v).toLocaleString('en-US')) : usd(v); }
+
+  /* ---------- Scenario shock parser — explicit patterns only ---------- */
+  function parseShocks(q, base) {
+    var scen = {};
+    Object.keys(base).forEach(function (k) { scen[k] = base[k]; });
+    var shocks = [];
+    var onboard = Number(base.onboardingCostUsd) || 0;
+    var baseAllIn = (Number(base.cacUsd) || 0) + onboard;
+    var m;
+    // CAC: "$A to $B" (all-in figures)
+    m = q.match(/cac[^$%\n]{0,24}\$\s*([\d,]+(?:\.\d+)?)\s*(?:to|->|→)\s*\$\s*([\d,]+(?:\.\d+)?)/i);
+    if (m) {
+      var toAllIn = parseFloat(m[2].replace(/,/g, ''));
+      scen.cacUsd = Math.max(0, r2(toAllIn - onboard));
+      shocks.push({ key: 'cac', label: 'CAC ' + usdSmart(baseAllIn) + ' → ' + usdSmart(toAllIn) });
+    } else if ((m = q.match(/cac[^%\n]{0,24}?\b(rises|increases|increase|up|grows|rose)\b\s*(?:by\s*)?(\d+(?:\.\d+)?)\s*%/i))) {
+      var pctC = parseFloat(m[2]);
+      var newAllIn = r2(baseAllIn * (1 + pctC / 100));
+      scen.cacUsd = Math.max(0, r2(newAllIn - onboard));
+      shocks.push({ key: 'cac', label: 'CAC ' + usdSmart(baseAllIn) + ' → ' + usdSmart(newAllIn) });
+    }
+    // Churn: "rises from A% to B%"
+    m = q.match(/churn[^%\n]{0,32}?from\s*(\d+(?:\.\d+)?)\s*%\s*(?:to|->|→)\s*(\d+(?:\.\d+)?)\s*%/i);
+    if (m) {
+      scen.monthlyChurnPct = parseFloat(m[2]);
+      shocks.push({ key: 'churn', label: 'CHURN ' + m[1] + '% → ' + m[2] + '%' });
+    } else if ((m = q.match(/churn[^%\n]{0,24}?\b(?:rises|increases|increase|up)\b\s*(?:by\s*)?(\d+(?:\.\d+)?)\s*%/i))) {
+      scen.monthlyChurnPct = r2(base.monthlyChurnPct * (1 + parseFloat(m[1]) / 100));
+      shocks.push({ key: 'churn', label: 'CHURN ' + base.monthlyChurnPct + '% → ' + scen.monthlyChurnPct + '%' });
+    } else if ((m = q.match(/churn[^%\n]{0,24}?\bto\b\s*(\d+(?:\.\d+)?)\s*%/i))) {
+      scen.monthlyChurnPct = parseFloat(m[1]);
+      shocks.push({ key: 'churn', label: 'CHURN ' + base.monthlyChurnPct + '% → ' + m[1] + '%' });
+    }
+    // ARPU: "$A to $B"
+    m = q.match(/arpu[^$%\n]{0,24}\$\s*([\d,]+(?:\.\d+)?)\s*(?:to|->|→)\s*\$\s*([\d,]+(?:\.\d+)?)/i);
+    if (m) {
+      scen.arpuMonthlyUsd = parseFloat(m[2].replace(/,/g, ''));
+      shocks.push({ key: 'arpu', label: 'ARPU ' + usd(base.arpuMonthlyUsd) + ' → ' + usd(scen.arpuMonthlyUsd) });
+    } else if ((m = q.match(/arpu[^%\n]{0,24}?\b(drops|falls|fall|down|decreases|decrease|declines|decline)\b\s*(?:by\s*)?(\d+(?:\.\d+)?)\s*%/i))) {
+      var pctD = parseFloat(m[2]);
+      scen.arpuMonthlyUsd = r2(base.arpuMonthlyUsd * (1 - pctD / 100));
+      shocks.push({ key: 'arpu', label: 'ARPU −' + pctD + '%' });
+    } else if ((m = q.match(/arpu[^%\n]{0,24}?\b(rises|increases|increase|up|grows)\b\s*(?:by\s*)?(\d+(?:\.\d+)?)\s*%/i))) {
+      var pctI = parseFloat(m[2]);
+      scen.arpuMonthlyUsd = r2(base.arpuMonthlyUsd * (1 + pctI / 100));
+      shocks.push({ key: 'arpu', label: 'ARPU +' + pctI + '%' });
+    }
+    return { shocks: shocks, scenario: scen };
+  }
+
+  /* ---------- Honesty guard: figures in the model's text vs the solver's numbers ---------- */
+  function solverFigureSet(baseIn, base, scenIn, scen) {
+    var vals = [];
+    function push(v) { if (typeof v === 'number' && isFinite(v)) vals.push(v); }
+    [base, scen].forEach(function (r) {
+      push(r.discounted120MoLtvUsd); push(r.netProfit120MoUsd); push(r.allInCac); push(r.cac);
+      push(r.arpu); push(r.discountedPaybackMonths); push(r.breakEvenCalendarMonth);
+      push(r.annualNrrPct); push(r.monthlyNetRetPct); push(r.ltvToAllInCac); push(r.ltvToAdCacOnly);
+      push(r.maxCpa3x); push(r.maxCpa5x); push(r.deepestCashTroughUsd); push(Math.abs(r.deepestCashTroughUsd));
+    });
+    [baseIn, scenIn].forEach(function (inp) {
+      push(inp.arpuMonthlyUsd); push(inp.cacUsd); push(inp.monthlyChurnPct); push(inp.grossMarginPct);
+      push(inp.expansionRatePct); push(inp.monthlyDiscountPct); push(inp.onboardingCostUsd); push(inp.monthlyNewCustomers);
+    });
+    push(Math.abs(scen.discounted120MoLtvUsd - base.discounted120MoLtvUsd));
+    push(Math.abs(scen.netProfit120MoUsd - base.netProfit120MoUsd));
+    push(Math.abs(scen.allInCac - base.allInCac));
+    push(Math.abs(scen.discountedPaybackMonths - base.discountedPaybackMonths));
+    push(Math.abs(scen.annualNrrPct - base.annualNrrPct));
+    push(Math.abs(scen.ltvToAllInCac - base.ltvToAllInCac));
+    return vals;
+  }
+  function figureMatches(v, allowed) {
+    for (var i = 0; i < allowed.length; i++) {
+      var a = allowed[i];
+      if (Math.abs(v - a) <= 0.006) return true;
+      if (Math.abs(v - (Math.round(a * 10) / 10)) <= 0.006) return true;
+      if (Math.abs(v - Math.round(a)) <= 0.006) return true;
+    }
+    return false;
+  }
+  function runGuard(text, allowed) {
+    var re = /-?\$\s*-?[\d,]+(?:\.\d+)?|-?[\d,]+(?:\.\d+)?\s*%|-?[\d,]+(?:\.\d+)?\s*x(?![a-zA-Z])/gi;
+    var figs = [], mm;
+    while ((mm = re.exec(text)) !== null) {
+      var v = parseFloat(mm[0].replace(/[$,%x\s]/gi, ''));
+      if (isFinite(v)) figs.push({ raw: mm[0].replace(/\s+/g, ' ').trim(), value: v });
+    }
+    var bad = [], seenBad = {};
+    figs.forEach(function (f) {
+      if (!figureMatches(f.value, allowed) && !seenBad[f.raw]) { seenBad[f.raw] = 1; bad.push(f.raw); }
+    });
+    return { total: figs.length, bad: bad };
+  }
+
+  function resultLine(label, r) {
+    return label + ': all-in CAC ' + usd(r.allInCac) + ' (ad CAC ' + usd(r.cac) + ' + onboarding ' + usd(r.onboard) + '), ARPU ' + usd(r.arpu) + '/mo, churn ' + r.churnPct.toFixed(2) + '%/mo, 120-month LTV ' + usd(r.discounted120MoLtvUsd) + ', net profit after CAC ' + susd(r.netProfit120MoUsd) + ', payback ' + r.discountedPaybackMonths.toFixed(2) + ' months, break-even ' + (r.breakEvenCalendarMonth ? ('month ' + r.breakEvenCalendarMonth) : 'never within 120 months') + ', annual NRR ' + r.annualNrrPct.toFixed(2) + '%, LTV:CAC ' + r.ltvToAllInCac.toFixed(2) + 'x.';
+  }
+  function compareRow(label, b, s) {
+    return '<tr><td>' + label + '</td><td>' + b + '</td><td>' + s + '</td></tr>';
+  }
+
+  var resetBtn = document.getElementById('m2ResetScenario');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      var api = window.hy01ScenarioApi;
+      if (api) api.reset();
+      ['m2ScenarioBanner', 'm2Compare', 'm2Guard'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) { el.style.display = 'none'; el.textContent = ''; }
+      });
+      resetBtn.style.display = 'none';
+      document.getElementById('m2AskStatus').textContent = 'Back to the studio defaults.';
+    });
+  }
+
   btn.addEventListener('click', async function () {
     var q = (document.getElementById('m2AskText').value || '').trim();
     var out = document.getElementById('m2AskOut');
     var status = document.getElementById('m2AskStatus');
+    var banner = document.getElementById('m2ScenarioBanner');
+    var compare = document.getElementById('m2Compare');
+    var guard = document.getElementById('m2Guard');
     if (!q) { status.textContent = 'Type a question first.'; return; }
+    var api = window.hy01ScenarioApi;
+    if (!api) { status.textContent = 'Scenario engine unavailable on this page.'; return; }
+
+    /* 1+2 — parse shocks, solver truth for baseline AND scenario */
+    var baseIn = api.currentInputs();
+    var parsed = parseShocks(q, baseIn);
+    var scenIn = parsed.scenario;
+    var base = api.compute(baseIn);
+    var scen = api.compute(scenIn);
+    var allowed = solverFigureSet(baseIn, base, scenIn, scen);
+    window.hy01LastGuardSet = allowed;
+    window.hy01LastRun = { question: q, shocks: parsed.shocks, baselineInputs: baseIn, scenarioInputs: scenIn };
+
+    /* 3 — the page rebuilds itself with the scenario */
+    api.applyInputs(scenIn);
+    if (parsed.shocks.length) {
+      banner.textContent = 'SCENARIO APPLIED — ' + parsed.shocks.map(function (s) { return s.label; }).join(' · ') + ' — the studio above now runs on these numbers (solver-verified).';
+    } else {
+      banner.textContent = 'NO SCENARIO SHOCKS FOUND IN THE QUESTION — the studio keeps its current inputs; the numbers below are the solver-verified truth for them.';
+    }
+    banner.style.display = 'block';
+    compare.innerHTML = '<table><thead><tr><th>Solver-verified</th><th>Baseline</th><th>Scenario</th></tr></thead><tbody>' +
+      compareRow('All-in CAC', usd(base.allInCac), usd(scen.allInCac)) +
+      compareRow('120-month LTV', usd(base.discounted120MoLtvUsd), usd(scen.discounted120MoLtvUsd)) +
+      compareRow('Net profit (120 mo)', susd(base.netProfit120MoUsd), susd(scen.netProfit120MoUsd)) +
+      compareRow('Payback', base.discountedPaybackMonths.toFixed(2) + ' mo', scen.discountedPaybackMonths.toFixed(2) + ' mo') +
+      compareRow('Break-even', base.breakEvenCalendarMonth ? ('Month ' + base.breakEvenCalendarMonth) : 'None', scen.breakEvenCalendarMonth ? ('Month ' + scen.breakEvenCalendarMonth) : 'None') +
+      compareRow('Annual NRR', base.annualNrrPct.toFixed(2) + '%', scen.annualNrrPct.toFixed(2) + '%') +
+      compareRow('LTV : All-in CAC', base.ltvToAllInCac.toFixed(2) + 'x', scen.ltvToAllInCac.toFixed(2) + 'x') +
+      '</tbody></table>';
+    compare.style.display = 'block';
+    guard.style.display = 'none';
+    guard.textContent = '';
+    if (resetBtn) resetBtn.style.display = 'inline-block';
+
+    /* 4 — grounded model call: the model receives ONLY the solver's numbers */
+    var grounded = q + '\n\nSOLVER-VERIFIED NUMBERS (use ONLY these, invent nothing):\n' +
+      resultLine('Baseline', base) + '\n' + resultLine('Scenario', scen) + '\n' +
+      'Answer in at most ~150 words: name what changed most, and the single change that recovers the most profit, using only the numbers above.';
+
     btn.disabled = true;
     out.style.display = 'block';
     out.textContent = '';
@@ -1346,7 +1546,7 @@ I just ran **HY-01 — Hyper-Creator Deterministic Blade #01** on PROVADIA's liv
       var resp = await fetch('https://api.provadiacoin.com/api/models/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream', 'X-Matrix-Session': session },
-        body: JSON.stringify({ stream: true, sessionId: session, target: 'm2', prompt: q })
+        body: JSON.stringify({ stream: true, sessionId: session, target: 'm2', prompt: grounded })
       });
       if (!resp.ok || !resp.body) throw new Error('HTTP_' + resp.status);
       var reader = resp.body.getReader();
@@ -1378,8 +1578,25 @@ I just ran **HY-01 — Hyper-Creator Deterministic Blade #01** on PROVADIA's liv
         }
       }
       if (!got && !out.textContent) { out.textContent = '(The stream ended with no readable text.)'; status.textContent = ''; }
+      /* 5 — honesty guard on whatever answer actually arrived */
+      var finalText = out.textContent || '';
+      if (finalText && finalText.indexOf('(The ') !== 0) {
+        var g = runGuard(finalText, allowed);
+        window.hy01LastGuard = g;
+        guard.style.display = 'block';
+        if (g.bad.length) {
+          guard.className = 'm2-guard warn';
+          guard.textContent = '⚠ figures not in the solver\'s numbers: ' + g.bad.slice(0, 8).join(', ') + (g.bad.length > 8 ? ' (+' + (g.bad.length - 8) + ' more)' : '') + ' — trust the compare table above, not those figures.';
+        } else if (g.total > 0) {
+          guard.className = 'm2-guard ok';
+          guard.textContent = 'All figures in this answer match the solver\'s verified numbers.';
+        } else {
+          guard.className = 'm2-guard warn';
+          guard.textContent = 'The answer quoted no dollar/percent figures to check against the solver\'s numbers.';
+        }
+      }
     } catch (err) {
-      out.textContent = 'The live call failed before an answer could be read (' + ((err && err.message) || err) + '). No answer was generated for you here, and none is simulated. Check your connection and ask again.';
+      out.textContent = 'The live call failed before an answer could be read (' + ((err && err.message) || err) + '). No answer was generated for you here, and none is simulated. The scenario above still stands — it was computed by the studio\'s own solver, not by the model. Check your connection and ask again.';
       status.textContent = 'Live call failed — see the note in the box.';
     } finally {
       if (window.hy01ModelWorkingStop) window.hy01ModelWorkingStop();
