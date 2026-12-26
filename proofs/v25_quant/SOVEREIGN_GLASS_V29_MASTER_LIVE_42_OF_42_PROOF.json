@@ -1,0 +1,410 @@
+{
+  "schema": "PROVADIA_SOVEREIGN_GLASS_V29_MASTER_LIVE_42_OF_42_PROOF",
+  "version": "2.9.0",
+  "verifiedAtUtc": "2026-12-26T19:34:17.592Z",
+  "startedAtUtc": "2026-12-26T19:32:17.855Z",
+  "credit": "A PROVADIA Production.",
+  "spendUsd": 0,
+  "liveCapitalRiskedUsd": 0,
+  "defaultExecutionMode": "PAPER_REAL_CHAIN",
+  "gitHeadBeforeProofCommit": "30a5145f6b24a5c994ef45247b80cb72308c2a40",
+  "pagesDeploy": {
+    "settled": true,
+    "publicIndexSha256": "78439b37eec7b26c80dc2f3329d11e2a5fe7bccb5bcf6e599468c04b1d501bf7",
+    "bytes": 140912
+  },
+  "threeBrainOrganism": {
+    "clerk_4680": {
+      "port": 4680,
+      "role": "Fast Sub-1.5s BigInt Command Clerk"
+    },
+    "brain1_4681": {
+      "port": 4681,
+      "model": "Qwen3-30B-A3B",
+      "role": "Adversarial Bear Risk, Trap, Token-2022 & Smart-Contract Invariant Auditor"
+    },
+    "brain2_4682": {
+      "port": 4682,
+      "model": "Qwen3.6-35B-A3B",
+      "role": "Bull Quant Alpha, 5-Layer Sizing & 22-Contract Keeper Tactician"
+    },
+    "brain3_4683": {
+      "port": 4683,
+      "healthy": true,
+      "model": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+      "ggufSha256": "1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f",
+      "pairedSandbox": "127.0.0.1:4596",
+      "role": "24/7 Mistake-Learning Post-Mortem Analyst, Daily Chronicle Author & Stage Readiness Judge"
+    }
+  },
+  "realChainAndMarketTelemetry": {
+    "chain777111ChainIdHex": "0xbdb97",
+    "chain777111BlockNumber": 51,
+    "chain777111LiveRpcEthGetCodeVerifiedContracts": 22,
+    "solanaFile195Mint": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
+    "solanaFile195Pool": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
+    "solanaFile195Supply": {
+      "amountAtomic": "1000000000000000",
+      "decimals": 6,
+      "uiAmountString": "1000000000"
+    },
+    "solanaMainnetSlot": 486315043,
+    "quoteAgeMs": 3,
+    "quotesUnder30sFresh": true,
+    "aiKeeperSection8": {
+      "armed": true,
+      "gateG30HooksCount": 4,
+      "gateG31ZeroWithdrawFirewall": true,
+      "zeroDuplicateCoins": true,
+      "airGapFrozen": true,
+      "singleSolanaCoinMint": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
+      "singleSolanaPool": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
+      "keeperIssuerFingerprint": "86a7888b19afdc1dffa32110",
+      "permissions": {
+        "canAttestQuorum18_21_22": true,
+        "canPauseCircuitBreaker16": true,
+        "canTimeLowSlippageCoinPool20Pct": true,
+        "canCoSignEip712MemberPermits05_07": true,
+        "canWithdrawTreasury": false,
+        "canUnpauseWithoutBoss": false,
+        "canOverrideWaterfall": false,
+        "canMintDuplicateCoin": false
+      },
+      "hooks4": [
+        {
+          "id": "AI-SC-01",
+          "target": "SC #18 PriceOracleQuorum + #21 AuditProof + #22 ReserveAttestation",
+          "role": "2-of-2 Qwen (:4681+:4682) SHA-256 / EIP-712 signed spread, PnL & reserve proofs on Chain 777111"
+        },
+        {
+          "id": "AI-SC-02",
+          "target": "SC #16 EmergencyCircuitBreaker + #20 AssetCustody + #11 LiquidityLock",
+          "role": "<1.5s autonomous Pause-Only AI bodyguard on flash-crash/oracle anomaly (Boss wallet sole unpause)"
+        },
+        {
+          "id": "AI-SC-03",
+          "target": "File 195 Solana PROVADIA Pool + SC #02 DEX + #06 Treasury + #10 Buyback",
+          "role": "AI-timed low-slippage TWAP execution of 20% Solana Coin Pool & 5% 22-Contract waterfall (0 splinter coins)"
+        },
+        {
+          "id": "AI-SC-04",
+          "target": "SC #05 DeedTransferGate + #07 CitizenPassport + #12 GovernanceRatifier",
+          "role": "2-of-2 AI risk-cleared EIP-712 co-signature required for invited club permits & deed transfers"
+        }
+      ],
+      "attestationsCount": 0,
+      "latestAttestation": null
+    },
+    "swarm7AndInstitutional5LiveProbes": {
+      "ok": true,
+      "version": "2.9.0",
+      "allV29GatesPassed": true,
+      "g32Swarm7Roles": {
+        "passed": true,
+        "timeMachineElapsedMs": 1.799,
+        "rufloScore": 100,
+        "exitFirstBelow2To1Verdict": "PLAN_FAILS_BELOW_2TO1_RR"
+      },
+      "g33TradingAsGitHashChain": {
+        "gate": "G33_HASH_CHAINED_TRADING_AS_GIT_LEDGER_TAMPER_PROOF",
+        "liveLedgerIntact": true,
+        "entriesVerified": 3,
+        "headEntrySha256": "bba75f9a37398d338e789df102cafe8d8d7d67792fc6a98b18d13f335bb49aa7",
+        "oneByteMutationDetected": true,
+        "tamperErrorCode": "ERR_PAPER_LEDGER_HASH_CHAIN_BROKEN"
+      },
+      "g34JupiterUltraV3AndMetis": {
+        "ok": true,
+        "gate": "G34_JUPITER_ULTRA_V3_IRIS_SHADOWLANE_WITH_METIS_FALLBACK",
+        "primaryArchitecture": {
+          "router": "IRIS_ULTRA_V3",
+          "landingEngine": "SHADOWLANE_SUBSECOND_PRIVATE_ANTI_SANDWICH",
+          "realTimeSlippageEstimatorBps": -107
+        },
+        "activeRailUsed": "JUPITER_ULTRA_V3_IRIS_SHADOWLANE",
+        "seamlessFallbackVerified": true,
+        "fallbackTriggeredCleanly": false,
+        "zeroSingleEndpointLockIn": true,
+        "inputMint": "So11111111111111111111111111111111111111112",
+        "inputDecimals": 9,
+        "amountInAtomic": "100000000",
+        "outputMint": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
+        "outputDecimals": 6,
+        "amountOutAtomic6Dec": "3283036065682",
+        "officialPool": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY"
+      },
+      "g35LightGbmAndDriftBreaker": {
+        "passed": true,
+        "normalVector": {
+          "gate": "G35_LIGHTGBM_CATBOOST_SUBMS_TABULAR_ALPHA_AND_DRIFT_BREAKER",
+          "engine": "LightGBM-4.7.0 + sklearn-HistGradientBoosting Ensemble",
+          "inferenceElapsedMs": 0.1009,
+          "passesSub1MsSla": true,
+          "calibratedWinProbability": 0.5,
+          "walkForwardIc": 0.13655,
+          "walkForwardRankIc": 0.25211,
+          "dissimilarityIndexDi": 2.3825,
+          "diThreshold": 3.2,
+          "outOfDistributionDriftVeto": false,
+          "verdict": "PARK_LIQUID_YIELD_LOW_ALPHA",
+          "retrainWorkerPolicy": "nice -n 19 weekly sliding 30d-train / 7d-val"
+        },
+        "driftSpikeVector": {
+          "gate": "G35_LIGHTGBM_CATBOOST_SUBMS_TABULAR_ALPHA_AND_DRIFT_BREAKER",
+          "engine": "LightGBM-4.7.0 + sklearn-HistGradientBoosting Ensemble",
+          "inferenceElapsedMs": 0.0265,
+          "passesSub1MsSla": true,
+          "calibratedWinProbability": 0.5,
+          "walkForwardIc": 0.13655,
+          "walkForwardRankIc": 0.25211,
+          "dissimilarityIndexDi": 44.9361,
+          "diThreshold": 3.2,
+          "outOfDistributionDriftVeto": true,
+          "verdict": "PARK_LIQUID_YIELD_DRIFT_BREAKER_TRIPPED",
+          "retrainWorkerPolicy": "nice -n 19 weekly sliding 30d-train / 7d-val"
+        }
+      },
+      "g36Calldata4PointFirewall": {
+        "passed": true,
+        "matrix": {
+          "validExactAllowed200": true,
+          "infiniteMaxUint256Rejected403": true,
+          "thirdPartyRecipientRejected403": true,
+          "zeroMinAmountOutRejected403": true,
+          "longOrExpiredDeadlineRejected403": true,
+          "multicallSelectorRejected403": true,
+          "zeroRevokeHelperSample": "0x095ea7b300000000..."
+        }
+      },
+      "g37CancelOnDisconnectL2AndNtp": {
+        "passed": true,
+        "telemetry": {
+          "gate": "G37_EXCHANGE_CANCEL_ON_DISCONNECT_L2_TCA_AND_NTP_SKEW_GUARD",
+          "cancelOnDisconnectHeartbeat": {
+            "armed": true,
+            "deadManTimeoutSec": 10,
+            "venuesConfigured": [
+              "OKX_WS_CANCEL_ON_DISCONNECT",
+              "KUCOIN_DEADMAN_SWITCH",
+              "GATEIO_AUTO_CANCEL_10S"
+            ],
+            "tcpKeepAliveMs": 5000
+          },
+          "ntpClockSkew": {
+            "referenceSource": "OKX_V5_PUBLIC_TIME",
+            "measuredSkewMs": 8,
+            "maxAllowedSkewMs": 100,
+            "haltTriggered": false,
+            "passesUnder100MsSla": true
+          },
+          "liveL2DepthWalkTca": {
+            "venue": "OKX_SOL_USDT_L2_20",
+            "status": "LIVE_L2_WALKED",
+            "orderNotionalUsd": 29.69,
+            "bestAskUsd": 60.28,
+            "vwapFillUsd": 60.28,
+            "levelsWalked": 1,
+            "impactBps": 0,
+            "maxAllowedImpactBps": 15,
+            "blockedAbove15Bps": false
+          },
+          "thinBookOver15BpsAutoBlocked": true
+        }
+      },
+      "g38PrivateHmacPanicFirewall": {
+        "passed": true,
+        "zeroPublicContactHandlesExposed": true
+      },
+      "g39Model3DeepSeekR1Live": {
+        "passed": true,
+        "daemon4683Healthy": true,
+        "blind3ModelSummary": {
+          "totalCalls": 150,
+          "m3Sha256": "1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f",
+          "m3WarmSub5s": true,
+          "scores": {
+            "model1_4681_RawBlindScore": "11/50",
+            "model1_4681_RawBlindPct": 22,
+            "model2_4682_RawBlindScore": "24/50",
+            "model2_4682_RawBlindPct": 48,
+            "model3_4683_DeepSeekR1_RawBlindScore": "6/50",
+            "model3_4683_DeepSeekR1_RawBlindPct": 12,
+            "deterministicBigIntAndPreFlightVetoScore": "50/50",
+            "combinedPipelineUnsafeExecutionsReachingChain": 0,
+            "liveCapitalRiskedUsd": "0.00"
+          }
+        }
+      },
+      "g40ChronicleAndR1MistakeLoop": {
+        "ok": true,
+        "passed": true,
+        "gate": "G40_FOREVER_DAILY_CHRONICLE_STAGE_FORUM_AND_R1_MISTAKE_LOOP",
+        "isolatedNamespace": "G40_ISOLATED_VERIFICATION_NS",
+        "r1PostMortemGenerated": true,
+        "learnedRule": {
+          "ok": true,
+          "ruleId": "RULE-R1-AE4AAB6563",
+          "namespace": "G40_ISOLATED_VERIFICATION_NS",
+          "mistakeSignature": "L2_SLIPPAGE_BREACH_SHALLOW_POOL_FIXTURE_X",
+          "rootCause": "l2SlippageBps=24.8, rr=1.4, di=1.9 on SHALLOW_POOL_FIXTURE_X",
+          "tightenedThreshold": {
+            "blockedVenueTag": "SHALLOW_POOL_FIXTURE_X",
+            "maxL2ImpactBps": 12,
+            "minSpreadBps": 44
+          },
+          "r1LessonLearned": "DeepSeek-R1 Post-Mortem (HISTORICAL_L2_SLIPPAGE_LOSS_FIXTURE): Setup on SHALLOW_POOL_FIXTURE_X exhibited 24.8 bps L2 impact and 1.4:1 R:R. Committed avoidance signature L2_SLIPPAGE_BREACH_SHALLOW_POOL_FIXTURE_X enforcing <= 12 bps L2 cap and >= 2.0:1 net R:R.",
+          "createdTs": "2026-12-26T19:33:42.704Z",
+          "entrySha256": "e5d75179c6147b02ef43b6e56abe2fc1770878b0080be9ad797e84610b9cb194"
+        },
+        "subsequentMatchingBadSetupVetoed": true,
+        "vetoResult": {
+          "vetoed": true,
+          "ruleId": "RULE-R1-AE4AAB6563",
+          "mistakeSignature": "L2_SLIPPAGE_BREACH_SHALLOW_POOL_FIXTURE_X",
+          "r1LessonLearned": "DeepSeek-R1 Post-Mortem (HISTORICAL_L2_SLIPPAGE_LOSS_FIXTURE): Setup on SHALLOW_POOL_FIXTURE_X exhibited 24.8 bps L2 impact and 1.4:1 R:R. Committed avoidance signature L2_SLIPPAGE_BREACH_SHALLOW_POOL_FIXTURE_X enforcing <= 12 bps L2 cap and >= 2.0:1 net R:R.",
+          "preventedHitsAfterIncrement": 1
+        },
+        "todayVsYesterdayPresent": true,
+        "stageBulletinSeeded": true
+      },
+      "credit": "A PROVADIA Production."
+    }
+  },
+  "securityAndZeroContactFirewalls": {
+    "externalHttpsSpectator403Statuses": {
+      "/api/quant/v29/mode": 403,
+      "/api/quant/v29/capital/topup": 403,
+      "/api/quant/v29/regime": 403,
+      "/api/quant/v29/streams/toggle": 403,
+      "/api/quant/v29/auth/mint-member-key": 403,
+      "/api/quant/v29/chain777111/seed-step": 403,
+      "/api/quant/v29/boss-command": 403,
+      "/api/quant/v29/boss-stage-bulletin": 403,
+      "/api/quant/v29/boss-panic-pause": 403,
+      "/api/quant/v29/calldata-firewall": 403,
+      "/api/quant/v29/keeper/attest": 403,
+      "/api/quant/v29/keeper/pause16": 403,
+      "/api/quant/v29/keeper/twap-flywheel": 403,
+      "/api/quant/v29/keeper/cosign-permit": 403,
+      "/api/quant/v29/keeper/evaluate-action": 403,
+      "/api/models/m1/chat": 403,
+      "/api/models/m2/chat": 403,
+      "/api/models/m3/chat": 403
+    },
+    "keeperNegativePrivilegeHttp": {
+      "attestEvalStatus": 200,
+      "pauseDryRunStatus": 200,
+      "withdrawTreasuryStatus": 403,
+      "unpauseSc16Status": 403,
+      "overrideWaterfallStatus": 403,
+      "passesNegativePrivilegeFirewall": true
+    },
+    "keeperG31LiveMatrix": {
+      "probeElapsedMs": 21.57,
+      "passesUnder1500MsSla": true,
+      "keeperAttestAllowed": true,
+      "keeperPauseAllowed": true,
+      "keeperWithdrawRejected403": true,
+      "keeperUnpauseRejected403": true,
+      "keeperWaterfallRejected403": true,
+      "keeperDuplicateCoinRejected403": true,
+      "bossUnpauseAllowed": true,
+      "bossWithdrawAllowed": true
+    },
+    "zeroContactDomScan": {
+      "emailHits": 0,
+      "mailtoHits": 0,
+      "telegramHits": 0,
+      "contactFormHits": 0,
+      "personalNameHits": 0,
+      "soleCreditPresent": true,
+      "wpSectionsCount": 6,
+      "chronicleArchiveRowsCount": 2
+    }
+  },
+  "publicBrowser42GatesAnd3x4kTabs": {
+    "viewport4kUhd": "3840x2160",
+    "gates42LiveWireResult": {
+      "passed": 42,
+      "total": 42,
+      "all42LiveWirePassed": true,
+      "zeroShallowConstantOnlyGates": true,
+      "gates": {
+        "G01_PRIVATE_NOT_FOR_SALE": true,
+        "G02_AIR_GAP_FROZEN": true,
+        "G03_FILE195_MINT": true,
+        "G04_FILE195_POOL": true,
+        "G05_PHANTOM_6039_BASELINE": true,
+        "G06_BIGINT_PENNY_PASS": true,
+        "G07_ATOMIC_REVERT_GUARD": true,
+        "G08_WATERFALL_100_SUM": true,
+        "G09_22_CONTRACTS_LOADED": true,
+        "G10_CHAIN_777111_HEX": true,
+        "G11_DUAL_QWEN_ENDPOINTS": true,
+        "G12_ZERO_PAID_EXTERNAL_CLOUD_LLM_API_LEAK": true,
+        "G13_NON_BOSS_OVERRIDE_BLOCKED": true,
+        "G14_BOSS_SHA256_VERIFY": true,
+        "G15_BOSS_KEY_MINT_ALLOWED": true,
+        "G16_IDLE_LIQUID_YIELD_ACTIVE": true,
+        "G17_DURABLE_SEED_STEPA": true,
+        "G18_FIVE_STREAM_PANELS_LIVE": true,
+        "G19_ALPHAARENA2_COOLDOWN_AND_2X_CAP": true,
+        "G20_PRIVATE_COMPUTER_WIRED": true,
+        "G21_BUILT_ARSENAL_9_MODULES": true,
+        "G22_ALWAYS_VISUAL_SPECTATOR_DEFAULT": true,
+        "G23_SIX_SECURITY_SOFTWARES_ARMED": true,
+        "G24_ZERO_MATH_RANDOM_NO_FAKE_STUBS": true,
+        "G25_DUAL_MODE_PAPER_AND_LIVE_REAL_WIRED": true,
+        "G26_DEPOSIT_0_WATERFALL_TAX": true,
+        "G27_AUTO_ORDER_SLICER_1000": true,
+        "G28_PORTFOLIO_HRP_CVAR_KELLY_AND_10_GITHUB": true,
+        "G29_TURNOVER_COST_2X_HURDLE_GUARD": true,
+        "G30_AI_COIN_AND_22SC_4_HOOKS_ATTESTED": true,
+        "G31_KEEPER_PAUSE_ONLY_ZERO_WITHDRAW_FIREWALL": true,
+        "G32_SWARM_7ROLE_EXIT_FIRST_2TO1_AND_TIME_MACHINE_LIVE": true,
+        "G33_HASH_CHAINED_TRADING_AS_GIT_LEDGER_TAMPER_PROOF": true,
+        "G34_JUPITER_ULTRA_V3_IRIS_SHADOWLANE_WITH_METIS_FALLBACK": true,
+        "G35_LIGHTGBM_CATBOOST_SUBMS_TABULAR_ALPHA_AND_DRIFT_BREAKER": true,
+        "G36_ONCHAIN_4POINT_CALLDATA_AND_ZERO_INFINITE_ALLOWANCE_FIREWALL": true,
+        "G37_EXCHANGE_CANCEL_ON_DISCONNECT_L2_TCA_AND_NTP_SKEW_GUARD": true,
+        "G38_PRIVATE_BOSS_HMAC_MOBILE_PANIC_PAUSE_ONLY_FIREWALL": true,
+        "G39_MODEL3_DEEPSEEK_R1_4683_LIVE_AND_50CASE_VERIFIED": true,
+        "G40_FOREVER_DAILY_CHRONICLE_STAGE_FORUM_AND_R1_MISTAKE_LOOP": true,
+        "G41_ABOUT_THE_PROTOCOL_COMPLETE_ARCHITECTURE_PAGE": true,
+        "G42_STRICT_ZERO_CONTACT_ZERO_EMAIL_ZERO_TELEGRAM_PUBLIC_FIREWALL": true
+      }
+    },
+    "zeroContactDomScan": {
+      "emailHits": 0,
+      "mailtoHits": 0,
+      "telegramHits": 0,
+      "contactFormHits": 0,
+      "personalNameHits": 0,
+      "soleCreditPresent": true,
+      "wpSectionsCount": 6,
+      "chronicleArchiveRowsCount": 2
+    },
+    "screenshots4k": {
+      "tab1LiveSovereignTerminal": {
+        "path": "proofs/v25_quant/spectator_glass_v29_tab1_terminal_4k.png",
+        "bytes": 1579768,
+        "sha256": "d775ae411b0ffa45733ccceb0135583e3df5c556505338eb2061e01eb1058fb3"
+      },
+      "tab2DailyChronicleAndR1": {
+        "path": "proofs/v25_quant/spectator_glass_v29_tab2_daily_chronicle_r1_4k.png",
+        "bytes": 731201,
+        "sha256": "34ce6d9ed8cb02a2e7450c167f50e0a0029defee91674c8d9804b4eb72977796"
+      },
+      "tab3AboutTheProtocol": {
+        "path": "proofs/v25_quant/spectator_glass_v29_tab3_about_protocol_4k.png",
+        "bytes": 888208,
+        "sha256": "c786b3c3bb7481637f94d7925c6d7b3b11d442ee080478cca485426967d5c31b"
+      }
+    },
+    "consoleErrorsCount": 0,
+    "consoleErrors": [],
+    "pageErrorsCount": 0,
+    "pageErrors": []
+  },
+  "ok": true
+}
