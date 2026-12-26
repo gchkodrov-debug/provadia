@@ -1085,6 +1085,9 @@ export function createGoogleWorkspaceAndMacroBridge({
     };
   }
 
+  // Warm SQLite FTS5 & SW-143 HDC page cache once on boot so cold post-restart probes stay <0.5 ms
+  queryThreeModelReadOnlyMirror({ promptText: 'SOL FOMC' });
+
   return {
     mirrorDb,
     setMeta,
