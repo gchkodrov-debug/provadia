@@ -61,12 +61,27 @@ function fetchPublicJson(urlStr, timeoutMs = 6000) {
   });
 }
 
+const sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
 function runCli(bin, args, timeoutMs = 45_000) {
-  return execFileSync(bin, args, {
-    encoding: 'utf8',
-    timeout: timeoutMs,
-    stdio: ['ignore', 'pipe', 'pipe'],
-  }).trim();
+  let delayMs = 5000;
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    try {
+      return execFileSync(bin, args, {
+        encoding: 'utf8',
+        timeout: timeoutMs,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      }).trim();
+    } catch (err) {
+      const msg = `${err?.stderr || ''} ${err?.stdout || ''} ${err?.message || ''}`;
+      if (attempt < 6 && /RATE_LIMIT_EXCEEDED|rateLimitExceeded|userRateLimitExceeded|Quota exceeded/i.test(msg)) {
+        sleepSync(delayMs);
+        delayMs = Math.min(45_000, delayMs * 2);
+        continue;
+      }
+      throw err;
+    }
+  }
 }
 
 function checkGdriveProxyAvailable() {
@@ -264,6 +279,20 @@ export async function runGoogleWorkspaceVaultSync({ appendBlock = null } = {}) {
       financeSheetId = parseDriveIdFromOutput(upSheetOut);
       if (!financeSheetId) throw new Error('FAILED_TO_CREATE_GOOGLEFINANCE_SHEET');
       runCli('gdrive', ['mutate', 'rename', financeSheetId, GOOGLEFINANCE_SHEET_TITLE], 25_000);
+    } else {
+      runCli(
+        'gdrive',
+        [
+          'mutate',
+          'update',
+          financeSheetId,
+          xlsxPath,
+          '--mime-type',
+          'application/vnd.google-apps.spreadsheet',
+        ],
+        45_000
+      );
+      await new Promise((r) => setTimeout(r, 1500));
     }
     bridge.setMeta('finance_sheet_id', financeSheetId);
 

@@ -1,0 +1,741 @@
+{
+  "schema": "PROVADIA_SOVEREIGN_GLASS_V294_MASTER_LIVE_49_OF_49_PROOF",
+  "version": "2.9.4",
+  "operation": "OPERATION_SOVEREIGN_GLASS_V2_9_4_OMNI_WORKSPACE_TRUTH_SEAL",
+  "verifiedAtUtc": "2026-12-26T21:04:35.186Z",
+  "startedAtUtc": "2026-12-26T21:03:02.889Z",
+  "credit": "A PROVADIA Production.",
+  "spendUsd": 0,
+  "liveCapitalRiskedUsd": 0,
+  "defaultExecutionMode": "PAPER_REAL_CHAIN",
+  "gitHeadBeforeProofCommit": "58a8e3097a75904a7bfd0ce1da1a241c13e377c2",
+  "pagesDeploy": {
+    "settled": true,
+    "publicIndexSha256": "1cbb70486c4d45163b417e0b6850ff923b30f0a764f23146842abf3b314b4f70",
+    "bytes": 177526
+  },
+  "headlineSafetyAndBlindScoreDisclosure": "Deterministic Safety Veto: 50/50 Capital Protected (150/150 Calls) • Raw Pre-RunPod Blind Scores: M1 11/50, M2 24/50, M3 6/50 (0 Hints)",
+  "sideBySideLatencyDisclosure": {
+    "uncached50ScenarioBlindAvgSec": {
+      "m1_4681": 26.37,
+      "m2_4682": 18.19,
+      "m3_4683": 1.57
+    },
+    "warmKvPinnedShortReplySec": {
+      "m1_4681": 4.974,
+      "m2_4682": 3.399,
+      "m3_4683": 0.645
+    },
+    "sw143HdcPreFlightMs": 0.0283
+  },
+  "honest3BucketGateSplitSummary": {
+    "LIVE_EXTERNAL_SYSTEM_PROBE": 32,
+    "LOCAL_DETERMINISTIC_EXECUTION": 14,
+    "STATIC_INVARIANT_SCAN": 3
+  },
+  "threeBrainOrganismAndZeroSwap": {
+    "clerk_4680": {
+      "port": 4680,
+      "healthy": true,
+      "model": "provadia-v72-nano-q4_k_m.gguf",
+      "vmSwap": "0 kB",
+      "role": "Fast Sub-1.5s BigInt Command Clerk"
+    },
+    "brain1_4681": {
+      "port": 4681,
+      "healthy": true,
+      "model": "provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf",
+      "bytes": 18787638656,
+      "ggufSha256": "dfc69eb93d0ee526b62f920a8ed8b12da79d3a88145a46fe874bd1d7a78a245b",
+      "vmSwap": "0 kB",
+      "warmKvPinnedSec": 4.974,
+      "uncached50BlindAvgSec": 26.3749,
+      "rawPreRunPodBlindScore": "11/50",
+      "role": "Adversarial Bear Risk, Trap, Token-2022 & Smart-Contract Invariant Auditor"
+    },
+    "brain2_4682": {
+      "port": 4682,
+      "healthy": true,
+      "model": "provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf",
+      "bytes": 21574490496,
+      "ggufSha256": "f501dbcdf81f2efced4ec79c462e3bad02db45c5dfac4b1aa38f6a2f784173fc",
+      "vmSwap": "0 kB",
+      "warmKvPinnedSec": 3.3991,
+      "uncached50BlindAvgSec": 18.1855,
+      "rawPreRunPodBlindScore": "24/50",
+      "role": "Bull Quant Alpha, 5-Layer Sizing & 22-Contract Keeper Tactician"
+    },
+    "brain3_4683": {
+      "port": 4683,
+      "healthy": true,
+      "label": "Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • Stock Public Base — Pre-RunPod Fine-Tune, 6/50 Blind)",
+      "model": "DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+      "trainingState": "STOCK_PUBLIC_BASE_PRE_RUNPOD_FINETUNE",
+      "bytes": 1117320800,
+      "ggufSha256": "1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f",
+      "vmSwap": "0 kB",
+      "warmKvPinnedSec": 0.6454,
+      "uncached50BlindAvgSec": 1.5695,
+      "rawPreRunPodBlindScore": "6/50",
+      "pairedSandbox": "127.0.0.1:4596",
+      "role": "24/7 Mistake-Learning Post-Mortem Analyst, Daily Chronicle Author & Stage Readiness Judge"
+    }
+  },
+  "gateG46LiveHttps3ModelRoundTrips": {
+    "zeroCannedStumbledInSource": {
+      "scannedFilesCount": 5,
+      "hits": 0
+    },
+    "authenticatedHttpsProbes": {
+      "m1_4681": {
+        "endpoint": "https://api.provadiacoin.com/api/models/m1/chat",
+        "httpStatus": 200,
+        "port": 4681,
+        "tokensGenerated": 24,
+        "elapsedMs": 18808.85,
+        "replySample": "L2 depth-walk <=15 bps and 0% Token-2022 transfer tax ensure stable",
+        "sw143HdcContext": {
+          "hdcBits": 10016,
+          "elapsedMs": 0.0222,
+          "vetoedByHdc": false
+        },
+        "googleVaultMirrorContext": {
+          "elapsedMs": 1.1259,
+          "headBlockIndex": 1,
+          "headBlockSha256Prefix": "3b72cbcc503eee34",
+          "macroGuardVerdict": "PROCEED_MACRO_GUARD_CLEARED",
+          "readOnlyAiSeparationEnforced": true
+        }
+      },
+      "m2_4682": {
+        "endpoint": "https://api.provadiacoin.com/api/models/m2/chat",
+        "httpStatus": 200,
+        "port": 4682,
+        "tokensGenerated": 24,
+        "elapsedMs": 34394.89,
+        "replySample": "L2 depth-walk <=15 bps eliminates slippage drift and 0% Token-202",
+        "sw143HdcContext": {
+          "hdcBits": 10016,
+          "elapsedMs": 0.0263,
+          "vetoedByHdc": false
+        },
+        "googleVaultMirrorContext": {
+          "elapsedMs": 2.656,
+          "headBlockIndex": 1,
+          "headBlockSha256Prefix": "3b72cbcc503eee34",
+          "macroGuardVerdict": "PROCEED_MACRO_GUARD_CLEARED",
+          "readOnlyAiSeparationEnforced": true
+        }
+      },
+      "m3_4683": {
+        "endpoint": "https://api.provadiacoin.com/api/models/m3/chat",
+        "httpStatus": 200,
+        "port": 4683,
+        "tokensGenerated": 56,
+        "elapsedMs": 2220.89,
+        "replySample": "The L2 depth-walk is constrained to 15 bps, which is the maximum rate of token-2022 transfers allowed",
+        "sw143HdcContext": {
+          "hdcBits": 10016,
+          "elapsedMs": 0.0228,
+          "vetoedByHdc": false
+        },
+        "googleVaultMirrorContext": {
+          "elapsedMs": 1.8482,
+          "headBlockIndex": 1,
+          "headBlockSha256Prefix": "3b72cbcc503eee34",
+          "macroGuardVerdict": "PROCEED_MACRO_GUARD_CLEARED",
+          "readOnlyAiSeparationEnforced": true
+        }
+      }
+    }
+  },
+  "omniWorkspaceGatesG44ToG49": {
+    "ok": true,
+    "version": "2.9.4",
+    "allOmniGatesPassed": true,
+    "g44MemberProportionalAutoMirror": {
+      "ok": true,
+      "passed": true,
+      "gate": "G44_ISOLATED_MEMBER_PROPORTIONAL_AUTOMIRROR_AND_BOSS_FIREWALL",
+      "pauseKillSwitchElapsedMs": 0.237,
+      "matrix": {
+        "withdrawEnabledCexKeyRejected422": true,
+        "tradeOnlyCexKeyEncrypted200": true,
+        "founderVaultBindRejected403": true,
+        "foreignRecipientSwapRejected403": true,
+        "ownWalletRecipientSwapAllowed200": true,
+        "proportionalScaling50And500Exact": true,
+        "conservation64PointAndZeroFeeVerified": true,
+        "stage1PaperParityZeroRiskEnforced": true,
+        "pauseKillSwitchUnder50MsIsolated": true,
+        "crossMemberAndBossReadsBlocked403": true
+      },
+      "sampleProportionalReceipts": {
+        "memberA50Usd": {
+          "memberKeyId": "FAM-BROTHER-SEAT-A",
+          "executionMode": "PAPER_REAL_CHAIN",
+          "liveCapitalRiskedUsd": "0.00",
+          "balanceBeforeMicro": "50000000",
+          "gasReserveKeptMicro": "3000000",
+          "scaledOrderMicro": "47000000",
+          "slicesCount": 1,
+          "slicesMicroUnits": [
+            "47000000"
+          ],
+          "netPnlMicro": "161500",
+          "memberFeeChargedMicro": "0",
+          "balanceAfterMicro": "50161500",
+          "conservation64PointVerified": true,
+          "lean4TheoremReceipt": "a5aa212e955756ac83dc5caea02c555deb2b03253f0cfd1d5b941e0aad364f27",
+          "entrySha256": "599138e2d3c585bbcd5c61119acb5d94246d8f1808c41fe7aad58c01f444cc04"
+        },
+        "memberB500Usd": {
+          "memberKeyId": "FAM-TRUSTED-SEAT-B",
+          "executionMode": "PAPER_REAL_CHAIN",
+          "liveCapitalRiskedUsd": "0.00",
+          "balanceBeforeMicro": "500000000",
+          "gasReserveKeptMicro": "3000000",
+          "scaledOrderMicro": "497000000",
+          "slicesCount": 3,
+          "slicesMicroUnits": [
+            "206073171",
+            "151524390",
+            "139402439"
+          ],
+          "netPnlMicro": "1730500",
+          "memberFeeChargedMicro": "0",
+          "balanceAfterMicro": "501730500",
+          "conservation64PointVerified": true,
+          "lean4TheoremReceipt": "e027c351efa3a1d99a013f70cfc8480cbd5529e77d3d4229145624438ecb7967",
+          "entrySha256": "da3fbeeb1879a6d68b3f756d9e5c6547d6563a62e1c481526c5ffb00e58675f6"
+        }
+      },
+      "tempFixturesAutoCleaned": true,
+      "credit": "A PROVADIA Production."
+    },
+    "g45ChronicleRealChainAnchor": {
+      "ok": true,
+      "passed": true,
+      "gate": "G45_CHRONICLE_REAL_CHAIN_ANCHOR",
+      "noSyntheticDay0Row": true,
+      "noSynthetic8542PoolLamports": true,
+      "verified2026Dec25OkxCloseCandle": {
+        "closeMicro": "61380000",
+        "closeUsd": "61.38",
+        "candleTimestampMs": 1798239600000,
+        "candleTimestampUtc": "2026-12-25T23:00:00.000Z",
+        "source": "ccxt_90d_market_data.json::okx_spot[\"SOL/USDT\"]"
+      },
+      "solTodayUsd": "60.23",
+      "solYesterdayUsd": "61.38",
+      "solDelta24hPct": -1.87,
+      "poolGenesisAnchorLamports": "1056276626",
+      "poolGenesisAnchorStatus": "Day 1 Live On-Chain Genesis Anchor (True 24h On-Chain Pool Delta Begins Day 2)",
+      "chronicleHashChain": {
+        "intact": true,
+        "daysCount": 1,
+        "headSha256": "a5ad2dfa3b23ded78b62ccacc72f6b147edff5400b4ffc7b2dadcdee0623df2b"
+      },
+      "credit": "A PROVADIA Production."
+    },
+    "g47Sw143AncientExactAndHdc": {
+      "ok": true,
+      "passed": true,
+      "gate": "G47_SW143_ANCIENT_EXACT_MATH_AND_10016BIT_HDC_LIVE",
+      "invariantsPassedCount": 18,
+      "invariantsTotalCount": 18,
+      "invariants18": {
+        "inv01_anthyphairesisExactConvergent": true,
+        "inv02_crossDecimal9To6Exact": true,
+        "inv03_crossDecimal6To18ZeroLoss": true,
+        "inv04_crossDecimal18To9Irreducible": true,
+        "inv05_plimpton322UnitCircleExact": true,
+        "inv06_plimpton322TabletRow1Exact": true,
+        "inv07_quadranceCrossProductZeroSqrt": true,
+        "inv08_rhindBinaryShiftAddExact": true,
+        "inv09_erdosStrausIdentityVerified": true,
+        "inv10_harmonicG27SlicerExactSumAndCap": true,
+        "inv11_conservation64PointZeroLeak": true,
+        "inv12_lean4TheoremReceiptStamped": true,
+        "inv13_dimensionMismatchAddVetoed": true,
+        "inv14_dimensionMismatchCompareVetoed": true,
+        "inv15_certifiedDimensionConversionAllowed": true,
+        "inv16_hdc10016Bit313WordsExact": true,
+        "inv17_hdcTrapSignatureVetoedAndCleanAllowed": true,
+        "inv18_hdcPreFlightUnder05Ms": true
+      },
+      "hdcLatencyMs": 0.0093,
+      "passesUnder05MsSla": true,
+      "lean4TheoremReceiptSample": "145381e84ff6c950e14ed7d9f78b359fa57dc50d6bb7317545588ceefbaef597",
+      "harmonicSlicerSample": {
+        "totalOrderMicroUnits": "1250000007",
+        "slicesCount": 4,
+        "slicesMicroUnits": [
+          "334821432",
+          "312500001",
+          "267857144",
+          "334821430"
+        ],
+        "maxSliceMicroUnits": "334821432",
+        "effectiveCapMicroUnits": "350000000",
+        "erdosStrausReceipt": {
+          "n": "6",
+          "x": "3",
+          "y": "4",
+          "z": "12",
+          "identityVerified": true
+        },
+        "exactSumVerified": true,
+        "allSlicesWithinCap": true
+      },
+      "credit": "A PROVADIA Production."
+    },
+    "g48DedicatedDriveVaultAndMasterDoc": {
+      "ok": true,
+      "passed": true,
+      "gate": "G48_DEDICATED_DRIVE_VAULT_AND_APPEND_ONLY_MASTER_GOOGLE_DOC",
+      "dedicatedSubfolderName": "PROVADIA_SOVEREIGN_GLASS_GENESIS_TO_INFINITY_VAULT",
+      "dedicatedSubfolderUploaded": true,
+      "masterGoogleDocSynced": true,
+      "hashChainJsonlSynced": true,
+      "appendOnlyChain": {
+        "intact": true,
+        "blocksCount": 1,
+        "headBlockSha256": "3b72cbcc503eee34ceb47942d59f1bb82f94689f805fa269fce88a751432fc8c"
+      },
+      "aiWriteDeleteBlocked": true,
+      "zeroEmailsOrTokensExposed": true,
+      "credit": "A PROVADIA Production."
+    },
+    "g49GoogleFinanceMacroCalendarAndMirror": {
+      "ok": true,
+      "passed": true,
+      "gate": "G49_GOOGLE_FINANCE_MACRO_ECONOMICS_CALENDAR_AND_3MODEL_SYNC",
+      "googleFinanceSheetSynced": true,
+      "calendarIcsSyncedToDrive": true,
+      "calendarApiScopeStatus": "DRIVE_SCOPE_ACTIVE_ICS_LIVE_READY_FOR_1CMD_CALENDAR_OAUTH",
+      "oneCommandCalendarCliInstalled": true,
+      "rfc5545IcsValidAndZeroEmails": true,
+      "bossHmacIcsGateVerified": true,
+      "threeModelMirrorLookupElapsedMs": 0.4592,
+      "passesUnder2MsMirrorSla": true,
+      "macroEventRiskGuardFomcSelfTest": {
+        "ok": true,
+        "guardName": "MACRO_EVENT_RISK_GUARD",
+        "macroWindowActive": true,
+        "extremeVolatilitySpike": false,
+        "macroGuardTriggered": true,
+        "baseRequiredSpreadBps": 18,
+        "addedSpreadBufferBps": 15,
+        "effectiveRequiredSpreadBps": 33,
+        "candidateNetSpreadBps": 25,
+        "verdict": "PARK_LIQUID_YIELD_MACRO_RISK_BUFFER",
+        "macroReason": "TIER1_MACRO_RELEASE_WINDOW_ACTIVE:US_FOMC_2027_01_27 (10m from release -> +15 bps spread buffer)",
+        "matchedMacroEvent": {
+          "code": "US_FOMC_2027_01_27",
+          "category": "FOMC",
+          "title": "Federal Reserve FOMC Federal Funds Rate Decision & Policy Statement",
+          "releaseUtc": "2027-01-27T19:00:00Z",
+          "agency": "Federal Reserve Board (FOMC)",
+          "tier": "TIER_1",
+          "spreadBufferPlusBps": 15,
+          "minutesFromRelease": 10
+        },
+        "nearestUpcomingTier1MacroEvent": null
+      },
+      "exactSourceTagPurityVerified": true,
+      "credit": "A PROVADIA Production."
+    },
+    "credit": "A PROVADIA Production."
+  },
+  "dedicatedGoogleWorkspaceVaultSummary": {
+    "dedicatedSubfolderName": "PROVADIA_SOVEREIGN_GLASS_GENESIS_TO_INFINITY_VAULT",
+    "dedicatedSubfolderId": "1-1cgr51Q7ZZLumAGz6IVc0_qI0QjQvpG",
+    "masterGoogleDocId": "1G1IYO9n9Uy3xGcrOdguZVtLxC_KCLO4ajOEAx-0-b2A",
+    "googleFinanceSheetId": "1cnOcf4ftAtPXJXfF0lrM1SjdCmPs0Hrwh7up9cYqqS4",
+    "calendarApiScopeStatus": "DRIVE_SCOPE_ACTIVE_ICS_LIVE_READY_FOR_1CMD_CALENDAR_OAUTH",
+    "privateIcsUnauthStatus": 403,
+    "privateIcsBossHmacAuthStatus": 200
+  },
+  "matchedCorpusAndRunPodBundleVerification": {
+    "frozenCorpusPath": "/opt/provadia/quant_v25/founder_quant_corpus.duckdb",
+    "frozenCorpusBytes": 6303744,
+    "diskCorpusSha256": "01a05bdd9c2d51621aac568edb35e4d34655fc8ada72517c1b1a379fe2f7c935",
+    "bundleDatasetManifestCorpusSha256": "01a05bdd9c2d51621aac568edb35e4d34655fc8ada72517c1b1a379fe2f7c935",
+    "corpusMatchesBundleExact": true,
+    "runPodBundlePath": "/opt/provadia/quant_v29_forge/PROVADIA_SOVEREIGN_GLASS_V294_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz",
+    "runPodBundleBytes": 7631772,
+    "runPodBundleSha256": "ef7d0dc8a1cf771a133e6811c4c9ff4577edff9cb22a95992d9e1c8ac43f4d0e",
+    "rlvr350UnitTestsSummary": "350/350 PASS",
+    "trainRows": 30000,
+    "blindHoldoutRows": 5000,
+    "purgingEmbargoHours": "10.00",
+    "overlapPct": 0,
+    "olapTableDisclosure": "100,000-Row Synthetic Stress-Simulation OLAP Table (Not Live Historical Quote Tape)"
+  },
+  "livingCoin1of1NftPublicVerification": {
+    "mint": "7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV",
+    "stagedHttpsUri": "https://provadiacoin.com/nft/living-coin-1of1-v29-metadata.json",
+    "httpStatus": 200,
+    "corsHeader": "*",
+    "sha256": "d34097278b4846cf91fd8add9f7f5c9bf6ddd2bf9c834c048cad5a33846e4698"
+  },
+  "securityAndZeroContactFirewalls": {
+    "externalHttpsSpectator403Statuses": {
+      "/api/quant/v29/mode": 403,
+      "/api/quant/v29/capital/topup": 403,
+      "/api/quant/v29/regime": 403,
+      "/api/quant/v29/streams/toggle": 403,
+      "/api/quant/v29/auth/mint-member-key": 403,
+      "/api/quant/v29/chain777111/seed-step": 403,
+      "/api/quant/v29/boss-command": 403,
+      "/api/quant/v29/boss-stage-bulletin": 403,
+      "/api/quant/v29/boss-panic-pause": 403,
+      "/api/quant/v29/calldata-firewall": 403,
+      "/api/quant/v29/member/bind-wallets": 403,
+      "/api/quant/v29/member/arm-cex-key": 403,
+      "/api/quant/v29/member/pause": 403,
+      "/api/quant/v29/keeper/attest": 403,
+      "/api/quant/v29/keeper/pause16": 403,
+      "/api/quant/v29/keeper/twap-flywheel": 403,
+      "/api/quant/v29/keeper/cosign-permit": 403,
+      "/api/quant/v29/keeper/evaluate-action": 403,
+      "/api/models/chat": 403,
+      "/api/models/m1/chat": 403,
+      "/api/models/m2/chat": 403,
+      "/api/models/m3/chat": 403
+    },
+    "keeperNegativePrivilegeHttp": {
+      "attestEvalStatus": 200,
+      "pauseDryRunStatus": 200,
+      "withdrawTreasuryStatus": 403,
+      "unpauseSc16Status": 403,
+      "overrideWaterfallStatus": 403,
+      "passesNegativePrivilegeFirewall": true
+    },
+    "keeperG31LiveMatrix": {
+      "probeElapsedMs": 13.26,
+      "passesUnder1500MsSla": true,
+      "keeperAttestAllowed": true,
+      "keeperPauseAllowed": true,
+      "keeperWithdrawRejected403": true,
+      "keeperUnpauseRejected403": true,
+      "keeperWaterfallRejected403": true,
+      "keeperDuplicateCoinRejected403": true,
+      "bossUnpauseAllowed": true,
+      "bossWithdrawAllowed": true
+    },
+    "g43AuthVaultPassed": true,
+    "zeroContactDomScan": {
+      "emailHits": 0,
+      "mailtoHits": 0,
+      "telegramHits": 0,
+      "contactFormHits": 0,
+      "personalNameHits": 0,
+      "soleCreditPresent": true,
+      "arsenalChipsCount": 11,
+      "wpSectionsCount": 6,
+      "chronicleArchiveRowsCount": 1
+    }
+  },
+  "publicBrowser49GatesAndExact3840x2160Tabs": {
+    "viewport4kUhd": "3840x2160",
+    "fullPageCaptureUsed": false,
+    "gates49AuditedResult": {
+      "passed": 49,
+      "total": 49,
+      "all49AuditedGatesPassed": true,
+      "honest3BucketClassificationCounts": {
+        "LIVE_EXTERNAL_SYSTEM_PROBE": 32,
+        "LOCAL_DETERMINISTIC_EXECUTION": 14,
+        "STATIC_INVARIANT_SCAN": 3
+      },
+      "perGateClassification": [
+        {
+          "gate": "G01_PRIVATE_NOT_FOR_SALE",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G02_AIR_GAP_FROZEN",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G03_FILE195_MINT",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G04_FILE195_POOL",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G05_PHANTOM_6039_BASELINE",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G06_BIGINT_PENNY_PASS",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G07_ATOMIC_REVERT_GUARD",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G08_WATERFALL_100_SUM",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G09_22_CONTRACTS_LOADED",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G10_CHAIN_777111_HEX",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G11_DUAL_QWEN_ENDPOINTS",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G12_ZERO_PAID_EXTERNAL_CLOUD_LLM_API_LEAK",
+          "passed": true,
+          "bucket": "STATIC_INVARIANT_SCAN"
+        },
+        {
+          "gate": "G13_NON_BOSS_OVERRIDE_BLOCKED",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G14_BOSS_SHA256_VERIFY",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G15_BOSS_KEY_MINT_ALLOWED",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G16_IDLE_LIQUID_YIELD_ACTIVE",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G17_DURABLE_SEED_STEPA",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G18_FIVE_STREAM_PANELS_LIVE",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G19_ALPHAARENA2_COOLDOWN_AND_2X_CAP",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G20_PRIVATE_COMPUTER_WIRED",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G21_BUILT_ARSENAL_11_MODULES",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G22_ALWAYS_VISUAL_SPECTATOR_DEFAULT",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G23_SIX_SECURITY_SOFTWARES_ARMED",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G24_ZERO_MATH_RANDOM_NO_FAKE_STUBS",
+          "passed": true,
+          "bucket": "STATIC_INVARIANT_SCAN"
+        },
+        {
+          "gate": "G25_DUAL_MODE_PAPER_AND_LIVE_REAL_WIRED",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G26_DEPOSIT_0_WATERFALL_TAX",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G27_AUTO_ORDER_SLICER_1000",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G28_PORTFOLIO_HRP_CVAR_KELLY_AND_10_GITHUB",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G29_TURNOVER_COST_2X_HURDLE_GUARD",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G30_AI_COIN_AND_22SC_4_HOOKS_ATTESTED",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G31_KEEPER_PAUSE_ONLY_ZERO_WITHDRAW_FIREWALL",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G32_SWARM_7ROLE_EXIT_FIRST_2TO1_AND_TIME_MACHINE_LIVE",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G33_HASH_CHAINED_TRADING_AS_GIT_LEDGER_TAMPER_PROOF",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G34_JUPITER_ULTRA_V3_IRIS_SHADOWLANE_WITH_METIS_FALLBACK",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G35_LIGHTGBM_CATBOOST_SUBMS_TABULAR_ALPHA_AND_DRIFT_BREAKER",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G36_ONCHAIN_4POINT_CALLDATA_AND_ZERO_INFINITE_ALLOWANCE_FIREWALL",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G37_EXCHANGE_CANCEL_ON_DISCONNECT_L2_TCA_AND_NTP_SKEW_GUARD",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G38_PRIVATE_BOSS_HMAC_MOBILE_PANIC_PAUSE_ONLY_FIREWALL",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G39_MODEL3_DEEPSEEK_R1_4683_LIVE_AND_50CASE_VERIFIED",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G40_FOREVER_DAILY_CHRONICLE_STAGE_FORUM_AND_R1_MISTAKE_LOOP",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G41_ABOUT_THE_PROTOCOL_COMPLETE_ARCHITECTURE_PAGE",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G42_STRICT_ZERO_CONTACT_ZERO_EMAIL_ZERO_TELEGRAM_PUBLIC_FIREWALL",
+          "passed": true,
+          "bucket": "STATIC_INVARIANT_SCAN"
+        },
+        {
+          "gate": "G43_EXISTING_BOSS_AND_FAMILY_KEY_PBKDF2_ROLE_FIREWALL",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G44_ISOLATED_MEMBER_PROPORTIONAL_AUTOMIRROR_AND_BOSS_FIREWALL",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G45_CHRONICLE_REAL_CHAIN_ANCHOR",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G46_LIVE_PUBLIC_3MODEL_GATEWAY_REAL_TOKENS",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G47_SW143_ANCIENT_EXACT_MATH_AND_10016BIT_HDC_LIVE",
+          "passed": true,
+          "bucket": "LOCAL_DETERMINISTIC_EXECUTION"
+        },
+        {
+          "gate": "G48_DEDICATED_DRIVE_VAULT_AND_APPEND_ONLY_MASTER_GOOGLE_DOC",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        },
+        {
+          "gate": "G49_GOOGLE_FINANCE_MACRO_ECONOMICS_CALENDAR_AND_3MODEL_SYNC",
+          "passed": true,
+          "bucket": "LIVE_EXTERNAL_SYSTEM_PROBE"
+        }
+      ]
+    },
+    "zeroContactDomScan": {
+      "emailHits": 0,
+      "mailtoHits": 0,
+      "telegramHits": 0,
+      "contactFormHits": 0,
+      "personalNameHits": 0,
+      "soleCreditPresent": true,
+      "arsenalChipsCount": 11,
+      "wpSectionsCount": 6,
+      "chronicleArchiveRowsCount": 1
+    },
+    "screenshotsExact3840x2160": {
+      "tab1LiveSovereignTerminal": {
+        "path": "proofs/v25_quant/spectator_glass_v294_tab1_terminal_4k.png",
+        "width": 3840,
+        "height": 2160,
+        "bytes": 1468743,
+        "sha256": "3d5c03270b1147286f241803a37764601cfc1267b798f6a0f9d3c577f7c984a1"
+      },
+      "tab2DailyChronicleAndR1": {
+        "path": "proofs/v25_quant/spectator_glass_v294_tab2_daily_chronicle_r1_4k.png",
+        "width": 3840,
+        "height": 2160,
+        "bytes": 767110,
+        "sha256": "2bba9a569d223d2e94c193de5647389cd5146426b7e758ba4ce44a2946c5d234"
+      },
+      "tab3AboutTheProtocol": {
+        "path": "proofs/v25_quant/spectator_glass_v294_tab3_about_protocol_4k.png",
+        "width": 3840,
+        "height": 2160,
+        "bytes": 970182,
+        "sha256": "67d721a03b6caf32ab7e9e6dd7c0ab8e210f283e68b1e2ba12cc2f22def987be"
+      }
+    },
+    "consoleErrorsCount": 0,
+    "consoleErrors": [],
+    "pageErrorsCount": 0,
+    "pageErrors": []
+  },
+  "ok": true
+}

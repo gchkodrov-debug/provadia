@@ -134,9 +134,13 @@ async function main() {
   const pagesDeploy = await waitForGitHubPagesDeploy();
 
   // 1. Live External Public HTTPS & RPC Verification
+  // Probe /status and /api/models/status first while :4680-:4683 are idle (zero overlap with G40 :4683 CPU inference)
+  const [teleRes, modelsStatusRes] = await Promise.all([
+    fetch(`${PUBLIC_API}/api/quant/v29/status?refresh=1`, { signal: AbortSignal.timeout(20000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
+    fetch(`${PUBLIC_API}/api/models/status`, { signal: AbortSignal.timeout(15000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
+  ]);
+
   const [
-    teleRes,
-    modelsStatusRes,
     quoteRes,
     fwProbeRes,
     g31ProbeRes,
@@ -149,13 +153,11 @@ async function main() {
     blockHex,
     codes22,
   ] = await Promise.all([
-    fetch(`${PUBLIC_API}/api/quant/v29/status?refresh=1`, { signal: AbortSignal.timeout(20000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
-    fetch(`${PUBLIC_API}/api/models/status`, { signal: AbortSignal.timeout(15000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
     fetch(`${PUBLIC_API}/api/coin/solana/quote`, { signal: AbortSignal.timeout(15000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
     fetch(`${PUBLIC_API}/api/quant/v29/live-firewall-self-probe`, { signal: AbortSignal.timeout(20000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
     fetch(`${PUBLIC_API}/api/quant/v29/keeper/g31-live-probe`, { signal: AbortSignal.timeout(15000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
-    fetch(`${PUBLIC_API}/api/quant/v29/v29-gates-live-probe`, { signal: AbortSignal.timeout(25000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
-    fetch(`${PUBLIC_API}/api/quant/v29/v294-omni-gates-live-probe`, { signal: AbortSignal.timeout(20000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
+    fetch(`${PUBLIC_API}/api/quant/v29/v29-gates-live-probe`, { signal: AbortSignal.timeout(40000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
+    fetch(`${PUBLIC_API}/api/quant/v29/v294-omni-gates-live-probe`, { signal: AbortSignal.timeout(25000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
     fetch(`${PUBLIC_API}/api/quant/v29/chronicle`, { signal: AbortSignal.timeout(15000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
     fetch(`${PUBLIC_API}/api/quant/v29/auth/g43-live-probe`, { signal: AbortSignal.timeout(15000) }).then(async (r) => ({ status: r.status, body: await r.json() })),
     fetch(`${PUBLIC_API}/api/quant/v29/private-audit-calendar.ics`, { signal: AbortSignal.timeout(15000) }),
@@ -198,10 +200,10 @@ async function main() {
 
   assert.equal(String(chainIdHex).toLowerCase(), '0xbdb97');
   assert.equal(codes22.filter((c) => typeof c === 'string' && c !== '0x' && c.length > 10).length, 22);
-  assert.equal(v29ProbeRes.body.allV29GatesPassed, true);
-  assert.equal(omniV294Res.body.allOmniGatesPassed, true);
-  assert.equal(chronRes.body.syntheticDay0Purged, true);
-  assert.equal(g43LiveRes.body.passed, true);
+  assert.equal(v29ProbeRes.body.allV29GatesPassed, true, `v29-gates-live-probe failed: ${JSON.stringify(v29ProbeRes.body)}`);
+  assert.equal(omniV294Res.body.allOmniGatesPassed, true, `v294-omni-gates-live-probe failed: ${JSON.stringify(omniV294Res.body)}`);
+  assert.equal(chronRes.body.syntheticDay0Purged, true, `chronicle syntheticDay0Purged failed: ${JSON.stringify(chronRes.body)}`);
+  assert.equal(g43LiveRes.body.passed, true, `g43-live-probe failed: ${JSON.stringify(g43LiveRes.body)}`);
 
   // 2. External Public HTTPS Spectator HTTP 403 across all mutation & chat endpoints
   const mutationPaths = [

@@ -3216,12 +3216,14 @@ export function createSovereignQuantV25Service(options = {}) {
         // G33: Hash-Chained "Trading as Git" Ledger 1-Byte Tamper Detection
         const g33Tamper = gitTradeLedgerV29.runOneByteTamperSelfTest();
 
-        // G34, G37, G39, G40 parallel/live network probes
-        const [g34Route, g37Market, m3HealthRes, g40ChronicleLoop] = await Promise.all([
+        // G39 health check FIRST while :4683 is idle (obeys AGENTS.md §8: never probe /health under <5s timeout concurrently with CPU inference)
+        const m3HealthRes = await requestJsonUrl('http://127.0.0.1:4683/health', { timeoutMs: 8000 }).catch(() => ({ status: 'down' }));
+
+        // G34, G37, G40 live network & serialized :4683 post-mortem probes
+        const [g34Route, g37Market, g40ChronicleLoop] = await Promise.all([
           routeJupiterUltraV3WithMetisFallback(),
           probeGateG37CancelOnDisconnectL2AndNtp(29.69),
-          requestJsonUrl('http://127.0.0.1:4683/health', { timeoutMs: 2500 }).catch(() => ({ status: 'down' })),
-          chronicleEngineV29.runGateG40LiveMistakeLoopVerification(),
+          withSequentialLlmLock(() => chronicleEngineV29.runGateG40LiveMistakeLoopVerification()),
         ]);
 
         // G35: <1ms LightGBM Tabular Alpha + Out-of-Distribution Feature-Drift Breaker

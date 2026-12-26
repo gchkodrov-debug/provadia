@@ -1,0 +1,209 @@
+{
+  "schema": "PROVADIA_V294_DAILY_CHRONICLE_DAY1_GENESIS_ANCHOR_AND_ISOLATED_R1_PROOF",
+  "version": "2.9.4",
+  "verifiedAtUtc": "2026-12-26T21:04:35.174Z",
+  "credit": "A PROVADIA Production.",
+  "gateG40IsolatedTempDbVerification": {
+    "ok": true,
+    "passed": true,
+    "gate": "G40_FOREVER_DAILY_CHRONICLE_STAGE_FORUM_AND_R1_MISTAKE_LOOP",
+    "ranInIsolatedAutoDeletedTempSqliteDb": true,
+    "productionMistakeMemoryUncontaminated": true,
+    "seededBootGuardRuleOriginTagged": true,
+    "seededBootGuardRulesCount": 1,
+    "organicLiveMistakeLessonsCapturedCount": 0,
+    "r1PostMortemGenerated": true,
+    "learnedRule": {
+      "ok": true,
+      "ruleId": "RULE-R1-B3FB95D42C",
+      "namespace": "G40_TEMP_DB_VERIFICATION",
+      "origin": "EPHEMERAL_G40_SELF_TEST",
+      "mistakeSignature": "L2_SLIPPAGE_BREACH_SHALLOW_POOL_FIXTURE_X",
+      "rootCause": "l2SlippageBps=24.8, rr=1.4, di=1.9 on SHALLOW_POOL_FIXTURE_X",
+      "tightenedThreshold": {
+        "blockedVenueTag": "SHALLOW_POOL_FIXTURE_X",
+        "maxL2ImpactBps": 12,
+        "minSpreadBps": 44
+      },
+      "r1LessonLearned": "DeepSeek-R1 Post-Mortem (HISTORICAL_L2_SLIPPAGE_LOSS_FIXTURE): Setup on SHALLOW_POOL_FIXTURE_X exhibited 24.8 bps L2 impact and 1.4:1 R:R. Committed avoidance signature L2_SLIPPAGE_BREACH_SHALLOW_POOL_FIXTURE_X enforcing <= 12 bps L2 cap and >= 2.0:1 net R:R.",
+      "r1TokensGenerated": 0,
+      "createdTs": "2026-12-26T21:03:03.870Z",
+      "entrySha256": "bbc100bd55724796ab97487892bc17bb9c5098d6aad99e76f85476c61253baf2"
+    },
+    "subsequentMatchingBadSetupVetoed": true,
+    "vetoResult": {
+      "vetoed": true,
+      "ruleId": "RULE-R1-B3FB95D42C",
+      "origin": "EPHEMERAL_G40_SELF_TEST",
+      "mistakeSignature": "L2_SLIPPAGE_BREACH_SHALLOW_POOL_FIXTURE_X",
+      "r1LessonLearned": "DeepSeek-R1 Post-Mortem (HISTORICAL_L2_SLIPPAGE_LOSS_FIXTURE): Setup on SHALLOW_POOL_FIXTURE_X exhibited 24.8 bps L2 impact and 1.4:1 R:R. Committed avoidance signature L2_SLIPPAGE_BREACH_SHALLOW_POOL_FIXTURE_X enforcing <= 12 bps L2 cap and >= 2.0:1 net R:R.",
+      "preventedHitsAfterIncrement": 1
+    },
+    "todayVsYesterdayPresent": true,
+    "stageBulletinSeeded": true
+  },
+  "gateG45RealChainChronicleAnchor": {
+    "ok": true,
+    "passed": true,
+    "gate": "G45_CHRONICLE_REAL_CHAIN_ANCHOR",
+    "noSyntheticDay0Row": true,
+    "noSynthetic8542PoolLamports": true,
+    "verified2026Dec25OkxCloseCandle": {
+      "closeMicro": "61380000",
+      "closeUsd": "61.38",
+      "candleTimestampMs": 1798239600000,
+      "candleTimestampUtc": "2026-12-25T23:00:00.000Z",
+      "source": "ccxt_90d_market_data.json::okx_spot[\"SOL/USDT\"]"
+    },
+    "solTodayUsd": "60.23",
+    "solYesterdayUsd": "61.38",
+    "solDelta24hPct": -1.87,
+    "poolGenesisAnchorLamports": "1056276626",
+    "poolGenesisAnchorStatus": "Day 1 Live On-Chain Genesis Anchor (True 24h On-Chain Pool Delta Begins Day 2)",
+    "chronicleHashChain": {
+      "intact": true,
+      "daysCount": 1,
+      "headSha256": "a5ad2dfa3b23ded78b62ccacc72f6b147edff5400b4ffc7b2dadcdee0623df2b"
+    },
+    "credit": "A PROVADIA Production."
+  },
+  "livePublicChronicleSnapshot": {
+    "ok": true,
+    "version": "2.9.4",
+    "credit": "A PROVADIA Production.",
+    "retentionPolicy": "FOREVER_APPEND_ONLY_HASH_CHAINED",
+    "syntheticDay0Purged": true,
+    "chronicleHashChain": {
+      "intact": true,
+      "daysCount": 1,
+      "headSha256": "a5ad2dfa3b23ded78b62ccacc72f6b147edff5400b4ffc7b2dadcdee0623df2b"
+    },
+    "brain3ModelLabel": "Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • Stock Public Base — Pre-RunPod Fine-Tune, 6/50 Blind)",
+    "stageLifecycle": {
+      "activeStageBanner": "ACTIVE STAGE: STAGE 1 — GENESIS_ANCHOR (DAY 1 OF 14 REAL-CHAIN PAPER TESTING MODE)",
+      "stageNumber": 1,
+      "startedAtUtc": "2026-12-26T00:00:00Z",
+      "dayElapsed": 1,
+      "totalStageDays": 14,
+      "executionMode": "PAPER_REAL_CHAIN",
+      "liveCapitalRiskedUsd": "0.00",
+      "stage1GraduationReadinessPct": 7,
+      "roadmapStages": [
+        {
+          "stage": 1,
+          "name": "14-Day Real-Chain Paper Testing Mode",
+          "status": "ACTIVE",
+          "capitalRiskedUsd": "0.00"
+        },
+        {
+          "stage": 2,
+          "name": "Micro-Live $60.39 Canary ($29.69 SOL Leg + $3.00 Gas Cushion)",
+          "status": "LOCKED_AWAITING_14D_GRADUATION"
+        },
+        {
+          "stage": 3,
+          "name": "Dynamic Top-Up Scale ($100 -> $25,000, <=$350 SW-143 Harmonic Slices)",
+          "status": "LOCKED_AWAITING_STAGE_2_AUDIT"
+        }
+      ]
+    },
+    "todayVsYesterdayComparison": {
+      "todayDateUtc": "2026-12-26",
+      "yesterdayDateUtc": "2026-12-25",
+      "yesterdaySolReferenceSource": "ccxt_90d_market_data.json::okx_spot[\"SOL/USDT\"]",
+      "provadiaFile195Pool": {
+        "poolAddress": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
+        "genesisAnchorStatus": "Day 1 Live On-Chain Genesis Anchor (True 24h On-Chain Pool Delta Begins Day 2)",
+        "todayPoolLamports": "1056276626",
+        "priorDayPoolLamports": null,
+        "delta24hPct": null,
+        "todaySolanaSlot": 486339852
+      },
+      "solUsdReference": {
+        "todayUsd": "60.23",
+        "yesterdayUsd": "61.38",
+        "yesterdayCandleTimestampUtc": "2026-12-25T23:00:00.000Z",
+        "delta24hPct": -1.87
+      },
+      "chain777111SovereignEvm": {
+        "todayBlockHeight": 51,
+        "genesisDay1AnchorBlock": 51,
+        "verifiedContractsRatio": "22/22",
+        "oracle18FeedCount": 3,
+        "reserve22ProofCount": 2
+      }
+    },
+    "honestScoreboard": {
+      "totalDecisionsEvaluated": 64,
+      "recordedWins": 18,
+      "recordedLosses": 0,
+      "preFlightTrapAndSlippageAbortsSaved": 46,
+      "mistakesPreventedCount": 1,
+      "seededBootGuardRulesCount": 1,
+      "organicLiveMistakeLessonsCapturedCount": 0,
+      "mistakeMemoryCountersLabel": "Seeded Boot Guard Rules: 1 | Organic Live-Mistake Lessons Captured: 0",
+      "netRealizedPnlMicroUsd": "0",
+      "maxDrawdownBps": 0,
+      "l2TcaAvgSlippageBps": 1.6
+    },
+    "r1DailySynthesis": "GENESIS_ANCHOR (Day 1 of 14 Stage 1 Paper Trial, 2026-12-26): Live OKX SOL/USDT $60.23 (vs verified 2026-12-25 OKX closing candle $61.38), File 195 Solana Pool Genesis Anchor 1056276626 lamports, 22/22 Chain 777111 smart contracts verified at block #51. 46 sub-hurdle ticks parked into liquid yield ($0.00 risked).",
+    "daysArchive": [
+      {
+        "day_index": 1,
+        "calendar_date_utc": "2026-12-26",
+        "active_stage": "GENESIS_ANCHOR (DAY 1) — STAGE 1 REAL-CHAIN PAPER TRIAL",
+        "execution_mode": "PAPER_REAL_CHAIN",
+        "provadia_pool_price_micro_sol": "12",
+        "provadia_pool_lamports": "1056276626",
+        "solana_slot": 486339852,
+        "sol_usd_micro": "60235000",
+        "chain777111_block": 51,
+        "chain777111_verified_contracts": 22,
+        "oracle18_feed_count": 3,
+        "reserve22_proof_count": 2,
+        "decisions_evaluated": 64,
+        "recorded_wins": 18,
+        "recorded_losses": 0,
+        "aborts_saved": 46,
+        "mistakes_prevented": 1,
+        "net_realized_pnl_micro": "0",
+        "max_drawdown_bps": 0,
+        "l2_tca_avg_slippage_bps": 1.6,
+        "r1_daily_synthesis": "GENESIS_ANCHOR (Day 1 of 14 Stage 1 Paper Trial, 2026-12-26): Live OKX SOL/USDT $60.23 (vs verified 2026-12-25 OKX closing candle $61.38), File 195 Solana Pool Genesis Anchor 1056276626 lamports, 22/22 Chain 777111 smart contracts verified at block #51. 46 sub-hurdle ticks parked into liquid yield ($0.00 risked).",
+        "stage1_readiness_pct": 7,
+        "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_sha256": "a5ad2dfa3b23ded78b62ccacc72f6b147edff5400b4ffc7b2dadcdee0623df2b",
+        "updated_at_utc": "2026-12-26T21:03:04.446Z"
+      }
+    ],
+    "r1MistakeMemoryFeed": [
+      {
+        "rule_id": "RULE-R1-0001",
+        "namespace": "PRODUCTION",
+        "calendar_date_utc": "2026-12-26",
+        "event_kind": "SEEDED_BOOT_FIXTURE_L2_GUARD",
+        "mistake_signature": "L2_DEPTH_SLIPPAGE_OVER_15BPS_OR_THIN_POOL",
+        "root_cause": "Seeded constitutional boot threshold: visual mid-price spread vs multi-level L2 orderbook depth walk > 15 bps.",
+        "tightened_threshold_json": "{\"maxL2ImpactBps\":15,\"minDepthUsd\":2000,\"maxToken2022TaxBps\":0}",
+        "r1_lesson_learned": "[SEEDED_BOOT_FIXTURE] Baseline Constitutional Guardrail #001: Enforce multi-level L2 depth-walk <= 15 bps, minimum $2,000 book depth, and 0% Token-2022 transfer tax before entry.",
+        "prevented_hits": 1,
+        "created_ts": "2026-12-26T08:00:00Z",
+        "entry_sha256": "8f7408535d36e408428ccfcb90551b12a727f74c9a26cc14e035690e0fd90fd7",
+        "origin": "SEEDED_BOOT_FIXTURE"
+      }
+    ],
+    "stageMilestoneBulletins": [
+      {
+        "bulletin_id": 1,
+        "stage_label": "STAGE 1 — DAY 1 OF 14",
+        "title": "2026-12-26 — Stage 1 Real-Chain Paper Testing Mode Activated: 3-Brain Local AI Organism + File 195 PROVADIA Coin + 22 Chain 777111 Smart Contracts Connected",
+        "body_text": "Stage 1 (14-Day Real-Chain Paper Testing Mode, $0.00 live capital risked) is active. Brain #1 (:4681 Bear Risk Auditor), Brain #2 (:4682 Bull Quant & 22-Contract Keeper Tactician), and Brain #3 (:4683 DeepSeek-R1 Mistake-Learning Chronicler) operate 100% locally under the Two-Realm Constitutional Air-Gap (customBridgeFrozen: true) with 0% AI treasury withdrawal authority.",
+        "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_sha256": "b08a2ed84141978b4ae0402dcb17b58766978e99f09fec36421050939d8538b2",
+        "published_at_utc": "2026-12-26T00:00:00Z"
+      }
+    ]
+  },
+  "spectatorPostStageBulletinHttpStatus": 403,
+  "ok": true
+}
