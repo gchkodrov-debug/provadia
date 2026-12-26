@@ -1,0 +1,184 @@
+#!/usr/bin/env node
+// PROVADIA Sovereign Glass v2.6.1 — Mandatory Google Drive Sync + Read-Back SHA-256 Verifier (Step 5)
+// File: /root/provadia-forge/scripts/sync_v261_drive_and_verify_sha256.mjs
+// Uploads all required v2.6.0 / v2.6.1 deliverables + server-only corpus/cache artifacts to
+// PROVADIA Shared Engineering Sync Desk (1kDCVhI1_Ar4Lxsk0IHLHlxKHVtGigKua) and verifies
+// byte-exact download read-back SHA-256 (readbackSha256 === localSha256) on every file.
+// Zero secrets printed or uploaded. A PROVADIA Production.
+
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const SYNC_DESK_FOLDER_ID = '1kDCVhI1_Ar4Lxsk0IHLHlxKHVtGigKua';
+const ROOT = '/root/provadia-forge';
+const MANIFEST_OUT = path.join(ROOT, 'proofs/v25_quant/DRIVE_UPLOAD_AND_SHA256_MANIFEST_V261.json');
+
+const ARTIFACTS_TO_SYNC = [
+  {
+    filename: 'SOVEREIGN_GLASS_V261_MASTER_LIVE_31_OF_31_PROOF.json',
+    localPath: path.join(ROOT, 'proofs/v25_quant/SOVEREIGN_GLASS_V261_MASTER_LIVE_31_OF_31_PROOF.json'),
+  },
+  {
+    filename: 'spectator_glass_v261_live_4k.png',
+    localPath: path.join(ROOT, 'proofs/v25_quant/spectator_glass_v261_live_4k.png'),
+  },
+  {
+    filename: 'GATE_0C_V261_BLIND_50_SCENARIO_AND_SUB5S_LATENCY_PROOF.json',
+    localPath: path.join(ROOT, 'proofs/v25_quant/GATE_0C_V261_BLIND_50_SCENARIO_AND_SUB5S_LATENCY_PROOF.json'),
+  },
+  {
+    filename: 'founder_quant_corpus.duckdb',
+    localPath: '/opt/provadia/quant_v25/founder_quant_corpus.duckdb',
+  },
+  {
+    filename: 'ccxt_90d_market_data.json',
+    localPath: '/opt/provadia/quant_v25/sandbox_quarantine/ccxt_90d_market_data.json',
+  },
+  {
+    filename: 'olap_100k_summary.parquet',
+    localPath: '/opt/provadia/quant_v25/olap_100k_summary.parquet',
+  },
+  {
+    filename: 'AUTONOMOUS_PORTFOLIO_ARCHITECTURE_v2.6.md',
+    localPath: path.join(ROOT, 'AUTONOMOUS_PORTFOLIO_ARCHITECTURE_v2.6.md'),
+  },
+  {
+    filename: 'SKILL_AI_SC_22CONTRACT_KEEPER.md',
+    localPath: path.join(ROOT, 'docs/quant_v25/skills/SKILL_AI_SC_22CONTRACT_KEEPER.md'),
+  },
+];
+
+const sha256File = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+
+function gdriveExec(args) {
+  return execFileSync('gdrive', args, {
+    cwd: ROOT,
+    encoding: 'utf8',
+    maxBuffer: 32 * 1024 * 1024,
+  }).trim();
+}
+
+function findExistingFileIdInFolder(filename) {
+  const out = gdriveExec([
+    'readonly',
+    'search',
+    '--parent-id',
+    SYNC_DESK_FOLDER_ID,
+    '--name-exact',
+    filename,
+    '--json',
+  ]);
+  if (!out) return null;
+  const parsed = JSON.parse(out);
+  const list = Array.isArray(parsed) ? parsed : (parsed.files || parsed.items || []);
+  if (list.length > 0 && list[0].id) return String(list[0].id);
+  return null;
+}
+
+function uploadOrUpdateAndVerifyReadback(localPath, filename, tmpDir) {
+  if (!fs.existsSync(localPath)) {
+    throw new Error(`Missing local artifact required for Drive sync: ${localPath}`);
+  }
+  const localBytes = fs.statSync(localPath).size;
+  const localSha256 = sha256File(localPath);
+
+  let fileId = findExistingFileIdInFolder(filename);
+  let action = 'UPLOADED_NEW';
+  if (fileId) {
+    gdriveExec(['mutate', 'update', fileId, localPath]);
+    action = 'UPDATED_IN_PLACE';
+  } else {
+    gdriveExec(['mutate', 'upload', localPath, '--parent', SYNC_DESK_FOLDER_ID]);
+    fileId = findExistingFileIdInFolder(filename);
+  }
+  if (!fileId) {
+    throw new Error(`Failed to resolve uploaded Google Drive File ID for ${filename}`);
+  }
+
+  const readbackPath = path.join(tmpDir, `${filename}.readback`);
+  if (fs.existsSync(readbackPath)) fs.unlinkSync(readbackPath);
+  gdriveExec(['readonly', 'download', fileId, '--out', readbackPath]);
+
+  const readbackBytes = fs.statSync(readbackPath).size;
+  const readbackSha256 = sha256File(readbackPath);
+  fs.unlinkSync(readbackPath);
+
+  assert.equal(
+    readbackBytes,
+    localBytes,
+    `Drive read-back byte mismatch for ${filename}: ${readbackBytes} !== ${localBytes}`
+  );
+  assert.equal(
+    readbackSha256,
+    localSha256,
+    `Drive read-back SHA-256 mismatch for ${filename}: ${readbackSha256} !== ${localSha256}`
+  );
+
+  return {
+    filename,
+    driveFileId: fileId,
+    driveFolderId: SYNC_DESK_FOLDER_ID,
+    syncAction: action,
+    bytes: localBytes,
+    localSha256,
+    readbackSha256,
+    sha256Match: readbackSha256 === localSha256,
+    verifiedAtUtc: new Date().toISOString(),
+  };
+}
+
+function main() {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'prv_v261_drive_verify_'));
+  try {
+    const records = [];
+    for (const item of ARTIFACTS_TO_SYNC) {
+      console.log(`[Drive Sync] Uploading & read-back verifying ${item.filename}...`);
+      const rec = uploadOrUpdateAndVerifyReadback(item.localPath, item.filename, tmpDir);
+      console.log(`  -> OK id=${rec.driveFileId} bytes=${rec.bytes} sha256=${rec.localSha256.slice(0, 16)}... match=${rec.sha256Match}`);
+      records.push(rec);
+    }
+
+    const manifestPayload = {
+      schema: 'PROVADIA_V261_DRIVE_UPLOAD_AND_SHA256_READBACK_MANIFEST',
+      version: '2.6.1',
+      generatedAtUtc: new Date().toISOString(),
+      credit: 'A PROVADIA Production.',
+      targetFolderName: 'PROVADIA Shared Engineering Sync Desk',
+      targetFolderId: SYNC_DESK_FOLDER_ID,
+      totalFilesVerified: records.length + 1,
+      allReadbackSha256Matched: records.every((r) => r.sha256Match === true),
+      files: records,
+    };
+
+    fs.mkdirSync(path.dirname(MANIFEST_OUT), { recursive: true });
+    fs.writeFileSync(MANIFEST_OUT, JSON.stringify(manifestPayload, null, 2) + '\n');
+
+    console.log('[Drive Sync] Uploading & read-back verifying DRIVE_UPLOAD_AND_SHA256_MANIFEST_V261.json...');
+    const manifestRec = uploadOrUpdateAndVerifyReadback(
+      MANIFEST_OUT,
+      'DRIVE_UPLOAD_AND_SHA256_MANIFEST_V261.json',
+      tmpDir
+    );
+    console.log(
+      JSON.stringify(
+        {
+          ok: true,
+          manifestDriveFileId: manifestRec.driveFileId,
+          manifestSha256: manifestRec.localSha256,
+          manifestReadbackMatch: manifestRec.sha256Match,
+          verifiedFilesCount: records.length + 1,
+        },
+        null,
+        2
+      )
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+main();

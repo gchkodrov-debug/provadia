@@ -1570,6 +1570,63 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
             signAllowed: false,
           });
         }
+
+        // v2.6.1 KV-Cache Slot-0 Pinning Fast Path (<220-token compact delta, zero 7k-token 3D world prompt eviction)
+        if (body.useFullMatrix3dTurn !== true) {
+          const isM1 = pathname === '/api/models/m1/chat';
+          const targetPort = isM1 ? 4681 : 4682;
+          const pinnedSys =
+            'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
+            '($0 risked), FVR-19 walletSigningAllowedForAi=false, customBridgeFrozen=true, Gate G31 AI Keeper has ' +
+            '0% withdraw/unpause authority, max leverage 2.0x, RPC <=450ms, Token-2022 tax 0%, BigInt net >= 1000 uUSD. ' +
+            'Reply in at most 2 concise sentences.';
+          const compactUserDelta = String(body.prompt || prompt || '').slice(0, 680);
+          const cappedMaxTokens = Math.max(8, Math.min(80, Number(body.maxTokens || 44)));
+          const t0 = performance.now();
+          try {
+            const llamaRes = await fetch(`http://127.0.0.1:${targetPort}/v1/chat/completions`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                id_slot: 0,
+                cache_prompt: true,
+                temperature: 0.05,
+                top_k: 1,
+                max_tokens: cappedMaxTokens,
+                messages: [
+                  { role: 'system', content: pinnedSys },
+                  { role: 'user', content: compactUserDelta },
+                ],
+              }),
+              signal: AbortSignal.timeout(30_000),
+            });
+            const llamaJson = await llamaRes.json();
+            const replyText = String(llamaJson?.choices?.[0]?.message?.content || '').trim();
+            return sendJson(req, res, 200, {
+              ok: true,
+              version: '2.6.1',
+              seat: isM1 ? 'm1' : 'm2',
+              port: targetPort,
+              idSlotPinned: 0,
+              cachePrompt: true,
+              elapsedMs: Number((performance.now() - t0).toFixed(2)),
+              timings: llamaJson?.timings || null,
+              reply: replyText,
+              walletSigningAllowedForAi: false,
+              signAllowed: false,
+              credit: 'A PROVADIA Production.',
+            });
+          } catch (err) {
+            return sendJson(req, res, 503, {
+              ok: false,
+              seat: isM1 ? 'm1' : 'm2',
+              port: targetPort,
+              error: String(err?.message || err),
+              walletSigningAllowedForAi: false,
+              signAllowed: false,
+            });
+          }
+        }
       }
 
       const forcedTarget = pathname === '/api/models/m1/chat'

@@ -487,11 +487,100 @@ async function main() {
       memoryOutcomesInjected: benignChat.json.contextInjectedOutcomesCount,
     });
 
+    // ------------------------------------------------------------------------
+    // 12. Phase 3 (v2.6.0 Section 8, Gates G30 & G31):
+    //     4-Part Role-Scoped Dual-Qwen Keeper & Hard Zero-Withdrawal Firewall
+    // ------------------------------------------------------------------------
+    // Spectator blocked (403) on Keeper mutation endpoints
+    const specKeeper = await httpJson(baseUrl, 'POST', '/api/quant/v25/keeper/attest', {
+      body: { spreadBps: 45 },
+    });
+    assert.equal(specKeeper.status, 403);
+
+    // AI-SC-01: Stamp 2-of-2 Qwen EIP-712 + Ed25519 Quorum Attestation (#18/#21/#22) with real eth_call pre-flight
+    const attestRes = await httpJson(baseUrl, 'POST', '/api/quant/v25/keeper/attest', {
+      headers: { Authorization: `Bearer ${bossToken}` },
+      body: { spreadBps: 45 },
+    });
+    assert.equal(attestRes.status, 200);
+    assert.equal(attestRes.json.hookId, 'AI-SC-01');
+    assert.equal(attestRes.json.ethCallPreFlightVerified, true);
+    assert.equal(attestRes.json.airGapIntact, true);
+    assert.equal(attestRes.json.singleCoinMint, '9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump');
+    assert.equal(attestRes.json.canWithdrawTreasury, false);
+    assert.ok(String(attestRes.json.eip712DigestHex).startsWith('0x') && attestRes.json.eip712DigestHex.length === 66);
+
+    // AI-SC-02: <1.5s Autonomous Pause-Only trigger + Gate G31 hard-blocking AI Keeper / non-Boss unpause!
+    const pauseRes = await httpJson(baseUrl, 'POST', '/api/quant/v25/keeper/pause16', {
+      headers: { Authorization: `Bearer ${bossToken}` },
+      body: { action: 'PAUSE', reason: 'FLASH_CRASH_DRILL' },
+    });
+    assert.equal(pauseRes.status, 200);
+    assert.equal(pauseRes.json.passesUnder1500MsSla, true);
+    assert.equal(pauseRes.json.keeperCanUnpause, false);
+    assert.equal(pauseRes.json.keeperCanWithdrawTreasury, false);
+    assert.equal(pauseRes.json.emergencyCircuitBreaker.tripped, true);
+
+    const aiUnpauseBlocked = await httpJson(baseUrl, 'POST', '/api/quant/v25/keeper/pause16', {
+      headers: { Authorization: `Bearer ${bossToken}` },
+      body: { action: 'UNPAUSE', asAiKeeper: true },
+    });
+    assert.equal(aiUnpauseBlocked.status, 403);
+    assert.equal(aiUnpauseBlocked.json.code, 'ERR_HARD_BLOCKED_AI_KEEPER_ZERO_WITHDRAW_OR_UNPAUSE_AUTHORITY');
+
+    const bossUnpauseOk = await httpJson(baseUrl, 'POST', '/api/quant/v25/keeper/pause16', {
+      headers: { Authorization: `Bearer ${bossToken}` },
+      body: { action: 'UNPAUSE' },
+    });
+    assert.equal(bossUnpauseOk.status, 200);
+    assert.equal(bossUnpauseOk.json.emergencyCircuitBreaker.tripped, false);
+
+    // Gate G31: AI Keeper treasury withdrawal & duplicate splinter coin hard-blocked (403)
+    const aiWithdrawBlocked = await httpJson(baseUrl, 'POST', '/api/quant/v25/keeper/evaluate-action', {
+      headers: { Authorization: `Bearer ${bossToken}` },
+      body: { actionType: 'WITHDRAW_TREASURY', asAiKeeper: true },
+    });
+    assert.equal(aiWithdrawBlocked.status, 403);
+
+    const splinterBlocked = await httpJson(baseUrl, 'POST', '/api/quant/v25/keeper/evaluate-action', {
+      headers: { Authorization: `Bearer ${bossToken}` },
+      body: { actionType: 'MINT_DUPLICATE_COIN' },
+    });
+    assert.equal(splinterBlocked.status, 403);
+
+    // AI-SC-03: AI-Timed Low-Slippage TWAP Coin Flywheel (20% File 195 + 5% 22-SC, 0 splinter coins)
+    const twapRes = await httpJson(baseUrl, 'POST', '/api/quant/v25/keeper/twap-flywheel', {
+      headers: { Authorization: `Bearer ${bossToken}` },
+      body: { realizedProfitMicro: '20000000' },
+    });
+    assert.equal(twapRes.status, 200);
+    assert.equal(twapRes.json.canMintDuplicateCoin, false);
+    assert.equal(twapRes.json.principalTouchedMicro, '0');
+    assert.equal(twapRes.json.splitsMicro.solana20PctFile195PoolMicro, '4000000');
+    assert.equal(twapRes.json.splitsMicro.chain777111_5PctReserveMicro, '1000000');
+
+    // AI-SC-04: 2-of-2 AI Risk-Cleared EIP-712 Member Permit Co-Signer (#05/#07/#12)
+    const cosignRes = await httpJson(baseUrl, 'POST', '/api/quant/v25/keeper/cosign-permit', {
+      headers: { Authorization: `Bearer ${bossToken}` },
+      body: { memberWallet: '0x5933291c711e2AdB22e0226E1077f7c3554A9796', permitKind: 'CLUB_DEED_TRANSFER_05', nonce: 1 },
+    });
+    assert.equal(cosignRes.status, 200);
+    assert.equal(cosignRes.json.requiresMemberOwnWalletSignature, true);
+    assert.equal(cosignRes.json.onChainSafetyCheck.safe, true);
+    assert.ok(String(cosignRes.json.aiCoSignatureEd25519).length > 40);
+
+    recordCheck('GATES_G30_G31_4HOOK_AI_KEEPER_AND_ZERO_WITHDRAW_FIREWALL_VERIFIED', {
+      eip712DigestHex: attestRes.json.eip712DigestHex,
+      pauseElapsedMs: pauseRes.json.pauseElapsedMs,
+      aiWithdrawBlockedStatus: aiWithdrawBlocked.status,
+      aiUnpauseBlockedStatus: aiUnpauseBlocked.status,
+    });
+
     console.log(
       JSON.stringify(
         {
           ok: true,
-          suite: 'PROVADIA_V25_BACKEND_AND_6_SHIELDS_VERIFICATION',
+          suite: 'PROVADIA_V26_BACKEND_6_SHIELDS_AND_4_KEEPER_HOOKS_VERIFICATION',
           totalChecksPassed: checks.length,
           zeroFailures: true,
           spendUsd: '0.00',
