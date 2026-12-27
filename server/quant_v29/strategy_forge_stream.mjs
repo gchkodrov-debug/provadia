@@ -301,7 +301,7 @@ function readDecadeWalkforwardRulebookAndManifest() {
 
   return {
     ok: Boolean(manifest && rulebook),
-    version: '3.4.1',
+    version: '3.5.0',
     isRealizedWalletCash: false,
     badgeLabel: `10-YR 4-STREAM WALK-FORWARD (2016–2026 MODELED): ${oosWins} OOS YRS (${oosPct}) • ${crashesSurv} CRASHES SURVIVED • ${lessonsCnt} R1 LESSONS (${rlvrCnt} RLVR)`,
     provenanceSeparation: manifest?.provenanceSeparation || {
@@ -399,6 +399,31 @@ export function createStrategyForgeWarRoomEngine({
     );
   `);
 
+  const stripCjkFast = (val) =>
+    String(val ?? '')
+      .replace(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+
+  // Sanitize historical War-Room SQLite rows so 0 CJK characters remain in runtime snapshots or SSE payloads
+  try {
+    const cjkRx = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+    const dRows = db.prepare('SELECT id, speaker_label, plain_english_text FROM strategy_forge_dialogue').all();
+    const updD = db.prepare('UPDATE strategy_forge_dialogue SET speaker_label = ?, plain_english_text = ? WHERE id = ?');
+    for (const r of dRows) {
+      if (cjkRx.test(r.speaker_label) || cjkRx.test(r.plain_english_text)) {
+        updD.run(stripCjkFast(r.speaker_label), stripCjkFast(r.plain_english_text), r.id);
+      }
+    }
+    const tRows = db.prepare('SELECT id, line_text FROM strategy_forge_terminal_lines').all();
+    const updT = db.prepare('UPDATE strategy_forge_terminal_lines SET line_text = ? WHERE id = ?');
+    for (const r of tRows) {
+      if (cjkRx.test(r.line_text)) {
+        updT.run(stripCjkFast(r.line_text), r.id);
+      }
+    }
+  } catch {}
+
   const stmtInsertCycle = db.prepare(`
     INSERT INTO strategy_forge_cycles (
       model_version_tag, buy_venue, sell_venue, buy_ask_micro, sell_bid_micro,
@@ -464,7 +489,11 @@ export function createStrategyForgeWarRoomEngine({
   }
 
   function broadcastSse(eventName, dataObj) {
-    const frame = `event: ${eventName}\ndata: ${JSON.stringify(dataObj)}\n\n`;
+    const cleanJson = JSON.stringify(dataObj).replace(
+      /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g,
+      ''
+    );
+    const frame = `event: ${eventName}\ndata: ${cleanJson}\n\n`;
     for (const res of sseClients) {
       try {
         res.write(frame);
@@ -476,8 +505,9 @@ export function createStrategyForgeWarRoomEngine({
 
   function pushTerminalLine(cycleId, tag, lineText, lane = 'LANE_A') {
     const ts = new Date().toISOString();
-    stmtInsertTermLine.run(cycleId, tag, lineText, ts);
-    broadcastSse('code_line', { cycleId, tag, lineText, lane, createdAtUtc: ts });
+    const cleanLine = stripCjkFast(lineText);
+    stmtInsertTermLine.run(cycleId, tag, cleanLine, ts);
+    broadcastSse('code_line', { cycleId, tag, lineText: cleanLine, lane, createdAtUtc: ts });
   }
 
   function pushDialogueTurn({
@@ -493,13 +523,15 @@ export function createStrategyForgeWarRoomEngine({
     lane = 'LANE_A',
   }) {
     const ts = new Date().toISOString();
+    const cleanSpeaker = stripCjkFast(speakerLabel);
+    const cleanText = stripCjkFast(plainEnglishText);
     const info = stmtInsertDialogue.run(
       cycleId,
       speakerId,
-      speakerLabel,
+      cleanSpeaker,
       port,
       modelVersionTag,
-      plainEnglishText,
+      cleanText,
       verdictBadge,
       tokensGenerated,
       latencyMs,
@@ -509,10 +541,10 @@ export function createStrategyForgeWarRoomEngine({
       id: Number(info.lastInsertRowid),
       cycleId,
       speakerId,
-      speakerLabel,
+      speakerLabel: cleanSpeaker,
       port,
       modelVersionTag,
-      plainEnglishText,
+      plainEnglishText: cleanText,
       verdictBadge,
       tokensGenerated,
       latencyMs,
@@ -593,8 +625,8 @@ export function createStrategyForgeWarRoomEngine({
     const foundryStatus = selfCreatingFoundry ? selfCreatingFoundry.getStatus() : null;
     return {
       ok: true,
-      version: '3.4.1',
-      gate: 'G51_G53_G54_G55_G58_G59_G63_G71_G72_WAR_ROOM_4PORT_CONCURRENT_AND_4D_MOTOR',
+      version: '3.5.0',
+      gate: 'G51_G53_G54_G55_G58_G59_G63_G71_G72_WAR_ROOM_4PORT_CONCURRENT_AND_ENGLISH_NEWS_SCORER',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
       zeroFakeLoremIpsum: true,
@@ -1206,7 +1238,11 @@ export function createStrategyForgeWarRoomEngine({
       'X-Accel-Buffering': 'no',
     });
     const snap = getSnapshot();
-    res.write(`event: init_snapshot\ndata: ${JSON.stringify(snap)}\n\n`);
+    const cleanSnapJson = JSON.stringify(snap).replace(
+      /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g,
+      ''
+    );
+    res.write(`event: init_snapshot\ndata: ${cleanSnapJson}\n\n`);
     sseClients.add(res);
 
     const keepAliveTimer = setInterval(() => {

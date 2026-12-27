@@ -217,7 +217,10 @@ export function createOandaCandlestickChartTrader({
           }
 
           const ts = new Date().toISOString();
-          const glyphChar = ideogramInfo?.primaryGlyph?.kanji || (dir === 'BULLISH' ? '呑' : '蝕');
+          const patternBadge =
+            ideogramInfo?.code ||
+            dna.hommaBibleRead?.primaryPatternCode ||
+            (dir === 'BULLISH' ? 'BULL_ENGULF' : 'BEAR_ENGULF');
           const note = `${dna.plainTraderHeadline} | Net R:R after ${quote.spreadPips}p spread = ${netRrAfterSpread}:1 | 3/3 Brains Approved Paper Bracket`;
           const sha = crypto
             .createHash('sha256')
@@ -238,7 +241,7 @@ export function createOandaCandlestickChartTrader({
             dna.ring4TriggerAndRisk.ltfTriggerTimeframe || dna.activeViewTf,
             dir,
             dna.hommaBibleRead.primaryPatternCode,
-            glyphChar,
+            patternBadge,
             dna.ring2Aoi.placement,
             entryWithSpread,
             sl,
@@ -260,7 +263,7 @@ export function createOandaCandlestickChartTrader({
                 ownerModel: ':4682 Qwen3.6-35B Bull Chart Trader',
                 targetKey: 'googleSheets',
                 eventCategory: 'ON_CHART_PAPER_BRACKET_OPENED',
-                plainEnglishSummary: `${glyphChar} Opened ${sym} Paper Bracket (${dir === 'BULLISH' ? 'LONG' : 'SHORT'} @ ${entryWithSpread}, SL ${sl}, TP ${tp}, ${netRrAfterSpread}:1 after spread, $0.00 risked).`,
+                plainEnglishSummary: `[${patternBadge}] Opened ${sym} Paper Bracket (${dir === 'BULLISH' ? 'LONG' : 'SHORT'} @ ${entryWithSpread}, SL ${sl}, TP ${tp}, ${netRrAfterSpread}:1 after spread, $0.00 risked).`,
                 payloadObj: { sym, dir, entryWithSpread, sl, tp, netRrAfterSpread, sha },
               });
             } catch {}
@@ -272,7 +275,7 @@ export function createOandaCandlestickChartTrader({
                 eventType: 'BRACKET_OPENED',
                 symbol: sym,
                 direction: dir,
-                ideogramGlyph: glyphChar,
+                ideogramGlyph: patternBadge,
                 entryPrice: entryWithSpread,
                 stopLossPrice: sl,
                 takeProfitPrice: tp,

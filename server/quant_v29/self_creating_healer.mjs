@@ -79,14 +79,14 @@ export function createSelfCreatingAndSelfFixingFoundry({
   const registryPath = path.join(sandboxDir, 'foundry_registry.json');
   let state = {
     schema: 'PROVADIA_V299_SANDBOXED_SELF_CREATING_AND_SELF_FIXING_FOUNDRY',
-    version: '3.4.1',
+    version: '3.5.0',
     sandboxDir,
     frozenFilesWriteAccess: false,
     signAllowed: false,
     executionMode: 'PAPER_REAL_CHAIN',
     adaptersWatched: {
       GDELT_GEO_WIRE: { status: 'HEALTHY', repairsCount: 0, activeFallback: 'PRIMARY_OR_RSS_FAILOVER' },
-      RADIO_BROWSER_30K: { status: 'HEALTHY', repairsCount: 0, activeFallback: 'DE1_AND_FI1_MIRROR' },
+      REUTERS_CNBC_ENGLISH_WIRE: { status: 'HEALTHY', repairsCount: 0, activeFallback: 'PRIMARY_ENGLISH_RSS' },
       DEFILLAMA_EXPLOIT_WIRE: { status: 'HEALTHY', repairsCount: 0, activeFallback: 'PRIMARY_JSON' },
       FIVE_PLATFORM_SOCIAL_RADAR: { status: 'HEALTHY', repairsCount: 0, activeFallback: 'ZERO_KEY_BING_GNEWS_META' },
       SOLANA_CLMM_QUOTE_BUS: { status: 'HEALTHY', repairsCount: 0, activeFallback: 'JUP_LITE_AND_OKX_KUCOIN' },

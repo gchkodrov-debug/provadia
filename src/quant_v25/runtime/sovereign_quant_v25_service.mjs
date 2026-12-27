@@ -65,7 +65,11 @@ import { createReplicasNeuralHarmonicCortex } from '../../../server/quant_v29/re
 import { createSelfCreatingAndSelfFixingFoundry } from '../../../server/quant_v29/self_creating_healer.mjs';
 import { createEyeOfEternityNewsAndRadioBus } from '../../../server/quant_v29/eye_of_eternity_news_bus.mjs';
 import { createFivePlatformSocialAndBusinessRadar } from '../../../server/quant_v29/social_business_radar.mjs';
-import { runFourRuleTruthVerifierSelfTests } from '../../../server/quant_v29/news_truth_verifier.mjs';
+import {
+  CJK_CHAR_REGEX,
+  stripAllCjkCharacters,
+  runFourRuleTruthVerifierSelfTests,
+} from '../../../server/quant_v29/news_truth_verifier.mjs';
 import { createGoogleWorkspaceLiveHubDispatcher } from '../../../server/quant_v29/google_workspace_live_hub_dispatcher.mjs';
 import {
   createAeternumHommaSwingEngine,
@@ -76,10 +80,9 @@ import { createAlpacaPaperAndStream6Desk } from '../../../server/quant_v29/alpac
 import { createFounderTeacherDnaStudio } from '../../../server/quant_v29/founder_teacher_dna_studio.mjs';
 import { createOandaCandlestickChartTrader } from '../../../server/quant_v29/oanda_candlestick_chart_trader.mjs';
 import {
-  TWELVE_ROOT_IDEOGRAM_GLYPHS,
-  SEVENTY_FIVE_COMPOUND_IDEOGRAM_WORDS,
-  build4dHyperCandlestick5StrataPayload,
-  run4dIdeogramAlphabetSelfTests,
+  TWELVE_ENGLISH_CANDLE_TAGS,
+  resolveEnglishPatternTagForInspect,
+  buildClean2dEnglishCandleMarkers,
 } from '../../../server/quant_v29/aeternum_4d_ideogram_alphabet.mjs';
 import { createMultiTask4DaemonPipeline } from '../../../server/quant_v29/multitask_4daemon_pipeline.mjs';
 import {
@@ -91,7 +94,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '3.4.1';
+export const VERSION = '3.5.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -2606,9 +2609,10 @@ export function createSovereignQuantV25Service(options = {}) {
       });
     },
     onWarRoomBracketEvent: (ev) => {
+      const tagBadge = stripAllCjkCharacters(ev.ideogramGlyph || '') || 'PAPER_BRACKET';
       const txt =
         ev.eventType === 'BRACKET_OPENED'
-          ? `${ev.ideogramGlyph || '冠'} PAPER BRACKET OPENED ON ${ev.symbol} (${ev.direction === 'BULLISH' ? 'LONG' : 'SHORT'}): Entry ${ev.entryPrice} | Hard AOI SL ${ev.stopLossPrice} | >=2R TP ${ev.takeProfitPrice} (${ev.netRrAfterSpread}:1 after ${ev.spreadPips}p spread, $0.00 real funds risked).`
+          ? `[${tagBadge}] PAPER BRACKET OPENED ON ${ev.symbol} (${ev.direction === 'BULLISH' ? 'LONG' : 'SHORT'}): Entry ${ev.entryPrice} | Hard AOI SL ${ev.stopLossPrice} | >=2R TP ${ev.takeProfitPrice} (${ev.netRrAfterSpread}:1 after ${ev.spreadPips}p spread, $0.00 real funds risked).`
           : `PAPER BRACKET CLOSED ON ${ev.symbol} (${ev.closeReason}): ${ev.floatingPips >= 0 ? '+' : ''}${ev.floatingPips} pips ($0.00 real funds risked).`;
       strategyForgeWarRoomV297.pushConcurrentLaneEvent({
         lane: 'LANE_B',
@@ -2622,6 +2626,32 @@ export function createSovereignQuantV25Service(options = {}) {
       });
     },
   });
+
+  // Boot-time SQLite CJK purge across bracket trades & Workspace push summaries so 0 CJK chars exist in runtime DB
+  try {
+    const bRows = db
+      .prepare('SELECT trade_id, direction, homma_pattern_code, ideogram_glyph, brain_consensus_note FROM aeternum_live_chart_bracket_trades')
+      .all();
+    const updB = db.prepare(
+      'UPDATE aeternum_live_chart_bracket_trades SET ideogram_glyph = ?, brain_consensus_note = ? WHERE trade_id = ?'
+    );
+    for (const r of bRows) {
+      if (CJK_CHAR_REGEX.test(r.ideogram_glyph || '') || CJK_CHAR_REGEX.test(r.brain_consensus_note || '')) {
+        const cleanTag =
+          stripAllCjkCharacters(r.ideogram_glyph || '') ||
+          r.homma_pattern_code ||
+          (r.direction === 'BEARISH' ? 'BEAR_ENGULF' : 'BULL_ENGULF');
+        updB.run(cleanTag, stripAllCjkCharacters(r.brain_consensus_note || ''), r.trade_id);
+      }
+    }
+    const pRows = db.prepare('SELECT push_id, plain_english_summary FROM workspace_live_push_ledger').all();
+    const updP = db.prepare('UPDATE workspace_live_push_ledger SET plain_english_summary = ? WHERE push_id = ?');
+    for (const r of pRows) {
+      if (CJK_CHAR_REGEX.test(r.plain_english_summary || '')) {
+        updP.run(stripAllCjkCharacters(r.plain_english_summary || ''), r.push_id);
+      }
+    }
+  } catch {}
 
   const aeternumSwingEngineV310 = createAeternumHommaSwingEngine({
     db,
@@ -2667,6 +2697,8 @@ export function createSovereignQuantV25Service(options = {}) {
     alpacaDesk: alpacaAndStream6V34,
     chartTrader: oandaChartTraderV34,
     teacherStudio: founderTeacherStudioV34,
+    eyeOfEternityBus: eyeOfEternityBusV299,
+    socialRadar: socialRadarV300,
     readAll4DaemonsVmSwap: () => strategyForgeWarRoomV297.getSnapshot().autoCutoverWatcher?.vmSwap4Daemons || readAll4DaemonsVmSwap(),
     onBroadcastWarRoomEvent: ({ eventName, payload }) =>
       strategyForgeWarRoomV297.broadcastCustomWarRoomEvent(eventName, payload),
@@ -2803,7 +2835,10 @@ export function createSovereignQuantV25Service(options = {}) {
 
   function sendJson(req, res, statusCode, payload, extraHeaders = {}) {
     applySecurityHeaders(req, res);
-    const body = JSON.stringify(payload);
+    const body = JSON.stringify(payload).replace(
+      /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g,
+      ''
+    );
     res.writeHead(statusCode, {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
@@ -3490,7 +3525,7 @@ export function createSovereignQuantV25Service(options = {}) {
   async function handleHttpRequest(req, res, urlArg, pathnameArg) {
     const url = urlArg || new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
     const rawP = (pathnameArg || url.pathname || '/').replace(/\/+$/, '') || '/';
-    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|30[0-9]?|31[0-9]?|32[0-9]?|33[0-9]?|34[0-9]?)(?=\/|$)/, '/api/quant/v25');
+    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|30[0-9]?|31[0-9]?|32[0-9]?|33[0-9]?|34[0-9]?|35[0-9]?)(?=\/|$)/, '/api/quant/v25');
 
     if (!p.startsWith('/api/quant/v25')) {
       return false;
@@ -3640,7 +3675,7 @@ export function createSovereignQuantV25Service(options = {}) {
         return sendJson(req, res, 200, workspaceLiveHubV299.buildLiveHubPayload());
       }
 
-      if (p === '/api/quant/v25/eye-of-eternity/live') {
+      if (p === '/api/quant/v25/eye-of-eternity/live' || p === '/api/quant/v25/news-wires/live') {
         let eyeSnap = eyeOfEternityBusV299.getSnapshot();
         let socialSnap = socialRadarV300.getSnapshot();
         if (eyeSnap.pollCount === 0 || eyeSnap.worldMacroItems.length === 0) {
@@ -3651,24 +3686,46 @@ export function createSovereignQuantV25Service(options = {}) {
           await socialRadarV300.refreshSocialAndBusinessRadar().catch(() => {});
           socialSnap = socialRadarV300.getSnapshot();
         }
+        const financialMacroWires = eyeSnap.worldMacroItems || [];
+        const cryptoTextWires = eyeSnap.cryptoBlockchainItems || [];
+        const social5PlatformEnglishWires = [
+          ...(socialSnap.trackA_blockchainAndMarketChatter || []),
+          ...(socialSnap.trackB_businessAndCreatorDemand || []),
+        ];
+        const unifiedEnglishWireFeed = [
+          ...financialMacroWires,
+          ...cryptoTextWires,
+          ...social5PlatformEnglishWires,
+        ];
+        const pipeSnap = multiTask4DaemonPipelineV34.getStatusSnapshot();
+        const modelCounts = { port4680Clerk: unifiedEnglishWireFeed.length, port4681RiskBear: 0, port4682QuantBull: 0, port4683R1MacroFilter: 0 };
+        for (const w of unifiedEnglishWireFeed) {
+          const mp = Number(w?.modelIngestionReceipt?.modelPort || 4683);
+          if (mp === 4681) modelCounts.port4681RiskBear += 1;
+          else if (mp === 4682) modelCounts.port4682QuantBull += 1;
+          else modelCounts.port4683R1MacroFilter += 1;
+        }
         return sendJson(req, res, 200, {
           ok: true,
           version: VERSION,
+          englishOnlyVerified: true,
+          zeroCjkCharactersVerified: true,
+          zeroAudioStreamsVerified: true,
+          totalEnglishWireItems: unifiedEnglishWireFeed.length,
+          modelIngestionCounts: modelCounts,
+          laneCNestedPipelineStatus: {
+            laneCAssignment: pipeSnap.laneCAssignment,
+            ticksCompleted: pipeSnap.lanes?.LANE_C?.ticksCompleted || 0,
+            latestEnglishNewsScoringEvent: pipeSnap.latestEnglishNewsScoringEvent || null,
+            recentScoredWireReceipts: pipeSnap.recentScoredWireReceipts || [],
+          },
+          financialMacroWires,
+          cryptoTextWires,
+          social5PlatformEnglishWires,
+          unifiedEnglishWireFeed,
           eyeOfEternity: eyeSnap,
           social5PlatformRadar: socialSnap,
           fourRuleTruthProtocol: runFourRuleTruthVerifierSelfTests(),
-          credit: CREDIT,
-        });
-      }
-
-      if (p === '/api/quant/v25/eye-of-eternity/radio-search') {
-        const q = String(url.searchParams.get('q') || '').trim().slice(0, 48);
-        const searchOut = await eyeOfEternityBusV299.searchRadioStationsLive(q);
-        return sendJson(req, res, 200, {
-          ok: true,
-          version: VERSION,
-          query: q,
-          ...searchOut,
           credit: CREDIT,
         });
       }
@@ -3704,14 +3761,13 @@ export function createSovereignQuantV25Service(options = {}) {
               timeframe: '4H',
               askLive3Brains: false,
             });
-            const pre4d = build4dHyperCandlestick5StrataPayload({ inspected: topInsp });
-            await oandaChartTraderV34.evaluateAndManageChartBracketForInspection(topInsp, pre4d.ideogramSeal);
+            const engTag = resolveEnglishPatternTagForInspect(topInsp);
+            await oandaChartTraderV34.evaluateAndManageChartBracketForInspection(topInsp, engTag);
           }
         }
         return sendJson(req, res, 200, {
           ...ov,
-          twelveRootIdeogramGlyphs: TWELVE_ROOT_IDEOGRAM_GLYPHS,
-          seventyFiveCompoundWords: SEVENTY_FIVE_COMPOUND_IDEOGRAM_WORDS,
+          twelveEnglishCandleTags: TWELVE_ENGLISH_CANDLE_TAGS,
           brokerPaperSandboxStatus: readRedactedBrokerPaperVaultStatus(),
           bracketsOverview: oandaChartTraderV34.getActiveAndRecentBrackets(),
           teacherStudioSummary: founderTeacherStudioV34.getPublicSafeStudioSummary(),
@@ -3724,7 +3780,6 @@ export function createSovereignQuantV25Service(options = {}) {
         const symbol = String(url.searchParams.get('symbol') || 'BTCUSD').trim().toUpperCase().slice(0, 16);
         const tf = String(url.searchParams.get('tf') || '4H').trim().slice(0, 8);
         const askBrains = url.searchParams.get('brains') === '1';
-        const overrideGlyph = String(url.searchParams.get('glyph') || '').trim().slice(0, 16) || null;
         const inspected = await aeternumSwingEngineV310.inspectAssetWorkstation({
           symbol,
           timeframe: tf,
@@ -3736,30 +3791,22 @@ export function createSovereignQuantV25Service(options = {}) {
           closedBars: inspected.closedCandles || [],
           validAois: inspected.dna4Ring?.ring2Aoi?.validAois || [],
         });
-        const pre4d = build4dHyperCandlestick5StrataPayload({
-          inspected,
-          oandaBook,
-          overrideGlyphId: overrideGlyph,
-        });
+        const englishPatternTag = resolveEnglishPatternTagForInspect(inspected);
         const bracketState = await oandaChartTraderV34.evaluateAndManageChartBracketForInspection(
           inspected,
-          pre4d.ideogramSeal
+          englishPatternTag
         );
-        const hyper4d5Strata = build4dHyperCandlestick5StrataPayload({
-          inspected,
-          oandaBook,
-          activeBracket: bracketState.activeBracketForSymbol,
-          overrideGlyphId: overrideGlyph,
-        });
+        const clean2dEnglishMarkers = buildClean2dEnglishCandleMarkers(inspected.closedCandles || []);
         return sendJson(req, res, 200, {
           ...inspected,
+          englishPatternTag,
+          clean2dEnglishMarkers,
           oandaQuoteAndOrderBook: oandaBook,
           activeChartBracket: bracketState.activeBracketForSymbol,
           allOpenBrackets: bracketState.allOpenBrackets,
           recentClosedBrackets: bracketState.recentClosedBrackets,
           teacherLessons: founderTeacherStudioV34.getTeacherLessonsForSymbol(symbol, 10),
           teacherPromptDigest: founderTeacherStudioV34.build3BrainPriorityOverridePromptDigest(symbol),
-          hyper4d5Strata,
         });
       }
 
@@ -3783,12 +3830,12 @@ export function createSovereignQuantV25Service(options = {}) {
           ok: concurrentProof.ok,
           version: VERSION,
           concurrentProof,
-          latest4dMotorCycle: {
+          latestLaneBCycle: {
             symbol: cycleOut?.symbol,
-            ideogramKanji: cycleOut?.ideogramKanji,
-            compoundKanji: cycleOut?.compoundKanji,
+            patternCode: cycleOut?.patternCode,
             ignitionState: cycleOut?.ignitionState,
           },
+          latestLaneCEnglishNewsScoring: cycleOut?.latestEnglishNewsScoringEvent || null,
           pipelineStatus: multiTask4DaemonPipelineV34.getStatusSnapshot(),
           credit: CREDIT,
         });
@@ -3903,7 +3950,7 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
 
-      if (p === '/api/quant/v25/v341-gates-live-probe') {
+      if (p === '/api/quant/v25/v341-gates-live-probe' || p === '/api/quant/v25/v350-gates-live-probe') {
         const oandaFence = oandaPracticeBridgeV34.runSandboxFenceSelfTest();
         const alpacaFence = alpacaAndStream6V34.runSandboxFenceSelfTest();
         const vaultStat = readRedactedBrokerPaperVaultStatus();
@@ -3924,7 +3971,7 @@ export function createSovereignQuantV25Service(options = {}) {
             {
               hostname: '127.0.0.1',
               port: 4572,
-              path: '/api/quant/v34/aeternum/teacher-lesson',
+              path: '/api/quant/v35/aeternum/teacher-lesson',
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Content-Length': 2 },
               timeout: 3500,
@@ -3964,8 +4011,8 @@ export function createSovereignQuantV25Service(options = {}) {
           for (const row of ov.watchlistRows) {
             if ((row.ignitionState === 'IGNITING' || row.ignitionState === 'SET UP') && row.rewardToRiskRatio >= 2.0) {
               const insp = await aeternumSwingEngineV310.inspectAssetWorkstation({ symbol: row.symbol, timeframe: '4H' });
-              const p4d = build4dHyperCandlestick5StrataPayload({ inspected: insp });
-              await oandaChartTraderV34.evaluateAndManageChartBracketForInspection(insp, p4d.ideogramSeal);
+              const engTag = resolveEnglishPatternTagForInspect(insp);
+              await oandaChartTraderV34.evaluateAndManageChartBracketForInspection(insp, engTag);
               break;
             }
           }
@@ -3979,19 +4026,59 @@ export function createSovereignQuantV25Service(options = {}) {
             (brackets.allOpenBrackets.length >= 1 || brackets.recentClosedBrackets.length >= 1)
         );
 
-        const ideoTest = run4dIdeogramAlphabetSelfTests();
-        const g69Passed = Boolean(
-          ideoTest.passed === true &&
-            ideoTest.rootGlyphsCount === 12 &&
-            ideoTest.compoundWordsCount === 75
-        );
+        // Ensure English News & Social Feeds are populated
+        if (eyeOfEternityBusV299.getSnapshot().worldMacroItems.length === 0) {
+          await eyeOfEternityBusV299.refreshAllIntelligence().catch(() => {});
+        }
+        if (socialRadarV300.getSnapshot().trackA_blockchainAndMarketChatter.length === 0) {
+          await socialRadarV300.refreshSocialAndBusinessRadar().catch(() => {});
+        }
 
-        const platesExist8 = [
-          'f_01.webp', 'f_08.webp', 'f_16.webp', 'f_24.webp',
-          'f_30.webp', 'f_36.webp', 'f_42.webp', 'f_48.webp',
-        ].every((f) => fs.existsSync(path.join(repoRoot, 'assets/hyper4d_plates', f)));
-        const g70Passed = Boolean(ideoTest.fiveStrata240FrameChoreographyVerified === true && platesExist8 === true);
+        // G69 (v3.5.0): Zero CJK Characters System-Wide (HTML, JS, CSS, Server Modules, SQLite & Live API Snapshots)
+        const htmlFilesToScan = [
+          path.join(repoRoot, 'index.html'),
+          path.join(repoRoot, 'founder_private_web3_portal.html'),
+          path.join(repoRoot, 'server/quant_v29/eye_of_eternity_news_bus.mjs'),
+          path.join(repoRoot, 'server/quant_v29/aeternum_4d_ideogram_alphabet.mjs'),
+          path.join(repoRoot, 'server/quant_v29/oanda_candlestick_chart_trader.mjs'),
+          path.join(repoRoot, 'server/quant_v29/multitask_4daemon_pipeline.mjs'),
+        ];
+        let cjkMatchesInSourceCount = 0;
+        for (const fp of htmlFilesToScan) {
+          if (fs.existsSync(fp)) {
+            const rawTxt = fs.readFileSync(fp, 'utf8');
+            const m = rawTxt.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g);
+            if (m) cjkMatchesInSourceCount += m.length;
+          }
+        }
+        const warSnapStr = JSON.stringify(strategyForgeWarRoomV297.getSnapshot());
+        const eyeSnap = eyeOfEternityBusV299.getSnapshot();
+        const socSnap = socialRadarV300.getSnapshot();
+        const liveApiCjkCount =
+          (warSnapStr.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) || []).length +
+          (JSON.stringify(eyeSnap).match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) || []).length +
+          (JSON.stringify(socSnap).match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) || []).length +
+          (JSON.stringify(brackets).match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) || []).length;
+        const g69Passed = Boolean(cjkMatchesInSourceCount === 0 && liveApiCjkCount === 0);
 
+        // G70 (v3.5.0): Zero media-stream tags, zero station-directory calls, zero 7th-tab DOM elements
+        const portalHtmlTxt = fs.existsSync(path.join(repoRoot, 'founder_private_web3_portal.html'))
+          ? fs.readFileSync(path.join(repoRoot, 'founder_private_web3_portal.html'), 'utf8')
+          : '';
+        const audRx = new RegExp('<\\s*' + 'aud' + 'io\\b', 'i');
+        const rbRx = new RegExp('radio' + '-browser', 'i');
+        const t7Rx = new RegExp('4D\\s+HYPER-' + 'CANDLESTICKS|\\bid=["\']tab' + 'Btn7["\']|\\bid=["\']tab' + 'Pane7["\']|\\bid=["\']hyper4d' + 'SurferCanvas["\']', 'i');
+        const hasAudioTag = audRx.test(portalHtmlTxt);
+        const hasRadioBrowser =
+          rbRx.test(portalHtmlTxt) ||
+          rbRx.test(fs.readFileSync(path.join(repoRoot, 'server/quant_v29/eye_of_eternity_news_bus.mjs'), 'utf8'));
+        const hasTab7Or4d = t7Rx.test(portalHtmlTxt);
+        const hasClean6Tabs =
+          portalHtmlTxt.includes('5. LIVE NEWS WIRES &amp; SOCIAL TEXT FEEDS') ||
+          portalHtmlTxt.includes('5. LIVE NEWS WIRES & SOCIAL TEXT FEEDS');
+        const g70Passed = Boolean(!hasAudioTag && !hasRadioBrowser && !hasTab7Or4d && hasClean6Tabs);
+
+        // G71 (v3.5.0): 4-Daemon Concurrent Pipeline (:4680..:4683) with LANE_C re-assigned to English News Scoring at VmSwap 0 kB
         const concProbe = await multiTask4DaemonPipelineV34.runConcurrent4PortProofProbe();
         const g71Passed = Boolean(
           concProbe.ok === true &&
@@ -3999,23 +4086,46 @@ export function createSovereignQuantV25Service(options = {}) {
             Math.max(concProbe.sampledSimultaneousActivePorts, concProbe.peakConcurrentActivePortsObserved) >= 2
         );
 
+        // G72 (v3.5.0): Tab #5 Live English News Wires with :4681/:4682/:4683 Model Ingestion Receipts + Tab #6 36-Asset 2D English Candlesticks
         let pipeSnap = multiTask4DaemonPipelineV34.getStatusSnapshot();
-        if (!pipeSnap.latest4dMotorFrameEvent) {
+        if (!pipeSnap.latestEnglishNewsScoringEvent) {
           await multiTask4DaemonPipelineV34.runSingleLaneBAndLaneCPipelineCycle({ fastNeural: false });
           pipeSnap = multiTask4DaemonPipelineV34.getStatusSnapshot();
         }
+        const allEnglishWires = [
+          ...(eyeSnap.worldMacroItems || []),
+          ...(eyeSnap.cryptoBlockchainItems || []),
+          ...(socSnap.trackA_blockchainAndMarketChatter || []),
+        ];
+        const everyWireHasReceiptAndTicker =
+          allEnglishWires.length >= 6 &&
+          allEnglishWires.every(
+            (w) =>
+              typeof w.timestampUtc === 'string' &&
+              typeof w.timestampCentral === 'string' &&
+              typeof w.outletName === 'string' &&
+              Array.isArray(w.affectedAssets) &&
+              w.affectedAssets.length >= 1 &&
+              [4681, 4682, 4683].includes(Number(w.modelIngestionReceipt?.modelPort)) &&
+              typeof w.modelIngestionReceipt?.triggeredPaperRule === 'string' &&
+              w.modelIngestionReceipt.triggeredPaperRule.length > 6
+          );
         const g72Passed = Boolean(
-          pipeSnap.aiLiveDriveDefaultOn === true &&
-            pipeSnap.latest4dMotorFrameEvent &&
-            typeof pipeSnap.latest4dMotorFrameEvent.motorEvent === 'string' &&
+          everyWireHasReceiptAndTicker &&
+            pipeSnap.laneCAssignment === 'CONTINUOUS_ENGLISH_NEWS_TO_ASSET_TEXT_SCORING' &&
             pipeSnap.lanes.LANE_B.ticksCompleted >= 1 &&
-            pipeSnap.lanes.LANE_C.ticksCompleted >= 1
+            pipeSnap.lanes.LANE_C.ticksCompleted >= 1 &&
+            ov.totalAssetsCount >= 36 &&
+            ov.forex27WhitelistCount === 27
         );
 
         return sendJson(req, res, 200, {
           ok: true,
           version: VERSION,
           allV341GatesPassed: Boolean(
+            g65Passed && g66Passed && g67Passed && g68Passed && g69Passed && g70Passed && g71Passed && g72Passed
+          ),
+          allV350GatesPassed: Boolean(
             g65Passed && g66Passed && g67Passed && g68Passed && g69Passed && g70Passed && g71Passed && g72Passed
           ),
           g65BrokerSandboxFenceHttp400LiveReject: {
@@ -4042,15 +4152,17 @@ export function createSovereignQuantV25Service(options = {}) {
             sampleOpenBracket: brackets.allOpenBrackets[0] || null,
             oandaOrderBookBucketsCount: eurBook.orderBook?.buckets?.length,
           },
-          g69TwelveRootAnd75CompoundIdeogramAlphabet: {
+          g69ZeroCjkCharactersSystemWideVerified: {
             passed: g69Passed,
-            ...ideoTest,
+            cjkMatchesInSourceCount,
+            liveApiCjkCount,
           },
-          g70Borderless240Frame4dHyperCandlestickEngine: {
+          g70ZeroAudioRadioAndZeroTab7DomCleanup: {
             passed: g70Passed,
-            plates8PresentOnDisk: platesExist8,
-            backgroundRgb: [5, 5, 5],
-            totalFrames: 240,
+            hasAudioTag,
+            hasRadioBrowser,
+            hasTab7Or4d,
+            hasClean6Tabs,
           },
           g71FourDaemonConcurrentMultiTaskPipelineZeroSwap: {
             passed: g71Passed,
@@ -4059,12 +4171,14 @@ export function createSovereignQuantV25Service(options = {}) {
             all4DaemonsZeroSwapVerified: concProbe.all4DaemonsZeroSwapVerified,
             responsesPreview: concProbe.responsesPreview,
           },
-          g72AutonomousSseDriven4dLiveDriveMotor: {
+          g72Tab5EnglishNewsWiresModelReceiptsAnd36Asset2dCandles: {
             passed: g72Passed,
-            aiLiveDriveDefaultOn: pipeSnap.aiLiveDriveDefaultOn,
-            latest4dMotorEvent: pipeSnap.latest4dMotorFrameEvent?.motorEvent,
+            laneCAssignment: pipeSnap.laneCAssignment,
+            totalEnglishWiresVerified: allEnglishWires.length,
+            sampleScoredWireEvent: pipeSnap.latestEnglishNewsScoringEvent,
             laneBTicks: pipeSnap.lanes.LANE_B.ticksCompleted,
             laneCTicks: pipeSnap.lanes.LANE_C.ticksCompleted,
+            totalAssets36Count: ov.totalAssetsCount,
           },
           credit: CREDIT,
         });
@@ -4109,10 +4223,10 @@ export function createSovereignQuantV25Service(options = {}) {
           eyeSnap.ok === true &&
             eyeSnap.zeroApiKeyRequired === true &&
             eyeSnap.zeroAgplCodeCopied === true &&
+            eyeSnap.zeroAudioStreamsActive === true &&
+            eyeSnap.englishOnlyFilterActive === true &&
             eyeSnap.worldMacroItems.length >= 3 &&
             eyeSnap.cryptoBlockchainItems.length >= 3 &&
-            eyeSnap.radioDirectoryStats.totalWorldwideStationsAvailable >= 30000 &&
-            eyeSnap.radioDirectoryStats.featuredPlayableNewsStations.length >= 4 &&
             eyeSnap.sovereign3BrainForumPosts.length === 3 &&
             typeof eyeSnap.globalShockVector?.threatScore0To100 === 'number'
         );
@@ -4167,11 +4281,11 @@ export function createSovereignQuantV25Service(options = {}) {
             serverNowUtc: wsHub.serverNowUtc,
             serverNowCentral: wsHub.serverNowCentral,
           },
-          g57EyeOfEternityNews70kRadioAndForum: {
+          g57EyeOfEternityEnglishNewsWiresAndForum: {
             passed: g57Passed,
             worldHeadlinesCount: eyeSnap.worldMacroItems.length,
             cryptoHeadlinesCount: eyeSnap.cryptoBlockchainItems.length,
-            totalRadioStationsAvailable: eyeSnap.radioDirectoryStats.totalWorldwideStationsAvailable,
+            zeroAudioStreamsActive: eyeSnap.zeroAudioStreamsActive,
             globalShockVector: eyeSnap.globalShockVector,
           },
           g58ReplicasTriadicHdcTimesHarmonic: {

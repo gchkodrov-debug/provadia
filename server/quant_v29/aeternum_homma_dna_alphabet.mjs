@@ -1564,7 +1564,7 @@ export function createAeternumHommaSwingEngine({
 
     const payload = {
       ok: true,
-      version: '3.4.1',
+      version: '3.5.0',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
       streamSlot: 'STREAM_5_ISOLATED_PAPER_SWING_LEDGER',
@@ -1740,7 +1740,7 @@ export function createAeternumHommaSwingEngine({
 
     return {
       ok: true,
-      version: '3.4.1',
+      version: '3.5.0',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
       totalAssetsCount: AETERNUM_ASSET_UNIVERSE.length,
