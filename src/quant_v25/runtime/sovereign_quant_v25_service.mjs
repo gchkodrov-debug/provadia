@@ -60,12 +60,13 @@ import {
   createMemberProportionalAutoMirrorEngine,
   runGateG44EphemeralSelfTest,
 } from '../../../server/quant_v29/member_proportional_automirror.mjs';
+import { createStrategyForgeWarRoomEngine } from '../../../server/quant_v29/strategy_forge_stream.mjs';
 
 // ============================================================================
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '2.9.6';
+export const VERSION = '2.9.7';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -2295,6 +2296,7 @@ export function createSovereignQuantV25Service(options = {}) {
   if (typeof coldBackupTimer.unref === 'function') coldBackupTimer.unref();
 
   let daemonsStopped = false;
+  let strategyForgeWarRoomRef = null;
   function stopDaemons() {
     if (daemonsStopped) return;
     daemonsStopped = true;
@@ -2302,6 +2304,9 @@ export function createSovereignQuantV25Service(options = {}) {
     clearInterval(quotePollTimer);
     clearInterval(sentinelTimer);
     clearInterval(coldBackupTimer);
+    if (strategyForgeWarRoomRef && typeof strategyForgeWarRoomRef.stop === 'function') {
+      strategyForgeWarRoomRef.stop();
+    }
     stopLossDaemonStats.running = false;
   }
 
@@ -2395,6 +2400,27 @@ export function createSovereignQuantV25Service(options = {}) {
     cachedVmSwap4AtMs = Date.now();
     return resMap;
   }
+
+  const strategyForgeWarRoomV297 = createStrategyForgeWarRoomEngine({
+    db,
+    withSequentialLlmLock,
+    pollLiveExchangeQuotes,
+    pinnedSystemPrompt: QUANT_PINNED_SYSTEM_PROMPT_V261,
+    readAll4DaemonsVmSwap,
+    enabledBackgroundLoop: !(options.skipBootPrewarm === true || String(sqlitePath).startsWith('/tmp/')),
+    onRecordPaperStrategyTick: async ({ venuePair, capitalMicro, grossSpreadBps, netPnlMicro, verdict }) => {
+      recordOutcomeMemory({
+        outcomeType: 'AUTONOMOUS_3BRAIN_PAPER_STRATEGY_TICK',
+        mode: 'PAPER_REAL_CHAIN',
+        venuePair,
+        capitalMicro,
+        grossSpreadBps,
+        netPnlMicro,
+        verdict,
+      });
+    },
+  });
+  strategyForgeWarRoomRef = strategyForgeWarRoomV297;
 
   const llmSlotPinningState = {
     pinnedSlotId: 0,
@@ -2952,6 +2978,11 @@ export function createSovereignQuantV25Service(options = {}) {
         },
         sentinel60s: { ...sentinelStatus },
         sqliteMemoryContextRows: recentOutcomes.length,
+        warRoom24x7V297: {
+          modelVersion: strategyForgeWarRoomV297.detectModelVersionState(),
+          counters: strategyForgeWarRoomV297.getCounters(),
+          autoCutoverWatcher: strategyForgeWarRoomV297.getSnapshot().autoCutoverWatcher,
+        },
       },
       generatedAtUtc: new Date().toISOString(),
     };
@@ -2979,7 +3010,7 @@ export function createSovereignQuantV25Service(options = {}) {
       .prepare(
         `SELECT mode, outcome_type, net_pnl_micro, verdict, substr(created_at_utc, 1, 10) AS day_utc
          FROM arb_outcomes_memory
-         WHERE outcome_type IN ('LIVE_CROSS_VENUE_QUOTE_EVAL', 'MANUAL_LIVE_SPREAD_TICK_SCAN', 'LIVE_REAL_WALLET_TRADE', 'LIVE_BROADCAST_EXECUTION')`
+         WHERE outcome_type IN ('LIVE_CROSS_VENUE_QUOTE_EVAL', 'MANUAL_LIVE_SPREAD_TICK_SCAN', 'AUTONOMOUS_3BRAIN_PAPER_STRATEGY_TICK', 'LIVE_REAL_WALLET_TRADE', 'LIVE_BROADCAST_EXECUTION')`
       )
       .all();
 
@@ -3338,6 +3369,15 @@ export function createSovereignQuantV25Service(options = {}) {
           forceRefresh: url.searchParams.get('refresh') === '1',
         });
         return sendJson(req, res, 200, sbPayload);
+      }
+
+      if (p === '/api/quant/v25/war-room/snapshot') {
+        return sendJson(req, res, 200, strategyForgeWarRoomV297.getSnapshot());
+      }
+
+      if (p === '/api/quant/v25/war-room/stream') {
+        strategyForgeWarRoomV297.attachSseClient(req, res, applySecurityHeaders);
+        return true;
       }
 
       if (p === '/api/quant/v25/memory/outcomes') {
@@ -5622,6 +5662,38 @@ export function createSovereignQuantV25Service(options = {}) {
     }
 
     // 17B. Boss-Authenticated Manual Live Spread Tick Scan & BigInt SQLite Persistence (`v2.9.6` Card A Refresh)
+    if (req.method === 'POST' && p === '/api/quant/v25/war-room/hotswap-notify') {
+      const sockIpRaw = String(req.socket?.remoteAddress || '');
+      const sockIp = sockIpRaw.startsWith('::ffff:') ? sockIpRaw.slice(7) : sockIpRaw;
+      const hasForwarded = Boolean(req.headers?.['x-forwarded-for'] || req.headers?.['cf-connecting-ip']);
+      let secretOk = false;
+      try {
+        const diskSec = fs.readFileSync('/etc/provadia/hotswap_loopback_secret', 'utf8').trim();
+        const hdrSec = String(req.headers?.['x-hotswap-loopback-secret'] || '').trim();
+        if (diskSec && hdrSec && diskSec.length === hdrSec.length) {
+          secretOk = crypto.timingSafeEqual(Buffer.from(diskSec), Buffer.from(hdrSec));
+        }
+      } catch {}
+      if (hasForwarded || (sockIp !== '127.0.0.1' && sockIp !== '::1') || !secretOk) {
+        return sendJson(req, res, 403, {
+          ok: false,
+          code: 'ERR_LOOPBACK_HOTSWAP_DAEMON_ONLY_403',
+          signAllowed: false,
+          credit: CREDIT,
+        });
+      }
+      cachedVmSwap4Daemons = null;
+      prewarmQuantKvSlotsOnBoot().catch(() => {});
+      await strategyForgeWarRoomV297.announceHotSwapCutoverLive(body);
+      return sendJson(req, res, 200, {
+        ok: true,
+        version: VERSION,
+        modelVersion: strategyForgeWarRoomV297.detectModelVersionState(),
+        signAllowed: false,
+        credit: CREDIT,
+      });
+    }
+
     if (req.method === 'POST' && p === '/api/quant/v25/scan-live-tick') {
       if (!requireSupremeBoss()) return true;
       const freshQuotes = await pollLiveExchangeQuotes({ force: true });

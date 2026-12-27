@@ -1,0 +1,17 @@
+[Unit]
+Description=PROVADIA Sovereign Glass v2.9.7 Zero-Delay RunPod Auto-Hot-Swap & 24/7 Live Cruncher Watcher
+After=network-online.target provadia-model-agentd.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/provadia-forge
+ExecStart=/usr/bin/node /root/provadia-forge/scripts/provadia_v295_auto_cutover_daemon.mjs
+Nice=10
+MemorySwapMax=0
+MemoryMax=512M
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

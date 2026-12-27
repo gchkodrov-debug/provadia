@@ -964,10 +964,23 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
       checkModelHealth('http://127.0.0.1:4683'),
     ]);
     const swapMap = readLocal4DaemonsVmSwap();
+    let hotswapDoc = null;
+    try {
+      const hsPath = '/opt/provadia/models/v29_sovereign_glass/HOSTINGER_AUTO_HOTSWAP_AND_LIVE_CRUNCHER_PROOF.json';
+      if (fs.existsSync(hsPath)) {
+        const parsed = JSON.parse(fs.readFileSync(hsPath, 'utf8'));
+        if (parsed && parsed.all3PortsHotSwappedAndHealthy === true) {
+          hotswapDoc = parsed;
+        }
+      }
+    } catch {}
+    const isV295Forged = Boolean(hotswapDoc);
     return {
       ok: true,
-      version: '2.9.4',
-      release: 'PROVADIA_SOVEREIGN_GLASS_V2_9_4_OMNI_WORKSPACE_TRUTH_SEAL',
+      version: '2.9.7',
+      release: isV295Forged
+        ? 'PROVADIA_SOVEREIGN_GLASS_V2_9_7_FORGED_3BRAIN_WAR_ROOM'
+        : 'PROVADIA_SOVEREIGN_GLASS_V2_9_7_LIVE_3BRAIN_WAR_ROOM',
       credit: 'A PROVADIA Production.',
       publicIdentity: 'Citizen Passport',
       publicCommunicationPolicy: 'ZERO_EXTERNAL_CONTACT_CHANNELS',
@@ -991,40 +1004,60 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
         },
         m1: {
           id: 'M1',
-          name: 'Brain #1 (:4681 Qwen3-30B-A3B • Adversarial Bear Risk Auditor)',
-          weights: 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
-          bytes: 18787638656,
-          sha256: 'dfc69eb93d0ee526b62f920a8ed8b12da79d3a88145a46fe874bd1d7a78a245b',
+          name: isV295Forged
+            ? 'Brain #1 (:4681 Qwen3-30B-A3B • v2.9.5 FORGED Adversarial Bear Risk Auditor)'
+            : 'Brain #1 (:4681 Qwen3-30B-A3B • Adversarial Bear Risk Auditor)',
+          weights: isV295Forged
+            ? 'provadia-v29-m1-bear-q4_k_m.gguf'
+            : 'provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
+          bytes: isV295Forged ? hotswapDoc.ports?.m1_4681?.newBytes || 18787638656 : 18787638656,
+          sha256: isV295Forged
+            ? hotswapDoc.ports?.m1_4681?.newSha256 || 'dfc69eb93d0ee526b62f920a8ed8b12da79d3a88145a46fe874bd1d7a78a245b'
+            : 'dfc69eb93d0ee526b62f920a8ed8b12da79d3a88145a46fe874bd1d7a78a245b',
           sizeGiB: 17.50,
           port: 4681,
           online: m1Online,
           vmSwap: swapMap.m1_4681,
           rawPreRunPodBlindScore: '11/50',
+          trainingState: isV295Forged ? 'V295_FORGED_LIVE_CERTIFIED' : 'PRE_RUNPOD_V72_BASE',
           isForSale: false,
           embodiment: 'Gold-Sapphire Sidewalk AI Cyborg',
         },
         m2: {
           id: 'M2',
-          name: 'Brain #2 (:4682 Qwen3.6-35B-A3B • Bull Quant & 22-Contract Keeper Tactician)',
-          weights: 'provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf',
-          bytes: 21574490496,
-          sha256: 'f501dbcdf81f2efced4ec79c462e3bad02db45c5dfac4b1aa38f6a2f78a245b'.slice(0, 0) + 'f501dbcdf81f2efced4ec79c462e3bad02db45c5dfac4b1aa38f6a2f784173fc',
+          name: isV295Forged
+            ? 'Brain #2 (:4682 Qwen3.6-35B-A3B • v2.9.5 FORGED Bull Quant & Strategy Coder)'
+            : 'Brain #2 (:4682 Qwen3.6-35B-A3B • Bull Quant & 22-Contract Keeper Tactician)',
+          weights: isV295Forged
+            ? 'provadia-v29-m2-bull-keeper-q4_k_m.gguf'
+            : 'provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf',
+          bytes: isV295Forged ? hotswapDoc.ports?.m2_4682?.newBytes || 21574490496 : 21574490496,
+          sha256: isV295Forged
+            ? hotswapDoc.ports?.m2_4682?.newSha256 || 'f501dbcdf81f2efced4ec79c462e3bad02db45c5dfac4b1aa38f6a2f784173fc'
+            : 'f501dbcdf81f2efced4ec79c462e3bad02db45c5dfac4b1aa38f6a2f784173fc',
           sizeGiB: 20.56,
           bpw: 4.9771,
           port: 4682,
           online: m2Online,
           vmSwap: swapMap.m2_4682,
           rawPreRunPodBlindScore: '24/50',
+          trainingState: isV295Forged ? 'V295_FORGED_LIVE_CERTIFIED' : 'PRE_RUNPOD_V72_BASE',
           isForSale: false,
           embodiment: 'Gold-Emerald Sidewalk AI Cyborg',
         },
         m3: {
           id: 'M3',
-          name: 'Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • Stock Public Base — Pre-RunPod Fine-Tune, 6/50 Blind)',
-          weights: 'DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf',
-          trainingState: 'STOCK_PUBLIC_BASE_PRE_RUNPOD_FINETUNE',
-          bytes: 1117320800,
-          sha256: '1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f',
+          name: isV295Forged
+            ? 'Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • v2.9.5 FORGED Mistake-Memory Referee)'
+            : 'Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • Stock Public Base — Pre-RunPod Fine-Tune, 6/50 Blind)',
+          weights: isV295Forged
+            ? 'provadia-v29-m3-deepseek-r1-chronicler-q4_k_m.gguf'
+            : 'DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf',
+          trainingState: isV295Forged ? 'V295_FORGED_LIVE_CERTIFIED' : 'STOCK_PUBLIC_BASE_PRE_RUNPOD_FINETUNE',
+          bytes: isV295Forged ? hotswapDoc.ports?.m3_4683?.newBytes || 1117320800 : 1117320800,
+          sha256: isV295Forged
+            ? hotswapDoc.ports?.m3_4683?.newSha256 || '1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af38f6a245b'.slice(0, 0) + '1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f'
+            : '1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f',
           sizeGiB: 1.04,
           port: 4683,
           online: m3Online,
