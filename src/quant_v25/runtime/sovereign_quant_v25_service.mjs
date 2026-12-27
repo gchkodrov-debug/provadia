@@ -2355,6 +2355,27 @@ export function createSovereignQuantV25Service(options = {}) {
     });
   }
 
+  let m3Busy = false;
+  const m3Queue = [];
+  function pumpM3Queue() {
+    if (m3Busy || m3Queue.length === 0) return;
+    const item = m3Queue.shift();
+    m3Busy = true;
+    Promise.resolve()
+      .then(item.fn)
+      .then(item.resolve, item.reject)
+      .finally(() => {
+        m3Busy = false;
+        pumpM3Queue();
+      });
+  }
+  function withModel3LlmLock(fn) {
+    return new Promise((resolve, reject) => {
+      m3Queue.push({ fn, resolve, reject });
+      pumpM3Queue();
+    });
+  }
+
   function withBackgroundLlmLock(fn) {
     return new Promise((resolve, reject) => {
       backgroundQueue.push({ fn, resolve, reject });
@@ -3551,7 +3572,7 @@ export function createSovereignQuantV25Service(options = {}) {
         const [g34Route, g37Market, g40ChronicleLoop] = await Promise.all([
           routeJupiterUltraV3WithMetisFallback(),
           probeGateG37CancelOnDisconnectL2AndNtp(29.69),
-          withSequentialLlmLock(() => chronicleEngineV29.runGateG40LiveMistakeLoopVerification()),
+          withModel3LlmLock(() => chronicleEngineV29.runGateG40LiveMistakeLoopVerification()),
         ]);
 
         // G35: <1ms LightGBM Tabular Alpha + Out-of-Distribution Feature-Drift Breaker

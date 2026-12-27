@@ -270,7 +270,7 @@ async function main() {
   assert.equal(icsUnauthRes.status, 403);
   assert.equal(String(chainIdHex).toLowerCase(), '0xbdb97');
   assert.equal(codes22.filter((c) => typeof c === 'string' && c !== '0x' && c.length > 10).length, 22);
-  assert.equal(v29ProbeRes.body.allV29GatesPassed, true);
+  assert.equal(v29ProbeRes.body.allV29GatesPassed, true, `v29Probe failed: ${JSON.stringify(v29ProbeRes.body)}`);
   assert.equal(omniV295Res.body.allOmniGatesPassed, true);
   assert.equal(omniV295Res.body.g44MemberProportionalAutoMirror?.strictPublicAddressOnlyNonCustodial, true);
   assert.equal(v29ProbeRes.body.g40ChronicleAndR1MistakeLoop?.ranInDisposableInMemorySqliteDb, true);

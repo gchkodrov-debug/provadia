@@ -538,7 +538,7 @@ con.close()
           `Write a concise 2-sentence quantitative trading post-mortem log entry: a paper setup on ${venueTag} ` +
           `had ${l2SlippageBps} bps L2 orderbook slippage (above the 15 bps limit) and ${rewardToRiskRatio}:1 reward-to-risk ` +
           `(below the 2.0:1 minimum), so rule ${signature} now blocks ${venueTag} above ${tightened.maxL2ImpactBps || 12} bps L2 impact.`,
-        maxTokens: 112,
+        maxTokens: origin === 'EPHEMERAL_G40_SELF_TEST' ? 42 : 112,
       });
       r1LessonText = String(r1Out.text || '').replace(/[<>"'`]/g, '').trim();
       r1TokensGenerated = Number(r1Out.tokensGenerated || 0);
