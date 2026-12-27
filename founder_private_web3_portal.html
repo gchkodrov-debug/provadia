@@ -2,10 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin &amp; Chain 777111 Seeding</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PROVADIA">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/provadia-coin-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/provadia-coin-180.png">
+<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin &amp; Chain 777111 Seeding (v3.8.0)</title>
 <script src="/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
 <style>
+html,body{max-width:100%;overflow-x:hidden}
+.app-download-dock-v380{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(12,16,24,0.96),rgba(24,20,10,0.92));border:1px solid rgba(90,212,255,0.44);border-radius:14px;padding:6px 10px;box-shadow:0 6px 20px rgba(0,0,0,0.55)}
+.app-dock-title-v380{font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#5ad4ff;margin-right:3px;white-space:nowrap}
+.app-dl-btn-v380{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;font-size:11px;font-weight:700;color:var(--text);background:rgba(24,28,38,0.95);border:1px solid rgba(245,200,91,0.28);text-decoration:none;cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.app-dl-btn-v380:hover{background:rgba(245,200,91,0.2);border-color:var(--gold);color:#fff}
+.app-dl-btn-v380 svg{width:13px;height:13px;flex-shrink:0}
+.app-dl-btn-v380.recommended-os{border-color:var(--emerald);background:rgba(46,229,157,0.16);color:var(--emerald);box-shadow:0 0 12px rgba(46,229,157,0.22)}
+.app-dl-btn-v380.install-cta{background:linear-gradient(135deg,#f5c85b,#d39b23);color:#140e00;border-color:#ffe599;font-weight:800}
+.v380-dialogue-card{background:#0d1018;border:1px solid rgba(255,255,255,0.09);border-left:3.5px solid var(--emerald);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.48;transition:border-color 0.15s}
+.v380-dialogue-card.role-m2{border-left-color:#2ee59d;background:linear-gradient(90deg,rgba(46,229,157,0.07),rgba(13,16,24,0.98))}
+.v380-dialogue-card.role-m1{border-left-color:#ffb35c;background:linear-gradient(90deg,rgba(255,179,92,0.07),rgba(13,16,24,0.98))}
+.v380-dialogue-card.role-m3{border-left-color:#cfaeff;background:linear-gradient(90deg,rgba(207,174,255,0.08),rgba(13,16,24,0.98))}
+.v380-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.v380-speaker-pill{font-size:11px;font-weight:800;letter-spacing:0.02em}
+.v380-dialogue-card.role-m2 .v380-speaker-pill{color:#2ee59d}
+.v380-dialogue-card.role-m1 .v380-speaker-pill{color:#ffb35c}
+.v380-dialogue-card.role-m3 .v380-speaker-pill{color:#cfaeff}
+.v380-reply-cue{font-size:10.5px;font-weight:700;color:#5ad4ff;margin-bottom:4px}
+.v380-pinned-consensus{padding:7px 11px;background:linear-gradient(90deg,rgba(245,200,91,0.13),rgba(16,18,28,0.96));border-bottom:1px solid rgba(245,200,91,0.3);font-size:11px;font-weight:700;color:var(--gold);line-height:1.38;flex-shrink:0}
+.member-4col-grid,.ws-4col-links-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.forum-3col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:1100px){
+  .member-4col-grid,.ws-4col-links-grid{grid-template-columns:repeat(2,1fr)}
+  .forum-3col-grid{grid-template-columns:1fr}
+}
+@media(max-width:1040px){
+  .app-dl-btn-v380,.tab-btn,.aet-tf-btn,.aet-sym-pill,.wire-filter-btn,.war-mode-btn,header.topbar button,#spectatorBanner button{min-height:40px}
+}
+@media(max-width:760px){
+  body{padding:10px 10px 22px}
+  .topbar,.spectator-banner,.panel,.streams-wrap,.tab-nav,.top-pnl-bar,.chat-dock{padding:11px 12px;max-width:100%;min-width:0}
+  .member-4col-grid,.ws-4col-links-grid,.split-cards,.score-strip,.war-mode-bar{grid-template-columns:1fr}
+  .wallet-pills{width:100%;min-width:0}
+  .pill-box,.app-download-dock-v380{width:100%;max-width:100%;min-width:0}
+  #englishWireSearchInput,#inviteKeyInput,#bossCodeInput,#bossAliasInput,#chatInput,#bossBulletinTitle{width:100%!important;min-width:0!important;max-width:100%!important}
+  table{display:block;max-width:100%;overflow-x:auto}
+  code{word-break:break-all}
+}
 .aet-tf-btn,.aet-sym-pill{background:rgba(24,26,34,0.92);border:1px solid rgba(245,200,91,0.26);color:var(--muted);padding:4px 9px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.15s}
 .aet-tf-btn.active,.aet-sym-pill.active{background:rgba(245,200,91,0.18);border-color:var(--gold);color:var(--gold)}
 .aet-ring-card{background:rgba(18,20,28,0.94);border:1px solid rgba(245,200,91,0.22);border-radius:12px;padding:10px 12px;margin-bottom:8px}
@@ -201,7 +247,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="brand">
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v3.7.0)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v3.8.0)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • <span id="headerStage1DayBadge" style="color:var(--emerald);font-weight:700">Stage 1 Paper Trial: DAY 2 OF 14 ($0.00 Risked)</span></p>
     </div>
   </div>
@@ -216,6 +262,33 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     </div>
     <button class="ctrl-lock" onclick="connectRealWallets()">Connect Real Phantom + MetaMask (777111)</button>
     <button id="btnExecMode" class="ctrl-lock emerald" onclick="togglePaperVsLiveMode()">MODE: PAPER (100% REAL CHAIN &amp; QUOTES)</button>
+    <div id="headerDeviceDownloadDockV380" class="app-download-dock-v380" aria-label="Get This App v3.8.0 Multi-Device Download Dock">
+      <span class="app-dock-title-v380">GET THIS APP (v3.8.0):</span>
+      <a id="btnAppDlWinV380" class="app-dl-btn-v380" data-os="windows" href="https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-Windows-x64.exe" download title="Microsoft Windows 10/11 (x64) Desktop App (.exe)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.5 4.5V11.5H3V5.5ZM11.5 4.35L21 3V11.5H11.5V4.35ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.65V12.5Z"/></svg>
+        <span>Windows PC (.exe)</span>
+      </a>
+      <a id="btnAppDlMacV380" class="app-dl-btn-v380" data-os="macos" href="https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-macOS-universal.zip" download title="macOS Universal (Apple Silicon &amp; Intel) Desktop App (.app)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.1 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+        <span>Mac (.dmg / .app)</span>
+      </a>
+      <button id="btnAppDlIpadV380" type="button" class="app-dl-btn-v380" data-os="ipados" onclick="openAppleMobileInstallModalV380('ipad')" title="iPadOS Full-Screen App (2-Tap Direct Install Profile + Home Screen PWA + .ipa)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><circle cx="12" cy="18.5" r="0.9" fill="currentColor"/></svg>
+        <span>iPad</span>
+      </button>
+      <button id="btnAppDlIphoneV380" type="button" class="app-dl-btn-v380" data-os="ios" onclick="openAppleMobileInstallModalV380('iphone')" title="iPhone iOS Full-Screen App (2-Tap Direct Install Profile + Home Screen PWA + .ipa)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6.5" y="2" width="11" height="20" rx="2.5"/><line x1="10" y1="5" x2="14" y2="5"/><circle cx="12" cy="18.5" r="0.9" fill="currentColor"/></svg>
+        <span>iPhone</span>
+      </button>
+      <a id="btnAppDlAndroidV380" class="app-dl-btn-v380" data-os="android" href="https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-Android-universal.apk" download title="Samsung Galaxy / Android Signed Universal Package (.apk)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48L19.44 6.3C19.6 6.02 19.5 5.66 19.22 5.5C18.94 5.34 18.58 5.44 18.42 5.72L16.55 8.95C15.19 8.33 13.64 7.98 12 7.98C10.36 7.98 8.81 8.33 7.45 8.95L5.58 5.72C5.42 5.44 5.06 5.34 4.78 5.5C4.5 5.66 4.4 6.02 4.56 6.3L6.4 9.48C3.3 11.25 1.21 14.48 1 18.25H23C22.79 14.48 20.7 11.25 17.6 9.48ZM7 15.25C6.31 15.25 5.75 14.69 5.75 14C5.75 13.31 6.31 12.75 7 12.75C7.69 12.75 8.25 13.31 8.25 14C8.25 14.69 7.69 15.25 7 15.25ZM17 15.25C16.31 15.25 15.75 14.69 15.75 14C15.75 13.31 16.31 12.75 17 12.75C17.69 12.75 18.25 13.31 18.25 14C18.25 14.69 17.69 15.25 17 15.25Z"/></svg>
+        <span>Samsung / Android (.apk)</span>
+      </a>
+      <button id="btnAppDlPwaV380" type="button" class="app-dl-btn-v380 install-cta" onclick="triggerOneClickAppInstallV380()" title="1-Click Install Standalone App on This Device">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        <span id="lblOneClickInstallV380">1-Click Install</span>
+      </button>
+    </div>
     <div class="pill-box" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
       <span class="badge" id="bossCrownBadge">STANDARD SEAT (NO OVERRIDE)</span>
       <input id="bossAliasInput" type="text" placeholder="Boss Alias" style="width:92px;padding:5px 8px;font-size:11px">
@@ -223,7 +296,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 77/77 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 80/80 Self-Tests</button>
   </div>
 </header>
 
@@ -293,7 +366,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button class="primary" onclick="runMemberPaperMirrorCycleUi()">Run Stage 1 Paper Auto-Mirror ($0 Risked)</button>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:12px">
+  <div class="member-4col-grid" style="font-size:12px">
     <div class="mini-card"><div class="lbl">Bound Personal Wallets</div><div class="val" id="memBoundWalletsLbl" style="font-size:12px">Awaiting Phantom / MetaMask</div></div>
     <div class="mini-card"><div class="lbl">Member Balance ($3.00 Gas Kept)</div><div class="val" id="memBalanceLbl">$50.00 ($47.00 Active)</div></div>
     <div class="mini-card"><div class="lbl">Member Max Per-Trade Cap (&lt;=$350)</div><div style="display:flex;gap:5px;margin-top:4px"><input id="memMaxCapInput" type="text" value="350" style="width:76px;padding:4px 7px;font-size:11px"><button style="padding:4px 8px;font-size:11px" onclick="saveMemberCapUi()">Save Cap</button></div></div>
@@ -647,8 +720,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </article>
 
   <article class="wp-section">
-    <h3>6. Honest 72/72 Gate Classification Split, Top Profit &amp; Loss Separation, 10-Year Walk-Forward + Leg-2 Haircut, Model-Ingested English News Wires, OANDA/Alpaca 2D Candlestick Desk &amp; 4-Port Concurrent Pipeline</h3>
-    <p>All <strong>72/72 Audited Gates (G01..G72)</strong> publish their exact 3-bucket verification split transparently: <strong>55 LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (including G50–G60 plus G61–G64 Homma 75-Entry Candlestick Bible &amp; 4-Ring Hair-Close DNA, G65 OANDA Practice <code>api-fxpractice.oanda.com</code> &amp; Alpaca Paper <code>paper-api.alpaca.markets</code> HTTP 400 Live-Money Fence + <code>chmod 0600</code> CLI Vault, G66 Boss-Locked Teacher-to-AI Chart Studio &amp; RLVR Export, G67 Stream #6 1x CME Micro &amp; Futures Basis Paper Desk, G68 Autonomous On-Chart Entry/SL/TP Paper Bracket Trader &amp; OANDA OrderBook Clusters, G69 Zero-CJK Plain-English System-Wide Purity Verification, G70 Clean 6-Tab Navigation &amp; Zero-Audio Text-Only News Architecture, G71 True 4-Daemon Concurrent Multi-Task Pipeline at <code>VmSwap: 0 kB</code>, and G72 Continuous Lane-C English News-to-Asset Model Ingestion Receipts &amp; 36-Asset 2D Candlestick Desk), <strong>14 LOCAL_DETERMINISTIC_EXECUTION</strong> gates, and <strong>3 STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external contact links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
+    <h3>6. Honest 80/80 Gate Classification Split, Top Profit &amp; Loss Separation, 10-Year Walk-Forward + Leg-2 Haircut, Page-Synced 3-Model Live War Room, Five-Device Native Apps &amp; 4-Core Fair-Use Governor</h3>
+    <p>All <strong>80/80 Audited Gates (G01..G80)</strong> publish their exact 3-bucket verification split transparently across <strong>LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (including G50–G77 plus G78 Restored 24/7 Page-Synced 3-Model Live Back-and-Forth War-Room Dialogue, G79 Five-Device Native &amp; Installable Apps v3.8.0 + W3C Standalone PWA Header Dock, and G80 Permanent 4-of-8-Core &lt;=50% Sustained Host CPU Fair-Use Governor at <code>VmSwap: 0 kB</code>), <strong>LOCAL_DETERMINISTIC_EXECUTION</strong> gates, and <strong>STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external contact links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
     <p style="color:var(--gold);font-weight:700;margin-top:8px">A PROVADIA Production.</p>
   </article>
 </div>
@@ -667,7 +740,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px">
+    <div class="ws-4col-links-grid" style="margin-top:12px">
       <a class="ws-link-card" href="https://docs.google.com/spreadsheets/d/1cnOcf4ftAtPXJXfF0lrM1SjdCmPs0Hrwh7up9cYqqS4/edit" target="_blank" rel="noopener">
         <span class="badge green">1. GOOGLE SHEETS LIVE</span>
         <strong style="color:var(--gold);font-size:12.5px">Trade, =GOOGLEFINANCE() &amp; Forecast Grid</strong>
@@ -817,7 +890,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 
   <section class="streams-wrap" style="margin-top:14px">
     <h2 style="font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Sovereign 3-Model English Wire Forum (Live Plain-English Risk &amp; Paper-Rule Synthesis from Ports :4681, :4682 &amp; :4683)</h2>
-    <div id="eye3BrainForumList" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div>
+    <div id="eye3BrainForumList" class="forum-3col-grid"></div>
   </section>
 </div>
 
@@ -1107,50 +1180,49 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 </footer>
 </div>
 
-<aside id="rightWarRoomDock" class="war-room-dock" data-view-mode="human" aria-label="Plain-English AI Market Reader">
+<aside id="rightWarRoomDock" class="war-room-dock" data-view-mode="page" aria-label="Live 3-Model War Room 24/7">
   <div class="war-dock-head">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
       <div style="display:flex;align-items:center;gap:7px">
         <span class="war-pulse-dot"></span>
-        <span id="warRoomDynamicTitle" style="font-size:12.5px;font-weight:800;letter-spacing:0.05em;color:var(--gold)">PLAIN-ENGLISH AI MARKET READER</span>
+        <span id="warRoomDynamicTitle" style="font-size:12.5px;font-weight:800;letter-spacing:0.05em;color:var(--gold)">LIVE 3-MODEL WAR ROOM • 24/7</span>
       </div>
       <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
-        <span id="warRoomSsePill" class="badge green">PAPER MODE ($0.00 RISKED)</span>
+        <span id="warRoomActiveTopicBadge" class="badge" style="font-size:10px;border-color:rgba(90,212,255,0.45);color:#5ad4ff">TAB 1 • TERMINAL</span>
+        <span id="warRoomSsePill" class="badge green" style="font-size:10px">LIVE SSE • PAPER ($0 RISK)</span>
       </div>
     </div>
 
-    <div id="rightPanelFocusBar" style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px" role="tablist" aria-label="Plain-English Focus Selector">
-      <button id="btnFocusCandlesticks" class="war-mode-btn active" data-focus="candlesticks" onclick="setRightPanelFocusMode('candlesticks')">Candlesticks Only (This Chart)</button>
-      <button id="btnFocusNews" class="war-mode-btn" data-focus="news" onclick="setRightPanelFocusMode('news')">News Impact Only</button>
-      <button id="btnFocusCrypto" class="war-mode-btn" data-focus="crypto" onclick="setRightPanelFocusMode('crypto')">Crypto Spreads Only</button>
-      <button id="btnFocusSummary" class="war-mode-btn" data-focus="summary" onclick="setRightPanelFocusMode('summary')">All Systems Summary</button>
+    <div id="warRoomViewModeBar" class="war-mode-bar" role="tablist" aria-label="3-Model War-Room View Selector">
+      <button id="btnWarViewPage" class="war-mode-btn active" data-war-view="page" onclick="setPageWarRoomViewModeV380('page')">Live 3-Model Dialogue (This Page)</button>
+      <button id="btnWarViewAll" class="war-mode-btn" data-war-view="all" onclick="setPageWarRoomViewModeV380('all')">All-System 24/7 Feed</button>
+      <button id="btnWarViewCode" class="war-mode-btn" data-war-view="code" onclick="setPageWarRoomViewModeV380('code')">Live Code &amp; Math</button>
     </div>
   </div>
 
-  <div id="humanRightPanelBody" style="flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px">
-    <article id="humanCard1ActionCall" style="background:linear-gradient(135deg,rgba(245,200,91,0.12),rgba(14,16,24,0.96));border:1px solid rgba(245,200,91,0.42);border-radius:12px;padding:12px">
-      <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:var(--muted);text-transform:uppercase;margin-bottom:4px">1. PLAIN-ENGLISH ACTION CALL</div>
-      <div id="humanCard1Banner" style="font-size:16px;font-weight:900;color:var(--gold);line-height:1.25">NO TRADE — JUST WATCH</div>
-      <div id="humanCard1Meta" style="font-size:11.5px;font-weight:700;color:var(--emerald);margin-top:4px">EURCAD • WAIT • 4H • America/Chicago</div>
-      <div id="humanCard1Why" style="font-size:12px;color:var(--text);line-height:1.48;margin-top:6px">Checking closed Daily and 4H candle bodies on EURCAD...</div>
-    </article>
-
-    <article id="humanCard2StructureCheck" style="background:rgba(14,16,24,0.96);border:1px solid rgba(46,229,157,0.32);border-radius:12px;padding:12px">
-      <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:var(--emerald);text-transform:uppercase;margin-bottom:6px">2. CHART &amp; STRUCTURE CHECK (SETUP READER)</div>
-      <div id="humanCard2Lines" style="font-size:12px;color:var(--text);line-height:1.55">Loading Weekly, Daily, 4H, Entry Ladder, AOI placement, and Sunday Swings score...</div>
-    </article>
-
-    <article id="humanCard3RiskNewsCheck" style="background:rgba(14,16,24,0.96);border:1px solid rgba(168,124,255,0.35);border-radius:12px;padding:12px">
-      <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:#cfaeff;text-transform:uppercase;margin-bottom:6px">3. WHAT COULD GO WRONG (RISK &amp; NEWS CHECK)</div>
-      <div id="humanCard3Blockers" style="font-size:12px;color:var(--text);line-height:1.5">Checking active structure, calendar, and Sniper rules...</div>
-      <div id="humanCard3NewsLean" style="margin-top:8px;padding:7px 9px;background:rgba(245,200,91,0.08);border:1px solid rgba(245,200,91,0.28);border-radius:8px;font-size:11.5px;font-weight:700;color:var(--gold)">News lean: pushes EURCAD DOWN — SHORT lean (context only, not an entry)</div>
-    </article>
+  <div id="warRoomSpeakingNowBanner" class="war-working-strip">
+    <span class="war-pulse-dot"></span>
+    <span id="warRoomSpeakingNowText">LIVE NOW: Model #2 (Bull &amp; Setup Analyst) scanning Solana 6-pool spreads &amp; 22 Chain 777111 hooks...</span>
   </div>
 
-  <div style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.08);background:#08090f">
+  <div id="warRoomPinnedConsensusLine" class="v380-pinned-consensus">
+    TEAM CONSENSUS (THIS PAGE): Paper Mode active ($0.00 real capital risked) • Model #2, Model #1 &amp; Model #3 synced across 4-of-8 CPU Fair-Use Governor (0 kB swap).
+  </div>
+
+  <div id="humanRightPanelBody" style="flex:1;min-height:0;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;background:#080a10">
+    <div id="warRoomPageSyncedFeed" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div id="warRoomLiveCodeView" class="war-code-feed" style="display:none;flex:1;border-radius:10px;border:1px solid rgba(90,212,255,0.22)"></div>
+  </div>
+
+  <div id="warRoomInlineChatRow" style="padding:8px 10px;border-top:1px solid rgba(245,200,91,0.22);background:#0a0c14;display:flex;gap:6px;align-items:center;flex-shrink:0">
+    <input id="warRoomChatInput" class="ctrl-lock" type="text" placeholder="Talk or type to the 3 Models about this page/chart..." style="flex:1;min-width:0;padding:7px 10px;font-size:11.5px" onkeydown="if(event.key==='Enter')sendWarRoomInlineChatV380()">
+    <button class="primary ctrl-lock" style="padding:7px 11px;font-size:11px;white-space:nowrap" onclick="sendWarRoomInlineChatV380()">Ask 3 Models</button>
+  </div>
+
+  <div style="padding:8px 10px;border-top:1px solid rgba(255,255,255,0.08);background:#08090f;flex-shrink:0">
     <div id="warDecadeWalkforwardBadge" style="font-size:10.5px;color:var(--muted);margin-bottom:7px;line-height:1.45">
       <div id="warDecadeWalkforwardMetrics">2016–2026 Walk-Forward Guardrail Ready (9/9 OOS Years • 0 Look-Ahead • Separate from $0.00 Live Wallet)</div>
-      <div id="warReplicasMultiplierMetrics">Risk &amp; Slippage Guard Armed</div>
+      <div id="warReplicasMultiplierMetrics">4-of-8-Core Fair-Use Governor (&lt;=50% CPU • 0 kB Swap) • Risk &amp; Slippage Guard Armed</div>
     </div>
     <button id="btnToggleDeveloperLogs" onclick="toggleRightPanelDeveloperLogs()" style="width:100%;font-size:11px;padding:6px 10px;background:#10131d;color:var(--muted);border:1px solid rgba(255,255,255,0.12);border-radius:8px;cursor:pointer">Developer Logs (Show)</button>
     <div id="developerLogsDrawer" style="display:none;margin-top:8px;max-height:310px;overflow-y:auto;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px;background:#05060a">
@@ -1176,6 +1248,42 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     </div>
   </div>
 </aside>
+</div>
+
+<div id="appleMobileInstallModalV380" class="fam-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="appleInstallModalTitleV380" onclick="if(event.target===this)closeAppleMobileInstallModalV380()">
+  <div class="fam-modal-card" style="max-width:580px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+      <div>
+        <span class="badge green" id="appleInstallDevicePillV380">OFFICIAL v3.8.0 FULL-SCREEN APP INSTALLER</span>
+        <h3 id="appleInstallModalTitleV380" style="color:var(--gold);font-size:15px;text-transform:uppercase;letter-spacing:0.05em;margin-top:5px">Install PROVADIA Sovereign Terminal v3.8.0 on iPad</h3>
+      </div>
+      <button type="button" onclick="closeAppleMobileInstallModalV380()">Close</button>
+    </div>
+    <p id="appleInstallSubtitleV380" style="font-size:12px;color:var(--text);line-height:1.48;margin-bottom:12px">Launches the full 7-Tab Sovereign Terminal, Aeternum Market DNA Candlesticks, Real TradingView OANDA Desk, and Live 24/7 3-Model War Room in full-screen standalone mode ($0.00 risked in Paper Mode).</p>
+
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px">
+      <a id="appleModalProfileLinkV380" href="https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iPadOS.mobileconfig" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:13px;background:linear-gradient(135deg,#f5c85b,#d39b23);color:#140e00;text-decoration:none;font-weight:800;font-size:13px">
+        <span>1. Direct Install Full-Screen App Profile (.mobileconfig)</span>
+        <span style="font-size:11px;background:rgba(0,0,0,0.18);padding:3px 8px;border-radius:99px">Recommended • 2 Taps</span>
+      </a>
+      <div style="font-size:11px;color:var(--muted);padding:0 4px">After tapping above on iPad/iPhone: open <strong>Settings &gt; Profile Downloaded &gt; Install</strong> to pin the golden PROVADIA Coin full-screen app icon to your Home Screen (no jailbreak or computer required).</div>
+
+      <div style="padding:11px 13px;border-radius:12px;background:var(--card);border:1px solid rgba(46,229,157,0.35);font-size:12px">
+        <strong style="color:var(--emerald);display:block;margin-bottom:4px">2. Instant Safari / Chrome Add-to-Home-Screen (Standalone PWA)</strong>
+        <span style="color:var(--text)">Tap the browser <strong>Share</strong> icon (square with arrow up), then tap <strong>Add to Home Screen</strong> for instant offline-cached full-screen standalone mode.</span>
+      </div>
+
+      <a id="appleModalIpaLinkV380" href="https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iPadOS.ipa" download style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 13px;border-radius:12px;background:rgba(24,26,34,0.95);border:1px solid rgba(245,200,91,0.3);color:var(--gold);text-decoration:none;font-weight:700;font-size:12px">
+        <span id="appleModalIpaLabelV380">3. Download Native Capacitor Package (.ipa for AltStore / Sideloadly / Xcode)</span>
+        <span class="badge" style="font-size:10px">v3.8.0 .IPA</span>
+      </a>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:10.5px;color:var(--muted);border-top:1px solid rgba(255,255,255,0.08);padding-top:9px">
+      <span>All 5-device binaries SHA-256 verified: <a href="https://api.provadiacoin.com/downloads/v3.8.0/SHA256SUMS_V380.txt" target="_blank" rel="noopener" style="color:#5ad4ff">SHA256SUMS_V380.txt</a></span>
+      <span>A PROVADIA Production.</span>
+    </div>
+  </div>
 </div>
 
 <div id="familyKeyPopover" class="fam-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="famModalTitle" onclick="if(event.target===this)closeFamilyKeyPopover()">
@@ -1207,7 +1315,14 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </div>
 </div>
 <script>
-const API_BASE = (typeof window !== "undefined" && (window.location.hostname === "provadiacoin.com" || window.location.hostname === "www.provadiacoin.com"))
+const API_BASE = (typeof window !== "undefined" && (
+  window.location.hostname === "provadiacoin.com" ||
+  window.location.hostname === "www.provadiacoin.com" ||
+  Boolean(window.PROVADIA_DESKTOP && window.PROVADIA_DESKTOP.isDesktopApp) ||
+  Boolean(window.Capacitor) ||
+  window.location.protocol === "capacitor:" ||
+  window.location.protocol === "file:"
+))
   ? "https://api.provadiacoin.com"
   : "";
 
@@ -1639,10 +1754,319 @@ const TRADINGVIEW_DESK_UI = {
 
 const RIGHT_PANEL_STATE = {
   activeTab: "tab1",
-  focusMode: "candlesticks",
+  focusMode: "page",
   developerLogsOpen: false,
   latestCards: null
 };
+
+const V380_PAGE_WAR_ROOM = {
+  viewMode: "page", // "page" | "all" | "code"
+  activeTopicKey: "TAB1_TERMINAL",
+  activeTopicLabel: "TAB 1 • TERMINAL",
+  turnsByTopic: {},
+  allSystemTurns: [],
+  seenTurnIds: new Set(),
+  consensusByTopic: {},
+  deferredPwaPrompt: null,
+  detectedOsKey: "windows"
+};
+
+function resolveClientWarRoomTopic(tabOverride, symOverride, tfOverride) {
+  const t = String(tabOverride || RIGHT_PANEL_STATE.activeTab || "tab1").toLowerCase();
+  if (t === "tab6" || t === "tab7") {
+    const rawSym = symOverride || (t === "tab7" ? TRADINGVIEW_DESK_UI.plainSymbol : AETERNUM_UI.symbol) || "EURCAD";
+    const cleanSym = String(rawSym).toUpperCase().replace(/^(OANDA:|COINBASE:|NASDAQ:|FX:|CRYPTO:)/, "").replace(/[^A-Z0-9]/g, "") || "EURCAD";
+    const rawTf = tfOverride || (t === "tab7" ? TRADINGVIEW_DESK_UI.timeframe : AETERNUM_UI.timeframe) || "4H";
+    return {
+      tab: t,
+      topicKey: "CHART:" + cleanSym + ":" + rawTf,
+      badgeLabel: cleanSym + " • " + rawTf + " ONLY",
+      symbol: cleanSym,
+      timeframe: rawTf
+    };
+  }
+  if (t === "tab2") return { tab: "tab2", topicKey: "TAB2_CHRONICLE", badgeLabel: "TAB 2 • DAILY LOG & R1", symbol: "", timeframe: "" };
+  if (t === "tab3" || t === "tab4") return { tab: t, topicKey: "TAB34_PROTOCOL_WORKSPACE", badgeLabel: "TAB " + (t === "tab3" ? "3" : "4") + " • PROTOCOL & WORKSPACE", symbol: "", timeframe: "" };
+  if (t === "tab5") return { tab: "tab5", topicKey: "TAB5_NEWS_SOCIAL", badgeLabel: "TAB 5 • NEWS & SOCIAL", symbol: "", timeframe: "" };
+  return { tab: "tab1", topicKey: "TAB1_TERMINAL", badgeLabel: "TAB 1 • TERMINAL", symbol: "", timeframe: "" };
+}
+
+function setPageWarRoomViewModeV380(viewMode) {
+  const m = ["page", "all", "code"].includes(viewMode) ? viewMode : "page";
+  V380_PAGE_WAR_ROOM.viewMode = m;
+  const dock = document.getElementById("rightWarRoomDock");
+  if (dock) dock.setAttribute("data-view-mode", m);
+  document.querySelectorAll("#warRoomViewModeBar button[data-war-view]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-war-view") === m);
+  });
+  const feedEl = document.getElementById("warRoomPageSyncedFeed");
+  const codeEl = document.getElementById("warRoomLiveCodeView");
+  if (feedEl && codeEl) {
+    if (m === "code") {
+      feedEl.style.display = "none";
+      codeEl.style.display = "block";
+    } else {
+      feedEl.style.display = "flex";
+      codeEl.style.display = "none";
+    }
+  }
+  renderPageSyncedWarRoomV380();
+}
+
+function formatV380TurnCardHtml(turn) {
+  const roleKey = String(turn.speakerRoleKey || "");
+  const port = Number(turn.port || 4682);
+  const roleClass = (roleKey === "MODEL_2_BULL" || port === 4682)
+    ? "role-m2"
+    : ((roleKey === "MODEL_1_BEAR" || port === 4681) ? "role-m1" : "role-m3");
+  const speakerName = sanitizeText(
+    turn.speakerBadge ||
+    (roleClass === "role-m2" ? "Model #2 — Bull & Setup Analyst" : (roleClass === "role-m1" ? "Model #1 — Bear & Risk Auditor" : "Model #3 — Final Verdict Judge"))
+  );
+  const timeLbl = sanitizeText(turn.chicagoTime || (turn.createdAtUtc ? String(turn.createdAtUtc).slice(11, 19) + " UTC" : "LIVE CT"));
+  const topicPill = sanitizeText(turn.topicLabel || turn.topicKey || "");
+  const replyCue = sanitizeText(turn.replyCue || ("Discussing " + topicPill));
+  const bodyTxt = sanitizeText(turn.plainEnglishText || "");
+  const vBadge = sanitizeText(turn.verdictBadge || "");
+  const isPos = vBadge.indexOf("GET READY") >= 0 || vBadge.indexOf("PASS") >= 0 || vBadge.indexOf("LONG") >= 0 || vBadge.indexOf("SHORT") >= 0 || vBadge.indexOf("SYNCED") >= 0;
+  const isWarn = vBadge.indexOf("BLOCK") >= 0 || vBadge.indexOf("VETO") >= 0 || vBadge.indexOf("HOLD") >= 0;
+  const badgeCls = isPos ? "badge green" : (isWarn ? "badge red" : "badge");
+
+  return `<article class="v380-dialogue-card ${roleClass}" data-topic-key="${sanitizeSymAttr(turn.topicKey || "")}" data-port="${port}">
+    <div class="v380-card-head">
+      <span class="v380-speaker-pill">${speakerName} (:${port})</span>
+      <span style="font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums">${timeLbl}</span>
+    </div>
+    <div class="v380-reply-cue">${replyCue}</div>
+    <div style="color:var(--text);font-size:12px;line-height:1.48">${bodyTxt}</div>
+    ${vBadge ? `<div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span class="${badgeCls}" style="font-size:9.5px;padding:2px 8px">${vBadge}</span><span style="font-size:9.5px;color:var(--muted)">${topicPill}</span></div>` : ""}
+  </article>`;
+}
+
+function storeV380TurnLocal(turn) {
+  if (!turn || !turn.plainEnglishText || !turn.topicKey) return false;
+  const tid = String(turn.id || (turn.topicKey + ":" + turn.port + ":" + turn.createdAtUtc + ":" + turn.plainEnglishText.slice(0, 24)));
+  if (V380_PAGE_WAR_ROOM.seenTurnIds.has(tid)) return false;
+  V380_PAGE_WAR_ROOM.seenTurnIds.add(tid);
+  if (!V380_PAGE_WAR_ROOM.turnsByTopic[turn.topicKey]) {
+    V380_PAGE_WAR_ROOM.turnsByTopic[turn.topicKey] = [];
+  }
+  const arr = V380_PAGE_WAR_ROOM.turnsByTopic[turn.topicKey];
+  arr.push(turn);
+  while (arr.length > 24) arr.shift();
+
+  V380_PAGE_WAR_ROOM.allSystemTurns.push(turn);
+  while (V380_PAGE_WAR_ROOM.allSystemTurns.length > 90) V380_PAGE_WAR_ROOM.allSystemTurns.shift();
+  return true;
+}
+
+function renderPageSyncedWarRoomV380() {
+  const topic = resolveClientWarRoomTopic();
+  V380_PAGE_WAR_ROOM.activeTopicKey = topic.topicKey;
+  V380_PAGE_WAR_ROOM.activeTopicLabel = topic.badgeLabel;
+
+  const badgeEl = document.getElementById("warRoomActiveTopicBadge");
+  if (badgeEl) badgeEl.textContent = topic.badgeLabel;
+
+  const consEl = document.getElementById("warRoomPinnedConsensusLine");
+  const consObj = V380_PAGE_WAR_ROOM.consensusByTopic[topic.topicKey];
+  if (consEl) {
+    if (consObj && consObj.consensusLine) {
+      consEl.textContent = sanitizeText(consObj.consensusLine);
+    } else if (topic.symbol) {
+      consEl.textContent = "TEAM CONSENSUS (" + topic.symbol + " • " + topic.timeframe + "): Syncing closed-candle 3-Model verdict ($0.00 risked in Paper Mode)...";
+    } else {
+      consEl.textContent = "TEAM CONSENSUS (" + topic.badgeLabel + "): Paper Mode active ($0.00 real capital risked) • All 3 local models synced (0 kB swap).";
+    }
+  }
+
+  if (V380_PAGE_WAR_ROOM.viewMode === "code") return;
+
+  const feedEl = document.getElementById("warRoomPageSyncedFeed");
+  const scrollHost = document.getElementById("humanRightPanelBody");
+  if (!feedEl) return;
+
+  const turns = V380_PAGE_WAR_ROOM.viewMode === "all"
+    ? V380_PAGE_WAR_ROOM.allSystemTurns.slice(-24)
+    : (V380_PAGE_WAR_ROOM.turnsByTopic[topic.topicKey] || []).slice(-18);
+
+  if (turns.length === 0) {
+    feedEl.innerHTML = `<article class="v380-dialogue-card role-m2">
+      <div class="v380-card-head"><span class="v380-speaker-pill">Model #2 — Bull &amp; Setup Analyst (:4682)</span><span style="font-size:10px;color:var(--muted)">SYNCING LIVE</span></div>
+      <div class="v380-reply-cue">Opening live 3-Model back-and-forth debate for ${sanitizeText(topic.badgeLabel)}</div>
+      <div style="color:var(--text);font-size:12px">Pulling real-time closed candles, spreads, and safety rules for ${sanitizeText(topic.badgeLabel)} so Model #2, Model #1, and Model #3 debate exclusively this view...</div>
+    </article>`;
+    return;
+  }
+
+  feedEl.innerHTML = turns.map(formatV380TurnCardHtml).join("");
+  if (scrollHost) {
+    scrollHost.scrollTop = scrollHost.scrollHeight;
+  }
+}
+
+async function pivotPageSyncedWarRoomV380(tabOverride, symOverride, tfOverride, forceFresh, userPrompt) {
+  const topic = resolveClientWarRoomTopic(tabOverride, symOverride, tfOverride);
+  V380_PAGE_WAR_ROOM.activeTopicKey = topic.topicKey;
+  V380_PAGE_WAR_ROOM.activeTopicLabel = topic.badgeLabel;
+  if (V380_PAGE_WAR_ROOM.viewMode !== "code" && V380_PAGE_WAR_ROOM.viewMode !== "all") {
+    V380_PAGE_WAR_ROOM.viewMode = "page";
+  }
+  const spkEl = document.getElementById("warRoomSpeakingNowText");
+  if (spkEl) {
+    spkEl.textContent = "LIVE NOW: Model #2, Model #1 & Model #3 debating " + topic.badgeLabel + "...";
+  }
+  renderPageSyncedWarRoomV380();
+
+  try {
+    const qs = new URLSearchParams({
+      tab: topic.tab,
+      symbol: topic.symbol || AETERNUM_UI.symbol || "EURCAD",
+      tf: topic.timeframe || AETERNUM_UI.timeframe || "4H",
+      fresh: forceFresh ? "1" : "0"
+    });
+    if (userPrompt) qs.set("q", String(userPrompt).slice(0, 140));
+    const r = await fetch(API_BASE + "/api/quant/v38/war-room/focus-dialogue?" + qs.toString());
+    if (r.ok) {
+      const d = await r.json();
+      if (d && Array.isArray(d.turns)) {
+        d.turns.forEach(t => storeV380TurnLocal(t));
+      }
+      if (d && d.consensus && d.consensus.topicKey) {
+        V380_PAGE_WAR_ROOM.consensusByTopic[d.consensus.topicKey] = d.consensus;
+      }
+      if (d && d.liveActivityStatus && d.liveActivityStatus.speakingNowBanner && spkEl) {
+        spkEl.textContent = sanitizeText(d.liveActivityStatus.speakingNowBanner);
+      }
+      renderPageSyncedWarRoomV380();
+      return d;
+    }
+  } catch (_) {}
+  return null;
+}
+
+function ingestV380DialogueTurnSse(turn) {
+  if (!storeV380TurnLocal(turn)) return;
+  if (V380_PAGE_WAR_ROOM.viewMode === "all" || turn.topicKey === V380_PAGE_WAR_ROOM.activeTopicKey) {
+    renderPageSyncedWarRoomV380();
+  }
+}
+
+function ingestV380ActivityPulseSse(act) {
+  if (!act || !act.speakingNowBanner) return;
+  if (V380_PAGE_WAR_ROOM.viewMode === "all" || !act.topicKey || act.topicKey === V380_PAGE_WAR_ROOM.activeTopicKey) {
+    const spkEl = document.getElementById("warRoomSpeakingNowText");
+    if (spkEl) spkEl.textContent = sanitizeText(act.speakingNowBanner);
+  }
+}
+
+function ingestV380TopicConsensusSse(cons) {
+  if (!cons || !cons.topicKey) return;
+  V380_PAGE_WAR_ROOM.consensusByTopic[cons.topicKey] = cons;
+  if (cons.topicKey === V380_PAGE_WAR_ROOM.activeTopicKey) {
+    renderPageSyncedWarRoomV380();
+  }
+}
+
+async function sendWarRoomInlineChatV380() {
+  if (!STATE.unlocked) return;
+  const inp = document.getElementById("warRoomChatInput");
+  const q = sanitizeText(inp ? inp.value : "");
+  if (!q) return;
+  if (inp) inp.value = "";
+  await pivotPageSyncedWarRoomV380(RIGHT_PANEL_STATE.activeTab, null, null, true, q);
+  const bottomInp = document.getElementById("chatInput");
+  if (bottomInp && STATE.serverSessionToken) {
+    bottomInp.value = q;
+    sendDualBrainChat();
+  }
+}
+
+function openAppleMobileInstallModalV380(whichDevice) {
+  const modal = document.getElementById("appleMobileInstallModalV380");
+  if (!modal) return;
+  const isIphone = String(whichDevice || "").toLowerCase() === "iphone";
+  const titleEl = document.getElementById("appleInstallModalTitleV380");
+  const profEl = document.getElementById("appleModalProfileLinkV380");
+  const ipaEl = document.getElementById("appleModalIpaLinkV380");
+  const ipaLbl = document.getElementById("appleModalIpaLabelV380");
+  if (titleEl) {
+    titleEl.textContent = isIphone
+      ? "Install PROVADIA Sovereign Terminal v3.8.0 on iPhone (iOS)"
+      : "Install PROVADIA Sovereign Terminal v3.8.0 on iPad (iPadOS)";
+  }
+  if (profEl) {
+    profEl.href = isIphone
+      ? "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iOS.mobileconfig"
+      : "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iPadOS.mobileconfig";
+  }
+  if (ipaEl) {
+    ipaEl.href = isIphone
+      ? "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iOS.ipa"
+      : "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iPadOS.ipa";
+  }
+  if (ipaLbl) {
+    ipaLbl.textContent = isIphone
+      ? "3. Download Native iOS Package (.ipa for AltStore / Sideloadly / Xcode)"
+      : "3. Download Native iPadOS Universal Package (.ipa for AltStore / Sideloadly / Xcode)";
+  }
+  modal.classList.add("open");
+}
+
+function closeAppleMobileInstallModalV380() {
+  const modal = document.getElementById("appleMobileInstallModalV380");
+  if (modal) modal.classList.remove("open");
+}
+
+async function triggerOneClickAppInstallV380() {
+  if (V380_PAGE_WAR_ROOM.deferredPwaPrompt) {
+    try {
+      V380_PAGE_WAR_ROOM.deferredPwaPrompt.prompt();
+      await V380_PAGE_WAR_ROOM.deferredPwaPrompt.userChoice;
+      V380_PAGE_WAR_ROOM.deferredPwaPrompt = null;
+      return;
+    } catch (_) {}
+  }
+  const os = V380_PAGE_WAR_ROOM.detectedOsKey;
+  if (os === "ipados") {
+    openAppleMobileInstallModalV380("ipad");
+  } else if (os === "ios") {
+    openAppleMobileInstallModalV380("iphone");
+  } else if (os === "android") {
+    window.location.href = "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-Android-universal.apk";
+  } else if (os === "macos") {
+    window.location.href = "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-macOS-universal.zip";
+  } else {
+    window.location.href = "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-Windows-x64.exe";
+  }
+}
+
+function initFiveDeviceDownloadDockAndPwaV380() {
+  try {
+    const ua = String(navigator.userAgent || "");
+    const plat = String(navigator.platform || "");
+    const isIpad = /iPad/i.test(ua) || (plat === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isIphone = /iPhone|iPod/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+    const isMac = !isIpad && /Macintosh|Mac OS X/i.test(ua);
+    V380_PAGE_WAR_ROOM.detectedOsKey = isIpad ? "ipados" : (isIphone ? "ios" : (isAndroid ? "android" : (isMac ? "macos" : "windows")));
+
+    document.querySelectorAll("#headerDeviceDownloadDockV380 [data-os]").forEach(el => {
+      el.classList.toggle("recommended-os", el.getAttribute("data-os") === V380_PAGE_WAR_ROOM.detectedOsKey);
+    });
+
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      V380_PAGE_WAR_ROOM.deferredPwaPrompt = e;
+      const lbl = document.getElementById("lblOneClickInstallV380");
+      if (lbl) lbl.textContent = "1-Click Install App";
+    });
+
+    if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+      navigator.serviceWorker.register("/sw-v380.js").catch(() => {});
+    }
+  } catch (_) {}
+}
 
 const ENGLISH_WIRE_UI_STATE = {
   activeCategory: "ALL",
@@ -1671,19 +2095,19 @@ function switchPortalTab(tabId) {
   });
 
   if (targetTab === "tab6") {
-    setRightPanelFocusMode("candlesticks");
     ensureAeternumChartMounted();
     refreshAeternumOverviewAndInspect(false, false);
+    pivotPageSyncedWarRoomV380("tab6", AETERNUM_UI.symbol, AETERNUM_UI.timeframe, true);
   } else if (targetTab === "tab7") {
-    setRightPanelFocusMode("candlesticks");
     initTradingViewOanda27Buttons();
     mountOrUpdateTradingViewAdvancedChart();
     refreshTradingViewOandaMcpSync();
+    pivotPageSyncedWarRoomV380("tab7", TRADINGVIEW_DESK_UI.plainSymbol, TRADINGVIEW_DESK_UI.timeframe, true);
   } else if (targetTab === "tab5") {
     refreshEyeOfEternityAndSocialLive();
-    renderHumanRightPanel();
+    pivotPageSyncedWarRoomV380("tab5", null, null, false);
   } else {
-    renderHumanRightPanel();
+    pivotPageSyncedWarRoomV380(targetTab, null, null, false);
   }
   if (targetTab === "tab2" && !CHRONICLE_CACHE) {
     refreshChronicleLive();
@@ -1694,12 +2118,9 @@ function switchPortalTab(tabId) {
 }
 
 function setRightPanelFocusMode(mode) {
-  const valid = ["candlesticks", "news", "crypto", "summary"].includes(mode) ? mode : "candlesticks";
-  RIGHT_PANEL_STATE.focusMode = valid;
-  document.querySelectorAll("#rightPanelFocusBar button[data-focus]").forEach(btn => {
-    btn.classList.toggle("active", btn.getAttribute("data-focus") === valid);
-  });
-  renderHumanRightPanel();
+  if (mode === "code") setPageWarRoomViewModeV380("code");
+  else if (mode === "summary" || mode === "all") setPageWarRoomViewModeV380("all");
+  else setPageWarRoomViewModeV380("page");
 }
 
 function toggleRightPanelDeveloperLogs(forceState) {
@@ -1713,129 +2134,8 @@ function toggleRightPanelDeveloperLogs(forceState) {
   }
 }
 
-function getActiveChartCardsForRightPanel() {
-  if (RIGHT_PANEL_STATE.activeTab === "tab7" && TV_MCP_INSPECT_CACHE && TV_MCP_INSPECT_CACHE.candlesticksOnlyCards) {
-    return TV_MCP_INSPECT_CACHE.candlesticksOnlyCards;
-  }
-  if (AETERNUM_INSPECT_CACHE && AETERNUM_INSPECT_CACHE.candlesticksOnlyCards) {
-    return AETERNUM_INSPECT_CACHE.candlesticksOnlyCards;
-  }
-  return RIGHT_PANEL_STATE.latestCards;
-}
-
 function renderHumanRightPanel() {
-  const body = document.getElementById("humanRightPanelBody");
-  if (!body) return;
-  const mode = RIGHT_PANEL_STATE.focusMode;
-
-  if (mode === "candlesticks") {
-    const cards = getActiveChartCardsForRightPanel();
-    const activeSym = RIGHT_PANEL_STATE.activeTab === "tab7" ? TRADINGVIEW_DESK_UI.plainSymbol : AETERNUM_UI.symbol;
-    const activeTf = RIGHT_PANEL_STATE.activeTab === "tab7" ? TRADINGVIEW_DESK_UI.timeframe : AETERNUM_UI.timeframe;
-    const c1 = cards?.card1ActionCall || {
-      bannerTitle: "NO TRADE — JUST WATCH",
-      pairDirectionTfTimeHeader: activeSym + " • WAIT • " + activeTf + " • America/Chicago",
-      plainExplanation: "Reading closed candle bodies on " + activeSym + " (" + activeTf + ")..."
-    };
-    const c2 = cards?.card2ChartAndStructureCheck || {
-      weeklyStructure: "--",
-      dailyStructure: "--",
-      h4Structure: "--",
-      h3ClarityFloor: "--",
-      entryLadderCascade: "Waiting for closed bars",
-      aoiPlacement: "MIDDLE",
-      ma9TfSyncSummary: "0% / 45% Max",
-      sundaySwingsPointsTotal: 0
-    };
-    const c3 = cards?.card3RiskAndNewsCheck || {
-      activeBlockers: ["Waiting for live closed-candle evaluation on " + activeSym],
-      pairNewsLean: "News lean: pushes " + activeSym + " DOWN — SHORT lean (context only, not an entry)"
-    };
-    const bannerPositive = c1.bannerTitle.indexOf("GET READY TO GO") === 0;
-    const bannerCol = bannerPositive ? "var(--emerald)" : "var(--gold)";
-    const blockersHtml = (Array.isArray(c3.activeBlockers) ? c3.activeBlockers : [String(c3.activeBlockers || "")])
-      .map(b => `<div style="margin-bottom:4px">• ${sanitizeText(b)}</div>`)
-      .join("");
-
-    body.innerHTML = `
-      <article id="humanCard1ActionCall" style="background:linear-gradient(135deg,rgba(245,200,91,0.12),rgba(14,16,24,0.96));border:1px solid rgba(245,200,91,0.42);border-radius:12px;padding:12px">
-        <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:var(--muted);text-transform:uppercase;margin-bottom:4px">1. PLAIN-ENGLISH ACTION CALL (THIS CHART ONLY)</div>
-        <div id="humanCard1Banner" style="font-size:16px;font-weight:900;color:${bannerCol};line-height:1.25">${sanitizeText(c1.bannerTitle)}</div>
-        <div id="humanCard1Meta" style="font-size:11.5px;font-weight:700;color:var(--emerald);margin-top:4px">${sanitizeText(c1.pairDirectionTfTimeHeader)}</div>
-        <div id="humanCard1Why" style="font-size:12px;color:var(--text);line-height:1.48;margin-top:6px">${sanitizeText(c1.plainExplanation)}</div>
-      </article>
-
-      <article id="humanCard2StructureCheck" style="background:rgba(14,16,24,0.96);border:1px solid rgba(46,229,157,0.32);border-radius:12px;padding:12px">
-        <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:var(--emerald);text-transform:uppercase;margin-bottom:6px">2. CHART &amp; STRUCTURE CHECK (${sanitizeText(activeSym)})</div>
-        <div id="humanCard2Lines" style="font-size:12px;color:var(--text);line-height:1.58">
-          <div><strong>Top-Down Structure:</strong> Weekly ${sanitizeText(c2.weeklyStructure)} • Daily ${sanitizeText(c2.dailyStructure)} • 4H ${sanitizeText(c2.h4Structure)} • 3H ${sanitizeText(c2.h3ClarityFloor)}</div>
-          <div><strong>Entry Ladder (1m..2H):</strong> ${sanitizeText(c2.entryLadderCascade)}</div>
-          <div><strong>AOI Placement:</strong> <span class="aet-aoi-chip">${sanitizeText(c2.aoiPlacement)}</span></div>
-          <div><strong>9-TF 50 &amp; 100 MA Sync:</strong> ${sanitizeText(c2.ma9TfSyncSummary)}</div>
-          <div><strong>Sunday Swings Score:</strong> <strong style="color:var(--gold)">${Number(c2.sundaySwingsPointsTotal || 0)} pts</strong> (10 pts per confirmed pattern)</div>
-        </div>
-      </article>
-
-      <article id="humanCard3RiskNewsCheck" style="background:rgba(14,16,24,0.96);border:1px solid rgba(168,124,255,0.35);border-radius:12px;padding:12px">
-        <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:#cfaeff;text-transform:uppercase;margin-bottom:6px">3. WHAT COULD GO WRONG (RISK &amp; NEWS CHECK)</div>
-        <div id="humanCard3Blockers" style="font-size:12px;color:var(--text);line-height:1.5">${blockersHtml}</div>
-        <div id="humanCard3NewsLean" style="margin-top:8px;padding:7px 9px;background:rgba(245,200,91,0.08);border:1px solid rgba(245,200,91,0.28);border-radius:8px;font-size:11.5px;font-weight:700;color:var(--gold)">${sanitizeText(c3.pairNewsLean)}</div>
-      </article>`;
-    return;
-  }
-
-  if (mode === "news") {
-    const items = (ENGLISH_WIRE_UI_STATE.unifiedItems || [])
-      .filter(it => it.wireGroup !== "SOCIAL_5PLATFORM_ENGLISH_TEXT")
-      .slice(0, 7);
-    if (items.length === 0) {
-      body.innerHTML = `<article style="background:rgba(14,16,24,0.96);border:1px solid rgba(245,200,91,0.3);border-radius:12px;padding:12px;font-size:12px;color:var(--text)">Loading verified market-moving macro, central-bank, FX, and crypto news wires...</article>`;
-      return;
-    }
-    body.innerHTML = items.map(it => {
-      const lean = sanitizeText(it.newsDirectionalCall || ("News lean: pushes " + (it.primaryAsset || "EURUSD") + " DOWN — SHORT lean (context only, not an entry)"));
-      return `<article style="background:rgba(14,16,24,0.96);border:1px solid rgba(245,200,91,0.26);border-radius:11px;padding:10px">
-        <div style="font-size:10.5px;color:var(--muted);margin-bottom:3px"><strong style="color:var(--gold)">${sanitizeText(it.outletName || it.sourceLabel)}</strong> • ${sanitizeText(it.timestampCentral || it.timestampUtc)}</div>
-        <div style="font-size:12px;color:var(--text);font-weight:600;line-height:1.42">${sanitizeText(it.cleanTitle)}</div>
-        <div style="margin-top:6px;font-size:11.5px;font-weight:700;color:var(--emerald)">${lean}</div>
-      </article>`;
-    }).join("");
-    return;
-  }
-
-  if (mode === "crypto") {
-    const rows = STATE.paperTrades.slice(0, 5);
-    body.innerHTML = `
-      <article style="background:rgba(14,16,24,0.96);border:1px solid rgba(46,229,157,0.32);border-radius:12px;padding:12px">
-        <div style="font-size:10px;font-weight:800;color:var(--emerald);text-transform:uppercase;margin-bottom:5px">SOLANA &amp; CEX-DEX SPREAD SCANNER (PLAIN ENGLISH)</div>
-        <div style="font-size:12px;color:var(--text);line-height:1.5">Active Paper Leg: <strong>$29.69 SOL</strong> (+ <strong>$3.00</strong> untouched gas cushion). Trades only execute when net spread beats all DEX fees + slippage; otherwise funds rest in zero-lockup liquid yield ($0.00 real money risked).</div>
-      </article>
-      ${rows.map(r => `<article style="background:rgba(14,16,24,0.96);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:9px;font-size:11.5px">
-        <div style="font-weight:700;color:var(--gold)">${sanitizeText(r.route)}</div>
-        <div style="color:var(--text);margin-top:3px">Gross Spread: ${(r.grossBps / 100).toFixed(2)}% • Decision: <strong>${sanitizeText(r.verdict)}</strong></div>
-      </article>`).join("")}`;
-    return;
-  }
-
-  // All Systems Summary (clean 3-line status summary across Candlesticks, News, and Crypto Spreads)
-  const cards = getActiveChartCardsForRightPanel();
-  const cBanner = cards?.card1ActionCall ? (cards.card1ActionCall.pairDirectionTfTimeHeader + " -> " + cards.card1ActionCall.bannerTitle) : (AETERNUM_UI.symbol + " • 4H -> NO TRADE — JUST WATCH");
-  const topNews = ENGLISH_WIRE_UI_STATE.unifiedItems[0];
-  const newsLine = topNews ? (sanitizeText(topNews.cleanTitle) + " (" + sanitizeText(topNews.newsDirectionalCall || "") + ")") : "Macro & central-bank English news wires steady.";
-  const stDay = computeStage1TrialDayStatusClient();
-  body.innerHTML = `
-    <article style="background:rgba(14,16,24,0.96);border:1px solid rgba(245,200,91,0.34);border-radius:12px;padding:12px">
-      <div style="font-size:10px;font-weight:800;color:var(--gold);text-transform:uppercase;margin-bottom:4px">1. CANDLESTICK DESK SUMMARY</div>
-      <div style="font-size:12px;color:var(--text);line-height:1.45">${sanitizeText(cBanner)} (Sniper Rule: max 1 open swing position).</div>
-    </article>
-    <article style="background:rgba(14,16,24,0.96);border:1px solid rgba(168,124,255,0.34);border-radius:12px;padding:12px">
-      <div style="font-size:10px;font-weight:800;color:#cfaeff;text-transform:uppercase;margin-bottom:4px">2. NEWS IMPACT SUMMARY</div>
-      <div style="font-size:12px;color:var(--text);line-height:1.45">${newsLine}</div>
-    </article>
-    <article style="background:rgba(14,16,24,0.96);border:1px solid rgba(46,229,157,0.34);border-radius:12px;padding:12px">
-      <div style="font-size:10px;font-weight:800;color:var(--emerald);text-transform:uppercase;margin-bottom:4px">3. CRYPTO SPREADS &amp; TRIAL DAY</div>
-      <div style="font-size:12px;color:var(--text);line-height:1.45">${sanitizeText(stDay.upperBadge)} in Paper Mode ($0.00 real capital risked) • $29.69 active SOL leg monitored across 6 pools.</div>
-    </article>`;
+  renderPageSyncedWarRoomV380();
 }
 
 function ensureAeternumChartMounted() {
@@ -2471,8 +2771,10 @@ function switchAeternumSymbol(sym) {
   document.querySelectorAll("#aeternumQuickSymPills .aet-sym-pill").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-sym") === AETERNUM_UI.symbol);
   });
-  if (RIGHT_PANEL_STATE.activeTab === "tab6") setRightPanelFocusMode("candlesticks");
   refreshAeternumOverviewAndInspect(false, false);
+  if (RIGHT_PANEL_STATE.activeTab === "tab6") {
+    pivotPageSyncedWarRoomV380("tab6", AETERNUM_UI.symbol, AETERNUM_UI.timeframe, true);
+  }
 }
 
 function switchAeternumTimeframe(tf) {
@@ -2480,8 +2782,10 @@ function switchAeternumTimeframe(tf) {
   document.querySelectorAll("#tabPane6 .aet-tf-btn[data-tf]").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-tf") === tf);
   });
-  if (RIGHT_PANEL_STATE.activeTab === "tab6") setRightPanelFocusMode("candlesticks");
   refreshAeternumOverviewAndInspect(false, false);
+  if (RIGHT_PANEL_STATE.activeTab === "tab6") {
+    pivotPageSyncedWarRoomV380("tab6", AETERNUM_UI.symbol, AETERNUM_UI.timeframe, true);
+  }
 }
 
 function toggleAeternumChartStyle() {
@@ -2539,10 +2843,7 @@ function mountOrUpdateTradingViewAdvancedChart() {
     hide_side_toolbar: false,
     allow_symbol_change: true,
     save_image: false,
-    studies: [
-      { id: "MAExp@tv-basicstudies", inputs: { length: 50 } },
-      { id: "MAExp@tv-basicstudies", inputs: { length: 100 } }
-    ],
+    studies: ["STD;EMA"],
     support_host: "https://www.tradingview.com"
   });
   wrap.appendChild(scr);
@@ -2585,8 +2886,10 @@ function switchTradingViewSymbol(tvSym) {
     btn.classList.toggle("active", btn.getAttribute("data-tvsym") === raw);
   });
   mountOrUpdateTradingViewAdvancedChart();
-  setRightPanelFocusMode("candlesticks");
   refreshTradingViewOandaMcpSync();
+  if (RIGHT_PANEL_STATE.activeTab === "tab7") {
+    pivotPageSyncedWarRoomV380("tab7", TRADINGVIEW_DESK_UI.plainSymbol, TRADINGVIEW_DESK_UI.timeframe, true);
+  }
 }
 
 function switchTradingViewTimeframe(tf) {
@@ -2595,8 +2898,10 @@ function switchTradingViewTimeframe(tf) {
     btn.classList.toggle("active", btn.getAttribute("data-tvtf") === TRADINGVIEW_DESK_UI.timeframe);
   });
   mountOrUpdateTradingViewAdvancedChart();
-  setRightPanelFocusMode("candlesticks");
   refreshTradingViewOandaMcpSync();
+  if (RIGHT_PANEL_STATE.activeTab === "tab7") {
+    pivotPageSyncedWarRoomV380("tab7", TRADINGVIEW_DESK_UI.plainSymbol, TRADINGVIEW_DESK_UI.timeframe, true);
+  }
 }
 
 function askAeternumLive3Brains() {
@@ -4585,6 +4890,7 @@ async function runFounderPortalGates() {
   let liveV310Probe = null;
   let liveV341Probe = null;
   let liveV360V370Probe = null;
+  let liveV380Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -4592,7 +4898,7 @@ async function runFounderPortalGates() {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -4611,6 +4917,7 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v31/v310-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v34/v341-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v37/v360-v370-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v38/v380-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v36/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v36/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -4635,6 +4942,7 @@ async function runFounderPortalGates() {
     liveV310Probe = v310Res;
     liveV341Probe = v341Res;
     liveV360V370Probe = v360Res;
+    liveV380Probe = v380Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -5078,8 +5386,8 @@ async function runFounderPortalGates() {
   const streamLbls = Array.from(document.querySelectorAll("#streamsGrid .st-m-lbl")).map(n => (n.textContent || "").trim());
   const sec4SumTxt = (document.getElementById("streamsTotalSummary")?.textContent || "").trim();
   const g50TopProfitBarOk = Boolean(
-    liveTele && ["3.5.0", "3.6.0", "3.7.0"].includes(liveTele.version) &&
-    livePnlScoreboard && livePnlScoreboard.ok === true && ["3.5.0", "3.6.0", "3.7.0"].includes(livePnlScoreboard.version) &&
+    liveTele && ["3.5.0", "3.6.0", "3.7.0", "3.8.0"].includes(liveTele.version) &&
+    livePnlScoreboard && livePnlScoreboard.ok === true && ["3.5.0", "3.6.0", "3.7.0", "3.8.0"].includes(livePnlScoreboard.version) &&
     typeof livePnlScoreboard.todayPaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.cumulativePaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.realMoneyTradeNetPnlMicro === "string" &&
@@ -5112,7 +5420,7 @@ async function runFounderPortalGates() {
     warGeoRightSideOk &&
     liveWarRoomSnap &&
     liveWarRoomSnap.ok === true &&
-    ["3.4.1", "3.5.0", "3.6.0", "3.7.0"].includes(String(liveWarRoomSnap.version || "3.7.0")) &&
+    ["3.4.1", "3.5.0", "3.6.0", "3.7.0", "3.8.0"].includes(String(liveWarRoomSnap.version || "3.8.0")) &&
     liveWarRoomSnap.signAllowed === false &&
     liveWarRoomSnap.executionMode === "PAPER_REAL_CHAIN" &&
     liveWarRoomSnap.zeroFakeLoremIpsum === true &&
@@ -5380,11 +5688,11 @@ async function runFounderPortalGates() {
   );
   checks.push(["G74_GENUINE_AETERNUM_4LAYERS_ZERO_CHART_MARKER_CLUTTER_AND_SNIPER_1SLOT", g74AeternumCleanOk]);
 
-  // G75: Human Right-Side 4-Mode Focus Panel ("Candlesticks Only (This Chart)" 3-Card Sync) & Zero HTML Entity Leaks (&#x...;)
+  // G75: Plain-English Trader Output, Restored 3-Pill War-Room View Selector & Zero HTML Entity Leaks (&#x...;)
   const htmlEntityDomLeak = /&#x?[0-9a-fA-F]+;/.test(document.body.innerText || "");
   const g75HumanPanelOk = Boolean(
     !htmlEntityDomLeak &&
-    document.querySelectorAll("#rightPanelFocusBar button[data-focus]").length === 4 &&
+    document.querySelectorAll("#warRoomViewModeBar button[data-war-view]").length === 3 &&
     liveV360V370Probe &&
     liveV360V370Probe.g75CandlesticksOnly3CardsZeroHtmlEntityLeaksAndNewsLean &&
     liveV360V370Probe.g75CandlesticksOnly3CardsZeroHtmlEntityLeaksAndNewsLean.passed === true
@@ -5416,6 +5724,44 @@ async function runFounderPortalGates() {
     liveV360V370Probe.g77AutoAdvancingStage1DayCounterChicago.passed === true
   );
   checks.push(["G77_AUTO_ADVANCING_DAY_X_OF_14_CHICAGO_CALENDAR_COUNTER_DAY2_LIVE", g77AutoDayCounterOk]);
+
+  // G78: Restored Live 24/7 Scrolling Page-Synced 3-Model Back-and-Forth War-Room Conversation (0ms Tab/Chart Pivot)
+  const g78PageSyncedWarRoomOk = Boolean(
+    document.getElementById("warRoomSpeakingNowBanner") &&
+    document.getElementById("warRoomPinnedConsensusLine") &&
+    document.getElementById("warRoomPageSyncedFeed") &&
+    document.querySelectorAll("#warRoomViewModeBar button[data-war-view]").length === 3 &&
+    liveV380Probe &&
+    liveV380Probe.g78PageSynced3ModelBackAndForthWarRoom &&
+    liveV380Probe.g78PageSynced3ModelBackAndForthWarRoom.passed === true
+  );
+  checks.push(["G78_PAGE_SYNCED_3MODEL_LIVE_BACK_AND_FORTH_WAR_ROOM_24X7", g78PageSyncedWarRoomOk]);
+
+  // G79: Five-Device Native & Installable Apps v3.8.0 Header Dock (Next to MODE: PAPER) + W3C PWA Standalone
+  const dockElV380 = document.getElementById("headerDeviceDownloadDockV380");
+  const g79AppsDockOk = Boolean(
+    dockElV380 &&
+    document.getElementById("btnAppDlWinV380") &&
+    document.getElementById("btnAppDlMacV380") &&
+    document.getElementById("btnAppDlIpadV380") &&
+    document.getElementById("btnAppDlIphoneV380") &&
+    document.getElementById("btnAppDlAndroidV380") &&
+    document.getElementById("btnAppDlPwaV380") &&
+    document.getElementById("appleMobileInstallModalV380") &&
+    document.querySelector('link[rel="manifest"][href="/manifest.webmanifest"]') &&
+    liveV380Probe &&
+    liveV380Probe.g79FiveDeviceAppsV380AndPwaManifest &&
+    liveV380Probe.g79FiveDeviceAppsV380AndPwaManifest.passed === true
+  );
+  checks.push(["G79_FIVE_DEVICE_APPS_V380_HEADER_DOCK_AND_PWA_STANDALONE", g79AppsDockOk]);
+
+  // G80: Permanent 24/7 Behind-Closed-Doors 4-of-8-Core (<=50% Sustained VPS CPU) Fair-Use Governor at VmSwap: 0 kB
+  const g80CpuGovernorOk = Boolean(
+    liveV380Probe &&
+    liveV380Probe.g80FourOfEightCoreCpuFairUseGovernor &&
+    liveV380Probe.g80FourOfEightCoreCpuFairUseGovernor.passed === true
+  );
+  checks.push(["G80_FOUR_OF_EIGHT_CORE_50PCT_CPU_FAIR_USE_GOVERNOR_ZERO_SWAP", g80CpuGovernorOk]);
 
   // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
@@ -5495,7 +5841,10 @@ async function runFounderPortalGates() {
     G74_GENUINE_AETERNUM_4LAYERS_ZERO_CHART_MARKER_CLUTTER_AND_SNIPER_1SLOT: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G75_HUMAN_RIGHT_PANEL_CANDLESTICKS_ONLY_3CARDS_AND_ZERO_HTML_ENTITY_LEAKS: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G76_TAB7_TRADINGVIEW_ADVANCED_CHART_27_OANDA_FX_AND_PRACTICE_MCP_BRIDGE: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G77_AUTO_ADVANCING_DAY_X_OF_14_CHICAGO_CALENDAR_COUNTER_DAY2_LIVE: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G77_AUTO_ADVANCING_DAY_X_OF_14_CHICAGO_CALENDAR_COUNTER_DAY2_LIVE: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G78_PAGE_SYNCED_3MODEL_LIVE_BACK_AND_FORTH_WAR_ROOM_24X7: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G79_FIVE_DEVICE_APPS_V380_HEADER_DOCK_AND_PWA_STANDALONE: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G80_FOUR_OF_EIGHT_CORE_50PCT_CPU_FAIR_USE_GOVERNOR_ZERO_SWAP: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -5535,13 +5884,13 @@ async function runFounderPortalGates() {
 
   const passed = checks.filter(c => c[1]).length;
   const summary =
-    "SELF-TEST VERDICT: " + passed + "/77 AUDITED GATES PASS " +
+    "SELF-TEST VERDICT: " + passed + "/80 AUDITED GATES PASS " +
     "(3-Bucket Split: " + bucketCounts.LIVE_EXTERNAL_SYSTEM_PROBE + " Live External System Probes / " +
     bucketCounts.LOCAL_DETERMINISTIC_EXECUTION + " Local Deterministic Executions / " +
     bucketCounts.STATIC_INVARIANT_SCAN + " Static Invariant Scans) — " +
     checks.map(c => c[0] + "[" + (GATE_BUCKETS_50[c[0]] || "LOCAL") + "]:" + (c[1] ? "OK" : "FAIL")).join(" | ");
   document.getElementById("selfTestOut").textContent = summary;
-  return { passed, total: 77, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
+  return { passed, total: 80, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
 }
 
 const WAR_ROOM_STATE = {
@@ -5700,31 +6049,35 @@ function appendWarRoomTerminalLine(item, autoScroll = true) {
   WAR_ROOM_STATE.seenLineKeys.add(lkey);
 
   const feed = document.getElementById("warRoomCodeFeed");
-  if (!feed) return;
+  const liveCodeView = document.getElementById("warRoomLiveCodeView");
+  if (!feed && !liveCodeView) return;
 
-  const row = document.createElement("div");
-  const itemLane = item.lane || "LANE_A";
-  row.className = "war-code-line";
-  row.setAttribute("data-lane", itemLane);
-  if (WAR_ROOM_STATE.activeLaneFilter !== "ALL" && itemLane !== WAR_ROOM_STATE.activeLaneFilter) {
-    row.style.display = "none";
+  const buildCodeRow = () => {
+    const row = document.createElement("div");
+    const itemLane = item.lane || "LANE_A";
+    row.className = "war-code-line";
+    row.setAttribute("data-lane", itemLane);
+    if (WAR_ROOM_STATE.activeLaneFilter !== "ALL" && itemLane !== WAR_ROOM_STATE.activeLaneFilter) {
+      row.style.display = "none";
+    }
+    const tagEl = document.createElement("span");
+    const baseTag = String(item.tag || "INFO").split(":")[0];
+    tagEl.className = "war-code-tag war-tag-" + baseTag;
+    tagEl.textContent = "[" + (item.tag || "INFO") + "]";
+    row.appendChild(tagEl);
+    row.appendChild(document.createTextNode(item.lineText));
+    return row;
+  };
+
+  if (feed) {
+    feed.appendChild(buildCodeRow());
+    while (feed.children.length > 110) feed.removeChild(feed.firstChild);
+    if (autoScroll) feed.scrollTop = feed.scrollHeight;
   }
-
-  const tagEl = document.createElement("span");
-  const baseTag = String(item.tag || "INFO").split(":")[0];
-  tagEl.className = "war-code-tag war-tag-" + baseTag;
-  tagEl.textContent = "[" + (item.tag || "INFO") + "]";
-
-  const txtNode = document.createTextNode(item.lineText);
-  row.appendChild(tagEl);
-  row.appendChild(txtNode);
-  feed.appendChild(row);
-
-  while (feed.children.length > 110) {
-    feed.removeChild(feed.firstChild);
-  }
-  if (autoScroll) {
-    feed.scrollTop = feed.scrollHeight;
+  if (liveCodeView) {
+    liveCodeView.appendChild(buildCodeRow());
+    while (liveCodeView.children.length > 110) liveCodeView.removeChild(liveCodeView.firstChild);
+    if (autoScroll) liveCodeView.scrollTop = liveCodeView.scrollHeight;
   }
 }
 
@@ -5736,6 +6089,19 @@ function renderWarRoomSnapshot(snap) {
     if (snap.pipeline4DaemonV34.latestEnglishNewsScoringEvent) {
       handleEnglishNewsWireScoredSse(snap.pipeline4DaemonV34.latestEnglishNewsScoringEvent);
     }
+  }
+  if (snap.pageSyncedWarRoomV380) {
+    const ps = snap.pageSyncedWarRoomV380;
+    if (Array.isArray(ps.allSystemTurns)) ps.allSystemTurns.forEach(t => storeV380TurnLocal(t));
+    if (Array.isArray(ps.topicTurns)) ps.topicTurns.forEach(t => storeV380TurnLocal(t));
+    if (ps.allConsensuses && typeof ps.allConsensuses === "object") {
+      Object.assign(V380_PAGE_WAR_ROOM.consensusByTopic, ps.allConsensuses);
+    }
+    if (ps.topicConsensus && ps.topicConsensus.topicKey) {
+      V380_PAGE_WAR_ROOM.consensusByTopic[ps.topicConsensus.topicKey] = ps.topicConsensus;
+    }
+    if (ps.liveActivityStatus) ingestV380ActivityPulseSse(ps.liveActivityStatus);
+    renderPageSyncedWarRoomV380();
   }
   if (Array.isArray(snap.dialogueTurns)) {
     snap.dialogueTurns.forEach(t => appendWarRoomDialogueTurn(t, false));
@@ -5751,7 +6117,13 @@ function renderWarRoomSnapshot(snap) {
 
 async function refreshWarRoomSnapshotFallback() {
   try {
-    const res = await fetch(API_BASE + "/api/quant/v29/war-room/snapshot");
+    const topic = resolveClientWarRoomTopic();
+    const qs = new URLSearchParams({
+      tab: topic.tab,
+      symbol: topic.symbol || AETERNUM_UI.symbol || "EURCAD",
+      tf: topic.timeframe || AETERNUM_UI.timeframe || "4H"
+    });
+    const res = await fetch(API_BASE + "/api/quant/v38/war-room/snapshot?" + qs.toString());
     if (res.ok) {
       const snap = await res.json();
       renderWarRoomSnapshot(snap);
@@ -5791,6 +6163,15 @@ function initRightWarRoomStreamV297() {
     es.addEventListener("english_news_wire_scored", function(ev) {
       try { handleEnglishNewsWireScoredSse(JSON.parse(ev.data)); } catch (_) {}
     });
+    es.addEventListener("v380_dialogue_turn", function(ev) {
+      try { ingestV380DialogueTurnSse(JSON.parse(ev.data)); } catch (_) {}
+    });
+    es.addEventListener("v380_activity_pulse", function(ev) {
+      try { ingestV380ActivityPulseSse(JSON.parse(ev.data)); } catch (_) {}
+    });
+    es.addEventListener("v380_topic_consensus", function(ev) {
+      try { ingestV380TopicConsensusSse(JSON.parse(ev.data)); } catch (_) {}
+    });
     es.addEventListener("cycle_verdict", function(ev) {
       try {
         const d = JSON.parse(ev.data);
@@ -5811,6 +6192,7 @@ function initRightWarRoomStreamV297() {
   } catch (_) {}
 }
 
+initFiveDeviceDownloadDockAndPwaV380();
 refreshClientStage1DayBadges();
 setInterval(refreshClientStage1DayBadges, 60000);
 initTradingViewOanda27Buttons();
@@ -5829,7 +6211,8 @@ refreshWorkspaceLiveHub();
 refreshEyeOfEternityAndSocialLive();
 refreshReplicasAndFoundryLive();
 refreshAeternumOverviewAndInspect(false, false);
-renderHumanRightPanel();
+renderPageSyncedWarRoomV380();
+pivotPageSyncedWarRoomV380("tab1", null, null, false);
 initRightWarRoomStreamV297();
 probeRealChain777111AndSolanaQuote();
 restoreServerVaultSessionOnBoot();

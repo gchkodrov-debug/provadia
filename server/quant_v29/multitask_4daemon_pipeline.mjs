@@ -486,7 +486,8 @@ export function createMultiTask4DaemonPipeline({
         await runSingleLaneBAndLaneCPipelineCycle({ fastNeural: true });
       } catch {}
       if (stopped) break;
-      await new Promise((r) => setTimeout(r, 3200));
+      // v3.8.0 Fair-Use 4-of-8-Core Governor: steady 15s 24/7 background cadence behind closed doors
+      await new Promise((r) => setTimeout(r, 15_000));
     }
   }
 

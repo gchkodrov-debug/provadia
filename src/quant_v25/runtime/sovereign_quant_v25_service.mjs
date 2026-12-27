@@ -90,6 +90,7 @@ import {
   buildClean2dEnglishCandleMarkers,
 } from '../../../server/quant_v29/aeternum_4d_ideogram_alphabet.mjs';
 import { createMultiTask4DaemonPipeline } from '../../../server/quant_v29/multitask_4daemon_pipeline.mjs';
+import { createPageSynced3ModelWarRoomCoordinator } from '../../../server/quant_v29/page_synced_3model_war_room.mjs';
 import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
@@ -99,7 +100,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '3.7.0';
+export const VERSION = '3.8.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -2718,6 +2719,18 @@ export function createSovereignQuantV25Service(options = {}) {
   });
   multiTaskPipelineRef = multiTask4DaemonPipelineV34;
 
+  const pageSyncedWarRoomV380 = createPageSynced3ModelWarRoomCoordinator({
+    strategyForgeWarRoom: strategyForgeWarRoomV297,
+    multiTaskPipeline: multiTask4DaemonPipelineV34,
+    aeternumEngine: aeternumSwingEngineV310,
+    oandaBridge: oandaPracticeBridgeV34,
+    eyeOfEternityBus: eyeOfEternityBusV299,
+    socialRadar: socialRadarV300,
+    workspaceLiveHub: workspaceLiveHubV299,
+    dailyChronicle: chronicleEngineV29,
+    enabledBackgroundLoop: !isEphemeralTestInstance,
+  });
+
   const llmSlotPinningState = {
     pinnedSlotId: 0,
     cachePromptEnabled: true,
@@ -3680,8 +3693,39 @@ export function createSovereignQuantV25Service(options = {}) {
         const baseSnap = strategyForgeWarRoomV297.getSnapshot();
         return sendJson(req, res, 200, {
           ...baseSnap,
+          version: VERSION,
           pipeline4DaemonV34: multiTask4DaemonPipelineV34.getStatusSnapshot(),
+          pageSyncedWarRoomV380: pageSyncedWarRoomV380.getSnapshotForTopic({
+            tab: url.searchParams.get('tab'),
+            symbol: url.searchParams.get('symbol'),
+            timeframe: url.searchParams.get('tf') || url.searchParams.get('timeframe'),
+          }),
         });
+      }
+
+      if (p === '/api/quant/v25/war-room/focus-dialogue') {
+        const tabParam = url.searchParams.get('tab') || 'tab1';
+        const symParam = url.searchParams.get('symbol') || 'EURCAD';
+        const tfParam = url.searchParams.get('tf') || url.searchParams.get('timeframe') || '4H';
+        const freshParam = url.searchParams.get('fresh') !== '0';
+        const qParam = String(url.searchParams.get('q') || '').slice(0, 140);
+        const focused = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({
+          tab: tabParam,
+          symbol: symParam,
+          timeframe: tfParam,
+          forceFresh: freshParam,
+          userPrompt: qParam,
+        });
+        return sendJson(req, res, 200, focused);
+      }
+
+      if (p === '/api/quant/v25/downloads/v380-manifest') {
+        const mfPath = '/opt/provadia/downloads_v380_live/FIVE_DEVICE_APPS_V380_MANIFEST.json';
+        let mf = null;
+        try {
+          if (fs.existsSync(mfPath)) mf = JSON.parse(fs.readFileSync(mfPath, 'utf8'));
+        } catch {}
+        return sendJson(req, res, mf ? 200 : 404, mf || { ok: false, error: 'ERR_MANIFEST_BUILDING' });
       }
 
       if (p === '/api/quant/v25/decade-walkforward/summary') {
@@ -4220,6 +4264,119 @@ export function createSovereignQuantV25Service(options = {}) {
             laneBTicks: pipeSnap.lanes.LANE_B.ticksCompleted,
             laneCTicks: pipeSnap.lanes.LANE_C.ticksCompleted,
             totalAssets36Count: ov.totalAssetsCount,
+          },
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/v380-gates-live-probe') {
+        const t1 = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab1', forceFresh: false });
+        const t5 = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab5', forceFresh: false });
+        const t6Eurcad = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({
+          tab: 'tab6',
+          symbol: 'EURCAD',
+          timeframe: '4H',
+          forceFresh: true,
+        });
+        const t6Xau = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({
+          tab: 'tab6',
+          symbol: 'XAUUSD',
+          timeframe: '4H',
+          forceFresh: true,
+        });
+        const t7Jpy = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({
+          tab: 'tab7',
+          symbol: 'OANDA:USDJPY',
+          timeframe: '3H',
+          forceFresh: true,
+        });
+
+        const hasAll3Roles = (turns) => {
+          const roles = new Set((turns || []).map((x) => x.speakerRoleKey));
+          const hasReplyLinks =
+            (turns || []).some((x) => String(x.replyCue || '').includes('Replying to Model #2')) &&
+            (turns || []).some((x) => String(x.replyCue || '').includes('Replying to Model #2 & #1'));
+          return roles.has('MODEL_2_BULL') && roles.has('MODEL_1_BEAR') && roles.has('MODEL_3_JUDGE') && hasReplyLinks;
+        };
+
+        const g78Passed = Boolean(
+          t1.topic?.topicKey === 'TAB1_TERMINAL' &&
+            t5.topic?.topicKey === 'TAB5_NEWS_SOCIAL' &&
+            t6Eurcad.topic?.topicKey === 'CHART:EURCAD:4H' &&
+            t6Xau.topic?.topicKey === 'CHART:XAUUSD:4H' &&
+            t7Jpy.topic?.topicKey === 'CHART:USDJPY:3H' &&
+            hasAll3Roles(t1.turns) &&
+            hasAll3Roles(t5.turns) &&
+            hasAll3Roles(t6Eurcad.turns) &&
+            hasAll3Roles(t6Xau.turns) &&
+            hasAll3Roles(t7Jpy.turns) &&
+            t6Xau.turns.every((x) => x.symbol === 'XAUUSD' && x.topicKey === 'CHART:XAUUSD:4H') &&
+            t7Jpy.turns.every((x) => x.symbol === 'USDJPY' && x.timeframe === '3H')
+        );
+
+        const mfPath = '/opt/provadia/downloads_v380_live/FIVE_DEVICE_APPS_V380_MANIFEST.json';
+        let mfDoc = null;
+        try {
+          if (fs.existsSync(mfPath)) mfDoc = JSON.parse(fs.readFileSync(mfPath, 'utf8'));
+        } catch {}
+        const pwaManifestExists = fs.existsSync(path.join(repoRoot, 'manifest.webmanifest'));
+        const pwaSwExists = fs.existsSync(path.join(repoRoot, 'sw-v380.js'));
+        const g79Passed = Boolean(
+          mfDoc &&
+            mfDoc.version === '3.8.0' &&
+            mfDoc.allPackagesVerified === true &&
+            Array.isArray(mfDoc.packages) &&
+            mfDoc.packages.length >= 7 &&
+            mfDoc.packages.every((pkg) => {
+              const diskP = path.join('/opt/provadia/downloads_v380_live', pkg.filename);
+              return fs.existsSync(diskP) && fs.statSync(diskP).size === pkg.bytes;
+            }) &&
+            pwaManifestExists &&
+            pwaSwExists
+        );
+
+        const sliceExists = fs.existsSync('/etc/systemd/system/provadia-llm-fairuse.slice');
+        const sliceTxt = sliceExists ? fs.readFileSync('/etc/systemd/system/provadia-llm-fairuse.slice', 'utf8') : '';
+        const vmSwaps = readAll4DaemonsVmSwap();
+        const allZeroSwap = Object.values(vmSwaps).every((v) => String(v?.vmSwap || v) === '0 kB' || v?.vmSwapKb === 0);
+        const g80Passed = Boolean(
+          sliceExists &&
+            sliceTxt.includes('CPUQuota=400%') &&
+            sliceTxt.includes('AllowedCPUs=0-3') &&
+            allZeroSwap
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV380GatesPassed: Boolean(g78Passed && g79Passed && g80Passed),
+          g78PageSynced3ModelBackAndForthWarRoom: {
+            passed: g78Passed,
+            testedTopics: [
+              t1.topic?.topicKey,
+              t5.topic?.topicKey,
+              t6Eurcad.topic?.topicKey,
+              t6Xau.topic?.topicKey,
+              t7Jpy.topic?.topicKey,
+            ],
+            sampleXauConsensus: t6Xau.consensus?.consensusLine || null,
+            sampleUsdJpy3hConsensus: t7Jpy.consensus?.consensusLine || null,
+          },
+          g79FiveDeviceAppsV380AndPwaManifest: {
+            passed: g79Passed,
+            packagesCount: mfDoc?.packages?.length || 0,
+            pwaManifestExists,
+            pwaSwExists,
+            apkVerifiedApksigner: mfDoc?.apksignerVerified === true,
+            windowsPe32PlusVerified: mfDoc?.windowsPe32PlusVerified === true,
+          },
+          g80FourOfEightCoreCpuFairUseGovernor: {
+            passed: g80Passed,
+            slicePath: '/etc/systemd/system/provadia-llm-fairuse.slice',
+            allowedCpus: '0-3',
+            maxSustainedHostCpuPct: 50,
+            backgroundCadenceMs: 15_000,
+            vmSwap4Daemons: vmSwaps,
           },
           credit: CREDIT,
         });

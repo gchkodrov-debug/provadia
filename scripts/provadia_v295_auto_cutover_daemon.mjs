@@ -55,7 +55,7 @@ const SEATS_V370_PER_SEAT = [
     priorGgufPath: '/root/provadia-forge/models/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf',
     kvSlotDir: '/opt/provadia/quant_v25/kv_slots_m3',
     buildExecStart: (ggufPath) =>
-      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning-budget 24 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m3 -np 1 -c 4096 -t 8 -tb 8 --host 127.0.0.1 --port 4683`,
+      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning-budget 24 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m3 -np 1 -c 4096 -t 4 -tb 4 --host 127.0.0.1 --port 4683`,
   },
   {
     seatId: 'M1',
@@ -67,7 +67,7 @@ const SEATS_V370_PER_SEAT = [
     priorGgufPath: '/root/provadia-forge/models/provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
     kvSlotDir: '/opt/provadia/quant_v25/kv_slots_m1',
     buildExecStart: (ggufPath) =>
-      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m1 -np 1 --host 127.0.0.1 --port 4681 -c 4096 -t 8 -tb 8 --chat-template-file /opt/provadia/models/provadia_model1_template.jinja`,
+      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m1 -np 1 --host 127.0.0.1 --port 4681 -c 4096 -t 4 -tb 4 --chat-template-file /opt/provadia/models/provadia_model1_template.jinja`,
   },
   {
     seatId: 'M2',
@@ -80,7 +80,7 @@ const SEATS_V370_PER_SEAT = [
       '/opt/provadia/models/model2_qwen36_v72/provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf',
     kvSlotDir: '/opt/provadia/quant_v25/kv_slots_m2',
     buildExecStart: (ggufPath) =>
-      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m2 -np 1 --host 127.0.0.1 --port 4682 -c 4096 -t 8 -tb 8 --chat-template-file /opt/provadia/models/provadia_model2_template.jinja`,
+      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m2 -np 1 --host 127.0.0.1 --port 4682 -c 4096 -t 4 -tb 4 --chat-template-file /opt/provadia/models/provadia_model2_template.jinja`,
   },
 ];
 
@@ -94,7 +94,7 @@ const SEATS_SEQUENTIAL = [
     priorGgufPath: '/root/provadia-forge/models/provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
     kvSlotDir: '/opt/provadia/quant_v25/kv_slots_m1',
     buildExecStart: (ggufPath) =>
-      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m1 -np 1 --host 127.0.0.1 --port 4681 -c 4096 -t 8 -tb 8 --chat-template-file /opt/provadia/models/provadia_model1_template.jinja`,
+      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m1 -np 1 --host 127.0.0.1 --port 4681 -c 4096 -t 4 -tb 4 --chat-template-file /opt/provadia/models/provadia_model1_template.jinja`,
   },
   {
     seatKey: 'm2_4682',
@@ -106,7 +106,7 @@ const SEATS_SEQUENTIAL = [
       '/opt/provadia/models/model2_qwen36_v72/provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf',
     kvSlotDir: '/opt/provadia/quant_v25/kv_slots_m2',
     buildExecStart: (ggufPath) =>
-      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m2 -np 1 --host 127.0.0.1 --port 4682 -c 4096 -t 8 -tb 8 --chat-template-file /opt/provadia/models/provadia_model2_template.jinja`,
+      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m2 -np 1 --host 127.0.0.1 --port 4682 -c 4096 -t 4 -tb 4 --chat-template-file /opt/provadia/models/provadia_model2_template.jinja`,
   },
   {
     seatKey: 'm3_4683',
@@ -117,7 +117,7 @@ const SEATS_SEQUENTIAL = [
     priorGgufPath: '/root/provadia-forge/models/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf',
     kvSlotDir: '/opt/provadia/quant_v25/kv_slots_m3',
     buildExecStart: (ggufPath) =>
-      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning-budget 24 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m3 -np 1 -c 4096 -t 8 -tb 8 --host 127.0.0.1 --port 4683`,
+      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning-budget 24 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m3 -np 1 -c 4096 -t 4 -tb 4 --host 127.0.0.1 --port 4683`,
   },
 ];
 

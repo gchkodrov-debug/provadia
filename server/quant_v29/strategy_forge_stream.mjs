@@ -1223,7 +1223,8 @@ export function createStrategyForgeWarRoomEngine({
         setWorkingStatus(`Recovering from transient venue/model timeout (${String(err?.message || err).slice(0, 80)})...`, 4680);
       }
       if (stopped) break;
-      await new Promise((r) => setTimeout(r, 4500));
+      // v3.8.0 Fair-Use 4-of-8-Core Governor: steady 15s 24/7 background cadence behind closed doors
+      await new Promise((r) => setTimeout(r, 15_000));
     }
   }
 
