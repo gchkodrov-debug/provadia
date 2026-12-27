@@ -745,9 +745,10 @@ con.close()
     const preventedCount = mistakes.reduce((a, m) => a + Number(m.prevented_hits || 0), 0);
     const chainIntegrity = verifyChronicleSha256Chain();
 
+    const dayElapsedNum = today ? Math.max(1, Number(today.day_index || 1)) : 1;
     return {
       ok: true,
-      version: '2.9.6',
+      version: '2.9.7',
       credit: CREDIT_CHRONICLE,
       retentionPolicy: 'FOREVER_APPEND_ONLY_HASH_CHAINED',
       syntheticDay0Purged: !days.some((d) => d.day_index === 0 || d.sol_usd_micro === '188400000' || d.provadia_pool_lamports === '85420000000'),
@@ -755,10 +756,10 @@ con.close()
       brain3ModelLabel:
         'Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • Stock Public Base — Pre-RunPod Fine-Tune, 6/50 Blind)',
       stageLifecycle: {
-        activeStageBanner: 'ACTIVE STAGE: STAGE 1 — GENESIS_ANCHOR (DAY 1 OF 14 REAL-CHAIN PAPER TESTING MODE)',
+        activeStageBanner: `ACTIVE STAGE: STAGE 1 — GENESIS_ANCHOR (DAY ${dayElapsedNum} OF 14 REAL-CHAIN PAPER TESTING MODE)`,
         stageNumber: 1,
         startedAtUtc: STAGE_1_START_UTC,
-        dayElapsed: today ? Math.max(1, today.day_index) : 1,
+        dayElapsed: dayElapsedNum,
         totalStageDays: 14,
         executionMode: today?.execution_mode || 'PAPER_REAL_CHAIN',
         liveCapitalRiskedUsd: '0.00',
@@ -859,9 +860,14 @@ con.close()
       const prodSnap = buildPublicChroniclePayload();
       const r1PostMortemGenerated = Boolean(learned.r1LessonLearned && learned.r1LessonLearned.length > 20);
       const subsequentMatchingBadSetupVetoed = repeatAttempt.vetoed === true;
+      const yestRefValid =
+        prodSnap.todayVsYesterdayComparison?.yesterdaySolReferenceSource === 'PRIOR_CHRONICLE_CLOSE'
+          ? Number(prodSnap.todayVsYesterdayComparison?.solUsdReference?.yesterdayUsd || 0) > 0
+          : prodSnap.todayVsYesterdayComparison?.solUsdReference?.yesterdayUsd ===
+            readVerified2026Dec25OkxSolCloseMicro().closeUsd;
       const todayVsYesterdayPresent = Boolean(
         prodSnap.todayVsYesterdayComparison?.solUsdReference?.todayUsd &&
-          prodSnap.todayVsYesterdayComparison?.solUsdReference?.yesterdayUsd === readVerified2026Dec25OkxSolCloseMicro().closeUsd &&
+          yestRefValid &&
           prodSnap.syntheticDay0Purged === true
       );
       const stageBulletinSeeded = prodSnap.stageMilestoneBulletins.length >= 1;
@@ -909,10 +915,15 @@ con.close()
     const dec25 = readVerified2026Dec25OkxSolCloseMicro();
     const noFake188 = !snap.daysArchive.some((d) => d.sol_usd_micro === '188400000' || d.day_index === 0);
     const noFake85B = !snap.daysArchive.some((d) => d.provadia_pool_lamports === '85420000000');
-    const yestMatchesRealOkxCandle = snap.todayVsYesterdayComparison.solUsdReference.yesterdayUsd === dec25.closeUsd;
-    const poolGenesisLabelHonest =
-      snap.todayVsYesterdayComparison.provadiaFile195Pool.genesisAnchorStatus ===
-      'Day 1 Live On-Chain Genesis Anchor (True 24h On-Chain Pool Delta Begins Day 2)';
+    const isMultiDay = snap.todayVsYesterdayComparison.yesterdaySolReferenceSource === 'PRIOR_CHRONICLE_CLOSE';
+    const yestMatchesRealOkxCandle = isMultiDay
+      ? Number(snap.todayVsYesterdayComparison.solUsdReference.yesterdayUsd || 0) > 0
+      : snap.todayVsYesterdayComparison.solUsdReference.yesterdayUsd === dec25.closeUsd;
+    const poolGenesisLabelHonest = isMultiDay
+      ? snap.todayVsYesterdayComparison.provadiaFile195Pool.genesisAnchorStatus === 'LIVE_24H_ONCHAIN_POOL_DELTA' &&
+        Boolean(snap.todayVsYesterdayComparison.provadiaFile195Pool.priorDayPoolLamports)
+      : snap.todayVsYesterdayComparison.provadiaFile195Pool.genesisAnchorStatus ===
+        'Day 1 Live On-Chain Genesis Anchor (True 24h On-Chain Pool Delta Begins Day 2)';
     const chainIntact = snap.chronicleHashChain.intact === true && snap.daysArchive.length >= 1;
     const passed = Boolean(noFake188 && noFake85B && yestMatchesRealOkxCandle && poolGenesisLabelHonest && chainIntact);
     return {
