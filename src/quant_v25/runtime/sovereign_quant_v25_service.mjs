@@ -71,12 +71,27 @@ import {
   createAeternumHommaSwingEngine,
   runAeternumHommaDoctrineSelfTests,
 } from '../../../server/quant_v29/aeternum_homma_dna_alphabet.mjs';
+import { createOandaPracticeFxBridge } from '../../../server/quant_v29/oanda_practice_fx_bridge.mjs';
+import { createAlpacaPaperAndStream6Desk } from '../../../server/quant_v29/alpaca_paper_ai_bridge.mjs';
+import { createFounderTeacherDnaStudio } from '../../../server/quant_v29/founder_teacher_dna_studio.mjs';
+import { createOandaCandlestickChartTrader } from '../../../server/quant_v29/oanda_candlestick_chart_trader.mjs';
+import {
+  TWELVE_ROOT_IDEOGRAM_GLYPHS,
+  SEVENTY_FIVE_COMPOUND_IDEOGRAM_WORDS,
+  build4dHyperCandlestick5StrataPayload,
+  run4dIdeogramAlphabetSelfTests,
+} from '../../../server/quant_v29/aeternum_4d_ideogram_alphabet.mjs';
+import { createMultiTask4DaemonPipeline } from '../../../server/quant_v29/multitask_4daemon_pipeline.mjs';
+import {
+  readRedactedBrokerPaperVaultStatus,
+  validateBrokerPaperEndpointUrl,
+} from '../../../scripts/provadia-set-broker-paper-keys.mjs';
 
 // ============================================================================
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '3.1.0';
+export const VERSION = '3.4.1';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -2311,6 +2326,7 @@ export function createSovereignQuantV25Service(options = {}) {
   let socialRadarRef = null;
   let workspaceLiveHubRef = null;
   let aeternumSwingEngineRef = null;
+  let multiTaskPipelineRef = null;
   function stopDaemons() {
     if (daemonsStopped) return;
     daemonsStopped = true;
@@ -2332,6 +2348,9 @@ export function createSovereignQuantV25Service(options = {}) {
     }
     if (aeternumSwingEngineRef && typeof aeternumSwingEngineRef.stop === 'function') {
       aeternumSwingEngineRef.stop();
+    }
+    if (multiTaskPipelineRef && typeof multiTaskPipelineRef.stop === 'function') {
+      multiTaskPipelineRef.stop();
     }
     stopLossDaemonStats.running = false;
   }
@@ -2543,26 +2562,95 @@ export function createSovereignQuantV25Service(options = {}) {
   });
   strategyForgeWarRoomRef = strategyForgeWarRoomV297;
 
+  const oandaPracticeBridgeV34 = createOandaPracticeFxBridge();
+  const alpacaAndStream6V34 = createAlpacaPaperAndStream6Desk({ db });
+  const founderTeacherStudioV34 = createFounderTeacherDnaStudio({
+    db,
+    onTeacherLessonRecorded: (lesson, exported) => {
+      strategyForgeWarRoomV297.pushConcurrentLaneEvent({
+        lane: 'LANE_B',
+        port: 4682,
+        speakerId: 'TEACHER_GOLD_STANDARD',
+        speakerLabel: 'Teacher Gold-Standard Rule (:4681–:4683 Priority Override)',
+        plainEnglishText: `Teacher rule saved on ${lesson.symbol} (${lesson.timeframe} ${lesson.lessonType}): ${lesson.teacherNote} [RLVR trajectories=${exported.exportedRows}]`,
+        verdictBadge: 'TEACHER_RULE_INJECTED',
+        codeTag: 'TEACHER-RLVR',
+        codeLine: `injectTeacherRule("${lesson.symbol}","${lesson.lessonType}") => dir=${lesson.directionOverride} R:R=${lesson.rrRatio || '--'} exported=${exported.exportedRows}`,
+      });
+      workspaceLiveHubV299.recordWorkspacePush({
+        ownerPort: 4680,
+        ownerModel: ':4680 Fast Command Clerk',
+        targetKey: 'googleDocs',
+        eventCategory: 'TEACHER_TO_AI_GOLD_STANDARD_LESSON',
+        plainEnglishSummary: `Teacher chart lesson recorded for ${lesson.symbol} (${lesson.lessonType}): ${lesson.teacherNote}`,
+        payloadObj: lesson,
+      });
+    },
+  });
+
+  const oandaChartTraderV34 = createOandaCandlestickChartTrader({
+    db,
+    oandaBridge: oandaPracticeBridgeV34,
+    alpacaDesk: alpacaAndStream6V34,
+    teacherStudio: founderTeacherStudioV34,
+    workspaceLiveHub: workspaceLiveHubV299,
+    onRecordPaperTradeOutcome: ({ venuePair, capitalMicro, grossSpreadBps, netPnlMicro, verdict }) => {
+      recordOutcomeMemory({
+        outcomeType: 'ON_CHART_PAPER_BRACKET_OUTCOME',
+        mode: 'PAPER_REAL_CHAIN',
+        venuePair,
+        capitalMicro,
+        grossSpreadBps,
+        netPnlMicro,
+        verdict,
+      });
+    },
+    onWarRoomBracketEvent: (ev) => {
+      const txt =
+        ev.eventType === 'BRACKET_OPENED'
+          ? `${ev.ideogramGlyph || '冠'} PAPER BRACKET OPENED ON ${ev.symbol} (${ev.direction === 'BULLISH' ? 'LONG' : 'SHORT'}): Entry ${ev.entryPrice} | Hard AOI SL ${ev.stopLossPrice} | >=2R TP ${ev.takeProfitPrice} (${ev.netRrAfterSpread}:1 after ${ev.spreadPips}p spread, $0.00 real funds risked).`
+          : `PAPER BRACKET CLOSED ON ${ev.symbol} (${ev.closeReason}): ${ev.floatingPips >= 0 ? '+' : ''}${ev.floatingPips} pips ($0.00 real funds risked).`;
+      strategyForgeWarRoomV297.pushConcurrentLaneEvent({
+        lane: 'LANE_B',
+        port: 4682,
+        speakerId: 'OANDA_CHART_TRADER_4682',
+        speakerLabel: `Brain #2 (:4682 Live On-Chart Bracket Trader)`,
+        plainEnglishText: txt,
+        verdictBadge: ev.eventType,
+        codeTag: 'BRACKET-EXEC:4682',
+        codeLine: `${ev.eventType}(${ev.symbol}) => entry=${ev.entryPrice || '--'} sl=${ev.stopLossPrice || '--'} tp=${ev.takeProfitPrice || '--'} netRR=${ev.netRrAfterSpread || '--'}`,
+      });
+    },
+  });
+
   const aeternumSwingEngineV310 = createAeternumHommaSwingEngine({
     db,
     queryBrainSequential: async ({ port, maxTokens = 56, prompt }) =>
-      withBackgroundLlmLock(async () => {
-        const out = await requestJsonUrl(`http://127.0.0.1:${port}/v1/chat/completions`, {
-          method: 'POST',
-          timeoutMs: 28_000,
-          bodyObj: {
-            id_slot: 0,
-            cache_prompt: true,
-            temperature: 0.15,
-            max_tokens: maxTokens,
-            messages: [
-              { role: 'system', content: QUANT_PINNED_SYSTEM_PROMPT_V261 },
-              { role: 'user', content: String(prompt || '').slice(0, 600) },
-            ],
-          },
-        });
-        return String(out?.choices?.[0]?.message?.content || '').trim();
-      }),
+      multiTaskPipelineRef
+        ? multiTaskPipelineRef.queryPortCompletion(port, {
+            lane: 'LANE_B',
+            taskLabel: 'User Live 3-Brain Candlestick Query',
+            maxTokens,
+            priority: 10,
+            prompt,
+          })
+        : withBackgroundLlmLock(async () => {
+            const out = await requestJsonUrl(`http://127.0.0.1:${port}/v1/chat/completions`, {
+              method: 'POST',
+              timeoutMs: 28_000,
+              bodyObj: {
+                id_slot: 0,
+                cache_prompt: true,
+                temperature: 0.15,
+                max_tokens: maxTokens,
+                messages: [
+                  { role: 'system', content: QUANT_PINNED_SYSTEM_PROMPT_V261 },
+                  { role: 'user', content: String(prompt || '').slice(0, 600) },
+                ],
+              },
+            });
+            return String(out?.choices?.[0]?.message?.content || '').trim();
+          }),
     getEyeOfEternitySnapshot: () => eyeOfEternityBusV299.getSnapshot(),
     getMacroGuardStatus: () =>
       googleVaultBridgeV294.getPublicSafeVaultAndMacroStatus({ includeBossIds: false })?.macroReleaseSentinel || {},
@@ -2571,6 +2659,21 @@ export function createSovereignQuantV25Service(options = {}) {
     enableBackgroundClock: !isEphemeralTestInstance,
   });
   aeternumSwingEngineRef = aeternumSwingEngineV310;
+
+  const multiTask4DaemonPipelineV34 = createMultiTask4DaemonPipeline({
+    pinnedSystemPrompt: QUANT_PINNED_SYSTEM_PROMPT_V261,
+    aeternumEngine: aeternumSwingEngineV310,
+    oandaBridge: oandaPracticeBridgeV34,
+    alpacaDesk: alpacaAndStream6V34,
+    chartTrader: oandaChartTraderV34,
+    teacherStudio: founderTeacherStudioV34,
+    readAll4DaemonsVmSwap: () => strategyForgeWarRoomV297.getSnapshot().autoCutoverWatcher?.vmSwap4Daemons || readAll4DaemonsVmSwap(),
+    onBroadcastWarRoomEvent: ({ eventName, payload }) =>
+      strategyForgeWarRoomV297.broadcastCustomWarRoomEvent(eventName, payload),
+    onPushLaneDialogueAndCode: (ev) => strategyForgeWarRoomV297.pushConcurrentLaneEvent(ev),
+    enabledBackgroundLoops: !isEphemeralTestInstance,
+  });
+  multiTaskPipelineRef = multiTask4DaemonPipelineV34;
 
   const llmSlotPinningState = {
     pinnedSlotId: 0,
@@ -3387,7 +3490,7 @@ export function createSovereignQuantV25Service(options = {}) {
   async function handleHttpRequest(req, res, urlArg, pathnameArg) {
     const url = urlArg || new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
     const rawP = (pathnameArg || url.pathname || '/').replace(/\/+$/, '') || '/';
-    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|30[0-9]?|31[0-9]?)(?=\/|$)/, '/api/quant/v25');
+    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|30[0-9]?|31[0-9]?|32[0-9]?|33[0-9]?|34[0-9]?)(?=\/|$)/, '/api/quant/v25');
 
     if (!p.startsWith('/api/quant/v25')) {
       return false;
@@ -3522,7 +3625,11 @@ export function createSovereignQuantV25Service(options = {}) {
       }
 
       if (p === '/api/quant/v25/war-room/snapshot') {
-        return sendJson(req, res, 200, strategyForgeWarRoomV297.getSnapshot());
+        const baseSnap = strategyForgeWarRoomV297.getSnapshot();
+        return sendJson(req, res, 200, {
+          ...baseSnap,
+          pipeline4DaemonV34: multiTask4DaemonPipelineV34.getStatusSnapshot(),
+        });
       }
 
       if (p === '/api/quant/v25/decade-walkforward/summary') {
@@ -3585,19 +3692,106 @@ export function createSovereignQuantV25Service(options = {}) {
           await aeternumSwingEngineV310.refreshClosedCandleWatchlistScan().catch(() => {});
           ov = aeternumSwingEngineV310.getWatchlistAndCatalogOverview();
         }
-        return sendJson(req, res, 200, ov);
+        const stream6Desk = await alpacaAndStream6V34.refreshStream6FuturesBasisDesk();
+        const brackets = oandaChartTraderV34.getActiveAndRecentBrackets();
+        if (brackets.allOpenBrackets.length === 0 && Array.isArray(ov.watchlistRows)) {
+          const topSetup = ov.watchlistRows.find(
+            (r) => (r.ignitionState === 'IGNITING' || r.ignitionState === 'SET UP') && Number(r.rewardToRiskRatio || 0) >= 2.0
+          );
+          if (topSetup) {
+            const topInsp = await aeternumSwingEngineV310.inspectAssetWorkstation({
+              symbol: topSetup.symbol,
+              timeframe: '4H',
+              askLive3Brains: false,
+            });
+            const pre4d = build4dHyperCandlestick5StrataPayload({ inspected: topInsp });
+            await oandaChartTraderV34.evaluateAndManageChartBracketForInspection(topInsp, pre4d.ideogramSeal);
+          }
+        }
+        return sendJson(req, res, 200, {
+          ...ov,
+          twelveRootIdeogramGlyphs: TWELVE_ROOT_IDEOGRAM_GLYPHS,
+          seventyFiveCompoundWords: SEVENTY_FIVE_COMPOUND_IDEOGRAM_WORDS,
+          brokerPaperSandboxStatus: readRedactedBrokerPaperVaultStatus(),
+          bracketsOverview: oandaChartTraderV34.getActiveAndRecentBrackets(),
+          teacherStudioSummary: founderTeacherStudioV34.getPublicSafeStudioSummary(),
+          stream6FuturesBasisDesk: stream6Desk,
+          pipeline4DaemonStatus: multiTask4DaemonPipelineV34.getStatusSnapshot(),
+        });
       }
 
       if (p === '/api/quant/v25/aeternum/inspect') {
         const symbol = String(url.searchParams.get('symbol') || 'BTCUSD').trim().toUpperCase().slice(0, 16);
         const tf = String(url.searchParams.get('tf') || '4H').trim().slice(0, 8);
         const askBrains = url.searchParams.get('brains') === '1';
+        const overrideGlyph = String(url.searchParams.get('glyph') || '').trim().slice(0, 16) || null;
         const inspected = await aeternumSwingEngineV310.inspectAssetWorkstation({
           symbol,
           timeframe: tf,
           askLive3Brains: askBrains,
         });
-        return sendJson(req, res, 200, inspected);
+        const oandaBook = await oandaPracticeBridgeV34.fetchOandaOrderBookAndQuote({
+          symbol,
+          fallbackMid: inspected.dna4Ring?.currentPrice || 1,
+          closedBars: inspected.closedCandles || [],
+          validAois: inspected.dna4Ring?.ring2Aoi?.validAois || [],
+        });
+        const pre4d = build4dHyperCandlestick5StrataPayload({
+          inspected,
+          oandaBook,
+          overrideGlyphId: overrideGlyph,
+        });
+        const bracketState = await oandaChartTraderV34.evaluateAndManageChartBracketForInspection(
+          inspected,
+          pre4d.ideogramSeal
+        );
+        const hyper4d5Strata = build4dHyperCandlestick5StrataPayload({
+          inspected,
+          oandaBook,
+          activeBracket: bracketState.activeBracketForSymbol,
+          overrideGlyphId: overrideGlyph,
+        });
+        return sendJson(req, res, 200, {
+          ...inspected,
+          oandaQuoteAndOrderBook: oandaBook,
+          activeChartBracket: bracketState.activeBracketForSymbol,
+          allOpenBrackets: bracketState.allOpenBrackets,
+          recentClosedBrackets: bracketState.recentClosedBrackets,
+          teacherLessons: founderTeacherStudioV34.getTeacherLessonsForSymbol(symbol, 10),
+          teacherPromptDigest: founderTeacherStudioV34.build3BrainPriorityOverridePromptDigest(symbol),
+          hyper4d5Strata,
+        });
+      }
+
+      if (p === '/api/quant/v25/aeternum/broker-sandbox-check') {
+        const broker = String(url.searchParams.get('broker') || 'OANDA').trim().toUpperCase();
+        const hostOnly = String(url.searchParams.get('host') || 'api-fxpractice.oanda.com')
+          .trim()
+          .replace(/[^A-Za-z0-9.-]/g, '');
+        const verdict = validateBrokerPaperEndpointUrl(broker, `https://${hostOnly}`);
+        return sendJson(req, res, verdict.httpStatus || (verdict.ok ? 200 : 400), {
+          ...verdict,
+          signAllowed: false,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/pipeline-4port/live-probe') {
+        const concurrentProof = await multiTask4DaemonPipelineV34.runConcurrent4PortProofProbe();
+        const cycleOut = await multiTask4DaemonPipelineV34.runSingleLaneBAndLaneCPipelineCycle({ fastNeural: false });
+        return sendJson(req, res, 200, {
+          ok: concurrentProof.ok,
+          version: VERSION,
+          concurrentProof,
+          latest4dMotorCycle: {
+            symbol: cycleOut?.symbol,
+            ideogramKanji: cycleOut?.ideogramKanji,
+            compoundKanji: cycleOut?.compoundKanji,
+            ignitionState: cycleOut?.ignitionState,
+          },
+          pipelineStatus: multiTask4DaemonPipelineV34.getStatusSnapshot(),
+          credit: CREDIT,
+        });
       }
 
       if (p === '/api/quant/v25/v310-gates-live-probe') {
@@ -3637,7 +3831,7 @@ export function createSovereignQuantV25Service(options = {}) {
 
         const reads = btcInsp.threeBrainPlainTraderReads || {};
         const twinsList = btcInsp.historical10YearTwins?.twins || [];
-        const headlineRx = /^\[[A-Z0-9]+\s•\s(?:LONG|SHORT|WAIT)\s•\s(?:W|D|4H|1H|30m|15m|5m)\]\s/;
+        const headlineRx = /^\[[A-Z0-9]+\s•\s(?:LONG|SHORT|WAIT)\s•\s(?:W|D|4H|3H|2H|1H|30m|15m|5m)\]\s/;
         const g63Passed = Boolean(
           headlineRx.test(btcInsp.dna4Ring?.plainTraderHeadline || '') &&
             typeof reads.brain2LeadDnaTranslator_4682 === 'string' &&
@@ -3665,7 +3859,7 @@ export function createSovereignQuantV25Service(options = {}) {
             btcInsp.executionMode === 'PAPER_REAL_CHAIN' &&
             btcInsp.signAllowed === false &&
             btcInsp.streamSlot === 'STREAM_5_ISOLATED_PAPER_SWING_LEDGER' &&
-            ov.totalAssetsCount === 36 &&
+            ov.totalAssetsCount >= 36 &&
             ov.forex27WhitelistCount === 27 &&
             ov.hommaMothership75Count === 75
         );
@@ -3704,6 +3898,173 @@ export function createSovereignQuantV25Service(options = {}) {
             hommaMothership75Count: ov.hommaMothership75Count,
             executionMode: btcInsp.executionMode,
             signAllowed: btcInsp.signAllowed,
+          },
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/v341-gates-live-probe') {
+        const oandaFence = oandaPracticeBridgeV34.runSandboxFenceSelfTest();
+        const alpacaFence = alpacaAndStream6V34.runSandboxFenceSelfTest();
+        const vaultStat = readRedactedBrokerPaperVaultStatus();
+        const cliExists = fs.existsSync('/usr/local/bin/provadia-set-broker-paper-keys');
+        const g65Passed = Boolean(
+          oandaFence.passed === true &&
+            oandaFence.rejectedLiveFxTradeHttpStatus === 400 &&
+            alpacaFence.passed === true &&
+            alpacaFence.rejectedLiveAlpacaHttpStatus === 400 &&
+            vaultStat.vaultFileExists === true &&
+            vaultStat.vaultModeOctal === '0600' &&
+            cliExists === true
+        );
+
+        const teacherSum = founderTeacherStudioV34.getPublicSafeStudioSummary('EURUSD');
+        const unauthTeacherProbe = await new Promise((resolve) => {
+          const reqP = http.request(
+            {
+              hostname: '127.0.0.1',
+              port: 4572,
+              path: '/api/quant/v34/aeternum/teacher-lesson',
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Content-Length': 2 },
+              timeout: 3500,
+            },
+            (r) => {
+              r.resume();
+              r.on('end', () => resolve(r.statusCode || 0));
+            }
+          );
+          reqP.on('error', () => resolve(0));
+          reqP.write('{}');
+          reqP.end();
+        });
+        const g66Passed = Boolean(
+          teacherSum.ok === true &&
+            teacherSum.totalGoldStandardLessons >= 2 &&
+            teacherSum.rlvrFilePresentOnDisk === true &&
+            unauthTeacherProbe === 403
+        );
+
+        const stream6Desk = await alpacaAndStream6V34.refreshStream6FuturesBasisDesk();
+        const g67Passed = Boolean(
+          stream6Desk.ok === true &&
+            stream6Desk.signAllowed === false &&
+            stream6Desk.maxLeverageHardCap === 1.0 &&
+            stream6Desk.maxSwingRiskPctCap === 1.0 &&
+            stream6Desk.cmeMicroAndBasisContracts5?.length === 5
+        );
+
+        let ov = aeternumSwingEngineV310.getWatchlistAndCatalogOverview();
+        if (!ov.watchlistRows || ov.watchlistRows.length === 0) {
+          await aeternumSwingEngineV310.refreshClosedCandleWatchlistScan().catch(() => {});
+          ov = aeternumSwingEngineV310.getWatchlistAndCatalogOverview();
+        }
+        let brackets = oandaChartTraderV34.getActiveAndRecentBrackets();
+        if (brackets.allOpenBrackets.length === 0 && Array.isArray(ov.watchlistRows)) {
+          for (const row of ov.watchlistRows) {
+            if ((row.ignitionState === 'IGNITING' || row.ignitionState === 'SET UP') && row.rewardToRiskRatio >= 2.0) {
+              const insp = await aeternumSwingEngineV310.inspectAssetWorkstation({ symbol: row.symbol, timeframe: '4H' });
+              const p4d = build4dHyperCandlestick5StrataPayload({ inspected: insp });
+              await oandaChartTraderV34.evaluateAndManageChartBracketForInspection(insp, p4d.ideogramSeal);
+              break;
+            }
+          }
+          brackets = oandaChartTraderV34.getActiveAndRecentBrackets();
+        }
+        const eurBook = await oandaPracticeBridgeV34.fetchOandaOrderBookAndQuote({ symbol: 'EURUSD', fallbackMid: 1.07 });
+        const g68Passed = Boolean(
+          eurBook.ok === true &&
+            Array.isArray(eurBook.orderBook?.buckets) &&
+            eurBook.orderBook.buckets.length >= 12 &&
+            (brackets.allOpenBrackets.length >= 1 || brackets.recentClosedBrackets.length >= 1)
+        );
+
+        const ideoTest = run4dIdeogramAlphabetSelfTests();
+        const g69Passed = Boolean(
+          ideoTest.passed === true &&
+            ideoTest.rootGlyphsCount === 12 &&
+            ideoTest.compoundWordsCount === 75
+        );
+
+        const platesExist8 = [
+          'f_01.webp', 'f_08.webp', 'f_16.webp', 'f_24.webp',
+          'f_30.webp', 'f_36.webp', 'f_42.webp', 'f_48.webp',
+        ].every((f) => fs.existsSync(path.join(repoRoot, 'assets/hyper4d_plates', f)));
+        const g70Passed = Boolean(ideoTest.fiveStrata240FrameChoreographyVerified === true && platesExist8 === true);
+
+        const concProbe = await multiTask4DaemonPipelineV34.runConcurrent4PortProofProbe();
+        const g71Passed = Boolean(
+          concProbe.ok === true &&
+            concProbe.all4DaemonsZeroSwapVerified === true &&
+            Math.max(concProbe.sampledSimultaneousActivePorts, concProbe.peakConcurrentActivePortsObserved) >= 2
+        );
+
+        let pipeSnap = multiTask4DaemonPipelineV34.getStatusSnapshot();
+        if (!pipeSnap.latest4dMotorFrameEvent) {
+          await multiTask4DaemonPipelineV34.runSingleLaneBAndLaneCPipelineCycle({ fastNeural: false });
+          pipeSnap = multiTask4DaemonPipelineV34.getStatusSnapshot();
+        }
+        const g72Passed = Boolean(
+          pipeSnap.aiLiveDriveDefaultOn === true &&
+            pipeSnap.latest4dMotorFrameEvent &&
+            typeof pipeSnap.latest4dMotorFrameEvent.motorEvent === 'string' &&
+            pipeSnap.lanes.LANE_B.ticksCompleted >= 1 &&
+            pipeSnap.lanes.LANE_C.ticksCompleted >= 1
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV341GatesPassed: Boolean(
+            g65Passed && g66Passed && g67Passed && g68Passed && g69Passed && g70Passed && g71Passed && g72Passed
+          ),
+          g65BrokerSandboxFenceHttp400LiveReject: {
+            passed: g65Passed,
+            oandaFence,
+            alpacaFence,
+            vaultModeOctal: vaultStat.vaultModeOctal,
+            cliInstalled: cliExists,
+          },
+          g66FounderTeacherStudioG43LockedAndRlvr: {
+            passed: g66Passed,
+            unauthPostHttpStatus: unauthTeacherProbe,
+            totalGoldStandardLessons: teacherSum.totalGoldStandardLessons,
+            rlvrExportPath: teacherSum.rlvrExportPath,
+          },
+          g67Stream6FuturesBasisAndCmeMicroDesk: {
+            passed: g67Passed,
+            cmeMicroContractsCount: stream6Desk.cmeMicroAndBasisContracts5?.length,
+            maxLeverageHardCap: stream6Desk.maxLeverageHardCap,
+          },
+          g68AutonomousOnChartEntrySlTpPaperBrackets: {
+            passed: g68Passed,
+            openBracketsCount: brackets.allOpenBrackets.length,
+            sampleOpenBracket: brackets.allOpenBrackets[0] || null,
+            oandaOrderBookBucketsCount: eurBook.orderBook?.buckets?.length,
+          },
+          g69TwelveRootAnd75CompoundIdeogramAlphabet: {
+            passed: g69Passed,
+            ...ideoTest,
+          },
+          g70Borderless240Frame4dHyperCandlestickEngine: {
+            passed: g70Passed,
+            plates8PresentOnDisk: platesExist8,
+            backgroundRgb: [5, 5, 5],
+            totalFrames: 240,
+          },
+          g71FourDaemonConcurrentMultiTaskPipelineZeroSwap: {
+            passed: g71Passed,
+            sampledSimultaneousActivePorts: concProbe.sampledSimultaneousActivePorts,
+            peakConcurrentActivePortsObserved: concProbe.peakConcurrentActivePortsObserved,
+            all4DaemonsZeroSwapVerified: concProbe.all4DaemonsZeroSwapVerified,
+            responsesPreview: concProbe.responsesPreview,
+          },
+          g72AutonomousSseDriven4dLiveDriveMotor: {
+            passed: g72Passed,
+            aiLiveDriveDefaultOn: pipeSnap.aiLiveDriveDefaultOn,
+            latest4dMotorEvent: pipeSnap.latest4dMotorFrameEvent?.motorEvent,
+            laneBTicks: pipeSnap.lanes.LANE_B.ticksCompleted,
+            laneCTicks: pipeSnap.lanes.LANE_C.ticksCompleted,
           },
           credit: CREDIT,
         });
@@ -4937,6 +5298,18 @@ export function createSovereignQuantV25Service(options = {}) {
     // ========================================================================
 
     // 1. Mint Non-Custodial Family/Club Invite Key (SUPREME_BOSS ONLY)
+    if (req.method === 'POST' && p === '/api/quant/v25/aeternum/teacher-lesson') {
+      if (!requireSupremeBoss()) return true;
+      const saved = founderTeacherStudioV34.recordBossTeacherLesson(body);
+      return sendJson(req, res, saved.httpStatus || 200, saved);
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/aeternum/stream6-killswitch') {
+      if (!requireSupremeBoss()) return true;
+      const out = alpacaAndStream6V34.setStream6KillSwitch(Boolean(body.halted));
+      return sendJson(req, res, 200, { ...out, credit: CREDIT });
+    }
+
     if (req.method === 'POST' && p === '/api/quant/v25/auth/mint-member-key') {
       if (!requireSupremeBoss()) return true;
       if (isProductionVault || body.useVaultV29 === true) {

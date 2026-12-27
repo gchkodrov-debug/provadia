@@ -301,7 +301,7 @@ function readDecadeWalkforwardRulebookAndManifest() {
 
   return {
     ok: Boolean(manifest && rulebook),
-    version: '3.1.0',
+    version: '3.4.1',
     isRealizedWalletCash: false,
     badgeLabel: `10-YR 4-STREAM WALK-FORWARD (2016–2026 MODELED): ${oosWins} OOS YRS (${oosPct}) • ${crashesSurv} CRASHES SURVIVED • ${lessonsCnt} R1 LESSONS (${rlvrCnt} RLVR)`,
     provenanceSeparation: manifest?.provenanceSeparation || {
@@ -474,10 +474,10 @@ export function createStrategyForgeWarRoomEngine({
     }
   }
 
-  function pushTerminalLine(cycleId, tag, lineText) {
+  function pushTerminalLine(cycleId, tag, lineText, lane = 'LANE_A') {
     const ts = new Date().toISOString();
     stmtInsertTermLine.run(cycleId, tag, lineText, ts);
-    broadcastSse('code_line', { cycleId, tag, lineText, createdAtUtc: ts });
+    broadcastSse('code_line', { cycleId, tag, lineText, lane, createdAtUtc: ts });
   }
 
   function pushDialogueTurn({
@@ -490,6 +490,7 @@ export function createStrategyForgeWarRoomEngine({
     verdictBadge = null,
     tokensGenerated,
     latencyMs,
+    lane = 'LANE_A',
   }) {
     const ts = new Date().toISOString();
     const info = stmtInsertDialogue.run(
@@ -515,6 +516,7 @@ export function createStrategyForgeWarRoomEngine({
       verdictBadge,
       tokensGenerated,
       latencyMs,
+      lane,
       createdAtUtc: ts,
     };
     broadcastSse('dialogue_turn', turnObj);
@@ -591,8 +593,8 @@ export function createStrategyForgeWarRoomEngine({
     const foundryStatus = selfCreatingFoundry ? selfCreatingFoundry.getStatus() : null;
     return {
       ok: true,
-      version: '3.1.0',
-      gate: 'G51_G53_G54_G55_G58_G59_G63_WAR_ROOM_REPLICAS_EYE_SOCIAL_FOUNDRY_AND_STREAM5_SWING',
+      version: '3.4.1',
+      gate: 'G51_G53_G54_G55_G58_G59_G63_G71_G72_WAR_ROOM_4PORT_CONCURRENT_AND_4D_MOTOR',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
       zeroFakeLoremIpsum: true,
@@ -1247,7 +1249,8 @@ export function createStrategyForgeWarRoomEngine({
       pushTerminalLine(
         cyc,
         'STREAM5-SWING',
-        `${hd} | ${ctx} | R:R=${rr}:1 | 9-TF_MA=${ma}%/45% | PAPER_REAL_CHAIN ($0.00 risked)`
+        `${hd} | ${ctx} | R:R=${rr}:1 | 9-TF_MA=${ma}%/45% | PAPER_REAL_CHAIN ($0.00 risked)`,
+        'LANE_B'
       );
       pushDialogueTurn({
         cycleId: cyc,
@@ -1259,7 +1262,48 @@ export function createStrategyForgeWarRoomEngine({
         verdictBadge: `STREAM5_${st.replace(/\s+/g, '_')}`,
         tokensGenerated: 44,
         latencyMs: 12,
+        lane: 'LANE_B',
       });
+    } catch {}
+  }
+
+  function broadcastCustomWarRoomEvent(eventName, payload) {
+    try {
+      broadcastSse(eventName, payload);
+    } catch {}
+  }
+
+  function pushConcurrentLaneEvent({
+    lane = 'LANE_B',
+    port = 4682,
+    speakerId = 'LANE_B_MODEL',
+    speakerLabel = 'Brain #2 (:4682)',
+    plainEnglishText = '',
+    verdictBadge = null,
+    codeTag = 'CANDLE-STRAT:4682',
+    codeLine = '',
+  } = {}) {
+    try {
+      const ver = detectModelVersionState();
+      const verTag = ver.versionTag || 'PRE_V295_LIVE_TRIAD';
+      const cyc = Number(getCounters()?.cyclesCompleted || 0);
+      if (codeLine) {
+        pushTerminalLine(cyc, codeTag, codeLine, lane);
+      }
+      if (plainEnglishText) {
+        pushDialogueTurn({
+          cycleId: cyc,
+          speakerId,
+          speakerLabel,
+          port,
+          modelVersionTag: verTag,
+          plainEnglishText,
+          verdictBadge,
+          tokensGenerated: 38,
+          latencyMs: 14,
+          lane,
+        });
+      }
     } catch {}
   }
 
@@ -1279,6 +1323,8 @@ export function createStrategyForgeWarRoomEngine({
     runSingleStrategyForgeCycle,
     announceHotSwapCutoverLive,
     pushStream5SwingSignalToWarRoom,
+    broadcastCustomWarRoomEvent,
+    pushConcurrentLaneEvent,
     attachSseClient,
     stop,
   };

@@ -79,7 +79,7 @@ export function createSelfCreatingAndSelfFixingFoundry({
   const registryPath = path.join(sandboxDir, 'foundry_registry.json');
   let state = {
     schema: 'PROVADIA_V299_SANDBOXED_SELF_CREATING_AND_SELF_FIXING_FOUNDRY',
-    version: '3.1.0',
+    version: '3.4.1',
     sandboxDir,
     frozenFilesWriteAccess: false,
     signAllowed: false,

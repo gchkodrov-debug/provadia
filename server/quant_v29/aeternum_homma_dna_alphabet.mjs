@@ -60,11 +60,18 @@ export const AETERNUM_ASSET_UNIVERSE = Object.freeze([
   { symbol: 'PROVADIA', label: 'PROVADIA (File 195 Solana)', group: 'CRYPTO', source: 'FILE195_SOL_DEX_PAIRED', okxInst: 'SOL-USDT', decimals: 7 },
   // Gold (1)
   { symbol: 'XAUUSD', label: 'Gold Spot / USD (Troy Oz)', group: 'METALS', source: 'OKX_XAUT_AND_KRAKEN_GOLD', okxInst: 'XAUT-USDT', decimals: 2 },
-  // US Indices & Flagship Equities (4)
+  // US Indices, Flagship Equities & Alpaca Paper Currency/Gold ETFs (11)
   { symbol: 'SP500', label: 'S&P 500 Benchmark (SPYX / GOOGLEFINANCE)', group: 'EQUITIES_INDICES', source: 'GATEIO_XSTOCKS_AND_GFIN', gatePair: 'SPYX_USDT', multiplier: 10, decimals: 2 },
+  { symbol: 'SPY', label: 'SPDR S&P 500 ETF (Alpaca Paper)', group: 'EQUITIES_INDICES', source: 'ALPACA_PAPER_AND_SPYX', gatePair: 'SPYX_USDT', multiplier: 1, decimals: 2 },
   { symbol: 'NASDAQ', label: 'NASDAQ Benchmark (QQQX / GOOGLEFINANCE)', group: 'EQUITIES_INDICES', source: 'GATEIO_XSTOCKS_AND_GFIN', gatePair: 'QQQX_USDT', multiplier: 1, decimals: 2 },
-  { symbol: 'NVDA', label: 'NVIDIA Corp (NVDA / GOOGLEFINANCE)', group: 'EQUITIES_INDICES', source: 'GATEIO_XSTOCKS_AND_GFIN', gatePair: 'NVDAX_USDT', multiplier: 1, decimals: 2 },
-  { symbol: 'AAPL', label: 'Apple Inc (AAPL / GOOGLEFINANCE)', group: 'EQUITIES_INDICES', source: 'GATEIO_XSTOCKS_AND_GFIN', gatePair: 'AAPLX_USDT', multiplier: 1, decimals: 2 },
+  { symbol: 'QQQ', label: 'Invesco QQQ Nasdaq-100 ETF (Alpaca Paper)', group: 'EQUITIES_INDICES', source: 'ALPACA_PAPER_AND_QQQX', gatePair: 'QQQX_USDT', multiplier: 1, decimals: 2 },
+  { symbol: 'NVDA', label: 'NVIDIA Corp (NVDA / Alpaca Paper)', group: 'EQUITIES_INDICES', source: 'GATEIO_XSTOCKS_AND_GFIN', gatePair: 'NVDAX_USDT', multiplier: 1, decimals: 2 },
+  { symbol: 'AAPL', label: 'Apple Inc (AAPL / Alpaca Paper)', group: 'EQUITIES_INDICES', source: 'GATEIO_XSTOCKS_AND_GFIN', gatePair: 'AAPLX_USDT', multiplier: 1, decimals: 2 },
+  { symbol: 'GLD', label: 'SPDR Gold Shares ETF (Alpaca Paper)', group: 'METALS', source: 'ALPACA_PAPER_XAUT_SCALED', okxInst: 'XAUT-USDT', customScale: 0.0922, decimals: 2 },
+  { symbol: 'FXE', label: 'Invesco CurrencyShares Euro ETF (Alpaca Paper)', group: 'ALPACA_FX_ETF', source: 'ALPACA_PAPER_FX_SCALED', fxRef: 'EURUSD', fxScale: 92.4, decimals: 2 },
+  { symbol: 'FXY', label: 'Invesco CurrencyShares Yen ETF (Alpaca Paper)', group: 'ALPACA_FX_ETF', source: 'ALPACA_PAPER_FX_SCALED', fxRef: 'USDJPY', fxInvScale: 9150, decimals: 2 },
+  { symbol: 'FXB', label: 'Invesco CurrencyShares British Pound ETF (Alpaca Paper)', group: 'ALPACA_FX_ETF', source: 'ALPACA_PAPER_FX_SCALED', fxRef: 'GBPUSD', fxScale: 96.5, decimals: 2 },
+  { symbol: 'UUP', label: 'Invesco DB US Dollar Bullish ETF (Alpaca Paper)', group: 'ALPACA_FX_ETF', source: 'ALPACA_PAPER_FX_SCALED', fxRef: 'EURUSD', fxInvScale: 30.8, decimals: 2 },
   // All 27 Forex Whitelist Pairs
   ...FOREX_27_WHITELIST.map((fx) => ({
     symbol: fx,
@@ -1280,7 +1287,7 @@ export async function fetchMultiTimeframeClosedBarsForAsset(symbol, provadiaPerS
   const asset = AETERNUM_ASSET_UNIVERSE.find((a) => a.symbol === symbol) || AETERNUM_ASSET_UNIVERSE[0];
 
   if (asset.group === 'CRYPTO' || asset.group === 'METALS') {
-    const scale = asset.symbol === 'PROVADIA' ? provadiaPerSolPrice : 1.0;
+    const scale = asset.symbol === 'PROVADIA' ? provadiaPerSolPrice : (asset.customScale || 1.0);
     const [w, d, h1, m15, m5] = await Promise.all([
       fetchOkxClosedSeries(asset.okxInst, '1W', 60, scale),
       fetchOkxClosedSeries(asset.okxInst, '1D', 140, scale),
@@ -1312,6 +1319,43 @@ export async function fetchMultiTimeframeClosedBarsForAsset(symbol, provadiaPerS
       fetchGateIoClosedSeries(asset.gatePair, '1h', 180, mult),
       fetchGateIoClosedSeries(asset.gatePair, '15m', 140, mult),
       fetchGateIoClosedSeries(asset.gatePair, '5m', 120, mult),
+    ]);
+    return {
+      asset,
+      barsByTf: {
+        W: w,
+        D: d,
+        '4H': aggregate1HToChicago4H(h1),
+        '3H': aggregateIntradayBars(h1, 3),
+        '2H': aggregateIntradayBars(h1, 2),
+        '1H': h1,
+        '30m': aggregateIntradayBars(m15, 2),
+        '15m': m15,
+        '5m': m5,
+      },
+    };
+  }
+
+  if (asset.group === 'ALPACA_FX_ETF') {
+    const fxPair = asset.fxRef || 'EURUSD';
+    const scaleBars = (arr) =>
+      (arr || []).map((b) => {
+        if (asset.fxInvScale) {
+          const o = asset.fxInvScale / Math.max(1e-9, b.open);
+          const c = asset.fxInvScale / Math.max(1e-9, b.close);
+          const h = Math.max(o, c, asset.fxInvScale / Math.max(1e-9, b.low));
+          const l = Math.min(o, c, asset.fxInvScale / Math.max(1e-9, b.high));
+          return { ...b, open: Number(o.toFixed(4)), high: Number(h.toFixed(4)), low: Number(l.toFixed(4)), close: Number(c.toFixed(4)) };
+        }
+        const sc = asset.fxScale || 100;
+        return { ...b, open: b.open * sc, high: b.high * sc, low: b.low * sc, close: b.close * sc };
+      });
+    const [w, d, h1, m15, m5] = await Promise.all([
+      fetchForexPairOhlc(fxPair, 10080).then(scaleBars),
+      fetchForexPairOhlc(fxPair, 1440).then(scaleBars),
+      fetchForexPairOhlc(fxPair, 60).then(scaleBars),
+      fetchForexPairOhlc(fxPair, 15).then(scaleBars),
+      fetchForexPairOhlc(fxPair, 5).then(scaleBars),
     ]);
     return {
       asset,
@@ -1466,7 +1510,7 @@ export function createAeternumHommaSwingEngine({
     askLive3Brains = false,
   } = {}) {
     const cleanSym = String(symbol || 'BTCUSD').trim().toUpperCase();
-    const cleanTf = ['W', 'D', '4H', '1H', '15m', '5m'].includes(timeframe) ? timeframe : '4H';
+    const cleanTf = ['W', 'D', '4H', '3H', '2H', '1H', '30m', '15m', '5m'].includes(timeframe) ? timeframe : '4H';
 
     let cached = barsCache.get(cleanSym);
     if (!cached || Date.now() - cached.atMs > 55_000) {
@@ -1520,7 +1564,7 @@ export function createAeternumHommaSwingEngine({
 
     const payload = {
       ok: true,
-      version: '3.1.0',
+      version: '3.4.1',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
       streamSlot: 'STREAM_5_ISOLATED_PAPER_SWING_LEDGER',
@@ -1696,7 +1740,7 @@ export function createAeternumHommaSwingEngine({
 
     return {
       ok: true,
-      version: '3.1.0',
+      version: '3.4.1',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
       totalAssetsCount: AETERNUM_ASSET_UNIVERSE.length,

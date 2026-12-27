@@ -13,6 +13,13 @@
 .aet-aoi-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid rgba(168,124,255,0.55);background:rgba(168,124,255,0.16);color:#cfaeff}
 .aet-watch-row{cursor:pointer;transition:background 0.14s}
 .aet-watch-row:hover{background:rgba(245,200,91,0.09)}
+.ideo-root-card{background:rgba(14,16,22,0.94);border:1px solid rgba(245,200,91,0.26);border-radius:12px;padding:9px 10px;cursor:pointer;transition:all 0.16s}
+.ideo-root-card:hover,.ideo-root-card.active{border-color:var(--gold);background:rgba(245,200,91,0.13);transform:translateY(-1px)}
+.war-lane-pill{background:rgba(18,20,28,0.95);border:1px solid rgba(245,200,91,0.25);color:var(--muted);padding:3px 7px;border-radius:7px;font-size:10px;font-weight:700;cursor:pointer}
+.war-lane-pill.active{background:rgba(46,229,157,0.16);border-color:var(--emerald);color:var(--emerald)}
+.port4-meter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:6px;padding:6px 8px;border-radius:10px;background:rgba(8,10,15,0.92);border:1px solid rgba(90,212,255,0.25);font-size:10px}
+.port4-cell{display:flex;flex-direction:column;gap:1px;padding:3px 5px;border-radius:6px;background:rgba(255,255,255,0.02)}
+.port4-cell.busy{background:rgba(46,229,157,0.12);border:1px solid rgba(46,229,157,0.35)}
 :root{--bg:#050505;--panel:rgba(16,17,22,0.92);--card:rgba(24,26,34,0.88);--gold:#f5c85b;--gold-dim:rgba(245,200,91,0.22);--emerald:#2ee59d;--emerald-dim:rgba(46,229,157,0.16);--red:#ff5c6c;--text:#f4f4f6;--muted:#9aa0ad;--border:rgba(245,200,91,0.24)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 body{background:radial-gradient(circle at 18% 0%,#17130a 0%,#050505 55%),#050505;color:var(--text);min-height:100vh;padding:18px 20px 28px}
@@ -192,7 +199,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="brand">
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v3.1.0)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v3.4.1)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • Stage 1: 14-Day Paper Trial ($0.00 Risked)</p>
     </div>
   </div>
@@ -214,7 +221,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 64/64 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 72/72 Self-Tests</button>
   </div>
 </header>
 
@@ -261,7 +268,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <button id="tabBtn3" class="tab-btn" onclick="switchPortalTab('tab3')">3. ABOUT THE PROTOCOL</button>
     <button id="tabBtn4" class="tab-btn" onclick="switchPortalTab('tab4')">4. GOOGLE WORKSPACE LIVE HUB</button>
     <button id="tabBtn5" class="tab-btn" onclick="switchPortalTab('tab5')">5. EYE OF ETERNITY — NEWS, 70K+ RADIO &amp; SOCIAL</button>
-    <button id="tabBtn6" class="tab-btn" onclick="switchPortalTab('tab6')">6. AETERNUM • MARKET DNA SWING</button>
+    <button id="tabBtn6" class="tab-btn" onclick="switchPortalTab('tab6')">6. REAL CANDLESTICK DESK (OANDA 27-FX &amp; ALPACA)</button>
+    <button id="tabBtn7" class="tab-btn" onclick="switchPortalTab('tab7')">7. 4D HYPER-CANDLESTICKS &amp; DNA ALPHABET</button>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <span class="badge green" id="brain3Pill">BRAIN #1 :4681 BEAR • BRAIN #2 :4682 BULL • BRAIN #3 :4683 DEEPSEEK-R1-1.5B (STOCK PUBLIC BASE — PRE-RUNPOD, 6/50 BLIND)</span>
@@ -508,7 +516,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 <section class="streams-wrap" style="margin-top:14px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
     <div>
-      <span class="badge green">v3.1.0 • REPLICAS TRIADIC 10,016-BIT HDC × SOLNITSATA HARMONIC + AETERNUM HOMMA 4-RING DNA + SANDBOXED FOUNDRY</span>
+      <span class="badge green">v3.4.1 • 4-PORT CONCURRENT PIPELINE + OANDA/ALPACA CANDLESTICK TRADER + 240-FRAME 4D HYPER-CANDLESTICK MOTOR</span>
       <h2 style="font-size:13px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">10. REPLICAS Associative Temporal Cortex (&lt;1ms) × Ancient Exact-Ratio Resonance &amp; Isolated Self-Fixing / Self-Creating Plugin Foundry</h2>
     </div>
     <div style="font-size:12px;color:var(--emerald)" id="replicasFoundryHeaderBadge">Triadic Unbind: 1.0000 Exact • Sandbox: /opt/provadia/quant_v29_plugins_sandbox (0 Frozen Touch, signAllowed: false)</div>
@@ -637,8 +645,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </article>
 
   <article class="wp-section">
-    <h3>6. Honest 64/64 Gate Classification Split, Top Profit &amp; Loss Separation, 10-Year Walk-Forward + Leg-2 Haircut, Workspace Live Hub, Eye of Eternity, 5-Platform Anti-Shill &amp; AETERNUM Homma 4-Ring Market DNA</h3>
-    <p>All <strong>64/64 Audited Gates (G01..G64)</strong> publish their exact 3-bucket verification split transparently: <strong>47 LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (live Solana Mainnet RPC, live Chain 777111 RPC 22-contract bytecode &amp; <code>eth_call</code>, live exchange L2 orderbooks &amp; NTP, live HTTPS 403/422/400 perimeter &amp; authenticated 3-model token generation, live Google Drive/Docs/Sheets SHA-256 sync, live G50 BigInt Top Profit &amp; Loss Scoreboard separation, live G51 Right-Side 3-Brain War-Room SSE stream, live G52 Zero-Delay RunPod Auto-Hot-Swap &amp; 0 kB Swap Watcher, live G53–G55 10-Year 2016–2026 4-Stream Python Walk-Forward Zero-Look-Ahead Engine with 8%–15% Leg-2 Latency &amp; Partial-Fill Haircut, live G56 Tab #4 Hourly &amp; Event-Driven Google Workspace Live Hub in UTC + US Central Time, live G57 Tab #5 Eye of Eternity Zero-Key Global/Crypto News + 70,000+ Station World Radio Tuner + 3-Brain Sovereign Forum, live G58 REPLICAS &lt;1ms 10,016-Bit Triadic HDC × Solnitsata Ancient Harmonic Multiplier, live G59 Sandboxed Self-Creating/Self-Fixing Plugin Foundry, live G60 5-Platform Public Social &amp; Business Discovery Radar with Mandatory 4-Rule Anti-Shill Protocol, and live G61–G64 Tab #6 AETERNUM Munehisa Homma 75-Pattern Candlestick Bible + 4-Ring Hair-Close Market DNA Swing Workstation across 36 Zero-Key Assets including all 27 Forex Whitelist Pairs, Gold, Crypto &amp; Equities with 10-Year DuckDB Historical Twins and Stream #5 Isolated Paper Swing Ledger), <strong>14 LOCAL_DETERMINISTIC_EXECUTION</strong> gates, and <strong>3 STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external contact links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
+    <h3>6. Honest 72/72 Gate Classification Split, Top Profit &amp; Loss Separation, 10-Year Walk-Forward + Leg-2 Haircut, OANDA/Alpaca Candlestick Desk, 12-Root/75-Word 4D Hyper-Candlestick Motor &amp; 4-Port Concurrent Pipeline</h3>
+    <p>All <strong>72/72 Audited Gates (G01..G72)</strong> publish their exact 3-bucket verification split transparently: <strong>55 LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (including G50–G60 plus G61–G64 Homma 75-Entry Candlestick Bible &amp; 4-Ring Hair-Close DNA, G65 OANDA Practice <code>api-fxpractice.oanda.com</code> &amp; Alpaca Paper <code>paper-api.alpaca.markets</code> HTTP 400 Live-Money Fence + <code>chmod 0600</code> CLI Vault, G66 Boss-Locked Teacher-to-AI Chart Studio &amp; RLVR Export, G67 Stream #6 1x CME Micro &amp; Futures Basis Paper Desk, G68 Autonomous On-Chart Entry/SL/TP Paper Bracket Trader &amp; OANDA OrderBook Clusters, G69 12-Root &amp; 75-Word Sovereign Ideogram Alphabet, G70 240-Frame <code>#050505</code> <code>rgb(5,5,5)</code> Borderless 4D Hyper-Candlestick 5-Strata Stage, G71 True 4-Daemon Concurrent Multi-Task Pipeline at <code>VmSwap: 0 kB</code>, and G72 Autonomous SSE-Driven 4D Live-Drive Motor), <strong>14 LOCAL_DETERMINISTIC_EXECUTION</strong> gates, and <strong>3 STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external contact links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
     <p style="color:var(--gold);font-weight:700;margin-top:8px">A PROVADIA Production.</p>
   </article>
 </div>
@@ -811,153 +819,248 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <section id="aeternumPlainEnglishBanner" class="streams-wrap" style="margin-top:0;border-color:var(--gold);background:linear-gradient(135deg,rgba(245,200,91,0.10),rgba(24,20,38,0.92))">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
       <div>
-        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
-          <span class="badge green">GATES G61–G64 • AETERNUM MUNEHISA HOMMA CANDLESTICK BIBLE &amp; 4-RING MARKET DNA</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+          <span class="badge green">GATES G61–G68 • REAL OANDA 27-FX &amp; ALPACA PAPER CANDLESTICK TRADING DESK</span>
           <span id="aeternumIgnitionBadge" class="badge">STATE: DORMANT</span>
           <span class="aet-aoi-chip" id="aeternumPlacementTopPill">AOI PLACEMENT: AT AOI</span>
-          <span class="badge green">STREAM #5 ISOLATED PAPER SWING ($0.00 REAL MONEY RISKED • signAllowed: false)</span>
+          <span id="aeternumSpreadBidAskBadge" class="badge">OANDA BID/ASK: PROBING...</span>
+          <span class="badge green">SANDBOX FENCE: api-fxpractice.oanda.com &amp; paper-api.alpaca.markets ONLY (LIVE URL HTTP 400)</span>
         </div>
         <h2 id="aeternumPlainHeadline" style="font-size:18px;font-weight:800;color:var(--gold);letter-spacing:0.02em;margin:2px 0">[BTCUSD • WAIT • 4H] NO TRADE — JUST WATCH</h2>
-        <div id="aeternumPlainWhy" style="font-size:12.5px;color:var(--text);line-height:1.45;margin-top:3px">Loading live closed candles (0 unclosed wicks, 0 fake future-candle projections) across Crypto, 27 Forex Whitelist Pairs, Gold &amp; US Equities...</div>
+        <div id="aeternumPlainWhy" style="font-size:12.5px;color:var(--text);line-height:1.45;margin-top:3px">Loading live closed candles across all 27 OANDA Forex pairs, Alpaca Paper Equities/ETFs, Gold &amp; Crypto...</div>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button onclick="askAeternumLive3Brains()" class="primary" style="font-size:11.5px;padding:7px 12px">Ask Live 3 Brains (:4682 / :4681 / :4683)</button>
-        <button onclick="refreshAeternumOverviewAndInspect(true)" style="font-size:11.5px;padding:7px 11px">Refresh Closed Candles</button>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+        <button onclick="jumpToActivePaperBracketSymbol()" class="emerald" style="font-size:11px;padding:7px 10px">Show Active Paper Bracket</button>
+        <button onclick="openCurrentCandleInTab7Hyper4d()" class="primary" style="font-size:11px;padding:7px 11px">Inspect in Tab #7 4D Stage</button>
+        <button onclick="askAeternumLive3Brains()" style="font-size:11px;padding:7px 10px">Ask Live 3 Brains</button>
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:11px">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px">
       <div class="mini-card" style="padding:10px;border-color:rgba(46,229,157,0.35)">
-        <div class="lbl" style="color:var(--emerald);font-weight:700">BRAIN #2 (:4682 • LEAD HOMMA DNA SENTENCE TRANSLATOR)</div>
+        <div class="lbl" style="color:var(--emerald);font-weight:700">BRAIN #2 (:4682 • LEAD HOMMA DNA &amp; BRACKET CODER)</div>
         <div id="aeternumBrain2Read" style="font-size:11.5px;color:var(--text);margin-top:4px;line-height:1.42">Translating closed-candle Homma letters, words &amp; controlling Hair-Close structure into plain trader English...</div>
       </div>
       <div class="mini-card" style="padding:10px;border-color:rgba(245,200,91,0.35)">
-        <div class="lbl" style="color:var(--gold);font-weight:700">BRAIN #1 (:4681 • BEAR CHOP, FAKEOUT &amp; MACRO VETO)</div>
-        <div id="aeternumBrain1Read" style="font-size:11.5px;color:var(--text);margin-top:4px;line-height:1.42">Auditing Daily+4H alignment, MIDDLE-of-range chop, Eye of Eternity shock &amp; &gt;=2:1 R:R minimum...</div>
+        <div class="lbl" style="color:var(--gold);font-weight:700">BRAIN #1 (:4681 • OANDA SPREAD, ORDERBOOK &amp; MACRO VETO)</div>
+        <div id="aeternumBrain1Read" style="font-size:11.5px;color:var(--text);margin-top:4px;line-height:1.42">Auditing Bid/Ask spread, OANDA OrderBook stop-clusters, Eye of Eternity shock &amp; &gt;=2:1 R:R minimum...</div>
       </div>
       <div class="mini-card" style="padding:10px;border-color:rgba(168,124,255,0.45)">
-        <div class="lbl" style="color:#cfaeff;font-weight:700">BRAIN #3 (:4683 • R1 10-YEAR DUCKDB TWINS &amp; SW-143 HDC)</div>
-        <div id="aeternumBrain3Read" style="font-size:11.5px;color:var(--text);margin-top:4px;line-height:1.42">Matching live 4-Ring DNA against 2016–2026 historical twins &amp; 10,016-bit hyperdimensional archetypes...</div>
+        <div class="lbl" style="color:#cfaeff;font-weight:700">BRAIN #3 (:4683 • R1 10-YEAR TWINS &amp; TEACHER OVERRIDE)</div>
+        <div id="aeternumBrain3Read" style="font-size:11.5px;color:var(--text);margin-top:4px;line-height:1.42">Matching live 4-Ring DNA against 2016–2026 historical twins &amp; Teacher Gold-Standard rules...</div>
       </div>
     </div>
   </section>
 
-  <section class="streams-wrap" style="margin-top:12px">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+  <section class="streams-wrap" style="margin-top:11px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px">
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <span style="font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:0.04em">36 LIVE ASSETS (27 FOREX + CRYPTO + GOLD + EQUITIES):</span>
+        <span style="font-size:11px;font-weight:800;color:var(--gold);letter-spacing:0.04em">43 LIVE ASSETS (27 OANDA FX + ALPACA ETFs + CRYPTO + GOLD):</span>
         <select id="aeternumSymbolSelect" onchange="switchAeternumSymbol(this.value)" style="background:#11131b;color:var(--gold);border:1px solid var(--border);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700">
+          <option value="EURUSD">EURUSD — EUR / USD Forex</option>
           <option value="BTCUSD">BTCUSD — Bitcoin / USD</option>
         </select>
         <div id="aeternumQuickSymPills" style="display:flex;gap:4px;flex-wrap:wrap">
-          <button class="aet-sym-pill active" data-sym="BTCUSD" onclick="switchAeternumSymbol('BTCUSD')">BTCUSD</button>
-          <button class="aet-sym-pill" data-sym="ETHUSD" onclick="switchAeternumSymbol('ETHUSD')">ETHUSD</button>
-          <button class="aet-sym-pill" data-sym="SOLUSD" onclick="switchAeternumSymbol('SOLUSD')">SOLUSD</button>
-          <button class="aet-sym-pill" data-sym="PROVADIA" onclick="switchAeternumSymbol('PROVADIA')">PROVADIA</button>
-          <button class="aet-sym-pill" data-sym="XAUUSD" onclick="switchAeternumSymbol('XAUUSD')">XAUUSD</button>
           <button class="aet-sym-pill" data-sym="EURUSD" onclick="switchAeternumSymbol('EURUSD')">EURUSD</button>
           <button class="aet-sym-pill" data-sym="GBPUSD" onclick="switchAeternumSymbol('GBPUSD')">GBPUSD</button>
           <button class="aet-sym-pill" data-sym="USDJPY" onclick="switchAeternumSymbol('USDJPY')">USDJPY</button>
           <button class="aet-sym-pill" data-sym="GBPJPY" onclick="switchAeternumSymbol('GBPJPY')">GBPJPY</button>
-          <button class="aet-sym-pill" data-sym="SP500" onclick="switchAeternumSymbol('SP500')">SP500</button>
+          <button class="aet-sym-pill" data-sym="EURJPY" onclick="switchAeternumSymbol('EURJPY')">EURJPY</button>
+          <button class="aet-sym-pill active" data-sym="BTCUSD" onclick="switchAeternumSymbol('BTCUSD')">BTCUSD</button>
+          <button class="aet-sym-pill" data-sym="ETHUSD" onclick="switchAeternumSymbol('ETHUSD')">ETHUSD</button>
+          <button class="aet-sym-pill" data-sym="SOLUSD" onclick="switchAeternumSymbol('SOLUSD')">SOLUSD</button>
+          <button class="aet-sym-pill" data-sym="XAUUSD" onclick="switchAeternumSymbol('XAUUSD')">XAUUSD</button>
+          <button class="aet-sym-pill" data-sym="SPY" onclick="switchAeternumSymbol('SPY')">SPY</button>
           <button class="aet-sym-pill" data-sym="NVDA" onclick="switchAeternumSymbol('NVDA')">NVDA</button>
         </div>
       </div>
 
-      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
-        <span style="font-size:11px;color:var(--muted);font-weight:700">STEP-DOWN TF:</span>
+      <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
+        <span style="font-size:10.5px;color:var(--muted);font-weight:700">9-TF LADDER:</span>
         <button class="aet-tf-btn" data-tf="W" onclick="switchAeternumTimeframe('W')">W</button>
         <button class="aet-tf-btn" data-tf="D" onclick="switchAeternumTimeframe('D')">D</button>
-        <button class="aet-tf-btn active" data-tf="4H" onclick="switchAeternumTimeframe('4H')">4H (CT)</button>
+        <button class="aet-tf-btn active" data-tf="4H" onclick="switchAeternumTimeframe('4H')">4H(CT)</button>
+        <button class="aet-tf-btn" data-tf="3H" onclick="switchAeternumTimeframe('3H')">3H</button>
+        <button class="aet-tf-btn" data-tf="2H" onclick="switchAeternumTimeframe('2H')">2H</button>
         <button class="aet-tf-btn" data-tf="1H" onclick="switchAeternumTimeframe('1H')">1H</button>
+        <button class="aet-tf-btn" data-tf="30m" onclick="switchAeternumTimeframe('30m')">30m</button>
         <button class="aet-tf-btn" data-tf="15m" onclick="switchAeternumTimeframe('15m')">15m</button>
         <button class="aet-tf-btn" data-tf="5m" onclick="switchAeternumTimeframe('5m')">5m</button>
         <button id="aeternumStyleToggleBtn" class="aet-tf-btn active" onclick="toggleAeternumChartStyle()">View: Candles</button>
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:minmax(0,1.62fr) minmax(320px,1fr);gap:12px;align-items:start">
+    <div style="display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:12px;align-items:start">
       <div style="background:#090a10;border:1px solid rgba(245,200,91,0.25);border-radius:14px;padding:10px">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:7px;font-size:11px">
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-            <strong id="aeternumChartTitle" style="color:var(--gold);font-size:12.5px">BTCUSD • 4H CLOSED CANDLES (AMERICA/CHICAGO ALIGNED)</strong>
-            <span style="color:#f5c85b">━ 50 SMA</span>
-            <span style="color:#4ad8ff">━ 100 SMA</span>
-            <span style="color:#2ee59d">╌ Hair-Close ZigZag</span>
-            <span style="color:#b794ff">┈ Violet W/D &gt;=3-Touch AOIs</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:10.5px">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <strong id="aeternumChartTitle" style="color:var(--gold);font-size:12px">BTCUSD • 4H CLOSED CANDLES (CHICAGO ALIGNED)</strong>
+            <span style="color:#f5c85b">━ 50/100 MA</span>
+            <span style="color:#2ee59d">━ ENTRY</span>
+            <span style="color:#ff5c6c">━ HARD AOI SL</span>
+            <span style="color:#ffd86b">━ &gt;=2R TP</span>
+            <span style="color:#b794ff">┈ W/D AOI</span>
           </div>
-          <span id="aeternumClosedBarsBadge" class="badge green">CLOSED CANDLES ONLY • 0 FAKE FUTURE BARS</span>
+          <span id="aeternumBracketLiveBadge" class="badge green">PAPER BRACKET ENGINE ARMED ($0 RISKED)</span>
         </div>
-        <div id="aeternumChartContainer" style="width:100%;height:395px;position:relative"></div>
-        <div id="aeternumContextualSentenceStrip" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(245,200,91,0.07);border:1px solid rgba(245,200,91,0.22);font-size:11.5px;color:var(--text)">
-          <strong style="color:var(--gold)">HOMMA CONTEXTUAL SENTENCE (ZERO NAKED CALLS):</strong>
-          <span id="aeternumHommaSentenceText">Awaiting closed-candle evaluation...</span>
+
+        <div style="position:relative;width:100%;height:395px">
+          <div id="aeternumChartContainer" style="width:100%;height:395px;position:relative"></div>
+          <div id="aeternumOrderBookHistogram" style="position:absolute;top:10px;right:74px;width:96px;bottom:34px;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;opacity:0.86" aria-label="OANDA OrderBook Stop Cluster Histogram"></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 10px;border-radius:10px;background:rgba(245,200,91,0.07);border:1px solid rgba(245,200,91,0.22);font-size:11px">
+          <div>
+            <strong style="color:var(--gold)">HOMMA SENTENCE:</strong>
+            <span id="aeternumHommaSentenceText">Awaiting closed-candle evaluation...</span>
+          </div>
+          <div id="aeternumChartIdeogramStrip" style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"></div>
         </div>
       </div>
 
       <div>
         <div class="aet-ring-card">
           <h4><span>RING 1 • TOP-DOWN HAIR-CLOSE STRUCTURE</span><span id="aetRing1GateBadge" class="badge">GATE: --</span></h4>
-          <div id="aetRing1Summary" style="font-size:11.5px;color:var(--text);line-height:1.45">Weekly: -- • Daily: -- • 4H (Chicago): --</div>
-          <div id="aetRing1Sub" style="font-size:10.5px;color:var(--muted);margin-top:3px">Wicks NEVER shift structure — closed body breaks only (SWEEP vs BREAK).</div>
+          <div id="aetRing1Summary" style="font-size:11.5px;color:var(--text);line-height:1.42">Weekly: -- • Daily: -- • 4H (Chicago): --</div>
+          <div id="aetRing1Sub" style="font-size:10.5px;color:var(--muted);margin-top:2px">Wicks NEVER shift structure — closed body breaks only (SWEEP vs BREAK).</div>
         </div>
 
         <div class="aet-ring-card" style="border-color:rgba(168,124,255,0.4)">
           <h4><span style="color:#cfaeff">RING 2 • WEEKLY + DAILY &gt;=3-TOUCH AOI ZONES</span><span id="aetRing2PlaceBadge" class="aet-aoi-chip">AT AOI</span></h4>
-          <div id="aetRing2ZonesList" style="font-size:11px;color:var(--text);line-height:1.45">Strictly drawn on Weekly + Daily only (&gt;=3 confirmed touches).</div>
+          <div id="aetRing2ZonesList" style="font-size:11px;color:var(--text);line-height:1.42">Strictly drawn on Weekly + Daily only (&gt;=3 confirmed touches).</div>
         </div>
 
         <div class="aet-ring-card">
           <h4><span>RING 3 • 9-TF 50 &amp; 100 MA CONFLUENCE (45% MAX)</span><span id="aetRing3MaBadge" class="badge">0% / 45%</span></h4>
-          <div id="aetRing3Breakdown" style="font-size:11px;color:var(--text);line-height:1.45">W • D • 4H • 3H • 2H • 1H • 30m • 15m • 5m (5% each)</div>
-          <div style="font-size:10px;color:var(--muted);margin-top:3px">Tracked strictly separately from setup validity — never called win probability.</div>
+          <div id="aetRing3Breakdown" style="font-size:11px;color:var(--text);line-height:1.42">W • D • 4H • 3H • 2H • 1H • 30m • 15m • 5m (5% each)</div>
         </div>
 
         <div class="aet-ring-card" style="margin-bottom:0">
-          <h4><span>RING 4 • LTF ONE-EVENT IGNITION &amp; &gt;=2:1 R:R</span><span id="aetRing4RrBadge" class="badge green">R:R --</span></h4>
-          <div id="aetRing4TriggerLevels" style="font-size:11.5px;color:var(--text);line-height:1.45">4H never triggers alone. Requires AT AOI + 15m/30m/1H Shift+Engulfing ONE event.</div>
-          <div id="aetCandleLettersStrip" style="font-size:10.5px;color:var(--gold);margin-top:5px;font-family:monospace">Body/ATR: -- | Wick/ATR: -- | Tail/ATR: -- | Close%: --</div>
+          <h4><span>RING 4 • ON-CHART BRACKET &amp; HOMMA LETTERS</span><span id="aetRing4RrBadge" class="badge green">R:R --</span></h4>
+          <div id="aetRing4TriggerLevels" style="font-size:11px;color:var(--text);line-height:1.42">4H never triggers alone. Requires AT AOI + 15m/30m/1H Shift+Engulfing ONE event.</div>
+          <div id="aetCandleLettersStrip" style="font-size:10.5px;color:var(--gold);margin-top:4px;font-family:monospace">Body/ATR: -- | Wick/ATR: -- | Tail/ATR: -- | Close%: --</div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="hub-dual-grid" style="margin-top:12px">
+  <div class="hub-dual-grid" style="margin-top:11px">
     <section class="streams-wrap" style="margin-top:0">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <h2 style="font-size:12.5px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">Live Closed-Candle Ignition Watchlist Scanner (Click Row to Inspect)</h2>
-        <span id="aeternumWatchlistMetaBadge" class="badge green">36 ASSETS • 27 FOREX WHITELIST</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px">
+        <h2 style="font-size:12px;color:var(--emerald);text-transform:uppercase;letter-spacing:0.06em">Active On-Chart Paper Brackets (ENTRY / HARD AOI SL / &gt;=2R TP) &amp; Live Watchlist</h2>
+        <span id="aeternumWatchlistMetaBadge" class="badge green">43 ASSETS • 27 OANDA FX</span>
       </div>
-      <div style="max-height:225px;overflow-y:auto;border:1px solid rgba(255,255,255,0.08);border-radius:10px">
+      <div style="max-height:95px;overflow-y:auto;border:1px solid rgba(46,229,157,0.3);border-radius:10px;margin-bottom:8px">
+        <table>
+          <thead><tr><th>Pair</th><th>Glyph</th><th>Side</th><th>Entry</th><th>Hard SL</th><th>&gt;=2R TP</th><th>Net R:R</th><th>Pips</th></tr></thead>
+          <tbody id="aeternumActiveBracketsBody"><tr><td colspan="8" style="color:var(--muted)">Scanning closed candles for &gt;=2:1 paper brackets...</td></tr></tbody>
+        </table>
+      </div>
+      <div style="max-height:145px;overflow-y:auto;border:1px solid rgba(255,255,255,0.08);border-radius:10px">
         <table>
           <thead><tr><th>Asset</th><th>Price</th><th>D / 4H</th><th>AOI</th><th>9-TF MA</th><th>R:R</th><th>State</th></tr></thead>
           <tbody id="aeternumWatchlistTableBody"><tr><td colspan="7" style="color:var(--muted)">Scanning closed candles...</td></tr></tbody>
         </table>
       </div>
-      <div style="margin-top:9px;font-size:11px;color:var(--muted)" id="aeternumStream5SignalsBox">
-        <strong style="color:var(--emerald)">Stream #5 Isolated Paper Swing Ledger:</strong> $0.00 real wallet funds risked • SET UP &amp; IGNITING signals auto-stream to Right-Side War-Room &amp; Tab #4 Workspace Hub.
+      <div style="margin-top:7px;font-size:10.5px;color:var(--muted)" id="aeternumStream5SignalsBox">
+        <strong style="color:var(--emerald)">Stream #5 Isolated Paper Swing:</strong> $0.00 real funds risked.
       </div>
     </section>
 
     <section class="streams-wrap" style="margin-top:0">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <h2 style="font-size:12.5px;color:#cfaeff;text-transform:uppercase;letter-spacing:0.06em">10-Year Historical Twins (2016–2026 DuckDB) &amp; 75-Pattern Homma Bible</h2>
-        <input id="aeternumCatalog75Search" type="text" placeholder="Filter 75 Homma Patterns (e.g. Engulfing, NL-P1, Doji)" oninput="filterHomma75Catalog(this.value)" style="width:215px;padding:4px 8px;font-size:11px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px">
+        <h2 style="font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">Teacher-to-AI Chart Studio (G43 Boss Lock) + Stream #6 CME Micro Basis + 10-Yr Twins</h2>
+        <span class="badge" id="teacherRlvrCountBadge">GOLD STANDARD RLVR: ARMED</span>
       </div>
-      <div style="max-height:105px;overflow-y:auto;border:1px solid rgba(168,124,255,0.25);border-radius:10px;margin-bottom:8px">
+      <div id="aeternumTeacherStudioCard" style="background:rgba(12,14,20,0.92);border:1px solid rgba(245,200,91,0.24);border-radius:10px;padding:8px;margin-bottom:8px">
+        <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 0.8fr;gap:5px;margin-bottom:6px">
+          <select id="teacherLessonTypeSel" class="ctrl-lock" style="background:#11131b;color:var(--gold);border:1px solid var(--border);border-radius:6px;padding:4px;font-size:11px">
+            <option value="AOI_ZONE_DRAWING">Draw W/D AOI Zone</option>
+            <option value="BLUE_LONG_4H_SIGNAL_CIRCLE">Blue 4H Long Circle</option>
+            <option value="RED_SHORT_4H_SIGNAL_CIRCLE">Red 4H Short Circle</option>
+            <option value="HAIR_CLOSE_STRUCTURE_SHIFT_TAG">Tag Hair-Close Shift</option>
+            <option value="TEACHER_APPROVE_3BRAIN_CALL">TEACHER APPROVE</option>
+            <option value="TEACHER_OVERRIDE_WITH_NOTE">TEACHER OVERRIDE</option>
+          </select>
+          <input id="teacherEntryInp" class="ctrl-lock" type="number" step="any" placeholder="Entry" style="padding:4px 6px;font-size:11px">
+          <input id="teacherStopInp" class="ctrl-lock" type="number" step="any" placeholder="Hard SL" style="padding:4px 6px;font-size:11px">
+          <input id="teacherTargetInp" class="ctrl-lock" type="number" step="any" placeholder="Target TP" style="padding:4px 6px;font-size:11px">
+          <select id="teacherDirSel" class="ctrl-lock" style="background:#11131b;color:var(--emerald);border:1px solid var(--border);border-radius:6px;padding:4px;font-size:11px">
+            <option value="LONG">LONG</option>
+            <option value="SHORT">SHORT</option>
+            <option value="VETO_NO_TRADE">VETO</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input id="teacherNoteInp" class="ctrl-lock" type="text" placeholder="Teacher rule note injected immediately into :4681 / :4682 / :4683 + RLVR JSONL..." style="flex:1;padding:5px 8px;font-size:11px">
+          <button class="primary ctrl-lock" onclick="submitBossTeacherLesson()" style="font-size:11px;padding:5px 10px">Teach 3 Brains</button>
+        </div>
+        <div id="teacherLessonsMiniList" style="font-size:10.5px;color:var(--muted);margin-top:6px;max-height:54px;overflow-y:auto"></div>
+      </div>
+
+      <div style="max-height:78px;overflow-y:auto;border:1px solid rgba(90,212,255,0.28);border-radius:10px;margin-bottom:7px">
+        <table>
+          <thead><tr><th>Stream #6 CME Micro</th><th>Spot Ref</th><th>8h Fund</th><th>Ann. Basis</th><th>Cap</th><th>Paper Status</th></tr></thead>
+          <tbody id="stream6CmeTableBody"><tr><td colspan="6" style="color:var(--muted)">Loading Stream #6 1x CME Micro &amp; Futures Basis desk...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div style="max-height:78px;overflow-y:auto;border:1px solid rgba(168,124,255,0.25);border-radius:10px;margin-bottom:6px">
         <table>
           <thead><tr><th>Twin Date</th><th>Asset</th><th>DNA Match</th><th>10-Bar Move</th><th>Outcome</th></tr></thead>
           <tbody id="aeternumTwinsTableBody"><tr><td colspan="5" style="color:var(--muted)">Querying 2016–2026 DuckDB twins...</td></tr></tbody>
         </table>
       </div>
-      <div style="max-height:115px;overflow-y:auto;border:1px solid rgba(245,200,91,0.18);border-radius:10px">
-        <table>
-          <thead><tr><th>ID</th><th>Class</th><th>Homma / Mothership Pattern (75 Total)</th><th>Contextual Rule</th></tr></thead>
-          <tbody id="aeternumCatalog75Body"><tr><td colspan="4" style="color:var(--muted)">Loading 75-entry Homma Candlestick Bible catalog...</td></tr></tbody>
-        </table>
+      <div style="display:none">
+        <input id="aeternumCatalog75Search" type="text" oninput="filterHomma75Catalog(this.value)">
+        <table><tbody id="aeternumCatalog75Body"></tbody></table>
       </div>
     </section>
   </div>
+</div>
+
+<div id="tabPane7" class="tab-pane">
+  <section style="background:#050505;border:none;border-radius:18px;padding:12px 14px 16px;margin-bottom:12px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+        <span class="badge green">GATES G69–G72 • 240-FRAME #050505 4D AI SURFER HYPER-CANDLESTICK &amp; 12-ROOT / 75-WORD IDEOGRAM CODEX</span>
+        <button id="btnHyper4dAiLiveDrive" class="emerald" onclick="toggleHyper4dAiLiveDrive()" style="font-size:11px;padding:5px 11px;font-weight:800">AI LIVE DRIVE: ON (HANDS-FREE SSE)</button>
+        <span id="hyper4dMotorEventBadge" class="badge">MOTOR: CANDLE_LOCKED • FRAME 001 / 240</span>
+        <span id="hyper4dActivePairBadge" class="aet-aoi-chip">SYNCED: BTCUSD • 4H</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button onclick="setHyper4dFrameManual(1)" style="font-size:11px;padding:5px 9px">Frame 001 (Whole)</button>
+        <button class="primary" onclick="setHyper4dFrameManual(125)" style="font-size:11px;padding:5px 11px">AWAKEN (Frame 125 • 5-Strata)</button>
+        <button onclick="setHyper4dFrameManual(240)" style="font-size:11px;padding:5px 9px">REASSEMBLE (Frame 240)</button>
+        <input id="hyper4dFrameSlider" type="range" min="1" max="240" value="1" oninput="setHyper4dFrameManual(Number(this.value))" style="width:135px;accent-color:var(--gold)">
+      </div>
+    </div>
+
+    <div style="background:#050505;border:none;outline:none;box-shadow:none;display:flex;justify-content:center;align-items:center;overflow:hidden">
+      <canvas id="hyper4dSurferCanvas" width="1320" height="540" style="width:100%;max-width:1320px;height:540px;display:block;background:#050505;border:none;outline:none;box-shadow:none;cursor:grab"></canvas>
+    </div>
+
+    <div id="hyper4dLiveDetectedStrip" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:8px"></div>
+  </section>
+
+  <section class="streams-wrap" style="margin-top:0">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px">
+      <div>
+        <h2 style="font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">Official 12-Root Sovereign Ideogram Radicals (Click Any Symbol to Awaken 4D Teardown)</h2>
+        <div style="font-size:11px;color:var(--muted)">Honoring 18th-century Sakata founder Munehisa Homma • Dynamically composes 2–4 Root Radicals into all 75 Mothership Compound Words below.</div>
+      </div>
+      <input id="hyper4dCompound75Search" type="text" placeholder="Search 75 Compound Ideogram Words..." oninput="renderHyper4dCompound75Table(this.value)" style="width:230px;padding:5px 9px;font-size:11.5px">
+    </div>
+
+    <div id="hyper4dTwelveRootsGrid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px"></div>
+
+    <div style="max-height:175px;overflow-y:auto;border:1px solid rgba(245,200,91,0.22);border-radius:12px">
+      <table>
+        <thead><tr><th>ID</th><th>Compound Seal</th><th>Radical Formula (2–4 Roots)</th><th>Homma Mothership Word (75 Total)</th><th>Human Buyer/Seller Psychology Story</th></tr></thead>
+        <tbody id="hyper4dCompound75Body"><tr><td colspan="5" style="color:var(--muted)">Loading 75 compound Ideogram words...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
 </div>
 
 <footer class="chat-dock">
@@ -981,12 +1084,24 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
       <div style="display:flex;align-items:center;gap:7px">
         <span class="war-pulse-dot"></span>
-        <span style="font-size:12px;font-weight:800;letter-spacing:0.06em;color:var(--gold)">LIVE 3-BRAIN WAR ROOM • 24/7</span>
+        <span id="warRoomDynamicTitle" style="font-size:12px;font-weight:800;letter-spacing:0.06em;color:var(--gold)">LIVE 3-BRAIN WAR ROOM • 24/7</span>
       </div>
       <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
         <span id="warRoomModelTag" class="badge">PRE-RUNPOD LIVE</span>
         <span id="warRoomSsePill" class="badge green">PAPER ($0 RISKED)</span>
       </div>
+    </div>
+    <div id="war4PortConcurrencyStrip" class="port4-meter-grid" aria-label="4-Daemon Concurrent Pipeline Meter">
+      <div id="port4Cell4680" class="port4-cell"><strong style="color:#5ad4ff">:4680 Clerk • LANE D</strong><span style="color:var(--muted)">Workspace &amp; News Sync (0kB)</span></div>
+      <div id="port4Cell4681" class="port4-cell"><strong style="color:var(--gold)">:4681 Bear 30B • LANE A</strong><span style="color:var(--muted)">Trap &amp; Spread Audit (0kB)</span></div>
+      <div id="port4Cell4682" class="port4-cell"><strong style="color:var(--emerald)">:4682 Bull 35B • LANE B</strong><span style="color:var(--muted)">Homma Candle Coder (0kB)</span></div>
+      <div id="port4Cell4683" class="port4-cell"><strong style="color:#cfaeff">:4683 R1 1.5B • LANE C</strong><span style="color:var(--muted)">4D Ideogram Motor (0kB)</span></div>
+    </div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">
+      <button class="war-lane-pill active" data-lane="ALL" onclick="setWarRoomLaneFilter('ALL')">ALL CONCURRENT LANES</button>
+      <button class="war-lane-pill" data-lane="LANE_B" onclick="setWarRoomLaneFilter('LANE_B')">LANE B • CANDLESTICKS</button>
+      <button class="war-lane-pill" data-lane="LANE_C" onclick="setWarRoomLaneFilter('LANE_C')">LANE C • 4D DNA</button>
+      <button class="war-lane-pill" data-lane="LANE_A" onclick="setWarRoomLaneFilter('LANE_A')">LANE A • CRYPTO ARB</button>
     </div>
     <div class="war-mode-bar" role="tablist" aria-label="War Room View Switcher">
       <button id="btnWarModeSplit" class="war-mode-btn active" onclick="setWarRoomViewMode('split')">Split View</button>
@@ -1332,7 +1447,29 @@ const AETERNUM_UI = {
   sma100Series: null,
   zigzagSeries: null,
   aoiPriceLines: [],
-  catalog75: []
+  bracketPriceLines: [],
+  catalog75: [],
+  openBrackets: [],
+  overrideGlyphId: ""
+};
+
+const HYPER4D_STATE = {
+  aiLiveDrive: true,
+  manualPauseUntilMs: 0,
+  currentFrame: 1,
+  targetFrame: 24,
+  autoPhaseDir: 1,
+  rafId: null,
+  platesLoaded: [],
+  payload: null,
+  roots12: [],
+  words75: [],
+  selectedGlyphId: "",
+  highlightStrata: [],
+  verdictGlow: "AMBER_WATCH",
+  lastMotorEventName: "candle_locked",
+  sseMotorEventsReceived: 0,
+  visitedPhases: { present: true, exploded: false, reassembled: false }
 };
 
 function switchPortalTab(tabId) {
@@ -1342,7 +1479,8 @@ function switchPortalTab(tabId) {
     tab3: ["tabBtn3", "tabPane3"],
     tab4: ["tabBtn4", "tabPane4"],
     tab5: ["tabBtn5", "tabPane5"],
-    tab6: ["tabBtn6", "tabPane6"]
+    tab6: ["tabBtn6", "tabPane6"],
+    tab7: ["tabBtn7", "tabPane7"]
   };
   Object.keys(map).forEach(k => {
     const [bId, pId] = map[k];
@@ -1351,6 +1489,21 @@ function switchPortalTab(tabId) {
     if (b) b.classList.toggle("active", k === tabId);
     if (p) p.classList.toggle("active", k === tabId);
   });
+  const titleEl = document.getElementById("warRoomDynamicTitle");
+  if (tabId === "tab6") {
+    if (titleEl) titleEl.textContent = "LIVE 3-BRAIN CANDLESTICK WAR-ROOM • 24/7";
+    setWarRoomLaneFilter("LANE_B");
+    ensureAeternumChartMounted();
+    refreshAeternumOverviewAndInspect(false);
+  } else if (tabId === "tab7") {
+    if (titleEl) titleEl.textContent = "LIVE 3-BRAIN 4D DNA & ALPHABET WAR-ROOM • 24/7";
+    setWarRoomLaneFilter("LANE_C");
+    ensureHyper4dEngineStarted();
+    refreshAeternumOverviewAndInspect(false);
+  } else {
+    if (titleEl) titleEl.textContent = "LIVE 3-BRAIN WAR ROOM • 24/7";
+    setWarRoomLaneFilter("ALL");
+  }
   if (tabId === "tab2" && !CHRONICLE_CACHE) {
     refreshChronicleLive();
   }
@@ -1359,10 +1512,6 @@ function switchPortalTab(tabId) {
   }
   if (tabId === "tab5") {
     refreshEyeOfEternityAndSocialLive();
-  }
-  if (tabId === "tab6") {
-    ensureAeternumChartMounted();
-    refreshAeternumOverviewAndInspect(false);
   }
 }
 
@@ -1480,6 +1629,68 @@ function renderAeternumOverviewPayload(ov) {
       : "Monitoring closed 5m/15m/4H candles for AT-AOI + LTF Shift+Engulfing ONE-event ignitions";
     s5Box.innerHTML = `<strong style="color:var(--emerald)">Stream #5 Isolated Paper Swing (${cnt} Logged • $0.00 Risked):</strong> ${latestTxt}`;
   }
+
+  // Render Active On-Chart Paper Brackets Table
+  if (ov.bracketsOverview && Array.isArray(ov.bracketsOverview.allOpenBrackets)) {
+    AETERNUM_UI.openBrackets = ov.bracketsOverview.allOpenBrackets;
+    renderActiveBracketsTable(AETERNUM_UI.openBrackets);
+  }
+
+  // Render Stream #6 CME Micro & Futures Basis Table
+  const s6Body = document.getElementById("stream6CmeTableBody");
+  if (s6Body && ov.stream6FuturesBasisDesk && Array.isArray(ov.stream6FuturesBasisDesk.cmeMicroAndBasisContracts5)) {
+    s6Body.innerHTML = ov.stream6FuturesBasisDesk.cmeMicroAndBasisContracts5.map(c =>
+      `<tr>
+        <td><strong style="color:#5ad4ff">${sanitizeText(c.contract)}</strong></td>
+        <td>${Number(c.spotRef || 0).toFixed(2)}</td>
+        <td>${Number(c.funding8hBps || 0).toFixed(2)} bps</td>
+        <td style="color:var(--emerald)">+${Number(c.annualizedCarryPct || 0).toFixed(2)}%</td>
+        <td>1.0x</td>
+        <td><span class="badge green" style="font-size:9.5px">${sanitizeText(c.verdict.replace("PAPER_",""))}</span></td>
+      </tr>`
+    ).join("");
+  }
+
+  // Render Teacher Studio Summary
+  if (ov.teacherStudioSummary) {
+    const tb = document.getElementById("teacherRlvrCountBadge");
+    if (tb) tb.textContent = "TEACHER RLVR: " + (ov.teacherStudioSummary.totalGoldStandardLessons || 2) + " GOLD RULES";
+  }
+
+  // Render 12 Root Ideogram Cards & 75 Compound Ideogram Words in Tab #7
+  if (Array.isArray(ov.twelveRootIdeogramGlyphs) && ov.twelveRootIdeogramGlyphs.length === 12) {
+    HYPER4D_STATE.roots12 = ov.twelveRootIdeogramGlyphs;
+    renderHyper4dTwelveRootsGrid();
+  }
+  if (Array.isArray(ov.seventyFiveCompoundWords) && ov.seventyFiveCompoundWords.length === 75) {
+    HYPER4D_STATE.words75 = ov.seventyFiveCompoundWords;
+    renderHyper4dCompound75Table(document.getElementById("hyper4dCompound75Search")?.value || "");
+  }
+  if (ov.pipeline4DaemonStatus) {
+    render4PortConcurrencyMeter(ov.pipeline4DaemonStatus);
+  }
+}
+
+function renderActiveBracketsTable(rows) {
+  const bBody = document.getElementById("aeternumActiveBracketsBody");
+  if (!bBody) return;
+  if (!Array.isArray(rows) || rows.length === 0) {
+    bBody.innerHTML = `<tr><td colspan="8" style="color:var(--muted)">No open paper brackets right now ($0.00 risked).</td></tr>`;
+    return;
+  }
+  bBody.innerHTML = rows.map(b => {
+    const dec = Number(b.entryPrice || 0) >= 50 ? 2 : 4;
+    return `<tr class="aet-watch-row" onclick="switchAeternumSymbol('${sanitizeText(b.symbol)}')">
+      <td><strong style="color:var(--gold)">${sanitizeText(b.symbol)}</strong></td>
+      <td style="font-size:14px">${sanitizeText(b.ideogramGlyph || "冠")}</td>
+      <td><span class="badge ${b.direction === "BULLISH" ? "green" : "red"}">${b.direction === "BULLISH" ? "LONG" : "SHORT"}</span></td>
+      <td style="color:#2ee59d;font-weight:700">${Number(b.entryPrice).toFixed(dec)}</td>
+      <td style="color:#ff5c6c">${Number(b.stopLossPrice).toFixed(dec)}</td>
+      <td style="color:#f5c85b">${Number(b.takeProfitPrice).toFixed(dec)}</td>
+      <td>${Number(b.netRrAfterSpread).toFixed(2)}:1</td>
+      <td style="color:${Number(b.floatingPips || 0) >= 0 ? "var(--emerald)" : "var(--red)"}">${Number(b.floatingPips || 0) >= 0 ? "+" : ""}${Number(b.floatingPips || 0).toFixed(1)}p</td>
+    </tr>`;
+  }).join("");
 }
 
 function filterHomma75Catalog(qRaw) {
@@ -1669,7 +1880,108 @@ function renderAeternumInspectPayload(d) {
         AETERNUM_UI.aoiPriceLines.push(pl);
       } catch (_) {}
     });
+
+    // Clear old Entry / SL / TP Paper Bracket lines & draw LIVE ON-CHART BRACKET LINES!
+    AETERNUM_UI.bracketPriceLines.forEach(pl => {
+      try { AETERNUM_UI.candleSeries.removePriceLine(pl); } catch (_) {}
+    });
+    AETERNUM_UI.bracketPriceLines = [];
+    const br = d.activeChartBracket;
+    const brBadge = document.getElementById("aeternumBracketLiveBadge");
+    if (br) {
+      if (brBadge) {
+        brBadge.textContent = "LIVE PAPER BRACKET: " + (br.direction === "BULLISH" ? "LONG" : "SHORT") + " @ " + br.entryPrice + " (" + br.netRrAfterSpread + ":1 • $0 RISKED)";
+        brBadge.className = "badge green";
+      }
+      [
+        { price: Number(br.entryPrice), color: "#2ee59d", width: 2, style: 0, title: "PAPER ENTRY (" + (br.direction === "BULLISH" ? "LONG" : "SHORT") + ")" },
+        { price: Number(br.stopLossPrice), color: "#ff5c6c", width: 2, style: 0, title: "HARD AOI STOP-LOSS" },
+        { price: Number(br.takeProfitPrice), color: "#f5c85b", width: 2, style: 0, title: "TAKE-PROFIT (" + br.netRrAfterSpread + "R)" }
+      ].forEach(cfg => {
+        try {
+          const pl = AETERNUM_UI.candleSeries.createPriceLine({
+            price: cfg.price,
+            color: cfg.color,
+            lineWidth: cfg.width,
+            lineStyle: cfg.style,
+            axisLabelVisible: true,
+            title: cfg.title
+          });
+          AETERNUM_UI.bracketPriceLines.push(pl);
+        } catch (_) {}
+      });
+    } else if (brBadge) {
+      brBadge.textContent = "WAITING FOR >=2:1 IGNITION • $0.00 RISKED";
+      brBadge.className = "badge";
+    }
+
+    // Stamp 24k-Gold Ideogram Seal Markers right on the candles!
+    if (d.hyper4d5Strata && Array.isArray(d.hyper4d5Strata.chartIdeogramMarkers)) {
+      const validTimes = new Set(candleData.map(c => c.time));
+      const markers = d.hyper4d5Strata.chartIdeogramMarkers
+        .filter(m => validTimes.has(Number(m.time)))
+        .map(m => ({
+          time: Number(m.time),
+          position: m.position === "aboveBar" ? "aboveBar" : "belowBar",
+          color: m.accentHex || "#f5c85b",
+          shape: m.position === "aboveBar" ? "arrowDown" : "arrowUp",
+          text: m.kanji + " " + m.shortName
+        }))
+        .sort((a, b) => a.time - b.time);
+      try { AETERNUM_UI.candleSeries.setMarkers(markers); } catch (_) {}
+
+      const strip = document.getElementById("aeternumChartIdeogramStrip");
+      if (strip) {
+        strip.innerHTML = d.hyper4d5Strata.chartIdeogramMarkers.slice(-5).map(m =>
+          `<button class="aet-sym-pill" style="color:${sanitizeText(m.accentHex || '#f5c85b')}" onclick="selectIdeogramAndOpenTab7('${sanitizeText(m.glyphId)}')">${sanitizeText(m.kanji)} ${sanitizeText(m.shortName)}</button>`
+        ).join("");
+      }
+    }
+
     chart.timeScale().fitContent();
+  }
+
+  // Render OANDA Bid/Ask Spread & OrderBook Stop-Cluster Histogram Overlay
+  if (d.oandaQuoteAndOrderBook) {
+    const q = d.oandaQuoteAndOrderBook.quote;
+    const spB = document.getElementById("aeternumSpreadBidAskBadge");
+    if (spB && q) {
+      spB.textContent = "BID " + q.bid + " / ASK " + q.ask + " (" + q.spreadPips + "p SPREAD)";
+    }
+    const obBox = document.getElementById("aeternumOrderBookHistogram");
+    const buckets = d.oandaQuoteAndOrderBook.orderBook?.buckets || [];
+    if (obBox && buckets.length > 0) {
+      const sortedDesc = buckets.slice().sort((a, b) => b.price - a.price);
+      obBox.innerHTML = sortedDesc.map(bk => {
+        const wPct = Math.min(100, Math.round((Number(bk.netClusterDensity || 0.5) / 4.2) * 100));
+        const isUpper = bk.price > (q?.mid || dna.currentPrice);
+        const barCol = isUpper ? "rgba(255,92,108,0.55)" : "rgba(46,229,157,0.55)";
+        return `<div style="display:flex;justify-content:flex-end;align-items:center;height:5px" title="OrderBook @ ${bk.price}: ${bk.netClusterDensity}%">
+          <div style="width:${wPct}%;height:4px;background:${barCol};border-radius:2px"></div>
+        </div>`;
+      }).join("");
+    }
+  }
+
+  if (Array.isArray(d.allOpenBrackets)) {
+    AETERNUM_UI.openBrackets = d.allOpenBrackets;
+    renderActiveBracketsTable(d.allOpenBrackets);
+  }
+
+  if (Array.isArray(d.teacherLessons)) {
+    const tlBox = document.getElementById("teacherLessonsMiniList");
+    if (tlBox) {
+      tlBox.innerHTML = d.teacherLessons.slice(0, 3).map(l =>
+        `<div><strong style="color:var(--gold)">#${l.lessonId} ${sanitizeText(l.symbol)} (${sanitizeText(l.lessonType)}):</strong> ${sanitizeText(l.teacherNote)}</div>`
+      ).join("");
+    }
+  }
+
+  if (d.hyper4d5Strata) {
+    HYPER4D_STATE.payload = d.hyper4d5Strata;
+    const pBadge = document.getElementById("hyper4dActivePairBadge");
+    if (pBadge) pBadge.textContent = "SYNCED: " + dna.symbol + " • " + d.selectedTimeframe + " • " + (d.hyper4d5Strata.ideogramSeal?.compoundKanji || "");
+    renderHyper4dDetectedCandlesStrip(d.hyper4d5Strata);
   }
 }
 
@@ -1720,8 +2032,514 @@ function toggleAeternumChartStyle() {
 
 function askAeternumLive3Brains() {
   const b2El = document.getElementById("aeternumBrain2Read");
-  if (b2El) b2El.textContent = "Querying live Brain #2 (:4682), Brain #1 (:4681) & Brain #3 (:4683) sequentially (0 swap)...";
+  if (b2El) b2El.textContent = "Querying live Brain #2 (:4682), Brain #1 (:4681) & Brain #3 (:4683) via 4-Port Pipeline (0 swap)...";
   refreshAeternumOverviewAndInspect(false, true);
+}
+
+function jumpToActivePaperBracketSymbol() {
+  if (Array.isArray(AETERNUM_UI.openBrackets) && AETERNUM_UI.openBrackets.length > 0) {
+    switchAeternumSymbol(AETERNUM_UI.openBrackets[0].symbol);
+  } else {
+    refreshAeternumOverviewAndInspect(true, false);
+  }
+}
+
+function openCurrentCandleInTab7Hyper4d() {
+  switchPortalTab("tab7");
+  setHyper4dFrameManual(125);
+}
+
+function selectIdeogramAndOpenTab7(glyphId) {
+  HYPER4D_STATE.selectedGlyphId = String(glyphId || "");
+  switchPortalTab("tab7");
+  fetch(API_BASE + "/api/quant/v34/aeternum/inspect?symbol=" + encodeURIComponent(AETERNUM_UI.symbol) + "&tf=" + encodeURIComponent(AETERNUM_UI.timeframe) + "&glyph=" + encodeURIComponent(HYPER4D_STATE.selectedGlyphId))
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d && d.hyper4d5Strata) {
+        HYPER4D_STATE.payload = d.hyper4d5Strata;
+        renderHyper4dTwelveRootsGrid();
+        setHyper4dFrameManual(125);
+      }
+    })
+    .catch(() => {});
+}
+
+async function submitBossTeacherLesson() {
+  if (!STATE.unlocked) return;
+  const payload = {
+    symbol: AETERNUM_UI.symbol,
+    timeframe: AETERNUM_UI.timeframe,
+    lessonType: document.getElementById("teacherLessonTypeSel")?.value || "TEACHER_OVERRIDE_WITH_NOTE",
+    directionOverride: document.getElementById("teacherDirSel")?.value || "LONG",
+    entryPrice: document.getElementById("teacherEntryInp")?.value ? Number(document.getElementById("teacherEntryInp").value) : null,
+    stopPrice: document.getElementById("teacherStopInp")?.value ? Number(document.getElementById("teacherStopInp").value) : null,
+    targetPrice: document.getElementById("teacherTargetInp")?.value ? Number(document.getElementById("teacherTargetInp").value) : null,
+    teacherNote: document.getElementById("teacherNoteInp")?.value || "Teacher chart gold-standard override."
+  };
+  try {
+    const r = await fetch(API_BASE + "/api/quant/v34/aeternum/teacher-lesson", {
+      method: "POST",
+      headers: authHeaders(),
+      body: JSON.stringify(payload)
+    });
+    if (r.ok) {
+      const inp = document.getElementById("teacherNoteInp");
+      if (inp) inp.value = "";
+      refreshAeternumOverviewAndInspect(true, false);
+    }
+  } catch (_) {}
+}
+
+// ============================================================================
+// TAB #7: 240-FRAME #050505 4D HYPER-CANDLESTICK & 12-ROOT / 75-WORD IDEOGRAM ENGINE
+// ============================================================================
+function renderHyper4dTwelveRootsGrid() {
+  const grid = document.getElementById("hyper4dTwelveRootsGrid");
+  if (!grid || !Array.isArray(HYPER4D_STATE.roots12)) return;
+  grid.innerHTML = HYPER4D_STATE.roots12.map(g => {
+    const act = HYPER4D_STATE.selectedGlyphId === g.glyphId ? " active" : "";
+    return `<div class="ideo-root-card${act}" onclick="selectIdeogramAndOpenTab7('${sanitizeText(g.glyphId)}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:22px;font-weight:900;color:${sanitizeText(g.accentHex)}">${sanitizeText(g.kanji)}</span>
+        <svg viewBox="${sanitizeText(g.svgViewBox)}" width="26" height="26" fill="none" stroke="${sanitizeText(g.accentHex)}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${sanitizeText(g.svgPathD)}"/></svg>
+      </div>
+      <div style="font-size:11px;font-weight:800;color:var(--gold)">${sanitizeText(g.glyphId)} • ${sanitizeText(g.shortName)}</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px;line-height:1.35">${sanitizeText(g.psychologyStory)}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderHyper4dCompound75Table(qRaw) {
+  const tbody = document.getElementById("hyper4dCompound75Body");
+  if (!tbody || !Array.isArray(HYPER4D_STATE.words75)) return;
+  const q = String(qRaw || "").trim().toLowerCase();
+  const rows = q
+    ? HYPER4D_STATE.words75.filter(w =>
+        w.wordId.toLowerCase().includes(q) ||
+        w.compoundKanji.toLowerCase().includes(q) ||
+        w.name.toLowerCase().includes(q) ||
+        w.compoundFormula.toLowerCase().includes(q)
+      )
+    : HYPER4D_STATE.words75;
+  tbody.innerHTML = rows.map(w =>
+    `<tr class="aet-watch-row" onclick="selectIdeogramAndOpenTab7('${sanitizeText(w.rootGlyphIds[0])}')">
+      <td style="color:var(--gold);font-weight:700">${sanitizeText(w.wordId)}</td>
+      <td style="font-size:15px;font-weight:900;color:#f5c85b;letter-spacing:0.08em">${sanitizeText(w.compoundKanji)}</td>
+      <td style="color:#cfaeff;font-size:10.5px">${sanitizeText(w.compoundFormula)}</td>
+      <td style="color:var(--text);font-weight:600">${sanitizeText(w.name)}</td>
+      <td style="color:var(--muted);font-size:10.5px">${sanitizeText(w.combinedPsychology)}</td>
+    </tr>`
+  ).join("");
+}
+
+function renderHyper4dDetectedCandlesStrip(p4d) {
+  const box = document.getElementById("hyper4dLiveDetectedStrip");
+  if (!box || !p4d || !Array.isArray(p4d.chartIdeogramMarkers)) return;
+  box.innerHTML = p4d.chartIdeogramMarkers.slice(-8).map(m =>
+    `<button class="aet-sym-pill" style="color:${sanitizeText(m.accentHex)}" onclick="selectIdeogramAndOpenTab7('${sanitizeText(m.glyphId)}')">${sanitizeText(p4d.symbol)} Candle #${m.candleIndex}: ${sanitizeText(m.kanji)} ${sanitizeText(m.shortName)}</button>`
+  ).join("");
+}
+
+function preloadHyper4dVaultPlates() {
+  if (HYPER4D_STATE.platesLoaded.length > 0) return;
+  ["f_01.webp", "f_08.webp", "f_16.webp", "f_24.webp", "f_30.webp", "f_36.webp", "f_42.webp", "f_48.webp"].forEach(fn => {
+    const img = new Image();
+    img.src = "/assets/hyper4d_plates/" + fn;
+    HYPER4D_STATE.platesLoaded.push(img);
+  });
+}
+
+function computeSeparationFactorFromFrame(frame) {
+  const f = Math.max(1, Math.min(240, frame));
+  if (f <= 45) return 0;
+  if (f <= 74) {
+    const t = (f - 45) / 29;
+    return t * t * (3 - 2 * t);
+  }
+  if (f <= 175) return 1.0;
+  const t = (240 - f) / 65;
+  return Math.max(0, t * t * (3 - 2 * t));
+}
+
+function drawIsometric3dSlab(ctx, cx, cy, w, h, depth, topCol, frontCol, sideCol, glowCol, isPulsing) {
+  ctx.save();
+  if (isPulsing) {
+    ctx.shadowColor = glowCol || "#f5c85b";
+    ctx.shadowBlur = 22;
+  }
+  const hw = w / 2;
+  const hh = h / 2;
+  const dx = depth * 0.65;
+  const dy = depth * 0.35;
+
+  // Top bevel face
+  ctx.beginPath();
+  ctx.moveTo(cx - hw, cy - hh);
+  ctx.lineTo(cx - hw + dx, cy - hh - dy);
+  ctx.lineTo(cx + hw + dx, cy - hh - dy);
+  ctx.lineTo(cx + hw, cy - hh);
+  ctx.closePath();
+  ctx.fillStyle = topCol;
+  ctx.fill();
+  ctx.strokeStyle = glowCol || "rgba(245,200,91,0.65)";
+  ctx.lineWidth = isPulsing ? 2.0 : 1.1;
+  ctx.stroke();
+
+  // Right depth face
+  ctx.beginPath();
+  ctx.moveTo(cx + hw, cy - hh);
+  ctx.lineTo(cx + hw + dx, cy - hh - dy);
+  ctx.lineTo(cx + hw + dx, cy + hh - dy);
+  ctx.lineTo(cx + hw, cy + hh);
+  ctx.closePath();
+  ctx.fillStyle = sideCol;
+  ctx.fill();
+  ctx.stroke();
+
+  // Front brushed metallic face
+  const grad = ctx.createLinearGradient(cx - hw, cy - hh, cx + hw, cy + hh);
+  grad.addColorStop(0, frontCol);
+  grad.addColorStop(0.5, topCol);
+  grad.addColorStop(1, sideCol);
+  ctx.fillStyle = grad;
+  ctx.fillRect(cx - hw, cy - hh, w, h);
+  ctx.strokeRect(cx - hw, cy - hh, w, h);
+  ctx.restore();
+}
+
+function drawHyper4dFrame(frameNum) {
+  const canvas = document.getElementById("hyper4dSurferCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+  const f = Math.max(1, Math.min(240, Math.round(frameNum)));
+
+  if (f <= 45) HYPER4D_STATE.visitedPhases.present = true;
+  else if (f >= 75 && f <= 175) HYPER4D_STATE.visitedPhases.exploded = true;
+  else if (f >= 230) HYPER4D_STATE.visitedPhases.reassembled = true;
+
+  // 1. Pure #050505 (rgb(5,5,5)) seamless base fill
+  ctx.fillStyle = "#050505";
+  ctx.fillRect(0, 0, W, H);
+
+  const cx = Math.round(W * 0.5);
+  const cy = Math.round(H * 0.5);
+  const sep = computeSeparationFactorFromFrame(f);
+  const breath = Math.sin((f / 240) * Math.PI * 4) * 3.5 * (1 - sep * 0.5);
+
+  // 2. Blend pre-sliced #050505 horological vault WebP plate strictly inside inner center radius with radial #050505 feather
+  if (HYPER4D_STATE.platesLoaded.length > 0) {
+    const pIdx = Math.min(HYPER4D_STATE.platesLoaded.length - 1, Math.floor(((f - 1) / 240) * HYPER4D_STATE.platesLoaded.length));
+    const img = HYPER4D_STATE.platesLoaded[pIdx];
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, 185, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.globalAlpha = 0.24 + sep * 0.14;
+      ctx.drawImage(img, cx - 190, cy - 190, 380, 380);
+      const maskG = ctx.createRadialGradient(cx, cy, 55, cx, cy, 185);
+      maskG.addColorStop(0, "rgba(5,5,5,0)");
+      maskG.addColorStop(0.75, "rgba(5,5,5,0.55)");
+      maskG.addColorStop(1, "rgba(5,5,5,1)");
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = maskG;
+      ctx.fillRect(cx - 195, cy - 195, 390, 390);
+      ctx.restore();
+    }
+  }
+
+  const p4d = HYPER4D_STATE.payload || {
+    symbol: "BTCUSD",
+    timeframe: "4H",
+    isBullishCandle: true,
+    candleGeometryProportions: { upperWickFrac: 0.24, realBodyFrac: 0.48, lowerTailFrac: 0.28 },
+    ideogramSeal: { primaryGlyph: { kanji: "礎", shortName: "FLOOR HAMMER", accentHex: "#f5c85b" }, compoundKanji: "礎壁冠" },
+    strata5: [
+      { stratumNumber: 1, title: "Stratum 1 — Upper Wick Stop-Sweep Crown", metricBadge: "0.40x ATR", detailText: "Seller rejection wick & OANDA buy-stop cluster." },
+      { stratumNumber: 2, title: "Stratum 2 — Closed Body Armor & Hair-Close Shift", metricBadge: "0.95x ATR", detailText: "Closed body structure shift aligned to Chicago 4H." },
+      { stratumNumber: 3, title: "Stratum 3 — Sovereign Ideogram Core", metricBadge: "Compound 礎壁", detailText: "Buyers absorbed panic selling and slammed the floor shut." },
+      { stratumNumber: 4, title: "Stratum 4 — Lower Tail & >=3-Touch W/D AOI Keel", metricBadge: "AT AOI", detailText: "Anchored against Weekly+Daily >=3-touch Demand AOI." },
+      { stratumNumber: 5, title: "Stratum 5 — 4D Time, 10-Yr Twins & Paper Bracket", metricBadge: "99.4% Twin", detailText: "2016–2026 DuckDB twin verified ($0.00 risked)." }
+    ]
+  };
+
+  const geo = p4d.candleGeometryProportions || { upperWickFrac: 0.25, realBodyFrac: 0.45, lowerTailFrac: 0.30 };
+  const isBull = p4d.isBullishCandle !== false;
+  const bodyTopCol = isBull ? "#34f5a8" : "#ff6b7a";
+  const bodyFrontCol = isBull ? "#158858" : "#a82435";
+  const bodySideCol = isBull ? "#0b4b30" : "#5e111b";
+  const glyph = p4d.ideogramSeal?.primaryGlyph || { kanji: "礎", shortName: "FLOOR HAMMER", accentHex: "#f5c85b" };
+
+  // Central sapphire-gold vertical energy spine
+  ctx.save();
+  const spineGrad = ctx.createLinearGradient(cx, cy - 220, cx, cy + 220);
+  spineGrad.addColorStop(0, "rgba(245,200,91,0)");
+  spineGrad.addColorStop(0.25, "rgba(90,212,255,0.65)");
+  spineGrad.addColorStop(0.5, "rgba(245,200,91,0.95)");
+  spineGrad.addColorStop(0.75, "rgba(90,212,255,0.65)");
+  spineGrad.addColorStop(1, "rgba(245,200,91,0)");
+  ctx.strokeStyle = spineGrad;
+  ctx.lineWidth = 2 + sep * 2;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - 205);
+  ctx.lineTo(cx, cy + 205);
+  ctx.stroke();
+  ctx.restore();
+
+  // Compute exact vertical coordinates for the 5 physical strata (Whole @ sep=0 -> Exploded @ sep=1)
+  const upH = Math.max(24, Math.min(76, Math.round(geo.upperWickFrac * 155)));
+  const bodyH = Math.max(46, Math.min(115, Math.round(geo.realBodyFrac * 175)));
+  const loH = Math.max(24, Math.min(76, Math.round(geo.lowerTailFrac * 155)));
+
+  const y3 = cy + breath;
+  const y2 = y3 - (bodyH * 0.34) - sep * 54;
+  const y1 = y2 - (bodyH * 0.34 + upH * 0.5) - sep * 62;
+  const y4 = y3 + (bodyH * 0.34 + loH * 0.5) + sep * 60;
+  const y5 = y4 + (loH * 0.5 + 24) + sep * 56;
+
+  const hl = HYPER4D_STATE.highlightStrata || [];
+
+  // Stratum 5: 4D Time & 10-Year Historical Twin Horological Base Ring
+  ctx.save();
+  const ringGlow = HYPER4D_STATE.verdictGlow === "EMERALD_IGNITING" ? "#2ee59d" : "#f5c85b";
+  ctx.strokeStyle = ringGlow;
+  ctx.lineWidth = hl.includes(5) ? 3.2 : 1.8;
+  ctx.beginPath();
+  ctx.ellipse(cx, y5, 98 + sep * 18, 22 + sep * 4, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(cx, y5, 68 + sep * 12, 14 + sep * 3, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(90,212,255,0.65)";
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  ctx.restore();
+
+  // Stratum 4: Lower Tail & W/D AOI Keel (Brushed 24k Gold & Violet AOI Inlay)
+  drawIsometric3dSlab(ctx, cx, y4, 22, loH, 16, "#ffe08a", "#b8861b", "#694a08", "#cfaeff", hl.includes(4));
+
+  // Stratum 2: Closed Body Armor (Split Upper/Lower Armor when separated, unified whole when sep=0)
+  drawIsometric3dSlab(ctx, cx, y2, 86, Math.round(bodyH * (1 - sep * 0.32)), 34, bodyTopCol, bodyFrontCol, bodySideCol, isBull ? "#2ee59d" : "#ff5c6c", hl.includes(2));
+
+  // Stratum 3: Levitating 24k-Gold Sovereign Ideogram Core Medallion
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, y3, 30 + sep * 6, 0, Math.PI * 2);
+  const coreG = ctx.createRadialGradient(cx - 6, y3 - 6, 4, cx, y3, 34 + sep * 6);
+  coreG.addColorStop(0, "#fff2bd");
+  coreG.addColorStop(0.55, "#d89e28");
+  coreG.addColorStop(1, "#2a1c04");
+  ctx.fillStyle = coreG;
+  if (hl.includes(3) || sep > 0.2) {
+    ctx.shadowColor = "#f5c85b";
+    ctx.shadowBlur = 24;
+  }
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#ffe599";
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#0b0802";
+  ctx.font = "900 " + Math.round(24 + sep * 4) + "px Inter, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(glyph.kanji || "礎", cx, y3 + 1);
+  ctx.restore();
+
+  // Stratum 1: Upper Wick Stop-Sweep Crown (24k Gold Horological Spindle)
+  drawIsometric3dSlab(ctx, cx, y1, 22, upH, 16, "#ffe79e", "#c99322", "#6e4c08", "#f5c85b", hl.includes(1));
+
+  // Subtle top horological header inside stage (never touches outer border)
+  ctx.save();
+  ctx.fillStyle = "rgba(245,200,91,0.88)";
+  ctx.font = "700 12px Inter, sans-serif";
+  ctx.textAlign = "center";
+  const phaseLbl = f <= 45 ? "PHASE 1: PRESENT MONOLITH" : (f <= 74 ? "PHASE 2: HOROLOGICAL UNLOCK & SEPARATION" : (f <= 175 ? "PHASE 3: 5-STRATA REVEAL & PLAIN-ENGLISH EXPLANATION" : "PHASE 4: SEAMLESS REASSEMBLY"));
+  ctx.fillText(
+    p4d.symbol + " (" + p4d.timeframe + ") • COMPOUND SEAL " + (p4d.ideogramSeal?.compoundKanji || glyph.kanji) + " • FRAME " + String(f).padStart(3, "0") + " / 240 • " + phaseLbl,
+    cx,
+    30
+  );
+  ctx.restore();
+
+  // 3. Frames 075..175: Glowing 24k-Gold Geometric Leader Lines + 5 Translucent Glass Callouts!
+  if (sep > 0.35) {
+    const alpha = Math.min(1, (sep - 0.35) / 0.45);
+    const strataArr = Array.isArray(p4d.strata5) ? p4d.strata5 : [];
+    const anchors = [
+      { sIdx: 0, sy: y1, side: "left", bx: 58, by: 66 },
+      { sIdx: 1, sy: y2, side: "right", bx: W - 448, by: 92 },
+      { sIdx: 2, sy: y3, side: "left", bx: 58, by: 224 },
+      { sIdx: 3, sy: y4, side: "right", bx: W - 448, by: 274 },
+      { sIdx: 4, sy: y5, side: "left", bx: 58, by: 392 }
+    ];
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    anchors.forEach(a => {
+      const st = strataArr[a.sIdx];
+      if (!st) return;
+      const bw = 390;
+      const bh = 82;
+      const isPulse = hl.includes(st.stratumNumber);
+      const startX = a.side === "left" ? cx - 48 : cx + 48;
+      const elbowX = a.side === "left" ? a.bx + bw + 26 : a.bx - 26;
+      const endX = a.side === "left" ? a.bx + bw : a.bx;
+      const endY = a.by + bh * 0.5;
+
+      // Glowing 24k-gold geometric leader line
+      ctx.beginPath();
+      ctx.moveTo(startX, a.sy);
+      ctx.lineTo(elbowX, endY);
+      ctx.lineTo(endX, endY);
+      ctx.strokeStyle = isPulse ? "#2ee59d" : "#f5c85b";
+      ctx.lineWidth = isPulse ? 2.2 : 1.4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(startX, a.sy, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = isPulse ? "#2ee59d" : "#f5c85b";
+      ctx.fill();
+
+      // Obsidian-gold callout card
+      ctx.fillStyle = "rgba(14, 16, 23, 0.90)";
+      ctx.strokeStyle = isPulse ? "rgba(46,229,157,0.85)" : "rgba(245,200,91,0.48)";
+      ctx.lineWidth = isPulse ? 1.8 : 1.1;
+      ctx.beginPath();
+      ctx.roundRect(a.bx, a.by, bw, bh, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = isPulse ? "#2ee59d" : "#f5c85b";
+      ctx.font = "800 11.5px Inter, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(String(st.title || "").slice(0, 54), a.bx + 11, a.by + 19);
+
+      ctx.fillStyle = "#5ad4ff";
+      ctx.font = "700 10.5px Inter, sans-serif";
+      ctx.fillText(String(st.metricBadge || "").slice(0, 48), a.bx + 11, a.by + 36);
+
+      // Wrap detailText cleanly into 2 lines
+      const words = String(st.detailText || "").split(/\s+/);
+      let line1 = "";
+      let line2 = "";
+      words.forEach(w => {
+        if ((line1 + " " + w).length <= 62) line1 = (line1 ? line1 + " " : "") + w;
+        else if ((line2 + " " + w).length <= 64) line2 = (line2 ? line2 + " " : "") + w;
+      });
+      ctx.fillStyle = "#e6e9f0";
+      ctx.font = "500 10.5px Inter, sans-serif";
+      ctx.fillText(line1, a.bx + 11, a.by + 54);
+      if (line2) ctx.fillText(line2, a.bx + 11, a.by + 69);
+    });
+    ctx.restore();
+  }
+
+  // 4. Outer border #050505 (`rgb(5,5,5)`) exact 12px seal so zero edge seam ever exists!
+  ctx.fillStyle = "#050505";
+  ctx.fillRect(0, 0, W, 12);
+  ctx.fillRect(0, H - 12, W, 12);
+  ctx.fillRect(0, 0, 12, H);
+  ctx.fillRect(W - 12, 0, 12, H);
+
+  const sl = document.getElementById("hyper4dFrameSlider");
+  if (sl) sl.value = String(f);
+  const mb = document.getElementById("hyper4dMotorEventBadge");
+  if (mb) {
+    mb.textContent = "MOTOR: " + String(HYPER4D_STATE.lastMotorEventName || "LIVE").toUpperCase() + " • FRAME " + String(f).padStart(3, "0") + " / 240";
+  }
+}
+
+function setHyper4dFrameManual(frameNum) {
+  HYPER4D_STATE.manualPauseUntilMs = Date.now() + 12000;
+  HYPER4D_STATE.currentFrame = Math.max(1, Math.min(240, Math.round(frameNum)));
+  HYPER4D_STATE.targetFrame = HYPER4D_STATE.currentFrame;
+  const btn = document.getElementById("btnHyper4dAiLiveDrive");
+  if (btn && HYPER4D_STATE.aiLiveDrive) {
+    btn.textContent = "MANUAL INSPECT (12s -> AUTO SSE)";
+  }
+  drawHyper4dFrame(HYPER4D_STATE.currentFrame);
+}
+
+window.setHyper4dFrameDeterministic = function(frameNum) {
+  HYPER4D_STATE.manualPauseUntilMs = Date.now() + 30000;
+  HYPER4D_STATE.currentFrame = Math.max(1, Math.min(240, Math.round(frameNum)));
+  HYPER4D_STATE.targetFrame = HYPER4D_STATE.currentFrame;
+  drawHyper4dFrame(HYPER4D_STATE.currentFrame);
+  return HYPER4D_STATE.currentFrame;
+};
+
+function toggleHyper4dAiLiveDrive() {
+  HYPER4D_STATE.aiLiveDrive = !HYPER4D_STATE.aiLiveDrive;
+  HYPER4D_STATE.manualPauseUntilMs = 0;
+  const btn = document.getElementById("btnHyper4dAiLiveDrive");
+  if (btn) {
+    btn.textContent = HYPER4D_STATE.aiLiveDrive ? "AI LIVE DRIVE: ON (HANDS-FREE SSE)" : "AI LIVE DRIVE: PAUSED (MANUAL)";
+    btn.className = HYPER4D_STATE.aiLiveDrive ? "emerald" : "";
+  }
+}
+
+function handleHyper4dSseMotorEvent(evObj) {
+  if (!evObj) return;
+  HYPER4D_STATE.sseMotorEventsReceived += 1;
+  HYPER4D_STATE.lastMotorEventName = evObj.motorEvent || "live_sse";
+  if (evObj.hyper4dPayload) {
+    HYPER4D_STATE.payload = evObj.hyper4dPayload;
+    const pBadge = document.getElementById("hyper4dActivePairBadge");
+    if (pBadge) {
+      pBadge.textContent = "SYNCED: " + evObj.symbol + " • " + (evObj.timeframe || "4H") + " • " + (evObj.compoundKanji || "");
+    }
+  }
+  if (Array.isArray(evObj.highlightStrata)) HYPER4D_STATE.highlightStrata = evObj.highlightStrata;
+  if (evObj.verdictGlow) HYPER4D_STATE.verdictGlow = evObj.verdictGlow;
+  if (HYPER4D_STATE.aiLiveDrive && Date.now() >= HYPER4D_STATE.manualPauseUntilMs) {
+    HYPER4D_STATE.targetFrame = Number(evObj.targetFrameHold || evObj.targetFrameEnd || 125);
+  }
+}
+
+function ensureHyper4dEngineStarted() {
+  preloadHyper4dVaultPlates();
+  const canvas = document.getElementById("hyper4dSurferCanvas");
+  if (canvas && !canvas.__wheelBound) {
+    canvas.__wheelBound = true;
+    canvas.addEventListener("wheel", function(e) {
+      e.preventDefault();
+      const step = e.deltaY > 0 ? 6 : -6;
+      let nxt = HYPER4D_STATE.currentFrame + step;
+      if (nxt > 240) nxt = 1;
+      if (nxt < 1) nxt = 240;
+      setHyper4dFrameManual(nxt);
+    }, { passive: false });
+  }
+  if (HYPER4D_STATE.rafId) return;
+
+  let lastTick = performance.now();
+  function stepRaf(now) {
+    const dt = now - lastTick;
+    if (dt >= 28) {
+      lastTick = now;
+      if (HYPER4D_STATE.aiLiveDrive && Date.now() >= HYPER4D_STATE.manualPauseUntilMs) {
+        const btn = document.getElementById("btnHyper4dAiLiveDrive");
+        if (btn && btn.textContent.indexOf("MANUAL INSPECT") >= 0) {
+          btn.textContent = "AI LIVE DRIVE: ON (HANDS-FREE SSE)";
+        }
+        if (Math.abs(HYPER4D_STATE.targetFrame - HYPER4D_STATE.currentFrame) >= 1.5) {
+          HYPER4D_STATE.currentFrame += (HYPER4D_STATE.targetFrame - HYPER4D_STATE.currentFrame) * 0.14;
+        } else {
+          // Continuous smooth autonomous cycle across 001 -> 125 -> 240 -> 001 even between SSE frames
+          HYPER4D_STATE.currentFrame += 1.35;
+          if (HYPER4D_STATE.currentFrame > 240) {
+            HYPER4D_STATE.currentFrame = 1;
+          }
+          HYPER4D_STATE.targetFrame = HYPER4D_STATE.currentFrame;
+        }
+        drawHyper4dFrame(HYPER4D_STATE.currentFrame);
+      }
+    }
+    HYPER4D_STATE.rafId = window.requestAnimationFrame(stepRaf);
+  }
+  drawHyper4dFrame(HYPER4D_STATE.currentFrame);
+  HYPER4D_STATE.rafId = window.requestAnimationFrame(stepRaf);
 }
 
 function renderWorkspaceLiveHubPayload(d) {
@@ -3601,6 +4419,7 @@ async function runFounderPortalGates() {
   let liveEyeSocial = null;
   let liveRepFoundry = null;
   let liveV310Probe = null;
+  let liveV341Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -3608,7 +4427,7 @@ async function runFounderPortalGates() {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -3625,8 +4444,9 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v30/eye-of-eternity/live").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v30/replicas-and-foundry/live").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v31/v310-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch(API_BASE + "/api/quant/v31/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch(API_BASE + "/api/quant/v31/aeternum/inspect?symbol=BTCUSD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v34/v341-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v34/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v34/aeternum/inspect?symbol=BTCUSD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
       rpcPost("eth_blockNumber", [], 102).catch(() => "0x0"),
       Promise.all(CONTRACTS_22_DEPLOYED.map((c, i) => rpcPost("eth_getCode", [c.address, "latest"], 200 + i).catch(() => "0x")))
@@ -3647,6 +4467,7 @@ async function runFounderPortalGates() {
     liveEyeSocial = eyeSocRes;
     liveRepFoundry = repFndRes;
     liveV310Probe = v310Res;
+    liveV341Probe = v341Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -3996,7 +4817,8 @@ async function runFounderPortalGates() {
     (document.getElementById("tabPane3")?.innerText || "") + "\n" +
     (document.getElementById("tabPane4")?.innerText || "") + "\n" +
     (document.getElementById("tabPane5")?.innerText || "") + "\n" +
-    (document.getElementById("tabPane6")?.innerText || "")
+    (document.getElementById("tabPane6")?.innerText || "") + "\n" +
+    (document.getElementById("tabPane7")?.innerText || "")
   );
   const emailRegex = new RegExp("[a-z0-9._%+-]+" + "@" + "[a-z0-9.-]+\\.[a-z]{2,}", "i");
   const forbiddenContactTokens = [
@@ -4090,8 +4912,8 @@ async function runFounderPortalGates() {
   const streamLbls = Array.from(document.querySelectorAll("#streamsGrid .st-m-lbl")).map(n => (n.textContent || "").trim());
   const sec4SumTxt = (document.getElementById("streamsTotalSummary")?.textContent || "").trim();
   const g50TopProfitBarOk = Boolean(
-    liveTele && liveTele.version === "3.1.0" &&
-    livePnlScoreboard && livePnlScoreboard.ok === true && livePnlScoreboard.version === "3.1.0" &&
+    liveTele && liveTele.version === "3.4.1" &&
+    livePnlScoreboard && livePnlScoreboard.ok === true && livePnlScoreboard.version === "3.4.1" &&
     typeof livePnlScoreboard.todayPaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.cumulativePaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.realMoneyTradeNetPnlMicro === "string" &&
@@ -4125,7 +4947,7 @@ async function runFounderPortalGates() {
     warGeoRightSideOk &&
     liveWarRoomSnap &&
     liveWarRoomSnap.ok === true &&
-    liveWarRoomSnap.version === "3.1.0" &&
+    liveWarRoomSnap.version === "3.4.1" &&
     liveWarRoomSnap.signAllowed === false &&
     liveWarRoomSnap.executionMode === "PAPER_REAL_CHAIN" &&
     liveWarRoomSnap.zeroFakeLoremIpsum === true &&
@@ -4284,14 +5106,98 @@ async function runFounderPortalGates() {
     document.getElementById("tabPane6") &&
     document.getElementById("aeternumChartContainer") &&
     typeof window.LightweightCharts !== "undefined" &&
-    document.querySelectorAll("#aeternumCatalog75Body tr").length === 75 &&
     liveV310Probe &&
     liveV310Probe.g64LightweightCharts4RingAndStream5Isolation &&
     liveV310Probe.g64LightweightCharts4RingAndStream5Isolation.passed === true
   );
   checks.push(["G64_TAB6_LIGHTWEIGHT_CHARTS_4RING_WORKSTATION_AND_STREAM5_ISOLATION", g64Tab6WorkstationOk]);
 
-  // Honest 3-Bucket Gate Classification across G01..G64 (47 Live / 14 Local / 3 Static = 64/64)
+  // G65: OANDA Practice (api-fxpractice.oanda.com) & Alpaca Paper (paper-api.alpaca.markets) HTTP 400 Live-Money Fence + chmod 0600 CLI Vault
+  const g65FenceOk = Boolean(
+    liveV341Probe &&
+    liveV341Probe.g65BrokerSandboxFenceHttp400LiveReject &&
+    liveV341Probe.g65BrokerSandboxFenceHttp400LiveReject.passed === true
+  );
+  checks.push(["G65_BROKER_SANDBOX_FENCE_OANDA_PRACTICE_AND_ALPACA_PAPER_HTTP400_LIVE_REJECT", g65FenceOk]);
+
+  // G66: Boss-Locked Teacher-to-AI Chart Studio (HTTP 403 Unauthenticated) & RLVR Gold-Standard Trajectory Export
+  const g66TeacherOk = Boolean(
+    document.getElementById("aeternumTeacherStudioCard") &&
+    liveV341Probe &&
+    liveV341Probe.g66FounderTeacherStudioG43LockedAndRlvr &&
+    liveV341Probe.g66FounderTeacherStudioG43LockedAndRlvr.passed === true
+  );
+  checks.push(["G66_FOUNDER_TEACHER_TO_AI_STUDIO_G43_LOCKED_AND_RLVR_EXPORT", g66TeacherOk]);
+
+  // G67: Isolated Stream #6 1x Futures Funding/Basis & CME Micro (MBT, MET, MES, MNQ, MGC) Paper Desk
+  const g67Stream6Ok = Boolean(
+    document.querySelectorAll("#stream6CmeTableBody tr").length === 5 &&
+    liveV341Probe &&
+    liveV341Probe.g67Stream6FuturesBasisAndCmeMicroDesk &&
+    liveV341Probe.g67Stream6FuturesBasisAndCmeMicroDesk.passed === true
+  );
+  checks.push(["G67_STREAM6_1X_FUTURES_BASIS_AND_CME_MICRO_ISOLATED_PAPER_DESK", g67Stream6Ok]);
+
+  // G68: Autonomous Live On-Chart Entry/SL/TP Paper Bracket Trader & OANDA OrderBook Stop-Cluster Histogram
+  const g68BracketsOk = Boolean(
+    document.getElementById("aeternumOrderBookHistogram") &&
+    liveV341Probe &&
+    liveV341Probe.g68AutonomousOnChartEntrySlTpPaperBrackets &&
+    liveV341Probe.g68AutonomousOnChartEntrySlTpPaperBrackets.passed === true
+  );
+  checks.push(["G68_AUTONOMOUS_ON_CHART_ENTRY_SL_TP_PAPER_BRACKET_TRADER_LIVE", g68BracketsOk]);
+
+  // G69: Official 12-Root & 75-Word Sovereign Market DNA Ideogram Alphabet Codex
+  const g69AlphabetOk = Boolean(
+    document.querySelectorAll("#hyper4dTwelveRootsGrid .ideo-root-card").length === 12 &&
+    document.querySelectorAll("#hyper4dCompound75Body tr").length === 75 &&
+    liveV341Probe &&
+    liveV341Probe.g69TwelveRootAnd75CompoundIdeogramAlphabet &&
+    liveV341Probe.g69TwelveRootAnd75CompoundIdeogramAlphabet.passed === true
+  );
+  checks.push(["G69_TWELVE_ROOT_AND_75_COMPOUND_SOVEREIGN_IDEOGRAM_ALPHABET", g69AlphabetOk]);
+
+  // G70: 240-Frame #050505 rgb(5,5,5) Borderless 4D Hyper-Candlestick 5-Strata Canvas Engine (0 <video> tags)
+  ensureHyper4dEngineStarted();
+  drawHyper4dFrame(125);
+  const c4d = document.getElementById("hyper4dSurferCanvas");
+  let rgb555EdgesOk = false;
+  if (c4d) {
+    const px = c4d.getContext("2d").getImageData(2, 2, 1, 1).data;
+    const pxBr = c4d.getContext("2d").getImageData(c4d.width - 3, c4d.height - 3, 1, 1).data;
+    rgb555EdgesOk = px[0] === 5 && px[1] === 5 && px[2] === 5 && pxBr[0] === 5 && pxBr[1] === 5 && pxBr[2] === 5;
+  }
+  const g70Canvas4dOk = Boolean(
+    document.getElementById("tabBtn7") &&
+    document.getElementById("tabPane7") &&
+    c4d &&
+    document.querySelectorAll("#tabPane7 video").length === 0 &&
+    rgb555EdgesOk &&
+    liveV341Probe &&
+    liveV341Probe.g70Borderless240Frame4dHyperCandlestickEngine &&
+    liveV341Probe.g70Borderless240Frame4dHyperCandlestickEngine.passed === true
+  );
+  checks.push(["G70_240FRAME_RGB555_BORDERLESS_4D_HYPER_CANDLESTICK_5STRATA_ENGINE", g70Canvas4dOk]);
+
+  // G71: True 4-Daemon (:4680/:4681/:4682/:4683) Concurrent Multi-Task Pipeline Scheduler at VmSwap: 0 kB
+  const g71PipelineOk = Boolean(
+    document.getElementById("war4PortConcurrencyStrip") &&
+    liveV341Probe &&
+    liveV341Probe.g71FourDaemonConcurrentMultiTaskPipelineZeroSwap &&
+    liveV341Probe.g71FourDaemonConcurrentMultiTaskPipelineZeroSwap.passed === true
+  );
+  checks.push(["G71_TRUE_4DAEMON_CONCURRENT_MULTITASK_PIPELINE_ZERO_SWAP", g71PipelineOk]);
+
+  // G72: Autonomous SSE-Driven 4D Hyper-Candlestick Live-Drive Motor (AI LIVE DRIVE: ON by default)
+  const g72MotorOk = Boolean(
+    HYPER4D_STATE.aiLiveDrive === true &&
+    liveV341Probe &&
+    liveV341Probe.g72AutonomousSseDriven4dLiveDriveMotor &&
+    liveV341Probe.g72AutonomousSseDriven4dLiveDriveMotor.passed === true
+  );
+  checks.push(["G72_AUTONOMOUS_SSE_DRIVEN_4D_HYPER_CANDLESTICK_LIVE_DRIVE_MOTOR", g72MotorOk]);
+
+  // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G02_AIR_GAP_FROZEN: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -4356,7 +5262,15 @@ async function runFounderPortalGates() {
     G61_AETERNUM_HOMMA_75_CATALOG_AND_HAIR_CLOSE_STEP_DOWN_DOCTRINE: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G62_LIVE_CLOSED_CANDLES_27_FOREX_CRYPTO_GOLD_AND_EQUITIES: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G63_THREE_BRAIN_PLAIN_TRADER_ENGLISH_AND_10YR_DUCKDB_TWINS: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G64_TAB6_LIGHTWEIGHT_CHARTS_4RING_WORKSTATION_AND_STREAM5_ISOLATION: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G64_TAB6_LIGHTWEIGHT_CHARTS_4RING_WORKSTATION_AND_STREAM5_ISOLATION: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G65_BROKER_SANDBOX_FENCE_OANDA_PRACTICE_AND_ALPACA_PAPER_HTTP400_LIVE_REJECT: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G66_FOUNDER_TEACHER_TO_AI_STUDIO_G43_LOCKED_AND_RLVR_EXPORT: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G67_STREAM6_1X_FUTURES_BASIS_AND_CME_MICRO_ISOLATED_PAPER_DESK: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G68_AUTONOMOUS_ON_CHART_ENTRY_SL_TP_PAPER_BRACKET_TRADER_LIVE: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G69_TWELVE_ROOT_AND_75_COMPOUND_SOVEREIGN_IDEOGRAM_ALPHABET: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G70_240FRAME_RGB555_BORDERLESS_4D_HYPER_CANDLESTICK_5STRATA_ENGINE: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G71_TRUE_4DAEMON_CONCURRENT_MULTITASK_PIPELINE_ZERO_SWAP: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G72_AUTONOMOUS_SSE_DRIVEN_4D_HYPER_CANDLESTICK_LIVE_DRIVE_MOTOR: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -4396,20 +5310,46 @@ async function runFounderPortalGates() {
 
   const passed = checks.filter(c => c[1]).length;
   const summary =
-    "SELF-TEST VERDICT: " + passed + "/64 AUDITED GATES PASS " +
+    "SELF-TEST VERDICT: " + passed + "/72 AUDITED GATES PASS " +
     "(3-Bucket Split: " + bucketCounts.LIVE_EXTERNAL_SYSTEM_PROBE + " Live External System Probes / " +
     bucketCounts.LOCAL_DETERMINISTIC_EXECUTION + " Local Deterministic Executions / " +
     bucketCounts.STATIC_INVARIANT_SCAN + " Static Invariant Scans) — " +
     checks.map(c => c[0] + "[" + (GATE_BUCKETS_50[c[0]] || "LOCAL") + "]:" + (c[1] ? "OK" : "FAIL")).join(" | ");
   document.getElementById("selfTestOut").textContent = summary;
-  return { passed, total: 64, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
+  return { passed, total: 72, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
 }
 
 const WAR_ROOM_STATE = {
   seenTurnIds: new Set(),
   seenLineKeys: new Set(),
-  eventSource: null
+  eventSource: null,
+  activeLaneFilter: "ALL"
 };
+
+function setWarRoomLaneFilter(lane) {
+  WAR_ROOM_STATE.activeLaneFilter = lane || "ALL";
+  document.querySelectorAll(".war-lane-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-lane") === WAR_ROOM_STATE.activeLaneFilter);
+  });
+  document.querySelectorAll("#warRoomChatFeed .war-turn-card, #warRoomCodeFeed .war-code-line").forEach(el => {
+    const itemLane = el.getAttribute("data-lane") || "LANE_A";
+    el.style.display = (WAR_ROOM_STATE.activeLaneFilter === "ALL" || itemLane === WAR_ROOM_STATE.activeLaneFilter) ? "" : "none";
+  });
+}
+
+function render4PortConcurrencyMeter(pipe) {
+  if (!pipe || !pipe.ports) return;
+  [4680, 4681, 4682, 4683].forEach(port => {
+    const pObj = pipe.ports[port];
+    const cell = document.getElementById("port4Cell" + port);
+    if (!pObj || !cell) return;
+    cell.classList.toggle("busy", Boolean(pObj.active));
+    const col = port === 4680 ? "#5ad4ff" : (port === 4681 ? "var(--gold)" : (port === 4682 ? "var(--emerald)" : "#cfaeff"));
+    cell.innerHTML =
+      `<strong style="color:${col}">:${port} ${pObj.active ? "● ACTIVE" : "● READY"} • ${sanitizeText(pObj.currentLane)}</strong>` +
+      `<span style="color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sanitizeText(pObj.currentTask)} (${pObj.completedTasks || 0} done • 0kB)</span>`;
+  });
+}
 
 function setWarRoomViewMode(mode) {
   const dock = document.getElementById("rightWarRoomDock");
@@ -4482,7 +5422,12 @@ function appendWarRoomDialogueTurn(turn, autoScroll = true) {
   if (!feed) return;
 
   const card = document.createElement("article");
+  const itemLane = turn.lane || "LANE_A";
   card.className = "war-turn-card sp-" + String(turn.port || 4682);
+  card.setAttribute("data-lane", itemLane);
+  if (WAR_ROOM_STATE.activeLaneFilter !== "ALL" && itemLane !== WAR_ROOM_STATE.activeLaneFilter) {
+    card.style.display = "none";
+  }
 
   const top = document.createElement("div");
   top.className = "war-turn-top";
@@ -4533,7 +5478,12 @@ function appendWarRoomTerminalLine(item, autoScroll = true) {
   if (!feed) return;
 
   const row = document.createElement("div");
+  const itemLane = item.lane || "LANE_A";
   row.className = "war-code-line";
+  row.setAttribute("data-lane", itemLane);
+  if (WAR_ROOM_STATE.activeLaneFilter !== "ALL" && itemLane !== WAR_ROOM_STATE.activeLaneFilter) {
+    row.style.display = "none";
+  }
 
   const tagEl = document.createElement("span");
   const baseTag = String(item.tag || "INFO").split(":")[0];
@@ -4556,6 +5506,12 @@ function appendWarRoomTerminalLine(item, autoScroll = true) {
 function renderWarRoomSnapshot(snap) {
   if (!snap || !snap.ok) return;
   updateWarRoomHeaderFromMeta(snap);
+  if (snap.pipeline4DaemonV34) {
+    render4PortConcurrencyMeter(snap.pipeline4DaemonV34);
+    if (snap.pipeline4DaemonV34.latest4dMotorFrameEvent) {
+      handleHyper4dSseMotorEvent(snap.pipeline4DaemonV34.latest4dMotorFrameEvent);
+    }
+  }
   if (Array.isArray(snap.dialogueTurns)) {
     snap.dialogueTurns.forEach(t => appendWarRoomDialogueTurn(t, false));
     const cf = document.getElementById("warRoomChatFeed");
@@ -4604,6 +5560,12 @@ function initRightWarRoomStreamV297() {
     es.addEventListener("code_line", function(ev) {
       try { appendWarRoomTerminalLine(JSON.parse(ev.data), true); } catch (_) {}
     });
+    es.addEventListener("concurrency_4port_pulse", function(ev) {
+      try { render4PortConcurrencyMeter(JSON.parse(ev.data)); } catch (_) {}
+    });
+    es.addEventListener("hyper4d_motor_event", function(ev) {
+      try { handleHyper4dSseMotorEvent(JSON.parse(ev.data)); } catch (_) {}
+    });
     es.addEventListener("cycle_verdict", function(ev) {
       try {
         const d = JSON.parse(ev.data);
@@ -4639,6 +5601,7 @@ refreshWorkspaceLiveHub();
 refreshEyeOfEternityAndSocialLive();
 refreshReplicasAndFoundryLive();
 refreshAeternumOverviewAndInspect(false, false);
+ensureHyper4dEngineStarted();
 initRightWarRoomStreamV297();
 probeRealChain777111AndSolanaQuote();
 restoreServerVaultSessionOnBoot();
