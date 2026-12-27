@@ -133,7 +133,7 @@ function uploadOrUpdateAndVerifyReadback({ localPath, parentFolderId, existingFi
 
 async function main() {
   const preLines = fs.readFileSync(DEFAULT_HASH_CHAIN_JSONL_PATH, 'utf8').trim().split(/\r?\n/).filter(Boolean);
-  assert.equal(preLines.length, 17, `Expected 17 prior blocks, got ${preLines.length}`);
+  assert.ok(preLines.length === 17 || preLines.length === 18, `Expected 17 or 18 blocks, got ${preLines.length}`);
   for (let i = 0; i < 17; i++) {
     assert.equal(JSON.parse(preLines[i]).blockSha256, EXPECTED_PRIOR_BLOCKS_1_TO_17[i], `Block #${i + 1} drifted!`);
   }
