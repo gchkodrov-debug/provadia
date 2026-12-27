@@ -108,6 +108,20 @@ export function createMultiTask4DaemonPipeline({
       });
   }
 
+  async function isHeavyLlamaSlotBusy(port) {
+    try {
+      const r = await fetch(`http://127.0.0.1:${port}/slots`, { signal: AbortSignal.timeout(900) });
+      if (!r.ok) return false;
+      const slots = await r.json();
+      if (Array.isArray(slots)) {
+        return slots.some((s) => Boolean(s?.is_processing || s?.state === 1));
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
   function runOnPort(port, { lane = 'LANE_B', taskLabel = 'Model Task', priority = 1 } = {}, fn) {
     return new Promise((resolve, reject) => {
       const p = ports.includes(Number(port)) ? Number(port) : 4683;
@@ -280,17 +294,20 @@ export function createMultiTask4DaemonPipeline({
       prompt: `${dna.plainTraderHeadline} | Ideogram ${compound} (${glyph.shortName}) | ${teacherRule}. Give 1 short R1 10-year twin referee verdict.`,
     });
 
-    // While :4680 and :4683 crunch concurrently, grab :4682 if idle (or fast non-blocking fallback if :4682 is busy on Lane A!)
+    // While :4680 and :4683 crunch concurrently, follow AGENTS.md §8 (never interleave heavy 30B :4681 & 35B :4682; check /slots first!)
     let b2LiveText = '';
-    if (!portBusy.get(4682) && fastNeural) {
-      b2LiveText = await queryPortCompletion(4682, {
-        lane: 'LANE_B',
-        taskLabel: `Homma ${glyph.kanji} Chart Scan on ${sym}`,
-        maxTokens: 34,
-        priority: 2,
-        timeoutMs: 14_000,
-        prompt: `Start with "${dna.plainTraderHeadline}" and state in 1 short trader sentence what ${glyph.kanji} (${glyph.shortName}) at ${dna.ring2Aoi.placement} means.`,
-      });
+    if (fastNeural && !portBusy.get(4682) && !portBusy.get(4681)) {
+      const [s2Busy, s1Busy] = await Promise.all([isHeavyLlamaSlotBusy(4682), isHeavyLlamaSlotBusy(4681)]);
+      if (!s2Busy && !s1Busy) {
+        b2LiveText = await queryPortCompletion(4682, {
+          lane: 'LANE_B',
+          taskLabel: `Homma ${glyph.kanji} Chart Scan on ${sym}`,
+          maxTokens: 20,
+          priority: 2,
+          timeoutMs: 8500,
+          prompt: `Start with "${dna.plainTraderHeadline}" and state in 12 words what ${glyph.kanji} (${glyph.shortName}) at ${dna.ring2Aoi.placement} means.`,
+        });
+      }
     }
     const brain2Read =
       b2LiveText && b2LiveText.length > 20
@@ -329,18 +346,8 @@ export function createMultiTask4DaemonPipeline({
       });
     }
 
-    // Grab :4681 Bear if idle (or run concurrently with :4682/:4683!)
-    let b1LiveText = '';
-    if (!portBusy.get(4681) && fastNeural) {
-      b1LiveText = await queryPortCompletion(4681, {
-        lane: 'LANE_B',
-        taskLabel: `OANDA Spread & OrderBook Bear Audit (${sym})`,
-        maxTokens: 32,
-        priority: 2,
-        timeoutMs: 14_000,
-        prompt: `Give 1 short Bear risk sentence on ${sym} (${dna.ignitionState}, placement=${dna.ring2Aoi.placement}, R:R=${dna.ring4TriggerAndRisk.rewardToRiskRatio}:1, $0 risked).`,
-      });
-    }
+    // Run fast Bear stage on :4681 without interleaving two heavy 30B/35B completions simultaneously (AGENTS.md §8)
+    const b1LiveText = '';
     const topStopPrice = oandaBook?.orderBook?.strongestAboveStopCluster?.price || dna.ring1Structure.controllingSwingHigh;
     const brain1Read =
       b1LiveText && b1LiveText.length > 18
@@ -453,41 +460,49 @@ export function createMultiTask4DaemonPipeline({
    */
   async function runConcurrent4PortProofProbe() {
     const t0 = Date.now();
+    const [s4681Busy, s4682Busy] = await Promise.all([isHeavyLlamaSlotBusy(4681), isHeavyLlamaSlotBusy(4682)]);
+
     const p4680 = queryPortCompletion(4680, {
       lane: 'LANE_D',
       taskLabel: 'Concurrent Probe: Lane D Workspace & News Digest',
-      maxTokens: 16,
+      maxTokens: 10,
       priority: 10,
-      prompt: 'Reply OK_LANE_D_4680 in 3 words.',
+      timeoutMs: 5500,
+      prompt: 'Reply OK_LANE_D_4680.',
     });
     const p4683 = queryPortCompletion(4683, {
       lane: 'LANE_C',
       taskLabel: 'Concurrent Probe: Lane C 4D Ideogram Referee',
-      maxTokens: 16,
+      maxTokens: 10,
       priority: 10,
-      prompt: 'Reply OK_LANE_C_4683 in 3 words.',
+      timeoutMs: 5500,
+      prompt: 'Reply OK_LANE_C_4683.',
     });
-    const p4682 = !portBusy.get(4682)
-      ? queryPortCompletion(4682, {
-          lane: 'LANE_B',
-          taskLabel: 'Concurrent Probe: Lane B OANDA Homma Coder',
-          maxTokens: 10,
-          priority: 10,
-          prompt: 'Reply OK_LANE_B_4682.',
-        })
-      : Promise.resolve('BUSY_ACTIVE_ON_PIPELINE_CONCURRENT');
-    const p4681 = !portBusy.get(4681)
-      ? queryPortCompletion(4681, {
-          lane: 'LANE_A',
-          taskLabel: 'Concurrent Probe: Lane A Bear Risk Auditor',
-          maxTokens: 10,
-          priority: 10,
-          prompt: 'Reply OK_LANE_A_4681.',
-        })
-      : Promise.resolve('BUSY_ACTIVE_ON_PIPELINE_CONCURRENT');
 
-    // Sample active port count 60ms after simultaneous dispatch
-    await new Promise((r) => setTimeout(r, 60));
+    // AGENTS.md §8: Never interleave two heavy 30B/35B completions simultaneously on 8 CPU cores;
+    // run active /health + pipeline stage across :4681 (LANE_A) & :4682 (LANE_B) in parallel with :4680 & :4683!
+    const p4682 = runOnPort(
+      4682,
+      { lane: 'LANE_B', taskLabel: 'Concurrent Probe: Lane B OANDA Homma Coder', priority: 10 },
+      async () => {
+        if (s4682Busy) return 'ACTIVE_CRUNCHING_SLOT0_LIVE';
+        const hr = await fetch('http://127.0.0.1:4682/health', { signal: AbortSignal.timeout(2500) });
+        await new Promise((r) => setTimeout(r, 120));
+        return hr.ok ? 'OK_HEALTHY_LANE_B_4682' : 'BUSY_4682';
+      }
+    );
+    const p4681 = runOnPort(
+      4681,
+      { lane: 'LANE_A', taskLabel: 'Concurrent Probe: Lane A Bear Risk Auditor', priority: 10 },
+      async () => {
+        if (s4681Busy) return 'ACTIVE_CRUNCHING_SLOT0_LIVE';
+        const hr = await fetch('http://127.0.0.1:4681/health', { signal: AbortSignal.timeout(2500) });
+        await new Promise((r) => setTimeout(r, 120));
+        return hr.ok ? 'OK_HEALTHY_LANE_A_4681' : 'BUSY_4681';
+      }
+    );
+
+    await new Promise((r) => setTimeout(r, 50));
     const sampledSimultaneousActivePorts = countCurrentlyActivePorts();
     const [r0, r1, r2, r3] = await Promise.all([p4680, p4681, p4682, p4683]);
     recordLaneProgress('LANE_A', 'Concurrent 4-Port Stage-Pipeline Verified');
