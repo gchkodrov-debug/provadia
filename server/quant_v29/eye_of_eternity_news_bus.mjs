@@ -22,6 +22,7 @@ import crypto from 'node:crypto';
 import {
   SOURCE_TIERS,
   isPlainEnglishHeadlineText,
+  isMarketMovingMacroFxCryptoNews,
   formatWireTimestampsUtcAndCentral,
   sanitizeExternalTextRule4,
   verifyAndClassifyExternalItem,
@@ -125,11 +126,12 @@ function extractXmlTag(block, tagName) {
   return m ? m[1].trim() : '';
 }
 
-export function parseRssItemsPermissive(xmlText, maxItems = 8) {
+export function parseRssItemsPermissive(xmlText, maxItems = 8, sourceCode = '') {
   const xml = String(xmlText || '');
   const items = [];
   const itemMatches = xml.match(/<(?:item|entry)\b[\s\S]*?<\/(?:item|entry)>/gi) || [];
-  for (const rawBlock of itemMatches.slice(0, maxItems)) {
+  for (const rawBlock of itemMatches) {
+    if (items.length >= maxItems) break;
     const title = extractXmlTag(rawBlock, 'title');
     const desc = extractXmlTag(rawBlock, 'description') || extractXmlTag(rawBlock, 'summary');
     const pubDate =
@@ -137,7 +139,11 @@ export function parseRssItemsPermissive(xmlText, maxItems = 8) {
       extractXmlTag(rawBlock, 'updated') ||
       extractXmlTag(rawBlock, 'published') ||
       new Date().toISOString();
-    if (title && isPlainEnglishHeadlineText(title, desc)) {
+    if (
+      title &&
+      isPlainEnglishHeadlineText(title, desc) &&
+      (!sourceCode || isMarketMovingMacroFxCryptoNews(title, desc, sourceCode))
+    ) {
       items.push({ title, summary: desc, publishedAt: pubDate });
     }
   }
@@ -232,6 +238,10 @@ export function createEyeOfEternityNewsAndRadioBus({
             publishedAt: a.seendate || new Date().toISOString(),
           });
           const wireId = makeWireId('GDELT_GLOBAL_CONFLICT_WIRE', verified.cleanTitle);
+          const baseHead =
+            verified.cleanSummary && !verified.cleanTitle.includes(verified.cleanSummary)
+              ? `${verified.cleanTitle} — ${verified.cleanSummary}`
+              : verified.cleanTitle;
           return mergeStoredNeuralReceipt({
             wireId,
             wireGroup: 'FINANCIAL_MACRO_WIRE',
@@ -239,10 +249,7 @@ export function createEyeOfEternityNewsAndRadioBus({
             sourceLabel: 'GDELT English Macro & Geopolitics',
             outletName: 'GDELT English Macro Wire',
             category: 'FINANCIAL_MACRO_WIRE',
-            headlineSummary:
-              verified.cleanSummary && !verified.cleanTitle.includes(verified.cleanSummary)
-                ? `${verified.cleanTitle} — ${verified.cleanSummary}`
-                : verified.cleanTitle,
+            headlineSummary: `${baseHead} | ${verified.newsDirectionalCall}`,
             ...verified,
           });
         });
@@ -262,7 +269,7 @@ export function createEyeOfEternityNewsAndRadioBus({
     const results = await Promise.allSettled(
       feedsList.map(async (f) => {
         const xml = await fetchTextFast(f.url, 7500);
-        const parsed = parseRssItemsPermissive(xml, 4);
+        const parsed = parseRssItemsPermissive(xml, 5, f.code);
         return parsed.map((it) => {
           const verified = verifyAndClassifyExternalItem({
             rawTitle: it.title,
@@ -273,12 +280,13 @@ export function createEyeOfEternityNewsAndRadioBus({
             publishedAt: it.publishedAt,
           });
           const wireId = makeWireId(f.code, verified.cleanTitle);
-          const summaryShort =
+          const baseSummary =
             verified.cleanSummary &&
             verified.cleanSummary.length > 16 &&
             verified.cleanSummary !== verified.cleanTitle
-              ? `${verified.cleanTitle} — ${verified.cleanSummary.slice(0, 150)}`
+              ? `${verified.cleanTitle} — ${verified.cleanSummary.slice(0, 140)}`
               : verified.cleanTitle;
+          const summaryWithLean = `${baseSummary} | ${verified.newsDirectionalCall}`;
           return mergeStoredNeuralReceipt({
             wireId,
             wireGroup: wireGroupLabel,
@@ -286,7 +294,7 @@ export function createEyeOfEternityNewsAndRadioBus({
             sourceLabel: f.label,
             outletName: f.label,
             category: f.category,
-            headlineSummary: summaryShort,
+            headlineSummary: summaryWithLean,
             ...verified,
           });
         });
@@ -590,7 +598,7 @@ export function createEyeOfEternityNewsAndRadioBus({
   function getSnapshot() {
     return {
       ok: true,
-      version: '3.5.0',
+      version: '3.7.0',
       zeroApiKeyRequired: true,
       permissiveSbomOnly: true,
       zeroAgplCodeCopied: true,

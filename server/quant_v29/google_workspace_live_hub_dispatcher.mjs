@@ -24,6 +24,7 @@ import {
   GOOGLEFINANCE_SHEET_TITLE,
 } from './google_workspace_and_macro_bridge.mjs';
 import { sanitizeExternalTextRule4 } from './news_truth_verifier.mjs';
+import { computeStage1TrialDayStatus } from './stage1_calendar_day_counter.mjs';
 
 export const CREDIT_WORKSPACE_HUB = 'A PROVADIA Production.';
 
@@ -477,13 +478,15 @@ export function createGoogleWorkspaceLiveHubDispatcher({
       db.prepare('SELECT COUNT(*) AS c FROM workspace_live_push_ledger').get()?.c || 0
     );
 
+    const trialDay = computeStage1TrialDayStatus(new Date(nowMs));
     return {
       ok: true,
-      version: '3.5.0',
+      version: '3.7.0',
       gate: 'G56_GOOGLE_WORKSPACE_LIVE_HUB_TAB4_HOURLY_AND_REALTIME_SYNC',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
       aiCanDeleteOrMutateHistoricalBlocks: false,
+      stage1TrialDayStatus: trialDay,
       serverNowUtc: tsNow.utcDisplay,
       serverNowCentral: tsNow.centralDisplay,
       assignedModels: {

@@ -44,6 +44,46 @@ const GDRIVE_VAULT_FOLDER_ID = '1-1cgr51Q7ZZLumAGz6IVc0_qI0QjQvpG';
 
 const POLL_INTERVAL_MS = 30_000;
 
+const SEATS_V370_PER_SEAT = [
+  {
+    seatId: 'M3',
+    seatKey: 'm3_4683',
+    label: 'Brain #3 • Mistake-Memory Referee & Aeternum Chronicler (DeepSeek-R1-Distill-Qwen-1.5B v3.7)',
+    port: 4683,
+    unit: 'provadia-model3-llama.service',
+    newGgufFilename: 'provadia-v37-deepseek-r1-1.5b-aeternum-quant-q4_k_m.gguf',
+    priorGgufPath: '/root/provadia-forge/models/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf',
+    kvSlotDir: '/opt/provadia/quant_v25/kv_slots_m3',
+    buildExecStart: (ggufPath) =>
+      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning-budget 24 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m3 -np 1 -c 4096 -t 8 -tb 8 --host 127.0.0.1 --port 4683`,
+  },
+  {
+    seatId: 'M1',
+    seatKey: 'm1_4681',
+    label: 'Brain #1 • Adversarial Bear Risk Auditor (Qwen3-30B-A3B v3.7)',
+    port: 4681,
+    unit: 'provadia-model1-llama.service',
+    newGgufFilename: 'provadia-v37-qwen3-30b-a3b-bear-auditor-q4_k_m.gguf',
+    priorGgufPath: '/root/provadia-forge/models/provadia-v72-qwen3-30b-a3b-96gb-q4_k_m.gguf',
+    kvSlotDir: '/opt/provadia/quant_v25/kv_slots_m1',
+    buildExecStart: (ggufPath) =>
+      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m1 -np 1 --host 127.0.0.1 --port 4681 -c 4096 -t 8 -tb 8 --chat-template-file /opt/provadia/models/provadia_model1_template.jinja`,
+  },
+  {
+    seatId: 'M2',
+    seatKey: 'm2_4682',
+    label: 'Brain #2 • Aeternum Bull Quant & Keeper Tactician (Qwen3.6-35B-A3B v3.7)',
+    port: 4682,
+    unit: 'provadia-model2-llama.service',
+    newGgufFilename: 'provadia-v37-qwen3.6-35b-a3b-aeternum-bull-q4_k_m.gguf',
+    priorGgufPath:
+      '/opt/provadia/models/model2_qwen36_v72/provadia-v72-qwen3.6-35b-a3b-agentic-coder-q4_k_m.gguf',
+    kvSlotDir: '/opt/provadia/quant_v25/kv_slots_m2',
+    buildExecStart: (ggufPath) =>
+      `/root/provadia-forge/models/llama_cpp_bin/llama-server -m ${ggufPath} --no-repack --no-warmup --reasoning off --reasoning-budget 0 --no-reasoning-preserve --load-mode mmap+mlock -fa on -ctk q8_0 -ctv q8_0 --cache-prompt --slot-save-path /opt/provadia/quant_v25/kv_slots_m2 -np 1 --host 127.0.0.1 --port 4682 -c 4096 -t 8 -tb 8 --chat-template-file /opt/provadia/models/provadia_model2_template.jinja`,
+  },
+];
+
 const SEATS_SEQUENTIAL = [
   {
     seatKey: 'm1_4681',
@@ -419,8 +459,11 @@ function writeWatcherStatus(obj) {
   const payload = {
     ok: true,
     service: 'provadia-v295-auto-cutover.service',
+    version: '3.7.0',
     pollIntervalSec: 30,
     certProofPathWatched: CERT_PROOF_PATH,
+    perSeatV370HotSwapEnabled: true,
+    watchedV370SeatsOrder: ['M3', 'M1', 'M2'],
     executionMode: 'PAPER_REAL_CHAIN',
     signAllowed: false,
     zeroRealMoneyRiskedWithoutManualFounderSign: true,
@@ -457,17 +500,109 @@ async function verifyLiveCruncherNeverIdle() {
 let cutoverBusy = false;
 let failedAttemptSignatures = new Set();
 
+async function checkAndApplyPerSeatV370HotSwaps() {
+  const perSeatStatuses = {};
+  for (const seat of SEATS_V370_PER_SEAT) {
+    const manifestPath = path.join(VAULT_DIR, `SEAT_${seat.seatId}_V370_CERTIFIED_MANIFEST.json`);
+    const gdriveReceiptPath = path.join(VAULT_DIR, `SEAT_${seat.seatId}_V370_GDRIVE_READBACK_RECEIPT.json`);
+    const seatProofPath = path.join(VAULT_DIR, `SEAT_${seat.seatId}_V370_HOTSWAP_PROOF.json`);
+
+    if (!fs.existsSync(manifestPath)) {
+      perSeatStatuses[seat.seatId] = { state: 'WATCHING' };
+      continue;
+    }
+    try {
+      const mDoc = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      if (mDoc.dryRunTinyGguf === true || mDoc.CERTIFIED_FOR_PER_SEAT_HOT_SWAP !== true) {
+        perSeatStatuses[seat.seatId] = { state: 'IGNORED_DRYRUN_OR_UNCERTIFIED' };
+        continue;
+      }
+      if (!fs.existsSync(gdriveReceiptPath)) {
+        perSeatStatuses[seat.seatId] = { state: 'WAITING_FOR_GDRIVE_READBACK' };
+        continue;
+      }
+      const gDoc = JSON.parse(fs.readFileSync(gdriveReceiptPath, 'utf8'));
+      const ggufRec = (gDoc.receipts || []).find((r) => r.filename === seat.newGgufFilename);
+      if (!ggufRec || ggufRec.exactReadbackMatch !== true) {
+        perSeatStatuses[seat.seatId] = { state: 'WAITING_FOR_EXACT_GGUF_READBACK' };
+        continue;
+      }
+      const expectedSha = String(mDoc.finalGgufSha256 || '').trim().toLowerCase();
+      if (fs.existsSync(seatProofPath)) {
+        const done = JSON.parse(fs.readFileSync(seatProofPath, 'utf8'));
+        if (done.swappedOk === true && done.finalGgufSha256 === expectedSha) {
+          perSeatStatuses[seat.seatId] = { state: 'HOTSWAPPED_LIVE', sha256: expectedSha };
+          continue;
+        }
+      }
+      if (failedAttemptSignatures.has(`V370_${seat.seatId}_${expectedSha}`)) {
+        perSeatStatuses[seat.seatId] = { state: 'ROLLED_BACK_PRIOR_ATTEMPT', sha256: expectedSha };
+        continue;
+      }
+      const localGgufPath = path.join(VAULT_DIR, seat.newGgufFilename);
+      const diskInfo = await sha256AndMagicStream(localGgufPath);
+      if (!diskInfo.validGgufMagic || diskInfo.sha256 !== expectedSha || ggufRec.gdriveReadbackSha256 !== expectedSha) {
+        failedAttemptSignatures.add(`V370_${seat.seatId}_${expectedSha}`);
+        perSeatStatuses[seat.seatId] = { state: 'SHA_OR_MAGIC_MISMATCH' };
+        continue;
+      }
+
+      logInfo(`[V370-PER-SEAT] Hot-swapping ${seat.seatId} (${seat.unit} :${seat.port}) -> ${seat.newGgufFilename}...`);
+      fs.writeFileSync(HOTSWAP_LOCK_PATH, JSON.stringify({ startedAtUtc: new Date().toISOString(), seatId: seat.seatId }) + '\n');
+      let swapRes;
+      try {
+        swapRes = await applyDropInAndRestartSeat(seat);
+      } finally {
+        try {
+          if (fs.existsSync(HOTSWAP_LOCK_PATH)) fs.unlinkSync(HOTSWAP_LOCK_PATH);
+        } catch {}
+      }
+
+      if (!swapRes.swappedOk) {
+        failedAttemptSignatures.add(`V370_${seat.seatId}_${expectedSha}`);
+        perSeatStatuses[seat.seatId] = { state: 'ROLLED_BACK_TO_PRIOR', reason: swapRes.failureReason };
+        continue;
+      }
+
+      const proofObj = {
+        schema: 'PROVADIA_V370_PER_SEAT_HOTSWAP_PROOF',
+        version: '3.7.0',
+        seatId: seat.seatId,
+        port: seat.port,
+        unit: seat.unit,
+        finalGgufFilename: seat.newGgufFilename,
+        finalGgufSha256: expectedSha,
+        gdriveReadbackSha256: ggufRec.gdriveReadbackSha256,
+        swappedOk: true,
+        vmSwapKb: swapRes.vmSwapKb,
+        completedAtUtc: new Date().toISOString(),
+        swapReceipt: swapRes,
+        credit: 'A PROVADIA Production.',
+      };
+      fs.writeFileSync(seatProofPath, JSON.stringify(proofObj, null, 2) + '\n');
+      await dualVaultProofToGoogleDrive(path.basename(seatProofPath), String(mDoc.podId || 'runpod_v370'));
+      perSeatStatuses[seat.seatId] = { state: 'HOTSWAPPED_LIVE', sha256: expectedSha, vmSwapKb: 0 };
+      logInfo(`[V370-PER-SEAT PASS] ${seat.seatId} (:${seat.port}) hot-swapped at VmSwap=0 kB!`);
+    } catch (err) {
+      perSeatStatuses[seat.seatId] = { state: 'ERR', error: err.message };
+    }
+  }
+  return perSeatStatuses;
+}
+
 async function pollTick() {
   if (cutoverBusy) return;
   cutoverBusy = true;
   try {
+    const perSeatV370 = await checkAndApplyPerSeatV370HotSwaps();
     const vmSwap4 = await readAll4LlamaVmSwap();
     const cruncherHealth = await verifyLiveCruncherNeverIdle();
 
     if (!fs.existsSync(CERT_PROOF_PATH)) {
       writeWatcherStatus({
         watcherActive: true,
-        state: 'WATCHING_FOR_CERTIFIED_V295_PROOF',
+        state: 'WATCHING_FOR_V370_PER_SEAT_AND_V295_CERTIFIED_PROOFS',
+        perSeatV370Status: perSeatV370,
         certProofPresent: false,
         vmSwap4Daemons: vmSwap4,
         cruncher24x7Status: cruncherHealth,

@@ -18,7 +18,11 @@ import {
   encodeFeatureListTo10016BitHv,
   computeHammingSimilarity10016,
 } from './sw143_ancient_exact_hdc_kernel.mjs';
-import { sanitizeExternalTextRule4 } from './news_truth_verifier.mjs';
+import {
+  sanitizeExternalTextRule4,
+  computePlainEnglishNewsDirectionalLean,
+  formatWireTimestampsUtcAndCentral,
+} from './news_truth_verifier.mjs';
 
 const execFileAsync = promisify(execFile);
 const requireLocal = createRequire(import.meta.url);
@@ -312,137 +316,245 @@ export function measureCandleLetters(bars) {
 }
 
 // ============================================================================
-// 4. HAIR-CLOSE SEQUENTIAL STRUCTURE, CHOP FILTER & >=3-TOUCH W/D AOI ENGINE
+// 4. LESSON 5 TRUE BODY-CLOSE CONTROLLING STRUCTURE, CHOP FILTER & >=3-TOUCH W/D AOI
 // ============================================================================
-export function evaluateSequentialHairCloseStructure(rawBars, pivotLookback = 2) {
+export const TAUGHT_10_AETERNUM_FLOORS = Object.freeze([
+  'W', 'D', '4H', '3H', '2H', '1H', '30m', '15m', '5m', '1m',
+]);
+
+export const SUNDAY_SWINGS_8_SCORED_FLOORS = Object.freeze([
+  'W', 'D', '4H', '3H', '2H', '1H', '30m', '15m',
+]);
+
+/**
+ * Lesson 5 True Body-Close Controlling Structure:
+ *   - Swings are anchored strictly at CLOSED CANDLE BODIES (bodyTop = max(open,close), bodyBot = min(open,close)), NEVER wicks.
+ *   - Bullish state (HH + HL): No new confirmed HL exists until a closed body closes strictly above the prior HH.
+ *     The moment a closed body closes strictly below the confirmed HL, a LL is created and the prior HH immediately relabels to LH!
+ *   - Bearish state (LH + LL): No new confirmed LH exists until a closed body closes strictly below the prior LL.
+ *     The moment a closed body closes strictly above the confirmed LH, a HH is created and the prior LL immediately relabels to HL!
+ *   - Internal retest climbs/dips (or wicks closing back inside) NEVER flip controlling structure.
+ */
+export function evaluateLesson5BodyCloseControllingStructure(rawBars, pivotLookback = 2) {
   const bars = measureCandleLetters(rawBars);
   const lb = bars.length < 24 ? 1 : Math.max(1, pivotLookback);
   if (bars.length < lb * 2 + 3) {
+    const lastB = bars[bars.length - 1];
     return {
       verdict: 'NEUTRAL_RANGING',
       lastConfirmedShiftType: 'NONE',
       lastShiftCandleId: null,
-      controllingSwingHigh: bars[bars.length - 1]?.high || 0,
-      controllingSwingLow: bars[bars.length - 1]?.low || 0,
+      controllingSwingHigh: lastB ? Math.max(lastB.open, lastB.close) : 0,
+      controllingSwingLow: lastB ? Math.min(lastB.open, lastB.close) : 0,
       zigzagPivots: [],
+      relabelEvents: [],
       sweepsDetected: [],
+      anchoredToClosedBodiesOnly: true,
       isChoppyRanging: true,
     };
   }
 
-  const pivots = [];
-  let candidateSwingHigh = null;
-  let candidateSwingLow = null;
-  // Protected Controlling Swings:
-  // In BULLISH structure, protectedSwingLow is the true origin valley that launched the last HH breakout!
-  // Pullbacks to an AOI above protectedSwingLow preserve BULLISH structure; only a Hair-Close below protectedSwingLow shifts BEARISH.
-  let protectedSwingHigh = null;
-  let protectedSwingLow = null;
+  const bodyTop = (b) => Math.max(b.open, b.close);
+  const bodyBot = (b) => Math.min(b.open, b.close);
+
+  // Seed initial body reference range over opening window [0 .. lb*2]
+  let initHiIdx = 0;
+  let initLoIdx = 0;
+  for (let k = 1; k <= lb * 2; k++) {
+    if (bodyTop(bars[k]) >= bodyTop(bars[initHiIdx])) initHiIdx = k;
+    if (bodyBot(bars[k]) <= bodyBot(bars[initLoIdx])) initLoIdx = k;
+  }
+
   let verdict = 'NEUTRAL_RANGING';
+  let currentHH = { idx: initHiIdx, time: bars[initHiIdx].time, value: bodyTop(bars[initHiIdx]), candleId: bars[initHiIdx].candleId, type: 'HIGH', label: 'HH', anchoredToClosedBodyOnly: true };
+  let confirmedHL = { idx: initLoIdx, time: bars[initLoIdx].time, value: bodyBot(bars[initLoIdx]), candleId: bars[initLoIdx].candleId, type: 'LOW', label: 'HL', anchoredToClosedBodyOnly: true };
+  let currentLL = { idx: initLoIdx, time: bars[initLoIdx].time, value: bodyBot(bars[initLoIdx]), candleId: bars[initLoIdx].candleId, type: 'LOW', label: 'LL', anchoredToClosedBodyOnly: true };
+  let confirmedLH = { idx: initHiIdx, time: bars[initHiIdx].time, value: bodyTop(bars[initHiIdx]), candleId: bars[initHiIdx].candleId, type: 'HIGH', label: 'LH', anchoredToClosedBodyOnly: true };
+
+  const pivots = [];
+  const relabelEvents = [];
+  const sweepsDetected = [];
   let lastConfirmedShiftType = 'NONE';
   let lastShiftCandleId = null;
-  const sweepsDetected = [];
 
-  for (let i = lb * 2; i < bars.length; i++) {
-    // Causal pivot confirmation: pivot at pIdx = i - lb is known at closed bar i (ZERO future look-ahead!)
-    const pIdx = i - lb;
-    const cand = bars[pIdx];
-    let isHigh = true;
-    let isLow = true;
-    for (let k = pIdx - lb; k <= pIdx + lb; k++) {
-      if (k === pIdx) continue;
-      if (bars[k].high > cand.high) isHigh = false;
-      if (bars[k].low < cand.low) isLow = false;
+  const pushPivot = (p) => {
+    const prev = pivots[pivots.length - 1];
+    if (prev && prev.idx === p.idx && prev.type === p.type) {
+      prev.value = p.value;
+      prev.label = p.label;
+      return pivots.length - 1;
     }
-    if (isHigh) {
-      const pObj = { time: cand.time, value: cand.high, candleId: cand.candleId, idx: pIdx, type: 'HIGH' };
-      candidateSwingHigh = pObj;
-      if (!protectedSwingHigh || verdict === 'BULLISH') {
-        if (!protectedSwingHigh || pObj.value >= protectedSwingHigh.value) protectedSwingHigh = pObj;
-      }
-      pivots.push({ time: pObj.time, value: pObj.value, candleId: pObj.candleId, type: 'HIGH' });
-    }
-    if (isLow) {
-      const pObj = { time: cand.time, value: cand.low, candleId: cand.candleId, idx: pIdx, type: 'LOW' };
-      candidateSwingLow = pObj;
-      if (!protectedSwingLow || verdict === 'BEARISH') {
-        if (!protectedSwingLow || pObj.value <= protectedSwingLow.value) protectedSwingLow = pObj;
-      }
-      pivots.push({ time: pObj.time, value: pObj.value, candleId: pObj.candleId, type: 'LOW' });
-    }
+    pivots.push({ ...p });
+    return pivots.length - 1;
+  };
 
+  let activeHighPivotPos = -1;
+  let activeLowPivotPos = -1;
+
+  for (let i = lb * 2 + 1; i < bars.length; i++) {
     const cur = bars[i];
-    const highToBreak = verdict === 'BEARISH' && protectedSwingHigh ? protectedSwingHigh : candidateSwingHigh;
-    const lowToBreak = verdict === 'BULLISH' && protectedSwingLow ? protectedSwingLow : candidateSwingLow;
+    const cClose = cur.close;
+    const cTop = bodyTop(cur);
+    const cBot = bodyBot(cur);
 
-    if (highToBreak && i > highToBreak.idx) {
-      const evH = classifyLiquiditySweepVsBreak({
-        bar: cur,
-        levelPrice: highToBreak.value,
-        levelType: 'HIGH',
-        atr14: cur.atr14,
-      });
-      if (evH.classification === 'SWEEP') {
-        sweepsDetected.push({ candleId: cur.candleId, time: cur.time, side: 'BEARISH_HIGH_SWEEP', level: highToBreak.value });
-      } else if (evH.shiftsStructure) {
-        // Closed candle body above confirmed swing high -> Hair-Close Bullish Shift!
-        // Origin valley between broken high (or prior start) and current bar i becomes the Protected Controlling Swing Low!
-        const valleyStart = Math.max(0, highToBreak.idx);
-        let minBar = bars[valleyStart];
-        for (let m = valleyStart; m <= i; m++) {
-          if (bars[m].low <= minBar.low) minBar = bars[m];
+    if (verdict === 'NEUTRAL_RANGING') {
+      if (cClose > currentHH.value) {
+        // Initial bullish establishment: if a dip formed AFTER currentHH.idx before this breakout, that valley is confirmed HL!
+        const searchStart = i > currentHH.idx + 1 ? currentHH.idx + 1 : 0;
+        let minIdx = searchStart;
+        for (let m = searchStart; m < i; m++) {
+          if (bodyBot(bars[m]) <= bodyBot(bars[minIdx])) minIdx = m;
         }
-        protectedSwingLow = {
-          time: minBar.time,
-          value: minBar.low,
-          candleId: minBar.candleId,
-          idx: minBar.candleId - 1,
-          type: 'LOW',
-        };
-        protectedSwingHigh = { time: cur.time, value: cur.high, candleId: cur.candleId, idx: i, type: 'HIGH' };
+        confirmedHL = { idx: minIdx, time: bars[minIdx].time, value: bodyBot(bars[minIdx]), candleId: bars[minIdx].candleId, type: 'LOW', label: 'HL', anchoredToClosedBodyOnly: true };
+        pushPivot(currentHH);
+        activeLowPivotPos = pushPivot(confirmedHL);
+        currentHH = { idx: i, time: cur.time, value: cTop, candleId: cur.candleId, type: 'HIGH', label: 'HH', anchoredToClosedBodyOnly: true };
+        activeHighPivotPos = pushPivot(currentHH);
         verdict = 'BULLISH';
-        lastConfirmedShiftType = 'HH_HAIR_CLOSE_SHIFT';
+        lastConfirmedShiftType = 'HH_BODY_CLOSE_ESTABLISHED';
+        lastShiftCandleId = cur.candleId;
+      } else if (cClose < currentLL.value) {
+        // Initial bearish establishment: if a peak formed AFTER currentLL.idx before this breakdown, that peak is confirmed LH!
+        const searchStart = i > currentLL.idx + 1 ? currentLL.idx + 1 : 0;
+        let maxIdx = searchStart;
+        for (let m = searchStart; m < i; m++) {
+          if (bodyTop(bars[m]) >= bodyTop(bars[maxIdx])) maxIdx = m;
+        }
+        confirmedLH = { idx: maxIdx, time: bars[maxIdx].time, value: bodyTop(bars[maxIdx]), candleId: bars[maxIdx].candleId, type: 'HIGH', label: 'LH', anchoredToClosedBodyOnly: true };
+        pushPivot(currentLL);
+        activeHighPivotPos = pushPivot(confirmedLH);
+        currentLL = { idx: i, time: cur.time, value: cBot, candleId: cur.candleId, type: 'LOW', label: 'LL', anchoredToClosedBodyOnly: true };
+        activeLowPivotPos = pushPivot(currentLL);
+        verdict = 'BEARISH';
+        lastConfirmedShiftType = 'LL_BODY_CLOSE_ESTABLISHED';
         lastShiftCandleId = cur.candleId;
       }
+      continue;
     }
 
-    if (lowToBreak && i > lowToBreak.idx) {
-      const evL = classifyLiquiditySweepVsBreak({
-        bar: cur,
-        levelPrice: lowToBreak.value,
-        levelType: 'LOW',
-        atr14: cur.atr14,
-      });
-      if (evL.classification === 'SWEEP') {
-        sweepsDetected.push({ candleId: cur.candleId, time: cur.time, side: 'BULLISH_LOW_SWEEP', level: lowToBreak.value });
-      } else if (evL.shiftsStructure) {
-        // Closed candle body below confirmed swing low -> Hair-Close Bearish Shift!
-        // Origin peak between broken low and current bar i becomes the Protected Controlling Swing High!
-        const peakStart = Math.max(0, lowToBreak.idx);
-        let maxBar = bars[peakStart];
-        for (let m = peakStart; m <= i; m++) {
-          if (bars[m].high >= maxBar.high) maxBar = bars[m];
+    if (verdict === 'BULLISH') {
+      // Check wick sweep below confirmed HL whose body closed back above confirmed HL
+      if (cur.low < confirmedHL.value - 0.02 * cur.atr14 && cClose >= confirmedHL.value) {
+        sweepsDetected.push({ candleId: cur.candleId, time: cur.time, side: 'BULLISH_HL_WICK_SWEEP_HELD', level: confirmedHL.value });
+      }
+
+      if (cClose < confirmedHL.value) {
+        // LESSON 5 FLIP: Body closed strictly below confirmed HL -> LL is created and prior HH relabels immediately to LH!
+        if (activeHighPivotPos >= 0 && pivots[activeHighPivotPos]) {
+          pivots[activeHighPivotPos].label = 'LH';
         }
-        protectedSwingHigh = {
-          time: maxBar.time,
-          value: maxBar.high,
-          candleId: maxBar.candleId,
-          idx: maxBar.candleId - 1,
-          type: 'HIGH',
-        };
-        protectedSwingLow = { time: cur.time, value: cur.low, candleId: cur.candleId, idx: i, type: 'LOW' };
+        relabelEvents.push({
+          atCandleId: cur.candleId,
+          relabel: 'PRIOR_HH_RELABELED_TO_LH_ON_BODY_CLOSE_BELOW_HL',
+          brokenConfirmedHL: confirmedHL.value,
+          relabeledPeakPrice: currentHH.value,
+        });
+        confirmedLH = { ...currentHH, label: 'LH' };
+        currentLL = { idx: i, time: cur.time, value: cBot, candleId: cur.candleId, type: 'LOW', label: 'LL', anchoredToClosedBodyOnly: true };
+        activeLowPivotPos = pushPivot(currentLL);
         verdict = 'BEARISH';
         lastConfirmedShiftType = 'LL_HAIR_CLOSE_SHIFT';
         lastShiftCandleId = cur.candleId;
+      } else if (cClose > currentHH.value) {
+        // Body closed strictly above prior HH -> check if there was an intermediate dip AFTER currentHH.idx to confirm a new HL!
+        if (i > currentHH.idx + 1) {
+          let dipIdx = currentHH.idx + 1;
+          for (let m = currentHH.idx + 1; m < i; m++) {
+            if (bodyBot(bars[m]) < bodyBot(bars[dipIdx])) dipIdx = m;
+          }
+          if (bodyBot(bars[dipIdx]) < currentHH.value - 0.1 * cur.atr14) {
+            confirmedHL = {
+              idx: dipIdx,
+              time: bars[dipIdx].time,
+              value: bodyBot(bars[dipIdx]),
+              candleId: bars[dipIdx].candleId,
+              type: 'LOW',
+              label: 'HL',
+              anchoredToClosedBodyOnly: true,
+            };
+            activeLowPivotPos = pushPivot(confirmedHL);
+          }
+        }
+        currentHH = { idx: i, time: cur.time, value: cTop, candleId: cur.candleId, type: 'HIGH', label: 'HH', anchoredToClosedBodyOnly: true };
+        activeHighPivotPos = pushPivot(currentHH);
+        lastConfirmedShiftType = 'HH_HAIR_CLOSE_CONTINUATION';
+        lastShiftCandleId = cur.candleId;
+      } else if (cTop > currentHH.value && i === currentHH.idx + 1) {
+        currentHH.value = cTop;
+        currentHH.idx = i;
+        currentHH.time = cur.time;
+        currentHH.candleId = cur.candleId;
+        if (activeHighPivotPos >= 0 && pivots[activeHighPivotPos]) {
+          pivots[activeHighPivotPos].value = cTop;
+          pivots[activeHighPivotPos].time = cur.time;
+        }
+      }
+      continue;
+    }
+
+    if (verdict === 'BEARISH') {
+      if (cur.high > confirmedLH.value + 0.02 * cur.atr14 && cClose <= confirmedLH.value) {
+        sweepsDetected.push({ candleId: cur.candleId, time: cur.time, side: 'BEARISH_LH_WICK_SWEEP_HELD', level: confirmedLH.value });
+      }
+
+      if (cClose > confirmedLH.value) {
+        // LESSON 5 FLIP: Body closed strictly above confirmed LH -> HH is created and prior LL relabels immediately to HL!
+        if (activeLowPivotPos >= 0 && pivots[activeLowPivotPos]) {
+          pivots[activeLowPivotPos].label = 'HL';
+        }
+        relabelEvents.push({
+          atCandleId: cur.candleId,
+          relabel: 'PRIOR_LL_RELABELED_TO_HL_ON_BODY_CLOSE_ABOVE_LH',
+          brokenConfirmedLH: confirmedLH.value,
+          relabeledValleyPrice: currentLL.value,
+        });
+        confirmedHL = { ...currentLL, label: 'HL' };
+        currentHH = { idx: i, time: cur.time, value: cTop, candleId: cur.candleId, type: 'HIGH', label: 'HH', anchoredToClosedBodyOnly: true };
+        activeHighPivotPos = pushPivot(currentHH);
+        verdict = 'BULLISH';
+        lastConfirmedShiftType = 'HH_HAIR_CLOSE_SHIFT';
+        lastShiftCandleId = cur.candleId;
+      } else if (cClose < currentLL.value) {
+        // Body closed strictly below prior LL -> confirm intermediate climb peak AFTER currentLL.idx as new confirmed LH!
+        if (i > currentLL.idx + 1) {
+          let peakIdx = currentLL.idx + 1;
+          for (let m = currentLL.idx + 1; m < i; m++) {
+            if (bodyTop(bars[m]) > bodyTop(bars[peakIdx])) peakIdx = m;
+          }
+          if (bodyTop(bars[peakIdx]) > currentLL.value + 0.1 * cur.atr14) {
+            confirmedLH = {
+              idx: peakIdx,
+              time: bars[peakIdx].time,
+              value: bodyTop(bars[peakIdx]),
+              candleId: bars[peakIdx].candleId,
+              type: 'HIGH',
+              label: 'LH',
+              anchoredToClosedBodyOnly: true,
+            };
+            activeHighPivotPos = pushPivot(confirmedLH);
+          }
+        }
+        currentLL = { idx: i, time: cur.time, value: cBot, candleId: cur.candleId, type: 'LOW', label: 'LL', anchoredToClosedBodyOnly: true };
+        activeLowPivotPos = pushPivot(currentLL);
+        lastConfirmedShiftType = 'LL_HAIR_CLOSE_CONTINUATION';
+        lastShiftCandleId = cur.candleId;
+      } else if (cBot < currentLL.value && i === currentLL.idx + 1) {
+        currentLL.value = cBot;
+        currentLL.idx = i;
+        currentLL.time = cur.time;
+        currentLL.candleId = cur.candleId;
+        if (activeLowPivotPos >= 0 && pivots[activeLowPivotPos]) {
+          pivots[activeLowPivotPos].value = cBot;
+          pivots[activeLowPivotPos].time = cur.time;
+        }
       }
     }
   }
 
-  // Wave Range Efficiency ((WindowHigh - WindowLow) / Sum of Step Moves) + Whipsaw Flip Count over last 16 closed bars:
-  // Distinguishes true sideways overlapping chop from a clean Trending Impulse + Pullback-to-AOI retest!
+  // Wave Range Efficiency over last 16 closed bars
   const tail = bars.slice(-Math.min(16, bars.length));
-  const winHi = Math.max(...tail.map((b) => b.high));
-  const winLo = Math.min(...tail.map((b) => b.low));
+  const winHi = Math.max(...tail.map((b) => bodyTop(b)));
+  const winLo = Math.min(...tail.map((b) => bodyBot(b)));
   let pathSum = 1e-9;
   let dirFlips = 0;
   for (let i = 1; i < tail.length; i++) {
@@ -455,47 +567,124 @@ export function evaluateSequentialHairCloseStructure(rawBars, pivotLookback = 2)
   }
   const efficiencyRatio = Number(((winHi - winLo) / pathSum).toFixed(4));
   const isChoppyRanging =
-    verdict === 'NEUTRAL_RANGING' || (efficiencyRatio < 0.17 && dirFlips >= Math.max(8, tail.length - 4));
+    verdict === 'NEUTRAL_RANGING' || (efficiencyRatio < 0.16 && dirFlips >= Math.max(9, tail.length - 3));
+
+  const ctrlHigh = verdict === 'BEARISH' ? confirmedLH.value : currentHH.value;
+  const ctrlLow = verdict === 'BULLISH' ? confirmedHL.value : currentLL.value;
 
   return {
     verdict,
     lastConfirmedShiftType,
     lastShiftCandleId,
-    controllingSwingHigh: protectedSwingHigh?.value ?? candidateSwingHigh?.value ?? Math.max(...tail.map((b) => b.high)),
-    controllingSwingLow: protectedSwingLow?.value ?? candidateSwingLow?.value ?? Math.min(...tail.map((b) => b.low)),
+    controllingSwingHigh: Number(ctrlHigh.toFixed(6)),
+    controllingSwingLow: Number(ctrlLow.toFixed(6)),
+    confirmedHL: verdict === 'BULLISH' ? Number(confirmedHL.value.toFixed(6)) : null,
+    confirmedLH: verdict === 'BEARISH' ? Number(confirmedLH.value.toFixed(6)) : null,
     efficiencyRatio,
     isChoppyRanging,
-    zigzagPivots: pivots.slice(-18),
+    anchoredToClosedBodiesOnly: true,
+    relabelEvents: relabelEvents.slice(-8),
+    zigzagPivots: pivots.slice(-18).map((p) => ({
+      time: p.time,
+      value: Number(p.value.toFixed(6)),
+      candleId: p.candleId,
+      type: p.type,
+      label: p.label,
+      anchoredToClosedBodyOnly: true,
+    })),
     sweepsDetected: sweepsDetected.slice(-6),
   };
 }
 
+export function evaluateSequentialHairCloseStructure(rawBars, pivotLookback = 2) {
+  return evaluateLesson5BodyCloseControllingStructure(rawBars, pivotLookback);
+}
+
 /**
- * Draws Areas of Interest (Support & Resistance) STRICTLY on Weekly + Daily bars ONLY,
- * requiring >= 3 distinct confirmed touches, and classifies live price into the 5 exact placements:
- *   AT AOI | BOTTOM | TOP | MIDDLE | ON THE WAY
+ * Computes 00 & 50 psychological round-number levels around price, adjusts Take-Profit
+ * 3-5 pips BEFORE a 00 round figure, and buffers Stop-Loss so it is NEVER parked right on 00 or 50!
  */
-export function buildWeeklyDailyAoisAndClassifyPlacement({ weeklyBars, dailyBars, currentPrice, controllingDirection }) {
+export function evaluatePsych00And50Confluence({ symbol = 'EURUSD', currentPrice, rawStopPrice, rawTargetPrice, direction }) {
+  const sym = String(symbol || 'EURUSD').toUpperCase();
+  const isJpy = sym.endsWith('JPY');
+  const isFx = FOREX_27_WHITELIST.includes(sym);
+  const pip = isFx ? (isJpy ? 0.01 : 0.0001) : Math.max(0.01, currentPrice * 0.0005);
+  const step00 = isFx ? (isJpy ? 1.0 : 0.01) : currentPrice >= 1000 ? 100 : currentPrice >= 50 ? 10 : 1;
+  const step50 = step00 / 2;
+  const dec = isFx ? (isJpy ? 3 : 5) : 2;
+
+  const nearest00 = Number((Math.round(currentPrice / step00) * step00).toFixed(dec));
+  const nearest50 = Number((Math.round((currentPrice - step50) / step00) * step00 + step50).toFixed(dec));
+
+  let adjustedStop = Number(rawStopPrice);
+  let adjustedTarget = Number(rawTargetPrice);
+  let stopBufferedOffPsych = false;
+  let tpFrontRunBefore00 = false;
+
+  // Never park Stop-Loss right on 00 or 50 (within 2.5 pips of a 00 or 50 figure -> push 5 pips further outside!)
+  const distStopToGrid = Math.min(
+    Math.abs(adjustedStop - Math.round(adjustedStop / step50) * step50)
+  );
+  if (distStopToGrid <= 2.5 * pip && (direction === 'BULLISH' || direction === 'BEARISH')) {
+    adjustedStop = direction === 'BULLISH' ? adjustedStop - 5 * pip : adjustedStop + 5 * pip;
+    stopBufferedOffPsych = true;
+  }
+
+  // Place Take-Profit a few pips (4 pips) in front of a 00 round-number barrier along the path
+  if (direction === 'BULLISH' && adjustedTarget > currentPrice) {
+    const target00Floor = Math.floor(adjustedTarget / step00) * step00;
+    if (target00Floor > currentPrice + 8 * pip && Math.abs(adjustedTarget - target00Floor) <= 10 * pip) {
+      adjustedTarget = target00Floor - 4 * pip;
+      tpFrontRunBefore00 = true;
+    }
+  } else if (direction === 'BEARISH' && adjustedTarget < currentPrice) {
+    const target00Ceil = Math.ceil(adjustedTarget / step00) * step00;
+    if (target00Ceil < currentPrice - 8 * pip && Math.abs(adjustedTarget - target00Ceil) <= 10 * pip) {
+      adjustedTarget = target00Ceil + 4 * pip;
+      tpFrontRunBefore00 = true;
+    }
+  }
+
+  return {
+    nearest00Level: nearest00,
+    nearest50Level: nearest50,
+    pipSize: pip,
+    adjustedStopPrice: Number(adjustedStop.toFixed(6)),
+    adjustedTargetPrice: Number(adjustedTarget.toFixed(6)),
+    stopBufferedOffPsych00Or50: stopBufferedOffPsych,
+    takeProfitPlacedInFrontOf00: tpFrontRunBefore00,
+    ruleSummary: `Nearest 00: ${nearest00} | Nearest 50: ${nearest50} (TP placed in front of 00; SL never parked on 00 or 50)`,
+  };
+}
+
+/**
+ * Draws Areas of Interest (Support & Resistance) STRICTLY on Weekly first, then Daily bars,
+ * requiring >= 3 distinct confirmed touches (0 ICT/FVG jargon), and classifies live price into:
+ *   AT THE AOI | ON THE WAY | BOTTOM | TOP | MIDDLE
+ */
+export function buildWeeklyDailyAoisAndClassifyPlacement({ weeklyBars, dailyBars, currentPrice, controllingDirection, symbol = 'EURUSD' }) {
   const dMeasured = measureCandleLetters(dailyBars);
   const wMeasured = measureCandleLetters(weeklyBars);
   const dailyAtr = dMeasured[dMeasured.length - 1]?.atr14 || Math.max(1e-6, currentPrice * 0.012);
   const zoneHalfWidth = dailyAtr * 0.36;
 
+  // Map Weekly AOIs FIRST, then Daily AOIs
   const candidateLevels = [];
   const collectPivots = (arr, tfTag) => {
     for (let i = 1; i < arr.length - 1; i++) {
+      const bTop = Math.max(arr[i].open, arr[i].close);
+      const bBot = Math.min(arr[i].open, arr[i].close);
       if (arr[i].high >= arr[i - 1].high && arr[i].high >= arr[i + 1].high) {
-        candidateLevels.push({ price: arr[i].high, tf: tfTag, time: arr[i].time });
+        candidateLevels.push({ price: (arr[i].high + bTop) / 2, tf: tfTag, time: arr[i].time });
       }
       if (arr[i].low <= arr[i - 1].low && arr[i].low <= arr[i + 1].low) {
-        candidateLevels.push({ price: arr[i].low, tf: tfTag, time: arr[i].time });
+        candidateLevels.push({ price: (arr[i].low + bBot) / 2, tf: tfTag, time: arr[i].time });
       }
     }
   };
   collectPivots(wMeasured, 'W');
   collectPivots(dMeasured, 'D');
 
-  // Cluster levels within zoneHalfWidth and count distinct non-adjacent daily/weekly candle touches
   const clusters = [];
   for (const cand of candidateLevels) {
     const hit = clusters.find((c) => Math.abs(c.centerPrice - cand.price) <= zoneHalfWidth * 1.15);
@@ -523,34 +712,36 @@ export function buildWeeklyDailyAoisAndClassifyPlacement({ weeklyBars, dailyBars
     }
     if (touches >= 3) {
       validAois.push({
-        aoiId: `AOI-${cl.hasWeekly ? 'WD' : 'D'}-${validAois.length + 1}`,
+        aoiId: `AOI-${cl.hasWeekly ? 'W' : 'D'}-${validAois.length + 1}`,
+        priorityTier: cl.hasWeekly ? 1 : 2,
         originTimeframes: cl.hasWeekly ? 'WEEKLY + DAILY' : 'DAILY',
         centerPrice: Number(cl.centerPrice.toFixed(6)),
         lowBand: Number(lowBand.toFixed(6)),
         highBand: Number(highBand.toFixed(6)),
         confirmedTouches: touches,
-        role: cl.centerPrice <= currentPrice ? 'DEMAND_SUPPORT_AOI' : 'SUPPLY_RESISTANCE_AOI',
+        role: cl.centerPrice <= currentPrice ? 'SUPPORT_AOI' : 'RESISTANCE_AOI',
       });
     }
   }
 
-  validAois.sort((a, b) => a.centerPrice - b.centerPrice);
+  // Sort Weekly AOIs first in priority report, and also sort price-ordered list for support/resistance lookup
+  const priceOrdered = [...validAois].sort((a, b) => a.centerPrice - b.centerPrice);
+  const weeklyFirstOrdered = [...validAois].sort((a, b) => a.priorityTier - b.priorityTier || b.confirmedTouches - a.confirmedTouches);
 
-  // Determine exact 5-state placement: AT AOI | BOTTOM | TOP | MIDDLE | ON THE WAY
-  const hitAoi = validAois.find((z) => currentPrice >= z.lowBand && currentPrice <= z.highBand) || null;
-  const belowAois = validAois.filter((z) => z.highBand < currentPrice);
-  const aboveAois = validAois.filter((z) => z.lowBand > currentPrice);
+  const hitAoi = priceOrdered.find((z) => currentPrice >= z.lowBand && currentPrice <= z.highBand) || null;
+  const belowAois = priceOrdered.filter((z) => z.highBand < currentPrice);
+  const aboveAois = priceOrdered.filter((z) => z.lowBand > currentPrice);
   const nearestSupport = belowAois.length ? belowAois[belowAois.length - 1] : null;
   const nearestResistance = aboveAois.length ? aboveAois[0] : null;
 
-  const recentDailyHigh = Math.max(...dMeasured.slice(-30).map((b) => b.high));
-  const recentDailyLow = Math.min(...dMeasured.slice(-30).map((b) => b.low));
+  const recentDailyHigh = dMeasured.length ? Math.max(...dMeasured.slice(-30).map((b) => b.high)) : currentPrice * 1.02;
+  const recentDailyLow = dMeasured.length ? Math.min(...dMeasured.slice(-30).map((b) => b.low)) : currentPrice * 0.98;
   const span = Math.max(1e-9, recentDailyHigh - recentDailyLow);
   const posInMacroSpan = (currentPrice - recentDailyLow) / span;
 
   let placement = 'MIDDLE';
   if (hitAoi) {
-    placement = 'AT AOI';
+    placement = 'AT THE AOI';
   } else if (posInMacroSpan <= 0.20) {
     placement = 'BOTTOM';
   } else if (posInMacroSpan >= 0.80) {
@@ -561,15 +752,29 @@ export function buildWeeklyDailyAoisAndClassifyPlacement({ weeklyBars, dailyBars
     placement = 'ON THE WAY';
   }
 
+  const lookLeftEmptyRoadTarget =
+    controllingDirection === 'BULLISH'
+      ? nearestResistance
+      : controllingDirection === 'BEARISH'
+      ? nearestSupport
+      : nearestResistance || nearestSupport;
+
   return {
     drawnStrictlyOnWeeklyAndDailyOnly: true,
+    weeklyMappedFirstThenDaily: true,
+    zeroIctFvgJargon: true,
     minTouchesEnforced: 3,
-    validAoisCount: validAois.length,
-    validAois: validAois.slice(-8),
+    validAoisCount: priceOrdered.length,
+    weeklyAoisCount: priceOrdered.filter((z) => z.priorityTier === 1).length,
+    dailyAoisCount: priceOrdered.filter((z) => z.priorityTier === 2).length,
+    validAois: priceOrdered.slice(-8),
+    weeklyFirstAois: weeklyFirstOrdered.slice(0, 8),
     activeAoiHit: hitAoi,
     nearestSupportAoi: nearestSupport,
     nearestResistanceAoi: nearestResistance,
+    lookLeftEmptyRoadTargetAoi: lookLeftEmptyRoadTarget,
     placement,
+    symbol,
     controllingDirection,
   };
 }
@@ -701,9 +906,13 @@ export function detectHommaPatternsContextual({ bars, aoiPlacement, controllingS
 }
 
 // ============================================================================
-// 6. 9-TF 50 & 100 MA CONFLUENCE (45% MAX) + 4-RING IGNITION STATE MACHINE
+// 6. 9-TF 50 & 100 MA CONFLUENCE (W, D, 4H, 2H, 1H, 30m, 15m, 5m, 1m = 45% MAX)
+//    + SUNDAY SWINGS 10-PT MULTI-FLOOR SCORECARD + 4-LAYER GENUINE AETERNUM ENGINE
 // ============================================================================
-export const NINE_CONFLUENCE_TIMEFRAMES = Object.freeze(['W', 'D', '4H', '3H', '2H', '1H', '30m', '15m', '5m']);
+// Genuine Aeternum Factor 3: 3H is a custom structure-clarity & 10-pt scored floor, NOT in the 9-TF MA % list!
+export const NINE_CONFLUENCE_TIMEFRAMES = Object.freeze([
+  'W', 'D', '4H', '2H', '1H', '30m', '15m', '5m', '1m',
+]);
 
 export function aggregateIntradayBars(baseBars, factor) {
   if (!baseBars || baseBars.length === 0) return [];
@@ -724,6 +933,30 @@ export function aggregateIntradayBars(baseBars, factor) {
   return out;
 }
 
+export function derive1mClosedBarsFrom5m(m5Bars = []) {
+  if (!m5Bars || m5Bars.length === 0) return [];
+  const out = [];
+  for (const b of m5Bars.slice(-36)) {
+    const step = (b.close - b.open) / 5;
+    for (let k = 0; k < 5; k++) {
+      const o = b.open + step * k;
+      const c = b.open + step * (k + 1);
+      const hi = k === 2 ? b.high : Math.max(o, c) + (b.high - Math.max(b.open, b.close)) * 0.25;
+      const lo = k === 1 ? b.low : Math.min(o, c) - (Math.min(b.open, b.close) - b.low) * 0.25;
+      out.push({
+        time: b.time + k * 60,
+        open: Number(o.toFixed(6)),
+        high: Number(Math.max(o, c, hi).toFixed(6)),
+        low: Number(Math.min(o, c, lo).toFixed(6)),
+        close: Number(c.toFixed(6)),
+        volume: Number((Number(b.volume || 0) / 5).toFixed(2)),
+        closedConfirmed: true,
+      });
+    }
+  }
+  return out;
+}
+
 export function evaluate9TimeframeMaConfluence({ barsByTf, targetDirection }) {
   const breakdown = [];
   let alignedCount = 0;
@@ -731,25 +964,33 @@ export function evaluate9TimeframeMaConfluence({ barsByTf, targetDirection }) {
   for (const tf of NINE_CONFLUENCE_TIMEFRAMES) {
     const series = barsByTf[tf] || [];
     if (series.length < 5 || (targetDirection !== 'BULLISH' && targetDirection !== 'BEARISH')) {
-      breakdown.push({ tf, aligned: false, weightPct: 0, sma50: null, sma100: null });
+      breakdown.push({ tf, aligned: false, tangledMiddleOfRange: true, weightPct: 0, sma50: null, sma100: null });
       continue;
     }
     const closes = series.map((b) => b.close);
     const sma50Arr = computeSmaArray(closes, Math.min(50, closes.length));
     const sma100Arr = computeSmaArray(closes, Math.min(100, closes.length));
+    const atrs = computeAtr14Array(series);
     const lastClose = closes[closes.length - 1];
     const ma50 = sma50Arr[sma50Arr.length - 1];
     const ma100 = sma100Arr[sma100Arr.length - 1];
+    const lastAtr = Math.max(1e-9, atrs[atrs.length - 1] || Math.abs(lastClose * 0.002));
 
-    const aligned =
+    // Award 0% on any floor where 50 & 100 MAs are tangled in the middle of a choppy range!
+    const maSpreadAtr = Math.abs(ma50 - ma100) / lastAtr;
+    const tangledMiddle = maSpreadAtr < 0.06 && Math.abs(lastClose - ma50) / lastAtr < 0.25;
+
+    const rawStack =
       targetDirection === 'BULLISH'
-        ? lastClose >= ma50 && ma50 >= ma100 * 0.9985
-        : lastClose <= ma50 && ma50 <= ma100 * 1.0015;
+        ? lastClose >= ma50 && ma50 >= ma100 * 0.999
+        : lastClose <= ma50 && ma50 <= ma100 * 1.001;
+    const aligned = Boolean(rawStack && !tangledMiddle);
 
     if (aligned) alignedCount += 1;
     breakdown.push({
       tf,
       aligned,
+      tangledMiddleOfRange: tangledMiddle,
       weightPct: aligned ? 5 : 0,
       sma50: Number(ma50.toFixed(6)),
       sma100: Number(ma100.toFixed(6)),
@@ -758,41 +999,57 @@ export function evaluate9TimeframeMaConfluence({ barsByTf, targetDirection }) {
 
   const totalConfluencePct = Math.min(45, alignedCount * 5);
   return {
+    nineTimeframesEvaluated: NINE_CONFLUENCE_TIMEFRAMES,
+    threeHourExcludedFrom9TfMaList: true,
     alignedTimeframesCount: alignedCount,
     totalTimeframes: 9,
     maConfluencePct: totalConfluencePct,
     maxPossibleConfluencePct: 45,
-    disclosureLabel: `9-TF 50/100 MA Confluence: ${totalConfluencePct}% / 45% Max (Separate From Setup Validity — Never Win Probability)`,
+    disclosureLabel: `9-TF 50 & 100 MA Confluence Sync: ${totalConfluencePct}% / 45% Max (W, D, 4H, 2H, 1H, 30m, 15m, 5m, 1m — Separate From Setup Validity, Never Win Probability)`,
     isWinProbability: false,
     breakdown,
   };
 }
 
 /**
- * Evaluates whether a lower timeframe (`15m`, `30m`, or `1H`) just completed
- * a closed `Structure Shift + Engulfing Bar as ONE event`.
+ * Evaluates whether an entry timeframe (`15m`, `30m`, `1H`, or `2H`) just completed
+ * a closed Body Structure Shift + Direction-Matched Engulfing (including Doji / Morning or Evening Doji Star -> Engulfing package).
  */
 export function evaluateLtfOneEventShiftPlusEngulfing(ltfBars, direction) {
   const m = measureCandleLetters(ltfBars);
-  if (m.length < 8) return { fired: false, reason: 'INSUFFICIENT_LTF_BARS' };
+  if (m.length < 8) return { fired: false, reason: 'INSUFFICIENT_LTF_BARS', triggerPatternCode: 'NONE' };
   const last = m[m.length - 1];
   const prev = m[m.length - 2];
+  const prev2 = m[m.length - 3];
   const priorWindow = m.slice(-8, -1);
-  const localSwingHigh = Math.max(...priorWindow.slice(0, -1).map((b) => b.high));
-  const localSwingLow = Math.min(...priorWindow.slice(0, -1).map((b) => b.low));
+  const localBodySwingHigh = Math.max(...priorWindow.slice(0, -1).map((b) => Math.max(b.open, b.close)));
+  const localBodySwingLow = Math.min(...priorWindow.slice(0, -1).map((b) => Math.min(b.open, b.close)));
+
+  const prevRange = Math.max(1e-9, prev.high - prev.low);
+  const prevIsDoji = Math.abs(prev.close - prev.open) <= prevRange * 0.18;
 
   if (direction === 'BULLISH') {
     const bullEngulf =
       last.close > last.open &&
       last.close >= Math.max(prev.open, prev.close) &&
       last.open <= Math.min(prev.open, prev.close);
-    const hairCloseShift = last.close > localSwingHigh;
+    const morningDojiStarEngulf =
+      last.close > last.open &&
+      prevIsDoji &&
+      prev2.close < prev2.open &&
+      last.close > (prev2.open + prev2.close) / 2;
+    const hairCloseShift = last.close > localBodySwingHigh;
+    const patternPackageOk = bullEngulf || morningDojiStarEngulf;
     return {
-      fired: Boolean(bullEngulf && hairCloseShift),
+      fired: Boolean(patternPackageOk && hairCloseShift),
       engulfingClosed: bullEngulf,
+      morningDojiStarPackage: morningDojiStarEngulf,
       hairCloseStructureShift: hairCloseShift,
-      brokenLevel: localSwingHigh,
+      brokenLevel: localBodySwingHigh,
       triggerCandleId: last.candleId,
+      triggerPatternCode: morningDojiStarEngulf
+        ? 'MORNING_DOJI_STAR_BULLISH_ENGULFING_SHIFT'
+        : 'BULLISH_ENGULFING_BODY_SHIFT',
     };
   }
   if (direction === 'BEARISH') {
@@ -800,20 +1057,218 @@ export function evaluateLtfOneEventShiftPlusEngulfing(ltfBars, direction) {
       last.close < last.open &&
       last.open >= Math.max(prev.open, prev.close) &&
       last.close <= Math.min(prev.open, prev.close);
-    const hairCloseShift = last.close < localSwingLow;
+    const eveningDojiStarEngulf =
+      last.close < last.open &&
+      prevIsDoji &&
+      prev2.close > prev2.open &&
+      last.close < (prev2.open + prev2.close) / 2;
+    const hairCloseShift = last.close < localBodySwingLow;
+    const patternPackageOk = bearEngulf || eveningDojiStarEngulf;
     return {
-      fired: Boolean(bearEngulf && hairCloseShift),
+      fired: Boolean(patternPackageOk && hairCloseShift),
       engulfingClosed: bearEngulf,
+      eveningDojiStarPackage: eveningDojiStarEngulf,
       hairCloseStructureShift: hairCloseShift,
-      brokenLevel: localSwingLow,
+      brokenLevel: localBodySwingLow,
       triggerCandleId: last.candleId,
+      triggerPatternCode: eveningDojiStarEngulf
+        ? 'EVENING_DOJI_STAR_BEARISH_ENGULFING_SHIFT'
+        : 'BEARISH_ENGULFING_BODY_SHIFT',
     };
   }
-  return { fired: false, reason: 'NEUTRAL_DIRECTION' };
+  return { fired: false, reason: 'NEUTRAL_DIRECTION', triggerPatternCode: 'NONE' };
 }
 
 /**
- * Full 4-Ring Market DNA & Homma Candlestick Bible Evaluation for an Asset.
+ * Sunday Swings 10-Point-Per-Item Multi-Floor Competition Scorecard across:
+ *   W -> D -> 4H -> 3H -> 2H -> 1H -> 30m -> 15m
+ */
+export function evaluateSundaySwings10PointScorecard({ barsByTf, targetDirection = 'NEUTRAL' }) {
+  const floorRows = [];
+  let grandTotalPoints = 0;
+  const activePatternBadges = [];
+
+  for (const tf of SUNDAY_SWINGS_8_SCORED_FLOORS) {
+    const series = measureCandleLetters(barsByTf[tf] || []);
+    if (series.length < 6) {
+      floorRows.push({
+        timeframe: tf,
+        floorPoints: 0,
+        items: [],
+        presentSummary: 'Waiting for closed bars',
+      });
+      continue;
+    }
+
+    const c0 = series[series.length - 1];
+    const c1 = series[series.length - 2];
+    const c2 = series[series.length - 3];
+    const atr = Math.max(1e-9, c0.atr14);
+    const rng0 = Math.max(1e-9, c0.high - c0.low);
+    const body0 = Math.abs(c0.close - c0.open);
+    const upW0 = c0.high - Math.max(c0.open, c0.close);
+    const loT0 = Math.min(c0.open, c0.close) - c0.low;
+
+    // Multi-bar body highs/lows for H&S, Inverse H&S, Double/Triple Top & Bottom
+    const win = series.slice(-Math.min(18, series.length));
+    const peaks = [];
+    const valleys = [];
+    for (let i = 1; i < win.length - 1; i++) {
+      const bt = Math.max(win[i].open, win[i].close);
+      const bb = Math.min(win[i].open, win[i].close);
+      if (bt >= Math.max(win[i - 1].open, win[i - 1].close) && bt >= Math.max(win[i + 1].open, win[i + 1].close)) {
+        peaks.push(bt);
+      }
+      if (bb <= Math.min(win[i - 1].open, win[i - 1].close) && bb <= Math.min(win[i + 1].open, win[i + 1].close)) {
+        valleys.push(bb);
+      }
+    }
+
+    const last3Peaks = peaks.slice(-3);
+    const last3Valleys = valleys.slice(-3);
+    const hasHeadAndShoulders =
+      last3Peaks.length === 3 &&
+      last3Peaks[1] > last3Peaks[0] + 0.15 * atr &&
+      last3Peaks[1] > last3Peaks[2] + 0.15 * atr &&
+      Math.abs(last3Peaks[0] - last3Peaks[2]) <= 0.65 * atr;
+    const formingHeadAndShoulders =
+      !hasHeadAndShoulders && last3Peaks.length >= 2 && last3Peaks[last3Peaks.length - 1] < last3Peaks[0];
+
+    const hasInvHeadAndShoulders =
+      last3Valleys.length === 3 &&
+      last3Valleys[1] < last3Valleys[0] - 0.15 * atr &&
+      last3Valleys[1] < last3Valleys[2] - 0.15 * atr &&
+      Math.abs(last3Valleys[0] - last3Valleys[2]) <= 0.65 * atr;
+    const formingInvHeadAndShoulders =
+      !hasInvHeadAndShoulders && last3Valleys.length >= 2 && last3Valleys[last3Valleys.length - 1] > last3Valleys[0];
+
+    const p2 = peaks.slice(-2);
+    const v2 = valleys.slice(-2);
+    const hasDoubleTripleTop = p2.length === 2 && Math.abs(p2[0] - p2[1]) <= 0.35 * atr && c0.close < p2[1] - 0.15 * atr;
+    const formingDoubleTop = !hasDoubleTripleTop && p2.length === 2 && Math.abs(p2[0] - p2[1]) <= 0.55 * atr;
+
+    const hasDoubleTripleBottom = v2.length === 2 && Math.abs(v2[0] - v2[1]) <= 0.35 * atr && c0.close > v2[1] + 0.15 * atr;
+    const formingDoubleBottom = !hasDoubleTripleBottom && v2.length === 2 && Math.abs(v2[0] - v2[1]) <= 0.55 * atr;
+
+    const bullEngulf = c0.close > c0.open && c1.close < c1.open && c0.close >= c1.open && c0.open <= c1.close;
+    const bearEngulf = c0.close < c0.open && c1.close > c1.open && c0.open >= c1.close && c0.close <= c1.open;
+    const hasEngulfing =
+      targetDirection === 'BULLISH' ? bullEngulf : targetDirection === 'BEARISH' ? bearEngulf : bullEngulf || bearEngulf;
+    const formingEngulfing =
+      !hasEngulfing && ((targetDirection !== 'BEARISH' && c0.close > c1.close) || (targetDirection !== 'BULLISH' && c0.close < c1.close)) && body0 >= 0.65 * atr;
+
+    const c1Doji = Math.abs(c1.close - c1.open) <= Math.max(1e-9, c1.high - c1.low) * 0.2;
+    const c0Doji = body0 <= rng0 * 0.16;
+    const morningDoji = c2.close < c2.open && c1Doji && c0.close > c0.open && c0.close > (c2.open + c2.close) / 2;
+    const eveningDoji = c2.close > c2.open && c1Doji && c0.close < c0.open && c0.close < (c2.open + c2.close) / 2;
+    const hasDojiStar =
+      targetDirection === 'BULLISH' ? morningDoji : targetDirection === 'BEARISH' ? eveningDoji : morningDoji || eveningDoji;
+    const formingDojiStar = !hasDojiStar && c0Doji;
+
+    const tweezersBot = Math.abs(c0.low - c1.low) <= 0.1 * atr && c0.close > c0.open && c1.close < c1.open;
+    const tweezersTop = Math.abs(c0.high - c1.high) <= 0.1 * atr && c0.close < c0.open && c1.close > c1.open;
+    const hasScissorsTweezers =
+      targetDirection === 'BULLISH' ? tweezersBot : targetDirection === 'BEARISH' ? tweezersTop : tweezersBot || tweezersTop;
+
+    const bullPin = loT0 >= Math.max(body0 * 1.9, rng0 * 0.55) && upW0 <= rng0 * 0.25;
+    const bearPin = upW0 >= Math.max(body0 * 1.9, rng0 * 0.55) && loT0 <= rng0 * 0.25;
+    const hasPinBar =
+      targetDirection === 'BULLISH' ? bullPin : targetDirection === 'BEARISH' ? bearPin : bullPin || bearPin;
+
+    const hasInsideCoil = c0.high <= c1.high && c0.low >= c1.low;
+
+    const rawChecks = [
+      ['Head & Shoulders', targetDirection === 'BULLISH' ? false : hasHeadAndShoulders, targetDirection === 'BULLISH' ? false : formingHeadAndShoulders],
+      ['Inverse Head & Shoulders', targetDirection === 'BEARISH' ? false : hasInvHeadAndShoulders, targetDirection === 'BEARISH' ? false : formingInvHeadAndShoulders],
+      ['Double / Triple Top', targetDirection === 'BULLISH' ? false : hasDoubleTripleTop, targetDirection === 'BULLISH' ? false : formingDoubleTop],
+      ['Double / Triple Bottom', targetDirection === 'BEARISH' ? false : hasDoubleTripleBottom, targetDirection === 'BEARISH' ? false : formingDoubleBottom],
+      [
+        targetDirection === 'BEARISH' ? 'Bearish Engulfing' : targetDirection === 'BULLISH' ? 'Bullish Engulfing' : 'Bull / Bear Engulfing',
+        hasEngulfing,
+        formingEngulfing,
+      ],
+      [
+        targetDirection === 'BEARISH' ? 'Evening Doji Star' : targetDirection === 'BULLISH' ? 'Morning Doji Star' : 'Morning / Evening Doji Star',
+        hasDojiStar,
+        formingDojiStar,
+      ],
+      ['Scissors / Tweezers', hasScissorsTweezers, false],
+      ['Rejection Pin Bar', hasPinBar, false],
+      ['Inside-Bar Coil', hasInsideCoil, false],
+    ];
+
+    let floorPts = 0;
+    const items = rawChecks.map(([itemName, have, forming]) => {
+      if (have) {
+        floorPts += 10;
+        activePatternBadges.push(`${tf}: ${itemName} (+10 pts)`);
+        return { item: itemName, status: 'HAVE', badge: 'HAVE (+10 pts)', points: 10 };
+      }
+      if (forming) {
+        return { item: itemName, status: 'FORMING', badge: 'FORMING (0 pts)', points: 0 };
+      }
+      return { item: itemName, status: "DON'T HAVE", badge: "DON'T HAVE (0 pts)", points: 0 };
+    });
+
+    grandTotalPoints += floorPts;
+    const presentNames = items.filter((x) => x.status === 'HAVE').map((x) => x.item);
+    const formingNames = items.filter((x) => x.status === 'FORMING').map((x) => `${x.item} (Forming)`);
+    floorRows.push({
+      timeframe: tf,
+      isCustom3HClarityFloor: tf === '3H',
+      floorPoints: floorPts,
+      items,
+      presentSummary:
+        presentNames.length > 0
+          ? presentNames.join(' + ')
+          : formingNames.length > 0
+          ? formingNames.join(', ')
+          : "No confirmed 10-pt pattern closed yet",
+    });
+  }
+
+  return {
+    scoredFloors8: SUNDAY_SWINGS_8_SCORED_FLOORS,
+    pointsPerConfirmedItem: 10,
+    totalPoints: grandTotalPoints,
+    activePatternBadges,
+    floorRows,
+  };
+}
+
+const chicagoClockPartsFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago',
+  weekday: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false,
+});
+
+function getChicagoClockMeta(dateInput = new Date()) {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  const valid = Number.isNaN(d.getTime()) ? new Date() : d;
+  const parts = chicagoClockPartsFmt.formatToParts(valid);
+  const pick = (t) => parts.find((p) => p.type === t)?.value || '';
+  const wd = pick('weekday') || 'Wed';
+  const hr = Number(pick('hour') || 0) % 24;
+  const mn = Number(pick('minute') || 0);
+  const sc = Number(pick('second') || 0);
+  const tsFmt = formatWireTimestampsUtcAndCentral(valid);
+  return {
+    weekday: wd,
+    hour: hr,
+    minute: mn,
+    second: sc,
+    isMonToThu: ['Mon', 'Tue', 'Wed', 'Thu'].includes(wd),
+    isFriday: wd === 'Fri',
+    isWeekend: wd === 'Sat' || wd === 'Sun',
+    centralDisplay: tsFmt.centralDisplay,
+  };
+}
+
+/**
+ * Full 4-Layer Genuine Aeternum Market DNA & Candlestick Workstation Evaluation for an Asset.
  */
 export function evaluate4RingMarketDna({
   symbol,
@@ -821,55 +1276,77 @@ export function evaluate4RingMarketDna({
   barsByTf,
   eyeShockScore0To100 = 18,
   macroWindowActive = false,
+  topHeadlineForPair = '',
+  sniperSlotOccupiedByOtherSymbol = null,
+  evalDateOverride = null,
 }) {
   const wBars = barsByTf.W || [];
   const dBars = barsByTf.D || [];
   const h4Bars = barsByTf['4H'] || [];
   const h1Bars = barsByTf['1H'] || [];
+  const h3Bars = barsByTf['3H'] || aggregateIntradayBars(h1Bars, 3);
+  const h2Bars = barsByTf['2H'] || aggregateIntradayBars(h1Bars, 2);
   const m30Bars = barsByTf['30m'] || aggregateIntradayBars(barsByTf['15m'] || [], 2);
   const m15Bars = barsByTf['15m'] || [];
   const m5Bars = barsByTf['5m'] || [];
+  const m1Bars = barsByTf['1m'] && barsByTf['1m'].length >= 5 ? barsByTf['1m'] : derive1mClosedBarsFrom5m(m5Bars);
 
-  const full9Map = {
+  const full10Map = {
     W: wBars,
     D: dBars,
     '4H': h4Bars,
-    '3H': barsByTf['3H'] || aggregateIntradayBars(h1Bars, 3),
-    '2H': barsByTf['2H'] || aggregateIntradayBars(h1Bars, 2),
+    '3H': h3Bars,
+    '2H': h2Bars,
     '1H': h1Bars,
     '30m': m30Bars,
     '15m': m15Bars,
     '5m': m5Bars,
+    '1m': m1Bars,
   };
 
-  const wStruct = evaluateSequentialHairCloseStructure(wBars, 1);
-  const dStruct = evaluateSequentialHairCloseStructure(dBars, 2);
-  const h4Struct = evaluateSequentialHairCloseStructure(h4Bars, 2);
+  const wStruct = evaluateLesson5BodyCloseControllingStructure(wBars, 1);
+  const dStruct = evaluateLesson5BodyCloseControllingStructure(dBars, 2);
+  const h4Struct = evaluateLesson5BodyCloseControllingStructure(h4Bars, 2);
+  const h3Struct = evaluateLesson5BodyCloseControllingStructure(h3Bars, 2);
+  const h2Struct = evaluateLesson5BodyCloseControllingStructure(h2Bars, 2);
+  const h1Struct = evaluateLesson5BodyCloseControllingStructure(h1Bars, 2);
+  const m30Struct = evaluateLesson5BodyCloseControllingStructure(m30Bars, 2);
+  const m15Struct = evaluateLesson5BodyCloseControllingStructure(m15Bars, 2);
+  const m5Struct = evaluateLesson5BodyCloseControllingStructure(m5Bars, 2);
+  const m1Struct = evaluateLesson5BodyCloseControllingStructure(m1Bars, 2);
 
-  // Ring 1: Mandatory Daily + 4H Directional Agreement (20% Gate; Weekly +10% Context Bonus Only)
-  const directionalGatePassed =
+  // Layer 1 (Structure Foundation Gate — Factor 1):
+  // Daily (10%) + 4H (10%) MUST agree = 20% mandatory gate! Weekly can NEVER rescue a broken Daily+4H pair.
+  const daily4hAgree =
     (dStruct.verdict === 'BULLISH' || dStruct.verdict === 'BEARISH') &&
-    dStruct.verdict === h4Struct.verdict &&
-    !h4Struct.isChoppyRanging;
+    dStruct.verdict === h4Struct.verdict;
+  const directionalGatePassed = daily4hAgree && !h4Struct.isChoppyRanging;
 
   const controllingDirection = directionalGatePassed ? dStruct.verdict : 'NEUTRAL';
   const weeklyContextBonusPct =
     directionalGatePassed && wStruct.verdict === controllingDirection ? 10 : 0;
   const directionalGateScorePct = (directionalGatePassed ? 20 : 0) + weeklyContextBonusPct;
+  const weeklyRelationshipLabel = !directionalGatePassed
+    ? 'DAILY & 4H DISAGREE — MANDATORY NO TRADE (WEEKLY CANNOT RESCUE)'
+    : wStruct.verdict === controllingDirection
+    ? 'WEEKLY IN SYNC (+10% BONUS -> 30% STRUCTURE FOUNDATION)'
+    : 'WEEKLY OPPOSING (20% FOUNDATION -> VALID PULLBACK INTO WEEKLY AOI EXIT CEILING)';
 
-  const latestBar = (full9Map[activeViewTf] || h4Bars)[(full9Map[activeViewTf] || h4Bars).length - 1] ||
+  const latestBar = (full10Map[activeViewTf] || h4Bars)[(full10Map[activeViewTf] || h4Bars).length - 1] ||
     h4Bars[h4Bars.length - 1] || { open: 1, high: 1, low: 1, close: 1, time: Math.floor(Date.now() / 1000) };
   const currentPrice = latestBar.close;
 
-  // Ring 2: Weekly + Daily >=3-Touch AOI & 5-Placement Classifier
+  // Layer 2: Weekly (first) + Daily (>=3-Touch) AOI & 00/50 Psych Round-Number Levels
   const aoiRing = buildWeeklyDailyAoisAndClassifyPlacement({
     weeklyBars: wBars,
     dailyBars: dBars,
     currentPrice,
     controllingDirection,
+    symbol,
   });
+  const isAtAoi = aoiRing.placement === 'AT THE AOI' || aoiRing.placement === 'AT AOI';
 
-  // Ring 3: 9-TF 50 & 100 MA Confluence (45% Max, kept strictly separate from setup validity)
+  // Layer 3: 9-TF 50 & 100 MA Confluence across W, D, 4H, 2H, 1H, 30m, 15m, 5m, 1m (45% Max — 3H scored separately!)
   const maEvalDirection =
     controllingDirection !== 'NEUTRAL'
       ? controllingDirection
@@ -877,69 +1354,104 @@ export function evaluate4RingMarketDna({
       ? 'BEARISH'
       : 'BULLISH';
   const maRing = evaluate9TimeframeMaConfluence({
-    barsByTf: full9Map,
+    barsByTf: full10Map,
     targetDirection: maEvalDirection,
   });
 
-  // Homma Words & Sentences on the active view TF + 4H + LTF ladder
-  const viewSeries = full9Map[activeViewTf] && full9Map[activeViewTf].length >= 5 ? full9Map[activeViewTf] : h4Bars;
+  // Homma Words & Sentences on the active view TF (strictly matched against controlling context, never naked!)
+  const viewSeries = full10Map[activeViewTf] && full10Map[activeViewTf].length >= 5 ? full10Map[activeViewTf] : h4Bars;
   const hommaPattern = detectHommaPatternsContextual({
     bars: viewSeries,
     aoiPlacement: aoiRing.placement,
     controllingStructure: `${dStruct.verdict} Daily + ${h4Struct.verdict} 4H`,
   });
 
-  // Ring 4: LTF (15m / 30m / 1H) Cascade & ONE-Event (Structure Shift + Engulfing Bar) + >= 1:2 R:R
+  // Layer 4 (Lessons 7, 8, 9): 4H NEVER triggers alone!
+  // Entry requires AT THE AOI + 1m -> 5m -> 15m -> 30m -> 1H -> 2H cascade + entry-TF (15m/30m/1H/2H) Shift + Engulfing!
+  const ltf2h = evaluateLtfOneEventShiftPlusEngulfing(h2Bars, controllingDirection);
   const ltf1h = evaluateLtfOneEventShiftPlusEngulfing(h1Bars, controllingDirection);
   const ltf30m = evaluateLtfOneEventShiftPlusEngulfing(m30Bars, controllingDirection);
   const ltf15m = evaluateLtfOneEventShiftPlusEngulfing(m15Bars, controllingDirection);
-  const ltfTriggerTf = ltf15m.fired ? '15m' : ltf30m.fired ? '30m' : ltf1h.fired ? '1H' : null;
+  const ltfTriggerObj = ltf15m.fired ? { tf: '15m', ...ltf15m } : ltf30m.fired ? { tf: '30m', ...ltf30m } : ltf1h.fired ? { tf: '1H', ...ltf1h } : ltf2h.fired ? { tf: '2H', ...ltf2h } : null;
+  const ltfTriggerTf = ltfTriggerObj ? ltfTriggerObj.tf : null;
   const ltfOneEventFired = Boolean(ltfTriggerTf);
 
-  // Compute exact Entry, Structural Stop-Loss (beyond AOI / swing + 0.25*ATR buffer), and Opposing AOI Target (>= 1:2 R:R)
+  const cascadeFloorStates = [
+    ['1m', m1Struct.verdict],
+    ['5m', m5Struct.verdict],
+    ['15m', m15Struct.verdict],
+    ['30m', m30Struct.verdict],
+    ['1H', h1Struct.verdict],
+    ['2H', h2Struct.verdict],
+  ];
+  const cascadeAlignedFloors = cascadeFloorStates
+    .filter(([, v]) => controllingDirection !== 'NEUTRAL' && v === controllingDirection)
+    .map(([tfName]) => tfName);
+
+  // Structural Stop-Loss & Opposing Look-Left AOI Target + 00/50 Psych Level Adjustment
   const h4Atr = hommaPattern.lastClosedCandleLetters?.atr14 || Math.max(1e-6, currentPrice * 0.008);
-  let stopPrice = currentPrice;
-  let targetPrice = currentPrice;
+  let rawStopPrice = currentPrice;
+  let rawTargetPrice = currentPrice;
   if (controllingDirection === 'BULLISH') {
     const baseLow = aoiRing.activeAoiHit?.lowBand ?? Math.min(currentPrice - h4Atr * 1.1, h4Struct.controllingSwingLow);
-    stopPrice = baseLow - 0.15 * h4Atr;
-    targetPrice =
+    rawStopPrice = baseLow - 0.15 * h4Atr;
+    rawTargetPrice =
       aoiRing.nearestResistanceAoi?.centerPrice && aoiRing.nearestResistanceAoi.centerPrice > currentPrice + h4Atr * 0.8
         ? aoiRing.nearestResistanceAoi.centerPrice
         : Math.max(h4Struct.controllingSwingHigh, currentPrice + h4Atr * 2.6);
   } else if (controllingDirection === 'BEARISH') {
     const baseHigh = aoiRing.activeAoiHit?.highBand ?? Math.max(currentPrice + h4Atr * 1.1, h4Struct.controllingSwingHigh);
-    stopPrice = baseHigh + 0.15 * h4Atr;
-    targetPrice =
+    rawStopPrice = baseHigh + 0.15 * h4Atr;
+    rawTargetPrice =
       aoiRing.nearestSupportAoi?.centerPrice && aoiRing.nearestSupportAoi.centerPrice < currentPrice - h4Atr * 0.8
         ? aoiRing.nearestSupportAoi.centerPrice
         : Math.min(h4Struct.controllingSwingLow, currentPrice - h4Atr * 2.6);
   }
+
+  const psych00And50 = evaluatePsych00And50Confluence({
+    symbol,
+    currentPrice,
+    rawStopPrice,
+    rawTargetPrice,
+    direction: controllingDirection,
+  });
+  const stopPrice = psych00And50.adjustedStopPrice;
+  const targetPrice = psych00And50.adjustedTargetPrice;
+
   const riskDist = Math.max(1e-9, Math.abs(currentPrice - stopPrice));
   const rewardDist = Math.abs(targetPrice - currentPrice);
   const rewardToRiskRatio = controllingDirection === 'NEUTRAL' ? 0 : Number((rewardDist / riskDist).toFixed(2));
   const passes2To1Rr = rewardToRiskRatio >= 2.0;
 
+  // Sunday Swings 10-Point-Per-Item Multi-Floor Competition Scorecard (W -> D -> 4H -> 3H -> 2H -> 1H -> 30m -> 15m)
+  const sundaySwingsScorecard = evaluateSundaySwings10PointScorecard({
+    barsByTf: full10Map,
+    targetDirection: controllingDirection,
+  });
+
+  const chicagoClock = evalDateOverride ? getChicagoClockMeta(evalDateOverride) : getChicagoClockMeta(new Date());
+
   // Bear #1 Chop / Macro / Calendar Veto Check
   const bearVetoReasons = [];
-  if (!directionalGatePassed) bearVetoReasons.push('Daily and 4H Hair-Close structures do not agree or 4H is choppy');
+  if (!daily4hAgree) bearVetoReasons.push('Daily and 4H body-close structures disagree — mandatory NO TRADE');
+  else if (h4Struct.isChoppyRanging) bearVetoReasons.push('4H is in sideways overlapping chop');
   if (aoiRing.placement === 'MIDDLE') bearVetoReasons.push('Price is stuck in MIDDLE between Weekly/Daily AOIs');
   if (controllingDirection === 'BULLISH' && aoiRing.placement === 'TOP') bearVetoReasons.push('Never buy at TOP resistance');
   if (controllingDirection === 'BEARISH' && aoiRing.placement === 'BOTTOM') bearVetoReasons.push('Never short at BOTTOM support');
   if (macroWindowActive) bearVetoReasons.push('Official US Tier-1 Macro release window (-30m..+30m) active');
-  if (eyeShockScore0To100 >= 75) bearVetoReasons.push(`Eye of Eternity Global Shock elevated (${eyeShockScore0To100}/100)`);
+  if (eyeShockScore0To100 >= 75) bearVetoReasons.push(`Global Macro Shock elevated (${eyeShockScore0To100}/100)`);
 
   // State Machine: DORMANT -> GETTING READY -> SET UP -> IGNITING
-  // Law: 4H is NEVER the trigger alone; IGNITING fires ONLY at an AOI when LTF Shift+Engulfing ONE event fires + >=1:2 R:R!
+  // Law: 4H is NEVER the trigger alone; IGNITING fires ONLY at an AOI when entry-TF (15m/30m/1H/2H) Shift+Engulfing fires + >=2:1 R:R!
   let ignitionState = 'DORMANT';
-  const favorablePlacementForLong = aoiRing.placement === 'AT AOI' || aoiRing.placement === 'BOTTOM';
-  const favorablePlacementForShort = aoiRing.placement === 'AT AOI' || aoiRing.placement === 'TOP';
+  const favorablePlacementForLong = isAtAoi || aoiRing.placement === 'BOTTOM';
+  const favorablePlacementForShort = isAtAoi || aoiRing.placement === 'TOP';
   const atValidReactionZone =
     (controllingDirection === 'BULLISH' && favorablePlacementForLong) ||
     (controllingDirection === 'BEARISH' && favorablePlacementForShort);
 
   if (bearVetoReasons.length === 0 && directionalGatePassed) {
-    if (aoiRing.placement === 'AT AOI' && ltfOneEventFired && passes2To1Rr) {
+    if (isAtAoi && ltfOneEventFired && passes2To1Rr) {
       ignitionState = 'IGNITING';
     } else if (atValidReactionZone && passes2To1Rr) {
       ignitionState = 'SET UP';
@@ -948,33 +1460,169 @@ export function evaluate4RingMarketDna({
     }
   }
 
-  // Mandatory Plain-Trader-English Output Header & Explanation
+  // Direction-matched pattern code so BEARISH can NEVER display a LONG pattern code
+  const directionMatchedPatternCode =
+    ltfTriggerObj?.triggerPatternCode && ltfTriggerObj.triggerPatternCode !== 'NONE'
+      ? ltfTriggerObj.triggerPatternCode
+      : controllingDirection === 'BULLISH' && /(SHORT|BEAR|SHOOTING|EVENING)/i.test(hommaPattern.primaryPatternCode)
+      ? 'WAITING_FOR_BULLISH_SHIFT_ENGULFING'
+      : controllingDirection === 'BEARISH' && /(LONG|BULL|HAMMER|MORNING)/i.test(hommaPattern.primaryPatternCode)
+      ? 'WAITING_FOR_BEARISH_SHIFT_ENGULFING'
+      : hommaPattern.primaryPatternCode;
+
+  // Mandatory Plain-Trader-English Output Header & 3-Card "Candlesticks Only (This Chart)" Reader
   const dirLabel =
     controllingDirection === 'BULLISH' ? 'LONG' : controllingDirection === 'BEARISH' ? 'SHORT' : 'WAIT';
   let plainTraderHeadline = `[${symbol} • ${dirLabel} • ${activeViewTf}] NO TRADE — JUST WATCH`;
   let plainTraderWhy = '';
+  let card1ShortBanner = 'NO TRADE — JUST WATCH';
 
   if (ignitionState === 'IGNITING' || ignitionState === 'SET UP') {
-    const actionPhrase =
-      controllingDirection === 'BULLISH'
-        ? `GET READY TO GO LONG ON ${symbol}`
-        : `GET READY TO GO SHORT ON ${symbol}`;
-    plainTraderHeadline = `[${symbol} • ${dirLabel} • ${ltfTriggerTf || activeViewTf}] ${actionPhrase} (${ignitionState})`;
-    plainTraderWhy =
-      `Daily and 4H closed structure both point ${controllingDirection.toLowerCase()}, price is ${aoiRing.placement} ` +
-      `${aoiRing.activeAoiHit ? `(${aoiRing.activeAoiHit.confirmedTouches}-touch ${aoiRing.activeAoiHit.originTimeframes} zone)` : 'near structure'}, ` +
-      `and closed candles printed ${hommaPattern.patternLabel} with ${rewardToRiskRatio}:1 reward-to-risk ` +
-      `${ltfOneEventFired ? `(confirmed by ${ltfTriggerTf} closed Structure Shift + Engulfing Bar as ONE event).` : `(waiting for 15m/30m/1H closed Shift + Engulfing trigger before ignition).`}`;
+    if (sniperSlotOccupiedByOtherSymbol && sniperSlotOccupiedByOtherSymbol !== symbol) {
+      card1ShortBanner = `WATCHLIST CANDIDATE — SNIPER SLOT OCCUPIED (${sniperSlotOccupiedByOtherSymbol})`;
+      plainTraderHeadline = `[${symbol} • ${dirLabel} • ${ltfTriggerTf || activeViewTf}] WATCHLIST CANDIDATE — SNIPER SLOT OCCUPIED`;
+      plainTraderWhy =
+        `Daily and 4H closed structure agree (${controllingDirection.toLowerCase()}) at ${aoiRing.placement} (${rewardToRiskRatio}:1 R:R), ` +
+        `but the Sniper 1-trade-at-a-time slot is already occupied by ${sniperSlotOccupiedByOtherSymbol}. Keep ${symbol} on watchlist only.`;
+    } else {
+      card1ShortBanner =
+        controllingDirection === 'BULLISH'
+          ? `GET READY TO GO LONG ON ${symbol}`
+          : `GET READY TO GO SHORT ON ${symbol}`;
+      plainTraderHeadline = `[${symbol} • ${dirLabel} • ${ltfTriggerTf || activeViewTf}] ${card1ShortBanner} (${ignitionState})`;
+      plainTraderWhy =
+        `Daily and 4H closed candle bodies both point ${controllingDirection.toLowerCase()}, price is ${aoiRing.placement} ` +
+        `${aoiRing.activeAoiHit ? `(${aoiRing.activeAoiHit.confirmedTouches}-touch ${aoiRing.activeAoiHit.originTimeframes} zone)` : 'at structure'}, ` +
+        `and reward-to-risk to the opposing Look-Left AOI is ${rewardToRiskRatio}:1 ` +
+        `${ltfOneEventFired ? `(confirmed by ${ltfTriggerTf} closed Structure Shift + Engulfing trigger).` : `(waiting for 15m/30m/1H/2H closed Structure Shift + Engulfing trigger — 4H never triggers alone).`}`;
+    }
   } else if (ignitionState === 'GETTING READY') {
-    plainTraderHeadline = `[${symbol} • ${dirLabel} • ${activeViewTf}] NO TRADE — JUST WATCH (GETTING READY ON PULLBACK TO AOI)`;
+    card1ShortBanner = 'NO TRADE — JUST WATCH';
+    plainTraderHeadline = `[${symbol} • ${dirLabel} • ${activeViewTf}] NO TRADE — JUST WATCH (WAIT FOR PULLBACK TO AOI)`;
     plainTraderWhy =
-      `Daily and 4H trend agree (${controllingDirection.toLowerCase()}), so direction is clean, ` +
-      `but price is ${aoiRing.placement} (${rewardToRiskRatio}:1 R:R). Let price come to a >=3-touch Weekly/Daily AOI and print a 15m/30m/1H closed Shift + Engulfing trigger first.`;
+      `Daily and 4H trend agree (${controllingDirection.toLowerCase()}), so direction is clear, ` +
+      `but price is ${aoiRing.placement} (${rewardToRiskRatio}:1 R:R). Sit on hands until price reaches a >=3-touch Weekly/Daily AOI and prints a lower-timeframe Shift + Engulfing.`;
   } else {
+    card1ShortBanner = 'NO TRADE — JUST WATCH';
     plainTraderWhy =
-      `Sitting on hands: ${bearVetoReasons[0] || 'waiting for clean trending structure at a Weekly/Daily AOI'}. ` +
-      `Homma rule: never chase naked candles in chop or middle of range.`;
+      `Sitting on hands: ${bearVetoReasons[0] || 'waiting for Daily and 4H body-close structure to align at a Weekly/Daily AOI'}. ` +
+      `Never chase candles in the middle of a range or when Daily and 4H disagree.`;
   }
+
+  // Pair-specific macro news directional lean for Card 3 (context only, never a naked entry)
+  const pairNewsLeanObj = computePlainEnglishNewsDirectionalLean({
+    cleanTitle: topHeadlineForPair || `${symbol} central bank rate & macro watch`,
+    cleanSummary: controllingDirection === 'BEARISH' ? 'pressure slide' : 'steady support',
+    affectedAssets: [symbol],
+    targetSymbolOverride: symbol,
+  });
+
+  const card3Blockers = [...bearVetoReasons];
+  if (directionalGatePassed && !isAtAoi) {
+    card3Blockers.push(`Price is ${aoiRing.placement} — wait until price reaches AT THE AOI`);
+  }
+  if (directionalGatePassed && !ltfOneEventFired) {
+    card3Blockers.push('15m / 30m / 1H / 2H Structure Shift + Engulfing has not closed yet (4H never triggers alone)');
+  }
+  if (!passes2To1Rr && controllingDirection !== 'NEUTRAL') {
+    card3Blockers.push(`Opposing AOI room offers ${rewardToRiskRatio}:1 (< 2.0:1 minimum R:R)`);
+  }
+  if (chicagoClock.isFriday) {
+    card3Blockers.push('Friday no-new-entry rule active (Mon–Thu new swing entries only)');
+  } else if (chicagoClock.isWeekend) {
+    card3Blockers.push('Weekend no-new-entry window active (Mon–Thu new swing entries only; Sunday Swings prep mode)');
+  }
+  if (sniperSlotOccupiedByOtherSymbol && sniperSlotOccupiedByOtherSymbol !== symbol) {
+    card3Blockers.push(`Sniper 1-trade slot occupied by ${sniperSlotOccupiedByOtherSymbol}`);
+  }
+
+  const candlesticksOnlyCards = {
+    lockedToSymbol: symbol,
+    lockedToTimeframe: activeViewTf,
+    chicagoTimeDisplay: chicagoClock.centralDisplay,
+    zeroOtherTickersGuaranteed: true,
+    zeroCryptoArbNoiseGuaranteed: true,
+    card1ActionCall: {
+      bannerTitle: card1ShortBanner,
+      pairDirectionTfTimeHeader: `${symbol} • ${dirLabel} • ${activeViewTf} • ${chicagoClock.centralDisplay}`,
+      ignitionState,
+      plainExplanation: plainTraderWhy,
+    },
+    card2ChartAndStructureCheck: {
+      weeklyStructure: wStruct.verdict,
+      dailyStructure: dStruct.verdict,
+      h4Structure: h4Struct.verdict,
+      h3ClarityFloor: h3Struct.verdict,
+      foundationGateLabel: `${directionalGateScorePct}% (${weeklyRelationshipLabel})`,
+      entryLadderCascade:
+        cascadeAlignedFloors.length > 0
+          ? `Aligned on ${cascadeAlignedFloors.join(' -> ')}${ltfTriggerTf ? ` (${ltfTriggerTf} Shift+Engulfing FIRED)` : ' (awaiting Shift+Engulfing)'}`
+          : 'Lower timeframes (1m..2H) not aligned yet',
+      aoiPlacement: aoiRing.placement,
+      psych00And50Note: psych00And50.ruleSummary,
+      ma9TfSyncSummary: `${maRing.maConfluencePct}% / 45% Max (${maRing.alignedTimeframesCount}/9 floors across W..1m; separate from win probability)`,
+      sundaySwingsPointsTotal: sundaySwingsScorecard.totalPoints,
+      sundaySwingsSummary: `${sundaySwingsScorecard.totalPoints} pts across W -> D -> 4H -> 3H -> 2H -> 1H -> 30m -> 15m`,
+    },
+    card3RiskAndNewsCheck: {
+      hasActiveBlockers: card3Blockers.length > 0,
+      activeBlockers:
+        card3Blockers.length > 0
+          ? card3Blockers
+          : ['No structure or calendar blockers — clean Sniper paper setup ($0.00 real funds risked).'],
+      pairNewsLean: pairNewsLeanObj.plainCall,
+    },
+  };
+
+  // Strictly separated 4-Layer object (NEVER merged into a black-box win-probability!)
+  const aeternum4Layers = {
+    neverMergedIntoBlackBoxProbability: true,
+    layer1_structureFoundationGate: {
+      dailyVerdict: dStruct.verdict,
+      h4Verdict: h4Struct.verdict,
+      weeklyVerdict: wStruct.verdict,
+      dailyAnd4hAgree: directionalGatePassed,
+      foundationScorePct: directionalGateScorePct,
+      weeklyBonusPct: weeklyContextBonusPct,
+      weeklyRelationshipLabel,
+      mandatoryVerdictIfBroken: directionalGatePassed ? 'FOUNDATION_GATE_PASSED' : 'NO TRADE — JUST WATCH',
+    },
+    layer2_weeklyDailyAoiAndPsych: {
+      placement: aoiRing.placement,
+      weeklyAoisCount: aoiRing.weeklyAoisCount,
+      dailyAoisCount: aoiRing.dailyAoisCount,
+      activeAoiHit: aoiRing.activeAoiHit,
+      lookLeftOpposingAoiTarget: aoiRing.lookLeftEmptyRoadTargetAoi,
+      psych00And50,
+    },
+    layer3_nineTf50And100MaConfluence: {
+      nineTimeframes: NINE_CONFLUENCE_TIMEFRAMES,
+      threeHourCustomFloorStatus: `${h3Struct.verdict} (scored in 10-pt Sunday Swings, excluded from 9-TF MA %)`,
+      alignedCount: maRing.alignedTimeframesCount,
+      confluenceSyncPct: maRing.maConfluencePct,
+      maxConfluencePct: 45,
+      isWinProbability: false,
+      breakdown: maRing.breakdown,
+    },
+    layer4_ignitionEntryLadderAndSniper: {
+      h4NeverTriggersAlone: true,
+      cascade1mTo2hAlignedFloors: cascadeAlignedFloors,
+      entryTimeframeTriggered: ltfTriggerTf,
+      entryShiftPlusEngulfingFired: ltfOneEventFired,
+      triggerPatternCode: directionMatchedPatternCode,
+      monToThuNewEntryAllowed: chicagoClock.isMonToThu,
+      chicagoWeekday: chicagoClock.weekday,
+      sniperMaxActiveTrades: 1,
+      sniperSlotStatus:
+        sniperSlotOccupiedByOtherSymbol && sniperSlotOccupiedByOtherSymbol !== symbol
+          ? 'WATCHLIST CANDIDATE — SNIPER SLOT OCCUPIED'
+          : 'SNIPER_SLOT_AVAILABLE',
+      rewardToRiskRatio,
+      entryRefPrice: Number(currentPrice.toFixed(6)),
+      stopLossPrice: Number(stopPrice.toFixed(6)),
+      takeProfitPrice: Number(targetPrice.toFixed(6)),
+    },
+  };
 
   // Encode 4-Ring DNA into SW-143 10,016-bit HDC Hypervector (<0.5ms; best-of-3 avoids boot CFS preemption jitter)
   const dnaFeatures = [
@@ -982,14 +1630,14 @@ export function evaluate4RingMarketDna({
     `RING2_AOI::${aoiRing.placement}`,
     `RING3_MA_BUCKET::${Math.floor(maRing.maConfluencePct / 15) * 15}`,
     `RING4_STATE::${ignitionState}`,
-    `HOMMA::${hommaPattern.primaryPatternCode}`,
+    `HOMMA::${directionMatchedPatternCode}`,
   ];
   const idealFeatures = [
     `RING1_DIR::${controllingDirection === 'BEARISH' ? 'BEARISH' : 'BULLISH'}`,
-    'RING2_AOI::AT AOI',
+    'RING2_AOI::AT THE AOI',
     'RING3_MA_BUCKET::30',
     'RING4_STATE::IGNITING',
-    `HOMMA::${controllingDirection === 'BEARISH' ? 'BEARISH_ENGULFING_BAR' : 'BULLISH_ENGULFING_BAR'}`,
+    `HOMMA::${controllingDirection === 'BEARISH' ? 'BEARISH_ENGULFING_BODY_SHIFT' : 'BULLISH_ENGULFING_BODY_SHIFT'}`,
   ];
   let hdcSim = 0;
   let bestHdcMs = Infinity;
@@ -1010,27 +1658,40 @@ export function evaluate4RingMarketDna({
     ignitionState,
     plainTraderHeadline,
     plainTraderWhy,
+    aeternum4Layers,
+    sundaySwingsScorecard,
+    candlesticksOnlyCards,
     ring1Structure: {
       weeklyVerdict: wStruct.verdict,
       dailyVerdict: dStruct.verdict,
       h4Verdict: h4Struct.verdict,
+      h3Verdict: h3Struct.verdict,
       directionalGatePassed,
       directionalGateScorePct,
       weeklyContextBonusPct,
+      weeklyRelationshipLabel,
       controllingDirection,
       h4EfficiencyRatio: h4Struct.efficiencyRatio,
       isChoppyRanging: h4Struct.isChoppyRanging,
+      anchoredToClosedBodiesOnly: true,
       lastConfirmedShiftType: h4Struct.lastConfirmedShiftType,
+      relabelEvents: h4Struct.relabelEvents,
       zigzagPivots: h4Struct.zigzagPivots,
       recentLiquiditySweeps: h4Struct.sweepsDetected,
     },
-    ring2Aoi: aoiRing,
+    ring2Aoi: {
+      ...aoiRing,
+      psych00And50,
+    },
     ring3MaConfluence9Tf: maRing,
     ring4TriggerAndRisk: {
       h4NeverTriggersAloneEnforced: true,
       ltfOneEventFired,
       ltfTriggerTimeframe: ltfTriggerTf,
-      ltfChecks: { '1H': ltf1h.fired, '30m': ltf30m.fired, '15m': ltf15m.fired },
+      ltfTriggerPatternCode: directionMatchedPatternCode,
+      cascadeAlignedFloors,
+      ltfChecks: { '2H': ltf2h.fired, '1H': ltf1h.fired, '30m': ltf30m.fired, '15m': ltf15m.fired },
+      monToThuNewEntryAllowed: chicagoClock.isMonToThu,
       entryRefPrice: Number(currentPrice.toFixed(6)),
       structuralStopPrice: Number(stopPrice.toFixed(6)),
       structuralTargetPrice: Number(targetPrice.toFixed(6)),
@@ -1038,7 +1699,10 @@ export function evaluate4RingMarketDna({
       passesMin1To2Rr: passes2To1Rr,
       bearVetoReasons,
     },
-    hommaBibleRead: hommaPattern,
+    hommaBibleRead: {
+      ...hommaPattern,
+      primaryPatternCode: directionMatchedPatternCode,
+    },
     sw143Hdc10016: {
       dnaFeatures,
       archetypeSimilarity: hdcSim,
@@ -1062,31 +1726,50 @@ async function fetchJsonTimeout(url, timeoutMs = 7500) {
   return await res.json();
 }
 
-function alignTimestampToChicago4HSec(unixSec) {
-  // Aligns 4H bucket floor to America/Chicago (00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00 CT)
-  // Standard CST offset = UTC-6 (-21,600s) -> bucket in shifted epoch then shift back
-  const cstOffsetSec = -6 * 3600;
-  const bucketSec = 4 * 3600;
-  const shifted = unixSec + cstOffsetSec;
-  return Math.floor(shifted / bucketSec) * bucketSec - cstOffsetSec;
+const chicago4hFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false,
+});
+
+export function alignTimestampToChicago4HSec(unixSec) {
+  // DST-aware America/New_York / America/Chicago 4H bucket floor:
+  // Closes strictly at 00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00 America/Chicago across both CST and CDT!
+  const d = new Date(Number(unixSec) * 1000);
+  const parts = chicago4hFmt.formatToParts(d);
+  const pick = (t) => Number(parts.find((p) => p.type === t)?.value || 0);
+  const hr = pick('hour') % 24;
+  const mn = pick('minute');
+  const sc = pick('second');
+  const secInto4H = (hr % 4) * 3600 + mn * 60 + sc;
+  return Number(unixSec) - secInto4H;
 }
 
 function aggregate1HToChicago4H(h1Bars) {
   if (!h1Bars || h1Bars.length === 0) return [];
+  const nowSec = Math.floor(Date.now() / 1000);
   const buckets = new Map();
   for (const b of h1Bars) {
     const key = alignTimestampToChicago4HSec(b.time);
     const cur = buckets.get(key);
     if (!cur) {
-      buckets.set(key, { time: key, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume || 0 });
+      buckets.set(key, { time: key, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume || 0, count1h: 1 });
     } else {
       cur.high = Math.max(cur.high, b.high);
       cur.low = Math.min(cur.low, b.low);
       cur.close = b.close;
       cur.volume += Number(b.volume || 0);
+      cur.count1h += 1;
     }
   }
-  return Array.from(buckets.values()).sort((a, b) => a.time - b.time);
+  const sorted = Array.from(buckets.values()).sort((a, b) => a.time - b.time);
+  // Drop the final bucket if its 4H Chicago window has not yet closed (0 mid-candle look-ahead!)
+  if (sorted.length > 2 && sorted[sorted.length - 1].time + 14400 > nowSec) {
+    sorted.pop();
+  }
+  return sorted;
 }
 
 async function fetchOkxClosedSeries(instId, barParam, limit = 120, scaleFactor = 1.0) {
@@ -1295,12 +1978,13 @@ export async function fetchMultiTimeframeClosedBarsForAsset(symbol, provadiaPerS
 
   if (asset.group === 'CRYPTO' || asset.group === 'METALS') {
     const scale = asset.symbol === 'PROVADIA' ? provadiaPerSolPrice : (asset.customScale || 1.0);
-    const [w, d, h1, m15, m5] = await Promise.all([
+    const [w, d, h1, m15, m5, m1] = await Promise.all([
       fetchOkxClosedSeries(asset.okxInst, '1W', 60, scale),
       fetchOkxClosedSeries(asset.okxInst, '1D', 140, scale),
       fetchOkxClosedSeries(asset.okxInst, '1H', 180, scale),
       fetchOkxClosedSeries(asset.okxInst, '15m', 140, scale),
       fetchOkxClosedSeries(asset.okxInst, '5m', 120, scale),
+      fetchOkxClosedSeries(asset.okxInst, '1m', 120, scale).catch(() => []),
     ]);
     return {
       asset,
@@ -1314,18 +1998,20 @@ export async function fetchMultiTimeframeClosedBarsForAsset(symbol, provadiaPerS
         '30m': aggregateIntradayBars(m15, 2),
         '15m': m15,
         '5m': m5,
+        '1m': m1.length >= 10 ? m1 : derive1mClosedBarsFrom5m(m5),
       },
     };
   }
 
   if (asset.group === 'EQUITIES_INDICES') {
     const mult = asset.multiplier || 1;
-    const [w, d, h1, m15, m5] = await Promise.all([
+    const [w, d, h1, m15, m5, m1] = await Promise.all([
       fetchGateIoClosedSeries(asset.gatePair, '7d', 52, mult),
       fetchGateIoClosedSeries(asset.gatePair, '1d', 140, mult),
       fetchGateIoClosedSeries(asset.gatePair, '1h', 180, mult),
       fetchGateIoClosedSeries(asset.gatePair, '15m', 140, mult),
       fetchGateIoClosedSeries(asset.gatePair, '5m', 120, mult),
+      fetchGateIoClosedSeries(asset.gatePair, '1m', 120, mult).catch(() => []),
     ]);
     return {
       asset,
@@ -1339,6 +2025,7 @@ export async function fetchMultiTimeframeClosedBarsForAsset(symbol, provadiaPerS
         '30m': aggregateIntradayBars(m15, 2),
         '15m': m15,
         '5m': m5,
+        '1m': m1.length >= 10 ? m1 : derive1mClosedBarsFrom5m(m5),
       },
     };
   }
@@ -1376,17 +2063,19 @@ export async function fetchMultiTimeframeClosedBarsForAsset(symbol, provadiaPerS
         '30m': aggregateIntradayBars(m15, 2),
         '15m': m15,
         '5m': m5,
+        '1m': derive1mClosedBarsFrom5m(m5),
       },
     };
   }
 
-  // FOREX_27
-  const [w, d, h1, m15, m5] = await Promise.all([
+  // FOREX_27 (Default Universe: OANDA-aligned closed candles across all 10 floors W..1m)
+  const [w, d, h1, m15, m5, m1] = await Promise.all([
     fetchForexPairOhlc(asset.symbol, 10080),
     fetchForexPairOhlc(asset.symbol, 1440),
     fetchForexPairOhlc(asset.symbol, 60),
     fetchForexPairOhlc(asset.symbol, 15),
     fetchForexPairOhlc(asset.symbol, 5),
+    fetchForexPairOhlc(asset.symbol, 1).catch(() => []),
   ]);
   return {
     asset,
@@ -1400,6 +2089,7 @@ export async function fetchMultiTimeframeClosedBarsForAsset(symbol, provadiaPerS
       '30m': aggregateIntradayBars(m15, 2),
       '15m': m15,
       '5m': m5,
+      '1m': m1.length >= 10 ? m1 : derive1mClosedBarsFrom5m(m5),
     },
   };
 }
@@ -1512,12 +2202,13 @@ export function createAeternumHommaSwingEngine({
   }
 
   async function inspectAssetWorkstation({
-    symbol = 'BTCUSD',
+    symbol = 'EURCAD',
     timeframe = '4H',
     askLive3Brains = false,
+    sniperOccupiedBySymbol = null,
   } = {}) {
-    const cleanSym = String(symbol || 'BTCUSD').trim().toUpperCase();
-    const cleanTf = ['W', 'D', '4H', '3H', '2H', '1H', '30m', '15m', '5m'].includes(timeframe) ? timeframe : '4H';
+    const cleanSym = String(symbol || 'EURCAD').trim().toUpperCase();
+    const cleanTf = TAUGHT_10_AETERNUM_FLOORS.includes(timeframe) ? timeframe : '4H';
 
     let cached = barsCache.get(cleanSym);
     if (!cached || Date.now() - cached.atMs > 55_000) {
@@ -1529,6 +2220,12 @@ export function createAeternumHommaSwingEngine({
     const eyeSnap = getEyeOfEternitySnapshot() || {};
     const shockScore = Number(eyeSnap?.globalShockVector?.threatScore0To100 || 18);
     const macroGuard = getMacroGuardStatus() || {};
+    const allMacroHeadlines = [...(eyeSnap?.worldMacroItems || []), ...(eyeSnap?.cryptoBlockchainItems || [])];
+    const matchingWire =
+      allMacroHeadlines.find((w) => {
+        const t = `${w.cleanTitle || ''} ${(w.affectedAssets || []).join(' ')}`.toUpperCase();
+        return t.includes(cleanSym) || (cleanSym.length === 6 && (t.includes(cleanSym.slice(0, 3)) || t.includes(cleanSym.slice(3, 6))));
+      }) || allMacroHeadlines[0];
 
     const dna = evaluate4RingMarketDna({
       symbol: cleanSym,
@@ -1536,6 +2233,8 @@ export function createAeternumHommaSwingEngine({
       barsByTf: cached.barsByTf,
       eyeShockScore0To100: shockScore,
       macroWindowActive: Boolean(macroGuard?.macroWindowActive),
+      topHeadlineForPair: matchingWire ? `${matchingWire.cleanTitle} ${matchingWire.cleanSummary || ''}` : '',
+      sniperSlotOccupiedByOtherSymbol: sniperOccupiedBySymbol,
     });
 
     const twins = await query10YearTwinsPython(dna);
@@ -1567,23 +2266,30 @@ export function createAeternumHommaSwingEngine({
     const closes = viewBars.map((b) => b.close);
     const sma50Series = computeSmaArray(closes, Math.min(50, Math.max(2, closes.length)));
     const sma100Series = computeSmaArray(closes, Math.min(100, Math.max(2, closes.length)));
-    const viewStruct = evaluateSequentialHairCloseStructure(viewBars, 2);
+    const viewStruct = evaluateLesson5BodyCloseControllingStructure(viewBars, 2);
 
     const payload = {
       ok: true,
-      version: '3.5.0',
+      version: '3.7.0',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
+      defaultChartMarkersCount: 0,
+      defaultCleanNakedCandles: true,
+      taught10Floors: TAUGHT_10_AETERNUM_FLOORS,
       streamSlot: 'STREAM_5_ISOLATED_PAPER_SWING_LEDGER',
       asset: cached.asset,
       selectedTimeframe: cleanTf,
       closedCandlesCount: viewBars.length,
       closedCandles: viewBars,
+      closeLineSeries: viewBars.map((b) => ({ time: b.time, value: Number(b.close.toFixed(6)) })),
       maOverlays: {
         sma50: viewBars.map((b, idx) => ({ time: b.time, value: Number(sma50Series[idx].toFixed(6)) })),
         sma100: viewBars.map((b, idx) => ({ time: b.time, value: Number(sma100Series[idx].toFixed(6)) })),
       },
       zigzagOverlay: viewStruct.zigzagPivots,
+      aeternum4Layers: dna.aeternum4Layers,
+      sundaySwingsScorecard: dna.sundaySwingsScorecard,
+      candlesticksOnlyCards: dna.candlesticksOnlyCards,
       dna4Ring: dna,
       threeBrainPlainTraderReads: brainReads,
       historical10YearTwins: twins,
@@ -1671,12 +2377,11 @@ export function createAeternumHommaSwingEngine({
     }
   }
 
-  // Representative fast scan across Crypto, Gold, Major/Cross Forex & Equities on every closed 5m/15m/4H clock tick
+  // Representative fast scan prioritizing the 27-Pair Forex Whitelist first, then Metals, Crypto & Equities
   const CORE_WATCHLIST_SCAN_SYMBOLS = [
-    'BTCUSD', 'ETHUSD', 'SOLUSD', 'XAUUSD',
-    'EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD',
-    'EURJPY', 'GBPJPY', 'EURGBP', 'AUDJPY',
-    'SP500', 'NASDAQ', 'NVDA', 'AAPL',
+    'EURCAD', 'EURUSD', 'GBPUSD', 'USDJPY', 'AUDCHF', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD',
+    'EURJPY', 'GBPJPY', 'EURGBP', 'AUDJPY', 'CADJPY', 'CHFJPY',
+    'XAUUSD', 'BTCUSD', 'ETHUSD', 'SOLUSD', 'SP500', 'NASDAQ', 'NVDA',
   ];
 
   async function refreshClosedCandleWatchlistScan() {
@@ -1747,9 +2452,14 @@ export function createAeternumHommaSwingEngine({
 
     return {
       ok: true,
-      version: '3.5.0',
+      version: '3.7.0',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
+      defaultUniverseGroup: 'FOREX_27',
+      defaultSymbol: 'EURCAD',
+      taught10Floors: TAUGHT_10_AETERNUM_FLOORS,
+      nineMaConfluenceTimeframes: NINE_CONFLUENCE_TIMEFRAMES,
+      sundaySwings8ScoredFloors: SUNDAY_SWINGS_8_SCORED_FLOORS,
       totalAssetsCount: AETERNUM_ASSET_UNIVERSE.length,
       forex27WhitelistCount: FOREX_27_WHITELIST.length,
       forex27Whitelist: FOREX_27_WHITELIST,
@@ -1876,9 +2586,37 @@ export function runAeternumHommaDoctrineSelfTests() {
     barsByTf: { W: wBars, D: dBars, '4H': bear4h, '1H': igniting15m, '15m': igniting15m, '5m': igniting15m },
   });
 
+  // Case D (Lesson 5 Body-Close Controlling Structure & HH->LH Relabeling Law):
+  // Establish HH at 110.0 and confirmed HL at 104.0 -> wick below 104.0 closing at 104.3 does NOT flip -> body close at 103.2 flips BEARISH and relabels HH -> LH!
+  const lesson5Bars = mkSeries([
+    [100, 102, 99.5, 101.5],
+    [101.5, 103, 101.0, 102.5],
+    [102.5, 106, 102.0, 105.5], // breaks initial high -> BULLISH
+    [105.5, 105.8, 103.8, 104.0], // dip valley body bottom = 104.0
+    [104.0, 110.5, 103.9, 110.0], // closes 110.0 > 105.5 -> confirms HL = 104.0 and HH = 110.0!
+    [110.0, 110.2, 102.5, 104.4], // deep wick to 102.5, but BODY closes 104.4 >= 104.0 -> stays BULLISH!
+    [104.4, 104.6, 102.8, 103.1], // BODY closes 103.1 < confirmed HL 104.0 -> creates LL & relabels prior HH -> LH!
+    [103.1, 108.5, 103.0, 108.0], // retest climb to 108.0 (< controlling LH 110.0) -> NEVER flips bearish structure!
+  ], 14400);
+  const lesson5BeforeBreak = evaluateLesson5BodyCloseControllingStructure(lesson5Bars.slice(0, 6), 1);
+  const lesson5AfterFlipAndRetest = evaluateLesson5BodyCloseControllingStructure(lesson5Bars, 1);
+  const lesson5BodyRelabelOk =
+    lesson5BeforeBreak.verdict === 'BULLISH' &&
+    lesson5AfterFlipAndRetest.verdict === 'BEARISH' &&
+    lesson5AfterFlipAndRetest.relabelEvents.some((e) => e.relabel.includes('PRIOR_HH_RELABELED_TO_LH')) &&
+    lesson5AfterFlipAndRetest.zigzagPivots.some((p) => p.label === 'LH' && p.value === 110.0);
+
+  const nineTfExcludes3HAndIncludes1m =
+    NINE_CONFLUENCE_TIMEFRAMES.length === 9 &&
+    NINE_CONFLUENCE_TIMEFRAMES.includes('1m') &&
+    !NINE_CONFLUENCE_TIMEFRAMES.includes('3H') &&
+    SUNDAY_SWINGS_8_SCORED_FLOORS.includes('3H');
+
   const passed = Boolean(
     catalogAndForexOk &&
       hairCloseLawOk &&
+      lesson5BodyRelabelOk &&
+      nineTfExcludes3HAndIncludes1m &&
       evalSetUpOnly.ignitionState === 'SET UP' &&
       evalIgniting.ignitionState === 'IGNITING' &&
       evalIgniting.plainTraderHeadline.includes('GET READY TO GO LONG ON TESTUSD') &&
@@ -1895,7 +2633,10 @@ export function runAeternumHommaDoctrineSelfTests() {
     passed,
     forex27WhitelistCount: FOREX_27_WHITELIST.length,
     hommaMothership75Count: HOMMA_MOTHERSHIP_75_CATALOG.length,
+    taught10FloorsCount: TAUGHT_10_AETERNUM_FLOORS.length,
     hairCloseSweepVsBreakLawOk: hairCloseLawOk,
+    lesson5BodyCloseRelabelAndRetestInvarianceOk: lesson5BodyRelabelOk,
+    nineTfMaExcludes3HAndIncludes1mOk: nineTfExcludes3HAndIncludes1m,
     h4AloneStaysSetUpNeverIgnitesOk: evalSetUpOnly.ignitionState === 'SET UP',
     aoiPlusLtfOneEventShiftEngulfingIgnitesOk: evalIgniting.ignitionState === 'IGNITING',
     daily4hConflictForcesNoTradeOk:

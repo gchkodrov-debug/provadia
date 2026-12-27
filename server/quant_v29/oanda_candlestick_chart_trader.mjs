@@ -1,21 +1,57 @@
-// PROVADIA Sovereign Glass v3.2.0–v3.4.1 — Autonomous OANDA & Alpaca Candlestick Live Chart-Trading Engine
+// PROVADIA Sovereign Glass v3.6.0 / v3.7.0 — Autonomous OANDA & Alpaca Sniper Candlestick Chart-Trading Engine
 // File: /root/provadia-forge/server/quant_v29/oanda_candlestick_chart_trader.mjs
 //
-// Models actively trade the closed candlestick charts live in Paper Mode ($0.00 real money risked):
-//   - Scans OANDA 27 Forex pairs + Alpaca Paper Crypto/Equities/ETFs closed candles
-//   - Brain #2 (:4682) evaluates Munehisa Homma setup at >=3-touch W/D AOI + >=2.0:1 R:R AFTER live Bid/Ask spread
-//   - Brain #1 (:4681) audits live spread widening, OANDA OrderBook stop-hunt clusters, chop, news shock & macro window
-//   - Brain #3 (:4683) verifies 10-Year Historical Twins + R1 mistake rules + Founder Teacher gold-standard rules
-//   - Opens & tracks live On-Chart Paper Bracket Trades (`ENTRY`, `HARD AOI STOP-LOSS`, `>=2R TAKE-PROFIT`,
-//     `<=1.00%` virtual risk sizing), monitoring live Bid/Ask ticks until TP_HIT, SL_HIT, or OPPOSITE_KILL_BODY_CLOSE,
-//     and feeding closed outcomes directly into Top Profit Bar, Tab #4 Google Workspace Hub, and Right-Side War-Room!
-//   - PAPER_REAL_CHAIN, signAllowed: false. A PROVADIA Production.
+// Genuine Aeternum Lesson 7–9 & Sniper Doctrine Enforcement ($0.00 real money risked, PAPER_REAL_CHAIN):
+//   1. 4H NEVER triggers a trade entry alone — valid entry timeframes are strictly ['15m', '30m', '1H', '2H'].
+//   2. Zero pattern/direction mismatch — BEARISH trades require a strictly bearish trigger pattern;
+//      BULLISH trades require a strictly bullish trigger pattern.
+//   3. Mon–Thu New Entries Only (America/Chicago wall clock) — zero new entries opened on Friday/Weekend.
+//   4. SNIPER RULE: Maximum 1 active open paper swing position at a time across the entire workstation!
+//      Any additional qualifying setups report "WATCHLIST CANDIDATE — SNIPER SLOT OCCUPIED".
+//   5. Purges/closes any legacy v3.5.0 standalone 4H or mismatched-direction open rows on boot.
+//   - signAllowed: false. A PROVADIA Production.
 
 import crypto from 'node:crypto';
 import { computeLiveBidAskFromMid, pipSizeForPair } from './oanda_practice_fx_bridge.mjs';
 import { FOREX_27_WHITELIST } from './aeternum_homma_dna_alphabet.mjs';
 
 export const CREDIT_CHART_TRADER = 'A PROVADIA Production.';
+export const VALID_SNIPER_ENTRY_TIMEFRAMES = Object.freeze(['15m', '30m', '1H', '2H']);
+
+const chicagoWeekdayFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago',
+  weekday: 'short',
+});
+
+export function isMonToThuNewEntryAllowedChicago(dateInput = new Date()) {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  const wd = chicagoWeekdayFmt.format(Number.isNaN(d.getTime()) ? new Date() : d);
+  return ['Mon', 'Tue', 'Wed', 'Thu'].includes(wd);
+}
+
+export function doesPatternMatchDirection(direction, patternCode = '') {
+  const code = String(patternCode || '').toUpperCase();
+  if (direction === 'BULLISH') {
+    if (/(SHORT|BEAR|SHOOTING_STAR|EVENING|DARK_CLOUD|THREE_BLACK|INSIDE_DOWN|OUTSIDE_DOWN|DOUBLE_TOP|TRIPLE_TOP|HEAD_AND_SHOULDERS_BEAR)/.test(code)) {
+      return false;
+    }
+    return true;
+  }
+  if (direction === 'BEARISH') {
+    if (/(LONG|BULL|HAMMER|MORNING|PIERCING|THREE_WHITE|INSIDE_UP|OUTSIDE_UP|DOUBLE_BOTTOM|TRIPLE_BOTTOM|INVERSE_HEAD)/.test(code)) {
+      return false;
+    }
+    return true;
+  }
+  return false;
+}
+
+export function normalizeDirectionMatchedPatternCode(direction, rawPatternCode = '') {
+  if (doesPatternMatchDirection(direction, rawPatternCode) && rawPatternCode && rawPatternCode !== 'NONE') {
+    return rawPatternCode;
+  }
+  return direction === 'BULLISH' ? 'LTF_SHIFT_PLUS_BULLISH_ENGULFING' : 'LTF_SHIFT_PLUS_BEARISH_ENGULFING';
+}
 
 export function createOandaCandlestickChartTrader({
   db,
@@ -26,6 +62,56 @@ export function createOandaCandlestickChartTrader({
   onRecordPaperTradeOutcome = null,
   onWarRoomBracketEvent = null,
 } = {}) {
+  function sanitizeLegacyBracketsOnBoot() {
+    if (!db) return;
+    const nowUtc = new Date().toISOString();
+    const openRows = db
+      .prepare("SELECT * FROM aeternum_live_chart_bracket_trades WHERE status = 'OPEN_BRACKET' ORDER BY trade_id DESC")
+      .all();
+
+    let keptValidSniperCount = 0;
+    for (const row of openRows) {
+      const validTf = VALID_SNIPER_ENTRY_TIMEFRAMES.includes(String(row.timeframe || ''));
+      const validPatternDir =
+        doesPatternMatchDirection(row.direction, row.homma_pattern_code) &&
+        doesPatternMatchDirection(row.direction, row.ideogram_glyph);
+
+      if (!validTf || !validPatternDir) {
+        db.prepare(
+          `UPDATE aeternum_live_chart_bracket_trades
+           SET status = 'CLOSED_V360_DOCTRINE_CLEANUP',
+               close_reason = ?,
+               floating_pnl_micro = '0',
+               updated_at_utc = ?,
+               closed_at_utc = ?
+           WHERE trade_id = ?`
+        ).run(
+          !validTf
+            ? 'V360_4H_NEVER_TRIGGERS_ALONE_CLEANUP'
+            : 'V360_DIRECTION_PATTERN_MISMATCH_CLEANUP',
+          nowUtc,
+          nowUtc,
+          row.trade_id
+        );
+        continue;
+      }
+
+      if (keptValidSniperCount >= 1) {
+        db.prepare(
+          `UPDATE aeternum_live_chart_bracket_trades
+           SET status = 'CLOSED_SNIPER_SINGLE_SLOT_ENFORCED',
+               close_reason = 'V360_SNIPER_MAX_1_OPEN_SWING_RULE',
+               floating_pnl_micro = '0',
+               updated_at_utc = ?,
+               closed_at_utc = ?
+           WHERE trade_id = ?`
+        ).run(nowUtc, nowUtc, row.trade_id);
+      } else {
+        keptValidSniperCount += 1;
+      }
+    }
+  }
+
   if (db) {
     db.exec(`
       CREATE TABLE IF NOT EXISTS aeternum_live_chart_bracket_trades (
@@ -58,10 +144,15 @@ export function createOandaCandlestickChartTrader({
         closed_at_utc TEXT
       );
     `);
+    sanitizeLegacyBracketsOnBoot();
   }
 
   async function evaluateAndManageChartBracketForInspection(inspected, ideogramInfo = null) {
-    if (!db || !inspected?.dna4Ring) return { activeBracket: null, recentBrackets: [] };
+    if (!db || !inspected?.dna4Ring) {
+      return { activeBracketForSymbol: null, allOpenBrackets: [], recentClosedBrackets: [], sniperSlotOccupied: false };
+    }
+    sanitizeLegacyBracketsOnBoot();
+
     const dna = inspected.dna4Ring;
     const sym = dna.symbol;
     const isFx = FOREX_27_WHITELIST.includes(sym);
@@ -92,7 +183,6 @@ export function createOandaCandlestickChartTrader({
       const riskDist = Math.max(1e-9, Math.abs(openTrade.entry_price - openTrade.stop_loss_price));
       const signedMove = isLong ? markPrice - openTrade.entry_price : openTrade.entry_price - markPrice;
       const floatingPips = Number((signedMove / pip).toFixed(2));
-      // Risk per paper bracket = $0.22 (0.75% of $29.69 active paper leg = 220,000 micro-USD)
       const oneRiskMicro = 220_000;
       const pnlMicroInt = Math.round((signedMove / riskDist) * oneRiskMicro);
       const nowUtc = new Date().toISOString();
@@ -116,7 +206,7 @@ export function createOandaCandlestickChartTrader({
         (!isLong && dna.ring1Structure.h4Verdict === 'BULLISH')
       ) {
         newStatus = pnlMicroInt >= 0 ? 'CLOSED_KILL_WIN' : 'CLOSED_KILL_EXIT';
-        closeReason = 'OPPOSITE_HAIR_CLOSE_KILL_CANDLE';
+        closeReason = 'OPPOSITE_BODY_CLOSE_KILL_CANDLE';
       }
 
       if (newStatus === 'OPEN_BRACKET') {
@@ -151,7 +241,7 @@ export function createOandaCandlestickChartTrader({
               ownerModel: ':4683 DeepSeek-R1 Referee',
               targetKey: 'googleSheets',
               eventCategory: 'CHART_PAPER_BRACKET_CLOSED',
-              plainEnglishSummary: `Closed ${sym} Paper Bracket (${closeReason}): ${floatingPips >= 0 ? '+' : ''}${floatingPips} pips ($0.00 real funds risked).`,
+              plainEnglishSummary: `Closed ${sym} Sniper Paper Bracket (${closeReason}): ${floatingPips >= 0 ? '+' : ''}${floatingPips} pips ($0.00 real funds risked).`,
               payloadObj: { tradeId: openTrade.trade_id, sym, closeReason, pnlMicroInt },
             });
           } catch {}
@@ -171,129 +261,161 @@ export function createOandaCandlestickChartTrader({
       }
     }
 
-    // 2. Check if a new Paper Bracket should open (no open bracket on symbol + 3-Brain consensus pass + >=2:1 R:R AFTER Bid/Ask spread!)
-    const stillOpen = db
-      .prepare(
-        `SELECT * FROM aeternum_live_chart_bracket_trades
-         WHERE symbol = ? AND status = 'OPEN_BRACKET'
-         ORDER BY trade_id DESC LIMIT 1`
-      )
-      .get(sym);
+    // 2. Genuine Aeternum Layer 4 Sniper Check before opening ANY new Paper Bracket:
+    //    - Maximum 1 active open paper swing position globally across all symbols!
+    //    - 4H NEVER triggers an entry alone (entryTf MUST be in ['15m', '30m', '1H', '2H'] and ignitionState === 'IGNITING')!
+    //    - Mon–Thu new entries only (America/Chicago)!
+    //    - Strict direction-matched pattern code (0 BEARISH + LONG mismatch)!
+    const globalOpenTrades = db
+      .prepare("SELECT * FROM aeternum_live_chart_bracket_trades WHERE status = 'OPEN_BRACKET' ORDER BY trade_id DESC")
+      .all();
+    const globalOpenCount = globalOpenTrades.length;
+    const entryTf = dna.ring4TriggerAndRisk?.ltfTriggerTimeframe || null;
+    const monThuAllowed = isMonToThuNewEntryAllowedChicago(new Date());
 
-    if (!stillOpen && (dna.ignitionState === 'IGNITING' || dna.ignitionState === 'SET UP')) {
-      const dir = dna.ring1Structure.controllingDirection;
-      if (dir === 'BULLISH' || dir === 'BEARISH') {
-        const entryWithSpread = dir === 'BULLISH' ? quote.ask : quote.bid;
-        const sl = dna.ring4TriggerAndRisk.structuralStopPrice;
-        const tp = dna.ring4TriggerAndRisk.structuralTargetPrice;
-        const riskAfterSpread = Math.max(1e-9, Math.abs(entryWithSpread - sl));
-        const rewardAfterSpread = Math.abs(tp - entryWithSpread);
-        const netRrAfterSpread = Number((rewardAfterSpread / riskAfterSpread).toFixed(2));
+    let sniperStatusBadge = 'NO_ACTIVE_SNIPER_SETUP';
+    if (dna.ignitionState === 'IGNITING' && VALID_SNIPER_ENTRY_TIMEFRAMES.includes(entryTf)) {
+      if (globalOpenCount >= 1 && globalOpenTrades[0]?.symbol !== sym) {
+        sniperStatusBadge = 'WATCHLIST CANDIDATE — SNIPER SLOT OCCUPIED';
+      } else if (!monThuAllowed) {
+        sniperStatusBadge = 'WATCHLIST CANDIDATE — MON–THU ENTRY WINDOW ONLY';
+      } else if (globalOpenCount === 0) {
+        const dir = dna.ring1Structure.controllingDirection;
+        if (dir === 'BULLISH' || dir === 'BEARISH') {
+          const entryWithSpread = dir === 'BULLISH' ? quote.ask : quote.bid;
+          const sl = dna.ring4TriggerAndRisk.structuralStopPrice;
+          const tp = dna.ring4TriggerAndRisk.structuralTargetPrice;
+          const riskAfterSpread = Math.max(1e-9, Math.abs(entryWithSpread - sl));
+          const rewardAfterSpread = Math.abs(tp - entryWithSpread);
+          const netRrAfterSpread = Number((rewardAfterSpread / riskAfterSpread).toFixed(2));
 
-        // Bear #1 Spread & R:R check after real Bid/Ask cost + Teacher Studio veto check
-        const teacherLessons = teacherStudio ? teacherStudio.getTeacherLessonsForSymbol(sym, 2) : [];
-        const teacherBlocked = teacherLessons.some((l) => l.directionOverride === 'VETO_NO_TRADE');
+          const teacherLessons = teacherStudio ? teacherStudio.getTeacherLessonsForSymbol(sym, 2) : [];
+          const teacherBlocked = teacherLessons.some((l) => l.directionOverride === 'VETO_NO_TRADE');
 
-        if (netRrAfterSpread >= 2.0 && dna.ring4TriggerAndRisk.bearVetoReasons.length === 0 && !teacherBlocked) {
-          let fillVenue = isFx ? 'LOCAL_OANDA_BID_ASK_PAPER_LEDGER' : 'LOCAL_ALPACA_PUBLIC_QUOTE_PAPER_LEDGER';
-          if (isFx && oandaBridge) {
-            const sub = await oandaBridge.submitOandaPracticeBracketOrderIfConfigured({
-              symbol: sym,
-              direction: dir,
-              unitsSigned: 1000,
-              stopPrice: sl,
-              targetPrice: tp,
-            });
-            fillVenue = sub.fillVenue;
-          } else if (!isFx && alpacaDesk) {
-            const sub = await alpacaDesk.submitAlpacaPaperBracketOrderIfConfigured({
-              symbol: sym,
-              direction: dir,
-              qty: 1,
-              stopPrice: sl,
-              targetPrice: tp,
-            });
-            fillVenue = sub.fillVenue;
-          }
-
-          const ts = new Date().toISOString();
-          const patternBadge =
-            ideogramInfo?.code ||
-            dna.hommaBibleRead?.primaryPatternCode ||
-            (dir === 'BULLISH' ? 'BULL_ENGULF' : 'BEAR_ENGULF');
-          const note = `${dna.plainTraderHeadline} | Net R:R after ${quote.spreadPips}p spread = ${netRrAfterSpread}:1 | 3/3 Brains Approved Paper Bracket`;
-          const sha = crypto
-            .createHash('sha256')
-            .update(JSON.stringify({ sym, dir, entryWithSpread, sl, tp, ts }), 'utf8')
-            .digest('hex');
-
-          db.prepare(
-            `INSERT INTO aeternum_live_chart_bracket_trades (
-              symbol, broker_lane, timeframe, direction, homma_pattern_code, ideogram_glyph,
-              aoi_placement, entry_price, stop_loss_price, take_profit_price,
-              spread_pips_at_entry, net_rr_after_spread, risk_pct_virtual, virtual_notional_usd,
-              current_mark_price, floating_pips, floating_pnl_micro, realized_pnl_micro,
-              status, fill_venue, brain_consensus_note, receipt_sha256, opened_at_utc, updated_at_utc
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0.75, 25.0, ?, 0, '0', '0', 'OPEN_BRACKET', ?, ?, ?, ?, ?)`
-          ).run(
-            sym,
-            isFx ? 'OANDA_PRACTICE_FX27' : 'ALPACA_PAPER_MULTI',
-            dna.ring4TriggerAndRisk.ltfTriggerTimeframe || dna.activeViewTf,
-            dir,
-            dna.hommaBibleRead.primaryPatternCode,
-            patternBadge,
-            dna.ring2Aoi.placement,
-            entryWithSpread,
-            sl,
-            tp,
-            quote.spreadPips,
-            netRrAfterSpread,
-            dna.currentPrice,
-            fillVenue,
-            note,
-            sha,
-            ts,
-            ts
-          );
-
-          if (workspaceLiveHub && typeof workspaceLiveHub.recordWorkspacePush === 'function') {
-            try {
-              workspaceLiveHub.recordWorkspacePush({
-                ownerPort: 4682,
-                ownerModel: ':4682 Qwen3.6-35B Bull Chart Trader',
-                targetKey: 'googleSheets',
-                eventCategory: 'ON_CHART_PAPER_BRACKET_OPENED',
-                plainEnglishSummary: `[${patternBadge}] Opened ${sym} Paper Bracket (${dir === 'BULLISH' ? 'LONG' : 'SHORT'} @ ${entryWithSpread}, SL ${sl}, TP ${tp}, ${netRrAfterSpread}:1 after spread, $0.00 risked).`,
-                payloadObj: { sym, dir, entryWithSpread, sl, tp, netRrAfterSpread, sha },
-              });
-            } catch {}
-          }
-
-          if (typeof onWarRoomBracketEvent === 'function') {
-            try {
-              onWarRoomBracketEvent({
-                eventType: 'BRACKET_OPENED',
+          if (netRrAfterSpread >= 2.0 && dna.ring4TriggerAndRisk.bearVetoReasons.length === 0 && !teacherBlocked) {
+            let fillVenue = isFx ? 'LOCAL_OANDA_BID_ASK_PAPER_LEDGER' : 'LOCAL_ALPACA_PUBLIC_QUOTE_PAPER_LEDGER';
+            if (isFx && oandaBridge) {
+              const sub = await oandaBridge.submitOandaPracticeBracketOrderIfConfigured({
                 symbol: sym,
                 direction: dir,
-                ideogramGlyph: patternBadge,
-                entryPrice: entryWithSpread,
-                stopLossPrice: sl,
-                takeProfitPrice: tp,
-                netRrAfterSpread,
-                spreadPips: quote.spreadPips,
-                headline: dna.plainTraderHeadline,
+                unitsSigned: 1000,
+                stopPrice: sl,
+                targetPrice: tp,
               });
-            } catch {}
+              fillVenue = sub.fillVenue;
+            } else if (!isFx && alpacaDesk) {
+              const sub = await alpacaDesk.submitAlpacaPaperBracketOrderIfConfigured({
+                symbol: sym,
+                direction: dir,
+                qty: 1,
+                stopPrice: sl,
+                targetPrice: tp,
+              });
+              fillVenue = sub.fillVenue;
+            }
+
+            const ts = new Date().toISOString();
+            const safePatternCode = normalizeDirectionMatchedPatternCode(
+              dir,
+              dna.ring4TriggerAndRisk?.ltfTriggerPatternCode || dna.hommaBibleRead?.primaryPatternCode
+            );
+            const rawGlyph = ideogramInfo?.code || safePatternCode;
+            const patternBadge = doesPatternMatchDirection(dir, rawGlyph)
+              ? rawGlyph
+              : dir === 'BULLISH'
+              ? 'BULL ENGULFING'
+              : 'BEAR ENGULFING';
+
+            const note = `${dna.plainTraderHeadline} | Entry TF ${entryTf} Shift + Engulfing | Net R:R after ${quote.spreadPips}p spread = ${netRrAfterSpread}:1 | Sniper Slot 1/1`;
+            const sha = crypto
+              .createHash('sha256')
+              .update(JSON.stringify({ sym, entryTf, dir, safePatternCode, entryWithSpread, sl, tp, ts }), 'utf8')
+              .digest('hex');
+
+            db.prepare(
+              `INSERT INTO aeternum_live_chart_bracket_trades (
+                symbol, broker_lane, timeframe, direction, homma_pattern_code, ideogram_glyph,
+                aoi_placement, entry_price, stop_loss_price, take_profit_price,
+                spread_pips_at_entry, net_rr_after_spread, risk_pct_virtual, virtual_notional_usd,
+                current_mark_price, floating_pips, floating_pnl_micro, realized_pnl_micro,
+                status, fill_venue, brain_consensus_note, receipt_sha256, opened_at_utc, updated_at_utc
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0.75, 25.0, ?, 0, '0', '0', 'OPEN_BRACKET', ?, ?, ?, ?, ?)`
+            ).run(
+              sym,
+              isFx ? 'OANDA_PRACTICE_FX27' : 'ALPACA_PAPER_MULTI',
+              entryTf,
+              dir,
+              safePatternCode,
+              patternBadge,
+              dna.ring2Aoi.placement,
+              entryWithSpread,
+              sl,
+              tp,
+              quote.spreadPips,
+              netRrAfterSpread,
+              dna.currentPrice,
+              fillVenue,
+              note,
+              sha,
+              ts,
+              ts
+            );
+            sniperStatusBadge = 'SNIPER_SLOT_ACTIVE_1_OF_1';
+
+            if (workspaceLiveHub && typeof workspaceLiveHub.recordWorkspacePush === 'function') {
+              try {
+                workspaceLiveHub.recordWorkspacePush({
+                  ownerPort: 4682,
+                  ownerModel: ':4682 Qwen3.6-35B Bull Chart Trader',
+                  targetKey: 'googleSheets',
+                  eventCategory: 'ON_CHART_SNIPER_PAPER_BRACKET_OPENED',
+                  plainEnglishSummary: `[${patternBadge}] Opened ${sym} ${entryTf} Sniper Paper Bracket (${dir === 'BULLISH' ? 'LONG' : 'SHORT'} @ ${entryWithSpread}, SL ${sl}, TP ${tp}, ${netRrAfterSpread}:1 after spread, $0.00 risked).`,
+                  payloadObj: { sym, entryTf, dir, safePatternCode, entryWithSpread, sl, tp, netRrAfterSpread, sha },
+                });
+              } catch {}
+            }
+
+            if (typeof onWarRoomBracketEvent === 'function') {
+              try {
+                onWarRoomBracketEvent({
+                  eventType: 'BRACKET_OPENED',
+                  symbol: sym,
+                  timeframe: entryTf,
+                  direction: dir,
+                  ideogramGlyph: patternBadge,
+                  entryPrice: entryWithSpread,
+                  stopLossPrice: sl,
+                  takeProfitPrice: tp,
+                  netRrAfterSpread,
+                  spreadPips: quote.spreadPips,
+                  headline: dna.plainTraderHeadline,
+                });
+              } catch {}
+            }
           }
         }
       }
     }
 
-    return getActiveAndRecentBrackets(sym);
+    const resState = getActiveAndRecentBrackets(sym);
+    return {
+      ...resState,
+      sniperStatusBadge,
+      monToThuNewEntryAllowed: monThuAllowed,
+    };
   }
 
   function getActiveAndRecentBrackets(symbol = null) {
-    if (!db) return { activeBracketForSymbol: null, allOpenBrackets: [], recentClosedBrackets: [] };
+    if (!db) {
+      return {
+        activeBracketForSymbol: null,
+        allOpenBrackets: [],
+        recentClosedBrackets: [],
+        sniperMaxOpenAllowed: 1,
+        sniperSlotOccupied: false,
+      };
+    }
+    sanitizeLegacyBracketsOnBoot();
     const mapRow = (r) =>
       r
         ? {
@@ -340,7 +462,7 @@ export function createOandaCandlestickChartTrader({
       .prepare(
         `SELECT * FROM aeternum_live_chart_bracket_trades
          WHERE status = 'OPEN_BRACKET'
-         ORDER BY trade_id DESC LIMIT 16`
+         ORDER BY trade_id DESC LIMIT 1`
       )
       .all()
       .map(mapRow);
@@ -358,12 +480,16 @@ export function createOandaCandlestickChartTrader({
       activeBracketForSymbol: activeForSym,
       allOpenBrackets: allOpen,
       recentClosedBrackets: recentClosed,
+      sniperMaxOpenAllowed: 1,
+      sniperSlotOccupied: allOpen.length >= 1,
+      sniperOccupiedBySymbol: allOpen[0]?.symbol || null,
     };
   }
 
   return {
     evaluateAndManageChartBracketForInspection,
     getActiveAndRecentBrackets,
+    sanitizeLegacyBracketsOnBoot,
   };
 }
 

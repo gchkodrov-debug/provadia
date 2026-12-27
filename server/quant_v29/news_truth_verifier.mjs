@@ -1,6 +1,6 @@
-// PROVADIA Sovereign Glass v3.5.0
+// PROVADIA Sovereign Glass v3.6.0 / v3.7.0
 // Mandatory 4-Rule "How To Use News & Social Correctly" Verification, 100% Plain-English Filter,
-// News-to-Asset Ticker Mapper, & Local 3-Model Ingestion Receipt Builder
+// Full HTML-Entity Decoder, Lifestyle-Fluff Rejector, Plain Directional Call & 3-Model Ingestion Receipt Builder
 // File: /root/provadia-forge/server/quant_v29/news_truth_verifier.mjs
 //
 // Enforces all 4 deterministic constitutional rules + strict 100% Plain-English / Zero-CJK guarantee
@@ -33,19 +33,90 @@ export function stripAllCjkCharacters(rawInput) {
 }
 
 /**
+ * Decodes 100% of decimal (`&#8217;`), hex (`&#x2019;`, `&#x2014;`), and named HTML/XML entities
+ * (including double-escaped `&amp;#x2019;`) into clean ASCII punctuation so 0 `&#...;` entity strings ever leak.
+ */
+export function decodeAllHtmlEntitiesToPlainAscii(rawInput = '') {
+  if (rawInput === null || rawInput === undefined) return '';
+  let s = String(rawInput).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+
+  const mapCodePoint = (cp) => {
+    if (!Number.isFinite(cp) || cp <= 0 || cp > 0x10ffff) return ' ';
+    if (cp === 0x2018 || cp === 0x2019 || cp === 0x201a || cp === 0x2032 || cp === 0x02bc || cp === 0x0060 || cp === 0x00b4) return "'";
+    if (cp === 0x201c || cp === 0x201d || cp === 0x201e || cp === 0x2033 || cp === 0x00ab || cp === 0x00bb) return '"';
+    if (cp === 0x2013 || cp === 0x2014 || cp === 0x2015 || cp === 0x2212) return ' — ';
+    if (cp === 0x2026) return '...';
+    if (cp === 0x00a0 || cp === 0x2009 || cp === 0x2002 || cp === 0x2003) return ' ';
+    if (cp === 0x2022 || cp === 0x00b7) return ' • ';
+    if (cp >= 0x20 && cp <= 0x7e) return String.fromCharCode(cp);
+    if (cp >= 0xa1 && cp <= 0x024f) {
+      try {
+        return String.fromCodePoint(cp);
+      } catch {
+        return '';
+      }
+    }
+    return ' ';
+  };
+
+  // Two passes handle double-encoded RSS entities such as `&amp;#x2019;`
+  for (let pass = 0; pass < 2; pass++) {
+    s = s
+      .replace(/&amp;/gi, '&')
+      .replace(/&#x([0-9a-fA-F]{1,6});?/g, (_, hex) => mapCodePoint(parseInt(hex, 16)))
+      .replace(/&#([0-9]{1,7});?/g, (_, dec) => mapCodePoint(parseInt(dec, 10)))
+      .replace(/&(rsquo|lsquo|apos|sbquo);/gi, "'")
+      .replace(/&(rdquo|ldquo|quot|bdquo|laquo|raquo);/gi, '"')
+      .replace(/&(mdash|ndash|minus);/gi, ' — ')
+      .replace(/&hellip;/gi, '...')
+      .replace(/&(nbsp|thinsp|ensp|emsp);/gi, ' ')
+      .replace(/&(bull|middot);/gi, ' • ')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>');
+  }
+  // Final safety sweep so zero stray `&#...` fragments ever remain
+  s = s.replace(/&#x?[0-9a-fA-F]+;?/g, '');
+  return s;
+}
+
+const LIFESTYLE_OPED_FLUFF_REGEX =
+  /\b(529\s+plan|my\s+(?:nephew|niece|husband|wife|mother|father|sister|brother|son|daughter|partner|neighbor|in-laws?|fiance|boyfriend|girlfriend)|adopted\s+a|\bdog\b|\bcat\b|\bpuppy\b|\bpet\b|moneyist|dear\s+quentin|dear\s+abby|gambler'?s\s+fallacy|horoscope|astrology|lottery|powerball|mega\s+millions|wedding|divorce|alimony|prenup|inheritance|estate\s+plan|401\(k\)\s+rollover|roth\s+ira\s+conversion|medicare\s+part|social\s+security\s+claiming|coupon|grocery\s+bill|dating|recipe|cookbook|celebrity|red\s+carpet|box\s+office|oscars|grammys|nfl|nba|mlb|nhl|super\s+bowl|world\s+cup)\b/i;
+
+const MARKET_MOVING_MACRO_FX_CRYPTO_REGEX =
+  /\b(fed|federal\s+reserve|fomc|ecb|boj|boe|rba|snb|boc|rbnz|central\s+bank|rate|rates|interest|inflation|cpi|ppi|pce|gdp|payroll|nfp|unemployment|jobs|treasury|yield|yields|bond|bonds|bund|gilt|dollar|usd|euro|eur|yen|jpy|pound|sterling|gbp|franc|chf|loonie|cad|aussie|aud|kiwi|nzd|forex|currency|currencies|gold|xau|bullion|silver|oil|crude|wti|brent|opec|energy|lng|tariff|tariffs|sanctions?|trade\s+war|conflict|ceasefire|strait|geopolitic|s&p|nasdaq|dow|equities|stocks|wall\s+street|earnings|nvidia|nvda|apple|aapl|chip|semiconductor|bitcoin|btc|ethereum|eth|solana|sol|crypto|defi|tvl|exploit|liquidity|dex|etf|sec\b|cftc|bls)\b/i;
+
+/**
+ * Rejects personal-finance / lifestyle / advice-column fluff stories (e.g. 529-plan/dog op-eds)
+ * and keeps strictly real market-moving macro, FX, commodity, equity-index, and crypto wires.
+ */
+export function isMarketMovingMacroFxCryptoNews(rawTitle = '', rawSummary = '', sourceCode = '') {
+  const decoded = decodeAllHtmlEntitiesToPlainAscii(`${String(rawTitle || '')} ${String(rawSummary || '')}`)
+    .replace(/<[^>]+>/g, ' ')
+    .trim();
+  if (decoded.length < 12) return false;
+  if (LIFESTYLE_OPED_FLUFF_REGEX.test(decoded)) return false;
+  const code = String(sourceCode || '').toUpperCase();
+  if (['FEDERAL_RESERVE', 'ECB_OFFICIAL', 'BLS_MACRO', 'SEC_OFFICIAL', 'DEFILLAMA_VERIFIED_EXPLOITS', 'DEFILLAMA_CHAIN_TVL'].includes(code)) {
+    return true;
+  }
+  return MARKET_MOVING_MACRO_FX_CRYPTO_REGEX.test(decoded);
+}
+
+/**
  * Returns true strictly when an incoming feed headline/summary is plain English text
- * (0 CJK / Cyrillic / Arabic / Hangul characters and >=60% ASCII Latin letters).
+ * (0 CJK / Cyrillic / Arabic / Hangul characters and >=85% ASCII Latin letters) AND not lifestyle fluff.
  */
 export function isPlainEnglishHeadlineText(rawTitle = '', rawSummary = '') {
-  const combined = `${String(rawTitle || '')} ${String(rawSummary || '')}`
+  const combined = decodeAllHtmlEntitiesToPlainAscii(`${String(rawTitle || '')} ${String(rawSummary || '')}`)
     .replace(/<[^>]+>/g, ' ')
     .replace(/https?:\/\/\S+/gi, ' ')
     .trim();
   if (combined.length < 8) return false;
   if (CJK_CHAR_REGEX.test(combined)) return false;
   if (NON_ENGLISH_SCRIPT_REGEX.test(combined)) return false;
+  if (LIFESTYLE_OPED_FLUFF_REGEX.test(combined)) return false;
 
-  const lettersOnly = combined.replace(/[\s0-9.,:;!?'"()[\]{}\-_/\\+&%$#@*=|~`<>]/g, '');
+  const lettersOnly = combined.replace(/[\s0-9.,:;!?'"()[\]{}\-_/\\+&%$#@*=|~`<>—•]/g, '');
   if (lettersOnly.length < 5) return false;
   const asciiLatinCount = (lettersOnly.match(/[A-Za-z]/g) || []).length;
   return asciiLatinCount / lettersOnly.length >= 0.85;
@@ -130,17 +201,8 @@ export function sanitizeExternalTextRule4(rawInput, maxLen = 240) {
   let redactionsCount = 0;
   let injectionTokensStripped = 0;
 
-  // Decode basic HTML entities & strip all HTML/XML tags
-  s = s
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;|&#x27;|&#8217;/g, "'")
-    .replace(/&#8211;|&#8212;|&mdash;|&ndash;/g, ' - ')
-    .replace(/&lt;/g, ' ')
-    .replace(/&gt;/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/<[^>]+>/g, ' ');
+  // Decode 100% of decimal, hex, and named HTML entities & strip all HTML/XML tags
+  s = decodeAllHtmlEntitiesToPlainAscii(s).replace(/<[^>]+>/g, ' ');
 
   // Strip 100% of CJK and non-Latin script blocks
   s = s.replace(CJK_GLOBAL_REGEX, '');
@@ -346,10 +408,26 @@ export function evaluateAntiShillOrderbookLawRule2({
  */
 export function inferAffectedAssetsFromEnglishText(headlineText = '', category = 'FINANCIAL_MACRO_WIRE') {
   const t = String(headlineText || '').toLowerCase();
+  const upper = String(headlineText || '').toUpperCase();
   const matched = [];
   const pushUnique = (sym) => {
     if (!matched.includes(sym)) matched.push(sym);
   };
+
+  // Explicit 27-Forex pair match first (e.g. EURCAD, EUR/CAD, EUR_CAD)
+  const fx27Check = [
+    'EURUSD','GBPUSD','USDJPY','USDCHF','USDCAD','AUDUSD','NZDUSD',
+    'EURGBP','EURJPY','EURCHF','EURCAD','EURAUD','EURNZD',
+    'GBPJPY','GBPCHF','GBPCAD','GBPAUD','GBPNZD',
+    'AUDJPY','AUDCHF','AUDCAD','AUDNZD',
+    'NZDJPY','NZDCHF','NZDCAD','CADJPY','CHFJPY'
+  ];
+  for (const fx of fx27Check) {
+    const b = fx.slice(0, 3);
+    const q = fx.slice(3, 6);
+    const rx = new RegExp(`\\b${b}[/_-]?${q}\\b`);
+    if (rx.test(upper)) pushUnique(`${b}_${q}`);
+  }
 
   if (/\b(nvidia|nvda|ai\s+chip|gpu|semiconductor|blackwell|datacenter|chipmaker)\b/.test(t)) {
     pushUnique('NVDA');
@@ -475,8 +553,66 @@ export function buildModelIngestionReceipt({
   };
 }
 
+function normalizeTickerToChartSymbol(rawSym = 'EURUSD') {
+  const s = String(rawSym || 'EURUSD').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (s === 'BTC') return 'BTCUSD';
+  if (s === 'ETH') return 'ETHUSD';
+  if (s === 'SOL') return 'SOLUSD';
+  if (s === 'WTICOUSD') return 'USDCAD';
+  if (s === 'XAGUSD') return 'XAUUSD';
+  return s || 'EURUSD';
+}
+
 /**
- * Full 4-Rule Pipeline Wrapper + Asset Mapping + Model Ingestion Receipt.
+ * Computes the mandatory plain-English directional call for every news wire item:
+ *   e.g. "News lean: pushes EURCAD DOWN — SHORT lean (context only, not an entry)"
+ */
+export function computePlainEnglishNewsDirectionalLean({
+  cleanTitle = '',
+  cleanSummary = '',
+  affectedAssets = [],
+  targetSymbolOverride = null,
+} = {}) {
+  const txt = `${String(cleanTitle || '')} ${String(cleanSummary || '')}`.toLowerCase();
+  const sym = normalizeTickerToChartSymbol(targetSymbolOverride || affectedAssets[0] || 'EURUSD');
+
+  const bullishWords =
+    /\b(surge|surges|rally|rallies|gain|gains|jump|jumps|climb|climbs|beat|beats|hawkish|rate\s+hike|higher\s+inflation|hot\s+cpi|inflow|inflows|record\s+high|strong|stronger|rebound|upgrade|expansion|boom|adoption|breakout|approval|approved)\b/;
+  const bearishWords =
+    /\b(drop|drops|fall|falls|slump|slumps|slide|slides|slip|slips|decline|declines|dovish|rate\s+cut|recession|slowdown|tariff|tariffs|sanctions?|war|strike|conflict|exploit|hack|drained|outage|halt|sell[\s-]?off|crash|weak|weaker|deficit|lawsuit|probe|warning|pressure|outflow)\b/;
+
+  const usdStrong =
+    /\b(fed\s+hawkish|stronger\s+dollar|dollar\s+rises|dollar\s+gains|treasury\s+yields?\s+rise|hot\s+us\s+cpi|strong\s+payrolls?)\b/.test(txt);
+  const oilStrong = /\b(oil\s+rises|oil\s+surges|crude\s+jumps|opec\s+cut|strait\s+tension)\b/.test(txt);
+
+  let pushesUp = true;
+  if (sym.length === 6 && /^[A-Z]{6}$/.test(sym) && sym !== 'BTCUSD' && sym !== 'ETHUSD' && sym !== 'SOLUSD' && sym !== 'XAUUSD') {
+    const base = sym.slice(0, 3);
+    const quote = sym.slice(3, 6);
+    if (usdStrong && quote === 'USD') pushesUp = false;
+    else if (usdStrong && base === 'USD') pushesUp = true;
+    else if (oilStrong && quote === 'CAD') pushesUp = false; // stronger CAD pushes EURCAD / USDCAD DOWN
+    else if (oilStrong && base === 'CAD') pushesUp = true;
+    else if (bearishWords.test(txt) && !bullishWords.test(txt)) pushesUp = false;
+    else if (bullishWords.test(txt)) pushesUp = true;
+    else pushesUp = base === 'USD' || quote === 'JPY' ? false : true;
+  } else {
+    if (bearishWords.test(txt) && !bullishWords.test(txt)) pushesUp = false;
+    else pushesUp = true;
+  }
+
+  const moveWord = pushesUp ? 'UP' : 'DOWN';
+  const sideWord = pushesUp ? 'LONG' : 'SHORT';
+  return {
+    symbol: sym,
+    directionMove: moveWord,
+    leanSide: sideWord,
+    plainCall: `News lean: pushes ${sym} ${moveWord} — ${sideWord} lean (context only, not an entry)`,
+  };
+}
+
+/**
+ * Full 4-Rule Pipeline Wrapper + Asset Mapping + Plain News Directional Call + Model Ingestion Receipt.
  */
 export function verifyAndClassifyExternalItem({
   rawTitle = '',
@@ -506,6 +642,11 @@ export function verifyAndClassifyExternalItem({
   });
 
   const affectedAssets = inferAffectedAssetsFromEnglishText(combinedClean, category);
+  const dirLean = computePlainEnglishNewsDirectionalLean({
+    cleanTitle: sanTitle.cleanText,
+    cleanSummary: sanSummary.cleanText,
+    affectedAssets,
+  });
   const receipt = buildModelIngestionReceipt({
     cleanTitle: sanTitle.cleanText,
     cleanSummary: sanSummary.cleanText,
@@ -521,10 +662,12 @@ export function verifyAndClassifyExternalItem({
     tier,
     cleanTitle: sanTitle.cleanText,
     cleanSummary: sanSummary.cleanText,
+    newsDirectionalCall: dirLean.plainCall,
+    newsDirectionalMeta: dirLean,
     timestampUtc: receipt.publishedAtUtc,
     timestampCentral: receipt.publishedAtCentral,
     affectedAssets,
-    primaryAsset: affectedAssets[0] || 'EUR_USD',
+    primaryAsset: dirLean.symbol,
     modelIngestionReceipt: receipt,
     redactionsCount: sanTitle.redactionsCount + sanSummary.redactionsCount,
     injectionTokensStripped: sanTitle.injectionTokensStripped + sanSummary.injectionTokensStripped,
@@ -584,7 +727,9 @@ export function runFourRuleTruthVerifierSelfTests() {
 
   const englishCheckOk =
     isPlainEnglishHeadlineText('Federal Reserve holds benchmark rate steady amid inflation watch') === true &&
-    isPlainEnglishHeadlineText(String.fromCharCode(0x63a0, 0x58c1, 0x8ee2)) === false;
+    isPlainEnglishHeadlineText(String.fromCharCode(0x63a0, 0x58c1, 0x8ee2)) === false &&
+    isMarketMovingMacroFxCryptoNews('I put $1,000 in a 529 plan for my nephew and his mother adopted a dog') === false &&
+    !/&#x?[0-9a-fA-F]+;/.test(decodeAllHtmlEntitiesToPlainAscii('Why history&#x2019;s rate hike &#x2014; &amp;#x2019; matters'));
 
   const passed =
     t1 === SOURCE_TIERS.TIER_1 &&
@@ -617,6 +762,9 @@ export default {
   SOURCE_TIERS,
   CJK_CHAR_REGEX,
   stripAllCjkCharacters,
+  decodeAllHtmlEntitiesToPlainAscii,
+  isMarketMovingMacroFxCryptoNews,
+  computePlainEnglishNewsDirectionalLean,
   isPlainEnglishHeadlineText,
   formatWireTimestampsUtcAndCentral,
   inferAffectedAssetsFromEnglishText,

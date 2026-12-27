@@ -23,6 +23,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
+import { computeStage1TrialDayStatus } from './stage1_calendar_day_counter.mjs';
 
 export const CREDIT_CHRONICLE = 'A PROVADIA Production.';
 export const STAGE_1_START_UTC = '2026-12-26T00:00:00Z';
@@ -316,14 +317,21 @@ export function createDailyChronicleAndR1Learner({
 
   purgeSyntheticDay0AndSeedHonestFixtures();
   resealChronicleHashChainFromDay1();
-  if (Number(db.prepare('SELECT COUNT(*) AS c FROM daily_protocol_chronicle').get()?.c || 0) === 0) {
+  const bootTrialStatus = computeStage1TrialDayStatus(new Date());
+  const hasTodayChicagoRow = db
+    .prepare('SELECT 1 FROM daily_protocol_chronicle WHERE calendar_date_utc = ? LIMIT 1')
+    .get(bootTrialStatus.currentDateChicago);
+  if (!hasTodayChicagoRow) {
     const dec25 = readVerified2026Dec25OkxSolCloseMicro();
+    const priorRow = db
+      .prepare('SELECT * FROM daily_protocol_chronicle ORDER BY calendar_date_utc DESC LIMIT 1')
+      .get();
     upsertTodayChronicleFromLiveTelemetry({
       executionMode: 'PAPER_REAL_CHAIN',
-      solUsdMicro: dec25.closeMicro,
-      poolLamports: '1056276626',
-      solanaSlot: 486252000,
-      chain777111Block: 51,
+      solUsdMicro: priorRow?.sol_usd_micro || dec25.closeMicro,
+      poolLamports: priorRow?.provadia_pool_lamports || '1056276626',
+      solanaSlot: priorRow?.solana_slot || 486252000,
+      chain777111Block: priorRow?.chain777111_block || 51,
       verifiedContracts: 22,
     });
   }
@@ -376,10 +384,10 @@ con.close()
     outcomesStats = null,
     l2SlippageBps = 1.6,
   } = {}) {
-    const todayDate = new Date().toISOString().slice(0, 10);
-    const startMs = Date.parse(STAGE_1_START_UTC);
-    const dayIndex = Math.max(1, Math.floor((Date.now() - startMs) / 86_400_000) + 1);
-    const stage1ReadinessPct = Math.min(100, Math.max(7, Math.round((Math.min(dayIndex, 14) / 14) * 100)));
+    const liveTrialDay = computeStage1TrialDayStatus(new Date());
+    const todayDate = liveTrialDay.currentDateChicago;
+    const dayIndex = liveTrialDay.actualDay;
+    const stage1ReadinessPct = liveTrialDay.stage1ReadinessPct;
 
     // Never accept stale 188.40 / 189.25 or 85.42B synthetic defaults
     const dec25Candle = readVerified2026Dec25OkxSolCloseMicro();
@@ -419,7 +427,7 @@ con.close()
 
     const solTodayUsd = (Number(cleanSolMicro) / 1e6).toFixed(2);
     const synthesis =
-      `GENESIS_ANCHOR (Day ${dayIndex} of 14 Stage 1 Paper Trial, ${todayDate}): Live OKX SOL/USDT $${solTodayUsd} ` +
+      `STAGE_1_CHRONICLE (${liveTrialDay.titleBadge} Stage 1 Paper Trial, ${todayDate} America/Chicago): Live OKX SOL/USDT $${solTodayUsd} ` +
       `(vs verified 2026-12-25 OKX closing candle $${dec25Candle.closeUsd}), File 195 Solana Pool Genesis Anchor ${cleanPoolLamports} lamports, ` +
       `22/22 Chain 777111 smart contracts verified at block #${chain777111Block}. ${aborts} sub-hurdle ticks parked into liquid yield ($0.00 risked).`;
 
@@ -745,25 +753,33 @@ con.close()
     const preventedCount = mistakes.reduce((a, m) => a + Number(m.prevented_hits || 0), 0);
     const chainIntegrity = verifyChronicleSha256Chain();
 
-    const dayElapsedNum = today ? Math.max(1, Number(today.day_index || 1)) : 1;
+    const liveTrialDay = computeStage1TrialDayStatus(new Date());
+    const dayElapsedNum = liveTrialDay.dayNumber;
     return {
       ok: true,
-      version: '3.5.0',
+      version: '3.7.0',
       credit: CREDIT_CHRONICLE,
       retentionPolicy: 'FOREVER_APPEND_ONLY_HASH_CHAINED',
       syntheticDay0Purged: !days.some((d) => d.day_index === 0 || d.sol_usd_micro === '188400000' || d.provadia_pool_lamports === '85420000000'),
       chronicleHashChain: chainIntegrity,
       brain3ModelLabel:
         'Brain #3 (:4683 DeepSeek-R1-Distill-Qwen-1.5B • Stock Public Base — Pre-RunPod Fine-Tune, 6/50 Blind)',
+      stage1TrialDayStatus: liveTrialDay,
       stageLifecycle: {
-        activeStageBanner: `ACTIVE STAGE: STAGE 1 — GENESIS_ANCHOR (DAY ${dayElapsedNum} OF 14 REAL-CHAIN PAPER TESTING MODE)`,
+        activeStageBanner: liveTrialDay.activeStageBanner,
+        chronicleCounterBadge: liveTrialDay.chronicleCounterBadge,
+        upperBadge: liveTrialDay.upperBadge,
+        titleBadge: liveTrialDay.titleBadge,
         stageNumber: 1,
         startedAtUtc: STAGE_1_START_UTC,
+        genesisDateChicago: liveTrialDay.genesisDateChicago,
+        currentDateChicago: liveTrialDay.currentDateChicago,
         dayElapsed: dayElapsedNum,
+        actualDayElapsed: liveTrialDay.actualDay,
         totalStageDays: 14,
         executionMode: today?.execution_mode || 'PAPER_REAL_CHAIN',
         liveCapitalRiskedUsd: '0.00',
-        stage1GraduationReadinessPct: today?.stage1_readiness_pct ?? 7,
+        stage1GraduationReadinessPct: liveTrialDay.stage1ReadinessPct,
         roadmapStages: [
           { stage: 1, name: '14-Day Real-Chain Paper Testing Mode', status: 'ACTIVE', capitalRiskedUsd: '0.00' },
           { stage: 2, name: 'Micro-Live $60.39 Canary ($29.69 SOL Leg + $3.00 Gas Cushion)', status: 'LOCKED_AWAITING_14D_GRADUATION' },

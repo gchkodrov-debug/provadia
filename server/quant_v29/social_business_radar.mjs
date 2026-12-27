@@ -196,7 +196,7 @@ export function createFivePlatformSocialAndBusinessRadar({
         if (!u) continue;
         try {
           const xml = await fetchTextSafe(u, 7000);
-          const parsed = parseRssItemsPermissive(xml, 3);
+          const parsed = parseRssItemsPermissive(xml, 4, isTrackB ? '' : qSpec.platform);
           if (parsed.length > 0) {
             rawItems = parsed;
             break;
@@ -228,11 +228,11 @@ export function createFivePlatformSocialAndBusinessRadar({
           platform: qSpec.platform,
           outletName: qSpec.outletName,
           headlineSummary:
-            verified.cleanSummary &&
+            (verified.cleanSummary &&
             verified.cleanSummary.length > 14 &&
             verified.cleanSummary !== verified.cleanTitle
-              ? `${verified.cleanTitle} — ${verified.cleanSummary.slice(0, 140)}`
-              : verified.cleanTitle,
+              ? `${verified.cleanTitle} — ${verified.cleanSummary.slice(0, 130)}`
+              : verified.cleanTitle) + ` | ${verified.newsDirectionalCall}`,
           track: isTrackB ? 'TRACK_B_BUSINESS_DEMAND' : 'TRACK_A_BLOCKCHAIN_CHATTER',
           focusCategory: isTrackB ? qSpec.focus : 'Public English Social Market Chatter',
           ...verified,

@@ -79,6 +79,11 @@ import { createOandaPracticeFxBridge } from '../../../server/quant_v29/oanda_pra
 import { createAlpacaPaperAndStream6Desk } from '../../../server/quant_v29/alpaca_paper_ai_bridge.mjs';
 import { createFounderTeacherDnaStudio } from '../../../server/quant_v29/founder_teacher_dna_studio.mjs';
 import { createOandaCandlestickChartTrader } from '../../../server/quant_v29/oanda_candlestick_chart_trader.mjs';
+import { createOandaTradingViewMcpBridge } from '../../../server/quant_v29/oanda_tradingview_mcp_bridge.mjs';
+import {
+  computeStage1TrialDayStatus,
+  runStage1DayRolloverUnitTests,
+} from '../../../server/quant_v29/stage1_calendar_day_counter.mjs';
 import {
   TWELVE_ENGLISH_CANDLE_TAGS,
   resolveEnglishPatternTagForInspect,
@@ -94,7 +99,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '3.5.0';
+export const VERSION = '3.7.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -2690,6 +2695,12 @@ export function createSovereignQuantV25Service(options = {}) {
   });
   aeternumSwingEngineRef = aeternumSwingEngineV310;
 
+  const oandaTradingViewMcpV36 = createOandaTradingViewMcpBridge({
+    aeternumEngine: aeternumSwingEngineV310,
+    oandaPracticeBridge: oandaPracticeBridgeV34,
+    chartTrader: oandaChartTraderV34,
+  });
+
   const multiTask4DaemonPipelineV34 = createMultiTask4DaemonPipeline({
     pinnedSystemPrompt: QUANT_PINNED_SYSTEM_PROMPT_V261,
     aeternumEngine: aeternumSwingEngineV310,
@@ -2826,7 +2837,7 @@ export function createSovereignQuantV25Service(options = {}) {
     );
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; connect-src 'self' https://provadiacoin.com https://api.provadiacoin.com https://rpc.provadiacoin.com http://127.0.0.1:8577 http://127.0.0.1:4572; media-src 'self' https: http:; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+      "default-src 'self' https://s3.tradingview.com https://*.tradingview.com; connect-src 'self' https://provadiacoin.com https://api.provadiacoin.com https://rpc.provadiacoin.com http://127.0.0.1:8577 http://127.0.0.1:4572 https://s3.tradingview.com https://*.tradingview.com; frame-src 'self' https://s3.tradingview.com https://*.tradingview.com; style-src 'self' 'unsafe-inline' https://s3.tradingview.com https://*.tradingview.com; img-src 'self' data: https:; media-src 'self' https: http:; script-src 'self' 'unsafe-inline' https://s3.tradingview.com https://*.tradingview.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
     );
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -3079,10 +3090,12 @@ export function createSovereignQuantV25Service(options = {}) {
     ];
     const sovereignArsenal9 = sovereignArsenal11.slice(0, 9);
 
+    const stage1TrialDayStatus = computeStage1TrialDayStatus(new Date());
     return {
       ok: true,
       version: VERSION,
-      operation: 'OPERATION_SOVEREIGN_GLASS_V2_9_6_PLAIN_ENGLISH_TOP_PROFIT_BAR',
+      operation: 'OPERATION_SOVEREIGN_GLASS_V3_7_0_AETERNUM_TRADINGVIEW_AND_AUTO_DAY_COUNTER',
+      stage1TrialDayStatus,
       credit: CREDIT,
       spendUsd: '0.00',
       isForSale: false,
@@ -3475,10 +3488,12 @@ export function createSovereignQuantV25Service(options = {}) {
       `Day-1 Wallet Start: $${day1WalletStartUsd} -> Live On-Chain Wallet Value Now: $${walletMtm.totalUsd} ` +
       `(Market Price Change Only; $${tradedDollarStr === '0.00' ? '0.00' : walletMtm.totalUsd} Traded)`;
 
+    const stage1TrialDayStatus = computeStage1TrialDayStatus(new Date());
     return {
       ok: true,
       version: VERSION,
       gate: 'G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION',
+      stage1TrialDayStatus,
       executionMode,
       signAllowed: false,
       todayDateUtc: stats.todayDateUtc,
@@ -3525,7 +3540,9 @@ export function createSovereignQuantV25Service(options = {}) {
   async function handleHttpRequest(req, res, urlArg, pathnameArg) {
     const url = urlArg || new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
     const rawP = (pathnameArg || url.pathname || '/').replace(/\/+$/, '') || '/';
-    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|30[0-9]?|31[0-9]?|32[0-9]?|33[0-9]?|34[0-9]?|35[0-9]?)(?=\/|$)/, '/api/quant/v25');
+    const p = rawP
+      .replace(/^\/api\/quant\/mcp(?=\/|$)/, '/api/quant/v25/mcp')
+      .replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|3[0-9]{1,2})(?=\/|$)/, '/api/quant/v25');
 
     if (!p.startsWith('/api/quant/v25')) {
       return false;
@@ -3777,13 +3794,16 @@ export function createSovereignQuantV25Service(options = {}) {
       }
 
       if (p === '/api/quant/v25/aeternum/inspect') {
-        const symbol = String(url.searchParams.get('symbol') || 'BTCUSD').trim().toUpperCase().slice(0, 16);
+        const symbol = String(url.searchParams.get('symbol') || 'EURCAD').trim().toUpperCase().slice(0, 16);
         const tf = String(url.searchParams.get('tf') || '4H').trim().slice(0, 8);
         const askBrains = url.searchParams.get('brains') === '1';
+        const includeMarkers = url.searchParams.get('includeMarkers') === '1';
+        const preBrackets = oandaChartTraderV34.getActiveAndRecentBrackets(symbol);
         const inspected = await aeternumSwingEngineV310.inspectAssetWorkstation({
           symbol,
           timeframe: tf,
           askLive3Brains: askBrains,
+          sniperOccupiedBySymbol: preBrackets.sniperOccupiedBySymbol,
         });
         const oandaBook = await oandaPracticeBridgeV34.fetchOandaOrderBookAndQuote({
           symbol,
@@ -3796,18 +3816,34 @@ export function createSovereignQuantV25Service(options = {}) {
           inspected,
           englishPatternTag
         );
-        const clean2dEnglishMarkers = buildClean2dEnglishCandleMarkers(inspected.closedCandles || []);
+        const clean2dEnglishMarkers = includeMarkers ? buildClean2dEnglishCandleMarkers(inspected.closedCandles || []) : [];
         return sendJson(req, res, 200, {
           ...inspected,
+          defaultChartMarkersCount: 0,
           englishPatternTag,
           clean2dEnglishMarkers,
           oandaQuoteAndOrderBook: oandaBook,
           activeChartBracket: bracketState.activeBracketForSymbol,
           allOpenBrackets: bracketState.allOpenBrackets,
           recentClosedBrackets: bracketState.recentClosedBrackets,
+          sniperBracketState: bracketState,
           teacherLessons: founderTeacherStudioV34.getTeacherLessonsForSymbol(symbol, 10),
           teacherPromptDigest: founderTeacherStudioV34.build3BrainPriorityOverridePromptDigest(symbol),
         });
+      }
+
+      if (p === '/api/quant/v25/mcp/oanda-tradingview') {
+        const tool = String(url.searchParams.get('tool') || 'inspect_oanda_tradingview_chart').trim();
+        const symbol = String(url.searchParams.get('symbol') || 'OANDA:EURCAD').trim().slice(0, 28);
+        const timeframe = String(url.searchParams.get('tf') || url.searchParams.get('timeframe') || '4H').trim().slice(0, 8);
+        const hostParam = String(url.searchParams.get('host') || '').trim().replace(/[^A-Za-z0-9.-]/g, '');
+        const out = await oandaTradingViewMcpV36.executeMcpQuery({
+          tool,
+          symbol,
+          timeframe,
+          targetOriginUrl: hostParam ? `https://${hostParam}` : null,
+        });
+        return sendJson(req, res, out.httpStatus || 200, out);
       }
 
       if (p === '/api/quant/v25/aeternum/broker-sandbox-check') {
@@ -3878,7 +3914,7 @@ export function createSovereignQuantV25Service(options = {}) {
 
         const reads = btcInsp.threeBrainPlainTraderReads || {};
         const twinsList = btcInsp.historical10YearTwins?.twins || [];
-        const headlineRx = /^\[[A-Z0-9]+\s•\s(?:LONG|SHORT|WAIT)\s•\s(?:W|D|4H|3H|2H|1H|30m|15m|5m)\]\s/;
+        const headlineRx = /^\[[A-Z0-9]+\s•\s(?:LONG|SHORT|WAIT)\s•\s(?:W|D|4H|3H|2H|1H|30m|15m|5m|1m)\]\s/;
         let sw143MeasuredMs = Number(btcInsp.dna4Ring?.sw143Hdc10016?.elapsedMs ?? 99);
         if (sw143MeasuredMs >= 5) {
           const freshHdc = runGateG47LiveVerification();
@@ -4066,13 +4102,13 @@ export function createSovereignQuantV25Service(options = {}) {
           (JSON.stringify(brackets).match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) || []).length;
         const g69Passed = Boolean(cjkMatchesInSourceCount === 0 && liveApiCjkCount === 0);
 
-        // G70 (v3.5.0): Zero media-stream tags, zero station-directory calls, zero 7th-tab DOM elements
+        // G70 (v3.5.0+): Zero media-stream tags, zero station-directory calls, zero 4D-Kanji DOM elements
         const portalHtmlTxt = fs.existsSync(path.join(repoRoot, 'founder_private_web3_portal.html'))
           ? fs.readFileSync(path.join(repoRoot, 'founder_private_web3_portal.html'), 'utf8')
           : '';
         const audRx = new RegExp('<\\s*' + 'aud' + 'io\\b', 'i');
         const rbRx = new RegExp('radio' + '-browser', 'i');
-        const t7Rx = new RegExp('4D\\s+HYPER-' + 'CANDLESTICKS|\\bid=["\']tab' + 'Btn7["\']|\\bid=["\']tab' + 'Pane7["\']|\\bid=["\']hyper4d' + 'SurferCanvas["\']', 'i');
+        const t7Rx = new RegExp('4D\\s+HYPER-' + 'CANDLESTICKS|\\bid=["\']hyper4d' + 'SurferCanvas["\']', 'i');
         const hasAudioTag = audRx.test(portalHtmlTxt);
         const hasRadioBrowser =
           rbRx.test(portalHtmlTxt) ||
@@ -4184,6 +4220,131 @@ export function createSovereignQuantV25Service(options = {}) {
             laneBTicks: pipeSnap.lanes.LANE_B.ticksCompleted,
             laneCTicks: pipeSnap.lanes.LANE_C.ticksCompleted,
             totalAssets36Count: ov.totalAssetsCount,
+          },
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/v360-gates-live-probe' || p === '/api/quant/v25/v370-gates-live-probe' || p === '/api/quant/v25/v360-v370-gates-live-probe') {
+        const studyReceiptPath = path.join(repoRoot, 'proofs/v25_quant/AETERNUM_REPO_STUDY_RECEIPT.json');
+        let studyDoc = null;
+        try {
+          if (fs.existsSync(studyReceiptPath)) studyDoc = JSON.parse(fs.readFileSync(studyReceiptPath, 'utf8'));
+        } catch {}
+        const g73Passed = Boolean(
+          studyDoc &&
+            studyDoc.zeroRepoMutationsVerified === true &&
+            studyDoc.inspectedRepoCount >= 6 &&
+            Array.isArray(studyDoc.repositories) &&
+            studyDoc.repositories.every((r) => r.gitStatusClean === true)
+        );
+
+        const doctrine = runAeternumHommaDoctrineSelfTests();
+        const eurcadInsp = await aeternumSwingEngineV310.inspectAssetWorkstation({
+          symbol: 'EURCAD',
+          timeframe: '4H',
+          askLive3Brains: false,
+        });
+        const brackets = oandaChartTraderV34.getActiveAndRecentBrackets('EURCAD');
+        const zeroMismatchedOr4hOpen = brackets.allOpenBrackets.every(
+          (b) =>
+            ['15m', '30m', '1H', '2H'].includes(b.timeframe) &&
+            !(b.direction === 'BEARISH' && /(LONG|BULL)/i.test(b.hommaPatternCode)) &&
+            !(b.direction === 'BULLISH' && /(SHORT|BEAR)/i.test(b.hommaPatternCode))
+        );
+        const g74Passed = Boolean(
+          doctrine.passed === true &&
+            doctrine.lesson5BodyCloseRelabelAndRetestInvarianceOk === true &&
+            doctrine.nineTfMaExcludes3HAndIncludes1mOk === true &&
+            eurcadInsp.defaultChartMarkersCount === 0 &&
+            eurcadInsp.taught10Floors?.length === 10 &&
+            eurcadInsp.aeternum4Layers?.neverMergedIntoBlackBoxProbability === true &&
+            eurcadInsp.sundaySwingsScorecard?.scoredFloors8?.length === 8 &&
+            brackets.allOpenBrackets.length <= 1 &&
+            zeroMismatchedOr4hOpen
+        );
+
+        if (eyeOfEternityBusV299.getSnapshot().worldMacroItems.length === 0) {
+          await eyeOfEternityBusV299.refreshAllIntelligence().catch(() => {});
+        }
+        const eyeSnap = eyeOfEternityBusV299.getSnapshot();
+        const newsItems = [...(eyeSnap.worldMacroItems || []), ...(eyeSnap.cryptoBlockchainItems || [])];
+        const htmlEntityLeakCount = (JSON.stringify(newsItems).match(/&#x?[0-9a-fA-F]+;/g) || []).length;
+        const allNewsCarryDirectionalCall =
+          newsItems.length >= 4 &&
+          newsItems.every((w) => typeof w.newsDirectionalCall === 'string' && w.newsDirectionalCall.startsWith('News lean: pushes '));
+        const cards3 = eurcadInsp.candlesticksOnlyCards;
+        const g75Passed = Boolean(
+          htmlEntityLeakCount === 0 &&
+            allNewsCarryDirectionalCall &&
+            cards3?.lockedToSymbol === 'EURCAD' &&
+            cards3?.zeroOtherTickersGuaranteed === true &&
+            cards3?.card1ActionCall?.bannerTitle &&
+            cards3?.card2ChartAndStructureCheck?.aoiPlacement &&
+            cards3?.card3RiskAndNewsCheck?.pairNewsLean?.includes('EURCAD')
+        );
+
+        const mcpList = await oandaTradingViewMcpV36.executeMcpQuery({ tool: 'list_oanda_tradingview_symbols' });
+        const mcpInsp = await oandaTradingViewMcpV36.executeMcpQuery({
+          tool: 'inspect_oanda_tradingview_chart',
+          symbol: 'OANDA:EURCAD',
+          timeframe: '4H',
+        });
+        const mcpFenceReject = await oandaTradingViewMcpV36.executeMcpQuery({
+          tool: 'inspect_oanda_tradingview_chart',
+          symbol: 'OANDA:EURUSD',
+          targetOriginUrl: 'https://api-fxtrade.oanda.com',
+        });
+        const g76Passed = Boolean(
+          mcpList.ok === true &&
+            mcpList.forex27Count === 27 &&
+            mcpList.symbolsCount === 31 &&
+            mcpInsp.ok === true &&
+            mcpInsp.symbolMeta?.tvSymbol === 'OANDA:EURCAD' &&
+            mcpInsp.candlesticksOnlyCards?.lockedToSymbol === 'EURCAD' &&
+            mcpFenceReject.ok === false &&
+            mcpFenceReject.httpStatus === 400
+        );
+
+        const dayRollover = runStage1DayRolloverUnitTests();
+        const g77Passed = Boolean(
+          dayRollover.passed === true &&
+            dayRollover.rolloverCasesVerifiedCount >= 8 &&
+            dayRollover.liveNowChicago.dayNumber >= 2
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV360AndV370GatesPassed: Boolean(g73Passed && g74Passed && g75Passed && g76Passed && g77Passed),
+          g73AeternumReadOnlyGithubRepoStudyReceipt: {
+            passed: g73Passed,
+            inspectedRepoCount: studyDoc?.inspectedRepoCount || 0,
+            zeroRepoMutationsVerified: studyDoc?.zeroRepoMutationsVerified || false,
+          },
+          g74GenuineAeternum4LayersZeroMarkerClutterAndSniperRule: {
+            passed: g74Passed,
+            defaultChartMarkersCount: eurcadInsp.defaultChartMarkersCount,
+            taught10FloorsCount: eurcadInsp.taught10Floors?.length,
+            openSniperBracketsCount: brackets.allOpenBrackets.length,
+            sundaySwingsTotalPointsOnEurcad: eurcadInsp.sundaySwingsScorecard?.totalPoints,
+          },
+          g75CandlesticksOnly3CardsZeroHtmlEntityLeaksAndNewsLean: {
+            passed: g75Passed,
+            htmlEntityLeakCount,
+            sampleNewsDirectionalCall: newsItems[0]?.newsDirectionalCall || null,
+            eurcadCard1Banner: cards3?.card1ActionCall?.bannerTitle,
+          },
+          g76Tab7TradingViewAndOandaPracticeMcpDesk: {
+            passed: g76Passed,
+            forex27Count: mcpList.forex27Count,
+            symbols31Count: mcpList.symbolsCount,
+            liveUrlRejectedHttpStatus: mcpFenceReject.httpStatus,
+          },
+          g77AutoAdvancingStage1DayCounterChicago: {
+            passed: g77Passed,
+            liveNowChicago: dayRollover.liveNowChicago,
+            rolloverCases: dayRollover.rolloverCases,
           },
           credit: CREDIT,
         });
@@ -5047,6 +5208,16 @@ export function createSovereignQuantV25Service(options = {}) {
         mode: executionMode,
         credit: CREDIT,
       });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/mcp/oanda-tradingview') {
+      const out = await oandaTradingViewMcpV36.executeMcpQuery({
+        tool: String(body.tool || 'inspect_oanda_tradingview_chart').trim(),
+        symbol: String(body.symbol || 'OANDA:EURCAD').trim().slice(0, 28),
+        timeframe: String(body.timeframe || body.tf || '4H').trim().slice(0, 8),
+        targetOriginUrl: body.targetOriginUrl ? String(body.targetOriginUrl).trim() : null,
+      });
+      return sendJson(req, res, out.httpStatus || 200, out);
     }
 
     if (req.method === 'POST' && p === '/api/quant/v25/chronicle/internal-rollover') {
