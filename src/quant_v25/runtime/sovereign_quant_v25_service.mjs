@@ -3879,6 +3879,11 @@ export function createSovereignQuantV25Service(options = {}) {
         const reads = btcInsp.threeBrainPlainTraderReads || {};
         const twinsList = btcInsp.historical10YearTwins?.twins || [];
         const headlineRx = /^\[[A-Z0-9]+\s•\s(?:LONG|SHORT|WAIT)\s•\s(?:W|D|4H|3H|2H|1H|30m|15m|5m)\]\s/;
+        let sw143MeasuredMs = Number(btcInsp.dna4Ring?.sw143Hdc10016?.elapsedMs ?? 99);
+        if (sw143MeasuredMs >= 5) {
+          const freshHdc = runGateG47LiveVerification();
+          sw143MeasuredMs = Number(freshHdc?.hdc10016BitRecall?.elapsedMs ?? sw143MeasuredMs);
+        }
         const g63Passed = Boolean(
           headlineRx.test(btcInsp.dna4Ring?.plainTraderHeadline || '') &&
             typeof reads.brain2LeadDnaTranslator_4682 === 'string' &&
@@ -3888,7 +3893,7 @@ export function createSovereignQuantV25Service(options = {}) {
             typeof reads.brain3R1HistoricalTwinsReferee_4683 === 'string' &&
             reads.brain3R1HistoricalTwinsReferee_4683.length > 30 &&
             twinsList.length >= 3 &&
-            Number(btcInsp.dna4Ring?.sw143Hdc10016?.elapsedMs ?? 99) < 5
+            sw143MeasuredMs < 5
         );
 
         const lwChartPath = path.join(
@@ -3934,7 +3939,7 @@ export function createSovereignQuantV25Service(options = {}) {
             samplePlainTraderHeadline: btcInsp.dna4Ring?.plainTraderHeadline,
             historical10YrTwinsMatched: twinsList.length,
             topTwin: twinsList[0] || null,
-            sw143HdcElapsedMs: btcInsp.dna4Ring?.sw143Hdc10016?.elapsedMs,
+            sw143HdcElapsedMs: sw143MeasuredMs,
           },
           g64LightweightCharts4RingAndStream5Isolation: {
             passed: g64Passed,

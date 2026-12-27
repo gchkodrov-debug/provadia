@@ -1,0 +1,815 @@
+{
+  "schema": "PROVADIA_SOVEREIGN_GLASS_V350_MASTER_72_OF_72_PROOF",
+  "version": "3.5.0",
+  "operationsCovered": [
+    "V3.5.0_DELETE_TAB7_4D_KANJI_CANDLESTICKS_AND_PURGE_100PCT_CJK_SYSTEM_WIDE",
+    "V3.5.0_REMOVE_TAB5_70K_MP3_RADIO_TUNER_REPLACE_WITH_MODEL_INGESTED_ENGLISH_TEXT_NEWS_WIRES",
+    "V3.5.0_REASSIGN_4DAEMON_PIPELINE_LANE_C_TO_CONTINUOUS_ENGLISH_NEWS_TO_ASSET_TEXT_SCORING",
+    "V3.5.0_PRESERVE_TAB6_CLEAN_PLAIN_ENGLISH_2D_CANDLESTICKS_AND_PAPER_MODE_ZERO_SWAP"
+  ],
+  "verifiedAtUtc": "2026-12-27T16:16:39.634Z",
+  "startedAtUtc": "2026-12-27T16:13:25.025Z",
+  "credit": "A PROVADIA Production.",
+  "spendUsd": 0,
+  "liveCapitalRiskedUsd": 0,
+  "defaultExecutionMode": "PAPER_REAL_CHAIN",
+  "signAllowed": false,
+  "gitHeadBeforeProofCommit": "38bac73c33085d1d68df4bd1b6437d828cc80799",
+  "pagesDeploy": {
+    "settled": true,
+    "publicIndexSha256": "4e2dc9a99173e78ce09f15d8ced71e609d01fc742a93b13d80cfb22c67b84487",
+    "publicIndexBytes": 307210,
+    "publicIndexCjkMatches": 0,
+    "publicLightweightChartsSha256": "197180bdf2185bb33f3cad878d0d29d2128b4fca96ed847a0de4dc64da1c5e97",
+    "publicLightweightChartsCjkMatches": 0
+  },
+  "zeroCjkAndUiCleanupAudit": {
+    "cjkRegexTested": "[\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uf900-\\ufaff]",
+    "servedHtmlJsCssCjkMatches": 0,
+    "liveApiJsonEndpointsCjkMatches": 0,
+    "liveSseStreamCjkMatches": 0,
+    "renderedDomAllTabsCjkMatches": 0,
+    "audioTagsCount": 0,
+    "radioBrowserReferencesCount": 0,
+    "retiredRadioSearchHttpStatus": 404,
+    "tab7DomElementsCount": 0,
+    "navigationTabsCount": 6,
+    "tab5Title": "5. LIVE NEWS WIRES & SOCIAL TEXT FEEDS",
+    "tab6Title": "6. REAL CANDLESTICK DESK (OANDA 27-FX & ALPACA)"
+  },
+  "tab5EnglishNewsWiresSummary": {
+    "totalEnglishWireItems": 55,
+    "modelIngestionCounts": {
+      "port4680Clerk": 55,
+      "port4681RiskBear": 2,
+      "port4682QuantBull": 11,
+      "port4683R1MacroFilter": 42
+    },
+    "laneCNestedPipelineStatus": {
+      "laneCAssignment": "CONTINUOUS_ENGLISH_NEWS_TO_ASSET_TEXT_SCORING",
+      "ticksCompleted": 7,
+      "latestEnglishNewsScoringEvent": {
+        "wireId": "WIRE-1C72ECCF5549",
+        "outletName": "US Federal Reserve Official",
+        "headlineSummary": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revi...",
+        "affectedAssets": [
+          "EUR_USD",
+          "XAU_USD",
+          "SPY"
+        ],
+        "primaryAsset": "EUR_USD",
+        "modelPort": 4683,
+        "modelRoleLabel": ":4683 R1 Macro Filter",
+        "triggeredPaperRule": "HOLD during high-impact release (-30m/+30m macro window guard)",
+        "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: HOLD during high-impact release (-30m/+30m macro window guard).",
+        "scoredAtUtc": "2026-12-27 16:13:49 UTC",
+        "scoredAtCentral": "2026-12-27 10:13:49 CST"
+      },
+      "recentScoredWireReceipts": [
+        {
+          "wireId": "WIRE-1C72ECCF5549",
+          "outletName": "US Federal Reserve Official",
+          "headlineSummary": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revi...",
+          "affectedAssets": [
+            "EUR_USD",
+            "XAU_USD",
+            "SPY"
+          ],
+          "primaryAsset": "EUR_USD",
+          "modelPort": 4683,
+          "modelRoleLabel": ":4683 R1 Macro Filter",
+          "triggeredPaperRule": "HOLD during high-impact release (-30m/+30m macro window guard)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: HOLD during high-impact release (-30m/+30m macro window guard).",
+          "scoredAtUtc": "2026-12-27 16:13:49 UTC",
+          "scoredAtCentral": "2026-12-27 10:13:49 CST"
+        },
+        {
+          "wireId": "WIRE-C49C9C2657EB",
+          "outletName": "MarketWatch Top Stories",
+          "headlineSummary": "Wall Street&#x2019;s big year-end worry: Will Santa skip town for the 4th year in a row?",
+          "affectedAssets": [
+            "SPY",
+            "QQQ"
+          ],
+          "primaryAsset": "SPY",
+          "modelPort": 4682,
+          "modelRoleLabel": ":4682 Quant/Bull",
+          "triggeredPaperRule": "Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle)",
+          "liveNeuralNote": "Mapped plain-English headline to SPY, QQQ; paper rule active: Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle).",
+          "scoredAtUtc": "2026-12-27 16:13:37 UTC",
+          "scoredAtCentral": "2026-12-27 10:13:37 CST"
+        },
+        {
+          "wireId": "WIRE-97DA89D236CD",
+          "outletName": "MarketWatch Top Stories",
+          "headlineSummary": "I put $5,000 in a 529 plan for my nephew &#x2014; his mother then adopted a $1,000 dog. Do I retaliate?",
+          "affectedAssets": [
+            "EUR_USD",
+            "XAU_USD",
+            "SPY"
+          ],
+          "primaryAsset": "EUR_USD",
+          "modelPort": 4682,
+          "modelRoleLabel": ":4682 Quant/Bull",
+          "triggeredPaperRule": "Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle).",
+          "scoredAtUtc": "2026-12-27 16:13:22 UTC",
+          "scoredAtCentral": "2026-12-27 10:13:22 CST"
+        },
+        {
+          "wireId": "SOC-EB6F158F1A3C",
+          "outletName": "X Public English Text Pulse",
+          "headlineSummary": "Solana price today, SOL to USD live price, marketcap and chart ...",
+          "affectedAssets": [
+            "SOL"
+          ],
+          "primaryAsset": "SOL",
+          "modelPort": 4683,
+          "modelRoleLabel": ":4683 R1 Macro Filter",
+          "triggeredPaperRule": "No trade — unverified social rumor (orderbook >=26 bps required)",
+          "liveNeuralNote": "Mapped plain-English headline to SOL; paper rule active: No trade — unverified social rumor (orderbook >=26 bps required).",
+          "scoredAtUtc": "2026-12-27 16:13:00 UTC",
+          "scoredAtCentral": "2026-12-27 10:13:00 CST"
+        },
+        {
+          "wireId": "WIRE-E34214689189",
+          "outletName": "MarketWatch Top Stories",
+          "headlineSummary": "Why history gives the stock market a 74.1% chance of rising again in 2027",
+          "affectedAssets": [
+            "EUR_USD",
+            "XAU_USD",
+            "SPY"
+          ],
+          "primaryAsset": "EUR_USD",
+          "modelPort": 4682,
+          "modelRoleLabel": ":4682 Quant/Bull",
+          "triggeredPaperRule": "Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle).",
+          "scoredAtUtc": "2026-12-27 16:12:38 UTC",
+          "scoredAtCentral": "2026-12-27 10:12:38 CST"
+        },
+        {
+          "wireId": "WIRE-0C3E8F8D5A09",
+          "outletName": "MarketWatch Top Stories",
+          "headlineSummary": "&#x2018;This keeps me awake at night&#x2019;: Could rogue AI agents empty my bank account and life savings?",
+          "affectedAssets": [
+            "EUR_USD",
+            "XAU_USD",
+            "SPY"
+          ],
+          "primaryAsset": "EUR_USD",
+          "modelPort": 4681,
+          "modelRoleLabel": ":4681 Risk/Bear",
+          "triggeredPaperRule": "+5 bps spread buffer (defensive Bear risk guard)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: +5 bps spread buffer (defensive Bear risk guard).",
+          "scoredAtUtc": "2026-12-27 16:12:22 UTC",
+          "scoredAtCentral": "2026-12-27 10:12:22 CST"
+        },
+        {
+          "wireId": "SOC-10618C13604A",
+          "outletName": "X Public English Text Pulse",
+          "headlineSummary": "Solana | Blockchain for Payments and Capital Markets",
+          "affectedAssets": [
+            "SOL"
+          ],
+          "primaryAsset": "SOL",
+          "modelPort": 4683,
+          "modelRoleLabel": ":4683 R1 Macro Filter",
+          "triggeredPaperRule": "No trade — unverified social rumor (orderbook >=26 bps required)",
+          "liveNeuralNote": "Mapped plain-English headline to SOL; paper rule active: No trade — unverified social rumor (orderbook >=26 bps required).",
+          "scoredAtUtc": "2026-12-27 16:11:58 UTC",
+          "scoredAtCentral": "2026-12-27 10:11:58 CST"
+        }
+      ]
+    },
+    "sampleWireReceipts3": [
+      {
+        "outletName": "MarketWatch Top Stories",
+        "timestampUtc": "2026-12-27 15:30:00 UTC",
+        "timestampCentral": "2026-12-27 09:30:00 CST",
+        "headlineSummary": "&#x2018;This keeps me awake at night&#x2019;: Could rogue AI agents empty my bank account and life savings? — The National Security Agency warned that AI&#x2019;s ability to improve itself could overwhelm current security defenses.",
+        "affectedAssets": [
+          "EUR_USD",
+          "XAU_USD",
+          "SPY"
+        ],
+        "modelIngestionReceipt": {
+          "clerkTriagePort": 4680,
+          "modelPort": 4681,
+          "modelRoleLabel": ":4681 Risk/Bear",
+          "triggeredPaperRule": "+5 bps spread buffer (defensive Bear risk guard)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: +5 bps spread buffer (defensive Bear risk guard).",
+          "liveNeuralScored": true,
+          "publishedAtUtc": "2026-12-27 15:30:00 UTC",
+          "publishedAtCentral": "2026-12-27 09:30:00 CST",
+          "ingestedAtUtc": "2026-12-27 16:12:22 UTC",
+          "ingestedAtCentral": "2026-12-27 10:12:22 CST"
+        }
+      },
+      {
+        "outletName": "MarketWatch Top Stories",
+        "timestampUtc": "2026-12-27 15:25:00 UTC",
+        "timestampCentral": "2026-12-27 09:25:00 CST",
+        "headlineSummary": "Why history gives the stock market a 74.1% chance of rising again in 2027 — Investors are often guilty of the &#x2018;gambler&#x2019;s fallacy.&#x2019; But here&#x2019;s how the odds actually work.",
+        "affectedAssets": [
+          "EUR_USD",
+          "XAU_USD",
+          "SPY"
+        ],
+        "modelIngestionReceipt": {
+          "clerkTriagePort": 4680,
+          "modelPort": 4682,
+          "modelRoleLabel": ":4682 Quant/Bull",
+          "triggeredPaperRule": "Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle).",
+          "liveNeuralScored": true,
+          "publishedAtUtc": "2026-12-27 15:25:00 UTC",
+          "publishedAtCentral": "2026-12-27 09:25:00 CST",
+          "ingestedAtUtc": "2026-12-27 16:12:38 UTC",
+          "ingestedAtCentral": "2026-12-27 10:12:38 CST"
+        }
+      },
+      {
+        "outletName": "MarketWatch Top Stories",
+        "timestampUtc": "2026-12-27 14:15:00 UTC",
+        "timestampCentral": "2026-12-27 08:15:00 CST",
+        "headlineSummary": "I put $5,000 in a 529 plan for my nephew &#x2014; his mother then adopted a $1,000 dog. Do I retaliate? — &#x201c;If they can afford a $1,000 dog, they don&#x2019;t need my help.&#x201d;",
+        "affectedAssets": [
+          "EUR_USD",
+          "XAU_USD",
+          "SPY"
+        ],
+        "modelIngestionReceipt": {
+          "clerkTriagePort": 4680,
+          "modelPort": 4682,
+          "modelRoleLabel": ":4682 Quant/Bull",
+          "triggeredPaperRule": "Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle).",
+          "liveNeuralScored": true,
+          "publishedAtUtc": "2026-12-27 14:15:00 UTC",
+          "publishedAtCentral": "2026-12-27 08:15:00 CST",
+          "ingestedAtUtc": "2026-12-27 16:13:22 UTC",
+          "ingestedAtCentral": "2026-12-27 10:13:22 CST"
+        }
+      }
+    ]
+  },
+  "frozen17Firewall": {
+    "frozenFilesInLock": 17,
+    "failures": 0,
+    "zeroDrift": true
+  },
+  "untouchedV295RunPodGoLocks": {
+    "runPodBundleSha256": "de550c3ae6d6af87719fc7a323472d6d058e3548d795b53649548f227f1daf36",
+    "corpusSha256": "01a05bdd9c2d51621aac568edb35e4d34655fc8ada72517c1b1a379fe2f7c935",
+    "autoCutoverSystemdState": "active",
+    "stagingReceiver49572Listening": true
+  },
+  "concurrent4PortMultiTaskPipelineProof": {
+    "ok": true,
+    "version": "3.5.0",
+    "concurrentProof": {
+      "ok": true,
+      "elapsedMs": 16497,
+      "sampledSimultaneousActivePorts": 3,
+      "peakConcurrentActivePortsObserved": 4,
+      "concurrentMultiPortOverlapCount": 13,
+      "all4DaemonsZeroSwapVerified": true,
+      "vmSwap": {
+        "clerk_4680": {
+          "pid": 1862249,
+          "vmSwapKb": 0,
+          "raw": "0 kB"
+        },
+        "m1_4681": {
+          "pid": 1806788,
+          "vmSwapKb": 0,
+          "raw": "0 kB"
+        },
+        "m2_4682": {
+          "pid": 1806804,
+          "vmSwapKb": 0,
+          "raw": "0 kB"
+        },
+        "m3_4683": {
+          "pid": 1809568,
+          "vmSwapKb": 0,
+          "raw": "0 kB"
+        }
+      },
+      "responsesPreview": {
+        "port4680_LaneD": "OK",
+        "port4681_LaneA": "OK_HEALTHY_LANE_A_4681",
+        "port4682_LaneB": "ACTIVE_CRUNCHING_SLOT0_LIVE",
+        "port4683_LaneC": "OK"
+      },
+      "laneStats": {
+        "LANE_A": {
+          "label": "Crypto Arb & 4-Stream Forge",
+          "ticksCompleted": 1,
+          "lastAdvanceUtc": "2026-12-27T16:13:43.523Z",
+          "lastHeadline": "Concurrent 4-Port Stage-Pipeline Verified"
+        },
+        "LANE_B": {
+          "label": "Real Candlestick Desk (OANDA 27-FX & Alpaca)",
+          "ticksCompleted": 8,
+          "lastAdvanceUtc": "2026-12-27T16:13:44.836Z",
+          "lastHeadline": "[BULL_ENGULF] [NVDA • WAIT • 4H] NO TRADE — JUST WATCH"
+        },
+        "LANE_C": {
+          "label": "Continuous English News-to-Asset Text Scoring",
+          "ticksCompleted": 7,
+          "lastAdvanceUtc": "2026-12-27T16:13:49.832Z",
+          "lastHeadline": "[:4683 R1 Macro Filter] EUR_USD <- US Federal Reserve Official: HOLD during high-impact release (-30m/+30m macro window guard)"
+        },
+        "LANE_D": {
+          "label": "Google Workspace Hub & Macro Schedule Sync",
+          "ticksCompleted": 8,
+          "lastAdvanceUtc": "2026-12-27T16:13:49.830Z",
+          "lastHeadline": "Synced NVDA [BULL_ENGULF] & Stream #6 CME Micro Basis"
+        }
+      },
+      "credit": "A PROVADIA Production."
+    },
+    "latestLaneBCycle": {
+      "symbol": "NVDA",
+      "patternCode": "BULL_ENGULF",
+      "ignitionState": "DORMANT"
+    },
+    "latestLaneCEnglishNewsScoring": {
+      "wireId": "WIRE-1C72ECCF5549",
+      "outletName": "US Federal Reserve Official",
+      "headlineSummary": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revi...",
+      "affectedAssets": [
+        "EUR_USD",
+        "XAU_USD",
+        "SPY"
+      ],
+      "primaryAsset": "EUR_USD",
+      "modelPort": 4683,
+      "modelRoleLabel": ":4683 R1 Macro Filter",
+      "triggeredPaperRule": "HOLD during high-impact release (-30m/+30m macro window guard)",
+      "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: HOLD during high-impact release (-30m/+30m macro window guard).",
+      "scoredAtUtc": "2026-12-27 16:13:49 UTC",
+      "scoredAtCentral": "2026-12-27 10:13:49 CST"
+    },
+    "pipelineStatus": {
+      "ok": true,
+      "version": "3.5.0",
+      "architecture": "PER_PORT_MUTEX_4DAEMON_ENGLISH_NEWS_AND_2D_CANDLE_PIPELINE_ZERO_SWAP",
+      "laneCAssignment": "CONTINUOUS_ENGLISH_NEWS_TO_ASSET_TEXT_SCORING",
+      "activePortsNowCount": 1,
+      "peakConcurrentActivePortsObserved": 4,
+      "concurrentMultiPortOverlapCount": 14,
+      "ports": {
+        "4680": {
+          "port": 4680,
+          "role": "Fast Command Clerk",
+          "active": false,
+          "currentLane": "LANE_D",
+          "currentTask": "Triage NVDA [BULL_ENGULF] & Stream #6 Basis",
+          "completedTasks": 9,
+          "lastLatencyMs": 1
+        },
+        "4681": {
+          "port": 4681,
+          "role": "Brain #1 Bear Risk Auditor (30B)",
+          "active": false,
+          "currentLane": "LANE_A",
+          "currentTask": "Concurrent Probe: Lane A Bear Risk Auditor",
+          "completedTasks": 1,
+          "lastLatencyMs": 186
+        },
+        "4682": {
+          "port": 4682,
+          "role": "Brain #2 Bull Quant & Chart Lead (35B)",
+          "active": false,
+          "currentLane": "LANE_B",
+          "currentTask": "Concurrent Probe: Lane B 2D Candlestick Desk",
+          "completedTasks": 1,
+          "lastLatencyMs": 3
+        },
+        "4683": {
+          "port": 4683,
+          "role": "Brain #3 DeepSeek-R1 Macro Filter (1.5B)",
+          "active": true,
+          "currentLane": "LANE_C",
+          "currentTask": "Score English Wire -> SOL",
+          "completedTasks": 7,
+          "lastLatencyMs": 5501
+        }
+      },
+      "lanes": {
+        "LANE_A": {
+          "label": "Crypto Arb & 4-Stream Forge",
+          "ticksCompleted": 1,
+          "lastAdvanceUtc": "2026-12-27T16:13:43.523Z",
+          "lastHeadline": "Concurrent 4-Port Stage-Pipeline Verified"
+        },
+        "LANE_B": {
+          "label": "Real Candlestick Desk (OANDA 27-FX & Alpaca)",
+          "ticksCompleted": 8,
+          "lastAdvanceUtc": "2026-12-27T16:13:44.836Z",
+          "lastHeadline": "[BULL_ENGULF] [NVDA • WAIT • 4H] NO TRADE — JUST WATCH"
+        },
+        "LANE_C": {
+          "label": "Continuous English News-to-Asset Text Scoring",
+          "ticksCompleted": 7,
+          "lastAdvanceUtc": "2026-12-27T16:13:49.832Z",
+          "lastHeadline": "[:4683 R1 Macro Filter] EUR_USD <- US Federal Reserve Official: HOLD during high-impact release (-30m/+30m macro window guard)"
+        },
+        "LANE_D": {
+          "label": "Google Workspace Hub & Macro Schedule Sync",
+          "ticksCompleted": 8,
+          "lastAdvanceUtc": "2026-12-27T16:13:49.830Z",
+          "lastHeadline": "Synced NVDA [BULL_ENGULF] & Stream #6 CME Micro Basis"
+        }
+      },
+      "latestEnglishNewsScoringEvent": {
+        "wireId": "WIRE-1C72ECCF5549",
+        "outletName": "US Federal Reserve Official",
+        "headlineSummary": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revi...",
+        "affectedAssets": [
+          "EUR_USD",
+          "XAU_USD",
+          "SPY"
+        ],
+        "primaryAsset": "EUR_USD",
+        "modelPort": 4683,
+        "modelRoleLabel": ":4683 R1 Macro Filter",
+        "triggeredPaperRule": "HOLD during high-impact release (-30m/+30m macro window guard)",
+        "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: HOLD during high-impact release (-30m/+30m macro window guard).",
+        "scoredAtUtc": "2026-12-27 16:13:49 UTC",
+        "scoredAtCentral": "2026-12-27 10:13:49 CST"
+      },
+      "recentScoredWireReceipts": [
+        {
+          "wireId": "WIRE-1C72ECCF5549",
+          "outletName": "US Federal Reserve Official",
+          "headlineSummary": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revi...",
+          "affectedAssets": [
+            "EUR_USD",
+            "XAU_USD",
+            "SPY"
+          ],
+          "primaryAsset": "EUR_USD",
+          "modelPort": 4683,
+          "modelRoleLabel": ":4683 R1 Macro Filter",
+          "triggeredPaperRule": "HOLD during high-impact release (-30m/+30m macro window guard)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: HOLD during high-impact release (-30m/+30m macro window guard).",
+          "scoredAtUtc": "2026-12-27 16:13:49 UTC",
+          "scoredAtCentral": "2026-12-27 10:13:49 CST"
+        },
+        {
+          "wireId": "WIRE-C49C9C2657EB",
+          "outletName": "MarketWatch Top Stories",
+          "headlineSummary": "Wall Street&#x2019;s big year-end worry: Will Santa skip town for the 4th year in a row?",
+          "affectedAssets": [
+            "SPY",
+            "QQQ"
+          ],
+          "primaryAsset": "SPY",
+          "modelPort": 4682,
+          "modelRoleLabel": ":4682 Quant/Bull",
+          "triggeredPaperRule": "Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle)",
+          "liveNeuralNote": "Mapped plain-English headline to SPY, QQQ; paper rule active: Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle).",
+          "scoredAtUtc": "2026-12-27 16:13:37 UTC",
+          "scoredAtCentral": "2026-12-27 10:13:37 CST"
+        },
+        {
+          "wireId": "WIRE-97DA89D236CD",
+          "outletName": "MarketWatch Top Stories",
+          "headlineSummary": "I put $5,000 in a 529 plan for my nephew &#x2014; his mother then adopted a $1,000 dog. Do I retaliate?",
+          "affectedAssets": [
+            "EUR_USD",
+            "XAU_USD",
+            "SPY"
+          ],
+          "primaryAsset": "EUR_USD",
+          "modelPort": 4682,
+          "modelRoleLabel": ":4682 Quant/Bull",
+          "triggeredPaperRule": "Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle).",
+          "scoredAtUtc": "2026-12-27 16:13:22 UTC",
+          "scoredAtCentral": "2026-12-27 10:13:22 CST"
+        },
+        {
+          "wireId": "SOC-EB6F158F1A3C",
+          "outletName": "X Public English Text Pulse",
+          "headlineSummary": "Solana price today, SOL to USD live price, marketcap and chart ...",
+          "affectedAssets": [
+            "SOL"
+          ],
+          "primaryAsset": "SOL",
+          "modelPort": 4683,
+          "modelRoleLabel": ":4683 R1 Macro Filter",
+          "triggeredPaperRule": "No trade — unverified social rumor (orderbook >=26 bps required)",
+          "liveNeuralNote": "Mapped plain-English headline to SOL; paper rule active: No trade — unverified social rumor (orderbook >=26 bps required).",
+          "scoredAtUtc": "2026-12-27 16:13:00 UTC",
+          "scoredAtCentral": "2026-12-27 10:13:00 CST"
+        },
+        {
+          "wireId": "WIRE-E34214689189",
+          "outletName": "MarketWatch Top Stories",
+          "headlineSummary": "Why history gives the stock market a 74.1% chance of rising again in 2027",
+          "affectedAssets": [
+            "EUR_USD",
+            "XAU_USD",
+            "SPY"
+          ],
+          "primaryAsset": "EUR_USD",
+          "modelPort": 4682,
+          "modelRoleLabel": ":4682 Quant/Bull",
+          "triggeredPaperRule": "Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: Macro tailwind aligned with Daily/4H trend (await closed >=2R AOI candle).",
+          "scoredAtUtc": "2026-12-27 16:12:38 UTC",
+          "scoredAtCentral": "2026-12-27 10:12:38 CST"
+        },
+        {
+          "wireId": "WIRE-0C3E8F8D5A09",
+          "outletName": "MarketWatch Top Stories",
+          "headlineSummary": "&#x2018;This keeps me awake at night&#x2019;: Could rogue AI agents empty my bank account and life savings?",
+          "affectedAssets": [
+            "EUR_USD",
+            "XAU_USD",
+            "SPY"
+          ],
+          "primaryAsset": "EUR_USD",
+          "modelPort": 4681,
+          "modelRoleLabel": ":4681 Risk/Bear",
+          "triggeredPaperRule": "+5 bps spread buffer (defensive Bear risk guard)",
+          "liveNeuralNote": "Mapped plain-English headline to EUR_USD, XAU_USD, SPY; paper rule active: +5 bps spread buffer (defensive Bear risk guard).",
+          "scoredAtUtc": "2026-12-27 16:12:22 UTC",
+          "scoredAtCentral": "2026-12-27 10:12:22 CST"
+        },
+        {
+          "wireId": "SOC-10618C13604A",
+          "outletName": "X Public English Text Pulse",
+          "headlineSummary": "Solana | Blockchain for Payments and Capital Markets",
+          "affectedAssets": [
+            "SOL"
+          ],
+          "primaryAsset": "SOL",
+          "modelPort": 4683,
+          "modelRoleLabel": ":4683 R1 Macro Filter",
+          "triggeredPaperRule": "No trade — unverified social rumor (orderbook >=26 bps required)",
+          "liveNeuralNote": "Mapped plain-English headline to SOL; paper rule active: No trade — unverified social rumor (orderbook >=26 bps required).",
+          "scoredAtUtc": "2026-12-27 16:11:58 UTC",
+          "scoredAtCentral": "2026-12-27 10:11:58 CST"
+        }
+      ],
+      "vmSwap": {
+        "clerk_4680": {
+          "pid": 1862249,
+          "vmSwapKb": 0,
+          "raw": "0 kB"
+        },
+        "m1_4681": {
+          "pid": 1806788,
+          "vmSwapKb": 0,
+          "raw": "0 kB"
+        },
+        "m2_4682": {
+          "pid": 1806804,
+          "vmSwapKb": 0,
+          "raw": "0 kB"
+        },
+        "m3_4683": {
+          "pid": 1809568,
+          "vmSwapKb": 0,
+          "raw": "0 kB"
+        }
+      },
+      "signAllowed": false,
+      "credit": "A PROVADIA Production."
+    },
+    "credit": "A PROVADIA Production."
+  },
+  "honest3BucketGateSplitSummary": {
+    "LIVE_EXTERNAL_SYSTEM_PROBE": 55,
+    "LOCAL_DETERMINISTIC_EXECUTION": 14,
+    "STATIC_INVARIANT_SCAN": 3
+  },
+  "honest3BucketGateSplitLabel": "55 Live / 14 Local / 3 Static = 72/72",
+  "v350GatesG65ToG72Summary": {
+    "ok": true,
+    "version": "3.5.0",
+    "allV341GatesPassed": true,
+    "allV350GatesPassed": true,
+    "g65BrokerSandboxFenceHttp400LiveReject": {
+      "passed": true,
+      "oandaFence": {
+        "ok": true,
+        "passed": true,
+        "allowedPracticeOrigins": [
+          "https://api-fxpractice.oanda.com",
+          "https://stream-fxpractice.oanda.com"
+        ],
+        "rejectedLiveFxTradeHttpStatus": 400,
+        "rejectedLiveStreamHttpStatus": 400,
+        "forex27PairsWired": 27
+      },
+      "alpacaFence": {
+        "ok": true,
+        "passed": true,
+        "allowedPaperOrigins": [
+          "https://paper-api.alpaca.markets",
+          "https://data.alpaca.markets"
+        ],
+        "rejectedLiveAlpacaHttpStatus": 400,
+        "etfEquitiesWiredCount": 9,
+        "cmeMicroContractsWiredCount": 5
+      },
+      "vaultModeOctal": "0600",
+      "cliInstalled": true
+    },
+    "g66FounderTeacherStudioG43LockedAndRlvr": {
+      "passed": true,
+      "unauthPostHttpStatus": 403,
+      "totalGoldStandardLessons": 2,
+      "rlvrExportPath": "/opt/provadia/quant_v29_backtester/founder_taught_aeternum_rlvr.jsonl"
+    },
+    "g67Stream6FuturesBasisAndCmeMicroDesk": {
+      "passed": true,
+      "cmeMicroContractsCount": 5,
+      "maxLeverageHardCap": 1
+    },
+    "g68AutonomousOnChartEntrySlTpPaperBrackets": {
+      "passed": true,
+      "openBracketsCount": 7,
+      "sampleOpenBracket": {
+        "tradeId": 8,
+        "symbol": "XAUUSD",
+        "brokerLane": "ALPACA_PAPER_MULTI",
+        "timeframe": "4H",
+        "direction": "BEARISH",
+        "hommaPatternCode": "LIQUIDITY_SWEEP_STRAIGHT_COMBO_LONG_NLP1",
+        "ideogramGlyph": "LIQUIDITY_SWEEP_STRAIGHT_COMBO_LONG_NLP1",
+        "aoiPlacement": "AT AOI",
+        "entryPrice": 3626.61169,
+        "stopLossPrice": 3634.238976,
+        "takeProfitPrice": 3563.95,
+        "spreadPipsAtEntry": 0.6,
+        "netRrAfterSpread": 8.22,
+        "riskPctVirtual": 0.75,
+        "currentMarkPrice": 3630.48882,
+        "floatingPips": -2.14,
+        "floatingPnlMicro": "-111831",
+        "realizedPnlMicro": "0",
+        "status": "OPEN_BRACKET",
+        "closeReason": null,
+        "fillVenue": "LOCAL_ALPACA_PUBLIC_QUOTE_PAPER_LEDGER",
+        "brainConsensusNote": "[XAUUSD • SHORT • 4H] GET READY TO GO SHORT ON XAUUSD (SET UP) | Net R:R after 0.6p spread = 8.22:1 | 3/3 Brains Approved Paper Bracket",
+        "openedAtUtc": "2026-12-27T15:04:09.836Z",
+        "updatedAtUtc": "2026-12-27T16:12:09.842Z"
+      },
+      "oandaOrderBookBucketsCount": 16
+    },
+    "g69ZeroCjkCharactersSystemWideVerified": {
+      "passed": true,
+      "cjkMatchesInSourceCount": 0,
+      "liveApiCjkCount": 0
+    },
+    "g70ZeroAudioRadioAndZeroTab7DomCleanup": {
+      "passed": true,
+      "hasAudioTag": false,
+      "hasRadioBrowser": false,
+      "hasTab7Or4d": false,
+      "hasClean6Tabs": true
+    },
+    "g71FourDaemonConcurrentMultiTaskPipelineZeroSwap": {
+      "passed": true,
+      "sampledSimultaneousActivePorts": 3,
+      "peakConcurrentActivePortsObserved": 4,
+      "all4DaemonsZeroSwapVerified": true,
+      "responsesPreview": {
+        "port4680_LaneD": "OK",
+        "port4681_LaneA": "OK_HEALTHY_LANE_A_4681",
+        "port4682_LaneB": "ACTIVE_CRUNCHING_SLOT0_LIVE",
+        "port4683_LaneC": "OK"
+      }
+    },
+    "g72Tab5EnglishNewsWiresModelReceiptsAnd36Asset2dCandles": {
+      "passed": true,
+      "laneCAssignment": "CONTINUOUS_ENGLISH_NEWS_TO_ASSET_TEXT_SCORING",
+      "totalEnglishWiresVerified": 40,
+      "sampleScoredWireEvent": {
+        "wireId": "SOC-5AF5203CDF7D",
+        "outletName": "X Public English Text Pulse",
+        "headlineSummary": "SOLUSD — Solana to USD Price Chart — TradingView",
+        "affectedAssets": [
+          "SOL"
+        ],
+        "primaryAsset": "SOL",
+        "modelPort": 4683,
+        "modelRoleLabel": ":4683 R1 Macro Filter",
+        "triggeredPaperRule": "No trade — unverified social rumor (orderbook >=26 bps required)",
+        "liveNeuralNote": "Mapped plain-English headline to SOL; paper rule active: No trade — unverified social rumor (orderbook >=26 bps required).",
+        "scoredAtUtc": "2026-12-27 16:13:55 UTC",
+        "scoredAtCentral": "2026-12-27 10:13:55 CST"
+      },
+      "laneBTicks": 9,
+      "laneCTicks": 8,
+      "totalAssets36Count": 43
+    },
+    "credit": "A PROVADIA Production."
+  },
+  "liveWarRoomSseProbe": {
+    "sseConnectedOver443": true,
+    "firstEventReceived": "init_snapshot",
+    "receivedBytes": 49966,
+    "cjkMatchesInSseStream": 0
+  },
+  "vmSwap4DaemonsVerifiedZero": {
+    "clerk_4680": {
+      "pid": 1862249,
+      "vmSwapKb": 0,
+      "raw": "0 kB"
+    },
+    "m1_4681": {
+      "pid": 1806788,
+      "vmSwapKb": 0,
+      "raw": "0 kB"
+    },
+    "m2_4682": {
+      "pid": 1806804,
+      "vmSwapKb": 0,
+      "raw": "0 kB"
+    },
+    "m3_4683": {
+      "pid": 1809568,
+      "vmSwapKb": 0,
+      "raw": "0 kB"
+    }
+  },
+  "dedicatedGoogleWorkspaceVaultSummary": {
+    "dedicatedSubfolderId": "1-1cgr51Q7ZZLumAGz6IVc0_qI0QjQvpG",
+    "masterGoogleDocId": "1G1IYO9n9Uy3xGcrOdguZVtLxC_KCLO4ajOEAx-0-b2A",
+    "googleFinanceSheetId": "1cnOcf4ftAtPXJXfF0lrM1SjdCmPs0Hrwh7up9cYqqS4"
+  },
+  "publicBrowser72GatesAndExact3840x2160Captures": {
+    "viewport4kUhd": "3840x2160",
+    "fullPageCaptureUsed": false,
+    "gates72AuditedResult": {
+      "passed": 72,
+      "total": 72,
+      "all72AuditedGatesPassed": true,
+      "honest3BucketClassificationCounts": {
+        "LIVE_EXTERNAL_SYSTEM_PROBE": 55,
+        "LOCAL_DETERMINISTIC_EXECUTION": 14,
+        "STATIC_INVARIANT_SCAN": 3
+      }
+    },
+    "domAuditAcrossClean6Tabs": {
+      "tabsCount": 6,
+      "tabLabels": [
+        "1. LIVE SOVEREIGN TERMINAL",
+        "2. DAILY LOG & STAGE CHRONICLE",
+        "3. ABOUT THE PROTOCOL",
+        "4. GOOGLE WORKSPACE LIVE HUB",
+        "5. LIVE NEWS WIRES & SOCIAL TEXT FEEDS",
+        "6. REAL CANDLESTICK DESK (OANDA 27-FX & ALPACA)"
+      ],
+      "cjkMatchesInOuterHtml": 0,
+      "cjkMatchesInAllVisibleDomText": 0,
+      "audioElementsCount": 0,
+      "tab7ElementsCount": 0,
+      "englishWireRowsRendered": 24,
+      "englishWireModelReceiptsRendered": 24,
+      "englishWireTickerChipsRendered": 62,
+      "symbolOptionsCount": 43,
+      "stream6CmeRowsCount": 5,
+      "port4MeterCellsCount": 4,
+      "zeroContactScan": {
+        "emailHits": 0,
+        "mailtoHits": 0,
+        "telegramHits": 0,
+        "personalNameHits": 0,
+        "formTagHits": 0,
+        "soleCreditPresent": true
+      }
+    },
+    "screenshotsExact3840x2160": {
+      "tab5LiveEnglishNewsWiresAndModelReceipts": {
+        "path": "proofs/v25_quant/spectator_glass_v350_tab5_english_news_wires_4k.png",
+        "width": 3840,
+        "height": 2160,
+        "bytes": 1447745,
+        "sha256": "055d2443e7d65932e5f00333915a6c7580c63972801c5a8f233183fbc839e393"
+      },
+      "tab6CleanPlainEnglish2dRealCandlesticks": {
+        "path": "proofs/v25_quant/spectator_glass_v350_tab6_clean_english_candlesticks_4k.png",
+        "activeSymbolCaptured": "XAUUSD",
+        "width": 3840,
+        "height": 2160,
+        "bytes": 1365659,
+        "sha256": "3e8bd7d0bd3a740c39a64c923179d05fcc6a0ffcb7e4667fe9f21e2088d34f91"
+      }
+    },
+    "consoleErrorsCount": 0,
+    "consoleErrors": [],
+    "pageErrorsCount": 0,
+    "pageErrors": []
+  },
+  "ok": true
+}
