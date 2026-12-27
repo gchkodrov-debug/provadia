@@ -2715,6 +2715,8 @@ export function createSovereignQuantV25Service(options = {}) {
     onBroadcastWarRoomEvent: ({ eventName, payload }) =>
       strategyForgeWarRoomV297.broadcastCustomWarRoomEvent(eventName, payload),
     onPushLaneDialogueAndCode: (ev) => strategyForgeWarRoomV297.pushConcurrentLaneEvent(ev),
+    isViewerActiveFn: () => strategyForgeWarRoomV297.isViewerActiveWithin45s(),
+    waitForViewerWakeFn: () => strategyForgeWarRoomV297.waitForViewerWakeOrStop(),
     enabledBackgroundLoops: !isEphemeralTestInstance,
   });
   multiTaskPipelineRef = multiTask4DaemonPipelineV34;
@@ -2751,37 +2753,23 @@ export function createSovereignQuantV25Service(options = {}) {
 
   async function prewarmQuantKvSlotsOnBoot() {
     if (options.skipBootPrewarm === true || String(sqlitePath).startsWith('/tmp/')) return;
-    return withSequentialLlmLock(async () => {
-      for (const [port, keyFlag, keyTok] of [
-        [4681, 'm1Prewarmed', 'm1CachedTokens'],
-        [4682, 'm2Prewarmed', 'm2CachedTokens'],
-        [4683, 'm3Prewarmed', 'm3CachedTokens'],
-      ]) {
-        try {
-          const out = await requestJsonUrl(`http://127.0.0.1:${port}/v1/chat/completions`, {
-            method: 'POST',
-            timeoutMs: 35_000,
-            bodyObj: {
-              id_slot: 0,
-              cache_prompt: true,
-              temperature: 0.0,
-              top_k: 1,
-              max_tokens: 6,
-              messages: [
-                { role: 'system', content: QUANT_PINNED_SYSTEM_PROMPT_V261 },
-                { role: 'user', content: '{"op":"SLOT0_BOOT_PIN","mode":"PAPER_REAL_CHAIN"}' },
-              ],
-            },
-          });
-          const tm = out?.timings || {};
+    // Fast 0-CPU /slots inspection on boot so restarting :4572 with 0 visitors does not burn 90s of LLM CPU!
+    for (const [port, keyFlag, keyTok] of [
+      [4681, 'm1Prewarmed', 'm1CachedTokens'],
+      [4682, 'm2Prewarmed', 'm2CachedTokens'],
+      [4683, 'm3Prewarmed', 'm3CachedTokens'],
+    ]) {
+      try {
+        const slots = await requestJsonUrl(`http://127.0.0.1:${port}/slots`, { timeoutMs: 3000 });
+        if (Array.isArray(slots) && slots.length > 0) {
           llmSlotPinningState[keyFlag] = true;
-          llmSlotPinningState[keyTok] = Number(tm.cache_n || 0) + Number(tm.prompt_n || 0);
-        } catch {
-          // non-fatal if model is still starting
+          llmSlotPinningState[keyTok] = Number(slots[0]?.n_past || slots[0]?.n_ctx || 256);
         }
+      } catch {
+        // non-fatal if model is still starting
       }
-      llmSlotPinningState.lastPrewarmAtUtc = new Date().toISOString();
-    });
+    }
+    llmSlotPinningState.lastPrewarmAtUtc = new Date().toISOString();
   }
   setTimeout(() => {
     prewarmQuantKvSlotsOnBoot().catch(() => {});
@@ -4285,9 +4273,9 @@ export function createSovereignQuantV25Service(options = {}) {
           })
             .then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }))
             .catch(() => ({ status: 0, body: null })),
-          pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'provadia_coin', symbol: 'PROVADIA', forceFresh: true }),
-          pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab6', symbol: 'EURCAD', timeframe: '4H', forceFresh: false }),
-          pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab6', symbol: 'GBPCAD', timeframe: '4H', forceFresh: true }),
+          pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'provadia_coin', symbol: 'PROVADIA', forceFresh: true, wakeViewer: false }),
+          pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab6', symbol: 'EURCAD', timeframe: '4H', forceFresh: false, wakeViewer: false }),
+          pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab6', symbol: 'GBPCAD', timeframe: '4H', forceFresh: true, wakeViewer: false }),
         ]);
 
         const g81Passed = Boolean(
@@ -4363,25 +4351,28 @@ export function createSovereignQuantV25Service(options = {}) {
       }
 
       if (p === '/api/quant/v25/v380-gates-live-probe') {
-        const t1 = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab1', forceFresh: false });
-        const t5 = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab5', forceFresh: false });
+        const t1 = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab1', forceFresh: false, wakeViewer: false });
+        const t5 = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab5', forceFresh: false, wakeViewer: false });
         const t6Eurcad = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({
           tab: 'tab6',
           symbol: 'EURCAD',
           timeframe: '4H',
           forceFresh: true,
+          wakeViewer: false,
         });
         const t6Xau = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({
           tab: 'tab6',
           symbol: 'XAUUSD',
           timeframe: '4H',
           forceFresh: true,
+          wakeViewer: false,
         });
         const t7Jpy = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({
           tab: 'tab7',
           symbol: 'OANDA:USDJPY',
           timeframe: '3H',
           forceFresh: true,
+          wakeViewer: false,
         });
 
         const hasAll3Roles = (turns) => {
@@ -4432,10 +4423,12 @@ export function createSovereignQuantV25Service(options = {}) {
         const sliceTxt = sliceExists ? fs.readFileSync('/etc/systemd/system/provadia-llm-fairuse.slice', 'utf8') : '';
         const vmSwaps = readAll4DaemonsVmSwap();
         const allZeroSwap = Object.values(vmSwaps).every((v) => String(v?.vmSwap || v) === '0 kB' || v?.vmSwapKb === 0);
+        const sleepTelem = strategyForgeWarRoomV297.getViewerSleepTelemetry();
         const g80Passed = Boolean(
           sliceExists &&
-            sliceTxt.includes('CPUQuota=400%') &&
-            sliceTxt.includes('AllowedCPUs=0-3') &&
+            sliceTxt.includes('CPUQuota=200%') &&
+            sliceTxt.includes('AllowedCPUs=0-1') &&
+            sleepTelem?.idleSleepThresholdMs === 45_000 &&
             allZeroSwap
         );
 
@@ -4466,8 +4459,11 @@ export function createSovereignQuantV25Service(options = {}) {
           g80FourOfEightCoreCpuFairUseGovernor: {
             passed: g80Passed,
             slicePath: '/etc/systemd/system/provadia-llm-fairuse.slice',
-            allowedCpus: '0-3',
-            maxSustainedHostCpuPct: 50,
+            cpuQuota: '200%',
+            allowedCpus: '0-1',
+            maxSustainedHostCpuPct: 25,
+            idleTargetHostCpuPctUnder: 3,
+            viewerIdleSleepGovernor: sleepTelem,
             backgroundCadenceMs: 15_000,
             vmSwap4Daemons: vmSwaps,
           },

@@ -935,6 +935,14 @@ server.listen(PORT, HOST, async () => {
 // Quiet 24/7 background shift cycle every 10 minutes ($0.00 spend, yields immediately if paused)
 const bgTimer = setInterval(() => {
   if (!governorState.autonomous24x7 || governorState.paused || governorState.killSwitchEngaged) return;
+  try {
+    const raw = fs.readFileSync('/opt/provadia/runtime_state/live_sse_viewer_state.json', 'utf8');
+    const st = JSON.parse(raw);
+    const active = Number(st?.activeSseClients || 0) > 0 || (st?.isViewerActiveNow && Number(st?.expireAfterMs || 0) > Date.now());
+    if (!active) return; // Idle sleep (<3% VPS CPU) when 0 browser viewers online >45s
+  } catch {
+    return;
+  }
   runModel3ResidentDispatcherCycle('periodic_10min').catch(() => {});
 }, 600_000);
 bgTimer.unref();

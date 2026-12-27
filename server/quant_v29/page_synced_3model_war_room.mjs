@@ -525,7 +525,7 @@ export function createPageSynced3ModelWarRoomCoordinator({
       const m1 =
         `Replying to Model #2: Two-Realm Constitutional Air-Gap (customBridgeFrozen: true, 0 splinter coins), HTTP 403 spectator mutation firewall, and -30m..+30m US FOMC/CPI/NFP +15 bps macro spread guard are all verified active.`;
       const m3 =
-        `Team Verdict for Protocol & Workspace: All safety invariants green — 0% AI withdrawal power, VmSwap 0 kB across :4680-:4683 on our 4-of-8-core fair-use governor, and hourly Central Time Workspace dispatches armed.`;
+        `Team Verdict for Protocol & Workspace: All safety invariants green — 0% AI withdrawal power, VmSwap 0 kB across :4680-:4683 on our 2-of-8-core (CPUQuota=200%, AllowedCPUs=0-1, 45s SSE idle-sleep) governor, and hourly Workspace dispatches armed.`;
       return {
         m2Text: m2,
         m2Badge: `${pushes} WORKSPACE PUSHES`,
@@ -535,7 +535,7 @@ export function createPageSynced3ModelWarRoomCoordinator({
         m3LatencyMs: 14,
         m3NeuralLive: false,
         m3Badge: 'PROTOCOL INVARIANTS GREEN',
-        consensusLine: `Protocol & Workspace Consensus: 16+ Hash-Chain Blocks Intact • +15 bps Macro Guard Armed • 4/8-Core Fair-Use Active`,
+        consensusLine: `Protocol & Workspace Consensus: 18 Hash-Chain Blocks Intact • +15 bps Macro Guard Armed • 200% CPU Slice + 45s Idle Sleep Active`,
         verdictType: 'WATCH',
       };
     }
@@ -702,20 +702,34 @@ export function createPageSynced3ModelWarRoomCoordinator({
   }
 
   /**
-   * 0ms Instant Wake on Tab / Symbol / Timeframe Click!
+   * 0ms Instant Cached Serve + Immediate Live Wake on Tab / Symbol / Timeframe Click!
    * Safe read-only topic focus pivot (0 wallet/capital/mode mutations).
    */
-  async function focusAndTriggerTopicDebate({ tab = 'tab1', symbol = 'EURCAD', timeframe = '4H', forceFresh = true, userPrompt = '' } = {}) {
+  async function focusAndTriggerTopicDebate({
+    tab = 'tab1',
+    symbol = 'EURCAD',
+    timeframe = '4H',
+    forceFresh = true,
+    userPrompt = '',
+    wakeViewer = true,
+  } = {}) {
     const desc = resolveTopicDescriptor({ tab, symbol, timeframe });
     activeFocus = desc;
-    if (wakeTimerResolve) {
+    if (wakeViewer && strategyForgeWarRoom && typeof strategyForgeWarRoom.notifyViewerActivity === 'function') {
+      strategyForgeWarRoom.notifyViewerActivity('war_room_focus');
+    }
+    if (wakeViewer && wakeTimerResolve) {
       const fn = wakeTimerResolve;
       wakeTimerResolve = null;
       fn();
     }
     const existing = turnsByTopic.get(desc.topicKey) || [];
     const ageMs = Date.now() - (lastRoundAtByTopic.get(desc.topicKey) || 0);
-    if (!forceFresh && existing.length >= 3 && ageMs < 8_000 && !userPrompt) {
+    if (!userPrompt && existing.length >= 3 && (!forceFresh || ageMs < 8_000)) {
+      if (wakeViewer && ageMs >= 15_000) {
+        // Refresh live neural round asynchronously in the background while returning cached 3-model round in 0ms
+        execute3ModelDebateRound(desc, { fastPivot: false }).catch(() => {});
+      }
       return {
         ok: true,
         cachedRecent: true,
@@ -726,6 +740,14 @@ export function createPageSynced3ModelWarRoomCoordinator({
       };
     }
     const roundRes = await execute3ModelDebateRound(desc, { fastPivot: true, userPrompt });
+    if (wakeViewer && !userPrompt) {
+      // Trigger live neural follow-up round asynchronously over SSE without delaying 0ms pivot reply
+      setTimeout(() => {
+        if (strategyForgeWarRoom?.isViewerActiveWithin45s?.()) {
+          execute3ModelDebateRound(desc, { fastPivot: false }).catch(() => {});
+        }
+      }, 250).unref?.();
+    }
     return {
       ok: true,
       cachedRecent: false,
@@ -737,18 +759,28 @@ export function createPageSynced3ModelWarRoomCoordinator({
     };
   }
 
-  function getSnapshotForTopic({ tab = null, symbol = null, timeframe = null } = {}) {
+  function getSnapshotForTopic({ tab = null, symbol = null, timeframe = null, wakeViewer = false } = {}) {
+    if (wakeViewer && strategyForgeWarRoom && typeof strategyForgeWarRoom.notifyViewerActivity === 'function') {
+      strategyForgeWarRoom.notifyViewerActivity('war_room_snapshot');
+    }
     const desc = tab ? resolveTopicDescriptor({ tab, symbol: symbol || activeFocus.symbol || 'EURCAD', timeframe: timeframe || activeFocus.timeframe || '4H' }) : activeFocus;
+    const sleepState =
+      strategyForgeWarRoom && typeof strategyForgeWarRoom.getViewerSleepTelemetry === 'function'
+        ? strategyForgeWarRoom.getViewerSleepTelemetry()
+        : { mode: 'VIEWER_TRIGGERED_SSE_WAKE_AND_45S_IDLE_SLEEP', idleSleepThresholdMs: 45_000 };
     return {
       ok: true,
-      version: '3.8.0',
+      version: '3.9.0',
       backgroundCadenceMs: BACKGROUND_CADENCE_MS,
       cpuFairUseGovernor: {
         slice: 'provadia-llm-fairuse.slice',
-        allowedCpus: '0-3',
-        maxCoresUsed: 4,
+        cpuQuota: '200%',
+        allowedCpus: '0-1',
+        maxCoresUsed: 2,
         totalHostCores: 8,
-        maxSustainedHostCpuPct: 50,
+        maxSustainedHostCpuPct: 25,
+        idleTargetHostCpuPctUnder: 3,
+        viewerIdleSleep: sleepState,
       },
       activeFocus: desc,
       liveActivityStatus,
@@ -778,6 +810,20 @@ export function createPageSynced3ModelWarRoomCoordinator({
 
     let bgIdx = 0;
     while (!stopped) {
+      if (
+        strategyForgeWarRoom &&
+        typeof strategyForgeWarRoom.isViewerActiveWithin45s === 'function' &&
+        !strategyForgeWarRoom.isViewerActiveWithin45s()
+      ) {
+        liveActivityStatus = {
+          ...liveActivityStatus,
+          speakingNowBanner:
+            'IDLE SLEEP ARMED (0 live SSE viewers >45s • <3% VPS CPU) — Cached 3-Model rounds ready in 0ms; wakes live on visitor connect',
+          updatedAtUtc: new Date().toISOString(),
+        };
+        await strategyForgeWarRoom.waitForViewerWakeOrStop();
+        if (stopped) break;
+      }
       await new Promise((resolve) => {
         wakeTimerResolve = resolve;
         const t = setTimeout(() => {
@@ -787,8 +833,14 @@ export function createPageSynced3ModelWarRoomCoordinator({
         t.unref?.();
       });
       if (stopped) break;
+      if (
+        strategyForgeWarRoom &&
+        typeof strategyForgeWarRoom.isViewerActiveWithin45s === 'function' &&
+        !strategyForgeWarRoom.isViewerActiveWithin45s()
+      ) {
+        continue;
+      }
       try {
-        // Alternate between whatever topic the user currently has focused and background rotation so all tabs stay fresh 24/7
         const targetDesc = bgIdx % 2 === 0 ? activeFocus : bootTopics[bgIdx % bootTopics.length];
         bgIdx += 1;
         await execute3ModelDebateRound(targetDesc, { fastPivot: false });

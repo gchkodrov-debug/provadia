@@ -13,6 +13,8 @@
  * Zero secrets: this module never reads or logs any key; it only talks to 127.0.0.1.
  */
 
+import fs from 'node:fs';
+
 export const EXTERNAL_LLM_ROADS_DISABLED = true; // Founder decision 2026-12-25 — hard OFF. Do not flip without Founder GO.
 export const EXTERNAL_LLM_ROADS_STATUS = 'DISABLED_BY_FOUNDER';
 export const EXTERNAL_LLM_ROAD_IDS = Object.freeze(['ollama', 'openrouter', 'nvidia', 'huggingface']);
@@ -126,6 +128,18 @@ function cleanText(raw) {
  * Call a LOCAL model. Never throws. Returns { ok, text, road:'local', roadMode, status, model, endpoint, latencyMs, usage, error }.
  * status ∈ LOCAL_OK | LOCAL_SLOT_BUSY | LOCAL_TIMEOUT | LOCAL_ERROR | BLACKOUT_TEST_MODE
  */
+function isLiveBrowserViewerActiveWithin45s() {
+  try {
+    const raw = fs.readFileSync('/opt/provadia/runtime_state/live_sse_viewer_state.json', 'utf8');
+    const st = JSON.parse(raw);
+    if (Number(st?.activeSseClients || 0) > 0) return true;
+    if (st?.isViewerActiveNow && Number(st?.expireAfterMs || 0) > Date.now()) return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export async function callLocalLlmV80({
   prompt = '',
   system = 'You are a PROVADIA agent. Be concise and factual. Never invent numbers.',
@@ -139,6 +153,7 @@ export async function callLocalLlmV80({
   tier = '',
   requestedRoad = null,
   forceBlackout = false,
+  interactiveUser = false,
 } = {}) {
   const t0 = Date.now();
   const endpointId = pickLocalEndpoint({ heavy, road, role, name, tier });
@@ -157,6 +172,12 @@ export async function callLocalLlmV80({
     return { ...base, ...out, latencyMs: Date.now() - t0 };
   };
   if (forceBlackout) return finish({ ok: false, status: 'BLACKOUT_TEST_MODE', roadMode: 'BLACKOUT_TEST_MODE', error: 'FORCED_BLACKOUT_TEST' });
+
+  // Hostinger Fair-Use Idle Sleep (<3% VPS CPU): pause background non-interactive LLM ticks when 0 SSE viewers >45s
+  if (!interactiveUser && !isLiveBrowserViewerActiveWithin45s()) {
+    guardState.localSlotBusy += 1;
+    return finish({ ok: false, status: 'LOCAL_SLOT_BUSY', roadMode: `LOCAL_${endpointId}_IDLE_SLEEP_ZERO_VIEWERS`, error: 'IDLE_SLEEP_ZERO_VIEWERS' });
+  }
 
   if (Date.now() < cooldownUntilByEndpoint[endpointId]) {
     guardState.localCooldownFastFails += 1;

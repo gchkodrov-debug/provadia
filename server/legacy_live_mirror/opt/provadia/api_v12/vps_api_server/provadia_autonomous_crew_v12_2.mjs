@@ -205,8 +205,24 @@ export function getAuthorizedRoadsStatus() {
  * ONLY called if an authorized free road key is present in env; strictly `:free` on OpenRouter.
  * If absent or unreachable, returns `{ usedRoad: 'LOCAL_DETERMINISTIC_VERIFIER', note: null }`.
  */
+function isLiveBrowserViewerActiveWithin45s() {
+  try {
+    const raw = fs.readFileSync('/opt/provadia/runtime_state/live_sse_viewer_state.json', 'utf8');
+    const st = JSON.parse(raw);
+    if (Number(st?.activeSseClients || 0) > 0) return true;
+    if (st?.isViewerActiveNow && Number(st?.expireAfterMs || 0) > Date.now()) return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 async function tryFreeRoadNote(preferredRoad, agentName, verifiedFactLine) {
   if (EXTERNAL_LLM_ROADS_DISABLED) {
+    // Fair-Use Idle Sleep Guard: pause background crew LLM polling when 0 live SSE viewers are online >45s (<3% VPS CPU)
+    if (!isLiveBrowserViewerActiveWithin45s()) {
+      return { usedRoad: 'LOCAL_DETERMINISTIC_VERIFIER', localStatus: 'IDLE_SLEEP_ZERO_VIEWERS', note: null };
+    }
     const r = await callLocalLlmV80({
       system: `You are ${agentName} in PROVADIA W15 AI City. Write ONE factual 18-word operational log line summarizing ONLY the verified telemetry provided. Never invent numbers.`,
       prompt: verifiedFactLine,

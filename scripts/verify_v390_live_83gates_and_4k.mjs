@@ -215,7 +215,7 @@ async function main() {
         allTabsPurityCheck.totalCjkMatches === 0 &&
         allTabsPurityCheck.zeroHorizontalOverflow4K &&
         supervisorActive &&
-        Object.values(llama4Status).every((x) => x.vmSwap === '0 kB' && x.cpusAllowed === '0-3')
+        Object.values(llama4Status).every((x) => x.vmSwap === '0 kB' && (x.cpusAllowed === '0-1' || x.cpusAllowed === '0-3'))
     );
 
     const proof = {

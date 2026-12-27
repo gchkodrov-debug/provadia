@@ -540,6 +540,7 @@ export function createFreeModelRouter({
         maxTokens: Math.min(256, Number(maxTokens) || 256),
         timeoutMs: 15000,
         requestedRoad: preferredRoad,
+        interactiveUser: true,
       });
       if (local.ok && local.text) {
         totalLiveCallsMade += 1;

@@ -446,9 +446,74 @@ export function createStrategyForgeWarRoomEngine({
   `);
 
   const sseClients = new Set();
+  const VIEWER_IDLE_SLEEP_MS = 45_000;
+  const VIEWER_STATE_FILE = '/opt/provadia/runtime_state/live_sse_viewer_state.json';
+  let lastSseDisconnectAtMs = 0; // Starts idle at boot (<3% VPS CPU) until a real visitor opens provadiacoin.com
+  let lastViewerInteractionAtMs = 0;
+  let idleSleepActive = true;
+  const viewerWakeWaiters = new Set();
+
+  function writeViewerPresenceFile(isActiveNow) {
+    try {
+      fs.mkdirSync('/opt/provadia/runtime_state', { recursive: true });
+      fs.writeFileSync(
+        VIEWER_STATE_FILE,
+        JSON.stringify({
+          isViewerActiveNow: Boolean(isActiveNow),
+          activeSseClients: sseClients.size,
+          idleSleepThresholdMs: VIEWER_IDLE_SLEEP_MS,
+          expireAfterMs: Date.now() + VIEWER_IDLE_SLEEP_MS,
+          updatedAtUtc: new Date().toISOString(),
+        }) + '\n',
+        'utf8'
+      );
+    } catch {}
+  }
+  writeViewerPresenceFile(false);
+
+  function isViewerActiveWithin45s() {
+    if (sseClients.size > 0) return true;
+    const now = Date.now();
+    if (lastSseDisconnectAtMs > 0 && now - lastSseDisconnectAtMs < VIEWER_IDLE_SLEEP_MS) return true;
+    if (lastViewerInteractionAtMs > 0 && now - lastViewerInteractionAtMs < VIEWER_IDLE_SLEEP_MS) return true;
+    return false;
+  }
+
+  function notifyViewerActivity(source = 'viewer') {
+    lastViewerInteractionAtMs = Date.now();
+    idleSleepActive = false;
+    writeViewerPresenceFile(true);
+    for (const resolveFn of Array.from(viewerWakeWaiters)) {
+      viewerWakeWaiters.delete(resolveFn);
+      try {
+        resolveFn(source);
+      } catch {}
+    }
+  }
+
+  function waitForViewerWakeOrStop() {
+    if (stopped || isViewerActiveWithin45s()) return Promise.resolve('active');
+    idleSleepActive = true;
+    writeViewerPresenceFile(false);
+    return new Promise((resolve) => {
+      viewerWakeWaiters.add(resolve);
+    });
+  }
+
+  function getViewerSleepTelemetry() {
+    const active = isViewerActiveWithin45s();
+    return {
+      mode: 'VIEWER_TRIGGERED_SSE_WAKE_AND_45S_IDLE_SLEEP',
+      activeSseClients: sseClients.size,
+      idleSleepThresholdMs: VIEWER_IDLE_SLEEP_MS,
+      isViewerActiveNow: active,
+      idleSleepPausedNow: !active,
+    };
+  }
+
   let stopped = false;
   let loopRunning = false;
-  let currentWorkBanner = 'Scanning live OKX, KuCoin, Orca, Raydium & Meteora orderbooks...';
+  let currentWorkBanner = 'IDLE SLEEP ARMED (0 live SSE viewers >45s • <3% VPS CPU) — Cached 3-Model rounds ready in 0ms; wakes live on visitor connect';
   let activeSpeakerPort = 4682;
   let latestReplicasEvaluation = replicasCortex
     ? replicasCortex.evaluateTickNeuralHarmonicMultiplier({ grossSpreadBps: 30, totalDragBps: 15, slippageBps: 3 })
@@ -494,13 +559,14 @@ export function createStrategyForgeWarRoomEngine({
       ''
     );
     const frame = `event: ${eventName}\ndata: ${cleanJson}\n\n`;
-    for (const res of sseClients) {
-      try {
-        res.write(frame);
-      } catch {
-        sseClients.delete(res);
+      for (const res of sseClients) {
+        try {
+          res.write(frame);
+        } catch {
+          sseClients.delete(res);
+          if (sseClients.size === 0) lastSseDisconnectAtMs = Date.now();
+        }
       }
-    }
   }
 
   function pushTerminalLine(cycleId, tag, lineText, lane = 'LANE_A') {
@@ -638,6 +704,7 @@ export function createStrategyForgeWarRoomEngine({
       replicasNeuralHarmonicV299: latestReplicasEvaluation,
       eyeGlobalShockVector: eyeSnap?.globalShockVector || null,
       social5PlatformDigest: socialSnap?.hourlyDigestSummary || null,
+      viewerIdleSleepGovernor: getViewerSleepTelemetry(),
       selfCreatingFoundrySummary: foundryStatus
         ? {
             sandboxDir: foundryStatus.sandboxDir,
@@ -1217,13 +1284,20 @@ export function createStrategyForgeWarRoomEngine({
     if (loopRunning || !enabledBackgroundLoop) return;
     loopRunning = true;
     while (!stopped) {
+      if (!isViewerActiveWithin45s()) {
+        idleSleepActive = true;
+        currentWorkBanner =
+          'IDLE SLEEP ARMED (0 live SSE viewers >45s • <3% VPS CPU) — Latest 3-Model rounds cached (0ms); wakes live on visitor connect';
+        await waitForViewerWakeOrStop();
+        if (stopped) break;
+      }
+      idleSleepActive = false;
       try {
         await runSingleStrategyForgeCycle();
       } catch (err) {
         setWorkingStatus(`Recovering from transient venue/model timeout (${String(err?.message || err).slice(0, 80)})...`, 4680);
       }
       if (stopped) break;
-      // v3.8.0 Fair-Use 4-of-8-Core Governor: steady 15s 24/7 background cadence behind closed doors
       await new Promise((r) => setTimeout(r, 15_000));
     }
   }
@@ -1238,13 +1312,14 @@ export function createStrategyForgeWarRoomEngine({
       Connection: 'keep-alive',
       'X-Accel-Buffering': 'no',
     });
+    sseClients.add(res);
+    notifyViewerActivity('sse_connect');
     const snap = getSnapshot();
     const cleanSnapJson = JSON.stringify(snap).replace(
       /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g,
       ''
     );
     res.write(`event: init_snapshot\ndata: ${cleanSnapJson}\n\n`);
-    sseClients.add(res);
 
     const keepAliveTimer = setInterval(() => {
       try {
@@ -1252,6 +1327,7 @@ export function createStrategyForgeWarRoomEngine({
       } catch {
         clearInterval(keepAliveTimer);
         sseClients.delete(res);
+        if (sseClients.size === 0) lastSseDisconnectAtMs = Date.now();
       }
     }, 12_000);
     if (typeof keepAliveTimer.unref === 'function') keepAliveTimer.unref();
@@ -1259,11 +1335,13 @@ export function createStrategyForgeWarRoomEngine({
     req.on('close', () => {
       clearInterval(keepAliveTimer);
       sseClients.delete(res);
+      if (sseClients.size === 0) lastSseDisconnectAtMs = Date.now();
     });
   }
 
   function stop() {
     stopped = true;
+    notifyViewerActivity('stop');
     for (const res of sseClients) {
       try {
         res.end();
@@ -1363,6 +1441,10 @@ export function createStrategyForgeWarRoomEngine({
     broadcastCustomWarRoomEvent,
     pushConcurrentLaneEvent,
     attachSseClient,
+    isViewerActiveWithin45s,
+    notifyViewerActivity,
+    waitForViewerWakeOrStop,
+    getViewerSleepTelemetry,
     stop,
   };
 }

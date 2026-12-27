@@ -52,9 +52,12 @@ const STAGING_TOKEN_PATH = '/opt/provadia/quant_v29_forge/staging_receiver/token
 const SSH_KEY_PATH = '/root/.ssh/id_ed25519';
 const SSH_PUBKEY_PATH = '/root/.ssh/id_ed25519.pub';
 
-const POLL_MS = 30_000;
+const POLL_MS = 25_000;
 const BALANCE_SAFETY_FLOOR_USD = 0.35;
 const EST_HOURS_3MODEL = 2.83;
+const TARGET_PAUSED_POD_ID = '53uezfzpotxk76';
+const LLAMA_COMPLETION_BIN = '/root/provadia-forge/models/llama_cpp_bin/llama-completion';
+const LLAMA_BIN_DIR = '/root/provadia-forge/models/llama_cpp_bin';
 
 const SEATS = [
   { seatId: 'M3', gguf: 'provadia-v37-deepseek-r1-1.5b-aeternum-quant-q4_k_m.gguf', manifest: 'SEAT_M3_V370_CERTIFIED_MANIFEST.json' },
@@ -199,23 +202,116 @@ async function stopAndTerminatePodEverywhere({ apiKey, podId, sshHost, sshPort, 
 async function provisionFreshBlackwell96GbPod(apiKey) {
   const meData = await runpodGraphql(
     apiKey,
-    `query { myself { clientBalance pods { id name desiredStatus runtime { ports { ip isIpPublic privatePort publicPort type } } } } }`
+    `query {
+      myself {
+        clientBalance
+        pods {
+          id
+          name
+          desiredStatus
+          containerDiskInGb
+          volumeInGb
+          costPerHr
+          gpuCount
+          machine { gpuDisplayName }
+          runtime { ports { ip isIpPublic privatePort publicPort type } }
+        }
+      }
+    }`
   );
   const balance = Number(meData?.myself?.clientBalance ?? 0);
   const existingPods = Array.isArray(meData?.myself?.pods) ? meData.myself.pods : [];
+  const podAudit = [];
 
-  // Clean up any stopped/exited pods so 0 orphaned disk charges exist
+  const pollDirectTcpSshPort22 = async (targetPodId, waitMs = 95_000) => {
+    const dl = Date.now() + waitMs;
+    while (Date.now() < dl) {
+      const pData = await runpodGraphql(
+        apiKey,
+        `query($id: String!) { pod(input: { podId: $id }) { id desiredStatus runtime { ports { ip isIpPublic privatePort publicPort type } } } }`,
+        { id: targetPodId }
+      );
+      const ports = pData?.pod?.runtime?.ports || [];
+      const sshPortObj = ports.find((pt) => pt.privatePort === 22 && pt.isIpPublic && pt.ip && pt.publicPort);
+      if (sshPortObj) {
+        return { sshHost: sshPortObj.ip, sshPort: Number(sshPortObj.publicPort) };
+      }
+      await sleep(5000);
+    }
+    return null;
+  };
+
+  // 1. Specifically audit paused pod 53uezfzpotxk76 (or any running pod) first; resume if valid 96GB + Direct TCP 22, otherwise terminate so $0.00/hr disk burns!
+  let reusablePod = null;
   for (const p of existingPods) {
-    if (p.desiredStatus === 'EXITED') {
-      log(`Terminating orphaned EXITED pod ${p.id} (${p.name}) to guarantee $0.00/hr disk burn...`);
+    const gpuLabel = String(p?.machine?.gpuDisplayName || '');
+    const diskGb = Number(p?.containerDiskInGb || 0) + Number(p?.volumeInGb || 0);
+    const looks96Gb = /6000|blackwell|96|h100 nvl/i.test(gpuLabel);
+    const isTargetPaused = p.id === TARGET_PAUSED_POD_ID;
+
+    if (p.desiredStatus === 'RUNNING' && looks96Gb && !reusablePod) {
+      const sshEp = await pollDirectTcpSshPort22(p.id, 30_000);
+      if (sshEp) {
+        reusablePod = { podId: p.id, ...sshEp, clientBalance: balance, source: 'EXISTING_RUNNING_96GB' };
+        podAudit.push({ id: p.id, name: p.name, status: p.desiredStatus, gpuLabel, diskGb, action: 'REUSED_RUNNING_96GB_TCP22' });
+        continue;
+      }
+    }
+
+    if (isTargetPaused && p.desiredStatus !== 'RUNNING' && looks96Gb && !reusablePod) {
+      log(`Attempting podResume on paused 96GB pod ${p.id} (${p.name}, ${gpuLabel}, disk=${diskGb}GB)...`);
+      let resumedOk = false;
+      try {
+        await runpodGraphql(
+          apiKey,
+          `mutation($id: String!) { podResume(input: { podId: $id, gpuCount: 1 }) { id desiredStatus } }`,
+          { id: p.id }
+        );
+        const sshEp = await pollDirectTcpSshPort22(p.id, 95_000);
+        if (sshEp) {
+          const vramProbe = await sshExec(
+            sshEp.sshHost,
+            sshEp.sshPort,
+            'nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits',
+            15_000
+          ).catch(() => ({ stdout: '0' }));
+          const vramMib = Number(String(vramProbe.stdout || '0').split('\n')[0].trim());
+          if (vramMib >= 90_000) {
+            reusablePod = { podId: p.id, ...sshEp, clientBalance: balance, source: 'RESUMED_53UEZFZPOTXK76_96GB' };
+            resumedOk = true;
+            podAudit.push({ id: p.id, name: p.name, status: 'RESUMED', gpuLabel, vramMib, diskGb, action: 'RESUMED_AND_VERIFIED_96GB_TCP22' });
+          }
+        }
+      } catch (e) {
+        log(`podResume on ${p.id} unavailable (${e.message}) — terminating stopped disk-billing pod cleanly...`);
+      }
+      if (!resumedOk) {
+        await runpodGraphql(apiKey, `mutation($id: String!) { podStop(input: { podId: $id }) { id } }`, { id: p.id }).catch(() => {});
+        await runpodGraphql(apiKey, `mutation($id: String!) { podTerminate(input: { podId: $id }) }`, { id: p.id }).catch(() => {});
+        podAudit.push({ id: p.id, name: p.name, status: p.desiredStatus, gpuLabel, diskGb, action: 'TERMINATED_STOPPED_DISK_BILLING_POD' });
+      }
+      continue;
+    }
+
+    // Terminate any other stopped/exited or non-96GB pods so 0 duplicate pods and $0.00/hr orphaned disk charges exist!
+    if (p.desiredStatus !== 'RUNNING' || reusablePod || !looks96Gb) {
+      log(`Terminating non-active/orphaned pod ${p.id} (${p.name}, status=${p.desiredStatus}, disk=${diskGb}GB) for $0.00/hr disk burn...`);
+      await runpodGraphql(apiKey, `mutation($id: String!) { podStop(input: { podId: $id }) { id } }`, { id: p.id }).catch(() => {});
       await runpodGraphql(apiKey, `mutation($id: String!) { podTerminate(input: { podId: $id }) }`, { id: p.id }).catch(() => {});
+      podAudit.push({ id: p.id, name: p.name, status: p.desiredStatus, gpuLabel, diskGb, action: 'TERMINATED_ZERO_DISK_BURN' });
     }
   }
 
-  const runningPod = existingPods.find((p) => p.desiredStatus === 'RUNNING');
-  if (runningPod) {
-    log(`Reusing already RUNNING pod ${runningPod.id} (${runningPod.name}) | clientBalance=$${balance.toFixed(2)}`);
-    return { podId: runningPod.id, clientBalance: balance };
+  writeStatus({ clientBalanceUsd: balance, inspectedPodsAudit: podAudit });
+
+  if (reusablePod) {
+    saveTargetConfigPatch({
+      podId: reusablePod.podId,
+      sshHost: reusablePod.sshHost,
+      sshPort: reusablePod.sshPort,
+      completedOrTerminated: false,
+    });
+    return reusablePod;
   }
 
   const gpuData = await runpodGraphql(
@@ -490,6 +586,25 @@ async function pullCompletedSeatsAndMonitor({ apiKey, podId, sshHost, sshPort })
       const gotSha = sha256File(localGguf);
       if (gotSha !== mf.finalGgufSha256) {
         throw new Error(`SCP SHA-256 mismatch on ${seat.gguf}: ${gotSha} !== ${mf.finalGgufSha256}`);
+      }
+      // Verify GGUF magic header + local llama-completion smoke test on lightweight M3 (keeping VmSwap: 0 kB while M1/M2 are resident)
+      const hdrBuf = Buffer.alloc(4);
+      const hFd = fs.openSync(localGguf, 'r');
+      fs.readSync(hFd, hdrBuf, 0, 4, 0);
+      fs.closeSync(hFd);
+      if (hdrBuf.toString('ascii') !== 'GGUF') {
+        throw new Error(`Invalid GGUF magic header on ${seat.gguf}`);
+      }
+      if (seat.seatId === 'M3' && fs.existsSync(LLAMA_COMPLETION_BIN)) {
+        await execFileAsync(
+          '/usr/bin/taskset',
+          ['-c', '0-1', LLAMA_COMPLETION_BIN, '-m', localGguf, '-p', 'PROVADIA v3.7 BigInt check:', '-n', '6', '-t', '2', '--no-display-prompt'],
+          {
+            timeout: 45_000,
+            env: { ...process.env, LD_LIBRARY_PATH: `${LLAMA_BIN_DIR}:${process.env.LD_LIBRARY_PATH || ''}` },
+          }
+        );
+        log(`[LLAMA-COMPLETION VERIFIED] ${seat.gguf} passed local llama-completion inference check at 0 kB swap.`);
       }
       // Notify local :49572 staging receiver to trigger Google Drive upload + provadia-v295-auto-cutover hot-swap!
       await fetch('http://127.0.0.1:49572/per-seat-v370-complete', {

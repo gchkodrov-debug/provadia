@@ -38,6 +38,8 @@ export function createMultiTask4DaemonPipeline({
   readAll4DaemonsVmSwap,
   onBroadcastWarRoomEvent,
   onPushLaneDialogueAndCode,
+  isViewerActiveFn = () => true,
+  waitForViewerWakeFn = async () => {},
   enabledBackgroundLoops = true,
 } = {}) {
   const ports = [4680, 4681, 4682, 4683];
@@ -481,12 +483,19 @@ export function createMultiTask4DaemonPipeline({
   }
 
   async function startBackgroundLaneBLaneCLoop() {
+    // Seed 1 fast deterministic (0-LLM-CPU) snapshot on boot so 0ms cached receipts exist immediately
+    try {
+      await runSingleLaneBAndLaneCPipelineCycle({ fastNeural: false });
+    } catch {}
     while (!stopped) {
+      if (typeof isViewerActiveFn === 'function' && !isViewerActiveFn()) {
+        await waitForViewerWakeFn();
+        if (stopped) break;
+      }
       try {
         await runSingleLaneBAndLaneCPipelineCycle({ fastNeural: true });
       } catch {}
       if (stopped) break;
-      // v3.8.0 Fair-Use 4-of-8-Core Governor: steady 15s 24/7 background cadence behind closed doors
       await new Promise((r) => setTimeout(r, 15_000));
     }
   }
