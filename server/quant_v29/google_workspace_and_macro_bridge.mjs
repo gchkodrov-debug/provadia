@@ -554,6 +554,7 @@ export function createGoogleWorkspaceAndMacroBridge({
 
   mirrorDb.exec(`
     PRAGMA journal_mode = WAL;
+    PRAGMA busy_timeout = 10000;
     PRAGMA synchronous = NORMAL;
 
     CREATE TABLE IF NOT EXISTS vault_registry_meta (
