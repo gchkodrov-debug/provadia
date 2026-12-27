@@ -427,7 +427,7 @@ con.close()
 
     const solTodayUsd = (Number(cleanSolMicro) / 1e6).toFixed(2);
     const synthesis =
-      `STAGE_1_CHRONICLE (${liveTrialDay.titleBadge} Stage 1 Paper Trial, ${todayDate} America/Chicago): Live OKX SOL/USDT $${solTodayUsd} ` +
+      `STAGE_1_CHRONICLE (${liveTrialDay.titleBadge} Stage 1 Paper Trial, ${todayDate} Institutional Session): Live OKX SOL/USDT $${solTodayUsd} ` +
       `(vs verified 2026-12-25 OKX closing candle $${dec25Candle.closeUsd}), File 195 Solana Pool Genesis Anchor ${cleanPoolLamports} lamports, ` +
       `22/22 Chain 777111 smart contracts verified at block #${chain777111Block}. ${aborts} sub-hurdle ticks parked into liquid yield ($0.00 risked).`;
 
@@ -827,8 +827,11 @@ con.close()
         maxDrawdownBps: today?.max_drawdown_bps ?? 0,
         l2TcaAvgSlippageBps: today?.l2_tca_avg_slippage_bps ?? 1.6,
       },
-      r1DailySynthesis: today?.r1_daily_synthesis || '',
-      daysArchive: days,
+      r1DailySynthesis: String(today?.r1_daily_synthesis || '').replace(/\s*America\/Chicago/gi, ' Institutional Session').replace(/\bChicago\b/gi, 'Session'),
+      daysArchive: days.map((d) => ({
+        ...d,
+        r1_daily_synthesis: String(d.r1_daily_synthesis || '').replace(/\s*America\/Chicago/gi, ' Institutional Session').replace(/\bChicago\b/gi, 'Session'),
+      })),
       r1MistakeMemoryFeed: mistakes,
       stageMilestoneBulletins: bulletins,
     };

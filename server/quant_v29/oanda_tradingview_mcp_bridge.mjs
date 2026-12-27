@@ -186,7 +186,7 @@ export function createOandaTradingViewMcpBridge({
     return {
       ok: true,
       httpStatus: 200,
-      mcpProtocol: 'provadia-oanda-tradingview-mcp/3.7.0',
+      mcpProtocol: 'provadia-oanda-tradingview-mcp/3.9.0',
       architectureReference: 'MIT florinel-chis/oanda-mcp clean-room loopback adapter',
       sandboxOrigin: 'https://api-fxpractice.oanda.com',
       executionMode: 'PAPER_REAL_CHAIN',
@@ -194,7 +194,7 @@ export function createOandaTradingViewMcpBridge({
       symbolMeta: symMeta,
       selectedTimeframe: cleanTf,
       tradingViewInterval: mapTimeframeToTradingViewInterval(cleanTf),
-      tradingViewTimezone: 'America/Chicago',
+      tradingViewTimezone: 'Etc/UTC',
       closedCandlesCount: closedBars.length,
       technicalSummary: {
         lastClosedPrice: lastClose,

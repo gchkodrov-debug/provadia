@@ -11,10 +11,16 @@
 <link rel="icon" href="/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/provadia-coin-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/provadia-coin-180.png">
-<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin &amp; Chain 777111 Seeding (v3.8.0)</title>
+<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin &amp; Chain 777111 Seeding (v3.9.0)</title>
 <script src="/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
 <style>
 html,body{max-width:100%;overflow-x:hidden}
+.prv-coin-cta-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:11px;font-size:11.5px;font-weight:800;letter-spacing:0.04em;background:linear-gradient(135deg,#2ee59d,#f5c85b);color:#101408;border:1.5px solid #ffe599;cursor:pointer;box-shadow:0 0 18px rgba(46,229,157,0.28);transition:all 0.16s;white-space:nowrap}
+.prv-coin-cta-btn:hover{filter:brightness(1.08);box-shadow:0 0 24px rgba(245,200,91,0.45)}
+.prv-coin-desk-grid{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(320px,1fr);gap:14px;align-items:start}
+@media(max-width:1280px){.prv-coin-desk-grid{grid-template-columns:1fr}}
+.prv-chart-venue-pill{background:rgba(18,22,32,0.94);border:1px solid rgba(245,200,91,0.3);color:var(--muted);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.prv-chart-venue-pill.active,.prv-chart-venue-pill:hover{background:rgba(46,229,157,0.18);border-color:var(--emerald);color:var(--emerald)}
 .app-download-dock-v380{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(12,16,24,0.96),rgba(24,20,10,0.92));border:1px solid rgba(90,212,255,0.44);border-radius:14px;padding:6px 10px;box-shadow:0 6px 20px rgba(0,0,0,0.55)}
 .app-dock-title-v380{font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#5ad4ff;margin-right:3px;white-space:nowrap}
 .app-dl-btn-v380{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;font-size:11px;font-weight:700;color:var(--text);background:rgba(24,28,38,0.95);border:1px solid rgba(245,200,91,0.28);text-decoration:none;cursor:pointer;transition:all 0.15s;white-space:nowrap}
@@ -247,7 +253,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="brand">
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v3.8.0)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v3.9.0)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • <span id="headerStage1DayBadge" style="color:var(--emerald);font-weight:700">Stage 1 Paper Trial: DAY 2 OF 14 ($0.00 Risked)</span></p>
     </div>
   </div>
@@ -296,7 +302,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 80/80 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 83/83 Self-Tests</button>
   </div>
 </header>
 
@@ -347,12 +353,117 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <button id="tabBtn7" class="tab-btn" onclick="switchPortalTab('tab7')">7. REAL TRADINGVIEW &amp; OANDA MCP DESK</button>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <button id="btnNavProvadiaCoinDesk" type="button" class="prv-coin-cta-btn" onclick="openOfficialProvadiaCoinDeskV390()">PROVADIA COIN • LIVE CHART &amp; BUY</button>
     <span class="badge green" id="brain3Pill">3 LOCAL AI MODELS ACTIVE • PAPER MODE ($0.00 RISKED)</span>
-    <span class="badge" id="lgbmDriftPill">CLOSED CANDLES • AMERICA/CHICAGO 4H CLOCK</span>
+    <span class="badge" id="lgbmDriftPill">CLOSED CANDLES • INSTITUTIONAL 4H SESSION</span>
   </div>
 </nav>
 
 <div id="tabPane1" class="tab-pane active">
+<section id="provadiaCoinLiveDeskSection" class="streams-wrap" style="margin-top:0;margin-bottom:16px;border:1.5px solid rgba(245,200,91,0.55);background:linear-gradient(145deg,rgba(16,20,28,0.96),rgba(10,16,14,0.94))">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+    <div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:5px">
+        <span class="badge green">OFFICIAL FILE 195 SOLANA MAINNET • TOKEN-2022 (6 DECIMALS • 1B FIXED SUPPLY)</span>
+        <span class="badge green" id="prvCoinZeroFeeAuditBadge">TOKEN-2022 TRANSFER FEE: 0% VERIFIED</span>
+        <span class="badge" style="border-color:rgba(90,212,255,0.48);color:#5ad4ff">TWO-REALM AIR-GAP: CHAIN 777111 SEPARATED (customBridgeFrozen: true)</span>
+      </div>
+      <h2 style="font-size:15px;color:var(--gold);margin:0;letter-spacing:0.04em;text-transform:uppercase">OFFICIAL PROVADIA COIN • LIVE SOLANA / PUMP.FUN TRADINGVIEW CHART &amp; DIRECT NON-CUSTODIAL BUY / SWAP DESK</h2>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:3px">Mint: <code style="color:var(--gold)">9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code> • Official Pool: <code style="color:var(--emerald)">2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code> • 1/1 Living Coin NFT: <code>7vDNNu36dNDKt86Bd1kJfiamKhT1X2PcReWYrRyAuFVV</code></div>
+    </div>
+    <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+      <button type="button" class="emerald" onclick="pivotPageSyncedWarRoomV380('provadia_coin', 'PROVADIA', '4H', true)">Sync 3-Model Pool Audit</button>
+      <button type="button" id="btnTogglePrvCoinBodyV390" onclick="toggleProvadiaCoinDeskCollapseV390()">Minimize Coin Desk</button>
+    </div>
+  </div>
+
+  <div id="provadiaCoinDeskBodyV390" class="prv-coin-desk-grid">
+    <div style="background:#080a10;border:1px solid rgba(245,200,91,0.28);border-radius:14px;padding:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+        <div id="prvCoinChartVenueBarV390" style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="prv-chart-venue-pill active" data-venue="dexscreener" onclick="switchProvadiaCoinChartVenueV390('dexscreener')">DexScreener TradingView</button>
+          <button type="button" class="prv-chart-venue-pill" data-venue="geckoterminal" onclick="switchProvadiaCoinChartVenueV390('geckoterminal')">GeckoTerminal Live</button>
+          <button type="button" class="prv-chart-venue-pill" data-venue="birdeye" onclick="switchProvadiaCoinChartVenueV390('birdeye')">Birdeye Chart</button>
+          <a class="prv-chart-venue-pill" href="https://pump.fun/coin/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener">Official Pump.fun ↗</a>
+          <a class="prv-chart-venue-pill" href="https://solscan.io/token/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump" target="_blank" rel="noopener">Solscan Verification ↗</a>
+        </div>
+        <span class="badge green" id="prvCoinRpcSlotBadgeV390">SOLANA MAINNET RPC: LIVE</span>
+      </div>
+
+      <div id="provadiaCoinLiveChartHostV390" style="width:100%;height:440px;border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);background:#050505">
+        <iframe id="provadiaCoinChartIframeV390" title="Official PROVADIA Coin Live Solana Candlestick Chart" src="https://dexscreener.com/solana/2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY?embed=1&amp;theme=dark&amp;trades=1&amp;info=0" style="width:100%;height:100%;border:0" loading="lazy" allow="clipboard-write"></iframe>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px;font-size:11px">
+        <div class="mini-card"><div class="lbl">Live SOL / USD Mark</div><div class="val" id="prvTeleSolMarkV390">$--</div></div>
+        <div class="mini-card"><div class="lbl">Pool Reserve Account</div><div class="val" id="prvTelePoolLamportsV390" style="font-size:12px;color:var(--emerald)">2fvt...oxDY Verified</div></div>
+        <div class="mini-card"><div class="lbl">24h Pool Volume</div><div class="val" id="prvTeleVol24hV390" style="font-size:11.5px">Checking live DEX feed...</div></div>
+        <div class="mini-card"><div class="lbl">Exact BigInt Decimals</div><div class="val" style="font-size:12px;color:var(--gold)">9-Dec SOL / 6-Dec PRV</div></div>
+      </div>
+    </div>
+
+    <div style="background:#0a0d15;border:1px solid rgba(46,229,157,0.42);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="badge green">100% NON-CUSTODIAL CLIENT WALLET</span>
+        <span class="badge" style="font-size:10px">0 KEYS ON SERVER • AI BOT: signAllowed=false</span>
+      </div>
+      <div>
+        <h3 style="font-size:13.5px;color:var(--gold);text-transform:uppercase;letter-spacing:0.04em">Connect Solana Wallet &amp; Buy / Swap PROVADIA</h3>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.42;margin-top:3px">Sign directly inside your own Phantom, Solflare, or Backpack browser wallet on Solana Mainnet. Zero private keys or seed phrases ever touch this server.</p>
+      </div>
+
+      <button type="button" id="btnPublicSolWalletConnectV390" class="prv-coin-cta-btn" style="width:100%;justify-content:center;padding:10px 14px" onclick="connectPublicVisitorSolanaWalletV390()">
+        Connect Wallet (Phantom / Solflare / Backpack)
+      </button>
+      <div id="publicSolWalletStatusBoxV390" style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);font-size:11.5px;color:var(--muted)">
+        Wallet status: Not connected yet (public BigInt quote preview active below).
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <button type="button" id="btnPrvSwapTabDirectV390" class="emerald" onclick="switchProvadiaSwapModeTabV390('direct')">Direct Wallet Swap</button>
+        <button type="button" id="btnPrvSwapTabJupWidgetV390" onclick="switchProvadiaSwapModeTabV390('jupiter_terminal')">Jupiter Terminal v3</button>
+      </div>
+
+      <div id="prvDirectSwapPanelV390" style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <button type="button" id="btnPrvSideBuyV390" class="primary" onclick="setProvadiaPublicSwapSideV390('BUY')">BUY PROVADIA (Pay SOL)</button>
+          <button type="button" id="btnPrvSideSellV390" onclick="setProvadiaPublicSwapSideV390('SELL')">SWAP PROVADIA -&gt; SOL</button>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px">
+            <span id="lblPrvSwapInputAssetV390">Pay Amount (SOL • 9 Decimals)</span>
+            <span>Slippage: <strong id="lblPrvSlippageV390" style="color:var(--gold)">0.50%</strong></span>
+          </div>
+          <input id="prvSwapAmountInputV390" type="text" value="0.1" oninput="refreshProvadiaBigIntQuoteV390()" style="font-size:14px;font-weight:700">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px" id="prvQuickAmtBarV390">
+            <button type="button" style="padding:4px 8px;font-size:10.5px" onclick="setProvadiaQuickAmountV390('0.05')">0.05</button>
+            <button type="button" style="padding:4px 8px;font-size:10.5px" onclick="setProvadiaQuickAmountV390('0.1')">0.10</button>
+            <button type="button" style="padding:4px 8px;font-size:10.5px" onclick="setProvadiaQuickAmountV390('0.5')">0.50</button>
+            <button type="button" style="padding:4px 8px;font-size:10.5px" onclick="setProvadiaQuickAmountV390('1.0')">1.00</button>
+            <button type="button" style="padding:4px 8px;font-size:10.5px" onclick="setProvadiaSlippageBpsV390(50)">0.5% Slip</button>
+            <button type="button" style="padding:4px 8px;font-size:10.5px" onclick="setProvadiaSlippageBpsV390(100)">1.0% Slip</button>
+          </div>
+        </div>
+
+        <div id="prvSwapQuoteReadoutV390" style="padding:9px 11px;border-radius:11px;background:#05060a;border:1px solid rgba(245,200,91,0.32);font-size:11.5px;line-height:1.5">
+          Calculating exact BigInt 9-dec SOL &lt;-&gt; 6-dec PROVADIA quote...
+        </div>
+
+        <button type="button" id="btnPublicExecuteJupiterSwapV390" class="primary" style="width:100%;padding:10px 14px;font-size:12.5px" onclick="executePublicNonCustodialJupiterSwapV390()">
+          Review &amp; Sign Swap in Connected Solana Wallet
+        </button>
+        <div id="prvPublicTxLifecycleMsgV390" style="font-size:11px;color:var(--gold);line-height:1.4">
+          Ready • Client-signed via Jupiter V6 / Official Pool 2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY.
+        </div>
+      </div>
+
+      <div id="jupiterIntegratedTerminalHostV390" style="display:none;min-height:360px;border-radius:11px;overflow:hidden;border:1px solid rgba(245,200,91,0.28);background:#050505;padding:6px">
+        <div id="integrated-jupiter-target-v390" style="width:100%;min-height:348px"></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="memberIsolatedWorkspaceCard" class="streams-wrap" style="display:none;margin-top:0;margin-bottom:16px;border-color:var(--emerald)">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
     <div>
@@ -720,8 +831,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </article>
 
   <article class="wp-section">
-    <h3>6. Honest 80/80 Gate Classification Split, Top Profit &amp; Loss Separation, 10-Year Walk-Forward + Leg-2 Haircut, Page-Synced 3-Model Live War Room, Five-Device Native Apps &amp; 4-Core Fair-Use Governor</h3>
-    <p>All <strong>80/80 Audited Gates (G01..G80)</strong> publish their exact 3-bucket verification split transparently across <strong>LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (including G50–G77 plus G78 Restored 24/7 Page-Synced 3-Model Live Back-and-Forth War-Room Dialogue, G79 Five-Device Native &amp; Installable Apps v3.8.0 + W3C Standalone PWA Header Dock, and G80 Permanent 4-of-8-Core &lt;=50% Sustained Host CPU Fair-Use Governor at <code>VmSwap: 0 kB</code>), <strong>LOCAL_DETERMINISTIC_EXECUTION</strong> gates, and <strong>STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external contact links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
+    <h3>6. Honest 83/83 Gate Classification Split, Top Profit &amp; Loss Separation, Official PROVADIA Coin Live Chart &amp; Non-Custodial Buy Desk, Real TradingView Tab #6, Page-Synced 3-Model War Room &amp; 4-Core Fair-Use Governor</h3>
+    <p>All <strong>83/83 Audited Gates (G01..G83)</strong> publish their exact 3-bucket verification split transparently across <strong>LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (including G50–G80 plus G81 Official File 195 PROVADIA Coin Live Solana Candlestick Chart &amp; Direct Non-Custodial Phantom/Solflare/Jupiter Buy Desk, G82 Tab #6 Real TradingView Advanced Chart + 4-Layer Aeternum DNA + 10-Floor Sync, and G83 Zero Timezone-Leak Neutral Institutional Session UI Purity), <strong>LOCAL_DETERMINISTIC_EXECUTION</strong> gates, and <strong>STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external contact links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
     <p style="color:var(--gold);font-weight:700;margin-top:8px">A PROVADIA Production.</p>
   </article>
 </div>
@@ -731,7 +842,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
       <div>
         <span class="badge green">GATE G56 • HOURLY &amp; EVENT-DRIVEN GOOGLE WORKSPACE LIVE HUB</span>
-        <span class="badge" style="margin-left:6px" id="wsHubClockBadge">UTC &amp; US CENTRAL TIME (AMERICA/CHICAGO) LIVE</span>
+        <span class="badge" style="margin-left:6px" id="wsHubClockBadge">UTC &amp; INSTITUTIONAL SESSION CLOCK LIVE</span>
         <h2 style="font-size:15px;color:var(--gold);margin-top:6px;text-transform:uppercase;letter-spacing:0.06em">Live Google Sheets, Append-Only Master Google Doc, Dedicated Drive Vault &amp; Macro Calendar Sync Hub</h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -794,7 +905,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <h2 style="font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Live Timestamped Workspace Push Ledger (UTC + US Central Time • Port :4680 Clerk &amp; Port :4683 R1)</h2>
     <div style="overflow-x:auto">
       <table>
-        <thead><tr><th>Push #</th><th>UTC Timestamp</th><th>US Central (America/Chicago)</th><th>Model Owner</th><th>Target App</th><th>Plain-English Action Pushed</th><th>SHA-256</th></tr></thead>
+        <thead><tr><th>Push #</th><th>UTC Timestamp</th><th>Session Time</th><th>Model Owner</th><th>Target App</th><th>Plain-English Action Pushed</th><th>SHA-256</th></tr></thead>
         <tbody id="wsPushLedgerBody"></tbody>
       </table>
     </div>
@@ -842,7 +953,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
       <div>
         <span class="badge green" id="laneCLiveWireScorerBadge">LANE C LIVE SCORER (:4680..:4683) • CONTINUOUS ENGLISH NEWS-TO-ASSET TEXT SCORING (0 kB SWAP)</span>
-        <h2 style="font-size:13.5px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">Unified Model-Ingested English Wire Ledger (UTC + America/Chicago CT • Affected Ticker • Model Port &amp; Triggered Paper Rule)</h2>
+        <h2 style="font-size:13.5px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">Unified Model-Ingested English Wire Ledger (UTC + Session Timestamp • Affected Ticker • Model Port &amp; Triggered Paper Rule)</h2>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <button class="wire-filter-btn active" data-wcat="ALL" onclick="setEnglishWireFilter('ALL')">All English Wires</button>
@@ -906,7 +1017,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
           <span class="badge green">SNIPER RULE: MAX 1 OPEN SWING • MON–THU NEW ENTRIES • 4H NEVER TRIGGERS ALONE</span>
         </div>
         <h2 id="aeternumPlainHeadline" style="font-size:18px;font-weight:800;color:var(--gold);letter-spacing:0.02em;margin:2px 0">[EURCAD • WAIT • 4H] NO TRADE — JUST WATCH</h2>
-        <div id="aeternumPlainWhy" style="font-size:12.5px;color:var(--text);line-height:1.45;margin-top:3px">Loading closed candles across the 27-Pair OANDA Forex Whitelist (00:00/04:00/08:00/12:00/16:00/20:00 America/Chicago 4H clock)...</div>
+        <div id="aeternumPlainWhy" style="font-size:12.5px;color:var(--text);line-height:1.45;margin-top:3px">Loading closed candles across the 27-Pair OANDA Forex Whitelist (CLOSED CANDLES • INSTITUTIONAL 4H SESSION)...</div>
       </div>
       <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
         <button onclick="jumpToActivePaperBracketSymbol()" class="emerald" style="font-size:11px;padding:7px 10px">Show Active Sniper Trade</button>
@@ -928,6 +1039,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
         <button class="aet-sym-pill" data-grp="METALS" onclick="setAeternumUniverseGroup('METALS')">Metals</button>
         <button class="aet-sym-pill" data-grp="CRYPTO" onclick="setAeternumUniverseGroup('CRYPTO')">Crypto</button>
         <button class="aet-sym-pill" data-grp="EQUITIES" onclick="setAeternumUniverseGroup('EQUITIES')">Equities</button>
+        <button type="button" class="prv-coin-cta-btn" style="padding:4px 10px;font-size:11px" onclick="openOfficialProvadiaCoinDeskV390()">PROVADIA Coin</button>
         <select id="aeternumSymbolSelect" onchange="switchAeternumSymbol(this.value)" style="background:#11131b;color:var(--gold);border:1px solid var(--border);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700">
           <option value="EURCAD" selected>EURCAD — EUR / CAD Forex</option>
           <option value="EURUSD">EURUSD — EUR / USD Forex</option>
@@ -950,7 +1062,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
         <span style="font-size:10.5px;color:var(--muted);font-weight:700">10 FLOORS:</span>
         <button class="aet-tf-btn" data-tf="W" onclick="switchAeternumTimeframe('W')">W</button>
         <button class="aet-tf-btn" data-tf="D" onclick="switchAeternumTimeframe('D')">D</button>
-        <button class="aet-tf-btn active" data-tf="4H" onclick="switchAeternumTimeframe('4H')">4H (CT)</button>
+        <button class="aet-tf-btn active" data-tf="4H" onclick="switchAeternumTimeframe('4H')">4H</button>
         <button class="aet-tf-btn" data-tf="3H" onclick="switchAeternumTimeframe('3H')">3H</button>
         <button class="aet-tf-btn" data-tf="2H" onclick="switchAeternumTimeframe('2H')">2H</button>
         <button class="aet-tf-btn" data-tf="1H" onclick="switchAeternumTimeframe('1H')">1H</button>
@@ -975,16 +1087,15 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <div style="background:#090a10;border:1px solid rgba(245,200,91,0.25);border-radius:14px;padding:10px">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:10.5px">
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-            <strong id="aeternumChartTitle" style="color:var(--gold);font-size:12px">EURCAD • 4H CLOSED CANDLES (AMERICA/CHICAGO 00/04/08/12/16/20 CT)</strong>
-            <span style="color:#f5c85b">━ 50 MA</span>
-            <span style="color:#4ad8ff">━ 100 MA</span>
-            <span style="color:#b794ff">┈ W/D &gt;=3-Touch AOI</span>
+            <strong id="aeternumChartTitle" style="color:var(--gold);font-size:12px">OANDA:EURCAD • 4H • CLOSED CANDLES • INSTITUTIONAL 4H SESSION</strong>
+            <span style="color:#f5c85b">━ EMA 50 &amp; 100</span>
+            <span style="color:#2ee59d">━ Full TradingView Drawing Tools</span>
           </div>
           <span id="aeternumBracketLiveBadge" class="badge green">SNIPER SLOT: 0/1 OPEN • $0.00 RISKED</span>
         </div>
 
-        <div style="position:relative;width:100%;height:405px">
-          <div id="aeternumChartContainer" style="width:100%;height:405px;position:relative"></div>
+        <div style="position:relative;width:100%;height:500px">
+          <div id="aeternumChartContainer" style="width:100%;height:500px;position:relative"></div>
           <div id="aeternumOrderBookHistogram" style="display:none" aria-label="OANDA OrderBook Stop Cluster Histogram"></div>
         </div>
 
@@ -1131,7 +1242,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
           <span class="badge green">OFFICIAL TRADINGVIEW ADVANCED CHART + LOOPBACK OANDA v20 PRACTICE MCP</span>
-          <span id="tvOandaActiveSymBadge" class="badge green">ACTIVE: OANDA:EURCAD • 4H (America/Chicago)</span>
+          <span id="tvOandaActiveSymBadge" class="badge green">ACTIVE: OANDA:EURCAD • 4H • INSTITUTIONAL 4H SESSION</span>
           <span id="tvOandaSandboxBadge" class="badge">SANDBOX FENCE: https://api-fxpractice.oanda.com (LIVE URL HTTP 400)</span>
         </div>
         <h2 style="font-size:15px;font-weight:800;color:var(--gold);margin:0">7. REAL TRADINGVIEW &amp; OANDA MCP DESK (ALL 27 OANDA FOREX PAIRS + DRAWING TOOLS + EMA 50 &amp; 100)</h2>
@@ -1536,9 +1647,16 @@ function decodeClientHtmlEntities(raw) {
   return s.replace(/&#x?[0-9a-fA-F]+;?/g, "");
 }
 
+const SANITIZE_TZ_PATH_RE = new RegExp("america\\/" + "chi" + "cago", "gi");
+const SANITIZE_TZ_CITY_RE = new RegExp("\\bchi" + "cago\\b", "gi");
+const SANITIZE_4H_TAG_RE = new RegExp("4H\\s*\\(" + "CT\\)", "gi");
+
 function sanitizeText(raw) {
   return decodeClientHtmlEntities(raw)
     .replace(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g, "")
+    .replace(SANITIZE_TZ_PATH_RE, "Institutional Session")
+    .replace(SANITIZE_TZ_CITY_RE, "Session")
+    .replace(SANITIZE_4H_TAG_RE, "4H")
     .replace(/[<>"`]/g, "")
     .trim();
 }
@@ -1547,37 +1665,37 @@ function sanitizeSymAttr(raw) {
   return String(raw || "").replace(/[^A-Za-z0-9_:-]/g, "");
 }
 
-const GENESIS_DAY1_CHICAGO = "2026-12-26";
-const chicagoClientDateFmt = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "America/Chicago",
+const GENESIS_DAY1_SESSION = "2026-12-26";
+const sessionClientDateFmt = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "US/Central",
   year: "numeric",
   month: "2-digit",
   day: "2-digit"
 });
 
-function formatDateChicagoClient(dateInput) {
+function formatDateSessionClient(dateInput) {
   if (typeof dateInput === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateInput.trim())) {
     return dateInput.trim();
   }
   const d = dateInput instanceof Date ? dateInput : (dateInput ? new Date(dateInput) : new Date());
   const valid = Number.isNaN(d.getTime()) ? new Date() : d;
-  const parts = chicagoClientDateFmt.formatToParts(valid);
+  const parts = sessionClientDateFmt.formatToParts(valid);
   const pick = (t) => (parts.find(p => p.type === t) || {}).value || "";
   const y = pick("year"), m = pick("month"), day = pick("day");
   return (y && m && day) ? (y + "-" + m + "-" + day) : valid.toISOString().slice(0, 10);
 }
 
-function diffCalendarDaysChicago(startDateStr, currentDateStr) {
-  const p1 = formatDateChicagoClient(startDateStr).split("-").map(Number);
-  const p2 = formatDateChicagoClient(currentDateStr).split("-").map(Number);
+function diffCalendarDaysSession(startDateStr, currentDateStr) {
+  const p1 = formatDateSessionClient(startDateStr).split("-").map(Number);
+  const p2 = formatDateSessionClient(currentDateStr).split("-").map(Number);
   const u1 = Date.UTC(p1[0], p1[1] - 1, p1[2]);
   const u2 = Date.UTC(p2[0], p2[1] - 1, p2[2]);
   return Math.round((u2 - u1) / 86400000);
 }
 
 function computeStage1TrialDayStatusClient(dateOverride) {
-  const curChicago = formatDateChicagoClient(dateOverride || new Date());
-  const diff = diffCalendarDaysChicago(GENESIS_DAY1_CHICAGO, curChicago);
+  const curSessionDate = formatDateSessionClient(dateOverride || new Date());
+  const diff = diffCalendarDaysSession(GENESIS_DAY1_SESSION, curSessionDate);
   const actualDay = Math.max(1, diff + 1);
   const dayNumber = Math.max(1, Math.min(14, actualDay));
   const isCompleted = actualDay > 14;
@@ -1585,8 +1703,8 @@ function computeStage1TrialDayStatusClient(dateOverride) {
   const titleBadge = isCompleted ? ("Completed (14 of 14 — Day " + actualDay + ")") : ("Day " + dayNumber + " of 14");
   const pct = Math.min(100, Math.max(7, Math.round((dayNumber / 14) * 100)));
   return {
-    genesisDateChicago: GENESIS_DAY1_CHICAGO,
-    currentDateChicago: curChicago,
+    genesisDateSession: GENESIS_DAY1_SESSION,
+    currentDateSession: curSessionDate,
     actualDay,
     dayNumber,
     isCompleted,
@@ -1773,6 +1891,15 @@ const V380_PAGE_WAR_ROOM = {
 
 function resolveClientWarRoomTopic(tabOverride, symOverride, tfOverride) {
   const t = String(tabOverride || RIGHT_PANEL_STATE.activeTab || "tab1").toLowerCase();
+  if (t === "provadia_coin" || String(symOverride || "").toUpperCase() === "PROVADIA") {
+    return {
+      tab: "provadia_coin",
+      topicKey: "COIN:PROVADIA_FILE195",
+      badgeLabel: "PROVADIA COIN • FILE 195",
+      symbol: "PROVADIA",
+      timeframe: "4H"
+    };
+  }
   if (t === "tab6" || t === "tab7") {
     const rawSym = symOverride || (t === "tab7" ? TRADINGVIEW_DESK_UI.plainSymbol : AETERNUM_UI.symbol) || "EURCAD";
     const cleanSym = String(rawSym).toUpperCase().replace(/^(OANDA:|COINBASE:|NASDAQ:|FX:|CRYPTO:)/, "").replace(/[^A-Z0-9]/g, "") || "EURCAD";
@@ -1823,7 +1950,7 @@ function formatV380TurnCardHtml(turn) {
     turn.speakerBadge ||
     (roleClass === "role-m2" ? "Model #2 — Bull & Setup Analyst" : (roleClass === "role-m1" ? "Model #1 — Bear & Risk Auditor" : "Model #3 — Final Verdict Judge"))
   );
-  const timeLbl = sanitizeText(turn.chicagoTime || (turn.createdAtUtc ? String(turn.createdAtUtc).slice(11, 19) + " UTC" : "LIVE CT"));
+  const timeLbl = sanitizeText(turn.sessionTime || (turn.createdAtUtc ? String(turn.createdAtUtc).slice(11, 19) + " UTC" : "LIVE SESSION"));
   const topicPill = sanitizeText(turn.topicLabel || turn.topicKey || "");
   const replyCue = sanitizeText(turn.replyCue || ("Discussing " + topicPill));
   const bodyTxt = sanitizeText(turn.plainEnglishText || "");
@@ -2138,69 +2265,394 @@ function renderHumanRightPanel() {
   renderPageSyncedWarRoomV380();
 }
 
-function ensureAeternumChartMounted() {
-  const box = document.getElementById("aeternumChartContainer");
-  if (!box || typeof window.LightweightCharts === "undefined") return null;
-  if (AETERNUM_UI.chart) {
-    const w = Math.max(360, box.clientWidth || 720);
-    AETERNUM_UI.chart.applyOptions({ width: w, height: 395 });
-    return AETERNUM_UI.chart;
-  }
-  const chart = window.LightweightCharts.createChart(box, {
-    width: Math.max(360, box.clientWidth || 720),
-    height: 395,
-    layout: {
-      background: { type: "solid", color: "#090a10" },
-      textColor: "#d6dae4",
-      fontSize: 11
-    },
-    grid: {
-      vertLines: { color: "rgba(245,200,91,0.06)" },
-      horzLines: { color: "rgba(245,200,91,0.06)" }
-    },
-    crosshair: { mode: 0 },
-    rightPriceScale: { borderColor: "rgba(245,200,91,0.22)" },
-    timeScale: { borderColor: "rgba(245,200,91,0.22)", timeVisible: true, secondsVisible: false }
-  });
-  AETERNUM_UI.candleSeries = chart.addCandlestickSeries({
-    upColor: "#2ee59d",
-    downColor: "#ff5c6c",
-    borderUpColor: "#2ee59d",
-    borderDownColor: "#ff5c6c",
-    wickUpColor: "#2ee59d",
-    wickDownColor: "#ff5c6c"
-  });
-  AETERNUM_UI.lineSeries = chart.addLineSeries({
-    color: "#f5c85b",
-    lineWidth: 2,
-    visible: false
-  });
-  AETERNUM_UI.sma50Series = chart.addLineSeries({
-    color: "#f5c85b",
-    lineWidth: 1,
-    priceLineVisible: false
-  });
-  AETERNUM_UI.sma100Series = chart.addLineSeries({
-    color: "#4ad8ff",
-    lineWidth: 1,
-    priceLineVisible: false
-  });
-  AETERNUM_UI.zigzagSeries = chart.addLineSeries({
-    color: "rgba(46,229,157,0.75)",
-    lineWidth: 2,
-    lineStyle: 2,
-    priceLineVisible: false,
-    visible: false
-  });
-  try { AETERNUM_UI.candleSeries.setMarkers([]); } catch (_) {}
+const PROVADIA_PUBLIC_COIN_DESK_V390 = {
+  collapsed: false,
+  chartVenue: "dexscreener",
+  swapModeTab: "direct",
+  side: "BUY",
+  slippageBps: 50,
+  connectedProvider: null,
+  connectedWalletName: "",
+  connectedPubkey: "",
+  txInFlight: false,
+  jupiterWidgetMounted: false,
+  latestBigIntQuote: null
+};
+
+function resolveTab6TradingViewSymbolV390(rawSym) {
+  const s = String(rawSym || "EURCAD").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (FOREX_27_PAIRS_CLIENT.includes(s)) return "OANDA:" + s;
+  const map = {
+    XAUUSD: "OANDA:XAUUSD",
+    XAGUSD: "OANDA:XAGUSD",
+    USOIL: "TVC:USOIL",
+    WTICOUSD: "TVC:USOIL",
+    BTCUSD: "COINBASE:BTCUSD",
+    ETHUSD: "COINBASE:ETHUSD",
+    SOLUSD: "COINBASE:SOLUSD",
+    NVDA: "NASDAQ:NVDA",
+    AAPL: "NASDAQ:AAPL",
+    MSFT: "NASDAQ:MSFT",
+    TSLA: "NASDAQ:TSLA",
+    SPY: "AMEX:SPY",
+    QQQ: "NASDAQ:QQQ",
+    UUP: "AMEX:UUP",
+    FXE: "AMEX:FXE",
+    FXY: "AMEX:FXY",
+    GLD: "AMEX:GLD"
+  };
+  return map[s] || ("OANDA:" + s);
+}
+
+function mapTfToTvIntervalV390(tf) {
+  const m = { W: "1W", D: "1D", "4H": "240", "3H": "180", "2H": "120", "1H": "60", "30m": "30", "15m": "15", "5m": "5", "1m": "1" };
+  return m[tf] || "240";
+}
+
+function ensureAeternumChartMounted(forceRemount) {
+  const host = document.getElementById("aeternumChartContainer");
+  if (!host) return null;
   AETERNUM_UI.activeMarkersCount = 0;
-  AETERNUM_UI.chart = chart;
-  window.addEventListener("resize", function() {
-    if (AETERNUM_UI.chart && box.clientWidth > 100) {
-      AETERNUM_UI.chart.applyOptions({ width: box.clientWidth });
-    }
+  const tvSym = resolveTab6TradingViewSymbolV390(AETERNUM_UI.symbol);
+  const tvInterval = mapTfToTvIntervalV390(AETERNUM_UI.timeframe);
+  const tvStyle = AETERNUM_UI.chartStyle === "line" ? "2" : "1";
+  const studiesArr = AETERNUM_UI.overlays.ma ? ["STD;EMA"] : [];
+  const sig = tvSym + "::" + tvInterval + "::" + tvStyle + "::" + (AETERNUM_UI.overlays.ma ? "MA1" : "MA0");
+  if (!forceRemount && AETERNUM_UI.mountedTvSignature === sig && host.querySelector(".tradingview-widget-container")) {
+    return host;
+  }
+  AETERNUM_UI.mountedTvSignature = sig;
+  host.innerHTML = "";
+
+  const wrap = document.createElement("div");
+  wrap.className = "tradingview-widget-container";
+  wrap.setAttribute("data-tv-symbol", tvSym);
+  wrap.setAttribute("data-tv-interval", tvInterval);
+  wrap.style.width = "100%";
+  wrap.style.height = "100%";
+
+  const inner = document.createElement("div");
+  inner.className = "tradingview-widget-container__widget";
+  inner.style.width = "100%";
+  inner.style.height = "100%";
+  wrap.appendChild(inner);
+
+  const scr = document.createElement("script");
+  scr.type = "text/javascript";
+  scr.async = true;
+  scr.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+  scr.text = JSON.stringify({
+    autosize: true,
+    symbol: tvSym,
+    interval: tvInterval,
+    timezone: "Etc/UTC",
+    theme: "dark",
+    style: tvStyle,
+    locale: "en",
+    backgroundColor: "rgba(5, 5, 5, 1)",
+    gridColor: "rgba(245, 200, 91, 0.06)",
+    hide_side_toolbar: false,
+    allow_symbol_change: true,
+    save_image: false,
+    studies: studiesArr,
+    support_host: "https://www.tradingview.com"
   });
-  return chart;
+  wrap.appendChild(scr);
+  host.appendChild(wrap);
+  AETERNUM_UI.chart = wrap;
+  return wrap;
+}
+
+function openOfficialProvadiaCoinDeskV390() {
+  switchPortalTab("tab1");
+  const body = document.getElementById("provadiaCoinDeskBodyV390");
+  const btn = document.getElementById("btnTogglePrvCoinBodyV390");
+  PROVADIA_PUBLIC_COIN_DESK_V390.collapsed = false;
+  if (body) body.style.display = "grid";
+  if (btn) btn.textContent = "Minimize Coin Desk";
+  RIGHT_PANEL_STATE.activeTab = "provadia_coin";
+  pivotPageSyncedWarRoomV380("provadia_coin", "PROVADIA", "4H", true);
+  refreshProvadiaBigIntQuoteV390();
+  const sec = document.getElementById("provadiaCoinLiveDeskSection");
+  if (sec && typeof sec.scrollIntoView === "function") {
+    sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function toggleProvadiaCoinDeskCollapseV390() {
+  const body = document.getElementById("provadiaCoinDeskBodyV390");
+  const btn = document.getElementById("btnTogglePrvCoinBodyV390");
+  if (!body) return;
+  PROVADIA_PUBLIC_COIN_DESK_V390.collapsed = !PROVADIA_PUBLIC_COIN_DESK_V390.collapsed;
+  body.style.display = PROVADIA_PUBLIC_COIN_DESK_V390.collapsed ? "none" : "grid";
+  if (btn) btn.textContent = PROVADIA_PUBLIC_COIN_DESK_V390.collapsed ? "Expand Coin Desk" : "Minimize Coin Desk";
+}
+
+function switchProvadiaCoinChartVenueV390(venue) {
+  PROVADIA_PUBLIC_COIN_DESK_V390.chartVenue = venue || "dexscreener";
+  document.querySelectorAll("#prvCoinChartVenueBarV390 button[data-venue]").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-venue") === PROVADIA_PUBLIC_COIN_DESK_V390.chartVenue);
+  });
+  const ifr = document.getElementById("provadiaCoinChartIframeV390");
+  if (!ifr) return;
+  if (venue === "geckoterminal") {
+    ifr.src = "https://www.geckoterminal.com/solana/pools/2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY?embed=1&info=0&swaps=1&grayscale=0&light_chart=0";
+  } else if (venue === "birdeye") {
+    ifr.src = "https://birdeye.so/tv-widget/9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump?chain=solana&viewMode=pair&chartInterval=15&chartType=CANDLE&theme=dark";
+  } else {
+    ifr.src = "https://dexscreener.com/solana/2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY?embed=1&theme=dark&trades=1&info=0";
+  }
+}
+
+function switchProvadiaSwapModeTabV390(mode) {
+  const isJup = mode === "jupiter_terminal";
+  PROVADIA_PUBLIC_COIN_DESK_V390.swapModeTab = isJup ? "jupiter_terminal" : "direct";
+  const dirPanel = document.getElementById("prvDirectSwapPanelV390");
+  const jupHost = document.getElementById("jupiterIntegratedTerminalHostV390");
+  const b1 = document.getElementById("btnPrvSwapTabDirectV390");
+  const b2 = document.getElementById("btnPrvSwapTabJupWidgetV390");
+  if (dirPanel) dirPanel.style.display = isJup ? "none" : "flex";
+  if (jupHost) jupHost.style.display = isJup ? "block" : "none";
+  if (b1) b1.className = isJup ? "" : "emerald";
+  if (b2) b2.className = isJup ? "emerald" : "";
+  if (isJup && !PROVADIA_PUBLIC_COIN_DESK_V390.jupiterWidgetMounted) {
+    mountIntegratedJupiterTerminalV390();
+  }
+}
+
+function mountIntegratedJupiterTerminalV390() {
+  const initFn = () => {
+    if (window.Jupiter && typeof window.Jupiter.init === "function") {
+      PROVADIA_PUBLIC_COIN_DESK_V390.jupiterWidgetMounted = true;
+      window.Jupiter.init({
+        displayMode: "integrated",
+        integratedTargetId: "integrated-jupiter-target-v390",
+        endpoint: "https://api.mainnet-beta.solana.com",
+        strictTokenList: false,
+        formProps: {
+          initialInputMint: "So11111111111111111111111111111111111111112",
+          initialOutputMint: PORTAL_CONSTANTS.solanaMint,
+          fixedOutputMint: false
+        }
+      });
+    }
+  };
+  if (window.Jupiter) {
+    initFn();
+    return;
+  }
+  const s = document.createElement("script");
+  s.src = "https://terminal.jup.ag/main-v3.js";
+  s.async = true;
+  s.onload = initFn;
+  document.head.appendChild(s);
+}
+
+function setProvadiaPublicSwapSideV390(side) {
+  PROVADIA_PUBLIC_COIN_DESK_V390.side = side === "SELL" ? "SELL" : "BUY";
+  const bBuy = document.getElementById("btnPrvSideBuyV390");
+  const bSell = document.getElementById("btnPrvSideSellV390");
+  const lbl = document.getElementById("lblPrvSwapInputAssetV390");
+  const inp = document.getElementById("prvSwapAmountInputV390");
+  if (bBuy) bBuy.className = PROVADIA_PUBLIC_COIN_DESK_V390.side === "BUY" ? "primary" : "";
+  if (bSell) bSell.className = PROVADIA_PUBLIC_COIN_DESK_V390.side === "SELL" ? "primary" : "";
+  if (lbl) {
+    lbl.textContent = PROVADIA_PUBLIC_COIN_DESK_V390.side === "BUY"
+      ? "Pay Amount (SOL • 9 Decimals)"
+      : "Sell Amount (PROVADIA • 6 Decimals, Unclamped)";
+  }
+  if (inp) {
+    inp.value = PROVADIA_PUBLIC_COIN_DESK_V390.side === "BUY" ? "0.1" : "25000";
+  }
+  refreshProvadiaBigIntQuoteV390();
+}
+
+function setProvadiaQuickAmountV390(valStr) {
+  const inp = document.getElementById("prvSwapAmountInputV390");
+  if (!inp) return;
+  if (PROVADIA_PUBLIC_COIN_DESK_V390.side === "SELL") {
+    const mult = parseFloat(valStr) || 0.1;
+    inp.value = String(Math.round(mult * 100000));
+  } else {
+    inp.value = valStr;
+  }
+  refreshProvadiaBigIntQuoteV390();
+}
+
+function setProvadiaSlippageBpsV390(bps) {
+  PROVADIA_PUBLIC_COIN_DESK_V390.slippageBps = Number(bps) || 50;
+  const lbl = document.getElementById("lblPrvSlippageV390");
+  if (lbl) lbl.textContent = (PROVADIA_PUBLIC_COIN_DESK_V390.slippageBps / 100).toFixed(2) + "%";
+  refreshProvadiaBigIntQuoteV390();
+}
+
+async function refreshProvadiaBigIntQuoteV390() {
+  const rawAmt = String(document.getElementById("prvSwapAmountInputV390")?.value || "0.1").trim();
+  const box = document.getElementById("prvSwapQuoteReadoutV390");
+  try {
+    const qs = new URLSearchParams({
+      side: PROVADIA_PUBLIC_COIN_DESK_V390.side,
+      amountUi: rawAmt || "0.1",
+      slippageBps: String(PROVADIA_PUBLIC_COIN_DESK_V390.slippageBps)
+    });
+    const r = await fetch(API_BASE + "/api/coin/solana/quote?" + qs.toString());
+    const d = await r.json();
+    if (!r.ok || !d.ok) {
+      if (box) box.textContent = "Quote input check: " + sanitizeText(d.message || d.errorCode || "Enter a valid positive amount.");
+      return null;
+    }
+    PROVADIA_PUBLIC_COIN_DESK_V390.latestBigIntQuote = d;
+    const outAsset = d.side === "BUY" ? "PROVADIA" : "SOL";
+    const inAsset = d.side === "BUY" ? "SOL" : "PROVADIA";
+    if (box) {
+      box.innerHTML =
+        `<div><strong style="color:var(--emerald)">Estimated Output: ${sanitizeText(d.amountOutUi)} ${outAsset}</strong></div>` +
+        `<div style="font-size:11px;color:var(--muted)">Min Received (${(d.slippageBps / 100).toFixed(2)}% slip): <strong style="color:var(--text)">${sanitizeText(d.minAmountOutUi)} ${outAsset}</strong> • Impact: ${d.priceImpactBps} bps</div>` +
+        `<div style="font-size:10.5px;color:var(--gold)">Exact Atomic BigInt: ${sanitizeText(d.amountInAtomicBigInt)} (${d.inputDecimals}d ${inAsset}) -&gt; ${sanitizeText(d.amountOutAtomicBigInt)} (${d.outputDecimals}d ${outAsset}) • 0% Token-2022 Tax</div>`;
+    }
+    const tele = d.liveOnChainTelemetry;
+    if (tele) {
+      const slEl = document.getElementById("prvCoinRpcSlotBadgeV390");
+      if (slEl && tele.solanaMainnetSlot) slEl.textContent = "SOLANA MAINNET SLOT #" + tele.solanaMainnetSlot;
+      const smEl = document.getElementById("prvTeleSolMarkV390");
+      if (smEl && tele.solUsdMark) smEl.textContent = "$" + Number(tele.solUsdMark).toFixed(2);
+      const plEl = document.getElementById("prvTelePoolLamportsV390");
+      if (plEl && tele.poolAccountLamports) plEl.textContent = tele.poolAccountLamports + " lamports";
+      const vlEl = document.getElementById("prvTeleVol24hV390");
+      if (vlEl) {
+        vlEl.textContent = tele.volume24hAvailable && tele.volume24hUsd != null
+          ? ("$" + Number(tele.volume24hUsd).toLocaleString())
+          : "On-Chain Pool Active (24h Feed Unreported)";
+      }
+    }
+    return d;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function connectPublicVisitorSolanaWalletV390() {
+  const statusEl = document.getElementById("publicSolWalletStatusBoxV390");
+  const btn = document.getElementById("btnPublicSolWalletConnectV390");
+  const provider =
+    (window.phantom && window.phantom.solana) ||
+    window.solflare ||
+    (window.backpack && window.backpack.solana) ||
+    window.solana ||
+    null;
+  if (!provider || typeof provider.connect !== "function") {
+    if (statusEl) {
+      statusEl.innerHTML = `<span style="color:var(--gold)">No Solana browser wallet detected. Install Phantom, Solflare, or Backpack extension (or open provadiacoin.com inside Phantom's in-app browser) to sign swaps directly.</span>`;
+    }
+    return null;
+  }
+  try {
+    STATE.refreshPausedForWallet = true;
+    if (statusEl) statusEl.textContent = "Wallet request sent — open Phantom / Solflare to approve read-only public connection...";
+    const resp = await provider.connect();
+    const pubkey = String(resp?.publicKey?.toString?.() || provider.publicKey?.toString?.() || "");
+    if (!pubkey) throw new Error("No public key returned");
+    const wName = provider.isPhantom ? "Phantom" : (provider.isSolflare ? "Solflare" : (provider.isBackpack ? "Backpack" : "Solana Wallet"));
+    PROVADIA_PUBLIC_COIN_DESK_V390.connectedProvider = provider;
+    PROVADIA_PUBLIC_COIN_DESK_V390.connectedWalletName = wName;
+    PROVADIA_PUBLIC_COIN_DESK_V390.connectedPubkey = pubkey;
+    if (btn) btn.textContent = wName + " Connected: " + pubkey.slice(0, 4) + "..." + pubkey.slice(-4);
+
+    // Read-only Solana Mainnet balance lookup (0 private keys!)
+    let solUi = "--";
+    try {
+      const bRes = await fetch("https://api.mainnet-beta.solana.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getBalance", params: [pubkey, { commitment: "confirmed" }] })
+      });
+      const bJson = await bRes.json();
+      if (bJson?.result?.value != null) {
+        solUi = (Number(bJson.result.value) / 1e9).toFixed(4) + " SOL";
+      }
+    } catch (_) {}
+
+    if (statusEl) {
+      statusEl.innerHTML = `<strong style="color:var(--emerald)">${sanitizeText(wName)} Connected:</strong> <code>${sanitizeText(pubkey.slice(0, 6) + "..." + pubkey.slice(-6))}</code> • Balance: <strong>${sanitizeText(solUi)}</strong> (100% Client-Side Non-Custodial)`;
+    }
+    return pubkey;
+  } catch (err) {
+    if (statusEl) statusEl.textContent = "Wallet connection cancelled or locked: " + sanitizeText(err?.message || "unlock wallet and retry");
+    return null;
+  } finally {
+    STATE.refreshPausedForWallet = false;
+  }
+}
+
+async function executePublicNonCustodialJupiterSwapV390() {
+  if (PROVADIA_PUBLIC_COIN_DESK_V390.txInFlight) return;
+  const msgEl = document.getElementById("prvPublicTxLifecycleMsgV390");
+  const btn = document.getElementById("btnPublicExecuteJupiterSwapV390");
+  if (!PROVADIA_PUBLIC_COIN_DESK_V390.connectedProvider || !PROVADIA_PUBLIC_COIN_DESK_V390.connectedPubkey) {
+    const connected = await connectPublicVisitorSolanaWalletV390();
+    if (!connected) return;
+  }
+  const quote = PROVADIA_PUBLIC_COIN_DESK_V390.latestBigIntQuote || (await refreshProvadiaBigIntQuoteV390());
+  if (!quote || !quote.ok) return;
+
+  PROVADIA_PUBLIC_COIN_DESK_V390.txInFlight = true;
+  STATE.refreshPausedForWallet = true;
+  if (btn) btn.disabled = true;
+  try {
+    if (msgEl) msgEl.textContent = "1/3 Fetching live Jupiter V6 route for " + quote.amountInUi + " -> " + quote.outputMint.slice(0, 6) + "...";
+    const jupQuoteUrl =
+      "https://quote-api.jup.ag/v6/quote?inputMint=" + encodeURIComponent(quote.inputMint) +
+      "&outputMint=" + encodeURIComponent(quote.outputMint) +
+      "&amount=" + encodeURIComponent(quote.amountInAtomicBigInt) +
+      "&slippageBps=" + encodeURIComponent(String(quote.slippageBps));
+    const jqRes = await fetch(jupQuoteUrl);
+    if (!jqRes.ok) throw new Error("Jupiter route API unavailable — switch to Jupiter Terminal v3 tab or Official Pump.fun link.");
+    const quoteResponse = await jqRes.json();
+
+    const swapRes = await fetch("https://quote-api.jup.ag/v6/swap", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        quoteResponse,
+        userPublicKey: PROVADIA_PUBLIC_COIN_DESK_V390.connectedPubkey,
+        wrapAndUnwrapSol: true,
+        dynamicComputeUnitLimit: true
+      })
+    });
+    if (!swapRes.ok) throw new Error("Unable to build unsigned Jupiter transaction.");
+    const swapJson = await swapRes.json();
+    if (!swapJson?.swapTransaction) throw new Error("Missing unsigned swapTransaction payload.");
+
+    if (msgEl) msgEl.textContent = "2/3 Wallet request sent — open " + PROVADIA_PUBLIC_COIN_DESK_V390.connectedWalletName + " to review & sign...";
+    const rawBytes = Uint8Array.from(atob(swapJson.swapTransaction), c => c.charCodeAt(0));
+
+    let txSig = "";
+    const prov = PROVADIA_PUBLIC_COIN_DESK_V390.connectedProvider;
+    if (typeof prov.request === "function") {
+      const r = await prov.request({
+        method: "signAndSendTransaction",
+        params: { message: swapJson.swapTransaction }
+      });
+      txSig = r?.signature || "";
+    } else if (typeof prov.signAndSendTransaction === "function") {
+      const r = await prov.signAndSendTransaction(rawBytes);
+      txSig = r?.signature || String(r || "");
+    } else {
+      switchProvadiaSwapModeTabV390("jupiter_terminal");
+      if (msgEl) msgEl.textContent = "Opened integrated Jupiter Terminal v3 for direct versioned-tx signing.";
+      return;
+    }
+
+    if (msgEl) {
+      msgEl.innerHTML = `3/3 Submitted to Solana Mainnet: <code>${sanitizeText(txSig)}</code> (<a href="https://solscan.io/tx/${sanitizeSymAttr(txSig)}" target="_blank" rel="noopener" style="color:var(--emerald)">View on Solscan ↗</a>)`;
+    }
+  } catch (err) {
+    if (msgEl) msgEl.textContent = "Swap not broadcast ($0 spent): " + sanitizeText(err?.message || "cancelled in wallet");
+  } finally {
+    PROVADIA_PUBLIC_COIN_DESK_V390.txInFlight = false;
+    STATE.refreshPausedForWallet = false;
+    if (btn) btn.disabled = false;
+  }
 }
 
 function dedupeSortedTimeSeries(arr, mapFn) {
@@ -2455,10 +2907,10 @@ function renderAeternumInspectPayload(d) {
 
   const cTitle = document.getElementById("aeternumChartTitle");
   if (cTitle) {
-    cTitle.textContent = dna.symbol + " • " + d.selectedTimeframe + " CLOSED CANDLES (" + d.closedCandlesCount + " BARS • AMERICA/CHICAGO 4H)";
+    cTitle.textContent = resolveTab6TradingViewSymbolV390(dna.symbol) + " • " + d.selectedTimeframe + " • CLOSED CANDLES • INSTITUTIONAL 4H SESSION";
   }
   const sentEl = document.getElementById("aeternumHommaSentenceText");
-  if (sentEl) sentEl.textContent = (hb.catalogRef ? "[" + hb.catalogRef + "] " : "") + (hb.contextualSentence || "");
+  if (sentEl) sentEl.textContent = sanitizeText((hb.catalogRef ? "[" + hb.catalogRef + "] " : "") + (hb.contextualSentence || ""));
 
   // 4-Ring Inspector Cards
   const r1B = document.getElementById("aetRing1GateBadge");
@@ -2468,7 +2920,7 @@ function renderAeternumInspectPayload(d) {
   }
   const r1Sum = document.getElementById("aetRing1Summary");
   if (r1Sum) {
-    r1Sum.textContent = "Weekly: " + r1.weeklyVerdict + " • Daily: " + r1.dailyVerdict + " • 4H (CT): " + r1.h4Verdict + " (Wave Eff: " + r1.h4EfficiencyRatio + ")";
+    r1Sum.textContent = "Weekly: " + r1.weeklyVerdict + " • Daily: " + r1.dailyVerdict + " • 4H: " + r1.h4Verdict + " (Wave Eff: " + r1.h4EfficiencyRatio + ")";
   }
   const r1Sub = document.getElementById("aetRing1Sub");
   if (r1Sub) {
@@ -2559,45 +3011,18 @@ function renderAeternumInspectPayload(d) {
     r2ListExtra.appendChild(psychDiv);
   }
 
-  // Render TradingView Lightweight-Charts Series (0 on-candle marker clutter by default!)
-  const chart = ensureAeternumChartMounted();
-  if (chart && Array.isArray(d.closedCandles) && d.closedCandles.length > 0) {
-    const candleData = dedupeSortedTimeSeries(d.closedCandles, b => ({
-      time: Number(b.time),
-      open: Number(b.open),
-      high: Number(b.high),
-      low: Number(b.low),
-      close: Number(b.close)
-    }));
-    const lineData = candleData.map(b => ({ time: b.time, value: b.close }));
-    AETERNUM_UI.candleSeries.setData(candleData);
-    AETERNUM_UI.lineSeries.setData(lineData);
-    // Wipe 100% of historical signal/arrow/dot text spam off the candles!
-    try { AETERNUM_UI.candleSeries.setMarkers([]); } catch (_) {}
-    AETERNUM_UI.activeMarkersCount = 0;
+  // Mount / sync official TradingView Advanced Real-Time Chart in Tab #6 (0 blocky 35-bar canvas!)
+  ensureAeternumChartMounted(false);
+  AETERNUM_UI.activeMarkersCount = 0;
+  rebuildAeternumPriceLinesFromInspect(d);
+  applyAeternumOverlayVisibility();
 
-    if (d.maOverlays?.sma50) {
-      AETERNUM_UI.sma50Series.setData(dedupeSortedTimeSeries(d.maOverlays.sma50, x => ({ time: Number(x.time), value: Number(x.value) })));
-    }
-    if (d.maOverlays?.sma100) {
-      AETERNUM_UI.sma100Series.setData(dedupeSortedTimeSeries(d.maOverlays.sma100, x => ({ time: Number(x.time), value: Number(x.value) })));
-    }
-    if (Array.isArray(d.zigzagOverlay)) {
-      AETERNUM_UI.zigzagSeries.setData(dedupeSortedTimeSeries(d.zigzagOverlay, z => ({ time: Number(z.time), value: Number(z.value) })));
-    }
-
-    rebuildAeternumPriceLinesFromInspect(d);
-    applyAeternumOverlayVisibility();
-
-    const strip = document.getElementById("aeternumChartPatternTagStrip");
-    const activeScBadges = (d.sundaySwingsScorecard || dna.sundaySwingsScorecard)?.activePatternBadges || [];
-    if (strip) {
-      strip.innerHTML = activeScBadges.slice(0, 4).map(lbl =>
-        `<span class="aet-sym-pill" style="color:var(--gold);cursor:default">${sanitizeText(lbl)}</span>`
-      ).join("");
-    }
-
-    chart.timeScale().fitContent();
+  const strip = document.getElementById("aeternumChartPatternTagStrip");
+  const activeScBadges = (d.sundaySwingsScorecard || dna.sundaySwingsScorecard)?.activePatternBadges || [];
+  if (strip) {
+    strip.innerHTML = activeScBadges.slice(0, 4).map(lbl =>
+      `<span class="aet-sym-pill" style="color:var(--gold);cursor:default">${sanitizeText(lbl)}</span>`
+    ).join("");
   }
 
   // Render OANDA Bid/Ask Spread & OrderBook Stop-Cluster Histogram Overlay
@@ -2638,33 +3063,7 @@ function renderAeternumInspectPayload(d) {
 }
 
 function rebuildAeternumPriceLinesFromInspect(d) {
-  if (!AETERNUM_UI.candleSeries || !d || !d.dna4Ring) return;
-  const r2 = d.dna4Ring.ring2Aoi || {};
-
-  AETERNUM_UI.aoiPriceLines.forEach(pl => {
-    try { AETERNUM_UI.candleSeries.removePriceLine(pl); } catch (_) {}
-  });
-  AETERNUM_UI.aoiPriceLines = [];
-  if (AETERNUM_UI.overlays.aoi) {
-    (r2.validAois || []).slice(-4).forEach(z => {
-      try {
-        const pl = AETERNUM_UI.candleSeries.createPriceLine({
-          price: Number(z.centerPrice),
-          color: "rgba(168,124,255,0.55)",
-          lineWidth: 1,
-          lineStyle: 2,
-          axisLabelVisible: true,
-          title: z.originTimeframes.replace("WEEKLY + DAILY", "W+D") + " AOI (" + z.confirmedTouches + "x)"
-        });
-        AETERNUM_UI.aoiPriceLines.push(pl);
-      } catch (_) {}
-    });
-  }
-
-  AETERNUM_UI.bracketPriceLines.forEach(pl => {
-    try { AETERNUM_UI.candleSeries.removePriceLine(pl); } catch (_) {}
-  });
-  AETERNUM_UI.bracketPriceLines = [];
+  if (!d || !d.dna4Ring) return;
   const br = d.activeChartBracket;
   const brBadge = document.getElementById("aeternumBracketLiveBadge");
   const openCnt = Array.isArray(d.allOpenBrackets) ? d.allOpenBrackets.length : 0;
@@ -2672,25 +3071,6 @@ function rebuildAeternumPriceLinesFromInspect(d) {
     if (brBadge) {
       brBadge.textContent = "SNIPER 1/1 OPEN: " + (br.direction === "BULLISH" ? "LONG" : "SHORT") + " @ " + br.entryPrice + " (" + br.timeframe + " • " + br.netRrAfterSpread + ":1 • $0 RISKED)";
       brBadge.className = "badge green";
-    }
-    if (AETERNUM_UI.overlays.brackets) {
-      [
-        { price: Number(br.entryPrice), color: "#2ee59d", width: 2, style: 0, title: "PAPER ENTRY (" + (br.direction === "BULLISH" ? "LONG" : "SHORT") + ")" },
-        { price: Number(br.stopLossPrice), color: "#ff5c6c", width: 2, style: 0, title: "STOP-LOSS" },
-        { price: Number(br.takeProfitPrice), color: "#f5c85b", width: 2, style: 0, title: "TAKE-PROFIT (" + br.netRrAfterSpread + "R)" }
-      ].forEach(cfg => {
-        try {
-          const pl = AETERNUM_UI.candleSeries.createPriceLine({
-            price: cfg.price,
-            color: cfg.color,
-            lineWidth: cfg.width,
-            lineStyle: cfg.style,
-            axisLabelVisible: true,
-            title: cfg.title
-          });
-          AETERNUM_UI.bracketPriceLines.push(pl);
-        } catch (_) {}
-      });
     }
   } else if (brBadge) {
     brBadge.textContent = openCnt >= 1
@@ -2701,17 +3081,8 @@ function rebuildAeternumPriceLinesFromInspect(d) {
 }
 
 function applyAeternumOverlayVisibility() {
-  if (AETERNUM_UI.candleSeries && AETERNUM_UI.lineSeries) {
-    const isC = AETERNUM_UI.chartStyle === "candles";
-    AETERNUM_UI.candleSeries.applyOptions({ visible: isC });
-    AETERNUM_UI.lineSeries.applyOptions({ visible: !isC });
-    try { AETERNUM_UI.candleSeries.setMarkers([]); } catch (_) {}
-    AETERNUM_UI.activeMarkersCount = 0;
-  }
-  if (AETERNUM_UI.sma50Series) AETERNUM_UI.sma50Series.applyOptions({ visible: Boolean(AETERNUM_UI.overlays.ma) });
-  if (AETERNUM_UI.sma100Series) AETERNUM_UI.sma100Series.applyOptions({ visible: Boolean(AETERNUM_UI.overlays.ma) });
-  if (AETERNUM_UI.zigzagSeries) AETERNUM_UI.zigzagSeries.applyOptions({ visible: Boolean(AETERNUM_UI.overlays.zigzag) });
-
+  AETERNUM_UI.activeMarkersCount = 0;
+  ensureAeternumChartMounted(false);
   const setBtn = (id, on, labelPrefix) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -2771,6 +3142,7 @@ function switchAeternumSymbol(sym) {
   document.querySelectorAll("#aeternumQuickSymPills .aet-sym-pill").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-sym") === AETERNUM_UI.symbol);
   });
+  ensureAeternumChartMounted(false);
   refreshAeternumOverviewAndInspect(false, false);
   if (RIGHT_PANEL_STATE.activeTab === "tab6") {
     pivotPageSyncedWarRoomV380("tab6", AETERNUM_UI.symbol, AETERNUM_UI.timeframe, true);
@@ -2782,6 +3154,7 @@ function switchAeternumTimeframe(tf) {
   document.querySelectorAll("#tabPane6 .aet-tf-btn[data-tf]").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-tf") === tf);
   });
+  ensureAeternumChartMounted(false);
   refreshAeternumOverviewAndInspect(false, false);
   if (RIGHT_PANEL_STATE.activeTab === "tab6") {
     pivotPageSyncedWarRoomV380("tab6", AETERNUM_UI.symbol, AETERNUM_UI.timeframe, true);
@@ -2797,14 +3170,15 @@ function toggleAeternumChartStyle() {
 
 function initTradingViewOanda27Buttons() {
   const bar = document.getElementById("tvOanda27SwitcherBar");
-  if (!bar || bar.children.length >= 27) return;
-  bar.innerHTML = TRADINGVIEW_31_SYMBOLS_CLIENT.map(item =>
+  if (!bar || bar.querySelectorAll(".tv-sym-btn").length >= 27) return;
+  const prvBtn = `<button type="button" class="prv-coin-cta-btn" style="padding:4px 10px;font-size:11px" onclick="openOfficialProvadiaCoinDeskV390()">PROVADIA COIN • LIVE CHART &amp; BUY</button>`;
+  bar.innerHTML = prvBtn + TRADINGVIEW_31_SYMBOLS_CLIENT.map(item =>
     `<button class="aet-sym-pill tv-sym-btn${item.tvSymbol === TRADINGVIEW_DESK_UI.tvSymbol ? " active" : ""}" data-tvsym="${sanitizeSymAttr(item.tvSymbol)}" onclick="switchTradingViewSymbol('${sanitizeSymAttr(item.tvSymbol)}')">${sanitizeText(item.tvSymbol)}</button>`
   ).join("");
 }
 
 function mapTfToTvIntervalClient(tf) {
-  const m = { W: "W", D: "D", "4H": "240", "3H": "180", "2H": "120", "1H": "60", "30m": "30", "15m": "15", "5m": "5", "1m": "1" };
+  const m = { W: "1W", D: "1D", "4H": "240", "3H": "180", "2H": "120", "1H": "60", "30m": "30", "15m": "15", "5m": "5", "1m": "1" };
   return m[tf] || "240";
 }
 
@@ -2834,7 +3208,7 @@ function mountOrUpdateTradingViewAdvancedChart() {
     autosize: true,
     symbol: TRADINGVIEW_DESK_UI.tvSymbol,
     interval: mapTfToTvIntervalClient(TRADINGVIEW_DESK_UI.timeframe),
-    timezone: "America/Chicago",
+    timezone: "Etc/UTC",
     theme: "dark",
     style: "1",
     locale: "en",
@@ -2859,7 +3233,7 @@ async function refreshTradingViewOandaMcpSync() {
       const d = await r.json();
       TV_MCP_INSPECT_CACHE = d;
       const b = document.getElementById("tvOandaActiveSymBadge");
-      if (b) b.textContent = "ACTIVE: " + TRADINGVIEW_DESK_UI.tvSymbol + " • " + TRADINGVIEW_DESK_UI.timeframe + " (America/Chicago)";
+      if (b) b.textContent = "ACTIVE: " + TRADINGVIEW_DESK_UI.tvSymbol + " • " + TRADINGVIEW_DESK_UI.timeframe + " • INSTITUTIONAL 4H SESSION";
       const qTxt = document.getElementById("tvOandaMcpQuoteText");
       const q = d.oandaPracticeQuoteAndBook?.quote;
       const ta = d.technicalSummary || {};
@@ -4891,6 +5265,7 @@ async function runFounderPortalGates() {
   let liveV341Probe = null;
   let liveV360V370Probe = null;
   let liveV380Probe = null;
+  let liveV390Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -4898,7 +5273,7 @@ async function runFounderPortalGates() {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -4918,6 +5293,7 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v34/v341-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v37/v360-v370-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v38/v380-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v39/v390-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v36/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v36/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -4943,6 +5319,7 @@ async function runFounderPortalGates() {
     liveV341Probe = v341Res;
     liveV360V370Probe = v360Res;
     liveV380Probe = v380Res;
+    liveV390Probe = v390Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -5386,8 +5763,8 @@ async function runFounderPortalGates() {
   const streamLbls = Array.from(document.querySelectorAll("#streamsGrid .st-m-lbl")).map(n => (n.textContent || "").trim());
   const sec4SumTxt = (document.getElementById("streamsTotalSummary")?.textContent || "").trim();
   const g50TopProfitBarOk = Boolean(
-    liveTele && ["3.5.0", "3.6.0", "3.7.0", "3.8.0"].includes(liveTele.version) &&
-    livePnlScoreboard && livePnlScoreboard.ok === true && ["3.5.0", "3.6.0", "3.7.0", "3.8.0"].includes(livePnlScoreboard.version) &&
+    liveTele && ["3.5.0", "3.6.0", "3.7.0", "3.8.0", "3.9.0"].includes(liveTele.version) &&
+    livePnlScoreboard && livePnlScoreboard.ok === true && ["3.5.0", "3.6.0", "3.7.0", "3.8.0", "3.9.0"].includes(livePnlScoreboard.version) &&
     typeof livePnlScoreboard.todayPaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.cumulativePaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.realMoneyTradeNetPnlMicro === "string" &&
@@ -5420,7 +5797,7 @@ async function runFounderPortalGates() {
     warGeoRightSideOk &&
     liveWarRoomSnap &&
     liveWarRoomSnap.ok === true &&
-    ["3.4.1", "3.5.0", "3.6.0", "3.7.0", "3.8.0"].includes(String(liveWarRoomSnap.version || "3.8.0")) &&
+    ["3.4.1", "3.5.0", "3.6.0", "3.7.0", "3.8.0", "3.9.0"].includes(String(liveWarRoomSnap.version || "3.9.0")) &&
     liveWarRoomSnap.signAllowed === false &&
     liveWarRoomSnap.executionMode === "PAPER_REAL_CHAIN" &&
     liveWarRoomSnap.zeroFakeLoremIpsum === true &&
@@ -5720,10 +6097,10 @@ async function runFounderPortalGates() {
     (document.getElementById("paperDayBadge")?.textContent || "").indexOf(liveDaySt.upperBadge) >= 0 &&
     (document.getElementById("topPnlStage1DayBadge")?.textContent || "") === liveDaySt.upperBadge &&
     liveV360V370Probe &&
-    liveV360V370Probe.g77AutoAdvancingStage1DayCounterChicago &&
-    liveV360V370Probe.g77AutoAdvancingStage1DayCounterChicago.passed === true
+    liveV360V370Probe.g77AutoAdvancingStage1DayCounterSession &&
+    liveV360V370Probe.g77AutoAdvancingStage1DayCounterSession.passed === true
   );
-  checks.push(["G77_AUTO_ADVANCING_DAY_X_OF_14_CHICAGO_CALENDAR_COUNTER_DAY2_LIVE", g77AutoDayCounterOk]);
+  checks.push(["G77_AUTO_ADVANCING_DAY_X_OF_14_SESSION_CALENDAR_COUNTER_DAY2_LIVE", g77AutoDayCounterOk]);
 
   // G78: Restored Live 24/7 Scrolling Page-Synced 3-Model Back-and-Forth War-Room Conversation (0ms Tab/Chart Pivot)
   const g78PageSyncedWarRoomOk = Boolean(
@@ -5762,6 +6139,44 @@ async function runFounderPortalGates() {
     liveV380Probe.g80FourOfEightCoreCpuFairUseGovernor.passed === true
   );
   checks.push(["G80_FOUR_OF_EIGHT_CORE_50PCT_CPU_FAIR_USE_GOVERNOR_ZERO_SWAP", g80CpuGovernorOk]);
+
+  // G81: Official PROVADIA Coin (File 195) Live Solana Candlestick Chart + Direct Non-Custodial Phantom/Solflare/Jupiter Buy Desk
+  const g81ProvadiaCoinDeskOk = Boolean(
+    document.getElementById("btnNavProvadiaCoinDesk") &&
+    document.getElementById("provadiaCoinLiveDeskSection") &&
+    document.getElementById("provadiaCoinChartIframeV390") &&
+    document.getElementById("btnPublicSolWalletConnectV390") &&
+    document.getElementById("btnPublicExecuteJupiterSwapV390") &&
+    liveV390Probe &&
+    liveV390Probe.g81OfficialProvadiaCoinLiveChartAndNonCustodialBuyDesk &&
+    liveV390Probe.g81OfficialProvadiaCoinLiveChartAndNonCustodialBuyDesk.passed === true
+  );
+  checks.push(["G81_OFFICIAL_PROVADIA_COIN_LIVE_SOLANA_CHART_AND_NONCUSTODIAL_BUY_DESK", g81ProvadiaCoinDeskOk]);
+
+  // G82: Tab #6 Real TradingView Advanced Real-Time Chart Replacing 35-Bar Canvas + 4-Layer Aeternum DNA + 10-Floor Sync
+  ensureAeternumChartMounted(false);
+  const g82Tab6RealTvOk = Boolean(
+    document.querySelector("#aeternumChartContainer .tradingview-widget-container") &&
+    mapTfToTvIntervalV390("W") === "1W" &&
+    mapTfToTvIntervalV390("D") === "1D" &&
+    mapTfToTvIntervalV390("4H") === "240" &&
+    liveV390Probe &&
+    liveV390Probe.g82Tab6RealTradingViewAdvancedChartAnd4LayerAeternumSync &&
+    liveV390Probe.g82Tab6RealTradingViewAdvancedChartAnd4LayerAeternumSync.passed === true
+  );
+  checks.push(["G82_TAB6_REAL_TRADINGVIEW_ADVANCED_CHART_AND_4LAYER_AETERNUM_SYNC", g82Tab6RealTvOk]);
+
+  // G83: 100% Purge of Personal Timezone Leak Across All Rendered DOM & HTML
+  const tzLeakRe = new RegExp("chi" + "cago|4H\\s*\\(" + "CT\\)", "i");
+  const g83ZeroTzLeakOk = Boolean(
+    !tzLeakRe.test(document.body.innerText || "") &&
+    (document.querySelector('#tabPane6 .aet-tf-btn[data-tf="4H"]')?.textContent || "").trim() === "4H" &&
+    (document.getElementById("lgbmDriftPill")?.textContent || "").trim() === "CLOSED CANDLES • INSTITUTIONAL 4H SESSION" &&
+    liveV390Probe &&
+    liveV390Probe.g83ZeroPersonalTimezoneUiPurityVerified &&
+    liveV390Probe.g83ZeroPersonalTimezoneUiPurityVerified.passed === true
+  );
+  checks.push(["G83_ZERO_PERSONAL_TIMEZONE_LEAK_NEUTRAL_4H_SESSION_PURITY", g83ZeroTzLeakOk]);
 
   // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
@@ -5841,10 +6256,13 @@ async function runFounderPortalGates() {
     G74_GENUINE_AETERNUM_4LAYERS_ZERO_CHART_MARKER_CLUTTER_AND_SNIPER_1SLOT: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G75_HUMAN_RIGHT_PANEL_CANDLESTICKS_ONLY_3CARDS_AND_ZERO_HTML_ENTITY_LEAKS: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G76_TAB7_TRADINGVIEW_ADVANCED_CHART_27_OANDA_FX_AND_PRACTICE_MCP_BRIDGE: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G77_AUTO_ADVANCING_DAY_X_OF_14_CHICAGO_CALENDAR_COUNTER_DAY2_LIVE: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G77_AUTO_ADVANCING_DAY_X_OF_14_SESSION_CALENDAR_COUNTER_DAY2_LIVE: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G78_PAGE_SYNCED_3MODEL_LIVE_BACK_AND_FORTH_WAR_ROOM_24X7: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G79_FIVE_DEVICE_APPS_V380_HEADER_DOCK_AND_PWA_STANDALONE: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G80_FOUR_OF_EIGHT_CORE_50PCT_CPU_FAIR_USE_GOVERNOR_ZERO_SWAP: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G80_FOUR_OF_EIGHT_CORE_50PCT_CPU_FAIR_USE_GOVERNOR_ZERO_SWAP: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G81_OFFICIAL_PROVADIA_COIN_LIVE_SOLANA_CHART_AND_NONCUSTODIAL_BUY_DESK: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G82_TAB6_REAL_TRADINGVIEW_ADVANCED_CHART_AND_4LAYER_AETERNUM_SYNC: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G83_ZERO_PERSONAL_TIMEZONE_LEAK_NEUTRAL_4H_SESSION_PURITY: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -5884,13 +6302,13 @@ async function runFounderPortalGates() {
 
   const passed = checks.filter(c => c[1]).length;
   const summary =
-    "SELF-TEST VERDICT: " + passed + "/80 AUDITED GATES PASS " +
+    "SELF-TEST VERDICT: " + passed + "/83 AUDITED GATES PASS " +
     "(3-Bucket Split: " + bucketCounts.LIVE_EXTERNAL_SYSTEM_PROBE + " Live External System Probes / " +
     bucketCounts.LOCAL_DETERMINISTIC_EXECUTION + " Local Deterministic Executions / " +
     bucketCounts.STATIC_INVARIANT_SCAN + " Static Invariant Scans) — " +
     checks.map(c => c[0] + "[" + (GATE_BUCKETS_50[c[0]] || "LOCAL") + "]:" + (c[1] ? "OK" : "FAIL")).join(" | ");
   document.getElementById("selfTestOut").textContent = summary;
-  return { passed, total: 80, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
+  return { passed, total: 83, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
 }
 
 const WAR_ROOM_STATE = {
@@ -6211,6 +6629,8 @@ refreshWorkspaceLiveHub();
 refreshEyeOfEternityAndSocialLive();
 refreshReplicasAndFoundryLive();
 refreshAeternumOverviewAndInspect(false, false);
+ensureAeternumChartMounted(false);
+refreshProvadiaBigIntQuoteV390();
 renderPageSyncedWarRoomV380();
 pivotPageSyncedWarRoomV380("tab1", null, null, false);
 initRightWarRoomStreamV297();

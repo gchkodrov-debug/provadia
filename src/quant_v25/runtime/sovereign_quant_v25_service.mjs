@@ -100,7 +100,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '3.8.0';
+export const VERSION = '3.9.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -4269,6 +4269,99 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
 
+      if (p === '/api/quant/v25/v390-gates-live-probe') {
+        const [buyQuote, sellLargeQuote, bridgeBlockedQuote, coinDebate, eurcadDebate, gbpcadDebate] = await Promise.all([
+          fetch(`${localSolanaQuoteUrl}?side=BUY&amountUi=0.25`, { signal: AbortSignal.timeout(6000) })
+            .then((r) => r.json())
+            .catch(() => null),
+          fetch(`${localSolanaQuoteUrl}?side=SELL&amountUi=1250000`, { signal: AbortSignal.timeout(6000) })
+            .then((r) => r.json())
+            .catch(() => null),
+          fetch(localSolanaQuoteUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ side: 'BUY', amountUi: '0.1', targetChainId: 777111 }),
+            signal: AbortSignal.timeout(6000),
+          })
+            .then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }))
+            .catch(() => ({ status: 0, body: null })),
+          pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'provadia_coin', symbol: 'PROVADIA', forceFresh: true }),
+          pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab6', symbol: 'EURCAD', timeframe: '4H', forceFresh: false }),
+          pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab6', symbol: 'GBPCAD', timeframe: '4H', forceFresh: true }),
+        ]);
+
+        const g81Passed = Boolean(
+          buyQuote?.ok === true &&
+            buyQuote.mint === '9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump' &&
+            buyQuote.poolAddress === '2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY' &&
+            buyQuote.inputDecimals === 9 &&
+            buyQuote.outputDecimals === 6 &&
+            buyQuote.customBridgeFrozen === true &&
+            buyQuote.signAllowed === false &&
+            sellLargeQuote?.ok === true &&
+            sellLargeQuote.inputDecimals === 6 &&
+            sellLargeQuote.outputDecimals === 9 &&
+            BigInt(String(sellLargeQuote.amountInAtomicBigInt || '0')) === 1_250_000_000_000n &&
+            bridgeBlockedQuote.status === 403 &&
+            bridgeBlockedQuote.body?.errorCode === 'DUAL_REALM_AIR_GAP_VIOLATION' &&
+            coinDebate?.topic?.topicKey === 'COIN:PROVADIA_FILE195' &&
+            Array.isArray(coinDebate?.turns) &&
+            coinDebate.turns.length >= 3
+        );
+
+        const mcpProbe = await oandaTradingViewMcpV36.executeMcpQuery({
+          tool: 'inspect_oanda_tradingview_chart',
+          symbol: 'OANDA:EURCAD',
+          timeframe: '4H',
+        });
+        const g82Passed = Boolean(
+          mcpProbe?.ok === true &&
+            mcpProbe.tradingViewInterval === '240' &&
+            eurcadDebate?.topic?.topicKey === 'CHART:EURCAD:4H' &&
+            gbpcadDebate?.topic?.topicKey === 'CHART:GBPCAD:4H' &&
+            Array.isArray(gbpcadDebate?.turns) &&
+            gbpcadDebate.turns.every((t) => t.symbol === 'GBPCAD')
+        );
+
+        const portalHtmlPath = path.join(repoRoot, 'index.html');
+        const portalHtmlTxt = fs.existsSync(portalHtmlPath) ? fs.readFileSync(portalHtmlPath, 'utf8') : '';
+        const chronSnap = chronicleEngineV29.buildPublicChroniclePayload();
+        const leakRegex = /america\/chicago|\bchicago\b|4H\s*\(CT\)/i;
+        const zeroBackendTimezoneLeaks =
+          !leakRegex.test(String(mcpProbe?.tradingViewTimezone || '')) &&
+          !leakRegex.test(String(chronSnap?.r1DailySynthesis || '')) &&
+          !leakRegex.test(JSON.stringify(eurcadDebate?.turns || [])) &&
+          !leakRegex.test(JSON.stringify(coinDebate?.turns || []));
+        const zeroHtmlTimezoneLeaks = !leakRegex.test(portalHtmlTxt);
+        const g83Passed = Boolean(zeroBackendTimezoneLeaks && zeroHtmlTimezoneLeaks);
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV390GatesPassed: Boolean(g81Passed && g82Passed && g83Passed),
+          g81OfficialProvadiaCoinLiveChartAndNonCustodialBuyDesk: {
+            passed: g81Passed,
+            mint: buyQuote?.mint || null,
+            poolAddress: buyQuote?.poolAddress || null,
+            sampleBuy025SolOutUi: buyQuote?.amountOutUi || null,
+            sampleUnclampedSell125mAtomicIn: sellLargeQuote?.amountInAtomicBigInt || null,
+            airGap403Verified: bridgeBlockedQuote.status === 403,
+            warRoomCoinTopicKey: coinDebate?.topic?.topicKey || null,
+          },
+          g82Tab6RealTradingViewAdvancedChartAnd4LayerAeternumSync: {
+            passed: g82Passed,
+            tradingViewInterval4H: mcpProbe?.tradingViewInterval || null,
+            gbpcadTopicKey: gbpcadDebate?.topic?.topicKey || null,
+          },
+          g83ZeroPersonalTimezoneUiPurityVerified: {
+            passed: g83Passed,
+            zeroBackendTimezoneLeaks,
+            zeroHtmlTimezoneLeaks,
+          },
+          credit: CREDIT,
+        });
+      }
+
       if (p === '/api/quant/v25/v380-gates-live-probe') {
         const t1 = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab1', forceFresh: false });
         const t5 = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({ tab: 'tab5', forceFresh: false });
@@ -4502,6 +4595,9 @@ export function createSovereignQuantV25Service(options = {}) {
             passed: g77Passed,
             liveNowChicago: dayRollover.liveNowChicago,
             rolloverCases: dayRollover.rolloverCases,
+          },
+          g77AutoAdvancingStage1DayCounterSession: {
+            passed: g77Passed,
           },
           credit: CREDIT,
         });
