@@ -1,0 +1,236 @@
+{
+  "schema": "PROVADIA_RUNPOD_V370_LOCAL_END_TO_END_DRYRUN_PROOF",
+  "version": "3.7.0",
+  "generatedAtUtc": "2026-12-27T18:07:04.034857+00:00",
+  "cloudGpuSpendUsd": 0.0,
+  "allTestsPassed": true,
+  "artifacts": {
+    "v370BundlePath": "/opt/provadia/quant_v29_forge/PROVADIA_SOVEREIGN_GLASS_V370_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz",
+    "v370BundleBytes": 7769576,
+    "v370BundleSha256": "205963b629f0c7b4b3cf77fdf83cefce6f6d43849b92d89b22aa4cc069ccf7b7",
+    "v370CorpusDuckdbPath": "/opt/provadia/quant_v29_forge/founder_quant_corpus_v370.duckdb",
+    "v370CorpusDuckdbBytes": 27013120,
+    "v370CorpusDuckdbSha256": "aed57f4b787093fbb57cfd78ecab85694fa1307af24b426ce3e276b23e1edd8f",
+    "bootstrapRunpodV370Bytes": 15701,
+    "bootstrapRunpodV370Sha256": "21bccb28a53f28c92e5a6f6f645d582cb3944eeb9dd59fa64360bf5d96f5906b"
+  },
+  "testA_2PidIsolationImatrix4TierAndHttpsUpload": {
+    "passed": true,
+    "elapsedSec": 54.396,
+    "orchestratorPid": 2126992,
+    "orchestratorImportedTorch": false,
+    "phaseAChildPid": 2126993,
+    "phaseBChildPid": 2127069,
+    "phaseAPidExitedBeforePhaseB": true,
+    "phaseBImportedTorch": false,
+    "pass1WinningImatrixTier": "TIER_1_FULL_GPU_NGL_99",
+    "pass2SimulatedTier1FailRecoveryTier": "TIER_2_HYBRID_GPU_RAM_NGL_35",
+    "llamaCompletionSmokeSample": "PROVADIA PAPER MODE CHECK:tok251tok251tok251tok251tok251tok251tok251tok251",
+    "https443ChunkUploadAndNvmeReadbackSha256": "c1da16000eac467f113e9cf2b018f077970710717cbd75431f32a04edfad138b",
+    "https443QuantizedBytes": 520224,
+    "tmpMergedDeletedOnlyAfterReadbackPass": true
+  },
+  "testB_ExitTrapCrashAndSuccessAutoStopUnder3Sec": {
+    "passed": true,
+    "elapsedSec": 3.188,
+    "crashTrapTest": {
+      "expectedExitCode": 42,
+      "actualExitCode": 42,
+      "elapsedSec": 2.009,
+      "under3SecondsVerified": true,
+      "billingGuardArmedBannerPrinted": true,
+      "runpodctlStopInvokedArgs": [
+        "stop",
+        "pod",
+        "mock_pod_v370_autostop"
+      ],
+      "uploadedStatusReceiptVerified": {
+        "schema": "PROVADIA_RUNPOD_V370_EXIT_TRAP_RECEIPT",
+        "version": "3.7.0",
+        "podId": "mock_pod_v370_autostop",
+        "runInstanceId": "20261227T180623Z_2127306",
+        "exitCode": 42,
+        "status": "CRASHED_RC_42",
+        "autoStopEnabled": 1,
+        "finishedAtUtc": "2026-12-27T18:06:24Z",
+        "credit": "A PROVADIA Production."
+      },
+      "uploadedLogBytes": 370
+    },
+    "successTrapTest": {
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "elapsedSec": 1.178,
+      "under3SecondsVerified": true,
+      "billingGuardArmedBannerPrinted": true,
+      "runpodctlStopInvokedArgs": [
+        "stop",
+        "pod",
+        "mock_pod_v370_autostop"
+      ],
+      "uploadedStatusReceiptVerified": {
+        "schema": "PROVADIA_RUNPOD_V370_EXIT_TRAP_RECEIPT",
+        "version": "3.7.0",
+        "podId": "mock_pod_v370_autostop",
+        "runInstanceId": "20261227T180625Z_2127355",
+        "exitCode": 0,
+        "status": "COMPLETED_OK",
+        "autoStopEnabled": 1,
+        "finishedAtUtc": "2026-12-27T18:06:25Z",
+        "credit": "A PROVADIA Production."
+      },
+      "uploadedLogBytes": 364
+    }
+  },
+  "testC_PyarrowUint256ZeroCjkAndLiveDay2Dom": {
+    "passed": true,
+    "elapsedSec": 37.405,
+    "pyarrowGate": "[PYARROW_UINT256_GATE_PASS]",
+    "corpusDuckdbRowsVerified": 36176,
+    "uint256MaxBoundaryRowsRewardVerified": 1524,
+    "zeroCjkCharactersVerified": true,
+    "zeroSyntaxErrorsPyCompileAndBashN": true,
+    "pythonFilesVerified": [
+      "build_founder_quant_corpus_v370.py",
+      "orchestrate_v370_3model_forge.py",
+      "rlvr_3model_bigint_verifier.py",
+      "seat_phase_a_train_and_merge.py",
+      "seat_phase_b_imatrix_quantize_upload.py",
+      "seat_specs_v370.py",
+      "verify_v370_bundle_dryrun.py"
+    ],
+    "liveApiDayCounterProbe": {
+      "passed": true,
+      "liveNowChicago": {
+        "genesisDateChicago": "2026-12-26",
+        "currentDateChicago": "2026-12-27",
+        "diffDaysFromGenesis": 1,
+        "actualDay": 2,
+        "dayNumber": 2,
+        "totalStageDays": 14,
+        "isCompleted": false,
+        "upperBadge": "DAY 2 OF 14",
+        "titleBadge": "Day 2 of 14",
+        "paperHeaderBadge": "PAPER TRIAL: DAY 2 OF 14",
+        "activeStageBanner": "ACTIVE STAGE: STAGE 1 \u2014 GENESIS_ANCHOR (DAY 2 OF 14 REAL-CHAIN PAPER TESTING MODE)",
+        "chronicleCounterBadge": "DAY 2 OF 14 \u2022 PAPER_REAL_CHAIN \u2022 $0.00 LIVE CAPITAL RISKED",
+        "topHeaderStagePill": "STAGE 1 PAPER (DAY 2 OF 14 \u2022 $0 RISKED)",
+        "stage1ReadinessPct": 14
+      },
+      "rolloverCases": [
+        {
+          "inputDateChicago": "2026-12-26",
+          "dayNumber": 1,
+          "actualDay": 1,
+          "upperBadge": "DAY 1 OF 14",
+          "titleBadge": "Day 1 of 14",
+          "passed": true
+        },
+        {
+          "inputDateChicago": "2026-12-27",
+          "dayNumber": 2,
+          "actualDay": 2,
+          "upperBadge": "DAY 2 OF 14",
+          "titleBadge": "Day 2 of 14",
+          "passed": true
+        },
+        {
+          "inputDateChicago": "2026-12-28",
+          "dayNumber": 3,
+          "actualDay": 3,
+          "upperBadge": "DAY 3 OF 14",
+          "titleBadge": "Day 3 of 14",
+          "passed": true
+        },
+        {
+          "inputDateChicago": "2026-12-29",
+          "dayNumber": 4,
+          "actualDay": 4,
+          "upperBadge": "DAY 4 OF 14",
+          "titleBadge": "Day 4 of 14",
+          "passed": true
+        },
+        {
+          "inputDateChicago": "2026-12-30",
+          "dayNumber": 5,
+          "actualDay": 5,
+          "upperBadge": "DAY 5 OF 14",
+          "titleBadge": "Day 5 of 14",
+          "passed": true
+        },
+        {
+          "inputDateChicago": "2027-01-01",
+          "dayNumber": 7,
+          "actualDay": 7,
+          "upperBadge": "DAY 7 OF 14",
+          "titleBadge": "Day 7 of 14",
+          "passed": true
+        },
+        {
+          "inputDateChicago": "2027-01-08",
+          "dayNumber": 14,
+          "actualDay": 14,
+          "upperBadge": "DAY 14 OF 14",
+          "titleBadge": "Day 14 of 14",
+          "passed": true
+        },
+        {
+          "inputDateChicago": "2027-01-09",
+          "dayNumber": 14,
+          "actualDay": 15,
+          "upperBadge": "COMPLETED (14 OF 14 \u2014 DAY 15)",
+          "titleBadge": "Completed (14 of 14 \u2014 Day 15)",
+          "passed": true
+        }
+      ]
+    },
+    "liveProvadiacoinComDomBadges": {
+      "headerBadge": "Stage 1 Paper Trial: DAY 2 OF 14 ($0.00 Risked)",
+      "topPnlBadge": "DAY 2 OF 14",
+      "tab1Badge": "PAPER TRIAL: DAY 2 OF 14",
+      "tab2Pill": "DAY 2 OF 14 \u2022 PAPER_REAL_CHAIN \u2022 $0.00 LIVE CAPITAL RISKED",
+      "rolloverUnitAllPassed": true
+    }
+  },
+  "blackwell96GbEstimate": {
+    "gpuSku": "1x NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB VRAM, sm_120)",
+    "assumedOnDemandRateUsdPerHr": 1.89,
+    "executionOrder": [
+      "M3",
+      "M1",
+      "M2"
+    ],
+    "perModel": [
+      {
+        "order": 1,
+        "seatId": "M3",
+        "port": 4683,
+        "model": "DeepSeek-R1-Distill-Qwen-1.5B -> provadia-v37-deepseek-r1-1.5b-aeternum-quant-q4_k_m.gguf",
+        "estimatedMinutes": 20,
+        "estimatedCostUsd": 0.63
+      },
+      {
+        "order": 2,
+        "seatId": "M1",
+        "port": 4681,
+        "model": "Qwen3-30B-A3B -> provadia-v37-qwen3-30b-a3b-bear-auditor-q4_k_m.gguf",
+        "estimatedMinutes": 68,
+        "estimatedCostUsd": 2.14
+      },
+      {
+        "order": 3,
+        "seatId": "M2",
+        "port": 4682,
+        "model": "Qwen3.6-35B-A3B -> provadia-v37-qwen3.6-35b-a3b-aeternum-bull-q4_k_m.gguf",
+        "estimatedMinutes": 82,
+        "estimatedCostUsd": 2.58
+      }
+    ],
+    "totalEstimatedMinutes": 170,
+    "totalEstimatedHours": 2.83,
+    "totalEstimatedCostUsd": 5.35,
+    "postExitIdleBurnUsdPerHr": 0.0
+  },
+  "totalDryRunElapsedSec": 95.49,
+  "credit": "A PROVADIA Production."
+}
