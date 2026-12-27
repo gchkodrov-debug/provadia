@@ -133,6 +133,9 @@ def run_4stream_walkforward(
     coin_pool_waterfall_uusd = 0
 
     stream1_arb_net_uusd = 0
+    raw_stream1_arb_net_uusd = 0
+    leg2_haircut_total_uusd = 0
+    leg2_haircut_pct_samples: List[float] = []
     stream2_yield_net_uusd = 0
     stream4_crashes_survived = 0
     stream4_crashes_failed = 0
@@ -147,6 +150,11 @@ def run_4stream_walkforward(
     fold_reports: List[Dict[str, Any]] = []
     extracted_failures: List[Dict[str, Any]] = []
     daily_returns_pct: List[float] = []
+    raw_daily_returns_pct: List[float] = []
+
+    raw_equity_uusd = initial_active_uusd + gas_reserve_floor_uusd
+    raw_hwm_uusd = raw_equity_uusd
+    raw_max_drawdown_bps = 0.0
 
     hwm_total_uusd = initial_active_uusd + gas_reserve_floor_uusd
     max_drawdown_bps = 0.0
@@ -223,15 +231,27 @@ def run_4stream_walkforward(
                 bear_blocks_trap_yield = True
 
             day_s1_uusd = 0
+            raw_day_s1_uusd = 0
             day_s2_uusd = 0
 
-            # ---- STREAM 1: T+0 Cross-Venue & Multi-Pool Atomic Arbitrage ----
+            # ---- STREAM 1: T+0 Cross-Venue & Multi-Pool Atomic Arbitrage (with 8%–15% Leg-2 Latency & Partial-Fill Haircut) ----
             if (not bear_blocks_arb) and gross_bps >= min_spread_bps and deployable_uusd > 0:
                 total_arb_trades += 1
                 effective_drag_bps = fee_bps + slip_bps + (float(t2022_bps) if not zero_token2022_tax_enforced else 0.0)
                 gross_uusd = int(round((deployable_uusd * gross_bps) / 10_000.0))
                 drag_uusd = int(round((deployable_uusd * effective_drag_bps) / 10_000.0)) + gas_uusd
-                day_s1_uusd = gross_uusd - drag_uusd
+                raw_day_s1_uusd = gross_uusd - drag_uusd
+
+                # v2.9.9 Quant Realism: 8%–15% adverse Leg-2 execution latency & partial-fill haircut scaled by realized volatility spikes
+                vol_scale = min(1.0, max(0.0, (vol_bps - 220.0) / 680.0))
+                leg2_haircut_frac = 0.08 + 0.07 * vol_scale  # strictly in [0.08, 0.15] (8.0%..15.0%)
+                leg2_haircut_pct_samples.append(leg2_haircut_frac * 100.0)
+                # Adverse partial-fill hedge unwind penalty when intraday vol spikes > 540 bps
+                partial_fill_unwind_uusd = int(round((deployable_uusd * 2.4) / 10_000.0)) if vol_bps > 540.0 else 0
+                haircut_uusd = int(round(gross_uusd * leg2_haircut_frac)) + partial_fill_unwind_uusd
+                leg2_haircut_total_uusd += haircut_uusd
+
+                day_s1_uusd = raw_day_s1_uusd - haircut_uusd
                 if day_s1_uusd > 0:
                     winning_arb_trades += 1
             else:
@@ -255,10 +275,22 @@ def run_4stream_walkforward(
 
             # ---- STREAM 3: Compounding Vault, Gas Reserve & 75/20/5 Waterfall Allocation ----
             day_net_uusd = day_s1_uusd + day_s2_uusd
+            raw_day_net_uusd = (raw_day_s1_uusd if total_arb_trades > 0 and day_s2_uusd == 0 else day_s1_uusd) + day_s2_uusd
             stream1_arb_net_uusd += day_s1_uusd
+            raw_stream1_arb_net_uusd += raw_day_s1_uusd
             stream2_yield_net_uusd += day_s2_uusd
             yr_s1_net += day_s1_uusd
             yr_s2_net += day_s2_uusd
+
+            prev_raw_eq = raw_equity_uusd
+            raw_equity_uusd = max(gas_reserve_floor_uusd, raw_equity_uusd + raw_day_net_uusd)
+            if prev_raw_eq > 0:
+                raw_daily_returns_pct.append(((raw_equity_uusd - prev_raw_eq) / float(prev_raw_eq)) * 100.0)
+            if raw_equity_uusd > raw_hwm_uusd:
+                raw_hwm_uusd = raw_equity_uusd
+            rdd_bps = ((raw_hwm_uusd - raw_equity_uusd) / float(max(1, raw_hwm_uusd))) * 10_000.0
+            if rdd_bps > raw_max_drawdown_bps:
+                raw_max_drawdown_bps = rdd_bps
 
             if day_net_uusd > 0:
                 to_vault = (day_net_uusd * vault_compound_pct) // 100
@@ -360,6 +392,12 @@ def run_4stream_walkforward(
     std_d = float(np.std(arr_ret)) if len(arr_ret) > 1 else 0.0
     sharpe_ann = round((mean_d / std_d) * math.sqrt(365.25), 2) if std_d > 1e-9 else 0.0
 
+    raw_arr_ret = np.array(raw_daily_returns_pct, dtype=np.float64)
+    raw_mean_d = float(np.mean(raw_arr_ret)) if len(raw_arr_ret) else 0.0
+    raw_std_d = float(np.std(raw_arr_ret)) if len(raw_arr_ret) > 1 else 0.0
+    raw_sharpe_ann = round((raw_mean_d / raw_std_d) * math.sqrt(365.25), 2) if raw_std_d > 1e-9 else 0.0
+    avg_leg2_haircut_pct = round(float(np.mean(leg2_haircut_pct_samples)), 2) if leg2_haircut_pct_samples else 8.0
+
     oos_win_years = sum(1 for f in fold_reports if f["yearPassed"])
     oos_total_years = len(fold_reports)
     arb_win_rate_pct = round((winning_arb_trades * 100.0) / max(1, total_arb_trades), 2) if total_arb_trades > 0 else 100.0
@@ -388,10 +426,23 @@ def run_4stream_walkforward(
 
     return {
         "ok": True,
-        "version": "2.9.8",
+        "version": "2.9.9",
         "runId": run_id,
         "strategyName": strategy_name,
         "params": params,
+        "leg2LatencyAndPartialFillHaircut": {
+            "enabled": True,
+            "haircutRangePct": "8.0%–15.0%",
+            "avgAppliedHaircutPct": avg_leg2_haircut_pct,
+            "totalHaircutDeductedUusd": leg2_haircut_total_uusd,
+            "totalHaircutDeductedFormatted": format_uusd_signed(-leg2_haircut_total_uusd),
+            "rawPreHaircutStream1NetFormatted": format_uusd_signed(raw_stream1_arb_net_uusd),
+            "frictionAdjustedStream1NetFormatted": format_uusd_signed(stream1_arb_net_uusd),
+            "rawPreHaircutSharpeAnnualized": raw_sharpe_ann,
+            "frictionAdjustedSharpeAnnualized": sharpe_ann,
+            "rawPreHaircutMaxDrawdownBps": round(raw_max_drawdown_bps, 2),
+            "frictionAdjustedMaxDrawdownBps": round(max_drawdown_bps, 2),
+        },
         "dataProvenance": {
             "candles": "RAW_HISTORICAL_CANDLES (2016–2026 BTC/ETH + 2020–2026 SOL across Bitstamp, Bitfinex, KuCoin, OKX)",
             "microstructure": "EMPIRICAL_SPREAD_SLIPPAGE_MODEL",

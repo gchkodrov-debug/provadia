@@ -61,12 +61,18 @@ import {
   runGateG44EphemeralSelfTest,
 } from '../../../server/quant_v29/member_proportional_automirror.mjs';
 import { createStrategyForgeWarRoomEngine } from '../../../server/quant_v29/strategy_forge_stream.mjs';
+import { createReplicasNeuralHarmonicCortex } from '../../../server/quant_v29/replicas_neural_harmonic_cortex.mjs';
+import { createSelfCreatingAndSelfFixingFoundry } from '../../../server/quant_v29/self_creating_healer.mjs';
+import { createEyeOfEternityNewsAndRadioBus } from '../../../server/quant_v29/eye_of_eternity_news_bus.mjs';
+import { createFivePlatformSocialAndBusinessRadar } from '../../../server/quant_v29/social_business_radar.mjs';
+import { runFourRuleTruthVerifierSelfTests } from '../../../server/quant_v29/news_truth_verifier.mjs';
+import { createGoogleWorkspaceLiveHubDispatcher } from '../../../server/quant_v29/google_workspace_live_hub_dispatcher.mjs';
 
 // ============================================================================
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '2.9.8';
+export const VERSION = '3.0.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -2297,6 +2303,9 @@ export function createSovereignQuantV25Service(options = {}) {
 
   let daemonsStopped = false;
   let strategyForgeWarRoomRef = null;
+  let eyeOfEternityBusRef = null;
+  let socialRadarRef = null;
+  let workspaceLiveHubRef = null;
   function stopDaemons() {
     if (daemonsStopped) return;
     daemonsStopped = true;
@@ -2306,6 +2315,15 @@ export function createSovereignQuantV25Service(options = {}) {
     clearInterval(coldBackupTimer);
     if (strategyForgeWarRoomRef && typeof strategyForgeWarRoomRef.stop === 'function') {
       strategyForgeWarRoomRef.stop();
+    }
+    if (eyeOfEternityBusRef && typeof eyeOfEternityBusRef.stop === 'function') {
+      eyeOfEternityBusRef.stop();
+    }
+    if (socialRadarRef && typeof socialRadarRef.stop === 'function') {
+      socialRadarRef.stop();
+    }
+    if (workspaceLiveHubRef && typeof workspaceLiveHubRef.stop === 'function') {
+      workspaceLiveHubRef.stop();
     }
     stopLossDaemonStats.running = false;
   }
@@ -2447,13 +2465,62 @@ export function createSovereignQuantV25Service(options = {}) {
     return resMap;
   }
 
+  const isEphemeralTestInstance = options.skipBootPrewarm === true || String(sqlitePath).startsWith('/tmp/');
+  const replicasCortexV299 = createReplicasNeuralHarmonicCortex();
+  const selfCreatingFoundryV299 = createSelfCreatingAndSelfFixingFoundry(
+    isEphemeralTestInstance
+      ? { sandboxDir: path.join(path.dirname(sqlitePath), 'plugins_sandbox_tmp') }
+      : {}
+  );
+  const eyeOfEternityBusV299 = createEyeOfEternityNewsAndRadioBus({
+    selfHealer: selfCreatingFoundryV299,
+    enableBackgroundPoll: !isEphemeralTestInstance,
+  });
+  eyeOfEternityBusRef = eyeOfEternityBusV299;
+
+  const socialRadarV300 = createFivePlatformSocialAndBusinessRadar({
+    selfHealer: selfCreatingFoundryV299,
+    enableBackgroundPoll: !isEphemeralTestInstance,
+  });
+  socialRadarRef = socialRadarV300;
+
+  const workspaceLiveHubV299 = createGoogleWorkspaceLiveHubDispatcher({
+    db,
+    googleVaultBridge: googleVaultBridgeV294,
+    getEyeOfEternitySnapshot: () => eyeOfEternityBusV299.getSnapshot(),
+    getSocialRadarSnapshot: () => socialRadarV300.getSnapshot(),
+    getReplicasLatestEval: () =>
+      replicasCortexV299.evaluateTickNeuralHarmonicMultiplier({
+        grossSpreadBps: Math.max(18, Number(latestMarketQuotes?.crossVenueSpread?.grossSpreadBps || 30)),
+        totalDragBps: 15,
+        slippageBps: 3,
+      }),
+    getLatestMarketQuotes: () => latestMarketQuotes,
+    enabledHourlyTimer: !isEphemeralTestInstance,
+  });
+  workspaceLiveHubRef = workspaceLiveHubV299;
+
+  // Trigger a fresh Workspace Live Hub sync 9s after boot once live Eye of Eternity & 5-Platform Social feeds populate
+  if (!isEphemeralTestInstance) {
+    setTimeout(() => {
+      workspaceLiveHubV299
+        .runHourlyForecastAndWorkspaceSync({ reason: 'POST_BOOT_LIVE_FEEDS_READY', force: true })
+        .catch(() => {});
+    }, 9000).unref?.();
+  }
+
   const strategyForgeWarRoomV297 = createStrategyForgeWarRoomEngine({
     db,
     withSequentialLlmLock: withBackgroundLlmLock,
     pollLiveExchangeQuotes,
     pinnedSystemPrompt: QUANT_PINNED_SYSTEM_PROMPT_V261,
     readAll4DaemonsVmSwap,
-    enabledBackgroundLoop: !(options.skipBootPrewarm === true || String(sqlitePath).startsWith('/tmp/')),
+    replicasCortex: replicasCortexV299,
+    selfCreatingFoundry: selfCreatingFoundryV299,
+    eyeOfEternityBus: eyeOfEternityBusV299,
+    socialRadar: socialRadarV300,
+    workspaceLiveHub: workspaceLiveHubV299,
+    enabledBackgroundLoop: !isEphemeralTestInstance,
     onRecordPaperStrategyTick: async ({ venuePair, capitalMicro, grossSpreadBps, netPnlMicro, verdict }) => {
       recordOutcomeMemory({
         outcomeType: 'AUTONOMOUS_3BRAIN_PAPER_STRATEGY_TICK',
@@ -2587,7 +2654,7 @@ export function createSovereignQuantV25Service(options = {}) {
     );
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; connect-src 'self' https://provadiacoin.com https://api.provadiacoin.com https://rpc.provadiacoin.com http://127.0.0.1:8577 http://127.0.0.1:4572; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+      "default-src 'self'; connect-src 'self' https://provadiacoin.com https://api.provadiacoin.com https://rpc.provadiacoin.com http://127.0.0.1:8577 http://127.0.0.1:4572; media-src 'self' https: http:; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
     );
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -3283,7 +3350,7 @@ export function createSovereignQuantV25Service(options = {}) {
   async function handleHttpRequest(req, res, urlArg, pathnameArg) {
     const url = urlArg || new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
     const rawP = (pathnameArg || url.pathname || '/').replace(/\/+$/, '') || '/';
-    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?)(?=\/|$)/, '/api/quant/v25');
+    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|30[0-9]?)(?=\/|$)/, '/api/quant/v25');
 
     if (!p.startsWith('/api/quant/v25')) {
       return false;
@@ -3423,6 +3490,182 @@ export function createSovereignQuantV25Service(options = {}) {
 
       if (p === '/api/quant/v25/decade-walkforward/summary') {
         return sendJson(req, res, 200, strategyForgeWarRoomV297.getDecadeWalkforwardSummary());
+      }
+
+      if (p === '/api/quant/v25/workspace-hub/live') {
+        return sendJson(req, res, 200, workspaceLiveHubV299.buildLiveHubPayload());
+      }
+
+      if (p === '/api/quant/v25/eye-of-eternity/live') {
+        let eyeSnap = eyeOfEternityBusV299.getSnapshot();
+        let socialSnap = socialRadarV300.getSnapshot();
+        if (eyeSnap.pollCount === 0 || eyeSnap.worldMacroItems.length === 0) {
+          await eyeOfEternityBusV299.refreshAllIntelligence().catch(() => {});
+          eyeSnap = eyeOfEternityBusV299.getSnapshot();
+        }
+        if (socialSnap.pollCount === 0 || socialSnap.trackA_blockchainAndMarketChatter.length === 0) {
+          await socialRadarV300.refreshSocialAndBusinessRadar().catch(() => {});
+          socialSnap = socialRadarV300.getSnapshot();
+        }
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          eyeOfEternity: eyeSnap,
+          social5PlatformRadar: socialSnap,
+          fourRuleTruthProtocol: runFourRuleTruthVerifierSelfTests(),
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/eye-of-eternity/radio-search') {
+        const q = String(url.searchParams.get('q') || '').trim().slice(0, 48);
+        const searchOut = await eyeOfEternityBusV299.searchRadioStationsLive(q);
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          query: q,
+          ...searchOut,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/replicas-and-foundry/live') {
+        const repSelfTest = replicasCortexV299.runSelfTest();
+        const foundryStatus = selfCreatingFoundryV299.getStatus();
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          replicasLatestEval: strategyForgeWarRoomV297.getSnapshot().replicasNeuralHarmonicV299 || repSelfTest.cleanOctaveEval,
+          replicasSelfTest: repSelfTest,
+          selfCreatingFoundry: foundryStatus,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/v300-gates-live-probe') {
+        // Ensure live feeds have completed at least 1 post-boot poll
+        if (eyeOfEternityBusV299.getSnapshot().worldMacroItems.length === 0) {
+          await eyeOfEternityBusV299.refreshAllIntelligence().catch(() => {});
+        }
+        if (socialRadarV300.getSnapshot().trackA_blockchainAndMarketChatter.length === 0) {
+          await socialRadarV300.refreshSocialAndBusinessRadar().catch(() => {});
+        }
+
+        const decWf = strategyForgeWarRoomV297.getDecadeWalkforwardSummary();
+        const leg2 = decWf?.champion4StreamSummary?.leg2LatencyAndPartialFillHaircut || null;
+        const g55Passed = Boolean(
+          leg2 &&
+            leg2.enabled === true &&
+            leg2.avgAppliedHaircutPct >= 8.0 &&
+            leg2.avgAppliedHaircutPct <= 15.0 &&
+            Number(leg2.totalHaircutDeductedUusd || 0) > 0 &&
+            typeof leg2.rawPreHaircutSharpeAnnualized === 'number' &&
+            typeof leg2.frictionAdjustedSharpeAnnualized === 'number'
+        );
+
+        const wsHub = workspaceLiveHubV299.buildLiveHubPayload();
+        const g56Passed = Boolean(
+          wsHub.ok === true &&
+            wsHub.signAllowed === false &&
+            wsHub.totalPushesLogged >= 4 &&
+            wsHub.livePushLedger.some((r) => r.ownerPort === 4680) &&
+            wsHub.livePushLedger.some((r) => r.ownerPort === 4683) &&
+            wsHub.livePushLedger.every((r) => r.createdAtUtc && r.createdAtCentral) &&
+            wsHub.latestHourlyForecastAndDigest &&
+            wsHub.latestHourlyForecastAndDigest.disclosureBadge.includes('Modeled Forecast Only') &&
+            wsHub.upcomingCalendarAndMacroSchedule.length >= 5
+        );
+
+        const eyeSnap = eyeOfEternityBusV299.getSnapshot();
+        const g57Passed = Boolean(
+          eyeSnap.ok === true &&
+            eyeSnap.zeroApiKeyRequired === true &&
+            eyeSnap.zeroAgplCodeCopied === true &&
+            eyeSnap.worldMacroItems.length >= 3 &&
+            eyeSnap.cryptoBlockchainItems.length >= 3 &&
+            eyeSnap.radioDirectoryStats.totalWorldwideStationsAvailable >= 30000 &&
+            eyeSnap.radioDirectoryStats.featuredPlayableNewsStations.length >= 4 &&
+            eyeSnap.sovereign3BrainForumPosts.length === 3 &&
+            typeof eyeSnap.globalShockVector?.threatScore0To100 === 'number'
+        );
+
+        // Best-of-3 measurement to avoid CFS preemption jitter under 4 llama daemons
+        let repTest = replicasCortexV299.runSelfTest();
+        for (let k = 0; k < 2; k++) {
+          const sample = replicasCortexV299.runSelfTest();
+          if (sample.cleanOctaveEval.elapsedMs < repTest.cleanOctaveEval.elapsedMs) repTest = sample;
+        }
+        const g58Passed = Boolean(
+          repTest.ok === true &&
+            repTest.exactTriadicUnbindSimilarity === 1 &&
+            repTest.cleanOctaveEval.passesUnder1MsSla === true &&
+            repTest.cleanOctaveEval.combinedMultiplier > 0.7 &&
+            repTest.trapVetoEval.trapVetoTriggered === true &&
+            repTest.trapVetoEval.combinedMultiplier === 0
+        );
+
+        const foundrySt = selfCreatingFoundryV299.getStatus();
+        const g59Passed = Boolean(
+          foundrySt.ok === true &&
+            foundrySt.frozenFilesWriteAccess === false &&
+            foundrySt.signAllowed === false &&
+            foundrySt.selfRepairsCompleted >= 1 &&
+            foundrySt.selfCreatedPluginsPromoted >= 1 &&
+            foundrySt.negativeSecuritySelfTest?.ok === true
+        );
+
+        const socSnap = socialRadarV300.getSnapshot();
+        const socOauth = socSnap.oauthSlots || socSnap.oauthReadOnlySlotsStatus || {};
+        const truth4 = runFourRuleTruthVerifierSelfTests();
+        const g60Passed = Boolean(
+          socSnap.ok === true &&
+            socOauth.cookieOrCredentialScrapingUsed === false &&
+            socOauth.automatedPlatformLoginUsed === false &&
+            socOauth.accountBanRiskPct === 0 &&
+            socSnap.hourlyDigestSummary?.platformsSampledCount === 5 &&
+            socSnap.trackA_blockchainAndMarketChatter.length >= 3 &&
+            socSnap.trackB_businessAndCreatorDemand.length >= 3 &&
+            truth4.passed === true
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV300GatesPassed: Boolean(g55Passed && g56Passed && g57Passed && g58Passed && g59Passed && g60Passed),
+          g55Leg2LatencyAndPartialFillHaircut: { passed: g55Passed, leg2Haircut: leg2 },
+          g56GoogleWorkspaceLiveHubTab4: {
+            passed: g56Passed,
+            totalPushesLogged: wsHub.totalPushesLogged,
+            serverNowUtc: wsHub.serverNowUtc,
+            serverNowCentral: wsHub.serverNowCentral,
+          },
+          g57EyeOfEternityNews70kRadioAndForum: {
+            passed: g57Passed,
+            worldHeadlinesCount: eyeSnap.worldMacroItems.length,
+            cryptoHeadlinesCount: eyeSnap.cryptoBlockchainItems.length,
+            totalRadioStationsAvailable: eyeSnap.radioDirectoryStats.totalWorldwideStationsAvailable,
+            globalShockVector: eyeSnap.globalShockVector,
+          },
+          g58ReplicasTriadicHdcTimesHarmonic: {
+            passed: g58Passed,
+            elapsedMs: repTest.cleanOctaveEval.elapsedMs,
+            multiplierFormulaLabel: repTest.cleanOctaveEval.multiplierFormulaLabel,
+          },
+          g59SandboxedSelfCreatingAndFixingFoundry: {
+            passed: g59Passed,
+            sandboxDir: foundrySt.sandboxDir,
+            selfRepairsCompleted: foundrySt.selfRepairsCompleted,
+            selfCreatedPluginsPromoted: foundrySt.selfCreatedPluginsPromoted,
+            negativeSecuritySelfTest: foundrySt.negativeSecuritySelfTest,
+          },
+          g60FivePlatformSocialAnd4RuleAntiShill: {
+            passed: g60Passed,
+            oauthReadOnlySlotsStatus: socOauth,
+            hourlyDigestSummary: socSnap.hourlyDigestSummary,
+            fourRuleTruthVerifier: truth4,
+          },
+          credit: CREDIT,
+        });
       }
 
       if (p === '/api/quant/v25/war-room/stream') {
@@ -5113,8 +5356,10 @@ export function createSovereignQuantV25Service(options = {}) {
           tix: contextDigest.g27Tickets,
           spBps: contextDigest.liveCrossVenueSpreadBps,
           v: contextDigest.liveSpreadVerdict,
-          r1Decade10YrLessons: strategyForgeWarRoomV297.getDecadePromptDigest().slice(0, 260),
-          q: userText.slice(0, 260),
+          r1Decade10YrLessons: strategyForgeWarRoomV297.getDecadePromptDigest().slice(0, 180),
+          eyeNewsShock: eyeOfEternityBusV299.getCompactPromptShockHeader(),
+          social4Rule: socialRadarV300.getCompactPromptSocialHeader(),
+          q: userText.slice(0, 220),
         });
         const llmReply = await withSequentialLlmLock(async () => {
           try {

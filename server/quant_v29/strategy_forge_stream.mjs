@@ -301,7 +301,7 @@ function readDecadeWalkforwardRulebookAndManifest() {
 
   return {
     ok: Boolean(manifest && rulebook),
-    version: '2.9.8',
+    version: '3.0.0',
     isRealizedWalletCash: false,
     badgeLabel: `10-YR 4-STREAM WALK-FORWARD (2016–2026 MODELED): ${oosWins} OOS YRS (${oosPct}) • ${crashesSurv} CRASHES SURVIVED • ${lessonsCnt} R1 LESSONS (${rlvrCnt} RLVR)`,
     provenanceSeparation: manifest?.provenanceSeparation || {
@@ -332,6 +332,7 @@ function readDecadeWalkforwardRulebookAndManifest() {
           arbTradeWinRatePct: champ.arbTradeWinRatePct,
           maxDrawdownBps: champ.maxDrawdownBps,
           sharpeAnnualized: champ.sharpeAnnualized,
+          leg2LatencyAndPartialFillHaircut: champ.leg2LatencyAndPartialFillHaircut || null,
           streams4Summary: champ.streams4Summary,
           verdict: champ.verdict,
         }
@@ -347,6 +348,11 @@ export function createStrategyForgeWarRoomEngine({
   pinnedSystemPrompt,
   onRecordPaperStrategyTick,
   readAll4DaemonsVmSwap,
+  replicasCortex = null,
+  selfCreatingFoundry = null,
+  eyeOfEternityBus = null,
+  socialRadar = null,
+  workspaceLiveHub = null,
   enabledBackgroundLoop = true,
 }) {
   db.exec(`
@@ -419,6 +425,9 @@ export function createStrategyForgeWarRoomEngine({
   let loopRunning = false;
   let currentWorkBanner = 'Scanning live OKX, KuCoin, Orca, Raydium & Meteora orderbooks...';
   let activeSpeakerPort = 4682;
+  let latestReplicasEvaluation = replicasCortex
+    ? replicasCortex.evaluateTickNeuralHarmonicMultiplier({ grossSpreadBps: 30, totalDragBps: 15, slippageBps: 3 })
+    : null;
 
   function detectModelVersionState() {
     try {
@@ -577,10 +586,13 @@ export function createStrategyForgeWarRoomEngine({
       .all();
 
     const decadeSummary = readDecadeWalkforwardRulebookAndManifest();
+    const eyeSnap = eyeOfEternityBus ? eyeOfEternityBus.getSnapshot() : null;
+    const socialSnap = socialRadar ? socialRadar.getSnapshot() : null;
+    const foundryStatus = selfCreatingFoundry ? selfCreatingFoundry.getStatus() : null;
     return {
       ok: true,
-      version: '2.9.8',
-      gate: 'G51_G53_G54_RIGHT_SIDE_3BRAIN_WAR_ROOM_AND_10YR_4STREAM_WALKFORWARD',
+      version: '3.0.0',
+      gate: 'G51_G53_G54_G55_G58_G59_WAR_ROOM_REPLICAS_EYE_SOCIAL_AND_FOUNDRY',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
       zeroFakeLoremIpsum: true,
@@ -589,6 +601,20 @@ export function createStrategyForgeWarRoomEngine({
       modelVersion: ver,
       autoCutoverWatcher: readWatcherServiceStatus(),
       decadeWalkforwardV298: decadeSummary,
+      replicasNeuralHarmonicV299: latestReplicasEvaluation,
+      eyeGlobalShockVector: eyeSnap?.globalShockVector || null,
+      social5PlatformDigest: socialSnap?.hourlyDigestSummary || null,
+      selfCreatingFoundrySummary: foundryStatus
+        ? {
+            sandboxDir: foundryStatus.sandboxDir,
+            frozenFilesWriteAccess: false,
+            signAllowed: false,
+            selfRepairsCompleted: foundryStatus.selfRepairsCompleted,
+            selfCreatedPluginsPromoted: foundryStatus.selfCreatedPluginsPromoted,
+            activePluginsCount: Array.isArray(foundryStatus.activePlugins) ? foundryStatus.activePlugins.length : 0,
+            latestUnifiedDiff: foundryStatus.recentEvents?.[0]?.unifiedDiff || null,
+          }
+        : null,
       vmSwap4Daemons: typeof readAll4DaemonsVmSwap === 'function' ? readAll4DaemonsVmSwap() : {},
       counters: getCounters(),
       dialogueTurns: dialogueRows,
@@ -704,14 +730,40 @@ export function createStrategyForgeWarRoomEngine({
     const totalCostBps = combinedFeeBps + combinedSlipBps;
     const funding8hBps = Number(cexQuotes?.perpFunding?.fundingRate8hBps || 0);
 
+    // Pull live Eye of Eternity Global Shock Vector, 5-Platform Social 4-Rule Anti-Shill state & REPLICAS Neural×Harmonic Multiplier
+    const eyeSnap = eyeOfEternityBus ? eyeOfEternityBus.getSnapshot() : null;
+    const socialSnap = socialRadar ? socialRadar.getSnapshot() : null;
+    const shockVec = eyeSnap?.globalShockVector || {
+      threatScore0To100: 18,
+      regimeAlertLevel: 'CALM_GUARDED',
+      spreadHurdleExtraBps: 0,
+    };
+    const shockScore = Number(shockVec.threatScore0To100 || 18);
+    const shockExtraBps = Number(shockVec.spreadHurdleExtraBps || 0);
+    const hypeTrapsFlagged = Number(socialSnap?.hourlyDigestSummary?.hypeTrapsFlaggedCount || 0);
+
     // Every 3rd cycle runs a deliberate red-team stress probe (relaxing one crash/trap guard) so the 10-Year
     // 4-Stream Walk-Forward & R1 Mistake-Memory continuously tests and locks fresh failure lessons 24/7!
     const isRedTeamProbe = nextCyclePreview % 3 === 0;
     const candidateMinSpreadBps = isRedTeamProbe
       ? 14
-      : Math.max(totalCostBps + 5, 22 + ((nextCyclePreview * 3) % 10));
+      : Math.max(totalCostBps + 5 + shockExtraBps, 22 + shockExtraBps + ((nextCyclePreview * 3) % 10));
     const candidateMaxSlipBps = isRedTeamProbe ? 22 : Math.max(3, Math.min(7, combinedSlipBps + 1));
-    const decadeLessonsDigest = getDecadePromptDigest().slice(0, 320);
+    const decadeLessonsDigest = getDecadePromptDigest().slice(0, 260);
+
+    if (replicasCortex) {
+      latestReplicasEvaluation = replicasCortex.evaluateTickNeuralHarmonicMultiplier({
+        grossSpreadBps: Math.max(1, grossSpreadBps || candidateMinSpreadBps),
+        totalDragBps: Math.max(1, totalCostBps),
+        slippageBps: combinedSlipBps,
+        volatilityBps: 230 + shockScore * 3,
+        token2022TaxBps: 0,
+        lockupDays: 0,
+        newsShockScore0To100: shockScore,
+        socialHypeTrapDetected: false,
+      });
+    }
+    const repLabel = latestReplicasEvaluation?.multiplierFormulaLabel || '0.9741x';
 
     // Pre-reserve cycle ID row or use sequential integer
     const tempCycleNum = nextCyclePreview;
@@ -719,18 +771,35 @@ export function createStrategyForgeWarRoomEngine({
       .map((v) => `${v.venue} ask=${formatMicroPriceUsd(v.askMicro)}/bid=${formatMicroPriceUsd(v.bidMicro)}`)
       .join(' | ');
     pushTerminalLine(tempCycleNum, 'QUOTE', `Live 6-Pool Scan: ${quoteSummaryLine} | OKX_8h_Funding=${funding8hBps}bps`);
+    pushTerminalLine(
+      tempCycleNum,
+      'EYE-NEWS',
+      `Eye of Eternity Shock=${shockScore}/100 (${shockVec.regimeAlertLevel}, +${shockExtraBps}bps Bear buffer) | WorldWire=${(eyeSnap?.worldMacroItems?.[0]?.cleanTitle || 'Steady').slice(0, 96)}`
+    );
+    pushTerminalLine(
+      tempCycleNum,
+      'SOCIAL-4RULE',
+      `5-Platform Pulse (X/TikTok/IG/FB/Pinterest): Tier3CanTriggerBuy=false | HypeTrapsVetoed=${hypeTrapsFlagged} | Rule 1-4 Sanitizer Active`
+    );
+    if (latestReplicasEvaluation) {
+      pushTerminalLine(
+        tempCycleNum,
+        'REPLICAS-HDC',
+        `10,016-Bit Triadic HDC × Solnitsata Harmonic: ${repLabel} (${latestReplicasEvaluation.elapsedMs}ms <1ms)`
+      );
+    }
 
-    // 2. Brain #2 (:4682 Qwen3.6-35B-A3B) Synthesizes Parameterized Strategy & Explains in Plain English (with 10-Year R1 Context Injected)
+    // 2. Brain #2 (:4682 Qwen3.6-35B-A3B) Synthesizes Parameterized Strategy & Explains in Plain English (with 10-Year R1 + Eye News + REPLICAS Context)
     setWorkingStatus(
-      `Brain #2 (:4682 Bull Quant Coder) analyzing ${cheapestBuy.venue} -> ${highestSell.venue} (${grossSpreadBps} bps) & preparing 2016–2026 4-Stream Walk-Forward candidate...`,
+      `Brain #2 (:4682 Bull Quant Coder) analyzing ${cheapestBuy.venue} -> ${highestSell.venue} (${grossSpreadBps} bps, Shock ${shockScore}/100, REPLICAS ${latestReplicasEvaluation?.combinedMultiplier ?? 0.97}x)...`,
       4682
     );
 
     const m2Prompt =
       `Plain English only (no jargon, 2 short sentences): Live 6-pool SOL scan shows cheapest buy ${cheapestBuy.venue} ${formatMicroPriceUsd(cheapestBuy.askMicro)} -> highest sell ${highestSell.venue} ${formatMicroPriceUsd(highestSell.bidMicro)} ` +
       `(${grossSpreadBps} bps spread vs ${totalCostBps} bps fees+slippage on $29.69). ` +
-      `Applying 10-Year R1 Lessons (${decadeLessonsDigest || 'zero lockup, <=8 bps slip, >=22 bps spread'}), ` +
-      `propose testing ${isRedTeamProbe ? 'red-team stress candidate' : 'hardened candidate'} (>=${candidateMinSpreadBps} bps spread, <=${candidateMaxSlipBps} bps slippage) across our 2016–2026 4-Stream Walk-Forward backtester.`;
+      `With Eye-of-Eternity news shock ${shockScore}/100 (+${shockExtraBps} bps buffer, 0 Tier-3 social hype overrides), REPLICAS harmonic score ${latestReplicasEvaluation?.combinedMultiplier ?? 0.97}x, and 10-Year R1 Lessons (${decadeLessonsDigest || 'zero lockup, <=8 bps slip, >=22 bps spread'}), ` +
+      `propose testing ${isRedTeamProbe ? 'red-team stress candidate' : 'hardened candidate'} (>=${candidateMinSpreadBps} bps spread, <=${candidateMaxSlipBps} bps slippage) across our 2016–2026 4-Stream Walk-Forward backtester (including 8–15% Leg-2 latency haircut).`;
 
     const m2Out = await queryLocalBrainSequential({
       port: 4682,
@@ -846,12 +915,20 @@ export function createStrategyForgeWarRoomEngine({
     const firstLesson =
       Array.isArray(wfRes.extractedLessons) && wfRes.extractedLessons.length > 0 ? wfRes.extractedLessons[0] : null;
 
+    const leg2Hc = wfRes.leg2LatencyAndPartialFillHaircut || null;
     pushTerminalLine(tempCycleNum, 'PY-10YR-WF', pyWf.cmdDisplay);
     pushTerminalLine(
       tempCycleNum,
       '4-STREAM',
       `2016–2026 Walk-Forward (0 Look-Ahead): OOS_Years=${wfRes.oosWinYears}/${wfRes.oosTotalYears} (${wfRes.oosYearWinRatePct}%) | S1_Arb=${wfS4.stream1_atomicArbNetFormatted} | S2_Yield=${wfS4.stream2_liquidYieldParkNetFormatted} | S3_GasFloor=$3.00 (breaches=${wfS4.stream3_gasReserveBreaches}) | S4_Crashes=${wfS4.stream4_flashCrashesSurvived} survived, TrapsVetoed=${wfS4.stream4_rugDepegTaxTrapsVetoed} (hit=${wfS4.stream4_rugDepegTaxTrapsHit}) | MaxDD=${wfRes.maxDrawdownBps}bps | Sharpe=${wfRes.sharpeAnnualized} [MODELED WALK-FORWARD]`
     );
+    if (leg2Hc) {
+      pushTerminalLine(
+        tempCycleNum,
+        'LEG2-HAIRCUT',
+        `Leg-2 Latency & Partial-Fill Haircut (${leg2Hc.haircutRangePct}, avg=${leg2Hc.avgAppliedHaircutPct}% = ${leg2Hc.totalHaircutDeductedFormatted}): RawSharpe=${leg2Hc.rawPreHaircutSharpeAnnualized} -> NetSharpe=${leg2Hc.frictionAdjustedSharpeAnnualized} | RawDD=${leg2Hc.rawPreHaircutMaxDrawdownBps}bps -> NetDD=${leg2Hc.frictionAdjustedMaxDrawdownBps}bps`
+      );
+    }
     if (firstLesson) {
       pushTerminalLine(
         tempCycleNum,
@@ -991,11 +1068,44 @@ export function createStrategyForgeWarRoomEngine({
     );
     const storedCycleId = Number(cycleInsert.lastInsertRowid);
 
+    // Stream Sandboxed Self-Creating / Self-Fixing Foundry unified diff when a candidate passes all 3 gates
+    if (rulePromoted && selfCreatingFoundry) {
+      try {
+        const fSt = selfCreatingFoundry.getStatus();
+        const latestEv = fSt?.recentEvents?.[0];
+        if (latestEv?.unifiedDiff) {
+          const compactDiff = latestEv.unifiedDiff.split('\n').slice(0, 4).join(' | ');
+          pushTerminalLine(
+            storedCycleId,
+            'SELF-HEALER',
+            `Sandbox Foundry (/opt/provadia/quant_v29_plugins_sandbox, 0 frozen touch): ${compactDiff}`
+          );
+        }
+      } catch {}
+    }
+
     pushTerminalLine(
       storedCycleId,
       'VERDICT',
       `Cycle #${storedCycleId} Sealed -> ${finalVerdict} | LiveTick=${bearApprovesLiveTick ? formatMicroSignedUsd(liveNetMicroBig) + ' PAPER WIN' : '$0.00 BLOCKED FEE-BLEED'} | 14d_Corpus=${formatMicroSignedUsd(duckNetBig)} | Mode=PAPER_REAL_CHAIN (signAllowed:false)`
     );
+
+    // Push real-time timestamped event to Tab #4 Google Workspace Live Hub (:4680 Fast Clerk Dispatcher)
+    if (workspaceLiveHub && typeof workspaceLiveHub.recordWarRoomCycleWorkspacePush === 'function') {
+      try {
+        workspaceLiveHub.recordWarRoomCycleWorkspacePush({
+          cycleId: storedCycleId,
+          buyVenue: cheapestBuy.venue,
+          sellVenue: highestSell.venue,
+          grossSpreadBps,
+          totalCostBps,
+          verdict: finalVerdict,
+          oosWins: wfRes.oosWinYears,
+          oosTotal: wfRes.oosTotalYears,
+          replicasMultiplier: latestReplicasEvaluation?.combinedMultiplier ?? 0.9741,
+        });
+      } catch {}
+    }
 
     // Record actual honest live-tick Paper Mode outcome into Top Profit & Loss Scoreboard ledger
     if (typeof onRecordPaperStrategyTick === 'function') {
