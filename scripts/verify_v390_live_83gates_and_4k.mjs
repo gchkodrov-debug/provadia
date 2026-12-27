@@ -162,7 +162,7 @@ async function main() {
       };
     });
 
-    await sleep(3000);
+    await sleep(6500);
     await page.screenshot({ path: pngTab6Tv, fullPage: false });
 
     // 4. Exhaustive Zero "Chicago" / "4H (CT)" & Zero CJK Scan Across ALL 7 Tabs Rendered DOM

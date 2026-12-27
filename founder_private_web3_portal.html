@@ -2309,19 +2309,48 @@ function mapTfToTvIntervalV390(tf) {
   return m[tf] || "240";
 }
 
+function buildOfficialTradingViewAdvancedIframeSrcV390(tvSym, tvInterval, tvStyle, studiesArr, bgRgba) {
+  const cfg = {
+    autosize: true,
+    symbol: tvSym,
+    interval: tvInterval,
+    timezone: "Etc/UTC",
+    theme: "dark",
+    style: tvStyle || "1",
+    locale: "en",
+    backgroundColor: bgRgba || "rgba(5, 5, 5, 1)",
+    gridColor: "rgba(245, 200, 91, 0.06)",
+    hide_side_toolbar: false,
+    allow_symbol_change: true,
+    save_image: false,
+    studies: Array.isArray(studiesArr) ? studiesArr : ["STD;EMA"],
+    support_host: "https://www.tradingview.com",
+    width: "100%",
+    height: "100%",
+    utm_source: window.location.hostname || "provadiacoin.com",
+    utm_medium: "widget",
+    utm_campaign: "advanced-chart"
+  };
+  return "https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#" + encodeURIComponent(JSON.stringify(cfg));
+}
+
 function ensureAeternumChartMounted(forceRemount) {
   const host = document.getElementById("aeternumChartContainer");
   if (!host) return null;
+  const pane6 = document.getElementById("tabPane6");
+  const isVisibleNow = Boolean(pane6 && pane6.classList.contains("active") && host.offsetWidth > 40);
   AETERNUM_UI.activeMarkersCount = 0;
   const tvSym = resolveTab6TradingViewSymbolV390(AETERNUM_UI.symbol);
   const tvInterval = mapTfToTvIntervalV390(AETERNUM_UI.timeframe);
   const tvStyle = AETERNUM_UI.chartStyle === "line" ? "2" : "1";
   const studiesArr = AETERNUM_UI.overlays.ma ? ["STD;EMA"] : [];
   const sig = tvSym + "::" + tvInterval + "::" + tvStyle + "::" + (AETERNUM_UI.overlays.ma ? "MA1" : "MA0");
-  if (!forceRemount && AETERNUM_UI.mountedTvSignature === sig && host.querySelector(".tradingview-widget-container")) {
+  const needVisibleUpgrade = Boolean(isVisibleNow && AETERNUM_UI.mountedWhileHidden);
+  if (!forceRemount && !needVisibleUpgrade && AETERNUM_UI.mountedTvSignature === sig && host.querySelector(".tradingview-widget-container")) {
     return host;
   }
   AETERNUM_UI.mountedTvSignature = sig;
+  AETERNUM_UI.mountedWhileHidden = !isVisibleNow;
   host.innerHTML = "";
 
   const wrap = document.createElement("div");
@@ -2331,33 +2360,19 @@ function ensureAeternumChartMounted(forceRemount) {
   wrap.style.width = "100%";
   wrap.style.height = "100%";
 
-  const inner = document.createElement("div");
-  inner.className = "tradingview-widget-container__widget";
-  inner.style.width = "100%";
-  inner.style.height = "100%";
-  wrap.appendChild(inner);
-
-  const scr = document.createElement("script");
-  scr.type = "text/javascript";
-  scr.async = true;
-  scr.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-  scr.text = JSON.stringify({
-    autosize: true,
-    symbol: tvSym,
-    interval: tvInterval,
-    timezone: "Etc/UTC",
-    theme: "dark",
-    style: tvStyle,
-    locale: "en",
-    backgroundColor: "rgba(5, 5, 5, 1)",
-    gridColor: "rgba(245, 200, 91, 0.06)",
-    hide_side_toolbar: false,
-    allow_symbol_change: true,
-    save_image: false,
-    studies: studiesArr,
-    support_host: "https://www.tradingview.com"
-  });
-  wrap.appendChild(scr);
+  const ifr = document.createElement("iframe");
+  ifr.className = "tradingview-advanced-iframe-v390";
+  ifr.setAttribute("scrolling", "no");
+  ifr.setAttribute("allowtransparency", "true");
+  ifr.setAttribute("frameborder", "0");
+  ifr.title = "TradingView Advanced Real-Time Chart — " + tvSym + " (" + AETERNUM_UI.timeframe + ")";
+  ifr.style.width = "100%";
+  ifr.style.height = "100%";
+  ifr.style.display = "block";
+  ifr.style.boxSizing = "border-box";
+  ifr.style.border = "0";
+  ifr.src = buildOfficialTradingViewAdvancedIframeSrcV390(tvSym, tvInterval, tvStyle, studiesArr, "rgba(5, 5, 5, 1)");
+  wrap.appendChild(ifr);
   host.appendChild(wrap);
   AETERNUM_UI.chart = wrap;
   return wrap;
@@ -3185,42 +3200,36 @@ function mapTfToTvIntervalClient(tf) {
 function mountOrUpdateTradingViewAdvancedChart() {
   const host = document.getElementById("tradingviewAdvancedChartBox");
   if (!host) return;
+  const pane7 = document.getElementById("tabPane7");
+  const isVisibleNow = Boolean(pane7 && pane7.classList.contains("active") && host.offsetWidth > 40);
+  const tvInt = mapTfToTvIntervalClient(TRADINGVIEW_DESK_UI.timeframe);
   const sig = TRADINGVIEW_DESK_UI.tvSymbol + "::" + TRADINGVIEW_DESK_UI.timeframe;
-  if (TRADINGVIEW_DESK_UI.mountedSignature === sig && host.children.length > 0) return;
+  const needVisibleUpgrade = Boolean(isVisibleNow && TRADINGVIEW_DESK_UI.mountedWhileHidden);
+  if (!needVisibleUpgrade && TRADINGVIEW_DESK_UI.mountedSignature === sig && host.children.length > 0) return;
   TRADINGVIEW_DESK_UI.mountedSignature = sig;
+  TRADINGVIEW_DESK_UI.mountedWhileHidden = !isVisibleNow;
 
   host.innerHTML = "";
   const wrap = document.createElement("div");
   wrap.className = "tradingview-widget-container";
+  wrap.setAttribute("data-tv-symbol", TRADINGVIEW_DESK_UI.tvSymbol);
+  wrap.setAttribute("data-tv-interval", tvInt);
   wrap.style.width = "100%";
   wrap.style.height = "100%";
-  const inner = document.createElement("div");
-  inner.className = "tradingview-widget-container__widget";
-  inner.style.width = "100%";
-  inner.style.height = "100%";
-  wrap.appendChild(inner);
 
-  const scr = document.createElement("script");
-  scr.type = "text/javascript";
-  scr.async = true;
-  scr.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-  scr.text = JSON.stringify({
-    autosize: true,
-    symbol: TRADINGVIEW_DESK_UI.tvSymbol,
-    interval: mapTfToTvIntervalClient(TRADINGVIEW_DESK_UI.timeframe),
-    timezone: "Etc/UTC",
-    theme: "dark",
-    style: "1",
-    locale: "en",
-    backgroundColor: "rgba(9, 10, 16, 1)",
-    gridColor: "rgba(245, 200, 91, 0.06)",
-    hide_side_toolbar: false,
-    allow_symbol_change: true,
-    save_image: false,
-    studies: ["STD;EMA"],
-    support_host: "https://www.tradingview.com"
-  });
-  wrap.appendChild(scr);
+  const ifr = document.createElement("iframe");
+  ifr.className = "tradingview-advanced-iframe-v390";
+  ifr.setAttribute("scrolling", "no");
+  ifr.setAttribute("allowtransparency", "true");
+  ifr.setAttribute("frameborder", "0");
+  ifr.title = "TradingView OANDA Desk — " + TRADINGVIEW_DESK_UI.tvSymbol + " (" + TRADINGVIEW_DESK_UI.timeframe + ")";
+  ifr.style.width = "100%";
+  ifr.style.height = "100%";
+  ifr.style.display = "block";
+  ifr.style.boxSizing = "border-box";
+  ifr.style.border = "0";
+  ifr.src = buildOfficialTradingViewAdvancedIframeSrcV390(TRADINGVIEW_DESK_UI.tvSymbol, tvInt, "1", ["STD;EMA"], "rgba(9, 10, 16, 1)");
+  wrap.appendChild(ifr);
   host.appendChild(wrap);
 }
 

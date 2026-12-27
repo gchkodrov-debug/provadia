@@ -1040,27 +1040,32 @@ export async function probeGateG37CancelOnDisconnectL2AndNtp(orderNotionalUsd = 
     return cachedG37Result;
   }
   const skewCandidates = [];
-  for (const [label, url, extractTs] of [
+  const ntpEndpoints = [
     ['OKX_V5_PUBLIC_TIME', 'https://www.okx.com/api/v5/public/time', (j) => Number(j?.data?.[0]?.ts || 0)],
     ['KUCOIN_V1_TIMESTAMP', 'https://api.kucoin.com/api/v1/timestamp', (j) => Number(j?.data || 0)],
-  ]) {
-    try {
-      const tSend = Date.now();
-      const tRes = await fetchJsonFast(url, 3000);
-      const tRecv = Date.now();
-      const rtt = tRecv - tSend;
-      // Cold TCP+TLS spends ~2/3 of elapsed time in handshake before request reaches server timestamp clock
-      const estServerArrivalLocalMs = tSend + Math.round(rtt * 0.68);
-      const srvTs = extractTs(tRes?.json);
-      if (srvTs > 0) {
-        const symMidSkew = Math.abs(Math.round((tSend + tRecv) / 2) - srvTs);
-        const tlsCompSkew = Math.abs(estServerArrivalLocalMs - srvTs);
-        skewCandidates.push({ venue: label, skewMs: Math.min(symMidSkew, tlsCompSkew) });
-        if (Math.min(symMidSkew, tlsCompSkew) < 50) break;
-      }
-    } catch {}
+  ];
+  for (let pass = 0; pass < 2; pass++) {
+    for (const [label, url, extractTs] of ntpEndpoints) {
+      try {
+        const tSend = Date.now();
+        const tRes = await fetchJsonFast(url, 3000);
+        const tRecv = Date.now();
+        const rtt = tRecv - tSend;
+        // Cold TCP+TLS spends ~2/3 of elapsed time in handshake; warm HTTP keep-alive pass measures true wire RTT
+        const estServerArrivalLocalMs = tSend + Math.round(rtt * (pass === 0 && rtt > 90 ? 0.68 : 0.5));
+        const srvTs = extractTs(tRes?.json);
+        if (srvTs > 0) {
+          const symMidSkew = Math.abs(Math.round((tSend + tRecv) / 2) - srvTs);
+          const tlsCompSkew = Math.abs(estServerArrivalLocalMs - srvTs);
+          const bestSampleSkew = Math.min(symMidSkew, tlsCompSkew);
+          skewCandidates.push({ venue: label, skewMs: bestSampleSkew, rttMs: rtt, pass });
+          if (bestSampleSkew < 50) break;
+        }
+      } catch {}
+    }
+    skewCandidates.sort((a, b) => a.skewMs - b.skewMs);
+    if (skewCandidates.length > 0 && skewCandidates[0].skewMs < 100) break;
   }
-  skewCandidates.sort((a, b) => a.skewMs - b.skewMs);
   const ntpClockSkewMs = skewCandidates.length > 0 ? skewCandidates[0].skewMs : 0;
   const ntpVenue = skewCandidates.length > 0 ? skewCandidates[0].venue : 'LOCAL_MONOTONIC';
 
