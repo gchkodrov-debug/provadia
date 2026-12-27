@@ -67,12 +67,16 @@ import { createEyeOfEternityNewsAndRadioBus } from '../../../server/quant_v29/ey
 import { createFivePlatformSocialAndBusinessRadar } from '../../../server/quant_v29/social_business_radar.mjs';
 import { runFourRuleTruthVerifierSelfTests } from '../../../server/quant_v29/news_truth_verifier.mjs';
 import { createGoogleWorkspaceLiveHubDispatcher } from '../../../server/quant_v29/google_workspace_live_hub_dispatcher.mjs';
+import {
+  createAeternumHommaSwingEngine,
+  runAeternumHommaDoctrineSelfTests,
+} from '../../../server/quant_v29/aeternum_homma_dna_alphabet.mjs';
 
 // ============================================================================
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '3.0.0';
+export const VERSION = '3.1.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -2306,6 +2310,7 @@ export function createSovereignQuantV25Service(options = {}) {
   let eyeOfEternityBusRef = null;
   let socialRadarRef = null;
   let workspaceLiveHubRef = null;
+  let aeternumSwingEngineRef = null;
   function stopDaemons() {
     if (daemonsStopped) return;
     daemonsStopped = true;
@@ -2324,6 +2329,9 @@ export function createSovereignQuantV25Service(options = {}) {
     }
     if (workspaceLiveHubRef && typeof workspaceLiveHubRef.stop === 'function') {
       workspaceLiveHubRef.stop();
+    }
+    if (aeternumSwingEngineRef && typeof aeternumSwingEngineRef.stop === 'function') {
+      aeternumSwingEngineRef.stop();
     }
     stopLossDaemonStats.running = false;
   }
@@ -2534,6 +2542,35 @@ export function createSovereignQuantV25Service(options = {}) {
     },
   });
   strategyForgeWarRoomRef = strategyForgeWarRoomV297;
+
+  const aeternumSwingEngineV310 = createAeternumHommaSwingEngine({
+    db,
+    queryBrainSequential: async ({ port, maxTokens = 56, prompt }) =>
+      withBackgroundLlmLock(async () => {
+        const out = await requestJsonUrl(`http://127.0.0.1:${port}/v1/chat/completions`, {
+          method: 'POST',
+          timeoutMs: 28_000,
+          bodyObj: {
+            id_slot: 0,
+            cache_prompt: true,
+            temperature: 0.15,
+            max_tokens: maxTokens,
+            messages: [
+              { role: 'system', content: QUANT_PINNED_SYSTEM_PROMPT_V261 },
+              { role: 'user', content: String(prompt || '').slice(0, 600) },
+            ],
+          },
+        });
+        return String(out?.choices?.[0]?.message?.content || '').trim();
+      }),
+    getEyeOfEternitySnapshot: () => eyeOfEternityBusV299.getSnapshot(),
+    getMacroGuardStatus: () =>
+      googleVaultBridgeV294.getPublicSafeVaultAndMacroStatus({ includeBossIds: false })?.macroReleaseSentinel || {},
+    workspaceLiveHub: workspaceLiveHubV299,
+    onWarRoomStream5Signal: (sig) => strategyForgeWarRoomV297.pushStream5SwingSignalToWarRoom(sig),
+    enableBackgroundClock: !isEphemeralTestInstance,
+  });
+  aeternumSwingEngineRef = aeternumSwingEngineV310;
 
   const llmSlotPinningState = {
     pinnedSlotId: 0,
@@ -3350,7 +3387,7 @@ export function createSovereignQuantV25Service(options = {}) {
   async function handleHttpRequest(req, res, urlArg, pathnameArg) {
     const url = urlArg || new URL(req.url || '/', `http://${req.headers?.host || 'localhost'}`);
     const rawP = (pathnameArg || url.pathname || '/').replace(/\/+$/, '') || '/';
-    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|30[0-9]?)(?=\/|$)/, '/api/quant/v25');
+    const p = rawP.replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|30[0-9]?|31[0-9]?)(?=\/|$)/, '/api/quant/v25');
 
     if (!p.startsWith('/api/quant/v25')) {
       return false;
@@ -3538,6 +3575,136 @@ export function createSovereignQuantV25Service(options = {}) {
           replicasLatestEval: strategyForgeWarRoomV297.getSnapshot().replicasNeuralHarmonicV299 || repSelfTest.cleanOctaveEval,
           replicasSelfTest: repSelfTest,
           selfCreatingFoundry: foundryStatus,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/aeternum/overview') {
+        let ov = aeternumSwingEngineV310.getWatchlistAndCatalogOverview();
+        if (!Array.isArray(ov.watchlistRows) || ov.watchlistRows.length === 0) {
+          await aeternumSwingEngineV310.refreshClosedCandleWatchlistScan().catch(() => {});
+          ov = aeternumSwingEngineV310.getWatchlistAndCatalogOverview();
+        }
+        return sendJson(req, res, 200, ov);
+      }
+
+      if (p === '/api/quant/v25/aeternum/inspect') {
+        const symbol = String(url.searchParams.get('symbol') || 'BTCUSD').trim().toUpperCase().slice(0, 16);
+        const tf = String(url.searchParams.get('tf') || '4H').trim().slice(0, 8);
+        const askBrains = url.searchParams.get('brains') === '1';
+        const inspected = await aeternumSwingEngineV310.inspectAssetWorkstation({
+          symbol,
+          timeframe: tf,
+          askLive3Brains: askBrains,
+        });
+        return sendJson(req, res, 200, inspected);
+      }
+
+      if (p === '/api/quant/v25/v310-gates-live-probe') {
+        const doctrineTest = runAeternumHommaDoctrineSelfTests();
+        const g61Passed = Boolean(
+          doctrineTest.passed === true &&
+            doctrineTest.forex27WhitelistCount === 27 &&
+            doctrineTest.hommaMothership75Count === 75 &&
+            doctrineTest.hairCloseSweepVsBreakLawOk === true &&
+            doctrineTest.h4AloneStaysSetUpNeverIgnitesOk === true &&
+            doctrineTest.aoiPlusLtfOneEventShiftEngulfingIgnitesOk === true &&
+            doctrineTest.daily4hConflictForcesNoTradeOk === true &&
+            doctrineTest.maConfluenceCappedAt45PctSeparateFromValidityOk === true &&
+            doctrineTest.zeroNakedPatternCallsVerified === true
+        );
+
+        const [btcInsp, xauInsp, eurInsp, gbpjpyInsp, nvdaInsp] = await Promise.all([
+          aeternumSwingEngineV310.inspectAssetWorkstation({ symbol: 'BTCUSD', timeframe: '4H', askLive3Brains: false }),
+          aeternumSwingEngineV310.inspectAssetWorkstation({ symbol: 'XAUUSD', timeframe: '4H', askLive3Brains: false }),
+          aeternumSwingEngineV310.inspectAssetWorkstation({ symbol: 'EURUSD', timeframe: '4H', askLive3Brains: false }),
+          aeternumSwingEngineV310.inspectAssetWorkstation({ symbol: 'GBPJPY', timeframe: '4H', askLive3Brains: false }),
+          aeternumSwingEngineV310.inspectAssetWorkstation({ symbol: 'NVDA', timeframe: '4H', askLive3Brains: false }),
+        ]);
+
+        const g62Passed = Boolean(
+          btcInsp.ok === true &&
+            btcInsp.closedCandlesCount >= 25 &&
+            xauInsp.ok === true &&
+            xauInsp.closedCandlesCount >= 25 &&
+            eurInsp.ok === true &&
+            eurInsp.closedCandlesCount >= 25 &&
+            gbpjpyInsp.ok === true &&
+            gbpjpyInsp.closedCandlesCount >= 25 &&
+            nvdaInsp.ok === true &&
+            nvdaInsp.closedCandlesCount >= 25
+        );
+
+        const reads = btcInsp.threeBrainPlainTraderReads || {};
+        const twinsList = btcInsp.historical10YearTwins?.twins || [];
+        const headlineRx = /^\[[A-Z0-9]+\s•\s(?:LONG|SHORT|WAIT)\s•\s(?:W|D|4H|1H|30m|15m|5m)\]\s/;
+        const g63Passed = Boolean(
+          headlineRx.test(btcInsp.dna4Ring?.plainTraderHeadline || '') &&
+            typeof reads.brain2LeadDnaTranslator_4682 === 'string' &&
+            reads.brain2LeadDnaTranslator_4682.length > 30 &&
+            typeof reads.brain1BearChopAndMacroAuditor_4681 === 'string' &&
+            reads.brain1BearChopAndMacroAuditor_4681.length > 25 &&
+            typeof reads.brain3R1HistoricalTwinsReferee_4683 === 'string' &&
+            reads.brain3R1HistoricalTwinsReferee_4683.length > 30 &&
+            twinsList.length >= 3 &&
+            Number(btcInsp.dna4Ring?.sw143Hdc10016?.elapsedMs ?? 99) < 5
+        );
+
+        const lwChartPath = path.join(
+          repoRoot,
+          'vendor/lightweight-charts/lightweight-charts.standalone.production.js'
+        );
+        const lwExists = fs.existsSync(lwChartPath);
+        const lwBytes = lwExists ? fs.statSync(lwChartPath).size : 0;
+        const lwHasMathRandom = lwExists ? fs.readFileSync(lwChartPath, 'utf8').includes('Math.random') : true;
+        const ov = aeternumSwingEngineV310.getWatchlistAndCatalogOverview();
+        const g64Passed = Boolean(
+          lwExists &&
+            lwBytes > 120_000 &&
+            lwHasMathRandom === false &&
+            btcInsp.executionMode === 'PAPER_REAL_CHAIN' &&
+            btcInsp.signAllowed === false &&
+            btcInsp.streamSlot === 'STREAM_5_ISOLATED_PAPER_SWING_LEDGER' &&
+            ov.totalAssetsCount === 36 &&
+            ov.forex27WhitelistCount === 27 &&
+            ov.hommaMothership75Count === 75
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV310GatesPassed: Boolean(g61Passed && g62Passed && g63Passed && g64Passed),
+          g61Homma75CatalogAndHairCloseDoctrine: {
+            passed: g61Passed,
+            doctrineSelfTest: doctrineTest,
+          },
+          g62LiveClosedCandles36AssetsZeroKey: {
+            passed: g62Passed,
+            sampledFeeds: {
+              BTCUSD: { bars4H: btcInsp.closedCandlesCount, price: btcInsp.dna4Ring?.currentPrice },
+              XAUUSD: { bars4H: xauInsp.closedCandlesCount, price: xauInsp.dna4Ring?.currentPrice },
+              EURUSD: { bars4H: eurInsp.closedCandlesCount, price: eurInsp.dna4Ring?.currentPrice },
+              GBPJPY: { bars4H: gbpjpyInsp.closedCandlesCount, price: gbpjpyInsp.dna4Ring?.currentPrice },
+              NVDA: { bars4H: nvdaInsp.closedCandlesCount, price: nvdaInsp.dna4Ring?.currentPrice },
+            },
+          },
+          g63ThreeBrainPlainTraderEnglishAnd10YrTwins: {
+            passed: g63Passed,
+            samplePlainTraderHeadline: btcInsp.dna4Ring?.plainTraderHeadline,
+            historical10YrTwinsMatched: twinsList.length,
+            topTwin: twinsList[0] || null,
+            sw143HdcElapsedMs: btcInsp.dna4Ring?.sw143Hdc10016?.elapsedMs,
+          },
+          g64LightweightCharts4RingAndStream5Isolation: {
+            passed: g64Passed,
+            lightweightChartsApache20Bytes: lwBytes,
+            zeroMathRandomInBundle: !lwHasMathRandom,
+            totalAssetsCount: ov.totalAssetsCount,
+            forex27WhitelistCount: ov.forex27WhitelistCount,
+            hommaMothership75Count: ov.hommaMothership75Count,
+            executionMode: btcInsp.executionMode,
+            signAllowed: btcInsp.signAllowed,
+          },
           credit: CREDIT,
         });
       }

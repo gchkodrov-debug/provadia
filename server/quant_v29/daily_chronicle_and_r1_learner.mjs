@@ -748,7 +748,7 @@ con.close()
     const dayElapsedNum = today ? Math.max(1, Number(today.day_index || 1)) : 1;
     return {
       ok: true,
-      version: '3.0.0',
+      version: '3.1.0',
       credit: CREDIT_CHRONICLE,
       retentionPolicy: 'FOREVER_APPEND_ONLY_HASH_CHAINED',
       syntheticDay0Purged: !days.some((d) => d.day_index === 0 || d.sol_usd_micro === '188400000' || d.provadia_pool_lamports === '85420000000'),

@@ -322,7 +322,7 @@ export function createFivePlatformSocialAndBusinessRadar({
   function getSnapshot() {
     return {
       ok: true,
-      version: '3.0.0',
+      version: '3.1.0',
       ...state,
       credit: CREDIT_SOCIAL_RADAR,
     };

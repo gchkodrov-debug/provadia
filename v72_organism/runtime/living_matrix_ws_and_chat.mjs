@@ -977,7 +977,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
     const isV295Forged = Boolean(hotswapDoc);
     return {
       ok: true,
-      version: '3.0.0',
+      version: '3.1.0',
       release: isV295Forged
         ? 'PROVADIA_SOVEREIGN_GLASS_V2_9_7_FORGED_3BRAIN_WAR_ROOM'
         : 'PROVADIA_SOVEREIGN_GLASS_V2_9_7_LIVE_3BRAIN_WAR_ROOM',

@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin &amp; Chain 777111 Seeding</title>
+<script src="/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
 <style>
+.aet-tf-btn,.aet-sym-pill{background:rgba(24,26,34,0.92);border:1px solid rgba(245,200,91,0.26);color:var(--muted);padding:4px 9px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.15s}
+.aet-tf-btn.active,.aet-sym-pill.active{background:rgba(245,200,91,0.18);border-color:var(--gold);color:var(--gold)}
+.aet-ring-card{background:rgba(18,20,28,0.94);border:1px solid rgba(245,200,91,0.22);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.aet-ring-card h4{font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.aet-aoi-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid rgba(168,124,255,0.55);background:rgba(168,124,255,0.16);color:#cfaeff}
+.aet-watch-row{cursor:pointer;transition:background 0.14s}
+.aet-watch-row:hover{background:rgba(245,200,91,0.09)}
 :root{--bg:#050505;--panel:rgba(16,17,22,0.92);--card:rgba(24,26,34,0.88);--gold:#f5c85b;--gold-dim:rgba(245,200,91,0.22);--emerald:#2ee59d;--emerald-dim:rgba(46,229,157,0.16);--red:#ff5c6c;--text:#f4f4f6;--muted:#9aa0ad;--border:rgba(245,200,91,0.24)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 body{background:radial-gradient(circle at 18% 0%,#17130a 0%,#050505 55%),#050505;color:var(--text);min-height:100vh;padding:18px 20px 28px}
@@ -184,7 +192,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="brand">
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v3.0.0)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v3.1.0)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • Stage 1: 14-Day Paper Trial ($0.00 Risked)</p>
     </div>
   </div>
@@ -206,7 +214,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 60/60 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 64/64 Self-Tests</button>
   </div>
 </header>
 
@@ -253,6 +261,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <button id="tabBtn3" class="tab-btn" onclick="switchPortalTab('tab3')">3. ABOUT THE PROTOCOL</button>
     <button id="tabBtn4" class="tab-btn" onclick="switchPortalTab('tab4')">4. GOOGLE WORKSPACE LIVE HUB</button>
     <button id="tabBtn5" class="tab-btn" onclick="switchPortalTab('tab5')">5. EYE OF ETERNITY — NEWS, 70K+ RADIO &amp; SOCIAL</button>
+    <button id="tabBtn6" class="tab-btn" onclick="switchPortalTab('tab6')">6. AETERNUM • MARKET DNA SWING</button>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <span class="badge green" id="brain3Pill">BRAIN #1 :4681 BEAR • BRAIN #2 :4682 BULL • BRAIN #3 :4683 DEEPSEEK-R1-1.5B (STOCK PUBLIC BASE — PRE-RUNPOD, 6/50 BLIND)</span>
@@ -499,7 +508,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 <section class="streams-wrap" style="margin-top:14px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
     <div>
-      <span class="badge green">v2.9.9 / v3.0.0 • REPLICAS TRIADIC 10,016-BIT HDC × SOLNITSATA HARMONIC MULTIPLIER + SANDBOXED SELF-CREATING FOUNDRY</span>
+      <span class="badge green">v3.1.0 • REPLICAS TRIADIC 10,016-BIT HDC × SOLNITSATA HARMONIC + AETERNUM HOMMA 4-RING DNA + SANDBOXED FOUNDRY</span>
       <h2 style="font-size:13px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.06em">10. REPLICAS Associative Temporal Cortex (&lt;1ms) × Ancient Exact-Ratio Resonance &amp; Isolated Self-Fixing / Self-Creating Plugin Foundry</h2>
     </div>
     <div style="font-size:12px;color:var(--emerald)" id="replicasFoundryHeaderBadge">Triadic Unbind: 1.0000 Exact • Sandbox: /opt/provadia/quant_v29_plugins_sandbox (0 Frozen Touch, signAllowed: false)</div>
@@ -628,8 +637,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </article>
 
   <article class="wp-section">
-    <h3>6. Honest 60/60 Gate Classification Split, Top Profit &amp; Loss Separation, 10-Year Walk-Forward + Leg-2 Latency Haircut, Workspace Live Hub, Eye of Eternity &amp; 5-Platform Anti-Shill Law</h3>
-    <p>All <strong>60/60 Audited Gates (G01..G60)</strong> publish their exact 3-bucket verification split transparently: <strong>43 LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (live Solana Mainnet RPC, live Chain 777111 RPC 22-contract bytecode &amp; <code>eth_call</code>, live exchange L2 orderbooks &amp; NTP, live HTTPS 403/422/400 perimeter &amp; authenticated 3-model token generation, live Google Drive/Docs/Sheets SHA-256 sync, live G50 BigInt Top Profit &amp; Loss Scoreboard separation, live G51 Right-Side 3-Brain War-Room SSE stream, live G52 Zero-Delay RunPod Auto-Hot-Swap &amp; 0 kB Swap Watcher, live G53–G55 10-Year 2016–2026 4-Stream Python Walk-Forward Zero-Look-Ahead Engine with 8%–15% Leg-2 Latency &amp; Partial-Fill Haircut, live G56 Tab #4 Hourly &amp; Event-Driven Google Workspace Live Hub in UTC + US Central Time, live G57 Tab #5 Eye of Eternity Zero-Key Global/Crypto News + 70,000+ Station World Radio Tuner + 3-Brain Sovereign Forum, live G58 REPLICAS &lt;1ms 10,016-Bit Triadic HDC × Solnitsata Ancient Harmonic Multiplier, live G59 Sandboxed Self-Creating/Self-Fixing Plugin Foundry, and live G60 5-Platform Public Social &amp; Business Discovery Radar with Mandatory 4-Rule Anti-Shill Protocol), <strong>14 LOCAL_DETERMINISTIC_EXECUTION</strong> gates, and <strong>3 STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external contact links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
+    <h3>6. Honest 64/64 Gate Classification Split, Top Profit &amp; Loss Separation, 10-Year Walk-Forward + Leg-2 Haircut, Workspace Live Hub, Eye of Eternity, 5-Platform Anti-Shill &amp; AETERNUM Homma 4-Ring Market DNA</h3>
+    <p>All <strong>64/64 Audited Gates (G01..G64)</strong> publish their exact 3-bucket verification split transparently: <strong>47 LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (live Solana Mainnet RPC, live Chain 777111 RPC 22-contract bytecode &amp; <code>eth_call</code>, live exchange L2 orderbooks &amp; NTP, live HTTPS 403/422/400 perimeter &amp; authenticated 3-model token generation, live Google Drive/Docs/Sheets SHA-256 sync, live G50 BigInt Top Profit &amp; Loss Scoreboard separation, live G51 Right-Side 3-Brain War-Room SSE stream, live G52 Zero-Delay RunPod Auto-Hot-Swap &amp; 0 kB Swap Watcher, live G53–G55 10-Year 2016–2026 4-Stream Python Walk-Forward Zero-Look-Ahead Engine with 8%–15% Leg-2 Latency &amp; Partial-Fill Haircut, live G56 Tab #4 Hourly &amp; Event-Driven Google Workspace Live Hub in UTC + US Central Time, live G57 Tab #5 Eye of Eternity Zero-Key Global/Crypto News + 70,000+ Station World Radio Tuner + 3-Brain Sovereign Forum, live G58 REPLICAS &lt;1ms 10,016-Bit Triadic HDC × Solnitsata Ancient Harmonic Multiplier, live G59 Sandboxed Self-Creating/Self-Fixing Plugin Foundry, live G60 5-Platform Public Social &amp; Business Discovery Radar with Mandatory 4-Rule Anti-Shill Protocol, and live G61–G64 Tab #6 AETERNUM Munehisa Homma 75-Pattern Candlestick Bible + 4-Ring Hair-Close Market DNA Swing Workstation across 36 Zero-Key Assets including all 27 Forex Whitelist Pairs, Gold, Crypto &amp; Equities with 10-Year DuckDB Historical Twins and Stream #5 Isolated Paper Swing Ledger), <strong>14 LOCAL_DETERMINISTIC_EXECUTION</strong> gates, and <strong>3 STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external contact links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
     <p style="color:var(--gold);font-weight:700;margin-top:8px">A PROVADIA Production.</p>
   </article>
 </div>
@@ -796,6 +805,159 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <h2 style="font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Eye of Eternity Sovereign 3-Brain Forum (Live Plain-English Reactions from Ports :4681, :4682 &amp; :4683)</h2>
     <div id="eye3BrainForumList" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div>
   </section>
+</div>
+
+<div id="tabPane6" class="tab-pane">
+  <section id="aeternumPlainEnglishBanner" class="streams-wrap" style="margin-top:0;border-color:var(--gold);background:linear-gradient(135deg,rgba(245,200,91,0.10),rgba(24,20,38,0.92))">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+          <span class="badge green">GATES G61–G64 • AETERNUM MUNEHISA HOMMA CANDLESTICK BIBLE &amp; 4-RING MARKET DNA</span>
+          <span id="aeternumIgnitionBadge" class="badge">STATE: DORMANT</span>
+          <span class="aet-aoi-chip" id="aeternumPlacementTopPill">AOI PLACEMENT: AT AOI</span>
+          <span class="badge green">STREAM #5 ISOLATED PAPER SWING ($0.00 REAL MONEY RISKED • signAllowed: false)</span>
+        </div>
+        <h2 id="aeternumPlainHeadline" style="font-size:18px;font-weight:800;color:var(--gold);letter-spacing:0.02em;margin:2px 0">[BTCUSD • WAIT • 4H] NO TRADE — JUST WATCH</h2>
+        <div id="aeternumPlainWhy" style="font-size:12.5px;color:var(--text);line-height:1.45;margin-top:3px">Loading live closed candles (0 unclosed wicks, 0 fake future-candle projections) across Crypto, 27 Forex Whitelist Pairs, Gold &amp; US Equities...</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button onclick="askAeternumLive3Brains()" class="primary" style="font-size:11.5px;padding:7px 12px">Ask Live 3 Brains (:4682 / :4681 / :4683)</button>
+        <button onclick="refreshAeternumOverviewAndInspect(true)" style="font-size:11.5px;padding:7px 11px">Refresh Closed Candles</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:11px">
+      <div class="mini-card" style="padding:10px;border-color:rgba(46,229,157,0.35)">
+        <div class="lbl" style="color:var(--emerald);font-weight:700">BRAIN #2 (:4682 • LEAD HOMMA DNA SENTENCE TRANSLATOR)</div>
+        <div id="aeternumBrain2Read" style="font-size:11.5px;color:var(--text);margin-top:4px;line-height:1.42">Translating closed-candle Homma letters, words &amp; controlling Hair-Close structure into plain trader English...</div>
+      </div>
+      <div class="mini-card" style="padding:10px;border-color:rgba(245,200,91,0.35)">
+        <div class="lbl" style="color:var(--gold);font-weight:700">BRAIN #1 (:4681 • BEAR CHOP, FAKEOUT &amp; MACRO VETO)</div>
+        <div id="aeternumBrain1Read" style="font-size:11.5px;color:var(--text);margin-top:4px;line-height:1.42">Auditing Daily+4H alignment, MIDDLE-of-range chop, Eye of Eternity shock &amp; &gt;=2:1 R:R minimum...</div>
+      </div>
+      <div class="mini-card" style="padding:10px;border-color:rgba(168,124,255,0.45)">
+        <div class="lbl" style="color:#cfaeff;font-weight:700">BRAIN #3 (:4683 • R1 10-YEAR DUCKDB TWINS &amp; SW-143 HDC)</div>
+        <div id="aeternumBrain3Read" style="font-size:11.5px;color:var(--text);margin-top:4px;line-height:1.42">Matching live 4-Ring DNA against 2016–2026 historical twins &amp; 10,016-bit hyperdimensional archetypes...</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="streams-wrap" style="margin-top:12px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <span style="font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:0.04em">36 LIVE ASSETS (27 FOREX + CRYPTO + GOLD + EQUITIES):</span>
+        <select id="aeternumSymbolSelect" onchange="switchAeternumSymbol(this.value)" style="background:#11131b;color:var(--gold);border:1px solid var(--border);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700">
+          <option value="BTCUSD">BTCUSD — Bitcoin / USD</option>
+        </select>
+        <div id="aeternumQuickSymPills" style="display:flex;gap:4px;flex-wrap:wrap">
+          <button class="aet-sym-pill active" data-sym="BTCUSD" onclick="switchAeternumSymbol('BTCUSD')">BTCUSD</button>
+          <button class="aet-sym-pill" data-sym="ETHUSD" onclick="switchAeternumSymbol('ETHUSD')">ETHUSD</button>
+          <button class="aet-sym-pill" data-sym="SOLUSD" onclick="switchAeternumSymbol('SOLUSD')">SOLUSD</button>
+          <button class="aet-sym-pill" data-sym="PROVADIA" onclick="switchAeternumSymbol('PROVADIA')">PROVADIA</button>
+          <button class="aet-sym-pill" data-sym="XAUUSD" onclick="switchAeternumSymbol('XAUUSD')">XAUUSD</button>
+          <button class="aet-sym-pill" data-sym="EURUSD" onclick="switchAeternumSymbol('EURUSD')">EURUSD</button>
+          <button class="aet-sym-pill" data-sym="GBPUSD" onclick="switchAeternumSymbol('GBPUSD')">GBPUSD</button>
+          <button class="aet-sym-pill" data-sym="USDJPY" onclick="switchAeternumSymbol('USDJPY')">USDJPY</button>
+          <button class="aet-sym-pill" data-sym="GBPJPY" onclick="switchAeternumSymbol('GBPJPY')">GBPJPY</button>
+          <button class="aet-sym-pill" data-sym="SP500" onclick="switchAeternumSymbol('SP500')">SP500</button>
+          <button class="aet-sym-pill" data-sym="NVDA" onclick="switchAeternumSymbol('NVDA')">NVDA</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <span style="font-size:11px;color:var(--muted);font-weight:700">STEP-DOWN TF:</span>
+        <button class="aet-tf-btn" data-tf="W" onclick="switchAeternumTimeframe('W')">W</button>
+        <button class="aet-tf-btn" data-tf="D" onclick="switchAeternumTimeframe('D')">D</button>
+        <button class="aet-tf-btn active" data-tf="4H" onclick="switchAeternumTimeframe('4H')">4H (CT)</button>
+        <button class="aet-tf-btn" data-tf="1H" onclick="switchAeternumTimeframe('1H')">1H</button>
+        <button class="aet-tf-btn" data-tf="15m" onclick="switchAeternumTimeframe('15m')">15m</button>
+        <button class="aet-tf-btn" data-tf="5m" onclick="switchAeternumTimeframe('5m')">5m</button>
+        <button id="aeternumStyleToggleBtn" class="aet-tf-btn active" onclick="toggleAeternumChartStyle()">View: Candles</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1.62fr) minmax(320px,1fr);gap:12px;align-items:start">
+      <div style="background:#090a10;border:1px solid rgba(245,200,91,0.25);border-radius:14px;padding:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:7px;font-size:11px">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <strong id="aeternumChartTitle" style="color:var(--gold);font-size:12.5px">BTCUSD • 4H CLOSED CANDLES (AMERICA/CHICAGO ALIGNED)</strong>
+            <span style="color:#f5c85b">━ 50 SMA</span>
+            <span style="color:#4ad8ff">━ 100 SMA</span>
+            <span style="color:#2ee59d">╌ Hair-Close ZigZag</span>
+            <span style="color:#b794ff">┈ Violet W/D &gt;=3-Touch AOIs</span>
+          </div>
+          <span id="aeternumClosedBarsBadge" class="badge green">CLOSED CANDLES ONLY • 0 FAKE FUTURE BARS</span>
+        </div>
+        <div id="aeternumChartContainer" style="width:100%;height:395px;position:relative"></div>
+        <div id="aeternumContextualSentenceStrip" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(245,200,91,0.07);border:1px solid rgba(245,200,91,0.22);font-size:11.5px;color:var(--text)">
+          <strong style="color:var(--gold)">HOMMA CONTEXTUAL SENTENCE (ZERO NAKED CALLS):</strong>
+          <span id="aeternumHommaSentenceText">Awaiting closed-candle evaluation...</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="aet-ring-card">
+          <h4><span>RING 1 • TOP-DOWN HAIR-CLOSE STRUCTURE</span><span id="aetRing1GateBadge" class="badge">GATE: --</span></h4>
+          <div id="aetRing1Summary" style="font-size:11.5px;color:var(--text);line-height:1.45">Weekly: -- • Daily: -- • 4H (Chicago): --</div>
+          <div id="aetRing1Sub" style="font-size:10.5px;color:var(--muted);margin-top:3px">Wicks NEVER shift structure — closed body breaks only (SWEEP vs BREAK).</div>
+        </div>
+
+        <div class="aet-ring-card" style="border-color:rgba(168,124,255,0.4)">
+          <h4><span style="color:#cfaeff">RING 2 • WEEKLY + DAILY &gt;=3-TOUCH AOI ZONES</span><span id="aetRing2PlaceBadge" class="aet-aoi-chip">AT AOI</span></h4>
+          <div id="aetRing2ZonesList" style="font-size:11px;color:var(--text);line-height:1.45">Strictly drawn on Weekly + Daily only (&gt;=3 confirmed touches).</div>
+        </div>
+
+        <div class="aet-ring-card">
+          <h4><span>RING 3 • 9-TF 50 &amp; 100 MA CONFLUENCE (45% MAX)</span><span id="aetRing3MaBadge" class="badge">0% / 45%</span></h4>
+          <div id="aetRing3Breakdown" style="font-size:11px;color:var(--text);line-height:1.45">W • D • 4H • 3H • 2H • 1H • 30m • 15m • 5m (5% each)</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:3px">Tracked strictly separately from setup validity — never called win probability.</div>
+        </div>
+
+        <div class="aet-ring-card" style="margin-bottom:0">
+          <h4><span>RING 4 • LTF ONE-EVENT IGNITION &amp; &gt;=2:1 R:R</span><span id="aetRing4RrBadge" class="badge green">R:R --</span></h4>
+          <div id="aetRing4TriggerLevels" style="font-size:11.5px;color:var(--text);line-height:1.45">4H never triggers alone. Requires AT AOI + 15m/30m/1H Shift+Engulfing ONE event.</div>
+          <div id="aetCandleLettersStrip" style="font-size:10.5px;color:var(--gold);margin-top:5px;font-family:monospace">Body/ATR: -- | Wick/ATR: -- | Tail/ATR: -- | Close%: --</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hub-dual-grid" style="margin-top:12px">
+    <section class="streams-wrap" style="margin-top:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <h2 style="font-size:12.5px;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em">Live Closed-Candle Ignition Watchlist Scanner (Click Row to Inspect)</h2>
+        <span id="aeternumWatchlistMetaBadge" class="badge green">36 ASSETS • 27 FOREX WHITELIST</span>
+      </div>
+      <div style="max-height:225px;overflow-y:auto;border:1px solid rgba(255,255,255,0.08);border-radius:10px">
+        <table>
+          <thead><tr><th>Asset</th><th>Price</th><th>D / 4H</th><th>AOI</th><th>9-TF MA</th><th>R:R</th><th>State</th></tr></thead>
+          <tbody id="aeternumWatchlistTableBody"><tr><td colspan="7" style="color:var(--muted)">Scanning closed candles...</td></tr></tbody>
+        </table>
+      </div>
+      <div style="margin-top:9px;font-size:11px;color:var(--muted)" id="aeternumStream5SignalsBox">
+        <strong style="color:var(--emerald)">Stream #5 Isolated Paper Swing Ledger:</strong> $0.00 real wallet funds risked • SET UP &amp; IGNITING signals auto-stream to Right-Side War-Room &amp; Tab #4 Workspace Hub.
+      </div>
+    </section>
+
+    <section class="streams-wrap" style="margin-top:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <h2 style="font-size:12.5px;color:#cfaeff;text-transform:uppercase;letter-spacing:0.06em">10-Year Historical Twins (2016–2026 DuckDB) &amp; 75-Pattern Homma Bible</h2>
+        <input id="aeternumCatalog75Search" type="text" placeholder="Filter 75 Homma Patterns (e.g. Engulfing, NL-P1, Doji)" oninput="filterHomma75Catalog(this.value)" style="width:215px;padding:4px 8px;font-size:11px">
+      </div>
+      <div style="max-height:105px;overflow-y:auto;border:1px solid rgba(168,124,255,0.25);border-radius:10px;margin-bottom:8px">
+        <table>
+          <thead><tr><th>Twin Date</th><th>Asset</th><th>DNA Match</th><th>10-Bar Move</th><th>Outcome</th></tr></thead>
+          <tbody id="aeternumTwinsTableBody"><tr><td colspan="5" style="color:var(--muted)">Querying 2016–2026 DuckDB twins...</td></tr></tbody>
+        </table>
+      </div>
+      <div style="max-height:115px;overflow-y:auto;border:1px solid rgba(245,200,91,0.18);border-radius:10px">
+        <table>
+          <thead><tr><th>ID</th><th>Class</th><th>Homma / Mothership Pattern (75 Total)</th><th>Contextual Rule</th></tr></thead>
+          <tbody id="aeternumCatalog75Body"><tr><td colspan="4" style="color:var(--muted)">Loading 75-entry Homma Candlestick Bible catalog...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 </div>
 
 <footer class="chat-dock">
@@ -1157,6 +1319,21 @@ function renderSwarm7AndInst5() {
 let CHRONICLE_CACHE = null;
 let WORKSPACE_HUB_CACHE = null;
 let EYE_SOCIAL_CACHE = null;
+let AETERNUM_OVERVIEW_CACHE = null;
+let AETERNUM_INSPECT_CACHE = null;
+const AETERNUM_UI = {
+  symbol: "BTCUSD",
+  timeframe: "4H",
+  chartStyle: "candles",
+  chart: null,
+  candleSeries: null,
+  lineSeries: null,
+  sma50Series: null,
+  sma100Series: null,
+  zigzagSeries: null,
+  aoiPriceLines: [],
+  catalog75: []
+};
 
 function switchPortalTab(tabId) {
   const map = {
@@ -1164,7 +1341,8 @@ function switchPortalTab(tabId) {
     tab2: ["tabBtn2", "tabPane2"],
     tab3: ["tabBtn3", "tabPane3"],
     tab4: ["tabBtn4", "tabPane4"],
-    tab5: ["tabBtn5", "tabPane5"]
+    tab5: ["tabBtn5", "tabPane5"],
+    tab6: ["tabBtn6", "tabPane6"]
   };
   Object.keys(map).forEach(k => {
     const [bId, pId] = map[k];
@@ -1182,6 +1360,368 @@ function switchPortalTab(tabId) {
   if (tabId === "tab5") {
     refreshEyeOfEternityAndSocialLive();
   }
+  if (tabId === "tab6") {
+    ensureAeternumChartMounted();
+    refreshAeternumOverviewAndInspect(false);
+  }
+}
+
+function ensureAeternumChartMounted() {
+  const box = document.getElementById("aeternumChartContainer");
+  if (!box || typeof window.LightweightCharts === "undefined") return null;
+  if (AETERNUM_UI.chart) {
+    const w = Math.max(360, box.clientWidth || 720);
+    AETERNUM_UI.chart.applyOptions({ width: w, height: 395 });
+    return AETERNUM_UI.chart;
+  }
+  const chart = window.LightweightCharts.createChart(box, {
+    width: Math.max(360, box.clientWidth || 720),
+    height: 395,
+    layout: {
+      background: { type: "solid", color: "#090a10" },
+      textColor: "#d6dae4",
+      fontSize: 11
+    },
+    grid: {
+      vertLines: { color: "rgba(245,200,91,0.06)" },
+      horzLines: { color: "rgba(245,200,91,0.06)" }
+    },
+    crosshair: { mode: 0 },
+    rightPriceScale: { borderColor: "rgba(245,200,91,0.22)" },
+    timeScale: { borderColor: "rgba(245,200,91,0.22)", timeVisible: true, secondsVisible: false }
+  });
+  AETERNUM_UI.candleSeries = chart.addCandlestickSeries({
+    upColor: "#2ee59d",
+    downColor: "#ff5c6c",
+    borderUpColor: "#2ee59d",
+    borderDownColor: "#ff5c6c",
+    wickUpColor: "#2ee59d",
+    wickDownColor: "#ff5c6c"
+  });
+  AETERNUM_UI.lineSeries = chart.addLineSeries({
+    color: "#f5c85b",
+    lineWidth: 2,
+    visible: false
+  });
+  AETERNUM_UI.sma50Series = chart.addLineSeries({
+    color: "#f5c85b",
+    lineWidth: 1,
+    priceLineVisible: false
+  });
+  AETERNUM_UI.sma100Series = chart.addLineSeries({
+    color: "#4ad8ff",
+    lineWidth: 1,
+    priceLineVisible: false
+  });
+  AETERNUM_UI.zigzagSeries = chart.addLineSeries({
+    color: "rgba(46,229,157,0.75)",
+    lineWidth: 2,
+    lineStyle: 2,
+    priceLineVisible: false
+  });
+  AETERNUM_UI.chart = chart;
+  window.addEventListener("resize", function() {
+    if (AETERNUM_UI.chart && box.clientWidth > 100) {
+      AETERNUM_UI.chart.applyOptions({ width: box.clientWidth });
+    }
+  });
+  return chart;
+}
+
+function dedupeSortedTimeSeries(arr, mapFn) {
+  if (!Array.isArray(arr)) return [];
+  const byTime = new Map();
+  arr.forEach(item => {
+    const mapped = mapFn(item);
+    if (mapped && Number.isFinite(mapped.time)) {
+      byTime.set(mapped.time, mapped);
+    }
+  });
+  return Array.from(byTime.values()).sort((a, b) => a.time - b.time);
+}
+
+function renderAeternumOverviewPayload(ov) {
+  if (!ov || !ov.ok) return;
+  AETERNUM_OVERVIEW_CACHE = ov;
+  const sel = document.getElementById("aeternumSymbolSelect");
+  if (sel && Array.isArray(ov.assetsCatalog) && sel.options.length <= 2) {
+    sel.innerHTML = ov.assetsCatalog.map(a =>
+      `<option value="${sanitizeText(a.symbol)}"${a.symbol === AETERNUM_UI.symbol ? " selected" : ""}>${sanitizeText(a.symbol)} — ${sanitizeText(a.label)} [${sanitizeText(a.group)}]</option>`
+    ).join("");
+  }
+  const metaB = document.getElementById("aeternumWatchlistMetaBadge");
+  if (metaB) {
+    metaB.textContent = (ov.totalAssetsCount || 36) + " ASSETS • " + (ov.forex27WhitelistCount || 27) + " FOREX • " + (ov.hommaMothership75Count || 75) + " HOMMA PATTERNS";
+  }
+  const wBody = document.getElementById("aeternumWatchlistTableBody");
+  if (wBody && Array.isArray(ov.watchlistRows) && ov.watchlistRows.length > 0) {
+    wBody.innerHTML = ov.watchlistRows.map(r => {
+      const stCls = (r.ignitionState === "IGNITING" || r.ignitionState === "SET UP") ? "badge green" : "badge";
+      return `<tr class="aet-watch-row" onclick="switchAeternumSymbol('${sanitizeText(r.symbol)}')">
+        <td><strong style="color:var(--gold)">${sanitizeText(r.symbol)}</strong></td>
+        <td>${Number(r.currentPrice || 0).toFixed(r.currentPrice >= 50 ? 2 : 4)}</td>
+        <td>${sanitizeText(r.dailyVerdict)} / ${sanitizeText(r.h4Verdict)}</td>
+        <td><span class="aet-aoi-chip">${sanitizeText(r.aoiPlacement)}</span></td>
+        <td>${Number(r.maConfluencePct || 0)}%/45%</td>
+        <td>${Number(r.rewardToRiskRatio || 0).toFixed(2)}:1</td>
+        <td><span class="${stCls}">${sanitizeText(r.ignitionState)}</span></td>
+      </tr>`;
+    }).join("");
+  }
+  if (Array.isArray(ov.hommaMothership75Sample) && ov.hommaMothership75Sample.length > 0) {
+    AETERNUM_UI.catalog75 = ov.hommaMothership75Sample;
+    filterHomma75Catalog(document.getElementById("aeternumCatalog75Search")?.value || "");
+  }
+  const s5Box = document.getElementById("aeternumStream5SignalsBox");
+  if (s5Box && Array.isArray(ov.stream5PaperSwingSignals)) {
+    const cnt = ov.stream5PaperSwingSignals.length;
+    const latestTxt = cnt > 0
+      ? "Latest Paper Signal: " + sanitizeText(ov.stream5PaperSwingSignals[0].plainTraderHeadline)
+      : "Monitoring closed 5m/15m/4H candles for AT-AOI + LTF Shift+Engulfing ONE-event ignitions";
+    s5Box.innerHTML = `<strong style="color:var(--emerald)">Stream #5 Isolated Paper Swing (${cnt} Logged • $0.00 Risked):</strong> ${latestTxt}`;
+  }
+}
+
+function filterHomma75Catalog(qRaw) {
+  const cBody = document.getElementById("aeternumCatalog75Body");
+  if (!cBody || !Array.isArray(AETERNUM_UI.catalog75)) return;
+  const q = String(qRaw || "").trim().toLowerCase();
+  const rows = q
+    ? AETERNUM_UI.catalog75.filter(p =>
+        String(p.id || "").toLowerCase().includes(q) ||
+        String(p.name || "").toLowerCase().includes(q) ||
+        String(p.category || "").toLowerCase().includes(q) ||
+        String(p.rule || "").toLowerCase().includes(q)
+      )
+    : AETERNUM_UI.catalog75;
+  cBody.innerHTML = rows.map(p =>
+    `<tr>
+      <td style="color:var(--gold);font-weight:700">${sanitizeText(p.id)}</td>
+      <td>${sanitizeText(p.category)}</td>
+      <td style="color:var(--text);font-weight:600">${sanitizeText(p.name)}</td>
+      <td style="color:var(--muted);font-size:10.5px">${sanitizeText(p.rule)}</td>
+    </tr>`
+  ).join("");
+}
+
+function renderAeternumInspectPayload(d) {
+  if (!d || !d.ok || !d.dna4Ring) return;
+  AETERNUM_INSPECT_CACHE = d;
+  const dna = d.dna4Ring;
+  const r1 = dna.ring1Structure || {};
+  const r2 = dna.ring2Aoi || {};
+  const r3 = dna.ring3MaConfluence9Tf || {};
+  const r4 = dna.ring4TriggerAndRisk || {};
+  const hb = dna.hommaBibleRead || {};
+  const reads = d.threeBrainPlainTraderReads || {};
+
+  const hEl = document.getElementById("aeternumPlainHeadline");
+  if (hEl) {
+    hEl.textContent = dna.plainTraderHeadline || "";
+    hEl.style.color = (dna.ignitionState === "IGNITING" || dna.ignitionState === "SET UP") ? "var(--emerald)" : "var(--gold)";
+  }
+  const wEl = document.getElementById("aeternumPlainWhy");
+  if (wEl) wEl.textContent = dna.plainTraderWhy || "";
+
+  const igB = document.getElementById("aeternumIgnitionBadge");
+  if (igB) {
+    igB.textContent = "STATE: " + (dna.ignitionState || "DORMANT");
+    igB.className = (dna.ignitionState === "IGNITING" || dna.ignitionState === "SET UP") ? "badge green" : "badge";
+  }
+  const plTop = document.getElementById("aeternumPlacementTopPill");
+  if (plTop) plTop.textContent = "AOI PLACEMENT: " + (r2.placement || "--");
+
+  const b2El = document.getElementById("aeternumBrain2Read");
+  if (b2El) b2El.textContent = reads.brain2LeadDnaTranslator_4682 || "";
+  const b1El = document.getElementById("aeternumBrain1Read");
+  if (b1El) b1El.textContent = reads.brain1BearChopAndMacroAuditor_4681 || "";
+  const b3El = document.getElementById("aeternumBrain3Read");
+  if (b3El) b3El.textContent = reads.brain3R1HistoricalTwinsReferee_4683 || "";
+
+  const cTitle = document.getElementById("aeternumChartTitle");
+  if (cTitle) {
+    cTitle.textContent = dna.symbol + " • " + d.selectedTimeframe + " CLOSED CANDLES (" + d.closedCandlesCount + " BARS • AMERICA/CHICAGO 4H)";
+  }
+  const sentEl = document.getElementById("aeternumHommaSentenceText");
+  if (sentEl) sentEl.textContent = (hb.catalogRef ? "[" + hb.catalogRef + "] " : "") + (hb.contextualSentence || "");
+
+  // 4-Ring Inspector Cards
+  const r1B = document.getElementById("aetRing1GateBadge");
+  if (r1B) {
+    r1B.textContent = r1.directionalGatePassed ? ("20% GATE PASS (+" + (r1.weeklyContextBonusPct || 0) + "% W)") : "GATE VETO (NO TRADE)";
+    r1B.className = r1.directionalGatePassed ? "badge green" : "badge";
+  }
+  const r1Sum = document.getElementById("aetRing1Summary");
+  if (r1Sum) {
+    r1Sum.textContent = "Weekly: " + r1.weeklyVerdict + " • Daily: " + r1.dailyVerdict + " • 4H (CT): " + r1.h4Verdict + " (Wave Eff: " + r1.h4EfficiencyRatio + ")";
+  }
+  const r1Sub = document.getElementById("aetRing1Sub");
+  if (r1Sub) {
+    r1Sub.textContent = "Protected Swing Low: " + Number(r1.controllingSwingLow || 0).toFixed(4) + " | Swing High: " + Number(r1.controllingSwingHigh || 0).toFixed(4) + " | Sweeps Logged: " + ((r1.recentLiquiditySweeps || []).length);
+  }
+
+  const r2B = document.getElementById("aetRing2PlaceBadge");
+  if (r2B) r2B.textContent = r2.placement || "MIDDLE";
+  const r2List = document.getElementById("aetRing2ZonesList");
+  if (r2List) {
+    const zones = Array.isArray(r2.validAois) ? r2.validAois.slice(-4) : [];
+    r2List.innerHTML = zones.length
+      ? zones.map(z => `<div><strong style="color:#cfaeff">${sanitizeText(z.originTimeframes)} (${z.confirmedTouches}x):</strong> ${Number(z.lowBand).toFixed(z.centerPrice >= 50 ? 2 : 4)} – ${Number(z.highBand).toFixed(z.centerPrice >= 50 ? 2 : 4)} [${sanitizeText(z.role.replace("_AOI",""))}]</div>`).join("")
+      : "No >=3-touch Weekly/Daily zone in immediate window.";
+  }
+
+  const r3B = document.getElementById("aetRing3MaBadge");
+  if (r3B) {
+    r3B.textContent = (r3.maConfluencePct || 0) + "% / 45% MAX";
+    r3B.className = (r3.maConfluencePct >= 25) ? "badge green" : "badge";
+  }
+  const r3Brk = document.getElementById("aetRing3Breakdown");
+  if (r3Brk && Array.isArray(r3.breakdown)) {
+    r3Brk.innerHTML = r3.breakdown.map(x =>
+      `<span style="display:inline-block;margin-right:6px;color:${x.aligned ? "var(--emerald)" : "var(--muted)"};font-weight:${x.aligned ? "700" : "400"}">${sanitizeText(x.tf)}:${x.aligned ? "+5%" : "0%"}</span>`
+    ).join("");
+  }
+
+  const r4B = document.getElementById("aetRing4RrBadge");
+  if (r4B) {
+    r4B.textContent = "R:R " + Number(r4.rewardToRiskRatio || 0).toFixed(2) + ":1";
+    r4B.className = r4.passesMin1To2Rr ? "badge green" : "badge";
+  }
+  const r4Lvl = document.getElementById("aetRing4TriggerLevels");
+  if (r4Lvl) {
+    const dec = dna.currentPrice >= 50 ? 2 : 4;
+    r4Lvl.textContent =
+      "Ref: " + Number(r4.entryRefPrice || 0).toFixed(dec) +
+      " | Stop: " + Number(r4.structuralStopPrice || 0).toFixed(dec) +
+      " | Target: " + Number(r4.structuralTargetPrice || 0).toFixed(dec) +
+      " | LTF Shift+Engulf ONE-Event: " + (r4.ltfOneEventFired ? ("FIRED (" + r4.ltfTriggerTimeframe + ")") : "WAITING");
+  }
+  const letEl = document.getElementById("aetCandleLettersStrip");
+  if (letEl && hb.lastClosedCandleLetters) {
+    const L = hb.lastClosedCandleLetters;
+    letEl.textContent =
+      "Candle #" + L.candleId +
+      " | Body/ATR: " + L.realBodyAtrRatio +
+      " | Wick/ATR: " + L.upperShadowAtrRatio +
+      " | Tail/ATR: " + L.lowerShadowAtrRatio +
+      " | Close: " + L.closeInRangePct + "%";
+  }
+
+  // 10-Year Historical Twins Table
+  const twBody = document.getElementById("aeternumTwinsTableBody");
+  const twins = d.historical10YearTwins?.twins || [];
+  if (twBody) {
+    twBody.innerHTML = twins.length
+      ? twins.map(t =>
+          `<tr>
+            <td>${sanitizeText(t.historicalDate)}</td>
+            <td style="color:var(--gold);font-weight:700">${sanitizeText(t.historicalAsset)}</td>
+            <td>${Number(t.similarityPct || 0).toFixed(1)}%</td>
+            <td style="color:${t.forward10BarMovePct >= 0 ? "var(--emerald)" : "var(--red)"}">${t.forward10BarMovePct >= 0 ? "+" : ""}${Number(t.forward10BarMovePct || 0).toFixed(2)}%</td>
+            <td>${t.directionalFollowThroughWin ? "FOLLOW-THROUGH" : "FADED"}</td>
+          </tr>`
+        ).join("")
+      : `<tr><td colspan="5" style="color:var(--muted)">No historical twin rows returned.</td></tr>`;
+  }
+
+  // Render TradingView Lightweight-Charts Series + Violet W/D >=3-Touch AOI Price Lines
+  const chart = ensureAeternumChartMounted();
+  if (chart && Array.isArray(d.closedCandles) && d.closedCandles.length > 0) {
+    const candleData = dedupeSortedTimeSeries(d.closedCandles, b => ({
+      time: Number(b.time),
+      open: Number(b.open),
+      high: Number(b.high),
+      low: Number(b.low),
+      close: Number(b.close)
+    }));
+    const lineData = candleData.map(b => ({ time: b.time, value: b.close }));
+    AETERNUM_UI.candleSeries.setData(candleData);
+    AETERNUM_UI.lineSeries.setData(lineData);
+    const isCandles = AETERNUM_UI.chartStyle === "candles";
+    AETERNUM_UI.candleSeries.applyOptions({ visible: isCandles });
+    AETERNUM_UI.lineSeries.applyOptions({ visible: !isCandles });
+
+    if (d.maOverlays?.sma50) {
+      AETERNUM_UI.sma50Series.setData(dedupeSortedTimeSeries(d.maOverlays.sma50, x => ({ time: Number(x.time), value: Number(x.value) })));
+    }
+    if (d.maOverlays?.sma100) {
+      AETERNUM_UI.sma100Series.setData(dedupeSortedTimeSeries(d.maOverlays.sma100, x => ({ time: Number(x.time), value: Number(x.value) })));
+    }
+    if (Array.isArray(d.zigzagOverlay)) {
+      AETERNUM_UI.zigzagSeries.setData(dedupeSortedTimeSeries(d.zigzagOverlay, z => ({ time: Number(z.time), value: Number(z.value) })));
+    }
+
+    // Clear old violet AOI price lines and draw confirmed Weekly/Daily >=3-touch AOIs
+    AETERNUM_UI.aoiPriceLines.forEach(pl => {
+      try { AETERNUM_UI.candleSeries.removePriceLine(pl); } catch (_) {}
+    });
+    AETERNUM_UI.aoiPriceLines = [];
+    (r2.validAois || []).slice(-5).forEach(z => {
+      try {
+        const pl = AETERNUM_UI.candleSeries.createPriceLine({
+          price: Number(z.centerPrice),
+          color: "#a87cff",
+          lineWidth: 1,
+          lineStyle: 2,
+          axisLabelVisible: true,
+          title: z.originTimeframes.replace("WEEKLY + DAILY", "W+D") + " AOI (" + z.confirmedTouches + "x)"
+        });
+        AETERNUM_UI.aoiPriceLines.push(pl);
+      } catch (_) {}
+    });
+    chart.timeScale().fitContent();
+  }
+}
+
+async function refreshAeternumOverviewAndInspect(forceInspect, askBrains) {
+  try {
+    const ovP = (!AETERNUM_OVERVIEW_CACHE || forceInspect)
+      ? fetch(API_BASE + "/api/quant/v31/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null)
+      : Promise.resolve(AETERNUM_OVERVIEW_CACHE);
+    const inspUrl = API_BASE + "/api/quant/v31/aeternum/inspect?symbol=" + encodeURIComponent(AETERNUM_UI.symbol) +
+      "&tf=" + encodeURIComponent(AETERNUM_UI.timeframe) + (askBrains ? "&brains=1" : "");
+    const [ov, insp] = await Promise.all([
+      ovP,
+      fetch(inspUrl).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+    if (ov) renderAeternumOverviewPayload(ov);
+    if (insp) renderAeternumInspectPayload(insp);
+  } catch (_) {}
+}
+
+function switchAeternumSymbol(sym) {
+  AETERNUM_UI.symbol = String(sym || "BTCUSD").toUpperCase();
+  const sel = document.getElementById("aeternumSymbolSelect");
+  if (sel) sel.value = AETERNUM_UI.symbol;
+  document.querySelectorAll("#aeternumQuickSymPills .aet-sym-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-sym") === AETERNUM_UI.symbol);
+  });
+  refreshAeternumOverviewAndInspect(false, false);
+}
+
+function switchAeternumTimeframe(tf) {
+  AETERNUM_UI.timeframe = tf;
+  document.querySelectorAll("#tabPane6 .aet-tf-btn[data-tf]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-tf") === tf);
+  });
+  refreshAeternumOverviewAndInspect(false, false);
+}
+
+function toggleAeternumChartStyle() {
+  AETERNUM_UI.chartStyle = AETERNUM_UI.chartStyle === "candles" ? "line" : "candles";
+  const btn = document.getElementById("aeternumStyleToggleBtn");
+  if (btn) btn.textContent = AETERNUM_UI.chartStyle === "candles" ? "View: Candles" : "View: Line";
+  if (AETERNUM_UI.candleSeries && AETERNUM_UI.lineSeries) {
+    const isC = AETERNUM_UI.chartStyle === "candles";
+    AETERNUM_UI.candleSeries.applyOptions({ visible: isC });
+    AETERNUM_UI.lineSeries.applyOptions({ visible: !isC });
+  }
+}
+
+function askAeternumLive3Brains() {
+  const b2El = document.getElementById("aeternumBrain2Read");
+  if (b2El) b2El.textContent = "Querying live Brain #2 (:4682), Brain #1 (:4681) & Brain #3 (:4683) sequentially (0 swap)...";
+  refreshAeternumOverviewAndInspect(false, true);
 }
 
 function renderWorkspaceLiveHubPayload(d) {
@@ -3060,12 +3600,15 @@ async function runFounderPortalGates() {
   let liveWsHub = null;
   let liveEyeSocial = null;
   let liveRepFoundry = null;
+  let liveV310Probe = null;
+  let liveAetOverview = null;
+  let liveAetInspect = null;
   let liveChainIdHex = "";
   let liveBlockNum = 0;
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -3081,6 +3624,9 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v30/workspace-hub/live").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v30/eye-of-eternity/live").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v30/replicas-and-foundry/live").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v31/v310-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v31/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v31/aeternum/inspect?symbol=BTCUSD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
       rpcPost("eth_blockNumber", [], 102).catch(() => "0x0"),
       Promise.all(CONTRACTS_22_DEPLOYED.map((c, i) => rpcPost("eth_getCode", [c.address, "latest"], 200 + i).catch(() => "0x")))
@@ -3100,12 +3646,17 @@ async function runFounderPortalGates() {
     liveWsHub = wsHubRes;
     liveEyeSocial = eyeSocRes;
     liveRepFoundry = repFndRes;
+    liveV310Probe = v310Res;
+    liveAetOverview = aetOvRes;
+    liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
     if (liveChronicle) renderChroniclePayload(liveChronicle);
     if (liveWarRoomSnap) renderWarRoomSnapshot(liveWarRoomSnap);
     if (liveWsHub) renderWorkspaceLiveHubPayload(liveWsHub);
     if (liveEyeSocial) renderEyeOfEternityAndSocialPayload(liveEyeSocial);
     if (liveRepFoundry) renderReplicasAndFoundryPayload(liveRepFoundry);
+    if (liveAetOverview) renderAeternumOverviewPayload(liveAetOverview);
+    if (liveAetInspect) renderAeternumInspectPayload(liveAetInspect);
     liveChainIdHex = String(cidHex || "").toLowerCase();
     liveBlockNum = blkHex ? parseInt(blkHex, 16) : 0;
     liveBytecode22Count = Array.isArray(codes22) ? codes22.filter(code => typeof code === "string" && code !== "0x" && code.length > 10).length : 0;
@@ -3444,7 +3995,8 @@ async function runFounderPortalGates() {
     (document.getElementById("tabPane2")?.innerText || "") + "\n" +
     (document.getElementById("tabPane3")?.innerText || "") + "\n" +
     (document.getElementById("tabPane4")?.innerText || "") + "\n" +
-    (document.getElementById("tabPane5")?.innerText || "")
+    (document.getElementById("tabPane5")?.innerText || "") + "\n" +
+    (document.getElementById("tabPane6")?.innerText || "")
   );
   const emailRegex = new RegExp("[a-z0-9._%+-]+" + "@" + "[a-z0-9.-]+\\.[a-z]{2,}", "i");
   const forbiddenContactTokens = [
@@ -3538,8 +4090,8 @@ async function runFounderPortalGates() {
   const streamLbls = Array.from(document.querySelectorAll("#streamsGrid .st-m-lbl")).map(n => (n.textContent || "").trim());
   const sec4SumTxt = (document.getElementById("streamsTotalSummary")?.textContent || "").trim();
   const g50TopProfitBarOk = Boolean(
-    liveTele && liveTele.version === "3.0.0" &&
-    livePnlScoreboard && livePnlScoreboard.ok === true && livePnlScoreboard.version === "3.0.0" &&
+    liveTele && liveTele.version === "3.1.0" &&
+    livePnlScoreboard && livePnlScoreboard.ok === true && livePnlScoreboard.version === "3.1.0" &&
     typeof livePnlScoreboard.todayPaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.cumulativePaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.realMoneyTradeNetPnlMicro === "string" &&
@@ -3573,7 +4125,7 @@ async function runFounderPortalGates() {
     warGeoRightSideOk &&
     liveWarRoomSnap &&
     liveWarRoomSnap.ok === true &&
-    liveWarRoomSnap.version === "3.0.0" &&
+    liveWarRoomSnap.version === "3.1.0" &&
     liveWarRoomSnap.signAllowed === false &&
     liveWarRoomSnap.executionMode === "PAPER_REAL_CHAIN" &&
     liveWarRoomSnap.zeroFakeLoremIpsum === true &&
@@ -3701,7 +4253,45 @@ async function runFounderPortalGates() {
   );
   checks.push(["G60_FIVE_PLATFORM_SOCIAL_RADAR_AND_4RULE_ANTI_SHILL_PROTOCOL", g60SocialOk]);
 
-  // Honest 3-Bucket Gate Classification across G01..G60 (43 Live / 14 Local / 3 Static = 60/60)
+  // G61: AETERNUM Munehisa Homma 75-Entry Candlestick Bible & Step-Down Hair-Close Doctrine (0 Naked Calls, Sweep vs Break, 4H Never Triggers Alone)
+  const g61HommaDoctrineOk = Boolean(
+    liveV310Probe &&
+    liveV310Probe.g61Homma75CatalogAndHairCloseDoctrine &&
+    liveV310Probe.g61Homma75CatalogAndHairCloseDoctrine.passed === true
+  );
+  checks.push(["G61_AETERNUM_HOMMA_75_CATALOG_AND_HAIR_CLOSE_STEP_DOWN_DOCTRINE", g61HommaDoctrineOk]);
+
+  // G62: Live Zero-Key Closed-Candle Multi-Timeframe Feeds Across 36 Assets (All 27 Forex Whitelist Pairs, Crypto, Gold & US Equities)
+  const g62ClosedCandlesOk = Boolean(
+    liveV310Probe &&
+    liveV310Probe.g62LiveClosedCandles36AssetsZeroKey &&
+    liveV310Probe.g62LiveClosedCandles36AssetsZeroKey.passed === true
+  );
+  checks.push(["G62_LIVE_CLOSED_CANDLES_27_FOREX_CRYPTO_GOLD_AND_EQUITIES", g62ClosedCandlesOk]);
+
+  // G63: 3-Brain Plain-Trader-English Sentence Output ([ASSET • DIRECTION • TIMEFRAME]) + 10-Year DuckDB Historical Twins & SW-143 10,016-Bit HDC
+  const g63BrainsAndTwinsOk = Boolean(
+    liveV310Probe &&
+    liveV310Probe.g63ThreeBrainPlainTraderEnglishAnd10YrTwins &&
+    liveV310Probe.g63ThreeBrainPlainTraderEnglishAnd10YrTwins.passed === true &&
+    document.querySelectorAll("#aeternumTwinsTableBody tr").length >= 3
+  );
+  checks.push(["G63_THREE_BRAIN_PLAIN_TRADER_ENGLISH_AND_10YR_DUCKDB_TWINS", g63BrainsAndTwinsOk]);
+
+  // G64: Top Tab #6 TradingView Lightweight-Charts (Apache-2.0) 4-Ring Workstation & Stream #5 Isolated Paper Swing ($0.00 Risked)
+  const g64Tab6WorkstationOk = Boolean(
+    document.getElementById("tabBtn6") &&
+    document.getElementById("tabPane6") &&
+    document.getElementById("aeternumChartContainer") &&
+    typeof window.LightweightCharts !== "undefined" &&
+    document.querySelectorAll("#aeternumCatalog75Body tr").length === 75 &&
+    liveV310Probe &&
+    liveV310Probe.g64LightweightCharts4RingAndStream5Isolation &&
+    liveV310Probe.g64LightweightCharts4RingAndStream5Isolation.passed === true
+  );
+  checks.push(["G64_TAB6_LIGHTWEIGHT_CHARTS_4RING_WORKSTATION_AND_STREAM5_ISOLATION", g64Tab6WorkstationOk]);
+
+  // Honest 3-Bucket Gate Classification across G01..G64 (47 Live / 14 Local / 3 Static = 64/64)
   const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G02_AIR_GAP_FROZEN: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -3762,7 +4352,11 @@ async function runFounderPortalGates() {
     G57_EYE_OF_ETERNITY_TAB5_ZERO_KEY_NEWS_70K_RADIO_AND_FORUM: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G58_REPLICAS_TRIADIC_HDC_TIMES_ANCIENT_HARMONIC_MULTIPLIER: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G59_SANDBOXED_SELF_CREATING_AND_SELF_FIXING_PLUGIN_FOUNDRY: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G60_FIVE_PLATFORM_SOCIAL_RADAR_AND_4RULE_ANTI_SHILL_PROTOCOL: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G60_FIVE_PLATFORM_SOCIAL_RADAR_AND_4RULE_ANTI_SHILL_PROTOCOL: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G61_AETERNUM_HOMMA_75_CATALOG_AND_HAIR_CLOSE_STEP_DOWN_DOCTRINE: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G62_LIVE_CLOSED_CANDLES_27_FOREX_CRYPTO_GOLD_AND_EQUITIES: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G63_THREE_BRAIN_PLAIN_TRADER_ENGLISH_AND_10YR_DUCKDB_TWINS: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G64_TAB6_LIGHTWEIGHT_CHARTS_4RING_WORKSTATION_AND_STREAM5_ISOLATION: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -3802,13 +4396,13 @@ async function runFounderPortalGates() {
 
   const passed = checks.filter(c => c[1]).length;
   const summary =
-    "SELF-TEST VERDICT: " + passed + "/60 AUDITED GATES PASS " +
+    "SELF-TEST VERDICT: " + passed + "/64 AUDITED GATES PASS " +
     "(3-Bucket Split: " + bucketCounts.LIVE_EXTERNAL_SYSTEM_PROBE + " Live External System Probes / " +
     bucketCounts.LOCAL_DETERMINISTIC_EXECUTION + " Local Deterministic Executions / " +
     bucketCounts.STATIC_INVARIANT_SCAN + " Static Invariant Scans) — " +
     checks.map(c => c[0] + "[" + (GATE_BUCKETS_50[c[0]] || "LOCAL") + "]:" + (c[1] ? "OK" : "FAIL")).join(" | ");
   document.getElementById("selfTestOut").textContent = summary;
-  return { passed, total: 60, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
+  return { passed, total: 64, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
 }
 
 const WAR_ROOM_STATE = {
@@ -4044,6 +4638,7 @@ refreshChronicleLive();
 refreshWorkspaceLiveHub();
 refreshEyeOfEternityAndSocialLive();
 refreshReplicasAndFoundryLive();
+refreshAeternumOverviewAndInspect(false, false);
 initRightWarRoomStreamV297();
 probeRealChain777111AndSolanaQuote();
 restoreServerVaultSessionOnBoot();

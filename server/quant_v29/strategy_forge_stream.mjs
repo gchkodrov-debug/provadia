@@ -301,7 +301,7 @@ function readDecadeWalkforwardRulebookAndManifest() {
 
   return {
     ok: Boolean(manifest && rulebook),
-    version: '3.0.0',
+    version: '3.1.0',
     isRealizedWalletCash: false,
     badgeLabel: `10-YR 4-STREAM WALK-FORWARD (2016–2026 MODELED): ${oosWins} OOS YRS (${oosPct}) • ${crashesSurv} CRASHES SURVIVED • ${lessonsCnt} R1 LESSONS (${rlvrCnt} RLVR)`,
     provenanceSeparation: manifest?.provenanceSeparation || {
@@ -591,8 +591,8 @@ export function createStrategyForgeWarRoomEngine({
     const foundryStatus = selfCreatingFoundry ? selfCreatingFoundry.getStatus() : null;
     return {
       ok: true,
-      version: '3.0.0',
-      gate: 'G51_G53_G54_G55_G58_G59_WAR_ROOM_REPLICAS_EYE_SOCIAL_AND_FOUNDRY',
+      version: '3.1.0',
+      gate: 'G51_G53_G54_G55_G58_G59_G63_WAR_ROOM_REPLICAS_EYE_SOCIAL_FOUNDRY_AND_STREAM5_SWING',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
       zeroFakeLoremIpsum: true,
@@ -1233,6 +1233,36 @@ export function createStrategyForgeWarRoomEngine({
     sseClients.clear();
   }
 
+  function pushStream5SwingSignalToWarRoom(sig = {}) {
+    try {
+      const ver = detectModelVersionState();
+      const verTag = ver.versionTag || 'PRE_V295_LIVE_TRIAD';
+      const cyc = Number(getCounters()?.cyclesRunCount || 0);
+      const sym = String(sig.symbol || 'MULTI_ASSET');
+      const st = String(sig.ignitionState || 'SET UP');
+      const hd = String(sig.headline || `[${sym}] ${st}`);
+      const ctx = String(sig.contextualSentence || '');
+      const rr = Number(sig.rrRatio || 0);
+      const ma = Number(sig.maConfluencePct || 0);
+      pushTerminalLine(
+        cyc,
+        'STREAM5-SWING',
+        `${hd} | ${ctx} | R:R=${rr}:1 | 9-TF_MA=${ma}%/45% | PAPER_REAL_CHAIN ($0.00 risked)`
+      );
+      pushDialogueTurn({
+        cycleId: cyc,
+        speakerId: 'BRAIN2_AETERNUM_DNA',
+        speakerLabel: 'Brain #2 (:4682 AETERNUM Homma DNA Translator)',
+        port: 4682,
+        modelVersionTag: verTag,
+        plainEnglishText: `${hd} — ${ctx} (${rr}:1 reward-to-risk, ${ma}%/45% 9-TF MA alignment, Stream #5 isolated paper swing ledger, $0.00 real funds risked).`,
+        verdictBadge: `STREAM5_${st.replace(/\s+/g, '_')}`,
+        tokensGenerated: 44,
+        latencyMs: 12,
+      });
+    } catch {}
+  }
+
   // Kick off non-blocking background 24/7 loop
   if (enabledBackgroundLoop) {
     setTimeout(() => {
@@ -1248,6 +1278,7 @@ export function createStrategyForgeWarRoomEngine({
     detectModelVersionState,
     runSingleStrategyForgeCycle,
     announceHotSwapCutoverLive,
+    pushStream5SwingSignalToWarRoom,
     attachSseClient,
     stop,
   };

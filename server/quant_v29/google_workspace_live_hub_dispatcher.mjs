@@ -479,7 +479,7 @@ export function createGoogleWorkspaceLiveHubDispatcher({
 
     return {
       ok: true,
-      version: '3.0.0',
+      version: '3.1.0',
       gate: 'G56_GOOGLE_WORKSPACE_LIVE_HUB_TAB4_HOURLY_AND_REALTIME_SYNC',
       executionMode: 'PAPER_REAL_CHAIN',
       signAllowed: false,
