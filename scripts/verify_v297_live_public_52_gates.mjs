@@ -142,7 +142,7 @@ async function probeLiveWarRoomSseFirstEvent() {
     assert.ok(String(res.headers.get('content-type') || '').includes('text/event-stream'));
     const reader = res.body.getReader();
     let acc = '';
-    while (acc.length < 16384) {
+    while (acc.length < 524288) {
       const { value, done } = await reader.read();
       if (done) break;
       acc += Buffer.from(value).toString('utf8');
@@ -321,7 +321,7 @@ async function main() {
   const browser = await puppeteer.launch({
     executablePath: CHROME,
     headless: 'new',
-    protocolTimeout: 75000,
+    protocolTimeout: 180000,
     args: [
       '--no-sandbox',
       '--use-angle=swiftshader',

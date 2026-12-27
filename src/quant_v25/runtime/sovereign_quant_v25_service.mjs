@@ -2330,11 +2330,36 @@ export function createSovereignQuantV25Service(options = {}) {
     }));
   }
 
-  let llmMutexPromise = Promise.resolve();
+  let llmBusy = false;
+  const priorityQueue = [];
+  const backgroundQueue = [];
+
+  function pumpLlmQueues() {
+    if (llmBusy) return;
+    const nextItem = priorityQueue.shift() || backgroundQueue.shift();
+    if (!nextItem) return;
+    llmBusy = true;
+    Promise.resolve()
+      .then(nextItem.fn)
+      .then(nextItem.resolve, nextItem.reject)
+      .finally(() => {
+        llmBusy = false;
+        pumpLlmQueues();
+      });
+  }
+
   function withSequentialLlmLock(fn) {
-    const next = llmMutexPromise.then(fn, fn);
-    llmMutexPromise = next.catch(() => {});
-    return next;
+    return new Promise((resolve, reject) => {
+      priorityQueue.push({ fn, resolve, reject });
+      pumpLlmQueues();
+    });
+  }
+
+  function withBackgroundLlmLock(fn) {
+    return new Promise((resolve, reject) => {
+      backgroundQueue.push({ fn, resolve, reject });
+      pumpLlmQueues();
+    });
   }
 
   // Step 3 (v2.6.1 -> v2.9.4): Persistent KV-Cache Slot-0 Prefix Pinning across all 3 Brains (:4681, :4682, :4683) + ENG-10 SW-143 + ENG-11 Google/Macro Vault + G44 Member Auto-Mirror
@@ -2403,7 +2428,7 @@ export function createSovereignQuantV25Service(options = {}) {
 
   const strategyForgeWarRoomV297 = createStrategyForgeWarRoomEngine({
     db,
-    withSequentialLlmLock,
+    withSequentialLlmLock: withBackgroundLlmLock,
     pollLiveExchangeQuotes,
     pinnedSystemPrompt: QUANT_PINNED_SYSTEM_PROMPT_V261,
     readAll4DaemonsVmSwap,

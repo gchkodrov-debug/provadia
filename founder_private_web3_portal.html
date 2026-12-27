@@ -2596,20 +2596,20 @@ async function runFounderPortalGates() {
 
   try {
     const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, cidHex, blkHex, codes22] = await Promise.all([
-      fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null),
-      fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null),
-      fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null),
-      fetch(PORTAL_CONSTANTS.quantApiBase + "/keeper/g31-live-probe").then(r => r.ok ? r.json() : null),
-      fetch(API_BASE + "/api/quant/v29/v29-gates-live-probe").then(r => r.ok ? r.json() : null),
-      fetch(API_BASE + "/api/quant/v29/chronicle").then(r => r.ok ? r.json() : null),
-      fetch(API_BASE + "/api/quant/v29/auth/g43-live-probe").then(r => r.ok ? r.json() : null),
-      fetch(API_BASE + "/api/models/status").then(r => r.ok ? r.json() : null),
-      fetch(API_BASE + "/api/quant/v29/v295-omni-gates-live-probe").then(r => r.ok ? r.json() : null),
-      fetch(API_BASE + "/api/quant/v29/pnl-scoreboard").then(r => r.ok ? r.json() : null),
-      fetch(API_BASE + "/api/quant/v29/war-room/snapshot").then(r => r.ok ? r.json() : null),
-      rpcPost("eth_chainId", [], 101),
-      rpcPost("eth_blockNumber", [], 102),
-      Promise.all(CONTRACTS_22_DEPLOYED.map((c, i) => rpcPost("eth_getCode", [c.address, "latest"], 200 + i)))
+      fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(PORTAL_CONSTANTS.quantApiBase + "/keeper/g31-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v29/v29-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v29/chronicle").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v29/auth/g43-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/models/status").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v29/v295-omni-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v29/pnl-scoreboard").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v29/war-room/snapshot").then(r => r.ok ? r.json() : null).catch(() => null),
+      rpcPost("eth_chainId", [], 101).catch(() => ""),
+      rpcPost("eth_blockNumber", [], 102).catch(() => "0x0"),
+      Promise.all(CONTRACTS_22_DEPLOYED.map((c, i) => rpcPost("eth_getCode", [c.address, "latest"], 200 + i).catch(() => "0x")))
     ]);
     liveTele = tRes;
     liveSolQuote = qRes;
