@@ -66,7 +66,7 @@ import { createStrategyForgeWarRoomEngine } from '../../../server/quant_v29/stra
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '2.9.7';
+export const VERSION = '2.9.8';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -3421,6 +3421,10 @@ export function createSovereignQuantV25Service(options = {}) {
         return sendJson(req, res, 200, strategyForgeWarRoomV297.getSnapshot());
       }
 
+      if (p === '/api/quant/v25/decade-walkforward/summary') {
+        return sendJson(req, res, 200, strategyForgeWarRoomV297.getDecadeWalkforwardSummary());
+      }
+
       if (p === '/api/quant/v25/war-room/stream') {
         strategyForgeWarRoomV297.attachSseClient(req, res, applySecurityHeaders);
         return true;
@@ -5109,6 +5113,7 @@ export function createSovereignQuantV25Service(options = {}) {
           tix: contextDigest.g27Tickets,
           spBps: contextDigest.liveCrossVenueSpreadBps,
           v: contextDigest.liveSpreadVerdict,
+          r1Decade10YrLessons: strategyForgeWarRoomV297.getDecadePromptDigest().slice(0, 260),
           q: userText.slice(0, 260),
         });
         const llmReply = await withSequentialLlmLock(async () => {

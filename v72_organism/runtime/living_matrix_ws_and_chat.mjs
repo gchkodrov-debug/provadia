@@ -977,7 +977,7 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
     const isV295Forged = Boolean(hotswapDoc);
     return {
       ok: true,
-      version: '2.9.7',
+      version: '2.9.8',
       release: isV295Forged
         ? 'PROVADIA_SOVEREIGN_GLASS_V2_9_7_FORGED_3BRAIN_WAR_ROOM'
         : 'PROVADIA_SOVEREIGN_GLASS_V2_9_7_LIVE_3BRAIN_WAR_ROOM',
@@ -1746,14 +1746,24 @@ export function createLivingMatrixHub({ repoRoot, hotBus, worldLedger = null, le
         });
         const googleVaultMirror = gatewayGoogleVaultMirrorSingleton.queryThreeModelReadOnlyMirror(prompt);
 
+        let r1DecadeDigest = '';
+        try {
+          const rbPath = '/opt/provadia/quant_v29_backtester/r1_decade_active_rulebook.json';
+          if (fs.existsSync(rbPath)) {
+            const rb = JSON.parse(fs.readFileSync(rbPath, 'utf8'));
+            r1DecadeDigest = String(rb?.topPromptContextDigest || '').slice(0, 260);
+          }
+        } catch {}
+
         const pinnedSys =
           'You are PROVADIA Sovereign Quant v2.9.4 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
           '($0 risked), FVR-19 walletSigningAllowedForAi=false, customBridgeFrozen=true, Gate G31 AI Keeper has ' +
           '0% withdraw/unpause authority, SW-143 exact BigInt + 10016-bit HDC armed, L2 TCA <=15bps, BigInt net >= 1000 uUSD. ' +
           'Reply in at most 2 concise sentences.';
         const compactUserDelta =
-          `${googleVaultMirror.compactPromptHeader} [SW143_HDC veto=${sw143HdcPreFlight.vetoedByHdc}]\n` +
-          `Query: ${String(body.prompt || prompt || '').slice(0, 620)}`;
+          `${googleVaultMirror.compactPromptHeader} [SW143_HDC veto=${sw143HdcPreFlight.vetoedByHdc}]` +
+          (r1DecadeDigest ? ` [10YR_R1_LESSONS ${r1DecadeDigest}]` : '') +
+          `\nQuery: ${String(body.prompt || prompt || '').slice(0, 620)}`;
         const cappedMaxTokens =
           seatLabel === 'm3'
             ? Math.max(48, Math.min(112, Number(body.maxTokens || 72)))

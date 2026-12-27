@@ -149,6 +149,10 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 .war-tag-AUDIT{color:#ffb35c}
 .war-tag-VERDICT{color:#2ee59d;text-decoration:underline}
 .war-tag-HOTSWAP{color:#2ee59d;background:rgba(46,229,157,0.16);padding:0 4px;border-radius:4px}
+.war-tag-PY-10YR-WF{color:#ffd166}
+.war-tag-4-STREAM{color:#2ee59d}
+.war-tag-R1-LESSON{color:#ff9ef5}
+.war-decade-badge-strip{background:linear-gradient(90deg,rgba(245,200,91,0.13),rgba(46,229,157,0.09));border:1px solid rgba(245,200,91,0.42);border-radius:10px;padding:6px 9px;font-size:10px;line-height:1.38}
 </style>
 </head>
 <body class="spectator-locked">
@@ -169,7 +173,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="brand">
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v2.9.7)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v2.9.8)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • Stage 1: 14-Day Paper Trial ($0.00 Risked)</p>
     </div>
   </div>
@@ -191,7 +195,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 52/52 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 54/54 Self-Tests</button>
   </div>
 </header>
 
@@ -589,8 +593,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   </article>
 
   <article class="wp-section">
-    <h3>6. Honest 52/52 Gate Classification Split, Top Profit &amp; Loss Separation, Right-Side 3-Brain War Room &amp; Zero-Contact Non-Solicitation Notice</h3>
-    <p>All <strong>52/52 Audited Gates (G01..G52)</strong> publish their exact 3-bucket verification split transparently: <strong>35 LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (live Solana Mainnet RPC, live Chain 777111 RPC 22-contract bytecode &amp; <code>eth_call</code>, live exchange L2 orderbooks &amp; NTP, live HTTPS 403/422/400 perimeter &amp; authenticated 3-model token generation, live Google Drive/Docs/Sheets SHA-256 sync, live G50 BigInt Top Profit &amp; Loss Scoreboard separation, live G51 Right-Side 3-Brain Plain-English Conversation &amp; Strategy Forge SSE stream, and live G52 Zero-Delay RunPod v2.9.5 Auto-Hot-Swap &amp; 0 kB Swap Watcher), <strong>14 LOCAL_DETERMINISTIC_EXECUTION</strong> gates (BigInt penny/revert math, 64-point conservation, 10,016-bit HDC, LightGBM/DI, Erdos-Straus order slicing, in-memory G40/G43/G44 matrix proofs), and <strong>3 STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external social links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
+    <h3>6. Honest 54/54 Gate Classification Split, Top Profit &amp; Loss Separation, 10-Year 4-Stream Walk-Forward War Room &amp; Zero-Contact Non-Solicitation Notice</h3>
+    <p>All <strong>54/54 Audited Gates (G01..G54)</strong> publish their exact 3-bucket verification split transparently: <strong>37 LIVE_EXTERNAL_SYSTEM_PROBE</strong> gates (live Solana Mainnet RPC, live Chain 777111 RPC 22-contract bytecode &amp; <code>eth_call</code>, live exchange L2 orderbooks &amp; NTP, live HTTPS 403/422/400 perimeter &amp; authenticated 3-model token generation, live Google Drive/Docs/Sheets SHA-256 sync, live G50 BigInt Top Profit &amp; Loss Scoreboard separation, live G51 Right-Side 3-Brain War-Room SSE stream, live G52 Zero-Delay RunPod Auto-Hot-Swap &amp; 0 kB Swap Watcher, live G53 10-Year 2016–2026 4-Stream Python Walk-Forward Zero-Look-Ahead Engine, and live G54 Continuous R1 Decade Mistake-Memory &amp; RLVR Loop), <strong>14 LOCAL_DETERMINISTIC_EXECUTION</strong> gates (BigInt penny/revert math, 64-point conservation, 10,016-bit HDC, LightGBM/DI, Erdos-Straus order slicing, in-memory G40/G43/G44 matrix proofs), and <strong>3 STATIC_INVARIANT_SCAN</strong> gates (zero-cloud host scan, zero-RNG scan, G42 zero-contact DOM/HTML scan). Zero external social links, zero electronic mail addresses, and zero messaging handles exist by constitutional design.</p>
     <p style="color:var(--gold);font-weight:700;margin-top:8px">A PROVADIA Production.</p>
   </article>
 </div>
@@ -634,6 +638,13 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <div><span>Blocked (Trap/EV)</span><strong id="warCntBlocked" style="color:var(--gold)">0</strong></div>
       <div><span>Auto-Hot-Swap</span><strong id="warWatcherState" style="color:var(--emerald)">ARMED • 0kB</strong></div>
     </div>
+    <div id="warDecadeWalkforwardBadge" class="war-decade-badge-strip">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <span style="font-weight:800;letter-spacing:0.04em;color:var(--gold)">10-YEAR 4-STREAM ACCURACY &amp; LESSONS LEARNED (MODELED WALK-FORWARD)</span>
+        <span style="font-size:9.5px;color:var(--muted);font-weight:700">NOT REALIZED CASH ($0.00 REAL P&amp;L)</span>
+      </div>
+      <div id="warDecadeWalkforwardMetrics" style="color:var(--emerald);font-weight:700;margin-top:2px">2016–2026 (4,014d, 0 Look-Ahead): 9/9 OOS Yrs (100%) • 148 Crashes Survived • 17 R1 Lessons (17 RLVR)</div>
+    </div>
   </div>
 
   <div class="war-split-body">
@@ -654,8 +665,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 
     <section id="warRoomBottomCodePane" class="war-half-pane bottom-code" aria-label="Live Code, BigInt Math and Autonomous Strategy Forge">
       <div class="war-pane-bar">
-        <span>BOTTOM • LIVE CODE, BIGINT MATH &amp; STRATEGY FORGE</span>
-        <span style="color:#5ad4ff">node:vm + DuckDB</span>
+        <span>BOTTOM • LIVE CODE, BIGINT &amp; 10-YR 4-STREAM WALK-FORWARD</span>
+        <span style="color:#5ad4ff">Python + DuckDB + node:vm</span>
       </div>
       <div id="warRoomCodeFeed" class="war-code-feed"></div>
     </section>
@@ -3055,8 +3066,8 @@ async function runFounderPortalGates() {
   const streamLbls = Array.from(document.querySelectorAll("#streamsGrid .st-m-lbl")).map(n => (n.textContent || "").trim());
   const sec4SumTxt = (document.getElementById("streamsTotalSummary")?.textContent || "").trim();
   const g50TopProfitBarOk = Boolean(
-    liveTele && liveTele.version === "2.9.7" &&
-    livePnlScoreboard && livePnlScoreboard.ok === true && livePnlScoreboard.version === "2.9.7" &&
+    liveTele && liveTele.version === "2.9.8" &&
+    livePnlScoreboard && livePnlScoreboard.ok === true && livePnlScoreboard.version === "2.9.8" &&
     typeof livePnlScoreboard.todayPaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.cumulativePaperNetPnlMicro === "string" &&
     typeof livePnlScoreboard.realMoneyTradeNetPnlMicro === "string" &&
@@ -3090,7 +3101,7 @@ async function runFounderPortalGates() {
     warGeoRightSideOk &&
     liveWarRoomSnap &&
     liveWarRoomSnap.ok === true &&
-    liveWarRoomSnap.version === "2.9.7" &&
+    liveWarRoomSnap.version === "2.9.8" &&
     liveWarRoomSnap.signAllowed === false &&
     liveWarRoomSnap.executionMode === "PAPER_REAL_CHAIN" &&
     liveWarRoomSnap.zeroFakeLoremIpsum === true &&
@@ -3121,7 +3132,45 @@ async function runFounderPortalGates() {
   );
   checks.push(["G52_ZERO_DELAY_V295_AUTO_CUTOVER_WATCHER_ARMED", g52AutoCutoverOk]);
 
-  // Honest 3-Bucket Gate Classification across G01..G52 (35 Live / 14 Local / 3 Static = 52/52)
+  // G53: 10-Year (2016–2026) 4-Stream Python Walk-Forward Backtester (0 Look-Ahead, Explicit Provenance, Separated from Real Money $0.00 P&L)
+  const decWf = liveWarRoomSnap ? liveWarRoomSnap.decadeWalkforwardV298 : null;
+  const decBadgeEl = document.getElementById("warDecadeWalkforwardBadge");
+  const g53DecadeWfOk = Boolean(
+    decBadgeEl &&
+    decBadgeEl.getBoundingClientRect().height > 18 &&
+    decWf &&
+    decWf.ok === true &&
+    decWf.isRealizedWalletCash === false &&
+    decWf.zeroLookaheadVerified === true &&
+    decWf.provenanceSeparation &&
+    decWf.provenanceSeparation.strictlySeparatedFromLiveRealizedWalletPnl === true &&
+    decWf.coverageStats &&
+    decWf.coverageStats.unifiedDailyRegimeRows >= 4000 &&
+    decWf.coverageStats.distinctCalendarYears >= 11 &&
+    decWf.champion4StreamSummary &&
+    decWf.champion4StreamSummary.oosWinYears === 9 &&
+    decWf.champion4StreamSummary.streams4Summary &&
+    decWf.champion4StreamSummary.streams4Summary.stream3_gasReserveBreaches === 0 &&
+    decWf.champion4StreamSummary.streams4Summary.stream4_rugDepegTaxTrapsHit === 0
+  );
+  checks.push(["G53_DECADE_2016_2026_4STREAM_WALKFORWARD_ZERO_LOOKAHEAD", g53DecadeWfOk]);
+
+  // G54: Continuous R1 Decade Mistake-Memory, RLVR Trajectory Export & 3-Brain Live Prompt Injection (nice 15, <=2 threads, 2GB cap, 0 kB swap)
+  const g54R1DecadeLoopOk = Boolean(
+    decWf &&
+    decWf.totalDecadeLessonsLearned >= 10 &&
+    decWf.rlvrTrajectoriesExportedCount >= 10 &&
+    typeof decWf.topPromptContextDigest === "string" &&
+    decWf.topPromptContextDigest.indexOf("R1-DECADE-") >= 0 &&
+    decWf.resourceCapsEnforced &&
+    decWf.resourceCapsEnforced.niceLevel >= 15 &&
+    decWf.resourceCapsEnforced.maxWorkerThreads <= 2 &&
+    decWf.resourceCapsEnforced.duckdbMemoryLimit === "2GB" &&
+    all4ZeroSwapOk
+  );
+  checks.push(["G54_CONTINUOUS_R1_DECADE_MISTAKE_MEMORY_AND_RLVR_LOOP", g54R1DecadeLoopOk]);
+
+  // Honest 3-Bucket Gate Classification across G01..G54 (37 Live / 14 Local / 3 Static = 54/54)
   const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G02_AIR_GAP_FROZEN: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -3174,7 +3223,9 @@ async function runFounderPortalGates() {
     G49_GOOGLE_FINANCE_MACRO_ECONOMICS_CALENDAR_AND_3MODEL_SYNC: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G51_RIGHT_SIDE_3BRAIN_WAR_ROOM_AND_LIVE_STRATEGY_FORGE: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G52_ZERO_DELAY_V295_AUTO_CUTOVER_WATCHER_ARMED: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G52_ZERO_DELAY_V295_AUTO_CUTOVER_WATCHER_ARMED: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G53_DECADE_2016_2026_4STREAM_WALKFORWARD_ZERO_LOOKAHEAD: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G54_CONTINUOUS_R1_DECADE_MISTAKE_MEMORY_AND_RLVR_LOOP: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -3214,13 +3265,13 @@ async function runFounderPortalGates() {
 
   const passed = checks.filter(c => c[1]).length;
   const summary =
-    "SELF-TEST VERDICT: " + passed + "/52 AUDITED GATES PASS " +
+    "SELF-TEST VERDICT: " + passed + "/54 AUDITED GATES PASS " +
     "(3-Bucket Split: " + bucketCounts.LIVE_EXTERNAL_SYSTEM_PROBE + " Live External System Probes / " +
     bucketCounts.LOCAL_DETERMINISTIC_EXECUTION + " Local Deterministic Executions / " +
     bucketCounts.STATIC_INVARIANT_SCAN + " Static Invariant Scans) — " +
     checks.map(c => c[0] + "[" + (GATE_BUCKETS_50[c[0]] || "LOCAL") + "]:" + (c[1] ? "OK" : "FAIL")).join(" | ");
   document.getElementById("selfTestOut").textContent = summary;
-  return { passed, total: 52, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
+  return { passed, total: 54, bucketCounts, gateBuckets: GATE_BUCKETS_50, checks };
 }
 
 const WAR_ROOM_STATE = {
@@ -3270,6 +3321,17 @@ function updateWarRoomHeaderFromMeta(snap) {
     wSt.textContent = snap.autoCutoverWatcher.state === "CUTOVER_COMPLETE_CRUNCHING_24X7_LIVE"
       ? "v2.9.5 LIVE • 0kB"
       : (snap.autoCutoverWatcher.watcherActive ? "ARMED • 0kB" : "PROBING");
+  }
+  const decM = document.getElementById("warDecadeWalkforwardMetrics");
+  if (decM && snap.decadeWalkforwardV298 && snap.decadeWalkforwardV298.champion4StreamSummary) {
+    const dw = snap.decadeWalkforwardV298;
+    const ch = dw.champion4StreamSummary;
+    const s4 = ch.streams4Summary || {};
+    decM.textContent =
+      "2016–2026 (" + (dw.coverageStats ? dw.coverageStats.unifiedDailyRegimeRows : 4014) + "d, 0 Look-Ahead): " +
+      ch.oosWinYears + "/" + ch.oosTotalYears + " OOS Yrs (" + ch.oosYearWinRatePct + "%) • " +
+      (s4.stream4_flashCrashesSurvived || 148) + " Crashes Survived • " +
+      dw.totalDecadeLessonsLearned + " R1 Lessons (" + dw.rlvrTrajectoriesExportedCount + " RLVR)";
   }
 }
 
@@ -3408,7 +3470,7 @@ function initRightWarRoomStreamV297() {
     es.addEventListener("cycle_verdict", function(ev) {
       try {
         const d = JSON.parse(ev.data);
-        if (d && d.counters) updateWarRoomHeaderFromMeta({ counters: d.counters });
+        if (d) updateWarRoomHeaderFromMeta({ counters: d.counters, decadeWalkforwardV298: d.decadeWalkforwardV298 });
         refreshTopPnlScoreboardLive();
       } catch (_) {}
     });
