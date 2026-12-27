@@ -1,0 +1,273 @@
+{
+  "ok": true,
+  "release": "v3.8.0",
+  "blockNumberTarget": 17,
+  "verifiedAtUtc": "2026-12-27T19:39:35.326Z",
+  "targetPublicUrl": "https://provadiacoin.com/",
+  "apiOrigin": "https://api.provadiacoin.com",
+  "auditedGates": {
+    "passed": 80,
+    "total": 80,
+    "bucketCounts": {
+      "LIVE_EXTERNAL_SYSTEM_PROBE": 63,
+      "LOCAL_DETERMINISTIC_EXECUTION": 14,
+      "STATIC_INVARIANT_SCAN": 3
+    },
+    "failedGates": []
+  },
+  "fiveDeviceAppsAndPwa": {
+    "manifestVersion": "3.8.0",
+    "apksignerVerified": true,
+    "windowsPe32PlusVerified": true,
+    "legacyDriveFoldersUntouched": true,
+    "externalHttpsDownloadChecks": {
+      "packagesHttpChecks": [
+        {
+          "device": "Windows PC (Windows 10/11 x64)",
+          "filename": "PROVADIA-Sovereign-Terminal-v3.8.0-Windows-x64.exe",
+          "url": "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-Windows-x64.exe",
+          "httpStatus": 200,
+          "rangeStatus": 206,
+          "expectedBytes": 155073779,
+          "liveContentLength": 155073779,
+          "exactLengthMatch": true,
+          "contentType": "application/x-msdownload",
+          "acceptRanges": "bytes, bytes",
+          "magicAsciiPrefix": "MZ......",
+          "diskSha256": "c2934eb6b1e3ce839970a99a686fdfb85ca0a8e181064c6dd346b6ce1c28d0a3"
+        },
+        {
+          "device": "Mac (macOS Universal Apple Silicon & Intel)",
+          "filename": "PROVADIA-Sovereign-Terminal-v3.8.0-macOS-universal.zip",
+          "url": "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-macOS-universal.zip",
+          "httpStatus": 200,
+          "rangeStatus": 206,
+          "expectedBytes": 224761487,
+          "liveContentLength": 224761487,
+          "exactLengthMatch": true,
+          "contentType": "application/zip",
+          "acceptRanges": "bytes, bytes",
+          "magicAsciiPrefix": "PK......",
+          "diskSha256": "510d36244dfd37cc472c54370d5592a563ee46872f515f30456f62b5d97f35cf"
+        },
+        {
+          "device": "iPad (iPadOS Full-Screen Profile)",
+          "filename": "PROVADIA-Sovereign-Terminal-v3.8.0-iPadOS.mobileconfig",
+          "url": "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iPadOS.mobileconfig",
+          "httpStatus": 200,
+          "rangeStatus": 206,
+          "expectedBytes": 72511,
+          "liveContentLength": 72511,
+          "exactLengthMatch": true,
+          "contentType": "application/x-apple-aspen-config",
+          "acceptRanges": "bytes, bytes",
+          "magicAsciiPrefix": "<?xml ve",
+          "diskSha256": "80415942c96465bae57c5d7ea5f4f43a7876f919c7fefa28e73922e7ddb50f1a"
+        },
+        {
+          "device": "iPad (Native Capacitor .ipa)",
+          "filename": "PROVADIA-Sovereign-Terminal-v3.8.0-iPadOS.ipa",
+          "url": "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iPadOS.ipa",
+          "httpStatus": 200,
+          "rangeStatus": 206,
+          "expectedBytes": 5358679,
+          "liveContentLength": 5358679,
+          "exactLengthMatch": true,
+          "contentType": "application/zip",
+          "acceptRanges": "bytes, bytes",
+          "magicAsciiPrefix": "PK......",
+          "diskSha256": "640b600bc4acce05a3ceb7d8949d1d59c93c7285b0becc441fcd826fa0070a94"
+        },
+        {
+          "device": "iPhone (iOS Full-Screen Profile)",
+          "filename": "PROVADIA-Sovereign-Terminal-v3.8.0-iOS.mobileconfig",
+          "url": "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iOS.mobileconfig",
+          "httpStatus": 200,
+          "rangeStatus": 206,
+          "expectedBytes": 72500,
+          "liveContentLength": 72500,
+          "exactLengthMatch": true,
+          "contentType": "application/x-apple-aspen-config",
+          "acceptRanges": "bytes, bytes",
+          "magicAsciiPrefix": "<?xml ve",
+          "diskSha256": "6e89fa5afb5f5590281d4b88d141f3e85991b182b18b10e41c567be5abf808ec"
+        },
+        {
+          "device": "iPhone (Native Capacitor .ipa)",
+          "filename": "PROVADIA-Sovereign-Terminal-v3.8.0-iOS.ipa",
+          "url": "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-iOS.ipa",
+          "httpStatus": 200,
+          "rangeStatus": 206,
+          "expectedBytes": 5358679,
+          "liveContentLength": 5358679,
+          "exactLengthMatch": true,
+          "contentType": "application/zip",
+          "acceptRanges": "bytes, bytes",
+          "magicAsciiPrefix": "PK......",
+          "diskSha256": "640b600bc4acce05a3ceb7d8949d1d59c93c7285b0becc441fcd826fa0070a94"
+        },
+        {
+          "device": "Samsung / Android",
+          "filename": "PROVADIA-Sovereign-Terminal-v3.8.0-Android-universal.apk",
+          "url": "https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-Android-universal.apk",
+          "httpStatus": 200,
+          "rangeStatus": 206,
+          "expectedBytes": 11114038,
+          "liveContentLength": 11114038,
+          "exactLengthMatch": true,
+          "contentType": "application/vnd.android.package-archive",
+          "acceptRanges": "bytes, bytes",
+          "magicAsciiPrefix": "PK......",
+          "diskSha256": "f27856d3a83828108a5fb4a2ad8b9ca7aaf9abf77e613ebd16851a60fc765ade"
+        }
+      ],
+      "all7Http200AndExactBytes": true,
+      "sha256SumsHttpStatus": 200,
+      "sha256SumsLines": 7,
+      "pwaManifestHttpStatus": 200,
+      "pwaServiceWorkerHttpStatus": 200
+    }
+  },
+  "restoredPageSynced3ModelWarRoom": {
+    "tab1Terminal": {
+      "scrollWidth": 3840,
+      "innerWidth": 3840,
+      "zeroHorizontalOverflow": true,
+      "dockPresent": true,
+      "dockAboveTopPnlBar": true,
+      "dockNextToModePaper": true,
+      "activeTopicBadge": "TAB 1 • TERMINAL",
+      "speakingNowText": "ACTIVE TEAM DEBATE (Stage 1 Daily Log & R1 Chronicle): Model #2, Model #1 & Model #3 synced • Next live check in 15s (or instant on click)",
+      "pinnedConsensus": "Tab #1 Consensus: HOLDING CASH — BLOCKED FEE-BLEED TICK (9 vs 14 bps COST) • 22/22 Chain 777111 Contracts Armed • $0.00 Risked",
+      "visibleCardCount": 10,
+      "cardTopics": [
+        "TAB1_TERMINAL",
+        "TAB1_TERMINAL",
+        "TAB1_TERMINAL",
+        "TAB1_TERMINAL",
+        "TAB1_TERMINAL",
+        "TAB1_TERMINAL",
+        "TAB1_TERMINAL",
+        "TAB1_TERMINAL",
+        "TAB1_TERMINAL",
+        "TAB1_TERMINAL"
+      ],
+      "cardPorts": [
+        4682,
+        4681,
+        4683,
+        4682,
+        4681,
+        4683,
+        4682,
+        4681,
+        4683,
+        4682
+      ],
+      "allCardsMatchTab1": true
+    },
+    "tab5NewsWires": {
+      "activeTopicBadge": "TAB 5 • NEWS & SOCIAL",
+      "visibleCardCount": 15,
+      "allCardsMatchTab5": true
+    },
+    "tab6Eurcad4H": {
+      "activeTopicBadge": "EURCAD • 4H ONLY",
+      "pinnedConsensus": "EURCAD • 4H: GET READY TO GO LONG ON EURCAD (AWAITING LTF SHIFT+ENGULFING) (Entry 1.5395 | Stop 1.5395 | Target 1.5395 | 4.43:1 R:R)",
+      "visibleCardCount": 18,
+      "allCardsExclusivelyEurcad4H": true,
+      "portsPresent": [
+        4681,
+        4682,
+        4683
+      ],
+      "hasReplyToM2": true,
+      "hasReplyToM2AndM1": true
+    },
+    "tab6Xauusd4H": {
+      "activeTopicBadge": "XAUUSD • 4H ONLY",
+      "pinnedConsensus": "XAUUSD • 4H: GET READY TO GO LONG ON XAUUSD (AWAITING LTF SHIFT+ENGULFING) (Entry 3629.6 | Stop 3629.6 | Target 3629.6 | 0:1 R:R)",
+      "visibleCardCount": 12,
+      "allCardsExclusivelyXauusd4H": true
+    },
+    "tab7TradingViewUsdjpy3H": {
+      "activeTopicBadge": "USDJPY • 3H ONLY",
+      "pinnedConsensus": "USDJPY • 3H: NO TRADE — JUST WATCH ON USDJPY (Entry 162.76 | Stop 162.76 | Target 162.76 | 0:1 R:R)",
+      "visibleCardCount": 18,
+      "allCardsExclusivelyUsdjpy3H": true
+    }
+  },
+  "multiViewportZeroOverflowAndTouchTargets": {
+    "desktop_3840x2160": {
+      "scrollWidth": 3840,
+      "innerWidth": 3840,
+      "zeroHorizontalOverflow": true
+    },
+    "ipad_1024x1366": {
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflowPx": 0,
+      "zeroHorizontalOverflow": true,
+      "minDockButtonHeightPx": 40,
+      "allDockButtonsAtLeast40Px": true
+    },
+    "phone_390x844": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0,
+      "zeroHorizontalOverflow": true,
+      "minDockButtonHeightPx": 40,
+      "allDockButtonsAtLeast40Px": true
+    }
+  },
+  "cpuFairUseGovernor4Of8Cores": {
+    "slice": "/etc/systemd/system/provadia-llm-fairuse.slice",
+    "cpuQuota": "400%",
+    "allowedCpus": "0-3",
+    "backgroundCadenceMs": 15000,
+    "llama4Daemons": {
+      "clerk_4680": {
+        "pid": 1862249,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-3"
+      },
+      "model1_4681": {
+        "pid": 1806788,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-3"
+      },
+      "model2_4682": {
+        "pid": 1806804,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-3"
+      },
+      "model3_4683": {
+        "pid": 1809568,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-3"
+      }
+    }
+  },
+  "untouchedSealedRunPodV370Artifacts": {
+    "bundlePath": "/opt/provadia/quant_v29_forge/PROVADIA_SOVEREIGN_GLASS_V370_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz",
+    "bundleSha256": "205963b629f0c7b4b3cf77fdf83cefce6f6d43849b92d89b22aa4cc069ccf7b7",
+    "bundleExactMatch": true,
+    "corpusPath": "/opt/provadia/quant_v29_forge/founder_quant_corpus_v370.duckdb",
+    "corpusSha256": "aed57f4b787093fbb57cfd78ecab85694fa1307af24b426ce3e276b23e1edd8f",
+    "corpusExactMatch": true
+  },
+  "screenshots4K": {
+    "tab1_5device_dock_and_war_room": {
+      "path": "/root/provadia-forge/proofs/v25_quant/spectator_glass_v380_tab1_5device_dock_and_3model_war_room_4k.png",
+      "bytes": 1918239,
+      "sha256": "ef69fae5203261ed8ea8b3bf0cb8ae53dc3f6880a7da4aaf2519a5b0ca96e515"
+    },
+    "tab6_eurcad_clean_chart_and_war_room": {
+      "path": "/root/provadia-forge/proofs/v25_quant/spectator_glass_v380_tab6_eurcad_clean_chart_and_3model_war_room_4k.png",
+      "bytes": 1559741,
+      "sha256": "a8af74e83d9b787b3318dd1f37c51875062f2f89ce0f8cbac1d53194399f70c4"
+    }
+  },
+  "consoleErrors": [],
+  "credit": "A PROVADIA Production."
+}
