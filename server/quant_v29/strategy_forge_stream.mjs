@@ -230,7 +230,7 @@ print(json.dumps({
   const { stdout } = await execFileAsync(
     DUCKDB_PYTHON_BIN,
     ['-c', pyCode, String(safeMinSpread), String(safeMaxSlip)],
-    { timeout: 6000 }
+    { timeout: 25_000 }
   );
   const parsed = JSON.parse(stdout.trim());
   return { sql: sql.replace(/\s+/g, ' '), ...parsed };
@@ -725,11 +725,14 @@ export function createStrategyForgeWarRoomEngine({
       temperature: 0.0,
     });
 
+    const m1Cleaned = stripReasoningTagsAndJargon(m1Out.content);
+    const m1ContradictsMath = !bearApprovesLiveTick && /\bwe execute this\b/i.test(m1Cleaned);
     const m1Plain =
-      stripReasoningTagsAndJargon(m1Out.content) ||
-      (bearApprovesLiveTick
-        ? `Risk audit passed: after subtracting ${totalCostBps} bps in fees, slippage, and $0.003 gas, this live tick clears ${formatMicroSignedUsd(liveNetMicroBig)} with zero Token-2022 tax and zero lockup.`
-        : `Holding fire on an immediate trade right now because ${grossSpreadBps} bps spread minus ${totalCostBps} bps in fees and $0.003 gas leaves ${formatMicroSignedUsd(liveNetMicroBig)}, so skipping saves our $29.69 from fee bleed.`);
+      m1Cleaned && !m1ContradictsMath
+        ? m1Cleaned
+        : bearApprovesLiveTick
+        ? `Risk audit passed: after subtracting ${totalCostBps} bps in fees, slippage, and $0.003 gas, this live ${cheapestBuy.venue}->${highestSell.venue} tick clears ${formatMicroSignedUsd(liveNetMicroBig)} with zero Token-2022 tax and zero lockup.`
+        : `Vetoing an immediate trade on this tick: ${cheapestBuy.venue}->${highestSell.venue} is ${grossSpreadBps} bps spread minus ${totalCostBps} bps fees/slippage and $0.003 gas (${formatMicroSignedUsd(liveNetMicroBig)} net), so skipping protects our $29.69 while keeping the >=${candidateMinSpreadBps} bps rule (${formatMicroSignedUsd(duckNetBig)} 14-day net) active in Paper Mode.`;
 
     pushDialogueTurn({
       cycleId: tempCycleNum,
@@ -770,12 +773,17 @@ export function createStrategyForgeWarRoomEngine({
     const m3Out = await queryLocalBrainSequential({
       port: 4683,
       userPrompt: m3Prompt,
-      maxTokens: 115,
+      maxTokens: 160,
       temperature: 0.0,
     });
 
     const m3Cleaned = stripReasoningTagsAndJargon(m3Out.content).replace(/^Write 2 short[^:]*:\s*/i, '').trim();
-    const isCompleteSentence = m3Cleaned.length >= 36 && !/^As Referee/i.test(m3Cleaned);
+    const hasLeakedCot =
+      /^[.,;:]/.test(m3Cleaned) ||
+      /\b(the user wants|they've provided|first, i need|let me break it down|not entirely sure|the user wrote|as referee checking)\b/i.test(
+        m3Cleaned
+      );
+    const isCompleteSentence = m3Cleaned.length >= 36 && !hasLeakedCot;
     const m3Plain =
       isCompleteSentence
         ? m3Cleaned
