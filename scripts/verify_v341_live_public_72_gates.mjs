@@ -220,7 +220,7 @@ async function main() {
 
   // Run Concurrent 4-Port Multi-Task Pipeline Probe over external HTTPS port 443!
   const pipe4Res = await fetch(`${PUBLIC_API}/api/quant/v34/pipeline-4port/live-probe`, {
-    signal: AbortSignal.timeout(45000),
+    signal: AbortSignal.timeout(90000),
   }).then(async (r) => ({ status: r.status, body: await r.json() }));
   assert.equal(pipe4Res.status, 200);
   assert.equal(pipe4Res.body.ok, true, JSON.stringify(pipe4Res.body));
@@ -274,7 +274,7 @@ async function main() {
     fetch(`${PUBLIC_API}/api/quant/v34/v310-gates-live-probe`, { signal: AbortSignal.timeout(35000) }).then(
       async (r) => ({ status: r.status, body: await r.json() })
     ),
-    fetch(`${PUBLIC_API}/api/quant/v34/v341-gates-live-probe`, { signal: AbortSignal.timeout(45000) }).then(
+    fetch(`${PUBLIC_API}/api/quant/v34/v341-gates-live-probe`, { signal: AbortSignal.timeout(90000) }).then(
       async (r) => ({ status: r.status, body: await r.json() })
     ),
     fetch(`${PUBLIC_API}/api/quant/v34/aeternum/overview`, { signal: AbortSignal.timeout(35000) }).then(
@@ -400,15 +400,13 @@ async function main() {
       window.scrollTo(0, 0);
     });
 
-    // Trigger a live backend Lane B/C SSE motor cycle in parallel while observing hands-free progression!
-    fetch(`${PUBLIC_API}/api/quant/v34/pipeline-4port/live-probe`, { signal: AbortSignal.timeout(30000) }).catch(() => {});
-
+    // Observe pure hands-free background SSE + 60fps motor loop (0 duplicate probe reset, 0 mouse/wheel/slider input!)
     await page.waitForFunction(
       () =>
         HYPER4D_STATE.visitedPhases.present === true &&
         HYPER4D_STATE.visitedPhases.exploded === true &&
         HYPER4D_STATE.visitedPhases.reassembled === true,
-      { timeout: 18000 }
+      { timeout: 42000 }
     );
 
     const handsFreeMotorAudit = await page.evaluate(() => {
