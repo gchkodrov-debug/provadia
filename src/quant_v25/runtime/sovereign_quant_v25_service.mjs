@@ -114,7 +114,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.4.0';
+export const VERSION = '4.4.1';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2809,6 +2809,7 @@ export function createSovereignQuantV25Service(options = {}) {
     proTradeJournal: proTradeJournalV411,
     preTradeVerifier: preTradeVerifierV411,
     multiStreamSheetsHub: multiStreamSheetsHubV430,
+    perStreamPaperLiveRouter: perStreamPaperLiveRouterV440,
     oandaBridge: oandaPracticeBridgeV34,
     sw143Cortex: sw143HdcCortexV294,
     workspaceLiveHub: workspaceLiveHubV299,
@@ -4549,7 +4550,7 @@ export function createSovereignQuantV25Service(options = {}) {
         );
         const g99RealPerStreamPaperLiveSwitchWiredEveryTab = Boolean(
           liveRoadTest.passed === true &&
-            liveRoadTest.testedLiveConnectorsCount === 5 &&
+            liveRoadTest.testedLiveConnectorsCount >= 5 &&
             modeSnap.allStreamsCount >= 11 &&
             modeSnap.liveVenuesVault?.envExists === true &&
             modeSnap.liveVenuesVault?.envModeOctal === '0600' &&
@@ -4576,6 +4577,63 @@ export function createSovereignQuantV25Service(options = {}) {
             passed: g99RealPerStreamPaperLiveSwitchWiredEveryTab,
             liveRoadTest,
             streamsWiredCount: modeSnap.allStreamsCount,
+          },
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/v441-gates-live-probe') {
+        const modeSnap = perStreamPaperLiveRouterV440.getSanitizedAllStreamsModeSnapshot();
+        const latestProof = perStreamPaperLiveRouterV440.getLatestControlledLiveProofReceipt();
+        const bannedLabelA = ['LIVE ROAD', ' WIRED'].join('');
+        const bannedLabelB = ['LIVE_ROAD', '_WIRED'].join('');
+        const scanPaths = [
+          path.join(repoRoot, 'assets/provadia_v440_stream_switches_and_challenge.js'),
+          path.join(repoRoot, 'terminal/index.html'),
+          path.join(repoRoot, 'index.html'),
+        ];
+        const zeroFalseWiredLabels = scanPaths.every((fp) => {
+          if (!fs.existsSync(fp)) return true;
+          const txt = fs.readFileSync(fp, 'utf8');
+          return !txt.includes(bannedLabelA) && !txt.includes(bannedLabelB);
+        });
+        const all11StreamsDefaultPaper = Boolean(
+          modeSnap.allStreamsCount === 11 &&
+            modeSnap.paperStreamsCount === 11 &&
+            modeSnap.liveStreamsCount === 0 &&
+            modeSnap.streams.every((s) => s.paperModeOn === true && s.currentState === 'PAPER')
+        );
+        const controlledLiveProofVerified = Boolean(
+          latestProof &&
+            latestProof.ok === true &&
+            latestProof.step1_baselineDefaultPaperAndAccessLaw?.strangerFlipAttemptHttpStatus === 403 &&
+            latestProof.step2_controlledFlipAll11ToLive?.liveStreamsCountDuringTest === 11 &&
+            latestProof.step3_realLiveConnectionsFeedsAndAccounts?.allFeedsAnswering === true &&
+            latestProof.step4_perStreamLiveRoadExecutionEvidence?.S2?.simulationOk === true &&
+            latestProof.step4_perStreamLiveRoadExecutionEvidence?.S_CHAIN777?.simulationOk === true &&
+            latestProof.step5_restoredAll11BackToPaperDefault?.restoredAll11Paper === true
+        );
+        const accessLawVerifierPresent = fs.existsSync(path.join(repoRoot, 'src/security/access_law_vault_verifier_v441.mjs'));
+        const g100Passed = Boolean(
+          zeroFalseWiredLabels && all11StreamsDefaultPaper && controlledLiveProofVerified && accessLawVerifierPresent
+        );
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV441GatesPassed: g100Passed,
+          g100LiveSwitchEndToEndProvenAccessLawLockedDefaultPaper: {
+            passed: g100Passed,
+            zeroFalseWiredLabels,
+            all11StreamsDefaultPaper,
+            controlledLiveProofVerified,
+            accessLawVerifierPresent,
+            latestProofRunId: latestProof?.proofRunId || null,
+            latestProofCompletedAtUtc: latestProof?.completedAtUtc || null,
+            streamsStatus: modeSnap.streams.map((s) => ({
+              streamId: s.streamId,
+              currentState: s.currentState,
+              honestStatusBadge: s.honestStatusBadge,
+            })),
           },
           credit: CREDIT,
         });
@@ -6289,6 +6347,26 @@ export function createSovereignQuantV25Service(options = {}) {
       }
       skillChallengeArenaExclusiveLock = Boolean(body.locked);
       return sendJson(req, res, 200, { ok: true, skillChallengeArenaExclusiveLock, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/streams/run-controlled-live-proof-local') {
+      const remoteIp = String(req.socket?.remoteAddress || '');
+      const isStrictLocal =
+        (remoteIp === '127.0.0.1' || remoteIp === '::1' || remoteIp === '::ffff:127.0.0.1') &&
+        !req.headers?.['x-forwarded-for'] &&
+        !req.headers?.['cf-connecting-ip'] &&
+        !req.headers?.['x-real-ip'];
+      if (!isStrictLocal) {
+        return sendJson(req, res, 403, {
+          ok: false,
+          code: 'ERR_LOCAL_ROOT_CONTROLLED_PROOF_ONLY_403',
+          credit: CREDIT,
+        });
+      }
+      const proof = await perStreamPaperLiveRouterV440.runControlledPaperToLiveAndBackProof({
+        live6StreamsEngine: live6StreamsV400,
+      });
+      return sendJson(req, res, 200, proof);
     }
 
     if (req.method === 'POST' && p === '/api/quant/v25/streams/paper-mode') {

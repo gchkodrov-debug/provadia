@@ -9,10 +9,11 @@
     ? 'https://api.provadiacoin.com'
     : '';
 
-  // Seed anonymous Citizen Passport session key so 3D Hypercity & 495+ Softwares open seamlessly with zero login wall
+  // Access Law (v4.4.1): Never auto-mint or auto-seed any anonymous session/passport for public visitors.
+  // Nobody enters or signs in without the Founder secret password; the sole public transaction is buying Official PROVADIA Coin directly.
   try {
-    if (!sessionStorage.getItem('provadia_citizen_passport')) {
-      sessionStorage.setItem('provadia_citizen_passport', 'CITIZEN-PASSPORT-PUBLIC-V410');
+    if (sessionStorage.getItem('provadia_citizen_passport') === 'CITIZEN-PASSPORT-PUBLIC-V410') {
+      sessionStorage.removeItem('provadia_citizen_passport');
     }
   } catch (_) {}
 

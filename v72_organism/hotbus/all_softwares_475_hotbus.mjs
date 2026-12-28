@@ -20,6 +20,7 @@ import { buildOrganismConnectome } from '../lanes/lane8_council_coco_connectome/
 import { sproutVeins } from '../../v68/autoSproutVein.mjs';
 import { executeGenuine495Solver, classifySkuInto31Lane, resolveCanonicalSkuId, getSolverInputSchema } from '/opt/provadia/v79/genuine_495_sku_registry_and_zero_fake_solvers_v79.mjs';
 import { buildV51CitizenFurnitureOrPropGlb } from '/opt/provadia/v78/mani_g101_g102_v51_and_29skills_bridge.mjs';
+import { verifyAccessLawHttpRequest } from '../../src/security/access_law_vault_verifier_v441.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const HOTBUS_PORT = Number(process.env.PROVADIA_HOTBUS_PORT || 4575);
@@ -693,6 +694,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       return;
     }
     if (req.method === 'POST' && (p === '/execute' || p === '/api/all-softwares/execute')) {
+      const accessCheck = verifyAccessLawHttpRequest(req, { allowLoopback: true });
+      if (!accessCheck.allowed) {
+        res.statusCode = 403;
+        res.end(JSON.stringify({ ok: false, status: 403, ...accessCheck, credit: 'A PROVADIA Production.' }));
+        return;
+      }
       const chunks = [];
       req.on('data', (c) => chunks.push(c));
       req.on('end', () => {
@@ -710,7 +717,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       });
       return;
     }
-    if (req.method === 'POST' && url.pathname === '/hotplug') {
+    if (req.method === 'POST' && (url.pathname === '/hotplug' || p === '/api/all-softwares/hotplug')) {
+      const accessCheck = verifyAccessLawHttpRequest(req, { requireBoss: true, allowLoopback: true });
+      if (!accessCheck.allowed) {
+        res.statusCode = 403;
+        res.end(JSON.stringify({ ok: false, status: 403, ...accessCheck, credit: 'A PROVADIA Production.' }));
+        return;
+      }
       const chunks = [];
       req.on('data', (c) => chunks.push(c));
       req.on('end', () => {

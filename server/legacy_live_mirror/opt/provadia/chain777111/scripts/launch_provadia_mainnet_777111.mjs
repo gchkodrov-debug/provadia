@@ -155,16 +155,63 @@ async function run() {
   }
   await refreshDexPoolState();
 
-  // 5) CORS-Enabled Public MetaMask JSON-RPC Gateway on PUBLIC_RPC_PORT (with atomic fsync journaling on eth_sendRawTransaction)
-  const BLOCKED_RPC_METHODS = new Set([
+  // 5) CORS-Enabled Public MetaMask JSON-RPC Gateway on PUBLIC_RPC_PORT (Access Law Read-Only Public Gate + Boss-Authenticated TX Journal)
+  const PUBLIC_READONLY_RPC_METHODS = new Set([
+    'eth_chainId', 'net_version', 'web3_clientVersion', 'eth_blockNumber',
+    'eth_getBalance', 'eth_getCode', 'eth_getStorageAt', 'eth_call', 'eth_estimateGas',
+    'eth_gasPrice', 'eth_maxPriorityFeePerGas', 'eth_feeHistory',
+    'eth_getBlockByNumber', 'eth_getBlockByHash',
+    'eth_getBlockTransactionCountByHash', 'eth_getBlockTransactionCountByNumber',
+    'eth_getTransactionByHash', 'eth_getTransactionReceipt', 'eth_getTransactionCount',
+    'eth_getLogs', 'eth_syncing', 'eth_mining',
+  ]);
+  const ALWAYS_BLOCKED_RPC_METHODS = new Set([
     'hardhat_impersonateAccount', 'hardhat_stopImpersonatingAccount', 'hardhat_setBalance',
     'hardhat_setCode', 'hardhat_setStorageAt', 'hardhat_reset', 'evm_setNextBlockTimestamp',
-    'anvil_impersonateAccount', 'anvil_setBalance', 'eth_sendTransaction',
+    'anvil_impersonateAccount', 'anvil_setBalance', 'eth_sendTransaction', 'eth_sign',
   ]);
+
+  function hasBossOrStrictLoopbackPermission(req) {
+    const rawIp = String(req?.socket?.remoteAddress || '');
+    const ip = rawIp.startsWith('::ffff:') ? rawIp.slice(7) : rawIp;
+    const hasForwarded = Boolean(req?.headers?.['x-forwarded-for'] || req?.headers?.['x-real-ip'] || req?.headers?.['cf-connecting-ip']);
+    if ((ip === '127.0.0.1' || ip === '::1') && !hasForwarded) return true;
+    try {
+      const authHdr = String(req?.headers?.authorization || '').trim();
+      const deedHdr = String(req?.headers?.['x-provadia-deed-token'] || req?.headers?.['x-provadia-session'] || '').trim();
+      let tok = authHdr.toLowerCase().startsWith('bearer ') ? authHdr.slice(7).trim() : deedHdr;
+      if (!tok && req?.headers?.cookie) {
+        const m = String(req.headers.cookie).match(/(?:^|;\s*)prv_sovereign_session=([^;]+)/);
+        if (m) tok = decodeURIComponent(m[1].trim());
+      }
+      if (!tok || !tok.startsWith('PRVSESS.')) return false;
+      const parts = tok.split('.');
+      if (parts.length !== 3) return false;
+      const vaultRaw = fs.existsSync('/etc/provadia/sovereign_auth_vault.json')
+        ? JSON.parse(fs.readFileSync('/etc/provadia/sovereign_auth_vault.json', 'utf8'))
+        : null;
+      if (!vaultRaw?.hmacSessionKeyHex) return false;
+      const cryptoMod = process.getBuiltinModule('node:crypto');
+      const expSig = cryptoMod.createHmac('sha256', Buffer.from(vaultRaw.hmacSessionKeyHex, 'hex')).update(parts[1], 'utf8').digest();
+      const pad = parts[2].replace(/-/g, '+').replace(/_/g, '/');
+      const actSig = Buffer.from(pad + '='.repeat((4 - (pad.length % 4)) % 4), 'base64');
+      if (actSig.length !== expSig.length || !cryptoMod.timingSafeEqual(actSig, expSig)) return false;
+      const pPad = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(Buffer.from(pPad + '='.repeat((4 - (pPad.length % 4)) % 4), 'base64').toString('utf8'));
+      if (!payload || payload.iss !== 'provadia-v29-vault' || Number(payload.exp || 0) <= Date.now()) return false;
+      if (payload.role === 'BOSS') {
+        return Boolean(vaultRaw.boss && Number(vaultRaw.boss.sessionEpoch) === Number(payload.epoch));
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
   const rpcProxy = http.createServer((req, res) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Provadia-Deed-Token, X-Provadia-Session');
     if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
     if (req.method === 'GET') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -175,6 +222,7 @@ async function run() {
         symbol: 'PRV',
         founderOwner: FOUNDER_OWNER,
         persistent: true,
+        publicRpcMode: 'READ_ONLY_UNLESS_BOSS_AUTHENTICATED',
         persistedTxCount: persistenceState.persistedTxCount,
         replayedOnBootCount: persistenceState.replayedOnBootCount,
         poolInitialized: persistenceState.poolInitialized,
@@ -188,11 +236,32 @@ async function run() {
       try {
         const raw = Buffer.concat(chunks).toString('utf-8');
         const parsed = JSON.parse(raw);
-        const list = Array.isArray(parsed) ? parsed : [parsed];
+        const isBatch = Array.isArray(parsed);
+        const list = isBatch ? parsed : [parsed];
+        const bossOrLocal = hasBossOrStrictLoopbackPermission(req);
         for (const call of list) {
-          if (BLOCKED_RPC_METHODS.has(call?.method)) {
+          const m = String(call?.method || '');
+          if (ALWAYS_BLOCKED_RPC_METHODS.has(m) || /^(hardhat|anvil|evm|personal)_/.test(m)) {
             res.writeHead(403, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ jsonrpc: '2.0', id: call?.id ?? null, error: { code: -32601, message: `Method ${call.method} disabled on public PROVADIA RPC` } }));
+            res.end(JSON.stringify({ jsonrpc: '2.0', id: call?.id ?? null, error: { code: -32601, message: `Method ${m} disabled on PROVADIA RPC` } }));
+            return;
+          }
+          if (!bossOrLocal && m === 'eth_accounts') {
+            const masked = list.map((c) => ({ jsonrpc: '2.0', id: c?.id ?? null, result: [] }));
+            res.writeHead(200, { 'Content-Type': 'application/json', 'X-Provadia-Access-Law': 'PUBLIC_ACCOUNTS_MASKED' });
+            res.end(JSON.stringify(isBatch ? masked : masked[0]));
+            return;
+          }
+          if (!bossOrLocal && !PUBLIC_READONLY_RPC_METHODS.has(m)) {
+            res.writeHead(403, { 'Content-Type': 'application/json', 'X-Provadia-Access-Law': 'BOSS_SECRET_PASSWORD_REQUIRED' });
+            res.end(JSON.stringify({
+              jsonrpc: '2.0',
+              id: call?.id ?? null,
+              error: {
+                code: -32003,
+                message: `ERR_ACCESS_LAW_BOSS_PERMISSION_REQUIRED: Method ${m} requires Founder permission behind the secret password. Public visitors cannot invest in or mutate Chain 777111 contracts.`,
+              },
+            }));
             return;
           }
         }

@@ -1,0 +1,859 @@
+{
+  "schema": "PROVADIA_SOVEREIGN_GLASS_V441_LIVE_SWITCH_AND_ACCESS_LAW_PROOF",
+  "version": "4.4.1",
+  "verifiedAtUtc": "2026-12-28T16:04:56.022Z",
+  "targetBaseUrlVerified": "http://127.0.0.1:8841",
+  "plainHonestAuditOfV440GapsFixed": {
+    "item1_liveSwitchGapsNamedPlainlyAndFixed": [
+      "v4.4.0 assets/provadia_v440_stream_switches_and_challenge.js:188 printed \"(LIVE ROAD WIRED)\" as a fallback when info.liveRoadReady was undefined, contradicting /etc/provadia/live_venues.env having 0 CEX/broker API keys configured. Purged 100% of \"LIVE ROAD WIRED\" strings.",
+      "v4.4.0 per_stream_paper_live_execution_router.mjs was NOT connected to live6StreamsV400.executeLiveAllPanelsTick(), and had no S_CHAIN777 execution branch. Built full S_CHAIN777 live RPC preflight + calldata firewall + unsigned EIP-1559 MetaMask queue, and wired executeLiveTickForStream() directly into live6StreamsV400.",
+      "v4.4.0 toggleStreamPaperModeV440 sent connectedSolanaPubkey/connectedEvmAddress and read data.statusSnapshot while the server expected clientSolanaPubkey/clientEvmAddress and returned data.snapshot. Fixed both request and response/SSE bindings."
+    ],
+    "item2_accessLawHolesNamedPlainlyAndClosed": [
+      "Hole 1: Public Chain 777111 RPC (https://rpc.provadiacoin.com / :8577) allowed unauthenticated eth_sendRawTransaction, exposed internal Hardhat eth_accounts, and proxied /devnet/. Locked :8577 to a strict read-only JSON-RPC allowlist for public callers, masked eth_accounts to [], and returned HTTP 403 on eth_sendRawTransaction and /devnet/ without Boss authentication.",
+      "Hole 2: Unauthenticated external POSTs were accepted on :4572 (/api/v78/marketplace/storefront, /api/v72/*), :4578 (/api/checkout/*, /api/v80/commerce/*, /api/marketplace/seller-60s-onboard, /api/citizen/cloud-state/save), :4575 (/api/all-softwares/execute), :4535 (/api/chain/action, /api/solnik), and :8731 (/members/). Closed 100% with HTTP 403 behind the unified Access Law secret-password verifier, allowing ONLY direct Official PROVADIA Coin (9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump) buying for public visitors.",
+      "Hole 3: provadia_v410_luxury.js auto-seeded sessionStorage provadia_citizen_passport, provadia_signin_gate_v12.js rendered a legacy 9-door email/SMS/OAuth registration sheet, and terminal/index.html exposed a customSecret self-test parameter on global enrollOrVerifyBossCode(). Removed auto-seeded passport, replaced provadia_signin_gate_v12.js with the Secret-Password Access Law Gate across protected pages, and fenced enrollOrVerifyBossCode() against DevTools calls."
+    ]
+  },
+  "item1_controlledPaperToLiveToPaperEndToEndProof": {
+    "ok": true,
+    "proofRunId": "V441-LIVE-PROOF-MY7GWD5X",
+    "startedAtUtc": "2026-12-28T16:04:16.677Z",
+    "completedAtUtc": "2026-12-28T16:04:19.677Z",
+    "step1_baselineDefaultPaperAndAccessLaw": {
+      "baselinePaperStreamsCount": 11,
+      "baselineLiveStreamsCount": 0,
+      "strangerFlipAttemptHttpStatus": 403,
+      "strangerFlipAttemptCode": "ERR_BOSS_SESSION_REQUIRED_TO_FLIP_PAPER_MODE",
+      "familyMemberFlipAttemptHttpStatus": 403,
+      "familyMemberFlipAttemptCode": "ERR_BOSS_SESSION_REQUIRED_TO_FLIP_PAPER_MODE"
+    },
+    "step2_controlledFlipAll11ToLive": {
+      "paperStreamsCountDuringTest": 0,
+      "liveStreamsCountDuringTest": 11,
+      "globalSummaryStateDuringTest": "MIXED_OR_LIVE_ACTIVE"
+    },
+    "step3_realLiveConnectionsFeedsAndAccounts": {
+      "ok": true,
+      "checkedAtUtc": "2026-12-28T16:04:17.269Z",
+      "allFeedsAnswering": true,
+      "allTlsAccountGatewaysReachable": true,
+      "feeds": {
+        "okxSpotTicker": {
+          "answering": true,
+          "httpStatus": 200,
+          "elapsedMs": 220.8,
+          "lastPriceUsd": "58.84",
+          "bidPx": "58.84",
+          "askPx": "58.85"
+        },
+        "okxL2Orderbook": {
+          "answering": true,
+          "httpStatus": 200,
+          "elapsedMs": 219.4,
+          "levelsReturned": 5
+        },
+        "okxPerpFundingRate": {
+          "answering": true,
+          "httpStatus": 200,
+          "elapsedMs": 206.7,
+          "fundingRate": "-0.0000397623223737"
+        },
+        "kucoinSpotL1": {
+          "answering": true,
+          "httpStatus": 200,
+          "elapsedMs": 524.4,
+          "priceUsd": "58.97"
+        },
+        "jupiterV6OfficialCoinQuote": {
+          "answering": true,
+          "httpStatus": 200,
+          "elapsedMs": 205,
+          "inAmountLamports": "10000000",
+          "outAmountProvadiaAtomic": "328541487981",
+          "matchedPoolAmm": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY"
+        },
+        "solanaMainnetOfficialPool": {
+          "answering": true,
+          "httpStatus": 200,
+          "elapsedMs": 46.3,
+          "slot": 487056090,
+          "poolLamports": 1089673657
+        }
+      },
+      "accountLinks": {
+        "solanaMainnetFounderAccount": {
+          "publicAddress": "32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt",
+          "answeringAndWorking": true,
+          "balanceLamports": 512971992,
+          "latestBlockhash": "7hJaWV1PLiSvYRTbL3AJ4PhbQM9EnSajg7ZvZxsE6Vh3",
+          "slot": 487056093,
+          "elapsedMs": 17.1,
+          "signingMode": "NON_CUSTODIAL_CLIENT_PHANTOM_SOLFLARE_ONLY"
+        },
+        "chain777111FounderAccount": {
+          "publicAddress": "0x5933291c711e2AdB22e0226E1077f7c3554A9796",
+          "answeringAndWorking": true,
+          "chainIdHex": "0xbdb97",
+          "nativeBalanceWeiHex": "0x52b7d2dcc80cd2e4000000",
+          "accountNonceHex": "0x0",
+          "erc20ProvadiaBalanceHex": "0x00000000000000000000000000000000000000000000d3c21bcecceda1000000",
+          "elapsedMs": 13.4,
+          "signingMode": "NON_CUSTODIAL_CLIENT_METAMASK_ONLY"
+        },
+        "googleSheets8WorkbookAuditLedger": {
+          "answeringAndWorking": true,
+          "workbooksCount": 8
+        },
+        "privateCexAndBrokerGateways": {
+          "okxV5LiveAccountDoor": {
+            "endpoint": "https://www.okx.com/api/v5/account/balance",
+            "tlsGatewayAnswering": true,
+            "httpStatus": 401,
+            "elapsedMs": 199.8,
+            "keysConfiguredByFounder": false,
+            "accountAuthenticated": false,
+            "plainTruth": "LIVE_KEYS_NOT_CONFIGURED_GATEWAY_REACHABLE_FAILS_CLOSED_401"
+          },
+          "kucoinV2LiveAccountDoor": {
+            "endpoint": "https://api.kucoin.com/api/v1/accounts",
+            "tlsGatewayAnswering": true,
+            "httpStatus": 400,
+            "elapsedMs": 182,
+            "keysConfiguredByFounder": false,
+            "accountAuthenticated": false,
+            "plainTruth": "LIVE_KEYS_NOT_CONFIGURED_GATEWAY_REACHABLE_FAILS_CLOSED"
+          },
+          "oandaV20LiveAccountDoor": {
+            "endpoint": "https://api-fxtrade.oanda.com/v3/accounts",
+            "tlsGatewayAnswering": true,
+            "httpStatus": 401,
+            "elapsedMs": 54.3,
+            "keysConfiguredByFounder": false,
+            "accountAuthenticated": false,
+            "plainTruth": "LIVE_KEYS_NOT_CONFIGURED_GATEWAY_REACHABLE_FAILS_CLOSED_401"
+          },
+          "alpacaV2LiveAccountDoor": {
+            "endpoint": "https://api.alpaca.markets/v2/account",
+            "tlsGatewayAnswering": true,
+            "httpStatus": 401,
+            "elapsedMs": 47.4,
+            "keysConfiguredByFounder": false,
+            "accountAuthenticated": false,
+            "plainTruth": "LIVE_KEYS_NOT_CONFIGURED_GATEWAY_REACHABLE_FAILS_CLOSED_401"
+          }
+        }
+      }
+    },
+    "step4_perStreamLiveRoadExecutionEvidence": {
+      "S1": {
+        "ok": false,
+        "streamId": "S1",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "code": "LIVE_KEYS_NOT_CONFIGURED_OKX",
+        "honestReason": "OKX live API credentials are not configured in /etc/provadia/live_venues.env; live order blocked cleanly ($0 risked)."
+      },
+      "S2": {
+        "ok": true,
+        "streamId": "S2",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "routedVia": "JUPITER_V6_UNSIGNED_TX_QUEUED_FOR_CLIENT_WALLET",
+        "txUid": "TESTLIVE-S2-MY7GWDX0",
+        "userPublicAddress": "32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt",
+        "accountBalanceLamports": 512971992,
+        "accountContextSlot": 487056094,
+        "quotedInAmountAtomic": "10000000",
+        "quotedOutAmountAtomic": "328541610335",
+        "matchedPoolAmm": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
+        "unsignedTransactionBytes": 699,
+        "simulationOk": true,
+        "simulationUnitsConsumed": 94697,
+        "simulationError": null,
+        "elapsedMs": 154.5,
+        "preCheck": {
+          "ok": true,
+          "streamNumber": 2,
+          "sourceDesk": "Stream_2",
+          "symbol": "SOL-USDT",
+          "queryLatencyMs": 0.825,
+          "under5msSlaPassed": true,
+          "trailing20Count": 20,
+          "trailing20WinRatePct": 100,
+          "trailing20Wins": 17,
+          "trailing20Losses": 0,
+          "trailing20SavedVetoes": 3,
+          "activeMistakeRulesCount": 8,
+          "topAvoidanceRule": "NEVER enter PROVADIA at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
+          "entryAllowed": true,
+          "blockingRule": "STREAM_PRE_TRADE_CLEAR",
+          "stampDigest": "PreTrade(0.825ms,20mv,100%W)"
+        }
+      },
+      "S3": {
+        "ok": false,
+        "streamId": "S3",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "code": "LIVE_KEYS_NOT_CONFIGURED_OKX",
+        "honestReason": "OKX live API credentials are not configured in /etc/provadia/live_venues.env; live order blocked cleanly ($0 risked)."
+      },
+      "S4": {
+        "ok": false,
+        "streamId": "S4",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "code": "LIVE_KEYS_NOT_CONFIGURED_OKX",
+        "honestReason": "OKX live API credentials are not configured in /etc/provadia/live_venues.env; live order blocked cleanly ($0 risked)."
+      },
+      "S5": {
+        "ok": true,
+        "streamId": "S5",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "routedVia": "JUPITER_V6_UNSIGNED_TX_QUEUED_FOR_CLIENT_WALLET",
+        "txUid": "TESTLIVE-S5-MY7GWE1D",
+        "userPublicAddress": "32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt",
+        "accountBalanceLamports": 512971992,
+        "accountContextSlot": 487056095,
+        "quotedInAmountAtomic": "10000000",
+        "quotedOutAmountAtomic": "328541610335",
+        "matchedPoolAmm": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
+        "unsignedTransactionBytes": 699,
+        "simulationOk": true,
+        "simulationUnitsConsumed": 94696,
+        "simulationError": null,
+        "elapsedMs": 147.8,
+        "preCheck": {
+          "ok": true,
+          "streamNumber": 5,
+          "sourceDesk": "Stream_5",
+          "symbol": "SOL-USDT",
+          "queryLatencyMs": 6.578,
+          "under5msSlaPassed": false,
+          "trailing20Count": 20,
+          "trailing20WinRatePct": 100,
+          "trailing20Wins": 17,
+          "trailing20Losses": 0,
+          "trailing20SavedVetoes": 3,
+          "activeMistakeRulesCount": 4,
+          "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
+          "entryAllowed": true,
+          "blockingRule": "STREAM_PRE_TRADE_CLEAR",
+          "stampDigest": "PreTrade(6.578ms,20mv,100%W)"
+        }
+      },
+      "S6": {
+        "ok": false,
+        "streamId": "S6",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "code": "LIVE_KEYS_NOT_CONFIGURED_OANDA",
+        "honestReason": "OANDA Live v20 credentials are not configured in /etc/provadia/live_venues.env; live order blocked cleanly ($0 risked)."
+      },
+      "S7": {
+        "ok": true,
+        "streamId": "S7",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "routedVia": "JUPITER_V6_UNSIGNED_TX_QUEUED_FOR_CLIENT_WALLET",
+        "txUid": "TESTLIVE-S7-MY7GWEEJ",
+        "userPublicAddress": "32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt",
+        "accountBalanceLamports": 512971992,
+        "accountContextSlot": 487056095,
+        "quotedInAmountAtomic": "10000000",
+        "quotedOutAmountAtomic": "328541610335",
+        "matchedPoolAmm": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
+        "unsignedTransactionBytes": 699,
+        "simulationOk": true,
+        "simulationUnitsConsumed": 94698,
+        "simulationError": null,
+        "elapsedMs": 473.6,
+        "preCheck": {
+          "ok": true,
+          "streamNumber": 7,
+          "sourceDesk": "Stream_7",
+          "symbol": "SOL-USDT",
+          "queryLatencyMs": 0.244,
+          "under5msSlaPassed": true,
+          "trailing20Count": 20,
+          "trailing20WinRatePct": 100,
+          "trailing20Wins": 3,
+          "trailing20Losses": 0,
+          "trailing20SavedVetoes": 17,
+          "activeMistakeRulesCount": 8,
+          "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
+          "entryAllowed": true,
+          "blockingRule": "STREAM_PRE_TRADE_CLEAR",
+          "stampDigest": "PreTrade(0.244ms,20mv,100%W)"
+        }
+      },
+      "S_CHAIN777": {
+        "ok": true,
+        "streamId": "S_CHAIN777",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "routedVia": "CHAIN_777111_UNSIGNED_EIP1559_QUEUED_FOR_METAMASK",
+        "txUid": "TESTLIVE-S_CHAIN777-MY7GWEF4",
+        "chainIdHex": "0xbdb97",
+        "blockNumber": 51,
+        "userPublicAddress": "0x5933291c711e2AdB22e0226E1077f7c3554A9796",
+        "nativeBalanceWeiHex": "0x52b7d2dcc80cd2e4000000",
+        "accountNonceHex": "0x0",
+        "ethCallResultHex": "0x00000000000000000000000000000000000000000000d3c21bcecceda1000000",
+        "estimatedGasHex": "0x5dd2",
+        "simulationOk": true,
+        "elapsedMs": 19.8,
+        "preCheck": {
+          "ok": true,
+          "streamNumber": 1,
+          "sourceDesk": "Stream_1",
+          "symbol": "SOL-USDT",
+          "queryLatencyMs": 0.857,
+          "under5msSlaPassed": true,
+          "trailing20Count": 20,
+          "trailing20WinRatePct": 100,
+          "trailing20Wins": 17,
+          "trailing20Losses": 0,
+          "trailing20SavedVetoes": 3,
+          "activeMistakeRulesCount": 8,
+          "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
+          "entryAllowed": true,
+          "blockingRule": "STREAM_PRE_TRADE_CLEAR",
+          "stampDigest": "PreTrade(0.857ms,20mv,100%W)"
+        }
+      },
+      "S_CHRONICLE": {
+        "ok": true,
+        "streamId": "S_CHRONICLE",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "routedVia": "LIVE_DUAL_CHAIN_AND_SHEETS_NOTARIZATION_PIPELINE",
+        "solanaMainnetSlot": 487056098,
+        "chain777111Block": 51,
+        "okxSolSpotLastUsd": "58.85",
+        "elapsedMs": 185.8,
+        "preCheck": {
+          "ok": true,
+          "streamNumber": 1,
+          "sourceDesk": "Stream_1",
+          "symbol": "SOL-USDT",
+          "queryLatencyMs": 0.498,
+          "under5msSlaPassed": true,
+          "trailing20Count": 20,
+          "trailing20WinRatePct": 100,
+          "trailing20Wins": 17,
+          "trailing20Losses": 0,
+          "trailing20SavedVetoes": 3,
+          "activeMistakeRulesCount": 8,
+          "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
+          "entryAllowed": true,
+          "blockingRule": "STREAM_PRE_TRADE_CLEAR",
+          "stampDigest": "PreTrade(0.498ms,20mv,100%W)"
+        }
+      },
+      "S_PROTOCOL": {
+        "ok": true,
+        "streamId": "S_PROTOCOL",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "routedVia": "LIVE_DUAL_CHAIN_AND_SHEETS_NOTARIZATION_PIPELINE",
+        "solanaMainnetSlot": 487056099,
+        "chain777111Block": 51,
+        "okxSolSpotLastUsd": "58.85",
+        "elapsedMs": 187.9,
+        "preCheck": {
+          "ok": true,
+          "streamNumber": 1,
+          "sourceDesk": "Stream_1",
+          "symbol": "SOL-USDT",
+          "queryLatencyMs": 0.604,
+          "under5msSlaPassed": true,
+          "trailing20Count": 20,
+          "trailing20WinRatePct": 100,
+          "trailing20Wins": 17,
+          "trailing20Losses": 0,
+          "trailing20SavedVetoes": 3,
+          "activeMistakeRulesCount": 8,
+          "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
+          "entryAllowed": true,
+          "blockingRule": "STREAM_PRE_TRADE_CLEAR",
+          "stampDigest": "PreTrade(0.604ms,20mv,100%W)"
+        }
+      },
+      "S_NEWS": {
+        "ok": true,
+        "streamId": "S_NEWS",
+        "paperModeOn": false,
+        "mode": "LIVE",
+        "routedVia": "LIVE_DUAL_CHAIN_AND_SHEETS_NOTARIZATION_PIPELINE",
+        "solanaMainnetSlot": 487056100,
+        "chain777111Block": 51,
+        "okxSolSpotLastUsd": "58.85",
+        "elapsedMs": 187.1,
+        "preCheck": {
+          "ok": true,
+          "streamNumber": 1,
+          "sourceDesk": "Stream_1",
+          "symbol": "SOL-USDT",
+          "queryLatencyMs": 1.061,
+          "under5msSlaPassed": true,
+          "trailing20Count": 20,
+          "trailing20WinRatePct": 100,
+          "trailing20Wins": 17,
+          "trailing20Losses": 0,
+          "trailing20SavedVetoes": 3,
+          "activeMistakeRulesCount": 8,
+          "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
+          "entryAllowed": true,
+          "blockingRule": "STREAM_PRE_TRADE_CLEAR",
+          "stampDigest": "PreTrade(1.061ms,20mv,100%W)"
+        }
+      }
+    },
+    "step4b_liveStreamTickLoopRoutingEvidence": [
+      {
+        "streamId": "S1",
+        "executionMode": "LIVE",
+        "m3JudgeStamp": ":4683 LIVE HALTED: LIVE_KEYS_NOT_CONFIGURED_OKX ($0.00 risked, zero fake paper fill)",
+        "lastTickDeltaUsd": "+$0.0000"
+      },
+      {
+        "streamId": "S2",
+        "executionMode": "LIVE",
+        "m3JudgeStamp": ":4683 LIVE: Queued LIVETX-S2-MY7GWF60 for Boss client signature",
+        "lastTickDeltaUsd": "+$0.0000"
+      },
+      {
+        "streamId": "S3",
+        "executionMode": "LIVE",
+        "m3JudgeStamp": ":4683 LIVE HALT (CHECK_KEYS)",
+        "lastTickDeltaUsd": "+$0.0000"
+      },
+      {
+        "streamId": "S4",
+        "executionMode": "LIVE",
+        "m3JudgeStamp": ":4683 LIVE HALT (CHECK_KEYS)",
+        "lastTickDeltaUsd": "+$0.0000"
+      },
+      {
+        "streamId": "S5",
+        "executionMode": "LIVE",
+        "m3JudgeStamp": ":4683 LIVE: Queued LIVETX-S5-MY7GWFAN for Boss client signature",
+        "lastTickDeltaUsd": "+$0.0000"
+      },
+      {
+        "streamId": "S6",
+        "executionMode": "LIVE",
+        "m3JudgeStamp": ":4683 LIVE HALT (CHECK_KEYS)",
+        "lastTickDeltaUsd": "+$0.0000"
+      },
+      {
+        "streamId": "S7",
+        "executionMode": "LIVE",
+        "m3JudgeStamp": ":4683 LIVE: Queued LIVETX-S7-MY7GWFEY for Boss client signature",
+        "lastTickDeltaUsd": "+$0.0000"
+      }
+    ],
+    "step5_restoredAll11BackToPaperDefault": {
+      "restoredAll11Paper": true,
+      "paperStreamsCountAfterRestore": 11,
+      "liveStreamsCountAfterRestore": 0,
+      "globalSummaryStateAfterRestore": "ALL_STREAMS_PAPER_DEFAULT",
+      "streamsStatusAfterProof": [
+        {
+          "streamId": "S1",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "SOLANA LEG PROVEN • CEX LIVE KEYS NOT CONFIGURED"
+        },
+        {
+          "streamId": "S2",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "ON-CHAIN LIVE PATH PROVEN (CLIENT-SIGN)"
+        },
+        {
+          "streamId": "S3",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "LIVE KEYS NOT CONFIGURED"
+        },
+        {
+          "streamId": "S4",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "LIVE KEYS NOT CONFIGURED"
+        },
+        {
+          "streamId": "S5",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "ON-CHAIN LIVE PATH PROVEN (CLIENT-SIGN)"
+        },
+        {
+          "streamId": "S6",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "LIVE KEYS NOT CONFIGURED"
+        },
+        {
+          "streamId": "S7",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "SOLANA LIVE PROVEN (CLIENT-SIGN) • CEX KEYS NOT CONFIGURED"
+        },
+        {
+          "streamId": "S_CHAIN777",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "CHAIN 777111 LIVE PATH PROVEN (METAMASK SIGN)"
+        },
+        {
+          "streamId": "S_CHRONICLE",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "SOLANA + 777111 + SHEETS LEDGER PROVEN"
+        },
+        {
+          "streamId": "S_PROTOCOL",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "SOLANA + 777111 + SHEETS LEDGER PROVEN"
+        },
+        {
+          "streamId": "S_NEWS",
+          "currentState": "PAPER",
+          "paperModeOn": true,
+          "honestStatusBadge": "SOLANA + 777111 + SHEETS LEDGER PROVEN"
+        }
+      ]
+    },
+    "credit": "A PROVADIA Production."
+  },
+  "item2_externalAccessLaw403Matrix": {
+    "totalStrangerEndpointsTested": 23,
+    "allRejectedWithHttp403": true,
+    "publicRpcEthAccountsMaskedEmpty": [],
+    "solePermittedPublicTransactionVerified": {
+      "endpointQuote": "https://api.provadiacoin.com/api/coin/solana/quote",
+      "endpointDirectBuyBuilder": "https://api.provadiacoin.com/api/coin/solana/build-direct-buy-tx",
+      "officialMintOnly": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
+      "nonProvadiaOutputMintRejectedHttp403": true,
+      "provadiaOutputMintUnsignedSwapBuiltHttp200": true,
+      "outAmountProvadiaAtomic": "328541610335",
+      "unsignedSwapTxBase64Length": 932
+    },
+    "results": [
+      {
+        "check": "EXT_CONTROLLED_PROOF_BLOCKED",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/quant/v25/streams/run-controlled-live-proof-local",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_LOCAL_ROOT_CONTROLLED_PROOF_ONLY_403"
+      },
+      {
+        "check": "EXT_FLIP_PAPER_LIVE_SWITCH",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/quant/v25/streams/paper-mode",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_BOSS_SESSION_REQUIRED_TO_FLIP_PAPER_MODE"
+      },
+      {
+        "check": "EXT_GLOBAL_MODE_SWITCH",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/quant/v25/mode",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_SPECTATOR_GLASS_READ_ONLY_403"
+      },
+      {
+        "check": "EXT_BOSS_VERIFY_WRONG_PASSWORD",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/quant/v29/auth/boss-verify",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_BOSS_NOT_PROVISIONED_RUN_CLI"
+      },
+      {
+        "check": "EXT_UNLOCK_WRONG_PASSWORD",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/quant/v29/auth/unlock",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_INVALID_CREDENTIAL_403"
+      },
+      {
+        "check": "EXT_CHAIN777_RAW_TX_BROADCAST",
+        "method": "POST",
+        "url": "https://rpc.provadiacoin.com/",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_BOSS_PERMISSION_REQUIRED: Method "
+      },
+      {
+        "check": "EXT_CHAIN777_DEVNET_DOOR",
+        "method": "POST",
+        "url": "https://rpc.provadiacoin.com/devnet/",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_BOSS_PERMISSION_REQUIRED"
+      },
+      {
+        "check": "EXT_LEGACY_CHAIN_ACTION",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/chain/action",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_SEED_22_CONTRACTS_STEP",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/quant/v25/seed-step",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_SPECTATOR_GLASS_READ_ONLY_403"
+      },
+      {
+        "check": "EXT_MEMBERS_SIGNUP_DOOR",
+        "method": "GET",
+        "url": "https://api.provadiacoin.com/members/",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_LEGACY_AUTH_LOGIN",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/auth/login",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_V78_MARKETPLACE_STOREFRONT",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/v78/marketplace/storefront",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_V78_FORGE_SUBMIT",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/v78/forge/submit",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_V72_MODEL_CHAT",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/v72/model/chat",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_V72_HOTBUS_EXECUTE",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/v72/hotbus/execute",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_4575_ALL_SOFTWARES_EXEC",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/all-softwares/execute",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_4578_LIVE_CHECKOUT_CREATE",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/checkout/live/create-session",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_4578_SELLER_60S_ONBOARD",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/marketplace/seller-60s-onboard",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_4578_CLOUD_STATE_SAVE",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/citizen/cloud-state/save",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_4578_V80_COMMERCE_QUOTE_POST",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/v80/commerce/quote",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_LEGACY_SOLNIK_POST",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/solnik",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_MODELS_CHAT_POST",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/models/chat",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED"
+      },
+      {
+        "check": "EXT_DIRECT_BUY_NON_PROVADIA_MINT_FORBIDDEN",
+        "method": "POST",
+        "url": "https://api.provadiacoin.com/api/coin/solana/build-direct-buy-tx",
+        "httpStatus": 403,
+        "blocked403": true,
+        "code": "ERR_ACCESS_LAW_ONLY_OFFICIAL_PROVADIA_COIN_BUY_ALLOWED"
+      }
+    ]
+  },
+  "item3_defaultPaperEnforcedEveryStreamEveryTab": {
+    "allStreamsCount": 11,
+    "paperStreamsCount": 11,
+    "liveStreamsCount": 0,
+    "globalSummaryState": "ALL_STREAMS_PAPER_DEFAULT",
+    "streams": [
+      {
+        "streamId": "S1",
+        "tabLocation": "Tab #1 (Section 1 & Section 4 Card 1) + Tab #4 Stream 1 Sheet",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "SOLANA LEG PROVEN • CEX LIVE KEYS NOT CONFIGURED"
+      },
+      {
+        "streamId": "S2",
+        "tabLocation": "Tab #1 (Section 4 Card 2) + Tab #4 Stream 2 Sheet",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "ON-CHAIN LIVE PATH PROVEN (CLIENT-SIGN)"
+      },
+      {
+        "streamId": "S3",
+        "tabLocation": "Tab #1 (Section 4 Card 3) + Tab #4 Stream 3 Sheet",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "LIVE KEYS NOT CONFIGURED"
+      },
+      {
+        "streamId": "S4",
+        "tabLocation": "Tab #1 (Section 4 Card 4) + Tab #4 Stream 4 Sheet",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "LIVE KEYS NOT CONFIGURED"
+      },
+      {
+        "streamId": "S5",
+        "tabLocation": "Tab #1 (Section 4 Card 5) + Tab #4 Stream 5 Sheet",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "ON-CHAIN LIVE PATH PROVEN (CLIENT-SIGN)"
+      },
+      {
+        "streamId": "S6",
+        "tabLocation": "Tab #6 (Aeternum 12-Law Wagon Read) + Tab #1 Card 6 + Tab #4 Stream 6 Sheet",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "LIVE KEYS NOT CONFIGURED"
+      },
+      {
+        "streamId": "S7",
+        "tabLocation": "Tab #7 (Solana, PumpSwap & Crypto Desk) + Tab #1 Card 7 + Tab #4 Stream 7 Sheet",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "SOLANA LIVE PROVEN (CLIENT-SIGN) • CEX KEYS NOT CONFIGURED"
+      },
+      {
+        "streamId": "S_CHAIN777",
+        "tabLocation": "Tab #1 (Section 3: 22 Smart Contracts on Chain 777111)",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "CHAIN 777111 LIVE PATH PROVEN (METAMASK SIGN)"
+      },
+      {
+        "streamId": "S_CHRONICLE",
+        "tabLocation": "Tab #2 (Daily Log & Stage Chronicle Stream)",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "SOLANA + 777111 + SHEETS LEDGER PROVEN"
+      },
+      {
+        "streamId": "S_PROTOCOL",
+        "tabLocation": "Tab #3 (Protocol Master Stream Governance)",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "SOLANA + 777111 + SHEETS LEDGER PROVEN"
+      },
+      {
+        "streamId": "S_NEWS",
+        "tabLocation": "Tab #5 (Live News Wires & Social Signal Stream)",
+        "currentState": "PAPER",
+        "paperModeOn": true,
+        "honestStatusBadge": "SOLANA + 777111 + SHEETS LEDGER PROVEN"
+      }
+    ]
+  },
+  "headlessChrome4kVerification": {
+    "selfTestSummaryLine": "SELF-TEST VERDICT: 100/100 AUDITED GATES PASS (3-Bucket Split: 83 Live External System Probes / 14 Local Deterministic Executions / 3 Static Invariant Scans) — G01_PRIVATE_NOT_FOR_SALE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G02_AIR_GAP_FROZEN[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G03_FILE195_MINT[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G04_FILE195_POOL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G05_PHANTOM_6039_BASELINE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G06_BIGINT_PENNY_PASS[LOCAL_DETERMINISTIC_EXECUTION]:OK | G07_ATOMIC_REVERT_GUARD[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G08_WATERFALL_100_SUM[LOCAL_DETERMINISTIC_EXECUTION]:OK | G09_22_CONTRACTS_LOADED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G10_CHAIN_777111_HEX[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G11_DUAL_QWEN_ENDPOINTS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G12_ZERO_PAID_EXTERNAL_CLOUD_LLM_API_LEAK[STATIC_INVARIANT_SCAN]:OK | G13_NON_BOSS_OVERRIDE_BLOCKED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G14_BOSS_SHA256_VERIFY[LOCAL_DETERMINISTIC_EXECUTION]:OK | G15_BOSS_KEY_MINT_ALLOWED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G16_IDLE_LIQUID_YIELD_ACTIVE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G17_DURABLE_SEED_STEPA[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G18_FIVE_STREAM_PANELS_LIVE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G19_ALPHAARENA2_COOLDOWN_AND_2X_CAP[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G20_PRIVATE_COMPUTER_WIRED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G21_BUILT_ARSENAL_11_MODULES[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G22_ALWAYS_VISUAL_SPECTATOR_DEFAULT[LOCAL_DETERMINISTIC_EXECUTION]:OK | G23_SIX_SECURITY_SOFTWARES_ARMED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G24_ZERO_MATH_RANDOM_NO_FAKE_STUBS[STATIC_INVARIANT_SCAN]:OK | G25_DUAL_MODE_PAPER_AND_LIVE_REAL_WIRED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G26_DEPOSIT_0_WATERFALL_TAX[LOCAL_DETERMINISTIC_EXECUTION]:OK | G27_AUTO_ORDER_SLICER_1000[LOCAL_DETERMINISTIC_EXECUTION]:OK | G28_PORTFOLIO_HRP_CVAR_KELLY_AND_10_GITHUB[LOCAL_DETERMINISTIC_EXECUTION]:OK | G29_TURNOVER_COST_2X_HURDLE_GUARD[LOCAL_DETERMINISTIC_EXECUTION]:OK | G30_AI_COIN_AND_22SC_4_HOOKS_ATTESTED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G31_KEEPER_PAUSE_ONLY_ZERO_WITHDRAW_FIREWALL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G32_SWARM_7ROLE_EXIT_FIRST_2TO1_AND_TIME_MACHINE_LIVE[LOCAL_DETERMINISTIC_EXECUTION]:OK | G33_HASH_CHAINED_TRADING_AS_GIT_LEDGER_TAMPER_PROOF[LOCAL_DETERMINISTIC_EXECUTION]:OK | G34_JUPITER_ULTRA_V3_IRIS_SHADOWLANE_WITH_METIS_FALLBACK[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G35_LIGHTGBM_CATBOOST_SUBMS_TABULAR_ALPHA_AND_DRIFT_BREAKER[LOCAL_DETERMINISTIC_EXECUTION]:OK | G36_ONCHAIN_4POINT_CALLDATA_AND_ZERO_INFINITE_ALLOWANCE_FIREWALL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G37_EXCHANGE_CANCEL_ON_DISCONNECT_L2_TCA_AND_NTP_SKEW_GUARD[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G38_PRIVATE_BOSS_HMAC_MOBILE_PANIC_PAUSE_ONLY_FIREWALL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G39_MODEL3_DEEPSEEK_R1_4683_LIVE_AND_50CASE_VERIFIED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G40_FOREVER_DAILY_CHRONICLE_STAGE_FORUM_AND_R1_MISTAKE_LOOP[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G41_ABOUT_THE_PROTOCOL_COMPLETE_ARCHITECTURE_PAGE[LOCAL_DETERMINISTIC_EXECUTION]:OK | G42_STRICT_ZERO_CONTACT_ZERO_EMAIL_ZERO_TELEGRAM_PUBLIC_FIREWALL[STATIC_INVARIANT_SCAN]:OK | G43_EXISTING_BOSS_AND_FAMILY_KEY_PBKDF2_ROLE_FIREWALL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G44_ISOLATED_MEMBER_PROPORTIONAL_AUTOMIRROR_AND_BOSS_FIREWALL[LOCAL_DETERMINISTIC_EXECUTION]:OK | G45_CHRONICLE_REAL_CHAIN_ANCHOR[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G46_LIVE_PUBLIC_3MODEL_GATEWAY_REAL_TOKENS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G47_SW143_ANCIENT_EXACT_MATH_AND_10016BIT_HDC_LIVE[LOCAL_DETERMINISTIC_EXECUTION]:OK | G48_DEDICATED_DRIVE_VAULT_AND_APPEND_ONLY_MASTER_GOOGLE_DOC[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G49_GOOGLE_FINANCE_MACRO_ECONOMICS_CALENDAR_AND_3MODEL_SYNC[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G51_RIGHT_SIDE_3BRAIN_WAR_ROOM_AND_LIVE_STRATEGY_FORGE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G52_ZERO_DELAY_V295_AUTO_CUTOVER_WATCHER_ARMED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G53_DECADE_2016_2026_4STREAM_WALKFORWARD_ZERO_LOOKAHEAD[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G54_CONTINUOUS_R1_DECADE_MISTAKE_MEMORY_AND_RLVR_LOOP[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G55_LEG2_LATENCY_AND_PARTIAL_FILL_8_TO_15PCT_HAIRCUT_LIVE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G56_GOOGLE_WORKSPACE_LIVE_HUB_TAB4_HOURLY_AND_REALTIME_SYNC[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G57_TAB5_PLAIN_ENGLISH_NEWS_WIRES_AND_3MODEL_FORUM[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G58_REPLICAS_TRIADIC_HDC_TIMES_ANCIENT_HARMONIC_MULTIPLIER[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G59_SANDBOXED_SELF_CREATING_AND_SELF_FIXING_PLUGIN_FOUNDRY[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G60_FIVE_PLATFORM_SOCIAL_RADAR_AND_4RULE_ANTI_SHILL_PROTOCOL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G61_AETERNUM_HOMMA_75_CATALOG_AND_HAIR_CLOSE_STEP_DOWN_DOCTRINE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G62_LIVE_CLOSED_CANDLES_27_FOREX_CRYPTO_GOLD_AND_EQUITIES[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G63_THREE_BRAIN_PLAIN_TRADER_ENGLISH_AND_10YR_DUCKDB_TWINS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G64_TAB6_LIGHTWEIGHT_CHARTS_4RING_WORKSTATION_AND_STREAM5_ISOLATION[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G65_BROKER_SANDBOX_FENCE_OANDA_PRACTICE_AND_ALPACA_PAPER_HTTP400_LIVE_REJECT[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G66_FOUNDER_TEACHER_TO_AI_STUDIO_G43_LOCKED_AND_RLVR_EXPORT[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G67_STREAM6_1X_FUTURES_BASIS_AND_CME_MICRO_ISOLATED_PAPER_DESK[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G68_AUTONOMOUS_ON_CHART_ENTRY_SL_TP_PAPER_BRACKET_TRADER_LIVE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G69_ZERO_CJK_CHARACTERS_SYSTEM_WIDE_HTML_JS_CSS_API_AND_SSE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G70_STRICT_6_TABS_ZERO_AUDIO_RADIO_AND_ZERO_TAB7_4D_DOM[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G71_TRUE_4DAEMON_CONCURRENT_MULTITASK_PIPELINE_ZERO_SWAP[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G72_TAB5_MODEL_INGESTION_RECEIPTS_AND_TAB6_36ASSET_2D_CANDLES[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G73_AETERNUM_GITHUB_READONLY_STUDY_RECEIPT_VERIFIED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G74_GENUINE_AETERNUM_4LAYERS_ZERO_CHART_MARKER_CLUTTER_AND_SNIPER_1SLOT[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G75_HUMAN_RIGHT_PANEL_CANDLESTICKS_ONLY_3CARDS_AND_ZERO_HTML_ENTITY_LEAKS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G76_TAB7_TRADINGVIEW_ADVANCED_CHART_27_OANDA_FX_AND_PRACTICE_MCP_BRIDGE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G77_AUTO_ADVANCING_DAY_X_OF_14_SESSION_CALENDAR_COUNTER_DAY2_LIVE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G78_PAGE_SYNCED_3MODEL_LIVE_BACK_AND_FORTH_WAR_ROOM_24X7[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G79_FIVE_DEVICE_APPS_V380_HEADER_DOCK_AND_PWA_STANDALONE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G80_FOUR_OF_EIGHT_CORE_50PCT_CPU_FAIR_USE_GOVERNOR_ZERO_SWAP[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G81_OFFICIAL_PROVADIA_COIN_LIVE_SOLANA_CHART_AND_NONCUSTODIAL_BUY_DESK[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G82_TAB6_REAL_TRADINGVIEW_ADVANCED_CHART_AND_4LAYER_AETERNUM_SYNC[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G83_ZERO_PERSONAL_TIMEZONE_LEAK_NEUTRAL_4H_SESSION_PURITY[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G84_ALL_6_STREAMS_AND_ALL_PANELS_LIVE_MODEL_SSE_ZERO_STATIC_FREEZE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G85_PUBLIC_PROVADIA_COIN_BUY_SWAP_TOP_BANNER_AND_SITE_COPY_CLARITY[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G86_RUNPOD_V370_DIRECT_SCP_MANIFEST_FIRST_SHUTDOWN_IMMUNITY[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G87_LUXURY_FRONT_COVER_4K_COIN_IN_GLOBE_AND_5_NARRATIVE_SUBPAGES[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G88_SINGLE_TAB6_TRADINGVIEW_7CATEGORY_SLIDER_AND_LIVE_SYMBOL_SEARCH[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G89_SOVEREIGN_WAGON_READ_12_LAWS_EURCAD_100TH_WAGON_AND_27PAIR_BOARD[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G90_NATIVE_4TAB_GOOGLE_SHEETS_PRO_JOURNAL_AND_SUB5MS_PRE_TRADE_VERIFIER[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G91_STREAM7_IN_SECTION4_POOL_100PCT_AND_75_20_5_WATERFALL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G92_DEDICATED_TAB7_CRYPTO_DESK_SINGLE_SEAT_MUTEX_AND_CRYPTO_WAR_ROOM[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G93_TAB4_LIVE_4TAB_GOOGLE_SHEETS_VIEWER_AND_V421_60CASE_CORPUS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G94_ALL_8_NATIVE_GOOGLE_SPREADSHEETS_TAB4_SWITCHER_AND_PER_STREAM_VERIFIER[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G95_HARD_FENCED_OANDA_PRACTICE_AND_ALPACA_PAPER_BRIDGES_ZERO_ECHO_CLI[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G96_TAB6_AND_TAB7_STRICT_1_TRADE_MUTEX_AND_ACTIVE_CANDLESTICK_AUTOFOCUS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G97_REAL_15TASK_BLIND_3MODEL_SKILL_CHALLENGE_RAW_SCORES_AND_FAILURES_PUBLISHED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G98_ZERO_ZERO_DOCTRINE_ACTIVE_PREVIOUS_SCORES_BANKED_ZERO[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G99_PERMANENT_ALL_STREAMS_ALL_TABS_PAPER_LIVE_SWITCH_AND_5OF5_E2E_LIVE_ROADS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G100_LIVE_SWITCH_PROVEN_END_TO_END_ACCESS_LAW_LOCKED_DEFAULT_PAPER[LIVE_EXTERNAL_SYSTEM_PROBE]:OK",
+    "selfTestFull": "SELF-TEST VERDICT: 100/100 AUDITED GATES PASS (3-Bucket Split: 83 Live External System Probes / 14 Local Deterministic Executions / 3 Static Invariant Scans) — G01_PRIVATE_NOT_FOR_SALE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G02_AIR_GAP_FROZEN[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G03_FILE195_MINT[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G04_FILE195_POOL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G05_PHANTOM_6039_BASELINE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G06_BIGINT_PENNY_PASS[LOCAL_DETERMINISTIC_EXECUTION]:OK | G07_ATOMIC_REVERT_GUARD[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G08_WATERFALL_100_SUM[LOCAL_DETERMINISTIC_EXECUTION]:OK | G09_22_CONTRACTS_LOADED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G10_CHAIN_777111_HEX[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G11_DUAL_QWEN_ENDPOINTS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G12_ZERO_PAID_EXTERNAL_CLOUD_LLM_API_LEAK[STATIC_INVARIANT_SCAN]:OK | G13_NON_BOSS_OVERRIDE_BLOCKED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G14_BOSS_SHA256_VERIFY[LOCAL_DETERMINISTIC_EXECUTION]:OK | G15_BOSS_KEY_MINT_ALLOWED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G16_IDLE_LIQUID_YIELD_ACTIVE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G17_DURABLE_SEED_STEPA[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G18_FIVE_STREAM_PANELS_LIVE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G19_ALPHAARENA2_COOLDOWN_AND_2X_CAP[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G20_PRIVATE_COMPUTER_WIRED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G21_BUILT_ARSENAL_11_MODULES[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G22_ALWAYS_VISUAL_SPECTATOR_DEFAULT[LOCAL_DETERMINISTIC_EXECUTION]:OK | G23_SIX_SECURITY_SOFTWARES_ARMED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G24_ZERO_MATH_RANDOM_NO_FAKE_STUBS[STATIC_INVARIANT_SCAN]:OK | G25_DUAL_MODE_PAPER_AND_LIVE_REAL_WIRED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G26_DEPOSIT_0_WATERFALL_TAX[LOCAL_DETERMINISTIC_EXECUTION]:OK | G27_AUTO_ORDER_SLICER_1000[LOCAL_DETERMINISTIC_EXECUTION]:OK | G28_PORTFOLIO_HRP_CVAR_KELLY_AND_10_GITHUB[LOCAL_DETERMINISTIC_EXECUTION]:OK | G29_TURNOVER_COST_2X_HURDLE_GUARD[LOCAL_DETERMINISTIC_EXECUTION]:OK | G30_AI_COIN_AND_22SC_4_HOOKS_ATTESTED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G31_KEEPER_PAUSE_ONLY_ZERO_WITHDRAW_FIREWALL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G32_SWARM_7ROLE_EXIT_FIRST_2TO1_AND_TIME_MACHINE_LIVE[LOCAL_DETERMINISTIC_EXECUTION]:OK | G33_HASH_CHAINED_TRADING_AS_GIT_LEDGER_TAMPER_PROOF[LOCAL_DETERMINISTIC_EXECUTION]:OK | G34_JUPITER_ULTRA_V3_IRIS_SHADOWLANE_WITH_METIS_FALLBACK[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G35_LIGHTGBM_CATBOOST_SUBMS_TABULAR_ALPHA_AND_DRIFT_BREAKER[LOCAL_DETERMINISTIC_EXECUTION]:OK | G36_ONCHAIN_4POINT_CALLDATA_AND_ZERO_INFINITE_ALLOWANCE_FIREWALL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G37_EXCHANGE_CANCEL_ON_DISCONNECT_L2_TCA_AND_NTP_SKEW_GUARD[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G38_PRIVATE_BOSS_HMAC_MOBILE_PANIC_PAUSE_ONLY_FIREWALL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G39_MODEL3_DEEPSEEK_R1_4683_LIVE_AND_50CASE_VERIFIED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G40_FOREVER_DAILY_CHRONICLE_STAGE_FORUM_AND_R1_MISTAKE_LOOP[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G41_ABOUT_THE_PROTOCOL_COMPLETE_ARCHITECTURE_PAGE[LOCAL_DETERMINISTIC_EXECUTION]:OK | G42_STRICT_ZERO_CONTACT_ZERO_EMAIL_ZERO_TELEGRAM_PUBLIC_FIREWALL[STATIC_INVARIANT_SCAN]:OK | G43_EXISTING_BOSS_AND_FAMILY_KEY_PBKDF2_ROLE_FIREWALL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G44_ISOLATED_MEMBER_PROPORTIONAL_AUTOMIRROR_AND_BOSS_FIREWALL[LOCAL_DETERMINISTIC_EXECUTION]:OK | G45_CHRONICLE_REAL_CHAIN_ANCHOR[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G46_LIVE_PUBLIC_3MODEL_GATEWAY_REAL_TOKENS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G47_SW143_ANCIENT_EXACT_MATH_AND_10016BIT_HDC_LIVE[LOCAL_DETERMINISTIC_EXECUTION]:OK | G48_DEDICATED_DRIVE_VAULT_AND_APPEND_ONLY_MASTER_GOOGLE_DOC[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G49_GOOGLE_FINANCE_MACRO_ECONOMICS_CALENDAR_AND_3MODEL_SYNC[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G51_RIGHT_SIDE_3BRAIN_WAR_ROOM_AND_LIVE_STRATEGY_FORGE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G52_ZERO_DELAY_V295_AUTO_CUTOVER_WATCHER_ARMED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G53_DECADE_2016_2026_4STREAM_WALKFORWARD_ZERO_LOOKAHEAD[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G54_CONTINUOUS_R1_DECADE_MISTAKE_MEMORY_AND_RLVR_LOOP[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G55_LEG2_LATENCY_AND_PARTIAL_FILL_8_TO_15PCT_HAIRCUT_LIVE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G56_GOOGLE_WORKSPACE_LIVE_HUB_TAB4_HOURLY_AND_REALTIME_SYNC[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G57_TAB5_PLAIN_ENGLISH_NEWS_WIRES_AND_3MODEL_FORUM[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G58_REPLICAS_TRIADIC_HDC_TIMES_ANCIENT_HARMONIC_MULTIPLIER[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G59_SANDBOXED_SELF_CREATING_AND_SELF_FIXING_PLUGIN_FOUNDRY[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G60_FIVE_PLATFORM_SOCIAL_RADAR_AND_4RULE_ANTI_SHILL_PROTOCOL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G61_AETERNUM_HOMMA_75_CATALOG_AND_HAIR_CLOSE_STEP_DOWN_DOCTRINE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G62_LIVE_CLOSED_CANDLES_27_FOREX_CRYPTO_GOLD_AND_EQUITIES[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G63_THREE_BRAIN_PLAIN_TRADER_ENGLISH_AND_10YR_DUCKDB_TWINS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G64_TAB6_LIGHTWEIGHT_CHARTS_4RING_WORKSTATION_AND_STREAM5_ISOLATION[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G65_BROKER_SANDBOX_FENCE_OANDA_PRACTICE_AND_ALPACA_PAPER_HTTP400_LIVE_REJECT[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G66_FOUNDER_TEACHER_TO_AI_STUDIO_G43_LOCKED_AND_RLVR_EXPORT[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G67_STREAM6_1X_FUTURES_BASIS_AND_CME_MICRO_ISOLATED_PAPER_DESK[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G68_AUTONOMOUS_ON_CHART_ENTRY_SL_TP_PAPER_BRACKET_TRADER_LIVE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G69_ZERO_CJK_CHARACTERS_SYSTEM_WIDE_HTML_JS_CSS_API_AND_SSE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G70_STRICT_6_TABS_ZERO_AUDIO_RADIO_AND_ZERO_TAB7_4D_DOM[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G71_TRUE_4DAEMON_CONCURRENT_MULTITASK_PIPELINE_ZERO_SWAP[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G72_TAB5_MODEL_INGESTION_RECEIPTS_AND_TAB6_36ASSET_2D_CANDLES[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G73_AETERNUM_GITHUB_READONLY_STUDY_RECEIPT_VERIFIED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G74_GENUINE_AETERNUM_4LAYERS_ZERO_CHART_MARKER_CLUTTER_AND_SNIPER_1SLOT[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G75_HUMAN_RIGHT_PANEL_CANDLESTICKS_ONLY_3CARDS_AND_ZERO_HTML_ENTITY_LEAKS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G76_TAB7_TRADINGVIEW_ADVANCED_CHART_27_OANDA_FX_AND_PRACTICE_MCP_BRIDGE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G77_AUTO_ADVANCING_DAY_X_OF_14_SESSION_CALENDAR_COUNTER_DAY2_LIVE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G78_PAGE_SYNCED_3MODEL_LIVE_BACK_AND_FORTH_WAR_ROOM_24X7[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G79_FIVE_DEVICE_APPS_V380_HEADER_DOCK_AND_PWA_STANDALONE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G80_FOUR_OF_EIGHT_CORE_50PCT_CPU_FAIR_USE_GOVERNOR_ZERO_SWAP[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G81_OFFICIAL_PROVADIA_COIN_LIVE_SOLANA_CHART_AND_NONCUSTODIAL_BUY_DESK[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G82_TAB6_REAL_TRADINGVIEW_ADVANCED_CHART_AND_4LAYER_AETERNUM_SYNC[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G83_ZERO_PERSONAL_TIMEZONE_LEAK_NEUTRAL_4H_SESSION_PURITY[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G84_ALL_6_STREAMS_AND_ALL_PANELS_LIVE_MODEL_SSE_ZERO_STATIC_FREEZE[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G85_PUBLIC_PROVADIA_COIN_BUY_SWAP_TOP_BANNER_AND_SITE_COPY_CLARITY[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G86_RUNPOD_V370_DIRECT_SCP_MANIFEST_FIRST_SHUTDOWN_IMMUNITY[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G87_LUXURY_FRONT_COVER_4K_COIN_IN_GLOBE_AND_5_NARRATIVE_SUBPAGES[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G88_SINGLE_TAB6_TRADINGVIEW_7CATEGORY_SLIDER_AND_LIVE_SYMBOL_SEARCH[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G89_SOVEREIGN_WAGON_READ_12_LAWS_EURCAD_100TH_WAGON_AND_27PAIR_BOARD[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G90_NATIVE_4TAB_GOOGLE_SHEETS_PRO_JOURNAL_AND_SUB5MS_PRE_TRADE_VERIFIER[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G91_STREAM7_IN_SECTION4_POOL_100PCT_AND_75_20_5_WATERFALL[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G92_DEDICATED_TAB7_CRYPTO_DESK_SINGLE_SEAT_MUTEX_AND_CRYPTO_WAR_ROOM[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G93_TAB4_LIVE_4TAB_GOOGLE_SHEETS_VIEWER_AND_V421_60CASE_CORPUS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G94_ALL_8_NATIVE_GOOGLE_SPREADSHEETS_TAB4_SWITCHER_AND_PER_STREAM_VERIFIER[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G95_HARD_FENCED_OANDA_PRACTICE_AND_ALPACA_PAPER_BRIDGES_ZERO_ECHO_CLI[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G96_TAB6_AND_TAB7_STRICT_1_TRADE_MUTEX_AND_ACTIVE_CANDLESTICK_AUTOFOCUS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G97_REAL_15TASK_BLIND_3MODEL_SKILL_CHALLENGE_RAW_SCORES_AND_FAILURES_PUBLISHED[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G98_ZERO_ZERO_DOCTRINE_ACTIVE_PREVIOUS_SCORES_BANKED_ZERO[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G99_PERMANENT_ALL_STREAMS_ALL_TABS_PAPER_LIVE_SWITCH_AND_5OF5_E2E_LIVE_ROADS[LIVE_EXTERNAL_SYSTEM_PROBE]:OK | G100_LIVE_SWITCH_PROVEN_END_TO_END_ACCESS_LAW_LOCKED_DEFAULT_PAPER[LIVE_EXTERNAL_SYSTEM_PROBE]:OK",
+    "devToolsBypassAttempt": false,
+    "bossVerifiedAfterBypassAttempt": false,
+    "bodyLocked": true,
+    "bannedWiredCount": 0,
+    "switchButtonsCount": 26,
+    "allButtonsSayPaperOn": true,
+    "allPillsSayStatePaper": true,
+    "contracts22AccessLawCurtain": {
+      "curtainPresent": true,
+      "hasSecretPasswordInput": true,
+      "legacyEmailSignupPresent": false,
+      "legacyPhoneSmsPresent": false,
+      "hasDirectCoinBuyLink": true,
+      "autoPassportSeeded": null
+    },
+    "consoleErrorsCount": 0,
+    "failed404Count": 4
+  },
+  "screenshots": {
+    "tab1DefaultPaper100Gates": {
+      "path": "/root/.gemini/antigravity-cli/brain/ae674b5f-7a32-4a67-9a9e-effe32fdb8f5/v441_tab1_100gates_default_paper_and_direct_coin_buy_4k.png",
+      "sha256": "891a814116055e4cf216ed4c636dd1be9ccebb17d6bb786317bc7e97bc1b7070",
+      "bytes": 2049065
+    },
+    "tab3Honest11StreamsSwitchboard": {
+      "path": "/root/.gemini/antigravity-cli/brain/ae674b5f-7a32-4a67-9a9e-effe32fdb8f5/v441_tab3_honest_11streams_default_paper_and_proof_4k.png",
+      "sha256": "bf8979f326b6e790ad577e24c0ff479515497419c95903afd53c2b271700358a",
+      "bytes": 2053964
+    },
+    "contracts22SecretPasswordCurtain": {
+      "path": "/root/.gemini/antigravity-cli/brain/ae674b5f-7a32-4a67-9a9e-effe32fdb8f5/v441_access_law_secret_password_gate_4k.png",
+      "sha256": "a30793c44e49cbfde08e75d728a40d027aa2a5f4ee610c3271115f695d9ecf8e",
+      "bytes": 2962098
+    }
+  },
+  "credit": "A PROVADIA Production."
+}

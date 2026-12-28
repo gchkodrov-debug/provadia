@@ -33,17 +33,17 @@
   window.__PROVADIA_V440_STATE = V440_STATE;
 
   const DEFAULT_STREAMS_FALLBACK = [
-    { streamId: 'S1', label: 'Stream 1: Pre-Funded CEX-DEX Spread', tabId: 'tab1', liveConnector: 'OKX_V5_AND_KUCOIN_V2_SPOT_PLUS_JUPITER_V6', paperModeOn: true, modeState: 'PAPER' },
-    { streamId: 'S2', label: 'Stream 2: Atomic Solana Jito / DEX Router', tabId: 'tab1', liveConnector: 'SOLANA_JUPITER_V6_CLIENT_SIGNED_SWAP', paperModeOn: true, modeState: 'PAPER' },
-    { streamId: 'S3', label: 'Stream 3: 1x Delta-Neutral Funding Carry', tabId: 'tab1', liveConnector: 'OKX_V5_1X_HEDGED_CARRY_BRACKET', paperModeOn: true, modeState: 'PAPER' },
-    { streamId: 'S4', label: 'Stream 4: AlphaArena-2 L2 Orderbook Micro-Impulse', tabId: 'tab1', liveConnector: 'OKX_V5_POST_ONLY_IOC_BRACKET', paperModeOn: true, modeState: 'PAPER' },
-    { streamId: 'S5', label: 'Stream 5: Liquid Yield & Meteora DLMM Vault', tabId: 'tab1', liveConnector: 'SOLANA_JUPITER_METEORA_CLIENT_SIGNED', paperModeOn: true, modeState: 'PAPER' },
-    { streamId: 'S6', label: 'Stream 6: Aeternum 27-FX, Gold, Indices & Equities Wagon Read', tabId: 'tab6', liveConnector: 'OANDA_V20_LIVE_AND_ALPACA_V2_LIVE_BRACKET', paperModeOn: true, modeState: 'PAPER' },
-    { streamId: 'S7', label: 'Stream 7: Solana / PumpSwap / Major Crypto Scalp & Swing', tabId: 'tab7', liveConnector: 'SOLANA_JUPITER_V6_AND_OKX_CRYPTO_LIVE', paperModeOn: true, modeState: 'PAPER' },
-    { streamId: 'S_CHAIN777', label: 'Chain 777111: 22-Contract Seeding & Keeper Stream', tabId: 'tab1', liveConnector: 'CHAIN_777111_EVM_CLIENT_METAMASK_DISPATCH', paperModeOn: true, modeState: 'PAPER' },
-    { streamId: 'S_CHRONICLE', label: 'Tab 2: Daily Log & Stage Lifecycle Chronicle Stream', tabId: 'tab2', liveConnector: 'CHRONICLE_REAL_CHAIN_AUDIT_DISPATCH', paperModeOn: true, modeState: 'PAPER' },
-    { streamId: 'S_PROTOCOL', label: 'Tab 3: Protocol Master All-Streams Governance', tabId: 'tab3', liveConnector: 'ALL_STREAMS_MASTER_GOVERNOR', paperModeOn: true, modeState: 'PAPER' },
-    { streamId: 'S_NEWS', label: 'Tab 5: Live English News-to-Stream Rule Execution', tabId: 'tab5', liveConnector: 'LANE_C_NEWS_TO_STREAM_EXECUTION_GATE', paperModeOn: true, modeState: 'PAPER' },
+    { streamId: 'S1', label: 'Stream 1: Pre-Funded CEX-DEX Spread', tabId: 'tab1', liveConnectorFamily: 'OKX_V5_AND_KUCOIN_V2_SPOT_PLUS_JUPITER_V6', honestStatusBadge: 'LIVE KEYS NOT CONFIGURED', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S2', label: 'Stream 2: Atomic Solana Jito / DEX Router', tabId: 'tab1', liveConnectorFamily: 'SOLANA_JUPITER_V6_CLIENT_SIGNED_SWAP', honestStatusBadge: 'CHECKING LIVE ON-CHAIN PROOF', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S3', label: 'Stream 3: 1x Delta-Neutral Funding Carry', tabId: 'tab1', liveConnectorFamily: 'OKX_V5_1X_HEDGED_CARRY_BRACKET', honestStatusBadge: 'LIVE KEYS NOT CONFIGURED', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S4', label: 'Stream 4: AlphaArena-2 L2 Orderbook Micro-Impulse', tabId: 'tab1', liveConnectorFamily: 'OKX_V5_POST_ONLY_IOC_BRACKET', honestStatusBadge: 'LIVE KEYS NOT CONFIGURED', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S5', label: 'Stream 5: Liquid Yield & Meteora DLMM Vault', tabId: 'tab1', liveConnectorFamily: 'SOLANA_JUPITER_METEORA_CLIENT_SIGNED', honestStatusBadge: 'CHECKING LIVE ON-CHAIN PROOF', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S6', label: 'Stream 6: Aeternum 27-FX, Gold, Indices & Equities Wagon Read', tabId: 'tab6', liveConnectorFamily: 'OANDA_V20_LIVE_AND_ALPACA_V2_LIVE_BRACKET', honestStatusBadge: 'LIVE KEYS NOT CONFIGURED', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S7', label: 'Stream 7: Solana / PumpSwap / Major Crypto Scalp & Swing', tabId: 'tab7', liveConnectorFamily: 'SOLANA_JUPITER_V6_AND_OKX_CRYPTO_LIVE', honestStatusBadge: 'CHECKING LIVE ON-CHAIN PROOF', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S_CHAIN777', label: 'Chain 777111: 22-Contract Seeding & Keeper Stream', tabId: 'tab1', liveConnectorFamily: 'CHAIN_777111_EVM_CLIENT_METAMASK_DISPATCH', honestStatusBadge: 'CHECKING CHAIN 777111 PROOF', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S_CHRONICLE', label: 'Tab 2: Daily Log & Stage Lifecycle Chronicle Stream', tabId: 'tab2', liveConnectorFamily: 'CHRONICLE_REAL_CHAIN_AUDIT_DISPATCH', honestStatusBadge: 'CHECKING LIVE LEDGER PROOF', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S_PROTOCOL', label: 'Tab 3: Protocol Master All-Streams Governance', tabId: 'tab3', liveConnectorFamily: 'ALL_STREAMS_MASTER_GOVERNOR', honestStatusBadge: 'DEFAULT PAPER', paperModeOn: true, currentState: 'PAPER' },
+    { streamId: 'S_NEWS', label: 'Tab 5: Live English News-to-Stream Rule Execution', tabId: 'tab5', liveConnectorFamily: 'LANE_C_NEWS_TO_STREAM_EXECUTION_GATE', honestStatusBadge: 'CHECKING LIVE FEED PROOF', paperModeOn: true, currentState: 'PAPER' },
   ];
 
   for (const s of DEFAULT_STREAMS_FALLBACK) {
@@ -185,18 +185,27 @@
     const switchText = isPaper ? 'PAPER MODE: ON' : 'PAPER MODE: OFF';
     const stateText = isPaper ? 'STATE: PAPER' : 'STATE: LIVE';
     const prefix = compactLabel ? escHtml(compactLabel) + ' • ' : '';
-    const venueReady = info.liveRoadReady ? 'KEYS ARMED' : 'LIVE ROAD WIRED';
+    const connectorName = info.liveConnectorFamily || info.liveConnector || '';
+    const honestBadge = String(
+      info.honestStatusBadge ||
+        (info.liveKeysConfigured === false ? 'LIVE KEYS NOT CONFIGURED' : 'DEFAULT PAPER')
+    );
+    const badgeColor = honestBadge.includes('NOT CONFIGURED')
+      ? '#ffb35c'
+      : honestBadge.includes('PROVEN') || honestBadge.includes('VERIFIED')
+      ? '#2ee59d'
+      : '#8fa3bf';
     return (
       `<span class="v440-switch-wrap" data-v440-switch-host="${escHtml(streamId)}">` +
       `<button type="button" class="v440-paper-switch-btn ${cls}" data-v440-stream-switch="${escHtml(streamId)}" ` +
       `aria-pressed="${isPaper ? 'true' : 'false'}" ` +
-      `title="Boss toggle between PAPER MODE (ON = $0 risked) and LIVE MODE (OFF = real venue execution via ${escHtml(info.liveConnector || '')})" ` +
+      `title="Boss-only toggle behind secret password: PAPER MODE (ON = $0 risked) vs LIVE MODE (OFF = ${escHtml(connectorName)} • ${escHtml(honestBadge)})" ` +
       `onclick="window.toggleStreamPaperModeV440('${escHtml(streamId)}')">` +
       `<span class="v440-switch-track"><span class="v440-switch-knob"></span></span>` +
       `<span>${prefix}${switchText}</span>` +
       `</button>` +
       `<span class="v440-state-pill ${cls}" data-v440-state-pill="${escHtml(streamId)}">${stateText}</span>` +
-      `<span style="font-size:9.5px;color:#8fa3bf;font-weight:700">${escHtml(info.liveConnector || '')} (${venueReady})</span>` +
+      `<span style="font-size:9.5px;color:${badgeColor};font-weight:700">${escHtml(connectorName)} [${escHtml(honestBadge)}]</span>` +
       `</span>`
     );
   }
@@ -372,23 +381,26 @@
             `<tr>` +
             `<td style="font-weight:800;color:var(--gold)">${escHtml(sid)}</td>` +
             `<td>${escHtml(st.label)}</td>` +
-            `<td style="font-family:monospace;font-size:11px;color:#5ad4ff">${escHtml(st.liveConnector || '')}</td>` +
+            `<td style="font-family:monospace;font-size:11px;color:#5ad4ff">${escHtml(st.liveConnectorFamily || st.liveConnector || '')}</td>` +
             `<td>${buildPaperSwitchHtml(sid, '')}</td>` +
             `</tr>`
           );
         })
         .join('');
+      const proofStamp = V440_STATE.lastVerifiedProofRunId
+        ? `LAST CONTROLLED LIVE PROOF: ${V440_STATE.lastVerifiedProofRunId}`
+        : 'CONTROLLED LIVE PROOF: READY';
       t3.innerHTML =
         `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">` +
         `<div>` +
-        `<span class="badge green">v4.4.0 • 0-0 DOCTRINE &amp; END-TO-END WIRED PER-STREAM PAPER / LIVE ROUTER (5/5 LIVE CONNECTORS E2E TESTED)</span>` +
-        `<h3 style="font-size:14px;color:var(--gold);margin:5px 0 0 0;text-transform:uppercase">All-11-Streams PAPER / LIVE Execution Switchboard (Default: PAPER • Zero Unauthenticated Flips)</h3>` +
+        `<span class="badge green">v4.4.1 • 0-0 DOCTRINE • HONEST VENUE KEY &amp; ON-CHAIN PROOF STATUS (${escHtml(proofStamp)})</span>` +
+        `<h3 style="font-size:14px;color:var(--gold);margin:5px 0 0 0;text-transform:uppercase">All-11-Streams PAPER / LIVE Execution Switchboard (Default: PAPER • Boss Secret Password Required)</h3>` +
         `</div>` +
         buildPaperSwitchHtml('S_PROTOCOL', 'MASTER PROTOCOL') +
         `</div>` +
-        `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Root Zero-Echo Live Venue Vault CLI: <code>/usr/local/bin/provadia-connect-live-venues</code> (&rarr; <code>/etc/provadia/live_venues.env</code> <code>chmod 0600</code>) • Client-Signed On-Chain Invariant: <code>walletSigningAllowedForAi: false</code>.</div>` +
+        `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Plain Venue Truth: On-chain non-custodial Solana &amp; Chain 777111 client-sign paths verify live against Mainnet/777111 RPC; CEX &amp; Broker streams state <code>LIVE KEYS NOT CONFIGURED</code> until set via <code>/usr/local/bin/provadia-connect-live-venues</code> (<code>walletSigningAllowedForAi: false</code>).</div>` +
         `<div style="overflow-x:auto;border:1px solid rgba(255,255,255,0.08);border-radius:9px">` +
-        `<table><thead><tr><th>Stream</th><th>Scope</th><th>Wired Live Execution Adapter</th><th>Permanent PAPER / LIVE Switch</th></tr></thead>` +
+        `<table><thead><tr><th>Stream</th><th>Scope</th><th>Live Execution Adapter</th><th>Permanent PAPER / LIVE Switch &amp; Honest Venue Status</th></tr></thead>` +
         `<tbody>${rowsHtml}</tbody></table></div>`;
     }
 
@@ -530,6 +542,7 @@
           V440_STATE.streamsMap[s.streamId] = s;
         }
         V440_STATE.upstreamFeedReachability = doc.upstreamFeedReachability || null;
+        V440_STATE.lastVerifiedProofRunId = doc.lastVerifiedProofRunId || null;
         renderAllStreamPaperSwitchesV440();
       }
       return doc;
@@ -568,18 +581,19 @@
         (window.ethereum && window.ethereum.selectedAddress) || '';
       const resp = await fetch(V440_API + '/api/quant/v25/streams/paper-mode', {
         method: 'POST',
+        credentials: 'include',
         headers,
         body: JSON.stringify({
           streamId,
           paperModeOn: targetPaperModeOn,
           reason: targetPaperModeOn ? 'BOSS_UI_SWITCH_TO_PAPER' : 'BOSS_UI_SWITCH_TO_LIVE',
-          connectedSolanaPubkey: solPk,
-          connectedEvmAddress: evmAddr,
+          clientSolanaPubkey: solPk,
+          clientEvmAddress: evmAddr,
         }),
       });
       const data = await resp.json().catch(() => ({}));
       if (resp.status === 403) {
-        V440_STATE.lastToastMsg = `BOSS UNLOCK REQUIRED (HTTP 403): ${streamId} stays in PAPER MODE until Boss verifies in top bar.`;
+        V440_STATE.lastToastMsg = `ACCESS LAW (HTTP 403): ${streamId} stays in PAPER MODE — only Founder Boss behind the secret password can flip PAPER/LIVE.`;
         renderAllStreamPaperSwitchesV440();
         return { ok: false, status: 403, data };
       }
@@ -588,8 +602,9 @@
         renderAllStreamPaperSwitchesV440();
         return { ok: false, status: resp.status, data };
       }
-      if (data.statusSnapshot && Array.isArray(data.statusSnapshot.streams)) {
-        for (const s of data.statusSnapshot.streams) {
+      const snapObj = data.snapshot || data.statusSnapshot;
+      if (snapObj && Array.isArray(snapObj.streams)) {
+        for (const s of snapObj.streams) {
           V440_STATE.streamsMap[s.streamId] = s;
         }
       } else if (data.updated) {
@@ -640,7 +655,12 @@
       WAR_ROOM_STATE.eventSource.addEventListener('v440_stream_paper_mode_changed', function (ev) {
         try {
           const payload = JSON.parse(ev.data || '{}');
-          if (payload && payload.streamId && payload.updated) {
+          if (payload && Array.isArray(payload.streams)) {
+            for (const s of payload.streams) {
+              V440_STATE.streamsMap[s.streamId] = s;
+            }
+            renderAllStreamPaperSwitchesV440();
+          } else if (payload && payload.streamId && payload.updated) {
             V440_STATE.streamsMap[payload.streamId] = {
               ...(V440_STATE.streamsMap[payload.streamId] || {}),
               ...payload.updated,

@@ -46,6 +46,7 @@ import { MaritimeCharterAndTourismEngineV81 } from '../../src/commerce/v81_marit
 import { handleV81MaritimeHttpRequest } from '../../src/commerce/v81_maritime_http_routes.mjs';
 // v81.5.0 Section 12 — GATE-00 auth lock: verified-passport sessions, one-citizen binding, permanent bans + auto-ban hooks
 import { getGateAuthLockForKernel } from '../../src/security/gate00_auth_lock_v81.mjs';
+import { verifyAccessLawHttpRequest } from '../../src/security/access_law_vault_verifier_v441.mjs';
 import { AsyncLocalStorage } from 'node:async_hooks';
 
 const PORT = Number(process.env.PROVADIA_LIVE_CHECKOUT_PORT || 4578);
@@ -862,6 +863,25 @@ const server = http.createServer(async (req, res) => {
 
   const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
   const p = url.pathname.replace(/\/+$/, '') || '/';
+
+  // === 0. UNIFIED ACCESS LAW GATE FOR ALL NON-WEBHOOK MUTATIONS ON :4578 ===
+  if (
+    req.method !== 'GET' &&
+    req.method !== 'HEAD' &&
+    p !== '/api/checkout/live/webhook/stripe' &&
+    p !== '/api/checkout/live/webhook/paypal'
+  ) {
+    const captainOk = verifyCaptainAuth(req, url);
+    const accessCheck = captainOk ? { allowed: true } : verifyAccessLawHttpRequest(req, { allowLoopback: true });
+    if (!accessCheck.allowed) {
+      return sendJson(req, res, 403, {
+        ok: false,
+        status: 403,
+        ...accessCheck,
+        credit: 'A PROVADIA Production.',
+      });
+    }
+  }
 
   try {
     // === 1. HEALTH & RAIL FAILOVER STATUS ===

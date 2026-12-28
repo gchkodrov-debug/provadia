@@ -2881,39 +2881,35 @@ async function executePublicNonCustodialJupiterSwapV390() {
   STATE.refreshPausedForWallet = true;
   if (btn) btn.disabled = true;
   try {
-    if (msgEl) msgEl.textContent = "1/3 Fetching live Jupiter V6 route for " + quote.amountInUi + " -> " + quote.outputMint.slice(0, 6) + "...";
-    const jupQuoteUrl =
-      "https://quote-api.jup.ag/v6/quote?inputMint=" + encodeURIComponent(quote.inputMint) +
-      "&outputMint=" + encodeURIComponent(quote.outputMint) +
-      "&amount=" + encodeURIComponent(quote.amountInAtomicBigInt) +
-      "&slippageBps=" + encodeURIComponent(String(quote.slippageBps));
-    const jqRes = await fetch(jupQuoteUrl);
-    if (!jqRes.ok) throw new Error("Jupiter route API unavailable — switch to Jupiter Terminal v3 tab or Official Pump.fun link.");
-    const quoteResponse = await jqRes.json();
-
-    const swapRes = await fetch("https://quote-api.jup.ag/v6/swap", {
+    if (quote.outputMint !== "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump") {
+      throw new Error("Access Law: Public swap desk is locked exclusively to buying Official PROVADIA Coin (9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump).");
+    }
+    if (msgEl) msgEl.textContent = "1/3 Building live unsigned Official PROVADIA Coin buy transaction (" + quote.amountInUi + " -> Pool 2fvt...oxDY)...";
+    const swapRes = await fetch(API_BASE + "/api/coin/solana/build-direct-buy-tx", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        quoteResponse,
-        userPublicKey: PROVADIA_PUBLIC_COIN_DESK_V390.connectedPubkey,
-        wrapAndUnwrapSol: true,
-        dynamicComputeUnitLimit: true
+        buyerPublicKey: PROVADIA_PUBLIC_COIN_DESK_V390.connectedPubkey,
+        inputMint: quote.inputMint,
+        outputMint: "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
+        amountAtomic: String(quote.amountInAtomicBigInt),
+        slippageBps: Number(quote.slippageBps || 100)
       })
     });
-    if (!swapRes.ok) throw new Error("Unable to build unsigned Jupiter transaction.");
-    const swapJson = await swapRes.json();
-    if (!swapJson?.swapTransaction) throw new Error("Missing unsigned swapTransaction payload.");
+    const swapJson = await swapRes.json().catch(() => ({}));
+    if (!swapRes.ok || !swapJson?.unsignedSwapTransactionBase64) {
+      throw new Error(swapJson?.code || "Unable to build unsigned Official PROVADIA Coin swap transaction.");
+    }
 
     if (msgEl) msgEl.textContent = "2/3 Wallet request sent — open " + PROVADIA_PUBLIC_COIN_DESK_V390.connectedWalletName + " to review & sign...";
-    const rawBytes = Uint8Array.from(atob(swapJson.swapTransaction), c => c.charCodeAt(0));
+    const rawBytes = Uint8Array.from(atob(swapJson.unsignedSwapTransactionBase64), c => c.charCodeAt(0));
 
     let txSig = "";
     const prov = PROVADIA_PUBLIC_COIN_DESK_V390.connectedProvider;
     if (typeof prov.request === "function") {
       const r = await prov.request({
         method: "signAndSendTransaction",
-        params: { message: swapJson.swapTransaction }
+        params: { message: swapJson.unsignedSwapTransactionBase64 }
       });
       txSig = r?.signature || "";
     } else if (typeof prov.signAndSendTransaction === "function") {
@@ -4714,7 +4710,13 @@ async function enrollOrVerifyBossCode(customAlias, customSecret) {
     return false;
   }
 
-  // Interactive Boss login (customSecret === undefined): strictly authenticates against server /etc/provadia/sovereign_auth_vault.json (PBKDF2-SHA256 210,000 rounds, 0 client-side hash fallback!)
+  // Interactive Boss login: strictly authenticates against server /etc/provadia/sovereign_auth_vault.json (PBKDF2-SHA256 210,000 rounds, 0 client-side hash fallback!).
+  // Passing customSecret is blocked unless STATE.__runningPortalSelfTests === true inside runFounderPortalGates().
+  if (customSecret !== undefined && STATE.__runningPortalSelfTests !== true) {
+    badge.textContent = "ACCESS LAW: SERVER SECRET PASSWORD REQUIRED";
+    badge.className = "badge red";
+    return false;
+  }
   if (customSecret === undefined) {
     try {
       const srv = await fetch(API_BASE + "/api/quant/v29/auth/boss-verify", {
@@ -4739,6 +4741,7 @@ async function enrollOrVerifyBossCode(customAlias, customSecret) {
         return false;
       }
       STATE.serverSessionToken = sData.token || "";
+      try { if (sData.token) sessionStorage.setItem("prv_sovereign_session_tok", sData.token); } catch (_) {}
       STATE.bossVerified = true;
       STATE.authRole = "BOSS";
       STATE.bossDisplayName = sData.alias || aliasRaw;
@@ -4994,6 +4997,7 @@ async function signOutAndLockGlass() {
       body: "{}"
     });
   } catch (_) {}
+  try { sessionStorage.removeItem("prv_sovereign_session_tok"); } catch (_) {}
   STATE.serverSessionToken = "";
   STATE.bossVerified = false;
   STATE.authRole = "SPECTATOR";
@@ -5042,6 +5046,7 @@ async function unlockWithKey() {
       return;
     }
     STATE.serverSessionToken = d.token || "";
+    try { if (d.token) sessionStorage.setItem("prv_sovereign_session_tok", d.token); } catch (_) {}
     document.getElementById("inviteKeyInput").value = "";
     if (d.role === "BOSS") {
       STATE.bossVerified = true;
@@ -6054,6 +6059,7 @@ async function sendDualBrainChat() {
 async function runFounderPortalGates() {
   const prevSpk = STATE.speakerEnabled;
   const prevUnlocked = STATE.unlocked;
+  STATE.__runningPortalSelfTests = true;
   STATE.speakerEnabled = false;
   document.body.classList.add("spectator-locked");
   STATE.unlocked = false;
@@ -6100,6 +6106,7 @@ async function runFounderPortalGates() {
   let liveV421Probe = null;
   let liveV430V431Probe = null;
   let liveV440Probe = null;
+  let liveV441Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -6107,7 +6114,7 @@ async function runFounderPortalGates() {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -6134,6 +6141,7 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v42/v421-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v43/v430-v431-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v44/v440-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v44/v441-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -6166,6 +6174,7 @@ async function runFounderPortalGates() {
     liveV421Probe = v421Res;
     liveV430V431Probe = v431Res;
     liveV440Probe = v440Res;
+    liveV441Probe = v441Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -7184,6 +7193,12 @@ async function runFounderPortalGates() {
   );
   checks.push(["G99_PERMANENT_ALL_STREAMS_ALL_TABS_PAPER_LIVE_SWITCH_AND_5OF5_E2E_LIVE_ROADS", g99AllStreamPaperLiveSwitchesOk]);
 
+  // G100: Controlled PAPER -> LIVE -> PAPER End-to-End Live Switch Proof + Honest Venue Key Status + Access Law Locked + 11/11 PAPER Default
+  const g100LiveSwitchProofAndAccessLawOk = Boolean(
+    liveV441Probe?.g100LiveSwitchEndToEndProvenAccessLawLockedDefaultPaper?.passed === true
+  );
+  checks.push(["G100_LIVE_SWITCH_PROVEN_END_TO_END_ACCESS_LAW_LOCKED_DEFAULT_PAPER", g100LiveSwitchProofAndAccessLawOk]);
+
   // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -7284,7 +7299,8 @@ async function runFounderPortalGates() {
     G96_TAB6_AND_TAB7_STRICT_1_TRADE_MUTEX_AND_ACTIVE_CANDLESTICK_AUTOFOCUS: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G97_REAL_15TASK_BLIND_3MODEL_SKILL_CHALLENGE_RAW_SCORES_AND_FAILURES_PUBLISHED: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G98_ZERO_ZERO_DOCTRINE_ACTIVE_PREVIOUS_SCORES_BANKED_ZERO: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G99_PERMANENT_ALL_STREAMS_ALL_TABS_PAPER_LIVE_SWITCH_AND_5OF5_E2E_LIVE_ROADS: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G99_PERMANENT_ALL_STREAMS_ALL_TABS_PAPER_LIVE_SWITCH_AND_5OF5_E2E_LIVE_ROADS: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G100_LIVE_SWITCH_PROVEN_END_TO_END_ACCESS_LAW_LOCKED_DEFAULT_PAPER: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -7314,6 +7330,7 @@ async function runFounderPortalGates() {
     document.getElementById("secWallStatus").textContent = "AI Bot Treasury Firewall: HTTP 403 Locked (Stage 1 Paper Mode) • Public Non-Custodial PROVADIA Coin Buy/Swap: OPEN";
   }
   renderChips22();
+  STATE.__runningPortalSelfTests = false;
   STATE.speakerEnabled = prevSpk;
 
   const bucketCounts = { LIVE_EXTERNAL_SYSTEM_PROBE: 0, LOCAL_DETERMINISTIC_EXECUTION: 0, STATIC_INVARIANT_SCAN: 0 };

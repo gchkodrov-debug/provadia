@@ -31,6 +31,12 @@ import { CONSTITUTIONAL_GATE } from '/opt/provadia/v78/gemini_v78_gateway_strict
 import { UNIFIED_30_SKILLS_REGISTRY, UNIFIED_SKILLS_REGISTRY, executeUnifiedSkill, detectAllSkillTriggersInPrompt, runHotSkuWithRealInput } from '/opt/provadia/v79/real_skills_30_unified_executor_v79.mjs';
 import { createV81InfraBackboneHub } from '../../src/infra/v81_infra_backbone_routes.mjs';
 import { createSovereignQuantV25Service } from '../../src/quant_v25/runtime/sovereign_quant_v25_service.mjs';
+import {
+  verifyAccessLawHttpRequest,
+  OFFICIAL_PROVADIA_COIN_MINT,
+  OFFICIAL_PROVADIA_SOL_MINT,
+  OFFICIAL_PROVADIA_USDC_MINT,
+} from '../../src/security/access_law_vault_verifier_v441.mjs';
 
 const sovereignQuantV25 = createSovereignQuantV25Service();
 
@@ -361,6 +367,83 @@ const server = http.createServer(async (req, res) => {
   if (p === '/api/quant' || p.startsWith('/api/quant/')) {
     const handledQ25 = await sovereignQuantV25.handleHttpRequest(req, res, url, p);
     if (handledQ25 !== false) return;
+  }
+
+  // === 000B. PUBLIC DIRECT OFFICIAL PROVADIA COIN BUY BUILDER (THE SOLE PUBLIC TRANSACTION PERMITTED BY ACCESS LAW) ===
+  if (req.method === 'POST' && p === '/api/coin/solana/build-direct-buy-tx') {
+    const body = await readJsonBody(req, 32768);
+    const requestedOutMint = String(body.outputMint || OFFICIAL_PROVADIA_COIN_MINT).trim();
+    if (requestedOutMint !== OFFICIAL_PROVADIA_COIN_MINT) {
+      return sendJson(req, res, 403, {
+        ok: false,
+        code: 'ERR_ACCESS_LAW_ONLY_OFFICIAL_PROVADIA_COIN_BUY_ALLOWED',
+        allowedOutputMint: OFFICIAL_PROVADIA_COIN_MINT,
+        requestedOutputMint: requestedOutMint,
+        message: 'Access Law: Public unauthenticated swap assembly is restricted exclusively to buying Official PROVADIA Coin (9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump).',
+      });
+    }
+    const inputMint = String(body.inputMint || OFFICIAL_PROVADIA_SOL_MINT).trim();
+    if (inputMint !== OFFICIAL_PROVADIA_SOL_MINT && inputMint !== OFFICIAL_PROVADIA_USDC_MINT) {
+      return sendJson(req, res, 400, {
+        ok: false,
+        code: 'ERR_UNSUPPORTED_PUBLIC_INPUT_MINT',
+        allowedInputMints: [OFFICIAL_PROVADIA_SOL_MINT, OFFICIAL_PROVADIA_USDC_MINT],
+      });
+    }
+    const buyerPubkey = String(body.buyerPublicKey || body.userPublicKey || '').trim();
+    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(buyerPubkey)) {
+      return sendJson(req, res, 400, {
+        ok: false,
+        code: 'ERR_VALID_SOLANA_BUYER_PUBLIC_KEY_REQUIRED',
+        outputMint: OFFICIAL_PROVADIA_COIN_MINT,
+      });
+    }
+    const amountAtomic = String(body.amountAtomic || '10000000').trim();
+    if (!/^[1-9][0-9]{3,16}$/.test(amountAtomic)) {
+      return sendJson(req, res, 400, { ok: false, code: 'ERR_INVALID_ATOMIC_AMOUNT' });
+    }
+    const slippageBps = Math.max(10, Math.min(500, Number(body.slippageBps || 100)));
+    try {
+      const ultraOrder = await fetch(
+        `https://lite-api.jup.ag/ultra/v1/order?inputMint=${encodeURIComponent(inputMint)}&outputMint=${encodeURIComponent(OFFICIAL_PROVADIA_COIN_MINT)}&amount=${encodeURIComponent(amountAtomic)}&taker=${encodeURIComponent(buyerPubkey)}`,
+        { signal: AbortSignal.timeout(7500) }
+      ).then((r) => r.json());
+      if (!ultraOrder?.transaction) {
+        return sendJson(req, res, 502, { ok: false, code: 'ERR_JUPITER_DIRECT_COIN_SWAP_UNAVAILABLE', detail: ultraOrder });
+      }
+      return sendJson(req, res, 200, {
+        ok: true,
+        accessLawPublicAction: 'DIRECT_OFFICIAL_PROVADIA_COIN_BUY',
+        outputMint: OFFICIAL_PROVADIA_COIN_MINT,
+        officialPool: SOLANA_FILE_195.pool,
+        routedAmmPool: ultraOrder?.routePlan?.[0]?.swapInfo?.ammKey || SOLANA_FILE_195.pool,
+        inputMint,
+        amountAtomic,
+        outAmountAtomic: ultraOrder?.outAmount || null,
+        slippageBps: ultraOrder?.slippageBps ?? slippageBps,
+        buyerPublicKey: buyerPubkey,
+        unsignedSwapTransactionBase64: ultraOrder.transaction,
+        nonCustodialClientSignOnly: true,
+        zeroPrivateKeysOnServer: true,
+        credit: 'A PROVADIA Production.',
+      });
+    } catch (err) {
+      return sendJson(req, res, 502, { ok: false, code: 'ERR_DIRECT_COIN_BUY_UPSTREAM_TIMEOUT', detail: String(err?.message || err) });
+    }
+  }
+
+  // === 000C. UNIFIED ACCESS LAW GATE FOR ALL NON-GET/HEAD ROUTES ON :4572 ===
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    const captainOk = verifyCaptainAuth(req, url);
+    const accessCheck = captainOk ? { allowed: true } : verifyAccessLawHttpRequest(req, { allowLoopback: true });
+    if (!accessCheck.allowed) {
+      return sendJson(req, res, 403, {
+        ok: false,
+        status: 403,
+        ...accessCheck,
+        credit: 'A PROVADIA Production.',
+      });
+    }
   }
 
   // === 00A. PROVADIA v81.6.0 SECTION 13 INFRASTRUCTURE BACKBONE (/api/v81/infra/*, /api/v81/evolution/*, /api/v81/omniforge/*, /api/v81/ota/*, /api/coin/solana/quote) ===
@@ -1086,6 +1169,18 @@ const origServerOn = server.on.bind(server);
 server.on = (event, listener) => {
   if (event === 'upgrade') {
     return origServerOn('upgrade', (req, socket, head) => {
+      const upUrl = new URL(req.url || '/', 'http://localhost');
+      const wsAllowed = verifyCaptainAuth(req, upUrl) || verifyAccessLawHttpRequest(req, { allowLoopback: true }).allowed;
+      if (!wsAllowed) {
+        try {
+          socket.write(
+            'HTTP/1.1 403 Forbidden\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n' +
+            JSON.stringify({ ok: false, code: 'ERR_ACCESS_LAW_SECRET_PASSWORD_REQUIRED' })
+          );
+        } catch {}
+        try { socket.destroy(); } catch {}
+        return;
+      }
       if (v81InfraHub.handleRoomWebSocketUpgrade(req, socket)) return;
       return listener(req, socket, head);
     });
