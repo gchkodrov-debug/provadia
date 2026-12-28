@@ -1,0 +1,10 @@
+[Unit]
+Description=PROVADIA Sovereign Glass v4.1.1 — Daily Pro-Trader Journal Corpus Rollup Timer
+
+[Timer]
+OnCalendar=*-*-* 00:12:00 UTC
+Persistent=true
+RandomizedDelaySec=30
+
+[Install]
+WantedBy=timers.target

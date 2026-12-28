@@ -93,6 +93,8 @@ import { createMultiTask4DaemonPipeline } from '../../../server/quant_v29/multit
 import { createPageSynced3ModelWarRoomCoordinator } from '../../../server/quant_v29/page_synced_3model_war_room.mjs';
 import { createLive6StreamAndAllPanelsEngine } from '../../../server/quant_v29/live_6stream_and_allpanels_engine.mjs';
 import { createWagonRead12LawsEngine } from '../../../server/quant_v29/wagon_read_12laws_engine.mjs';
+import { createGoogleSheetsProTradeJournal } from '../../../server/quant_v29/google_sheets_pro_trade_journal.mjs';
+import { createPreTradeJournalVerifier } from '../../../server/quant_v29/pre_trade_journal_verifier.mjs';
 import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
@@ -102,7 +104,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.1.0';
+export const VERSION = '4.1.1';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2727,12 +2729,25 @@ export function createSovereignQuantV25Service(options = {}) {
   multiTaskPipelineRef = multiTask4DaemonPipelineV34;
 
   const wagonReadEngineV410 = createWagonRead12LawsEngine({ db });
+  const proTradeJournalV411 = createGoogleSheetsProTradeJournal({
+    db,
+    wagonReadEngine: wagonReadEngineV410,
+    debounceMs: 30_000,
+  });
+  const preTradeVerifierV411 = createPreTradeJournalVerifier({ db });
+  if (!isEphemeralTestInstance) {
+    try {
+      proTradeJournalV411.backfillExistingRealMoves({ wagonEngine: wagonReadEngineV410 });
+    } catch {}
+  }
 
   const pageSyncedWarRoomV380 = createPageSynced3ModelWarRoomCoordinator({
     strategyForgeWarRoom: strategyForgeWarRoomV297,
     multiTaskPipeline: multiTask4DaemonPipelineV34,
     aeternumEngine: aeternumSwingEngineV310,
     wagonReadEngine: wagonReadEngineV410,
+    proTradeJournal: proTradeJournalV411,
+    preTradeVerifier: preTradeVerifierV411,
     oandaBridge: oandaPracticeBridgeV34,
     eyeOfEternityBus: eyeOfEternityBusV299,
     socialRadar: socialRadarV300,
@@ -2746,6 +2761,8 @@ export function createSovereignQuantV25Service(options = {}) {
     strategyForgeWarRoom: strategyForgeWarRoomV297,
     pageSyncedWarRoom: pageSyncedWarRoomV380,
     aeternumEngine: aeternumSwingEngineV310,
+    proTradeJournal: proTradeJournalV411,
+    preTradeVerifier: preTradeVerifierV411,
     oandaBridge: oandaPracticeBridgeV34,
     sw143Cortex: sw143HdcCortexV294,
     workspaceLiveHub: workspaceLiveHubV299,
@@ -3133,14 +3150,19 @@ export function createSovereignQuantV25Service(options = {}) {
     } catch {}
     const liveStreamsSnap = live6StreamsV400.getSnapshot();
     const wagonBoardSnap = wagonReadEngineV410.get27PairWagonBoardSweep();
+    const journalStatusV411 = proTradeJournalV411.getPublicSafeJournalStatus({
+      preTradeVerifierActive: true,
+      preTradeStats: preTradeVerifierV411.getVerifierStats(),
+    });
     return {
       ok: true,
       version: VERSION,
-      operation: 'OPERATION_SOVEREIGN_GLASS_V4_1_0_LUXURY_COVER_SINGLE_TV_SEARCH_AND_12LAW_WAGON_READ',
+      operation: 'OPERATION_SOVEREIGN_GLASS_V4_1_1_NATIVE_GOOGLE_SHEETS_PRO_JOURNAL_AND_PRE_TRADE_VERIFIER',
       hashChainBlockNumber,
       liveStreams6TickCount: liveStreamsSnap?.streamsSummary?.totalLiveStreamTicks || 0,
       liveStreams6PaperPnlFormatted: liveStreamsSnap?.streamsSummary?.aggregateStreamPaperPnlFormatted || '+$0.0000',
       wagonRead27PairBoardSummary: wagonBoardSnap.counts,
+      googleSheetsProJournalV411: journalStatusV411,
       stage1TrialDayStatus,
       credit: CREDIT,
       spendUsd: '0.00',
@@ -4400,6 +4422,127 @@ export function createSovereignQuantV25Service(options = {}) {
               })
             : live6StreamsV400.getSnapshot();
         return sendJson(req, res, 200, snap);
+      }
+
+      if (p === '/api/quant/v25/journal/status') {
+        const st = proTradeJournalV411.getPublicSafeJournalStatus({
+          preTradeVerifierActive: true,
+          preTradeStats: preTradeVerifierV411.getVerifierStats(),
+        });
+        return sendJson(req, res, 200, st);
+      }
+
+      if (p === '/api/quant/v25/journal/rollup') {
+        const sockIpRaw = String(req.socket?.remoteAddress || '');
+        const sockIp = sockIpRaw.startsWith('::ffff:') ? sockIpRaw.slice(7) : sockIpRaw;
+        const isLoopback = !req.headers?.['x-forwarded-for'] && (sockIp === '127.0.0.1' || sockIp === '::1');
+        if (!isLoopback && (!tokenVerification.valid || tokenVerification.session?.role !== 'BOSS')) {
+          return sendJson(req, res, 403, {
+            ok: false,
+            code: 'ERR_JOURNAL_ROLLUP_BOSS_OR_LOOPBACK_ONLY_403',
+            signAllowed: false,
+            credit: CREDIT,
+          });
+        }
+        const rollup = proTradeJournalV411.runDailyTrainingCorpusRollup({ appendToDuckDb: true });
+        return sendJson(req, res, 200, {
+          ...rollup,
+          status: proTradeJournalV411.getPublicSafeJournalStatus({
+            preTradeVerifierActive: true,
+            preTradeStats: preTradeVerifierV411.getVerifierStats(),
+          }),
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/journal/live-verify-cycle') {
+        const sockIpRaw = String(req.socket?.remoteAddress || '');
+        const sockIp = sockIpRaw.startsWith('::ffff:') ? sockIpRaw.slice(7) : sockIpRaw;
+        const isLoopback = !req.headers?.['x-forwarded-for'] && (sockIp === '127.0.0.1' || sockIp === '::1');
+        if (!isLoopback && (!tokenVerification.valid || tokenVerification.session?.role !== 'BOSS')) {
+          return sendJson(req, res, 403, {
+            ok: false,
+            code: 'ERR_JOURNAL_LIVE_CYCLE_LOOPBACK_OR_BOSS_ONLY_403',
+            signAllowed: false,
+            credit: CREDIT,
+          });
+        }
+        const beforeCount = proTradeJournalV411.getPublicSafeJournalStatus().totalMovesLogged;
+        const sym = String(url.searchParams.get('symbol') || 'EURCAD').toUpperCase();
+        const wrPreCheck = preTradeVerifierV411.verifyPreTradeHistoryAndGuard({
+          symbol: sym,
+          sourceDesk: 'Aeternum_Wagon_Read',
+          proposedAction: 'EVALUATE',
+          proposedPlacement: sym === 'EURCAD' ? 'AT THE BOTTOM' : 'AT THE AOI',
+          proposedWagonNumber: sym === 'EURCAD' ? '100th Wagon' : '2nd-4th',
+          candleBodyRatio: sym === 'EURCAD' ? 0.25 : 0.62,
+          spreadPips: 1.8,
+        });
+        await pageSyncedWarRoomV380.setFocusAndEnsureFreshRound({
+          tab: 'tab6',
+          symbol: sym,
+          timeframe: '4H',
+          forceImmediateRound: true,
+        });
+        await live6StreamsV400.executeLiveAllPanelsTick({ allowFastModelTouch: false });
+        const afterStatus = proTradeJournalV411.getPublicSafeJournalStatus({
+          preTradeVerifierActive: true,
+          preTradeStats: preTradeVerifierV411.getVerifierStats(),
+        });
+        return sendJson(req, res, 200, {
+          ok: true,
+          preTradeVerifierCheckedPriorMoves: Boolean(wrPreCheck.preTradeVerifierCheckedPriorMoves),
+          preTradeCheckResult: wrPreCheck,
+          beforeMovesCount: beforeCount,
+          afterMovesCount: afterStatus.totalMovesLogged,
+          deltaMovesLogged: afterStatus.totalMovesLogged - beforeCount,
+          journalStatus: afterStatus,
+          signAllowed: false,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/v411-gates-live-probe') {
+        const preCheck = preTradeVerifierV411.verifyPreTradeHistoryAndGuard({
+          symbol: 'EURCAD',
+          sourceDesk: 'Aeternum_Wagon_Read',
+          proposedAction: 'PAPER_ENTRY',
+          proposedPlacement: 'AT THE BOTTOM',
+          proposedWagonNumber: '100th Wagon',
+          candleBodyRatio: 0.25,
+          spreadPips: 1.8,
+        });
+        const jStatus = proTradeJournalV411.getPublicSafeJournalStatus({
+          preTradeVerifierActive: true,
+          preTradeStats: preTradeVerifierV411.getVerifierStats(),
+        });
+        const g90Passed = Boolean(
+          jStatus.ok === true &&
+            jStatus.googleSpreadsheetName === 'PROVADIA_LIVE_PRO_TRADER_JOURNAL_V411' &&
+            jStatus.totalMovesLogged >= 35 &&
+            jStatus.mistakeAuditsCount >= 5 &&
+            jStatus.preTradeVerifierActive === true &&
+            preCheck.preTradeVerifierCheckedPriorMoves === true &&
+            preCheck.under5msSlaPassed === true &&
+            preCheck.deterministicGuard.entryAllowed === false &&
+            preCheck.deterministicGuard.matchedMistakeCategory === '100th_Wagon_Chase' &&
+            Boolean(preCheck.deterministicGuard.blockingRefMoveId) &&
+            jStatus.zeroCredentialsOrPersonalNamesExposed === true
+        );
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV411GatesPassed: g90Passed,
+          g90Native4TabGoogleSheetsProJournalAndPreTradeVerifier: {
+            passed: g90Passed,
+            queryLatencyMs: preCheck.queryLatencyMs,
+            blockingRefMoveId: preCheck.deterministicGuard.blockingRefMoveId,
+            matchedMistakeCategory: preCheck.deterministicGuard.matchedMistakeCategory,
+            journalStatus: jStatus,
+          },
+          signAllowed: false,
+          credit: CREDIT,
+        });
       }
 
       if (p === '/api/quant/v25/v410-gates-live-probe') {

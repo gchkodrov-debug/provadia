@@ -1,0 +1,12 @@
+[Unit]
+Description=PROVADIA Sovereign Glass v4.1.1 — Daily Pro-Trader Journal SFT/Preference Rollup & DuckDB v411 Sync
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/provadia-forge
+Nice=19
+MemoryMax=768M
+ExecStart=/usr/bin/node /root/provadia-forge/scripts/run_daily_pro_journal_rollup_v411.mjs

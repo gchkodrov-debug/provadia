@@ -11,7 +11,7 @@
 <link rel="icon" href="/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/provadia-coin-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/provadia-coin-180.png">
-<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin, Wagon Read &amp; Chain 777111 (v4.1.0)</title>
+<title>PRIVATE SOVEREIGN TERMINAL — Web3 Arbitrage, Coin, Wagon Read &amp; Chain 777111 (v4.1.1)</title>
 <script src="/vendor/lightweight-charts/lightweight-charts.standalone.production.js"></script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <style>
@@ -258,7 +258,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <a id="btnBackToFrontCoverV410" href="/" class="badge" style="text-decoration:none;padding:7px 13px;font-size:11.5px;font-weight:800;border-color:var(--gold);background:rgba(212,175,55,0.16);color:#ffe599;white-space:nowrap">&larr; FRONT COVER</a>
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v4.1.0)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v4.1.1)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • <span id="headerStage1DayBadge" style="color:var(--emerald);font-weight:700">Stage 1 Paper Trial: DAY 2 OF 14 ($0.00 Risked)</span></p>
     </div>
   </div>
@@ -273,6 +273,10 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     </div>
     <button class="ctrl-lock" onclick="connectRealWallets()">Connect Real Phantom + MetaMask (777111)</button>
     <button id="btnExecMode" class="ctrl-lock emerald" onclick="togglePaperVsLiveMode()">MODE: PAPER (100% REAL CHAIN &amp; QUOTES)</button>
+    <div id="googleSheetsJournalStatusPill" class="pill-box" style="border-color:rgba(46,229,157,0.5);background:rgba(14,32,24,0.72);padding:5px 11px;display:inline-flex;align-items:center;gap:7px" title="Native 4-Tab Google Spreadsheet PROVADIA_LIVE_PRO_TRADER_JOURNAL_V411 &amp; &lt;5ms Pre-Trade Verifier">
+      <span style="width:7px;height:7px;border-radius:50%;background:#2EE59D;box-shadow:0 0 8px #2EE59D;display:inline-block"></span>
+      <span id="googleSheetsJournalStatusText" style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#A7F3D0">GOOGLE SHEETS JOURNAL: SYNCING • PRE-TRADE CHECK ARMED</span>
+    </div>
     <div id="headerDeviceDownloadDockV380" class="app-download-dock-v380" aria-label="Get This App v3.8.0 Multi-Device Download Dock">
       <span class="app-dock-title-v380">GET THIS APP (v3.8.0):</span>
       <a id="btnAppDlWinV380" class="app-dl-btn-v380" data-os="windows" href="https://api.provadiacoin.com/downloads/v3.8.0/PROVADIA-Sovereign-Terminal-v3.8.0-Windows-x64.exe" download title="Microsoft Windows 10/11 (x64) Desktop App (.exe)">
@@ -307,7 +311,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 89/89 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 90/90 Self-Tests</button>
   </div>
 </header>
 
@@ -5942,6 +5946,7 @@ async function runFounderPortalGates() {
   let liveV390Probe = null;
   let liveV400Probe = null;
   let liveV410Probe = null;
+  let liveV411Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -5949,7 +5954,7 @@ async function runFounderPortalGates() {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -5972,6 +5977,7 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v39/v390-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v40/v400-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/v410-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v41/v411-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -6000,6 +6006,7 @@ async function runFounderPortalGates() {
     liveV390Probe = v390Res;
     liveV400Probe = v400Res;
     liveV410Probe = v410Res;
+    liveV411Probe = v411Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -6924,6 +6931,15 @@ async function runFounderPortalGates() {
   );
   checks.push(["G89_SOVEREIGN_WAGON_READ_12_LAWS_EURCAD_100TH_WAGON_AND_27PAIR_BOARD", g89WagonRead12LawsOk]);
 
+  // G90: Native 4-Tab Google Spreadsheets Pro-Trader Journal (PROVADIA_LIVE_PRO_TRADER_JOURNAL_V411) & <5ms Pre-Trade History Verifier
+  const g90GoogleSheetsJournalOk = Boolean(
+    document.getElementById("googleSheetsJournalStatusPill") &&
+    liveV411Probe &&
+    liveV411Probe.g90Native4TabGoogleSheetsProJournalAndPreTradeVerifier &&
+    liveV411Probe.g90Native4TabGoogleSheetsProJournalAndPreTradeVerifier.passed === true
+  );
+  checks.push(["G90_NATIVE_4TAB_GOOGLE_SHEETS_PRO_JOURNAL_AND_SUB5MS_PRE_TRADE_VERIFIER", g90GoogleSheetsJournalOk]);
+
   // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -7014,7 +7030,8 @@ async function runFounderPortalGates() {
     G86_RUNPOD_V370_DIRECT_SCP_MANIFEST_FIRST_SHUTDOWN_IMMUNITY: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G87_LUXURY_FRONT_COVER_4K_COIN_IN_GLOBE_AND_5_NARRATIVE_SUBPAGES: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G88_SINGLE_TAB6_TRADINGVIEW_7CATEGORY_SLIDER_AND_LIVE_SYMBOL_SEARCH: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G89_SOVEREIGN_WAGON_READ_12_LAWS_EURCAD_100TH_WAGON_AND_27PAIR_BOARD: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G89_SOVEREIGN_WAGON_READ_12_LAWS_EURCAD_100TH_WAGON_AND_27PAIR_BOARD: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G90_NATIVE_4TAB_GOOGLE_SHEETS_PRO_JOURNAL_AND_SUB5MS_PRE_TRADE_VERIFIER: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -7435,6 +7452,28 @@ setInterval(function() {
     refreshReplicasAndFoundryLive();
   }
 }, 15000);
+</script>
+
+<script>
+(function() {
+  async function refreshGoogleSheetsJournalPillV411() {
+    try {
+      const base = (typeof API_BASE === "string" && API_BASE) ? API_BASE : ((/(^|\.)provadiacoin\.com$/.test(location.hostname) || location.hostname.endsWith(".github.io")) ? "https://api.provadiacoin.com" : "");
+      const r = await fetch(base + "/api/quant/v25/journal/status");
+      if (!r.ok) return;
+      const d = await r.json();
+      const el = document.getElementById("googleSheetsJournalStatusText");
+      if (el && d && d.ok) {
+        const syncLabel = d.spreadsheetSynced ? "SYNCED" : "STAGED";
+        const armLabel = d.preTradeVerifierActive ? "PRE-TRADE CHECK ARMED" : "PRE-TRADE STANDBY";
+        el.textContent = "GOOGLE SHEETS JOURNAL: " + syncLabel + " • " + (d.totalMovesLogged || 0) + " MOVES DOCUMENTED • " + armLabel;
+      }
+    } catch (_) {}
+  }
+  window.refreshGoogleSheetsJournalPillV411 = refreshGoogleSheetsJournalPillV411;
+  refreshGoogleSheetsJournalPillV411();
+  setInterval(function() { if (!document.hidden) refreshGoogleSheetsJournalPillV411(); }, 30000);
+})();
 </script>
 </body>
 </html>

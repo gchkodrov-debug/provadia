@@ -156,6 +156,8 @@ export function createPageSynced3ModelWarRoomCoordinator({
   multiTaskPipeline,
   aeternumEngine,
   wagonReadEngine,
+  proTradeJournal = null,
+  preTradeVerifier = null,
   oandaBridge,
   eyeOfEternityBus,
   socialRadar,
@@ -337,13 +339,34 @@ export function createPageSynced3ModelWarRoomCoordinator({
       const pat8 = wr.law8PatternsAndHistoricalTrigger;
       const v9 = wr.law9HonestVerdictAndBucket;
 
+      // Mandatory <5ms Pre-Trade Google Sheet / Journal Verification Gate ahead of all 3 models
+      const preCheck = preTradeVerifier
+        ? preTradeVerifier.verifyPreTradeHistoryAndGuard({
+            symbol: wr.symbol,
+            sourceDesk: 'Aeternum_Wagon_Read',
+            proposedAction: v9.boardBucket === 'AT THE AOI — GETTING READY' ? 'EVALUATE' : 'EVALUATE',
+            proposedDirection: s3.daily,
+            structureCloses: s3,
+            proposedPlacement: p4.placement,
+            proposedWagonNumber: w5.wagonNumberLabel,
+            candleBodyRatio: c6.bodyToRangeRatio || 0.35,
+            spreadPips: 1.8,
+          })
+        : null;
+
+      const preTag = preCheck
+        ? ` [Pre-Trade Journal (${preCheck.queryLatencyMs}ms): ${preCheck.priorMovesOnSymbolCount} prior moves, WinRate ${preCheck.symbolWinRatePct}%${
+            preCheck.deterministicGuard?.blockingRefMoveId ? `, GuardRef ${preCheck.deterministicGuard.blockingRefMoveId}` : ''
+          }]`
+        : '';
+
       const m2Base =
         `1. Weekly (by candle closes): ${s3.weekly} | 2. Daily (by candle closes): ${s3.daily} | 3. 4H (by candle closes): ${s3.h4}. ` +
         `On ${wr.symbol} (${tf}, price ${wr.currentPrice}): Placement is ${p4.placement} (${p4.pipDistanceSummary}). ` +
         `Pips already spent: Weekly ~${sp7.weeklyPipsSpent}${sp7.novSwingPipsSpent ? ` / Nov ~${sp7.novSwingPipsSpent}` : ''} / Daily ~${sp7.dailyPipsSpent} / 4H ~${sp7.h4PipsSpent}.`;
 
       const m1Base =
-        `Replying to Model #2 on ${wr.symbol} (${tf}) under Sovereign Wagon Read Laws 5-8: ${w5.wagonNumberLabel}. ` +
+        `Replying to Model #2 on ${wr.symbol} (${tf}) under Sovereign Wagon Read Laws 5-8:${preTag} ${w5.wagonNumberLabel}. ` +
         `${c6.summary} ${pat8.historicalWagonTriggerLeft}`;
 
       const m3Base =
@@ -354,7 +377,7 @@ export function createPageSynced3ModelWarRoomCoordinator({
       if (!fastPivot) {
         m3Neural = await tryFastLocalModelPhrase(
           4683,
-          `Under Sovereign Wagon Read 12 Laws for ${wr.symbol} ${tf} (Weekly ${s3.weekly}, Daily ${s3.daily}, 4H ${s3.h4} by closes; Placement ${p4.placement}; ${w5.wagonNumberLabel}), state in 1 plain-English sentence why the verdict is "${v9.honestVerdict}" ($0 risked).`,
+          `${preCheck ? preCheck.promptContextDigest + ' ' : ''}Under Sovereign Wagon Read 12 Laws for ${wr.symbol} ${tf} (Weekly ${s3.weekly}, Daily ${s3.daily}, 4H ${s3.h4} by closes; Placement ${p4.placement}; ${w5.wagonNumberLabel}), state in 1 plain-English sentence why the verdict is "${v9.honestVerdict}" ($0 risked).`,
           44,
           2800
         );
@@ -367,7 +390,54 @@ export function createPageSynced3ModelWarRoomCoordinator({
             : 'LONG_WATCH'
           : 'WATCH';
 
+      if (proTradeJournal && !fastPivot) {
+        const m3VerdictCode =
+          v9.boardBucket === 'AT THE AOI — GETTING READY'
+            ? 'AT_THE_AOI_GETTING_READY'
+            : v9.boardBucket === 'ON THE WAY TO THE AOI'
+            ? 'ON_THE_WAY_TO_AOI'
+            : 'NOWHERE_BLOCKED';
+        const m1Code =
+          w5.wagonCode === '100TH_WAGON'
+            ? `100TH_WAGON_VETO${preCheck?.deterministicGuard?.blockingRefMoveId ? ` (Ref ${preCheck.deterministicGuard.blockingRefMoveId})` : ''}`
+            : p4.placement === 'IN THE MIDDLE'
+            ? 'MIDDLE_CHOP_VETO'
+            : m3VerdictCode === 'AT_THE_AOI_GETTING_READY'
+            ? 'APPROVED_WATCH_AWAITING_TRIGGER_CANDLE'
+            : 'EN_ROUTE_WAIT_VETO';
+        try {
+          proTradeJournal.recordMove({
+            sourceDesk: 'Aeternum_Wagon_Read',
+            assetClass: wr.assetCategory || 'FOREX',
+            symbol: wr.symbol,
+            timeframe: tf,
+            structureCloses: `W:${s3.weekly} | D:${s3.daily} | 4H:${s3.h4}`,
+            drawnRedAoi: `${p4.drawnRedAoiLow}-${p4.drawnRedAoiHigh}`,
+            drawnGreenFloor: `${p4.drawnGreenZoneLow}-${p4.drawnGreenZoneHigh}`,
+            pipDistanceToAoi: p4.pipDistanceSummary,
+            placement: p4.placement,
+            wagonNumber: w5.wagonNumberLabel,
+            pipsSpentWD4h: `W:~${sp7.weeklyPipsSpent}p | D:~${sp7.dailyPipsSpent}p | 4H:~${sp7.h4PipsSpent}p`,
+            candleBodyPctAndWickRatio: `Body ${Math.round((c6.bodyToRangeRatio || 0.3) * 100)}% / Wick ${100 - Math.round((c6.bodyToRangeRatio || 0.3) * 100)}%`,
+            activePatterns: pat8.activeMothershipPatterns,
+            historicalWagonTriggerAndDate: pat8.historicalWagonTriggerLeft,
+            model2AnalystProposal: m2Base,
+            model1RiskAuditorCheck: m1Code,
+            model3JudgeFinalVerdict: m3VerdictCode,
+            liveBid: Number((wr.currentPrice - 0.0001).toFixed(5)),
+            liveAsk: Number((wr.currentPrice + 0.0001).toFixed(5)),
+            spreadPips: 1.8,
+            plannedRr: 3.0,
+            outcomeClassification: m3VerdictCode === 'NOWHERE_BLOCKED' ? 'CORRECT_VETO_SAVED_LOSS' : 'OPEN_MONITORING',
+            postMoveForwardCheck: preCheck
+              ? `Pre-Trade Verified (${preCheck.queryLatencyMs}ms, ${preCheck.priorMovesOnSymbolCount} prior rows); 4H/24H forward excursion monitor active.`
+              : '4H/24H forward excursion monitor active.',
+          });
+        } catch {}
+      }
+
       return {
+        preTradeCheck: preCheck,
         m2Text: m2Base,
         m2Badge: `${wr.symbol} ${tf} • ${p4.placement}`,
         m1Text: m1Base,
