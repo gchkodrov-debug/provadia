@@ -258,7 +258,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
     <a id="btnBackToFrontCoverV410" href="/" class="badge" style="text-decoration:none;padding:7px 13px;font-size:11.5px;font-weight:800;border-color:var(--gold);background:rgba(212,175,55,0.16);color:#ffe599;white-space:nowrap">&larr; FRONT COVER</a>
     <div class="coin-orb">P</div>
     <div>
-      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v4.3.1)</h1>
+      <h1>PRIVATE SOVEREIGN TERMINAL • 3-BRAIN ORGANISM + COIN + 22 CONTRACTS (v4.4.2)</h1>
       <p>A PROVADIA Production. • Two-Realm Air-Gap Active (customBridgeFrozen: true) • <span id="headerStage1DayBadge" style="color:var(--emerald);font-weight:700">Stage 1 Paper Trial: DAY 2 OF 14 ($0.00 Risked)</span></p>
     </div>
   </div>
@@ -311,7 +311,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 99/99 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 101/101 Self-Tests</button>
   </div>
 </header>
 
@@ -319,14 +319,15 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
   <div class="top-pnl-grid">
     <div id="pnlCardAPaper" class="pnl-card gold-edge">
       <div class="pnl-card-head">
-        <span class="pnl-card-title">1. PAPER MODE PROFIT / LOSS (<span id="topPnlStage1DayBadge" style="color:var(--emerald)">DAY 2 OF 14</span> • ACTUAL LIVE TICKS)</span>
-        <span id="pnlCardABadge" class="badge">FLAT IN PAPER ($0.00 NET)</span>
+        <span class="pnl-card-title">1. PAPER MODE PROFIT / LOSS (<span id="topPnlStage1DayBadge" style="color:var(--emerald)">DAY 2 OF 14</span> • SINGLE-TRUTH LEDGER AFTER FEES &amp; SLIPPAGE)</span>
+        <span id="pnlCardABadge" class="badge">FLAT IN PAPER ($0.0000 AFTER FEES &amp; SLIPPAGE)</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline">
-        <div class="pnl-big-line" id="pnlTodayPaperLine">TODAY'S PAPER NET P&amp;L: <strong id="pnlTodayPaperVal" style="color:var(--gold)">$0.00</strong></div>
-        <div class="pnl-big-line" id="pnlCumPaperLine">CUMULATIVE STAGE 1 PAPER P&amp;L: <strong id="pnlCumPaperVal" style="color:var(--gold)">$0.00</strong></div>
+        <div class="pnl-big-line" id="pnlTodayPaperLine">TODAY'S AFTER-COSTS NET: <strong id="pnlTodayPaperVal" style="color:var(--gold)">$0.0000</strong></div>
+        <div class="pnl-big-line" id="pnlCumPaperLine">CUMULATIVE TRUE NET: <strong id="pnlCumPaperVal" style="color:var(--gold)">$0.0000</strong></div>
       </div>
-      <div class="pnl-sub-line" id="pnlCardACounters">Live Checks: 0 • Paper Wins: 0 • Paper Losses: 0 • Losing/Trap Setups Blocked: 0</div>
+      <div class="pnl-sub-line" id="pnlCardACostBreakdown" style="color:#D7DFEC;margin-top:3px">Gross: <strong id="pnlTopGrossVal" style="color:#9EF7CF">$0.0000</strong> &bull; Total Fees: <strong id="pnlTopFeesVal" style="color:#FFB35C">$0.0000</strong> &bull; Total Slippage/Spread: <strong id="pnlTopSlipVal" style="color:#FFB35C">$0.0000</strong></div>
+      <div class="pnl-sub-line" id="pnlCardACounters">Closed Fills: 0 • Wins: 0 • Losses: 0 • Saved Vetoes: 0</div>
     </div>
 
     <div id="pnlCardBReal" class="pnl-card gold-edge">
@@ -4444,8 +4445,14 @@ function renderStreams5(triggerPulse) {
     totalLiveWins += Number(s.wins || 0);
     totalLiveAborts += Number(s.aborts || 0);
 
-    const livePnlStr = s.cumPaperPnlFormatted || "+$0.0000";
+    const livePnlStr = s.cumPaperPnlFormatted || "$0.0000";
     const isNeg = String(livePnlStr).indexOf("-") === 0;
+    const isPos = String(livePnlStr).indexOf("+") === 0 && livePnlStr !== "+$0.0000";
+    const grossStr = s.grossPaperPnlFormatted || "$0.0000";
+    const feesStr = s.totalFeesFormatted || "$0.0000";
+    const slipStr = s.totalSlippageFormatted || "$0.0000";
+    const closedCnt = Number(s.closedFills || 0);
+    const lossesCnt = Number(s.losses || 0);
     const metricLbl = sanitizeText(s.liveMetricLabel || "Live Feed");
     const metricBps = Number(s.liveMetricBps || 0).toFixed(2);
     const quoteRef = sanitizeText(s.liveQuoteRef || "LIVE");
@@ -4459,7 +4466,7 @@ function renderStreams5(triggerPulse) {
       <div class="st-top">
         <div>
           <div class="st-title">${sanitizeText(s.name)}</div>
-          <div style="font-size:10px;color:var(--muted);margin-top:2px">Tick #<strong id="tickcnt_${sid}" style="color:var(--text)">${Number(s.tickCount || 0)}</strong> • <span id="ticktime_${sid}">${tickTime}</span></div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Tick #<strong id="tickcnt_${sid}" style="color:var(--text)">${Number(s.tickCount || 0)}</strong> • Closed Fills: <strong>${closedCnt}</strong> • <span id="ticktime_${sid}">${tickTime}</span></div>
         </div>
         <div style="display:flex;gap:5px;align-items:center">
           <button type="button" data-open-stream-sheet="${idx + 1}" style="padding:4px 8px;font-size:10.5px;font-weight:800;border:1px solid rgba(245,200,91,0.55);background:rgba(245,200,91,0.12);color:var(--gold);border-radius:7px;cursor:pointer" onclick="openStreamGoogleSheetOnTab4V430('${idx + 1}')">Sheet &rarr;</button>
@@ -4473,8 +4480,8 @@ function renderStreams5(triggerPulse) {
           <div class="st-m-val" id="inside_${sid}">$${insideUsd.toFixed(2)} (${Math.round(effShare * 100)}%)</div>
         </div>
         <div>
-          <div class="st-m-lbl">LIVE PAPER PNL ($0 CASH RISKED)</div>
-          <div class="st-m-val" style="color:${isNeg ? "var(--red)" : "var(--emerald)"}" id="live_pnl_${sid}">${livePnlStr}</div>
+          <div class="st-m-lbl">TRUE AFTER-COSTS NET</div>
+          <div class="st-m-val" style="color:${isNeg ? "var(--red)" : (isPos ? "var(--emerald)" : "var(--gold)")}" id="live_pnl_${sid}">${livePnlStr}</div>
         </div>
         <div>
           <div class="st-m-lbl">${metricLbl}</div>
@@ -4486,7 +4493,8 @@ function renderStreams5(triggerPulse) {
         </div>
       </div>
       <div class="st-tele" style="color:var(--text)">
-        Paper Wins: <strong id="wins_${sid}" style="color:var(--emerald)">${Number(s.wins || 0)}</strong> • Safe Aborts / Bear Vetoes: <strong id="aborts_${sid}" style="color:var(--gold)">${Number(s.aborts || 0)}</strong> (<span style="color:#ffb35c">${Number(s.bearVetoes || 0)} M1 vetoes</span>)<br>
+        Gross: <strong style="color:#9ef7cf">${grossStr}</strong> • Fees: <strong style="color:#ffb35c">${feesStr}</strong> • Slip/Spread: <strong style="color:#ffb35c">${slipStr}</strong><br>
+        Wins: <strong id="wins_${sid}" style="color:var(--emerald)">${Number(s.wins || 0)}</strong> • Losses: <strong id="losses_${sid}" style="color:var(--red)">${lossesCnt}</strong> • Saved Vetoes: <strong id="aborts_${sid}" style="color:var(--gold)">${Number(s.aborts || 0)}</strong><br>
         <span style="color:#5ad4ff;font-size:10.5px">${quoteRef}</span>
       </div>
       <div class="v400-model-stamp-box" id="stamp_${sid}">
@@ -4511,10 +4519,15 @@ function renderStreams5(triggerPulse) {
   }
   const sumEl = document.getElementById("streamsTotalSummary");
   if (sumEl) {
+    const totalLosses = STREAMS_5.reduce((acc, s) => acc + Number(s.losses || 0), 0);
+    const totalClosed = STREAMS_5.reduce((acc, s) => acc + Number(s.closedFills || 0), 0);
     sumEl.textContent =
-      "LIVE 7-STREAM PAPER P&L: " + (V400_LIVE_PANELS_STATE.aggregateStreamPaperPnlFormatted || "+$0.0000") +
-      " ($0.00 Real Cash Risked) • Live Ticks: " + totalLiveTicks +
-      " (Wins: " + totalLiveWins + " | Safe Aborts: " + totalLiveAborts + ") • 14D Modeled Ref: +$" + (totalModeledCents / 100).toFixed(2);
+      "LIVE 7-STREAM PAPER P&L: " + (V400_LIVE_PANELS_STATE.aggregateStreamPaperPnlFormatted || "$0.0000") +
+      " (Gross " + (V400_LIVE_PANELS_STATE.grossPaperPnlFormatted || "$0.0000") +
+      " | Fees " + (V400_LIVE_PANELS_STATE.totalFeesChargedFormatted || "$0.0000") +
+      " | Slippage " + (V400_LIVE_PANELS_STATE.totalSlippageChargedFormatted || "$0.0000") +
+      " | $0.00 Real Cash Risked) • Closed Fills: " + totalClosed +
+      " (Wins: " + totalLiveWins + " | Losses: " + totalLosses + " | Saved Vetoes: " + totalLiveAborts + ") • 14D Modeled Ref: +$" + (totalModeledCents / 100).toFixed(2);
   }
 }
 
@@ -4556,7 +4569,10 @@ function applyLiveAllPanelsTickV400(d) {
   if (!d || !Array.isArray(d.streams6)) return;
   V400_LIVE_PANELS_STATE.lastBatchSeq = Number(d.batchSeq || 0);
   if (d.streamsSummary) {
-    V400_LIVE_PANELS_STATE.aggregateStreamPaperPnlFormatted = d.streamsSummary.aggregateStreamPaperPnlFormatted || "+$0.0000";
+    V400_LIVE_PANELS_STATE.aggregateStreamPaperPnlFormatted = d.streamsSummary.aggregateStreamPaperPnlFormatted || "$0.0000";
+    V400_LIVE_PANELS_STATE.grossPaperPnlFormatted = d.streamsSummary.grossPaperPnlFormatted || "$0.0000";
+    V400_LIVE_PANELS_STATE.totalFeesChargedFormatted = d.streamsSummary.totalFeesChargedFormatted || "$0.0000";
+    V400_LIVE_PANELS_STATE.totalSlippageChargedFormatted = d.streamsSummary.totalSlippageChargedFormatted || "$0.0000";
   }
 
   d.streams6.forEach(srv => {
@@ -4566,11 +4582,16 @@ function applyLiveAllPanelsTickV400(d) {
     target.sharePct = Number(srv.sharePct ?? target.sharePct);
     target.enabled = Boolean(srv.enabled);
     target.tickCount = Number(srv.tickCount || 0);
+    target.closedFills = Number(srv.closedFills || 0);
     target.wins = Number(srv.paperWins || 0);
+    target.losses = Number(srv.paperLosses || 0);
     target.aborts = Number(srv.safeAborts || 0);
     target.bearVetoes = Number(srv.bearVetoes || 0);
-    target.cumPaperPnlFormatted = srv.cumPaperPnlFormatted || "+$0.0000";
-    target.lastTickDeltaFormatted = srv.lastTickDeltaFormatted || "+$0.0000";
+    target.grossPaperPnlFormatted = srv.grossPaperPnlFormatted || "$0.0000";
+    target.totalFeesFormatted = srv.totalFeesFormatted || "$0.0000";
+    target.totalSlippageFormatted = srv.totalSlippageFormatted || "$0.0000";
+    target.cumPaperPnlFormatted = srv.cumPaperPnlFormatted || "$0.0000";
+    target.lastTickDeltaFormatted = srv.lastTickDeltaFormatted || "$0.0000";
     target.liveMetricLabel = srv.liveMetricLabel || target.liveMetricLabel;
     target.liveMetricBps = Number(srv.liveMetricBps || 0);
     target.liveQuoteRef = srv.liveQuoteRef || target.liveQuoteRef;
@@ -4587,33 +4608,31 @@ function applyLiveAllPanelsTickV400(d) {
   });
   renderStreams5(true);
 
-  // Top Profit & Loss Scoreboard live update
+  // Top Profit & Loss Scoreboard live update — uses exact same single-truth renderer as /api/quant/v29/pnl-scoreboard!
   if (d.topScoreboardLive) {
     const sb = d.topScoreboardLive;
-    const tVal = document.getElementById("pnlTodayPaperVal");
-    const cVal = document.getElementById("pnlCumPaperVal");
-    const bdgA = document.getElementById("pnlCardABadge");
-    const cntA = document.getElementById("pnlCardACounters");
-    const subB = document.getElementById("pnlCardBWalletSubline");
-    if (tVal) { tVal.textContent = sb.todayPaperPnlFormatted; tVal.style.color = sb.isProfitablePaper ? "var(--emerald)" : "var(--gold)"; }
-    if (cVal) { cVal.textContent = sb.cumPaperPnlFormatted; cVal.style.color = sb.isProfitablePaper ? "var(--emerald)" : "var(--gold)"; }
-    if (bdgA) {
-      bdgA.textContent = sb.isProfitablePaper ? ("PROFITABLE IN PAPER (" + sb.cumPaperPnlFormatted + ")") : "FLAT IN PAPER ($0.00 NET)";
-      bdgA.className = sb.isProfitablePaper ? "badge green" : "badge";
-    }
-    if (cntA) {
-      cntA.textContent =
-        "Live Checks: " + sb.liveChecksCount +
-        " • Paper Wins: " + sb.paperWinsCount +
-        " • Paper Losses: " + sb.paperLossesCount +
-        " • Losing/Trap Setups Blocked: " + sb.blockedSetupsCount +
-        " (" + (d.tickTimeShort || "LIVE") + ")";
-    }
-    if (subB && typeof sb.liveOnChainWalletValueUsd === "number") {
-      subB.textContent =
-        "Day-1 Wallet Start: $60.39 -> Live On-Chain Wallet Value Now: $" + sb.liveOnChainWalletValueUsd.toFixed(2) +
-        " (SOL $" + Number(sb.solMarkUsd || 80).toFixed(2) + " Market Mark Only; $0.00 Traded)";
-    }
+    renderTopPnlScoreboard({
+      ok: true,
+      todayPaperNetPnlMicro: sb.todayPaperNetPnlMicro || "0",
+      todayPaperNetPnlFormatted: sb.todayPaperPnlFormatted,
+      cumulativePaperNetPnlMicro: sb.cumulativePaperNetPnlMicro || "0",
+      cumulativePaperNetPnlFormatted: sb.cumPaperPnlFormatted,
+      grossPaperPnlFormatted: sb.grossPaperPnlFormatted,
+      totalFeesChargedFormatted: sb.totalFeesChargedFormatted,
+      totalSlippageChargedFormatted: sb.totalSlippageChargedFormatted,
+      paperVerdictBadge: sb.paperVerdictBadge,
+      closedFillsCount: sb.closedFillsCount,
+      liveChecksCount: sb.liveChecksCount,
+      paperWins: sb.paperWinsCount,
+      paperLosses: sb.paperLossesCount,
+      badSetupsBlocked: sb.blockedSetupsCount,
+      threeDayReAuditComparison: sb.threeDayReAuditComparison,
+      walletMarkToMarketSubline:
+        typeof sb.liveOnChainWalletValueUsd === "number"
+          ? "Day-1 Wallet Start: $60.39 -> Live On-Chain Wallet Value Now: $" + sb.liveOnChainWalletValueUsd.toFixed(2) +
+            " (SOL $" + Number(sb.solMarkUsd || 80).toFixed(2) + " Market Mark Only; $0.00 Traded)"
+          : null
+    });
   }
 
   // Section 1 & Section 2 Live Multi-Venue Scanner update
@@ -5519,19 +5538,34 @@ function renderTopPnlScoreboard(sb) {
   const todayValEl = document.getElementById("pnlTodayPaperVal");
   const cumValEl = document.getElementById("pnlCumPaperVal");
   const countersA = document.getElementById("pnlCardACounters");
+  const grossEl = document.getElementById("pnlTopGrossVal");
+  const feesEl = document.getElementById("pnlTopFeesVal");
+  const slipEl = document.getElementById("pnlTopSlipVal");
 
   const todayMicro = BigInt(String(sb.todayPaperNetPnlMicro || "0"));
   const cumMicro = BigInt(String(sb.cumulativePaperNetPnlMicro || "0"));
   if (todayValEl) {
-    todayValEl.textContent = sb.todayPaperNetPnlFormatted || "$0.00";
+    todayValEl.textContent = sb.todayPaperNetPnlFormatted || "$0.0000";
     todayValEl.style.color = todayMicro > 0n ? "var(--emerald)" : (todayMicro < 0n ? "var(--red)" : "var(--gold)");
   }
   if (cumValEl) {
-    cumValEl.textContent = sb.cumulativePaperNetPnlFormatted || "$0.00";
+    cumValEl.textContent = sb.cumulativePaperNetPnlFormatted || "$0.0000";
     cumValEl.style.color = cumMicro > 0n ? "var(--emerald)" : (cumMicro < 0n ? "var(--red)" : "var(--gold)");
   }
+  if (grossEl && sb.grossPaperPnlFormatted) grossEl.textContent = sb.grossPaperPnlFormatted;
+  if (feesEl && sb.totalFeesChargedFormatted) feesEl.textContent = sb.totalFeesChargedFormatted;
+  if (slipEl && sb.totalSlippageChargedFormatted) slipEl.textContent = sb.totalSlippageChargedFormatted;
   if (badgeA && cardA) {
-    badgeA.textContent = sb.paperVerdictBadge || "FLAT IN PAPER ($0.00 NET)";
+    // Strict Founder Rule: NEVER show "PROFITABLE IN PAPER" unless after-costs cumulative net strictly > 0n!
+    let honestBadge = sb.paperVerdictBadge;
+    if (!honestBadge) {
+      honestBadge = cumMicro > 0n
+        ? ("PROFITABLE IN PAPER (" + (sb.cumulativePaperNetPnlFormatted || "$0.0000") + " AFTER FEES & SLIPPAGE)")
+        : (cumMicro < 0n
+          ? ("NET LOSS IN PAPER AFTER FEES & SLIPPAGE (" + (sb.cumulativePaperNetPnlFormatted || "$0.0000") + ")")
+          : "FLAT IN PAPER ($0.0000 AFTER FEES & SLIPPAGE)");
+    }
+    badgeA.textContent = honestBadge;
     if (cumMicro > 0n) {
       badgeA.className = "badge green";
       cardA.className = "pnl-card emerald-edge";
@@ -5544,33 +5578,42 @@ function renderTopPnlScoreboard(sb) {
     }
   }
   if (countersA) {
+    const ra = sb.threeDayReAuditComparison && sb.threeDayReAuditComparison.threeDayCutoverAudit ? sb.threeDayReAuditComparison.threeDayCutoverAudit : null;
+    const muse = sb.threeDayReAuditComparison && sb.threeDayReAuditComparison.museObservedAt5319Moves ? sb.threeDayReAuditComparison.museObservedAt5319Moves : null;
+    const oldNote = ra
+      ? (" • 3-Day Re-Audit: Old +" + "$" + Number(muse ? muse.oldUncostedJournalNetUsd : 2.9099).toFixed(4) + " -> True Net " + (sb.cumulativePaperNetPnlFormatted || "$0.0000") + " (" + ra.winsKilledByRealCosts + " sub-fee micro-wins killed)")
+      : "";
     countersA.textContent =
-      "Live Checks: " + Number(sb.liveChecksCount || 0) +
-      " • Paper Wins: " + Number(sb.paperWins || 0) +
-      " • Paper Losses: " + Number(sb.paperLosses || 0) +
-      " • Losing/Trap Setups Blocked: " + Number(sb.badSetupsBlocked || 0);
+      "Closed Fills: " + Number(sb.closedFillsCount != null ? sb.closedFillsCount : (Number(sb.paperWins || 0) + Number(sb.paperLosses || 0))) +
+      " (Moves: " + Number(sb.liveChecksCount || 0) + ")" +
+      " • Wins: " + Number(sb.paperWins || 0) +
+      " • Losses: " + Number(sb.paperLosses || 0) +
+      " • Saved Vetoes: " + Number(sb.badSetupsBlocked || 0) +
+      oldNote;
   }
 
   const cardB = document.getElementById("pnlCardBReal");
   const badgeB = document.getElementById("pnlCardBBadge");
   const realValEl = document.getElementById("pnlRealMoneyVal");
   const subB = document.getElementById("pnlCardBWalletSubline");
-  const realMicro = BigInt(String(sb.realMoneyTradeNetPnlMicro || "0"));
-  if (realValEl) {
-    realValEl.textContent = sb.realMoneyTradeNetPnlFormatted || "$0.00";
-    realValEl.style.color = realMicro > 0n ? "var(--emerald)" : (realMicro < 0n ? "var(--red)" : "var(--gold)");
-  }
-  if (badgeB && cardB) {
-    badgeB.textContent = sb.realMoneyVerdictBadge || "PAPER MODE ACTIVE — $0.00 REAL MONEY RISKED (0 LIVE TRADES)";
-    if (sb.executionMode === "LIVE_REAL_BROADCAST" && realMicro > 0n) {
-      badgeB.className = "badge green";
-      cardB.className = "pnl-card emerald-edge";
-    } else if (sb.executionMode === "LIVE_REAL_BROADCAST" && realMicro < 0n) {
-      badgeB.className = "badge red";
-      cardB.className = "pnl-card crimson-edge";
-    } else {
-      badgeB.className = "badge";
-      cardB.className = "pnl-card gold-edge";
+  if (sb.realMoneyTradeNetPnlMicro !== undefined) {
+    const realMicro = BigInt(String(sb.realMoneyTradeNetPnlMicro || "0"));
+    if (realValEl) {
+      realValEl.textContent = sb.realMoneyTradeNetPnlFormatted || "$0.00";
+      realValEl.style.color = realMicro > 0n ? "var(--emerald)" : (realMicro < 0n ? "var(--red)" : "var(--gold)");
+    }
+    if (badgeB && cardB) {
+      badgeB.textContent = sb.realMoneyVerdictBadge || "PAPER MODE ACTIVE — $0.00 REAL MONEY RISKED (0 LIVE TRADES)";
+      if (sb.executionMode === "LIVE_REAL_BROADCAST" && realMicro > 0n) {
+        badgeB.className = "badge green";
+        cardB.className = "pnl-card emerald-edge";
+      } else if (sb.executionMode === "LIVE_REAL_BROADCAST" && realMicro < 0n) {
+        badgeB.className = "badge red";
+        cardB.className = "pnl-card crimson-edge";
+      } else {
+        badgeB.className = "badge";
+        cardB.className = "pnl-card gold-edge";
+      }
     }
   }
   if (subB && sb.walletMarkToMarketSubline) {
@@ -6107,6 +6150,7 @@ async function runFounderPortalGates() {
   let liveV430V431Probe = null;
   let liveV440Probe = null;
   let liveV441Probe = null;
+  let liveV442Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -6114,7 +6158,7 @@ async function runFounderPortalGates() {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, v441Res, v442Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -6142,6 +6186,7 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v43/v430-v431-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v44/v440-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v44/v441-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v44/v442-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -6175,6 +6220,7 @@ async function runFounderPortalGates() {
     liveV430V431Probe = v431Res;
     liveV440Probe = v440Res;
     liveV441Probe = v441Res;
+    liveV442Probe = v442Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -7199,6 +7245,15 @@ async function runFounderPortalGates() {
   );
   checks.push(["G100_LIVE_SWITCH_PROVEN_END_TO_END_ACCESS_LAW_LOCKED_DEFAULT_PAPER", g100LiveSwitchProofAndAccessLawOk]);
 
+  // G101: Per-Fill Real Fees & Slippage Open in Journal + 4-Way Single Source of Truth + 3-Day Cost Re-Audit + Honest Net Badge
+  const g101RealCostsAndSingleTruthOk = Boolean(
+    document.getElementById("pnlTopGrossVal") &&
+    document.getElementById("pnlTopFeesVal") &&
+    document.getElementById("pnlTopSlipVal") &&
+    liveV442Probe?.g101RealPerFillFeesSlippageAndSingleTruthNet?.passed === true
+  );
+  checks.push(["G101_REAL_PER_FILL_FEES_SLIPPAGE_AND_ONE_SINGLE_TRUTH_NET", g101RealCostsAndSingleTruthOk]);
+
   // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -7300,7 +7355,8 @@ async function runFounderPortalGates() {
     G97_REAL_15TASK_BLIND_3MODEL_SKILL_CHALLENGE_RAW_SCORES_AND_FAILURES_PUBLISHED: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G98_ZERO_ZERO_DOCTRINE_ACTIVE_PREVIOUS_SCORES_BANKED_ZERO: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G99_PERMANENT_ALL_STREAMS_ALL_TABS_PAPER_LIVE_SWITCH_AND_5OF5_E2E_LIVE_ROADS: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G100_LIVE_SWITCH_PROVEN_END_TO_END_ACCESS_LAW_LOCKED_DEFAULT_PAPER: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G100_LIVE_SWITCH_PROVEN_END_TO_END_ACCESS_LAW_LOCKED_DEFAULT_PAPER: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G101_REAL_PER_FILL_FEES_SLIPPAGE_AND_ONE_SINGLE_TRUTH_NET: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked

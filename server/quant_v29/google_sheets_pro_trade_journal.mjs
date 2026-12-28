@@ -22,9 +22,18 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
+  buildMoveRowCells47,
   buildProTraderJournal4TabXlsxBuffer,
   parseExportedXlsxSummaryAndNotes,
 } from './pro_journal_xlsx_builder.mjs';
+import {
+  COST_AUDIT_VERSION_V442,
+  computeRealPerFillCosts,
+  ensureRealCostJournalSchemaV442,
+  getUnifiedSingleTruthPaperLedger,
+  runThreeDayHistoricalPaperCostReAuditV442,
+  syncV400LiveStreamsStateToSingleTruth,
+} from './real_per_fill_cost_and_single_truth_ledger.mjs';
 
 export const CREDIT_V411_JOURNAL = 'A PROVADIA Production.';
 export const JOURNAL_SPREADSHEET_TITLE = 'PROVADIA_LIVE_PRO_TRADER_JOURNAL_V411';
@@ -218,6 +227,10 @@ export function createGoogleSheetsProTradeJournal({
     );
   `);
 
+  // Ensure v4.4.2 per-fill cost columns exist and 3-day paper ledger is re-audited with real venue fees, network gas, spread & slippage
+  ensureRealCostJournalSchemaV442(db);
+  runThreeDayHistoricalPaperCostReAuditV442(db, { forceReRun: false });
+
   const stmtGetMeta = db.prepare('SELECT meta_value FROM pro_trader_journal_sync_meta WHERE meta_key = ?');
   const stmtSetMeta = db.prepare(`
     INSERT INTO pro_trader_journal_sync_meta (meta_key, meta_value) VALUES (?, ?)
@@ -236,8 +249,12 @@ export function createGoogleSheetsProTradeJournal({
       model2_analyst_proposal, model1_risk_auditor_check, model3_judge_final_verdict,
       live_bid, live_ask, spread_pips, paper_entry, stop_loss, take_profit, planned_rr,
       paper_exit_price, exit_timestamp_utc, hold_duration_min, outcome_classification,
-      net_pnl_usd, net_pnl_pct, net_pips, r_multiple_realized, mae_drawdown_pips, mfe_peak_pips,
-      post_move_forward_check, row_sha256, manual_trader_note
+      notional_usd, gross_pnl_usd, gross_pnl_micro, venue_fee_schedule,
+      fee_bps, fee_charged_usd, fee_charged_micro,
+      slippage_bps, slippage_charged_usd, slippage_charged_micro,
+      total_cost_usd, total_cost_micro,
+      net_pnl_usd, net_pnl_micro, net_pnl_pct, net_pips, r_multiple_realized, mae_drawdown_pips, mfe_peak_pips,
+      post_move_forward_check, row_sha256, manual_trader_note, cost_audit_version
     ) VALUES (
       ?, ?, ?, ?, ?, ?, ?, ?,
       ?, ?, ?, ?, ?, ?,
@@ -245,8 +262,12 @@ export function createGoogleSheetsProTradeJournal({
       ?, ?, ?,
       ?, ?, ?, ?, ?, ?, ?,
       ?, ?, ?, ?,
-      ?, ?, ?, ?, ?, ?,
-      ?, ?, ?
+      ?, ?, ?, ?,
+      ?, ?, ?,
+      ?, ?, ?,
+      ?, ?,
+      ?, ?, ?, ?, ?, ?, ?,
+      ?, ?, ?, ?
     )
   `);
 
@@ -332,7 +353,10 @@ export function createGoogleSheetsProTradeJournal({
     return { category, failedNum, avoidance };
   }
 
-  function recordMove(input = {}, { skipScheduleSync = false } = {}) {
+  function recordMove(input = {}, { skipScheduleSync = false, isolatedSelfTest = false } = {}) {
+    if (isolatedSelfTest || input.isolatedSelfTest) {
+      return { inserted: false, isolatedSelfTest: true };
+    }
     if (input.dedupeKey) {
       const existing = stmtFindByDedupe.get(String(input.dedupeKey));
       if (existing) {
@@ -344,14 +368,68 @@ export function createGoogleSheetsProTradeJournal({
     const nextNum = Number(db.prepare('SELECT COALESCE(MAX(seq_id), 0) + 1 AS n FROM pro_trader_move_journal').get()?.n || 1);
     const moveId = cleanAsciiField(input.moveId || `PRV-MV-${String(nextNum).padStart(5, '0')}`, 48);
 
+    const rawOutcome = cleanAsciiField(input.outcomeClassification || 'CORRECT_VETO_SAVED_LOSS', 48);
+    const isExecutedFill =
+      rawOutcome === 'PAPER_WIN' || rawOutcome === 'PAPER_LOSS' || rawOutcome === 'BREAKEVEN';
+
+    const sourceDeskClean = cleanAsciiField(input.sourceDesk || 'Aeternum_Wagon_Read', 40);
+    const assetClassClean = cleanAsciiField(input.assetClass || 'FOREX', 24);
+    const symbolClean = cleanAsciiField(String(input.symbol || 'EURCAD').toUpperCase(), 32);
+    const liveBidNum = Number(Number(input.liveBid || 0).toFixed(6));
+    const spreadPipsNum = Number(Number(input.spreadPips || 0).toFixed(3));
+    const paperEntryNum = Number(Number(input.paperEntry || 0).toFixed(6));
+
+    const defaultNotionalByDesk = {
+      Stream_1: 5.05,
+      Stream_2: 5.05,
+      Stream_3: 4.75,
+      Stream_4: 3.86,
+      Stream_5: 3.86,
+      Stream_6: 25.0,
+      Aeternum_Wagon_Read: 25.0,
+      Stream_7: 41.67,
+    };
+    const resolvedNotional = isExecutedFill
+      ? Number(input.notionalUsd) > 0
+        ? Number(input.notionalUsd)
+        : defaultNotionalByDesk[sourceDeskClean] || 5.05
+      : 0;
+
+    const rawGrossMicro =
+      input.grossPnlMicroInput !== undefined && input.grossPnlMicroInput !== null
+        ? BigInt(input.grossPnlMicroInput)
+        : input.grossPnlUsd !== undefined && input.grossPnlUsd !== null
+        ? BigInt(Math.round(Number(input.grossPnlUsd) * 1_000_000))
+        : BigInt(Math.round(Number(input.netPnlUsd || 0) * 1_000_000));
+
+    const costed = computeRealPerFillCosts({
+      sourceDesk: sourceDeskClean,
+      assetClass: assetClassClean,
+      symbol: symbolClean,
+      dexVenueHint: input.dexVenueHint || '',
+      notionalUsd: resolvedNotional,
+      grossPnlMicroInput: rawGrossMicro,
+      solMarkUsd: Number(input.solMarkUsd) > 0 ? Number(input.solMarkUsd) : liveBidNum >= 15 && liveBidNum <= 400 ? liveBidNum : 59.0,
+      poolDepthUsd: Number(input.poolDepthUsd || 0),
+      volatilityBps: Number(input.volatilityBps || 8.0),
+      spreadPips: spreadPipsNum || 1.2,
+      entryPrice: paperEntryNum || liveBidNum,
+      priorityFeeLamports: Number(input.priorityFeeLamports || 6500),
+      explicitFeeMicroOverride: input.explicitFeeMicroOverride ?? null,
+      explicitSlippageMicroOverride: input.explicitSlippageMicroOverride ?? null,
+      isExecutedFill,
+    });
+
+    const finalOutcome = isExecutedFill ? costed.outcomeAfterCosts : rawOutcome;
+
     const row = {
       moveId,
       dedupeKey: input.dedupeKey ? String(input.dedupeKey) : null,
       timestampUtc: tsUtc,
       marketSession: cleanAsciiField(input.marketSession || classifyUtcMarketSession(tsUtc), 24),
-      sourceDesk: cleanAsciiField(input.sourceDesk || 'Aeternum_Wagon_Read', 40),
-      assetClass: cleanAsciiField(input.assetClass || 'FOREX', 24),
-      symbol: cleanAsciiField(String(input.symbol || 'EURCAD').toUpperCase(), 32),
+      sourceDesk: sourceDeskClean,
+      assetClass: assetClassClean,
+      symbol: symbolClean,
       timeframe: cleanAsciiField(input.timeframe || '4H', 16),
       structureCloses: cleanAsciiField(input.structureCloses || 'W:BEARISH | D:BEARISH | 4H:BEARISH', 80),
       drawnRedAoi: cleanAsciiField(input.drawnRedAoi || 'N/A_STREAM', 64),
@@ -366,19 +444,32 @@ export function createGoogleSheetsProTradeJournal({
       model2AnalystProposal: cleanAsciiField(input.model2AnalystProposal || ':4682 Analyst neutral scan', 340),
       model1RiskAuditorCheck: cleanAsciiField(input.model1RiskAuditorCheck || 'APPROVED', 260),
       model3JudgeFinalVerdict: cleanAsciiField(input.model3JudgeFinalVerdict || 'NOWHERE_BLOCKED', 64),
-      liveBid: Number(Number(input.liveBid || 0).toFixed(6)),
+      liveBid: liveBidNum,
       liveAsk: Number(Number(input.liveAsk || 0).toFixed(6)),
-      spreadPips: Number(Number(input.spreadPips || 0).toFixed(3)),
-      paperEntry: Number(Number(input.paperEntry || 0).toFixed(6)),
+      spreadPips: spreadPipsNum,
+      paperEntry: paperEntryNum,
       stopLoss: Number(Number(input.stopLoss || 0).toFixed(6)),
       takeProfit: Number(Number(input.takeProfit || 0).toFixed(6)),
       plannedRr: Number(Number(input.plannedRr || 0).toFixed(3)),
       paperExitPrice: Number(Number(input.paperExitPrice || 0).toFixed(6)),
       exitTimestampUtc: cleanAsciiField(input.exitTimestampUtc || '', 40),
       holdDurationMin: Number(Number(input.holdDurationMin || 0).toFixed(2)),
-      outcomeClassification: cleanAsciiField(input.outcomeClassification || 'CORRECT_VETO_SAVED_LOSS', 48),
-      netPnlUsd: Number(Number(input.netPnlUsd || 0).toFixed(6)),
-      netPnlPct: Number(Number(input.netPnlPct || 0).toFixed(4)),
+      outcomeClassification: finalOutcome,
+      notionalUsd: costed.notionalUsd,
+      grossPnlUsd: costed.grossPnlUsd,
+      grossPnlMicro: Number(costed.grossPnlMicro),
+      venueFeeSchedule: costed.venueFeeSchedule,
+      feeBps: costed.feeBps,
+      feeChargedUsd: costed.feeChargedUsd,
+      feeChargedMicro: Number(costed.feeChargedMicro),
+      slippageBps: costed.slippageBps,
+      slippageChargedUsd: costed.slippageChargedUsd,
+      slippageChargedMicro: Number(costed.slippageChargedMicro),
+      totalCostUsd: costed.totalCostUsd,
+      totalCostMicro: Number(costed.totalCostMicro),
+      netPnlUsd: isExecutedFill ? costed.netPnlUsd : 0,
+      netPnlMicro: isExecutedFill ? Number(costed.netPnlMicro) : 0,
+      netPnlPct: isExecutedFill ? costed.netPnlPct : 0,
       netPips: Number(Number(input.netPips || 0).toFixed(2)),
       rMultipleRealized: Number(Number(input.rMultipleRealized || 0).toFixed(3)),
       maeDrawdownPips: Number(Number(input.maeDrawdownPips || 0).toFixed(2)),
@@ -398,11 +489,11 @@ export function createGoogleSheetsProTradeJournal({
           ts: row.timestampUtc,
           desk: row.sourceDesk,
           sym: row.symbol,
-          m2: row.model2AnalystProposal,
-          m1: row.model1RiskAuditorCheck,
-          m3: row.model3JudgeFinalVerdict,
           outcome: row.outcomeClassification,
-          pnl: row.netPnlUsd,
+          gross: row.grossPnlMicro,
+          fee: row.feeChargedMicro,
+          slip: row.slippageChargedMicro,
+          net: row.netPnlMicro,
         }),
         'utf8'
       )
@@ -441,7 +532,20 @@ export function createGoogleSheetsProTradeJournal({
       row.exitTimestampUtc,
       row.holdDurationMin,
       row.outcomeClassification,
+      row.notionalUsd,
+      row.grossPnlUsd,
+      row.grossPnlMicro,
+      row.venueFeeSchedule,
+      row.feeBps,
+      row.feeChargedUsd,
+      row.feeChargedMicro,
+      row.slippageBps,
+      row.slippageChargedUsd,
+      row.slippageChargedMicro,
+      row.totalCostUsd,
+      row.totalCostMicro,
       row.netPnlUsd,
+      row.netPnlMicro,
       row.netPnlPct,
       row.netPips,
       row.rMultipleRealized,
@@ -449,8 +553,13 @@ export function createGoogleSheetsProTradeJournal({
       row.mfePeakPips,
       row.postMoveForwardCheck,
       rowSha256,
-      row.manualTraderNote
+      row.manualTraderNote,
+      COST_AUDIT_VERSION_V442
     );
+
+    if (isExecutedFill) {
+      syncV400LiveStreamsStateToSingleTruth(db);
+    }
 
     const mistake = classifyMistakeFromMove(row);
     if (mistake) {
@@ -854,48 +963,7 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
     const mistakes = db.prepare('SELECT * FROM pro_trader_mistake_audit ORDER BY seq_id ASC').all();
     const queue = db.prepare('SELECT * FROM pro_trader_corpus_queue ORDER BY seq_id ASC').all();
 
-    const moveRows = moves.map((m) => [
-      m.move_id,
-      m.timestamp_utc,
-      m.market_session,
-      m.source_desk,
-      m.asset_class,
-      m.symbol,
-      m.timeframe,
-      m.structure_closes,
-      m.drawn_red_aoi,
-      m.drawn_green_floor,
-      m.pip_distance_to_aoi,
-      m.placement,
-      m.wagon_number,
-      m.pips_spent_w_d_4h,
-      m.candle_body_pct_and_wick_ratio,
-      m.active_patterns,
-      m.historical_wagon_trigger_and_date,
-      m.model2_analyst_proposal,
-      m.model1_risk_auditor_check,
-      m.model3_judge_final_verdict,
-      Number(m.live_bid || 0),
-      Number(m.live_ask || 0),
-      Number(m.spread_pips || 0),
-      Number(m.paper_entry || 0),
-      Number(m.stop_loss || 0),
-      Number(m.take_profit || 0),
-      Number(m.planned_rr || 0),
-      Number(m.paper_exit_price || 0),
-      m.exit_timestamp_utc || '',
-      Number(m.hold_duration_min || 0),
-      m.outcome_classification,
-      Number(m.net_pnl_usd || 0),
-      Number(m.net_pnl_pct || 0),
-      Number(m.net_pips || 0),
-      Number(m.r_multiple_realized || 0),
-      Number(m.mae_drawdown_pips || 0),
-      Number(m.mfe_peak_pips || 0),
-      m.post_move_forward_check,
-      m.row_sha256,
-      m.manual_trader_note || '',
-    ]);
+    const moveRows = moves.map(buildMoveRowCells47);
 
     const mistakeRows = mistakes.map((a) => [
       a.audit_id,
@@ -1101,20 +1169,8 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
   }
 
   function getPublicSafeJournalStatus({ preTradeVerifierActive = true, preTradeStats = null } = {}) {
-    const agg = db
-      .prepare(
-        `
-      SELECT
-        COUNT(*) AS totalMoves,
-        SUM(CASE WHEN outcome_classification = 'PAPER_WIN' THEN 1 ELSE 0 END) AS winsCount,
-        SUM(CASE WHEN outcome_classification = 'PAPER_LOSS' THEN 1 ELSE 0 END) AS lossesCount,
-        SUM(CASE WHEN outcome_classification = 'CORRECT_VETO_SAVED_LOSS' THEN 1 ELSE 0 END) AS correctVetoesCount,
-        SUM(CASE WHEN outcome_classification = 'OPEN_MONITORING' THEN 1 ELSE 0 END) AS openMonitoringCount,
-        ROUND(COALESCE(SUM(net_pnl_usd), 0), 4) AS cumulativePaperPnlUsd
-      FROM pro_trader_move_journal
-    `
-      )
-      .get();
+    const singleTruth = getUnifiedSingleTruthPaperLedger(db);
+    const ov = singleTruth.overall;
 
     const mistakesCount = Number(db.prepare('SELECT COUNT(*) AS c FROM pro_trader_mistake_audit').get()?.c || 0);
     const corpusQueueCount = Number(db.prepare('SELECT COUNT(*) AS c FROM pro_trader_corpus_queue').get()?.c || 0);
@@ -1128,20 +1184,35 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
 
     return {
       ok: true,
-      version: '4.1.1',
+      version: '4.4.2',
       googleSpreadsheetName: JOURNAL_SPREADSHEET_TITLE,
       spreadsheetMimeType: getMeta('spreadsheet_mime_type', JOURNAL_SPREADSHEET_MIMETYPE),
       spreadsheetSynced: Boolean(spreadsheetId && lastSyncUtc),
       spreadsheetIdPresent: Boolean(spreadsheetId),
       authScopeMode: getMeta('auth_mode_detected', 'DRIVE_V3_IN_PLACE_NATIVE_SPREADSHEET_SYNC'),
-      totalMovesLogged: Number(agg?.totalMoves || 0),
-      winsCount: Number(agg?.winsCount || 0),
-      lossesCount: Number(agg?.lossesCount || 0),
-      correctVetoesCount: Number(agg?.correctVetoesCount || 0),
-      openMonitoringCount: Number(agg?.openMonitoringCount || 0),
+      totalMovesLogged: ov.totalMoves,
+      closedFillsCount: ov.closedFills,
+      winsCount: ov.wins,
+      lossesCount: ov.losses,
+      correctVetoesCount: ov.correctVetoes,
+      openMonitoringCount: ov.openMonitoring,
       mistakeAuditsCount: mistakesCount,
       dailyCorpusQueueCount: corpusQueueCount,
-      cumulativePaperPnlUsd: Number(agg?.cumulativePaperPnlUsd || 0),
+      grossPaperPnlUsd: ov.grossPnlUsd,
+      grossPaperPnlFormatted: ov.grossPnlFormatted,
+      totalFeesChargedUsd: ov.totalFeesUsd,
+      totalFeesChargedFormatted: ov.totalFeesFormatted,
+      totalSlippageChargedUsd: ov.totalSlippageUsd,
+      totalSlippageChargedFormatted: ov.totalSlippageFormatted,
+      totalCostsChargedUsd: ov.totalCostsUsd,
+      totalCostsChargedFormatted: ov.totalCostsFormatted,
+      cumulativePaperPnlUsd: ov.netPnlUsd,
+      cumulativePaperPnlFormatted: ov.netPnlFormatted,
+      cumulativePaperPnlPct: ov.netPnlPctOfBaseVault,
+      isProfitableAfterCosts: singleTruth.isProfitableAfterCosts,
+      paperVerdictState: singleTruth.paperVerdictState,
+      paperVerdictBadge: singleTruth.paperVerdictBadge,
+      threeDayReAuditComparison: singleTruth.threeDayReAuditComparison,
       lastGoogleSheetSyncUtc: lastSyncUtc,
       lastDailyRollupUtc: getMeta('last_rollup_utc', '') || null,
       duckDbV411TotalRows: Number(getMeta('duckdb_v411_rows_count', '0')),
@@ -1159,27 +1230,48 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
   }
 
   function getFullWorkbookTabsJson({ limitMoves = 120 } = {}) {
-    const moves = db
+    const lim = Math.max(20, Number(limitMoves || 120));
+    const latestMoves = db
       .prepare('SELECT * FROM pro_trader_move_journal ORDER BY seq_id DESC LIMIT ?')
-      .all(Math.max(20, Number(limitMoves || 120)));
+      .all(lim);
+    const fxAndBracketFills = db
+      .prepare(
+        "SELECT * FROM pro_trader_move_journal WHERE outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') AND (asset_class != 'CRYPTO' OR source_desk IN ('Stream_6','Aeternum_Wagon_Read') OR notional_usd >= 20) ORDER BY seq_id DESC LIMIT 20"
+      )
+      .all();
+    const seenIds = new Set(latestMoves.map((m) => m.move_id));
+    const moves = [...latestMoves];
+    for (const fx of fxAndBracketFills) {
+      if (!seenIds.has(fx.move_id)) {
+        seenIds.add(fx.move_id);
+        moves.push(fx);
+      }
+    }
     const mistakes = db.prepare('SELECT * FROM pro_trader_mistake_audit ORDER BY seq_id DESC LIMIT 120').all();
     const queue = db.prepare('SELECT * FROM pro_trader_corpus_queue ORDER BY seq_id DESC LIMIT 120').all();
+    const singleTruth = getUnifiedSingleTruthPaperLedger(db);
     const status = getPublicSafeJournalStatus();
-    const totalClosed = status.winsCount + status.lossesCount;
-    const winRatePct = totalClosed > 0 ? Number(((status.winsCount / totalClosed) * 100).toFixed(2)) : 100;
+    const ov = singleTruth.overall;
 
-    const byDesk = db
-      .prepare(`
-      SELECT source_desk AS desk,
-             COUNT(*) AS movesCount,
-             SUM(CASE WHEN outcome_classification = 'PAPER_WIN' THEN 1 ELSE 0 END) AS winsCount,
-             ROUND(COALESCE(SUM(net_pnl_usd), 0), 4) AS netPnlUsd,
-             SUM(CASE WHEN outcome_classification = 'CORRECT_VETO_SAVED_LOSS' THEN 1 ELSE 0 END) AS correctVetoes
-      FROM pro_trader_move_journal
-      GROUP BY source_desk
-      ORDER BY source_desk ASC
-    `)
-      .all();
+    const byDesk = singleTruth.byStream7.map((s) => ({
+      streamId: s.streamId,
+      desk: s.label,
+      movesCount: s.totalMoves,
+      closedFillsCount: s.closedFills,
+      winsCount: s.wins,
+      lossesCount: s.losses,
+      grossPnlUsd: s.grossPnlUsd,
+      grossPnlFormatted: s.grossPnlFormatted,
+      totalFeesUsd: s.totalFeesUsd,
+      totalFeesFormatted: s.totalFeesFormatted,
+      totalSlippageUsd: s.totalSlippageUsd,
+      totalSlippageFormatted: s.totalSlippageFormatted,
+      totalCostsUsd: s.totalCostsUsd,
+      totalCostsFormatted: s.totalCostsFormatted,
+      netPnlUsd: s.netPnlUsd,
+      netPnlFormatted: s.netPnlFormatted,
+      correctVetoes: s.correctVetoes,
+    }));
 
     return {
       ok: true,
@@ -1187,19 +1279,34 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
       spreadsheetMimeType: status.spreadsheetMimeType,
       spreadsheetSynced: status.spreadsheetSynced,
       lastGoogleSheetSyncUtc: status.lastGoogleSheetSyncUtc,
+      singleTruth,
       tabs: {
         tab1_allMoves: moves,
         tab2_scorecard: {
-          totalMovesDocumented: status.totalMovesLogged,
-          paperTradesClosed: totalClosed,
-          wins: status.winsCount,
-          losses: status.lossesCount,
-          winRatePct,
-          cumulativePaperPnlUsd: status.cumulativePaperPnlUsd,
-          correctVetoesSavedLoss: status.correctVetoesCount,
-          openMonitoring: status.openMonitoringCount,
+          totalMovesDocumented: ov.totalMoves,
+          paperTradesClosed: ov.closedFills,
+          wins: ov.wins,
+          losses: ov.losses,
+          winRatePct: ov.winRatePct,
+          notionalTradedUsd: ov.notionalTradedUsd,
+          grossPaperPnlUsd: ov.grossPnlUsd,
+          grossPaperPnlFormatted: ov.grossPnlFormatted,
+          totalFeesChargedUsd: ov.totalFeesUsd,
+          totalFeesChargedFormatted: ov.totalFeesFormatted,
+          totalSlippageChargedUsd: ov.totalSlippageUsd,
+          totalSlippageChargedFormatted: ov.totalSlippageFormatted,
+          totalCostsChargedUsd: ov.totalCostsUsd,
+          totalCostsChargedFormatted: ov.totalCostsFormatted,
+          cumulativePaperPnlUsd: ov.netPnlUsd,
+          cumulativePaperPnlFormatted: ov.netPnlFormatted,
+          cumulativePaperPnlPct: ov.netPnlPctOfBaseVault,
+          paperVerdictState: singleTruth.paperVerdictState,
+          paperVerdictBadge: singleTruth.paperVerdictBadge,
+          correctVetoesSavedLoss: ov.correctVetoes,
+          openMonitoring: ov.openMonitoring,
           mistakeAuditsCount: status.mistakeAuditsCount,
           dailyCorpusQueueCount: status.dailyCorpusQueueCount,
+          threeDayReAuditComparison: singleTruth.threeDayReAuditComparison,
           breakdownByDeskAndStream: byDesk,
         },
         tab3_mistakeAudits: mistakes,

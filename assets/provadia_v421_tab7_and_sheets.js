@@ -32,6 +32,8 @@
   const V421_UI = {
     activeStreamWorkbook: 'all',
     activeSheetSubTab: 'tab1',
+    tab1RowMode: 'fills',
+    tab4ReqSeq: 0,
     lastWorkbookData: null,
     lastCryptoSnap: null,
     mountedTvSignature: '',
@@ -475,22 +477,28 @@
     if (v) window.selectTab7CryptoAssetV421(v);
   };
 
-  // Tab #4 On-Screen 8-Workbook Live Google Sheets Viewer (`Master V411` + `Streams 1..7`)
+  // Tab #4 On-Screen 8-Workbook Live Google Sheets Viewer (`Master V411` + `Streams 1..7`) with monotonic sequence lock
   async function refreshTab4LiveGoogleSheetsViewerV421(subTab, streamOverride) {
     if (subTab) V421_UI.activeSheetSubTab = subTab;
     if (streamOverride !== undefined && streamOverride !== null) {
       V421_UI.activeStreamWorkbook = String(streamOverride || 'all');
     }
+    const targetStream = String(V421_UI.activeStreamWorkbook || 'all');
+    const mySeq = ++V421_UI.tab4ReqSeq;
     try {
       const r = await fetch(
         getApiBaseV421() +
           '/api/quant/v25/journal/sheet-view?stream=' +
-          encodeURIComponent(V421_UI.activeStreamWorkbook || 'all') +
-          '&limit=90'
+          encodeURIComponent(targetStream) +
+          '&limit=120'
       );
       if (!r.ok) return null;
       const d = await r.json();
       if (!d || !d.ok) return null;
+      // Drop stale/out-of-order responses so Stream 1 and Stream 2 can NEVER cross-contaminate!
+      if (mySeq !== V421_UI.tab4ReqSeq || String(V421_UI.activeStreamWorkbook || 'all') !== targetStream) {
+        return d;
+      }
       V421_UI.lastWorkbookData = d;
       renderTab4GoogleSheetsTableV421();
       return d;
@@ -499,13 +507,24 @@
     }
   }
 
+  window.setTab4RowFilterModeV442 = function (mode) {
+    V421_UI.tab1RowMode = mode === 'all' ? 'all' : 'fills';
+    renderTab4GoogleSheetsTableV421();
+  };
+
+  function fmtSignedUsd4(n) {
+    const v = Number(n || 0);
+    if (Math.abs(v) < 0.00005) return '$0.0000';
+    return (v > 0 ? '+$' : '-$') + Math.abs(v).toFixed(4);
+  }
+
   function renderTab4GoogleSheetsTableV421() {
     const d = V421_UI.lastWorkbookData;
     const host = document.getElementById('v421GoogleSheetsTableHost');
     if (!d || !host) return;
     const q = (document.getElementById('v421SheetFilterInput')?.value || '').trim().toLowerCase();
 
-    // Update 8-Workbook Switcher Bar highlights & counts
+    // Update 8-Workbook Switcher Bar highlights, closed fills & true after-costs net
     const wbMap = new Map((d.workbooks8 || []).map((w) => [String(w.streamKey), w]));
     document.querySelectorAll('#v430WorkbookSwitcherBar button[data-stream-wb]').forEach((b) => {
       const k = b.getAttribute('data-stream-wb') || 'all';
@@ -514,7 +533,7 @@
       const info = wbMap.get(k);
       if (info) {
         const baseLbl = k === 'all' ? '★ Master All-7 Rollup' : `Stream ${k}`;
-        b.textContent = `${baseLbl} (${info.totalMoves})`;
+        b.textContent = `${baseLbl} (${info.closedFills ?? 0} Fills • ${info.netPnlFormatted || fmtSignedUsd4(info.netPnlUsd)})`;
       }
     });
 
@@ -527,51 +546,177 @@
       if (tNames[idx]) b.textContent = tNames[idx];
     });
 
+    const sc = d.tabs.tab2_scorecard || {};
     const metaBadge = document.getElementById('v421SheetSyncMetaBadge');
     if (metaBadge) {
-      metaBadge.textContent = `${d.googleSpreadsheetName} • ${d.spreadsheetSynced ? 'NATIVE GOOGLE SPREADSHEET SYNCED' : 'STAGED'} • ${d.tabs.tab2_scorecard.totalMovesDocumented} ROWS`;
+      metaBadge.textContent = `${d.googleSpreadsheetName} • ${d.spreadsheetSynced ? 'NATIVE GOOGLE SPREADSHEET SYNCED' : 'STAGED'} • ${sc.paperTradesClosed || 0} FILLS (${sc.totalMovesDocumented || 0} MOVES)`;
     }
 
     const metaStrip = document.getElementById('v430WorkbookLiveMetaStrip');
     if (metaStrip) {
-      const sc = d.tabs.tab2_scorecard || {};
       const syncTs = d.lastGoogleSheetSyncUtc ? String(d.lastGoogleSheetSyncUtc).replace('T', ' ').slice(0, 19) + ' UTC' : 'LIVE';
-      const pnlUsd = Number(sc.cumulativePaperPnlUsd || 0);
-      const pnlPct = Number(sc.cumulativePaperPnlPct ?? (pnlUsd * 3.36));
-      const pnlClr = pnlUsd >= 0 ? '#2EE59D' : '#FF6B7A';
+      const grossFmt = sc.grossPaperPnlFormatted || fmtSignedUsd4(sc.grossPaperPnlUsd);
+      const feesFmt = sc.totalFeesChargedFormatted || '$' + Math.abs(Number(sc.totalFeesChargedUsd || 0)).toFixed(4);
+      const slipFmt = sc.totalSlippageChargedFormatted || '$' + Math.abs(Number(sc.totalSlippageChargedUsd || 0)).toFixed(4);
+      const netUsd = Number(sc.cumulativePaperPnlUsd || 0);
+      const netFmt = sc.cumulativePaperPnlFormatted || fmtSignedUsd4(netUsd);
+      const pnlPct = Number(sc.cumulativePaperPnlPct ?? 0);
+      const pnlClr = netUsd > 0 ? '#2EE59D' : netUsd < 0 ? '#FF6B7A' : '#F5C85B';
+      const ra = sc.threeDayReAuditComparison?.threeDayCutoverAudit || null;
+      const muse = sc.threeDayReAuditComparison?.museObservedAt5319Moves || null;
+      const reAuditLine = ra
+        ? `<div style="margin-top:5px;padding-top:5px;border-top:1px solid rgba(245,200,91,0.22);font-size:11px;color:#D7DFEC">` +
+          `<strong style="color:#F5C85B">3-DAY REAL-COST RE-AUDIT (BEFORE vs. AFTER FEES &amp; SLIPPAGE):</strong> ` +
+          `Old Uncosted Journal Net: <strong>+$${Number(muse?.oldUncostedJournalNetUsd ?? 2.9099).toFixed(4)}</strong> (@ ${muse?.movesCount || 5319} moves) / <strong>+$${Number(ra.oldPreAuditJournalNetUsd).toFixed(4)}</strong> (Pre-Cutover) &bull; ` +
+          `Retired Rival Tick Scoreboards: <span style="text-decoration:line-through;color:#9AA5B8">+$50.6626 / +$42.95</span> &rarr; ` +
+          `True After-Costs Net: <strong style="color:${pnlClr}">${escHtml(d.singleTruth?.overall?.netPnlFormatted || netFmt)}</strong> ` +
+          `(<strong style="color:#FF6B7A">${ra.winsKilledByRealCosts}</strong> sub-fee micro-wins flipped openly to <code>PAPER_LOSS</code> after 25bps PumpSwap/Raydium, Meteora dynamic, Orca tiers, Solana gas, FX spread &amp; 1-150bps slippage)</div>`
+        : '';
+
       metaStrip.innerHTML =
-        `<strong style="color:var(--gold)">${escHtml(d.googleSpreadsheetName)}</strong> ` +
-        `<span style="color:var(--muted)">(${escHtml(d.spreadsheetMimeType || 'application/vnd.google-apps.spreadsheet')})</span> &bull; ` +
-        `Drive Sync: <strong style="color:#5AD4FF">${escHtml(syncTs)}</strong> &bull; ` +
-        `Moves: <strong>${sc.totalMovesDocumented || 0}</strong> &bull; ` +
-        `Wins: <strong style="color:#2EE59D">${sc.wins || 0}</strong> | Losses: <strong style="color:#FF6B7A">${sc.losses || 0}</strong> | Saved Vetoes: <strong style="color:#F5C85B">${sc.correctVetoesSavedLoss || 0}</strong> &bull; ` +
-        `Net Paper P&amp;L: <strong style="color:${pnlClr}">$${pnlUsd.toFixed(4)} (${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(3)}%)</strong>`;
+        `<div><strong style="color:var(--gold)">${escHtml(d.googleSpreadsheetName)}</strong> ` +
+        `<span style="color:var(--muted)">(Sync: ${escHtml(syncTs)})</span> &bull; ` +
+        `Closed Fills: <strong id="v442JournalHdrClosed">${sc.paperTradesClosed || 0}</strong> (Total Moves: ${sc.totalMovesDocumented || 0}) &bull; ` +
+        `Gross: <strong id="v442JournalHdrGross" style="color:#9EF7CF">${escHtml(grossFmt)}</strong> &bull; ` +
+        `Total Fees: <strong id="v442JournalHdrFees" style="color:#FFB35C">${escHtml(feesFmt)}</strong> &bull; ` +
+        `Total Slippage/Spread: <strong id="v442JournalHdrSlip" style="color:#FFB35C">${escHtml(slipFmt)}</strong> &bull; ` +
+        `True Net: <strong id="v442JournalHdrNet" style="color:${pnlClr}">${escHtml(netFmt)} (${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(3)}%)</strong> &bull; ` +
+        `Wins: <strong id="v442JournalHdrWins" style="color:#2EE59D">${sc.wins || 0}</strong> | ` +
+        `Losses: <strong id="v442JournalHdrLosses" style="color:#FF6B7A">${sc.losses || 0}</strong> | ` +
+        `Saved Vetoes: <strong id="v442JournalHdrVetoes" style="color:#F5C85B">${sc.correctVetoesSavedLoss || 0}</strong></div>` +
+        reAuditLine;
     }
 
     if (V421_UI.activeSheetSubTab === 'tab1') {
-      const rows = (d.tabs.tab1_allMoves || []).filter((m) => !q || JSON.stringify(m).toLowerCase().includes(q));
+      const allRows = (d.tabs.tab1_allMoves || []).filter((m) => !q || JSON.stringify(m).toLowerCase().includes(q));
+      const fillRows = allRows.filter(
+        (m) => m.outcome_classification === 'PAPER_WIN' || m.outcome_classification === 'PAPER_LOSS' || m.outcome_classification === 'BREAKEVEN'
+      );
+      const activeRows = V421_UI.tab1RowMode === 'fills' && fillRows.length > 0 ? fillRows : allRows;
+      const modeToggleBar =
+        `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;background:#0b0f18;border-bottom:1px solid rgba(212,175,55,0.22);font-size:11px">` +
+        `<div><strong style="color:var(--gold)">PER-MOVE OPEN COST LEDGER:</strong> Every fill shows Notional, Gross, Venue+Network Fee, Slippage/Spread, Total Cost &amp; True Net (` +
+        `<code>Gross - Fee - Slippage = True Net</code>).</div>` +
+        `<div style="display:flex;gap:6px">` +
+        `<button type="button" class="${V421_UI.tab1RowMode === 'fills' ? 'emerald' : ''}" style="padding:3px 8px;font-size:10.5px" onclick="setTab4RowFilterModeV442('fills')">Executed Fills With Fees &amp; Slippage (${fillRows.length} loaded)</button>` +
+        `<button type="button" class="${V421_UI.tab1RowMode === 'all' ? 'emerald' : ''}" style="padding:3px 8px;font-size:10.5px" onclick="setTab4RowFilterModeV442('all')">All Loaded Moves + Vetoes (${allRows.length})</button>` +
+        `</div></div>`;
+
       host.innerHTML =
-        `<table><thead><tr><th>Move_ID</th><th>UTC / Session</th><th>Source_Desk</th><th>Symbol (TF)</th><th>Placement / Wagon</th><th>:4682 Proposal</th><th>:4681 Risk Check</th><th>:4683 Verdict</th><th>Outcome</th><th>Net $ / %</th></tr></thead><tbody>` +
-        rows
-          .slice(0, 60)
+        modeToggleBar +
+        `<table><thead><tr><th>Move_ID</th><th>UTC / Session</th><th>Source_Desk</th><th>Asset / Symbol</th><th>Notional ($)</th><th>Gross ($)</th><th>Fee Charged ($ / bps)</th><th>Slippage &amp; Spread ($ / bps)</th><th>Total Cost ($)</th><th>True Net ($ / %)</th><th>Outcome (After Real Costs)</th></tr></thead><tbody>` +
+        activeRows
+          .slice(0, 75)
           .map((m) => {
-            const clr = m.outcome_classification === 'PAPER_WIN' ? '#2EE59D' : m.outcome_classification === 'PAPER_LOSS' ? '#FF6B7A' : '#F5D77F';
-            return `<tr><td><code>${escHtml(m.move_id)}</code></td><td>${escHtml(String(m.timestamp_utc).slice(11, 19))} (${escHtml(m.market_session)})</td><td>${escHtml(m.source_desk)}</td><td><strong>${escHtml(m.symbol)}</strong> (${escHtml(m.timeframe)})</td><td>${escHtml(m.placement)} • ${escHtml(m.wagon_number)}</td><td>${escHtml(String(m.model2_analyst_proposal).slice(0, 68))}</td><td>${escHtml(String(m.model1_risk_auditor_check).slice(0, 48))}</td><td><strong>${escHtml(m.model3_judge_final_verdict)}</strong></td><td style="color:${clr};font-weight:700">${escHtml(m.outcome_classification)}</td><td>$${Number(m.net_pnl_usd).toFixed(4)} (${Number(m.net_pnl_pct).toFixed(3)}%)</td></tr>`;
+            const isFill =
+              m.outcome_classification === 'PAPER_WIN' ||
+              m.outcome_classification === 'PAPER_LOSS' ||
+              m.outcome_classification === 'BREAKEVEN';
+            const clr =
+              m.outcome_classification === 'PAPER_WIN'
+                ? '#2EE59D'
+                : m.outcome_classification === 'PAPER_LOSS'
+                ? '#FF6B7A'
+                : '#F5D77F';
+            const notionalStr = isFill ? `$${Number(m.notional_usd || 0).toFixed(2)}` : '$0.00 (No Fill)';
+            const grossStr = isFill ? fmtSignedUsd4(m.gross_pnl_usd) : '$0.0000';
+            const feeStr = isFill
+              ? `-$${Number(m.fee_charged_usd || 0).toFixed(4)} (${Number(m.fee_bps || 0).toFixed(1)} bps)`
+              : '$0.0000';
+            const slipStr = isFill
+              ? `-$${Number(m.slippage_charged_usd || 0).toFixed(4)} (${Number(m.slippage_bps || 0).toFixed(1)} bps${m.asset_class === 'FOREX' || m.asset_class === 'CRYPTO_COMMODITY' ? ' / ' + Number(m.spread_pips || 0).toFixed(1) + 'p' : ''})`
+              : '$0.0000';
+            const costStr = isFill ? `-$${Number(m.total_cost_usd || 0).toFixed(4)}` : '$0.0000';
+            const netVal = Number(m.net_pnl_usd || 0);
+            const netClr = netVal > 0 ? '#2EE59D' : netVal < 0 ? '#FF6B7A' : '#E8ECF4';
+            const netStr = isFill
+              ? `${fmtSignedUsd4(netVal)} (${Number(m.net_pnl_pct || 0).toFixed(3)}%)`
+              : '$0.0000 (0.000%)';
+            const killedNote =
+              m.pre_audit_old_outcome === 'PAPER_WIN' && m.outcome_classification === 'PAPER_LOSS'
+                ? ` <span style="font-size:10px;color:#FFB35C">[was +$${Number(m.pre_audit_old_net_pnl_usd || 0).toFixed(4)}]</span>`
+                : '';
+            return (
+              `<tr>` +
+              `<td><code>${escHtml(m.move_id)}</code></td>` +
+              `<td>${escHtml(String(m.timestamp_utc).slice(5, 19).replace('T', ' '))} (${escHtml(m.market_session)})</td>` +
+              `<td>${escHtml(m.source_desk)}</td>` +
+              `<td><strong>${escHtml(m.symbol)}</strong> <span style="font-size:10px;color:var(--muted)">(${escHtml(m.asset_class)} • ${escHtml(m.timeframe)})</span></td>` +
+              `<td>${notionalStr}</td>` +
+              `<td style="color:#9EF7CF">${grossStr}</td>` +
+              `<td style="color:#FFB35C" title="${escHtml(m.venue_fee_schedule || '')}">${feeStr}</td>` +
+              `<td style="color:#FFB35C">${slipStr}</td>` +
+              `<td style="color:#FF8E9B">${costStr}</td>` +
+              `<td style="color:${netClr};font-weight:700">${netStr}</td>` +
+              `<td style="color:${clr};font-weight:700">${escHtml(m.outcome_classification)}${killedNote}</td>` +
+              `</tr>`
+            );
           })
           .join('') +
         `</tbody></table>`;
     } else if (V421_UI.activeSheetSubTab === 'tab2') {
-      const sc = d.tabs.tab2_scorecard;
+      const netUsd = Number(sc.cumulativePaperPnlUsd || 0);
+      const netClr = netUsd > 0 ? '#2EE59D' : netUsd < 0 ? '#FF6B7A' : '#F5C85B';
+      const ra = sc.threeDayReAuditComparison || null;
+      const reAuditPerStreamHtml =
+        ra && Array.isArray(ra.perStreamComparison) && d.selectedStreamKey === 'all'
+          ? `<div style="padding:9px 10px;border-top:1px solid rgba(245,200,91,0.3);background:#090d16">` +
+            `<div style="font-size:11.5px;font-weight:800;color:var(--gold);margin-bottom:6px">3-DAY PAPER LEDGER RE-AUDIT SIDE-BY-SIDE (OLD PRE-COST REPORT vs. TRUE AFTER-COSTS NET)</div>` +
+            `<table><thead><tr><th>Stream</th><th>Closed Fills</th><th>Old Pre-Audit Wins</th><th>Old Pre-Audit Net ($)</th><th>True Gross ($)</th><th>Real Fees ($)</th><th>Real Slippage ($)</th><th>Surviving Wins</th><th>After-Cost Losses (Killed Wins)</th><th>True After-Costs Net ($)</th></tr></thead><tbody>` +
+            ra.perStreamComparison
+              .map((ps) => {
+                const c = ps.afterCostsTrueNetUsd > 0 ? '#2EE59D' : ps.afterCostsTrueNetUsd < 0 ? '#FF6B7A' : '#E8ECF4';
+                return (
+                  `<tr><td><strong>${escHtml(ps.label)}</strong></td><td>${ps.closedFills}</td><td>${ps.oldPreAuditWins}</td>` +
+                  `<td>${fmtSignedUsd4(ps.oldPreAuditNetUsd)}</td>` +
+                  `<td style="color:#9EF7CF">${fmtSignedUsd4(ps.afterCostsGrossUsd)}</td>` +
+                  `<td style="color:#FFB35C">-$${Number(ps.afterCostsTotalFeesUsd).toFixed(4)}</td>` +
+                  `<td style="color:#FFB35C">-$${Number(ps.afterCostsTotalSlippageUsd).toFixed(4)}</td>` +
+                  `<td style="color:#2EE59D;font-weight:700">${ps.afterCostsWins}</td>` +
+                  `<td style="color:#FF6B7A">${ps.afterCostsLosses} (${ps.winsKilledByCosts} killed)</td>` +
+                  `<td style="color:${c};font-weight:800">${fmtSignedUsd4(ps.afterCostsTrueNetUsd)}</td></tr>`
+                );
+              })
+              .join('') +
+            `</tbody></table></div>`
+          : '';
+
       host.innerHTML =
-        `<table><thead><tr><th>Scorecard KPI / Stream Dimension (Streams 1..7 &amp; Wagon Read)</th><th>Moves</th><th>Wins</th><th>Net Paper P&amp;L ($)</th><th>Correct Vetoes Saved Loss</th></tr></thead><tbody>` +
-        `<tr><td><strong>OVERALL PRO-TRADER TOTAL (Win Rate ${sc.winRatePct}%)</strong></td><td><strong>${sc.totalMovesDocumented}</strong></td><td style="color:#2EE59D;font-weight:700">${sc.wins} (Losses: ${sc.losses})</td><td><strong>$${Number(sc.cumulativePaperPnlUsd).toFixed(4)}</strong></td><td style="color:#F5D77F;font-weight:700">${sc.correctVetoesSavedLoss}</td></tr>` +
+        `<table><thead><tr><th>Scorecard Dimension (Single Source of Truth)</th><th>Total Moves</th><th>Closed Fills</th><th>Wins</th><th>Losses</th><th>Gross ($)</th><th>Total Fees ($)</th><th>Total Slippage &amp; Spread ($)</th><th>True Net ($)</th><th>Saved Vetoes</th></tr></thead><tbody>` +
+        `<tr id="v442ScorecardOverallRow" style="background:rgba(212,175,55,0.09)">` +
+        `<td><strong>OVERALL PRO-TRADER TOTAL (Win Rate ${sc.winRatePct || 0}%)</strong></td>` +
+        `<td><strong>${sc.totalMovesDocumented || 0}</strong></td>` +
+        `<td><strong id="v442ScClosed">${sc.paperTradesClosed || 0}</strong></td>` +
+        `<td id="v442ScWins" style="color:#2EE59D;font-weight:700">${sc.wins || 0}</td>` +
+        `<td id="v442ScLosses" style="color:#FF6B7A;font-weight:700">${sc.losses || 0}</td>` +
+        `<td id="v442ScGross" style="color:#9EF7CF;font-weight:700">${escHtml(sc.grossPaperPnlFormatted || fmtSignedUsd4(sc.grossPaperPnlUsd))}</td>` +
+        `<td id="v442ScFees" style="color:#FFB35C;font-weight:700">${escHtml(sc.totalFeesChargedFormatted || '$' + Number(sc.totalFeesChargedUsd || 0).toFixed(4))}</td>` +
+        `<td id="v442ScSlip" style="color:#FFB35C;font-weight:700">${escHtml(sc.totalSlippageChargedFormatted || '$' + Number(sc.totalSlippageChargedUsd || 0).toFixed(4))}</td>` +
+        `<td id="v442ScNet" style="color:${netClr};font-weight:800">${escHtml(sc.cumulativePaperPnlFormatted || fmtSignedUsd4(netUsd))}</td>` +
+        `<td id="v442ScVetoes" style="color:#F5D77F;font-weight:700">${sc.correctVetoesSavedLoss || 0}</td>` +
+        `</tr>` +
         (sc.breakdownByDeskAndStream || [])
-          .map(
-            (b) =>
-              `<tr><td>${escHtml(b.desk)}</td><td>${b.movesCount}</td><td style="color:#2EE59D">${b.winsCount}</td><td>$${Number(b.netPnlUsd).toFixed(4)}</td><td style="color:#F5D77F">${b.correctVetoes}</td></tr>`
-          )
+          .map((b) => {
+            const bNet = Number(b.netPnlUsd || 0);
+            const bClr = bNet > 0 ? '#2EE59D' : bNet < 0 ? '#FF6B7A' : '#E8ECF4';
+            return (
+              `<tr>` +
+              `<td>${escHtml(b.desk)}</td>` +
+              `<td>${b.movesCount || 0}</td>` +
+              `<td>${b.closedFillsCount ?? 0}</td>` +
+              `<td style="color:#2EE59D">${b.winsCount || 0}</td>` +
+              `<td style="color:#FF6B7A">${b.lossesCount ?? 0}</td>` +
+              `<td style="color:#9EF7CF">${fmtSignedUsd4(b.grossPnlUsd)}</td>` +
+              `<td style="color:#FFB35C">$${Math.abs(Number(b.totalFeesUsd || 0)).toFixed(4)}</td>` +
+              `<td style="color:#FFB35C">$${Math.abs(Number(b.totalSlippageUsd || 0)).toFixed(4)}</td>` +
+              `<td style="color:${bClr};font-weight:700">${fmtSignedUsd4(bNet)}</td>` +
+              `<td style="color:#F5D77F">${b.correctVetoes || 0}</td>` +
+              `</tr>`
+            );
+          })
           .join('') +
-        `</tbody></table>`;
+        `</tbody></table>` +
+        reAuditPerStreamHtml;
     } else if (V421_UI.activeSheetSubTab === 'tab3') {
       const rows = (d.tabs.tab3_mistakeAudits || []).filter((m) => !q || JSON.stringify(m).toLowerCase().includes(q));
       host.innerHTML =

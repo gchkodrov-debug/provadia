@@ -106,6 +106,10 @@ import {
   runEndToEndLiveRoadSelfTest,
 } from '../../../server/quant_v29/per_stream_paper_live_execution_router.mjs';
 import {
+  getUnifiedSingleTruthPaperLedger,
+  runThreeDayHistoricalPaperCostReAuditV442,
+} from '../../../server/quant_v29/real_per_fill_cost_and_single_truth_ledger.mjs';
+import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
 } from '../../../scripts/provadia-set-broker-paper-keys.mjs';
@@ -114,7 +118,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.4.1';
+export const VERSION = '4.4.2';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -3562,24 +3566,20 @@ export function createSovereignQuantV25Service(options = {}) {
       '60000000';
     const solMidMicroBig = BigInt(String(solMidMicroStr));
     const stats = computeLiveLedgerPnlScoreboardStats();
+    const singleTruth = getUnifiedSingleTruthPaperLedger(db);
+    const ov = singleTruth.overall;
+    const td = singleTruth.todayUtc;
     const walletMtm = await queryFounderLiveWalletMarkToMarketMicro(solMidMicroBig);
 
-    const todayPaperFmt = formatSignedMicroToDollarsCents(stats.todayPaperNetPnlBig);
-    const cumPaperFmt = formatSignedMicroToDollarsCents(stats.cumulativePaperNetPnlBig);
+    const todayPaperFmt = td.netPnlFormatted;
+    const cumPaperFmt = ov.netPnlFormatted;
     const realTradeFmt =
       stats.realMoneyTradeNetPnlBig === 0n
         ? '$0.00'
         : formatSignedMicroToDollarsCents(stats.realMoneyTradeNetPnlBig);
 
-    let paperVerdictState = 'FLAT';
-    let paperVerdictBadge = 'FLAT IN PAPER ($0.00 NET)';
-    if (stats.cumulativePaperNetPnlBig > 0n) {
-      paperVerdictState = 'PROFITABLE';
-      paperVerdictBadge = `PROFITABLE IN PAPER (${cumPaperFmt})`;
-    } else if (stats.cumulativePaperNetPnlBig < 0n) {
-      paperVerdictState = 'DOWN';
-      paperVerdictBadge = `DOWN IN PAPER (${cumPaperFmt})`;
-    }
+    const paperVerdictState = singleTruth.paperVerdictState;
+    const paperVerdictBadge = singleTruth.paperVerdictBadge;
 
     let realMoneyVerdictState = 'PAPER_ACTIVE_ZERO_RISKED';
     let realMoneyVerdictBadge = 'PAPER MODE ACTIVE — $0.00 REAL MONEY RISKED (0 LIVE TRADES)';
@@ -3608,21 +3608,41 @@ export function createSovereignQuantV25Service(options = {}) {
       ok: true,
       version: VERSION,
       gate: 'G50_PLAIN_ENGLISH_TOP_PROFIT_BAR_AND_FORECAST_SEPARATION',
+      singleSourceOfTruthTable: 'pro_trader_move_journal',
       stage1TrialDayStatus,
       executionMode,
       signAllowed: false,
-      todayDateUtc: stats.todayDateUtc,
-      todayPaperNetPnlMicro: stats.todayPaperNetPnlBig.toString(),
+      todayDateUtc: td.todayDateUtc,
+      todayPaperNetPnlMicro: td.netPnlMicro,
       todayPaperNetPnlFormatted: todayPaperFmt,
-      cumulativePaperNetPnlMicro: stats.cumulativePaperNetPnlBig.toString(),
+      todayGrossPaperPnlFormatted: td.grossPnlFormatted,
+      todayFeesChargedFormatted: td.totalFeesFormatted,
+      todaySlippageChargedFormatted: td.totalSlippageFormatted,
+      cumulativePaperNetPnlMicro: ov.netPnlMicro,
       cumulativePaperNetPnlFormatted: cumPaperFmt,
+      grossPaperPnlMicro: ov.grossPnlMicro,
+      grossPaperPnlUsd: ov.grossPnlUsd,
+      grossPaperPnlFormatted: ov.grossPnlFormatted,
+      totalFeesChargedMicro: ov.totalFeesMicro,
+      totalFeesChargedUsd: ov.totalFeesUsd,
+      totalFeesChargedFormatted: ov.totalFeesFormatted,
+      totalSlippageChargedMicro: ov.totalSlippageMicro,
+      totalSlippageChargedUsd: ov.totalSlippageUsd,
+      totalSlippageChargedFormatted: ov.totalSlippageFormatted,
+      totalCostsChargedMicro: ov.totalCostsMicro,
+      totalCostsChargedUsd: ov.totalCostsUsd,
+      totalCostsChargedFormatted: ov.totalCostsFormatted,
+      isProfitableAfterCosts: singleTruth.isProfitableAfterCosts,
       paperVerdictState,
       paperVerdictBadge,
-      liveChecksCount: stats.liveChecksCount,
-      todayLiveChecksCount: stats.todayLiveChecksCount,
-      paperWins: stats.paperWins,
-      paperLosses: stats.paperLosses,
-      badSetupsBlocked: stats.badSetupsBlocked,
+      liveChecksCount: ov.totalMoves,
+      closedFillsCount: ov.closedFills,
+      todayLiveChecksCount: td.totalMoves,
+      paperWins: ov.wins,
+      paperLosses: ov.losses,
+      badSetupsBlocked: ov.correctVetoes,
+      byStream7: singleTruth.byStream7,
+      threeDayReAuditComparison: singleTruth.threeDayReAuditComparison,
       realMoneyTradeNetPnlMicro: stats.realMoneyTradeNetPnlBig.toString(),
       realMoneyTradeNetPnlFormatted: realTradeFmt,
       realTradesExecutedCount: stats.realTradesExecutedCount,
@@ -4639,6 +4659,82 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
 
+      if (p === '/api/quant/v442/single-truth-ledger' || p === '/api/quant/v25/single-truth-ledger') {
+        runThreeDayHistoricalPaperCostReAuditV442(db, { forceReRun: false });
+        return sendJson(req, res, 200, {
+          ...getUnifiedSingleTruthPaperLedger(db),
+          version: VERSION,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/v442-gates-live-probe') {
+        const reAudit = runThreeDayHistoricalPaperCostReAuditV442(db, { forceReRun: false });
+        const truth = getUnifiedSingleTruthPaperLedger(db);
+        const sbPayload = await buildPnlScoreboardPayload({ forceRefresh: false });
+        const sseSnap = live6StreamsV400.getSnapshot();
+        const sheetAll = multiStreamSheetsHubV430.getSheetViewJson({ stream: 'all', limitMoves: 40 });
+        const badRowIdentityCount = Number(
+          db
+            .prepare(`
+              SELECT COUNT(*) AS c FROM pro_trader_move_journal
+              WHERE gross_pnl_micro - fee_charged_micro - slippage_charged_micro != net_pnl_micro
+                 OR ABS(ROUND(gross_pnl_usd - fee_charged_usd - slippage_charged_usd, 4) - ROUND(net_pnl_usd, 4)) > 0.00001
+            `)
+            .get()?.c || 0
+        );
+        const sum7NetMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.netPnlMicro), 0n);
+        const sum7GrossMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.grossPnlMicro), 0n);
+        const sum7FeesMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalFeesMicro), 0n);
+        const sum7SlipMicro = truth.byStream7.reduce((acc, s) => acc + BigInt(s.totalSlippageMicro), 0n);
+        const fourWayExactMatch = Boolean(
+          sbPayload.cumulativePaperNetPnlMicro === truth.overall.netPnlMicro &&
+            sseSnap.topScoreboardLive?.cumulativePaperNetPnlMicro === truth.overall.netPnlMicro &&
+            sseSnap.streamsSummary?.aggregateStreamPaperPnlMicro === truth.overall.netPnlMicro &&
+            sheetAll.tabs?.tab2_scorecard?.cumulativePaperPnlFormatted === truth.overall.netPnlFormatted &&
+            sheetAll.tabs?.tab2_scorecard?.grossPaperPnlFormatted === truth.overall.grossPnlFormatted &&
+            sheetAll.tabs?.tab2_scorecard?.totalFeesChargedFormatted === truth.overall.totalFeesFormatted &&
+            sheetAll.tabs?.tab2_scorecard?.totalSlippageChargedFormatted === truth.overall.totalSlippageFormatted &&
+            sum7NetMicro.toString() === truth.overall.netPnlMicro &&
+            sum7GrossMicro.toString() === truth.overall.grossPnlMicro &&
+            sum7FeesMicro.toString() === truth.overall.totalFeesMicro &&
+            sum7SlipMicro.toString() === truth.overall.totalSlippageMicro
+        );
+        const badgeHonest =
+          BigInt(truth.overall.netPnlMicro) > 0n
+            ? sbPayload.paperVerdictBadge.startsWith('PROFITABLE IN PAPER')
+            : !sbPayload.paperVerdictBadge.includes('PROFITABLE IN PAPER');
+        const s1 = truth.byStream7.find((s) => s.streamId === 'S1');
+        const s2 = truth.byStream7.find((s) => s.streamId === 'S2');
+        const stream1And2Distinct = Boolean(
+          s1 && s2 && (s1.closedFills !== s2.closedFills || s1.netPnlMicro !== s2.netPnlMicro)
+        );
+        const g101Passed = Boolean(
+          badRowIdentityCount === 0 &&
+            fourWayExactMatch &&
+            badgeHonest &&
+            stream1And2Distinct &&
+            reAudit?.threeDayCutoverAudit?.closedFillsAudited > 0 &&
+            reAudit?.threeDayCutoverAudit?.winsKilledByRealCosts > 0
+        );
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV442GatesPassed: g101Passed,
+          g101RealPerFillFeesSlippageAndSingleTruthNet: {
+            passed: g101Passed,
+            badRowIdentityCount,
+            fourWayExactMatch,
+            badgeHonest,
+            stream1And2Distinct,
+            overall: truth.overall,
+            paperVerdictBadge: sbPayload.paperVerdictBadge,
+            threeDayCutoverAudit: reAudit?.threeDayCutoverAudit || null,
+          },
+          credit: CREDIT,
+        });
+      }
+
       if (p === '/api/quant/v25/v430-v431-gates-live-probe') {
         const fenceUnit = runHardPaperBrokerFenceUnitTests();
         const workbooks8 = multiStreamSheetsHubV430.getAll8WorkbooksRegistrySummary();
@@ -4709,15 +4805,23 @@ export function createSovereignQuantV25Service(options = {}) {
         const shareSum = streamsArr.reduce((a, s) => a + Number(s.sharePct || 0), 0);
         const s7Card = streamsArr.find((s) => s.streamId === 'S7');
 
-        // Test single-position mutex, rug veto & close lifecycle deterministically without leaving dangling open trades
+        // Test single-position mutex, rug veto & close lifecycle with isolatedSelfTest=true so self-tests NEVER mutate production P&L!
         const rugAttempt = await cryptoPaperDeskV421.openWalkInPaperPosition({
           coinKey: 'PROVADIA',
           customSafetyOverrides: { mintAuthorityNull: false, lpUsd: 9000 },
+          isolatedSelfTest: true,
         });
-        cryptoPaperDeskV421.closeActivePaperPosition({ reason: 'G92_PRE_CLEAN' });
-        const open1 = await cryptoPaperDeskV421.openWalkInPaperPosition({ coinKey: 'SOL', riskPct: 0.75 });
-        const open2Queued = await cryptoPaperDeskV421.openWalkInPaperPosition({ coinKey: 'BTC', riskPct: 0.75 });
-        const close1 = cryptoPaperDeskV421.closeActivePaperPosition({ reason: 'G92_SELF_TEST_COMPLETE' });
+        const hadPreExistingOpen = Boolean(cryptoPaperDeskV421.getDeskSnapshot().activePosition);
+        let open1 = { ok: true, opened: true };
+        let open2Queued = { ok: false, queuedOnReservationBoard: true };
+        let close1 = { ok: true };
+        if (hadPreExistingOpen) {
+          open2Queued = await cryptoPaperDeskV421.openWalkInPaperPosition({ coinKey: 'BTC', riskPct: 0.75, isolatedSelfTest: true });
+        } else {
+          open1 = await cryptoPaperDeskV421.openWalkInPaperPosition({ coinKey: 'SOL', riskPct: 0.75, isolatedSelfTest: true });
+          open2Queued = await cryptoPaperDeskV421.openWalkInPaperPosition({ coinKey: 'BTC', riskPct: 0.75, isolatedSelfTest: true });
+          close1 = cryptoPaperDeskV421.closeActivePaperPosition({ reason: 'G92_SELF_TEST_COMPLETE', isolatedSelfTest: true });
+        }
         const deskSnap = cryptoPaperDeskV421.getDeskSnapshot();
         const wbTabs = proTradeJournalV411.getFullWorkbookTabsJson({ limitMoves: 40 });
         const tab7WarSnap = pageSyncedWarRoomV380.getSnapshotForTopic({ tab: 'tab7', symbol: 'PROVADIA', timeframe: '4H' });

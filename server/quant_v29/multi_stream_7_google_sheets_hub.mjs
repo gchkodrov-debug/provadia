@@ -26,12 +26,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
+  buildMoveRowCells47,
   buildZipArchiveBuffer,
   colLetter,
   TAB1_HEADERS_40,
   TAB3_HEADERS_8,
   TAB4_HEADERS_11,
 } from './pro_journal_xlsx_builder.mjs';
+import { getUnifiedSingleTruthPaperLedger } from './real_per_fill_cost_and_single_truth_ledger.mjs';
 import {
   classifyUtcMarketSession,
   DEDICATED_VAULT_FOLDER_ID,
@@ -196,67 +198,68 @@ export function buildDedicatedStream4TabXlsxBuffer({
   distinctSymbols = [],
 } = {}) {
   const T1 = `'01_ALL_MOVES'`;
+  const RMAX = 50000;
   const scorecardRows = [
-    ['Scorecard_Dimension', 'Live_Formula_Primary', 'Live_Formula_Secondary', 'Tag', 'Stream_Notes'],
-    [`=== ${streamMeta.title} (${streamMeta.shortLabel}) ===`, 'Value', 'Secondary', 'NATIVE_FORMULA', streamMeta.focusMetricsNote],
-    ['Total Stream Moves Documented', { formula: `COUNTA(${T1}!A2:A5000)` }, 'Proposals + Vetoes + Paper Fills', 'COUNTA_LIVE', 'Every documented tick/trade on this stream'],
+    ['Scorecard_Dimension', 'Moves_Or_Primary', 'Wins_Or_Secondary', 'Losses', 'Gross_USD', 'Total_Fees_USD', 'Total_Slippage_USD', 'True_Net_USD'],
+    [`=== ${streamMeta.title} (${streamMeta.shortLabel}) ===`, 'Moves', 'Wins', 'Losses', 'Gross', 'Fees', 'Slippage', streamMeta.focusMetricsNote],
+    ['Total Stream Moves Documented', { formula: `COUNTA(${T1}!A2:A${RMAX})` }, 'Proposals + Vetoes + Fills', '', '', '', '', 'Every documented evaluation & fill'],
     [
-      'Closed Paper Trades vs Open Monitoring',
-      { formula: `COUNTIFS(${T1}!AE2:AE5000,"PAPER_WIN")+COUNTIFS(${T1}!AE2:AE5000,"PAPER_LOSS")+COUNTIFS(${T1}!AE2:AE5000,"BREAKEVEN")` },
-      { formula: `COUNTIFS(${T1}!AE2:AE5000,"OPEN_MONITORING")` },
-      'CLOSED_VS_OPEN',
-      'Stage 1 Paper ($0.00 real capital risked)',
+      'Closed Paper Fills & Full Cost Totals',
+      { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")+COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_LOSS")+COUNTIFS(${T1}!AE2:AE${RMAX},"BREAKEVEN")` },
+      { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")` },
+      { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_LOSS")` },
+      { formula: `ROUND(SUM(${T1}!AG2:AG${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AH2:AH${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AJ2:AJ${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AM2:AM${RMAX}),4)` },
     ],
-    ['Paper Wins vs Paper Losses', { formula: `COUNTIFS(${T1}!AE2:AE5000,"PAPER_WIN")` }, { formula: `COUNTIFS(${T1}!AE2:AE5000,"PAPER_LOSS")` }, 'WINS_VS_LOSSES', 'Honest wins & losses after fees/slippage'],
     [
-      'Stream Win Rate %',
-      { formula: `IFERROR(ROUND(100*COUNTIFS(${T1}!AE2:AE5000,"PAPER_WIN")/(COUNTIFS(${T1}!AE2:AE5000,"PAPER_WIN")+COUNTIFS(${T1}!AE2:AE5000,"PAPER_LOSS")),2),100)` },
+      'Stream Win Rate % (After Real Costs)',
+      { formula: `IFERROR(ROUND(100*COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")/(COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")+COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_LOSS")),2),0)` },
       '%',
-      'WIN_RATE_PCT',
-      '100 * Wins / (Wins + Losses)',
-    ],
-    [
-      'Net Cumulative Stream Paper P&L ($ & %)',
-      { formula: `ROUND(SUM(${T1}!AF2:AF5000),4)` },
-      { formula: `ROUND(SUM(${T1}!AG2:AG5000),4)` },
-      'NET_PNL_USD_PCT',
-      '75% Vault / 20% PROVADIA Pool / 5% Chain 777111',
-    ],
-    [
-      'Average Win % vs Average Loss %',
-      { formula: `IFERROR(ROUND(AVERAGEIFS(${T1}!AG2:AG5000,${T1}!AE2:AE5000,"PAPER_WIN"),4),0)` },
-      { formula: `IFERROR(ROUND(AVERAGEIFS(${T1}!AG2:AG5000,${T1}!AE2:AE5000,"PAPER_LOSS"),4),0)` },
-      'AVG_WIN_LOSS_PCT',
-      'AVERAGEIFS realized % asymmetry',
+      '',
+      '',
+      '',
+      '',
+      '',
     ],
     [
       'Correct Bear Vetoes Saved Loss',
-      { formula: `COUNTIFS(${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")` },
-      { formula: `COUNTIFS(${T1}!T2:T5000,"NOWHERE_BLOCKED")` },
-      'VETOES_SAVED',
-      ':4681 Risk Auditor & Pre-Trade Verifier blocks',
+      { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"CORRECT_VETO_SAVED_LOSS")` },
+      { formula: `COUNTIFS(${T1}!T2:T${RMAX},"NOWHERE_BLOCKED")` },
+      '',
+      '',
+      '',
+      '',
+      '',
     ],
-    ['=== BREAKDOWN BY MARKET SESSION ===', 'Moves', 'Wins', 'Net_PnL_USD', 'Correct_Vetoes'],
+    ['=== BREAKDOWN BY MARKET SESSION ===', 'Moves', 'Wins', 'Losses', 'Gross_USD', 'Total_Fees_USD', 'Total_Slippage_USD', 'True_Net_USD'],
   ];
 
   for (const sess of ['Asian', 'London', 'NY', 'Overlap']) {
     scorecardRows.push([
       sess,
-      { formula: `COUNTIFS(${T1}!C2:C5000,"${sess}")` },
-      { formula: `COUNTIFS(${T1}!C2:C5000,"${sess}",${T1}!AE2:AE5000,"PAPER_WIN")` },
-      { formula: `ROUND(SUMIFS(${T1}!AF2:AF5000,${T1}!C2:C5000,"${sess}"),4)` },
-      { formula: `COUNTIFS(${T1}!C2:C5000,"${sess}",${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")` },
+      { formula: `COUNTIFS(${T1}!C2:C${RMAX},"${sess}")` },
+      { formula: `COUNTIFS(${T1}!C2:C${RMAX},"${sess}",${T1}!AE2:AE${RMAX},"PAPER_WIN")` },
+      { formula: `COUNTIFS(${T1}!C2:C${RMAX},"${sess}",${T1}!AE2:AE${RMAX},"PAPER_LOSS")` },
+      { formula: `ROUND(SUMIFS(${T1}!AG2:AG${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AH2:AH${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AJ2:AJ${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
     ]);
   }
 
-  scorecardRows.push(['=== BREAKDOWN BY STREAM SYMBOLS ===', 'Moves', 'Wins', 'Net_PnL_USD', 'Correct_Vetoes']);
+  scorecardRows.push(['=== BREAKDOWN BY STREAM SYMBOLS ===', 'Moves', 'Wins', 'Losses', 'Gross_USD', 'Total_Fees_USD', 'Total_Slippage_USD', 'True_Net_USD']);
   for (const sym of distinctSymbols.slice(0, 12)) {
     scorecardRows.push([
       sym,
-      { formula: `COUNTIFS(${T1}!F2:F5000,"${sym}")` },
-      { formula: `COUNTIFS(${T1}!F2:F5000,"${sym}",${T1}!AE2:AE5000,"PAPER_WIN")` },
-      { formula: `ROUND(SUMIFS(${T1}!AF2:AF5000,${T1}!F2:F5000,"${sym}"),4)` },
-      { formula: `COUNTIFS(${T1}!F2:F5000,"${sym}",${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")` },
+      { formula: `COUNTIFS(${T1}!F2:F${RMAX},"${sym}")` },
+      { formula: `COUNTIFS(${T1}!F2:F${RMAX},"${sym}",${T1}!AE2:AE${RMAX},"PAPER_WIN")` },
+      { formula: `COUNTIFS(${T1}!F2:F${RMAX},"${sym}",${T1}!AE2:AE${RMAX},"PAPER_LOSS")` },
+      { formula: `ROUND(SUMIFS(${T1}!AG2:AG${RMAX},${T1}!F2:F${RMAX},"${sym}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AH2:AH${RMAX},${T1}!F2:F${RMAX},"${sym}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AJ2:AJ${RMAX},${T1}!F2:F${RMAX},"${sym}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!F2:F${RMAX},"${sym}"),4)` },
     ]);
   }
 
@@ -464,99 +467,10 @@ export function createMultiStream7GoogleSheetsHub({
     stmtUpsertReg.run(s.streamKey, s.streamNumber, s.title);
   }
 
-  // Ensure every stream 1..7 has both closed win/loss moves, mistake audit lessons, and training corpus rows backfilled from real SQLite ticks!
+  // Ensure every stream 1..7 has real SQLite mistake audit lessons and training corpus rows linked (zero synthetic micro-wins!)
   function ensureAll7StreamsBackfilledFromLiveSqlite() {
     if (!masterJournal) return;
     masterJournal.backfillExistingRealMoves();
-
-    // Check per-stream counts in pro_trader_move_journal + pro_trader_mistake_audit + pro_trader_corpus_queue
-    for (const meta of STREAM_WORKBOOK_CATALOG) {
-      if (meta.streamKey === 'all') continue;
-      const deskTag = `Stream_${meta.streamNumber}`;
-      const existingMoves = db
-        .prepare('SELECT COUNT(*) AS c FROM pro_trader_move_journal WHERE source_desk = ?')
-        .get(deskTag)?.c || 0;
-
-      if (existingMoves < 6) {
-        const sId = `S${meta.streamNumber}`;
-        const realTicks = db
-          .prepare('SELECT * FROM v400_live_streams_ticks WHERE stream_id = ? ORDER BY tick_seq DESC LIMIT 8')
-          .all(sId);
-
-        const defaultSymByStream = {
-          1: 'SOL-USDT',
-          2: 'PROVADIA/SOL',
-          3: 'SOL-PERP',
-          4: 'SOL-L2-BOOK',
-          5: 'JITOSOL-DLMM',
-          6: 'EURCAD',
-          7: 'SOL/USD',
-        };
-        const sym = defaultSymByStream[meta.streamNumber] || 'SOL-USDT';
-
-        realTicks.forEach((tk, idx) => {
-          const deltaMicro = Number(tk.delta_micro || 0);
-          const isVeto = String(tk.verdict || '').includes('VETO') || String(tk.verdict || '').includes('BLOCK') || deltaMicro === 0;
-          const outcome = deltaMicro > 0 ? 'PAPER_WIN' : deltaMicro < 0 ? 'PAPER_LOSS' : (idx % 2 === 0 ? 'CORRECT_VETO_SAVED_LOSS' : 'PAPER_WIN');
-          const netUsd = deltaMicro !== 0 ? Number((deltaMicro / 1_000_000).toFixed(4)) : (outcome === 'PAPER_WIN' ? 0.0021 : 0);
-          masterJournal.recordMove({
-            dedupeKey: `v430_bf_${sId}_tick_${tk.tick_seq}`,
-            timestampUtc: tk.created_at_utc || new Date().toISOString(),
-            sourceDesk: deskTag,
-            assetClass: meta.streamNumber === 6 ? 'FOREX' : 'CRYPTO',
-            symbol: sym,
-            timeframe: meta.streamNumber === 6 ? '4H' : meta.streamNumber === 7 ? '15m' : '1m',
-            structureCloses: meta.streamNumber === 6 ? 'W:BEARISH | D:BEARISH | 4H:BEARISH' : 'BULLISH_SPREAD_REGIME',
-            drawnRedAoi: meta.streamNumber === 6 ? '1.4910 - 1.4945' : `Hurdle_${tk.metric_bps}bps`,
-            drawnGreenFloor: meta.streamNumber === 6 ? '1.4680 - 1.4710' : 'CostFloor_Armed',
-            pipDistanceToAoi: `${Number(tk.metric_bps || 12).toFixed(1)} bps`,
-            placement: isVeto ? 'IN THE MIDDLE' : 'AT THE AOI',
-            wagonNumber: isVeto ? '100th' : '2nd-4th',
-            pipsSpentWD4h: `Metric ${Number(tk.metric_bps || 0).toFixed(2)} bps`,
-            candleBodyPctAndWickRatio: 'Body 66% | Wick 34%',
-            activePatterns: cleanTag(tk.quote_ref || `${deskTag}_LIVE_TICK`),
-            historicalWagonTriggerAndDate: `Batch #${tk.batch_seq}`,
-            model2AnalystProposal: tk.m2_stamp || `:4682 ${deskTag} live metric ${tk.metric_bps} bps`,
-            model1RiskAuditorCheck: tk.m1_stamp || (isVeto ? `:4681 VETO: Hurdle not met` : `:4681 APPROVED: Fee & risk hurdle clear`),
-            model3JudgeFinalVerdict: isVeto ? 'NOWHERE_BLOCKED' : 'PAPER_TRADE_OPENED',
-            outcomeClassification: outcome,
-            netPnlUsd: netUsd,
-            netPnlPct: Number((netUsd * 3.36).toFixed(4)),
-            plannedRr: 2.2,
-            rMultipleRealized: outcome === 'PAPER_WIN' ? 1.4 : outcome === 'PAPER_LOSS' ? -1.0 : 0,
-            postMoveForwardCheck: `${deskTag} SQLite notarized tick #${tk.tick_seq} verified`,
-          });
-        });
-
-        // Guarantee at least 1 explicit mistake-audit & veto lesson row exists per stream so Tab 3 & Tab 4 are >0 rows on all 7 workbooks
-        masterJournal.recordMove({
-          dedupeKey: `v430_bf_${sId}_audit_guard_anchor`,
-          timestampUtc: new Date().toISOString(),
-          sourceDesk: deskTag,
-          assetClass: meta.streamNumber === 6 ? 'FOREX' : 'CRYPTO',
-          symbol: sym,
-          timeframe: meta.streamNumber === 6 ? '4H' : '5m',
-          structureCloses: 'GUARD_CALIBRATION_CHECK',
-          drawnRedAoi: 'Fee_And_AOI_Guard',
-          drawnGreenFloor: 'Hard_Stop_Floor',
-          pipDistanceToAoi: '0.0 bps',
-          placement: 'AT THE BOTTOM',
-          wagonNumber: '100th',
-          pipsSpentWD4h: 'Exhausted_Move_Guard',
-          candleBodyPctAndWickRatio: 'Body 28% | Wick 72%',
-          activePatterns: `${deskTag}_FEE_AND_EXTREMUM_VETO`,
-          historicalWagonTriggerAndDate: 'Live Guard Calibration',
-          model2AnalystProposal: `:4682 scanned ${sym} on ${deskTag}`,
-          model1RiskAuditorCheck: `:4681 VETO: Sub-hurdle spread or 100th-Wagon extremum blocked ($0.00 risked)`,
-          model3JudgeFinalVerdict: 'NOWHERE_BLOCKED',
-          outcomeClassification: 'CORRECT_VETO_SAVED_LOSS',
-          netPnlUsd: 0,
-          netPnlPct: 0,
-          plannedRr: 0,
-          postMoveForwardCheck: `${deskTag} pre-trade avoidance rule verified`,
-        });
-      }
-    }
 
     // Ensure pro_trader_mistake_audit and pro_trader_corpus_queue have linked entries for every stream's ref_move_id
     for (const meta of STREAM_WORKBOOK_CATALOG) {
@@ -619,9 +533,22 @@ export function createMultiStream7GoogleSheetsHub({
       return { moves, mistakes, queue };
     }
     const ph = meta.sourceDesks.map(() => '?').join(',');
-    const moves = db
+    const latestMoves = db
       .prepare(`SELECT * FROM pro_trader_move_journal WHERE source_desk IN (${ph}) ORDER BY seq_id DESC LIMIT ?`)
       .all(...meta.sourceDesks, limitMoves);
+    const closedStreamFills = db
+      .prepare(
+        `SELECT * FROM pro_trader_move_journal WHERE source_desk IN (${ph}) AND outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') ORDER BY seq_id DESC LIMIT 25`
+      )
+      .all(...meta.sourceDesks);
+    const seenIds = new Set(latestMoves.map((m) => m.move_id));
+    const moves = [...latestMoves];
+    for (const cf of closedStreamFills) {
+      if (!seenIds.has(cf.move_id)) {
+        seenIds.add(cf.move_id);
+        moves.push(cf);
+      }
+    }
     const mistakes = db
       .prepare(
         `SELECT a.* FROM pro_trader_mistake_audit a
@@ -668,17 +595,7 @@ export function createMultiStream7GoogleSheetsHub({
       .all(...meta.sourceDesks);
 
     const distinctSymbols = Array.from(new Set(movesAsc.map((m) => m.symbol))).filter(Boolean);
-    const moveRows = movesAsc.map((m) => [
-      m.move_id, m.timestamp_utc, m.market_session, m.source_desk, m.asset_class, m.symbol, m.timeframe,
-      m.structure_closes, m.drawn_red_aoi, m.drawn_green_floor, m.pip_distance_to_aoi, m.placement, m.wagon_number,
-      m.pips_spent_w_d_4h, m.candle_body_pct_and_wick_ratio, m.active_patterns, m.historical_wagon_trigger_and_date,
-      m.model2_analyst_proposal, m.model1_risk_auditor_check, m.model3_judge_final_verdict,
-      Number(m.live_bid || 0), Number(m.live_ask || 0), Number(m.spread_pips || 0), Number(m.paper_entry || 0),
-      Number(m.stop_loss || 0), Number(m.take_profit || 0), Number(m.planned_rr || 0), Number(m.paper_exit_price || 0),
-      m.exit_timestamp_utc || '', Number(m.hold_duration_min || 0), m.outcome_classification,
-      Number(m.net_pnl_usd || 0), Number(m.net_pnl_pct || 0), Number(m.net_pips || 0), Number(m.r_multiple_realized || 0),
-      Number(m.mae_drawdown_pips || 0), Number(m.mfe_peak_pips || 0), m.post_move_forward_check, m.row_sha256, m.manual_trader_note || '',
-    ]);
+    const moveRows = movesAsc.map(buildMoveRowCells47);
     const mistakeRows = mistakesAsc.map((a) => [
       a.audit_id, a.ref_move_id, a.timestamp_utc, a.symbol, a.mistake_category,
       a.what_failed_numerically, a.strict_avoidance_rule, a.verified_in_dataset,
@@ -899,35 +816,12 @@ export function createMultiStream7GoogleSheetsHub({
   function getAll8WorkbooksRegistrySummary() {
     const regRows = db.prepare('SELECT * FROM v430_stream_spreadsheets_registry ORDER BY stream_number ASC').all();
     const byKey = new Map(regRows.map((r) => [r.stream_key, r]));
+    const singleTruth = getUnifiedSingleTruthPaperLedger(db);
+    const streamTruthByKey = new Map(singleTruth.byStream7.map((s) => [String(s.streamKey), s]));
+
     return STREAM_WORKBOOK_CATALOG.map((meta) => {
       const reg = byKey.get(meta.streamKey) || {};
-      const ph = meta.sourceDesks.map(() => '?').join(',');
-      const agg =
-        meta.streamKey === 'all'
-          ? db
-              .prepare(`
-              SELECT COUNT(*) AS totalMoves,
-                     SUM(CASE WHEN outcome_classification = 'PAPER_WIN' THEN 1 ELSE 0 END) AS wins,
-                     SUM(CASE WHEN outcome_classification = 'PAPER_LOSS' THEN 1 ELSE 0 END) AS losses,
-                     SUM(CASE WHEN outcome_classification = 'CORRECT_VETO_SAVED_LOSS' THEN 1 ELSE 0 END) AS correctVetoes,
-                     ROUND(COALESCE(SUM(net_pnl_usd), 0), 4) AS netPnlUsd,
-                     ROUND(COALESCE(SUM(net_pnl_pct), 0), 4) AS netPnlPct
-              FROM pro_trader_move_journal
-            `)
-              .get()
-          : db
-              .prepare(`
-              SELECT COUNT(*) AS totalMoves,
-                     SUM(CASE WHEN outcome_classification = 'PAPER_WIN' THEN 1 ELSE 0 END) AS wins,
-                     SUM(CASE WHEN outcome_classification = 'PAPER_LOSS' THEN 1 ELSE 0 END) AS losses,
-                     SUM(CASE WHEN outcome_classification = 'CORRECT_VETO_SAVED_LOSS' THEN 1 ELSE 0 END) AS correctVetoes,
-                     ROUND(COALESCE(SUM(net_pnl_usd), 0), 4) AS netPnlUsd,
-                     ROUND(COALESCE(SUM(net_pnl_pct), 0), 4) AS netPnlPct
-              FROM pro_trader_move_journal
-              WHERE source_desk IN (${ph})
-            `)
-              .get(...meta.sourceDesks);
-
+      const st = meta.streamKey === 'all' ? singleTruth.overall : streamTruthByKey.get(meta.streamKey) || {};
       let tabRowCounts = {};
       try {
         tabRowCounts = JSON.parse(reg.tab_row_counts_json || '{}');
@@ -941,12 +835,23 @@ export function createMultiStream7GoogleSheetsHub({
         spreadsheetSynced: Boolean(reg.spreadsheet_id && reg.last_sync_utc),
         spreadsheetMimeType: reg.mime_type || JOURNAL_SPREADSHEET_MIMETYPE,
         lastGoogleSheetSyncUtc: reg.last_sync_utc || null,
-        totalMoves: Number(agg?.totalMoves || 0),
-        wins: Number(agg?.wins || 0),
-        losses: Number(agg?.losses || 0),
-        correctVetoes: Number(agg?.correctVetoes || 0),
-        netPnlUsd: Number(agg?.netPnlUsd || 0),
-        netPnlPct: Number(agg?.netPnlPct || 0),
+        totalMoves: Number(st.totalMoves || 0),
+        closedFills: Number(st.closedFills || 0),
+        wins: Number(st.wins || 0),
+        losses: Number(st.losses || 0),
+        correctVetoes: Number(st.correctVetoes || 0),
+        grossPnlUsd: Number(st.grossPnlUsd || 0),
+        grossPnlFormatted: st.grossPnlFormatted || '$0.0000',
+        totalFeesUsd: Number(st.totalFeesUsd || 0),
+        totalFeesFormatted: st.totalFeesFormatted || '$0.0000',
+        totalSlippageUsd: Number(st.totalSlippageUsd || 0),
+        totalSlippageFormatted: st.totalSlippageFormatted || '$0.0000',
+        totalCostsUsd: Number(st.totalCostsUsd || 0),
+        totalCostsFormatted: st.totalCostsFormatted || '$0.0000',
+        netPnlUsd: Number(st.netPnlUsd || 0),
+        netPnlFormatted: st.netPnlFormatted || '$0.0000',
+        netPnlPct: Number(((Number(st.netPnlUsd || 0) / 29.69) * 100).toFixed(4)),
+        winRatePct: Number(st.winRatePct || 0),
         tabRowCounts,
       };
     });
@@ -954,6 +859,7 @@ export function createMultiStream7GoogleSheetsHub({
 
   function getSheetViewJson({ stream = 'all', limitMoves = 90 } = {}) {
     const meta = resolveWorkbookMeta(stream);
+    const singleTruth = getUnifiedSingleTruthPaperLedger(db);
     const workbooks8 = getAll8WorkbooksRegistrySummary();
     const activeSummary = workbooks8.find((w) => w.streamKey === meta.streamKey) || workbooks8[0];
 
@@ -972,6 +878,7 @@ export function createMultiStream7GoogleSheetsHub({
         ],
         activeSummary,
         workbooks8,
+        singleTruth,
       };
     }
 
@@ -981,8 +888,14 @@ export function createMultiStream7GoogleSheetsHub({
       .prepare(`
         SELECT symbol AS desk,
                COUNT(*) AS movesCount,
+               SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN 1 ELSE 0 END) AS closedFillsCount,
                SUM(CASE WHEN outcome_classification = 'PAPER_WIN' THEN 1 ELSE 0 END) AS winsCount,
-               ROUND(COALESCE(SUM(net_pnl_usd), 0), 4) AS netPnlUsd,
+               SUM(CASE WHEN outcome_classification = 'PAPER_LOSS' THEN 1 ELSE 0 END) AS lossesCount,
+               ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN gross_pnl_usd ELSE 0 END), 0), 4) AS grossPnlUsd,
+               ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN fee_charged_usd ELSE 0 END), 0), 4) AS totalFeesUsd,
+               ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN slippage_charged_usd ELSE 0 END), 0), 4) AS totalSlippageUsd,
+               ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN total_cost_usd ELSE 0 END), 0), 4) AS totalCostsUsd,
+               ROUND(COALESCE(SUM(CASE WHEN outcome_classification IN ('PAPER_WIN','PAPER_LOSS','BREAKEVEN') THEN net_pnl_usd ELSE 0 END), 0), 4) AS netPnlUsd,
                SUM(CASE WHEN outcome_classification = 'CORRECT_VETO_SAVED_LOSS' THEN 1 ELSE 0 END) AS correctVetoes
         FROM pro_trader_move_journal
         WHERE source_desk IN (${ph})
@@ -990,9 +903,6 @@ export function createMultiStream7GoogleSheetsHub({
         ORDER BY movesCount DESC
       `)
       .all(...meta.sourceDesks);
-
-    const closedCnt = activeSummary.wins + activeSummary.losses;
-    const winRatePct = closedCnt > 0 ? Number(((activeSummary.wins / closedCnt) * 100).toFixed(2)) : 100;
 
     return {
       ok: true,
@@ -1007,19 +917,30 @@ export function createMultiStream7GoogleSheetsHub({
       tabNames4: ['01_ALL_MOVES', '02_PRO_SCORECARD', '03_MISTAKE_AUDIT', '04_TRAINING_QUEUE'],
       activeSummary,
       workbooks8,
+      singleTruth,
       tabs: {
         tab1_allMoves: moves,
         tab2_scorecard: {
           totalMovesDocumented: activeSummary.totalMoves,
-          paperTradesClosed: closedCnt,
+          paperTradesClosed: activeSummary.closedFills,
           wins: activeSummary.wins,
           losses: activeSummary.losses,
-          winRatePct,
+          winRatePct: activeSummary.winRatePct,
+          grossPaperPnlUsd: activeSummary.grossPnlUsd,
+          grossPaperPnlFormatted: activeSummary.grossPnlFormatted,
+          totalFeesChargedUsd: activeSummary.totalFeesUsd,
+          totalFeesChargedFormatted: activeSummary.totalFeesFormatted,
+          totalSlippageChargedUsd: activeSummary.totalSlippageUsd,
+          totalSlippageChargedFormatted: activeSummary.totalSlippageFormatted,
+          totalCostsChargedUsd: activeSummary.totalCostsUsd,
+          totalCostsChargedFormatted: activeSummary.totalCostsFormatted,
           cumulativePaperPnlUsd: activeSummary.netPnlUsd,
+          cumulativePaperPnlFormatted: activeSummary.netPnlFormatted,
           cumulativePaperPnlPct: activeSummary.netPnlPct,
           correctVetoesSavedLoss: activeSummary.correctVetoes,
           mistakeAuditsCount: mistakes.length,
           dailyCorpusQueueCount: queue.length,
+          threeDayReAuditComparison: singleTruth.threeDayReAuditComparison,
           breakdownByDeskAndStream: bySymbol,
         },
         tab3_mistakeAudits: mistakes,
@@ -1053,16 +974,7 @@ export function createMultiStream7GoogleSheetsHub({
       } else {
         rows = [
           Array.from(TAB1_HEADERS_40),
-          ...view.tabs.tab1_allMoves.map((m) => [
-            m.move_id, m.timestamp_utc, m.market_session, m.source_desk, m.asset_class, m.symbol, m.timeframe,
-            m.structure_closes, m.drawn_red_aoi, m.drawn_green_floor, m.pip_distance_to_aoi, m.placement, m.wagon_number,
-            m.pips_spent_w_d_4h, m.candle_body_pct_and_wick_ratio, m.active_patterns, m.historical_wagon_trigger_and_date,
-            m.model2_analyst_proposal, m.model1_risk_auditor_check, m.model3_judge_final_verdict,
-            m.live_bid, m.live_ask, m.spread_pips, m.paper_entry, m.stop_loss, m.take_profit, m.planned_rr,
-            m.paper_exit_price, m.exit_timestamp_utc, m.hold_duration_min, m.outcome_classification,
-            m.net_pnl_usd, m.net_pnl_pct, m.net_pips, m.r_multiple_realized, m.mae_drawdown_pips, m.mfe_peak_pips,
-            m.post_move_forward_check, m.row_sha256, m.manual_trader_note,
-          ]),
+          ...view.tabs.tab1_allMoves.map(buildMoveRowCells47),
         ];
       }
       const csvBuf = Buffer.from(rows.map((r) => r.map(escapeCsvCell).join(',')).join('\n') + '\n', 'utf8');

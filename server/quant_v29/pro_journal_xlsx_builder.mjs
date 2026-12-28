@@ -185,7 +185,7 @@ function buildStyledWorksheetXml(rows, { freezeHeader = true, defaultColWidth = 
   );
 }
 
-export const TAB1_HEADERS_40 = Object.freeze([
+export const TAB1_HEADERS_47 = Object.freeze([
   'Move_ID',                            // A (col 0)
   'Timestamp_UTC',                      // B (col 1)
   'Market_Session',                     // C (col 2)
@@ -217,143 +217,230 @@ export const TAB1_HEADERS_40 = Object.freeze([
   'Exit_Timestamp_UTC',                 // AC (col 28)
   'Hold_Duration_Min',                  // AD (col 29)
   'Outcome_Classification',             // AE (col 30)
-  'Net_PnL_USD',                        // AF (col 31)
-  'Net_PnL_Pct',                        // AG (col 32)
-  'Net_Pips',                           // AH (col 33)
-  'R_Multiple_Realized',                // AI (col 34)
-  'MAE_Drawdown_Pips',                  // AJ (col 35)
-  'MFE_Peak_Pips',                      // AK (col 36)
-  'Post_Move_Forward_Check',            // AL (col 37)
-  'Row_SHA256',                         // AM (col 38)
-  'Manual_Trader_Note',                 // AN (col 39)
+  'Notional_USD',                       // AF (col 31)
+  'Gross_PnL_USD',                      // AG (col 32)
+  'Fee_Charged_USD',                    // AH (col 33)
+  'Fee_Bps',                            // AI (col 34)
+  'Slippage_Spread_USD',                // AJ (col 35)
+  'Slippage_Bps',                       // AK (col 36)
+  'Total_Cost_USD',                     // AL (col 37)
+  'Net_PnL_USD',                        // AM (col 38)
+  'Net_PnL_Pct',                        // AN (col 39)
+  'Net_Pips',                           // AO (col 40)
+  'R_Multiple_Realized',                // AP (col 41)
+  'MAE_Drawdown_Pips',                  // AQ (col 42)
+  'MFE_Peak_Pips',                      // AR (col 43)
+  'Post_Move_Forward_Check',            // AS (col 44)
+  'Row_SHA256',                         // AT (45)
+  'Manual_Trader_Note',                 // AU (46)
 ]);
+
+// Backwards-compatible export alias used by workbook downloaders
+export const TAB1_HEADERS_40 = TAB1_HEADERS_47;
+
+export function buildMoveRowCells47(m) {
+  return [
+    m.move_id,
+    m.timestamp_utc,
+    m.market_session,
+    m.source_desk,
+    m.asset_class,
+    m.symbol,
+    m.timeframe,
+    m.structure_closes,
+    m.drawn_red_aoi,
+    m.drawn_green_floor,
+    m.pip_distance_to_aoi,
+    m.placement,
+    m.wagon_number,
+    m.pips_spent_w_d_4h,
+    m.candle_body_pct_and_wick_ratio,
+    m.active_patterns,
+    m.historical_wagon_trigger_and_date,
+    m.model2_analyst_proposal,
+    m.model1_risk_auditor_check,
+    m.model3_judge_final_verdict,
+    Number(m.live_bid || 0),
+    Number(m.live_ask || 0),
+    Number(m.spread_pips || 0),
+    Number(m.paper_entry || 0),
+    Number(m.stop_loss || 0),
+    Number(m.take_profit || 0),
+    Number(m.planned_rr || 0),
+    Number(m.paper_exit_price || 0),
+    m.exit_timestamp_utc || '',
+    Number(m.hold_duration_min || 0),
+    m.outcome_classification,
+    Number(m.notional_usd || 0),
+    Number(m.gross_pnl_usd || 0),
+    Number(m.fee_charged_usd || 0),
+    Number(m.fee_bps || 0),
+    Number(m.slippage_charged_usd || 0),
+    Number(m.slippage_bps || 0),
+    Number(m.total_cost_usd || 0),
+    Number(m.net_pnl_usd || 0),
+    Number(m.net_pnl_pct || 0),
+    Number(m.net_pips || 0),
+    Number(m.r_multiple_realized || 0),
+    Number(m.mae_drawdown_pips || 0),
+    Number(m.mfe_peak_pips || 0),
+    m.post_move_forward_check,
+    m.row_sha256,
+    m.manual_trader_note || '',
+  ];
+}
 
 export function buildScorecardTab2Rows() {
   const T1 = `'01_ALL_MODEL_CALLS_AND_MOVES'`;
+  const RMAX = 50000;
   const rows = [
-    ['Scorecard_Section_Or_Dimension', 'Live_Formula_Metric_1', 'Live_Formula_Metric_2', 'Live_Formula_Metric_3', 'Notes_And_Definition'],
-    ['=== 1. CORE PRO-TRADER PERFORMANCE SCORECARD ===', 'Value', 'Secondary_Value', 'Status_Tag', 'Evaluated live via native Google Sheets formulas'],
-    ['Total Moves Documented', { formula: `COUNTA(${T1}!A2:A5000)` }, 'All Proposals + Vetoes + Trades', 'LIVE_FORMULA', 'Every 3-model call & 6-stream move'],
     [
-      'Paper Trades Closed',
-      { formula: `COUNTIFS(${T1}!AE2:AE5000,"PAPER_WIN")+COUNTIFS(${T1}!AE2:AE5000,"PAPER_LOSS")+COUNTIFS(${T1}!AE2:AE5000,"BREAKEVEN")` },
-      { formula: `COUNTIFS(${T1}!AE2:AE5000,"OPEN_MONITORING")` },
-      'Closed vs Open Monitoring',
-      'Strictly Stage 1 Paper ($0.00 real capital risked)',
+      'Scorecard_Section_Or_Dimension',
+      'Live_Formula_Metric_1',
+      'Live_Formula_Metric_2',
+      'Live_Formula_Metric_3',
+      'Live_Formula_Metric_4',
+      'Live_Formula_Metric_5',
+      'Live_Formula_Metric_6',
+      'Notes_And_Definition',
     ],
-    ['Wins vs Losses', { formula: `COUNTIFS(${T1}!AE2:AE5000,"PAPER_WIN")` }, { formula: `COUNTIFS(${T1}!AE2:AE5000,"PAPER_LOSS")` }, 'Wins (Col B) | Losses (Col C)', 'Verified closed paper outcomes'],
     [
-      'Win Rate %',
-      { formula: `IFERROR(ROUND(100*COUNTIFS(${T1}!AE2:AE5000,"PAPER_WIN")/(COUNTIFS(${T1}!AE2:AE5000,"PAPER_WIN")+COUNTIFS(${T1}!AE2:AE5000,"PAPER_LOSS")),2),0)` },
+      '=== 1. CORE PRO-TRADER PERFORMANCE SCORECARD (AFTER REAL FEES & SLIPPAGE) ===',
+      'Primary_Value',
+      'Secondary_Value',
+      'Gross_USD',
+      'Fees_USD',
+      'Slippage_Spread_USD',
+      'True_Net_USD',
+      'Evaluated live via native Google Sheets formulas (50,000-row range)',
+    ],
+    [
+      'Total Moves Documented',
+      { formula: `COUNTA(${T1}!A2:A${RMAX})` },
+      'All Proposals + Vetoes + Fills',
+      '',
+      '',
+      '',
+      '',
+      'Every 3-model evaluation, veto, and closed paper fill',
+    ],
+    [
+      'Paper Trades Closed vs Open Monitoring',
+      { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")+COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_LOSS")+COUNTIFS(${T1}!AE2:AE${RMAX},"BREAKEVEN")` },
+      { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"OPEN_MONITORING")` },
+      { formula: `ROUND(SUM(${T1}!AG2:AG${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AH2:AH${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AJ2:AJ${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AM2:AM${RMAX}),4)` },
+      'Gross - Fees - Slippage/Spread = True After-Costs Net ($0.00 real cash risked)',
+    ],
+    [
+      'Wins vs Losses (After Real Costs)',
+      { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")` },
+      { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_LOSS")` },
+      '',
+      '',
+      '',
+      '',
+      'Sub-cost micro-wins flip openly to PAPER_LOSS',
+    ],
+    [
+      'Win Rate % (After Real Costs)',
+      { formula: `IFERROR(ROUND(100*COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")/(COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_WIN")+COUNTIFS(${T1}!AE2:AE${RMAX},"PAPER_LOSS")),2),0)` },
       '%',
-      'WIN_RATE_PCT',
-      '100 * Wins / (Wins + Losses)',
-    ],
-    ['Net Cumulative Paper P&L ($ & %)', { formula: `ROUND(SUM(${T1}!AF2:AF5000),4)` }, { formula: `ROUND(SUM(${T1}!AG2:AG5000),4)` }, 'USD (Col B) | Pct (Col C)', 'Realized paper P&L across all closed moves'],
-    [
-      'Profit Factor',
-      { formula: `IFERROR(ROUND(SUMIFS(${T1}!AF2:AF5000,${T1}!AF2:AF5000,">0")/ABS(SUMIFS(${T1}!AF2:AF5000,${T1}!AF2:AF5000,"<0")),2),99.99)` },
-      'Gross Wins / |Gross Losses|',
-      'PROFIT_FACTOR',
-      '99.99 cap when gross losses = 0',
+      '',
+      '',
+      '',
+      '',
+      '100 * Surviving Wins / (Wins + Losses)',
     ],
     [
-      'Expectancy (R and % per Closed Trade)',
-      { formula: `IFERROR(ROUND(AVERAGEIFS(${T1}!AI2:AI5000,${T1}!AE2:AE5000,"PAPER_*"),3),0)` },
-      { formula: `IFERROR(ROUND(AVERAGEIFS(${T1}!AG2:AG5000,${T1}!AE2:AE5000,"PAPER_*"),4),0)` },
-      'Avg R (Col B) | Avg % (Col C)',
-      'Realized R-multiple and % expectancy per trade',
+      'Cumulative Gross | Fees | Slippage | True Net ($)',
+      { formula: `ROUND(SUM(${T1}!AM2:AM${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AL2:AL${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AG2:AG${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AH2:AH${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AJ2:AJ${RMAX}),4)` },
+      { formula: `ROUND(SUM(${T1}!AM2:AM${RMAX}),4)` },
+      'Col B: True Net $ | Col C: Total Costs $ | Cols D-G: Gross, Fees, Slippage, Net',
     ],
     [
-      'Average Win % vs Average Loss %',
-      { formula: `IFERROR(ROUND(AVERAGEIFS(${T1}!AG2:AG5000,${T1}!AE2:AE5000,"PAPER_WIN"),4),0)` },
-      { formula: `IFERROR(ROUND(AVERAGEIFS(${T1}!AG2:AG5000,${T1}!AE2:AE5000,"PAPER_LOSS"),4),0)` },
-      'Avg Win % | Avg Loss %',
-      'Asymmetry check (>=2:1 target)',
+      'Profit Factor (After Real Costs)',
+      { formula: `IFERROR(ROUND(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!AM2:AM${RMAX},">0")/ABS(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!AM2:AM${RMAX},"<0")),4),0)` },
+      'After-Cost Wins / |After-Cost Losses|',
+      '',
+      '',
+      '',
+      '',
+      'Honest after-cost profit factor',
     ],
     [
-      'Max Single-Trade Drawdown %',
-      { formula: `IFERROR(ROUND(MIN(${T1}!AG2:AG5000),4),0)` },
-      '%',
-      'WORST_REALIZED_PCT',
-      'Worst single-move realized % drawdown',
-    ],
-    ['=== 2. VETO ACCURACY & 3-MODEL AGREEMENT SCORECARD ===', 'Count', 'Rate_Pct', 'Benchmark', 'Proves whether :4681 Bear vetoes saved losses'],
-    [
-      'Total Traps & Bad Setups Blocked',
-      { formula: `COUNTIFS(${T1}!T2:T5000,"NOWHERE_BLOCKED")` },
-      { formula: `IFERROR(ROUND(100*COUNTIFS(${T1}!T2:T5000,"NOWHERE_BLOCKED")/COUNTA(${T1}!A2:A5000),2),0)` },
-      '% of Total Moves Blocked',
-      'Includes 100th-Wagon, Middle-Chop & Spread vetoes',
+      '=== 2. VETO ACCURACY & 3-MODEL AGREEMENT SCORECARD ===',
+      'Count',
+      'Rate_Pct',
+      '',
+      '',
+      '',
+      '',
+      'Proves whether :4681 Bear vetoes saved fee/chop losses',
     ],
     [
       'CORRECT_VETO_SAVED_LOSS (Count & %)',
-      { formula: `COUNTIFS(${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")` },
+      { formula: `COUNTIFS(${T1}!AE2:AE${RMAX},"CORRECT_VETO_SAVED_LOSS")` },
       {
-        formula: `IFERROR(ROUND(100*COUNTIFS(${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")/(COUNTIFS(${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")+COUNTIFS(${T1}!AE2:AE5000,"PREMATURE_VETO_MISSED_MOVE")),2),100)`,
+        formula: `IFERROR(ROUND(100*COUNTIFS(${T1}!AE2:AE${RMAX},"CORRECT_VETO_SAVED_LOSS")/COUNTA(${T1}!A2:A${RMAX}),2),0)`,
       },
-      'Veto Precision %',
-      'Verified by 4H/24H Post_Move_Forward_Check',
+      '',
+      '',
+      '',
+      '',
+      'Sub-hurdle & 100th-Wagon entries blocked ($0.00 fee burned)',
     ],
     [
-      'PREMATURE_VETO_MISSED_MOVE (Count & %)',
-      { formula: `COUNTIFS(${T1}!AE2:AE5000,"PREMATURE_VETO_MISSED_MOVE")` },
-      {
-        formula: `IFERROR(ROUND(100*COUNTIFS(${T1}!AE2:AE5000,"PREMATURE_VETO_MISSED_MOVE")/(COUNTIFS(${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")+COUNTIFS(${T1}!AE2:AE5000,"PREMATURE_VETO_MISSED_MOVE")),2),0)`,
-      },
-      'Missed Move %',
-      'Audited when blocked move later ran cleanly',
+      '=== 3. BREAKDOWN BY SOURCE DESK / STREAM (STREAMS 1..7 & WAGON READ) ===',
+      'Moves',
+      'Wins',
+      'Losses',
+      'Gross_USD',
+      'Total_Fees_USD',
+      'Total_Slippage_USD',
+      'True_Net_USD',
     ],
-    [
-      '3-Model Full Approval vs Bear Override Disagreements',
-      { formula: `COUNTIFS(${T1}!S2:S5000,"APPROVED*")` },
-      { formula: `COUNTIFS(${T1}!S2:S5000,"*VETO*")` },
-      ':4681 Approved | :4681 Vetoed :4682',
-      ':4682 Analyst vs :4681 Risk Auditor vs :4683 Judge',
-    ],
-    ['=== 3. BREAKDOWN BY SOURCE DESK / STREAM (1..6 & WAGON READ) ===', 'Moves_Count', 'Wins_Count', 'Net_PnL_USD', 'Correct_Vetoes'],
   ];
 
-  for (const desk of ['Aeternum_Wagon_Read', 'Stream_1', 'Stream_2', 'Stream_3', 'Stream_4', 'Stream_5', 'Stream_6']) {
+  for (const desk of ['Stream_1', 'Stream_2', 'Stream_3', 'Stream_4', 'Stream_5', 'Stream_6', 'Aeternum_Wagon_Read', 'Stream_7']) {
     rows.push([
       desk,
-      { formula: `COUNTIFS(${T1}!D2:D5000,"${desk}")` },
-      { formula: `COUNTIFS(${T1}!D2:D5000,"${desk}",${T1}!AE2:AE5000,"PAPER_WIN")` },
-      { formula: `ROUND(SUMIFS(${T1}!AF2:AF5000,${T1}!D2:D5000,"${desk}"),4)` },
-      { formula: `COUNTIFS(${T1}!D2:D5000,"${desk}",${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")` },
+      { formula: `COUNTIFS(${T1}!D2:D${RMAX},"${desk}")` },
+      { formula: `COUNTIFS(${T1}!D2:D${RMAX},"${desk}",${T1}!AE2:AE${RMAX},"PAPER_WIN")` },
+      { formula: `COUNTIFS(${T1}!D2:D${RMAX},"${desk}",${T1}!AE2:AE${RMAX},"PAPER_LOSS")` },
+      { formula: `ROUND(SUMIFS(${T1}!AG2:AG${RMAX},${T1}!D2:D${RMAX},"${desk}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AH2:AH${RMAX},${T1}!D2:D${RMAX},"${desk}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AJ2:AJ${RMAX},${T1}!D2:D${RMAX},"${desk}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!D2:D${RMAX},"${desk}"),4)` },
     ]);
   }
 
-  rows.push(['=== 4. BREAKDOWN BY MARKET SESSION ===', 'Moves_Count', 'Wins_Count', 'Net_PnL_USD', 'Correct_Vetoes']);
+  rows.push([
+    '=== 4. BREAKDOWN BY MARKET SESSION ===',
+    'Moves',
+    'Wins',
+    'Losses',
+    'Gross_USD',
+    'Total_Fees_USD',
+    'Total_Slippage_USD',
+    'True_Net_USD',
+  ]);
   for (const sess of ['Asian', 'London', 'NY', 'Overlap']) {
     rows.push([
       sess,
-      { formula: `COUNTIFS(${T1}!C2:C5000,"${sess}")` },
-      { formula: `COUNTIFS(${T1}!C2:C5000,"${sess}",${T1}!AE2:AE5000,"PAPER_WIN")` },
-      { formula: `ROUND(SUMIFS(${T1}!AF2:AF5000,${T1}!C2:C5000,"${sess}"),4)` },
-      { formula: `COUNTIFS(${T1}!C2:C5000,"${sess}",${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")` },
-    ]);
-  }
-
-  rows.push(['=== 5. BREAKDOWN BY WAGON NUMBER ===', 'Moves_Count', 'Wins_Count', 'Net_PnL_USD', 'Correct_Vetoes']);
-  for (const wgn of ['1st', '2nd-4th', '100th']) {
-    rows.push([
-      `Wagon_${wgn}`,
-      { formula: `COUNTIFS(${T1}!M2:M5000,"${wgn}")` },
-      { formula: `COUNTIFS(${T1}!M2:M5000,"${wgn}",${T1}!AE2:AE5000,"PAPER_WIN")` },
-      { formula: `ROUND(SUMIFS(${T1}!AF2:AF5000,${T1}!M2:M5000,"${wgn}"),4)` },
-      { formula: `COUNTIFS(${T1}!M2:M5000,"${wgn}",${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")` },
-    ]);
-  }
-
-  rows.push(['=== 6. BREAKDOWN BY CORE SYMBOLS ===', 'Moves_Count', 'Wins_Count', 'Net_PnL_USD', 'Correct_Vetoes']);
-  for (const sym of ['EURCAD', 'GBPCHF', 'CADCHF', 'NZDCHF', 'USDCAD', 'XAUUSD', 'EURUSD', 'SOL-USDT', 'PROVADIA']) {
-    rows.push([
-      sym,
-      { formula: `COUNTIFS(${T1}!F2:F5000,"${sym}")` },
-      { formula: `COUNTIFS(${T1}!F2:F5000,"${sym}",${T1}!AE2:AE5000,"PAPER_WIN")` },
-      { formula: `ROUND(SUMIFS(${T1}!AF2:AF5000,${T1}!F2:F5000,"${sym}"),4)` },
-      { formula: `COUNTIFS(${T1}!F2:F5000,"${sym}",${T1}!AE2:AE5000,"CORRECT_VETO_SAVED_LOSS")` },
+      { formula: `COUNTIFS(${T1}!C2:C${RMAX},"${sess}")` },
+      { formula: `COUNTIFS(${T1}!C2:C${RMAX},"${sess}",${T1}!AE2:AE${RMAX},"PAPER_WIN")` },
+      { formula: `COUNTIFS(${T1}!C2:C${RMAX},"${sess}",${T1}!AE2:AE${RMAX},"PAPER_LOSS")` },
+      { formula: `ROUND(SUMIFS(${T1}!AG2:AG${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AH2:AH${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AJ2:AJ${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
+      { formula: `ROUND(SUMIFS(${T1}!AM2:AM${RMAX},${T1}!C2:C${RMAX},"${sess}"),4)` },
     ]);
   }
 
@@ -519,7 +606,7 @@ export function parseExportedXlsxSummaryAndNotes(xlsxBuf) {
           const refM = cXml.match(/\br="([A-Z]+)\d+"/);
           if (!refM) continue;
           const col = refM[1];
-          if (col !== 'A' && col !== 'AN') continue;
+          if (col !== 'A' && col !== 'AU') continue;
           const typeM = cXml.match(/\bt="([^"]+)"/);
           const tType = typeM ? typeM[1] : '';
           let val = '';
@@ -534,7 +621,7 @@ export function parseExportedXlsxSummaryAndNotes(xlsxBuf) {
             if (vM) val = xmlUnescape(vM[1]);
           }
           if (col === 'A') moveId = val.trim();
-          if (col === 'AN') manualNote = val.trim();
+          if (col === 'AU') manualNote = val.trim();
         }
         if (moveId && manualNote) {
           manualNotesByMoveId[moveId] = manualNote;

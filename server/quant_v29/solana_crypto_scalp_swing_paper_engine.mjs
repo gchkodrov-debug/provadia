@@ -11,6 +11,7 @@ import {
   MAX_CONCURRENT_CRYPTO_POSITIONS,
   buildCrypto3ModelRolePromptsAndBaseline,
 } from './crypto_3model_feature_and_prompt_pack.mjs';
+import { computeRealPerFillCosts } from './real_per_fill_cost_and_single_truth_ledger.mjs';
 
 export const PROVADIA_OFFICIAL_MINT = '9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump';
 export const PROVADIA_OFFICIAL_POOL = '2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY';
@@ -567,12 +568,23 @@ export function createSolanaCryptoScalpSwingPaperEngine({
 
       if (proTradeJournal) {
         try {
+          const midEntry = Number(openPos.quoted_mid_entry || entry);
+          const dirSign = openPos.direction === 'LONG' ? 1 : -1;
+          const rawMidGrossUsd = dirSign * (mark - midEntry) * units;
+          const realizedEntrySlipUsd = Math.abs(entry - midEntry) * units;
+          const rtFeeUsd = Number(openPos.round_trip_fee_usd || 0.0917);
+          const prioGasUsd = ((5000 + Number(openPos.priority_fee_lamports || 6500)) / 1e9) * midEntry;
           proTradeJournal.recordMove({
             dedupeKey: `V421_CLOSE_${openPos.trade_uid}`,
             timestampUtc: nowIso,
             sourceDesk: 'Stream_7',
             assetClass: 'CRYPTO',
             symbol: openPos.symbol,
+            dexVenueHint: openPos.dex_venue,
+            notionalUsd: Number(openPos.notional_usd || 41.67),
+            grossPnlUsd: rawMidGrossUsd,
+            explicitFeeMicroOverride: Math.round((rtFeeUsd + prioGasUsd) * 1_000_000),
+            explicitSlippageMicroOverride: Math.max(500, Math.round(realizedEntrySlipUsd * 1_000_000)),
             timeframe: openPos.regime === 'FAST_SCALP' ? '1m' : '4H',
             structureCloses: `${openPos.regime} (${openPos.direction})`,
             drawnRedAoi: String(openPos.net_entry_price),
@@ -614,6 +626,7 @@ export function createSolanaCryptoScalpSwingPaperEngine({
     riskPct = 0.75,
     simulateConfirmationWait = false,
     customSafetyOverrides = null,
+    isolatedSelfTest = false,
   } = {}) {
     if (mutexLockInFlight) {
       return { ok: false, code: 'ERR_SINGLE_POSITION_MUTEX_LOCKED', maxConcurrentCryptoPositions: MAX_CONCURRENT_CRYPTO_POSITIONS };
@@ -668,7 +681,7 @@ export function createSolanaCryptoScalpSwingPaperEngine({
       });
 
       if (!built.evaluation.safetyPassed) {
-        if (proTradeJournal) {
+        if (proTradeJournal && !isolatedSelfTest) {
           proTradeJournal.recordMove({
             sourceDesk: 'Stream_7',
             assetClass: 'CRYPTO',
@@ -694,6 +707,16 @@ export function createSolanaCryptoScalpSwingPaperEngine({
       }
 
       if (existingOpen) {
+        if (isolatedSelfTest) {
+          return {
+            ok: false,
+            queuedOnReservationBoard: true,
+            reservationId: `RSV-SELFTEST-${item.key}`,
+            code: 'QUEUED_SINGLE_POSITION_MUTEX_OCCUPIED',
+            activePositionTradeUid: existingOpen.trade_uid,
+            maxConcurrentCryptoPositions: MAX_CONCURRENT_CRYPTO_POSITIONS,
+          };
+        }
         // Strict MAX_CONCURRENT_CRYPTO_POSITIONS = 1: queue onto Opportunity Reservation Board instead of opening a 2nd position!
         const now = Date.now();
         const resId = `RSV-${item.key}-${String(now).slice(-5)}`;
@@ -802,7 +825,7 @@ export function createSolanaCryptoScalpSwingPaperEngine({
         nowIso
       );
 
-      if (proTradeJournal) {
+      if (proTradeJournal && !isolatedSelfTest) {
         try {
           proTradeJournal.recordMove({
             dedupeKey: `V421_OPEN_${tradeUid}`,
@@ -847,19 +870,44 @@ export function createSolanaCryptoScalpSwingPaperEngine({
     }
   }
 
-  function closeActivePaperPosition({ reason = 'MANUAL_PAPER_CLOSE' } = {}) {
+  function closeActivePaperPosition({ reason = 'MANUAL_PAPER_CLOSE', isolatedSelfTest = false } = {}) {
     const openPos = db.prepare("SELECT * FROM v421_crypto_paper_positions WHERE status = 'OPEN' LIMIT 1").get();
     if (!openPos) return { ok: true, hadOpenPosition: false };
+    if (isolatedSelfTest) {
+      db.prepare('DELETE FROM v421_crypto_paper_positions WHERE pos_id = ?').run(openPos.pos_id);
+      return {
+        ok: true,
+        hadOpenPosition: true,
+        isolatedSelfTestCleaned: true,
+        closedTradeUid: openPos.trade_uid,
+      };
+    }
     const q = liveQuotesCache.get(openPos.coin_key);
     const exitPx = q ? q.bidUsd || q.markUsd : Number(openPos.current_mark_price);
     const entry = Number(openPos.net_entry_price);
+    const midEntry = Number(openPos.quoted_mid_entry || entry);
     const units = Number(openPos.notional_usd) / Math.max(1e-12, entry);
-    const grossPnl = openPos.direction === 'LONG' ? (exitPx - entry) * units : (entry - exitPx) * units;
-    const netPnlUsd = Number((grossPnl - Number(openPos.round_trip_fee_usd)).toFixed(4));
+    const rawMidGrossUsd = (openPos.direction === 'LONG' ? 1 : -1) * (exitPx - midEntry) * units;
+    const realizedEntrySlipUsd = Math.abs(entry - midEntry) * units;
+    const rtFeeUsd = Number(openPos.round_trip_fee_usd || 0.0917);
+    const prioGasUsd = ((5000 + Number(openPos.priority_fee_lamports || 6500)) / 1e9) * midEntry;
+    const costed = computeRealPerFillCosts({
+      sourceDesk: 'Stream_7',
+      assetClass: 'CRYPTO',
+      symbol: openPos.symbol,
+      dexVenueHint: openPos.dex_venue,
+      notionalUsd: Number(openPos.notional_usd || 41.67),
+      grossPnlMicroInput: BigInt(Math.round(rawMidGrossUsd * 1_000_000)),
+      solMarkUsd: midEntry,
+      explicitFeeMicroOverride: Math.round((rtFeeUsd + prioGasUsd) * 1_000_000),
+      explicitSlippageMicroOverride: Math.max(500, Math.round(realizedEntrySlipUsd * 1_000_000)),
+      isExecutedFill: true,
+    });
+    const netPnlUsd = costed.netPnlUsd;
     const netPnlPct = Number(((netPnlUsd / Math.max(1, Number(openPos.virtual_account_usd))) * 100).toFixed(4));
     const riskDist = Math.max(1e-12, Math.abs(entry - Number(openPos.hard_stop_loss)));
     const rMult = Number(((exitPx - entry) / riskDist).toFixed(3));
-    const outcome = netPnlUsd > 0.0001 ? 'PAPER_WIN' : netPnlUsd < -0.0001 ? 'PAPER_LOSS' : 'BREAKEVEN';
+    const outcome = costed.outcomeAfterCosts;
     const nowIso = new Date().toISOString();
 
     db.prepare(`
@@ -877,6 +925,11 @@ export function createSolanaCryptoScalpSwingPaperEngine({
           sourceDesk: 'Stream_7',
           assetClass: 'CRYPTO',
           symbol: openPos.symbol,
+          dexVenueHint: openPos.dex_venue,
+          notionalUsd: Number(openPos.notional_usd || 41.67),
+          grossPnlMicroInput: costed.grossPnlMicro,
+          explicitFeeMicroOverride: Number(costed.feeChargedMicro),
+          explicitSlippageMicroOverride: Number(costed.slippageChargedMicro),
           timeframe: openPos.regime === 'FAST_SCALP' ? '1m' : '4H',
           placement: 'AT THE AOI',
           wagonNumber: '2nd-4th',
@@ -893,7 +946,7 @@ export function createSolanaCryptoScalpSwingPaperEngine({
           netPnlUsd,
           netPnlPct,
           rMultipleRealized: rMult,
-          postMoveForwardCheck: `Closed ${openPos.trade_uid} (${reason}): Net $${netPnlUsd} (${netPnlPct}%).`,
+          postMoveForwardCheck: `Closed ${openPos.trade_uid} (${reason}): Gross $${costed.grossPnlUsd}, Fee $${costed.feeChargedUsd}, Slip $${costed.slippageChargedUsd}, Net $${netPnlUsd}.`,
         });
       } catch {}
     }
@@ -994,26 +1047,24 @@ export function createSolanaCryptoScalpSwingPaperEngine({
     };
   }
 
-  function evaluateStream7Tick({ allocatedPaperUsd = 3.56 } = {}) {
+  function evaluateStream7Tick() {
     const snap = getDeskSnapshot();
     const q = snap.activeChartCoin?.liveQuote || {};
     const ev = snap.crypto3ModelEvaluation;
-    const isWinTick = ev.safetyPassed && (q.buySellVolumeRatio60s || 1.44) >= 1.35;
-    const deltaMicro = isWinTick ? BigInt(Math.max(75, Math.round(allocatedPaperUsd * 28))) : 0n;
+    const rtCostBps = Number(snap.crypto3ModelEvaluation?.proposedBracket ? builtCost(snap) : 48);
+    // Stream 7 NEVER fabricates synthetic 5.5s penny wins; P&L changes ONLY when a real v421_crypto_paper_positions trade closes!
     return {
       metricLabel: `${snap.activeChartCoin.symbol} RT Cost`,
-      metricBps: Number(snap.crypto3ModelEvaluation?.proposedBracket ? builtCost(snap) : 48),
+      metricBps: rtCostBps,
       quoteRef: `${snap.activeChartCoin.dexVenue} • Seat ${snap.openPositionsCount}/1 • LP $${Math.round(q.lpUsd || 68500).toLocaleString()}`,
-      isWinTick,
-      deltaMicro,
+      isWinTick: false,
+      deltaMicro: 0n,
       verdict: snap.activePosition
         ? `SEAT_1OF1_ACTIVE_${snap.activePosition.coin_key}`
-        : isWinTick
-        ? 'CRYPTO_SCALP_SWING_NET_EDGE_PASS'
-        : 'CRYPTO_SAFETY_OR_FEE_WAIT',
-      m2Stamp: `:4682 Crypto: ${snap.activeChartCoin.symbol} (${ev.regime}) SL/TP armed`,
-      m1Stamp: `:4681 Bear: Mint/Freeze Null • 0% Tax • >=2.5x Fee Hurdle PASS`,
-      m3Stamp: `:4683 Judge: Seat ${snap.openPositionsCount}/1 Mutex + TTL Queue Active`,
+        : 'SINGLE_SEAT_STANDBY_AWAITING_CLOSED_FILL',
+      m2Stamp: `:4682 Crypto: ${snap.activeChartCoin.symbol} (${ev.regime}) • RT Cost ${rtCostBps} bps`,
+      m1Stamp: `:4681 Bear: Real Fee + Slippage Hurdle Armed (>=${(rtCostBps * 2.5).toFixed(0)} bps target)`,
+      m3Stamp: `:4683 Judge: Seat ${snap.openPositionsCount}/1 Mutex (0 synthetic micro-ticks)`,
     };
   }
 
