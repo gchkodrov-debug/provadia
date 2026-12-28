@@ -311,7 +311,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 93/93 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 96/96 Self-Tests</button>
   </div>
 </header>
 
@@ -744,21 +744,34 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
 
 <div id="tabPane4" class="tab-pane">
   <section id="v421GoogleSheetsViewerSection" class="streams-wrap" style="margin-top:0;margin-bottom:14px;border:1.5px solid rgba(46,229,157,0.48)">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
       <div>
         <span class="badge green" id="v421SheetSyncMetaBadge">PROVADIA_LIVE_PRO_TRADER_JOURNAL_V411 • NATIVE GOOGLE SPREADSHEET SYNCED</span>
-        <h2 style="font-size:15px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.05em">ON-SCREEN 4-TAB GOOGLE SHEETS PRO-TRADER JOURNAL (STREAMS 1..7 + WAGON READ • 1:1 LIVE SYNC)</h2>
+        <h2 style="font-size:15px;color:var(--gold);margin-top:5px;text-transform:uppercase;letter-spacing:0.05em">ON-SCREEN 8-WORKBOOK GOOGLE SHEETS PRO-TRADER HUB (MASTER ROLLUP + DEDICATED STREAMS 1–7)</h2>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <input id="v421SheetFilterInput" type="text" placeholder="Filter moves, symbols, vetoes, Stream_1..Stream_7..." oninput="filterTab4GoogleSheetsV421()" style="padding:5px 9px;font-size:11.5px;border-radius:8px;background:#090b12;color:#F5F2EB;border:1px solid rgba(212,175,55,0.35);min-width:230px">
+        <input id="v421SheetFilterInput" type="text" placeholder="Filter moves, symbols, vetoes, Stream_1..Stream_7..." oninput="filterTab4GoogleSheetsV421()" style="padding:5px 9px;font-size:11.5px;border-radius:8px;background:#090b12;color:#F5F2EB;border:1px solid rgba(212,175,55,0.35);min-width:220px">
+        <button id="btnDownloadSheetXlsxV430" type="button" class="emerald" onclick="downloadActiveStreamWorkbookV430('xlsx')">Download .XLSX</button>
+        <button id="btnDownloadSheetCsvV430" type="button" onclick="downloadActiveStreamWorkbookV430('csv')">Download .CSV</button>
         <button type="button" onclick="refreshTab4LiveGoogleSheetsViewerV421()">Refresh Sheet</button>
       </div>
     </div>
+    <div id="v430WorkbookSwitcherBar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:rgba(9,12,18,0.95);border:1px solid rgba(245,200,91,0.32)">
+      <button type="button" class="primary" data-stream-wb="all" onclick="selectTab4StreamWorkbookV430('all')">★ Master All-7 Rollup</button>
+      <button type="button" data-stream-wb="1" onclick="selectTab4StreamWorkbookV430('1')">Stream 1</button>
+      <button type="button" data-stream-wb="2" onclick="selectTab4StreamWorkbookV430('2')">Stream 2</button>
+      <button type="button" data-stream-wb="3" onclick="selectTab4StreamWorkbookV430('3')">Stream 3</button>
+      <button type="button" data-stream-wb="4" onclick="selectTab4StreamWorkbookV430('4')">Stream 4</button>
+      <button type="button" data-stream-wb="5" onclick="selectTab4StreamWorkbookV430('5')">Stream 5</button>
+      <button type="button" data-stream-wb="6" onclick="selectTab4StreamWorkbookV430('6')">Stream 6</button>
+      <button type="button" data-stream-wb="7" onclick="selectTab4StreamWorkbookV430('7')">Stream 7</button>
+    </div>
+    <div id="v430WorkbookLiveMetaStrip" style="margin-bottom:8px;padding:6px 10px;border-radius:8px;background:rgba(46,229,157,0.06);border:1px solid rgba(46,229,157,0.28);font-size:11.5px;color:#E8ECF4">Syncing 8 Native Google Spreadsheets (Master V411 + Streams 01..07)...</div>
     <div id="v421SheetSubTabBar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px">
-      <button type="button" class="emerald" data-sheet-tab="tab1" onclick="switchTab4GoogleSheetSubTabV421('tab1')">01_ALL_MODEL_CALLS_AND_MOVES</button>
-      <button type="button" data-sheet-tab="tab2" onclick="switchTab4GoogleSheetSubTabV421('tab2')">02_PRO_TRADER_SCORECARD</button>
-      <button type="button" data-sheet-tab="tab3" onclick="switchTab4GoogleSheetSubTabV421('tab3')">03_MISTAKE_AUDIT_AND_LESSONS</button>
-      <button type="button" data-sheet-tab="tab4" onclick="switchTab4GoogleSheetSubTabV421('tab4')">04_DAILY_TRAINING_CORPUS_QUEUE</button>
+      <button type="button" class="emerald" data-sheet-tab="tab1" onclick="switchTab4GoogleSheetSubTabV421('tab1')">01_ALL_MOVES</button>
+      <button type="button" data-sheet-tab="tab2" onclick="switchTab4GoogleSheetSubTabV421('tab2')">02_PRO_SCORECARD</button>
+      <button type="button" data-sheet-tab="tab3" onclick="switchTab4GoogleSheetSubTabV421('tab3')">03_MISTAKE_AUDIT</button>
+      <button type="button" data-sheet-tab="tab4" onclick="switchTab4GoogleSheetSubTabV421('tab4')">04_TRAINING_QUEUE</button>
     </div>
     <div id="v421GoogleSheetsTableHost" style="max-height:430px;overflow:auto;border:1px solid rgba(212,175,55,0.25);border-radius:10px;background:#06080d"></div>
   </section>
@@ -989,6 +1002,10 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
         <span style="font-size:11px;font-weight:800;color:var(--gold);letter-spacing:0.05em;white-space:nowrap">LIVE SYMBOL SEARCH:</span>
         <input id="v410SymbolSearchInput" type="text" autocomplete="off" placeholder="Search any symbol in selected asset class (e.g. EURCAD, GBPCHF, ES1!, AAPL, SPY, BTCUSD)..." style="flex:1;min-width:240px;padding:7px 11px;font-size:12.5px;background:#050505;border:1px solid rgba(245,200,91,0.3);border-radius:8px;color:var(--text)" oninput="handleV410SymbolSearchTyping(this.value)" onfocus="handleV410SymbolSearchTyping(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();submitV410SymbolSearch();}">
         <button id="btnV410SymbolSearchGo" type="button" class="primary" style="padding:7px 13px;font-size:11.5px" onclick="submitV410SymbolSearch()">Mount Chart &amp; Read</button>
+        <button id="v431Tab6AutoFollowBtn" type="button" class="emerald" style="padding:6px 11px;font-size:10.5px;font-weight:800;border-radius:999px" onclick="toggleTab6AutoFollowV431()">AUTO-FOLLOW ACTIVE TAB-6 PAPER TRADE: ON</button>
+        <button id="v431Tab6SnapBackBtn" type="button" style="display:none;padding:6px 13px;font-size:11px;font-weight:800;border-radius:999px;border:1.5px solid #F5C85B;background:linear-gradient(135deg,rgba(245,200,91,0.28),rgba(212,175,55,0.14));color:#FFE494;cursor:pointer;box-shadow:0 0 14px rgba(245,200,91,0.3)" onclick="snapBackToActiveTab6TradeV431()">SNAP BACK TO ACTIVE PAPER TRADE</button>
+        <span id="v431Tab6OandaStatusPill" class="badge green" style="font-size:10px">OANDA PRACTICE: READY FOR LOCAL KEY</span>
+        <span id="v431Tab6AlpacaStatusPill" class="badge" style="font-size:10px;border-color:rgba(90,212,255,0.45);color:#5ad4ff">ALPACA PAPER: READY FOR LOCAL KEY</span>
         <div id="v410CuratedSuggestionsStrip" style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"></div>
       </div>
       <div id="v410SymbolAutocompleteMenu" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:85;max-height:240px;overflow-y:auto;background:#08090f;border:1px solid var(--gold);border-radius:11px;box-shadow:0 18px 44px rgba(0,0,0,0.92);padding:6px"></div>
@@ -1039,6 +1056,15 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
             <span style="color:#2ee59d">━ Full Drawing Tools &amp; Symbol Search</span>
           </div>
           <span id="aeternumBracketLiveBadge" class="badge green">FOREX RESEARCH FENCE: PAPER ONLY • $0.00 RISKED</span>
+        </div>
+
+        <div id="v431Tab6ActiveTradeStudyBanner" style="margin-bottom:8px;padding:9px 11px;border-radius:11px;background:linear-gradient(145deg,#060a10,#0c121b);border:1px solid rgba(46,229,157,0.44);font-size:11.5px;line-height:1.48">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <div><span class="badge green" id="v431Tab6SeatBadge">SEAT 0/1 OPEN • MAX_CONCURRENT_STREAM6_POSITIONS = 1</span> <strong id="v431Tab6SeatHeadline" style="color:var(--gold);margin-left:6px">SEAT 0/1 OPEN — WATCHING EURCAD (0 FIRED TRIGGERS)</strong></div>
+            <span id="v431Tab6BrokerVenueBadge" style="font-size:10.5px;color:#5ad4ff;font-weight:700">HARD-FENCED PAPER SANDBOX ($0.00 LIVE RISK)</span>
+          </div>
+          <div id="v431Tab6PriceLevelsLine" style="margin-top:5px;padding:5px 8px;border-radius:7px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);color:#E8ECF4;font-variant-numeric:tabular-nums">Honest 0/1 Empty-Seat State: 0 setups have printed a valid 2nd–4th Wagon trigger at Drawn Red AOI — never forcing or inventing trades.</div>
+          <div id="v431Tab6WagonCandlestickStudyLine" style="margin-top:5px;color:#D6DCE8">12-Law Wagon &amp; Candlestick Study Read: Syncing W / D / 4H close structure, Drawn Red AOI, Wagon # &amp; trigger candle metrics...</div>
         </div>
 
         <div style="position:relative;width:100%;height:520px">
@@ -1237,6 +1263,8 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
         <div style="font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:0.06em">CRYPTO UNIVERSE SELECTOR (★ OFFICIAL PROVADIA + PUMPSWAP/RAYDIUM/METEORA + 9 MAJORS)</div>
         <button id="v422AutoFollowToggleBtn" type="button" class="emerald" style="padding:3px 10px;font-size:10.5px;font-weight:800;border-radius:999px" onclick="toggleTab7AutoFollowActiveTradeV422()">AUTO-FOLLOW ACTIVE STREAM-7 TRADE: ON</button>
         <button id="v422SnapBackActiveTradeBtn" type="button" style="display:none;padding:4px 12px;font-size:11px;font-weight:800;border-radius:999px;border:1.5px solid #F5C85B;background:linear-gradient(135deg,rgba(245,200,91,0.28),rgba(212,175,55,0.14));color:#FFE494;cursor:pointer;box-shadow:0 0 14px rgba(245,200,91,0.28)" onclick="snapBackToActiveStream7TradeV422()">SNAP BACK TO ACTIVE TRADE (SOL/USD)</button>
+        <span id="v431Tab7OandaStatusPill" class="badge green" style="font-size:10px">OANDA PRACTICE: READY FOR LOCAL KEY</span>
+        <span id="v431Tab7AlpacaStatusPill" class="badge" style="font-size:10px;border-color:rgba(90,212,255,0.45);color:#5ad4ff">ALPACA PAPER: READY FOR LOCAL KEY</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center">
         <input id="v421CryptoMintSearchInput" type="text" placeholder="Paste any Solana Mint address or symbol (SOL, BTC, JUP, BONK...)" style="min-width:270px;padding:5px 9px;font-size:11.5px;border-radius:8px;background:#090b12;color:#F5F2EB;border:1px solid rgba(212,175,55,0.38)" onkeydown="if(event.key==='Enter')submitTab7MintOrSymbolSearchV421()">
@@ -2355,6 +2383,7 @@ function switchPortalTab(tabId) {
     ensureAeternumChartMounted(false);
     refreshAeternumOverviewAndInspect(false, false);
     refreshTradingViewOandaMcpSync();
+    if (typeof window.refreshTab6SingleSeatAndPaperBrokersV431 === "function") window.refreshTab6SingleSeatAndPaperBrokersV431();
     pivotPageSyncedWarRoomV380("tab6", AETERNUM_UI.symbol, AETERNUM_UI.timeframe, true);
   } else if (targetTab === "tab7") {
     if (typeof window.refreshTab7CryptoPaperDeskV421 === "function") window.refreshTab7CryptoPaperDeskV421();
@@ -2512,7 +2541,30 @@ function resolveTab6TradingViewSymbolV390(rawSym) {
     UUP: "AMEX:UUP",
     FXE: "AMEX:FXE",
     FXY: "AMEX:FXY",
-    GLD: "AMEX:GLD"
+    GLD: "AMEX:GLD",
+    "ES1!": "CME_MINI:ES1!",
+    "NQ1!": "CME_MINI:NQ1!",
+    "YM1!": "CBOT_MINI:YM1!",
+    "RTY1!": "CME_MINI:RTY1!",
+    "GC1!": "COMEX:GC1!",
+    "SI1!": "COMEX:SI1!",
+    "CL1!": "NYMEX:CL1!",
+    "NG1!": "NYMEX:NG1!",
+    SPX: "SP:SPX",
+    VIX: "CBOE:VIX",
+    NDX: "NASDAQ:NDX",
+    IWM: "AMEX:IWM",
+    DIA: "AMEX:DIA",
+    SLV: "AMEX:SLV",
+    IBIT: "NASDAQ:IBIT",
+    TLT: "NASDAQ:TLT",
+    SMH: "NASDAQ:SMH",
+    JPM: "NYSE:JPM",
+    AMZN: "NASDAQ:AMZN",
+    GOOGL: "NASDAQ:GOOGL",
+    META: "NASDAQ:META",
+    AMD: "NASDAQ:AMD",
+    PLTR: "NASDAQ:PLTR"
   };
   return map[s] || ("OANDA:" + s);
 }
@@ -3710,8 +3762,11 @@ document.addEventListener("click", function(ev) {
   }
 });
 
-function switchAeternumSymbol(sym) {
+function switchAeternumSymbol(sym, opts) {
   const clean = String(sym || "EURCAD").trim().toUpperCase().replace(/^[A-Z_]+:/, "");
+  if (!opts?.isAutoFollow && typeof window.notifyTab6ManualInspectV431 === "function") {
+    window.notifyTab6ManualInspectV431(clean || "EURCAD");
+  }
   AETERNUM_UI.symbol = clean || "EURCAD";
   TRADINGVIEW_DESK_UI.plainSymbol = AETERNUM_UI.symbol;
   TRADINGVIEW_DESK_UI.tvSymbol = resolveTab6TradingViewSymbolV390(AETERNUM_UI.symbol);
@@ -4410,7 +4465,10 @@ function renderStreams5(triggerPulse) {
           <div class="st-title">${sanitizeText(s.name)}</div>
           <div style="font-size:10px;color:var(--muted);margin-top:2px">Tick #<strong id="tickcnt_${sid}" style="color:var(--text)">${Number(s.tickCount || 0)}</strong> • <span id="ticktime_${sid}">${tickTime}</span></div>
         </div>
-        <button id="btnKillSwitch_${sid}" type="button" class="${s.enabled ? "emerald" : ""} ctrl-lock" style="padding:4px 9px;font-size:10.5px;font-weight:800" onclick="toggleLivePaperStreamV400('${sid}')">${s.enabled ? "ON" : "PAUSED"}</button>
+        <div style="display:flex;gap:5px;align-items:center">
+          <button type="button" data-open-stream-sheet="${idx + 1}" style="padding:4px 8px;font-size:10.5px;font-weight:800;border:1px solid rgba(245,200,91,0.55);background:rgba(245,200,91,0.12);color:var(--gold);border-radius:7px;cursor:pointer" onclick="openStreamGoogleSheetOnTab4V430('${idx + 1}')">Sheet &rarr;</button>
+          <button id="btnKillSwitch_${sid}" type="button" class="${s.enabled ? "emerald" : ""} ctrl-lock" style="padding:4px 9px;font-size:10.5px;font-weight:800" onclick="toggleLivePaperStreamV400('${sid}')">${s.enabled ? "ON" : "PAUSED"}</button>
+        </div>
       </div>
       <div class="st-metrics">
         <div>
@@ -6039,6 +6097,7 @@ async function runFounderPortalGates() {
   let liveV410Probe = null;
   let liveV411Probe = null;
   let liveV421Probe = null;
+  let liveV430V431Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -6046,7 +6105,7 @@ async function runFounderPortalGates() {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -6071,6 +6130,7 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v41/v410-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/v411-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v42/v421-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v43/v430-v431-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -6101,6 +6161,7 @@ async function runFounderPortalGates() {
     liveV410Probe = v410Res;
     liveV411Probe = v411Res;
     liveV421Probe = v421Res;
+    liveV430V431Probe = v431Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -7060,6 +7121,35 @@ async function runFounderPortalGates() {
   );
   checks.push(["G93_TAB4_LIVE_4TAB_GOOGLE_SHEETS_VIEWER_AND_V421_60CASE_CORPUS", g93Tab4SheetsAndCorpusOk]);
 
+  // G94: Dedicated 4-Tab Native Google Spreadsheets for All 7 Streams (+ Master Rollup = 8 Workbooks), Tab #4 8-Workbook Switcher, Section-4 [Sheet ->] Buttons & <5ms Per-Stream Pre-Trade Verifier
+  const g94EightSheetsOk = Boolean(
+    document.querySelectorAll("#v430WorkbookSwitcherBar button[data-stream-wb]").length === 8 &&
+    document.querySelectorAll("#streamsGrid button[data-open-stream-sheet]").length === 7 &&
+    document.getElementById("btnDownloadSheetXlsxV430") &&
+    liveV430V431Probe?.g94All8WorkbooksAndPerStreamPreTrade?.passed === true
+  );
+  checks.push(["G94_ALL_8_NATIVE_GOOGLE_SPREADSHEETS_TAB4_SWITCHER_AND_PER_STREAM_VERIFIER", g94EightSheetsOk]);
+
+  // G95: Hard-Fenced OANDA v20 Practice & Alpaca Paper Bridges (HARD_LIVE_ENDPOINT_BLOCKED on Live URLs/Keys) + Zero-Echo provadia-connect-paper-brokers Root CLI
+  const g95HardFencedBrokersOk = Boolean(
+    document.getElementById("v431Tab6OandaStatusPill") &&
+    document.getElementById("v431Tab6AlpacaStatusPill") &&
+    document.getElementById("v431Tab7OandaStatusPill") &&
+    document.getElementById("v431Tab7AlpacaStatusPill") &&
+    liveV430V431Probe?.g95HardFencedPaperBrokersAndZeroSecrets?.passed === true
+  );
+  checks.push(["G95_HARD_FENCED_OANDA_PRACTICE_AND_ALPACA_PAPER_BRIDGES_ZERO_ECHO_CLI", g95HardFencedBrokersOk]);
+
+  // G96: Strict 1-Trade-At-A-Time Mutex on Both Tab #6 (MAX_CONCURRENT_STREAM6_POSITIONS = 1) & Tab #7 (MAX_CONCURRENT_CRYPTO_POSITIONS = 1) + Live Active-Trade Candlestick Auto-Focus
+  const g96SingleSeatAutoFocusOk = Boolean(
+    document.getElementById("v431Tab6ActiveTradeStudyBanner") &&
+    document.getElementById("v431Tab6AutoFollowBtn") &&
+    document.getElementById("v431Tab6SnapBackBtn") &&
+    document.getElementById("v422ActiveTradePatternStudyBar") &&
+    liveV430V431Probe?.g96Tab6AndTab7SinglePositionMutexEnforced?.passed === true
+  );
+  checks.push(["G96_TAB6_AND_TAB7_STRICT_1_TRADE_MUTEX_AND_ACTIVE_CANDLESTICK_AUTOFOCUS", g96SingleSeatAutoFocusOk]);
+
   // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -7154,7 +7244,10 @@ async function runFounderPortalGates() {
     G90_NATIVE_4TAB_GOOGLE_SHEETS_PRO_JOURNAL_AND_SUB5MS_PRE_TRADE_VERIFIER: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G91_STREAM7_IN_SECTION4_POOL_100PCT_AND_75_20_5_WATERFALL: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G92_DEDICATED_TAB7_CRYPTO_DESK_SINGLE_SEAT_MUTEX_AND_CRYPTO_WAR_ROOM: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G93_TAB4_LIVE_4TAB_GOOGLE_SHEETS_VIEWER_AND_V421_60CASE_CORPUS: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G93_TAB4_LIVE_4TAB_GOOGLE_SHEETS_VIEWER_AND_V421_60CASE_CORPUS: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G94_ALL_8_NATIVE_GOOGLE_SPREADSHEETS_TAB4_SWITCHER_AND_PER_STREAM_VERIFIER: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G95_HARD_FENCED_OANDA_PRACTICE_AND_ALPACA_PAPER_BRIDGES_ZERO_ECHO_CLI: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G96_TAB6_AND_TAB7_STRICT_1_TRADE_MUTEX_AND_ACTIVE_CANDLESTICK_AUTOFOCUS: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked

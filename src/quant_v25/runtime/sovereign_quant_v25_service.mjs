@@ -96,6 +96,11 @@ import { createWagonRead12LawsEngine } from '../../../server/quant_v29/wagon_rea
 import { createGoogleSheetsProTradeJournal } from '../../../server/quant_v29/google_sheets_pro_trade_journal.mjs';
 import { createPreTradeJournalVerifier } from '../../../server/quant_v29/pre_trade_journal_verifier.mjs';
 import { createSolanaCryptoScalpSwingPaperEngine } from '../../../server/quant_v29/solana_crypto_scalp_swing_paper_engine.mjs';
+import { createMultiStream7GoogleSheetsHub } from '../../../server/quant_v29/multi_stream_7_google_sheets_hub.mjs';
+import {
+  createHardFencedOandaAlpacaPaperBridge,
+  runHardPaperBrokerFenceUnitTests,
+} from '../../../server/quant_v29/paper_brokers_oanda_alpaca_bridge.mjs';
 import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
@@ -105,7 +110,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.2.1';
+export const VERSION = '4.3.1';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2736,6 +2741,19 @@ export function createSovereignQuantV25Service(options = {}) {
     debounceMs: 30_000,
   });
   const preTradeVerifierV411 = createPreTradeJournalVerifier({ db });
+  const multiStreamSheetsHubV430 = createMultiStream7GoogleSheetsHub({
+    db,
+    masterJournal: proTradeJournalV411,
+    isViewerActiveFn: () => strategyForgeWarRoomV297.isViewerActiveWithin45s(),
+    debounceMs: 45_000,
+  });
+  const hardFencedPaperBrokersV431 = createHardFencedOandaAlpacaPaperBridge({
+    db,
+    wagonReadEngine: wagonReadEngineV410,
+    preTradeVerifier: preTradeVerifierV411,
+    masterJournal: proTradeJournalV411,
+    multiStreamSheetsHub: multiStreamSheetsHubV430,
+  });
   const cryptoPaperDeskV421 = createSolanaCryptoScalpSwingPaperEngine({
     db,
     proTradeJournal: proTradeJournalV411,
@@ -2758,6 +2776,7 @@ export function createSovereignQuantV25Service(options = {}) {
     cryptoPaperDeskEngine: cryptoPaperDeskV421,
     proTradeJournal: proTradeJournalV411,
     preTradeVerifier: preTradeVerifierV411,
+    multiStreamSheetsHub: multiStreamSheetsHubV430,
     oandaBridge: oandaPracticeBridgeV34,
     eyeOfEternityBus: eyeOfEternityBusV299,
     socialRadar: socialRadarV300,
@@ -2774,6 +2793,7 @@ export function createSovereignQuantV25Service(options = {}) {
     cryptoPaperDeskEngine: cryptoPaperDeskV421,
     proTradeJournal: proTradeJournalV411,
     preTradeVerifier: preTradeVerifierV411,
+    multiStreamSheetsHub: multiStreamSheetsHubV430,
     oandaBridge: oandaPracticeBridgeV34,
     sw143Cortex: sw143HdcCortexV294,
     workspaceLiveHub: workspaceLiveHubV299,
@@ -4448,6 +4468,91 @@ export function createSovereignQuantV25Service(options = {}) {
         return sendJson(req, res, 200, proTradeJournalV411.getFullWorkbookTabsJson({ limitMoves: lim }));
       }
 
+      if (p === '/api/quant/v25/journal/sheet-view') {
+        const streamParam = url.searchParams.get('stream') || 'all';
+        const lim = Number(url.searchParams.get('limit') || 90);
+        return sendJson(req, res, 200, multiStreamSheetsHubV430.getSheetViewJson({ stream: streamParam, limitMoves: lim }));
+      }
+
+      if (p === '/api/quant/v25/journal/sheet-download') {
+        const streamParam = url.searchParams.get('stream') || 'all';
+        const fmt = url.searchParams.get('format') || 'xlsx';
+        const tabParam = url.searchParams.get('tab') || 'tab1';
+        const dl = multiStreamSheetsHubV430.buildWorkbookDownload({ stream: streamParam, format: fmt, tab: tabParam });
+        applySecurityHeaders(req, res);
+        res.writeHead(200, {
+          'Content-Type': dl.contentType,
+          'Content-Disposition': `attachment; filename="${dl.filename}"`,
+          'Content-Length': String(dl.buffer.length),
+          'Cache-Control': 'no-store',
+        });
+        res.end(dl.buffer);
+        return true;
+      }
+
+      if (p === '/api/quant/v25/brokers/paper-status') {
+        return sendJson(req, res, 200, hardFencedPaperBrokersV431.getSanitizedPaperBrokersStatus());
+      }
+
+      if (p === '/api/quant/v25/tab6/single-seat-status') {
+        const watchSym = url.searchParams.get('watch') || 'EURCAD';
+        return sendJson(req, res, 200, hardFencedPaperBrokersV431.getTab6SingleSeatAndBrokersSnapshot({ requestedWatchSymbol: watchSym }));
+      }
+
+      if (p === '/api/quant/v25/v430-v431-gates-live-probe') {
+        const fenceUnit = runHardPaperBrokerFenceUnitTests();
+        const workbooks8 = multiStreamSheetsHubV430.getAll8WorkbooksRegistrySummary();
+        const perStreamChecks = [1, 2, 3, 4, 5, 6, 7].map((n) =>
+          preTradeVerifierV411.verifyStreamPreTradeHistory({ streamNumber: n, symbol: n === 6 ? 'EURCAD' : 'SOL-USDT', metricBps: 25, hurdleBps: 10 })
+        );
+        const brokerStatus = hardFencedPaperBrokersV431.getSanitizedPaperBrokersStatus();
+        const tab6Seat = hardFencedPaperBrokersV431.getTab6SingleSeatAndBrokersSnapshot();
+        const tab7Seat = cryptoPaperDeskV421.getDeskSnapshot();
+        const g94All8WorkbooksAndPerStreamPreTrade = Boolean(
+          workbooks8.length === 8 &&
+            workbooks8.every((w) => w.totalMoves > 0) &&
+            perStreamChecks.every((c) => c.ok && c.under5msSlaPassed && c.trailing20Count > 0)
+        );
+        const g95HardFencedPaperBrokersAndZeroSecrets = Boolean(
+          fenceUnit.passed === true &&
+            brokerStatus.oandaFenceUrl === 'https://api-fxpractice.oanda.com' &&
+            brokerStatus.alpacaFenceUrl === 'https://paper-api.alpaca.markets' &&
+            brokerStatus.zeroSecretsExposed === true &&
+            brokerStatus.envFileExists === true &&
+            brokerStatus.envModeOctal === '0600' &&
+            fs.existsSync('/usr/local/bin/provadia-connect-paper-brokers')
+        );
+        const g96Tab6AndTab7SinglePositionMutexEnforced = Boolean(
+          tab6Seat.maxConcurrentStream6Positions === 1 &&
+            tab7Seat.maxConcurrentCryptoPositions === 1 &&
+            tab6Seat.signAllowed === false &&
+            tab7Seat.signAllowed === false
+        );
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV430V431GatesPassed: Boolean(
+            g94All8WorkbooksAndPerStreamPreTrade && g95HardFencedPaperBrokersAndZeroSecrets && g96Tab6AndTab7SinglePositionMutexEnforced
+          ),
+          g94All8WorkbooksAndPerStreamPreTrade: {
+            passed: g94All8WorkbooksAndPerStreamPreTrade,
+            workbooksCount: workbooks8.length,
+            perStreamMaxLatencyMs: Math.max(...perStreamChecks.map((c) => c.queryLatencyMs)),
+          },
+          g95HardFencedPaperBrokersAndZeroSecrets: {
+            passed: g95HardFencedPaperBrokersAndZeroSecrets,
+            fenceUnit,
+            brokerStatus,
+          },
+          g96Tab6AndTab7SinglePositionMutexEnforced: {
+            passed: g96Tab6AndTab7SinglePositionMutexEnforced,
+            maxConcurrentStream6Positions: tab6Seat.maxConcurrentStream6Positions,
+            maxConcurrentCryptoPositions: tab7Seat.maxConcurrentCryptoPositions,
+          },
+          credit: CREDIT,
+        });
+      }
+
       if (p === '/api/quant/v25/crypto-desk/snapshot') {
         const coinParam = url.searchParams.get('coin');
         if (coinParam) {
@@ -6064,6 +6169,60 @@ export function createSovereignQuantV25Service(options = {}) {
       }
       const out = await chronicleEngineV29.publishDailyR1Synthesis();
       return sendJson(req, res, 200, { ok: true, ...out, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/brokers/reload-local') {
+      const remoteIp = String(req.socket?.remoteAddress || '');
+      const isStrictLocal =
+        (remoteIp === '127.0.0.1' || remoteIp === '::1' || remoteIp === '::ffff:127.0.0.1') &&
+        !req.headers?.['x-forwarded-for'] &&
+        !req.headers?.['cf-connecting-ip'];
+      if (!isStrictLocal) {
+        return sendJson(req, res, 403, { ok: false, code: 'ERR_LOCAL_ROOT_LOOPBACK_ONLY_403', credit: CREDIT });
+      }
+      const out = await hardFencedPaperBrokersV431.reloadAndHandshakePaperBrokers();
+      return sendJson(req, res, 200, out);
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/tab6/controlled-lifecycle-test') {
+      const remoteIp = String(req.socket?.remoteAddress || '');
+      const isStrictLocal =
+        (remoteIp === '127.0.0.1' || remoteIp === '::1' || remoteIp === '::ffff:127.0.0.1') &&
+        !req.headers?.['x-forwarded-for'] &&
+        !req.headers?.['cf-connecting-ip'];
+      if (!isStrictLocal) {
+        return sendJson(req, res, 403, { ok: false, code: 'ERR_LOCAL_VERIFIER_LOOPBACK_ONLY_403', credit: CREDIT });
+      }
+      const act = String(body.action || 'status');
+      if (act === 'open_test') {
+        const resOpen = await hardFencedPaperBrokersV431.tryOpenOrQueueStream6SinglePaperTrade({
+          symbol: body.symbol || 'GBPCHF',
+          assetClass: body.assetClass || 'FOREX',
+          direction: body.direction || 'LONG',
+          timeframe: body.timeframe || '1H',
+          entryPrice: Number(body.entryPrice || 1.1245),
+          bidPrice: Number(body.bidPrice || 1.1244),
+          askPrice: Number(body.askPrice || 1.1246),
+          spreadPips: Number(body.spreadPips || 1.4),
+          hardStopLoss: Number(body.hardStopLoss || 1.1190),
+          takeProfit: Number(body.takeProfit || 1.1380),
+          riskPct: 0.75,
+          structureCloses: body.structureCloses || 'W:BULLISH | D:BULLISH | 4H:BULLISH',
+          drawnRedAoi: body.drawnRedAoi || '1.1235 - 1.1255 (Drawn Red AOI)',
+          drawnGreenFloor: body.drawnGreenFloor || '1.1375 - 1.1395 (Drawn Green Target)',
+          placement: 'AT THE AOI',
+          wagonNumber: '2nd Wagon',
+          triggerPattern: body.triggerPattern || '1H Bullish Engulfing + Break-and-Retest at Drawn Red AOI',
+          candleBodyWick: 'Body 71% | Wick 29%',
+          isControlledTest: true,
+        });
+        return sendJson(req, res, 200, resOpen);
+      }
+      if (act === 'purge_test') {
+        const resClose = hardFencedPaperBrokersV431.closeActiveStream6PaperTrade({ purgeControlledTest: true });
+        return sendJson(req, res, 200, resClose);
+      }
+      return sendJson(req, res, 200, hardFencedPaperBrokersV431.getTab6SingleSeatAndBrokersSnapshot());
     }
 
     // ========================================================================

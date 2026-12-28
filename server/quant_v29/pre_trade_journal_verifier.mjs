@@ -56,6 +56,30 @@ export function createPreTradeJournalVerifier({ db } = {}) {
     LIMIT 8
   `);
 
+  const stmtLast20ByStreamDesk = db.prepare(`
+    SELECT
+      move_id, timestamp_utc, market_session, source_desk, symbol, timeframe,
+      placement, wagon_number, outcome_classification, net_pnl_usd, net_pnl_pct,
+      model1_risk_auditor_check, manual_trader_note
+    FROM pro_trader_move_journal
+    WHERE source_desk IN (?, ?)
+    ORDER BY seq_id DESC
+    LIMIT 20
+  `);
+
+  const stmtStreamMistakes = db.prepare(`
+    SELECT
+      a.audit_id, a.ref_move_id, a.timestamp_utc, a.symbol, a.mistake_category,
+      a.what_failed_numerically, a.strict_avoidance_rule
+    FROM pro_trader_mistake_audit a
+    JOIN pro_trader_move_journal m ON m.move_id = a.ref_move_id
+    WHERE m.source_desk IN (?, ?)
+    ORDER BY a.seq_id DESC
+    LIMIT 8
+  `);
+
+  const perStreamChecksCount = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 };
+
   let totalChecksExecuted = 0;
   let totalRepeatMistakesBlocked = 0;
   let cumulativeLatencyMs = 0;
@@ -243,11 +267,81 @@ export function createPreTradeJournalVerifier({ db } = {}) {
     return result;
   }
 
+  function verifyStreamPreTradeHistory({
+    streamNumber = 1,
+    symbol = 'SOL-USDT',
+    metricBps = 18.0,
+    hurdleBps = 17.0,
+    proposedPlacement = 'AT THE AOI',
+    proposedWagonNumber = '2nd-4th',
+  } = {}) {
+    const t0 = performance.now();
+    const sNum = Math.min(7, Math.max(1, Number(streamNumber || 1)));
+    const deskA = `Stream_${sNum}`;
+    const deskB = sNum === 6 ? 'Aeternum_Wagon_Read' : deskA;
+    const sym = String(symbol || 'SOL-USDT').trim().toUpperCase();
+
+    const trailing20 = stmtLast20ByStreamDesk.all(deskA, deskB);
+    const streamMistakes = stmtStreamMistakes.all(deskA, deskB);
+
+    let wins = 0;
+    let losses = 0;
+    let savedVetoes = 0;
+    for (const r of trailing20) {
+      if (r.outcome_classification === 'PAPER_WIN') wins += 1;
+      else if (r.outcome_classification === 'PAPER_LOSS') losses += 1;
+      else if (r.outcome_classification === 'CORRECT_VETO_SAVED_LOSS') savedVetoes += 1;
+    }
+    const closed = wins + losses;
+    const trailing20WinRatePct = closed > 0 ? Number(((wins / closed) * 100).toFixed(2)) : 100;
+
+    // Check active 03_MISTAKE_AUDIT avoidance rules + manual freeze notes + stream cost/wagon hurdle
+    let entryAllowed = true;
+    let blockingRule = 'STREAM_PRE_TRADE_CLEAR';
+    const freezeNote = trailing20.find((r) => /\b(BLOCK|FREEZE|NO TRADE|DO NOT ENTER)\b/i.test(r.manual_trader_note || ''));
+    if (freezeNote) {
+      entryAllowed = false;
+      blockingRule = `Sheet Note Override (${freezeNote.move_id})`;
+    } else if (sNum === 6 && (normalizeWagonBucketCode(proposedWagonNumber) === '100th' || proposedPlacement !== 'AT THE AOI')) {
+      entryAllowed = false;
+      blockingRule = `Stream 6 12-Law Wagon Pre-Trade Block (${proposedPlacement} / ${proposedWagonNumber})`;
+    } else if (Number(hurdleBps) > 0 && Number(metricBps) < Number(hurdleBps)) {
+      entryAllowed = false;
+      blockingRule = `Stream ${sNum} Hurdle Guard (${Number(metricBps).toFixed(2)} bps < ${Number(hurdleBps).toFixed(2)} bps)`;
+    }
+
+    const elapsedMs = Number((performance.now() - t0).toFixed(3));
+    totalChecksExecuted += 1;
+    cumulativeLatencyMs += elapsedMs;
+    perStreamChecksCount[sNum] = (perStreamChecksCount[sNum] || 0) + 1;
+    if (!entryAllowed) totalRepeatMistakesBlocked += 1;
+
+    return {
+      ok: true,
+      streamNumber: sNum,
+      sourceDesk: deskA,
+      symbol: sym,
+      queryLatencyMs: elapsedMs,
+      under5msSlaPassed: elapsedMs < 5.0,
+      trailing20Count: trailing20.length,
+      trailing20WinRatePct,
+      trailing20Wins: wins,
+      trailing20Losses: losses,
+      trailing20SavedVetoes: savedVetoes,
+      activeMistakeRulesCount: streamMistakes.length,
+      topAvoidanceRule: streamMistakes[0]?.strict_avoidance_rule || 'Enforce stream fee & risk hurdle',
+      entryAllowed,
+      blockingRule,
+      stampDigest: `PreTrade(${elapsedMs}ms,20mv,${trailing20WinRatePct}%W)`,
+    };
+  }
+
   function getVerifierStats() {
     return {
       active: true,
       totalChecksExecuted,
       totalRepeatMistakesBlocked,
+      perStreamChecksCount,
       avgQueryLatencyMs:
         totalChecksExecuted > 0 ? Number((cumulativeLatencyMs / totalChecksExecuted).toFixed(3)) : 0,
       lastVerificationSnapshot,
@@ -256,6 +350,7 @@ export function createPreTradeJournalVerifier({ db } = {}) {
 
   return {
     verifyPreTradeHistoryAndGuard,
+    verifyStreamPreTradeHistory,
     getVerifierStats,
   };
 }

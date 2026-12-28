@@ -117,6 +117,7 @@ export function createLive6StreamAndAllPanelsEngine({
   cryptoPaperDeskEngine = null,
   proTradeJournal = null,
   preTradeVerifier = null,
+  multiStreamSheetsHub = null,
   oandaBridge,
   sw143Cortex,
   workspaceLiveHub,
@@ -631,8 +632,20 @@ export function createLive6StreamAndAllPanelsEngine({
         );
 
         let streamPreTradeCheck = null;
+        let perStream20Check = null;
         if (isEnabled && preTradeVerifier) {
+          const sNum = Number(r.stream_id.slice(1) || 1);
           const streamSym = r.stream_id === 'S2' ? 'PROVADIA' : r.stream_id === 'S6' ? 'EURCAD' : 'SOL-USDT';
+          if (typeof preTradeVerifier.verifyStreamPreTradeHistory === 'function') {
+            perStream20Check = preTradeVerifier.verifyStreamPreTradeHistory({
+              streamNumber: sNum,
+              symbol: streamSym,
+              metricBps,
+              hurdleBps: sNum === 1 ? 17.0 : sNum === 2 ? 15.5 : sNum === 3 ? 0.25 : 0,
+              proposedPlacement: deltaMicro > 0n ? 'AT THE AOI' : 'IN THE MIDDLE',
+              proposedWagonNumber: deltaMicro > 0n ? '2nd-4th' : '100th',
+            });
+          }
           streamPreTradeCheck = preTradeVerifier.verifyPreTradeHistoryAndGuard({
             symbol: streamSym,
             sourceDesk: `Stream_${r.stream_id.slice(1)}`,
@@ -660,7 +673,7 @@ export function createLive6StreamAndAllPanelsEngine({
                 pipDistanceToAoi: `${metricBps} bps`,
                 placement: isWin ? 'AT THE AOI' : 'IN THE MIDDLE',
                 wagonNumber: isWin ? '2nd-4th' : '100th',
-                pipsSpentWD4h: `Batch #${batchSeq} | PreTrade ${streamPreTradeCheck.queryLatencyMs}ms`,
+                pipsSpentWD4h: `Batch #${batchSeq} | ${perStream20Check?.stampDigest || `PreTrade ${streamPreTradeCheck.queryLatencyMs}ms`}`,
                 candleBodyPctAndWickRatio: isWin ? 'Body 62% / Impact <=15bps' : 'Sub-Hurdle / Chop',
                 activePatterns: verdict,
                 historicalWagonTriggerAndDate: quoteRef,
@@ -682,8 +695,11 @@ export function createLive6StreamAndAllPanelsEngine({
                 netPnlPct: allocUsd > 0 ? Number(((deltaUsd / allocUsd) * 100).toFixed(4)) : 0,
                 netPips: isWin ? Number((metricBps / 10).toFixed(2)) : 0,
                 rMultipleRealized: isWin ? 1.0 : 0,
-                postMoveForwardCheck: `Pre-Trade Checked (${streamPreTradeCheck.queryLatencyMs}ms, ${streamPreTradeCheck.priorMovesOnSymbolCount} prior rows) -> ${verdict}.`,
+                postMoveForwardCheck: `Pre-Trade Checked (${perStream20Check?.queryLatencyMs || streamPreTradeCheck.queryLatencyMs}ms, ${perStream20Check?.trailing20Count || streamPreTradeCheck.priorMovesOnSymbolCount} stream rows) -> ${verdict}.`,
               });
+              if (multiStreamSheetsHub) {
+                multiStreamSheetsHub.markStreamWorkbookDirty(`Stream_${r.stream_id.slice(1)}`);
+              }
             } catch {}
           }
         }

@@ -30,6 +30,7 @@
   ];
 
   const V421_UI = {
+    activeStreamWorkbook: 'all',
     activeSheetSubTab: 'tab1',
     lastWorkbookData: null,
     lastCryptoSnap: null,
@@ -40,6 +41,8 @@
     manualTimeframe: '',
     stream7ActiveCoinKey: 'SOL',
     stream7ActiveSymbol: 'SOL/USD',
+    tab6AutoFollowActiveTrade: true,
+    lastTab6SeatSnap: null,
   };
 
   function getApiBaseV421() {
@@ -472,17 +475,28 @@
     if (v) window.selectTab7CryptoAssetV421(v);
   };
 
-  // Tab #4 On-Screen 4-Tab Live Google Sheets Viewer (`PROVADIA_LIVE_PRO_TRADER_JOURNAL_V411`)
-  async function refreshTab4LiveGoogleSheetsViewerV421(subTab) {
+  // Tab #4 On-Screen 8-Workbook Live Google Sheets Viewer (`Master V411` + `Streams 1..7`)
+  async function refreshTab4LiveGoogleSheetsViewerV421(subTab, streamOverride) {
     if (subTab) V421_UI.activeSheetSubTab = subTab;
+    if (streamOverride !== undefined && streamOverride !== null) {
+      V421_UI.activeStreamWorkbook = String(streamOverride || 'all');
+    }
     try {
-      const r = await fetch(getApiBaseV421() + '/api/quant/v25/journal/workbook-tabs?limit=90');
-      if (!r.ok) return;
+      const r = await fetch(
+        getApiBaseV421() +
+          '/api/quant/v25/journal/sheet-view?stream=' +
+          encodeURIComponent(V421_UI.activeStreamWorkbook || 'all') +
+          '&limit=90'
+      );
+      if (!r.ok) return null;
       const d = await r.json();
-      if (!d || !d.ok) return;
+      if (!d || !d.ok) return null;
       V421_UI.lastWorkbookData = d;
       renderTab4GoogleSheetsTableV421();
-    } catch (_) {}
+      return d;
+    } catch (_) {
+      return null;
+    }
   }
 
   function renderTab4GoogleSheetsTableV421() {
@@ -490,13 +504,48 @@
     const host = document.getElementById('v421GoogleSheetsTableHost');
     if (!d || !host) return;
     const q = (document.getElementById('v421SheetFilterInput')?.value || '').trim().toLowerCase();
-    document.querySelectorAll('#v421SheetSubTabBar button[data-sheet-tab]').forEach((b) => {
+
+    // Update 8-Workbook Switcher Bar highlights & counts
+    const wbMap = new Map((d.workbooks8 || []).map((w) => [String(w.streamKey), w]));
+    document.querySelectorAll('#v430WorkbookSwitcherBar button[data-stream-wb]').forEach((b) => {
+      const k = b.getAttribute('data-stream-wb') || 'all';
+      const active = k === String(d.selectedStreamKey || V421_UI.activeStreamWorkbook || 'all');
+      b.classList.toggle('primary', active);
+      const info = wbMap.get(k);
+      if (info) {
+        const baseLbl = k === 'all' ? '★ Master All-7 Rollup' : `Stream ${k}`;
+        b.textContent = `${baseLbl} (${info.totalMoves})`;
+      }
+    });
+
+    // Update 4 sub-tab labels dynamically (`01_ALL_MOVES`, `02_PRO_SCORECARD`, `03_MISTAKE_AUDIT`, `04_TRAINING_QUEUE`)
+    const tNames = Array.isArray(d.tabNames4) && d.tabNames4.length === 4
+      ? d.tabNames4
+      : ['01_ALL_MOVES', '02_PRO_SCORECARD', '03_MISTAKE_AUDIT', '04_TRAINING_QUEUE'];
+    document.querySelectorAll('#v421SheetSubTabBar button[data-sheet-tab]').forEach((b, idx) => {
       b.classList.toggle('emerald', b.getAttribute('data-sheet-tab') === V421_UI.activeSheetSubTab);
+      if (tNames[idx]) b.textContent = tNames[idx];
     });
 
     const metaBadge = document.getElementById('v421SheetSyncMetaBadge');
     if (metaBadge) {
-      metaBadge.textContent = `${d.googleSpreadsheetName} • ${d.spreadsheetSynced ? 'NATIVE SHEET SYNCED' : 'STAGED'} • ${d.tabs.tab2_scorecard.totalMovesDocumented} ROWS`;
+      metaBadge.textContent = `${d.googleSpreadsheetName} • ${d.spreadsheetSynced ? 'NATIVE GOOGLE SPREADSHEET SYNCED' : 'STAGED'} • ${d.tabs.tab2_scorecard.totalMovesDocumented} ROWS`;
+    }
+
+    const metaStrip = document.getElementById('v430WorkbookLiveMetaStrip');
+    if (metaStrip) {
+      const sc = d.tabs.tab2_scorecard || {};
+      const syncTs = d.lastGoogleSheetSyncUtc ? String(d.lastGoogleSheetSyncUtc).replace('T', ' ').slice(0, 19) + ' UTC' : 'LIVE';
+      const pnlUsd = Number(sc.cumulativePaperPnlUsd || 0);
+      const pnlPct = Number(sc.cumulativePaperPnlPct ?? (pnlUsd * 3.36));
+      const pnlClr = pnlUsd >= 0 ? '#2EE59D' : '#FF6B7A';
+      metaStrip.innerHTML =
+        `<strong style="color:var(--gold)">${escHtml(d.googleSpreadsheetName)}</strong> ` +
+        `<span style="color:var(--muted)">(${escHtml(d.spreadsheetMimeType || 'application/vnd.google-apps.spreadsheet')})</span> &bull; ` +
+        `Drive Sync: <strong style="color:#5AD4FF">${escHtml(syncTs)}</strong> &bull; ` +
+        `Moves: <strong>${sc.totalMovesDocumented || 0}</strong> &bull; ` +
+        `Wins: <strong style="color:#2EE59D">${sc.wins || 0}</strong> | Losses: <strong style="color:#FF6B7A">${sc.losses || 0}</strong> | Saved Vetoes: <strong style="color:#F5C85B">${sc.correctVetoesSavedLoss || 0}</strong> &bull; ` +
+        `Net Paper P&amp;L: <strong style="color:${pnlClr}">$${pnlUsd.toFixed(4)} (${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(3)}%)</strong>`;
     }
 
     if (V421_UI.activeSheetSubTab === 'tab1') {
@@ -550,6 +599,158 @@
     }
   }
 
+  window.selectTab4StreamWorkbookV430 = function (streamKey) {
+    V421_UI.activeStreamWorkbook = String(streamKey || 'all');
+    return refreshTab4LiveGoogleSheetsViewerV421(V421_UI.activeSheetSubTab, V421_UI.activeStreamWorkbook);
+  };
+
+  window.openStreamGoogleSheetOnTab4V430 = function (streamNumber) {
+    const sk = String(streamNumber || 'all');
+    V421_UI.activeStreamWorkbook = sk;
+    V421_UI.activeSheetSubTab = 'tab1';
+    if (typeof window.switchPortalTab === 'function') {
+      window.switchPortalTab('tab4');
+    }
+    return refreshTab4LiveGoogleSheetsViewerV421('tab1', sk);
+  };
+
+  window.downloadActiveStreamWorkbookV430 = function (fmt) {
+    const f = String(fmt || 'xlsx').toLowerCase() === 'csv' ? 'csv' : 'xlsx';
+    const sk = encodeURIComponent(V421_UI.activeStreamWorkbook || 'all');
+    const tb = encodeURIComponent(V421_UI.activeSheetSubTab || 'tab1');
+    window.open(`${getApiBaseV421()}/api/quant/v25/journal/sheet-download?stream=${sk}&format=${f}&tab=${tb}`, '_blank', 'noopener');
+  };
+
+  // Tab #6 Strict 1-Trade-At-A-Time (`MAX_CONCURRENT_STREAM6_POSITIONS = 1`) Active Candlestick Auto-Focus & Hard-Fenced Broker Status Pills
+  async function refreshTab6SingleSeatAndPaperBrokersV431() {
+    try {
+      const curWatchSym = (typeof AETERNUM_UI !== 'undefined' && AETERNUM_UI?.symbol) ? AETERNUM_UI.symbol : 'EURCAD';
+      const r = await fetch(getApiBaseV421() + '/api/quant/v25/tab6/single-seat-status?watch=' + encodeURIComponent(curWatchSym));
+      if (!r.ok) return null;
+      const d = await r.json();
+      if (!d || !d.ok) return null;
+      V421_UI.lastTab6SeatSnap = d;
+
+      const bs = d.paperBrokersStatus || {};
+      const oTxt = bs.oandaStatusBadge || 'OANDA PRACTICE: READY FOR LOCAL KEY';
+      const aTxt = bs.alpacaStatusBadge || 'ALPACA PAPER: READY FOR LOCAL KEY';
+      ['v431Tab6OandaStatusPill', 'v431Tab7OandaStatusPill'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = oTxt;
+      });
+      ['v431Tab6AlpacaStatusPill', 'v431Tab7AlpacaStatusPill'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = aTxt;
+      });
+
+      const activePos = d.activePosition;
+      const autoBtn = document.getElementById('v431Tab6AutoFollowBtn');
+      const snapBtn = document.getElementById('v431Tab6SnapBackBtn');
+      if (autoBtn) {
+        autoBtn.textContent = V421_UI.tab6AutoFollowActiveTrade
+          ? (activePos ? `AUTO-FOLLOW ACTIVE TAB-6 PAPER TRADE: ON (${activePos.symbol})` : 'AUTO-FOLLOW ACTIVE TAB-6 PAPER TRADE: ON')
+          : 'AUTO-FOLLOW ACTIVE TAB-6 PAPER TRADE: PAUSED';
+        autoBtn.classList.toggle('emerald', V421_UI.tab6AutoFollowActiveTrade);
+      }
+      if (snapBtn) {
+        const curSym = (typeof AETERNUM_UI !== 'undefined' && AETERNUM_UI?.symbol) ? AETERNUM_UI.symbol : '';
+        const showSnap = Boolean(activePos && (!V421_UI.tab6AutoFollowActiveTrade || curSym !== activePos.symbol));
+        snapBtn.style.display = showSnap ? 'inline-flex' : 'none';
+        if (activePos) snapBtn.textContent = `SNAP BACK TO ACTIVE PAPER TRADE (${activePos.symbol})`;
+      }
+
+      const seatBadge = document.getElementById('v431Tab6SeatBadge');
+      const seatHeadline = document.getElementById('v431Tab6SeatHeadline');
+      const venueBadge = document.getElementById('v431Tab6BrokerVenueBadge');
+      const pricesLine = document.getElementById('v431Tab6PriceLevelsLine');
+      const studyLine = document.getElementById('v431Tab6WagonCandlestickStudyLine');
+
+      if (activePos) {
+        if (seatBadge) seatBadge.textContent = 'ACTIVE PAPER TRADE ON SCREEN (SEAT 1/1)';
+        if (seatHeadline) {
+          seatHeadline.textContent = `${activePos.symbol} (${activePos.tv_symbol}) • ${activePos.direction} • ${activePos.timeframe} CANDLESTICKS`;
+        }
+        if (venueBadge) {
+          venueBadge.textContent = `${activePos.broker_venue} • Order ${activePos.broker_order_id_redacted}`;
+        }
+        const pnlUsd = Number(activePos.net_pnl_usd || 0);
+        const pnlPct = Number(activePos.net_pnl_pct || 0);
+        const pnlClr = pnlUsd >= 0 ? '#2EE59D' : '#FF6B7A';
+        if (pricesLine) {
+          pricesLine.innerHTML =
+            `<strong style="color:var(--gold)">EXACT PRICES:</strong> ` +
+            `Paper Entry: <strong>${fmtPriceSmart(activePos.entry_price)}</strong> &nbsp;|&nbsp; ` +
+            `Live Bid/Ask: <strong style="color:#5AD4FF">${fmtPriceSmart(activePos.current_bid)} / ${fmtPriceSmart(activePos.current_ask)}</strong> (${Number(activePos.spread_pips || 1.1).toFixed(1)}p) &nbsp;|&nbsp; ` +
+            `Hard Stop-Loss (${Number(activePos.risk_pct || 0.75).toFixed(2)}% Risk): <strong style="color:#FF6B7A">${fmtPriceSmart(activePos.hard_stop_loss)}</strong> &nbsp;|&nbsp; ` +
+            `Take-Profit: <strong style="color:#2EE59D">${fmtPriceSmart(activePos.take_profit)}</strong> &nbsp;|&nbsp; ` +
+            `Live Net Paper P&amp;L: <strong style="color:${pnlClr}">${pnlUsd >= 0 ? '+' : '-'}$${Math.abs(pnlUsd).toFixed(4)} (${pnlPct >= 0 ? '+' : '-'}${Math.abs(pnlPct).toFixed(3)}%)</strong>`;
+        }
+        if (studyLine) {
+          studyLine.innerHTML =
+            `<strong style="color:#F5C85B">12-Law Wagon &amp; Candlestick Study Read:</strong> ` +
+            `Closes: <strong>${escHtml(activePos.structure_closes)}</strong> &bull; ` +
+            `Placement: <strong style="color:#2EE59D">${escHtml(activePos.placement)}</strong> (${escHtml(activePos.drawn_red_aoi)}) &bull; ` +
+            `Wagon: <strong style="color:var(--gold)">${escHtml(activePos.wagon_number)}</strong> &bull; ` +
+            `Pattern: <strong>${escHtml(activePos.trigger_pattern)}</strong> (${escHtml(activePos.candle_body_wick)})<br>` +
+            `<span style="color:#9EF7CF">${escHtml(activePos.why_entered)}</span> &nbsp;|&nbsp; <span style="color:#FFB4BC">${escHtml(activePos.invalidation_rule)}</span>`;
+        }
+
+        // Auto-focus Tab #6 single unified TradingView candlestick chart, Law-2 Drawn AOI, 12-Law cards & War Room onto active trade!
+        if (V421_UI.tab6AutoFollowActiveTrade && typeof window.switchAeternumSymbol === 'function') {
+          const curSym = (typeof AETERNUM_UI !== 'undefined' && AETERNUM_UI?.symbol) ? AETERNUM_UI.symbol : '';
+          const curTf = (typeof AETERNUM_UI !== 'undefined' && AETERNUM_UI?.timeframe) ? AETERNUM_UI.timeframe : '';
+          if (curSym !== activePos.symbol) {
+            if (typeof AETERNUM_UI !== 'undefined' && activePos.timeframe) {
+              AETERNUM_UI.timeframe = activePos.timeframe;
+            }
+            window.switchAeternumSymbol(activePos.symbol, { isAutoFollow: true });
+          } else if (activePos.timeframe && curTf !== activePos.timeframe && typeof window.switchAeternumTimeframe === 'function') {
+            window.switchAeternumTimeframe(activePos.timeframe);
+          }
+        }
+      } else {
+        if (seatBadge) seatBadge.textContent = 'SEAT 0/1 OPEN • MAX_CONCURRENT_STREAM6_POSITIONS = 1';
+        if (seatHeadline) seatHeadline.textContent = d.seatHeadline || `SEAT 0/1 OPEN — WATCHING ${curWatchSym} (0 FIRED TRIGGERS)`;
+        if (venueBadge) venueBadge.textContent = `${oTxt.split('(')[0].trim()} • ${aTxt.split('(')[0].trim()}`;
+        if (pricesLine) {
+          pricesLine.textContent =
+            `Honest 0/1 Empty-Seat State: 0 setups have printed a valid 2nd–4th Wagon full-body trigger at Drawn Red AOI (${d.watchQueue?.length || 0} queued on Watch Board) — never inventing or forcing a trade ($0.00 risked).`;
+        }
+        const wr = d.wagonReadSnapshot || {};
+        if (studyLine) {
+          const c3 = wr.law3StructureByClosesOnly || {};
+          studyLine.innerHTML =
+            `<strong style="color:#F5C85B">Watching ${escHtml(wr.symbol || curWatchSym)}:</strong> ` +
+            `W/D/4H Closes: <strong>${escHtml(`${c3.weekly || 'BEARISH'} / ${c3.daily || 'BEARISH'} / ${c3.h4 || 'BEARISH'}`)}</strong> &bull; ` +
+            `Placement: <strong>${escHtml(wr.law4ExactPlacement || 'AT THE BOTTOM')}</strong> &bull; ` +
+            `Wagon: <strong>${escHtml(wr.law5WagonNumber || '100th Wagon')}</strong> &bull; ` +
+            `Verdict: <strong>${escHtml(wr.law9HonestVerdictBucket || 'NOWHERE')}</strong>`;
+        }
+      }
+      return d;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  window.notifyTab6ManualInspectV431 = function () {
+    if (V421_UI.lastTab6SeatSnap?.activePosition) {
+      V421_UI.tab6AutoFollowActiveTrade = false;
+      refreshTab6SingleSeatAndPaperBrokersV431();
+    }
+  };
+
+  window.snapBackToActiveTab6TradeV431 = async function () {
+    V421_UI.tab6AutoFollowActiveTrade = true;
+    return refreshTab6SingleSeatAndPaperBrokersV431();
+  };
+
+  window.toggleTab6AutoFollowV431 = async function () {
+    V421_UI.tab6AutoFollowActiveTrade = !V421_UI.tab6AutoFollowActiveTrade;
+    return refreshTab6SingleSeatAndPaperBrokersV431();
+  };
+
+  window.refreshTab6SingleSeatAndPaperBrokersV431 = refreshTab6SingleSeatAndPaperBrokersV431;
   window.switchTab4GoogleSheetSubTabV421 = function (sub) {
     V421_UI.activeSheetSubTab = sub || 'tab1';
     renderTab4GoogleSheetsTableV421();
@@ -566,11 +767,13 @@
     } else {
       refreshTab7CryptoPaperDeskV421();
     }
-    refreshTab4LiveGoogleSheetsViewerV421('tab1');
+    refreshTab4LiveGoogleSheetsViewerV421('tab1', 'all');
+    refreshTab6SingleSeatAndPaperBrokersV431();
     setInterval(function () {
       if (!document.hidden) {
         refreshTab7CryptoPaperDeskV421(V421_UI.autoFollowActiveTrade ? undefined : (window.__V421_ACTIVE_CRYPTO_KEY || undefined));
         refreshTab4LiveGoogleSheetsViewerV421();
+        refreshTab6SingleSeatAndPaperBrokersV431();
       }
     }, 15000);
   });
