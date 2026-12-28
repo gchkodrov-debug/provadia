@@ -1319,24 +1319,43 @@ export function createStrategyForgeWarRoomEngine({
       /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g,
       ''
     );
-    res.write(`event: init_snapshot\ndata: ${cleanSnapJson}\n\n`);
+    res.write(`retry: 1500\nevent: init_snapshot\ndata: ${cleanSnapJson}\n\n`);
+
+    let closed = false;
+    const detachClient = () => {
+      if (closed) return;
+      closed = true;
+      clearInterval(keepAliveTimer);
+      clearTimeout(leaseTimer);
+      sseClients.delete(res);
+      if (sseClients.size === 0) {
+        lastSseDisconnectAtMs = Date.now();
+        const t = setTimeout(() => {
+          if (!isViewerActiveWithin45s()) writeViewerPresenceFile(false);
+        }, VIEWER_IDLE_SLEEP_MS + 500);
+        if (typeof t.unref === 'function') t.unref();
+      }
+    };
 
     const keepAliveTimer = setInterval(() => {
       try {
         res.write(`: keepalive ${Date.now()}\n\n`);
       } catch {
-        clearInterval(keepAliveTimer);
-        sseClients.delete(res);
-        if (sseClients.size === 0) lastSseDisconnectAtMs = Date.now();
+        detachClient();
       }
     }, 12_000);
     if (typeof keepAliveTimer.unref === 'function') keepAliveTimer.unref();
 
-    req.on('close', () => {
-      clearInterval(keepAliveTimer);
-      sseClients.delete(res);
-      if (sseClients.size === 0) lastSseDisconnectAtMs = Date.now();
-    });
+    // 90s SSE lease: real browsers reconnect seamlessly via `retry: 1500`, while half-closed proxy/headless sockets auto-reap
+    const leaseTimer = setTimeout(() => {
+      detachClient();
+      try {
+        res.end();
+      } catch {}
+    }, 90_000);
+    if (typeof leaseTimer.unref === 'function') leaseTimer.unref();
+
+    req.on('close', detachClient);
   }
 
   function stop() {
