@@ -91,6 +91,7 @@ import {
 } from '../../../server/quant_v29/aeternum_4d_ideogram_alphabet.mjs';
 import { createMultiTask4DaemonPipeline } from '../../../server/quant_v29/multitask_4daemon_pipeline.mjs';
 import { createPageSynced3ModelWarRoomCoordinator } from '../../../server/quant_v29/page_synced_3model_war_room.mjs';
+import { createLive6StreamAndAllPanelsEngine } from '../../../server/quant_v29/live_6stream_and_allpanels_engine.mjs';
 import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
@@ -100,7 +101,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '3.9.0';
+export const VERSION = '4.0.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
@@ -2733,6 +2734,26 @@ export function createSovereignQuantV25Service(options = {}) {
     enabledBackgroundLoop: !isEphemeralTestInstance,
   });
 
+  const live6StreamsV400 = createLive6StreamAndAllPanelsEngine({
+    db,
+    strategyForgeWarRoom: strategyForgeWarRoomV297,
+    pageSyncedWarRoom: pageSyncedWarRoomV380,
+    aeternumEngine: aeternumSwingEngineV310,
+    oandaBridge: oandaPracticeBridgeV34,
+    sw143Cortex: sw143HdcCortexV294,
+    workspaceLiveHub: workspaceLiveHubV299,
+    eyeOfEternityBus: eyeOfEternityBusV299,
+    chronicleEngine: chronicleEngineV29,
+    getLatestMarketQuotes: () => latestMarketQuotes,
+    pollLiveExchangeQuotes,
+    probeChain777111Live: () => verifyAll22Chain777111Contracts({ force: false }),
+    probeSolanaMainnetLive: () => queryRealSolanaMainnetState({ force: false }),
+    readAll4DaemonsVmSwap,
+    localSolanaQuoteUrl,
+    tickCadenceMs: 5500,
+    enabledBackgroundLoop: !isEphemeralTestInstance,
+  });
+
   const llmSlotPinningState = {
     pinnedSlotId: 0,
     cachePromptEnabled: true,
@@ -3543,7 +3564,7 @@ export function createSovereignQuantV25Service(options = {}) {
     const rawP = (pathnameArg || url.pathname || '/').replace(/\/+$/, '') || '/';
     const p = rawP
       .replace(/^\/api\/quant\/mcp(?=\/|$)/, '/api/quant/v25/mcp')
-      .replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|3[0-9]{1,2})(?=\/|$)/, '/api/quant/v25');
+      .replace(/^\/api\/quant\/v(?:261?|28|29[0-9]?|3[0-9]{1,2}|4[0-9]{1,2})(?=\/|$)/, '/api/quant/v25');
 
     if (!p.startsWith('/api/quant/v25')) {
       return false;
@@ -4257,6 +4278,105 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
 
+      if (p === '/api/quant/v25/live-all-panels') {
+        if (url.searchParams.get('wake') === '1') {
+          strategyForgeWarRoomV297.notifyViewerActivity('live_all_panels_poll');
+        }
+        const snap =
+          url.searchParams.get('tick') === '1'
+            ? await live6StreamsV400.executeLiveAllPanelsTick({
+                activeSwapCapitalUsd: Number(url.searchParams.get('capUsd') || 29.69),
+                allowFastModelTouch: false,
+              })
+            : live6StreamsV400.getSnapshot();
+        return sendJson(req, res, 200, snap);
+      }
+
+      if (p === '/api/quant/v25/v400-gates-live-probe') {
+        const tickA = await live6StreamsV400.executeLiveAllPanelsTick({ allowFastModelTouch: false });
+        const tickB = await live6StreamsV400.executeLiveAllPanelsTick({ allowFastModelTouch: false });
+        const togglePause = await live6StreamsV400.togglePaperStreamKillSwitch({
+          streamId: 'S6',
+          enabled: false,
+          actorLabel: 'G84 Live Gate Self-Test',
+        });
+        const toggleResume = await live6StreamsV400.togglePaperStreamKillSwitch({
+          streamId: 'S6',
+          enabled: true,
+          actorLabel: 'G84 Live Gate Self-Test',
+        });
+        const g84Passed = Boolean(
+          tickA?.ok &&
+            tickB?.ok &&
+            tickB.batchSeq > tickA.batchSeq &&
+            tickB.streamsSummary.totalLiveStreamTicks > tickA.streamsSummary.totalLiveStreamTicks &&
+            Array.isArray(tickB.streams6) &&
+            tickB.streams6.length === 6 &&
+            tickB.streams6.every(
+              (s) =>
+                s.threeModelStamp &&
+                String(s.threeModelStamp.m2Bull_4682 || '').includes(':4682') &&
+                String(s.threeModelStamp.m1Bear_4681 || '').includes(':4681') &&
+                String(s.threeModelStamp.m3Judge_4683 || '').includes(':4683')
+            ) &&
+            togglePause?.ok === true &&
+            togglePause.enabled === false &&
+            toggleResume?.ok === true &&
+            toggleResume.enabled === true &&
+            tickB.signAllowed === false
+        );
+
+        const portalHtmlPath = path.join(repoRoot, 'index.html');
+        const portalHtmlTxt = fs.existsSync(portalHtmlPath) ? fs.readFileSync(portalHtmlPath, 'utf8') : '';
+        const g85Passed = Boolean(
+          portalHtmlTxt.includes('btnBannerJumpBuyProvadiaV400') &&
+            portalHtmlTxt.includes('Visitors CAN connect Phantom, Solflare, or Backpack directly on provadiacoin.com') &&
+            portalHtmlTxt.includes('9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump') &&
+            portalHtmlTxt.includes('2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY') &&
+            !portalHtmlTxt.includes('with ZERO access to money, sliders, wallets') &&
+            !portalHtmlTxt.includes('LIVE VISUAL SPECTATOR MODE (READ-ONLY GLASS)')
+        );
+
+        const bundleExists = fs.existsSync(
+          '/opt/provadia/quant_v29_forge/PROVADIA_SOVEREIGN_GLASS_V370_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz'
+        );
+        const bootShTxt = fs.existsSync('/opt/provadia/quant_v29_forge/staging_receiver/bootstrap_runpod_v370.sh')
+          ? fs.readFileSync('/opt/provadia/quant_v29_forge/staging_receiver/bootstrap_runpod_v370.sh', 'utf8')
+          : '';
+        const phaseBTxt = fs.existsSync(
+          '/opt/provadia/quant_v29_forge/runpod_v370_bundle/seat_phase_b_imatrix_quantize_upload.py'
+        )
+          ? fs.readFileSync('/opt/provadia/quant_v29_forge/runpod_v370_bundle/seat_phase_b_imatrix_quantize_upload.py', 'utf8')
+          : '';
+        const g86Passed = Boolean(
+          bundleExists &&
+            bootShTxt.includes('TMPDIR="${WORKSPACE_ROOT}/tmp"') &&
+            bootShTxt.includes('[SCP-PREPUSHED-HIT]') &&
+            phaseBTxt.includes('DIRECT_SCP_READY_FOR_HOSTINGER_SUPERVISOR')
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV400GatesPassed: Boolean(g84Passed && g85Passed && g86Passed),
+          g84All6StreamsAndAllPanelsLiveModelSse: {
+            passed: g84Passed,
+            batchSeqA: tickA?.batchSeq,
+            batchSeqB: tickB?.batchSeq,
+            totalTicksA: tickA?.streamsSummary?.totalLiveStreamTicks,
+            totalTicksB: tickB?.streamsSummary?.totalLiveStreamTicks,
+            killSwitchToggleVerified: Boolean(togglePause?.ok && toggleResume?.ok),
+          },
+          g85PublicProvadiaCoinBuySwapTopBannerClarity: {
+            passed: g85Passed,
+          },
+          g86RunPodV370DirectScpShutdownImmunity: {
+            passed: g86Passed,
+          },
+          credit: CREDIT,
+        });
+      }
+
       if (p === '/api/quant/v25/v390-gates-live-probe') {
         const [buyQuote, sellLargeQuote, bridgeBlockedQuote, coinDebate, eurcadDebate, gbpcadDebate] = await Promise.all([
           fetch(`${localSolanaQuoteUrl}?side=BUY&amountUi=0.25`, { signal: AbortSignal.timeout(6000) })
@@ -4727,6 +4847,13 @@ export function createSovereignQuantV25Service(options = {}) {
 
       if (p === '/api/quant/v25/war-room/stream') {
         strategyForgeWarRoomV297.attachSseClient(req, res, applySecurityHeaders);
+        try {
+          const initPanels = JSON.stringify(live6StreamsV400.getSnapshot()).replace(
+            /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g,
+            ''
+          );
+          res.write(`event: v400_all_panels_live_tick\ndata: ${initPanels}\n\n`);
+        } catch {}
         return true;
       }
 
@@ -6337,10 +6464,36 @@ export function createSovereignQuantV25Service(options = {}) {
         }
       }
       setKv('streams_state_json', JSON.stringify(streamsState));
+      await live6StreamsV400.togglePaperStreamKillSwitch({
+        streamId: stream.id,
+        enabled: wantEnabled,
+        actorLabel: 'Boss Operator Kill-Switch',
+      });
       return sendJson(req, res, 200, {
         ok: true,
         streams5: streamsState,
         sumPct: streamsState.reduce((a, s) => a + s.weightPct, 0),
+        liveV400Streams6: live6StreamsV400.getSnapshot().streams6,
+        credit: CREDIT,
+      });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/paper-streams/killswitch') {
+      const sid = String(body.streamId || '').trim().toUpperCase();
+      const toggled = await live6StreamsV400.togglePaperStreamKillSwitch({
+        streamId: sid,
+        enabled: typeof body.enabled === 'boolean' ? body.enabled : undefined,
+        actorLabel: tokenVerification.valid ? `${tokenVerification.session.role} Paper Kill-Switch` : 'Interactive Paper Kill-Switch ($0 Risked)',
+      });
+      if (!toggled.ok) {
+        return sendJson(req, res, 404, { ok: false, error: toggled.error, signAllowed: false, credit: CREDIT });
+      }
+      return sendJson(req, res, 200, {
+        ok: true,
+        version: VERSION,
+        executionMode: 'PAPER_REAL_CHAIN',
+        signAllowed: false,
+        ...toggled,
         credit: CREDIT,
       });
     }

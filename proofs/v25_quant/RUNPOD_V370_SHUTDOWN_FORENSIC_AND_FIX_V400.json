@@ -1,0 +1,63 @@
+{
+  "schema": "PROVADIA_V400_RUNPOD_V370_SHUTDOWN_FORENSIC_AND_IMMUNITY_RECEIPT",
+  "auditedAtUtc": "2026-12-28T00:57:00.000Z",
+  "version": "4.0.0",
+  "hostingerCredentialsAudit": {
+    "etcProvadiaRunpodFilesPresent": false,
+    "optProvadiaSecretsRunpodPresent": false,
+    "envRunpodApiKeyPresent": false,
+    "supervisorService": "provadia-v370-runpod-supervisor.service",
+    "supervisorState": "ARMED_AWAITING_RUNPOD_API_KEY_OR_SSH_TARGET",
+    "activeOrStoppedPodsBillingFromHostinger": 0,
+    "guaranteedBurnRateUsdPerHr": 0
+  },
+  "exactShutdownRootCauses": [
+    {
+      "causeId": "RC1_CLOUDFLARE_403_ON_DEFAULT_STAGING_ENDPOINT",
+      "file": "/opt/provadia/quant_v29_forge/staging_receiver/bootstrap_runpod_v370.sh",
+      "lines": "29, 336-348",
+      "evidenceLog": "/opt/provadia/quant_v29_forge/staging_receiver/access.log (2026-12-27T18:52:12.735Z ip=213.192.6.70)",
+      "detail": "Manual bootstrap defaulted HOSTINGER_ENDPOINT to https://api.provadiacoin.com/_runpod_v295_stage where Cloudflare Bot Fight returned HTTP 403 Forbidden to RunPod datacenter egress IPs during ranged GGUF/bundle download."
+    },
+    {
+      "causeId": "RC2_TRAP_ERR_IMMEDIATE_RUNPODCTL_STOP_AND_SHUTDOWN",
+      "file": "/opt/provadia/quant_v29_forge/staging_receiver/bootstrap_runpod_v370.sh",
+      "lines": "2, 17, 118-133",
+      "detail": "trap 'finalize_and_stop_pod $?' EXIT ERR INT TERM combined with set -eu caused any HTTP 403 download/upload error to immediately execute runpodctl stop pod and shutdown -h now, while the exit receipt PUT to api.provadiacoin.com also failed with Cloudflare HTTP 403."
+    },
+    {
+      "causeId": "RC3_MANIFEST_WRITTEN_AFTER_HTTP_UPLOAD_AND_TMPDIR_OVERLAY",
+      "file": "/opt/provadia/quant_v29_forge/runpod_v370_bundle/seat_phase_b_imatrix_quantize_upload.py",
+      "lines": "325-370",
+      "detail": "SEAT_<ID>_V370_CERTIFIED_MANIFEST.json was previously written only AFTER chunk_upload_and_verify_readback succeeded, and TMPDIR/PIP_CACHE_DIR/TRITON_CACHE_DIR defaulted to root container overlay instead of /workspace NVMe."
+    }
+  ],
+  "permanentFixesApplied": {
+    "manifestFirstBeforeUpload": true,
+    "directScpPullFallbackMode": "PROVADIA_SCP_PULL_MODE=1 -> DIRECT_SCP_READY_FOR_HOSTINGER_SUPERVISOR",
+    "scpPrepushedZeroHttpFastPath": "[SCP-PREPUSHED-HIT] skips HTTP ranged download when bundle/corpus/GGUFs exist on /workspace",
+    "workspaceNvmeTmpAndCachePinning": [
+      "TMPDIR=/workspace/tmp",
+      "PIP_CACHE_DIR=/workspace/.cache/pip",
+      "HF_HOME=/workspace/.cache/huggingface",
+      "TRITON_CACHE_DIR=/workspace/.cache/triton",
+      "TORCHINDUCTOR_CACHE_DIR=/workspace/.cache/torchinductor"
+    ],
+    "supervisorRecycledIpFix": "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null + dynamic sha256File(BUNDLE_PATH) + setsid tmux new-session -d -s v370_forge",
+    "repackedBundle": {
+      "path": "/opt/provadia/quant_v29_forge/PROVADIA_SOVEREIGN_GLASS_V370_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz",
+      "bytes": 7699823,
+      "sha256": "372149b52f79257601e7f0c28c301e1cec4ce35c5ab3b37d2e2ffd4b68ff3d41"
+    },
+    "localEndToEndDryRunPreflight": {
+      "command": "orchestrate_v370_3model_forge.py --seats M3 --dry-run-tiny-gguf --hostinger-endpoint http://127.0.0.1:59999",
+      "pyarrow36176RowsPassed": true,
+      "imatrixAndQ4KmQuantizePassed": true,
+      "llamaCompletionSmokePassed": true,
+      "directScpManifestWrittenOnBrokenHttpPassed": true,
+      "exitCode": 0
+    }
+  },
+  "oneCommandAutonomousLaunchWhenFounderReady": "provadia-launch-runpod-v370 --api-key \"<YOUR_RUNPOD_API_KEY>\"",
+  "credit": "A PROVADIA Production."
+}

@@ -44,7 +44,6 @@ const TARGET_CONFIG_PATH = '/etc/provadia/runpod_v370_target.json';
 const STATUS_LEDGER_PATH = '/opt/provadia/models/v29_sovereign_glass/RUNPOD_V370_SUPERVISOR_STATUS.json';
 const VAULT_DIR = '/opt/provadia/models/v29_sovereign_glass';
 const BUNDLE_PATH = '/opt/provadia/quant_v29_forge/PROVADIA_SOVEREIGN_GLASS_V370_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz';
-const BUNDLE_SHA256 = '205963b629f0c7b4b3cf77fdf83cefce6f6d43849b92d89b22aa4cc069ccf7b7';
 const CORPUS_PATH = '/opt/provadia/quant_v29_forge/founder_quant_corpus_v370.duckdb';
 const CORPUS_SHA256 = 'aed57f4b787093fbb57cfd78ecab85694fa1307af24b426ce3e276b23e1edd8f';
 const BOOTSTRAP_PATH = '/opt/provadia/quant_v29_forge/staging_receiver/bootstrap_runpod_v370.sh';
@@ -165,7 +164,7 @@ async function stopAndTerminatePodEverywhere({ apiKey, podId, sshHost, sshPort, 
       [
         '-o', 'BatchMode=yes',
         '-o', 'ConnectTimeout=5',
-        '-o', 'StrictHostKeyChecking=accept-new',
+        '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null',
         '-p', String(sshPort),
         '-i', SSH_KEY_PATH,
         `root@${sshHost}`,
@@ -411,7 +410,7 @@ function startReverseStagingTunnel(sshHost, sshPort) {
       '-o', 'ExitOnForwardFailure=yes',
       '-o', 'ServerAliveInterval=15',
       '-o', 'ServerAliveCountMax=3',
-      '-o', 'StrictHostKeyChecking=accept-new',
+      '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null',
       '-N',
       '-R', '127.0.0.1:49572:127.0.0.1:49572',
       '-p', String(sshPort),
@@ -429,7 +428,7 @@ async function sshExec(sshHost, sshPort, remoteCmd, timeoutMs = 45_000) {
     [
       '-o', 'BatchMode=yes',
       '-o', 'ConnectTimeout=10',
-      '-o', 'StrictHostKeyChecking=accept-new',
+      '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null',
       '-p', String(sshPort),
       '-i', SSH_KEY_PATH,
       `root@${sshHost}`,
@@ -447,7 +446,7 @@ async function pushArtifactsAndLaunchTmuxForge({ podId, sshHost, sshPort }) {
     'scp',
     [
       '-o', 'BatchMode=yes',
-      '-o', 'StrictHostKeyChecking=accept-new',
+      '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null',
       '-P', String(sshPort),
       '-i', SSH_KEY_PATH,
       BUNDLE_PATH,
@@ -459,10 +458,11 @@ async function pushArtifactsAndLaunchTmuxForge({ podId, sshHost, sshPort }) {
   );
 
   // Verify exact SHA-256 on /workspace/ + pre-write .sha256_verified.json sidecars so bootstrap skips any HTTP download!
+  const liveBundleSha256 = sha256File(BUNDLE_PATH);
   const verifyRemotePy = `python3 -c '
 import hashlib, json, pathlib
 for fn, exp in [
-    ("PROVADIA_SOVEREIGN_GLASS_V370_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz", "${BUNDLE_SHA256}"),
+    ("PROVADIA_SOVEREIGN_GLASS_V370_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz", "${liveBundleSha256}"),
     ("founder_quant_corpus_v370.duckdb", "${CORPUS_SHA256}")
 ]:
     p = pathlib.Path("/workspace") / fn
@@ -493,10 +493,10 @@ curl -fsS -o /dev/null -w "RETURN_TUNNEL_HTTP=%{http_code}\\n" -X POST \\
   }
   log(`[PRE-FLIGHT PASS] Remote SHA-256 verified & return transfer tunnel returned 200 OK (${tunnelCheck.stdout}).`);
 
-  // Launch detached tmux session `v370_forge` pointing HOSTINGER_ENDPOINT at http://127.0.0.1:49572 (0 Cloudflare!)
+  // Launch SIGHUP-immune setsid + detached tmux session `v370_forge` pointing HOSTINGER_ENDPOINT at http://127.0.0.1:49572 (0 Cloudflare!)
   const launchCmd = `
 command -v tmux >/dev/null 2>&1 || (apt-get update -qq && apt-get install -y -qq tmux >/dev/null)
-tmux has-session -t v370_forge 2>/dev/null || tmux new-session -d -s v370_forge "export RUNPOD_POD_ID='${podId}' HOSTINGER_ENDPOINT='http://127.0.0.1:49572'; bash /workspace/bootstrap_runpod_v370.sh --auto-stop"
+tmux has-session -t v370_forge 2>/dev/null || setsid tmux new-session -d -s v370_forge "export RUNPOD_POD_ID='${podId}' PROVADIA_SCP_PULL_MODE='1' HOSTINGER_ENDPOINT='http://127.0.0.1:49572'; exec bash /workspace/bootstrap_runpod_v370.sh --auto-stop" </dev/null >/dev/null 2>&1
 tmux ls
 `;
   const tmuxOut = await sshExec(sshHost, sshPort, launchCmd, 45_000);
@@ -520,7 +520,7 @@ async function pullCompletedSeatsAndMonitor({ apiKey, podId, sshHost, sshPort })
       if (bal <= BALANCE_SAFETY_FLOOR_USD) {
         await execFileAsync(
           'scp',
-          ['-o', 'BatchMode=yes', '-P', String(sshPort), '-i', SSH_KEY_PATH, `root@${sshHost}:/workspace/forge_v370_live.log`, path.join(VAULT_DIR, `forge_v370_floor_stop_${podId}.log`)],
+          ['-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-P', String(sshPort), '-i', SSH_KEY_PATH, `root@${sshHost}:/workspace/forge_v370_live.log`, path.join(VAULT_DIR, `forge_v370_floor_stop_${podId}.log`)],
           { timeout: 45_000 }
         ).catch(() => {});
         await stopAndTerminatePodEverywhere({
@@ -574,6 +574,8 @@ async function pullCompletedSeatsAndMonitor({ apiKey, podId, sshHost, sshPort })
         'scp',
         [
           '-o', 'BatchMode=yes',
+          '-o', 'StrictHostKeyChecking=no',
+          '-o', 'UserKnownHostsFile=/dev/null',
           '-P', String(sshPort),
           '-i', SSH_KEY_PATH,
           `root@${sshHost}:/workspace/provadia_v37_forge/outputs/${seat.manifest}`,
