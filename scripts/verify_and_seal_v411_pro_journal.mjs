@@ -241,9 +241,10 @@ async function main() {
       }
     });
 
-    await page.goto(`${BASE_URL}/terminal/?tab=1&v411_cb=${Date.now()}`, { waitUntil: 'load', timeout: 30_000 });
+    await page.goto(`${BASE_URL}/terminal/?v411_cb=${Date.now()}`, { waitUntil: 'load', timeout: 30_000 });
     await sleep(2800);
     await page.evaluate(async () => {
+      window.scrollTo(0, 0);
       if (typeof window.refreshGoogleSheetsJournalPillV411 === 'function') {
         await window.refreshGoogleSheetsJournalPillV411();
       }

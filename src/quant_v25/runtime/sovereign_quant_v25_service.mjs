@@ -4478,12 +4478,14 @@ export function createSovereignQuantV25Service(options = {}) {
           candleBodyRatio: sym === 'EURCAD' ? 0.25 : 0.62,
           spreadPips: 1.8,
         });
-        await pageSyncedWarRoomV380.setFocusAndEnsureFreshRound({
-          tab: 'tab6',
-          symbol: sym,
-          timeframe: '4H',
-          forceImmediateRound: true,
-        });
+        await pageSyncedWarRoomV380.execute3ModelDebateRound(
+          pageSyncedWarRoomV380.resolveTopicDescriptor({
+            tab: 'tab6',
+            symbol: sym,
+            timeframe: '4H',
+          }),
+          { fastPivot: false }
+        );
         await live6StreamsV400.executeLiveAllPanelsTick({ allowFastModelTouch: false });
         const afterStatus = proTradeJournalV411.getPublicSafeJournalStatus({
           preTradeVerifierActive: true,
