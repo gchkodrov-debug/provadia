@@ -120,8 +120,8 @@ export const MULTI_ASSET_SEARCH_CATALOG = Object.freeze({
   ],
 });
 
-// Pre-seeded 2026-12-27 Law 12 Canonical Calibration & 27-Pair Forex Sweep Baseline
-const CANONICAL_27_PAIR_SEEDS = Object.freeze({
+// Pre-calibrated 2026-12-27 Law 12 Canonical Calibration & 27-Pair Forex Sweep Baseline
+const CANONICAL_27_PAIR_PRESETS = Object.freeze({
   // === 1. canonical Law 12 EURCAD Calibration (100th Wagon at Green Bottom Floor -> NOWHERE) ===
   EURCAD: {
     weeklyCloseDir: 'BEARISH',
@@ -547,24 +547,24 @@ export function createWagonRead12LawsEngine({ db } = {}) {
       updated_at_utc = excluded.updated_at_utc
   `);
 
-  // Seed Law 12 Canonical 2026-12-27 Drawn Zones if not yet saved
-  const nowSeedIso = new Date().toISOString();
-  for (const [sym, seed] of Object.entries(CANONICAL_27_PAIR_SEEDS)) {
+  // Initialize Law 12 Canonical 2026-12-27 Drawn Zones if not yet saved
+  const nowInitIso = new Date().toISOString();
+  for (const [sym, preset] of Object.entries(CANONICAL_27_PAIR_PRESETS)) {
     if (!stmtGetZone.get(sym)) {
       stmtUpsertZone.run(
         sym,
         'FOREX',
-        seed.redAoiLow,
-        seed.redAoiHigh,
-        seed.greenFloorLow,
-        seed.greenFloorHigh,
-        seed.greenZoneKind,
-        seed.weeklyPipsSpent,
-        seed.dailyPipsSpent,
-        seed.h4PipsSpent,
-        seed.chartOwnerNote,
+        preset.redAoiLow,
+        preset.redAoiHigh,
+        preset.greenFloorLow,
+        preset.greenFloorHigh,
+        preset.greenZoneKind,
+        preset.weeklyPipsSpent,
+        preset.dailyPipsSpent,
+        preset.h4PipsSpent,
+        preset.chartOwnerNote,
         1,
-        nowSeedIso
+        nowInitIso
       );
     }
   }
@@ -581,9 +581,9 @@ export function createWagonRead12LawsEngine({ db } = {}) {
         d.wPips,
         d.dPips,
         d.h4Pips,
-        '2026-12-27 27-Pair Baseline Seed',
+        '2026-12-27 27-Pair Baseline Preset',
         1,
-        nowSeedIso
+        nowInitIso
       );
     }
   }
@@ -647,14 +647,14 @@ export function createWagonRead12LawsEngine({ db } = {}) {
   } = {}) {
     const asset = resolveCatalogAsset(symbol);
     const sym = asset.symbol;
-    const seed = CANONICAL_27_PAIR_SEEDS[sym] || null;
+    const preset = CANONICAL_27_PAIR_PRESETS[sym] || null;
     const remDef = REMAINING_19_NOWHERE_DEFAULTS[sym] || null;
     const dbZone = customZoneOverride || stmtGetZone.get(sym) || null;
     const isConfirmedDrawn = Boolean(dbZone && Number(dbZone.is_confirmed_drawn) === 1);
 
     // Determine current price (prefer live feed within realistic range of calibrated pair, else calibrated ref)
     let price = Number(livePrice || 0);
-    const baseRef = seed?.refPrice || remDef?.ref || 0;
+    const baseRef = preset?.refPrice || remDef?.ref || 0;
     if (!Number.isFinite(price) || price <= 0 || (baseRef > 0 && Math.abs(price - baseRef) / baseRef > 0.08)) {
       if (Array.isArray(closedCandles) && closedCandles.length > 0) {
         const lastClose = Number(closedCandles[closedCandles.length - 1]?.close || 0);
@@ -667,10 +667,10 @@ export function createWagonRead12LawsEngine({ db } = {}) {
     const decimals = asset.pipSize >= 0.1 ? 2 : asset.pipSize >= 0.01 ? 3 : 5;
 
     // Law 3: Structure strictly by candle CLOSES (Weekly -> Daily -> 4H, zero wicks)
-    let weeklyCloseDir = seed?.weeklyCloseDir || remDef?.w || 'BULLISH';
-    let dailyCloseDir = seed?.dailyCloseDir || remDef?.d || 'BULLISH';
-    let h4CloseDir = seed?.h4CloseDir || remDef?.h4 || 'BEARISH';
-    if (!seed && !remDef && Array.isArray(closedCandles) && closedCandles.length >= 12) {
+    let weeklyCloseDir = preset?.weeklyCloseDir || remDef?.w || 'BULLISH';
+    let dailyCloseDir = preset?.dailyCloseDir || remDef?.d || 'BULLISH';
+    let h4CloseDir = preset?.h4CloseDir || remDef?.h4 || 'BEARISH';
+    if (!preset && !remDef && Array.isArray(closedCandles) && closedCandles.length >= 12) {
       const n = closedCandles.length;
       const cNow = Number(closedCandles[n - 1]?.close || price);
       const cPrev4 = Number(closedCandles[n - 5]?.close || cNow);
@@ -718,17 +718,17 @@ export function createWagonRead12LawsEngine({ db } = {}) {
     const customOverridesCanonical =
       Boolean(customZoneOverride) ||
       Boolean(
-        seed &&
+        preset &&
           dbZone &&
-          (Math.abs(Number(dbZone.red_aoi_low) - seed.redAoiLow) > asset.pipSize * 0.5 ||
-            Math.abs(Number(dbZone.red_aoi_high) - seed.redAoiHigh) > asset.pipSize * 0.5)
+          (Math.abs(Number(dbZone.red_aoi_low) - preset.redAoiLow) > asset.pipSize * 0.5 ||
+            Math.abs(Number(dbZone.red_aoi_high) - preset.redAoiHigh) > asset.pipSize * 0.5)
       );
 
-    if (seed && !customOverridesCanonical) {
-      placement = seed.placement;
-      wagonNumberLabel = seed.wagonNumberLabel;
-      wagonCode = seed.wagonCode;
-      boardBucket = seed.boardBucket;
+    if (preset && !customOverridesCanonical) {
+      placement = preset.placement;
+      wagonNumberLabel = preset.wagonNumberLabel;
+      wagonCode = preset.wagonCode;
+      boardBucket = preset.boardBucket;
     } else if (remDef && !customOverridesCanonical) {
       placement = remDef.place;
       wagonNumberLabel =
@@ -780,8 +780,8 @@ export function createWagonRead12LawsEngine({ db } = {}) {
     }
 
     // Law 6: Candle Strength & Body-to-Range Evidence
-    let bodyToRangeRatio = seed?.bodyToRangeRatio ?? (placement === 'AT THE BOTTOM' || placement === 'AT THE TOP' ? 0.25 : 0.44);
-    if (!seed && Array.isArray(closedCandles) && closedCandles.length >= 4) {
+    let bodyToRangeRatio = preset?.bodyToRangeRatio ?? (placement === 'AT THE BOTTOM' || placement === 'AT THE TOP' ? 0.25 : 0.44);
+    if (!preset && Array.isArray(closedCandles) && closedCandles.length >= 4) {
       const last4 = closedCandles.slice(-4);
       const ratios = last4.map((b) => {
         const rng = Math.max(1e-9, Number(b.high || 0) - Number(b.low || 0));
@@ -790,20 +790,20 @@ export function createWagonRead12LawsEngine({ db } = {}) {
       bodyToRangeRatio = Number((ratios.reduce((a, b) => a + b, 0) / ratios.length).toFixed(2));
     }
     const candleStrengthSummary =
-      seed?.candleStrengthSummary ||
+      preset?.candleStrengthSummary ||
       (bodyToRangeRatio < 0.35
         ? `Small bodies (${Math.round(bodyToRangeRatio * 100)}% body/range), heavy wicks, and sideways squeezed crawling candles — move dying, strength gone, NO SETUP.`
         : `Moderate candle bodies (${Math.round(bodyToRangeRatio * 100)}% body/range); requires massive full-size closed rejection candle closing near its high/low at Drawn AOI.`);
 
     // Law 7: Pips Already Spent Separately on Weekly, Daily, and 4H
-    const weeklyPipsSpent = Math.round(Number(dbZone?.weekly_pips_spent ?? seed?.weeklyPipsSpent ?? remDef?.wPips ?? 420));
-    const dailyPipsSpent = Math.round(Number(dbZone?.daily_pips_spent ?? seed?.dailyPipsSpent ?? remDef?.dPips ?? 175));
-    const h4PipsSpent = Math.round(Number(dbZone?.h4_pips_spent ?? seed?.h4PipsSpent ?? remDef?.h4Pips ?? 58));
-    const novSwingPipsSpent = seed?.novSwingPipsSpent || null;
+    const weeklyPipsSpent = Math.round(Number(dbZone?.weekly_pips_spent ?? preset?.weeklyPipsSpent ?? remDef?.wPips ?? 420));
+    const dailyPipsSpent = Math.round(Number(dbZone?.daily_pips_spent ?? preset?.dailyPipsSpent ?? remDef?.dPips ?? 175));
+    const h4PipsSpent = Math.round(Number(dbZone?.h4_pips_spent ?? preset?.h4PipsSpent ?? remDef?.h4Pips ?? 58));
+    const novSwingPipsSpent = preset?.novSwingPipsSpent || null;
 
     // Law 8: Mothership Patterns & Historical Wagon Trigger That Already Left
     const activeMothershipPatterns =
-      seed?.activeMothershipPatterns ||
+      preset?.activeMothershipPatterns ||
       `Weekly ${weeklyCloseDir} + Daily ${dailyCloseDir} Close Structure; 4H ${h4CloseDir} ${
         placement === 'AT THE BOTTOM' || placement === 'AT THE TOP'
           ? '100th-Wagon Spent Extremum Squeeze'
@@ -812,7 +812,7 @@ export function createWagonRead12LawsEngine({ db } = {}) {
           : 'Mid-Structure Leg'
       }.`;
     const historicalWagonTriggerLeft =
-      seed?.historicalWagonTriggerLeft ||
+      preset?.historicalWagonTriggerLeft ||
       `Prior confirmed 2nd-wagon impulse already left ~${dailyPipsSpent} pips back at origin structure break — historical trigger, NOT today's signal.`;
 
     // Law 9: Honest Verdict & Exact Next Valid Condition
@@ -828,9 +828,9 @@ export function createWagonRead12LawsEngine({ db } = {}) {
       honestVerdict = '[UNCONFIRMED ESTIMATE — ENTER DRAWN AOI LINES] — NOWHERE. Flat. Watch.';
       nextValidCondition =
         'Enter confirmed Drawn Red AOI & Green Floor/Ceiling zones on Tab #6 first; machine estimates never stamp a confirmed SET UP.';
-    } else if (seed && !customOverridesCanonical) {
-      honestVerdict = seed.honestVerdict;
-      nextValidCondition = seed.nextValidCondition;
+    } else if (preset && !customOverridesCanonical) {
+      honestVerdict = preset.honestVerdict;
+      nextValidCondition = preset.nextValidCondition;
     } else if (placement === 'AT THE BOTTOM' || placement === 'AT THE TOP') {
       honestVerdict = '100th Wagon — NOWHERE. Flat. Watch.';
       nextValidCondition =
@@ -859,7 +859,7 @@ export function createWagonRead12LawsEngine({ db } = {}) {
           : ''
       }.`,
       `Wagon & Pips Spent (Laws 5 & 7): ${wagonNumberLabel} — Weekly ~${weeklyPipsSpent} pips${
-        novSwingPipsSpent ? ` / Nov Swing (${seed.novSwingOrigin}) ~${novSwingPipsSpent} pips` : ''
+        novSwingPipsSpent ? ` / Nov Swing (${preset.novSwingOrigin}) ~${novSwingPipsSpent} pips` : ''
       } / Daily ~${dailyPipsSpent} pips / 4H ~${h4PipsSpent} pips already spent.`,
       `Candle Strength (Law 6): ${candleStrengthSummary}`,
       `Patterns & Historical Trigger (Law 8): ${activeMothershipPatterns} ${historicalWagonTriggerLeft}`,
