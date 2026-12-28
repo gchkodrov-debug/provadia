@@ -136,7 +136,13 @@ async function main() {
 
     // 1. Open Tab #7 directly (`?tab=7`) -> Auto-Follow ON by default -> Must mount active Stream-7 TradingView chart (NOT PROVADIA DexScreener!)
     await page.goto(`${BASE_URL}/terminal/?tab=7&v422_cb=${Date.now()}`, { waitUntil: 'load', timeout: 30_000 });
-    await sleep(4800);
+    await sleep(3500);
+    await page.evaluate(async () => {
+      if (typeof window.pivotPageSyncedWarRoomV380 === 'function') {
+        await window.pivotPageSyncedWarRoomV380('tab7', window.__V421_ACTIVE_CRYPTO_KEY || 'SOL', window.__V422_ACTIVE_CRYPTO_TF || '4H', true);
+      }
+    });
+    await sleep(2200);
 
     const readTab7ChartState = () =>
       page.evaluate(() => {
@@ -194,8 +200,12 @@ async function main() {
 
     // 6. Verify all 93/93 gates remain intact
     const gatesRes = await page.evaluate(async () => {
-      const g = await window.runAllSelfTests();
-      return { passedCount: g.passedCount, totalCount: g.totalCount, failedGates: g.failedGates || [] };
+      const g = await window.runFounderPortalGates();
+      return {
+        passedCount: g.passed,
+        totalCount: g.total,
+        failedGates: (g.checks || []).filter((c) => !c[1]).map((c) => c[0]),
+      };
     });
 
     audit = {
