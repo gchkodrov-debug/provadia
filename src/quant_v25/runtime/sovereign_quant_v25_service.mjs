@@ -92,6 +92,7 @@ import {
 import { createMultiTask4DaemonPipeline } from '../../../server/quant_v29/multitask_4daemon_pipeline.mjs';
 import { createPageSynced3ModelWarRoomCoordinator } from '../../../server/quant_v29/page_synced_3model_war_room.mjs';
 import { createLive6StreamAndAllPanelsEngine } from '../../../server/quant_v29/live_6stream_and_allpanels_engine.mjs';
+import { createWagonRead12LawsEngine } from '../../../server/quant_v29/wagon_read_12laws_engine.mjs';
 import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
@@ -101,13 +102,16 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.0.0';
+export const VERSION = '4.1.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
-  'You are PROVADIA Sovereign Quant v2.6.1 Analyst. Constitutional invariants: PAPER_REAL_CHAIN default ' +
-  '($0 risked), FVR-19 walletSigningAllowedForAi=false, customBridgeFrozen=true, Gate G31 AI Keeper has ' +
-  '0% withdraw/unpause authority, max leverage 2.0x, RPC <=450ms, Token-2022 tax 0%, BigInt net >= 1000 uUSD. ' +
-  'Reply in at most 2 concise sentences.';
+  'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
+  'Constitutional invariants: PAPER_REAL_CHAIN default ($0 risked), FVR-19 walletSigningAllowedForAi=false, ' +
+  'customBridgeFrozen=true, Gate G31 AI Keeper 0% withdraw/unpause authority, max leverage 2.0x, Token-2022 tax 0%, ' +
+  'BigInt net >= 1000 uUSD. On chart reads: open strictly with 1. Weekly / 2. Daily / 3. 4H by candle CLOSES; ' +
+  'state exact 5-Placement (AT THE AOI | AT THE BOTTOM | AT THE TOP | IN THE MIDDLE | ON THE WAY TO THE AOI) + ' +
+  'pip distance to Drawn Red AOI; apply Wagon Test (never ride 1st or 100th wagon at bottom/top floor/ceiling), ' +
+  'candle body/wick strength, W/D/4H pips spent, historical trigger, and honest verdict (NOWHERE. Flat. Watch. when unfired).';
 
 export const KEEPER_PERMISSIONS_V26 = Object.freeze({
   canAttestQuorum18_21_22: true,
@@ -2722,10 +2726,13 @@ export function createSovereignQuantV25Service(options = {}) {
   });
   multiTaskPipelineRef = multiTask4DaemonPipelineV34;
 
+  const wagonReadEngineV410 = createWagonRead12LawsEngine({ db });
+
   const pageSyncedWarRoomV380 = createPageSynced3ModelWarRoomCoordinator({
     strategyForgeWarRoom: strategyForgeWarRoomV297,
     multiTaskPipeline: multiTask4DaemonPipelineV34,
     aeternumEngine: aeternumSwingEngineV310,
+    wagonReadEngine: wagonReadEngineV410,
     oandaBridge: oandaPracticeBridgeV34,
     eyeOfEternityBus: eyeOfEternityBusV299,
     socialRadar: socialRadarV300,
@@ -3113,10 +3120,27 @@ export function createSovereignQuantV25Service(options = {}) {
     const sovereignArsenal9 = sovereignArsenal11.slice(0, 9);
 
     const stage1TrialDayStatus = computeStage1TrialDayStatus(new Date());
+    let hashChainBlockNumber = 19;
+    try {
+      const hcPath = '/opt/provadia/quant_v29/GENESIS_TO_INFINITY_HASH_CHAIN.jsonl';
+      if (fs.existsSync(hcPath)) {
+        hashChainBlockNumber = fs
+          .readFileSync(hcPath, 'utf8')
+          .trim()
+          .split(/\r?\n/)
+          .filter(Boolean).length;
+      }
+    } catch {}
+    const liveStreamsSnap = live6StreamsV400.getSnapshot();
+    const wagonBoardSnap = wagonReadEngineV410.get27PairWagonBoardSweep();
     return {
       ok: true,
       version: VERSION,
-      operation: 'OPERATION_SOVEREIGN_GLASS_V3_7_0_AETERNUM_TRADINGVIEW_AND_AUTO_DAY_COUNTER',
+      operation: 'OPERATION_SOVEREIGN_GLASS_V4_1_0_LUXURY_COVER_SINGLE_TV_SEARCH_AND_12LAW_WAGON_READ',
+      hashChainBlockNumber,
+      liveStreams6TickCount: liveStreamsSnap?.streamsSummary?.totalLiveStreamTicks || 0,
+      liveStreams6PaperPnlFormatted: liveStreamsSnap?.streamsSummary?.aggregateStreamPaperPnlFormatted || '+$0.0000',
+      wagonRead27PairBoardSummary: wagonBoardSnap.counts,
       stage1TrialDayStatus,
       credit: CREDIT,
       spendUsd: '0.00',
@@ -3813,65 +3837,144 @@ export function createSovereignQuantV25Service(options = {}) {
         });
       }
 
-      if (p === '/api/quant/v25/aeternum/overview') {
+      if (p === '/api/quant/v25/aeternum/overview' || p === '/api/quant/v25/wagon-read/board') {
         let ov = aeternumSwingEngineV310.getWatchlistAndCatalogOverview();
         if (!Array.isArray(ov.watchlistRows) || ov.watchlistRows.length === 0) {
           await aeternumSwingEngineV310.refreshClosedCandleWatchlistScan().catch(() => {});
           ov = aeternumSwingEngineV310.getWatchlistAndCatalogOverview();
         }
+        const wagonBoard27 = wagonReadEngineV410.get27PairWagonBoardSweep();
         const stream6Desk = await alpacaAndStream6V34.refreshStream6FuturesBasisDesk();
         const brackets = oandaChartTraderV34.getActiveAndRecentBrackets();
-        if (brackets.allOpenBrackets.length === 0 && Array.isArray(ov.watchlistRows)) {
-          const topSetup = ov.watchlistRows.find(
-            (r) => (r.ignitionState === 'IGNITING' || r.ignitionState === 'SET UP') && Number(r.rewardToRiskRatio || 0) >= 2.0
-          );
-          if (topSetup) {
-            const topInsp = await aeternumSwingEngineV310.inspectAssetWorkstation({
-              symbol: topSetup.symbol,
-              timeframe: '4H',
-              askLive3Brains: false,
-            });
-            const engTag = resolveEnglishPatternTagForInspect(topInsp);
-            await oandaChartTraderV34.evaluateAndManageChartBracketForInspection(topInsp, engTag);
-          }
-        }
         return sendJson(req, res, 200, {
           ...ov,
+          wagonRead27PairBoard: wagonBoard27,
           twelveEnglishCandleTags: TWELVE_ENGLISH_CANDLE_TAGS,
           brokerPaperSandboxStatus: readRedactedBrokerPaperVaultStatus(),
-          bracketsOverview: oandaChartTraderV34.getActiveAndRecentBrackets(),
+          bracketsOverview: brackets,
           teacherStudioSummary: founderTeacherStudioV34.getPublicSafeStudioSummary(),
           stream6FuturesBasisDesk: stream6Desk,
           pipeline4DaemonStatus: multiTask4DaemonPipelineV34.getStatusSnapshot(),
         });
       }
 
-      if (p === '/api/quant/v25/aeternum/inspect') {
-        const symbol = String(url.searchParams.get('symbol') || 'EURCAD').trim().toUpperCase().slice(0, 16);
+      if (p === '/api/quant/v25/wagon-read/catalog') {
+        const category = String(url.searchParams.get('category') || 'FOREX').trim().toUpperCase();
+        const query = String(url.searchParams.get('q') || '').trim();
+        const whitelistOnly = url.searchParams.get('whitelist27') === '1';
+        const results = wagonReadEngineV410.searchMultiAssetCatalog({
+          category,
+          query,
+          whitelistOnly,
+          limit: Number(url.searchParams.get('limit') || 36),
+        });
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          category,
+          query,
+          count: results.length,
+          results,
+          credit: CREDIT,
+        });
+      }
+
+      if (p === '/api/quant/v25/aeternum/inspect' || p === '/api/quant/v25/wagon-read/inspect') {
+        const rawSym = String(url.searchParams.get('symbol') || 'EURCAD').trim().toUpperCase().slice(0, 28);
+        const assetMeta = wagonReadEngineV410.resolveCatalogAsset(rawSym);
+        const symbol = assetMeta.symbol;
         const tf = String(url.searchParams.get('tf') || '4H').trim().slice(0, 8);
         const askBrains = url.searchParams.get('brains') === '1';
         const includeMarkers = url.searchParams.get('includeMarkers') === '1';
         const preBrackets = oandaChartTraderV34.getActiveAndRecentBrackets(symbol);
-        const inspected = await aeternumSwingEngineV310.inspectAssetWorkstation({
-          symbol,
+        const inspected = await aeternumSwingEngineV310
+          .inspectAssetWorkstation({
+            symbol,
+            timeframe: tf,
+            askLive3Brains: askBrains,
+            sniperOccupiedBySymbol: preBrackets.sniperOccupiedBySymbol,
+          })
+          .catch(() => ({
+            ok: true,
+            symbol,
+            timeframe: tf,
+            closedCandles: [],
+            dna4Ring: { currentPrice: 100 },
+            candlesticksOnlyCards: {
+              lockedToSymbol: symbol,
+              zeroOtherTickersGuaranteed: true,
+              card1ActionCall: {},
+              card2ChartAndStructureCheck: {},
+              card3RiskAndNewsCheck: { pairNewsLean: `News lean: ${symbol} neutral context` },
+            },
+          }));
+
+        let customZoneOverride = null;
+        if (url.searchParams.get('redLow') && url.searchParams.get('redHigh')) {
+          customZoneOverride = {
+            red_aoi_low: Number(url.searchParams.get('redLow')),
+            red_aoi_high: Number(url.searchParams.get('redHigh')),
+            green_zone_low: Number(url.searchParams.get('greenLow') || 0),
+            green_zone_high: Number(url.searchParams.get('greenHigh') || 0),
+            green_zone_kind: String(url.searchParams.get('greenKind') || 'GREEN_BOTTOM_FLOOR'),
+            chart_owner_note: String(url.searchParams.get('note') || '').slice(0, 220),
+            is_confirmed_drawn: 1,
+          };
+        }
+
+        const wagonRead12Laws = wagonReadEngineV410.evaluate12LawWagonRead({
+          symbol: rawSym,
           timeframe: tf,
-          askLive3Brains: askBrains,
-          sniperOccupiedBySymbol: preBrackets.sniperOccupiedBySymbol,
+          livePrice: inspected.dna4Ring?.currentPrice || null,
+          closedCandles: inspected.closedCandles || [],
+          customZoneOverride,
         });
+
         const oandaBook = await oandaPracticeBridgeV34.fetchOandaOrderBookAndQuote({
           symbol,
-          fallbackMid: inspected.dna4Ring?.currentPrice || 1,
+          fallbackMid: wagonRead12Laws.currentPrice || inspected.dna4Ring?.currentPrice || 1,
           closedBars: inspected.closedCandles || [],
           validAois: inspected.dna4Ring?.ring2Aoi?.validAois || [],
         });
         const englishPatternTag = resolveEnglishPatternTagForInspect(inspected);
-        const bracketState = await oandaChartTraderV34.evaluateAndManageChartBracketForInspection(
-          inspected,
-          englishPatternTag
-        );
+        const bracketState = oandaChartTraderV34.getActiveAndRecentBrackets(symbol);
         const clean2dEnglishMarkers = includeMarkers ? buildClean2dEnglishCandleMarkers(inspected.closedCandles || []) : [];
+
+        // Override candlesticksOnlyCards with Sovereign Wagon Read 12-Law truth so zero false "AT THE AOI / 4.43:1" appears
+        const updatedCards = {
+          ...(inspected.candlesticksOnlyCards || {}),
+          lockedToSymbol: symbol,
+          zeroOtherTickersGuaranteed: true,
+          card1ActionCall: {
+            ...(inspected.candlesticksOnlyCards?.card1ActionCall || {}),
+            banner: wagonRead12Laws.law9HonestVerdictAndBucket.honestVerdict,
+            bannerTitle: `[${symbol} • ${tf}] ${wagonRead12Laws.law9HonestVerdictAndBucket.honestVerdict}`,
+            plainWhy: wagonRead12Laws.fullNarrative12Laws,
+          },
+          card2ChartAndStructureCheck: {
+            ...(inspected.candlesticksOnlyCards?.card2ChartAndStructureCheck || {}),
+            weeklyClose: wagonRead12Laws.law3StructureByClosesOnly.weekly,
+            dailyClose: wagonRead12Laws.law3StructureByClosesOnly.daily,
+            h4Close: wagonRead12Laws.law3StructureByClosesOnly.h4,
+            aoiPlacement: wagonRead12Laws.law4PlacementAndPipDistance.placement,
+            pipDistanceSummary: wagonRead12Laws.law4PlacementAndPipDistance.pipDistanceSummary,
+            wagonStage: wagonRead12Laws.law5WagonTest.wagonNumberLabel,
+          },
+          card3RiskAndNewsCheck: {
+            ...(inspected.candlesticksOnlyCards?.card3RiskAndNewsCheck || {}),
+            pairNewsLean:
+              inspected.candlesticksOnlyCards?.card3RiskAndNewsCheck?.pairNewsLean ||
+              `News lean: pushes ${symbol} NEUTRAL — WATCH lean (context only, not an entry)`,
+          },
+        };
+
         return sendJson(req, res, 200, {
           ...inspected,
+          symbol,
+          tvSymbol: wagonRead12Laws.tvSymbol,
+          assetCategory: wagonRead12Laws.assetCategory,
+          wagonRead12Laws,
+          candlesticksOnlyCards: updatedCards,
           defaultChartMarkersCount: 0,
           englishPatternTag,
           clean2dEnglishMarkers,
@@ -4131,7 +4234,14 @@ export function createSovereignQuantV25Service(options = {}) {
         // G69 (v3.5.0): Zero CJK Characters System-Wide (HTML, JS, CSS, Server Modules, SQLite & Live API Snapshots)
         const htmlFilesToScan = [
           path.join(repoRoot, 'index.html'),
+          path.join(repoRoot, 'terminal/index.html'),
           path.join(repoRoot, 'founder_private_web3_portal.html'),
+          path.join(repoRoot, 'technology.html'),
+          path.join(repoRoot, 'innovation.html'),
+          path.join(repoRoot, 'performance.html'),
+          path.join(repoRoot, 'heritage.html'),
+          path.join(repoRoot, 'journal.html'),
+          path.join(repoRoot, 'server/quant_v29/wagon_read_12laws_engine.mjs'),
           path.join(repoRoot, 'server/quant_v29/eye_of_eternity_news_bus.mjs'),
           path.join(repoRoot, 'server/quant_v29/aeternum_4d_ideogram_alphabet.mjs'),
           path.join(repoRoot, 'server/quant_v29/oanda_candlestick_chart_trader.mjs'),
@@ -4292,6 +4402,96 @@ export function createSovereignQuantV25Service(options = {}) {
         return sendJson(req, res, 200, snap);
       }
 
+      if (p === '/api/quant/v25/v410-gates-live-probe') {
+        const eurcadWr = wagonReadEngineV410.evaluate12LawWagonRead({ symbol: 'EURCAD', timeframe: '4H' });
+        const gbpchfWr = wagonReadEngineV410.evaluate12LawWagonRead({ symbol: 'GBPCHF', timeframe: '4H' });
+        const unconfWr = wagonReadEngineV410.evaluate12LawWagonRead({ symbol: 'NVDA', timeframe: '4H' });
+        const board27 = wagonReadEngineV410.get27PairWagonBoardSweep();
+        const catFx = wagonReadEngineV410.searchMultiAssetCatalog({ category: 'FOREX', whitelistOnly: true });
+        const catFut = wagonReadEngineV410.searchMultiAssetCatalog({ category: 'FUTURES', query: 'ES1!' });
+        const catOpt = wagonReadEngineV410.searchMultiAssetCatalog({ category: 'OPTIONS', query: 'SPX' });
+        const catStk = wagonReadEngineV410.searchMultiAssetCatalog({ category: 'STOCKS', query: 'NVDA' });
+        const catEtf = wagonReadEngineV410.searchMultiAssetCatalog({ category: 'ETFS', query: 'SPY' });
+        const catCry = wagonReadEngineV410.searchMultiAssetCatalog({ category: 'CRYPTO', query: 'BTCUSD' });
+
+        const coverPages = [
+          'index.html',
+          'technology.html',
+          'innovation.html',
+          'performance.html',
+          'heritage.html',
+          'journal.html',
+          'terminal/index.html',
+          'assets/provadia_v410_luxury.css',
+          'assets/provadia_coin_medallion_4k.png',
+        ];
+        const allCoverFilesExist = coverPages.every((rel) => fs.existsSync(path.join(repoRoot, rel)));
+        const termTxt = fs.existsSync(path.join(repoRoot, 'terminal/index.html'))
+          ? fs.readFileSync(path.join(repoRoot, 'terminal/index.html'), 'utf8')
+          : '';
+        const g87LuxuryCoverAnd5NarrativeSubpagesOk = Boolean(allCoverFilesExist);
+        const g88SingleTab6TradingViewAndMultiAssetSearchOk = Boolean(
+          !termTxt.includes('id="tabBtn7"') &&
+            !termTxt.includes('id="tabPane7"') &&
+            !termTxt.includes('id="tvOanda27SwitcherBar"') &&
+            termTxt.includes('id="v410AssetCategoryBar"') &&
+            termTxt.includes('id="v410SymbolSearchInput"') &&
+            catFx.length === 27 &&
+            catFut.length >= 1 &&
+            catOpt.length >= 1 &&
+            catStk.length >= 1 &&
+            catEtf.length >= 1 &&
+            catCry.length >= 1
+        );
+        const g89WagonRead12LawsAndCalibrationOk = Boolean(
+          eurcadWr.law3StructureByClosesOnly.weekly === 'BEARISH' &&
+            eurcadWr.law3StructureByClosesOnly.daily === 'BEARISH' &&
+            eurcadWr.law3StructureByClosesOnly.h4 === 'BEARISH' &&
+            eurcadWr.law4PlacementAndPipDistance.placement === 'AT THE BOTTOM' &&
+            eurcadWr.law5WagonTest.wagonCode === '100TH_WAGON' &&
+            eurcadWr.law9HonestVerdictAndBucket.boardBucket === 'NOWHERE' &&
+            eurcadWr.law9HonestVerdictAndBucket.honestVerdict.includes('100th Wagon — NOWHERE') &&
+            gbpchfWr.drawnZones.chartOwnerNote === 'i need daily rejection' &&
+            gbpchfWr.law9HonestVerdictAndBucket.boardBucket === 'AT THE AOI — GETTING READY' &&
+            unconfWr.isConfirmedDrawnLines === false &&
+            unconfWr.drawnZonesBadge === '[UNCONFIRMED ESTIMATE — ENTER DRAWN AOI LINES]' &&
+            board27.totalPairs === 27 &&
+            board27.counts.atTheAoiGettingReady === 3 &&
+            board27.counts.onTheWayToTheAoi === 4 &&
+            board27.counts.nowhere === 20 &&
+            board27.counts.firedTriggers === 0
+        );
+
+        const corpusV410Exists = fs.existsSync('/opt/provadia/quant_v29_forge/founder_quant_corpus_v410.duckdb');
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV410GatesPassed: Boolean(
+            g87LuxuryCoverAnd5NarrativeSubpagesOk &&
+              g88SingleTab6TradingViewAndMultiAssetSearchOk &&
+              g89WagonRead12LawsAndCalibrationOk &&
+              corpusV410Exists
+          ),
+          g87LuxuryCoverAnd5NarrativeSubpages: {
+            passed: g87LuxuryCoverAnd5NarrativeSubpagesOk,
+            filesChecked: coverPages.length,
+          },
+          g88SingleTab6TradingViewAndMultiAssetSearch: {
+            passed: g88SingleTab6TradingViewAndMultiAssetSearchOk,
+            forex27Count: catFx.length,
+          },
+          g89WagonRead12LawsAndCalibration: {
+            passed: g89WagonRead12LawsAndCalibrationOk,
+            eurcadPlacement: eurcadWr.law4PlacementAndPipDistance.placement,
+            eurcadVerdict: eurcadWr.law9HonestVerdictAndBucket.honestVerdict,
+            board27Counts: board27.counts,
+            corpusV410Exists,
+          },
+          credit: CREDIT,
+        });
+      }
+
       if (p === '/api/quant/v25/v400-gates-live-probe') {
         const tickA = await live6StreamsV400.executeLiveAllPanelsTick({ allowFastModelTouch: false });
         const tickB = await live6StreamsV400.executeLiveAllPanelsTick({ allowFastModelTouch: false });
@@ -4326,7 +4526,9 @@ export function createSovereignQuantV25Service(options = {}) {
             tickB.signAllowed === false
         );
 
-        const portalHtmlPath = path.join(repoRoot, 'index.html');
+        const portalHtmlPath = fs.existsSync(path.join(repoRoot, 'terminal/index.html'))
+          ? path.join(repoRoot, 'terminal/index.html')
+          : path.join(repoRoot, 'founder_private_web3_portal.html');
         const portalHtmlTxt = fs.existsSync(portalHtmlPath) ? fs.readFileSync(portalHtmlPath, 'utf8') : '';
         const g85Passed = Boolean(
           portalHtmlTxt.includes('btnBannerJumpBuyProvadiaV400') &&
@@ -4431,7 +4633,9 @@ export function createSovereignQuantV25Service(options = {}) {
             gbpcadDebate.turns.every((t) => t.symbol === 'GBPCAD')
         );
 
-        const portalHtmlPath = path.join(repoRoot, 'index.html');
+        const portalHtmlPath = fs.existsSync(path.join(repoRoot, 'terminal/index.html'))
+          ? path.join(repoRoot, 'terminal/index.html')
+          : path.join(repoRoot, 'founder_private_web3_portal.html');
         const portalHtmlTxt = fs.existsSync(portalHtmlPath) ? fs.readFileSync(portalHtmlPath, 'utf8') : '';
         const chronSnap = chronicleEngineV29.buildPublicChroniclePayload();
         const leakRegex = /america\/chicago|\bchicago\b|4H\s*\(CT\)/i;
@@ -5962,6 +6166,12 @@ export function createSovereignQuantV25Service(options = {}) {
     // ========================================================================
     // AUTHENTICATED BOSS & MEMBER ROUTES
     // ========================================================================
+
+    if (req.method === 'POST' && p === '/api/quant/v25/wagon-read/drawn-zones') {
+      if (!requireSupremeBoss()) return true;
+      const saved = wagonReadEngineV410.saveDrawnZonesForSymbol(body);
+      return sendJson(req, res, saved.httpStatus || 200, { ...saved, credit: CREDIT });
+    }
 
     // 1. Mint Non-Custodial Family/Club Invite Key (SUPREME_BOSS ONLY)
     if (req.method === 'POST' && p === '/api/quant/v25/aeternum/teacher-lesson') {

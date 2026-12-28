@@ -52,11 +52,13 @@ export const FOREX_27_WHITELIST = Object.freeze([
   'AUDJPY', 'AUDCHF', 'AUDCAD', 'AUDNZD',
   // 3 NZD Crosses
   'NZDJPY', 'NZDCHF', 'NZDCAD',
-  // 2 CAD/CHF Crosses (7 + 6 + 5 + 4 + 3 + 2 = 27 Exact Forex Whitelist Pairs)
-  'CADJPY', 'CHFJPY',
+  // 2 CAD Crosses (7 + 6 + 5 + 4 + 3 + 2 = 27 Exact Forex Whitelist Pairs matching Wagon Read Law 12)
+  'CADJPY', 'CADCHF',
 ]);
 
 export const AETERNUM_ASSET_UNIVERSE = Object.freeze([
+  // Extra Forex Crosses searchable in Tab #6 Multi-Asset Directory
+  { symbol: 'CHFJPY', label: 'CHF / JPY Forex', group: 'FOREX_EXTRA', source: 'KRAKEN_SWISSQUOTE_ECB_FX', baseCcy: 'CHF', quoteCcy: 'JPY', decimals: 3 },
   // Crypto (4)
   { symbol: 'BTCUSD', label: 'Bitcoin / USD', group: 'CRYPTO', source: 'OKX_CLOSED_CANDLES', okxInst: 'BTC-USDT', decimals: 2 },
   { symbol: 'ETHUSD', label: 'Ethereum / USD', group: 'CRYPTO', source: 'OKX_CLOSED_CANDLES', okxInst: 'ETH-USDT', decimals: 2 },

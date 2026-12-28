@@ -43,28 +43,15 @@ function cleanPlainAscii(text, maxLen = 420) {
 }
 
 function formatChicagoTimeShort(dateObj = new Date()) {
-  try {
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Chicago',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-      timeZoneName: 'short',
-    }).formatToParts(dateObj);
-    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-    return `${map.hour || '00'}:${map.minute || '00'}:${map.second || '00'} ${map.timeZoneName || 'CT'}`;
-  } catch {
-    return dateObj.toISOString().slice(11, 19) + ' UTC';
-  }
+  return dateObj.toISOString().slice(11, 19) + ' UTC';
 }
 
 export function normalizeChartSymbolClean(rawSym) {
   const s = String(rawSym || 'EURCAD')
     .trim()
     .toUpperCase()
-    .replace(/^(OANDA:|COINBASE:|NASDAQ:|FX:|CRYPTO:)/, '')
-    .replace(/[^A-Z0-9]/g, '');
+    .replace(/^(OANDA:|COINBASE:|NASDAQ:|NYSE:|AMEX:|CME_MINI:|CBOT_MINI:|CBOT:|COMEX:|NYMEX:|CME:|CBOE:|SP:|TVC:|FX:|CRYPTO:)/, '')
+    .replace(/[^A-Z0-9!._-]/g, '');
   return s || 'EURCAD';
 }
 
@@ -168,6 +155,7 @@ export function createPageSynced3ModelWarRoomCoordinator({
   strategyForgeWarRoom,
   multiTaskPipeline,
   aeternumEngine,
+  wagonReadEngine,
   oandaBridge,
   eyeOfEternityBus,
   socialRadar,
@@ -323,11 +311,76 @@ export function createPageSynced3ModelWarRoomCoordinator({
   async function buildChartCandlestickDebatePayloads(topicDesc, fastPivot = false) {
     const sym = topicDesc.symbol || 'EURCAD';
     const tf = topicDesc.timeframe || '4H';
-    const inspected = await aeternumEngine.inspectAssetWorkstation({
-      symbol: sym,
-      timeframe: tf,
-      askLive3Brains: false,
-    });
+    const inspected = await aeternumEngine
+      .inspectAssetWorkstation({
+        symbol: sym,
+        timeframe: tf,
+        askLive3Brains: false,
+      })
+      .catch(() => ({ closedCandles: [], dna4Ring: {} }));
+
+    const wr = wagonReadEngine
+      ? wagonReadEngine.evaluate12LawWagonRead({
+          symbol: sym,
+          timeframe: tf,
+          livePrice: inspected?.dna4Ring?.currentPrice || null,
+          closedCandles: inspected?.closedCandles || [],
+        })
+      : null;
+
+    if (wr && wr.ok) {
+      const s3 = wr.law3StructureByClosesOnly;
+      const p4 = wr.law4PlacementAndPipDistance;
+      const w5 = wr.law5WagonTest;
+      const c6 = wr.law6CandleStrengthAndSize;
+      const sp7 = wr.law7PipsAlreadySpent;
+      const pat8 = wr.law8PatternsAndHistoricalTrigger;
+      const v9 = wr.law9HonestVerdictAndBucket;
+
+      const m2Base =
+        `1. Weekly (by candle closes): ${s3.weekly} | 2. Daily (by candle closes): ${s3.daily} | 3. 4H (by candle closes): ${s3.h4}. ` +
+        `On ${wr.symbol} (${tf}, price ${wr.currentPrice}): Placement is ${p4.placement} (${p4.pipDistanceSummary}). ` +
+        `Pips already spent: Weekly ~${sp7.weeklyPipsSpent}${sp7.novSwingPipsSpent ? ` / Nov ~${sp7.novSwingPipsSpent}` : ''} / Daily ~${sp7.dailyPipsSpent} / 4H ~${sp7.h4PipsSpent}.`;
+
+      const m1Base =
+        `Replying to Model #2 on ${wr.symbol} (${tf}) under Sovereign Wagon Read Laws 5-8: ${w5.wagonNumberLabel}. ` +
+        `${c6.summary} ${pat8.historicalWagonTriggerLeft}`;
+
+      const m3Base =
+        `Replying to Model #2 & #1 — Honest Wagon Read Verdict for ${wr.symbol} (${tf}): ${v9.honestVerdict} ` +
+        `Next condition: ${v9.nextValidCondition} ($0.00 real capital risked in Paper Mode).`;
+
+      let m3Neural = { text: '', latencyMs: 14 };
+      if (!fastPivot) {
+        m3Neural = await tryFastLocalModelPhrase(
+          4683,
+          `Under Sovereign Wagon Read 12 Laws for ${wr.symbol} ${tf} (Weekly ${s3.weekly}, Daily ${s3.daily}, 4H ${s3.h4} by closes; Placement ${p4.placement}; ${w5.wagonNumberLabel}), state in 1 plain-English sentence why the verdict is "${v9.honestVerdict}" ($0 risked).`,
+          44,
+          2800
+        );
+      }
+
+      const verdictType =
+        v9.boardBucket === 'AT THE AOI — GETTING READY'
+          ? s3.daily === 'BEARISH'
+            ? 'SHORT_WATCH'
+            : 'LONG_WATCH'
+          : 'WATCH';
+
+      return {
+        m2Text: m2Base,
+        m2Badge: `${wr.symbol} ${tf} • ${p4.placement}`,
+        m1Text: m1Base,
+        m1Badge: w5.wagonCode === '100TH_WAGON' ? '100TH WAGON VETO' : 'WAGON & CANDLE AUDIT',
+        m3Text: m3Neural.text ? `${m3Base.split('.')[0]}. ${m3Neural.text}` : m3Base,
+        m3LatencyMs: m3Neural.latencyMs || 16,
+        m3NeuralLive: Boolean(m3Neural.text),
+        m3Badge: v9.honestVerdict.slice(0, 72),
+        consensusLine: `${wr.symbol} • ${tf}: ${v9.honestVerdict} (${p4.placement} • ${w5.wagonNumberLabel})`,
+        verdictType,
+      };
+    }
+
     const layers = inspected.aeternum4Layers || {};
     const l1 = layers.layer1StructureFoundation || {};
     const l2 = layers.layer2WeeklyDailyAoiAndPsych || {};

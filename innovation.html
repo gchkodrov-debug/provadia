@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>02 / INNOVATION — PROVADIA 2026 Stage 1 Paper Trial, Veto Gates &amp; 12-Law Wagon Read</title>
+<link rel="icon" href="/icons/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/provadia_v410_luxury.css">
+</head>
+<body>
+
+<header class="prv-header">
+  <div class="prv-container prv-header-inner">
+    <a class="prv-brand" href="/"><span class="prv-crest-orb">P</span><span class="prv-brand-wordmark">PROVADIA</span></a>
+    <nav class="prv-nav" aria-label="Primary Navigation">
+      <a href="/technology.html">TECHNOLOGY</a>
+      <a class="active" href="/innovation.html">INNOVATION</a>
+      <a href="/performance.html">PERFORMANCE</a>
+      <a href="/heritage.html">HERITAGE</a>
+      <a href="/journal.html">JOURNAL</a>
+      <a href="/#directory">DIRECTORY</a>
+    </nav>
+    <div class="prv-header-actions">
+      <a class="prv-btn prv-btn-emerald" href="/terminal/?view=coin">BUY PROVADIA COIN</a>
+      <a class="prv-btn prv-btn-gold" href="/terminal/">ENTER 2026</a>
+    </div>
+  </div>
+</header>
+
+<main class="prv-container">
+  <section class="prv-subpage-hero">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <a class="prv-btn" href="/">&larr; BACK TO FRONT COVER</a>
+      <div id="subpageLiveStatusPill" class="prv-status-pill"><span class="prv-live-dot"></span><span id="subpageLiveStatusText">LIVE STATUS: PROBING /api/quant/v25/status...</span></div>
+    </div>
+    <div class="prv-eyebrow">02 / INNOVATION &bull; CLOSED-LOOP RISK DISCIPLINE &amp; MARKET DNA</div>
+    <h1 class="prv-hero-title" style="font-size:clamp(42px,5vw,72px)">Stage 1 Paper Trial &amp; The 12-Law Wagon Read</h1>
+    <p class="prv-hero-subtitle">
+      Autonomous bot treasury execution operates in closed-loop Stage 1 Paper Mode (<code>PAPER_REAL_CHAIN</code>, <code>signAllowed: false</code>, $0.00 bot capital risked) against real live orderbooks, protected by deterministic 4-tier vetoes and the 12-Law Sovereign Wagon Read Protocol.
+    </p>
+    <div class="prv-cta-row">
+      <a class="prv-btn prv-btn-gold" href="/terminal/?tab=2">OPEN LIVE DESK &rarr;</a>
+      <a class="prv-btn" href="/terminal/?tab=6">INSPECT TAB #6 WAGON READ &rarr;</a>
+    </div>
+  </section>
+
+  <section class="prv-subpage-grid">
+    <article class="prv-editorial-card">
+      <div class="prv-pillar-num">STAGE 1 PAPER TRIAL</div>
+      <h3>Real Markets, Zero Treasury Risk</h3>
+      <p>
+        Every multi-stream tick pulls live CEX, Solana DEX, funding, L2 orderbook, and OANDA v20 Practice quotes while keeping AI wallet signing hard-locked at <code>signAllowed: false</code>. Each of the 6 streams carries its own isolated paper kill-switch synced to SQLite and the 3-Model War Room.
+      </p>
+    </article>
+
+    <article class="prv-editorial-card">
+      <div class="prv-pillar-num">4-TIER VETO FIREWALL</div>
+      <h3>Deterministic Capital Guards</h3>
+      <p>
+        Exact BigInt micro-USD fee hurdles (&ge;1,000 &micro;USD net after gas, fees &amp; 8%&ndash;15% Leg-2 latency haircut), 20-level L2 depth-walk TCA (&le;15 bps), &ge;2.0:1 exit-first R:R enforcement, and ERC-7579 4-point zero-infinite-allowance calldata firewalls eliminate negative-EV churn before execution.
+      </p>
+    </article>
+
+    <article class="prv-editorial-card">
+      <div class="prv-pillar-num">12-LAW WAGON READ</div>
+      <h3>Placement, Wagon &amp; Candle Strength</h3>
+      <p>
+        Drawn Red AOI &amp; Green Floor/Ceiling zones hold supreme authority over machine scores. Every read opens strictly with Weekly, Daily, and 4H candle-close structure, classifies exact 5-placement + pip distance, rejects 1st-wagon guesses and 100th-wagon spent bottoms/tops, and reports <code>0</code> fired triggers whenever none have printed.
+      </p>
+    </article>
+  </section>
+</main>
+
+<footer class="prv-footer">
+  <div class="prv-container prv-footer-inner">
+    <div>A PROVADIA Production. &bull; Citizen Passport Public Architecture</div>
+    <a class="prv-btn" href="/performance.html">NEXT: 03 / PERFORMANCE &rarr;</a>
+  </div>
+</footer>
+
+<script>
+(async function() {
+  const api = (/(^|\.)provadiacoin\.com$/.test(location.hostname) || location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+  try {
+    const r = await fetch(api + '/api/quant/v25/status');
+    if (r.ok) {
+      const d = await r.json();
+      document.getElementById('subpageLiveStatusText').textContent =
+        'STAGE 1 PAPER (' + (d.mode || 'PAPER_REAL_CHAIN') + ') • signAllowed: ' + String(d.walletSigningAllowedForAi) + ' • $0.00 RISKED';
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

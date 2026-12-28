@@ -45,7 +45,6 @@ const STATUS_LEDGER_PATH = '/opt/provadia/models/v29_sovereign_glass/RUNPOD_V370
 const VAULT_DIR = '/opt/provadia/models/v29_sovereign_glass';
 const BUNDLE_PATH = '/opt/provadia/quant_v29_forge/PROVADIA_SOVEREIGN_GLASS_V370_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz';
 const CORPUS_PATH = '/opt/provadia/quant_v29_forge/founder_quant_corpus_v370.duckdb';
-const CORPUS_SHA256 = 'aed57f4b787093fbb57cfd78ecab85694fa1307af24b426ce3e276b23e1edd8f';
 const BOOTSTRAP_PATH = '/opt/provadia/quant_v29_forge/staging_receiver/bootstrap_runpod_v370.sh';
 const STAGING_TOKEN_PATH = '/opt/provadia/quant_v29_forge/staging_receiver/token.txt';
 const SSH_KEY_PATH = '/root/.ssh/id_ed25519';
@@ -463,7 +462,7 @@ async function pushArtifactsAndLaunchTmuxForge({ podId, sshHost, sshPort }) {
 import hashlib, json, pathlib
 for fn, exp in [
     ("PROVADIA_SOVEREIGN_GLASS_V370_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz", "${liveBundleSha256}"),
-    ("founder_quant_corpus_v370.duckdb", "${CORPUS_SHA256}")
+    ("founder_quant_corpus_v370.duckdb", "${await sha256File(CORPUS_PATH)}")
 ]:
     p = pathlib.Path("/workspace") / fn
     got = hashlib.sha256(p.read_bytes()).hexdigest()

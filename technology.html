@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>01 / TECHNOLOGY — PROVADIA 2026 Sovereign Three-Model &amp; Dual-Realm Architecture</title>
+<link rel="icon" href="/icons/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/provadia_v410_luxury.css">
+</head>
+<body>
+
+<header class="prv-header">
+  <div class="prv-container prv-header-inner">
+    <a class="prv-brand" href="/"><span class="prv-crest-orb">P</span><span class="prv-brand-wordmark">PROVADIA</span></a>
+    <nav class="prv-nav" aria-label="Primary Navigation">
+      <a class="active" href="/technology.html">TECHNOLOGY</a>
+      <a href="/innovation.html">INNOVATION</a>
+      <a href="/performance.html">PERFORMANCE</a>
+      <a href="/heritage.html">HERITAGE</a>
+      <a href="/journal.html">JOURNAL</a>
+      <a href="/#directory">DIRECTORY</a>
+    </nav>
+    <div class="prv-header-actions">
+      <a class="prv-btn prv-btn-emerald" href="/terminal/?view=coin">BUY PROVADIA COIN</a>
+      <a class="prv-btn prv-btn-gold" href="/terminal/">ENTER 2026</a>
+    </div>
+  </div>
+</header>
+
+<main class="prv-container">
+  <section class="prv-subpage-hero">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <a class="prv-btn" href="/">&larr; BACK TO FRONT COVER</a>
+      <div id="subpageLiveStatusPill" class="prv-status-pill"><span class="prv-live-dot"></span><span id="subpageLiveStatusText">LIVE STATUS: PROBING /api/quant/v25/status...</span></div>
+    </div>
+    <div class="prv-eyebrow">01 / TECHNOLOGY &bull; SELF-HOSTED SOVEREIGN COMPUTE &amp; DUAL-REALM TOPOLOGY</div>
+    <h1 class="prv-hero-title" style="font-size:clamp(42px,5vw,72px)">Three-Model Local Intelligence &amp; Air-Gapped Chains</h1>
+    <p class="prv-hero-subtitle">
+      Every evaluation runs on self-hosted local inference engines with zero paid external LLM APIs, paired with an immutable Two-Realm Constitutional Air-Gap separating public non-custodial Solana Mainnet liquidity from Sovereign EVM Chain 777111.
+    </p>
+    <div class="prv-cta-row">
+      <a class="prv-btn prv-btn-gold" href="/terminal/?tab=3">OPEN LIVE DESK &rarr;</a>
+      <a class="prv-btn prv-btn-emerald" href="/terminal/?view=coin">SOLANA FILE 195 SWAP DESK &rarr;</a>
+    </div>
+  </section>
+
+  <section class="prv-subpage-grid">
+    <article class="prv-editorial-card">
+      <div class="prv-pillar-num">NEURAL ARCHITECTURE</div>
+      <h3>Three Self-Hosted Models</h3>
+      <p>
+        Port <code>:4681</code> operates as the adversarial Bear Risk Auditor (Qwen3-30B-A3B), Port <code>:4682</code> drives the Bull Quant &amp; 22-Contract Keeper Tactician (Qwen3.6-35B-A3B), and Port <code>:4683</code> runs the DeepSeek-R1 Regime Judge &amp; Mistake-Learning Chronicler, triaged by Port <code>:4680</code> Fast Clerk at zero swap (<code>VmSwap: 0 kB</code>).
+      </p>
+    </article>
+
+    <article class="prv-editorial-card">
+      <div class="prv-pillar-num">TWO-REALM AIR-GAP</div>
+      <h3>Solana File 195 &amp; Chain 777111</h3>
+      <p>
+        Realm 1 anchors Official Solana Mainnet PROVADIA Coin (Mint <code>9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump</code>, Pool <code>2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY</code>, 100% client-signed non-custodial swaps, 0 server keys). Realm 2 isolates 22 deployed smart contracts on Sovereign EVM Chain <code>777111</code> (<code>customBridgeFrozen: true</code>, 0% AI withdrawal power).
+      </p>
+    </article>
+
+    <article class="prv-editorial-card">
+      <div class="prv-pillar-num">ZERO-WASTE GOVERNOR</div>
+      <h3>Viewer-Triggered Idle Sleep</h3>
+      <p>
+        SSE presence tracking wakes live 3-model evaluations in 0ms whenever an operator or spectator opens the terminal, and enters deep idle sleep (&lt;3% VPS CPU, <code>CPUQuota=200%</code>, <code>AllowedCPUs=0-1</code>) 45 seconds after the final browser disconnects.
+      </p>
+    </article>
+  </section>
+</main>
+
+<footer class="prv-footer">
+  <div class="prv-container prv-footer-inner">
+    <div>A PROVADIA Production. &bull; Citizen Passport Public Architecture</div>
+    <a class="prv-btn" href="/innovation.html">NEXT: 02 / INNOVATION &rarr;</a>
+  </div>
+</footer>
+
+<script>
+(async function() {
+  const api = (/(^|\.)provadiacoin\.com$/.test(location.hostname) || location.hostname.endsWith('.github.io')) ? 'https://api.provadiacoin.com' : '';
+  try {
+    const r = await fetch(api + '/api/quant/v25/status');
+    if (r.ok) {
+      const d = await r.json();
+      document.getElementById('subpageLiveStatusText').textContent =
+        'v' + (d.version || '4.1.0') + ' LIVE • BLOCK #' + (d.hashChainBlockNumber || 20) + ' • 22/22 CONTRACTS • 0 kB SWAP';
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>
