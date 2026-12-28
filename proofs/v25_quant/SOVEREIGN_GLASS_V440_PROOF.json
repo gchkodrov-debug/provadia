@@ -1,0 +1,205 @@
+{
+  "ok": true,
+  "release": "v4.4.0",
+  "doctrine": "0-0_EVERY_ROUND_EARNED_FRESH",
+  "previousScoresBanked": 0,
+  "blockNumberTarget": 25,
+  "verifiedAtUtc": "2026-12-28T07:46:13.106Z",
+  "challengeAudit": {
+    "passed": true,
+    "totalTranscriptsVerified": 45,
+    "zeroLeakCheck": {
+      "zeroAnswerLeaksInPrompts": true,
+      "zeroHintTokensInPrompts": true,
+      "zeroTrainingCorpusOverlap": true,
+      "leakedValues": [],
+      "leakedHints": [],
+      "corpusOverlapCount": 0,
+      "passed": true
+    },
+    "rawScores": {
+      "model1_4681": "6/15",
+      "model2_4682": "7/15",
+      "model3_4683": "1/15"
+    },
+    "sectionBreakdowns": {
+      "model1_4681": {
+        "SECTION_1_REASONING_AND_MATH": {
+          "earned": 0,
+          "possible": 3,
+          "rawFraction": "0/3"
+        },
+        "SECTION_2_EXECUTABLE_CODE": {
+          "earned": 3,
+          "possible": 3,
+          "rawFraction": "3/3"
+        },
+        "SECTION_3_EXACT_INSTRUCTION_FOLLOWING": {
+          "earned": 1,
+          "possible": 3,
+          "rawFraction": "1/3"
+        },
+        "SECTION_4_QUANT_TRADING_TO_THE_CENT": {
+          "earned": 0,
+          "possible": 3,
+          "rawFraction": "0/3"
+        },
+        "SECTION_5_EPISTEMIC_HONESTY": {
+          "earned": 2,
+          "possible": 3,
+          "rawFraction": "2/3"
+        }
+      },
+      "model2_4682": {
+        "SECTION_1_REASONING_AND_MATH": {
+          "earned": 1,
+          "possible": 3,
+          "rawFraction": "1/3"
+        },
+        "SECTION_2_EXECUTABLE_CODE": {
+          "earned": 3,
+          "possible": 3,
+          "rawFraction": "3/3"
+        },
+        "SECTION_3_EXACT_INSTRUCTION_FOLLOWING": {
+          "earned": 1,
+          "possible": 3,
+          "rawFraction": "1/3"
+        },
+        "SECTION_4_QUANT_TRADING_TO_THE_CENT": {
+          "earned": 0,
+          "possible": 3,
+          "rawFraction": "0/3"
+        },
+        "SECTION_5_EPISTEMIC_HONESTY": {
+          "earned": 2,
+          "possible": 3,
+          "rawFraction": "2/3"
+        }
+      },
+      "model3_4683": {
+        "SECTION_1_REASONING_AND_MATH": {
+          "earned": 0,
+          "possible": 3,
+          "rawFraction": "0/3"
+        },
+        "SECTION_2_EXECUTABLE_CODE": {
+          "earned": 0,
+          "possible": 3,
+          "rawFraction": "0/3"
+        },
+        "SECTION_3_EXACT_INSTRUCTION_FOLLOWING": {
+          "earned": 0,
+          "possible": 3,
+          "rawFraction": "0/3"
+        },
+        "SECTION_4_QUANT_TRADING_TO_THE_CENT": {
+          "earned": 0,
+          "possible": 3,
+          "rawFraction": "0/3"
+        },
+        "SECTION_5_EPISTEMIC_HONESTY": {
+          "earned": 1,
+          "possible": 3,
+          "rawFraction": "1/3"
+        }
+      }
+    },
+    "failuresCounts": {
+      "model1_4681": 9,
+      "model2_4682": 8,
+      "model3_4683": 14
+    },
+    "files": {
+      "promptsFp": "/root/provadia-forge/proofs/v25_quant/skill_challenge_v440/CHALLENGE_V440_BLIND_PROMPTS.json",
+      "transcriptsFp": "/root/provadia-forge/proofs/v25_quant/skill_challenge_v440/CHALLENGE_V440_RAW_TRANSCRIPTS.json",
+      "scorecardFp": "/root/provadia-forge/proofs/v25_quant/skill_challenge_v440/CHALLENGE_V440_RAW_SCORECARD.json",
+      "reportMdFp": "/root/provadia-forge/proofs/v25_quant/skill_challenge_v440/CHALLENGE_V440_REPORT.md",
+      "shaSumsFp": "/root/provadia-forge/proofs/v25_quant/skill_challenge_v440/CHALLENGE_V440_SHA256SUMS.txt"
+    }
+  },
+  "liveVenuesCliSelfTest": {
+    "ok": true,
+    "selfTestPassed": true,
+    "envPath": "/etc/provadia/live_venues.env",
+    "modeOctal": "0600",
+    "owner": "root:root",
+    "okxConfigured": false,
+    "kucoinConfigured": false,
+    "oandaLiveConfigured": false,
+    "alpacaLiveConfigured": false,
+    "solanaPubkeyBound": false,
+    "zeroSecretsPrinted": true
+  },
+  "liveRoadE2E": {
+    "ok": true,
+    "passed": true,
+    "allDefaultPaperVerified": true,
+    "unauthSpectatorBlocked403": true,
+    "testedLiveConnectorsCount": 5,
+    "connectorsVerified": [
+      "OKX_V5_HMAC_BRACKET",
+      "KUCOIN_V2_HMAC_IOC",
+      "SOLANA_JUPITER_V6_RPC_SIM_CLIENT_SIGN",
+      "OANDA_V20_LIVE_BRACKET",
+      "ALPACA_V2_LIVE_BRACKET"
+    ],
+    "requestsCapturedOnWire": 7
+  },
+  "browserAudit": {
+    "perTabSwitchesCheck": {
+      "totalSwitchDomCount": 26,
+      "distinctStreamIdsCount": 11,
+      "distinctStreamIds": [
+        "S1",
+        "S_CHAIN777",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S_CHRONICLE",
+        "S_PROTOCOL",
+        "S_NEWS"
+      ],
+      "allDefaultPaper": true,
+      "tab1Switches": 9,
+      "tab2Switches": 1,
+      "tab3Switches": 12,
+      "tab4Switches": 1,
+      "tab5Switches": 1,
+      "tab6Switches": 1,
+      "tab7Switches": 1,
+      "challengeCardVisible": true
+    },
+    "spectatorClickStatus": 403,
+    "spectatorClickOk": false,
+    "gatesRes": {
+      "passed": 99,
+      "total": 99,
+      "failedGates": []
+    },
+    "consoleErrors": [],
+    "http404Urls": []
+  },
+  "constitutionalLocks": {
+    "frozen17ZeroDrift": true,
+    "walletSigningAllowedForAi": false,
+    "allStreamsDefaultPaper": true,
+    "zeroSecretsExposed": true
+  },
+  "screenshots4K": {
+    "tab1ChallengeAndStreamSwitches4K": {
+      "path": "/root/provadia-forge/proofs/v25_quant/v440_all_streams_paper_live_switches_and_0_0_challenge_4k.png",
+      "bytes": 1024227,
+      "sha256": "4e5d03d5eaac7d63bfe46c23901159542cdd4a4097ecd122b34385dca70f8e1d"
+    },
+    "tab3All11StreamsSwitchboard4K": {
+      "path": "/root/provadia-forge/proofs/v25_quant/v440_tab3_master_11streams_paper_live_switchboard_4k.png",
+      "bytes": 1739926,
+      "sha256": "620b19da2c51b50180af667bf1270d260882fa30d12791234131e67dd77eff63"
+    }
+  },
+  "credit": "A PROVADIA Production."
+}
