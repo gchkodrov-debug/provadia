@@ -130,7 +130,7 @@ async function main() {
     // 1. FRONT COVER (`/`) + GOLDEN GLOBE & 4K COIN MEDALLION + DIRECTORY AUDIT
     // =========================================================================
     const homeResp = await page.goto(`${BASE_URL}/?v410_cb=${Date.now()}`, {
-      waitUntil: 'networkidle2',
+      waitUntil: 'load',
       timeout: 30_000,
     });
     await sleep(1800);
@@ -255,7 +255,7 @@ async function main() {
 
     for (const sp of subpagePaths) {
       const r = await page.goto(`${BASE_URL}${sp}?v410_cb=${Date.now()}`, {
-        waitUntil: 'networkidle2',
+        waitUntil: 'load',
         timeout: 30_000,
       });
       await sleep(900);
@@ -345,7 +345,7 @@ async function main() {
     //    12-LAW WAGON READ, 2-TICK LIVE SSE MUTATION & 89/89 AUDITED GATES
     // =========================================================================
     await page.goto(`${BASE_URL}/terminal/?tab=6&v410_cb=${Date.now()}`, {
-      waitUntil: 'networkidle2',
+      waitUntil: 'load',
       timeout: 30_000,
     });
     await sleep(3200);
