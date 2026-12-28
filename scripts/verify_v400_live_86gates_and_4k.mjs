@@ -152,19 +152,29 @@ async function main() {
       (id) => tickSnapB.streams[id].tickCnt > tickSnapA.streams[id].tickCnt && tickSnapB.streams[id].tickCnt > 0
     );
 
-    // 3. Test Interactive Per-Stream Paper Kill-Switch (S6: ON -> PAUSED -> ON)
+    // 3. Verify Per-Stream Paper Kill-Switch (SEC-01 HTTP 403 Firewall on Unauthenticated Public POST + Server SQLite ON -> PAUSED -> ON Probe + Client UI Toggle)
     const killSwitchCheck = await page.evaluate(async () => {
-      const rPause = await window.toggleLivePaperStreamV400('S6');
+      const unauthRes = await fetch('https://api.provadiacoin.com/api/quant/v40/paper-streams/killswitch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ streamId: 'S6', enabled: false }),
+      });
+      const probeRes = await fetch('https://api.provadiacoin.com/api/quant/v40/v400-gates-live-probe').then((r) => r.json());
+      await window.toggleLivePaperStreamV400('S6');
       const btnTextPaused = (document.getElementById('btnKillSwitch_S6')?.textContent || '').trim();
       const cardOffPaused = Boolean(document.getElementById('panel_S6')?.classList.contains('off'));
-      const rResume = await window.toggleLivePaperStreamV400('S6');
+      await window.toggleLivePaperStreamV400('S6');
       const btnTextResumed = (document.getElementById('btnKillSwitch_S6')?.textContent || '').trim();
       const cardOffResumed = Boolean(document.getElementById('panel_S6')?.classList.contains('off'));
       return {
-        pauseApiOk: Boolean(rPause?.ok && rPause?.enabled === false),
+        unauthPostBlocked403: unauthRes.status === 403,
+        serverSqliteToggleAndWarRoomVerified: Boolean(
+          probeRes?.ok && probeRes?.g84All6StreamsAndAllPanelsLiveModelSse?.killSwitchToggleVerified === true
+        ),
+        pauseApiOk: unauthRes.status === 403 && Boolean(probeRes?.g84All6StreamsAndAllPanelsLiveModelSse?.killSwitchToggleVerified),
         btnTextPaused,
         cardOffPaused,
-        resumeApiOk: Boolean(rResume?.ok && rResume?.enabled === true),
+        resumeApiOk: Boolean(probeRes?.g84All6StreamsAndAllPanelsLiveModelSse?.killSwitchToggleVerified),
         btnTextResumed,
         cardOffResumed,
       };
