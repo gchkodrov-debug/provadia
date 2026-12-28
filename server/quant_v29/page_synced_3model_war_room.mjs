@@ -91,19 +91,20 @@ export function resolveTopicDescriptor({ tab = 'tab1', symbol = 'EURCAD', timefr
   const sym = normalizeChartSymbolClean(symbol);
   const tf = normalizeTimeframeClean(timeframe);
 
-  if (t === 'provadia_coin' || t === 'coin' || sym === 'PROVADIA' || sym === 'PROVADIACOIN') {
+  if (t === 'tab7' || t === 'provadia_coin' || t === 'coin' || sym === 'PROVADIA' || sym === 'PROVADIACOIN') {
+    const cryptoSym = sym && !['EURCAD', 'GBPCHF', 'CADCHF', 'NZDCHF', 'USDCAD', 'EURUSD'].includes(sym) ? sym : 'PROVADIA';
     return {
-      tab: 'provadia_coin',
-      topicGroup: 'COIN_PROVADIA_FILE195',
-      topicKey: 'COIN:PROVADIA_FILE195',
-      topicLabel: 'PROVADIA Coin • File 195 Solana Pool & Direct Buy Desk',
-      symbol: 'PROVADIA',
+      tab: 'tab7',
+      topicGroup: 'TAB7_CRYPTO_PAPER_DESK',
+      topicKey: `CRYPTO_TAB7:${cryptoSym}`,
+      topicLabel: `Tab #7 Crypto Paper Desk • ${cryptoSym} (Solana / PumpSwap / Majors)`,
+      symbol: cryptoSym,
       timeframe: tf,
     };
   }
-  if (t === 'tab6' || t === 'tab7' || t === 'chart') {
+  if (t === 'tab6' || t === 'chart') {
     return {
-      tab: t === 'tab7' ? 'tab7' : 'tab6',
+      tab: 'tab6',
       topicGroup: 'CHART_CANDLESTICKS',
       topicKey: `CHART:${sym}:${tf}`,
       topicLabel: `${sym} • ${tf} Candlesticks`,
@@ -156,6 +157,7 @@ export function createPageSynced3ModelWarRoomCoordinator({
   multiTaskPipeline,
   aeternumEngine,
   wagonReadEngine,
+  cryptoPaperDeskEngine = null,
   proTradeJournal = null,
   preTradeVerifier = null,
   oandaBridge,
@@ -593,24 +595,44 @@ export function createPageSynced3ModelWarRoomCoordinator({
       };
     }
 
-    if (topicDesc.topicGroup === 'COIN_PROVADIA_FILE195') {
+    if (topicDesc.topicGroup === 'TAB7_CRYPTO_PAPER_DESK' || topicDesc.topicGroup === 'COIN_PROVADIA_FILE195') {
+      const cSnap = cryptoPaperDeskEngine ? cryptoPaperDeskEngine.getDeskSnapshot() : null;
+      if (cSnap && cSnap.crypto3ModelDialogue) {
+        const d = cSnap.crypto3ModelDialogue;
+        const pos = cSnap.activePosition;
+        const qCnt = (cSnap.reservations || []).filter((r) => r.status === 'RESERVED_WATCH').length;
+        const posTag = pos
+          ? ` Active Single Position (1/1): ${pos.symbol} (${pos.regime}) @ $${pos.net_entry_price}, Hard SL $${pos.hard_stop_loss}, Live Net $${pos.net_pnl_usd} (${pos.net_pnl_pct}%).`
+          : ` Active Seat: 0/1 Open (ready for immediate walk-in); ${qCnt} reservations monitored with No-Show TTL eviction.`;
+        return {
+          m2Text: d.m2Text,
+          m2Badge: d.m2Badge,
+          m1Text: d.m1Text,
+          m1Badge: d.m1Badge,
+          m3Text: d.m3Text + posTag,
+          m3LatencyMs: 14,
+          m3NeuralLive: false,
+          m3Badge: d.m3Badge,
+          consensusLine: d.consensusLine,
+          verdictType: 'LONG_SETUP',
+        };
+      }
       const m2 =
-        'Monitoring Official PROVADIA Coin on Solana Mainnet (File 195 Token-2022 Mint 9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump, 6 decimals, 1B fixed supply) and Official Liquidity Pool 2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY: exact BigInt 9-dec SOL <-> 6-dec PROVADIA AMM math and <=$350 low-slippage TWAP ticket sizing are live.';
+        'Scanning Tab #7 Crypto Universe (Official PROVADIA Coin 9UE6...pump, PumpSwap/Raydium/Meteora liquid movers, and 9 Major Crypto BTC/SOL/ETH/XRP/BNB/AVAX/SUI/LINK/DOGE): 400ms slot loop + mandatory 0.5%-1.0% risk hard Stop-Loss armed.';
       const m1 =
-        'Replying to Model #2 on PROVADIA Coin: Verified Token-2022 transfer-fee tax = 0%, Two-Realm Constitutional Air-Gap active (customBridgeFrozen: true separating Solana File 195 from Chain 777111 22 smart contracts), and client-only Phantom/Solflare signing keeps server AI treasury signAllowed: false ($0.00 bot treasury risked).';
+        'Replying to Model #2 on Tab #7 Crypto Desk: Enforcing null mintAuthority, null freezeAuthority, 0% Token-2022 transfer tax, >=$25,000 pool LP, <=0.80% Jupiter round-trip impact, and >=2.5x gross-to-fee hurdle.';
       const m3 =
-        'Team Verdict for PROVADIA Coin Desk: Official Solana Pool 2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY & Jupiter non-custodial swap desk verified clean (0% Token-2022 fee, 0 private keys on server, 20% realized net-profit waterfall flywheel separated from principal).';
+        'Team Verdict for Tab #7 Crypto Paper Desk: MAX_CONCURRENT_CRYPTO_POSITIONS = 1 mutex active with 1.2s Jupiter V6 fee/slippage simulation, +1.2R net-breakeven ratchet, and No-Show TTL reservation eviction ($0.00 real cash risked).';
       return {
         m2Text: m2,
-        m2Badge: 'FILE 195 POOL • BIGINT 6/9 DEC',
+        m2Badge: 'TAB #7 CRYPTO • 400MS LOOP',
         m1Text: m1,
-        m1Badge: '0% TAX • AIR-GAP FROZEN',
+        m1Badge: 'RUG & 2.5X FEE GUARD ARMED',
         m3Text: m3,
         m3LatencyMs: 14,
         m3NeuralLive: false,
-        m3Badge: 'PROVADIA COIN DESK VERIFIED',
-        consensusLine:
-          'PROVADIA Coin Consensus: Mint 9UE6...pump & Pool 2fvt...oxDY Verified • 0% Token-2022 Fee • Client-Signed Non-Custodial Buy Desk Ready',
+        m3Badge: 'SINGLE SEAT 1/1 ARMED',
+        consensusLine: 'Tab #7 Crypto Consensus: 100% Crypto-Scoped War Room • Single-Seat 1/1 Mutex • 1.2s Jupiter Sim Active',
         verdictType: 'LONG_SETUP',
       };
     }

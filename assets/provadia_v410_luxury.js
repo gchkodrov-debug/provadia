@@ -37,7 +37,7 @@
       tag: 'Web3 & Coin',
       category: 'web3',
       platforms: ['web', 'desktop', 'mobile'],
-      href: '/terminal/?view=coin'
+      href: '/terminal/?tab=7'
     },
     {
       id: 'door_3_wagon',

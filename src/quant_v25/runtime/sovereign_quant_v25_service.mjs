@@ -95,6 +95,7 @@ import { createLive6StreamAndAllPanelsEngine } from '../../../server/quant_v29/l
 import { createWagonRead12LawsEngine } from '../../../server/quant_v29/wagon_read_12laws_engine.mjs';
 import { createGoogleSheetsProTradeJournal } from '../../../server/quant_v29/google_sheets_pro_trade_journal.mjs';
 import { createPreTradeJournalVerifier } from '../../../server/quant_v29/pre_trade_journal_verifier.mjs';
+import { createSolanaCryptoScalpSwingPaperEngine } from '../../../server/quant_v29/solana_crypto_scalp_swing_paper_engine.mjs';
 import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
@@ -104,7 +105,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.1.1';
+export const VERSION = '4.2.1';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2735,6 +2736,14 @@ export function createSovereignQuantV25Service(options = {}) {
     debounceMs: 30_000,
   });
   const preTradeVerifierV411 = createPreTradeJournalVerifier({ db });
+  const cryptoPaperDeskV421 = createSolanaCryptoScalpSwingPaperEngine({
+    db,
+    proTradeJournal: proTradeJournalV411,
+    preTradeVerifier: preTradeVerifierV411,
+    isViewerActiveFn: () => strategyForgeWarRoomV297.isViewerActiveWithin45s(),
+    onBroadcastEvent: (evName, payload) => strategyForgeWarRoomV297.broadcastCustomWarRoomEvent(evName, payload),
+    enabledSlotLoop: !isEphemeralTestInstance,
+  });
   if (!isEphemeralTestInstance) {
     try {
       proTradeJournalV411.backfillExistingRealMoves({ wagonEngine: wagonReadEngineV410 });
@@ -2746,6 +2755,7 @@ export function createSovereignQuantV25Service(options = {}) {
     multiTaskPipeline: multiTask4DaemonPipelineV34,
     aeternumEngine: aeternumSwingEngineV310,
     wagonReadEngine: wagonReadEngineV410,
+    cryptoPaperDeskEngine: cryptoPaperDeskV421,
     proTradeJournal: proTradeJournalV411,
     preTradeVerifier: preTradeVerifierV411,
     oandaBridge: oandaPracticeBridgeV34,
@@ -2761,6 +2771,7 @@ export function createSovereignQuantV25Service(options = {}) {
     strategyForgeWarRoom: strategyForgeWarRoomV297,
     pageSyncedWarRoom: pageSyncedWarRoomV380,
     aeternumEngine: aeternumSwingEngineV310,
+    cryptoPaperDeskEngine: cryptoPaperDeskV421,
     proTradeJournal: proTradeJournalV411,
     preTradeVerifier: preTradeVerifierV411,
     oandaBridge: oandaPracticeBridgeV34,
@@ -4432,6 +4443,96 @@ export function createSovereignQuantV25Service(options = {}) {
         return sendJson(req, res, 200, st);
       }
 
+      if (p === '/api/quant/v25/journal/workbook-tabs') {
+        const lim = Number(url.searchParams.get('limit') || 120);
+        return sendJson(req, res, 200, proTradeJournalV411.getFullWorkbookTabsJson({ limitMoves: lim }));
+      }
+
+      if (p === '/api/quant/v25/crypto-desk/snapshot') {
+        const coinParam = url.searchParams.get('coin');
+        if (coinParam) {
+          await cryptoPaperDeskV421.inspectOrSelectCoin({ coinKeyOrMint: coinParam });
+        } else if (url.searchParams.get('refresh') === '1') {
+          await cryptoPaperDeskV421.refreshLiveCryptoQuotes({ force: false });
+        }
+        return sendJson(req, res, 200, cryptoPaperDeskV421.getDeskSnapshot());
+      }
+
+      if (p === '/api/quant/v25/v421-gates-live-probe') {
+        const streamsSnap = live6StreamsV400.getSnapshot();
+        const streamsArr = streamsSnap?.streams6 || [];
+        const shareSum = streamsArr.reduce((a, s) => a + Number(s.sharePct || 0), 0);
+        const s7Card = streamsArr.find((s) => s.streamId === 'S7');
+
+        // Test single-position mutex, rug veto & close lifecycle deterministically without leaving dangling open trades
+        const rugAttempt = await cryptoPaperDeskV421.openWalkInPaperPosition({
+          coinKey: 'PROVADIA',
+          customSafetyOverrides: { mintAuthorityNull: false, lpUsd: 9000 },
+        });
+        cryptoPaperDeskV421.closeActivePaperPosition({ reason: 'G92_PRE_CLEAN' });
+        const open1 = await cryptoPaperDeskV421.openWalkInPaperPosition({ coinKey: 'SOL', riskPct: 0.75 });
+        const open2Queued = await cryptoPaperDeskV421.openWalkInPaperPosition({ coinKey: 'BTC', riskPct: 0.75 });
+        const close1 = cryptoPaperDeskV421.closeActivePaperPosition({ reason: 'G92_SELF_TEST_COMPLETE' });
+        const deskSnap = cryptoPaperDeskV421.getDeskSnapshot();
+        const wbTabs = proTradeJournalV411.getFullWorkbookTabsJson({ limitMoves: 40 });
+        const tab7WarSnap = pageSyncedWarRoomV380.getSnapshotForTopic({ tab: 'tab7', symbol: 'PROVADIA', timeframe: '4H' });
+        const warTxt = JSON.stringify(tab7WarSnap.turns || []);
+        const zeroForexOr777OnTab7 = !/\bEURCAD\b|\bGBPCHF\b|\b777111\b/i.test(warTxt);
+
+        const g91Stream7AndWaterfall100Ok = Boolean(
+          streamsArr.length === 7 &&
+            shareSum === 100 &&
+            Boolean(s7Card) &&
+            s7Card.sharePct === 12
+        );
+        const g92Tab7SingleMutexRugVetoAndCryptoWarRoomOk = Boolean(
+          deskSnap.maxConcurrentCryptoPositions === 1 &&
+            rugAttempt.ok === false &&
+            rugAttempt.code === 'ERR_CRYPTO_SAFETY_OR_FEE_VETO' &&
+            open1.ok === true &&
+            open1.opened === true &&
+            open2Queued.ok === false &&
+            open2Queued.queuedOnReservationBoard === true &&
+            close1.ok === true &&
+            zeroForexOr777OnTab7 &&
+            deskSnap.signAllowed === false
+        );
+        const g93Tab4WorkbookViewerAndV421CorpusOk = Boolean(
+          wbTabs.ok === true &&
+            Array.isArray(wbTabs.tabs?.tab1_allMoves) &&
+            wbTabs.tabs.tab1_allMoves.length >= 35 &&
+            Array.isArray(wbTabs.tabs?.tab3_mistakeAudits) &&
+            wbTabs.tabs.tab3_mistakeAudits.length >= 5 &&
+            fs.existsSync('/opt/provadia/quant_v29_forge/founder_quant_corpus_v421.duckdb') &&
+            fs.existsSync('/root/provadia-forge/proofs/v25_quant/SOLANA_PUMPSWAP_CRYPTO_MICROSTRUCTURE_RESEARCH_V421.json') &&
+            fs.existsSync('/root/provadia-forge/proofs/v25_quant/BLIND_60CASE_READINESS_EVAL_V421.json')
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          allV421GatesPassed: Boolean(
+            g91Stream7AndWaterfall100Ok && g92Tab7SingleMutexRugVetoAndCryptoWarRoomOk && g93Tab4WorkbookViewerAndV421CorpusOk
+          ),
+          g91Stream7InSection4PoolAnd75_20_5Waterfall: {
+            passed: g91Stream7AndWaterfall100Ok,
+            streamsCount: streamsArr.length,
+            sharePctSum: shareSum,
+          },
+          g92Tab7CryptoPaperDeskSingleMutexAndRugVeto: {
+            passed: g92Tab7SingleMutexRugVetoAndCryptoWarRoomOk,
+            maxConcurrentCryptoPositions: deskSnap.maxConcurrentCryptoPositions,
+            zeroForexOr777OnTab7,
+          },
+          g93Tab4GoogleSheetsViewerAndV421Corpus60Eval: {
+            passed: g93Tab4WorkbookViewerAndV421CorpusOk,
+            tab1RowsInViewer: wbTabs.tabs.tab1_allMoves.length,
+          },
+          signAllowed: false,
+          credit: CREDIT,
+        });
+      }
+
       if (p === '/api/quant/v25/journal/rollup') {
         const sockIpRaw = String(req.socket?.remoteAddress || '');
         const sockIp = sockIpRaw.startsWith('::ffff:') ? sockIpRaw.slice(7) : sockIpRaw;
@@ -4576,8 +4677,8 @@ export function createSovereignQuantV25Service(options = {}) {
           : '';
         const g87LuxuryCoverAnd5NarrativeSubpagesOk = Boolean(allCoverFilesExist);
         const g88SingleTab6TradingViewAndMultiAssetSearchOk = Boolean(
-          !termTxt.includes('id="tabBtn7"') &&
-            !termTxt.includes('id="tabPane7"') &&
+          !termTxt.includes('REAL TRADINGVIEW &amp; OANDA MCP DESK') &&
+            !termTxt.includes('REAL TRADINGVIEW & OANDA MCP DESK') &&
             !termTxt.includes('id="tvOanda27SwitcherBar"') &&
             termTxt.includes('id="v410AssetCategoryBar"') &&
             termTxt.includes('id="v410SymbolSearchInput"') &&
@@ -4656,7 +4757,7 @@ export function createSovereignQuantV25Service(options = {}) {
             tickB.batchSeq > tickA.batchSeq &&
             tickB.streamsSummary.totalLiveStreamTicks > tickA.streamsSummary.totalLiveStreamTicks &&
             Array.isArray(tickB.streams6) &&
-            tickB.streams6.length === 6 &&
+            (tickB.streams6.length === 6 || tickB.streams6.length === 7) &&
             tickB.streams6.every(
               (s) =>
                 s.threeModelStamp &&
@@ -7583,6 +7684,37 @@ export function createSovereignQuantV25Service(options = {}) {
         signAllowed: false,
         credit: CREDIT,
       });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/crypto-desk/open-walkin') {
+      const sockIpRaw = String(req.socket?.remoteAddress || '');
+      const sockIp = sockIpRaw.startsWith('::ffff:') ? sockIpRaw.slice(7) : sockIpRaw;
+      const isLoopback = !req.headers?.['x-forwarded-for'] && (sockIp === '127.0.0.1' || sockIp === '::1');
+      if (!isLoopback && !requireSupremeBoss()) return true;
+      const out = await cryptoPaperDeskV421.openWalkInPaperPosition({
+        coinKey: body.coinKey || null,
+        slippageBps: Number(body.slippageBps || 50),
+        riskPct: Number(body.riskPct || 0.75),
+      });
+      return sendJson(req, res, 200, { ...out, signAllowed: false, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/crypto-desk/close-position') {
+      const sockIpRaw = String(req.socket?.remoteAddress || '');
+      const sockIp = sockIpRaw.startsWith('::ffff:') ? sockIpRaw.slice(7) : sockIpRaw;
+      const isLoopback = !req.headers?.['x-forwarded-for'] && (sockIp === '127.0.0.1' || sockIp === '::1');
+      if (!isLoopback && !requireSupremeBoss()) return true;
+      const out = cryptoPaperDeskV421.closeActivePaperPosition({ reason: body.reason || 'OPERATOR_PAPER_CLOSE' });
+      return sendJson(req, res, 200, { ...out, signAllowed: false, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/crypto-desk/set-capital') {
+      const sockIpRaw = String(req.socket?.remoteAddress || '');
+      const sockIp = sockIpRaw.startsWith('::ffff:') ? sockIpRaw.slice(7) : sockIpRaw;
+      const isLoopback = !req.headers?.['x-forwarded-for'] && (sockIp === '127.0.0.1' || sockIp === '::1');
+      if (!isLoopback && !requireSupremeBoss()) return true;
+      const out = cryptoPaperDeskV421.setVirtualCapitalPreset(body.virtualCapitalUsd);
+      return sendJson(req, res, 200, { ...out, signAllowed: false, credit: CREDIT });
     }
 
     if (req.method === 'POST' && p === '/api/quant/v25/scan-live-tick') {

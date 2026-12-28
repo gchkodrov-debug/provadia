@@ -1158,6 +1158,57 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
     };
   }
 
+  function getFullWorkbookTabsJson({ limitMoves = 120 } = {}) {
+    const moves = db
+      .prepare('SELECT * FROM pro_trader_move_journal ORDER BY seq_id DESC LIMIT ?')
+      .all(Math.max(20, Number(limitMoves || 120)));
+    const mistakes = db.prepare('SELECT * FROM pro_trader_mistake_audit ORDER BY seq_id DESC LIMIT 120').all();
+    const queue = db.prepare('SELECT * FROM pro_trader_corpus_queue ORDER BY seq_id DESC LIMIT 120').all();
+    const status = getPublicSafeJournalStatus();
+    const totalClosed = status.winsCount + status.lossesCount;
+    const winRatePct = totalClosed > 0 ? Number(((status.winsCount / totalClosed) * 100).toFixed(2)) : 100;
+
+    const byDesk = db
+      .prepare(`
+      SELECT source_desk AS desk,
+             COUNT(*) AS movesCount,
+             SUM(CASE WHEN outcome_classification = 'PAPER_WIN' THEN 1 ELSE 0 END) AS winsCount,
+             ROUND(COALESCE(SUM(net_pnl_usd), 0), 4) AS netPnlUsd,
+             SUM(CASE WHEN outcome_classification = 'CORRECT_VETO_SAVED_LOSS' THEN 1 ELSE 0 END) AS correctVetoes
+      FROM pro_trader_move_journal
+      GROUP BY source_desk
+      ORDER BY source_desk ASC
+    `)
+      .all();
+
+    return {
+      ok: true,
+      googleSpreadsheetName: JOURNAL_SPREADSHEET_TITLE,
+      spreadsheetMimeType: status.spreadsheetMimeType,
+      spreadsheetSynced: status.spreadsheetSynced,
+      lastGoogleSheetSyncUtc: status.lastGoogleSheetSyncUtc,
+      tabs: {
+        tab1_allMoves: moves,
+        tab2_scorecard: {
+          totalMovesDocumented: status.totalMovesLogged,
+          paperTradesClosed: totalClosed,
+          wins: status.winsCount,
+          losses: status.lossesCount,
+          winRatePct,
+          cumulativePaperPnlUsd: status.cumulativePaperPnlUsd,
+          correctVetoesSavedLoss: status.correctVetoesCount,
+          openMonitoring: status.openMonitoringCount,
+          mistakeAuditsCount: status.mistakeAuditsCount,
+          dailyCorpusQueueCount: status.dailyCorpusQueueCount,
+          breakdownByDeskAndStream: byDesk,
+        },
+        tab3_mistakeAudits: mistakes,
+        tab4_corpusQueue: queue,
+      },
+      credit: CREDIT_V411_JOURNAL,
+    };
+  }
+
   return {
     recordMove,
     backfillExistingRealMoves,
@@ -1166,6 +1217,7 @@ print(json.dumps({"ok": True, "rollupTableRows": rollup_cnt, "baseTablesRows": b
     flushToNativeGoogleSpreadsheetNow,
     scheduleDebouncedGoogleSheetSync,
     getPublicSafeJournalStatus,
+    getFullWorkbookTabsJson,
     getMeta,
     setMeta,
   };

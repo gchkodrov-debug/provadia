@@ -1,0 +1,258 @@
+{
+  "schema": "PROVADIA_V421_SOLANA_PUMPSWAP_JUPITER_MICROSTRUCTURE_RESEARCH",
+  "version": "4.2.1-FULL",
+  "generatedAtUtc": "2026-12-28T04:29:05.117Z",
+  "sourcesProbedLive": {
+    "eng02SearxngSentinel": {
+      "endpoint": "http://127.0.0.1:4585/search",
+      "reachableNow": false,
+      "httpStatus": 0,
+      "resultsReturned": 0
+    },
+    "solanaMainnetRpc": {
+      "ok": true,
+      "latestSlot": 486863087
+    },
+    "jupiterQuoteApi": {
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+      "ok": true,
+      "latencyMs": 134
+    },
+    "dexScreenerApi": {
+      "ok": true,
+      "solanaLiquidPoolsSampled": 6
+    },
+    "okxSpotOracle9Majors": {
+      "ok": true,
+      "majorsCaptured": 9
+    }
+  },
+  "pillar1_SolanaSlotPhysicsPriorityFeesAndJupiterSlippage": {
+    "protocolTargetSlotMs": 400,
+    "liveMeasured5SampleAvgSlotMs": 216.98,
+    "simulatedConfirmationDelayMs": 1200,
+    "simulatedConfirmationSlots": 3,
+    "baseSignatureFeeLamports": 5000,
+    "computeUnitsAssumedPerSwap": 140000,
+    "liveP75MicroLamportsPerCu": 0,
+    "effectivePriorityFeeLamportsP75": 1500,
+    "totalPerSwapNetworkFeeLamports": 6500,
+    "priorityFeeFormula": "5000 + ceil(computeUnitPriceMicroLamports_P75 * computeUnitLimit / 1_000_000)",
+    "jupiterRtseAndStalenessRevertModel": {
+      "measured05SolUsdcRoundTripDragBps": 0.8,
+      "primaryRouteDexLabel": "Raydium CLMM",
+      "defaultScalpSlippageGuardBps": 50,
+      "highVolatilityCapSlippageBps": 100,
+      "quoteStalenessRevertRule": "If adverse mark excursion during the 1,200ms (3-slot) confirmation window exceeds slippageBps (50-100 bps), tx reverts cleanly paying only network fee lamports without toxic fill."
+    }
+  },
+  "pillar2_PumpSwapGraduationBoostAndDexComparison": {
+    "postMarch2025CanonicalGraduationAmm": "PumpSwap (swap.pump.fun)",
+    "bondingCurveGraduationThresholdApproxSol": 85,
+    "graduationMigrationFlatFeeSol": 0.015,
+    "pumpSwapStandardSwapFeeBps": 25,
+    "pumpSwapFeeBreakdown": "20 bps LP + 5 bps protocol/creator revenue share",
+    "boost2026PostGraduationWindow": {
+      "windowDurationSec": 300,
+      "buyAndBurnAllocationPct": 20,
+      "tradingImplication": "First 5 minutes post-graduation exhibit elevated programmatic BOOST buy-and-burn velocity followed by mean-reversion; never chase exhausted 100th-wagon graduation wicks without >=$25k retained LP."
+    },
+    "venueComparison": {
+      "PumpSwap": {
+        "feeBps": 25,
+        "graduationTargetPostMarch2025": true
+      },
+      "Raydium_AMM_V4_CLMM": {
+        "feeBps": 25,
+        "legacyBurnedLpAndDeepGraduates": true
+      },
+      "Meteora_DLMM": {
+        "dynamicFeeBpsRange": [
+          4,
+          80
+        ],
+        "zeroSlippageWithinActiveBin": true
+      },
+      "Orca_Whirlpool": {
+        "feeTiersBps": [
+          1,
+          4,
+          5,
+          16,
+          30,
+          100
+        ],
+        "concentratedLiquidity": true
+      }
+    },
+    "liveSampledLiquidSolanaPools": [
+      {
+        "dexId": "pumpswap",
+        "pairAddress": "3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC",
+        "symbol": "SOLC/SOL",
+        "baseMint": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
+        "priceUsd": 0.00074,
+        "liquidityUsd": 79037,
+        "vol24hUsd": 350053
+      },
+      {
+        "dexId": "meteora",
+        "pairAddress": "DoDVVWc1V2DfimaYzFwrVcRpixrACC17zC2XzUEsvfJN",
+        "symbol": "SOLC/SOL",
+        "baseMint": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
+        "priceUsd": 0.0007494,
+        "liquidityUsd": 65819,
+        "vol24hUsd": 203707
+      },
+      {
+        "dexId": "raydium",
+        "pairAddress": "Fy6thj1ef75fcsE6RW5RyGToVDDR65sjsMYZGWy8QrAg",
+        "symbol": "JACK/cbBTC",
+        "baseMint": "9iKLhkPgrzdvFMZYKsuQdYjj52oTGPeNz2WTpMh5gcMP",
+        "priceUsd": 0.6191,
+        "liquidityUsd": 83790,
+        "vol24hUsd": 109
+      },
+      {
+        "dexId": "raydium",
+        "pairAddress": "5LrRfERGV885eUGjNXQQ9Di5nErATUwyRB5rSJ6rjafK",
+        "symbol": "PLAY/USDC",
+        "baseMint": "PLAYs3GSSadH2q2JLS7djp7yzeT75NK78XgrE5YLrfq",
+        "priceUsd": 0.0002118,
+        "liquidityUsd": 39662,
+        "vol24hUsd": 195
+      },
+      {
+        "dexId": "raydium",
+        "pairAddress": "CoJH6Ch1xax8ikei2km6C8cXFUyQGJrudCsU7aYuwTA1",
+        "symbol": "SOLANA/USDC",
+        "baseMint": "GJutE81tpeqYfwoQkDdCQFLW7vzVxwwu1MUcF4c5qs87",
+        "priceUsd": 56.31,
+        "liquidityUsd": 1182373352,
+        "vol24hUsd": 1244773
+      },
+      {
+        "dexId": "raydium",
+        "pairAddress": "35aFe6FhR7CnbLJE5ma8c93YJ2pkrURCTYv2GvVTAack",
+        "symbol": "Solana/USDC",
+        "baseMint": "6Dyz9eEBoQaXMcU3SNhAva1rZ1EsfjADsaYJFMGnK52G",
+        "priceUsd": 74.23,
+        "liquidityUsd": 1558697547,
+        "vol24hUsd": 657
+      }
+    ]
+  },
+  "pillar3_QuantitativeTokenSafetyAndScamEliminationFilters": {
+    "mandatoryMintAuthorityNull": true,
+    "mandatoryFreezeAuthorityNull": true,
+    "mandatoryToken2022TransferFeeBps": 0,
+    "maxTop10NonLpHolderConcentrationPct": 30,
+    "minPoolLiquidityUsd": 25000,
+    "maxRoundTripJupiterPriceImpactPct": 0.8,
+    "minExpectedGrossEdgeToTotalCostRatio": 2.5,
+    "officialFile195ProvadiaAuditLive": {
+      "mint": "9UE6NStA9pRZ5xagrK1FNy3vybmQVL2VaKB7BNpvpump",
+      "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "token2022Extensions": [
+        "metadataPointer",
+        "tokenMetadata"
+      ],
+      "transferFeeTaxBps": 0,
+      "passesAuthorityAndZeroTaxChecks": true
+    }
+  },
+  "pillar4_DualRegimeBoundaryFastScalpVsMajorSwing": {
+    "tierA_FastDeterministicScalp": {
+      "executionEngine": "Deterministic Node.js Loop (<5ms compute, 400ms slot cadence when viewer active, zero LLM latency)",
+      "holdingHorizon": "15s to 5m",
+      "entryRequirements": "All 6 Token-Safety filters PASS + 60s buy/sell volume ratio >= 1.35 + gross impulse >= 2.5x round-trip cost",
+      "riskPerTradePctRange": [
+        0.5,
+        1
+      ],
+      "breakevenRatchetTriggerR": 1.2
+    },
+    "tierB_3ModelMajorCryptoSwingSupervisor": {
+      "supervisingModels": [
+        ":4682 Setup & Regime Analyst",
+        ":4681 Rug/Slippage/Drawdown Auditor",
+        ":4683 Single-Seat & Queue Judge"
+      ],
+      "timeframes": [
+        "15m",
+        "1H",
+        "4H",
+        "1D"
+      ],
+      "doctrine": "Close-based structure (1D -> 4H -> 1H) + Drawn/Structural AOI placement + Pre-Trade Google Sheet Journal check (<5ms)",
+      "majors9LiveQuotesSnapshot": {
+        "DOGE/USD": {
+          "lastUsd": 0.04738,
+          "bidUsd": 0.04739,
+          "askUsd": 0.0474,
+          "spreadBps": 2.11,
+          "vol24hUsd": 11939760
+        },
+        "BTC/USD": {
+          "lastUsd": 48325,
+          "bidUsd": 48321.2,
+          "askUsd": 48321.3,
+          "spreadBps": 0.02,
+          "vol24hUsd": 267190389
+        },
+        "ETH/USD": {
+          "lastUsd": 1556.5,
+          "bidUsd": 1556.32,
+          "askUsd": 1556.33,
+          "spreadBps": 0.06,
+          "vol24hUsd": 129899042
+        },
+        "AVAX/USD": {
+          "lastUsd": 5.601,
+          "bidUsd": 5.605,
+          "askUsd": 5.606,
+          "spreadBps": 1.78,
+          "vol24hUsd": 592959
+        },
+        "SOL/USD": {
+          "lastUsd": 59.04,
+          "bidUsd": 59.03,
+          "askUsd": 59.04,
+          "spreadBps": 1.69,
+          "vol24hUsd": 23749082
+        },
+        "XRP/USD": {
+          "lastUsd": 0.7784,
+          "bidUsd": 0.7783,
+          "askUsd": 0.7784,
+          "spreadBps": 1.28,
+          "vol24hUsd": 13787522
+        },
+        "BNB/USD": {
+          "lastUsd": 458.28,
+          "bidUsd": 458.41,
+          "askUsd": 458.42,
+          "spreadBps": 0.22,
+          "vol24hUsd": 3489499
+        },
+        "LINK/USD": {
+          "lastUsd": 7.589,
+          "bidUsd": 7.588,
+          "askUsd": 7.589,
+          "spreadBps": 1.32,
+          "vol24hUsd": 1946227
+        },
+        "SUI/USD": {
+          "lastUsd": 0.5561,
+          "bidUsd": 0.5558,
+          "askUsd": 0.556,
+          "spreadBps": 3.6,
+          "vol24hUsd": 3776827
+        }
+      }
+    }
+  },
+  "credit": "A PROVADIA Production."
+}

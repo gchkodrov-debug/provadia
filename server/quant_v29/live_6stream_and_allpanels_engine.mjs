@@ -24,7 +24,7 @@ const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S1',
     name: 'Stream 1: Pre-Funded CEX-DEX Spread',
-    sharePct: 20,
+    sharePct: 17,
     enabled: 1,
     modeled14dRefPct: 6.80,
     strategyNote: 'OKX/KuCoin/Coinbase vs Solana Jupiter V6 simultaneous 50/50 inventory legs (zero transfer lag).',
@@ -32,7 +32,7 @@ const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S2',
     name: 'Stream 2: Atomic Solana Jito DEX & File 195 Pool',
-    sharePct: 20,
+    sharePct: 17,
     enabled: 1,
     modeled14dRefPct: 5.40,
     strategyNote: 'Official Pool 2fvt...oxDY + Orca/Raydium/Meteora revert-protected bundles (0% Token-2022 tax).',
@@ -40,7 +40,7 @@ const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S3',
     name: 'Stream 3: Delta-Neutral Funding & Basis Carry',
-    sharePct: 18,
+    sharePct: 16,
     enabled: 1,
     modeled14dRefPct: 7.10,
     strategyNote: 'Long Spot + 1x Short Perp (Net Delta ~ 0) tracking live OKX SOL-USDT-SWAP funding rate.',
@@ -48,7 +48,7 @@ const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S4',
     name: 'Stream 4: AlphaArena 2.0 Dual-Qwen & Live L2 TCA',
-    sharePct: 15,
+    sharePct: 13,
     enabled: 1,
     modeled14dRefPct: 6.40,
     strategyNote: 'Live 20-level L2 depth-walk <=15 bps TCA • Max 2.0x cap • 250ms SL guard • 2-loss 4h cooldown.',
@@ -56,7 +56,7 @@ const DEFAULT_STREAMS_6 = [
   {
     streamId: 'S5',
     name: 'Stream 5: Zero-Lockup Liquid Yield + Meteora DLMM',
-    sharePct: 15,
+    sharePct: 13,
     enabled: 1,
     modeled14dRefPct: 4.90,
     strategyNote: 'Instant-recall Solana liquid yield + Meteora DLMM dynamic-fee bins (7-day lockup traps blocked).',
@@ -67,7 +67,15 @@ const DEFAULT_STREAMS_6 = [
     sharePct: 12,
     enabled: 1,
     modeled14dRefPct: 5.20,
-    strategyNote: 'Aeternum 4-Layer closed-candle Sniper desk (Daily+4H+AOI+LTF Shift) & CME Micro basis.',
+    strategyNote: 'Aeternum 12-Law Wagon Read closed-candle Sniper desk (W+D+4H+Drawn AOI) & CME Micro basis.',
+  },
+  {
+    streamId: 'S7',
+    name: 'Stream 7: Solana, PumpSwap & Major Crypto Paper Scalp/Swing',
+    sharePct: 12,
+    enabled: 1,
+    modeled14dRefPct: 6.50,
+    strategyNote: '400ms slot loop • Seat 1/1 Mutex • No-Show TTL Queue • 1.2s Jupiter V6 fee/slippage sim & 75/20/5 waterfall.',
   },
 ];
 
@@ -106,6 +114,7 @@ export function createLive6StreamAndAllPanelsEngine({
   strategyForgeWarRoom,
   pageSyncedWarRoom,
   aeternumEngine,
+  cryptoPaperDeskEngine = null,
   proTradeJournal = null,
   preTradeVerifier = null,
   oandaBridge,
@@ -177,12 +186,13 @@ export function createLive6StreamAndAllPanelsEngine({
               'Awaiting live tick', 'Awaiting live tick', 'Awaiting live tick', 0, 0, 0, ?, ?, ?)
   `);
 
-  if (Number(stmtCountStreams.get()?.cnt || 0) < 6) {
-    const nowIso = new Date().toISOString();
-    DEFAULT_STREAMS_6.forEach((s, idx) => {
-      stmtSeedStream.run(s.streamId, idx + 1, s.name, s.sharePct, s.enabled, s.modeled14dRefPct, s.strategyNote, nowIso);
-    });
-  }
+  const nowBootIso = new Date().toISOString();
+  DEFAULT_STREAMS_6.forEach((s, idx) => {
+    stmtSeedStream.run(s.streamId, idx + 1, s.name, s.sharePct, s.enabled, s.modeled14dRefPct, s.strategyNote, nowBootIso);
+    db.prepare(
+      'UPDATE v400_live_streams_state SET sort_order = ?, name = ?, share_pct = ?, modeled_14d_ref_pct = ?, strategy_note = ? WHERE stream_id = ?'
+    ).run(idx + 1, s.name, s.sharePct, s.modeled14dRefPct, s.strategyNote, s.streamId);
+  });
 
   const stmtSelectAllStreams = db.prepare('SELECT * FROM v400_live_streams_state ORDER BY sort_order ASC');
   const stmtUpdateStreamTick = db.prepare(`
@@ -528,7 +538,7 @@ export function createLive6StreamAndAllPanelsEngine({
             m2Stamp = `:4682 Bull: Accruing ${(apyBps / 100).toFixed(2)}% zero-lockup liquid yield + DLMM fees`;
             m1Stamp = `:4681 Bear: 7-day locked 900%-APY rug farms HARD-BLOCKED`;
             m3Stamp = `:4683 R1 Judge: YIELD TICK ${formatMicroUsdSignedExact(deltaMicro)}`;
-          } else {
+          } else if (r.stream_id === 'S6') {
             // Stream 6: OANDA 27-FX / Alpaca Paper Candlesticks & CME Micro Basis
             metricLabel = 'EURCAD 4H Spread';
             metricBps = fxSpreadBps;
@@ -549,6 +559,30 @@ export function createLive6StreamAndAllPanelsEngine({
               m2Stamp = `:4682 Bull: EURCAD 4H state=${fxState} (spread ${fxSpreadPips}p)`;
               m1Stamp = `:4681 Bear: Waiting for 15m/30m/1H Shift+Engulfing at AOI`;
               m3Stamp = `:4683 R1 Judge: DISCIPLINED WATCH ($0.00 risked)`;
+            }
+          } else {
+            // Stream 7: Solana, PumpSwap & Major Crypto Paper Scalp/Swing (Single-Seat Mutex 1/1 + 75/20/5 Waterfall)
+            const cTick = cryptoPaperDeskEngine
+              ? cryptoPaperDeskEngine.evaluateStream7Tick({ allocatedPaperUsd: allocUsd })
+              : null;
+            metricLabel = cTick?.metricLabel || 'Solana/Crypto RT Cost';
+            metricBps = Number(cTick?.metricBps ?? 46.0);
+            quoteRef = cTick?.quoteRef || `PumpSwap/Jupiter • Seat 0/1 • SOL $${solMarkUsd.toFixed(2)}`;
+            if (cTick ? cTick.isWinTick : prvImpactBps <= 30) {
+              deltaMicro = cTick?.deltaMicro || BigInt(Math.max(75, Math.round(allocUsd * 26)));
+              wins += 1;
+              verdict = cTick?.verdict || 'CRYPTO_SCALP_SWING_NET_EDGE_PASS';
+              m2Stamp = cTick?.m2Stamp || ':4682 Crypto: Scalp/Swing bracket SL/TP armed';
+              m1Stamp = cTick?.m1Stamp || ':4681 Bear: Mint/Freeze Null • 0% Tax • >=2.5x Hurdle PASS';
+              m3Stamp = `:4683 Judge: ${cTick?.verdict || 'SEAT 1/1 PASS'} ${formatMicroUsdSignedExact(deltaMicro)}`;
+            } else {
+              aborts += 1;
+              bearVetoes += 1;
+              deltaMicro = 0n;
+              verdict = cTick?.verdict || 'CRYPTO_SAFETY_OR_FEE_WAIT';
+              m2Stamp = cTick?.m2Stamp || ':4682 Crypto: Scanning PumpSwap & 9 Majors';
+              m1Stamp = cTick?.m1Stamp || ':4681 Bear: Holding until >=2.5x RT fee hurdle clears';
+              m3Stamp = ':4683 Judge: SINGLE SEAT STANDBY ($0.00 risked)';
             }
           }
 
