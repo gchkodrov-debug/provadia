@@ -1,8 +1,8 @@
 {
   "schema": "PROVADIA_SOVEREIGN_GLASS_V441_LIVE_SWITCH_AND_ACCESS_LAW_PROOF",
   "version": "4.4.1",
-  "verifiedAtUtc": "2026-12-28T16:04:56.022Z",
-  "targetBaseUrlVerified": "http://127.0.0.1:8841",
+  "verifiedAtUtc": "2026-12-28T16:11:50.465Z",
+  "targetBaseUrlVerified": "https://provadiacoin.com",
   "plainHonestAuditOfV440GapsFixed": {
     "item1_liveSwitchGapsNamedPlainlyAndFixed": [
       "v4.4.0 assets/provadia_v440_stream_switches_and_challenge.js:188 printed \"(LIVE ROAD WIRED)\" as a fallback when info.liveRoadReady was undefined, contradicting /etc/provadia/live_venues.env having 0 CEX/broker API keys configured. Purged 100% of \"LIVE ROAD WIRED\" strings.",
@@ -17,9 +17,9 @@
   },
   "item1_controlledPaperToLiveToPaperEndToEndProof": {
     "ok": true,
-    "proofRunId": "V441-LIVE-PROOF-MY7GWD5X",
-    "startedAtUtc": "2026-12-28T16:04:16.677Z",
-    "completedAtUtc": "2026-12-28T16:04:19.677Z",
+    "proofRunId": "V441-LIVE-PROOF-MY7H5D1G",
+    "startedAtUtc": "2026-12-28T16:11:16.420Z",
+    "completedAtUtc": "2026-12-28T16:11:18.156Z",
     "step1_baselineDefaultPaperAndAccessLaw": {
       "baselinePaperStreamsCount": 11,
       "baselineLiveStreamsCount": 0,
@@ -35,40 +35,40 @@
     },
     "step3_realLiveConnectionsFeedsAndAccounts": {
       "ok": true,
-      "checkedAtUtc": "2026-12-28T16:04:17.269Z",
+      "checkedAtUtc": "2026-12-28T16:11:16.747Z",
       "allFeedsAnswering": true,
       "allTlsAccountGatewaysReachable": true,
       "feeds": {
         "okxSpotTicker": {
           "answering": true,
           "httpStatus": 200,
-          "elapsedMs": 220.8,
-          "lastPriceUsd": "58.84",
-          "bidPx": "58.84",
-          "askPx": "58.85"
+          "elapsedMs": 191.9,
+          "lastPriceUsd": "58.89",
+          "bidPx": "58.88",
+          "askPx": "58.89"
         },
         "okxL2Orderbook": {
           "answering": true,
           "httpStatus": 200,
-          "elapsedMs": 219.4,
+          "elapsedMs": 225.6,
           "levelsReturned": 5
         },
         "okxPerpFundingRate": {
           "answering": true,
           "httpStatus": 200,
-          "elapsedMs": 206.7,
-          "fundingRate": "-0.0000397623223737"
+          "elapsedMs": 189.8,
+          "fundingRate": "-0.0000384463913832"
         },
         "kucoinSpotL1": {
           "answering": true,
           "httpStatus": 200,
-          "elapsedMs": 524.4,
-          "priceUsd": "58.97"
+          "elapsedMs": 216.9,
+          "priceUsd": "59.02"
         },
         "jupiterV6OfficialCoinQuote": {
           "answering": true,
           "httpStatus": 200,
-          "elapsedMs": 205,
+          "elapsedMs": 126.3,
           "inAmountLamports": "10000000",
           "outAmountProvadiaAtomic": "328541487981",
           "matchedPoolAmm": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY"
@@ -76,8 +76,8 @@
         "solanaMainnetOfficialPool": {
           "answering": true,
           "httpStatus": 200,
-          "elapsedMs": 46.3,
-          "slot": 487056090,
+          "elapsedMs": 40.2,
+          "slot": 487058030,
           "poolLamports": 1089673657
         }
       },
@@ -86,9 +86,9 @@
           "publicAddress": "32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt",
           "answeringAndWorking": true,
           "balanceLamports": 512971992,
-          "latestBlockhash": "7hJaWV1PLiSvYRTbL3AJ4PhbQM9EnSajg7ZvZxsE6Vh3",
-          "slot": 487056093,
-          "elapsedMs": 17.1,
+          "latestBlockhash": "6vSyQKFYAtQ4rYKLxm189FDGKTSJuaN3fk49Es3nP3Jp",
+          "slot": 487058031,
+          "elapsedMs": 97.5,
           "signingMode": "NON_CUSTODIAL_CLIENT_PHANTOM_SOLFLARE_ONLY"
         },
         "chain777111FounderAccount": {
@@ -98,7 +98,7 @@
           "nativeBalanceWeiHex": "0x52b7d2dcc80cd2e4000000",
           "accountNonceHex": "0x0",
           "erc20ProvadiaBalanceHex": "0x00000000000000000000000000000000000000000000d3c21bcecceda1000000",
-          "elapsedMs": 13.4,
+          "elapsedMs": 7.1,
           "signingMode": "NON_CUSTODIAL_CLIENT_METAMASK_ONLY"
         },
         "googleSheets8WorkbookAuditLedger": {
@@ -110,7 +110,7 @@
             "endpoint": "https://www.okx.com/api/v5/account/balance",
             "tlsGatewayAnswering": true,
             "httpStatus": 401,
-            "elapsedMs": 199.8,
+            "elapsedMs": 180.9,
             "keysConfiguredByFounder": false,
             "accountAuthenticated": false,
             "plainTruth": "LIVE_KEYS_NOT_CONFIGURED_GATEWAY_REACHABLE_FAILS_CLOSED_401"
@@ -119,7 +119,7 @@
             "endpoint": "https://api.kucoin.com/api/v1/accounts",
             "tlsGatewayAnswering": true,
             "httpStatus": 400,
-            "elapsedMs": 182,
+            "elapsedMs": 174.7,
             "keysConfiguredByFounder": false,
             "accountAuthenticated": false,
             "plainTruth": "LIVE_KEYS_NOT_CONFIGURED_GATEWAY_REACHABLE_FAILS_CLOSED"
@@ -128,7 +128,7 @@
             "endpoint": "https://api-fxtrade.oanda.com/v3/accounts",
             "tlsGatewayAnswering": true,
             "httpStatus": 401,
-            "elapsedMs": 54.3,
+            "elapsedMs": 37.9,
             "keysConfiguredByFounder": false,
             "accountAuthenticated": false,
             "plainTruth": "LIVE_KEYS_NOT_CONFIGURED_GATEWAY_REACHABLE_FAILS_CLOSED_401"
@@ -137,7 +137,7 @@
             "endpoint": "https://api.alpaca.markets/v2/account",
             "tlsGatewayAnswering": true,
             "httpStatus": 401,
-            "elapsedMs": 47.4,
+            "elapsedMs": 47,
             "keysConfiguredByFounder": false,
             "accountAuthenticated": false,
             "plainTruth": "LIVE_KEYS_NOT_CONFIGURED_GATEWAY_REACHABLE_FAILS_CLOSED_401"
@@ -160,35 +160,35 @@
         "paperModeOn": false,
         "mode": "LIVE",
         "routedVia": "JUPITER_V6_UNSIGNED_TX_QUEUED_FOR_CLIENT_WALLET",
-        "txUid": "TESTLIVE-S2-MY7GWDX0",
+        "txUid": "TESTLIVE-S2-MY7H5DKA",
         "userPublicAddress": "32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt",
         "accountBalanceLamports": 512971992,
-        "accountContextSlot": 487056094,
+        "accountContextSlot": 487058032,
         "quotedInAmountAtomic": "10000000",
         "quotedOutAmountAtomic": "328541610335",
         "matchedPoolAmm": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
         "unsignedTransactionBytes": 699,
         "simulationOk": true,
-        "simulationUnitsConsumed": 94697,
+        "simulationUnitsConsumed": 94696,
         "simulationError": null,
-        "elapsedMs": 154.5,
+        "elapsedMs": 143.1,
         "preCheck": {
           "ok": true,
           "streamNumber": 2,
           "sourceDesk": "Stream_2",
           "symbol": "SOL-USDT",
-          "queryLatencyMs": 0.825,
+          "queryLatencyMs": 0.433,
           "under5msSlaPassed": true,
           "trailing20Count": 20,
           "trailing20WinRatePct": 100,
-          "trailing20Wins": 17,
+          "trailing20Wins": 19,
           "trailing20Losses": 0,
-          "trailing20SavedVetoes": 3,
+          "trailing20SavedVetoes": 1,
           "activeMistakeRulesCount": 8,
           "topAvoidanceRule": "NEVER enter PROVADIA at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
           "entryAllowed": true,
           "blockingRule": "STREAM_PRE_TRADE_CLEAR",
-          "stampDigest": "PreTrade(0.825ms,20mv,100%W)"
+          "stampDigest": "PreTrade(0.433ms,20mv,100%W)"
         }
       },
       "S3": {
@@ -213,10 +213,10 @@
         "paperModeOn": false,
         "mode": "LIVE",
         "routedVia": "JUPITER_V6_UNSIGNED_TX_QUEUED_FOR_CLIENT_WALLET",
-        "txUid": "TESTLIVE-S5-MY7GWE1D",
+        "txUid": "TESTLIVE-S5-MY7H5DOX",
         "userPublicAddress": "32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt",
         "accountBalanceLamports": 512971992,
-        "accountContextSlot": 487056095,
+        "accountContextSlot": 487058033,
         "quotedInAmountAtomic": "10000000",
         "quotedOutAmountAtomic": "328541610335",
         "matchedPoolAmm": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
@@ -224,24 +224,24 @@
         "simulationOk": true,
         "simulationUnitsConsumed": 94696,
         "simulationError": null,
-        "elapsedMs": 147.8,
+        "elapsedMs": 159.6,
         "preCheck": {
           "ok": true,
           "streamNumber": 5,
           "sourceDesk": "Stream_5",
           "symbol": "SOL-USDT",
-          "queryLatencyMs": 6.578,
+          "queryLatencyMs": 5.574,
           "under5msSlaPassed": false,
           "trailing20Count": 20,
           "trailing20WinRatePct": 100,
-          "trailing20Wins": 17,
+          "trailing20Wins": 19,
           "trailing20Losses": 0,
-          "trailing20SavedVetoes": 3,
-          "activeMistakeRulesCount": 4,
+          "trailing20SavedVetoes": 1,
+          "activeMistakeRulesCount": 6,
           "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
           "entryAllowed": true,
           "blockingRule": "STREAM_PRE_TRADE_CLEAR",
-          "stampDigest": "PreTrade(6.578ms,20mv,100%W)"
+          "stampDigest": "PreTrade(5.574ms,20mv,100%W)"
         }
       },
       "S6": {
@@ -258,35 +258,35 @@
         "paperModeOn": false,
         "mode": "LIVE",
         "routedVia": "JUPITER_V6_UNSIGNED_TX_QUEUED_FOR_CLIENT_WALLET",
-        "txUid": "TESTLIVE-S7-MY7GWEEJ",
+        "txUid": "TESTLIVE-S7-MY7H5DTN",
         "userPublicAddress": "32jwjnqgkhUr6Hq1hVarykq91cug4hDbiF7geQaujjpt",
         "accountBalanceLamports": 512971992,
-        "accountContextSlot": 487056095,
+        "accountContextSlot": 487058034,
         "quotedInAmountAtomic": "10000000",
         "quotedOutAmountAtomic": "328541610335",
         "matchedPoolAmm": "2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY",
         "unsignedTransactionBytes": 699,
         "simulationOk": true,
-        "simulationUnitsConsumed": 94698,
+        "simulationUnitsConsumed": 94697,
         "simulationError": null,
-        "elapsedMs": 473.6,
+        "elapsedMs": 169.1,
         "preCheck": {
           "ok": true,
           "streamNumber": 7,
           "sourceDesk": "Stream_7",
           "symbol": "SOL-USDT",
-          "queryLatencyMs": 0.244,
+          "queryLatencyMs": 0.14,
           "under5msSlaPassed": true,
           "trailing20Count": 20,
-          "trailing20WinRatePct": 100,
-          "trailing20Wins": 3,
-          "trailing20Losses": 0,
-          "trailing20SavedVetoes": 17,
+          "trailing20WinRatePct": 62.5,
+          "trailing20Wins": 5,
+          "trailing20Losses": 3,
+          "trailing20SavedVetoes": 10,
           "activeMistakeRulesCount": 8,
-          "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
+          "topAvoidanceRule": "Block SOL/USD during Overlap whenever live spread/fee drag exceeds 2x net hurdle or 2.5 pips.",
           "entryAllowed": true,
           "blockingRule": "STREAM_PRE_TRADE_CLEAR",
-          "stampDigest": "PreTrade(0.244ms,20mv,100%W)"
+          "stampDigest": "PreTrade(0.14ms,20mv,62.5%W)"
         }
       },
       "S_CHAIN777": {
@@ -295,7 +295,7 @@
         "paperModeOn": false,
         "mode": "LIVE",
         "routedVia": "CHAIN_777111_UNSIGNED_EIP1559_QUEUED_FOR_METAMASK",
-        "txUid": "TESTLIVE-S_CHAIN777-MY7GWEF4",
+        "txUid": "TESTLIVE-S_CHAIN777-MY7H5DU4",
         "chainIdHex": "0xbdb97",
         "blockNumber": 51,
         "userPublicAddress": "0x5933291c711e2AdB22e0226E1077f7c3554A9796",
@@ -304,24 +304,24 @@
         "ethCallResultHex": "0x00000000000000000000000000000000000000000000d3c21bcecceda1000000",
         "estimatedGasHex": "0x5dd2",
         "simulationOk": true,
-        "elapsedMs": 19.8,
+        "elapsedMs": 17.1,
         "preCheck": {
           "ok": true,
           "streamNumber": 1,
           "sourceDesk": "Stream_1",
           "symbol": "SOL-USDT",
-          "queryLatencyMs": 0.857,
+          "queryLatencyMs": 0.499,
           "under5msSlaPassed": true,
           "trailing20Count": 20,
           "trailing20WinRatePct": 100,
-          "trailing20Wins": 17,
+          "trailing20Wins": 18,
           "trailing20Losses": 0,
-          "trailing20SavedVetoes": 3,
+          "trailing20SavedVetoes": 2,
           "activeMistakeRulesCount": 8,
           "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
           "entryAllowed": true,
           "blockingRule": "STREAM_PRE_TRADE_CLEAR",
-          "stampDigest": "PreTrade(0.857ms,20mv,100%W)"
+          "stampDigest": "PreTrade(0.499ms,20mv,100%W)"
         }
       },
       "S_CHRONICLE": {
@@ -330,27 +330,27 @@
         "paperModeOn": false,
         "mode": "LIVE",
         "routedVia": "LIVE_DUAL_CHAIN_AND_SHEETS_NOTARIZATION_PIPELINE",
-        "solanaMainnetSlot": 487056098,
+        "solanaMainnetSlot": 487058034,
         "chain777111Block": 51,
-        "okxSolSpotLastUsd": "58.85",
-        "elapsedMs": 185.8,
+        "okxSolSpotLastUsd": "58.89",
+        "elapsedMs": 179.7,
         "preCheck": {
           "ok": true,
           "streamNumber": 1,
           "sourceDesk": "Stream_1",
           "symbol": "SOL-USDT",
-          "queryLatencyMs": 0.498,
+          "queryLatencyMs": 0.562,
           "under5msSlaPassed": true,
           "trailing20Count": 20,
           "trailing20WinRatePct": 100,
-          "trailing20Wins": 17,
+          "trailing20Wins": 18,
           "trailing20Losses": 0,
-          "trailing20SavedVetoes": 3,
+          "trailing20SavedVetoes": 2,
           "activeMistakeRulesCount": 8,
           "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
           "entryAllowed": true,
           "blockingRule": "STREAM_PRE_TRADE_CLEAR",
-          "stampDigest": "PreTrade(0.498ms,20mv,100%W)"
+          "stampDigest": "PreTrade(0.562ms,20mv,100%W)"
         }
       },
       "S_PROTOCOL": {
@@ -359,27 +359,27 @@
         "paperModeOn": false,
         "mode": "LIVE",
         "routedVia": "LIVE_DUAL_CHAIN_AND_SHEETS_NOTARIZATION_PIPELINE",
-        "solanaMainnetSlot": 487056099,
+        "solanaMainnetSlot": 487058035,
         "chain777111Block": 51,
-        "okxSolSpotLastUsd": "58.85",
-        "elapsedMs": 187.9,
+        "okxSolSpotLastUsd": "58.89",
+        "elapsedMs": 182.3,
         "preCheck": {
           "ok": true,
           "streamNumber": 1,
           "sourceDesk": "Stream_1",
           "symbol": "SOL-USDT",
-          "queryLatencyMs": 0.604,
+          "queryLatencyMs": 0.992,
           "under5msSlaPassed": true,
           "trailing20Count": 20,
           "trailing20WinRatePct": 100,
-          "trailing20Wins": 17,
+          "trailing20Wins": 18,
           "trailing20Losses": 0,
-          "trailing20SavedVetoes": 3,
+          "trailing20SavedVetoes": 2,
           "activeMistakeRulesCount": 8,
           "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
           "entryAllowed": true,
           "blockingRule": "STREAM_PRE_TRADE_CLEAR",
-          "stampDigest": "PreTrade(0.604ms,20mv,100%W)"
+          "stampDigest": "PreTrade(0.992ms,20mv,100%W)"
         }
       },
       "S_NEWS": {
@@ -388,27 +388,27 @@
         "paperModeOn": false,
         "mode": "LIVE",
         "routedVia": "LIVE_DUAL_CHAIN_AND_SHEETS_NOTARIZATION_PIPELINE",
-        "solanaMainnetSlot": 487056100,
+        "solanaMainnetSlot": 487058036,
         "chain777111Block": 51,
-        "okxSolSpotLastUsd": "58.85",
-        "elapsedMs": 187.1,
+        "okxSolSpotLastUsd": "58.89",
+        "elapsedMs": 203.9,
         "preCheck": {
           "ok": true,
           "streamNumber": 1,
           "sourceDesk": "Stream_1",
           "symbol": "SOL-USDT",
-          "queryLatencyMs": 1.061,
+          "queryLatencyMs": 1.026,
           "under5msSlaPassed": true,
           "trailing20Count": 20,
           "trailing20WinRatePct": 100,
-          "trailing20Wins": 17,
+          "trailing20Wins": 18,
           "trailing20Losses": 0,
-          "trailing20SavedVetoes": 3,
+          "trailing20SavedVetoes": 2,
           "activeMistakeRulesCount": 8,
           "topAvoidanceRule": "NEVER enter SOL-USDT at IN THE MIDDLE (100th Wagon). Require full pullback into Drawn Red AOI Hurdle_2x_Drag + closed full-body rejection candle.",
           "entryAllowed": true,
           "blockingRule": "STREAM_PRE_TRADE_CLEAR",
-          "stampDigest": "PreTrade(1.061ms,20mv,100%W)"
+          "stampDigest": "PreTrade(1.026ms,20mv,100%W)"
         }
       }
     },
@@ -422,7 +422,7 @@
       {
         "streamId": "S2",
         "executionMode": "LIVE",
-        "m3JudgeStamp": ":4683 LIVE: Queued LIVETX-S2-MY7GWF60 for Boss client signature",
+        "m3JudgeStamp": ":4683 LIVE: Awaiting Boss wallet signature (LIVETX-S2-MY7H5DO1)",
         "lastTickDeltaUsd": "+$0.0000"
       },
       {
@@ -440,7 +440,7 @@
       {
         "streamId": "S5",
         "executionMode": "LIVE",
-        "m3JudgeStamp": ":4683 LIVE: Queued LIVETX-S5-MY7GWFAN for Boss client signature",
+        "m3JudgeStamp": ":4683 LIVE: Awaiting Boss wallet signature (LIVETX-S5-MY7H5DT1)",
         "lastTickDeltaUsd": "+$0.0000"
       },
       {
@@ -452,7 +452,7 @@
       {
         "streamId": "S7",
         "executionMode": "LIVE",
-        "m3JudgeStamp": ":4683 LIVE: Queued LIVETX-S7-MY7GWFEY for Boss client signature",
+        "m3JudgeStamp": ":4683 LIVE: Awaiting Boss wallet signature (LIVETX-S7-MY7H5DXQ)",
         "lastTickDeltaUsd": "+$0.0000"
       }
     ],
@@ -836,23 +836,23 @@
       "autoPassportSeeded": null
     },
     "consoleErrorsCount": 0,
-    "failed404Count": 4
+    "failed404Count": 0
   },
   "screenshots": {
     "tab1DefaultPaper100Gates": {
       "path": "/root/.gemini/antigravity-cli/brain/ae674b5f-7a32-4a67-9a9e-effe32fdb8f5/v441_tab1_100gates_default_paper_and_direct_coin_buy_4k.png",
-      "sha256": "891a814116055e4cf216ed4c636dd1be9ccebb17d6bb786317bc7e97bc1b7070",
-      "bytes": 2049065
+      "sha256": "ca71871022f75b70ef244ac8f6a54a68275dce7504c12f83cc142344ef29884a",
+      "bytes": 2029739
     },
     "tab3Honest11StreamsSwitchboard": {
       "path": "/root/.gemini/antigravity-cli/brain/ae674b5f-7a32-4a67-9a9e-effe32fdb8f5/v441_tab3_honest_11streams_default_paper_and_proof_4k.png",
-      "sha256": "bf8979f326b6e790ad577e24c0ff479515497419c95903afd53c2b271700358a",
-      "bytes": 2053964
+      "sha256": "b74a5c49b50a1409dcd341a68ae1385a17cb6f2abd63a5460e9af1b3f2a79138",
+      "bytes": 2038713
     },
     "contracts22SecretPasswordCurtain": {
       "path": "/root/.gemini/antigravity-cli/brain/ae674b5f-7a32-4a67-9a9e-effe32fdb8f5/v441_access_law_secret_password_gate_4k.png",
-      "sha256": "a30793c44e49cbfde08e75d728a40d027aa2a5f4ee610c3271115f695d9ecf8e",
-      "bytes": 2962098
+      "sha256": "39c69846b3b45559e96db782e1269b12b79a8f2c04411f895dbbf3c416e932d4",
+      "bytes": 2960289
     }
   },
   "credit": "A PROVADIA Production."

@@ -352,6 +352,11 @@ async function queryLiveLlamaModel1(userPrompt, hdcHits, hotExecution, opts = {}
   };
 }
 
+// Guard against transient upstream AbortSignal.timeout rejections taking down the 495-SKU gateway
+process.on('unhandledRejection', (reason) => {
+  console.warn('[v72-live-gateway] Handled transient async rejection:', reason?.message || reason);
+});
+
 const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') {
     applyCors(req, res);

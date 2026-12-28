@@ -316,22 +316,32 @@ export function serializeLiveVenueOrderRequest({
   throw new Error(`ERR_UNSUPPORTED_LIVE_VENUE_${v}`);
 }
 
-async function callJsonRpc(rpcUrl, method, params = [], timeoutMs = 5500) {
+async function callJsonRpc(rpcUrl, method, params = [], timeoutMs = 6500) {
   const t0 = performance.now();
-  const r = await fetch(rpcUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-  const j = await r.json();
-  return {
-    ok: r.ok && !j?.error,
-    httpStatus: r.status,
-    elapsedMs: Number((performance.now() - t0).toFixed(1)),
-    result: j?.result ?? null,
-    error: j?.error ?? null,
-  };
+  try {
+    const r = await fetch(rpcUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const j = await r.json();
+    return {
+      ok: r.ok && !j?.error,
+      httpStatus: r.status,
+      elapsedMs: Number((performance.now() - t0).toFixed(1)),
+      result: j?.result ?? null,
+      error: j?.error ?? null,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      httpStatus: 0,
+      elapsedMs: Number((performance.now() - t0).toFixed(1)),
+      result: null,
+      error: { message: String(err?.message || err) },
+    };
+  }
 }
 
 export function createPerStreamPaperLiveExecutionRouter({
@@ -831,11 +841,13 @@ export function createPerStreamPaperLiveExecutionRouter({
       } else {
         // Real Live Jupiter Ultra v1 Order Engine (supports Token-2022 Pump.fun Official Pool 2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY + all Solana DEXs)
         const [bRes, ultraOrder] = await Promise.all([
-          callJsonRpc(solRpcUrl, 'getBalance', [userPubkey, { commitment: 'confirmed' }], 6500),
+          callJsonRpc(solRpcUrl, 'getBalance', [userPubkey, { commitment: 'confirmed' }], 7500),
           fetch(
             `${jupBase}/ultra/v1/order?inputMint=${encodeURIComponent(inMint)}&outputMint=${encodeURIComponent(outMint)}&amount=${encodeURIComponent(amtLamports)}&taker=${encodeURIComponent(userPubkey)}`,
-            { signal: AbortSignal.timeout(7500) }
-          ).then((r) => r.json()),
+            { signal: AbortSignal.timeout(9500) }
+          )
+            .then((r) => r.json())
+            .catch((e) => ({ error: String(e?.message || e) })),
         ]);
         balRpc = bRes;
         unsignedTxB64 = String(ultraOrder?.transaction || '');
@@ -1067,13 +1079,28 @@ export function createPerStreamPaperLiveExecutionRouter({
       creds,
       orderSpec,
     });
-    const resp = await fetch(reqSpec.url, {
-      method: reqSpec.method,
-      headers: reqSpec.headers,
-      body: reqSpec.bodyStr,
-      signal: AbortSignal.timeout(7000),
-    });
-    const respJson = await resp.json().catch(() => ({}));
+    let resp;
+    let respJson = {};
+    try {
+      resp = await fetch(reqSpec.url, {
+        method: reqSpec.method,
+        headers: reqSpec.headers,
+        body: reqSpec.bodyStr,
+        signal: AbortSignal.timeout(8000),
+      });
+      respJson = await resp.json().catch(() => ({}));
+    } catch (err) {
+      return {
+        ok: false,
+        httpStatus: 504,
+        streamId: normId,
+        paperModeOn: false,
+        mode: 'LIVE',
+        routedVia: targetVenue,
+        code: 'ERR_LIVE_VENUE_UPSTREAM_TIMEOUT',
+        detail: String(err?.message || err),
+      };
+    }
 
     if (masterJournal && resp.ok) {
       masterJournal.recordMove({
