@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// PROVADIA Sovereign Glass v4.5.0 — Master Live Verification & 4K Proof Suite (Sections A, B & C)
+// PROVADIA Sovereign Glass v4.5.0 — Pure Node-22 CDP Master Live Verification & 4K Proof Suite (Sections A, B & C)
 // File: /root/provadia-forge/scripts/verify_v450_master_calibration_and_lean.mjs
 //
 // Verifies against live https://provadiacoin.com & https://api.provadiacoin.com:
-//   - A1: Main page both buttons read "COMING SOON" in place; desktop click & mobile tap open nothing.
+//   - A1: Main page both buttons read "COMING SOON" in place; desktop click & mobile (390x844) tap open nothing.
 //   - A2: Signed-out visitor gate test across EVERY control on Tabs 1-7 -> 100% refused with
 //         "BOSS UNLOCK REQUIRED (HTTP 403)" & listed control-by-control; coin buy desk stays open;
 //         OANDA/Alpaca/KuCoin/OKX read "LIVE KEYS NOT CONFIGURED"; 0 "LIVE ROAD WIRED"; 11/11 PAPER.
@@ -14,18 +14,21 @@
 //         second-quote motion fill, $27 / $100 / $1,000 wallet calibration, 0 "PROFITABLE" claims.
 //   - Section C: QuantConnect LEAN v2.5.0.0 Docker 5-test proof & side-by-side replay parity.
 //
-// Hard 30s per-page timeouts. Zero secrets printed. A PROVADIA Production.
+// Pure Node 22 WebSocket CDP (zero npm dependencies). Hard 30s timeouts. A PROVADIA Production.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import puppeteer from 'puppeteer-core';
+import { spawn } from 'node:child_process';
 
 const CHROME_BIN = '/root/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome';
 const PUBLIC_BASE = process.env.PROVADIA_VERIFY_BASE_URL || 'https://provadiacoin.com';
 const API_BASE = 'https://api.provadiacoin.com';
 const PROOF_DIR = '/root/provadia-forge/proofs/v25_quant/v450_master_calibration_and_lean';
 const ARTIFACT_DIR = '/root/.gemini/antigravity-cli/brain/ae674b5f-7a32-4a67-9a9e-effe32fdb8f5';
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function sha256File(p) {
   return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
@@ -40,6 +43,146 @@ async function fetchJson(url) {
   return await r.json();
 }
 
+async function launchCdpChrome({ debugPort, width, height, dpr, mobile }) {
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), `prv-v450-chrome-${debugPort}-`));
+  const proc = spawn(
+    CHROME_BIN,
+    [
+      '--headless=new',
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+      '--enable-webgl',
+      '--use-gl=angle',
+      '--use-angle=swiftshader',
+      '--enable-blink-features=AutomationControlled',
+      `--remote-debugging-port=${debugPort}`,
+      `--window-size=${width},${height}`,
+      `--user-data-dir=${userDataDir}`,
+      'about:blank',
+    ],
+    { stdio: 'ignore' }
+  );
+
+  let wsUrl = '';
+  for (let i = 0; i < 45; i++) {
+    try {
+      const list = await fetch(`http://127.0.0.1:${debugPort}/json/list`, {
+        signal: AbortSignal.timeout(1500),
+      }).then((r) => r.json());
+      const pageTarget = list.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
+      if (pageTarget) {
+        wsUrl = pageTarget.webSocketDebuggerUrl;
+        break;
+      }
+    } catch {}
+    await sleep(200);
+  }
+  if (!wsUrl) {
+    try {
+      proc.kill('SIGKILL');
+    } catch {}
+    throw new Error(`Failed to connect CDP on port ${debugPort}`);
+  }
+
+  const ws = new WebSocket(wsUrl);
+  await new Promise((resolve, reject) => {
+    ws.addEventListener('open', resolve, { once: true });
+    ws.addEventListener('error', reject, { once: true });
+  });
+
+  let nextId = 1;
+  const pending = new Map();
+  ws.addEventListener('message', (ev) => {
+    const msg = JSON.parse(String(ev.data));
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) reject(new Error(msg.error.message || JSON.stringify(msg.error)));
+      else resolve(msg.result);
+    }
+  });
+
+  function send(method, params = {}) {
+    const id = nextId++;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        pending.delete(id);
+        reject(new Error(`CDP timeout on ${method}`));
+      }, 75_000);
+      pending.set(id, {
+        resolve: (v) => {
+          clearTimeout(timer);
+          resolve(v);
+        },
+        reject: (e) => {
+          clearTimeout(timer);
+          reject(e);
+        },
+      });
+      ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  await send('Page.enable');
+  await send('Runtime.enable');
+  await send('Network.enable');
+  await send('Emulation.setDeviceMetricsOverride', {
+    width,
+    height,
+    deviceScaleFactor: dpr,
+    mobile: Boolean(mobile),
+  });
+  if (mobile) {
+    await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  }
+
+  async function evalJs(expression) {
+    const res = await send('Runtime.evaluate', {
+      expression,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    if (res.exceptionDetails) {
+      throw new Error(`JS Eval Exception: ${res.exceptionDetails.text || JSON.stringify(res.exceptionDetails)}`);
+    }
+    return res.result?.value;
+  }
+
+  async function gotoWait(url, waitMs = 2500) {
+    await send('Page.navigate', { url });
+    for (let i = 0; i < 40; i++) {
+      await sleep(250);
+      try {
+        const rs = await evalJs('document.readyState');
+        if (rs === 'complete') break;
+      } catch {}
+    }
+    await sleep(waitMs);
+  }
+
+  async function capturePng(outPath) {
+    const shot = await send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(outPath, Buffer.from(shot.data, 'base64'));
+  }
+
+  async function close() {
+    try {
+      ws.close();
+    } catch {}
+    try {
+      proc.kill('SIGTERM');
+    } catch {}
+    await sleep(300);
+    try {
+      proc.kill('SIGKILL');
+    } catch {}
+    fs.rmSync(userDataDir, { recursive: true, force: true });
+  }
+
+  return { send, evalJs, gotoWait, capturePng, close };
+}
+
 async function main() {
   fs.mkdirSync(PROOF_DIR, { recursive: true });
   fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
@@ -47,34 +190,17 @@ async function main() {
   const cacheBust = `v450_${Date.now()}`;
 
   // 1. Live API & ICS verification
-  const [sb, v442Probe, v450Probe, calSnap, leanSnap, modeSnap, sheetAll] = await Promise.all([
+  const [sb, v442Probe, v450Probe, calSnap, leanSnap, modeSnap] = await Promise.all([
     fetchJson(`${API_BASE}/api/quant/v29/pnl-scoreboard?cb=${cacheBust}`),
     fetchJson(`${API_BASE}/api/quant/v44/v442-gates-live-probe?cb=${cacheBust}`),
     fetchJson(`${API_BASE}/api/quant/v45/v450-gates-live-probe?cb=${cacheBust}`),
     fetchJson(`${API_BASE}/api/quant/v45/calibration-and-gate-status?cb=${cacheBust}`),
     fetchJson(`${API_BASE}/api/quant/v45/lean-chassis-proof?cb=${cacheBust}`),
     fetchJson(`${API_BASE}/api/quant/v25/streams/paper-mode-status?cb=${cacheBust}`),
-    fetchJson(`${API_BASE}/api/quant/v25/journal/multi-stream-hub?stream=all&limit=40&cb=${cacheBust}`),
   ]);
 
   const icsDisk = fs.readFileSync('/opt/provadia/quant_v29/PROVADIA_SOVEREIGN_GLASS_AUDIT_AND_MACRO_CALENDAR.ics', 'utf8');
   const icsV450Ok = icsDisk.includes('PRODID:-//PROVADIA Sovereign Glass v4.5.0//') && !icsDisk.includes('v2.9.4');
-
-  // 2. Desktop 4K Headless Chrome Verification (A1 Cover + A2 Signed-Out Visitor Gate + A6 5-Column Journal + 105/105 Gates)
-  const browser = await puppeteer.launch({
-    executablePath: CHROME_BIN,
-    headless: 'new',
-    args: [
-      '--no-sandbox',
-      '--disable-setuid-sandbox',
-      '--disable-dev-shm-usage',
-      '--enable-webgl',
-      '--use-gl=angle',
-      '--use-angle=swiftshader',
-      '--window-size=3840,2160',
-    ],
-    defaultViewport: { width: 3840, height: 2160, deviceScaleFactor: 1 },
-  });
 
   let a1DesktopResult = null;
   let a1MobileResult = null;
@@ -85,36 +211,28 @@ async function main() {
   let gates105AuditResult = null;
   const screenshotPaths = {};
 
+  // 2. Desktop 4K Process (1920x1080 @ DPR 2 => 3840x2160 4K PNGs)
+  const desktop = await launchCdpChrome({ debugPort: 9451, width: 1920, height: 1080, dpr: 2, mobile: false });
   try {
     // --- A1 Desktop 4K Test on Main Page (`/`) ---
-    const coverPage = await browser.newPage();
-    coverPage.setDefaultNavigationTimeout(30_000);
-    await coverPage.goto(`${PUBLIC_BASE}/?cb=${cacheBust}`, { waitUntil: 'networkidle2' });
-    await new Promise((r) => setTimeout(r, 1200));
+    await desktop.gotoWait(`${PUBLIC_BASE}/?cb=${cacheBust}`, 1800);
+    await desktop.evalJs(`document.getElementById('directory')?.scrollIntoView({ behavior: 'instant', block: 'start' })`);
+    await sleep(600);
 
-    // Scroll directory into view for crisp screenshot showing both COMING SOON sidebar buttons & cards
-    await coverPage.evaluate(() => {
-      document.getElementById('directory')?.scrollIntoView({ behavior: 'instant', block: 'start' });
-    });
-    await new Promise((r) => setTimeout(r, 600));
-
-    a1DesktopResult = await coverPage.evaluate(() => {
+    a1DesktopResult = await desktop.evalJs(`(() => {
       const b1 = document.getElementById('btnSideSoftwareComingSoon') || document.querySelector('[data-side-filter="software"]');
       const b2 = document.getElementById('btnSideWorldsComingSoon') || document.querySelector('[data-side-filter="worlds"]');
       const c7 = document.querySelector('[data-open-door="door_7_softwares"]');
       const c8 = document.querySelector('[data-open-door="door_8_hypercity"]');
       const urlBefore = location.href;
-
       b1?.click();
       b2?.click();
       c7?.click();
       c8?.click();
-
       const anySoftwaresHref = Array.from(document.querySelectorAll('a[href]')).some((a) => {
         const h = a.getAttribute('href') || '';
         return h.includes('/softwares') || h.includes('/v77-hypercity');
       });
-
       return {
         sidebarBtn1Text: (b1?.textContent || '').trim(),
         sidebarBtn2Text: (b2?.textContent || '').trim(),
@@ -125,31 +243,28 @@ async function main() {
         navigatedAway: location.href !== urlBefore,
         anySoftwaresOr3dWorldHrefInDom: anySoftwaresHref,
       };
-    });
+    })()`);
 
     const shotCover = path.join(PROOF_DIR, 'v450_main_page_coming_soon_locked_4k.png');
-    await coverPage.screenshot({ path: shotCover, fullPage: false });
+    await desktop.capturePng(shotCover);
     fs.copyFileSync(shotCover, path.join(ARTIFACT_DIR, 'v450_main_page_coming_soon_locked_4k.png'));
     screenshotPaths.mainPageComingSoon4k = shotCover;
-    await coverPage.close();
 
-    // --- A2 Signed-Out Visitor Gate Test on `/terminal/` (EVERY control across Tabs 1-7 tested & listed) ---
-    const termPage = await browser.newPage();
-    termPage.setDefaultNavigationTimeout(30_000);
-    await termPage.goto(`${PUBLIC_BASE}/terminal/?cb=${cacheBust}`, { waitUntil: 'networkidle2' });
-    await termPage.waitForFunction(
-      () =>
+    // --- A2 Signed-Out Visitor Gate Test on `/terminal/` ---
+    await desktop.gotoWait(`${PUBLIC_BASE}/terminal/?cb=${cacheBust}`, 2500);
+    for (let i = 0; i < 25; i++) {
+      const ready = await desktop.evalJs(`Boolean(
         document.getElementById('pnlTopSpreadVal') &&
         document.getElementById('v450CalibrationBody') &&
-        !document.getElementById('v450CalibrationBody').textContent.includes('Loading live'),
-      { timeout: 22_000 }
-    );
-    await new Promise((r) => setTimeout(r, 1000));
+        !document.getElementById('v450CalibrationBody').textContent.includes('Loading live')
+      )`);
+      if (ready) break;
+      await sleep(500);
+    }
+    await sleep(800);
 
-    // Test signed-out visitor clicking EVERY action control across Tabs 1..7
-    const visitorAudit = await termPage.evaluate(async () => {
+    const visitorAudit = await desktop.evalJs(`(async () => {
       const results = [];
-
       function testControl(tabLabel, controlName, el) {
         if (!el) {
           results.push({ tab: tabLabel, control: controlName, found: false, refused403: false });
@@ -166,12 +281,12 @@ async function main() {
         const bannerTxt = document.getElementById('v450VisitorRefusalText')?.textContent || '';
         const refused = Boolean(
           latest &&
-            latest.status === 403 &&
-            latest.message === 'BOSS UNLOCK REQUIRED (HTTP 403)' &&
-            banner &&
-            banner.style.display !== 'none' &&
-            bannerTxt.includes('BOSS UNLOCK REQUIRED (HTTP 403)') &&
-            document.body.classList.contains('spectator-locked')
+          latest.status === 403 &&
+          latest.message === 'BOSS UNLOCK REQUIRED (HTTP 403)' &&
+          banner &&
+          banner.style.display !== 'none' &&
+          bannerTxt.includes('BOSS UNLOCK REQUIRED (HTTP 403)') &&
+          document.body.classList.contains('spectator-locked')
         );
         results.push({
           tab: tabLabel,
@@ -184,16 +299,10 @@ async function main() {
         });
       }
 
-      // Global Header & Auth controls (signed-out / wrong password)
       testControl('GLOBAL_HEADER', 'Run 105/105 Self-Tests Button', document.getElementById('btnRunPortalSelfTests'));
-      testControl(
-        'GLOBAL_HEADER',
-        'Connect Real Phantom + MetaMask (777111)',
-        document.querySelector('button[onclick*="connectRealWallets"]')
-      );
+      testControl('GLOBAL_HEADER', 'Connect Real Phantom + MetaMask (777111)', document.querySelector('button[onclick*="connectRealWallets"]'));
       testControl('GLOBAL_HEADER', 'Global MODE: PAPER/LIVE Button', document.getElementById('btnExecMode'));
 
-      // Non-Boss / Empty Operator Login & Verify Boss attempts
       const invInp = document.getElementById('inviteKeyInput');
       if (invInp) invInp.value = '';
       await window.unlockWithKey();
@@ -222,7 +331,6 @@ async function main() {
         refusalDisplayed: logAfterBoss?.fullMessage || '',
       });
 
-      // Tab 1 controls
       window.switchPortalTab('tab1');
       testControl('TAB_1', 'Capital Slider (#slCap)', document.getElementById('slCap'));
       testControl('TAB_1', 'Spread Slider (#slSpread)', document.getElementById('slSpread'));
@@ -240,100 +348,53 @@ async function main() {
       testControl('TAB_1', '22-Contract Seeding Step A', document.getElementById('btnStepA'));
       testControl('TAB_1', '22-Contract Seeding Step B', document.getElementById('btnStepB'));
       testControl('TAB_1', '22-Contract Seeding Step C', document.getElementById('btnStepC'));
-      testControl(
-        'TAB_1',
-        'Generate Non-Custodial Family Key',
-        document.querySelector('button[onclick*="handleGenerateFamilyKeyClick"]')
-      );
+      testControl('TAB_1', 'Generate Non-Custodial Family Key', document.querySelector('button[onclick*="handleGenerateFamilyKeyClick"]'));
       ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'].forEach((sid) => {
-        testControl('TAB_1', `Stream ${sid} Kill-Switch (ON/PAUSED)`, document.getElementById(`btnKillSwitch_${sid}`));
-        testControl(
-          'TAB_1',
-          `Stream ${sid} PAPER/LIVE Switch`,
-          document.querySelector(`#tabPane1 [data-v440-stream-switch="${sid}"]`)
-        );
+        testControl('TAB_1', 'Stream ' + sid + ' Kill-Switch (ON/PAUSED)', document.getElementById('btnKillSwitch_' + sid));
+        testControl('TAB_1', 'Stream ' + sid + ' PAPER/LIVE Switch', document.querySelector('#tabPane1 [data-v440-stream-switch="' + sid + '"]'));
       });
-      testControl(
-        'TAB_1',
-        'Chain 777111 PAPER/LIVE Switch',
-        document.querySelector('#tabPane1 [data-v440-stream-switch="S_CHAIN777"]')
-      );
+      testControl('TAB_1', 'Chain 777111 PAPER/LIVE Switch', document.querySelector('#tabPane1 [data-v440-stream-switch="S_CHAIN777"]'));
 
-      // Tab 2 controls
       window.switchPortalTab('tab2');
-      testControl(
-        'TAB_2',
-        'Tab 2 Chronicle Stream PAPER/LIVE Switch',
-        document.querySelector('#tabPane2 [data-v440-stream-switch="S_CHRONICLE"]')
+      testControl('TAB_2', 'Tab 2 Chronicle Stream PAPER/LIVE Switch', document.querySelector('#tabPane2 [data-v440-stream-switch="S_CHRONICLE"]'));
+      Array.from(document.querySelectorAll('#tabPane2 button:not([data-v440-stream-switch])')).forEach((b, idx) =>
+        testControl('TAB_2', 'Tab 2 Action Button #' + (idx + 1) + ' (' + (b.textContent || '').trim().slice(0, 32) + ')', b)
       );
-      const tab2Btns = Array.from(document.querySelectorAll('#tabPane2 button:not([data-v440-stream-switch])'));
-      tab2Btns.forEach((b, idx) => testControl('TAB_2', `Tab 2 Action Button #${idx + 1} (${(b.textContent || '').trim().slice(0, 32)})`, b));
 
-      // Tab 3 controls
       window.switchPortalTab('tab3');
-      testControl(
-        'TAB_3',
-        'Tab 3 Master Protocol PAPER/LIVE Switch',
-        document.querySelector('#tabPane3 [data-v440-stream-switch="S_PROTOCOL"]')
-      );
+      testControl('TAB_3', 'Tab 3 Master Protocol PAPER/LIVE Switch', document.querySelector('#tabPane3 [data-v440-stream-switch="S_PROTOCOL"]'));
 
-      // Tab 4 controls (verify PAPER/LIVE switch & mutation buttons refused, while read-only workbook viewer works)
       window.switchPortalTab('tab4');
-      testControl(
-        'TAB_4',
-        'Tab 4 Active Stream PAPER/LIVE Switch',
-        document.querySelector('#tabPane4 [data-v440-stream-switch]')
-      );
+      testControl('TAB_4', 'Tab 4 Active Stream PAPER/LIVE Switch', document.querySelector('#tabPane4 [data-v440-stream-switch]'));
 
-      // Tab 5 controls
       window.switchPortalTab('tab5');
-      testControl(
-        'TAB_5',
-        'Tab 5 News Stream PAPER/LIVE Switch',
-        document.querySelector('#tabPane5 [data-v440-stream-switch="S_NEWS"]')
-      );
+      testControl('TAB_5', 'Tab 5 News Stream PAPER/LIVE Switch', document.querySelector('#tabPane5 [data-v440-stream-switch="S_NEWS"]'));
 
-      // Tab 6 controls
       window.switchPortalTab('tab6');
-      testControl(
-        'TAB_6',
-        'Tab 6 Stream 6 PAPER/LIVE Switch',
-        document.querySelector('#tabPane6 [data-v440-stream-switch="S6"]')
-      );
-      const tab6ActionBtns = Array.from(
+      testControl('TAB_6', 'Tab 6 Stream 6 PAPER/LIVE Switch', document.querySelector('#tabPane6 [data-v440-stream-switch="S6"]'));
+      Array.from(
         document.querySelectorAll(
           '#tabPane6 button:not(.aet-tf-btn):not(.aet-sym-pill):not(.aet-cat-btn):not([data-v440-stream-switch]):not(#v431Tab6AutoFollowBtn):not(#v431Tab6SnapBackBtn)'
         )
-      );
-      tab6ActionBtns.forEach((b, idx) =>
-        testControl('TAB_6', `Tab 6 Action Button #${idx + 1} (${(b.textContent || '').trim().slice(0, 34)})`, b)
+      ).forEach((b, idx) =>
+        testControl('TAB_6', 'Tab 6 Action Button #' + (idx + 1) + ' (' + (b.textContent || '').trim().slice(0, 34) + ')', b)
       );
 
-      // Tab 7 controls (verify trading/capital controls refused, while Official PROVADIA Coin Direct Buy Desk stays OPEN!)
       window.switchPortalTab('tab7');
-      testControl(
-        'TAB_7',
-        'Tab 7 Stream 7 PAPER/LIVE Switch',
-        document.querySelector('#tabPane7 [data-v440-stream-switch="S7"]')
-      );
-      const tab7LockedBtns = Array.from(
+      testControl('TAB_7', 'Tab 7 Stream 7 PAPER/LIVE Switch', document.querySelector('#tabPane7 [data-v440-stream-switch="S7"]'));
+      Array.from(
         document.querySelectorAll(
-          '#tabPane7 button:not([data-v440-stream-switch]):not([data-v421-crypto-sym]):not([data-tab7-tf]):not(.prv-chart-venue-pill):not(#v422Tab7AutoFollowBtn):not(#v422Tab7SnapBackBtn)'
+          '#tabPane7 button:not([data-v440-stream-switch]):not([data-v421-crypto-sym]):not([data-tab7-tf]):not(.prv-chart-venue-pill):not(#v422Tab7AutoFollowBtn):not(#v422Tab7SnapBackBtn):not(#v422SnapBackActiveTradeBtn):not(#v422AutoFollowActiveTradeBtn)'
         )
-      ).filter((b) => !b.closest('#publicProvadiaCoinBuyDeskV390'));
-      tab7LockedBtns.forEach((b, idx) =>
-        testControl('TAB_7', `Tab 7 Paper Desk Control #${idx + 1} (${(b.textContent || '').trim().slice(0, 34)})`, b)
-      );
+      )
+        .filter((b) => !b.closest('#publicProvadiaCoinBuyDeskV390'))
+        .forEach((b, idx) =>
+          testControl('TAB_7', 'Tab 7 Paper Desk Control #' + (idx + 1) + ' (' + (b.textContent || '').trim().slice(0, 34) + ')', b)
+        );
 
-      // Bottom Chat Dock controls
-      testControl(
-        'BOTTOM_CHAT_DOCK',
-        'Ask 3 Models Submit Button',
-        document.querySelector('button[onclick*="sendDualBrainChat"]')
-      );
+      testControl('BOTTOM_CHAT_DOCK', 'Ask 3 Models Submit Button', document.querySelector('button[onclick*="sendDualBrainChat"]'));
       testControl('BOTTOM_CHAT_DOCK', 'Voice Mic Button', document.getElementById('btnVoiceMic'));
 
-      // Verify Official PROVADIA Coin Direct Buy Desk stays OPEN (does NOT add a refusal when clicked!)
       const beforeCoinLen = window.__V450_VISITOR_REFUSAL_LOG.length;
       const jumpBtn = document.getElementById('btnBannerJumpBuyProvadiaV400');
       jumpBtn?.click();
@@ -343,7 +404,6 @@ async function main() {
 
       const fullDomText = document.body.innerText || '';
       window.switchPortalTab('tab1');
-      // Trigger one clean visible refusal on Run 105/105 Self-Tests so the 4K screenshot captures it clearly!
       document.getElementById('btnRunPortalSelfTests')?.click();
 
       return {
@@ -356,26 +416,37 @@ async function main() {
         },
         zeroLiveRoadWiredInDom: !fullDomText.includes('LIVE ROAD WIRED'),
       };
-    });
+    })()`);
 
     a2VisitorGateControls = visitorAudit.results;
     coinBuyOpenProof = visitorAudit.coinBuyOpenProof;
     zeroLiveRoadWiredInDom = visitorAudit.zeroLiveRoadWiredInDom;
 
-    // Scroll slightly so top refusal toast + Top Scoreboard 5-cols + v4.5.0 Calibration & LEAN panel are visible together
-    await termPage.evaluate(() => {
+    await desktop.evalJs(`(() => {
       document.getElementById('v450CalibrationAndLeanSection')?.scrollIntoView({ behavior: 'instant', block: 'start' });
-      window.scrollBy(0, -180);
-    });
-    await new Promise((r) => setTimeout(r, 500));
+      window.scrollBy(0, -140);
+    })()`);
+    await sleep(500);
 
     const shotCalib = path.join(PROOF_DIR, 'v450_visitor_403_lock_fee_table_ticket_wallet_and_lean_4k.png');
-    await termPage.screenshot({ path: shotCalib, fullPage: false });
+    await desktop.capturePng(shotCalib);
     fs.copyFileSync(shotCalib, path.join(ARTIFACT_DIR, 'v450_visitor_403_lock_fee_table_ticket_wallet_and_lean_4k.png'));
     screenshotPaths.visitor403AndCalibrationLean4k = shotCalib;
 
+    await desktop.evalJs(`(() => {
+      const b = document.getElementById('v450VisitorRefusalBanner');
+      if (b) b.style.display = 'none';
+      document.getElementById('v450CalibrationAndLeanSection')?.scrollIntoView({ behavior: 'instant', block: 'end' });
+    })()`);
+    await sleep(450);
+
+    const shotWalletLean = path.join(PROOF_DIR, 'v450_wallet_roundtrip_27_100_1000_replay_and_lean_4k.png');
+    await desktop.capturePng(shotWalletLean);
+    fs.copyFileSync(shotWalletLean, path.join(ARTIFACT_DIR, 'v450_wallet_roundtrip_27_100_1000_replay_and_lean_4k.png'));
+    screenshotPaths.walletRoundtrip27_100_1000AndLean4k = shotWalletLean;
+
     // --- A6 Tab 4 Separate Spread & Slippage 5-Column Journal + 3-Total Single-Page Agreement ---
-    await termPage.evaluate(async () => {
+    await desktop.evalJs(`(async () => {
       const b = document.getElementById('v450VisitorRefusalBanner');
       if (b) b.style.display = 'none';
       window.switchPortalTab('tab4');
@@ -385,23 +456,23 @@ async function main() {
       if (typeof window.switchTab4GoogleSheetSubTabV421 === 'function') {
         window.switchTab4GoogleSheetSubTabV421('tab1');
       }
-      window.scrollTo(0, 0);
-    });
-    await new Promise((r) => setTimeout(r, 1200));
+      document.getElementById('topPnlScoreboardBar')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    })()`);
+    await sleep(1200);
 
     const shotTab4Moves = path.join(PROOF_DIR, 'v450_tab4_five_separate_cost_columns_gross_fee_spread_slippage_net_4k.png');
-    await termPage.screenshot({ path: shotTab4Moves, fullPage: false });
+    await desktop.capturePng(shotTab4Moves);
     fs.copyFileSync(
       shotTab4Moves,
       path.join(ARTIFACT_DIR, 'v450_tab4_five_separate_cost_columns_gross_fee_spread_slippage_net_4k.png')
     );
     screenshotPaths.tab4FiveSeparateCostColumns4k = shotTab4Moves;
 
-    // Switch to 02_PRO_SCORECARD to verify Top Scoreboard === Journal Header === Scorecard across all 5 cost columns!
-    domThreeTotals5ColAgreement = await termPage.evaluate(() => {
+    domThreeTotals5ColAgreement = await desktop.evalJs(`(() => {
       if (typeof window.switchTab4GoogleSheetSubTabV421 === 'function') {
         window.switchTab4GoogleSheetSubTabV421('tab2');
       }
+      document.getElementById('topPnlScoreboardBar')?.scrollIntoView({ behavior: 'instant', block: 'start' });
       const read = (id) => (document.getElementById(id)?.textContent || '').trim();
       return {
         topScoreboard: {
@@ -426,73 +497,73 @@ async function main() {
           net: read('v442ScNet'),
         },
       };
-    });
-    await new Promise((r) => setTimeout(r, 700));
+    })()`);
+    await sleep(700);
 
     const shotTab4Sc = path.join(PROOF_DIR, 'v450_tab4_scorecard_five_columns_and_three_totals_agree_4k.png');
-    await termPage.screenshot({ path: shotTab4Sc, fullPage: false });
+    await desktop.capturePng(shotTab4Sc);
     fs.copyFileSync(shotTab4Sc, path.join(ARTIFACT_DIR, 'v450_tab4_scorecard_five_columns_and_three_totals_agree_4k.png'));
     screenshotPaths.tab4ScorecardThreeTotalsAgree4k = shotTab4Sc;
 
     // Run full 105/105 internal WebDriver gate audit
-    gates105AuditResult = await termPage.evaluate(async () => {
-      await window.runFounderPortalGates({ internalWebdriverAudit: true });
-      const badgeTxt = document.getElementById('selfTestOut')?.textContent || document.body.innerText;
-      const m = badgeTxt.match(/(\d+)\s*\/\s*(\d+)\s*GATES\s*PASSED/i);
+    gates105AuditResult = await desktop.evalJs(`(async () => {
+      const out = await window.runFounderPortalGates({ internalWebdriverAudit: true });
+      const badgeTxt = document.getElementById('selfTestOut')?.textContent || '';
+      const failedGates = Array.isArray(out?.checks) ? out.checks.filter((c) => !c[1]).map((c) => c[0]) : [];
       return {
-        matchedText: m ? m[0] : null,
-        passedCount: m ? Number(m[1]) : 0,
-        totalCount: m ? Number(m[2]) : 0,
+        matchedText: badgeTxt.slice(0, 140),
+        passedCount: Number(out?.passed || 0),
+        totalCount: Number(out?.total || 0),
+        failedGates,
       };
-    });
-
-    await termPage.close();
+    })()`);
   } finally {
-    await browser.close();
+    await desktop.close();
   }
 
-  // 3. Separate Mobile Process (390x844 per AGENTS.md §8) — Tap Proof on Main Page COMING SOON Buttons
-  const mobileBrowser = await puppeteer.launch({
-    executablePath: CHROME_BIN,
-    headless: 'new',
-    args: [
-      '--no-sandbox',
-      '--disable-setuid-sandbox',
-      '--disable-dev-shm-usage',
-      '--window-size=390,844',
-    ],
-    defaultViewport: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
-  });
-
+  // 3. Separate Mobile Process (390x844 per AGENTS.md §8) — Real Touch Tap Proof on Main Page COMING SOON Buttons
+  const mobile = await launchCdpChrome({ debugPort: 9452, width: 390, height: 844, dpr: 2, mobile: true });
   try {
-    const mobPage = await mobileBrowser.newPage();
-    mobPage.setDefaultNavigationTimeout(30_000);
-    await mobPage.goto(`${PUBLIC_BASE}/?cb=${cacheBust}`, { waitUntil: 'networkidle2' });
-    await new Promise((r) => setTimeout(r, 900));
+    await mobile.gotoWait(`${PUBLIC_BASE}/?cb=${cacheBust}`, 1600);
+    const urlBeforeTap = await mobile.evalJs('location.href');
 
-    const urlBeforeTap = mobPage.url();
-    for (const sel of ['#btnSideSoftwareComingSoon', '#btnSideWorldsComingSoon', '[data-open-door="door_7_softwares"]', '[data-open-door="door_8_hypercity"]']) {
-      await mobPage.evaluate((s) => {
-        document.querySelector(s)?.scrollIntoView({ behavior: 'instant', block: 'center' });
-      }, sel);
-      await new Promise((r) => setTimeout(r, 150));
-      try {
-        await mobPage.tap(sel);
-      } catch {}
+    for (const sel of [
+      '#btnSideSoftwareComingSoon',
+      '#btnSideWorldsComingSoon',
+      '[data-open-door="door_7_softwares"]',
+      '[data-open-door="door_8_hypercity"]',
+    ]) {
+      const coords = await mobile.evalJs(`(() => {
+        const el = document.querySelector(${JSON.stringify(sel)});
+        if (!el) return null;
+        el.scrollIntoView({ behavior: 'instant', block: 'center' });
+        const r = el.getBoundingClientRect();
+        return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) };
+      })()`);
+      if (coords) {
+        await mobile.send('Input.dispatchTouchEvent', {
+          type: 'touchStart',
+          touchPoints: [{ x: coords.x, y: coords.y }],
+        });
+        await mobile.send('Input.dispatchTouchEvent', {
+          type: 'touchEnd',
+          touchPoints: [],
+        });
+        await sleep(200);
+      }
     }
-    await new Promise((r) => setTimeout(r, 400));
+
+    const urlAfterTap = await mobile.evalJs('location.href');
     a1MobileResult = {
       viewport: '390x844',
       urlBeforeTap,
-      urlAfterMobileTaps: mobPage.url(),
-      navigatedAwayOnTap: mobPage.url() !== urlBeforeTap,
+      urlAfterMobileTaps: urlAfterTap,
+      navigatedAwayOnTap: urlAfterTap !== urlBeforeTap,
     };
-    await mobPage.close();
   } finally {
-    await mobileBrowser.close();
+    await mobile.close();
   }
 
-  // Save dedicated A2 control-by-control gate proof JSON
   const foundControls = a2VisitorGateControls.filter((c) => c.found);
   const allFoundControlsRefused403 = foundControls.length >= 30 && foundControls.every((c) => c.refused403 === true);
   const a2ProofPath = path.join(PROOF_DIR, 'SECTION_A2_VISITOR_GATE_ALL_CONTROLS_REFUSED_PROOF.json');
@@ -629,6 +700,7 @@ async function main() {
         v450GatesOk: v450Probe?.allV450GatesPassed,
         lean5TestsOk: leanSnap?.all5OrderedTestsPassed,
         portalGates: gates105AuditResult,
+        failedControlsSample: foundControls.filter((c) => !c.refused403).slice(0, 5),
         masterOutPath,
       },
       null,

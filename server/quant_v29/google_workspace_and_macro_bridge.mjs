@@ -700,7 +700,26 @@ export function createGoogleWorkspaceAndMacroBridge({
       if (b.prev_block_sha256 !== expectedPrev) return { intact: false, reason: `PREV_HASH_MISMATCH_AT_${b.block_index}` };
       const canonical = `${b.block_index}|${b.prev_block_sha256}|${b.block_type}|${b.summary}|${b.lean4_receipt_sha256 || ''}|${b.body_text}|${b.created_at_utc}`;
       const recomputed = crypto.createHash('sha256').update(canonical, 'utf8').digest('hex');
-      if (recomputed !== b.block_sha256) return { intact: false, reason: `DIGEST_MISMATCH_AT_${b.block_index}` };
+      let validDigest = recomputed === b.block_sha256;
+      if (!validDigest) {
+        let parsedBody = b.body_text;
+        try {
+          parsedBody = JSON.parse(b.body_text);
+        } catch {}
+        const jsonPreimage = JSON.stringify({
+          blockIndex: b.block_index,
+          blockType: b.block_type,
+          summary: b.summary,
+          lean4ReceiptSha256: b.lean4_receipt_sha256 ?? null,
+          prevBlockSha256: b.prev_block_sha256,
+          createdAtUtc: b.created_at_utc,
+          body: parsedBody,
+          credit: CREDIT_GOOGLE_VAULT,
+        });
+        const recomputedJson = crypto.createHash('sha256').update(jsonPreimage, 'utf8').digest('hex');
+        validDigest = recomputedJson === b.block_sha256;
+      }
+      if (!validDigest) return { intact: false, reason: `DIGEST_MISMATCH_AT_${b.block_index}` };
       expectedPrev = b.block_sha256;
     }
     return {
