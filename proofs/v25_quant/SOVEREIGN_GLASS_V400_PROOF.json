@@ -1,0 +1,257 @@
+{
+  "ok": true,
+  "release": "v4.0.0",
+  "blockNumberTarget": 19,
+  "verifiedAtUtc": "2026-12-28T01:10:20.035Z",
+  "targetPublicUrl": "https://provadiacoin.com/",
+  "auditedGates": {
+    "passed": 86,
+    "total": 86,
+    "bucketCounts": {
+      "LIVE_EXTERNAL_SYSTEM_PROBE": 69,
+      "LOCAL_DETERMINISTIC_EXECUTION": 14,
+      "STATIC_INVARIANT_SCAN": 3
+    },
+    "failedGates": []
+  },
+  "publicProvadiaCoinBannerV400": {
+    "bannerPresent": true,
+    "jumpButtonPresent": true,
+    "jumpButtonClickable": true,
+    "zeroContradictoryBannerCopy": true,
+    "mentionsPhantomSolflareBackpack": true,
+    "mentionsMint9UE6": true,
+    "mentionsBotStage1PaperOnly": true,
+    "singleInputPreservedForG43": true,
+    "jumpButtonTest": {
+      "deskVisible": true,
+      "quoteOk": true
+    }
+  },
+  "twoConsecutiveSseTicksMutationProofV400": {
+    "all6StreamsTickAdvancedOverSse": true,
+    "batchSeqAdvanced": "26 -> 27",
+    "topScoreboardAdvanced": "Live Checks: 233 • Paper Wins: 72 • Paper Losses: 0 • Losing/Trap Setups Blocked: 84 (01:09:44 UTC) -> Live Checks: 239 • Paper Wins: 75 • Paper Losses: 0 • Losing/Trap Setups Blocked: 87 (01:09:50 UTC)",
+    "tickSnapA": {
+      "batchSeq": 26,
+      "topScoreboardCounters": "Live Checks: 233 • Paper Wins: 72 • Paper Losses: 0 • Losing/Trap Setups Blocked: 84 (01:09:44 UTC)",
+      "streamsHeaderBadge": "6/6 LIVE MODEL-CONNECTED STREAMS ACTIVE • 156 LIVE TICKS • 4 TOXIC TRAPS HARD-LOCKED OFF",
+      "streamsTotalSummary": "LIVE 6-STREAM PAPER P&L: +$0.1445 ($0.00 Real Cash Risked) • Live Ticks: 156 (Wins: 72 | Safe Aborts: 84) • 14D Modeled Ref: +$1.80",
+      "arsenalHealthReadout": "11/11 Mounted Modules • Live SW-143 HDC: 0.06ms (<0.5ms) • Notarized SQLite Stream Ticks: 156 • CPU Slice: 200% (AllowedCPUs=0-1) (VmSwap: 0 kB)",
+      "chain777111Badge": "CHAIN 777111 LIVE RPC • BLOCK #51 (4.2ms)",
+      "streams": {
+        "S1": {
+          "tickCnt": 26,
+          "tickTime": "01:09:44 UTC",
+          "livePnl": "+$0.0000",
+          "liveBps": "2.50 bps",
+          "wins": 0,
+          "aborts": 26,
+          "stamp": ":4682 Bull: 2.5 bps live spread below 17.0 bps cost hurdle\n:4681 Bear: VETOED CHURN ($0.00 loss; capital parked in liquid yield)\n:4683 R1 Judge: SAFE ABORT ($0.00 risked)\n3-Model E"
+        },
+        "S2": {
+          "tickCnt": 26,
+          "tickTime": "01:09:44 UTC",
+          "livePnl": "+$0.0717",
+          "liveBps": "19.85 bps",
+          "wins": 20,
+          "aborts": 6,
+          "stamp": ":4682 Bull: Orca/Meteora/2fvt bundle +4.35 bps net\n:4681 Bear: Token-2022 0% tax & impact 8bps VERIFIED\n:4683 R1 Judge: ATOMIC PAPER WIN +$0.0026\n3-Model Eval Latency: :4682 3.9ms "
+        },
+        "S3": {
+          "tickCnt": 26,
+          "tickTime": "01:09:44 UTC",
+          "livePnl": "+$0.0016",
+          "liveBps": "0.29 bps",
+          "wins": 26,
+          "aborts": 0,
+          "stamp": ":4682 Bull: Long Spot + 1x Short Perp capturing +0.287 bps/8h\n:4681 Bear: Net Delta ~0.00 • Leverage 1.0x = 2.0x cap\n:4683 R1 Judge: CARRY ACCRUED +$0.0001\n3-Model Eval Latency: :4"
+        },
+        "S4": {
+          "tickCnt": 26,
+          "tickTime": "01:09:44 UTC",
+          "livePnl": "+$0.0000",
+          "liveBps": "4.17 bps",
+          "wins": 0,
+          "aborts": 26,
+          "stamp": ":4682 Bull: Holding flat (L2 4.17 bps / spread 0.0 bps)\n:4681 Bear: Exit-first =2.0:1 R:R filter holding cash\n:4683 R1 Judge: NO CHURN — STANDING BY ($0.00 risked)\n3-Model Eval Lat"
+        },
+        "S5": {
+          "tickCnt": 26,
+          "tickTime": "01:09:44 UTC",
+          "livePnl": "+$0.0712",
+          "liveBps": "667.60 bps",
+          "wins": 26,
+          "aborts": 0,
+          "stamp": ":4682 Bull: Accruing 6.68% zero-lockup liquid yield + DLMM fees\n:4681 Bear: 7-day locked 900%-APY rug farms HARD-BLOCKED\n:4683 R1 Judge: YIELD TICK +$0.0042\n3-Model Eval Latency: :"
+        },
+        "S6": {
+          "tickCnt": 26,
+          "tickTime": "01:09:44 UTC",
+          "livePnl": "+$0.0000",
+          "liveBps": "1.30 bps",
+          "wins": 0,
+          "aborts": 26,
+          "stamp": ":4682 Bull: EURCAD 4H state=GETTING READY (spread 2p)\n:4681 Bear: Waiting for 15m/30m/1H Shift+Engulfing at AOI\n:4683 R1 Judge: DISCIPLINED WATCH ($0.00 risked)\n3-Model Eval Latenc"
+        }
+      }
+    },
+    "tickSnapB": {
+      "batchSeq": 27,
+      "topScoreboardCounters": "Live Checks: 239 • Paper Wins: 75 • Paper Losses: 0 • Losing/Trap Setups Blocked: 87 (01:09:50 UTC)",
+      "streamsHeaderBadge": "6/6 LIVE MODEL-CONNECTED STREAMS ACTIVE • 162 LIVE TICKS • 4 TOXIC TRAPS HARD-LOCKED OFF",
+      "streamsTotalSummary": "LIVE 6-STREAM PAPER P&L: +$0.1490 ($0.00 Real Cash Risked) • Live Ticks: 162 (Wins: 75 | Safe Aborts: 87) • 14D Modeled Ref: +$1.80",
+      "arsenalHealthReadout": "11/11 Mounted Modules • Live SW-143 HDC: 0.06ms (<0.5ms) • Notarized SQLite Stream Ticks: 162 • CPU Slice: 200% (AllowedCPUs=0-1) (VmSwap: 0 kB)",
+      "chain777111Badge": "CHAIN 777111 LIVE RPC • BLOCK #51 (4.2ms)",
+      "streams": {
+        "S1": {
+          "tickCnt": 27,
+          "tickTime": "01:09:50 UTC",
+          "livePnl": "+$0.0000",
+          "liveBps": "3.00 bps",
+          "wins": 0,
+          "aborts": 27,
+          "stamp": ":4682 Bull: 3 bps live spread below 17.0 bps cost hurdle\n:4681 Bear: VETOED CHURN ($0.00 loss; capital parked in liquid yield)\n:4683 R1 Judge: SAFE ABORT ($0.00 risked)\n3-Model Eva"
+        },
+        "S2": {
+          "tickCnt": 27,
+          "tickTime": "01:09:50 UTC",
+          "livePnl": "+$0.0742",
+          "liveBps": "19.85 bps",
+          "wins": 21,
+          "aborts": 6,
+          "stamp": ":4682 Bull: Orca/Meteora/2fvt bundle +4.35 bps net\n:4681 Bear: Token-2022 0% tax & impact 8bps VERIFIED\n:4683 R1 Judge: ATOMIC PAPER WIN +$0.0026\n3-Model Eval Latency: :4682 3.9ms "
+        },
+        "S3": {
+          "tickCnt": 27,
+          "tickTime": "01:09:50 UTC",
+          "livePnl": "+$0.0016",
+          "liveBps": "0.29 bps",
+          "wins": 27,
+          "aborts": 0,
+          "stamp": ":4682 Bull: Long Spot + 1x Short Perp capturing +0.287 bps/8h\n:4681 Bear: Net Delta ~0.00 • Leverage 1.0x = 2.0x cap\n:4683 R1 Judge: CARRY ACCRUED +$0.0001\n3-Model Eval Latency: :4"
+        },
+        "S4": {
+          "tickCnt": 27,
+          "tickTime": "01:09:50 UTC",
+          "livePnl": "+$0.0000",
+          "liveBps": "4.17 bps",
+          "wins": 0,
+          "aborts": 27,
+          "stamp": ":4682 Bull: Holding flat (L2 4.17 bps / spread 3.0 bps)\n:4681 Bear: Exit-first =2.0:1 R:R filter holding cash\n:4683 R1 Judge: NO CHURN — STANDING BY ($0.00 risked)\n3-Model Eval Lat"
+        },
+        "S5": {
+          "tickCnt": 27,
+          "tickTime": "01:09:50 UTC",
+          "livePnl": "+$0.0731",
+          "liveBps": "667.60 bps",
+          "wins": 27,
+          "aborts": 0,
+          "stamp": ":4682 Bull: Accruing 6.68% zero-lockup liquid yield + DLMM fees\n:4681 Bear: 7-day locked 900%-APY rug farms HARD-BLOCKED\n:4683 R1 Judge: YIELD TICK +$0.0019\n3-Model Eval Latency: :"
+        },
+        "S6": {
+          "tickCnt": 27,
+          "tickTime": "01:09:50 UTC",
+          "livePnl": "+$0.0000",
+          "liveBps": "1.30 bps",
+          "wins": 0,
+          "aborts": 27,
+          "stamp": ":4682 Bull: EURCAD 4H state=GETTING READY (spread 2p)\n:4681 Bear: Waiting for 15m/30m/1H Shift+Engulfing at AOI\n:4683 R1 Judge: DISCIPLINED WATCH ($0.00 risked)\n3-Model Eval Latenc"
+        }
+      }
+    }
+  },
+  "interactivePaperStreamKillSwitchV400": {
+    "unauthPostBlocked403": true,
+    "serverSqliteToggleAndWarRoomVerified": true,
+    "pauseApiOk": true,
+    "btnTextPaused": "PAUSED",
+    "cardOffPaused": true,
+    "resumeApiOk": true,
+    "btnTextResumed": "ON",
+    "cardOffResumed": false
+  },
+  "zeroTimezoneZeroContradictoryCopyAndZeroCjkAll7Tabs": {
+    "totalTimezoneLeakMatches": 0,
+    "totalContradictoryCopyMatches": 0,
+    "totalCjkMatches": 0,
+    "perTabLeaks": {
+      "tab1": {
+        "timezoneLeakCount": 0,
+        "contradictoryCopyCount": 0,
+        "cjkDetected": false
+      },
+      "tab2": {
+        "timezoneLeakCount": 0,
+        "contradictoryCopyCount": 0,
+        "cjkDetected": false
+      },
+      "tab3": {
+        "timezoneLeakCount": 0,
+        "contradictoryCopyCount": 0,
+        "cjkDetected": false
+      },
+      "tab4": {
+        "timezoneLeakCount": 0,
+        "contradictoryCopyCount": 0,
+        "cjkDetected": false
+      },
+      "tab5": {
+        "timezoneLeakCount": 0,
+        "contradictoryCopyCount": 0,
+        "cjkDetected": false
+      },
+      "tab6": {
+        "timezoneLeakCount": 0,
+        "contradictoryCopyCount": 0,
+        "cjkDetected": false
+      },
+      "tab7": {
+        "timezoneLeakCount": 0,
+        "contradictoryCopyCount": 0,
+        "cjkDetected": false
+      }
+    },
+    "zeroHorizontalOverflow4K": true
+  },
+  "runpodV370SupervisorAndCpuGovernor": {
+    "supervisorService": "provadia-v370-runpod-supervisor.service",
+    "supervisorActive": true,
+    "llama4Daemons": {
+      "clerk_4680": {
+        "pid": 1862249,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-1"
+      },
+      "model1_4681": {
+        "pid": 1806788,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-1"
+      },
+      "model2_4682": {
+        "pid": 1806804,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-1"
+      },
+      "model3_4683": {
+        "pid": 1809568,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-1"
+      }
+    }
+  },
+  "screenshots4K": {
+    "live6StreamsAndModelStamps4K": {
+      "path": "/root/provadia-forge/proofs/v25_quant/spectator_glass_v400_top_banner_and_live_6streams_4k.png",
+      "bytes": 1006325,
+      "sha256": "189603df292edb26049a21de8f120f6bf83b75c48931f622ee00ee5ca67708dc"
+    },
+    "topBannerProvadiaCoinAndLivePanels4K": {
+      "path": "/root/provadia-forge/proofs/v25_quant/spectator_glass_v400_provadia_coin_and_all_panels_live_4k.png",
+      "bytes": 1970564,
+      "sha256": "f3c57aa908eb64873c076866ec0de94cff11ca222f2c0cc01fbb3aa1cb82b977"
+    }
+  },
+  "consoleErrors": [],
+  "credit": "A PROVADIA Production."
+}
