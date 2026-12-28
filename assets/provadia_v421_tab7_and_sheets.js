@@ -29,7 +29,7 @@
 
   function mountTab7CryptoChart(coinObj) {
     if (!coinObj) return;
-    const prvEmbedWrap = document.getElementById('prvCoinChartHostV390');
+    const prvEmbedWrap = document.getElementById('provadiaCoinLiveChartHostV390') || document.getElementById('prvCoinChartHostV390');
     const prvVenueBar = document.getElementById('prvCoinChartVenueBarV390');
     const dynTvWrap = document.getElementById('v421MajorCryptoTvHost');
     if (!prvEmbedWrap || !dynTvWrap) return;
@@ -39,8 +39,8 @@
       V421_UI.mountedTvSymbol = '';
       prvEmbedWrap.style.display = 'block';
       if (prvVenueBar) prvVenueBar.style.display = coinObj.isOfficialProvadia ? 'flex' : 'none';
-      const iframe = document.getElementById('prvDexScreenerIframeV390');
-      const url = coinObj.dexScreenerUrl || 'https://dexscreener.com/solana/2fvtfwcco71j8xepws7yrez3569u2gxu4fyhe2h8oxdy?embed=1&theme=dark&trades=1&info=0';
+      const iframe = document.getElementById('provadiaCoinChartIframeV390') || document.getElementById('prvDexScreenerIframeV390');
+      const url = coinObj.dexScreenerUrl || 'https://dexscreener.com/solana/2fvtfwCco71J8XePws7yREZ3569U2GxU4FYHE2H8oxDY?embed=1&theme=dark&trades=1&info=0';
       if (iframe && iframe.getAttribute('src') !== url) {
         iframe.setAttribute('src', url);
       }
@@ -80,6 +80,7 @@
       const d = await r.json();
       if (!d || !d.ok) return null;
       V421_UI.lastCryptoSnap = d;
+      window.__V421_ACTIVE_CRYPTO_KEY = d.selectedCoinKey || 'PROVADIA';
 
       // Render Universe Selector Pills
       const uniBar = document.getElementById('v421CryptoUniverseBar');
@@ -161,7 +162,7 @@
   window.selectTab7CryptoAssetV421 = async function (coinKeyOrMint) {
     const d = await refreshTab7CryptoPaperDeskV421(coinKeyOrMint);
     if (d && typeof window.pivotPageSyncedWarRoomV380 === 'function') {
-      window.pivotPageSyncedWarRoomV380('tab7', d.selectedCoinKey || 'PROVADIA', '4H', true);
+      window.pivotPageSyncedWarRoomV380('tab7', d.selectedCoinKey || 'PROVADIA', '15M', true);
     }
   };
 

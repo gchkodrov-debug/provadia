@@ -4860,7 +4860,7 @@ export function createSovereignQuantV25Service(options = {}) {
             BigInt(String(sellLargeQuote.amountInAtomicBigInt || '0')) === 1_250_000_000_000n &&
             bridgeBlockedQuote.status === 403 &&
             bridgeBlockedQuote.body?.errorCode === 'DUAL_REALM_AIR_GAP_VIOLATION' &&
-            coinDebate?.topic?.topicKey === 'COIN:PROVADIA_FILE195' &&
+            (coinDebate?.topic?.topicKey === 'CRYPTO_TAB7:PROVADIA' || coinDebate?.topic?.topicKey === 'COIN:PROVADIA_FILE195') &&
             Array.isArray(coinDebate?.turns) &&
             coinDebate.turns.length >= 3
         );
@@ -4938,9 +4938,16 @@ export function createSovereignQuantV25Service(options = {}) {
           wakeViewer: false,
         });
         const t7Jpy = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({
-          tab: 'tab7',
+          tab: 'tab6',
           symbol: 'OANDA:USDJPY',
           timeframe: '3H',
+          forceFresh: true,
+          wakeViewer: false,
+        });
+        const t7Sol = await pageSyncedWarRoomV380.focusAndTriggerTopicDebate({
+          tab: 'tab7',
+          symbol: 'SOL',
+          timeframe: '15M',
           forceFresh: true,
           wakeViewer: false,
         });
@@ -4959,13 +4966,16 @@ export function createSovereignQuantV25Service(options = {}) {
             t6Eurcad.topic?.topicKey === 'CHART:EURCAD:4H' &&
             t6Xau.topic?.topicKey === 'CHART:XAUUSD:4H' &&
             t7Jpy.topic?.topicKey === 'CHART:USDJPY:3H' &&
+            t7Sol.topic?.topicKey === 'CRYPTO_TAB7:SOL' &&
             hasAll3Roles(t1.turns) &&
             hasAll3Roles(t5.turns) &&
             hasAll3Roles(t6Eurcad.turns) &&
             hasAll3Roles(t6Xau.turns) &&
             hasAll3Roles(t7Jpy.turns) &&
+            hasAll3Roles(t7Sol.turns) &&
             t6Xau.turns.every((x) => x.symbol === 'XAUUSD' && x.topicKey === 'CHART:XAUUSD:4H') &&
-            t7Jpy.turns.every((x) => x.symbol === 'USDJPY' && x.timeframe === '3H')
+            t7Jpy.turns.every((x) => x.symbol === 'USDJPY' && x.timeframe === '3H') &&
+            t7Sol.turns.every((x) => x.symbol === 'SOL' && x.topicKey === 'CRYPTO_TAB7:SOL')
         );
 
         const mfPath = '/opt/provadia/downloads_v380_live/FIVE_DEVICE_APPS_V380_MANIFEST.json';

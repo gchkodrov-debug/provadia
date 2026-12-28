@@ -1994,13 +1994,15 @@ const V380_PAGE_WAR_ROOM = {
 
 function resolveClientWarRoomTopic(tabOverride, symOverride, tfOverride) {
   const t = String(tabOverride || RIGHT_PANEL_STATE.activeTab || "tab1").toLowerCase();
-  if (t === "provadia_coin" || String(symOverride || "").toUpperCase() === "PROVADIA") {
+  if (t === "tab7" || t === "provadia_coin" || String(symOverride || "").toUpperCase() === "PROVADIA") {
+    const rawCryptoSym = String(symOverride || window.__V421_ACTIVE_CRYPTO_KEY || "PROVADIA").toUpperCase().replace(/[^A-Z0-9._-]/g, "") || "PROVADIA";
+    const cryptoSym = ["EURCAD","GBPCHF","CADCHF","NZDCHF","USDCAD","EURUSD"].includes(rawCryptoSym) ? "PROVADIA" : rawCryptoSym;
     return {
-      tab: "provadia_coin",
-      topicKey: "COIN:PROVADIA_FILE195",
-      badgeLabel: "PROVADIA COIN • FILE 195",
-      symbol: "PROVADIA",
-      timeframe: "4H"
+      tab: "tab7",
+      topicKey: "CRYPTO_TAB7:" + cryptoSym,
+      badgeLabel: "TAB 7 • CRYPTO DESK (" + cryptoSym + ")",
+      symbol: cryptoSym,
+      timeframe: tfOverride || "15M"
     };
   }
   if (t === "tab6") {
@@ -2331,6 +2333,9 @@ function switchPortalTab(tabId) {
     refreshAeternumOverviewAndInspect(false, false);
     refreshTradingViewOandaMcpSync();
     pivotPageSyncedWarRoomV380("tab6", AETERNUM_UI.symbol, AETERNUM_UI.timeframe, true);
+  } else if (targetTab === "tab7") {
+    if (typeof window.refreshTab7CryptoPaperDeskV421 === "function") window.refreshTab7CryptoPaperDeskV421();
+    pivotPageSyncedWarRoomV380("tab7", window.__V421_ACTIVE_CRYPTO_KEY || "PROVADIA", "15M", true);
   } else if (targetTab === "tab5") {
     refreshEyeOfEternityAndSocialLive();
     pivotPageSyncedWarRoomV380("tab5", null, null, false);
@@ -2342,6 +2347,7 @@ function switchPortalTab(tabId) {
   }
   if (targetTab === "tab4") {
     refreshWorkspaceLiveHub();
+    if (typeof window.refreshTab4LiveGoogleSheetsViewerV421 === "function") window.refreshTab4LiveGoogleSheetsViewerV421();
   }
 }
 
@@ -6763,10 +6769,10 @@ async function runFounderPortalGates() {
   );
   checks.push(["G69_ZERO_CJK_CHARACTERS_SYSTEM_WIDE_HTML_JS_CSS_API_AND_SSE", g69ZeroCjkOk]);
 
-  // G70: Strict 6 Clean Tabs (Tab #7 Deleted), Zero Audio/Radio & Zero 4D-Kanji DOM
+  // G70: Clean 7 Tabs (Tab #7 Dedicated Crypto Paper Desk, 0 Audio/Radio & 0 4D-Kanji DOM)
   const navTabButtons = Array.from(document.querySelectorAll(".tab-btn-group .tab-btn"));
   const g70CleanTabsOk = Boolean(
-    navTabButtons.length === 6 &&
+    navTabButtons.length === 7 &&
     (document.getElementById("tabBtn5")?.textContent || "").trim() === "5. LIVE NEWS WIRES & SOCIAL TEXT FEEDS" &&
     (document.getElementById("tabBtn6")?.textContent || "").trim() === "6. AETERNUM • MARKET DNA & WAGON READ" &&
     (document.getElementById("tabBtn7")?.textContent || "").includes("7. SOLANA, PUMP.FUN & CRYPTO PAPER DESK") &&
