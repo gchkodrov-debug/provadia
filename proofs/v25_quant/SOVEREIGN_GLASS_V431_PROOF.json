@@ -1,0 +1,168 @@
+{
+  "ok": true,
+  "release": "v4.3.1-UNIFIED",
+  "blockNumberTarget": 24,
+  "verifiedAtUtc": "2026-12-28T06:04:29.353Z",
+  "corpusAndRunPodBundleV431": {
+    "corpusV431Path": "/opt/provadia/quant_v29_forge/founder_quant_corpus_v431.duckdb",
+    "corpusV431Bytes": 36712448,
+    "corpusV431Sha256": "89fabcea57cd5aa6fe3cf5d54d2285d55d812eff67ab6326c3a8fbac0bfd68be",
+    "bundlePath": "/opt/provadia/quant_v29_forge/PROVADIA_SOVEREIGN_GLASS_V370_ULTIMATE_3MODEL_RUNPOD_BUNDLE.tar.gz",
+    "bundleBytes": 8303537,
+    "bundleSha256": "d5af6ce00007a0bcb3fe88cebb6eb9ac6e813930093a771c5f6a8fdb1aa15b73"
+  },
+  "audit": {
+    "fenceUnit": {
+      "passed": true,
+      "checks": [
+        {
+          "label": "reject_oanda_live_fxtrade_rest",
+          "passed": true
+        },
+        {
+          "label": "reject_oanda_live_fxtrade_stream",
+          "passed": true
+        },
+        {
+          "label": "reject_alpaca_live_trading",
+          "passed": true
+        },
+        {
+          "label": "reject_alpaca_live_ak_key_prefix",
+          "passed": true
+        },
+        {
+          "label": "accept_strict_practice_and_pk_paper",
+          "passed": true
+        }
+      ]
+    },
+    "cliSelfTest": {
+      "ok": true,
+      "selfTestPassed": true,
+      "envPath": "/etc/provadia/paper_brokers.env",
+      "modeOctal": "0600",
+      "owner": "root:root",
+      "oandaFence": "https://api-fxpractice.oanda.com",
+      "alpacaFence": "https://paper-api.alpaca.markets",
+      "oandaKeyState": "READY_FOR_LOCAL_KEY",
+      "alpacaKeyState": "READY_FOR_LOCAL_KEY",
+      "zeroSecretsPrinted": true
+    },
+    "externalLoopback403Status": 403,
+    "tab6EmptySeatState": {
+      "seatBadge": "SEAT 0/1 OPEN • MAX_CONCURRENT_STREAM6_POSITIONS = 1",
+      "seatHeadline": "SEAT 0/1 OPEN — WATCHING EURCAD (0 FIRED TRIGGERS)",
+      "oandaPill": "OANDA PRACTICE: READY FOR LOCAL KEY",
+      "alpacaPill": "ALPACA PAPER: READY FOR LOCAL KEY",
+      "snapBackVisible": false
+    },
+    "openFirst": {
+      "ok": true,
+      "opened": true,
+      "queued": false,
+      "tradeUid": "S6V431-GBPCHF-B40033",
+      "symbol": "GBPCHF",
+      "tvSymbol": "OANDA:GBPCHF",
+      "brokerVenue": "OANDA_PRACTICE_LOCAL_PAPER",
+      "brokerOrderIdRedacted": "PPR-S6-F696E3",
+      "activePosition": {
+        "pos_id": 1,
+        "trade_uid": "S6V431-GBPCHF-B40033",
+        "symbol": "GBPCHF",
+        "tv_symbol": "OANDA:GBPCHF",
+        "asset_class": "FOREX",
+        "broker_venue": "OANDA_PRACTICE_LOCAL_PAPER",
+        "broker_order_id_redacted": "PPR-S6-F696E3",
+        "direction": "LONG",
+        "timeframe": "1H",
+        "entry_price": 1.1245,
+        "current_bid": 1.1244,
+        "current_ask": 1.1246,
+        "spread_pips": 1.4,
+        "hard_stop_loss": 1.119,
+        "take_profit": 1.138,
+        "risk_pct": 0.75,
+        "notional_usd": 25,
+        "net_pnl_usd": 0,
+        "net_pnl_pct": 0,
+        "structure_closes": "W:BULLISH | D:BULLISH | 4H:BULLISH",
+        "drawn_red_aoi": "1.1235 - 1.1255 (Drawn Red AOI)",
+        "drawn_green_floor": "1.1375 - 1.1395 (Drawn Green Target)",
+        "placement": "AT THE AOI",
+        "wagon_number": "2nd Wagon",
+        "trigger_pattern": "1H Bullish Engulfing + Break-and-Retest at Drawn Red AOI",
+        "candle_body_wick": "Body 71% | Wick 29%",
+        "why_entered": ":4682/:4683 LONG at Drawn Red AOI (2nd Wagon) after PreTrade(0.299ms,20mv,100%W)",
+        "invalidation_rule": ":4681 Hard Stop-Loss @ 1.119 (0.75% practice risk cap) or opposite full-body kill candle",
+        "status": "OPEN",
+        "outcome_tag": "OPEN_MONITORING",
+        "close_reason": "",
+        "is_controlled_test": 1,
+        "opened_at_utc": "2026-12-28T06:03:43.995Z",
+        "updated_at_utc": "2026-12-28T06:03:43.995Z",
+        "closed_at_utc": ""
+      }
+    },
+    "secondOverlapAttempt": {
+      "ok": true,
+      "opened": false,
+      "queued": true,
+      "reason": "SINGLE_SEAT_1_OF_1_OCCUPIED_QUEUED",
+      "lockedOnSymbol": "GBPCHF",
+      "watchId": "S6W-NVDA-MY6VG26F",
+      "maxConcurrentStream6Positions": 1
+    },
+    "tab6AutoFocusedState": {
+      "seatBadge": "ACTIVE PAPER TRADE ON SCREEN (SEAT 1/1)",
+      "seatHeadline": "GBPCHF (OANDA:GBPCHF) • LONG • 1H CANDLESTICKS",
+      "priceLevelsLine": "EXACT PRICES: Paper Entry: 1.1245  |  Live Bid/Ask: 1.1244 / 1.1246 (1.4p)  |  Hard Stop-Loss (0.75% Risk): 1.1190  |  Take-Profit: 1.1380  |  Live Net Paper P&L: +$0.0000 (+0.000%)",
+      "studyLine": "12-Law Wagon & Candlestick Study Read: Closes: W:BULLISH | D:BULLISH | 4H:BULLISH • Placement: AT THE AOI (1.1235 - 1.1255 (Drawn Red AOI)) • Wagon: 2nd Wagon • Pattern: 1H Bullish Engulfing + Break-and-Retest at Drawn Red AOI (Body 71% | Wick 29%)\n:4682/:4683 LONG at Drawn Red AOI (2nd Wagon) after PreTrade(0.299ms,20mv,100%W)  |  :4681 Hard Stop-Loss @ 1.119 (0.75% practice risk cap) or opposite full-body kill candle",
+      "tvSymbol": "OANDA:GBPCHF",
+      "tvInterval": "60",
+      "warRoomBadge": "GBPCHF • 1H WAGON READ"
+    },
+    "tab6AfterManualInspect": {
+      "snapBackVisible": true,
+      "snapBackText": "SNAP BACK TO ACTIVE PAPER TRADE (GBPCHF)",
+      "tvSymbol": "OANDA:EURCAD"
+    },
+    "tab6AfterSnapBack": {
+      "snapBackVisible": false,
+      "tvSymbol": "OANDA:GBPCHF"
+    },
+    "tab7State": {
+      "tvHostVisible": true,
+      "tvSymbol": "COINBASE:SOLUSD",
+      "oandaPill": "OANDA PRACTICE: READY FOR LOCAL KEY",
+      "alpacaPill": "ALPACA PAPER: READY FOR LOCAL KEY",
+      "studyActiveOnChart": "SOL/USD • MAJOR_SWING • 4H CANDLESTICKS (COINBASE:SOLUSD)"
+    },
+    "gatesRes": {
+      "passed": 96,
+      "total": 96,
+      "failedGates": []
+    },
+    "consoleErrors": [],
+    "http404Urls": []
+  },
+  "constitutionalLocks": {
+    "frozen17ZeroDrift": true,
+    "signAllowed": false,
+    "executionMode": "PAPER_REAL_CHAIN",
+    "zeroSecretsExposed": true
+  },
+  "screenshots4K": {
+    "tab6ActiveTradeCandlesticks4K": {
+      "path": "/root/provadia-forge/proofs/v25_quant/v431_tab6_single_seat_autofocus_candlesticks_4k.png",
+      "bytes": 1978427,
+      "sha256": "5d06dc24a22cb13ab7e1f1928a1284dee34a06db56e46b6098941b82b163c8c0"
+    },
+    "tab7ActiveTradeCandlesticks4K": {
+      "path": "/root/provadia-forge/proofs/v25_quant/v431_tab7_single_seat_autofocus_candlesticks_4k.png",
+      "bytes": 1855822,
+      "sha256": "2ab5621444bd65e0dfdc7d52b3a0a04b60795f62bea204e64554d8737fa49c8b"
+    }
+  },
+  "credit": "A PROVADIA Production."
+}
