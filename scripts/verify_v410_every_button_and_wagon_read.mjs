@@ -117,7 +117,14 @@ async function main() {
     await page.setViewport({ width: 3840, height: 2160, deviceScaleFactor: 1 });
 
     const consoleErrors = [];
+    const http404Urls = [];
     page.on('pageerror', (err) => consoleErrors.push(String(err?.message || err)));
+    page.on('response', (resp) => {
+      if (resp.status() === 404) {
+        const u = resp.url();
+        if (u.includes('provadiacoin.com')) http404Urls.push(u);
+      }
+    });
 
     // =========================================================================
     // 1. FRONT COVER (`/`) + GOLDEN GLOBE & 4K COIN MEDALLION + DIRECTORY AUDIT
@@ -223,6 +230,14 @@ async function main() {
       };
     });
 
+    const luxuryJsCheck = await fetch(`${BASE_URL}/assets/provadia_v410_luxury.js?v410_cb=${Date.now()}`, {
+      method: 'HEAD',
+      signal: AbortSignal.timeout(10_000),
+    });
+    const luxuryCssCheck = await fetch(`${BASE_URL}/assets/provadia_v410_luxury.css?v410_cb=${Date.now()}`, {
+      method: 'HEAD',
+      signal: AbortSignal.timeout(10_000),
+    });
     const installersHttp200 = await checkInstallerUrlsHttp200(directoryControlsAudit.installerUrls);
 
     // =========================================================================
@@ -478,6 +493,9 @@ async function main() {
         failedGates.length === 0 &&
         coverPurity.clean &&
         termPurity.clean &&
+        luxuryJsCheck.status === 200 &&
+        luxuryCssCheck.status === 200 &&
+        http404Urls.length === 0 &&
         consoleErrors.length === 0 &&
         supervisorActive &&
         Object.values(llama4Status).every((x) => x.vmSwap === '0 kB')
@@ -491,6 +509,8 @@ async function main() {
       targetOrigin: BASE_URL,
       frontCoverHeroAndGlobeCoinCanvas: {
         httpStatus: homeResp?.status() || 0,
+        luxuryCssHttpStatus: luxuryCssCheck.status,
+        luxuryJsHttpStatus: luxuryJsCheck.status,
         canvasPresent: frontCoverHeroAudit.canvasPresent,
         goldenPixelCount: frontCoverHeroAudit.goldenPixelCount,
         coinAssetNaturalWidth: frontCoverHeroAudit.coinAssetNaturalWidth,
@@ -543,6 +563,7 @@ async function main() {
           sha256: sha256File(pngTab6Wagon),
         },
       },
+      http404Urls,
       consoleErrors,
       credit: 'A PROVADIA Production.',
     };
@@ -555,6 +576,8 @@ async function main() {
           ok: proof.ok,
           gates: `${proof.auditedGates.passed}/${proof.auditedGates.total}`,
           failedGates,
+          luxuryJsStatus: luxuryJsCheck.status,
+          http404Count: http404Urls.length,
           goldenPixelCount: frontCoverHeroAudit.goldenPixelCount,
           coinMedallionWidth: frontCoverHeroAudit.coinAssetNaturalWidth,
           all5Subpages200: subpageResults.every((s) => s.httpStatus === 200),

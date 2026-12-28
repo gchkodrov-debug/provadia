@@ -31,6 +31,7 @@ export const PROTECTED_LIVE_ROUTES = [
   { src: 'heritage.html', dst: 'heritage.html', anchor: '04 / HERITAGE' },
   { src: 'journal.html', dst: 'journal.html', anchor: '05 / JOURNAL' },
   { src: 'assets/provadia_v410_luxury.css', dst: 'assets/provadia_v410_luxury.css', anchor: 'PROVADIA Sovereign Glass v4.1.0' },
+  { src: 'assets/provadia_v410_luxury.js', dst: 'assets/provadia_v410_luxury.js', anchor: 'PROVADIA 2026 Luxury Front Cover Engine' },
   { src: 'gate00_supreme.html', dst: 'gate00_supreme.html', anchor: 'PRIVATE SOVEREIGN TERMINAL' },
   { src: 'founder_private_web3_portal.html', dst: 'founder_private_web3_portal.html', anchor: 'PRIVATE SOVEREIGN TERMINAL' },
   { src: 'dashboard/index.html', dst: 'dashboard/index.html', anchor: 'PRIVATE SOVEREIGN TERMINAL' },
