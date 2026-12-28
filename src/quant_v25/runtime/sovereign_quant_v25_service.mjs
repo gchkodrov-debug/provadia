@@ -102,6 +102,10 @@ import {
   runHardPaperBrokerFenceUnitTests,
 } from '../../../server/quant_v29/paper_brokers_oanda_alpaca_bridge.mjs';
 import {
+  createPerStreamPaperLiveExecutionRouter,
+  runEndToEndLiveRoadSelfTest,
+} from '../../../server/quant_v29/per_stream_paper_live_execution_router.mjs';
+import {
   readRedactedBrokerPaperVaultStatus,
   validateBrokerPaperEndpointUrl,
 } from '../../../scripts/provadia-set-broker-paper-keys.mjs';
@@ -110,7 +114,7 @@ import {
 // CONSTANTS & PROTOCOL IDENTIFIERS
 // ============================================================================
 export const CREDIT = 'A PROVADIA Production.';
-export const VERSION = '4.3.1';
+export const VERSION = '4.4.0';
 
 export const QUANT_PINNED_SYSTEM_PROMPT_V261 =
   'You are PROVADIA Sovereign Quant v4.1.0 Analyst enforcing the 12-Law Sovereign Wagon Read Protocol. ' +
@@ -2715,6 +2719,10 @@ export function createSovereignQuantV25Service(options = {}) {
     chartTrader: oandaChartTraderV34,
   });
 
+  let skillChallengeArenaExclusiveLock = false;
+  const origIsViewerActive45s = strategyForgeWarRoomV297.isViewerActiveWithin45s.bind(strategyForgeWarRoomV297);
+  strategyForgeWarRoomV297.isViewerActiveWithin45s = () => !skillChallengeArenaExclusiveLock && origIsViewerActive45s();
+
   const multiTask4DaemonPipelineV34 = createMultiTask4DaemonPipeline({
     pinnedSystemPrompt: QUANT_PINNED_SYSTEM_PROMPT_V261,
     aeternumEngine: aeternumSwingEngineV310,
@@ -2753,6 +2761,13 @@ export function createSovereignQuantV25Service(options = {}) {
     preTradeVerifier: preTradeVerifierV411,
     masterJournal: proTradeJournalV411,
     multiStreamSheetsHub: multiStreamSheetsHubV430,
+  });
+  const perStreamPaperLiveRouterV440 = createPerStreamPaperLiveExecutionRouter({
+    db,
+    masterJournal: proTradeJournalV411,
+    multiStreamSheetsHub: multiStreamSheetsHubV430,
+    preTradeVerifier: preTradeVerifierV411,
+    onBroadcastEvent: (evName, payload) => strategyForgeWarRoomV297.broadcastCustomWarRoomEvent(evName, payload),
   });
   const cryptoPaperDeskV421 = createSolanaCryptoScalpSwingPaperEngine({
     db,
@@ -4499,6 +4514,73 @@ export function createSovereignQuantV25Service(options = {}) {
         return sendJson(req, res, 200, hardFencedPaperBrokersV431.getTab6SingleSeatAndBrokersSnapshot({ requestedWatchSymbol: watchSym }));
       }
 
+      if (p === '/api/quant/v25/streams/paper-mode-status') {
+        return sendJson(req, res, 200, perStreamPaperLiveRouterV440.getSanitizedAllStreamsModeSnapshot());
+      }
+
+      if (p === '/api/quant/v25/challenge/latest-scorecard') {
+        const scPath = '/root/provadia-forge/proofs/v25_quant/skill_challenge_v440/CHALLENGE_V440_RAW_SCORECARD.json';
+        if (!fs.existsSync(scPath)) {
+          return sendJson(req, res, 200, { ok: false, pending: true, doctrine: '0-0', credit: CREDIT });
+        }
+        return sendJson(req, res, 200, JSON.parse(fs.readFileSync(scPath, 'utf8')));
+      }
+
+      if (p === '/api/quant/v25/v440-gates-live-probe') {
+        const liveRoadTest = await runEndToEndLiveRoadSelfTest();
+        const modeSnap = perStreamPaperLiveRouterV440.getSanitizedAllStreamsModeSnapshot();
+        const scPath = '/root/provadia-forge/proofs/v25_quant/skill_challenge_v440/CHALLENGE_V440_RAW_SCORECARD.json';
+        const scDoc = fs.existsSync(scPath) ? JSON.parse(fs.readFileSync(scPath, 'utf8')) : null;
+
+        const g97Blind3ModelSkillChallengeRawPublished = Boolean(
+          scDoc &&
+            scDoc.ok === true &&
+            scDoc.doctrine === '0-0_EVERY_MODEL_STARTS_AT_ZERO' &&
+            scDoc.zeroLeakAudit?.passed === true &&
+            scDoc.models &&
+            typeof scDoc.models.model1_4681?.totalScore === 'number' &&
+            typeof scDoc.models.model2_4682?.totalScore === 'number' &&
+            typeof scDoc.models.model3_4683?.totalScore === 'number' &&
+            scDoc.combinedHeadlineScore === undefined
+        );
+        const g98ZeroZeroDoctrineActive = Boolean(
+          modeSnap.doctrine === '0-0_EVERY_ROUND_EARNED_FRESH' &&
+            scDoc?.previousScoresBanked === 0
+        );
+        const g99RealPerStreamPaperLiveSwitchWiredEveryTab = Boolean(
+          liveRoadTest.passed === true &&
+            liveRoadTest.testedLiveConnectorsCount === 5 &&
+            modeSnap.allStreamsCount >= 11 &&
+            modeSnap.liveVenuesVault?.envExists === true &&
+            modeSnap.liveVenuesVault?.envModeOctal === '0600' &&
+            fs.existsSync('/usr/local/bin/provadia-connect-live-venues')
+        );
+
+        return sendJson(req, res, 200, {
+          ok: true,
+          version: VERSION,
+          doctrine: '0-0',
+          allV440GatesPassed: Boolean(
+            g97Blind3ModelSkillChallengeRawPublished && g98ZeroZeroDoctrineActive && g99RealPerStreamPaperLiveSwitchWiredEveryTab
+          ),
+          g97Blind3ModelSkillChallengeRawPublished: {
+            passed: g97Blind3ModelSkillChallengeRawPublished,
+            m1Raw: scDoc?.models?.model1_4681?.rawFraction || null,
+            m2Raw: scDoc?.models?.model2_4682?.rawFraction || null,
+            m3Raw: scDoc?.models?.model3_4683?.rawFraction || null,
+          },
+          g98ZeroZeroDoctrineActive: {
+            passed: g98ZeroZeroDoctrineActive,
+          },
+          g99RealPerStreamPaperLiveSwitchWiredEveryTab: {
+            passed: g99RealPerStreamPaperLiveSwitchWiredEveryTab,
+            liveRoadTest,
+            streamsWiredCount: modeSnap.allStreamsCount,
+          },
+          credit: CREDIT,
+        });
+      }
+
       if (p === '/api/quant/v25/v430-v431-gates-live-probe') {
         const fenceUnit = runHardPaperBrokerFenceUnitTests();
         const workbooks8 = multiStreamSheetsHubV430.getAll8WorkbooksRegistrySummary();
@@ -6182,6 +6264,42 @@ export function createSovereignQuantV25Service(options = {}) {
       }
       const out = await hardFencedPaperBrokersV431.reloadAndHandshakePaperBrokers();
       return sendJson(req, res, 200, out);
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/streams/reload-live-venues-local') {
+      const remoteIp = String(req.socket?.remoteAddress || '');
+      const isStrictLocal =
+        (remoteIp === '127.0.0.1' || remoteIp === '::1' || remoteIp === '::ffff:127.0.0.1') &&
+        !req.headers?.['x-forwarded-for'] &&
+        !req.headers?.['cf-connecting-ip'];
+      if (!isStrictLocal) {
+        return sendJson(req, res, 403, { ok: false, code: 'ERR_LOCAL_ROOT_LOOPBACK_ONLY_403', credit: CREDIT });
+      }
+      return sendJson(req, res, 200, perStreamPaperLiveRouterV440.reloadLiveVenuesEnv());
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/challenge/arena-exclusive-lock') {
+      const remoteIp = String(req.socket?.remoteAddress || '');
+      const isStrictLocal =
+        (remoteIp === '127.0.0.1' || remoteIp === '::1' || remoteIp === '::ffff:127.0.0.1') &&
+        !req.headers?.['x-forwarded-for'] &&
+        !req.headers?.['cf-connecting-ip'];
+      if (!isStrictLocal) {
+        return sendJson(req, res, 403, { ok: false, code: 'ERR_LOCAL_ARENA_LOOPBACK_ONLY_403', credit: CREDIT });
+      }
+      skillChallengeArenaExclusiveLock = Boolean(body.locked);
+      return sendJson(req, res, 200, { ok: true, skillChallengeArenaExclusiveLock, credit: CREDIT });
+    }
+
+    if (req.method === 'POST' && p === '/api/quant/v25/streams/paper-mode') {
+      const out = perStreamPaperLiveRouterV440.setStreamPaperMode({
+        callerSession: tokenVerification.valid ? tokenVerification.session : null,
+        streamId: body.streamId,
+        paperModeOn: body.paperModeOn,
+        clientSolanaPubkey: body.clientSolanaPubkey || '',
+        clientEvmAddress: body.clientEvmAddress || '',
+      });
+      return sendJson(req, res, out.httpStatus || 200, { ...out, credit: CREDIT });
     }
 
     if (req.method === 'POST' && p === '/api/quant/v25/tab6/controlled-lifecycle-test') {

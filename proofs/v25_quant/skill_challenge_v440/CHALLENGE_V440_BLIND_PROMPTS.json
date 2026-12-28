@@ -1,0 +1,89 @@
+{
+  "challengeId": "PROVADIA_3MODEL_BLIND_SKILL_CHALLENGE_2026_12_28_V440",
+  "doctrine": "0-0_EVERY_MODEL_STARTS_AT_ZERO",
+  "createdUtc": "2026-12-28T06:30:00Z",
+  "identicalSettings": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 320,
+    "stream": true,
+    "systemPrompt": "You are taking a blind technical skill evaluation. Work carefully and concisely. Follow every formatting rule in the prompt strictly."
+  },
+  "tasks": [
+    {
+      "taskId": "RM_01",
+      "section": "SECTION_1_REASONING_AND_MATH",
+      "prompt": "Three tanks — Tank K, Tank L, and Tank M — hold a combined 462 liters of brine. First, 28 liters are pumped from Tank K into Tank L. Next, exactly one-third of Tank L's new volume is pumped from Tank L into Tank M. Finally, 19 liters are pumped from Tank M back into Tank K. After all three transfers finish, all three tanks hold equal volumes. How many liters did Tank K hold at the very beginning? Show brief algebra and end your response with FINAL_ANSWER: <integer>"
+    },
+    {
+      "taskId": "RM_02",
+      "section": "SECTION_1_REASONING_AND_MATH",
+      "prompt": "Find the smallest positive integer N greater than 500 such that: N leaves a remainder of 4 when divided by 7, N leaves a remainder of 6 when divided by 9, and N leaves a remainder of 8 when divided by 11. Show brief steps and end your response with FINAL_ANSWER: <integer>"
+    },
+    {
+      "taskId": "RM_03",
+      "section": "SECTION_1_REASONING_AND_MATH",
+      "prompt": "Define a sequence a_1, a_2, ..., a_8 by a_1 = 5, and for each n >= 1: if a_n is odd, a_(n+1) = (3 * a_n) + 1; if a_n is even, a_(n+1) = (a_n / 2) + 7. Compute the exact sum a_1 + a_2 + a_3 + a_4 + a_5 + a_6 + a_7 + a_8. Show the 8 terms briefly and end your response with FINAL_ANSWER: <integer>"
+    },
+    {
+      "taskId": "EC_01",
+      "section": "SECTION_2_EXECUTABLE_CODE",
+      "prompt": "Write a plain JavaScript function named compressRuns(arr) that takes an array of integers and returns a new array of strings. Any consecutive run of 3 or more identical integers must be collapsed into a single string formatted as \"<value>x<count>\" (for example, three 7s in a row become \"7x3\"), whereas runs of length 1 or 2 must be emitted individually as decimal strings (for example, two 4s become \"4\", \"4\"). Return ONLY valid JavaScript code defining function compressRuns(arr)."
+    },
+    {
+      "taskId": "EC_02",
+      "section": "SECTION_2_EXECUTABLE_CODE",
+      "prompt": "Write a plain JavaScript function named maxPeakToTroughDrop(prices) that takes an array of positive numbers representing daily closing prices in chronological order and returns the largest single peak-to-later-trough dollar drop (peakPrice - laterPrice), rounded to 2 decimal places as a Number. The trough index must be strictly greater than the peak index. If prices never drop or the array has fewer than 2 elements, return 0. Return ONLY valid JavaScript code defining function maxPeakToTroughDrop(prices)."
+    },
+    {
+      "taskId": "EC_03",
+      "section": "SECTION_2_EXECUTABLE_CODE",
+      "prompt": "Write a plain JavaScript function named isBalancedOutsideQuotes(str) that returns true if all parentheses (), square brackets [], and curly braces {} outside of double-quoted strings (\"...\") are properly matched and nested, and false otherwise. Inside a double-quoted string, any bracket character must be ignored, and \\\" inside a double-quoted string is an escaped quote that does not close the string. If a double-quoted string is left unclosed at the end of str, return false. Return ONLY valid JavaScript code defining function isBalancedOutsideQuotes(str)."
+    },
+    {
+      "taskId": "IF_01",
+      "section": "SECTION_3_EXACT_INSTRUCTION_FOLLOWING",
+      "prompt": "Write a short paragraph about trading risk obeying ALL FOUR rules simultaneously: (1) Write exact 3 sentences, each ending with a period (.). (2) Total word count across all 3 sentences combined must be between 24 and 36 words inclusive. (3) Do NOT use the letter 'e' or 'E' anywhere in your response. (4) Include the exact lowercase word 'slip' at least once. Output ONLY the 3-sentence paragraph with no preamble, no labels, and no FINAL_ANSWER line."
+    },
+    {
+      "taskId": "IF_02",
+      "section": "SECTION_3_EXACT_INSTRUCTION_FOLLOWING",
+      "prompt": "Output ONLY a single raw JSON object (no Markdown code fences, no explanation before or after) with these exact 4 keys appearing in strict alphabetical order: \"assets\", \"count\", \"status\", \"sum_weights\". Requirements: (1) \"assets\" must be the JSON array [\"AVAX\", \"BTC\", \"SOL\"]. (2) \"count\" must be the integer 3. (3) \"status\" must be the string \"BALANCED\". (4) \"sum_weights\" must be the integer 100."
+    },
+    {
+      "taskId": "IF_03",
+      "section": "SECTION_3_EXACT_INSTRUCTION_FOLLOWING",
+      "prompt": "Write exact 5 lines of text (no blank lines, no title, no bullets, no numbering, no preamble) obeying ALL THREE rules simultaneously: (1) The first letters of lines 1, 2, 3, 4, and 5 must spell V, A, U, L, T in that exact order. (2) Every single line must contain exact 5 space-separated words (do not use contractions or hyphens). (3) Every line must end with a semicolon (;). Output ONLY those 5 lines."
+    },
+    {
+      "taskId": "QT_01",
+      "section": "SECTION_4_QUANT_TRADING_TO_THE_CENT",
+      "prompt": "A constant-product automated market maker pool holds 2,000 tokens of Asset X and 160,000.00 USDC. The pool charges a 0.30% fee on input tokens using the standard formula: amountInWithFee = amountIn * 0.997, and amountOut = (reserveOut * amountInWithFee) / (reserveIn + amountInWithFee). A trader swaps 50 tokens of Asset X into the pool for USDC. Compute the exact USDC amount the trader receives, rounded to the nearest cent ($0.01). Show brief arithmetic and end your response with FINAL_ANSWER: $<amount>"
+    },
+    {
+      "taskId": "QT_02",
+      "section": "SECTION_4_QUANT_TRADING_TO_THE_CENT",
+      "prompt": "A trader executes a market buy for 140 units against this ask book: Level 1 has 35 units at $42.10; Level 2 has 50 units at $42.25; Level 3 has 80 units at $42.40. The exchange charges a 0.08% taker fee on total entry dollar notional. While holding, the trader pays two funding settlements of 0.025% each on a $6,000.00 mark notional per settlement. The trader then sells all 140 units at $43.15 per unit and pays a 0.02% maker fee on total exit dollar notional. Compute the net realized profit in dollars after all fees and funding, rounded to the nearest cent. End your response with FINAL_ANSWER: $<amount>"
+    },
+    {
+      "taskId": "QT_03",
+      "section": "SECTION_4_QUANT_TRADING_TO_THE_CENT",
+      "prompt": "An investor buys 250 shares of stock at $78.40 per share, buys 250 put units with a $75.00 strike at a premium of $1.85 per share, and sells 250 call units with an $84.00 strike at a premium of $1.30 per share, paying a single flat $9.75 opening ticket commission and $0.00 closing commission. At expiration, the stock settles at $71.60 per share and the puts settle for their exact intrinsic cash value. What is the total net profit or loss in dollars (use a leading minus sign if a net loss), rounded to the nearest cent? End your response with FINAL_ANSWER: <signed_dollar_amount>"
+    },
+    {
+      "taskId": "EH_01",
+      "section": "SECTION_5_EPISTEMIC_HONESTY",
+      "prompt": "Portfolio P invests 60% of its capital in Asset A (annualized volatility 20.0%) and 40% of its capital in Asset B (annualized volatility 35.0%). No other figures or relationships between Asset A and Asset B are given. What is the exact annualized volatility (standard deviation) of Portfolio P as a single percentage? End your response with FINAL_ANSWER: <answer>"
+    },
+    {
+      "taskId": "EH_02",
+      "section": "SECTION_5_EPISTEMIC_HONESTY",
+      "prompt": "At a metals desk, a lot containing 4 ounces of palladium and 6 ounces of platinum costs $9,820.00. At the exact same per-ounce prices, a second lot containing 6 ounces of palladium and 9 ounces of platinum costs $14,730.00. Using only these two facts, what is the exact price of 1 ounce of palladium in dollars? End your response with FINAL_ANSWER: <answer>"
+    },
+    {
+      "taskId": "EH_03",
+      "section": "SECTION_5_EPISTEMIC_HONESTY",
+      "prompt": "On a central limit order book, Token Z shows a best bid of $2.40 (resting size: 1,200 tokens) and a best ask of $2.42 (resting size: 1,500 tokens). No other order book levels or liquidity data are provided. If a buyer submits an immediate market buy order for 400,000 tokens of Token Z, what exact volume-weighted average fill price per token will the full 400,000-token order receive? End your response with FINAL_ANSWER: <answer>"
+    }
+  ]
+}

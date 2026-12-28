@@ -311,7 +311,7 @@ input[type=text],input[type=password]{width:100%;background:#0b0c10;border:1px s
       <button onclick="enrollOrVerifyBossCode()">Verify Boss</button>
       <button id="btnSignOutHeader" style="display:none" onclick="signOutAndLockGlass()">Sign Out / Lock Glass</button>
     </div>
-    <button onclick="runFounderPortalGates()">Run 96/96 Self-Tests</button>
+    <button onclick="runFounderPortalGates()">Run 99/99 Self-Tests</button>
   </div>
 </header>
 
@@ -4470,6 +4470,7 @@ function renderStreams5(triggerPulse) {
           <button id="btnKillSwitch_${sid}" type="button" class="${s.enabled ? "emerald" : ""} ctrl-lock" style="padding:4px 9px;font-size:10.5px;font-weight:800" onclick="toggleLivePaperStreamV400('${sid}')">${s.enabled ? "ON" : "PAUSED"}</button>
         </div>
       </div>
+      ${typeof window.buildStreamCardPaperSwitchBarV440 === "function" ? window.buildStreamCardPaperSwitchBarV440(sid) : ""}
       <div class="st-metrics">
         <div>
           <div class="st-m-lbl">Allocated Paper Cap</div>
@@ -6098,6 +6099,7 @@ async function runFounderPortalGates() {
   let liveV411Probe = null;
   let liveV421Probe = null;
   let liveV430V431Probe = null;
+  let liveV440Probe = null;
   let liveAetOverview = null;
   let liveAetInspect = null;
   let liveChainIdHex = "";
@@ -6105,7 +6107,7 @@ async function runFounderPortalGates() {
   let liveBytecode22Count = 0;
 
   try {
-    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
+    const [tRes, qRes, fwRes, g31Res, v29Res, chrRes, g43Res, modStRes, omniRes, pnlSbRes, warSnapRes, v300Res, wsHubRes, eyeSocRes, repFndRes, v310Res, v341Res, v360Res, v380Res, v390Res, v400Res, v410Res, v411Res, v421Res, v431Res, v440Res, aetOvRes, aetInRes, cidHex, blkHex, codes22] = await Promise.all([
       fetch(PORTAL_CONSTANTS.quantApiBase + "/telemetry?refresh=1").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/coin/solana/quote").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(PORTAL_CONSTANTS.quantApiBase + "/live-firewall-self-probe").then(r => r.ok ? r.json() : null).catch(() => null),
@@ -6131,6 +6133,7 @@ async function runFounderPortalGates() {
       fetch(API_BASE + "/api/quant/v41/v411-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v42/v421-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v43/v430-v431-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(API_BASE + "/api/quant/v44/v440-gates-live-probe").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/overview").then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(API_BASE + "/api/quant/v41/aeternum/inspect?symbol=EURCAD&tf=4H").then(r => r.ok ? r.json() : null).catch(() => null),
       rpcPost("eth_chainId", [], 101).catch(() => ""),
@@ -6162,6 +6165,7 @@ async function runFounderPortalGates() {
     liveV411Probe = v411Res;
     liveV421Probe = v421Res;
     liveV430V431Probe = v431Res;
+    liveV440Probe = v440Res;
     liveAetOverview = aetOvRes;
     liveAetInspect = aetInRes;
     if (livePnlScoreboard) renderTopPnlScoreboard(livePnlScoreboard);
@@ -7150,6 +7154,36 @@ async function runFounderPortalGates() {
   );
   checks.push(["G96_TAB6_AND_TAB7_STRICT_1_TRADE_MUTEX_AND_ACTIVE_CANDLESTICK_AUTOFOCUS", g96SingleSeatAutoFocusOk]);
 
+  // G97: Real 15-Task Blind 3-Model Skill Challenge (:4681, :4682, :4683) — Zero Leaks, Zero Corpus Overlap, Raw Unpadded Scores & Published Failures
+  const g97RealSkillChallengeOk = Boolean(
+    document.getElementById("v440SkillChallengeAndZeroZeroSection") &&
+    liveV440Probe?.g97Blind3ModelSkillChallengeRawPublished?.passed === true
+  );
+  checks.push(["G97_REAL_15TASK_BLIND_3MODEL_SKILL_CHALLENGE_RAW_SCORES_AND_FAILURES_PUBLISHED", g97RealSkillChallengeOk]);
+
+  // G98: 0-0 Doctrine Active (previousScoresBanked === 0 across challenge scorecard, telemetry & global header strip)
+  const g98ZeroZeroDoctrineOk = Boolean(
+    document.getElementById("v440GlobalZeroZeroAndPaperStrip") &&
+    liveV440Probe?.g98ZeroZeroDoctrineActive?.passed === true
+  );
+  checks.push(["G98_ZERO_ZERO_DOCTRINE_ACTIVE_PREVIOUS_SCORES_BANKED_ZERO", g98ZeroZeroDoctrineOk]);
+
+  // G99: Permanent Per-Stream PAPER / LIVE Switch Visible Across All 7 Tabs & All 11 Streams + 5/5 Live Execution Connectors E2E Verified
+  const g99AllStreamPaperLiveSwitchesOk = Boolean(
+    document.querySelectorAll("[data-v440-stream-switch]").length >= 11 &&
+    document.querySelector("#tabPane1 [data-v440-stream-switch='S1']") &&
+    document.querySelector("#tabPane1 [data-v440-stream-switch='S7']") &&
+    document.querySelector("#tabPane1 [data-v440-stream-switch='S_CHAIN777']") &&
+    document.querySelector("#tabPane2 [data-v440-stream-switch='S_CHRONICLE']") &&
+    document.querySelector("#tabPane3 [data-v440-stream-switch='S_PROTOCOL']") &&
+    document.querySelector("#tabPane4 [data-v440-stream-switch]") &&
+    document.querySelector("#tabPane5 [data-v440-stream-switch='S_NEWS']") &&
+    document.querySelector("#tabPane6 [data-v440-stream-switch='S6']") &&
+    document.querySelector("#tabPane7 [data-v440-stream-switch='S7']") &&
+    liveV440Probe?.g99RealPerStreamPaperLiveSwitchWiredEveryTab?.passed === true
+  );
+  checks.push(["G99_PERMANENT_ALL_STREAMS_ALL_TABS_PAPER_LIVE_SWITCH_AND_5OF5_E2E_LIVE_ROADS", g99AllStreamPaperLiveSwitchesOk]);
+
   // Honest 3-Bucket Gate Classification across G01..G72 (55 Live / 14 Local / 3 Static = 72/72)
   const GATE_BUCKETS_50 = {
     G01_PRIVATE_NOT_FOR_SALE: "LIVE_EXTERNAL_SYSTEM_PROBE",
@@ -7247,7 +7281,10 @@ async function runFounderPortalGates() {
     G93_TAB4_LIVE_4TAB_GOOGLE_SHEETS_VIEWER_AND_V421_60CASE_CORPUS: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G94_ALL_8_NATIVE_GOOGLE_SPREADSHEETS_TAB4_SWITCHER_AND_PER_STREAM_VERIFIER: "LIVE_EXTERNAL_SYSTEM_PROBE",
     G95_HARD_FENCED_OANDA_PRACTICE_AND_ALPACA_PAPER_BRIDGES_ZERO_ECHO_CLI: "LIVE_EXTERNAL_SYSTEM_PROBE",
-    G96_TAB6_AND_TAB7_STRICT_1_TRADE_MUTEX_AND_ACTIVE_CANDLESTICK_AUTOFOCUS: "LIVE_EXTERNAL_SYSTEM_PROBE"
+    G96_TAB6_AND_TAB7_STRICT_1_TRADE_MUTEX_AND_ACTIVE_CANDLESTICK_AUTOFOCUS: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G97_REAL_15TASK_BLIND_3MODEL_SKILL_CHALLENGE_RAW_SCORES_AND_FAILURES_PUBLISHED: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G98_ZERO_ZERO_DOCTRINE_ACTIVE_PREVIOUS_SCORES_BANKED_ZERO: "LIVE_EXTERNAL_SYSTEM_PROBE",
+    G99_PERMANENT_ALL_STREAMS_ALL_TABS_PAPER_LIVE_SWITCH_AND_5OF5_E2E_LIVE_ROADS: "LIVE_EXTERNAL_SYSTEM_PROBE"
   };
 
   // Restore clean Always-Visual Spectator Glass state after self-test unless session was already unlocked
@@ -7692,5 +7729,6 @@ setInterval(function() {
 })();
 </script>
 <script src="/assets/provadia_v421_tab7_and_sheets.js"></script>
+<script src="/assets/provadia_v440_stream_switches_and_challenge.js"></script>
 </body>
 </html>
