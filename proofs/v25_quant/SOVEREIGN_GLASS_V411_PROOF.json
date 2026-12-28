@@ -1,0 +1,161 @@
+{
+  "ok": true,
+  "release": "v4.1.1",
+  "blockNumberTarget": 21,
+  "verifiedAtUtc": "2026-12-28T04:14:13.247Z",
+  "googleSpreadsheet": {
+    "googleSpreadsheetName": "PROVADIA_LIVE_PRO_TRADER_JOURNAL_V411",
+    "spreadsheetId": "1Hw0t9JrPC1wHylhhXm4jJM_QwdWGV1hcb13CzF5cpbE",
+    "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1Hw0t9JrPC1wHylhhXm4jJM_QwdWGV1hcb13CzF5cpbE/edit?usp=drivesdk",
+    "mimeType": "application/vnd.google-apps.spreadsheet",
+    "authScopeMode": "DRIVE_V3_IN_PLACE_NATIVE_SPREADSHEET_SYNC",
+    "inPlaceSameSpreadsheetIdVerified": true,
+    "tabRowCountsBeforeLiveCycle": {
+      "01_ALL_MODEL_CALLS_AND_MOVES": 169,
+      "02_PRO_TRADER_SCORECARD": 43,
+      "03_MISTAKE_AUDIT_AND_LESSONS": 123,
+      "04_DAILY_TRAINING_CORPUS_QUEUE": 166
+    },
+    "tabRowCountsAfterLiveCycle": {
+      "01_ALL_MODEL_CALLS_AND_MOVES": 176,
+      "02_PRO_TRADER_SCORECARD": 43,
+      "03_MISTAKE_AUDIT_AND_LESSONS": 128,
+      "04_DAILY_TRAINING_CORPUS_QUEUE": 173
+    },
+    "dataRowCountsAfterLiveCycle": {
+      "tab1Moves": 175,
+      "tab2ScorecardRows": 42,
+      "tab3MistakeAudits": 127,
+      "tab4CorpusQueue": 172
+    },
+    "tab1DeltaVerifiedOnGoogleDrive": 7
+  },
+  "preTradeHistoryVerifierAndLiveCycle": {
+    "preTradeVerifierCheckedPriorMoves": true,
+    "queryLatencyMs": 0.7,
+    "under5msSlaPassed": true,
+    "deterministicGuardOnEurcad100thWagon": {
+      "entryAllowed": false,
+      "blockedByRecurringMistake": true,
+      "matchedMistakeCategory": "100th_Wagon_Chase",
+      "blockingRefMoveId": "PRV-MV-00168",
+      "guardReason": "Law 4/5 Pre-Trade Block (100th_Wagon_Chase, Ref PRV-MV-00168): EURCAD sits at AT THE BOTTOM (100th Wagon) — never enter spent extremum."
+    },
+    "deltaMovesLogged": 7
+  },
+  "dailyCorpusRollupV411": {
+    "rollupTimerActive": true,
+    "corpusV411Path": "/opt/provadia/quant_v29_forge/founder_quant_corpus_v411.duckdb",
+    "corpusV411Bytes": 32780288,
+    "corpusV411Sha256": "ef3ed9f004717650da3dd7bfb2c5f315a50f2e99ed670e526451da0e73f3d70c",
+    "rollupResult": {
+      "appended": true,
+      "corpusPath": "/opt/provadia/quant_v29_forge/founder_quant_corpus_v411.duckdb",
+      "rollupTableRows": 172,
+      "totalCorpusRows": 77150,
+      "sha256": "ef3ed9f004717650da3dd7bfb2c5f315a50f2e99ed670e526451da0e73f3d70c"
+    }
+  },
+  "publicJournalStatusEndpoint": {
+    "ok": true,
+    "version": "4.1.1",
+    "googleSpreadsheetName": "PROVADIA_LIVE_PRO_TRADER_JOURNAL_V411",
+    "spreadsheetMimeType": "application/vnd.google-apps.spreadsheet",
+    "spreadsheetSynced": true,
+    "spreadsheetIdPresent": true,
+    "authScopeMode": "DRIVE_V3_IN_PLACE_NATIVE_SPREADSHEET_SYNC",
+    "totalMovesLogged": 194,
+    "winsCount": 51,
+    "lossesCount": 2,
+    "correctVetoesCount": 134,
+    "openMonitoringCount": 7,
+    "mistakeAuditsCount": 140,
+    "dailyCorpusQueueCount": 172,
+    "cumulativePaperPnlUsd": -0.0151,
+    "lastGoogleSheetSyncUtc": "2026-12-28T04:13:42.321Z",
+    "lastDailyRollupUtc": "2026-12-28T04:13:37.689Z",
+    "duckDbV411TotalRows": 77150,
+    "duckDbV411RollupRows": 172,
+    "duckDbV411Sha256": "ef3ed9f004717650da3dd7bfb2c5f315a50f2e99ed670e526451da0e73f3d70c",
+    "tabRowCounts": {
+      "01_ALL_MODEL_CALLS_AND_MOVES": 176,
+      "02_PRO_TRADER_SCORECARD": 43,
+      "03_MISTAKE_AUDIT_AND_LESSONS": 128,
+      "04_DAILY_TRAINING_CORPUS_QUEUE": 173
+    },
+    "preTradeVerifierActive": true,
+    "preTradeVerifierStats": {
+      "active": true,
+      "totalChecksExecuted": 179,
+      "totalRepeatMistakesBlocked": 126,
+      "avgQueryLatencyMs": 0.536,
+      "lastVerificationSnapshot": {
+        "checkedAtUtc": "2026-12-28T04:14:12.881Z",
+        "symbol": "EURCAD",
+        "sourceDesk": "Stream_6",
+        "queryLatencyMs": 0.449,
+        "priorMovesOnSymbolCount": 29,
+        "entryAllowed": false,
+        "blockingRefMoveId": "PRV-MV-00188",
+        "matchedMistakeCategory": "100th_Wagon_Chase"
+      }
+    },
+    "debounceIntervalSec": 30,
+    "executionMode": "PAPER_REAL_CHAIN",
+    "signAllowed": false,
+    "zeroCredentialsOrPersonalNamesExposed": true,
+    "credit": "A PROVADIA Production."
+  },
+  "terminalUiAnd90GatesAudit": {
+    "pillText": "GOOGLE SHEETS JOURNAL: SYNCED • 175 MOVES DOCUMENTED • PRE-TRADE CHECK ARMED",
+    "gatesPassed": 90,
+    "gatesTotal": 90,
+    "failedGates": [],
+    "bucketCounts": {
+      "LIVE_EXTERNAL_SYSTEM_PROBE": 73,
+      "LOCAL_DETERMINISTIC_EXECUTION": 14,
+      "STATIC_INVARIANT_SCAN": 3
+    },
+    "consoleErrors": [],
+    "http404Urls": [],
+    "purity": {
+      "cjk": 0,
+      "tz": 0,
+      "pName": 0,
+      "clean": true
+    }
+  },
+  "constitutionalLocks": {
+    "frozen17ZeroDrift": true,
+    "signAllowed": false,
+    "executionMode": "PAPER_REAL_CHAIN",
+    "llama4Daemons": {
+      "clerk_4680": {
+        "pid": 1862249,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-1"
+      },
+      "model1_4681": {
+        "pid": 1806788,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-1"
+      },
+      "model2_4682": {
+        "pid": 1806804,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-1"
+      },
+      "model3_4683": {
+        "pid": 1809568,
+        "vmSwap": "0 kB",
+        "cpusAllowed": "0-1"
+      }
+    }
+  },
+  "screenshot4K": {
+    "path": "/root/provadia-forge/proofs/v25_quant/v411_live_google_sheets_journal_status_4k.png",
+    "bytes": 1952913,
+    "sha256": "fcbd772194fe5793e3c305fd2bcd99cba5139d98cd83c4ebf36d228be1c2b99e"
+  },
+  "credit": "A PROVADIA Production."
+}
